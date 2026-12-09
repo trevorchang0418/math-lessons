@@ -49,6 +49,27 @@
   知道這兩件事，就可以不靠描點畫出準確的函數圖形、找出最高點與最低點、判斷方程式有幾個根，
   更可以回答「怎麼做最省料」「怎麼安排利潤最大」這類最佳化問題。這是微積分最早、也最有威力的應用。
 </div>
+<div class="box tip">
+  <span class="label">📖 讀這份講義前先認得的記號</span>
+  <ul>
+    <li><strong>$f'(x)$ 與 $f''(x)$</strong>：$f'(x)$ 讀作「$f$ 的一階導數」，就是第 8 課學的導數，表示曲線在 $x$ 處的切線斜率。$f''(x)=\big(f'(x)\big)'$ 讀作「二階導數」，表示 $f'$ 本身的變化率。例如 $f(x)=x^3$ 時，$f'(x)=3x^2$，$f''(x)=6x$。</li>
+    <li><strong>區間記號</strong>：$[a,b]$ 是包含端點的閉區間，表示 $a\le x\le b$；$(a,b)$ 是不含端點的開區間，表示 $a\lt x\lt b$；$(-\infty,\infty)$ 表示全體實數。例如 $[0,2]$ 包含 $0$ 與 $2$，$(0,2)$ 則不包含。</li>
+    <li><strong>$\Rightarrow$ 與 $\Leftrightarrow$</strong>：$P\Rightarrow Q$ 讀作「若 $P$ 成立，則 $Q$ 成立」；$P\Leftrightarrow Q$ 讀作「$P$ 與 $Q$ 互相可以推出對方」。</li>
+    <li><strong>臨界點</strong>：在 $x=c$ 處 $f'(c)=0$ 或 $f'(c)$ 不存在的點，是極值的候選位置。例如 $f'(x)=3x^2-3$ 的臨界點是 $x=\pm1$。</li>
+    <li><strong>遞增與遞減的白話</strong>：從左往右看，圖形往上走就是遞增，往下走就是遞減；往上走的快慢由 $f'$ 的大小決定。</li>
+  </ul>
+</div>
+<div class="box tip">
+  <span class="label">📌 先回顧：本課會一直用到的求導規則</span>
+  <p>下面的例子都是第 8 課的規則，讀本課前先確認自己能算出來。</p>
+  <ul>
+    <li><strong>冪次</strong>：$(x^n)'=nx^{n-1}$。例如 $(x^4)'=4x^3$，$(5x^2)'=10x$，$(x)'=1$，$(3)'=0$。</li>
+    <li><strong>和差與常數倍</strong>：$(f\pm g)'=f'\pm g'$，$(cf)'=cf'$。例如 $(x^3-2x+1)'=3x^2-2$。</li>
+    <li><strong>積法則</strong>：$(fg)'=f'g+fg'$。例如 $\big(x(x-1)^2\big)'=(x-1)^2+x\cdot2(x-1)=(x-1)(3x-1)$。</li>
+    <li><strong>鏈鎖律（括號的次方）</strong>：$\big((ax+b)^n\big)'=na(ax+b)^{n-1}$。例如 $\big((2x-1)^3\big)'=3(2x-1)^2\cdot2=6(2x-1)^2$。</li>
+  </ul>
+  <p><strong>提醒</strong>：求 $f'$ 之後，若要判號，最好先因式分解；例如 $6(2x-1)^2$ 的符號只取決於 $(2x-1)^2\ge0$，它在 $x=\dfrac12$ 不變號，所以 $(2x-1)^3$ 沒有極值。</p>
+</div>
 
 <h2>一、切線與法線</h2>
 <p>我們先從最直接的應用開始。上一課知道 $f'(a)$ 就是曲線 $y=f(x)$ 在點 $P(a,f(a))$ 的切線斜率，再配合「點斜式」就能寫出切線方程式。</p>
@@ -68,6 +89,88 @@
   當 $Q$ 沿曲線滑向 $P$（$h\to 0$），割線的位置趨近一條固定的直線，這條直線就是切線，它的斜率就是上式的極限 $f'(a)$。
   既然知道切線過 $P$、斜率是 $f'(a)$，用點斜式就得到切線方程式。法線與切線垂直，兩斜率相乘為 $-1$，所以法線斜率是 $-\dfrac{1}{f'(a)}$。
 </div>
+<figure>
+<svg width="520" height="340" viewBox="0 0 520 340" role="img" aria-label="曲線 y 等於 x 平方在點 P(1,1) 附近，三條連到鄰近點的割線逐漸靠近紅色切線 y 等於 2x 減 1">
+  <line x1="40" y1="300" x2="490" y2="300" stroke="#1f2933" stroke-width="1.5"/>
+  <line x1="60" y1="320" x2="60" y2="40" stroke="#1f2933" stroke-width="1.5"/>
+  <text x="482" y="294" font-size="14" fill="#1f2933">x</text>
+  <text x="68" y="48" font-size="14" fill="#1f2933">y</text>
+  <text x="46" y="316" font-size="12" fill="#5f6b7a">O</text>
+  <path d="M60,300 Q220,300 380,44" fill="none" stroke="#2f5d8a" stroke-width="2.2"/>
+  <text x="396" y="36" font-size="13" fill="#2f5d8a">y = x²</text>
+  <line x1="160" y1="275" x2="360" y2="75" stroke="#5f6b7a" stroke-width="1.4"/>
+  <line x1="160" y1="275" x2="260" y2="200" stroke="#5f6b7a" stroke-width="1.4"/>
+  <line x1="160" y1="275" x2="210" y2="243.8" stroke="#5f6b7a" stroke-width="1.4"/>
+  <line x1="110" y1="300" x2="380" y2="165" stroke="#c0392b" stroke-width="2"/>
+  <text x="352" y="214" font-size="13" fill="#c0392b">切線 y = 2x − 1</text>
+  <circle cx="160" cy="275" r="4" fill="#1f2933"/>
+  <text x="146" y="262" font-size="13" text-anchor="end" fill="#1f2933">P(1, 1)</text>
+  <circle cx="360" cy="75" r="3" fill="#5f6b7a"/>
+  <text x="346" y="66" font-size="13" text-anchor="end" fill="#5f6b7a">Q(3, 9)</text>
+  <text x="70" y="72" font-size="13" fill="#2f5d8a">藍：y = x²</text>
+  <text x="70" y="92" font-size="13" fill="#5f6b7a">灰：割線 PQ</text>
+  <text x="70" y="112" font-size="13" fill="#c0392b">紅：切線 y = 2x − 1</text>
+</svg>
+<figcaption>圖　割線趨近切線：$P(1,1)$ 到 $Q(3,9)$、$Q(2,4)$、$Q(1.5,2.25)$ 的割線斜率分別是 $4$、$3$、$2.5$；鄰近點愈靠近 $P$，斜率愈接近 $f'(1)=2$。圖中畫出三條灰色割線與紅色切線。</figcaption>
+</figure>
+<div class="box why">
+  <span class="label">🔍 推導：切線方程式一步一步怎麼來</span>
+  <ol>
+    <li><strong>已知一個點</strong>：切線與曲線在切點 $P(a,f(a))$ 相接，所以切線一定經過這個點，即切點的 $x$ 坐標為 $a$、$y$ 坐標為 $f(a)$。</li>
+    <li><strong>求斜率</strong>：切線斜率就是割線斜率在 $h\to0$ 時的極限 $\displaystyle\lim_{h\to0}\frac{f(a+h)-f(a)}{h}=f'(a)$，這正是第 8 課的導數定義。</li>
+    <li><strong>套點斜式</strong>：過點 $(x_1,y_1)$、斜率為 $m$ 的直線是 $y-y_1=m(x-x_1)$。把 $(x_1,y_1)=(a,f(a))$、$m=f'(a)$ 代入，得 $y-f(a)=f'(a)(x-a)$。</li>
+  </ol>
+  <p><strong>數字例子</strong>：$f(x)=x^2$，$a=1$。$f(1)=1$，$f'(x)=2x$，$f'(1)=2$，所以切線是 $y-1=2(x-1)$，即 $y=2x-1$。用割線檢查：取 $h=0.001$，割線斜率 $\dfrac{(1.001)^2-1}{0.001}=\dfrac{0.002001}{0.001}=2.001$，已經非常接近 $2$。</p>
+</div>
+<div class="box why">
+  <span class="label">🔍 推導：法線斜率為什麼是 $-\dfrac{1}{f'(a)}$</span>
+  <ol>
+    <li><strong>兩直線垂直的條件</strong>：斜率為 $m$ 的直線，方向可以寫成向量 $(1,m)$。兩條直線垂直，等於方向向量的內積為零：$(1,m_1)\cdot(1,m_2)=1+m_1m_2=0$，即 $m_1m_2=-1$。</li>
+    <li><strong>代入</strong>：切線斜率是 $m_1=f'(a)$，法線斜率 $m_2$ 必須滿足 $f'(a)\cdot m_2=-1$。</li>
+    <li><strong>解出</strong>：若 $f'(a)\ne0$，則 $m_2=-\dfrac{1}{f'(a)}$；再用點斜式，過 $P(a,f(a))$ 的法線為 $y-f(a)=-\dfrac{1}{f'(a)}(x-a)$。</li>
+    <li><strong>特殊情形</strong>：若 $f'(a)=0$，切線是水平線，法線必為鉛直線 $x=a$。鉛直線沒有斜率，不能寫成 $y-f(a)=m(x-a)$ 的形式，所以要特別寫。</li>
+  </ol>
+  <p><strong>數字例子</strong>：$f(x)=x^2$ 在 $a=1$，切線斜率 $2$，法線斜率 $-\dfrac12$，法線方程式是 $y-1=-\dfrac12(x-1)$，即 $y=-\dfrac12x+\dfrac32$。檢查：$2\times\left(-\dfrac12\right)=-1$，兩線垂直 ✓。</p>
+</div>
+<figure>
+<svg width="500" height="380" viewBox="0 0 500 380" role="img" aria-label="曲線 y 等於 x 平方在點 P(1,1) 的紅色切線 y 等於 2x 減 1 與綠色法線 y 等於負的 x 除以 2 加 3 除以 2，兩線互相垂直">
+  <line x1="40" y1="300" x2="470" y2="300" stroke="#1f2933" stroke-width="1.5"/>
+  <line x1="100" y1="350" x2="100" y2="30" stroke="#1f2933" stroke-width="1.5"/>
+  <text x="474" y="294" font-size="14" fill="#1f2933">x</text>
+  <text x="106" y="40" font-size="14" fill="#1f2933">y</text>
+  <text x="88" y="318" font-size="12" fill="#5f6b7a">O</text>
+  <text x="200" y="318" font-size="12" text-anchor="middle" fill="#5f6b7a">1</text>
+  <path d="M50,290 Q175,340 300,140" fill="none" stroke="#2f5d8a" stroke-width="2.2"/>
+  <text x="312" y="136" font-size="13" fill="#2f5d8a">y = x²</text>
+  <line x1="100" y1="340" x2="280" y2="196" stroke="#c0392b" stroke-width="2"/>
+  <line x1="100" y1="240" x2="400" y2="300" stroke="#2e7d32" stroke-width="2"/>
+  <circle cx="200" cy="260" r="4" fill="#1f2933"/>
+  <text x="190" y="232" font-size="13" text-anchor="end" fill="#1f2933">P(1, 1)</text>
+  <text x="300" y="60" font-size="13" fill="#c0392b">紅：切線 y = 2x − 1</text>
+  <text x="300" y="82" font-size="13" fill="#2e7d32">綠：法線 y = −x/2 + 3/2</text>
+</svg>
+<figcaption>圖　曲線 $y=x^2$ 在 $P(1,1)$ 的切線（紅）與法線（綠）。兩線斜率的乘積為 $2\times\left(-\dfrac12\right)=-1$，互相垂直。</figcaption>
+</figure>
+<div class="box ext">
+  <span class="label">延伸　用切線估計函數值（線性近似）</span>
+  在 $x=a$ 附近，切線 $L(x)=f(a)+f'(a)(x-a)$ 與曲線非常接近，因此可以用 $L(x)$ 估計 $f(x)$ 的近似值。
+  <details><summary>看詳解</summary><div>
+    <strong>例 A</strong>：估計 $\sqrt{4.02}$。取 $f(x)=\sqrt x$，$a=4$，$f(4)=2$，$f'(x)=\dfrac{1}{2\sqrt x}$，$f'(4)=\dfrac14$。切線為 $L(x)=2+\dfrac14(x-4)$，所以 $\sqrt{4.02}\approx L(4.02)=2+\dfrac{0.02}{4}=2.005$。<br>
+    對照：$\sqrt{4.02}\approx2.004994$，誤差約 $0.000006$。<br>
+    <strong>例 B</strong>：估計 $1.98^3$。取 $f(x)=x^3$，$a=2$，$f(2)=8$，$f'(2)=12$，$L(1.98)=8+12(-0.02)=7.76$。對照：$1.98^3=7.762392$，誤差約 $0.0024$。<br>
+    <strong>注意</strong>：離 $a$ 愈遠，誤差愈大。若要更準，要用二階導數估計誤差，或取更靠近 $a$ 的點。這個想法就是牛頓法的基礎：用切線與 $x$ 軸的交點當作下一個近似值。
+  </div></details>
+</div>
+<div class="box ext">
+  <span class="label">延伸　導數的單位與意義</span>
+  <p>導數是「函數值的變化量」除以「自變數的變化量」，單位要寫成兩者的比。這在應用題中很有用，可以用來檢查答案是否合理。</p>
+  <ul>
+    <li>位置 $s(t)$ 的單位是公尺，$s'(t)$ 是速度，單位是公尺／秒；$s''(t)$ 是加速度，單位是公尺／秒²（見例題 18）。</li>
+    <li>水位 $h(t)$ 的單位是公尺，$t$ 的單位是小時，所以 $h'(t)$ 的單位是公尺／小時（見例題 9）。</li>
+    <li>利潤 $P(x)$ 的單位是萬元，$x$ 的單位是百件，所以 $P'(x)$ 的單位是萬元／百件，表示「每多生產一百件，利潤增加多少」（見例題 14）。</li>
+  </ul>
+  <p>若算出的導數單位不合理，通常表示求導或代入時出錯了。</p>
+</div>
 
 <div class="box ex">
   <span class="label">例題 1（基本：在某點的切線）</span>
@@ -80,9 +183,34 @@
     ④ 法線斜率 $=-\dfrac11=-1$，法線：$y-0=-1(x-1)$，即 $y=-x+1$。
   </div></details>
 </div>
+<div class="box ex">
+  <span class="label">例題 2（逆向：已知切線反求曲線中的常數）</span>
+  已知直線 $y=4x-4$ 與拋物線 $y=x^2+k$ 相切（兩者有公共切點，且在切點的斜率相同），求常數 $k$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>「相切」要同時成立兩件事：(i) 切點同時在直線與拋物線上；(ii) 切點處兩者斜率相同。兩件事對應兩個式子，正好解出切點的位置與 $k$。<br>
+    ① 設切點的 $x$ 坐標為 $t$。拋物線 $y=x^2+k$ 的導數是 $2x$，所以在 $x=t$ 處的斜率為 $2t$。<br>
+    ② 斜率相同：$2t=4$，得 $t=2$。<br>
+    ③ 切點在直線上：$x=2$ 時直線的 $y=4\cdot2-4=4$，所以切點是 $(2,4)$。<br>
+    ④ 切點也在拋物線上：$2^2+k=4$，得 $k=0$。<br>
+    <strong>檢查：</strong>$k=0$ 時拋物線是 $y=x^2$，在 $x=2$ 的斜率 $2\cdot2=4$ 與直線斜率 $4$ 相同，且兩者都過點 $(2,4)$ ✓。
+  </div></details>
+</div>
 
 <div class="box ex">
-  <span class="label">例題 2（進階：過曲線外一點的切線）</span>
+  <span class="label">例題 3（應用：瞬時速度與切線）</span>
+  一顆小球從地面垂直向上拋出，$t$ 秒時離地高度為 $h(t)=-5t^2+20t$（公尺，$t\ge0$）。求 (1) $t=1$ 秒時的瞬時速度；(2) 曲線在 $t=1$ 的切線方程式，並說明它的意義；(3) 小球能達到的最高高度。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>瞬時速度就是高度函數的導數，也就是變化率。「在 $t=1$ 的切線」是把時間 $t$ 當橫軸、高度當縱軸時，$t=1$ 那一刻的切線。<br>
+    ① $h'(t)=-10t+20$。<br>
+    ② 瞬時速度：$h'(1)=-10+20=10$，單位是公尺／秒，正號表示此刻仍向上運動。<br>
+    ③ 切點：$h(1)=-5+20=15$，切點是 $(1,15)$。切線：$y-15=10(t-1)$，即 $y=10t+5$。它的意義是：在 $t=1$ 附近，高度的變化可以用這條直線近似，斜率 $10$ 就是這一刻的速度。<br>
+    ④ 最高點：$h'(t)=0\Rightarrow t=2$，$h(2)=-20+40=20$，最高高度 $20$ 公尺。<br>
+    <strong>檢查：</strong>平均速度 $\dfrac{h(1.01)-h(1)}{0.01}=\dfrac{15.0995-15}{0.01}=9.95$，取 $0.001$ 秒區間時平均速度是 $9.995$，都逼近 $10$ ✓。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（進階：過曲線外一點的切線）</span>
   過點 $A(1,-3)$ 作拋物線 $y=x^2$ 的切線，求切線方程式。
   <details><summary>看詳解</summary><div>
     <strong>想法：</strong>$A$ 不在曲線上（$1^2\neq -3$），所以 $A$ 不是切點！切點未知，就<strong>先把切點設出來</strong>。<br>
@@ -135,7 +263,7 @@
 <p>上圖：拋物線 $y=x^2$（藍）與過 $A(1,-3)$ 的兩條切線（紅），切點分別為 $(3,9)$ 與 $(-1,1)$。</p>
 
 <div class="box ex">
-  <span class="label">例題 3（進階：已知斜率求切線）</span>
+  <span class="label">例題 5（進階：已知斜率求切線）</span>
   求曲線 $y=x^3-3x$ 上斜率為 $9$ 的切線方程式。
   <details><summary>看詳解</summary><div>
     <strong>想法：</strong>斜率已知，反過來解「哪裡的導數等於 9」。<br>
@@ -145,17 +273,49 @@
     共有兩條：$y=9x-16$ 與 $y=9x+16$。
   </div></details>
 </div>
+<div class="box ext">
+  <span class="label">延伸　切線與坐標軸圍成的三角形面積</span>
+  切線是直線，它與兩條坐標軸各交於一點，三點（原點、兩個截距點）圍成直角三角形。面積的做法是「先求切線，再求截距，最後用底乘高除以二」。<br>
+  <strong>步驟</strong>：① 求切點與斜率，寫出切線；② 令 $y=0$ 得 $x$ 截距；③ 令 $x=0$ 得 $y$ 截距；④ 面積 $=\dfrac12\left|x\text{ 截距}\right|\cdot\left|y\text{ 截距}\right|$。<br>
+  <strong>練習</strong>：求曲線 $y=x^3-3x$ 在 $x=2$ 處的切線與兩坐標軸所圍三角形的面積。
+  <details><summary>看詳解</summary><div>
+    ① 切點 $f(2)=8-6=2$，斜率 $f'(x)=3x^2-3$，$f'(2)=9$。切線 $y-2=9(x-2)$，即 $y=9x-16$。<br>
+    ② 令 $y=0$：$9x=16$，$x$ 截距為 $\dfrac{16}{9}$。<br>
+    ③ 令 $x=0$：$y=-16$，$y$ 截距為 $-16$。<br>
+    ④ 面積 $=\dfrac12\cdot\dfrac{16}{9}\cdot16=\dfrac{128}{9}\approx14.22$ 平方單位。<br>
+    <strong>檢查：</strong>代回 $x=\dfrac{16}{9}$：$9\cdot\dfrac{16}{9}-16=0$ ✓；代回 $x=0$：$y=-16$ ✓。
+  </div></details>
+</div>
 
 <div class="box warn">
   <span class="label">⚠️ 常見錯誤　「在點」與「過點」不分</span>
   <ul>
-    <li>錯誤：例題 2 直接算 $f'(1)=2$，寫出 $y+3=2(x-1)$。<br>
+    <li>錯誤：例題 4 直接算 $f'(1)=2$，寫出 $y+3=2(x-1)$。<br>
     錯在：$(1,-3)$ 根本不在曲線上，$f'(1)$ 是曲線在 $(1,1)$ 的斜率，與 $A$ 無關。<br>
     正確：「在點 $P$」的切線，$P$ 就是切點；「過點 $A$」的切線，要先設切點 $(t,f(t))$，再代入 $A$ 解 $t$。</li>
     <li>即使 $A$ 在曲線上，「過 $A$」的切線也可能不只一條（$A$ 本身是切點那條，以及在別處相切又穿過 $A$ 的切線），仍要用設切點法。</li>
   </ul>
 </div>
 
+<div class="box ext">
+  <span class="label">延伸　切線方程式的幾種寫法</span>
+  設切點為 $(a,f(a))$、斜率為 $m=f'(a)$，同一條切線可以寫成下面幾種形式，它們是同一條直線，只是整理方式不同：
+  <ul>
+    <li><strong>點斜式</strong>：$y-f(a)=f'(a)(x-a)$，最常用，推導時直接得到。</li>
+    <li><strong>斜截式</strong>：整理成 $y=mx+k$，其中 $k=f(a)-a\,f'(a)$ 是 $y$ 截距。例如 $f(x)=x^2$、$a=1$：$k=1-1\cdot2=-1$，斜截式為 $y=2x-1$。</li>
+    <li><strong>一般式</strong>：整理成 $Ax+By+C=0$。上例可寫成 $2x-y-1=0$。</li>
+  </ul>
+  <strong>注意</strong>：若 $f'(a)=0$，切線是水平線 $y=f(a)$，斜率為零，寫成斜截式 $y=f(a)$ 即可；此時法線是鉛直線 $x=a$，不能寫成 $y=mx+k$。考試時若題目指定寫法，就照題目要求整理。
+</div>
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>切線是割線的極限：割線斜率 $\dfrac{f(a+h)-f(a)}{h}$ 在 $h\to0$ 時的極限就是 $f'(a)$。</li>
+    <li>切線方程式是 $y-f(a)=f'(a)(x-a)$；法線斜率是 $-\dfrac{1}{f'(a)}$（$f'(a)\ne0$）。</li>
+    <li>「在點 $P$ 的切線」切點已知；「過點 $A$ 的切線」切點未知，要先設切點 $(t,f(t))$ 再代入。</li>
+    <li>切線斜率同時也是瞬時變化率，例如小球的瞬時速度就是高度函數的導數。</li>
+  </ol>
+</div>
 <h2>二、函數的遞增與遞減</h2>
 <p>想像沿著曲線從左往右走：上坡時切線斜率為正，下坡時切線斜率為負。所以「$f'$ 的正負」應該能告訴我們函數是往上還是往下。</p>
 
@@ -186,10 +346,59 @@
   （這就是<strong>均值定理</strong>，見本節末的延伸框。）若 $f'$ 恆正，右邊是「正 × 正」，所以 $f(x_2) \gt  f(x_1)$，也就是遞增；$f'$ 恆負時同理得遞減。
 </div>
 
+<div class="box why">
+  <span class="label">🔍 推導：由均值定理得到「$f'\gt 0$ 就遞增」</span>
+  <ol>
+    <li><strong>任取兩點</strong>：在區間 $I$ 內取 $x_1\lt x_2$。要證 $f(x_1)\lt f(x_2)$，等價於證明 $f(x_2)-f(x_1)\gt 0$。</li>
+    <li><strong>套用均值定理</strong>：存在 $c$ 使 $x_1\lt c\lt x_2$，且 $f(x_2)-f(x_1)=f'(c)(x_2-x_1)$。</li>
+    <li><strong>判斷正負</strong>：$x_2-x_1$ 是正數。若在 $I$ 內部 $f'\gt 0$ 恆成立，則 $f'(c)\gt 0$。正數乘正數仍是正數，所以 $f(x_2)-f(x_1)\gt 0$。</li>
+    <li><strong>結論</strong>：只要 $x_1\lt x_2$ 就有 $f(x_1)\lt f(x_2)$，這正是嚴格遞增的定義。若 $f'\lt 0$，同理得 $f(x_2)-f(x_1)\lt 0$，即遞減。</li>
+  </ol>
+  <p><strong>數字例子</strong>：$f(x)=x^3$ 在 $[1,2]$ 上，$f(2)-f(1)=8-1=7$，而 $f'(c)=3c^2=7$，得 $c=\sqrt{\dfrac73}\approx1.528$，確實落在 $(1,2)$ 之間。</p>
+</div>
+<figure>
+<svg width="440" height="360" viewBox="0 0 440 360" role="img" aria-label="曲線 y 等於 x 平方上，從 A(0,0) 到 B(2,4) 的割線斜率為 2，在 C(1,1) 處的切線斜率也為 2">
+  <line x1="40" y1="300" x2="420" y2="300" stroke="#1f2933" stroke-width="1.5"/>
+  <line x1="80" y1="320" x2="80" y2="30" stroke="#1f2933" stroke-width="1.5"/>
+  <text x="412" y="294" font-size="14" fill="#1f2933">x</text>
+  <text x="88" y="44" font-size="14" fill="#1f2933">y</text>
+  <text x="180" y="318" font-size="12" text-anchor="middle" fill="#5f6b7a">1</text>
+  <text x="280" y="318" font-size="12" text-anchor="middle" fill="#5f6b7a">2</text>
+  <path d="M80,300 Q180,300 280,140" fill="none" stroke="#2f5d8a" stroke-width="2.2"/>
+  <line x1="80" y1="300" x2="280" y2="140" stroke="#1f2933" stroke-width="1.6"/>
+  <line x1="130" y1="300" x2="230" y2="220" stroke="#c0392b" stroke-width="2"/>
+  <circle cx="80" cy="300" r="4" fill="#1f2933"/>
+  <text x="60" y="340" font-size="13" fill="#1f2933">A(0, 0)</text>
+  <circle cx="280" cy="140" r="4" fill="#1f2933"/>
+  <text x="292" y="134" font-size="13" fill="#1f2933">B(2, 4)</text>
+  <circle cx="180" cy="260" r="4" fill="#c0392b"/>
+  <text x="196" y="282" font-size="13" fill="#c0392b">C(1, 1)</text>
+  <text x="96" y="60" font-size="13" fill="#2f5d8a">藍：y = x²</text>
+  <text x="96" y="80" font-size="13" fill="#1f2933">黑：割線 AB，斜率 2</text>
+  <text x="96" y="100" font-size="13" fill="#c0392b">紅：切線於 C，斜率 2</text>
+</svg>
+<figcaption>圖　均值定理的幾何意義：割線 $AB$ 的斜率是 $\dfrac{f(2)-f(0)}{2-0}=\dfrac{4-0}{2}=2$，在 $x=1$ 處的切線斜率 $f'(1)=2$，兩者平行。</figcaption>
+</figure>
+<div class="box thm">
+  <span class="label">定理　羅爾定理 (Rolle's theorem)</span>
+  若 $f$ 在閉區間 $[a,b]$ 上連續，在開區間 $(a,b)$ 內可微分，且 $f(a)=f(b)$，則至少存在一點 $c\in(a,b)$，使得 $f'(c)=0$。
+</div>
+<div class="box why">
+  <span class="label">🔍 為什麼羅爾定理是均值定理的基礎</span>
+  <p>均值定理可以化成羅爾定理的情形。令</p>
+  <p>$$g(x)=f(x)-\frac{f(b)-f(a)}{b-a}(x-a)-f(a)$$</p>
+  <p>則 $g(a)=0$，且 $g(b)=0$。對 $g$ 用羅爾定理，得到 $c\in(a,b)$ 使 $g'(c)=0$。而 $g'(x)=f'(x)-\dfrac{f(b)-f(a)}{b-a}$，所以 $f'(c)=\dfrac{f(b)-f(a)}{b-a}$，這正是均值定理的結論。</p>
+  <p>直觀上，兩端等高的曲線在中間一定有一處切線是水平的。把整條曲線「傾斜」到兩端等高，就得到這個水平切線。</p>
+</div>
+<div class="box ext">
+  <span class="label">延伸　羅爾定理的數字例子</span>
+  取 $f(x)=x^3-3x$ 在 $[-\sqrt3,\sqrt3]$ 上。兩端函數值相同：$f(-\sqrt3)=-3\sqrt3+3\sqrt3=0$，$f(\sqrt3)=3\sqrt3-3\sqrt3=0$。由 $f'(x)=3x^2-3=0$ 得 $x=\pm1$，兩者都落在 $(-\sqrt3,\sqrt3)$ 內，與定理相符。
+  <p><strong>注意</strong>：定理只保證存在，不保證唯一。本例有兩個 $c$；另一方面，若區間端點的函數值不相等，羅爾定理就不能直接用，必須改用均值定理。</p>
+</div>
 <p><strong>求遞增遞減區間的步驟：</strong>① 求 $f'(x)$ 並因式分解；② 找出 $f'(x)=0$ 的點，把數線切成幾段；③ 每段判斷 $f'$ 的正負（可代一個測試值或用「穿根法」）；④ 寫出結論。</p>
 
 <div class="box ex">
-  <span class="label">例題 4（基本）</span>
+  <span class="label">例題 6（基本）</span>
   求 $f(x)=x^3-3x^2-9x+5$ 的遞增、遞減區間。
   <details><summary>看詳解</summary><div>
     ① $f'(x)=3x^2-6x-9=3(x^2-2x-3)=3(x+1)(x-3)$。<br>
@@ -204,9 +413,32 @@
     （端點要不要包含都可以，因為單一點不影響遞增遞減；課本習慣寫閉區間。注意：兩段遞增區間不可用聯集 $\cup$ 合併寫成同一區間，因為 $f(-1)=10 \gt  -22=f(3)$。）
   </div></details>
 </div>
+<figure>
+<svg width="600" height="170" viewBox="0 0 600 170" role="img" aria-label="一階導數 f 撇 x 的正負號圖：x 小於 −1 時為正，−1 到 3 之間為負，大於 3 時為正；x 等於 −1 為極大，x 等於 3 為極小">
+  <text x="24" y="82" font-size="14" fill="#1f2933">f′</text>
+  <text x="120" y="42" font-size="14" text-anchor="middle" fill="#2e7d32">遞增 ↗</text>
+  <text x="300" y="42" font-size="14" text-anchor="middle" fill="#c0392b">遞減 ↘</text>
+  <text x="480" y="42" font-size="14" text-anchor="middle" fill="#2e7d32">遞增 ↗</text>
+  <text x="120" y="78" font-size="18" text-anchor="middle" fill="#2e7d32">+</text>
+  <text x="300" y="78" font-size="18" text-anchor="middle" fill="#c0392b">−</text>
+  <text x="480" y="78" font-size="18" text-anchor="middle" fill="#2e7d32">+</text>
+  <line x1="40" y1="90" x2="580" y2="90" stroke="#1f2933" stroke-width="1.5"/>
+  <line x1="60" y1="84" x2="60" y2="96" stroke="#1f2933" stroke-width="1.5"/>
+  <line x1="180" y1="84" x2="180" y2="96" stroke="#1f2933" stroke-width="1.5"/>
+  <line x1="420" y1="84" x2="420" y2="96" stroke="#1f2933" stroke-width="1.5"/>
+  <line x1="540" y1="84" x2="540" y2="96" stroke="#1f2933" stroke-width="1.5"/>
+  <text x="60" y="112" font-size="13" text-anchor="middle" fill="#1f2933">−3</text>
+  <text x="180" y="112" font-size="13" text-anchor="middle" fill="#1f2933">−1</text>
+  <text x="420" y="112" font-size="13" text-anchor="middle" fill="#1f2933">3</text>
+  <text x="540" y="112" font-size="13" text-anchor="middle" fill="#1f2933">5</text>
+  <text x="180" y="150" font-size="13" text-anchor="middle" fill="#1f2933">x = −1：極大</text>
+  <text x="420" y="150" font-size="13" text-anchor="middle" fill="#1f2933">x = 3：極小</text>
+</svg>
+<figcaption>圖　例題 6 的判號示意：$f'(x)=3(x+1)(x-3)$ 在 $x=-1$ 與 $x=3$ 兩處變號，所以 $f$ 在 $x=-1$ 達極大、在 $x=3$ 達極小。</figcaption>
+</figure>
 
 <div class="box ex">
-  <span class="label">例題 5（進階：由單調性求參數）</span>
+  <span class="label">例題 7（進階：由單調性求參數）</span>
   若 $f(x)=x^3+ax^2+3x+1$ 在整個實數線上都是遞增函數，求實數 $a$ 的範圍。
   <details><summary>看詳解</summary><div>
     <strong>想法：</strong>「處處遞增」⇔「$f'(x)\ge 0$ 恆成立（等號只在個別點成立）」，這是二次不等式恆成立的問題。<br>
@@ -218,7 +450,7 @@
 </div>
 
 <div class="box ex">
-  <span class="label">例題 6（進階：用單調性證明不等式）</span>
+  <span class="label">例題 8（進階：用單調性證明不等式）</span>
   證明：當 $x \gt  1$ 時，$x^3 \gt  3x-2$。
   <details><summary>看詳解</summary><div>
     <strong>想法：</strong>把不等式移成「$g(x) \gt  0$」，再看 $g$ 從哪裡出發、往哪個方向走。<br>
@@ -226,6 +458,19 @@
     ② $g'(x)=3x^2-3=3(x-1)(x+1)$，當 $x \gt  1$ 時 $g'(x) \gt  0$，所以 $g$ 在 $[1,\infty)$ 上遞增。<br>
     ③ 起點 $g(1)=1-3+2=0$。遞增函數從 $0$ 出發，所以 $x \gt  1$ 時 $g(x) \gt  g(1)=0$。證畢。<br>
     （另解：$g(x)=(x-1)^2(x+2)$，$x \gt  1$ 時兩因式皆正。兩種方法都要會，微分法在無法因式分解時特別有用。）
+  </div></details>
+</div>
+<div class="box ex">
+  <span class="label">例題 9（應用：水池水位的升降）</span>
+  某水池在開始觀察後 $t$ 小時的水位為 $h(t)=t^3-6t^2+9t+1$（公尺），$0\le t\le5$。求水位上升與下降的時段，並求這段時間內水位的最高與最低值（端點 $t=0$ 與 $t=5$ 也要算）。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>水位上升 ⇔ 水位函數的導數 $h'(t)\gt 0$，下降 ⇔ $h'(t)\lt 0$。先求導數、找臨界點，再判號。<br>
+    ① $h'(t)=3t^2-12t+9=3(t^2-4t+3)=3(t-1)(t-3)$。<br>
+    ② 臨界點 $t=1,\ 3$，把 $[0,5]$ 分成三段。<br>
+    ③ 判號：$t\in[0,1)$ 時 $(t-1)\lt 0$、$(t-3)\lt 0$，乘積為正，$h'\gt 0$，水位上升；$t\in(1,3)$ 時 $h'\lt 0$，水位下降；$t\in(3,5]$ 時 $h'\gt 0$，水位再度上升。<br>
+    ④ 水位值：$h(0)=1$，$h(1)=1-6+9+1=5$，$h(3)=27-54+27+1=1$，$h(5)=125-150+45+1=21$。<br>
+    ⑤ 最高水位是 $t=5$ 時的 $21$ 公尺，它是端點的值，不是極大值；最低水位是 $1$ 公尺，$t=0$ 與 $t=3$ 同時達到。<br>
+    <strong>檢查：</strong>$h(2)=8-24+18+1=3$，落在下降段的水位 $h(1)=5$ 與 $h(3)=1$ 之間，合理 ✓。
   </div></details>
 </div>
 
@@ -240,9 +485,59 @@
     割線斜率 $\dfrac{f(3)-f(1)}{3-1}=\dfrac{9-1}{2}=4$。令 $f'(c)=2c=4$，得 $c=2\in(1,3)$。（對二次函數，$c$ 恰為區間中點，這是拋物線的一個漂亮性質。）
   </div></details>
 </div>
+<div class="box why">
+  <span class="label">🔍 為什麼要看 $f'$ 的正負，而不是只看函數值</span>
+  <p>只比較幾個函數值，往往看不出趨勢。以 $f(x)=x^3-3x$ 為例：$f(0)=0$，$f(1)=-2$，$f(2)=2$。由這三個數字只能知道「先下降再上升」，卻不知道轉折發生在哪裡，也不知道在 $x=0.5$ 或 $x=1.5$ 時是什麼情形。</p>
+  <p>導數 $f'(x)$ 在每一點都給出「往上或往下、快或慢」的資訊。$f'(x)=3x^2-3=3(x-1)(x+1)$ 告訴我們：在 $x=-1$ 與 $x=1$ 之間 $f'\lt 0$（下坡），在兩端 $f'\gt 0$（上坡），轉折點恰在 $x=\pm1$。這就是「用導數看整條曲線」的意思。</p>
+</div>
+<div class="box ext">
+  <span class="label">延伸　寫遞增、遞減區間的規範</span>
+  <ul>
+    <li><strong>端點寫開或閉都可以</strong>：單一點的導數值不影響遞增遞減的判斷，所以 $[-1,3]$ 與 $(-1,3)$ 都可以當作遞減區間。考試時依題目或老師的習慣來寫。</li>
+    <li><strong>多段區間分開寫</strong>：若函數在 $x=c$ 附近由遞增變成遞減，兩段要分開寫，例如「遞增於 $(-\infty,c]$，遞減於 $[c,\infty)$」，不能用 $\cup$ 把兩段當成同一個區間。</li>
+    <li><strong>說明判斷方法</strong>：寫答案時最好附上 $f'$ 的因式分解與符號表，讓閱讀者看見「為什麼」，而不是只寫結論。</li>
+  </ul>
+</div>
+<div class="box why">
+  <span class="label">🔍 為什麼要用導數證明不等式，以及一套通用的做法</span>
+  <p>代數上證明不等式，常靠配方或因式分解，但有些式子看不出規律。導數提供一個系統的方法：把不等式變成一個函數恆正或恆非負的問題，再看這個函數的增減與起點。</p>
+  <p><strong>通用模板</strong>：</p>
+  <ol>
+    <li><strong>移項</strong>：把要證的不等式寫成 $g(x)\ge0$（或 $\gt0$）的形式，左邊是 $g$。</li>
+    <li><strong>找起點</strong>：求 $g$ 在區間端點或某個特殊點的值，例如 $g(1)$ 或 $g(0)$。</li>
+    <li><strong>判斷增減</strong>：求 $g'$ 並判號，找出 $g$ 的最小值位置。</li>
+    <li><strong>得出結論</strong>：若最小值非負，則 $g(x)\ge g(\text{最小值點})\ge0$，不等式成立。</li>
+  </ol>
+  <p><strong>數字例子</strong>：證明當 $x\ge0$ 時 $x^3+2\ge3x$。令 $g(x)=x^3-3x+2$，$g'(x)=3(x-1)(x+1)$。在 $[0,1]$ 上 $g'\le0$，$g$ 遞減；在 $[1,\infty)$ 上 $g'\ge0$，$g$ 遞增。所以 $x\ge0$ 時的最小值是 $g(1)=1-3+2=0$，因此 $g(x)\ge0$，不等式成立 ✓。這與例題 8 的思路相同，只是區間不同。</p>
+</div>
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>把「$f'$ 的值」當成「$f$ 的值」。</strong>$f'(2)=5$ 只表示曲線在 $x=2$ 的斜率是 $5$，不代表 $f(2)=5$。判斷遞增遞減要看 $f'$ 在整個區間內的正負。</li>
+    <li><strong>以為「$f'(c)=0$ 就一定不遞增」。</strong>$f(x)=x^3$ 的 $f'(0)=0$，但它在整個實數線上仍嚴格遞增。只有一個點的導數為零，不影響區間的遞增性。</li>
+    <li><strong>把不連續的遞增區間用 $\cup$ 合併。</strong>例題 6 中 $f(-1)=10$ 大於 $f(3)=-22$，所以不能把 $(-\infty,-1]$ 與 $[3,\infty)$ 合併寫成同一個遞增區間。</li>
+  </ul>
+</div>
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>$f'\gt 0$（區間內部）⇒ 遞增；$f'\lt 0$ ⇒ 遞減。判斷的依據是導數的正負，不是函數值本身。</li>
+    <li>求單調區間三步：因式分解 $f'$、找臨界點把數線分段、每段代入測試值判號。</li>
+    <li>均值定理 $f(x_2)-f(x_1)=f'(c)(x_2-x_1)$ 是單調性判別的理論來源。</li>
+    <li>證明不等式時，把它移成 $g(x)\gt 0$，證明 $g$ 遞增且 $g$ 在起點的值為零。</li>
+  </ol>
+</div>
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤　把 $f$ 與 $f'$ 的正負混淆</span>
+  <ul>
+    <li><strong>把函數值的正負當成增減</strong>：$f(x)\gt 0$ 表示圖形在 $x$ 軸上方，不表示遞增。以 $f(x)=x^2-1$ 為例，$x\lt 0$ 時 $f'\lt 0$（遞減），但只有 $|x|\gt 1$ 時 $f\gt 0$。</li>
+    <li><strong>切線忘了截距</strong>：把切線寫成 $y=f'(a)x$，忘記加上截距。正確寫法是 $y-f(a)=f'(a)(x-a)$。</li>
+    <li><strong>把 $f''(c)=0$ 直接當成反曲點</strong>：必須檢查 $f''$ 在 $c$ 兩側是否變號（見 Q4）。</li>
+  </ul>
+</div>
 
 <h2>三、相對極值</h2>
-<p>例題 4 的函數在 $x=-1$ 由「上坡」轉為「下坡」，那裡是一個小山頂；在 $x=3$ 由「下坡」轉為「上坡」，是一個小山谷。這些轉折點就是極值。</p>
+<p>例題 6 的函數在 $x=-1$ 由「上坡」轉為「下坡」，那裡是一個小山頂；在 $x=3$ 由「下坡」轉為「上坡」，是一個小山谷。這些轉折點就是極值。</p>
 
 <div class="box def">
   <span class="label">定義　相對極值與絕對極值</span>
@@ -283,10 +578,10 @@
 </div>
 
 <div class="box ex">
-  <span class="label">例題 7（基本）</span>
+  <span class="label">例題 10（基本）</span>
   求 $f(x)=x^3-3x^2-9x+5$ 的極大值與極小值，並用二階導數判別法驗證。
   <details><summary>看詳解</summary><div>
-    ① 由例題 4，$f'(x)=3(x+1)(x-3)$，臨界點 $x=-1,3$；$f'$ 在 $-1$ 左正右負、在 $3$ 左負右正。<br>
+    ① 由例題 6，$f'(x)=3(x+1)(x-3)$，臨界點 $x=-1,3$；$f'$ 在 $-1$ 左正右負、在 $3$ 左負右正。<br>
     ② 極大值 $f(-1)=-1-3+9+5=10$；極小值 $f(3)=27-27-27+5=-22$。<br>
     ③ 驗證：$f''(x)=6x-6$，$f''(-1)=-12 \lt  0$（極大）✔，$f''(3)=12 \gt  0$（極小）✔。
   </div></details>
@@ -331,7 +626,37 @@
 <p>上圖：$y=x^3-3x^2-9x+5$。極大點 $(-1,10)$、極小點 $(3,-22)$，綠色點是下一節要談的反曲點 $(1,-6)$，它恰好是兩極值點的中點。</p>
 
 <div class="box ex">
-  <span class="label">例題 8（進階：二階判別法失效的情形）</span>
+  <span class="label">例題 11（基本：四次函數的極值）</span>
+  求 $f(x)=x^4-8x^2+3$ 的所有極大值與極小值。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>四次函數的導數是三次式。先找出所有臨界點，再像例題 10 一樣用測試值判號。<br>
+    ① $f'(x)=4x^3-16x=4x(x^2-4)=4x(x-2)(x+2)$，臨界點 $x=-2,\ 0,\ 2$。<br>
+    ② 判號：$x=-3$ 時 $f'=4(-3)(-5)(-1)\lt 0$；$x=-1$ 時 $f'=4(-1)(-3)(1)\gt 0$；$x=1$ 時 $f'=4(1)(-1)(3)\lt 0$；$x=3$ 時 $f'=4(3)(1)(5)\gt 0$。<br>
+    ③ 由符號變化：$x=-2$ 左負右正，極小；$x=0$ 左正右負，極大；$x=2$ 左負右正，極小。<br>
+    ④ 極值：$f(-2)=16-32+3=-13$，$f(0)=3$，$f(2)=-13$。<br>
+    <strong>檢查：</strong>用二階導數 $f''(x)=12x^2-16$：$f''(-2)=32\gt 0$、$f''(0)=-16\lt 0$、$f''(2)=32\gt 0$，與判號結果一致 ✓。
+  </div></details>
+</div>
+<div class="box ext">
+  <span class="label">延伸　多項式的極值個數</span>
+  <ul>
+    <li><strong>三次函數</strong>：$f'$ 是二次式，極值個數為 $0$ 或 $2$。$f'$ 的判別式大於零時有兩個極值；等於零或小於零時沒有極值（例如 $x^3$ 與 $x^3+x$）。</li>
+    <li><strong>四次函數</strong>：$f'$ 是三次式，至少有一個實根，而極值個數只能是 $1$ 或 $3$。例題 11 的 $x^4-8x^2+3$ 有三個極值；$x^4+x$ 只有一個極值。</li>
+  </ul>
+</div>
+<div class="box why">
+  <span class="label">推導　費馬定理：極值點的導數為零</span>
+  設 $f$ 在 $c$ 處可微分，且 $f(c)$ 是一個區域極大值，即 $c$ 附近的 $x$ 都滿足 $f(x)\le f(c)$。<br>
+  當 $x\gt c$ 時，$\dfrac{f(x)-f(c)}{x-c}$ 的分子不大於零、分母為正，所以商小於等於零；取極限得 $f'(c)\le 0$。<br>
+  當 $x\lt c$ 時，分子不大於零、分母為負，商大於等於零；取極限得 $f'(c)\ge 0$。<br>
+  兩者同時成立，所以 $f'(c)=0$。極小值的情形同理。
+</div>
+<div class="box why">
+  <span class="label">推導　二階判別法的理由</span>
+  設 $f'(c)=0$ 且 $f''(c)\gt 0$。由於 $f''$ 連續，$f''$ 在 $c$ 附近為正，因此 $f'$ 在 $c$ 附近遞增。於是在 $c$ 左側 $f'\lt f'(c)=0$，在 $c$ 右側 $f'\gt 0$。所以 $f$ 在 $c$ 左側遞減、右側遞增，$f(c)$ 是極小值。$f''(c)\lt 0$ 時同理可得極大值。
+</div>
+<div class="box ex">
+  <span class="label">例題 12（進階：二階判別法失效的情形）</span>
   求 $f(x)=x^4-4x^3$ 的極值。
   <details><summary>看詳解</summary><div>
     ① $f'(x)=4x^3-12x^2=4x^2(x-3)$，臨界點 $x=0$（二重根）、$x=3$。<br>
@@ -344,7 +669,7 @@
 </div>
 
 <div class="box ex">
-  <span class="label">例題 9（進階：由極值條件求係數）</span>
+  <span class="label">例題 13（進階：由極值條件求係數）</span>
   已知 $f(x)=x^3+ax^2+bx$ 在 $x=1$ 有極值 $-2$，求 $a,b$，並判斷這是極大還是極小。
   <details><summary>看詳解</summary><div>
     <strong>想法：</strong>「在 $x=1$ 有極值 $-2$」提供兩個條件：$f'(1)=0$ 與 $f(1)=-2$。<br>
@@ -356,6 +681,41 @@
   </div></details>
 </div>
 
+<div class="box ex">
+  <span class="label">例題 14（應用：利潤最大）</span>
+  某商品的生產量為 $x$（百件，$0\le x\le10$），每日利潤為 $P(x)=-x^2+12x-20$（萬元）。問生產量為多少時利潤最大？最大利潤是多少？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>「利潤最大」就是求函數的最大值。先找臨界點，再比較端點。<br>
+    ① $P'(x)=-2x+12$，令 $P'(x)=0$ 得 $x=6$。<br>
+    ② 判號：$x\lt 6$ 時 $P'(x)\gt 0$，利潤上升；$x\gt 6$ 時 $P'(x)\lt 0$，利潤下降。所以 $x=6$ 是極大值點。<br>
+    ③ 利潤：$P(6)=-36+72-20=16$。<br>
+    ④ 端點：$P(0)=-20$，$P(10)=-100+120-20=0$，都小於 $16$。<br>
+    ⑤ 答：生產 $6$ 百件（即 $600$ 件）時利潤最大，最大利潤為 $16$ 萬元。<br>
+    <strong>檢查：</strong>$P(5)=-25+60-20=15$，$P(7)=-49+84-20=15$，都比 $P(6)=16$ 小，符合山頂的形狀。另外 $P(x)=-(x-2)(x-10)$，所以只有 $2\lt x\lt 10$ 時利潤才為正。
+  </div></details>
+</div>
+<div class="box why">
+  <span class="label">🔍 一階與二階判別法怎麼選</span>
+  <p>兩種判別法都要先找到 $f'(c)=0$ 的點，差別在於「用哪一個量判斷」。下表比較兩者的適用情形與失效情形。</p>
+  <table>
+    <tr><th>方法</th><th>判斷的量</th><th>適用情形</th><th>失效情形</th></tr>
+    <tr><td>一階判別法</td><td>$f'$ 在 $c$ 左右兩側的正負</td><td>任何臨界點都能用，包括 $f''$ 不存在或為零的點</td><td>要多算幾個測試值判號，計算量較大</td></tr>
+    <tr><td>二階判別法</td><td>$f''(c)$ 的正負</td><td>$f'(c)=0$ 且 $f''(c)\neq0$ 時，一次代入就能判斷</td><td>$f''(c)=0$ 時無結論，例如 $x^3$（不是極值）與 $x^4$（是極小）在 $x=0$ 都是 $f''=0$</td></tr>
+  </table>
+  <p><strong>實用建議</strong>：多項式題目通常先用二階判別法（計算快）；若 $f''(c)=0$，立刻改用一階判別法，不要停在「無法判斷」。兩種方法的結論必須一致，這也是檢查計算的好方法。</p>
+</div>
+<div class="box why">
+  <span class="label">🔍 從二次函數的頂點接到導數</span>
+  <p>高一學過，二次函數 $f(x)=ax^2+bx+c$（$a\ne0$）的頂點在 $x=-\dfrac{b}{2a}$。現在用導數也能得到同樣結果：$f'(x)=2ax+b$，令 $f'(x)=0$ 得 $x=-\dfrac{b}{2a}$。二次函數的 $f'$ 是一次式，它只有一個零點，而且在零點兩側變號（$a\gt0$ 時由負變正，是最低點；$a\lt0$ 時由正變負，是最高點）。所以導數方法是高一配方法的推廣，並且能用在任意次數的多項式上。</p>
+</div>
+<div class="box ext">
+  <span class="label">延伸　極值與反曲點的個數上限</span>
+  <ul>
+    <li>$n$ 次多項式的導數是 $n-1$ 次式，它最多有 $n-1$ 個實根，所以 $n$ 次多項式最多有 $n-1$ 個臨界點，因而極值最多 $n-1$ 個。例如三次函數最多兩個極值（例題 10），四次函數最多三個（例題 11 恰好三個）。</li>
+    <li>同理，$n$ 次多項式的二階導數是 $n-2$ 次式，反曲點最多 $n-2$ 個。三次函數最多一個反曲點，與第四節的性質一致。</li>
+    <li>這些只是上限。例如 $x^3+x$ 的 $f'=3x^2+1\gt0$ 沒有臨界點，所以沒有極值（見常見問題 Q5）。</li>
+  </ul>
+</div>
 <div class="box warn">
   <span class="label">⚠️ 常見錯誤</span>
   <ul>
@@ -363,6 +723,15 @@
     <li><strong>以為 $f''(c)=0$ 就不是極值。</strong>反例 $f(x)=x^4$：$f''(0)=0$，但 $f(0)=0$ 是極小值。$f''(c)=0$ 的意思是「二階判別法沒有結論」，要回去用一階判別法。</li>
     <li><strong>極值寫成 $x$ 值。</strong>題目問「極大值」要回答 $f(c)$ 的值，不是 $c$；問「極值發生在哪裡」才回答 $c$。</li>
   </ul>
+</div>
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>極值只可能發生在臨界點或區間端點；臨界點是 $f'=0$ 或 $f'$ 不存在的點。</li>
+    <li>一階判別法看 $f'$ 在該點是否變號；二階判別法看 $f''$ 的正負，若 $f''=0$ 就改用一階判別法。</li>
+    <li>極值是局部的比較，最大值是整體的比較；讀題時要分清題目問的是「極值」還是「最值」。</li>
+    <li>由條件求係數時，$f'(c)=0$ 只是必要條件，代回後一定要驗證 $f'$ 在 $c$ 確實變號。</li>
+  </ol>
 </div>
 
 <h2>四、凹向與反曲點</h2>
@@ -390,9 +759,19 @@
   $f''=(f')'$。$f'' \gt  0$ 表示 $f'$ 遞增：從左往右走，切線愈來愈陡（或由陡降變緩降），曲線不斷向上彎，因此呈 ∪ 形。
   另一個等價的看法：凹向上的曲線位於它每一條切線的<strong>上方</strong>；凹向下的曲線位於切線的下方。反曲點則是曲線「穿過」切線的地方。
 </div>
+<div class="box why">
+  <span class="label">🔍 推導：凹向上的曲線為什麼在切線上方</span>
+  <ol>
+    <li><strong>造一個差函數</strong>：設 $g(x)=f(x)-\big[f(a)+f'(a)(x-a)\big]$，它是曲線高度減去切線高度的差。</li>
+    <li><strong>起點</strong>：$g(a)=f(a)-f(a)-0=0$，切點處兩者高度相同。</li>
+    <li><strong>導數</strong>：$g'(x)=f'(x)-f'(a)$。當 $f''\gt 0$（$f'$ 遞增）時，對 $x\gt a$ 有 $f'(x)\gt f'(a)$，即 $g'(x)\gt 0$；對 $x\lt a$ 則 $g'(x)\lt 0$。</li>
+    <li><strong>結論</strong>：$x\gt a$ 時 $g$ 遞增，從 $0$ 開始往上走，所以 $g(x)\gt 0$；$x\lt a$ 時 $g$ 遞減到 $0$，所以 $g(x)\gt 0$。因此 $f(x)\gt f(a)+f'(a)(x-a)$，曲線在切線上方。</li>
+  </ol>
+  <p><strong>數字例子</strong>：$f(x)=x^2$，$a=1$，$g(x)=x^2-(2x-1)=(x-1)^2\ge0$，等號只在 $x=1$ 成立，與上面的結論一致 ✓。</p>
+</div>
 
 <div class="box ex">
-  <span class="label">例題 10（基本）</span>
+  <span class="label">例題 15（基本）</span>
   討論 $f(x)=x^3-3x^2-9x+5$ 的凹向並求反曲點。
   <details><summary>看詳解</summary><div>
     ① $f''(x)=6x-6=6(x-1)$。<br>
@@ -414,7 +793,7 @@
 </div>
 
 <div class="box ex">
-  <span class="label">例題 11（基本：四次函數）</span>
+  <span class="label">例題 16（基本：四次函數）</span>
   討論 $f(x)=x^4-6x^2+1$ 的凹向與反曲點。
   <details><summary>看詳解</summary><div>
     ① $f'(x)=4x^3-12x$，$f''(x)=12x^2-12=12(x-1)(x+1)$。<br>
@@ -424,7 +803,7 @@
 </div>
 
 <div class="box ex">
-  <span class="label">例題 12（進階：由反曲點求三次函數）</span>
+  <span class="label">例題 17（進階：由反曲點求三次函數）</span>
   $f(x)=x^3+ax^2+bx+c$ 的反曲點為 $(1,2)$，且在反曲點的切線斜率為 $-3$，求 $f(x)$。
   <details><summary>看詳解</summary><div>
     <strong>想法：</strong>三個未知數，需要三個條件：$f''(1)=0$、$f'(1)=-3$、$f(1)=2$。<br>
@@ -435,6 +814,47 @@
   </div></details>
 </div>
 
+<div class="box ex">
+  <span class="label">例題 18（應用：加速與減速）</span>
+  質點沿直線運動，$t$ 秒時的位置為 $s(t)=t^3-3t^2+4t$（公尺，$t\ge0$）。求速度 $v(t)$ 與加速度 $a(t)$，並說明何時由減速轉為加速。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>速度是位置的導數，加速度是速度的導數，也就是位置的二階導數。加速度的正負決定速度是變大還是變小；$a(t)$ 變號的時刻，就是速度的谷底，也是位置曲線凹向改變的反曲點。<br>
+    ① $v(t)=s'(t)=3t^2-6t+4$。<br>
+    ② $a(t)=v'(t)=s''(t)=6t-6=6(t-1)$。<br>
+    ③ $t\lt 1$ 時 $a(t)\lt 0$，速度下降，為減速；$t\gt 1$ 時 $a(t)\gt 0$，速度上升，為加速。<br>
+    ④ 轉折時刻 $t=1$ 秒，此時速度 $v(1)=3-6+4=1$ 公尺／秒，位置 $s(1)=1-3+4=2$ 公尺。<br>
+    <strong>檢查：</strong>$v(t)=3(t-1)^2+1\ge1$，最小值在 $t=1$，與③的判斷一致。另外 $s''$ 在 $t=1$ 變號，所以 $(1,2)$ 是位置曲線的反曲點 ✓。
+  </div></details>
+</div>
+<div class="box tip">
+  <span class="label">📌 求反曲點的三個步驟</span>
+  <ol>
+    <li><strong>解 $f''(x)=0$</strong>：找出所有可能是反曲點的 $x$ 坐標（包括 $f''$ 不存在的點）。</li>
+    <li><strong>檢查變號</strong>：在每個候選點的左右各取測試值代入 $f''$，確認正負號確實改變。沒有變號的點不是反曲點。</li>
+    <li><strong>寫出坐標</strong>：反曲點是圖形上的點，要算出 $f(c)$，寫成 $(c,f(c))$。</li>
+  </ol>
+</div>
+<div class="box why">
+  <span class="label">🔍 直觀：反曲點處曲線「穿過」它的切線</span>
+  <p>在反曲點 $(c,f(c))$ 的兩側，曲線分別位於切線的上方與下方，因此曲線會穿過切線。以 $y=x^3$ 為例：$c=0$，切線為 $y=0$（$x$ 軸）。當 $x\gt 0$ 時 $x^3\gt 0$，曲線在 $x$ 軸上方；當 $x\lt 0$ 時 $x^3\lt 0$，曲線在 $x$ 軸下方，所以曲線確實穿過切線。</p>
+  <p>相反地，極值點處曲線只「碰」切線（切線水平，曲線在兩側都在切線同一側）。這個差別可以幫助檢查：若你找到的點讓曲線不穿過切線，它就不是反曲點。</p>
+</div>
+<div class="box why">
+  <span class="label">🔍 凹向的意義：增加的速度是變快還是變慢</span>
+  <p>想像一個量隨時間增加，例如某種產品的累計銷量 $S(t)$。$S'(t)$ 是銷售速度，$S''(t)$ 則說明銷售速度是變快還是變慢：</p>
+  <ul>
+    <li>若 $S''(t)\gt0$（凹向上），銷售速度愈來愈快，曲線愈來愈陡，像剛起飛的火箭。</li>
+    <li>若 $S''(t)\lt0$（凹向下），銷售速度愈來愈慢，曲線雖然仍在上升，但愈來愈平，像接近飽和的市場。</li>
+    <li>反曲點則是「快慢的轉折」：在它之前加速，之後減速（或相反）。</li>
+  </ul>
+  <p>「增加的速度愈來愈慢」與經濟學中「邊際效益遞減」的想法相近，在數學上對應的正是凹向下的情形。這種語言在看數據與圖表時非常有用。</p>
+</div>
+<div class="box why">
+  <span class="label">推導　牛頓法的一步：用切線找零點</span>
+  設要解 $f(x)=0$，已有近似值 $x_n$。過點 $(x_n,f(x_n))$ 的切線為 $y=f(x_n)+f'(x_n)(x-x_n)$。令 $y=0$，得切線與 $x$ 軸的交點 $x=x_n-\dfrac{f(x_n)}{f'(x_n)}$，取它作為下一個近似值 $x_{n+1}$。<br>
+  例：解 $x^2-2=0$，取 $f(x)=x^2-2$，$f'(x)=2x$，則 $x_{n+1}=x_n-\dfrac{x_n^2-2}{2x_n}$。從 $x_0=1$ 出發：$x_1=\dfrac32=1.5$，$x_2=\dfrac{17}{12}\approx1.416667$，$x_3=\dfrac{577}{408}\approx1.414216$，逐步逼近 $\sqrt2\approx1.414214$。<br>
+  注意：$f'(x_n)$ 不能為零；起點離根太遠時，近似值可能不收斂。
+</div>
 <div class="box warn">
   <span class="label">⚠️ 常見錯誤</span>
   <ul>
@@ -444,8 +864,47 @@
   </ul>
 </div>
 
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>凹向看 $f''$：$f''\gt 0$ 凹向上（∪），$f''\lt 0$ 凹向下（∩）。</li>
+    <li>反曲點 $(c,f(c))$ 要求 $f''$ 在 $c$ 處變號；只有 $f''(c)=0$ 還不夠（$x^4$ 是反例）。</li>
+    <li>三次函數恰有一個反曲點 $x=-\dfrac{b}{3a}$，圖形對稱於它。</li>
+    <li>$f''$ 的正負代表「變化率的變化方向」，在物理上對應加速度的正負。</li>
+  </ol>
+</div>
+<div class="box ext">
+  <span class="label">延伸　由 $f'$ 的圖形讀出 $f$ 的性質</span>
+  <p>如果題目給的是導函數 $f'$ 的圖形，不需要知道 $f$ 的式子，也能描述 $f$ 的行為。下表把 $f'$ 圖形的特徵對應到 $f$ 的性質。</p>
+  <table>
+    <tr><th>$f'$ 的圖形</th><th>$f$ 的性質</th></tr>
+    <tr><td>圖形在 $x$ 軸上方</td><td>$f$ 遞增</td></tr>
+    <tr><td>圖形在 $x$ 軸下方</td><td>$f$ 遞減</td></tr>
+    <tr><td>圖形穿過 $x$ 軸，且由正變負</td><td>$f$ 有極大值</td></tr>
+    <tr><td>圖形穿過 $x$ 軸，且由負變正</td><td>$f$ 有極小值</td></tr>
+    <tr><td>圖形向上走（愈來愈高）</td><td>$f''\gt 0$，$f$ 凹向上</td></tr>
+    <tr><td>圖形向下走（愈來愈低）</td><td>$f''\lt 0$，$f$ 凹向下</td></tr>
+  </table>
+  <p>例如 $f'$ 的圖形在 $x=2$ 處由負變正，且在 $x=2$ 附近向上走，就可以得到 $f$ 在 $x=2$ 有極小值，且 $f$ 在該點附近凹向上。這種讀圖能力在考試的選擇題與證明題中很常見。</p>
+</div>
 <h2>五、描繪函數圖形與方程式的實根</h2>
 <p>把前面所有工具組合起來，就能畫出準確的函數圖形。</p>
+<p>為什麼要畫圖？代數式可以算出每個點的函數值，但很難一眼看出函數的山頂、谷底在哪裡，也很難看出它與 $x$ 軸交於幾點、彎曲的方向如何改變。把前面學到的導數資訊（遞增遞減、極值、凹向、反曲點）整理成一張表格，再描點連線，就能用一張圖看見整個函數的形狀。這也是後面用圖形討論實根個數的基礎。</p>
+<div class="box tip">
+  <span class="label">📌 作圖的標準步驟</span>
+  <ol>
+    <li><strong>定義域與對稱</strong>：先寫出定義域，檢查是否為偶函數或奇函數（見第五節的延伸）。</li>
+    <li><strong>截距與兩端走向</strong>：求 $x$ 截距（令 $f(x)=0$）與 $y$ 截距（令 $x=0$），並由最高次項判斷兩端的走向。</li>
+    <li><strong>求 $f'$ 與 $f''$</strong>：找出臨界點與可能的反曲點，並把導數因式分解，方便判號。</li>
+    <li><strong>作增減凹凸表</strong>：把臨界點與反曲點分開的各區間列出，每格填上 $f'$、$f''$ 的符號，以及 $f$ 的走向（↗、↘）與凹向。</li>
+    <li><strong>算出關鍵點的函數值</strong>：極值點、反曲點與截距點，寫成坐標。</li>
+    <li><strong>連線</strong>：依表格的走向與凹向，把關鍵點平滑地連起來。極值點處切線水平；反曲點處曲線穿過切線。</li>
+  </ol>
+</div>
+<div class="box why">
+  <span class="label">🔍 為什麼要先作表，而不是直接畫</span>
+  <p>直接描點很容易漏掉極值或反曲點，尤其是三次與四次函數。增減凹凸表把「哪裡上升、哪裡下降、哪裡彎曲方向改變」都逐格記下，每一段曲線的形狀都有依據。作圖時只需依表格填入的符號連線，圖形就不會出現方向錯誤。</p>
+</div>
 
 <div class="box tip">
   <span class="label">📌 描繪多項式函數圖形的步驟</span>
@@ -459,7 +918,7 @@
 </div>
 
 <div class="box ex">
-  <span class="label">例題 13（基本：完整作圖）</span>
+  <span class="label">例題 19（基本：完整作圖）</span>
   描繪 $f(x)=x^3-3x+2$ 的圖形。
   <details><summary>看詳解</summary><div>
     ① $f'(x)=3x^2-3=3(x+1)(x-1)$，臨界點 $\pm1$。極大值 $f(-1)=-1+3+2=4$，極小值 $f(1)=1-3+2=0$。<br>
@@ -517,14 +976,14 @@
   <circle cx="60.6" cy="205" r="4" fill="#2f5d8a"/>
   <text x="54" y="196" font-size="13" fill="#2f5d8a" text-anchor="end">(−2, 0)</text>
 </svg>
-<p>上圖：$y=x^3-3x+2$（藍），極大點 $(-1,4)$、極小點 $(1,0)$、反曲點 $(0,2)$；紅色虛線 $y=k$ 為例題 14 所用的水平線（圖中畫 $k=4$、$k=2$）。</p>
+<p>上圖：$y=x^3-3x+2$（藍），極大點 $(-1,4)$、極小點 $(1,0)$、反曲點 $(0,2)$；紅色虛線 $y=k$ 為例題 20 所用的水平線（圖中畫 $k=4$、$k=2$）。</p>
 
 <div class="box ex">
-  <span class="label">例題 14（進階：方程式實根個數）</span>
+  <span class="label">例題 20（進階：方程式實根個數）</span>
   討論方程式 $x^3-3x+2=k$ 的相異實根個數。
   <details><summary>看詳解</summary><div>
     <strong>想法：</strong>「方程式 $f(x)=k$ 的實根」＝「曲線 $y=f(x)$ 與水平線 $y=k$ 交點的 $x$ 坐標」。數交點比解方程式簡單得多。<br>
-    由例題 13 的圖：極大值 $4$、極小值 $0$。把水平線 $y=k$ 由上往下移動：
+    由例題 19 的圖：極大值 $4$、極小值 $0$。把水平線 $y=k$ 由上往下移動：
     <ul>
       <li>$k \gt  4$ 或 $k \lt  0$：交 1 點，1 個實根。</li>
       <li>$k=4$ 或 $k=0$：與極值點相切，交 2 點，2 個相異實根（其中一個是重根）。</li>
@@ -535,7 +994,7 @@
 </div>
 
 <div class="box ex">
-  <span class="label">例題 15（進階：四次函數作圖）</span>
+  <span class="label">例題 21（進階：四次函數作圖）</span>
   描繪 $f(x)=x^4-2x^2$ 的圖形，並求極值與反曲點。
   <details><summary>看詳解</summary><div>
     ① $f(-x)=f(x)$，偶函數，圖形對稱於 $y$ 軸，只需分析 $x\ge0$ 再對稱過去。<br>
@@ -547,6 +1006,43 @@
   </div></details>
 </div>
 
+<div class="box ex">
+  <span class="label">例題 22（綜合：三次函數完整作圖）</span>
+  描繪 $f(x)=x^3-6x^2+9x$ 的圖形，並求極值、反曲點，以及圖形與 $x$ 軸的交點。
+  <details><summary>看詳解</summary><div>
+    ① $f'(x)=3x^2-12x+9=3(x-1)(x-3)$，臨界點 $x=1,\ 3$。<br>
+    ② $f''(x)=6x-12=6(x-2)$，$f''$ 在 $x=2$ 變號，反曲點為 $(2,f(2))$。<br>
+    ③ 函數值：$f(1)=1-6+9=4$，$f(2)=8-24+18=2$，$f(3)=27-54+27=0$。<br>
+    ④ 增減凹凸表：
+    <table>
+      <tr><th>$x$</th><td>$x \lt  1$</td><td>$1$</td><td>$1 \lt  x \lt  2$</td><td>$2$</td><td>$2 \lt  x \lt  3$</td><td>$3$</td><td>$x \gt  3$</td></tr>
+      <tr><th>$f'$</th><td>$+$</td><td>$0$</td><td>$-$</td><td>$-$</td><td>$-$</td><td>$0$</td><td>$+$</td></tr>
+      <tr><th>$f''$</th><td>$-$</td><td>$-$</td><td>$-$</td><td>$0$</td><td>$+$</td><td>$+$</td><td>$+$</td></tr>
+      <tr><th>$f$</th><td>↗ 凹下</td><td>極大 $4$</td><td>↘ 凹下</td><td>反曲 $2$</td><td>↘ 凹上</td><td>極小 $0$</td><td>↗ 凹上</td></tr>
+    </table>
+    ⑤ 與 $x$ 軸交點：$f(x)=x(x-3)^2=0$，得 $x=0$ 與 $x=3$。$x=3$ 是重根，圖形在該處與 $x$ 軸相切（只碰不穿過）。<br>
+    ⑥ 端點趨勢：首項為 $x^3$，$x\to\infty$ 時 $f\to\infty$，$x\to-\infty$ 時 $f\to-\infty$。<br>
+    <strong>檢查：</strong>展開 $x(x-3)^2=x(x^2-6x+9)=x^3-6x^2+9x$，與原式相同 ✓。
+  </div></details>
+</div>
+<figure>
+<svg width="520" height="340" viewBox="0 0 520 340" role="img" aria-label="三次函數 y 等於 x 立方減 6x 平方加 9x 的圖形，極大點 (1,4)，極小點 (3,0)，反曲點 (2,2)">
+  <line x1="40" y1="202" x2="500" y2="202" stroke="#1f2933" stroke-width="1.5"/>
+  <line x1="100" y1="330" x2="100" y2="30" stroke="#1f2933" stroke-width="1.5"/>
+  <text x="482" y="196" font-size="14" fill="#1f2933">x</text>
+  <text x="106" y="40" font-size="14" fill="#1f2933">y</text>
+  <text x="88" y="218" font-size="12" fill="#5f6b7a">O</text>
+  <path d="M60,300 C193.33,-120 326.67,460 460,40" fill="none" stroke="#2f5d8a" stroke-width="2.2"/>
+  <text x="112" y="62" font-size="13" fill="#2f5d8a">y = x³ − 6x² + 9x</text>
+  <circle cx="180" cy="138" r="4" fill="#c0392b"/>
+  <text x="180" y="122" font-size="13" text-anchor="middle" fill="#c0392b">極大 (1, 4)</text>
+  <circle cx="340" cy="202" r="4" fill="#c0392b"/>
+  <text x="340" y="226" font-size="13" text-anchor="middle" fill="#c0392b">極小 (3, 0)</text>
+  <circle cx="260" cy="170" r="4" fill="#2e7d32"/>
+  <text x="270" y="160" font-size="13" fill="#2e7d32">反曲點 (2, 2)</text>
+</svg>
+<figcaption>圖　例題 22 的圖形：極大點 $(1,4)$；極小點 $(3,0)$，圖形在此與 $x$ 軸相切；反曲點 $(2,2)$。</figcaption>
+</figure>
 <div class="box ext">
   <span class="label">延伸　牛頓法：用切線逼近方程式的根</span>
   當方程式 $f(x)=0$ 無法因式分解時，可從近似值 $x_n$ 出發，作切線並求切線與 $x$ 軸的交點當作下一個近似值：
@@ -560,6 +1056,42 @@
   </div></details>
 </div>
 
+<div class="box ext">
+  <span class="label">延伸　用對稱性省下一半的功夫</span>
+  <ul>
+    <li><strong>偶函數</strong>：若 $f(-x)=f(x)$，圖形對稱於 $y$ 軸。例如 $x^4-2x^2$，只要分析 $x\ge0$，左半邊由對稱得到。</li>
+    <li><strong>奇函數</strong>：若 $f(-x)=-f(x)$，圖形對稱於原點。例如 $x^3-3x$：$f(-x)=-x^3+3x=-f(x)$ ✓，所以只要畫 $x\ge0$ 的部分，再旋轉 $180^\circ$ 得到另一半。</li>
+    <li><strong>三次函數</strong>：它對稱於反曲點（見第四節），即使不是奇函數，也可以把反曲點平移到原點後套用奇函數的結論。</li>
+  </ul>
+  <strong>作表的小技巧</strong>：先標出所有臨界點與反曲點，再補上端點與截距；若圖形對稱，只算一半的函數值即可。描點時至少要有「極值點、反曲點、與 $x$ 軸交點」三類點，圖形的骨架才不會錯。
+</div>
+<div class="box ext">
+  <span class="label">延伸　多項式圖形的兩端走向由最高次項決定</span>
+  <p>作圖時，先看最高次項 $ax^n$ 就能知道圖形兩端往哪裡去，因為當 $|x|$ 很大時，最高次項遠大於其他項。</p>
+  <ul>
+    <li><strong>奇次方、$a\gt0$</strong>（例如 $x^3$）：$x\to-\infty$ 時 $f\to-\infty$，$x\to\infty$ 時 $f\to\infty$，圖形由左下走到右上。</li>
+    <li><strong>偶次方、$a\gt0$</strong>（例如 $x^4$）：兩端都往上，圖形像碗口朝上。</li>
+    <li><strong>$a\lt0$</strong> 時整個走向上下翻轉：$-x^3$ 由左上走到右下，$-x^4$ 兩端都往下。</li>
+  </ul>
+  <p>例如 $f(x)=-x^3+3x$ 的最高次項是 $-x^3$，所以 $x\to\infty$ 時 $f\to-\infty$，$x\to-\infty$ 時 $f\to\infty$。這個判斷可以避免畫出走向相反的錯誤圖形。</p>
+</div>
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>只標出臨界點，忘了判斷凹向與反曲點。</strong>極值點的位置正確，但圖形可能在兩個極值之間改變彎曲方向，漏掉反曲點會讓曲線形狀畫錯。</li>
+    <li><strong>忘了端點與截距。</strong>作圖至少要標出 $y$ 截距與 $x$ 截距；閉區間問題則要標出端點的函數值。</li>
+    <li><strong>把極值點畫成尖角。</strong>多項式函數處處可微，極值點是平滑的最高處或最低處，不是尖角。</li>
+  </ul>
+</div>
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>作圖流程：用 $f'$ 求極值與增減，用 $f''$ 求凹向與反曲點，再補上截距與端點趨勢，列成表格後描點連線。</li>
+    <li>方程式 $f(x)=k$ 的實根個數，等於水平線 $y=k$ 與圖形的交點個數。</li>
+    <li>三次函數有三個相異實根的條件是：$k$ 介於極小值與極大值之間（不含端點）。</li>
+    <li>偶函數（$f(-x)=f(x)$）的圖形對稱於 $y$ 軸，只需畫出 $x\ge0$ 的部分。</li>
+  </ol>
+</div>
 <h2>六、絕對極值與最佳化問題</h2>
 <p>實際問題常問「最大」「最小」，而且變數有範圍限制。在閉區間上，連續函數一定有最大值與最小值（<strong>極值定理</strong>），而它們只可能出現在臨界點或端點。</p>
 
@@ -579,7 +1111,7 @@
 </div>
 
 <div class="box ex">
-  <span class="label">例題 16（基本：閉區間的最大最小值）</span>
+  <span class="label">例題 23（基本：閉區間的最大最小值）</span>
   求 $f(x)=x^3-3x^2-9x+5$ 在 $[-2,4]$ 上的最大值與最小值。
   <details><summary>看詳解</summary><div>
     ① 臨界點 $x=-1,3$，都在 $[-2,4]$ 內。<br>
@@ -589,6 +1121,51 @@
   </div></details>
 </div>
 
+<div class="box thm">
+  <span class="label">定理　極值定理（最大最小值的存在條件）</span>
+  若 $f$ 在閉區間 $[a,b]$ 上連續，則 $f$ 在 $[a,b]$ 上一定有最大值與最小值。
+</div>
+<div class="box why">
+  <span class="label">為什麼　條件缺一不可</span>
+  <ul>
+    <li><strong>區間要是閉的</strong>：$f(x)=x$ 在開區間 $(0,1)$ 上既沒有最大值也沒有最小值，因為 $x$ 可以無限接近 $0$ 或 $1$，卻永遠到不了端點。把區間改成 $[0,1]$，最小值 $0$ 與最大值 $1$ 才會出現。</li>
+    <li><strong>函數要連續</strong>：$f(x)=1/x$ 在 $(0,1]$ 上沒有最大值，因為 $x$ 愈靠近 $0$，$f$ 愈大、沒有上界。若函數在某點跳開，也可能使最大值無法達到。</li>
+  </ul>
+  <p>因此，遇到閉區間且多項式函數（處處連續）的題目，最大最小值一定存在，只需要比較臨界點與端點即可。</p>
+</div>
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤　最佳化題忘了定義域</span>
+  <ul>
+    <li><strong>忘了寫變數的範圍</strong>：例如靠牆圍籬中，若沒寫 $0\lt y\lt 50$，就不知道 $y=50$（此時 $x=0$，面積為零）是否要比較，也無法判斷臨界點是否合理。</li>
+    <li><strong>臨界點超出範圍仍然採用</strong>：課後習題 11 的無蓋盒子中，$x=\dfrac{20}{3}$ 會讓寬度變成 $10-2x=-\dfrac{10}{3}$，是負數，必須捨去。</li>
+    <li><strong>只寫數學的解，忘了回答題目</strong>：要寫出「邊長 $x=50$ 公尺、$y=25$ 公尺，最大面積 $1250$ 平方公尺」這樣的完整答句。</li>
+  </ul>
+</div>
+<div class="box tip">
+  <span class="label">📌 最佳化應用題：把文字翻成式子</span>
+  <p>最佳化應用題最難的往往不是微分，而是把文字變成式子。下表列出常見的翻譯方式，讀題時可以逐句對照。</p>
+  <table>
+    <tr><th>題目中的文字</th><th>寫成的式子</th><th>提醒</th></tr>
+    <tr><td>長與寬的和為 $20$</td><td>$x+y=20$，所以 $y=20-x$</td><td>用條件消去一個變數</td></tr>
+    <tr><td>面積為 $A$</td><td>$xy=A$</td><td>面積題常先用它消去變數</td></tr>
+    <tr><td>剪去四角邊長 $x$ 的正方形後折成盒子</td><td>底邊為 $(\text{原邊長})-2x$，高為 $x$</td><td>兩邊各剪去一次，所以減 $2x$</td></tr>
+    <tr><td>靠牆、其中一邊不需要籬笆</td><td>籬笆總長是三邊之和，例如 $x+2y=100$</td><td>靠牆那一邊不計入</td></tr>
+    <tr><td>每件售價 $p$，賣出 $q$ 件</td><td>收入 $=pq$</td><td>若價格會隨數量改變，$p$ 也要用變數表示</td></tr>
+    <tr><td>邊長必須為正</td><td>$x\gt0$，$y\gt0$</td><td>這會決定定義域</td></tr>
+    <tr><td>至多、不超過</td><td>$\le$</td><td>端點可能是答案，要比較</td></tr>
+    <tr><td>求曲線上到點 $A$ 最近的點</td><td>距離平方 $D=(x-x_A)^2+(y-y_A)^2$，再代入曲線方程式</td><td>平方後不影響最小值位置</td></tr>
+  </table>
+</div>
+<div class="box tip">
+  <span class="label">📌 應用題的五步模板（以例題 25 為例）</span>
+  <ol>
+    <li><strong>設變數</strong>：用題目中的量設變數，並畫草圖標出各邊長。例題 25 設與牆平行的邊為 $x$，與牆垂直的邊為 $y$。</li>
+    <li><strong>列條件</strong>：把題目給的限制寫成等式，例如籬笆總長 $x+2y=100$。</li>
+    <li><strong>寫目標函數</strong>：把要求最值的量用一個變數表示，例如面積 $A=(100-2y)y=100y-2y^2$。</li>
+    <li><strong>定義域與求極值</strong>：寫出變數的範圍（例如 $0\lt y\lt 50$），求臨界點並判斷，或用閉區間比較端點。</li>
+    <li><strong>回答題目</strong>：寫出最值發生時各量的值與最值本身，並附上單位。例題 25 的答句是：$x=50$ 公尺、$y=25$ 公尺時，最大面積為 $1250$ 平方公尺。</li>
+  </ol>
+</div>
 <div class="box tip">
   <span class="label">📌 最佳化應用題的步驟</span>
   ① 畫圖、設變數；② 把要最大（小）的量寫成<strong>單一變數</strong>的函數（用條件消去其他變數）；③ 寫出變數的範圍；④ 微分找臨界點，比較臨界點與端點；⑤ 回答題目問的量（含單位）。
@@ -618,7 +1195,7 @@
 <p>上圖：邊長 $12$ 的正方形鐵皮，四角剪去邊長 $x$ 的小正方形（灰色），沿虛線折起成為底邊 $12-2x$、高 $x$ 的無蓋盒子。</p>
 
 <div class="box ex">
-  <span class="label">例題 17（基本：無蓋盒子）</span>
+  <span class="label">例題 24（基本：無蓋盒子）</span>
   如上圖，一張邊長 $12$ 公分的正方形鐵皮，四角各剪去邊長 $x$ 公分的正方形後折成無蓋盒子。$x$ 為多少時容積最大？最大容積是多少？
   <details><summary>看詳解</summary><div>
     ① 盒子底面是邊長 $12-2x$ 的正方形，高 $x$：$V(x)=x(12-2x)^2$。<br>
@@ -629,9 +1206,36 @@
     答：剪去邊長 $2$ 公分時容積最大，最大容積 $128$ 立方公分。
   </div></details>
 </div>
+<div class="box ex">
+  <span class="label">例題 25（應用：靠牆圍籬的最大面積）</span>
+  用 $100$ 公尺長的籬笆圍一塊矩形菜園，其中一邊靠著牆壁，靠牆那邊不需要籬笆（籬笆只用在另外三邊）。設與牆平行的邊長為 $x$，與牆垂直的兩邊各長 $y$。問 $x,y$ 為多少時菜園面積最大？最大面積是多少？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先把條件寫成方程式，把面積用單一變數表示，再求最大值。<br>
+    ① 條件：籬笆總長 $x+2y=100$，所以 $x=100-2y$。<br>
+    ② 面積：$A=xy=(100-2y)y=100y-2y^2$。<br>
+    ③ 範圍：$x\gt 0$ 且 $y\gt 0$，即 $0\lt y\lt 50$。<br>
+    ④ 微分：$A'(y)=100-4y$，令 $A'=0$ 得 $y=25$，$x=100-50=50$。<br>
+    ⑤ 判號：$y\lt 25$ 時 $A'\gt 0$，$y\gt 25$ 時 $A'\lt 0$，所以 $y=25$ 是最大值點。<br>
+    ⑥ 最大面積：$A=50\times25=1250$ 平方公尺。<br>
+    <strong>檢查：</strong>取 $y=24$，$x=52$，$A=52\times24=1248\lt 1250$ ✓；取 $y=26$，$x=48$，$A=48\times26=1248$ ✓（與 $y=25$ 對稱）。
+  </div></details>
+</div>
 
 <div class="box ex">
-  <span class="label">例題 18（進階：曲線上的最近點）</span>
+  <span class="label">例題 26（逆向：由最小值求參數）</span>
+  已知 $f(x)=x^3-3x+a$ 在閉區間 $[0,2]$ 上的最小值為 $0$，求常數 $a$，並求此時的最大值。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>閉區間上最值的候選點是臨界點與端點。把每個候選點的值用 $a$ 表示，再令最小值等於 $0$ 解出 $a$。<br>
+    ① $f'(x)=3x^2-3=3(x-1)(x+1)$，在 $[0,2]$ 內的臨界點只有 $x=1$（$x=-1$ 不在區間內）。<br>
+    ② 候選點的值：$f(0)=a$，$f(1)=1-3+a=a-2$，$f(2)=8-6+a=a+2$。<br>
+    ③ 三者中最小的是 $a-2$，所以 $a-2=0$，得 $a=2$。<br>
+    ④ 此時最大值為 $f(2)=a+2=4$。<br>
+    <strong>檢查：</strong>$a=2$ 時 $f(x)=x^3-3x+2=(x-1)^2(x+2)$，在 $[0,2]$ 上 $f(x)\ge0$，且 $f(1)=0$，確實是最小值 ✓。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 27（進階：曲線上的最近點）</span>
   求拋物線 $y=x^2$ 上與點 $A(0,3)$ 距離最近的點，以及最近距離。
   <details><summary>看詳解</summary><div>
     <strong>想法：</strong>距離有根號不好微分；距離最小 ⇔ 距離的平方最小，所以改求平方。<br>
@@ -644,7 +1248,7 @@
 </div>
 
 <div class="box ex">
-  <span class="label">例題 19（挑戰：球的內接圓柱）</span>
+  <span class="label">例題 28（挑戰：球的內接圓柱）</span>
   半徑為 $3$ 的球內接一個直圓柱，求圓柱的最大體積。
   <details><summary>看詳解</summary><div>
     <strong>想法：</strong>畫通過球心的截面：圓柱的截面是內接於半徑 $3$ 的圓的矩形，寬 $2r$、高 $h$，對角線是直徑 $6$。<br>
@@ -659,7 +1263,7 @@
 <div class="box warn">
   <span class="label">⚠️ 常見錯誤</span>
   <ul>
-    <li><strong>忘了比較端點。</strong>閉區間上的最大最小值可能在端點（例題 16 改成 $[-2,6]$ 的情形）。正確：臨界點與端點全部代入比較。</li>
+    <li><strong>忘了比較端點。</strong>閉區間上的最大最小值可能在端點（例題 23 改成 $[-2,6]$ 的情形）。正確：臨界點與端點全部代入比較。</li>
     <li><strong>沒寫變數範圍，或範圍外的臨界點也拿來用。</strong>例如習題中的盒子問題，臨界點 $x=\dfrac{20}{3}$ 讓邊長變負，必須捨去。</li>
     <li><strong>答非所問。</strong>題目問「最大容積」，只回答 $x=2$ 是不夠的。</li>
   </ul>
@@ -674,8 +1278,176 @@
     ② $f(x)=x^{10}$，$f'(1)=10$。取 $a=1$、$h=0.01$：$(1.01)^{10}\approx1+10(0.01)=1.1$。（真值 $1.10462\cdots$，誤差來自忽略的 $h^2$ 項。）
   </div></details>
 </div>
-
-<h2>七、隨堂練習</h2>
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>閉區間最值：臨界點與端點全部代入，取最大與最小，不必判斷每個臨界點的型態。</li>
+    <li>最佳化應用題的核心是「寫出單一變數的函數，並寫出定義域」，之後依例題 23 的流程微分、比較。</li>
+    <li>定義域的端點通常不是答案，但它們必須參與比較；例如靠牆圍籬中 $y=0$ 與 $y=50$ 的面積都是 $0$。</li>
+    <li>逆向題（已知最值求參數）要把各候選點的值用參數表示，再依題意比較列式。</li>
+  </ol>
+</div>
+<h2>七、題型整理</h2>
+<p>做題時先判斷題目屬於哪一類，再套用對應的步驟。下表把本課的題型、判斷線索、做法與對應例題整理在一起，遇到題目時可以對照查找。</p>
+<div class="box tip">
+  <span class="label">📌 題型整理表</span>
+  <table>
+    <tr><th>題型</th><th>判斷線索</th><th>步驟</th><th>對應例題</th></tr>
+    <tr><td>在某點的切線／法線</td><td>題目說「在 $x=a$ 處」或「在點 $P$」</td><td>代入求 $f(a)$、$f'(a)$，套用點斜式</td><td>1</td></tr>
+    <tr><td>過某點的切線</td><td>給定的點不一定在曲線上</td><td>設切點 $(t,f(t))$，代入該點解 $t$</td><td>4</td></tr>
+    <tr><td>已知斜率求切線</td><td>題目給出切線的斜率</td><td>解 $f'(x)=$ 斜率 求切點，再寫切線</td><td>5</td></tr>
+    <tr><td>已知切線反求常數</td><td>給出切線方程式，要求參數</td><td>斜率相同，且切點同時在兩條線上，列兩式</td><td>2</td></tr>
+    <tr><td>變化率、瞬時速度</td><td>題目問「當下」的速度或變化快慢</td><td>求導數後代入該時刻</td><td>3、18</td></tr>
+    <tr><td>遞增遞減區間</td><td>要求「區間」或「單調」</td><td>因式分解 $f'$，找臨界點，分段判號</td><td>6、9</td></tr>
+    <tr><td>由單調性求參數</td><td>「在整個實數線上遞增」</td><td>$f'\ge0$ 恆成立，用判別式</td><td>7</td></tr>
+    <tr><td>證明不等式</td><td>「證明 $\ldots\gt\ldots$」</td><td>移項成 $g(x)\gt0$，證明 $g$ 遞增且 $g$ 的起點為零</td><td>8</td></tr>
+    <tr><td>求極大與極小值</td><td>「求極值」，或問最大利潤、最大面積（無範圍限制）</td><td>求臨界點，判 $f'$ 變號或用 $f''$</td><td>10、11、12、14</td></tr>
+    <tr><td>由極值條件求係數</td><td>已知「在 $x=c$ 有極值」</td><td>列 $f'(c)=0$ 與其他條件，最後驗證變號</td><td>13</td></tr>
+    <tr><td>凹向與反曲點</td><td>「凹向」「反曲點」「凹凸區間」</td><td>求 $f''$，找 $f''=0$ 的點，檢查是否變號</td><td>15、16、17、18</td></tr>
+    <tr><td>描繪函數圖形</td><td>「畫圖」「描繪」「作表」</td><td>依 $f'$、$f''$、截距與端點列增減凹凸表</td><td>19、21、22</td></tr>
+    <tr><td>方程式的實根個數</td><td>「有幾個實根」「有三個相異實根」</td><td>把方程式改寫成 $f(x)=k$，比較 $k$ 與極值</td><td>20</td></tr>
+    <tr><td>閉區間最大與最小值</td><td>變數有範圍，例如 $[a,b]$</td><td>臨界點與端點全部代入比較</td><td>23</td></tr>
+    <tr><td>最佳化應用題</td><td>題目文字描述「怎麼做最省」「面積最大」</td><td>畫圖、設變數、寫出函數與定義域、微分、比較</td><td>24、25、28</td></tr>
+    <tr><td>由最值求參數</td><td>已知最大或最小值，求未知數</td><td>把候選點的值用參數表示，依題意列式</td><td>26</td></tr>
+    <tr><td>最近點與距離</td><td>求曲線上到某點最近的點</td><td>改求距離平方的最小值，最後再開根號</td><td>27</td></tr>
+  </table>
+</div>
+<div class="box ext">
+  <span class="label">延伸　題型速查表</span>
+  <table>
+    <tr><th>題型</th><th>第一步</th><th>常見陷阱</th></tr>
+    <tr><td>切線與法線</td><td>寫出切點 $(a,f(a))$ 與斜率 $f'(a)$</td><td>切點不在曲線上時，要先設出切點（見 Q7）</td></tr>
+    <tr><td>遞增遞減與參數範圍</td><td>$f'$ 為二次式時，用判別式判斷 $f'$ 是否恆正或恆負</td><td>等號是否可以取到要檢查（見習題 13）</td></tr>
+    <tr><td>極值判定</td><td>求 $f'=0$ 的點與 $f'$ 不存在的點，列出臨界點</td><td>只看 $f'=0$，沒有檢查變號（見 Q1）</td></tr>
+    <tr><td>反曲點與凹向</td><td>解 $f''=0$，再檢查變號</td><td>$f''=0$ 不等於反曲點（見 Q4）</td></tr>
+    <tr><td>作圖</td><td>依作圖步驟作增減凹凸表</td><td>忘了檢查兩端的走向</td></tr>
+    <tr><td>閉區間最值</td><td>取區間內的臨界點，再加上兩個端點一起比較</td><td>只比較極值，忘了端點（見例題 23 的注意）</td></tr>
+    <tr><td>最佳化應用題</td><td>把條件寫成方程式，消去一個變數，寫出定義域</td><td>忘了定義域，或沒有寫出完整的答句</td></tr>
+    <tr><td>證明不等式</td><td>移項成 $g(x)\ge0$，求 $g$ 的最小值</td><td>只檢查一個點，沒有證明在整個區間都成立（見例題 8）</td></tr>
+    <tr><td>方程式實根個數</td><td>把方程式寫成 $g(x)=-k$，畫出 $g$ 的增減與極值</td><td>忘了比較極值的正負與 $-k$ 的位置（見習題 12）</td></tr>
+  </table>
+</div>
+<div class="box tip">
+  <span class="label">📌 解題檢查清單（每題做完都問一次）</span>
+  <ol>
+    <li>題目問的是「在某點」還是「過某點」？切點是已知還是要設出來？</li>
+    <li>導數算對了嗎？可以用一個簡單的數字（例如 $x=0$ 或 $x=1$）代入，看結果是否合理。</li>
+    <li>判號時用的測試值，是否真的落在所討論的區間內？</li>
+    <li>有範圍限制（閉區間、定義域、長度為正）嗎？臨界點超出範圍時是否已捨去？</li>
+    <li>閉區間或端點題，端點有沒有代入比較？</li>
+    <li>答案是否回答了題目問的量，並附上單位或區間寫法？</li>
+    <li>最後把答案代回原式或用二階導數驗證一次。</li>
+  </ol>
+</div>
+<h2>八、常見問題與解答</h2>
+<p>整理學生常問的幾個問題，每題都附上理由，方便自己對照。</p>
+<div class="box tip">
+  <span class="label">Q1　$f'(c)=0$ 一定是極值嗎？</span>
+  <p><strong>不一定。</strong>$f'(c)=0$ 只說明切線在 $c$ 處是水平的，它可能是山頂、谷底，也可能只是路過的平坦點。$f(x)=x^3$ 在 $x=0$ 有 $f'(0)=0$，但函數在 $0$ 兩側都遞增，所以不是極值。判斷的標準是 $f'$ 在 $c$ 兩側是否變號。</p>
+</div>
+<div class="box tip">
+  <span class="label">Q2　什麼時候要檢查端點？</span>
+  <p><strong>只要題目給了範圍，就要檢查端點。</strong>閉區間 $[a,b]$ 的最大與最小值，可能恰好在端點達到，例如例題 23 中改成 $[-2,6]$ 時，最大值就變成端點 $f(6)=59$。另外，求極值的題目若沒有範圍，就不必看端點，只需看臨界點。</p>
+</div>
+<div class="box tip">
+  <span class="label">Q3　測試值要選哪一個？</span>
+  <p>選區間內容易計算的數，例如整數或 $\pm1$、$\pm2$。要避開臨界點本身，因為臨界點的導數是零，無法判斷正負。若區間是 $(1,3)$，選 $x=2$ 就很方便；若區間是 $(-\infty,-1)$，選 $x=-2$ 即可。</p>
+</div>
+<div class="box tip">
+  <span class="label">Q4　$f''(c)=0$ 的點一定是反曲點嗎？</span>
+  <p><strong>不一定。</strong>必須 $f''$ 在 $c$ 兩側變號。$f(x)=x^4$ 在 $x=0$ 時 $f''(0)=0$，但 $f''(x)=12x^2\ge0$ 不變號，圖形在 $x=0$ 仍凹向上，所以原點不是反曲點。</p>
+</div>
+<div class="box tip">
+  <span class="label">Q5　三次函數一定有極值嗎？</span>
+  <p><strong>不一定。</strong>三次函數的導數是二次式，若判別式小於等於零，導數就不變號，函數沒有極值。例如 $f(x)=x^3+x$ 的 $f'(x)=3x^2+1\gt 0$，它處處遞增，沒有極大與極小值。只有 $f'$ 有兩個不同的實根時，三次函數才有一個極大與一個極小。</p>
+</div>
+<div class="box tip">
+  <span class="label">Q6　為什麼最佳化題要先寫定義域？</span>
+  <p>因為實際的量受到限制：長度不能是負數，數量不能是分數的負值，面積不能為零才有意義。定義域決定了候選點有哪些，也決定了端點要不要比較。沒有定義域，就無法保證找到的是真正可行的最佳解。</p>
+</div>
+<div class="box tip">
+  <span class="label">Q7　看到「過點 $A$ 的切線」，可以直接代入 $A$ 嗎？</span>
+  <p>不可以直接用 $A$ 的坐標當作切點。$A$ 不一定在曲線上，即使在，過 $A$ 的切線也可能不只一條。正確做法是設切點 $(t,f(t))$，用切線經過 $A$ 解出 $t$，再逐一寫出切線（參見例題 4）。</p>
+</div>
+<div class="box tip">
+  <span class="label">Q8　為什麼要學二階導數？一階不是已經夠了嗎？</span>
+  <p>一階導數能判斷增減與極值，但不能告訴我們曲線「彎曲的方向」。凹向、反曲點與加速度的正負都需要二階導數。例如例題 18 的位置函數，只看速度（一階）無法知道速度何時開始回升，必須看加速度（二階）。</p>
+</div>
+<div class="box tip">
+  <span class="label">Q9　極值一定發生在 $f'(c)=0$ 的點嗎？</span>
+  <p><strong>不一定。</strong>極值也可能發生在 $f'$ 不存在的點。$f(x)=|x|$ 在 $x=0$ 有最小值 $0$，但 $f'(0)$ 不存在（左導數為 $-1$，右導數為 $1$）。所以找臨界點時，要同時檢查 $f'=0$ 的點，以及定義域內 $f'$ 不存在的點（例如尖點、折點）。</p>
+</div>
+<div class="box tip">
+  <span class="label">Q10　遞增遞減與凹向有關係嗎？</span>
+  <p><strong>沒有直接的關係。</strong>增減只看 $f'$ 的正負，凹向只看 $f''$ 的正負。$f(x)=x^2$ 在 $x\lt 0$ 時遞減，但處處凹向上（$f''=2\gt 0$）；$f(x)=-x^2$ 在 $x\gt 0$ 時遞減，且處處凹向下。兩個性質要分開判斷，不能互相推論。</p>
+</div>
+<div class="box tip">
+  <span class="label">Q11　反曲點一定在水平切線上嗎？</span>
+  <p><strong>不一定。</strong>反曲點的切線可以是斜的。$f(x)=x^3+x$ 的 $f'(x)=3x^2+1\gt 0$，在 $x=0$ 沒有水平切線；但 $f''(x)=6x$ 在 $x=0$ 變號，所以 $(0,0)$ 是反曲點，切線斜率為 $1$。</p>
+</div>
+<div class="box tip">
+  <span class="label">Q12　作圖後如何檢查？</span>
+  <p>依序核對：(1) 極值點與反曲點是否都在圖上；(2) 圖形的遞增、遞減與凹向，是否與增減凹凸表的符號一致；(3) 與 $x$ 軸的交點代回函數，值是否為零；(4) 兩端的走向是否符合最高次項（見延伸）。只要其中一項不符，就要回頭重算。</p>
+</div>
+<div class="box tip">
+  <span class="label">Q13　切線方程式可以直接寫成 $y=f'(a)x$ 嗎？</span>
+  <p><strong>不可以，除非切線過原點。</strong>切線的一般形式是 $y-f(a)=f'(a)(x-a)$。例如 $f(x)=x^2$ 在 $a=1$ 處，斜率為 $2$，切點為 $(1,1)$，切線是 $y=2x-1$。若寫成 $y=2x$，代入 $x=1$ 得 $y=2\neq1$，這條直線並不經過切點。</p>
+</div>
+<div class="box tip">
+  <span class="label">Q14　$f(x)\gt 0$ 與 $f'(x)\gt 0$ 有什麼不同？</span>
+  <p>前者是圖形在 $x$ 軸上方，後者是函數遞增，兩者沒有關係。以 $f(x)=x^2-1$ 為例：$f(x)\gt 0$ 只在 $|x|\gt 1$ 時成立；$f'(x)=2x\lt 0$ 則在 $x\lt 0$ 時成立，也就是 $f$ 在 $x\lt 0$ 遞減。閱讀題目時，先分清楚問的是「函數值的正負」還是「增減」。</p>
+</div>
+<div class="box tip">
+  <span class="label">Q15　為什麼要把 $f'$ 因式分解？</span>
+  <p>因為判號要看每個因式的正負。$f'(x)=3x^2-12x+9$ 展開後看不出臨界點，但 $3(x-1)(x-3)$ 可以直接得到 $x=1,3$，再分段判號。若不分解，只能用公式或代入許多測試值，容易出錯。</p>
+</div>
+<div class="box tip">
+  <span class="label">Q16　閉區間的端點需要用 $f'=0$ 判斷嗎？</span>
+  <p><strong>不需要。</strong>端點不一定有 $f'=0$。以 $f(x)=x$ 在 $[0,1]$ 上為例，$x=0$ 是最小值點，但 $f'(0)=1\neq0$。閉區間的最值題只要把區間內的臨界點與兩個端點放在一起比較即可，不需要討論端點的極值性質。</p>
+</div>
+<div class="box tip">
+  <span class="label">Q17　極值點與反曲點有什麼區別？</span>
+  <table>
+    <tr><th></th><th>極值點</th><th>反曲點</th></tr>
+    <tr><td>判斷的量</td><td>$f'$ 是否變號</td><td>$f''$ 是否變號</td></tr>
+    <tr><td>切線</td><td>水平（若可微分）</td><td>斜率不一定為零</td></tr>
+    <tr><td>圖形</td><td>在該點由上升變為下降，或相反</td><td>凹向改變，曲線穿過切線</td></tr>
+  </table>
+</div>
+<div class="box tip">
+  <span class="label">Q18　只用一階導數，能判斷凹向嗎？</span>
+  <p><strong>不能。</strong>凹向只由 $f''$ 決定。以 $f(x)=x^3$ 為例，$f'(x)=3x^2\ge0$，所以 $f$ 在整個實數線上遞增；但 $f''(x)=6x$ 在 $x=0$ 變號，凹向在 $x=0$ 改變。因此增減與凹向必須分別用 $f'$ 與 $f''$ 判斷。</p>
+</div>
+<div class="box tip">
+  <span class="label">Q19　什麼時候不能用配方，而要用導數？</span>
+  <p>二次函數可以配方找頂點，但三次以上的多項式通常沒有這種簡單的形式。例如 $f(x)=x^4-4x^3$ 無法直接配方，但求出 $f'(x)=4x^2(x-3)$ 後，就能找出臨界點 $x=0,3$，再判號。導數方法不依賴函數的次數，是處理一般多項式的通用工具。</p>
+</div>
+<div class="box tip">
+  <span class="label">📌 學習建議：先練好三件事</span>
+  <ul>
+    <li><strong>熟練求導與因式分解</strong>：本課大多數題目的關鍵都在導數的符號，導數算錯，後面全部錯。</li>
+    <li><strong>每次判號都用測試值驗證</strong>：尤其是端點與分段點附近，取一個容易計算的數代入即可。</li>
+    <li><strong>用另一種方法檢查</strong>：例如一階與二階判別法互相驗證，或把最後的答案代回原式。兩種方法的結論必須一致。</li>
+  </ul>
+</div>
+<h2>九、重點整理</h2>
+<div class="box tip">
+  <span class="label">📌 重點一覽表</span>
+  <table>
+    <tr><th>要做的事</th><th>工具</th><th>重點</th></tr>
+    <tr><td>切線／法線</td><td>$y-f(a)=f'(a)(x-a)$；法線斜率 $-\dfrac{1}{f'(a)}$</td><td>「過點」要先設切點 $(t,f(t))$</td></tr>
+    <tr><td>瞬時變化率</td><td>$f'(a)$ 是割線斜率的極限</td><td>位置的導數是速度，速度的導數是加速度</td></tr>
+    <tr><td>遞增／遞減</td><td>$f' \gt  0$ 遞增，$f' \lt  0$ 遞減（由均值定理得到）</td><td>可用來求單調區間，也可以證明不等式</td></tr>
+    <tr><td>相對極值</td><td>$f'(c)=0$ 且 $f'$ 變號；或 $f''(c)\neq0$</td><td>$f'(c)=0$ 不保證極值（$x^3$ 是反例）</td></tr>
+    <tr><td>凹向／反曲點</td><td>$f'' \gt  0$ 凹向上，$f'' \lt  0$ 凹向下</td><td>反曲點要 $f''$ 變號（$x^4$ 是反例）</td></tr>
+    <tr><td>三次函數</td><td>反曲點 $x=-\dfrac{b}{3a}$</td><td>圖形對稱於反曲點</td></tr>
+    <tr><td>實根個數</td><td>$f(x)=k$ 的實根 ⇔ $y=f(x)$ 與 $y=k$ 的交點</td><td>三相異根 ⇔ 極小值 $\lt$ $k$ $\lt$ 極大值</td></tr>
+    <tr><td>閉區間最大與最小值</td><td>比較臨界點與端點</td><td>極大值不一定是最大值</td></tr>
+    <tr><td>最佳化應用</td><td>單一變數的函數 ＋ 定義域 ＋ 微分</td><td>答案要回答題目問的量，並附上單位</td></tr>
+  </table>
+  <p>微分讓我們從「整體函數」得到「每一點的變化率」。下一課要學的<strong>積分</strong>正好反過來：從每一點的變化率（或高度）累加回整體的量，例如面積；而連接兩者的「微積分基本定理」會告訴我們，積分其實就是微分的逆運算。</p>
+</div>
+<h2>十、隨堂練習</h2>
 <ol class="practice">
   <li>求曲線 $y=x^3-x$ 在 $x=2$ 處的切線方程式。<div class="answer-space"></div></li>
   <li>求 $f(x)=2x^3-3x^2-12x+1$ 的遞增、遞減區間。<div class="answer-space"></div></li>
@@ -685,19 +1457,28 @@
   <li>周長為 $20$ 的矩形，面積最大是多少？<div class="answer-space"></div></li>
   <li>若方程式 $x^3-3x-k=0$ 有三個相異實根，求 $k$ 的範圍。<div class="answer-space"></div></li>
   <li>若 $f(x)=x^3+ax^2+bx$ 在 $x=-1$ 與 $x=3$ 有極值，求 $a,b$。<div class="answer-space"></div></li>
+  <li>求曲線 $y=x^2+3x$ 在 $x=-1$ 處的法線方程式。<div class="answer-space"></div></li>
+  <li>求 $f(x)=x^3-4x$ 在 $[-2,2]$ 上的最大值與最小值。<div class="answer-space"></div></li>
+  <li>求 $f(x)=x^4-6x^2$ 的凹向區間與反曲點。<div class="answer-space"></div></li>
+  <li>已知 $f(x)=x^3-3x^2+ax$ 在 $x=1$ 有極值，求 $a$。<div class="answer-space"></div></li>
+  <li>求 $k$，使方程式 $x^3-6x^2+9x+k=0$ 恰有兩個相異實根。<div class="answer-space"></div></li>
 </ol>
 <details><summary>隨堂練習答案</summary><div>
   1. $f(2)=6$，$f'(x)=3x^2-1$，$f'(2)=11$；切線 $y-6=11(x-2)$，即 $y=11x-16$。<br>
   2. $f'(x)=6x^2-6x-12=6(x-2)(x+1)$；遞增 $(-\infty,-1]$、$[2,\infty)$，遞減 $[-1,2]$。<br>
   3. 極大值 $f(-1)=-2-3+12+1=8$；極小值 $f(2)=16-12-24+1=-19$。<br>
-  4. $f''(x)=6x-12$，$x=2$ 時為 $0$ 且變號；$f(2)=8-24+5=-11$，反曲點 $(2,-11)$；$x \lt  2$ 凹向下，$x \gt  2$ 凹向上。<br>
-  5. $f'(x)=3(x-1)(x+1)$，區間內臨界點 $x=1$。$f(0)=0$、$f(1)=-2$、$f(2)=2$；最大值 $2$，最小值 $-2$。<br>
-  6. 設長 $x$、寬 $10-x$，$A=10x-x^2$，$A'=10-2x=0\Rightarrow x=5$，最大面積 $25$（正方形）。<br>
-  7. 改寫成 $x^3-3x=k$。$g(x)=x^3-3x$ 極大值 $g(-1)=2$、極小值 $g(1)=-2$，所以 $-2 \lt  k \lt  2$。<br>
-  8. $f'(x)=3x^2+2ax+b$ 的兩根為 $-1,3$：兩根和 $2=-\dfrac{2a}{3}\Rightarrow a=-3$；兩根積 $-3=\dfrac b3\Rightarrow b=-9$。（驗證：$f'=3(x+1)(x-3)$ 兩根處都變號 ✔）
+  4. $f''(x)=6x-12$，$x=2$ 時為 $0$ 且變號；$f(2)=8-24+5=-11$，反曲點 $(2,-11)$；$x\lt 2$ 凹向下，$x\gt 2$ 凹向上。<br>
+  5. $f'(x)=3(x-1)(x+1)$，區間內的臨界點為 $x=1$。$f(0)=0$、$f(1)=-2$、$f(2)=2$；最大值 $2$（$x=2$），最小值 $-2$（$x=1$）。<br>
+  6. 設長為 $x$、寬為 $10-x$，$A=10x-x^2$，$A'=10-2x=0\Rightarrow x=5$，最大面積 $25$（正方形）。<br>
+  7. 改寫成 $x^3-3x=k$。$g(x)=x^3-3x$ 的極大值 $g(-1)=2$、極小值 $g(1)=-2$，所以 $-2\lt k\lt 2$。<br>
+  8. $f'(x)=3x^2+2ax+b$ 的兩根為 $-1,3$：兩根和 $2=-\dfrac{2a}{3}\Rightarrow a=-3$；兩根積 $-3=\dfrac b3\Rightarrow b=-9$。（驗證：$f'=3(x+1)(x-3)$，兩根處都變號 ✔）<br>
+  9. $f(-1)=1-3=-2$，$f'(x)=2x+3$，$f'(-1)=1$。法線斜率為 $-1$，法線 $y+2=-(x+1)$，即 $y=-x-3$。<br>
+  10. $f'(x)=3x^2-4=0\Rightarrow x=\pm\dfrac{2}{\sqrt3}\approx\pm1.155$，都在 $[-2,2]$ 內。$f(\pm2)=0$；$f\!\left(\dfrac{2}{\sqrt3}\right)=-\dfrac{16\sqrt3}{9}\approx-3.079$，$f\!\left(-\dfrac{2}{\sqrt3}\right)=\dfrac{16\sqrt3}{9}\approx3.079$。最大值 $\dfrac{16\sqrt3}{9}$（在 $x=-\dfrac{2}{\sqrt3}$），最小值 $-\dfrac{16\sqrt3}{9}$（在 $x=\dfrac{2}{\sqrt3}$）。<br>
+  11. $f'(x)=4x^3-12x$，$f''(x)=12x^2-12=12(x-1)(x+1)$。$-1\lt x\lt 1$ 時 $f''\lt 0$，凹向下；$|x|\gt 1$ 時 $f''\gt 0$，凹向上。反曲點為 $(1,-5)$ 與 $(-1,-5)$（$f(\pm1)=1-6=-5$）。<br>
+  12. $f'(x)=3x^2-6x+a$，由 $f'(1)=0$ 得 $a=3$；但此時 $f'(x)=3(x-1)^2\ge0$，$f'$ 在 $x=1$ 不變號，$x=1$ 不是極值點。所以不存在這樣的 $a$。<br>
+  13. 方程式等價於 $f(x)=-k$，其中 $f(x)=x^3-6x^2+9x$ 的極大值為 $f(1)=4$、極小值為 $f(3)=0$。恰有兩個相異實根 ⇔ $-k=4$ 或 $-k=0$ ⇔ $k=-4$ 或 $k=0$。檢查：$k=0$ 時 $x(x-3)^2=0$，根為 $0,3$；$k=-4$ 時 $(x-1)^2(x-4)=0$，根為 $1,4$ ✓。
 </div></details>
-
-<h2>八、課後習題</h2>
+<h2>十一、課後習題</h2>
 <p><strong>基礎題</strong></p>
 <ol class="practice">
   <li>求曲線 $y=x^2-4x+1$ 在點 $(3,-2)$ 的切線與法線方程式。</li>
@@ -705,49 +1486,54 @@
   <li>求 $f(x)=-x^3+3x^2+1$ 的凹向與反曲點。</li>
   <li>求 $f(x)=x^4-4x^3+10$ 的極值。</li>
   <li>求 $f(x)=2x^3-9x^2+12x$ 在 $[0,3]$ 上的最大值與最小值。</li>
+  <li>求曲線 $y=x^3-6x$ 在 $x=-1$ 處的切線方程式。</li>
+  <li>求 $f(x)=x^3-3x^2$ 的極大值與極小值。</li>
+  <li>求 $f(x)=x^3-3x^2+3x+1$ 的遞增遞減區間，並說明它有沒有極值。</li>
 </ol>
 <p><strong>進階題</strong></p>
-<ol class="practice" start="6">
+<ol class="practice" start="9">
   <li>過點 $(0,-2)$ 作曲線 $y=x^3$ 的切線，求切線方程式。</li>
   <li>設 $f(x)=x^3-3ax^2+3$，且 $f$ 的極大值與極小值相差 $32$，求 $a$。</li>
   <li>長 $16$、寬 $10$ 的矩形紙板，四角剪去邊長 $x$ 的正方形後折成無蓋盒子，求最大容積。</li>
   <li>若方程式 $2x^3-3x^2-12x+k=0$ 有三個相異實根，求 $k$ 的範圍。</li>
+  <li>求 $f(x)=x^3+3x^2+ax$ 在整個實數線上都是遞增函數時，$a$ 的範圍。</li>
+  <li>求 $f(x)=x^4-2x^3$ 的反曲點。</li>
+  <li>$f(x)=x^3+ax^2+bx+1$ 在 $x=-1$ 有極大值 $6$，求 $a,b$，並求 $f$ 的極小值。</li>
+  <li>證明 $f(x)=x^3-3x^2+3x$ 在整個實數線上遞增，並求它唯一的反曲點坐標。</li>
 </ol>
 <p><strong>挑戰題</strong></p>
-<ol class="practice" start="10">
+<ol class="practice" start="17">
   <li>證明：對所有實數 $x$，$x^4-4x+3\ge0$，並指出等號成立的條件。</li>
   <li>拋物線 $y=4-x^2$ 與 $x$ 軸所圍區域內，作一個底邊在 $x$ 軸上的內接矩形，求矩形面積的最大值。</li>
   <li>三次函數 $f(x)=x^3+ax^2+bx+c$ 在 $x=0$ 有極大值 $1$，且反曲點的 $x$ 坐標為 $1$，求 $a,b,c$ 與 $f$ 的極小值。</li>
+  <li>直圓錐的底半徑為 $4$、高為 $6$，底面朝下放置。在圓錐內作一個直圓柱，使其底面落在圓錐的底面上，上底面的圓周與圓錐側面相接。求圓柱體積的最大值，並求此時圓柱的半徑與高。</li>
+  <li>證明：當 $x\gt 0$ 時 $x+\dfrac4x\ge4$，並指出等號成立的 $x$ 值。</li>
+  <li>求 $f(x)=x^3-3x$ 在閉區間 $[-2,3]$ 上的最大值與最小值。</li>
 </ol>
 <details><summary>課後習題答案</summary><div>
   1. $f'(x)=2x-4$，$f'(3)=2$。切線 $y+2=2(x-3)$，即 $y=2x-8$；法線斜率 $-\dfrac12$，$y+2=-\dfrac12(x-3)$，即 $y=-\dfrac12x-\dfrac12$。<br>
   2. $f'(x)=3(x-2)(x+2)$；遞增 $(-\infty,-2]$、$[2,\infty)$，遞減 $[-2,2]$；極大值 $f(-2)=16$，極小值 $f(2)=-16$。<br>
-  3. $f''(x)=-6x+6$；$x \lt  1$ 凹向上，$x \gt  1$ 凹向下；反曲點 $(1,3)$。<br>
-  4. $f'(x)=4x^2(x-3)$；$x=0$ 兩側 $f' \lt  0$ 不變號，非極值；$x=3$ 左負右正，極小值 $f(3)=81-108+10=-17$；無極大值。<br>
+  3. $f''(x)=-6x+6$；$x\lt 1$ 凹向上，$x\gt 1$ 凹向下；反曲點 $(1,3)$。<br>
+  4. $f'(x)=4x^2(x-3)$；$x=0$ 兩側 $f'\lt 0$ 不變號，不是極值；$x=3$ 左負右正，極小值 $f(3)=81-108+10=-17$；無極大值。<br>
   5. $f'(x)=6(x-1)(x-2)$。$f(0)=0$、$f(1)=5$、$f(2)=4$、$f(3)=9$；最大值 $9$（$x=3$），最小值 $0$（$x=0$）。<br>
-  6. 切點 $(t,t^3)$，切線 $y=3t^2x-2t^3$；代入 $(0,-2)$：$-2t^3=-2$，$t=1$。切線 $y=3x-2$（只有一條）。<br>
-  7. $f'(x)=3x(x-2a)$，需 $a\neq0$ 才有兩個極值。$f(0)=3$，$f(2a)=8a^3-12a^3+3=3-4a^3$，相差 $|4a^3|=32$，$|a|^3=8$，$a=\pm2$。<br>
-  8. $V=x(16-2x)(10-2x)=4x^3-52x^2+160x$，$0 \lt  x \lt  5$；$V'=12x^2-104x+160=4(3x-20)(x-2)$，$x=\dfrac{20}3$ 不在範圍內捨去，$x=2$ 時最大，$V(2)=2\cdot12\cdot6=144$。<br>
-  9. 改寫成 $2x^3-3x^2-12x=-k$。$g(x)=2x^3-3x^2-12x$，$g'=6(x-2)(x+1)$，極大值 $g(-1)=7$、極小值 $g(2)=-20$。需 $-20 \lt  -k \lt  7$，即 $-7 \lt  k \lt  20$。<br>
-  10. 令 $f(x)=x^4-4x+3$，$f'(x)=4x^3-4=4(x-1)(x^2+x+1)$，$x^2+x+1 \gt  0$，所以 $f'$ 在 $x=1$ 由負變正，$f(1)=0$ 是最小值，故 $f(x)\ge0$，等號成立於 $x=1$。（亦可分解 $f(x)=(x-1)^2(x^2+2x+3)$。）<br>
-  11. 設右上頂點 $(x,4-x^2)$，$0 \lt  x \lt  2$，$A=2x(4-x^2)=8x-2x^3$；$A'=8-6x^2=0\Rightarrow x=\dfrac{2}{\sqrt3}$；$A=\dfrac{4}{\sqrt3}\cdot\dfrac83=\dfrac{32\sqrt3}{9}$。<br>
-  12. $f(0)=c=1$；$f'(0)=b=0$；反曲點 $x=-\dfrac a3=1\Rightarrow a=-3$。$f(x)=x^3-3x^2+1$，$f'=3x(x-2)$，$f''(0)=-6 \lt  0$ 確為極大；極小值 $f(2)=8-12+1=-3$。
+  6. $f(-1)=-1+6=5$，$f'(x)=3x^2-6$，$f'(-1)=-3$。切線 $y-5=-3(x+1)$，即 $y=-3x+2$。檢查：代入 $x=-1$ 得 $y=5$ ✓。<br>
+  7. $f'(x)=3x^2-6x=3x(x-2)$，$f''(x)=6x-6$。$f''(0)=-6\lt 0$，極大值 $f(0)=0$；$f''(2)=6\gt 0$，極小值 $f(2)=8-12=-4$。<br>
+  8. $f'(x)=3x^2-6x+3=3(x-1)^2\ge0$，等號只在 $x=1$ 成立，所以 $f$ 在全體實數上遞增。$f'$ 不變號，因此沒有極值。（$f(x)=(x-1)^3+2$ 也可看出這一點。）<br>
+  9. 設切點 $(t,t^3)$，斜率 $3t^2$，切線 $y-t^3=3t^2(x-t)$，整理得 $y=3t^2x-2t^3$。代入 $(0,-2)$ 得 $-2=-2t^3$，$t=1$（實根只有一個）。切線為 $y=3x-2$，只有一條。<br>
+  10. $f'(x)=3x(x-2a)$，需 $a\ne0$ 才有兩個極值。$f(0)=3$，$f(2a)=8a^3-12a^3+3=3-4a^3$，兩者相差 $|4a^3|=32$，$|a|^3=8$，所以 $a=\pm2$。<br>
+  11. $V=x(16-2x)(10-2x)=4x^3-52x^2+160x$，$0\lt x\lt 5$；$V'=12x^2-104x+160=4(3x-20)(x-2)$。$x=\dfrac{20}{3}$ 不在範圍內，捨去；$x=2$ 時最大，$V(2)=2\cdot12\cdot6=144$。<br>
+  12. 改寫成 $2x^3-3x^2-12x=-k$。$g(x)=2x^3-3x^2-12x$，$g'=6(x-2)(x+1)$，極大值 $g(-1)=7$、極小值 $g(2)=-20$。需 $-20\lt -k\lt 7$，即 $-7\lt k\lt 20$。<br>
+  13. $f'(x)=3x^2+6x+a\ge0$ 對所有 $x$ 成立，判別式 $36-12a\le0$，得 $a\ge3$。檢查：$a=3$ 時 $f'=3(x+1)^2\ge0$，仍然遞增，所以等號可以取。<br>
+  14. $f''(x)=12x^2-12x=12x(x-1)$。$f''$ 在 $x=0$ 與 $x=1$ 變號，反曲點為 $(0,0)$ 與 $(1,-1)$（$f(1)=1-2=-1$）。<br>
+  15. 由 $f'(-1)=0$：$3-2a+b=0$；由 $f(-1)=6$：$-1+a-b+1=6$，即 $a-b=6$。解得 $a=-3$、$b=-9$。此時 $f'(x)=3(x+1)(x-3)$，$x=3$ 為極小點，$f(3)=27-27-27+1=-26$。檢查：$f''(-1)=-12\lt 0$，確為極大。<br>
+  16. $f'(x)=3x^2-6x+3=3(x-1)^2\ge0$，所以遞增（等號只在 $x=1$）。$f''(x)=6x-6$ 在 $x=1$ 變號，反曲點為 $(1,1)$（$f(1)=1-3+3=1$）。<br>
+  17. 令 $f(x)=x^4-4x+3$，$f'(x)=4x^3-4=4(x-1)(x^2+x+1)$，且 $x^2+x+1\gt 0$，所以 $f'$ 在 $x=1$ 由負變正，$f(1)=0$ 為最小值，故 $f(x)\ge0$，等號成立於 $x=1$。（亦可分解 $f(x)=(x-1)^2(x^2+2x+3)$。）<br>
+  18. 設右上頂點為 $(x,4-x^2)$，$0\lt x\lt 2$，面積 $A=2x(4-x^2)=8x-2x^3$；$A'=8-6x^2=0\Rightarrow x=\dfrac{2}{\sqrt3}$；$A=\dfrac{4}{\sqrt3}\cdot\dfrac83=\dfrac{32\sqrt3}{9}$。<br>
+  19. $f(0)=c=1$；$f'(0)=b=0$；反曲點 $x=-\dfrac a3=1\Rightarrow a=-3$。$f(x)=x^3-3x^2+1$，$f'=3x(x-2)$，$f''(0)=-6\lt 0$ 確為極大；極小值 $f(2)=8-12+1=-3$。<br>
+  20. 設圓柱半徑為 $r$、高為 $h$。過錐軸的截面是底為 $8$、高為 $6$ 的等腰三角形，由相似三角形得 $\dfrac{6-h}{6}=\dfrac{r}{4}$，所以 $h=6-\dfrac32r$，$0\lt r\lt 4$。$V=\pi r^2h=\pi\left(6r^2-\dfrac32r^3\right)$，$V'=\pi\left(12r-\dfrac92r^2\right)=0\Rightarrow r=\dfrac83$，此時 $h=2$。$V\left(\dfrac83\right)=\dfrac{128\pi}{9}$；$r\to0$ 或 $r\to4$ 時 $V\to0$。答：最大體積 $\dfrac{128\pi}{9}$ 立方單位，此時半徑 $\dfrac83$、高 $2$。<br>
+  21. 令 $f(x)=x+\dfrac4x$，$x\gt 0$。$f'(x)=1-\dfrac{4}{x^2}=\dfrac{x^2-4}{x^2}$；$0\lt x\lt 2$ 時 $f'\lt 0$，$x\gt 2$ 時 $f'\gt 0$，故 $x=2$ 為最小值點，$f(2)=4$。因此 $x+\dfrac4x\ge4$，等號成立於 $x=2$。檢查：$x=1$ 與 $x=4$ 時的值都是 $5$，大於 $4$ ✓。<br>
+  22. $f'(x)=3(x-1)(x+1)$；候選點 $x=-2,-1,1,3$ 的值分別為 $f(-2)=-2$、$f(-1)=2$、$f(1)=-2$、$f(3)=18$。最大值 $18$（$x=3$），最小值 $-2$（$x=-2$ 與 $x=1$ 同時達到）。
 </div></details>
-
-<h2>九、重點整理</h2>
-<div class="box tip">
-  <table>
-    <tr><th>要做的事</th><th>工具</th><th>重點</th></tr>
-    <tr><td>切線／法線</td><td>$y-f(a)=f'(a)(x-a)$</td><td>「過點」要先設切點 $(t,f(t))$</td></tr>
-    <tr><td>遞增／遞減</td><td>$f' \gt  0$／$f' \lt  0$</td><td>可用來證明不等式</td></tr>
-    <tr><td>相對極值</td><td>$f'(c)=0$ 且 $f'$ 變號；或 $f''(c)\neq0$</td><td>$f'(c)=0$ 不保證極值（$x^3$）</td></tr>
-    <tr><td>凹向／反曲點</td><td>$f'' \gt  0$ 凹向上，$f'' \lt  0$ 凹向下</td><td>反曲點要 $f''$ 變號（$x^4$ 反例）</td></tr>
-    <tr><td>三次函數</td><td>反曲點 $x=-\dfrac{b}{3a}$</td><td>圖形對稱於反曲點</td></tr>
-    <tr><td>實根個數</td><td>$f(x)=k$ ⇔ $y=f(x)$ 與 $y=k$ 交點</td><td>三相異根 ⇔ 極小值 $\lt $ $k$ $\lt $ 極大值</td></tr>
-    <tr><td>閉區間最大最小值</td><td>比較臨界點與端點</td><td>極大值不一定是最大值</td></tr>
-  </table>
-  <p>微分讓我們從「整體函數」得到「每一點的變化率」。下一課要學的<strong>積分</strong>正好反過來：從每一點的變化率（或高度）累加回整體的量，例如面積；而連接兩者的「微積分基本定理」會告訴我們，積分其實就是微分的逆運算。</p>
-</div>
 
 <footer class="lesson">
   <a href="lesson_8_導數與微分.html">← 上一課：導數與微分</a>
