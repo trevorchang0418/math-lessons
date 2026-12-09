@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>國中一年級｜第 11 課 統計圖表與資料分析</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">國中一年級</a> › 第 11 課</nav>
+
+<header class="lesson">
+  <div class="tag">國中一年級・第 11 課</div>
+  <h1>統計圖表與資料分析</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>能將雜亂的原始資料整理成次數分配表，並依資料特性選用與繪製長條圖、折線圖、圓形圖與次數分配直方圖／折線圖。</li>
+    <li>熟練圓形圖中「數量、百分比、扇形圓心角」之間的換算，以及分組資料的組距、組界與組中點概念。</li>
+    <li>理解<strong>算術平均數</strong>、<strong>中位數</strong>與<strong>眾數</strong>的定義、計算方式與數線上的直觀意義，能由原始資料與次數分配表正確求出這三個統計量。</li>
+    <li>能分析極端值對不同統計量的影響，依實際情境選出最具代表性的統計量，並看懂常見統計圖表的誤導陷阱。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li><strong>第 2 課〈整數的四則運算〉與第 5 課〈分數的運算〉</strong>：熟練正負數加減、分數與小數的互換，以及百分比（$1\%=\dfrac{1}{100}=0.01$）的計算。</li>
+    <li><strong>第 6 課〈一元一次方程式〉</strong>：能由平均數或總數量的條件設未知數列式，反推缺漏的資料值。</li>
+    <li><strong>第 9 課〈比與比例式〉</strong>：理解部分占全體的比例關係，用於圓形圖圓心角與各組百分比的換算。</li>
+    <li><strong>第 10 課〈一元一次不等式〉</strong>：能處理「平均數至少達到某分數」或「中位數落在某區間」的範圍問題。</li>
+  </ul>
+</div>
+
+<p><strong>這一課在學什麼？為什麼要學？</strong></p>
+<p>我們每天都活在大量的「資料（Data）」裡：段考發下來時，老師會公布全班的平均分數與各分數區間的人數分布；氣象預報用折線圖呈現一週氣溫變化；新聞媒體常報導「台灣受僱員工月薪平均數約 5 萬多元，但中位數只有 4 萬多元」；飲料店老闆則要看哪一種口味賣得最多來決定進貨量。</p>
+<p>如果只把幾十筆、甚至幾萬筆原始數字攤在眼前，人的大腦根本無法一眼看出規律。<strong>統計學</strong>做的事情可以分成三個步驟：第一，把原始資料<strong>整理</strong>成表格；第二，畫成<strong>統計圖表</strong>讓人一眼看懂結構與趨勢；第三，用少數幾個關鍵數字（<strong>統計量</strong>，如平均數、中位數、眾數）濃縮整筆資料的核心特徵。學好這一課，不只是為了應付考試，更是培養你在資訊爆炸的時代「讀懂數字、不被圖表話術誤導」的關鍵能力！</p>
+
+<h2>一、資料的整理與常見統計圖表</h2>
+<p>假設班上要舉辦期末同樂會，導師調查全班 $40$ 位同學「最喜歡的社團活動」（每人限選一項），黑板上寫滿了 $40$ 個零散的投票結果：籃球、羽球、籃球、音樂、桌球、美術……這樣雜亂的紀錄稱為<strong>原始資料</strong>。</p>
+<p>為了看清各項目的票數，我們先用畫「正」字的方式計數，整理成<strong>次數分配表</strong>（又稱統計表）：</p>
+
+<table>
+  <tr><th>社團項目</th><th>籃球</th><th>羽球</th><th>桌球</th><th>音樂</th><th>美術</th><th>合計</th></tr>
+  <tr><th>人數（次數）</th><td>$12$</td><td>$10$</td><td>$8$</td><td>$6$</td><td>$4$</td><td>$40$</td></tr>
+  <tr><th>占全班百分比</th><td>$30\%$</td><td>$25\%$</td><td>$20\%$</td><td>$15\%$</td><td>$10\%$</td><td>$100\%$</td></tr>
+</table>
+
+<p>有了表格後，若想讓觀眾在三秒內看懂「誰最多、誰最少」或「各項占全部的比例」，我們會把表格畫成<strong>統計圖</strong>。國中階段最基礎的三種統計圖分別是<strong>長條圖</strong>、<strong>折線圖</strong>與<strong>圓形圖</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義　三種常見的統計圖表</span>
+  <ul>
+    <li><strong>長條圖（Bar Chart）</strong>：以等寬的長條高度（或長度）表示各「類別」的數量，長條之間留有空隙。<strong>最適合比較不同類別之間的數量多寡</strong>（例如各社團人數、各班捐款金額）。</li>
+    <li><strong>折線圖（Line Chart）</strong>：將不同時間點（或連續順序）對應的數值描點後，再用線段依序連接起來。<strong>最適合觀察資料隨時間變化的趨勢與增減幅度</strong>（例如每月氣溫、每日股價、歷次段考成績）。</li>
+    <li><strong>圓形圖（Pie Chart）</strong>：以整個圓代表全體（$100\%$），依各項目所占比例將圓分割成不同大小的扇形。<strong>最適合呈現各部分占整體的比例關係</strong>（例如家庭支出分配、投票得票率）。</li>
+  </ul>
+</div>
+
+<p>以下我們分別以「某班 $40$ 人最喜歡社團人數」畫出長條圖，以及「某市 $1$ 月至 $6$ 月平均氣溫」畫出折線圖，觀察它們的讀圖方式：</p>
+
+<svg width="540" height="250" viewBox="0 0 540 250" role="img" aria-label="某班 40 人最喜歡社團人數長條圖：籃球 12 人、羽球 10 人、桌球 8 人、音樂 6 人、美術 4 人">
+  <text x="270" y="22" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2933">某班 40 人最喜歡社團人數長條圖</text>
+  <!-- Grid lines & Y axis labels (y=210 is 0, 12px per person -> 14 is y=42) -->
+  <g stroke="#e4e1d8" stroke-width="1">
+    <line x1="70" y1="186" x2="500" y2="186"/>
+    <line x1="70" y1="162" x2="500" y2="162"/>
+    <line x1="70" y1="138" x2="500" y2="138"/>
+    <line x1="70" y1="114" x2="500" y2="114"/>
+    <line x1="70" y1="90" x2="500" y2="90"/>
+    <line x1="70" y1="66" x2="500" y2="66"/>
+    <line x1="70" y1="42" x2="500" y2="42"/>
+  </g>
+  <line x1="70" y1="36" x2="70" y2="210" stroke="#1f2933" stroke-width="1.8"/>
+  <line x1="70" y1="210" x2="505" y2="210" stroke="#1f2933" stroke-width="1.8"/>
+  <g font-size="12" text-anchor="end" fill="#5f6b7a">
+    <text x="62" y="214">0</text>
+    <text x="62" y="190">2</text>
+    <text x="62" y="166">4</text>
+    <text x="62" y="142">6</text>
+    <text x="62" y="118">8</text>
+    <text x="62" y="94">10</text>
+    <text x="62" y="70">12</text>
+    <text x="62" y="46">14</text>
+  </g>
+  <text x="26" y="128" font-size="12" fill="#1f2933" text-anchor="middle">人數</text>
+  <text x="26" y="144" font-size="12" fill="#1f2933" text-anchor="middle">(人)</text>
+  <!-- Bars: width=46, centers at 120, 200, 280, 360, 440 -->
+  <rect x="97" y="66" width="46" height="144" fill="#2f5d8a" rx="2"/>
+  <text x="120" y="60" font-size="13" font-weight="700" text-anchor="middle" fill="#2f5d8a">12</text>
+  <rect x="177" y="90" width="46" height="120" fill="#4b83b4" rx="2"/>
+  <text x="200" y="84" font-size="13" font-weight="700" text-anchor="middle" fill="#2f5d8a">10</text>
+  <rect x="257" y="114" width="46" height="96" fill="#3c8c74" rx="2"/>
+  <text x="280" y="108" font-size="13" font-weight="700" text-anchor="middle" fill="#3c8c74">8</text>
+  <rect x="337" y="138" width="46" height="72" fill="#d98a2b" rx="2"/>
+  <text x="360" y="132" font-size="13" font-weight="700" text-anchor="middle" fill="#b36d19">6</text>
+  <rect x="417" y="162" width="46" height="48" fill="#c0564b" rx="2"/>
+  <text x="440" y="156" font-size="13" font-weight="700" text-anchor="middle" fill="#c0564b">4</text>
+  <!-- X labels -->
+  <g font-size="13" text-anchor="middle" fill="#1f2933">
+    <text x="120" y="232">籃球</text>
+    <text x="200" y="232">羽球</text>
+    <text x="280" y="232">桌球</text>
+    <text x="360" y="232">音樂</text>
+    <text x="440" y="232">美術</text>
+  </g>
+</svg>
+
+<svg width="540" height="250" viewBox="0 0 540 250" role="img" aria-label="某市 1 月至 6 月平均氣溫折線圖：1月16度、2月17度、3月20度、4月24度、5月27度、6月30度">
+  <text x="270" y="22" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2933">某市 1 月至 6 月平均氣溫折線圖</text>
+  <!-- Y axis: 0 at y=210, break at y=192..203, 15°C at y=185 to 35°C at y=45 (7px per degree) -->
+  <g stroke="#e4e1d8" stroke-width="1">
+    <line x1="70" y1="185" x2="500" y2="185"/>
+    <line x1="70" y1="150" x2="500" y2="150"/>
+    <line x1="70" y1="115" x2="500" y2="115"/>
+    <line x1="70" y1="80" x2="500" y2="80"/>
+    <line x1="70" y1="45" x2="500" y2="45"/>
+  </g>
+  <line x1="70" y1="36" x2="70" y2="192" stroke="#1f2933" stroke-width="1.8"/>
+  <polyline points="70,192 64,195 76,199 70,203 70,210" fill="none" stroke="#1f2933" stroke-width="1.8"/>
+  <line x1="70" y1="210" x2="505" y2="210" stroke="#1f2933" stroke-width="1.8"/>
+  <g font-size="12" text-anchor="end" fill="#5f6b7a">
+    <text x="62" y="214">0</text>
+    <text x="62" y="189">15</text>
+    <text x="62" y="154">20</text>
+    <text x="62" y="119">25</text>
+    <text x="62" y="84">30</text>
+    <text x="62" y="49">35</text>
+  </g>
+  <text x="26" y="120" font-size="12" fill="#1f2933" text-anchor="middle">氣溫</text>
+  <text x="26" y="136" font-size="12" fill="#1f2933" text-anchor="middle">(°C)</text>
+  <polyline points="110,178 180,171 250,150 320,122 390,101 460,80" fill="none" stroke="#2f5d8a" stroke-width="2.5"/>
+  <g fill="#2f5d8a">
+    <circle cx="110" cy="178" r="4.5"/><text x="110" y="168" font-size="12" font-weight="700" text-anchor="middle">16°C</text>
+    <circle cx="180" cy="171" r="4.5"/><text x="180" y="161" font-size="12" font-weight="700" text-anchor="middle">17°C</text>
+    <circle cx="250" cy="150" r="4.5"/><text x="250" y="140" font-size="12" font-weight="700" text-anchor="middle">20°C</text>
+    <circle cx="320" cy="122" r="4.5"/><text x="320" y="112" font-size="12" font-weight="700" text-anchor="middle">24°C</text>
+    <circle cx="390" cy="101" r="4.5"/><text x="390" y="91" font-size="12" font-weight="700" text-anchor="middle">27°C</text>
+    <circle cx="460" cy="80" r="4.5"/><text x="460" y="70" font-size="12" font-weight="700" text-anchor="middle">30°C</text>
+  </g>
+  <g font-size="13" text-anchor="middle" fill="#1f2933">
+    <text x="110" y="232">1月</text>
+    <text x="180" y="232">2月</text>
+    <text x="250" y="232">3月</text>
+    <text x="320" y="232">4月</text>
+    <text x="390" y="232">5月</text>
+    <text x="460" y="232">6月</text>
+  </g>
+</svg>
+
+<p>注意折線圖縱軸下方的鋸齒符號「$\approx$」（省略記號）：因為 $1$ 月到 $6$ 月的氣溫都在 $16^\circ\mathrm{C}$ 以上，若從 $0^\circ\mathrm{C}$ 開始等距畫，圖表下半部會是一大片空白，所以用省略記號把 $0^\circ\mathrm{C}$ 到 $15^\circ\mathrm{C}$ 壓縮起來，讓變化更清楚。但閱讀有省略記號的圖表時，一定要留意實際數值，不要被視覺高度誤導！</p>
+
+<p>接下來看<strong>圓形圖</strong>。要畫圓形圖，核心計算就是把「數量」換算成「百分比」與「扇形圓心角」。</p>
+
+<div class="box thm">
+  <span class="label">公式　圓形圖的百分比與圓心角換算</span>
+  設全部資料的總數量為 $N$，某一項目的數量為 $a$，則：
+  $$\text{該項百分比} = \frac{a}{N} \times 100\%$$
+  $$\text{該項扇形圓心角} = 360^\circ \times \frac{a}{N} = 360^\circ \times \text{該項百分比}$$
+  反過來，若已知扇形圓心角為 $\theta^\circ$，則：
+  $$\text{該項百分比} = \frac{\theta}{360} \times 100\%，\qquad \text{該項數量 } a = N \times \frac{\theta}{360}$$
+  <strong>速算口訣</strong>：$1\%$ 對應 $3.6^\circ$（例如 $10\%=36^\circ$、$25\%=90^\circ$、$50\%=180^\circ$）。
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼 $1\%$ 剛好是 $3.6^\circ$？又為什麼不能隨便互換圖表？</span>
+  <p>一個完整的圓周角是 $360^\circ$，而「全體」就是 $100\%$。把 $360^\circ$ 平分成 $100$ 等分，每一等分（也就是 $1\%$）的圓心角就是：
+  $$\frac{360^\circ}{100} = 3.6^\circ$$
+  由於扇形面積與其圓心角成正比，所以圓心角占 $360^\circ$ 的幾分之幾，扇形面積就占整個圓的幾分之幾！</p>
+  <p>至於為什麼不能隨便互換圖表？例如「社團人數」的五個類別沒有先後時間順序，如果硬畫成折線圖，把籃球和羽球連成一條線，線段上升或下降根本沒有意義；反過來，如果想呈現「$1$ 月到 $6$ 月氣溫變化」，畫成圓形圖把氣溫加起來當 $100\%$ 也毫無道理。<strong>選圖表前，先問自己：我要比大小（長條圖）、看時間趨勢（折線圖），還是看占整體的比例（圓形圖）？</strong></p>
+</div>
+
+<p>將前面「某班 $40$ 人最喜歡社團」的資料畫成圓形圖如下（通常由 12 點鐘方向起，依順時針方向由大到小排列各扇形）：</p>
+
+<svg width="520" height="260" viewBox="0 0 520 260" role="img" aria-label="某班 40 人最喜歡社團圓形圖：籃球 30%（108度）、羽球 25%（90度）、桌球 20%（72度）、音樂 15%（54度）、美術 10%（36度）">
+  <text x="260" y="20" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2933">某班 40 人最喜歡社團圓形圖</text>
+  <!-- Pie centered at (150, 130), r=100 -->
+  <path d="M 150 130 L 150.0 30.0 A 100 100 0 0 1 245.1 160.9 Z" fill="#2f5d8a" stroke="#fff" stroke-width="1.5"/>
+  <path d="M 150 130 L 245.1 160.9 A 100 100 0 0 1 119.1 225.1 Z" fill="#4b83b4" stroke="#fff" stroke-width="1.5"/>
+  <path d="M 150 130 L 119.1 225.1 A 100 100 0 0 1 50.0 130.0 Z" fill="#3c8c74" stroke="#fff" stroke-width="1.5"/>
+  <path d="M 150 130 L 50.0 130.0 A 100 100 0 0 1 91.2 49.1 Z" fill="#d98a2b" stroke="#fff" stroke-width="1.5"/>
+  <path d="M 150 130 L 91.2 49.1 A 100 100 0 0 1 150.0 30.0 Z" fill="#c0564b" stroke="#fff" stroke-width="1.5"/>
+  <!-- Sector labels -->
+  <g font-size="12" font-weight="700" text-anchor="middle" fill="#fff">
+    <text x="202.6" y="95">30%</text>
+    <text x="179.5" y="191">25%</text>
+    <text x="97.4" y="172">20%</text>
+    <text x="92.1" y="104">15%</text>
+    <text x="129.9" y="72">10%</text>
+  </g>
+  <!-- Legend on the right -->
+  <g font-size="14" fill="#1f2933">
+    <rect x="290" y="56" width="16" height="16" fill="#2f5d8a" rx="2"/><text x="316" y="70">籃球：12 人（30%，108°）</text>
+    <rect x="290" y="90" width="16" height="16" fill="#4b83b4" rx="2"/><text x="316" y="104">羽球：10 人（25%，90°）</text>
+    <rect x="290" y="124" width="16" height="16" fill="#3c8c74" rx="2"/><text x="316" y="138">桌球：8 人（20%，72°）</text>
+    <rect x="290" y="158" width="16" height="16" fill="#d98a2b" rx="2"/><text x="316" y="172">音樂：6 人（15%，54°）</text>
+    <rect x="290" y="192" width="16" height="16" fill="#c0564b" rx="2"/><text x="316" y="206">美術：4 人（10%，36°）</text>
+  </g>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 1（圓形圖的正推與反推）</span>
+  某國中調查七年級全體學生上學的交通方式，繪製成圓形圖，已知「走路」占 $25\%$、「騎腳踏車」的圓心角為 $126^\circ$、「搭公車」的有 $90$ 人，「家長接送」占 $15\%$（沒有其他交通方式）。請回答下列問題：<br>
+  (1)「騎腳踏車」占全體的百分之多少？<br>
+  (2)「搭公車」的圓心角是多少度？<br>
+  (3) 該校七年級共有多少位學生？「走路」的有多少人？
+  <details><summary>看詳解</summary><div>
+    <strong>解題想法</strong>：看到圓形圖題目，先把所有項目統一成「百分比」或「圓心角」，再由已知人數的那一項反推全體總人數。<br>
+    (1) 圓周角為 $360^\circ$，「騎腳踏車」占全體的：
+    $$\frac{126^\circ}{360^\circ} \times 100\% = \frac{7}{20} \times 100\% = 35\%$$
+    （也可以用 $1\%=3.6^\circ$ 速算：$126 \div 3.6 = 35$，所以是 $35\%$。）<br>
+    (2) 所有項目的百分比總和必為 $100\%$，因此「搭公車」所占百分比為：
+    $$100\% - 25\% - 35\% - 15\% = 25\%$$
+    對應的圓心角為：
+    $$360^\circ \times 25\% = 360^\circ \times \frac{1}{4} = 90^\circ$$
+    (3) 設七年級全體共有 $x$ 人。因為「搭公車」占 $25\%$ 且有 $90$ 人，列式：
+    $$x \times 25\% = 90 \implies x \times \frac{1}{4} = 90 \implies x = 360\text{（人）}$$
+    「走路」也占 $25\%$，所以走路的人數為 $360 \times 25\% = 90$ 人。<br>
+    <strong>答</strong>：(1) $35\%$　(2) $90^\circ$　(3) 全體 $360$ 人，走路 $90$ 人。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（折線圖判讀與成長率計算）</span>
+  參考上方「某市 $1$ 月至 $6$ 月平均氣溫折線圖」（$1$ 月至 $6$ 月分別為 $16^\circ\mathrm{C}, 17^\circ\mathrm{C}, 20^\circ\mathrm{C}, 24^\circ\mathrm{C}, 27^\circ\mathrm{C}, 30^\circ\mathrm{C}$），請回答：<br>
+  (1) 哪兩個相鄰月份之間，氣溫上升幅度最大？上升了幾度？在圖形上有什麼視覺特徵？<br>
+  (2) $6$ 月的平均氣溫比 $3$ 月上升了百分之多少？
+  <details><summary>看詳解</summary><div>
+    <strong>解題想法</strong>：折線圖中，線段越「陡峭」代表變化幅度越大；問「$A$ 比 $B$ 上升了百分之多少」，分母一定要放基準量 $B$。<br>
+    (1) 計算各相鄰月份的溫差：
+    <ul>
+      <li>$1\to 2$ 月：$17-16=1^\circ\mathrm{C}$</li>
+      <li>$2\to 3$ 月：$20-17=3^\circ\mathrm{C}$</li>
+      <li>$3\to 4$ 月：$24-20=4^\circ\mathrm{C}$</li>
+      <li>$4\to 5$ 月：$27-24=3^\circ\mathrm{C}$</li>
+      <li>$5\to 6$ 月：$30-27=3^\circ\mathrm{C}$</li>
+    </ul>
+    因此 $3$ 月到 $4$ 月上升幅度最大，上升了 $4^\circ\mathrm{C}$。在折線圖上，這一段線段的傾斜程度最陡。<br>
+    (2) $3$ 月氣溫為 $20^\circ\mathrm{C}$，$6$ 月為 $30^\circ\mathrm{C}$，上升了 $30-20=10^\circ\mathrm{C}$。以 $3$ 月為基準：
+    $$\frac{30-20}{20} \times 100\% = \frac{10}{20} \times 100\% = 50\%$$
+    <strong>答</strong>：(1) $3$ 月到 $4$ 月，上升 $4^\circ\mathrm{C}$，線段最陡峭　(2) $50\%$。
+  </div></details>
+</div>
+
+<h2>二、分組資料與次數分配直方圖、折線圖</h2>
+<p>剛剛的社團調查只有 $5$ 個類別，很適合畫長條圖。但現在換個問題：如果老師公布全班 $30$ 位同學的數學小考成績，分數從 $42$ 分到 $98$ 分，幾乎每個人的分數都不太一樣，這時如果把每個分數都畫一條長條，圖表會拉得很寬又很矮，完全看不出成績集中在高分還是低分！</p>
+<p>為了解決「連續數值資料太零散」的問題，我們把數值切成若干個等寬的區間，也就是<strong>分組</strong>，再統計每一組的人數（次數）。</p>
+
+<div class="box def">
+  <span class="label">定義　分組次數分配表的核心名詞</span>
+  <ul>
+    <li><strong>組距</strong>：每一組區間的寬度，即 $\text{組距} = \text{該組上限} - \text{該組下限}$。國中常見的分組都是<strong>等組距</strong>（例如每 $10$ 分一組）。</li>
+    <li><strong>組界與歸屬規則（含下限、不含上限）</strong>：在台灣教科書與會考慣例中，區間「$a \sim b$」（例如 $60\sim 70$ 分）代表<strong>「$a$ 以上、未滿 $b$」</strong>，用不等式寫就是 $a \le x \lt  b$。但最後一組（例如 $90\sim 100$ 分）為了把滿分 $100$ 分也放進去，通常會包含上限（即 $90 \le x \le 100$）。</li>
+    <li><strong>組中點</strong>：每一組正中間的數值，用來代表該組的典型數值：
+    $$\text{組中點} = \frac{\text{下限} + \text{上限}}{2}$$
+    例如 $60\sim 70$ 分這一組的組中點是 $\dfrac{60+70}{2}=65$ 分。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼要特別規定「含下限、不含上限」？</span>
+  <p>想像一下：如果有一位同學剛好考了 $60$ 分，他該算在 $50\sim 60$ 這一組，還是 $60\sim 70$ 這一組？如果不事先約定清楚，就會發生「重複計算」（兩組都算他）或「漏算」（兩組都沒算他）的慘劇！</p>
+  <p>統一規定「含下限、不含上限」（$a \le x \lt  b$）後，所有相鄰的區間就會嚴絲合縫地接在一起：$50\le x\lt 60$、$60\le x\lt 70$、$70\le x\lt 80$……剛好 $60$ 分就唯一落在 $60\sim 70$ 組，不會重複也不會遺漏，而且「及格（$60$ 分以上）」剛好就是從 $60\sim 70$ 組往右全部加起來，非常直覺！</p>
+</div>
+
+<div class="box def">
+  <span class="label">定義　次數分配直方圖與次數分配折線圖</span>
+  <ul>
+    <li><strong>次數分配直方圖（Histogram）</strong>：以橫軸表示各組的數值區間，縱軸表示各組次數，在每個區間上畫出長方形。<strong>與長條圖最大的差別</strong>：直方圖的橫軸是連續數值，相鄰長方形必須<strong>緊密相連</strong>（沒有空隙）；而長條圖的橫軸是獨立類別，長條之間有空隙。</li>
+    <li><strong>次數分配折線圖（Frequency Polygon）</strong>：取直方圖每一個長方形頂邊的中點（橫坐標即為該組的<strong>組中點</strong>，縱坐標為該組次數），依序用線段連起來。通常還會在最左與最右各延伸一組次數為 $0$ 的組中點，使折線與橫軸封閉。</li>
+  </ul>
+</div>
+
+<p>下面是某班 $30$ 位同學數學小考成績的次數分配表，以及將它同時畫出的次數分配直方圖（淺藍色柱狀）與次數分配折線圖（深紅色折線）：</p>
+
+<table>
+  <tr><th>分數區間（分）</th><th>$40\sim 50$</th><th>$50\sim 60$</th><th>$60\sim 70$</th><th>$70\sim 80$</th><th>$80\sim 90$</th><th>$90\sim 100$</th><th>合計</th></tr>
+  <tr><th>組中點（分）</th><td>$45$</td><td>$55$</td><td>$65$</td><td>$75$</td><td>$85$</td><td>$95$</td><td>—</td></tr>
+  <tr><th>次數（人）</th><td>$2$</td><td>$4$</td><td>$7$</td><td>$9$</td><td>$5$</td><td>$3$</td><td>$30$</td></tr>
+</table>
+
+<svg width="560" height="260" viewBox="0 0 560 260" role="img" aria-label="某班 30 人數學小考成績次數分配直方圖與折線圖：40-50分2人、50-60分4人、60-70分7人、70-80分9人、80-90分5人、90-100分3人">
+  <text x="280" y="22" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2933">某班 30 人數學小考成績次數分配直方圖與折線圖</text>
+  <!-- Grid: y=210 is 0, 16px per person -> 10 is y=50 -->
+  <g stroke="#e4e1d8" stroke-width="1">
+    <line x1="65" y1="178" x2="525" y2="178"/>
+    <line x1="65" y1="146" x2="525" y2="146"/>
+    <line x1="65" y1="114" x2="525" y2="114"/>
+    <line x1="65" y1="82" x2="525" y2="82"/>
+    <line x1="65" y1="50" x2="525" y2="50"/>
+  </g>
+  <line x1="65" y1="40" x2="65" y2="210" stroke="#1f2933" stroke-width="1.8"/>
+  <line x1="65" y1="210" x2="530" y2="210" stroke="#1f2933" stroke-width="1.8"/>
+  <g font-size="12" text-anchor="end" fill="#5f6b7a">
+    <text x="57" y="214">0</text>
+    <text x="57" y="182">2</text>
+    <text x="57" y="150">4</text>
+    <text x="57" y="118">6</text>
+    <text x="57" y="86">8</text>
+    <text x="57" y="54">10</text>
+  </g>
+  <text x="25" y="125" font-size="12" fill="#1f2933" text-anchor="middle">次數</text>
+  <text x="25" y="141" font-size="12" fill="#1f2933" text-anchor="middle">(人)</text>
+  <!-- Bins: width=60 each. 30=65, 40=125, 50=185, 60=245, 70=305, 80=365, 90=425, 100=485 -->
+  <g fill="#a9cce3" stroke="#2f5d8a" stroke-width="1.5">
+    <rect x="125" y="178" width="60" height="32"/>
+    <rect x="185" y="146" width="60" height="64"/>
+    <rect x="245" y="98" width="60" height="112"/>
+    <rect x="305" y="66" width="60" height="144"/>
+    <rect x="365" y="130" width="60" height="80"/>
+    <rect x="425" y="162" width="60" height="48"/>
+  </g>
+  <!-- Frequency polygon through midpoints: (95,210), (155,178), (215,146), (275,98), (335,66), (395,130), (455,162), (515,210) -->
+  <polyline points="95,210 155,178 215,146 275,98 335,66 395,130 455,162 515,210" fill="none" stroke="#c0564b" stroke-width="2.4"/>
+  <g fill="#c0564b">
+    <circle cx="95" cy="210" r="3.5"/>
+    <circle cx="155" cy="178" r="4"/>
+    <circle cx="215" cy="146" r="4"/>
+    <circle cx="275" cy="98" r="4"/>
+    <circle cx="335" cy="66" r="4"/>
+    <circle cx="395" cy="130" r="4"/>
+    <circle cx="455" cy="162" r="4"/>
+    <circle cx="515" cy="210" r="3.5"/>
+  </g>
+  <!-- Bar top counts -->
+  <g font-size="12" font-weight="700" text-anchor="middle" fill="#1f2933">
+    <text x="155" y="170">2</text>
+    <text x="215" y="138">4</text>
+    <text x="275" y="90">7</text>
+    <text x="335" y="58">9</text>
+    <text x="395" y="122">5</text>
+    <text x="455" y="154">3</text>
+  </g>
+  <!-- X ticks -->
+  <g font-size="12" text-anchor="middle" fill="#1f2933">
+    <text x="125" y="228">40</text>
+    <text x="185" y="228">50</text>
+    <text x="245" y="228">60</text>
+    <text x="305" y="228">70</text>
+    <text x="365" y="228">80</text>
+    <text x="425" y="228">90</text>
+    <text x="485" y="228">100</text>
+    <text x="518" y="246" font-size="12" fill="#5f6b7a">分數(分)</text>
+  </g>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 3（次數分配直方圖的基本判讀）</span>
+  根據上圖「某班 $30$ 人數學小考成績次數分配直方圖」，回答下列問題：<br>
+  (1) 這份圖表的組距是多少分？人數最多的是哪一組？<br>
+  (2) 若 $60$ 分（含）以上為及格，則不及格的人數占全班的百分之多少？<br>
+  (3) 若將全班成績由<strong>高到低</strong>排列，第 $10$ 名的同學分數會落在哪一組？
+  <details><summary>看詳解</summary><div>
+    <strong>解題想法</strong>：先確認組界規則「含下限、不含上限」，再依問題把對應組別的次數加總。<br>
+    (1) 相鄰兩個分界點相差 $50-40=10$，所以組距為 $10$ 分。柱子最高的是 $70\sim 80$ 分這一組（有 $9$ 人）。<br>
+    (2) 不及格是指「未滿 $60$ 分」，也就是 $40\sim 50$ 分與 $50\sim 60$ 分這兩組，共有 $2+4=6$ 人。占全班的百分比為：
+    $$\frac{6}{30} \times 100\% = 20\%$$
+    (3) 由<strong>高到低</strong>累積人數：
+    <ul>
+      <li>$90\sim 100$ 分：有 $3$ 人（第 $1\sim 3$ 名）</li>
+      <li>$80\sim 90$ 分：有 $5$ 人，累積 $3+5=8$ 人（第 $4\sim 8$ 名）</li>
+      <li>$70\sim 80$ 分：有 $9$ 人，累積 $8+9=17$ 人（第 $9\sim 17$ 名）</li>
+    </ul>
+    因為 $8 \lt  10 \le 17$，所以第 $10$ 名落在 $70\sim 80$ 分這一組。<br>
+    <strong>答</strong>：(1) 組距 $10$ 分，$70\sim 80$ 分組人數最多　(2) $20\%$　(3) $70\sim 80$ 分組。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（不完整次數分配表的反推）</span>
+  某班進行體適能一分鐘仰臥起坐測驗，次數分配表如下，但不小心沾到墨水，有兩組人數看不見：
+  <table>
+    <tr><th>次數（下）</th><th>$20\sim 30$</th><th>$30\sim 40$</th><th>$40\sim 50$</th><th>$50\sim 60$</th><th>$60\sim 70$</th></tr>
+    <tr><th>人數（人）</th><td>$4$</td><td>$a$</td><td>$12$</td><td>$b$</td><td>$3$</td></tr>
+  </table>
+  已知全班共有 $36$ 人，且「$40$ 下（含）以上」的人數剛好是「未滿 $40$ 下」人數的 $2$ 倍。求 $a$ 與 $b$ 的值。
+  <details><summary>看詳解</summary><div>
+    <strong>解題想法</strong>：看到未知數 $a, b$ 與「總人數」、「倍數關係」，立刻想到用一元一次方程式（或比與比例式）來解！<br>
+    全班共 $36$ 人，且分成「未滿 $40$ 下」與「$40$ 下以上」兩部分。題目說後者是前者的 $2$ 倍，代表全部 $36$ 人可以分成 $1+2=3$ 等分：
+    <ul>
+      <li>未滿 $40$ 下（$20\sim 30$ 與 $30\sim 40$）：佔 $1$ 份，共有 $36 \div 3 = 12$ 人。</li>
+      <li>$40$ 下以上（$40\sim 50$、$50\sim 60$ 與 $60\sim 70$）：佔 $2$ 份，共有 $12 \times 2 = 24$ 人。</li>
+    </ul>
+    分別列出等式：
+    <ul>
+      <li>由未滿 $40$ 下：$4 + a = 12 \implies a = 8$。</li>
+      <li>由 $40$ 下以上：$12 + b + 3 = 24 \implies 15 + b = 24 \implies b = 9$。</li>
+    </ul>
+    驗算總人數：$4 + 8 + 12 + 9 + 3 = 36$ 人，且 $40$ 下以上 $12+9+3=24$ 人確實是未滿 $40$ 下 $4+8=12$ 人的 $2$ 倍，完全正確！<br>
+    <strong>答</strong>：$a=8$，$b=9$。
+  </div></details>
+</div>
+
+<h2>三、算術平均數與其性質</h2>
+<p>學會整理表格與畫圖後，接下來我們要學如何用「單一代表數」來描述一整組資料的集中位置（在統計上稱為<strong>集中趨勢量數</strong>）。大家從國小就最熟悉的代表數，就是<strong>算術平均數</strong>。</p>
+<p>想像甲班派 $4$ 人、乙班派 $5$ 人參加投籃比賽，甲班總共投進 $28$ 球，乙班總共投進 $30$ 球。不能只看總進球數就說乙班比較強，因為乙班多了一個人！把總球數平分給每個人：甲班平均每人 $\dfrac{28}{4}=7$ 球，乙班平均每人 $\dfrac{30}{5}=6$ 球，這才看出甲班整體準度較高。</p>
+
+<div class="box def">
+  <span class="label">定義　算術平均數（簡稱平均數）</span>
+  設有 $n$ 筆數值資料 $x_1, x_2, \dots, x_n$，將這 $n$ 筆資料全部相加後再除以個數 $n$，所得的值稱為這組資料的<strong>算術平均數</strong>，常記為 $\bar{x}$（讀作「$x$ bar」）：
+  $$\bar{x} = \frac{x_1 + x_2 + \cdots + x_n}{n}$$
+  <strong>反推公式（解題超常用）</strong>：
+  $$\text{資料總和} = \bar{x} \times n$$
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼平均數是數線上的「重心（支點）」？</span>
+  <p>把每筆資料 $x_i$ 想成數線上一個重量為 $1$ 的小砝碼。什麼位置放上支點，整根尺會剛好水平平衡？答案就是<strong>算術平均數 $\bar{x}$</strong>！</p>
+  <p>我們用代數證明這件事：每個數值減去平均數的差 $(x_i - \bar{x})$ 稱為「離差」（在右邊為正、在左邊為負）。把全部 $n$ 個離差加起來：
+  $$(x_1-\bar{x}) + (x_2-\bar{x}) + \cdots + (x_n-\bar{x}) = (x_1+x_2+\cdots+x_n) - n\bar{x}$$
+  因為資料總和 $x_1+x_2+\cdots+x_n$ 剛好等於 $n\bar{x}$，所以：
+  $$(x_1-\bar{x}) + (x_2-\bar{x}) + \cdots + (x_n-\bar{x}) = n\bar{x} - n\bar{x} = 0$$
+  這代表<strong>「比平均數多出來的總量」必定剛好等於「比平均數缺少的總量」</strong>！這就是「移多補少」的數學本質，也是平均數能當作數線平衡支點的原因。</p>
+</div>
+
+<p>從「移多補少」與「線性運算」出發，算術平均數有兩個在計算上非常省力的性質：</p>
+
+<div class="box thm">
+  <span class="label">性質　算術平均數的平移與縮放</span>
+  設資料 $x_1, x_2, \dots, x_n$ 的平均數為 $\bar{x}$：
+  <ol>
+    <li><strong>基準值（假定平均數）平移法</strong>：任選一個接近資料的整齊基準數 $A$，先算每筆資料與 $A$ 的差 $d_i = x_i - A$，則：
+    $$\bar{x} = A + \frac{d_1 + d_2 + \cdots + d_n}{n}$$</li>
+    <li><strong>整體同加或同乘</strong>：
+      <ul>
+        <li>若每筆資料都加上 $k$（變成 $x_i + k$），新平均數為 $\bar{x} + k$。</li>
+        <li>若每筆資料都乘以 $c$（變成 $c x_i$），新平均數為 $c\bar{x}$。</li>
+        <li>合起來，若新資料 $y_i = c x_i + k$，則新平均數 $\bar{y} = c\bar{x} + k$。</li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（基準值平移法速算平均數）</span>
+  某小組 $6$ 位同學的英文小考成績分別為 $83, 78, 86, 81, 79, 85$ 分，請用基準值平移法求這 $6$ 位同學的平均分數。
+  <details><summary>看詳解</summary><div>
+    <strong>解題想法</strong>：這 $6$ 個分數都落在 $80$ 分附近，直接硬加容易算錯，選 $A=80$ 當基準值，數字立刻變小！<br>
+    以 $80$ 分為基準，寫出每個分數減去 $80$ 的差：
+    $$+3,\quad -2,\quad +6,\quad +1,\quad -1,\quad +5$$
+    把這 $6$ 個差相加（注意 $+1$ 與 $-1$ 剛好抵消）：
+    $$(+3) + (-2) + (+6) + (+1) + (-1) + (+5) = 12$$
+    差的平均為 $\dfrac{12}{6} = +2$。<br>
+    因此真正的平均分數為：
+    $$\bar{x} = 80 + 2 = 82\text{（分）}$$
+    （驗算直接相加：$83+78+86+81+79+85=492$，$492 \div 6 = 82$，結果完全相同！）<br>
+    <strong>答</strong>：$82$ 分。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（合併兩組資料的平均數與反推總和）</span>
+  (1) 七年甲班有男生 $18$ 人，數學段考平均為 $75$ 分；女生 $12$ 人，數學段考平均為 $85$ 分。請問全班 $30$ 人的數學平均分數是多少分？<br>
+  (2) 小明前 $4$ 次數學小考的平均分數為 $78$ 分，若他希望 $5$ 次小考的平均分數提升到 $80$ 分，第 $5$ 次小考必須考幾分？
+  <details><summary>看詳解</summary><div>
+    <strong>解題想法</strong>：看到「兩組人數不同合併求平均」，<strong>千萬不能直接把 $75$ 和 $85$ 相加除以 $2$</strong>！必須先用「總和 $=$ 平均 $\times$ 人數」算出各自總分，相加後再除以總人數。<br>
+    (1) 分別計算男生與女生的總分：
+    <ul>
+      <li>男生總分：$75 \times 18 = 1350$ 分</li>
+      <li>女生總分：$85 \times 12 = 1020$ 分</li>
+      <li>全班總分：$1350 + 1020 = 2370$ 分</li>
+    </ul>
+    全班平均分數為：
+    $$\frac{2370}{18+12} = \frac{2370}{30} = 79\text{（分）}$$
+    （思考一下：因為男生人數比較多，所以全班平均 $79$ 分會比 $\dfrac{75+85}{2}=80$ 分稍微偏向男生的 $75$ 分，非常合理！）<br>
+    (2) 利用「總分 $=$ 平均 $\times$ 次數」：
+    <ul>
+      <li>前 $4$ 次總分：$78 \times 4 = 312$ 分</li>
+      <li>目標 $5$ 次總分：$80 \times 5 = 400$ 分</li>
+    </ul>
+    因此第 $5$ 次必須考：$400 - 312 = 88$ 分。<br>
+    （另解—移多補少法：前 $4$ 次平均 $78$ 分，每次離目標 $80$ 分各少 $2$ 分，共少 $2\times 4=8$ 分；第 $5$ 次除了自己要拿 $80$ 分，還要幫忙補齊前面的 $8$ 分，所以要考 $80+8=88$ 分！）<br>
+    <strong>答</strong>：(1) $79$ 分　(2) $88$ 分。
+  </div></details>
+</div>
+
+<h2>四、中位數與眾數</h2>
+<p>算術平均數雖然好用，但它有一個致命弱點：只要資料裡出現一筆「特別大」或「特別小」的數值，平均數就會被嚴重拉歪。為了解決這個問題，統計學還定義了另外兩個重要的集中趨勢量數：<strong>中位數</strong>與<strong>眾數</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義　中位數（Median）</span>
+  將 $n$ 筆數值資料<strong>由小到大（或由大到小）排序</strong>後，位於最中間位置的數值稱為<strong>中位數</strong>：
+  <ul>
+    <li>當資料總數 $n$ 為<strong>奇數</strong>時：正中間恰有 $1$ 筆資料，中位數就是排序後的<strong>第 $\dfrac{n+1}{2}$ 筆資料</strong>。</li>
+    <li>當資料總數 $n$ 為<strong>偶數</strong>時：正中間有 $2$ 筆資料，中位數是排序後的<strong>第 $\dfrac{n}{2}$ 筆與第 $\dfrac{n}{2}+1$ 筆資料的平均數</strong>。</li>
+  </ul>
+</div>
+
+<div class="box def">
+  <span class="label">定義　眾數（Mode）</span>
+  在一組資料中，<strong>出現次數最多</strong>的資料值稱為<strong>眾數</strong>。
+  <ul>
+    <li>眾數<strong>可以不只一個</strong>：若有兩個以上的數值並列出現最多次，它們全都是眾數（例如 $2, 2, 5, 7, 7$ 的眾數為 $2$ 與 $7$）。</li>
+    <li>資料也<strong>可能沒有眾數</strong>：若每一個資料值出現的次數都一樣多（例如全部各出現 $1$ 次，或全部各出現 $2$ 次），則稱這組資料<strong>沒有眾數</strong>（注意：不可寫成「眾數為 $0$」）。</li>
+    <li>眾數是三個統計量中，<strong>唯一也能用在「非數值類別資料」</strong>的量數（例如「最多人喜歡的社團是籃球」）。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼中位數公式要分奇數與偶數？</span>
+  <p>中位數的核心精神是「把排序後的資料精準切成數量相等的左半邊與右半邊」。</p>
+  <ul>
+    <li>當 $n=5$（奇數）：把資料排成 $x_1 \le x_2 \le \mathbf{x_3} \le x_4 \le x_5$。正中間的 $x_3$ 左邊有 $2$ 筆、右邊也有 $2$ 筆，剛好完全對稱！它的位置就是 $\dfrac{5+1}{2}=3$。一般來說，若 $n$ 為奇數，第 $\dfrac{n+1}{2}$ 筆的左右兩邊各有 $\dfrac{n-1}{2}$ 筆資料。</li>
+    <li>當 $n=6$（偶數）：把資料排成 $x_1 \le x_2 \le \mathbf{x_3 \le x_4} \le x_5 \le x_6$。此時沒有任何單一筆資料能讓左右個數相同——切在正中央時，左邊有 $3$ 筆（$x_1, x_2, x_3$），右邊有 $3$ 筆（$x_4, x_5, x_6$），中間剛好夾在 $x_3$（第 $\dfrac{6}{2}$ 筆）與 $x_4$（第 $\dfrac{6}{2}+1$ 筆）之間。為了公平，我們就取這兩筆的中點 $\dfrac{x_3+x_4}{2}$ 當作中位數！</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（原始資料求中位數與眾數）</span>
+  求下列兩組資料的中位數與眾數：<br>
+  (1) $12,\ 7,\ 15,\ 9,\ 7,\ 18,\ 11$<br>
+  (2) $4,\ 9,\ 6,\ 4,\ 8,\ 6,\ 10,\ 15$
+  <details><summary>看詳解</summary><div>
+    <strong>解題想法</strong>：求中位數的第一個動作永遠是<strong>「先由小到大排序」</strong>，並數清楚有幾筆資料，避免漏抄！<br>
+    (1) 共有 $n=7$ 筆資料（奇數）。由小到大排列：
+    $$7,\ 7,\ 9,\ \mathbf{11},\ 12,\ 15,\ 18$$
+    <ul>
+      <li>中位數：第 $\dfrac{7+1}{2}=4$ 筆資料，即 $11$。</li>
+      <li>眾數：$7$ 出現 $2$ 次，其餘各出現 $1$ 次，所以眾數為 $7$。</li>
+    </ul>
+    (2) 共有 $n=8$ 筆資料（偶數）。由小到大排列：
+    $$4,\ 4,\ 6,\ \mathbf{6,\ 8},\ 9,\ 10,\ 15$$
+    <ul>
+      <li>中位數：取第 $\dfrac{8}{2}=4$ 筆（$6$）與第 $5$ 筆（$8$）的平均：$\dfrac{6+8}{2}=7$。</li>
+      <li>眾數：$4$ 出現 $2$ 次、$6$ 也出現 $2$ 次，並列最多，所以眾數為 $4$ 與 $6$。</li>
+    </ul>
+    <strong>答</strong>：(1) 中位數 $11$，眾數 $7$　(2) 中位數 $7$，眾數 $4$ 與 $6$。
+  </div></details>
+</div>
+
+<p>當資料筆數很多（例如 $30$ 人、$40$ 人）且已經整理成次數分配表時，千萬不要傻傻地把全部 $40$ 個數字一個一個抄出來排！我們可以直接利用「累積次數」快速定位中位數。</p>
+
+<div class="box ex">
+  <span class="label">例題 8（由次數分配表求平均數、中位數與眾數）</span>
+  某班 $25$ 位同學家中寵物數量的次數分配表如下：
+  <table>
+    <tr><th>寵物數量（隻）</th><th>$0$</th><th>$1$</th><th>$2$</th><th>$3$</th><th>$4$</th></tr>
+    <tr><th>人數（人）</th><td>$9$</td><td>$7$</td><td>$5$</td><td>$3$</td><td>$1$</td></tr>
+  </table>
+  請計算這 $25$ 位同學家中寵物數量的：(1) 眾數　(2) 中位數　(3) 平均數。
+  <details><summary>看詳解</summary><div>
+    <strong>解題想法</strong>：先確認總人數 $9+7+5+3+1=25$ 人。看次數分配表找眾數「看人數最多的那一欄」，找中位數「用累積次數找第 $\dfrac{n+1}{2}$ 筆落在哪一欄」，算平均數「數值 $\times$ 人數再加總除以總人數」。<br>
+    (1) <strong>眾數</strong>：人數最多的是「$0$ 隻」（有 $9$ 人），所以眾數是 $0$ 隻。（注意：眾數是資料值 $0$，不是人數 $9$！）<br>
+    (2) <strong>中位數</strong>：共有 $n=25$ 人（奇數），中位數是排序後的第 $\dfrac{25+1}{2}=13$ 位同學的寵物數量。由小到大累積人數：
+    <ul>
+      <li>$0$ 隻：有 $9$ 人（第 $1\sim 9$ 位）</li>
+      <li>$1$ 隻：有 $7$ 人，累積 $9+7=16$ 人（第 $10\sim 16$ 位）</li>
+    </ul>
+    因為第 $13$ 位落在第 $10\sim 16$ 位之間，所以中位數為 $1$ 隻。<br>
+    (3) <strong>平均數</strong>：計算全班寵物總隻數：
+    $$0\times 9 + 1\times 7 + 2\times 5 + 3\times 3 + 4\times 1 = 0 + 7 + 10 + 9 + 4 = 30\text{（隻）}$$
+    平均數為 $\dfrac{30}{25} = 1.2$ 隻。<br>
+    <strong>答</strong>：(1) $0$ 隻　(2) $1$ 隻　(3) $1.2$ 隻。
+  </div></details>
+</div>
+
+<h2>五、平均數、中位數與眾數的比較與選用</h2>
+<p>現在我們手上同時有三種「代表數」：平均數、中位數、眾數。面對真實世界的資料時，什麼時候該看哪一個？讓我們看一個最經典的例子：某間小型新創公司有 $5$ 位成員（$4$ 位員工與 $1$ 位老闆），月薪分別為 $3.0$ 萬、$3.2$ 萬、$3.5$ 萬、$3.8$ 萬與 $20.0$ 萬元。</p>
+<ul>
+  <li><strong>平均數</strong>：$\dfrac{3.0+3.2+3.5+3.8+20.0}{5} = \dfrac{33.5}{5} = 6.7$ 萬元。</li>
+  <li><strong>中位數</strong>：已由小到大排列，第 $3$ 筆為 $3.5$ 萬元。</li>
+</ul>
+<p>如果徵才廣告只寫「本公司平均月薪高達 $6.7$ 萬元！」，其實 $5$ 個人裡面有 $4$ 個人月薪連 $4$ 萬元都不到！把這 $5$ 筆資料畫在數線上，立刻就能看懂發生了什麼事：</p>
+
+<svg width="540" height="150" viewBox="0 0 540 150" role="img" aria-label="數線重心比較圖：5位員工月薪3.0、3.2、3.5、3.8、20.0萬元，中位數為3.5萬元，平均數受極端值20.0萬元拉動移至6.7萬元">
+  <text x="270" y="20" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2933">極端值如何拉動平均數（單位：萬元）</text>
+  <!-- Number line: x = 45 + v * 22, v from 0 to 21 -->
+  <line x1="35" y1="86" x2="515" y2="86" stroke="#1f2933" stroke-width="2"/>
+  <polygon points="515,86 506,81 506,91" fill="#1f2933"/>
+  <!-- Ticks at 0, 5, 10, 15, 20 -->
+  <g stroke="#1f2933" stroke-width="1.2">
+    <line x1="45" y1="81" x2="45" y2="91"/>
+    <line x1="155" y1="81" x2="155" y2="91"/>
+    <line x1="265" y1="81" x2="265" y2="91"/>
+    <line x1="375" y1="81" x2="375" y2="91"/>
+    <line x1="485" y1="81" x2="485" y2="91"/>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#5f6b7a">
+    <text x="45" y="106">0</text>
+    <text x="155" y="106">5</text>
+    <text x="265" y="106">10</text>
+    <text x="375" y="106">15</text>
+    <text x="485" y="106">20</text>
+  </g>
+  <!-- Data points: 3.0(111), 3.2(115.4), 3.5(122), 3.8(128.6), 20.0(485) -->
+  <circle cx="111" cy="79" r="5" fill="#2f5d8a"/>
+  <circle cx="115.4" cy="68" r="5" fill="#2f5d8a"/>
+  <circle cx="122" cy="79" r="5" fill="#3c8c74"/>
+  <circle cx="128.6" cy="68" r="5" fill="#2f5d8a"/>
+  <circle cx="485" cy="79" r="6" fill="#c0564b"/>
+  <text x="485" y="64" font-size="12" font-weight="700" text-anchor="middle" fill="#c0564b">極端值 20.0</text>
+  <!-- Median marker at 3.5 (x=122) -->
+  <line x1="122" y1="42" x2="122" y2="73" stroke="#3c8c74" stroke-width="1.8" stroke-dasharray="3,2"/>
+  <text x="122" y="38" font-size="12" font-weight="700" text-anchor="middle" fill="#3c8c74">中位數 3.5</text>
+  <!-- Mean fulcrum at 6.7 (x=192.4) -->
+  <polygon points="192.4,88 183.4,104 201.4,104" fill="#c0564b"/>
+  <text x="192.4" y="122" font-size="12" font-weight="700" text-anchor="middle" fill="#c0564b">平均數（重心）6.7</text>
+  <text x="340" y="140" font-size="11.5" text-anchor="middle" fill="#5f6b7a">一筆極端高薪像遙遠的重物，把支點大幅向右拉扯</text>
+</svg>
+
+<div class="box why">
+  <span class="label">💡 為什麼極端值會劇烈拉動平均數，卻幾乎不動中位數？</span>
+  <p>用數學算式一眼就能看透！假設把這 $5$ 人當中最高薪的 $20.0$ 萬再加薪 $\Delta$ 萬元（例如加薪 $10$ 萬元變成 $30.0$ 萬）：</p>
+  <ul>
+    <li><strong>平均數的變化</strong>：總和增加 $\Delta$，所以平均數會跟著增加 $\dfrac{\Delta}{5}$（加薪 $10$ 萬，平均數立刻再暴增 $2$ 萬變成 $8.7$ 萬！）。因為平均數把<strong>每一筆資料的數值大小</strong>都納進計算，只要有一筆大得離譜，就會把整體拖走。</li>
+    <li><strong>中位數的變化</strong>：把最大值變更大，根本不會改變 $5$ 筆資料的排序，正中間第 $3$ 筆依然是 $3.5$ 萬元，<strong>變化量為 $0$</strong>！因為中位數只看「順序位置」，不看兩端有多極端。</li>
+  </ul>
+</div>
+
+<div class="box thm">
+  <span class="label">整理　平均數、中位數與眾數的特性比較</span>
+  <table>
+    <tr><th>比較項目</th><th>算術平均數</th><th>中位數</th><th>眾數</th></tr>
+    <tr><th>計算核心</th><td>總和 $\div$ 個數</td><td>排序後正中間的值</td><td>出現次數最多的值</td></tr>
+    <tr><th>是否受極端值影響</th><td><strong>會</strong>（影響很大）</td><td><strong>幾乎不會</strong></td><td><strong>不會</strong></td></tr>
+    <tr><th>存在與唯一性</th><td>一定存在且唯一</td><td>一定存在且唯一</td><td>可能不唯一，也可能不存在</td></tr>
+    <tr><th>適用資料類型</th><td>數值資料（分布較均勻時）</td><td>有極端值或偏斜的數值資料</td><td>數值或<strong>類別資料</strong></td></tr>
+    <tr><th>典型生活應用</th><td>段考全班平均、選手平均得分</td><td>全國薪資中位數、區域房價中位數</td><td>鞋店最暢銷尺碼、票選人氣口味</td></tr>
+  </table>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（情境選用與新增資料的變化分析）</span>
+  某鞋店本週賣出 $7$ 雙同款運動鞋，鞋號分別為 $25,\ 26,\ 26,\ 26,\ 27,\ 27,\ 28$ 號。<br>
+  (1) 請分別求出這 $7$ 雙鞋號的平均數、中位數與眾數。<br>
+  (2) 老闆下週進貨時，最應該參考哪一個統計量？為什麼？<br>
+  (3) 若下週又多賣出一雙給籃球校隊中鋒的 $33$ 號特大鞋（共 $8$ 雙），請問這三個統計量各自會如何變化？
+  <details><summary>看詳解</summary><div>
+    <strong>解題想法</strong>：先算原本的三個統計量，再思考「進貨決策」需要的是「賣最多的尺碼」而非「平均尺碼」，最後加入 $33$ 號重算觀察變化。<br>
+    (1) 資料已由小到大排列：$25, 26, 26, \mathbf{26}, 27, 27, 28$（共 $7$ 筆）：
+    <ul>
+      <li>平均數：$\dfrac{25+26+26+26+27+27+28}{7} = \dfrac{185}{7} \approx 26.43$ 號。</li>
+      <li>中位數：第 $\dfrac{7+1}{2}=4$ 筆，為 $26$ 號。</li>
+      <li>眾數：$26$ 號出現 $3$ 次最多，眾數為 $26$ 號。</li>
+    </ul>
+    (2) 老闆應該參考<strong>眾數</strong>（$26$ 號）。因為鞋店沒有賣 $26.43$ 號這種鞋子，老闆最關心的是「哪個尺碼賣得最多、最容易缺貨」，這正是眾數的意義。<br>
+    (3) 加入 $33$ 號後，資料變成 $25, 26, 26, \mathbf{26, 27}, 27, 28, 33$（共 $8$ 筆）：
+    <ul>
+      <li>平均數：$\dfrac{185+33}{8} = \dfrac{218}{8} = 27.25$ 號（大幅<strong>變大</strong>，增加了約 $0.82$ 號）。</li>
+      <li>中位數：取第 $4$、$5$ 筆的平均 $\dfrac{26+27}{2} = 26.5$ 號（略為變大 $0.5$ 號）。</li>
+      <li>眾數：依然是 $26$ 號（出現 $3$ 次，<strong>不變</strong>）。</li>
+    </ul>
+    <strong>答</strong>：(1) 平均數 $\dfrac{185}{7}\approx 26.43$、中位數 $26$、眾數 $26$　(2) 眾數，因進貨需知道最常被購買的尺碼　(3) 平均數變大為 $27.25$、中位數變大為 $26.5$、眾數不變仍為 $26$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（由三個統計量反推資料—進階推理）</span>
+  已知有 $5$ 個正整數，它們的<strong>平均數是 $8$</strong>、<strong>中位數是 $7$</strong>，而且<strong>唯一的眾數是 $6$</strong>。請問這 $5$ 個正整數由小到大排列共有哪幾種可能？
+  <details><summary>看詳解</summary><div>
+    <strong>解題想法</strong>：這類綜合推理題的破題順序是「<strong>先畫 $5$ 個由小到大的格子 → 放中位數 → 放眾數 → 用平均數算總和 → 討論剩下的格子</strong>」。<br>
+    設這 $5$ 個正整數由小到大為 $a \le b \le c \le d \le e$：
+    <ol>
+      <li>由平均數為 $8$，得總和 $a+b+c+d+e = 8 \times 5 = 40$。</li>
+      <li>由中位數為 $7$，正中間第 $3$ 個數必為 $c = 7$。</li>
+      <li>由「<strong>唯一的眾數是 $6$</strong>」，代表 $6$ 至少要出現 $2$ 次，而且其他數字最多都只能出現 $1$ 次（如果其他數字也出現 $2$ 次，眾數就不唯一了！）。因為 $6 \lt  7$，這兩個 $6$ 只能放在 $c=7$ 的左邊，也就是 $a = 6,\ b = 6$！</li>
+      <li>現在前三個數已完全確定：$6,\ 6,\ 7,\ d,\ e$。算出剩下兩數的和：
+      $$d + e = 40 - (6 + 6 + 7) = 21$$</li>
+      <li>檢驗 $d$ 與 $e$ 的條件：
+        <ul>
+          <li>因為是排序後的數，且 $7$ 已經出現 $1$ 次，不能再重複出現（否則 $7$ 也會出現 $2$ 次，違反「唯一眾數是 $6$」），所以 $d$ 必須嚴格大於 $7$，即 $d \ge 8$。</li>
+          <li>同理，$d$ 和 $e$ 也不能相等（否則它們出現 $2$ 次，違反唯一眾數是 $6$），所以 $d \lt  e$。</li>
+        </ul>
+      </li>
+      <li>列出所有滿足 $8 \le d \lt  e$ 且 $d+e=21$ 的正整數對 $(d, e)$：
+        <ul>
+          <li>$d = 8 \implies e = 13$，資料為 $6, 6, 7, 8, 13$。</li>
+          <li>$d = 9 \implies e = 12$，資料為 $6, 6, 7, 9, 12$。</li>
+          <li>$d = 10 \implies e = 11$，資料為 $6, 6, 7, 10, 11$。</li>
+        </ul>
+        （若 $d=11$ 則 $e=10 \lt  d$，不合。）
+      </li>
+    </ol>
+    <strong>答</strong>：共有 $3$ 種可能：$(6,6,7,8,13)$、$(6,6,7,9,12)$、$(6,6,7,10,11)$。
+  </div></details>
+</div>
+
+<h2>六、延伸應用與資料素養</h2>
+<p>國中一年級的核心統計概念我們已經全部掌握了！接下來我們再往外延伸兩步：第一，看看在段考成績計算與分組資料中非常實用的「加權平均數」與「組中點估計法」；第二，學會識破新聞廣告中常見的「誤導性統計圖表」；最後把統計量與第 10 課的一元一次不等式串連起來！</p>
+
+<div class="box ext">
+  <span class="label">延伸　加權平均數與分組資料的平均數估計</span>
+  <p><strong>1. 加權平均數（Weighted Mean）</strong>：生活中不同項目的重要程度（權數 $w_i$）常常不同，例如學校每週國文 $5$ 節、英文 $4$ 節、數學 $4$ 節、自然 $3$ 節，計算段考總平均時會依節數「加權」：
+  $$\text{加權平均數} = \frac{x_1 w_1 + x_2 w_2 + \cdots + x_k w_k}{w_1 + w_2 + \cdots + w_k}$$
+  其實前面例題 6(1) 合併男生 $18$ 人與女生 $12$ 人的平均分，本質上就是以人數為權數的加權平均數！</p>
+  <p><strong>2. 分組資料的算術平均數估計</strong>：當我們手上只有「分組次數分配表」（看不到每個人的原始分數）時，該怎麼估計全班平均？我們把每一組的<strong>組中點 $m_i$</strong> 當作該組所有人的代表分數，再用各組次數 $f_i$ 當權數計算：
+  $$\bar{x} \approx \frac{m_1 f_1 + m_2 f_2 + \cdots + m_k f_k}{f_1 + f_2 + \cdots + f_k}$$
+  注意這只是一個<strong>估計值</strong>，因為我們不知道該組內每個人的確切分數是偏向組下限還是組上限，但當人數多且分布均勻時，估計值通常與真實平均數非常接近。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（加權平均數與分組資料平均數估計）</span>
+  (1) 小華本次段考國文 $82$ 分、英文 $90$ 分、數學 $85$ 分、社會 $75$ 分，若各科權數依序為 $5, 4, 4, 3$，求小華的加權平均分數。<br>
+  (2) 利用第二節「某班 $30$ 人數學小考成績次數分配表」（$40\sim 50$ 分 $2$ 人、$50\sim 60$ 分 $4$ 人、$60\sim 70$ 分 $7$ 人、$70\sim 80$ 分 $9$ 人、$80\sim 90$ 分 $5$ 人、$90\sim 100$ 分 $3$ 人），以組中點估計全班的平均分數。
+  <details><summary>看詳解</summary><div>
+    <strong>解題想法</strong>：加權平均數的關鍵是「分子把『分數 $\times$ 權數』全部加起來，分母除以『總權數』」；分組估計則是把每一組的組中點當分數、次數當權數。<br>
+    (1) 總權數為 $5+4+4+3 = 16$，加權總分為：
+    $$82\times 5 + 90\times 4 + 85\times 4 + 75\times 3 = 410 + 360 + 340 + 225 = 1335$$
+    加權平均分數為：
+    $$\frac{1335}{16} = 83.4375\text{（分）}$$
+    (2) 各組組中點依序為 $45, 55, 65, 75, 85, 95$。我們還可以搭配「基準值平移法」，取 $A=75$ 分為基準，各組組中點與 $75$ 的差分別是 $-30, -20, -10, 0, +10, +20$：
+    $$(-30)\times 2 + (-20)\times 4 + (-10)\times 7 + 0\times 9 + 10\times 5 + 20\times 3$$
+    $$= -60 - 80 - 70 + 0 + 50 + 60 = -100$$
+    因此估計的平均分數為：
+    $$\bar{x} \approx 75 + \frac{-100}{30} = 75 - 3\frac{1}{3} = 71\frac{2}{3} \approx 71.67\text{（分）}$$
+    （驗算直接算總分：$45\times 2 + 55\times 4 + 65\times 7 + 75\times 9 + 85\times 5 + 95\times 3 = 90+220+455+675+425+285 = 2150$，$2150 \div 30 = 71\dfrac{2}{3}$，完全一致！）<br>
+    <strong>答</strong>：(1) $83.4375$ 分　(2) 約 $71.67$ 分（精確分數為 $71\dfrac{2}{3}$ 分）。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　識破生活中的「誤導性統計圖表」</span>
+  <p>新聞、廣告和社群貼文裡，圖表不一定說謊，但常常會用視覺手法「誇大或縮小事實」。看圖時請務必檢查三個細節：</p>
+  <ol>
+    <li><strong>截斷縱軸（未從 $0$ 開始）</strong>：例如 A 品牌滿意度 $98\%$、B 品牌 $95\%$，只差 $3\%$；但如果廣告把長條圖縱軸設為「從 $94\%$ 到 $99\%$」，A 的柱子高度會變成 $4$ 格、B 只有 $1$ 格，視覺上看起來像「A 是 B 的 $4$ 倍」！因此<strong>長條圖的縱軸原則上應從 $0$ 開始</strong>，若使用省略記號必須清楚標示。</li>
+    <li><strong>寬度與面積的視覺錯覺</strong>：有些圖表用「放大兩倍的圖片」來表示銷量變 $2$ 倍，但長寬都變 $2$ 倍會讓圖片<strong>面積變成 $4$ 倍</strong>，讓讀者誤以為成長了 $4$ 倍。</li>
+    <li><strong>故意挑對自己有利的統計量</strong>：公司想炫耀高薪時會報「平均數」（被高階主管拉高），想壓低補助門檻時又改看「中位數」；因此看到統計數字時，要多問一句：「這是平均數、中位數還是眾數？總樣本數有多少？」</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（跨單元綜合：統計量與一元一次不等式）</span>
+  小美前 $4$ 次數學測驗成績為 $76,\ 82,\ 85,\ 79$ 分，滿分 $100$ 分，設第 $5$ 次測驗成績為 $x$ 分。<br>
+  (1) 若小美希望 $5$ 次測驗的平均分數<strong>至少達到 $82$ 分</strong>，第 $5$ 次至少要考幾分？<br>
+  (2) 若小美希望 $5$ 次測驗的<strong>中位數剛好是 $82$ 分</strong>，則 $x$ 必須滿足什麼範圍？
+  <details><summary>看詳解</summary><div>
+    <strong>解題想法</strong>：第 (1) 題把「平均數 $\ge 82$」直接翻譯成一元一次不等式；第 (2) 題先把已知 $4$ 個分數由小到大排好，觀察第 $5$ 個數 $x$ 要插在哪個位置，才能讓 $82$ 穩坐第 $3$ 筆（正中間）！<br>
+    (1) 前 $4$ 次總分為 $76+82+85+79 = 322$ 分。依題意列不等式：
+    $$\frac{322 + x}{5} \ge 82$$
+    兩邊同乘以 $5$：
+    $$322 + x \ge 410 \implies x \ge 88$$
+    所以第 $5$ 次至少要考 $88$ 分。<br>
+    (2) 先把前 $4$ 次成績由小到大排列：
+    $$76,\quad 79,\quad \mathbf{82},\quad 85$$
+    加入第 $5$ 個數 $x$ 後共有 $5$ 筆資料，中位數是排序後的第 $3$ 筆。
+    <ul>
+      <li>如果 $x \ge 82$，那麼排在 $82$ 左邊的永遠只有 $76$ 和 $79$ 兩筆，而 $x$ 與 $85$ 都在 $82$ 的右邊（或等於 $82$），所以第 $3$ 筆一定就是 $82$！</li>
+      <li>反過來，如果 $x \lt  82$，那麼比 $82$ 小的數就有 $3$ 個（$76, 79, x$），此時 $82$ 會被擠到第 $4$ 筆，中位數就會變成 $79$（當 $x \le 79$）或 $x$（當 $79 \lt  x \lt  82$），都不等於 $82$！</li>
+    </ul>
+    再搭配滿分限制 $x \le 100$，因此 $x$ 的範圍為 $82 \le x \le 100$。<br>
+    <strong>答</strong>：(1) 至少 $88$ 分　(2) $82 \le x \le 100$。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤總整理</span>
+  <ul>
+    <li><strong>錯誤 1：求中位數前忘記先排序。</strong><br>
+      <em>錯在哪</em>：直接拿原始順序正中間的數字當答案。<br>
+      <em>正確做法</em>：永遠先由小到大（或由大到小）排列並核對總筆數，再找中間位置。</li>
+    <li><strong>錯誤 2：把「沒有眾數」寫成「眾數是 $0$」。</strong><br>
+      <em>錯在哪</em>：「眾數是 $0$」表示數字 $0$ 出現次數最多（如例題 8）；若每個數出現次數相同，是根本沒有眾數。<br>
+      <em>正確做法</em>：清楚寫出「沒有眾數」（或「無眾數」）。</li>
+    <li><strong>錯誤 3：從次數分配表找眾數時，誤把「最大次數」當成眾數。</strong><br>
+      <em>錯在哪</em>：例如「$0$ 隻寵物有 $9$ 人」，把人數 $9$ 寫成眾數。<br>
+      <em>正確做法</em>：次數只是用來比誰最多，眾數永遠是<strong>資料值本身</strong>（$0$ 隻）。</li>
+    <li><strong>錯誤 4：偶數筆資料的中位數只挑其中一筆。</strong><br>
+      <em>錯在哪</em>：例如 $6$ 筆資料只取第 $3$ 筆，忘記要跟第 $4$ 筆取平均。<br>
+      <em>正確做法</em>：偶數筆 $n$ 時，一定要算「第 $\dfrac{n}{2}$ 筆與第 $\dfrac{n}{2}+1$ 筆的平均數」。</li>
+    <li><strong>錯誤 5：合併兩組人數不同的資料時，直接把兩個平均數相加除以 $2$。</strong><br>
+      <em>錯在哪</em>：忽略了兩組人數（權數）不同。<br>
+      <em>正確做法</em>：先算出各自總和，再計算「$\dfrac{\text{兩組總和相加}}{\text{兩組人數相加}}$」。</li>
+    <li><strong>錯誤 6：分組區間「$60\sim 70$」的邊界歸屬搞錯。</strong><br>
+      <em>錯在哪</em>：把剛好考 $60$ 分的人算進 $50\sim 60$ 分組。<br>
+      <em>正確做法</em>：牢記「含下限、不含上限」，$60$ 分歸在 $60\sim 70$ 分組。</li>
+  </ul>
+</div>
+
+<h2>七、隨堂練習</h2>
+<ol class="practice">
+  <li>某班 $50$ 位同學投票選班服顏色，選藍色的有 $15$ 人、選白色的有 $10$ 人。若畫成圓形圖，藍色與白色所占的扇形圓心角分別是多少度？<div class="answer-space"></div></li>
+  <li>某圓形圖中，「交通費」所占扇形的圓心角為 $54^\circ$，已知該家庭本月總支出為 $60000$ 元，則本月交通費是多少元？<div class="answer-space"></div></li>
+  <li>在分數次數分配表中，$60\sim 70$ 分這一組的組距與組中點各是多少？若小傑剛好考 $70$ 分，他應該被歸在哪一組？<div class="answer-space"></div></li>
+  <li>利用基準值平移法，求 $94,\ 89,\ 92,\ 87,\ 93$ 這 $5$ 個數的算術平均數。<div class="answer-space"></div></li>
+  <li>求資料 $14,\ 8,\ 11,\ 8,\ 19,\ 11,\ 6$ 的中位數與眾數。<div class="answer-space"></div></li>
+  <li>求資料 $3,\ 12,\ 5,\ 9,\ 7,\ 15$ 的中位數與眾數。<div class="answer-space"></div></li>
+  <li>下表是某社團 $20$ 位成員每週閱讀課外書本數的統計表，求這 $20$ 位成員每週閱讀本數的平均數、中位數與眾數：
+    <table>
+      <tr><th>閱讀本數（本）</th><th>$1$</th><th>$2$</th><th>$3$</th><th>$4$</th></tr>
+      <tr><th>人數（人）</th><td>$4$</td><td>$6$</td><td>$7$</td><td>$3$</td></tr>
+    </table>
+    <div class="answer-space"></div>
+  </li>
+  <li>一組資料為 $10,\ 12,\ 14,\ 16,\ 18$。若把最後一個數 $18$ 改成 $68$，請問平均數與中位數分別增加了多少？<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案與關鍵步驟</summary><div>
+  1. 藍色占 $\dfrac{15}{50}=30\%$，圓心角 $360^\circ\times 30\% = 108^\circ$；白色占 $\dfrac{10}{50}=20\%$，圓心角 $360^\circ\times 20\% = 72^\circ$。<br>
+  2. $\dfrac{54^\circ}{360^\circ} = \dfrac{3}{20} = 15\%$；交通費 $60000 \times 15\% = 9000$ 元。<br>
+  3. 組距 $70-60=10$ 分；組中點 $\dfrac{60+70}{2}=65$ 分；依「含下限、不含上限」原則，$70$ 分歸在 $70\sim 80$ 分組。<br>
+  4. 取基準值 $A=90$，差依序為 $+4, -1, +2, -3, +3$，總差為 $5$，平均數 $= 90 + \dfrac{5}{5} = 91$。<br>
+  5. 排序：$6, 8, 8, \mathbf{11}, 11, 14, 19$（共 $7$ 筆）。中位數為第 $4$ 筆 $= 11$；眾數為 $8$ 與 $11$（各出現 $2$ 次）。<br>
+  6. 排序：$3, 5, \mathbf{7, 9}, 12, 15$（共 $6$ 筆）。中位數 $= \dfrac{7+9}{2} = 8$；每個數都只出現 $1$ 次，沒有眾數。<br>
+  7. 總本數 $= 1\times 4 + 2\times 6 + 3\times 7 + 4\times 3 = 4+12+21+12 = 49$，平均數 $= \dfrac{49}{20} = 2.45$ 本；共 $20$ 人，中位數取第 $10$ 與第 $11$ 位平均，第 $1\sim 4$ 位為 $1$ 本、第 $5\sim 10$ 位為 $2$ 本、第 $11\sim 17$ 位為 $3$ 本，故中位數 $= \dfrac{2+3}{2} = 2.5$ 本；人數最多的是 $3$ 本（$7$ 人），眾數為 $3$ 本。<br>
+  8. 原平均數 $14$、原中位數 $14$；$18$ 改成 $68$ 總和增加 $50$，新平均數 $= 14 + \dfrac{50}{5} = 24$（增加 $10$）；排序不變，新中位數仍為 $14$（增加 $0$）。
+</div></details>
+
+<h2>八、課後習題</h2>
+<h3>【基礎題】</h3>
+<ol class="practice">
+  <li>某超商統計一天內賣出的 $200$ 杯飲料，其中紅茶占 $40\%$、綠茶占 $25\%$、奶茶有 $50$ 杯，其餘皆為咖啡。若畫成圓形圖，咖啡的圓心角是多少度？</li>
+  <li>某組 $6$ 筆資料為 $15,\ 18,\ 12,\ 20,\ 15,\ 16$，求其算術平均數、中位數與眾數。</li>
+  <li>已知 $5$ 個數的平均數為 $14$，其中 $4$ 個數是 $11,\ 13,\ 16,\ 18$，求第 $5$ 個數。</li>
+  <li>某班 $40$ 位同學的身高次數分配表如下（含下限、不含上限）：
+    <table>
+      <tr><th>身高（公分）</th><th>$140\sim 150$</th><th>$150\sim 160$</th><th>$160\sim 170$</th><th>$170\sim 180$</th></tr>
+      <tr><th>人數（人）</th><td>$5$</td><td>$14$</td><td>$15$</td><td>$6$</td></tr>
+    </table>
+    (1) $160$ 公分（含）以上的同學占全班百分之多少？<br>
+    (2) 全班身高的中位數會落在哪一組？
+  </li>
+  <li>某籃球隊 $5$ 位先發球員的身高分別為 $178,\ 182,\ 185,\ 186,\ 194$ 公分，若將全隊每人身高都加上 $2$ 公分（穿球鞋後），穿球鞋後的平均身高與中位數各是多少公分？</li>
+</ol>
+
+<h3>【進階題】</h3>
+<ol class="practice" start="6">
+  <li>七年乙班第一次段考數學全班 $32$ 人的平均分數為 $74$ 分，後來發現老師把小智的分數少算了 $16$ 分。更正後全班的數學平均分數變為多少分？</li>
+  <li>某校七年級甲班 $25$ 人與乙班 $35$ 人一起參加英聽測驗，甲班平均 $84$ 分，乙班平均 $72$ 分，求兩班合併後的總平均分數。</li>
+  <li>下表是某班 $30$ 位同學一次測驗答對題數的統計表，但有兩格缺漏，已知全班答對題數的平均數為 $3$ 題，求 $x$ 與 $y$ 的值：
+    <table>
+      <tr><th>答對題數（題）</th><th>$1$</th><th>$2$</th><th>$3$</th><th>$4$</th><th>$5$</th></tr>
+      <tr><th>人數（人）</th><td>$3$</td><td>$x$</td><td>$10$</td><td>$y$</td><td>$5$</td></tr>
+    </table>
+  </li>
+  <li>某次小考 $7$ 位同學的成績為 $65,\ 70,\ 75,\ 80,\ 80,\ 85,\ 100$，若將最高分 $100$ 分與最低分 $65$ 分各去掉一個後，剩下的 $5$ 個成績其平均數與中位數分別是多少？與原本相比有何變化？</li>
+</ol>
+
+<h3>【挑戰題】</h3>
+<ol class="practice" start="10">
+  <li>（加權平均數）某公司徵才考試分筆試、面試與實作三項，權數比為 $3:2:5$。阿明筆試 $80$ 分、面試 $85$ 分，若錄取標準為加權平均分數至少 $84$ 分，則阿明的實作測驗至少要考幾分？</li>
+  <li>（分組資料估計）利用第 4 題某班 $40$ 位同學的身高次數分配表（$140\sim 150$：$5$ 人、$150\sim 160$：$14$ 人、$160\sim 170$：$15$ 人、$170\sim 180$：$6$ 人），以各組組中點估計全班的平均身高。</li>
+  <li>（統計量綜合推理）已知有 $6$ 個正整數，它們的<strong>平均數是 $10$</strong>、<strong>中位數是 $9$</strong>，且<strong>唯一的眾數是 $8$</strong>。請求出這 $6$ 個正整數當中，<strong>最大數</strong>可能的最大值是多少？並寫出此時這 $6$ 個數為何。</li>
+</ol>
+
+<details><summary>課後習題答案與關鍵步驟</summary><div>
+  <strong>【基礎題】</strong><br>
+  1. 奶茶占 $\dfrac{50}{200}=25\%$；咖啡占 $100\%-40\%-25\%-25\%=10\%$；圓心角 $360^\circ\times 10\%=36^\circ$。<br>
+  2. 排序：$12, 15, \mathbf{15, 16}, 18, 20$。平均數 $\dfrac{96}{6}=16$；中位數 $\dfrac{15+16}{2}=15.5$；眾數 $15$。<br>
+  3. 總和 $14\times 5=70$，已知四數和 $11+13+16+18=58$，第 $5$ 個數為 $70-58=12$。<br>
+  4. (1) $160$ 公分以上有 $15+6=21$ 人，占 $\dfrac{21}{40}\times 100\%=52.5\%$。(2) 共 $40$ 人，中位數為第 $20$ 與第 $21$ 位平均；前兩組累積 $5+14=19$ 人，前三組累積 $19+15=34$ 人，故第 $20, 21$ 位都在 $160\sim 170$ 公分組。<br>
+  5. 原平均數 $\dfrac{178+182+185+186+194}{5}=\dfrac{925}{5}=185$ 公分，原中位數 $185$ 公分。每人同加 $2$ 公分，新平均數 $187$ 公分，新中位數 $187$ 公分。<br>
+  <strong>【進階題】</strong><br>
+  6. 總分增加 $16$ 分，平均分數增加 $\dfrac{16}{32}=0.5$ 分，更正後平均為 $74+0.5=74.5$ 分。<br>
+  7. 兩班總分 $= 84\times 25 + 72\times 35 = 2100 + 2520 = 4620$ 分；總人數 $25+35=60$ 人；總平均 $= \dfrac{4620}{60} = 77$ 分。<br>
+  8. 由總人數：$3+x+10+y+5=30 \implies x+y=12$。由總題數 $=3\times 30=90$：$1\times 3 + 2x + 3\times 10 + 4y + 5\times 5 = 90 \implies 58+2x+4y=90 \implies 2x+4y=32 \implies x+2y=16$。兩式相減得 $y=4$，代回得 $x=8$。<br>
+  9. 原平均數 $\dfrac{555}{7}\approx 79.29$ 分，原中位數 $80$ 分。去掉 $65$ 與 $100$ 後剩 $70,75,80,80,85$：新平均數 $\dfrac{390}{5}=78$ 分（變小了，因去掉的最高分偏高幅度大於最低分偏低幅度）；新中位數仍為 $80$ 分（不變）。<br>
+  <strong>【挑戰題】</strong><br>
+  10. 設實作考 $x$ 分，總權數 $3+2+5=10$。列不等式 $\dfrac{80\times 3 + 85\times 2 + 5x}{10} \ge 84 \implies 240+170+5x \ge 840 \implies 5x \ge 430 \implies x \ge 86$，故至少要考 $86$ 分。<br>
+  11. 各組組中點為 $145, 155, 165, 175$。取基準值 $165$，差為 $-20, -10, 0, +10$；總差 $=(-20)\times 5 + (-10)\times 14 + 0\times 15 + 10\times 6 = -100-140+60 = -180$；估計平均身高 $= 165 + \dfrac{-180}{40} = 165 - 4.5 = 160.5$ 公分。<br>
+  12. 設 $6$ 個正整數由小到大為 $a\le b\le c\le d\le e\le f$，總和 $10\times 6=60$。因中位數是 $9$，故 $\dfrac{c+d}{2}=9 \implies c+d=18$。要讓 $f$ 盡可能大，前 $5$ 個數要盡可能小！因唯一眾數是 $8$，故 $8$ 至少出現 $2$ 次，其餘數最多出現 $1$ 次。討論 $c$ 的可能：若 $c=8$ 則 $d=10$，此時可取 $b=8$（讓 $8$ 出現 $2$ 次），且 $a$ 最小可取正整數 $1$，而 $e$ 必須大於 $d=10$（因 $10$ 不能重複出現以免破壞唯一眾數），故 $e$ 最小取 $11$。驗算 $a+b+c+d+e = 1+8+8+10+11=38$，此時 $f=60-38=22$！（若讓 $8$ 出現 $3$ 次即 $a=b=c=8$，前五數和至少 $8+8+8+10+11=45$，反而使 $f=15$ 較小；若 $c=9,d=9$ 則 $9$ 出現 $2$ 次，要使 $8$ 為唯一眾數須 $8$ 出現 $3$ 次，只剩 $a,b$ 兩個位置放不下三個 $8$，不可能。）故最大數的最大值為 $22$，這 $6$ 個數為 $1, 8, 8, 10, 11, 22$。
+</div></details>
+
+<h2>九、重點整理</h2>
+<div class="box tip">
+  <span class="label">📋 統計圖表與資料分析核心總覽</span>
+  <table>
+    <tr><th>主題</th><th>核心公式與判讀重點</th></tr>
+    <tr><th>三大基礎圖表</th><td>長條圖比類別數量（柱間有空隙）；折線圖看時間趨勢（線越陡變化越大）；圓形圖看整體比例（$1\%=3.6^\circ$，$\text{圓心角}=360^\circ\times\text{百分比}$）。</td></tr>
+    <tr><th>分組與直方圖</th><td>組距 $=$ 上限 $-$ 下限；組中點 $=\dfrac{\text{下限}+\text{上限}}{2}$；組界採「含下限、不含上限」；直方圖柱子緊密相連。</td></tr>
+    <tr><th>算術平均數</th><td>$\bar{x}=\dfrac{x_1+\cdots+x_n}{n}$，$\text{總和}=\bar{x}\times n$；可用基準值平移法速算；<strong>會受極端值影響</strong>。</td></tr>
+    <tr><th>中位數</th><td><strong>先排序</strong>！奇數 $n$ 取第 $\dfrac{n+1}{2}$ 筆；偶數 $n$ 取第 $\dfrac{n}{2}$ 與 $\dfrac{n}{2}+1$ 筆的平均；<strong>幾乎不受極端值影響</strong>。</td></tr>
+    <tr><th>眾數</th><td>出現次數最多的資料值（不是次數本身）；可能不只一個，也可能沒有眾數（不可寫 $0$）。</td></tr>
+  </table>
+  <p style="margin-top:10px;">恭喜你完成了國中一年級全部 $11$ 課的數學旅程！這一課我們學會了用圖表與「集中趨勢（平均數、中位數、眾數）」來描述資料；升上國中二年級與三年級後，我們還會進一步學習<strong>相對次數與累積次數分配折線圖</strong>，並認識描述資料分散程度的<strong>四分位數、全距與盒狀圖</strong>，甚至進入充滿樂趣的<strong>機率</strong>世界！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_10_一元一次不等式.html">← 上一課：一元一次不等式</a>
+  <a href="lesson_12_線對稱與三視圖.html">下一課：線對稱與三視圖 →</a>
+</footer>
+</div>
+</body>
+</html>

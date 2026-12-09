@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中二年級（數A）｜第 11 課 空間中的平面與直線</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">高中二年級（數A）</a> › 第 11 課</nav>
+
+<header class="lesson">
+  <div class="tag">高中二年級（數A）・第 11 課</div>
+  <h1>空間中的平面與直線</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>理解平面的<strong>法向量</strong>，能寫出平面的點法式、一般式與截距式，並能由三點或幾何條件求出平面方程式。</li>
+    <li>會求兩平面的位置關係與夾角（二面角），以及點到平面、兩平行平面的距離。</li>
+    <li>理解空間直線的<strong>方向向量</strong>，能靈活互化直線的參數式、比例式與兩面式。</li>
+    <li>能判別直線與平面的位置關係、求交點與線面夾角，並會求點對平面的投影點與對稱點（含最短路徑問題）。</li>
+    <li>能判別空間中兩直線的位置關係（重合、平行、相交、歪斜），並會求點到空間直線的投影點、對稱點與距離。</li>
+    <li>能理解三元一次聯立方程組與三個平面相交情形的幾何對應；並透過延伸單元認識兩歪斜線距離、平面族與球面切平面。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li><strong>高一第 4 課 直線方程式</strong>：在二維平面上，$ax+by=c$ 的法向量是 $(a,b)$；點 $(x_0,y_0)$ 到直線 $ax+by+c=0$ 的距離為 $\dfrac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}$。</li>
+    <li><strong>第 8 課 向量的內積</strong>：$\vec a\cdot\vec b=|\vec a||\vec b|\cos\theta$；$\vec a\perp\vec b\iff\vec a\cdot\vec b=0$；$\vec a$ 在 $\vec b$ 上的正射影長為 $\dfrac{|\vec a\cdot\vec b|}{|\vec b|}$。</li>
+    <li><strong>第 9 課 空間概念</strong>：決定唯一平面的條件（不共線三點、一線與線外一點、兩相交直線、兩平行直線）；空間中兩直線有重合、平行、相交、歪斜四種關係；直線與平面垂直、二面角。</li>
+    <li><strong>第 10 課 空間向量</strong>：兩點距離公式、分點公式、$\vec a\parallel\vec b\iff\vec a=t\vec b$、三維內積 $a_1b_1+a_2b_2+a_3b_3$，以及延伸的<strong>外積</strong> $\vec a\times\vec b=(a_2b_3-a_3b_2,\ a_3b_1-a_1b_3,\ a_1b_2-a_2b_1)$（同時垂直 $\vec a,\vec b$，長度等於平行四邊形面積）。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 這一課在學什麼、為什麼要學</span>
+  <p>在二維平面上，一個一次方程式 $ax+by=c$ 畫出來是一條「直線」。那麼來到三維空間，多了一個變數 $z$，方程式 $ax+by+cz=d$ 畫出來是什麼呢？不是直線，而是一張無限延伸的<strong>平面</strong>！那三維空間裡的「直線」又該怎麼寫成方程式？我們得改用「出發點加上方向向量的倍數」（參數式），或是用「兩張平面的交線」（兩面式）來抓住它。</p>
+  <p>一旦把平面與直線都寫成方程式，原本在空間裡很難憑空想像的幾何題——像求交點、算夾角、找最短距離、算光線打到鏡面的反射路徑——就全部變成有固定步驟的代數計算。這些方法也是 3D 電腦繪圖（光線追蹤）、建築結構設計、無人機航線規劃與物理力學的核心工具。</p>
+</div>
+
+<h2>一、平面的法向量與平面方程式</h2>
+<p>想像手裡拿著一張硬紙板（代表平面 $E$），你想向朋友精準描述這張紙板在空間裡的位置與傾斜角度。如果只說「它經過原點」，紙板還可以朝任何方向亂轉；但如果我再插一根鉛筆垂直穿過這張紙板，並告訴你這根鉛筆的方向，整張紙板的傾斜程度就完全鎖死了！這根「垂直平面的方向」，就是平面的<strong>法向量</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義　平面的法向量</span>
+  若非零向量 $\vec n$ 垂直於平面 $E$（也就是 $\vec n$ 垂直於平面 $E$ 上的每一個向量），則稱 $\vec n$ 為平面 $E$ 的一個<strong>法向量</strong>，記作 $\vec n\perp E$。
+  <ul>
+    <li>同一平面的法向量<strong>不唯一</strong>：若 $\vec n$ 是平面 $E$ 的法向量，則對任意實數 $k\ne 0$，$k\vec n$ 也都是 $E$ 的法向量（可以伸縮、也可以反向，但不能是零向量 $\vec 0$）。</li>
+    <li>給定一個點 $P_0$ 與一個非零法向量 $\vec n$，就<strong>唯一決定</strong>一個通過 $P_0$ 且以 $\vec n$ 為法向量的平面。</li>
+  </ul>
+</div>
+
+<svg width="440" height="210" viewBox="0 0 440 210" role="img" aria-label="平面 E 的點法式示意圖：點 P0 與動點 P 均在平面 E 上，法向量 n 垂直於平面上的向量 P0P">
+  <polygon points="60,175 330,175 400,105 130,105" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.6"/>
+  <line x1="190" y1="145" x2="305" y2="145" stroke="#3c8c74" stroke-width="2.4"/>
+  <polygon points="305,145 294,140 294,150" fill="#3c8c74"/>
+  <line x1="190" y1="145" x2="190" y2="35" stroke="#c0392b" stroke-width="2.4"/>
+  <polygon points="190,35 185,46 195,46" fill="#c0392b"/>
+  <polyline points="190,131 204,131 204,145" fill="none" stroke="#1f2933" stroke-width="1.4"/>
+  <circle cx="190" cy="145" r="4" fill="#2f5d8a"/>
+  <circle cx="305" cy="145" r="4" fill="#3c8c74"/>
+  <g font-size="14">
+    <text x="82" y="164" fill="#2f5d8a" font-weight="600">平面 E</text>
+    <text x="148" y="165" fill="#2f5d8a">P₀(x₀,y₀,z₀)</text>
+    <text x="285" y="165" fill="#3c8c74">P(x,y,z)</text>
+    <text x="236" y="137" fill="#3c8c74">P₀P</text>
+    <text x="200" y="52" fill="#c0392b" font-weight="600">法向量 n = (a,b,c)</text>
+    <text x="218" y="118" fill="#5f6b7a" font-size="13">n · P₀P = 0</text>
+  </g>
+</svg>
+
+<div class="box thm">
+  <span class="label">公式　平面方程式的三種形式</span>
+  <ol>
+    <li><strong>點法式</strong>：過點 $P_0(x_0,y_0,z_0)$ 且以 $\vec n=(a,b,c)$ 為法向量的平面 $E$ 方程式為
+      $$a(x-x_0)+b(y-y_0)+c(z-z_0)=0$$
+    </li>
+    <li><strong>一般式</strong>：展開並移項後，任何平面都可寫成三元一次方程式
+      $$ax+by+cz=d\qquad (a,b,c\text{ 不全為 }0)$$
+      其中<strong>係數 $(a,b,c)$ 直接就是此平面的一個法向量</strong>！特別地，若平面過原點，則 $d=0$。</li>
+    <li><strong>截距式</strong>：若平面與 $x$ 軸、$y$ 軸、$z$ 軸分別交於 $(p,0,0)$、$(0,q,0)$、$(0,0,r)$（且 $p,q,r$ 皆不為 $0$），則稱 $p,q,r$ 為 $x,y,z$ 截距，平面方程式為
+      $$\frac{x}{p}+\frac{y}{q}+\frac{z}{r}=1$$
+    </li>
+  </ol>
+  <p><strong>特殊平面的特徵（「缺誰就跟誰平行」）：</strong></p>
+  <ul>
+    <li>三個坐標平面：$xy$ 平面為 $z=0$（法向量 $(0,0,1)$）；$yz$ 平面為 $x=0$；$xz$ 平面為 $y=0$。</li>
+    <li>方程式缺少 $z$（如 $2x+3y=6$），其法向量為 $(2,3,0)$，垂直於 $z$ 軸方向 $(0,0,1)$，代表此平面<strong>平行於 $z$ 軸</strong>（或包含 $z$ 軸，當常數項為 $0$ 時）。</li>
+    <li>方程式只含單一變數（如 $z=5$），其法向量為 $(0,0,1)$，代表此平面<strong>平行於 $xy$ 平面</strong>（垂直於 $z$ 軸）。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　$ax+by+cz=d$ 一定是平面，而且 $(a,b,c)$ 就是法向量？</span>
+  <p><strong>正向推導（點法式 → 一般式）：</strong>如上圖，設平面 $E$ 過定點 $P_0(x_0,y_0,z_0)$、法向量為 $\vec n=(a,b,c)$。對空間中任一點 $P(x,y,z)$：</p>
+  $$P\text{ 在平面 }E\text{ 上}\iff \overrightarrow{P_0P}\perp\vec n\iff \vec n\cdot\overrightarrow{P_0P}=0$$
+  <p>把坐標 $\overrightarrow{P_0P}=(x-x_0,\ y-y_0,\ z-z_0)$ 代入內積公式，立即得到點法式 $a(x-x_0)+b(y-y_0)+c(z-z_0)=0$。展開移項得 $ax+by+cz=ax_0+by_0+cz_0$，令常數 $d=ax_0+by_0+cz_0$，就是一般式。</p>
+  <p><strong>反向驗證（一般式 → 法向量）：</strong>反之，給定 $ax+by+cz=d$（$a,b,c$ 不全為 $0$），在它的解集合上任取一個定點 $P_0(x_0,y_0,z_0)$，則 $ax_0+by_0+cz_0=d$。將兩式相減得 $a(x-x_0)+b(y-y_0)+c(z-z_0)=0$，即 $(a,b,c)\cdot\overrightarrow{P_0P}=0$。這證明所有滿足方程式的點都與 $P_0$ 連成垂直於 $(a,b,c)$ 的向量，因此圖形正是過 $P_0$、法向量為 $(a,b,c)$ 的平面！</p>
+  <p><strong>截距式怎麼來？</strong>方程式 $\dfrac{x}{p}+\dfrac{y}{q}+\dfrac{z}{r}=1$ 是三元一次式，所以圖形必為平面；把 $(p,0,0)$、$(0,q,0)$、$(0,0,r)$ 三個不共線的點代入，通通滿足等式，因為不共線三點唯一決定一個平面，所以它就是所求平面。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基本：點法式、平行平面與中垂面）</span>
+  求下列各平面的方程式：
+  (1) 過點 $A(1,-2,3)$ 且法向量為 $\vec n=(2,-1,4)$；<br>
+  (2) 過點 $B(3,1,-2)$ 且平行於平面 $E:3x-2y+z=7$；<br>
+  (3) 空間中 $P(1,2,3)$ 與 $Q(3,-2,5)$ 兩點的垂直平分面（中垂面）。
+  <details><summary>看詳解</summary><div>
+    求平面方程式的核心口訣：<strong>先找一個「點」與一個「法向量」</strong>。<br><br>
+    (1) 點與法向量都直接給了，套用點法式：
+    $$2(x-1)-1(y+2)+4(z-3)=0 \implies 2x-y+4z-16=0$$
+    即 $2x-y+4z=16$。（速算技巧：看到法向量 $(2,-1,4)$，直接先寫左邊 $2x-y+4z$，再把點 $A(1,-2,3)$ 代入左邊算出常數 $2(1)-(-2)+4(3)=16$，更快更不易算錯！）<br><br>
+    (2) 看到「平行於平面 $E$」，先想到<strong>法向量相同</strong>！$E$ 的法向量為 $(3,-2,1)$，故所求平面可設為 $3x-2y+z=d$。<br>
+    代入點 $B(3,1,-2)$：$d=3(3)-2(1)+(-2)=5$。<br>
+    故平面方程式為 $3x-2y+z=5$。<br><br>
+    (3) 看到「$\overline{PQ}$ 的垂直平分面」，先想到兩件事：它<strong>通過中點 $M$</strong>，且<strong>垂直於線段 $\overline{PQ}$</strong>（所以 $\overrightarrow{PQ}$ 就是法向量）。<br>
+    中點 $M=\left(\dfrac{1+3}{2},\ \dfrac{2+(-2)}{2},\ \dfrac{3+5}{2}\right)=(2,0,4)$。<br>
+    $\overrightarrow{PQ}=(3-1,\ -2-2,\ 5-3)=(2,-4,2)$。因為法向量可以伸縮，約掉公因數 $2$ 取更簡單的 $\vec n=(1,-2,1)$。<br>
+    寫出左邊 $x-2y+z$，代入 $M(2,0,4)$ 得 $2-2(0)+4=6$。<br>
+    故中垂面方程式為 $x-2y+z=6$。<br>
+    （驗算：到 $P,Q$ 等距的性質——例如 $(6,0,0)$ 在此平面上，它到 $P$ 距離平方 $25+4+9=38$，到 $Q$ 距離平方 $9+4+25=38$，完全正確！）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（進階：不共線三點決定一平面）</span>
+  求過三點 $A(1,0,1)$、$B(2,1,0)$、$C(0,2,3)$ 的平面方程式。
+  <details><summary>看詳解</summary><div>
+    看到「過不共線三點求平面」，先想：點已經有三個可以任選，缺的只有<strong>法向量 $\vec n$</strong>。既然 $A,B,C$ 都在平面上，向量 $\overrightarrow{AB}$ 與 $\overrightarrow{AC}$ 就都躺在平面裡，因此法向量 $\vec n$ 必須<strong>同時垂直於 $\overrightarrow{AB}$ 與 $\overrightarrow{AC}$</strong>。<br><br>
+    先算平面上的兩個向量：
+    $$\overrightarrow{AB}=(2-1,\ 1-0,\ 0-1)=(1,1,-1),\qquad \overrightarrow{AC}=(0-1,\ 2-0,\ 3-1)=(-1,2,2)$$
+    <p><strong>方法一（用第 10 課學過的外積，最快）：</strong></p>
+    $$\vec n=\overrightarrow{AB}\times\overrightarrow{AC}=\left(\begin{vmatrix}1&-1\\2&2\end{vmatrix},\ \begin{vmatrix}-1&1\\2&-1\end{vmatrix},\ \begin{vmatrix}1&1\\-1&2\end{vmatrix}\right)=(2-(-2),\ 1-2,\ 2-(-1))=(4,-1,3)$$
+    檢查垂直：$(4,-1,3)\cdot(1,1,-1)=4-1-3=0$，$(4,-1,3)\cdot(-1,2,2)=-4-2+6=0$，確定沒算錯！<br>
+    接著代入 $A(1,0,1)$：$4(1)-1(0)+3(1)=7$，得平面方程式 $4x-y+3z=7$。<br><br>
+    <p><strong>方法二（不用外積，用內積解聯立）：</strong></p>
+    設 $\vec n=(a,b,c)$，由 $\vec n\perp\overrightarrow{AB}$ 與 $\vec n\perp\overrightarrow{AC}$ 得：
+    $$\begin{cases} a+b-c=0 \\ -a+2b+2c=0 \end{cases}$$
+    第一式乘 $2$ 加第二式消去 $c$：$a+4b=0\Rightarrow a=-4b$；代回第一式得 $c=a+b=-3b$。<br>
+    於是 $(a,b,c)=(-4b,\ b,\ -3b)$，取 $b=-1$ 得 $\vec n=(4,-1,3)$，同上得 $4x-y+3z=7$。<br><br>
+    <strong>最後一定要把另兩點 $B,C$ 代入驗算</strong>：$B(2,1,0)\to 8-1+0=7$；$C(0,2,3)\to 0-2+9=7$，三點全數滿足，百分之百正確！
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（進階：截距式與四面體體積）</span>
+  一平面 $E$ 通過點 $P(2,1,3)$，且與 $x,y,z$ 三軸正向的截距相等。求：<br>
+  (1) 平面 $E$ 的方程式；<br>
+  (2) 平面 $E$ 與三個坐標平面所圍成的四面體體積。
+  <details><summary>看詳解</summary><div>
+    看到題目提到「與三軸正向的截距」，立刻想到<strong>截距式</strong>！<br><br>
+    (1) 設三軸的共同截距為 $p$（$p \gt 0$），則截距式為：
+    $$\frac{x}{p}+\frac{y}{p}+\frac{z}{p}=1 \implies x+y+z=p$$
+    因為平面通過 $P(2,1,3)$，代入得 $p=2+1+3=6$。<br>
+    所以平面方程式為 $x+y+z=6$（截距式為 $\dfrac{x}{6}+\dfrac{y}{6}+\dfrac{z}{6}=1$）。<br><br>
+    (2) 這個四面體的四個頂點為原點 $O(0,0,0)$ 與三軸截點 $A(6,0,0)$、$B(0,6,0)$、$C(0,0,6)$。<br>
+    $\overline{OA}$、$\overline{OB}$、$\overline{OC}$ 兩兩互相垂直，所以把 $\triangle OAB$ 當底面、$\overline{OC}$ 當高：
+    $$\text{底面積}=\frac{1}{2}\times 6\times 6=18,\qquad \text{高}=6$$
+    $$\text{體積}=\frac{1}{3}\times\text{底面積}\times\text{高}=\frac{1}{3}\times 18\times 6=36$$
+    （一般公式：若平面截距為 $p,q,r$，與三坐標平面圍成的四面體體積就是 $\dfrac{1}{6}|pqr|$。）
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>把三維平面當成二維直線</strong>：在空間中，$x+2y=4$ <strong>不是一條直線</strong>，而是一張平行於 $z$ 軸的平面！（因為 $z$ 可以取任意實數，等於把 $xy$ 平面上的直線 $x+2y=4$ 上下無限拉成一面牆。）</li>
+    <li><strong>截距為 $0$ 卻硬寫截距式</strong>：只有當平面<strong>不通過原點</strong>且<strong>不平行任何坐標軸</strong>時（$p,q,r$ 均不為 $0$），才寫得出截距式。若題目說「三軸截距相等」而沒說「正數」，要小心檢查「截距全是 $0$（平面過原點）」的情況！</li>
+    <li><strong>求法向量時忘記約分或正負號算錯</strong>：用外積算完法向量，花 3 秒鐘和原本兩個向量做內積確認都是 $0$，能避免整題崩盤。</li>
+  </ul>
+</div>
+
+<h2>二、兩平面的夾角與點到平面的距離</h2>
+<p>有了平面方程式，就能用代數來量測平面之間的「角度」與「距離」。這兩件事的背後其實全靠一個主角：<strong>法向量</strong>！因為法向量已經完全抓住了平面的傾斜方向。</p>
+
+<div class="box thm">
+  <span class="label">性質　兩平面的位置關係與夾角</span>
+  設兩平面 $E_1:a_1x+b_1y+c_1z=d_1$（法向量 $\vec n_1=(a_1,b_1,c_1)$）與 $E_2:a_2x+b_2y+c_2z=d_2$（法向量 $\vec n_2=(a_2,b_2,c_2)$）：
+  <ul>
+    <li><strong>平行或重合</strong> $\iff \vec n_1\parallel\vec n_2$（即存在 $k\ne 0$ 使 $(a_1,b_1,c_1)=k(a_2,b_2,c_2)$）。進一步若 $d_1=kd_2$ 則<strong>重合</strong>，否則<strong>平行</strong>。</li>
+    <li><strong>相交於一直線</strong> $\iff \vec n_1\nparallel\vec n_2$。</li>
+    <li><strong>垂直</strong>：$E_1\perp E_2 \iff \vec n_1\perp\vec n_2 \iff a_1a_2+b_1b_2+c_1c_2=0$。</li>
+    <li><strong>兩平面的夾角（二面角）</strong>：兩相交平面會形成一對互補的夾角 $\theta$ 與 $180^\circ-\theta$，滿足
+      $$\cos\theta=\pm\frac{\vec n_1\cdot\vec n_2}{|\vec n_1||\vec n_2|}$$
+      若題目問「<strong>銳夾角</strong>」（$0^\circ \lt \theta\le 90^\circ$），直接加絕對值：
+      $$\cos\theta=\frac{|\vec n_1\cdot\vec n_2|}{|\vec n_1||\vec n_2|}$$
+    </li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　兩平面的夾角就是法向量的夾角（或補角）？</span>
+  <p>如圖，我們沿著兩平面交線的垂直方向「切一個橫截面」來看：原本兩張平面在截面上就變成兩條相交直線 $E_1,E_2$，夾出銳角 $\theta$。從交點 $O$ 出發在兩平面上各取一點 $A,B$，分別作兩平面的法線交於 $M$。</p>
+  <p>在四邊形 $OAMB$ 中，$\angle OAM=90^\circ$、$\angle OBM=90^\circ$，因為四邊形內角和為 $360^\circ$，所以 $\angle AMB=180^\circ-\theta$。如果把法向量 $\vec n_1$ 往外延長，就會看到 $\vec n_1$ 與 $\vec n_2$ 的夾角恰與 $\angle AMB$ 互補，也就是正好等於 $\theta$！若改選反方向的法向量，夾角就變成 $180^\circ-\theta$。因此「法向量的夾角」要嘛等於兩平面的銳夾角 $\theta$，要嘛等於鈍夾角 $180^\circ-\theta$。</p>
+</div>
+
+<svg width="450" height="215" viewBox="0 0 450 215" role="img" aria-label="兩相交平面的垂直截面圖：平面 E1 與 E2 交於點 O 夾角 theta，法向量 n1 與 n2 分別垂直於 E1 與 E2，在交點 M 形成互補角 180度減theta 與夾角 theta">
+  <line x1="35" y1="175" x2="415" y2="175" stroke="#2f5d8a" stroke-width="2.2"/>
+  <line x1="78" y1="199" x2="310" y2="25" stroke="#3c8c74" stroke-width="2.2"/>
+  <line x1="290" y1="175" x2="290" y2="35" stroke="#c0392b" stroke-width="2"/>
+  <polygon points="290,35 285,46 295,46" fill="#c0392b"/>
+  <line x1="290" y1="115" x2="230" y2="35" stroke="#d97706" stroke-width="2"/>
+  <polygon points="230,35 232,47 240,41" fill="#d97706"/>
+  <polyline points="278,175 278,163 290,163" fill="none" stroke="#1f2933" stroke-width="1.3"/>
+  <polyline points="244.4,74.2 251.6,83.8 261.2,76.6" fill="none" stroke="#1f2933" stroke-width="1.3"/>
+  <path d="M 158 175 A 48 48 0 0 0 148.4 146.2" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+  <path d="M 290 79 A 36 36 0 0 0 268.4 86.2" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+  <circle cx="110" cy="175" r="3.5" fill="#1f2933"/>
+  <circle cx="290" cy="175" r="3.5" fill="#2f5d8a"/>
+  <circle cx="254" cy="67" r="3.5" fill="#3c8c74"/>
+  <circle cx="290" cy="115" r="3.5" fill="#1f2933"/>
+  <g font-size="14">
+    <text x="96" y="193" fill="#1f2933">O</text>
+    <text x="163" y="165" fill="#1f2933">θ</text>
+    <text x="385" y="193" fill="#2f5d8a" font-weight="600">E₁</text>
+    <text x="315" y="34" fill="#3c8c74" font-weight="600">E₂</text>
+    <text x="295" y="193" fill="#2f5d8a">A</text>
+    <text x="234" y="64" fill="#3c8c74">B</text>
+    <text x="298" y="120" fill="#1f2933">M</text>
+    <text x="298" y="45" fill="#c0392b" font-weight="600">n₁</text>
+    <text x="208" y="42" fill="#d97706" font-weight="600">n₂</text>
+    <text x="272" y="75" fill="#c0392b">θ</text>
+    <text x="222" y="128" fill="#5f6b7a" font-size="13">180°−θ</text>
+  </g>
+</svg>
+
+<p>接著來看<strong>距離</strong>。還記得高一學過「點 $(x_0,y_0)$ 到直線 $ax+by+c=0$ 的距離公式」嗎？到三維空間，點到平面的距離公式長得一模一樣，只是多了一個 $z$ 項！</p>
+
+<div class="box thm">
+  <span class="label">公式　點到平面的距離、兩平行平面的距離與兩側判斷</span>
+  <ul>
+    <li><strong>點到平面的距離</strong>：點 $P(x_0,y_0,z_0)$ 到平面 $E:ax+by+cz=d$（即 $ax+by+cz-d=0$）的距離為
+      $$d(P,E)=\frac{|ax_0+by_0+cz_0-d|}{\sqrt{a^2+b^2+c^2}}$$
+    </li>
+    <li><strong>兩平行平面的距離</strong>：先將兩平行平面的 $x,y,z$ 係數<strong>化為完全相同</strong>，$E_1:ax+by+cz=d_1$、$E_2:ax+by+cz=d_2$，則
+      $$d(E_1,E_2)=\frac{|d_1-d_2|}{\sqrt{a^2+b^2+c^2}}$$
+    </li>
+    <li><strong>同側與異側判斷</strong>：令 $f(x,y,z)=ax+by+cz-d$。平面 $E$ 把空間分成 $f \gt 0$ 與 $f \lt 0$ 兩側：
+      <ul>
+        <li>$f(A)\cdot f(B) \gt 0 \iff A,B$ 在 $E$ 的<strong>同側</strong>；</li>
+        <li>$f(A)\cdot f(B) \lt 0 \iff A,B$ 在 $E$ 的<strong>異側</strong>。</li>
+      </ul>
+    </li>
+    <li><strong>兩平面的角平分面</strong>：到兩相交平面 $E_1,E_2$ 等距的點所成軌跡，是兩張互相垂直的角平分面：
+      $$\frac{a_1x+b_1y+c_1z-d_1}{\sqrt{a_1^2+b_1^2+c_1^2}}=\pm\frac{a_2x+b_2y+c_2z-d_2}{\sqrt{a_2^2+b_2^2+c_2^2}}$$
+    </li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　點到平面距離公式就是「正射影長」</span>
+  <p>設 $P(x_0,y_0,z_0)$ 到平面 $E:ax+by+cz=d$ 的垂足為 $H$，我們要求的距離正是 $\overline{PH}$。在平面 $E$ 上隨便挑一個點 $Q(x_1,y_1,z_1)$（因此滿足 $ax_1+by_1+cz_1=d$）。</p>
+  <p>觀察下圖：把斜向量 $\overrightarrow{QP}$ 往垂直於平面的法向量 $\vec n=(a,b,c)$ 上投影，它的<strong>正射影長</strong>正好就等於垂直高度 $\overline{PH}$！套用第 10 課的正射影長公式：</p>
+  $$d(P,E)=\overline{PH}=\frac{|\overrightarrow{QP}\cdot\vec n|}{|\vec n|}=\frac{|a(x_0-x_1)+b(y_0-y_1)+c(z_0-z_1)|}{\sqrt{a^2+b^2+c^2}}$$
+  <p>展開分子：$ax_0+by_0+cz_0-(ax_1+by_1+cz_1)$。因為 $Q$ 在平面上，$ax_1+by_1+cz_1=d$，所以不論我們剛才隨便挑的是哪一個點 $Q$，它都會整串化成常數 $d$！於是：</p>
+  $$d(P,E)=\frac{|ax_0+by_0+cz_0-d|}{\sqrt{a^2+b^2+c^2}}$$
+  <p>至於兩平行平面的距離，只需在 $E_1$ 上任取一點 $(x_0,y_0,z_0)$（滿足 $ax_0+by_0+cz_0=d_1$），求它到 $E_2$ 的距離，直接得 $\dfrac{|d_1-d_2|}{\sqrt{a^2+b^2+c^2}}$！</p>
+</div>
+
+<svg width="440" height="205" viewBox="0 0 440 205" role="img" aria-label="點 P 到平面 E 距離推導示意圖：Q 為平面 E 上任一點，H 為 P 在 E 上的垂足，向量 QP 在法向量 n 上的正射影長等於垂直距離 PH">
+  <polygon points="50,180 330,180 400,115 120,115" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.6"/>
+  <line x1="145" y1="155" x2="145" y2="22" stroke="#c0392b" stroke-width="2"/>
+  <polygon points="145,22 140,33 150,33" fill="#c0392b"/>
+  <line x1="145" y1="155" x2="145" y2="42" stroke="#c0392b" stroke-width="4.5" opacity="0.35"/>
+  <line x1="145" y1="155" x2="270" y2="42" stroke="#3c8c74" stroke-width="2.2"/>
+  <polygon points="270,42 258,46 265,53" fill="#3c8c74"/>
+  <line x1="270" y1="42" x2="270" y2="155" stroke="#2f5d8a" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="270" y1="42" x2="145" y2="42" stroke="#888" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <polyline points="258,155 258,143 270,143" fill="none" stroke="#1f2933" stroke-width="1.3"/>
+  <polyline points="145,54 157,54 157,42" fill="none" stroke="#888" stroke-width="1.2"/>
+  <circle cx="145" cy="155" r="4" fill="#3c8c74"/>
+  <circle cx="270" cy="155" r="4" fill="#2f5d8a"/>
+  <circle cx="270" cy="42" r="4.5" fill="#c0392b"/>
+  <g font-size="14">
+    <text x="68" y="170" fill="#2f5d8a" font-weight="600">平面 E</text>
+    <text x="115" y="172" fill="#3c8c74">Q(x₁,y₁,z₁)</text>
+    <text x="276" y="168" fill="#2f5d8a">H（垂足）</text>
+    <text x="278" y="42" fill="#c0392b" font-weight="600">P(x₀,y₀,z₀)</text>
+    <text x="153" y="34" fill="#c0392b" font-weight="600">n</text>
+    <text x="190" y="92" fill="#3c8c74">QP</text>
+    <text x="277" y="102" fill="#2f5d8a">d(P,E) = PH</text>
+    <text x="58" y="102" fill="#c0392b" font-size="13">正射影長</text>
+  </g>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 4（基本：兩平面夾角與垂直平面）</span>
+  (1) 求兩平面 $E_1:x+y+\sqrt{2}z=3$ 與 $E_2:x-y+\sqrt{2}z=1$ 的銳夾角。<br>
+  (2) 求過 $A(1,0,2)$、$B(2,1,0)$ 兩點且垂直於平面 $E:2x-y+z=4$ 的平面方程式。
+  <details><summary>看詳解</summary><div>
+    (1) 看到「兩平面夾角」，先讀出兩個法向量：$\vec n_1=(1,1,\sqrt{2})$、$\vec n_2=(1,-1,\sqrt{2})$。<br>
+    算內積與長度：
+    $$\vec n_1\cdot\vec n_2=1(1)+1(-1)+\sqrt{2}(\sqrt{2})=2$$
+    $$|\vec n_1|=\sqrt{1+1+2}=2,\qquad |\vec n_2|=\sqrt{1+1+2}=2$$
+    $$\cos\theta=\frac{|\vec n_1\cdot\vec n_2|}{|\vec n_1||\vec n_2|}=\frac{|2|}{2\times 2}=\frac{1}{2}$$
+    所以兩平面的銳夾角 $\theta=60^\circ$（若問兩平面的夾角，則為 $60^\circ$ 或 $120^\circ$）。<br><br>
+    (2) 設所求平面法向量為 $\vec n$。分析兩個垂直條件：
+    <ul>
+      <li>所求平面過 $A,B \implies \overrightarrow{AB}=(1,1,-2)$ 躺在平面內 $\implies \vec n\perp\overrightarrow{AB}$；</li>
+      <li>所求平面垂直於 $E \implies$ 兩法向量垂直 $\implies \vec n\perp\vec n_E=(2,-1,1)$。</li>
+    </ul>
+    因此 $\vec n$ 同時垂直於 $(1,1,-2)$ 與 $(2,-1,1)$，取外積：
+    $$\vec n=(1,1,-2)\times(2,-1,1)=(1-2,\ -4-1,\ -1-2)=(-1,-5,-3)$$
+    同乘 $-1$ 取更簡潔的法向量 $(1,5,3)$。<br>
+    代入 $A(1,0,2)$ 得 $1(1)+5(0)+3(2)=7$，故平面方程式為 $x+5y+3z=7$。<br>
+    （驗算：$B(2,1,0)\to 2+5+0=7$ 過 $B$；法向量內積 $(1,5,3)\cdot(2,-1,1)=2-5+3=0$ 確實垂直 $E$！）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（基本：點到平面與兩平行平面的距離）</span>
+  (1) 求點 $P(1,-2,3)$ 到平面 $E:2x-y+2z=4$ 的距離。<br>
+  (2) 求兩平行平面 $E_1:x-2y+2z=3$ 與 $E_2:2x-4y+4z=-12$ 的距離。
+  <details><summary>看詳解</summary><div>
+    (1) 先把平面移項成 $2x-y+2z-4=0$（不要忘記把常數 $4$ 移成 $-4$！），套點到平面距離公式：
+    $$d(P,E)=\frac{|2(1)-(-2)+2(3)-4|}{\sqrt{2^2+(-1)^2+2^2}}=\frac{|2+2+6-4|}{\sqrt{9}}=\frac{6}{3}=2$$
+    (2) 看到兩平行平面求距離，<strong>第一動作：把 $x,y,z$ 的係數化成一樣！</strong><br>
+    把 $E_2$ 兩邊同除以 $2$，得 $E_2:x-2y+2z=-6$。<br>
+    現在 $E_1:x-2y+2z=3$ 與 $E_2:x-2y+2z=-6$ 的 $(a,b,c)$ 完全相同，套公式：
+    $$d(E_1,E_2)=\frac{|3-(-6)|}{\sqrt{1^2+(-2)^2+2^2}}=\frac{9}{3}=3$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（進階：定距平行平面與角平分面）</span>
+  (1) 求與平面 $E:2x-2y+z=5$ 平行且距離為 $2$ 的所有平面方程式。<br>
+  (2) 求兩平面 $E_1:x+2y-2z=1$ 與 $E_2:2x-y+2z=4$ 的角平分面方程式，並驗證這兩張角平分面互相垂直。
+  <details><summary>看詳解</summary><div>
+    (1) 與 $E$ 平行 $\implies$ 設所求平面為 $2x-2y+z=d$。<br>
+    利用平行平面距離公式（法向量長度 $\sqrt{2^2+(-2)^2+1^2}=3$）：
+    $$\frac{|d-5|}{3}=2 \implies |d-5|=6 \implies d-5=6\text{ 或 }-6$$
+    解得 $d=11$ 或 $d=-1$。<br>
+    故有兩張平面（分布在 $E$ 的兩側）：$2x-2y+z=11$ 與 $2x-2y+z=-1$。<br><br>
+    (2) 設角平分面上任一點為 $P(x,y,z)$，它到 $E_1$ 與 $E_2$ 的距離相等：
+    $$\frac{|x+2y-2z-1|}{\sqrt{1^2+2^2+(-2)^2}}=\frac{|2x-y+2z-4|}{\sqrt{2^2+(-1)^2+2^2}}$$
+    兩邊分母恰好都是 $3$，直接約掉得 $|x+2y-2z-1|=|2x-y+2z-4|$，去絕對值分正負兩種情況：
+    <ul>
+      <li>取正號：$x+2y-2z-1=2x-y+2z-4 \implies x-3y+4z=3$；</li>
+      <li>取負號：$x+2y-2z-1=-(2x-y+2z-4) \implies 3x+y=5$。</li>
+    </ul>
+    驗證兩角平分面垂直：法向量分別為 $(1,-3,4)$ 與 $(3,1,0)$，內積為 $1(3)+(-3)(1)+4(0)=0$，確實互相垂直！<br>
+    （幾何直覺：兩相交平面的銳角平分面與鈍角平分面，所夾角度正好是 $\dfrac{\theta}{2}+\dfrac{180^\circ-\theta}{2}=90^\circ$！）
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>忘記統一係數就套平行平面距離公式</strong>：遇到 $x-2y+2z=3$ 與 $2x-4y+4z=-12$，直接算 $|3-(-12)|$ 是錯的！一定要先約分或擴分讓兩邊 $(a,b,c)$ 一模一樣。</li>
+    <li><strong>點到平面距離公式忘記移項變號</strong>：平面寫成 $2x-y+2z=4$ 時，分子是 $|2x_0-y_0+2z_0\mathbf{-4}|$，不是 $+4$。養成先寫成「$=0$」再代點的習慣就不會錯。</li>
+    <li><strong>忘記「與平面相距 $k$ 的平行平面」有兩張</strong>：去絕對值 $|d-d_0|=k|\vec n|$ 時，一定有「$+$」和「$-$」兩個答案（分別在原平面的兩側）。</li>
+  </ul>
+</div>
+
+<h2>三、空間中的直線方程式（參數式、比例式與兩面式）</h2>
+<p>學會用一個三元一次方程式表示平面之後，接下來面對一個關鍵問題：<strong>空間中的一條「直線」要怎麼寫成方程式？</strong></p>
+<p>我們無法只寫「一個」一次方程式（那會變成平面），因此數學家發展了三種互補的寫法：最實用的<strong>參數式</strong>、方便閱讀的<strong>比例式</strong>，以及從幾何交線出發的<strong>兩面式</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義　直線的方向向量</span>
+  若非零向量 $\vec v$ 與空間直線 $L$ 平行（也就是 $\vec v$ 沿著 $L$ 的方向），則稱 $\vec v$ 為直線 $L$ 的一個<strong>方向向量</strong>。
+  <ul>
+    <li>同一條直線的方向向量不唯一：若 $\vec v$ 是方向向量，則對任意 $k\ne 0$，$k\vec v$ 也都是方向向量。</li>
+    <li>給定直線上一個定點 $P_0$ 與一個方向向量 $\vec v$，就<strong>唯一決定</strong>空間中的一條直線。</li>
+  </ul>
+</div>
+
+<svg width="450" height="210" viewBox="0 0 450 210" role="img" aria-label="空間直線參數式示意圖：從原點 O 出發到定點 P0 的向量加上方向向量 v 的 t 倍，即得直線上動點 P(t) 的位置向量">
+  <line x1="75" y1="172" x2="365" y2="56" stroke="#2f5d8a" stroke-width="2.2"/>
+  <line x1="180" y1="130" x2="250" y2="102" stroke="#c0392b" stroke-width="3.2"/>
+  <polygon points="250,102 237,102 241,111" fill="#c0392b"/>
+  <line x1="55" y1="185" x2="180" y2="130" stroke="#3c8c74" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <polygon points="180,130 168,131 172,139" fill="#3c8c74"/>
+  <line x1="55" y1="185" x2="320" y2="74" stroke="#5f6b7a" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <polygon points="320,74 308,75 312,83" fill="#5f6b7a"/>
+  <circle cx="55" cy="185" r="4" fill="#1f2933"/>
+  <circle cx="110" cy="158" r="3.5" fill="#2f5d8a"/>
+  <circle cx="180" cy="130" r="4.5" fill="#2f5d8a"/>
+  <circle cx="250" cy="102" r="3.5" fill="#2f5d8a"/>
+  <circle cx="320" cy="74" r="4.5" fill="#c0392b"/>
+  <g font-size="13">
+    <text x="36" y="195" fill="#1f2933" font-size="14">O</text>
+    <text x="92" y="148" fill="#5f6b7a">t = −1</text>
+    <text x="122" y="119" fill="#2f5d8a" font-weight="600">P₀ (t = 0)</text>
+    <text x="242" y="88" fill="#2f5d8a">t = 1</text>
+    <text x="278" y="42" fill="#c0392b" font-weight="600">P(t) = P₀ + t v</text>
+    <text x="218" y="130" fill="#c0392b" font-weight="600">v = (a,b,c)</text>
+    <text x="115" y="177" fill="#3c8c74">OP₀</text>
+    <text x="225" y="160" fill="#5f6b7a">OP = OP₀ + t v</text>
+    <text x="372" y="62" fill="#2f5d8a" font-size="14" font-weight="600">L</text>
+  </g>
+</svg>
+
+<div class="box thm">
+  <span class="label">公式　空間直線的三種表示法</span>
+  設直線 $L$ 過定點 $P_0(x_0,y_0,z_0)$，方向向量為 $\vec v=(a,b,c)$：
+  <ol>
+    <li><strong>參數式（最萬能、最推薦用於計算）</strong>：
+      $$L:\begin{cases} x=x_0+at \\ y=y_0+bt \\ z=z_0+ct \end{cases}\qquad (t\in\mathbb{R})$$
+      直觀意義：想像一顆點在時間 $t=0$ 時位於 $P_0$，以速度向量 $\vec v$ 等速移動，每個實數 $t$ 都唯一對應直線上的一個點 $P(t)$。</li>
+    <li><strong>比例式（又稱對稱式）</strong>：當 $a,b,c$ 皆不為 $0$ 時，從參數式解出 $t$ 並令三者相等：
+      $$\frac{x-x_0}{a}=\frac{y-y_0}{b}=\frac{z-z_0}{c}$$
+      若其中有分量為 $0$，<strong>不可把 $0$ 放進分母</strong>！例如 $a=0$、$b,c\ne 0$ 時寫作
+      $$\frac{y-y_0}{b}=\frac{z-z_0}{c},\quad x=x_0$$
+      若 $a=b=0$、$c\ne 0$（平行於 $z$ 軸的鉛直線），則直接寫作 $x=x_0,\ y=y_0$（$z$ 為任意實數）。</li>
+    <li><strong>兩面式</strong>：以兩個不平行平面的交線表示直線：
+      $$L:\begin{cases} a_1x+b_1y+c_1z=d_1 \\ a_2x+b_2y+c_2z=d_2 \end{cases}\qquad (\vec n_1\nparallel\vec n_2)$$
+      此時直線 $L$ 同時躺在兩張平面上，所以它的方向向量同時垂直於 $\vec n_1$ 與 $\vec n_2$，可直接取外積：
+      $$\vec v=\vec n_1\times\vec n_2$$
+    </li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　空間直線要「兩個方程式」或「一個參數」？（自由度觀點）</span>
+  <p>三維空間中的一個點 $(x,y,z)$ 有 <strong>$3$ 個自由度</strong>（三個坐標可自由挑選）：</p>
+  <ul>
+    <li>加上 <strong>$1$ 個</strong>一次方程式（如 $ax+by+cz=d$），限制掉 $1$ 個自由度，剩下 $3-1=2$ 維，也就是一張<strong>平面</strong>。</li>
+    <li>同時聯立 <strong>$2$ 個</strong>不平行的一次方程式（兩面式），限制掉 $2$ 個自由度，剩下 $3-2=1$ 維，也就是一條<strong>直線</strong>！</li>
+    <li>至於參數式，則是反過來從 $0$ 維定點出發，只給出 <strong>$1$ 個</strong>可以自由變動的實數 $t$，自然就掃出 $1$ 維的直線。</li>
+  </ul>
+  <p>解題策略上，遇到比例式或兩面式時，<strong>幾乎都要先轉成參數式</strong>——因為一旦有了參數式 $(x_0+at,\ y_0+bt,\ z_0+ct)$，直線上所有點就只剩「一個未知數 $t$」，不論代平面求交點還是做內積求垂足，都瞬間降維成一元一次方程式！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（基本：由兩點求直線方程式與點在線上判斷）</span>
+  已知空間中兩點 $A(1,-2,3)$ 與 $B(3,2,-1)$。<br>
+  (1) 求直線 $AB$ 的參數式與比例式；<br>
+  (2) 判斷 $C(2,0,1)$ 與 $D(4,4,-2)$ 是否在直線 $AB$ 上。
+  <details><summary>看詳解</summary><div>
+    (1) 求直線先找「一個點」與「一個方向向量」。<br>
+    方向向量 $\overrightarrow{AB}=(3-1,\ 2-(-2),\ -1-3)=(2,4,-4)$。為了計算簡單，同除以 $2$ 取 $\vec v=(1,2,-2)$。<br>
+    取定點 $A(1,-2,3)$，得參數式：
+    $$\begin{cases} x=1+t \\ y=-2+2t \\ z=3-2t \end{cases}\quad (t\in\mathbb{R})$$
+    （註：若取 $B(3,2,-1)$ 當定點或用 $(2,4,-4)$ 當方向向量，寫法長得不同但都代表同一條直線！）<br>
+    消去 $t$ 得比例式：
+    $$\frac{x-1}{1}=\frac{y+2}{2}=\frac{z-3}{-2}$$
+    (2) 判斷點是否在直線上，把點代入比例式看三個比值是否全相等（或代入參數式看三個分量解出的 $t$ 是否同一個）：<br>
+    <ul>
+      <li>檢驗 $C(2,0,1)$：$\dfrac{2-1}{1}=1$、$\dfrac{0+2}{2}=1$、$\dfrac{1-3}{-2}=1$，三個比值全是 $1$，所以 $C$ <strong>在直線 $AB$ 上</strong>（恰為 $t=1$，也是 $\overline{AB}$ 中點）。</li>
+      <li>檢驗 $D(4,4,-2)$：$\dfrac{4-1}{1}=3$、$\dfrac{4+2}{2}=3$，但 $\dfrac{-2-3}{-2}=\dfrac{5}{2}\ne 3$，所以 $D$ <strong>不在直線 $AB$ 上</strong>。</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（進階：兩面式化為參數式與比例式）</span>
+  將直線的兩面式 $L:\begin{cases} x+y-z=2 \\ 2x-y+3z=1 \end{cases}$ 化為參數式與比例式。
+  <details><summary>看詳解</summary><div>
+    把「兩面式轉參數式」是空間直線的必考基本功，提供兩種最順手的做法：<br><br>
+    <strong>方法一（找一個特點＋法向量外積求方向向量，最直觀）：</strong><br>
+    ① 找直線上任一個點：隨便令某個坐標為 $0$（這裡令 $z=0$），代入兩平面解二元一次聯立：
+    $$\begin{cases} x+y=2 \\ 2x-y=1 \end{cases}$$
+    兩式相加得 $3x=3\Rightarrow x=1$，代回得 $y=1$。於是得到定點 $P_0(1,1,0)$。（如果令 $z=0$ 剛好無解，代表直線與 $xy$ 平面平行，改令 $x=0$ 或 $y=0$ 即可！）<br>
+    ② 求方向向量：兩平面法向量為 $\vec n_1=(1,1,-1)$、$\vec n_2=(2,-1,3)$，取外積：
+    $$\vec v=\vec n_1\times\vec n_2=(3-1,\ -2-3,\ -1-2)=(2,-5,-3)$$
+    ③ 寫出參數式與比例式：
+    $$L:\begin{cases} x=1+2t \\ y=1-5t \\ z=-3t \end{cases}\ (t\in\mathbb{R}),\qquad \frac{x-1}{2}=\frac{y-1}{-5}=\frac{z}{-3}$$
+    <br>
+    <strong>方法二（直接設某變數為參數，解另外兩個變數）：</strong><br>
+    把兩式直接相加消去 $y$：$3x+2z=3 \implies x=1-\dfrac{2}{3}z$。<br>
+    為了避免分數，巧妙地令 $z=-3t$，立刻得 $x=1+2t$，再代回第一式得 $y=2-x+z=2-(1+2t)-3t=1-5t$，結果完全相同！<br><br>
+    <strong>驗算（強烈建議每次必做）</strong>：把 $(1+2t,\ 1-5t,\ -3t)$ 代回原兩面式：
+    $(1+2t)+(1-5t)-(-3t)=2$ 恆成立；$2(1+2t)-(1-5t)+3(-3t)=1$ 恆成立！完全無誤。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（進階：標準化比例式的陷阱）</span>
+  求直線 $L:\dfrac{2x-1}{4}=\dfrac{3-y}{2}=\dfrac{z+1}{3}$ 的一個定點、一個方向向量與參數式。
+  <details><summary>看詳解</summary><div>
+    <strong>看到比例式千萬別急著抄分母！</strong>標準比例式 $\dfrac{x-x_0}{a}=\dfrac{y-y_0}{b}=\dfrac{z-z_0}{c}$ 要求分子的 $x,y,z$ 係數都必須是 <strong>$+1$</strong>。<br>
+    逐項把分子化成 $+1$ 係數：
+    <ul>
+      <li>$\dfrac{2x-1}{4}$：分子分母同除以 $2$，得 $\dfrac{x-\frac{1}{2}}{2}$；</li>
+      <li>$\dfrac{3-y}{2}$：分子分母同乘 $-1$，得 $\dfrac{y-3}{-2}$；</li>
+      <li>$\dfrac{z+1}{3}=\dfrac{z-(-1)}{3}$：已是標準形式。</li>
+    </ul>
+    因此標準比例式為：
+    $$\frac{x-\frac{1}{2}}{2}=\frac{y-3}{-2}=\frac{z+1}{3}$$
+    讀出一個定點 $\left(\dfrac{1}{2},3,-1\right)$，一個方向向量 $\vec v=(2,-2,3)$，參數式為：
+    $$\begin{cases} x=\dfrac{1}{2}+2t \\ y=3-2t \\ z=-1+3t \end{cases}\quad (t\in\mathbb{R})$$
+    （驗算：將 $t=1$ 代入參數式得 $\left(\dfrac{5}{2},1,2\right)$，代回原題比例式得 $\dfrac{5-1}{4}=\dfrac{3-1}{2}=\dfrac{2+1}{3}=1$，三個比值全相等，確認化簡無誤！）
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>比例式沒化標準就亂抄方向向量</strong>：看到 $\dfrac{3-y}{2}$ 就把 $y$ 方向分量寫成 $+2$，其實是 $-2$！看到 $\dfrac{2x-1}{4}$ 把 $x$ 方向分量寫成 $4$，其實是 $2$！</li>
+    <li><strong>以為直線的參數式只有唯一答案</strong>：比對詳解時發現自己的參數式數字跟參考答案不同，別馬上以為算錯！只要檢查兩件事：(1) 自己的方向向量與答案平行；(2) 自己的定點代入答案也滿足，兩者就是同一條直線。</li>
+    <li><strong>把 $x=2,\ \dfrac{y-1}{3}=\dfrac{z+2}{4}$ 誤看成兩面式裡少一條</strong>：其實這就是比例式（方向向量 $(0,3,4)$，$x$ 恆為 $2$），寫成參數式是 $x=2,\ y=1+3t,\ z=-2+4t$。</li>
+  </ul>
+</div>
+
+<h2>四、直線與平面的位置關係、交點、投影點與對稱點</h2>
+<p>把空間直線與平面放在同一個舞台上，它們之間只會出現三種關係：<strong>交於一點</strong>、<strong>平行不相交</strong>、或是<strong>直線整條落在平面上</strong>。把直線的參數式代入平面方程式，一切立刻水落石出！</p>
+
+<div class="box thm">
+  <span class="label">性質　直線與平面的位置關係與線面夾角</span>
+  設直線 $L$ 過 $P_0(x_0,y_0,z_0)$、方向向量 $\vec v=(l,m,n)$；平面 $E:ax+by+cz=d$、法向量 $\vec n=(a,b,c)$。將參數式 $(x_0+lt,\ y_0+mt,\ z_0+nt)$ 代入 $E$，整理成關於 $t$ 的一元一次方程式：
+  $$(\vec v\cdot\vec n)\,t = d-(ax_0+by_0+cz_0)$$
+  <ol>
+    <li><strong>交於一點</strong> $\iff \vec v\cdot\vec n\ne 0$（$\vec v$ 不垂直 $\vec n$）：$t$ 有唯一解，代回參數式即得交點。</li>
+    <li><strong>平行不相交（$L\parallel E$）</strong> $\iff \vec v\cdot\vec n=0$ 且 $P_0\notin E$（變成 $0\cdot t=\text{非零數}$，無解）。</li>
+    <li><strong>直線在平面上（$L\subset E$）</strong> $\iff \vec v\cdot\vec n=0$ 且 $P_0\in E$（變成 $0\cdot t=0$，無限多解）。</li>
+  </ol>
+  <p><strong>直線與平面的夾角 $\phi$</strong>（$0^\circ\le\phi\le 90^\circ$）：定義為直線 $L$ 與它在平面 $E$ 上正射影直線 $L'$ 的銳夾角，滿足</p>
+  $$\sin\phi=\frac{|\vec v\cdot\vec n|}{|\vec v||\vec n|}$$
+  <p>（特別地，當 $L\perp E$ 時 $\vec v\parallel\vec n$，$\sin\phi=1$，$\phi=90^\circ$；當 $L\parallel E$ 或 $L\subset E$ 時 $\vec v\perp\vec n$，$\sin\phi=0$，$\phi=0^\circ$。）</p>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　線面夾角是用 $\sin\phi$，而不是 $\cos\phi$？</span>
+  <p>這是最容易記反的公式，看圖一次記一輩子！直線的方向向量 $\vec v$ 沿著 $L$，但平面的法向量 $\vec n$ 是<strong>垂直</strong>於平面（也就垂直於投影線 $L'$）的。</p>
+  <p>如下圖，如果設 $\vec v$ 與 $\vec n$ 的銳夾角為 $\alpha$，由向量內積公式知道 $\cos\alpha=\dfrac{|\vec v\cdot\vec n|}{|\vec v||\vec n|}$。但我們要的線面夾角 $\phi$ 是 $L$ 與投影線 $L'$ 之間的角，因為 $\vec n\perp L'$，所以 $\phi+\alpha=90^\circ$（互餘）！根據餘角關係：</p>
+  $$\sin\phi=\cos(90^\circ-\phi)=\cos\alpha=\frac{|\vec v\cdot\vec n|}{|\vec v||\vec n|}$$
+  <p>記憶口訣：<strong>同類（線對線、面對面）夾角用 $\cos$；異類（線對面，方向配法向差 $90^\circ$）夾角用 $\sin$！</strong></p>
+</div>
+
+<svg width="475" height="215" viewBox="0 0 475 215" role="img" aria-label="直線與平面夾角示意圖：直線 L 交平面 E 於 O，法向量 n 垂直於平面，投影線 L' 在平面上，線面夾角 phi 與法線夾角 alpha 互餘">
+  <polygon points="40,185 340,185 410,120 110,120" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.6"/>
+  <line x1="175" y1="160" x2="175" y2="28" stroke="#c0392b" stroke-width="2.2"/>
+  <polygon points="175,28 170,39 180,39" fill="#c0392b"/>
+  <line x1="142.5" y1="185" x2="175" y2="160" stroke="#2f5d8a" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <line x1="175" y1="160" x2="305" y2="60" stroke="#2f5d8a" stroke-width="2.4"/>
+  <polygon points="305,60 293,63 299,71" fill="#2f5d8a"/>
+  <line x1="175" y1="160" x2="305" y2="160" stroke="#3c8c74" stroke-width="2.2"/>
+  <line x1="305" y1="60" x2="305" y2="160" stroke="#888" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <polyline points="293,160 293,148 305,148" fill="none" stroke="#1f2933" stroke-width="1.3"/>
+  <polyline points="175,148 187,148 187,160" fill="none" stroke="#888" stroke-width="1.1"/>
+  <path d="M 223 160 A 48 48 0 0 0 213.0 130.7" fill="none" stroke="#3c8c74" stroke-width="1.8"/>
+  <path d="M 175 122 A 38 38 0 0 1 205.1 136.8" fill="none" stroke="#c0392b" stroke-width="1.8"/>
+  <circle cx="175" cy="160" r="4" fill="#1f2933"/>
+  <g font-size="14">
+    <text x="58" y="174" fill="#2f5d8a" font-weight="600">平面 E</text>
+    <text x="158" y="176" fill="#1f2933">O</text>
+    <text x="183" y="40" fill="#c0392b" font-weight="600">法向量 n</text>
+    <text x="314" y="62" fill="#2f5d8a" font-weight="600">直線 L（方向 v）</text>
+    <text x="314" y="165" fill="#3c8c74" font-weight="600">投影線 L'</text>
+    <text x="230" y="150" fill="#3c8c74" font-weight="600">φ</text>
+    <text x="191" y="118" fill="#c0392b" font-weight="600">α</text>
+    <text x="184" y="76" fill="#c0392b" font-size="13">α = 90°−φ</text>
+  </g>
+</svg>
+
+<div class="box thm">
+  <span class="label">核心方法　點 $P$ 對平面 $E$ 的投影點（垂足）$H$ 與對稱點 $P'$</span>
+  設點 $P(x_0,y_0,z_0)$、平面 $E:ax+by+cz=d$（法向量 $\vec n=(a,b,c)$）：
+  <ol>
+    <li><strong>做垂線</strong>：過 $P$ 且垂直於 $E$ 的直線，方向向量就是 $\vec n$，故垂足 $H$ 必可寫成參數式
+      $$H=(x_0+at,\ y_0+bt,\ z_0+ct)$$
+    </li>
+    <li><strong>代平面求 $t$</strong>：把 $H$ 代入 $ax+by+cz=d$，解出唯一的 $t$：
+      $$t=-\frac{ax_0+by_0+cz_0-d}{a^2+b^2+c^2}$$
+      代回即得<strong>投影點（垂足）</strong> $H=P+t\vec n$。</li>
+    <li><strong>由中點得對稱點</strong>：因為 $H$ 是 $\overline{PP'}$ 的中點（$H=\dfrac{P+P'}{2}$），所以
+      $$P'=2H-P=P+2t\vec n$$
+    </li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（基本：直線與平面的交點與夾角）</span>
+  已知直線 $L:\dfrac{x-1}{2}=\dfrac{y+1}{-1}=\dfrac{z-2}{2}$ 與平面 $E:x+2y-2z=3$。<br>
+  (1) 求 $L$ 與 $E$ 的交點坐標；<br>
+  (2) 求 $L$ 與 $E$ 夾角 $\phi$ 的正弦值 $\sin\phi$。
+  <details><summary>看詳解</summary><div>
+    (1) 看到「直線與平面求交點」，立刻先把 $L$ 改成<strong>參數式</strong>：
+    $$\begin{cases} x=1+2t \\ y=-1-t \\ z=2+2t \end{cases}$$
+    代入平面 $E:x+2y-2z=3$：
+    $$(1+2t)+2(-1-t)-2(2+2t)=3$$
+    $$1+2t-2-2t-4-4t=3 \implies -5-4t=3 \implies -4t=8 \implies t=-2$$
+    代回參數式得交點 $(1+2(-2),\ -1-(-2),\ 2+2(-2))=(-3,1,-2)$。<br>
+    （驗算：代入 $E$ 得 $-3+2(1)-2(-2)=-3+2+4=3$，正確！）<br><br>
+    (2) $L$ 的方向向量 $\vec v=(2,-1,2)$（$|\vec v|=\sqrt{4+1+4}=3$）；$E$ 的法向量 $\vec n=(1,2,-2)$（$|\vec n|=\sqrt{1+4+4}=3$）。<br>
+    線面夾角用 $\sin$：
+    $$\sin\phi=\frac{|\vec v\cdot\vec n|}{|\vec v||\vec n|}=\frac{|2(1)+(-1)(2)+2(-2)|}{3\times 3}=\frac{|-4|}{9}=\frac{4}{9}$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（進階：投影點、對稱點與最短路徑）</span>
+  已知平面 $E:x-2y+2z=2$，以及空間中兩點 $A(5,-1,2)$、$B(-1,-1,2)$。<br>
+  (1) 求點 $A$ 在平面 $E$ 上的投影點 $H$，與 $A$ 對平面 $E$ 的對稱點 $A'$；<br>
+  (2) 判斷 $A,B$ 在平面 $E$ 的同側還是異側；<br>
+  (3) 在平面 $E$ 上求一點 $Q$，使 $\overline{AQ}+\overline{QB}$ 最小，並求此最小值。
+  <details><summary>看詳解</summary><div>
+    (1) 平面 $E$ 的法向量 $\vec n=(1,-2,2)$。過 $A(5,-1,2)$ 垂直 $E$ 的直線參數式為 $(5+t,\ -1-2t,\ 2+2t)$。<br>
+    代入 $E:x-2y+2z=2$：
+    $$(5+t)-2(-1-2t)+2(2+2t)=2 \implies 11+9t=2 \implies t=-1$$
+    代回得<strong>投影點</strong> $H=(5-1,\ -1+2,\ 2-2)=(4,1,0)$。（驗算 $E$：$4-2+0=2$，在平面上！）<br>
+    <strong>對稱點</strong> $A'=2H-A=(8-5,\ 2-(-1),\ 0-2)=(3,3,-2)$。<br><br>
+    (2) 令 $f(x,y,z)=x-2y+2z-2$：<br>
+    $f(A)=5-2(-1)+2(2)-2=9 \gt 0$；$f(B)=-1-2(-1)+2(2)-2=3 \gt 0$。<br>
+    因為 $f(A)$ 與 $f(B)$ 同為正數，所以 $A,B$ 在平面 $E$ 的<strong>同側</strong>。<br><br>
+    (3) 看到「同側兩點到平面折線最短」，立刻想到「<strong>將其中一點對平面作對稱點，拉直連線</strong>」！<br>
+    對平面 $E$ 上任一點 $Q$，因為 $E$ 是 $\overline{AA'}$ 的中垂面，必有 $\overline{AQ}=\overline{A'Q}$，因此
+    $$\overline{AQ}+\overline{QB}=\overline{A'Q}+\overline{QB}\ge\overline{A'B}$$
+    等號成立在 $Q$ 為直線 $A'B$ 與平面 $E$ 的交點！<br>
+    先算最小值：$\overrightarrow{A'B}=(-1-3,\ -1-3,\ 2-(-2))=(-4,-4,4)$，故最小值為
+    $$\overline{A'B}=\sqrt{(-4)^2+(-4)^2+4^2}=\sqrt{48}=4\sqrt{3}$$
+    再求交點 $Q$：直線 $A'B$ 方向向量取 $(-1,-1,1)$，參數式為 $(3-s,\ 3-s,\ -2+s)$，代入 $E$：
+    $$(3-s)-2(3-s)+2(-2+s)=2 \implies -7+3s=2 \implies s=3$$
+    代回得 $Q=(3-3,\ 3-3,\ -2+3)=(0,0,1)$。（驗算：$0-0+2=2$ 確在 $E$ 上，且 $\overline{AQ}=\sqrt{25+1+1}=3\sqrt{3}$、$\overline{QB}=\sqrt{1+1+1}=\sqrt{3}$，和為 $4\sqrt{3}$，完全吻合！）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（進階：包含一線與線外一點的平面）</span>
+  求包含直線 $L:\dfrac{x-1}{1}=\dfrac{y}{2}=\dfrac{z+1}{-1}$ 且通過點 $P(2,3,1)$ 的平面方程式。
+  <details><summary>看詳解</summary><div>
+    第 9 課學過「一直線與線外一點決定唯一平面」。要寫平面方程式，還是回扣老口訣：找一個「點」和一個「法向量」。<br>
+    從比例式先讀出 $L$ 上的一定點 $A(1,0,-1)$ 與方向向量 $\vec v=(1,2,-1)$。<br>
+    （先檢查 $P$ 確實不在 $L$ 上：$\dfrac{2-1}{1}=1\ne\dfrac{3}{2}$，的確是線外一點。）<br>
+    因為 $A,P$ 與整個 $L$ 都在所求平面內，所以 $\vec v=(1,2,-1)$ 與 $\overrightarrow{AP}=(2-1,\ 3-0,\ 1-(-1))=(1,3,2)$ 都是平面上的向量！<br>
+    因此法向量 $\vec n$ 同時垂直於 $\vec v$ 與 $\overrightarrow{AP}$，取外積：
+    $$\vec n=\vec v\times\overrightarrow{AP}=(2(2)-(-1)(3),\ (-1)(1)-1(2),\ 1(3)-2(1))=(7,-3,1)$$
+    代入定點 $A(1,0,-1)$：$7(1)-3(0)+1(-1)=6$。<br>
+    故平面方程式為 $7x-3y+z=6$。<br>
+    （驗算：$P(2,3,1)\to 14-9+1=6$；再取 $L$ 上另一點 $A+\vec v=(2,2,-2)\to 14-6-2=6$，整個 $L$ 與 $P$ 都在平面上！）
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>線面夾角誤用 $\cos$</strong>：直接把 $\dfrac{|\vec v\cdot\vec n|}{|\vec v||\vec n|}$ 當成 $\cos\phi$！千萬記住：方向向量配法向量多轉了 $90^\circ$，算出來的比值是 $\sin\phi$。</li>
+    <li><strong>最短路徑忘記先檢查同側或異側</strong>：如果 $A,B$ 原本就在平面 $E$ 的<strong>異側</strong>，兩點直接連成直線就會穿過平面 $E$，最短距離直接是 $\overline{AB}$，不必做對稱點！做對稱反而會算成「同側折返」的錯誤路徑。</li>
+    <li><strong>把投影點 $H$ 當成對稱點 $P'$</strong>：算完 $t$ 代回直線得到的是「垂足 $H$」（走 $1$ 倍的 $t\vec n$），對稱點要走 $2$ 倍（$P'=P+2t\vec n=2H-P$）。</li>
+  </ul>
+</div>
+
+<h2>五、空間中兩直線的位置關係與距離（含點到直線距離）</h2>
+<p>在二維平面上，兩條不平行的直線必定相交；但在三維空間中，兩條直線可能像立體交流道上「一高一低」的高架橋，既不平行、也永遠碰不到彼此——這就是第 9 課介紹過的<strong>歪斜線</strong>。有了參數式，我們可以用嚴密的代數流程把這四種關係分得一清二楚，也能算出點到直線的距離與兩平行線的距離。</p>
+
+<div class="box thm">
+  <span class="label">方法　空間中兩直線位置關係的判定與夾角</span>
+  設兩直線 $L_1$（定點 $A$、方向向量 $\vec v_1$）與 $L_2$（定點 $B$、方向向量 $\vec v_2$）：
+  <ol>
+    <li><strong>第一步：先比較方向向量是否平行（$\vec v_1\parallel\vec v_2$）</strong>
+      <ul>
+        <li>若 $\vec v_1\parallel\vec v_2$：檢驗定點 $A$ 是否在 $L_2$ 上。若在，兩直線<strong>重合</strong>；若不在，兩直線<strong>平行</strong>。</li>
+      </ul>
+    </li>
+    <li><strong>第二步：若 $\vec v_1\nparallel\vec v_2$，用「兩個不同參數 $t$ 與 $s$」聯立解交點</strong>
+      <ul>
+        <li>令 $L_1(t)=L_2(s)$，寫出 $x,y,z$ 三個方程式。先由其中兩條解出 $(t,s)$，<strong>務必代入第三條檢驗</strong>！</li>
+        <li>第三條成立（方程組有解）$\implies$ 兩直線<strong>相交於一點</strong>（把 $t$ 或 $s$ 代回即得交點）。</li>
+        <li>第三條不成立（方程組無解）$\implies$ 兩直線<strong>歪斜</strong>！</li>
+      </ul>
+    </li>
+  </ol>
+  <p><strong>兩直線的夾角</strong>（不論相交或歪斜，都把兩直線平移到共點，由方向向量決定）：銳夾角 $\theta$ 滿足</p>
+  $$\cos\theta=\frac{|\vec v_1\cdot\vec v_2|}{|\vec v_1||\vec v_2|}$$
+  <p>特別地，兩直線互相垂直（相交垂直或歪斜垂直）$\iff \vec v_1\cdot\vec v_2=0$。</p>
+</div>
+
+<div class="box thm">
+  <span class="label">方法　點 $P$ 到空間直線 $L$ 的投影點（垂足）、對稱點與距離</span>
+  設點 $P$ 在直線 $L$（定點 $A$、方向向量 $\vec v$）外：
+  <ul>
+    <li><strong>方法一（參數式＋垂直內積為 $0$，萬用：垂足、對稱點、距離一次全拿）</strong>：
+      <ol>
+        <li>設垂足（投影點）$H$ 為直線上的動點 $H(t)=A+t\vec v$；</li>
+        <li>因為 $\overline{PH}\perp L$，令 $\overrightarrow{PH}\cdot\vec v=0$，解出唯一的 $t$，代回即得<strong>垂足 $H$</strong>；</li>
+        <li><strong>對稱點</strong> $P'=2H-P$；<strong>距離</strong> $d(P,L)=\overline{PH}=|\overrightarrow{PH}|$。</li>
+      </ol>
+    </li>
+    <li><strong>方法二（正射影畢氏定理／外積面積公式，只要距離時超快）</strong>：
+      $$d(P,L)=\sqrt{|\overrightarrow{AP}|^2-\left(\frac{\overrightarrow{AP}\cdot\vec v}{|\vec v|}\right)^2}=\frac{|\overrightarrow{AP}\times\vec v|}{|\vec v|}$$
+    </li>
+    <li><strong>兩平行直線 $L_1,L_2$ 的距離</strong>：在 $L_1$ 上任取一點 $P$，求「點 $P$ 到直線 $L_2$ 的距離」即可！</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　點到空間直線的距離等於 $\dfrac{|\overrightarrow{AP}\times\vec v|}{|\vec v|}$？</span>
+  <p>觀察下方的直角三角形 $\triangle PAH$（$\angle PHA=90^\circ$）：</p>
+  <ul>
+    <li><strong>從畢氏定理看</strong>：斜邊是 $|\overrightarrow{AP}|$，底邊 $\overline{AH}$ 正是 $\overrightarrow{AP}$ 在方向向量 $\vec v$ 上的正射影長 $\dfrac{|\overrightarrow{AP}\cdot\vec v|}{|\vec v|}$，所以高 $\overline{PH}=\sqrt{|\overrightarrow{AP}|^2-\overline{AH}^2}$。</li>
+    <li><strong>從外積面積看</strong>：以 $\overrightarrow{AP}$ 與 $\vec v$ 為兩鄰邊所張成的平行四邊形，一方面面積等於 $|\overrightarrow{AP}\times\vec v|$（第 10 課延伸性質），另一方面面積也等於「底 $|\vec v|\times$ 高 $\overline{PH}$」，兩者相等立即得 $\overline{PH}=\dfrac{|\overrightarrow{AP}\times\vec v|}{|\vec v|}$！</li>
+    <li><strong>從二次函數看</strong>：設動點 $Q(t)=A+t\vec v$，距離平方 $|\overrightarrow{PQ}(t)|^2=|\vec v|^2 t^2+2(\overrightarrow{PA}\cdot\vec v)t+|\overrightarrow{PA}|^2$ 是關於 $t$ 的開口向上拋物線，配方法求頂點正是 $t=-\dfrac{\overrightarrow{PA}\cdot\vec v}{|\vec v|^2}$，移項整理恰好就是 $\overrightarrow{PQ}(t)\cdot\vec v=0$——最短距離一定發生在垂直處！</li>
+  </ul>
+</div>
+
+<svg width="490" height="215" viewBox="0 0 490 215" role="img" aria-label="點 P 到空間直線 L 的垂足 H、對稱點 P' 與直角三角形 PAH 示意圖">
+  <line x1="35" y1="110" x2="460" y2="110" stroke="#2f5d8a" stroke-width="2.2"/>
+  <line x1="110" y1="110" x2="195" y2="110" stroke="#3c8c74" stroke-width="3.5"/>
+  <polygon points="195,110 184,104 184,116" fill="#3c8c74"/>
+  <line x1="110" y1="110" x2="280" y2="30" stroke="#5f6b7a" stroke-width="2"/>
+  <polygon points="280,30 267,31 272,40" fill="#5f6b7a"/>
+  <line x1="280" y1="30" x2="280" y2="190" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4"/>
+  <polyline points="266,110 266,96 280,96" fill="none" stroke="#1f2933" stroke-width="1.4"/>
+  <circle cx="110" cy="110" r="4" fill="#2f5d8a"/>
+  <circle cx="280" cy="110" r="4.5" fill="#2f5d8a"/>
+  <circle cx="280" cy="30" r="4.5" fill="#c0392b"/>
+  <circle cx="280" cy="190" r="4.5" fill="#c0392b"/>
+  <g font-size="14">
+    <text x="40" y="100" fill="#2f5d8a" font-weight="600">L</text>
+    <text x="102" y="132" fill="#2f5d8a">A</text>
+    <text x="148" y="132" fill="#3c8c74" font-weight="600">v</text>
+    <text x="175" y="62" fill="#5f6b7a">AP</text>
+    <text x="290" y="34" fill="#c0392b" font-weight="600">P</text>
+    <text x="290" y="102" fill="#2f5d8a" font-weight="600">H（垂足，PH · v = 0）</text>
+    <text x="290" y="72" fill="#c0392b" font-size="13">d(P,L) = PH</text>
+    <text x="290" y="156" fill="#c0392b" font-size="13">HP' = PH</text>
+    <text x="290" y="195" fill="#c0392b" font-weight="600">P' = 2H − P（對稱點）</text>
+  </g>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 13（基本：判別兩直線相交或歪斜）</span>
+  已知空間中三條直線：
+  $$L_1:\begin{cases} x=1+t \\ y=2-t \\ z=3+2t \end{cases},\qquad L_2:\begin{cases} x=2s \\ y=s \\ z=6-s \end{cases},\qquad L_3:\begin{cases} x=2u \\ y=u \\ z=4-u \end{cases}\qquad (t,s,u\in\mathbb{R})$$
+  (1) 判別 $L_1$ 與 $L_2$ 的位置關係；若相交，求交點坐標。<br>
+  (2) 判別 $L_1$ 與 $L_3$ 的位置關係。
+  <details><summary>看詳解</summary><div>
+    (1) 先看方向向量：$\vec v_1=(1,-1,2)$、$\vec v_2=(2,1,-1)$，顯然不平行（$\frac{1}{2}\ne\frac{-1}{1}$），所以不是平行也不是重合，只剩「相交」或「歪斜」。<br>
+    聯立兩直線的坐標（<strong>注意：兩個不同的參數 $t$ 與 $s$</strong>）：
+    $$\begin{cases} 1+t=2s & \cdots(1) \\ 2-t=s & \cdots(2) \\ 3+2t=6-s & \cdots(3) \end{cases}$$
+    將 $(1)+(2)$ 消去 $t$：$3=3s \implies s=1$，代回 $(2)$ 得 $t=2-1=1$。<br>
+    <strong>關鍵步驟：將 $(t,s)=(1,1)$ 代入第 $(3)$ 式檢驗！</strong><br>
+    左邊 $=3+2(1)=5$，右邊 $=6-1=5$，兩邊相等！<br>
+    因此 $L_1$ 與 $L_2$ <strong>相交於一點</strong>，把 $t=1$ 代回 $L_1$ 得交點 $(2,1,5)$（代 $s=1$ 回 $L_2$ 也是 $(2,1,5)$）。<br><br>
+    (2) $L_1$ 與 $L_3$ 的方向向量同樣為 $(1,-1,2)$ 與 $(2,1,-1)$，不平行。聯立：
+    $$\begin{cases} 1+t=2u & \cdots(1) \\ 2-t=u & \cdots(2) \\ 3+2t=4-u & \cdots(3) \end{cases}$$
+    由 $(1),(2)$ 同樣解得 $u=1,\ t=1$。代入第 $(3)$ 式檢驗：<br>
+    左邊 $=3+2(1)=5$，右邊 $=4-1=3$，$5\ne 3$，矛盾無解！<br>
+    因此 $L_1$ 與 $L_3$ 既不平行也不相交，為<strong>歪斜線</strong>。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14（進階：點到直線的投影點、對稱點與距離）</span>
+  已知空間中一點 $P(5,2,1)$ 與直線 $L:\dfrac{x-2}{1}=\dfrac{y+1}{2}=\dfrac{z-1}{-2}$。<br>
+  求：(1) $P$ 在直線 $L$ 上的投影點（垂足）$H$；(2) $P$ 對直線 $L$ 的對稱點 $P'$；(3) $P$ 到直線 $L$ 的距離。
+  <details><summary>看詳解</summary><div>
+    看到「點到直線求投影點與對稱點」，二話不說先寫 $L$ 的<strong>參數式</strong>：<br>
+    $L$ 過 $A(2,-1,1)$、方向向量 $\vec v=(1,2,-2)$，設垂足 $H=(2+t,\ -1+2t,\ 1-2t)$。<br><br>
+    (1) 寫出向量 $\overrightarrow{PH}=H-P=(t-3,\ 2t-3,\ -2t)$。<br>
+    由 $\overrightarrow{PH}\perp\vec v$，令內積為 $0$：
+    $$(t-3)(1)+(2t-3)(2)+(-2t)(-2)=0$$
+    $$t-3+4t-6+4t=0 \implies 9t-9=0 \implies t=1$$
+    代回得<strong>投影點（垂足）</strong> $H=(2+1,\ -1+2,\ 1-2)=(3,1,-1)$。<br><br>
+    (2) 由中點關係 $H=\dfrac{P+P'}{2}$，得<strong>對稱點</strong>：
+    $$P'=2H-P=(6-5,\ 2-2,\ -2-1)=(1,0,-3)$$
+    (3) $P$ 到 $L$ 的距離就是 $\overline{PH}$：$\overrightarrow{PH}=(-2,-1,-2)$，故
+    $$d(P,L)=\sqrt{(-2)^2+(-1)^2+(-2)^2}=\sqrt{9}=3$$
+    <strong>用外積公式驗算距離</strong>：$\overrightarrow{AP}=(5-2,\ 2-(-1),\ 1-1)=(3,3,0)$，$\vec v=(1,2,-2)$。<br>
+    $\overrightarrow{AP}\times\vec v=(-6-0,\ 0-(-6),\ 6-3)=(-6,6,3)$，長度 $\sqrt{36+36+9}=9$，$|\vec v|=3$，故 $d=\dfrac{9}{3}=3$，完全吻合！
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15（進階：兩平行線的距離與所決定的平面）</span>
+  已知兩條直線 $L_1:\dfrac{x-1}{2}=\dfrac{y}{1}=\dfrac{z+1}{-2}$ 與 $L_2:\dfrac{x-4}{2}=\dfrac{y-3}{1}=\dfrac{z+1}{-2}$。<br>
+  (1) 說明 $L_1\parallel L_2$ 並求兩平行線之間的距離；<br>
+  (2) 求同時包含 $L_1$ 與 $L_2$ 的平面方程式。
+  <details><summary>看詳解</summary><div>
+    (1) 兩線的方向向量皆為 $\vec v=(2,1,-2)$（$|\vec v|=3$），方向相同。取 $L_1$ 上定點 $A(1,0,-1)$、$L_2$ 上定點 $B(4,3,-1)$；把 $B$ 代入 $L_1$ 得 $\frac{3}{2}\ne\frac{3}{1}$，確認兩線不重合，故 $L_1\parallel L_2$。<br>
+    兩平行線的距離 $=$ 點 $B$ 到直線 $L_1$ 的距離！因為只要距離不需要垂足，直接用外積公式最快：<br>
+    $\overrightarrow{AB}=(4-1,\ 3-0,\ -1-(-1))=(3,3,0)$，算外積：
+    $$\overrightarrow{AB}\times\vec v=(3(-2)-0(1),\ 0(2)-3(-2),\ 3(1)-3(2))=(-6,6,-3)$$
+    $$d(L_1,L_2)=\frac{|\overrightarrow{AB}\times\vec v|}{|\vec v|}=\frac{\sqrt{(-6)^2+6^2+(-3)^2}}{\sqrt{2^2+1^2+(-2)^2}}=\frac{\sqrt{81}}{3}=\frac{9}{3}=3$$
+    (2) 包含兩平行線的平面，裡面就躺著向量 $\vec v$ 與 $\overrightarrow{AB}$，所以剛才算出來一舉兩得的外積 $\overrightarrow{AB}\times\vec v=(-6,6,-3)$ 正是這個平面的法向量！<br>
+    約去 $-3$ 取法向量 $\vec n=(2,-2,1)$，代入 $A(1,0,-1)$ 得 $2(1)-2(0)+(-1)=1$。<br>
+    故平面方程式為 $2x-2y+z=1$。（驗算 $B(4,3,-1)$：$8-6-1=1$；且 $\vec n\cdot\vec v=4-2-2=0$，完全正確！）
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>聯立兩直線時用了「同一個參數 $t$」</strong>：例如同時寫 $L_1(t)$ 與 $L_2(t)$ 然後令它們相等！這就像問「兩台車會不會在<strong>同一秒</strong>撞在一起」，而不是問「兩條軌跡有沒有交點」。兩條空間直線聯立<strong>一定要設不同參數 $t$ 與 $s$</strong>！</li>
+    <li><strong>解交點只解兩式就收工</strong>：空間直線有 $x,y,z$ 三個坐標，只用前兩式算出 $(t,s)$ <strong>絕不能代表相交</strong>，一定要代回第三式檢驗，不合就是歪斜！</li>
+    <li><strong>套用點到直線公式時用錯「法向量」</strong>：在空間裡直線沒有唯一的「法向量」（垂直於直線的方向有整整一圈），所以空間的點到直線<strong>沒有</strong>像平面 $\frac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}$ 那種公式，必須用「垂足參數法」或「外積面積法」。</li>
+  </ul>
+</div>
+
+<h2>六、延伸：兩歪斜線的距離與公垂線、平面族</h2>
+<p>空間幾何裡還有兩個非常經典且實用的工具：一是算出兩條「互不相交的歪斜線」之間的最短距離（以及架設最短橋樑的公垂線段端點），二是「平面族」技巧，能大幅簡化包含兩面式直線的求平面題。</p>
+
+<div class="box ext">
+  <span class="label">延伸　兩歪斜線的距離與公垂線段（進階／舊課綱重點）</span>
+  <p>對任意兩條歪斜線 $L_1$（過 $A$、方向 $\vec v_1$）與 $L_2$（過 $B$、方向 $\vec v_2$），空間中存在<strong>唯一一對互相平行的平面</strong> $E_1,E_2$，使 $L_1\subset E_1$ 且 $L_2\subset E_2$；也存在<strong>唯一一條公垂線</strong>同時垂直且相交於 $L_1$ 與 $L_2$（交點記為 $P\in L_1,\ Q\in L_2$）。</p>
+  <ul>
+    <li><strong>公垂方向（共同法向量）</strong>：$\vec n=\vec v_1\times\vec v_2$（同時垂直於 $\vec v_1$ 與 $\vec v_2$）。</li>
+    <li><strong>兩歪斜線的距離公式（只要距離時最快）</strong>：兩歪斜線的距離就等於兩平行平面 $E_1,E_2$ 的距離，也就是 $\overrightarrow{AB}$ 在公垂方向 $\vec n$ 上的正射影長：
+      $$d(L_1,L_2)=\frac{|\overrightarrow{AB}\cdot(\vec v_1\times\vec v_2)|}{|\vec v_1\times\vec v_2|}$$
+      （從體積觀點看：分子是以 $\overrightarrow{AB},\vec v_1,\vec v_2$ 為三鄰邊的平行六面體體積，分母是底面積 $|\vec v_1\times\vec v_2|$，相除恰好就是高！）</li>
+    <li><strong>求公垂線段端點 $P,Q$（找「哪兩點距離最近」）</strong>：把 $P\in L_1$ 寫成參數 $P(t)$、把 $Q\in L_2$ 寫成參數 $Q(s)$，利用公垂線段同時垂直兩直線，解二元一次聯立方程組：
+      $$\begin{cases} \overrightarrow{PQ}\cdot\vec v_1=0 \\ \overrightarrow{PQ}\cdot\vec v_2=0 \end{cases}$$
+      解出唯一的 $(t,s)$，代回即得公垂足 $P,Q$，且 $\overline{PQ}=d(L_1,L_2)$！</li>
+  </ul>
+
+  <svg width="490" height="215" viewBox="0 0 490 215" role="img" aria-label="兩歪斜線距離與公垂線段示意圖：歪斜線 L1 與 L2 分別位於平行平面 E1 與 E2 上，公垂線段 PQ 同時垂直於 L1 與 L2">
+    <polygon points="60,195 340,195 400,145 120,145" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.4"/>
+    <line x1="130" y1="152" x2="320" y2="188" stroke="#3c8c74" stroke-width="2.4"/>
+    <polygon points="60,95 340,95 400,45 120,45" fill="#eef7f4" fill-opacity="0.88" stroke="#3c8c74" stroke-width="1.4"/>
+    <line x1="105" y1="85" x2="345" y2="55" stroke="#2f5d8a" stroke-width="2.4"/>
+    <line x1="225" y1="70" x2="225" y2="170" stroke="#c0392b" stroke-width="2.4"/>
+    <polyline points="225,83 238,81.4 238,68.4" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+    <polyline points="225,157 238,159.5 238,172.5" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+    <circle cx="225" cy="70" r="4.5" fill="#c0392b"/>
+    <circle cx="225" cy="170" r="4.5" fill="#c0392b"/>
+    <g font-size="14">
+      <text x="74" y="88" fill="#3c8c74">E₁</text>
+      <text x="74" y="188" fill="#2f5d8a">E₂</text>
+      <text x="350" y="60" fill="#2f5d8a" font-weight="600">L₁（方向 v₁）</text>
+      <text x="326" y="191" fill="#3c8c74" font-weight="600">L₂（方向 v₂）</text>
+      <text x="210" y="64" fill="#c0392b" font-weight="600">P</text>
+      <text x="208" y="185" fill="#c0392b" font-weight="600">Q</text>
+      <text x="234" y="126" fill="#c0392b" font-weight="600">公垂線段 PQ ∥ v₁×v₂</text>
+    </g>
+  </svg>
+
+  <p><strong>例 A</strong>　已知兩歪斜線 $L_1:\begin{cases} x=t \\ y=1+t \\ z=0 \end{cases}$ 與 $L_2:\begin{cases} x=3 \\ y=-2+s \\ z=s \end{cases}$。求：(1) 兩歪斜線的最短距離；(2) 公垂線段的兩端點 $P\in L_1$ 與 $Q\in L_2$。</p>
+  <details><summary>看詳解</summary><div>
+    先讀出：$A(0,1,0)\in L_1$、$\vec v_1=(1,1,0)$；$B(3,-2,0)\in L_2$、$\vec v_2=(0,1,1)$。<br><br>
+    (1) 用公式速算距離：<br>
+    公垂方向 $\vec n=\vec v_1\times\vec v_2=(1-0,\ 0-1,\ 1-0)=(1,-1,1)$，長度 $|\vec n|=\sqrt{3}$。<br>
+    $\overrightarrow{AB}=(3-0,\ -2-1,\ 0-0)=(3,-3,0)$。<br>
+    $$d(L_1,L_2)=\frac{|\overrightarrow{AB}\cdot\vec n|}{|\vec n|}=\frac{|3(1)+(-3)(-1)+0(1)|}{\sqrt{3}}=\frac{6}{\sqrt{3}}=2\sqrt{3}$$
+    (2) 求公垂線段端點：設 $P(t,\ 1+t,\ 0)\in L_1$、$Q(3,\ -2+s,\ s)\in L_2$，則
+    $$\overrightarrow{PQ}=(3-t,\ -3+s-t,\ s)$$
+    由 $\overrightarrow{PQ}\perp\vec v_1$ 與 $\overrightarrow{PQ}\perp\vec v_2$ 列聯立方程：
+    $$\begin{cases} \overrightarrow{PQ}\cdot(1,1,0)=(3-t)+(-3+s-t)=s-2t=0 \\ \overrightarrow{PQ}\cdot(0,1,1)=(-3+s-t)+s=-3+2s-t=0 \end{cases}$$
+    由第一式得 $s=2t$，代入第二式得 $-3+4t-t=0 \implies 3t=3 \implies t=1$，進而 $s=2$。<br>
+    代回得公垂線段兩端點 $P(1,2,0)$ 與 $Q(3,0,2)$。<br>
+    驗算：$\overrightarrow{PQ}=(2,-2,2)$，與 $(1,1,0)$、$(0,1,1)$ 內積均為 $0$，且長度 $\overline{PQ}=\sqrt{4+4+4}=2\sqrt{3}$，與 (1) 完全一致！
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　平面族（過兩平面交線的所有平面）</span>
+  <p>若兩平面 $E_1:a_1x+b_1y+c_1z-d_1=0$ 與 $E_2:a_2x+b_2y+c_2z-d_2=0$ 相交於直線 $L$，則<strong>包含交線 $L$ 的任一平面</strong>（除了 $E_2$ 本身之外）都可寫成只含單一參數 $k$ 的形式：</p>
+  $$(a_1x+b_1y+c_1z-d_1)+k(a_2x+b_2y+c_2z-d_2)=0\qquad (k\in\mathbb{R})$$
+  <p><strong>為什麼這招超好用？</strong>因為 $L$ 上的每個點同時讓兩個括號都等於 $0$，所以它一定滿足整條式子（$0+k\cdot 0=0$），且展開後仍是三元一次式（必為平面）。遇到「包含兩面式直線 $L$ 且滿足某個額外條件」的題目時，<strong>完全不需要先求參數式或外積</strong>，直接把條件代入解出 $k$ 即可！</p>
+
+  <p><strong>例 B</strong>　已知直線 $L:\begin{cases} x+y-z=1 \\ 2x-y+2z=3 \end{cases}$。求包含 $L$ 且滿足下列條件的平面方程式：<br>
+  (1) 通過點 $P(2,2,1)$；　(2) 垂直於平面 $E:x+y+z=0$。</p>
+  <details><summary>看詳解</summary><div>
+    先檢查 $E_2:2x-y+2z=3$ 是否符合條件：(1) $P(2,2,1)$ 代入 $E_2$ 得 $4-2+2=4\ne 3$（不在 $E_2$ 上）；(2) $E_2$ 法向量 $(2,-1,2)$ 與 $(1,1,1)$ 內積為 $3\ne 0$（不垂直 $E$）。因此兩題的答案都能寫成平面族：<br>
+    $$(x+y-z-1)+k(2x-y+2z-3)=0$$
+    整理同類項：
+    $$(1+2k)x+(1-k)y+(-1+2k)z-(1+3k)=0$$
+    (1) 代入點 $P(2,2,1)$ 到原本的平面族式子更省力：
+    $$(2+2-1-1)+k(4-2+2-3)=0 \implies 2+k=0 \implies k=-2$$
+    代回整理式得 $(-3)x+3y-5z+5=0$，同乘 $-1$ 得 $3x-3y+5z=5$。<br><br>
+    (2) 垂直於 $x+y+z=0 \implies$ 兩法向量內積為 $0$：
+    $$(1+2k)(1)+(1-k)(1)+(-1+2k)(1)=0 \implies 1+3k=0 \implies k=-\frac{1}{3}$$
+    代入整理式（兩邊同乘 $3$ 消分母）：
+    $$(3-2)x+(3+1)y+(-3-2)z-(3-3)=0 \implies x+4y-5z=0$$
+    （驗算：把 $3\times E_1 - E_2$ 正好就是 $x+4y-5z=0$，且法向量 $(1,4,-5)\cdot(1,1,1)=0$，既包含 $L$ 又垂直 $E$！）
+  </div></details>
+</div>
+
+<h2>七、三元一次聯立方程組與三平面的相交情形</h2>
+<p>我們已經知道：一個三元一次方程式是一張平面，兩個不平行方程式聯立是一條交線。現在把三個三元一次方程式聯立在一起：</p>
+$$\begin{cases} a_1x+b_1y+c_1z=d_1 & (E_1) \\ a_2x+b_2y+c_2z=d_2 & (E_2) \\ a_3x+b_3y+c_3z=d_3 & (E_3) \end{cases}$$
+<p>解這個方程組，幾何上就是在找<strong>空間中三張平面 $E_1,E_2,E_3$ 的所有共同交點</strong>！根據解的個數，空間中三張平面總共會出現 <strong>8 種</strong>不同的幾何相交情形：</p>
+
+<div class="box thm">
+  <span class="label">整理　空間中三平面的 8 種幾何相交情形</span>
+  <table>
+    <tr>
+      <th>解的情形</th>
+      <th>幾何關係（共 8 種）</th>
+      <th>生活模型／代數特徵</th>
+    </tr>
+    <tr>
+      <td><strong>恰有一解</strong><br>（1 種）</td>
+      <td>① 三平面交於一點</td>
+      <td>教室的牆角（兩面牆＋地板）；三個法向量不共平面（行列式 $\Delta\ne 0$）。</td>
+    </tr>
+    <tr>
+      <td rowspan="3"><strong>無限多解</strong><br>（3 種）</td>
+      <td>② 三平面完全重合</td>
+      <td>三張方程彼此皆成比例。</td>
+    </tr>
+    <tr>
+      <td>③ 兩平面重合，與第三平面交於一直線</td>
+      <td>恰有兩式成比例，第三式不平行。</td>
+    </tr>
+    <tr>
+      <td>④ 三平面兩兩不重合，但共同交於一直線</td>
+      <td>翻開的書本（三頁共一個書脊）；某式恰為另兩式的線性組合（構成平面族）。</td>
+    </tr>
+    <tr>
+      <td rowspan="4"><strong>無解</strong><br>（4 種）</td>
+      <td>⑤ 三平面兩兩平行</td>
+      <td>三層樓的地板（三明治）；三法向量互相平行，但常數不成比例。</td>
+    </tr>
+    <tr>
+      <td>⑥ 兩平面重合，與第三平面平行</td>
+      <td>三法向量互相平行，僅其中兩式完全成比例。</td>
+    </tr>
+    <tr>
+      <td>⑦ 兩平面平行，第三平面各與其交於一線</td>
+      <td>像英文字母「H」或樓梯側面；恰有兩法向量平行且不重合。</td>
+    </tr>
+    <tr>
+      <td>⑧ 三平面兩兩相交於三條互相平行的直線</td>
+      <td>三角柱的三個側面（兩兩有交線，但三者無共同點）；三法向量任二不平行，卻「共平面」，消元出現矛盾 $0=\text{非零數}$。</td>
+    </tr>
+  </table>
+</div>
+
+<svg width="640" height="195" viewBox="0 0 640 195" role="img" aria-label="空間中三平面相交的三種代表性幾何情形：(a)交於一點、(b)交於一直線、(c)兩兩交於三條平行線形成三角柱而無共同交點">
+  <!-- (a) 交於一點 -->
+  <polygon points="105,115 40,148 110,165 175,132" fill="#fcf8e6" stroke="#b7791f" stroke-width="1.3"/>
+  <polygon points="105,115 105,32 40,65 40,148" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.3"/>
+  <polygon points="105,115 105,32 175,49 175,132" fill="#eef7f4" fill-opacity="0.88" stroke="#3c8c74" stroke-width="1.3"/>
+  <circle cx="105" cy="115" r="4.5" fill="#c0392b"/>
+  <text x="105" y="185" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="600">(a) 交於一點（恰有一解）</text>
+
+  <!-- (b) 交於一直線 -->
+  <polygon points="305,40 235,58 235,156 305,142" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.3"/>
+  <polygon points="305,40 375,54 375,152 305,142" fill="#eef7f4" stroke="#3c8c74" stroke-width="1.3"/>
+  <polygon points="305,40 342,74 342,166 305,142" fill="#fcf8e6" fill-opacity="0.88" stroke="#b7791f" stroke-width="1.3"/>
+  <line x1="305" y1="32" x2="305" y2="152" stroke="#c0392b" stroke-width="3"/>
+  <text x="305" y="185" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="600">(b) 交於一線（無限多解）</text>
+
+  <!-- (c) 三角柱（無解） -->
+  <polygon points="472,42 557,48 557,148 472,142" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.3"/>
+  <polygon points="472,42 507,68 507,168 472,142" fill="#eef7f4" fill-opacity="0.85" stroke="#3c8c74" stroke-width="1.3"/>
+  <polygon points="557,48 507,68 507,168 557,148" fill="#fcf8e6" fill-opacity="0.85" stroke="#b7791f" stroke-width="1.3"/>
+  <line x1="472" y1="36" x2="472" y2="148" stroke="#c0392b" stroke-width="2.2"/>
+  <line x1="557" y1="42" x2="557" y2="154" stroke="#c0392b" stroke-width="2.2"/>
+  <line x1="507" y1="62" x2="507" y2="174" stroke="#c0392b" stroke-width="2.2"/>
+  <text x="515" y="185" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="600">(c) 三角柱（兩兩交線平行，無解）</text>
+</svg>
+
+<div class="box why">
+  <span class="label">為什麼　先看「法向量平行」、再做「加減消去法」就能精準分辨 8 種情形？</span>
+  <p>不需要死背複雜的行列式公式！遇到任何三個平面，只要用兩步就全部辨識完畢：</p>
+  <ol>
+    <li><strong>先瞄一眼三個法向量有沒有彼此平行的（成比例）</strong>：
+      <ul>
+        <li>三個法向量全平行 → 立刻鎖定在 ②（全重合）、⑤（三平行）、⑥（二重合一平行）這三種，直接比對常數項就秒殺。</li>
+        <li>恰有兩個法向量平行 → 立刻鎖定在 ③（二重合交第三面）或 ⑦（二平行交第三面），看平行那兩張是重合還是平行即完成！</li>
+      </ul>
+    </li>
+    <li><strong>若任兩個法向量都不平行</strong>，就只剩最精彩的「三強鼎立」：① 交於一點、④ 交於一線、⑧ 三角柱無解！此時用<strong>加減消去法</strong>把 $x,y$ 消掉，最後留下一條 $Az=B$：
+      <ul>
+        <li>$A\ne 0$ → 唯一解 → <strong>① 交於一點</strong>；</li>
+        <li>$A=0$ 且 $B=0$（出現 $0=0$）→ 有一條自由度 → <strong>④ 交於一直線</strong>；</li>
+        <li>$A=0$ 且 $B\ne 0$（出現 $0=\text{非零數}$）→ 矛盾無解 → <strong>⑧ 三角柱（兩兩交於三條平行線）</strong>！</li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 16（基本：解三元一次聯立方程組與幾何意義）</span>
+  解聯立方程組 $\begin{cases} x+y+z=3 & \cdots(1) \\ 2x-y+z=2 & \cdots(2) \\ x+2y-z=2 & \cdots(3) \end{cases}$，並說明此三平面的幾何相交情形。
+  <details><summary>看詳解</summary><div>
+    觀察 $z$ 的係數都是 $+1$ 或 $-1$，先消去 $z$ 最省力！<br>
+    <ul>
+      <li>$(1)+(3)$ 得 $2x+3y=5 \cdots(4)$；</li>
+      <li>$(2)+(3)$ 得 $3x+y=4 \cdots(5)$。</li>
+    </ul>
+    由 $(5)$ 得 $y=4-3x$，代入 $(4)$：
+    $$2x+3(4-3x)=5 \implies -7x+12=5 \implies -7x=-7 \implies x=1$$
+    代回 $(5)$ 得 $y=4-3(1)=1$；再代回 $(1)$ 得 $z=3-1-1=1$。<br>
+    故方程組有唯一解 $(x,y,z)=(1,1,1)$。<br>
+    幾何意義：這三個平面<strong>恰相交於一點 $(1,1,1)$</strong>。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 17（進階：含參數的三平面相交討論）</span>
+  試依實數 $k,m$ 的值，討論聯立方程組 $\begin{cases} x+y+z=2 & \cdots(1) \\ x+2y+3z=3 & \cdots(2) \\ 2x+3y+kz=m & \cdots(3) \end{cases}$ 的解以及這三平面的幾何相交情形。
+  <details><summary>看詳解</summary><div>
+    先看三個法向量 $(1,1,1)$、$(1,2,3)$、$(2,3,k)$：前兩者顯然不平行，而第三個的前兩分量 $(2,3)$ 既不平行 $(1,1)$ 也不平行 $(1,2)$，所以<strong>無論 $k$ 為何，三平面中任兩者都不平行也不重合</strong>！這意味著答案只可能在「交於一點」、「交於一直線」、「三角柱無解」三者之間。<br><br>
+    接著用加減消去法消去 $x$ 與 $y$（眼睛夠銳利的人會發現 $(1)+(2)$ 的左邊正好是 $2x+3y+4z$！）：<br>
+    將 $(2)-(1)$ 得 $y+2z=1 \cdots(4)$。<br>
+    將 $(3)-2\times(1)$ 得 $y+(k-2)z=m-4 \cdots(5)$。<br>
+    再把 $(5)-(4)$ 消去 $y$：
+    $$(k-4)z=m-5$$
+    討論這條關鍵方程式的係數：
+    <ol>
+      <li><strong>當 $k\ne 4$ 時</strong>：$z=\dfrac{m-5}{k-4}$ 有唯一解，回代可得唯一 $(x,y,z)$。幾何上，<strong>三平面恰交於一點</strong>。</li>
+      <li><strong>當 $k=4$ 且 $m=5$ 時</strong>：變成 $0\cdot z=0$（恆成立），此時 $(3)$ 恰好是 $(1)+(2)$，有無限多解。令 $z=t$，由 $(4)$ 得 $y=1-2t$，代回 $(1)$ 得 $x=1+t$。幾何上，<strong>三平面兩兩不重合且共同交於一直線</strong> $(1+t,\ 1-2t,\ t)$。</li>
+      <li><strong>當 $k=4$ 且 $m\ne 5$ 時</strong>：變成 $0\cdot z=m-5\ne 0$（矛盾），無解。幾何上，<strong>三平面兩兩相交於三條互相平行的直線（形成三角柱），無共同交點</strong>。</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　三元克拉瑪公式與空間球面、切平面簡介</span>
+  <p><strong>1. 三階行列式與克拉瑪公式（銜接第 10 課外積延伸；完整內容見第 12 課）：</strong></p>
+  <p>對三元一次聯立方程組，記係數行列式 $\Delta=\begin{vmatrix}a_1&b_1&c_1\\a_2&b_2&c_2\\a_3&b_3&c_3\end{vmatrix}=\vec n_1\cdot(\vec n_2\times\vec n_3)$，以及把第 1、2、3 行換成常數行 $(d_1,d_2,d_3)$ 所得的 $\Delta_x,\Delta_y,\Delta_z$：</p>
+  <ul>
+    <li>$\Delta\ne 0$（幾何上即三法向量張成的平行六面體體積不為 $0$，三法向量不共平面）$\iff$ <strong>恰有一解</strong>（三平面交於一點），且 $x=\dfrac{\Delta_x}{\Delta},\ y=\dfrac{\Delta_y}{\Delta},\ z=\dfrac{\Delta_z}{\Delta}$。</li>
+    <li>$\Delta=0$ 時，三法向量共平面；若 $\Delta_x,\Delta_y,\Delta_z$ 至少有一個不為 $0$，則必<strong>無解</strong>；若全為 $0$，則可能無限多解，但也可能無解（例如三平行平面時全部行列式皆為 $0$！），必須回到消去法確認。</li>
+  </ul>
+  <p><strong>2. 空間球面方程式與切平面（舊課綱經典內容）：</strong></p>
+  <p>到定點（球心）$O(a,b,c)$ 距離恆為定值 $r \gt 0$ 的所有點所成曲面，稱為<strong>球面</strong>，標準式為</p>
+  $$(x-a)^2+(y-b)^2+(z-c)^2=r^2$$
+  <ul>
+    <li><strong>過球面上一點 $P(x_0,y_0,z_0)$ 的切平面</strong>：半徑向量 $\overrightarrow{OP}=(x_0-a,\ y_0-b,\ z_0-c)$ 正垂直於切平面，故切平面就是以 $\overrightarrow{OP}$ 為法向量、過 $P$ 的平面：
+      $$(x_0-a)(x-a)+(y_0-b)(y-b)+(z_0-c)(z-c)=r^2$$
+    </li>
+    <li><strong>平面與球面的截圓</strong>：設球心 $O$ 到平面 $E$ 的距離為 $d$。當 $d  \lt  r$ 時，平面與球面相交成一個<strong>圓</strong>，圓心為 $O$ 在 $E$ 上的投影點 $H$，截圓半徑滿足畢氏定理 $r_{\text{圓}}=\sqrt{r^2-d^2}$；當 $d = r$ 時相切於一點；當 $d  \gt  r$ 時不相交。</li>
+  </ul>
+
+  <p><strong>例 C</strong>　已知球面 $S:(x-1)^2+(y+2)^2+(z-3)^2=9$。<br>
+  (1) 求球面 $S$ 上一點 $P(3,-1,5)$ 處的切平面方程式；<br>
+  (2) 求平面 $E:2x-y+2z=4$ 與球面 $S$ 相交所截出之圓的半徑。</p>
+  <details><summary>看詳解</summary><div>
+    由標準式讀出球心 $O(1,-2,3)$、球半徑 $r=\sqrt{9}=3$。<br><br>
+    (1) 先驗算 $P(3,-1,5)$ 確在球面上：$(3-1)^2+(-1+2)^2+(5-3)^2=4+1+4=9$。<br>
+    切平面的法向量就是半徑向量 $\overrightarrow{OP}=(3-1,\ -1-(-2),\ 5-3)=(2,1,2)$。<br>
+    套點法式（過 $P(3,-1,5)$、法向量 $(2,1,2)$）：
+    $$2(x-3)+1(y+1)+2(z-5)=0 \implies 2x+y+2z=15$$
+    (2) 先算球心 $O(1,-2,3)$ 到平面 $E:2x-y+2z-4=0$ 的距離：
+    $$d=\frac{|2(1)-(-2)+2(3)-4|}{\sqrt{2^2+(-1)^2+2^2}}=\frac{|2+2+6-4|}{3}=\frac{6}{3}=2$$
+    因為 $d = 2  \lt  r = 3$，相交成一圓，其半徑為：
+    $$r_{\text{圓}}=\sqrt{r^2-d^2}=\sqrt{3^2-2^2}=\sqrt{5}$$
+  </div></details>
+</div>
+
+<h2>八、隨堂練習</h2>
+<ol class="practice">
+  <li>求過點 $P(2,-1,4)$ 且法向量為 $\vec n=(1,3,-2)$ 的平面方程式。<div class="answer-space"></div></li>
+  <li>求過不共線三點 $A(1,1,0)$、$B(2,0,1)$、$C(0,3,2)$ 的平面方程式。<div class="answer-space"></div></li>
+  <li>求兩平面 $E_1:x+2y-z=1$ 與 $E_2:x-y+2z=5$ 的銳夾角。<div class="answer-space"></div></li>
+  <li>已知平面 $E:2x+2y-z=5$ 與 $E':4x+4y-2z=-8$，求：(1) 點 $P(2,-1,3)$ 到 $E$ 的距離；(2) $E$ 與 $E'$ 兩平行平面的距離。<div class="answer-space"></div></li>
+  <li>將直線的兩面式 $L:\begin{cases} x+y+z=2 \\ x-y+2z=0 \end{cases}$ 化為參數式與比例式。<div class="answer-space"></div></li>
+  <li>求直線 $L:\dfrac{x-2}{1}=\dfrac{y+1}{-2}=\dfrac{z}{2}$ 與平面 $E:2x-y+2z=13$ 的交點坐標，以及兩者夾角 $\phi$ 的正弦值 $\sin\phi$。<div class="answer-space"></div></li>
+  <li>求點 $P(1,4,-2)$ 在平面 $E:x+2y-2z=4$ 上的投影點 $H$，與對稱點 $P'$。<div class="answer-space"></div></li>
+  <li>求點 $P(5,-1,2)$ 在直線 $L:\dfrac{x-1}{2}=\dfrac{y}{1}=\dfrac{z-1}{2}$ 上的垂足 $H$，以及 $P$ 到直線 $L$ 的距離。<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案</summary><div>
+  1. $x+3y-2z=-9$（點法式 $1(x-2)+3(y+1)-2(z-4)=0$）。<br>
+  2. $4x+3y-z=7$（$\overrightarrow{AB}=(1,-1,1)$、$\overrightarrow{AC}=(-1,2,2)$，外積 $(-4,-3,1)$，取法向量 $(4,3,-1)$ 代入 $A$）。<br>
+  3. $60^\circ$（$\vec n_1=(1,2,-1),\ \vec n_2=(1,-1,2)$，內積 $-3$，兩長度皆 $\sqrt{6}$，$\cos\theta=\dfrac{|-3|}{6}=\dfrac{1}{2}$）。<br>
+  4. (1) $2$（$\dfrac{|2(2)+2(-1)-3-5|}{3}=\dfrac{6}{3}=2$）；(2) $3$（先把 $E'$ 約分成 $2x+2y-z=-4$，距離 $\dfrac{|5-(-4)|}{3}=3$）。<br>
+  5. 參數式 $\begin{cases} x=1+3t \\ y=1-t \\ z=-2t \end{cases}\ (t\in\mathbb{R})$，比例式 $\dfrac{x-1}{3}=\dfrac{y-1}{-1}=\dfrac{z}{-2}$（令 $z=0$ 得特點 $(1,1,0)$，外積 $(1,1,1)\times(1,-1,2)=(3,-1,-2)$；其他等價寫法亦可）。<br>
+  6. 交點 $(3,-3,2)$，$\sin\phi=\dfrac{8}{9}$（設參數 $(2+t,-1-2t,2t)$ 代入 $E$ 得 $5+8t=13\Rightarrow t=1$；$\vec v\cdot\vec n=8$，$|\vec v|=|\vec n|=3$）。<br>
+  7. $H(0,2,0)$，$P'(-1,0,2)$（設 $H=(1+t,4+2t,-2-2t)$ 代入 $E$ 得 $13+9t=4\Rightarrow t=-1$，故 $H(0,2,0)$，$P'=2H-P=(-1,0,2)$）。<br>
+  8. $H(3,1,3)$，距離 $3$（設 $H(1+2t,t,1+2t)$，$\overrightarrow{PH}=(2t-4,t+1,2t-1)\perp(2,1,2)$ 得 $9t-9=0\Rightarrow t=1$，$H(3,1,3)$，$\overrightarrow{PH}=(-2,2,1)$，長 $3$）。
+</div></details>
+
+<h2>九、課後習題</h2>
+<p><strong>基礎題</strong></p>
+<ol class="practice">
+  <li>求空間中 $A(2,-1,3)$ 與 $B(4,3,-1)$ 兩點的垂直平分面方程式。</li>
+  <li>求平面 $E:2x+3y+4z=12$ 與三個坐標平面所圍成的四面體體積。</li>
+  <li>若平面 $E_1:kx-2y+3z=1$ 與 $E_2:2x+3y-2z=5$ 互相垂直，求 $k$ 的值；並求點 $P(2,0,1)$ 到平面 $E_1$ 的距離。</li>
+  <li>將比例式 $L:\dfrac{3-x}{2}=\dfrac{2y+4}{6}=\dfrac{z-1}{-1}$ 化為標準比例式與參數式，並寫出直線上兩個點坐標。</li>
+  <li>判別下列各直線與平面的位置關係，若相交求交點：<br>
+    (1) $L_1:\begin{cases} x=1+2t \\ y=2-t \\ z=-1+3t \end{cases}$ 與 $E_1:x+2y-z=3$；　(2) $L_2:\begin{cases} x=2+t \\ y=1+t \\ z=3-t \end{cases}$ 與 $E_2:2x-y+z=5$。</li>
+</ol>
+
+<p><strong>進階題</strong></p>
+<ol class="practice" start="6">
+  <li>求包含直線 $L:\dfrac{x-1}{2}=\dfrac{y+1}{1}=\dfrac{z-2}{-1}$ 且垂直於平面 $E:x-y+2z=3$ 的平面方程式。</li>
+  <li>已知平面 $E:2x+y-2z=1$ 與兩點 $A(3,2,-1)$、$B(5,6,3)$。試先確認 $A,B$ 在 $E$ 的同側，再在平面 $E$ 上求一點 $Q$ 使 $\overline{AQ}+\overline{QB}$ 最小，並求此最小值。</li>
+  <li>已知點 $P(2,2,4)$ 與直線 $L:\dfrac{x+1}{1}=\dfrac{y-2}{-2}=\dfrac{z-1}{2}$。求 $P$ 在 $L$ 上的投影點 $H$、對稱點 $P'$，以及 $P$ 到 $L$ 的距離。</li>
+  <li>證明兩直線 $L_1:\begin{cases} x=t \\ y=1+t \\ z=4-t \end{cases}$ 與 $L_2:\begin{cases} x=s \\ y=4-2s \\ z=2+s \end{cases}$ 相交於一點，求交點坐標，並求包含 $L_1,L_2$ 的平面方程式。</li>
+  <li>試依實數 $a,b$ 的值，討論方程組 $\begin{cases} x-y+z=1 \\ 2x+y-z=2 \\ x+2y+az=b \end{cases}$ 的解及此三平面的幾何相交情形。</li>
+</ol>
+
+<p><strong>挑戰題</strong></p>
+<ol class="practice" start="11">
+  <li>一束光線從點 $A(3,1,2)$ 出發，沿方向向量 $\vec v=(-3,1,-1)$ 射向鏡面 $E:x+y+z=3$，試求光線擊中鏡面的點 $Q$，以及反射後光線所在的直線參數式。（提示：反射光線必通過 $A$ 對鏡面的對稱點 $A'$ 與擊中點 $Q$！）</li>
+  <li>在直線 $L:\begin{cases} x=1+t \\ y=2-t \\ z=t \end{cases}\ (t\in\mathbb{R})$ 上求所有到兩平面 $E_1:x+2y-2z=1$ 與 $E_2:2x-y+2z=4$ 等距離的點坐標。</li>
+  <li>（延伸）求兩歪斜線 $L_1:\begin{cases} x=t \\ y=2t \\ z=1 \end{cases}$ 與 $L_2:\begin{cases} x=3 \\ y=3+2s \\ z=4+s \end{cases}$ 的最短距離，以及公垂線段的兩端點 $P\in L_1$、$Q\in L_2$。</li>
+  <li>（延伸）已知球面 $S:(x-2)^2+(y+1)^2+(z-1)^2=25$ 與平面 $E:2x-2y+z=16$ 相交成一圓，求此截面圓的圓心坐標與半徑。</li>
+</ol>
+<details><summary>課後習題答案</summary><div>
+  1. $x+2y-2z=3$（中點 $M(3,1,1)$，$\overrightarrow{AB}=(2,4,-4)\parallel(1,2,-2)$，代入 $M$ 得 $3$）。<br>
+  2. $12$（截距式 $\dfrac{x}{6}+\dfrac{y}{4}+\dfrac{z}{3}=1$，體積 $\dfrac{1}{6}\times 6\times 4\times 3=12$）。<br>
+  3. $k=6$；距離 $2$（垂直 $\Rightarrow 2k-6-6=0\Rightarrow k=6$；$E_1:6x-2y+3z=1$，$d=\dfrac{|12+0+3-1|}{\sqrt{36+4+9}}=\dfrac{14}{7}=2$）。<br>
+  4. 標準比例式 $\dfrac{x-3}{-2}=\dfrac{y+2}{3}=\dfrac{z-1}{-1}$；參數式 $x=3-2t,\ y=-2+3t,\ z=1-t$；例如 $t=0$ 得 $(3,-2,1)$、$t=1$ 得 $(1,1,0)$。<br>
+  5. (1) 相交於點 $(3,1,2)$（代入 $E_1$ 得 $6-3t=3\Rightarrow t=1$）；(2) 平行不相交（代入 $E_2$ 得 $6+0t=5$，無解）。<br>
+  6. $x-5y-3z=0$（法向量同時垂直 $L$ 的方向 $(2,1,-1)$ 與 $E$ 的法向量 $(1,-1,2)$，外積得 $(1,-5,-3)$，代入 $L$ 上點 $(1,-1,2)$ 得 $0$）。<br>
+  7. $Q(2,3,3)$，最小值 $6\sqrt{2}$（$f(A)=9 \gt 0,\ f(B)=9 \gt 0$ 同側；$A$ 之投影 $H(1,1,1)$、對稱點 $A'(-1,0,3)$；直線 $A'B$ 為 $(-1+6s,6s,3)$ 代入 $E$ 得 $18s=9\Rightarrow s=\frac{1}{2}$，$Q(2,3,3)$；最小值 $\overline{A'B}=\sqrt{36+36+0}=6\sqrt{2}$）。<br>
+  8. $H(0,0,3)$，$P'(-2,-2,2)$，距離 $3$（設 $H(-1+t,2-2t,1+2t)$，$\overrightarrow{PH}=(t-3,-2t,2t-3)\perp(1,-2,2)$ 得 $9t-9=0\Rightarrow t=1$，$H(0,0,3)$，$\overrightarrow{PH}=(-2,-2,-1)$ 長 $3$）。<br>
+  9. 交點 $(1,2,3)$，平面 $x+2y+3z=14$（聯立 $t=s$ 與 $1+t=4-2s$ 得 $t=s=1$，檢驗 $z$ 皆為 $3$；外積 $(1,1,-1)\times(1,-2,1)=(-1,-2,-3)\parallel(1,2,3)$，代入 $(1,2,3)$ 得 $14$）。<br>
+  10. 先把第 2 式減第 1 式得 $x+2y-2z=1$，與第 3 式比較（且任兩法向量均不平行）：<br>
+  　・$a\ne -2$：恰有一解 $\left(1,\ \dfrac{b-1}{a+2},\ \dfrac{b-1}{a+2}\right)$，三平面交於一點；<br>
+  　・$a=-2$ 且 $b=1$：無限多解（$x=1,\ y=t,\ z=t$），三平面共同交於一直線；<br>
+  　・$a=-2$ 且 $b\ne 1$：無解，三平面兩兩交於三條平行線（三角柱）。<br>
+  11. 擊中點 $Q(0,2,1)$；反射直線參數式 $\begin{cases} x=-t \\ y=2+3t \\ z=1+t \end{cases}\ (t\in\mathbb{R})$（入射線 $(3-3s,1+s,2-s)$ 代入 $E$ 得 $6-3s=3\Rightarrow s=1$，$Q(0,2,1)$；$A$ 對 $E$ 垂足 $H(2,0,1)$、對稱點 $A'(1,-1,0)$；反射方向 $\overrightarrow{A'Q}=(-1,3,1)$）。<br>
+  12. $(1,2,0)$ 與 $(2,1,1)$（到 $E_1,E_2$ 等距 $\Rightarrow$ 落在兩角平分面 $x-3y+4z=3$ 或 $3x+y=5$ 上；代入參數 $(1+t,2-t,t)$，分別解得 $8t=8\Rightarrow t=1$ 得 $(2,1,1)$，與 $2t=0\Rightarrow t=0$ 得 $(1,2,0)$）。<br>
+  13. 距離 $3$；$P(1,2,1)$、$Q(3,1,3)$（$\vec v_1=(1,2,0),\ \vec v_2=(0,2,1)$，公垂方向 $\vec n=\vec v_1\times\vec v_2=(2,-1,2)$，$|\vec n|=3$；$\overrightarrow{PQ}=(3-t,\ 3+2s-2t,\ 3+s)$ 與 $\vec v_1,\vec v_2$ 內積為 $0$ 得 $9-5t+4s=0$ 與 $9-4t+5s=0$，解得 $t=1,\ s=-1$，代回即得 $P,Q$，$\overline{PQ}=|(2,-1,2)|=3$）。<br>
+  14. 圓心 $(4,-3,2)$，半徑 $4$（球心 $O(2,-1,1)$，球半徑 $R=5$；$O$ 到 $E$ 距離 $d=\dfrac{|4+2+1-16|}{3}=3$，故截圓半徑 $\sqrt{5^2-3^2}=4$；圓心即 $O$ 在 $E$ 上投影點 $H=(2+2t,-1-2t,1+t)$ 代入 $E$ 得 $7+9t=16\Rightarrow t=1$，得 $(4,-3,2)$）。
+</div></details>
+
+<h2>十、重點整理</h2>
+<div class="box tip">
+  <table>
+    <tr><th>主題</th><th>核心公式／標準做法</th></tr>
+    <tr><td>平面方程式</td><td>點法式 $a(x-x_0)+b(y-y_0)+c(z-z_0)=0$；一般式 $ax+by+cz=d$（法向量 $(a,b,c)$）；截距式 $\dfrac{x}{p}+\dfrac{y}{q}+\dfrac{z}{r}=1$</td></tr>
+    <tr><td>兩平面夾角</td><td>銳夾角 $\cos\theta=\dfrac{|\vec n_1\cdot\vec n_2|}{|\vec n_1||\vec n_2|}$；垂直 $\iff \vec n_1\cdot\vec n_2=0$</td></tr>
+    <tr><td>平面距離</td><td>點到平面 $\dfrac{|ax_0+by_0+cz_0-d|}{\sqrt{a^2+b^2+c^2}}$；兩平行平面（先統一係數）$\dfrac{|d_1-d_2|}{\sqrt{a^2+b^2+c^2}}$</td></tr>
+    <tr><td>空間直線三式</td><td>參數式 $(x_0+at,y_0+bt,z_0+ct)$；比例式 $\dfrac{x-x_0}{a}=\dfrac{y-y_0}{b}=\dfrac{z-z_0}{c}$；兩面式方向向量 $\vec v=\vec n_1\times\vec n_2$</td></tr>
+    <tr><td>直線與平面</td><td>參數式代入平面判交點／平行／重合；線面夾角 $\sin\phi=\dfrac{|\vec v\cdot\vec n|}{|\vec v||\vec n|}$（記得用 $\sin$！）</td></tr>
+    <tr><td>點對平面投影／對稱</td><td>設 $H=P+t\vec n$ 代入平面求 $t$ 得投影點 $H$；對稱點 $P'=2H-P$</td></tr>
+    <tr><td>點對直線投影／距離</td><td>設 $H=A+t\vec v$ 令 $\overrightarrow{PH}\cdot\vec v=0$ 求 $t$ 得垂足 $H$ 與 $P'=2H-P$；距離亦可用 $\dfrac{|\overrightarrow{AP}\times\vec v|}{|\vec v|}$</td></tr>
+    <tr><td>兩直線關係</td><td>先比方向向量平行否；不平行則用<strong>不同參數 $t,s$</strong> 聯立解前兩式、<strong>代第三式檢驗</strong>（合則相交，不合則歪斜）</td></tr>
+    <tr><td>（延伸）歪斜線距離</td><td>$d(L_1,L_2)=\dfrac{|\overrightarrow{AB}\cdot(\vec v_1\times\vec v_2)|}{|\vec v_1\times\vec v_2|}$；公垂端點解 $\overrightarrow{PQ}\cdot\vec v_1=0$ 與 $\overrightarrow{PQ}\cdot\vec v_2=0$</td></tr>
+    <tr><td>三平面相交</td><td>8 種情形（1 種唯一解、3 種無限多解、4 種無解）：先比法向量平行，再消元判斷</td></tr>
+  </table>
+  <p>在第七節我們看到，判斷三個平面的相交情形其實就是在解「三元一次聯立方程組」，每次手動加減消去難免覺得繁瑣又怕抄錯係數。第 13 課<strong>「矩陣」</strong>會把這些方程組的係數整理成方陣，透過系統化的列運算（高斯消去法）一舉解決任意多元一次聯立方程組，並進一步用矩陣來描述空間中的旋轉、伸縮與鏡射變換！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_10_空間向量.html">← 上一課：空間向量</a>
+  <a href="lesson_12_行列式與克拉瑪公式.html">下一課：行列式與克拉瑪公式 →</a>
+</footer>
+</div>
+</body>
+</html>

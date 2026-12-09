@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>國中三年級｜第 6 課 二次函數</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">國中三年級</a> › 第 6 課</nav>
+
+<header class="lesson">
+  <div class="tag">國中三年級・第 6 課</div>
+  <h1>二次函數</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>理解二次函數的意義，能從生活與幾何問題中列出二次函數的關係式。</li>
+    <li>熟悉 $y=ax^2$、$y=ax^2+k$ 與頂點式 $y=a(x-h)^2+k$ 的圖形特徵，能準確判讀開口方向、開口大小、頂點坐標與對稱軸。</li>
+    <li>理解二次函數圖形的上下與左右平移規律，並能透過配方法將一般式 $y=ax^2+bx+c$ 化成頂點式。</li>
+    <li>能求出二次函數圖形與 $x$ 軸、$y$ 軸的交點，並理解其與一元二次方程式的關係。</li>
+    <li>能利用頂點求出二次函數的最大值或最小值，解決面積、利潤與拋物線軌跡等生活應用問題。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  學習本課之前，請先回顧以下前面單元的核心工具：
+  <ul>
+    <li><strong>國中一年級〈直角坐標與二元一次方程式的圖形〉</strong>：在直角坐標平面上描點 $(x,y)$、辨識象限、以及兩軸（$x$ 軸即 $y=0$，$y$ 軸即 $x=0$）的意義。</li>
+    <li><strong>國中二年級〈乘法公式與多項式〉</strong>：完全平方公式 $(a\pm b)^2 = a^2 \pm 2ab + b^2$。</li>
+    <li><strong>國中二年級〈一元二次方程式〉</strong>：因式分解法、<strong>配方法</strong>與公式解 $x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$，以及判別式 $D=b^2-4ac$。</li>
+    <li><strong>國中二年級〈線型函數及其圖形〉</strong>：函數的概念（每給定一個 $x$，恰有一個 $y$ 與之對應），以及一次函數 $y=ax+b$ 的圖形是一條斜直線。</li>
+  </ul>
+</div>
+
+<p><strong>為什麼要學二次函數？</strong>在國二時，我們學過線型函數 $y=ax+b$，它能描述「固定速率」的變化——例如每多買一杯飲料就固定多花 35 元，圖形是一條直線。然而生活中更多現象並不是直線：投籃時籃球在空中劃出的優雅弧線、公園噴泉的水柱、跨海大橋的拱形鋼索，還有「商品漲價太多反而沒人買，定價多少才能賺最多錢？」、「用固定長度的圍籬靠牆圍菜園，怎麼圍面積最大？」。這些「先上升再下降」或「先下降再上升」、存在<strong>最高點或最低點</strong>的關係，正是本課的主角——<strong>二次函數</strong>。它也是高中「多項式函數」與微積分求極值的最重要基石。</p>
+
+<h2>一、認識二次函數</h2>
+
+<p>先看兩個具體的情境：</p>
+<ul>
+  <li><strong>正方形的面積</strong>：設正方形邊長為 $x$ 公分，面積為 $y$ 平方公分，則 $y=x^2$。當 $x$ 確定時，$y$ 也唯一確定。</li>
+  <li><strong>長方形圍籬面積</strong>：用一條長 20 公尺的繩子圍成一個長方形，若寬為 $x$ 公尺，則長為 $(10-x)$ 公尺，面積為 $y=x(10-x)=-x^2+10x$。</li>
+</ul>
+<p>這兩個關係式的共同點是：右邊都是關於 $x$ 的<strong>二次多項式</strong>。這引出二次函數的正式定義。</p>
+
+<div class="box def">
+  <span class="label">定義　二次函數</span>
+  若變數 $y$ 與 $x$ 的關係可以寫成
+  $$y = ax^2 + bx + c \quad (\text{其中 } a, b, c \text{ 為常數，且 } a \neq 0)$$
+  則稱 $y$ 是 $x$ 的<strong>二次函數</strong>（quadratic function）。
+  <ul>
+    <li>$a$ 稱為<strong>二次項係數</strong>（最重要，必須 $a \neq 0$，否則就退化成線型函數）。</li>
+    <li>$b$ 稱為<strong>一次項係數</strong>，$c$ 稱為<strong>常數項</strong>；$b$ 和 $c$ 都可以是 $0$。</li>
+    <li>函數記法常寫作 $f(x)=ax^2+bx+c$，將 $x=m$ 代入所得的值 $f(m)=am^2+bm+c$ 稱為在 $x=m$ 時的<strong>函數值</strong>。</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（判別二次函數與係數）</span>
+  判斷下列各關係式中，哪些是 $x$ 的二次函數？若是，寫出它的 $a, b, c$ 值。
+  <br>(1) $y = 3x^2 - 5x + 1$　　(2) $y = -2x^2 + 7$　　(3) $y = (x-3)^2 - x^2$　　(4) $y = \dfrac{1}{x^2} + 2$
+  <details><summary>看詳解</summary><div>
+    判斷是否為二次函數，必須先<strong>展開並化簡</strong>，檢查化簡後是否為 $ax^2+bx+c$（$a\neq 0$）的多項式形式。<br>
+    (1) 已是標準形式，$a=3,\ b=-5,\ c=1$，且 $a\neq 0$，<strong>是</strong>二次函數。<br>
+    (2) $y=-2x^2+0\cdot x+7$，所以 $a=-2,\ b=0,\ c=7$，<strong>是</strong>二次函數（缺少一次項沒關係）。<br>
+    (3) 展開化簡：$y=(x^2-6x+9)-x^2=-6x+9$。二次項被消掉了，變成一次函數，<strong>不是</strong>二次函數。<br>
+    (4) $x$ 在分母，不是 $x$ 的多項式，<strong>不是</strong>二次函數。<br>
+    <strong>答</strong>：(1) 是，$a=3, b=-5, c=1$；(2) 是，$a=-2, b=0, c=7$；(3) 否；(4) 否。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（列二次函數關係式與求函數值）</span>
+  某水果店每天以每盒 120 元的價格可賣出 50 盒草莓。老闆發現每降價 5 元，每天就可多賣出 10 盒。設降價 $x$ 次（每次降 5 元），每天的總營業額為 $y$ 元。<br>
+  (1) 試寫出 $y$ 與 $x$ 的函數關係式，並判斷是否為二次函數。<br>
+  (2) 當降價 4 次時，每天的總營業額是多少元？
+  <details><summary>看詳解</summary><div>
+    看到營業額問題，先想到「總營業額 $=$ 單價 $\times$ 銷售量」。<br>
+    (1) 降價 $x$ 次後：<br>
+    ・每盒單價變為 $(120 - 5x)$ 元。<br>
+    ・每天賣出數量變為 $(50 + 10x)$ 盒。<br>
+    因此總營業額：
+    $$y = (120 - 5x)(50 + 10x) = 6000 + 1200x - 250x - 50x^2 = -50x^2 + 950x + 6000$$
+    二次項係數 $a = -50 \neq 0$，所以 $y$ 是 $x$ 的二次函數。<br>
+    (2) 將 $x=4$ 代入（代回原本的因式形式比較好算）：<br>
+    單價 $= 120 - 5\times 4 = 100$（元），銷量 $= 50 + 10\times 4 = 90$（盒），<br>
+    所以 $y = 100 \times 90 = 9000$（元）。<br>
+    （驗算：$-50(16)+950(4)+6000 = -800+3800+6000 = 9000$，完全吻合！）<br>
+    <strong>答</strong>：(1) $y = -50x^2 + 950x + 6000$，是二次函數；(2) $9000$ 元。
+  </div></details>
+</div>
+
+<h2>二、最基本的二次函數 $y = ax^2$ 的圖形</h2>
+
+<p>要認識所有二次函數，最好的起點是把 $b=0, c=0$，先研究最單純的形式 $y=ax^2$。我們先取 $a=1, 2, \tfrac{1}{2}, -1$ 來列表描點：</p>
+
+<table>
+  <tr><th>$x$</th><td>$-3$</td><td>$-2$</td><td>$-1$</td><td>$0$</td><td>$1$</td><td>$2$</td><td>$3$</td></tr>
+  <tr><th>$y = x^2$</th><td>$9$</td><td>$4$</td><td>$1$</td><td>$0$</td><td>$1$</td><td>$4$</td><td>$9$</td></tr>
+  <tr><th>$y = 2x^2$</th><td>$18$</td><td>$8$</td><td>$2$</td><td>$0$</td><td>$2$</td><td>$8$</td><td>$18$</td></tr>
+  <tr><th>$y = \tfrac{1}{2}x^2$</th><td>$4.5$</td><td>$2$</td><td>$0.5$</td><td>$0$</td><td>$0.5$</td><td>$2$</td><td>$4.5$</td></tr>
+  <tr><th>$y = -x^2$</th><td>$-9$</td><td>$-4$</td><td>$-1$</td><td>$0$</td><td>$-1$</td><td>$-4$</td><td>$-9$</td></tr>
+</table>
+
+<p>把表中的點描在坐標平面上，再用平滑曲線連起來，就得到如下的圖形：</p>
+
+<svg width="540" height="380" viewBox="0 0 540 380" role="img" aria-label="二次函數 y=x^2、y=2x^2、y=0.5x^2 與 y=-x^2 的圖形比較">
+  <!-- 格線 -->
+  <g stroke="#ece9e0" stroke-width="1">
+    <line x1="90" y1="30" x2="90" y2="350"/><line x1="135" y1="30" x2="135" y2="350"/>
+    <line x1="180" y1="30" x2="180" y2="350"/><line x1="225" y1="30" x2="225" y2="350"/>
+    <line x1="315" y1="30" x2="315" y2="350"/><line x1="360" y1="30" x2="360" y2="350"/>
+    <line x1="405" y1="30" x2="405" y2="350"/><line x1="450" y1="30" x2="450" y2="350"/>
+    <line x1="50" y1="50" x2="490" y2="50"/><line x1="50" y1="82" x2="490" y2="82"/>
+    <line x1="50" y1="114" x2="490" y2="114"/><line x1="50" y1="146" x2="490" y2="146"/>
+    <line x1="50" y1="178" x2="490" y2="178"/><line x1="50" y1="242" x2="490" y2="242"/>
+    <line x1="50" y1="274" x2="490" y2="274"/><line x1="50" y1="306" x2="490" y2="306"/>
+    <line x1="50" y1="338" x2="490" y2="338"/>
+  </g>
+  <!-- 坐標軸 -->
+  <line x1="40" y1="210" x2="505" y2="210" stroke="#1f2933" stroke-width="1.8"/>
+  <polygon points="505,210 496,205 496,215" fill="#1f2933"/>
+  <line x1="270" y1="358" x2="270" y2="22" stroke="#1f2933" stroke-width="1.8"/>
+  <polygon points="270,22 265,31 275,31" fill="#1f2933"/>
+  <text x="512" y="215" font-size="14" fill="#1f2933">x</text>
+  <text x="278" y="30" font-size="14" fill="#1f2933">y</text>
+  <!-- 刻度文字 -->
+  <g font-size="12" fill="#5f6b7a" text-anchor="middle">
+    <text x="135" y="226">−3</text><text x="180" y="226">−2</text><text x="225" y="226">−1</text>
+    <text x="259" y="226">O</text><text x="315" y="226">1</text><text x="360" y="226">2</text><text x="405" y="226">3</text>
+  </g>
+  <g font-size="12" fill="#5f6b7a" text-anchor="end">
+    <text x="263" y="182">1</text><text x="263" y="150">2</text><text x="263" y="118">3</text>
+    <text x="263" y="86">4</text><text x="263" y="54">5</text>
+    <text x="263" y="246">−1</text><text x="263" y="278">−2</text><text x="263" y="310">−3</text><text x="263" y="342">−4</text>
+  </g>
+  <!-- 精確拋物線 (二次貝茲曲線) -->
+  <!-- y = 2x^2 -->
+  <path d="M 198.0,46.2 Q 270,373.8 342.0,46.2" fill="none" stroke="#c0392b" stroke-width="2.4"/>
+  <!-- y = x^2 -->
+  <path d="M 171.0,55.1 Q 270,364.9 369.0,55.1" fill="none" stroke="#2f5d8a" stroke-width="2.6"/>
+  <!-- y = 0.5x^2 -->
+  <path d="M 126.0,46.2 Q 270,373.8 414.0,46.2" fill="none" stroke="#2e8b57" stroke-width="2.4"/>
+  <!-- y = -x^2 -->
+  <path d="M 180.0,338.0 Q 270,82.0 360.0,338.0" fill="none" stroke="#8e44ad" stroke-width="2.4" stroke-dasharray="6,4"/>
+  <!-- 標記點 -->
+  <circle cx="270" cy="210" r="4.5" fill="#1f2933"/>
+  <circle cx="315" cy="178" r="3.5" fill="#2f5d8a"/><circle cx="225" cy="178" r="3.5" fill="#2f5d8a"/>
+  <circle cx="360" cy="82" r="3.5" fill="#2f5d8a"/><circle cx="180" cy="82" r="3.5" fill="#2f5d8a"/>
+  <circle cx="315" cy="146" r="3.5" fill="#c0392b"/><circle cx="360" cy="146" r="3.5" fill="#2e8b57"/>
+  <!-- 標籤 -->
+  <text x="348" y="46" font-size="13" font-weight="600" fill="#c0392b">y = 2x²</text>
+  <text x="376" y="64" font-size="13" font-weight="600" fill="#2f5d8a">y = x²</text>
+  <text x="419" y="54" font-size="13" font-weight="600" fill="#2e8b57">y = ½x²</text>
+  <text x="366" y="336" font-size="13" font-weight="600" fill="#8e44ad">y = −x²</text>
+</svg>
+
+<div class="box def">
+  <span class="label">定義　拋物線、頂點與對稱軸</span>
+  二次函數的圖形稱為<strong>拋物線</strong>（parabola），它是一種線對稱圖形：
+  <ul>
+    <li>這條對稱直線稱為拋物線的<strong>對稱軸</strong>。</li>
+    <li>拋物線與對稱軸的交點稱為<strong>頂點</strong>，也是整條拋物線的<strong>最低點</strong>（開口向上時）或<strong>最高點</strong>（開口向下時）。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼會這樣？解讀 $a$ 對 $y=ax^2$ 圖形的三大影響</span>
+  <ol>
+    <li><strong>為什麼圖形一定左右對稱於 $y$ 軸？</strong><br>
+      因為對任意數 $t$，都有 $(-t)^2 = t^2$，所以 $a(-t)^2 = at^2$。也就是說，只要點 $(t, at^2)$ 在圖形上，它關於 $y$ 軸的對稱點 $(-t, at^2)$ 也一定在圖形上。因此 $y$ 軸（即直線 $x=0$）必定是對稱軸。</li>
+    <li><strong>為什麼 $a\gt 0$ 開口向上、$a\lt 0$ 開口向下？</strong><br>
+      因為任何實數的平方都滿足 $x^2 \ge 0$，且僅在 $x=0$ 時等號成立。
+      <ul>
+        <li>若 $a\gt 0$，則 $y=ax^2 \ge 0$，整條曲線都在 $x$ 軸上方（除原點外），原點 $(0,0)$ 是最低點，故開口向上。</li>
+        <li>若 $a\lt 0$，則 $y=ax^2 \le 0$，整條曲線都在 $x$ 軸下方（除原點外），原點 $(0,0)$ 是最高點，故開口向下。</li>
+      </ul>
+    </li>
+    <li><strong>為什麼 $|a|$ 越大，開口反而越「窄」（越瘦）？</strong><br>
+      取同一個 $x=1$ 來比較：在 $y=2x^2$ 上高度已飆到 $2$，在 $y=x^2$ 上高度是 $1$，在 $y=\tfrac{1}{2}x^2$ 上高度只有 $0.5$。$|a|$ 越大，表示 $y$ 隨 $x$ 增長的速度越快、曲線爬升越陡峭，看起來就向 $y$ 軸靠攏、開口越窄！反之，$|a|$ 越小，爬升越平緩，開口越寬。</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="label">性質　$y = ax^2$ 的圖形特徵</span>
+  對於二次函數 $y = ax^2$（$a\neq 0$）：
+  <ul>
+    <li><strong>頂點</strong>：原點 $(0,0)$。</li>
+    <li><strong>對稱軸</strong>：$y$ 軸（方程式為 $x=0$）。</li>
+    <li><strong>開口方向</strong>：$a \gt  0$ 開口向上（頂點為最低點）；$a \lt  0$ 開口向下（頂點為最高點）。</li>
+    <li><strong>開口大小</strong>：$|a|$ 越大，開口越<strong>小（窄）</strong>；$|a|$ 越小，開口越<strong>大（寬）</strong>。</li>
+    <li><strong>對稱關係</strong>：$y=ax^2$ 與 $y=-ax^2$ 的開口大小完全相同，兩圖形以 <strong>$x$ 軸</strong>為對稱軸互為對稱圖形。</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（比較開口方向與開口大小）</span>
+  已知四個二次函數：(甲) $y = 3x^2$、(乙) $y = -\dfrac{1}{4}x^2$、(丙) $y = -5x^2$、(丁) $y = \dfrac{2}{3}x^2$。<br>
+  (1) 哪些圖形開口向下？<br>
+  (2) 將四個圖形的開口大小由<strong>大（寬）到小（窄）</strong>排列。
+  <details><summary>看詳解</summary><div>
+    (1) 看 $a$ 的正負號：(乙) 的 $a=-\tfrac{1}{4}\lt 0$、(丙) 的 $a=-5\lt 0$，所以開口向下的是<strong>(乙)、(丙)</strong>。<br>
+    (2) 比較開口大小只看<strong>絕對值 $|a|$</strong>，不要被負號迷惑！<br>
+    計算各函數的 $|a|$：<br>
+    ・(甲) $|3| = 3$<br>
+    ・(乙) $\left|-\dfrac{1}{4}\right| = \dfrac{1}{4} = 0.25$<br>
+    ・(丙) $|-5| = 5$<br>
+    ・(丁) $\left|\dfrac{2}{3}\right| \approx 0.67$<br>
+    因為 $|a|$ 越小開口越大，所以由小到大排列 $|a|$：$\dfrac{1}{4} \lt  \dfrac{2}{3} \lt  3 \lt  5$。<br>
+    因此開口由大到小為：<strong>(乙) $\gt $ (丁) $\gt $ (甲) $\gt $ (丙)</strong>。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（利用 $y=ax^2$ 的對稱性求坐標與面積）</span>
+  如圖（想像坐標平面上），拋物線 $y = ax^2$ 通過點 $A(2, 6)$。<br>
+  (1) 求 $a$ 的值。<br>
+  (2) 若水平線 $y=6$ 與此拋物線交於 $A, B$ 兩點，求 $B$ 點坐標與 $\triangle OAB$ 的面積（$O$ 為原點）。
+  <details><summary>看詳解</summary><div>
+    (1) 點 $A(2,6)$ 在拋物線上，代入 $y=ax^2$：
+    $$6 = a \cdot 2^2 = 4a \implies a = \frac{6}{4} = \frac{3}{2}$$
+    所以拋物線為 $y = \dfrac{3}{2}x^2$。<br>
+    (2) 看到水平線與拋物線交於兩點，立刻想到<strong>對稱性</strong>！$y = \dfrac{3}{2}x^2$ 的對稱軸是 $y$ 軸，$A(2,6)$ 關於 $y$ 軸的對稱點就是 $B(-2, 6)$。<br>
+    線段 $\overline{AB}$ 是水平線段，長度為 $2 - (-2) = 4$。<br>
+    原點 $O(0,0)$ 到水平線 $y=6$ 的垂直距離（高）為 $6$。<br>
+    因此 $\triangle OAB$ 的面積 $= \dfrac{1}{2} \times \overline{AB} \times 6 = \dfrac{1}{2} \times 4 \times 6 = 12$。<br>
+    <strong>答</strong>：(1) $a = \dfrac{3}{2}$；(2) $B(-2, 6)$，$\triangle OAB$ 面積為 $12$。
+  </div></details>
+</div>
+
+<h2>三、二次函數圖形的上下平移：$y = ax^2 + k$</h2>
+
+<p>如果我們在 $y=x^2$ 後面加上一個常數，變成 $y=x^2+2$ 或 $y=x^2-3$，圖形會發生什麼變化？對每一個相同的 $x$：</p>
+<ul>
+  <li>$y=x^2+2$ 的 $y$ 值都比 $y=x^2$ <strong>多 $2$</strong>，代表圖形上每一個點都<strong>向上平移 $2$ 個單位</strong>。</li>
+  <li>$y=x^2-3$ 的 $y$ 值都比 $y=x^2$ <strong>少 $3$</strong>，代表圖形上每一個點都<strong>向下平移 $3$ 個單位</strong>。</li>
+</ul>
+
+<svg width="520" height="360" viewBox="0 0 520 360" role="img" aria-label="二次函數上下平移：y=x^2、y=x^2+2 與 y=x^2-3">
+  <!-- 格線 -->
+  <g stroke="#ece9e0" stroke-width="1">
+    <line x1="125" y1="30" x2="125" y2="330"/><line x1="170" y1="30" x2="170" y2="330"/>
+    <line x1="215" y1="30" x2="215" y2="330"/><line x1="305" y1="30" x2="305" y2="330"/>
+    <line x1="350" y1="30" x2="350" y2="330"/><line x1="395" y1="30" x2="395" y2="330"/>
+    <line x1="80" y1="60" x2="440" y2="60"/><line x1="80" y1="90" x2="440" y2="90"/>
+    <line x1="80" y1="120" x2="440" y2="120"/><line x1="80" y1="150" x2="440" y2="150"/>
+    <line x1="80" y1="180" x2="440" y2="180"/><line x1="80" y1="240" x2="440" y2="240"/>
+    <line x1="80" y1="270" x2="440" y2="270"/><line x1="80" y1="300" x2="440" y2="300"/>
+  </g>
+  <!-- 坐標軸 -->
+  <line x1="70" y1="210" x2="455" y2="210" stroke="#1f2933" stroke-width="1.8"/>
+  <polygon points="455,210 446,205 446,215" fill="#1f2933"/>
+  <line x1="260" y1="335" x2="260" y2="22" stroke="#1f2933" stroke-width="1.8"/>
+  <polygon points="260,22 255,31 265,31" fill="#1f2933"/>
+  <text x="462" y="215" font-size="14" fill="#1f2933">x</text>
+  <text x="268" y="30" font-size="14" fill="#1f2933">y</text>
+  <!-- 刻度 -->
+  <g font-size="12" fill="#5f6b7a" text-anchor="end">
+    <text x="253" y="154">2</text><text x="253" y="94">4</text>
+    <text x="253" y="226">O</text><text x="253" y="304">−3</text>
+  </g>
+  <g font-size="12" fill="#5f6b7a" text-anchor="middle">
+    <text x="170" y="226">−2</text><text x="215" y="226">−1</text>
+    <text x="305" y="226">1</text><text x="350" y="226">2</text>
+  </g>
+  <!-- 拋物線 -->
+  <path d="M 161.0,64.8 Q 260,355.2 359.0,64.8" fill="none" stroke="#2f5d8a" stroke-width="2.5"/>
+  <path d="M 179.0,52.8 Q 260,247.2 341.0,52.8" fill="none" stroke="#c0392b" stroke-width="2.4"/>
+  <path d="M 147.5,112.5 Q 260,487.5 372.5,112.5" fill="none" stroke="#2e8b57" stroke-width="2.4"/>
+  <!-- 頂點與平移箭頭 -->
+  <circle cx="260" cy="210" r="4.5" fill="#2f5d8a"/>
+  <circle cx="260" cy="150" r="4.5" fill="#c0392b"/>
+  <circle cx="260" cy="300" r="4.5" fill="#2e8b57"/>
+  <!-- 向上平移箭頭 -->
+  <line x1="274" y1="205" x2="274" y2="156" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="3,2"/>
+  <polygon points="274,151 270,159 278,159" fill="#c0392b"/>
+  <text x="282" y="183" font-size="12" fill="#c0392b">上移 2</text>
+  <!-- 向下平移箭頭 -->
+  <line x1="274" y1="215" x2="274" y2="294" stroke="#2e8b57" stroke-width="1.8" stroke-dasharray="3,2"/>
+  <polygon points="274,299 270,291 278,291" fill="#2e8b57"/>
+  <text x="282" y="262" font-size="12" fill="#2e8b57">下移 3</text>
+  <!-- 標籤 -->
+  <text x="348" y="54" font-size="13" font-weight="600" fill="#c0392b">y = x² + 2</text>
+  <text x="366" y="72" font-size="13" font-weight="600" fill="#2f5d8a">y = x²</text>
+  <text x="378" y="116" font-size="13" font-weight="600" fill="#2e8b57">y = x² − 3</text>
+  <text x="206" y="146" font-size="12" fill="#c0392b">(0, 2)</text>
+  <text x="198" y="315" font-size="12" fill="#2e8b57">(0, −3)</text>
+</svg>
+
+<div class="box thm">
+  <span class="label">性質　上下平移與 $y = ax^2 + k$ 的圖形</span>
+  將 $y = ax^2$ 的圖形沿 $y$ 軸平移 $k$ 個單位（$k\gt 0$ 向上移 $|k|$ 單位；$k\lt 0$ 向下移 $|k|$ 單位），即得 $y = ax^2 + k$ 的圖形：
+  <ul>
+    <li><strong>形狀不變</strong>：開口方向與開口大小仍由 $a$ 決定，兩拋物線完全全等（可以重合）。</li>
+    <li><strong>頂點</strong>：從 $(0,0)$ 移到 $(0, k)$。</li>
+    <li><strong>對稱軸</strong>：仍是 $y$ 軸（$x=0$）。</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（判讀上下平移與圖形特徵）</span>
+  比較 $y = -2x^2$ 與 $y = -2x^2 + 5$ 的圖形：<br>
+  (1) $y = -2x^2 + 5$ 的開口方向、頂點坐標、對稱軸各為何？<br>
+  (2) 若再將 $y = -2x^2 + 5$ 的圖形向下平移 $8$ 個單位，所得新二次函數為何？新頂點在哪裡？
+  <details><summary>看詳解</summary><div>
+    (1) 二次項係數 $a = -2 \lt  0$，故開口<strong>向下</strong>；常數項 $k = 5$，故頂點為 <strong>$(0, 5)$</strong>，對稱軸為 <strong>$x=0$（$y$ 軸）</strong>。<br>
+    (2) 向下平移 $8$ 個單位，表示在原函數的 $y$ 值再減去 $8$：
+    $$y = (-2x^2 + 5) - 8 = -2x^2 - 3$$
+    新頂點從 $(0,5)$ 下移 $8$ 單位，變為 $(0, 5-8) = (0, -3)$。<br>
+    <strong>答</strong>：(1) 開口向下，頂點 $(0,5)$，對稱軸 $x=0$；(2) $y = -2x^2 - 3$，新頂點 $(0, -3)$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（已知平移關係與過定點求二次函數）</span>
+  一個二次函數的圖形是由 $y = ax^2$ 向下平移 $4$ 個單位所得，且通過點 $(3, 14)$，求此二次函數。
+  <details><summary>看詳解</summary><div>
+    看到「由 $y=ax^2$ 向下平移 $4$ 個單位」，立刻設此二次函數為：
+    $$y = ax^2 - 4$$
+    因為圖形通過 $(3, 14)$，將 $x=3, y=14$ 代入：
+    $$14 = a \cdot 3^2 - 4 \implies 14 = 9a - 4 \implies 9a = 18 \implies a = 2$$
+    所以此二次函數為 $y = 2x^2 - 4$。<br>
+    <strong>答</strong>：$y = 2x^2 - 4$。
+  </div></details>
+</div>
+
+<h2>四、二次函數圖形的左右平移與頂點式：$y = a(x - h)^2 + k$</h2>
+
+<p>上下平移非常直覺：「$+k$ 往上、$-k$ 往下」。那<strong>左右平移</strong>呢？請先比較 $y = x^2$ 與 $y = (x - 2)^2$ 的數值表：</p>
+
+<table>
+  <tr><th>$x$</th><td>$-2$</td><td>$-1$</td><td>$0$</td><td>$1$</td><td>$2$</td><td>$3$</td><td>$4$</td></tr>
+  <tr><th>$y = x^2$</th><td>$4$</td><td>$1$</td><td><strong>$0$</strong></td><td>$1$</td><td>$4$</td><td>$9$</td><td>$16$</td></tr>
+  <tr><th>$y = (x-2)^2$</th><td>$16$</td><td>$9$</td><td>$4$</td><td>$1$</td><td><strong>$0$</strong></td><td>$1$</td><td>$4$</td></tr>
+</table>
+
+<p>仔細看表中「$y=0$（頂點）」的位置！$y=x^2$ 在 $x=0$ 達到最低點 $0$；而 $y=(x-2)^2$ 卻是在 <strong>$x=2$</strong> 才達到最低點 $0$！整個圖形是向<strong>右</strong>平移了 $2$ 個單位，而不是向左！如果再往上平移 $1$ 個單位，就得到 $y=(x-2)^2+1$，頂點落在 $(2,1)$。</p>
+
+<svg width="520" height="330" viewBox="0 0 520 330" role="img" aria-label="二次函數左右與上下平移：y=x^2 到 y=(x-2)^2 再到 y=(x-2)^2+1">
+  <!-- 格線 -->
+  <g stroke="#ece9e0" stroke-width="1">
+    <line x1="84" y1="30" x2="84" y2="295"/><line x1="132" y1="30" x2="132" y2="295"/>
+    <line x1="228" y1="30" x2="228" y2="295"/><line x1="276" y1="30" x2="276" y2="295"/>
+    <line x1="324" y1="30" x2="324" y2="295"/><line x1="372" y1="30" x2="372" y2="295"/>
+    <line x1="420" y1="30" x2="420" y2="295"/>
+    <line x1="50" y1="80" x2="450" y2="80"/><line x1="50" y1="116" x2="450" y2="116"/>
+    <line x1="50" y1="152" x2="450" y2="152"/><line x1="50" y1="188" x2="450" y2="188"/>
+    <line x1="50" y1="224" x2="450" y2="224"/>
+  </g>
+  <!-- 坐標軸 -->
+  <line x1="45" y1="260" x2="465" y2="260" stroke="#1f2933" stroke-width="1.8"/>
+  <polygon points="465,260 456,255 456,265" fill="#1f2933"/>
+  <line x1="180" y1="305" x2="180" y2="24" stroke="#1f2933" stroke-width="1.8"/>
+  <polygon points="180,24 175,33 185,33" fill="#1f2933"/>
+  <text x="472" y="265" font-size="14" fill="#1f2933">x</text>
+  <text x="188" y="32" font-size="14" fill="#1f2933">y</text>
+  <!-- 對稱軸 x=2 -->
+  <line x1="276" y1="38" x2="276" y2="295" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="282" y="48" font-size="12" fill="#c0392b">對稱軸 x = 2</text>
+  <!-- 刻度 -->
+  <g font-size="12" fill="#5f6b7a" text-anchor="middle">
+    <text x="84" y="277">−2</text><text x="132" y="277">−1</text><text x="170" y="277">O</text>
+    <text x="228" y="277">1</text><text x="276" y="277">2</text><text x="324" y="277">3</text><text x="372" y="277">4</text>
+  </g>
+  <g font-size="12" fill="#5f6b7a" text-anchor="end">
+    <text x="173" y="228">1</text><text x="173" y="192">2</text>
+    <text x="173" y="156">3</text><text x="173" y="120">4</text><text x="173" y="84">5</text>
+  </g>
+  <!-- 三條拋物線 -->
+  <path d="M 74.4,85.8 Q 180,434.2 285.6,85.8" fill="none" stroke="#5f6b7a" stroke-width="2" stroke-dasharray="5,4"/>
+  <path d="M 170.4,85.8 Q 276,434.2 381.6,85.8" fill="none" stroke="#2f5d8a" stroke-width="2.2"/>
+  <path d="M 180.0,80.0 Q 276,368.0 372.0,80.0" fill="none" stroke="#c0392b" stroke-width="2.6"/>
+  <!-- 頂點與平移箭頭 -->
+  <circle cx="180" cy="260" r="4.5" fill="#5f6b7a"/>
+  <circle cx="276" cy="260" r="4.5" fill="#2f5d8a"/>
+  <circle cx="276" cy="224" r="5" fill="#c0392b"/>
+  <!-- 右移箭頭 -->
+  <line x1="188" y1="292" x2="269" y2="292" stroke="#2f5d8a" stroke-width="1.8"/>
+  <polygon points="274,292 266,288 266,296" fill="#2f5d8a"/>
+  <text x="228" y="310" font-size="12" text-anchor="middle" fill="#2f5d8a">右移 2 單位</text>
+  <!-- 上移箭頭 -->
+  <line x1="292" y1="256" x2="292" y2="231" stroke="#c0392b" stroke-width="1.8"/>
+  <polygon points="292,226 288,234 296,234" fill="#c0392b"/>
+  <text x="300" y="246" font-size="12" fill="#c0392b">上移 1</text>
+  <!-- 標籤 -->
+  <text x="58" y="74" font-size="13" fill="#5f6b7a">y = x²</text>
+  <text x="386" y="96" font-size="13" font-weight="600" fill="#2f5d8a">y = (x − 2)²</text>
+  <text x="376" y="72" font-size="13" font-weight="600" fill="#c0392b">y = (x − 2)² + 1</text>
+  <text x="242" y="218" font-size="12" font-weight="600" fill="#c0392b">(2, 1)</text>
+</svg>
+
+<div class="box why">
+  <span class="label">💡 為什麼括號裡寫「$-2$」，圖形反而是向「右」平移 $2$ 單位？</span>
+  這是學生最常困惑的地方，千萬不要死背「左加右減」，用以下直觀一次就能想通：<br>
+  在原函數 $y = x^2$ 中，頂點出現在「平方裡面等於 $0$」的地方，也就是 $x = 0$。<br>
+  現在換成 $y = (x - 2)^2$，我們一樣問：<strong>$x$ 要代多少，才會讓平方裡面 $(x-2)$ 等於 $0$？</strong><br>
+  解 $x - 2 = 0$，得到 $x = 2$！因為 $x$ 被先扣掉 $2$，所以 $x$ 必須「多補 $2$ 回來」（也就是往右移動 $2$ 格），才能產生跟原本一樣的 $y$ 值。<br>
+  同理，對於 $y = (x + 3)^2$，要讓 $x + 3 = 0$，需要 $x = -3$，所以頂點跑到 $x = -3$，圖形是向<strong>左</strong>平移 $3$ 單位！
+</div>
+
+<div class="box def">
+  <span class="label">定義與性質　二次函數的頂點式 $y = a(x - h)^2 + k$</span>
+  任何二次函數都可以改寫成<strong>頂點式</strong>（標準式）：
+  $$y = a(x - h)^2 + k \quad (a \neq 0)$$
+  它的圖形是由 $y = ax^2$ 經過平移得到，其核心特徵一目了然：
+  <ul>
+    <li><strong>頂點坐標</strong>：$(h, k)$（口訣：<strong>括號內取讓它為 $0$ 的 $x$，括號外照抄</strong>）。</li>
+    <li><strong>對稱軸</strong>：鉛直線 $x = h$。</li>
+    <li><strong>開口方向與大小</strong>：由 $a$ 決定（$a\gt 0$ 開口向上，$a\lt 0$ 開口向下；$|a|$ 越大開口越窄）。</li>
+    <li><strong>平移規律</strong>：將 $y=ax^2$ 向右平移 $h$ 單位（若 $h\lt 0$ 則向左平移 $|h|$ 單位）、再向上平移 $k$ 單位（若 $k\lt 0$ 則向下平移 $|k|$ 單位），即得 $y=a(x-h)^2+k$。</li>
+    <li><strong>通用平移口訣</strong>：將任意二次函數的圖形向右移 $p$、向上移 $q$，只需把式中的 $x$ 換成 $(x-p)$、整體加上 $q$；或更簡單——<strong>直接把頂點坐標 $(h, k)$ 改成 $(h+p, k+q)$，且 $a$ 保持不變</strong>！</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（由頂點式讀出圖形特徵與平移）</span>
+  已知二次函數 $y = -\dfrac{1}{2}(x + 3)^2 - 4$。<br>
+  (1) 寫出其開口方向、頂點坐標與對稱軸。<br>
+  (2) 此圖形是由 $y = -\dfrac{1}{2}x^2$ 如何平移而得？<br>
+  (3) 若將此圖形再向右平移 $5$ 單位、向上平移 $6$ 單位，求新函數的頂點式。
+  <details><summary>看詳解</summary><div>
+    (1) 先把括號寫成減號形式或直接令括號為 $0$：$x+3=0 \implies x=-3$，常數項為 $-4$。<br>
+    ・$a = -\dfrac{1}{2} \lt  0 \implies$ 開口<strong>向下</strong>。<br>
+    ・頂點坐標為 <strong>$(-3, -4)$</strong>。<br>
+    ・對稱軸為直線 <strong>$x = -3$</strong>。<br>
+    (2) 頂點從 $(0,0)$ 移動到 $(-3, -4)$，所以是將 $y = -\dfrac{1}{2}x^2$ 向<strong>左平移 $3$ 單位</strong>，再向<strong>下平移 $4$ 單位</strong>。<br>
+    (3) 用「移頂點法」最快也最不易出錯：<br>
+    原頂點 $(-3, -4)$ 向右移 $5$、向上移 $6$，新頂點為 $(-3+5,\ -4+6) = (2, 2)$。<br>
+    平移不改變 $a = -\dfrac{1}{2}$，直接寫出新頂點式：
+    $$y = -\frac{1}{2}(x - 2)^2 + 2$$
+    <strong>答</strong>：(1) 開口向下，頂點 $(-3,-4)$，對稱軸 $x=-3$；(2) 左移 $3$ 單位、下移 $4$ 單位；(3) $y = -\dfrac{1}{2}(x-2)^2+2$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（已知頂點或對稱軸求二次函數）</span>
+  (1) 已知一拋物線的頂點為 $(2, -5)$，且通過點 $(4, 7)$，求此二次函數。<br>
+  (2) 已知一拋物線的對稱軸為 $x = -1$，且通過點 $(1, 5)$ 與 $(-2, -1)$，求此二次函數。
+  <details><summary>看詳解</summary><div>
+    <strong>看到題目給「頂點」或「對稱軸」，第一步立刻設頂點式 $y = a(x-h)^2 + k$！</strong><br>
+    (1) 頂點為 $(2, -5)$，設 $y = a(x-2)^2 - 5$。<br>
+    代入點 $(4, 7)$：
+    $$7 = a(4-2)^2 - 5 \implies 7 = 4a - 5 \implies 4a = 12 \implies a = 3$$
+    故此二次函數為 $y = 3(x-2)^2 - 5$（展開即 $y = 3x^2 - 12x + 7$）。<br>
+    (2) 對稱軸為 $x = -1$，即 $h = -1$，設 $y = a(x+1)^2 + k$。<br>
+    分別代入 $(1, 5)$ 與 $(-2, -1)$：
+    $$\begin{cases} 5 = a(1+1)^2 + k = 4a + k \\ -1 = a(-2+1)^2 + k = a + k \end{cases}$$
+    兩式相減消去 $k$：$6 = 3a \implies a = 2$。<br>
+    代回第二式：$-1 = 2 + k \implies k = -3$。<br>
+    故此二次函數為 $y = 2(x+1)^2 - 3$（展開即 $y = 2x^2 + 4x - 1$）。<br>
+    <strong>答</strong>：(1) $y = 3(x-2)^2 - 5$；(2) $y = 2(x+1)^2 - 3$。
+  </div></details>
+</div>
+
+<h2>五、配方法與一般式化為頂點式</h2>
+
+<p>前一小節我們學會了從頂點式 $y=a(x-h)^2+k$ 一秒讀出頂點 $(h,k)$ 與對稱軸 $x=h$。但在實際題目中，二次函數常以<strong>一般式</strong> $y=ax^2+bx+c$ 出現，例如 $y=2x^2-8x+5$。怎麼把它變成頂點式呢？答案正是國二學過的<strong>配方法</strong>！</p>
+
+<div class="box why">
+  <span class="label">💡 推導：如何用配方法把一般式化成頂點式？</span>
+  先看具體數字的例子 $y = 2x^2 - 8x + 5$：<br>
+  <strong>步驟 1（提係數）</strong>：把前兩項的二次項係數 $2$ 提出來，常數項留在外面：
+  $$y = 2(x^2 - 4x) + 5$$
+  <strong>步驟 2（補完全平方）</strong>：括號內一次項係數為 $-4$，加上「一半的平方」$(-2)^2 = 4$；注意這是在括號裡面加了 $4$，乘上外面的 $2$ 其實總共多加了 $2 \times 4 = 8$，所以括號外面必須<strong>減回 $8$</strong> 以保持等式不變：
+  $$y = 2(x^2 - 4x + 4) + 5 - 2 \times 4 = 2(x - 2)^2 - 3$$
+  如此立刻看出頂點為 $(2, -3)$、對稱軸為 $x=2$！<br><br>
+  把同樣的三個步驟套用到一般式 $y = ax^2 + bx + c$（$a\neq 0$）：
+  $$\begin{aligned}
+  y &= a\left(x^2 + \frac{b}{a}x\right) + c \\
+    &= a\left[x^2 + \frac{b}{a}x + \left(\frac{b}{2a}\right)^2\right] + c - a\left(\frac{b}{2a}\right)^2 \\
+    &= a\left(x + \frac{b}{2a}\right)^2 + c - \frac{b^2}{4a} \\
+    &= a\left(x + \frac{b}{2a}\right)^2 + \frac{4ac - b^2}{4a}
+  \end{aligned}$$
+  這就推導出課本與高中都會用到的<strong>一般式頂點與對稱軸公式</strong>！
+</div>
+
+<div class="box thm">
+  <span class="label">公式　一般式 $y = ax^2 + bx + c$ 的對稱軸與頂點</span>
+  對於二次函數 $y = ax^2 + bx + c$（$a \neq 0$）：
+  <ul>
+    <li><strong>對稱軸</strong>：$x = -\dfrac{b}{2a}$。</li>
+    <li><strong>頂點坐標</strong>：$\left(-\dfrac{b}{2a},\ \dfrac{4ac - b^2}{4a}\right)$。</li>
+  </ul>
+  <p><em>小技巧</em>：對稱軸 $x = -\dfrac{b}{2a}$ 非常值得背熟；至於頂點的 $y$ 坐標，與其死背 $\dfrac{4ac-b^2}{4a}$，不如把 $x = -\dfrac{b}{2a}$ 直接代回原式，或直接用配方法計算，既快又不容易算錯！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（利用配方法求頂點與對稱軸）</span>
+  將下列二次函數配方成頂點式，並寫出其開口方向、頂點坐標與對稱軸：<br>
+  (1) $y = x^2 - 6x + 5$　　　(2) $y = -3x^2 - 12x + 7$
+  <details><summary>看詳解</summary><div>
+    (1) 二次項係數為 $1$，直接對前兩項配方（$-6$ 的一半是 $-3$，平方是 $9$）：
+    $$y = (x^2 - 6x + 9) + 5 - 9 = (x - 3)^2 - 4$$
+    ・$a = 1 \gt  0 \implies$ 開口向上；頂點 $(3, -4)$；對稱軸 $x = 3$。<br><br>
+    (2) 看到二次項係數是 $-3$（負數特別容易變號出錯！），先把 $-3$ 從前兩項提出，注意 $-12x = -3 \times (+4x)$：
+    $$y = -3(x^2 + 4x) + 7$$
+    括號內加上 $2^2 = 4$，乘上外面的 $-3$ 相當於整體<strong>減了 $12$</strong>，所以外面要<strong>加回 $12$</strong>：
+    $$y = -3(x^2 + 4x + 4) + 7 - (-3)(4) = -3(x + 2)^2 + 19$$
+    ・$a = -3 \lt  0 \implies$ 開口向下；頂點 $(-2, 19)$；對稱軸 $x = -2$。<br>
+    （驗算：展開 $-3(x^2+4x+4)+19 = -3x^2-12x-12+19 = -3x^2-12x+7$，完全正確！）<br>
+    <strong>答</strong>：(1) $y=(x-3)^2-4$，開口向上，頂點 $(3,-4)$，對稱軸 $x=3$；(2) $y=-3(x+2)^2+19$，開口向下，頂點 $(-2,19)$，對稱軸 $x=-2$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（已知三點求二次函數一般式）</span>
+  已知二次函數 $y = ax^2 + bx + c$ 的圖形通過 $(0, 5)$、$(1, 2)$、$(-2, 17)$ 三點，求此二次函數及其頂點坐標。
+  <details><summary>看詳解</summary><div>
+    看到題目給的是「一般三個點」（沒有給頂點或對稱軸），就設一般式 $y = ax^2 + bx + c$，並優先代入含 $0$ 的點！<br>
+    ・代入 $(0, 5)$：$5 = 0 + 0 + c \implies c = 5$。<br>
+    ・將 $c=5$ 與 $(1, 2)$ 代入：$2 = a + b + 5 \implies a + b = -3$ …… ①<br>
+    ・將 $c=5$ 與 $(-2, 17)$ 代入：$17 = 4a - 2b + 5 \implies 4a - 2b = 12$，同除以 $2$ 得 $2a - b = 6$ …… ②<br>
+    ① $+$ ② 消去 $b$：$3a = 3 \implies a = 1$。<br>
+    代回 ①：$1 + b = -3 \implies b = -4$。<br>
+    所以二次函數為 $y = x^2 - 4x + 5$。<br>
+    接著配方求頂點：$y = (x^2 - 4x + 4) + 5 - 4 = (x - 2)^2 + 1$，頂點為 $(2, 1)$。<br>
+    <strong>答</strong>：$y = x^2 - 4x + 5$，頂點為 $(2, 1)$。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🔍 延伸（高中銜接／競賽常見）：從圖形直接判斷 $a, b, c$ 的正負號（「左同右異」口訣）</span>
+  已知二次函數 $y = ax^2 + bx + c$ 的圖形，不需算出數字，就能直接看出 $a, b, c$ 的正負：
+  <ul>
+    <li><strong>$a$ 看開口</strong>：開口向上 $\iff a\gt 0$；開口向下 $\iff a\lt 0$。</li>
+    <li><strong>$c$ 看 $y$ 軸交點</strong>：令 $x=0$ 得 $y=c$，圖形與 $y$ 軸交於正半軸 $\iff c\gt 0$；交於原點 $\iff c=0$；交於負半軸 $\iff c\lt 0$。</li>
+    <li><strong>$b$ 看對稱軸位置（口訣：左同右異）</strong>：對稱軸為 $x = -\dfrac{b}{2a}$。
+      <ul>
+        <li>若對稱軸在 $y$ 軸<strong>左側</strong>（$-\dfrac{b}{2a} \lt  0$），則 $\dfrac{b}{2a} \gt  0$，表示 <strong>$a$ 與 $b$ 同號</strong>（左同）。</li>
+        <li>若對稱軸在 $y$ 軸<strong>右側</strong>（$-\dfrac{b}{2a} \gt  0$），則 $\dfrac{b}{2a} \lt  0$，表示 <strong>$a$ 與 $b$ 異號</strong>（右異）。</li>
+        <li>若對稱軸就是 $y$ 軸（$-\dfrac{b}{2a} = 0$），則 $b = 0$。</li>
+      </ul>
+    </li>
+    <li><strong>進階判別</strong>：$a+b+c = f(1)$ 就是 $x=1$ 時的 $y$ 坐標；$a-b+c = f(-1)$ 就是 $x=-1$ 時的 $y$ 坐標。</li>
+  </ul>
+  <strong>延伸例題</strong>：若二次函數 $y = ax^2 + bx + c$ 的圖形開口向下、頂點落在第一象限，且與 $y$ 軸交於原點上方，判斷 $a, b, c$ 的正負號。
+  <details><summary>看詳解</summary><div>
+    ・開口向下 $\implies a \lt  0$。<br>
+    ・與 $y$ 軸交於原點上方 $\implies c \gt  0$。<br>
+    ・頂點在第一象限，代表對稱軸 $x = -\dfrac{b}{2a} \gt  0$（在 $y$ 軸右側），由「右異」知 $b$ 與 $a$ 異號；因為 $a \lt  0$，所以 $b \gt  0$。<br>
+    （驗算：$a\lt 0, b\gt 0 \implies -\dfrac{b}{2a} = -\dfrac{(+)}{(-)} \gt  0$，確實在右側！）<br>
+    <strong>答</strong>：$a \lt  0,\ b \gt  0,\ c \gt  0$。
+  </div></details>
+</div>
+
+<h2>六、二次函數圖形與兩軸的交點</h2>
+
+<p>在畫二次函數的簡圖或解決幾何面積問題時，除了頂點之外，最重要的關鍵點就是圖形與 $y$ 軸、$x$ 軸的交點：</p>
+<ul>
+  <li><strong>與 $y$ 軸的交點</strong>：$y$ 軸上的點滿足 $x=0$，代入 $y=ax^2+bx+c$ 得 $y=c$。因此拋物線<strong>必與 $y$ 軸交於唯一一點 $(0, c)$</strong>。</li>
+  <li><strong>與 $x$ 軸的交點</strong>：$x$ 軸上的點滿足 $y=0$，代入得一元二次方程式 $ax^2+bx+c=0$。因此，<strong>拋物線與 $x$ 軸交點的 $x$ 坐標，就是方程式 $ax^2+bx+c=0$ 的實數解</strong>！</li>
+</ul>
+
+<p>既然一元二次方程式可能有「兩相異實根」、「重根（一實根）」或「無實根」，那麼拋物線與 $x$ 軸的交點個數也恰好對應三種情況（下圖以 $a \gt  0$ 開口向上為例）：</p>
+
+<svg width="540" height="190" viewBox="0 0 540 190" role="img" aria-label="二次函數與 x 軸交點的三種情況：兩交點、一交點、無交點">
+  <!-- Panel 1: D > 0 -->
+  <line x1="20" y1="120" x2="162" y2="120" stroke="#1f2933" stroke-width="1.6"/>
+  <polygon points="162,120 155,116 155,124" fill="#1f2933"/>
+  <text x="166" y="124" font-size="12" fill="#1f2933">x</text>
+  <path d="M 36.8,69.4 Q 90,242.6 143.2,69.4" fill="none" stroke="#2f5d8a" stroke-width="2.4"/>
+  <circle cx="55.7" cy="120" r="4" fill="#c0392b"/>
+  <circle cx="124.3" cy="120" r="4" fill="#c0392b"/>
+  <text x="90" y="176" font-size="13" text-anchor="middle" fill="#1f2933">兩個交點（D &gt; 0）</text>
+  <text x="90" y="24" font-size="12" text-anchor="middle" fill="#5f6b7a">a &gt; 0 且頂點在 x 軸下方</text>
+
+  <!-- Panel 2: D = 0 -->
+  <line x1="200" y1="120" x2="342" y2="120" stroke="#1f2933" stroke-width="1.6"/>
+  <polygon points="342,120 335,116 335,124" fill="#1f2933"/>
+  <text x="346" y="124" font-size="12" fill="#1f2933">x</text>
+  <path d="M 225.2,58.6 Q 270,181.4 314.8,58.6" fill="none" stroke="#2f5d8a" stroke-width="2.4"/>
+  <circle cx="270" cy="120" r="4.5" fill="#c0392b"/>
+  <text x="270" y="176" font-size="13" text-anchor="middle" fill="#1f2933">一個交點（D = 0）</text>
+  <text x="270" y="24" font-size="12" text-anchor="middle" fill="#5f6b7a">頂點恰在 x 軸上（相切）</text>
+
+  <!-- Panel 3: D < 0 -->
+  <line x1="380" y1="120" x2="522" y2="120" stroke="#1f2933" stroke-width="1.6"/>
+  <polygon points="522,120 515,116 515,124" fill="#1f2933"/>
+  <text x="526" y="124" font-size="12" fill="#1f2933">x</text>
+  <path d="M 410.8,44.2 Q 450,138.2 489.2,44.2" fill="none" stroke="#2f5d8a" stroke-width="2.4"/>
+  <text x="450" y="176" font-size="13" text-anchor="middle" fill="#1f2933">無交點（D &lt; 0）</text>
+  <text x="450" y="24" font-size="12" text-anchor="middle" fill="#5f6b7a">a &gt; 0 且頂點在 x 軸上方</text>
+</svg>
+
+<div class="box why">
+  <span class="label">💡 為什麼用「頂點位置」和用「判別式」看到的結果完全一致？</span>
+  把二次函數寫成頂點式 $y = a(x-h)^2 + k$，其中由第五節推導知 $k = \dfrac{4ac - b^2}{4a} = -\dfrac{D}{4a}$（這裡 $D = b^2 - 4ac$）。<br>
+  觀察 $a \cdot k = -\dfrac{D}{4}$ 的正負號：
+  <ul>
+    <li><strong>$D \gt  0 \iff a$ 與 $k$ 異號</strong>：例如 $a\gt 0$（開口向上）且 $k\lt 0$（頂點在 $x$ 軸下方），曲線從 $x$ 軸下方往上衝，左右兩側必然各穿過 $x$ 軸一次，故有 <strong>2 個交點</strong>；$a\lt 0$ 且 $k\gt 0$ 同理。</li>
+    <li><strong>$D = 0 \iff k = 0$</strong>：頂點 $(h,0)$ 剛好落在 $x$ 軸上，圖形與 $x$ 軸相切，僅有 <strong>1 個交點</strong>。</li>
+    <li><strong>$D \lt  0 \iff a$ 與 $k$ 同號</strong>：例如 $a\gt 0$（開口向上）且 $k\gt 0$（最低點已在 $x$ 軸上方），整條曲線完全浮在 $x$ 軸之上，與 $x$ 軸 <strong>無交點</strong>（此時 $y$ 恆大於 $0$）；$a\lt 0$ 且 $k\lt 0$ 時整條曲線在 $x$ 軸之下，也無交點（$y$ 恆小於 $0$）。</li>
+  </ul>
+  這讓我們在解題時有兩把利器：給<strong>一般式</strong>時算判別式 $D=b^2-4ac$；給<strong>頂點式</strong>時直接看開口方向 $a$ 與頂點高度 $k$！
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（求與兩軸交點及三角形面積）</span>
+  已知二次函數 $y = x^2 - 2x - 8$ 的圖形與 $x$ 軸交於 $A, B$ 兩點（$A$ 在 $B$ 的左側），與 $y$ 軸交於 $C$ 點，頂點為 $V$。<br>
+  (1) 求 $A, B, C, V$ 四點的坐標。<br>
+  (2) 求 $\triangle ABC$ 與 $\triangle ABV$ 的面積。
+  <details><summary>看詳解</summary><div>
+    (1) 求與 $x$ 軸交點，令 $y = 0$：
+    $$x^2 - 2x - 8 = 0 \implies (x - 4)(x + 2) = 0 \implies x = 4 \text{ 或 } x = -2$$
+    因為 $A$ 在 $B$ 左側，所以 $A(-2, 0)$、$B(4, 0)$。<br>
+    求與 $y$ 軸交點，令 $x = 0$，得 $y = -8$，所以 $C(0, -8)$。<br>
+    求頂點 $V$，配方：$y = (x^2 - 2x + 1) - 8 - 1 = (x - 1)^2 - 9$，所以 $V(1, -9)$。<br><br>
+    (2) $A(-2, 0)$ 與 $B(4, 0)$ 都在 $x$ 軸上，故底邊 $\overline{AB} = 4 - (-2) = 6$。<br>
+    ・$\triangle ABC$ 以 $\overline{AB}$ 為底，高為 $C$ 點到 $x$ 軸的距離 $|-8| = 8$：
+    $$\triangle ABC\text{ 面積} = \frac{1}{2} \times 6 \times 8 = 24$$
+    ・$\triangle ABV$ 以 $\overline{AB}$ 為底，高為 $V$ 點到 $x$ 軸的距離 $|-9| = 9$：
+    $$\triangle ABV\text{ 面積} = \frac{1}{2} \times 6 \times 9 = 27$$
+    <strong>答</strong>：(1) $A(-2,0),\ B(4,0),\ C(0,-8),\ V(1,-9)$；(2) $\triangle ABC$ 面積為 $24$，$\triangle ABV$ 面積為 $27$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（由與 $x$ 軸的交點個數求參數範圍）</span>
+  已知二次函數 $y = 2x^2 - 4x + m$ 的圖形與 $x$ 軸：<br>
+  (1) 有兩個交點　(2) 恰有一個交點　(3) 沒有交點。<br>
+  試分別求出 $m$ 的條件或範圍。
+  <details><summary>看詳解</summary><div>
+    <strong>方法一（判別式法）</strong>：令 $y=0$ 得 $2x^2 - 4x + m = 0$，其判別式為：
+    $$D = (-4)^2 - 4(2)(m) = 16 - 8m$$
+    (1) 兩交點 $\iff D \gt  0 \iff 16 - 8m \gt  0 \iff m \lt  2$。<br>
+    (2) 一交點 $\iff D = 0 \iff 16 - 8m = 0 \iff m = 2$。<br>
+    (3) 無交點 $\iff D \lt  0 \iff 16 - 8m \lt  0 \iff m \gt  2$。<br><br>
+    <strong>方法二（頂點法驗算）</strong>：配方得 $y = 2(x-1)^2 + (m-2)$，開口向上，頂點縱坐標為 $m-2$。<br>
+    頂點在 $x$ 軸下方（$m-2\lt 0 \implies m\lt 2$）有兩交點；在 $x$ 軸上（$m=2$）有一交點；在 $x$ 軸上方（$m\gt 2$）無交點。兩法完全一致！<br>
+    <strong>答</strong>：(1) $m \lt  2$；(2) $m = 2$；(3) $m \gt  2$。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🔍 延伸（高效解題技巧）：交點式 $y = a(x-\alpha)(x-\beta)$ 與對稱軸</span>
+  若拋物線與 $x$ 軸交於 $(\alpha, 0)$ 與 $(\beta, 0)$ 兩點，則二次函數可以直接設為<strong>交點式（兩根式）</strong>：
+  $$y = a(x - \alpha)(x - \beta) \quad (a \neq 0)$$
+  而且由拋物線的左右對稱性可知，對稱軸必定正好通過兩交點的中點：
+  $$x = \frac{\alpha + \beta}{2}$$
+  <strong>延伸例題</strong>：已知一拋物線與 $x$ 軸交於 $(-1, 0)$ 與 $(5, 0)$ 兩點，且與 $y$ 軸交於 $(0, -10)$，求此二次函數及頂點坐標。
+  <details><summary>看詳解</summary><div>
+    看到題目直接給出與 $x$ 軸的兩個交點，設交點式比解三元聯立快得多！<br>
+    設 $y = a(x + 1)(x - 5)$。<br>
+    代入 $(0, -10)$：$-10 = a(0+1)(0-5) = -5a \implies a = 2$。<br>
+    所以二次函數為 $y = 2(x+1)(x-5) = 2(x^2 - 4x - 5) = 2x^2 - 8x - 10$。<br>
+    利用對稱性直接找頂點 $x$ 坐標：$x = \dfrac{-1 + 5}{2} = 2$。<br>
+    代入交點式求頂點 $y$ 坐標：$y = 2(2+1)(2-5) = 2 \times 3 \times (-3) = -18$。<br>
+    <strong>答</strong>：$y = 2x^2 - 8x - 10$，頂點為 $(2, -18)$。
+  </div></details>
+</div>
+
+<h2>七、二次函數的最大值與最小值及生活應用</h2>
+
+<p>二次函數在現實世界中最強大的功能，就是找「<strong>最大</strong>」或「<strong>最小</strong>」（例如最大面積、最高利潤、最低成本、球飛行的最高高度）。為什麼頂點一定是極值點呢？</p>
+
+<div class="box why">
+  <span class="label">💡 為什麼極值一定出現在頂點 $x = h$？</span>
+  把二次函數寫成頂點式 $y = a(x - h)^2 + k$。因為任何實數的平方都<strong>大於或等於 $0$</strong>，即 $(x - h)^2 \ge 0$，且等號<strong>只在 $x = h$ 時成立</strong>：
+  <ul>
+    <li>當 $a \gt  0$ 時，$a(x-h)^2 \ge 0$，因此 $y = a(x-h)^2 + k \ge k$。無論 $x$ 怎麼取，$y$ 永遠不會小於 $k$，只有在 $x=h$ 時達到<strong>最小值 $k$</strong>（此時沒有最大值，因為 $y$ 可無限增大）。</li>
+    <li>當 $a \lt  0$ 時，$a(x-h)^2 \le 0$，因此 $y = a(x-h)^2 + k \le k$。無論 $x$ 怎麼取，$y$ 永遠不會大於 $k$，只有在 $x=h$ 時達到<strong>最大值 $k$</strong>（此時沒有最小值，因為 $y$ 可無限減小）。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 二次函數應用題解題四步驟</span>
+  <ol>
+    <li><strong>設變數</strong>：選定適當的自變數 $x$，標明其合理範圍（例如長度 $\gt 0$、人數為正整數）。</li>
+    <li><strong>列函數</strong>：把題目要求的目標量（面積、利潤、高度等）寫成 $x$ 的二次函數 $y=ax^2+bx+c$。</li>
+    <li><strong>配頂點</strong>：用配方法化成 $y=a(x-h)^2+k$，找出頂點 $(h, k)$。</li>
+    <li><strong>驗範圍、寫答案</strong>：確認 $x=h$ 落在合理範圍內，再回答題目所問的具體數值與單位。</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（幾何極值：靠牆圍籬最大面積）</span>
+  農夫準備用總長 $40$ 公尺的鐵絲網，靠著一面足夠長的直牆圍出一個長方形菜園（靠牆那一邊不需要鐵絲網，如下圖）。請問菜園的寬與長各為多少公尺時，面積會最大？最大面積是多少平方公尺？
+  <svg width="380" height="150" viewBox="0 0 380 150" role="img" aria-label="靠牆圍出長方形菜園示意圖，寬為 x，長為 40-2x">
+    <!-- 牆壁 -->
+    <rect x="40" y="20" width="300" height="14" fill="#d8d4c8" stroke="#5f6b7a" stroke-width="1.2"/>
+    <text x="190" y="14" font-size="13" text-anchor="middle" fill="#5f6b7a">直牆（不需圍籬）</text>
+    <!-- 圍籬（三邊） -->
+    <polyline points="90,34 90,118 290,118 290,34" fill="#eef7f4" stroke="#2e8b57" stroke-width="3"/>
+    <text x="190" y="82" font-size="14" text-anchor="middle" fill="#2e8b57">菜園面積 y</text>
+    <text x="72" y="80" font-size="13" text-anchor="end" fill="#1f2933">x</text>
+    <text x="308" y="80" font-size="13" text-anchor="start" fill="#1f2933">x</text>
+    <text x="190" y="138" font-size="13" text-anchor="middle" fill="#1f2933">40 − 2x</text>
+  </svg>
+  <details><summary>看詳解</summary><div>
+    <strong>步驟 1（設變數）</strong>：設垂直於牆壁的寬為 $x$ 公尺，因為兩條寬共用去 $2x$ 公尺，所以平行於牆壁的長為 $(40 - 2x)$ 公尺。<br>
+    合理範圍：寬與長都必須大於 $0$，即 $x \gt  0$ 且 $40 - 2x \gt  0 \implies 0 \lt  x \lt  20$。<br><br>
+    <strong>步驟 2（列函數）</strong>：設菜園面積為 $y$ 平方公尺：
+    $$y = x(40 - 2x) = -2x^2 + 40x$$
+    <strong>步驟 3（配頂點）</strong>：提取二次項係數 $-2$ 並配方：
+    $$y = -2(x^2 - 20x) = -2(x^2 - 20x + 100) + 200 = -2(x - 10)^2 + 200$$
+    <strong>步驟 4（驗範圍）</strong>：因為 $a = -2 \lt  0$，在 $x = 10$（落在 $0 \lt  x \lt  20$ 內！）時，$y$ 有最大值 $200$。<br>
+    此時寬為 $10$ 公尺，長為 $40 - 2(10) = 20$ 公尺。<br>
+    <strong>答</strong>：寬 $10$ 公尺、長 $20$ 公尺時，面積最大為 $200$ 平方公尺。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14（商業定價：最大利潤問題）</span>
+  某咖啡廳販售一款手沖咖啡，每杯成本 $60$ 元。當售價訂為每杯 $100$ 元時，平均每天可賣出 $120$ 杯。經市場調查發現，售價每調漲 $5$ 元，每天的銷售量就會減少 $10$ 杯。請問每杯售價應訂為多少元，才能使每天的總利潤最大？最大利潤是多少元？
+  <details><summary>看詳解</summary><div>
+    看到「總利潤」，立刻想到：<strong>總利潤 $=$ 每杯利潤 $\times$ 銷售杯數</strong>（注意不是售價乘以杯數，要扣掉成本！）。<br>
+    <strong>步驟 1</strong>：設調漲 $x$ 次（每次漲 $5$ 元，共漲 $5x$ 元）。<br>
+    ・每杯新售價 $= 100 + 5x$（元）。<br>
+    ・每杯利潤 $= (100 + 5x) - 60 = 40 + 5x$（元）。<br>
+    ・每天銷量 $= 120 - 10x$（杯），合理範圍需 $120 - 10x \gt  0 \implies x \lt  12$。<br><br>
+    <strong>步驟 2</strong>：設每天總利潤為 $y$ 元：
+    $$y = (40 + 5x)(120 - 10x) = 4800 - 400x + 600x - 50x^2 = -50x^2 + 200x + 4800$$
+    <strong>步驟 3</strong>：配方法求頂點：
+    $$y = -50(x^2 - 4x) + 4800 = -50(x^2 - 4x + 4) + 4800 + 200 = -50(x - 2)^2 + 5000$$
+    <strong>步驟 4</strong>：因為 $a = -50 \lt  0$，當 $x = 2$（在合理範圍內）時，$y$ 有最大值 $5000$。<br>
+    此時每杯售價應訂為 $100 + 5 \times 2 = 110$ 元（每杯賺 $50$ 元、賣出 $100$ 杯，共賺 $50 \times 100 = 5000$ 元）。<br>
+    <strong>答</strong>：每杯售價訂為 $110$ 元時，每天最大利潤為 $5000$ 元。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🔍 延伸（高中段考／會考進階）：限定範圍 $p \le x \le q$ 時的最大值與最小值</span>
+  當題目限制了自變數 $x$ 的範圍（例如 $p \le x \le q$）時，<strong>千萬不能只看頂點</strong>！一定要畫出拋物線的簡圖，檢查頂點的 $x$ 坐標 $h$ 是否落在區間 $[p, q]$ 內：
+  <ul>
+    <li><strong>情況一（頂點在區間內，$p \le h \le q$）</strong>：一個極值在頂點 $x=h$，另一個極值必在「離對稱軸較遠的那個端點」。</li>
+    <li><strong>情況二（頂點在區間外，$h \lt  p$ 或 $h \gt  q$）</strong>：函數在區間內單調遞增或遞減，最大值與最小值分別出現在兩個端點 $x=p$ 與 $x=q$！</li>
+  </ul>
+  <svg width="450" height="255" viewBox="0 0 450 255" role="img" aria-label="限定範圍 0 到 5 上二次函數 y=(x-2)^2-1 的最大與最小值">
+    <!-- 坐標軸 -->
+    <line x1="40" y1="210" x2="420" y2="210" stroke="#1f2933" stroke-width="1.6"/>
+    <polygon points="420,210 412,206 412,214" fill="#1f2933"/>
+    <line x1="110" y1="248" x2="110" y2="18" stroke="#1f2933" stroke-width="1.6"/>
+    <polygon points="110,18 106,26 114,26" fill="#1f2933"/>
+    <text x="426" y="214" font-size="13" fill="#1f2933">x</text>
+    <text x="118" y="26" font-size="13" fill="#1f2933">y</text>
+    <!-- 虛線完整曲線 -->
+    <path d="M 44.0,25.2 Q 220,434.8 396.0,25.2" fill="none" stroke="#b0b8c1" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <!-- 區間 [0, 5] 實線段 -->
+    <path d="M 110,150 Q 247.5,350 385,50" fill="none" stroke="#2f5d8a" stroke-width="3"/>
+    <!-- 對稱軸與端點輔助線 -->
+    <line x1="220" y1="30" x2="220" y2="242" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <line x1="385" y1="50" x2="385" y2="210" stroke="#2e8b57" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <!-- 關鍵點 -->
+    <circle cx="110" cy="150" r="4.5" fill="#2f5d8a"/>
+    <circle cx="220" cy="230" r="5" fill="#c0392b"/>
+    <circle cx="385" cy="50" r="5" fill="#2e8b57"/>
+    <!-- 標籤 -->
+    <text x="102" y="226" font-size="12" fill="#5f6b7a" text-anchor="end">0</text>
+    <text x="220" y="205" font-size="12" fill="#c0392b" text-anchor="middle">2</text>
+    <text x="385" y="226" font-size="12" fill="#2e8b57" text-anchor="middle">5</text>
+    <text x="118" y="146" font-size="12" fill="#2f5d8a">(0, 3)</text>
+    <text x="228" y="242" font-size="12" font-weight="600" fill="#c0392b">最小值 (2, −1)</text>
+    <text x="315" y="42" font-size="12" font-weight="600" fill="#2e8b57">最大值 (5, 8)</text>
+  </svg>
+  <strong>延伸例題</strong>：已知二次函數 $y = x^2 - 4x + 3$，求下列各範圍內 $y$ 的最大值與最小值：<br>
+  (1) $0 \le x \le 5$　　　(2) $3 \le x \le 5$
+  <details><summary>看詳解</summary><div>
+    先配方找頂點：$y = (x - 2)^2 - 1$，開口向上，對稱軸為 $x = 2$，頂點為 $(2, -1)$。<br>
+    (1) 在 $0 \le x \le 5$ 內，頂點 $x=2$ 落在區間裡：<br>
+    ・最小值出現在頂點 $x=2$，為 $y = -1$。<br>
+    ・端點 $x=0$ 離對稱軸距離 $2$，端點 $x=5$ 離對稱軸距離 $3$（較遠），故最大值出現在 $x=5$：<br>
+    $y = (5-2)^2 - 1 = 8$（驗算：$x=0$ 時 $y=3 \lt  8$）。<br><br>
+    (2) 在 $3 \le x \le 5$ 內，頂點 $x=2$ 在區間<strong>左側</strong>，不在區間內！<br>
+    因為開口向上且區間全在對稱軸右側，$y$ 隨 $x$ 增大而嚴格增大：<br>
+    ・最小值在左端點 $x=3$：$y = (3-2)^2 - 1 = 0$。<br>
+    ・最大值在右端點 $x=5$：$y = (5-2)^2 - 1 = 8$。<br>
+    <strong>答</strong>：(1) 最大值 $8$，最小值 $-1$；(2) 最大值 $8$，最小值 $0$。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤提醒</span>
+  <ul>
+    <li><strong>錯誤 1：左右平移方向搞反</strong><br>
+      把 $y = (x - 3)^2$ 誤以為是向左移 $3$ 單位、頂點寫成 $(-3, 0)$。<br>
+      <strong>正確做法</strong>：永遠問「<strong>括號裡面怎麼等於 $0$？</strong>」$x-3=0 \implies x=3$，所以頂點在 $(3,0)$，是向右移 $3$ 單位。</li>
+    <li><strong>錯誤 2：比較開口大小時忘記取絕對值</strong><br>
+      以為 $y = -5x^2$ 的係數 $-5$ 比 $y = 2x^2$ 的 $2$ 小，就誤判 $y=-5x^2$ 開口比較大。<br>
+      <strong>正確做法</strong>：負號只管開口朝下，開口寬窄只看 $|a|$。因為 $|-5| = 5 \gt  |2| = 2$，所以 $y=-5x^2$ 開口反而更<strong>窄</strong>。</li>
+    <li><strong>錯誤 3：配方法提出係數 $a$ 後，括號外面忘記乘以 $a$</strong><br>
+      把 $y = -2x^2 + 8x + 1$ 錯寫成 $-2(x^2 - 4x + 4) + 1 - 4 = -2(x-2)^2 - 3$。<br>
+      <strong>正確做法</strong>：括號內加了 $4$，乘上外面的 $-2$ 其實是減了 $8$，外面必須<strong>加回 $8$</strong>：$y = -2(x-2)^2 + 1 + 8 = -2(x-2)^2 + 9$。配方完務必心算展開檢查一次！</li>
+    <li><strong>錯誤 4：把 $y=ax^2+bx+c$ 的常數項 $c$ 當成頂點的 $y$ 坐標</strong><br>
+      看到 $y = x^2 - 4x + 5$ 就誤以為最低點是 $5$。<br>
+      <strong>正確做法</strong>：$c=5$ 是圖形與 $y$ 軸的交點 $(0,5)$，<strong>不是</strong>頂點！必須配方成 $(x-2)^2+1$，最低點是 $1$。</li>
+    <li><strong>錯誤 5：判斷二次函數時漏掉「$a \neq 0$」或忘記先化簡</strong><br>
+      遇到 $y = (k-2)x^2 + 3x + 1$ 若題目說它是二次函數，必須隱含條件 $k \neq 2$；遇到 $y = x(x+2) - x^2$ 要先展開化簡，發現 $x^2$ 消掉了就不是二次函數。</li>
+    <li><strong>錯誤 6：應用題或限定區間題忘記檢驗合理範圍</strong><br>
+      算出頂點在 $x=2.5$（若 $x$ 必須是整數人數或盒數），或頂點根本不在題目給的區間內，卻直接把頂點當答案。<br>
+      <strong>正確做法</strong>：最後一步一定要核對 $x$ 是否符合題意限制；若需取整數，比較離頂點最近的整數點。</li>
+  </ul>
+</div>
+
+<h2>八、隨堂練習</h2>
+<ol class="practice">
+  <li>已知二次函數 $f(x) = -2x^2 + 3x - 1$，求 $f(0)$ 與 $f(-2)$ 的值。<div class="answer-space"></div></li>
+  <li>比較四個二次函數圖形的開口大小，由<strong>大（寬）到小（窄）</strong>排列：<br>
+    (A) $y = -\dfrac{1}{3}x^2$　(B) $y = 4x^2 - 1$　(C) $y = -2(x+1)^2 + 5$　(D) $y = \dfrac{3}{2}x^2$。<div class="answer-space"></div></li>
+  <li>寫出二次函數 $y = 3(x - 4)^2 - 7$ 的開口方向、頂點坐標、對稱軸，以及當 $x$ 為何值時，$y$ 有最大值或最小值？其值為何？<div class="answer-space"></div></li>
+  <li>將 $y = -2(x + 1)^2 + 3$ 的圖形向右平移 $4$ 單位、向下平移 $5$ 單位，求平移後的新二次函數。<div class="answer-space"></div></li>
+  <li>將下列二次函數配方成頂點式，並寫出頂點坐標：<br>
+    (1) $y = x^2 + 8x + 10$　　　(2) $y = 2x^2 - 12x + 13$。<div class="answer-space"></div></li>
+  <li>已知一拋物線的頂點為 $(-1, 4)$，且通過點 $(1, -8)$，求此二次函數。<div class="answer-space"></div></li>
+  <li>求二次函數 $y = x^2 - 5x + 6$ 的圖形與 $x$ 軸、$y$ 軸的所有交點坐標。<div class="answer-space"></div></li>
+  <li>判斷二次函數 $y = -x^2 + 4x - 5$ 的圖形與 $x$ 軸有幾個交點？<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案</summary><div>
+  1. $f(0) = -1$；$f(-2) = -2(4) + 3(-2) - 1 = -8 - 6 - 1 = -15$。<br>
+  2. 比較 $|a|$：$\left|-\dfrac{1}{3}\right| \lt  \left|\dfrac{3}{2}\right| \lt  |-2| \lt  |4|$，開口由大到小為 <strong>(A) $\gt $ (D) $\gt $ (C) $\gt $ (B)</strong>。<br>
+  3. 開口向上，頂點 $(4, -7)$，對稱軸 $x = 4$；當 $x = 4$ 時，$y$ 有<strong>最小值 $-7$</strong>。<br>
+  4. 原頂點 $(-1, 3)$ 右移 $4$、下移 $5$ 得新頂點 $(3, -2)$，故新函數為 $y = -2(x - 3)^2 - 2$。<br>
+  5. (1) $y = (x^2+8x+16)+10-16 = (x+4)^2 - 6$，頂點 $(-4, -6)$。<br>
+     (2) $y = 2(x^2-6x+9)+13-18 = 2(x-3)^2 - 5$，頂點 $(3, -5)$。<br>
+  6. 設 $y = a(x+1)^2 + 4$，代入 $(1, -8)$ 得 $-8 = 4a + 4 \implies a = -3$，故 $y = -3(x+1)^2 + 4$（或 $-3x^2 - 6x + 1$）。<br>
+  7. 令 $y=0$：$(x-2)(x-3)=0 \implies x=2, 3$，與 $x$ 軸交於 $(2, 0)$、$(3, 0)$；令 $x=0$ 得 $y=6$，與 $y$ 軸交於 $(0, 6)$。<br>
+  8. <strong>$0$ 個交點</strong>（計算判別式 $D = 4^2 - 4(-1)(-5) = 16 - 20 = -4 \lt  0$；或配方得 $y = -(x-2)^2 - 1$，開口向下且頂點 $(2,-1)$ 在 $x$ 軸下方）。
+</div></details>
+
+<h2>九、課後習題</h2>
+
+<h3>基礎題</h3>
+<ol class="practice">
+  <li>若 $y = (m + 3)x^2 - 4x + 2$ 是 $x$ 的二次函數，則常數 $m$ 必須滿足什麼條件？</li>
+  <li>已知二次函數 $y = a(x - h)^2 + k$ 的圖形與 $y = \dfrac{1}{2}x^2$ 形狀完全相同、開口方向相反，且頂點為 $(-2, 5)$，求 $a, h, k$ 的值。</li>
+  <li>將 $y = -2x^2 + 8x - 3$ 化成頂點式，並求其最大值與對稱軸方程式。</li>
+  <li>已知二次函數 $y = x^2 - 6x + k$ 的最小值為 $2$，求 $k$ 的值。</li>
+  <li>拋物線 $y = x^2 + 2x - 15$ 與 $x$ 軸交於 $A, B$ 兩點，求線段 $\overline{AB}$ 的長度。</li>
+</ol>
+
+<h3>進階題</h3>
+<ol class="practice" start="6">
+  <li>已知二次函數 $y = ax^2 + bx + c$ 的圖形通過 $(0, -2)$、$(1, 1)$、$(-1, 3)$ 三點，求此二次函數及其頂點坐標。</li>
+  <li>拋物線 $y = -x^2 + 6x - 5$ 與 $x$ 軸交於 $A, B$ 兩點，頂點為 $V$，求 $\triangle ABV$ 的面積。</li>
+  <li>若二次函數 $y = x^2 - 6x + (2k - 1)$ 的圖形與 $x$ 軸<strong>沒有交點</strong>，求 $k$ 的範圍。</li>
+  <li>（拋物線軌跡）從地面向上垂直發射一枚玩具火箭，經過 $t$ 秒後的高度為 $h(t) = -5t^2 + 30t$ 公尺。請問：<br>
+    (1) 火箭幾秒後到達最高點？最高高度是多少公尺？<br>
+    (2) 火箭發射後幾秒會落回地面？</li>
+</ol>
+
+<h3>挑戰題</h3>
+<ol class="practice" start="10">
+  <li>（商業利潤）某夜市攤位賣章魚燒，每盒成本 $30$ 元。若每盒賣 $50$ 元，每天可賣 $100$ 盒；每漲價 $2$ 元，每天就少賣 $5$ 盒。請問每盒定價多少元時，每天總利潤最大？最大利潤是多少元？</li>
+  <li>（幾何分割）一條長 $24$ 公分的鐵絲剪成兩段，分別圍成兩個正方形。請問兩段鐵絲各為多少公分時，兩個正方形的<strong>面積和最小</strong>？最小面積和是多少平方公分？</li>
+  <li>（延伸應用：限定區間）已知二次函數 $y = -x^2 + 4x + 1$，在範圍 $-1 \le x \le 3$ 內，求 $y$ 的最大值與最小值。</li>
+</ol>
+
+<details><summary>課後習題答案</summary><div>
+  <strong>【基礎題】</strong><br>
+  1. 二次項係數不可為 $0$，故 $m + 3 \neq 0 \implies m \neq -3$。<br>
+  2. 形狀相同、開口相反 $\implies a = -\dfrac{1}{2}$；頂點 $(-2, 5) \implies h = -2,\ k = 5$。<br>
+  3. $y = -2(x^2 - 4x + 4) - 3 + 8 = -2(x - 2)^2 + 5$；最大值為 $5$，對稱軸為 $x = 2$。<br>
+  4. 配方：$y = (x - 3)^2 + (k - 9)$，最小值為 $k - 9 = 2 \implies k = 11$。<br>
+  5. 令 $y=0$：$(x+5)(x-3)=0 \implies x=-5$ 或 $x=3$，故 $\overline{AB} = 3 - (-5) = 8$。<br><br>
+  <strong>【進階題】</strong><br>
+  6. 代入 $(0,-2)$ 得 $c=-2$；代入 $(1,1)$ 得 $a+b=3$；代入 $(-1,3)$ 得 $a-b=5$。兩式相加得 $2a=8 \implies a=4,\ b=-1$。函數為 $y = 4x^2 - x - 2$；對稱軸 $x = \dfrac{1}{8}$，代入得 $y = 4\left(\dfrac{1}{64}\right) - \dfrac{1}{8} - 2 = -\dfrac{33}{16}$，頂點為 $\left(\dfrac{1}{8},\ -\dfrac{33}{16}\right)$。<br>
+  7. 令 $y=0$：$-(x-1)(x-5)=0 \implies A(1,0),\ B(5,0)$，底邊 $\overline{AB}=4$。配方得 $y = -(x-3)^2 + 4 \implies V(3, 4)$，高為 $4$。$\triangle ABV$ 面積 $= \dfrac{1}{2} \times 4 \times 4 = 8$。<br>
+  8. 無交點 $\iff D \lt  0 \implies (-6)^2 - 4(1)(2k-1) \lt  0 \implies 36 - 8k + 4 \lt  0 \implies 8k \gt  40 \implies k \gt  5$。<br>
+  9. (1) $h(t) = -5(t^2 - 6t + 9) + 45 = -5(t - 3)^2 + 45$，故 <strong>$3$ 秒</strong>後到達最高點，最高高度 <strong>$45$ 公尺</strong>。<br>
+     (2) 落回地面即 $h(t) = 0$：$-5t(t - 6) = 0 \implies t = 0$（發射時）或 $t = 6$，故 <strong>$6$ 秒</strong>後落回地面（也可用對稱性：$3 \times 2 = 6$ 秒！）。<br><br>
+  <strong>【挑戰題】</strong><br>
+  10. 設漲價 $x$ 次（每次漲 $2$ 元）：每盒利潤 $(50-30)+2x = 20+2x$ 元，銷量 $100-5x$ 盒。<br>
+      總利潤 $y = (20+2x)(100-5x) = -10x^2 + 100x + 2000 = -10(x-5)^2 + 2250$。<br>
+      當 $x=5$ 時，每盒定價 $50 + 2(5) = 60$ 元，最大利潤為 <strong>$2250$ 元</strong>。<br>
+  11. 設兩段長分別為 $x$ 公分與 $(24-x)$ 公分（$0 \lt  x \lt  24$），則兩正方形邊長為 $\dfrac{x}{4}$ 與 $\dfrac{24-x}{4}$。<br>
+      面積和 $y = \left(\dfrac{x}{4}\right)^2 + \left(\dfrac{24-x}{4}\right)^2 = \dfrac{x^2 + (576 - 48x + x^2)}{16} = \dfrac{2x^2 - 48x + 576}{16} = \dfrac{1}{8}(x^2 - 24x + 288) = \dfrac{1}{8}(x - 12)^2 + 18$。<br>
+      當 $x = 12$（兩段各 <strong>$12$ 公分</strong>）時，最小面積和為 <strong>$18$ 平方公分</strong>。<br>
+  12. 配方得 $y = -(x - 2)^2 + 5$，開口向下，對稱軸 $x = 2$ 落在區間 $[-1, 3]$ 內。<br>
+      ・最大值在頂點 $x = 2$：$y = 5$。<br>
+      ・比較端點距離：$x = -1$ 離 $2$ 距離 $3$，$x = 3$ 離 $2$ 距離 $1$，故最小值在較遠的 $x = -1$：$y = -(-1-2)^2 + 5 = -4$。<br>
+      <strong>答</strong>：最大值 $5$，最小值 $-4$。
+</div></details>
+
+<h2>十、重點整理</h2>
+<div class="box tip">
+  <span class="label">📋 二次函數核心公式與性質總覽</span>
+  <table>
+    <tr>
+      <th>形式</th>
+      <th>解析式（$a\neq 0$）</th>
+      <th>頂點坐標</th>
+      <th>對稱軸</th>
+      <th>最適用時機</th>
+    </tr>
+    <tr>
+      <td><strong>基本式</strong></td>
+      <td>$y = ax^2$</td>
+      <td>$(0, 0)$</td>
+      <td>$x = 0$</td>
+      <td>理解開口方向與寬窄</td>
+    </tr>
+    <tr>
+      <td><strong>頂點式</strong></td>
+      <td>$y = a(x - h)^2 + k$</td>
+      <td>$(h, k)$</td>
+      <td>$x = h$</td>
+      <td>已知頂點／對稱軸、看平移與極值</td>
+    </tr>
+    <tr>
+      <td><strong>一般式</strong></td>
+      <td>$y = ax^2 + bx + c$</td>
+      <td>$\left(-\dfrac{b}{2a},\ \dfrac{4ac-b^2}{4a}\right)$</td>
+      <td>$x = -\dfrac{b}{2a}$</td>
+      <td>已知三點求函數、求 $y$ 軸交點 $(0,c)$</td>
+    </tr>
+    <tr>
+      <td><strong>交點式</strong></td>
+      <td>$y = a(x - \alpha)(x - \beta)$</td>
+      <td>$x = \dfrac{\alpha+\beta}{2}$ 代入</td>
+      <td>$x = \dfrac{\alpha+\beta}{2}$</td>
+      <td>已知與 $x$ 軸兩交點 $(\alpha,0),(\beta,0)$</td>
+    </tr>
+  </table>
+  <ul>
+    <li><strong>$a$ 決定形狀</strong>：$a\gt 0$ 開口向上有最小值；$a\lt 0$ 開口向下有最大值；$|a|$ 越大開口越窄。</li>
+    <li><strong>平移不變形</strong>：任意平移都不改變 $a$，直接移動頂點 $(h,k)$ 最不容易算錯。</li>
+    <li><strong>圖形與方程式一體兩面</strong>：$y=ax^2+bx+c$ 與 $x$ 軸的交點個數，完全由判別式 $D=b^2-4ac$（或頂點位置與開口方向）決定。</li>
+    <li><strong>極值看頂點，應用驗範圍</strong>：透過配方法求得頂點，即可解決面積、利潤與軌跡等極值問題。</li>
+  </ul>
+  <p>掌握了用函數描繪數量變化與尋找極值的方法後，下一課〈<strong>四分位數與盒狀圖</strong>〉我們將轉換視角，學習如何整理大量真實統計資料，用四分位數與盒狀圖一眼看穿數據的分布與離散程度！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_5_三角形的外心內心與重心.html">← 上一課：三角形的外心內心與重心</a>
+  <a href="lesson_7_四分位數與盒狀圖.html">下一課：四分位數與盒狀圖 →</a>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中三年級（數甲）｜第 4 課 複數與複數平面</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">高中三年級（數甲）</a> › 第 4 課</nav>
+
+<header class="lesson">
+  <div class="tag">高中三年級（數甲）・第 4 課</div>
+  <h1>複數與複數平面</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>認識虛數單位 $i$ 與複數標準式 $z=a+bi$，能熟練複數的四則運算與共軛複數的性質。</li>
+    <li>理解實係數多項式方程式的<strong>虛根成對定理</strong>與<strong>代數基本定理</strong>，能解一元二次與高次方程式的複數根。</li>
+    <li>能在<strong>複數平面（高斯平面）</strong>上表示複數，理解絕對值 $|z|$、距離 $|z_1-z_2|$ 與加減法的幾何意義。</li>
+    <li>能將複數化為<strong>極式</strong> $r(\cos\theta+i\sin\theta)$，理解複數乘除對應平面上的<strong>旋轉與伸縮</strong>。</li>
+    <li>能推導並運用<strong>棣美弗定理</strong>計算複數的高次方與推導倍角公式。</li>
+    <li>能求出任意非零複數的 <strong>$n$ 次方根</strong>，理解 $1$ 的 $n$ 次方根（單位根）的代數性質與正 $n$ 邊形幾何結構。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li><strong>高一「實數與數線」「多項式的運算與除法原理」</strong>：實數的運算律、因式定理、一元二次方程式 $ax^2+bx+c=0$ 的公式解 $x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$ 與根與係數關係（兩根和 $-\dfrac{b}{a}$、兩根積 $\dfrac{c}{a}$）。</li>
+    <li><strong>高一「數學歸納法」</strong>：驗證 $n=1$ 成立、假設 $n=k$ 成立推導 $n=k+1$ 成立的證明架構。</li>
+    <li><strong>高二（數A）「三角函數與單位圓」「和角公式」</strong>：廣義角三角函數、同界角、特別角函數值，以及和角與差角公式：
+      $$\cos(\alpha\pm\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta,\qquad \sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta.$$
+    </li>
+    <li><strong>高二（數A）「平面向量」「矩陣」</strong>：向量的加減與平行四邊形法則、平面逆時針旋轉 $\theta$ 角的旋轉矩陣 $\begin{pmatrix}\cos\theta&amp;-\sin\theta\\\sin\theta&amp;\cos\theta\end{pmatrix}$。</li>
+  </ul>
+</div>
+
+<h2>引言：這一課在學什麼、為什麼要學</h2>
+<p>回顧你一路學過的「數系擴張史」，每一次引入新的數，都是為了解開原本無解的方程式：只有自然數時，$x+3=1$ 無解，於是引進負數組成<strong>整數</strong>；只有整數時，$2x=1$ 無解，於是引進分數組成<strong>有理數</strong>；只有有理數時，$x^2=2$ 無解，於是補上無理數組成<strong>實數</strong>。走到實數之後，數線已經被填得密密麻麻，看似沒有空隙了——然而一個極簡單的方程式 $x^2+1=0$ 仍然在實數裡找不到解，因為任何實數的平方都 $\ge 0$。</p>
+<p>於是數學家大膽地引進一個新的數 $i$，規定 $i^2=-1$，把數系再度擴張成<strong>複數（complex numbers）</strong>。這一步帶來的收穫遠超想像：第一，不只是 $x^2+1=0$，從此<strong>每一個 $n$ 次多項式方程式都恰有 $n$ 個複數根</strong>，代數世界終於徹底圓滿；第二，當我們把複數 $a+bi$ 畫到二維的<strong>複數平面</strong>上，竟然發現「乘上一個複數」就是「把平面上的點旋轉加伸縮」！這讓原本棘手的幾何旋轉、正多邊形與三角恆等式問題瞬間化繁為簡。在現代科學中，交流電路的阻抗分析、訊號處理的傅立葉轉換、控制工程與量子力學，全都離不開複數的語言。</p>
+
+<!-- ============ 一 ============ -->
+<h2>一、虛數單位 $i$ 與複數的代數運算</h2>
+<p>為了解方程式 $x^2=-1$，我們引進一個不屬於實數的新數 $i$，並要求它在運算上與實數一樣遵守交換律、結合律與分配律。</p>
+
+<div class="box def">
+  <span class="label">定義　虛數單位 $i$ 與負數的平方根</span>
+  規定 $i^2=-1$，稱 $i$ 為<strong>虛數單位</strong>（imaginary unit），也記作 $i=\sqrt{-1}$。
+  <ul>
+    <li><strong>$i$ 的次方循環（週期為 $4$）</strong>：
+      $$i^1=i,\qquad i^2=-1,\qquad i^3=i^2\cdot i=-i,\qquad i^4=(i^2)^2=1.$$
+      一般地，對任意整數 $k$：
+      $$i^{4k}=1,\qquad i^{4k+1}=i,\qquad i^{4k+2}=-1,\qquad i^{4k+3}=-i.$$
+      而且<strong>任意連續四項的和為 $0$</strong>：$i^n+i^{n+1}+i^{n+2}+i^{n+3}=i^n(1+i-1-i)=0$。
+    </li>
+    <li><strong>負數的平方根</strong>：若 $a &gt; 0$，規定 $\sqrt{-a}=\sqrt{a}\,i$。因此方程式 $x^2=-a$ 的兩根為 $x=\pm\sqrt{a}\,i$。</li>
+  </ul>
+</div>
+
+<div class="box def">
+  <span class="label">定義　複數、實部、虛部與複數相等</span>
+  形如 $z=a+bi$（其中 $a,b\in\mathbb{R}$）的數稱為<strong>複數</strong>，這寫法稱為複數的<strong>標準式</strong>。所有複數所成的集合記作 $\mathbb{C}$。
+  <ul>
+    <li>$a$ 稱為 $z$ 的<strong>實部</strong>，記作 $\operatorname{Re}(z)=a$；$b$ 稱為 $z$ 的<strong>虛部</strong>，記作 $\operatorname{Im}(z)=b$。（注意：<strong>虛部是實數 $b$，不包含 $i$！</strong>）</li>
+    <li><strong>複數的分類</strong>：
+      <ul>
+        <li>當 $b=0$ 時，$z=a$ 是<strong>實數</strong>（所以實數是複數的子集：$\mathbb{R}\subset\mathbb{C}$）。</li>
+        <li>當 $b\ne 0$ 時，$z=a+bi$ 稱為<strong>虛數</strong>。</li>
+        <li>特別地，當 $a=0$ 且 $b\ne 0$ 時，$z=bi$ 稱為<strong>純虛數</strong>。</li>
+      </ul>
+    </li>
+    <li><strong>複數相等的條件</strong>：設 $a,b,c,d\in\mathbb{R}$，則
+      $$a+bi=c+di \iff a=c\ \text{且}\ b=d.$$
+      特別地，$a+bi=0 \iff a=0$ 且 $b=0$。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　複數之間不能比較大小？</span>
+  在實數裡，任意兩個不同的數都可以比大小（三一律），但<strong>兩個複數只要其中至少有一個不是實數，就不能比大小</strong>（例如寫 $i &gt; 0$ 或 $3+2i &gt; 1+5i$ 都是沒有意義的）。為什麼？<br>
+  用反證法就能看清楚：假設複數可以定義一種和實數相容的大小順序（也就是正數乘正數必為正、負數乘負數也為正，且不等式兩邊同加一數不變向）。既然 $i\ne 0$，只有兩種可能：
+  <ul>
+    <li>若 $i &gt; 0$，兩邊同乘正數 $i$ 得 $i^2 &gt; 0$，即 $-1 &gt; 0$，矛盾！</li>
+    <li>若 $i &lt; 0$，則 $-i &gt; 0$，兩邊同乘正數 $(-i)$ 得 $(-i)^2 &gt; 0$，即 $i^2=-1 &gt; 0$，一樣矛盾！</li>
+  </ul>
+  兩種可能都導出矛盾，因此複數系 $\mathbb{C}$ 根本無法維持「有序體」的大小關係。反過來說，如果題目寫出「$z_1 &gt; z_2$」或「$z &gt; 0$」，那就<strong>隱含著 $z_1, z_2$（或 $z$）必須都是實數</strong>（虛部為 $0$），這是考題常藏的條件！
+</div>
+
+<p>把複數 $a+bi$ 當成「$a+bx$」這個一次多項式來做加減乘，只要遇到 $i^2$ 就替換成 $-1$，就能得到複數的運算規則。那除法怎麼辦？回想國中處理無理數分母 $\dfrac{1}{2-\sqrt{3}}$ 時，我們乘上共軛根式 $2+\sqrt{3}$ 來「分母有理化」；在複數中，我們也引入<strong>共軛複數</strong>來做「分母實數化」：</p>
+
+<div class="box def">
+  <span class="label">定義　共軛複數</span>
+  設複數 $z=a+bi$（$a,b\in\mathbb{R}$），把虛部變號所得的複數 $a-bi$ 稱為 $z$ 的<strong>共軛複數</strong>，記作 $\bar z$。例如 $\overline{3+2i}=3-2i$、$\overline{5i}=-5i$、$\overline{-4}=-4$。
+</div>
+
+<div class="box thm">
+  <span class="label">定理　複數的四則運算與共軛複數的性質</span>
+  設 $z_1=a+bi$，$z_2=c+di$（$a,b,c,d\in\mathbb{R}$）。
+  <ol>
+    <li><strong>加法與減法</strong>：$z_1\pm z_2=(a\pm c)+(b\pm d)i$。</li>
+    <li><strong>乘法</strong>：$z_1z_2=(ac-bd)+(ad+bc)i$。</li>
+    <li><strong>除法（分母實數化）</strong>：若 $z_2\ne 0$，分子分母同乘 $\bar z_2$：
+      $$\frac{z_1}{z_2}=\frac{z_1\bar z_2}{z_2\bar z_2}=\frac{(a+bi)(c-di)}{c^2+d^2}=\frac{ac+bd}{c^2+d^2}+\frac{bc-ad}{c^2+d^2}i.$$
+    </li>
+    <li><strong>共軛複數的重要性質</strong>：
+      <ul>
+        <li>$\overline{\bar z}=z$；$z+\bar z=2a=2\operatorname{Re}(z)$；$z-\bar z=2bi=2\operatorname{Im}(z)\,i$。</li>
+        <li>$z\bar z=(a+bi)(a-bi)=a^2-b^2i^2=a^2+b^2$（必為非負實數，且 $z\bar z=0\iff z=0$）。</li>
+        <li>$z$ 為實數 $\iff \bar z=z$；$z$ 為純虛數 $\iff \bar z=-z$ 且 $z\ne 0$。</li>
+        <li><strong>四則運算可與共軛交換</strong>：
+          $$\overline{z_1\pm z_2}=\bar z_1\pm\bar z_2,\qquad \overline{z_1z_2}=\bar z_1\,\bar z_2,\qquad \overline{\left(\frac{z_1}{z_2}\right)}=\frac{\bar z_1}{\bar z_2}\ (z_2\ne 0),\qquad \overline{z^n}=(\bar z)^n\ (n\in\mathbb{Z}).$$
+        </li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基本：$i$ 的次方循環與複數相等）</span>
+  (1) 化簡 $i^{2026}+i^{2027}+i^{2028}+i^{2029}$ 與 $1+i+i^2+i^3+\cdots+i^{100}$。<br>
+  (2) 設 $x,y$ 為實數，且 $(2x-y)+(x+3y-5)i=4+4i$，求 $x,y$ 的值。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到 $i$ 的高次方相加，先想到「每連續 4 項和為 $0$」與「指數除以 $4$ 看餘數」；看到含實數未知數的複數等式，先把兩邊都整理成「實部 $+$ 虛部 $i$」，再令實部相等、虛部相等。<br>
+    (1) $i^{2026}+i^{2027}+i^{2028}+i^{2029}=i^{2026}(1+i+i^2+i^3)=i^{2026}(1+i-1-i)=0$。<br>
+    至於 $1+i+i^2+\cdots+i^{100}$ 共有 $101$ 項。我們把後面 $i^1$ 到 $i^{100}$ 共 $100$ 項分成 $25$ 組，每組連續 $4$ 項和皆為 $0$：
+    $$1+(i+i^2+i^3+i^4)+\cdots+(i^{97}+i^{98}+i^{99}+i^{100})=1+0+\cdots+0=1.$$
+    （也可以用等比級數公式驗算：$\dfrac{1-i^{101}}{1-i}=\dfrac{1-i}{1-i}=1$，答案完全相同！）<br>
+    (2) 因為 $x,y\in\mathbb{R}$，所以 $2x-y$ 與 $x+3y-5$ 都是實數。由複數相等條件得聯立方程組：
+    $$\begin{cases} 2x-y=4,\\ x+3y-5=4 \implies x+3y=9.\end{cases}$$
+    由第一式得 $y=2x-4$，代入第二式：$x+3(2x-4)=9 \implies 7x=21 \implies x=3$，代回得 $y=2(3)-4=2$。<br>
+    <strong>答：</strong>(1) $0$；$1$　(2) $x=3,\,y=2$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（基本到中階：複數四則運算與負數平方根）</span>
+  計算下列各式，並以標準式 $a+bi$ 表示：<br>
+  (1) $\dfrac{(3+2i)(1-i)}{2-i}$　　　(2) $\sqrt{-4}\cdot\sqrt{-9}+\dfrac{\sqrt{-18}}{\sqrt{-2}}$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>(1) 先把分子乘開化簡，再對分母乘上共軛複數「分母實數化」。(2) <strong>看到負數在根號裡，千萬別直接把裡面相乘</strong>，一定要先把每一個 $\sqrt{-a}$ 寫成 $\sqrt{a}\,i$ 再算！<br>
+    (1) 先展開分子：
+    $$(3+2i)(1-i)=3-3i+2i-2i^2=3-i+2=5-i.$$
+    接著分子分母同乘分母的共軛複數 $2+i$：
+    $$\frac{5-i}{2-i}=\frac{(5-i)(2+i)}{(2-i)(2+i)}=\frac{10+5i-2i-i^2}{2^2+1^2}=\frac{11+3i}{5}=\frac{11}{5}+\frac{3}{5}i.$$
+    (2) 先逐一抽出 $i$：$\sqrt{-4}=2i$、$\sqrt{-9}=3i$、$\sqrt{-18}=3\sqrt{2}\,i$、$\sqrt{-2}=\sqrt{2}\,i$。因此
+    $$\sqrt{-4}\cdot\sqrt{-9}+\frac{\sqrt{-18}}{\sqrt{-2}}=(2i)(3i)+\frac{3\sqrt{2}\,i}{\sqrt{2}\,i}=6i^2+3=-6+3=-3.$$
+    <em>反思：</em>如果誤把 $\sqrt{-4}\cdot\sqrt{-9}$ 算成 $\sqrt{(-4)(-9)}=\sqrt{36}=6$，就會差一個負號而答錯！記住：只有當 $a,b$ 不全為負時，$\sqrt{a}\sqrt{b}=\sqrt{ab}$ 才成立；兩者皆負時應為 $\sqrt{a}\sqrt{b}=-\sqrt{ab}$。<br>
+    <strong>答：</strong>(1) $\dfrac{11}{5}+\dfrac{3}{5}i$　(2) $-3$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（進階：利用純虛數條件與共軛複數解方程式）</span>
+  (1) 設 $a$ 為實數，若複數 $w=\dfrac{a+i}{1+2i}$ 為純虛數，求 $a$ 與 $w$ 的值。<br>
+  (2) 求滿足 $2z+3\bar z=10-2i$ 的複數 $z$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>(1) 先將 $w$ 分母實數化成標準式，再用「純虛數 $\iff$ 實部 $=0$ 且虛部 $\ne 0$」。(2) 看到同時出現 $z$ 與 $\bar z$ 的一次方程式，有兩招好用：一是直接設 $z=x+yi$（$x,y\in\mathbb{R}$），比較實部虛部；二是對整條式子取共軛，與原式解聯立！<br>
+    (1) 分母實數化：
+    $$w=\frac{(a+i)(1-2i)}{(1+2i)(1-2i)}=\frac{(a+2)+(1-2a)i}{1^2+2^2}=\frac{a+2}{5}+\frac{1-2a}{5}i.$$
+    因為 $w$ 為純虛數，必須同時滿足實部為 $0$ 且虛部不為 $0$：
+    $$\frac{a+2}{5}=0 \implies a=-2,$$
+    檢查此時虛部為 $\dfrac{1-2(-2)}{5}=\dfrac{5}{5}=1\ne 0$，符合純虛數條件，且 $w=i$。<br>
+    (2) <strong>方法一（設標準式）</strong>：設 $z=x+yi$（$x,y\in\mathbb{R}$），則 $\bar z=x-yi$。代入原式：
+    $$2(x+yi)+3(x-yi)=5x-yi=10-2i.$$
+    比較實部與虛部：$5x=10$ 且 $-y=-2$，得 $x=2,\,y=2$，故 $z=2+2i$。<br>
+    <strong>方法二（整體取共軛消去 $\bar z$）</strong>：將 $2z+3\bar z=10-2i$ 兩邊取共軛，得 $2\bar z+3z=10+2i$。將第二式乘 $3$ 減去第一式乘 $2$：
+    $$3(3z+2\bar z)-2(2z+3\bar z)=3(10+2i)-2(10-2i)\implies 5z=10+10i\implies z=2+2i.$$
+    <strong>答：</strong>(1) $a=-2$，$w=i$　(2) $z=2+2i$。
+  </div></details>
+</div>
+
+<!-- ============ 二 ============ -->
+<h2>二、多項式方程式的複數根與虛根成對定理</h2>
+<p>在國中與高一，當實係數一元二次方程式 $ax^2+bx+c=0$ 的判別式 $\Delta=b^2-4ac &lt; 0$ 時，我們只能寫「無實數解」。現在有了複數，不僅二次方程式迎刃而解，我們還能看清所有高次多項式方程式的根的結構。</p>
+
+<div class="box thm">
+  <span class="label">定理　實係數一元二次方程式的複數解</span>
+  設 $a,b,c\in\mathbb{R}$ 且 $a\ne 0$，方程式 $ax^2+bx+c=0$ 的判別式為 $\Delta=b^2-4ac$：
+  <ul>
+    <li>當 $\Delta &gt; 0$ 時，有兩相異實根；當 $\Delta=0$ 時，有兩相等實根（重根）。</li>
+    <li>當 $\Delta &lt; 0$ 時，$-\Delta &gt; 0$，方程式有<strong>一對共軛虛根</strong>：
+      $$x=\frac{-b\pm\sqrt{-\Delta}\,i}{2a}.$$
+    </li>
+  </ul>
+  不論根是實數還是虛數，<strong>根與係數關係（韋達定理）</strong>依然成立：若兩根為 $\alpha,\beta$，則 $\alpha+\beta=-\dfrac{b}{a}$、$\alpha\beta=\dfrac{c}{a}$，且 $ax^2+bx+c=a(x-\alpha)(x-\beta)$。
+</div>
+
+<p>上面有個值得注意的現象：實係數二次方程式的虛根 $\dfrac{-b+\sqrt{-\Delta}\,i}{2a}$ 與 $\dfrac{-b-\sqrt{-\Delta}\,i}{2a}$ 剛好互為共軛複數！這個現象對三次、四次、甚至任意 $n$ 次<strong>實係數</strong>多項式方程式都成立嗎？答案是肯定的！</p>
+
+<div class="box thm">
+  <span class="label">定理　代數基本定理與實係數虛根成對定理</span>
+  <ol>
+    <li><strong>代數基本定理（Fundamental Theorem of Algebra）</strong>：任何 $n$ 次（$n\ge 1$）複係數多項式方程式 $f(x)=0$ 在複數系 $\mathbb{C}$ 中至少有一個根。重複應用因式定理，可得<strong>$n$ 次複係數多項式方程式在複數中恰有 $n$ 個根</strong>（重根按重數計算），亦即可分解為 $n$ 個一次式的乘積：
+      $$f(x)=a_n(x-\alpha_1)(x-\alpha_2)\cdots(x-\alpha_n).$$
+    </li>
+    <li><strong>虛根成對定理</strong>：設 $f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0$ 為<strong>實係數</strong>多項式（所有 $a_k\in\mathbb{R}$）。若複數 $z$ 是 $f(x)=0$ 的根，則其共軛複數 $\bar z$ 也必是 $f(x)=0$ 的根（且若 $z$ 為 $m$ 重根，$\bar z$ 也必為 $m$ 重根）。</li>
+    <li><strong>推論（實係數奇次方程式必有實根）</strong>：因為虛根必成雙出現，所以奇數次的實係數多項式方程式<strong>至少有一個實根</strong>。</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">證明　為什麼「實係數」多項式的虛根一定成對出現？</span>
+  設 $f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0$，其中係數 $a_n,\dots,a_0$ 全都是<strong>實數</strong>。對任意複數 $z$，把 $f(z)$ 整體取共軛，並連續使用「共軛可與加法、乘法交換」的性質：
+  $$\overline{f(z)}=\overline{a_nz^n+a_{n-1}z^{n-1}+\cdots+a_1z+a_0}=\bar a_n(\bar z)^n+\bar a_{n-1}(\bar z)^{n-1}+\cdots+\bar a_1\bar z+\bar a_0.$$
+  最關鍵的一步來了：因為所有係數 $a_k$ 都是<strong>實數</strong>，所以 $\bar a_k=a_k$！因此上式直接化為：
+  $$\overline{f(z)}=a_n(\bar z)^n+a_{n-1}(\bar z)^{n-1}+\cdots+a_1\bar z+a_0=f(\bar z).$$
+  現在，若 $z$ 是根（即 $f(z)=0$），兩邊取共軛立得 $f(\bar z)=\overline{f(z)}=\bar 0=0$，所以 $\bar z$ 也是根！<br>
+  <strong>順便看清反例</strong>：如果多項式不是實係數（例如 $f(x)=x^2-ix=x(x-i)$），因為 $\overline{-i}=i\ne -i$，所以 $\overline{f(z)}\ne f(\bar z)$，根是 $0$ 與 $i$，並沒有 $-i$！這就是為什麼套用虛根成對定理前，一定要先確認題目有沒有寫「實係數」。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（基本：解二次方程式與求複數的平方根）</span>
+  (1) 在複數範圍內解方程式 $x^2-4x+13=0$，並將 $x^2-4x+13$ 分解為一次因式的乘積。<br>
+  (2) 求複數 $3+4i$ 的兩個平方根（即解方程式 $z^2=3+4i$）。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>(1) 直接用公式解或配方法。(2) 求 $a+bi$ 的平方根，設 $z=x+yi$（$x,y\in\mathbb{R}$），展開 $(x+yi)^2=3+4i$ 後比較實部與虛部。<br>
+    (1) 配方法：$x^2-4x+13=(x-2)^2+9=0 \implies (x-2)^2=-9 \implies x-2=\pm 3i$，故兩根為 $x=2+3i$ 與 $x=2-3i$。<br>
+    因此因式分解為 $x^2-4x+13=(x-2-3i)(x-2+3i)$。<br>
+    (2) 設 $z=x+yi$（$x,y\in\mathbb{R}$），則 $z^2=(x^2-y^2)+2xy\,i=3+4i$。比較實部、虛部得
+    $$\begin{cases} x^2-y^2=3,\\ 2xy=4 \implies xy=2.\end{cases}$$
+    <em>小技巧：</em>除了代入消去法，還可以順手算 $(x^2+y^2)^2=(x^2-y^2)^2+(2xy)^2=3^2+4^2=25$，因為 $x^2+y^2\ge 0$，立得 $x^2+y^2=5$！<br>
+    聯立 $x^2-y^2=3$ 與 $x^2+y^2=5$，相加得 $2x^2=8\implies x^2=4\implies x=\pm 2$；相減得 $2y^2=2\implies y^2=1\implies y=\pm 1$。<br>
+    再由 $xy=2 &gt; 0$ 可知 $x,y$ 同號，故 $(x,y)=(2,1)$ 或 $(-2,-1)$。驗算：$(2+i)^2=4+4i-1=3+4i$ ✓。<br>
+    <strong>答：</strong>(1) $x=2\pm 3i$；$(x-2-3i)(x-2+3i)$　(2) $2+i$ 與 $-2-i$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（進階：實係數三次方程式與虛根成對）</span>
+  已知 $1+2i$ 是實係數三次方程式 $x^3+ax^2+bx-15=0$ 的一個根，求實數 $a,b$ 的值，並求出此方程式的所有根。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到「實係數方程式」且給出一個虛根 $1+2i$，<strong>第一步立刻反射想到虛根成對定理</strong>：另一根必為 $1-2i$！把這一對共軛虛根乘起來，就會得到一個漂亮的實係數二次因式，搭配根與係數關係就能秒殺第三根與 $a,b$。<br>
+    <strong>步驟一（找共軛根與二次因式）</strong>：因方程式為實係數，故 $1-2i$ 也是根。這兩根的和為 $(1+2i)+(1-2i)=2$，積為 $(1+2i)(1-2i)=1^2+2^2=5$，所以原多項式必有實係數二次因式：
+    $$\bigl(x-(1+2i)\bigr)\bigl(x-(1-2i)\bigr)=x^2-2x+5.$$
+    <strong>步驟二（找第三根並展開求 $a,b$）</strong>：設第三個（必為實數的）根為 $r$，則
+    $$x^3+ax^2+bx-15=(x-r)(x^2-2x+5).$$
+    比較常數項：$-5r=-15 \implies r=3$。再將 $(x-3)(x^2-2x+5)$ 展開：
+    $$(x-3)(x^2-2x+5)=x^3-2x^2+5x-3x^2+6x-15=x^3-5x^2+11x-15.$$
+    比較係數得 $a=-5$、$b=11$。<br>
+    <em>驗算：</em>$x=3$ 代入 $3^3-5(3^2)+11(3)-15=27-45+33-15=0$ ✓。<br>
+    <strong>答：</strong>$a=-5$，$b=11$；所有根為 $3,\,1+2i,\,1-2i$。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（代數運算與方程式篇）</span>
+  <ul>
+    <li><strong>誤把虛部寫成含 $i$ 的式子</strong>：複數 $3-5i$ 的虛部是 $-5$，不是 $-5i$。</li>
+    <li><strong>誤用 $\sqrt{a}\sqrt{b}=\sqrt{ab}$ 於兩個負數</strong>：把 $\sqrt{-4}\cdot\sqrt{-9}$ 算成 $\sqrt{36}=6$ 是錯的！正確做法是先抽 $i$：$(2i)(3i)=6i^2=-6$。</li>
+    <li><strong>看到「複係數」方程式也照用虛根成對定理</strong>：例如 $x^2-(1+i)x+i=0$ 的兩根是 $1$ 與 $i$，並不成對；只有在<strong>實係數</strong>多項式下，虛根才必成共軛對。</li>
+    <li><strong>誤以為 $z^2\ge 0$ 或亂比複數大小</strong>：在複數裡 $i^2=-1 &lt; 0$，平方可以是負數甚至虛數；且若題目寫「$(a-1)+(b+2)i &gt; 0$」，必須先寫出虛部 $b+2=0$（使它成為實數），再寫實部 $a-1 &gt; 0$。</li>
+  </ul>
+</div>
+
+<!-- ============ 三 ============ -->
+<h2>三、複數平面（高斯平面）、絕對值與幾何意義</h2>
+<p>每一個實數都可以對應到一維數線上的一個點；而每一個複數 $z=a+bi$ 由一對有序實數 $(a,b)$ 唯一決定，因此我們自然可以把複數一一對應到二維坐標平面上的點！這個想法由韋塞爾（Wessel）、阿岡（Argand）與高斯（Gauss）等人建立，徹底打開了複數的幾何世界。</p>
+
+<div class="box def">
+  <span class="label">定義　複數平面、絕對值與兩點距離</span>
+  <ul>
+    <li><strong>複數平面（高斯平面）</strong>：建立直角坐標系，以橫軸表示實部（稱為<strong>實軸</strong>）、縱軸表示虛部（稱為<strong>虛軸</strong>），將複數 $z=a+bi$ 對應到點 $P(a,b)$（或從原點出發的位置向量 $\overrightarrow{OP}=(a,b)$）。</li>
+    <li><strong>複數的絕對值（模，modulus）</strong>：複數 $z=a+bi$ 對應的點 $P(a,b)$ 到原點 $O$ 的距離，稱為 $z$ 的絕對值，記作 $|z|$：
+      $$|z|=\sqrt{a^2+b^2}=\sqrt{z\bar z}.$$
+      當 $b=0$（實數）時，$|a+0i|=\sqrt{a^2}=|a|$，完全相容於實數的絕對值定義！</li>
+    <li><strong>兩複數的距離</strong>：若 $z_1=a+bi$、$z_2=c+di$ 對應平面上的點 $P_1(a,b)$、$P_2(c,d)$，則
+      $$|z_1-z_2|=\sqrt{(a-c)^2+(b-d)^2}=\overline{P_1P_2}.$$
+    </li>
+  </ul>
+</div>
+
+<svg width="500" height="320" viewBox="0 0 500 320" role="img" aria-label="複數平面上點 z=3+2i、共軛複數 z-bar=3-2i 與相反數 -z=-3-2i 的對稱位置及絕對值 |z|=根號13">
+  <!-- Axes -->
+  <line x1="35" y1="160" x2="445" y2="160" stroke="#1f2933" stroke-width="1.6"/>
+  <polygon points="445,160 435,155 435,165" fill="#1f2933"/>
+  <line x1="240" y1="295" x2="240" y2="25" stroke="#1f2933" stroke-width="1.6"/>
+  <polygon points="240,25 235,35 245,35" fill="#1f2933"/>
+  <text x="453" y="165" font-size="14" fill="#1f2933">實軸</text>
+  <text x="250" y="30" font-size="14" fill="#1f2933">虛軸</text>
+  <!-- Grid ticks (scale 45px/unit, origin 240,160) -->
+  <g stroke="#5f6b7a" stroke-width="1">
+    <line x1="105" y1="156" x2="105" y2="164"/><line x1="150" y1="156" x2="150" y2="164"/>
+    <line x1="195" y1="156" x2="195" y2="164"/><line x1="285" y1="156" x2="285" y2="164"/>
+    <line x1="330" y1="156" x2="330" y2="164"/><line x1="375" y1="156" x2="375" y2="164"/>
+    <line x1="236" y1="70" x2="244" y2="70"/><line x1="236" y1="115" x2="244" y2="115"/>
+    <line x1="236" y1="205" x2="244" y2="205"/><line x1="236" y1="250" x2="244" y2="250"/>
+  </g>
+  <g font-size="12" fill="#5f6b7a" text-anchor="middle">
+    <text x="105" y="178">−3</text><text x="195" y="178">−1</text>
+    <text x="285" y="178">1</text><text x="375" y="178">3</text>
+    <text x="226" y="74">2</text><text x="226" y="119">1</text>
+    <text x="222" y="254">−2</text>
+    <text x="228" y="175">O</text>
+  </g>
+  <!-- Dashed projections & symmetries -->
+  <line x1="375" y1="70" x2="375" y2="250" stroke="#9aa5b1" stroke-width="1.3" stroke-dasharray="5,4"/>
+  <line x1="240" y1="70" x2="375" y2="70" stroke="#9aa5b1" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <line x1="105" y1="250" x2="240" y2="160" stroke="#c05621" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <!-- Vectors O->z and O->z-bar -->
+  <line x1="240" y1="160" x2="375" y2="70" stroke="#2f5d8a" stroke-width="2.2"/>
+  <line x1="240" y1="160" x2="375" y2="250" stroke="#3c8c74" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <!-- Points -->
+  <circle cx="375" cy="70" r="5" fill="#2f5d8a"/>
+  <circle cx="375" cy="250" r="5" fill="#3c8c74"/>
+  <circle cx="105" cy="250" r="5" fill="#c05621"/>
+  <!-- Labels -->
+  <text x="383" y="64" font-size="14" font-weight="600" fill="#2f5d8a">z = 3+2i</text>
+  <text x="286" y="108" font-size="13" fill="#2f5d8a">|z| = √13</text>
+  <text x="383" y="256" font-size="14" font-weight="600" fill="#3c8c74">z̄ = 3−2i</text>
+  <text x="383" y="273" font-size="12" fill="#3c8c74">(對稱於實軸)</text>
+  <text x="48" y="272" font-size="14" font-weight="600" fill="#c05621">−z = −3−2i</text>
+  <text x="52" y="289" font-size="12" fill="#c05621">(對稱於原點)</text>
+</svg>
+<p>從上圖可以一眼看出三個基本的對稱關係：$z$ 與共軛複數 $\bar z$ <strong>對稱於實軸</strong>；$z$ 與相反數 $-z$ <strong>對稱於原點</strong>；它們到原點的距離全部相等，即 $|z|=|\bar z|=|-z|$。</p>
+
+<p>再看複數的加法與減法：$z_1=a+bi$ 與 $z_2=c+di$ 相加得到 $(a+c)+(b+d)i$，這與平面向量 $(a,b)+(c,d)=(a+c,b+d)$ 完全一樣！因此<strong>複數的加減法在複數平面上就是向量的加減法（平行四邊形法則）</strong>，而 $|z_1-z_2|$ 正是以 $z_1,z_2$ 為兩端點的線段長度：</p>
+
+<svg width="460" height="320" viewBox="0 0 460 320" role="img" aria-label="複數加法的平行四邊形法則：z1=3+i、z2=1+3i、z1+z2=4+4i，以及由 z2 指向 z1 的向量 z1-z2">
+  <!-- Axes (origin 90,270; scale 52px/unit) -->
+  <line x1="40" y1="270" x2="415" y2="270" stroke="#1f2933" stroke-width="1.6"/>
+  <polygon points="415,270 405,265 405,275" fill="#1f2933"/>
+  <line x1="90" y1="298" x2="90" y2="22" stroke="#1f2933" stroke-width="1.6"/>
+  <polygon points="90,22 85,32 95,32" fill="#1f2933"/>
+  <text x="420" y="275" font-size="14" fill="#1f2933">實軸</text>
+  <text x="98" y="28" font-size="14" fill="#1f2933">虛軸</text>
+  <!-- Ticks -->
+  <g stroke="#5f6b7a" stroke-width="1">
+    <line x1="142" y1="266" x2="142" y2="274"/><line x1="194" y1="266" x2="194" y2="274"/>
+    <line x1="246" y1="266" x2="246" y2="274"/><line x1="298" y1="266" x2="298" y2="274"/>
+    <line x1="86" y1="218" x2="94" y2="218"/><line x1="86" y1="166" x2="94" y2="166"/>
+    <line x1="86" y1="114" x2="94" y2="114"/><line x1="86" y1="62" x2="94" y2="62"/>
+  </g>
+  <g font-size="12" fill="#5f6b7a" text-anchor="middle">
+    <text x="142" y="288">1</text><text x="194" y="288">2</text>
+    <text x="246" y="288">3</text><text x="298" y="288">4</text>
+    <text x="76" y="222">1</text><text x="76" y="170">2</text>
+    <text x="76" y="118">3</text><text x="76" y="66">4</text>
+    <text x="77" y="286">O</text>
+  </g>
+  <!-- Parallelogram dashed sides -->
+  <line x1="246" y1="218" x2="298" y2="62" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="142" y1="114" x2="298" y2="62" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <!-- Vectors -->
+  <line x1="90" y1="270" x2="246" y2="218" stroke="#2f5d8a" stroke-width="2.2"/>
+  <polygon points="246.0,218.0 238.7,224.6 236.2,217.1" fill="#2f5d8a"/>
+  <line x1="90" y1="270" x2="142" y2="114" stroke="#2f5d8a" stroke-width="2.2"/>
+  <polygon points="142.0,114.0 142.9,123.8 135.4,121.3" fill="#2f5d8a"/>
+  <line x1="90" y1="270" x2="298" y2="62" stroke="#3c8c74" stroke-width="2.4"/>
+  <polygon points="298.0,62.0 294.5,71.2 288.8,65.5" fill="#3c8c74"/>
+  <!-- Difference vector z1 - z2 from z2 to z1 -->
+  <line x1="142" y1="114" x2="246" y2="218" stroke="#c53030" stroke-width="2" stroke-dasharray="6,3"/>
+  <polygon points="246.0,218.0 236.8,214.5 242.5,208.8" fill="#c53030"/>
+  <!-- Points -->
+  <circle cx="246" cy="218" r="4.5" fill="#2f5d8a"/>
+  <circle cx="142" cy="114" r="4.5" fill="#2f5d8a"/>
+  <circle cx="298" cy="62" r="4.5" fill="#3c8c74"/>
+  <!-- Labels -->
+  <text x="255" y="226" font-size="14" font-weight="600" fill="#2f5d8a">z₁ = 3+i</text>
+  <text x="102" y="102" font-size="14" font-weight="600" fill="#2f5d8a">z₂ = 1+3i</text>
+  <text x="307" y="64" font-size="14" font-weight="600" fill="#3c8c74">z₁+z₂ = 4+4i</text>
+  <text x="212" y="176" font-size="13" font-weight="600" fill="#c53030">z₁−z₂</text>
+</svg>
+
+<div class="box thm">
+  <span class="label">定理　絕對值的運算性質與常見幾何軌跡</span>
+  設 $z, z_1, z_2\in\mathbb{C}$，則：
+  <ol>
+    <li>$|z|\ge 0$（$|z|=0\iff z=0$）；$|z|=|\bar z|=|-z|$；$|z|^2=z\bar z$。</li>
+    <li><strong>乘除可拆</strong>：
+      $$|z_1z_2|=|z_1||z_2|,\qquad \left|\frac{z_1}{z_2}\right|=\frac{|z_1|}{|z_2|}\ (z_2\ne 0),\qquad |z^n|=|z|^n\ (n\in\mathbb{Z}；n\lt 0\ \text{時須}\ z\ne 0).$$
+    </li>
+    <li><strong>三角不等式</strong>：
+      $$\bigl||z_1|-|z_2|\bigr|\le |z_1+z_2|\le |z_1|+|z_2|.$$
+      右側等號成立於「原點、$z_1,z_2$ 共線且 $z_1,z_2$ 同向（或其中之一為 $0$）」；左側等號成立於「$z_1,z_2$ 反向（或其中之一為 $0$）」。</li>
+    <li><strong>常見複數軌跡</strong>：
+      <ul>
+        <li>$|z-z_0|=r$（$r &gt; 0$）：以定點 $z_0$ 為圓心、$r$ 為半徑的<strong>圓</strong>。</li>
+        <li>$|z-z_1|=|z-z_2|$（$z_1\ne z_2$）：連接 $z_1$ 與 $z_2$ 線段的<strong>中垂線</strong>。</li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">推導　一行優雅證明 $|z_1z_2|=|z_1||z_2|$</span>
+  如果把 $z_1=a+bi$、$z_2=c+di$ 暴力展開，要驗證 $\sqrt{(ac-bd)^2+(ad+bc)^2}=\sqrt{a^2+b^2}\sqrt{c^2+d^2}$，算起來相當繁瑣。但善用 $|w|^2=w\bar w$ 與共軛可拆的性質，只要一行就能搞定：
+  $$|z_1z_2|^2=(z_1z_2)\overline{(z_1z_2)}=(z_1z_2)(\bar z_1\bar z_2)=(z_1\bar z_1)(z_2\bar z_2)=|z_1|^2|z_2|^2.$$
+  因為 $|z_1z_2|\ge 0$ 且 $|z_1||z_2|\ge 0$，兩邊開根號即得 $|z_1z_2|=|z_1||z_2|$！<br>
+  （有趣的是，把這個等式寫回實部與虛部，我們還免費證明了數論裡著名的<strong>婆羅摩笈多—費波那契恆等式</strong>：$(a^2+b^2)(c^2+d^2)=(ac-bd)^2+(ad+bc)^2$——兩數若都能寫成兩個平方數之和，它們的乘積也一定能寫成兩個平方數之和！）<br>
+  至於幾何軌跡，只要把 $|z-z_0|$ 讀成「動點 $z$ 到定點 $z_0$ 的距離」：到定點 $z_0$ 等距離 $r$ 的所有點自然是一個圓；到兩定點 $z_1,z_2$ 等距離的所有點自然就是線段的中垂線。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（基本：活用絕對值乘除性質）</span>
+  求複數 $w=\dfrac{(1+2i)^3(3-4i)}{(2-i)^2}$ 的絕對值 $|w|$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到一大坨複數乘除與次方外面包著絕對值，<strong>千萬不要把分子分母展開</strong>！直接利用 $|z_1z_2|=|z_1||z_2|$、$\left|\frac{z_1}{z_2}\right|=\frac{|z_1|}{|z_2|}$ 與 $|z^n|=|z|^n$，把絕對值拆進每一項各自算長度。<br>
+    分別計算各因子的模：
+    $$|1+2i|=\sqrt{1^2+2^2}=\sqrt{5},\qquad |3-4i|=\sqrt{3^2+(-4)^2}=5,\qquad |2-i|=\sqrt{2^2+(-1)^2}=\sqrt{5}.$$
+    代入原式：
+    $$|w|=\frac{|1+2i|^3\cdot |3-4i|}{|2-i|^2}=\frac{(\sqrt{5})^3\cdot 5}{(\sqrt{5})^2}=\sqrt{5}\cdot 5=5\sqrt{5}.$$
+    <strong>答：</strong>$5\sqrt{5}$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（進階：複數平面上的軌跡與距離極值）</span>
+  (1) 設複數 $z$ 滿足 $|z-(3+4i)|=2$，求 $|z|$ 的最大值與最小值，並求取得極值時的複數 $z$。<br>
+  (2) 在複數平面上，求滿足 $|z-1|=|z-3i|$ 的所有點 $z=x+yi$ 所成的直線方程式。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>(1) 看到 $|z-z_0|=r$，立刻在腦海裡畫圓！$|z|$ 就是圓上的點到原點 $O$ 的距離，圓外一點到圓上的最遠與最近距離必落在「連心線」上（圓心距 $\pm$ 半徑）。(2) 可以用幾何「中垂線」思考，也可以把 $z=x+yi$ 代入平方整理，兩法互相驗算！<br>
+    (1) $|z-(3+4i)|=2$ 表示複數平面上以 $C(3,4)$（即 $z_0=3+4i$）為圓心、半徑 $r=2$ 的圓。<br>
+    原點 $O(0,0)$ 到圓心 $C(3,4)$ 的距離為 $\overline{OC}=|3+4i|=\sqrt{3^2+4^2}=5$（因為 $5 &gt; 2$，原點在圓外）。<br>
+    因此圓上動點 $P(z)$ 到原點 $O$ 的距離 $|z|$：
+    <ul>
+      <li><strong>最大值</strong>：$\overline{OC}+r=5+2=7$，發生在射線 $\overrightarrow{OC}$ 延長到距離原點 $7$ 的點，即 $z_{\max}=\dfrac{7}{5}(3+4i)=\dfrac{21}{5}+\dfrac{28}{5}i$。</li>
+      <li><strong>最小值</strong>：$\overline{OC}-r=5-2=3$，發生在線段 $\overline{OC}$ 上距離原點 $3$ 的點，即 $z_{\min}=\dfrac{3}{5}(3+4i)=\dfrac{9}{5}+\dfrac{12}{5}i$。</li>
+    </ul>
+    <em>（另解：用三角不等式 $\bigl||z|-|3+4i|\bigr|\le |z-(3+4i)|=2 \implies \bigl||z|-5\bigr|\le 2 \implies 3\le |z|\le 7$，一樣得到極值！）</em><br>
+    (2) 設 $z=x+yi$（$x,y\in\mathbb{R}$），由 $|(x-1)+yi|=|x+(y-3)i|$ 兩邊平方：
+    $$(x-1)^2+y^2=x^2+(y-3)^2 \implies x^2-2x+1+y^2=x^2+y^2-6y+9 \implies 2x-6y+8=0 \implies x-3y+4=0.$$
+    <em>幾何驗算：</em>$A(1,0)$、$B(0,3)$ 的中點為 $\left(\frac{1}{2},\frac{3}{2}\right)$，代入 $x-3y+4=\frac{1}{2}-\frac{9}{2}+4=0$ ✓；$\overline{AB}$ 斜率為 $-3$，直線 $x-3y+4=0$ 斜率為 $\frac{1}{3}$，兩者乘積為 $-1$（互相垂直）✓。<br>
+    <strong>答：</strong>(1) 最大值 $7$（此時 $z=\dfrac{21}{5}+\dfrac{28}{5}i$）；最小值 $3$（此時 $z=\dfrac{9}{5}+\dfrac{12}{5}i$）　(2) $x-3y+4=0$。
+  </div></details>
+</div>
+
+<!-- ============ 四 ============ -->
+<h2>四、複數的極式與輻角</h2>
+<p>我們已經知道複數加減法對應向量的加減，那<strong>複數乘法 $(a+bi)(c+di)=(ac-bd)+(ad+bc)i$ 在平面上到底長什麼樣子？</strong>光看直角坐標 $(a,b)$ 很難看出端倪。如果我們改用極坐標的角度來描述點 $P(a,b)$——不問「向右幾格、向上幾格」，改問<strong>「離原點多遠（長度 $r$）」</strong>以及<strong>「從正實軸逆時針轉了幾度（角度 $\theta$）」</strong>——神奇的事情就會發生！</p>
+
+<div class="box def">
+  <span class="label">定義　複數的極式、輻角與主輻角</span>
+  設非零複數 $z=a+bi$ 在複數平面上對應點 $P(a,b)$，令 $r=|z|=\sqrt{a^2+b^2} &gt; 0$，且 $\theta$ 為以正實軸為始邊、射線 $\overrightarrow{OP}$ 為終邊的廣義角，則 $a=r\cos\theta$、$b=r\sin\theta$，於是 $z$ 可寫成：
+  $$z=r(\cos\theta+i\sin\theta).$$
+  這個表示法稱為複數 $z$ 的<strong>極式</strong>（polar form）。
+  <ul>
+    <li>$\theta$ 稱為 $z$ 的<strong>輻角</strong>（argument）。因為同界角的三角函數值相同，若 $\theta$ 是 $z$ 的輻角，則 $\theta+2k\pi$（$k\in\mathbb{Z}$）也都是 $z$ 的輻角。</li>
+    <li>在所有輻角中，落在 $[0,2\pi)$（即 $0^\circ\le\theta &lt; 360^\circ$）內唯一的那一個，稱為 $z$ 的<strong>主輻角</strong>，記作 $\operatorname{Arg}(z)$。（註：部分大學教材取 $(-\pi,\pi]$ 為主輻角區間，台灣高中課本一律採 $0\le\operatorname{Arg}(z) &lt; 2\pi$。）</li>
+    <li>$z=0$ 時，$r=0$，其<strong>輻角沒有定義</strong>。</li>
+  </ul>
+  <strong>標準極式三檢查：</strong>(1) 係數 $r &gt; 0$；(2) 實部是 $\cos\theta$、虛部是 $\sin\theta$；(3) 中間是「$+$」號且兩個角完全相同。
+</div>
+
+<svg width="500" height="300" viewBox="0 0 500 300" role="img" aria-label="複數極式示意圖：第一象限 z1=1+√3i=2(cos60°+i sin60°) 與第二象限 z2=-2+2i=2√2(cos135°+i sin135°)">
+  <!-- Axes (origin 240,225; scale 65px/unit) -->
+  <line x1="40" y1="225" x2="435" y2="225" stroke="#1f2933" stroke-width="1.6"/>
+  <polygon points="435,225 425,220 425,230" fill="#1f2933"/>
+  <line x1="240" y1="275" x2="240" y2="20" stroke="#1f2933" stroke-width="1.6"/>
+  <polygon points="240,20 235,30 245,30" fill="#1f2933"/>
+  <text x="443" y="230" font-size="14" fill="#1f2933">實軸</text>
+  <text x="249" y="28" font-size="14" fill="#1f2933">虛軸</text>
+  <!-- Ticks -->
+  <g stroke="#5f6b7a" stroke-width="1">
+    <line x1="110" y1="221" x2="110" y2="229"/><line x1="175" y1="221" x2="175" y2="229"/>
+    <line x1="305" y1="221" x2="305" y2="229"/><line x1="370" y1="221" x2="370" y2="229"/>
+    <line x1="236" y1="160" x2="244" y2="160"/><line x1="236" y1="95" x2="244" y2="95"/>
+  </g>
+  <g font-size="12" fill="#5f6b7a" text-anchor="middle">
+    <text x="110" y="244">−2</text><text x="175" y="244">−1</text>
+    <text x="305" y="244">1</text><text x="370" y="244">2</text>
+    <text x="227" y="164">1</text><text x="227" y="99">2</text>
+    <text x="230" y="242">O</text>
+  </g>
+  <!-- Projections for z1=(305, 112.4) and z2=(110, 95) -->
+  <line x1="305" y1="112.4" x2="305" y2="225" stroke="#9aa5b1" stroke-width="1.3" stroke-dasharray="4,4"/>
+  <line x1="240" y1="112.4" x2="305" y2="112.4" stroke="#9aa5b1" stroke-width="1.3" stroke-dasharray="4,4"/>
+  <line x1="110" y1="95" x2="110" y2="225" stroke="#9aa5b1" stroke-width="1.3" stroke-dasharray="4,4"/>
+  <line x1="110" y1="95" x2="240" y2="95" stroke="#9aa5b1" stroke-width="1.3" stroke-dasharray="4,4"/>
+  <!-- Angle arcs -->
+  <path d="M 274.0,225.0 A 34,34 0 0,0 257.0,195.6" fill="none" stroke="#2f5d8a" stroke-width="1.8"/>
+  <path d="M 290.0,225.0 A 50,50 0 0,0 204.6,189.6" fill="none" stroke="#3c8c74" stroke-width="1.8"/>
+  <!-- Vectors -->
+  <line x1="240" y1="225" x2="305" y2="112.4" stroke="#2f5d8a" stroke-width="2.3"/>
+  <line x1="240" y1="225" x2="110" y2="95" stroke="#3c8c74" stroke-width="2.3"/>
+  <circle cx="305" cy="112.4" r="5" fill="#2f5d8a"/>
+  <circle cx="110" cy="95" r="5" fill="#3c8c74"/>
+  <!-- Labels -->
+  <text x="313" y="106" font-size="14" font-weight="600" fill="#2f5d8a">z₁ = 1+√3i</text>
+  <text x="313" y="124" font-size="12" fill="#2f5d8a">= 2(cos60°+i sin60°)</text>
+  <text x="278" y="210" font-size="12" fill="#2f5d8a">60°</text>
+  <text x="255" y="158" font-size="12" fill="#2f5d8a">r₁=2</text>
+  <text x="310" y="176" font-size="12" fill="#5f6b7a">r₁sin60°=√3</text>
+  <text x="24" y="52" font-size="14" font-weight="600" fill="#3c8c74">z₂ = −2+2i</text>
+  <text x="24" y="70" font-size="12" fill="#3c8c74">= 2√2(cos135°+i sin135°)</text>
+  <text x="205" y="182" font-size="12" fill="#3c8c74">135°</text>
+  <text x="150" y="168" font-size="12" fill="#3c8c74">r₂=2√2</text>
+</svg>
+
+<div class="box tip">
+  <span class="label">💡 小技巧　直角式轉極式三步驟與非標準三角式修正</span>
+  <ol>
+    <li><strong>直角式 $a+bi$ 轉極式</strong>：① 先算長度 $r=\sqrt{a^2+b^2}$ 並提出來，寫成 $r\left(\dfrac{a}{r}+\dfrac{b}{r}i\right)$；② 由 $(a,b)$ 的正負<strong>判斷象限</strong>（或坐標軸）；③ 找出滿足 $\cos\theta=\dfrac{a}{r}$ 且 $\sin\theta=\dfrac{b}{r}$ 的主輻角 $\theta\in[0,2\pi)$。</li>
+    <li><strong>非標準三角式化為標準極式</strong>：遇到負號或 $\sin,\cos$ 顛倒時，套用廣義角誘導公式：
+      <ul>
+        <li>$\cos\theta-i\sin\theta=\cos(-\theta)+i\sin(-\theta)=\cos(360^\circ-\theta)+i\sin(360^\circ-\theta)$</li>
+        <li>$-\cos\theta+i\sin\theta=\cos(180^\circ-\theta)+i\sin(180^\circ-\theta)$</li>
+        <li>$-\cos\theta-i\sin\theta=\cos(180^\circ+\theta)+i\sin(180^\circ+\theta)$</li>
+        <li>$\sin\theta+i\cos\theta=\cos(90^\circ-\theta)+i\sin(90^\circ-\theta)$</li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（基本：將標準式化為極式）</span>
+  將下列各複數化為標準極式（主輻角以弧度及角度呈現，$0\le\theta &lt; 2\pi$）：<br>
+  (1) $z_1=1-\sqrt{3}\,i$　　　(2) $z_2=-3i$　　　(3) $z_3=-2-2i$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先算模 $r$ 提出來，再由「實部正負、虛部正負」決定所在象限或半軸，最後找對應角。<br>
+    (1) $r=\sqrt{1^2+(-\sqrt{3})^2}=2$，提出 $2$ 得 $z_1=2\left(\dfrac{1}{2}-\dfrac{\sqrt{3}}{2}i\right)$。<br>
+    點 $(1,-\sqrt{3})$ 在<strong>第四象限</strong>，參考角為 $60^\circ$（$\frac{\pi}{3}$），故主輻角 $\theta=360^\circ-60^\circ=300^\circ=\dfrac{5\pi}{3}$。<br>
+    $$z_1=2\bigl(\cos300^\circ+i\sin300^\circ\bigr)=2\left(\cos\frac{5\pi}{3}+i\sin\frac{5\pi}{3}\right).$$
+    (2) $z_2=0-3i$ 落在<strong>負虛軸</strong>上，距離原點 $r=3$，主輻角 $\theta=270^\circ=\dfrac{3\pi}{2}$：
+    $$z_2=3\bigl(\cos270^\circ+i\sin270^\circ\bigr)=3\left(\cos\frac{3\pi}{2}+i\sin\frac{3\pi}{2}\right).$$
+    (3) $r=\sqrt{(-2)^2+(-2)^2}=2\sqrt{2}$，提出 $2\sqrt{2}$ 得 $z_3=2\sqrt{2}\left(-\dfrac{\sqrt{2}}{2}-\dfrac{\sqrt{2}}{2}i\right)$。<br>
+    點 $(-2,-2)$ 在<strong>第三象限</strong>，參考角為 $45^\circ$（$\frac{\pi}{4}$），故主輻角 $\theta=180^\circ+45^\circ=225^\circ=\dfrac{5\pi}{4}$：
+    $$z_3=2\sqrt{2}\bigl(\cos225^\circ+i\sin225^\circ\bigr)=2\sqrt{2}\left(\cos\frac{5\pi}{4}+i\sin\frac{5\pi}{4}\right).$$
+    <strong>答：</strong>(1) $2(\cos300^\circ+i\sin300^\circ)$　(2) $3(\cos270^\circ+i\sin270^\circ)$　(3) $2\sqrt{2}(\cos225^\circ+i\sin225^\circ)$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（進階：非標準三角形式化為標準極式）</span>
+  將下列各複數化為標準極式（$r &gt; 0$，$0^\circ\le\theta &lt; 360^\circ$ 或 $0\le\theta &lt; 2\pi$）：<br>
+  (1) $2(\cos40^\circ-i\sin40^\circ)$　　　(2) $-3(\sin20^\circ+i\cos20^\circ)$　　　(3) $1+\cos\alpha+i\sin\alpha$（其中 $0 &lt; \alpha &lt; \pi$）
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>逐一檢查標準極式的三個條件——係數要正、前面是 $\cos$ 後面是 $\sin$、中間是 $+$ 號。缺哪個就用廣義角誘導公式或半角（倍角）公式調整！<br>
+    (1) 中間是「$-$」號，不是標準極式。因為 $\cos(-40^\circ)=\cos40^\circ$ 且 $\sin(-40^\circ)=-\sin40^\circ$，再加上 $360^\circ$ 取主輻角：
+    $$2(\cos40^\circ-i\sin40^\circ)=2\bigl(\cos(-40^\circ)+i\sin(-40^\circ)\bigr)=2(\cos320^\circ+i\sin320^\circ).$$
+    (2) 前面的係數 $-3 &lt; 0$，而且 $\sin$ 和 $\cos$ 顛倒！先把負號乘進括號：
+    $$-3(\sin20^\circ+i\cos20^\circ)=3(-\sin20^\circ-i\cos20^\circ).$$
+    實部 $-\sin20^\circ &lt; 0$、虛部 $-\cos20^\circ &lt; 0$，在<strong>第三象限</strong>！利用「奇變偶不變、符號看象限」：
+    $$\cos(270^\circ-20^\circ)=-\sin20^\circ,\qquad \sin(270^\circ-20^\circ)=-\cos20^\circ.$$
+    因此原式 $=3(\cos250^\circ+i\sin250^\circ)$。<br>
+    (3) 看到 $1+\cos\alpha$ 與 $\sin\alpha$，<strong>立刻聯想到倍角公式</strong>：$1+\cos\alpha=2\cos^2\dfrac{\alpha}{2}$、$\sin\alpha=2\sin\dfrac{\alpha}{2}\cos\dfrac{\alpha}{2}$！提出公因式 $2\cos\dfrac{\alpha}{2}$：
+    $$1+\cos\alpha+i\sin\alpha=2\cos^2\frac{\alpha}{2}+i\cdot 2\sin\frac{\alpha}{2}\cos\frac{\alpha}{2}=2\cos\frac{\alpha}{2}\left(\cos\frac{\alpha}{2}+i\sin\frac{\alpha}{2}\right).$$
+    最後務必檢查係數正負：因為 $0 &lt; \alpha &lt; \pi$，所以 $0 &lt; \dfrac{\alpha}{2} &lt; \dfrac{\pi}{2}$，故 $r=2\cos\dfrac{\alpha}{2} &gt; 0$ 且主輻角為 $\dfrac{\alpha}{2}$，已完全是標準極式！<br>
+    <strong>答：</strong>(1) $2(\cos320^\circ+i\sin320^\circ)$　(2) $3(\cos250^\circ+i\sin250^\circ)$　(3) $2\cos\dfrac{\alpha}{2}\left(\cos\dfrac{\alpha}{2}+i\sin\dfrac{\alpha}{2}\right)$。
+  </div></details>
+</div>
+
+<!-- ============ 五 ============ -->
+<h2>五、複數乘除的幾何意義：旋轉與伸縮</h2>
+<p>把複數改寫成極式後，乘法與除法就展現出令人驚嘆的規則與幾何美感。</p>
+
+<div class="box thm">
+  <span class="label">定理　極式的乘法與除法公式</span>
+  設兩非零複數的極式為 $z_1=r_1(\cos\theta_1+i\sin\theta_1)$、$z_2=r_2(\cos\theta_2+i\sin\theta_2)$（$r_1,r_2 &gt; 0$），則：
+  $$z_1z_2=r_1r_2\bigl(\cos(\theta_1+\theta_2)+i\sin(\theta_1+\theta_2)\bigr),$$
+  $$\frac{z_1}{z_2}=\frac{r_1}{r_2}\bigl(\cos(\theta_1-\theta_2)+i\sin(\theta_1-\theta_2)\bigr).$$
+  口訣：<strong>相乘時「模相乘、輻角相加」；相除時「模相除、輻角相減」。</strong><br>
+  <strong>幾何意義（旋轉與伸縮）</strong>：
+  <ul>
+    <li>將複數 $z$ 乘上 $w=r(\cos\phi+i\sin\phi)$，相當於把點 $z$ <strong>以原點 $O$ 為中心，逆時針旋轉 $\phi$ 角，再伸縮為原來的 $r$ 倍</strong>（若 $\phi &lt; 0$ 則順時針旋轉 $|\phi|$）。</li>
+    <li><strong>特例</strong>：乘以 $i=\cos90^\circ+i\sin90^\circ$ 表示<strong>逆時針旋轉 $90^\circ$</strong>；乘以 $-i$ 表示<strong>順時針旋轉 $90^\circ$</strong>；乘以 $-1$ 表示<strong>旋轉 $180^\circ$</strong>。</li>
+    <li><strong>繞任意定點 $z_0$ 旋轉伸縮</strong>：將點 $P(z)$ 以定點 $C(z_0)$ 為中心逆時針旋轉 $\phi$ 角並伸縮 $r$ 倍得到 $P'(z')$，先把原點平移到 $z_0$（向量變成 $z-z_0$），旋轉伸縮後再移回去：
+      $$z'-z_0=r(\cos\phi+i\sin\phi)(z-z_0).$$
+    </li>
+  </ul>
+</div>
+
+<svg width="500" height="320" viewBox="0 0 500 320" role="img" aria-label="複數乘法的旋轉與伸縮幾何意義：z1 長 2 角 20 度，乘上 z2 長 1.5 角 50 度，先逆時針旋轉 50 度到角 70 度，再伸縮 1.5 倍得到 z1z2 長 3 角 70 度">
+  <!-- Axes (origin 110,275; scale 78px/unit) -->
+  <line x1="40" y1="275" x2="435" y2="275" stroke="#1f2933" stroke-width="1.6"/>
+  <polygon points="435,275 425,270 425,280" fill="#1f2933"/>
+  <line x1="110" y1="302" x2="110" y2="20" stroke="#1f2933" stroke-width="1.6"/>
+  <polygon points="110,20 105,30 115,30" fill="#1f2933"/>
+  <text x="442" y="280" font-size="14" fill="#1f2933">實軸</text>
+  <text x="118" y="28" font-size="14" fill="#1f2933">虛軸</text>
+  <text x="96" y="291" font-size="12" fill="#5f6b7a">O</text>
+  <!-- Angle arcs at origin -->
+  <path d="M 158.0,275.0 A 48,48 0 0,0 155.1,258.6" fill="none" stroke="#2f5d8a" stroke-width="1.6"/>
+  <path d="M 172.0,275.0 A 62,62 0 0,0 149.9,227.5" fill="none" stroke="#5f6b7a" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <path d="M 186.0,275.0 A 76,76 0 0,0 136.0,203.6" fill="none" stroke="#c05621" stroke-width="1.6"/>
+  <text x="160" y="269" font-size="11" fill="#2f5d8a">20°</text>
+  <text x="172" y="246" font-size="11" fill="#5f6b7a">50°</text>
+  <text x="142" y="200" font-size="11" fill="#c05621">70°</text>
+  <!-- Rotation arc from z1 (r=2, 20 deg) to intermediate (r=2, 70 deg) -->
+  <path d="M 256.6,221.6 A 156.0,156.0 0 0,0 163.4,128.4" fill="none" stroke="#3c8c74" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <!-- Vectors -->
+  <line x1="110" y1="275" x2="256.6" y2="221.6" stroke="#2f5d8a" stroke-width="2.3"/>
+  <polygon points="256.6,221.6 249.5,228.5 246.8,221.0" fill="#2f5d8a"/>
+  <line x1="110" y1="275" x2="185.2" y2="185.4" stroke="#5f6b7a" stroke-width="2"/>
+  <polygon points="185.2,185.4 182.5,194.8 176.4,189.7" fill="#5f6b7a"/>
+  <line x1="110" y1="275" x2="190.0" y2="55.1" stroke="#c05621" stroke-width="2.5"/>
+  <polygon points="190.0,55.1 190.7,64.9 183.2,62.2" fill="#c05621"/>
+  <!-- Points -->
+  <circle cx="163.4" cy="128.4" r="4" fill="#fff" stroke="#3c8c74" stroke-width="2"/>
+  <circle cx="256.6" cy="221.6" r="4.5" fill="#2f5d8a"/>
+  <circle cx="185.2" cy="185.4" r="4" fill="#5f6b7a"/>
+  <circle cx="190.0" cy="55.1" r="4.5" fill="#c05621"/>
+  <!-- Concise tip labels (zero overlap) -->
+  <text x="265" y="226" font-size="14" font-weight="600" fill="#2f5d8a">z₁</text>
+  <text x="193" y="189" font-size="14" font-weight="600" fill="#5f6b7a">z₂</text>
+  <text x="198" y="56" font-size="14" font-weight="600" fill="#c05621">z₁z₂</text>
+  <text x="228" y="156" font-size="12" font-weight="600" fill="#3c8c74">① 逆時針旋轉 +50°</text>
+  <text x="183" y="96" font-size="12" font-weight="600" fill="#c05621">② 長度伸縮 ×1.5</text>
+  <!-- Legend box -->
+  <rect x="296" y="22" width="194" height="86" rx="6" fill="#fff" stroke="#e4e1d8" stroke-width="1.2"/>
+  <text x="306" y="44" font-size="12" font-weight="600" fill="#2f5d8a">z₁ = 2(cos20°+i sin20°)</text>
+  <text x="306" y="68" font-size="12" font-weight="600" fill="#5f6b7a">z₂ = 1.5(cos50°+i sin50°)</text>
+  <text x="306" y="92" font-size="12" font-weight="600" fill="#c05621">z₁z₂ = 3(cos70°+i sin70°)</text>
+</svg>
+
+<div class="box why">
+  <span class="label">推導　用和角公式證明極式乘除法，並連結高二的旋轉矩陣！</span>
+  <strong>1. 極式乘法的證明</strong>：直接展開乘積，並整理實部與虛部：
+  $$\begin{aligned}
+  z_1z_2 &= r_1r_2(\cos\theta_1+i\sin\theta_1)(\cos\theta_2+i\sin\theta_2)\\
+  &= r_1r_2\bigl[(\cos\theta_1\cos\theta_2-\sin\theta_1\sin\theta_2)+i(\sin\theta_1\cos\theta_2+\cos\theta_1\sin\theta_2)\bigr]\\
+  &= r_1r_2\bigl(\cos(\theta_1+\theta_2)+i\sin(\theta_1+\theta_2)\bigr).
+  \end{aligned}$$
+  這正好就是高二學過的 $\cos(\theta_1+\theta_2)$ 與 $\sin(\theta_1+\theta_2)$ <strong>和角公式</strong>！<br>
+  <strong>2. 極式除法的證明</strong>：分子分母同乘分母的共軛 $\cos\theta_2-i\sin\theta_2$，分母化為 $\cos^2\theta_2+\sin^2\theta_2=1$，分子展開即得差角公式：
+  $$\frac{z_1}{z_2}=\frac{r_1}{r_2}(\cos\theta_1+i\sin\theta_1)(\cos\theta_2-i\sin\theta_2)=\frac{r_1}{r_2}\bigl(\cos(\theta_1-\theta_2)+i\sin(\theta_1-\theta_2)\bigr).$$
+  <strong>3. 與高二旋轉矩陣的深層連結</strong>：把 $z=x+yi$ 乘上單位複數 $\cos\phi+i\sin\phi$，得：
+  $$z'=x'+y'i=(x+yi)(\cos\phi+i\sin\phi)=(x\cos\phi-y\sin\phi)+(x\sin\phi+y\cos\phi)i.$$
+  寫成矩陣形式正是：
+  $$\begin{pmatrix}x'\\y'\end{pmatrix}=\begin{pmatrix}\cos\phi&amp;-\sin\phi\\\sin\phi&amp;\cos\phi\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}.$$
+  這代表「複數乘法」與「二階旋轉矩陣」其實是同一件事的兩種語言——而且用複數算起來往往比矩陣乘法更輕巧！
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（基本：利用極式化簡複數乘除）</span>
+  將 $w=\dfrac{(1+\sqrt{3}\,i)(1+i)}{\sqrt{3}-i}$ 的分子分母各自化為極式，再計算 $w$ 的極式與標準式。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>遇到多個特別角對應的複數連乘連除，先各自轉成極式，用「模乘除、角加減」一口氣算出結果，比直接分母實數化快得多、也較不易算錯！<br>
+    <strong>步驟一（各自轉極式）</strong>：
+    <ul>
+      <li>$1+\sqrt{3}\,i=2(\cos60^\circ+i\sin60^\circ)$（第一象限）</li>
+      <li>$1+i=\sqrt{2}(\cos45^\circ+i\sin45^\circ)$（第一象限）</li>
+      <li>$\sqrt{3}-i=2(\cos330^\circ+i\sin330^\circ)$（第四象限，亦可寫 $-30^\circ$）</li>
+    </ul>
+    <strong>步驟二（模乘除、角加減）</strong>：
+    $$|w|=\frac{2\cdot\sqrt{2}}{2}=\sqrt{2},$$
+    $$\theta=60^\circ+45^\circ-330^\circ=-225^\circ.$$
+    加上 $360^\circ$ 化為主輻角：$-225^\circ+360^\circ=135^\circ$。（若把分母輻角取 $-30^\circ$，直接算 $60^\circ+45^\circ-(-30^\circ)=135^\circ$ 更快！）<br>
+    <strong>步驟三（寫出極式與標準式）</strong>：
+    $$w=\sqrt{2}(\cos135^\circ+i\sin135^\circ)=\sqrt{2}\left(-\frac{\sqrt{2}}{2}+\frac{\sqrt{2}}{2}i\right)=-1+i.$$
+    <em>驗算（直接算）：</em>$\dfrac{(1+\sqrt{3}i)(1+i)}{\sqrt{3}-i}=\dfrac{(1-\sqrt{3})+(1+\sqrt{3})i}{\sqrt{3}-i}$，注意到分子分母關係：$(-1+i)(\sqrt{3}-i)=(-\sqrt{3}+1)+(\sqrt{3}+1)i$，完全吻合 ✓！<br>
+    <strong>答：</strong>極式 $\sqrt{2}(\cos135^\circ+i\sin135^\circ)$（或 $\sqrt{2}\left(\cos\frac{3\pi}{4}+i\sin\frac{3\pi}{4}\right)$）；標準式 $-1+i$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（進階：用複數旋轉求正方形與正三角形的頂點）</span>
+  在複數平面上，已知兩點 $A(1+2i)$ 與 $B(4+i)$。<br>
+  (1) 若以 $\overline{AB}$ 為一邊作正方形 $ABCD$，且頂點 $A,B,C,D$ 依<strong>逆時針</strong>順序排列，求點 $C$ 與點 $D$ 對應的複數。<br>
+  (2) 若以 $\overline{AB}$ 為一邊作正三角形 $ABE$，且頂點 $A,B,E$ 依<strong>逆時針</strong>順序排列，求點 $E$ 對應的複數。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>在複數平面上求旋轉後的頂點，<strong>關鍵是把「旋轉中心」減掉</strong>！向量 $\overrightarrow{AB}$ 對應的複數是 $z_B-z_A$，將它繞 $A$ 點逆時針旋轉 $90^\circ$（乘以 $i$）就得到 $\overrightarrow{AD}$，逆時針旋轉 $60^\circ$（乘以 $\cos60^\circ+i\sin60^\circ$）就得到 $\overrightarrow{AE}$！<br>
+    先算邊向量對應的複數：
+    $$z_B-z_A=(4+i)-(1+2i)=3-i.$$
+    (1) 在逆時針正方形 $ABCD$ 中，$\overrightarrow{AD}$ 是將 $\overrightarrow{AB}$ 逆時針旋轉 $90^\circ$ 所得，即乘以 $i$：
+    $$z_D-z_A=i(z_B-z_A)=i(3-i)=3i-i^2=1+3i.$$
+    所以 $z_D=z_A+(1+3i)=(1+2i)+(1+3i)=2+5i$。<br>
+    再由平行四邊形性質 $\overrightarrow{BC}=\overrightarrow{AD}$，得
+    $$z_C=z_B+(z_D-z_A)=(4+i)+(1+3i)=5+4i.$$
+    <em>幾何檢查：</em>$|z_B-z_A|=|3-i|=\sqrt{10}$，$|z_C-z_B|=|1+3i|=\sqrt{10}$，$|z_C-z_A|=|4+2i|=\sqrt{20}=\sqrt{2}\cdot\sqrt{10}$（對角線為邊長的 $\sqrt{2}$ 倍）✓。<br>
+    (2) 在逆時針正三角形 $ABE$ 中，$\overrightarrow{AE}$ 是將 $\overrightarrow{AB}$ 逆時針旋轉 $60^\circ$ 所得，即乘以 $\cos60^\circ+i\sin60^\circ=\dfrac{1}{2}+\dfrac{\sqrt{3}}{2}i$：
+    $$z_E-z_A=\left(\frac{1}{2}+\frac{\sqrt{3}}{2}i\right)(3-i)=\left(\frac{3}{2}+\frac{\sqrt{3}}{2}\right)+\left(\frac{3\sqrt{3}}{2}-\frac{1}{2}\right)i.$$
+    因此
+    $$z_E=(1+2i)+\frac{3+\sqrt{3}}{2}+\frac{3\sqrt{3}-1}{2}i=\frac{5+\sqrt{3}}{2}+\frac{3+3\sqrt{3}}{2}i.$$
+    <strong>答：</strong>(1) $C(5+4i)$、$D(2+5i)$　(2) $E\!\left(\dfrac{5+\sqrt{3}}{2}+\dfrac{3+3\sqrt{3}}{2}i\right)$。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🌟 延伸　複數幾何判別法（共線、垂直、正三角形與阿波羅尼斯圓）</span>
+  利用極式除法的幾何意義：若相異三點 $A(z_1),B(z_2),C(z_3)$ 在複數平面上，則商
+  $$q=\frac{z_3-z_1}{z_2-z_1}$$
+  的模是邊長比 $\dfrac{\overline{AC}}{\overline{AB}}$，而其輻角正是由射線 $\overrightarrow{AB}$ 逆時針轉到 $\overrightarrow{AC}$ 的<strong>有向角 $\angle BAC$</strong>！由此可推得幾個競賽與解題超級好用的判別準則：
+  <ul>
+    <li><strong>三點共線</strong> $\iff \angle BAC=0^\circ$ 或 $180^\circ \iff \dfrac{z_3-z_1}{z_2-z_1}$ 為<strong>實數</strong>。</li>
+    <li><strong>兩線段垂直（$\overline{AB}\perp\overline{AC}$）</strong> $\iff \angle BAC=90^\circ$ 或 $270^\circ \iff \dfrac{z_3-z_1}{z_2-z_1}$ 為<strong>純虛數</strong>。</li>
+    <li><strong>$\triangle ABC$ 為正三角形的對稱充要條件</strong>：
+      $$z_1^2+z_2^2+z_3^2=z_1z_2+z_2z_3+z_3z_1.$$
+      <em>推導：</em>令 $q=\dfrac{z_3-z_1}{z_2-z_1}$，則 $\triangle ABC$ 為正三角形 $\iff q=\cos(\pm60^\circ)+i\sin(\pm60^\circ)=\dfrac{1\pm\sqrt{3}\,i}{2} \iff q^2-q+1=0 \iff q=\dfrac{1}{1-q}$。又注意到 $1-q=\dfrac{(z_2-z_1)-(z_3-z_1)}{z_2-z_1}=\dfrac{z_2-z_3}{z_2-z_1}=\dfrac{z_3-z_2}{z_1-z_2}$，故 $q=\dfrac{1}{1-q}$ 恰好就是
+      $$\frac{z_3-z_1}{z_2-z_1}=\frac{z_1-z_2}{z_3-z_2}.$$
+      交叉相乘展開：$(z_3-z_1)(z_3-z_2)=(z_1-z_2)(z_2-z_1)\implies z_3^2-z_1z_3-z_2z_3+z_1z_2=-z_1^2+2z_1z_2-z_2^2$，移項即得充要條件 $z_1^2+z_2^2+z_3^2=z_1z_2+z_2z_3+z_3z_1$！</li>
+    <li><strong>進階距離軌跡</strong>：$|z-z_1|=k|z-z_2|$（$k &gt; 0,\,k\ne 1$）是一個圓（稱為<strong>阿波羅尼斯圓</strong>，見課後習題第 15 題）；$|z-z_1|+|z-z_2|=2a$（當 $2a &gt; |z_1-z_2|$）則是焦點在 $z_1,z_2$ 的<strong>橢圓</strong>（下一課就會學到！）。</li>
+  </ul>
+  <strong>延伸例題</strong>：在複數平面上，判斷以 $A(1+i)$、$B(3+2i)$、$C(3i)$ 為頂點的 $\triangle ABC$ 是何種三角形。
+  <details><summary>看詳解</summary><div>
+    計算以 $A$ 為頂點的兩邊向量比值：
+    $$z_B-z_A=(3+2i)-(1+i)=2+i,\qquad z_C-z_A=3i-(1+i)=-1+2i.$$
+    求其商：
+    $$\frac{z_C-z_A}{z_B-z_A}=\frac{-1+2i}{2+i}=\frac{(-1+2i)(2-i)}{2^2+1^2}=\frac{(-2+2)+(1+4)i}{5}=\frac{5i}{5}=i.$$
+    商等於 $i=1\cdot(\cos90^\circ+i\sin90^\circ)$！這一次就同時告訴我們兩件事：(1) 模為 $1$，故 $\overline{AC}=\overline{AB}$；(2) 輻角為 $90^\circ$，故 $\overline{AB}\perp\overline{AC}$（$\angle A=90^\circ$）。<br>
+    <strong>答：</strong>$\triangle ABC$ 是以 $\angle A$ 為直角的<strong>等腰直角三角形</strong>。
+  </div></details>
+</div>
+
+<!-- ============ 六 ============ -->
+<h2>六、棣美弗定理（De Moivre's Theorem）</h2>
+<p>如果想計算 $(1+i)^{10}$ 或 $(1-\sqrt{3}\,i)^6$，用二項式定理展開不但項數龐大，還得小心每個 $i^k$ 的正負號。但有了極式乘法「模相乘、輻角相加」，把同一個複數連乘 $n$ 次，豈不就是「模取 $n$ 次方、輻角乘以 $n$ 倍」嗎？這正是大名鼎鼎的<strong>棣美弗定理</strong>！</p>
+
+<div class="box thm">
+  <span class="label">定理　棣美弗定理（De Moivre's Theorem）</span>
+  對任意實數 $\theta$ 與任意<strong>整數</strong> $n\in\mathbb{Z}$，恆有：
+  $$(\cos\theta+i\sin\theta)^n=\cos(n\theta)+i\sin(n\theta).$$
+  一般地，若 $z=r(\cos\theta+i\sin\theta)$（$r &gt; 0$），則對任意整數 $n\in\mathbb{Z}$：
+  $$z^n=r^n\bigl(\cos(n\theta)+i\sin(n\theta)\bigr).$$
+</div>
+
+<div class="box why">
+  <span class="label">證明　用數學歸納法證明棣美弗定理（並推廣至 $n=0$ 與負整數）</span>
+  <strong>第一部分（$n$ 為正整數，使用數學歸納法）</strong>：
+  <ol>
+    <li>當 $n=1$ 時，左式 $=(\cos\theta+i\sin\theta)^1=\cos(1\cdot\theta)+i\sin(1\cdot\theta)=$ 右式，成立。</li>
+    <li>假設當 $n=k$（$k\in\mathbb{N}$）時成立，即 $(\cos\theta+i\sin\theta)^k=\cos(k\theta)+i\sin(k\theta)$。</li>
+    <li>當 $n=k+1$ 時，利用歸納假設與極式乘法公式：
+      $$\begin{aligned}
+      (\cos\theta+i\sin\theta)^{k+1} &= (\cos\theta+i\sin\theta)^k(\cos\theta+i\sin\theta)\\
+      &= \bigl(\cos(k\theta)+i\sin(k\theta)\bigr)(\cos\theta+i\sin\theta)\\
+      &= \cos(k\theta+\theta)+i\sin(k\theta+\theta)=\cos\bigl((k+1)\theta\bigr)+i\sin\bigl((k+1)\theta\bigr).
+      \end{aligned}$$
+      故 $n=k+1$ 時亦成立。由數學歸納法，原式對一切正整數 $n$ 成立。</li>
+  </ol>
+  <strong>第二部分（$n=0$）</strong>：左式 $=(\cos\theta+i\sin\theta)^0=1$；右式 $=\cos 0+i\sin 0=1$，成立。<br>
+  <strong>第三部分（$n$ 為負整數）</strong>：設 $n=-m$（其中 $m$ 為正整數），由極式除法與已證的正整數情形：
+  $$(\cos\theta+i\sin\theta)^{-m}=\frac{1}{(\cos\theta+i\sin\theta)^m}=\frac{\cos0+i\sin0}{\cos(m\theta)+i\sin(m\theta)}=\cos(-m\theta)+i\sin(-m\theta)=\cos(n\theta)+i\sin(n\theta).$$
+  至此完整證明對所有整數 $n\in\mathbb{Z}$ 皆成立！
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（基本：用棣美弗定理計算高次方）</span>
+  計算下列各式，並化為標準式 $a+bi$：<br>
+  (1) $(1-\sqrt{3}\,i)^6$　　　(2) $\dfrac{(1+i)^{10}}{(\sqrt{3}+i)^8}$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到複數的高次方，先轉成標準極式，再套用棣美弗定理「模做次方、角乘倍數」，最後用同界角化簡。<br>
+    (1) 先將底數化為極式（例題 8 已求過）：$1-\sqrt{3}\,i=2(\cos300^\circ+i\sin300^\circ)$（也可以用 $-60^\circ$ 讓角度更小）。<br>
+    套用棣美弗定理：
+    $$(1-\sqrt{3}\,i)^6=2^6\bigl(\cos(6\times(-60^\circ))+i\sin(6\times(-60^\circ))\bigr)=64\bigl(\cos(-360^\circ)+i\sin(-360^\circ)\bigr)=64(1+0i)=64.$$
+    (2) 先把分子與分母的底數化為極式：
+    $$1+i=\sqrt{2}(\cos45^\circ+i\sin45^\circ),\qquad \sqrt{3}+i=2(\cos30^\circ+i\sin30^\circ).$$
+    各自套用棣美弗定理：
+    $$(1+i)^{10}=(\sqrt{2})^{10}(\cos450^\circ+i\sin450^\circ)=32(\cos90^\circ+i\sin90^\circ),$$
+    $$(\sqrt{3}+i)^8=2^8(\cos240^\circ+i\sin240^\circ)=256(\cos240^\circ+i\sin240^\circ).$$
+    再做極式除法（模相除、角相減）：
+    $$\frac{(1+i)^{10}}{(\sqrt{3}+i)^8}=\frac{32}{256}\bigl(\cos(90^\circ-240^\circ)+i\sin(90^\circ-240^\circ)\bigr)=\frac{1}{8}\bigl(\cos(-150^\circ)+i\sin(-150^\circ)\bigr).$$
+    因為 $-150^\circ$ 與 $210^\circ$ 同界，$\cos210^\circ=-\dfrac{\sqrt{3}}{2}$、$\sin210^\circ=-\dfrac{1}{2}$，所以：
+    $$\frac{1}{8}\left(-\frac{\sqrt{3}}{2}-\frac{1}{2}i\right)=-\frac{\sqrt{3}}{16}-\frac{1}{16}i.$$
+    <strong>答：</strong>(1) $64$　(2) $-\dfrac{\sqrt{3}}{16}-\dfrac{1}{16}i$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（進階：最小次方條件與推導三倍角公式）</span>
+  (1) 求最小的正整數 $n$，使得 $\left(\dfrac{\sqrt{3}+i}{2}\right)^n$ 為負實數。<br>
+  (2) 利用棣美弗定理與二項式展開，推導三倍角公式 $\cos3\theta$ 與 $\sin3\theta$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>(1) 「複數是負實數」在複數平面上就是「落在負實軸上」，代表輻角與 $180^\circ$ 同界！(2) 把 $(\cos\theta+i\sin\theta)^3$ 一邊用棣美弗定理寫成 $\cos3\theta+i\sin3\theta$，另一邊用立方公式展開，再比較實部與虛部！<br>
+    (1) 化底數為極式：$\dfrac{\sqrt{3}+i}{2}=\cos30^\circ+i\sin30^\circ$。由棣美弗定理：
+    $$\left(\frac{\sqrt{3}+i}{2}\right)^n=\cos(30^\circ n)+i\sin(30^\circ n).$$
+    要使它為<strong>負實數</strong>，必須滿足 $\cos(30^\circ n)=-1$ 且 $\sin(30^\circ n)=0$，亦即角度落在負實軸：
+    $$30^\circ n=180^\circ+360^\circ k\ (k\in\mathbb{Z}) \implies n=6+12k.$$
+    取 $k=0$ 得最小正整數 $n=6$（此時值為 $-1$）。<br>
+    (2) 一方面，由棣美弗定理：$(\cos\theta+i\sin\theta)^3=\cos3\theta+i\sin3\theta$。<br>
+    另一方面，由立方和展開 $(a+b)^3=a^3+3a^2b+3ab^2+b^3$，並記住 $i^2=-1,\,i^3=-i$：
+    $$\begin{aligned}
+    (\cos\theta+i\sin\theta)^3 &= \cos^3\theta+3\cos^2\theta(i\sin\theta)+3\cos\theta(i\sin\theta)^2+(i\sin\theta)^3\\
+    &= (\cos^3\theta-3\cos\theta\sin^2\theta)+i(3\cos^2\theta\sin\theta-\sin^3\theta).
+    \end{aligned}$$
+    比較等號兩邊的實部與虛部，再利用 $\sin^2\theta=1-\cos^2\theta$ 與 $\cos^2\theta=1-\sin^2\theta$ 統一函數：
+    $$\cos3\theta=\cos^3\theta-3\cos\theta(1-\cos^2\theta)=4\cos^3\theta-3\cos\theta,$$
+    $$\sin3\theta=3(1-\sin^2\theta)\sin\theta-\sin^3\theta=3\sin\theta-4\sin^3\theta.$$
+    <strong>答：</strong>(1) $n=6$　(2) $\cos3\theta=4\cos^3\theta-3\cos\theta$，$\sin3\theta=3\sin\theta-4\sin^3\theta$。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🌟 延伸　歐拉公式 $e^{i\theta}=\cos\theta+i\sin\theta$ 與「數學最美恆等式」</span>
+  你是否覺得極式乘法 $f(\theta_1)f(\theta_2)=f(\theta_1+\theta_2)$ 以及棣美弗定理 $[f(\theta)]^n=f(n\theta)$（其中 $f(\theta)=\cos\theta+i\sin\theta$）跟高二學過的<strong>指數律 $a^{\theta_1}a^{\theta_2}=a^{\theta_1+\theta_2}$</strong> 長得一模一樣？這絕非巧合！十八世紀數學家歐拉（Euler）透過無窮級數（泰勒展開，大學微積分會學到）發現了貫通指數與三角函數的<strong>歐拉公式</strong>（$\theta$ 採弧度）：
+  $$e^{i\theta}=\cos\theta+i\sin\theta.$$
+  於是任何非零複數的極式都能精簡地寫成指數形式 $z=re^{i\theta}$！在此記法下：
+  <ul>
+    <li>乘法公式變成指數律：$r_1e^{i\theta_1}\cdot r_2e^{i\theta_2}=r_1r_2e^{i(\theta_1+\theta_2)}$；</li>
+    <li>棣美弗定理變成次方律：$(e^{i\theta})^n=e^{in\theta}$；</li>
+    <li>代入 $\theta=\pi$，就誕生了被譽為「數學最美恆等式」的<strong>歐拉恆等式</strong>（把數學五大常數 $e,i,\pi,1,0$ 連在一起）：
+      $$e^{i\pi}+1=0.$$
+    </li>
+    <li>將 $e^{i\theta}=\cos\theta+i\sin\theta$ 與 $e^{-i\theta}=\cos\theta-i\sin\theta$ 相加與相減，還能反過來用指數寫出三角函數：
+      $$\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}{2},\qquad \sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}.$$
+    </li>
+  </ul>
+  <strong>延伸例題</strong>：利用歐拉公式證明降次恆等式 $\cos^3\theta=\dfrac{3}{4}\cos\theta+\dfrac{1}{4}\cos3\theta$。（這在將來微積分算 $\int\cos^3\theta\,d\theta$ 時非常實用！）
+  <details><summary>看詳解</summary><div>
+    將 $\cos\theta=\dfrac{e^{i\theta}+e^{-i\theta}}{2}$ 取三次方展開：
+    $$\begin{aligned}
+    \cos^3\theta &= \left(\frac{e^{i\theta}+e^{-i\theta}}{2}\right)^3=\frac{e^{i3\theta}+3e^{i2\theta}e^{-i\theta}+3e^{i\theta}e^{-i2\theta}+e^{-i3\theta}}{8}\\
+    &= \frac{(e^{i3\theta}+e^{-i3\theta})+3(e^{i\theta}+e^{-i\theta})}{8}\\
+    &= \frac{1}{4}\left(\frac{e^{i3\theta}+e^{-i3\theta}}{2}\right)+\frac{3}{4}\left(\frac{e^{i\theta}+e^{-i\theta}}{2}\right)=\frac{1}{4}\cos3\theta+\frac{3}{4}\cos\theta.
+    \end{aligned}$$
+    不需要死背積化和差，只要會二項式展開，任何 $\cos^n\theta$ 或 $\sin^n\theta$ 都能輕鬆降次！
+  </div></details>
+</div>
+
+<!-- ============ 七 ============ -->
+<h2>七、複數的 $n$ 次方根與單位圓上的正 $n$ 邊形</h2>
+<p>我們已經會算複數的 $n$ 次方，現在倒過來問：給定一個非零複數 $w$ 與正整數 $n$，方程式 $z^n=w$ 有哪些複數解？舉例來說，在實數裡 $z^3=1$ 只有 $z=1$ 一個解，但代數基本定理預告了它應該有 $3$ 個複數根；$z^6=1$ 應該有 $6$ 個複數根。它們全部藏在圓周上，而且排得整整齊齊！</p>
+
+<div class="box thm">
+  <span class="label">定理　複數的 $n$ 次方根公式</span>
+  設非零複數 $w=r(\cos\phi+i\sin\phi)$（$r &gt; 0$），$n$ 為正整數，則方程式 $z^n=w$ 在複數中恰有 <strong>$n$ 個相異根</strong>（稱為 $w$ 的 $n$ 次方根）：
+  $$z_k=\sqrt[n]{r}\left(\cos\frac{\phi+2k\pi}{n}+i\sin\frac{\phi+2k\pi}{n}\right),\qquad k=0,1,2,\dots,n-1.$$
+  （若用角度制，則是 $\dfrac{\phi+360^\circ k}{n}$，$k=0,1,\dots,n-1$。）<br>
+  <strong>幾何意義</strong>：這 $n$ 個根全部落在以原點為圓心、半徑為 $\sqrt[n]{r}$ 的圓上，將圓周等分為 $n$ 等分（相鄰兩根輻角差皆為 $\dfrac{2\pi}{n}=\dfrac{360^\circ}{n}$）。當 $n\ge 3$ 時，依序連接這 $n$ 個點恰好形成一個<strong>圓內接正 $n$ 邊形</strong>。
+</div>
+
+<div class="box why">
+  <span class="label">推導　$n$ 次方根公式怎麼來？為什麼 $k$ 只取 $0$ 到 $n-1$ 就剛好不重不漏？</span>
+  設所求根的極式為 $z=\rho(\cos\theta+i\sin\theta)$（$\rho &gt; 0$），代入 $z^n=w$ 並套用棣美弗定理：
+  $$\rho^n\bigl(\cos(n\theta)+i\sin(n\theta)\bigr)=r(\cos\phi+i\sin\phi).$$
+  兩個極式相等，必須滿足兩件事：
+  <ol>
+    <li><strong>模相等</strong>：$\rho^n=r$。因為 $\rho,r$ 都是正實數，所以唯一解為正實數 $n$ 次方根 $\rho=\sqrt[n]{r}$。</li>
+    <li><strong>輻角為同界角</strong>：$n\theta$ 與 $\phi$ 差 $2\pi$ 的整數倍，即
+      $$n\theta=\phi+2k\pi\ (k\in\mathbb{Z}) \implies \theta=\frac{\phi+2k\pi}{n}.$$
+    </li>
+  </ol>
+  <strong>為什麼只要代 $k=0,1,2,\dots,n-1$ 就夠了？</strong><br>
+  觀察這 $n$ 個角度：相鄰兩個相差 $\dfrac{2\pi}{n}$，從 $k=0$ 到 $k=n-1$ 總跨度為 $\dfrac{2(n-1)\pi}{n} &lt; 2\pi$，因此這 $n$ 個角兩兩不可能同界，給出 $n$ 個<strong>互異</strong>的複數根。而一旦代入 $k=n$（或任何其他整數 $k=qn+r$），角度變成 $\dfrac{\phi+2n\pi}{n}=\dfrac{\phi}{n}+2\pi$，剛好繞完一整圈回到 $k=0$ 的同界角！所以 $k=0,1,\dots,n-1$ 給出不多不少、剛剛好 $n$ 個相異根，與代數基本定理完美吻合！
+</div>
+
+<p>在所有 $n$ 次方根中，最重要也最常考的特例就是 $w=1=\cos0+i\sin0$ 的情形——<strong>$1$ 的 $n$ 次方根（單位根，roots of unity）</strong>。</p>
+
+<div class="box thm">
+  <span class="label">性質　$1$ 的 $n$ 次方根（單位根）與 $\omega$ 的核心公式</span>
+  設 $\omega=\cos\dfrac{2\pi}{n}+i\sin\dfrac{2\pi}{n}$（$n\ge 2$），則方程式 $z^n=1$ 的 $n$ 個根由棣美弗定理可簡潔寫成：
+  $$1,\ \omega,\ \omega^2,\ \omega^3,\ \dots,\ \omega^{n-1}.$$
+  它們滿足下列極重要的代數與幾何性質：
+  <ol>
+    <li><strong>週期與共軛</strong>：$\omega^n=1$；對任意 $k$，$|\omega^k|=1$ 且 $\overline{\omega^k}=\omega^{-k}=\omega^{n-k}$。</li>
+    <li><strong>因式分解</strong>：
+      $$z^n-1=(z-1)(z-\omega)(z-\omega^2)\cdots(z-\omega^{n-1}).$$
+      兩邊同除以 $(z-1)$（在 $z\ne 1$ 時，並以多項式恆等式延拓至 $z=1$），得到超級好用的恆等式：
+      $$z^{n-1}+z^{n-2}+\cdots+z+1=(z-\omega)(z-\omega^2)\cdots(z-\omega^{n-1}).$$
+    </li>
+    <li><strong>所有單位根之和為 $0$</strong>：由韋達定理（$z^{n-1}$ 項係數為 $0$）或等比級數和得
+      $$1+\omega+\omega^2+\cdots+\omega^{n-1}=0.$$
+      （幾何意義：正 $n$ 邊形 $n$ 個頂點的重心剛好在原點！）</li>
+    <li><strong>最常考特例：$1$ 的三次方根</strong>（$z^3=1$）：三個根為 $1,\,\omega,\,\omega^2$，其中 $\omega=\cos120^\circ+i\sin120^\circ=\dfrac{-1+\sqrt{3}\,i}{2}$，$\omega^2=\bar\omega=\dfrac{-1-\sqrt{3}\,i}{2}$，且滿足
+      $$\omega^3=1,\qquad 1+\omega+\omega^2=0.$$
+    </li>
+  </ol>
+</div>
+
+<svg width="500" height="340" viewBox="0 0 500 340" role="img" aria-label="複數平面單位圓上 1 的 6 次方根：六個根 1、ω、ω²、-1、ω⁴、ω⁵ 構成單位圓內接正六邊形，相鄰兩根夾角 60 度">
+  <!-- Axes (center 250,170; R=115) -->
+  <line x1="45" y1="170" x2="445" y2="170" stroke="#1f2933" stroke-width="1.4"/>
+  <polygon points="445,170 435,165 435,175" fill="#1f2933"/>
+  <line x1="250" y1="325" x2="250" y2="18" stroke="#1f2933" stroke-width="1.4"/>
+  <polygon points="250,18 245,28 255,28" fill="#1f2933"/>
+  <text x="452" y="175" font-size="13" fill="#1f2933">實軸</text>
+  <text x="258" y="25" font-size="13" fill="#1f2933">虛軸</text>
+  <text x="238" y="185" font-size="12" fill="#5f6b7a">O</text>
+  <!-- Unit circle -->
+  <circle cx="250" cy="170" r="115" fill="none" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <!-- Regular hexagon -->
+  <polygon points="365.0,170.0 307.5,70.4 192.5,70.4 135.0,170.0 192.5,269.6 307.5,269.6" fill="#eaf2fb" fill-opacity="0.45" stroke="#2f5d8a" stroke-width="2"/>
+  <!-- Radii -->
+  <g stroke="#2f5d8a" stroke-width="1.2" stroke-dasharray="3,3">
+    <line x1="250" y1="170" x2="307.5" y2="70.4"/>
+    <line x1="250" y1="170" x2="192.5" y2="70.4"/>
+    <line x1="250" y1="170" x2="192.5" y2="269.6"/>
+    <line x1="250" y1="170" x2="307.5" y2="269.6"/>
+  </g>
+  <!-- 60 deg angle arc -->
+  <path d="M 286.0,170.0 A 36,36 0 0,0 268.0,138.8" fill="none" stroke="#c05621" stroke-width="1.8"/>
+  <text x="287" y="153" font-size="12" font-weight="600" fill="#c05621">60°</text>
+  <!-- 6 Vertices -->
+  <circle cx="365.0" cy="170.0" r="5" fill="#2f5d8a"/>
+  <circle cx="307.5" cy="70.4" r="5" fill="#2f5d8a"/>
+  <circle cx="192.5" cy="70.4" r="5" fill="#2f5d8a"/>
+  <circle cx="135.0" cy="170.0" r="5" fill="#2f5d8a"/>
+  <circle cx="192.5" cy="269.6" r="5" fill="#2f5d8a"/>
+  <circle cx="307.5" cy="269.6" r="5" fill="#2f5d8a"/>
+  <!-- Labels (left side anchored end, right side anchored start) -->
+  <text x="375" y="164" font-size="13" font-weight="600" fill="#2f5d8a">ω⁰ = 1</text>
+  <text x="317" y="64" font-size="13" font-weight="600" fill="#2f5d8a">ω = ½ + (√3/2)i</text>
+  <text x="182" y="64" font-size="13" font-weight="600" fill="#2f5d8a" text-anchor="end">ω² = −½ + (√3/2)i</text>
+  <text x="125" y="164" font-size="13" font-weight="600" fill="#2f5d8a" text-anchor="end">ω³ = −1</text>
+  <text x="182" y="290" font-size="13" font-weight="600" fill="#2f5d8a" text-anchor="end">ω⁴ = −½ − (√3/2)i</text>
+  <text x="317" y="290" font-size="13" font-weight="600" fill="#2f5d8a">ω⁵ = ½ − (√3/2)i</text>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 14（基本：求複數的三次方根與所圍三角形面積）</span>
+  求方程式 $z^3=-8i$ 的所有複數根，並求這三個根在複數平面上所圍三角形的面積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>解 $z^n=w$ 的標準流程：① 把右邊 $w$ 化成標準極式；② 模開 $n$ 次方根，輻角除以 $n$ 得到第一個根 $z_0$；③ 依序每次加上 $\dfrac{360^\circ}{n}$ 找齊全部 $n$ 個根！<br>
+    <strong>步驟一（右式化極式）</strong>：$-8i$ 在負虛軸上，所以
+    $$-8i=8(\cos270^\circ+i\sin270^\circ).$$
+    <strong>步驟二（套用 $n$ 次方根公式，$n=3$）</strong>：模為 $\sqrt[3]{8}=2$，輻角為 $\dfrac{270^\circ+360^\circ k}{3}=90^\circ+120^\circ k$（$k=0,1,2$）：
+    <ul>
+      <li>$k=0$：$z_0=2(\cos90^\circ+i\sin90^\circ)=2i$。</li>
+      <li>$k=1$：$z_1=2(\cos210^\circ+i\sin210^\circ)=2\left(-\dfrac{\sqrt{3}}{2}-\dfrac{1}{2}i\right)=-\sqrt{3}-i$。</li>
+      <li>$k=2$：$z_2=2(\cos330^\circ+i\sin330^\circ)=2\left(\dfrac{\sqrt{3}}{2}-\dfrac{1}{2}i\right)=\sqrt{3}-i$。</li>
+    </ul>
+    <em>驗算：</em>$(2i)^3=8i^3=-8i$；$(\sqrt{3}-i)^3=3\sqrt{3}-9i+3\sqrt{3}i^2-i^3=3\sqrt{3}-9i-3\sqrt{3}+i=-8i$ ✓。<br>
+    <strong>步驟三（算正三角形面積）</strong>：這三個根將半徑 $R=2$ 的圓三等分，構成圓內接正三角形，圓心把正三角形分成三個頂角為 $120^\circ$、腰長為 $R=2$ 的等腰三角形：
+    $$\text{面積}=3\times\left(\frac{1}{2}\cdot R^2\sin120^\circ\right)=3\times\frac{1}{2}\times 4\times\frac{\sqrt{3}}{2}=3\sqrt{3}.$$
+    （也可先求邊長 $a=|z_2-z_1|=2\sqrt{3}$，代入正三角形面積 $\dfrac{\sqrt{3}}{4}a^2=\dfrac{\sqrt{3}}{4}\times 12=3\sqrt{3}$，完全一致！）<br>
+    <strong>答：</strong>三根為 $2i,\ -\sqrt{3}-i,\ \sqrt{3}-i$；所圍三角形面積為 $3\sqrt{3}$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15（進階：單位根 $\omega$ 的降次化簡與正五邊形弦長乘積）</span>
+  (1) 設 $\omega$ 是方程式 $x^3=1$ 的一個虛根，求 $(1-\omega+\omega^2)(1+\omega-\omega^2)$ 與 $\omega^{100}+\omega^{200}$ 的值。<br>
+  (2) 設方程式 $z^5=1$ 的五個複數根為 $1,\omega,\omega^2,\omega^3,\omega^4$，在複數平面上依序對應單位圓上的五個頂點 $A_0,A_1,A_2,A_3,A_4$。求從 $A_0$ 出發的四條弦長乘積 $\overline{A_0A_1}\cdot\overline{A_0A_2}\cdot\overline{A_0A_3}\cdot\overline{A_0A_4}$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>(1) 看到三次單位虛根 $\omega$，千萬別把 $\dfrac{-1+\sqrt{3}i}{2}$ 硬代入！永遠先用兩大神器：<strong>$\omega^3=1$（降次）</strong>與<strong>$1+\omega+\omega^2=0$（兩項換一項）</strong>！(2) 看到「單位圓內接正 $n$ 邊形從同一頂點出發的弦長乘積」，立刻聯想 $z^n-1$ 除以 $(z-1)$ 的因式分解恆等式！<br>
+    (1) 由 $1+\omega+\omega^2=0$ 可得 $1+\omega^2=-\omega$ 且 $1+\omega=-\omega^2$，代入第一式：
+    $$(1-\omega+\omega^2)(1+\omega-\omega^2)=(-\omega-\omega)(-\omega^2-\omega^2)=(-2\omega)(-2\omega^2)=4\omega^3=4\times 1=4.$$
+    第二式利用 $\omega^3=1$，把指數除以 $3$ 取餘數（$100=3\times 33+1$，$200=3\times 66+2$）：
+    $$\omega^{100}+\omega^{200}=\omega^1+\omega^2=-1.$$
+    (2) 頂點 $A_0$ 對應 $1$，$A_k$ 對應 $\omega^k$（$k=1,2,3,4$），因此弦長 $\overline{A_0A_k}=|1-\omega^k|$。所求乘積即為：
+    $$\overline{A_0A_1}\cdot\overline{A_0A_2}\cdot\overline{A_0A_3}\cdot\overline{A_0A_4}=|1-\omega||1-\omega^2||1-\omega^3||1-\omega^4|=\bigl|(1-\omega)(1-\omega^2)(1-\omega^3)(1-\omega^4)\bigr|.$$
+    另一方面，由因式分解
+    $$z^5-1=(z-1)(z-\omega)(z-\omega^2)(z-\omega^3)(z-\omega^4),$$
+    兩邊同除以 $(z-1)$ 得恆等式：
+    $$z^4+z^3+z^2+z+1=(z-\omega)(z-\omega^2)(z-\omega^3)(z-\omega^4).$$
+    將 $z=1$ 代入此恆等式，左邊 $=1+1+1+1+1=5$，右邊 $=(1-\omega)(1-\omega^2)(1-\omega^3)(1-\omega^4)$！兩邊取絕對值即得所求乘積 $=|5|=5$！<br>
+    <em>驚喜推廣：</em>同樣的方法證明了，單位圓內接正 $n$ 邊形從任一頂點到其餘 $n-1$ 個頂點的距離乘積永遠等於 $n$！<br>
+    <strong>答：</strong>(1) $4$；$-1$　(2) $5$。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🌟 延伸　用五次單位根求 $\cos72^\circ$ 與 $\cos144^\circ$ 的精確值</span>
+  高中三角函數裡常用黃金三角形（$36^\circ\text{--}72^\circ\text{--}72^\circ$）求 $\cos72^\circ$，其實用本課的五次單位根也能純代數一步解出，而且把黃金比例 $\dfrac{1+\sqrt{5}}{2}$ 與複數完美連結起來！<br>
+  <strong>延伸例題</strong>：設 $\omega=\cos72^\circ+i\sin72^\circ$（即 $z^5=1$ 的五次單位根），利用 $1+\omega+\omega^2+\omega^3+\omega^4=0$ 求出 $\cos72^\circ$ 與 $\cos144^\circ$ 的精確值。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>觀察共軛配對——$\omega^4=\bar\omega=\cos72^\circ-i\sin72^\circ$，所以 $\omega+\omega^4=2\cos72^\circ$！同理 $\omega^2+\omega^3=2\cos144^\circ$！<br>
+    令 $t=\omega+\omega^4=2\cos72^\circ$，算一下 $t^2$（善用 $\omega^5=1$）：
+    $$t^2=(\omega+\omega^4)^2=\omega^2+2\omega^5+\omega^8=\omega^2+2+\omega^3.$$
+    再把 $1+\omega+\omega^2+\omega^3+\omega^4=0$ 改寫成 $(\omega^2+\omega^3)+(\omega+\omega^4)+1=0$，並把 $\omega^2+\omega^3=t^2-2$ 與 $\omega+\omega^4=t$ 代入：
+    $$(t^2-2)+t+1=0 \implies t^2+t-1=0.$$
+    解此一元二次方程式得 $t=\dfrac{-1\pm\sqrt{5}}{2}$。<br>
+    因為 $72^\circ$ 在第一象限，$\cos72^\circ &gt; 0$，所以 $t=2\cos72^\circ &gt; 0$，取正根 $t=\dfrac{\sqrt{5}-1}{2}$，故
+    $$\cos72^\circ=\frac{\sqrt{5}-1}{4}.$$
+    而另一根正好對應 $\omega^2+\omega^3=2\cos144^\circ=-1-t=\dfrac{-\sqrt{5}-1}{2}$，故
+    $$\cos144^\circ=\frac{-\sqrt{5}-1}{4}\quad\left(\text{由此也立得 }\cos36^\circ=-\cos144^\circ=\frac{\sqrt{5}+1}{4}\right).$$
+    <strong>答：</strong>$\cos72^\circ=\dfrac{\sqrt{5}-1}{4}$，$\cos144^\circ=\dfrac{-\sqrt{5}-1}{4}$。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（極式、棣美弗定理與 $n$ 次方根篇）</span>
+  <ul>
+    <li><strong>沒化成標準極式就直接套乘除或棣美弗定理</strong>：例如把 $\bigl(\cos30^\circ-i\sin30^\circ\bigr)^4$ 誤寫成 $\cos120^\circ+i\sin120^\circ$，或把 $\bigl(\sin20^\circ+i\cos20^\circ\bigr)^3$ 誤寫成 $\sin60^\circ+i\cos60^\circ$。務必先化成 $r(\cos\theta+i\sin\theta)$（$r &gt; 0$、前 $\cos$ 後 $\sin$、中間為 $+$）再動手！</li>
+    <li><strong>求主輻角時忘記判斷象限</strong>：例如求 $-1-\sqrt{3}\,i$ 的主輻角，光看 $\tan\theta=\dfrac{-\sqrt{3}}{-1}=\sqrt{3}$ 就誤答 $60^\circ$。其實 $(-1,-\sqrt{3})$ 在<strong>第三象限</strong>，正確主輻角是 $240^\circ$！</li>
+    <li><strong>求 $n$ 次方根時漏掉 $2k\pi$ 導致只剩一個根</strong>：例如解 $z^3=8$ 只寫 $z=2$，忘記加上 $360^\circ k$ 再除以 $3$，漏掉了 $-1\pm\sqrt{3}\,i$ 兩個虛根。記住：非零複數的 $n$ 次方根永遠有 <strong>$n$ 個</strong>！</li>
+    <li><strong>忘記 $z=0$ 沒有極式輻角</strong>：當 $r=0$ 時，$\theta$ 沒有定義，不能說 $0$ 的主輻角是 $0^\circ$。</li>
+  </ul>
+</div>
+
+<!-- ============ 八 ============ -->
+<h2>八、隨堂練習</h2>
+<ol class="practice">
+  <li>計算 $i^{2025}+i^{2026}+\dfrac{3+4i}{1-2i}$，並以標準式 $a+bi$ 表示。<div class="answer-space"></div></li>
+  <li>設 $a$ 為實數，若複數 $z=\dfrac{a+2i}{1+i}$ 為實數，求 $a$ 與 $z$ 的值。<div class="answer-space"></div></li>
+  <li>在複數範圍內解一元二次方程式 $x^2+6x+13=0$。<div class="answer-space"></div></li>
+  <li>求 $\left|\dfrac{(3-4i)^2(1+i)^4}{12+5i}\right|$ 的值。<div class="answer-space"></div></li>
+  <li>將下列各複數化為標準極式（主輻角取 $0^\circ\le\theta &lt; 360^\circ$）：<br>
+    (1) $-\sqrt{3}+i$　　　(2) $4(\sin50^\circ+i\cos50^\circ)$<div class="answer-space"></div></li>
+  <li>設 $z_1=6(\cos110^\circ+i\sin110^\circ)$，$z_2=2(\cos50^\circ+i\sin50^\circ)$，求 $z_1z_2$ 的極式與 $\dfrac{z_1}{z_2}$ 的標準式。<div class="answer-space"></div></li>
+  <li>計算 $(1-i)^8$ 的值。<div class="answer-space"></div></li>
+  <li>求方程式 $z^4=-16$ 的所有複數根（以標準式表示）。<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案</summary><div>
+  1. $i^{2025}=i^{4\times506+1}=i$，$i^{2026}=-1$；$\dfrac{(3+4i)(1+2i)}{1^2+2^2}=\dfrac{-5+10i}{5}=-1+2i$。總和 $=i-1+(-1+2i)=-2+3i$。<br>
+  2. $z=\dfrac{(a+2i)(1-i)}{2}=\dfrac{(a+2)+(2-a)i}{2}$。為實數 $\iff$ 虛部 $2-a=0 \implies a=2$，此時 $z=\dfrac{2+2}{2}=2$。<br>
+  3. 配方 $(x+3)^2+4=0 \implies x+3=\pm 2i \implies x=-3+2i$ 或 $-3-2i$。<br>
+  4. 拆絕對值：$\dfrac{|3-4i|^2|1+i|^4}{|12+5i|}=\dfrac{5^2\cdot(\sqrt{2})^4}{13}=\dfrac{25\times 4}{13}=\dfrac{100}{13}$。<br>
+  5. (1) $r=\sqrt{3+1}=2$，點 $(-\sqrt{3},1)$ 在第二象限，參考角 $30^\circ$，主輻角 $150^\circ$，得 $2(\cos150^\circ+i\sin150^\circ)$。<br>
+     (2) 利用餘角 $\sin50^\circ=\cos40^\circ$、$\cos50^\circ=\sin40^\circ$，得 $4(\cos40^\circ+i\sin40^\circ)$。<br>
+  6. $z_1z_2=12(\cos160^\circ+i\sin160^\circ)$；$\dfrac{z_1}{z_2}=3(\cos60^\circ+i\sin60^\circ)=3\left(\dfrac{1}{2}+\dfrac{\sqrt{3}}{2}i\right)=\dfrac{3}{2}+\dfrac{3\sqrt{3}}{2}i$。<br>
+  7. $1-i=\sqrt{2}(\cos315^\circ+i\sin315^\circ)$，故 $(1-i)^8=(\sqrt{2})^8(\cos2520^\circ+i\sin2520^\circ)=16(\cos0^\circ+i\sin0^\circ)=16$。（亦可直接算 $[(1-i)^2]^4=(-2i)^4=16$。）<br>
+  8. $-16=16(\cos180^\circ+i\sin180^\circ)$，模為 $\sqrt[4]{16}=2$，輻角為 $\dfrac{180^\circ+360^\circ k}{4}=45^\circ+90^\circ k$（$k=0,1,2,3$），即 $45^\circ,135^\circ,225^\circ,315^\circ$。四根為 $\sqrt{2}+\sqrt{2}\,i$、$-\sqrt{2}+\sqrt{2}\,i$、$-\sqrt{2}-\sqrt{2}\,i$、$\sqrt{2}-\sqrt{2}\,i$。
+</div></details>
+
+<!-- ============ 九 ============ -->
+<h2>九、課後習題</h2>
+<p><strong>基礎題</strong></p>
+<ol class="practice">
+  <li>計算 $(2-3i)^2-\dfrac{5+i}{1+i}+\sqrt{-9}\cdot\sqrt{-16}$，並以標準式表示。</li>
+  <li>求滿足 $(1+i)z+(2-i)\bar z=8+i$ 的複數 $z$。</li>
+  <li>在複數範圍內解方程式 $2x^2-4x+5=0$，並驗證兩根之和與兩根之積是否符合根與係數關係。</li>
+  <li>設 $z_1=-\sqrt{3}+i$、$z_2=1+\sqrt{3}\,i$，先將 $z_1,z_2$ 化為極式，再求 $z_1z_2$ 與 $\dfrac{z_1}{z_2}$ 的極式及標準式。</li>
+  <li>利用棣美弗定理計算：(1) $(1+i)^{12}$　　(2) $\left(\dfrac{1-\sqrt{3}\,i}{2}\right)^9$。</li>
+</ol>
+
+<p><strong>進階題</strong></p>
+<ol class="practice" start="6">
+  <li>已知 $2-i$ 是實係數三次方程式 $x^3+ax^2+bx+10=0$ 的一根，求實數 $a,b$ 及此方程式的所有根。</li>
+  <li>設複數 $z$ 滿足 $|z-(5-12i)|=3$，求 $|z-(1-9i)|$ 的最大值與最小值。（提示：先在複數平面上詮釋其幾何意義！）</li>
+  <li>複數平面上，已知正方形 $ABCD$ 的頂點依<strong>逆時針</strong>順序排列，其中 $A(-1+i)$、$B(2+3i)$，求頂點 $C$ 與 $D$ 所對應的複數。</li>
+  <li>求最小的正整數 $n$，使得 $(\sqrt{3}+i)^n$ 分別為：(1) 正實數；(2) 純虛數。</li>
+  <li>求方程式 $z^4=-8+8\sqrt{3}\,i$ 的所有複數根，並求這四個根在複數平面上所圍四邊形的面積。</li>
+  <li>設 $\omega=\dfrac{-1+\sqrt{3}\,i}{2}$（$1$ 的三次方虛根），求下列各式的值：<br>
+    (1) $(1+\omega)^5+(1+\omega^2)^5$　　　(2) $1+2\omega+3\omega^2+4\omega^3+5\omega^4+6\omega^5$</li>
+</ol>
+
+<p><strong>挑戰題</strong></p>
+<ol class="practice" start="12">
+  <li>(1) 利用 $|w|^2=w\bar w$ 證明<strong>平行四邊形恆等式</strong>：對任意複數 $z_1,z_2$，
+    $$|z_1+z_2|^2+|z_1-z_2|^2=2\bigl(|z_1|^2+|z_2|^2\bigr).$$
+    (2) 若 $|z_1|=|z_2|=2$ 且 $|z_1+z_2|=2\sqrt{3}$，求 $|z_1-z_2|$ 與 $\operatorname{Re}(z_1\bar z_2)$。</li>
+  <li>設方程式 $z^6=1$ 的六個複數根為 $1,\,\omega,\,\omega^2,\,\omega^3,\,\omega^4,\,\omega^5$，求乘積
+    $$(2-\omega)(2-\omega^2)(2-\omega^3)(2-\omega^4)(2-\omega^5)$$
+    的值。（提示：利用 $z^6-1$ 的因式分解！）</li>
+  <li>設 $\omega=\cos\dfrac{2\pi}{7}+i\sin\dfrac{2\pi}{7}$ 為 $z^7=1$ 的複數根，利用 $1+\omega+\omega^2+\cdots+\omega^6=0$ 證明：
+    $$\cos\frac{2\pi}{7}+\cos\frac{4\pi}{7}+\cos\frac{6\pi}{7}=-\frac{1}{2}.$$</li>
+  <li>設複數 $z=x+yi$（$x,y\in\mathbb{R}$）滿足 $|z-2|=2|z+1|$，證明點 $z$ 在複數平面上的軌跡為一個圓（阿波羅尼斯圓），並求此圓的圓心坐標與半徑。</li>
+</ol>
+<details><summary>課後習題答案</summary><div>
+  1. $(2-3i)^2=4-12i+9i^2=-5-12i$；$\dfrac{(5+i)(1-i)}{2}=\dfrac{6-4i}{2}=3-2i$；$\sqrt{-9}\cdot\sqrt{-16}=(3i)(4i)=-12$。原式 $=(-5-12i)-(3-2i)-12=-20-10i$。<br>
+  2. 設 $z=x+yi$（$x,y\in\mathbb{R}$），展開 $(1+i)(x+yi)+(2-i)(x-yi)=\bigl((x-y)+(2x-y)\bigr)+\bigl((x+y)+(-x-2y)\bigr)i=(3x-2y)-yi=8+i$。比較實部虛部得 $-y=1\implies y=-1$，代入 $3x-2(-1)=8\implies x=2$，故 $z=2-i$。<br>
+  3. 判別式 $\Delta=(-4)^2-4(2)(5)=-24$，故 $x=\dfrac{4\pm\sqrt{24}\,i}{4}=1\pm\dfrac{\sqrt{6}}{2}i$。驗算：兩根和 $=2=-\dfrac{-4}{2}$ ✓；兩根積 $=1^2+\left(\dfrac{\sqrt{6}}{2}\right)^2=1+\dfrac{3}{2}=\dfrac{5}{2}$ ✓。<br>
+  4. $z_1=2(\cos150^\circ+i\sin150^\circ)$，$z_2=2(\cos60^\circ+i\sin60^\circ)$。<br>
+     $z_1z_2=4(\cos210^\circ+i\sin210^\circ)=4\left(-\dfrac{\sqrt{3}}{2}-\dfrac{1}{2}i\right)=-2\sqrt{3}-2i$；<br>
+     $\dfrac{z_1}{z_2}=\dfrac{2}{2}(\cos90^\circ+i\sin90^\circ)=\cos90^\circ+i\sin90^\circ=i$。<br>
+  5. (1) $1+i=\sqrt{2}(\cos45^\circ+i\sin45^\circ)$，$(1+i)^{12}=(\sqrt{2})^{12}(\cos540^\circ+i\sin540^\circ)=64(\cos180^\circ+i\sin180^\circ)=-64$。<br>
+     (2) $\dfrac{1-\sqrt{3}\,i}{2}=\cos300^\circ+i\sin300^\circ$（亦可用 $-60^\circ$），九次方得 $\cos(-540^\circ)+i\sin(-540^\circ)=\cos180^\circ+i\sin180^\circ=-1$。<br>
+  6. 實係數方程式，由虛根成對得另一根為 $2+i$。兩虛根乘積為 $(2-i)(2+i)=5$，二次因式為 $x^2-4x+5$。設實根為 $r$，由常數項 $(-r)\cdot 5=10\implies r=-2$。展開 $(x+2)(x^2-4x+5)=x^3-2x^2-3x+10$，故 $a=-2,\,b=-3$，三根為 $-2,\,2+i,\,2-i$。<br>
+  7. $|z-(5-12i)|=3$ 是圓心 $C(5,-12)$、半徑 $r=3$ 的圓；$|z-(1-9i)|$ 是圓上點到定點 $P(1,-9)$ 的距離。圓心距 $\overline{CP}=\sqrt{(5-1)^2+(-12+9)^2}=\sqrt{16+9}=5 &gt; 3$（$P$ 在圓外），故最大值 $=5+3=8$，最小值 $=5-3=2$。<br>
+  8. 邊向量 $z_B-z_A=(2+3i)-(-1+i)=3+2i$。逆時針旋轉 $90^\circ$（乘 $i$）得 $z_D-z_A=i(3+2i)=-2+3i$。故 $z_D=(-1+i)+(-2+3i)=-3+4i$；$z_C=z_B+(-2+3i)=(2+3i)+(-2+3i)=6i$。<br>
+  9. $\sqrt{3}+i=2(\cos30^\circ+i\sin30^\circ)$，故 $(\sqrt{3}+i)^n=2^n(\cos30^\circ n+i\sin30^\circ n)$。<br>
+     (1) 正實數 $\iff 30^\circ n=360^\circ k\ (k\in\mathbb{Z}) \implies n=12k$，最小正整數 $n=12$。<br>
+     (2) 純虛數 $\iff 30^\circ n=90^\circ+180^\circ k\ (k\in\mathbb{Z}) \implies n=3+6k$，最小正整數 $n=3$。<br>
+  10. $-8+8\sqrt{3}\,i=16\left(-\dfrac{1}{2}+\dfrac{\sqrt{3}}{2}i\right)=16(\cos120^\circ+i\sin120^\circ)$。開四次方根：模 $\sqrt[4]{16}=2$，輻角 $\dfrac{120^\circ+360^\circ k}{4}=30^\circ+90^\circ k$（$k=0,1,2,3$），即 $30^\circ,120^\circ,210^\circ,300^\circ$。四根為 $\sqrt{3}+i$、$-1+\sqrt{3}\,i$、$-\sqrt{3}-i$、$1-\sqrt{3}\,i$。四點構成半徑 $R=2$ 圓內接正方形（對角線長 $2R=4$），面積 $=\dfrac{4\times 4}{2}=8$。<br>
+  11. 利用 $\omega^3=1$ 與 $1+\omega+\omega^2=0$：<br>
+      (1) $1+\omega=-\omega^2$、$1+\omega^2=-\omega$，故原式 $=(-\omega^2)^5+(-\omega)^5=-\omega^{10}-\omega^5=-\omega-\omega^2=-(-1)=1$。<br>
+      (2) 將高次項用 $\omega^3=1$ 降次：$4\omega^3=4$、$5\omega^4=5\omega$、$6\omega^5=6\omega^2$，原式 $=5+7\omega+9\omega^2$。再代入 $\omega^2=-1-\omega$ 得 $5+7\omega+9(-1-\omega)=-4-2\omega=-4-2\left(\dfrac{-1+\sqrt{3}\,i}{2}\right)=-3-\sqrt{3}\,i$。<br>
+  12. (1) 展開 $|z_1+z_2|^2=(z_1+z_2)(\bar z_1+\bar z_2)=|z_1|^2+|z_2|^2+z_1\bar z_2+\bar z_1z_2$；同理 $|z_1-z_2|^2=|z_1|^2+|z_2|^2-z_1\bar z_2-\bar z_1z_2$。兩式相加，交叉項抵消即得 $|z_1+z_2|^2+|z_1-z_2|^2=2(|z_1|^2+|z_2|^2)$。<br>
+      (2) 代入 $(2\sqrt{3})^2+|z_1-z_2|^2=2(2^2+2^2)=16 \implies |z_1-z_2|^2=4 \implies |z_1-z_2|=2$。又由 $z_1\bar z_2+\bar z_1z_2=2\operatorname{Re}(z_1\bar z_2)$，代入 $|z_1+z_2|^2=|z_1|^2+|z_2|^2+2\operatorname{Re}(z_1\bar z_2)$ 得 $12=4+4+2\operatorname{Re}(z_1\bar z_2)\implies \operatorname{Re}(z_1\bar z_2)=2$。<br>
+  13. 由 $z^6-1=(z-1)(z-\omega)(z-\omega^2)(z-\omega^3)(z-\omega^4)(z-\omega^5)$，兩邊除以 $(z-1)$ 得 $(z-\omega)(z-\omega^2)(z-\omega^3)(z-\omega^4)(z-\omega^5)=\dfrac{z^6-1}{z-1}=z^5+z^4+z^3+z^2+z+1$。代入 $z=2$，所求 $=\dfrac{2^6-1}{2-1}=63$。<br>
+  14. 因為 $\omega^7=1$，兩兩共軛配對：$\omega+\omega^6=\omega+\bar\omega=2\cos\dfrac{2\pi}{7}$、$\omega^2+\omega^5=2\cos\dfrac{4\pi}{7}$、$\omega^3+\omega^4=2\cos\dfrac{6\pi}{7}$。代入 $1+(\omega+\omega^6)+(\omega^2+\omega^5)+(\omega^3+\omega^4)=0$，得 $1+2\left(\cos\dfrac{2\pi}{7}+\cos\dfrac{4\pi}{7}+\cos\dfrac{6\pi}{7}\right)=0$，移項除以 $2$ 即得證！（亦可直接取 $1+\omega+\cdots+\omega^6=0$ 的實部，並用 $\cos\frac{8\pi}{7}=\cos\frac{6\pi}{7}$ 等對稱性得出相同結果。）<br>
+  15. 代入 $z=x+yi$ 並兩邊平方：$(x-2)^2+y^2=4\bigl((x+1)^2+y^2\bigr) \implies x^2-4x+4+y^2=4x^2+8x+4+4y^2 \implies 3x^2+12x+3y^2=0 \implies x^2+4x+y^2=0 \implies (x+2)^2+y^2=4$。因此軌跡為一個圓，圓心坐標為 $(-2,0)$（即複數 $-2$），半徑為 $2$。
+</div></details>
+
+<!-- ============ 十 ============ -->
+<h2>十、重點整理</h2>
+<div class="box tip">
+  <span class="label">📋 複數核心公式與幾何對應總表</span>
+  <table>
+    <tr><th>概念／運算</th><th>代數式（標準式）</th><th>極式（$r &gt; 0$）</th><th>複數平面幾何意義</th></tr>
+    <tr><td>表示法</td><td>$z=a+bi$</td><td>$z=r(\cos\theta+i\sin\theta)$</td><td>點 $(a,b)$ 或向量 $\overrightarrow{OP}$</td></tr>
+    <tr><td>共軛複數 $\bar z$</td><td>$a-bi$</td><td>$r\bigl(\cos(-\theta)+i\sin(-\theta)\bigr)$</td><td>對實軸做鏡射對稱</td></tr>
+    <tr><td>絕對值（模）$|z|$</td><td>$\sqrt{a^2+b^2}=\sqrt{z\bar z}$</td><td>$r$</td><td>點 $z$ 到原點的距離</td></tr>
+    <tr><td>加／減法 $z_1\pm z_2$</td><td>$(a\pm c)+(b\pm d)i$</td><td>（通常用直角式計算）</td><td>向量加減；$|z_1-z_2|$ 為兩點距離</td></tr>
+    <tr><td>乘法 $z_1z_2$</td><td>$(ac-bd)+(ad+bc)i$</td><td>$r_1r_2\bigl(\cos(\theta_1+\theta_2)+i\sin(\theta_1+\theta_2)\bigr)$</td><td>以原點為中心逆時針轉 $\theta_2$、伸縮 $r_2$ 倍</td></tr>
+    <tr><td>除法 $z_1/z_2$</td><td>$\dfrac{z_1\bar z_2}{|z_2|^2}$（分母實數化）</td><td>$\dfrac{r_1}{r_2}\bigl(\cos(\theta_1-\theta_2)+i\sin(\theta_1-\theta_2)\bigr)$</td><td>順時針轉 $\theta_2$、伸縮 $1/r_2$ 倍</td></tr>
+    <tr><td>次方 $z^n$（$n\in\mathbb{Z}$）</td><td>二項式展開（次方低時）</td><td>$r^n\bigl(\cos n\theta+i\sin n\theta\bigr)$（棣美弗定理）</td><td>模取 $n$ 次方、角轉 $n$ 倍</td></tr>
+    <tr><td>$n$ 次方根 $z^n=w$</td><td>（低次可設 $x+yi$ 解聯立）</td><td>$\sqrt[n]{r}\left(\cos\frac{\phi+2k\pi}{n}+i\sin\frac{\phi+2k\pi}{n}\right)$</td><td>半徑 $\sqrt[n]{r}$ 圓內接正 $n$ 邊形頂點</td></tr>
+  </table>
+  <ul>
+    <li><strong>解題選擇心法</strong>：做<strong>加減法、實部虛部比較</strong>時用<strong>標準式 $a+bi$</strong>；做<strong>高次乘除、幾何旋轉、開 $n$ 次方根</strong>時先轉成<strong>標準極式</strong>；看到實係數方程式配一個虛根，立刻用<strong>虛根成對定理</strong>找共軛根；看到單位根 $\omega$，永遠先用 <strong>$\omega^n=1$</strong> 與 <strong>$1+\omega+\cdots+\omega^{n-1}=0$</strong>！</li>
+    <li><strong>兩大防呆檢查</strong>：① 負數開根號先抽 $i$（$\sqrt{-a}=\sqrt{a}\,i$）；② 套用極式乘除與棣美弗定理前，務必確認 $r &gt; 0$、實部 $\cos$ 虛部 $\sin$、中間為 $+$ 號。</li>
+  </ul>
+  <p>在這堂課裡，我們看到滿足 $|z-z_0|=r$（到一定點距離固定）的點形成一個圓；延伸框裡更預告了：如果改成「到兩定點的距離和固定」（$|z-z_1|+|z-z_2|=2a$）或「距離差固定」，就會畫出橢圓與雙曲線。下一課我們就要正式走進平面幾何最經典的曲線家族——<strong>第 5 課：二次曲線</strong>（拋物線、橢圓與雙曲線），探索它們的幾何定義、標準式與光學反射性質！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_3_常態分布與信賴區間.html">← 上一課：常態分布與信賴區間</a>
+  <a href="lesson_5_二次曲線.html">下一課：二次曲線 →</a>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中一年級｜第 15 課 二項式定理</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">高中一年級</a> › 第 15 課</nav>
+
+<header class="lesson">
+  <div class="tag">高中一年級・第 15 課</div>
+  <h1>二項式定理</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>理解二項式定理 $(a+b)^n = \sum\limits_{k=0}^{n} C^n_k a^{n-k} b^k$ 的組合意義，並能用組合觀點與數學歸納法證明。</li>
+    <li>熟練運用一般項公式 $T_{k+1}=C^n_k a^{n-k} b^k$，求展開式中的指定次方項、常數項與參數值。</li>
+    <li>認識巴斯卡三角形（楊輝三角）的結構與對稱性，能靈活運用巴斯卡公式與上指標求和（曲棍球棒恆等式）。</li>
+    <li>掌握賦值法求各項係數和、奇偶次項係數和與絕對值係數和，並能以比值法判斷最大係數項。</li>
+    <li>能將二項式定理應用於高次方的整除與餘數問題、小數近似值估算與不等式比較。</li>
+    <li>（延伸）認識多項式定理、范德蒙恆等式，以及牛頓廣義二項式定理與微分求加權和的技巧。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li><strong>乘法公式與多項式</strong>（國中二年級／高一第 7 課）：$(a+b)^2 = a^2+2ab+b^2$、$(a+b)^3 = a^3+3a^2b+3ab^2+b^3$，以及多項式乘法分配律與指數律（$x^m \cdot x^n = x^{m+n}$、$\dfrac{1}{x^m}=x^{-m}$、$\sqrt{x}=x^{\frac12}$）。</li>
+    <li><strong>數列與級數</strong>（高一第 11 課）：連加符號 $\sum\limits_{k=0}^{n} a_k = a_0 + a_1 + \cdots + a_n$ 的閱讀與化簡，以及等比級數求和公式 $S_n = \dfrac{a_1(r^n-1)}{r-1}$。</li>
+    <li><strong>數學歸納法</strong>（高一第 12 課）：證明對所有正整數 $n$ 成立的命題之兩大步驟（奠基步驟 $n=1$、歸納步驟由 $n=m$ 推 $n=m+1$）。</li>
+    <li><strong>排列與組合</strong>（高一第 14 課）：組合數 $C^n_k = \dfrac{n!}{k!\,(n-k)!}$（約定 $0!=1$、$C^n_0=C^n_n=1$）、對稱性質 $C^n_k = C^n_{n-k}$，以及巴斯卡公式 $C^{n-1}_{k-1} + C^{n-1}_k = C^n_k$。</li>
+  </ul>
+</div>
+
+<h2>引言：這一課在學什麼、為什麼要學？</h2>
+<p>國中時我們背過 $(a+b)^2 = a^2+2ab+b^2$，高一前面也見過 $(a+b)^3 = a^3+3a^2b+3ab^2+b^3$。如果現在要你展開 $(a+b)^4$，慢慢乘也許還行；但如果要你找出 $(2x - 3y)^{12}$ 中 $x^5 y^7$ 項的係數，或是計算 $(1.02)^{10}$ 到小數點後第三位，甚至求 $11^{100}$ 除以 $100$ 的餘數，硬乘根本是不可能的任務。</p>
+<p>上一課我們剛學會了「組合數 $C^n_k$」，奇妙的是，<strong>代數裡的 $(a+b)^n$ 展開式，竟然和組合數完全吻合</strong>！這就是數學史上極具代表性的<strong>二項式定理（Binomial Theorem）</strong>。它像一座橋梁，把「多項式代數」與「排列組合計數」緊緊接在一起。</p>
+<p>學完這一課，你不只多了一條展開公式，還會拿到一整套威力驚人的工具：用幾個數字就能化簡複雜的組合級數、不用計算機就能估出複利成長與高次方餘數。更重要的是，下一課<strong>機率</strong>以及高三的<strong>二項分布</strong>，正是直接建立在二項式展開的結構之上——當你重複丟 $n$ 次硬幣時，出現 $k$ 次正面的機率，就藏在 $\left(\dfrac12 + \dfrac12\right)^n$ 的展開式裡！</p>
+
+<h2>一、從乘法公式出發：二項式定理的發現與證明</h2>
+<p>先別急著背公式，我們把 $(a+b)^n$ 在 $n=0, 1, 2, 3, 4$ 時的展開式排在一起，觀察每一項的次方與係數：</p>
+<ul>
+  <li>$(a+b)^0 = \mathbf{1}$</li>
+  <li>$(a+b)^1 = \mathbf{1}\,a + \mathbf{1}\,b$</li>
+  <li>$(a+b)^2 = \mathbf{1}\,a^2 + \mathbf{2}\,ab + \mathbf{1}\,b^2$</li>
+  <li>$(a+b)^3 = \mathbf{1}\,a^3 + \mathbf{3}\,a^2b + \mathbf{3}\,ab^2 + \mathbf{1}\,b^3$</li>
+  <li>$(a+b)^4 = (a+b)(a^3+3a^2b+3ab^2+b^3) = \mathbf{1}\,a^4 + \mathbf{4}\,a^3b + \mathbf{6}\,a^2b^2 + \mathbf{4}\,ab^3 + \mathbf{1}\,b^4$</li>
+</ul>
+<p>仔細盯著這些係數：$1$；$1,1$；$1,2,1$；$1,3,3,1$；$1,4,6,4,1$。你是不是覺得非常眼熟？</p>
+<p>對照上一課的組合數：$C^4_0=1$、$C^4_1=4$、$C^4_2=6$、$C^4_3=4$、$C^4_4=1$，它們一個不差地全都對上了！這絕不是巧合。讓我們用 $(a+b)^3 = (a+b)(a+b)(a+b)$ 的「選括號樹狀圖」親眼看看背後發生了什麼事：</p>
+
+<svg width="680" height="310" viewBox="0 0 680 310" role="img" aria-label="樹狀圖：展開 (a+b)^3 時，從三個括號依序選取 a 或 b，共產生 8 條路徑，按同類項合併為 a^3 + 3a^2b + 3ab^2 + b^3">
+  <g stroke="#8a96a3" stroke-width="1.5" fill="none">
+    <!-- 根到第 1 層 -->
+    <line x1="48" y1="145" x2="165" y2="75"/>
+    <line x1="48" y1="145" x2="165" y2="215"/>
+    <!-- 第 1 層到第 2 層 -->
+    <line x1="165" y1="75" x2="295" y2="40"/>
+    <line x1="165" y1="75" x2="295" y2="110"/>
+    <line x1="165" y1="215" x2="295" y2="180"/>
+    <line x1="165" y1="215" x2="295" y2="250"/>
+    <!-- 第 2 層到第 3 層 -->
+    <line x1="295" y1="40" x2="425" y2="22"/>
+    <line x1="295" y1="40" x2="425" y2="58"/>
+    <line x1="295" y1="110" x2="425" y2="92"/>
+    <line x1="295" y1="110" x2="425" y2="128"/>
+    <line x1="295" y1="180" x2="425" y2="162"/>
+    <line x1="295" y1="180" x2="425" y2="198"/>
+    <line x1="295" y1="250" x2="425" y2="232"/>
+    <line x1="295" y1="250" x2="425" y2="268"/>
+  </g>
+  <!-- 內部節點 -->
+  <g fill="#1f2933">
+    <circle cx="48" cy="145" r="5"/>
+    <circle cx="165" cy="75" r="4.5"/><circle cx="165" cy="215" r="4.5"/>
+    <circle cx="295" cy="40" r="4.5"/><circle cx="295" cy="110" r="4.5"/>
+    <circle cx="295" cy="180" r="4.5"/><circle cx="295" cy="250" r="4.5"/>
+  </g>
+  <!-- 分支上的 a, b 標籤 -->
+  <g font-size="13" fill="#5f6b7a" text-anchor="middle">
+    <text x="102" y="102">選 a</text><text x="102" y="196">選 b</text>
+    <text x="228" y="50">a</text><text x="228" y="104">b</text>
+    <text x="228" y="190">a</text><text x="228" y="244">b</text>
+    <text x="360" y="26">a</text><text x="360" y="61">b</text>
+    <text x="360" y="96">a</text><text x="360" y="131">b</text>
+    <text x="360" y="166">a</text><text x="360" y="201">b</text>
+    <text x="360" y="236">a</text><text x="360" y="271">b</text>
+  </g>
+  <!-- 葉節點（依同類項分色） -->
+  <circle cx="425" cy="22" r="5" fill="#2f5d8a"/>
+  <circle cx="425" cy="58" r="5" fill="#3c8c74"/>
+  <circle cx="425" cy="92" r="5" fill="#3c8c74"/>
+  <circle cx="425" cy="128" r="5" fill="#c06c2b"/>
+  <circle cx="425" cy="162" r="5" fill="#3c8c74"/>
+  <circle cx="425" cy="198" r="5" fill="#c06c2b"/>
+  <circle cx="425" cy="232" r="5" fill="#c06c2b"/>
+  <circle cx="425" cy="268" r="5" fill="#8a3b6c"/>
+
+  <!-- 葉節點文字 -->
+  <g font-size="13.5" font-weight="600">
+    <text x="438" y="27" fill="#2f5d8a">aaa = a³</text>
+    <text x="438" y="63" fill="#3c8c74">aab = a²b</text>
+    <text x="438" y="97" fill="#3c8c74">aba = a²b</text>
+    <text x="438" y="133" fill="#c06c2b">abb = ab²</text>
+    <text x="438" y="167" fill="#3c8c74">baa = a²b</text>
+    <text x="438" y="203" fill="#c06c2b">bab = ab²</text>
+    <text x="438" y="237" fill="#c06c2b">bba = ab²</text>
+    <text x="438" y="273" fill="#8a3b6c">bbb = b³</text>
+  </g>
+
+  <!-- 右側彙總框 -->
+  <rect x="524" y="24" width="148" height="244" rx="8" fill="#fdfcf8" stroke="#e4e1d8" stroke-width="1.5"/>
+  <g font-size="12.5" fill="#1f2933">
+    <text x="598" y="48" text-anchor="middle" font-weight="700" font-size="13">依選 b 的個數分類</text>
+    <circle cx="536" cy="82" r="4.5" fill="#2f5d8a"/>
+    <text x="546" y="87" fill="#2f5d8a">0 個 b：C³₀ = 1</text>
+    <text x="546" y="104" font-size="12" fill="#5f6b7a">→ 1 · a³</text>
+
+    <circle cx="536" cy="134" r="4.5" fill="#3c8c74"/>
+    <text x="546" y="139" fill="#3c8c74">1 個 b：C³₁ = 3</text>
+    <text x="546" y="156" font-size="12" fill="#5f6b7a">→ 3 · a²b</text>
+
+    <circle cx="536" cy="186" r="4.5" fill="#c06c2b"/>
+    <text x="546" y="191" fill="#c06c2b">2 個 b：C³₂ = 3</text>
+    <text x="546" y="208" font-size="12" fill="#5f6b7a">→ 3 · ab²</text>
+
+    <circle cx="536" cy="238" r="4.5" fill="#8a3b6c"/>
+    <text x="546" y="243" fill="#8a3b6c">3 個 b：C³₃ = 1</text>
+    <text x="546" y="260" font-size="12" fill="#5f6b7a">→ 1 · b³</text>
+  </g>
+
+  <!-- 底部欄位標題 -->
+  <g font-size="13" fill="#5f6b7a" text-anchor="middle">
+    <text x="48" y="172">開始</text>
+    <text x="165" y="298">第 1 個括號</text>
+    <text x="295" y="298">第 2 個括號</text>
+    <text x="425" y="298">第 3 個括號</text>
+    <text x="598" y="298">同類項合併</text>
+  </g>
+</svg>
+
+<p>看懂這張樹狀圖，就已經看懂整個二項式定理的核心了！由分配律展開 $(a+b)(a+b)(a+b)$ 時，我們要從這 $3$ 個括號裡「各自挑出 $a$ 或 $b$」再相乘。想湊出 $a^2 b$，就必須在 $3$ 個括號中<strong>挑出 $1$ 個括號出 $b$</strong>，剩下 $2$ 個括號自動出 $a$。從 $3$ 個括號選 $1$ 個的方法數正好是 $C^3_1 = 3$（即 $aab, aba, baa$），所以同類項合併後，$a^2 b$ 的係數就是 $C^3_1$！</p>
+
+<div class="box def">
+  <span class="label">定義　二項式、二項展開式與二項式係數</span>
+  <ul>
+    <li>形如 $a+b$ 這種只有兩項相加（或相減，可視為 $a+(-b)$）的代數式，稱為<strong>二項式</strong>。</li>
+    <li>將 $(a+b)^n$（$n$ 為正整數）展開並合併同類項後的結果，稱為 $(a+b)^n$ 的<strong>二項展開式</strong>。</li>
+    <li>展開式中每一項前面的組合數 $C^n_k$（$k=0,1,2,\dots,n$），稱為<strong>二項式係數</strong>。</li>
+  </ul>
+</div>
+
+<div class="box thm">
+  <span class="label">定理　二項式定理（Binomial Theorem）</span>
+  對任意實數（或代數式）$a, b$ 與任意正整數 $n$，恆有
+  $$(a+b)^n = C^n_0 a^n + C^n_1 a^{n-1}b + C^n_2 a^{n-2}b^2 + \cdots + C^n_k a^{n-k}b^k + \cdots + C^n_n b^n$$
+  用連加符號 $\sum$ 可簡潔地寫作：
+  $$(a+b)^n = \sum_{k=0}^{n} C^n_k a^{n-k} b^k$$
+  <ul>
+    <li><strong>常用特例 1（含負號）</strong>：將 $b$ 代換為 $-b$，可得正負交錯的展開式
+      $$(a-b)^n = \sum_{k=0}^{n} (-1)^k C^n_k a^{n-k} b^k = C^n_0 a^n - C^n_1 a^{n-1}b + C^n_2 a^{n-2}b^2 - \cdots + (-1)^n C^n_n b^n$$
+    </li>
+    <li><strong>常用特例 2（$a=1, b=x$）</strong>：這是最常拿來推導性質的標準型
+      $$(1+x)^n = \sum_{k=0}^{n} C^n_k x^k = C^n_0 + C^n_1 x + C^n_2 x^2 + \cdots + C^n_n x^n$$
+    </li>
+    <li><strong>項數與次方特徵</strong>：展開式共有 <strong>$n+1$ 項</strong>（$k$ 從 $0$ 數到 $n$）；每一項中 $a$ 的次數 $(n-k)$ 與 $b$ 的次數 $k$ 相加恆為 $n$（$a$ 降冪、$b$ 升冪）。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">逐步推導：為什麼 $n=2,3,4$ 的係數剛好是 $1,2,1$／$1,3,3,1$／$1,4,6,4,1$？</span>
+  <p><strong>目的</strong>：不靠死背，而是親手把乘積算出來，看見「係數 ＝ 挑法數」這件事。</p>
+  <p><strong>步驟 1（$n=2$）</strong>：$(a+b)^2 = (a+b)(a+b)$。用分配律，左括號的每一項都要乘上右括號的每一項，共 $2\times 2 = 4$ 個乘積：$a\cdot a = a^2$、$a\cdot b = ab$、$b\cdot a = ab$、$b\cdot b = b^2$。<br>
+  理由：分配律規定「左邊每一項」與「右邊每一項」都要相乘，不能漏掉。合併同類項後 $ab$ 出現 $2$ 次，所以 $(a+b)^2 = a^2 + 2ab + b^2$。係數 $1,2,1$ 就是「$ab$ 有幾種來源」。</p>
+  <p><strong>步驟 2（$n=3$，利用 $n=2$ 的結果）</strong>：$(a+b)^3 = (a+b)^2\,(a+b) = (a^2+2ab+b^2)(a+b)$。把前面的每一項分別乘上 $a$ 與 $b$：
+  $$\begin{aligned}
+  (a^2+2ab+b^2)\cdot a &= a^3 + 2a^2b + ab^2 \\
+  (a^2+2ab+b^2)\cdot b &= a^2b + 2ab^2 + b^3
+  \end{aligned}$$
+  理由：這一步把「多一個括號」的影響拆成兩部分，分別處理。合併後 $a^2b$ 來自 $2+1=3$ 次，$ab^2$ 來自 $1+2=3$ 次，得到 $a^3+3a^2b+3ab^2+b^3$，係數為 $1,3,3,1$。</p>
+  <p><strong>步驟 3（$n=4$）</strong>：$(a+b)^4 = (a+b)^3(a+b)$。同樣把 $a^3+3a^2b+3ab^2+b^3$ 分別乘上 $a$（第一列）與 $b$（第二列）：
+  $$\begin{aligned}
+  a^4 + 3a^3b + 3a^2b^2 + ab^3 \\
+  a^3b + 3a^2b^2 + 3ab^3 + b^4
+  \end{aligned}$$
+  把同類項加起來：$a^4 + (3+1)a^3b + (3+3)a^2b^2 + (1+3)ab^3 + b^4 = a^4 + 4a^3b + 6a^2b^2 + 4ab^3 + b^4$。<br>
+  理由：$a^3b$ 一個來自第一列的 $3a^3b$，一個來自第二列的 $a^3b$，所以共 $3+1=4$ 次。</p>
+  <p><strong>檢查</strong>：令 $a=b=1$，左式 $(1+1)^4 = 16$，右式 $1+4+6+4+1 = 16$，相符。再令 $a=1,\ b=-1$，左式 $0^4 = 0$，右式 $1-4+6-4+1 = 0$，也相符。</p>
+  <p><strong>這一步告訴我們什麼？</strong>每多乘一個括號，都是把前一列的係數「往右乘 $a$ 一次、往右乘 $b$ 一次，再把對齊的項相加」。這正是第三節巴斯卡三角形的生成規則。</p>
+</div>
+
+<figure><svg width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="展開 (a+b)^4 時，從四個括號各選 a 或 b，選出兩個 b 共 6 條路徑，每條路徑都乘出 a^2 b^2">
+  <g font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">
+    <text x="170" y="34">括號 1</text>
+    <text x="230" y="34">括號 2</text>
+    <text x="290" y="34">括號 3</text>
+    <text x="350" y="34">括號 4</text>
+    <text x="420" y="34">乘出的項</text>
+  </g>
+  <line x1="20" y1="46" x2="450" y2="46" stroke="#e4e1d8" stroke-width="1.5"/>
+  <g font-size="12" fill="#5f6b7a">
+    <text x="20" y="87">路徑 1</text>
+    <text x="20" y="121">路徑 2</text>
+    <text x="20" y="155">路徑 3</text>
+    <text x="20" y="189">路徑 4</text>
+    <text x="20" y="223">路徑 5</text>
+    <text x="20" y="257">路徑 6</text>
+  </g>
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <text x="170" y="87" fill="#2f5d8a">a</text><text x="230" y="87" fill="#2f5d8a">a</text><text x="290" y="87" fill="#c06c2b">b</text><text x="350" y="87" fill="#c06c2b">b</text>
+    <text x="170" y="121" fill="#2f5d8a">a</text><text x="230" y="121" fill="#c06c2b">b</text><text x="290" y="121" fill="#2f5d8a">a</text><text x="350" y="121" fill="#c06c2b">b</text>
+    <text x="170" y="155" fill="#2f5d8a">a</text><text x="230" y="155" fill="#c06c2b">b</text><text x="290" y="155" fill="#c06c2b">b</text><text x="350" y="155" fill="#2f5d8a">a</text>
+    <text x="170" y="189" fill="#c06c2b">b</text><text x="230" y="189" fill="#2f5d8a">a</text><text x="290" y="189" fill="#2f5d8a">a</text><text x="350" y="189" fill="#c06c2b">b</text>
+    <text x="170" y="223" fill="#c06c2b">b</text><text x="230" y="223" fill="#2f5d8a">a</text><text x="290" y="223" fill="#c06c2b">b</text><text x="350" y="223" fill="#2f5d8a">a</text>
+    <text x="170" y="257" fill="#c06c2b">b</text><text x="230" y="257" fill="#c06c2b">b</text><text x="290" y="257" fill="#2f5d8a">a</text><text x="350" y="257" fill="#2f5d8a">a</text>
+  </g>
+  <g font-size="14" font-weight="700" fill="#3c8c74" text-anchor="middle">
+    <text x="420" y="87">a²b²</text>
+    <text x="420" y="121">a²b²</text>
+    <text x="420" y="155">a²b²</text>
+    <text x="420" y="189">a²b²</text>
+    <text x="420" y="223">a²b²</text>
+    <text x="420" y="257">a²b²</text>
+  </g>
+  <rect x="470" y="56" width="160" height="212" rx="8" fill="#fdfcf8" stroke="#e4e1d8" stroke-width="1.5"/>
+  <g font-size="13" fill="#1f2933" text-anchor="middle">
+    <text x="550" y="92" font-weight="700">挑 2 個括號出 b</text>
+    <text x="550" y="118" font-size="12" fill="#5f6b7a">（其餘 2 個出 a）</text>
+    <text x="550" y="156" font-weight="700" fill="#a65214">方法數 = C⁴₂ = 6</text>
+    <text x="550" y="192" font-size="12" fill="#5f6b7a">6 條路徑每條都是 a²b²</text>
+    <text x="550" y="228" font-weight="700" fill="#3c8c74">合併：6a²b²</text>
+  </g>
+  <text x="20" y="290" font-size="12" fill="#1f2933">重點：同一種 a²b² 有 C⁴₂ 條路徑，所以它的係數就是 6。</text>
+</svg>
+<figcaption>圖：展開 $(a+b)^4$ 時，每個括號選 $a$ 或 $b$，共 $2^4=16$ 條路徑；選出 $2$ 個 $b$ 的 $6$ 條路徑都乘出 $a^2b^2$。</figcaption></figure>
+
+<div class="box why">
+  <span class="label">為什麼二項式定理對所有正整數 $n$ 都成立？（兩種證明）</span>
+  <p><strong>【證法一：組合計數觀點（最直觀）】</strong></p>
+  <p>把 $(a+b)^n$ 寫成 $n$ 個括號相乘：$\underbrace{(a+b)(a+b)\cdots(a+b)}_{n\text{ 個括號}}$。根據乘法分配律，展開尚未合併前，每一項都是「從每個括號各挑 $a$ 或 $b$」的乘積（共 $2^n$ 項）。</p>
+  <p>若其中有 $k$ 個括號挑到 $b$，則剩下的 $n-k$ 個括號必然都挑到 $a$，這條路徑乘出來的結果就是 $a^{n-k}b^k$。因為從 $n$ 個括號裡指定哪 $k$ 個括號出 $b$，不計順序共有 $C^n_k$ 種選法，所以共有 $C^n_k$ 個相同的 $a^{n-k}b^k$ 相加。把所有可能的 $k=0,1,2,\dots,n$ 加起來，立刻得到 $(a+b)^n = \sum\limits_{k=0}^{n} C^n_k a^{n-k}b^k$。</p>
+
+  <p><strong>【證法二：數學歸納法（連結第 12 課與第 14 課巴斯卡公式）】</strong></p>
+  <ol>
+    <li><strong>奠基步驟</strong>：當 $n=1$ 時，左式 $=(a+b)^1 = a+b$；右式 $= C^1_0 a^1 b^0 + C^1_1 a^0 b^1 = a+b$，左式 $=$ 右式，成立。</li>
+    <li><strong>歸納假設</strong>：設 $n=m$（$m\ge 1$）時定理成立，即 $(a+b)^m = \sum\limits_{k=0}^{m} C^m_k a^{m-k} b^k$。</li>
+    <li><strong>歸納推論</strong>：當 $n=m+1$ 時，
+      $$\begin{aligned}
+      (a+b)^{m+1} &= (a+b)(a+b)^m = (a+b)\sum_{k=0}^{m} C^m_k a^{m-k} b^k \\
+      &= \sum_{k=0}^{m} C^m_k a^{m+1-k} b^k + \sum_{k=0}^{m} C^m_k a^{m-k} b^{k+1}
+      \end{aligned}$$
+      我們將第一個和式把 $k=0$ 拆出來，第二個和式把 $k=m$ 拆出來，並對第二個和式改寫指標（令 $j=k+1$，再把字母 $j$ 寫回 $k$）：
+      $$\begin{aligned}
+      (a+b)^{m+1} &= C^m_0 a^{m+1} + \sum_{k=1}^{m} C^m_k a^{m+1-k} b^k + \sum_{k=1}^{m} C^m_{k-1} a^{m+1-k} b^k + C^m_m b^{m+1} \\
+      &= C^{m+1}_0 a^{m+1} + \sum_{k=1}^{m} \left(C^m_k + C^m_{k-1}\right) a^{m+1-k} b^k + C^{m+1}_{m+1} b^{m+1}
+      \end{aligned}$$
+      這裡利用 $C^m_0 = 1 = C^{m+1}_0$、$C^m_m = 1 = C^{m+1}_{m+1}$，以及第 14 課學過的<strong>巴斯卡公式</strong> $C^m_k + C^m_{k-1} = C^{m+1}_k$，就得到
+      $$(a+b)^{m+1} = \sum_{k=0}^{m+1} C^{m+1}_k a^{(m+1)-k} b^k$$
+      故當 $n=m+1$ 時亦成立。</li>
+  </ol>
+  <p>由數學歸納法原理，二項式定理對所有正整數 $n$ 恆成立！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基本：直接展開二項式）</span>
+  請利用二項式定理展開下列各式：<br>
+  (1) $(2x - 1)^4$　　(2) $(x + 2y)^5$
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：先認清誰是「前項 $a$」、誰是「後項 $b$」（特別注意<strong>負號要連同後項一起打包</strong>），再套入 $(a+b)^n = \sum\limits_{k=0}^n C^n_k a^{n-k}b^k$。</p>
+    <p>(1) 把 $(2x-1)^4$ 看成 $\bigl((2x) + (-1)\bigr)^4$，這裡 $a=2x$、$b=-1$、$n=4$。<br>
+    先列出 $n=4$ 的二項式係數：$C^4_0=1,\ C^4_1=4,\ C^4_2=6,\ C^4_3=4,\ C^4_4=1$。<br>
+    $$\begin{aligned}
+    (2x-1)^4 &= C^4_0(2x)^4(-1)^0 + C^4_1(2x)^3(-1)^1 + C^4_2(2x)^2(-1)^2 + C^4_3(2x)^1(-1)^3 + C^4_4(2x)^0(-1)^4 \\
+    &= 1\cdot 16x^4 \cdot 1 + 4\cdot 8x^3 \cdot (-1) + 6\cdot 4x^2 \cdot 1 + 4\cdot 2x \cdot (-1) + 1\cdot 1 \cdot 1 \\
+    &= 16x^4 - 32x^3 + 24x^2 - 8x + 1
+    \end{aligned}$$
+    <em>小驗算</em>：代 $x=1$，原式 $=(2-1)^4=1$；展開式 $=16-32+24-8+1=1$，完全吻合！</p>
+    <p>(2) 這裡 $a=x$、$b=2y$、$n=5$。$n=5$ 的二項式係數為 $1, 5, 10, 10, 5, 1$。<br>
+    $$\begin{aligned}
+    (x+2y)^5 &= C^5_0 x^5 + C^5_1 x^4(2y) + C^5_2 x^3(2y)^2 + C^5_3 x^2(2y)^3 + C^5_4 x(2y)^4 + C^5_5(2y)^5 \\
+    &= 1\cdot x^5 + 5\cdot 2 x^4y + 10\cdot 4 x^3y^2 + 10\cdot 8 x^2y^3 + 5\cdot 16 xy^4 + 1\cdot 32 y^5 \\
+    &= x^5 + 10x^4y + 40x^3y^2 + 80x^2y^3 + 80xy^4 + 32y^5
+    \end{aligned}$$
+    <em>小驗算</em>：代 $x=1, y=1$，原式 $=(1+2)^5 = 3^5 = 243$；係數和 $=1+10+40+80+80+32=243$，正確！</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（基本：逆用二項式定理化簡求和）</span>
+  化簡或計算下列各式：<br>
+  (1) $C^5_0 \cdot 3^5 - C^5_1 \cdot 3^4 \cdot 2 + C^5_2 \cdot 3^3 \cdot 2^2 - C^5_3 \cdot 3^2 \cdot 2^3 + C^5_4 \cdot 3 \cdot 2^4 - C^5_5 \cdot 2^5$<br>
+  (2) $1 + 2 C^n_1 + 2^2 C^n_2 + 2^3 C^n_3 + \cdots + 2^n C^n_n$<br>
+  (3) $C^6_1 \cdot 4^5 + C^6_2 \cdot 4^4 + C^6_3 \cdot 4^3 + C^6_4 \cdot 4^2 + C^6_5 \cdot 4 + C^6_6$
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：看到「一串組合數 $C^n_k$ 乘上某數的遞降次方、另一數的遞升次方」，立刻反向聯想 $(a+b)^n$！同時要檢查<strong>首尾有沒有缺項</strong>。</p>
+    <p>(1) 觀察各項：$3$ 的次方從 $5$ 降到 $0$，$2$ 的次方從 $0$ 升到 $5$，而且正負交錯（偶數 $k$ 為正、奇數 $k$ 為負），因此可看作 $a=3$、$b=-2$：<br>
+    $$\text{原式} = \sum_{k=0}^{5} C^5_k \cdot 3^{5-k} \cdot (-2)^k = (3 - 2)^5 = 1^5 = 1$$</p>
+    <p>(2) 看到最前面的 $1$，把它改寫成 $C^n_0 \cdot 1^n \cdot 2^0$，每一項就都是 $C^n_k \cdot 1^{n-k} \cdot 2^k$：<br>
+    $$\text{原式} = \sum_{k=0}^{n} C^n_k \cdot 1^{n-k} \cdot 2^k = (1 + 2)^n = 3^n$$</p>
+    <p>(3) 仔細檢查！這裡的 $k$ 是從 $1$ 開始到 $6$，<strong>缺了 $k=0$ 的那一項 $C^6_0 \cdot 4^6 \cdot 1^0$</strong>！每一項都有隱形的 $1^k$，所以補上缺項再扣掉：<br>
+    $$\begin{aligned}
+    \text{原式} &= \left(C^6_0 \cdot 4^6 + C^6_1 \cdot 4^5 \cdot 1 + \cdots + C^6_6 \cdot 1^6\right) - C^6_0 \cdot 4^6 \\
+    &= (4 + 1)^6 - 4^6 = 5^6 - 4^6 = 15625 - 4096 = 11529
+    \end{aligned}$$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（應用：擲硬幣與一次選擇的計數）</span>
+  小華擲 $4$ 枚公正硬幣，每枚只分正面或反面。把每枚硬幣想成 $(a+b)^4$ 的一個括號：出正面記為 $a$，出反面記為 $b$。<br>
+  (1) 恰好出現 $2$ 個正面、$2$ 個反面的結果有幾種？<br>
+  (2) 至少出現 $1$ 個正面的結果有幾種？<br>
+  (3) 所有可能結果共幾種？
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：每枚硬幣都有「正或反」兩種選擇，與 $(a+b)^4$ 的每個括號「選 $a$ 或 $b$」完全相同。因此 $4$ 枚硬幣的全部結果，對應 $(a+b)^4$ 展開前的 $2^4$ 條路徑。</p>
+    <p>(1) <strong>逐步</strong>：恰有 $2$ 個正面，就是在 $4$ 個括號中選 $2$ 個放正面（即 $a$），方法數為 $C^4_2 = \dfrac{4\times 3}{2\times 1} = 6$。<br>
+    <strong>驗證</strong>：$(a+b)^4$ 中 $a^2b^2$ 的係數正是 $6$，與前面的展開式一致。</p>
+    <p>(2) <strong>逆向想法</strong>：「至少 $1$ 個正面」的對立情形是「全部反面」，後者只有 $1$ 種（$b^4$），所以<br>
+    至少 $1$ 個正面的結果數 ＝ 全部結果 $-$ 全部反面 ＝ $16 - 1 = 15$ 種。<br>
+    <strong>檢查</strong>：也可直接相加 $C^4_1 + C^4_2 + C^4_3 + C^4_4 = 4+6+4+1 = 15$，兩種算法一致。</p>
+    <p>(3) 每枚硬幣有 $2$ 種可能，共 $4$ 枚，由乘法原理得 $2^4 = 16$ 種。也就是把 $a=b=1$ 代入 $(a+b)^4$，得 $(1+1)^4 = 16$。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（易錯陷阱：$(a+b)^n$ 不等於 $a^n+b^n$）</span>
+  下列哪一個式子正確？<br>
+  (甲) $(a+b)^3 = a^3 + b^3$　　(乙) $(a+b)^3 = a^3+3a^2b+3ab^2+b^3$<br>
+  請用 $a=1,\ b=2$ 代入檢查，並說明錯誤來自哪裡。
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：遇到「判斷對錯」的題目，挑簡單數字代入，左右兩邊算出來一比便知。</p>
+    <p>代入 $a=1,\ b=2$：<br>
+    左式 $(a+b)^3 = (1+2)^3 = 3^3 = 27$。<br>
+    甲的右式 $a^3+b^3 = 1^3 + 2^3 = 1+8 = 9$，$27 \ne 9$，所以<strong>甲錯</strong>。<br>
+    乙的右式 $a^3+3a^2b+3ab^2+b^3 = 1 + 3(1)(2) + 3(1)(4) + 8 = 1+6+12+8 = 27$，相符，所以<strong>乙對</strong>。</p>
+    <p><strong>錯誤來源</strong>：$(a+b)^3$ 是三個括號相乘，$a^2b$、$ab^2$ 這些「交叉項」來自不同的選法，不能省略。把 $(a+b)^n$ 誤認為 $a^n+b^n$，就是忘了中間的交叉項。</p>
+    <p><strong>小提醒</strong>：除了 $n=1$，或 $a$、$b$ 其中之一為 $0$ 這類特殊情況外，$(a+b)^n = a^n+b^n$ 通常不成立。</p>
+  </div></details>
+</div>
+
+<div class="box tip">
+  <span class="label">本節小結（第一節）</span>
+  <ol>
+    <li>$(a+b)^n$ 展開後共 $n+1$ 項，每一項都是「從 $n$ 個括號中選 $a$ 或 $b$」的結果。</li>
+    <li>某項 $a^{n-k}b^k$ 的係數，就是「$n$ 個括號中選 $k$ 個出 $b$」的方法數 $C^n_k$。</li>
+    <li>驗證方法：令 $a=b=1$，係數和必為 $2^n$；令 $a=1,\ b=-1$，交錯和必為 $0$（$n \ge 1$）。</li>
+    <li>$(a+b)^n \ne a^n + b^n$，中間的交叉項不可省略。</li>
+  </ol>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ul>
+    <li><strong>把 $(a+b)^2$ 算成 $a^2+b^2$</strong>：漏掉中間的 $2ab$。<br>
+    ・<em>怎麼避免</em>：展開時先寫出「左括號每一項 × 右括號每一項」共 $4$ 個乘積，再合併。</li>
+    <li><strong>係數與次數搞混</strong>：$(a+b)^3$ 的 $a^2b$ 係數是 $3$，不是 $2$ 也不是 $1$。<br>
+    ・<em>怎麼避免</em>：用「三個括號選出一個 $b$」來數：$C^3_1 = 3$。</li>
+  </ul>
+</div>
+
+<h2>二、二項展開式的一般項與指定項係數</h2>
+<p>在考試與實際計算中，我們很少需要把 $(2x-3y)^{10}$ 全部 $11$ 項都展開；大多數時候，題目只問你<strong>其中某一項</strong>（例如 $x^4y^6$ 的係數、常數項、或第 $4$ 項）。這時我們只需要盯住二項展開式的代表——<strong>一般項</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義　二項展開式的一般項（General Term）</span>
+  在 $(a+b)^n$ 按 $a$ 降冪（$b$ 升冪）的展開式中，記第 $k+1$ 項為 $T_{k+1}$，則
+  $$T_{k+1} = C^n_k a^{n-k} b^k \qquad (k = 0, 1, 2, \dots, n)$$
+  稱為 $(a+b)^n$ 展開式的<strong>一般項</strong>。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼是 $T_{k+1}$ 而不是 $T_k$？「二項式係數」和「項的係數」哪裡不一樣？</span>
+  <ul>
+    <li><strong>為何下標差 $1$</strong>：因為展開式是從 $k=0$ 開始數的！<br>
+      第 $1$ 項對應 $k=0$（$T_1 = C^n_0 a^n$）；第 $2$ 項對應 $k=1$（$T_2 = C^n_1 a^{n-1}b$）；依此類推，<strong>第 $m$ 項對應 $k = m-1$</strong>。寫作 $T_{k+1}$ 就是為了時時刻刻提醒自己：組合數下標 $k$ 比「第幾項」少 $1$！</li>
+    <li><strong>兩個名詞千萬別混為一談</strong>：以 $(2x - 3)^5$ 展開式中 $k=2$ 的那一項（第 $3$ 項）為例：
+      $$T_3 = C^5_2 (2x)^3 (-3)^2 = 10 \cdot 8x^3 \cdot 9 = 720 x^3$$
+      <ul>
+        <li>這項的<strong>二項式係數</strong>單指組合數本身：$C^5_2 = 10$（永遠是正整數，與 $2$、$-3$ 無關）。</li>
+        <li>這項的<strong>係數</strong>（或稱該項係數）是指所有數字因子乘完後的總結果：$720$（包含正負號與原本 $a, b$ 裡的數字）。</li>
+      </ul>
+    </li>
+    <li><strong>注意排列順序</strong>：$(a+b)^n$ 與 $(b+a)^n$ 展開後完全相等，但「第 $4$ 項」會因為你把誰擺前面而改變！遇到「求第 $m$ 項」時，一律照題目給的括號順序 $(a+b)^n$（即 $a$ 降冪、$b$ 升冪），或依題目明確指定的「按 $x$ 降冪／升冪」來排。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">推導：一般項 $T_{k+1}$ 是怎麼從組合意義來的？</span>
+  <p>回到第一節的想法：$(a+b)^n$ 展開前，每條路徑是「$n$ 個括號各選 $a$ 或 $b$」。若恰有 $k$ 個括號選 $b$，這條路徑的乘積為 $a^{n-k}b^k$（因為剩下 $n-k$ 個括號選 $a$）。</p>
+  <p>這樣的路徑共有 $C^n_k$ 條（從 $n$ 個括號中挑出 $k$ 個選 $b$）。把它們加總：
+  $$\underbrace{C^n_k\, a^{n-k}b^k}_{\text{同一種項，共 }C^n_k\text{ 條路徑}}$$
+  這就是一般項 $T_{k+1}$。它之所以寫成 $k+1$ 的下標，是因為 $k$ 從 $0$ 開始，第一項對應 $k=0$。</p>
+  <p><strong>數字驗證</strong>：$(a+b)^3$ 中 $a^2b$ 這一項，$k=1$，一般項 $C^3_1 a^2 b = 3a^2b$，與第一節用樹狀圖數出來的 $3$ 條路徑（$aab, aba, baa$）完全一致。</p>
+</div>
+
+<div class="box def">
+  <span class="label">定義　白話說明：本節的幾個關鍵詞</span>
+  <ul>
+    <li><strong>數文分離</strong>：把一個式子拆成「純數字部分」與「字母部分」。例如 $C^6_k\,(2x)^{6-k}\left(-\dfrac{1}{x}\right)^k$ 中，$C^6_k \cdot 2^{6-k}(-1)^k$ 是數字，$x^{6-2k}$ 是字母。拆開後，只要盯住字母部分的指數就好。<br>
+    例：$k=3$ 時，數字部分為 $20\cdot 8\cdot(-1) = -160$，字母部分為 $x^0 = 1$，所以常數項為 $-160$。</li>
+    <li><strong>指數等於目標</strong>：要找 $x^r$ 這一項，就讓字母部分的指數 $6-2k$ 等於 $r$，解出 $k$。這個 $k$ 就是要代入一般項的位置。</li>
+    <li><strong>合法的 $k$</strong>：指 $0\le k\le n$ 且為整數。例如 $k=\dfrac{16}{3}$ 不合法，代表該次方項不存在。</li>
+    <li><strong>負指數</strong>：$x^{-1}$ 的意思是 $\dfrac{1}{x}$。把分式改成負指數，才能用「指數相加」的規則合併。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 解題心法：求指定次方項的四步驟</span>
+  <ol>
+    <li><strong>寫一般項</strong>：套用 $T_{k+1} = C^n_k a^{n-k} b^k$，把負號與分數都完整留在括號內。</li>
+    <li><strong>數文分離</strong>：用指數律把「純數字（含正負號、參數）」集中到前面，把變數 $x$ 的次方合併成單一的 $x^{\text{某個關於 }k\text{ 的式子}}$。</li>
+    <li><strong>解 $k$ 並驗資格</strong>：令 $x$ 的指數等於題目要求的次方（求常數項就令指數 $= 0$），解出 $k$；<strong>務必檢查 $k$ 是否為 $0 \le k \le n$ 的整數</strong>！若不是整數或超出範圍，代表該次方項不存在（係數為 $0$）。</li>
+    <li><strong>代回算係數</strong>：將合法的 $k$ 代回數字部分，仔細計算（特別檢查 $(-1)^k$ 的正負號）。</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（基本：求指定項與第 $m$ 項）</span>
+  在 $(2x - 3y)^6$ 的展開式中（按 $x$ 降冪排列）：<br>
+  (1) 求第 $4$ 項，並分別寫出它的二項式係數與係數。<br>
+  (2) 求 $x^4 y^2$ 項的係數。
+  <details><summary>看詳解</summary><div>
+    <p>先寫出一般項（$a=2x$、$b=-3y$、$n=6$）：
+    $$T_{k+1} = C^6_k (2x)^{6-k}(-3y)^k = C^6_k \cdot 2^{6-k} \cdot (-3)^k \cdot x^{6-k} y^k$$</p>
+    <p>(1) 看到「第 $4$ 項」，先想到 $k+1=4 \implies k=3$。代回一般項：
+    $$T_4 = C^6_3 \cdot 2^{6-3} \cdot (-3)^3 \cdot x^3 y^3 = 20 \cdot 8 \cdot (-27) \cdot x^3 y^3 = -4320 x^3 y^3$$
+    ・第 $4$ 項為 $-4320 x^3 y^3$。<br>
+    ・該項的<strong>二項式係數</strong>為 $C^6_3 = 20$。<br>
+    ・該項的<strong>係數</strong>為 $-4320$。</p>
+    <p>(2) 要求 $x^4 y^2$ 項，比較指數得 $6-k=4$ 且 $k=2$，故 $k=2$（符合 $0\le 2\le 6$ 的整數）。<br>
+    代回數字部分：
+    $$C^6_2 \cdot 2^4 \cdot (-3)^2 = 15 \cdot 16 \cdot 9 = 2160$$
+    所以 $x^4 y^2$ 項的係數為 $2160$。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（中階：分式、負指數與常數項）</span>
+  在 $\left(x^2 - \dfrac{2}{x}\right)^9$ 的展開式中：<br>
+  (1) 求常數項。<br>
+  (2) 求 $x^3$ 項的係數。<br>
+  (3) 展開式中是否含有 $x^2$ 項？若有，求其係數；若無，說明理由。
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：看到分母有 $x$，先用負指數改寫成 $\dfrac{1}{x} = x^{-1}$，再用「數文分離」把 $x$ 的次方合併在一起。</p>
+    <p>寫出一般項（$a=x^2$、$b=-2x^{-1}$、$n=9$）：
+    $$\begin{aligned}
+    T_{k+1} &= C^9_k (x^2)^{9-k} (-2x^{-1})^k \\
+    &= C^9_k \cdot (-2)^k \cdot x^{18-2k} \cdot x^{-k} \\
+    &= C^9_k \cdot (-2)^k \cdot x^{18-3k} \qquad (k = 0,1,2,\dots,9)
+    \end{aligned}$$</p>
+    <p>(1) <strong>常數項</strong>就是 $x^0$ 項，令指數為 $0$：
+    $$18 - 3k = 0 \implies k = 6$$
+    $k=6$ 是 $0$ 到 $9$ 之間的整數，合法！代回係數部分（利用 $C^9_6 = C^9_3 = \dfrac{9\times 8\times 7}{3\times 2\times 1} = 84$）：
+    $$\text{常數項} = C^9_6 \cdot (-2)^6 = 84 \times 64 = 5376$$</p>
+    <p>(2) 求 $x^3$ 項，令指數為 $3$：
+    $$18 - 3k = 3 \implies 3k = 15 \implies k = 5$$
+    $k=5$ 合法！代回係數部分（$C^9_5 = C^9_4 = \dfrac{9\times 8\times 7\times 6}{4\times 3\times 2\times 1} = 126$）：
+    $$x^3\text{ 項係數} = C^9_5 \cdot (-2)^5 = 126 \times (-32) = -4032$$</p>
+    <p>(3) 若含有 $x^2$ 項，則需 $18 - 3k = 2 \implies 3k = 16 \implies k = \dfrac{16}{3}$。<br>
+    但 $k$ 必須是 $0$ 到 $9$ 的整數，$\dfrac{16}{3}$ 不是整數（事實上 $18-3k$ 永遠是 $3$ 的倍數，不可能等於 $2$），所以展開式中<strong>沒有 $x^2$ 項</strong>（其係數為 $0$）。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（進階：多項式乘積與含參數反推）</span>
+  (1) 求 $(1 + 2x)(x - 1)^7$ 展開式中 $x^3$ 項的係數。<br>
+  (2) 求 $(1 + x)^4 (1 - 2x)^5$ 展開式中 $x^2$ 項的係數。<br>
+  (3) 已知 $(ax + 1)^5$ 展開式中 $x^3$ 項的係數為 $80$，求實數 $a$ 的值。
+  <details><summary>看詳解</summary><div>
+    <p>(1) <strong>想法</strong>：看到兩個括號相乘求 $x^3$ 項，不必全部展開，只要「分類配對」左邊取幾次、右邊取幾次才能湊成 $x^3$！<br>
+    左邊 $(1+2x)$ 只有常數項 $1$ 與一次項 $2x$，因此湊出 $x^3$ 只有兩種搭配：<br>
+    ・左邊取 $1$，乘上右邊 $(x-1)^7$ 的 $x^3$ 項；<br>
+    ・左邊取 $2x$，乘上右邊 $(x-1)^7$ 的 $x^2$ 項。<br>
+    先寫出 $(x-1)^7$ 的一般項：$C^7_k x^{7-k}(-1)^k$。<br>
+    ・$x^3$ 項對應 $7-k=3 \implies k=4$，係數為 $C^7_4 (-1)^4 = 35 \times 1 = 35$。<br>
+    ・$x^2$ 項對應 $7-k=2 \implies k=5$，係數為 $C^7_5 (-1)^5 = 21 \times (-1) = -21$。<br>
+    兩類相加：
+    $$x^3\text{ 項係數} = 1 \times 35 + 2 \times (-21) = 35 - 42 = -7$$</p>
+
+    <p>(2) 同樣用「配對湊次方」的思想！$(1+x)^4$ 展開一般項為 $C^4_i x^i$；$(1-2x)^5$ 展開一般項為 $C^5_j (-2)^j x^j$。<br>
+    要湊出 $x^2$，必須滿足 $i + j = 2$，有 $(i,j) = (0,2),\ (1,1),\ (2,0)$ 三種情形：<br>
+    ・$i=0, j=2$：$\bigl(C^4_0\bigr)\bigl(C^5_2 (-2)^2\bigr) = 1 \times (10 \times 4) = 40$<br>
+    ・$i=1, j=1$：$\bigl(C^4_1\bigr)\bigl(C^5_1 (-2)^1\bigr) = 4 \times (5 \times (-2)) = -40$<br>
+    ・$i=2, j=0$：$\bigl(C^4_2\bigr)\bigl(C^5_0 (-2)^0\bigr) = 6 \times 1 = 6$<br>
+    合計：$40 + (-40) + 6 = 6$。</p>
+
+    <p>(3) 寫出 $(ax+1)^5$ 的一般項：$T_{k+1} = C^5_k (ax)^{5-k} \cdot 1^k = C^5_k a^{5-k} x^{5-k}$。<br>
+    要求 $x^3$ 項，令 $5-k=3 \implies k=2$。依題意列方程式：
+    $$C^5_2 a^3 = 80 \implies 10 a^3 = 80 \implies a^3 = 8 \implies a = 2$$
+    （注意 $a$ 為實數，三次方程 $a^3=8$ 的唯一實數解為 $a=2$；若是偶次方如 $a^2=4$，就要記得正負兩解 $\pm 2$！）</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（逆向：由指定項係數反推 $n$）</span>
+  已知 $(x+2)^n$ 的展開式中 $x^2$ 項的係數為 $240$，求正整數 $n$。
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：題目是「已知結果，求參數」，要<strong>倒過來</strong>：先寫出 $x^2$ 項的一般式，列出含 $n$ 的方程式，再解。</p>
+    <p><strong>第一步：寫一般項</strong>。$a=x$、$b=2$，一般項為 $T_{k+1} = C^n_k\, x^{n-k}\cdot 2^k$。<br>
+    目的：把 $x$ 的次方與 $k$ 的關係寫清楚。</p>
+    <p><strong>第二步：令 $x$ 的次方為 $2$</strong>。$n-k = 2 \implies k = n-2$。<br>
+    目的：找出是哪一項。代入 $k=n-2$，係數為 $C^n_{n-2}\cdot 2^{n-2}$。</p>
+    <p><strong>第三步：利用對稱性化簡組合數</strong>。$C^n_{n-2} = C^n_2 = \dfrac{n(n-1)}{2}$，所以係數為 $\dfrac{n(n-1)}{2}\cdot 2^{n-2}$。<br>
+    目的：把組合數換成多項式，方便解方程式。</p>
+    <p><strong>第四步：列方程並解</strong>。$\dfrac{n(n-1)}{2}\cdot 2^{n-2} = 240$。<br>
+    試 $n=6$：$\dfrac{6\cdot 5}{2}\cdot 2^4 = 15\times 16 = 240$，成立。<br>
+    為何只有一解？$n=5$ 時為 $10\times 8 = 80$，$n=7$ 時為 $21\times 32 = 672$。係數隨 $n$ 遞增，所以 $n=6$ 唯一。</p>
+    <p><strong>檢查</strong>：$n=6$ 時 $(x+2)^6$ 的 $x^2$ 項為 $C^6_4\, x^2\cdot 2^4 = 240x^2$，與題目相符。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（應用：複利與二項式展開的精確值）</span>
+  小美把 $100$ 萬元存入年利率 $3\%$ 的定存，每年本利一起轉存（複利），存滿 $5$ 年後，本利和是多少元？利息共多少元？（結果四捨五入到元）
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：每年都要乘上 $1.03$，$5$ 年後的本利和為 $1\,000\,000\times(1+0.03)^5$ 元。問題變成展開 $(1+0.03)^5$。</p>
+    <p><strong>逐步</strong>：取 $a=1$、$b=0.03$、$n=5$，係數依次為 $C^5_k$：$1,\ 5,\ 10,\ 10,\ 5,\ 1$。
+    $$\begin{aligned}
+    (1.03)^5 &= 1 + 5(0.03) + 10(0.03)^2 + 10(0.03)^3 + 5(0.03)^4 + (0.03)^5 \\
+    &= 1 + 0.15 + 10(0.0009) + 10(0.000027) + 5(0.00000081) + 0.0000000243 \\
+    &= 1 + 0.15 + 0.009 + 0.00027 + 0.00000405 + 0.0000000243 \\
+    &= 1.1592740743
+    \end{aligned}$$
+    理由：$n=5$ 是有限的，展開式只有 $6$ 項，所以這是<strong>精確值</strong>，不是近似值。</p>
+    <p><strong>本利和</strong>：$1\,000\,000\times 1.1592740743 = 1\,159\,274.07$，四捨五入為 $1\,159\,274$ 元。<br>
+    <strong>利息</strong>：$1\,159\,274 - 1\,000\,000 = 159\,274$ 元。</p>
+    <p><strong>檢查</strong>：$1.03^5$ 用計算機約為 $1.159274$，相符。觀察可知，前兩項 $1+0.15$ 已是大部分，後面的小項代表「利息的利息」。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（易錯陷阱：負號與指數的漏算）</span>
+  求 $\left(2x - \dfrac{1}{x}\right)^6$ 展開式中的常數項。
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：把負號打包進後項，取 $a=2x$、$b=-\dfrac{1}{x}$，一般項為 $T_{k+1}=C^6_k (2x)^{6-k}\left(-\dfrac{1}{x}\right)^k$。</p>
+    <p><strong>逐步</strong>：
+    $$T_{k+1} = C^6_k \cdot 2^{6-k} x^{6-k}\cdot (-1)^k x^{-k} = C^6_k\, 2^{6-k}(-1)^k\, x^{6-2k}$$
+    目的：把 $x$ 的指數集中成 $6-2k$，數字部分留在前面。</p>
+    <p>令 $x$ 的指數為 $0$：$6-2k = 0 \implies k=3$，是 $0\le 3\le 6$ 的整數，合法。</p>
+    <p>代回數字部分：$C^6_3 \cdot 2^3\cdot (-1)^3 = 20\times 8\times (-1) = -160$。</p>
+    <p><strong>易錯點</strong>：很多人會忘記 $(-1)^3$，直接寫成 $+160$。<br>
+    <strong>檢查</strong>：$k=3$ 是奇數，後項的次方為奇數，負號必定保留，所以答案應為負。</p>
+  </div></details>
+</div>
+
+<div class="box tip">
+  <span class="label">本節小結（第二節）</span>
+  <ol>
+    <li>一般項 $T_{k+1}=C^n_k a^{n-k}b^k$ 是找任何一項的通用公式，第 $m$ 項取 $k=m-1$。</li>
+    <li>求某次方項：令 $x$ 的指數等於目標，解 $k$，並檢查 $k$ 是否為 $0\le k\le n$ 的整數。</li>
+    <li>分清「二項式係數 $C^n_k$」與「項的係數」（後者包含數字與負號）。</li>
+    <li>已知係數反求參數時，先列出含參數的一般項方程，再解並逐一檢驗。</li>
+  </ol>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ul>
+    <li><strong>負數次方的指數算錯</strong>：$\dfrac{1}{x^2}$ 要改寫成 $x^{-2}$ 再合併指數，不可寫成 $x^{2}$。<br>
+    ・<em>怎麼避免</em>：先把所有分式改寫成負指數，再用指數律 $x^m \cdot x^n = x^{m+n}$ 合併。</li>
+    <li><strong>解 $k$ 後不檢查範圍</strong>：例如 $18-3k=2$ 得 $k=\dfrac{16}{3}$，仍硬要代入。<br>
+    ・<em>怎麼避免</em>：解出 $k$ 後，一定確認它是否為整數且落在 $[0,n]$ 內。</li>
+  </ul>
+</div>
+
+<h2>三、巴斯卡三角形與組合數的幾何結構</h2>
+<p>如果我們把 $(a+b)^0, (a+b)^1, (a+b)^2, \dots, (a+b)^6$ 的所有二項式係數 $C^n_k$ 居中排成一個三角形，就得到數學史上最著名的數字陣列——<strong>巴斯卡三角形（Pascal's Triangle）</strong>。在東方，北宋數學家賈憲與南宋數學家楊輝早在十一至十三世紀就已畫出這張表，用來開高次方根，因此中文也常稱它為<strong>楊輝三角</strong>或<strong>賈憲三角</strong>。</p>
+
+<svg width="640" height="355" viewBox="0 0 640 355" role="img" aria-label="巴斯卡三角形第 0 列至第 6 列，標示左右對稱軸、曲棍球棒恆等式 1+2+3+4=10、巴斯卡公式 10+5=15，以及各列總和 2^n">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f5d8a"/>
+    </marker>
+  </defs>
+  <!-- 中央對稱軸 -->
+  <line x1="290" y1="18" x2="290" y2="295" stroke="#d0ccc0" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="290" y="14" font-size="11.5" fill="#5f6b7a" text-anchor="middle">左右對稱軸</text>
+
+  <!-- 曲棍球棒底色帶：(1,1)->(2,1)->(3,1)->(4,1)->(5,2) -->
+  <path d="M 318 76 L 234 196 L 262 236" fill="none" stroke="#b9e2d5" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 318 76 L 234 196 L 262 236" fill="none" stroke="#3c8c74" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+  <!-- 高亮節點圓圈 -->
+  <g fill="#eef7f4" stroke="#3c8c74" stroke-width="1.8">
+    <circle cx="318" cy="76" r="13"/>
+    <circle cx="290" cy="116" r="13"/>
+    <circle cx="262" cy="156" r="13"/>
+    <circle cx="234" cy="196" r="13"/>
+    <circle cx="262" cy="236" r="14" fill="#3c8c74"/>
+  </g>
+  <g fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.8">
+    <circle cx="318" cy="236" r="14"/>
+    <circle cx="374" cy="236" r="13"/>
+    <circle cx="346" cy="276" r="14" fill="#2f5d8a"/>
+  </g>
+
+  <!-- 巴斯卡公式高亮箭頭：(5,3)=10 與 (5,4)=5 指向 (6,4)=15（置於圓圈上層確保箭頭清晰） -->
+  <line x1="326" y1="248" x2="337" y2="263" stroke="#2f5d8a" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <line x1="366" y1="248" x2="355" y2="263" stroke="#2f5d8a" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- 左側列次標籤 -->
+  <g font-size="13" fill="#5f6b7a" text-anchor="start">
+    <text x="20" y="41">n = 0</text>
+    <text x="20" y="81">n = 1</text>
+    <text x="20" y="121">n = 2</text>
+    <text x="20" y="161">n = 3</text>
+    <text x="20" y="201">n = 4</text>
+    <text x="20" y="241">n = 5</text>
+    <text x="20" y="281">n = 6</text>
+  </g>
+
+  <!-- 三角形數字 -->
+  <g font-size="15" font-weight="600" fill="#1f2933" text-anchor="middle">
+    <!-- n=0 -->
+    <text x="290" y="41">1</text>
+    <!-- n=1 -->
+    <text x="262" y="81">1</text><text x="318" y="81" fill="#1d5c49">1</text>
+    <!-- n=2 -->
+    <text x="234" y="121">1</text><text x="290" y="121" fill="#1d5c49">2</text><text x="346" y="121">1</text>
+    <!-- n=3 -->
+    <text x="206" y="161">1</text><text x="262" y="161" fill="#1d5c49">3</text><text x="318" y="161">3</text><text x="374" y="161">1</text>
+    <!-- n=4 -->
+    <text x="178" y="201">1</text><text x="234" y="201" fill="#1d5c49">4</text><text x="290" y="201">6</text><text x="346" y="201">4</text><text x="402" y="201">1</text>
+    <!-- n=5 -->
+    <text x="150" y="241">1</text><text x="206" y="241">5</text><text x="262" y="241" fill="#ffffff">10</text><text x="318" y="241" fill="#2f5d8a">10</text><text x="374" y="241" fill="#2f5d8a">5</text><text x="430" y="241">1</text>
+    <!-- n=6 -->
+    <text x="122" y="281">1</text><text x="178" y="281">6</text><text x="234" y="281">15</text><text x="290" y="281">20</text><text x="346" y="281" fill="#ffffff">15</text><text x="402" y="281">6</text><text x="458" y="281">1</text>
+  </g>
+
+  <!-- 右側各列總和 -->
+  <line x1="496" y1="22" x2="496" y2="290" stroke="#e4e1d8" stroke-width="1.2"/>
+  <g font-size="13" fill="#5f6b7a" text-anchor="start">
+    <text x="512" y="16" font-weight="700" fill="#1f2933">各列總和 (2ⁿ)</text>
+    <text x="512" y="41">2⁰ = 1</text>
+    <text x="512" y="81">2¹ = 2</text>
+    <text x="512" y="121">2² = 4</text>
+    <text x="512" y="161">2³ = 8</text>
+    <text x="512" y="201">2⁴ = 16</text>
+    <text x="512" y="241">2⁵ = 32</text>
+    <text x="512" y="281">2⁶ = 64</text>
+  </g>
+
+  <!-- 底部圖例（分行排列避免重疊） -->
+  <g font-size="13" fill="#1f2933">
+    <circle cx="36" cy="314" r="6" fill="#3c8c74"/>
+    <text x="50" y="319">曲棍球棒恆等式：1 + 2 + 3 + 4 = 10（C¹₁ + C²₁ + C³₁ + C⁴₁ = C⁵₂）</text>
+    <circle cx="36" cy="339" r="6" fill="#2f5d8a"/>
+    <text x="50" y="344">巴斯卡公式：10 + 5 = 15（C⁵₃ + C⁵₄ = C⁶₄）</text>
+  </g>
+</svg>
+
+<p>巴斯卡三角形還和第 14 課學過的<strong>棋盤捷徑</strong>有著一模一樣的靈魂！想像一個格點棋盤，從原點 $(0,0)$ 出發，每一步只能<strong>向右走 1 格</strong>（想像成在括號裡選 $a$）或<strong>向上走 1 格</strong>（想像成在括號裡選 $b$）。要走到格點 $(i,j)$，總共要走 $n = i+j$ 步，其中挑出 $j$ 步向上走，因此到達 $(i,j)$ 的捷徑數正好是 $C^{i+j}_j$！把棋盤順時針轉個角度，它就是巴斯卡三角形：</p>
+
+<svg width="560" height="260" viewBox="0 0 560 260" role="img" aria-label="從原點 (0,0) 出發只能向右或向上走一格的格點棋盤，每個格點 (i,j) 的捷徑數為 C^(i+j)_j，高亮顯示到達 (3,2) 的 10 條捷徑是由 (2,2) 的 6 條與 (3,1) 的 4 條匯聚而成">
+  <defs>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c06c2b"/>
+    </marker>
+  </defs>
+  <!-- 格線 i=0..4 (x=60..332, step 68), j=0..3 (y=210..54, step -52) -->
+  <g stroke="#d7d4ca" stroke-width="1.5">
+    <line x1="60" y1="210" x2="332" y2="210"/>
+    <line x1="60" y1="158" x2="332" y2="158"/>
+    <line x1="60" y1="106" x2="332" y2="106"/>
+    <line x1="60" y1="54"  x2="332" y2="54"/>
+    <line x1="60"  y1="210" x2="60"  y2="54"/>
+    <line x1="128" y1="210" x2="128" y2="54"/>
+    <line x1="196" y1="210" x2="196" y2="54"/>
+    <line x1="264" y1="210" x2="264" y2="54"/>
+    <line x1="332" y1="210" x2="332" y2="54"/>
+  </g>
+
+  <!-- 格點節點 -->
+  <g fill="#fdfcf8" stroke="#2f5d8a" stroke-width="1.3">
+    <!-- j=0 -->
+    <circle cx="60" cy="210" r="13"/><circle cx="128" cy="210" r="13"/><circle cx="196" cy="210" r="13"/><circle cx="264" cy="210" r="13"/><circle cx="332" cy="210" r="13"/>
+    <!-- j=1 -->
+    <circle cx="60" cy="158" r="13"/><circle cx="128" cy="158" r="13"/><circle cx="196" cy="158" r="13"/><circle cx="264" cy="158" r="14" fill="#fef3e8" stroke="#c06c2b" stroke-width="2"/><circle cx="332" cy="158" r="13"/>
+    <!-- j=2 -->
+    <circle cx="60" cy="106" r="13"/><circle cx="128" cy="106" r="13"/><circle cx="196" cy="106" r="14" fill="#fef3e8" stroke="#c06c2b" stroke-width="2"/><circle cx="264" cy="106" r="15" fill="#c06c2b" stroke="#c06c2b"/><circle cx="332" cy="106" r="13"/>
+    <!-- j=3 -->
+    <circle cx="60" cy="54" r="13"/><circle cx="128" cy="54" r="13"/><circle cx="196" cy="54" r="13"/><circle cx="264" cy="54" r="13"/><circle cx="332" cy="54" r="13"/>
+  </g>
+
+  <!-- 高亮巴斯卡匯聚箭頭：(2,2)->(3,2) 與 (3,1)->(3,2) -->
+  <line x1="211" y1="106" x2="248" y2="106" stroke="#c06c2b" stroke-width="2.6" marker-end="url(#arrowRed)"/>
+  <line x1="264" y1="143" x2="264" y2="122" stroke="#c06c2b" stroke-width="2.6" marker-end="url(#arrowRed)"/>
+
+  <!-- 格點捷徑數 -->
+  <g font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">
+    <!-- j=0 -->
+    <text x="60" y="215">1</text><text x="128" y="215">1</text><text x="196" y="215">1</text><text x="264" y="215">1</text><text x="332" y="215">1</text>
+    <!-- j=1 -->
+    <text x="60" y="163">1</text><text x="128" y="163">2</text><text x="196" y="163">3</text><text x="264" y="163" fill="#a65214">4</text><text x="332" y="163">5</text>
+    <!-- j=2 -->
+    <text x="60" y="111">1</text><text x="128" y="111">3</text><text x="196" y="111" fill="#a65214">6</text><text x="264" y="111" fill="#ffffff">10</text><text x="332" y="111">15</text>
+    <!-- j=3 -->
+    <text x="60" y="59">1</text><text x="128" y="59">4</text><text x="196" y="59">10</text><text x="264" y="59">20</text><text x="332" y="59">35</text>
+  </g>
+
+  <!-- 軸標註 -->
+  <g font-size="12" fill="#5f6b7a" text-anchor="middle">
+    <text x="60" y="242">(0,0) 起點</text>
+    <text x="128" y="242">i=1</text>
+    <text x="196" y="242">i=2</text>
+    <text x="264" y="242">i=3</text>
+    <text x="332" y="242">i=4（向右）</text>
+    <text x="28" y="162">j=1</text>
+    <text x="28" y="110">j=2</text>
+    <text x="28" y="58">j=3</text>
+    <text x="28" y="34">向上</text>
+  </g>
+
+  <!-- 右側解說框 -->
+  <rect x="362" y="42" width="190" height="176" rx="8" fill="#fdfcf8" stroke="#e4e1d8" stroke-width="1.5"/>
+  <g font-size="13" fill="#1f2933">
+    <text x="374" y="68" font-weight="700" fill="#2f5d8a">格點捷徑 ＝ 組合數</text>
+    <text x="374" y="94">・向右 1 步 ↔ 括號選 a</text>
+    <text x="374" y="116">・向上 1 步 ↔ 括號選 b</text>
+    <text x="374" y="142">抵達 (3, 2) 需 3 右 2 上：</text>
+    <text x="374" y="164" font-weight="700" fill="#a65214">捷徑數 = C⁵₂ = 10</text>
+    <text x="374" y="188" font-size="12" fill="#5f6b7a">最後一步必從 (2,2) 或 (3,1)</text>
+    <text x="374" y="206" font-size="12" font-weight="700" fill="#a65214">故 C⁴₂ + C⁴₁ = 6 + 4 = 10</text>
+  </g>
+</svg>
+
+<div class="box def">
+  <span class="label">定義　白話說明：巴斯卡三角形與組合數的位置</span>
+  <ul>
+    <li><strong>列與行</strong>：第 $n$ 列就是 $(a+b)^n$ 的所有二項式係數 $C^n_0, C^n_1, \dots, C^n_n$，從左到右排列。第 $0$ 列只有一個數 $1$，第 $1$ 列是 $1,1$，以此類推。</li>
+    <li><strong>肩上兩數</strong>：一格的「肩上」指的是上一列在它左上與右上的兩個數。例如第 $4$ 列的 $6$，肩上是第 $3$ 列的 $3$ 與 $3$，$3+3=6$。</li>
+    <li><strong>位置記號</strong>：$C^n_k$ 就是第 $n$ 列、第 $k$ 個位置（從 $0$ 數起）的數。因此「第 $4$ 列的第 $2$ 個數」寫成 $C^4_2 = 6$，而不是「第 $4$ 個數」。</li>
+  </ul>
+</div>
+
+<div class="box thm">
+  <span class="label">定理　巴斯卡三角形的四大核心性質</span>
+  <ol>
+    <li><strong>兩側皆為 $1$ 與左右對稱</strong>：$C^n_0 = C^n_n = 1$，且對任意 $0 \le k \le n$，
+      $$C^n_k = C^n_{n-k}$$
+    </li>
+    <li><strong>巴斯卡公式（Pascal's Identity）</strong>：每個內部數字等於它「肩上兩個數字之和」：
+      $$C^{n-1}_{k-1} + C^{n-1}_k = C^n_k \qquad (1 \le k \le n-1)$$
+    </li>
+    <li><strong>各列總和為 $2^n$</strong>：
+      $$C^n_0 + C^n_1 + C^n_2 + \cdots + C^n_n = 2^n$$
+    </li>
+    <li><strong>上指標求和（曲棍球棒恆等式／朱世傑恆等式）</strong>：沿著巴斯卡三角形的斜線一路向下加，總和等於「轉彎後下一格」的數字：
+      $$C^r_r + C^{r+1}_r + C^{r+2}_r + \cdots + C^n_r = C^{n+1}_{r+1} \qquad (n \ge r \ge 0)$$
+      用對稱性 $C^m_r = C^m_{m-r}$ 也能寫成另一側的等價版本（下指標與上指標同步加 $1$）：
+      $$C^r_0 + C^{r+1}_1 + C^{r+2}_2 + \cdots + C^{r+k}_k = C^{r+k+1}_k$$
+    </li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼 $C^n_k = C^n_{n-k}$ 有直觀意義？（組合故事）</span>
+  <p>在 $(a+b)^n$ 中，選 $k$ 個括號出 $b$ 的方法，與選 $n-k$ 個括號出 $b$ 的方法一一對應：只要把「選出的 $k$ 個」換成「沒選的 $n-k$ 個」，就得到另一種選法，而且這種對應是互逆的。因此兩者數量相等。</p>
+  <p><strong>數字例子</strong>：從 $5$ 人中選 $2$ 人當代表，有 $C^5_2 = 10$ 種；從 $5$ 人中選 $3$ 人留在場外（即「選 $2$ 人去」的補集），也是 $C^5_3 = 10$ 種。兩者一定相等。<br>
+  <strong>用途</strong>：當 $k$ 比較大時，改算 $C^n_{n-k}$，數字較小、計算量較少。例如 $C^{12}_{10} = C^{12}_2 = 66$，比直接算 $C^{12}_{10}$ 快得多。</p>
+</div>
+
+<div class="box why">
+  <span class="label">推導：對稱性與巴斯卡公式的代數證明（附數字驗證）</span>
+  <p><strong>【對稱性 $C^n_k = C^n_{n-k}$】</strong></p>
+  $$C^n_{n-k} = \frac{n!}{(n-k)!\,\bigl(n-(n-k)\bigr)!} = \frac{n!}{(n-k)!\,k!} = C^n_k$$
+  <p>逐步說明：第一步把下標 $n-k$ 代入組合數公式，分母第二項 $n-(n-k)$ 化簡為 $k$；第二步只是把分母兩個階乘交換順序，乘法交換律不改變值。<br>
+  <strong>數字驗證</strong>：$C^5_2 = \dfrac{5!}{2!\,3!} = 10$，$C^5_3 = \dfrac{5!}{3!\,2!} = 10$，相等。</p>
+
+  <p><strong>【巴斯卡公式 $C^{n-1}_{k-1}+C^{n-1}_k = C^n_k$（$1\le k\le n-1$）】</strong></p>
+  $$\begin{aligned}
+  C^{n-1}_{k-1} + C^{n-1}_k &= \frac{(n-1)!}{(k-1)!\,(n-k)!} + \frac{(n-1)!}{k!\,(n-1-k)!} \\
+  &= \frac{(n-1)!\cdot k}{k!\,(n-k)!} + \frac{(n-1)!\cdot (n-k)}{k!\,(n-k)!} \\
+  &= \frac{(n-1)!\,\bigl(k+(n-k)\bigr)}{k!\,(n-k)!} = \frac{n\,(n-1)!}{k!\,(n-k)!} = \frac{n!}{k!\,(n-k)!} = C^n_k
+  \end{aligned}$$
+  <p>逐步說明：第一行只是把兩個組合數展開成階乘。第二行是<strong>通分</strong>：第一項的分母 $(k-1)!$ 乘上 $k$ 變成 $k!$，分子也乘上 $k$；第二項的分母 $(n-1-k)!$ 乘上 $(n-k)$ 變成 $(n-k)!$，分子也乘上 $(n-k)$。第三行把分子的 $(n-1)!$ 提出，並把 $k+(n-k)=n$ 合併。第四行用 $n\cdot(n-1)! = n!$ 完成。<br>
+  <strong>數字驗證</strong>：$C^4_1 + C^4_2 = 4 + 6 = 10 = C^5_2$，相符。</p>
+
+  <p><strong>【為什麼 $C^n_0 = C^n_n = 1$】</strong>：$C^n_0 = \dfrac{n!}{0!\,n!} = \dfrac{n!}{n!} = 1$，因為約定 $0!=1$，代表「一個都不選」只有一種方法。$C^n_n$ 同理。</p>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼曲棍球棒恆等式 $C^r_r + C^{r+1}_r + \cdots + C^n_r = C^{n+1}_{r+1}$ 會成立？</span>
+  <p><strong>【看法一：用巴斯卡公式「滾雪球合併」】</strong></p>
+  <p>關鍵第一步是<strong>把最前面的 $C^r_r$（$=1$）換成 $C^{r+1}_{r+1}$（也 $=1$）</strong>，這樣就能觸發巴斯卡公式的骨牌效應！</p>
+  $$\begin{aligned}
+  &\underbrace{C^r_r}_{=\,C^{r+1}_{r+1}} + C^{r+1}_r + C^{r+2}_r + \cdots + C^n_r \\
+  &= \underbrace{\left(C^{r+1}_{r+1} + C^{r+1}_r\right)}_{=\,C^{r+2}_{r+1}} + C^{r+2}_r + \cdots + C^n_r \\
+  &= \underbrace{\left(C^{r+2}_{r+1} + C^{r+2}_r\right)}_{=\,C^{r+3}_{r+1}} + \cdots + C^n_r = \cdots = C^n_{r+1} + C^n_r = C^{n+1}_{r+1}
+  \end{aligned}$$
+  <p>一步接一步「雪球越滾越大」，整串連加瞬間縮成一個組合數 $C^{n+1}_{r+1}$！</p>
+
+  <p><strong>【看法二：組合說故事法（依最大號碼分類）】</strong></p>
+  <p>想像從號碼 $1, 2, 3, \dots, n+1$ 這 $n+1$ 個球中任取 $r+1$ 個球，方法數顯然是 $C^{n+1}_{r+1}$。<br>
+  換個角度，我們按照<strong>取出的球中「最大號碼」是多少</strong>來分類（互不重疊、不遺漏）：</p>
+  <ul>
+    <li>若最大號碼是 $r+1$：另外 $r$ 球只能從 $1\sim r$ 裡選，有 $C^r_r$ 種。</li>
+    <li>若最大號碼是 $r+2$：另外 $r$ 球從 $1\sim r+1$ 裡選，有 $C^{r+1}_r$ 種。</li>
+    <li>……</li>
+    <li>若最大號碼是 $n+1$：另外 $r$ 球從 $1\sim n$ 裡選，有 $C^n_r$ 種。</li>
+  </ul>
+  <p>由加法原理，各類加總必等於全部選法，因此 $C^r_r + C^{r+1}_r + \cdots + C^n_r = C^{n+1}_{r+1}$！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（基本：巴斯卡公式與曲棍球棒求和）</span>
+  計算下列各式的值：<br>
+  (1) $C^3_3 + C^4_3 + C^5_3 + \cdots + C^{10}_3$<br>
+  (2) $C^5_2 + C^5_3 + C^6_4 + C^7_5$<br>
+  (3) $C^4_2 + C^5_2 + C^6_2 + \cdots + C^{12}_2$
+  <details><summary>看詳解</summary><div>
+    <p>(1) <strong>想法</strong>：看到下標固定都是 $3$、上標從 $3$ 連續遞增到 $10$，直接套曲棍球棒恆等式（起點剛好是 $C^3_3$，完全不缺項）：
+    $$C^3_3 + C^4_3 + C^5_3 + \cdots + C^{10}_3 = C^{10+1}_{3+1} = C^{11}_4 = \frac{11\times 10\times 9\times 8}{4\times 3\times 2\times 1} = 330$$</p>
+    <p>(2) <strong>想法</strong>：看到前兩項上標相同、下標差 $1$，直接用巴斯卡公式一路往右滾雪球合併！
+    $$\begin{aligned}
+    (C^5_2 + C^5_3) + C^6_4 + C^7_5 &= C^6_3 + C^6_4 + C^7_5 \\
+    &= C^7_4 + C^7_5 = C^8_5 = C^8_3 = \frac{8\times 7\times 6}{3\times 2\times 1} = 56
+    \end{aligned}$$</p>
+    <p>(3) <strong>想法</strong>：小心！曲棍球棒公式要求從 $C^r_r$ 開始（這題下標是 $2$，應從 $C^2_2$ 開始），但題目從 $C^4_2$ 開始，<strong>少了 $C^2_2$ 與 $C^3_2$</strong>！先補再減：
+    $$\begin{aligned}
+    C^4_2 + C^5_2 + \cdots + C^{12}_2 &= \left(C^2_2 + C^3_2 + C^4_2 + \cdots + C^{12}_2\right) - \left(C^2_2 + C^3_2\right) \\
+    &= C^{13}_3 - (1 + 3) = \frac{13\times 12\times 11}{3\times 2\times 1} - 4 = 286 - 4 = 282
+    \end{aligned}$$
+    （也可以把 $C^2_2+C^3_2$ 寫成 $C^4_3=4$，所以原式 $= C^{13}_3 - C^4_3 = 286 - 4 = 282$。）</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（進階：二項式連加與數列級數的跨單元連結）</span>
+  (1) 求 $(1+x) + (1+x)^2 + (1+x)^3 + \cdots + (1+x)^{10}$ 展開式中 $x^3$ 項的係數。<br>
+  (2) 利用曲棍球棒恆等式，計算 $1\cdot 2 + 2\cdot 3 + 3\cdot 4 + \cdots + 15\cdot 16$，並藉此推導第 11 課的級數公式 $\sum\limits_{k=1}^{n} k(k+1)$。
+  <details><summary>看詳解</summary><div>
+    <p>(1) 這題有兩種絕妙解法，學起來非常受用！<br>
+    <strong>【解法一：逐項取係數 ＋ 曲棍球棒】</strong><br>
+    $(1+x)$ 與 $(1+x)^2$ 的次數都不到 $3$，不含 $x^3$ 項；從 $(1+x)^3$ 到 $(1+x)^{10}$，各項的 $x^3$ 係數分別是 $C^3_3, C^4_3, C^5_3, \dots, C^{10}_3$。<br>
+    因此總係數為：
+    $$C^3_3 + C^4_3 + C^5_3 + \cdots + C^{10}_3 = C^{11}_4 = 330$$
+    <strong>【解法二：先用第 11 課等比級數求和】</strong><br>
+    把整串看成首項 $a_1=(1+x)$、公比 $r=(1+x)$、共 $10$ 項的等比級數：
+    $$(1+x) + (1+x)^2 + \cdots + (1+x)^{10} = \frac{(1+x)\bigl((1+x)^{10}-1\bigr)}{(1+x)-1} = \frac{(1+x)^{11} - (1+x)}{x}$$
+    因為最後要除以 $x$，整個分式的 $x^3$ 項係數，就等於分子 $(1+x)^{11} - (1+x)$ 中的 <strong>$x^4$ 項係數</strong>！<br>
+    而 $(1+x)$ 沒有 $x^4$ 項，所以答案就是 $(1+x)^{11}$ 的 $x^4$ 項係數 $= C^{11}_4 = 330$！<br>
+    （你看：兩種解法合起來，竟然等於又給了曲棍球棒恆等式一個超酷的代數證明！）</p>
+
+    <p>(2) <strong>想法</strong>：觀察 $k(k+1)$ 與組合數的關係——因為 $C^{k+1}_2 = \dfrac{(k+1)k}{2}$，所以
+    $$k(k+1) = 2\, C^{k+1}_2$$
+    把每一項都改寫成組合數：
+    $$\begin{aligned}
+    1\cdot 2 + 2\cdot 3 + 3\cdot 4 + \cdots + 15\cdot 16 &= 2C^2_2 + 2C^3_2 + 2C^4_2 + \cdots + 2C^{16}_2 \\
+    &= 2\left(C^2_2 + C^3_2 + C^4_2 + \cdots + C^{16}_2\right) \\
+    &= 2\,C^{17}_3 = 2\times \frac{17\times 16\times 15}{3\times 2\times 1} = 2\times 680 = 1360
+    \end{aligned}$$
+    同樣道理，推廣到一般正整數 $n$：
+    $$\sum_{k=1}^{n} k(k+1) = 2\sum_{k=1}^{n} C^{k+1}_2 = 2\,C^{n+2}_3 = 2\cdot \frac{(n+2)(n+1)n}{6} = \frac{n(n+1)(n+2)}{3}$$
+    不必拆開背 $\sum k^2$ 與 $\sum k$，兩行就推導出來了！</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（逆向：由巴斯卡公式反推 $n$）</span>
+  求正整數 $n$，使得 $C^{n+1}_3 = 2\,C^n_2$（$n\ge 2$）。
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：兩邊都是組合數，先全部改寫成多項式，才能比較。</p>
+    <p><strong>逐步</strong>：
+    $$C^{n+1}_3 = \frac{(n+1)\,n\,(n-1)}{3\times 2\times 1} = \frac{(n+1)n(n-1)}{6}, \qquad 2C^n_2 = 2\cdot\frac{n(n-1)}{2\times 1} = n(n-1)$$
+    理由：$C^{n+1}_3$ 的分子是從 $n+1$ 往下連乘 $3$ 個數，$C^n_2$ 是從 $n$ 往下連乘 $2$ 個數，各自寫開即可。</p>
+    <p>列方程：$\dfrac{(n+1)n(n-1)}{6} = n(n-1)$。因為 $n\ge 2$ 時 $n(n-1)\ne 0$，兩邊可以同除以 $n(n-1)$，得 $\dfrac{n+1}{6} = 1 \implies n = 5$。<br>
+    目的：同除以一個因子前，必須確認它不為零，這是解題的基本紀律。<br>
+    （若 $n=1$，兩邊都是 $0$，恆成立，所以題目限定 $n\ge 2$。）</p>
+    <p><strong>檢查</strong>：$C^6_3 = 20$，$2C^5_2 = 2\times 10 = 20$，相符。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14（應用：街道走法與巴斯卡三角形）</span>
+  小明從家（點 $A$）到學校（點 $B$），街道是方格狀，他每一段只能「向東」或「向北」走，且每段都是一格長。若 $A$ 到 $B$ 需要向東走 $5$ 格、向北走 $3$ 格，共有多少種不同的走法？
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：不論怎麼走，總步數固定是 $5+3=8$ 步。每一種走法就是在這 $8$ 步中「挑出哪 $3$ 步是向北」，與第 14 課的排列組合計數相同。</p>
+    <p><strong>逐步</strong>：方法數 $= C^8_3 = \dfrac{8\times 7\times 6}{3\times 2\times 1} = 56$ 種。<br>
+    目的：把路線問題轉換成「從 $8$ 個位置選 $3$ 個」的組合數。</p>
+    <p><strong>用巴斯卡三角形驗證</strong>：設 $P(i,j)$ 為到達「東 $i$ 格、北 $j$ 格」的路線數。最後一步必從西邊或南邊來，所以 $P(i,j)=P(i-1,j)+P(i,j-1)$，這正是巴斯卡公式。依序填表會得到與 $C^{i+j}_j$ 相同的數字，因此 $P(5,3)=56$。</p>
+    <p><strong>檢查</strong>：若只需向東 $1$ 格、向北 $1$ 格，路線為「東北」與「北東」共 $2$ 種，即 $C^2_1 = 2$，合乎直觀。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15（易錯陷阱：巴斯卡公式的上下標對應）</span>
+  化簡 $C^7_3 + C^7_4$，並說明錯誤寫法 $C^8_3$ 為什麼不對。
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：兩個組合數的上標都是 $7$，下標差 $1$（$3$ 與 $4$），正是巴斯卡公式的形狀 $C^{n-1}_{k-1}+C^{n-1}_{k}$，其中 $n-1=7$、$k=4$。</p>
+    <p><strong>逐步</strong>：套用公式，上標加 $1$，下標取較大者：$C^7_3 + C^7_4 = C^8_4$。<br>
+    計算驗證：$C^7_3 = \dfrac{7\times 6\times 5}{3\times 2\times 1} = 35$，$C^7_4 = C^7_3 = 35$，相加為 $70$；而 $C^8_4 = \dfrac{8\times 7\times 6\times 5}{4\times 3\times 2\times 1} = 70$，相符。</p>
+    <p><strong>易錯點</strong>：有人寫成 $C^8_3$，那是 $56$，不等於 $70$。錯在把下標寫成較小的 $3$，正確的是下標取較大者（即 $k=4$）。<br>
+    <strong>避免方法</strong>：先寫出公式的完整形狀 $C^{n-1}_{k-1}+C^{n-1}_k=C^n_k$，對照上下標位置，再用 $35+35=70$ 檢查。</p>
+  </div></details>
+</div>
+
+<div class="box tip">
+  <span class="label">本節小結（第三節）</span>
+  <ol>
+    <li>巴斯卡三角形每一格都是「肩上兩數之和」，對應巴斯卡公式 $C^n_k = C^{n-1}_{k-1}+C^{n-1}_k$。</li>
+    <li>對稱性 $C^n_k=C^n_{n-k}$ 可以減少計算量，例如 $C^{10}_8 = C^{10}_2 = 45$。</li>
+    <li>斜線求和（曲棍球棒）要檢查起點是否為 $C^r_r$，缺項要補減。</li>
+    <li>巴斯卡三角形就是格點路線數，走路與選取問題都能用它計算。</li>
+  </ol>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ul>
+    <li><strong>巴斯卡公式的上標寫錯</strong>：把 $C^7_3+C^7_4$ 寫成 $C^7_7$ 之類的錯誤。<br>
+    ・<em>怎麼避免</em>：上標永遠加 $1$，因為是從第 $n-1$ 列走到第 $n$ 列。</li>
+    <li><strong>曲棍球棒從錯誤的起點開始</strong>：$C^4_2+\cdots+C^{12}_2$ 直接寫成 $C^{13}_3$。<br>
+    ・<em>怎麼避免</em>：起點要是 $C^r_r$（這裡 $r=2$，應從 $C^2_2$ 起算），缺項要補減。</li>
+  </ul>
+</div>
+
+<h2>四、二項式係數的性質、賦值法與最大項</h2>
+<p>在標準展開式 $(1+x)^n = C^n_0 + C^n_1 x + C^n_2 x^2 + \cdots + C^n_n x^n$ 中，左右兩邊是一個對<strong>所有實數 $x$</strong> 都成立的恆等式。這意味著我們可以自由挑選漂亮的數字代進 $x$（例如 $x=1, -1, 0, 2$），把原本難算的一長串組合數瞬間壓縮成一個次方！這種極具威力的技巧，稱為<strong>賦值法（代入法）</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義　白話說明：賦值法、係數和、交錯和</span>
+  <ul>
+    <li><strong>係數和</strong>：多項式中所有係數加起來的值。例如 $3x^2 - 5x + 7$ 的係數和為 $3 - 5 + 7 = 5$。</li>
+    <li><strong>賦值法</strong>：因為等號兩邊對所有 $x$ 都成立，可以挑特定的 $x$ 代入，把複雜的展開式變成一個數。$x=1$ 把所有項加在一起；$x=0$ 只剩常數項；$x=-1$ 讓奇次項變號。</li>
+    <li><strong>交錯和</strong>：正負號交替的和，例如 $C^n_0 - C^n_1 + C^n_2 - \cdots$。它就是 $x=-1$ 的代入值。</li>
+    <li><strong>偶次項與奇次項</strong>：指次數為偶數或奇數的項。它們的和可以把 $f(1)$ 與 $f(-1)$ 相加或相減後除以 $2$ 得到。</li>
+  </ul>
+</div>
+
+<div class="box thm">
+  <span class="label">定理　二項式係數的和與一般多項式賦值法</span>
+  <ol>
+    <li><strong>全部二項式係數和</strong>（令 $(1+x)^n$ 中 $x=1$）：
+      $$C^n_0 + C^n_1 + C^n_2 + \cdots + C^n_n = 2^n$$
+    </li>
+    <li><strong>交錯和為 $0$</strong>（令 $(1+x)^n$ 中 $x=-1$，且 $n \ge 1$）：
+      $$C^n_0 - C^n_1 + C^n_2 - C^n_3 + \cdots + (-1)^n C^n_n = 0$$
+    </li>
+    <li><strong>偶下標和 ＝ 奇下標和 ＝ $2^{n-1}$</strong>（由前兩式相加、相減再除以 $2$，$n \ge 1$）：
+      $$C^n_0 + C^n_2 + C^n_4 + \cdots = C^n_1 + C^n_3 + C^n_5 + \cdots = 2^{n-1}$$
+    </li>
+    <li><strong>一般多項式的係數和公式</strong>：若 $f(x) = a_0 + a_1 x + a_2 x^2 + \cdots + a_n x^n$，則：
+      <ul>
+        <li>常數項：$a_0 = f(0)$</li>
+        <li>全部係數和：$a_0 + a_1 + a_2 + \cdots + a_n = f(1)$</li>
+        <li>交錯係數和：$a_0 - a_1 + a_2 - \cdots + (-1)^n a_n = f(-1)$</li>
+        <li>偶次項係數和：$a_0 + a_2 + a_4 + \cdots = \dfrac{f(1) + f(-1)}{2}$</li>
+        <li>奇次項係數和：$a_1 + a_3 + a_5 + \cdots = \dfrac{f(1) - f(-1)}{2}$</li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼 $C^n_0 + C^n_1 + \cdots + C^n_n = 2^n$，而且奇偶兩半剛好平分？</span>
+  <p><strong>【代數觀點】</strong>在 $(1+x)^n = C^n_0 + C^n_1 x + \cdots + C^n_n x^n$ 中：<br>
+  ・代入 $x=1$，左式 $=(1+1)^n = 2^n$，右式 $=C^n_0 + C^n_1 + \cdots + C^n_n$。<br>
+  ・代入 $x=-1$（$n\ge 1$），左式 $=(1-1)^n = 0$，右式 $=C^n_0 - C^n_1 + C^n_2 - \cdots + (-1)^n C^n_n$。把負項移到等號另一邊，立刻得到「偶下標總和 ＝ 奇下標總和」，因為兩邊合起來是 $2^n$，所以各自必為 $\dfrac{2^n}{2} = 2^{n-1}$！</p>
+  <p><strong>【組合觀點（子集計數）】</strong>設一個集合 $S$ 有 $n$ 個元素，要問「$S$ 共有幾個子集」？<br>
+  ・<strong>乘法原理觀點</strong>：每個元素都有「選進子集」或「不選」兩種決定，共 $2\times 2\times \cdots \times 2 = 2^n$ 個子集。<br>
+  ・<strong>分類加法觀點</strong>：按子集的元素個數分類，有 $0$ 個元素的子集 $C^n_0$ 個、$1$ 個元素的 $C^n_1$ 個……$n$ 個元素的 $C^n_n$ 個，總計 $C^n_0 + C^n_1 + \cdots + C^n_n$ 個。兩種算法數同一件事，必然相等！</p>
+  <p>那為什麼「偶數個元素的子集」和「奇數個元素的子集」一樣多？隨便鎖定一個元素（例如 $1$ 號元素）：對任意子集，把「放進 $1$ 號」與「拿出 $1$ 號」配成一對，每一對裡剛好一個是偶數個元素、一個是奇數個元素！這種「一對一配對」讓兩邊數量完美相等，各佔一半 $2^{n-1}$。</p>
+</div>
+
+<p>除了「總和」，我們還常關心「這一列二項式係數裡，<strong>哪一個最大</strong>？」看看巴斯卡三角形的每一列：先由 $1$ 一路變大，到正中間登頂，再對稱地一路變小。我們把 $n=6$（偶數）與 $n=7$（奇數）畫成長條圖比較一下：</p>
+
+<svg width="660" height="250" viewBox="0 0 660 250" role="img" aria-label="二項式係數長條圖對照：左圖 n=6 為偶數，唯一最大值在 k=3（C^6_3=20）；右圖 n=7 為奇數，最大值在 k=3 與 k=4 並列（C^7_3=C^7_4=35）">
+  <!-- 左圖：n=6 (基線 y=200，高度比例 7px/單位，最大 20->140px) -->
+  <text x="168" y="24" font-size="14.5" font-weight="700" fill="#1f2933" text-anchor="middle">n = 6（偶數：中央單峰）</text>
+  <line x1="168" y1="58" x2="168" y2="206" stroke="#c9d5e2" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="28" y1="200" x2="310" y2="200" stroke="#1f2933" stroke-width="1.5"/>
+  <!-- 柱狀體 x0=40, w=28, pitch=38 -->
+  <rect x="40"  y="193" width="28" height="7"   rx="2" fill="#8fb0cf"/>
+  <rect x="78"  y="158" width="28" height="42"  rx="2" fill="#8fb0cf"/>
+  <rect x="116" y="95"  width="28" height="105" rx="2" fill="#8fb0cf"/>
+  <rect x="154" y="60"  width="28" height="140" rx="2" fill="#2f5d8a"/>
+  <rect x="192" y="95"  width="28" height="105" rx="2" fill="#8fb0cf"/>
+  <rect x="230" y="158" width="28" height="42"  rx="2" fill="#8fb0cf"/>
+  <rect x="268" y="193" width="28" height="7"   rx="2" fill="#8fb0cf"/>
+  <!-- 數值標籤 -->
+  <g font-size="12.5" font-weight="600" fill="#1f2933" text-anchor="middle">
+    <text x="54"  y="188">1</text>
+    <text x="92"  y="153">6</text>
+    <text x="130" y="90">15</text>
+    <text x="168" y="53" fill="#2f5d8a" font-weight="700">20 (最大)</text>
+    <text x="206" y="90">15</text>
+    <text x="244" y="153">6</text>
+    <text x="282" y="188">1</text>
+  </g>
+  <!-- k 座標 -->
+  <g font-size="12" fill="#5f6b7a" text-anchor="middle">
+    <text x="54"  y="218">k=0</text>
+    <text x="92"  y="218">1</text>
+    <text x="130" y="218">2</text>
+    <text x="168" y="218" fill="#2f5d8a" font-weight="700">3</text>
+    <text x="206" y="218">4</text>
+    <text x="244" y="218">5</text>
+    <text x="282" y="218">6</text>
+  </g>
+
+  <!-- 中間分隔線 -->
+  <line x1="330" y1="20" x2="330" y2="232" stroke="#e4e1d8" stroke-width="1.2"/>
+
+  <!-- 右圖：n=7 (基線 y=200，高度比例 4px/單位，最大 35->140px) -->
+  <text x="494" y="24" font-size="14.5" font-weight="700" fill="#1f2933" text-anchor="middle">n = 7（奇數：中央雙峰並列）</text>
+  <line x1="494" y1="46" x2="494" y2="206" stroke="#b9e2d5" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="344" y1="200" x2="646" y2="200" stroke="#1f2933" stroke-width="1.5"/>
+  <!-- 柱狀體 x0=355, w=26, pitch=36 -->
+  <rect x="355" y="196" width="26" height="4"   rx="2" fill="#92c9b8"/>
+  <rect x="391" y="172" width="26" height="28"  rx="2" fill="#92c9b8"/>
+  <rect x="427" y="116" width="26" height="84"  rx="2" fill="#92c9b8"/>
+  <rect x="463" y="60"  width="26" height="140" rx="2" fill="#3c8c74"/>
+  <rect x="499" y="60"  width="26" height="140" rx="2" fill="#3c8c74"/>
+  <rect x="535" y="116" width="26" height="84"  rx="2" fill="#92c9b8"/>
+  <rect x="571" y="172" width="26" height="28"  rx="2" fill="#92c9b8"/>
+  <rect x="607" y="196" width="26" height="4"   rx="2" fill="#92c9b8"/>
+  <!-- 數值標籤 -->
+  <g font-size="12.5" font-weight="600" fill="#1f2933" text-anchor="middle">
+    <text x="368" y="191">1</text>
+    <text x="404" y="167">7</text>
+    <text x="440" y="111">21</text>
+    <text x="476" y="53" fill="#2c6f5b" font-weight="700">35</text>
+    <text x="512" y="53" fill="#2c6f5b" font-weight="700">35</text>
+    <text x="548" y="111">21</text>
+    <text x="584" y="167">7</text>
+    <text x="620" y="191">1</text>
+  </g>
+  <text x="494" y="40" font-size="11.5" font-weight="700" fill="#2c6f5b" text-anchor="middle">並列最大</text>
+  <!-- k 座標 -->
+  <g font-size="12" fill="#5f6b7a" text-anchor="middle">
+    <text x="368" y="218">k=0</text>
+    <text x="404" y="218">1</text>
+    <text x="440" y="218">2</text>
+    <text x="476" y="218" fill="#2c6f5b" font-weight="700">3</text>
+    <text x="512" y="218" fill="#2c6f5b" font-weight="700">4</text>
+    <text x="548" y="218">5</text>
+    <text x="584" y="218">6</text>
+    <text x="620" y="218">7</text>
+  </g>
+  <text x="330" y="242" font-size="12" fill="#5f6b7a" text-anchor="middle">觀察這兩座對稱的「鐘形小山」——這正是機率論中二項分布與常態分布的雛形！</text>
+</svg>
+
+<div class="box thm">
+  <span class="label">性質　二項式係數的單峰性與最大係數項</span>
+  <ol>
+    <li><strong>純二項式係數 $C^n_k$ 的最大值</strong>（先遞增、後遞減）：
+      <ul>
+        <li>當 $n$ 為<strong>偶數</strong>時，中間唯一一項 $C^n_{\frac{n}{2}}$ 最大（對應第 $\dfrac{n}{2}+1$ 項）。</li>
+        <li>當 $n$ 為<strong>奇數</strong>時，中間相鄰兩項 $C^n_{\frac{n-1}{2}} = C^n_{\frac{n+1}{2}}$ 並列最大（對應第 $\dfrac{n+1}{2}$ 與第 $\dfrac{n+3}{2}$ 項）。</li>
+      </ul>
+    </li>
+    <li><strong>一般展開式 $(p + qx)^n$（$p, q \gt  0$）的最大係數項</strong>：
+      設 $x^k$ 項的係數為 $c_k = C^n_k p^{n-k} q^k$。因為 $p, q$ 不一定相等，最大係數不一定在正中間！要找最大的 $c_k$，只需解相鄰兩項的比值不等式：
+      $$\begin{cases} c_k \ge c_{k-1} \\ c_k \ge c_{k+1} \end{cases}$$
+    </li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼二項式係數一定「先增後減」且在正中間登頂？（比值法證明）</span>
+  <p>比較相鄰兩個二項式係數 $C^n_k$ 與 $C^n_{k-1}$（$1 \le k \le n$）的比值，把階乘展開約分會變得極其乾淨：</p>
+  $$\frac{C^n_k}{C^n_{k-1}} = \frac{\dfrac{n!}{k!\,(n-k)!}}{\dfrac{n!}{(k-1)!\,(n-k+1)!}} = \frac{(k-1)!\,(n-k+1)!}{k!\,(n-k)!} = \frac{n - k + 1}{k}$$
+  <p>因此，下一項大於等於前一項的條件就是：</p>
+  $$C^n_k \ge C^n_{k-1} \iff \frac{n - k + 1}{k} \ge 1 \iff n - k + 1 \ge k \iff k \le \frac{n+1}{2}$$
+  <ul>
+    <li>若 $n$ 為偶數（設 $n=2m$），則 $\dfrac{n+1}{2} = m + 0.5$：當 $k \le m$ 時嚴格遞增，當 $k \ge m+1$ 時嚴格遞減，所以 $k=m=\dfrac{n}{2}$ 唯一最大！</li>
+    <li>若 $n$ 為奇數（設 $n=2m+1$），則 $\dfrac{n+1}{2} = m+1$：當 $k \le m$ 時嚴格遞增，在 $k = m+1$ 時比值恰為 $1$（$C^n_{m+1} = C^n_m$），之後嚴格遞減，所以 $k=m$ 與 $k=m+1$ 並列最大！</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 16（基本～中階：賦值法求各類係數和）</span>
+  設 $(2x - 1)^7 = a_0 + a_1 x + a_2 x^2 + \cdots + a_7 x^7$，求下列各值：<br>
+  (1) $a_0$　　(2) $a_0 + a_1 + a_2 + \cdots + a_7$　　(3) $a_0 + a_2 + a_4 + a_6$　　(4) $|a_0| + |a_1| + |a_2| + \cdots + |a_7|$
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：把 $f(x) = (2x-1)^7$ 當成函數，絕不要真的把 $8$ 項展開，直接挑適當的 $x$ 代入！</p>
+    <p>(1) 要求常數項 $a_0$，令 $x=0$：
+    $$a_0 = f(0) = (2\cdot 0 - 1)^7 = (-1)^7 = -1$$</p>
+    <p>(2) 要求全部係數和，令 $x=1$：
+    $$a_0 + a_1 + \cdots + a_7 = f(1) = (2\cdot 1 - 1)^7 = 1^7 = 1$$</p>
+    <p>(3) 要求偶次項係數和，先算出 $f(-1)$：
+    $$a_0 - a_1 + a_2 - a_3 + a_4 - a_5 + a_6 - a_7 = f(-1) = (2(-1) - 1)^7 = (-3)^7 = -2187$$
+    將 $f(1)$ 與 $f(-1)$ 相加，奇次項全部抵消，再除以 $2$：
+    $$a_0 + a_2 + a_4 + a_6 = \frac{f(1) + f(-1)}{2} = \frac{1 + (-2187)}{2} = \frac{-2186}{2} = -1093$$</p>
+    <p>(4) <strong>看到絕對值係數和，先判斷每一項係數的正負號！</strong><br>
+    觀察 $(2x-1)^7$ 的展開項：$a_k x^k = C^7_k (2x)^k (-1)^{7-k} = (-1)^{7-k} C^7_k 2^k x^k$。<br>
+    ・當 $k$ 是<strong>偶數</strong>（$0,2,4,6$）時，$7-k$ 是奇數，故 $a_k \lt  0$；<br>
+    ・當 $k$ 是<strong>奇數</strong>（$1,3,5,7$）時，$7-k$ 是偶數，故 $a_k \gt  0$！<br>
+    因此把每一項取絕對值後，相當於把偶次項都變號、奇次項保持不變：
+    $$|a_0| + |a_1| + \cdots + |a_7| = -a_0 + a_1 - a_2 + a_3 - a_4 + a_5 - a_6 + a_7 = -f(-1) = -(-2187) = 2187$$
+    <em>快速理解法</em>：把原式 $(2x-1)^7$ 裡面的減號改成加號得到 $(2x+1)^7$，它的每一項係數都和原式絕對值完全相同且全為正，所以直接令 $x=1$ 得 $(2+1)^7 = 3^7 = 2187$！</p>
+  </div></details>
+</div>
+
+<div class="box why">
+  <span class="label">推導：偶次項係數和為什麼等於 $\dfrac{f(1)+f(-1)}{2}$？</span>
+  <p>設 $f(x) = a_0 + a_1 x + a_2 x^2 + \cdots + a_n x^n$。兩個代入值分別為：
+  $$f(1) = a_0 + a_1 + a_2 + a_3 + \cdots$$
+  $$f(-1) = a_0 - a_1 + a_2 - a_3 + \cdots$$
+  <strong>逐步</strong>：把兩式相加，奇次項 $a_1, a_3, \dots$ 前面一正一負，互相抵消；偶次項則各出現兩次：
+  $$f(1) + f(-1) = 2\,(a_0 + a_2 + a_4 + \cdots)$$
+  再除以 $2$ 即得偶次項和。同理，相減則消去偶次項，得奇次項和 $\dfrac{f(1)-f(-1)}{2}$。<br>
+  <strong>數字驗證</strong>：$f(x) = (1+x)^2 = 1 + 2x + x^2$。$f(1) = 4$，$f(-1) = 0$，偶次項和 $= \dfrac{4+0}{2} = 2$，實際為 $a_0 + a_2 = 1+1 = 2$，相符；奇次項和 $\dfrac{4-0}{2} = 2$，實際為 $a_1 = 2$，相符。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 17（逆向：由係數和反推 $n$）</span>
+  (1) 若 $C^n_0 + C^n_1 + \cdots + C^n_n = 512$，求 $n$。<br>
+  (2) 若 $C^n_0 + C^n_2 + C^n_4 + \cdots = 128$，求 $n$。
+  <details><summary>看詳解</summary><div>
+    <p>(1) <strong>想法</strong>：左邊是全部二項式係數之和，由賦值法（令 $x=1$）得 $2^n$。<br>
+    $$2^n = 512 = 2^9 \implies n = 9$$
+    <strong>檢查</strong>：$2^9 = 512$ 正確，且 $2^n$ 隨 $n$ 嚴格遞增，所以 $n=9$ 唯一。</p>
+    <p>(2) <strong>想法</strong>：偶下標之和恆為 $2^{n-1}$（$n\ge 1$）。<br>
+    $$2^{n-1} = 128 = 2^7 \implies n-1 = 7 \implies n = 8$$
+    <strong>檢查</strong>：$n=8$ 時，偶下標和 $=2^7 = 128$，相符。<br>
+    <strong>易錯</strong>：不要把 $2^{n-1}$ 寫成 $2^n$，否則會得到 $n=7$，與題意不符。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 18（應用：披薩配料的組合數）</span>
+  某披薩店提供 $6$ 種配料，每種配料可以「加」或「不加」。<br>
+  (1) 總共有多少種不同的披薩組合（包括什麼配料都不加）？<br>
+  (2) 若規定至少要加一種配料，有多少種組合？
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：每種配料都是獨立的「加或不加」，和 $(1+x)^6$ 的括號選擇相同。把「加」記為 $x$、「不加」記為 $1$，每個組合就對應展開式中的一項。</p>
+    <p>(1) <strong>逐步</strong>：每種配料有 $2$ 種選擇，由乘法原理共 $2^6 = 64$ 種。<br>
+    驗證：令 $x=1$，$(1+1)^6 = C^6_0+C^6_1+\cdots+C^6_6 = 1+6+15+20+15+6+1 = 64$，相符。</p>
+    <p>(2) <strong>逆向想法</strong>：扣掉「什麼都不加」的那 $1$ 種情形：$64-1 = 63$ 種。<br>
+    對應到係數：「全部不加」正是 $C^6_0$，所以要扣掉 $C^6_0 = 1$。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 19（易錯陷阱：係數和「不含常數項」的處理）</span>
+  設 $(x+3)^5 = a_0 + a_1 x + a_2 x^2 + \cdots + a_5 x^5$，求 $a_1 + a_2 + a_3 + a_4 + a_5$。
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：題目要的是「全部係數和」減掉常數項。全部係數和令 $x=1$，常數項令 $x=0$。</p>
+    <p><strong>逐步</strong>：令 $f(x) = (x+3)^5$，則
+    $$f(1) = 4^5 = 1024,\qquad f(0) = 3^5 = 243$$
+    $$a_1 + a_2 + \cdots + a_5 = f(1) - f(0) = 1024 - 243 = 781$$
+    理由：$f(1) = a_0 + a_1 + \cdots + a_5$，$f(0) = a_0$，兩式相減即消去 $a_0$。</p>
+    <p><strong>易錯點</strong>：直接寫 $f(1)=1024$ 當答案，忘了扣掉 $a_0$。<br>
+    <strong>檢查</strong>：$a_0 = 243$，$781 + 243 = 1024 = f(1)$，相符。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 20（進階：組合級數求和與吸收恆等式）</span>
+  (1) 設一集合 $S$ 有 $10$ 個相異元素，求 $S$ 中元素個數為偶數的子集共有多少個（含空集合）？<br>
+  (2) 計算 $C^8_1 + 2 C^8_2 + 2^2 C^8_3 + \cdots + 2^7 C^8_8$。<br>
+  (3) 計算 $1\cdot C^{10}_1 + 2\cdot C^{10}_2 + 3\cdot C^{10}_3 + \cdots + 10\cdot C^{10}_{10}$，並推導一般公式 $\sum\limits_{k=1}^{n} k\,C^n_k = n\cdot 2^{n-1}$。
+  <details><summary>看詳解</summary><div>
+    <p>(1) 元素個數為偶數的子集個數，就是 $C^{10}_0 + C^{10}_2 + C^{10}_4 + C^{10}_6 + C^{10}_8 + C^{10}_{10}$。<br>
+    直接套用「偶下標和 $= 2^{n-1}$」：
+    $$C^{10}_0 + C^{10}_2 + \cdots + C^{10}_{10} = 2^{10-1} = 2^9 = 512\text{ 個。}$$</p>
+
+    <p>(2) <strong>想法</strong>：觀察每一項 $2^{k-1} C^8_k$，次方是 $k-1$ 而組合數下標是 $k$，兩者差 $1$！只要<strong>把整串乘以 $2$</strong>，每一項就都對齊成 $2^k C^8_k$，然後再記得補上缺掉的 $k=0$ 項！<br>
+    設所求為 $A = C^8_1 + 2 C^8_2 + 2^2 C^8_3 + \cdots + 2^7 C^8_8$，兩邊同乘 $2$：
+    $$2A = 2^1 C^8_1 + 2^2 C^8_2 + 2^3 C^8_3 + \cdots + 2^8 C^8_8 = \left(C^8_0 + 2 C^8_1 + \cdots + 2^8 C^8_8\right) - C^8_0 = (1+2)^8 - 1 = 3^8 - 1$$
+    因為 $3^8 = 81^2 = 6561$，故：
+    $$A = \frac{3^8 - 1}{2} = \frac{6561 - 1}{2} = \frac{6560}{2} = 3280$$</p>
+
+    <p>(3) <strong>想法</strong>：看到 $k\,C^n_k$ 這種「下標 $k$ 跑出來乘在前面」的題目，核心武器是<strong>吸收恆等式</strong>：
+    $$k\,C^n_k = k \cdot \frac{n!}{k!\,(n-k)!} = \frac{n!}{(k-1)!\,(n-k)!} = n \cdot \frac{(n-1)!}{(k-1)!\,\bigl((n-1)-(k-1)\bigr)!} = n\,C^{n-1}_{k-1}$$
+    （<em>組合故事</em>：從 $n$ 人中選 $k$ 人組隊並推舉 $1$ 名隊長，方法數是 $C^n_k \cdot k$；換個順序，「先選 $1$ 名隊長，再從剩下 $n-1$ 人選 $k-1$ 名隊員」，方法數是 $n \cdot C^{n-1}_{k-1}$！）<br>
+    有了這條利器，把 $k$ 全部「吸收」掉，變成常數 $n$ 提出 $\sum$ 外面：
+    $$\sum_{k=1}^{n} k\,C^n_k = \sum_{k=1}^{n} n\,C^{n-1}_{k-1} = n\left(C^{n-1}_0 + C^{n-1}_1 + \cdots + C^{n-1}_{n-1}\right) = n\cdot 2^{n-1}$$
+    代 $n=10$ 立刻算出：
+    $$1\cdot C^{10}_1 + 2\cdot C^{10}_2 + \cdots + 10\cdot C^{10}_{10} = 10\times 2^9 = 10\times 512 = 5120$$
+    （<em>另解：倒序相加法</em>！設 $S = \sum_{k=0}^{10} k C^{10}_k$，因為 $C^{10}_k = C^{10}_{10-k}$，把式子倒過來寫再相加：$2S = \sum_{k=0}^{10} 10\,C^{10}_k = 10\cdot 2^{10} \implies S = 10\cdot 2^9 = 5120$，同樣超俐落！）</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 21（進階：二項展開式的最大係數項）</span>
+  (1) 在 $(x+y)^{11}$ 的展開式中（按 $x$ 降冪），哪幾項的係數最大？最大值是多少？<br>
+  (2) 在 $(2 + 3x)^8$ 的展開式中，哪一項的係數最大？其係數為多少？
+  <details><summary>看詳解</summary><div>
+    <p>(1) $(x+y)^{11}$ 的係數就是純二項式係數 $C^{11}_k$。因為 $n=11$ 為奇數，中央相鄰兩項 $k = \dfrac{11-1}{2} = 5$ 與 $k = \dfrac{11+1}{2} = 6$ 並列最大（對應第 $6$ 項 $C^{11}_5 x^6y^5$ 與第 $7$ 項 $C^{11}_6 x^5y^6$）。<br>
+    最大值為：
+    $$C^{11}_5 = C^{11}_6 = \frac{11\times 10\times 9\times 8\times 7}{5\times 4\times 3\times 2\times 1} = 462$$</p>
+
+    <p>(2) <strong>想法</strong>：這裡 $a=2$、$b=3x$ 權重不相等（$3 \gt  2$，所以最大項會往 $x$ 高次方偏移），必須用<strong>相鄰項比值法</strong>！<br>
+    寫出 $x^k$ 項的係數：$c_k = C^8_k \cdot 2^{8-k} \cdot 3^k$（$k=0,1,\dots,8$）。<br>
+    計算相鄰兩項的比值：
+    $$\frac{c_k}{c_{k-1}} = \frac{C^8_k \cdot 2^{8-k} \cdot 3^k}{C^8_{k-1} \cdot 2^{9-k} \cdot 3^{k-1}} = \frac{8 - k + 1}{k} \cdot \frac{3}{2} = \frac{3(9-k)}{2k}$$
+    解出 $c_k$ 遞增的範圍（$c_k \ge c_{k-1}$）：
+    $$\frac{3(9-k)}{2k} \ge 1 \iff 27 - 3k \ge 2k \iff 5k \le 27 \iff k \le 5.4$$
+    這告訴我們：<br>
+    ・當 $k = 1, 2, 3, 4, 5$ 時，$c_k \gt  c_{k-1}$（一路嚴格遞增：$c_0 \lt  c_1 \lt  c_2 \lt  c_3 \lt  c_4 \lt  c_5$）；<br>
+    ・當 $k = 6, 7, 8$ 時，$c_k \lt  c_{k-1}$（開始嚴格遞減：$c_5 \gt  c_6 \gt  c_7 \gt  c_8$）。<br>
+    因此唯一最大值發生在 <strong>$k=5$</strong>（即 $x^5$ 項，按 $x$ 升冪為第 $6$ 項），其係數為：
+    $$c_5 = C^8_5 \cdot 2^3 \cdot 3^5 = 56 \times 8 \times 243 = 108864$$
+    （驗算相鄰兩項：$c_4 = C^8_4 \cdot 2^4 \cdot 3^4 = 70\times 16\times 81 = 90720 \lt  108864$；$c_6 = C^8_6 \cdot 2^2 \cdot 3^6 = 28\times 4\times 729 = 81648 \lt  108864$，確認無誤！）</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 22（逆向：由最大二項式係數反推 $n$）</span>
+  已知 $(1+x)^n$ 展開式中二項式係數的最大值為 $252$，求正整數 $n$。
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：由性質，最大二項式係數在中間。$n$ 為偶數時最大值為 $C^n_{n/2}$；$n$ 為奇數時最大值為 $C^n_{(n-1)/2}$。<br>
+    目的：先列出中間的組合數，再找出哪一個等於 $252$。</p>
+    <p><strong>逐步</strong>：列出中間組合數（逐一驗算）：<br>
+    偶數情形：$C^2_1 = 2$，$C^4_2 = 6$，$C^6_3 = 20$，$C^8_4 = 70$，$C^{10}_5 = 252$。<br>
+    奇數情形：$C^1_0 = 1$，$C^3_1 = 3$，$C^5_2 = 10$，$C^7_3 = 35$，$C^9_4 = 126$，$C^{11}_5 = 462$。<br>
+    理由：中間組合數隨 $n$ 快速遞增，所以找到 $252$ 出現的位置即可。</p>
+    <p>由上表，$252$ 只出現在 $C^{10}_5$，且 $n=10$ 為偶數、最大值在正中間，所以 $n=10$。<br>
+    <strong>檢查</strong>：$n=9$ 的最大值為 $126 \lt 252$，$n=11$ 的最大值為 $462 \gt 252$，因此 $n=10$ 唯一。</p>
+  </div></details>
+</div>
+
+<div class="box tip">
+  <span class="label">本節小結（第四節）</span>
+  <ol>
+    <li>賦值法：$x=1$ 得全部係數和，$x=0$ 得常數項，$x=-1$ 得交錯和。</li>
+    <li>偶次項和與奇次項和各為 $2^{n-1}$（$n\ge 1$）；一般多項式則用 $\dfrac{f(1)\pm f(-1)}{2}$ 取出。</li>
+    <li>要求「不含常數項」的和，就用 $f(1)-f(0)$。</li>
+    <li>二項式係數的最大值在中間；一般 $(p+qx)^n$ 要用比值 $\dfrac{c_k}{c_{k-1}}$ 找最大項。</li>
+  </ol>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ul>
+    <li><strong>係數和代錯值</strong>：求 $a_0+a_1+\cdots$ 時代 $x=0$，而不是 $x=1$。<br>
+    ・<em>怎麼避免</em>：先問「我要的是哪一種和」，全部和代 $x=1$；常數項代 $x=0$。</li>
+    <li><strong>最大係數與正中間混為一談</strong>：$(2+3x)^8$ 的最大係數不在正中間，因為 $3 \gt 2$。<br>
+    ・<em>怎麼避免</em>：當 $p\ne q$ 時一律用比值法，不要直接猜中間。</li>
+  </ul>
+</div>
+
+<h2>五、二項式定理的經典應用：整除、餘數與近似值估算</h2>
+<p>二項式定理不只是多項式計算工具，它在數論（整除與餘數）與數值分析（小數近似與不等式估計）裡更是大顯身手。這兩類應用看起來完全不同，背後的策略卻驚人地一致：<strong>把複雜的底數拆成「好算的主項 ＋ 極小或為 $1$ 的尾項」</strong>！</p>
+
+<div class="box def">
+  <span class="label">定義　白話說明：整除、餘數與近似值的幾個詞</span>
+  <ul>
+    <li><strong>整除</strong>：$a$ 能被 $m$ 整除，指 $a = m\times$（整數），例如 $48 = 6\times 8$，所以 $48$ 能被 $6$ 整除。</li>
+    <li><strong>餘數</strong>：除以 $m$ 之後剩下的數 $r$，滿足 $a = mq + r$ 且 $0\le r\lt m$。例如 $100 = 6\times 16 + 4$，餘數為 $4$。</li>
+    <li><strong>同餘的直觀</strong>：若 $A = mM + r$，那麼 $A$ 除以 $m$ 的餘數就是 $r$。展開式中「含 $m$ 的項」全部可以丟掉，只留下不含 $m$ 的項。</li>
+    <li><strong>近似值與誤差</strong>：用前幾項估算出的數，與真實值之差稱為誤差。誤差要小於題目要求的小數位，才算可靠。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">推導：為什麼 $(mq+1)^n$ 與 $(mq-1)^n$ 的餘數會有規律？</span>
+  <p><strong>逐步</strong>：設除數為 $m$，底數寫成 $mq+1$（$q$ 為整數）。展開：
+  $$(mq+1)^n = \sum_{k=0}^{n} C^n_k (mq)^{n-k}\cdot 1^k$$
+  除了 $k=n$ 那一項（它是 $1$）之外，其餘每一項都含因子 $m$，所以 $(mq+1)^n = mM + 1$，餘數恆為 $1$。</p>
+  <p>若改為 $(mq-1)^n$，則每一項的符號為 $(-1)^k$，最後一項變成 $(-1)^n$。因此餘數為：
+  $$\begin{cases} 1, & n \text{ 為偶數：最後一項 } (-1)^n = 1 \\ m-1, & n \text{ 為奇數：最後一項 } (-1)^n = -1 \text{，要加回 } m \text{ 才是正餘數} \end{cases}$$
+  <strong>數字驗證</strong>：$m=6$、$n=3$：$(6-1)^3 = 125 = 6\times 20 + 5$，餘數為 $5 = 6-1$，符合奇數情形；$n=2$：$(6-1)^2 = 25 = 6\times 4 + 1$，餘數為 $1$，符合偶數情形。<br>
+  <strong>用途</strong>：這就是例題 25 的規律，也是「看餘數規律」的快速方法。</p>
+</div>
+
+<div class="box why">
+  <span class="label">這兩大應用背後的共同秘密是什麼？</span>
+  <ol>
+    <li><strong>求 $A^n$ 除以 $m$ 的餘數（或證整除）</strong>：
+      設法把底數（或底數的某個小次方）改寫成 <strong>$m\text{ 的倍數} \pm 1$</strong>（例如 $m q \pm 1$）。展開 $(mq \pm 1)^n$ 後：
+      $$(mq \pm 1)^n = \underbrace{C^n_0 (mq)^n \pm C^n_1 (mq)^{n-1} + \cdots + C^n_{n-1}(mq)(\pm 1)^{n-1}}_{\text{每一項都含有 }m\text{，全部可被 }m\text{ 整除！}} + (\pm 1)^n$$
+      整串展開式只要看最後一項（若是除以 $m^2$，就看最後兩項）！萬一底數本身不在 $m$ 的倍數附近（例如 $2^{100}$ 除以 $7$），就<strong>先用指數律調整底數</strong>：$2^3 = 8 = 7 + 1$，把 $2^{100}$ 改寫成 $2 \cdot (2^3)^{33} = 2 \cdot (7+1)^{33}$，問題瞬間瓦解！</li>
+    <li><strong>估算 $(1+h)^n$ 的近似值（其中 $|h|$ 很小，例如 $0.01$、$-0.02$）</strong>：
+      展開 $(1+h)^n = 1 + C^n_1 h + C^n_2 h^2 + C^n_3 h^3 + \cdots$。因為 $|h|$ 很小，$h^2, h^3, h^4, \dots$ 會以指數級速度急遽變小（例如 $0.01^2=10^{-4}$、$0.01^3=10^{-6}$），所以只要算前面 $3\sim 4$ 項，再確認後面所有剩餘項的總和不會影響四捨五入的那一位，就能徒手算出極高精度的答案！這在複利計算 $(1+r)^n$（如年利率 $2\%$ 存 $10$ 年）中特別實用。</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 23（基本～中階：高次方的餘數問題）</span>
+  求下列各數的餘數：<br>
+  (1) $11^{100}$ 除以 $100$ 的餘數。<br>
+  (2) $2^{100}$ 除以 $7$ 的餘數。<br>
+  (3) $9^{18}$ 除以 $100$ 的餘數。
+  <details><summary>看詳解</summary><div>
+    <p>(1) <strong>想法</strong>：除數是 $100 = 10^2$，底數 $11 = 10 + 1$，展開時凡是含有 $10^2$ 以上次方的項都是 $100$ 的倍數，直接歸零！
+    $$\begin{aligned}
+    11^{100} = (10+1)^{100} &= C^{100}_0 10^{100} + C^{100}_1 10^{99} + \cdots + C^{100}_{98} 10^2 + C^{100}_{99} 10^1 + C^{100}_{100} 10^0 \\
+    &= 100K + 100 \times 10 + 1 = 100(K + 10) + 1
+    \end{aligned}$$
+    （其中 $K$ 為整數）。因為 $100\times 10 = 1000$ 本身也是 $100$ 的倍數，所以餘數為 <strong>$1$</strong>。</p>
+
+    <p>(2) <strong>想法</strong>：底數 $2$ 離 $7$ 很遠，先找 $2$ 的小次方裡最靠近 $7$ 的倍數的數：$2^3 = 8 = 7 + 1$！<br>
+    用除法寫出 $100 = 3 \times 33 + 1$，故：
+    $$\begin{aligned}
+    2^{100} &= 2^1 \cdot (2^3)^{33} = 2 \cdot (7 + 1)^{33} \\
+    &= 2\left(C^{33}_0 7^{33} + C^{33}_1 7^{32} + \cdots + C^{33}_{32} 7^1 + C^{33}_{33}\right) \\
+    &= 2(7M + 1) = 7(2M) + 2
+    \end{aligned}$$
+    （其中 $M$ 為整數）。因此 $2^{100}$ 除以 $7$ 的餘數為 <strong>$2$</strong>。</p>
+
+    <p>(3) <strong>想法</strong>：除數是 $100 = 10^2$，把 $9$ 拆成 $10 - 1$！要特別留意最後剩下的可能是負數！
+    $$\begin{aligned}
+    9^{18} = (10 - 1)^{18} &= C^{18}_0 10^{18} - C^{18}_1 10^{17} + \cdots + C^{18}_{16} 10^2(-1)^{16} + C^{18}_{17} 10^1(-1)^{17} + C^{18}_{18}(-1)^{18} \\
+    &= 100N - 18 \times 10 + 1 = 100N - 179
+    \end{aligned}$$
+    <strong>⚠️ 關鍵一步</strong>：餘數必須滿足 $0 \le r \lt  100$，絕不能答 $-179$ 或 $-79$！從 $100N$ 借出 $200$ 來把 $-179$ 補成正數：
+    $$100N - 179 = 100(N - 2) + (200 - 179) = 100(N - 2) + 21$$
+    所以 $9^{18}$ 除以 $100$ 的餘數為 <strong>$21$</strong>。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 24（中階：整除性證明與高次方的末三位數字）</span>
+  (1) 證明對任意正整數 $n$，$4^n - 3n - 1$ 恆為 $9$ 的倍數。<br>
+  (2) 求 $11^{12}$ 的末三位數字。
+  <details><summary>看詳解</summary><div>
+    <p>(1) <strong>想法</strong>：要證被 $9 = 3^2$ 整除，把底數 $4$ 拆成 $1 + 3$！展開 $(1+3)^n$，你會發現前兩項正好把 $-3n-1$ 消掉！<br>
+    ・當 $n=1$ 時，$4^1 - 3(1) - 1 = 0 = 9\times 0$，顯然是 $9$ 的倍數。<br>
+    ・當 $n \ge 2$ 時，由二項式定理：
+    $$\begin{aligned}
+    4^n - 3n - 1 &= (1 + 3)^n - 3n - 1 \\
+    &= \left(C^n_0 + C^n_1 \cdot 3 + C^n_2 \cdot 3^2 + C^n_3 \cdot 3^3 + \cdots + C^n_n \cdot 3^n\right) - 3n - 1 \\
+    &= \left(1 + 3n + C^n_2 \cdot 3^2 + C^n_3 \cdot 3^3 + \cdots + C^n_n \cdot 3^n\right) - 3n - 1 \\
+    &= 9\left(C^n_2 + C^n_3 \cdot 3 + \cdots + C^n_n \cdot 3^{n-2}\right)
+    \end{aligned}$$
+    括號內全是整數，故 $4^n - 3n - 1$ 恆為 $9$ 的倍數！（對照第 12 課用數學歸納法證明，二項式展開更一眼看穿本質！）</p>
+
+    <p>(2) <strong>想法</strong>：一個正整數的「末三位數字」，就是它<strong>除以 $1000 = 10^3$ 的餘數</strong>！<br>
+    將 $11^{12} = (10+1)^{12}$ 展開，凡是含有 $10^3$ 或更高次方的項都是 $1000$ 的倍數，只需保留最後三項（$10^2, 10^1, 10^0$）：
+    $$\begin{aligned}
+    11^{12} = (10+1)^{12} &= 1000K + C^{12}_{10} \cdot 10^2 + C^{12}_{11} \cdot 10^1 + C^{12}_{12} \\
+    &= 1000K + 66 \times 100 + 12 \times 10 + 1 \\
+    &= 1000K + 6600 + 120 + 1 \\
+    &= 1000K + 6721 = 1000(K + 6) + 721
+    \end{aligned}$$
+    因此 $11^{12}$ 的末三位數字為 <strong>$721$</strong>。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 25（應用：利用餘數判斷整除）</span>
+  (1) 求 $7^{100}$ 除以 $6$ 的餘數。<br>
+  (2) 小華說：「$7^{100} - 1$ 一定可以被 $6$ 整除」，請判斷對錯並說明理由。
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：$6$ 很小，而 $7$ 只比 $6$ 大 $1$，正是「$6$ 的倍數 $+1$」的形式！把 $7$ 寫成 $6+1$，展開後除了最後一項，其他都含有因子 $6$。</p>
+    <p>(1) <strong>逐步</strong>：
+    $$7^{100} = (6+1)^{100} = C^{100}_0 6^{100} + C^{100}_1 6^{99} + \cdots + C^{100}_{99}\cdot 6 + C^{100}_{100}$$
+    除了最後一項 $C^{100}_{100} = 1$，其餘每一項都含因子 $6$，所以 $7^{100} = 6M + 1$（$M$ 為整數）。<br>
+    因此餘數為 $1$。</p>
+    <p>(2) <strong>逐步</strong>：由 (1)，$7^{100} - 1 = 6M$，是 $6$ 的倍數，所以小華<strong>說對了</strong>。<br>
+    <strong>檢查</strong>：$7^1 - 1 = 6$，$7^2 - 1 = 48 = 6\times 8$，都是 $6$ 的倍數，符合規律。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 26（逆向證明：用二項式證明整除）</span>
+  證明：對任意正整數 $n$，$7^n - 6n - 1$ 恆為 $36$ 的倍數。
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：$36 = 6^2$。把 $7^n$ 展開成 $(1+6)^n$，讓前兩項恰好湊出 $6n+1$ 並被減掉，剩下的每一項都含 $6^2$。</p>
+    <p><strong>逐步</strong>：
+    $$\begin{aligned}
+    7^n &= (1+6)^n = C^n_0 + C^n_1\cdot 6 + C^n_2\cdot 6^2 + C^n_3\cdot 6^3 + \cdots + C^n_n\cdot 6^n \\
+    &= 1 + 6n + 36\left(C^n_2 + C^n_3\cdot 6 + \cdots + C^n_n\cdot 6^{n-2}\right)
+    \end{aligned}$$
+    理由：$C^n_0 = 1$、$C^n_1 = n$，這兩項正好是 $1+6n$；其餘各項都含 $6^2=36$ 這個因子。</p>
+    <p>因此 $7^n - 6n - 1 = 36\left(C^n_2 + C^n_3\cdot 6 + \cdots + C^n_n\cdot 6^{n-2}\right)$，括號內全是整數，所以恆為 $36$ 的倍數。<br>
+    <strong>驗證</strong>：$n=2$ 時 $49 - 12 - 1 = 36 = 36\times 1$，括號內為 $C^2_2 = 1$，相符；$n=3$ 時 $343 - 18 - 1 = 324 = 36\times 9$，括號內為 $C^3_2 + C^3_3\cdot 6 = 3+6 = 9$，相符。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 27（中階～進階：近似值估算、誤差控制與不等式比較）</span>
+  (1) 利用二項式定理求 $(1.02)^{10}$ 的近似值，四捨五入至小數點後第三位（並說明剩餘項為何不會影響進位）。<br>
+  (2) 比較 $(1.01)^{100}$ 與 $2.6$ 的大小。
+  <details><summary>看詳解</summary><div>
+    <p>(1) <strong>想法</strong>：將 $1.02$ 寫成 $1 + 0.02$，逐項計算直到下一項小於 $0.0001$（比所求位數多看兩位最保險）：
+    $$\begin{aligned}
+    (1 + 0.02)^{10} &= C^{10}_0 + C^{10}_1(0.02) + C^{10}_2(0.02)^2 + C^{10}_3(0.02)^3 + C^{10}_4(0.02)^4 + \cdots \\
+    &= 1 + 10(0.02) + 45(0.0004) + 120(0.000008) + 210(0.00000016) + \cdots \\
+    &= 1 + 0.2 + 0.018 + 0.00096 + 0.0000336 + \cdots
+    \end{aligned}$$
+    先算前四項和：$1 + 0.2 + 0.018 + 0.00096 = 1.21896$；加上第 5 項 $0.0000336$ 得 $1.2189936$。<br>
+    <strong>誤差檢驗</strong>：從 $k=4$（$T_5 = 0.0000336$）開始，相鄰兩項比值為
+    $$\frac{T_{k+2}}{T_{k+1}} = \frac{10-k}{k+1}\cdot 0.02 \le \frac{6}{5}\cdot 0.02 = 0.024 \lt  0.03 \qquad (k \ge 4)$$
+    所以剩餘全部尾項 $R = T_5 + T_6 + \cdots + T_{11}$ 可用無窮等比級數放大估計：
+    $$0 \lt  R \lt  T_5\left(1 + 0.03 + 0.03^2 + \cdots\right) = \frac{0.0000336}{1 - 0.03} \lt  0.000035$$
+    因此 $1.21896 \lt  (1.02)^{10} \lt  1.21896 + 0.000035 = 1.218995 \lt  1.2195$。<br>
+    無論從下界 $1.21896$ 還是上界 $1.218995$ 看，四捨五入至小數點後第三位都確定是 <strong>$1.219$</strong>！</p>
+
+    <p>(2) <strong>想法</strong>：把 $1.01$ 寫成 $1 + 0.01$，因為展開式共有 $101$ 項且<strong>每一項都是正數</strong>，我們只要取前幾項加起來，若已經超過 $2.6$，就能嚴格證明 $(1.01)^{100} \gt  2.6$！<br>
+    取前四項（$k=0,1,2,3$）：
+    $$\begin{aligned}
+    (1 + 0.01)^{100} &\gt  C^{100}_0 + C^{100}_1(0.01) + C^{100}_2(0.01)^2 + C^{100}_3(0.01)^3 \\
+    &= 1 + 100(0.01) + \frac{100\times 99}{2}(0.0001) + \frac{100\times 99\times 98}{6}(0.000001) \\
+    &= 1 + 1 + 0.495 + 0.1617 \\
+    &= 2.6567 \gt  2.6
+    \end{aligned}$$
+    因此 <strong>$(1.01)^{100} \gt  2.6$</strong>。<br>
+    （<em>小知識</em>：隨著 $n$ 越來越大，$\left(1+\dfrac{1}{n}\right)^n$ 會越來越接近高二對數與高三微積分裡極其重要的自然常數 $e \approx 2.71828$；這題算的正是 $n=100$ 時的值 $(1.01)^{100} \approx 2.7048$！）</p>
+  </div></details>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼 $(1+h)^n$ 的前幾項就能估得很準？（誤差的感覺）</span>
+  <p>設 $|h|$ 很小，例如 $h=0.01$。展開式的第 $k$ 項為 $C^n_k h^k$，它的大小可以用「組合數 × $h$ 的 $k$ 次方」來估。</p>
+  <p><strong>逐步</strong>：取 $n=10$、$h=0.01$：
+  $$C^{10}_1 h = 0.1,\quad C^{10}_2 h^2 = 0.0045,\quad C^{10}_3 h^3 = 0.00012,\quad C^{10}_4 h^4 = 0.0000021$$
+  每多一項，大小大約縮小為前一項的 $\dfrac{n-k}{k+1}\,|h|$ 倍。當 $|h|$ 很小時，這個比值遠小於 $1$，所以後面的項迅速變小。<br>
+  <strong>目的</strong>：這個「比值」讓我們可以估算剩餘項的上界。例如 $\dfrac{C^{10}_2 h^2}{C^{10}_1 h} = \dfrac{45}{10}(0.01)= 0.045$，表示第二項只有第一項的約 $4.5\%$。</p>
+  <p><strong>結論</strong>：若要求小數點後第 $4$ 位準確，只要後面的項總和小於 $0.00005$，就不會影響結果的第 $4$ 位；前面的項算到第一個小於此值的地方為止，通常只要 $3\sim 4$ 項。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 28（應用：近似值估算的精度控制）</span>
+  (1) 求 $(0.998)^{10}$ 的近似值，四捨五入至小數點後第四位。<br>
+  (2) 求 $(1.005)^{12}$ 的近似值，四捨五入至小數點後第三位。
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：$0.998 = 1 - 0.002$，$1.005 = 1 + 0.005$，兩者的偏移量都很小，可以只取前幾項估算，並檢查剩餘項的大小。</p>
+    <p>(1) <strong>逐步</strong>：令 $h=-0.002$，展開 $(1+h)^{10}$：
+    $$\begin{aligned}
+    (1-0.002)^{10} &= 1 + 10(-0.002) + 45(-0.002)^2 + 120(-0.002)^3 + 210(-0.002)^4 + \cdots \\
+    &= 1 - 0.02 + 45(0.000004) - 120(0.000000008) + 210(0.000000000016) - \cdots \\
+    &= 1 - 0.02 + 0.00018 - 0.00000096 + \cdots
+    \end{aligned}$$
+    第三項 $0.00018$、第四項 $-0.00000096$ 都很小；從第五項起，它的絕對值約為 $3\times 10^{-9}$，遠小於要求的位數。<br>
+    加總：$1 - 0.02 + 0.00018 - 0.00000096 = 0.98017904$。<br>
+    四捨五入至小數點後第四位：$0.98017904$ 的第四位是 $1$，第五位是 $7$，進位後為 $0.9802$。</p>
+    <p>(2) <strong>逐步</strong>：展開 $(1+0.005)^{12}$ 的前幾項：
+    $$1 + 12(0.005) + 66(0.005)^2 + 220(0.005)^3 + 495(0.005)^4 + \cdots$$
+    $= 1 + 0.06 + 66(0.000025) + 220(0.000000125) + 495(0.00000000625) + \cdots$<br>
+    $= 1 + 0.06 + 0.00165 + 0.0000275 + 0.0000031 + \cdots$<br>
+    前四項和為 $1.0616775$；第五項 $\approx 0.0000031$，再往後的項更小（約 $0.0000000025$ 以下），加上去也只得 $1.061681$ 左右，不改變小數點後第三位的判斷。<br>
+    $1.0616775$ 的小數點後第三位是 $1$，第四位是 $6$，進位後為 $1.062$。</p>
+    <p><strong>檢查</strong>：$0.998^{10}$ 用計算機約為 $0.98018$，與 $0.9802$ 一致；$1.005^{12}$ 約為 $1.06168$，與 $1.062$ 一致。</p>
+  </div></details>
+</div>
+
+<div class="box tip">
+  <span class="label">本節小結（第五節）</span>
+  <ol>
+    <li>整除與餘數：把底數寫成「除數的倍數 $\pm 1$」，展開後只需檢查剩下的幾項。</li>
+    <li>負餘數要加上除數的正倍數，使結果落在 $0\le r \lt m$。</li>
+    <li>近似估算：$(1+h)^n$ 中 $|h|$ 愈小，前幾項愈有效；必須估計剩餘項的大小，確認進位不受影響。</li>
+    <li>複利、折扣等生活問題，本質都是 $(1+r)^n$ 的展開。</li>
+  </ol>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ul>
+    <li><strong>只看一項就宣稱整除</strong>：$(6+1)^n$ 的其他項都要含因子 $6$ 才能下結論，不能只看前一項。<br>
+    ・<em>怎麼避免</em>：列出展開的通式，逐項確認是否含除數因子。</li>
+    <li><strong>近似時忽略誤差大小</strong>：只取兩項就寫成答案，可能在進位位數上出錯。<br>
+    ・<em>怎麼避免</em>：多看一項，確認剩餘項的總和不足以改變要求的小數位。</li>
+  </ul>
+</div>
+
+<h2>六、延伸探索（超出 108 課綱／競賽與高階銜接）</h2>
+<p>學會標準二項式定理後，很自然會問三個更深入的問題：(1) 如果括號裡有<strong>三項以上</strong> $(a+b+c)^n$ 怎麼展開？(2) 如果把兩個二項式相乘 $(1+x)^m(1+x)^n=(1+x)^{m+n}$，比較係數會得出什麼寶藏公式？(3) 如果次方 $n$ 不是正整數（例如開根號 $\sqrt{1+x} = (1+x)^{1/2}$），二項式定理還能用嗎？以下三個延伸框帶你一探究竟！</p>
+
+<div class="box ext">
+  <span class="label">延伸一：多項式定理（Multinomial Theorem）</span>
+  <p>從 $(a+b)^n$ 推廣到三項式 $(a+b+c)^n$：想像有 $n$ 個括號 $(a+b+c)(a+b+c)\cdots(a+b+c)$，每個括號挑 $a, b, c$ 其中之一。若挑到 $p$ 個 $a$、$q$ 個 $b$、$r$ 個 $c$（其中 $p, q, r$ 為非負整數且 $p+q+r=n$），這就相當於第 14 課學過的<strong>不盡相異物排列</strong>（把 $p$ 個 $a$、$q$ 個 $b$、$r$ 個 $c$ 排成一列），共有 $\dfrac{n!}{p!\,q!\,r!}$ 種選法！</p>
+  <p>因此，<strong>三項式展開定理</strong>為：</p>
+  $$(a+b+c)^n = \sum_{\substack{p+q+r=n \\ p,q,r \ge 0}} \frac{n!}{p!\,q!\,r!}\, a^p b^q c^r$$
+  <p>更一般地，對 $m$ 項和 $(x_1 + x_2 + \cdots + x_m)^n$，其中 $x_1^{k_1} x_2^{k_2} \cdots x_m^{k_m}$（$k_1+\cdots+k_m=n$）項的係數為 $\dfrac{n!}{k_1!\,k_2!\cdots k_m!}$；展開合併同類項後共有 $H^m_n = C^{n+m-1}_n$ 項（即第 14 課延伸的重複組合！）。</p>
+  <details><summary>看小試身手與詳解：求 $(a+2b-c)^4$ 中 $a^2 b c$ 項的係數</summary><div>
+    套用三項式一般項 $\dfrac{4!}{p!\,q!\,r!} a^p (2b)^q (-c)^r$。<br>
+    欲求 $a^2 b c$ 項，取 $p=2,\ q=1,\ r=1$（檢查 $2+1+1=4$，正確）：
+    $$\frac{4!}{2!\,1!\,1!} \cdot 1^2 \cdot 2^1 \cdot (-1)^1 = \frac{24}{2} \cdot 2 \cdot (-1) = 12 \times (-2) = -24$$
+    故 $a^2 b c$ 項的係數為 $-24$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 29（延伸：三項式展開的係數與項數）</span>
+  (1) 求 $(x^2 + 2x - 1)^5$ 展開式中 $x^4$ 項的係數。<br>
+  (2) 將 $(a + b + c)^6$ 完全展開並合併同類項後，共有幾項？
+  <details><summary>看詳解</summary><div>
+    <p>(1) <strong>想法</strong>：看到三項式求單一變數 $x$ 的次方，由於不同 $(p,q,r)$ 組合可能湊出相同的 $x$ 次方，務必<strong>列出所有符合條件的非負整數解 $(p,q,r)$ 再相加</strong>！<br>
+    寫出一般項：
+    $$\frac{5!}{p!\,q!\,r!}(x^2)^p (2x)^q (-1)^r = \frac{5!}{p!\,q!\,r!}\cdot 2^q (-1)^r \cdot x^{2p+q}$$
+    其中 $p,q,r \ge 0$ 為整數，且滿足聯立條件：
+    $$\begin{cases} p + q + r = 5 \\ 2p + q = 4 \end{cases}$$
+    從係數較大的 $p$ 開始討論（$2p \le 4 \implies p \in \{0,1,2\}$）：<br>
+    ・當 $p=2$ 時，$q=0,\ r=3$：係數 $= \dfrac{5!}{2!\,0!\,3!}\cdot 2^0(-1)^3 = 10\times 1\times (-1) = -10$<br>
+    ・當 $p=1$ 時，$q=2,\ r=2$：係數 $= \dfrac{5!}{1!\,2!\,2!}\cdot 2^2(-1)^2 = 30\times 4\times 1 = 120$<br>
+    ・當 $p=0$ 時，$q=4,\ r=1$：係數 $= \dfrac{5!}{0!\,4!\,1!}\cdot 2^4(-1)^1 = 5\times 16\times (-1) = -80$<br>
+    將三類合併相加：$-10 + 120 + (-80) = 30$。<br>
+    （<em>另法</em>：也可分組看成 $\bigl((x^2+2x) - 1\bigr)^5$ 兩次套用二項式定理，但多項式定理列 $(p,q,r)$ 表更不易漏算！）</p>
+
+    <p>(2) 展開後每一項形如 $a^p b^q c^r$，因為 $a, b, c$ 彼此獨立，不同的非負整數組 $(p,q,r)$ 必對應不同同類項。因此項數等於方程式 $p + q + r = 6$ 的非負整數解個數，由重複組合得：
+    $$H^3_6 = C^{3+6-1}_6 = C^8_6 = C^8_2 = \frac{8\times 7}{2} = 28\text{ 項。}$$</p>
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸二：范德蒙恆等式（Vandermonde's Identity）</span>
+  <p>對任意非負整數 $m, n, r$（其中 $r \le m+n$，約定當 $k\gt m$ 或 $r-k\gt n$ 時該組合數為 $0$），恆有：</p>
+  $$C^m_0 C^n_r + C^m_1 C^n_{r-1} + C^m_2 C^n_{r-2} + \cdots + C^m_r C^n_0 = C^{m+n}_r$$
+  <p>特別地，取 $m = n = r$，再利用對稱性 $C^n_{n-k} = C^n_k$，就得到非常著名的<strong>二項式係數平方和公式</strong>：</p>
+  $$(C^n_0)^2 + (C^n_1)^2 + (C^n_2)^2 + \cdots + (C^n_n)^2 = C^{2n}_n$$
+  <details><summary>看兩種證明（母函數比較係數法 vs 組合說故事法）</summary><div>
+    <p><strong>【證法一：比較多項式兩邊 $x^r$ 的係數】</strong><br>
+    考慮恆等式 $(1+x)^m (1+x)^n = (1+x)^{m+n}$。<br>
+    ・右式展開後，$x^r$ 項的係數顯然是 $C^{m+n}_r$。<br>
+    ・左式寫成 $\left(\sum_{i=0}^m C^m_i x^i\right)\left(\sum_{j=0}^n C^n_j x^j\right)$，欲湊出 $x^r$，必須取左括號的 $x^k$ 乘上右括號的 $x^{r-k}$（$k=0,1,\dots,r$），故 $x^r$ 項係數為 $\sum\limits_{k=0}^r C^m_k C^n_{r-k}$。<br>
+    比較恆等式兩邊 $x^r$ 的係數，立刻得證！</p>
+    <p><strong>【證法二：組合說故事法】</strong><br>
+    社團有 $m$ 位男生、$n$ 位女生，共 $m+n$ 人，要選出 $r$ 人組代表隊，總方法數為 $C^{m+n}_r$。<br>
+    改按「選到幾位男生」分類：若選 $k$ 位男生，就必須從女生中選 $r-k$ 人，方法數為 $C^m_k C^n_{r-k}$。把 $k=0,1,\dots,r$ 全部加總，即得 $\sum\limits_{k=0}^r C^m_k C^n_{r-k} = C^{m+n}_r$！</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 30（延伸：范德蒙恆等式的應用與變形）</span>
+  計算下列各式的值：<br>
+  (1) $C^{10}_0 C^8_5 + C^{10}_1 C^8_4 + C^{10}_2 C^8_3 + C^{10}_3 C^8_2 + C^{10}_4 C^8_1 + C^{10}_5 C^8_0$<br>
+  (2) $1\cdot (C^6_1)^2 + 2\cdot (C^6_2)^2 + 3\cdot (C^6_3)^2 + 4\cdot (C^6_4)^2 + 5\cdot (C^6_5)^2 + 6\cdot (C^6_6)^2$
+  <details><summary>看詳解</summary><div>
+    <p>(1) <strong>想法</strong>：觀察每一項兩個組合數的上標固定為 $10$ 與 $8$，而兩個下標之和恆為 $0+5 = 1+4 = \cdots = 5+0 = 5$，直接套范德蒙恆等式（$m=10,\ n=8,\ r=5$）：
+    $$\text{原式} = C^{10+8}_5 = C^{18}_5 = \frac{18\times 17\times 16\times 15\times 14}{5\times 4\times 3\times 2\times 1} = 8568$$</p>
+
+    <p>(2) <strong>想法</strong>：這題把「倒序相加法」與「平方和公式」完美結合！先補上 $0\cdot(C^6_0)^2 = 0$，設
+    $$S = 0\cdot (C^6_0)^2 + 1\cdot (C^6_1)^2 + 2\cdot (C^6_2)^2 + \cdots + 6\cdot (C^6_6)^2$$
+    利用對稱性 $C^6_k = C^6_{6-k}$，把 $S$ 倒過來寫：
+    $$S = 6\cdot (C^6_0)^2 + 5\cdot (C^6_1)^2 + 4\cdot (C^6_2)^2 + \cdots + 0\cdot (C^6_6)^2$$
+    兩式上下對應相加，每一項前面係數都變成 $6$：
+    $$2S = 6\Bigl[(C^6_0)^2 + (C^6_1)^2 + (C^6_2)^2 + \cdots + (C^6_6)^2\Bigr] = 6\,C^{12}_6$$
+    因此：
+    $$S = 3\,C^{12}_6 = 3 \times \frac{12\times 11\times 10\times 9\times 8\times 7}{6\times 5\times 4\times 3\times 2\times 1} = 3 \times 924 = 2772$$
+    （一般結論：$\sum\limits_{k=0}^{n} k (C^n_k)^2 = \dfrac{n}{2} C^{2n}_n$，是不是優雅得令人讚嘆？）</p>
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸三：微積分視角與牛頓廣義二項式定理（預告高三數甲）</span>
+  <ul>
+    <li><strong>微分秒殺加權組合和</strong>：在高三微積分裡，$(x^k)' = k x^{k-1}$。對恆等式 $(1+x)^n = \sum\limits_{k=0}^n C^n_k x^k$ 兩邊同時對 $x$ 微分，立刻得到：
+      $$n(1+x)^{n-1} = C^n_1 + 2 C^n_2 x + 3 C^n_3 x^2 + \cdots + n C^n_n x^{n-1}$$
+      代入 $x=1$，一行就重新導出例題 20(3) 的 $\sum\limits_{k=1}^n k C^n_k = n\cdot 2^{n-1}$！甚至再同乘 $x$ 微分一次，連 $\sum\limits_{k=1}^n k^2 C^n_k$ 也能迅速求出來！</li>
+    <li><strong>牛頓廣義二項式定理</strong>：把組合數寫成 $C^n_k = \dfrac{n(n-1)\cdots(n-k+1)}{k!}$ 後，牛頓發現其實可以把正整數 $n$ 推廣成<strong>任意實數 $\alpha$</strong>（包含負數與分數）！只要 $|x| \lt  1$，就有無窮級數展開：
+      $$(1+x)^\alpha = 1 + \alpha x + \frac{\alpha(\alpha-1)}{2!}x^2 + \frac{\alpha(\alpha-1)(\alpha-2)}{3!}x^3 + \cdots$$
+      當 $\alpha = \dfrac12$ 時，這給出非常有用的開根號近似公式：$\sqrt{1+x} = 1 + \dfrac12 x - \dfrac18 x^2 + \dfrac{1}{16} x^3 - \cdots$（$|x|\lt 1$）。</li>
+  </ul>
+  <details><summary>看小試身手與詳解：用廣義二項式定理估算 $\sqrt{1.04}$</summary><div>
+    取 $\alpha = \dfrac12$、$x = 0.04$（滿足 $|0.04|\lt 1$），代入前四項：
+    $$\begin{aligned}
+    \sqrt{1.04} = (1 + 0.04)^{\frac12} &\approx 1 + \frac12(0.04) + \frac{\frac12(-\frac12)}{2}(0.04)^2 + \frac{\frac12(-\frac12)(-\frac32)}{6}(0.04)^3 \\
+    &= 1 + 0.02 - \frac18(0.0016) + \frac{1}{16}(0.000064) \\
+    &= 1 + 0.02 - 0.0002 + 0.000004 = 1.019804
+    \end{aligned}$$
+    用計算機核對真實值：$\sqrt{1.04} \approx 1.01980390\dots$，僅靠心算前四項就精確到小數點後第六位！
+  </div></details>
+</div>
+
+<h2>七、常見錯誤大體檢</h2>
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤與避坑指南</span>
+  <ol>
+    <li><strong>混淆「二項式係數」與「該項係數」</strong>：<br>
+      ・<em>錯在哪</em>：問 $(2x-1)^5$ 展開式中 $x^2$ 項的「二項式係數」，卻把 $2^2(-1)^3$ 乘進去答成 $-40$；或問「係數」，卻只寫了 $C^5_3 = 10$。<br>
+      ・<em>正確做法</em>：看清題目字眼！<strong>二項式係數</strong>永遠單指組合數 $C^n_k$（此例為 $C^5_3 = 10$）；<strong>係數</strong>則包含底數裡的數字與正負號（此例為 $C^5_3 \cdot 2^2 \cdot (-1)^3 = -40$）。</li>
+    <li><strong>忘記把負號一起打包進括號</strong>：<br>
+      ・<em>錯在哪</em>：展開 $(x - 2y)^4$ 時把一般項寫成 $C^4_k x^{4-k} (2y)^k$，漏掉 $(-1)^k$，導致結果全變成正號。<br>
+      ・<em>正確做法</em>：看到減號立刻改成「加負數」：$(x - 2y)^4 = \bigl(x + (-2y)\bigr)^4$，一般項寫作 $C^4_k x^{4-k} (-2y)^k = C^4_k (-2)^k x^{4-k} y^k$，負號絕不漏掉。</li>
+    <li><strong>把「第 $k$ 項」誤代成 $C^n_k a^{n-k} b^k$</strong>：<br>
+      ・<em>錯在哪</em>：題目要求第 $4$ 項，直接代 $k=4$ 算出 $C^n_4 a^{n-4}b^4$（其實那是第 $5$ 項！）。<br>
+      ・<em>正確做法</em>：牢記 $T_{k+1} = C^n_k a^{n-k} b^k$，<strong>第 $m$ 項永遠取 $k = m - 1$</strong>（第 $4$ 項取 $k=3$）；同時先確認題目要求是按哪個變數降冪還是升冪。</li>
+    <li><strong>解出非整數或超範圍的 $k$ 卻照樣代入</strong>：<br>
+      ・<em>錯在哪</em>：在 $\left(x^2 + \dfrac{1}{x}\right)^7$ 中求常數項，解 $14-3k=0$ 得 $k=\dfrac{14}{3}$ 仍硬寫組合數，或看到負數 $k$ 未察覺。<br>
+      ・<em>正確做法</em>：解出 $k$ 後務必驗證 <strong>$k \in \{0, 1, 2, \dots, n\}$</strong>；只要不是這個範圍內的整數，就代表展開式裡<strong>沒有該次方項</strong>（係數為 $0$）。</li>
+    <li><strong>展開項數與缺項疏忽</strong>：<br>
+      ・<em>錯在哪</em>：以為 $(a+b)^n$ 展開有 $n$ 項；或者看到 $C^n_1 + C^n_2 + \cdots + C^n_n$ 直接寫成 $2^n$（忘了它少掉開頭的 $C^n_0 = 1$）；用曲棍球棒公式 $C^4_2 + \cdots + C^{10}_2$ 忘了補減前面的 $C^2_2, C^3_2$。<br>
+      ・<em>正確做法</em>：$(a+b)^n$ 共有 <strong>$n+1$ 項</strong>；每次逆用公式或套總和公式前，養成習慣「檢查起點是不是 $k=0$（或 $C^r_r$）、終點是不是 $k=n$」。</li>
+    <li><strong>求餘數時把負數直接當成答案</strong>：<br>
+      ・<em>錯在哪</em>：算 $9^{18} = (10-1)^{18}$ 除以 $100$ 的餘數，算出最後兩項 $-180+1=-179$ 就答餘數是 $-79$ 或 $-179$。<br>
+      ・<em>正確做法</em>：依據除法原理，除以正整數 $m$ 的餘數 $r$ 必須滿足 <strong>$0 \le r \lt  m$</strong>！遇到負數就加上 $m$ 的適當正倍數，例如 $-179 + 200 = 21$。</li>
+    <li><strong>把 $(a+b)^n$ 誤當成 $a^n+b^n$</strong>：<br>
+      ・<em>錯在哪</em>：忘了中間的交叉項，例如把 $(1+2)^3$ 算成 $1+8=9$（正確是 $27$）。<br>
+      ・<em>正確做法</em>：用數字代入檢查；除了 $n=1$ 這類特殊情形，交叉項一定存在。</li>
+    <li><strong>賦值法代錯點</strong>：要求 $a_0+a_1+\cdots+a_n$ 時代入 $x=0$，得到的其實是常數項 $a_0$。<br>
+      ・<em>錯在哪</em>：把「全部係數和」與「常數項」混為一談。<br>
+      ・<em>正確做法</em>：全部係數和代 $x=1$；常數項代 $x=0$；不含常數項的和則為 $f(1)-f(0)$。</li>
+    <li><strong>把「組合數的位置」與「次方」對調</strong>：求 $x^2$ 項時寫成 $C^n_2 x^2$，但 $x^2$ 來自 $C^n_k$ 中 $k=n-2$ 的那一項。<br>
+      ・<em>錯在哪</em>：誤以為 $x$ 的次方就是組合數的下標，忽略了 $a=x$ 時 $a^{n-k}$ 的指數是 $n-k$。<br>
+      ・<em>正確做法</em>：先寫一般項 $C^n_k a^{n-k}b^k$，再令 $n-k=2$，解出 $k$ 後代入；例如 $(x+2)^6$ 的 $x^2$ 項係數是 $C^6_4\cdot 2^4 = 240$，不是 $C^6_2$。</li>
+  </ol>
+</div>
+
+<h2>八、隨堂練習</h2>
+<ol class="practice">
+  <li>利用二項式定理展開 $(x - 2)^5$。<div class="answer-space"></div></li>
+  <li>求 $(3x + 2y)^6$ 展開式中 $x^2 y^4$ 項的係數。<div class="answer-space"></div></li>
+  <li>求 $\left(2x - \dfrac{1}{x^2}\right)^9$ 展開式中的常數項。<div class="answer-space"></div></li>
+  <li>利用曲棍球棒恆等式計算 $C^4_4 + C^5_4 + C^6_4 + \cdots + C^{12}_4$。<div class="answer-space"></div></li>
+  <li>計算下列兩式：(1) $C^9_0 - C^9_1 + C^9_2 - C^9_3 + \cdots - C^9_9$；(2) $C^9_1 + C^9_3 + C^9_5 + C^9_7 + C^9_9$。<div class="answer-space"></div></li>
+  <li>設 $(3x - 2)^6 = a_0 + a_1 x + a_2 x^2 + \cdots + a_6 x^6$，求 $a_1 + a_2 + a_3 + a_4 + a_5 + a_6$ 的值。（注意不含 $a_0$！）<div class="answer-space"></div></li>
+  <li>求：(1) $3^{50}$ 除以 $8$ 的餘數；(2) $51^{20}$ 除以 $25$ 的餘數。<div class="answer-space"></div></li>
+  <li>利用二項式定理求 $(0.99)^8$ 的近似值，四捨五入至小數點後第四位。<div class="answer-space"></div></li>
+  <li>求 $(2x+y)^5$ 展開式中 $x^3 y^2$ 項的係數。<div class="answer-space"></div></li>
+  <li>利用巴斯卡公式化簡 $C^6_2 + C^6_3$，並以數值驗證。<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案與關鍵步驟</summary><div>
+  <ol>
+    <li>$(x-2)^5 = C^5_0 x^5 + C^5_1 x^4(-2) + C^5_2 x^3(-2)^2 + C^5_3 x^2(-2)^3 + C^5_4 x(-2)^4 + C^5_5(-2)^5$<br>
+      $= x^5 - 10x^4 + 40x^3 - 80x^2 + 80x - 32$。</li>
+    <li>一般項 $C^6_k (3x)^{6-k}(2y)^k$。取 $k=4$，係數 $= C^6_4 \cdot 3^2 \cdot 2^4 = 15 \times 9 \times 16 = 2160$。</li>
+    <li>一般項 $C^9_k (2x)^{9-k}(-x^{-2})^k = C^9_k \cdot 2^{9-k}(-1)^k \cdot x^{9-3k}$。令 $9-3k=0 \implies k=3$。<br>
+      常數項 $= C^9_3 \cdot 2^6 \cdot (-1)^3 = 84 \times 64 \times (-1) = -5376$。</li>
+    <li>直接套用曲棍球棒恆等式：$C^4_4 + C^5_4 + \cdots + C^{12}_4 = C^{13}_5 = \dfrac{13\times 12\times 11\times 10\times 9}{5\times 4\times 3\times 2\times 1} = 1287$。</li>
+    <li>(1) 交錯和 $= (1-1)^9 = 0$；(2) 奇下標和 $= 2^{9-1} = 2^8 = 256$。</li>
+    <li>令 $f(x)=(3x-2)^6$。全部係數和 $f(1) = (3-2)^6 = 1$；常數項 $a_0 = f(0) = (-2)^6 = 64$。<br>
+      故 $a_1 + a_2 + \cdots + a_6 = f(1) - f(0) = 1 - 64 = -63$。</li>
+    <li>(1) $3^{50} = (3^2)^{25} = 9^{25} = (8+1)^{25} = 8K + 1$，餘數為 $1$。<br>
+      (2) $51^{20} = (50+1)^{20} = (25\times 2 + 1)^{20} = 25M + 1$，餘數為 $1$。</li>
+    <li>$(1 - 0.01)^8 = 1 - 8(0.01) + 28(0.0001) - 56(0.000001) + 70(10^{-8}) - \cdots$<br>
+      $= 1 - 0.08 + 0.0028 - 0.000056 + 0.0000007 - \cdots \approx 0.9227447$。<br>
+      四捨五入至小數點後第四位得 $0.9227$。</li>
+    <li>一般項 $C^5_k(2x)^{5-k}y^k$。令 $x$ 的指數 $5-k=3$，得 $k=2$，係數為 $C^5_2\cdot 2^3 = 10\times 8 = 80$。</li>
+    <li>$C^6_2 + C^6_3 = C^7_3$。數值驗證：$15+20=35$，而 $C^7_3 = 35$，相符。</li>
+  </ol>
+</div></details>
+
+<h2>九、課後習題</h2>
+
+<h3>基礎題</h3>
+<ol class="practice">
+  <li>化簡並計算：$C^6_0 \cdot 2^6 - C^6_1 \cdot 2^5 + C^6_2 \cdot 2^4 - C^6_3 \cdot 2^3 + C^6_4 \cdot 2^2 - C^6_5 \cdot 2 + C^6_6$。</li>
+  <li>在 $\left(x + \dfrac{1}{2x}\right)^8$ 的展開式中，分別求常數項與 $x^2$ 項的係數。</li>
+  <li>已知 $(x + k)^6$ 展開式中 $x^4$ 項的係數為 $60$，求實數 $k$ 的所有可能值。</li>
+  <li>計算：(1) $C^{12}_0 + C^{12}_2 + C^{12}_4 + \cdots + C^{12}_{12}$；(2) $C^{12}_1 + C^{12}_3 + C^{12}_5 + \cdots + C^{12}_{11}$。</li>
+  <li>求：(1) $7^{100}$ 除以 $8$ 的餘數；(2) $21^{30}$ 除以 $400$ 的餘數。</li>
+  <li>利用賦值法求 $(2x+1)^5$ 展開式的全部係數和，以及偶次項係數和。</li>
+</ol>
+
+<h3>進階題</h3>
+<ol class="practice" start="7">
+  <li>求 $(x^2 - 3x + 2)(1 + x)^6$ 展開式中 $x^3$ 項的係數。</li>
+  <li>設 $(1 + x)^2 + (1 + x)^3 + (1 + x)^4 + \cdots + (1 + x)^{12} = a_0 + a_1 x + a_2 x^2 + \cdots + a_{12} x^{12}$，求 $a_2$ 與 $a_3$ 的值。</li>
+  <li>已知 $\left(\sqrt{x} + \dfrac{2}{x}\right)^n$ 按 $x$ 降冪展開時，第 $3$ 項的二項式係數為 $36$，求：(1) 正整數 $n$；(2) 展開式中的常數項。</li>
+  <li>設 $(1 - 2x)^8 = a_0 + a_1 x + a_2 x^2 + \cdots + a_8 x^8$，求：(1) $a_1 + a_3 + a_5 + a_7$；(2) $|a_0| + |a_1| + |a_2| + \cdots + |a_8|$。</li>
+  <li>在 $(3 + 2x)^{10}$ 的展開式中，哪一項的係數最大？其係數為多少？</li>
+  <li>(1) 求 $13^{15}$ 除以 $144$ 的餘數；(2) 利用二項式定理求 $(1.01)^{12}$ 的近似值，四捨五入至小數點後第三位。</li>
+  <li>已知 $\left(x^2 + \dfrac{a}{x}\right)^6$ 展開式中的常數項為 $240$，求實數 $a$ 的值。</li>
+  <li>求 $(1+x+x^2)^4$ 展開式中 $x^2$ 項的係數。</li>
+</ol>
+
+<h3>挑戰題</h3>
+<ol class="practice" start="15">
+  <li>計算下列兩式：<br>
+    (1) $1\cdot C^{12}_1 + 2\cdot C^{12}_2 + 3\cdot C^{12}_3 + \cdots + 12\cdot C^{12}_{12}$；<br>
+    (2) $1^2 C^{10}_1 + 2^2 C^{10}_2 + 3^2 C^{10}_3 + \cdots + 10^2 C^{10}_{10}$。（提示：利用 $k^2 = k(k-1) + k$ 與吸收恆等式）</li>
+  <li>（延伸）求 $(x^2 - 2x + 3)^5$ 展開式中 $x^3$ 項的係數。</li>
+  <li>（延伸）利用范德蒙恆等式計算：<br>
+    (1) 將 $C^{12}_0 C^{12}_{12} + C^{12}_1 C^{12}_{11} + C^{12}_2 C^{12}_{10} + \cdots + C^{12}_{12} C^{12}_0$ 化簡為單一組合數；<br>
+    (2) 求 $C^{10}_2 C^6_4 + C^{10}_3 C^6_3 + C^{10}_4 C^6_2 + C^{10}_5 C^6_1 + C^{10}_6 C^6_0$ 的數值。</li>
+  <li>(1) 證明對任意正整數 $n$，$3^{2n+2} - 8n - 9$ 恆為 $64$ 的倍數。<br>
+    (2) 試比較 $99^{50} + 100^{50}$ 與 $101^{50}$ 的大小（請寫出完整理由）。</li>
+  <li>證明：當 $n\ge 2$ 時，$\displaystyle\sum_{k=1}^{n}(-1)^k\,k\,C^n_k = 0$。（提示：先用吸收恆等式 $kC^n_k = nC^{n-1}_{k-1}$。）</li>
+  <li>求 $C^5_0 + \dfrac{C^5_1}{2} + \dfrac{C^5_2}{3} + \dfrac{C^5_3}{4} + \dfrac{C^5_4}{5} + \dfrac{C^5_5}{6}$ 的值。（提示：$\dfrac{C^n_k}{k+1} = \dfrac{C^{n+1}_{k+1}}{n+1}$。）</li>
+</ol>
+
+<details><summary>課後習題答案與詳解</summary><div>
+  <ol>
+    <li><strong>$1$</strong>。逆用二項式定理：原式 $= (2 - 1)^6 = 1^6 = 1$。</li>
+    <li><strong>常數項 $\dfrac{35}{8}$；$x^2$ 項係數 $7$</strong>。<br>
+      一般項 $T_{k+1} = C^8_k x^{8-k}\left(\dfrac{1}{2x}\right)^k = C^8_k \left(\dfrac12\right)^k x^{8-2k}$。<br>
+      ・常數項：$8-2k=0 \implies k=4$，值為 $C^8_4 \cdot \dfrac{1}{16} = \dfrac{70}{16} = \dfrac{35}{8}$。<br>
+      ・$x^2$ 項：$8-2k=2 \implies k=3$，係數為 $C^8_3 \cdot \dfrac{1}{8} = \dfrac{56}{8} = 7$。</li>
+    <li><strong>$k = 2$ 或 $k = -2$</strong>。<br>
+      $x^4$ 項對應 $C^6_2 x^4 k^2 = 15 k^2 x^4$。由 $15k^2 = 60 \implies k^2 = 4 \implies k = \pm 2$（別漏掉負解！）。</li>
+    <li><strong>(1) $2048$；(2) $2048$</strong>。<br>
+      偶下標和 $=$ 奇下標和 $= 2^{12-1} = 2^{11} = 2048$。</li>
+    <li><strong>(1) $1$；(2) $201$</strong>。<br>
+      (1) $7^{100} = (8-1)^{100} = 8K + (-1)^{100} = 8K + 1$，餘數為 $1$。<br>
+      (2) 因為 $400 = 20^2$，將 $21^{30} = (20+1)^{30}$ 展開，含 $20^2$ 以上次方的項皆為 $400$ 的倍數，僅留最後兩項：$C^{30}_{29}\cdot 20 + 1 = 600 + 1 = 601 = 400 + 201$，故餘數為 $201$。</li>
+    <li value="6"><strong>係數和為 $243$；偶次項係數和為 $121$</strong>。<br>
+      令 $f(x) = (2x+1)^5$，$f(1) = 3^5 = 243$，$f(-1) = (-1)^5 = -1$。偶次項和 $= \dfrac{f(1)+f(-1)}{2} = \dfrac{243-1}{2} = 121$。<br>
+      驗算：偶次項為 $C^5_0 + C^5_2\cdot 2^2 + C^5_4\cdot 2^4 = 1+40+80 = 121$，相符。</li>
+    <li><strong>$1$</strong>。<br>
+      將 $(x^2 - 3x + 2)$ 各項分別配對 $(1+x)^6$ 的對應次方湊出 $x^3$：<br>
+      ・$x^2$ 配 $x^1$ 項：$1 \cdot C^6_1 = 6$；<br>
+      ・$-3x$ 配 $x^2$ 項：$(-3) \cdot C^6_2 = -3 \times 15 = -45$；<br>
+      ・$2$ 配 $x^3$ 項：$2 \cdot C^6_3 = 2 \times 20 = 40$。<br>
+      合計：$6 - 45 + 40 = 1$。</li>
+    <li><strong>$a_2 = 286$；$a_3 = 715$</strong>。<br>
+      ・$a_2 = C^2_2 + C^3_2 + C^4_2 + \cdots + C^{12}_2 = C^{13}_3 = \dfrac{13\times 12\times 11}{6} = 286$。<br>
+      ・$a_3 = C^3_3 + C^4_3 + \cdots + C^{12}_3 = C^{13}_4 = \dfrac{13\times 12\times 11\times 10}{24} = 715$。</li>
+    <li><strong>(1) $n = 9$；(2) $672$</strong>。<br>
+      (1) 第 $3$ 項對應 $k=2$，其二項式係數為 $C^n_2 = \dfrac{n(n-1)}{2} = 36 \implies n(n-1) = 72 \implies n = 9$（$n=-8$ 不合）。<br>
+      (2) 一般項 $T_{k+1} = C^9_k (x^{\frac12})^{9-k}(2x^{-1})^k = C^9_k \cdot 2^k \cdot x^{\frac{9-3k}{2}}$。令 $\dfrac{9-3k}{2} = 0 \implies k = 3$。<br>
+      常數項 $= C^9_3 \cdot 2^3 = 84 \times 8 = 672$。</li>
+    <li><strong>(1) $-3280$；(2) $6561$</strong>。<br>
+      令 $f(x) = (1-2x)^8$，則 $f(1) = (-1)^8 = 1$，$f(-1) = 3^8 = 6561$。<br>
+      (1) 奇次項係數和 $= \dfrac{f(1)-f(-1)}{2} = \dfrac{1 - 6561}{2} = -3280$。<br>
+      (2) 因偶次項係數為正、奇次項係數為負，故 $|a_0| + |a_1| + \cdots + |a_8| = a_0 - a_1 + a_2 - \cdots + a_8 = f(-1) = 3^8 = 6561$。</li>
+    <li><strong>$x^4$ 項（按 $x$ 升冪第 $5$ 項），最大係數為 $2449440$</strong>。<br>
+      設 $c_k = C^{10}_k \cdot 3^{10-k} \cdot 2^k$，則比值 $\dfrac{c_k}{c_{k-1}} = \dfrac{11-k}{k}\cdot \dfrac{2}{3} \ge 1 \iff 22 - 2k \ge 3k \iff 5k \le 22 \iff k \le 4.4$。<br>
+      故 $c_0 \lt  c_1 \lt  c_2 \lt  c_3 \lt  c_4 \gt  c_5 \gt  \cdots \gt  c_{10}$，最大在 $k=4$：<br>
+      $c_4 = C^{10}_4 \cdot 3^6 \cdot 2^4 = 210 \times 729 \times 16 = 2449440$。</li>
+    <li><strong>(1) $37$；(2) $1.127$</strong>。<br>
+      (1) 注意 $144 = 12^2$，寫成 $13^{15} = (12+1)^{15} = 144K + C^{15}_{14}\cdot 12 + 1 = 144K + 181 = 144(K+1) + 37$，餘數為 $37$。<br>
+      (2) $(1+0.01)^{12} = 1 + 12(0.01) + 66(0.0001) + 220(0.000001) + \cdots = 1 + 0.12 + 0.0066 + 0.00022 + \cdots = 1.12682 + R$。<br>
+      而 $T_5 = C^{12}_4 (0.01)^4 = 495\times 10^{-8} = 0.00000495$，剩餘尾項 $R \lt  0.000006$，故 $1.12682 \lt  (1.01)^{12} \lt  1.12683$，四捨五入至小數點後第三位為 $1.127$。</li>
+    <li value="13"><strong>$a = 2$ 或 $a = -2$</strong>。<br>
+      一般項 $T_{k+1} = C^6_k (x^2)^{6-k}\left(\dfrac{a}{x}\right)^k = C^6_k\, a^k\, x^{12-3k}$。令 $12-3k=0$ 得 $k=4$。常數項為 $C^6_4 a^4 = 15a^4 = 240$，故 $a^4 = 16$，$a = \pm 2$（偶次方要記得正負兩解）。</li>
+    <li><strong>$10$</strong>。<br>
+      由三項式定理，$x^2$ 項的 $(p,q,r)$ 須滿足 $p+q+r=4$、$2p+q=2$：<br>
+      ・$(p,q,r)=(1,0,3)$：係數 $\dfrac{4!}{1!\,0!\,3!} = 4$；<br>
+      ・$(p,q,r)=(0,2,2)$：係數 $\dfrac{4!}{0!\,2!\,2!} = 6$。<br>
+      合計 $4+6=10$。<br>
+      （驗算：$4$ 個因子中有一個取 $x^2$、其餘取 $1$，共 $4$ 種；或兩個因子取 $x$、其餘取 $1$，共 $C^4_2 = 6$ 種；合計 $10$。）</li>
+    <li><strong>(1) $24576$；(2) $28160$</strong>。<br>
+      (1) 利用 $\sum\limits_{k=1}^n k C^n_k = n\cdot 2^{n-1}$，得 $12\times 2^{11} = 12\times 2048 = 24576$。<br>
+      (2) 先證二階吸收恆等式：$k(k-1)C^n_k = n(n-1)C^{n-2}_{k-2}$（$k \ge 2$）。<br>
+      把 $k^2 = k(k-1) + k$ 代入：
+      $$\begin{aligned}
+      \sum_{k=1}^{10} k^2 C^{10}_k &= \sum_{k=2}^{10} k(k-1)C^{10}_k + \sum_{k=1}^{10} k C^{10}_k \\
+      &= 10\cdot 9 \sum_{k=2}^{10} C^8_{k-2} + 10\cdot 2^9 = 90\cdot 2^8 + 10\cdot 2^9 \\
+      &= (90 + 20)\cdot 2^8 = 110 \times 256 = 28160
+      \end{aligned}$$</li>
+    <li><strong>$-1800$</strong>。<br>
+      由三項式定理，一般項為 $\dfrac{5!}{p!\,q!\,r!}(-2)^q 3^r x^{2p+q}$，需滿足 $p+q+r=5$ 且 $2p+q=3$（$p,q,r \ge 0$）：<br>
+      ・$p=1, q=1, r=3$：$\dfrac{5!}{1!\,1!\,3!}(-2)^1 3^3 = 20\times (-2)\times 27 = -1080$；<br>
+      ・$p=0, q=3, r=2$：$\dfrac{5!}{0!\,3!\,2!}(-2)^3 3^2 = 10\times (-8)\times 9 = -720$。<br>
+      合計：$-1080 + (-720) = -1800$。</li>
+    <li><strong>(1) $C^{24}_{12}$（$= 2704156$）；(2) $7947$</strong>。<br>
+      (1) 直接套范德蒙恆等式（$m=12, n=12, r=12$）：原式 $= C^{12+12}_{12} = C^{24}_{12}$。<br>
+      (2) 完整范德蒙求和為 $\sum\limits_{k=0}^{6} C^{10}_k C^6_{6-k} = C^{16}_6 = 8008$，題目少了 $k=0$ 與 $k=1$ 兩項！扣回來：
+      $$\text{原式} = C^{16}_6 - C^{10}_0 C^6_6 - C^{10}_1 C^6_5 = 8008 - 1\times 1 - 10\times 6 = 8008 - 61 = 7947$$</li>
+    <li><strong>(1) 證明如下；(2) $101^{50} \gt  99^{50} + 100^{50}$</strong>。<br>
+      (1) 將 $3^{2n+2} = 9 \cdot 9^n = 9(1+8)^n$ 展開：<br>
+      ・當 $n=1$ 時，$3^4 - 8 - 9 = 81 - 17 = 64$，為 $64$ 的倍數。<br>
+      ・當 $n \ge 2$ 時：
+      $$\begin{aligned}
+      3^{2n+2} - 8n - 9 &= 9(1+8)^n - 8n - 9 \\
+      &= 9\left(1 + 8n + C^n_2\cdot 8^2 + C^n_3\cdot 8^3 + \cdots + C^n_n\cdot 8^n\right) - 8n - 9 \\
+      &= 64n + 9\cdot 64\left(C^n_2 + C^n_3\cdot 8 + \cdots + C^n_n\cdot 8^{n-2}\right) \\
+      &= 64\left[n + 9\left(C^n_2 + C^n_3\cdot 8 + \cdots + C^n_n\cdot 8^{n-2}\right)\right]
+      \end{aligned}$$
+      中括號內必為整數，故恆為 $64$ 的倍數。<br>
+      (2) 比較 $101^{50} - 99^{50}$ 與 $100^{50}$ 的大小！將 $(100+1)^{50}$ 與 $(100-1)^{50}$ 展開相減，偶下標項完全抵消、奇下標項加倍：
+      $$\begin{aligned}
+      101^{50} - 99^{50} &= (100+1)^{50} - (100-1)^{50} \\
+      &= 2\left(C^{50}_1 100^{49} + C^{50}_3 100^{47} + C^{50}_5 100^{45} + \cdots + C^{50}_{49} 100\right)
+      \end{aligned}$$
+      第一項 $2\cdot C^{50}_1 \cdot 100^{49} = 2\cdot 50\cdot 100^{49} = 100\cdot 100^{49} = 100^{50}$，而後面 $k=3,5,\dots,49$ 各項皆嚴格大於 $0$，因此 $101^{50} - 99^{50} \gt  100^{50}$，移項即得 <strong>$101^{50} \gt  99^{50} + 100^{50}$</strong>！</li>
+    <li value="19"><strong>證明</strong>。<br>
+      由吸收恆等式 $kC^n_k = nC^{n-1}_{k-1}$，原式 $= n\displaystyle\sum_{k=1}^{n}(-1)^k C^{n-1}_{k-1} = -n\sum_{j=0}^{n-1}(-1)^j C^{n-1}_j = -n(1-1)^{n-1}$。<br>
+      因為 $n\ge 2$，$(1-1)^{n-1} = 0$，所以總和為 $0$。<br>
+      驗算：$n=2$ 時 $(-1)\cdot 1\cdot 2 + (+1)\cdot 2\cdot 1 = 0$，相符。</li>
+    <li><strong>$\dfrac{21}{2}$</strong>。<br>
+      由提示，$\dfrac{C^5_k}{k+1} = \dfrac{C^6_{k+1}}{6}$，所以原式 $= \dfrac{1}{6}\left(C^6_1 + C^6_2 + \cdots + C^6_6\right) = \dfrac{2^6 - 1}{6} = \dfrac{63}{6} = \dfrac{21}{2}$。<br>
+      驗算：直接相加 $1 + \dfrac{5}{2} + \dfrac{10}{3} + \dfrac{10}{4} + \dfrac{5}{5} + \dfrac{1}{6} = 10.5$，相符。</li>
+  </ol>
+</div></details>
+
+<h2>十、題型整理</h2>
+<div class="box tip">
+  <span class="label">📚 本課常考題型與解法地圖</span>
+  <p>拿到題目先問：「它是要展開、求某一項、求係數和、求最大項、求餘數，還是求近似值？」下表每一型都寫出判斷線索、解題步驟與對應例題編號（編號即各例題方框上的數字）。</p>
+  <ol>
+    <li><strong>直接展開 $(a\pm b)^n$</strong><br>
+    ・判斷線索：題目要求把二項式展開，或要求列出所有項。<br>
+    ・解題步驟：① 指定 $a$、$b$，負號打包進後項；② 寫出 $T_{k+1}$；③ 逐項代入並合併同類項；④ 令 $a=b=1$ 驗算係數和。<br>
+    ・對應例題：例題 1、3、4。</li>
+    <li><strong>逆用二項式定理化簡連加</strong><br>
+    ・判斷線索：一串 $C^n_k$ 乘上遞降次方與遞升次方，且係數有規律（如 $2^k$、$(-1)^k$）。<br>
+    ・解題步驟：找出 $a$、$b$；檢查首尾是否缺項；補項後化成 $(a+b)^n$ 再減掉補上的項。<br>
+    ・對應例題：例題 2、17、18。</li>
+    <li><strong>求指定次方項、第 $m$ 項</strong><br>
+    ・判斷線索：題目給「第 $m$ 項」或「$x^r$ 項」。<br>
+    ・解題步驟：寫一般項 → 數文分離 → 令 $x$ 的指數等於目標，解出 $k$ → 驗證 $k$ 是合法整數 → 代回算係數。<br>
+    ・對應例題：例題 5、7。</li>
+    <li><strong>常數項與含分式、負指數的項</strong><br>
+    ・判斷線索：括號內出現 $\dfrac{1}{x}$、$\sqrt{x}$ 或 $x^{-1}$。<br>
+    ・解題步驟：先改寫成負指數 → 令指數為 $0$ → 解出 $k$ 並檢驗 → 小心 $(-1)^k$ 的正負號。<br>
+    ・對應例題：例題 6、10。</li>
+    <li><strong>由係數或項反推參數</strong>（求 $n$、求 $a$）<br>
+    ・判斷線索：題目給某項的係數，要求括號中的參數。<br>
+    ・解題步驟：寫一般項 → 列出含參數的方程 → 解方程 → 逐一檢驗（偶次方要保留 $\pm$ 兩解）。<br>
+    ・對應例題：例題 8、7（第 (3) 小題）、13、22。</li>
+    <li><strong>多項式乘積求某次方項係數</strong><br>
+    ・判斷線索：兩個以上多項式相乘，只問某一次方項。<br>
+    ・解題步驟：分類配對（每個因子取哪一項）→ 各自求出對應係數 → 加總。不必全部展開。<br>
+    ・對應例題：例題 7。</li>
+    <li><strong>巴斯卡公式與曲棍球棒求和</strong><br>
+    ・判斷線索：組合數的下標固定、上標連續遞增，或上下標同時增加。<br>
+    ・解題步驟：檢查起點是否為 $C^r_r$ → 用巴斯卡公式逐步合併，或直接套曲棍球棒公式 → 缺項補減。<br>
+    ・對應例題：例題 11、12；易錯例題 15。</li>
+    <li><strong>組合級數的吸收與缺項處理</strong><br>
+    ・判斷線索：係數含 $k$、$k(k+1)$、$k^2$ 或 $\dfrac{1}{k+1}$。<br>
+    ・解題步驟：用吸收恆等式 $kC^n_k = nC^{n-1}_{k-1}$ 消去 $k$；或把 $k(k+1)$ 化為 $2C^{k+1}_2$；最後用 $\sum C$ 公式求值。<br>
+    ・對應例題：例題 20；延伸例題 30 的范德蒙恆等式也是同一類思路。</li>
+    <li><strong>係數和與賦值法</strong><br>
+    ・判斷線索：要求全部係數和、奇偶次項和、絕對值係數和，或不含常數項的和。<br>
+    ・解題步驟：選 $x=1$（全部和）、$x=0$（常數項）、$x=-1$（交錯和）；偶次項和用 $\dfrac{f(1)+f(-1)}{2}$；絕對值和先判斷正負號，再用 $f(-1)$ 或 $f(1)$ 代入。<br>
+    ・對應例題：例題 16、19；逆向反推 $n$ 見例題 17。</li>
+    <li><strong>最大係數項</strong><br>
+    ・判斷線索：題目問「哪一項係數最大」。<br>
+    ・解題步驟：若只看 $C^n_k$，直接找中間（偶數一項、奇數兩項並列）；若是 $(p+qx)^n$，寫出比值 $\dfrac{c_k}{c_{k-1}}$，解 $\ge 1$ 的不等式，找出轉折點。<br>
+    ・對應例題：例題 21；逆向反推 $n$ 見例題 22。</li>
+    <li><strong>整除與餘數</strong><br>
+    ・判斷線索：「$A^n$ 除以 $m$ 的餘數」或「證明某式是 $m$ 的倍數」。<br>
+    ・解題步驟：把底數寫成 $mq\pm 1$（必要時先用指數律調整底數）→ 展開 → 只保留不含 $m$ 的項 → 負餘數加上 $m$ 的正倍數。<br>
+    ・對應例題：例題 23、24、25、26。</li>
+    <li><strong>近似值估算</strong><br>
+    ・判斷線索：題目要求 $(1+h)^n$ 的近似值，並指定小數點後第幾位。<br>
+    ・解題步驟：令 $h$ 為小量 → 取前幾項 → 估計剩餘項的大小 → 確認進位位數不受影響。<br>
+    ・對應例題：例題 27、28。</li>
+    <li><strong>（延伸）三項式與多項式定理</strong><br>
+    ・判斷線索：括號內有三項以上。<br>
+    ・解題步驟：列出所有滿足 $p+q+r=n$ 的非負整數解 $(p,q,r)$ → 逐一計算 $\dfrac{n!}{p!\,q!\,r!}$ 並合併。<br>
+    ・對應例題：例題 29。</li>
+  </ol>
+</div>
+
+<h2>十一、重點整理</h2>
+<div class="box tip">
+  <span class="label">📋 二項式定理核心公式總覽</span>
+  <table>
+    <tr><th>主題</th><th>核心公式 / 結論</th><th>使用時機與提醒</th></tr>
+    <tr><td>二項式定理</td><td>$(a+b)^n = \sum\limits_{k=0}^{n} C^n_k a^{n-k} b^k$</td><td>展開共有 $n+1$ 項；$(a-b)^n$ 務必保留 $(-1)^k$</td></tr>
+    <tr><td>一般項公式</td><td>$T_{k+1} = C^n_k a^{n-k} b^k$</td><td>第 $m$ 項取 $k=m-1$；分清二項式係數與項係數</td></tr>
+    <tr><td>巴斯卡公式</td><td>$C^{n-1}_{k-1} + C^{n-1}_k = C^n_k$</td><td>對稱性 $C^n_k = C^n_{n-k}$；逐項滾雪球合併</td></tr>
+    <tr><td>曲棍球棒恆等式</td><td>$\sum\limits_{i=r}^{n} C^i_r = C^{n+1}_{r+1}$</td><td>檢查是否從 $C^r_r$ 開始，缺項要補減</td></tr>
+    <tr><td>係數和（賦值法）</td><td>$\sum C^n_k = 2^n$；奇和 $=$ 偶和 $= 2^{n-1}$</td><td>一般多項式用 $f(0), f(1), f(-1)$ 組合求解</td></tr>
+    <tr><td>吸收恆等式</td><td>$k\,C^n_k = n\,C^{n-1}_{k-1}$，$\sum\limits_{k=1}^n k\,C^n_k = n\cdot 2^{n-1}$</td><td>處理係數前乘有 $k$ 或 $k^2$ 的組合求和</td></tr>
+    <tr><td>最大係數項</td><td>$C^n_k$ 在中間最大；$(p+qx)^n$ 用比值 $\dfrac{c_k}{c_{k-1}}\ge 1$</td><td>偶數單峰 $k=\frac{n}{2}$；奇數雙峰 $k=\frac{n\pm 1}{2}$</td></tr>
+    <tr><td>餘數與近似估算</td><td>拆成 $(mq\pm 1)^n$ 或 $(1+h)^n$（$|h|\ll 1$）</td><td>負餘數要加回除數；近似值需檢驗尾項誤差</td></tr>
+    <tr><td>（延伸）多項式定理</td><td>$(a+b+c)^n = \sum\limits_{p+q+r=n}\dfrac{n!}{p!\,q!\,r!}a^pb^qc^r$</td><td>展開項數 $H^m_n = C^{n+m-1}_n$</td></tr>
+    <tr><td>（延伸）范德蒙恆等式</td><td>$\sum\limits_{k=0}^{r} C^m_k C^n_{r-k} = C^{m+n}_r$</td><td>特例 $\sum (C^n_k)^2 = C^{2n}_n$</td></tr>
+  </table>
+  <ul>
+    <li><strong>解題總口訣</strong>：求特定項 → 寫一般項再數文分離、驗證 $k$ 是合法整數；求係數和 → 賦值代入 $0, 1, -1$；求組合級數 → 找缺項並聯想二項展開、曲棍球棒或吸收恆等式；求餘數 → 湊除數倍數 $\pm 1$。</li>
+  </ul>
+  <p>下一課<strong>機率</strong>中，我們將把第 14 課的排列組合與本課的二項式結構合體——當一個事件重複進行 $n$ 次獨立試驗時，發生 $k$ 次成功的機率正是二項展開式 $(p + q)^n$ 裡的第 $k+1$ 項 $C^n_k p^k q^{n-k}$，你會在機率世界裡再次見到這座漂亮的巴斯卡鐘形山峰！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_14_排列與組合.html">← 上一課：排列與組合</a>
+  <a href="lesson_16_機率.html">下一課：機率 →</a>
+</footer>
+</div>
+</body>
+</html>

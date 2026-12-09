@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>國中一年級｜第 6 課 一元一次方程式</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">國中一年級</a> › 第 6 課</nav>
+
+<header class="lesson">
+  <div class="tag">國中一年級・第 6 課</div>
+  <h1>一元一次方程式</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>能以文字符號 $x$ 表示數量關係，並熟練一元一次式的去括號與合併同類項。</li>
+    <li>理解一元一次方程式與「解（根）」的意義，並能代入檢驗答案是否正確。</li>
+    <li>掌握等量公理與移項法則的由來，能正確解含括號、分數與小數的一元一次方程式。</li>
+    <li>能判別方程式「唯一解」、「無限多組解」與「無解」三種情形，並認識含參數與絕對值的延伸題型。</li>
+    <li>能將年齡、商業折扣、盈虧分配、行程、工程與濃度等生活問題轉化為方程式並求解。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  本課需要用到前面幾課的核心工具，建議先快速確認以下觀念：
+  <ul>
+    <li><strong>第 2 課〈整數的四則運算〉</strong>：正負數加減乘除、乘法分配律 $a(b+c)=ab+ac$，以及括號前有負號時的去括號規則 $-(a-b)=-a+b$。</li>
+    <li><strong>第 4 課〈因數與倍數〉</strong>：求多個正整數的<strong>最小公倍數</strong>（去分母時最常用的工具）。</li>
+    <li><strong>第 5 課〈分數的運算〉</strong>：分數的通分、約分與四則運算，特別是負分數與帶分數的處理。</li>
+  </ul>
+</div>
+
+<p><strong>這一課在學什麼？為什麼要學？</strong></p>
+<p>國小我們做應用題時，常常靠「逆推」思考：例如「某數乘以 $3$ 再加 $5$ 等於 $14$」，我們可以倒推 $(14-5)\div 3 = 3$。但如果題目變成：「小明身上的錢比小華的 $2$ 倍少 $30$ 元，兩人合買一本 $240$ 元的書後，小明剩下的錢剛好是小華剩下錢的 $3$ 倍，問兩人原本各有幾元？」這時候再靠算術逆推就會非常吃力。</p>
+<p><strong>代數（一元一次方程式）</strong>的威力，在於我們不需要一開始就倒推，而是先大膽把不知道的數記成一個符號（通常是 $x$），順著題目的語意寫成一條「等式」，再透過一套萬用、機械化又嚴謹的工具（等量公理與移項法則）把 $x$ 算出來。這一課是國中代數最重要的地基：後面的聯立方程式、函數圖形、不等式，甚至高中的多項式與微積分，全都建立在「用符號列式、用等式求解」的思維之上。</p>
+
+<h2>一、以文字符號列式與一元一次式的化簡</h2>
+<p>在列方程式之前，我們得先學會用文字符號（例如 $x$、$y$、$a$）來「翻譯」中文敘述，並把長長的算式化簡成最乾淨的形式。</p>
+<p>例如：一支原子筆賣 $15$ 元，買 $2$ 支要 $15\times 2$ 元，買 $5$ 支要 $15\times 5$ 元；如果不知道買了幾支，就假設買了 $x$ 支，總金額就是 $15\times x$ 元，簡記為 $15x$ 元。如果又多買了一個 $40$ 元的筆記本，總共花費就是 $15x+40$ 元。</p>
+
+<div class="box def">
+  <span class="label">定義　代數式的簡記與一元一次式</span>
+  <ul>
+    <li><strong>簡記規則</strong>：
+      <ul>
+        <li>數字與文字符號相乘時，乘號「$\times$」通常省略，且數字寫在文字前面：$3\times x = 3x$，$x\times (-4) = -4x$。</li>
+        <li>係數是 $1$ 或 $-1$ 時，$1$ 通常省略：$1\times x = x$，$(-1)\times x = -x$。</li>
+        <li>遇到除法時，通常改寫成分數形式：$x \div 3 = \dfrac{x}{3} = \dfrac{1}{3}x$；若與帶分數相乘，須先化成假分數：$1\dfrac{1}{2}\times x = \dfrac{3}{2}x$。</li>
+      </ul>
+    </li>
+    <li><strong>一元一次式</strong>：只含有一種文字符號（一元），且該文字的最高次方為 $1$（一次）的代數式，標準形式為 $ax+b$（其中 $a\neq 0$）。</li>
+    <li><strong>項、係數與同類項</strong>：在 $5x - 3x + 7 - 2$ 中，以「加號」拆開可視為 $5x + (-3x) + 7 + (-2)$，每一部分稱為<strong>項</strong>。
+      <ul>
+        <li>$5x$ 與 $-3x$ 都含有相同的文字與次方，稱為<strong>同類項</strong>，其前面的數字 $5$ 與 $-3$ 稱為 $x$ 項的<strong>係數</strong>。</li>
+        <li>不含文字符號的項（如 $7$ 與 $-2$）稱為<strong>常數項</strong>，所有常數項彼此也都是同類項。</li>
+      </ul>
+    </li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼只有「同類項」才能合併？括號前有負號為什麼要全部變號？</span>
+  <p>很多同學會把 $3x + 5$ 誤算成 $8x$，這其實只要回到<strong>乘法分配律</strong>就能看穿：</p>
+  <ul>
+    <li>計算 $3x + 5x$ 時，兩項都有公因數 $x$，套用分配律：$3x + 5x = (3+5)x = 8x$（想像 $3$ 顆蘋果加 $5$ 顆蘋果等於 $8$ 顆蘋果）。</li>
+    <li>但 $3x + 5$ 中的 $5$ 沒有乘上 $x$，無法提出公因數 $x$，就像「$3$ 顆蘋果加 $5$ 元」不能合併成「$8$ 顆蘋果」一樣，所以 $3x+5$ 已經是最簡形式，不能再合併。</li>
+    <li>至於括號前的負號，例如 $-(2x - 7)$，其實是 $(-1)\times(2x - 7)$ 的簡寫。套用分配律把 $-1$ 乘進括號內的每一項：
+    $$-(2x-7) = (-1)\cdot(2x) + (-1)\cdot(-7) = -2x + 7$$
+    因此括號前是「$-$」號時，去括號必須把括號內<strong>每一項</strong>都變號；若括號前是 $-3$，則每一項都要乘以 $-3$。</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1　用文字符號列式與代數式求值</span>
+  (1) 每個漢堡 $x$ 元，一杯飲料比一個漢堡便宜 $25$ 元，買 $3$ 個漢堡和 $2$ 杯飲料共需多少元？（請以 $x$ 的最簡式表示）<br>
+  (2) 承 (1)，若每個漢堡 $80$ 元，共需多少元？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先分別用 $x$ 表示「一杯飲料的價格」，再依數量相加，最後去括號合併同類項。<br>
+    (1) 一杯飲料的價格為 $(x - 25)$ 元。<br>
+    買 $3$ 個漢堡和 $2$ 杯飲料的總價為：
+    $$3x + 2(x - 25) = 3x + 2x - 50 = 5x - 50 \text{（元）}$$
+    (2) 當 $x = 80$ 時，代入化簡後的式子 $5x - 50$：
+    $$5\times 80 - 50 = 400 - 50 = 350 \text{（元）}$$
+    <em>（驗算：漢堡 $80$ 元、飲料 $55$ 元，$3\times 80 + 2\times 55 = 240 + 110 = 350$ 元，完全吻合！）</em>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2　一元一次式的化簡（去括號與分數係數通分）</span>
+  化簡下列各式：<br>
+  (1) $4(2x - 3) - 3(x - 5)$<br>
+  (2) $\dfrac{2x-1}{3} - \dfrac{x-4}{2}$
+  <details><summary>看詳解</summary><div>
+    (1) <strong>看到括號前面有負數 $-3$，先提醒自己「分配進去每一項都要變號」：</strong>
+    $$4(2x - 3) - 3(x - 5) = 8x - 12 - 3x + 15$$
+    合併同類項：
+    $$(8x - 3x) + (-12 + 15) = 5x + 3$$
+    (2) <strong>特別注意：這是「化簡代數式」，不是方程式，沒有等號，絕對不能同乘 $6$ 把分母消掉！</strong>只能用<strong>通分</strong>，而且分子是加減式時要補上括號：
+    $$\dfrac{2x-1}{3} - \dfrac{x-4}{2} = \dfrac{2(2x-1)}{6} - \dfrac{3(x-4)}{6} = \dfrac{2(2x-1) - 3(x-4)}{6}$$
+    分子展開（注意 $-3\times (-4) = +12$）：
+    $$= \dfrac{4x - 2 - 3x + 12}{6} = \dfrac{x + 10}{6}$$
+  </div></details>
+</div>
+
+<h2>二、一元一次方程式的意義與解的檢驗</h2>
+<p>有了代數式之後，只要題目給了我們一個「相等的條件」，把兩個代數式（或一個代數式與一個數字）用等號「$=$」連起來，就誕生了<strong>方程式</strong>。</p>
+<p>承接例題 1：我們知道買 $3$ 個漢堡和 $2$ 杯飲料共花 $(5x - 50)$ 元。如果店員告訴你「總共結帳 $350$ 元」，那麼我們就能列出等式：$5x - 50 = 350$。這就是一個一元一次方程式。</p>
+
+<div class="box def">
+  <span class="label">定義　一元一次方程式與方程式的解</span>
+  <ul>
+    <li><strong>一元一次方程式</strong>：只含有一個未知數（通常記為 $x$），且未知數的最高次數為 $1$，未知數也不出現在分母或絕對值內的等式，稱為<strong>一元一次方程式</strong>。化簡後的標準形式為 $ax + b = 0$（其中 $a\neq 0$）。</li>
+    <li><strong>方程式的解（或稱根）</strong>：能使方程式「等號左邊的值等於右邊的值」的未知數數值，稱為這個方程式的<strong>解</strong>。求方程式的解的過程，稱為<strong>解方程式</strong>。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">💡 觀念釐清：「化簡代數式」與「解方程式」有什麼本質不同？</span>
+  <p>這是一年級學生最容易混淆的兩個動作，一定要分清楚：</p>
+  <table>
+    <thead>
+      <tr><th>比較項目</th><th>化簡一元一次式（例如 $\dfrac{x}{2}+\dfrac{x}{3}$）</th><th>解一元一次方程式（例如 $\dfrac{x}{2}+\dfrac{x}{3}=5$）</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>有沒有等號「$=$」？</td><td><strong>沒有</strong>等號，它只是一個「量」。</td><td><strong>有</strong>等號，它代表左右兩邊「相等的關係」。</td></tr>
+      <tr><td>可以同乘 $6$ 去分母嗎？</td><td><strong>絕對不行！</strong>把一個量乘以 $6$，值會變大 $6$ 倍。</td><td><strong>可以！</strong>等號兩邊同時乘以 $6$，相等關係不變。</td></tr>
+      <tr><td>正確處理分數的方法</td><td><strong>通分</strong>：$\dfrac{3x}{6}+\dfrac{2x}{6}=\dfrac{5x}{6}$。</td><td><strong>去分母</strong>：$3x + 2x = 30 \Rightarrow x = 6$。</td></tr>
+      <tr><td>最終答案的長相</td><td>通常仍含有 $x$（如 $\dfrac{5}{6}x$）。</td><td>算出 $x$ 是多少（如 $x=6$）。</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3　辨識一元一次方程式與檢驗解</span>
+  (1) 下列哪些是一元一次方程式？<br>
+  　(A) $3x - 7$　(B) $2x + 5 = 11$　(C) $x^2 - 4 = 0$　(D) $x + y = 6$　(E) $\dfrac{1}{x} + 2 = 5$　(F) $4x - 1 = 4x + 2$<br>
+  (2) 檢驗 $x = -2$ 與 $x = 3$ 哪一個是方程式 $2(x - 1) = 5x + 4$ 的解？
+  <details><summary>看詳解</summary><div>
+    (1) 逐一檢查三個條件「有等號、只有一個未知數、化簡後未知數最高次方為 $1$ 且不在分母」：
+    <ul>
+      <li>(A) 沒有等號，只是一元一次式，不是方程式。</li>
+      <li>(B) 符合所有條件，<strong>是</strong>一元一次方程式。</li>
+      <li>(C) 未知數最高次方是 $2$（一元二次方程式），不是。</li>
+      <li>(D) 含有 $x, y$ 兩個未知數（二元一次方程式），不是。</li>
+      <li>(E) 未知數 $x$ 在分母（分式方程式），不是。</li>
+      <li>(F) 兩邊同減 $4x$ 後變成 $-1 = 2$，$x$ 消掉了（最高次方不是 $1$），所以不是標準的一元一次方程式。</li>
+    </ul>
+    故只有 <strong>(B)</strong> 是一元一次方程式。<br><br>
+    (2) <strong>檢驗解的方法就是「分別代入左式與右式，看兩邊相不相等」：</strong><br>
+    ・代入 $x = -2$：<br>
+    　左式 $= 2(-2 - 1) = 2\times(-3) = -6$；<br>
+    　右式 $= 5\times(-2) + 4 = -10 + 4 = -6$。<br>
+    　左式 $=$ 右式，所以 <strong>$x = -2$ 是方程式的解</strong>。<br>
+    ・代入 $x = 3$：<br>
+    　左式 $= 2(3 - 1) = 4$；<br>
+    　右式 $= 5\times 3 + 4 = 19$。<br>
+    　左式 $\neq$ 右式，所以 $x = 3$ 不是方程式的解。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4　已知方程式的解，反求未知常數</span>
+  已知 $x = 4$ 是方程式 $3x - a = 2(x + a) - 5$ 的解，求 $a$ 的值。
+  <details><summary>看詳解</summary><div>
+    <strong>看到「$x = 4$ 是方程式的解」，第一步立刻想到：把 $x = 4$ 代入方程式，等式一定成立！</strong><br>
+    將 $x = 4$ 代入 $3x - a = 2(x + a) - 5$：
+    $$3\times 4 - a = 2(4 + a) - 5$$
+    整理左、右兩邊：
+    $$12 - a = 8 + 2a - 5$$
+    $$12 - a = 3 + 2a$$
+    兩邊同加 $a$、同減 $3$：
+    $$12 - 3 = 2a + a \implies 9 = 3a \implies a = 3$$
+    <em>（驗算：將 $a=3, x=4$ 代回原式，左式 $= 12-3 = 9$，右式 $= 2(4+3)-5 = 14-5 = 9$，正確！）</em>
+  </div></details>
+</div>
+
+<h2>三、等量公理與移項法則</h2>
+<p>要解一個方程式，我們的終極目標是把方程式一步步變形，直到最後變成「$x = \text{某個數}$」的樣子。變形的過程中，我們可以想像等式就像一座<strong>已經平衡的天平</strong>：左盤放左式、右盤放右式。只要你對左右兩盤做「完全相同的操作」，天平就會繼續保持水平平衡！</p>
+
+<svg width="640" height="220" viewBox="0 0 640 220" role="img" aria-label="天平模型圖示：左圖呈現 2x + 3 = 11 平衡，兩邊同時減去 3 後，右圖呈現 2x = 8 平衡，再兩邊同除以 2 得 x = 4">
+  <!-- 左邊天平：2x + 3 = 11 -->
+  <polygon points="155,130 135,172 175,172" fill="#2f5d8a"/>
+  <line x1="65" y1="130" x2="245" y2="130" stroke="#1f2933" stroke-width="4" stroke-linecap="round"/>
+  <!-- 左盤與右盤底座 -->
+  <line x1="32" y1="124" x2="128" y2="124" stroke="#1f2933" stroke-width="3"/>
+  <line x1="80" y1="124" x2="80" y2="130" stroke="#1f2933" stroke-width="3"/>
+  <line x1="182" y1="124" x2="278" y2="124" stroke="#1f2933" stroke-width="3"/>
+  <line x1="230" y1="124" x2="230" y2="130" stroke="#1f2933" stroke-width="3"/>
+  <!-- 左盤砝碼：x, x, 3 -->
+  <rect x="38" y="94" width="28" height="28" rx="4" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="2"/>
+  <text x="52" y="113" font-size="15" font-weight="700" text-anchor="middle" fill="#2f5d8a">x</text>
+  <rect x="69" y="94" width="28" height="28" rx="4" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="2"/>
+  <text x="83" y="113" font-size="15" font-weight="700" text-anchor="middle" fill="#2f5d8a">x</text>
+  <rect x="100" y="100" width="24" height="22" rx="4" fill="#fdf1ec" stroke="#c05621" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="112" y="116" font-size="13" font-weight="700" text-anchor="middle" fill="#c05621">3</text>
+  <!-- 右盤砝碼：8, 3 -->
+  <rect x="192" y="90" width="42" height="32" rx="4" fill="#fcf8e6" stroke="#8a6d1f" stroke-width="2"/>
+  <text x="213" y="112" font-size="15" font-weight="700" text-anchor="middle" fill="#8a6d1f">8</text>
+  <rect x="238" y="100" width="24" height="22" rx="4" fill="#fdf1ec" stroke="#c05621" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="250" y="116" font-size="13" font-weight="700" text-anchor="middle" fill="#c05621">3</text>
+  <text x="155" y="198" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2933">2x + 3 = 11</text>
+
+  <!-- 中間轉換箭頭 -->
+  <line x1="292" y1="115" x2="342" y2="115" stroke="#c05621" stroke-width="2.5"/>
+  <polygon points="350,115 339,109 339,121" fill="#c05621"/>
+  <text x="320" y="102" font-size="13" font-weight="700" text-anchor="middle" fill="#c05621">兩邊同減 3</text>
+
+  <!-- 右邊天平：2x = 8 -->
+  <polygon points="485,130 465,172 505,172" fill="#2f5d8a"/>
+  <line x1="395" y1="130" x2="575" y2="130" stroke="#1f2933" stroke-width="4" stroke-linecap="round"/>
+  <!-- 左盤與右盤底座 -->
+  <line x1="362" y1="124" x2="458" y2="124" stroke="#1f2933" stroke-width="3"/>
+  <line x1="410" y1="124" x2="410" y2="130" stroke="#1f2933" stroke-width="3"/>
+  <line x1="512" y1="124" x2="608" y2="124" stroke="#1f2933" stroke-width="3"/>
+  <line x1="560" y1="124" x2="560" y2="130" stroke="#1f2933" stroke-width="3"/>
+  <!-- 左盤砝碼：x, x -->
+  <rect x="379" y="94" width="28" height="28" rx="4" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="2"/>
+  <text x="393" y="113" font-size="15" font-weight="700" text-anchor="middle" fill="#2f5d8a">x</text>
+  <rect x="413" y="94" width="28" height="28" rx="4" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="2"/>
+  <text x="427" y="113" font-size="15" font-weight="700" text-anchor="middle" fill="#2f5d8a">x</text>
+  <!-- 右盤砝碼：4, 4 -->
+  <rect x="529" y="94" width="28" height="28" rx="4" fill="#fcf8e6" stroke="#8a6d1f" stroke-width="2"/>
+  <text x="543" y="113" font-size="15" font-weight="700" text-anchor="middle" fill="#8a6d1f">4</text>
+  <rect x="563" y="94" width="28" height="28" rx="4" fill="#fcf8e6" stroke="#8a6d1f" stroke-width="2"/>
+  <text x="577" y="113" font-size="15" font-weight="700" text-anchor="middle" fill="#8a6d1f">4</text>
+  <text x="485" y="198" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2933">2x = 8　⇒　同除以 2 得 x = 4</text>
+</svg>
+
+<div class="box thm">
+  <span class="label">性質　等量公理</span>
+  若 $a = b$，且 $c$ 為任意數，則下列四條性質必成立：
+  <ul>
+    <li><strong>等量加法公理</strong>：$a + c = b + c$（兩邊同加一個數，等式仍成立）。</li>
+    <li><strong>等量減法公理</strong>：$a - c = b - c$（兩邊同減一個數，等式仍成立）。</li>
+    <li><strong>等量乘法公理</strong>：$a \times c = b \times c$（兩邊同乘一個數，等式仍成立）。</li>
+    <li><strong>等量除法公理</strong>：當 <strong>$c \neq 0$</strong> 時，$\dfrac{a}{c} = \dfrac{b}{c}$（兩邊同除以一個不為 $0$ 的數，等式仍成立）。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼「移項要變號」？為什麼不能兩邊同除以 $0$？</span>
+  <p><strong>1. 移項法則的本質就是等量公理：</strong><br>
+  解 $x + 5 = 12$ 時，依等量減法公理兩邊同減 $5$：
+  $$x + 5 - 5 = 12 - 5 \implies x = 12 - 5$$
+  跳過中間那一步，看起來就像左邊的「$+5$」跨過等號跑到右邊變成「$-5$」！同理：</p>
+  <ul>
+    <li>左邊的「$+c$」移到右邊變「$-c$」；「$-c$」移到右邊變「$+c$」。</li>
+    <li>左邊的「$\times c$」移到右邊變「$\div c$」（$c\neq 0$）；「$\div c$」移到右邊變「$\times c$」。</li>
+  </ul>
+  <p><strong>2. 為什麼等量除法公理一定要限制 $c \neq 0$？</strong><br>
+  在數學上除以 $0$ 是沒有意義的。如果不小心兩邊同除以「其實等於 $0$ 的式子」，就會推導出荒謬結論！例如設 $a = b = 1$，顯然 $a - b = 0$，此時 $2(a-b) = 1(a-b)$ 是對的（兩邊都是 $0$）；但若強行兩邊同除以 $(a-b)$，就會得到「$2 = 1$」的謬誤！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5　基本移項與等量公理</span>
+  解下列一元一次方程式：<br>
+  (1) $3x + 7 = 22$　　(2) $-\dfrac{2}{3}x - 4 = 8$
+  <details><summary>看詳解</summary><div>
+    (1) <strong>目標：先把常數項移到右邊，讓 $x$ 項單獨留在左邊。</strong><br>
+    把 $+7$ 移項到右邊變 $-7$：
+    $$3x = 22 - 7 \implies 3x = 15$$
+    兩邊同除以 $3$：
+    $$x = \dfrac{15}{3} = 5$$
+    <em>（驗算：$3\times 5 + 7 = 22$，正確。）</em><br><br>
+    (2) 先把 $-4$ 移項到右邊變 $+4$：
+    $$-\dfrac{2}{3}x = 8 + 4 \implies -\dfrac{2}{3}x = 12$$
+    <strong>看到分數係數 $-\dfrac{2}{3}$，最快的方法是兩邊同乘它的倒數 $-\dfrac{3}{2}$：</strong>
+    $$x = 12 \times \left(-\dfrac{3}{2}\right) = -18$$
+    <em>（驗算：$-\dfrac{2}{3}\times(-18) - 4 = 12 - 4 = 8$，正確。）</em>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6　兩邊都含有未知數的方程式</span>
+  解方程式 $7x - 11 = 3x + 5$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>把所有含 $x$ 的項集中到同一邊（通常是係數較大那一邊，這樣係數會是正的，比較不容易算錯），常數項集中到另一邊。<br>
+    把右邊的 $+3x$ 移到左邊變 $-3x$，把左邊的 $-11$ 移到右邊變 $+11$：
+    $$7x - 3x = 5 + 11$$
+    合併同類項：
+    $$4x = 16$$
+    兩邊同除以 $4$：
+    $$x = 4$$
+    <em>（驗算：左式 $= 7\times 4 - 11 = 17$，右式 $= 3\times 4 + 5 = 17$，左式 $=$ 右式，正確！）</em>
+  </div></details>
+</div>
+
+<h2>四、含括號、分數與小數的一元一次方程式</h2>
+<p>段考與會考的方程式很少只有單純整數，常會混合括號、分數與小數。別擔心，只要照著固定的標準流程，任何複雜的方程式都能在三、四步內化為簡單的 $ax = b$！</p>
+
+<div class="box tip">
+  <span class="label">📌 解一元一次方程式的標準四步驟</span>
+  <ol>
+    <li><strong>去分母（或化小數為整數）</strong>：若有分母，等號兩邊每一項同乘所有分母的<strong>最小公倍數</strong>；若有小數，兩邊同乘 $10$、$100\dots$。<em>（若分母外還有括號，視情況先去括號或先去分母皆可，選計算量較小的即可。）</em></li>
+    <li><strong>去括號</strong>：由內而外（先小括號、再中括號、最後大括號），利用分配律展開，特別留意括號前的<strong>負號</strong>。</li>
+    <li><strong>移項與合併同類項</strong>：含 $x$ 的項移到一邊，常數項移到另一邊（移項必變號），化簡成 $ax = b$。</li>
+    <li><strong>係數化為 $1$ 並驗算</strong>：若 $a \neq 0$，兩邊同除以 $a$ 得 $x = \dfrac{b}{a}$，並養成心算代回原式驗算的習慣。</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">💡 去分母時，為什麼「整數項」也要乘？分子為什麼要補括號？</span>
+  <p>以方程式 $\dfrac{x}{2} - \dfrac{x-1}{3} = 2$ 為例，分母 $2$ 與 $3$ 的最小公倍數是 $6$。根據等量乘法公理，是「整個左式」與「整個右式」同時乘以 $6$：
+  $$6 \times \left(\dfrac{x}{2} - \dfrac{x-1}{3}\right) = 6 \times 2$$
+  對左邊用分配律，每一項都要乘以 $6$，右邊的常數 $2$ 當然也要乘以 $6$！<br>
+  此外，分數線「$\dfrac{x-1}{3}$」其實隱含著括號 $\dfrac{(x-1)}{3}$。當它乘以 $6$ 約分後，變成 $-2(x-1)$：
+  $$3x - 2(x - 1) = 12 \implies 3x - 2x + 2 = 12 \implies x = 10$$
+  如果忘記補括號，誤寫成 $3x - 2x - 1 = 12$，後面的 $-1$ 既沒乘到 $2$ 也沒變號，答案就會完全錯掉！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7　含多層括號的一元一次方程式</span>
+  解方程式 $3\left[2x - (x - 4)\right] = 5(x - 1) + 7$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>遇到中括號套小括號，從最裡面的小括號開始去，一層一層剝開最穩當。<br>
+    <strong>步驟 1（去小括號）：</strong>注意 $-(x-4) = -x + 4$：
+    $$3\left[2x - x + 4\right] = 5x - 5 + 7$$
+    先把括號內與右邊同類項合併，讓式子更短：
+    $$3(x + 4) = 5x + 2$$
+    <strong>步驟 2（去括號）：</strong>
+    $$3x + 12 = 5x + 2$$
+    <strong>步驟 3（移項合併）：</strong>把 $3x$ 移到右邊、$+2$ 移到左邊（讓 $x$ 係數保持正數）：
+    $$12 - 2 = 5x - 3x \implies 10 = 2x$$
+    <strong>步驟 4（求解）：</strong>兩邊同除以 $2$，得 $x = 5$。<br>
+    <em>（驗算：左式 $= 3[10 - (5-4)] = 3\times 9 = 27$；右式 $= 5(5-1) + 7 = 20 + 7 = 27$，正確！）</em>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8　含分數係數的一元一次方程式</span>
+  解方程式 $\dfrac{2x+1}{3} - \dfrac{5x-1}{6} = 1 - \dfrac{x-2}{2}$。
+  <details><summary>看詳解</summary><div>
+    <strong>看到分母 $3$、$6$、$2$，先找最小公倍數 $\operatorname{lcm}(3,6,2)=6$，並提醒自己「常數 $1$ 也要乘 $6$、分子要加括號」！</strong><br>
+    <strong>步驟 1（兩邊同乘 $6$ 去分母）：</strong>
+    $$2(2x+1) - (5x-1) = 6 - 3(x-2)$$
+    <strong>步驟 2（去括號，特別小心負號）：</strong>
+    $$4x + 2 - 5x + 1 = 6 - 3x + 6$$
+    <strong>步驟 3（兩邊各自先合併同類項）：</strong>
+    $$-x + 3 = -3x + 12$$
+    <strong>步驟 4（移項與求解）：</strong>把 $-3x$ 移到左邊變 $+3x$，把 $+3$ 移到右邊變 $-3$：
+    $$-x + 3x = 12 - 3 \implies 2x = 9 \implies x = \dfrac{9}{2}$$
+    <em>（驗算：左式 $= \dfrac{10}{3} - \dfrac{21.5}{6} = \dfrac{20 - 21.5}{6} = -\dfrac{1.5}{6} = -\dfrac{1}{4}$；右式 $= 1 - \dfrac{2.5}{2} = 1 - \dfrac{5}{4} = -\dfrac{1}{4}$，完全一致！）</em>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9　含小數與分母含小數的一元一次方程式</span>
+  解下列方程式：<br>
+  (1) $0.3x - 1.2 = 0.5(x - 4)$<br>
+  (2) $\dfrac{0.2x - 0.1}{0.3} - \dfrac{x + 1}{0.5} = 2$
+  <details><summary>看詳解</summary><div>
+    (1) <strong>係數都是到小數第一位，兩邊同乘 $10$ 化為整數：</strong><br>
+    注意 $0.5(x-4)$ 是一整個積，乘以 $10$ 只要乘在括號外的 $0.5$ 上即可（不要連括號裡都乘以 $10$，否則就乘了 $100$ 倍！）：
+    $$3x - 12 = 5(x - 4)$$
+    展開：$3x - 12 = 5x - 20$<br>
+    移項：$-12 + 20 = 5x - 3x \implies 8 = 2x \implies x = 4$。<br><br>
+    (2) <strong>看清楚！這裡的 $0.3$ 與 $0.5$ 在分母，最聰明的方法是先對「個別分數的分子分母同乘 $10$」（這是擴分，不影響右邊的 $2$！）：</strong>
+    $$\dfrac{2x - 1}{3} - \dfrac{10(x + 1)}{5} = 2$$
+    先約分第二項（$\dfrac{10}{5}=2$），式子立刻清爽很多：
+    $$\dfrac{2x - 1}{3} - 2(x + 1) = 2$$
+    再兩邊同乘 $3$ 去分母（這時是等量乘法公理，右邊的 $2$ 也要乘 $3$）：
+    $$(2x - 1) - 6(x + 1) = 6$$
+    展開：$2x - 1 - 6x - 6 = 6 \implies -4x - 7 = 6$<br>
+    移項：$-4x = 13 \implies x = -\dfrac{13}{4}$。<br>
+    <em>（驗算：將 $x=-3.25$ 代入原式，第一項 $\dfrac{-0.65-0.1}{0.3}=\dfrac{-0.75}{0.3}=-2.5$，第二項 $\dfrac{-3.25+1}{0.5}=\dfrac{-2.25}{0.5}=-4.5$，左式 $=-2.5-(-4.5)=2=$ 右式，正確！）</em>
+  </div></details>
+</div>
+
+<h2>五、特殊解的討論與進階解題技巧</h2>
+<p>前面解的方程式最後都剛好得到「一個」解。但當我們把方程式化簡成 $ax = b$ 的標準形式後，萬一整理完發現 $x$ 的係數 $a$ 竟然變成 $0$ 了，該怎麼辦呢？這時方程式就會出現兩種特殊情形！</p>
+
+<div class="box thm">
+  <span class="label">性質　一元一次方程式 $ax = b$ 解的三種情形</span>
+  任何一元一次方程式經移項、合併同類項後，都能寫成 $ax = b$ 的形式，其解的情形依 $a$、$b$ 是否為 $0$ 分成三種：
+  <table>
+    <thead>
+      <tr><th>條件</th><th>方程式長相</th><th>解的情形</th><th>名稱</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>$a \neq 0$</td><td>$ax = b$</td><td><strong>恰有一解</strong> $x = \dfrac{b}{a}$</td><td>條件等式（一般方程式）</td></tr>
+      <tr><td>$a = 0$ 且 $b = 0$</td><td>$0 \cdot x = 0$</td><td><strong>無限多組解</strong>（$x$ 為任意數皆成立）</td><td>恆等式</td></tr>
+      <tr><td>$a = 0$ 且 $b \neq 0$</td><td>$0 \cdot x = b$</td><td><strong>無解</strong>（找不到任何數使等式成立）</td><td>矛盾式</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼 $0\cdot x = 0$ 有無限多組解，而 $0\cdot x = 5$ 無解？</span>
+  <p>回到「解的定義」：解就是「代入後讓左邊等於右邊的數」。</p>
+  <ul>
+    <li>看 $0\cdot x = 0$：不管你把 $x = 1$、$x = -99$ 還是 $x = \dfrac{3}{7}$ 代進去，左邊「$0$ 乘以任何數」永遠是 $0$，永遠等於右邊的 $0$！所以<strong>所有數都是它的解</strong>，稱為無限多組解。</li>
+    <li>看 $0\cdot x = 5$：不管你代入哪一個數，左邊永遠算出 $0$，永遠不可能等於右邊的 $5$！因此<strong>沒有任何一個數</strong>能讓等式成立，稱為無解。</li>
+  </ul>
+  <p>順帶提醒：遇到 $0\cdot x = 0$ 時，千萬不要兩邊同除以 $0$ 寫出 $x = \dfrac{0}{0}$——分母為 $0$ 是無意義的！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10　判別特殊解（無限多組解與無解）</span>
+  解下列各方程式：<br>
+  (1) $2(3x - 1) - 4 = 6(x - 1)$<br>
+  (2) $3(x + 2) - x = 2(x + 5)$
+  <details><summary>看詳解</summary><div>
+    (1) 展開兩邊：
+    $$6x - 2 - 4 = 6x - 6 \implies 6x - 6 = 6x - 6$$
+    移項整理：
+    $$6x - 6x = -6 + 6 \implies 0\cdot x = 0$$
+    無論 $x$ 代入任何數，等式都成立，故本方程式有<strong>無限多組解（$x$ 為任意數）</strong>。<br><br>
+    (2) 展開並合併左邊：
+    $$3x + 6 - x = 2x + 10 \implies 2x + 6 = 2x + 10$$
+    移項整理：
+    $$2x - 2x = 10 - 6 \implies 0\cdot x = 4$$
+    沒有任何數乘以 $0$ 會等於 $4$，故本方程式<strong>無解</strong>。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🌟 延伸 1（進階討論）　含參數方程式與同解方程式</span>
+  <p>若方程式除了未知數 $x$ 之外，還含有另一個代表常數的字母（稱為<strong>參數</strong>，如 $a, k$），考題常會問「當參數為何值時，方程式無解／無限多組解／與另一方程式同解」。</p>
+  <p><strong>【延伸例題 A】</strong>若關於 $x$ 的方程式 $(k - 2)x + 3 = 2x + m$ 有無限多組解，求 $k$ 與 $m$ 的值。<br>
+  <strong>【延伸例題 B】</strong>若方程式 $2x - 1 = 5$ 與 $3(x - a) = 2x + 1$ 有相同的解（稱為<strong>同解方程式</strong>），求 $a$ 的值。</p>
+  <details><summary>看詳解</summary><div>
+    <strong>【延伸例題 A】</strong><br>
+    先把所有含 $x$ 的項移到左邊、常數項移到右邊，整理成 $ax = b$ 的形式：
+    $$(k - 2)x - 2x = m - 3 \implies (k - 4)x = m - 3$$
+    要使方程式有<strong>無限多組解</strong>，必須同時滿足「$x$ 的係數 $= 0$」且「常數項 $= 0$」：
+    $$k - 4 = 0 \implies k = 4$$
+    $$m - 3 = 0 \implies m = 3$$
+    故 $k = 4$、$m = 3$。（若題目改問「無解」，則條件為 $k = 4$ 且 $m \neq 3$。）<br><br>
+    <strong>【延伸例題 B】</strong><br>
+    <strong>想法：</strong>先從「沒有參數」的第一個方程式算出 $x$，再代入第二個方程式求 $a$！<br>
+    由 $2x - 1 = 5$ 得 $2x = 6 \implies x = 3$。<br>
+    因為兩方程式同解，所以 $x = 3$ 也是 $3(x - a) = 2x + 1$ 的解，代入 $x = 3$：
+    $$3(3 - a) = 2\times 3 + 1 \implies 9 - 3a = 7 \implies -3a = -2 \implies a = \dfrac{2}{3}$$
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🌟 延伸 2（競賽入門技巧）　絕對值方程式與整體代換法</span>
+  <p><strong>1. 絕對值方程式 $|ax+b| = c$：</strong>銜接第 1 課絕對值的幾何意義——若 $c \gt  0$，則 $ax+b = c$ 或 $ax+b = -c$（兩解）；若 $c = 0$，則 $ax+b = 0$（一解）；若 $c \lt  0$，因絕對值恆 $\ge 0$，故<strong>無解</strong>。<br>
+  <strong>2. 整體代換法：</strong>當方程式中反覆出現相同的式子（例如 $x+1$）時，可先把它當成一個整體 $A$ 來解，大幅減少計算量！</p>
+  <p><strong>【延伸例題 C】</strong>解 $|2x - 3| = 7$。<br>
+  <strong>【延伸例題 D】</strong>解 $\dfrac{2(x+1)}{3} + 5 = \dfrac{x+1}{2} + 6$。</p>
+  <details><summary>看詳解</summary><div>
+    <strong>【延伸例題 C】</strong><br>
+    因為 $7 \gt  0$，所以絕對值裡面的 $2x - 3$ 可能是 $7$，也可能是 $-7$：<br>
+    ・當 $2x - 3 = 7$ 時，$2x = 10 \implies x = 5$。<br>
+    ・當 $2x - 3 = -7$ 時，$2x = -4 \implies x = -2$。<br>
+    故 $x = 5$ 或 $x = -2$。<br><br>
+    <strong>【延伸例題 D】</strong><br>
+    觀察到 $(x+1)$ 出現兩次，先設 $A = x+1$，原式變成：
+    $$\dfrac{2}{3}A + 5 = \dfrac{1}{2}A + 6$$
+    移項：$\left(\dfrac{2}{3} - \dfrac{1}{2}\right)A = 6 - 5 \implies \dfrac{1}{6}A = 1 \implies A = 6$。<br>
+    還原 $x + 1 = 6$，立刻得到 $x = 5$！完全不需要展開括號。
+  </div></details>
+</div>
+
+<h2>六、一元一次方程式的應用問題（一）：數與量、年齡、折扣與分配</h2>
+<p>解應用問題其實就像做「翻譯」：把中文敘述翻譯成數學等式。只要掌握固定的五個步驟，就能把文字題拆解得清清楚楚。</p>
+
+<div class="box tip">
+  <span class="label">📌 解應用問題的五步驟</span>
+  <ol>
+    <li><strong>審題</strong>：圈出關鍵數字與「相等、多、少、倍、打折、剩下」等關係詞。</li>
+    <li><strong>設未知數</strong>：選一個核心未知量設為 $x$（記得寫單位）。</li>
+    <li><strong>列方程式</strong>：用 $x$ 表示題目中其他相關的量，找到「等量關係」列出方程式。</li>
+    <li><strong>解方程式</strong>：利用標準四步驟求出 $x$。</li>
+    <li><strong>檢驗與作答</strong>：檢查答案是否符合題意與常理（例如人數必為正整數、價格不能為負），並確認題目最後問的是 $x$ 還是其他量！</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">💡 怎麼決定設誰為 $x$？「直接設元」與「間接設元」</span>
+  <ul>
+    <li><strong>直接設元</strong>：題目問什麼就設什麼為 $x$，最直覺，算完就是答案。</li>
+    <li><strong>間接設元</strong>：當題目問的量拿來當 $x$ 會出現一堆分數或複雜關係時，改設「<strong>基準量</strong>」（例如「甲是乙的 $3$ 倍多 $5$」中的乙，或商業問題中的「成本／原價」，或分配問題中的「人數／房間數」）為 $x$，方程式會好列、好算得多！只是最後別忘了把 $x$ 代回求出題目真正問的量。</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11　年齡問題與二位數的位值問題</span>
+  (1) 爸爸今年 $42$ 歲，女兒今年 $12$ 歲，請問幾年後，爸爸的年齡會剛好是女兒年齡的 $3$ 倍？<br>
+  (2) 有一個二位數，十位數字比個位數字大 $3$；若將十位數字與個位數字對調，所得的新二位數比原數的 $\dfrac{1}{2}$ 還多 $10$，求原二位數。
+  <details><summary>看詳解</summary><div>
+    (1) <strong>關鍵觀念：每過一年，兩個人的年齡會「同時增加 $1$ 歲」（年齡差永遠不變）。</strong><br>
+    設 $x$ 年後爸爸年齡是女兒的 $3$ 倍。此時爸爸 $(42+x)$ 歲，女兒 $(12+x)$ 歲。<br>
+    依題意列式：
+    $$42 + x = 3(12 + x)$$
+    展開：$42 + x = 36 + 3x$<br>
+    移項：$42 - 36 = 3x - x \implies 6 = 2x \implies x = 3$。<br>
+    答：<strong>$3$ 年後</strong>。<em>（驗算：$3$ 年後爸 $45$ 歲、女 $15$ 歲，$45 = 3\times 15$，正確！）</em><br><br>
+    (2) <strong>關鍵觀念：十位數字為 $a$、個位數字為 $b$ 的二位數，數值不是 $ab$，而是 $10a + b$！</strong><br>
+    設原數的個位數字為 $x$，則十位數字為 $(x+3)$。<br>
+    ・原二位數 $= 10(x+3) + x = 11x + 30$<br>
+    ・對調後的新二位數 $= 10x + (x+3) = 11x + 3$<br>
+    依題意「新數 $=$ 原數的 $\dfrac{1}{2}$ 多 $10$」列式：
+    $$11x + 3 = \dfrac{1}{2}(11x + 30) + 10$$
+    兩邊同乘 $2$ 去分母：
+    $$22x + 6 = 11x + 30 + 20$$
+    $$22x + 6 = 11x + 50 \implies 11x = 44 \implies x = 4$$
+    檢驗合理性：$x = 4$ 是 $0$ 到 $9$ 的整數，十位數字為 $4+3 = 7$，也是合法的數字（若算出來是分數或大於 $9$ 就不合題意）。<br>
+    故原二位數為 <strong>$74$</strong>。<em>（驗算：對調後新數為 $47$，原數的一半加 $10$ 為 $\dfrac{74}{2}+10 = 37+10 = 47$，完全吻合！）</em>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12　商業問題：成本、定價、打折與利潤</span>
+  一件外套依成本加三成作為定價，週年慶時照定價打八折出售，結果老闆仍賺了 $48$ 元。請問這件外套的成本是多少元？
+  <details><summary>看詳解</summary><div>
+    <strong>商業名詞先釐清：</strong><br>
+    ・加三成 $=$ 增加 $30\%$，即定價 $= \text{成本}\times (1 + 0.3) = 1.3 \times \text{成本}$。<br>
+    ・打八折 $=$ 售價為定價的 $80\%$（即 $0.8$ 倍）。<br>
+    ・利潤（賺的錢）$=$ 售價 $-$ 成本。<br><br>
+    設這件外套的<strong>成本</strong>為 $x$ 元：<br>
+    ・定價 $= 1.3x$ 元<br>
+    ・打八折後的售價 $= 1.3x \times 0.8 = 1.04x$ 元<br>
+    依「售價 $-$ 成本 $= 48$ 元」列式：
+    $$1.04x - x = 48 \implies 0.04x = 48$$
+    兩邊同乘 $100$：$4x = 4800 \implies x = 1200$。<br>
+    答：外套成本為 <strong>$1200$ 元</strong>。<em>（驗算：定價 $1200\times 1.3 = 1560$ 元，打八折 $1560\times 0.8 = 1248$ 元，賺 $1248 - 1200 = 48$ 元，完全正確！）</em>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13　盈虧分配問題（兩種分法總量相等）</span>
+  老師分糖果給全班同學：如果每人分 $5$ 顆，會剩下 $14$ 顆；如果每人分 $7$ 顆，則會不夠 $12$ 顆。請問全班有多少位同學？糖果共有幾顆？
+  <details><summary>看詳解</summary><div>
+    <strong>看到「兩種分法，一種剩、一種不夠」，立刻想到間接設元：設「人數」為 $x$，用兩種分法分別表示「糖果總數」，再令兩者相等！</strong><br>
+    設全班有 $x$ 位同學：<br>
+    ・第一種分法：每人 $5$ 顆剩 $14$ 顆 $\implies$ 糖果總數 $= 5x + 14$ 顆。<br>
+    ・第二種分法：每人 $7$ 顆不夠 $12$ 顆 $\implies$ 糖果總數 $= 7x - 12$ 顆。<br>
+    因為糖果總數相同，列式：
+    $$5x + 14 = 7x - 12$$
+    移項：$14 + 12 = 7x - 5x \implies 26 = 2x \implies x = 13$。<br>
+    把 $x = 13$ 代回求糖果總數：$5\times 13 + 14 = 65 + 14 = 79$（顆）。<br>
+    <em>（驗算：$7\times 13 - 12 = 91 - 12 = 79$ 顆，兩種算法一致！）</em><br>
+    答：全班有 <strong>$13$ 位同學</strong>，糖果共有 <strong>$79$ 顆</strong>。
+  </div></details>
+</div>
+
+<h2>七、一元一次方程式的應用問題（二）：行程、工程與濃度問題</h2>
+<p>這三類題型是國中段考與會考的常客，看起來複雜，其實各有一個「萬用核心公式」：</p>
+<ul>
+  <li><strong>行程問題</strong>：$\text{距離} = \text{速率} \times \text{時間}$（畫線段圖最容易看出距離相加或相等！）。</li>
+  <li><strong>工程問題</strong>：把「全部工程量」設為 $1$，$\text{工作量} = \text{工作效率} \times \text{時間}$。</li>
+  <li><strong>濃度問題</strong>：$\text{溶質重量} = \text{溶液總重} \times \text{重量百分濃度}$（加水稀釋時「溶質不變」）。</li>
+</ul>
+
+<svg width="620" height="165" viewBox="0 0 620 165" role="img" aria-label="行程問題相向而行線段圖：甲乙兩地相距 360 公里，A 車從甲地以時速 65 公里向右行駛 65x 公里，B 車從乙地以時速 55 公里向左行駛 55x 公里，兩車於相遇點會合">
+  <!-- 主路線段：甲(50) 到 乙(570)，總長 520px 代表 360 公里；相遇點在 50 + 520*(195/360) = 332 -->
+  <line x1="50" y1="88" x2="570" y2="88" stroke="#1f2933" stroke-width="3"/>
+  <!-- 端點與相遇點 -->
+  <circle cx="50" cy="88" r="6" fill="#2f5d8a"/>
+  <text x="50" y="112" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2933">甲地</text>
+  <circle cx="570" cy="88" r="6" fill="#2f5d8a"/>
+  <text x="570" y="112" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2933">乙地</text>
+  <circle cx="332" cy="88" r="6" fill="#c05621"/>
+  <text x="332" y="112" font-size="13" font-weight="700" text-anchor="middle" fill="#c05621">相遇點</text>
+
+  <!-- A 車向右箭頭與標註 (50 -> 326) -->
+  <line x1="56" y1="54" x2="322" y2="54" stroke="#2f5d8a" stroke-width="2.5"/>
+  <polygon points="328,54 317,48 317,60" fill="#2f5d8a"/>
+  <line x1="50" y1="54" x2="50" y2="80" stroke="#2f5d8a" stroke-width="1.5" stroke-dasharray="3,3"/>
+  <line x1="332" y1="54" x2="332" y2="80" stroke="#c05621" stroke-width="1.5" stroke-dasharray="3,3"/>
+  <text x="191" y="28" font-size="13" font-weight="700" text-anchor="middle" fill="#2f5d8a">A 車（時速 65 km/h）</text>
+  <text x="191" y="46" font-size="13" text-anchor="middle" fill="#2f5d8a">所行距離 = 65x 公里</text>
+
+  <!-- B 車向左箭頭與標註 (564 -> 338) -->
+  <line x1="564" y1="54" x2="342" y2="54" stroke="#3c8c74" stroke-width="2.5"/>
+  <polygon points="336,54 347,48 347,60" fill="#3c8c74"/>
+  <line x1="570" y1="54" x2="570" y2="80" stroke="#3c8c74" stroke-width="1.5" stroke-dasharray="3,3"/>
+  <text x="451" y="28" font-size="13" font-weight="700" text-anchor="middle" fill="#3c8c74">B 車（時速 55 km/h）</text>
+  <text x="451" y="46" font-size="13" text-anchor="middle" fill="#3c8c74">所行距離 = 55x 公里</text>
+
+  <!-- 底部全程標示 -->
+  <line x1="50" y1="132" x2="570" y2="132" stroke="#5f6b7a" stroke-width="1.5"/>
+  <line x1="50" y1="126" x2="50" y2="138" stroke="#5f6b7a" stroke-width="1.5"/>
+  <line x1="570" y1="126" x2="570" y2="138" stroke="#5f6b7a" stroke-width="1.5"/>
+  <text x="310" y="152" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2933">全程 360 公里（65x + 55x = 360）</text>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 14　行程問題（相向相遇與同向追及）</span>
+  (1) 如上圖，甲、乙兩地相距 $360$ 公里。A 車從甲地出發、時速 $65$ 公里，B 車同時從乙地出發相向而行、時速 $55$ 公里，請問幾小時後兩車相遇？<br>
+  (2) 甲先以每分鐘 $80$ 公尺的速率步行出發，$6$ 分鐘後，乙從同一地點以每分鐘 $110$ 公尺的速率同向追趕，請問乙出發幾分鐘後可以追上甲？
+  <details><summary>看詳解</summary><div>
+    (1) <strong>相向相遇的等量關係：「A 車距離 $+$ B 車距離 $=$ 兩地總距離」。</strong><br>
+    設 $x$ 小時後兩車相遇，則 A 車走了 $65x$ 公里，B 車走了 $55x$ 公里：
+    $$65x + 55x = 360 \implies 120x = 360 \implies x = 3$$
+    答：<strong>$3$ 小時後</strong>兩車相遇。<em>（此時 A 車走了 $195$ 公里，B 車走了 $165$ 公里，合計 $360$ 公里。）</em><br><br>
+    (2) <strong>同向追及（同地點出發）的等量關係：「追上時，兩人走過的總距離相等」。</strong><br>
+    設乙出發 $x$ 分鐘後追上甲。因為甲早出發 $6$ 分鐘，所以甲總共走了 $(x + 6)$ 分鐘：<br>
+    ・甲走的距離 $= 80(x + 6)$ 公尺<br>
+    ・乙走的距離 $= 110x$ 公尺<br>
+    令距離相等：
+    $$80(x + 6) = 110x$$
+    展開：$80x + 480 = 110x \implies 480 = 30x \implies x = 16$。<br>
+    答：乙出發 <strong>$16$ 分鐘後</strong>可追上甲。<em>（驗算：甲走 $22\times 80 = 1760$ 公尺，乙走 $16\times 110 = 1760$ 公尺，正確！）</em>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15　工程問題與濃度問題</span>
+  (1) 一項工程，甲獨做需 $12$ 天完工，乙獨做需 $18$ 天完工。現在由甲先獨做 $2$ 天，剩下的部分再由甲、乙兩人合作完成，請問兩人還需要合作幾天才能完工？<br>
+  (2) 現有重量百分濃度 $15\%$ 的食鹽水 $200$ 公克，若想將它稀釋成濃度 $10\%$ 的食鹽水，需要再加入多少公克的水？
+  <details><summary>看詳解</summary><div>
+    (1) <strong>工程問題秘訣：設全部工程量為 $1$，則甲每天做 $\dfrac{1}{12}$，乙每天做 $\dfrac{1}{18}$。</strong><br>
+    設甲、乙合作 $x$ 天完工。甲先獨做 $2$ 天做了 $\dfrac{2}{12}$，接著兩人合作 $x$ 天做了 $\left(\dfrac{1}{12}+\dfrac{1}{18}\right)x$：<br>
+    $$\dfrac{2}{12} + \left(\dfrac{1}{12} + \dfrac{1}{18}\right)x = 1$$
+    等號兩邊同乘 $36$（$12$ 與 $18$ 的最小公倍數）：
+    $$6 + (3 + 2)x = 36 \implies 6 + 5x = 36 \implies 5x = 30 \implies x = 6$$
+    答：兩人還需合作 <strong>$6$ 天</strong>。<br><br>
+    (2) <strong>濃度問題秘訣：加水稀釋的過程中，「食鹽（溶質）的重量沒有改變」！</strong><br>
+    設需要再加入 $x$ 公克的水，稀釋後的食鹽水總重變為 $(200 + x)$ 公克。<br>
+    ・原本食鹽重 $= 200 \times 15\% = 30$ 公克<br>
+    ・稀釋後食鹽重 $= (200 + x) \times 10\%$ 公克<br>
+    令食鹽重量相等：
+    $$(200 + x)\times 0.1 = 30$$
+    兩邊同乘 $10$：$200 + x = 300 \implies x = 100$。<br>
+    答：需要再加入 <strong>$100$ 公克</strong>的水。<em>（驗算：稀釋後總重 $300$ 公克，食鹽仍為 $30$ 公克，濃度 $\dfrac{30}{300} = 10\%$，正確！）</em>
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🌟 延伸 3（經典應用）　時鐘指針重合問題</span>
+  <p>時鐘問題其實就是「圓形跑道上的追及問題」！鐘面一圈 $360^\circ$ 分成 $12$ 大格（每大格 $30^\circ$）與 $60$ 小格（每小格 $6^\circ$）：</p>
+  <ul>
+    <li><strong>分針速率</strong>：$60$ 分鐘走 $360^\circ$，每分鐘走 $6^\circ$。</li>
+    <li><strong>時針速率</strong>：$60$ 分鐘走 $1$ 大格（$30^\circ$），每分鐘走 $0.5^\circ$。</li>
+  </ul>
+  <p><strong>【延伸例題 E】</strong>請問在 $3$ 點到 $4$ 點之間，時鐘的時針與分針在幾點幾分時會剛好重合？</p>
+  <details><summary>看詳解</summary><div>
+    $3$ 點整時，分針指向 $12$（位置 $0^\circ$），時針指向 $3$（領先分針 $3\times 30^\circ = 90^\circ$）。<br>
+    設 $3$ 點 $x$ 分時兩針重合。經過 $x$ 分鐘後：<br>
+    ・分針走到 $6x$ 度的位置；<br>
+    ・時針走到 $(90 + 0.5x)$ 度的位置。<br>
+    重合即兩針角度相同：
+    $$6x = 90 + 0.5x \implies 5.5x = 90 \implies \dfrac{11}{2}x = 90 \implies x = \dfrac{180}{11} = 16\dfrac{4}{11}$$
+    答：在 <strong>$3$ 點 $16\dfrac{4}{11}$ 分</strong>時，時針與分針重合。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤總檢（段考最容易被扣分的六大地雷）</span>
+  <ul>
+    <li><strong>地雷 1：化簡代數式時亂去分母。</strong><br>
+      <em>錯法</em>：化簡 $\dfrac{x}{2} + \dfrac{x}{3}$ 時乘以 $6$ 寫成 $3x + 2x = 5x$。<br>
+      <em>正確</em>：沒有等號不能同乘！只能通分成 $\dfrac{3x}{6} + \dfrac{2x}{6} = \dfrac{5}{6}x$。</li>
+    <li><strong>地雷 2：移項時忘記變號，或沒有跨過等號卻亂變號。</strong><br>
+      <em>錯法</em>：$3x + 5 = 14 \Rightarrow 3x = 14 + 5$。<br>
+      <em>正確</em>：跨過等號才要變號，$3x = 14 - 5 = 9$。</li>
+    <li><strong>地雷 3：括號前是負號時，展開漏變後面項的符號。</strong><br>
+      <em>錯法</em>：$5 - 2(x - 3) = 5 - 2x - 6$。<br>
+      <em>正確</em>：$-2$ 乘以 $-3$ 是 $+6$，應為 $5 - 2x + 6 = -2x + 11$。</li>
+    <li><strong>地雷 4：去分母時漏乘常數項，或分子沒有補上括號。</strong><br>
+      <em>錯法</em>：$\dfrac{x}{2} - \dfrac{x-1}{3} = 1$ 同乘 $6$ 寫成 $3x - 2x - 1 = 1$。<br>
+      <em>正確</em>：每一項都要乘 $6$ 且分子加括號，應為 $3x - 2(x-1) = 6 \Rightarrow 3x - 2x + 2 = 6$。</li>
+    <li><strong>地雷 5：把「單一分數擴分」與「等式兩邊同乘」混為一談。</strong><br>
+      <em>錯法</em>：$\dfrac{x}{0.2} + 1 = 3$ 為了消掉 $0.2$，把分子分母同乘 $10$ 的同時，還把右邊的 $1$ 和 $3$ 也乘以 $10$。<br>
+      <em>正確</em>：單一分數的分子分母同乘 $10$（$\dfrac{10x}{2}$）數值不變，所以其他項「不可」乘以 $10$！</li>
+    <li><strong>地雷 6：應用題解出 $x$ 後直接交卷，忘記檢驗合理性或看錯題目所問。</strong><br>
+      <em>正確</em>：務必檢查「單位、正負、是否為整數」，並再看一眼題目最後問的是 $x$ 還是 $x+3$、$5x+14$。</li>
+  </ul>
+</div>
+
+<h2>八、隨堂練習</h2>
+<ol class="practice">
+  <li>化簡一元一次式：$-2(3x - 4) + 5(x - 1)$。<div class="answer-space"></div></li>
+  <li>已知 $x = -3$ 是方程式 $2x + k = 4(x + 1) - 3$ 的解，求 $k$ 的值。<div class="answer-space"></div></li>
+  <li>解一元一次方程式：$5x - 9 = 2x + 12$。<div class="answer-space"></div></li>
+  <li>解一元一次方程式：$4(x - 2) - 3(2x - 5) = 1$。<div class="answer-space"></div></li>
+  <li>解一元一次方程式：$\dfrac{x+3}{4} - \dfrac{2x-1}{6} = 1$。<div class="answer-space"></div></li>
+  <li>解一元一次方程式：$0.4(x - 2) = 0.3x + 0.7$。<div class="answer-space"></div></li>
+  <li>判別方程式 $4(x - 1) - 2x = 2(x + 3)$ 的解的情形（唯一解、無限多組解或無解）。<div class="answer-space"></div></li>
+  <li>某數的 $4$ 倍減去 $7$，恰好等於這個數的 $2$ 倍加上 $9$，求這個數。<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案與關鍵步驟</summary><div>
+  1. $-6x + 8 + 5x - 5 = -x + 3$。<br>
+  2. 代入 $x = -3$：$-6 + k = 4(-2) - 3 = -11 \implies k = -5$。<br>
+  3. 移項：$5x - 2x = 12 + 9 \implies 3x = 21 \implies x = 7$。<br>
+  4. 展開：$4x - 8 - 6x + 15 = 1 \implies -2x + 7 = 1 \implies -2x = -6 \implies x = 3$。<br>
+  5. 兩邊同乘 $12$：$3(x+3) - 2(2x-1) = 12 \implies 3x + 9 - 4x + 2 = 12 \implies -x + 11 = 12 \implies x = -1$。<br>
+  6. 兩邊同乘 $10$：$4(x-2) = 3x + 7 \implies 4x - 8 = 3x + 7 \implies x = 15$。<br>
+  7. 展開整理：$2x - 4 = 2x + 6 \implies 0\cdot x = 10$，故<strong>無解</strong>。<br>
+  8. 設此數為 $x$：$4x - 7 = 2x + 9 \implies 2x = 16 \implies x = 8$。
+</div></details>
+
+<h2>九、課後習題</h2>
+<h3>【基礎題】</h3>
+<ol class="practice">
+  <li>化簡 $\dfrac{x+2}{2} - \dfrac{2x-3}{3}$。</li>
+  <li>解 $8x + 5 = 3x - 20$。</li>
+  <li>解 $3(2x - 1) = 2(x + 5) - 1$。</li>
+  <li>解 $\dfrac{2x+1}{3} = \dfrac{x-2}{2}$。</li>
+  <li>一條繩子剪去全長的 $\dfrac{1}{3}$ 後，又剪去 $6$ 公分，最後還剩下 $24$ 公分，求這條繩子原本長幾公分？</li>
+</ol>
+<h3>【進階題】</h3>
+<ol class="practice" start="6">
+  <li>解 $2\left[3x - (x + 5)\right] = 3(x - 2) + 4$。</li>
+  <li>解 $\dfrac{3x-2}{4} - \dfrac{x+1}{2} = 1 - \dfrac{2x-5}{6}$。</li>
+  <li>解 $\dfrac{0.3x + 0.1}{0.2} - \dfrac{x - 1}{0.5} = 4$。</li>
+  <li>媽媽今年 $38$ 歲，兒子今年 $10$ 歲，幾年後媽媽的年齡會是兒子的 $2$ 倍？</li>
+  <li>某書店舉辦特賣，將一本書依成本加四成作為定價，再照定價打七五折賣出，結果賺了 $15$ 元，求這本書的成本是多少元？</li>
+</ol>
+<h3>【挑戰題】</h3>
+<ol class="practice" start="11">
+  <li>童軍團露營分配帳篷，若每頂帳篷住 $6$ 人，則有 $8$ 人沒地方住；若每頂帳篷住 $8$ 人，則剛好空出 $2$ 頂帳篷。請問共有幾頂帳篷？童軍共有幾人？</li>
+  <li>甲、乙兩人同時從相距 $4200$ 公尺的兩地相向而行，甲每分鐘走 $85$ 公尺，乙每分鐘走 $65$ 公尺。若甲帶了一隻小狗同時從甲地出發，以每分鐘 $150$ 公尺的速率不斷在甲、乙兩人之間來回奔跑，直到甲、乙相遇才停下來，請問小狗總共跑了幾公尺？</li>
+  <li>若關於 $x$ 的方程式 $a(x - 2) + 3 = 2x + b$ 有無限多組解，求 $a + b$ 的值。</li>
+  <li>解絕對值方程式 $|3x - 4| + 2 = 13$。</li>
+</ol>
+<details><summary>課後習題答案與關鍵步驟</summary><div>
+  <strong>【基礎題】</strong><br>
+  1. 通分：$\dfrac{3(x+2) - 2(2x-3)}{6} = \dfrac{3x+6-4x+6}{6} = \dfrac{-x+12}{6}$。<br>
+  2. $8x - 3x = -20 - 5 \implies 5x = -25 \implies x = -5$。<br>
+  3. $6x - 3 = 2x + 10 - 1 \implies 4x = 12 \implies x = 3$。<br>
+  4. 同乘 $6$：$2(2x+1) = 3(x-2) \implies 4x + 2 = 3x - 6 \implies x = -8$。<br>
+  5. 設原長 $x$ 公分：$x - \dfrac{1}{3}x - 6 = 24 \implies \dfrac{2}{3}x = 30 \implies x = 45$ 公分。<br><br>
+  <strong>【進階題】</strong><br>
+  6. 去小括號：$2(2x - 5) = 3x - 6 + 4 \implies 4x - 10 = 3x - 2 \implies x = 8$。<br>
+  7. 同乘 $12$：$3(3x-2) - 6(x+1) = 12 - 2(2x-5) \implies 9x - 6 - 6x - 6 = 12 - 4x + 10 \implies 3x - 12 = 22 - 4x \implies 7x = 34 \implies x = \dfrac{34}{7}$。<br>
+  8. 各分數分子分母同乘 $10$：$\dfrac{3x+1}{2} - \dfrac{10(x-1)}{5} = 4 \implies \dfrac{3x+1}{2} - 2(x-1) = 4$；同乘 $2$：$(3x+1) - 4(x-1) = 8 \implies 3x + 1 - 4x + 4 = 8 \implies -x + 5 = 8 \implies x = -3$。<br>
+  9. 設 $x$ 年後：$38 + x = 2(10 + x) \implies 38 + x = 20 + 2x \implies x = 18$。答：$18$ 年後。<br>
+  10. 設成本 $x$ 元：定價 $1.4x$，售價 $1.4x \times 0.75 = 1.05x$；$1.05x - x = 15 \implies 0.05x = 15 \implies x = 300$ 元。<br><br>
+  <strong>【挑戰題】</strong><br>
+  11. 設共有 $x$ 頂帳篷，總人數相等：$6x + 8 = 8(x - 2) \implies 6x + 8 = 8x - 16 \implies 2x = 24 \implies x = 12$ 頂；人數 $6\times 12 + 8 = 80$ 人。<br>
+  12. 先算甲、乙相遇時間：$85x + 65x = 4200 \implies 150x = 4200 \implies x = 28$ 分鐘。小狗一直跑了 $28$ 分鐘，共跑 $150 \times 28 = 4200$ 公尺！<em>（巧妙避開來回轉折的複雜計算！）</em><br>
+  13. 展開整理：$(a - 2)x = 2a + b - 3$。因無限多組解，故 $a - 2 = 0 \implies a = 2$，且 $2(2) + b - 3 = 0 \implies b = -1$；因此 $a + b = 2 + (-1) = 1$。<br>
+  14. 先移項得 $|3x - 4| = 11$，故 $3x - 4 = 11$ 或 $3x - 4 = -11$，解得 $x = 5$ 或 $x = -\dfrac{7}{3}$。
+</div></details>
+
+<h2>十、重點整理</h2>
+<svg width="640" height="110" viewBox="0 0 640 110" role="img" aria-label="解一元一次方程式四步驟流程圖：去分母與化整數，接著去括號，接著移項與合併同類項成 ax=b，最後係數化為 1 並驗算">
+  <rect x="10" y="25" width="132" height="60" rx="8" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="2"/>
+  <text x="76" y="51" font-size="14" font-weight="700" text-anchor="middle" fill="#2f5d8a">1. 去分母／化整</text>
+  <text x="76" y="72" font-size="12" text-anchor="middle" fill="#1f2933">同乘最小公倍數</text>
+
+  <line x1="144" y1="55" x2="168" y2="55" stroke="#2f5d8a" stroke-width="2"/>
+  <polygon points="174,55 165,50 165,60" fill="#2f5d8a"/>
+
+  <rect x="176" y="25" width="128" height="60" rx="8" fill="#f3eefb" stroke="#6b46c1" stroke-width="2"/>
+  <text x="240" y="51" font-size="14" font-weight="700" text-anchor="middle" fill="#6b46c1">2. 去括號</text>
+  <text x="240" y="72" font-size="12" text-anchor="middle" fill="#1f2933">由內而外、小心負號</text>
+
+  <line x1="306" y1="55" x2="330" y2="55" stroke="#2f5d8a" stroke-width="2"/>
+  <polygon points="336,55 327,50 327,60" fill="#2f5d8a"/>
+
+  <rect x="338" y="25" width="136" height="60" rx="8" fill="#fcf8e6" stroke="#8a6d1f" stroke-width="2"/>
+  <text x="406" y="51" font-size="14" font-weight="700" text-anchor="middle" fill="#8a6d1f">3. 移項與合併</text>
+  <text x="406" y="72" font-size="12" text-anchor="middle" fill="#1f2933">變號整理成 ax = b</text>
+
+  <line x1="476" y1="55" x2="500" y2="55" stroke="#2f5d8a" stroke-width="2"/>
+  <polygon points="506,55 497,50 497,60" fill="#2f5d8a"/>
+
+  <rect x="508" y="25" width="122" height="60" rx="8" fill="#eef7f4" stroke="#3c8c74" stroke-width="2"/>
+  <text x="569" y="51" font-size="14" font-weight="700" text-anchor="middle" fill="#3c8c74">4. 求解與驗算</text>
+  <text x="569" y="72" font-size="12" text-anchor="middle" fill="#1f2933">判別解並代回檢查</text>
+</svg>
+
+<div class="box tip">
+  <span class="label">📌 核心觀念總表</span>
+  <ul>
+    <li><strong>化簡 vs. 解方程式</strong>：化簡無等號，分數只能<strong>通分</strong>；解方程式有等號，可利用等量公理<strong>同乘最小公倍數去分母</strong>。</li>
+    <li><strong>等量公理與移項</strong>：兩邊同加、減、乘、除（除數不為 $0$）等式不變；移項跨過等號要變號。</li>
+    <li><strong>$ax = b$ 的解</strong>：$a\neq 0$ 時唯一解 $x=\dfrac{b}{a}$；$a=0, b=0$ 時無限多組解；$a=0, b\neq 0$ 時無解。</li>
+    <li><strong>應用問題五步驟</strong>：審題 → 設未知數（直接或間接）→ 找等量關係列式 → 求解 → 檢驗合理性與單位。</li>
+  </ul>
+  <p>這一課我們學會了用「一個未知數 $x$」解決單一條件的問題；當生活情境中同時出現<strong>兩個未知數</strong>與<strong>兩組條件</strong>時，該怎麼同時把兩個未知數解出來呢？下一課〈<strong>二元一次聯立方程式</strong>〉將帶你掌握代入消去法與加減消去法！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_5_分數的運算.html">← 上一課：分數的運算</a>
+  <a href="lesson_7_二元一次聯立方程式.html">下一課：二元一次聯立方程式 →</a>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中二年級（數A）｜第 13 課 矩陣</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">高中二年級（數A）</a> › 第 13 課</nav>
+
+<header class="lesson">
+  <div class="tag">高中二年級（數A）・第 13 課</div>
+  <h1>矩陣</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>認識矩陣的表示法：列、行、元素 $a_{ij}$、型別 $m\times n$，以及方陣、零矩陣、單位矩陣、轉置矩陣與對稱矩陣。</li>
+    <li>會做矩陣的加法、減法與係數積，並理解矩陣乘法「列乘行」的定義、維度條件、矩陣的冪與<strong>不滿足交換律</strong>的本質。</li>
+    <li>能將線性方程組寫成增廣矩陣，並以<strong>高斯消去法（三種基本列運算）</strong>求出唯一解、判別無解與無限多組解。</li>
+    <li>理解二階方陣的<strong>行列式</strong>與<strong>反矩陣</strong>，能用公式求反矩陣、驗證反矩陣性質並解聯立方程組與矩陣方程式。</li>
+    <li>能用 $2\times 2$ 矩陣描述平面上的<strong>線性變換</strong>（伸縮、推移、旋轉、鏡射）與其合成，並能用 $|\det(A)|$ 計算變換後的面積。</li>
+    <li>認識<strong>轉移矩陣</strong>與馬可夫鏈，能計算多期狀態分布並求出長期的<strong>穩定狀態</strong>，銜接下一課的條件機率。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li><strong>二元一次聯立方程式</strong>（國中）：加減消去法、代入消去法；方程組的解是同時滿足所有方程式的 $(x,y)$。</li>
+    <li><strong>和角公式</strong>（第 3 課〈和角公式〉）：$\cos(\alpha\pm\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta$、$\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta$，用來推導旋轉與鏡射矩陣。</li>
+    <li><strong>指數律</strong>（第 5 課〈指數與指數函數〉）：$a^m\cdot a^n=a^{m+n}$、$(a^m)^n=a^{mn}$，用來化簡矩陣的冪。</li>
+    <li><strong>向量的坐標表示與內積</strong>（第 7、8 課）：$\vec a=(a_1,a_2)$、$\vec a\cdot\vec b=a_1b_1+a_2b_2$；兩向量張成的平行四邊形面積為 $|a_1b_2-a_2b_1|$。矩陣乘法的「一列乘一行」本質上就是一次內積。</li>
+    <li><strong>空間中的平面與直線</strong>（第 11 課〈空間中的平面與直線〉）：三元一次聯立方程組對應三個平面的相交情形（唯一點、交線、重合或無共同交點）。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 這一課在學什麼、為什麼要學</span>
+  <p>到目前為止，我們處理「一組數字」的方式，多半是把每個數字分開寫：$x=3$、$y=-1$、$z=2$。但現實世界常常一次出現<strong>一整批</strong>數字：一個班級三次考試的成績、兩家工廠三種產品的月產量、一個聯立方程組的所有係數、一張圖片每個像素的亮度……如果每次都把這些數字拆開來處理，不但寫起來冗長，也看不出它們之間的整體關係。</p>
+  <p><strong>矩陣</strong>就是把這些數字依照「列」與「行」排成一個矩形，並且<strong>把整個矩形當成一個物件</strong>來運算。它同時扮演四種角色：</p>
+  <ul>
+    <li><strong>資料的容器</strong>：一張表格就是一個矩陣，加法代表「合併兩張表」，係數積代表「整體放大或縮小」。</li>
+    <li><strong>方程組的係數表</strong>：一個聯立方程組的所有係數可以排成增廣矩陣，透過高斯消去法或反矩陣有系統地求解。</li>
+    <li><strong>幾何變換的規則</strong>：把平面上的點 $(x,y)$ 旋轉、伸縮、推移、鏡射成新點 $(x',y')$，都可以用一個 $2\times2$ 矩陣表示；矩陣乘法就代表「先做一個變換、再做另一個變換」。</li>
+    <li><strong>狀態演變的引擎</strong>：城市人口遷移、品牌市占率變化、天氣轉變，都能寫成「轉移矩陣」，連乘幾次就能預測未來趨勢與長期穩定狀態。</li>
+  </ul>
+  <p>這一課會循序漸進完成整個矩陣的核心體系：從表示法與加減乘法出發，進到高斯消去法、二階行列式與反矩陣、平面線性變換，最後以轉移矩陣壓軸。矩陣是高中代數、幾何與機率的「交會點」：它把方程式、向量、圖形變換與機率轉移全部用同一套語言串起來。</p>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、矩陣的概念與表示法</h2>
+<p>先看一個具體的情境。某班有三位同學，第一次、第二次、第三次段考成績如下表：</p>
+<table>
+  <tr><th></th><th>第一次</th><th>第二次</th><th>第三次</th></tr>
+  <tr><th>小明</th><td>85</td><td>92</td><td>78</td></tr>
+  <tr><th>小華</th><td>70</td><td>88</td><td>95</td></tr>
+  <tr><th>小美</th><td>60</td><td>75</td><td>82</td></tr>
+</table>
+<p>如果只留下數字、去掉表頭，就得到一個 $3\times3$ 的矩形：</p>
+$$A=\begin{pmatrix}85&92&78\\70&88&95\\60&75&82\end{pmatrix}.$$
+<p>這個矩形就是一個<strong>矩陣</strong>。它把「誰、哪一次、考幾分」這三層資訊，壓縮成「第 $i$ 列、第 $j$ 行放什麼數字」。要談小華的第二次成績，只要說「$A$ 的第 $2$ 列第 $2$ 行」，也就是 $a_{22}=88$。這種「用兩個編號定位一個數字」的想法，是矩陣一切運算的起點。</p>
+
+<div class="box def">
+  <span class="label">定義　矩陣、元素、列與行、型別</span>
+  <ul>
+    <li>把 $m\times n$ 個數排成 $m$ 列（橫的）、$n$ 行（直的）的矩形，稱為一個 <strong>$m\times n$ 矩陣</strong>，記作
+    $$A=\begin{pmatrix}
+    a_{11}&a_{12}&\cdots&a_{1n}\\
+    a_{21}&a_{22}&\cdots&a_{2n}\\
+    \vdots&\vdots&&\vdots\\
+    a_{m1}&a_{m2}&\cdots&a_{mn}
+    \end{pmatrix}.$$
+    其中 $a_{ij}$ 稱為矩陣的<strong>元素</strong>，表示「第 $i$ 列、第 $j$ 行」的數。</li>
+    <li>$m$ 稱為矩陣的<strong>列數</strong>，$n$ 稱為<strong>行數</strong>；$m\times n$ 稱為這個矩陣的<strong>型別</strong>（或大小）。<strong>列數寫在前面、行數寫在後面</strong>，順序不能顛倒。</li>
+    <li>若 $m=n$，稱為<strong>方陣</strong>；$n$ 稱為它的<strong>階數</strong>，例如 $3\times3$ 矩陣稱為三階方陣。</li>
+    <li>所有元素都是 $0$ 的矩陣稱為<strong>零矩陣</strong>，記作 $O$（或 $O_{m\times n}$ 以標明型別）。</li>
+    <li>只有一列的矩陣稱為<strong>列矩陣</strong>（$1\times n$），只有一行的矩陣稱為<strong>行矩陣</strong>（$m\times1$）。行矩陣常直接看成一個行向量。</li>
+  </ul>
+</div>
+
+<svg width="590" height="300" viewBox="0 0 590 300" role="img" aria-label="3 乘 3 矩陣的結構：上方標行號 j 等於 1、2、3，左方標列號 i 等於 1、2、3，格子內是元素 a 下標 i j，並以紅字標出第 2 列第 3 行的 a₂₃">
+  <text x="290" y="24" font-size="15" text-anchor="middle" fill="#5f6b7a">行（column）j</text>
+  <text x="18" y="160" font-size="15" fill="#5f6b7a" transform="rotate(-90 18 160)">列（row）i</text>
+  <g font-size="14" fill="#5f6b7a" text-anchor="middle">
+    <text x="210" y="52">j=1</text><text x="290" y="52">j=2</text><text x="370" y="52">j=3</text>
+    <text x="145" y="100">i=1</text><text x="145" y="160">i=2</text><text x="145" y="220">i=3</text>
+  </g>
+  <g stroke="#2f5d8a" stroke-width="1.6" fill="none">
+    <rect x="170" y="65" width="240" height="180"/>
+    <line x1="250" y1="65" x2="250" y2="245"/>
+    <line x1="330" y1="65" x2="330" y2="245"/>
+    <line x1="170" y1="125" x2="410" y2="125"/>
+    <line x1="170" y1="185" x2="410" y2="185"/>
+  </g>
+  <g font-size="17" fill="#1f2933" text-anchor="middle">
+    <text x="210" y="103">a₁₁</text><text x="290" y="103">a₁₂</text><text x="370" y="103">a₁₃</text>
+    <text x="210" y="163">a₂₁</text><text x="290" y="163">a₂₂</text><text x="370" y="163" fill="#b5523b" font-weight="700">a₂₃</text>
+    <text x="210" y="223">a₃₁</text><text x="290" y="223">a₃₂</text><text x="370" y="223">a₃₃</text>
+  </g>
+  <text x="424" y="163" font-size="14" fill="#b5523b">← a₂₃：第 2 列、第 3 行</text>
+</svg>
+
+<div class="box def">
+  <span class="label">定義　矩陣相等、轉置矩陣、對稱矩陣</span>
+  <ul>
+    <li><strong>矩陣相等</strong>：兩個矩陣 $A$、$B$ 相等（記作 $A=B$），必須<strong>型別相同</strong>，而且<strong>每一個對應位置的元素都相等</strong>，即 $a_{ij}=b_{ij}$ 對所有 $i,j$ 都成立。</li>
+    <li><strong>轉置矩陣</strong>：把矩陣 $A$ 的「第 $i$ 列」變成「第 $i$ 行」，得到的矩陣記作 $A^T$。也就是 $(A^T)_{ij}=a_{ji}$。若 $A$ 是 $m\times n$，則 $A^T$ 是 $n\times m$。</li>
+    <li>若 $A^T=A$，稱 $A$ 為<strong>對稱矩陣</strong>；對稱矩陣一定是方陣，且沿主對角線（$a_{11},a_{22},\dots$）兩側的數字對稱相等，即 $a_{ij}=a_{ji}$。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼要把數字排成矩陣？為什麼「相等」要求這麼嚴格？</span>
+  <p><strong>一、把「一批數字」變成「一個物件」。</strong>如果沒有矩陣，兩張成績表要相加，就得寫「小明的第一次加小明的第一次、小明的第二次加小明的第二次……」共九個算式。有了矩陣，只要寫 $A+B$，規則一次講清楚：對應位置相加。這和向量把「兩個分量」打包成 $\vec a=(a_1,a_2)$ 是同一個想法，只是矩陣打包的是 $mn$ 個數字。</p>
+  <p><strong>二、讓「位置」本身帶有資訊。</strong>在矩陣裡，「第 $i$ 列第 $j$ 行」不是隨便的格子：在成績表裡它代表「第 $i$ 位同學的第 $j$ 次考試」，在係數矩陣裡它代表「第 $i$ 個方程式中 $x_j$ 的係數」。所以運算必須<strong>尊重位置</strong>：$a_{ij}$ 只能和 $b_{ij}$ 相加，不能和 $b_{ji}$ 相加。這就是為什麼矩陣相等要求「型別相同且每個位置都相等」——位置本身就是資訊的一部分。</p>
+  <p><strong>三、轉置是把「列的看法」換成「行的看法」。</strong>同一張成績表，可以「每列是一位同學」來讀，也可以「每行是一次考試」來讀。轉置就是把這兩種讀法互換。之後會看到 $(AB)^T=B^TA^T$，這個「順序顛倒」的規律，正是「先後次序反過來」的體現。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基本：讀出矩陣的資訊）</span>
+  設
+  $$A=\begin{pmatrix}85&92&78\\70&88&95\\60&75&82\end{pmatrix}.$$
+  (1) $A$ 的型別是什麼？是不是方陣？<br>
+  (2) 求 $a_{12}$、$a_{23}$、$a_{31}$，並說明它們在成績表中的意義。<br>
+  (3) 若把「第三次段考」整行刪掉，矩陣的型別會變成什麼？
+  <details><summary>看詳解</summary><div>
+    (1) $A$ 有 $3$ 列、$3$ 行，型別是 $3\times3$；列數等於行數，所以是方陣（三階方陣）。<br>
+    (2) $a_{12}=92$：第 $1$ 列（小明）、第 $2$ 行（第二次段考）的成績。$a_{23}=95$：第 $2$ 列（小華）、第 $3$ 行（第三次段考）。$a_{31}=60$：第 $3$ 列（小美）、第 $1$ 行（第一次段考）。<br>
+    <strong>提醒：</strong>下標的第一個數字永遠是「列」，第二個才是「行」。看到 $a_{23}$ 不要讀成「第 $2$ 行第 $3$ 列」。<br>
+    (3) 刪掉一行後剩下 $3$ 列、$2$ 行，型別變成 $3\times2$。它不再是方陣。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（相等與轉置）</span>
+  設
+  $$A=\begin{pmatrix}x+1&2\\3&y-2\end{pmatrix},\qquad B=\begin{pmatrix}4&2\\3&5\end{pmatrix}.$$
+  (1) 若 $A=B$，求 $x,y$。<br>
+  (2) 寫出此時 $A$ 的轉置矩陣 $A^T$。<br>
+  (3) $A^T=A$ 是否成立？$A$ 是不是對稱矩陣？
+  <details><summary>看詳解</summary><div>
+    (1) 兩個矩陣都是 $2\times2$，型別相同。逐位比較：
+    $$\begin{cases}x+1=4\\ y-2=5\end{cases}\Longrightarrow x=3,\ y=7.$$
+    此時 $A=\begin{pmatrix}4&2\\3&5\end{pmatrix}$，確實等於 $B$。<br>
+    (2) 把第 $1$ 列 $(4,2)$ 橫放成第 $1$ 行、第 $2$ 列 $(3,5)$ 橫放成第 $2$ 行：
+    $$A^T=\begin{pmatrix}4&3\\2&5\end{pmatrix}.$$
+    (3) $A^T=\begin{pmatrix}4&3\\2&5\end{pmatrix}\ne\begin{pmatrix}4&2\\3&5\end{pmatrix}=A$，所以 $A$ 不是對稱矩陣。注意 $a_{12}=2$ 與 $a_{21}=3$ 不相等，正是「不對稱」的地方。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（把聯立方程組寫成矩陣）</span>
+  考慮聯立方程組
+  $$\begin{cases}2x+3y-z=1\\ x-y+2z=4\\ 3x+2y+z=0\end{cases}$$
+  (1) 寫出它的<strong>係數矩陣</strong> $A$（只放 $x,y,z$ 的係數）。<br>
+  (2) 寫出它的<strong>增廣矩陣</strong>（把常數項接在係數矩陣右邊）。<br>
+  (3) 常數項排成的行矩陣是什麼型別？
+  <details><summary>看詳解</summary><div>
+    (1) 依 $x,y,z$ 的順序，逐列抄係數。第二個方程式 $x-y+2z=4$ 中 $x$ 的係數是 $1$（不是 $0$），$y$ 的係數是 $-1$：
+    $$A=\begin{pmatrix}2&3&-1\\1&-1&2\\3&2&1\end{pmatrix}.$$
+    (2) 把常數項 $(1,4,0)$ 接在右邊，得到 $3\times4$ 的增廣矩陣：
+    $$\left(\begin{array}{ccc|c}2&3&-1&1\\1&-1&2&4\\3&2&1&0\end{array}\right).$$
+    (3) 常數項是 $3$ 個數排成一行，型別是 $3\times1$（行矩陣）。
+    <p><strong>為什麼要這樣做？</strong>因為方程組的「解」只取決於係數與常數，未知數的名稱 $x,y,z$ 只是標籤。把標籤拿掉、只留數字，就能用矩陣的列運算（第五節會學）系統化地解方程組，不必每次重寫 $x,y,z$。</p>
+  </div></details>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、矩陣的加法與係數積</h2>
+<p>想像兩家分店的每月銷售表。甲店賣三種商品，一、二月的銷售量排成矩陣 $A$；乙店同樣三種商品，排成矩陣 $B$。若要算「兩店合計」，最自然的做法就是<strong>同一個商品、同一個月份</strong>的數字相加。這正是矩陣加法的定義：<strong>對應位置相加</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義　矩陣的加法、減法與係數積</span>
+  設 $A=(a_{ij})$、$B=(b_{ij})$ 都是 $m\times n$ 矩陣，$r$ 為實數。
+  <ul>
+    <li><strong>加法</strong>：$A+B$ 是 $m\times n$ 矩陣，其第 $(i,j)$ 個元素為 $a_{ij}+b_{ij}$。即
+    $$(A+B)_{ij}=a_{ij}+b_{ij}.$$</li>
+    <li><strong>減法</strong>：$A-B=A+(-B)$，其中 $-B$ 是把 $B$ 的每個元素變號。</li>
+    <li><strong>係數積</strong>：$rA$ 是 $m\times n$ 矩陣，其第 $(i,j)$ 個元素為 $r\,a_{ij}$。即
+    $$(rA)_{ij}=r\,a_{ij}.$$</li>
+    <li><strong>重要限制</strong>：只有<strong>同型</strong>（列數、行數都相同）的兩個矩陣才能相加減。型別不同就沒有定義。</li>
+  </ul>
+</div>
+
+<div class="box thm">
+  <span class="label">性質　矩陣加法與係數積的運算律</span>
+  設 $A,B,C$ 都是 $m\times n$ 矩陣，$r,s$ 為實數，$O$ 為 $m\times n$ 零矩陣：
+  <ul>
+    <li>交換律：$A+B=B+A$</li>
+    <li>結合律：$(A+B)+C=A+(B+C)$</li>
+    <li>零矩陣：$A+O=A$</li>
+    <li>加法反元素：$A+(-A)=O$</li>
+    <li>係數積的結合：$r(sA)=(rs)A$</li>
+    <li>係數積對純量的分配：$(r+s)A=rA+sA$</li>
+    <li>係數積對矩陣的分配：$r(A+B)=rA+rB$</li>
+    <li>轉置：$(A+B)^T=A^T+B^T$、$(rA)^T=rA^T$</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼這些運算律都成立？</span>
+  <p>關鍵在於：矩陣的加法與係數積是<strong>逐位</strong>定義的，而每一個位置上的元素都只是普通的實數。實數的加法有交換律、結合律、分配律，所以把這些規律「套用到每一個格子」之後，整個矩陣自然也有同樣的規律。</p>
+  <p>以交換律為例：$(A+B)_{ij}=a_{ij}+b_{ij}=b_{ij}+a_{ij}=(B+A)_{ij}$。因為對<strong>所有</strong> $i,j$ 都相等，所以 $A+B=B+A$。其餘每一條都可以這樣逐位驗證。</p>
+  <p>這也解釋了為什麼「不同型不能相加」：如果 $A$ 是 $2\times3$、$B$ 是 $3\times2$，那麼 $a_{11}$ 有對應的 $b_{11}$，但 $a_{12}$ 對應的 $b_{12}$ 根本不存在（$B$ 只有兩行），加法無從逐位進行。矩陣的「型別」就像兩張表格的欄位數，欄位對不上就不能合併。</p>
+  <p>從另一個角度看，一個 $m\times n$ 矩陣其實就是「$mn$ 個數字排成一列」的向量，加法與係數積就是向量加法與係數積。矩陣只是把這 $mn$ 個數字重新排成矩形，方便我們看出列與行的結構。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（基本：加法、減法、係數積）</span>
+  設
+  $$A=\begin{pmatrix}1&2\\3&4\end{pmatrix},\qquad B=\begin{pmatrix}2&-1\\0&5\end{pmatrix}.$$
+  求 (1) $A+B$；(2) $A-B$；(3) $3A-2B$。
+  <details><summary>看詳解</summary><div>
+    (1) 逐位相加：
+    $$A+B=\begin{pmatrix}1+2&2+(-1)\\3+0&4+5\end{pmatrix}=\begin{pmatrix}3&1\\3&9\end{pmatrix}.$$
+    (2) 逐位相減：
+    $$A-B=\begin{pmatrix}1-2&2-(-1)\\3-0&4-5\end{pmatrix}=\begin{pmatrix}-1&3\\3&-1\end{pmatrix}.$$
+    (3) <strong>想法：</strong>先分別算出 $3A$ 與 $2B$，再相減；不要直接把 $3$ 和 $2$ 混在同一格裡算。
+    $$3A=\begin{pmatrix}3&6\\9&12\end{pmatrix},\qquad 2B=\begin{pmatrix}4&-2\\0&10\end{pmatrix},$$
+    $$3A-2B=\begin{pmatrix}3-4&6-(-2)\\9-0&12-10\end{pmatrix}=\begin{pmatrix}-1&8\\9&2\end{pmatrix}.$$
+    也可以逐位算 $3a_{ij}-2b_{ij}$，結果相同。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（解矩陣方程式）</span>
+  設 $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$、$B=\begin{pmatrix}2&-1\\0&5\end{pmatrix}$，且矩陣 $X$ 滿足
+  $$2X+A=B.$$
+  求 $X$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>矩陣方程式可以像普通方程式一樣移項，因為加法與係數積都滿足交換律、結合律與分配律。
+    $$2X=B-A=\begin{pmatrix}2-1&-1-2\\0-3&5-4\end{pmatrix}=\begin{pmatrix}1&-3\\-3&1\end{pmatrix}.$$
+    兩邊同乘 $\dfrac12$：
+    $$X=\frac12\begin{pmatrix}1&-3\\-3&1\end{pmatrix}=\begin{pmatrix}\frac12&-\frac32\\-\frac32&\frac12\end{pmatrix}.$$
+    <strong>驗算：</strong>$2X=\begin{pmatrix}1&-3\\-3&1\end{pmatrix}$，再加上 $A$：
+    $$\begin{pmatrix}1&-3\\-3&1\end{pmatrix}+\begin{pmatrix}1&2\\3&4\end{pmatrix}=\begin{pmatrix}2&-1\\0&5\end{pmatrix}=B. \checkmark$$
+    <strong>注意：</strong>移項時是「整個矩陣」一起移，不是把某一個元素搬到另一邊；逐位檢查最保險。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（應用：合併兩廠的產量）</span>
+  甲廠一、二月生產兩種產品的數量（單位：百件）為
+  $$A=\begin{pmatrix}120&80\\90&110\end{pmatrix},$$
+  其中第 $1$ 列是產品一、第 $2$ 列是產品二；第 $1$ 行是一月、第 $2$ 行是二月。乙廠同型矩陣為
+  $$B=\begin{pmatrix}100&60\\70&90\end{pmatrix}.$$
+  (1) 求兩廠合計的產量矩陣。<br>
+  (2) 若三月兩廠都預計比二月增產 $10\%$，寫出三月兩廠合計的產量矩陣。<br>
+  (3) 若產品一的單價是 $5$ 百元、產品二是 $8$ 百元，求兩廠合計兩個月的總產值。
+  <details><summary>看詳解</summary><div>
+    (1) 同型逐位相加：
+    $$A+B=\begin{pmatrix}120+100&80+60\\90+70&110+90\end{pmatrix}=\begin{pmatrix}220&140\\160&200\end{pmatrix}.$$
+    即合計一月產品一 $220$ 百件、產品二 $160$ 百件；二月產品一 $140$ 百件、產品二 $200$ 百件。<br>
+    (2) 二月合計產量是行矩陣 $\begin{pmatrix}140\\200\end{pmatrix}$。增產 $10\%$ 就是乘以 $1.1$：
+    $$1.1\begin{pmatrix}140\\200\end{pmatrix}=\begin{pmatrix}154\\220\end{pmatrix}.$$
+    所以三月合計生產產品一 $154$ 百件、產品二 $220$ 百件。<br>
+    (3) 總產值 $=5\times(\text{產品一總量})+8\times(\text{產品二總量})$。以合計矩陣 $A+B$ 為例，兩個月的總產值為
+    $$5(220+140)+8(160+200)=5\times360+8\times360=1800+2880=4680\ (\text{百元}).$$
+    下一節會把這個計算寫成「列矩陣乘上矩陣」的矩陣乘法。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（比較係數：解矩陣的線性組合）</span>
+  設
+  $$A=\begin{pmatrix}1&2\\0&1\end{pmatrix},\qquad B=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad C=\begin{pmatrix}2&5\\1&2\end{pmatrix}.$$
+  若 $aA+bB=C$，求實數 $a,b$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先算出 $aA+bB$ 的每一個元素，再與 $C$ 逐位比較；「矩陣相等」就是「每個位置都相等」，所以會得到一組普通的聯立方程式。
+    $$aA+bB=\begin{pmatrix}a&2a\\0&a\end{pmatrix}+\begin{pmatrix}0&b\\b&0\end{pmatrix}
+    =\begin{pmatrix}a&2a+b\\b&a\end{pmatrix}.$$
+    與 $C=\begin{pmatrix}2&5\\1&2\end{pmatrix}$ 逐位比較：
+    $$\begin{cases}a=2\\ 2a+b=5\\ b=1\\ a=2\end{cases}$$
+    由第一式 $a=2$、第三式 $b=1$，代入第二式 $2\cdot2+1=5$ 也成立。所以 $a=2$、$b=1$。
+    <p><strong>驗算：</strong>$2A+B=\begin{pmatrix}2&4\\0&2\end{pmatrix}+\begin{pmatrix}0&1\\1&0\end{pmatrix}=\begin{pmatrix}2&5\\1&2\end{pmatrix}=C. \checkmark$</p>
+    <p><strong>提醒：</strong>四個位置給出四個條件，但其中可能有重複或多餘的；本題的條件剛好一致。若出現矛盾（例如同時要求 $a=2$ 與 $a=3$），就表示不存在這樣的 $a,b$。</p>
+  </div></details>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、矩陣的乘法</h2>
+<p>加法與係數積都很直觀，但矩陣最有趣、也最容易出錯的運算是<strong>乘法</strong>。先從一個實際問題出發。</p>
+<p>某連鎖店有兩家分店，販售三種商品。第一個月各商品的銷售量（件）為：</p>
+$$Q=\begin{pmatrix}10&20&30\\5&15&25\end{pmatrix},$$
+<p>第 $1$ 列是甲店、第 $2$ 列是乙店；第 $1,2,3$ 行分別是商品 $A,B,C$ 的銷售量。三種商品的單價（元）為</p>
+$$p=\begin{pmatrix}100\\50\\80\end{pmatrix}.$$
+<p>甲店的總營業額是 $10\times100+20\times50+30\times80=4400$ 元；乙店是 $5\times100+15\times50+25\times80=3250$ 元。把這兩個結果排成一個行矩陣 $\begin{pmatrix}4400\\3250\end{pmatrix}$，會發現它正好是「$Q$ 的每一列」與「$p$ 這一行」對應相乘再相加的結果。這就是矩陣乘法的雛形：<strong>左邊矩陣的每一列，去乘右邊矩陣的每一行</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義　矩陣的乘法</span>
+  設 $A$ 是 $m\times n$ 矩陣、$B$ 是 $n\times p$ 矩陣。則乘積 $AB$ 是一個 $m\times p$ 矩陣，其第 $(i,j)$ 個元素定義為
+  $$(AB)_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}=a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots+a_{in}b_{nj}.$$
+  也就是：<strong>$A$ 的第 $i$ 列</strong>與<strong>$B$ 的第 $j$ 行</strong>，對應元素相乘後全部相加。
+  <ul>
+    <li><strong>維度條件</strong>：$A$ 的行數必須等於 $B$ 的列數（都是 $n$），乘法才有定義。口訣：「<strong>內部的 $n$ 要相同，外部的 $m\times p$ 是結果的型別</strong>」。</li>
+    <li>若 $A$ 是 $m\times n$、$B$ 是 $n\times p$，則 $AB$ 是 $m\times p$；但 $BA$ 只有在 $p=m$ 時才有定義，而且通常 $AB\ne BA$。</li>
+  </ul>
+</div>
+
+<svg width="740" height="270" viewBox="0 0 740 270" role="img" aria-label="矩陣乘法示意：A 的第 2 列 (3, 4) 與 B 的第 1 行 (2, 0) 對應相乘相加，得到乘積矩陣 AB 的第 2 列第 1 行元素 6">
+  <defs>
+    <marker id="v12arr" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1 L9,5 L0,9 Z" fill="#b5523b"/></marker>
+  </defs>
+  <text x="30" y="30" font-size="15" fill="#1f2933">A（2×2）</text>
+  <text x="300" y="30" font-size="15" fill="#1f2933">B（2×2）</text>
+  <text x="560" y="30" font-size="15" fill="#1f2933">AB（2×2）</text>
+  <g stroke="#2f5d8a" stroke-width="1.5" fill="none">
+    <rect x="30" y="50" width="160" height="160"/>
+    <line x1="110" y1="50" x2="110" y2="210"/>
+    <line x1="30" y1="130" x2="190" y2="130"/>
+  </g>
+  <g font-size="17" text-anchor="middle" fill="#1f2933">
+    <text x="70" y="98">1</text><text x="150" y="98">2</text>
+    <text x="70" y="178" fill="#b5523b">3</text><text x="150" y="178" fill="#b5523b">4</text>
+  </g>
+  <text x="30" y="240" font-size="14" fill="#b5523b">取第 2 列 (3, 4)</text>
+  <g stroke="#2f5d8a" stroke-width="1.5" fill="none">
+    <rect x="300" y="50" width="160" height="160"/>
+    <line x1="380" y1="50" x2="380" y2="210"/>
+    <line x1="300" y1="130" x2="460" y2="130"/>
+  </g>
+  <g font-size="17" text-anchor="middle" fill="#1f2933">
+    <text x="340" y="98" fill="#b5523b">2</text><text x="420" y="98">-1</text>
+    <text x="340" y="178" fill="#b5523b">0</text><text x="420" y="178">5</text>
+  </g>
+  <text x="300" y="240" font-size="14" fill="#b5523b">取第 1 行 (2, 0)</text>
+  <path d="M195 175 C240 175 255 105 295 105" stroke="#b5523b" stroke-width="1.8" fill="none" marker-end="url(#v12arr)"/>
+  <g stroke="#2f5d8a" stroke-width="1.5" fill="none">
+    <rect x="560" y="50" width="160" height="160"/>
+    <line x1="640" y1="50" x2="640" y2="210"/>
+    <line x1="560" y1="130" x2="720" y2="130"/>
+  </g>
+  <g font-size="17" text-anchor="middle" fill="#1f2933">
+    <text x="600" y="98">2</text><text x="680" y="98">9</text>
+    <text x="600" y="178" fill="#b5523b">6</text><text x="680" y="178">17</text>
+  </g>
+  <text x="560" y="240" font-size="14" fill="#b5523b">3×2 + 4×0 = 6</text>
+</svg>
+
+<div class="box why">
+  <span class="label">為什麼乘法要「列乘行」，而不是逐位相乘？</span>
+  <p><strong>一、從「合成」的角度看。</strong>假設第一個變換 $B=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ 把向量 $\begin{pmatrix}x\\y\end{pmatrix}$ 變成 $\begin{pmatrix}u\\v\end{pmatrix}$，規則是
+  $$\begin{cases}u=ax+by\\ v=cx+dy\end{cases}\quad\Longleftrightarrow\quad \begin{pmatrix}u\\v\end{pmatrix}=\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}.$$
+  現在再做第二個變換 $A=\begin{pmatrix}p&q\\r&s\end{pmatrix}$，把 $\begin{pmatrix}u\\v\end{pmatrix}$ 變成 $\begin{pmatrix}x'\\y'\end{pmatrix}$：
+  $$\begin{cases}x'=pu+qv\\ y'=ru+sv\end{cases}\quad\Longleftrightarrow\quad \begin{pmatrix}x'\\y'\end{pmatrix}=\begin{pmatrix}p&q\\r&s\end{pmatrix}\begin{pmatrix}u\\v\end{pmatrix}.$$
+  把 $u,v$ 代回去：
+  $$x'=p(ax+by)+q(cx+dy)=(pa+qc)x+(pb+qd)y,$$
+  $$y'=r(ax+by)+s(cx+dy)=(ra+sc)x+(rb+sd)y.$$
+  寫成矩陣形式就是
+  $$\begin{pmatrix}x'\\y'\end{pmatrix}=\begin{pmatrix}pa+qc&pb+qd\\ ra+sc&rb+sd\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}.$$
+  觀察左上角的 $pa+qc$：它正好是「左邊矩陣 $A$ 的第 $1$ 列 $(p,q)$」與「右邊矩陣 $B$ 的第 $1$ 行 $\begin{pmatrix}a\\c\end{pmatrix}$」對應相乘再相加的結果；其餘三格也完全照這個規則！換句話說，<strong>矩陣乘法就是變換的合成</strong>：先做 $B$ 再做 $A$，合成的變換矩陣正好是 $AB$。這個「列乘行」的規則不是人為隨便規定的，而是為了讓「變換的合成」自然對應到「矩陣的乘法」。</p>
+  <p><strong>二、從「內積」的角度看。</strong>把 $A$ 的每一列看成一個向量、$B$ 的每一行看成一個向量，那麼 $(AB)_{ij}$ 就是「$A$ 第 $i$ 列」與「$B$ 第 $j$ 行」的內積。第 8 課學過 $\vec u\cdot\vec v=u_1v_1+u_2v_2$，矩陣乘法只是把這個動作有系統地對每一列、每一行做一次。</p>
+  <p><strong>三、為什麼不能逐位相乘？</strong>逐位相乘（$a_{ij}b_{ij}$）雖然也是一種運算，但它無法對應「合成」：它只把兩張表的同一格相乘，完全不管「前一個變換的輸出」如何接進「下一個變換的輸入」。矩陣乘法之所以威力強大，正是因為它把「左邊的列」和「右邊的行」配對，讓資訊沿著「先 $B$、再 $A$」的方向流動。</p>
+</div>
+
+<div class="box thm">
+  <span class="label">性質　矩陣乘法的運算律</span>
+  在乘法有定義的前提下：
+  <ul>
+    <li><strong>結合律</strong>：$(AB)C=A(BC)$。</li>
+    <li><strong>分配律</strong>：$A(B+C)=AB+AC$、$(A+B)C=AC+BC$。</li>
+    <li><strong>係數積</strong>：$r(AB)=(rA)B=A(rB)$。</li>
+    <li><strong>單位矩陣</strong>：$n$ 階單位矩陣 $I_n$ 是主對角線全是 $1$、其餘全是 $0$ 的方陣：
+    $$I_2=\begin{pmatrix}1&0\\0&1\end{pmatrix},\qquad I_3=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}.$$
+    對任何 $m\times n$ 矩陣 $A$，有 $AI_n=A$、$I_mA=A$。</li>
+    <li><strong>不交換</strong>：一般 $AB\ne BA$。甚至 $AB$ 有定義時 $BA$ 可能沒有定義。</li>
+    <li><strong>沒有消去律</strong>：$AB=AC$ 且 $A\ne O$ 時，<strong>不能</strong>直接推論 $B=C$。</li>
+    <li><strong>轉置</strong>：$(AB)^T=B^TA^T$（順序要顛倒）。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼 $AB\ne BA$？為什麼沒有消去律？</span>
+  <p><strong>不交換的例子。</strong>取 $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$、$B=\begin{pmatrix}2&-1\\0&5\end{pmatrix}$，直接算：
+  $$AB=\begin{pmatrix}2&9\\6&17\end{pmatrix},\qquad BA=\begin{pmatrix}-1&0\\15&20\end{pmatrix}.$$
+  兩者明顯不同。從「合成」的角度看也很清楚：先旋轉再伸縮，和先伸縮再旋轉，結果通常不一樣。矩陣乘法記錄的是「動作的先後次序」，次序一換，結果就變。</p>
+  <p><strong>沒有消去律的例子。</strong>取
+  $$A=\begin{pmatrix}1&0\\0&0\end{pmatrix},\quad B=\begin{pmatrix}0&0\\1&1\end{pmatrix},\quad C=\begin{pmatrix}0&0\\2&3\end{pmatrix}.$$
+  則
+  $$AB=\begin{pmatrix}0&0\\0&0\end{pmatrix}=AC,$$
+  但 $B\ne C$。原因是 $A$ 把「第 $2$ 列的資訊」完全抹掉了（乘以 $0$），所以 $B$ 與 $C$ 只要第 $2$ 列不同、第 $1$ 列相同，乘出來就一樣。這和實數「$ab=ac$ 且 $a\ne0$ 則 $b=c$」不同：實數的 $a\ne0$ 有倒數可以消去，矩陣不一定有「反矩陣」（第六節會詳細討論）。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（基本：算乘積，體會不交換）</span>
+  設
+  $$A=\begin{pmatrix}1&2\\3&4\end{pmatrix},\qquad B=\begin{pmatrix}2&-1\\0&5\end{pmatrix}.$$
+  求 $AB$ 與 $BA$，並比較兩者。
+  <details><summary>看詳解</summary><div>
+    <strong>算 $AB$：</strong>$A$ 是 $2\times2$、$B$ 是 $2\times2$，內部維度相同，乘積是 $2\times2$。
+    $$AB=\begin{pmatrix}
+    1\cdot2+2\cdot0&1\cdot(-1)+2\cdot5\\
+    3\cdot2+4\cdot0&3\cdot(-1)+4\cdot5
+    \end{pmatrix}
+    =\begin{pmatrix}2&9\\6&17\end{pmatrix}.$$
+    <strong>算 $BA$：</strong>
+    $$BA=\begin{pmatrix}
+    2\cdot1+(-1)\cdot3&2\cdot2+(-1)\cdot4\\
+    0\cdot1+5\cdot3&0\cdot2+5\cdot4
+    \end{pmatrix}
+    =\begin{pmatrix}-1&0\\15&20\end{pmatrix}.$$
+    兩者不相等，所以矩陣乘法<strong>不滿足交換律</strong>。計算時一定要看清楚「誰在左、誰在右」。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（維度判斷與非方陣乘法）</span>
+  設
+  $$P=\begin{pmatrix}1&2&3\\4&5&6\end{pmatrix},\qquad Q=\begin{pmatrix}1&0\\2&1\\0&2\end{pmatrix}.$$
+  (1) 判斷 $PQ$、$QP$、$P^2$ 是否有定義；有定義的求出結果。<br>
+  (2) 若 $R$ 是 $3\times2$ 矩陣，$PR$ 是否有定義？
+  <details><summary>看詳解</summary><div>
+    (1) $P$ 是 $2\times3$、$Q$ 是 $3\times2$。
+    <ul>
+      <li>$PQ$：$P$ 的行數 $3$ 等於 $Q$ 的列數 $3$，有定義，結果是 $2\times2$：
+      $$PQ=\begin{pmatrix}
+      1\cdot1+2\cdot2+3\cdot0&1\cdot0+2\cdot1+3\cdot2\\
+      4\cdot1+5\cdot2+6\cdot0&4\cdot0+5\cdot1+6\cdot2
+      \end{pmatrix}
+      =\begin{pmatrix}5&8\\14&17\end{pmatrix}.$$
+      </li>
+      <li>$QP$：$Q$ 的行數 $2$ 等於 $P$ 的列數 $2$，有定義，結果是 $3\times3$：
+      $$QP=\begin{pmatrix}
+      1\cdot1+0\cdot4&1\cdot2+0\cdot5&1\cdot3+0\cdot6\\
+      2\cdot1+1\cdot4&2\cdot2+1\cdot5&2\cdot3+1\cdot6\\
+      0\cdot1+2\cdot4&0\cdot2+2\cdot5&0\cdot3+2\cdot6
+      \end{pmatrix}
+      =\begin{pmatrix}1&2&3\\6&9&12\\8&10&12\end{pmatrix}.$$
+      </li>
+      <li>$P^2=PP$：$P$ 是 $2\times3$，行數 $3$ 不等於列數 $2$，<strong>沒有定義</strong>。只有方陣才能自己乘自己。</li>
+    </ul>
+    (2) $R$ 是 $3\times2$，$P$ 是 $2\times3$；$P$ 的行數 $3$ 等於 $R$ 的列數 $3$，所以 $PR$ 有定義，結果是 $2\times2$。注意「$P$ 在左、$R$ 在右」時內部維度是 $3$，剛好接得起來。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（應用：用矩陣乘法算營業額）</span>
+  承前面的例子，
+  $$Q=\begin{pmatrix}10&20&30\\5&15&25\end{pmatrix},\qquad p=\begin{pmatrix}100\\50\\80\end{pmatrix}.$$
+  (1) 計算 $Qp$，並解釋每個元素的意義。<br>
+  (2) 若三種商品的單價都調漲 $10\%$，新的營業額行矩陣是什麼？<br>
+  (3) 若甲店下個月各商品銷售量變成 $(12,18,35)$，乙店變成 $(6,20,20)$，寫出新的銷售量矩陣 $Q'$，並求 $Q'p$。
+  <details><summary>看詳解</summary><div>
+    (1) $Q$ 是 $2\times3$、$p$ 是 $3\times1$，內部維度 $3$ 相同，結果是 $2\times1$：
+    $$Qp=\begin{pmatrix}
+    10\cdot100+20\cdot50+30\cdot80\\
+    5\cdot100+15\cdot50+25\cdot80
+    \end{pmatrix}
+    =\begin{pmatrix}1000+1000+2400\\500+750+2000\end{pmatrix}
+    =\begin{pmatrix}4400\\3250\end{pmatrix}.$$
+    第 $1$ 個元素 $4400$ 是甲店的總營業額，第 $2$ 個元素 $3250$ 是乙店的總營業額。<br>
+    (2) 單價都乘 $1.1$，即 $p'=1.1p$。由係數積的性質，
+    $$Qp'=Q(1.1p)=1.1(Qp)=\begin{pmatrix}4840\\3575\end{pmatrix}.$$
+    甲店 $4840$ 元、乙店 $3575$ 元。<br>
+    (3) 新的銷售量矩陣
+    $$Q'=\begin{pmatrix}12&18&35\\6&20&20\end{pmatrix},$$
+    $$Q'p=\begin{pmatrix}
+    12\cdot100+18\cdot50+35\cdot80\\
+    6\cdot100+20\cdot50+20\cdot80
+    \end{pmatrix}
+    =\begin{pmatrix}1200+900+2800\\600+1000+1600\end{pmatrix}
+    =\begin{pmatrix}4900\\3200\end{pmatrix}.$$
+    甲店 $4900$ 元、乙店 $3200$ 元。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（進階：矩陣的冪與歸納法）</span>
+  設 $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$。<br>
+  (1) 計算 $A^2$、$A^3$、$A^4$。<br>
+  (2) 猜測 $A^n$ 的一般公式，並用數學歸納法證明。<br>
+  (3) 利用 (2) 求 $A^{100}$。
+  <details><summary>看詳解</summary><div>
+    (1) 逐次相乘：
+    $$A^2=\begin{pmatrix}1&1\\0&1\end{pmatrix}\begin{pmatrix}1&1\\0&1\end{pmatrix}
+    =\begin{pmatrix}1\cdot1+1\cdot0&1\cdot1+1\cdot1\\0\cdot1+1\cdot0&0\cdot1+1\cdot1\end{pmatrix}
+    =\begin{pmatrix}1&2\\0&1\end{pmatrix}.$$
+    $$A^3=A^2A=\begin{pmatrix}1&2\\0&1\end{pmatrix}\begin{pmatrix}1&1\\0&1\end{pmatrix}
+    =\begin{pmatrix}1&3\\0&1\end{pmatrix}.$$
+    $$A^4=A^3A=\begin{pmatrix}1&4\\0&1\end{pmatrix}.$$
+    <strong>觀察：</strong>右上角的數字依序是 $1,2,3,4$，其餘位置不變。猜測
+    $$A^n=\begin{pmatrix}1&n\\0&1\end{pmatrix}.$$
+    (2) <strong>數學歸納法：</strong>
+    <ul>
+      <li>$n=1$ 時，$\begin{pmatrix}1&1\\0&1\end{pmatrix}$ 成立。</li>
+      <li>假設 $n=k$ 時 $A^k=\begin{pmatrix}1&k\\0&1\end{pmatrix}$，則
+      $$A^{k+1}=A^kA=\begin{pmatrix}1&k\\0&1\end{pmatrix}\begin{pmatrix}1&1\\0&1\end{pmatrix}
+      =\begin{pmatrix}1&k+1\\0&1\end{pmatrix},$$
+      也成立。</li>
+    </ul>
+    由數學歸納法，對所有正整數 $n$，$A^n=\begin{pmatrix}1&n\\0&1\end{pmatrix}$。<br>
+    (3) 取 $n=100$：$A^{100}=\begin{pmatrix}1&100\\0&1\end{pmatrix}$。
+    <p><strong>想法：</strong>看到「$A^2,A^3,A^4$」這種題目，先不要硬算到 $A^{100}$；算出前幾次、找出規律，再用歸納法證明。這是矩陣的冪最常見的處理方式。</p>
+  </div></details>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、特殊矩陣與矩陣乘法的性質</h2>
+<p>在實數裡，$1$ 是「乘法不改變任何數」的角色：$1\cdot a=a$。矩陣的世界也有一個扮演同樣角色的矩陣，叫做<strong>單位矩陣</strong>。認識它之後，我們就能把「矩陣的冪」、「矩陣多項式」這些概念寫得和普通代數一樣自然。</p>
+
+<div class="box def">
+  <span class="label">定義　單位矩陣、矩陣的冪、冪零矩陣</span>
+  <ul>
+    <li><strong>單位矩陣</strong> $I_n$：$n$ 階方陣，主對角線（左上到右下）的元素都是 $1$，其餘元素都是 $0$。例如
+    $$I_2=\begin{pmatrix}1&0\\0&1\end{pmatrix},\qquad I_3=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}.$$
+    在不致混淆時簡記為 $I$。</li>
+    <li><strong>矩陣的冪</strong>：若 $A$ 是方陣，定義 $A^1=A$、$A^2=AA$、$A^3=A^2A$，一般 $A^n=\underbrace{A\cdot A\cdots A}_{n\text{ 個}}$。只有方陣才有冪。</li>
+    <li><strong>冪零矩陣</strong>：若存在正整數 $k$ 使 $A^k=O$，稱 $A$ 為冪零矩陣。例如 $\begin{pmatrix}0&1\\0&0\end{pmatrix}^2=O$。</li>
+    <li><strong>對稱矩陣</strong>：滿足 $A^T=A$ 的方陣，即 $a_{ij}=a_{ji}$ 對所有 $i,j$ 成立。</li>
+  </ul>
+</div>
+
+<div class="box thm">
+  <span class="label">性質　單位矩陣與轉置的運算律</span>
+  在型別相容的前提下：
+  <ul>
+    <li>$AI_n=A$、$I_mA=A$；對任意方陣 $A$，$IA=AI=A$。</li>
+    <li>$I_n^k=I_n$ 對所有正整數 $k$ 成立。</li>
+    <li>$(A^T)^T=A$。</li>
+    <li>$(A+B)^T=A^T+B^T$、$(rA)^T=rA^T$。</li>
+    <li>$(AB)^T=B^TA^T$（<strong>順序顛倒</strong>）。</li>
+    <li>若 $A$ 是對稱矩陣，則 $A^k$ 也是對稱矩陣（$k$ 為正整數）。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼 $I$ 像「1」？為什麼 $(AB)^T=B^TA^T$ 要顛倒？</span>
+  <p><strong>一、$I$ 像「1」的原因。</strong>以 $2\times2$ 為例，設 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$。計算 $AI$：
+  $$AI=\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}1&0\\0&1\end{pmatrix}
+  =\begin{pmatrix}a\cdot1+b\cdot0&a\cdot0+b\cdot1\\c\cdot1+d\cdot0&c\cdot0+d\cdot1\end{pmatrix}
+  =\begin{pmatrix}a&b\\c&d\end{pmatrix}=A.$$
+  第 $1$ 行 $(1,0)$ 的作用是「只挑出第 $1$ 行」、第 $2$ 行 $(0,1)$ 的作用是「只挑出第 $2$ 行」，所以乘完之後原封不動。這和 $1\cdot a=a$ 完全一樣，因此 $I$ 是矩陣乘法的「單位元素」。</p>
+  <p><strong>二、轉置為什麼顛倒。</strong>設 $A$ 是 $m\times n$、$B$ 是 $n\times p$。$AB$ 的第 $(i,j)$ 個元素是
+  $$(AB)_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}.$$
+  另一方面，$B^T$ 是 $p\times n$、$A^T$ 是 $n\times m$，所以 $B^TA^T$ 是 $p\times m$，正好是 $(AB)^T$ 的型別。它的第 $(j,i)$ 個元素是
+  $$(B^TA^T)_{ji}=\sum_{k=1}^{n}(B^T)_{jk}(A^T)_{ki}=\sum_{k=1}^{n}b_{kj}a_{ik}=\sum_{k=1}^{n}a_{ik}b_{kj},$$
+  與 $(AB)_{ij}$ 相同。因此 $(AB)^T=B^TA^T$。直觀地說：轉置把「列」與「行」的角色互換，而乘法的規則是「左列乘右行」，角色一換，左右就必須跟著換，順序自然顛倒。</p>
+  <p><strong>三、為什麼對稱矩陣的冪仍然對稱？</strong>若 $A^T=A$，則
+  $$(A^2)^T=(AA)^T=A^TA^T=AA=A^2,$$
+  所以 $A^2$ 對稱；再用歸納法，$(A^k)^T=(A^{k-1}A)^T=A^T(A^{k-1})^T=A\,A^{k-1}=A^k$。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（單位矩陣與矩陣多項式）</span>
+  設 $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$，$I=\begin{pmatrix}1&0\\0&1\end{pmatrix}$。<br>
+  (1) 計算 $A^2$。<br>
+  (2) 計算 $A^2-4A+3I$。<br>
+  (3) 由 (2) 說明 $A^2=4A-3I$，並求 $A^3$。
+  <details><summary>看詳解</summary><div>
+    (1)
+    $$A^2=\begin{pmatrix}2&1\\1&2\end{pmatrix}\begin{pmatrix}2&1\\1&2\end{pmatrix}
+    =\begin{pmatrix}4+1&2+2\\2+2&1+4\end{pmatrix}=\begin{pmatrix}5&4\\4&5\end{pmatrix}.$$
+    (2) 先算 $4A$ 與 $3I$：
+    $$4A=\begin{pmatrix}8&4\\4&8\end{pmatrix},\qquad 3I=\begin{pmatrix}3&0\\0&3\end{pmatrix}.$$
+    所以
+    $$A^2-4A+3I=\begin{pmatrix}5-8+3&4-4+0\\4-4+0&5-8+3\end{pmatrix}=\begin{pmatrix}0&0\\0&0\end{pmatrix}=O.$$
+    (3) 由 (2)，$A^2-4A+3I=O$，移項得 $A^2=4A-3I$。兩邊同乘 $A$：
+    $$A^3=A\cdot A^2=A(4A-3I)=4A^2-3A=4(4A-3I)-3A=16A-12I-3A=13A-12I.$$
+    代入 $A$ 與 $I$：
+    $$A^3=13\begin{pmatrix}2&1\\1&2\end{pmatrix}-12\begin{pmatrix}1&0\\0&1\end{pmatrix}
+    =\begin{pmatrix}26-12&13\\13&26-12\end{pmatrix}=\begin{pmatrix}14&13\\13&14\end{pmatrix}.$$
+    <p><strong>想法：</strong>看到「$A^2-4A+3I$」這種式子，先不要害怕；它只是把矩陣當成普通代數中的 $x$，照樣做係數積與加法。這種「把矩陣代入多項式」的作法，之後會用來簡化高次冪。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（對稱矩陣的條件）</span>
+  設
+  $$A=\begin{pmatrix}1&2&x\\ y&3&4\\ 5&z&6\end{pmatrix}$$
+  是對稱矩陣，求 $x,y,z$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>對稱就是「沿主對角線翻過來一樣」，也就是 $a_{ij}=a_{ji}$。逐一檢查不在主對角線上的位置：
+    <ul>
+      <li>$a_{12}=a_{21}$：$2=y$，所以 $y=2$。</li>
+      <li>$a_{13}=a_{31}$：$x=5$，所以 $x=5$。</li>
+      <li>$a_{23}=a_{32}$：$4=z$，所以 $z=4$。</li>
+    </ul>
+    主對角線上的 $a_{11}=1$、$a_{22}=3$、$a_{33}=6$ 不需要條件（自己等於自己）。因此 $x=5$、$y=2$、$z=4$。
+    <p><strong>驗算：</strong>此時
+    $$A=\begin{pmatrix}1&2&5\\2&3&4\\5&4&6\end{pmatrix},\qquad A^T=\begin{pmatrix}1&2&5\\2&3&4\\5&4&6\end{pmatrix}=A. \checkmark$$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14（驗證轉置的乘法規則）</span>
+  設 $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$、$B=\begin{pmatrix}2&-1\\0&5\end{pmatrix}$。<br>
+  (1) 求 $AB$ 與 $(AB)^T$。<br>
+  (2) 求 $B^T$、$A^T$，並計算 $B^TA^T$。<br>
+  (3) 比較 (1)、(2) 的結果，驗證 $(AB)^T=B^TA^T$。
+  <details><summary>看詳解</summary><div>
+    (1) 由例題 8，$AB=\begin{pmatrix}2&9\\6&17\end{pmatrix}$，所以
+    $$(AB)^T=\begin{pmatrix}2&6\\9&17\end{pmatrix}.$$
+    (2)
+    $$B^T=\begin{pmatrix}2&0\\-1&5\end{pmatrix},\qquad A^T=\begin{pmatrix}1&3\\2&4\end{pmatrix}.$$
+    $$B^TA^T=\begin{pmatrix}
+    2\cdot1+0\cdot2&2\cdot3+0\cdot4\\
+    (-1)\cdot1+5\cdot2&(-1)\cdot3+5\cdot4
+    \end{pmatrix}
+    =\begin{pmatrix}2&6\\9&17\end{pmatrix}.$$
+    (3) 兩者都是 $\begin{pmatrix}2&6\\9&17\end{pmatrix}$，所以 $(AB)^T=B^TA^T$ 成立。
+    <p><strong>提醒：</strong>若寫成 $A^TB^T$，會得到
+    $$A^TB^T=\begin{pmatrix}1&3\\2&4\end{pmatrix}\begin{pmatrix}2&0\\-1&5\end{pmatrix}
+    =\begin{pmatrix}2-3&0+15\\4-4&0+20\end{pmatrix}=\begin{pmatrix}-1&15\\0&20\end{pmatrix},$$
+    與 $(AB)^T$ 不同。所以順序<strong>一定要顛倒</strong>。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15（冪零矩陣）</span>
+  設 $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$。<br>
+  (1) 計算 $N^2$、$N^3$。<br>
+  (2) 求 $N^{100}$。<br>
+  (3) 計算 $(I+N)^2$，並與 $I+2N+N^2$ 比較。
+  <details><summary>看詳解</summary><div>
+    (1)
+    $$N^2=\begin{pmatrix}0&1\\0&0\end{pmatrix}\begin{pmatrix}0&1\\0&0\end{pmatrix}
+    =\begin{pmatrix}0\cdot0+1\cdot0&0\cdot1+1\cdot0\\0\cdot0+0\cdot0&0\cdot1+0\cdot0\end{pmatrix}
+    =\begin{pmatrix}0&0\\0&0\end{pmatrix}=O.$$
+    既然 $N^2=O$，則 $N^3=N^2N=ON=O$。<br>
+    (2) $N^{100}=N^2\cdot N^{98}=O\cdot N^{98}=O$。<br>
+    (3) 因為 $I$ 與 $N$ 可交換（$IN=NI=N$），可以直接展開：
+    $$(I+N)^2=I^2+IN+NI+N^2=I+2N+N^2=I+2N+O=I+2N=\begin{pmatrix}1&2\\0&1\end{pmatrix}.$$
+    直接乘也一樣：
+    $$\begin{pmatrix}1&1\\0&1\end{pmatrix}\begin{pmatrix}1&1\\0&1\end{pmatrix}=\begin{pmatrix}1&2\\0&1\end{pmatrix}. \checkmark$$
+    <p><strong>想法：</strong>冪零矩陣的特色是「乘幾次就變成零矩陣」，所以高次冪不必硬算。這也說明矩陣的世界和實數不同：實數 $x^2=0$ 只能 $x=0$，但矩陣可以有 $N\ne O$ 而 $N^2=O$。</p>
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🔭 延伸一：$(A+B)^2$ 不能直接寫成 $A^2+2AB+B^2$</span>
+  <p>在實數裡，$(a+b)^2=a^2+2ab+b^2$。但在矩陣裡，因為 $AB$ 不一定等於 $BA$，正確的展開是
+  $$(A+B)^2=A^2+AB+BA+B^2,$$
+  而不是 $A^2+2AB+B^2$。只有當 $AB=BA$（兩矩陣可交換）時，才能合併成 $A^2+2AB+B^2$。</p>
+  <p><strong>例子：</strong>取 $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$、$B=\begin{pmatrix}2&-1\\0&5\end{pmatrix}$。由例題 8，$AB=\begin{pmatrix}2&9\\6&17\end{pmatrix}$、$BA=\begin{pmatrix}-1&0\\15&20\end{pmatrix}$，兩者不相等。</p>
+  <details><summary>看詳解</summary><div>
+    直接算：
+    $$A+B=\begin{pmatrix}3&1\\3&9\end{pmatrix},\qquad (A+B)^2=\begin{pmatrix}3&1\\3&9\end{pmatrix}\begin{pmatrix}3&1\\3&9\end{pmatrix}
+    =\begin{pmatrix}9+3&3+9\\9+27&3+81\end{pmatrix}=\begin{pmatrix}12&12\\36&84\end{pmatrix}.$$
+    另一方面，
+    $$A^2=\begin{pmatrix}7&10\\15&22\end{pmatrix},\qquad B^2=\begin{pmatrix}4&-7\\0&25\end{pmatrix},$$
+    $$A^2+2AB+B^2=\begin{pmatrix}7&10\\15&22\end{pmatrix}+\begin{pmatrix}4&18\\12&34\end{pmatrix}+\begin{pmatrix}4&-7\\0&25\end{pmatrix}
+    =\begin{pmatrix}15&21\\27&81\end{pmatrix},$$
+    與 $(A+B)^2$ 不同。若改用正確的展開：
+    $$A^2+AB+BA+B^2=\begin{pmatrix}7&10\\15&22\end{pmatrix}+\begin{pmatrix}2&9\\6&17\end{pmatrix}+\begin{pmatrix}-1&0\\15&20\end{pmatrix}+\begin{pmatrix}4&-7\\0&25\end{pmatrix}
+    =\begin{pmatrix}12&12\\36&84\end{pmatrix},$$
+    正好等於 $(A+B)^2$。差別就在中間的 $AB+BA$：它等於 $\begin{pmatrix}1&9\\21&37\end{pmatrix}$，而不是 $2AB=\begin{pmatrix}4&18\\12&34\end{pmatrix}$。所以矩陣的乘法公式，凡是「兩個不同矩陣相乘」的地方，都不能隨便合併。
+  </div></details>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、高斯消去法與矩陣的列運算</h2>
+<p>在第一節例題 3，我們把三元一次聯立方程組抄成<strong>增廣矩陣</strong>，拿掉了重複書寫的 $x,y,z$。而在第 11 課〈空間中的平面與直線〉中，我們看過三個平面的交集情形（唯一交點、交於一直線、重合或無共同交點）正好對應方程組的「唯一解、無限多組解、無解」。當未知數一多，國中隨興使用的加減消去法很容易繞圈子、甚至漏掉條件。德國數學家高斯整理出一套有步驟、絕不繞路的標準流程——<strong>高斯消去法</strong>，核心工具就是對增廣矩陣做<strong>基本列運算</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義　矩陣的三種基本列運算與簡化列梯形矩陣</span>
+  對一個矩陣（特別是方程組的增廣矩陣）的「列」施行以下三種操作之一，稱為<strong>基本列運算</strong>（記第 $i$ 列為 $R_i$）：
+  <ol>
+    <li><strong>兩列互換</strong>：$R_i \leftrightarrow R_j$（對應把兩個方程式的上下順序對調）。</li>
+    <li><strong>某列同乘非零常數</strong>：$kR_i \to R_i$，其中 $k\ne 0$（對應某個方程式兩邊同乘非零數 $k$）。</li>
+    <li><strong>一列的倍數加到另一列</strong>：$R_i + kR_j \to R_i$，其中 $i\ne j$（對應加減消去法：把第 $j$ 式的 $k$ 倍加到第 $i$ 式）。</li>
+  </ol>
+  <p>透過基本列運算，我們把增廣矩陣左邊的係數部分逐步消去，變成「樓梯狀」的<strong>列梯形矩陣</strong>（每列最左邊第一個非零數稱為<strong>主元</strong>，越往下一列，主元位置越靠右；全零列放在最下面）。若再進一步把每個主元都化成 $1$，且主元所在行的其餘元素都消成 $0$，就得到<strong>簡化列梯形矩陣</strong>（RREF），例如：</p>
+  $$\left(\begin{array}{ccc|c}1&0&0&2\\0&1&0&1\\0&0&1&1\end{array}\right)\quad\Longrightarrow\quad x=2,\ y=1,\ z=1.$$
+</div>
+
+<div class="box thm">
+  <span class="label">性質　用列梯形矩陣判別聯立方程組的解</span>
+  將 $n$ 元一次聯立方程組的增廣矩陣經由基本列運算化為列梯形矩陣後，觀察每一列對應的方程式：
+  <ul>
+    <li><strong>無解</strong>：出現形如 $(0\ \ 0\ \ \cdots\ \ 0\mid c)$ 且 $c\ne 0$ 的列（對應矛盾式 $0=c$）。</li>
+    <li><strong>恰有一組解</strong>：沒有矛盾列，且每一個未知數的行都有主元（非零列數 $=n$），可以直接由下往上回代，或繼續消成簡化列梯形直接讀出答案。</li>
+    <li><strong>無限多組解</strong>：沒有矛盾列，且非零列數 $\lt n$（存在沒有主元的未知數，稱為<strong>自由變數</strong>，例如三元方程組出現全零列 $(0\ \ 0\ \ 0\mid 0)$）。令自由變數為參數 $t$（或 $s,t$），其餘未知數就能以參數表示。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼基本列運算不會改變方程組的解？為什麼禁止把某一列乘以 $0$？</span>
+  <p>解方程組最怕兩件事：把真正的解「弄丟了」，或是憑空「多出原本不是解的增根」。基本列運算之所以完全安全，核心理由只有三個字：<strong>可還原</strong>。</p>
+  <ul>
+    <li>把第 $i$ 列與第 $j$ 列互換（$R_i\leftrightarrow R_j$），再換一次就回到原狀。</li>
+    <li>把第 $i$ 列乘以 $k\ne 0$（$kR_i\to R_i$），再乘以 $\dfrac1k$ 就回到原狀。</li>
+    <li>把第 $j$ 列的 $k$ 倍加到第 $i$ 列（$R_i+kR_j\to R_i$），只要減回 $k$ 倍（$R_i-kR_j\to R_i$）就回到原狀。</li>
+  </ul>
+  <p>因為每一步都能從舊方程組推出新方程組，也能透過反操作從新方程組推回舊方程組，兩者的解集合必然<strong>完全相同</strong>！反過來看，如果把某一列乘以 $0$，這條方程式會變成 $0=0$，原本的限制條件瞬間蒸發、再也無法還原，解集合就會變大（產生增根），所以第二種操作嚴格規定 $k\ne 0$。</p>
+  <p><strong>操作順序口訣（從左到右、由上而下）：</strong>先把左上角 $a_{11}$ 變成 $1$（必要時互換兩列，優先把係數已經是 $1$ 或 $-1$ 的列換到第一列以避開分數）→ 用第 $1$ 列把第 $1$ 行下面全部消成 $0$ → 再處理第 $2$ 列第 $2$ 行，依此類推，絕不會把剛剛清成 $0$ 的位置又弄髒。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 16（基本：高斯消去法求唯一解）</span>
+  利用增廣矩陣與基本列運算，解聯立方程組
+  $$\begin{cases}x+2y-z=3\\ 2x+3y+z=8\\ -x+y+2z=1.\end{cases}$$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先寫出增廣矩陣，看到第 $1$ 列第 $1$ 行已經是 $1$，直接用它把第 $1$ 行下方都消成 $0$。
+    $$\left(\begin{array}{ccc|c}1&2&-1&3\\2&3&1&8\\-1&1&2&1\end{array}\right)$$
+    <strong>步驟 1（消第 $1$ 行）：</strong>作 $R_2-2R_1\to R_2$ 與 $R_3+R_1\to R_3$：
+    $$\longrightarrow\left(\begin{array}{ccc|c}1&2&-1&3\\0&-1&3&2\\0&3&1&4\end{array}\right).$$
+    <strong>步驟 2（化第 $2$ 列主元為 $1$ 並消第 $2$ 行）：</strong>作 $(-1)R_2\to R_2$，得第 $2$ 列為 $(0,1,-3\mid -2)$；再作 $R_3-3R_2\to R_3$：
+    $$\longrightarrow\left(\begin{array}{ccc|c}1&2&-1&3\\0&1&-3&-2\\0&0&10&10\end{array}\right).$$
+    <strong>步驟 3（化第 $3$ 列主元為 $1$）：</strong>作 $\dfrac{1}{10}R_3\to R_3$：
+    $$\longrightarrow\left(\begin{array}{ccc|c}1&2&-1&3\\0&1&-3&-2\\0&0&1&1\end{array}\right).$$
+    這時已經是列梯形矩陣，可以直接由下往上回代：$z=1$；代入第 $2$ 列 $y-3(1)=-2\Rightarrow y=1$；代入第 $1$ 列 $x+2(1)-1=3\Rightarrow x=2$。<br>
+    若想繼續消成簡化列梯形（由下往上消）：作 $R_2+3R_3\to R_2$、$R_1+R_3\to R_1$，再作 $R_1-2R_2\to R_1$：
+    $$\longrightarrow\left(\begin{array}{ccc|c}1&2&0&4\\0&1&0&1\\0&0&1&1\end{array}\right)
+    \longrightarrow\left(\begin{array}{ccc|c}1&0&0&2\\0&1&0&1\\0&0&1&1\end{array}\right).$$
+    故方程組有唯一解 $(x,y,z)=(2,1,1)$。<br>
+    <strong>驗算：</strong>代入原三式：$2+2-1=3$、$4+3+1=8$、$-2+1+2=1$，三式皆成立。✔
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 17（進階：無解與無限多組解的判別）</span>
+  用高斯消去法解下列兩組聯立方程式，並說明其幾何意義（三個平面的相交情形）：<br>
+  (1) $\begin{cases}x+y+z=2\\ 2x+3y+z=5\\ x+2y=1\end{cases}$　　
+  (2) $\begin{cases}x-y+2z=3\\ 2x-y+z=5\\ x+y-4z=1\end{cases}$
+  <details><summary>看詳解</summary><div>
+    <strong>(1) 寫出增廣矩陣並消去：</strong>
+    $$\left(\begin{array}{ccc|c}1&1&1&2\\2&3&1&5\\1&2&0&1\end{array}\right)
+    \xrightarrow{\substack{R_2-2R_1\to R_2\\ R_3-R_1\to R_3}}
+    \left(\begin{array}{ccc|c}1&1&1&2\\0&1&-1&1\\0&1&-1&-1\end{array}\right)
+    \xrightarrow{R_3-R_2\to R_3}
+    \left(\begin{array}{ccc|c}1&1&1&2\\0&1&-1&1\\0&0&0&-2\end{array}\right).$$
+    第 $3$ 列代表 $0x+0y+0z=-2$，這是矛盾式！故方程組<strong>無解</strong>。<br>
+    <strong>幾何意義：</strong>這三個平面的法向量兩兩不平行，但三平面交於三條互相平行的直線（形成三角柱），沒有共同交點。<br>
+    <strong>(2) 寫出增廣矩陣並消去：</strong>
+    $$\left(\begin{array}{ccc|c}1&-1&2&3\\2&-1&1&5\\1&1&-4&1\end{array}\right)
+    \xrightarrow{\substack{R_2-2R_1\to R_2\\ R_3-R_1\to R_3}}
+    \left(\begin{array}{ccc|c}1&-1&2&3\\0&1&-3&-1\\0&2&-6&-2\end{array}\right)
+    \xrightarrow{R_3-2R_2\to R_3}
+    \left(\begin{array}{ccc|c}1&-1&2&3\\0&1&-3&-1\\0&0&0&0\end{array}\right).$$
+    再作 $R_1+R_2\to R_1$ 化簡：
+    $$\longrightarrow\left(\begin{array}{ccc|c}1&0&-1&2\\0&1&-3&-1\\0&0&0&0\end{array}\right).$$
+    沒有矛盾列，但第 $3$ 列全為 $0$，主元只出現在 $x$ 行與 $y$ 行，$z$ 是自由變數。原方程組等價於 $x-z=2$ 與 $y-3z=-1$。令 $z=t$（$t\in\mathbb{R}$），得<strong>無限多組解</strong>：
+    $$\begin{cases}x=2+t\\ y=-1+3t\\ z=t\end{cases}\quad(t\in\mathbb{R}).$$
+    <strong>幾何意義：</strong>這正是一條通過 $(2,-1,0)$、方向向量為 $(1,3,1)$ 的空間直線，表示三個平面共同交於這一直線。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 18（進階：含參數聯立方程組的解的討論）</span>
+  考慮聯立方程組
+  $$\begin{cases}x+y+z=2\\ x+2y+3z=5\\ 2x+3y+kz=m,\end{cases}$$
+  試依實數 $k,m$ 的值，討論此方程組有唯一解、無限多組解與無解的條件；並在無限多組解時寫出其通解。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>含未知參數 $k,m$ 時，絕對不要輕易拿 $k$ 當除數（因為不知道它會不會是 $0$）。照標準流程做列運算，把參數全部趕到右下角，最後再對右下角分情況討論！
+    $$\left(\begin{array}{ccc|c}1&1&1&2\\1&2&3&5\\2&3&k&m\end{array}\right)
+    \xrightarrow{\substack{R_2-R_1\to R_2\\ R_3-2R_1\to R_3}}
+    \left(\begin{array}{ccc|c}1&1&1&2\\0&1&2&3\\0&1&k-2&m-4\end{array}\right)
+    \xrightarrow{R_3-R_2\to R_3}
+    \left(\begin{array}{ccc|c}1&1&1&2\\0&1&2&3\\0&0&k-4&m-7\end{array}\right).$$
+    觀察第 $3$ 列對應的方程式 $(k-4)z=m-7$：
+    <ul>
+      <li><strong>恰有一組解：</strong>當 $k-4\ne 0$，即 $k\ne 4$（此時 $m$ 可為任意實數），可唯一解出 $z=\dfrac{m-7}{k-4}$，再回代得唯一的 $x,y$。</li>
+      <li><strong>無限多組解：</strong>當 $k-4=0$ 且 $m-7=0$，即 $k=4$ 且 $m=7$。此時第 $3$ 列為 $(0\ 0\ 0\mid 0)$。由前兩列得 $y=3-2z$、$x=2-y-z=2-(3-2z)-z=-1+z$。令 $z=t\in\mathbb{R}$，通解為 $(x,y,z)=(-1+t,\ 3-2t,\ t)$。</li>
+      <li><strong>無解：</strong>當 $k-4=0$ 且 $m-7\ne 0$，即 $k=4$ 且 $m\ne 7$，第 $3$ 列出現 $0=m-7\ne 0$ 的矛盾。</li>
+    </ul>
+  </div></details>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、二階方陣的行列式與反矩陣</h2>
+<p>解實數的一元一次方程式 $ax=b$ 時，只要 $a\ne 0$，兩邊同乘倒數 $a^{-1}$ 就直接得到 $x=a^{-1}b$。來到矩陣的世界，二元一次聯立方程組可以寫成矩陣方程式
+$$AX=B,\qquad\text{例如}\quad\begin{pmatrix}2&3\\1&2\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}7\\4\end{pmatrix}.$$
+如果我們能找到一個「矩陣的倒數」$A^{-1}$ 使 $A^{-1}A=I$，只要在等號兩邊同時左乘 $A^{-1}$，就能立刻解出 $X=A^{-1}B$！第三節曾預告過：不是每個非零矩陣都有倒數。那麼，到底什麼條件決定一個二階方陣能不能「還原」呢？關鍵就是<strong>行列式</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義　二階行列式與反矩陣</span>
+  <ul>
+    <li><strong>二階行列式</strong>：對二階方陣 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$，定義其<strong>行列式</strong>（determinant）為數值
+    $$\det(A)=\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc.$$
+    注意：矩陣用圓括號 $(\ )$ 或方括號 $[\ ]$，它是一個矩形陣列；行列式用兩條直線 $|\ |$，它算出來的是一個<strong>實數</strong>。</li>
+    <li><strong>反矩陣（乘法反元素）</strong>：設 $A$ 為 $n$ 階方陣。若存在一個 $n$ 階方陣 $B$，滿足
+    $$AB=BA=I_n,$$
+    則稱 $A$ 為<strong>可逆矩陣</strong>（或有反矩陣），稱 $B$ 為 $A$ 的<strong>反矩陣</strong>，記作 $A^{-1}$。若不存在這樣的 $B$，則稱 $A$ 不可逆（沒有反矩陣）。</li>
+  </ul>
+</div>
+
+<div class="box thm">
+  <span class="label">定理　二階反矩陣的存在條件、公式與運算性質</span>
+  設 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ 為二階方陣：
+  <ol>
+    <li><strong>存在條件與公式</strong>：$A$ 存在反矩陣 $\iff \det(A)=ad-bc\ne 0$。當 $\det(A)\ne 0$ 時，
+    $$A^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.$$
+    口訣：「<strong>主對角線互換、副對角線變號，再除以行列式</strong>」。</li>
+    <li><strong>唯一性</strong>：若 $A$ 可逆，其反矩陣 $A^{-1}$ 唯一。</li>
+    <li><strong>反矩陣運算律</strong>（設 $A,B$ 皆為同階可逆方陣，$k$ 為非零實數）：
+      <ul>
+        <li>$(A^{-1})^{-1}=A$；</li>
+        <li>$(kA)^{-1}=\dfrac1k A^{-1}$；</li>
+        <li>$(AB)^{-1}=B^{-1}A^{-1}$（<strong>順序顛倒</strong>）；</li>
+        <li>$(A^T)^{-1}=(A^{-1})^T$；</li>
+        <li>$(A^n)^{-1}=(A^{-1})^n$（對正整數 $n$）。</li>
+      </ul>
+    </li>
+    <li><strong>行列式運算律</strong>（設 $A,B$ 為二階方陣，$k$ 為實數）：
+      <ul>
+        <li>$\det(AB)=\det(A)\det(B)$；</li>
+        <li>$\det(A^n)=(\det A)^n$；</li>
+        <li>若 $A$ 可逆，則 $\det(A^{-1})=\dfrac{1}{\det(A)}$；</li>
+        <li>$\det(A^T)=\det(A)$；</li>
+        <li>$\det(kA)=k^2\det(A)$（注意：二階方陣每列都乘 $k$，提出兩次 $k$ 故為 $k^2$！）。</li>
+      </ul>
+    </li>
+    <li><strong>解矩陣方程式（嚴格區分左右乘）</strong>：若 $A$ 可逆，則
+    $$AX=B \Longleftrightarrow X=A^{-1}B,\qquad XA=B \Longleftrightarrow X=BA^{-1}.$$</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">推導：二階反矩陣公式怎麼來？為什麼 $\det(A)=0$ 就一定無反矩陣？為什麼 $(AB)^{-1}=B^{-1}A^{-1}$？</span>
+  <p><strong>一、驗證與推導二階反矩陣公式。</strong>把 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ 乘上「主對角互換、副對角變號」的矩陣 $\operatorname{adj}(A)=\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$（稱為伴隨矩陣）：
+  $$\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}
+  =\begin{pmatrix}ad-bc&-ab+ab\\ cd-cd&-bc+ad\end{pmatrix}
+  =\begin{pmatrix}ad-bc&0\\0&ad-bc\end{pmatrix}=(ad-bc)I_2.$$
+  同理反過來乘 $\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\begin{pmatrix}a&b\\c&d\end{pmatrix}=(ad-bc)I_2$ 也成立！因此，只要 $ad-bc\ne 0$，兩邊同除以 $ad-bc$，就立刻得到
+  $$A\cdot\left[\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\right]=I_2,$$
+  這正是 $A^{-1}$ 的公式。</p>
+  <p><strong>二、為什麼 $\det(A)=0$ 就不可能有反矩陣？</strong>先直接展開驗證二階行列式的乘法公式 $\det(AB)=\det(A)\det(B)$：設 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$、$B=\begin{pmatrix}p&q\\r&s\end{pmatrix}$，則 $AB=\begin{pmatrix}ap+br&aq+bs\\cp+dr&cq+ds\end{pmatrix}$，於是
+  $$\begin{aligned}
+  \det(AB)&=(ap+br)(cq+ds)-(aq+bs)(cp+dr)\\
+  &=(acpq+adps+bcrq+bdrs)-(acpq+adqr+bcps+bdrs)\\
+  &=ad(ps-qr)-bc(ps-qr)=(ad-bc)(ps-qr)=\det(A)\det(B).
+  \end{aligned}$$
+  現在假設 $A$ 有反矩陣 $A^{-1}$，即 $AA^{-1}=I_2$。兩邊同時取行列式：
+  $$\det(A)\det(A^{-1})=\det(I_2)=1\cdot 1-0\cdot 0=1.$$
+  兩個實數相乘等於 $1$，其中任何一個絕不可能是 $0$！所以 $\det(A)=0$ 時，反矩陣<strong>必然不存在</strong>。從聯立方程組看，$ad-bc=0$ 正好對應兩條直線平行或重合（沒有唯一交點），自然無法唯一還原 $(x,y)$。</p>
+  <p><strong>三、為什麼 $(AB)^{-1}=B^{-1}A^{-1}$ 順序要顛倒？</strong>想像出門的動作：先穿襪子（$B$），再穿鞋子（$A$），合起來是 $AB$。回家要還原（取反動作），必須<strong>先脫鞋子（$A^{-1}$），再脫襪子（$B^{-1}$）</strong>，合起來是 $B^{-1}A^{-1}$！代數上也一行驗證完畢：
+  $$(AB)(B^{-1}A^{-1})=A(BB^{-1})A^{-1}=A\,I\,A^{-1}=AA^{-1}=I,$$
+  同理 $(B^{-1}A^{-1})(AB)=I$，故 $(AB)^{-1}=B^{-1}A^{-1}$。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 19（基本：判斷可逆與求反矩陣）</span>
+  (1) 設 $A=\begin{pmatrix}3&2\\5&4\end{pmatrix}$，求 $\det(A)$ 與 $A^{-1}$，並驗算 $AA^{-1}=I$。<br>
+  (2) 設 $B=\begin{pmatrix}2&6\\1&3\end{pmatrix}$，判斷 $B$ 是否有反矩陣。<br>
+  (3) 已知矩陣 $C=\begin{pmatrix}k&2\\3&k-1\end{pmatrix}$ 沒有反矩陣，求實數 $k$。
+  <details><summary>看詳解</summary><div>
+    (1) 先算行列式：$\det(A)=3\cdot 4-2\cdot 5=12-10=2\ne 0$，故 $A^{-1}$ 存在。<br>
+    套用口訣「主對角互換（$3,4$ 換成 $4,3$）、副對角變號（$2,5$ 變 $-2,-5$）、除以 $\det(A)=2$」：
+    $$A^{-1}=\frac{1}{2}\begin{pmatrix}4&-2\\-5&3\end{pmatrix}=\begin{pmatrix}2&-1\\-\frac52&\frac32\end{pmatrix}.$$
+    <strong>驗算：</strong>
+    $$AA^{-1}=\begin{pmatrix}3&2\\5&4\end{pmatrix}\begin{pmatrix}2&-1\\-\frac52&\frac32\end{pmatrix}
+    =\begin{pmatrix}6-5&-3+3\\10-10&-5+6\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix}=I_2.\ \checkmark$$
+    (2) 計算行列式：$\det(B)=2\cdot 3-6\cdot 1=6-6=0$，故 $B$ <strong>沒有反矩陣</strong>（注意第 $1$ 列剛好是第 $2$ 列的 $2$ 倍）。<br>
+    (3) <strong>想法：</strong>看到「沒有反矩陣」，立刻聯想到「行列式等於 $0$」。
+    $$\det(C)=k(k-1)-2\cdot 3=k^2-k-6=(k-3)(k+2)=0,$$
+    解得 $k=3$ 或 $k=-2$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 20（用反矩陣解聯立方程組與區分左右乘）</span>
+  設 $A=\begin{pmatrix}2&3\\1&2\end{pmatrix}$。<br>
+  (1) 利用反矩陣解聯立方程組 $\begin{cases}2x+3y=7\\ x+2y=4.\end{cases}$<br>
+  (2) 若 $B=\begin{pmatrix}1&-1\\0&3\end{pmatrix}$，分別求滿足 $AX=B$ 與 $YA=B$ 的二階方陣 $X,Y$，並比較兩者。
+  <details><summary>看詳解</summary><div>
+    先求 $A^{-1}$：$\det(A)=2\cdot 2-3\cdot 1=1\ne 0$，故
+    $$A^{-1}=\frac11\begin{pmatrix}2&-3\\-1&2\end{pmatrix}=\begin{pmatrix}2&-3\\-1&2\end{pmatrix}.$$
+    (1) 將方程組寫成 $A\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}7\\4\end{pmatrix}$，兩邊同時<strong>左乘</strong> $A^{-1}$：
+    $$\begin{pmatrix}x\\y\end{pmatrix}=A^{-1}\begin{pmatrix}7\\4\end{pmatrix}
+    =\begin{pmatrix}2&-3\\-1&2\end{pmatrix}\begin{pmatrix}7\\4\end{pmatrix}
+    =\begin{pmatrix}14-12\\-7+8\end{pmatrix}=\begin{pmatrix}2\\1\end{pmatrix}.$$
+    故 $x=2,\ y=1$。（代回驗算：$2(2)+3(1)=7$、$2+2(1)=4$。✔）<br>
+    (2) <strong>關鍵想法：</strong>「$A$ 在未知矩陣的哪一邊，就從哪一邊乘 $A^{-1}$ 消掉它」！
+    <ul>
+      <li>解 $AX=B$：$A$ 在左邊，故兩邊同時<strong>左乘</strong> $A^{-1}$ 得 $X=A^{-1}B$：
+      $$X=\begin{pmatrix}2&-3\\-1&2\end{pmatrix}\begin{pmatrix}1&-1\\0&3\end{pmatrix}
+      =\begin{pmatrix}2+0&-2-9\\-1+0&1+6\end{pmatrix}=\begin{pmatrix}2&-11\\-1&7\end{pmatrix}.$$</li>
+      <li>解 $YA=B$：$A$ 在右邊，故兩邊同時<strong>右乘</strong> $A^{-1}$ 得 $Y=BA^{-1}$：
+      $$Y=\begin{pmatrix}1&-1\\0&3\end{pmatrix}\begin{pmatrix}2&-3\\-1&2\end{pmatrix}
+      =\begin{pmatrix}2+1&-3-2\\0-3&0+6\end{pmatrix}=\begin{pmatrix}3&-5\\-3&6\end{pmatrix}.$$</li>
+    </ul>
+    顯然 $X\ne Y$！再次驗證矩陣乘法不交換，解矩陣方程式時左右乘絕不能搞混。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 21（進階：利用反矩陣與對角矩陣快速求高次冪與行列式）</span>
+  設 $P=\begin{pmatrix}1&2\\1&3\end{pmatrix}$，且二階方陣 $M$ 滿足 $P^{-1}MP=\begin{pmatrix}2&0\\0&-1\end{pmatrix}$。<br>
+  (1) 求矩陣 $M$。<br>
+  (2) 求 $M^4$。<br>
+  (3) 求 $\det(M^4)$ 與 $\det(3M^{-1})$。
+  <details><summary>看詳解</summary><div>
+    先求 $P^{-1}$：$\det(P)=1\cdot 3-2\cdot 1=1$，故 $P^{-1}=\begin{pmatrix}3&-2\\-1&1\end{pmatrix}$。令對角矩陣 $D=\begin{pmatrix}2&0\\0&-1\end{pmatrix}$。<br>
+    (1) <strong>想法：</strong>要把 $P^{-1}MP=D$ 左邊的 $P^{-1}$ 與右邊的 $P$ 都消掉，就要<strong>左乘 $P$、右乘 $P^{-1}$</strong>：
+    $$M=PDP^{-1}=\begin{pmatrix}1&2\\1&3\end{pmatrix}\begin{pmatrix}2&0\\0&-1\end{pmatrix}\begin{pmatrix}3&-2\\-1&1\end{pmatrix}
+    =\begin{pmatrix}2&-2\\2&-3\end{pmatrix}\begin{pmatrix}3&-2\\-1&1\end{pmatrix}
+    =\begin{pmatrix}8&-6\\9&-7\end{pmatrix}.$$
+    (2) <strong>技巧：</strong>千萬不要傻傻地把 $M$ 連乘 $4$ 次！觀察
+    $$M^2=(PDP^{-1})(PDP^{-1})=PD(P^{-1}P)DP^{-1}=PD^2P^{-1},$$
+    中間的 $P^{-1}P=I$ 全都會對消掉！因此
+    $$M^4=PD^4P^{-1}.$$
+    而對角矩陣的高次冪只要把主對角線元素各自 $4$ 次方即可：$D^4=\begin{pmatrix}2^4&0\\0&(-1)^4\end{pmatrix}=\begin{pmatrix}16&0\\0&1\end{pmatrix}$！於是
+    $$M^4=\begin{pmatrix}1&2\\1&3\end{pmatrix}\begin{pmatrix}16&0\\0&1\end{pmatrix}\begin{pmatrix}3&-2\\-1&1\end{pmatrix}
+    =\begin{pmatrix}16&2\\16&3\end{pmatrix}\begin{pmatrix}3&-2\\-1&1\end{pmatrix}
+    =\begin{pmatrix}46&-30\\45&-29\end{pmatrix}.$$
+    (3) <strong>巧用行列式性質（完全不用重算大數字）：</strong>
+    $$\det(M)=\det(PDP^{-1})=\det(P)\det(D)\det(P^{-1})=\det(D)=2\cdot(-1)=-2.$$
+    （也可以直接從 (1) 檢查：$8\cdot(-7)-(-6)\cdot 9=-56+54=-2$。✔）<br>
+    因此：
+    <ul>
+      <li>$\det(M^4)=(\det M)^4=(-2)^4=16$。（檢查 (2)：$46\cdot(-29)-(-30)\cdot 45=-1334+1350=16$。✔）</li>
+      <li>$\det(3M^{-1})=3^2\det(M^{-1})=9\cdot\dfrac{1}{\det(M)}=9\cdot\dfrac{1}{-2}=-\dfrac92$。</li>
+    </ul>
+    <strong>提醒：</strong>二階方陣係數提出行列式要<strong>平方</strong>（$\det(3M^{-1})=3^2\det(M^{-1})$），最常有人忘記平方而寫成 $3\det(M^{-1})$！
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🔭 延伸二：克拉瑪公式與高斯–若當消去法求三階反矩陣</span>
+  <p><strong>一、克拉瑪公式（Cramer's Rule，舊課綱核心公式）：</strong>由二階反矩陣解方程組 $\begin{cases}ax+by=e\\ cx+dy=f\end{cases}$，若 $\Delta=\begin{vmatrix}a&b\\c&d\end{vmatrix}\ne 0$，則
+  $$\begin{pmatrix}x\\y\end{pmatrix}=\frac{1}{\Delta}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\begin{pmatrix}e\\f\end{pmatrix}
+  =\frac{1}{\Delta}\begin{pmatrix}ed-bf\\ af-ec\end{pmatrix}
+  \Longrightarrow x=\frac{\Delta_x}{\Delta},\quad y=\frac{\Delta_y}{\Delta},$$
+  其中 $\Delta_x=\begin{vmatrix}e&b\\f&d\end{vmatrix}$（把 $x$ 的係數行換成常數行）、$\Delta_y=\begin{vmatrix}a&e\\c&f\end{vmatrix}$（把 $y$ 的係數行換成常數行）。這個結構同樣可以推廣到三元一次方程組！</p>
+  <p><strong>二、三階以上方陣怎麼求反矩陣？（高斯–若當消去法）：</strong>三階方陣沒有簡單的「互換變號」公式，但有個對任意 $n$ 階都通用的絕招：把 $A$ 與單位矩陣 $I$ 並排成增廣矩陣 $[A\mid I]$，對整個矩陣施行基本列運算，把左半邊的 $A$ 化成 $I$ 時，右半邊就會自動變成 $A^{-1}$！即
+  $$[A\mid I]\xrightarrow{\text{基本列運算}}[I\mid A^{-1}].$$
+  原因很直觀：相當於一次同時解 $AX=I$ 的每一行（每一次列運算等於左乘一個基本矩陣，把 $A$ 變成 $I$ 所乘的總矩陣當然就是 $A^{-1}$，它同時乘在右邊的 $I$ 上就得到 $A^{-1}I=A^{-1}$）。</p>
+  <p><strong>示範題：</strong>求三階方陣 $A=\begin{pmatrix}1&2&1\\0&1&2\\1&3&2\end{pmatrix}$ 的反矩陣 $A^{-1}$。</p>
+  <details><summary>看詳解</summary><div>
+    把 $A$ 與 $I_3$ 並排：
+    $$\left(\begin{array}{ccc|ccc}1&2&1&1&0&0\\0&1&2&0&1&0\\1&3&2&0&0&1\end{array}\right)$$
+    作 $R_3-R_1\to R_3$，再作 $R_3-R_2\to R_3$：
+    $$\longrightarrow\left(\begin{array}{ccc|ccc}1&2&1&1&0&0\\0&1&2&0&1&0\\0&1&1&-1&0&1\end{array}\right)
+    \longrightarrow\left(\begin{array}{ccc|ccc}1&2&1&1&0&0\\0&1&2&0&1&0\\0&0&-1&-1&-1&1\end{array}\right).$$
+    作 $(-1)R_3\to R_3$，再用第 $3$ 列把第 $3$ 行上面清零（$R_2-2R_3\to R_2$、$R_1-R_3\to R_1$）：
+    $$\longrightarrow\left(\begin{array}{ccc|ccc}1&2&1&1&0&0\\0&1&2&0&1&0\\0&0&1&1&1&-1\end{array}\right)
+    \longrightarrow\left(\begin{array}{ccc|ccc}1&2&0&0&-1&1\\0&1&0&-2&-1&2\\0&0&1&1&1&-1\end{array}\right).$$
+    最後作 $R_1-2R_2\to R_1$：
+    $$\longrightarrow\left(\begin{array}{ccc|ccc}1&0&0&4&1&-3\\0&1&0&-2&-1&2\\0&0&1&1&1&-1\end{array}\right).$$
+    故
+    $$A^{-1}=\begin{pmatrix}4&1&-3\\-2&-1&2\\1&1&-1\end{pmatrix}.$$
+    <strong>驗算：</strong>
+    $$AA^{-1}=\begin{pmatrix}1&2&1\\0&1&2\\1&3&2\end{pmatrix}\begin{pmatrix}4&1&-3\\-2&-1&2\\1&1&-1\end{pmatrix}
+    =\begin{pmatrix}4-4+1&1-2+1&-3+4-1\\0-2+2&0-1+2&0+2-2\\4-6+2&1-3+2&-3+6-2\end{pmatrix}
+    =\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}=I_3.\ \checkmark$$
+  </div></details>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、平面上的線性變換</h2>
+<p>在手機修圖軟體或 2D 動畫引擎裡，我們常對圖形做「放大兩倍」、「逆時針轉 $30^\circ$」、「左右鏡射翻轉」或「推成斜體字」等操作。這些幾何動作看起來各不相干，但只要把平面上每個點 $P(x,y)$ 寫成行向量 $\begin{pmatrix}x\\y\end{pmatrix}$，它們全都可以統一寫成「<strong>左乘一個 $2\times 2$ 矩陣</strong>」！反過來，矩陣乘法的不交換性、行列式的正負號與反矩陣的存在與否，在幾何圖形上也都會一口氣變得一目了然。</p>
+
+<div class="box def">
+  <span class="label">定義　平面上的線性變換</span>
+  給定一個 $2\times 2$ 矩陣 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$，定義平面上的變換 $T$，將點 $P(x,y)$ 映到點 $P'(x',y')$，規則為
+  $$\begin{pmatrix}x'\\y'\end{pmatrix}=\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}ax+by\\ cx+dy\end{pmatrix}.$$
+  我們稱 $T$ 為由 $A$ 所決定的<strong>線性變換</strong>（又稱一次變換），$A$ 稱為 $T$ 的<strong>變換矩陣</strong>。
+  <ul>
+    <li><strong>基本幾何特性</strong>：線性變換一定把原點 $(0,0)$ 映到原點 $(0,0)$（因此平移不屬於線性變換）；且滿足保持線性組合 $A(\vec u+\vec v)=A\vec u+A\vec v$、$A(k\vec u)=k(A\vec u)$。</li>
+    <li><strong>抓出矩陣的萬用秘訣（基底法）</strong>：代入標準單位向量 $\vec e_1=\begin{pmatrix}1\\0\end{pmatrix}$ 與 $\vec e_2=\begin{pmatrix}0\\1\end{pmatrix}$，得
+    $$A\begin{pmatrix}1\\0\end{pmatrix}=\begin{pmatrix}a\\c\end{pmatrix},\qquad A\begin{pmatrix}0\\1\end{pmatrix}=\begin{pmatrix}b\\d\end{pmatrix}.$$
+    也就是說：<strong>變換矩陣的第 $1$ 行就是 $(1,0)$ 的像，第 $2$ 行就是 $(0,1)$ 的像！</strong>記住這句話，任何變換矩陣都能當場推出來，不用死背。</li>
+  </ul>
+</div>
+
+<svg width="660" height="270" viewBox="0 0 660 270" role="img" aria-label="線性變換 A 把單位正方形映成面積為 |det A| = 3 的平行四邊形：(1,0) 映到 (2,0)，(0,1) 映到 (1,1.5)">
+  <defs>
+    <marker id="arrBlue7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1 L7,4 L0,7 Z" fill="#2f5d8a"/></marker>
+    <marker id="arrGreen7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1 L7,4 L0,7 Z" fill="#3c8c74"/></marker>
+    <marker id="arrInk7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1 L7,4 L0,7 Z" fill="#5f6b7a"/></marker>
+    <marker id="arrRed7" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1 L8,4.5 L0,8 Z" fill="#b5523b"/></marker>
+  </defs>
+  <!-- Left plane -->
+  <text x="135" y="28" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="600">變換前：單位正方形</text>
+  <line x1="40" y1="210" x2="230" y2="210" stroke="#5f6b7a" stroke-width="1.3" marker-end="url(#arrInk7)"/>
+  <line x1="90" y1="245" x2="90" y2="65" stroke="#5f6b7a" stroke-width="1.3" marker-end="url(#arrInk7)"/>
+  <text x="234" y="214" font-size="13" fill="#5f6b7a">x</text>
+  <text x="95" y="68" font-size="13" fill="#5f6b7a">y</text>
+  <text x="76" y="226" font-size="13" fill="#5f6b7a">O</text>
+  <polygon points="90,210 140,210 140,160 90,160" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <line x1="90" y1="210" x2="140" y2="210" stroke="#2f5d8a" stroke-width="2.6" marker-end="url(#arrBlue7)"/>
+  <line x1="90" y1="210" x2="90" y2="160" stroke="#3c8c74" stroke-width="2.6" marker-end="url(#arrGreen7)"/>
+  <text x="142" y="229" font-size="13" text-anchor="middle" fill="#2f5d8a">e₁(1,0)</text>
+  <text x="58" y="164" font-size="13" text-anchor="middle" fill="#3c8c74">e₂(0,1)</text>
+  <text x="115" y="190" font-size="12" text-anchor="middle" fill="#1f2933">面積 = 1</text>
+
+  <!-- Center transformation arrow -->
+  <line x1="252" y1="160" x2="346" y2="160" stroke="#b5523b" stroke-width="2.2" marker-end="url(#arrRed7)"/>
+  <text x="299" y="138" font-size="14" text-anchor="middle" fill="#b5523b" font-weight="600">A = (2, 1; 0, 1.5)</text>
+  <text x="299" y="182" font-size="13" text-anchor="middle" fill="#5f6b7a">|det A| = 3</text>
+
+  <!-- Right plane -->
+  <text x="500" y="28" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="600">變換後：平行四邊形</text>
+  <line x1="370" y1="210" x2="625" y2="210" stroke="#5f6b7a" stroke-width="1.3" marker-end="url(#arrInk7)"/>
+  <line x1="410" y1="245" x2="410" y2="65" stroke="#5f6b7a" stroke-width="1.3" marker-end="url(#arrInk7)"/>
+  <text x="630" y="214" font-size="13" fill="#5f6b7a">x'</text>
+  <text x="415" y="68" font-size="13" fill="#5f6b7a">y'</text>
+  <text x="396" y="226" font-size="13" fill="#5f6b7a">O</text>
+  <polygon points="410,210 510,210 560,135 460,135" fill="#eef7f4" stroke="#3c8c74" stroke-width="1.4"/>
+  <line x1="410" y1="210" x2="510" y2="210" stroke="#2f5d8a" stroke-width="2.6" marker-end="url(#arrBlue7)"/>
+  <line x1="410" y1="210" x2="460" y2="135" stroke="#3c8c74" stroke-width="2.6" marker-end="url(#arrGreen7)"/>
+  <circle cx="560" cy="135" r="3.5" fill="#1f2933"/>
+  <text x="512" y="230" font-size="13" text-anchor="middle" fill="#2f5d8a">Ae₁(2, 0)</text>
+  <text x="448" y="122" font-size="13" text-anchor="middle" fill="#3c8c74">Ae₂(1, 1.5)</text>
+  <text x="588" y="128" font-size="13" text-anchor="middle" fill="#1f2933">(3, 1.5)</text>
+  <text x="485" y="178" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="600">面積 = 3</text>
+</svg>
+
+<div class="box thm">
+  <span class="label">定理　常見的基本線性變換矩陣、合成與面積縮放</span>
+  <table>
+    <tr><th>變換類型</th><th>幾何意義</th><th>變換矩陣</th><th>行列式</th></tr>
+    <tr>
+      <td><strong>伸縮</strong></td>
+      <td>沿 $x$ 軸伸縮 $h$ 倍、沿 $y$ 軸伸縮 $k$ 倍（$h,k\gt 0$）</td>
+      <td>$\begin{pmatrix}h&0\\0&k\end{pmatrix}$</td>
+      <td>$hk$</td>
+    </tr>
+    <tr>
+      <td><strong>水平推移</strong></td>
+      <td>沿 $x$ 軸方向推移 $k$ 倍（$x'=x+ky,\ y'=y$）</td>
+      <td>$\begin{pmatrix}1&k\\0&1\end{pmatrix}$</td>
+      <td>$1$（保面積）</td>
+    </tr>
+    <tr>
+      <td><strong>鉛直推移</strong></td>
+      <td>沿 $y$ 軸方向推移 $k$ 倍（$x'=x,\ y'=kx+y$）</td>
+      <td>$\begin{pmatrix}1&0\\k&1\end{pmatrix}$</td>
+      <td>$1$（保面積）</td>
+    </tr>
+    <tr>
+      <td><strong>旋轉 $R(\theta)$</strong></td>
+      <td>以原點為中心，<strong>逆時針</strong>旋轉角 $\theta$</td>
+      <td>$\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$</td>
+      <td>$1$（保長保角）</td>
+    </tr>
+    <tr>
+      <td><strong>鏡射 $M(\theta)$</strong></td>
+      <td>對過原點且斜角為 $\theta$ 之直線 $y=(\tan\theta)x$ 對稱</td>
+      <td>$\begin{pmatrix}\cos2\theta&\sin2\theta\\\sin2\theta&-\cos2\theta\end{pmatrix}$</td>
+      <td>$-1$（翻面保面積）</td>
+    </tr>
+  </table>
+  <ul>
+    <li><strong>旋轉矩陣性質</strong>：$R(\alpha)R(\beta)=R(\alpha+\beta)$（可交換！）、$[R(\theta)]^n=R(n\theta)$、$[R(\theta)]^{-1}=R(-\theta)=[R(\theta)]^T$。</li>
+    <li><strong>鏡射矩陣特例與性質</strong>：對 $x$ 軸（$\theta=0^\circ$）為 $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$；對 $y$ 軸（$\theta=90^\circ$）為 $\begin{pmatrix}-1&0\\0&1\end{pmatrix}$；對 $y=x$（$\theta=45^\circ$）為 $\begin{pmatrix}0&1\\1&0\end{pmatrix}$。且任何鏡射做兩次會還原：$[M(\theta)]^2=I_2$，即 $[M(\theta)]^{-1}=M(\theta)$。</li>
+    <li><strong>變換的合成</strong>：先做變換 $B$，再做變換 $A$，合成的變換矩陣為 <strong>$AB$</strong>（先做的放右邊，後做的放左邊）。</li>
+    <li><strong>面積縮放定理</strong>：設平面上封閉圖形 $\Omega$ 經線性變換 $A$ 映成 $\Omega'$，則
+    $$\text{面積}(\Omega')=|\det(A)|\cdot\text{面積}(\Omega).$$</li>
+  </ul>
+</div>
+
+<svg width="680" height="285" viewBox="0 0 680 285" role="img" aria-label="左圖：旋轉矩陣 R(30°) 把 (1,0) 轉到 (cos 30°, sin 30°)，把 (0,1) 轉到 (-sin 30°, cos 30°)。右圖：鏡射矩陣 M(30°) 對斜角 30° 的直線 L 鏡射，把 (1,0) 映到 (cos 60°, sin 60°)，把 (0,1) 映到 (sin 60°, -cos 60°)">
+  <defs>
+    <marker id="arrB72" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1 L7,4 L0,7 Z" fill="#2f5d8a"/></marker>
+    <marker id="arrG72" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1 L7,4 L0,7 Z" fill="#3c8c74"/></marker>
+    <marker id="arrK72" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1 L6,3.5 L0,6 Z" fill="#5f6b7a"/></marker>
+  </defs>
+  <!-- Left panel: Rotation R(30) -->
+  <text x="165" y="24" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="600">旋轉 R(θ)（例：θ = 30°）</text>
+  <line x1="50" y1="165" x2="285" y2="165" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#arrK72)"/>
+  <line x1="165" y1="270" x2="165" y2="48" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#arrK72)"/>
+  <circle cx="165" cy="165" r="85" fill="none" stroke="#c8c3b5" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <!-- Original e1, e2 -->
+  <line x1="165" y1="165" x2="250" y2="165" stroke="#9aa5b1" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <line x1="165" y1="165" x2="165" y2="80" stroke="#9aa5b1" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <!-- Rotated vectors -->
+  <line x1="165" y1="165" x2="238.6" y2="122.5" stroke="#2f5d8a" stroke-width="2.4" marker-end="url(#arrB72)"/>
+  <line x1="165" y1="165" x2="122.5" y2="91.4" stroke="#3c8c74" stroke-width="2.4" marker-end="url(#arrG72)"/>
+  <!-- Angle arcs -->
+  <path d="M 197 165 A 32 32 0 0 0 192.7 149" fill="none" stroke="#2f5d8a" stroke-width="1.5"/>
+  <path d="M 165 133 A 32 32 0 0 0 149 137.3" fill="none" stroke="#3c8c74" stroke-width="1.5"/>
+  <text x="206" y="159" font-size="13" fill="#2f5d8a">θ</text>
+  <text x="150" y="126" font-size="13" fill="#3c8c74">θ</text>
+  <text x="255" y="182" font-size="12" fill="#5f6b7a">(1,0)</text>
+  <text x="172" y="76" font-size="12" fill="#5f6b7a">(0,1)</text>
+  <text x="244" y="114" font-size="12" fill="#2f5d8a">(cosθ, sinθ)</text>
+  <text x="64" y="84" font-size="12" fill="#3c8c74">(−sinθ, cosθ)</text>
+
+  <!-- Right panel: Reflection M(30) -->
+  <text x="505" y="24" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="600">鏡射 M(θ)（對斜角 θ = 30° 之直線 L）</text>
+  <line x1="390" y1="165" x2="625" y2="165" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#arrK72)"/>
+  <line x1="505" y1="270" x2="505" y2="48" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#arrK72)"/>
+  <circle cx="505" cy="165" r="85" fill="none" stroke="#c8c3b5" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <!-- Mirror axis L at 30 deg -->
+  <line x1="414.1" y1="217.5" x2="595.9" y2="112.5" stroke="#b5523b" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="602" y="110" font-size="13" fill="#b5523b" font-weight="600">L</text>
+  <!-- Original e1, e2 -->
+  <line x1="505" y1="165" x2="590" y2="165" stroke="#9aa5b1" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <line x1="505" y1="165" x2="505" y2="80" stroke="#9aa5b1" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <!-- Reflected vectors -->
+  <line x1="505" y1="165" x2="547.5" y2="91.4" stroke="#2f5d8a" stroke-width="2.4" marker-end="url(#arrB72)"/>
+  <line x1="505" y1="165" x2="578.6" y2="207.5" stroke="#3c8c74" stroke-width="2.4" marker-end="url(#arrG72)"/>
+  <!-- Reflection chords -->
+  <line x1="590" y1="165" x2="547.5" y2="91.4" stroke="#2f5d8a" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="505" y1="80" x2="578.6" y2="207.5" stroke="#3c8c74" stroke-width="1" stroke-dasharray="3 3"/>
+  <!-- Angle arcs theta and 2theta -->
+  <path d="M 533 165 A 28 28 0 0 0 529.2 151" fill="none" stroke="#b5523b" stroke-width="1.4"/>
+  <path d="M 545 165 A 40 40 0 0 0 525 130.4" fill="none" stroke="#2f5d8a" stroke-width="1.4"/>
+  <text x="537" y="159" font-size="12" fill="#b5523b">θ</text>
+  <text x="546" y="135" font-size="12" fill="#2f5d8a">2θ</text>
+  <text x="594" y="180" font-size="12" fill="#5f6b7a">(1,0)</text>
+  <text x="480" y="75" font-size="12" fill="#5f6b7a">(0,1)</text>
+  <text x="546" y="81" font-size="12" fill="#2f5d8a">(cos2θ, sin2θ)</text>
+  <text x="556" y="226" font-size="12" fill="#3c8c74">(sin2θ, −cos2θ)</text>
+</svg>
+
+<div class="box why">
+  <span class="label">推導：用「基底法」一秒寫出旋轉與鏡射矩陣，以及面積縮放公式為什麼是 $|\det(A)|$</span>
+  <p><strong>一、推導旋轉矩陣 $R(\theta)$：</strong>在單位圓上追蹤兩個基底向量逆時針旋轉 $\theta$ 後的位置：</p>
+  <ul>
+    <li>$\vec e_1=(1,0)$（原角度 $0^\circ$）逆時針轉 $\theta$，落在角度 $\theta$，坐標為 $(\cos\theta,\ \sin\theta)$ $\longrightarrow$ 這就是第 $1$ 行！</li>
+    <li>$\vec e_2=(0,1)$（原角度 $90^\circ$）逆時針轉 $\theta$，落在角度 $90^\circ+\theta$，由第 3 課和角公式得 $(\cos(90^\circ+\theta),\ \sin(90^\circ+\theta))=(-\sin\theta,\ \cos\theta)$ $\longrightarrow$ 這就是第 $2$ 行！</li>
+  </ul>
+  <p>兩行拼在一起立刻得到 $R(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$。對一般點 $P(r\cos\phi,r\sin\phi)$，乘上 $R(\theta)$ 後利用和角公式正好得到 $(r\cos(\phi+\theta),r\sin(\phi+\theta))$，完美吻合！</p>
+  <p><strong>二、推導鏡射矩陣 $M(\theta)$：</strong>對斜角 $\theta$ 的直線 $L$ 鏡射，一個角度為 $\phi$ 的向量會翻到角度 $2\theta-\phi$（因為翻過去前後兩角平均數正好是對稱軸角度 $\theta$）：</p>
+  <ul>
+    <li>$\vec e_1=(1,0)$（$\phi=0^\circ$）翻到角度 $2\theta$，坐標為 $(\cos2\theta,\ \sin2\theta)$ $\longrightarrow$ 第 $1$ 行。</li>
+    <li>$\vec e_2=(0,1)$（$\phi=90^\circ$）翻到角度 $2\theta-90^\circ$，坐標為 $(\cos(2\theta-90^\circ),\ \sin(2\theta-90^\circ))=(\sin2\theta,\ -\cos2\theta)$ $\longrightarrow$ 第 $2$ 行。</li>
+  </ul>
+  <p>拼起來就得到 $M(\theta)=\begin{pmatrix}\cos2\theta&\sin2\theta\\\sin2\theta&-\cos2\theta\end{pmatrix}$！</p>
+  <p><strong>三、為什麼面積縮放比等於 $|\det(A)|$？</strong>觀察上面的第一張 SVG 圖：原本的單位正方形由 $\vec e_1=(1,0)$ 與 $\vec e_2=(0,1)$ 張成，面積為 $1$。經過矩陣 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ 變換後，它變成由 $A\vec e_1=(a,c)$ 與 $A\vec e_2=(b,d)$ 兩向量張成的平行四邊形。由第 8 課〈向量的內積〉學過的平行四邊形面積公式，這個平行四邊形的面積正是 $|ad-bc|=|\det(A)|$！由於平面上任何封閉圖形都可以用極細小的正方形方格逼近，而線性變換對每一個小方格的面積都乘上相同的倍率 $|\det(A)|$，因此整個圖形的總面積也必然乘上 $|\det(A)|$！（此外，$\det(A)\gt 0$ 表示保持圖形的正反面定向，$\det(A)\lt 0$ 表示圖形被翻面了一次，而 $\det(A)=0$ 表示整個平面被壓扁成面積為 $0$ 的直線或一點。）</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 22（基本：旋轉、鏡射與變換的合成）</span>
+  (1) 求點 $P(2,2\sqrt3)$ 以原點為中心逆時針旋轉 $30^\circ$ 後的新坐標 $P'$。<br>
+  (2) 求點 $Q(2\sqrt3,2)$ 對直線 $L: y=\sqrt3 x$ 鏡射後的新坐標 $Q'$。<br>
+  (3) 將平面先沿 $x$ 軸方向伸縮 $2$ 倍（$y$ 軸不變），再以原點為中心逆時針旋轉 $90^\circ$，求合成後的變換矩陣；若次序顛倒（先旋轉再伸縮），結果是否相同？
+  <details><summary>看詳解</summary><div>
+    (1) 套用旋轉矩陣 $R(30^\circ)=\begin{pmatrix}\cos30^\circ&-\sin30^\circ\\\sin30^\circ&\cos30^\circ\end{pmatrix}=\begin{pmatrix}\frac{\sqrt3}{2}&-\frac12\\\frac12&\frac{\sqrt3}{2}\end{pmatrix}$：
+    $$\begin{pmatrix}x'\\y'\end{pmatrix}=\begin{pmatrix}\frac{\sqrt3}{2}&-\frac12\\\frac12&\frac{\sqrt3}{2}\end{pmatrix}\begin{pmatrix}2\\2\sqrt3\end{pmatrix}
+    =\begin{pmatrix}\sqrt3-\sqrt3\\ 1+3\end{pmatrix}=\begin{pmatrix}0\\4\end{pmatrix}.$$
+    故 $P'(0,4)$。（<strong>幾何驗算：</strong>$P(2,2\sqrt3)$ 距原點 $4$、角度 $60^\circ$，逆時針轉 $30^\circ$ 來到 $90^\circ$ 正 $y$ 軸上，正是 $(0,4)$！✔）<br>
+    (2) <strong>想法：</strong>先從斜率找出對稱軸的斜角 $\theta$！直線 $y=\sqrt3 x$ 的斜率 $\tan\theta=\sqrt3$，故 $\theta=60^\circ$，因此 $2\theta=120^\circ$。鏡射矩陣為
+    $$M(60^\circ)=\begin{pmatrix}\cos120^\circ&\sin120^\circ\\\sin120^\circ&-\cos120^\circ\end{pmatrix}
+    =\begin{pmatrix}-\frac12&\frac{\sqrt3}{2}\\\frac{\sqrt3}{2}&\frac12\end{pmatrix}.$$
+    計算 $Q'$：
+    $$\begin{pmatrix}x'\\y'\end{pmatrix}=\begin{pmatrix}-\frac12&\frac{\sqrt3}{2}\\\frac{\sqrt3}{2}&\frac12\end{pmatrix}\begin{pmatrix}2\sqrt3\\2\end{pmatrix}
+    =\begin{pmatrix}-\sqrt3+\sqrt3\\ 3+1\end{pmatrix}=\begin{pmatrix}0\\4\end{pmatrix}.$$
+    故 $Q'(0,4)$。（<strong>幾何驗算：</strong>$Q(2\sqrt3,2)$ 角度 $30^\circ$，對 $60^\circ$ 的軸翻轉過去落在 $2(60^\circ)-30^\circ=90^\circ$，距原點仍為 $4$，正是 $(0,4)$！✔）<br>
+    (3) 伸縮矩陣 $S=\begin{pmatrix}2&0\\0&1\end{pmatrix}$，旋轉矩陣 $R(90^\circ)=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$。
+    <ul>
+      <li><strong>先伸縮 $S$、再旋轉 $R(90^\circ)$：</strong>先做的放右邊，合成矩陣為
+      $$R(90^\circ)S=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\begin{pmatrix}2&0\\0&1\end{pmatrix}=\begin{pmatrix}0&-1\\2&0\end{pmatrix}.$$</li>
+      <li><strong>先旋轉 $R(90^\circ)$、再伸縮 $S$：</strong>合成矩陣為
+      $$SR(90^\circ)=\begin{pmatrix}2&0\\0&1\end{pmatrix}\begin{pmatrix}0&-1\\1&0\end{pmatrix}=\begin{pmatrix}0&-2\\1&0\end{pmatrix}.$$</li>
+    </ul>
+    兩者不相等！幾何上也很清楚：先沿 $x$ 軸拉長 $2$ 倍再轉 $90^\circ$，長邊會轉到 $y$ 軸方向；先轉 $90^\circ$ 再沿 $x$ 軸拉長 $2$ 倍，拉長的則是原本在 $y$ 軸上的邊。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 23（圖形與面積的線性變換）</span>
+  設線性變換矩陣 $A=\begin{pmatrix}2&1\\1&3\end{pmatrix}$。<br>
+  (1) 若 $\triangle ABC$ 的面積為 $6$，求經 $A$ 變換後的 $\triangle A'B'C'$ 面積。<br>
+  (2) 求直線 $L: x+2y=5$ 經 $A$ 變換後所得直線 $L'$ 的方程式。
+  <details><summary>看詳解</summary><div>
+    (1) 先算行列式：$\det(A)=2\cdot 3-1\cdot 1=5$。由面積縮放定理，
+    $$\text{面積}(\triangle A'B'C')=|\det(A)|\cdot\text{面積}(\triangle ABC)=5\times 6=30.$$
+    (2) <strong>想法（求變換後的曲線／直線方程式標準法）：</strong>設新圖形上的動點為 $(x',y')$，是由原圖形上的 $(x,y)$ 變換而來，即 $\begin{pmatrix}x'\\y'\end{pmatrix}=A\begin{pmatrix}x\\y\end{pmatrix}$。反解出舊坐標 $\begin{pmatrix}x\\y\end{pmatrix}=A^{-1}\begin{pmatrix}x'\\y'\end{pmatrix}$，再代回原方程式 $x+2y=5$ 即可！<br>
+    求反矩陣：$A^{-1}=\dfrac15\begin{pmatrix}3&-1\\-1&2\end{pmatrix}$，因此
+    $$\begin{pmatrix}x\\y\end{pmatrix}=\frac15\begin{pmatrix}3&-1\\-1&2\end{pmatrix}\begin{pmatrix}x'\\y'\end{pmatrix}
+    =\begin{pmatrix}\frac{3x'-y'}{5}\\[4pt]\frac{-x'+2y'}{5}\end{pmatrix}.$$
+    代入 $x+2y=5$：
+    $$\frac{3x'-y'}{5}+2\cdot\frac{-x'+2y'}{5}=5\implies (3x'-y')+(-2x'+4y')=25\implies x'+3y'=25.$$
+    去掉撇號，故直線 $L'$ 的方程式為 $x+3y=25$。<br>
+    <strong>另解（兩點驗算，僅限直線）：</strong>在 $L$ 上任取兩點 $P(5,0)$、$Q(1,2)$，變換後得 $P'=A\begin{pmatrix}5\\0\end{pmatrix}=(10,5)$、$Q'=A\begin{pmatrix}1\\2\end{pmatrix}=(4,7)$。過 $(10,5)$ 與 $(4,7)$ 的直線斜率為 $\dfrac{7-5}{4-10}=-\dfrac13$，方程式 $y-5=-\dfrac13(x-10)\implies x+3y=25$，完全一致！✔
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 24（進階：反求變換矩陣、兩次鏡射等於旋轉）</span>
+  (1) 已知線性變換矩陣 $A$ 將點 $(1,2)$ 映到 $(5,4)$，將點 $(2,3)$ 映到 $(8,7)$，求矩陣 $A$。<br>
+  (2) 證明：先對斜角 $\alpha$ 的直線 $L_1$ 鏡射、再對斜角 $\beta$ 的直線 $L_2$ 鏡射，其合成變換等於以原點為中心逆時針旋轉 $2(\beta-\alpha)$，即 $M(\beta)M(\alpha)=R(2(\beta-\alpha))$。
+  <details><summary>看詳解</summary><div>
+    (1) <strong>想法：</strong>把兩個點並列成一個 $2\times 2$ 矩陣，一次寫成矩陣方程式！
+    $$A\begin{pmatrix}1\\2\end{pmatrix}=\begin{pmatrix}5\\4\end{pmatrix},\quad A\begin{pmatrix}2\\3\end{pmatrix}=\begin{pmatrix}8\\7\end{pmatrix}
+    \quad\Longleftrightarrow\quad
+    A\begin{pmatrix}1&2\\2&3\end{pmatrix}=\begin{pmatrix}5&8\\4&7\end{pmatrix}.$$
+    記 $U=\begin{pmatrix}1&2\\2&3\end{pmatrix}$，$\det(U)=1\cdot 3-2\cdot 2=-1\ne 0$，故 $U^{-1}=\dfrac{1}{-1}\begin{pmatrix}3&-2\\-2&1\end{pmatrix}=\begin{pmatrix}-3&2\\2&-1\end{pmatrix}$。<br>
+    等式兩邊同時<strong>右乘</strong> $U^{-1}$：
+    $$A=\begin{pmatrix}5&8\\4&7\end{pmatrix}\begin{pmatrix}-3&2\\2&-1\end{pmatrix}
+    =\begin{pmatrix}-15+16&10-8\\-12+14&8-7\end{pmatrix}=\begin{pmatrix}1&2\\2&1\end{pmatrix}.$$
+    <strong>驗算：</strong>$A\begin{pmatrix}1\\2\end{pmatrix}=\begin{pmatrix}5\\4\end{pmatrix}$、$A\begin{pmatrix}2\\3\end{pmatrix}=\begin{pmatrix}8\\7\end{pmatrix}$。✔<br>
+    (2) 直接計算 $M(\beta)M(\alpha)$ 並搭配第 3 課的和差角公式：
+    $$\begin{aligned}
+    M(\beta)M(\alpha)&=\begin{pmatrix}\cos2\beta&\sin2\beta\\\sin2\beta&-\cos2\beta\end{pmatrix}\begin{pmatrix}\cos2\alpha&\sin2\alpha\\\sin2\alpha&-\cos2\alpha\end{pmatrix}\\
+    &=\begin{pmatrix}\cos2\beta\cos2\alpha+\sin2\beta\sin2\alpha & \cos2\beta\sin2\alpha-\sin2\beta\cos2\alpha\\ \sin2\beta\cos2\alpha-\cos2\beta\sin2\alpha & \sin2\beta\sin2\alpha+\cos2\beta\cos2\alpha\end{pmatrix}\\
+    &=\begin{pmatrix}\cos(2\beta-2\alpha) & -\sin(2\beta-2\alpha)\\ \sin(2\beta-2\alpha) & \cos(2\beta-2\alpha)\end{pmatrix}=R\big(2(\beta-\alpha)\big).
+    \end{aligned}$$
+    <strong>幾何直覺：</strong>鏡射一次會翻面（$\det=-1$），鏡射兩次翻回正面（$\det=(-1)(-1)=+1$），所以必是旋轉；而且旋轉角度正好是兩面鏡子夾角 $(\beta-\alpha)$ 的兩倍！（這也是萬花筒的原理。）
+  </div></details>
+</div>
+
+<!-- ===================== 八 ===================== -->
+<h2>八、轉移矩陣與馬可夫鏈</h2>
+<p>最後來看矩陣在機率與統計預測中的經典應用。假設某城市只有甲、乙兩家外送平台，根據長期統計：</p>
+<ul>
+  <li>本月使用甲平台的顧客，下個月有 $80\%$ 續用甲、$20\%$ 跳槽到乙；</li>
+  <li>本月使用乙平台的顧客，下個月有 $30\%$ 跳槽到甲、$70\%$ 續用乙。</li>
+</ul>
+<p>如果今年 1 月甲、乙市占率各為 $50\%$，那麼 2 月、3 月的市占率會變成多少？如果這個消費習慣一直維持下去，幾年之後，甲、乙的市占率會不會無限震盪，還是會漸漸停在某個固定的比例？把「流向比例」排成矩陣，整個演變過程就變成矩陣連乘！</p>
+
+<div class="box def">
+  <span class="label">定義　狀態矩陣、轉移矩陣與穩定狀態</span>
+  <ul>
+    <li><strong>狀態矩陣（機率行向量）</strong>：一個 $n\times 1$ 行矩陣 $X_k=\begin{pmatrix}x_1\\x_2\\\vdots\\x_n\end{pmatrix}$，若每個元素皆大於等於 $0$ 且總和為 $1$（$x_i\ge 0,\ \sum_{i=1}^n x_i=1$），就用來表示第 $k$ 期各狀態所占的比例（或機率）。</li>
+    <li><strong>轉移矩陣（馬可夫矩陣）</strong>：一個 $n\times n$ 方陣 $A=(a_{ij})$，若滿足以下兩個條件，稱為<strong>轉移矩陣</strong>：
+      <ol>
+        <li>每一個元素皆在 $0$ 與 $1$ 之間：$0\le a_{ij}\le 1$；</li>
+        <li><strong>每一行的元素總和皆為 $1$</strong>：對所有 $j=1,\dots,n$，有 $\displaystyle\sum_{i=1}^n a_{ij}=1$。</li>
+      </ol>
+      其中 $a_{ij}$ 表示「<strong>原本在第 $j$ 狀態，下一期轉移到第 $i$ 狀態的機率</strong>」。口訣：「<strong>行是來源（從哪來），列是去向（到哪去）</strong>」。
+    </li>
+    <li><strong>馬可夫鏈的遞推關係</strong>：若初始狀態為 $X_0$，經過一次轉移變成 $X_1=AX_0$，經過 $n$ 次轉移變成
+    $$X_n=A^nX_0.$$</li>
+    <li><strong>穩定狀態</strong>：若存在狀態矩陣 $X$（各分量 $\ge 0$ 且總和為 $1$）滿足
+    $$AX=X,$$
+    也就是再轉移一次分布也不會改變，則稱 $X$ 為此轉移矩陣的<strong>穩定狀態</strong>。</li>
+  </ul>
+</div>
+
+<svg width="660" height="230" viewBox="0 0 660 230" role="img" aria-label="甲乙兩家外送平台的狀態轉移圖與對應的 2 乘 2 轉移矩陣：甲留甲 0.8、甲轉乙 0.2（第一行和為 1）；乙轉甲 0.3、乙留乙 0.7（第二行和為 1）">
+  <defs>
+    <marker id="arrT8" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1 L8,4.5 L0,8 Z" fill="#2f5d8a"/></marker>
+    <marker id="arrTR8" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1 L8,4.5 L0,8 Z" fill="#b5523b"/></marker>
+  </defs>
+  <!-- Left: State diagram -->
+  <text x="215" y="24" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="600">狀態轉移圖</text>
+  <circle cx="125" cy="115" r="30" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="2"/>
+  <text x="125" y="121" font-size="17" text-anchor="middle" fill="#1f2933" font-weight="700">甲</text>
+  <circle cx="305" cy="115" r="30" fill="#eef7f4" stroke="#3c8c74" stroke-width="2"/>
+  <text x="305" y="121" font-size="17" text-anchor="middle" fill="#1f2933" font-weight="700">乙</text>
+  <!-- Self loops -->
+  <path d="M 100 98 C 46 62 46 168 98 134" fill="none" stroke="#2f5d8a" stroke-width="2" marker-end="url(#arrT8)"/>
+  <text x="42" y="120" font-size="14" text-anchor="middle" fill="#2f5d8a" font-weight="600">0.8</text>
+  <path d="M 330 98 C 384 62 384 168 332 134" fill="none" stroke="#2f5d8a" stroke-width="2" marker-end="url(#arrT8)"/>
+  <text x="388" y="120" font-size="14" text-anchor="middle" fill="#2f5d8a" font-weight="600">0.7</text>
+  <!-- Cross arrows -->
+  <path d="M 151 99 Q 215 58 278 98" fill="none" stroke="#b5523b" stroke-width="2" marker-end="url(#arrTR8)"/>
+  <text x="215" y="68" font-size="14" text-anchor="middle" fill="#b5523b" font-weight="600">甲→乙：0.2</text>
+  <path d="M 279 131 Q 215 172 152 132" fill="none" stroke="#b5523b" stroke-width="2" marker-end="url(#arrTR8)"/>
+  <text x="215" y="180" font-size="14" text-anchor="middle" fill="#b5523b" font-weight="600">乙→甲：0.3</text>
+
+  <!-- Right: Matrix table -->
+  <text x="560" y="24" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="600">轉移矩陣 A</text>
+  <text x="525" y="56" font-size="13" text-anchor="middle" fill="#5f6b7a">本期甲</text>
+  <text x="595" y="56" font-size="13" text-anchor="middle" fill="#5f6b7a">本期乙</text>
+  <text x="458" y="102" font-size="13" text-anchor="middle" fill="#5f6b7a">下期甲</text>
+  <text x="458" y="152" font-size="13" text-anchor="middle" fill="#5f6b7a">下期乙</text>
+  <rect x="490" y="70" width="140" height="104" fill="#fff" stroke="#2f5d8a" stroke-width="1.6"/>
+  <line x1="560" y1="70" x2="560" y2="174" stroke="#e4e1d8" stroke-width="1.2"/>
+  <line x1="490" y1="122" x2="630" y2="122" stroke="#e4e1d8" stroke-width="1.2"/>
+  <g font-size="16" text-anchor="middle" fill="#1f2933">
+    <text x="525" y="102" fill="#2f5d8a" font-weight="600">0.8</text>
+    <text x="595" y="102" fill="#b5523b" font-weight="600">0.3</text>
+    <text x="525" y="152" fill="#b5523b" font-weight="600">0.2</text>
+    <text x="595" y="152" fill="#2f5d8a" font-weight="600">0.7</text>
+  </g>
+  <text x="525" y="198" font-size="13" text-anchor="middle" fill="#3c8c74">行和 = 1</text>
+  <text x="595" y="198" font-size="13" text-anchor="middle" fill="#3c8c74">行和 = 1</text>
+</svg>
+
+<div class="box thm">
+  <span class="label">性質　轉移矩陣的封閉性與二階穩定狀態公式</span>
+  <ul>
+    <li><strong>乘積封閉性</strong>：若 $A,B$ 皆為同階轉移矩陣，則 $AB$ 仍是轉移矩陣；特別地，對任意正整數 $n$，$A^n$ 仍是轉移矩陣（代表經過 $n$ 期後的轉移機率矩陣）。</li>
+    <li><strong>二階轉移矩陣的收斂與穩定狀態</strong>：設二階轉移矩陣為
+    $$A=\begin{pmatrix}1-p & q\\ p & 1-q\end{pmatrix}\quad (0\lt p\lt 1,\ 0\lt q\lt 1).$$
+    則無論初始狀態 $X_0$ 為何，隨著期數 $n\to\infty$，狀態 $X_n=A^nX_0$ 必收斂到唯一的穩定狀態
+    $$X=\begin{pmatrix}\dfrac{q}{p+q}\\[8pt]\dfrac{p}{p+q}\end{pmatrix}.$$
+    （記憶法：進來甲的比例是 $q$、離開甲的比例是 $p$，穩定時「流出＝流入」，即 $px=qy\implies x:y=q:p$！）</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼「每行總和是 $1$」才能守恆總比例？為什麼最後一定收斂、且跟一開始無關？</span>
+  <p><strong>一、為什麼是「行和 $=1$」而不是「列和 $=1$」？</strong>因為我們把狀態寫成行向量 $X_0=\begin{pmatrix}x_0\\y_0\end{pmatrix}$（$x_0+y_0=1$），乘上 $A=\begin{pmatrix}1-p&q\\p&1-q\end{pmatrix}$ 得到
+  $$X_1=AX_0=\begin{pmatrix}(1-p)x_0+qy_0\\ px_0+(1-q)y_0\end{pmatrix}.$$
+  把 $X_1$ 的兩個分量加起來：
+  $$\big[(1-p)+p\big]x_0+\big[q+(1-q)\big]y_0 = 1\cdot x_0+1\cdot y_0 = x_0+y_0 = 1.$$
+  看到了嗎？$x_0$ 的係數正好是<strong>第 $1$ 行的總和</strong>，$y_0$ 的係數正好是<strong>第 $2$ 行的總和</strong>！只有當每一行總和都等於 $1$ 時，原本總和為 $1$ 的狀態矩陣，轉移之後總和才會保證仍然是 $1$（代表人口或總機率不憑空增加也不會消失）。</p>
+  <p><strong>二、為什麼長期一定收斂到同一個穩定狀態？</strong>利用 $y_n=1-x_n$，寫出甲平台第 $n+1$ 期的市占率遞迴式：
+  $$x_{n+1}=(1-p)x_n+q(1-x_n)=(1-p-q)x_n+q.$$
+  設穩定值 $x^*=\dfrac{q}{p+q}$，它滿足 $x^*=(1-p-q)x^*+q$。兩式相減：
+  $$x_{n+1}-x^*=(1-p-q)(x_n-x^*).$$
+  這是一個公比為 $r=1-p-q$ 的<strong>等比數列</strong>！因此
+  $$x_n-x^*=(1-p-q)^n(x_0-x^*).$$
+  因為 $0\lt p\lt 1$ 且 $0\lt q\lt 1$，所以 $-1\lt 1-p-q\lt 1$，即 $|1-p-q|\lt 1$。當 $n\to\infty$ 時，$(1-p-q)^n\to 0$，初始差距 $(x_0-x^*)$ 被完全抹平！所以無論 1 月的初始市占率是 $(0.5,0.5)$ 還是 $(1,0)$，長期下來都會穩定在 $x^*=\dfrac{q}{p+q}$。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 25（基本：外送平台的多期市占率與穩定狀態）</span>
+  承開頭的外送平台問題：本月用甲者下月 $80\%$ 留甲、$20\%$ 轉乙；本月用乙者下月 $30\%$ 轉甲、$70\%$ 留乙。設 1 月（第 $0$ 期）甲、乙市占率各為 $50\%$。<br>
+  (1) 寫出轉移矩陣 $A$ 與初始狀態矩陣 $X_0$。<br>
+  (2) 求 2 月（$X_1$）與 3 月（$X_2$）的市占率。<br>
+  (3) 求長期的穩定市占率。
+  <details><summary>看詳解</summary><div>
+    (1) 牢記「行是來源、列是去向」：第 $1$ 行放從甲出發的流向 $\begin{pmatrix}0.8\\0.2\end{pmatrix}$，第 $2$ 行放從乙出發的流向 $\begin{pmatrix}0.3\\0.7\end{pmatrix}$：
+    $$A=\begin{pmatrix}0.8&0.3\\0.2&0.7\end{pmatrix},\qquad X_0=\begin{pmatrix}0.5\\0.5\end{pmatrix}.$$
+    檢查：$A$ 每元素介於 $0$ 與 $1$，兩行和分別為 $0.8+0.2=1$、$0.3+0.7=1$，確為轉移矩陣。✔<br>
+    (2) 依序左乘 $A$：
+    $$X_1=AX_0=\begin{pmatrix}0.8&0.3\\0.2&0.7\end{pmatrix}\begin{pmatrix}0.5\\0.5\end{pmatrix}
+    =\begin{pmatrix}0.4+0.15\\0.1+0.35\end{pmatrix}=\begin{pmatrix}0.55\\0.45\end{pmatrix}.$$
+    $$X_2=AX_1=\begin{pmatrix}0.8&0.3\\0.2&0.7\end{pmatrix}\begin{pmatrix}0.55\\0.45\end{pmatrix}
+    =\begin{pmatrix}0.44+0.135\\0.11+0.315\end{pmatrix}=\begin{pmatrix}0.575\\0.425\end{pmatrix}.$$
+    故 2 月為甲 $55\%$、乙 $45\%$；3 月為甲 $57.5\%$、乙 $42.5\%$。（驗算兩者總和都是 $100\%$。✔）<br>
+    (3) <strong>想法：</strong>設穩定狀態 $X=\begin{pmatrix}x\\y\end{pmatrix}$，解 $AX=X$ 並搭配總和條件 $x+y=1$：
+    $$\begin{pmatrix}0.8&0.3\\0.2&0.7\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}x\\y\end{pmatrix}
+    \Longrightarrow\begin{cases}0.8x+0.3y=x\\ 0.2x+0.7y=y\end{cases}\Longrightarrow 0.2x=0.3y\implies 2x=3y.$$
+    （注意 $AX=X$ 的兩條方程式一定是等價的，必須搭配 $x+y=1$ 才能解出唯一值！）<br>
+    將 $y=\dfrac23 x$ 代入 $x+y=1$ 得 $\dfrac53 x=1\Rightarrow x=\dfrac35=60\%$、$y=\dfrac25=40\%$。<br>
+    故長期穩定市占率為甲 $60\%$、乙 $40\%$。（觀察 $0.5\to 0.55\to 0.575\to\cdots\to 0.6$，確實一步步逼近 $60\%$！✔）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 26（進階：三狀態轉移矩陣與穩定狀態）</span>
+  某校學生每天中午可在 A（熱食部）、B（合作社）、C（訂便當）三處擇一用餐，每日選擇規律如下：
+  <ul>
+    <li>今天在 A，明天有 $\dfrac12$ 續選 A、$\dfrac12$ 改選 B；</li>
+    <li>今天在 B，明天有 $\dfrac14$ 改選 A、$\dfrac12$ 續選 B、$\dfrac14$ 改選 C；</li>
+    <li>今天在 C，明天有 $\dfrac12$ 改選 B、$\dfrac12$ 續選 C。</li>
+  </ul>
+  (1) 寫出 $3\times 3$ 轉移矩陣 $A$。<br>
+  (2) 若第一天全校都在 A 用餐，求第二天、第三天在 A、B、C 用餐的比例。<br>
+  (3) 求長期的穩定狀態 $X=\begin{pmatrix}x\\y\\z\end{pmatrix}$。
+  <details><summary>看詳解</summary><div>
+    (1) 依「行是今天、列是明天」逐行填入（沒有提到的流向機率為 $0$）：
+    $$A=\begin{pmatrix}\frac12 & \frac14 & 0\\[4pt] \frac12 & \frac12 & \frac12\\[4pt] 0 & \frac14 & \frac12\end{pmatrix}.$$
+    檢查三行和：$\frac12+\frac12+0=1$、$\frac14+\frac12+\frac14=1$、$0+\frac12+\frac12=1$，全都是 $1$。✔<br>
+    (2) 第一天狀態 $X_0=\begin{pmatrix}1\\0\\0\end{pmatrix}$：
+    $$X_1=AX_0=\begin{pmatrix}\frac12\\[3pt]\frac12\\[3pt]0\end{pmatrix},\qquad
+    X_2=AX_1=\begin{pmatrix}\frac12 & \frac14 & 0\\[3pt] \frac12 & \frac12 & \frac12\\[3pt] 0 & \frac14 & \frac12\end{pmatrix}\begin{pmatrix}\frac12\\[3pt]\frac12\\[3pt]0\end{pmatrix}
+    =\begin{pmatrix}\frac14+\frac18\\[3pt]\frac14+\frac14\\[3pt]0+\frac18\end{pmatrix}=\begin{pmatrix}\frac38\\[3pt]\frac12\\[3pt]\frac18\end{pmatrix}.$$
+    故第二天為 A 占 $\dfrac12$、B 占 $\dfrac12$、C 占 $0$；第三天為 A 占 $\dfrac38$、B 占 $\dfrac12$、C 占 $\dfrac18$。<br>
+    (3) 解 $AX=X$ 與 $x+y+z=1$：
+    $$\begin{cases}\frac12 x+\frac14 y=x\\[4pt] \frac12 x+\frac12 y+\frac12 z=y\\[4pt] \frac14 y+\frac12 z=z\end{cases}
+    \Longrightarrow\begin{cases}\frac14 y=\frac12 x\implies y=2x\\ \frac14 y=\frac12 z\implies y=2z\end{cases}$$
+    （中間一式可由第 $1$、$3$ 式推出，所以三式聯立其實只有兩個獨立條件！）<br>
+    由此得 $z=x$、$y=2x$，代入 $x+y+z=1$：
+    $$x+2x+x=1\implies 4x=1\implies x=\frac14,\quad y=\frac12,\quad z=\frac14.$$
+    故長期穩定狀態為 $X=\begin{pmatrix}\frac14\\[3pt]\frac12\\[3pt]\frac14\end{pmatrix}$，即 A 占 $25\%$、B 占 $50\%$、C 占 $25\%$。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🔭 延伸三：凱萊–漢密頓定理（Cayley–Hamilton）快速降次求 $A^n$</span>
+  <p>回頭看看第四節的例題 12：矩陣 $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ 竟然滿足 $A^2-4A+3I=O$！這絕非巧合。對<strong>任何</strong>二階方陣 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$，定義其<strong>特徵多項式</strong>為
+  $$f(\lambda)=\det(\lambda I-A)=\begin{vmatrix}\lambda-a&-b\\-c&\lambda-d\end{vmatrix}=\lambda^2-(a+d)\lambda+(ad-bc),$$
+  其中 $a+d$ 稱為主對角線和（跡，trace），$ad-bc=\det(A)$。<strong>凱萊–漢密頓定理</strong>保證：把矩陣 $A$ 本身代回它自己的特徵多項式，永遠等於零矩陣！
+  $$A^2-(a+d)A+(ad-bc)I=O.$$
+  （讀者可以像例題 12 那樣把 $A^2$ 乘開，逐格驗證這條恆等式對所有 $a,b,c,d$ 都成立！）</p>
+  <p><strong>威力示範：</strong>已知 $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$，不用對角化，直接用多項式除法求 $A^{10}$！</p>
+  <details><summary>看詳解</summary><div>
+    <strong>步驟 1：寫出特徵方程式。</strong>$a+d=4$、$\det(A)=4-1=3$，故 $A^2-4A+3I=O$。<br>
+    <strong>步驟 2：用餘式定理做多項式除法。</strong>設 $x^{10}$ 除以 $x^2-4x+3=(x-1)(x-3)$ 的商式為 $Q(x)$、餘式為一次式 $px+q$：
+    $$x^{10}=(x-1)(x-3)Q(x)+px+q.$$
+    分別代入 $x=1$ 與 $x=3$：
+    $$\begin{cases}1=p+q\\ 3^{10}=3p+q\end{cases}
+    \Longrightarrow 2p=3^{10}-1\implies p=\frac{3^{10}-1}{2}=\frac{59049-1}{2}=29524,$$
+    $$q=1-p=1-29524=-29523.$$
+    <strong>步驟 3：把 $x$ 換成矩陣 $A$！</strong>因為 $A^2-4A+3I=O$，商式那一整項瞬間歸零，只剩下餘式：
+    $$A^{10}=pA+qI=29524\begin{pmatrix}2&1\\1&2\end{pmatrix}-29523\begin{pmatrix}1&0\\0&1\end{pmatrix}
+    =\begin{pmatrix}59048-29523 & 29524\\ 29524 & 59048-29523\end{pmatrix}
+    =\begin{pmatrix}29525&29524\\29524&29525\end{pmatrix}.$$
+    原本要乘十次的矩陣乘法，三行就秒殺！這也是競賽與大學線性代數裡「特徵值與多項式降次」的入門絕技。
+  </div></details>
+</div>
+
+<!-- ===================== 九 ===================== -->
+<h2>九、常見錯誤</h2>
+<p>矩陣的運算看起來很像普通代數，所以最容易「憑直覺」套用實數的規則。下面整理這一課最常見的錯誤，每一項都說明錯在哪裡，以及正確的做法。</p>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>錯誤 1：把 $a_{ij}$ 的「列」和「行」讀反，或把型別 $m\times n$ 寫成「行乘列」。</strong>
+      <br>錯在哪：下標與型別的順序都是「<strong>先列、後行</strong>」。$a_{23}$ 是第 $2$ 列、第 $3$ 行，不是第 $2$ 行第 $3$ 列；$2\times3$ 矩陣有 $2$ 列、$3$ 行。
+      <br>正確做法：看到下標或型別，先唸「列」再唸「行」。例如 $\begin{pmatrix}1&-2&3\\0&4&5\end{pmatrix}$ 是 $2\times3$ 矩陣，$a_{23}=5$。</li>
+    <li><strong>錯誤 2：不同型的矩陣也硬要相加，或把加法寫成「型別不同補 $0$」。</strong>
+      <br>錯在哪：加法是逐位定義的，型別不同時有的位置根本找不到對應元素，所以<strong>沒有定義</strong>。
+      <br>正確做法：先檢查兩個矩陣的列數、行數是否都相同；不同型就寫「無法相加」。</li>
+    <li><strong>錯誤 3：把矩陣乘法當成「對應位置相乘」。</strong>
+      <br>錯在哪：矩陣乘法是「左矩陣的<strong>一列</strong>」乘「右矩陣的<strong>一行</strong>」再相加。例如 $\begin{pmatrix}1&2\\3&4\end{pmatrix}\begin{pmatrix}2&-1\\0&5\end{pmatrix}$ 的左上角是 $1\cdot2+2\cdot0=2$，不是 $1\cdot2=2$ 這種「單格對單格」（兩者碰巧相同，但右下角 $3\cdot(-1)+4\cdot5=17$，絕不是 $4\cdot5=20$）。
+      <br>正確做法：逐格寫出「第 $i$ 列 × 第 $j$ 行」的內積，並先檢查「左矩陣行數 $=$ 右矩陣列數」。</li>
+    <li><strong>錯誤 4：以為 $AB=BA$，進而使用 $(A+B)^2=A^2+2AB+B^2$、$(AB)^2=A^2B^2$。</strong>
+      <br>錯在哪：矩陣乘法一般<strong>不交換</strong>。取 $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$、$B=\begin{pmatrix}2&-1\\0&5\end{pmatrix}$，$AB=\begin{pmatrix}2&9\\6&17\end{pmatrix}\ne\begin{pmatrix}-1&0\\15&20\end{pmatrix}=BA$。
+      <br>正確做法：$(A+B)^2=A^2+AB+BA+B^2$、$(AB)^2=ABAB$；只有在已知 $AB=BA$ 時才能合併。</li>
+    <li><strong>錯誤 5：用「消去律」或「零因子律」：由 $AB=AC$ 推出 $B=C$，由 $AB=O$ 推出 $A=O$ 或 $B=O$。</strong>
+      <br>錯在哪：矩陣可以有零因子。例如 $\begin{pmatrix}0&1\\0&0\end{pmatrix}\begin{pmatrix}0&1\\0&0\end{pmatrix}=O$，但這個矩陣不是 $O$；$\begin{pmatrix}1&0\\0&0\end{pmatrix}\begin{pmatrix}0&0\\0&1\end{pmatrix}=O$ 也是。
+      <br>正確做法：只有當 $A$ <strong>可逆</strong>（$\det A\ne0$）時，才能在 $AB=AC$ 兩邊左乘 $A^{-1}$ 得 $B=C$。</li>
+    <li><strong>錯誤 6：轉置與反矩陣的乘積不顛倒順序：$(AB)^T=A^TB^T$、$(AB)^{-1}=A^{-1}B^{-1}$。</strong>
+      <br>錯在哪：例題 14 已算出 $A^TB^T\ne(AB)^T$。「先穿襪再穿鞋」的還原是「先脫鞋再脫襪」。
+      <br>正確做法：$(AB)^T=B^TA^T$、$(AB)^{-1}=B^{-1}A^{-1}$，順序一定要顛倒（三個矩陣也一樣：$(ABC)^{-1}=C^{-1}B^{-1}A^{-1}$）。</li>
+    <li><strong>錯誤 7：行列式的運算亂套：$\det(kA)=k\det A$、$\det(A+B)=\det A+\det B$。</strong>
+      <br>錯在哪：二階方陣有兩列，每列都提出一個 $k$，所以 $\det(kA)=k^2\det A$（例如 $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$，$\det A=-2$，$\det(2A)=\begin{vmatrix}2&4\\6&8\end{vmatrix}=-8=4\cdot(-2)$）。另外 $\det(I+I)=\det(2I)=4$，但 $\det I+\det I=2$，所以加法不能拆。
+      <br>正確做法：行列式只對「乘法」友善：$\det(AB)=\det A\cdot\det B$。</li>
+    <li><strong>錯誤 8：解矩陣方程式時左右乘搞混：由 $XA=B$ 寫成 $X=A^{-1}B$。</strong>
+      <br>錯在哪：$A$ 在 $X$ 的右邊，必須兩邊「右乘」$A^{-1}$ 才能消掉：$XAA^{-1}=BA^{-1}$。例題 20 中 $X=A^{-1}B$ 與 $Y=BA^{-1}$ 的結果不同。
+      <br>正確做法：「$A$ 在哪一邊，就從哪一邊乘 $A^{-1}$」，並且等號兩邊要<strong>同一邊</strong>乘。</li>
+    <li><strong>錯誤 9：基本列運算違規：把某列乘以 $0$、或做 $R_1+R_2\to R_1$ 的同時又更動 $R_2$ 卻沒有記錄。</strong>
+      <br>錯在哪：乘以 $0$ 會讓方程式消失，無法還原，解集合可能變大；同時改兩列容易讓步驟無法追蹤，出現抄錯。
+      <br>正確做法：每一步只做三種基本列運算之一，用 $kR_i\to R_i$（$k\ne0$）、$R_i+kR_j\to R_i$、$R_i\leftrightarrow R_j$ 明確標出；最後把解代回原方程式驗算。</li>
+    <li><strong>錯誤 10：旋轉矩陣、鏡射矩陣的方向與角度搞錯。</strong>
+      <br>錯在哪：$R(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$ 是<strong>逆時針</strong>旋轉；順時針旋轉 $\theta$ 要用 $R(-\theta)$。鏡射矩陣用的是 $2\theta$（$\theta$ 是對稱軸的斜角），不是 $\theta$。
+      <br>正確做法：用「基底法」現場推：第 $1$ 行是 $(1,0)$ 的像，第 $2$ 行是 $(0,1)$ 的像；對 $y=\sqrt3x$ 鏡射時，先由 $\tan\theta=\sqrt3$ 得 $\theta=60^\circ$，再代入 $2\theta=120^\circ$。</li>
+    <li><strong>錯誤 11：轉移矩陣的「行／列」方向弄反，或忘了檢查每行總和為 $1$。</strong>
+      <br>錯在哪：本講義定義 $a_{ij}$ 是「從第 $j$ 狀態轉到第 $i$ 狀態」的機率，所以<strong>同一個來源（同一行）的去向機率加起來要是 $1$</strong>；若寫成「每列和為 $1$」，則 $X_{n+1}=AX_n$ 的總和就不會守恆。
+      <br>正確做法：先寫「來源 → 去向」的機率，把同一來源的一組機率直直排成一行；做完檢查每行和是否為 $1$，狀態矩陣的總和是否仍為 $1$。</li>
+    <li><strong>錯誤 12：用 $\det A\ne0$ 判斷「增廣矩陣」的解，或在含參數題直接除以可能為 $0$ 的數。</strong>
+      <br>錯在哪：$\det$ 只適用於方陣；含參數（如例題 18）時若直接對 $k-4$ 做除法，會漏掉 $k=4$ 的特殊情況，而恰好最重要的「無解」與「無限多解」就發生在這裡。
+      <br>正確做法：先用列運算把參數都趕到最後一列，再對 $(k-4)z=m-7$ 這種式子<strong>分「係數是否為 $0$」</strong>討論。</li>
+  </ul>
+</div>
+
+<!-- ===================== 十 ===================== -->
+<h2>十、隨堂練習</h2>
+<p>下面的題目與前面的例題搭配：第 1–3 題對應第一至四節，第 4 題對應第五節，第 5、9 題對應第六節，第 6、8 題對應第七節，第 7 題對應第八節。先自己算，再打開答案核對。</p>
+<ol class="practice">
+  <li>設 $A=\begin{pmatrix}1&-2&3\\0&4&5\end{pmatrix}$。(1) 寫出 $A$ 的型別；(2) 求 $a_{23}$；(3) 寫出 $A^T$ 及其型別。<div class="answer-space"></div></li>
+  <li>設 $A=\begin{pmatrix}2&-1\\3&0\end{pmatrix}$、$B=\begin{pmatrix}1&4\\-2&5\end{pmatrix}$，求 $2A-3B$。<div class="answer-space"></div></li>
+  <li>設 $A=\begin{pmatrix}1&2\\0&3\end{pmatrix}$、$B=\begin{pmatrix}4&0\\1&-1\end{pmatrix}$，求 $AB$ 與 $BA$，並判斷是否相等。<div class="answer-space"></div></li>
+  <li>用增廣矩陣與基本列運算解 $\begin{cases}x+y+z=6\\ 2x-y+z=3\\ x+2y-z=2\end{cases}$。<div class="answer-space"></div></li>
+  <li>設 $A=\begin{pmatrix}5&3\\3&2\end{pmatrix}$。(1) 求 $\det A$ 與 $A^{-1}$；(2) 利用 $A^{-1}$ 解 $\begin{cases}5x+3y=1\\ 3x+2y=1.\end{cases}$<div class="answer-space"></div></li>
+  <li>求點 $P(4,0)$ 以原點為中心逆時針旋轉 $120^\circ$ 後的坐標。<div class="answer-space"></div></li>
+  <li>某城市兩家超商，每月顧客流動如下：本月在甲的顧客，下月 $90\%$ 留在甲、$10\%$ 轉乙；本月在乙的顧客，下月 $20\%$ 轉甲、$80\%$ 留乙。若本月甲、乙市占率為 $60\%$、$40\%$，求下個月與下下個月的市占率，以及長期的穩定市占率。<div class="answer-space"></div></li>
+  <li>設 $A=\begin{pmatrix}3&1\\2&2\end{pmatrix}$。若 $\triangle PQR$ 面積為 $5$，求經 $A$ 變換後的面積。<div class="answer-space"></div></li>
+  <li>設 $C=\begin{pmatrix}k&2\\3&k+1\end{pmatrix}$ 沒有反矩陣，求實數 $k$。<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案</summary><div>
+  1. (1) $2\times3$（$2$ 列 $3$ 行）。(2) $a_{23}=5$（第 $2$ 列第 $3$ 行）。(3) $A^T=\begin{pmatrix}1&0\\-2&4\\3&5\end{pmatrix}$，型別 $3\times2$。<br>
+  2. $2A=\begin{pmatrix}4&-2\\6&0\end{pmatrix}$，$3B=\begin{pmatrix}3&12\\-6&15\end{pmatrix}$，所以 $2A-3B=\begin{pmatrix}1&-14\\12&-15\end{pmatrix}$。<br>
+  3. $AB=\begin{pmatrix}1\cdot4+2\cdot1&1\cdot0+2\cdot(-1)\\0\cdot4+3\cdot1&0\cdot0+3\cdot(-1)\end{pmatrix}=\begin{pmatrix}6&-2\\3&-3\end{pmatrix}$；$BA=\begin{pmatrix}4\cdot1+0&4\cdot2+0\\1\cdot1+(-1)\cdot0&1\cdot2+(-1)\cdot3\end{pmatrix}=\begin{pmatrix}4&8\\1&-1\end{pmatrix}$。兩者不相等。<br>
+  4. 增廣矩陣 $\left(\begin{array}{ccc|c}1&1&1&6\\2&-1&1&3\\1&2&-1&2\end{array}\right)$。$R_2-2R_1\to R_2$、$R_3-R_1\to R_3$ 得 $\left(\begin{array}{ccc|c}1&1&1&6\\0&-3&-1&-9\\0&1&-2&-4\end{array}\right)$；互換 $R_2,R_3$ 後作 $R_3+3R_2\to R_3$，得第 $3$ 列 $(0,0,-7\mid-21)$，故 $z=3$；回代 $y-2\cdot3=-4\Rightarrow y=2$；$x=6-2-3=1$。答 $(x,y,z)=(1,2,3)$（代回原式：$1+2+3=6$、$2-2+3=3$、$1+4-3=2$ ✔）。<br>
+  5. (1) $\det A=5\cdot2-3\cdot3=1$，$A^{-1}=\begin{pmatrix}2&-3\\-3&5\end{pmatrix}$。(2) $\begin{pmatrix}x\\y\end{pmatrix}=A^{-1}\begin{pmatrix}1\\1\end{pmatrix}=\begin{pmatrix}2-3\\-3+5\end{pmatrix}=\begin{pmatrix}-1\\2\end{pmatrix}$，即 $x=-1,\ y=2$（驗算：$-5+6=1$、$-3+4=1$ ✔）。<br>
+  6. $R(120^\circ)=\begin{pmatrix}-\frac12&-\frac{\sqrt3}{2}\\\frac{\sqrt3}{2}&-\frac12\end{pmatrix}$，$P'=R(120^\circ)\begin{pmatrix}4\\0\end{pmatrix}=\begin{pmatrix}-2\\2\sqrt3\end{pmatrix}$，即 $P'(-2,2\sqrt3)$（驗算：距原點 $\sqrt{4+12}=4$，角度 $120^\circ$ ✔）。<br>
+  7. 轉移矩陣 $A=\begin{pmatrix}0.9&0.2\\0.1&0.8\end{pmatrix}$（行和 $0.9+0.1=1$、$0.2+0.8=1$），$X_0=\begin{pmatrix}0.6\\0.4\end{pmatrix}$。$X_1=\begin{pmatrix}0.54+0.08\\0.06+0.32\end{pmatrix}=\begin{pmatrix}0.62\\0.38\end{pmatrix}$；$X_2=\begin{pmatrix}0.558+0.076\\0.062+0.304\end{pmatrix}=\begin{pmatrix}0.634\\0.366\end{pmatrix}$。穩定狀態：$0.9x+0.2y=x\Rightarrow 0.2y=0.1x\Rightarrow x=2y$，配合 $x+y=1$ 得 $x=\frac23,\ y=\frac13$。（也可用公式 $p=0.1,q=0.2$：$x=\frac{q}{p+q}=\frac23$。）<br>
+  8. $\det A=3\cdot2-1\cdot2=4$，面積變為 $|4|\times5=20$。<br>
+  9. $\det C=k(k+1)-6=k^2+k-6=(k+3)(k-2)=0$，故 $k=2$ 或 $k=-3$。
+</div></details>
+
+<!-- ===================== 十一 ===================== -->
+<h2>十一、課後習題</h2>
+<h3>基礎題</h3>
+<ol class="practice">
+  <li>已知 $2\begin{pmatrix}a&1\\0&b\end{pmatrix}+\begin{pmatrix}3&c\\d&-1\end{pmatrix}=\begin{pmatrix}7&5\\-2&9\end{pmatrix}$，求 $a,b,c,d$。</li>
+  <li>設 $P=\begin{pmatrix}2&0&1\\1&3&-1\end{pmatrix}$、$Q=\begin{pmatrix}1&2\\0&-1\\4&3\end{pmatrix}$。求 $PQ$，並說明 $QP$ 是否有定義、型別為何。</li>
+  <li>設 $A=\begin{pmatrix}1&0\\2&1\end{pmatrix}$。算出 $A^2,A^3$，猜出 $A^n$，並求 $A^{50}$。</li>
+  <li>用高斯消去法解 $\begin{cases}x-y+z=2\\ 2x+y-z=1\\ x+2y+3z=4.\end{cases}$</li>
+  <li>設 $A=\begin{pmatrix}4&3\\3&2\end{pmatrix}$。求 $A^{-1}$，並解 $\begin{cases}4x+3y=5\\ 3x+2y=4.\end{cases}$</li>
+</ol>
+<h3>進階題</h3>
+<ol class="practice" start="6">
+  <li>討論聯立方程組 $\begin{cases}x+y+z=1\\ x+2y+3z=2\\ x+3y+az=b\end{cases}$ 在實數 $a,b$ 為何值時有唯一解、無限多組解、無解；有無限多組解時求通解。</li>
+  <li>設 $A=\begin{pmatrix}2&1\\5&3\end{pmatrix}$、$B=\begin{pmatrix}1&0\\2&3\end{pmatrix}$。分別求滿足 $AX=B$ 與 $YA=B$ 的二階方陣 $X,Y$。</li>
+  <li>已知線性變換 $T$ 的矩陣為 $A$，且 $A\begin{pmatrix}1\\1\end{pmatrix}=\begin{pmatrix}3\\1\end{pmatrix}$、$A\begin{pmatrix}1\\-1\end{pmatrix}=\begin{pmatrix}1\\5\end{pmatrix}$。求 $A$，以及單位正方形（面積 $1$）經 $T$ 變換後的面積。</li>
+  <li>先將平面上的點以原點為中心逆時針旋轉 $45^\circ$，再對 $x$ 軸鏡射。(1) 求合成變換的矩陣 $C$；(2) 求點 $(\sqrt2,0)$ 的像；(3) 求 $\det C$ 並說明意義。</li>
+  <li>天氣預報：今天晴，明天晴的機率 $0.7$、雨的機率 $0.3$；今天雨，明天晴的機率 $0.4$、雨的機率 $0.6$。若今天一定是晴天，求後天晴、雨的機率，並求長期而言晴天的機率。</li>
+  <li>設 $A=\begin{pmatrix}1&2\\3&5\end{pmatrix}$、$B=\begin{pmatrix}2&1\\1&1\end{pmatrix}$。分別用 $(AB)^{-1}$ 的直接求法與 $B^{-1}A^{-1}$ 求 $(AB)^{-1}$，並比較結果。</li>
+</ol>
+<h3>挑戰題</h3>
+<ol class="practice" start="12">
+  <li>設 $A=\begin{pmatrix}1&2\\2&4\end{pmatrix}$。(1) 證明 $A^2=5A$；(2) 求 $A^n$（$n$ 為正整數）；(3) 說明 $A$ 為何沒有反矩陣。</li>
+  <li>設 $A=\begin{pmatrix}3&-2\\1&0\end{pmatrix}$。(1) 驗證 $A^2-3A+2I=O$；(2) 利用 (1) 與餘式定理求 $A^6$。</li>
+  <li>設二階方陣 $A\ne I,\ A\ne -I$，且 $A^2=I$。證明 $A$ 的主對角線元素和為 $0$，且 $\det A=-1$。</li>
+</ol>
+<details><summary>課後習題答案</summary><div>
+  <strong>基礎題</strong><br>
+  1. 逐位比較：$(1,1)$：$2a+3=7\Rightarrow a=2$；$(1,2)$：$2+c=5\Rightarrow c=3$；$(2,1)$：$0+d=-2\Rightarrow d=-2$；$(2,2)$：$2b-1=9\Rightarrow b=5$。答 $a=2,b=5,c=3,d=-2$。<br>
+  2. $P$ 是 $2\times3$、$Q$ 是 $3\times2$，內部維度 $3$ 相同，$PQ$ 是 $2\times2$：$PQ=\begin{pmatrix}2+0+4&4+0+3\\1+0-4&2-3-3\end{pmatrix}=\begin{pmatrix}6&7\\-3&-4\end{pmatrix}$。$QP$：$Q$ 的行數 $2$ 等於 $P$ 的列數 $2$，有定義，型別 $3\times3$。<br>
+  3. $A^2=\begin{pmatrix}1&0\\4&1\end{pmatrix}$、$A^3=\begin{pmatrix}1&0\\6&1\end{pmatrix}$，猜 $A^n=\begin{pmatrix}1&0\\2n&1\end{pmatrix}$（歸納：$A^{k+1}=A^kA=\begin{pmatrix}1&0\\2k+2&1\end{pmatrix}$）。$A^{50}=\begin{pmatrix}1&0\\100&1\end{pmatrix}$。<br>
+  4. 增廣矩陣 $\left(\begin{array}{ccc|c}1&-1&1&2\\2&1&-1&1\\1&2&3&4\end{array}\right)$。$R_2-2R_1$、$R_3-R_1$：$\left(\begin{array}{ccc|c}1&-1&1&2\\0&3&-3&-3\\0&3&2&2\end{array}\right)$；$\frac13R_2\to R_2$ 得 $(0,1,-1\mid-1)$；$R_3-3R_2$：$(0,0,5\mid5)$，故 $z=1$；$y-1=-1\Rightarrow y=0$；$x-0+1=2\Rightarrow x=1$。答 $(1,0,1)$（驗算 $1-0+1=2$、$2+0-1=1$、$1+0+3=4$ ✔）。<br>
+  5. $\det A=8-9=-1$，$A^{-1}=\frac{1}{-1}\begin{pmatrix}2&-3\\-3&4\end{pmatrix}=\begin{pmatrix}-2&3\\3&-4\end{pmatrix}$。$\begin{pmatrix}x\\y\end{pmatrix}=A^{-1}\begin{pmatrix}5\\4\end{pmatrix}=\begin{pmatrix}-10+12\\15-16\end{pmatrix}=\begin{pmatrix}2\\-1\end{pmatrix}$，$x=2,y=-1$（驗算：$8-3=5$、$6-2=4$ ✔）。<br>
+  <strong>進階題</strong><br>
+  6. 增廣矩陣 $\left(\begin{array}{ccc|c}1&1&1&1\\1&2&3&2\\1&3&a&b\end{array}\right)$。$R_2-R_1$、$R_3-R_1$：$\left(\begin{array}{ccc|c}1&1&1&1\\0&1&2&1\\0&2&a-1&b-1\end{array}\right)$；$R_3-2R_2$：$(0,0,a-5\mid b-3)$。方程式 $(a-5)z=b-3$：<br>
+  　• $a\ne5$（$b$ 任意）：唯一解。<br>
+  　• $a=5$ 且 $b=3$：第 $3$ 列全為 $0$，無限多組解。令 $z=t$，則 $y=1-2t$、$x=1-y-z=t$，通解 $(x,y,z)=(t,\ 1-2t,\ t)$，$t\in\mathbb{R}$（驗算第 $2$ 式：$t+2-4t+3t=2$ ✔）。<br>
+  　• $a=5$ 且 $b\ne3$：出現 $0=b-3\ne0$，無解。<br>
+  7. $\det A=6-5=1$，$A^{-1}=\begin{pmatrix}3&-1\\-5&2\end{pmatrix}$。$AX=B\Rightarrow X=A^{-1}B=\begin{pmatrix}3\cdot1-1\cdot2&3\cdot0-1\cdot3\\-5\cdot1+2\cdot2&-5\cdot0+2\cdot3\end{pmatrix}=\begin{pmatrix}1&-3\\-1&6\end{pmatrix}$。$YA=B\Rightarrow Y=BA^{-1}=\begin{pmatrix}1\cdot3+0&1\cdot(-1)+0\\2\cdot3+3\cdot(-5)&2\cdot(-1)+3\cdot2\end{pmatrix}=\begin{pmatrix}3&-1\\-9&4\end{pmatrix}$。$X\ne Y$。<br>
+  8. 兩式合寫：$A\begin{pmatrix}1&1\\1&-1\end{pmatrix}=\begin{pmatrix}3&1\\1&5\end{pmatrix}$。令 $U=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$，$\det U=-2$，$U^{-1}=\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}$。右乘 $U^{-1}$：$A=\frac12\begin{pmatrix}3&1\\1&5\end{pmatrix}\begin{pmatrix}1&1\\1&-1\end{pmatrix}=\frac12\begin{pmatrix}4&2\\6&-4\end{pmatrix}=\begin{pmatrix}2&1\\3&-2\end{pmatrix}$。$\det A=-4-3=-7$，單位正方形的像面積為 $|-7|\times1=7$（行列式為負表示圖形被翻面）。<br>
+  9. (1) $R(45^\circ)=\frac{\sqrt2}{2}\begin{pmatrix}1&-1\\1&1\end{pmatrix}$，對 $x$ 軸鏡射矩陣 $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$。先旋轉再鏡射，後做的放左邊：$C=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\frac{\sqrt2}{2}\begin{pmatrix}1&-1\\1&1\end{pmatrix}=\frac{\sqrt2}{2}\begin{pmatrix}1&-1\\-1&-1\end{pmatrix}$。(2) $C\begin{pmatrix}\sqrt2\\0\end{pmatrix}=\frac{\sqrt2}{2}\begin{pmatrix}\sqrt2\\-\sqrt2\end{pmatrix}=\begin{pmatrix}1\\-1\end{pmatrix}$。（驗算：$(\sqrt2,0)$ 逆時針轉 $45^\circ$ 得 $(1,1)$，再對 $x$ 軸鏡射得 $(1,-1)$ ✔）(3) $\det C=\frac12(-1-1)=-1$：保持面積但翻面（等於一次鏡射，對稱軸斜角 $-22.5^\circ$）。<br>
+  10. 轉移矩陣 $A=\begin{pmatrix}0.7&0.4\\0.3&0.6\end{pmatrix}$，行和皆為 $1$，$X_0=\begin{pmatrix}1\\0\end{pmatrix}$。$X_1=\begin{pmatrix}0.7\\0.3\end{pmatrix}$，$X_2=AX_1=\begin{pmatrix}0.49+0.12\\0.21+0.18\end{pmatrix}=\begin{pmatrix}0.61\\0.39\end{pmatrix}$，後天晴 $0.61$、雨 $0.39$。穩定狀態：$0.7x+0.4y=x\Rightarrow0.4y=0.3x\Rightarrow x:y=4:3$，故 $x=\frac47,\ y=\frac37$，長期晴天機率 $\frac47\approx0.571$。<br>
+  11. $AB=\begin{pmatrix}1\cdot2+2\cdot1&1\cdot1+2\cdot1\\3\cdot2+5\cdot1&3\cdot1+5\cdot1\end{pmatrix}=\begin{pmatrix}4&3\\11&8\end{pmatrix}$，$\det(AB)=32-33=-1$，$(AB)^{-1}=\frac{1}{-1}\begin{pmatrix}8&-3\\-11&4\end{pmatrix}=\begin{pmatrix}-8&3\\11&-4\end{pmatrix}$。另一方面 $\det A=-1$，$A^{-1}=-\begin{pmatrix}5&-2\\-3&1\end{pmatrix}=\begin{pmatrix}-5&2\\3&-1\end{pmatrix}$；$\det B=1$，$B^{-1}=\begin{pmatrix}1&-1\\-1&2\end{pmatrix}$。$B^{-1}A^{-1}=\begin{pmatrix}-5-3&2+1\\5+6&-2-2\end{pmatrix}=\begin{pmatrix}-8&3\\11&-4\end{pmatrix}$，兩者相同；若寫成 $A^{-1}B^{-1}=\begin{pmatrix}-5-2&5+4\\3+1&-3-2\end{pmatrix}=\begin{pmatrix}-7&9\\4&-5\end{pmatrix}$ 則是錯的。<br>
+  <strong>挑戰題</strong><br>
+  12. (1) $A^2=\begin{pmatrix}1+4&2+8\\2+8&4+16\end{pmatrix}=\begin{pmatrix}5&10\\10&20\end{pmatrix}=5A$。(2) 歸納：$n=1$ 時 $A=5^0A$；若 $A^k=5^{k-1}A$，則 $A^{k+1}=A^kA=5^{k-1}A^2=5^{k-1}\cdot5A=5^kA$。故 $A^n=5^{n-1}A=5^{n-1}\begin{pmatrix}1&2\\2&4\end{pmatrix}$。(3) $\det A=4-4=0$，由「$\det A=0$ 則無反矩陣」，$A$ 不可逆（兩列成比例）。<br>
+  13. (1) $A^2=\begin{pmatrix}9-2&-6\\3&-2\end{pmatrix}=\begin{pmatrix}7&-6\\3&-2\end{pmatrix}$，$3A=\begin{pmatrix}9&-6\\3&0\end{pmatrix}$，$A^2-3A+2I=\begin{pmatrix}7-9+2&-6+6\\3-3&-2-0+2\end{pmatrix}=O$ ✔。(2) 設 $x^6=(x-1)(x-2)Q(x)+px+q$，代入 $x=1$：$1=p+q$；$x=2$：$64=2p+q$，得 $p=63,\ q=-62$。把 $x$ 換成 $A$，$A^6=63A-62I=\begin{pmatrix}189-62&-126\\63&-62\end{pmatrix}=\begin{pmatrix}127&-126\\63&-62\end{pmatrix}$。<br>
+  14. 設 $t=a+d$ 為主對角線元素和。由凱萊–漢密頓定理（延伸三），$A^2-tA+(\det A)I=O$。又 $A^2=I$，代入得 $(1+\det A)I=tA$。若 $t\ne0$，則 $A=\frac{1+\det A}{t}I$ 是純量矩陣 $kI$，由 $A^2=I$ 得 $k^2=1$，$A=\pm I$，與假設矛盾。所以 $t=0$，於是 $(1+\det A)I=O$，即 $\det A=-1$。
+</div></details>
+
+<!-- ===================== 十二 ===================== -->
+<h2>十二、重點整理</h2>
+
+<svg width="700" height="270" viewBox="0 0 700 270" role="img" aria-label="本課概念圖：最上方是矩陣的表示法與型別，往下是加法、係數積與乘法，再分成四條線：高斯消去法解方程組、行列式與反矩陣、平面線性變換、轉移矩陣與馬可夫鏈，轉移矩陣再連到下一課條件機率與貝氏定理">
+  <defs>
+    <marker id="v12map" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1 L8,4.5 L0,8 Z" fill="#5f6b7a"/></marker>
+  </defs>
+  <g stroke="#5f6b7a" stroke-width="1.5" fill="none" marker-end="url(#v12map)">
+    <line x1="350" y1="50" x2="350" y2="73"/>
+    <line x1="350" y1="115" x2="90" y2="148"/>
+    <line x1="350" y1="115" x2="260" y2="148"/>
+    <line x1="350" y1="115" x2="440" y2="148"/>
+    <line x1="350" y1="115" x2="610" y2="148"/>
+    <line x1="610" y1="194" x2="610" y2="220"/>
+  </g>
+  <g stroke="#2f5d8a" stroke-width="1.6" fill="#eaf2fb">
+    <rect x="250" y="10" width="200" height="40" rx="6"/>
+    <rect x="250" y="75" width="200" height="40" rx="6"/>
+  </g>
+  <g stroke="#3c8c74" stroke-width="1.6" fill="#eef7f4">
+    <rect x="10" y="150" width="160" height="44" rx="6"/>
+    <rect x="180" y="150" width="160" height="44" rx="6"/>
+    <rect x="360" y="150" width="160" height="44" rx="6"/>
+    <rect x="530" y="150" width="160" height="44" rx="6"/>
+  </g>
+  <rect x="470" y="222" width="220" height="38" rx="6" fill="#fbeeea" stroke="#b5523b" stroke-width="1.6"/>
+  <g font-size="14" text-anchor="middle" fill="#1f2933">
+    <text x="350" y="35">矩陣：列、行、型別</text>
+    <text x="350" y="100">加法・係數積・乘法</text>
+    <text x="90" y="170">高斯消去法</text><text x="90" y="187" font-size="12" fill="#5f6b7a">解聯立方程組</text>
+    <text x="260" y="170">行列式與反矩陣</text><text x="260" y="187" font-size="12" fill="#5f6b7a">det A ≠ 0 才可逆</text>
+    <text x="440" y="170">線性變換</text><text x="440" y="187" font-size="12" fill="#5f6b7a">旋轉・鏡射・面積</text>
+    <text x="610" y="170">轉移矩陣</text><text x="610" y="187" font-size="12" fill="#5f6b7a">馬可夫鏈・穩定狀態</text>
+    <text x="580" y="246" fill="#b5523b">第 14 課：條件機率與貝氏定理</text>
+  </g>
+</svg>
+
+<div class="box tip">
+  <span class="label">📋 公式與概念總表</span>
+  <table>
+    <tr><th>主題</th><th>重點公式／規則</th></tr>
+    <tr><td>表示法</td><td>$m\times n$ 矩陣：$m$ 列、$n$ 行；$a_{ij}$ 是第 $i$ 列第 $j$ 行；$(A^T)_{ij}=a_{ji}$；對稱：$A^T=A$。</td></tr>
+    <tr><td>加法、係數積</td><td>同型才能加減，逐位運算：$(A+B)_{ij}=a_{ij}+b_{ij}$，$(rA)_{ij}=ra_{ij}$；交換、結合、分配律皆成立。</td></tr>
+    <tr><td>乘法</td><td>$A_{m\times n}B_{n\times p}=C_{m\times p}$，$c_{ij}=\sum_k a_{ik}b_{kj}$（左列乘右行）；結合律、分配律成立；<strong>一般 $AB\ne BA$，無消去律</strong>；$(AB)^T=B^TA^T$；$AI=IA=A$。</td></tr>
+    <tr><td>基本列運算</td><td>$R_i\leftrightarrow R_j$、$kR_i\to R_i\ (k\ne0)$、$R_i+kR_j\to R_i$；不改變解。列梯形出現 $(0\ 0\ 0\mid c)$，$c\ne0$ 則無解；非零列數少於未知數個數且無矛盾則無限多解。</td></tr>
+    <tr><td>行列式</td><td>$\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc$；$\det(AB)=\det A\det B$；$\det(kA)=k^2\det A$；$\det A^T=\det A$。</td></tr>
+    <tr><td>反矩陣</td><td>$A^{-1}=\dfrac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$（$ad-bc\ne0$）；$(AB)^{-1}=B^{-1}A^{-1}$；$AX=B\Rightarrow X=A^{-1}B$，$XA=B\Rightarrow X=BA^{-1}$。</td></tr>
+    <tr><td>線性變換</td><td>$\begin{pmatrix}x'\\y'\end{pmatrix}=A\begin{pmatrix}x\\y\end{pmatrix}$；第 $1$ 行是 $(1,0)$ 的像、第 $2$ 行是 $(0,1)$ 的像；旋轉 $R(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$；鏡射 $M(\theta)=\begin{pmatrix}\cos2\theta&\sin2\theta\\\sin2\theta&-\cos2\theta\end{pmatrix}$；先 $B$ 後 $A$ 合成為 $AB$；面積倍率 $|\det A|$。</td></tr>
+    <tr><td>轉移矩陣</td><td>$a_{ij}$：由狀態 $j$ 轉到狀態 $i$ 的機率；每行和為 $1$；$X_n=A^nX_0$；穩定狀態 $AX=X$ 且分量和為 $1$；二階 $\begin{pmatrix}1-p&q\\p&1-q\end{pmatrix}$ 的穩定狀態 $\left(\frac{q}{p+q},\frac{p}{p+q}\right)^T$。</td></tr>
+  </table>
+</div>
+
+<div class="box tip">
+  <span class="label">🧭 解題策略小抄</span>
+  <ul>
+    <li><strong>看到「寫成矩陣」</strong>：先確定每個位置的意義（列代表什麼、行代表什麼），再運算。</li>
+    <li><strong>看到乘法</strong>：先檢查型別，再逐格寫「列 × 行」；不要用交換律。</li>
+    <li><strong>看到聯立方程組</strong>：寫增廣矩陣、做列運算；二元且係數整齊時也可以用反矩陣；含參數時把參數趕到右下角再討論。</li>
+    <li><strong>看到「無反矩陣」「可逆」</strong>：立刻想到 $\det=0$ 或 $\det\ne0$。</li>
+    <li><strong>看到變換</strong>：用「兩個基底向量的像」直接寫出矩陣，合成時「後做的放左邊」。</li>
+    <li><strong>看到轉移／市占率／長期趨勢</strong>：寫轉移矩陣（檢查行和為 $1$），算 $A^nX_0$ 或解 $AX=X$。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">➡️ 銜接下一課</span>
+  轉移矩陣中的每一個元素 $a_{ij}$，其實是一個<strong>條件機率</strong>：它表示「已知本期處在狀態 $j$」這個條件下，「下一期處在狀態 $i$」的機率；而 $X_{n+1}=AX_n$ 這個「各狀態的機率加權相加」的算式，正是下一課要學的<strong>全機率公式</strong>的矩陣寫法。下一課〈條件機率與貝氏定理〉會把這種「在某個條件下」的機率正式定義出來，並學會在得到新資訊後，反過來更新我們對原因的判斷。
+</div>
+
+<footer class="lesson">
+  <a href="lesson_12_行列式與克拉瑪公式.html">← 上一課：行列式與克拉瑪公式</a>
+  <a href="lesson_14_條件機率與貝氏定理.html">下一課：條件機率與貝氏定理 →</a>
+</footer>
+</div>
+</body>
+</html>

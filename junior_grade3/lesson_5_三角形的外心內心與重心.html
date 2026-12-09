@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>國中三年級｜第 5 課 三角形的外心內心與重心</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">國中三年級</a> › 第 5 課</nav>
+
+<header class="lesson">
+  <div class="tag">國中三年級・第 5 課</div>
+  <h1>三角形的外心內心與重心</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>理解三角形<strong>外心</strong>的定義與性質，能判斷外心在銳角、直角、鈍角三角形中的位置，並計算外接圓半徑與外心相關角度。</li>
+    <li>理解三角形<strong>內心</strong>的定義與性質，能熟練運用 $\angle BIC = 90^\circ + \tfrac{1}{2}\angle A$、面積公式 $\triangle ABC = \tfrac{1}{2}r(a+b+c)$ 與直角三角形內切圓半徑公式 $r = \tfrac{a+b-c}{2}$。</li>
+    <li>理解三角形<strong>重心</strong>的定義與性質，掌握中線 $2:1$ 分割比例與六等分面積性質。</li>
+    <li>掌握等腰三角形、正三角形與直角三角形中「三心」的特殊關係，並能在坐標平面上求三心坐標。</li>
+    <li>區分外心、內心、重心的定義與性質，靈活整合於幾何推理與綜合計算題。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  本課會大量結合國二與國三前幾課的幾何工具，開始前先快速複習以下關鍵性質：
+  <ul>
+    <li><strong>中垂線性質與逆性質</strong>（國二〈三角形的基本性質〉）：中垂線上任意一點到線段兩端點等距離；反之，到線段兩端點等距離的點必在該線段的中垂線上。</li>
+    <li><strong>角平分線性質與逆性質</strong>（國二〈三角形的基本性質〉）：角平分線上任意一點到角的兩邊等距離；反之，在角內部且到角的兩邊等距離的點必在該角的角平分線上。</li>
+    <li><strong>畢氏定理</strong>（國二〈畢氏定理〉）：直角三角形兩股 $a, b$ 與斜邊 $c$ 滿足 $a^2 + b^2 = c^2$。</li>
+    <li><strong>等高三角形面積比</strong>（國三〈比例線段〉）：兩個等高的三角形，面積比等於底邊長之比；三角形兩邊中點連線平行於第三邊，且長度等於第三邊的一半。</li>
+    <li><strong>圓的性質</strong>（國三〈圓的性質〉）：同弧所對的圓心角等於圓周角的 $2$ 倍；半圓所對的圓周角為 $90^\circ$；圓外一點到圓的兩條切線段等長；圓心與切點連線垂直於切線。</li>
+    <li><strong>幾何推理證明</strong>（國三〈推理證明〉）：利用全等（SSS、SAS、ASA、AAS、RHS）與相似（AA、SAS、SSS）進行嚴謹推論。</li>
+  </ul>
+</div>
+
+<p><strong>為什麼要學三角形的三心？</strong>想像以下三個生活問題：</p>
+<ol>
+  <li>甲、乙、丙三座村莊不在同一直線上，政府想蓋一座自來水廠，讓水廠到三座村莊的<strong>直線距離完全相等</strong>，該蓋在哪裡？</li>
+  <li>有一塊三角形的公園空地，園藝師想在公園裡建一座<strong>面積最大的圓形噴水池</strong>（與公園三條邊界剛好相切），噴水池的圓心該定在哪裡？</li>
+  <li>你拿著一塊均勻厚度的三角形木板，想只用一根手指的指尖把木板<strong>平穩頂起來不傾倒</strong>，指尖應該頂在木板的哪一點？</li>
+</ol>
+<p>這三個看似毫無關聯的問題，答案分別對應到三角形最重要的三個特殊點——<strong>外心</strong>、<strong>內心</strong>與<strong>重心</strong>。更神奇的是，無論三角形長什麼樣子，這三個點都必然唯一存在，背後蘊含著對稱、圓與比例的優美幾何規律。接下來，我們就依序從問題出發，一步一步揭開這「三心」的秘密！</p>
+
+<h2>一、三角形的外心（外接圓的圓心）</h2>
+<p>先回到第一個問題：要找一點 $O$，使得到 $\triangle ABC$ 三個頂點 $A, B, C$ 的距離相等，也就是 $\overline{OA} = \overline{OB} = \overline{OC}$。回想中垂線性質：「到 $A, B$ 等距離的點，全部落在 $\overline{AB}$ 的中垂線上。」同樣地，到 $B, C$ 等距離的點全部落在 $\overline{BC}$ 的中垂線上。那麼這兩條中垂線的交點，自然就同時到 $A, B, C$ 三點等距了！</p>
+
+<div class="box def">
+  <span class="label">定義　三角形的外心與外接圓</span>
+  <ul>
+    <li>三角形三邊的<strong>中垂線</strong>（垂直平分線）會交於同一點，這個交點稱為此三角形的<strong>外心</strong>（通常記作 $O$）。</li>
+    <li>以外心 $O$ 為圓心、$\overline{OA}$ 為半徑畫出的圓，會剛好通過三個頂點 $A, B, C$，這個圓稱為 $\triangle ABC$ 的<strong>外接圓</strong>，半徑通常記作 $R$，滿足：
+      $$\overline{OA} = \overline{OB} = \overline{OC} = R$$
+    </li>
+    <li>此時我們也稱 $\triangle ABC$ 為此圓的<strong>內接三角形</strong>。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼三角形三邊的中垂線一定交於同一點？</span>
+  兩條不平行的直線相交於一點很自然，但「第三條直線居然也剛好通過同一個交點」，這可不是巧合，必須用幾何推理來證明！
+  <br><strong>證明：</strong>
+  <ol>
+    <li>在 $\triangle ABC$ 中，作 $\overline{AB}$ 的中垂線 $L_1$ 與 $\overline{BC}$ 的中垂線 $L_2$。因為 $\overline{AB}$ 與 $\overline{BC}$ 不平行，所以 $L_1$ 與 $L_2$ 必交於一點，設交點為 $O$。</li>
+    <li>因為 $O$ 在 $\overline{AB}$ 的中垂線 $L_1$ 上，由中垂線性質得 $\overline{OA} = \overline{OB}$。</li>
+    <li>因為 $O$ 在 $\overline{BC}$ 的中垂線 $L_2$ 上，由中垂線性質得 $\overline{OB} = \overline{OC}$。</li>
+    <li>由等量公理（遞移律）可得 $\overline{OA} = \overline{OC}$。</li>
+    <li>由中垂線的<strong>逆性質</strong>可知，到 $A, C$ 兩點等距離的點 $O$ 必落在 $\overline{AC}$ 的中垂線 $L_3$ 上。</li>
+  </ol>
+  因此，三條中垂線 $L_1, L_2, L_3$ 必定共點於 $O$，且 $\overline{OA} = \overline{OB} = \overline{OC}$。這也說明了：<strong>作圖找外心時，其實只需要畫任意兩邊的中垂線求交點即可！</strong>
+</div>
+
+<h3>1. 外心的位置與直角三角形外心性質</h3>
+<p>外心一定在三角形的內部嗎？不一定！我們觀察三種不同形狀的三角形及其外接圓：</p>
+
+<svg width="660" height="240" viewBox="0 0 660 240" role="img" aria-label="銳角、直角、鈍角三角形的外心位置與外接圓對照圖">
+  <!-- Panel 1: 銳角三角形 -->
+  <circle cx="107.5" cy="111.07" r="71.12" fill="none" stroke="#2f5d8a" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <polygon points="105,40 45,145 170,145" fill="#eaf2fb" fill-opacity="0.45" stroke="#1f2933" stroke-width="2"/>
+  <line x1="107.5" y1="111.07" x2="105" y2="40" stroke="#2f5d8a" stroke-width="1.3" stroke-dasharray="3,3"/>
+  <line x1="107.5" y1="111.07" x2="45" y2="145" stroke="#2f5d8a" stroke-width="1.3" stroke-dasharray="3,3"/>
+  <line x1="107.5" y1="111.07" x2="170" y2="145" stroke="#2f5d8a" stroke-width="1.3" stroke-dasharray="3,3"/>
+  <circle cx="107.5" cy="111.07" r="4" fill="#c0392b"/>
+  <text x="105" y="32" font-size="14" text-anchor="middle" fill="#1f2933">A</text>
+  <text x="34" y="152" font-size="14" text-anchor="middle" fill="#1f2933">B</text>
+  <text x="180" y="152" font-size="14" text-anchor="middle" fill="#1f2933">C</text>
+  <text x="119" y="116" font-size="14" font-weight="700" fill="#c0392b">O</text>
+  <text x="107.5" y="218" font-size="14" text-anchor="middle" fill="#1f2933">銳角三角形：O 在內部</text>
+
+  <!-- Panel 2: 直角三角形 -->
+  <circle cx="335" cy="105" r="78.1" fill="none" stroke="#2f5d8a" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <polygon points="275,55 275,155 395,155" fill="#eaf2fb" fill-opacity="0.45" stroke="#1f2933" stroke-width="2"/>
+  <polyline points="275,143 287,143 287,155" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+  <line x1="335" y1="105" x2="275" y2="155" stroke="#2f5d8a" stroke-width="1.3" stroke-dasharray="3,3"/>
+  <circle cx="335" cy="105" r="4" fill="#c0392b"/>
+  <text x="270" y="47" font-size="14" text-anchor="middle" fill="#1f2933">A</text>
+  <text x="263" y="162" font-size="14" text-anchor="middle" fill="#1f2933">B</text>
+  <text x="406" y="162" font-size="14" text-anchor="middle" fill="#1f2933">C</text>
+  <text x="349" y="102" font-size="14" font-weight="700" fill="#c0392b">O</text>
+  <text x="335" y="218" font-size="14" text-anchor="middle" fill="#1f2933">直角三角形：O 在斜邊中點</text>
+
+  <!-- Panel 3: 鈍角三角形 -->
+  <circle cx="545" cy="133.05" r="71.05" fill="none" stroke="#2f5d8a" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <polygon points="545,62 485,95 605,95" fill="#eaf2fb" fill-opacity="0.45" stroke="#1f2933" stroke-width="2"/>
+  <line x1="545" y1="133.05" x2="545" y2="62" stroke="#2f5d8a" stroke-width="1.3" stroke-dasharray="3,3"/>
+  <line x1="545" y1="133.05" x2="485" y2="95" stroke="#2f5d8a" stroke-width="1.3" stroke-dasharray="3,3"/>
+  <line x1="545" y1="133.05" x2="605" y2="95" stroke="#2f5d8a" stroke-width="1.3" stroke-dasharray="3,3"/>
+  <circle cx="545" cy="133.05" r="4" fill="#c0392b"/>
+  <text x="545" y="54" font-size="14" text-anchor="middle" fill="#1f2933">A</text>
+  <text x="473" y="99" font-size="14" text-anchor="middle" fill="#1f2933">B</text>
+  <text x="617" y="99" font-size="14" text-anchor="middle" fill="#1f2933">C</text>
+  <text x="559" y="138" font-size="14" font-weight="700" fill="#c0392b">O</text>
+  <text x="545" y="218" font-size="14" text-anchor="middle" fill="#1f2933">鈍角三角形：O 在外部</text>
+</svg>
+
+<div class="box thm">
+  <span class="label">性質　外心的位置與直角三角形外心推論</span>
+  <ul>
+    <li><strong>銳角三角形</strong>的外心在三角形<strong>內部</strong>。</li>
+    <li><strong>直角三角形</strong>的外心在<strong>斜邊的中點</strong>上。</li>
+    <li><strong>鈍角三角形</strong>的外心在三角形<strong>外部</strong>（在最大邊的外側）。</li>
+  </ul>
+  <strong>重要推論（直角三角形必考）：</strong>若 $\triangle ABC$ 中 $\angle B = 90^\circ$，且 $O$ 為斜邊 $\overline{AC}$ 的中點，則：
+  $$\overline{OA} = \overline{OB} = \overline{OC} = \frac{1}{2}\overline{AC} = R$$
+  也就是說：<strong>直角三角形斜邊上的中線長，等於斜邊長的一半</strong>（同時等於外接圓半徑）。
+</div>
+
+<h3>2. 外心與角度的關係</h3>
+<p>既然外心 $O$ 就是外接圓的圓心，三個頂點 $A, B, C$ 都在圓周上，那麼 $\angle BOC$ 就是圓心角，$\angle A$ 就是圓周角！利用國三第 3 課學過的「圓心角與圓周角關係」，立刻就能得到外心的角度公式。</p>
+
+<div class="box thm">
+  <span class="label">性質　外心與角度公式</span>
+  設 $O$ 為 $\triangle ABC$ 的外心：
+  <ul>
+    <li>當 $\angle A \lt  90^\circ$（即 $\angle A$ 為銳角）時：
+      $$\angle BOC = 2\angle A$$
+    </li>
+    <li>當 $\angle A \gt  90^\circ$（即 $\angle A$ 為鈍角）時：
+      $$\angle BOC = 360^\circ - 2\angle A$$
+    </li>
+    <li>特別地，當 $\angle A = 90^\circ$ 時，$B, O, C$ 三點共線，$\angle BOC = 180^\circ = 2\angle A$。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼鈍角時是 $360^\circ - 2\angle A$？</span>
+  畫出 $\triangle ABC$ 的外接圓：
+  <ul>
+    <li>當 $\angle A \lt  90^\circ$ 時，$\angle A$ 所對的是<strong>劣弧 $\widehat{BC}$</strong>（度數小於 $180^\circ$），因此劣弧 $\widehat{BC} = 2\angle A$，而圓心角 $\angle BOC$ 正好對著這條劣弧，所以 $\angle BOC = \widehat{BC} = 2\angle A$。</li>
+    <li>當 $\angle A \gt  90^\circ$ 時，$\angle A$ 所對的是<strong>優弧 $\widehat{BC}$</strong>（度數大於 $180^\circ$），因此（不含 $A$ 的那一段）優弧 $\widehat{BC} = 2\angle A$。而幾何上我們稱的 $\angle BOC$ 是小於 $180^\circ$ 的那個圓心角，它對的是剩下的<strong>劣弧 $\widehat{BC}$</strong>，度數為 $360^\circ - 2\angle A$，所以 $\angle BOC = 360^\circ - 2\angle A$！</li>
+  </ul>
+  記住口訣：<strong>先看 $\angle A$ 是銳角還是鈍角</strong>，如果 $2\angle A$ 超過 $180^\circ$，就用 $360^\circ$ 去減！
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基本：直角三角形的外心與斜邊中線）</span>
+  在直角 $\triangle ABC$ 中，$\angle C = 90^\circ$，$\overline{AC} = 7$，$\overline{BC} = 24$，點 $O$ 為 $\triangle ABC$ 的外心。求：<br>
+  (1) 外接圓半徑 $R$ 與外接圓面積。<br>
+  (2) $\overline{OC}$ 的長度。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到「直角三角形」＋「外心」，馬上想到「外心在斜邊中點」，且外心到三頂點等距。<br>
+    (1) 先用畢氏定理求斜邊 $\overline{AB}$：
+    $$\overline{AB} = \sqrt{\overline{AC}^2 + \overline{BC}^2} = \sqrt{7^2 + 24^2} = \sqrt{49 + 576} = \sqrt{625} = 25$$
+    因為直角三角形的外心 $O$ 位於斜邊 $\overline{AB}$ 的中點，所以外接圓半徑為斜邊的一半：
+    $$R = \frac{1}{2}\overline{AB} = \frac{25}{2} = 12.5$$
+    外接圓面積為 $\pi R^2 = \pi \left(\frac{25}{2}\right)^2 = \frac{625}{4}\pi$。<br>
+    (2) 外心到三頂點等距離，所以 $\overline{OC} = \overline{OA} = \overline{OB} = R = \frac{25}{2}$（即 $12.5$）。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（進階：銳角與鈍角三角形的外心角度）</span>
+  已知 $O$ 為 $\triangle ABC$ 的外心。<br>
+  (1) 若 $\angle A = 65^\circ$，求 $\angle BOC$ 與 $\angle OBC$。<br>
+  (2) 若 $\angle A = 115^\circ$，求 $\angle BOC$ 與 $\angle OBC$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到外心求角度，第一步先檢查 $\angle A$ 是銳角還是鈍角；第二步利用 $\overline{OB} = \overline{OC}$ 得知 $\triangle OBC$ 是等腰三角形，兩底角相等！<br>
+    (1) 因為 $\angle A = 65^\circ \lt  90^\circ$（銳角），所以：
+    $$\angle BOC = 2\angle A = 2 \times 65^\circ = 130^\circ$$
+    又因為 $\overline{OB} = \overline{OC} = R$，$\triangle OBC$ 為等腰三角形，故：
+    $$\angle OBC = \frac{180^\circ - \angle BOC}{2} = \frac{180^\circ - 130^\circ}{2} = 25^\circ$$
+    (2) 因為 $\angle A = 115^\circ \gt  90^\circ$（鈍角），所以：
+    $$\angle BOC = 360^\circ - 2\angle A = 360^\circ - 2 \times 115^\circ = 360^\circ - 230^\circ = 130^\circ$$
+    同樣由 $\triangle OBC$ 為等腰三角形（$\overline{OB} = \overline{OC}$），得：
+    $$\angle OBC = \frac{180^\circ - 130^\circ}{2} = 25^\circ$$
+    <strong>小發現：</strong>你注意到了嗎？$\angle A = 65^\circ$ 與 $\angle A = 115^\circ$ 互補，它們算出來的 $\angle BOC$ 竟然都是 $130^\circ$！這也呼應了「圓內接四邊形對角互補」的性質。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（進階：等腰三角形的外接圓半徑）</span>
+  等腰 $\triangle ABC$ 中，$\overline{AB} = \overline{AC} = 10$，底邊 $\overline{BC} = 12$，求 $\triangle ABC$ 的外接圓半徑 $R$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到「等腰三角形」＋「外心」，先作底邊上的高 $\overline{AD}$！因為等腰三角形底邊上的高就是底邊的中垂線，所以外心 $O$ 一定落在直線 $AD$ 上。再設半徑為 $R$，在直角 $\triangle OBD$ 中列畢氏定理方程式！<br>
+    <strong>步驟：</strong>
+    <ol>
+      <li>作 $\overline{AD} \perp \overline{BC}$ 於 $D$，由等腰三角形對稱性知 $D$ 為 $\overline{BC}$ 中點，故 $\overline{BD} = \overline{CD} = \frac{12}{2} = 6$。</li>
+      <li>在直角 $\triangle ABD$ 中，由畢氏定理求高 $\overline{AD}$：
+        $$\overline{AD} = \sqrt{\overline{AB}^2 - \overline{BD}^2} = \sqrt{10^2 - 6^2} = \sqrt{64} = 8$$
+      </li>
+      <li>因為 $\overline{AD}$ 是 $\overline{BC}$ 的中垂線，外心 $O$ 必在 $\overline{AD}$ 上（此三角形為銳角三角形，因為 $10^2 + 10^2 \gt  12^2$，故 $O$ 在內部線段 $\overline{AD}$ 上）。</li>
+      <li>設外接圓半徑 $\overline{OA} = \overline{OB} = R$，則 $\overline{OD} = \overline{AD} - \overline{OA} = 8 - R$。</li>
+      <li>在直角 $\triangle OBD$ 中，由畢氏定理：
+        $$\overline{OB}^2 = \overline{OD}^2 + \overline{BD}^2 \implies R^2 = (8 - R)^2 + 6^2$$
+        展開得：$R^2 = 64 - 16R + R^2 + 36 \implies 16R = 100 \implies R = \frac{100}{16} = \frac{25}{4} = 6.25$。
+      </li>
+    </ol>
+    故外接圓半徑為 $\dfrac{25}{4}$。（補充：即使不知道 $O$ 在內部還是外部，把 $\overline{OD}$ 寫成 $|8 - R|$，平方後依然是 $(8-R)^2$，解出的 $R$ 完全一樣！）
+  </div></details>
+</div>
+
+<h2>二、三角形的內心（內切圓的圓心）</h2>
+<p>現在來看第二個問題：要在三角形公園裡建一座最大的圓形噴水池，讓圓與三條邊界都相切。回憶國三〈圓的性質〉：圓心到切線的距離等於半徑 $r$。因此，我們要找三角形內部一點 $I$，使它到三邊 $\overline{AB}, \overline{BC}, \overline{CA}$ 的<strong>垂直距離相等</strong>。什麼線上的點到兩邊等距離？沒錯，就是<strong>角平分線</strong>！</p>
+
+<div class="box def">
+  <span class="label">定義　三角形的內心與內切圓</span>
+  <ul>
+    <li>三角形三個內角的<strong>角平分線</strong>會交於同一點，這個交點稱為此三角形的<strong>內心</strong>（通常記作 $I$）。</li>
+    <li>以內心 $I$ 為圓心、$I$ 到三邊的垂直距離 $r$ 為半徑畫出的圓，會與三角形的三邊分別相切，這個圓稱為 $\triangle ABC$ 的<strong>內切圓</strong>，$r$ 稱為<strong>內切圓半徑</strong>。</li>
+    <li>此時我們也稱 $\triangle ABC$ 為此圓的<strong>外切三角形</strong>。</li>
+    <li>無論銳角、直角或鈍角三角形，<strong>內心永遠在三角形的內部</strong>。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼三角形三條內角平分線一定交於同一點？</span>
+  證明思路與外心非常相似，只是把「中垂線性質」換成「角平分線性質」：
+  <ol>
+    <li>作 $\angle B$ 與 $\angle C$ 的角平分線，因為它們在三角形內部向內延伸，必交於三角形內部一點 $I$。</li>
+    <li>過 $I$ 分別作 $\overline{ID} \perp \overline{BC}$、$\overline{IE} \perp \overline{CA}$、$\overline{IF} \perp \overline{AB}$，垂足為 $D, E, F$。</li>
+    <li>因為 $I$ 在 $\angle B$ 的角平分線上，由角平分線性質得 $\overline{ID} = \overline{IF}$。</li>
+    <li>因為 $I$ 在 $\angle C$ 的角平分線上，由角平分線性質得 $\overline{ID} = \overline{IE}$。</li>
+    <li>由等量公理得 $\overline{IE} = \overline{IF}$，再由角平分線的<strong>逆性質</strong>可知，$I$ 必在 $\angle A$ 的角平分線上。</li>
+  </ol>
+  因此三條內角平分線共點於 $I$，且 $\overline{ID} = \overline{IE} = \overline{IF} = r$，正好是以 $I$ 為圓心的內切圓半徑。
+</div>
+
+<svg width="420" height="245" viewBox="0 0 420 245" role="img" aria-label="三角形的內心 I、內切圓與切點 D, E, F 示意圖">
+  <polygon points="190,30 60,210 360,210" fill="#f6f8f3" stroke="#1f2933" stroke-width="2"/>
+  <circle cx="197.22" cy="139.84" r="70.16" fill="#eaf2fb" fill-opacity="0.45" stroke="#2f5d8a" stroke-width="2"/>
+  <!-- 角平分線 -->
+  <line x1="190" y1="30" x2="197.22" y2="139.84" stroke="#5f6b7a" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="60" y1="210" x2="197.22" y2="139.84" stroke="#5f6b7a" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="360" y1="210" x2="197.22" y2="139.84" stroke="#5f6b7a" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <!-- 內切圓半徑至切點 -->
+  <line x1="197.22" y1="139.84" x2="197.22" y2="210" stroke="#c0392b" stroke-width="1.8"/>
+  <line x1="197.22" y1="139.84" x2="248.23" y2="91.66" stroke="#c0392b" stroke-width="1.8"/>
+  <line x1="197.22" y1="139.84" x2="140.34" y2="98.76" stroke="#c0392b" stroke-width="1.8"/>
+  <!-- D 處直角記號 -->
+  <polyline points="197.22,199 208.22,199 208.22,210" fill="none" stroke="#c0392b" stroke-width="1.4"/>
+  <!-- 點 -->
+  <circle cx="197.22" cy="139.84" r="4" fill="#c0392b"/>
+  <circle cx="197.22" cy="210" r="3" fill="#2f5d8a"/>
+  <circle cx="248.23" cy="91.66" r="3" fill="#2f5d8a"/>
+  <circle cx="140.34" cy="98.76" r="3" fill="#2f5d8a"/>
+  <!-- 標籤 -->
+  <text x="190" y="21" font-size="15" text-anchor="middle" fill="#1f2933">A</text>
+  <text x="46" y="218" font-size="15" text-anchor="middle" fill="#1f2933">B</text>
+  <text x="374" y="218" font-size="15" text-anchor="middle" fill="#1f2933">C</text>
+  <text x="208" y="148" font-size="15" font-weight="700" fill="#c0392b">I</text>
+  <text x="197" y="230" font-size="14" text-anchor="middle" fill="#2f5d8a">D</text>
+  <text x="261" y="88" font-size="14" fill="#2f5d8a">E</text>
+  <text x="125" y="95" font-size="14" fill="#2f5d8a">F</text>
+  <text x="187" y="180" font-size="14" font-style="italic" fill="#c0392b">r</text>
+  <text x="230" y="122" font-size="14" font-style="italic" fill="#c0392b">r</text>
+  <text x="163" y="128" font-size="14" font-style="italic" fill="#c0392b">r</text>
+</svg>
+
+<div class="box thm">
+  <span class="label">性質　內心的三大核心公式</span>
+  設 $I$ 為 $\triangle ABC$ 的內心，三邊長 $\overline{BC} = a$、$\overline{CA} = b$、$\overline{AB} = c$，內切圓半徑為 $r$，半周長 $s = \dfrac{a+b+c}{2}$，則：
+  <ol>
+    <li><strong>角度公式</strong>：
+      $$\angle BIC = 90^\circ + \frac{1}{2}\angle A$$
+      （同理，$\angle CIA = 90^\circ + \tfrac{1}{2}\angle B$，$\angle AIB = 90^\circ + \tfrac{1}{2}\angle C$。可見 $\angle BIC, \angle CIA, \angle AIB$ 必定都是鈍角！）
+    </li>
+    <li><strong>面積公式與面積比</strong>：
+      $$\triangle ABC \text{ 面積} = \frac{1}{2}r(a + b + c) = rs$$
+      且內心將 $\triangle ABC$ 分成的三個小三角形面積比，等於對應的邊長比：
+      $$\triangle AIB : \triangle BIC : \triangle CIA = \overline{AB} : \overline{BC} : \overline{CA} = c : a : b$$
+    </li>
+    <li><strong>直角三角形內切圓半徑公式</strong>（限定 $\angle C = 90^\circ$，兩股為 $a, b$，斜邊為 $c$）：
+      $$r = \frac{a + b - c}{2} = \frac{\text{兩股和} - \text{斜邊}}{2}$$
+    </li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">💡 三大公式的推導過程</span>
+  <p><strong>(1) 推導 $\angle BIC = 90^\circ + \frac{1}{2}\angle A$：</strong><br>
+  因為 $\overline{BI}, \overline{CI}$ 分別平分 $\angle B$ 與 $\angle C$，所以 $\angle IBC = \frac{1}{2}\angle B$，$\angle ICB = \frac{1}{2}\angle C$。在 $\triangle IBC$ 中，由三角形內角和 $180^\circ$：
+  $$\angle BIC = 180^\circ - (\angle IBC + \angle ICB) = 180^\circ - \frac{1}{2}(\angle B + \angle C)$$
+  又在 $\triangle ABC$ 中，$\angle B + \angle C = 180^\circ - \angle A$，代入得：
+  $$\angle BIC = 180^\circ - \frac{1}{2}(180^\circ - \angle A) = 180^\circ - 90^\circ + \frac{1}{2}\angle A = 90^\circ + \frac{1}{2}\angle A$$
+  </p>
+  <p><strong>(2) 推導面積公式 $\triangle ABC = \frac{1}{2}r(a+b+c)$ 與面積比：</strong><br>
+  連接 $\overline{IA}, \overline{IB}, \overline{IC}$，把 $\triangle ABC$ 切成 $\triangle AIB$、$\triangle BIC$、$\triangle CIA$ 三塊。因為內心到三邊的垂直距離都是 $r$（這三塊的高都是 $r$！），所以：
+  $$\triangle ABC = \triangle AIB + \triangle BIC + \triangle CIA = \frac{1}{2}cr + \frac{1}{2}ar + \frac{1}{2}br = \frac{1}{2}r(a+b+c) = rs$$
+  又三塊的高都是 $r$（等高），故面積比直接等於底邊長之比 $c : a : b$！</p>
+  <p><strong>(3) 推導直角三角形 $r = \frac{a+b-c}{2}$：</strong><br>
+  設 $\angle C = 90^\circ$，內切圓與 $\overline{BC}, \overline{CA}, \overline{AB}$ 切於 $D, E, F$。因為 $\angle C = \angle IDC = \angle IEC = 90^\circ$ 且 $\overline{ID} = \overline{IE} = r$，所以四邊形 $CDIE$ 是邊長為 $r$ 的<strong>正方形</strong>，得 $\overline{CD} = \overline{CE} = r$。<br>
+  因此剩餘線段 $\overline{BD} = a - r$，$\overline{AE} = b - r$。由「圓外一點到圓的兩切線段等長」得 $\overline{BF} = \overline{BD} = a - r$，$\overline{AF} = \overline{AE} = b - r$。<br>
+  把斜邊拼起來：$\overline{AB} = \overline{AF} + \overline{BF} \implies c = (b - r) + (a - r) = a + b - 2r$，移項即得：
+  $$r = \frac{a + b - c}{2}$$
+  （你也可以用面積公式驗算：$\frac{1}{2}ab = \frac{1}{2}r(a+b+c) \implies r = \frac{ab}{a+b+c}$，分子分母同乘 $(a+b-c)$ 並利用 $a^2+b^2=c^2$，同樣會化簡出 $\frac{a+b-c}{2}$！）</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（基本：內心角度計算）</span>
+  在 $\triangle ABC$ 中，$I$ 為內心。<br>
+  (1) 若 $\angle A = 70^\circ$，求 $\angle BIC$。<br>
+  (2) 若 $\angle BIC = 132^\circ$，求 $\angle A$。<br>
+  (3) 若 $\angle B = 50^\circ$，$\angle C = 74^\circ$，求 $\angle AIB$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>直接套用 $\angle BIC = 90^\circ + \frac{1}{2}\angle A$，注意哪一個角是「頂角」對應哪一個內心張角。<br>
+    (1) $\angle BIC = 90^\circ + \frac{1}{2}\angle A = 90^\circ + \frac{1}{2} \times 70^\circ = 90^\circ + 35^\circ = 125^\circ$。<br>
+    (2) $132^\circ = 90^\circ + \frac{1}{2}\angle A \implies \frac{1}{2}\angle A = 42^\circ \implies \angle A = 84^\circ$。<br>
+    (3) 題目問的是 $\angle AIB$，它對應的頂角是 $\angle C$！所以直接用 $\angle C = 74^\circ$（不需要繞路算 $\angle A$）：
+    $$\angle AIB = 90^\circ + \frac{1}{2}\angle C = 90^\circ + \frac{1}{2} \times 74^\circ = 90^\circ + 37^\circ = 127^\circ$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（中階：利用面積公式求一般三角形的內切圓半徑與面積比）</span>
+  等腰 $\triangle ABC$ 中，$\overline{AB} = \overline{AC} = 13$，底邊 $\overline{BC} = 10$，$I$ 為內心。求：<br>
+  (1) $\triangle ABC$ 的面積與內切圓半徑 $r$。<br>
+  (2) $\triangle AIB : \triangle BIC : \triangle CIA$ 的面積比，並求出 $\triangle BIC$ 的面積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>這不是直角三角形，所以不能用 $\frac{a+b-c}{2}$，要想到萬用公式 $\triangle ABC = \frac{1}{2}r(a+b+c)$！<br>
+    (1) 作底邊上的高 $\overline{AD} \perp \overline{BC}$，則 $\overline{BD} = \frac{10}{2} = 5$。<br>
+    在直角 $\triangle ABD$ 中，$\overline{AD} = \sqrt{13^2 - 5^2} = \sqrt{169 - 25} = \sqrt{144} = 12$。<br>
+    故 $\triangle ABC$ 面積 $= \frac{1}{2} \times 10 \times 12 = 60$。<br>
+    周長 $= 13 + 13 + 10 = 36$，半周長 $s = \frac{36}{2} = 18$。<br>
+    由 $\triangle ABC = rs$ 得：$60 = 18r \implies r = \frac{60}{18} = \frac{10}{3}$。<br>
+    (2) 三塊小三角形等高（高皆為 $r$），面積比等於底邊比：
+    $$\triangle AIB : \triangle BIC : \triangle CIA = \overline{AB} : \overline{BC} : \overline{CA} = 13 : 10 : 13$$
+    因此 $\triangle BIC$ 的面積為：
+    $$60 \times \frac{10}{13 + 10 + 13} = 60 \times \frac{10}{36} = \frac{50}{3}$$
+    （驗算：直接用底乘高除以 $2$，$\triangle BIC = \frac{1}{2} \times \overline{BC} \times r = \frac{1}{2} \times 10 \times \frac{10}{3} = \frac{50}{3}$，完全一致！）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（進階：直角三角形內切圓與切線長計算）</span>
+  直角 $\triangle ABC$ 中，$\angle C = 90^\circ$，$\overline{AC} = 6$，$\overline{BC} = 8$，$I$ 為內心，內切圓分別切 $\overline{BC}, \overline{CA}, \overline{AB}$ 於 $D, E, F$。求：<br>
+  (1) 內切圓半徑 $r$。<br>
+  (2) 切線段 $\overline{AF}$ 與 $\overline{BF}$ 的長度。<br>
+  (3) $\overline{AI}$ 與 $\overline{CI}$ 的長度。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>直角三角形先求斜邊，再用 $r = \frac{a+b-c}{2}$ 速算半徑；接著看到 $I$ 到切點的連線垂直於邊，就能構造直角三角形用畢氏定理求 $\overline{AI}, \overline{CI}$！<br>
+    (1) 由畢氏定理，斜邊 $\overline{AB} = \sqrt{6^2 + 8^2} = 10$。<br>
+    代入直角三角形內切圓半徑公式：
+    $$r = \frac{6 + 8 - 10}{2} = \frac{4}{2} = 2$$
+    (2) 四邊形 $CDIE$ 為邊長 $r = 2$ 的正方形，故 $\overline{CD} = \overline{CE} = 2$。<br>
+    由切線長相等：
+    $$\overline{AF} = \overline{AE} = \overline{AC} - \overline{CE} = 6 - 2 = 4$$
+    $$\overline{BF} = \overline{BD} = \overline{BC} - \overline{CD} = 8 - 2 = 6$$
+    （驗算：$\overline{AF} + \overline{BF} = 4 + 6 = 10 = \overline{AB}$，正確！）<br>
+    (3) 在直角 $\triangle AEI$ 中，$\angle AEI = 90^\circ$，$\overline{AE} = 4$，$\overline{IE} = r = 2$，故：
+    $$\overline{AI} = \sqrt{4^2 + 2^2} = \sqrt{20} = 2\sqrt{5}$$
+    在正方形 $CDIE$ 中，$\overline{CI}$ 是對角線，故：
+    $$\overline{CI} = \sqrt{2^2 + 2^2} = 2\sqrt{2}$$
+  </div></details>
+</div>
+
+<h2>三、三角形的重心（三中線的交點）</h2>
+<p>接著回到第三個問題：怎麼找到一塊均勻三角形薄板的平衡點？在物理上，一條直線如果能把三角形分成左右<strong>面積相等</strong>的兩半，平衡點就會落在此直線上。對三角形而言，連接一個頂點與對邊<strong>中點</strong>的線段稱為<strong>中線</strong>——因為左右兩個小三角形等底同高，面積完全相等！因此，三條中線的交點就是整個三角形的質量中心，也就是<strong>重心</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義　中線與重心</span>
+  <ul>
+    <li>連接三角形一個頂點與其對邊<strong>中點</strong>的線段，稱為三角形的<strong>中線</strong>。每個三角形都有三條中線。</li>
+    <li>三角形的三條中線會交於同一點，這個交點稱為此三角形的<strong>重心</strong>（通常記作 $G$）。</li>
+    <li>無論銳角、直角或鈍角三角形，<strong>重心永遠在三角形的內部</strong>。</li>
+  </ul>
+</div>
+
+<svg width="420" height="245" viewBox="0 0 420 245" role="img" aria-label="三角形的三條中線交於重心 G，將中線分成 2:1 且分成六個等面積小三角形">
+  <polygon points="180,25 50,215 350,215" fill="#f6f8f3" stroke="#1f2933" stroke-width="2"/>
+  <!-- 三條中線 -->
+  <line x1="180" y1="25" x2="200" y2="215" stroke="#2f5d8a" stroke-width="1.8"/>
+  <line x1="50" y1="215" x2="265" y2="120" stroke="#2f5d8a" stroke-width="1.8"/>
+  <line x1="350" y1="215" x2="115" y2="120" stroke="#2f5d8a" stroke-width="1.8"/>
+  <!-- 中點連線 EF（虛線提示證明） -->
+  <line x1="115" y1="120" x2="265" y2="120" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <!-- 重心與中點 -->
+  <circle cx="193.33" cy="151.67" r="4.5" fill="#c0392b"/>
+  <circle cx="200" cy="215" r="3" fill="#2f5d8a"/>
+  <circle cx="265" cy="120" r="3" fill="#2f5d8a"/>
+  <circle cx="115" cy="120" r="3" fill="#2f5d8a"/>
+  <!-- 標籤 -->
+  <text x="180" y="18" font-size="15" text-anchor="middle" fill="#1f2933">A</text>
+  <text x="36" y="222" font-size="15" text-anchor="middle" fill="#1f2933">B</text>
+  <text x="364" y="222" font-size="15" text-anchor="middle" fill="#1f2933">C</text>
+  <text x="200" y="234" font-size="14" text-anchor="middle" fill="#2f5d8a">D</text>
+  <text x="278" y="118" font-size="14" fill="#2f5d8a">E</text>
+  <text x="98" y="118" font-size="14" fill="#2f5d8a">F</text>
+  <text x="206" y="148" font-size="15" font-weight="700" fill="#c0392b">G</text>
+  <!-- 2:1 標示 -->
+  <text x="176" y="96" font-size="13" font-weight="700" fill="#2f5d8a">2</text>
+  <text x="186" y="190" font-size="13" font-weight="700" fill="#2f5d8a">1</text>
+</svg>
+
+<div class="box thm">
+  <span class="label">性質　重心的兩大核心性質</span>
+  設 $G$ 為 $\triangle ABC$ 的重心，$\overline{AD}, \overline{BE}, \overline{CF}$ 為三條中線（$D, E, F$ 分別為 $\overline{BC}, \overline{CA}, \overline{AB}$ 中點），則：
+  <ol>
+    <li><strong>$2:1$ 分割性質</strong>：重心將每條中線分成 $2:1$ 兩段（<strong>頂點到重心較長，重心到中點較短</strong>）：
+      $$\overline{AG}:\overline{GD} = \overline{BG}:\overline{GE} = \overline{CG}:\overline{GF} = 2:1$$
+      換句話說：$\overline{AG} = \dfrac{2}{3}\overline{AD}$，$\overline{GD} = \dfrac{1}{3}\overline{AD}$。
+    </li>
+    <li><strong>面積等分性質</strong>：
+      <ul>
+        <li>三條中線將 $\triangle ABC$ 分成 <strong>6 個面積相等</strong>的小三角形，每塊面積皆為 $\dfrac{1}{6}\triangle ABC$：
+          $$\triangle AGF = \triangle BGF = \triangle BGD = \triangle CGD = \triangle CGE = \triangle AGE = \frac{1}{6}\triangle ABC$$
+        </li>
+        <li>連接重心與三個頂點，將 $\triangle ABC$ 分成 <strong>3 個面積相等</strong>的三角形，每塊面積皆為 $\dfrac{1}{3}\triangle ABC$：
+          $$\triangle AGB = \triangle BGC = \triangle CGA = \frac{1}{3}\triangle ABC$$
+        </li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼三中線共點、分成 $2:1$，而且六塊面積全相等？</span>
+  <p><strong>第一步：先證明任意兩條中線互相分成 $2:1$。</strong><br>
+  如上圖，取 $\overline{AC}$ 中點 $E$ 與 $\overline{AB}$ 中點 $F$，設中線 $\overline{BE}$ 與 $\overline{CF}$ 交於 $G$。連接 $\overline{EF}$（紅色虛線）。<br>
+  由「三角形兩邊中點連線性質」知：$\overline{EF} \parallel \overline{BC}$ 且 $\overline{EF} = \frac{1}{2}\overline{BC}$。<br>
+  因為 $\overline{EF} \parallel \overline{BC}$，所以 $\angle GEF = \angle GBC$、$\angle GFE = \angle GCB$（內錯角相等），故 $\triangle GEF \sim \triangle GBC$（AA 相似）！<br>
+  由相似三角形對應邊成比例：
+  $$\frac{\overline{GB}}{\overline{GE}} = \frac{\overline{GC}}{\overline{GF}} = \frac{\overline{BC}}{\overline{EF}} = \frac{2}{1}$$
+  所以 $\overline{BG}:\overline{GE} = 2:1$，$\overline{CG}:\overline{GF} = 2:1$。</p>
+  <p><strong>第二步：說明第三條中線 $\overline{AD}$ 也必過 $G$。</strong><br>
+  若改取中線 $\overline{AD}$ 與 $\overline{BE}$ 的交點 $G'$，用完全相同的方法可證 $\overline{BG'}:\overline{G'E} = 2:1$。因為線段 $\overline{BE}$ 上滿足「從 $B$ 到該點佔 $\frac{2}{3}$」的點只有唯一一個，所以 $G'$ 與 $G$ 必重合！故三條中線共點於 $G$，且皆分成 $2:1$。</p>
+  <p><strong>第三步：證明六塊小三角形面積相等。</strong><br>
+  因為 $D$ 是 $\overline{BC}$ 中點，所以 $\triangle BGD$ 與 $\triangle CGD$ 等底同高，面積相等，設為 $x$。<br>
+  同理，設 $\triangle CGE = \triangle AGE = y$，$\triangle AGF = \triangle BGF = z$。<br>
+  再看中線 $\overline{AD}$ 把 $\triangle ABC$ 平分為左右兩半：$\triangle ABD = \triangle ACD \implies x + 2z = x + 2y \implies y = z$。<br>
+  同理看中線 $\overline{BE}$：$\triangle ABE = \triangle CBE \implies 2z + y = 2x + y \implies x = z$。<br>
+  因此 $x = y = z = \dfrac{1}{6}\triangle ABC$，六塊小三角形面積全部相等！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（基本：重心 $2:1$ 比例與中線長計算）</span>
+  在 $\triangle ABC$ 中，$G$ 為重心，三條中線分別為 $\overline{AD}, \overline{BE}, \overline{CF}$。<br>
+  (1) 若 $\overline{AD} = 18$，求 $\overline{AG}$ 與 $\overline{GD}$。<br>
+  (2) 若 $\overline{BG} = 10$，$\overline{GF} = 4$，求 $\overline{BE}$ 與 $\overline{CF}$ 的長。<br>
+  (3) 若三中線長總和 $\overline{AD} + \overline{BE} + \overline{CF} = 42$，求 $\overline{GA} + \overline{GB} + \overline{GC}$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>記清楚「頂點到重心佔全中線的 $\frac{2}{3}$，重心到中點佔 $\frac{1}{3}$，兩段比為 $2:1$」。<br>
+    (1) $\overline{AG} = \frac{2}{3}\overline{AD} = \frac{2}{3} \times 18 = 12$；$\overline{GD} = \frac{1}{3}\overline{AD} = \frac{1}{3} \times 18 = 6$。<br>
+    (2) 由 $\overline{BG} = \frac{2}{3}\overline{BE}$，得 $\overline{BE} = \frac{3}{2}\overline{BG} = \frac{3}{2} \times 10 = 15$。<br>
+    由 $\overline{GF} = \frac{1}{3}\overline{CF}$，得 $\overline{CF} = 3\overline{GF} = 3 \times 4 = 12$。<br>
+    (3) 因為 $\overline{GA} = \frac{2}{3}\overline{AD}$、$\overline{GB} = \frac{2}{3}\overline{BE}$、$\overline{GC} = \frac{2}{3}\overline{CF}$，三式相加：
+    $$\overline{GA} + \overline{GB} + \overline{GC} = \frac{2}{3}(\overline{AD} + \overline{BE} + \overline{CF}) = \frac{2}{3} \times 42 = 28$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（進階：重心面積分割與中點連線綜合題）</span>
+  在 $\triangle ABC$ 中，$G$ 為重心，$\overline{AD}, \overline{BE}, \overline{CF}$ 為三條中線，已知 $\triangle ABC$ 面積為 $72$。求：<br>
+  (1) 四邊形 $CDGE$ 的面積。<br>
+  (2) 連接 $\overline{EF}$，求 $\triangle GEF$ 的面積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到重心求面積，立刻把 $\triangle ABC$ 切成 6 塊相等的小三角形（每塊 $\frac{1}{6}$）；看到兩邊中點連線 $\overline{EF}$，想到相似三角形面積比等於邊長平方比！<br>
+    (1) 每一塊小三角形面積 $= \frac{1}{6} \times 72 = 12$。<br>
+    四邊形 $CDGE$ 剛好由 $\triangle CGD$ 與 $\triangle CGE$ 兩塊拼成，因此：
+    $$\text{四邊形 } CDGE \text{ 面積} = 2 \times 12 = 24$$
+    (2) 方法一（用相似三角形）：如上面證明過程，$\triangle GEF \sim \triangle GBC$，且對應邊比 $\overline{EF}:\overline{BC} = 1:2$，故面積比為 $1^2 : 2^2 = 1:4$。<br>
+    因為 $\triangle GBC = \frac{1}{3}\triangle ABC = \frac{1}{3} \times 72 = 24$，所以：
+    $$\triangle GEF = \frac{1}{4}\triangle GBC = \frac{1}{4} \times 24 = 6$$
+    方法二（用等高底邊比）：在 $\triangle CGE$ 與 $\triangle GEF$ 中，看成以 $\overline{CG}, \overline{GF}$ 為底（共線同高），因為 $\overline{CG}:\overline{GF} = 2:1$，所以 $\triangle GEF = \frac{1}{2}\triangle CGE = \frac{1}{2} \times 12 = 6$！兩種方法都得到 $6$。
+  </div></details>
+</div>
+
+<h2>四、特殊三角形的三心關係</h2>
+<p>學完外心、內心與重心各自的定義後，我們來看看當三角形具有<strong>對稱性</strong>或<strong>直角</strong>時，這三個心之間會產生哪些超級好用的捷徑公式！這是國中會考最愛出綜合題的地方。</p>
+
+<div class="box thm">
+  <span class="label">性質　三種特殊三角形的三心關係</span>
+  <ol>
+    <li><strong>等腰三角形（$\overline{AB} = \overline{AC}$）</strong>：
+      頂角平分線、底邊上的中線、底邊上的高、底邊的中垂線<strong>四線合一</strong>，都是同一條對稱軸。因此，外心 $O$、內心 $I$、重心 $G$ <strong>三點共線</strong>，全部落在底邊的高（對稱軸）上。
+    </li>
+    <li><strong>正三角形（邊長為 $a$）</strong>：
+      三條邊都對稱，所以外心 $O$、內心 $I$、重心 $G$ <strong>三心合一</strong>（重合為同一點）！設正三角形的高為 $h = \dfrac{\sqrt{3}}{2}a$，則由重心 $2:1$ 性質立刻得到：
+      <ul>
+        <li>外接圓半徑：$R = \dfrac{2}{3}h = \dfrac{\sqrt{3}}{3}a$</li>
+        <li>內切圓半徑：$r = \dfrac{1}{3}h = \dfrac{\sqrt{3}}{6}a$</li>
+        <li>半徑比：$R : r = 2 : 1$（外接圓面積是內切圓面積的 $4$ 倍）</li>
+      </ul>
+    </li>
+    <li><strong>直角三角形（$\angle C = 90^\circ$，兩股 $a, b$，斜邊 $c$）</strong>：
+      <ul>
+        <li>外心 $O$ 在斜邊 $\overline{AB}$ 中點，外接圓半徑 $R = \dfrac{c}{2}$。</li>
+        <li>內切圓半徑 $r = \dfrac{a + b - c}{2}$，由此可得巧算恆等式：$R + r = \dfrac{a + b}{2}$。</li>
+        <li>斜邊中線 $\overline{CO} = R = \dfrac{c}{2}$，重心 $G$ 就在 $\overline{CO}$ 上且 $\overline{CG}:\overline{GO} = 2:1$，因此：
+          $$\overline{CG} = \frac{2}{3}\overline{CO} = \frac{c}{3}, \qquad \overline{OG} = \frac{1}{3}\overline{CO} = \frac{c}{6}$$
+        </li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<svg width="464" height="295" viewBox="0 0 464 295" role="img" aria-label="6-8-10 直角三角形的外心 O、內心 I、重心 G 位置圖">
+  <!-- 外接圓 (中心 186,158，半徑 120) -->
+  <circle cx="186" cy="158" r="120" fill="none" stroke="#2f5d8a" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <!-- 直角三角形 A(90,86), C(90,230), B(282,230) -->
+  <polygon points="90,86 90,230 282,230" fill="#f6f8f3" fill-opacity="0.7" stroke="#1f2933" stroke-width="2"/>
+  <polyline points="90,217 103,217 103,230" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+  <!-- 內切圓 (中心 138,182，半徑 48) -->
+  <circle cx="138" cy="182" r="48" fill="#eaf2fb" fill-opacity="0.55" stroke="#3c8c74" stroke-width="1.8"/>
+  <!-- 斜邊中線 CO -->
+  <line x1="90" y1="230" x2="186" y2="158" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <!-- 三心點 -->
+  <circle cx="186" cy="158" r="4.5" fill="#2f5d8a"/>
+  <circle cx="138" cy="182" r="4.5" fill="#3c8c74"/>
+  <circle cx="154" cy="182" r="4.5" fill="#c0392b"/>
+  <!-- 頂點與三心標籤 -->
+  <text x="80" y="80" font-size="15" text-anchor="middle" fill="#1f2933">A</text>
+  <text x="295" y="236" font-size="15" text-anchor="middle" fill="#1f2933">B</text>
+  <text x="77" y="238" font-size="15" text-anchor="middle" fill="#1f2933">C</text>
+  <text x="74" y="164" font-size="13" fill="#5f6b7a">6</text>
+  <text x="186" y="248" font-size="13" text-anchor="middle" fill="#5f6b7a">8</text>
+  <text x="200" y="150" font-size="14" font-weight="700" fill="#2f5d8a">O</text>
+  <text x="124" y="198" font-size="14" font-weight="700" fill="#3c8c74">I</text>
+  <text x="163" y="197" font-size="14" font-weight="700" fill="#c0392b">G</text>
+  <!-- 圖例 -->
+  <g font-size="13" fill="#1f2933">
+    <circle cx="322" cy="88" r="4.5" fill="#2f5d8a"/><text x="334" y="93">外心 O（R = 5）</text>
+    <circle cx="322" cy="116" r="4.5" fill="#3c8c74"/><text x="334" y="121">內心 I（r = 2）</text>
+    <circle cx="322" cy="144" r="4.5" fill="#c0392b"/><text x="334" y="149">重心 G（OG = 5/3）</text>
+  </g>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 9（正三角形三心合一）</span>
+  已知正 $\triangle ABC$ 的邊長為 $6\sqrt{3}$，求：<br>
+  (1) 正 $\triangle ABC$ 的高 $h$ 與面積。<br>
+  (2) 外接圓半徑 $R$ 與內切圓半徑 $r$。<br>
+  (3) 外接圓與內切圓之間「環形區域」的面積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>正三角形「三心合一」，只要算出高 $h$，再用 $R = \frac{2}{3}h$、$r = \frac{1}{3}h$，完全不用硬背根號公式！<br>
+    (1) 設邊長 $a = 6\sqrt{3}$，則高：
+    $$h = \frac{\sqrt{3}}{2}a = \frac{\sqrt{3}}{2} \times 6\sqrt{3} = \frac{18}{2} = 9$$
+    面積 $= \frac{1}{2} \times a \times h = \frac{1}{2} \times 6\sqrt{3} \times 9 = 27\sqrt{3}$。<br>
+    (2) 因為正三角形的外心、內心、重心重合，重心將高（即中線）分成 $2:1$：
+    $$R = \frac{2}{3}h = \frac{2}{3} \times 9 = 6, \qquad r = \frac{1}{3}h = \frac{1}{3} \times 9 = 3$$
+    (3) 環形區域面積 $=$ 外接圓面積 $-$ 內切圓面積：
+    $$\pi R^2 - \pi r^2 = \pi(6^2 - 3^2) = \pi(36 - 9) = 27\pi$$
+    <strong>小技巧：</strong>正三角形外接圓與內切圓是<strong>同心圓</strong>，且 $R^2 - r^2 = \left(\frac{a}{2}\right)^2$，所以環形面積永遠等於 $\frac{\pi a^2}{4}$！代入 $a=6\sqrt{3}$ 得 $\frac{108\pi}{4} = 27\pi$，一秒驗算！
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（直角三角形三心大綜合）</span>
+  直角 $\triangle ABC$ 中，$\angle C = 90^\circ$，$\overline{BC} = 5$，$\overline{AC} = 12$，且 $O, I, G$ 分別為 $\triangle ABC$ 的外心、內心與重心。求：<br>
+  (1) 外接圓半徑 $R$ 與內切圓半徑 $r$。<br>
+  (2) 外心與重心的距離 $\overline{OG}$，以及 $\overline{CG}$。<br>
+  (3) $\triangle BIC$ 的面積與 $\triangle BGC$ 的面積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>遇到直角三角形「三心全問」的題目，先把三邊 $5, 12, 13$ 寫好，再分別套用外心（斜邊一半）、內心（$\frac{a+b-c}{2}$）、重心（$\overline{CO}$ 分成 $2:1$）的專屬公式。<br>
+    (1) 由畢氏定理，斜邊 $\overline{AB} = \sqrt{5^2 + 12^2} = \sqrt{25 + 144} = 13$。<br>
+    外接圓半徑 $R = \dfrac{13}{2} = 6.5$。<br>
+    內切圓半徑 $r = \dfrac{5 + 12 - 13}{2} = \dfrac{4}{2} = 2$。<br>
+    （驗算：$R + r = 6.5 + 2 = 8.5$，而 $\frac{a+b}{2} = \frac{5+12}{2} = 8.5$，吻合！）<br>
+    (2) 因為 $O$ 是斜邊 $\overline{AB}$ 中點，所以 $\overline{CO}$ 就是斜邊上的中線，長度為 $R = \frac{13}{2}$。重心 $G$ 在 $\overline{CO}$ 上且 $\overline{CG}:\overline{GO} = 2:1$，故：
+    $$\overline{OG} = \frac{1}{3}\overline{CO} = \frac{1}{3} \times \frac{13}{2} = \frac{13}{6}, \qquad \overline{CG} = \frac{2}{3}\overline{CO} = \frac{2}{3} \times \frac{13}{2} = \frac{13}{3}$$
+    (3) 整個 $\triangle ABC$ 的面積 $= \frac{1}{2} \times 5 \times 12 = 30$。<br>
+    ・$\triangle BIC$ 以 $\overline{BC} = 5$ 為底、內切圓半徑 $r = 2$ 為高，故面積 $= \frac{1}{2} \times 5 \times 2 = 5$。<br>
+    ・重心把 $\triangle ABC$ 分成三個等面積三角形，故 $\triangle BGC = \frac{1}{3}\triangle ABC = \frac{1}{3} \times 30 = 10$。
+  </div></details>
+</div>
+
+<h2>五、坐標平面上的三心與進階延伸</h2>
+<p>如果把三角形放在直角坐標平面上，三個頂點的坐標都已知，我們能不能直接用代數算出重心、外心與內心的坐標？其中<strong>重心公式</strong>最簡潔漂亮，是國中與高中銜接的必備工具！</p>
+
+<div class="box thm">
+  <span class="label">公式　坐標平面上的重心公式</span>
+  在直角坐標平面上，若 $\triangle ABC$ 的三頂點坐標分別為 $A(x_1, y_1)$、$B(x_2, y_2)$、$C(x_3, y_3)$，則其重心 $G$ 的坐標就是三頂點坐標的<strong>算術平均數</strong>：
+  $$G\left(\frac{x_1 + x_2 + x_3}{3},\ \frac{y_1 + y_2 + y_3}{3}\right)$$
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼重心坐標正好是三頂點坐標的平均值？</span>
+  先求 $\overline{BC}$ 的中點 $D$，由中點坐標公式得：
+  $$D\left(\frac{x_2 + x_3}{2},\ \frac{y_2 + y_3}{2}\right)$$
+  重心 $G(x_G, y_G)$ 落在中線 $\overline{AD}$ 上，且 $\overline{AG} : \overline{GD} = 2 : 1$，也就是 $G$ 從 $A$ 往 $D$ 走了全程的 $\dfrac{2}{3}$。因此看 $x$ 坐標的變化量：
+  $$x_G = x_1 + \frac{2}{3}\left(\frac{x_2 + x_3}{2} - x_1\right) = x_1 + \frac{x_2 + x_3}{3} - \frac{2}{3}x_1 = \frac{x_1 + x_2 + x_3}{3}$$
+  同理，看 $y$ 坐標也可推得 $y_G = \dfrac{y_1 + y_2 + y_3}{3}$！這就是重心公式如此對稱的原因。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（坐標平面上的外心、內心與重心）</span>
+  在坐標平面上，已知 $\triangle PAB$ 的三頂點分別為原點 $P(0,0)$、$A(0,8)$、$B(6,0)$。求 $\triangle PAB$ 的：<br>
+  (1) 外心 $O$ 的坐標。<br>
+  (2) 重心 $G$ 的坐標。<br>
+  (3) 內心 $I$ 的坐標。<br>
+  (4) 內心 $I$ 與外心 $O$ 的距離 $\overline{OI}$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先觀察頂點坐標：$P(0,0)$ 在原點，$A(0,8)$ 在 $y$ 軸正向，$B(6,0)$ 在 $x$ 軸正向，所以 $\triangle PAB$ 是以 $\angle P = 90^\circ$ 的<strong>直角三角形</strong>，兩股為 $6$ 與 $8$，斜邊 $\overline{AB} = 10$！<br>
+    (1) 直角三角形的外心在斜邊 $\overline{AB}$ 的中點：
+    $$O = \left(\frac{0+6}{2},\ \frac{8+0}{2}\right) = (3, 4)$$
+    (2) 直接套用重心公式：
+    $$G = \left(\frac{0+0+6}{3},\ \frac{0+8+0}{3}\right) = \left(2,\ \frac{8}{3}\right)$$
+    (3) 內切圓半徑 $r = \dfrac{6 + 8 - 10}{2} = 2$。因為內切圓在第一象限同時與 $x$ 軸（$\overline{PB}$）及 $y$ 軸（$\overline{PA}$）相切，所以圓心 $I$ 到 $x$ 軸與 $y$ 軸的距離都是 $r = 2$，因此：
+    $$I = (2, 2)$$
+    (4) 利用坐標平面兩點距離公式求 $\overline{OI}$：
+    $$\overline{OI} = \sqrt{(3 - 2)^2 + (4 - 2)^2} = \sqrt{1^2 + 2^2} = \sqrt{5}$$
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🔍 延伸：三角形的「五心」、歐拉線與歐拉距離公式（超出 108 課綱）</span>
+  <p>除了國中課綱必學的外心（$O$）、內心（$I$）、重心（$G$），高中與競賽幾何還會認識另外兩心，合稱三角形的<strong>五心</strong>：</p>
+  <ul>
+    <li><strong>垂心（$H$）</strong>：三角形三條<strong>高</strong>（或其延長線）的交點。銳角三角形的垂心在內部，直角三角形的垂心就是<strong>直角頂點</strong>，鈍角三角形的垂心在外部。</li>
+    <li><strong>旁心（$I_A, I_B, I_C$）</strong>：一個內角平分線與另兩個外角平分線的交點，是與三角形一邊及另兩邊延長線相切的圓（旁切圓）之圓心。每個三角形共有 $3$ 個旁心。</li>
+  </ul>
+  <p><strong>歐拉線（Euler Line）：</strong>18 世紀數學大師歐拉（Leonhard Euler）證明了一個驚人的定理——在任意非正三角形中，<strong>垂心 $H$、重心 $G$、外心 $O$ 三點必共線</strong>（這條直線稱為歐拉線），而且線段長度恆滿足：
+  $$\overline{HG} : \overline{GO} = 2 : 1$$
+  你可以馬上用直角三角形來驗證！直角三角形的垂心 $H$ 就是直角頂點 $C$，外心 $O$ 是斜邊中點，所以 $\overline{HO}$ 就是斜邊中線 $\overline{CO}$，重心 $G$ 當然在 $\overline{CO}$ 上且 $\overline{CG}:\overline{GO} = 2:1$！</p>
+  <p><strong>歐拉距離公式（Euler's Theorem）：</strong>在任意三角形中，外心 $O$ 與內心 $I$ 的距離只取決於外接圓半徑 $R$ 與內切圓半徑 $r$：
+  $$\overline{OI}^2 = R^2 - 2Rr = R(R - 2r)$$
+  因為距離平方 $\overline{OI}^2 \ge 0$ 且 $R \gt  0$，立刻得到幾何界著名的<strong>歐拉不等式</strong>：$R \ge 2r$（等號成立當且僅當 $\overline{OI}=0$，即正三角形時外心與內心重合！）。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（延伸應用：用歐拉距離公式驗算與求 $\overline{OI}$）</span>
+  (1) 試用歐拉距離公式 $\overline{OI}^2 = R^2 - 2Rr$，驗算例題 11（6-8-10 直角三角形）中 $\overline{OI}$ 的長度。<br>
+  (2) 若某三角形的外接圓半徑 $R = 6.5$、內切圓半徑 $r = 2$（即例題 10 的 5-12-13 直角三角形），求其外心與內心的距離 $\overline{OI}$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>直接代入歐拉距離公式 $\overline{OI} = \sqrt{R(R - 2r)}$，不需建坐標系就能秒殺外心到內心的距離！<br>
+    (1) 在 6-8-10 直角三角形中，$R = \frac{10}{2} = 5$，$r = \frac{6+8-10}{2} = 2$，代入公式：
+    $$\overline{OI}^2 = R(R - 2r) = 5 \times (5 - 2 \times 2) = 5 \times 1 = 5 \implies \overline{OI} = \sqrt{5}$$
+    與例題 11 用坐標兩點距離公式算出的 $\sqrt{5}$ 完全相同！<br>
+    (2) 代入 $R = \frac{13}{2}$、$r = 2$：
+    $$\overline{OI}^2 = \frac{13}{2}\left(\frac{13}{2} - 2 \times 2\right) = \frac{13}{2} \times \frac{5}{2} = \frac{65}{4}$$
+    開根號得 $\overline{OI} = \dfrac{\sqrt{65}}{2}$。
+  </div></details>
+</div>
+
+<h2>六、常見錯誤總整理</h2>
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤與避坑指南</span>
+  <ul>
+    <li><strong>錯誤 1：把外心與內心的「作圖線段」和「等距對象」搞混。</strong><br>
+      <em>正確觀念：</em><strong>外心</strong>是「中垂線」交點，到「三頂點」等距（畫外接圓）；<strong>內心</strong>是「角平分線」交點，到「三邊」垂直等距（畫內切圓）。口訣：「外中頂，內角邊」。</li>
+    <li><strong>錯誤 2：鈍角三角形求 $\angle BOC$ 時，無腦套用 $\angle BOC = 2\angle A$。</strong><br>
+      <em>正確做法：</em>當 $\angle A = 120^\circ$ 時，算出 $2\angle A = 240^\circ$ 已經超過 $180^\circ$ 了！此時外心在外部，$\angle BOC = 360^\circ - 2\angle A = 120^\circ$。</li>
+    <li><strong>錯誤 3：對任意三角形套用 $r = \dfrac{a+b-c}{2}$。</strong><br>
+      <em>正確做法：</em>$r = \frac{a+b-c}{2}$ <strong>限定直角三角形</strong>（$c$ 為斜邊）才能用！一般三角形求內切圓半徑，請一律使用面積公式 $\triangle ABC = \frac{1}{2}r(a+b+c)$。</li>
+    <li><strong>錯誤 4：重心的 $2:1$ 比例方向背反，或把 $\overline{AG}$ 算成 $\frac{1}{2}\overline{AD}$。</strong><br>
+      <em>正確做法：</em>頂點到重心較長（佔 $2$ 份），重心到中點較短（佔 $1$ 份），全中線共 $2+1=3$ 份。所以 $\overline{AG} = \frac{2}{3}\overline{AD}$，$\overline{GD} = \frac{1}{3}\overline{AD}$。</li>
+    <li><strong>錯誤 5：以為「等腰三角形」也三心合一。</strong><br>
+      <em>正確觀念：</em>一般等腰三角形只有「三心共線」（都在底邊的高上），三點並不重合；唯有<strong>正三角形</strong>才是三心合一！</li>
+  </ul>
+</div>
+
+<h2>七、隨堂練習</h2>
+<ol class="practice">
+  <li>在 $\triangle ABC$ 中，$O$ 為外心。若 $\angle A = 52^\circ$，求 $\angle BOC$；若 $\angle A = 128^\circ$，求 $\angle BOC$。<div class="answer-space"></div></li>
+  <li>直角 $\triangle ABC$ 中，$\angle B = 90^\circ$，$\overline{AB} = 9$，$\overline{BC} = 12$，求外接圓半徑 $R$ 與內切圓半徑 $r$。<div class="answer-space"></div></li>
+  <li>在 $\triangle ABC$ 中，$I$ 為內心，若 $\angle BIC = 118^\circ$，求 $\angle A$。<div class="answer-space"></div></li>
+  <li>已知 $\triangle ABC$ 的周長為 $30$，內切圓半徑 $r = 4$，求 $\triangle ABC$ 的面積。<div class="answer-space"></div></li>
+  <li>在 $\triangle ABC$ 中，$I$ 為內心，已知三邊長之比 $\overline{AB} : \overline{BC} : \overline{CA} = 4 : 5 : 6$，且 $\triangle ABC$ 的面積為 $45$，求 $\triangle AIB$ 的面積。<div class="answer-space"></div></li>
+  <li>在 $\triangle ABC$ 中，$G$ 為重心，三中線為 $\overline{AD}, \overline{BE}, \overline{CF}$。若 $\overline{AG} = 8$，$\overline{BE} = 15$，求 $\overline{AD}$ 與 $\overline{GE}$。<div class="answer-space"></div></li>
+  <li>正 $\triangle ABC$ 的內切圓半徑為 $2\sqrt{3}$，求此正三角形的高與外接圓半徑。<div class="answer-space"></div></li>
+  <li>坐標平面上，$A(-2, 5)$、$B(4, -1)$、$C(7, 8)$，求 $\triangle ABC$ 的重心 $G$ 坐標。<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案</summary><div>
+  1. $\angle A = 52^\circ$ 時，$\angle BOC = 2 \times 52^\circ = 104^\circ$；$\angle A = 128^\circ$ 時，$\angle BOC = 360^\circ - 2 \times 128^\circ = 104^\circ$。<br>
+  2. 斜邊 $\overline{AC} = \sqrt{9^2 + 12^2} = 15$；故 $R = \dfrac{15}{2} = 7.5$，$r = \dfrac{9 + 12 - 15}{2} = 3$。<br>
+  3. $118^\circ = 90^\circ + \frac{1}{2}\angle A \implies \frac{1}{2}\angle A = 28^\circ \implies \angle A = 56^\circ$。<br>
+  4. $\triangle ABC = \frac{1}{2} \times 4 \times 30 = 60$。<br>
+  5. 三塊面積比 $\triangle AIB : \triangle BIC : \triangle CIA = 4 : 5 : 6$，故 $\triangle AIB = 45 \times \dfrac{4}{4+5+6} = 45 \times \dfrac{4}{15} = 12$。<br>
+  6. $\overline{AD} = \frac{3}{2}\overline{AG} = \frac{3}{2} \times 8 = 12$；$\overline{GE} = \frac{1}{3}\overline{BE} = \frac{1}{3} \times 15 = 5$。<br>
+  7. 正三角形 $r = \frac{1}{3}h \implies h = 3r = 6\sqrt{3}$；外接圓半徑 $R = 2r = 4\sqrt{3}$。<br>
+  8. $G\left(\dfrac{-2+4+7}{3},\ \dfrac{5+(-1)+8}{3}\right) = G(3, 4)$。
+</div></details>
+
+<h2>八、課後習題</h2>
+<h3>【基礎題】</h3>
+<ol class="practice">
+  <li>若 $O$ 為 $\triangle ABC$ 的外心，$\angle OAB = 25^\circ$，$\angle OAC = 35^\circ$，且 $O$ 在 $\triangle ABC$ 內部，求 $\angle BAC$ 與 $\angle BOC$。</li>
+  <li>在 $\triangle ABC$ 中，$I$ 為內心。若 $\angle B = 64^\circ$，$\angle C = 48^\circ$，求 $\angle BIC$ 與 $\angle AIB$。</li>
+  <li>已知 $\triangle ABC$ 面積為 $54$，$G$ 為重心，三中線為 $\overline{AD}, \overline{BE}, \overline{CF}$，求 $\triangle AGB$ 與四邊形 $AFGE$ 的面積。</li>
+  <li>直角 $\triangle ABC$ 中，$\angle C = 90^\circ$，斜邊 $\overline{AB} = 18$，$O$ 為外心、$G$ 為重心，求 $\overline{CO}$、$\overline{CG}$ 與 $\overline{OG}$。</li>
+</ol>
+
+<h3>【進階題】</h3>
+<ol class="practice" start="5">
+  <li>等腰 $\triangle ABC$ 中，$\overline{AB} = \overline{AC} = 15$，底邊 $\overline{BC} = 24$，求 $\triangle ABC$ 的外接圓半徑 $R$ 與內切圓半徑 $r$。</li>
+  <li>在 $\triangle ABC$ 中，$I$ 為內心，過 $I$ 作直線平行於 $\overline{BC}$，分別交 $\overline{AB}, \overline{AC}$ 於 $D, E$。若 $\overline{AB} = 11$，$\overline{AC} = 14$，$\overline{BC} = 15$，求 $\triangle ADE$ 的周長。</li>
+  <li>直角 $\triangle ABC$ 中，$\angle C = 90^\circ$，兩股 $\overline{AC} = 8$，$\overline{BC} = 15$，$I$ 為內心，求內切圓半徑 $r$ 與 $\overline{AI}$ 的長度。</li>
+  <li>在 $\triangle ABC$ 中，兩條中線 $\overline{BE}$ 與 $\overline{CF}$ 互相垂直於重心 $G$。若 $\overline{BE} = 9$，$\overline{CF} = 12$，求 $\overline{BC}$ 的長度與 $\triangle ABC$ 的面積。</li>
+  <li>坐標平面上，$\triangle ABC$ 的兩頂點為 $A(2, -3)$、$B(-5, 7)$，若其重心為 $G(1, 2)$，求頂點 $C$ 的坐標。</li>
+</ol>
+
+<h3>【挑戰題】</h3>
+<ol class="practice" start="10">
+  <li>已知 $\triangle ABC$ 的三邊長為 $\overline{AB} = 13$、$\overline{BC} = 14$、$\overline{CA} = 15$（提示：作高 $\overline{AD} \perp \overline{BC}$ 可切成 $5\text{-}12\text{-}13$ 與 $9\text{-}12\text{-}15$ 兩個直角三角形），求 $\triangle ABC$ 的面積與內切圓半徑 $r$。</li>
+  <li>在直角 $\triangle ABC$ 中，$\angle C = 90^\circ$，已知其外接圓半徑 $R = 10$，內切圓半徑 $r = 4$，求 $\triangle ABC$ 的周長與面積。</li>
+  <li>在坐標平面上，$\triangle ABC$ 的三頂點為 $A(0, 12)$、$B(5, 0)$、$C(0, 0)$，求其外心 $O$、內心 $I$、重心 $G$ 的坐標，並求 $\triangle OIG$ 的面積。</li>
+</ol>
+
+<details><summary>課後習題答案與關鍵步驟</summary><div>
+  <strong>【基礎題】</strong><br>
+  1. $O$ 在內部，故 $\angle BAC = \angle OAB + \angle OAC = 25^\circ + 35^\circ = 60^\circ$；因為是銳角，所以 $\angle BOC = 2\angle BAC = 120^\circ$。<br>
+  2. $\angle A = 180^\circ - 64^\circ - 48^\circ = 68^\circ$，故 $\angle BIC = 90^\circ + \frac{1}{2}(68^\circ) = 124^\circ$；$\angle AIB = 90^\circ + \frac{1}{2}\angle C = 90^\circ + 24^\circ = 114^\circ$。<br>
+  3. $\triangle AGB = \frac{1}{3} \times 54 = 18$；四邊形 $AFGE$ 由兩塊 $\frac{1}{6}$ 組成，面積 $= \frac{2}{6} \times 54 = 18$。<br>
+  4. $\overline{CO} = \frac{1}{2}\overline{AB} = 9$；$\overline{CG} = \frac{2}{3}\overline{CO} = 6$；$\overline{OG} = \frac{1}{3}\overline{CO} = 3$。<br>
+  <br>
+  <strong>【進階題】</strong><br>
+  5. 作底邊高 $\overline{AD}$，$\overline{BD} = 12$，故 $\overline{AD} = \sqrt{15^2 - 12^2} = 9$。注意 $15^2 + 15^2 = 450 \lt  24^2 = 576$，為<strong>鈍角三角形</strong>，外心在外部，設 $\overline{OA} = \overline{OB} = R$，則 $\overline{OD} = R - 9$，在直角 $\triangle OBD$ 中：$R^2 = (R - 9)^2 + 12^2 \implies 18R = 225 \implies R = \dfrac{25}{2} = 12.5$。面積 $= \frac{1}{2} \times 24 \times 9 = 108$，半周長 $s = \frac{15+15+24}{2} = 27$，故 $r = \dfrac{108}{27} = 4$。<br>
+  6. 因為 $\overline{DE} \parallel \overline{BC}$，所以 $\angle DIB = \angle IBC$（內錯角）；又 $I$ 為內心，故 $\angle DBI = \angle IBC$，得 $\angle DIB = \angle DBI \implies \overline{DI} = \overline{DB}$。同理 $\overline{EI} = \overline{EC}$。因此 $\triangle ADE$ 周長 $= \overline{AD} + \overline{DI} + \overline{EI} + \overline{AE} = (\overline{AD} + \overline{DB}) + (\overline{AE} + \overline{EC}) = \overline{AB} + \overline{AC} = 11 + 14 = 25$。<br>
+  7. 斜邊 $\overline{AB} = \sqrt{8^2 + 15^2} = 17$，內切圓半徑 $r = \dfrac{8 + 15 - 17}{2} = 3$。切線段 $\overline{AE} = \overline{AC} - r = 8 - 3 = 5$，在直角 $\triangle AEI$ 中，$\overline{AI} = \sqrt{5^2 + 3^2} = \sqrt{34}$。<br>
+  8. 由重心 $2:1$ 得 $\overline{BG} = \frac{2}{3} \times 9 = 6$，$\overline{CG} = \frac{2}{3} \times 12 = 8$。因 $\overline{BG} \perp \overline{CG}$，在直角 $\triangle BGC$ 中：$\overline{BC} = \sqrt{6^2 + 8^2} = 10$；$\triangle BGC$ 面積 $= \frac{1}{2} \times 6 \times 8 = 24$，故 $\triangle ABC$ 面積 $= 3 \times 24 = 72$。<br>
+  9. 設 $C(x, y)$，由重心公式 $\frac{2 + (-5) + x}{3} = 1 \implies x = 6$；$\frac{-3 + 7 + y}{3} = 2 \implies y = 2$。故 $C(6, 2)$。<br>
+  <br>
+  <strong>【挑戰題】</strong><br>
+  10. 設 $\overline{BD} = x$，則 $\overline{CD} = 14 - x$，由共同高 $\overline{AD}^2 = 13^2 - x^2 = 15^2 - (14-x)^2 \implies 169 - x^2 = 225 - 196 + 28x - x^2 \implies 28x = 140 \implies x = 5$，故高 $\overline{AD} = \sqrt{13^2 - 5^2} = 12$。面積 $= \frac{1}{2} \times 14 \times 12 = 84$；半周長 $s = \frac{13+14+15}{2} = 21$，故 $r = \dfrac{84}{21} = 4$。<br>
+  11. 由 $R = \frac{c}{2} = 10$ 得斜邊 $c = 20$；由 $r = \frac{a+b-c}{2} = 4$ 得 $a + b = c + 2r = 20 + 8 = 28$。故周長 $= a + b + c = 28 + 20 = 48$；又面積 $= rs = 4 \times \frac{48}{2} = 96$！（不用真的把 $a, b$ 解出來就能直接算出面積！）<br>
+  12. 這是以 $C(0,0)$ 為直角的 $5\text{-}12\text{-}13$ 直角三角形：$O = \left(\dfrac{5}{2}, 6\right)$；$r = \dfrac{5+12-13}{2} = 2 \implies I(2, 2)$；$G = \left(\dfrac{0+5+0}{3}, \dfrac{12+0+0}{3}\right) = \left(\dfrac{5}{3}, 4\right)$。觀察發現 $O, G, C$ 共線，先用底高或鞋帶公式算 $\triangle OIG$ 面積：
+  $$\triangle OIG = \frac{1}{2}\left| \left(\frac{5}{2} - 2\right)(4 - 2) - \left(\frac{5}{3} - 2\right)(6 - 2) \right| = \frac{1}{2}\left| \frac{1}{2} \times 2 - \left(-\frac{1}{3}\right) \times 4 \right| = \frac{1}{2}\left| 1 + \frac{4}{3} \right| = \frac{7}{6}$$
+</div></details>
+
+<h2>九、重點整理</h2>
+<div class="box tip">
+  <span class="label">📋 三角形三心總比較表</span>
+  <table>
+    <thead>
+      <tr>
+        <th>項目</th>
+        <th>外心（$O$）</th>
+        <th>內心（$I$）</th>
+        <th>重心（$G$）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th>決定線段</th>
+        <td>三邊<strong>中垂線</strong>交點</td>
+        <td>三內<strong>角平分線</strong>交點</td>
+        <td>三條<strong>中線</strong>交點</td>
+      </tr>
+      <tr>
+        <th>等距／比例性質</th>
+        <td>到<strong>三頂點</strong>等距<br>$\overline{OA}=\overline{OB}=\overline{OC}=R$</td>
+        <td>到<strong>三邊</strong>垂直等距<br>$\overline{ID}=\overline{IE}=\overline{IF}=r$</td>
+        <td>將中線分成 <strong>$2:1$</strong><br>$\overline{AG}:\overline{GD}=2:1$</td>
+      </tr>
+      <tr>
+        <th>位置</th>
+        <td>銳角在內部、直角在斜邊中點、鈍角在外部</td>
+        <td>永遠在<strong>內部</strong></td>
+        <td>永遠在<strong>內部</strong></td>
+      </tr>
+      <tr>
+        <th>核心公式</th>
+        <td>銳角 $\angle BOC = 2\angle A$<br>鈍角 $\angle BOC = 360^\circ - 2\angle A$<br>直角 $R = \dfrac{c}{2}$</td>
+        <td>$\angle BIC = 90^\circ + \dfrac{1}{2}\angle A$<br>$\triangle = \dfrac{1}{2}r(a+b+c) = rs$<br>直角 $r = \dfrac{a+b-c}{2}$</td>
+        <td>六等分面積（各 $\dfrac{1}{6}$）<br>三等分面積（各 $\dfrac{1}{3}$）<br>$G\left(\dfrac{x_1+x_2+x_3}{3},\dfrac{y_1+y_2+y_3}{3}\right)$</td>
+      </tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><strong>等腰三角形</strong>：外心、內心、重心三點共線（皆在底邊的高上）。</li>
+    <li><strong>正三角形</strong>：外心、內心、重心<strong>三心合一</strong>，且 $R = \frac{2}{3}h$、$r = \frac{1}{3}h$（$R : r = 2:1$）。</li>
+    <li><strong>直角三角形</strong>：$R = \frac{c}{2}$、$r = \frac{a+b-c}{2}$、$R + r = \frac{a+b}{2}$、$\overline{CG} = \frac{c}{3}$、$\overline{OG} = \frac{c}{6}$。</li>
+  </ul>
+  <p>到這裡，國中階段的平面幾何核心已經全部拼圖完成！下一課<strong>〈二次函數〉</strong>，我們將把幾何裡的「對稱軸」與「最大最小值」帶回坐標平面與代數世界，認識優美的拋物線圖形與二次函數的應用。</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_4_推理證明.html">← 上一課：推理證明</a>
+  <a href="lesson_6_二次函數.html">下一課：二次函數 →</a>
+</footer>
+</div>
+</body>
+</html>

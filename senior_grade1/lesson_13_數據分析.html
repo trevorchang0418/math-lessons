@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中一年級｜第 13 課 數據分析</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">高中一年級</a> › 第 13 課</nav>
+
+<header class="lesson">
+  <div class="tag">高中一年級・第 13 課</div>
+  <h1>數據分析</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>掌握一維數據的<strong>集中趨勢</strong>指標（算術平均數、中位數、眾數、幾何平均數），理解各指標的適用情境與抗極端值能力。</li>
+    <li>理解並熟練計算一維數據的<strong>離散程度</strong>指標（全距、四分位距、變異數、標準差），能靈活切換「定義式」與「計算式」，並會處理兩組數據的合併標準差。</li>
+    <li>掌握數據經過<strong>線性伸縮平移</strong>（$y = ax + b$）時，平均數與標準差的變化規律，並會使用<strong>數據標準化（$Z$ 分數）</strong>進行跨科比較與簡化計算。</li>
+    <li>能繪製與判讀二維數據的<strong>散布圖</strong>，分辨正相關、負相關、零相關與非線性關係。</li>
+    <li>理解<strong>皮爾森相關係數 $r$</strong> 的構造邏輯與五大性質，能透過柯西不等式理解 $-1 \le r \le 1$，並清楚區分「相關」與「因果」。</li>
+    <li>理解<strong>最小平方法</strong>如何推導出<strong>最適直線（迴歸直線）</strong>，熟練計算 $y$ 對 $x$ 與 $x$ 對 $y$ 的迴歸直線並進行合理預測，認識延伸工具（調和平均數、樣本變異數與柴比雪夫不等式、向量餘弦觀點、決定係數 $R^2$ 與非線性線性化）。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li><strong>國一〈統計圖表與資料分析〉、國三〈四分位數與盒狀圖〉</strong>：算術平均數、中位數、眾數、百分位數與四分位數 $Q_1, Q_2, Q_3$、全距與四分位距的初步概念。</li>
+    <li><strong>高一第 4 課〈直線方程式〉</strong>：斜率、點斜式 $y - y_0 = m(x - x_0)$ 與兩直線交點求法。</li>
+    <li><strong>高一第 9 課〈多項式函數的圖形〉</strong>：一元二次函數 $f(t) = At^2 + Bt + C$（$A \gt 0$）透過<strong>配方法</strong>在 $t = -\dfrac{B}{2A}$ 處取得最小值，以及判別式 $\Delta = B^2 - 4AC \le 0$ 對應「恆大於等於 $0$」的性質。</li>
+    <li><strong>高一第 11 課〈數列與級數〉</strong>：連加符號 $\sum$ 的展開與線性性質：
+      $$\sum_{i=1}^n (a x_i + b y_i) = a\sum_{i=1}^n x_i + b\sum_{i=1}^n y_i, \qquad \sum_{i=1}^n c = nc.$$
+    </li>
+  </ul>
+</div>
+
+<p><strong>這一課在學什麼、為什麼要學？</strong>打開手機，我們每天都在接觸大量的數字：段考成績分布與五標、新聞媒體報導的「平均月薪」、股市基金的年化報酬率、氣象預報的氣溫與冷飲銷量、人工智慧模型從百萬筆資料中歸納出的預測趨勢。面對成千上萬筆雜亂的原始數據，光靠肉眼根本看不出規律。<strong>數據分析（Data Analysis）</strong>就是把雜亂的數字「濃縮出重點、翻譯成洞察」的科學方法。這一課分為兩大主軸：前半段研究<strong>一維數據</strong>，用「集中趨勢」抓出資料的中心位置，用「離散程度」衡量資料的穩定與波動；後半段進入<strong>二維數據</strong>，探討兩個變數之間有沒有同步變動的線性趨勢（<strong>相關係數</strong>），並找出一條最貼合資料的直線來做預測（<strong>迴歸直線</strong>）。這不只是學測每年必考的核心章節，也是現代資料科學、商管財經、醫學統計與機器學習最底層的共同語言。</p>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、一維數據的集中趨勢：平均數、中位數、眾數與幾何平均數</h2>
+
+<p>假設有一間小型設計工作室，包含老闆與員工共 9 人，他們的月薪（單位：萬元）由低到高分別是：</p>
+$$3,\ 3,\ 3,\ 4,\ 4,\ 5,\ 5,\ 6,\ 30.$$
+<p>這間公司在徵才廣告上寫著：「本公司平均月薪高達 7 萬元！」聽起來很誘人，但你仔細一算，全公司 9 個人裡面，竟然有 <strong>8 個人的月薪都低於 7 萬元</strong>！原來，全部人的薪水總和是 $3+3+3+4+4+5+5+6+30 = 63$ 萬元，除以 $9$ 確實等於 $7$ 萬元，但這完全是被老闆那筆 $30$ 萬元的<strong>極端值（離群值）</strong>硬生生拉高的。這個例子告訴我們：描述一組數據的「代表位置（中心）」不能只靠單一指標，必須同時認識多種<strong>集中趨勢（Central Tendency）</strong>統計量。</p>
+
+<svg width="720" height="196" viewBox="0 0 720 196" role="img" aria-label="9 人月薪點圖（單位萬元）：3,3,3,4,4,5,5,6,30，標示眾數 Mo=3、中位數 Me=4、算術平均數 μ=7（重心支點）與極端值老闆 30 萬">
+  <!-- 數線軸：val=0 在 x=50，每 1 單位 = 20px，val=30 在 x=650，val=32 在 x=690 -->
+  <line x1="40" y1="118" x2="700" y2="118" stroke="#1f2933" stroke-width="2"/>
+  <polygon points="700,118 690,113 690,123" fill="#1f2933"/>
+  <text x="698" y="164" font-size="13" text-anchor="end" fill="#5f6b7a">月薪（萬元）</text>
+
+  <!-- 刻度：0, 5, 10, 15, 20, 25, 30 -->
+  <g stroke="#1f2933" stroke-width="1.2" font-size="13" text-anchor="middle" fill="#1f2933">
+    <line x1="50" y1="113" x2="50" y2="123"/><text x="50" y="139" stroke="none">0</text>
+    <line x1="110" y1="115" x2="110" y2="121"/><text x="110" y="139" stroke="none" fill="#2f5d8a">3</text>
+    <line x1="130" y1="115" x2="130" y2="121"/>
+    <line x1="150" y1="113" x2="150" y2="123"/><text x="150" y="139" stroke="none">5</text>
+    <line x1="250" y1="113" x2="250" y2="123"/><text x="250" y="139" stroke="none">10</text>
+    <line x1="350" y1="113" x2="350" y2="123"/><text x="350" y="139" stroke="none">15</text>
+    <line x1="450" y1="113" x2="450" y2="123"/><text x="450" y="139" stroke="none">20</text>
+    <line x1="550" y1="113" x2="550" y2="123"/><text x="550" y="139" stroke="none">25</text>
+    <line x1="650" y1="113" x2="650" y2="123"/><text x="650" y="139" stroke="none" fill="#c0392b" font-weight="700">30</text>
+  </g>
+
+  <!-- 資料點：3(x=110)三個，4(x=130)兩個，5(x=150)兩個，6(x=170)一個，30(x=650)一個 -->
+  <g fill="#2f5d8a">
+    <circle cx="110" cy="104" r="5.5"/>
+    <circle cx="110" cy="89" r="5.5"/>
+    <circle cx="110" cy="74" r="5.5"/>
+    <circle cx="130" cy="104" r="5.5"/>
+    <circle cx="130" cy="89" r="5.5"/>
+    <circle cx="150" cy="104" r="5.5"/>
+    <circle cx="150" cy="89" r="5.5"/>
+    <circle cx="170" cy="104" r="5.5"/>
+  </g>
+  <!-- 極端值老闆 30 萬 -->
+  <circle cx="650" cy="104" r="6.5" fill="#c0392b"/>
+
+  <!-- 標註：眾數 Mo = 3 -->
+  <line x1="110" y1="65" x2="88" y2="40" stroke="#2f5d8a" stroke-width="1.3"/>
+  <text x="84" y="34" font-size="13.5" text-anchor="middle" fill="#2f5d8a" font-weight="700">眾數 Mo = 3</text>
+
+  <!-- 標註：中位數 Me = 4 -->
+  <line x1="130" y1="81" x2="215" y2="40" stroke="#2c7a5b" stroke-width="1.3"/>
+  <text x="230" y="34" font-size="13.5" text-anchor="middle" fill="#2c7a5b" font-weight="700">中位數 Me = 4（第 5 筆）</text>
+
+  <!-- 標註：極端值 -->
+  <line x1="650" y1="94" x2="632" y2="76" stroke="#c0392b" stroke-width="1.3"/>
+  <text x="612" y="48" font-size="13.5" text-anchor="middle" fill="#c0392b" font-weight="700">極端值（老闆 30 萬）</text>
+  <text x="612" y="66" font-size="12" text-anchor="middle" fill="#c0392b">把平均數往右大力拉動！</text>
+
+  <!-- 算術平均數 μ = 7 (x=190) 物理支點三角形 -->
+  <polygon points="190,120 179,144 201,144" fill="#d97706" stroke="#92400e" stroke-width="1.4"/>
+  <line x1="190" y1="146" x2="190" y2="162" stroke="#92400e" stroke-width="1.3"/>
+  <text x="200" y="178" font-size="14" text-anchor="middle" fill="#92400e" font-weight="700">算術平均數 μ = 7（數線上的重心支點）</text>
+</svg>
+
+<div class="box def">
+  <span class="label">定義　算術平均數、中位數、眾數與百分位數（四分位數）</span>
+  設有一組 $n$ 筆一維數據 $x_1, x_2, \dots, x_n$，將其由小到大重新排列後記為 $x_{(1)} \le x_{(2)} \le \cdots \le x_{(n)}$：
+  <ul>
+    <li><strong>算術平均數（Arithmetic Mean）</strong>：記作 $\mu$（希臘字母讀作 mu）或 $\bar{x}$，定義為所有數據總和除以筆數：
+      $$\mu = \bar{x} = \frac{x_1 + x_2 + \cdots + x_n}{n} = \frac{1}{n}\sum_{i=1}^n x_i.$$
+      <ul>
+        <li>若為<strong>加權平均</strong>（數值 $x_i$ 的權重或次數為 $w_i$），則 $\mu = \dfrac{\sum w_i x_i}{\sum w_i}$。</li>
+        <li>若為<strong>分組資料</strong>（只知各組區間與次數），則取各組的<strong>組中點</strong>作為該組代表值，再以各組次數加權計算。</li>
+      </ul>
+    </li>
+    <li><strong>中位數（Median，記作 $\mathrm{Me}$）</strong>：排序後居於最中間位置的數：
+      <ul>
+        <li>當 $n$ 為奇數，取正中央第 $\dfrac{n+1}{2}$ 筆：$x_{\left(\frac{n+1}{2}\right)}$。</li>
+        <li>當 $n$ 為偶數，取中間兩筆的算術平均：$\dfrac{x_{(n/2)} + x_{(n/2+1)}}{2}$。</li>
+      </ul>
+    </li>
+    <li><strong>眾數（Mode，記作 $\mathrm{Mo}$）</strong>：資料中<strong>出現次數最多</strong>的數值（眾數可能不只一個，也可能所有數次數都相同而無明確單一眾數）。</li>
+    <li><strong>第 $p$ 百分位數（$P_p$）與四分位數（108 課綱規則）</strong>：計算位置指標 $k = n \times \dfrac{p}{100}$：
+      <ul>
+        <li>若 $k$ <strong>不是整數</strong>，無條件進位成最小大於 $k$ 的整數 $m = \lceil k \rceil$，取第 $m$ 筆資料 $x_{(m)}$。</li>
+        <li>若 $k$ <strong>是整數</strong>，取第 $k$ 筆與第 $k+1$ 筆的算術平均 $\dfrac{x_{(k)} + x_{(k+1)}}{2}$。</li>
+        <li>特別地，<strong>第一、二、三四分位數</strong>分別定義為 $Q_1 = P_{25}$、$Q_2 = P_{50} = \mathrm{Me}$、$Q_3 = P_{75}$。</li>
+      </ul>
+    </li>
+  </ul>
+</div>
+
+<p>在上圖中，我們特別把算術平均數 $\mu = 7$ 畫成一個「翹翹板支點」。這不是比喻，而是精確的數學事實：每筆資料與平均數的差 $(x_i - \mu)$ 稱為<strong>離均差（Deviation from the Mean）</strong>，所有離均差的總和永遠等於 $0$！</p>
+$$\sum_{i=1}^n (x_i - \mu) = \sum_{i=1}^n x_i - n\mu = n\mu - n\mu = 0.$$
+<p>就拿剛才的 9 人薪資驗算：左邊 8 人的離均差分別是 $-4, -4, -4, -3, -3, -2, -2, -1$，加起來是 $-23$；右邊老闆一人的離均差是 $30 - 7 = +23$，兩邊力矩正好完全抵銷！也正因為「一人遠在 $+23$ 處就可以拉衡左邊 8 個人」，所以<strong>算術平均數極易受極端值影響</strong>；相對地，<strong>中位數與四分位數只看排序位置</strong>，不受極端數值大小的拉扯，因此在薪資、房價等嚴重偏態分布中，中位數往往更能代表「一般人」的處境。</p>
+
+<div class="box why">
+  <span class="label">💡 為什麼算術平均數是「平方誤差和最小」的中心，中位數是「絕對誤差和最小」的中心？</span>
+  如果我們想從數線上找一個代表數 $c$，讓它「離所有資料點 $x_1, \dots, x_n$ 越近越好」，衡量「總誤差」的常見方式有兩種：
+  <ol>
+    <li><strong>平方誤差和</strong> $f(c) = \sum_{i=1}^n (x_i - c)^2$：把每一項展開並整理成關於 $c$ 的二次多項式：
+      $$\begin{aligned}
+      f(c) &= \sum_{i=1}^n \left(x_i^2 - 2x_i c + c^2\right) = n c^2 - 2\left(\sum_{i=1}^n x_i\right) c + \sum_{i=1}^n x_i^2 \\
+      &= n c^2 - 2(n\mu) c + \sum_{i=1}^n x_i^2 = n(c - \mu)^2 + \left(\sum_{i=1}^n x_i^2 - n\mu^2\right).
+      \end{aligned}$$
+      因為 $n \gt 0$ 且 $(c - \mu)^2 \ge 0$，顯然<strong>當且僅當 $c = \mu$（算術平均數）時，$f(c)$ 取得唯一最小值</strong>！而且這個最小值恰好是 $\sum_{i=1}^n (x_i - \mu)^2$（這正是下一節「變異數」的分子！）。
+    </li>
+    <li><strong>絕對誤差和</strong> $g(c) = \sum_{i=1}^n |x_i - c|$：想像 $c$ 在數線上向右移動一點點 $\Delta c \gt 0$。此時，在 $c$ 左邊的點離 $c$ 變遠了（每個點貢獻 $+\Delta c$），在 $c$ 右邊的點離 $c$ 變近了（每個點貢獻 $-\Delta c$）。因此只要「右邊的點比左邊多」，往右移就能讓總距離變小；反之就往左移。唯有當<strong>左邊與右邊的點數一樣多</strong>——也就是 $c$ 落在<strong>中位數 $\mathrm{Me}$</strong>（若 $n$ 為偶數，落在最中間兩筆資料之間的閉區間 $[x_{(n/2)}, x_{(n/2+1)}]$）時，絕對誤差和 $g(c)$ 才會達到最小！</li>
+  </ol>
+  <p>這個對照一針見血地解釋了兩者的本質差異：平方會把極端大誤差放大成倍數（例如距離 $23$ 平方變成 $529$），所以平均數為了壓低最大平方和，不得不大幅偏向離群值；而絕對值對每個遠點只看「方向不看遠近」，所以中位數完全不為極端值所動。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基本：一維集中趨勢、離群值比較與分組資料）</span>
+  某班 10 位同學的小考成績由小到大依序為：$60,\ 65,\ 70,\ 70,\ 72,\ 74,\ 75,\ 78,\ 80,\ 96$。
+  <ol>
+    <li>求這 10 筆成績的算術平均數 $\mu$、中位數 $\mathrm{Me}$、眾數 $\mathrm{Mo}$，以及第一、第三四分位數 $Q_1, Q_3$。</li>
+    <li>若登錄成績時，不小心將最高分 $96$ 分誤植為 $16$ 分，求誤植後的算術平均數與中位數，並比較何者變動較劇烈？</li>
+    <li>另一組 20 位同學的分組段考成績如下表，估算其算術平均數：
+      <table>
+        <thead>
+          <tr><th>分數區間（含下限不含上限）</th><th>$50\sim 60$</th><th>$60\sim 70$</th><th>$70\sim 80$</th><th>$80\sim 90$</th><th>$90\sim 100$</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>人數（次數）</td><td>$2$</td><td>$5$</td><td>$8$</td><td>$4$</td><td>$1$</td></tr>
+        </tbody>
+      </table>
+    </li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    <strong>(1) 逐項依定義計算：</strong><br>
+    <ul>
+      <li><strong>算術平均數：</strong>先加總 $60+65+70+70+72+74+75+78+80+96 = 740$，故 $\mu = \dfrac{740}{10} = 74$ 分。</li>
+      <li><strong>中位數：</strong>$n = 10$ 為偶數，取第 $5$ 筆與第 $6$ 筆平均：$\mathrm{Me} = \dfrac{72 + 74}{2} = 73$ 分。</li>
+      <li><strong>眾數：</strong>$70$ 出現 $2$ 次，其餘分數各出現 $1$ 次，故 $\mathrm{Mo} = 70$ 分。</li>
+      <li><strong>四分位數：</strong>
+        $10 \times 25\% = 2.5$ 不是整數，無條件進位取第 $3$ 筆，得 $Q_1 = 70$ 分；<br>
+        $10 \times 75\% = 7.5$ 不是整數，無條件進位取第 $8$ 筆，得 $Q_3 = 78$ 分。
+      </li>
+    </ul>
+    <strong>(2) 誤植後的比較：</strong><br>
+    看到「單一數值從 $96$ 變成 $16$」，不必整個重加，直接利用差額調整總和！<br>
+    新總和 $= 740 - 96 + 16 = 660$，故新算術平均數 $= \dfrac{660}{10} = 66$ 分（一口氣下降了 $8$ 分）。<br>
+    重新由小到大排列：$16,\ 60,\ 65,\ 70,\ 70,\ 72,\ 74,\ 75,\ 78,\ 80$。<br>
+    新中位數為第 $5, 6$ 筆平均：$\dfrac{70 + 72}{2} = 71$ 分（僅下降 $2$ 分）。<br>
+    由此再次印證：算術平均數對極端值非常敏感，中位數則相對穩健。<br><br>
+    <strong>(3) 分組資料算術平均數：</strong><br>
+    看到分組區間，先找各組<strong>組中點</strong>：$55,\ 65,\ 75,\ 85,\ 95$，再以人數加權平均：
+    $$\mu \approx \frac{55\times 2 + 65\times 5 + 75\times 8 + 85\times 4 + 95\times 1}{2+5+8+4+1} = \frac{110 + 325 + 600 + 340 + 95}{20} = \frac{1470}{20} = 73.5 \text{ 分。}$$
+  </div></details>
+</div>
+
+<h3>成長率專用的中心指標：幾何平均數</h3>
+<p>算術平均數適合處理「相加累加」的量（例如總分、總薪資），但如果我們要平均的是「倍數」或「百分比成長率」，算術平均數就會嚴重出錯！來看一個經典的投資陷阱：</p>
+<p>小美把 $100$ 萬元投入某檔高波動基金，第一年大漲 $50\%$，第二年卻大跌 $50\%$。理財專員笑著說：「一年 $+50\%$、一年 $-50\%$，算術平均剛好 $0\%$，不賺不賠啦！」真的不賺不賠嗎？動手一算就破功：</p>
+$$\text{第一年底：}100 \times (1 + 50\%) = 150\text{ 萬元}, \qquad \text{第二年底：}150 \times (1 - 50\%) = 75\text{ 萬元！}$$
+<p>兩年下來竟然<strong>倒賠了 $25$ 萬元（剩原本的 $0.75$ 倍）</strong>！因為每一年的資金成長是<strong>相乘</strong>而不是相加，若兩年的「平均年成長率」是 $r$，意思應該是「連續兩年每年固定乘以 $(1+r)$，最終結果與實際相同」，也就是 $(1+r)^2 = 1.5 \times 0.5 = 0.75 \implies 1+r = \sqrt{0.75} \approx 0.866 \implies r \approx -13.4\%$。這就引出了<strong>幾何平均數</strong>的定義。</p>
+
+<div class="box def">
+  <span class="label">定義　幾何平均數（Geometric Mean）與平均成長率</span>
+  <ul>
+    <li>設 $x_1, x_2, \dots, x_n$ 為 $n$ 個<strong>正實數</strong>，其<strong>幾何平均數</strong>定義為連乘積開 $n$ 次方根：
+      $$G = \sqrt[n]{x_1 \cdot x_2 \cdots x_n} = (x_1 x_2 \cdots x_n)^{\frac{1}{n}}.$$
+    </li>
+    <li><strong>平均成長率公式</strong>：若連續 $n$ 期的各期成長率分別為 $r_1, r_2, \dots, r_n$（下跌時 $r_i \lt 0$，但必滿足 $1 + r_i \gt 0$），則各期倍率為 $x_i = 1 + r_i$。設平均每期成長率為 $r$，則必須滿足
+      $$(1 + r)^n = (1 + r_1)(1 + r_2)\cdots(1 + r_n)$$
+      因此
+      $$1 + r = \sqrt[n]{(1 + r_1)(1 + r_2)\cdots(1 + r_n)} \implies r = \sqrt[n]{(1 + r_1)(1 + r_2)\cdots(1 + r_n)} - 1.$$
+    </li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼波動越大、長期複合成長越吃虧？——算幾不等式的啟示</span>
+  第 3 課我們曾接觸過<strong>算幾不等式（AM-GM Inequality）</strong>：對任意正數 $x_1, \dots, x_n$，恆有
+  $$\frac{x_1 + x_2 + \cdots + x_n}{n} \ge \sqrt[n]{x_1 x_2 \cdots x_n},$$
+  且等號僅在 $x_1 = x_2 = \cdots = x_n$ 時成立。套用到成長倍率 $x_i = 1 + r_i$ 上，兩邊同時減 $1$ 就得到：
+  $$\underbrace{\frac{r_1 + r_2 + \cdots + r_n}{n}}_{\text{算術平均成長率}} \ge \underbrace{\sqrt[n]{(1+r_1)\cdots(1+r_n)} - 1}_{\text{真實平均成長率（幾何）}}.$$
+  這代表：只要各年報酬率有起有落（不完全相等），<strong>真實的複合成長率永遠嚴格小於算術平均成長率</strong>！而且正負震盪越劇烈（例如 $+50\%$ 配 $-50\%$ 變成 $0.75$，對比 $+10\%$ 配 $-10\%$ 變成 $0.99$），兩者的落差就越大。這就是金融投資界常說的「波動耗損（Volatility Drag）」。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（基本～中階：幾何平均數與連續年度平均成長率）</span>
+  <ol>
+    <li>某新創公司連續三年的營收成長率分別為 $+50\%$、$+20\%$、$-4\%$。求這三年的平均年成長率，並與錯誤的算術平均成長率比較。</li>
+    <li>某科技廠 2020 年底營收為 $100$ 億元，前兩年（2020～2022）因景氣低迷每年皆衰退 $10\%$；後兩年（2022～2024）轉型成功，每年皆成長 $60\%$。問這四年間的<strong>平均年成長率</strong>為何？2024 年底營收為多少億元？</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    <strong>(1) 看到「連續多期成長率」，先把它們全部換成「倍率 $1 + r_i$」！</strong><br>
+    三年的成長倍率分別為：
+    $$1 + 50\% = 1.5 = \frac{3}{2}, \qquad 1 + 20\% = 1.2 = \frac{6}{5}, \qquad 1 - 4\% = 0.96 = \frac{24}{25}.$$
+    設三年平均年成長率為 $r$，則三年總倍率為：
+    $$(1+r)^3 = \frac{3}{2} \times \frac{6}{5} \times \frac{24}{25} = \frac{216}{125} = \left(\frac{6}{5}\right)^3 = (1.2)^3.$$
+    開立方根得 $1 + r = 1.2 \implies r = 0.2 = 20\%$。<br>
+    若誤用算術平均會算出 $\dfrac{50\% + 20\% - 4\%}{3} = 22\%$，高估了真實複合成長率 $20\%$（符合算幾不等式 $A \gt G$）。<br><br>
+    <strong>(2) 四年的各年倍率分別是 $0.9,\ 0.9,\ 1.6,\ 1.6$：</strong><br>
+    四年總成長倍率為：
+    $$(1+r)^4 = (0.9)^2 \times (1.6)^2 = (0.9 \times 1.6)^2 = (1.44)^2 = \left((1.2)^2\right)^2 = (1.2)^4.$$
+    （小技巧：不要急著把 $0.81 \times 2.56 = 2.0736$ 乘開再硬開四次方根！先把次方配對 $(0.9\times 1.6)^2 = 1.44^2$，一眼就看出開四次方根等於 $\sqrt{1.44} = 1.2$！）<br>
+    因此 $1 + r = 1.2 \implies r = 20\%$，即四年平均年成長率為 $20\%$。<br>
+    2024 年底營收 $= 100 \times (1.2)^4 = 100 \times 2.0736 = 207.36$ 億元。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（進階：平方誤差最小值與兩班合併平均數）</span>
+  <ol>
+    <li>已知五筆數據為 $2,\ 5,\ 7,\ 10,\ 11$。試問實數 $c$ 為何值時，函數 $f(c) = (2-c)^2 + (5-c)^2 + (7-c)^2 + (10-c)^2 + (11-c)^2$ 有最小值？並求此最小值。</li>
+    <li>高一甲班數學段考平均為 $72$ 分，乙班平均為 $80$ 分，兩班合併後總平均為 $75$ 分。若兩班共有 $64$ 位學生，求甲、乙兩班各有多少人？</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    <strong>(1) 看到「$\sum (x_i - c)^2$ 求最小值」，立刻聯想到它在 $c = \mu$ 取最小值！</strong><br>
+    先求五筆數據的算術平均數：
+    $$\mu = \frac{2 + 5 + 7 + 10 + 11}{5} = \frac{35}{5} = 7.$$
+    由前文證明，$f(c)$ 在 $c = 7$ 時取得最小值，且最小值為：
+    $$f(7) = (2-7)^2 + (5-7)^2 + (7-7)^2 + (10-7)^2 + (11-7)^2 = 25 + 4 + 0 + 9 + 16 = 54.$$
+    （檢驗：若用配方法直接展開，$f(c) = 5c^2 - 70c + 299 = 5(c-7)^2 + 54$，答案完全一致！）<br><br>
+    <strong>(2) 兩班合併平均數（加權平均與槓桿原理）：</strong><br>
+    設甲班有 $n_1$ 人、乙班有 $n_2$ 人，依總分相等列式：
+    $$\frac{72 n_1 + 80 n_2}{n_1 + n_2} = 75 \implies 72 n_1 + 80 n_2 = 75 n_1 + 75 n_2 \implies 5 n_2 = 3 n_1 \implies n_1 : n_2 = 5 : 3.$$
+    （直觀心法——重心槓桿原理：總平均 $75$ 距離甲班 $72$ 為 $3$ 分、距離乙班 $80$ 為 $5$ 分，兩邊力矩平衡代表「人數比與距離成反比」，所以立刻看出 $n_1 : n_2 = 5 : 3$！）<br>
+    又 $n_1 + n_2 = 64$，故甲班人數 $n_1 = 64 \times \dfrac{5}{8} = 40$ 人，乙班人數 $n_2 = 64 \times \dfrac{3}{8} = 24$ 人。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🌟 延伸：三大平均數全家福——調和平均數與 $A \ge G \ge H$ 不等式</span>
+  <p>除了算術平均數 $A$（適合加法總量）與幾何平均數 $G$（適合乘法成長率），在物理與財務領域還常遇到第三種平均——<strong>調和平均數（Harmonic Mean，記作 $H$）</strong>，它定義為「倒數的算術平均之倒數」：</p>
+  $$H = \frac{n}{\dfrac{1}{x_1} + \dfrac{1}{x_2} + \cdots + \dfrac{1}{x_n}} \qquad (x_i \gt 0).$$
+  <p>對任意 $n$ 個正實數，三大平均數恆滿足著名的<strong>平均數不等式鏈</strong>：$A \ge G \ge H$，且等號皆僅在 $x_1 = x_2 = \cdots = x_n$ 時成立（當 $n=2$ 時，$H = \dfrac{2ab}{a+b}$，由 $G^2 = ab = A\cdot H$ 立即看出 $A \ge G \iff G \ge H$）。凡是「固定分子（例如固定距離求平均速率、固定金額買股票求平均成本）」的問題，答案必定是調和平均數！</p>
+  <p><strong>延伸例題：</strong>小明騎單車沿原路往返山頂，上山時速 $12$ 公里，下山時速 $20$ 公里。求小明往返全程的平均速率，並計算 $12$ 與 $20$ 的算術平均數 $A$、幾何平均數 $G$、調和平均數 $H$，驗證 $A \gt G \gt H$。</p>
+  <details><summary>看詳解</summary><div>
+    設單程山路長 $d$ 公里，則上山耗時 $\dfrac{d}{12}$ 小時、下山耗時 $\dfrac{d}{20}$ 小時。<br>
+    依「平均速率 $=$ 總路程 $\div$ 總時間」：
+    $$v_{\text{平均}} = \frac{2d}{\dfrac{d}{12} + \dfrac{d}{20}} = \frac{2}{\dfrac{1}{12} + \dfrac{1}{20}} = \frac{2}{\dfrac{5+3}{60}} = \frac{120}{8} = 15 \text{ 公里/小時。}$$
+    這恰好是 $12$ 與 $20$ 的調和平均數 $H = 15$（千萬別誤答算術平均 $\dfrac{12+20}{2}=16$，因為上山騎得慢，花在 $12\text{ km/h}$ 的時間遠比下山多，所以平均速率一定偏向 $12$！）。<br>
+    驗證三大平均數：
+    $$A = \frac{12+20}{2} = 16, \qquad G = \sqrt{12\times 20} = \sqrt{240} = 4\sqrt{15} \approx 15.49, \qquad H = 15,$$
+    確實滿足 $A(16) \gt G(15.49) \gt H(15)$，且 $A\cdot H = 16\times 15 = 240 = G^2$。
+  </div></details>
+</div>
+
+<!-- ===== 一之補充：直方圖、更多例題、小結與常見錯誤 ===== -->
+<h3>一之補充：用直方圖看「集中在哪裡」</h3>
+<p>中位數、平均數這些數字是「摘要」，而<strong>直方圖（Histogram）</strong>是把整組數據的樣子直接畫出來。做法很簡單：先把數據切成幾個等寬的<strong>組距</strong>（例如每 10 分一組），數出每組有幾人，再畫成一根根相連的長方形，長方形的高度就是該組的人數。看直方圖時，我們先看「最高的那一根在哪裡」（眾數所在的組），再看「左右是否對稱」（對稱代表平均與中位數接近，偏向一邊代表極端值可能在那一側）。</p>
+
+<figure>
+<svg viewBox="0 0 620 350" width="600" role="img" aria-label="例題 1 第 3 小題的分組直方圖：五組分數區間 50 到 100，人數分別為 2、5、8、4、1，並標示平均數 73.5 分的紅色虛線">
+  <!-- 座標軸：x 軸為分數，每 9 px 代表 1 分；y 軸為人數，每 30 px 代表 1 人 -->
+  <line x1="100" y1="300" x2="550" y2="300" stroke="#1f2933" stroke-width="1.6"/>
+  <line x1="100" y1="300" x2="100" y2="40" stroke="#1f2933" stroke-width="1.6"/>
+  <!-- 五根柱子（組距 10 分 = 90 px） -->
+  <rect x="100" y="240" width="90" height="60" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.4"/>
+  <rect x="190" y="150" width="90" height="150" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.4"/>
+  <rect x="280" y="60" width="90" height="240" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.4"/>
+  <rect x="370" y="180" width="90" height="120" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.4"/>
+  <rect x="460" y="270" width="90" height="30" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.4"/>
+  <!-- 柱上人數標籤 -->
+  <g font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">
+    <text x="145" y="232">2</text>
+    <text x="235" y="142">5</text>
+    <text x="325" y="52">8</text>
+    <text x="415" y="172">4</text>
+    <text x="505" y="262">1</text>
+  </g>
+  <!-- y 軸刻度 -->
+  <g font-size="13" fill="#5f6b7a" text-anchor="end">
+    <text x="92" y="304">0</text><text x="92" y="244">2</text><text x="92" y="184">4</text><text x="92" y="124">6</text><text x="92" y="64">8</text>
+  </g>
+  <!-- x 軸刻度（分數邊界） -->
+  <g font-size="13" fill="#1f2933" text-anchor="middle">
+    <text x="100" y="320">50</text><text x="190" y="320">60</text><text x="280" y="320">70</text><text x="370" y="320">80</text><text x="460" y="320">90</text><text x="550" y="320">100</text>
+  </g>
+  <!-- 平均數 73.5 的位置：x = 100 + (73.5 - 50) x 9 = 311.5 -->
+  <line x1="311.5" y1="40" x2="311.5" y2="300" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <text x="311.5" y="26" font-size="13" text-anchor="middle" fill="#c0392b" font-weight="700">平均 73.5 分</text>
+  <text x="60" y="36" font-size="13" fill="#1f2933">人數</text>
+  <text x="550" y="342" font-size="13" text-anchor="end" fill="#1f2933">分數（分）</text>
+</svg>
+<figcaption>圖：例題 1 第 (3) 小題的分組直方圖。每根柱子的高度是該組人數（縱軸），紅色虛線是平均數 73.5 分的位置。最高的柱子在 70 到 80 分，所以眾數所在組是 70 到 80 分。</figcaption>
+</figure>
+
+<div class="box ex">
+  <span class="label">補充例題 A（基本：奇數筆數據的三大中心指標）</span>
+  某週 5 天的每日運動步數（單位：千步）為 $4,\ 7,\ 7,\ 9,\ 13$。求平均數、中位數與眾數，並判斷 $13$ 這一天是不是極端值。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>三個指標各看一個角度：平均看「總量」，中位數看「中間位置」，眾數看「哪個數最常出現」。數據已經由小到大排好，可以直接找中間位置。<br>
+    <strong>步驟 1（平均數）：</strong>總和 $4+7+7+9+13 = 40$，所以 $\mu = \dfrac{40}{5} = 8$（千步）。<br>
+    <strong>步驟 2（中位數）：</strong>$n = 5$ 是奇數，取正中間第 $\dfrac{5+1}{2} = 3$ 筆，即 $\mathrm{Me} = 7$。<br>
+    <strong>步驟 3（眾數）：</strong>$7$ 出現 $2$ 次，其餘都只出現 $1$ 次，所以 $\mathrm{Mo} = 7$。<br>
+    <strong>檢查：</strong>平均 $8$ 落在最小值 $4$ 與最大值 $13$ 之間，合理。$13$ 與平均的差是 $5$，只有平均的約 $60\%$，這組數據沒有明顯的極端值，三個指標差距不大。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">補充例題 B（逆向：由三大指標反推數據）</span>
+  5 筆正整數由小到大排成 $a \le b \le c \le d \le e$，已知<strong>平均數 $10$、中位數 $9$、唯一眾數 $8$、最大值 $14$</strong>。求 $a, b, c, d, e$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>每個條件都對應到數據的一個位置：中位數管第 3 筆，最大值管第 5 筆，眾數管「哪些數重複」，平均數管總和。<br>
+    <strong>步驟 1（用中位數）：</strong>第 3 筆是中位數，所以 $c = 9$。<br>
+    <strong>步驟 2（用眾數）：</strong>$8$ 必須出現至少 $2$ 次，而且是唯一眾數。因為 $a \le b \le c = 9$，最小的兩個位置要放 $8$，所以 $a = b = 8$。<br>
+    <strong>步驟 3（用最大值與平均）：</strong>$e = 14$，總和必為 $5 \times 10 = 50$，所以 $d = 50 - 8 - 8 - 9 - 14 = 11$。<br>
+    <strong>檢查：</strong>數據 $8,\ 8,\ 9,\ 11,\ 14$：總和 $50$，平均 $10$ ✓；中位數 $9$ ✓；$8$ 出現 $2$ 次、其餘各 $1$ 次，眾數唯一為 $8$ ✓；最大值 $14$ ✓。四個條件全部成立，答案唯一。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">補充例題 C（應用：新聞裡的「平均」為什麼會騙人）</span>
+  某社區 5 戶家庭的年收入（單位：萬元）為 $40,\ 45,\ 50,\ 52,\ 300$。記者報導：「本社區家庭平均年收入 97.4 萬元！」請判斷哪一個指標比較能代表一般家庭。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先問「這個數字是怎麼算的」，再問「有沒有少數極端值」。數字最大的一戶 $300$ 萬元很可能是一個極端值。<br>
+    <strong>步驟 1（平均數）：</strong>總和 $40+45+50+52+300 = 487$，$\mu = \dfrac{487}{5} = 97.4$ 萬元。<br>
+    <strong>步驟 2（中位數）：</strong>$n=5$ 為奇數，取第 3 筆，$\mathrm{Me} = 50$ 萬元。<br>
+    <strong>步驟 3（判斷）：</strong>5 戶中有 4 戶的收入都在 $52$ 萬元以下，只有一戶獨自拉高了平均。去掉 $300$ 那一戶，其餘四戶平均只有 $46.75$ 萬元，所以 $97.4$ 並不能代表多數人。<br>
+    <strong>檢查：</strong>中位數 $50$ 萬元跟多數家庭的收入落在同一個範圍，比較能代表「一般家庭」。這就是為什麼新聞報導房價與薪資時，常改用中位數。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">補充例題 D（易錯陷阱：不同人數的平均數不能直接取平均的平均）</span>
+  甲班 $4$ 人的數學平均是 $80$ 分，乙班 $6$ 人的數學平均是 $70$ 分。合併 $10$ 人後的平均是多少？有同學說：「$\dfrac{80+70}{2} = 75$，對吧？」
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>平均數的定義是「總和 $\div$ 人數」。兩班人數不同，所以不能直接把兩個平均數相加除以 $2$，要用人數當權重。<br>
+    <strong>步驟 1（先求總分）：</strong>甲班總分 $4 \times 80 = 320$，乙班總分 $6 \times 70 = 420$，合計 $740$ 分。<br>
+    <strong>步驟 2（再除以總人數）：</strong>$\mu = \dfrac{740}{10} = 74$ 分。<br>
+    <strong>檢查：</strong>$74$ 比 $75$ 低，符合直覺：人數較多的乙班（$70$ 分）拉得比較多。也可以用距離驗證：$74$ 距離乙班 $70$ 是 $4$ 分、距離甲班 $80$ 是 $6$ 分，兩段距離的比 $4:6 = 2:3$ 恰好是人數比 $6:4 = 3:2$ 的反比，正是重心的原理。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 第一節常見錯誤</span>
+  <ol>
+    <li><strong>沒排序就找中位數：</strong>數據 $13,\ 4,\ 9,\ 7,\ 7$ 直接取中間那個 $9$。<br>
+      👉 <strong>正確做法：</strong>先由小到大排成 $4,\ 7,\ 7,\ 9,\ 13$，中位數才是 $7$。排序是找中位數的第一步，永遠不能跳過。</li>
+    <li><strong>偶數筆數據只取一個中間數：</strong>$8$ 筆數據的中位數不是第 4 筆，也不是第 5 筆。<br>
+      👉 <strong>正確做法：</strong>取第 4 筆與第 5 筆的平均 $\dfrac{x_{(4)}+x_{(5)}}{2}$。</li>
+    <li><strong>把眾數當成「最大的數」：</strong>眾數是「出現次數最多」的數，跟數值大小無關。<br>
+      👉 <strong>正確做法：</strong>在 $1,\ 2,\ 3,\ 9,\ 9$ 中眾數是 $9$（出現 2 次），但在 $1,\ 2,\ 3$ 中每個數都只出現一次，就沒有唯一的眾數。</li>
+    <li><strong>平均的平均：</strong>把兩組平均數直接相加除以 $2$（見補充例題 D）。<br>
+      👉 <strong>正確做法：</strong>用「總和 $\div$ 總人數」，或用人數當權重。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 第一節本節小結</span>
+  <ul>
+    <li><strong>平均數</strong>看總量，但容易被極端值拉動；<strong>中位數</strong>只看排序位置，抗極端值能力強。</li>
+    <li><strong>眾數</strong>看「最常出現」，可能不唯一，也可能不存在。</li>
+    <li>奇數筆取正中間一筆；偶數筆取中間兩筆的平均。<strong>永遠先排序。</strong></li>
+    <li>合併不同人數的群組時，平均數要用人數加權，不能直接取平均的平均。</li>
+    <li>畫出直方圖或散布圖，能先看見形狀（對稱或偏態），再決定該用哪一個中心指標。</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">補充例題 Z（成長率的反例：算術平均為什麼會騙人？）</span>
+  某基金連續三年的資產倍率分別為 $2$（翻倍）、$0.5$（腰斬）、$1$（不變）。(1) 求幾何平均成長率；(2) 若用算術平均年報酬率，會得到多少？兩者哪一個代表真實的每年平均表現？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>資產是「相乘」變化的，所以要先把每一年的成長換成倍率，再連乘。<br>
+    <strong>步驟 1（倍率轉換）：</strong>三年的年報酬率分別為 $+100\%$、$-50\%$、$0\%$，對應倍率 $1+r_i$ 為 $2,\ 0.5,\ 1$。<br>
+    <strong>步驟 2（幾何平均）：</strong>三年總倍率 $= 2 \times 0.5 \times 1 = 1$，設平均倍率為 $1+r$，則 $(1+r)^3 = 1$，得 $1+r = 1$，即 $r = 0$。<br>
+    <strong>步驟 3（算術平均）：</strong>$\dfrac{100\% - 50\% + 0\%}{3} = \dfrac{50\%}{3} \approx 16.7\%$。<br>
+    <strong>步驟 4（驗算）：</strong>初始 $100$ 元，第一年 $200$ 元，第二年 $100$ 元，第三年 $100$ 元。三年下來本金一分錢都沒有增加，所以真實的平均成長率是 $0\%$。算術平均給出 $16.7\%$，完全誤導了投資人。
+  </div></details>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、一維數據的離散程度：全距、四分位距、變異數與標準差</h2>
+
+<p>只知道平均數夠嗎？來看看甲、乙、丙三組射箭選手各射 5 箭的成績（單位：分）：</p>
+<ul>
+  <li><strong>A 組：</strong>$10,\ 10,\ 10,\ 10,\ 10$（平均 $\mu = 10$）</li>
+  <li><strong>B 組：</strong>$8,\ 9,\ 10,\ 11,\ 12$（平均 $\mu = 10$）</li>
+  <li><strong>C 組：</strong>$2,\ 6,\ 10,\ 14,\ 18$（平均 $\mu = 10$）</li>
+</ul>
+<p>這三組數據的算術平均數與中位數<strong>全都是 $10$</strong>，但穩定度天差地遠！A 組每箭都正中 10 分，毫無波動；B 組微微散布在 10 附近；C 組則忽高忽低、大起大落。為了精準量化一組資料的「分散／波動程度」，統計學定義了<strong>離散程度（Dispersion / Spread）</strong>指標。</p>
+
+<svg width="700" height="238" viewBox="0 0 700 238" role="img" aria-label="三組同平均數 μ=10 但標準差不同的數據點圖對照：A組 σ=0、B組 σ=√2≈1.41、C組 σ=4√2≈5.66，並標示 μ±σ 區間">
+  <!-- 數線映射：val=0 在 x=140，每 1 單位 = 26px，val=10 在 x=400，val=20 在 x=660 -->
+  <!-- 共同平均數 μ=10 垂直虛線 -->
+  <line x1="400" y1="22" x2="400" y2="208" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <text x="400" y="16" font-size="13.5" text-anchor="middle" fill="#92400e" font-weight="700">共同平均數 μ = 10</text>
+
+  <!-- A 組 (y=58)：10,10,10,10,10 -->
+  <text x="16" y="54" font-size="14" fill="#1f2933" font-weight="700">A 組</text>
+  <text x="16" y="72" font-size="12.5" fill="#5f6b7a">σ = 0</text>
+  <line x1="140" y1="62" x2="660" y2="62" stroke="#cbd2d9" stroke-width="1.5"/>
+  <g fill="#2f5d8a">
+    <circle cx="400" cy="62" r="4.5"/>
+    <circle cx="400" cy="51" r="4.5"/>
+    <circle cx="400" cy="40" r="4.5"/>
+    <circle cx="389" cy="57" r="4.5"/>
+    <circle cx="411" cy="57" r="4.5"/>
+  </g>
+  <text x="430" y="54" font-size="12.5" fill="#2f5d8a">五筆皆為 10（完全集中）</text>
+
+  <!-- B 組 (y=124)：8,9,10,11,12；μ±σ = 10 ± 1.41 => x in [363.2, 436.8] -->
+  <text x="16" y="120" font-size="14" fill="#1f2933" font-weight="700">B 組</text>
+  <text x="16" y="138" font-size="12.5" fill="#5f6b7a">σ = √2 ≈ 1.41</text>
+  <rect x="363.2" y="112" width="73.6" height="24" rx="4" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="140" y1="124" x2="660" y2="124" stroke="#cbd2d9" stroke-width="1.5"/>
+  <g fill="#2f5d8a">
+    <circle cx="348" cy="124" r="5"/>
+    <circle cx="374" cy="124" r="5"/>
+    <circle cx="400" cy="124" r="5"/>
+    <circle cx="426" cy="124" r="5"/>
+    <circle cx="452" cy="124" r="5"/>
+  </g>
+  <text x="470" y="118" font-size="12" fill="#2f5d8a">μ ± σ 區間（較窄）</text>
+
+  <!-- C 組 (y=186)：2,6,10,14,18；μ±σ = 10 ± 5.66 => x in [252.9, 547.1] -->
+  <text x="16" y="182" font-size="14" fill="#1f2933" font-weight="700">C 組</text>
+  <text x="16" y="200" font-size="12.5" fill="#5f6b7a">σ = 4√2 ≈ 5.66</text>
+  <rect x="252.9" y="174" width="294.2" height="24" rx="4" fill="#fdf1ec" stroke="#c0392b" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="140" y1="186" x2="660" y2="186" stroke="#cbd2d9" stroke-width="1.5"/>
+  <g fill="#c0392b">
+    <circle cx="192" cy="186" r="5"/>
+    <circle cx="296" cy="186" r="5"/>
+    <circle cx="400" cy="186" r="5"/>
+    <circle cx="504" cy="186" r="5"/>
+    <circle cx="608" cy="186" r="5"/>
+  </g>
+  <text x="556" y="170" font-size="12" fill="#c0392b">μ ± σ 區間（很寬）</text>
+
+  <!-- 底部刻度軸 -->
+  <line x1="130" y1="212" x2="670" y2="212" stroke="#1f2933" stroke-width="1.5"/>
+  <g stroke="#1f2933" stroke-width="1.2" font-size="12.5" text-anchor="middle" fill="#1f2933">
+    <line x1="140" y1="208" x2="140" y2="216"/><text x="140" y="232" stroke="none">0</text>
+    <line x1="192" y1="208" x2="192" y2="216"/><text x="192" y="232" stroke="none">2</text>
+    <line x1="244" y1="208" x2="244" y2="216"/><text x="244" y="232" stroke="none">4</text>
+    <line x1="296" y1="208" x2="296" y2="216"/><text x="296" y="232" stroke="none">6</text>
+    <line x1="348" y1="208" x2="348" y2="216"/><text x="348" y="232" stroke="none">8</text>
+    <line x1="400" y1="208" x2="400" y2="216"/><text x="400" y="232" stroke="none" font-weight="700">10</text>
+    <line x1="452" y1="208" x2="452" y2="216"/><text x="452" y="232" stroke="none">12</text>
+    <line x1="504" y1="208" x2="504" y2="216"/><text x="504" y="232" stroke="none">14</text>
+    <line x1="556" y1="208" x2="556" y2="216"/><text x="556" y="232" stroke="none">16</text>
+    <line x1="608" y1="208" x2="608" y2="216"/><text x="608" y="232" stroke="none">18</text>
+    <line x1="660" y1="208" x2="660" y2="216"/><text x="660" y="232" stroke="none">20</text>
+  </g>
+</svg>
+
+<p>衡量分散程度最直覺的想法是：看看最大值和最小值差多遠（<strong>全距</strong>），或中間 $50\%$ 資料跨多寬（<strong>四分位距</strong>）。不過這兩者都只用到兩筆資料的資訊，忽略了其餘所有資料的分布。如果要把「每一筆資料到平均數 $\mu$ 的偏離」都納入計算，我們會立刻碰上一個障礙：<strong>不能把離均差 $(x_i - \mu)$ 直接平均</strong>，因為我們剛剛證過 $\sum_{i=1}^n (x_i - \mu) = 0$，正負必然完全抵銷！</p>
+<p>要阻止正負相消，數學上有兩條路：取絕對值 $|x_i - \mu|$，或<strong>取平方 $(x_i - \mu)^2$</strong>。平方不只讓每項都 $\ge 0$，在代數展開與微積分上還擁有極佳的運算性質！把離均差平方取平均，就得到<strong>變異數</strong>；再把變異數開正平方根，讓單位從「平方公分／平方分」還原回原本的「公分／分」，這就是大名鼎鼎的<strong>標準差</strong>！</p>
+
+<div class="box def">
+  <span class="label">定義　全距、四分位距、變異數與標準差</span>
+  設一組 $n$ 筆數據為 $x_1, x_2, \dots, x_n$，算術平均數為 $\mu$：
+  <ul>
+    <li><strong>全距（Range）</strong>：$R = x_{\max} - x_{\min}$（易受極端值影響）。</li>
+    <li><strong>四分位距（Interquartile Range）</strong>：$\mathrm{IQR} = Q_3 - Q_1$（涵蓋中間 $50\%$ 的資料寬度，不易受極端值影響）。</li>
+    <li><strong>變異數（Variance，記作 $\sigma^2$）</strong>：各筆數據離均差平方的算術平均數：
+      $$\sigma^2 = \frac{1}{n}\sum_{i=1}^n (x_i - \mu)^2 = \frac{(x_1-\mu)^2 + (x_2-\mu)^2 + \cdots + (x_n-\mu)^2}{n}.$$
+    </li>
+    <li><strong>標準差（Standard Deviation，記作 $\sigma$，讀作 sigma）</strong>：變異數的非負平方根：
+      $$\sigma = \sqrt{\sigma^2} = \sqrt{\frac{1}{n}\sum_{i=1}^n (x_i - \mu)^2}.$$
+    </li>
+  </ul>
+  <p>顯然永遠有 $\sigma \ge 0$；而且<strong>$\sigma = 0 \iff$ 所有數據全部相等</strong>（$x_1 = x_2 = \cdots = x_n = \mu$）。標準差越大，代表資料越分散、波動越大；標準差越小，代表資料越集中於平均數附近。</p>
+</div>
+
+<p>如果每筆資料的算術平均數 $\mu$ 剛好是整數，直接套定義式算 $(x_i - \mu)^2$ 非常快。但如果算出來 $\mu = 3.4$ 或 $\mu = \dfrac{17}{7}$，每一筆都要拿小數或分數去平方，豈不是算到懷疑人生？別擔心，我們有一個極度好用的等價公式：</p>
+
+<div class="box thm">
+  <span class="label">公式　變異數與標準差的計算公式（「平方的平均，減去平均的平方」）</span>
+  $$\sigma^2 = \left(\frac{1}{n}\sum_{i=1}^n x_i^2\right) - \mu^2, \qquad \sigma = \sqrt{\frac{1}{n}\sum_{i=1}^n x_i^2 - \mu^2}.$$
+  順手記住它的移項變形——<strong>還原平方和公式</strong>（合併兩組資料與更正誤植資料的神器！）：
+  $$\sum_{i=1}^n x_i^2 = n\left(\sigma^2 + \mu^2\right).$$
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼 $\dfrac{1}{n}\sum (x_i - \mu)^2 = \dfrac{1}{n}\sum x_i^2 - \mu^2$？——推導與選用時機</span>
+  直接把定義式的分子展開，並套用 $\sum_{i=1}^n x_i = n\mu$ 與 $\sum_{i=1}^n \mu^2 = n\mu^2$：
+  $$\begin{aligned}
+  \sigma^2 &= \frac{1}{n}\sum_{i=1}^n (x_i - \mu)^2 = \frac{1}{n}\sum_{i=1}^n \left(x_i^2 - 2\mu x_i + \mu^2\right) \\
+  &= \frac{1}{n}\left(\sum_{i=1}^n x_i^2 - 2\mu \sum_{i=1}^n x_i + \sum_{i=1}^n \mu^2\right) \\
+  &= \frac{1}{n}\left(\sum_{i=1}^n x_i^2 - 2\mu(n\mu) + n\mu^2\right) = \frac{1}{n}\sum_{i=1}^n x_i^2 - \mu^2.
+  \end{aligned}$$
+  <p><strong>實戰選用策略：</strong></p>
+  <ul>
+    <li>當數據不大且<strong>$\mu$ 為整數</strong>時 $\implies$ 優先用<strong>定義式</strong> $\frac{1}{n}\sum (x_i-\mu)^2$（數字小，不易算錯）。</li>
+    <li>當<strong>$\mu$ 為分數或小數</strong>，或題目只給統計摘要（如兩班合併、修改單筆資料）時 $\implies$ 優先用<strong>計算式</strong> $\frac{1}{n}\sum x_i^2 - \mu^2$ 與<strong>還原公式</strong> $\sum x_i^2 = n(\sigma^2 + \mu^2)$！</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（基本：定義式與計算式雙法計算標準差）</span>
+  求下列兩組數據的算術平均數、變異數與標準差：
+  <ol>
+    <li>$4,\ 6,\ 8,\ 10,\ 12$（請同時用定義式與計算式驗證）。</li>
+    <li>$1,\ 2,\ 3,\ 5,\ 6$。</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    <strong>(1) 數據 $4,\ 6,\ 8,\ 10,\ 12$：</strong><br>
+    先求算術平均數：$\mu = \dfrac{4+6+8+10+12}{5} = \dfrac{40}{5} = 8$（整數）。<br>
+    <ul>
+      <li><strong>方法一（定義式）：</strong>各筆離均差為 $-4,\ -2,\ 0,\ 2,\ 4$，故
+        $$\sigma^2 = \frac{(-4)^2 + (-2)^2 + 0^2 + 2^2 + 4^2}{5} = \frac{16+4+0+4+16}{5} = \frac{40}{5} = 8, \quad \sigma = \sqrt{8} = 2\sqrt{2}.$$
+      </li>
+      <li><strong>方法二（計算式）：</strong>先算平方和 $4^2 + 6^2 + 8^2 + 10^2 + 12^2 = 16 + 36 + 64 + 100 + 144 = 360$，故
+        $$\sigma^2 = \frac{360}{5} - 8^2 = 72 - 64 = 8, \quad \sigma = 2\sqrt{2}.$$
+      </li>
+    </ul>
+    兩種方法結果完全一致，但在 $\mu$ 為整數時，定義式心算起來快很多！<br><br>
+    <strong>(2) 數據 $1,\ 2,\ 3,\ 5,\ 6$：</strong><br>
+    先求算術平均數：$\mu = \dfrac{1+2+3+5+6}{5} = \dfrac{17}{5} = 3.4$。<br>
+    看到 $\mu$ 不是整數，馬上改用<strong>計算式</strong>避免減小數平方的麻煩！<br>
+    先算平方和：$\sum x_i^2 = 1^2 + 2^2 + 3^2 + 5^2 + 6^2 = 1 + 4 + 9 + 25 + 36 = 75$。<br>
+    代入計算式：
+    $$\sigma^2 = \frac{75}{5} - (3.4)^2 = 15 - 11.56 = 3.44 = \frac{86}{25}.$$
+    開根號得標準差：$\sigma = \sqrt{\dfrac{86}{25}} = \dfrac{\sqrt{86}}{5} \approx 1.85$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（進階：兩組數據合併後的平均數與標準差——段考必考！）</span>
+  某校高一甲班有 $10$ 人，數學段考平均 $65$ 分、標準差 $5$ 分；乙班有 $40$ 人，數學段考平均 $80$ 分、標準差 $10$ 分。現將甲、乙兩班合併成 $50$ 人的大組，求合併後的總平均數 $\mu$ 與總標準差 $\sigma$。
+  <details><summary>看詳解</summary><div>
+    <strong>看到「兩組資料合併求總標準差」，千萬不可把兩個標準差直接加權平均！</strong><br>
+    正確SOP永遠是三步：<strong>① 求總平均 $\to$ ② 用 $\sum x^2 = n(\sigma^2 + \mu^2)$ 各自還原平方和並相加 $\to$ ③ 代回計算式！</strong><br><br>
+    <strong>步驟 1（總平均數）：</strong><br>
+    甲班總分 $= 10 \times 65 = 650$，乙班總分 $= 40 \times 80 = 3200$。<br>
+    合併後總平均：
+    $$\mu = \frac{650 + 3200}{10 + 40} = \frac{3850}{50} = 77 \text{ 分。}$$
+    <strong>步驟 2（還原兩班的平方和）：</strong><br>
+    由 $\sum x^2 = n(\sigma^2 + \mu^2)$ 得：
+    $$\begin{aligned}
+    \sum x_{\text{甲}}^2 &= 10 \times (5^2 + 65^2) = 10 \times (25 + 4225) = 10 \times 4250 = 42500, \\
+    \sum x_{\text{乙}}^2 &= 40 \times (10^2 + 80^2) = 40 \times (100 + 6400) = 40 \times 6500 = 260000.
+    \end{aligned}$$
+    合併後 $50$ 人的總平方和 $= 42500 + 260000 = 302500$。<br><br>
+    <strong>步驟 3（代回計算公式求總標準差）：</strong>
+    $$\sigma^2 = \frac{302500}{50} - 77^2 = 6050 - 5929 = 121 \implies \sigma = \sqrt{121} = 11 \text{ 分！}$$
+    <strong>⚠️ 驚人發現：</strong>甲班標準差是 $5$、乙班標準差是 $10$，合併後的總標準差 $11$ 竟然<strong>比兩班各自的標準差都還要大</strong>！原因是甲、乙兩班平均數本身就差了 $15$ 分，把兩個落差很大的群體混在一起，除了「各自班內的分散」之外，還會多出一塊「兩班平均差距帶來的組間分散」！（課後習題第 13 題將請你完整證明這個現象！）
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🌟 延伸：為什麼統計軟體常除以 $n-1$？——樣本變異數 $s^2$ 與柴比雪夫不等式</span>
+  <p><strong>1. 母體變異數 $\sigma^2$（除以 $n$）vs 樣本變異數 $s^2$（除以 $n-1$）：</strong><br>
+  在高中課綱中，我們把手上拿到的 $n$ 筆數據當成全部母體，故除以 $n$。但在大學統計與實務抽樣中，我們常從龐大母體（例如全台灣選民）中只抽出 $n$ 筆<strong>樣本</strong>來「估計」未知的母體變異數 $\sigma^2$。由於樣本點繞著「樣本平均 $\bar{x}$」的平方誤差和 $\sum (x_i - \bar{x})^2$ 必然比繞著「真實母體平均 $\mu$」的平方誤差和更小（還記得第一節的證明嗎？$\bar{x}$ 讓平方和取最小值！），如果只除以 $n$ 會系統性<strong>低估</strong>真實的母體變異數。數學上證明，把分母改成 $n-1$（稱為<strong>自由度</strong>，因為 $n$ 個離均差受限於總和為 $0$，實際只有 $n-1$ 個可自由變動），得到的<strong>樣本變異數</strong>
+  $$s^2 = \frac{1}{n-1}\sum_{i=1}^n (x_i - \bar{x})^2$$
+  在重複抽樣下的期望值才會恰好等於真實母體變異數 $\sigma^2$（稱作<strong>無偏估計量</strong>）。日後使用 Excel 的 <code>VAR.P</code>（除以 $n$）與 <code>VAR.S</code>（除以 $n-1$）時，就能一眼分清兩者差別！</p>
+  <p><strong>2. 柴比雪夫不等式（Chebyshev's Inequality）：</strong><br>
+  標準差究竟能告訴我們「有多少比例的資料落在平均數附近」？對於大家聽過的鐘形常態分布，有著名的「68-95-99.7 經驗法則」（約 $68\%, 95\%, 99.7\%$ 的資料分別落在 $\mu\pm 1\sigma,\ \mu\pm 2\sigma,\ \mu\pm 3\sigma$ 內）。但就算資料<strong>完全不是常態分布</strong>（不管多歪斜、多怪異），俄國數學家柴比雪夫證明了一條放諸四海皆準的鐵律：對任意 $k \gt 1$，落在區間 $(\mu - k\sigma,\ \mu + k\sigma)$ 內的資料比例<strong>至少</strong>為
+  $$1 - \frac{1}{k^2}.$$
+  例如：任何數據集至少有 $1 - \frac{1}{2^2} = 75\%$ 落在 $\mu \pm 2\sigma$ 內，至少有 $1 - \frac{1}{3^2} = \frac{8}{9} \approx 88.9\%$ 落在 $\mu \pm 3\sigma$ 內！（證明非常簡短：若落在 $\mu \pm k\sigma$ 之外的資料比例為 $p$，則這些資料貢獻的變異數至少為 $p \cdot (k\sigma)^2 \le \sigma^2 \implies p \le \dfrac{1}{k^2}$，故在區間內的比例至少為 $1 - \dfrac{1}{k^2}$！）</p>
+  <p><strong>延伸例題：</strong>某工廠生產 $1000$ 顆精密螺絲，測得長度平均數 $\mu = 50\text{ mm}$、標準差 $\sigma = 0.2\text{ mm}$。在不假設長度呈常態分布的前提下，問長度落在 $[49.5,\ 50.5]\text{ mm}$ 之間的螺絲<strong>至少</strong>有多少顆？</p>
+  <details><summary>看詳解</summary><div>
+    先看目標區間 $[49.5,\ 50.5]$ 距離平均數 $\mu = 50$ 有幾個標準差：<br>
+    半寬為 $50.5 - 50 = 0.5\text{ mm}$，換算成標準差的倍數為
+    $$k = \frac{0.5}{\sigma} = \frac{0.5}{0.2} = 2.5 = \frac{5}{2}.$$
+    由柴比雪夫不等式，落在 $\mu \pm 2.5\sigma$ 內的比例至少為：
+    $$1 - \frac{1}{k^2} = 1 - \frac{1}{(5/2)^2} = 1 - \frac{4}{25} = \frac{21}{25} = 84\%.$$
+    因此 $1000$ 顆螺絲中，長度在 $[49.5,\ 50.5]\text{ mm}$ 之間者<strong>至少</strong>有 $1000 \times 84\% = 840$ 顆。
+  </div></details>
+</div>
+
+<!-- ===== 二之補充：為什麼用平方、更多例題、小結與常見錯誤 ===== -->
+<div class="box why">
+  <span class="label">💡 為什麼標準差要用「平方」，而不是直接取絕對值？</span>
+  要衡量「平均離開多遠」，有兩種直覺做法：取絕對值 $\dfrac{1}{n}\sum |x_i - \mu|$，或取平方 $\dfrac{1}{n}\sum (x_i-\mu)^2$。高中階段選擇平方，有三個理由：
+  <ol>
+    <li><strong>平方讓結果可以拆解相加。</strong>第 1 節已證明 $\sum(x_i-c)^2$ 在 $c = \mu$ 時最小，而且 $\sum (x_i - \mu)^2 = \sum x_i^2 - n\mu^2$。絕對值沒有這種乾淨的代數結構，無法像計算式那樣快速合併兩組數據。</li>
+    <li><strong>平方讓遠離平均的點權重更大。</strong>一個點離平均 $3$ 單位，平方後是 $9$；離平均 $6$ 單位，平方後是 $36$（是 $4$ 倍，不是 $2$ 倍）。這正符合「大偏差比小偏差更值得注意」的直覺。</li>
+    <li><strong>平方讓正負不會抵消。</strong>離均差本身加起來永遠是 $0$，平方之後每一項都 $\ge 0$。最後再開根號（標準差），就把單位還原回原來的單位。</li>
+  </ol>
+  <strong>數字驗證：</strong>數據 $1,\ 2,\ 3$，$\mu = 2$，離均差為 $-1,\ 0,\ +1$。直接相加得 $0$（完全抵消，沒有用），平方後得 $\dfrac{1+0+1}{3} = \dfrac{2}{3}$，這才是能反映「分散」的數字。
+</div>
+
+<div class="box ex">
+  <span class="label">補充例題 E（基本：全距與四分位距）</span>
+  求數據 $3,\ 5,\ 7,\ 9,\ 11,\ 13$ 的全距 $R$ 與四分位距 $\mathrm{IQR}$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>全距只看最大與最小；四分位距要先找出 $Q_1$ 與 $Q_3$，而找 $Q_1, Q_3$ 要用第一節的百分位數規則。<br>
+    <strong>步驟 1（全距）：</strong>$R = 13 - 3 = 10$。<br>
+    <strong>步驟 2（$Q_1$）：</strong>$n = 6$，$k = 6 \times 25\% = 1.5$ 不是整數，無條件進位得 $m = 2$，取第 2 筆 $Q_1 = 5$。<br>
+    <strong>步驟 3（$Q_3$）：</strong>$k = 6 \times 75\% = 4.5$ 不是整數，進位得 $m = 5$，取第 5 筆 $Q_3 = 11$。<br>
+    <strong>步驟 4（四分位距）：</strong>$\mathrm{IQR} = Q_3 - Q_1 = 11 - 5 = 6$。<br>
+    <strong>檢查：</strong>中間一半的數據落在 $5$ 到 $11$ 之間，寬度 $6$，比全距 $10$ 小，符合「只看中間 $50\%$」的定義。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">補充例題 F（逆向：已知平均與變異數，求缺的那一筆）</span>
+  4 筆數據中有三筆為 $4,\ 6,\ 8$，已知這 4 筆數據的平均數為 $6$、變異數為 $2$。求第四筆數據 $x$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>平均數給出「總和」，變異數給出「平方和」，兩個條件合起來就能解出未知數。<br>
+    <strong>步驟 1（用平均數）：</strong>總和必為 $4 \times 6 = 24$，所以 $x = 24 - (4 + 6 + 8) = 6$。<br>
+    <strong>步驟 2（用變異數檢查）：</strong>數據為 $4,\ 6,\ 8,\ 6$，離均差為 $-2,\ 0,\ 2,\ 0$，變異數 $= \dfrac{4+0+4+0}{4} = 2$ ✓。<br>
+    <strong>步驟 3（改用計算式再驗算）：</strong>平方和應為 $n(\sigma^2 + \mu^2) = 4(2 + 36) = 152$；而 $4^2 + 6^2 + 8^2 + 6^2 = 16+36+64+36 = 152$ ✓。<br>
+    <strong>檢查：</strong>兩個條件都成立，$x = 6$。若題目給的變異數改成 $4$，同樣的步驟就會發現矛盾（平方和要求 $x^2 = 44$，但總和又要求 $x = 6$），代表這組條件不可能同時成立。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">補充例題 G（應用：誰的表現比較穩定？）</span>
+  甲、乙兩人各射 5 箭，成績分別為甲：$9,\ 10,\ 10,\ 10,\ 11$；乙：$7,\ 10,\ 10,\ 10,\ 13$。兩人平均都是 $10$ 分，請比較誰比較穩定。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>平均相同時，穩定度只能用離散程度來比較。<br>
+    <strong>步驟 1（甲的變異數）：</strong>離均差為 $-1,\ 0,\ 0,\ 0,\ +1$，$\sigma_{\text{甲}}^2 = \dfrac{1+0+0+0+1}{5} = 0.4$，$\sigma_{\text{甲}} \approx 0.63$。<br>
+    <strong>步驟 2（乙的變異數）：</strong>離均差為 $-3,\ 0,\ 0,\ 0,\ +3$，$\sigma_{\text{乙}}^2 = \dfrac{9+0+0+0+9}{5} = 3.6$，$\sigma_{\text{乙}} \approx 1.90$。<br>
+    <strong>步驟 3（比較）：</strong>因為 $\sigma_{\text{甲}} \lt \sigma_{\text{乙}}$，甲的成績比較集中、比較穩定。<br>
+    <strong>檢查：</strong>乙的標準差是甲的 $3$ 倍，恰好是離均差從 $1$ 變成 $3$ 的倍數；平方後變成 $9$ 倍，再除以 $n$ 後的變異數比 $3.6 : 0.4 = 9 : 1$，與此一致。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">補充例題 H（易錯陷阱：計算式的兩個常見錯誤）</span>
+  求數據 $1,\ 2,\ 3$ 的變異數。小華用計算式算出 $\sigma^2 = \dfrac{1^2+2^2+3^2}{3} = \dfrac{14}{3}$，小美用定義式算出 $\sigma^2 = \dfrac{2}{3}$。誰對？小華錯在哪裡？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>計算式是 $\sigma^2 = \dfrac{1}{n}\sum x_i^2 - \mu^2$，最後一定要減去 $\mu^2$。<br>
+    <strong>步驟 1（正確計算式）：</strong>$\mu = 2$，$\sum x_i^2 = 14$，所以 $\sigma^2 = \dfrac{14}{3} - 2^2 = \dfrac{14}{3} - \dfrac{12}{3} = \dfrac{2}{3}$。<br>
+    <strong>步驟 2（定義式驗算）：</strong>離均差為 $-1,\ 0,\ +1$，$\sigma^2 = \dfrac{1+0+1}{3} = \dfrac{2}{3}$ ✓，兩者一致，小美正確。<br>
+    <strong>步驟 3（小華的錯誤）：</strong>小華只算了平方平均 $\dfrac{1}{n}\sum x_i^2 = \dfrac{14}{3}$，忘記減去 $\mu^2 = 4$。這個 $\dfrac{14}{3}$ 其實是 $\sum x_i^2 / n$，不是變異數。<br>
+    <strong>檢查：</strong>變異數必須 $\ge 0$ 而且通常遠小於 $\sum x_i^2/n$；若算出的值比平均數的平方還大很多，多半是忘了減 $\mu^2$。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 第二節常見錯誤</span>
+  <ol>
+    <li><strong>把變異數的單位寫錯：</strong>成績單位是「分」，變異數的單位是「分平方」，標準差才是「分」。<br>
+      👉 <strong>正確做法：</strong>最後一定要開根號，回答標準差時寫「分」，不要寫「分平方」。</li>
+    <li><strong>忘記取平方根，或寫成 $\sigma = \sigma^2$：</strong>把變異數 $8$ 直接當標準差。<br>
+      👉 <strong>正確做法：</strong>$\sigma = \sqrt{8} = 2\sqrt{2}$。</li>
+    <li><strong>計算式忘記減 $\mu^2$：</strong>見補充例題 H。</li>
+    <li><strong>用全距判斷穩定度：</strong>全距只用到兩個端點，若中間有很多偏離值，全距可能看不出來。<br>
+      👉 <strong>正確做法：</strong>比較穩定度優先用標準差；全距與四分位距適合快速看範圍，或檢查有無離群值。</li>
+    <li><strong>混用高中的 $n$ 與大學的 $n-1$：</strong>在高中課綱中，手上的數據被當成全部母體，一律除以 $n$。<br>
+      👉 <strong>正確做法：</strong>若題目沒有特別說明「樣本」，就除以 $n$。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 第二節本節小結</span>
+  <ul>
+    <li><strong>全距</strong>$=$最大$-$最小，<strong>四分位距</strong>$=Q_3-Q_1$，後者不受極端值影響。</li>
+    <li><strong>變異數</strong>是離均差平方的平均，<strong>標準差</strong>是變異數開根號，單位與原數據相同。</li>
+    <li>$\mu$ 整數時用定義式；$\mu$ 是小數或分數時用計算式 $\sigma^2 = \dfrac{1}{n}\sum x_i^2 - \mu^2$。</li>
+    <li>平均數與變異數可以反推未知數：總和 $= n\mu$，平方和 $= n(\sigma^2 + \mu^2)$。</li>
+    <li>標準差越小，數據越集中；比較穩定度時，平均相同才直接比標準差。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">💡 推導：為什麼 $\sum (x_i - \mu)^2 = \sum x_i^2 - n\mu^2$？（變異數計算式的來源）</span>
+  <ol>
+    <li><strong>展開平方：</strong>$\sum (x_i - \mu)^2 = \sum (x_i^2 - 2\mu x_i + \mu^2)$。平方的展開只用到乘法分配律。</li>
+    <li><strong>逐項拆開求和：</strong>求和符號可以分配到每一項相加，得 $\sum x_i^2 - 2\mu\sum x_i + \sum \mu^2$。</li>
+    <li><strong>代入已知量：</strong>$\sum x_i = n\mu$（平均數的定義），$\sum \mu^2 = n\mu^2$（常數加 $n$ 次）。得 $\sum x_i^2 - 2\mu(n\mu) + n\mu^2$。</li>
+    <li><strong>合併同類項：</strong>$-2n\mu^2 + n\mu^2 = -n\mu^2$，故結果為 $\sum x_i^2 - n\mu^2$。</li>
+  </ol>
+  <strong>數字驗證：</strong>數據 $1,\ 2,\ 3$，$\mu = 2$。左式 $\sum (x_i - 2)^2 = 1 + 0 + 1 = 2$；右式 $\sum x_i^2 - n\mu^2 = 14 - 3 \times 4 = 2$ ✓。兩式相等，所以 $\sigma^2 = \dfrac{2}{3}$ 無論用哪個式子都一樣。
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、數據的線性伸縮平移與數據標準化（$Z$ 分數）</h2>
+
+<p>現實世界中，數據常需要做單位換算或統一調分：例如把攝氏溫度 $C$ 換成華氏溫度 $F = 1.8C + 32$；把每人薪資加薪 $3000$ 元；或是段考太難，老師決定把全班分數「乘以 $0.8$ 再加 $20$ 分」。這些全都是 $y_i = a x_i + b$ 形式的<strong>線性變換（伸縮平移）</strong>。我們不需要把每一筆資料重新套公式算標準差，直接用原來的 $\mu_X$ 與 $\sigma_X$ 就能一秒算出新的統計量！</p>
+
+<div class="box thm">
+  <span class="label">定理　線性伸縮平移對平均數、變異數與標準差的影響</span>
+  設一組數據 $x_1, x_2, \dots, x_n$ 的算術平均數為 $\mu_X$、標準差為 $\sigma_X$。若對每筆數據做線性變換 $y_i = a x_i + b$（其中 $a, b$ 為常數），則新數據 $y_1, y_2, \dots, y_n$ 滿足：
+  <ol>
+    <li><strong>新算術平均數：</strong>$\mu_Y = a \mu_X + b$（伸縮與平移都會同步影響中心位置）。</li>
+    <li><strong>新變異數：</strong>$\sigma_Y^2 = a^2 \sigma_X^2$（平移常數 $b$ 完全不影響離散程度）。</li>
+    <li><strong>新標準差：</strong>$\sigma_Y = |a|\,\sigma_X$（務必加上<strong>絕對值 $|a|$</strong>，因為標準差恆非負！）。</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">💡 線性變換公式的嚴格推導與幾何直觀</span>
+  <strong>代數證明：</strong><br>
+  (1) 新平均數直接展開連加：
+  $$\mu_Y = \frac{1}{n}\sum_{i=1}^n (ax_i + b) = a\left(\frac{1}{n}\sum_{i=1}^n x_i\right) + \frac{1}{n}(nb) = a\mu_X + b.$$
+  (2) 接著算新離均差：$y_i - \mu_Y = (ax_i + b) - (a\mu_X + b) = a(x_i - \mu_X)$ ——你看，常數 $b$ 一相減就<strong>自動消掉了</strong>！代入變異數定義：
+  $$\sigma_Y^2 = \frac{1}{n}\sum_{i=1}^n (y_i - \mu_Y)^2 = \frac{1}{n}\sum_{i=1}^n a^2(x_i - \mu_X)^2 = a^2 \sigma_X^2.$$
+  最後開正平方根，謹記 $\sqrt{a^2} = |a|$，得 $\sigma_Y = |a|\,\sigma_X$。<br><br>
+  <strong>幾何直觀：</strong>把數據想像成數線上的一群點。<strong>加 $b$（平移）</strong>就像把整群點一起往右搬家 $b$ 單位，大家的重心跟著右移 $b$，但彼此之間的間距完全沒變，所以標準差不變；<strong>乘 $a$（伸縮）</strong>則像用放大鏡把數線拉長 $|a|$ 倍（若 $a \lt 0$ 再左右鏡像翻轉），點與點之間的距離全部變成 $|a|$ 倍，所以標準差乘以 $|a|$！
+</div>
+
+<p>有了線性變換的威力，我們立刻可以解決一個日常大難題：<strong>「國文考 82 分，數學考 79 分，哪一科在班上考得比較好？」</strong>直接比原始分數是不公平的，因為兩科的難易度（平均數）和分數拉開程度（標準差）完全不同！如果我們利用線性變換，把兩科都統一平移到「平均數為 $0$」、再縮放到「標準差為 $1$」的同一把尺上，就能公平比較！這就是<strong>數據標準化</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義　數據標準化（Standardization / $Z$ 分數）</span>
+  設數據 $x_1, \dots, x_n$ 的平均數為 $\mu_X$、標準差為 $\sigma_X \gt 0$。將每一筆數據減去平均數後再除以標準差，定義其<strong>標準化數據（或稱 $Z$ 分數）</strong>為：
+  $$z_i = \frac{x_i - \mu_X}{\sigma_X} = \frac{1}{\sigma_X} x_i - \frac{\mu_X}{\sigma_X}.$$
+  <ul>
+    <li><strong>核心性質：</strong>套用線性變換定理（取 $a = \frac{1}{\sigma_X} \gt 0,\ b = -\frac{\mu_X}{\sigma_X}$），立刻得到：
+      $$\mu_Z = \frac{1}{\sigma_X}\mu_X - \frac{\mu_X}{\sigma_X} = 0, \qquad \sigma_Z = \left|\frac{1}{\sigma_X}\right|\sigma_X = 1.$$
+    </li>
+    <li><strong>直觀意義：</strong>$z_i$ 表示「$x_i$ 落在平均數上方（或下方）<strong>幾個標準差</strong>的位置」。它是一個沒有單位的純數（無因次量），而且只要對原始資料做正向線性調分（$a \gt 0$），每個人的 <strong>$Z$ 分數完全不會改變</strong>！</li>
+  </ul>
+</div>
+
+<svg width="720" height="240" viewBox="0 0 720 240" role="img" aria-label="數據標準化 Z 分數對照圖：將國文（μ=74, σ=4, 考82分得z=+2.0）與數學（μ=65, σ=10, 考79分得z=+1.4）對齊至共同的標準化 Z 尺標">
+  <!-- Z 軸對齊：z=0 在 x=360，每 1 個標準差 = 82px => z=-2:196, z=-1:278, z=0:360, z=+1:442, z=+2:524, z=+3:606 -->
+  <!-- 共同平均線 z=0 -->
+  <line x1="360" y1="20" x2="360" y2="210" stroke="#cbd2d9" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+  <!-- 投影虛線：國文 z=+2.0 (x=524) 與 數學 z=+1.4 (x=360+1.4*82=474.8) -->
+  <line x1="524" y1="54" x2="524" y2="188" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <line x1="474.8" y1="120" x2="474.8" y2="188" stroke="#2c7a5b" stroke-width="1.6" stroke-dasharray="4,3"/>
+
+  <!-- 第一列：國文 (y=54), μ=74, σ=4 -->
+  <text x="16" y="48" font-size="14" fill="#1f2933" font-weight="700">國文分數</text>
+  <text x="16" y="66" font-size="12.5" fill="#5f6b7a">μ = 74, σ = 4</text>
+  <line x1="176" y1="54" x2="646" y2="54" stroke="#1f2933" stroke-width="1.6"/>
+  <polygon points="646,54 637,50 637,58" fill="#1f2933"/>
+  <g stroke="#1f2933" font-size="12.5" text-anchor="middle" fill="#1f2933">
+    <line x1="196" y1="49" x2="196" y2="59"/><text x="196" y="75" stroke="none">66</text>
+    <line x1="278" y1="49" x2="278" y2="59"/><text x="278" y="75" stroke="none">70</text>
+    <line x1="360" y1="49" x2="360" y2="59"/><text x="360" y="75" stroke="none" font-weight="700">74</text>
+    <line x1="442" y1="49" x2="442" y2="59"/><text x="442" y="75" stroke="none">78</text>
+    <line x1="524" y1="49" x2="524" y2="59"/><text x="524" y="75" stroke="none" fill="#c0392b" font-weight="700">82</text>
+    <line x1="606" y1="49" x2="606" y2="59"/><text x="606" y="75" stroke="none">86</text>
+  </g>
+  <circle cx="524" cy="54" r="6" fill="#c0392b"/>
+  <text x="524" y="38" font-size="13" text-anchor="middle" fill="#c0392b" font-weight="700">小華國文 82 分（+2.0σ）</text>
+
+  <!-- 第二列：數學 (y=120), μ=65, σ=10 -->
+  <text x="16" y="114" font-size="14" fill="#1f2933" font-weight="700">數學分數</text>
+  <text x="16" y="132" font-size="12.5" fill="#5f6b7a">μ = 65, σ = 10</text>
+  <line x1="176" y1="120" x2="646" y2="120" stroke="#1f2933" stroke-width="1.6"/>
+  <polygon points="646,120 637,116 637,124" fill="#1f2933"/>
+  <g stroke="#1f2933" font-size="12.5" text-anchor="middle" fill="#1f2933">
+    <line x1="196" y1="115" x2="196" y2="125"/><text x="196" y="141" stroke="none">45</text>
+    <line x1="278" y1="115" x2="278" y2="125"/><text x="278" y="141" stroke="none">55</text>
+    <line x1="360" y1="115" x2="360" y2="125"/><text x="360" y="141" stroke="none" font-weight="700">65</text>
+    <line x1="442" y1="115" x2="442" y2="125"/><text x="442" y="141" stroke="none">75</text>
+    <line x1="524" y1="115" x2="524" y2="125"/><text x="524" y="141" stroke="none">85</text>
+    <line x1="606" y1="115" x2="606" y2="125"/><text x="606" y="141" stroke="none">95</text>
+  </g>
+  <circle cx="474.8" cy="120" r="6" fill="#2c7a5b"/>
+  <text x="432" y="104" font-size="13" text-anchor="middle" fill="#2c7a5b" font-weight="700">數學 79 分（+1.4σ）</text>
+
+  <!-- 第三列：標準化 Z 尺標 (y=188), μ=0, σ=1 -->
+  <text x="16" y="182" font-size="14" fill="#2f5d8a" font-weight="700">標準化 Z 軸</text>
+  <text x="16" y="200" font-size="12.5" fill="#2f5d8a">μZ = 0, σZ = 1</text>
+  <line x1="176" y1="188" x2="646" y2="188" stroke="#2f5d8a" stroke-width="2.2"/>
+  <polygon points="646,188 637,183 637,193" fill="#2f5d8a"/>
+  <g stroke="#2f5d8a" font-size="13" text-anchor="middle" fill="#2f5d8a" font-weight="600">
+    <line x1="196" y1="182" x2="196" y2="194"/><text x="196" y="213" stroke="none">−2</text>
+    <line x1="278" y1="182" x2="278" y2="194"/><text x="278" y="213" stroke="none">−1</text>
+    <line x1="360" y1="182" x2="360" y2="194"/><text x="360" y="213" stroke="none">0</text>
+    <line x1="442" y1="182" x2="442" y2="194"/><text x="442" y="213" stroke="none">+1</text>
+    <line x1="524" y1="182" x2="524" y2="194"/><text x="524" y="213" stroke="none">+2</text>
+    <line x1="606" y1="182" x2="606" y2="194"/><text x="606" y="213" stroke="none">+3</text>
+  </g>
+  <circle cx="474.8" cy="188" r="5" fill="#2c7a5b"/>
+  <text x="474.8" y="226" font-size="12" text-anchor="middle" fill="#2c7a5b" font-weight="700">z = +1.4</text>
+  <circle cx="524" cy="188" r="5" fill="#c0392b"/>
+  <text x="556" y="226" font-size="12" text-anchor="middle" fill="#c0392b" font-weight="700">z = +2.0（較優）</text>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 6（基本：線性調分與負斜率變換）</span>
+  <ol>
+    <li>全班英文段考原平均 $55$ 分、標準差 $8$ 分。老師決定將每位同學的分數以 $y = 1.2x + 10$ 調整，求調分後的新平均數與新標準差。</li>
+    <li>某次數學段考全班原平均 $45$ 分、標準差 $15$ 分。老師希望用線性調分 $y = ax + b$（$a \gt 0$）把新平均數調成 $65$ 分、新標準差調成 $10$ 分。求 $a, b$ 的值；又小強原本考 $60$ 分，調分後變幾分？</li>
+    <li>承 (2)，若改以「扣分數」$w = 100 - x$ 記錄原數學成績，求 $w$ 的平均數與標準差。</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    <strong>(1) 直接套用線性變換公式：</strong>
+    $$\mu_Y = 1.2 \times 55 + 10 = 66 + 10 = 76 \text{ 分}, \qquad \sigma_Y = |1.2| \times 8 = 9.6 \text{ 分。}$$
+    （注意：加 $10$ 分只拉高平均數，不會讓標準差也加 $10$！）<br><br>
+    <strong>(2) 看到「反求調分公式 $y = ax + b$」，先從標準差定出 $a$，再由平均數定出 $b$！</strong><br>
+    由 $\sigma_Y = |a|\sigma_X$ 且 $a \gt 0$：
+    $$10 = a \times 15 \implies a = \frac{10}{15} = \frac{2}{3}.$$
+    再由 $\mu_Y = a\mu_X + b$：
+    $$65 = \frac{2}{3} \times 45 + b = 30 + b \implies b = 35.$$
+    故調分公式為 $y = \dfrac{2}{3}x + 35$。小強原本 $60$ 分，調分後為 $y = \dfrac{2}{3}(60) + 35 = 40 + 35 = 75$ 分。<br>
+    （另解——$Z$ 分數妙招：因為 $a \gt 0$ 調分不改變 $Z$ 分數，小強原本高於平均 $\frac{60-45}{15} = +1$ 個標準差，調分後一樣高於新平均 $+1$ 個新標準差，即 $65 + 1 \times 10 = 75$ 分！完全不必先算 $b$！）<br><br>
+    <strong>(3) 負斜率變換 $w = (-1)x + 100$：</strong><br>
+    $$\mu_W = 100 - \mu_X = 100 - 45 = 55 \text{ 分}, \qquad \sigma_W = |-1| \times \sigma_X = 1 \times 15 = 15 \text{ 分。}$$
+    千萬別漏掉絕對值而寫成 $-15$！標準差永遠大於等於 $0$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（中階：$Z$ 分數跨科比較與「平移伸縮簡化計算法」）</span>
+  <ol>
+    <li>小華段考國文考 $82$ 分（班平均 $74$、標準差 $4$），數學考 $79$ 分（班平均 $65$、標準差 $10$）。問小華哪一科在班上的相對表現較好？又若物理科班平均 $60$ 分、標準差 $8$ 分，小華物理至少要考幾分，才能達到與國文相當的相對水準？</li>
+    <li>請利用「平移與伸縮簡化計算法」，快速求出下列 5 筆大數據的平均數與標準差：$2010,\ 2020,\ 2025,\ 2030,\ 2040$。</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    <strong>(1) 看到「跨科比較相對表現」，立刻算出各科的 $Z$ 分數！</strong><br>
+    $$z_{\text{國}} = \frac{82 - 74}{4} = +2.0, \qquad z_{\text{數}} = \frac{79 - 65}{10} = +1.4.$$
+    因為 $z_{\text{國}} \gt z_{\text{數}}$，小華的國文站在班平均上方 $2$ 個標準差，數學為 $1.4$ 個標準差，所以<strong>國文相對表現較好</strong>（對照上方標準化圖示）。<br>
+    若物理要達到與國文相同的水準（$z_{\text{物}} = +2.0$），設物理分數為 $x$：
+    $$\frac{x - 60}{8} = 2.0 \implies x = 60 + 2.0 \times 8 = 76 \text{ 分。}$$<br>
+    <strong>(2) 看到「數字很大且彼此都有公因數差」，先減去一個基準值、再除以公因數！</strong><br>
+    觀察 $2010, 2020, 2025, 2030, 2040$，全都靠近 $2020$ 且都是 $5$ 的倍數。令新變數：
+    $$y_i = \frac{x_i - 2020}{5} \iff x_i = 5 y_i + 2020.$$
+    代入五筆原數據，瞬間變成超小整數：$y_i$ 為 $-2,\ 0,\ 1,\ 2,\ 4$！<br>
+    先算 $y$ 的平均數與標準差：
+    $$\mu_Y = \frac{-2 + 0 + 1 + 2 + 4}{5} = \frac{5}{5} = 1.$$
+    離均差 $y_i - 1$ 分別為 $-3,\ -1,\ 0,\ 1,\ 3$，故
+    $$\sigma_Y^2 = \frac{(-3)^2 + (-1)^2 + 0^2 + 1^2 + 3^2}{5} = \frac{20}{5} = 4 \implies \sigma_Y = 2.$$
+    最後用 $x_i = 5 y_i + 2020$ 還原回原數據：
+    $$\mu_X = 5\mu_Y + 2020 = 5(1) + 2020 = 2025, \qquad \sigma_X = |5|\,\sigma_Y = 5 \times 2 = 10.$$
+    原本動輒兩千平方上百萬的計算，只靠心算就零失誤解決！
+  </div></details>
+</div>
+
+<!-- ===== 三之補充：z 分數不變性的推導、更多例題、小結與常見錯誤 ===== -->
+<div class="box why">
+  <span class="label">💡 推導：調分後 $Z$ 分數為什麼不變？（$a \gt 0$ 與 $a \lt 0$ 兩種情形）</span>
+  設原數據平均 $\mu_X$、標準差 $\sigma_X \gt 0$，做變換 $y_i = ax_i + b$（$a \ne 0$）。由定理可知 $\mu_Y = a\mu_X + b$、$\sigma_Y = |a|\sigma_X$。計算新數據的 $Z$ 分數：
+  $$\begin{aligned}
+  z_{Y,i} &= \frac{y_i - \mu_Y}{\sigma_Y} = \frac{(ax_i + b) - (a\mu_X + b)}{|a|\,\sigma_X} \\
+  &= \frac{a(x_i - \mu_X)}{|a|\,\sigma_X} = \frac{a}{|a|}\cdot\frac{x_i - \mu_X}{\sigma_X} = \operatorname{sgn}(a)\cdot z_{X,i}.
+  \end{aligned}$$
+  <strong>逐步說明：</strong>第一步代入定義；第二步 $b$ 在分子與 $\mu_Y$ 中互相抵消，所以平移完全不影響 $Z$ 分數；第三步分子提出 $a$，分母用 $|a|$；第四步 $\dfrac{a}{|a|}$ 只是 $+1$ 或 $-1$ 的符號。<br>
+  <strong>結論：</strong>當 $a \gt 0$ 時，$z_{Y,i} = z_{X,i}$，每位同學的名次位置完全不變；當 $a \lt 0$ 時，$z$ 分數全部變號，高分變低分。<br>
+  <strong>數字驗證：</strong>原數據 $x = 60$，$\mu_X = 50$，$\sigma_X = 8$，故 $z_X = 1.25$。取 $y = 2x + 10$（$a = 2 \gt 0$），則 $\mu_Y = 110$、$\sigma_Y = 16$，$y = 130$，$z_Y = \dfrac{130 - 110}{16} = 1.25$ ✓。若取 $y = -2x + 10$，$y = -110$，$\mu_Y = -90$，$z_Y = \dfrac{-110 + 90}{16} = -1.25$，正好變號 ✓。
+</div>
+
+<div class="box ex">
+  <span class="label">補充例題 I（基本：三種線性變換的新平均與新標準差）</span>
+  某班數學成績的平均數 $\mu = 50$ 分、標準差 $\sigma = 8$ 分。分別求下列三種變換後的新平均與新標準差：(1) $y = 2x - 5$；(2) $y = -3x + 10$；(3) $y = x + 10$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>套用兩個公式：$\mu_Y = a\mu + b$ 與 $\sigma_Y = |a|\sigma$。平移 $b$ 只進入平均數，標準差只看 $|a|$。<br>
+    <strong>(1)</strong> $a = 2$，$b = -5$：$\mu_Y = 2(50) - 5 = 95$；$\sigma_Y = |2|(8) = 16$。<br>
+    <strong>(2)</strong> $a = -3$，$b = 10$：$\mu_Y = -3(50) + 10 = -140$；$\sigma_Y = |-3|(8) = 24$。注意平均數為負數是合理的，因為變換後數值的方向整個翻轉。<br>
+    <strong>(3)</strong> $a = 1$，$b = 10$：$\mu_Y = 50 + 10 = 60$；$\sigma_Y = |1|(8) = 8$。<br>
+    <strong>檢查：</strong>(3) 的標準差沒有變，這正是「平移不改變離散程度」的直接體現；(2) 的標準差是 $24$ 而不是 $-24$，因為標準差恆 $\ge 0$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">補充例題 J（逆向：由新舊平均與標準差反求調分公式）</span>
+  某次段考原始分數平均 $45$ 分、標準差 $15$ 分。老師希望把調分後的平均變成 $60$ 分、標準差變成 $20$ 分，且調分式 $y = ax + b$ 中 $a \gt 0$。求 $a, b$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>標準差只跟 $a$ 有關，平均數同時跟 $a$ 與 $b$ 有關，所以先由標準差求 $a$，再由平均數求 $b$。<br>
+    <strong>步驟 1：</strong>$\sigma_Y = a\sigma_X$（因 $a \gt 0$），即 $20 = a \times 15$，得 $a = \dfrac{4}{3}$。<br>
+    <strong>步驟 2：</strong>$\mu_Y = a\mu_X + b$，即 $60 = \dfrac{4}{3}\times 45 + b = 60 + b$，得 $b = 0$。<br>
+    <strong>檢查：</strong>調分式為 $y = \dfrac{4}{3}x$，原本 $45$ 分的人調完後 $60$ 分，等於新平均，正好符合。再驗 $\sigma_Y = \dfrac{4}{3}\times 15 = 20$ ✓。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">補充例題 K（應用：不同考試怎麼公平比較？）</span>
+  小美第一次段考數學 $60$ 分（班平均 $50$、標準差 $10$），第二次段考數學 $58$ 分（班平均 $50$、標準差 $5$）。請問她哪一次的相對表現比較好？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>兩次的平均與標準差不同，直接比較原始分數不公平，要先標準化。<br>
+    <strong>步驟 1（第一次）：</strong>$z_1 = \dfrac{60 - 50}{10} = +1.0$。<br>
+    <strong>步驟 2（第二次）：</strong>$z_2 = \dfrac{58 - 50}{5} = +1.6$。<br>
+    <strong>步驟 3（比較）：</strong>$z_2 \gt z_1$，第二次高於班平均 $1.6$ 個標準差，比第一次的 $1.0$ 個標準差更突出。<br>
+    <strong>檢查：</strong>雖然第一次的原始分數比較高（$60 \gt 58$），但第二次班上大家的分數更集中，同樣的 $58$ 分在班上的位置更高，所以第二次表現相對較好。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">補充例題 L（易錯陷阱：加上常數會不會改變標準差？）</span>
+  某班 10 位同學的數學成績平均 $50$ 分、標準差 $8$ 分。老師對全班加 $10$ 分，小明說：「標準差會從 $8$ 變成 $18$，因為每個人都多了 $10$ 分。」小明的想法對嗎？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>加常數是平移，平移只改變位置，不改變間距。<br>
+    <strong>步驟 1（平移公式）：</strong>$y = x + 10$，$a = 1$，$b = 10$。<br>
+    <strong>步驟 2（新平均）：</strong>$\mu_Y = 50 + 10 = 60$。<br>
+    <strong>步驟 3（新標準差）：</strong>$\sigma_Y = |1|\times 8 = 8$，不是 $18$。<br>
+    <strong>檢查：</strong>每個人的離均差 $y_i - \mu_Y = (x_i + 10) - (50 + 10) = x_i - 50$，與原來完全一樣，所以平方平均也一樣。小明的錯誤是把「平均數增加 $10$」誤當成「每筆數據的間距也增加 $10$」。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 第三節常見錯誤</span>
+  <ol>
+    <li><strong>把標準差也加上平移常數 $b$：</strong>見補充例題 L。<br>
+      👉 <strong>正確做法：</strong>$\sigma_Y = |a|\sigma_X$，與 $b$ 無關。</li>
+    <li><strong>忘記絕對值，寫成負的標準差：</strong>$y = -3x + 10$ 的標準差寫成 $-3\sigma_X$。<br>
+      👉 <strong>正確做法：</strong>$\sigma_Y = |-3|\sigma_X = 3\sigma_X$，標準差永遠 $\ge 0$。</li>
+    <li><strong>把 $z$ 分數當成「分數」來比較大小：</strong>$z = 1.4$ 不代表 $1.4$ 分，而是「比平均高 $1.4$ 個標準差」。<br>
+      👉 <strong>正確做法：</strong>把 $z$ 換回原始分數時，用 $x = \mu + z\sigma$。</li>
+    <li><strong>負係數變換後忘記翻轉大小順序：</strong>$a \lt 0$ 時，原本分數高的人變換後分數反而低。<br>
+      👉 <strong>正確做法：</strong>平均數與標準差照公式算，但「名次方向」要反過來看。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 第三節本節小結</span>
+  <ul>
+    <li>$y = ax + b$：$\mu_Y = a\mu_X + b$，$\sigma_Y = |a|\sigma_X$。平移改平均、不改離散；伸縮兩者都改。</li>
+    <li>$a \gt 0$ 的調分不改變名次，也不改變 $Z$ 分數；$a \lt 0$ 則讓 $Z$ 分數全部變號。</li>
+    <li>標準化 $z_i = \dfrac{x_i - \mu}{\sigma}$ 之後 $\mu_Z = 0$、$\sigma_Z = 1$，是跨考試、跨科目比較的共同尺度。</li>
+    <li>反求調分式時，先由標準差求 $a$，再由平均數求 $b$。</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">補充例題 K2（應用：三科段考，哪一科最突出？）</span>
+  小傑三科段考成績與班上資料如下：國文 $75$ 分（平均 $70$、標準差 $5$）；英文 $72$ 分（平均 $60$、標準差 $10$）；數學 $69$ 分（平均 $65$、標準差 $8$）。(1) 比較三科的 $Z$ 分數，哪一科最突出？(2) 若物理的班平均為 $55$ 分、標準差為 $5$ 分，小傑物理要考幾分，才能與英文的相對表現相同？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>三科的平均與標準差都不同，原始分數不能直接比，先各自標準化。<br>
+    <strong>步驟 1（國文）：</strong>$z = \dfrac{75 - 70}{5} = +1.0$。<br>
+    <strong>步驟 2（英文）：</strong>$z = \dfrac{72 - 60}{10} = +1.2$。<br>
+    <strong>步驟 3（數學）：</strong>$z = \dfrac{69 - 65}{8} = +0.5$。<br>
+    <strong>步驟 4（比較）：</strong>$1.2 \gt 1.0 \gt 0.5$，英文最突出。注意國文的原始分數 $75$ 最高，但班上國文很集中，所以相對優勢反而比英文小。<br>
+    <strong>步驟 5（反求物理分數）：</strong>目標 $z = 1.2$，由 $x = \mu + z\sigma$，得 $x = 55 + 1.2 \times 5 = 61$ 分。<br>
+    <strong>檢查：</strong>代回 $z = \dfrac{61 - 55}{5} = 1.2$ ✓。
+  </div></details>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、二維數據與散布圖</h2>
+
+<p>前面三節，我們每次只盯著「單一變數」（一維數據，例如數學成績）。但在現實問題裡，我們更常同時記錄「兩個變數」並探索它們有沒有連動關係：例如每位同學的<strong>每日讀書時數 $x$ 與段考成績 $y$</strong>、每天的<strong>氣溫 $x$ 與手搖飲銷量 $y$</strong>、或是二手車的<strong>車齡 $x$ 與轉售價 $y$</strong>。把這 $n$ 組配對好的資料記作 $(x_1, y_1), (x_2, y_2), \dots, (x_n, y_n)$，就稱為<strong>二維數據</strong>。</p>
+<p>分析二維數據的第一步——也是最重要、絕對不能跳過的一步——就是把它們通通點在直角坐標平面上，畫出<strong>散布圖（Scatter Plot）</strong>，親眼用眼睛看它的形狀！</p>
+
+<div class="box def">
+  <span class="label">定義　散布圖與相關型態</span>
+  將 $n$ 筆二維數據 $(x_1, y_1), (x_2, y_2), \dots, (x_n, y_n)$ 繪製於直角坐標平面上所得的點集圖形，稱為<strong>散布圖</strong>。
+  <ul>
+    <li><strong>正相關（Positive Correlation）</strong>：整體而言，當 $x$ 越大時，$y$ 有跟著<strong>變大</strong>的趨勢（點群由左下往右上延伸）。點群越貼近一條直線，稱為<strong>高度（強）正相關</strong>；較鬆散則為<strong>低度（弱）正相關</strong>。</li>
+    <li><strong>負相關（Negative Correlation）</strong>：整體而言，當 $x$ 越大時，$y$ 有跟著<strong>變小</strong>的趨勢（點群由左上往右下延伸）。</li>
+    <li><strong>零相關（Zero Correlation）</strong>：點群雜亂無章，看不出直線上升或下降的趨勢；或是點群雖然有對稱規律（例如圓形、拋物線），但左右升降互相抵銷，呈現「無<strong>線性</strong>相關」。</li>
+    <li><strong>水平／鉛直分布</strong>：所有點的 $y$ 值皆相同（$\sigma_Y = 0$）或 $x$ 值皆相同（$\sigma_X = 0$），表示其中一個變數根本沒有變動，此時無法定義線性相關係數。</li>
+  </ul>
+</div>
+
+<p>為了把眼睛看到的「往右上跑」還是「往右下跑」翻譯成數學公式，我們可以在散布圖上通過<strong>資料中心點 $(\mu_X, \mu_Y)$</strong> 畫出一條鉛直虛線 $x = \mu_X$ 和一條水平虛線 $y = \mu_Y$，把整個平面分成四個區域（以中心為原點的新象限）：</p>
+<ul>
+  <li><strong>第一區（右上）</strong>：$x_i - \mu_X \gt 0$ 且 $y_i - \mu_Y \gt 0 \implies$ 乘積 $(x_i - \mu_X)(y_i - \mu_Y) \gt 0$。</li>
+  <li><strong>第三區（左下）</strong>：$x_i - \mu_X \lt 0$ 且 $y_i - \mu_Y \lt 0 \implies$ 乘積 $(x_i - \mu_X)(y_i - \mu_Y) \gt 0$。</li>
+  <li><strong>第二區（左上）與第四區（右下）</strong>：兩離均差一正一負 $\implies$ 乘積 $(x_i - \mu_X)(y_i - \mu_Y) \lt 0$。</li>
+</ul>
+<p>仔細看下面六張散布圖中的虛線十字：凡是<strong>正相關</strong>的點群，絕大多數點都落在「右上＋左下」，因此離均差乘積和 $\sum (x_i-\mu_X)(y_i-\mu_Y)$ 呈現<strong>大大的正數</strong>；凡是<strong>負相關</strong>的點群，絕大多數點落在「左上＋右下」，乘積和呈現<strong>大大的負數</strong>；而對稱的零相關或拋物線，四個區域正負剛好抵銷成 $0$！</p>
+
+<svg width="720" height="432" viewBox="0 0 720 432" role="img" aria-label="六種典型二維散布圖對照：強正相關、中度正相關、強負相關、零相關、水平分布、以及拋物線型非線性關係，各圖皆含中心點虛線">
+  <!-- 定義 6 個面板背景框：(45,35), (275,35), (505,35), (45,245), (275,245), (505,245)，各 160x130 -->
+  <g fill="#fff" stroke="#cbd2d9" stroke-width="1.2">
+    <rect x="45" y="35" width="160" height="130"/>
+    <rect x="275" y="35" width="160" height="130"/>
+    <rect x="505" y="35" width="160" height="130"/>
+    <rect x="45" y="245" width="160" height="130"/>
+    <rect x="275" y="245" width="160" height="130"/>
+    <rect x="505" y="245" width="160" height="130"/>
+  </g>
+  <!-- 坐標軸線 (左邊與底邊) -->
+  <g stroke="#1f2933" stroke-width="1.6">
+    <polyline points="45,35 45,165 205,165" fill="none"/>
+    <polyline points="275,35 275,165 435,165" fill="none"/>
+    <polyline points="505,35 505,165 665,165" fill="none"/>
+    <polyline points="45,245 45,375 205,375" fill="none"/>
+    <polyline points="275,245 275,375 435,375" fill="none"/>
+    <polyline points="505,245 505,375 665,375" fill="none"/>
+  </g>
+
+  <!-- 各圖中心點 (μX, μY) 虛線十字 -->
+  <g stroke="#d97706" stroke-width="1.2" stroke-dasharray="4,3">
+    <!-- Panel 1: (125.0, 99.5) -->
+    <line x1="125" y1="35" x2="125" y2="165"/><line x1="45" y1="99.5" x2="205" y2="99.5"/>
+    <!-- Panel 2: (355.0, 97.4) -->
+    <line x1="355" y1="35" x2="355" y2="165"/><line x1="275" y1="97.4" x2="435" y2="97.4"/>
+    <!-- Panel 3: (585.0, 99.2) -->
+    <line x1="585" y1="35" x2="585" y2="165"/><line x1="505" y1="99.2" x2="665" y2="99.2"/>
+    <!-- Panel 4: (125.0, 310.0) -->
+    <line x1="125" y1="245" x2="125" y2="375"/><line x1="45" y1="310" x2="205" y2="310"/>
+    <!-- Panel 5: (355.0, 310.0) -->
+    <line x1="355" y1="245" x2="355" y2="375"/><line x1="275" y1="310" x2="435" y2="310"/>
+    <!-- Panel 6: (585.0, 316.9) -->
+    <line x1="585" y1="245" x2="585" y2="375"/><line x1="505" y1="316.9" x2="665" y2="316.9"/>
+  </g>
+
+  <!-- 象限符號小提示於 Panel 1 -->
+  <g font-size="11" fill="#d97706" font-weight="700" text-anchor="middle">
+    <text x="142" y="49">(+)</text><text x="108" y="157">(+)</text>
+    <text x="60" y="49">(−)</text><text x="190" y="157">(−)</text>
+  </g>
+
+  <!-- Panel 1: 強正相關 (r ≈ +0.99) -->
+  <g fill="#2f5d8a">
+    <circle cx="64.2" cy="145.5" r="3.5"/><circle cx="77.0" cy="135.1" r="3.5"/>
+    <circle cx="89.8" cy="131.2" r="3.5"/><circle cx="102.6" cy="113.0" r="3.5"/>
+    <circle cx="117.0" cy="109.1" r="3.5"/><circle cx="131.4" cy="89.6" r="3.5"/>
+    <circle cx="145.8" cy="87.0" r="3.5"/><circle cx="160.2" cy="68.8" r="3.5"/>
+    <circle cx="174.6" cy="63.6" r="3.5"/><circle cx="187.4" cy="51.9" r="3.5"/>
+  </g>
+
+  <!-- Panel 2: 中度正相關 (r ≈ +0.68) -->
+  <g fill="#2f5d8a">
+    <circle cx="294.2" cy="115.6" r="3.5"/><circle cx="307.0" cy="141.6" r="3.5"/>
+    <circle cx="319.8" cy="97.4" r="3.5"/><circle cx="332.6" cy="123.4" r="3.5"/>
+    <circle cx="347.0" cy="76.6" r="3.5"/><circle cx="361.4" cy="111.7" r="3.5"/>
+    <circle cx="375.8" cy="66.2" r="3.5"/><circle cx="390.2" cy="100.0" r="3.5"/>
+    <circle cx="404.6" cy="54.5" r="3.5"/><circle cx="417.4" cy="87.0" r="3.5"/>
+  </g>
+
+  <!-- Panel 3: 強負相關 (r ≈ -0.99) -->
+  <g fill="#c0392b">
+    <circle cx="524.2" cy="53.2" r="3.5"/><circle cx="537.0" cy="62.3" r="3.5"/>
+    <circle cx="549.8" cy="70.1" r="3.5"/><circle cx="562.6" cy="85.7" r="3.5"/>
+    <circle cx="577.0" cy="89.6" r="3.5"/><circle cx="591.4" cy="107.8" r="3.5"/>
+    <circle cx="605.8" cy="111.7" r="3.5"/><circle cx="620.2" cy="129.9" r="3.5"/>
+    <circle cx="634.6" cy="135.1" r="3.5"/><circle cx="647.4" cy="146.8" r="3.5"/>
+  </g>
+
+  <!-- Panel 4: 零相關 (r = 0) -->
+  <g fill="#5f6b7a">
+    <circle cx="77.0" cy="342.5" r="3.5"/><circle cx="77.0" cy="277.5" r="3.5"/>
+    <circle cx="101.0" cy="323.0" r="3.5"/><circle cx="101.0" cy="297.0" r="3.5"/>
+    <circle cx="125.0" cy="351.6" r="3.5"/><circle cx="125.0" cy="268.4" r="3.5"/>
+    <circle cx="149.0" cy="323.0" r="3.5"/><circle cx="149.0" cy="297.0" r="3.5"/>
+    <circle cx="173.0" cy="342.5" r="3.5"/><circle cx="173.0" cy="277.5" r="3.5"/>
+  </g>
+
+  <!-- Panel 5: 水平分布 (σY = 0) -->
+  <g fill="#5f6b7a">
+    <circle cx="299.0" cy="310.0" r="3.5"/><circle cx="315.0" cy="310.0" r="3.5"/>
+    <circle cx="331.0" cy="310.0" r="3.5"/><circle cx="347.0" cy="310.0" r="3.5"/>
+    <circle cx="363.0" cy="310.0" r="3.5"/><circle cx="379.0" cy="310.0" r="3.5"/>
+    <circle cx="395.0" cy="310.0" r="3.5"/><circle cx="411.0" cy="310.0" r="3.5"/>
+  </g>
+
+  <!-- Panel 6: 非線性拋物線 (r = 0) -->
+  <g fill="#2c7a5b">
+    <circle cx="521.0" cy="268.4" r="3.5"/><circle cx="537.0" cy="304.8" r="3.5"/>
+    <circle cx="553.0" cy="330.8" r="3.5"/><circle cx="569.0" cy="346.4" r="3.5"/>
+    <circle cx="585.0" cy="351.6" r="3.5"/><circle cx="601.0" cy="346.4" r="3.5"/>
+    <circle cx="617.0" cy="330.8" r="3.5"/><circle cx="633.0" cy="304.8" r="3.5"/>
+    <circle cx="649.0" cy="268.4" r="3.5"/>
+  </g>
+
+  <!-- 各圖標題與說明 -->
+  <g font-size="13.5" text-anchor="middle" fill="#1f2933" font-weight="700">
+    <text x="125" y="186">(A) 強正相關（r ≈ +0.99）</text>
+    <text x="355" y="186">(B) 中度正相關（r ≈ +0.68）</text>
+    <text x="585" y="186">(C) 強負相關（r ≈ −0.99）</text>
+    <text x="125" y="396">(D) 零相關（r = 0）</text>
+    <text x="355" y="396">(E) 水平分布（σY = 0）</text>
+    <text x="585" y="396">(F) 非線性拋物線（r = 0）</text>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#5f6b7a">
+    <text x="125" y="204">多集中在右上、左下</text>
+    <text x="355" y="204">趨勢上升但較分散</text>
+    <text x="585" y="204">多集中在左上、右下</text>
+    <text x="125" y="414">四區正負相抵銷</text>
+    <text x="355" y="414">y 不變，r 無定義</text>
+    <text x="585" y="414">有強烈曲線關係，但無線性相關</text>
+  </g>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 8（基本：散布圖判讀與中心點四象限法）</span>
+  <ol>
+    <li>判斷下列四對生活變數之間，最可能呈現「正相關」、「負相關」還是「零相關（或非線性關係）」？
+      <ul>
+        <li>(a) 同一車款二手車的「使用年數」與「市場殘值」；</li>
+        <li>(b) 台灣夏季單日「最高氣溫」與超商「冷飲銷量」；</li>
+        <li>(c) 高中生的「座號」與「身高」；</li>
+        <li>(d) 投籃球出手後的「飛行時間」與「離地高度」。</li>
+      </ul>
+    </li>
+    <li>某組 5 筆資料為 $(1, 9),\ (2, 7),\ (3, 6),\ (4, 5),\ (5, 3)$。請先求出資料中心 $(\mu_X, \mu_Y)$，並判斷各點落在以中心分割的哪個區域，進而預測其相關方向。</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    <strong>(1) 生活變數的趨勢直覺：</strong>
+    <ul>
+      <li>(a) 車齡越久通常折舊越多、殘值越低 $\implies$ <strong>負相關</strong>。</li>
+      <li>(b) 氣溫越高越多人買冷飲 $\implies$ <strong>正相關</strong>。</li>
+      <li>(c) 座號多依姓氏或學號編排，與身高並無關聯 $\implies$ <strong>零相關</strong>。</li>
+      <li>(d) 籃球軌跡為開口向下的拋物線（先上升再下降），屬於典型的<strong>非線性關係</strong>（若整段對稱取點，線性相關係數會趨近 $0$，但兩者明明有明確的二次函數關係！）。</li>
+    </ul>
+    <strong>(2) 中心點四象限判別：</strong><br>
+    先算中心點：
+    $$\mu_X = \frac{1+2+3+4+5}{5} = 3, \qquad \mu_Y = \frac{9+7+6+5+3}{5} = 6.$$
+    檢查各筆資料相對於中心 $(3, 6)$ 的位置 $(x_i - 3,\ y_i - 6)$：
+    <ul>
+      <li>$(1, 9) \to (-2, +3)$（左上區，乘積 $-6 \lt 0$）</li>
+      <li>$(2, 7) \to (-1, +1)$（左上區，乘積 $-1 \lt 0$）</li>
+      <li>$(3, 6) \to (0, 0)$（恰在中心點，乘積 $0$）</li>
+      <li>$(4, 5) \to (+1, -1)$（右下區，乘積 $-1 \lt 0$）</li>
+      <li>$(5, 3) \to (+2, -3)$（右下區，乘積 $-6 \lt 0$）</li>
+    </ul>
+    所有非中心點全部落在左上與右下兩區，離均差乘積和為 $-14 \lt 0$，因此這組資料呈現明顯的<strong>高度負相關</strong>！
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（中階：散布圖的「非線性對稱」與「單一離群值」陷阱）</span>
+  <ol>
+    <li>觀察 5 筆二維資料 $(-2, 4),\ (-1, 1),\ (0, 0),\ (1, 1),\ (2, 4)$。計算其資料中心 $(\mu_X, \mu_Y)$ 與離均差乘積和 $S_{XY} = \sum_{i=1}^5 (x_i - \mu_X)(y_i - \mu_Y)$，並說明為什麼不能因為 $S_{XY} = 0$ 就斷言 $x$ 與 $y$ 毫無關係？</li>
+    <li>原本有 4 筆呈現明顯負趨勢的資料 $(1, 5),\ (2, 4),\ (3, 3),\ (4, 2)$。若實驗記錄時不慎混入一筆極端離群點 $(10, 11)$，請分別計算加入離群點「前」與「後」的中心點 $(\mu_X, \mu_Y)$ 及離均差乘積和 $S_{XY}$，體會為什麼分析數據前一定要先畫散布圖！</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    <strong>(1) 非線性對稱分布的 $S_{XY}$：</strong><br>
+    先算中心點：$\mu_X = \dfrac{-2-1+0+1+2}{5} = 0$，$\mu_Y = \dfrac{4+1+0+1+4}{5} = 2$。<br>
+    各筆資料的離均差 $(x_i - 0,\ y_i - 2)$ 依序為 $(-2, +2),\ (-1, -1),\ (0, -2),\ (+1, -1),\ (+2, +2)$。<br>
+    計算離均差乘積和：
+    $$S_{XY} = (-2)(2) + (-1)(-1) + (0)(-2) + (1)(-1) + (2)(2) = -4 + 1 + 0 - 1 + 4 = 0.$$
+    雖然 $S_{XY} = 0$（線性相關為零），但只要把這 5 個點畫在散布圖上，一眼就能看出它們<strong>百分之百完美落在拋物線 $y = x^2$ 上</strong>！因為左右對稱使左半邊下降的負乘積與右半邊上升的正乘積剛好抵銷。這提醒我們：$S_{XY} = 0$ 只表示沒有「直線」趨勢，絕不等於沒有關係！<br><br>
+    <strong>(2) 單一離群值如何翻轉整體趨勢：</strong><br>
+    <ul>
+      <li><strong>加入前（4 筆資料）：</strong>$\mu_X = \dfrac{1+2+3+4}{4} = 2.5$，$\mu_Y = \dfrac{5+4+3+2}{4} = 3.5$。<br>
+        四筆皆落在直線 $y = 6 - x$ 上，離均差依序為 $(-1.5, +1.5),\ (-0.5, +0.5),\ (+0.5, -0.5),\ (+1.5, -1.5)$，故
+        $$S_{XY,\text{前}} = -2.25 - 0.25 - 0.25 - 2.25 = -5 \lt 0\quad (\text{完全負相關！}).$$
+      </li>
+      <li><strong>加入離群點 $(10, 11)$ 後（5 筆資料）：</strong><br>
+        新中心被大力拉向右上：$\mu'_X = \dfrac{1+2+3+4+10}{5} = 4$，$\mu'_Y = \dfrac{5+4+3+2+11}{5} = 5$。<br>
+        五筆資料相對於新中心 $(4, 5)$ 的離均差為 $(-3, 0),\ (-2, -1),\ (-1, -2),\ (0, -3),\ (+6, +6)$。<br>
+        重新計算離均差乘積和：
+        $$S_{XY,\text{後}} = (-3)(0) + (-2)(-1) + (-1)(-2) + (0)(-3) + (6)(6) = 0 + 2 + 2 + 0 + 36 = +40 \gt 0!$$
+      </li>
+    </ul>
+    原本 4 筆資料明明是完美的負相關（$S_{XY} = -5$），只因混入<strong>一筆</strong>遠在右上方的離群值 $(10, 11)$，不僅把中心拉走，還讓離均差乘積和瞬間暴衝成 $+40$（用下一節公式會算出相關係數從 $-1$ 暴翻成 $+0.8$！）。如果不看散布圖只看公式算出的數字，就會得出與事實完全相反的荒謬結論！
+  </div></details>
+</div>
+
+<!-- ===== 四之補充：散布圖判讀更多例題、小結與常見錯誤 ===== -->
+<h3>四之補充：怎麼從散布圖判斷正負相關？</h3>
+<p>判斷正負相關，最快的方法有兩種：<strong>看圖</strong>（點群往右上還是右下延伸）與<strong>算數</strong>（看離均差乘積和 $S_{XY}$ 的正負號）。兩者結果一致，但後者在點很多、圖很難畫清楚時特別有用。</p>
+
+<div class="box ex">
+  <span class="label">補充例題 M（基本：用 $S_{XY}$ 判斷正負相關）</span>
+  下列 4 筆二維數據為 $(1,\ 8),\ (2,\ 6),\ (3,\ 5),\ (4,\ 2)$。判斷其相關方向，並算出 $S_{XY}$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先看圖的趨勢：$x$ 增加時 $y$ 大致減少，應為負相關。再用 $S_{XY}$ 驗證。<br>
+    <strong>步驟 1（平均）：</strong>$\mu_X = \dfrac{1+2+3+4}{4} = 2.5$，$\mu_Y = \dfrac{8+6+5+2}{4} = 5.25$。<br>
+    <strong>步驟 2（用展開式）：</strong>$\sum x_i y_i = 8 + 12 + 15 + 8 = 43$，而 $n\mu_X\mu_Y = 4 \times 2.5 \times 5.25 = 52.5$。<br>
+    <strong>步驟 3：</strong>$S_{XY} = \sum x_i y_i - n\mu_X\mu_Y = 43 - 52.5 = -9.5 \lt 0$。<br>
+    <strong>檢查：</strong>$S_{XY}$ 為負，與看圖的結論一致，所以是負相關。若用離均差逐項相乘（例如 $(1-2.5)(8-5.25) = -4.125$）加總，也會得到 $-9.5$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">補充例題 N（逆向：寫出符合條件的數據）</span>
+  請寫出 3 筆二維數據，使其散布圖呈現負相關，且 $x$ 的平均數為 $2$、$y$ 的平均數為 $2$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>要 $\mu_X = \mu_Y = 2$，三個 $x$ 值的總和應為 $6$，三個 $y$ 值的總和也應為 $6$。負相關要求「$x$ 大時 $y$ 小」，最簡單的做法是讓 $x$ 由小到大、$y$ 由大到小。<br>
+    <strong>步驟 1（選 $x$）：</strong>取 $x = 1,\ 2,\ 3$，總和 $6$，平均 $2$ ✓。<br>
+    <strong>步驟 2（選 $y$）：</strong>取 $y = 3,\ 2,\ 1$，總和 $6$，平均 $2$ ✓。配對為 $(1,3),\ (2,2),\ (3,1)$。<br>
+    <strong>步驟 3（驗算）：</strong>離均差 $x - 2 = -1,\ 0,\ +1$，$y - 2 = +1,\ 0,\ -1$，$S_{XY} = (-1)(1) + 0 + (1)(-1) = -2 \lt 0$，確實是負相關 ✓。<br>
+    <strong>檢查：</strong>這三點完全落在直線 $y = 4 - x$ 上，所以 $r = -1$，是最強的負相關。若題目只要求「負相關」，任何讓 $S_{XY} \lt 0$ 的數據都可以。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">補充例題 O（應用：運動時數與靜止心率）</span>
+  某研究記錄 4 位成人每週運動時數 $x$（小時）與靜止心率 $y$（每分鐘次數）：$(1,\ 78),\ (2,\ 74),\ (3,\ 72),\ (4,\ 70)$。判斷兩者的相關方向，並說明在生活中的意義。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>運動多，心臟通常比較有效率，靜止心率應該下降。先看數字是否符合這個直覺。<br>
+    <strong>步驟 1（平均）：</strong>$\mu_X = 2.5$，$\mu_Y = \dfrac{78+74+72+70}{4} = 73.5$。<br>
+    <strong>步驟 2（離均差乘積）：</strong>$(x-2.5)(y-73.5)$ 依序為 $(-1.5)(4.5) = -6.75$、$(-0.5)(0.5) = -0.25$、$(0.5)(-1.5) = -0.75$、$(1.5)(-3.5) = -5.25$。<br>
+    <strong>步驟 3（加總）：</strong>$S_{XY} = -6.75 - 0.25 - 0.75 - 5.25 = -13 \lt 0$。<br>
+    <strong>檢查：</strong>負相關，符合「運動多、心率低」的直覺。但要注意，這只是 4 人的資料，只能說「趨勢」，不能斷言每個人運動一小時就會降低幾次心率。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">補充例題 P（易錯陷阱：散布圖看起來陡，不代表相關比較強）</span>
+  數據 $A$：$(1,\ 2),\ (2,\ 3),\ (3,\ 6),\ (4,\ 5),\ (5,\ 4)$。數據 $B$：把 $A$ 的每個 $y$ 乘以 $10$，得 $(1,\ 20),\ (2,\ 30),\ (3,\ 60),\ (4,\ 50),\ (5,\ 40)$。小華說：「$B$ 的圖看起來比較陡，所以 $B$ 的相關比較強。」對嗎？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>散布圖的「陡峭程度」取決於 $y$ 軸的刻度尺，調整刻度就能讓圖變陡或變平；相關係數卻是無單位的量，不受刻度影響。<br>
+    <strong>步驟 1（數據 $A$）：</strong>$\mu_X = 3$，$\mu_Y = 4$，$S_{XX} = 10$，$S_{YY} = 10$，$S_{XY} = 6$，故 $r_A = \dfrac{6}{\sqrt{10\times 10}} = 0.6$。<br>
+    <strong>步驟 2（數據 $B$）：</strong>$\mu_Y' = 40$，$S'_{YY} = 100 \times 10 = 1000$，$S'_{XY} = 10 \times 6 = 60$，故 $r_B = \dfrac{60}{\sqrt{10\times 1000}} = \dfrac{60}{100} = 0.6$。<br>
+    <strong>步驟 3（比較）：</strong>兩者 $r$ 完全相同，都是 $0.6$。$B$ 的斜率 $m_B = \dfrac{60}{10} = 6$，是 $A$ 斜率 $0.6$ 的 $10$ 倍，但相關強度沒有改變。<br>
+    <strong>檢查：</strong>因為 $a = 1$、$c = 10$ 同號（$ac \gt 0$），由相關係數的線性變換性質，$r$ 必定不變。小華把「斜率」誤當成「相關強度」，兩者要分開看。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 第四節常見錯誤</span>
+  <ol>
+    <li><strong>把散布圖的陡峭程度當成相關強度：</strong>見補充例題 P。<br>
+      👉 <strong>正確做法：</strong>相關強弱看點群是否貼近一條直線，與斜率大小無關。</li>
+    <li><strong>忘記中心點的正負號，直接看「點多不多」：</strong>有 $5$ 個點在右上、$1$ 個點在左下，就說是正相關。<br>
+      👉 <strong>正確做法：</strong>每個點都要算乘積 $(x_i - \mu_X)(y_i - \mu_Y)$；一個極端離群點的乘積可以比其他點大很多，會主導整體的正負號。</li>
+    <li><strong>把「平均數的位置」算錯：</strong>中心點必須是 $(\mu_X, \mu_Y)$，不是 $(\text{最大值}, \text{最小值})$ 的中點。<br>
+      👉 <strong>正確做法：</strong>分別對 $x$ 與 $y$ 求平均。</li>
+    <li><strong>只看到「兩個變數一起變大」就斷言正相關：</strong>若少數幾點支撐整個趨勢，相關可能非常不穩定。<br>
+      👉 <strong>正確做法：</strong>先看散布圖，確認點群形狀，再算數字。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 第四節本節小結</span>
+  <ul>
+    <li>散布圖是分析二維數據的第一步：先看形狀（線性、非線性、離群點）再做計算。</li>
+    <li>正相關：點群往右上延伸；負相關：往右下延伸；零相關：沒有線性趨勢。</li>
+    <li>中心點 $(\mu_X, \mu_Y)$ 把平面分成四區；右上與左下的點乘積為正，左上與右下的點乘積為負。</li>
+    <li>$S_{XY} = \sum x_i y_i - n\mu_X\mu_Y$ 的正負號決定方向；斜率大小與相關強度是兩回事。</li>
+    <li>拋物線型等非線性關係可能讓 $S_{XY} = 0$，所以一定要畫圖。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼一定要先畫散布圖？——「數字相同、圖形不同」的警告</span>
+  統計學史上有一個著名的例子：統計學家安斯庫姆（Anscombe）設計了四組不同的二維數據，它們的平均數、變異數、相關係數與迴歸直線幾乎完全相同（$r$ 都約為 $0.82$，迴歸直線都約為 $y = 0.5x + 3$）。但把它們畫成散布圖時，第一組是自然的線性趨勢，第二組明顯是拋物線，第三組大部分點在一條直線上、只有一個離群點把斜率拉歪，第四組幾乎所有 $x$ 都相同、只有一個點決定了整條直線。<br>
+  <strong>結論：</strong>同樣的統計量，可能來自完全不同的資料形狀。數字是摘要，圖形才是原貌。拿到二維數據，<strong>先畫圖、再算數字、最後下結論</strong>，這個順序不能顛倒。這也解釋了為什麼補充例題 P（縮放 $y$ 軸）與補充例題 T（一個離群點）都提醒：$r$ 與斜率只是摘要，會被刻度與離群點影響，必須搭配圖形一起判讀。<br>練習建議：拿出方格紙，把例題 12 與補充例題 T 的數據各畫一張散布圖，再把離群點擦掉重畫，親身感受一個點能改變多少結論。把數字與圖形對照著看，比只背公式更能掌握這一課。
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、相關係數（Correlation Coefficient）</h2>
+
+<p>在上一節我們發現：離均差乘積和 $S_{XY} = \sum_{i=1}^n (x_i - \mu_X)(y_i - \mu_Y)$ 的正負號，能反映散布圖是往右上（正相關）還是往右下（負相關）。但是光看 $S_{XY}$ 有兩個大缺陷：</p>
+<ol>
+  <li><strong>會受資料筆數 $n$ 影響：</strong>把同樣型態的資料複製成 10 份，$S_{XY}$ 就膨脹 10 倍。</li>
+  <li><strong>會受測量單位影響：</strong>如果把身高 $x$ 從「公尺」改成「公分」（乘以 $100$），$S_{XY}$ 立刻變成 $100$ 倍，但身高和體重的關聯強度根本沒變！</li>
+</ol>
+<p>要怎麼徹底消除單位與筆數的影響？答案就在第三節剛學過的武器——<strong>先把 $X$ 與 $Y$ 各自標準化</strong>成無單位的 $Z$ 分數 $z_{X,i} = \dfrac{x_i-\mu_X}{\sigma_X}$ 與 $z_{Y,i} = \dfrac{y_i-\mu_Y}{\sigma_Y}$，再把兩組標準化數值的乘積取算術平均！這就是統計學大師皮爾森（Karl Pearson）所定義的<strong>相關係數 $r$</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義　皮爾森相關係數 $r$（Pearson Correlation Coefficient）</span>
+  設 $n$ 筆二維數據 $(x_1, y_1), \dots, (x_n, y_n)$ 滿足 $\sigma_X \gt 0$ 且 $\sigma_Y \gt 0$，其<strong>相關係數 $r$</strong>（亦記作 $r_{XY}$ 或 $r(X, Y)$）定義為標準化後乘積的平均數：
+  $$r = \frac{1}{n}\sum_{i=1}^n \left(\frac{x_i - \mu_X}{\sigma_X}\right)\left(\frac{y_i - \mu_Y}{\sigma_Y}\right).$$
+  將 $\sigma_X = \sqrt{\frac{1}{n}\sum (x_i-\mu_X)^2}$ 與 $\sigma_Y = \sqrt{\frac{1}{n}\sum (y_i-\mu_Y)^2}$ 代入後，分子分母的 $\dfrac{1}{n}$ 恰好消去，得到實戰中最常用的<strong>離均差簡記式</strong>：
+  $$r = \frac{\sum_{i=1}^n (x_i - \mu_X)(y_i - \mu_Y)}{\sqrt{\sum_{i=1}^n (x_i - \mu_X)^2}\sqrt{\sum_{i=1}^n (y_i - \mu_Y)^2}} = \frac{S_{XY}}{\sqrt{S_{XX}\cdot S_{YY}}},$$
+  其中三大核心記號定義與其<strong>展開計算公式</strong>分別為：
+  $$\begin{aligned}
+  S_{XX} &= \sum_{i=1}^n (x_i - \mu_X)^2 = \sum_{i=1}^n x_i^2 - n\mu_X^2 = n\sigma_X^2, \\
+  S_{YY} &= \sum_{i=1}^n (y_i - \mu_Y)^2 = \sum_{i=1}^n y_i^2 - n\mu_Y^2 = n\sigma_Y^2, \\
+  S_{XY} &= \sum_{i=1}^n (x_i - \mu_X)(y_i - \mu_Y) = \sum_{i=1}^n x_i y_i - n\mu_X\mu_Y.
+  \end{aligned}$$
+  （展開驗證：$\sum (x_i - \mu_X)(y_i - \mu_Y) = \sum x_i y_i - \mu_Y\sum x_i - \mu_X\sum y_i + n\mu_X\mu_Y = \sum x_i y_i - n\mu_X\mu_Y$！）
+</div>
+
+<div class="box thm">
+  <span class="label">定理　相關係數的五大核心性質</span>
+  <ol>
+    <li><strong>數值範圍：</strong>$-1 \le r \le 1$。$|r|$ 越接近 $1$，代表點群越貼近同一條直線（線性相關越強）；$r$ 越接近 $0$，線性相關越弱。</li>
+    <li><strong>完全線性相關條件：</strong>
+      <ul>
+        <li>$r = +1 \iff$ 所有資料點完全落在同一條<strong>斜率為正</strong>的直線上；</li>
+        <li>$r = -1 \iff$ 所有資料點完全落在同一條<strong>斜率為負</strong>的直線上。</li>
+      </ul>
+    </li>
+    <li><strong>對稱性：</strong>$r(X, Y) = r(Y, X)$，交換 $x$ 與 $y$ 坐標（即圖形沿直線 $y = x$ 對稱）不影響相關係數。</li>
+    <li><strong>線性變換性質（單位不變性，只看斜率正負號！）：</strong>若令 $X' = aX + b$、$Y' = cY + d$（$a \ne 0, c \ne 0$），則
+      $$r(X', Y') = \begin{cases} r(X, Y), & \text{若 } ac \gt 0\text{（兩斜率同號）}, \\ -r(X, Y), & \text{若 } ac \lt 0\text{（兩斜率異號）}. \end{cases}$$
+      特別提醒：<strong>只要 $a \gt 0, c \gt 0$，不論怎麼平移或放大縮小，相關係數 $r$ 絲毫不變！</strong></li>
+    <li><strong>相關不等於因果：</strong>即使 $r$ 非常接近 $+1$ 或 $-1$，也只代表「統計上兩者同步變化」，不能直接斷言其中一個導致另一個！例如「冰淇淋銷量」與「海邊溺水人數」高度正相關，並非吃冰淇淋會害人溺水，而是背後存在共同的<strong>潛伏變數（干擾變數）</strong>——「夏季高溫」。</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼相關係數必然滿足 $-1 \le r \le 1$？——柯西不等式的高一證明</span>
+  令簡寫 $a_i = x_i - \mu_X$、$b_i = y_i - \mu_Y$（已知 $\sum a_i^2 = S_{XX} \gt 0$ 且 $\sum b_i^2 = S_{YY} \gt 0$），我們要證明：
+  $$|r| \le 1 \iff r^2 \le 1 \iff \left(\sum_{i=1}^n a_i b_i\right)^2 \le \left(\sum_{i=1}^n a_i^2\right)\left(\sum_{i=1}^n b_i^2\right).$$
+  這個著名的不等式就是<strong>柯西不等式（Cauchy-Schwarz Inequality）</strong>。只用高一學過的「一元二次函數判別式」就能在三行內秒殺證明！<br><br>
+  <strong>證明：</strong>對任意實數 $t$，構造平方和函數：
+  $$f(t) = \sum_{i=1}^n (a_i t - b_i)^2 = \left(\sum_{i=1}^n a_i^2\right) t^2 - 2\left(\sum_{i=1}^n a_i b_i\right) t + \left(\sum_{i=1}^n b_i^2\right).$$
+  因為每一項 $(a_i t - b_i)^2 \ge 0$，所以這個關於 $t$ 的二次函數（首項係數 $S_{XX} \gt 0$，開口向上）對一切實數 $t$ <strong>恆大於等於 $0$</strong>！由第 9 課二次函數的判別式性質，必有判別式 $\Delta \le 0$：
+  $$\Delta = \left[-2\sum_{i=1}^n a_i b_i\right]^2 - 4\left(\sum_{i=1}^n a_i^2\right)\left(\sum_{i=1}^n b_i^2\right) \le 0 \implies \left(\sum_{i=1}^n a_i b_i\right)^2 \le \left(\sum_{i=1}^n a_i^2\right)\left(\sum_{i=1}^n b_i^2\right).$$
+  兩邊同除以 $S_{XX} S_{YY} \gt 0$，得 $r^2 \le 1$，即 $-1 \le r \le 1$！<br><br>
+  <strong>等號成立條件：</strong>$|r| = 1 \iff \Delta = 0 \iff$ 存在實數 $t_0$ 使 $f(t_0) = 0$，也就是每一項 $(a_i t_0 - b_i)^2 = 0$，即
+  $$y_i - \mu_Y = t_0 (x_i - \mu_X) \qquad (\text{對所有 } i = 1, 2, \dots, n).$$
+  這正好說明所有點 $(x_i, y_i)$ 全部落在通過 $(\mu_X, \mu_Y)$、斜率為 $t_0$ 的同一條直線上！當 $t_0 \gt 0$ 時，$S_{XY} = t_0 S_{XX} \gt 0$ 故 $r = +1$；當 $t_0 \lt 0$ 時，$S_{XY} \lt 0$ 故 $r = -1$。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（基本：列表計算相關係數 $r$）</span>
+  調查 5 位同學每天平均讀書時數 $x$（小時）與隨堂測驗答對題數 $y$（題），結果如下表。求 $x$ 與 $y$ 的相關係數 $r$。
+  <table>
+    <thead>
+      <tr><th>編號 $i$</th><th>$1$</th><th>$2$</th><th>$3$</th><th>$4$</th><th>$5$</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>讀書時數 $x_i$</td><td>$1$</td><td>$2$</td><td>$3$</td><td>$4$</td><td>$5$</td></tr>
+      <tr><td>答對題數 $y_i$</td><td>$2$</td><td>$6$</td><td>$4$</td><td>$8$</td><td>$10$</td></tr>
+    </tbody>
+  </table>
+  <details><summary>看詳解</summary><div>
+    <strong>看到「直接給 $5 \sim 6$ 筆具體數據求 $r$」，第一步永遠先算 $\mu_X, \mu_Y$；如果兩者皆為整數，列「離均差表格」最快又最不容易錯！</strong><br>
+    先求中心點：
+    $$\mu_X = \frac{1+2+3+4+5}{5} = 3, \qquad \mu_Y = \frac{2+6+4+8+10}{5} = 6.$$
+    兩者都是整數！列出離均差計算表：
+    <table>
+      <thead>
+        <tr><th>$x_i$</th><th>$y_i$</th><th>$x_i - 3$</th><th>$y_i - 6$</th><th>$(x_i-3)^2$</th><th>$(y_i-6)^2$</th><th>$(x_i-3)(y_i-6)$</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>$1$</td><td>$2$</td><td>$-2$</td><td>$-4$</td><td>$4$</td><td>$16$</td><td>$+8$</td></tr>
+        <tr><td>$2$</td><td>$6$</td><td>$-1$</td><td>$0$</td><td>$1$</td><td>$0$</td><td>$0$</td></tr>
+        <tr><td>$3$</td><td>$4$</td><td>$0$</td><td>$-2$</td><td>$0$</td><td>$4$</td><td>$0$</td></tr>
+        <tr><td>$4$</td><td>$8$</td><td>$+1$</td><td>$+2$</td><td>$1$</td><td>$4$</td><td>$+2$</td></tr>
+        <tr><td>$5$</td><td>$10$</td><td>$+2$</td><td>$+4$</td><td>$4$</td><td>$16$</td><td>$+8$</td></tr>
+        <tr><th>合計</th><th></th><th>$0$（驗算！）</th><th>$0$（驗算！）</th><th>$S_{XX}=10$</th><th>$S_{YY}=40$</th><th>$S_{XY}=18$</th></tr>
+      </tbody>
+    </table>
+    （防錯好習慣：填完離均差兩欄，立刻橫向檢查總和是不是 $0$，抓錯率百分百！）<br>
+    代入相關係數公式：
+    $$r = \frac{S_{XY}}{\sqrt{S_{XX}\cdot S_{YY}}} = \frac{18}{\sqrt{10 \times 40}} = \frac{18}{\sqrt{400}} = \frac{18}{20} = 0.9.$$
+    相關係數高達 $+0.9$，表示這 5 位同學的讀書時數與答對題數呈現<strong>高度正相關</strong>。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（進階：線性變換對 $r$ 的影響與統計摘要反算）</span>
+  <ol>
+    <li>已知兩變數 $X, Y$ 的相關係數為 $r(X, Y) = 0.72$。求下列各組新變數的相關係數：
+      <ul>
+        <li>(a) $U = -2X + 5$、$V = 3Y - 1$；</li>
+        <li>(b) $P = 100 - X$、$Q = 50 - 2Y$；</li>
+        <li>(c) 將所有原始點 $(x_i, y_i)$ 對 $x$ 軸作對稱點後得到的新二維數據。</li>
+      </ul>
+    </li>
+    <li>已知 $10$ 筆二維數據 $(x_i, y_i)$ 滿足 $\sum_{i=1}^{10} x_i = 50$、$\sum_{i=1}^{10} y_i = 80$、$\sum_{i=1}^{10} x_i^2 = 290$、$\sum_{i=1}^{10} y_i^2 = 730$、$\sum_{i=1}^{10} x_i y_i = 445$，求這組數據的相關係數 $r$。</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    <strong>(1) 看到「線性變換求新 $r$」，完全忽略常數項與倍率大小，只看 $a$ 與 $c$ 乘積的正負號！</strong>
+    <ul>
+      <li>(a) $a = -2 \lt 0,\ c = 3 \gt 0 \implies ac = -6 \lt 0$（異號變號），故 $r(U, V) = -r(X, Y) = -0.72$。</li>
+      <li>(b) $P = (-1)X + 100$、$Q = (-2)Y + 50$，有 $a = -1 \lt 0,\ c = -2 \lt 0 \implies ac = +2 \gt 0$（同號不變！負負得正！），故 $r(P, Q) = r(X, Y) = 0.72$。</li>
+      <li>(c) 點 $(x_i, y_i)$ 對 $x$ 軸對稱後變成 $(x_i, -y_i)$，即 $X' = (+1)X,\ Y' = (-1)Y$。因為 $ac = -1 \lt 0$，新相關係數變為 $-0.72$（幾何上，往右上斜的點群上下翻折後就變成往右下斜！）。</li>
+    </ul>
+    <strong>(2) 看到「直接給出 $\sum x_i, \sum x_i^2, \sum x_i y_i$」，立刻改用展開計算公式！</strong><br>
+    先算平均數：$\mu_X = \dfrac{50}{10} = 5$，$\mu_Y = \dfrac{80}{10} = 8$。<br>
+    再分別求 $S_{XX}, S_{YY}, S_{XY}$：
+    $$\begin{aligned}
+    S_{XX} &= \sum x_i^2 - n\mu_X^2 = 290 - 10 \times 5^2 = 290 - 250 = 40, \\
+    S_{YY} &= \sum y_i^2 - n\mu_Y^2 = 730 - 10 \times 8^2 = 730 - 640 = 90, \\
+    S_{XY} &= \sum x_i y_i - n\mu_X\mu_Y = 445 - 10 \times 5 \times 8 = 445 - 400 = 45.
+    \end{aligned}$$
+    代入公式：
+    $$r = \frac{45}{\sqrt{40 \times 90}} = \frac{45}{\sqrt{3600}} = \frac{45}{60} = \frac{3}{4} = 0.75.$$
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🌟 延伸：相關係數的幾何靈魂——高維向量的夾角餘弦 $\cos\theta$</span>
+  <p>高二將會學到「向量的內積與夾角」。其實相關係數 $r$ 在幾何上美得令人驚嘆！把 $n$ 筆離均差排成兩個 $n$ 維向量：</p>
+  $$\vec{u} = (x_1 - \mu_X,\ x_2 - \mu_X,\ \dots,\ x_n - \mu_X), \qquad \vec{v} = (y_1 - \mu_Y,\ y_2 - \mu_Y,\ \dots,\ y_n - \mu_Y).$$
+  <p>向量內積定義為對應分量相乘之和 $\vec{u}\cdot\vec{v} = \sum_{i=1}^n (x_i-\mu_X)(y_i-\mu_Y) = S_{XY}$，向量長度為 $|\vec{u}| = \sqrt{S_{XX}}$、$|\vec{v}| = \sqrt{S_{YY}}$。對照相關係數公式，你會發現：</p>
+  $$r = \frac{S_{XY}}{\sqrt{S_{XX}}\sqrt{S_{YY}}} = \frac{\vec{u}\cdot\vec{v}}{|\vec{u}|\,|\vec{v}|} = \cos\theta$$
+  <p>其中 $\theta \in [0^\circ, 180^\circ]$ 正是離均差向量 $\vec{u}$ 與 $\vec{v}$ 在 $n$ 維空間中的夾角！從這個視角，相關係數的所有性質一瞬間全部變成幾何常識：</p>
+  <ul>
+    <li>為什麼 $-1 \le r \le 1$？因為任何夾角的餘弦值都在 $[-1, 1]$ 之間！</li>
+    <li>為什麼 $r = +1$ 代表同向共線？因為 $\theta = 0^\circ$，兩向量同方向平行（$\vec{v} = k\vec{u},\ k \gt 0$）！</li>
+    <li>為什麼 $r = -1$ 代表反向共線？因為 $\theta = 180^\circ$，兩向量反方向平行（$\vec{v} = k\vec{u},\ k \lt 0$）！</li>
+    <li>為什麼 $r = 0$ 叫做「正交（無相關）」？因為 $\theta = 90^\circ$，兩離均差向量互相垂直！</li>
+  </ul>
+  <p><strong>延伸例題：</strong>設 3 筆二維數據為 $(4, 7),\ (4, 4),\ (1, 4)$。請寫出其離均差向量 $\vec{u}, \vec{v}$，計算相關係數 $r$，並求兩離均差向量在三維空間中的夾角 $\theta$。</p>
+  <details><summary>看詳解</summary><div>
+    先求平均數：$\mu_X = \dfrac{4+4+1}{3} = 3$，$\mu_Y = \dfrac{7+4+4}{3} = 5$。<br>
+    寫出兩個離均差向量：
+    $$\vec{u} = (4-3,\ 4-3,\ 1-3) = (1,\ 1,\ -2), \qquad \vec{v} = (7-5,\ 4-5,\ 4-5) = (2,\ -1,\ -1).$$
+    計算長度與內積：
+    $$|\vec{u}| = \sqrt{1^2+1^2+(-2)^2} = \sqrt{6}, \quad |\vec{v}| = \sqrt{2^2+(-1)^2+(-1)^2} = \sqrt{6},$$
+    $$\vec{u}\cdot\vec{v} = (1)(2) + (1)(-1) + (-2)(-1) = 2 - 1 + 2 = 3.$$
+    故相關係數為
+    $$r = \cos\theta = \frac{3}{\sqrt{6}\cdot\sqrt{6}} = \frac{3}{6} = \frac{1}{2} = 0.5.$$
+    因為 $\cos 60^\circ = \dfrac{1}{2}$，所以兩離均差向量在三維空間中的夾角為 $\theta = 60^\circ$！
+  </div></details>
+</div>
+
+<!-- ===== 五之補充：四象限圖、更多例題、r 的變換推導、小結與常見錯誤 ===== -->
+<h3>五之補充：用四象限看懂 $S_{XY}$ 為什麼會加總成相關係數</h3>
+<p>第四節說過：以中心點 $(\mu_X, \mu_Y)$ 切開平面後，右上與左下的點乘積為正，左上與右下的點乘積為負。下圖用例題 10 的數據示範，每個點旁邊都標出它的乘積 $(x_i - 3)(y_i - 6)$，把它們全部加起來，就是 $S_{XY}$。</p>
+
+<figure>
+<svg viewBox="0 0 640 320" width="600" role="img" aria-label="四象限圖：以中心點 (3,6) 切開平面，標示五個點 (1,2)、(2,6)、(3,4)、(4,8)、(5,10) 的離均差乘積，加總為 18，代表正相關">
+  <!-- 座標軸：x_px = 80 + 80x，y_px = 290 - 20y -->
+  <line x1="60" y1="290" x2="560" y2="290" stroke="#1f2933" stroke-width="1.6"/>
+  <line x1="80" y1="300" x2="80" y2="30" stroke="#1f2933" stroke-width="1.6"/>
+  <text x="566" y="294" font-size="14" fill="#1f2933" font-weight="700">x</text>
+  <text x="70" y="26" font-size="14" fill="#1f2933" font-weight="700">y</text>
+  <!-- 刻度 -->
+  <g font-size="13" fill="#5f6b7a" text-anchor="middle">
+    <text x="160" y="306">1</text><text x="240" y="306">2</text><text x="320" y="306">3</text><text x="400" y="306">4</text><text x="480" y="306">5</text>
+  </g>
+  <g font-size="13" fill="#5f6b7a" text-anchor="end">
+    <text x="70" y="254">2</text><text x="70" y="214">4</text><text x="70" y="174">6</text><text x="70" y="134">8</text><text x="70" y="94">10</text>
+  </g>
+  <!-- 中心點 (3,6) 的虛線十字 -->
+  <line x1="320" y1="30" x2="320" y2="290" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <line x1="80" y1="170" x2="540" y2="170" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <circle cx="320" cy="170" r="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <!-- 象限說明（四角） -->
+  <text x="420" y="46" font-size="13" fill="#2c7a5b" font-weight="700">右上：乘積為正</text>
+  <text x="92" y="46" font-size="13" fill="#c0392b" font-weight="700">左上：乘積為負</text>
+  <text x="92" y="278" font-size="13" fill="#2c7a5b" font-weight="700">左下：乘積為正</text>
+  <text x="420" y="278" font-size="13" fill="#c0392b" font-weight="700">右下：乘積為負</text>
+  <!-- 五個數據點 -->
+  <g fill="#2f5d8a">
+    <circle cx="160" cy="250" r="5"/><circle cx="240" cy="170" r="5"/><circle cx="320" cy="210" r="5"/><circle cx="400" cy="130" r="5"/><circle cx="480" cy="90" r="5"/>
+  </g>
+  <!-- 點旁的標註：(x,y) 與乘積 -->
+  <g font-size="13" fill="#1f2933">
+    <text x="172" y="246">(1,2)：+8</text>
+    <text x="252" y="158">(2,6)：0</text>
+    <text x="332" y="214">(3,4)：0</text>
+    <text x="412" y="126">(4,8)：+2</text>
+    <text x="492" y="86">(5,10)：+8</text>
+  </g>
+  <text x="330" y="22" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="700">S_XY = 8 + 0 + 0 + 2 + 8 = 18 &gt; 0，整體為正相關</text>
+</svg>
+<figcaption>圖：例題 10 的數據與中心點 $(3, 6)$ 的四象限劃分。標註的數字是每個點的乘積 $(x_i-3)(y_i-6)$，加總得 $S_{XY} = 18$。注意大部分點落在右上與左下，所以總和為正。</figcaption>
+</figure>
+
+<div class="box ex">
+  <span class="label">補充例題 Q（基本：列表從頭計算 $r$）</span>
+  求數據 $(1,\ 2),\ (2,\ 3),\ (3,\ 6),\ (4,\ 5),\ (5,\ 4)$ 的相關係數 $r$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>$r$ 的定義是 $\dfrac{S_{XY}}{\sqrt{S_{XX}S_{YY}}}$，三個 $S$ 都要算。平均數是整數，列離均差表最穩。<br>
+    <strong>步驟 1（平均）：</strong>$\mu_X = \dfrac{15}{5} = 3$，$\mu_Y = \dfrac{20}{5} = 4$。<br>
+    <strong>步驟 2（列表）：</strong>
+    <table>
+      <thead><tr><th>$x_i$</th><th>$y_i$</th><th>$x_i-3$</th><th>$y_i-4$</th><th>$(x_i-3)^2$</th><th>$(y_i-4)^2$</th><th>$(x_i-3)(y_i-4)$</th></tr></thead>
+      <tbody>
+        <tr><td>$1$</td><td>$2$</td><td>$-2$</td><td>$-2$</td><td>$4$</td><td>$4$</td><td>$4$</td></tr>
+        <tr><td>$2$</td><td>$3$</td><td>$-1$</td><td>$-1$</td><td>$1$</td><td>$1$</td><td>$1$</td></tr>
+        <tr><td>$3$</td><td>$6$</td><td>$0$</td><td>$2$</td><td>$0$</td><td>$4$</td><td>$0$</td></tr>
+        <tr><td>$4$</td><td>$5$</td><td>$1$</td><td>$1$</td><td>$1$</td><td>$1$</td><td>$1$</td></tr>
+        <tr><td>$5$</td><td>$4$</td><td>$2$</td><td>$0$</td><td>$4$</td><td>$0$</td><td>$0$</td></tr>
+        <tr><th>合計</th><th></th><th>$0$</th><th>$0$</th><th>$S_{XX}=10$</th><th>$S_{YY}=10$</th><th>$S_{XY}=6$</th></tr>
+      </tbody>
+    </table>
+    <strong>步驟 3（代入）：</strong>$r = \dfrac{6}{\sqrt{10\times 10}} = \dfrac{6}{10} = 0.6$。<br>
+    <strong>檢查：</strong>兩欄離均差的總和都是 $0$，表示平均數算對了；$r = 0.6$ 在 $[-1, 1]$ 之間，且為正，與看圖（整體右上延伸）一致。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">補充例題 R（逆向：由 $r$ 與標準差反求 $S_{XY}$ 與斜率）</span>
+  已知 $n = 10$ 筆二維數據，$\sigma_X = 2$，$\sigma_Y = 5$，相關係數 $r = 0.6$。求 $S_{XY}$ 與 $y$ 對 $x$ 迴歸直線的斜率 $m$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>三個量 $r, \sigma_X, \sigma_Y$ 都是「每筆平均」的量，乘以 $n$ 就能回到 $S$ 的量。<br>
+    <strong>步驟 1（求 $S_{XX}$、$S_{YY}$）：</strong>$S_{XX} = n\sigma_X^2 = 10 \times 4 = 40$，$S_{YY} = n\sigma_Y^2 = 10 \times 25 = 250$。<br>
+    <strong>步驟 2（求 $S_{XY}$）：</strong>由 $r = \dfrac{S_{XY}}{\sqrt{S_{XX}S_{YY}}}$，得 $S_{XY} = r\sqrt{S_{XX}S_{YY}} = 0.6 \times \sqrt{10000} = 0.6 \times 100 = 60$。<br>
+    <strong>步驟 3（求斜率）：</strong>$m = \dfrac{S_{XY}}{S_{XX}} = \dfrac{60}{40} = 1.5$。<br>
+    <strong>檢查：</strong>用標準化公式 $m = r\dfrac{\sigma_Y}{\sigma_X} = 0.6 \times \dfrac{5}{2} = 1.5$，與上面一致 ✓。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">補充例題 S（應用：氣溫與冷飲銷量，相關不等於因果）</span>
+  某商店連續 5 天記錄每日氣溫編碼 $x$（$1$ 最涼，$5$ 最熱）與冷飲銷量 $y$（百杯）：$(1,\ 3),\ (2,\ 4),\ (3,\ 5),\ (4,\ 7),\ (5,\ 11)$。(1) 求 $r$；(2) 老闆說：「氣溫高就是讓大家多買冷飲，只要我們多加冷氣，銷量一定會增加。」這個推論合理嗎？
+  <details><summary>看詳解</summary><div>
+    <strong>(1) 想法：</strong>平均數為 $\mu_X = 3$，$\mu_Y = 6$，離均差表如下：$x-3$ 為 $-2,-1,0,1,2$；$y-6$ 為 $-3,-2,-1,1,5$。<br>
+    $S_{XX} = 4+1+0+1+4 = 10$，$S_{YY} = 9+4+1+1+25 = 40$，$S_{XY} = 6+2+0+1+10 = 19$。<br>
+    $r = \dfrac{19}{\sqrt{10\times 40}} = \dfrac{19}{\sqrt{400}} = \dfrac{19}{20} = 0.95$，高度正相關。<br>
+    <strong>(2) 想法：</strong>相關只說明「兩者同步變化」，不能直接推出因果。<br>
+    這個推論跳過了三件事：第一，冷氣本身會不會降低室內溫度、讓人想買冷飲？不一定。第二，可能還有潛伏變數，例如假日、促銷、學校放假等，同時影響氣溫與銷量。第三，只有 5 天的資料，不足以排除巧合。<br>
+    <strong>檢查：</strong>要證明因果，必須設計控制變數的實驗（例如某些天有促銷、某些天沒有，其他條件盡量相同），並用更多資料重複驗證。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">補充例題 T（易錯陷阱：一個離群點如何翻轉 $r$）</span>
+  前四筆數據 $(1,\ 1),\ (2,\ 2),\ (3,\ 3),\ (4,\ 4)$ 完全落在直線 $y = x$ 上，$r = 1$。若又記錄到一筆 $(10,\ 1)$，求加入後的 $r$，並解釋結果。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>$r$ 會受每一個點影響，極端點的 $(x_i-\mu_X)$ 與 $(y_i-\mu_Y)$ 都很大，乘積也會很大。<br>
+    <strong>步驟 1（平均）：</strong>$\sum x_i = 20$，$\mu_X = 4$；$\sum y_i = 11$，$\mu_Y = 2.2$。<br>
+    <strong>步驟 2（計算式）：</strong>$\sum x_i^2 = 1+4+9+16+100 = 130$，$S_{XX} = 130 - 5(4)^2 = 50$；$\sum y_i^2 = 1+4+9+16+1 = 31$，$S_{YY} = 31 - 5(2.2)^2 = 31 - 24.2 = 6.8$。<br>
+    <strong>步驟 3（乘積和）：</strong>$\sum x_i y_i = 1+4+9+16+10 = 40$，$S_{XY} = 40 - 5(4)(2.2) = 40 - 44 = -4$。<br>
+    <strong>步驟 4（代入）：</strong>$r = \dfrac{-4}{\sqrt{50\times 6.8}} = \dfrac{-4}{\sqrt{340}} = \dfrac{-2}{\sqrt{85}} \approx -0.22$。<br>
+    <strong>檢查：</strong>前四筆的 $r$ 是 $+1$，加入一筆離群點後變成接近 $0$ 的負數，方向都反了。這說明：分析之前一定要先畫散布圖，看出離群點，再決定要不要保留它。
+  </div></details>
+</div>
+
+<div class="box why">
+  <span class="label">💡 推導：線性變換後 $r$ 如何變化？（為什麼只看 $ac$ 的正負號）</span>
+  設 $X' = aX + b$、$Y' = cY + d$，其中 $a, c \ne 0$。逐步計算：
+  <ol>
+    <li><strong>平均數：</strong>$\mu_{X'} = a\mu_X + b$，$\mu_{Y'} = c\mu_Y + d$（由平均數的線性性質）。</li>
+    <li><strong>離均差：</strong>$X'_i - \mu_{X'} = a(X_i - \mu_X)$，$Y'_i - \mu_{Y'} = c(Y_i - \mu_Y)$。常數 $b, d$ 全部消掉。</li>
+    <li><strong>三個 $S$：</strong>$S_{X'X'} = a^2 S_{XX}$，$S_{Y'Y'} = c^2 S_{YY}$，$S_{X'Y'} = ac\,S_{XY}$。</li>
+    <li><strong>相關係數：</strong>$r' = \dfrac{ac\,S_{XY}}{\sqrt{a^2 c^2 S_{XX}S_{YY}}} = \dfrac{ac\,S_{XY}}{|ac|\sqrt{S_{XX}S_{YY}}}$，因為 $\sqrt{a^2c^2} = |ac|$。</li>
+    <li><strong>化簡：</strong>$\dfrac{ac}{|ac|}$ 就是 $+1$（若 $ac \gt 0$）或 $-1$（若 $ac \lt 0$），所以 $r' = \operatorname{sgn}(ac)\cdot r$。</li>
+  </ol>
+  <strong>數字驗證：</strong>取例題 10 的 $r = 0.9$，令 $X' = -2X + 5$、$Y' = 3Y$，則 $ac = -6 \lt 0$，應得 $r' = -0.9$。用離均差直接算：$S_{X'Y'} = (-2)(3)S_{XY} = -6S_{XY}$，$S_{X'X'} = 4S_{XX}$，$S_{Y'Y'} = 9S_{YY}$，$r' = \dfrac{-6S_{XY}}{\sqrt{36 S_{XX}S_{YY}}} = \dfrac{-6S_{XY}}{6\sqrt{S_{XX}S_{YY}}} = -r$ ✓。
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 第五節常見錯誤</span>
+  <ol>
+    <li><strong>把 $r = 0$ 當成「完全無關」：</strong>$r$ 只量線性關係，見第四節例題 9 的對稱拋物線。<br>
+      👉 <strong>正確做法：</strong>$r = 0$ 只說明「沒有直線趨勢」，要配合散布圖判斷。</li>
+    <li><strong>把 $r$ 的值當成斜率：</strong>$r = 0.9$ 不代表每增加 1 單位，$y$ 會增加 $0.9$。<br>
+      👉 <strong>正確做法：</strong>斜率是 $m = r\dfrac{\sigma_Y}{\sigma_X}$，要用標準差換算。</li>
+    <li><strong>沒有檢查 $ac$ 的正負號就說 $r$ 不變：</strong>見補充例題與推導。<br>
+      👉 <strong>正確做法：</strong>$ac \lt 0$ 時 $r$ 必須變號。</li>
+    <li><strong>用未標準化的 $S_{XY}$ 比較兩組資料的相關強度：</strong>$S_{XY}$ 會受筆數與單位影響。<br>
+      👉 <strong>正確做法：</strong>比較強度用 $r$；$r$ 是無單位、且落在 $[-1, 1]$ 的量。</li>
+    <li><strong>忽略離群點就算 $r$：</strong>見補充例題 T，一個點就能讓 $r$ 從 $+1$ 變成接近 $0$ 的負數。<br>
+      👉 <strong>正確做法：</strong>先畫散布圖，判斷離群點是記錄錯誤還是真實現象。</li>
+    <li><strong>相關高就說因果：</strong>見補充例題 S。<br>
+      👉 <strong>正確做法：</strong>區分「相關」與「因果」，檢查潛伏變數與實驗設計。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 第五節本節小結</span>
+  <ul>
+    <li>$r = \dfrac{S_{XY}}{\sqrt{S_{XX}S_{YY}}}$，三個 $S$ 都要算；列離均差表並驗算兩欄總和為 $0$。</li>
+    <li>$r$ 無單位，且 $-1 \le r \le 1$；$|r|$ 越大，點群越貼近直線。</li>
+    <li>線性變換只看 $ac$ 的正負號：同號不變，異號變號。</li>
+    <li>$r = 0$ 只表示沒有線性趨勢；離群點可能大幅改變 $r$。</li>
+    <li>相關不等於因果，推論因果需要實驗設計與領域知識。</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">補充例題 Y（綜合：兩班合併後的標準差，組間差距的效果）</span>
+  甲班 $10$ 人，平均 $60$ 分、標準差 $5$ 分；乙班 $10$ 人，平均 $70$ 分、標準差 $5$ 分。求合併後 $20$ 人的總平均與總標準差，並比較總標準差與各班標準差的大小。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>兩班標準差都是 $5$，但平均差了 $10$ 分。依照 SOP：先求總平均，再還原各班平方和，最後代入計算式。<br>
+    <strong>步驟 1（總平均）：</strong>$\mu = \dfrac{10 \times 60 + 10 \times 70}{20} = \dfrac{1300}{20} = 65$。<br>
+    <strong>步驟 2（還原平方和）：</strong>甲班 $\sum x^2 = 10(5^2 + 60^2) = 10 \times 3625 = 36250$；乙班 $\sum x^2 = 10(5^2 + 70^2) = 10 \times 4925 = 49250$。合併後總平方和 $= 85500$。<br>
+    <strong>步驟 3（計算式）：</strong>$\sigma^2 = \dfrac{85500}{20} - 65^2 = 4275 - 4225 = 50$，故 $\sigma = \sqrt{50} = 5\sqrt{2} \approx 7.07$ 分。<br>
+    <strong>檢查：</strong>總標準差 $7.07$ 大於兩班各自的 $5$。用第二節推導的分解公式驗證：組內部分 $\dfrac{10 \times 25 + 10 \times 25}{20} = 25$，組間部分 $\dfrac{10 \times 10}{20^2}\times 10^2 = 25$，兩者相加正好是 $50$ ✓。<br>
+    <strong>結論：</strong>平均數落差 $10$ 分帶來的「組間差異」，把總變異從 $25$ 推高到 $50$，所以總標準差超過了各班。這也說明：合併不同群體時，不能把兩個標準差平均起來當作總標準差。
+  </div></details>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 樣本數與結論可靠度</span>
+  <p>相關係數與迴歸直線都是從有限筆數據算出來的。筆數越少，單一離群點的影響越大，$r$ 的數字越容易翻盤（參考補充例題 T：只多一個點，$r$ 就從 $1$ 變成負數）。因此在下結論時，請同時注意三件事：</p>
+  <ul>
+    <li><strong>筆數：</strong>5 筆資料只能描述這 5 筆的趨勢，不能直接推論到全校或全國。</li>
+    <li><strong>範圍：</strong>$x$ 只在 $1$ 到 $5$ 之間，就不能保證 $x = 10$ 時還成立（見補充例題 W）。</li>
+    <li><strong>抽樣方式：</strong>資料是隨機抽取的，還是只挑了特別的一群？挑樣本本身就可能產生假相關。</li>
+    <li><strong>重複驗證：</strong>同一個結論若能在新收集的資料中重現，可信度才會提高；只看單次結果，容易被偶然的波動誤導。</li>
+  </ul>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、最小平方法與最適直線（迴歸直線）</h2>
+
+<p>如果我們從散布圖與相關係數發現兩個變數 $x, y$ 之間有明顯的線性相關（例如廣告預算 $x$ 與商品銷量 $y$），下一步自然會想問：<strong>「能不能找出一條直線 $y = mx + k$，最貼近這群資料點，讓我輸入一個新的 $x$，就能預測對應的 $y$ 值？」</strong></p>
+<p>問題來了：平面上有無窮多條直線，什麼叫做「最貼近」？假設我們用直線 $\hat{y} = mx + k$ 來預測第 $i$ 筆資料，在相同橫坐標 $x_i$ 處，真實值為 $y_i$，直線給出的預測值為 $\hat{y}_i = mx_i + k$（符號 $\hat{y}$ 讀作 y-hat）。兩者的鉛直落差</p>
+$$e_i = y_i - \hat{y}_i = y_i - (mx_i + k)$$
+<p>稱為第 $i$ 筆資料的<strong>殘差（Residual，即預測誤差）</strong>。就像定義變異數時一樣，為了避免正負誤差互相抵銷且方便代數求極值，德國數學王子高斯（Gauss）與法國數學家勒讓德（Legendre）提出了統計史上最偉大的方法之一——<strong>最小平方法（Method of Least Squares）</strong>：挑選斜率 $m$ 與截距 $k$，使所有資料點的<strong>鉛直殘差平方和</strong></p>
+$$E(m, k) = \sum_{i=1}^n e_i^2 = \sum_{i=1}^n \big(y_i - (mx_i + k)\big)^2$$
+<p>達到<strong>最小值</strong>！這條使誤差平方和最小的直線，就稱為 <strong>$y$ 對 $x$ 的最適直線（Line of Best Fit）</strong>，又稱<strong>迴歸直線（Regression Line）</strong>。</p>
+
+<div class="box why">
+  <span class="label">💡 最適直線公式的完整推導（只用高一配方法，零微積分！）</span>
+  我們要把 $E(m, k) = \sum_{i=1}^n \big(y_i - mx_i - k\big)^2$ 化簡到能一眼看出最小值！<br>
+  <strong>神來一筆的中心化技巧：</strong>在括號裡同時減去又加上 $\mu_Y$ 與 $m\mu_X$，令 $X_i = x_i - \mu_X$、$Y_i = y_i - \mu_Y$，並把常數集中令作 $c = k + m\mu_X - \mu_Y$：
+  $$y_i - mx_i - k = (y_i - \mu_Y) - m(x_i - \mu_X) - (k + m\mu_X - \mu_Y) = (Y_i - mX_i) - c.$$
+  （別忘了離均差總和為零：$\sum_{i=1}^n X_i = 0$ 且 $\sum_{i=1}^n Y_i = 0$，因此 $\sum_{i=1}^n (Y_i - mX_i) = 0$！）<br>
+  將誤差平方和展開：
+  $$\begin{aligned}
+  E(m, k) &= \sum_{i=1}^n \big[(Y_i - mX_i) - c\big]^2 \\
+  &= \sum_{i=1}^n (Y_i - mX_i)^2 - 2c \underbrace{\sum_{i=1}^n (Y_i - mX_i)}_{=\, 0} + \sum_{i=1}^n c^2 \\
+  &= \sum_{i=1}^n (Y_i - mX_i)^2 + n c^2.
+  \end{aligned}$$
+  接著再把第一項依斜率 $m$ 展開並<strong>配方</strong>：
+  $$\begin{aligned}
+  \sum_{i=1}^n (Y_i - mX_i)^2 &= \left(\sum_{i=1}^n X_i^2\right) m^2 - 2\left(\sum_{i=1}^n X_i Y_i\right) m + \left(\sum_{i=1}^n Y_i^2\right) \\
+  &= S_{XX}\, m^2 - 2 S_{XY}\, m + S_{YY} \\
+  &= S_{XX}\left(m - \frac{S_{XY}}{S_{XX}}\right)^2 + S_{YY} - \frac{S_{XY}^2}{S_{XX}}.
+  \end{aligned}$$
+  把兩段合體，我們得到了光彩奪目的終極恆等式：
+  $$E(m, k) = \underbrace{S_{XX}\left(m - \frac{S_{XY}}{S_{XX}}\right)^2}_{\ge\, 0} + \underbrace{n\left(k + m\mu_X - \mu_Y\right)^2}_{\ge\, 0} + S_{YY}\left(1 - r^2\right)$$
+  （因為 $\dfrac{S_{XY}^2}{S_{XX}} = \dfrac{S_{XY}^2}{S_{XX}S_{YY}}\cdot S_{YY} = r^2 S_{YY}$！）<br><br>
+  <strong>一眼讀出三大黃金結論：</strong>要讓兩個非負平方項同時為 $0$，必須且僅須滿足：
+  <ol>
+    <li><strong>斜率：</strong>$m = \dfrac{S_{XY}}{S_{XX}} = \dfrac{r\sqrt{S_{XX}S_{YY}}}{S_{XX}} = r\dfrac{\sqrt{S_{YY}/n}}{\sqrt{S_{XX}/n}} = r\dfrac{\sigma_Y}{\sigma_X}$。</li>
+    <li><strong>必過中心點：</strong>$k + m\mu_X - \mu_Y = 0 \implies \mu_Y = m\mu_X + k$，代表<strong>最適直線必定通過資料中心 $(\mu_X, \mu_Y)$</strong>！</li>
+    <li><strong>最小殘差平方和：</strong>$\mathrm{SSE}_{\min} = S_{YY}(1 - r^2)$，且殘差總和恆滿足 $\sum_{i=1}^n e_i = \sum (Y_i - mX_i) = 0$！當 $|r| = 1$ 時誤差降為 $0$（所有點都在直線上）。</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="label">公式　最適直線（迴歸直線）方程式</span>
+  <ul>
+    <li><strong>$y$ 對 $x$ 的迴歸直線（用 $x$ 預測 $y$）：</strong>通過中心點 $(\mu_X, \mu_Y)$，點斜式為
+      $$y - \mu_Y = m(x - \mu_X), \qquad \text{其中斜率 } m = \frac{S_{XY}}{S_{XX}} = r\frac{\sigma_Y}{\sigma_X}.$$
+      <strong>標準化形式：</strong>將上式兩邊同除以 $\sigma_Y$，立刻化簡為超優雅的
+      $$\frac{y - \mu_Y}{\sigma_Y} = r\left(\frac{x - \mu_X}{\sigma_X}\right) \iff z_Y = r\, z_X.$$
+    </li>
+    <li><strong>$x$ 對 $y$ 的迴歸直線（改用 $y$ 預測 $x$，最小化水平殘差平方和 $\sum (x_i - \hat{x}_i)^2$）：</strong>同樣通過 $(\mu_X, \mu_Y)$，方程式為
+      $$x - \mu_X = m'(y - \mu_Y), \qquad \text{其中 } m' = \frac{S_{XY}}{S_{YY}} = r\frac{\sigma_X}{\sigma_Y}.$$
+    </li>
+    <li><strong>兩條迴歸直線的關鍵關係：</strong>
+      <ul>
+        <li>兩條直線必交於<strong>資料中心點 $(\mu_X, \mu_Y)$</strong>。</li>
+        <li>斜率乘積：$m \cdot m' = \left(r\dfrac{\sigma_Y}{\sigma_X}\right)\left(r\dfrac{\sigma_X}{\sigma_Y}\right) = r^2$，且 $m$ 與 $m'$ 必與 $r$ <strong>同號</strong>！</li>
+        <li>斜率比值（$r \ne 0$）：$\dfrac{m}{m'} = \left(\dfrac{\sigma_Y}{\sigma_X}\right)^2 \implies \dfrac{\sigma_Y}{\sigma_X} = \sqrt{\dfrac{m}{m'}}$。</li>
+      </ul>
+    </li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼叫做「迴歸（Regression）」？又為什麼兩條迴歸直線不是同一條？</span>
+  <p><strong>1. 「向平均數迴歸」的歷史故事：</strong>19 世紀英國科學家高爾頓（Francis Galton）研究「父親身高 $x$ 與成年兒子身高 $y$」的數據，測得相關係數約 $r \approx 0.5$。套入標準化公式 $z_Y = 0.5\, z_X$：如果某位父親高於平均 $+2$ 個標準差，他兒子的預期身高只有 $+0.5 \times 2 = +1$ 個標準差——雖然仍偏高，但傾向「往人類整體平均身高靠攏（迴歸）」。高爾頓將此現象稱為「向平庸迴歸（Regression toward mediocrity）」，後來「迴歸直線」的名稱便沿用至今！</p>
+  <p><strong>2. 為什麼 $y$ 對 $x$ 與 $x$ 對 $y$ 的迴歸直線不同？</strong>把 $x$ 對 $y$ 的直線 $x - \mu_X = r\frac{\sigma_X}{\sigma_Y}(y - \mu_Y)$ 改寫成 $y$ 的函數形式，其 $xy$ 平面上的斜率是 $\dfrac{1}{m'} = \dfrac{1}{r}\dfrac{\sigma_Y}{\sigma_X}$。與 $y$ 對 $x$ 的斜率 $m = r\dfrac{\sigma_Y}{\sigma_X}$ 相比，因為 $|r| \le 1$，這兩個斜率只在 <strong>$|r| = 1$（所有點完美共線）時才會相等重合</strong>；只要點群有分散（$|r| \lt 1$），最小化「鉛直誤差」和最小化「水平誤差」所拉出的直線就一定是<strong>兩條夾在中心點 $(\mu_X, \mu_Y)$ 交會的不同直線</strong>！</p>
+</div>
+
+<p>下面的圖形精準繪製了<strong>例題 12</strong> 的 5 筆數據 $(1,3),\ (2,5),\ (3,4),\ (4,7),\ (5,6)$、中心點 $(3, 5)$、最適直線 $\hat{y} = 0.8x + 2.6$，以及每一筆資料對應的<strong>紅色鉛直殘差 $e_i = y_i - \hat{y}_i$</strong>。請仔細觀察：最小平方法讓紅色鉛直線段（而不是點到直線的垂直距離！）的平方總和降到最小，而且直線上方殘差總和 $(+0.8+1.2=+2.0)$ 與下方殘差總和 $(-0.4-1.0-0.6=-2.0)$ 恰好完全抵銷為 $0$！</p>
+
+<svg width="620" height="380" viewBox="0 0 620 380" role="img" aria-label="例題 12 散布圖與最適直線 y=0.8x+2.6，標示資料點 (1,3),(2,5),(3,4),(4,7),(5,6)、中心點 (3,5)、預測點 (6,7.4) 與各點鉛直殘差 e1=-0.4, e2=+0.8, e3=-1.0, e4=+1.2, e5=-0.6">
+  <!-- 坐標映射：原點 (0,0) 在 (70,330)；x 每單位 80px；y 每單位 36px -->
+  <!-- 背景淡格線 -->
+  <g stroke="#ece9e0" stroke-width="1">
+    <line x1="150" y1="36" x2="150" y2="330"/><line x1="230" y1="36" x2="230" y2="330"/>
+    <line x1="310" y1="36" x2="310" y2="330"/><line x1="390" y1="36" x2="390" y2="330"/>
+    <line x1="470" y1="36" x2="470" y2="330"/><line x1="550" y1="36" x2="550" y2="330"/>
+    <line x1="70" y1="294" x2="575" y2="294"/><line x1="70" y1="258" x2="575" y2="258"/>
+    <line x1="70" y1="222" x2="575" y2="222"/><line x1="70" y1="186" x2="575" y2="186"/>
+    <line x1="70" y1="150" x2="575" y2="150"/><line x1="70" y1="114" x2="575" y2="114"/>
+    <line x1="70" y1="78" x2="575" y2="78"/><line x1="70" y1="42" x2="575" y2="42"/>
+  </g>
+
+  <!-- 坐標軸 -->
+  <line x1="70" y1="330" x2="592" y2="330" stroke="#1f2933" stroke-width="2"/>
+  <polygon points="592,330 582,325 582,335" fill="#1f2933"/>
+  <line x1="70" y1="330" x2="70" y2="20" stroke="#1f2933" stroke-width="2"/>
+  <polygon points="70,20 65,30 75,30" fill="#1f2933"/>
+  <text x="598" y="335" font-size="14" fill="#1f2933" font-weight="700">x</text>
+  <text x="54" y="26" font-size="14" fill="#1f2933" font-weight="700">y</text>
+
+  <!-- 刻度數字 -->
+  <g font-size="13" fill="#5f6b7a" text-anchor="middle">
+    <text x="58" y="346">0</text>
+    <text x="150" y="348">1</text><text x="230" y="348">2</text>
+    <text x="310" y="348">3</text><text x="390" y="348">4</text>
+    <text x="470" y="348">5</text><text x="550" y="348">6</text>
+  </g>
+  <g font-size="13" fill="#5f6b7a" text-anchor="end">
+    <text x="60" y="299">1</text><text x="60" y="263">2</text>
+    <text x="60" y="227">3</text><text x="60" y="191">4</text>
+    <text x="60" y="155">5</text><text x="60" y="119">6</text>
+    <text x="60" y="83">7</text><text x="60" y="47">8</text>
+  </g>
+
+  <!-- 迴歸直線 y = 0.8x + 2.6，從 (0, 2.6)->(70, 236.4) 到 (6, 7.4)->(550, 63.6) -->
+  <line x1="70" y1="236.4" x2="550" y2="63.6" stroke="#2f5d8a" stroke-width="2.6"/>
+  <text x="452" y="46" font-size="14" fill="#2f5d8a" font-weight="700">迴歸直線 ŷ = 0.8x + 2.6</text>
+
+  <!-- 鉛直殘差紅色虛線 (e_i = y_i - y_hat_i) -->
+  <g stroke="#c0392b" stroke-width="2.2" stroke-dasharray="4,3">
+    <line x1="150" y1="222" x2="150" y2="207.6"/>
+    <line x1="230" y1="150" x2="230" y2="178.8"/>
+    <line x1="310" y1="186" x2="310" y2="150"/>
+    <line x1="390" y1="78" x2="390" y2="121.2"/>
+    <line x1="470" y1="114" x2="470" y2="92.4"/>
+  </g>
+
+  <!-- 殘差標註 -->
+  <g font-size="12" fill="#c0392b" font-weight="600">
+    <text x="157" y="221">e₁ = −0.4</text>
+    <text x="236" y="168">e₂ = +0.8</text>
+    <text x="317" y="176">e₃ = −1.0</text>
+    <text x="397" y="106">e₄ = +1.2</text>
+    <text x="477" y="108">e₅ = −0.6</text>
+  </g>
+
+  <!-- 資料中心點 (3, 5) -> (310, 150) -->
+  <circle cx="310" cy="150" r="7" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+  <text x="304" y="130" font-size="12.5" text-anchor="end" fill="#92400e" font-weight="700">中心點 (3, 5)</text>
+
+  <!-- 五個原始資料點 -->
+  <g fill="#1f2933">
+    <circle cx="150" cy="222" r="5"/>
+    <circle cx="230" cy="150" r="5"/>
+    <circle cx="310" cy="186" r="5"/>
+    <circle cx="390" cy="78" r="5"/>
+    <circle cx="470" cy="114" r="5"/>
+  </g>
+  <g font-size="12" fill="#1f2933">
+    <text x="142" y="238" text-anchor="end">(1, 3)</text>
+    <text x="220" y="154" text-anchor="end">(2, 5)</text>
+    <text x="302" y="201" text-anchor="end">(3, 4)</text>
+    <text x="382" y="72" text-anchor="end">(4, 7)</text>
+    <text x="468" y="131" text-anchor="middle">(5, 6)</text>
+  </g>
+
+  <!-- 預測點 x=6 => (6, 7.4) -> (550, 63.6) -->
+  <rect x="544" y="57.6" width="12" height="12" fill="#eef7f4" stroke="#2c7a5b" stroke-width="2"/>
+  <text x="550" y="92" font-size="12" text-anchor="middle" fill="#2c7a5b" font-weight="700">預測 (6, 7.4)</text>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 12（基本：求迴歸直線、預測值與殘差檢驗）</span>
+  某手搖飲店記錄連續 5 個週末的廣告支出 $x$（千元）與特調飲品銷量 $y$（百杯），結果為 $(1, 3),\ (2, 5),\ (3, 4),\ (4, 7),\ (5, 6)$。
+  <ol>
+    <li>求 $y$ 對 $x$ 的最適直線（迴歸直線）方程式與相關係數 $r$。</li>
+    <li>若下週末預計投入廣告費 $6$ 千元，利用迴歸直線預測銷量約為幾百杯？</li>
+    <li>計算這 5 筆資料的殘差 $e_i = y_i - \hat{y}_i$，並驗證 $\sum e_i = 0$ 與最小殘差平方和 $\sum e_i^2 = S_{YY}(1 - r^2)$。</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    <strong>(1) 算中心點 $(\mu_X, \mu_Y)$，再列離均差表求 $S_{XX}, S_{YY}, S_{XY}$：</strong><br>
+    $$\mu_X = \frac{1+2+3+4+5}{5} = 3, \qquad \mu_Y = \frac{3+5+4+7+6}{5} = 5.$$
+    <table>
+      <thead>
+        <tr><th>$x_i$</th><th>$y_i$</th><th>$x_i-3$</th><th>$y_i-5$</th><th>$(x_i-3)^2$</th><th>$(y_i-5)^2$</th><th>$(x_i-3)(y_i-5)$</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>$1$</td><td>$3$</td><td>$-2$</td><td>$-2$</td><td>$4$</td><td>$4$</td><td>$+4$</td></tr>
+        <tr><td>$2$</td><td>$5$</td><td>$-1$</td><td>$0$</td><td>$1$</td><td>$0$</td><td>$0$</td></tr>
+        <tr><td>$3$</td><td>$4$</td><td>$0$</td><td>$-1$</td><td>$0$</td><td>$1$</td><td>$0$</td></tr>
+        <tr><td>$4$</td><td>$7$</td><td>$+1$</td><td>$+2$</td><td>$1$</td><td>$4$</td><td>$+2$</td></tr>
+        <tr><td>$5$</td><td>$6$</td><td>$+2$</td><td>$+1$</td><td>$4$</td><td>$1$</td><td>$+2$</td></tr>
+        <tr><th>合計</th><th></th><th>$0$</th><th>$0$</th><th>$S_{XX}=10$</th><th>$S_{YY}=10$</th><th>$S_{XY}=8$</th></tr>
+      </tbody>
+    </table>
+    相關係數：$r = \dfrac{S_{XY}}{\sqrt{S_{XX}S_{YY}}} = \dfrac{8}{\sqrt{10\times 10}} = 0.8$。<br>
+    迴歸直線斜率：$m = \dfrac{S_{XY}}{S_{XX}} = \dfrac{8}{10} = 0.8$。<br>
+    代入點斜式（過中心點 $(3, 5)$）：
+    $$\hat{y} - 5 = 0.8(x - 3) \implies \hat{y} = 0.8x + 2.6.$$
+    <strong>(2) 代入 $x = 6$ 進行預測：</strong>
+    $$\hat{y} = 0.8 \times 6 + 2.6 = 4.8 + 2.6 = 7.4 \text{（百杯，即 } 740 \text{ 杯）。}$$
+    <strong>(3) 計算每筆殘差並檢驗性質：</strong><br>
+    將 $x = 1, 2, 3, 4, 5$ 代入 $\hat{y} = 0.8x + 2.6$，得預測值 $\hat{y}_i$ 分別為 $3.4,\ 4.2,\ 5.0,\ 5.8,\ 6.6$。<br>
+    殘差 $e_i = y_i - \hat{y}_i$ 依序為：
+    $$e_1 = -0.4, \quad e_2 = +0.8, \quad e_3 = -1.0, \quad e_4 = +1.2, \quad e_5 = -0.6.$$
+    驗算殘差總和：$(-0.4) + 0.8 + (-1.0) + 1.2 + (-0.6) = 0$（完美抵銷！）。<br>
+    驗算殘差平方和：
+    $$\sum_{i=1}^5 e_i^2 = (-0.4)^2 + (0.8)^2 + (-1.0)^2 + (1.2)^2 + (-0.6)^2 = 0.16 + 0.64 + 1.00 + 1.44 + 0.36 = 3.60.$$
+    再核對理論最小值公式：$S_{YY}(1 - r^2) = 10 \times (1 - 0.8^2) = 10 \times 0.36 = 3.60$，分毫不差！
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（中階：由統計摘要求兩條迴歸直線，並比較兩者差異）</span>
+  某班 $40$ 位同學的數學成績 $x$ 與物理成績 $y$ 統計結果如下：$\mu_X = 60$、$\mu_Y = 70$、$\sigma_X = 10$、$\sigma_Y = 15$，兩科相關係數 $r = 0.8$。
+  <ol>
+    <li>求「物理 $y$ 對數學 $x$」的迴歸直線方程式，並解釋斜率的統計意義；若小明數學考 $75$ 分，預測其物理成績。</li>
+    <li>求「數學 $x$ 對物理 $y$」的迴歸直線方程式，並說明它是否與 (1) 為同一條直線？兩條直線的交點為何？</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    <strong>(1) 看到給出「$\mu_X, \mu_Y, \sigma_X, \sigma_Y, r$」，立刻套用斜率公式 $m = r\dfrac{\sigma_Y}{\sigma_X}$！</strong><br>
+    $$m = 0.8 \times \frac{15}{10} = 1.2 = \frac{6}{5}.$$
+    過中心點 $(60, 70)$，得 $y$ 對 $x$ 的迴歸直線：
+    $$y - 70 = 1.2(x - 60) \implies y = 1.2x - 2.$$
+    <strong>斜率意義：</strong>數學成績每增加 $1$ 分，物理成績的預測值平均增加 $1.2$ 分。<br>
+    小明數學考 $x = 75$ 分時，預測物理成績為 $\hat{y} = 1.2(75) - 2 = 90 - 2 = 88$ 分。<br><br>
+    <strong>(2) 求 $x$ 對 $y$ 的迴歸直線（角色互換，別反解 (1)！）：</strong><br>
+    此時斜率 $m' = r\dfrac{\sigma_X}{\sigma_Y} = 0.8 \times \dfrac{10}{15} = \dfrac{8}{15}$。<br>
+    過同一中心點 $(60, 70)$：
+    $$x - 60 = \frac{8}{15}(y - 70) \implies x = \frac{8}{15}y + \frac{68}{3}.$$
+    把這條直線改寫成 $y$ 的函數形式以便比較：$y = \dfrac{15}{8}x - \dfrac{85}{2} = 1.875x - 42.5$。<br>
+    顯然它的斜率 $1.875$ 與 (1) 的斜率 $1.2$ <strong>完全不同</strong>（因為 $|r| = 0.8 \lt 1$），所以兩條直線並不重合！而且兩條直線的交點正好是<strong>中心點 $(60, 70)$</strong>，斜率乘積 $m \cdot m' = \dfrac{6}{5}\times\dfrac{8}{15} = \dfrac{16}{25} = 0.64 = r^2$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14（進階：線性變換與「新增中心點」對迴歸直線的影響）</span>
+  <ol>
+    <li>已知一組數據 $(x_i, y_i)$ 之 $y$ 對 $x$ 的迴歸直線方程式為 $y = 2x + 1$。若將每筆資料進行線性變換 $X' = 2x - 1$、$Y' = -3y + 5$，求新數據 $(X'_i, Y'_i)$ 之 $Y'$ 對 $X'$ 的迴歸直線方程式。</li>
+    <li>某組 $n$ 筆二維數據的中心點為 $(\mu_X, \mu_Y)$，相關係數 $r = 0.8$，迴歸直線為 $y = 0.8x + 2.6$。若在資料中<strong>額外新增一筆恰好等於中心點 $(\mu_X, \mu_Y)$</strong> 的數據，問合併後的 $n+1$ 筆數據之：(a) 平均數 $\mu_X, \mu_Y$、(b) 標準差 $\sigma_X, \sigma_Y$、(c) 相關係數 $r$、(d) 迴歸直線方程式，各自會變大、變小還是不變？</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    <strong>(1) 線性變換與迴歸直線（超好用結論：直接代入反變換即可，且我們用公式驗證它為什麼永遠對！）：</strong><br>
+    設原數據平均為 $(\mu_X, \mu_Y)$、標準差為 $\sigma_X, \sigma_Y$、相關係數為 $r$，已知原斜率 $m = r\dfrac{\sigma_Y}{\sigma_X} = 2$，且 $\mu_Y = 2\mu_X + 1$。<br>
+    經 $X' = ax + b$（$a=2, b=-1$）與 $Y' = cy + d$（$c=-3, d=5$）變換後：
+    <ul>
+      <li>新中心：$(\mu_{X'}, \mu_{Y'}) = (2\mu_X - 1,\ -3\mu_Y + 5)$。</li>
+      <li>新標準差：$\sigma_{X'} = |2|\sigma_X = 2\sigma_X$，$\sigma_{Y'} = |-3|\sigma_Y = 3\sigma_Y$。</li>
+      <li>新相關係數：因 $ac = (2)(-3) \lt 0$，故 $r' = -r$。</li>
+      <li>新斜率：$m' = r'\dfrac{\sigma_{Y'}}{\sigma_{X'}} = (-r)\dfrac{3\sigma_Y}{2\sigma_X} = -\dfrac{3}{2}\left(r\dfrac{\sigma_Y}{\sigma_X}\right) = \dfrac{c}{a}\cdot m = \dfrac{-3}{2}(2) = -3$！</li>
+    </ul>
+    因此新迴歸直線過 $(2\mu_X - 1,\ -3\mu_Y + 5)$ 且斜率為 $-3$：
+    $$Y' - (-3\mu_Y + 5) = -3\big(X' - (2\mu_X - 1)\big) \implies Y' = -3X' + 6\mu_X - 3 - 3\mu_Y + 5.$$
+    代入 $\mu_Y = 2\mu_X + 1$，得 $6\mu_X - 3(2\mu_X + 1) + 2 = -1$，故新迴歸直線為：
+    $$Y' = -3X' - 1.$$
+    <strong>秒殺檢查法：</strong>直接把 $x = \dfrac{X'+1}{2}$ 與 $y = \dfrac{5 - Y'}{3}$ 代進原迴歸直線 $y = 2x + 1$：
+    $$\frac{5 - Y'}{3} = 2\left(\frac{X'+1}{2}\right) + 1 = X' + 2 \implies 5 - Y' = 3X' + 6 \implies Y' = -3X' - 1!$$
+    以後遇到線性變換求新迴歸直線，只需「直接代入反變換」即可一秒得出正確答案！<br><br>
+    <strong>(2) 新增一筆恰落在中心點 $(\mu_X, \mu_Y)$ 上的資料：</strong>
+    <ul>
+      <li>(a) <strong>平均數不變：</strong>新 $\mu'_X = \dfrac{n\mu_X + \mu_X}{n+1} = \mu_X$，同理 $\mu'_Y = \mu_Y$。</li>
+      <li>(b) <strong>標準差變小：</strong>由於新點的離均差為 $0$，分子 $S_{XX} = \sum(x_i-\mu_X)^2$ <strong>完全不變</strong>，但分母從 $n$ 變成 $n+1$！所以 $\sigma'_X = \sqrt{\dfrac{S_{XX}}{n+1}} \lt \sqrt{\dfrac{S_{XX}}{n}} = \sigma_X$（$\sigma_Y$ 同理變小）。</li>
+      <li>(c) <strong>相關係數不變：</strong>新點對 $S_{XX}, S_{YY}, S_{XY}$ 的貢獻全部都是 $0$！既然三個總和都絲毫未變，相關係數 $r' = \dfrac{S_{XY}}{\sqrt{S_{XX}S_{YY}}} = r = 0.8$ <strong>完全不變</strong>！</li>
+      <li>(d) <strong>迴歸直線方程式不變：</strong>中心點 $(\mu_X, \mu_Y)$ 不變，斜率 $m' = \dfrac{S_{XY}}{S_{XX}}$ 也不變，故迴歸直線方程式依然是 $y = 0.8x + 2.6$！</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15（綜合應用：由兩條迴歸直線反推中心點、相關係數與標準差比）</span>
+  某班同學的國文分數 $x$ 與社會分數 $y$ 之統計中，已知「$y$ 對 $x$ 的迴歸直線」為 $y = 0.75x + 15$，「$x$ 對 $y$ 的迴歸直線」為 $x = \dfrac{1}{3}y + 10$。求：
+  <ol>
+    <li>中心點 $(\mu_X, \mu_Y)$；</li>
+    <li>兩科的相關係數 $r$；</li>
+    <li>兩科標準差的比值 $\dfrac{\sigma_Y}{\sigma_X}$。</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    <strong>看到「同時給出兩條迴歸直線」，立刻喚醒三大口訣：① 解聯立得中心點；② 兩斜率相乘得 $r^2$（同號定正負）；③ 兩斜率相除開根號得標準差比！</strong><br><br>
+    <strong>(1) 求中心點 $(\mu_X, \mu_Y)$：</strong><br>
+    兩條迴歸直線必定相交於 $(\mu_X, \mu_Y)$，解聯立方程式：
+    $$\begin{cases} \mu_Y = \dfrac{3}{4}\mu_X + 15 \\[6pt] \mu_X = \dfrac{1}{3}\mu_Y + 10 \end{cases}$$
+    將第二式代入第一式：
+    $$\mu_Y = \frac{3}{4}\left(\frac{1}{3}\mu_Y + 10\right) + 15 = \frac{1}{4}\mu_Y + 7.5 + 15 = \frac{1}{4}\mu_Y + 22.5.$$
+    移項得 $\dfrac{3}{4}\mu_Y = 22.5 \implies \mu_Y = 30$，代回得 $\mu_X = \dfrac{1}{3}(30) + 10 = 20$。<br>
+    故中心點為 $(\mu_X, \mu_Y) = (20, 30)$。<br><br>
+    <strong>(2) 求相關係數 $r$：</strong><br>
+    由題意知 $m = r\dfrac{\sigma_Y}{\sigma_X} = \dfrac{3}{4}$ 且 $m' = r\dfrac{\sigma_X}{\sigma_Y} = \dfrac{1}{3}$。兩式相乘：
+    $$r^2 = m \cdot m' = \frac{3}{4} \times \frac{1}{3} = \frac{1}{4} \implies r = \pm\frac{1}{2}.$$
+    因為 $m \gt 0$ 且 $m' \gt 0$（兩斜率皆正），所以 $r$ 必為正數，故 $r = +0.5$！<br><br>
+    <strong>(3) 求標準差比值 $\dfrac{\sigma_Y}{\sigma_X}$：</strong><br>
+    將兩式相除：
+    $$\frac{m}{m'} = \left(\frac{\sigma_Y}{\sigma_X}\right)^2 = \frac{3/4}{1/3} = \frac{9}{4}.$$
+    因標準差為正數，開正平方根得 $\dfrac{\sigma_Y}{\sigma_X} = \dfrac{3}{2}$。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🌟 延伸：決定係數 $R^2$ 與非線性資料的「對數線性化」</span>
+  <p><strong>1. 決定係數 $R^2$（Coefficient of Determination）：</strong><br>
+  在最小平方法的推導中，我們已經證得最小殘差平方和 $\mathrm{SSE} = \sum (y_i - \hat{y}_i)^2 = S_{YY}(1 - r^2)$。移項整理，把 $y$ 的總變異平方和 $S_{YY} = \sum (y_i - \mu_Y)^2$ 拆成兩大塊：</p>
+  $$\underbrace{\sum_{i=1}^n (y_i - \mu_Y)^2}_{\text{總變異 } S_{YY}} = \underbrace{\sum_{i=1}^n (\hat{y}_i - \mu_Y)^2}_{\text{迴歸可解釋變異 } \mathrm{SSR} = r^2 S_{YY}} + \underbrace{\sum_{i=1}^n (y_i - \hat{y}_i)^2}_{\text{殘差未解釋變異 } \mathrm{SSE} = (1-r^2)S_{YY}}.$$
+  <p>因此，相關係數的平方 $R^2 = r^2 = \dfrac{\mathrm{SSR}}{S_{YY}} = 1 - \dfrac{\mathrm{SSE}}{S_{YY}}$ 在統計學上稱為<strong>決定係數</strong>，它的白話意義是：「$y$ 的總變動之中，有百分之幾可以被這條線性迴歸模型所解釋」。例如 $r = 0.8$ 時，$R^2 = 0.64$，代表 $y$ 有 $64\%$ 的變異能由 $x$ 的線性關係解釋，剩下 $36\%$ 則是其他因素造成的隨機殘差！</p>
+  <p><strong>2. 非線性曲線的線性化（指數模型與冪次模型）：</strong><br>
+  如果散布圖明顯是彎曲的曲線（例如細菌呈指數倍增 $y = a \cdot b^x$，或物理實驗的冪次律 $y = a \cdot x^b$），直接畫直線會偏差很大。這時可以對資料<strong>取對數</strong>把它拉直成直線，再套用線性迴歸！</p>
+  <ul>
+    <li><strong>指數模型 $y = a \cdot b^x$：</strong>兩邊取對數得 $\log y = (\log b)\,x + \log a$ $\implies$ 令 $Y = \log y$，對 $(x, Y)$ 做線性迴歸即可求出斜率 $\log b$ 與截距 $\log a$！</li>
+    <li><strong>冪次模型 $y = a \cdot x^b$：</strong>兩邊取對數得 $\log y = b\log x + \log a$ $\implies$ 令 $X = \log x,\ Y = \log y$，對 $(X, Y)$ 做線性迴歸即可求出指數 $b$ 與係數 $a$！</li>
+  </ul>
+  <p><strong>延伸例題：</strong>生物實驗室記錄某菌株在培養時間 $x$（小時）下的菌落數 $y$（千個），測得 5 筆資料如下表。假設兩者符合指數成長模型 $y = a \cdot b^x$，請先令 $Y = \log_2 y$ 進行線性化，求 $Y$ 對 $x$ 的迴歸直線方程式、決定係數 $R^2$，還原指數預測式 $\hat{y} = a\cdot b^x$，並預測培養 $x = 6$ 小時後的菌落數。</p>
+  <table>
+    <thead>
+      <tr><th>時間 $x$（小時）</th><th>$0$</th><th>$1$</th><th>$2$</th><th>$3$</th><th>$4$</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>菌落數 $y$（千個）</td><td>$1$</td><td>$4$</td><td>$4$</td><td>$32$</td><td>$64$</td></tr>
+    </tbody>
+  </table>
+  <details><summary>看詳解</summary><div>
+    先將 $y$ 取以 $2$ 為底的對數 $Y = \log_2 y$：
+    $$Y_i \text{ 依序為 } \log_2 1 = 0,\quad \log_2 4 = 2,\quad \log_2 4 = 2,\quad \log_2 32 = 5,\quad \log_2 64 = 6.$$
+    計算平均數：$\mu_X = \dfrac{0+1+2+3+4}{5} = 2$，$\mu_Y = \dfrac{0+2+2+5+6}{5} = 3$。<br>
+    列出離均差：
+    <ul>
+      <li>$x_i - 2$：$-2,\ -1,\ 0,\ +1,\ +2 \implies S_{XX} = 4+1+0+1+4 = 10$；</li>
+      <li>$Y_i - 3$：$-3,\ -1,\ -1,\ +2,\ +3 \implies S_{YY} = 9+1+1+4+9 = 24$；</li>
+      <li>乘積和：$S_{XY} = (-2)(-3) + (-1)(-1) + (0)(-1) + (1)(2) + (2)(3) = 6 + 1 + 0 + 2 + 6 = 15$。</li>
+    </ul>
+    故 $Y$ 對 $x$ 的迴歸直線斜率 $m = \dfrac{S_{XY}}{S_{XX}} = \dfrac{15}{10} = \dfrac{3}{2} = 1.5$，過 $(2, 3)$：
+    $$\hat{Y} - 3 = 1.5(x - 2) \implies \hat{Y} = 1.5x\quad (\text{截距為 } 0).$$
+    決定係數為：
+    $$R^2 = r^2 = \frac{S_{XY}^2}{S_{XX}\cdot S_{YY}} = \frac{15^2}{10\times 24} = \frac{225}{240} = \frac{15}{16} = 93.75\%,$$
+    表示線性化後的模型解釋了高達 $93.75\%$ 的變異，擬合度極佳！<br>
+    還原回原變數：$\log_2 \hat{y} = 1.5x \implies \hat{y} = 2^{1.5x} = \left(2\sqrt{2}\right)^x$（即 $a = 1,\ b = 2\sqrt{2}$）。<br>
+    當 $x = 6$ 小時，預測 $\log_2 \hat{y} = 1.5 \times 6 = 9 \implies \hat{y} = 2^9 = 512$（千個）。
+  </div></details>
+</div>
+
+<!-- ===== 六之補充：迴歸直線更多例題、小結與常見錯誤 ===== -->
+<h3>六之補充：迴歸直線的三種用法</h3>
+<p>迴歸直線在實務上有三種常見用法：(1) 由散布圖與統計量<strong>寫出直線</strong>；(2) 由直線<strong>反推統計量</strong>（例如反推標準差或相關係數）；(3) 用直線<strong>預測</strong>，並判斷預測是否可靠。下面四題分別對應這三種用法，最後一題是常見的易錯陷阱。</p>
+
+<div class="box ex">
+  <span class="label">補充例題 U（基本：由 $\mu$、$\sigma$、$r$ 寫出迴歸直線並預測）</span>
+  已知 $\mu_X = 4$，$\mu_Y = 10$，$\sigma_X = 2$，$\sigma_Y = 6$，$r = 0.5$。求 $y$ 對 $x$ 的迴歸直線，並預測 $x = 6$ 時的 $\hat{y}$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>迴歸直線必過中心點 $(\mu_X, \mu_Y)$，所以只要再求斜率，就能用點斜式寫出直線。斜率公式是 $m = r\dfrac{\sigma_Y}{\sigma_X}$。<br>
+    <strong>步驟 1（斜率）：</strong>$m = 0.5 \times \dfrac{6}{2} = 1.5$。<br>
+    <strong>步驟 2（點斜式）：</strong>$\hat{y} - 10 = 1.5(x - 4)$，整理成 $\hat{y} = 1.5x + 4$。<br>
+    <strong>步驟 3（預測）：</strong>$x = 6$ 時，$\hat{y} = 1.5 \times 6 + 4 = 13$。<br>
+    <strong>檢查：</strong>直線確實過中心點：$1.5 \times 4 + 4 = 10 = \mu_Y$ ✓。$x = 6$ 在資料範圍的正右方，且只比中心點 $\mu_X = 4$ 多 $2$ 單位，屬於合理的內插或輕微延伸。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">補充例題 V（逆向：由迴歸直線與 $r$ 反推 $\sigma_Y$）</span>
+  已知 $y$ 對 $x$ 的迴歸直線為 $\hat{y} = 2x + 3$，資料中心為 $(2, 7)$，$\sigma_X = 1$，$r = 0.9$。求 $\sigma_Y$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>斜率 $m = r\dfrac{\sigma_Y}{\sigma_X}$ 含有 $\sigma_Y$，把它解出來即可。<br>
+    <strong>步驟 1（確認中心點）：</strong>$2 \times 2 + 3 = 7$，與 $\mu_Y = 7$ 相符，中心點 $(2, 7)$ 正好在直線上，這是迴歸直線必過中心點的性質。<br>
+    <strong>步驟 2（列式）：</strong>$2 = 0.9 \times \dfrac{\sigma_Y}{1}$。<br>
+    <strong>步驟 3（解）：</strong>$\sigma_Y = \dfrac{2}{0.9} = \dfrac{20}{9} \approx 2.22$。<br>
+    <strong>檢查：</strong>斜率為正，$r = 0.9 \gt 0$，符號一致 ✓。$\sigma_Y$ 為正數 ✓。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">補充例題 W（應用：讀書時數與考試成績，並判斷外插是否可靠）</span>
+  某班 5 位同學每週讀書時數 $x$（小時）與數學成績 $y$（分）為 $(1,\ 40),\ (2,\ 50),\ (3,\ 55),\ (4,\ 70),\ (5,\ 75)$。(1) 求迴歸直線；(2) 預測讀書 $6$ 小時的成績；(3) 有同學問：「讀書 $10$ 小時，成績會是多少？」請判斷這個預測是否合理。
+  <details><summary>看詳解</summary><div>
+    <strong>(1) 想法：</strong>先算中心點與 $S_{XX}$、$S_{XY}$。平均 $\mu_X = 3$，$\mu_Y = \dfrac{40+50+55+70+75}{5} = 58$。<br>
+    $x-3$ 為 $-2,-1,0,1,2$；$y-58$ 為 $-18,-8,-3,12,17$。<br>
+    $S_{XX} = 4+1+0+1+4 = 10$，$S_{XY} = 36+8+0+12+34 = 90$，故斜率 $m = \dfrac{90}{10} = 9$。<br>
+    迴歸直線：$\hat{y} - 58 = 9(x - 3)$，即 $\hat{y} = 9x + 31$。驗算：$x = 1$ 時 $\hat{y} = 40$ 恰為原數據 ✓。<br>
+    <strong>(2) 預測：</strong>$x = 6$ 時 $\hat{y} = 54 + 31 = 85$ 分。<br>
+    <strong>(3) 判斷：</strong>$x = 10$ 時 $\hat{y} = 90 + 31 = 121$ 分。成績滿分通常是 $100$ 分，$121$ 明顯超出合理範圍。這是典型的<strong>過度外插</strong>：資料只涵蓋 $1$ 到 $5$ 小時，直線在這個範圍之外不一定還成立（例如成績有上限，讀書時數與成績的關係也可能趨緩）。<br>
+    <strong>檢查：</strong>$r = \dfrac{90}{\sqrt{10\times 830}} = \dfrac{90}{\sqrt{8300}} \approx 0.988$，相關很強，但「強相關」只保證資料範圍內的預測較可靠，不保證範圍之外也成立。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">補充例題 X（易錯陷阱：不能把 $y$ 對 $x$ 的直線反解當成 $x$ 對 $y$ 的直線）</span>
+  承例題 12，資料中心 $(3, 5)$，$y$ 對 $x$ 的迴歸直線為 $\hat{y} = 0.8x + 2.6$，且 $S_{XY} = 8$，$S_{XX} = 10$，$S_{YY} = 10$。小明覺得：「把 $\hat{y} = 0.8x + 2.6$ 反解成 $x = \dfrac{y - 2.6}{0.8}$，就是 $x$ 對 $y$ 的迴歸直線。」對嗎？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>$y$ 對 $x$ 的直線是把水平方向的誤差 $\to$ 鉛直方向的殘差平方和最小化；$x$ 對 $y$ 的直線則是最小化水平殘差。兩者的目標不同，所以直線不同。<br>
+    <strong>步驟 1（小明的做法）：</strong>反解得 $x = 1.25y - 3.25$，斜率為 $1.25$。<br>
+    <strong>步驟 2（正確做法）：</strong>$x$ 對 $y$ 的斜率為 $m' = \dfrac{S_{XY}}{S_{YY}} = \dfrac{8}{10} = 0.8$，過中心點 $(3, 5)$：$x - 3 = 0.8(y - 5)$，即 $x = 0.8y - 1$。<br>
+    <strong>步驟 3（比較）：</strong>兩者都過中心點 $(3, 5)$（代入 $y = 5$，小明的式子得 $x = 3$，正確式子也得 $x = 3$），但斜率分別是 $1.25$ 與 $0.8$，不相同。<br>
+    <strong>檢查：</strong>兩條線的斜率乘積 $0.8 \times 1.25 = 1 \ne r^2 = 0.64$，所以小明的直線不符合 $m \cdot m' = r^2$ 的關係，證明它不是 $x$ 對 $y$ 的迴歸直線。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 第六節常見錯誤</span>
+  <ol>
+    <li><strong>寫錯斜率的分子分母：</strong>$y$ 對 $x$ 的斜率是 $\dfrac{S_{XY}}{S_{XX}}$（分母是 $x$ 的離差平方和），不是 $\dfrac{S_{XY}}{S_{YY}}$。<br>
+      👉 <strong>正確做法：</strong>用「依變數在前、自變數在後」的記法：$y$ 對 $x$ 的斜率分母放 $S_{XX}$。</li>
+    <li><strong>忘記迴歸直線過中心點：</strong>只用斜率與一個資料點寫直線，點選錯。<br>
+      👉 <strong>正確做法：</strong>直接用 $(\mu_X, \mu_Y)$ 當點，最不容易錯。</li>
+    <li><strong>把迴歸直線的預測當成保證：</strong>預測值 $\hat{y}$ 是平均趨勢，個別數據可以偏離很遠。<br>
+      👉 <strong>正確做法：</strong>預測時要同時報告 $r$ 或 $R^2$，說明模型的解釋力。</li>
+    <li><strong>不看範圍就外插：</strong>見補充例題 W。<br>
+      👉 <strong>正確做法：</strong>只在資料範圍內做內插；範圍外的預測必須說明假設與風險。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 第六節本節小結</span>
+  <ul>
+    <li>迴歸直線必過 $(\mu_X, \mu_Y)$；斜率 $m = \dfrac{S_{XY}}{S_{XX}} = r\dfrac{\sigma_Y}{\sigma_X}$。</li>
+    <li>$x$ 對 $y$ 的直線斜率是 $m' = \dfrac{S_{XY}}{S_{YY}}$，兩條線不重合，除非 $|r| = 1$。</li>
+    <li>由直線反推統計量時，利用 $m = r\dfrac{\sigma_Y}{\sigma_X}$、$m \cdot m' = r^2$、中心點三個關係列式。</li>
+    <li>預測值要搭配相關強度與資料範圍一起判斷；超出資料範圍的外插不可靠。</li>
+    <li>迴歸直線只描述線性趨勢，不能單獨證明因果。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 殘差怎麼看：判斷直線配得好不好</span>
+  <p>算出迴歸直線後，不要只看 $r$ 的大小，還要看<strong>殘差的分布</strong>。以例題 12 為例，殘差依序為 $-0.4,\ +0.8,\ -1.0,\ +1.2,\ -0.6$。檢查三件事：</p>
+  <ul>
+    <li><strong>正負是否隨機穿插：</strong>本例正負交錯，沒有連續多個同號，代表直線沒有系統性地高估或低估某一段。若殘差先連續為正、後連續為負，代表真實關係可能是彎曲的，直線不適合，應考慮曲線模型。</li>
+    <li><strong>有沒有特別大的殘差：</strong>本例最大殘差為 $1.2$，與資料的尺度相比不算大。若某一筆殘差遠大於其他，就要檢查它是否為離群點或記錄錯誤。</li>
+    <li><strong>殘差加總是否為 $0$：</strong>本例 $-0.4 + 0.8 - 1.0 + 1.2 - 0.6 = 0$ ✓。這是最小平方法的必然結果，若算出不為 $0$，代表殘差或直線算錯了。</li>
+  </ul>
+  <p>把這三點綜合起來，就能比單看 $r$ 更完整地判斷「直線預測是否可信」。殘差平方和 $\mathrm{SSE} = 3.6$，與 $S_{YY}(1-r^2) = 10 \times 0.36 = 3.6$ 相符，也說明 $r = 0.8$ 的解釋力大約是 $64\%$（$R^2 = 0.64$）。</p>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、常見錯誤大盤點</h2>
+
+<div class="box warn">
+  <span class="label">⚠️ 段考與學測八大高頻地雷（務必避開！）</span>
+  <ol>
+    <li><strong>成長率誤用算術平均：</strong>看到第一年 $+50\%$、第二年 $-50\%$ 就直覺寫平均 $0\%$。
+      <br>👉 <strong>正確做法：</strong>成長率是連乘倍率，必須換算成 $(1+r_i)$ 後求幾何平均數：$\sqrt{1.5\times 0.5} - 1 \approx -13.4\%$。</li>
+    <li><strong>線性變換時把標準差也加上常數 $b$，或忘記加絕對值 $|a|$：</strong>把 $y = -2x + 10$ 的新標準差錯寫成 $-2\sigma_X + 10$ 或 $-2\sigma_X$。
+      <br>👉 <strong>正確做法：</strong>平移常數 $b$ 完全不改變離散程度，且標準差恆非負，故 $\sigma_Y = |-2|\sigma_X = 2\sigma_X$。</li>
+    <li><strong>合併兩組資料求總標準差時，誤將兩組標準差直接加權平均：</strong>以為把標準差 $5$ 和 $10$ 的兩班合起來，總標準差一定介於 $5$ 與 $10$ 之間。
+      <br>👉 <strong>正確做法：</strong>如果兩班平均數不同，組間差距會讓總標準差大幅膨脹（甚至超過兩者！）。務必先用 $\sum x^2 = n(\sigma^2 + \mu^2)$ 各自還原平方和再合併計算。</li>
+    <li><strong>混淆「相關係數 $r$」與「迴歸直線斜率 $m$」：</strong>誤以為「斜率越陡峭的點群，$r$ 就越大」，或「把 $y$ 軸乘以 $10$ 會讓 $r$ 變大 $10$ 倍」。
+      <br>👉 <strong>正確做法：</strong>$r$ 衡量的是「點群有多貼近直線」，不受正向單位伸縮影響；即使直線斜率只有 $0.01$，只要所有點都在直線上，$r$ 照樣是 $+1$！兩者關係是 $m = r\dfrac{\sigma_Y}{\sigma_X}$。</li>
+    <li><strong>線性變換求相關係數忘記檢查 $ac$ 正負號：</strong>以為任何線性變換都不改變 $r$。
+      <br>👉 <strong>正確做法：</strong>$X' = aX + b,\ Y' = cY + d$ 時，若 $ac \gt 0$ 則 $r$ 不變；若 $ac \lt 0$ 則 $r$ <strong>必須變號</strong>（變成 $-r$）。</li>
+    <li><strong>把「$r = 0$」誤當成「兩變數毫無關係」：</strong>看到 $r = 0$ 就斷定 $x$ 與 $y$ 獨立無關。
+      <br>👉 <strong>正確做法：</strong>皮爾森 $r$ 只偵測<strong>線性（直線）</strong>關係！當資料落在對稱拋物線（如 $y = x^2$）或圓周上時，$r = 0$，但兩變數之間存在極強的非線性關係。因此<strong>分析前務必先畫散布圖</strong>！</li>
+    <li><strong>把「高度相關」直接當成「因果關係」：</strong>看到兩指標 $r = 0.95$ 就說「A 導致 B」。
+      <br>👉 <strong>正確做法：</strong>高相關可能是巧合、反向因果，或受第三方<strong>潛伏變數</strong>共同驅動（如氣溫同時拉高冷飲銷量與溺水人數），因果關係必須透過控制實驗或領域機制論證。</li>
+    <li><strong>反解 $y$ 對 $x$ 的迴歸直線來當成 $x$ 對 $y$ 的迴歸直線，或過度外插預測：</strong>
+      <br>👉 <strong>正確做法：</strong>(a) 除非 $|r|=1$，否則兩條迴歸直線不重合，求 $x$ 對 $y$ 時必須改用斜率 $m' = \dfrac{S_{XY}}{S_{YY}} = r\dfrac{\sigma_X}{\sigma_Y}$；(b) 迴歸直線僅在原始資料的合理範圍內（內插）較可靠，拿遠超資料範圍的極端 $x$ 值做<strong>過度外插（Extrapolation）</strong>預測極易失真（例如用幼童身高迴歸線預測 $40$ 歲身高會算出 $5$ 公尺巨人！）。</li>
+  </ol>
+</div>
+
+<!-- ===================== 題型整理 ===================== -->
+<h2>八、題型整理（本課常考題型總表）</h2>
+<p>段考與學測的題目雖然變化多，但幾乎都能歸類到下面十一種題型。每一型都寫出「判斷線索」（看到什麼字眼或條件就想到它）、「解題步驟」與「對應例題」。遇到新題目時，先對照線索找題型，再照步驟做，最後用「檢查」收尾。</p>
+
+<table>
+  <thead>
+    <tr><th>題型</th><th>判斷線索</th><th>解題步驟</th><th>對應例題</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1. 一維中心指標（平均、中位數、眾數）</strong></td>
+      <td>題目給一組數字並問「代表值」「中間」「最常見」。</td>
+      <td>(1) 先排序；(2) 平均用總和 $\div$ 筆數；(3) 中位數看中間位置（奇數取中間，偶數取中間兩數平均）；(4) 眾數看出現次數。</td>
+      <td>例題 1；補充例題 A、C、D</td>
+    </tr>
+    <tr>
+      <td><strong>2. 四分位數與全距</strong></td>
+      <td>題目問 $Q_1, Q_3$、四分位距、全距或盒狀圖。</td>
+      <td>(1) 算 $k = n \times p\%$；(2) $k$ 非整數則進位取第 $m$ 筆，$k$ 整數則取第 $k$、$k+1$ 筆平均；(3) $\mathrm{IQR} = Q_3 - Q_1$。</td>
+      <td>補充例題 E；隨堂練習 1</td>
+    </tr>
+    <tr>
+      <td><strong>3. 幾何平均與平均成長率</strong></td>
+      <td>題目給連續多期的成長率或報酬率，並問「平均」。</td>
+      <td>(1) 每期換成倍率 $1 + r_i$；(2) 連乘後開 $n$ 次方；(3) 減 $1$ 得平均成長率。不可直接算算術平均。</td>
+      <td>例題 2；補充例題 Z；隨堂練習 2；課後 2</td>
+    </tr>
+    <tr>
+      <td><strong>4. 加權平均與分組資料</strong></td>
+      <td>題目給分組表（區間與次數），或給不同人數群組的平均。</td>
+      <td>(1) 分組：取組中點，以次數加權；(2) 群組：用「總和 $\div$ 總人數」；(3) 或用人數比做重心分點。</td>
+      <td>例題 1 (3)；例題 3 (2)；補充例題 D</td>
+    </tr>
+    <tr>
+      <td><strong>5. 變異數與標準差（定義式與計算式）</strong></td>
+      <td>題目問「穩定度」「波動」「離散程度」，或給出 $\sum x^2$。</td>
+      <td>(1) 平均為整數用定義式；(2) 平均為小數或分數用計算式 $\dfrac{1}{n}\sum x^2 - \mu^2$；(3) 最後開根號得標準差，單位與原數據相同。</td>
+      <td>例題 4；補充例題 F、G、H；隨堂練習 3</td>
+    </tr>
+    <tr>
+      <td><strong>6. 合併兩組數據的標準差</strong></td>
+      <td>題目給兩班（或兩組）的人數、平均與標準差，求合併後的總平均與總標準差。</td>
+      <td>(1) 先求總平均（加權）；(2) 各組用 $\sum x^2 = n(\sigma^2 + \mu^2)$ 還原平方和；(3) 相加後用 $\sigma^2 = \dfrac{\sum x^2}{N} - \mu^2$。<strong>不可直接加權平均標準差。</strong></td>
+      <td>例題 5；隨堂練習 5；課後 6</td>
+    </tr>
+    <tr>
+      <td><strong>7. 線性變換與調分</strong></td>
+      <td>題目給 $y = ax + b$，或說「全班加 $10$ 分」「乘以 $0.8$ 再加 $20$」。</td>
+      <td>(1) 新平均 $= a\mu + b$；(2) 新標準差 $= |a|\sigma$；(3) 反求題：先由 $\sigma$ 求 $a$，再由 $\mu$ 求 $b$。</td>
+      <td>例題 6、補充例題 I、J、L；隨堂練習 4、9</td>
+    </tr>
+    <tr>
+      <td><strong>8. 標準化與跨科比較</strong></td>
+      <td>題目問「哪一科相對表現較好」或「要多少分才能與某科同等」。</td>
+      <td>(1) 各自算 $z = \dfrac{x - \mu}{\sigma}$；(2) 比較 $z$ 值大小；(3) 反求原始分數：$x = \mu + z\sigma$。</td>
+      <td>例題 7；補充例題 K</td>
+    </tr>
+    <tr>
+      <td><strong>9. 散布圖判讀與正負相關</strong></td>
+      <td>題目給一組點或散布圖，問正相關、負相關、零相關或非線性。</td>
+      <td>(1) 看圖：點群往右上或右下；(2) 算 $\mu_X, \mu_Y$ 後看各點乘積的符號；(3) 注意離群點與拋物線型關係。</td>
+      <td>例題 8、9；補充例題 M、N、O、P</td>
+    </tr>
+    <tr>
+      <td><strong>10. 相關係數 $r$ 的計算與性質</strong></td>
+      <td>題目給數據或統計量 $\sum x, \sum y, \sum xy$ 等，問 $r$；或問線性變換後 $r$ 如何變化。</td>
+      <td>(1) 求 $\mu_X, \mu_Y$；(2) 算 $S_{XX}, S_{YY}, S_{XY}$（列表或展開式）；(3) $r = \dfrac{S_{XY}}{\sqrt{S_{XX}S_{YY}}}$；(4) 變換題只看 $ac$ 的正負號。</td>
+      <td>例題 10、11；補充例題 Q、R、S、T；隨堂練習 6、10</td>
+    </tr>
+    <tr>
+      <td><strong>11. 迴歸直線的求法、預測與反推</strong></td>
+      <td>題目問「最適直線」「迴歸直線」「預測」，或同時給兩條迴歸直線、$\sigma$、$r$。</td>
+      <td>(1) 必過 $(\mu_X, \mu_Y)$；(2) 斜率 $m = \dfrac{S_{XY}}{S_{XX}} = r\dfrac{\sigma_Y}{\sigma_X}$；(3) 兩條迴歸線聯立得中心點，$m \cdot m' = r^2$，$\dfrac{m}{m'} = \left(\dfrac{\sigma_Y}{\sigma_X}\right)^2$；(4) 預測前先確認是否在資料範圍內。</td>
+      <td>例題 12、13、14、15；補充例題 U、V、W、X；隨堂練習 7、8</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="box tip">
+  <span class="label">📌 解題的通用流程（任何題型都適用）</span>
+  <ol>
+    <li><strong>先判斷題型：</strong>對照上表的判斷線索，確認是哪一型。</li>
+    <li><strong>先列出已知量：</strong>寫下 $n$、$\mu$、$\sigma$、$r$ 或 $S$ 的值，缺什麼就想它的公式。</li>
+    <li><strong>選擇公式：</strong>數字小用定義式，數字大或只有統計量用展開式或計算式。</li>
+    <li><strong>檢查：</strong>離均差總和為 $0$、標準差 $\ge 0$、$|r| \le 1$、迴歸線過中心點、預測值是否合理。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 用計算機的統計模式檢查答案（考試允許時的快速驗算）</span>
+  <p>多數科學計算機都有<strong>統計模式</strong>（機型不同，名稱可能是 STAT、SD 或 REG；請先看說明書找到它）。它能把一組數據輸入後直接讀出平均數與標準差；若是二維數據，還能讀出相關係數與迴歸係數。使用時要注意三件事：</p>
+  <ol>
+    <li><strong>先清除舊資料，再逐筆輸入。</strong>二維數據要成對輸入 $x$ 與 $y$，不要只輸入其中一個變數。</li>
+    <li><strong>看清楚是母體還是樣本標準差。</strong>高中課綱的標準差是除以 $n$ 的母體標準差 $\sigma$，計算機上通常標示為 $\sigma_x$（或 $x\sigma_n$）；若標示為 $s$ 或 $x\sigma_{n-1}$，則是除以 $n-1$ 的樣本標準差，不能直接用。</li>
+    <li><strong>迴歸直線的係數要對照形式。</strong>計算機常以 $y = a + bx$ 表示，其中 $a$ 是截距、$b$ 是斜率。</li>
+  </ol>
+  <p><strong>驗算範例：</strong>用例題 12 的數據 $(1,3),\ (2,5),\ (3,4),\ (4,7),\ (5,6)$ 輸入計算機，應讀出 $\bar{x} = 3$、$\bar{y} = 5$、$r = 0.8$，迴歸直線為 $y = 0.8x + 2.6$。若結果不同，就回頭檢查輸入是否有誤。<strong>計算機是用來驗算的工具，解題過程的每一步仍要寫出來。</strong></p>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 考前自我檢查清單（做完一題後問自己）</span>
+  <ul>
+    <li>數據有沒有先排序？中位數與四分位數都依賴排序。</li>
+    <li>平均數、標準差的單位是否與原數據相同？變異數的單位是「平方」，最後要開根號。</li>
+    <li>相關係數是否落在 $-1$ 到 $1$ 之間？迴歸直線是否過 $(\mu_X, \mu_Y)$？</li>
+    <li>線性變換的標準差有沒有取絕對值？$b$ 有沒有誤加到標準差上？</li>
+    <li>題目問的是「相關」還是「因果」？若是後者，答案需要實驗或理由支持，不能只憑 $r$。</li>
+    <li>預測的 $x$ 是否在資料範圍內？超出範圍時要說明風險。</li>
+  </ul>
+</div>
+
+<!-- ===================== 八 ===================== -->
+<h2>九、隨堂練習</h2>
+<ol class="practice">
+  <li>已知 8 筆由小到大排列的數據為 $12,\ 15,\ 18,\ 18,\ 20,\ 22,\ 25,\ 30$。求這組數據的算術平均數、中位數、眾數、全距與四分位距（$\mathrm{IQR} = Q_3 - Q_1$）。<div class="answer-space"></div></li>
+  <li>某電商平台前年營收成長 $80\%$，去年因景氣回檔衰退 $20\%$。求這兩年的平均年成長率。<div class="answer-space"></div></li>
+  <li>求下列兩組數據的算術平均數、變異數與標準差：<br>(1) $2,\ 5,\ 8,\ 11,\ 14$；　　(2) $1,\ 2,\ 4,\ 7$。<div class="answer-space"></div></li>
+  <li>某班數學段考平均為 $60$ 分、標準差為 $12$ 分。<br>(1) 若老師將每位同學分數以 $y = \dfrac{5}{6}x + 15$ 調分，求調分後的新平均數與新標準差；<br>(2) 小明原本考 $78$ 分，求小明調分前的 $Z$ 分數，並驗證調分後其 $Z$ 分數是否改變。<div class="answer-space"></div></li>
+  <li>高一甲班有 $20$ 人，數學平均 $70$ 分、標準差 $11$ 分；乙班有 $30$ 人，數學平均 $80$ 分、標準差 $9$ 分。求兩班合併後 $50$ 人的總平均數與總標準差。<div class="answer-space"></div></li>
+  <li>已知變數 $X, Y$ 的相關係數為 $r(X, Y) = -0.6$。若令 $U = -3X + 7$、$V = 4Y - 9$、$W = -2Y + 5$，求 $r(U, V)$ 與 $r(U, W)$。<div class="answer-space"></div></li>
+  <li>給定 5 筆二維數據 $(2, 7),\ (4, 6),\ (6, 4),\ (8, 5),\ (10, 3)$，求 $\mu_X,\ \mu_Y,\ S_{XX},\ S_{YY},\ S_{XY}$ 與相關係數 $r$。<div class="answer-space"></div></li>
+  <li>承第 7 題數據，求 $y$ 對 $x$ 的最適直線（迴歸直線）方程式，並預測當 $x = 5$ 時對應的 $y$ 值。<div class="answer-space"></div></li>
+  <li>某班數學成績平均 $50$ 分、標準差 $8$ 分。若老師將每位同學分數以 $y = 1.5x + 10$ 調分，求調分後的新平均數與新標準差。<div class="answer-space"></div></li>
+  <li>給定 4 筆二維數據 $(1,\ 2),\ (2,\ 4),\ (3,\ 3),\ (4,\ 5)$，求相關係數 $r$，並判斷相關方向。<div class="answer-space"></div></li>
+</ol>
+
+<details><summary>隨堂練習答案與關鍵步驟</summary><div>
+  <strong>1.</strong> 總和 $= 160 \implies \mu = \dfrac{160}{8} = 20$；中位數 $= \dfrac{18+20}{2} = 19$；眾數 $= 18$；全距 $R = 30 - 12 = 18$；$8\times 25\% = 2$（整數）$\implies Q_1 = \dfrac{15+18}{2} = 16.5$，$8\times 75\% = 6$（整數）$\implies Q_3 = \dfrac{22+25}{2} = 23.5$，故 $\mathrm{IQR} = 23.5 - 16.5 = 7$。<br><br>
+  <strong>2.</strong> 兩年倍率分別為 $1.8$ 與 $0.8$，設平均年成長率為 $r$，則 $(1+r)^2 = 1.8 \times 0.8 = 1.44 = (1.2)^2 \implies 1+r = 1.2 \implies r = 20\%$。<br><br>
+  <strong>3.</strong> (1) $\mu = 8$，離均差 $-6,-3,0,3,6$，$\sigma^2 = \dfrac{36+9+0+9+36}{5} = \dfrac{90}{5} = 18$，$\sigma = 3\sqrt{2}$。<br>
+  (2) $\mu = \dfrac{14}{4} = 3.5$，用計算式：$\sum x^2 = 1+4+16+49 = 70$，$\sigma^2 = \dfrac{70}{4} - (3.5)^2 = 17.5 - 12.25 = 5.25 = \dfrac{21}{4}$，$\sigma = \dfrac{\sqrt{21}}{2}$。<br><br>
+  <strong>4.</strong> (1) $\mu_Y = \dfrac{5}{6}(60)+15 = 65$ 分，$\sigma_Y = \left|\dfrac{5}{6}\right|(12) = 10$ 分。<br>
+  (2) 調分前 $z = \dfrac{78-60}{12} = +1.5$；調分後小明新分數 $y = \dfrac{5}{6}(78)+15 = 80$ 分，新 $z' = \dfrac{80-65}{10} = +1.5$，完全不變！<br><br>
+  <strong>5.</strong> 總平均 $\mu = \dfrac{20(70)+30(80)}{50} = \dfrac{3800}{50} = 76$ 分。<br>
+  還原平方和：$\sum x_{\text{甲}}^2 = 20(11^2 + 70^2) = 20(5021) = 100420$，$\sum x_{\text{乙}}^2 = 30(9^2 + 80^2) = 30(6481) = 194430$，總平方和 $= 294850$。<br>
+  $\sigma^2 = \dfrac{294850}{50} - 76^2 = 5897 - 5776 = 121 \implies \sigma = 11$ 分。<br><br>
+  <strong>6.</strong> $U, V$ 係數乘積 $(-3)(4) \lt 0 \implies r(U, V) = -(-0.6) = +0.6$；$U, W$ 係數乘積 $(-3)(-2) \gt 0 \implies r(U, W) = -0.6$。<br><br>
+  <strong>7.</strong> $\mu_X = 6,\ \mu_Y = 5$；離均差 $x_i-6 = (-4,-2,0,2,4)$、$y_i-5 = (2,1,-1,0,-2)$；故 $S_{XX} = 40$、$S_{YY} = 10$、$S_{XY} = -8 - 2 + 0 + 0 - 8 = -18$；$r = \dfrac{-18}{\sqrt{40\times 10}} = \dfrac{-18}{20} = -0.9$。<br><br>
+  <strong>8.</strong> 斜率 $m = \dfrac{S_{XY}}{S_{XX}} = \dfrac{-18}{40} = -0.45$，過 $(6, 5)$ 得 $\hat{y} - 5 = -0.45(x - 6) \implies \hat{y} = -0.45x + 7.7$。當 $x = 5$ 時，預測 $\hat{y} = -0.45(5) + 7.7 = 5.45$。<br><br>
+  <strong>9.</strong> 平均 $\mu_Y = 1.5 \times 50 + 10 = 85$ 分；標準差 $\sigma_Y = |1.5| \times 8 = 12$ 分。<br><br>
+  <strong>10.</strong> $\mu_X = 2.5$，$\mu_Y = 3.5$；離均差 $x_i - 2.5 = (-1.5, -0.5, 0.5, 1.5)$，$y_i - 3.5 = (-1.5, 0.5, -0.5, 1.5)$；$S_{XX} = 5$，$S_{YY} = 5$，$S_{XY} = 2.25 - 0.25 - 0.25 + 2.25 = 4$；$r = \dfrac{4}{\sqrt{5\times 5}} = 0.8$，為正相關。
+</div></details>
+
+<!-- ===================== 九 ===================== -->
+<h2>十、課後習題</h2>
+
+<h3>【基礎題】</h3>
+<ol class="practice">
+  <li>已知 6 筆數據 $5,\ 8,\ 10,\ 10,\ 11,\ x$ 的算術平均數為 $10$，求 $x$、中位數、眾數與標準差。</li>
+  <li>某基金連續三年的年報酬率分別為 $+60\%$、$+20\%$、$-10\%$，求這三年的平均年報酬率（幾何平均成長率）。</li>
+  <li>某次英文段考全班平均 $68$ 分、標準差 $8$ 分。老師決定用線性調分 $y = ax + b$（$a \gt 0$）使新平均變成 $74$ 分、新標準差變成 $6$ 分。求 $a, b$ 的值；又若某位同學調分前後的分數完全相同，問他原本考幾分？</li>
+  <li>請利用平移與伸縮簡化計算法，求出數據 $988,\ 996,\ 1000,\ 1004,\ 1012$ 的平均數與標準差。</li>
+  <li>給定 5 筆二維數據 $(0, 1),\ (1, 5),\ (2, 3),\ (3, 9),\ (4, 7)$，求相關係數 $r$ 以及 $y$ 對 $x$ 的迴歸直線方程式。</li>
+</ol>
+
+<h3>【進階題】</h3>
+<ol class="practice" start="6">
+  <li>高一甲班有 $20$ 人，數學平均 $60$ 分、標準差 $9$ 分；乙班也有 $20$ 人，數學平均 $80$ 分、標準差為 $\sigma_2$。已知兩班合併後 $40$ 人的總標準差為 $15$ 分，求乙班的標準差 $\sigma_2$。</li>
+  <li>已知 $10$ 筆二維數據 $(x_i, y_i)$ 滿足 $\sum_{i=1}^{10} x_i = 60$、$\sum_{i=1}^{10} y_i = 40$、$\sum_{i=1}^{10} x_i^2 = 460$、$\sum_{i=1}^{10} y_i^2 = 224$、$\sum_{i=1}^{10} x_i y_i = 180$。求相關係數 $r$ 及 $y$ 對 $x$ 的迴歸直線方程式。</li>
+  <li>某班 $10$ 位同學小考，原先算出平均 $72$ 分、標準差 $8$ 分。發考卷後才發現，有一位考 $85$ 分的同學被老師誤登記為 $65$ 分。求更正後的正確平均數與標準差。</li>
+  <li><strong>（多選觀念題）</strong>關於 $n$ 筆二維數據 $(x_i, y_i)$（設 $\sigma_X \gt 0,\ \sigma_Y \gt 0$）之相關係數 $r$ 與 $y$ 對 $x$ 的迴歸直線 $L$，選出所有<strong>正確</strong>的敘述並簡述理由：
+    <ul>
+      <li>(A) 迴歸直線 $L$ 必定通過中心點 $(\mu_X, \mu_Y)$；</li>
+      <li>(B) 若令 $x'_i = 2x_i + 1$、$y'_i = -3y_i + 5$，則新相關係數變為 $-r$；</li>
+      <li>(C) 若 $r = 0$，則變數 $x$ 與 $y$ 之間必不存在任何函數關係；</li>
+      <li>(D) 若迴歸直線 $L$ 的斜率為正，則必有 $r \gt 0$；</li>
+      <li>(E) 若將所有資料點沿直線 $y = x$ 對稱得到新數據 $(y_i, x_i)$，則新數據的相關係數仍為 $r$。</li>
+    </ul>
+  </li>
+  <li>已知某組二維數據「$y$ 對 $x$ 的迴歸直線」為 $y = -0.8x + 28$，「$x$ 對 $y$ 的迴歸直線」為 $x = -0.45y + 19$。求中心點 $(\mu_X, \mu_Y)$、相關係數 $r$，以及標準差比值 $\dfrac{\sigma_Y}{\sigma_X}$。</li>
+  <li>原本 5 筆二維數據的統計量為 $\mu_X = 4,\ \mu_Y = 6,\ S_{XX} = 20,\ S_{YY} = 45,\ S_{XY} = 24$（原相關係數 $r = 0.8$）。
+    <br>(1) 若新增第 6 筆資料 $(4, 6)$，求新數據的 $\sigma_X$、相關係數 $r_1$ 與 $y$ 對 $x$ 的迴歸直線方程式；
+    <br>(2) 若改為在原 5 筆資料中新增第 6 筆資料 $(16, 24)$，求新數據的相關係數 $r_2$，並判斷它比原本 $0.8$ 變大還是變小？</li>
+  <li>某組二維數據的資料中心為 $(4, 3)$，$\sigma_X = 2$，$\sigma_Y = 5$，相關係數 $r = 0.8$。求 $y$ 對 $x$ 的迴歸直線方程式，並預測 $x = 8$ 時的 $\hat{y}$。</li>
+  <li>已知某組數據的相關係數 $r = -0.6$，且 $y$ 對 $x$ 的迴歸直線斜率為負。若將數據變換為 $x' = -5x + 100$、$y' = 2y - 3$，求新相關係數 $r'$，並判斷新迴歸直線的斜率正負。</li>
+</ol>
+
+<h3>【挑戰題】</h3>
+<ol class="practice" start="14">
+  <li>已知 6 筆二維數據之 $y$ 對 $x$ 迴歸直線為 $\hat{y} = 2x - 1$，且已知 $\mu_X = 5,\ \sigma_X = 2,\ \sigma_Y = 5$。
+    <br>(1) 求 $\mu_Y$ 與相關係數 $r$；
+    <br>(2) 求 $y$ 的總變異平方和 $S_{YY}$ 與最小殘差平方和 $\mathrm{SSE} = \sum_{i=1}^6 (y_i - \hat{y}_i)^2$；
+    <br>(3) 寫出決定係數 $R^2$ 並說明其統計意義。</li>
+  <li><strong>（合併變異數公式證明）</strong>設甲組有 $n_1$ 筆資料，平均數 $\mu_1$、變異數 $\sigma_1^2$；乙組有 $n_2$ 筆資料，平均數 $\mu_2$、變異數 $\sigma_2^2$。將兩組合併後設總平均數為 $\mu$、總變異數為 $\sigma^2$。試證明：
+    $$\sigma^2 = \frac{n_1\sigma_1^2 + n_2\sigma_2^2}{n_1+n_2} + \frac{n_1 n_2}{(n_1+n_2)^2}(\mu_1 - \mu_2)^2,$$
+    並從此公式解釋：為什麼當兩組平均數落差很大時，合併後的總標準差可能比 $\sigma_1$ 與 $\sigma_2$ 兩者都大？</li>
+  <li><strong>（定期定額的數學秘密——調和平均 vs 算術平均）</strong>小傑連續兩年買入同一檔 ETF，第一年每單位淨值 $10$ 元，第二年每單位淨值 $15$ 元。
+    <br>(1) 若採「定期定額」（兩年各花同樣金額 $M$ 元購買），求小傑買入的平均每單位成本，並驗證此值恰為 $10$ 與 $15$ 的調和平均數；
+    <br>(2) 若改採「定期定股」（兩年各買相同單位數 $k$ 單位），求平均每單位成本，並利用 $A \ge H$ 說明為何只要價格有波動，定期定額的平均成本恆嚴格低於定期定股。</li>
+  <li><strong>（非線性冪次模型線性化）</strong>某物理實驗觀察兩正變數 $x, y$ 疑似滿足冪次定律 $y = a \cdot x^b$（$a \gt 0$）。將 5 筆資料各自取常用對數 $X = \log_{10} x,\ Y = \log_{10} y$ 後，算得 $\mu_X = 1,\ \mu_Y = 3,\ S_{XX} = 4,\ S_{YY} = 25,\ S_{XY} = 8$。
+    <br>(1) 求 $X$ 與 $Y$ 的相關係數 $r$，以及 $Y$ 對 $X$ 的迴歸直線方程式；
+    <br>(2) 還原估計的冪次模型 $\hat{y} = a\cdot x^b$，並預測當 $x = 5$ 時的 $y$ 值；
+    <br>(3) 求對數坐標下的決定係數 $R^2$ 與最小殘差平方和 $\mathrm{SSE}$。</li>
+  <li>已知某組二維數據之相關係數 $r = 0.5$，且 $\sigma_Y = 2\sigma_X$。求 $y$ 對 $x$ 的迴歸斜率 $m$ 與 $x$ 對 $y$ 的迴歸斜率 $m'$，並驗證 $m \cdot m' = r^2$。</li>
+  <li>原 4 筆二維數據 $(1,\ 1),\ (2,\ 2),\ (3,\ 3),\ (4,\ 4)$ 加入一筆 $(5,\ 1)$。求新數據的相關係數 $r$（化成最簡根式）。</li>
+  <li>已知 $y$ 對 $x$ 的迴歸直線為 $y = 2x - 1$，$x$ 對 $y$ 的迴歸直線為 $x = 0.4y + 1$。求資料中心點、相關係數 $r$（化為根式）與 $\dfrac{\sigma_Y}{\sigma_X}$。</li>
+</ol>
+
+<details><summary>課後習題答案與詳解</summary><div>
+  <strong>1.</strong> 總和 $= 6\times 10 = 60 \implies 5+8+10+10+11+x = 44+x = 60 \implies x = 16$。排序後 $5,8,10,10,11,16$，中位數 $= \dfrac{10+10}{2} = 10$，眾數 $= 10$；離均差為 $-5,-2,0,0,1,6$，$\sigma^2 = \dfrac{25+4+0+0+1+36}{6} = \dfrac{66}{6} = 11 \implies \sigma = \sqrt{11}$。<br><br>
+  <strong>2.</strong> 三年倍率為 $1.6,\ 1.2,\ 0.9$，乘積 $= 1.6 \times 1.2 \times 0.9 = 1.92 \times 0.9 = 1.728 = (1.2)^3$，故 $1+r = 1.2 \implies$ 平均年報酬率為 $+20\%$。<br><br>
+  <strong>3.</strong> 由 $\sigma_Y = a\sigma_X$（$a \gt 0$）得 $6 = 8a \implies a = \dfrac{3}{4} = 0.75$；由 $\mu_Y = a\mu_X + b$ 得 $74 = 0.75(68) + b = 51 + b \implies b = 23$。不動點滿足 $x = 0.75x + 23 \implies 0.25x = 23 \implies x = 92$ 分。<br><br>
+  <strong>4.</strong> 令 $y_i = \dfrac{x_i - 1000}{4}$（即 $x_i = 4y_i + 1000$），得 $y_i = -3,\ -1,\ 0,\ 1,\ 3$。顯然 $\mu_Y = 0$，$\sigma_Y^2 = \dfrac{9+1+0+1+9}{5} = 4 \implies \sigma_Y = 2$。還原得 $\mu_X = 1000$、$\sigma_X = 4 \times 2 = 8$。<br><br>
+  <strong>5.</strong> $\mu_X = 2,\ \mu_Y = 5$；離均差 $x_i-2 = (-2,-1,0,1,2)$、$y_i-5 = (-4,0,-2,4,2)$；故 $S_{XX} = 10$、$S_{YY} = 40$、$S_{XY} = 8 + 0 + 0 + 4 + 4 = 16$；相關係數 $r = \dfrac{16}{\sqrt{10\times 40}} = \dfrac{16}{20} = 0.8$；斜率 $m = \dfrac{16}{10} = 1.6$，過 $(2, 5)$ 得迴歸直線 $\hat{y} - 5 = 1.6(x - 2) \implies \hat{y} = 1.6x + 1.8$。<br><br>
+  <strong>6.</strong> 兩班各 $20$ 人，總平均 $\mu = \dfrac{60+80}{2} = 70$ 分。由還原平方和公式：<br>
+  $\sum x_{\text{甲}}^2 = 20(9^2 + 60^2) = 20(3681) = 73620$，$\sum x_{\text{乙}}^2 = 20(\sigma_2^2 + 80^2) = 20\sigma_2^2 + 128000$。<br>
+  又總平方和 $= 40(15^2 + 70^2) = 40(5125) = 205000$。<br>
+  故 $73620 + 20\sigma_2^2 + 128000 = 205000 \implies 20\sigma_2^2 = 3380 \implies \sigma_2^2 = 169 \implies \sigma_2 = 13$ 分。<br><br>
+  <strong>7.</strong> $\mu_X = 6,\ \mu_Y = 4$；$S_{XX} = 460 - 10(36) = 100$，$S_{YY} = 224 - 10(16) = 64$，$S_{XY} = 180 - 10(6)(4) = -60$。<br>
+  故 $r = \dfrac{-60}{\sqrt{100\times 64}} = \dfrac{-60}{80} = -0.75$；斜率 $m = \dfrac{-60}{100} = -0.6$，迴歸直線為 $\hat{y} - 4 = -0.6(x - 6) \implies \hat{y} = -0.6x + 7.6$。<br><br>
+  <strong>8.</strong> 原誤植總和 $= 720$，原誤植平方和 $= 10(8^2 + 72^2) = 10(64 + 5184) = 52480$。<br>
+  更正後總和 $= 720 - 65 + 85 = 740 \implies \mu_{\text{正}} = 74$ 分。<br>
+  更正後平方和 $= 52480 - 65^2 + 85^2 = 52480 - 4225 + 7225 = 55480$。<br>
+  故 $\sigma_{\text{正}}^2 = \dfrac{55480}{10} - 74^2 = 5548 - 5476 = 72 \implies \sigma_{\text{正}} = \sqrt{72} = 6\sqrt{2}$ 分。<br><br>
+  <strong>9.</strong> 正確選項為 <strong>(A)(B)(D)(E)</strong>。<br>
+  (A) 正確（最小平方法必過中心點）；(B) 正確（$ac = (2)(-3) \lt 0$ 變號）；(C) 錯誤（例如對稱拋物線 $y = x^2$ 滿足 $r = 0$，但兩者有明確二次函數關係）；(D) 正確（$m = r\frac{\sigma_Y}{\sigma_X}$ 且標準差恆正，故 $m$ 與 $r$ 同號）；(E) 正確（相關係數對稱：$r(Y, X) = r(X, Y)$）。<br><br>
+  <strong>10.</strong> 解聯立 $y = -0.8x + 28$ 與 $x = -0.45y + 19$：代入得 $y = -0.8(-0.45y + 19) + 28 = 0.36y + 12.8 \implies 0.64y = 12.8 \implies \mu_Y = 20$，代回得 $\mu_X = -0.45(20) + 19 = 10$，故中心點 $(10, 20)$。<br>
+  又 $r^2 = (-0.8)(-0.45) = 0.36$，因兩斜率皆負，故 $r = -0.6$。<br>
+  標準差比值：$\dfrac{\sigma_Y}{\sigma_X} = \sqrt{\dfrac{-0.8}{-0.45}} = \sqrt{\dfrac{16}{9}} = \dfrac{4}{3}$。<br><br>
+  <strong>11.</strong> (1) 新增恰為中心點 $(4, 6)$，故 $\mu_X = 4,\ \mu_Y = 6$ 與 $S_{XX}=20,\ S_{YY}=45,\ S_{XY}=24$ 全部不變！<br>
+  僅筆數變 $6$，故新 $\sigma_X = \sqrt{\dfrac{20}{6}} = \sqrt{\dfrac{10}{3}} = \dfrac{\sqrt{30}}{3}$；新相關係數 $r_1 = \dfrac{24}{\sqrt{20\times 45}} = 0.8$（不變）；斜率 $m = \dfrac{24}{20} = 1.2$，迴歸直線 $\hat{y} - 6 = 1.2(x - 4) \implies \hat{y} = 1.2x + 1.2$（不變）。<br>
+  (2) 先由原 5 筆資料還原各項總和：<br>
+  $\sum x = 20,\ \sum y = 30,\ \sum x^2 = 20 + 5(16) = 100,\ \sum y^2 = 45 + 5(36) = 225,\ \sum xy = 24 + 5(24) = 144$。<br>
+  加入第 6 筆 $(16, 24)$ 後：新 $\mu'_X = \dfrac{20+16}{6} = 6$、新 $\mu'_Y = \dfrac{30+24}{6} = 9$；<br>
+  $\sum x'^2 = 100 + 256 = 356 \implies S'_{XX} = 356 - 6(36) = 140$；<br>
+  $\sum y'^2 = 225 + 576 = 801 \implies S'_{YY} = 801 - 6(81) = 315$；<br>
+  $\sum x'y' = 144 + 384 = 528 \implies S'_{XY} = 528 - 6(54) = 204$。<br>
+  故新相關係數 $r_2 = \dfrac{204}{\sqrt{140\times 315}} = \dfrac{204}{\sqrt{44100}} = \dfrac{204}{210} = \dfrac{34}{35} \approx 0.971 \gt 0.8$（明顯變大！因為 $(16, 24)$ 遠位於正趨勢線方向上，大幅拉強線性相關）。<br><br>
+  <strong>12.</strong> 斜率 $m = r\dfrac{\sigma_Y}{\sigma_X} = 0.8 \times \dfrac{5}{2} = 2$，過 $(4, 3)$，得 $\hat{y} - 3 = 2(x - 4)$，即 $\hat{y} = 2x - 5$；$x = 8$ 時 $\hat{y} = 11$。<br><br>
+  <strong>13.</strong> $a = -5 \lt 0$，$c = 2 \gt 0$，$ac \lt 0$，故 $r' = -r = 0.6$。原斜率 $m = r\dfrac{\sigma_Y}{\sigma_X}$ 為負；新斜率 $m' = \dfrac{c}{a}\,m = \dfrac{2}{-5}\cdot m$，負負得正，所以新迴歸直線斜率為<strong>正</strong>（與 $r'$ 同號，符合 $m$ 與 $r$ 同號的性質）。<br><br>
+  <strong>14.</strong> (1) 迴歸直線過 $(\mu_X, \mu_Y)$，故 $\mu_Y = 2(5) - 1 = 9$；由斜率 $2 = r\dfrac{\sigma_Y}{\sigma_X} = r\dfrac{5}{2} \implies r = \dfrac{4}{5} = 0.8$。<br>
+  (2) $S_{YY} = n\sigma_Y^2 = 6 \times 25 = 150$；最小殘差平方和 $\mathrm{SSE} = S_{YY}(1 - r^2) = 150(1 - 0.64) = 54$。<br>
+  (3) 決定係數 $R^2 = r^2 = 0.64 = 64\%$，表示 $y$ 的總變異中有 $64\%$ 可被此線性迴歸模型所解釋。<br><br>
+  <strong>15.</strong> <strong>證明：</strong>記總筆數 $N = n_1 + n_2$，則總平均 $\mu = \dfrac{n_1\mu_1 + n_2\mu_2}{N}$。利用「每一組對總平均的平方和拆解」：對甲組任一資料 $x_i$，
+  $$\sum_{i=1}^{n_1} (x_i - \mu)^2 = \sum_{i=1}^{n_1} \big[(x_i - \mu_1) + (\mu_1 - \mu)\big]^2 = \sum_{i=1}^{n_1}(x_i - \mu_1)^2 + 2(\mu_1-\mu)\underbrace{\sum_{i=1}^{n_1}(x_i-\mu_1)}_{=\,0} + n_1(\mu_1 - \mu)^2 = n_1\sigma_1^2 + n_1(\mu_1 - \mu)^2.$$
+  同理，乙組的離總平均平方和為 $n_2\sigma_2^2 + n_2(\mu_2 - \mu)^2$。又注意到
+  $$\mu_1 - \mu = \frac{n_2(\mu_1 - \mu_2)}{N}, \qquad \mu_2 - \mu = \frac{-n_1(\mu_1 - \mu_2)}{N}.$$
+  兩組相加後同除以 $N$：
+  $$\begin{aligned}
+  \sigma^2 &= \frac{n_1\sigma_1^2 + n_2\sigma_2^2}{N} + \frac{1}{N}\left[n_1\frac{n_2^2}{N^2} + n_2\frac{n_1^2}{N^2}\right](\mu_1 - \mu_2)^2 \\
+  &= \frac{n_1\sigma_1^2 + n_2\sigma_2^2}{n_1+n_2} + \frac{n_1 n_2(n_1 + n_2)}{N^3}(\mu_1 - \mu_2)^2 = \frac{n_1\sigma_1^2 + n_2\sigma_2^2}{n_1+n_2} + \frac{n_1 n_2}{(n_1+n_2)^2}(\mu_1 - \mu_2)^2.
+  \end{aligned}$$
+  得證！由公式可見，總變異數由「<strong>組內變異數的加權平均</strong>（必介於 $\sigma_1^2$ 與 $\sigma_2^2$ 之間）」加上非負的「<strong>組間變異項</strong> $\dfrac{n_1 n_2}{(n_1+n_2)^2}(\mu_1-\mu_2)^2$」所構成。因此只要兩組平均差距 $|\mu_1-\mu_2|$ 夠大，這項額外增量就會把總變異數推高到超過 $\max(\sigma_1^2, \sigma_2^2)$！<br><br>
+  <strong>16.</strong> (1) 兩年各花 $M$ 元，分別買到 $\dfrac{M}{10}$ 與 $\dfrac{M}{15}$ 單位，總單位數 $= \dfrac{M}{10} + \dfrac{M}{15} = \dfrac{5M}{30} = \dfrac{M}{6}$；總花費 $2M$ 元，故平均每單位成本 $= \dfrac{2M}{M/6} = 12$ 元，恰為調和平均數 $H = \dfrac{2}{\frac{1}{10}+\frac{1}{15}} = 12$。<br>
+  (2) 若每年各買 $k$ 單位，總花費 $10k + 15k = 25k$，總單位數 $2k$，平均每單位成本 $= 12.5$ 元（即算術平均數 $A$）。由不等式 $A \ge H$（且兩年價格不同時嚴格大於 $A \gt H$），定期定額會在低價時買進較多單位、高價時買進較少單位，因此平均單位成本恆嚴格低於定期定股。<br><br>
+  <strong>17.</strong> (1) 相關係數 $r = \dfrac{S_{XY}}{\sqrt{S_{XX}S_{YY}}} = \dfrac{8}{\sqrt{4\times 25}} = \dfrac{8}{10} = 0.8$；斜率 $b = \dfrac{S_{XY}}{S_{XX}} = \dfrac{8}{4} = 2$；過 $(1, 3)$ 得迴歸直線 $\hat{Y} - 3 = 2(X - 1) \implies \hat{Y} = 2X + 1$。<br>
+  (2) 因 $\log_{10}\hat{y} = 2\log_{10} x + 1 = \log_{10}(10x^2)$，故還原冪次模型為 $\hat{y} = 10x^2$（$a = 10,\ b = 2$）。當 $x = 5$ 時，預測 $\hat{y} = 10\times 5^2 = 250$。<br>
+  (3) 決定係數 $R^2 = r^2 = 0.64 = 64\%$，最小殘差平方和 $\mathrm{SSE} = S_{YY}(1 - r^2) = 25(1 - 0.64) = 9$。<br><br>
+  <strong>18.</strong> $m = r\dfrac{\sigma_Y}{\sigma_X} = 0.5 \times 2 = 1$，$m' = r\dfrac{\sigma_X}{\sigma_Y} = 0.5 \times \dfrac{1}{2} = 0.25$，乘積 $m m' = 0.25 = r^2$ ✓。<br><br>
+  <strong>19.</strong> 新數據 $x$ 為 $1,\ 2,\ 3,\ 4,\ 5$，平均 $3$；$y$ 為 $1,\ 2,\ 3,\ 4,\ 1$，平均 $2.2$。$S_{XX} = 10$；$\sum y^2 = 31$，$S_{YY} = 31 - 5(2.2)^2 = 6.8$；$\sum xy = 35$，$S_{XY} = 35 - 5(3)(2.2) = 2$。$r = \dfrac{2}{\sqrt{10\times 6.8}} = \dfrac{2}{\sqrt{68}} = \dfrac{1}{\sqrt{17}} = \dfrac{\sqrt{17}}{17}$。<br><br>
+  <strong>20.</strong> 解 $y = 2x - 1$ 與 $x = 0.4y + 1$：代入得 $x = 0.4(2x - 1) + 1 = 0.8x + 0.6$，$x = 3$，$y = 5$，中心點 $(3, 5)$。兩斜率皆為正，$m = 2$、$m' = 0.4$，$r^2 = m m' = 0.8$，故 $r = \dfrac{2\sqrt{5}}{5}$。$\dfrac{\sigma_Y}{\sigma_X} = \sqrt{\dfrac{m}{m'}} = \sqrt{5}$。
+</div></details>
+
+<!-- ===================== 十 ===================== -->
+<h2>十一、重點整理</h2>
+
+<div class="box tip">
+  <span class="label">📌 數據分析核心公式與性質總表</span>
+  <table>
+    <thead>
+      <tr>
+        <th>類別</th>
+        <th>核心統計量 / 工具</th>
+        <th>公式與記法</th>
+        <th>關鍵性質與使用心法</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td rowspan="3"><strong>一維集中趨勢</strong></td>
+        <td>算術平均數 $\mu$</td>
+        <td>$\mu = \dfrac{1}{n}\sum x_i$</td>
+        <td>$\sum(x_i-\mu)=0$（重心）；使 $\sum(x_i-c)^2$ 最小；易受極端值拉動。</td>
+      </tr>
+      <tr>
+        <td>中位數 $\mathrm{Me}$、四分位數</td>
+        <td>$Q_1=P_{25},\ Q_2=\mathrm{Me},\ Q_3=P_{75}$</td>
+        <td>使 $\sum|x_i-c|$ 最小；抗極端值能力強，適合偏態分布。</td>
+      </tr>
+      <tr>
+        <td>幾何平均數 $G$</td>
+        <td>$1+r = \sqrt[n]{\prod(1+r_i)}$</td>
+        <td><strong>成長率專用</strong>；恆滿足 $A \ge G \ge H$（波動越大，複合成長越吃虧）。</td>
+      </tr>
+      <tr>
+        <td rowspan="2"><strong>一維離散程度</strong></td>
+        <td>變異數 $\sigma^2$、標準差 $\sigma$</td>
+        <td>$\sigma^2 = \dfrac{1}{n}\sum(x_i-\mu)^2 = \dfrac{1}{n}\sum x_i^2 - \mu^2$</td>
+        <td>$\mu$ 整數用定義式，非整數用計算式；<strong>合併兩組必用</strong> $\sum x^2 = n(\sigma^2+\mu^2)$。</td>
+      </tr>
+      <tr>
+        <td>線性變換與標準化</td>
+        <td>$y=ax+b \Rightarrow \mu_Y=a\mu_X+b,\ \sigma_Y=|a|\sigma_X$<br>$z_i = \dfrac{x_i-\mu_X}{\sigma_X}$</td>
+        <td>平移 $b$ 不影響 $\sigma$，伸縮必加<strong>絕對值 $|a|$</strong>；標準化後 $\mu_Z=0,\ \sigma_Z=1$，可跨科比較。</td>
+      </tr>
+      <tr>
+        <td rowspan="2"><strong>二維數據分析</strong></td>
+        <td>相關係數 $r$</td>
+        <td>$r = \dfrac{S_{XY}}{\sqrt{S_{XX}S_{YY}}}$<br>$S_{XY}=\sum x_i y_i - n\mu_X\mu_Y$</td>
+        <td>$-1\le r\le 1$；線性變換只看 $ac$ 正負號；$r=0$ 僅代表無線性相關；<strong>相關 $\ne$ 因果</strong>。</td>
+      </tr>
+      <tr>
+        <td>迴歸直線（最小平方法）</td>
+        <td>$y - \mu_Y = m(x - \mu_X)$<br>$m = \dfrac{S_{XY}}{S_{XX}} = r\dfrac{\sigma_Y}{\sigma_X}$<br>標準化：$z_Y = r\,z_X$</td>
+        <td>必過 $(\mu_X, \mu_Y)$；最小化鉛直殘差平方和 $\mathrm{SSE}=S_{YY}(1-r^2)$；$y$ 對 $x$ 與 $x$ 對 $y$ 兩線交於中心點且 $mm'=r^2$；避免過度外插。</td>
+      </tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><strong>數據分析標準思考鏈：</strong>拿到一維資料先看「中心 ($\mu, \mathrm{Me}$)」再看「離散 ($\sigma, \mathrm{IQR}$)」；拿到二維資料務必先看「散布圖（防非線性與離群值）」$\to$ 算「相關係數 $r$」$\to$ 建立「迴歸直線」$\to$ 檢視「殘差與 $R^2$」並謹慎解讀預測與因果。</li>
+  </ul>
+  <p>到這裡，我們已經學會如何從<strong>已發生的觀測數據</strong>中萃取趨勢、衡量波動並做出線性預測。然而，統計推論之所以能判斷「這些趨勢究竟是真規律還是純屬巧合」，背後離不開機率的理論支撐；而計算機率的起點，就是精準數出所有可能發生的情形數——下一課<strong>〈排列與組合〉</strong>，我們將正式展開系統化計數的訓練，為接下來的二項式定理與機率打下最堅實的地基！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_12_數學歸納法.html">← 上一課：數學歸納法</a>
+  <a href="lesson_14_排列與組合.html">下一課：排列與組合 →</a>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>國中二年級｜第 1 課 乘法公式與多項式</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">國中二年級</a> › 第 1 課</nav>
+
+<header class="lesson">
+  <div class="tag">國中二年級・第 1 課</div>
+  <h1>乘法公式與多項式</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>理解分配律的推廣 $(a+b)(c+d) = ac + ad + bc + bd$，並能從幾何面積拼組與代數展開兩種角度說明其原理。</li>
+    <li>熟練「和的平方」「差的平方」「平方差」三大乘法公式，並能運用於多項式展開、數字速算與反向化簡。</li>
+    <li>掌握乘法公式的進階變形（如已知 $a+b$ 與 $ab$ 求 $a^2+b^2$、$(a-b)^2$）與三項分組打包技巧，並初步銜接三數和平方與立方乘法公式。</li>
+    <li>認識多項式的定義，以及項、係數、次數、常數項與升／降冪排列等基本名詞。</li>
+    <li>熟練多項式的加減運算（合併同類項）、乘法運算（橫式與直式／分離係數法）與除法運算（長除法與分離係數法）。</li>
+    <li>理解多項式的除法原理「被除式 $=$ 除式 $\times$ 商式 $+$ 餘式」（其中餘式為 $0$ 或次數小於除式次數），並能進行反推與驗算。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <p>在進入本課之前，我們會大量用到國中一年級學過的<strong>整數的四則運算</strong>、<strong>指數律與科學記號</strong>，以及<strong>一元一次方程式（代數式化簡）</strong>。請先快速複習以下三個核心規則：</p>
+  <ul>
+    <li><strong>分配律</strong>：對任意數 $a$、$b$、$c$，都有 $a(b+c) = ab + ac$ 與 $(b+c)a = ba + ca$；遇到減法時，也有 $a(b-c) = ab - ac$。</li>
+    <li><strong>指數律</strong>（當 $a \neq 0$ 時）：同底數相乘，指數相加：$a^m \cdot a^n = a^{m+n}$；同底數相除，指數相減：$a^m \div a^n = a^{m-n}$；乘方的乘方，指數相乘：$(a^m)^n = a^{mn}$。</li>
+    <li><strong>去括號變號法則與合併同類項</strong>：括號前面是「$+$」時，可直接去掉括號；括號前面是「$-$」時，去掉括號後，括號內<strong>每一項都要變號</strong>（正變負、負變正）。化簡時，只有「文字符號與次數完全相同」的同類項才能將係數相加減，例如 $3x + 5x = 8x$，但 $3x^2 + 5x$ 不能再合併。</li>
+  </ul>
+</div>
+
+<p>試著在心裡算算看：$198 \times 202$ 是多少？$103^2$ 又是多少？如果直接列直式硬乘，很容易進位出錯；但只要換個角度，把 $198 \times 202$ 看成 $(200-2)(200+2)$，把 $103^2$ 看成 $(100+3)^2$，再借助幾何「長方形面積拼接」的規律，就能在幾秒內心算出 $39996$ 與 $10609$！這正是本課前半部要學的<strong>乘法公式</strong>——把反覆出現的乘法結構整理成固定套路，讓我們算得又快又準。</p>
+
+<p>接著在後半部，我們會把這些算式升級為一套通用的代數語言——<strong>多項式</strong>，有系統地學習如何表示與進行加減乘除四則運算。這套語言是國中二年級與整個代數學習的地基：接下來學「平方根與近似值」的化簡與分母有理化、「畢氏定理」中利用 $c^2 - a^2 = (c+a)(c-a)$ 簡化開根號、下單元的「因式分解」（乘法公式的逆向拆解）與「一元二次方程式」（配方法的核心正是 $(x \pm k)^2$），甚至一路到高中的高次多項式微積分與代數定理，都會持續用到本課建立的功力。</p>
+
+<h2>一、分配律與和、差平方公式</h2>
+
+<p>先從一個簡單的兩位數乘法開始：計算 $12 \times 13$。如果把 $12$ 拆成 $(10 + 2)$、把 $13$ 拆成 $(10 + 3)$，在幾何上就相當於把一塊長為 $10 + 2$、寬為 $10 + 3$ 的長方形土地，橫切一刀、直切一刀，分成四塊小長方形：</p>
+$$12 \times 13 = (10 + 2)(10 + 3) = 10 \times (10 + 3) + 2 \times (10 + 3) = 100 + 30 + 20 + 6 = 156$$
+<p>如果把數字 $10$、$2$、$10$、$3$ 換成任意數 $a$、$b$、$c$、$d$，做法完全一樣！我們先將 $(c+d)$ 暫時看成一個整體 $M$，利用一次分配律得到 $(a+b)M = aM + bM$，再把 $M = c+d$ 帶回去展開一次，就能得出雙括號乘法的通則。</p>
+
+<div class="box thm">
+  <span class="label">公式　分配律的推廣（雙括號展開）</span>
+  <p>對任意數 $a$、$b$、$c$、$d$，恆有：</p>
+  $$(a + b)(c + d) = ac + ad + bc + bd$$
+  <p><strong>口訣記憶</strong>：左括號的每一項，都要分別乘上右括號的每一項，總共會乘出 $2 \times 2 = 4$ 項（先別漏項，再依正負號與同類項化簡）。</p>
+</div>
+
+<svg width="380" height="220" viewBox="0 0 380 220" role="img" aria-label="分配律推廣幾何面積示意圖：長為 a + b、寬為 c + d 的大長方形分成 ac、ad、bc、bd 四塊" xmlns="http://www.w3.org/2000/svg">
+  <rect x="85" y="45" width="150" height="90" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.5"/>
+  <rect x="235" y="45" width="70" height="90" fill="#eef7f4" stroke="#2f5d8a" stroke-width="1.5"/>
+  <rect x="85" y="135" width="150" height="50" fill="#fcf8e6" stroke="#2f5d8a" stroke-width="1.5"/>
+  <rect x="235" y="135" width="70" height="50" fill="#fdf1ec" stroke="#2f5d8a" stroke-width="1.5"/>
+
+  <text x="160" y="95" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2933">ac</text>
+  <text x="270" y="95" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2933">bc</text>
+  <text x="160" y="165" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2933">ad</text>
+  <text x="270" y="165" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2933">bd</text>
+
+  <line x1="85" y1="36" x2="235" y2="36" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="85" y1="32" x2="85" y2="40" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="235" y1="32" x2="235" y2="40" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="235" y1="36" x2="305" y2="36" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="305" y1="32" x2="305" y2="40" stroke="#5f6b7a" stroke-width="1.2"/>
+  <text x="160" y="27" text-anchor="middle" font-size="14" fill="#1f2933">a</text>
+  <text x="270" y="27" text-anchor="middle" font-size="14" fill="#1f2933">b</text>
+
+  <line x1="74" y1="45" x2="74" y2="135" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="70" y1="45" x2="78" y2="45" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="70" y1="135" x2="78" y2="135" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="74" y1="135" x2="74" y2="185" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="70" y1="185" x2="78" y2="185" stroke="#5f6b7a" stroke-width="1.2"/>
+  <text x="58" y="95" text-anchor="middle" font-size="14" fill="#1f2933">c</text>
+  <text x="58" y="165" text-anchor="middle" font-size="14" fill="#1f2933">d</text>
+
+  <text x="195" y="208" text-anchor="middle" font-size="13" font-weight="600" fill="#2f5d8a">總面積 = (a + b)(c + d) = ac + ad + bc + bd</text>
+</svg>
+
+<p>在 $(a+b)(c+d)$ 中，最常出現的特殊情況就是「兩個括號長得一模一樣」的平方運算！只要令 $c = a$、$d = b$，就得到「和的平方」；令 $c = a$、$d = -b$，就得到「差的平方」：</p>
+
+<div class="box thm">
+  <span class="label">公式　和的平方與差的平方公式</span>
+  <p>對任意數 $a$、$b$，恆有：</p>
+  <ul>
+    <li><strong>和的平方公式</strong>：$(a + b)^2 = a^2 + 2ab + b^2$</li>
+    <li><strong>差的平方公式</strong>：$(a - b)^2 = a^2 - 2ab + b^2$</li>
+  </ul>
+  <p><strong>記憶節奏</strong>：「首平方，尾平方，兩倍首尾放中央」（和平方中間為 $+2ab$，差平方中間為 $-2ab$，尾項永遠是 $+b^2$）。</p>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼？　從代數展開與幾何面積看懂中間項 2ab</span>
+  <p><strong>1. 代數角度（分配律逐項展開）</strong>：</p>
+  <p>把平方寫成兩個相同的括號相乘，再用 $(a+b)(c+d)$ 展開，由於乘法具有交換律（$ba = ab$），中間兩項正好可以合併成 $2ab$：</p>
+  $$(a+b)^2 = (a+b)(a+b) = a\cdot a + a\cdot b + b\cdot a + b\cdot b = a^2 + ab + ab + b^2 = a^2 + 2ab + b^2$$
+  $$(a-b)^2 = (a-b)(a-b) = a\cdot a - a\cdot b - b\cdot a + (-b)(-b) = a^2 - ab - ab + b^2 = a^2 - 2ab + b^2$$
+  <p>特別注意：$(-b)(-b) = +b^2$，負負得正，所以差平方的最後一項依然是 $+b^2$！</p>
+  <p><strong>2. 幾何面積角度（當 $a \gt b \gt 0$）</strong>：</p>
+  <ul>
+    <li><strong>和的平方 $(a+b)^2$</strong>（見下左圖）：把邊長為 $a+b$ 的正方形切開，除了左上角的 $a^2$ 與右下角的 $b^2$ 之外，右上角與左下角還各多出<strong>一塊長 $a$、寬 $b$ 的長方形</strong>，合計多了 $2ab$，所以面積是 $a^2 + 2ab + b^2$。</li>
+    <li><strong>差的平方 $(a-b)^2$</strong>（見下右圖）：想從邊長為 $a$ 的大正方形（面積 $a^2$）中留下左上角邊長為 $a-b$ 的正方形，我們必須扣掉「右邊寬 $b$、高 $a$ 的直條（面積 $ab$）」和「底下高 $b$、寬 $a$ 的橫條（面積 $ab$）」。但仔細一看：<strong>右下角那塊邊長 $b$ 的小正方形（面積 $b^2$）同時屬於右條與下條，被重複扣掉了 2 次！</strong>為了把多扣的 1 次還回去，最後必須<strong>補回 $+b^2$</strong>，因此得到 $a^2 - 2ab + b^2$。</li>
+  </ul>
+</div>
+
+<svg width="640" height="260" viewBox="0 0 640 260" role="img" aria-label="和的平方與差的平方幾何面積比較圖" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="hatch-red-s2" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#fdf1ec"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#d9826c" stroke-width="1.6"/>
+    </pattern>
+  </defs>
+
+  <text x="142.5" y="16" text-anchor="middle" font-size="14" font-weight="700" fill="#2f5d8a">和的平方 (a + b)²</text>
+  <rect x="65" y="48" width="110" height="110" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.5"/>
+  <rect x="175" y="48" width="45" height="110" fill="#eef7f4" stroke="#2f5d8a" stroke-width="1.5"/>
+  <rect x="65" y="158" width="110" height="45" fill="#eef7f4" stroke="#2f5d8a" stroke-width="1.5"/>
+  <rect x="175" y="158" width="45" height="45" fill="#fcf8e6" stroke="#2f5d8a" stroke-width="1.5"/>
+
+  <text x="120" y="108" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2933">a²</text>
+  <text x="197.5" y="108" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2933">ab</text>
+  <text x="120" y="185" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2933">ab</text>
+  <text x="197.5" y="185" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2933">b²</text>
+
+  <line x1="65" y1="39" x2="175" y2="39" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="65" y1="35" x2="65" y2="43" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="175" y1="35" x2="175" y2="43" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="175" y1="39" x2="220" y2="39" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="220" y1="35" x2="220" y2="43" stroke="#5f6b7a" stroke-width="1.2"/>
+  <text x="120" y="31" text-anchor="middle" font-size="13" fill="#1f2933">a</text>
+  <text x="197.5" y="31" text-anchor="middle" font-size="13" fill="#1f2933">b</text>
+
+  <line x1="54" y1="48" x2="54" y2="158" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="50" y1="48" x2="58" y2="48" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="50" y1="158" x2="58" y2="158" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="54" y1="158" x2="54" y2="203" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="50" y1="203" x2="58" y2="203" stroke="#5f6b7a" stroke-width="1.2"/>
+  <text x="41" y="108" text-anchor="middle" font-size="13" fill="#1f2933">a</text>
+  <text x="41" y="185" text-anchor="middle" font-size="13" fill="#1f2933">b</text>
+
+  <text x="142.5" y="228" text-anchor="middle" font-size="13" font-weight="600" fill="#2f5d8a">(a + b)² = a² + 2ab + b²</text>
+
+  <text x="437.5" y="16" text-anchor="middle" font-size="14" font-weight="700" fill="#2f5d8a">差的平方 (a − b)²</text>
+  <rect x="360" y="48" width="110" height="110" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.5"/>
+  <rect x="470" y="48" width="45" height="110" fill="url(#hatch-red-s2)" stroke="#2f5d8a" stroke-width="1.5"/>
+  <rect x="360" y="158" width="110" height="45" fill="url(#hatch-red-s2)" stroke="#2f5d8a" stroke-width="1.5"/>
+  <rect x="470" y="158" width="45" height="45" fill="#f5d5c8" stroke="#c05621" stroke-width="1.8" stroke-dasharray="4 2"/>
+
+  <text x="415" y="108" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2933">(a − b)²</text>
+  <text x="492.5" y="185" text-anchor="middle" font-size="14" font-weight="700" fill="#9c4221">b²</text>
+
+  <line x1="360" y1="39" x2="470" y2="39" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="360" y1="35" x2="360" y2="43" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="470" y1="35" x2="470" y2="43" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="470" y1="39" x2="515" y2="39" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="515" y1="35" x2="515" y2="43" stroke="#5f6b7a" stroke-width="1.2"/>
+  <text x="415" y="31" text-anchor="middle" font-size="13" fill="#1f2933">a − b</text>
+  <text x="492.5" y="31" text-anchor="middle" font-size="13" fill="#1f2933">b</text>
+
+  <line x1="349" y1="48" x2="349" y2="158" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="345" y1="48" x2="353" y2="48" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="345" y1="158" x2="353" y2="158" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="349" y1="158" x2="349" y2="203" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="345" y1="203" x2="353" y2="203" stroke="#5f6b7a" stroke-width="1.2"/>
+  <text x="328" y="108" text-anchor="middle" font-size="13" fill="#1f2933">a − b</text>
+  <text x="328" y="185" text-anchor="middle" font-size="13" fill="#1f2933">b</text>
+
+  <line x1="303" y1="48" x2="303" y2="203" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="299" y1="48" x2="307" y2="48" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="299" y1="203" x2="307" y2="203" stroke="#5f6b7a" stroke-width="1.2"/>
+  <text x="291" y="130" text-anchor="middle" font-size="13" fill="#1f2933">a</text>
+
+  <line x1="515" y1="103" x2="528" y2="103" stroke="#5f6b7a" stroke-width="1.2"/>
+  <text x="532" y="107" text-anchor="start" font-size="12" fill="#5f6b7a">右條 = ab</text>
+
+  <line x1="515" y1="181" x2="528" y2="181" stroke="#c05621" stroke-width="1.2"/>
+  <text x="532" y="177" text-anchor="start" font-size="12" font-weight="600" fill="#9c4221">b²</text>
+  <text x="532" y="193" text-anchor="start" font-size="11.5" fill="#9c4221">（重疊兩次）</text>
+
+  <text x="437.5" y="228" text-anchor="middle" font-size="13" font-weight="600" fill="#2f5d8a">(a − b)² = a² − 2ab + b²</text>
+  <text x="437.5" y="247" text-anchor="middle" font-size="11.5" fill="#5f6b7a">（扣右、下兩條 ab，補回重疊的 b²）</text>
+</svg>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見迷思</span>
+  <p>千萬不要以為「括號外面的平方可以直接分配進去」！</p>
+  <p>$(a + b)^2 \neq a^2 + b^2$，$(a - b)^2 \neq a^2 - b^2$。舉個數字驗證就知道：$(3+4)^2 = 7^2 = 49$，但 $3^2 + 4^2 = 9 + 16 = 25$，少了中間的 $2 \times 3 \times 4 = 24$！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基礎）　利用和、差平方公式展開多項式</span>
+  <p>利用和的平方或差的平方公式，展開下列各式：</p>
+  <p>(1) $(2x + 3)^2$　　(2) $(3x - 5)^2$　　(3) $(-x + 4)^2$　　(4) $(-2a - 3b)^2$</p>
+  <details>
+    <summary>看詳解</summary>
+    <div>
+      <p><strong>解題想法</strong>：看到「兩項相加或相減的平方」，先把「首項」與「尾項」用括號框起來，再套用 $(A \pm B)^2 = A^2 \pm 2AB + B^2$。特別注意係數也要一起平方（例如 $(2x)^2 = 4x^2$，不是 $2x^2$）。</p>
+      <p><strong>(1)</strong> 令 $A = 2x$、$B = 3$，套用和的平方公式：</p>
+      $$(2x + 3)^2 = (2x)^2 + 2\cdot (2x)\cdot 3 + 3^2 = 4x^2 + 12x + 9$$
+      <p><strong>(2)</strong> 令 $A = 3x$、$B = 5$，套用差的平方公式：</p>
+      $$(3x - 5)^2 = (3x)^2 - 2\cdot (3x)\cdot 5 + 5^2 = 9x^2 - 30x + 25$$
+      <p><strong>(3)</strong> 首項帶有負號時，有兩種思考角度：</p>
+      <ul>
+        <li><strong>想法一（交換順序成差平方）</strong>：加法有交換律，$-x + 4 = 4 - x$，因此：
+        $$(-x + 4)^2 = (4 - x)^2 = 4^2 - 2\cdot 4\cdot x + x^2 = 16 - 8x + x^2 = x^2 - 8x + 16$$</li>
+        <li><strong>想法二（把 $-x$ 當作 $A$ 套和平方）</strong>：直接令 $A = -x$、$B = 4$：
+        $$(-x + 4)^2 = (-x)^2 + 2\cdot (-x)\cdot 4 + 4^2 = x^2 - 8x + 16$$</li>
+      </ul>
+      <p><strong>(4)</strong> 兩項前面都有負號時，最容易算錯正負號，這裡示範兩種處理負號的視角：</p>
+      <ul>
+        <li><strong>視角一（先提出負號，最推薦！）</strong>：把 $-2a - 3b$ 寫成 $-(2a + 3b)$。因為 $(-1)^2 = 1$，負號平方後直接消失：
+        $$(-2a - 3b)^2 = [-(2a + 3b)]^2 = (-1)^2 (2a + 3b)^2 = (2a + 3b)^2 = (2a)^2 + 2(2a)(3b) + (3b)^2 = 4a^2 + 12ab + 9b^2$$</li>
+        <li><strong>視角二（令 $A = -2a$、$B = 3b$ 套差平方）</strong>：注意「$-3b$」看成「減去 $+3b$」：
+        $$(-2a - 3b)^2 = (-2a)^2 - 2(-2a)(3b) + (3b)^2 = 4a^2 - (-12ab) + 9b^2 = 4a^2 + 12ab + 9b^2$$</li>
+      </ul>
+      <p>兩種視角結果完全相同，但<strong>視角一「先把共有的負號提出來平方變正」</strong>能大幅減少正負號看錯的機會！</p>
+    </div>
+  </details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（中階）　利用和、差平方公式做數字速算</span>
+  <p>利用和的平方或差的平方公式，計算下列各式的值：</p>
+  <p>(1) $103^2$　　(2) $997^2$　　(3) $\left(20\dfrac{1}{4}\right)^2$</p>
+  <details>
+    <summary>看詳解</summary>
+    <div>
+      <p><strong>解題想法</strong>：看到接近整十、整百、整千或帶分數的平方時，先想到「把數字拆成整數 $\pm$ 小數／零頭」，讓 $a^2$ 與 $2ab$ 都能一眼心算出來！</p>
+      <p><strong>(1)</strong> 把 $103$ 拆成 $100 + 3$：</p>
+      $$103^2 = (100 + 3)^2 = 100^2 + 2 \times 100 \times 3 + 3^2 = 10000 + 600 + 9 = 10609$$
+      <p><strong>(2)</strong> $997$ 非常靠近 $1000$，拆成 $1000 - 3$ 會比拆成 $900 + 97$ 好算非常多：</p>
+      $$997^2 = (1000 - 3)^2 = 1000^2 - 2 \times 1000 \times 3 + 3^2 = 1000000 - 6000 + 9 = 994009$$
+      <p><strong>(3)</strong> 把帶分數 $20\dfrac{1}{4}$ 看成「整數 $20$ 加上分數 $\dfrac{1}{4}$」，正好可與 $2ab$ 中的 $2 \times 20$ 約分：</p>
+      $$\left(20\dfrac{1}{4}\right)^2 = \left(20 + \dfrac{1}{4}\right)^2 = 20^2 + 2 \times 20 \times \dfrac{1}{4} + \left(\dfrac{1}{4}\right)^2 = 400 + 10 + \dfrac{1}{16} = 410\dfrac{1}{16}$$
+    </div>
+  </details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（進階）　公式逆用與幾何面積應用</span>
+  <p>(1) 利用和、差平方公式的逆運算，計算 $198^2 + 2 \times 198 \times 2 + 2^2$ 與 $205^2 - 2 \times 205 \times 5 + 5^2$。</p>
+  <p>(2) 有一張邊長為 $x$ 公分的正方形色紙（$x \gt 3$），將一邊增加 $5$ 公分、另一邊減少 $3$ 公分變成一個長方形；另外若將原正方形兩邊都減少 $3$ 公分變成較小正方形，求較小正方形的面積比原正方形少多少平方公分？（用 $x$ 表示，並對照長方形面積 $(x+5)(x-3)$）。</p>
+  <details>
+    <summary>看詳解</summary>
+    <div>
+      <p><strong>(1) 解題想法</strong>：乘法公式就像雙向道路，不但能「從左邊展開到右邊」，看到右邊出現「首平方 $\pm$ 2倍首尾 $+$ 尾平方」的長相時，也能<strong>逆向收合回 $(a \pm b)^2$</strong>！</p>
+      <ul>
+        <li>觀察 $198^2 + 2 \times 198 \times 2 + 2^2$，正好符合 $a^2 + 2ab + b^2$（其中 $a = 198$、$b = 2$）：
+        $$198^2 + 2 \times 198 \times 2 + 2^2 = (198 + 2)^2 = 200^2 = 40000$$</li>
+        <li>觀察 $205^2 - 2 \times 205 \times 5 + 5^2$，正好符合 $a^2 - 2ab + b^2$（其中 $a = 205$、$b = 5$）：
+        $$205^2 - 2 \times 205 \times 5 + 5^2 = (205 - 5)^2 = 200^2 = 40000$$</li>
+      </ul>
+      <p><strong>(2) 解題想法</strong>：先把三個圖形的面積用 $x$ 表示出來，特別注意「少多少」是用<strong>原面積減去較小面積</strong>，且減去多項式時一定要加上括號以免漏變號。</p>
+      <ul>
+        <li>原正方形面積 $= x^2$（平方公分）。</li>
+        <li>兩邊都減少 $3$ 公分後，較小正方形邊長為 $(x - 3)$ 公分（因為 $x \gt 3$，邊長為正），面積為：
+        $$(x - 3)^2 = x^2 - 6x + 9 \text{（平方公分）}$$</li>
+        <li>較小正方形面積比原正方形少：
+        $$x^2 - (x - 3)^2 = x^2 - (x^2 - 6x + 9) = x^2 - x^2 + 6x - 9 = 6x - 9 \text{（平方公分）}$$
+        <small>（幾何直覺對照：從邊長 $x$ 正方形兩邊各剪去寬 $3$ 的長條，共減 $3x + 3x = 6x$，但右下角 $3 \times 3 = 9$ 被重複扣了一次，所以實際只少了 $6x - 9$。）</small></li>
+        <li>再來對照題目中的長方形：一邊為 $(x + 5)$ 公分，另一邊為 $(x - 3)$ 公分，利用分配律展開長方形面積為：
+        $$(x + 5)(x - 3) = x^2 - 3x + 5x - 15 = x^2 + 2x - 15 \text{（平方公分）}$$
+        比較可知：長方形面積比較小正方形多了 $(x^2 + 2x - 15) - (x^2 - 6x + 9) = 8x - 24$ 平方公分；從幾何上看，兩者的寬都是 $(x - 3)$，長則相差 $(x + 5) - (x - 3) = 8$ 公分，多出來的正好是一塊 $8(x - 3) = 8x - 24$ 的長方形！</li>
+      </ul>
+    </div>
+  </details>
+</div>
+
+<h2>二、平方差公式與乘法公式進階應用</h2>
+
+<p>接下來看另一個更神奇的現象：如果兩個括號不是一模一樣，而是「一個相加、一個相減」，例如計算 $102 \times 98 = (100 + 2)(100 - 2)$，或者計算一塊邊長 $a$ 的正方形土地挖掉一塊邊長 $b$ 的小正方形後剩餘的面積 $a^2 - b^2$，展開後會發生什麼事？</p>
+
+<div class="box thm">
+  <span class="label">公式　平方差公式</span>
+  <p>對任意數 $a$、$b$，恆有：</p>
+  $$(a + b)(a - b) = a^2 - b^2$$
+  <p><strong>辨別關鍵</strong>：當兩個括號內有「一項完全相同（$a$ 與 $a$）、另一項互為相反數（$+b$ 與 $-b$）」時，乘積就等於「<strong>相同項的平方</strong>減去<strong>相反項的平方</strong>」。</p>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼？　正負交叉項互相抵銷與剪拼長方形</span>
+  <p><strong>1. 代數角度（分配律展開抵銷）</strong>：</p>
+  $$(a + b)(a - b) = a^2 - ab + ba - b^2 = a^2 - ab + ab - b^2 = a^2 - b^2$$
+  <p>原本應該有 4 項，但中間的 $-ab$ 與 $+ab$ 剛好大小相等、一正一負互為相反數，相加變成 $0$，於是只剩下兩項 $a^2 - b^2$！</p>
+  <p><strong>2. 幾何割補角度（當 $a \gt b \gt 0$）</strong>：</p>
+  <p>如右下方示意圖，從邊長為 $a$ 的大正方形右下角挖掉邊長為 $b$ 的小正方形，剩下的 L 形面積就是 $a^2 - b^2$。如果沿著水平虛線剪開，把左下角寬 $(a - b)$、高 $b$ 的小長方形旋轉 $90^\circ$ 接到右上方，由於兩塊的高剛好都是 $(a - b)$，就能嚴絲合縫地拼成一個長為 $(a + b)$、寬為 $(a - b)$ 的大長方形，面積即為 $(a + b)(a - b)$！</p>
+</div>
+
+<svg width="640" height="240" viewBox="0 0 640 240" role="img" aria-label="平方差公式幾何剪拼示意圖：a² − b² 剪拼重組成 (a + b)(a − b) 的長方形" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow-s3" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#2f5d8a"/>
+    </marker>
+  </defs>
+
+  <rect x="55" y="38" width="150" height="100" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.5"/>
+  <rect x="55" y="138" width="100" height="50" fill="#eef7f4" stroke="#2f5d8a" stroke-width="1.5"/>
+  <rect x="155" y="138" width="50" height="50" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <line x1="55" y1="138" x2="155" y2="138" stroke="#3c8c74" stroke-width="2" stroke-dasharray="5 3"/>
+
+  <text x="130" y="93" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2933">a(a − b)</text>
+  <text x="105" y="168" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2933">b(a − b)</text>
+  <text x="180" y="160" text-anchor="middle" font-size="11.5" fill="#5f6b7a">挖掉</text>
+  <text x="180" y="176" text-anchor="middle" font-size="12" fill="#5f6b7a">b²</text>
+
+  <line x1="55" y1="30" x2="205" y2="30" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="55" y1="26" x2="55" y2="34" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="205" y1="26" x2="205" y2="34" stroke="#5f6b7a" stroke-width="1.2"/>
+  <text x="130" y="21" text-anchor="middle" font-size="13" fill="#1f2933">a</text>
+
+  <line x1="44" y1="38" x2="44" y2="138" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="40" y1="38" x2="48" y2="38" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="40" y1="138" x2="48" y2="138" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="44" y1="138" x2="44" y2="188" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="40" y1="188" x2="48" y2="188" stroke="#5f6b7a" stroke-width="1.2"/>
+  <text x="24" y="92" text-anchor="middle" font-size="13" fill="#1f2933">a − b</text>
+  <text x="24" y="168" text-anchor="middle" font-size="13" fill="#1f2933">b</text>
+
+  <line x1="55" y1="197" x2="155" y2="197" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="55" y1="193" x2="55" y2="201" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="155" y1="193" x2="155" y2="201" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="155" y1="197" x2="205" y2="197" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="205" y1="193" x2="205" y2="201" stroke="#5f6b7a" stroke-width="1.2"/>
+  <text x="105" y="212" text-anchor="middle" font-size="12.5" fill="#1f2933">a − b</text>
+  <text x="180" y="212" text-anchor="middle" font-size="12.5" fill="#1f2933">b</text>
+
+  <text x="130" y="232" text-anchor="middle" font-size="13" font-weight="600" fill="#2f5d8a">剩餘面積 = a² − b²</text>
+
+  <text x="265" y="98" text-anchor="middle" font-size="13" font-weight="600" fill="#2f5d8a">剪拼重組</text>
+  <line x1="230" y1="113" x2="294" y2="113" stroke="#2f5d8a" stroke-width="2" marker-end="url(#arrow-s3)"/>
+
+  <rect x="365" y="63" width="150" height="100" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.5"/>
+  <rect x="515" y="63" width="50" height="100" fill="#eef7f4" stroke="#2f5d8a" stroke-width="1.5"/>
+
+  <text x="440" y="118" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2933">a(a − b)</text>
+  <text x="540" y="108" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2933">b ×</text>
+  <text x="540" y="126" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2933">(a − b)</text>
+
+  <line x1="365" y1="54" x2="515" y2="54" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="365" y1="50" x2="365" y2="58" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="515" y1="50" x2="515" y2="58" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="515" y1="54" x2="565" y2="54" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="565" y1="50" x2="565" y2="58" stroke="#5f6b7a" stroke-width="1.2"/>
+  <text x="440" y="45" text-anchor="middle" font-size="13" fill="#1f2933">a</text>
+  <text x="540" y="45" text-anchor="middle" font-size="13" fill="#1f2933">b</text>
+
+  <line x1="354" y1="63" x2="354" y2="163" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="350" y1="63" x2="358" y2="63" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="350" y1="163" x2="358" y2="163" stroke="#5f6b7a" stroke-width="1.2"/>
+  <text x="334" y="118" text-anchor="middle" font-size="13" fill="#1f2933">a − b</text>
+
+  <line x1="365" y1="175" x2="565" y2="175" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="365" y1="171" x2="365" y2="179" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="565" y1="171" x2="565" y2="179" stroke="#5f6b7a" stroke-width="1.2"/>
+  <text x="465" y="191" text-anchor="middle" font-size="13" fill="#1f2933">a + b</text>
+
+  <text x="465" y="232" text-anchor="middle" font-size="13" font-weight="600" fill="#2f5d8a">長方形面積 = (a + b)(a − b)</text>
+</svg>
+
+<div class="box warn">
+  <span class="label">⚠️ 名稱不要搞混！</span>
+  <p>「<strong>差的平方</strong>」是先相減再平方：$(a - b)^2 = a^2 - 2ab + b^2$（共有 3 項）；</p>
+  <p>「<strong>平方差</strong>」是先平方再相減：$a^2 - b^2 = (a + b)(a - b)$（只有 2 項）。兩者完全不同！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（基礎）　平方差公式展開與數字速算</span>
+  <p>利用平方差公式，展開或計算下列各式：</p>
+  <p>(1) $(5x + 4)(5x - 4)$　　(2) $(-3y + 7)(-3y - 7)$　　(3) $203 \times 197$　　(4) $1005 \times 995 - 1000^2$</p>
+  <details>
+    <summary>看詳解</summary>
+    <div>
+      <p><strong>解題想法</strong>：先找出「符號完全相同的項」當作公式中的 $a$、「符號剛好一正一負的項」當作 $b$，再直接套用 $(a+b)(a-b) = a^2 - b^2$。</p>
+      <p><strong>(1)</strong> $5x$ 同號、$4$ 一正一負，故令 $a = 5x$、$b = 4$：</p>
+      $$(5x + 4)(5x - 4) = (5x)^2 - 4^2 = 25x^2 - 16$$
+      <p><strong>(2)</strong> 注意看清誰同號、誰異號：$-3y$ 在兩個括號裡都是負的（同號！），$7$ 則是 $+7$ 與 $-7$（異號！）。因此令 $a = -3y$、$b = 7$：</p>
+      $$(-3y + 7)(-3y - 7) = (-3y)^2 - 7^2 = 9y^2 - 49$$
+      <p><strong>(3)</strong> $203$ 與 $197$ 的平均數剛好是整百數 $200$，可改寫為 $(200 + 3)(200 - 3)$：</p>
+      $$203 \times 197 = (200 + 3)(200 - 3) = 200^2 - 3^2 = 40000 - 9 = 39991$$
+      <p><strong>(4)</strong> 把 $1005 \times 995$ 改寫為 $(1000 + 5)(1000 - 5)$，後面的 $1000^2$ 就能正好消掉：</p>
+      $$1005 \times 995 - 1000^2 = (1000 + 5)(1000 - 5) - 1000^2 = (1000^2 - 5^2) - 1000^2 = -25$$
+    </div>
+  </details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（中階）　連續平方差「骨牌效應」與分數化簡</span>
+  <p>利用平方差公式，計算下列各式的值：</p>
+  <p>(1) $(2 + 1)(2^2 + 1)(2^4 + 1)(2^8 + 1)$　　(2) $\dfrac{999^2 - 1}{1000}$　　(3) $2025^2 - 2024^2$</p>
+  <details>
+    <summary>看詳解</summary>
+    <div>
+      <p><strong>(1) 解題想法</strong>：括號裡的次方依序是 $2^1, 2^2, 2^4, 2^8$（每次都變成原來的 2 倍），但全都是「$+$」號！這時只要在最前面<strong>乘上一個「點火鑰匙」$(2 - 1)$</strong>（因為 $2 - 1 = 1$，乘上 $1$ 完全不改變原式大小），就會像骨牌一樣一路用平方差連鎖相消！</p>
+      $$\begin{aligned}
+      (2 + 1)(2^2 + 1)(2^4 + 1)(2^8 + 1)
+      &= (2 - 1)(2 + 1)(2^2 + 1)(2^4 + 1)(2^8 + 1) \\
+      &= (2^2 - 1)(2^2 + 1)(2^4 + 1)(2^8 + 1) \\
+      &= (2^4 - 1)(2^4 + 1)(2^8 + 1) \\
+      &= (2^8 - 1)(2^8 + 1) \\
+      &= 2^{16} - 1 \; (= 65536 - 1 = 65535)
+      \end{aligned}$$
+      <p><small>（小提醒：若題目首項是 $(3 + 1)(3^2 + 1)\cdots$，則「點火鑰匙」要乘 $(3 - 1) = 2$，最後別忘記再除以 $2$ 以維持值不變！）</small></p>
+      <p><strong>(2) 解題想法</strong>：把分子的 $1$ 看成 $1^2$，逆用平方差公式 $a^2 - b^2 = (a+b)(a-b)$ 拆開後，就會出現分母 $1000$ 可以約分：</p>
+      $$\dfrac{999^2 - 1}{1000} = \dfrac{999^2 - 1^2}{1000} = \dfrac{(999 + 1)(999 - 1)}{1000} = \dfrac{1000 \times 998}{1000} = 998$$
+      <p><strong>(3) 解題想法</strong>：看到兩個大數的平方相減，立刻逆用平方差公式，兩個相鄰整數的差剛好是 $1$：</p>
+      $$2025^2 - 2024^2 = (2025 + 2024)(2025 - 2024) = 4049 \times 1 = 4049$$
+    </div>
+  </details>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 解題關鍵　和、積與平方和的橋梁</span>
+  <p>在考試中常會遇到「不告訴你 $a$ 和 $b$ 各是多少，只告訴你 $a + b$ 與 $ab$」的題型。這時別急著解出 $a$ 與 $b$，只要把 $a^2 + b^2$ 與 $(a - b)^2$ 改寫成只含 $(a + b)$ 和 $ab$ 的組合即可：</p>
+  <ul>
+    <li>$a^2 + b^2 = (a + b)^2 - 2ab$　（從 $(a+b)^2 = a^2 + 2ab + b^2$ 把 $+2ab$ 移項而來）</li>
+    <li>$a^2 + b^2 = (a - b)^2 + 2ab$　（從 $(a-b)^2 = a^2 - 2ab + b^2$ 把 $-2ab$ 移項而來）</li>
+    <li>$(a - b)^2 = (a + b)^2 - 4ab$　（因為 $a^2 - 2ab + b^2 = (a^2 + 2ab + b^2) - 4ab$，兩者差了 $4ab$）</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（進階）　知和與積，求平方和與差平方</span>
+  <p>已知 $a + b = 7$，$ab = 10$，求下列各式的值：</p>
+  <p>(1) $a^2 + b^2$　　(2) $(a - b)^2$　　(3) $a - b$ 的值　　(4) $a^2 - ab + b^2$</p>
+  <details>
+    <summary>看詳解</summary>
+    <div>
+      <p><strong>解題想法</strong>：題目給了「和」$a+b=7$ 與「積」$ab=10$，卻要求平方相關的式子，先想到把所求式改寫成「$(a+b)$ 與 $ab$ 的組合」。</p>
+      <p><strong>(1)</strong> 利用 $a^2 + b^2 = (a + b)^2 - 2ab$：</p>
+      $$a^2 + b^2 = 7^2 - 2 \times 10 = 49 - 20 = 29$$
+      <p><strong>(2)</strong> 可直接利用上面算出的 $a^2 + b^2 = 29$，或直接用 $(a - b)^2 = (a + b)^2 - 4ab$：</p>
+      $$(a - b)^2 = (a + b)^2 - 4ab = 7^2 - 4 \times 10 = 49 - 40 = 9$$
+      <p>（驗證：$a^2 - 2ab + b^2 = 29 - 2 \times 10 = 9$，結果一致。）</p>
+      <p><strong>(3)</strong> 已知 $(a - b)^2 = 9$，想一想「哪個數的平方會等於 $9$？」除了 $+3$ 之外，<strong>$-3$ 的平方也是 $9$</strong>！因為題目沒有規定 $a \gt b$ 或 $a \lt b$，所以兩個答案都要寫出來：</p>
+      $$a - b = \pm 3$$
+      <p><small>（實際上 $(a, b)$ 可能是 $(5, 2)$ 或 $(2, 5)$，分別對應 $a - b = 3$ 與 $a - b = -3$。）</small></p>
+      <p><strong>(4)</strong> 已經知道 $a^2 + b^2 = 29$ 與 $ab = 10$，把 $a^2 - ab + b^2$ 重新排列組合：</p>
+      $$a^2 - ab + b^2 = (a^2 + b^2) - ab = 29 - 10 = 19$$
+    </div>
+  </details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（進階）　三項分組打包套用乘法公式</span>
+  <p>利用「把共同結構打包成一個大括號」的技巧，展開並化簡下列各式：</p>
+  <p>(1) $(x + y + 2)(x + y - 2)$　　(2) $(x + y - 3)(x - y + 3)$</p>
+  <details>
+    <summary>看詳解</summary>
+    <div>
+      <p><strong>解題想法</strong>：當括號裡變成「三項乘三項」時，直接硬乘會產生 $3 \times 3 = 9$ 項。先仔細觀察兩個括號內<strong>「哪幾項完全同號、哪幾項剛好完全異號」</strong>，再將同號或異號的部分打包成一組，就能瞬間變回熟悉的 $(A+B)(A-B)$！</p>
+      <p><strong>(1)</strong> 觀察兩個括號：$x + y$ 在兩邊都完全一樣，$2$ 則是一正一負。把 $(x + y)$ 打包當作 $A$、$2$ 當作 $B$：</p>
+      $$\begin{aligned}
+      (x + y + 2)(x + y - 2)
+      &= [(x + y) + 2][(x + y) - 2] \\
+      &= (x + y)^2 - 2^2 \quad \text{（先套平方差公式）} \\
+      &= x^2 + 2xy + y^2 - 4 \quad \text{（再展開和的平方公式）}
+      \end{aligned}$$
+      <p><strong>(2)</strong> 觀察符號：$x$ 在兩個括號裡都是正的（同號）；而 $y$ 是 $+y$ 與 $-y$、$3$ 是 $-3$ 與 $+3$，兩者都剛好互為相反數！因此我們在第二個括號把負號提出來，將 $(y - 3)$ 打包成一組：</p>
+      $$\begin{aligned}
+      (x + y - 3)(x - y + 3)
+      &= [x + (y - 3)][x - (y - 3)] \\
+      &= x^2 - (y - 3)^2 \quad \text{（先套平方差公式）} \\
+      &= x^2 - (y^2 - 6y + 9) \quad \text{（展開差平方時務必保留外層括號！）} \\
+      &= x^2 - y^2 + 6y - 9 \quad \text{（去括號變號）}
+      \end{aligned}$$
+      <p><strong>易錯提醒</strong>：最後一步 $-(y^2 - 6y + 9)$ 去括號時，裡面的 $-6y$ 與 $+9$ 都要變號成 $+6y$ 與 $-9$，千萬別漏寫括號直接寫成 $x^2 - y^2 - 6y + 9$！</p>
+    </div>
+  </details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　三數和平方與立方乘法公式（高中／競賽銜接）</span>
+  <p>前面我們熟練了兩個數的平方公式，如果再多加一個數變成「三個數的和平方」，或者把次方從「平方」升到「三次方（立方）」，也能用同樣的「打包」與「分配律」推導出來，這些公式在資優競賽與高中數學極為常見：</p>
+  <ol>
+    <li><strong>三數和的平方公式</strong>：把 $(a + b)$ 打包成一組套用和平方：
+    $$\begin{aligned}
+    (a + b + c)^2 &= [(a + b) + c]^2 = (a + b)^2 + 2(a + b)c + c^2 \\
+    &= a^2 + 2ab + b^2 + 2ac + 2bc + c^2 = a^2 + b^2 + c^2 + 2(ab + bc + ca)
+    \end{aligned}$$</li>
+    <li><strong>和的立方與差的立方公式</strong>：把三次方拆成「一次方 $\times$ 平方」再用分配律展開：
+    $$(a + b)^3 = (a + b)(a^2 + 2ab + b^2) = a^3 + 3a^2b + 3ab^2 + b^3$$
+    $$(a - b)^3 = (a - b)(a^2 - 2ab + b^2) = a^3 - 3a^2b + 3ab^2 - b^3$$
+    <small>（將和立方公式右邊移項整理，還可得到求值常用的變形：$a^3 + b^3 = (a + b)^3 - 3ab(a + b)$。）</small></li>
+    <li><strong>立方和與立方差公式</strong>：將以下兩組括號用分配律展開，中間四項會兩兩抵銷，只留下兩個立方項：
+    $$a^3 + b^3 = (a + b)(a^2 - ab + b^2)$$
+    $$a^3 - b^3 = (a - b)(a^2 + ab + b^2)$$
+    <small>（口訣注意：前面括號符號跟著題目走，後面括號中間項的符號與前面相反，且中間只有 $-ab$ 或 $+ab$，<strong>沒有 $2$</strong>！）</small></li>
+  </ol>
+
+  <p><strong>延伸例題 1</strong>：已知 $a + b + c = 8$，$ab + bc + ca = 19$，求 $a^2 + b^2 + c^2$ 的值。</p>
+  <details>
+    <summary>看詳解</summary>
+    <div>
+      <p><strong>解題想法</strong>：題目出現 $a+b+c$、$ab+bc+ca$ 與 $a^2+b^2+c^2$，正好是「三數和的平方公式」裡的三個主角，直接代公式即可。</p>
+      <p>由 $(a + b + c)^2 = a^2 + b^2 + c^2 + 2(ab + bc + ca)$，代入已知條件：</p>
+      $$8^2 = (a^2 + b^2 + c^2) + 2 \times 19$$
+      $$64 = (a^2 + b^2 + c^2) + 38$$
+      $$a^2 + b^2 + c^2 = 64 - 38 = 26$$
+    </div>
+  </details>
+
+  <p><strong>延伸例題 2</strong>：(1) 已知 $x + y = 5$、$xy = 3$，求 $x^3 + y^3$ 的值。　(2) 計算 $\dfrac{101^3 - 1}{101^2 + 101 + 1}$。</p>
+  <details>
+    <summary>看詳解</summary>
+    <div>
+      <p><strong>(1) 解題想法</strong>：提供兩種常見思路，兩種都相當簡潔：</p>
+      <ul>
+        <li><strong>方法一（利用和立方的移項變形）</strong>：直接套用 $x^3 + y^3 = (x + y)^3 - 3xy(x + y)$：
+        $$x^3 + y^3 = 5^3 - 3 \times 3 \times 5 = 125 - 45 = 80$$</li>
+        <li><strong>方法二（先算 $x^2 + y^2$，再套立方和公式）</strong>：
+        先求 $x^2 + y^2 = (x + y)^2 - 2xy = 5^2 - 2 \times 3 = 19$，再代入立方和公式：
+        $$x^3 + y^3 = (x + y)(x^2 - xy + y^2) = 5 \times (19 - 3) = 5 \times 16 = 80$$</li>
+      </ul>
+      <p><strong>(2) 解題想法</strong>：觀察分子是 $101^3 - 1^3$，分母是 $101^2 + 101 \times 1 + 1^2$，正是立方差公式 $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$（令 $a = 101$、$b = 1$）的結構！</p>
+      $$\dfrac{101^3 - 1}{101^2 + 101 + 1} = \dfrac{101^3 - 1^3}{101^2 + 101\cdot 1 + 1^2} = \dfrac{(101 - 1)(101^2 + 101 + 1)}{101^2 + 101 + 1} = 101 - 1 = 100$$
+    </div>
+  </details>
+</div>
+
+<h2>三、多項式的認識與加減法</h2>
+
+<p>在日常生活中，我們經常會用文字符號來表示未知的數量關係。例如：一枝原子筆 15 元、一個筆記本 40 元，買 $x$ 枝原子筆和 1 個筆記本的總價是 $15x + 40$ 元；一個長為 $(x+3)$ 公分、寬為 $x$ 公分的長方形，它的面積是 $x(x+3) = x^2 + 3x$ 平方公分，周長則是 $2(x+3) + 2x = 4x + 6$ 公分。</p>
+
+<p>像 $15x + 40$、$x^2 + 3x$、$4x + 6$ 這類<strong>由數字與文字符號（如 $x$）經過有限次加、減、乘運算組合而成的代數式</strong>，就稱為 $x$ 的<strong>多項式</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義　多項式的名詞與排列</span>
+  <ul>
+    <li><strong>單項式與多項式</strong>：由數字與未知數 $x$ 的非負整數次方相乘組成的單一式子（例如 $5x^2$、$-3x$、$7$），稱為<strong>單項式</strong>；有限個單項式的和稱為<strong>多項式</strong>，習慣記為 $P(x)$、$A(x)$（或簡記為 $A$、$B$）。</li>
+    <li><strong>項與係數</strong>：將多項式寫成各項相加的形式後，每一個單項式都稱為這個多項式的<strong>項</strong>。注意：「項」必須<strong>連同前面的性質符號（$+$ 或 $-$）</strong>一起看！各項中未知數前面的數字乘數稱為該項的<strong>係數</strong>；不含未知數 $x$ 的項稱為<strong>常數項</strong>。</li>
+    <li><strong>多項式的次數</strong>：先化簡並合併同類項之後，係數不為 $0$ 的最高次項的次數，稱為此多項式的<strong>次數</strong>，記為 $\deg P$。若最高次為 $n$，就稱為「$n$ 次多項式」。</li>
+    <li><strong>常數多項式</strong>：只包含常數項的多項式，分為以下兩種：
+      <ul>
+        <li><strong>零次多項式</strong>：非零的常數（如 $5$、$-3$、$\dfrac{1}{2}$），可視為 $5x^0$，次數為 $0$。</li>
+        <li><strong>零多項式</strong>：就是 $0$ 本身（所有項的係數皆為 $0$），規定<strong>沒有次數</strong>（不討論次數）。</li>
+      </ul>
+    </li>
+    <li><strong>降冪排列與升冪排列</strong>：
+      <ul>
+        <li><strong>降冪排列</strong>：將多項式的各項依未知數次方<strong>由高到低</strong>排列（台灣教科書最常用的標準格式）。</li>
+        <li><strong>升冪排列</strong>：將多項式的各項依未知數次方<strong>由低到高</strong>排列（常數項排在最前面）。</li>
+      </ul>
+    </li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼這些式子不是多項式？</span>
+  <p>多項式只允許對未知數 $x$ 進行「加、減、乘」以及「非負整數次方（$0, 1, 2, 3, \dots$）」。因此，只要出現以下四種情況，就<strong>不是</strong> $x$ 的多項式：</p>
+  <ul>
+    <li>$\dfrac{3}{x}$、$\dfrac{1}{x+2}$：$x$ 出現在<strong>分母</strong>（相當於除以未知數，或負次方 $x^{-1}$）。</li>
+    <li>$\sqrt{x}$：$x$ 出現在<strong>根號內</strong>（相當於非整數次方 $x^{\frac{1}{2}}$）。</li>
+    <li>$|x|$：$x$ 出現在<strong>絕對值符號內</strong>。</li>
+    <li>$2^x$：$x$ 出現在<strong>指數位置</strong>。</li>
+  </ul>
+  <p><strong>常見迷思釐清：</strong>那 $\dfrac{x}{3} + \dfrac{1}{2}$ 是多項式嗎？<strong>是的！</strong>因為 $\dfrac{x}{3} + \dfrac{1}{2} = \dfrac{1}{3}x + \dfrac{1}{2}$，這裡的 $x$ 是在<strong>分子</strong>，分母只是常數 $3$ 和 $2$，代表 $x$ 項的係數是分數 $\dfrac{1}{3}$，完全符合多項式的定義。</p>
+</div>
+
+<p>我們以多項式 $P(x) = -3x^3 + 5x - 7$（完整補齊缺項後為 $-3x^3 + 0x^2 + 5x - 7$）為例，透過下表一次掌握各項的名稱、係數與排列方式：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>項別</th>
+      <th>該項寫法</th>
+      <th>係數</th>
+      <th>次數</th>
+      <th>說明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>三次項</td>
+      <td>$-3x^3$</td>
+      <td>$-3$</td>
+      <td>$3$</td>
+      <td>係數不為 $0$ 的最高次項</td>
+    </tr>
+    <tr>
+      <td>二次項（缺項）</td>
+      <td>$0x^2$</td>
+      <td>$0$</td>
+      <td>（係數為 $0$）</td>
+      <td>式子中沒寫出 $x^2$，代表係數為 $0$</td>
+    </tr>
+    <tr>
+      <td>一次項</td>
+      <td>$+5x$</td>
+      <td>$5$</td>
+      <td>$1$</td>
+      <td>$5x$ 即 $5x^1$，習慣省略 $1$ 次方</td>
+    </tr>
+    <tr>
+      <td>常數項</td>
+      <td>$-7$</td>
+      <td>$-7$</td>
+      <td>$0$</td>
+      <td>性質符號「$-$」必須一起納入</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li><strong>多項式的次數</strong>：$\deg P = 3$，因此 $P(x)$ 是 $x$ 的<strong>三次多項式</strong>。</li>
+  <li><strong>降冪排列</strong>：$-3x^3 + 5x - 7$（次方順序：$3 \to 1 \to 0$）。</li>
+  <li><strong>升冪排列</strong>：$-7 + 5x - 3x^3$（次方順序：$0 \to 1 \to 3$）。</li>
+</ul>
+
+<div class="box def">
+  <span class="label">定義　同類項</span>
+  <p>在多項式中，<strong>文字符號相同，且相同文字的次方也相同</strong>的項，稱為<strong>同類項</strong>。例如 $4x^2$ 與 $-7x^2$ 互為同類項；所有的常數項（如 $5$ 與 $-8$）也互為同類項。只有同類項才能加減合併，合併時只需將「係數相加減」，文字與次方保持不變。</p>
+</div>
+
+<div class="box thm">
+  <span class="label">法則　多項式加減法的兩種方法</span>
+  <ol>
+    <li><strong>橫式去括號合併同類項法</strong>：
+      <ul>
+        <li>括號前面是「$+$」號：直接去掉括號，括號內各項不變號。</li>
+        <li>括號前面是「$-$」號：去掉括號時，<strong>括號內的每一項都必須變號</strong>（$+$ 變 $-$，$-$ 變 $+$），接著再將同類項合併。</li>
+      </ul>
+    </li>
+    <li><strong>直式加減法</strong>：
+      <ul>
+        <li>先將兩個多項式都排成<strong>降冪排列</strong>（或升冪排列）。</li>
+        <li>將同類項上下對齊，<strong>缺項一定要補 $0$（或留空）</strong>，再逐欄將係數相加或相減。</li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8　多項式的判別與名詞認識（基礎）</span>
+  <p>(1) 下列各式中，哪些是 $x$ 的多項式？（請填代號）<br>
+  (A) $\dfrac{2}{3}x^2 - 5$　　(B) $0$　　(C) $\dfrac{5}{x} + 1$　　(D) $\sqrt{x} - 3$　　(E) $|x| + 2$　　(F) $-7$　　(G) $\dfrac{x^2 - 1}{4}$</p>
+  <p>(2) 針對多項式 $5x - 2x^3 + 9 - x^2$，寫出它的次數、降冪排列、升冪排列、$x^2$ 項係數與常數項。</p>
+  <details>
+    <summary>看詳解</summary>
+    <div>
+      <p><strong>想法引導</strong>：看到判別多項式，先檢查 $x$ 有沒有躲在「分母、根號、絕對值、指數」這四個違禁區；看係數時，記得把前面的「$-$」號和隱藏的「$1$」一起抓出來。</p>
+      <p><strong>(1) 逐項檢查：</strong></p>
+      <ul>
+        <li>(A) $\dfrac{2}{3}x^2 - 5$：係數是分數沒關係，$x$ 的次方為非負整數，<strong>是</strong>（二次多項式）。</li>
+        <li>(B) $0$：<strong>是</strong>（零多項式，沒有次數）。</li>
+        <li>(C) $\dfrac{5}{x} + 1$：$x$ 在分母，<strong>不是</strong>。</li>
+        <li>(D) $\sqrt{x} - 3$：$x$ 在根號內，<strong>不是</strong>。</li>
+        <li>(E) $|x| + 2$：$x$ 在絕對值內，<strong>不是</strong>。</li>
+        <li>(F) $-7$：<strong>是</strong>（零次多項式，次數為 $0$）。</li>
+        <li>(G) $\dfrac{x^2 - 1}{4} = \dfrac{1}{4}x^2 - \dfrac{1}{4}$：分母是常數 $4$，$x$ 在分子，<strong>是</strong>（二次多項式）。</li>
+      </ul>
+      <p>故為 $x$ 的多項式者為：<strong>(A)、(B)、(F)、(G)</strong>。</p>
+      <p><strong>(2) 分析 $5x - 2x^3 + 9 - x^2$：</strong></p>
+      <p>先把每一項連同性質符號拆開來看，共有四項：$+5x$、$-2x^3$、$+9$、$-x^2$。</p>
+      <ul>
+        <li><strong>次數</strong>：最高次項為 $-2x^3$，所以次數為 <strong>$3$</strong>（三次多項式）。</li>
+        <li><strong>降冪排列</strong>：次方由高到低為 <strong>$-2x^3 - x^2 + 5x + 9$</strong>。</li>
+        <li><strong>升冪排列</strong>：次方由低到高為 <strong>$9 + 5x - x^2 - 2x^3$</strong>。</li>
+        <li><strong>$x^2$ 項係數</strong>：$-x^2$ 代表 $(-1)x^2$，所以係數為 <strong>$-1$</strong>。</li>
+        <li><strong>常數項</strong>：<strong>$9$</strong>。</li>
+      </ul>
+    </div>
+  </details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9　橫式與直式加減法（基礎）</span>
+  <p>請分別使用「橫式」與「直式」計算下列各式：</p>
+  <p>(1) $(4x^3 - 2x + 7) + (-x^3 + 5x^2 + 2x - 3)$</p>
+  <p>(2) $(3x^2 - 2x + 5) - (x^3 - 4x^2 + 7)$</p>
+  <details>
+    <summary>看詳解</summary>
+    <div>
+      <p><strong>想法引導</strong>：橫式要特別小心括號前的負號（每一項都要變號）；直式一定要先依降冪排列，並把缺項補上 $0$ 對齊，就不會加錯格！</p>
+      <p><strong>(1) $(4x^3 - 2x + 7) + (-x^3 + 5x^2 + 2x - 3)$</strong></p>
+      <p><strong>【橫式計算】</strong>括號前都是 $+$ 號，直接去括號後將同類項合併：</p>
+      $$\begin{aligned}
+      (4x^3 - 2x + 7) + (-x^3 + 5x^2 + 2x - 3)
+      &= 4x^3 - 2x + 7 - x^3 + 5x^2 + 2x - 3 \\
+      &= (4 - 1)x^3 + 5x^2 + (-2 + 2)x + (7 - 3) \\
+      &= 3x^3 + 5x^2 + 4
+      \end{aligned}$$
+      <p><strong>【直式計算】</strong>前式缺 $x^2$ 項，補上 $+0x^2$ 對齊：</p>
+      $$\begin{array}{crrrr}
+      & 4x^3 & +0x^2 & -2x & +7 \\
+      +) & -x^3 & +5x^2 & +2x & -3 \\
+      \hline
+      & 3x^3 & +5x^2 & +0x & +4
+      \end{array}$$
+      <p>結果為 <strong>$3x^3 + 5x^2 + 4$</strong>（係數為 $0$ 的 $0x$ 項習慣省略不寫）。</p>
+
+      <p><strong>(2) $(3x^2 - 2x + 5) - (x^3 - 4x^2 + 7)$</strong></p>
+      <p><strong>【橫式計算】</strong>第二個括號前是 $-$ 號，去括號時括號內每一項都要變號：</p>
+      $$\begin{aligned}
+      (3x^2 - 2x + 5) - (x^3 - 4x^2 + 7)
+      &= 3x^2 - 2x + 5 - x^3 + 4x^2 - 7 \\
+      &= -x^3 + (3 + 4)x^2 - 2x + (5 - 7) \\
+      &= -x^3 + 7x^2 - 2x - 2
+      \end{aligned}$$
+      <p><strong>【直式計算】</strong>被減式缺 $x^3$ 項補 $0x^3$，減式缺 $x$ 項補 $+0x$：</p>
+      $$\begin{array}{crrrr}
+      & 0x^3 & +3x^2 & -2x & +5 \\
+      -) & x^3 & -4x^2 & +0x & +7 \\
+      \hline
+      & -x^3 & +7x^2 & -2x & -2
+      \end{array}$$
+      <p>逐欄核對：$x^3$ 項 $0 - 1 = -1$；$x^2$ 項 $3 - (-4) = 3 + 4 = 7$；$x$ 項 $-2 - 0 = -2$；常數項 $5 - 7 = -2$。故結果為 <strong>$-x^3 + 7x^2 - 2x - 2$</strong>。</p>
+    </div>
+  </details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10　係數倍數與多層括號化簡（中階）</span>
+  <p>已知多項式 $A = 2x^2 - 3x + 1$、$B = -x^2 + 5x - 4$，求：</p>
+  <p>(1) $2A - 3B$</p>
+  <p>(2) 先化簡 $A - [2B - (A - B)]$，再將 $A$、$B$ 代入求出結果。</p>
+  <details>
+    <summary>看詳解</summary>
+    <div>
+      <p><strong>想法引導</strong>：第 (2) 小題看到多層括號時，千萬不要一開始就把 $A$、$B$ 的多項式塞進去算，應該先對符號 $A$、$B$「由內而外」去括號化簡，往往能省下大量計算時間！</p>
+      <p><strong>(1) 求 $2A - 3B$：</strong></p>
+      <p>將 $A$、$B$ 代入，並利用分配律把係數 $2$ 與 $-3$ 乘進去（特別注意 $-3$ 要連同負號一起分配）：</p>
+      $$\begin{aligned}
+      2A - 3B
+      &= 2(2x^2 - 3x + 1) - 3(-x^2 + 5x - 4) \\
+      &= (4x^2 - 6x + 2) + (3x^2 - 15x + 12) \\
+      &= (4 + 3)x^2 + (-6 - 15)x + (2 + 12) \\
+      &= 7x^2 - 21x + 14
+      \end{aligned}$$
+      <p><strong>(2) 先化簡 $A - [2B - (A - B)]$：</strong></p>
+      <p>由內層小括號 $(A - B)$ 開始逐層拆開：</p>
+      $$\begin{aligned}
+      A - [2B - (A - B)]
+      &= A - [2B - A + B] \\
+      &= A - [3B - A] \\
+      &= A - 3B + A \\
+      &= 2A - 3B
+      \end{aligned}$$
+      <p>化簡後剛好就是第 (1) 小題的 $2A - 3B$！因此直接引用第 (1) 小題的計算結果，得 <strong>$7x^2 - 21x + 14$</strong>。</p>
+    </div>
+  </details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11　利用次數與消項條件求未知數（進階）</span>
+  <p>(1) 若多項式 $(a - 2)x^3 + (b + 3)x^2 + (2a - b)x - 5$ 是 $x$ 的一次多項式，求 $a$、$b$ 的值及此一次多項式。</p>
+  <p>(2) 若多項式 $(3x^2 + mx - 4) + (nx^2 - 5x + 6)$ 化簡後為常數多項式，求 $m$、$n$ 的值與化簡後的結果。</p>
+  <details>
+    <summary>看詳解</summary>
+    <div>
+      <p><strong>想法引導</strong>：題目說「是幾次多項式」，代表「比這個次數高的項，係數一定都是 $0$」，而且「該次項的係數必須不為 $0$」；若說「化簡後為常數多項式」，代表所有含有 $x$ 的項（$x^2$ 項、$x$ 項）係數都必須為 $0$。</p>
+      <p><strong>(1) 題目條件：結果為 $x$ 的一次多項式</strong></p>
+      <ul>
+        <li>因為最高次是 $1$ 次，所以 $x^3$ 項與 $x^2$ 項必須消失（係數為 $0$）：
+          $$a - 2 = 0 \implies a = 2$$
+          $$b + 3 = 0 \implies b = -3$$
+        </li>
+        <li>檢查一次項係數是否不為 $0$：
+          $$2a - b = 2(2) - (-3) = 4 + 3 = 7 \neq 0$$
+          符合「一次多項式」的定義！</li>
+        <li>因此 $a = 2$、$b = -3$，此一次多項式為 <strong>$7x - 5$</strong>。</li>
+      </ul>
+      <p><strong>(2) 先合併同類項：</strong></p>
+      $$(3x^2 + mx - 4) + (nx^2 - 5x + 6) = (3 + n)x^2 + (m - 5)x + 2$$
+      <p>因為化簡後為常數多項式，表示 $x^2$ 項與 $x$ 項的係數皆須為 $0$：</p>
+      $$3 + n = 0 \implies n = -3$$
+      $$m - 5 = 0 \implies m = 5$$
+      <p>故 $m = 5$、$n = -3$，化簡後的常數多項式為 <strong>$2$</strong>。</p>
+    </div>
+  </details>
+</div>
+
+<h2>四、多項式的乘法運算</h2>
+
+<p>了解加減法後，我們接著從幾何面積來看多項式的乘法。想像一個寬為 $2x$、長為 $(3x + 5)$ 的長方形，將它垂直切成左、右兩塊：左邊是寬 $2x$、長 $3x$ 的長方形，面積為 $2x \cdot 3x = 6x^2$；右邊是寬 $2x$、長 $5$ 的長方形，面積為 $2x \cdot 5 = 10x$。因此總面積就是 $2x(3x + 5) = 6x^2 + 10x$。</p>
+
+<p>多項式的乘法可以循序漸進拆成三個層次：</p>
+<ul>
+  <li><strong>單項式 $\times$ 單項式</strong>：係數乘係數，未知數的部分利用指數律（同底數相乘，指數相加：$x^m \cdot x^n = x^{m+n}$）。例如：$(-2x^3) \cdot (4x^2) = (-2 \times 4) \cdot x^{3+2} = -8x^5$。</li>
+  <li><strong>單項式 $\times$ 多項式</strong>：利用乘法分配律 $A(B + C) = AB + AC$，將單項式逐一乘進多項式的每一項。</li>
+  <li><strong>多項式 $\times$ 多項式</strong>：反覆使用分配律，把第一個括號的每一項乘上第二個括號的每一項，最後再合併同類項。</li>
+</ul>
+
+<div class="box thm">
+  <span class="label">法則　多項式乘法的三種方法與次數性質</span>
+  <ol>
+    <li><strong>橫式分配律展開法</strong>：依序用分配律展開後合併同類項，適合項數較少的多項式相乘。</li>
+    <li><strong>直式乘法</strong>：先將兩個多項式排成降冪排列（缺項補 $0$），模仿多位數整數的直式乘法逐項乘出部分積，將<strong>同次方項上下對齊</strong>後再相加。</li>
+    <li><strong>分離係數法</strong>：在直式乘法中省去寫出文字符號 $x$，只對齊係數相乘，可大幅加快計算速度。請務必牢記口訣：<strong>「先降冪排列，缺項一定要補 $0$」</strong>，算完總和後再從右到左依序填回常數項、$x$、$x^2$、$x^3 \dots$ 的次方。</li>
+    <li><strong>乘積的次數性質</strong>：若 $A$、$B$ 為兩個非零多項式，次數分別為 $m$ 與 $n$，則兩者最高次項相乘的係數必不為 $0$，因此乘積的次數等於兩者次數之和：
+      $$\deg(A \cdot B) = \deg A + \deg B$$
+    </li>
+  </ol>
+</div>
+
+<div class="box warn">
+  <span class="label">提醒　別把「乘法指數相加」和「加減次方不變」搞混！</span>
+  <p>比較看看：$x^2 + x^2 = 2x^2$（同類項相加，係數相加、次方<strong>不變</strong>），但 $x^2 \cdot x^2 = x^{2+2} = x^4$（單項式相乘，指數<strong>相加</strong>）。做題時要隨時確認眼前是加號還是乘號！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12　橫式乘法展開（基礎）</span>
+  <p>計算下列各式的乘積（以降冪排列作答）：</p>
+  <p>(1) $(-3x^2)\left(2x^3 - 4x + \dfrac{1}{3}\right)$　　(2) $(3x - 4)(2x + 5)$　　(3) $(x - 2)(x^2 + 2x + 4)$</p>
+  <details>
+    <summary>看詳解</summary>
+    <div>
+      <p><strong>想法引導</strong>：單項式乘多項式時，外面的係數連同負號都要分配給括號裡的每一項；兩個多項式相乘，建議前括號的每一項依序乘上後括號，再仔細合併同類項。</p>
+      <p><strong>(1) $(-3x^2)\left(2x^3 - 4x + \dfrac{1}{3}\right)$</strong></p>
+      $$\begin{aligned}
+      (-3x^2)\left(2x^3 - 4x + \dfrac{1}{3}\right)
+      &= (-3x^2)(2x^3) + (-3x^2)(-4x) + (-3x^2)\left(\dfrac{1}{3}\right) \\
+      &= -6x^5 + 12x^3 - x^2
+      \end{aligned}$$
+      <p><strong>(2) $(3x - 4)(2x + 5)$</strong></p>
+      $$\begin{aligned}
+      (3x - 4)(2x + 5)
+      &= 3x(2x + 5) - 4(2x + 5) \\
+      &= 6x^2 + 15x - 8x - 20 \\
+      &= 6x^2 + 7x - 20
+      \end{aligned}$$
+      <p><strong>(3) $(x - 2)(x^2 + 2x + 4)$</strong></p>
+      $$\begin{aligned}
+      (x - 2)(x^2 + 2x + 4)
+      &= x(x^2 + 2x + 4) - 2(x^2 + 2x + 4) \\
+      &= (x^3 + 2x^2 + 4x) - (2x^2 + 4x + 8) \\
+      &= x^3 + (2 - 2)x^2 + (4 - 4)x - 8 \\
+      &= x^3 - 8
+      \end{aligned}$$
+      <p>（小補充：中間的 $x^2$ 項與 $x$ 項剛好抵銷，這正是「立方差公式」$(a - b)(a^2 + ab + b^2) = a^3 - b^3$ 在 $a = x$、$b = 2$ 時的結果！）</p>
+    </div>
+  </details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13　直式乘法與分離係數法（中階）</span>
+  <p>分別用「直式乘法」與「分離係數法」計算 $(2x^3 - 3x + 4)(x^2 - 2x + 1)$。</p>
+  <details>
+    <summary>看詳解</summary>
+    <div>
+      <p><strong>想法引導</strong>：觀察被乘式 $2x^3 - 3x + 4$，發現少了 $x^2$ 項！不管是直式乘法還是分離係數法，<strong>第一步一定要先把缺項補上 $0x^2$（或係數 $0$）</strong>，這樣乘出來的部分積才會整齊對位。</p>
+      <p><strong>【方法一：直式乘法】</strong></p>
+      <p>將被乘式補成 $2x^3 + 0x^2 - 3x + 4$，由右向左依序用 $+1$、$-2x$、$x^2$ 去乘，並向左錯位對齊同次方項：</p>
+      $$\begin{array}{crrrrrr}
+      & & & 2x^3 & +0x^2 & -3x & +4 \\
+      \times & & & & x^2 & -2x & +1 \\
+      \hline
+      & & & 2x^3 & +0x^2 & -3x & +4 \\
+      & & -4x^4 & +0x^3 & +6x^2 & -8x & \\
+      & 2x^5 & +0x^4 & -3x^3 & +4x^2 & & \\
+      \hline
+      & 2x^5 & -4x^4 & -x^3 & +10x^2 & -11x & +4
+      \end{array}$$
+      <p><strong>【方法二：分離係數法】</strong></p>
+      <p>只取出降冪排列後的係數（$x^2$ 項缺項補 $0$）：被乘式係數為 $2,\; 0,\; -3,\; 4$，乘式係數為 $1,\; -2,\; 1$。</p>
+      $$\begin{array}{crrrrrr}
+      & & & 2 & 0 & -3 & 4 \\
+      \times & & & & 1 & -2 & 1 \\
+      \hline
+      & & & 2 & 0 & -3 & 4 \\
+      & & -4 & 0 & 6 & -8 & \\
+      & 2 & 0 & -3 & 4 & & \\
+      \hline
+      & 2 & -4 & -1 & 10 & -11 & 4
+      \end{array}$$
+      <p>算出的係數由右到左分別對應常數項、$x$、$x^2$、$x^3$、$x^4$、$x^5$（或由次數性質知 $\deg = 3 + 2 = 5$，從 $x^5$ 開始往下填），因此乘積為 <strong>$2x^5 - 4x^4 - x^3 + 10x^2 - 11x + 4$</strong>。</p>
+    </div>
+  </details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14　幾何面積與周長的多項式應用（進階）</span>
+  <figure>
+    <svg width="420" height="260" viewBox="0 0 420 260" role="img" aria-label="長為 3x + 4、寬為 2x + 3 的長方形花園，右下角挖去長為 x + 2、寬為 x + 1 的水池，其餘為草地">
+      <rect x="80" y="45" width="260" height="170" fill="#eaf2fb" stroke="#5f6b7a" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <path d="M 80 45 L 340 45 L 340 140 L 230 140 L 230 215 L 80 215 Z" fill="#f6f8f3" stroke="#1f2933" stroke-width="2"/>
+      <rect x="230" y="140" width="110" height="75" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.8" stroke-dasharray="5,4"/>
+      <polyline points="340,140 230,140 230,215" fill="none" stroke="#1f2933" stroke-width="2"/>
+
+      <line x1="80" y1="32" x2="340" y2="32" stroke="#5f6b7a" stroke-width="1.4"/>
+      <line x1="80" y1="27" x2="80" y2="37" stroke="#5f6b7a" stroke-width="1.4"/>
+      <line x1="340" y1="27" x2="340" y2="37" stroke="#5f6b7a" stroke-width="1.4"/>
+      <text x="210" y="23" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2933">3x + 4</text>
+
+      <line x1="65" y1="45" x2="65" y2="215" stroke="#5f6b7a" stroke-width="1.4"/>
+      <line x1="60" y1="45" x2="70" y2="45" stroke="#5f6b7a" stroke-width="1.4"/>
+      <line x1="60" y1="215" x2="70" y2="215" stroke="#5f6b7a" stroke-width="1.4"/>
+      <text x="34" y="135" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2933">2x + 3</text>
+
+      <line x1="230" y1="228" x2="340" y2="228" stroke="#2f5d8a" stroke-width="1.4"/>
+      <line x1="230" y1="223" x2="230" y2="233" stroke="#2f5d8a" stroke-width="1.4"/>
+      <line x1="340" y1="223" x2="340" y2="233" stroke="#2f5d8a" stroke-width="1.4"/>
+      <text x="285" y="248" text-anchor="middle" font-size="14" font-weight="600" fill="#2f5d8a">x + 2</text>
+
+      <line x1="354" y1="140" x2="354" y2="215" stroke="#2f5d8a" stroke-width="1.4"/>
+      <line x1="349" y1="140" x2="359" y2="140" stroke="#2f5d8a" stroke-width="1.4"/>
+      <line x1="349" y1="215" x2="359" y2="215" stroke="#2f5d8a" stroke-width="1.4"/>
+      <text x="387" y="182" text-anchor="middle" font-size="14" font-weight="600" fill="#2f5d8a">x + 1</text>
+
+      <text x="155" y="110" text-anchor="middle" font-size="16" font-weight="700" fill="#3c8c74">草地</text>
+      <text x="285" y="183" text-anchor="middle" font-size="15" font-weight="700" fill="#2f5d8a">水池</text>
+    </svg>
+  </figure>
+  <p>如圖，有一塊長 $(3x + 4)$ 公尺、寬 $(2x + 3)$ 公尺的長方形花園，在右下角開闢一個長 $(x + 2)$ 公尺、寬 $(x + 1)$ 公尺的長方形水池，其餘部分鋪設草皮（已知 $x \gt 0$）。</p>
+  <p>(1) 以 $x$ 的多項式表示草皮的面積（降冪排列）。</p>
+  <p>(2) 以 $x$ 的多項式表示這塊 L 形草皮的外圍總周長。</p>
+  <p>(3) 當 $x = 5$ 時，草皮的實際面積是多少平方公尺？</p>
+  <details>
+    <summary>看詳解</summary>
+    <div>
+      <p><strong>想法引導</strong>：求不規則 L 形面積時，最常用「大長方形面積扣掉右下角水池面積」；求 L 形周長時，可以先觀察凹角邊長向右、向下平移後會不會補回原本的大長方形，再用分段相加互相驗證！</p>
+      <p><strong>(1) 草皮面積 ＝ 大長方形面積 － 水池面積：</strong></p>
+      <ul>
+        <li>大長方形面積：$(3x + 4)(2x + 3) = 6x^2 + 9x + 8x + 12 = 6x^2 + 17x + 12$</li>
+        <li>水池面積：$(x + 2)(x + 1) = x^2 + x + 2x + 2 = x^2 + 3x + 2$</li>
+        <li>兩式相減：
+          $$\begin{aligned}
+          (6x^2 + 17x + 12) - (x^2 + 3x + 2)
+          &= 6x^2 + 17x + 12 - x^2 - 3x - 2 \\
+          &= 5x^2 + 14x + 10
+          \end{aligned}$$
+        </li>
+      </ul>
+      <p>故草皮面積為 <strong>$5x^2 + 14x + 10$</strong> 平方公尺。</p>
+
+      <p><strong>(2) L 形草皮的外圍總周長：</strong></p>
+      <p><strong>【方法一：平移法】</strong>把水池內側的橫邊 $(x+2)$ 向下平移到底邊缺口、豎邊 $(x+1)$ 向右平移到右邊缺口，恰好能補成原本的大長方形！因此 L 形的外圍總周長與大長方形周長相同：</p>
+      $$2\bigl[(3x + 4) + (2x + 3)\bigr] = 2(5x + 7) = 10x + 14$$
+      <p><strong>【方法二：分段相加驗算】</strong>沿外圍順時針繞一圈，共 6 段邊長：</p>
+      <ul>
+        <li>上邊：$(3x + 4)$</li>
+        <li>右上邊：$(2x + 3) - (x + 1) = x + 2$</li>
+        <li>水池上邊：$(x + 2)$</li>
+        <li>水池左邊：$(x + 1)$</li>
+        <li>左下邊：$(3x + 4) - (x + 2) = 2x + 2$</li>
+        <li>左邊：$(2x + 3)$</li>
+      </ul>
+      <p>全部相加：$(3x + 4) + (x + 2) + (x + 2) + (x + 1) + (2x + 2) + (2x + 3) = 10x + 14$。兩種算法結果一致，故外圍總周長為 <strong>$10x + 14$</strong> 公尺。</p>
+
+      <p><strong>(3) 將 $x = 5$ 代入 (1) 的多項式 $5x^2 + 14x + 10$：</strong></p>
+      $$5 \times 5^2 + 14 \times 5 + 10 = 5 \times 25 + 70 + 10 = 125 + 70 + 10 = 205$$
+      <p>（驗算：當 $x = 5$ 時，大長方形長 $19$、寬 $13$，面積 $19 \times 13 = 247$；水池長 $7$、寬 $6$，面積 $7 \times 6 = 42$；相減得 $247 - 42 = 205$，完全正確！）</p>
+      <p>故草皮的實際面積為 <strong>$205$ 平方公尺</strong>。</p>
+    </div>
+  </details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　指定項係數提取與「代入求係數和」技巧</span>
+  <p>在段考或資優題中，常會遇到兩個高次多項式相乘，但題目只問「某一項的係數」或「係數總和」。如果全部展開會非常耗時，此時可以使用以下兩大高頻技巧：</p>
+  <ol>
+    <li><strong>局部配對法（求指定項係數）</strong>：<br>
+      例如求 $(2x^3 - 5x^2 + 3x - 1)(4x^2 + x - 6)$ 展開後 $x^2$ 項的係數。我們不需要全部展開，只要從左右括號各挑一項，讓它們的<strong>次方相加剛好等於 $2$</strong> 即可：
+      <ul>
+        <li>$(-5x^2) \times (-6) = +30x^2$</li>
+        <li>$(3x) \times (x) = +3x^2$</li>
+        <li>$(-1) \times (4x^2) = -4x^2$</li>
+      </ul>
+      把這三組係數加起來：$30 + 3 - 4 = 29$，立刻得出 $x^2$ 項係數為 $29$！
+    </li>
+    <li><strong>代入求值法（求常數項與各項係數和）</strong>：<br>
+      設多項式展開後為 $P(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_2 x^2 + a_1 x + a_0$，利用代入特殊數值 $0$、$1$、$-1$，就能直接把係數「逼」出來：
+      <ul>
+        <li><strong>常數項 $a_0$</strong>：令 $x = 0$，所有含 $x$ 的項都會歸零，得 <strong>$a_0 = P(0)$</strong>。</li>
+        <li><strong>各項係數總和</strong>：令 $x = 1$，因為 $1$ 的任何次方都是 $1$，得 <strong>$P(1) = a_n + a_{n-1} + \dots + a_2 + a_1 + a_0$</strong>。</li>
+        <li><strong>偶次項與奇次項係數和</strong>：令 $x = -1$，偶次方仍是 $+1$，奇次方會變成 $-1$，因此 $P(-1) = \text{偶次項係數和} - \text{奇次項係數和}$（注意：常數項 $a_0 = a_0 x^0$ 的次方為 $0$，視為偶次項）。將 $P(1)$ 與 $P(-1)$ 相加減再除以 $2$，即可得：
+          $$\text{偶次項係數和（含常數項）} = \dfrac{P(1) + P(-1)}{2}$$
+          $$\text{奇次項係數和} = \dfrac{P(1) - P(-1)}{2}$$
+        </li>
+      </ul>
+    </li>
+  </ol>
+
+  <div class="box ex">
+    <span class="label">延伸例題 3　指定項係數與代入求係數和</span>
+    <p>(1) 求 $(3x^3 - 2x^2 + 4x - 5)(x^2 + 3x - 2)$ 展開式中 $x^3$ 項與 $x^2$ 項的係數。</p>
+    <p>(2) 設多項式 $P(x) = (2x - 1)^3(x + 2)^2$，求 $P(x)$ 展開後的各項係數總和、常數項，以及偶次項係數總和（含常數項）。</p>
+    <details>
+      <summary>看詳解</summary>
+      <div>
+        <p><strong>想法引導</strong>：第 (1) 小題只問兩項係數，用「局部配對法」找次方和等於 $3$ 與 $2$ 的組合就好；第 (2) 小題直接把 $x = 1$、$0$、$-1$ 代入尚未展開的 $P(x)$，完全不必把 5 次方乘開！</p>
+        <p><strong>(1) 局部配對法：</strong></p>
+        <ul>
+          <li><strong>找 $x^3$ 項的配對（次方相加 $= 3$）</strong>：
+            <ul>
+              <li>$(3x^3) \times (-2) = -6x^3$</li>
+              <li>$(-2x^2) \times (3x) = -6x^3$</li>
+              <li>$(4x) \times (x^2) = 4x^3$</li>
+            </ul>
+            係數和 $= -6 + (-6) + 4 = -8$，故 $x^3$ 項係數為 <strong>$-8$</strong>。
+          </li>
+          <li><strong>找 $x^2$ 項的配對（次方相加 $= 2$）</strong>：
+            <ul>
+              <li>$(-2x^2) \times (-2) = 4x^2$</li>
+              <li>$(4x) \times (3x) = 12x^2$</li>
+              <li>$(-5) \times (x^2) = -5x^2$</li>
+            </ul>
+            係數和 $= 4 + 12 + (-5) = 11$，故 $x^2$ 項係數為 <strong>$11$</strong>。
+          </li>
+        </ul>
+        <p><strong>(2) 代入求值法（$P(x) = (2x - 1)^3(x + 2)^2$）：</strong></p>
+        <ul>
+          <li><strong>各項係數總和</strong> $= P(1) = (2 \times 1 - 1)^3(1 + 2)^2 = 1^3 \times 3^2 = 1 \times 9 =$ <strong>$9$</strong>。</li>
+          <li><strong>常數項</strong> $= P(0) = (2 \times 0 - 1)^3(0 + 2)^2 = (-1)^3 \times 2^2 = (-1) \times 4 =$ <strong>$-4$</strong>。</li>
+          <li>要求偶次項係數總和，先計算 $P(-1)$：
+            $$P(-1) = \bigl(2 \times (-1) - 1\bigr)^3(-1 + 2)^2 = (-3)^3 \times 1^2 = -27 \times 1 = -27$$
+            代入公式：
+            $$\text{偶次項係數總和（含常數項）} = \dfrac{P(1) + P(-1)}{2} = \dfrac{9 + (-27)}{2} = \dfrac{-18}{2} = -9$$
+          </li>
+        </ul>
+        <p>故各項係數總和為 <strong>$9$</strong>、常數項為 <strong>$-4$</strong>、偶次項係數總和為 <strong>$-9$</strong>。</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<h2>五、多項式的除法與除法原理</h2>
+
+<p>在前面幾節中，我們已經學會了多項式的加、減、乘三種運算。那麼，多項式也能像整數一樣做<strong>除法</strong>嗎？</p>
+<p>先回想小學學過的整數帶餘除法：當我們計算 $23 \div 5$ 時，因為 $23$ 沒辦法被 $5$ 整除，所以會得到商是 $4$、餘數是 $3$，也就是</p>
+$$23 \div 5 = 4 \cdots 3 \quad \Longleftrightarrow \quad 23 = 5 \times 4 + 3 \quad (0 \le 3 \lt 5)$$
+<p>這條等式的意義是：<strong>被除數 $=$ 除數 $\times$ 商數 $+$ 餘數</strong>，而且餘數一定要嚴格小於除數。多項式的除法也完全依循這個精神，只不過把「數的大小比較」換成了「<strong>次數的高低比較</strong>」！我們從最簡單的單項式出發，一層一層往上學。</p>
+
+<h3>1. 第一層：單項式 $\div$ 單項式、多項式 $\div$ 單項式</h3>
+
+<div class="box def">
+  <span class="label">規則　單項式與多項式除以單項式</span>
+  <ol>
+    <li><strong>單項式 $\div$ 單項式：</strong>係數與係數相除，相同底數的冪次則依照指數律「底數不變，指數相減」：
+      $$x^m \div x^n = x^{m-n} \quad (m \ge n,\; x \ne 0)$$
+      <p>例如：$(12x^5) \div (-3x^2) = \dfrac{12}{-3} x^{5-2} = -4x^3$。</p>
+    </li>
+    <li><strong>多項式 $\div$ 單項式：</strong>利用分配律，把被除式的<strong>每一項</strong>分別除以這個單項式，再合併結果：
+      $$\frac{A + B}{C} = \frac{A}{C} + \frac{B}{C} \quad (C \ne 0)$$
+      <p>例如：$(6x^3 - 9x^2) \div 3x = \dfrac{6x^3}{3x} - \dfrac{9x^2}{3x} = 2x^2 - 3x$。</p>
+    </li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">想法提醒　多項式除以單項式常見陷阱</span>
+  <p>用分配律逐項相除時，<strong>每一項都要除以 $C$</strong>，千萬不能只除第一項就忘了後面的項！另外，國中階段要求商式仍為多項式，因此若某一項的次數已經小於除式的次數（無法再除出非負整數次方），那一項就會留下來成為<strong>餘式</strong>。</p>
+</div>
+
+<h3>2. 第二層：多項式 $\div$ 多項式（長除法與分離係數法）</h3>
+
+<p>當除式有兩項以上（例如 $x + 3$ 或 $x^2 - 2$）時，就不能直接逐項相除了，這時就要使用跟整數直式除法幾乎一模一樣的<strong>多項式長除法</strong>；如果想要寫得更快、更省空間，還可以把文字省略，只留下係數來算，稱為<strong>分離係數法</strong>。</p>
+
+<div class="box thm">
+  <span class="label">演算法　多項式長除法步驟</span>
+  <ol>
+    <li><strong>降冪排列、缺項補 $0$：</strong>先把被除式與除式都按同一個未知數的<strong>降冪排列</strong>（次數由高到低），中間如果有缺項，<strong>一定要補 $0$</strong>（例如 $x^2 - 2$ 要看成 $x^2 + 0x - 2$）。</li>
+    <li><strong>決定商項：</strong>用「被除式目前最高次項 $\div$ 除式最高次項」，所得的結果就是商式的這一項。</li>
+    <li><strong>相乘並相減：</strong>將此商項乘以<strong>整個除式</strong>，寫在下方並對齊同類項，接著「<strong>上式減下式</strong>」（務必小心括號與<strong>負負得正</strong>！），消去目前的最高次項後，再把被除式的下一項放下來。</li>
+    <li><strong>判斷何時停止：</strong>重複步驟 2～3，直到餘式為 $0$（代表<strong>整除</strong>），或餘式的次數<strong>嚴格小於</strong>除式的次數為止。</li>
+  </ol>
+</div>
+
+<h3>3. 第三層：多項式的除法原理</h3>
+
+<p>把上面長除法的過程寫成橫式等式，就是整個多項式單元最重要的核心定理——<strong>除法原理</strong>。</p>
+
+<div class="box thm">
+  <span class="label">定理　多項式的除法原理</span>
+  <p>對於任意多項式 $A$（被除式）與非零多項式 $B$（除式），都存在<strong>唯一</strong>的商式 $Q$ 與餘式 $R$，使得</p>
+  $$A = B \cdot Q + R$$
+  <p>其中 $R = 0$（此時稱 $A$ 可以被 $B$ <strong>整除</strong>），或者 $\deg R \lt \deg B$（餘式的次數嚴格小於除式的次數）。</p>
+  <p>若兩邊同除以 $B$，也可以寫成等價的分式形式：</p>
+  $$\frac{A}{B} = Q + \frac{R}{B}$$
+</div>
+
+<div class="box why">
+  <span class="label">為什麼？長除法與除法原理的兩個關鍵問題</span>
+  <ol>
+    <li><strong>為什麼缺項一定要補 $0$？</strong>
+      <p>就像整數 $305$ 中間的十位數是 $0$，如果偷懶少寫那個 $0$，就會變成 $35$，個位和百位全部錯位！多項式的長除法與分離係數法是靠「直行對齊」來讓同類項相加減的，如果缺項不補 $0$，不同次方的項就會對到同一行而算錯。</p>
+    </li>
+    <li><strong>為什麼餘式的次數一定要嚴格小於除式次數（$\deg R \lt \deg B$）？</strong>
+      <p>對比整數除法 $23 \div 5$：如果你寫 $23 = 5 \times 3 + 8$，餘數 $8 \ge 5$，老師一定說「還沒除完」，因為 $8$ 裡面還可以再分出一個 $5$！同理，在多項式除法中，只要餘式 $R$ 的次數還 $\ge$ 除式 $B$ 的次數（$\deg R \ge \deg B$），就代表 $R$ 的最高次項還可以再除以 $B$ 的最高次項，商式還能繼續往下寫，除法就還沒結束！</p>
+    </li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15</span>
+  <p>計算下列各式：</p>
+  <p>(1) $(12x^4 - 8x^3 + 4x^2) \div (-4x^2)$。</p>
+  <p>(2) 用長除法求 $(2x^3 + 5x^2 - 4x + 3) \div (x + 3)$ 的商式與餘式。</p>
+  <details>
+    <summary>看詳解</summary>
+    <div>
+      <p><strong>(1) 想法：</strong>看到除式是單項式 $-4x^2$，先想到用分配律把被除式的每一項分別除以 $-4x^2$，注意負號的變號與指數相減。</p>
+      $$\begin{aligned}
+      (12x^4 - 8x^3 + 4x^2) \div (-4x^2) &= \frac{12x^4}{-4x^2} + \frac{-8x^3}{-4x^2} + \frac{4x^2}{-4x^2} \\
+      &= -3x^{4-2} + 2x^{3-2} - 1 \\
+      &= -3x^2 + 2x - 1
+      \end{aligned}$$
+      <p><em>驗算：</em>$(-4x^2)(-3x^2 + 2x - 1) = 12x^4 - 8x^3 + 4x^2$，正確無誤。</p>
+
+      <p><strong>(2) 想法：</strong>被除式 $2x^3 + 5x^2 - 4x + 3$ 與除式 $x + 3$ 都已經按降冪排列且沒有缺項，可以直接做長除法。每一步都用「目前最高次項 $\div x$」決定商項，減法時特別留意負負得正。</p>
+      $$\begin{array}{rrrrr}
+       & & 2x^2 & -x & -1 \\
+      x + 3\,\big) & \overline{2x^3} & \overline{+5x^2} & \overline{-4x} & \overline{+3} \\
+       & \underline{2x^3} & \underline{+6x^2} & & \\
+       & & -x^2 & -4x & \\
+       & & \underline{-x^2} & \underline{-3x} & \\
+       & & & -x & +3 \\
+       & & & \underline{-x} & \underline{-3} \\
+       & & & & 6
+      \end{array}$$
+      <p><strong>逐步說明：</strong></p>
+      <ul>
+        <li>第一步：$2x^3 \div x = 2x^2$。將 $2x^2(x + 3) = 2x^3 + 6x^2$ 寫在下方，相減得 $5x^2 - 6x^2 = -x^2$，放下 $-4x$。</li>
+        <li>第二步：$(-x^2) \div x = -x$。將 $(-x)(x + 3) = -x^2 - 3x$ 寫在下方，相減得 $(-4x) - (-3x) = -4x + 3x = -x$，放下 $+3$。</li>
+        <li>第三步：$(-x) \div x = -1$。將 $(-1)(x + 3) = -x - 3$ 寫在下方，相減得 $3 - (-3) = 3 + 3 = 6$。</li>
+        <li>因為 $6$ 是常數（$0$ 次），次數小於除式 $x + 3$ 的 $1$ 次，所以停止計算。</li>
+      </ul>
+      <p><strong>答：</strong>(1) $-3x^2 + 2x - 1$；(2) 商式為 $2x^2 - x - 1$，餘式為 $6$。</p>
+    </div>
+  </details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 16</span>
+  <p>求 $(2x^4 - 5x^2 + 3x - 1) \div (x^2 - 2)$ 的商式與餘式，並寫出 $A = B \cdot Q + R$ 的驗算形式。</p>
+  <details>
+    <summary>看詳解</summary>
+    <div>
+      <p><strong>想法：</strong>先檢查有沒有缺項！被除式缺少 $x^3$ 項，必須補成 $2x^4 + 0x^3 - 5x^2 + 3x - 1$；除式缺少 $x$ 項，必須補成 $x^2 + 0x - 2$。下面同時示範「補 $0$ 長除法」與「分離係數法」。</p>
+
+      <p><strong>方法一：補 $0$ 後的多項式長除法</strong></p>
+      $$\begin{array}{rrrrrr}
+       & & & 2x^2 & +0x & -1 \\
+      x^2 + 0x - 2\,\big) & \overline{2x^4} & \overline{+0x^3} & \overline{-5x^2} & \overline{+3x} & \overline{-1} \\
+       & \underline{2x^4} & \underline{+0x^3} & \underline{-4x^2} & & \\
+       & & 0x^3 & -x^2 & +3x & \\
+       & & \underline{0x^3} & \underline{+0x^2} & \underline{+0x} & \\
+       & & & -x^2 & +3x & -1 \\
+       & & & \underline{-x^2} & \underline{+0x} & \underline{+2} \\
+       & & & & 3x & -3
+      \end{array}$$
+
+      <p><strong>方法二：分離係數法（只寫出各次項的係數，缺項處補 $0$）</strong></p>
+      $$\begin{array}{rrrrrr}
+       & & & 2 & 0 & -1 \\
+      1\;\;0\;\;-2\,\big) & \overline{2} & \overline{0} & \overline{-5} & \overline{3} & \overline{-1} \\
+       & \underline{2} & \underline{0} & \underline{-4} & & \\
+       & & 0 & -1 & 3 & \\
+       & & \underline{0} & \underline{0} & \underline{0} & \\
+       & & & -1 & 3 & -1 \\
+       & & & \underline{-1} & \underline{0} & \underline{2} \\
+       & & & & 3 & -3
+      \end{array}$$
+      <p><em>關鍵提醒：</em>第一次相減後，$x^3$ 項的係數剛好變成 $0$，因此在商式的 $x$ 項位置也要寫出 $0$ 佔位，商式係數 <code>2  0  -1</code> 對應的是 $2x^2 + 0x - 1 = 2x^2 - 1$，千萬別誤看成 $2x - 1$！餘式係數 <code>3  -3</code> 對應 $3x - 3$，其次數為 $1$，嚴格小於除式的次數 $2$，計算結束。</p>
+
+      <p><strong>除法原理驗算（$A = B \cdot Q + R$）：</strong></p>
+      $$\begin{aligned}
+      (x^2 - 2)(2x^2 - 1) + (3x - 3) &= (2x^4 - x^2 - 4x^2 + 2) + 3x - 3 \\
+      &= 2x^4 - 5x^2 + 3x - 1
+      \end{aligned}$$
+      <p>與原被除式完全相符！</p>
+      <p><strong>答：</strong>商式為 $2x^2 - 1$，餘式為 $3x - 3$；驗算式為 $2x^4 - 5x^2 + 3x - 1 = (x^2 - 2)(2x^2 - 1) + (3x - 3)$。</p>
+    </div>
+  </details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 17</span>
+  <p>利用多項式的除法原理，解決下列逆向與待定係數問題：</p>
+  <p>(1) 已知多項式 $A$ 除以 $2x - 1$ 得商式為 $x^2 + 3x - 2$，餘式為 $5$，求多項式 $A$。</p>
+  <p>(2) 已知 $2x^3 - 3x^2 - 4x + 2$ 除以多項式 $B$ 得商式為 $2x + 1$，餘式為 $3$，求除式 $B$。</p>
+  <p>(3) 若多項式 $2x^3 - 3x^2 + ax + b$ 能被 $x^2 - x - 2$ 整除，求 $a$、$b$ 的值與商式。</p>
+  <details>
+    <summary>看詳解</summary>
+    <div>
+      <p><strong>(1) 想法：</strong>看到「被除式 $A$、除式 $B$、商式 $Q$、餘式 $R$」，立刻寫出除法原理 $A = B \cdot Q + R$，直接代入展開即可。</p>
+      $$\begin{aligned}
+      A &= (2x - 1)(x^2 + 3x - 2) + 5 \\
+      &= 2x(x^2 + 3x - 2) - 1(x^2 + 3x - 2) + 5 \\
+      &= (2x^3 + 6x^2 - 4x) + (-x^2 - 3x + 2) + 5 \\
+      &= 2x^3 + 5x^2 - 7x + 7
+      \end{aligned}$$
+
+      <p><strong>(2) 想法：</strong>要求的是除式 $B$，先寫出除法原理 $A = B \cdot Q + R$，再把餘式 $R$ 移項到左邊，變成 $A - R = B \cdot Q$，就能用 $(A - R) \div Q$ 求出 $B$！</p>
+      <p>依題意：</p>
+      $$2x^3 - 3x^2 - 4x + 2 = B \cdot (2x + 1) + 3$$
+      <p>移項整理：</p>
+      $$B \cdot (2x + 1) = (2x^3 - 3x^2 - 4x + 2) - 3 = 2x^3 - 3x^2 - 4x - 1$$
+      <p>接著用長除法計算 $(2x^3 - 3x^2 - 4x - 1) \div (2x + 1)$：</p>
+      $$\begin{array}{rrrrr}
+       & & x^2 & -2x & -1 \\
+      2x + 1\,\big) & \overline{2x^3} & \overline{-3x^2} & \overline{-4x} & \overline{-1} \\
+       & \underline{2x^3} & \underline{+x^2} & & \\
+       & & -4x^2 & -4x & \\
+       & & \underline{-4x^2} & \underline{-2x} & \\
+       & & & -2x & -1 \\
+       & & & \underline{-2x} & \underline{-1} \\
+       & & & & 0
+      \end{array}$$
+      <p>得 $B = x^2 - 2x - 1$，且餘式 $3$ 的次數（$0$ 次）嚴格小於 $B$ 的次數（$2$ 次），符合條件。</p>
+
+      <p><strong>(3) 想法：</strong>「整除」代表餘式為 $0$。直接用長除法把 $2x^3 - 3x^2 + ax + b$ 除以 $x^2 - x - 2$，最後得到的餘式一定等於零多項式 $0$（一次項係數與常數項都必須是 $0$）。</p>
+      $$\begin{array}{rrrrr}
+       & & & 2x & -1 \\
+      x^2 - x - 2\,\big) & \overline{2x^3} & \overline{-3x^2} & \overline{+ax} & \overline{+b} \\
+       & \underline{2x^3} & \underline{-2x^2} & \underline{-4x} & \\
+       & & -x^2 & +(a+4)x & +b \\
+       & & \underline{-x^2} & \underline{+x} & \underline{+2} \\
+       & & & (a+3)x & +(b-2)
+      \end{array}$$
+      <p>因為整除，所以餘式 $(a + 3)x + (b - 2) = 0$，因此兩項係數皆為 $0$：</p>
+      $$a + 3 = 0 \implies a = -3, \qquad b - 2 = 0 \implies b = 2$$
+      <p>商式為 $2x - 1$。</p>
+      <p><em>另解檢查：</em>也可假設商式為 $2x + k$，展開 $(x^2 - x - 2)(2x + k) = 2x^3 + (k - 2)x^2 + (-k - 4)x - 2k$，比較 $x^2$ 項係數得 $k - 2 = -3 \implies k = -1$，進而得 $a = -(-1) - 4 = -3$、$b = -2(-1) = 2$，完全一致！</p>
+
+      <p><strong>答：</strong>(1) $A = 2x^3 + 5x^2 - 7x + 7$；(2) $B = x^2 - 2x - 1$；(3) $a = -3$，$b = 2$，商式為 $2x - 1$。</p>
+    </div>
+  </details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 18</span>
+  <p>已知多項式 $P(x)$ 除以 $2x - 3$ 的商式為 $Q(x)$、餘式為 $5$。試問：</p>
+  <p>(1) $P(x)$ 除以 $x - \dfrac{3}{2}$ 的商式與餘式各為何？</p>
+  <p>(2) $P(x)$ 除以 $4x - 6$ 的商式與餘式各為何？</p>
+  <details>
+    <summary>看詳解</summary>
+    <div>
+      <p><strong>想法：</strong>題目沒有給出 $P(x)$ 的具體長相，看到這種「除式做倍數伸縮」的題型，千萬不要自己亂代數字，最穩的方法是寫出<strong>除法原理的乘積結構</strong>，利用乘法結合律把倍數從除式移給商式！</p>
+      <p>由題意，依除法原理可寫成：</p>
+      $$P(x) = (2x - 3)Q(x) + 5$$
+
+      <p><strong>(1) 觀察新除式 $x - \dfrac{3}{2}$ 與原除式 $2x - 3$ 的關係：</strong></p>
+      <p>因為 $2x - 3 = 2\left(x - \dfrac{3}{2}\right)$，代入上式並重新分組：</p>
+      $$\begin{aligned}
+      P(x) &= 2\left(x - \frac{3}{2}\right)Q(x) + 5 \\
+      &= \left(x - \frac{3}{2}\right) \cdot \big[\,2Q(x)\,\big] + 5
+      \end{aligned}$$
+      <p>檢查餘式次數：常數 $5$ 的次數為 $0$，嚴格小於新除式 $x - \dfrac{3}{2}$ 的次數 $1$，所以 $5$ 依然是合法的餘式！由商式與餘式的唯一性，得商式為 $2Q(x)$，餘式為 $5$。</p>
+
+      <p><strong>(2) 觀察新除式 $4x - 6$ 與原除式 $2x - 3$ 的關係：</strong></p>
+      <p>因為 $2x - 3 = \dfrac{1}{2}(4x - 6)$，代入原式並重新分組：</p>
+      $$\begin{aligned}
+      P(x) &= \frac{1}{2}(4x - 6)Q(x) + 5 \\
+      &= (4x - 6) \cdot \left[\,\frac{1}{2}Q(x)\,\right] + 5
+      \end{aligned}$$
+      <p>檢查餘式次數：常數 $5$ 的次數為 $0$，嚴格小於 $4x - 6$ 的次數 $1$，因此餘式仍是 $5$！由唯一性得商式為 $\dfrac{1}{2}Q(x)$，餘式為 $5$。</p>
+
+      <p><strong>小結論：</strong>除式變成原來的 $k$ 倍（$k \ne 0$），因為乘積不變，商式就會變成原來的 $\dfrac{1}{k}$ 倍；而只要餘式次數仍然嚴格小於除式次數，<strong>餘式就完全不會改變</strong>！</p>
+      <p><strong>答：</strong>(1) 商式為 $2Q(x)$，餘式為 $5$；(2) 商式為 $\dfrac{1}{2}Q(x)$，餘式為 $5$。</p>
+    </div>
+  </details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　綜合除法與餘式定理預告（高中銜接）</span>
+  <p>升上高中後，如果遇到除式剛好是首項係數為 $1$ 的一次式 $x - c$（例如 $x - 2$），我們還可以把分離係數法再進化成速度極快的<strong>綜合除法</strong>，並且會學到一個威力強大的<strong>餘式定理</strong>：</p>
+  <ol>
+    <li><strong>綜合除法的精神：</strong>長除法每一步都要做「上式減下式」，容易算錯負號。因為除式是 $x - c$，如果我們直接把減掉 $(-c)\times\text{商項}$ 改成<strong>「加上 $c \times \text{商項}$」</strong>，就可以把整個減法計算全部變成加法，寫起來只剩三行！</li>
+    <li><strong>餘式定理：</strong>根據除法原理，將多項式 $P(x)$ 除以 $x - c$ 可寫成
+      $$P(x) = (x - c)Q(x) + R$$
+      其中 $R$ 是常數（因為次數必須小於 $1$）。如果我們在這條恆等式中直接代入 $x = c$，前面 $(c - c)Q(c)$ 會立刻變成 $0$，於是得到：
+      $$R = P(c)$$
+      也就是說，<strong>想求 $P(x)$ 除以 $x - c$ 的餘式，根本不用除，直接把 $x = c$ 代進 $P(x)$ 算值就對了！</strong>
+    </li>
+  </ol>
+
+  <div class="box ex">
+    <span class="label">延伸例題 4</span>
+    <p>使用綜合除法求 $P(x) = 3x^3 - 5x^2 + 2x - 7$ 除以 $x - 2$ 的商式與餘式，並直接計算 $P(2)$ 互相驗證！</p>
+    <details>
+      <summary>看詳解</summary>
+      <div>
+        <p><strong>做法一：綜合除法（直式加法版）</strong></p>
+        <p>令除式 $x - 2 = 0$ 得 $x = 2$。將被除式係數 <code>3, -5, 2, -7</code> 依序寫在第一行，右邊寫上 <code>| 2</code>（代表每次往右上方乘以 $2$，再直行相加）：</p>
+        <svg width="460" height="190" viewBox="0 0 460 190" role="img" aria-label="多項式 3x³ − 5x² + 2x − 7 除以 x − 2 的綜合除法步驟圖解" style="display:block;max-width:100%;height:auto;margin:10px auto;">
+          <defs>
+            <marker id="syn-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="#2f5d8a"/>
+            </marker>
+            <marker id="down-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="#5f6b7a"/>
+            </marker>
+          </defs>
+          <g font-family="sans-serif" font-size="12" fill="#5f6b7a" text-anchor="middle" dominant-baseline="middle">
+            <text x="90" y="20">x³</text>
+            <text x="165" y="20">x²</text>
+            <text x="240" y="20">x</text>
+            <text x="315" y="20">常數</text>
+            <text x="395" y="20" fill="#2f5d8a" font-weight="600">令 x − 2 = 0</text>
+          </g>
+          <g font-family="sans-serif" font-size="18" font-weight="700" fill="#1f2933" text-anchor="middle" dominant-baseline="middle">
+            <text x="90" y="48">3</text>
+            <text x="165" y="48">−5</text>
+            <text x="240" y="48">2</text>
+            <text x="315" y="48">−7</text>
+            <text x="395" y="48" fill="#2f5d8a">2</text>
+          </g>
+          <path d="M 355 34 L 355 66 L 422 66" fill="none" stroke="#2f5d8a" stroke-width="2"/>
+          <line x1="90" y1="62" x2="90" y2="118" stroke="#5f6b7a" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#down-arrow)"/>
+          <g font-family="sans-serif" font-size="16" font-weight="600" fill="#2f5d8a" text-anchor="middle" dominant-baseline="middle">
+            <text x="165" y="88">+6</text>
+            <text x="240" y="88">+2</text>
+            <text x="315" y="88">+8</text>
+          </g>
+          <line x1="60" y1="110" x2="342" y2="110" stroke="#1f2933" stroke-width="2"/>
+          <line x1="103" y1="127" x2="150" y2="95" stroke="#2f5d8a" stroke-width="1.5" marker-end="url(#syn-arrow)"/>
+          <line x1="178" y1="127" x2="225" y2="95" stroke="#2f5d8a" stroke-width="1.5" marker-end="url(#syn-arrow)"/>
+          <line x1="253" y1="127" x2="300" y2="95" stroke="#2f5d8a" stroke-width="1.5" marker-end="url(#syn-arrow)"/>
+          <g font-family="sans-serif" font-size="11" font-weight="700" fill="#2f5d8a" text-anchor="middle" dominant-baseline="middle">
+            <rect x="115" y="102" width="24" height="16" rx="4" fill="#eaf2fb"/>
+            <text x="127" y="110">×2</text>
+            <rect x="190" y="102" width="24" height="16" rx="4" fill="#eaf2fb"/>
+            <text x="202" y="110">×2</text>
+            <rect x="265" y="102" width="24" height="16" rx="4" fill="#eaf2fb"/>
+            <text x="277" y="110">×2</text>
+          </g>
+          <rect x="295" y="120" width="40" height="28" rx="5" fill="#fcf8e6" stroke="#2f5d8a" stroke-width="1.8"/>
+          <g font-family="sans-serif" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="middle">
+            <text x="90" y="134" fill="#3c8c74">3</text>
+            <text x="165" y="134" fill="#3c8c74">1</text>
+            <text x="240" y="134" fill="#3c8c74">4</text>
+            <text x="315" y="134" fill="#2f5d8a">1</text>
+          </g>
+          <path d="M 75 150 L 75 156 L 255 156 L 255 150" fill="none" stroke="#3c8c74" stroke-width="1.5"/>
+          <g font-family="sans-serif" font-size="13" font-weight="600" text-anchor="middle" dominant-baseline="middle">
+            <text x="165" y="173" fill="#3c8c74">商式係數：3x² + x + 4</text>
+            <text x="315" y="173" fill="#2f5d8a">餘式 = 1</text>
+          </g>
+        </svg>
+        <ul>
+          <li>把首項係數 $3$ 直接拉下來。</li>
+          <li>$3 \times 2 = 6$，與下一行 $-5$ 相加得 $-5 + 6 = 1$。</li>
+          <li>$1 \times 2 = 2$，與下一行 $2$ 相加得 $2 + 2 = 4$。</li>
+          <li>$4 \times 2 = 8$，與最後一行 $-7$ 相加得 $-7 + 8 = 1$。</li>
+        </ul>
+        <p>由此讀出：商式為 $3x^2 + x + 4$，餘式為 $1$。</p>
+
+        <p><strong>做法二：用餘式定理直接計算 $P(2)$ 驗證</strong></p>
+        $$\begin{aligned}
+        P(2) &= 3(2)^3 - 5(2)^2 + 2(2) - 7 \\
+        &= 3(8) - 5(4) + 4 - 7 \\
+        &= 24 - 20 + 4 - 7 = 1
+        \end{aligned}$$
+        <p>算出的 $P(2) = 1$ 和綜合除法的餘式 $1$ 完全相同！</p>
+        <p><strong>答：</strong>商式為 $3x^2 + x + 4$，餘式為 $1$；且 $P(2) = 1$ 驗證無誤。</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤總整理</span>
+  <p>以下整理本課最容易失分的 $7$ 個經典陷阱，考前務必逐條檢查自己有沒有犯過：</p>
+  <ol>
+    <li><strong>和／差平方漏掉中間交叉項 $2ab$</strong>
+      <ul>
+        <li>❌ 錯誤寫法：$(a + b)^2 = a^2 + b^2$，或 $(a - b)^2 = a^2 - b^2$。</li>
+        <li><strong>為什麼錯：</strong>乘積展開有四項（面積圖有兩個邊長為 $a$、$b$ 的長方形），不能只把平方直接分配進括號裡。例如 $(3 + 2)^2 = 25$，但 $3^2 + 2^2 = 13$，兩者差了 $2 \times 3 \times 2 = 12$！</li>
+        <li>✅ 正確做法：$(a + b)^2 = a^2 + 2ab + b^2$；$(a - b)^2 = a^2 - 2ab + b^2$。</li>
+      </ul>
+    </li>
+    <li><strong>平方差與差平方搞混，或符號判斷錯誤</strong>
+      <ul>
+        <li>❌ 錯誤寫法：$(a - b)^2 = a^2 - b^2$；或把 $(-a + b)(-a - b)$ 錯寫成 $-a^2 - b^2$。</li>
+        <li><strong>為什麼錯：</strong>「差平方」$(a-b)^2$ 是先相減再平方；「平方差」$(a+b)(a-b)$ 是兩個括號裡一項<strong>完全相同</strong>、另一項<strong>互為相反數</strong>。在 $(-a + b)(-a - b)$ 中，相同的項是 $-a$，相反的項是 $+b$ 與 $-b$，所以應該寫成 $(-a)^2 - b^2$。</li>
+        <li>✅ 正確做法：$(a - b)^2 = a^2 - 2ab + b^2$；$(-a + b)(-a - b) = (-a)^2 - b^2 = a^2 - b^2$。</li>
+      </ul>
+    </li>
+    <li><strong>誤判多項式，以及漏看項前面的負號</strong>
+      <ul>
+        <li>❌ 錯誤寫法：認為 $\dfrac{3}{x} + 1$、$\sqrt{x}$、$|x|$ 也是多項式；或說 $3x^2 - 5x + 1$ 的一次項係數是 $5$。</li>
+        <li><strong>為什麼錯：</strong>多項式要求未知數 $x$ 只能做非負整數次方，因此 $x$ <strong>絕不能出現在分母、根號內或絕對值內</strong>。另外，每一項的係數必須連同前面的性質符號一起看，$3x^2 - 5x + 1 = 3x^2 + (-5)x + 1$。</li>
+        <li>✅ 正確做法：$\dfrac{3}{x}+1$、$\sqrt{x}$、$|x|$ 皆<strong>不是</strong>多項式；$3x^2 - 5x + 1$ 的一次項是 $-5x$，一次項係數為 $-5$。</li>
+      </ul>
+    </li>
+    <li><strong>零多項式與零次多項式混淆</strong>
+      <ul>
+        <li>❌ 錯誤寫法：以為常數 $0$ 是「$0$ 次多項式」。</li>
+        <li><strong>為什麼錯：</strong>非零常數（例如 $5$、$-3$、$\dfrac{1}{2}$）可以寫成 $5x^0$，才稱為<strong>零次多項式</strong>（次數為 $0$）；而 $0$ 本身稱為<strong>零多項式</strong>，因為 $0 = 0 \cdot x^1 = 0 \cdot x^5$ 無法定義最高次項，所以零多項式<strong>沒有次數</strong>（不討論次數）。</li>
+        <li>✅ 正確做法：非零常數才是零次多項式；$0$ 是零多項式，沒有次數。</li>
+      </ul>
+    </li>
+    <li><strong>多項式減法去括號時，忘記整串都要變號</strong>
+      <ul>
+        <li>❌ 錯誤寫法：$(3x^2 + 2x - 1) - (x^2 - 4x + 5) = 3x^2 + 2x - 1 - x^2 - 4x + 5 = 2x^2 - 2x + 4$。</li>
+        <li><strong>為什麼錯：</strong>括號前面是負號，相當於乘以 $-1$，去括號時只改了第一項 $x^2$，後面兩項 $-4x$ 與 $+5$ 卻忘了變號！</li>
+        <li>✅ 正確做法：整串變號後得 $3x^2 + 2x - 1 - x^2 + 4x - 5 = 2x^2 + 6x - 6$。</li>
+      </ul>
+    </li>
+    <li><strong>分離係數法忘記「先降冪排列」與「缺項補 $0$」</strong>
+      <ul>
+        <li>❌ 錯誤寫法：計算 $(2x^3 - 5x + 1) \div (x - 2)$ 時，直接寫被除式係數為 <code>2  -5  1</code>。</li>
+        <li><strong>為什麼錯：</strong>少了 $x^2$ 項卻沒補 $0$，導致 $-5x$ 跑到 $x^2$ 的位置、常數 $1$ 跑到 $x$ 的位置，整排錯位，算出來的次數與係數全錯。</li>
+        <li>✅ 正確做法：先降冪排列並補齊缺項，寫成 <code>2  0  -5  1</code> 再開始計算。</li>
+      </ul>
+    </li>
+    <li><strong>多項式除法停止過早，或誤把 $\dfrac{R}{B}$ 當成餘式</strong>
+      <ul>
+        <li>❌ 錯誤寫法：計算 $(x^2 + 3x + 5) \div (x + 1)$ 時，做到第一步驟發現剩下 $2x + 5$ 就停手，答餘式為 $2x + 5$；或是寫出 $\dfrac{x^2 + 3x + 5}{x + 1} = (x + 2) + \dfrac{3}{x + 1}$ 後，誤說餘式是 $\dfrac{3}{x + 1}$。</li>
+        <li><strong>為什麼錯：</strong>(1) $2x + 5$ 的次數是 $1$，並沒有嚴格小於除式 $x + 1$ 的次數 $1$，還沒除完！(2) 在分式寫法 $\dfrac{A}{B} = Q + \dfrac{R}{B}$ 中，分子的 $R$ 才是餘式，不是整個分數 $\dfrac{R}{B}$。</li>
+        <li>✅ 正確做法：必須繼續除到餘式次數嚴格小於除式次數（本例為常數 $3$），且餘式是 $3$，不是 $\dfrac{3}{x + 1}$。</li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<h2>六、隨堂練習</h2>
+
+<ol class="practice">
+  <li>
+    利用乘法公式展開並化簡下列各式：
+    <br>(1) $(4x - 3)^2$
+    <br>(2) $(-2x + 5y)^2$
+    <div class="answer-space"></div>
+  </li>
+  <li>
+    利用乘法公式計算下列各式的值：
+    <br>(1) $199 \times 201$
+    <br>(2) $104^2$
+    <div class="answer-space"></div>
+  </li>
+  <li>
+    已知 $a - b = 6$、$ab = 7$，求下列各式的值：
+    <br>(1) $a^2 + b^2$
+    <br>(2) $(a + b)^2$
+    <div class="answer-space"></div>
+  </li>
+  <li>
+    已知多項式 $5x - 7 + 3x^3 - 4x^2$，請回答下列問題：
+    <br>(1) 將此多項式依「降冪排列」寫出。
+    <br>(2) 此多項式是幾次多項式？
+    <br>(3) $x^2$ 項的係數為何？$x^4$ 項的係數為何？常數項為何？
+    <div class="answer-space"></div>
+  </li>
+  <li>
+    已知多項式 $A = 2x^3 - 5x + 4$、$B = -x^3 + 3x^2 - 2x - 1$，求 $3A - 2B$，並依降冪排列表示。
+    <div class="answer-space"></div>
+  </li>
+  <li>
+    計算 $(2x^2 - 3x + 4)(3x - 5)$，並將結果化簡後依降冪排列寫出。
+    <div class="answer-space"></div>
+  </li>
+  <li>
+    用多項式長除法計算 $(4x^3 - 7x + 5) \div (2x + 3)$，並寫出商式與餘式。
+    <div class="answer-space"></div>
+  </li>
+  <li>
+    設多項式 $2x^3 - 5x^2 + x + k$ 能被 $x - 2$ 整除，求常數 $k$ 的值。
+    <div class="answer-space"></div>
+  </li>
+</ol>
+
+<details>
+  <summary>隨堂練習答案與關鍵步驟</summary>
+  <div>
+    <p><strong>第 1 題：</strong></p>
+    <p>(1) 看到「兩數差的平方」，套用 $(a - b)^2 = a^2 - 2ab + b^2$（令 $a = 4x$、$b = 3$）：
+    $$(4x - 3)^2 = (4x)^2 - 2 \cdot (4x) \cdot 3 + 3^2 = 16x^2 - 24x + 9$$</p>
+    <p>(2) 看到 $(-2x + 5y)^2$，可先換位置看成 $(5y - 2x)^2$ 再套用差的平方公式，或直接套用和的平方公式 $(a + b)^2 = a^2 + 2ab + b^2$（令 $a = -2x$、$b = 5y$）：
+    $$(-2x + 5y)^2 = (-2x)^2 + 2 \cdot (-2x) \cdot (5y) + (5y)^2 = 4x^2 - 20xy + 25y^2$$</p>
+    <p><strong>答：</strong>(1) $16x^2 - 24x + 9$　(2) $4x^2 - 20xy + 25y^2$</p>
+
+    <hr>
+
+    <p><strong>第 2 題：</strong></p>
+    <p>(1) 看到 $199$ 與 $201$ 對稱於整百 $200$，改寫為 $(200 - 1)(200 + 1)$，套用平方差公式 $(a - b)(a + b) = a^2 - b^2$：
+    $$199 \times 201 = (200 - 1)(200 + 1) = 200^2 - 1^2 = 40000 - 1 = 39999$$</p>
+    <p>(2) 看到 $104$ 接近整百 $100$，改寫為 $(100 + 4)^2$，套用和的平方公式：
+    $$104^2 = (100 + 4)^2 = 100^2 + 2 \times 100 \times 4 + 4^2 = 10000 + 800 + 16 = 10816$$</p>
+    <p><strong>答：</strong>(1) $39999$　(2) $10816$</p>
+
+    <hr>
+
+    <p><strong>第 3 題：</strong></p>
+    <p>(1) 已知 $a - b$ 與 $ab$，要求 $a^2 + b^2$，先想到把 $(a - b)^2 = a^2 - 2ab + b^2$ 移項整理：
+    $$a^2 + b^2 = (a - b)^2 + 2ab = 6^2 + 2 \times 7 = 36 + 14 = 50$$</p>
+    <p>(2) 要求 $(a + b)^2$，利用 $(a + b)^2 = a^2 + 2ab + b^2$，將 (1) 的結果代入：
+    $$(a + b)^2 = (a^2 + b^2) + 2ab = 50 + 2 \times 7 = 64$$</p>
+    <p>（亦可直接套用關係式 $(a + b)^2 = (a - b)^2 + 4ab = 6^2 + 4 \times 7 = 36 + 28 = 64$。）</p>
+    <p><strong>答：</strong>(1) $50$　(2) $64$</p>
+
+    <hr>
+
+    <p><strong>第 4 題：</strong></p>
+    <p>(1) 依 $x$ 的次方由高到低排列（連同前面的正負號一起移動）：
+    $$3x^3 - 4x^2 + 5x - 7$$</p>
+    <p>(2) 最高次項為 $3x^3$（次數為 $3$），故為<strong>三次多項式</strong>。</p>
+    <p>(3) 係數要包含前面的性質符號：$x^2$ 項係數為 $-4$；原式沒有出現 $x^4$ 項（缺項），故 $x^4$ 項係數為 $0$；常數項為 $-7$。</p>
+    <p><strong>答：</strong>(1) $3x^3 - 4x^2 + 5x - 7$　(2) 三次多項式　(3) $x^2$ 項係數為 $-4$，$x^4$ 項係數為 $0$，常數項為 $-7$</p>
+
+    <hr>
+
+    <p><strong>第 5 題：</strong></p>
+    <p>先將 $A$ 與 $B$ 依降冪補零對齊，分別乘以係數後再相減（注意減法去括號要全體變號）：
+    $$3A = 3(2x^3 + 0x^2 - 5x + 4) = 6x^3 + 0x^2 - 15x + 12$$
+    $$2B = 2(-x^3 + 3x^2 - 2x - 1) = -2x^3 + 6x^2 - 4x - 2$$
+    $$3A - 2B = (6x^3 + 0x^2 - 15x + 12) - (-2x^3 + 6x^2 - 4x - 2)$$
+    $$= (6 + 2)x^3 + (0 - 6)x^2 + (-15 + 4)x + (12 + 2) = 8x^3 - 6x^2 - 11x + 14$$</p>
+    <p><strong>答：</strong>$8x^3 - 6x^2 - 11x + 14$</p>
+
+    <hr>
+
+    <p><strong>第 6 題：</strong></p>
+    <p>利用分配律，將前一個多項式的每一項分別乘以後一個多項式，再合併同類項：
+    $$\begin{aligned}
+    (2x^2 - 3x + 4)(3x - 5) &= 2x^2(3x - 5) - 3x(3x - 5) + 4(3x - 5) \\
+    &= (6x^3 - 10x^2) + (-9x^2 + 15x) + (12x - 20) \\
+    &= 6x^3 + (-10 - 9)x^2 + (15 + 12)x - 20 \\
+    &= 6x^3 - 19x^2 + 27x - 20
+    \end{aligned}$$</p>
+    <p><strong>答：</strong>$6x^3 - 19x^2 + 27x - 20$</p>
+
+    <hr>
+
+    <p><strong>第 7 題：</strong></p>
+    <p>看到被除式 $4x^3 - 7x + 5$ 缺了 $x^2$ 項，第一步務必先補上 $+0x^2$ 再列長除法直式：</p>
+    $$\begin{array}{r|rrrr}
+     & 2x^2 & -3x & +1 & \\
+    2x+3 & \overline{4x^3} & \overline{+0x^2} & \overline{-7x} & \overline{+5} \\
+    & \underline{4x^3} & \underline{+6x^2} & & \\
+    & & -6x^2 & -7x & \\
+    & & \underline{-6x^2} & \underline{-9x} & \\
+    & & & 2x & +5 \\
+    & & & \underline{2x} & \underline{+3} \\
+    & & & & 2
+    \end{array}$$
+    <p><strong>答：</strong>商式為 $2x^2 - 3x + 1$，餘式為 $2$</p>
+
+    <hr>
+
+    <p><strong>第 8 題：</strong></p>
+    <p>「能被 $x - 2$ 整除」代表用長除法除以 $x - 2$ 後，最後的餘式必須為 $0$。列長除法計算如下：</p>
+    $$\begin{array}{r|rrrr}
+     & 2x^2 & -x & -1 & \\
+    x-2 & \overline{2x^3} & \overline{-5x^2} & \overline{+x} & \overline{+k} \\
+    & \underline{2x^3} & \underline{-4x^2} & & \\
+    & & -x^2 & +x & \\
+    & & \underline{-x^2} & \underline{+2x} & \\
+    & & & -x & +k \\
+    & & & \underline{-x} & \underline{+2} \\
+    & & & & k-2
+    \end{array}$$
+    <p>因為整除，餘式 $k - 2 = 0$，解得 $k = 2$。</p>
+    <p><strong>答：</strong>$k = 2$</p>
+  </div>
+</details>
+
+<h2>七、課後習題</h2>
+
+<h3>基礎題</h3>
+<ol class="practice">
+  <li>
+    利用乘法公式展開或計算下列各式：
+    <br>(1) $(3x + 7)^2$
+    <br>(2) $(5a - 2b)(5a + 2b)$
+    <br>(3) $298^2$
+    <div class="answer-space"></div>
+  </li>
+  <li>
+    (1) 下列代數式中，哪些是 $x$ 的多項式？
+    <br>甲：$4x^2 - \dfrac{1}{3}x + 5$　　乙：$\dfrac{2}{x} + 3$　　丙：$|x| - 7$　　丁：$-9$　　戊：$\dfrac{x^3 - 6}{2}$
+    <br>(2) 針對多項式 $-x^3 + \dfrac{2}{5}x^2 - 8$，寫出它的次數、$x^2$ 項係數、$x$ 項係數與常數項。
+    <div class="answer-space"></div>
+  </li>
+  <li>
+    化簡多項式：$5x^2 - \left[3x - \left(2x^2 - 4x + 1\right) + 6\right] - (x^2 - 7)$，並依降冪排列寫出。
+    <div class="answer-space"></div>
+  </li>
+  <li>
+    計算並化簡下列各式（結果請依降冪排列）：
+    <br>(1) $-3x(2x^2 - 5x + 4)$
+    <br>(2) $(3x - 2)(4x^2 + x - 5)$
+    <div class="answer-space"></div>
+  </li>
+  <li>
+    用多項式長除法計算 $(6x^3 + 7x^2 - 15x + 7) \div (3x - 1)$，並寫出商式與餘式。
+    <div class="answer-space"></div>
+  </li>
+</ol>
+
+<h3>進階題</h3>
+<ol class="practice" start="6">
+  <li>
+    利用乘法公式化簡或展開下列各式：
+    <br>(1) $(3 + 1)(3^2 + 1)(3^4 + 1)(3^8 + 1)$（結果以 $3$ 的次方表示即可）
+    <br>(2) $(2x - y + 5)(2x + y - 5)$
+    <div class="answer-space"></div>
+  </li>
+  <li>
+    有一塊長方形花圃，長為 $(3x + 5)$ 公尺、寬為 $(2x + 3)$ 公尺。今在花圃內部開闢兩條互相垂直的等寬步道（一條平行於長、一條平行於寬），步道寬度皆為 $2$ 公尺（其中 $x \gt 0$）。
+    <br>(1) 請用含 $x$ 的多項式表示扣掉步道後剩餘花圃的面積（依降冪排列）。
+    <br>(2) 當 $x = 4$ 時，剩餘花圃的面積是多少平方公尺？
+    <div class="answer-space"></div>
+  </li>
+  <li>
+    已知多項式 $x^4 + 2x^3 + ax + b$ 能被 $x^2 - 1$ 整除，求常數 $a$ 與 $b$ 的值。
+    <div class="answer-space"></div>
+  </li>
+  <li>
+    設多項式 $P(x)$ 除以 $3x + 6$ 的商式為 $Q(x)$，餘式為 $7$。請利用除法原理，分別求 $P(x)$ 除以 $x + 2$ 及除以 $6x + 12$ 時的商式與餘式。
+    <div class="answer-space"></div>
+  </li>
+</ol>
+
+<h3>挑戰題</h3>
+<ol class="practice" start="10">
+  <li>
+    已知 $x + \dfrac{1}{x} = 5$，求下列各式的值：
+    <br>(1) $x^2 + \dfrac{1}{x^2}$
+    <br>(2) $\left(x - \dfrac{1}{x}\right)^2$
+    <br>(3) $x^4 + \dfrac{1}{x^4}$
+    <div class="answer-space"></div>
+  </li>
+  <li>
+    設多項式 $f(x) = (2x^2 - 3x + 2)(x^3 + 4x^2 - 2x + 5)$，請不須將全式展開，直接求出：
+    <br>(1) $f(x)$ 展開化簡後，$x^3$ 項的係數為何？
+    <br>(2) $f(x)$ 展開化簡後，所有各項係數的總和為何？（提示：思考代入什麼數值，能讓每一項的 $x^n$ 都變成 $1$）
+    <div class="answer-space"></div>
+  </li>
+  <li>
+    設多項式 $A = (x^2 - 2x + 3)(2x + 1) + (4x - 5)$，請不須先展開 $A$，直接利用除法原理求出：
+    <br>(1) $A$ 除以 $x^2 - 2x + 3$ 時的商式與餘式。
+    <br>(2) $A$ 除以 $2x + 1$ 時的商式與餘式。
+    <div class="answer-space"></div>
+  </li>
+</ol>
+
+<details>
+  <summary>課後習題答案與詳解</summary>
+  <div>
+    <p><strong>【基礎題】</strong></p>
+
+    <p><strong>第 1 題：</strong></p>
+    <p>(1) 套用和的平方公式 $(a + b)^2 = a^2 + 2ab + b^2$：
+    $$(3x + 7)^2 = (3x)^2 + 2 \cdot (3x) \cdot 7 + 7^2 = 9x^2 + 42x + 49$$</p>
+    <p>(2) 套用平方差公式 $(a - b)(a + b) = a^2 - b^2$：
+    $$(5a - 2b)(5a + 2b) = (5a)^2 - (2b)^2 = 25a^2 - 4b^2$$</p>
+    <p>(3) 看到 $298$ 很接近 $300$，改寫為 $(300 - 2)^2$ 再用差的平方公式：
+    $$298^2 = (300 - 2)^2 = 300^2 - 2 \times 300 \times 2 + 2^2 = 90000 - 1200 + 4 = 88804$$</p>
+    <p><strong>答：</strong>(1) $9x^2 + 42x + 49$　(2) $25a^2 - 4b^2$　(3) $88804$</p>
+
+    <hr>
+
+    <p><strong>第 2 題：</strong></p>
+    <p>(1) 判斷標準：未知數 $x$ 只能有非負整數次方，不可出現在分母、根號內或絕對值內。</p>
+    <ul>
+      <li>甲：$4x^2 - \dfrac{1}{3}x + 5$，係數為分數仍是多項式，<strong>是</strong>。</li>
+      <li>乙：$\dfrac{2}{x} + 3$，$x$ 在分母，<strong>不是</strong>。</li>
+      <li>丙：$|x| - 7$，$x$ 在絕對值內，<strong>不是</strong>。</li>
+      <li>丁：$-9$，屬於常數多項式（零次多項式），<strong>是</strong>。</li>
+      <li>戊：$\dfrac{x^3 - 6}{2} = \dfrac{1}{2}x^3 - 3$，分母是常數 $2$ 而非 $x$，<strong>是</strong>。</li>
+    </ul>
+    <p>(2) 觀察 $-x^3 + \dfrac{2}{5}x^2 - 8$：最高次項為 $-x^3$，故次數為 $3$；$x^2$ 項係數為 $\dfrac{2}{5}$；缺乏 $x$ 項，故 $x$ 項係數為 $0$；常數項為 $-8$。</p>
+    <p><strong>答：</strong>(1) 甲、丁、戊　(2) 次數為 $3$，$x^2$ 項係數為 $\dfrac{2}{5}$，$x$ 項係數為 $0$，常數項為 $-8$</p>
+
+    <hr>
+
+    <p><strong>第 3 題：</strong></p>
+    <p>多層括號化簡原則：由內而外逐層去括號，括號前為「$-$」號時，括號內每一項都要變號：
+    $$\begin{aligned}
+    &\quad 5x^2 - \left[3x - (2x^2 - 4x + 1) + 6\right] - (x^2 - 7) \\
+    &= 5x^2 - \left[3x - 2x^2 + 4x - 1 + 6\right] - x^2 + 7 \\
+    &= 5x^2 - \left[-2x^2 + 7x + 5\right] - x^2 + 7 \\
+    &= 5x^2 + 2x^2 - 7x - 5 - x^2 + 7 \\
+    &= (5 + 2 - 1)x^2 - 7x + (-5 + 7) = 6x^2 - 7x + 2
+    \end{aligned}$$</p>
+    <p><strong>答：</strong>$6x^2 - 7x + 2$</p>
+
+    <hr>
+
+    <p><strong>第 4 題：</strong></p>
+    <p>(1) 單項式乘以多項式，依分配律逐項相乘並注意正負號與指數相加：
+    $$-3x(2x^2 - 5x + 4) = (-3x)(2x^2) + (-3x)(-5x) + (-3x)(4) = -6x^3 + 15x^2 - 12x$$</p>
+    <p>(2) 兩多項式相乘，展開後合併同類項：
+    $$\begin{aligned}
+    (3x - 2)(4x^2 + x - 5) &= 3x(4x^2 + x - 5) - 2(4x^2 + x - 5) \\
+    &= (12x^3 + 3x^2 - 15x) + (-8x^2 - 2x + 10) \\
+    &= 12x^3 - 5x^2 - 17x + 10
+    \end{aligned}$$</p>
+    <p><strong>答：</strong>(1) $-6x^3 + 15x^2 - 12x$　(2) $12x^3 - 5x^2 - 17x + 10$</p>
+
+    <hr>
+
+    <p><strong>第 5 題：</strong></p>
+    <p>被除式與除式皆無缺項且已降冪排列，直接列長除法直式：</p>
+    $$\begin{array}{r|rrrr}
+     & 2x^2 & +3x & -4 & \\
+    3x-1 & \overline{6x^3} & \overline{+7x^2} & \overline{-15x} & \overline{+7} \\
+    & \underline{6x^3} & \underline{-2x^2} & & \\
+    & & 9x^2 & -15x & \\
+    & & \underline{9x^2} & \underline{-3x} & \\
+    & & & -12x & +7 \\
+    & & & \underline{-12x} & \underline{+4} \\
+    & & & & 3
+    \end{array}$$
+    <p><strong>答：</strong>商式為 $2x^2 + 3x - 4$，餘式為 $3$</p>
+
+    <hr>
+
+    <p><strong>【進階題】</strong></p>
+
+    <p><strong>第 6 題：</strong></p>
+    <p>(1) 看到連串的 $(3^k + 1)$，先想到平方差公式！因為前面缺 $(3 - 1)$，所以把整個式子乘以 $\dfrac{3 - 1}{3 - 1} = \dfrac{3 - 1}{2}$ 來啟動連鎖反應：
+    $$\begin{aligned}
+    (3 + 1)(3^2 + 1)(3^4 + 1)(3^8 + 1) &= \dfrac{(3 - 1)(3 + 1)(3^2 + 1)(3^4 + 1)(3^8 + 1)}{2} \\
+    &= \dfrac{(3^2 - 1)(3^2 + 1)(3^4 + 1)(3^8 + 1)}{2} \\
+    &= \dfrac{(3^4 - 1)(3^4 + 1)(3^8 + 1)}{2} \\
+    &= \dfrac{(3^8 - 1)(3^8 + 1)}{2} = \dfrac{3^{16} - 1}{2}
+    \end{aligned}$$</p>
+    <p>(2) 觀察兩括號的三項：$2x$ 與 $2x$ 同號，而 $-y$ 與 $+y$ 異號、$+5$ 與 $-5$ 異號，因此把異號的部分括在一起形成「$A - B$」與「$A + B$」：
+    $$\begin{aligned}
+    (2x - y + 5)(2x + y - 5) &= \left[2x - (y - 5)\right]\left[2x + (y - 5)\right] \\
+    &= (2x)^2 - (y - 5)^2 \\
+    &= 4x^2 - (y^2 - 10y + 25) = 4x^2 - y^2 + 10y - 25
+    \end{aligned}$$</p>
+    <p><strong>答：</strong>(1) $\dfrac{3^{16} - 1}{2}$　(2) $4x^2 - y^2 + 10y - 25$</p>
+
+    <hr>
+
+    <p><strong>第 7 題：</strong></p>
+    <p>(1) 遇到十字形步道問題，先想到「平移集中法」：把兩條步道分別移到花圃的邊緣，剩餘花圃會拼成一個完整的長方形，其長為 $(3x + 5) - 2 = 3x + 3$ 公尺，寬為 $(2x + 3) - 2 = 2x + 1$ 公尺。</p>
+    <p>因此剩餘花圃面積為：
+    $$(3x + 3)(2x + 1) = 6x^2 + 3x + 6x + 3 = 6x^2 + 9x + 3 \text{（平方公尺）}$$</p>
+    <p>(2) 將 $x = 4$ 代入面積多項式：
+    $$6(4)^2 + 9(4) + 3 = 6 \times 16 + 36 + 3 = 96 + 36 + 3 = 135 \text{（平方公尺）}$$</p>
+    <p><strong>答：</strong>(1) $6x^2 + 9x + 3$ 平方公尺　(2) $135$ 平方公尺</p>
+
+    <hr>
+
+    <p><strong>第 8 題：</strong></p>
+    <p>被除式缺 $x^2$ 項，除式缺 $x$ 項，兩邊都要補零對齊後再做長除法：</p>
+    $$\begin{array}{r|rrrrr}
+     & x^2 & +2x & +1 & & \\
+    x^2+0x-1 & \overline{x^4} & \overline{+2x^3} & \overline{+0x^2} & \overline{+ax} & \overline{+b} \\
+    & \underline{x^4} & \underline{+0x^3} & \underline{-x^2} & & \\
+    & & 2x^3 & +x^2 & +ax & \\
+    & & \underline{2x^3} & \underline{+0x^2} & \underline{-2x} & \\
+    & & & x^2 & +(a+2)x & +b \\
+    & & & \underline{x^2} & \underline{+0x} & \underline{-1} \\
+    & & & & (a+2)x & +(b+1)
+    \end{array}$$
+    <p>因為整除，餘式 $(a + 2)x + (b + 1)$ 必為零多項式，故各係數皆為 $0$：
+    $$a + 2 = 0 \implies a = -2, \qquad b + 1 = 0 \implies b = -1$$</p>
+    <p><strong>答：</strong>$a = -2$，$b = -1$</p>
+
+    <hr>
+
+    <p><strong>第 9 題：</strong></p>
+    <p>由題意寫出除法原理：$P(x) = (3x + 6) \cdot Q(x) + 7$。</p>
+    <p>(1) 改寫除式為 $(x + 2)$：因為 $3x + 6 = 3(x + 2)$，代入得
+    $$P(x) = 3(x + 2) \cdot Q(x) + 7 = (x + 2) \cdot \left[3Q(x)\right] + 7$$
+    檢查餘式 $7$ 的次數為 $0$，小於除式 $x + 2$ 的次數 $1$，符合規定！故商式為 $3Q(x)$，餘式仍為 $7$。</p>
+    <p>(2) 改寫除式為 $(6x + 12)$：因為 $6x + 12 = 2(3x + 6)$，即 $3x + 6 = \dfrac{1}{2}(6x + 12)$，代入得
+    $$P(x) = \dfrac{1}{2}(6x + 12) \cdot Q(x) + 7 = (6x + 12) \cdot \left[\dfrac{1}{2}Q(x)\right] + 7$$
+    檢查餘式 $7$ 的次數為 $0$，小於除式 $6x + 12$ 的次數 $1$，故商式為 $\dfrac{1}{2}Q(x)$，餘式仍為 $7$。</p>
+    <p>（切記：除式倍數改變時，只會調整商式，餘式只要次數仍小於除式就保持不變！）</p>
+    <p><strong>答：</strong>除以 $x + 2$ 時，商式為 $3Q(x)$、餘式為 $7$；除以 $6x + 12$ 時，商式為 $\dfrac{1}{2}Q(x)$、餘式為 $7$</p>
+
+    <hr>
+
+    <p><strong>【挑戰題】</strong></p>
+
+    <p><strong>第 10 題：</strong></p>
+    <p>(1) 看到 $x + \dfrac{1}{x}$，先想到它們的乘積 $x \cdot \dfrac{1}{x} = 1$ 是常數！將 $x + \dfrac{1}{x} = 5$ 兩邊同時平方：
+    $$\left(x + \dfrac{1}{x}\right)^2 = x^2 + 2 \cdot x \cdot \dfrac{1}{x} + \dfrac{1}{x^2} = x^2 + 2 + \dfrac{1}{x^2} = 25 \implies x^2 + \dfrac{1}{x^2} = 25 - 2 = 23$$</p>
+    <p>(2) 展開 $\left(x - \dfrac{1}{x}\right)^2$ 並代入 (1) 的結果：
+    $$\left(x - \dfrac{1}{x}\right)^2 = x^2 - 2 \cdot x \cdot \dfrac{1}{x} + \dfrac{1}{x^2} = \left(x^2 + \dfrac{1}{x^2}\right) - 2 = 23 - 2 = 21$$</p>
+    <p>(3) 再將 $x^2 + \dfrac{1}{x^2} = 23$ 兩邊同時平方，即可得到四次方和：
+    $$\left(x^2 + \dfrac{1}{x^2}\right)^2 = x^4 + 2 \cdot x^2 \cdot \dfrac{1}{x^2} + \dfrac{1}{x^4} = x^4 + 2 + \dfrac{1}{x^4} = 23^2 = 529 \implies x^4 + \dfrac{1}{x^4} = 529 - 2 = 527$$</p>
+    <p><strong>答：</strong>(1) $23$　(2) $21$　(3) $527$</p>
+
+    <hr>
+
+    <p><strong>第 11 題：</strong></p>
+    <p>(1) 不須全部展開，只挑選相乘後次方剛好是 $x^3$ 的配對即可：</p>
+    <ul>
+      <li>$2x^2$ 配 $-2x$：$(2x^2)(-2x) = -4x^3$</li>
+      <li>$-3x$ 配 $4x^2$：$(-3x)(4x^2) = -12x^3$</li>
+      <li>$2$ 配 $x^3$：$2 \cdot x^3 = 2x^3$</li>
+    </ul>
+    <p>將這三項合併得 $(-4 - 12 + 2)x^3 = -14x^3$，故 $x^3$ 項的係數為 $-14$。</p>
+    <p>(2) 要求所有各項係數總和，因為 $1^n = 1$，所以只要將 $x = 1$ 代入 $f(x)$，就會留下所有係數相加！
+    $$f(1) = \left(2(1)^2 - 3(1) + 2\right)\left(1^3 + 4(1)^2 - 2(1) + 5\right) = (2 - 3 + 2)(1 + 4 - 2 + 5) = 1 \times 8 = 8$$</p>
+    <p><strong>答：</strong>(1) $-14$　(2) $8$</p>
+
+    <hr>
+
+    <p><strong>第 12 題：</strong></p>
+    <p>(1) 觀察 $A = (x^2 - 2x + 3)(2x + 1) + (4x - 5)$。若除式為二次式 $x^2 - 2x + 3$，檢查後方的 $(4x - 5)$ 次數為 $1$，確實嚴格小於除式次數 $2$！故完全符合除法原理 $A = B \cdot Q + R$ 的格式，直接讀出商式為 $2x + 1$，餘式為 $4x - 5$。</p>
+    <p>(2) 若除式改為一次式 $2x + 1$，則後方的 $(4x - 5)$ 次數為 $1$，<strong>沒有小於</strong>除式的次數 $1$，因此不能直接當作餘式，必須把 $(4x - 5)$ 再除以 $(2x + 1)$：</p>
+    $$4x - 5 = 2(2x + 1) - 7$$
+    <p>將上式代回 $A$ 並提出公因式 $(2x + 1)$：
+    $$\begin{aligned}
+    A &= (2x + 1)(x^2 - 2x + 3) + 2(2x + 1) - 7 \\
+    &= (2x + 1)\left[(x^2 - 2x + 3) + 2\right] - 7 \\
+    &= (2x + 1)(x^2 - 2x + 5) - 7
+    \end{aligned}$$
+    檢查最後的常數 $-7$ 次數為 $0$，小於除式 $2x + 1$ 的次數 $1$，故商式為 $x^2 - 2x + 5$，餘式為 $-7$。</p>
+    <p><strong>答：</strong>(1) 商式為 $2x + 1$，餘式為 $4x - 5$　(2) 商式為 $x^2 - 2x + 5$，餘式為 $-7$</p>
+  </div>
+</details>
+
+<h2>八、重點整理</h2>
+
+<div class="box tip">
+  <span class="label">📌 本課核心重點總整理</span>
+
+  <p><strong>一、核心乘法公式總表</strong></p>
+  <table>
+    <thead>
+      <tr>
+        <th>公式名稱</th>
+        <th>標準公式</th>
+        <th>常見變形／使用時機</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>分配律展開</td>
+        <td>$(a+b)(c+d) = ac + ad + bc + bd$</td>
+        <td>所有多項式展開的根本原理；括號內有負號時要連同符號一起乘。</td>
+      </tr>
+      <tr>
+        <td>和的平方公式</td>
+        <td>$(a+b)^2 = a^2 + 2ab + b^2$</td>
+        <td>切記中間有 $+2ab$，不可漏寫成 $a^2+b^2$；常用於 $104^2 = (100+4)^2$ 等速算。</td>
+      </tr>
+      <tr>
+        <td>差的平方公式</td>
+        <td>$(a-b)^2 = a^2 - 2ab + b^2$</td>
+        <td>末項為 $+b^2$（負負得正）；常用於 $298^2 = (300-2)^2$ 等速算。</td>
+      </tr>
+      <tr>
+        <td>平方差公式</td>
+        <td>$(a+b)(a-b) = a^2 - b^2$</td>
+        <td>兩數「和與差」相乘，交叉項互消；常用於 $199 \times 201$ 及分組三項相乘。</td>
+      </tr>
+      <tr>
+        <td>平方和與和差轉換</td>
+        <td>$a^2+b^2 = (a+b)^2 - 2ab = (a-b)^2 + 2ab$</td>
+        <td>已知 $a \pm b$ 與 $ab$ 求平方和，或結合 $(a+b)^2 - (a-b)^2 = 4ab$ 求值。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p><strong>二、多項式概念與四則運算心法表</strong></p>
+  <table>
+    <thead>
+      <tr>
+        <th>主題／運算</th>
+        <th>核心法則</th>
+        <th>必檢細節</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>多項式判別與名詞</td>
+        <td>未知數只能有非負整數次方；以最高次項次數定為幾次多項式。</td>
+        <td>未知數不可在分母、根號或絕對值內；常數（非零）為零次多項式；係數須含正負號。</td>
+      </tr>
+      <tr>
+        <td>降冪排列與缺項補零</td>
+        <td>依未知數次方由高到低排列；缺項係數視為 $0$。</td>
+        <td>做直式加減與長除法前，務必先降冪排列並把缺項補 $+0x^k$ 對齊。</td>
+      </tr>
+      <tr>
+        <td>多項式加減法</td>
+        <td>去括號後合併同類項（同次方項係數相加減）。</td>
+        <td>括號前若是「$-$」號，括號內每一項都要變號，最常錯在第二項以後忘記變號。</td>
+      </tr>
+      <tr>
+        <td>多項式乘法</td>
+        <td>利用分配律逐項相乘，指數相加，再合併同類項。</td>
+        <td>若只問特定項係數，只須挑出相乘次方符合的配對；各項係數總和可代 $x=1$。</td>
+      </tr>
+      <tr>
+        <td>長除法與除法原理</td>
+        <td>$A = B \cdot Q + R$（被除式 $=$ 除式 $\times$ 商式 $+$ 餘式）。</td>
+        <td>除到餘式為 $0$ 或「餘式次數 $\lt$ 除式次數」才停止；整除表示餘式為 $0$。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p><strong>三、本單元知識脈絡圖</strong></p>
+  <svg width="680" height="210" viewBox="0 0 680 210" role="img" aria-label="第 1 課乘法公式與多項式知識脈絡圖">
+    <defs>
+      <marker id="arrow5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+      </marker>
+    </defs>
+
+    <rect x="12" y="60" width="116" height="90" rx="10" fill="#f6f8f3" stroke="#3c8c74" stroke-width="1.6"/>
+    <text x="70" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2933">國一先備基礎</text>
+    <text x="70" y="112" text-anchor="middle" font-size="11.5" fill="#5f6b7a">分配律</text>
+    <text x="70" y="132" text-anchor="middle" font-size="11.5" fill="#5f6b7a">指數律・去括號</text>
+
+    <path d="M 128 105 L 146 105 L 146 56 L 164 56" fill="none" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arrow5)"/>
+    <path d="M 128 105 L 146 105 L 146 154 L 164 154" fill="none" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arrow5)"/>
+
+    <rect x="166" y="18" width="172" height="76" rx="10" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.6"/>
+    <text x="252" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#2f5d8a">三大乘法公式</text>
+    <text x="252" y="62" text-anchor="middle" font-size="11.5" fill="#1f2933">和平方・差平方</text>
+    <text x="252" y="80" text-anchor="middle" font-size="11.5" fill="#5f6b7a">平方差（速算與變形）</text>
+
+    <rect x="166" y="116" width="172" height="76" rx="10" fill="#f3eefb" stroke="#2f5d8a" stroke-width="1.6"/>
+    <text x="252" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#2f5d8a">多項式概念與運算</text>
+    <text x="252" y="160" text-anchor="middle" font-size="11.5" fill="#1f2933">降冪排列・缺項補零</text>
+    <text x="252" y="178" text-anchor="middle" font-size="11.5" fill="#5f6b7a">加、減、乘、長除法</text>
+
+    <path d="M 338 56 L 356 56 L 356 94 L 374 94" fill="none" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arrow5)"/>
+    <path d="M 338 154 L 356 154 L 356 116 L 374 116" fill="none" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arrow5)"/>
+
+    <rect x="376" y="58" width="136" height="94" rx="10" fill="#fcf8e6" stroke="#2f5d8a" stroke-width="1.8"/>
+    <text x="444" y="82" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2933">除法原理</text>
+    <text x="444" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#2f5d8a">A = B × Q + R</text>
+    <text x="444" y="130" text-anchor="middle" font-size="11" fill="#5f6b7a">R 次數小於 B 次數</text>
+
+    <line x1="512" y1="105" x2="544" y2="105" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arrow5)"/>
+
+    <rect x="546" y="38" width="122" height="134" rx="10" fill="#eef7f4" stroke="#3c8c74" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <text x="607" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#3c8c74">後續單元銜接</text>
+    <text x="607" y="90" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f2933">第 2 課 平方根</text>
+    <text x="607" y="114" text-anchor="middle" font-size="11.5" fill="#1f2933">因式分解</text>
+    <text x="607" y="136" text-anchor="middle" font-size="11.5" fill="#1f2933">一元二次方程式</text>
+    <text x="607" y="158" text-anchor="middle" font-size="10.5" fill="#5f6b7a">（逆向思考的起點）</text>
+  </svg>
+
+  <p>恭喜你完成國中二年級第一課的學習！乘法公式與多項式四則運算是整個國中代數最核心的基本功，只要牢記「看清結構再下筆、減法變號要徹底、長除法缺項必補零」，面對各種幾何應用與進階變形題都能游刃有餘。在本課中，我們學會了如何把一個數或代數式「平方」與展開，而下一課《平方根與近似值》就要把這個問題反過來問：當我們已經知道正方形的面積時，該如何求出它的邊長？</p>
+</div>
+
+<footer class="lesson">
+  <span></span>
+  <a href="lesson_2_平方根與近似值.html">下一課：平方根與近似值 →</a>
+</footer>
+</div>
+</body>
+</html>

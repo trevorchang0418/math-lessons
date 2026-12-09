@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中一年級｜第 9 課 多項式函數的圖形</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">高中一年級</a> › 第 9 課</nav>
+
+<header class="lesson">
+  <div class="tag">高中一年級・第 9 課</div>
+  <h1>多項式函數的圖形</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>能把多項式看成函數 $y=f(x)$，說出次數、領導係數、常數項的意義，並正確求值。</li>
+    <li>會用配方法把二次函數化成 $y=a(x-h)^2+k$，求出頂點、對稱軸、開口方向與最大最小值。</li>
+    <li>理解多項式函數圖形的共同特徵：定義域為全體實數、圖形連續且光滑、沒有漸近線。</li>
+    <li>能由<strong>次數的奇偶</strong>與<strong>領導係數的正負</strong>判斷圖形兩端的走向（端點行為）。</li>
+    <li>理解因式定理與圖形的關係：$x$ 截距就是實根；重根的次數決定圖形在該點「穿越」或「相切」。</li>
+    <li>能把圖形特徵與方程式、不等式連結起來，為下一課〈多項式不等式〉鋪路。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li><strong>多項式的運算</strong>（第 7 課〈多項式的運算與除法原理〉）：多項式的加、減、乘；乘法展開時「每一項都要乘到」。</li>
+    <li><strong>除法原理與餘式定理</strong>（第 7 課）：$f(x)=q(x)(x-a)+f(a)$，所以 $f(a)$ 就是除以 $x-a$ 的餘數；$f(a)=0\iff (x-a)\mid f(x)$（因式定理）。</li>
+    <li><strong>乘法公式</strong>（國中）：$(x\pm h)^2=x^2\pm 2hx+h^2$；平方差 $x^2-h^2=(x-h)(x+h)$。</li>
+    <li><strong>直角坐標平面</strong>（國中）：點 $(x,y)$ 的畫法；一次函數 $y=ax+b$ 的圖形是直線，$a$ 是斜率、$b$ 是 $y$ 截距。</li>
+    <li><strong>二次函數</strong>（國中）：$y=ax^2$ 的圖形是拋物線，$a\gt 0$ 開口向上、$a\lt 0$ 開口向下。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 這一課在學什麼、為什麼要學</span>
+  <p>第 7 課我們把多項式當成「算式」：會展開、會做除法、會用餘式定理求餘數。但數學裡的多項式還有另一個身分——<strong>函數</strong>。給定一個 $x$，多項式就算出唯一的 $y=f(x)$；把所有點 $(x,f(x))$ 畫在坐標平面上，就得到一條曲線。這條曲線長什麼樣子、在哪裡穿過 $x$ 軸、兩端往哪裡跑，往往比一串係數更能讓人一眼看懂多項式的行為。</p>
+  <p>為什麼要畫圖？因為很多問題的本質是「比較大小」與「找交點」：什麼時候 $f(x)\gt 0$？方程式 $f(x)=0$ 有幾個實根？兩個多項式誰大誰小？這些問題用代數算很費力，用圖形看卻一目了然。這一課先建立「看圖」的能力：一次與二次函數的完整分析、多項式圖形的共同特徵、端點行為、以及根與圖形的關係。下一課〈多項式不等式〉就會把這些圖形特徵直接拿來解不等式；再往後的微積分，也是在研究「圖形的斜率與面積」。</p>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、從多項式到多項式函數</h2>
+<p>先從一個具體的問題開始。設 $f(x)=2x^3-5x^2+x-7$。如果我們問「$x=2$ 時 $f$ 是多少」，只要把 $2$ 代進去算；如果問「$x$ 從 $-3$ 慢慢變到 $3$ 時，$f(x)$ 怎麼變」，一顆一顆算就太慢了——我們需要的是<strong>整體的圖形</strong>。</p>
+<p>要把多項式畫成圖，第一步是把它正式定義成一個「函數」：每一點 $x$ 都對應一個 $y$。這樣我們才能談定義域、值域、圖形的形狀。</p>
+
+<div class="box def">
+  <span class="label">定義　多項式與它的次數</span>
+  設 $n$ 為非負整數，$a_n,a_{n-1},\ldots,a_1,a_0$ 為實數且 $a_n\neq 0$，則
+  $$f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0$$
+  稱為一個<strong>$n$ 次多項式</strong>。其中：
+  <ul>
+    <li>$n$ 稱為 $f(x)$ 的<strong>次數</strong>，記作 $\deg f=n$；</li>
+    <li>$a_n$ 稱為<strong>領導係數</strong>（最高次項的係數）；</li>
+    <li>$a_0$ 稱為<strong>常數項</strong>；</li>
+    <li>非零的常數多項式（例如 $f(x)=5$）次數規定為 $0$；零多項式 $f(x)=0$ 不談次數。</li>
+  </ul>
+</div>
+
+<div class="box def">
+  <span class="label">定義　多項式函數與它的圖形</span>
+  把多項式 $f(x)$ 看成「輸入 $x$、輸出 $f(x)$」的對應規則，就稱為<strong>多項式函數</strong>。它在坐標平面上的<strong>圖形</strong>定義為所有點
+  $$\{(x,\ f(x))\mid x\in\mathbb{R}\}$$
+  所成的集合。也就是：對每一個 $x$，在高度 $f(x)$ 的地方點一個點，這些點連起來就是圖形。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼多項式函數的定義域是「全體實數」？</span>
+  一個式子能不能代入某個 $x$，取決於裡面有沒有「會出問題」的運算。多項式只用到<strong>加法、減法、乘法</strong>與<strong>非負整數次方</strong>，這四種運算對任何實數都暢通無阻：實數加實數還是實數、乘實數還是實數、連乘 $n$ 次也還是實數。<br>
+  對照一下會出問題的例子：$\dfrac{1}{x-1}$ 在 $x=1$ 時分母為 $0$，沒有意義；$\sqrt{x}$ 在 $x\lt 0$ 時不是實數。多項式沒有分母、沒有偶次根號，所以<strong>不會有這種漏洞</strong>，任何實數代入都算得出一個確定的值。這就是為什麼多項式的圖形總是從最左邊一路延伸到最右邊，中間不會斷。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基本）</span>
+  設 $f(x)=2x^3-5x^2+x-7$。<br>
+  (1) 求 $f$ 的次數、領導係數、常數項。<br>
+  (2) 求 $f(2)$、$f(-1)$、$f(0)$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>次數看「最高次方」，領導係數就是那一項的係數，常數項是沒有 $x$ 的那一項。求值就是把 $x$ 換成指定的數，<strong>負數代入時要加括號</strong>。<br>
+    (1) 最高次項是 $2x^3$，所以 $\deg f=3$（三次多項式），領導係數 $2$，常數項 $-7$。<br>
+    (2) 逐項代入：
+    $$f(2)=2\cdot 2^3-5\cdot 2^2+2-7=16-20+2-7=-9.$$
+    $$f(-1)=2\cdot(-1)^3-5\cdot(-1)^2+(-1)-7=-2-5-1-7=-15.$$
+    $$f(0)=0-0+0-7=-7.$$
+    注意 $f(0)$ 一定等於常數項，因為其他含 $x$ 的項都變成 $0$。這是一個很好用的檢查。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（次數的判斷）</span>
+  設 $f(x)=(x^2+1)(x^3-2x+1)$。<br>
+  (1) 不展開，判斷 $f$ 的次數與領導係數。<br>
+  (2) 展開 $f(x)$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>兩個多項式相乘，最高次項一定是「第一個的最高次項 × 第二個的最高次項」，其他組合的次數都比較低，不可能追上。<br>
+    (1) 最高次項是 $x^2\cdot x^3=x^5$，所以 $\deg f=2+3=5$，領導係數 $1\cdot 1=1$。<br>
+    (2) 展開時<strong>每一項都要乘到另一邊的每一項</strong>：
+    $$f(x)=x^2(x^3-2x+1)+(x^3-2x+1)$$
+    $$=x^5-2x^3+x^2+x^3-2x+1=x^5-x^3+x^2-2x+1.$$
+    檢查：最高次項 $x^5$ 的係數確實是 $1$，與 (1) 的判斷一致。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（由條件反求多項式）</span>
+  已知三次多項式 $f(x)$ 滿足 $f(1)=f(2)=f(3)=0$，且 $f(0)=6$。求 $f(x)$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到「$f(a)=0$」就要立刻想到<strong>因式定理</strong>：$(x-a)$ 是 $f(x)$ 的因式。有三個零點，就有三個一次因式。<br>
+    由因式定理，$x-1$、$x-2$、$x-3$ 都是 $f(x)$ 的因式。因為 $f$ 是三次多項式，乘起來剛好三次，所以
+    $$f(x)=a(x-1)(x-2)(x-3)$$
+    其中 $a$ 是某個非零常數（就是領導係數）。再用 $f(0)=6$ 定出 $a$：
+    $$f(0)=a(-1)(-2)(-3)=-6a=6\ \Longrightarrow\ a=-1.$$
+    所以
+    $$f(x)=-(x-1)(x-2)(x-3)=-(x^3-6x^2+11x-6)=-x^3+6x^2-11x+6.$$
+    驗算：$f(1)=-1+6-11+6=0$、$f(2)=-8+24-22+6=0$、$f(3)=-27+54-33+6=0$，都正確。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　多項式恆等與係數比較法</span>
+  兩個多項式相等（對所有 $x$ 取值都相同）時，<strong>同次項的係數必須一一相等</strong>。理由：若 $f(x)-g(x)$ 不是零多項式，它的次數 $n$ 最多是兩者次數的最大值；但一個 $n$ 次多項式最多只有 $n$ 個根，不可能在無窮多個 $x$ 上都等於 $0$。所以 $f-g$ 只能是零多項式。<br>
+  更強的版本：<strong>若兩個次數不超過 $n$ 的多項式在 $n+1$ 個相異點取值相同，則它們完全相同。</strong>（因為 $f-g$ 次數 $\le n$ 卻有 $n+1$ 個根。）這個性質是「待定係數法」的理論基礎：只要知道圖形通過 $n+1$ 個點，就能唯一確定一個 $n$ 次多項式。<br>
+  <strong>例：</strong>求二次多項式 $f(x)$ 通過 $(0,1)$、$(1,0)$、$(2,3)$。<br>
+  設 $f(x)=ax^2+bx+c$，代入三點：
+  $$\begin{cases}c=1\\ a+b+c=0\\ 4a+2b+c=3\end{cases}$$
+  由第一式 $c=1$，後兩式化為 $a+b=-1$、$4a+2b=2$（即 $2a+b=1$）。相減得 $a=2$，再得 $b=-3$。所以 $f(x)=2x^2-3x+1$。驗算：$f(1)=2-3+1=0$、$f(2)=8-6+1=3$，正確。
+</div>
+
+<div class="box warn">
+  <span class="label">⚠ 常見錯誤</span>
+  <ul>
+    <li><strong>把「項數」當成「次數」。</strong>$f(x)=x^5+1$ 只有兩項，但次數是 $5$，不是 $2$。次數只看最高次方。</li>
+    <li><strong>沒合併同類項就判斷次數。</strong>$f(x)=x^3+x^2-x^3+2$ 化簡後是 $x^2+2$，其實是二次，不是三次。判斷次數前一定要先合併。</li>
+    <li><strong>負數代入忘記括號。</strong>$f(x)=x^2$ 代入 $x=-3$ 是 $(-3)^2=9$，不是 $-3^2=-9$。多項式求值時，負數一律加括號。</li>
+    <li><strong>以為「$f(a)=0$」只表示圖形通過 $(a,0)$。</strong>它同時也表示 $(x-a)$ 是因式——這個雙重意義是後面第四節的核心。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結（一）</span>
+  <ul>
+    <li>多項式是「有限個項相加」，每一項是係數乘上 $x$ 的非負整數次方；次數看最高次項，領導係數是那一項的係數。</li>
+    <li>代入求值時負數要加括號；判斷次數前一定要先合併同類項。</li>
+    <li>多項式的定義域是全體實數，圖形連續、沒有斷點。</li>
+    <li>$f(a)=0$ 同時表示「圖形通過 $(a,0)$」與「$(x-a)$ 是因式」。</li>
+  </ul>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、一次函數與二次函數的圖形</h2>
+<p>多項式裡最簡單的是一次與二次。它們的圖形我們在國中都見過：一次是直線，二次是拋物線。這一節要把「看圖」的能力建立在堅實的計算上——特別是二次函數的<strong>頂點</strong>，它是整個圖形的骨架。</p>
+
+<div class="box def">
+  <span class="label">定義　一次函數</span>
+  形如 $f(x)=ax+b$（$a\neq 0$）的函數稱為<strong>一次函數</strong>，圖形是一條直線。
+  <ul>
+    <li><strong>斜率</strong> $a$：$x$ 每增加 $1$，$y$ 就增加 $a$。$a\gt 0$ 時直線上升，$a\lt 0$ 時下降。</li>
+    <li><strong>$y$ 截距</strong> $b$：圖形與 $y$ 軸交於 $(0,b)$，因為 $f(0)=b$。</li>
+    <li><strong>$x$ 截距</strong>：圖形與 $x$ 軸的交點，解 $ax+b=0$ 得 $x=-\dfrac{b}{a}$。</li>
+  </ul>
+  若 $a=0$，$f(x)=b$ 是常數函數，圖形是水平線，次數為 $0$。
+</div>
+
+<svg width="600" height="320" viewBox="0 0 600 320" role="img" aria-label="坐標平面上兩條直線：y 等於 x 加 1 與 y 等於負 x 加 3，交於點 (1,2)">
+  <defs>
+    <marker id="ax6" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4.5 L0,9 Z" fill="#5f6b7a"/></marker>
+  </defs>
+  <!-- 坐標軸 -->
+  <line x1="40" y1="220" x2="565" y2="220" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#ax6)"/>
+  <line x1="300" y1="305" x2="300" y2="28" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#ax6)"/>
+  <text x="570" y="226" font-size="14" fill="#5f6b7a">x</text>
+  <text x="306" y="24" font-size="14" fill="#5f6b7a">y</text>
+  <!-- 刻度 -->
+  <g font-size="12" fill="#5f6b7a" text-anchor="middle">
+    <text x="210" y="240">-3</text><text x="240" y="240">-2</text><text x="270" y="240">-1</text>
+    <text x="330" y="240">1</text><text x="360" y="240">2</text><text x="390" y="240">3</text>
+  </g>
+  <g font-size="12" fill="#5f6b7a" text-anchor="end">
+    <text x="292" y="284">-2</text><text x="292" y="254">-1</text>
+    <text x="292" y="194">1</text><text x="292" y="164">2</text><text x="292" y="134">3</text><text x="292" y="104">4</text>
+  </g>
+  <!-- y = x + 1 -->
+  <line x1="210" y1="280" x2="390" y2="100" stroke="#2f5d8a" stroke-width="2.5"/>
+  <text x="392" y="96" font-size="15" fill="#2f5d8a">y = x + 1</text>
+  <!-- y = -x + 3 -->
+  <line x1="270" y1="100" x2="420" y2="250" stroke="#b5523b" stroke-width="2.5"/>
+  <text x="424" y="256" font-size="15" fill="#b5523b">y = -x + 3</text>
+  <!-- 交點 -->
+  <circle cx="330" cy="160" r="4.5" fill="#1f2933"/>
+  <text x="338" y="152" font-size="14" fill="#1f2933">(1, 2)</text>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 4（基本）</span>
+  在同一坐標平面上畫 $y=x+1$ 與 $y=-x+3$，並求兩直線的交點。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>畫直線只要兩個點。交點就是「同時滿足兩個式子」的點，把兩式相等即可。<br>
+    $y=x+1$：取 $x=0$ 得 $y=1$，取 $x=2$ 得 $y=3$，過 $(0,1)$、$(2,3)$，斜率 $1$（往右一格上升一格）。<br>
+    $y=-x+3$：取 $x=0$ 得 $y=3$，取 $x=3$ 得 $y=0$，過 $(0,3)$、$(3,0)$，斜率 $-1$（往右一格下降一格）。<br>
+    交點：令 $x+1=-x+3$，得 $2x=2$，$x=1$，代回 $y=2$。所以交點是 $(1,2)$，與圖中一致。<br>
+    <strong>觀察：</strong>兩條直線的斜率一正一負，所以一定相交；若斜率相同（例如 $y=x+1$ 與 $y=x-2$），則兩線平行、無交點。
+  </div></details>
+</div>
+
+<div class="box def">
+  <span class="label">定義　二次函數與頂點式</span>
+  形如 $f(x)=ax^2+bx+c$（$a\neq 0$）的函數稱為<strong>二次函數</strong>，圖形是一條<strong>拋物線</strong>。用配方法可化成<strong>頂點式</strong>：
+  $$f(x)=a\left(x+\frac{b}{2a}\right)^2+\frac{4ac-b^2}{4a}=a(x-h)^2+k,$$
+  其中
+  $$h=-\frac{b}{2a},\qquad k=\frac{4ac-b^2}{4a}=f(h).$$
+  <ul>
+    <li><strong>頂點</strong> $(h,k)$：拋物線的最高點或最低點。</li>
+    <li><strong>對稱軸</strong>：直線 $x=h$，圖形左右對稱。</li>
+    <li><strong>開口</strong>：$a\gt 0$ 開口向上，頂點是<strong>最低點</strong>，$f$ 有最小值 $k$；$a\lt 0$ 開口向下，頂點是<strong>最高點</strong>，$f$ 有最大值 $k$。</li>
+    <li><strong>與 $x$ 軸的交點</strong>：解 $ax^2+bx+c=0$，由判別式 $D=b^2-4ac$ 決定：$D\gt 0$ 兩交點、$D=0$ 一交點（相切）、$D\lt 0$ 無交點。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼配方之後，頂點就是 $(h,k)$？</span>
+  關鍵在於「平方永遠非負」。把 $f(x)$ 寫成
+  $$f(x)=a(x-h)^2+k.$$
+  因為 $(x-h)^2\ge 0$，而且等號只在 $x=h$ 時成立：<br>
+  • 若 $a\gt 0$，則 $a(x-h)^2\ge 0$，所以 $f(x)\ge k$，且 $x=h$ 時恰好 $f(h)=k$。因此 $k$ 是最小值，$(h,k)$ 是最低點。<br>
+  • 若 $a\lt 0$，則 $a(x-h)^2\le 0$，所以 $f(x)\le k$，$x=h$ 時 $f(h)=k$。因此 $k$ 是最大值，$(h,k)$ 是最高點。<br>
+  至於對稱軸：$x=h+t$ 與 $x=h-t$ 代入，$(x-h)^2=t^2$ 相同，所以 $f(h+t)=f(h-t)$，圖形以 $x=h$ 為鏡射軸。<br>
+  <strong>配方法的步驟</strong>（以 $f(x)=ax^2+bx+c$ 為例）：先提出 $a$，得 $a\left(x^2+\frac{b}{a}x\right)+c$；括號內補成完全平方，加上 $\left(\frac{b}{2a}\right)^2$ 再減掉同一個數；最後把常數整理。這個「補一半再平方」的技巧，就是 $x^2+2px=(x+p)^2-p^2$。
+</div>
+
+<svg width="620" height="320" viewBox="0 0 620 320" role="img" aria-label="兩個二次函數圖形：左圖 y 等於 x 平方減 4x 加 3，開口向上，頂點 (2,-1)；右圖 y 等於負 x 平方加 2x 加 3，開口向下，頂點 (1,4)">
+  <defs>
+    <marker id="ax6b" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4.5 L0,9 Z" fill="#5f6b7a"/></marker>
+  </defs>
+  <!-- 左圖 -->
+  <line x1="60" y1="250" x2="290" y2="250" stroke="#5f6b7a" stroke-width="1.3" marker-end="url(#ax6b)"/>
+  <line x1="150" y1="305" x2="150" y2="120" stroke="#5f6b7a" stroke-width="1.3" marker-end="url(#ax6b)"/>
+  <text x="294" y="256" font-size="12" fill="#5f6b7a">x</text>
+  <text x="155" y="116" font-size="12" fill="#5f6b7a">y</text>
+  <path d="M 150,178 Q 200,370 250,178" fill="none" stroke="#2f5d8a" stroke-width="2.5"/>
+  <circle cx="200" cy="274" r="4" fill="#b5523b"/>
+  <text x="206" y="292" font-size="13" fill="#b5523b">(2, -1)</text>
+  <circle cx="175" cy="250" r="3.5" fill="#1f2933"/><circle cx="225" cy="250" r="3.5" fill="#1f2933"/>
+  <text x="168" y="266" font-size="12" fill="#1f2933">1</text><text x="222" y="266" font-size="12" fill="#1f2933">3</text>
+  <text x="70" y="140" font-size="14" fill="#2f5d8a">y = x² − 4x + 3</text>
+  <text x="70" y="158" font-size="12" fill="#5f6b7a">a = 1 &gt; 0，開口向上</text>
+  <!-- 右圖 -->
+  <line x1="370" y1="250" x2="600" y2="250" stroke="#5f6b7a" stroke-width="1.3" marker-end="url(#ax6b)"/>
+  <line x1="455" y1="305" x2="455" y2="120" stroke="#5f6b7a" stroke-width="1.3" marker-end="url(#ax6b)"/>
+  <text x="604" y="256" font-size="12" fill="#5f6b7a">x</text>
+  <text x="460" y="116" font-size="12" fill="#5f6b7a">y</text>
+  <path d="M 417.5,304 Q 480,4 542.5,304" fill="none" stroke="#b5523b" stroke-width="2.5"/>
+  <circle cx="480" cy="154" r="4" fill="#2f5d8a"/>
+  <text x="486" y="146" font-size="13" fill="#2f5d8a">(1, 4)</text>
+  <circle cx="430" cy="250" r="3.5" fill="#1f2933"/><circle cx="530" cy="250" r="3.5" fill="#1f2933"/>
+  <text x="418" y="266" font-size="12" fill="#1f2933">-1</text><text x="526" y="266" font-size="12" fill="#1f2933">3</text>
+  <text x="380" y="140" font-size="14" fill="#b5523b">y = −x² + 2x + 3</text>
+  <text x="380" y="158" font-size="12" fill="#5f6b7a">a = −1 &lt; 0，開口向下</text>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 5（配方法）</span>
+  設 $f(x)=3x^2-12x+7$。求頂點、對稱軸、開口方向，以及 $f$ 的最小值。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到二次函數要求頂點，第一個念頭就是「配方」。<br>
+    提出 $3$：
+    $$f(x)=3(x^2-4x)+7.$$
+    括號內「補一半再平方」：$x^2-4x=(x-2)^2-4$，所以
+    $$f(x)=3\left[(x-2)^2-4\right]+7=3(x-2)^2-12+7=3(x-2)^2-5.$$
+    因此頂點 $(2,-5)$，對稱軸 $x=2$。因為 $a=3\gt 0$，開口向上，頂點是最低點，最小值為 $-5$（在 $x=2$ 時取到）。<br>
+    <strong>檢查：</strong>用公式 $h=-\dfrac{b}{2a}=-\dfrac{-12}{6}=2$，$k=f(2)=12-24+7=-5$，一致。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（由頂點反求）</span>
+  二次函數 $f(x)$ 的頂點為 $(1,2)$，且 $f(0)=5$。求 $f(x)$，並說明 $f$ 的最小值。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>已知頂點，直接用頂點式 $f(x)=a(x-h)^2+k$，只剩一個未知數 $a$，再用一個點定出它。<br>
+    設 $f(x)=a(x-1)^2+2$。代入 $(0,5)$：
+    $$5=a(0-1)^2+2=a+2\ \Longrightarrow\ a=3.$$
+    所以
+    $$f(x)=3(x-1)^2+2=3x^2-6x+5.$$
+    因為 $a=3\gt 0$，開口向上，頂點是最低點，最小值為 $2$（在 $x=1$ 時取到）。<br>
+    <strong>注意：</strong>開口向上的拋物線<strong>沒有最大值</strong>（往兩邊會愈來愈高）；開口向下才沒有最小值。題目問「最大或最小」時，要先看開口方向。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（進階：由三點求二次函數）</span>
+  二次函數 $f(x)$ 的圖形通過 $(0,1)$、$(1,0)$、$(2,3)$。求 $f(x)$，並求其頂點。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>三個點給三個條件，剛好定出 $a,b,c$ 三個未知數。設 $f(x)=ax^2+bx+c$ 代入。<br>
+    $(0,1)$：$c=1$。<br>
+    $(1,0)$：$a+b+1=0$，即 $a+b=-1$。<br>
+    $(2,3)$：$4a+2b+1=3$，即 $2a+b=1$。<br>
+    兩式相減：$(2a+b)-(a+b)=1-(-1)$，得 $a=2$；代回 $a+b=-1$ 得 $b=-3$。所以
+    $$f(x)=2x^2-3x+1.$$
+    配方求頂點：
+    $$f(x)=2\left(x^2-\frac32x\right)+1=2\left(x-\frac34\right)^2-\frac98+1=2\left(x-\frac34\right)^2-\frac18.$$
+    頂點 $\left(\dfrac34,-\dfrac18\right)$，開口向上，最小值 $-\dfrac18$。<br>
+    <strong>另一種想法：</strong>通過 $(1,0)$ 表示 $x=1$ 是根，可設 $f(x)=a(x-1)(x-r)$，再用另外兩點求 $a,r$，結果相同。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7b（逆向：由最值與一點反求二次函數）</span>
+  已知二次函數 $f(x)$ 的最小值為 $-3$，且在 $x=2$ 時取到；又 $f(0)=5$。求 $f(x)$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>「在 $x=2$ 取最小值」就是說頂點的橫坐標 $h=2$；「最小值為 $-3$」就是 $k=-3$。頂點式只剩 $a$ 一個未知數。<br>
+    設 $f(x)=a(x-2)^2-3$。因為有最小值，必須 $a\gt 0$。代入 $(0,5)$：$f(0)=4a-3=5$，得 $4a=8$，$a=2$（符合 $a\gt 0$）。<br>
+    所以 $f(x)=2(x-2)^2-3=2x^2-8x+5$。<br>
+    <strong>檢查：</strong>$f(2)=8-16+5=-3$，恰為最小值；$f(0)=5$，與條件相符。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7c（應用：靠牆的菜園面積最大）</span>
+  小明用 $60$ 公尺長的籬笆，在一面靠牆的地方圍出矩形菜園（靠牆那一邊不用圍）。設與牆垂直的一邊長為 $x$ 公尺，求菜園面積的最大值，以及此時的長與寬。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先把面積寫成 $x$ 的函數，再用配方找最大值。關鍵是把籬笆長度寫成等式。<br>
+    籬笆圍的是「兩條與牆垂直的邊」加上「平行牆的那一邊」，共 $60$ 公尺。兩條垂直邊共 $2x$，所以平行牆的那一邊長 $=60-2x$。<br>
+    面積 $A(x)=x(60-2x)=-2x^2+60x$。<br>
+    配方：$A(x)=-2(x^2-30x)=-2\left[(x-15)^2-225\right]=-2(x-15)^2+450$。<br>
+    因為 $a=-2\lt 0$，開口向下，頂點是最高點，所以最大面積為 $450$ 平方公尺，發生在 $x=15$。此時平行牆的邊長為 $60-30=30$。<br>
+    <strong>檢查：</strong>$15\times 30=450$；若 $x=14$，面積為 $14\times 32=448\lt 450$，確實較小。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7d（平移：把拋物線移到指定位置）</span>
+  將 $y=2x^2$ 的圖形向左平移 $3$ 單位、再向下平移 $1$ 單位，得到新的拋物線。求新拋物線的頂點式、頂點與展開式。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>向左移 $3$，就是把 $x$ 換成 $x+3$；向下移 $1$，就是整個式子減 $1$。<br>
+    新函數 $f(x)=2(x+3)^2-1$。對照頂點式 $a(x-h)^2+k$，得 $h=-3$、$k=-1$，頂點為 $(-3,-1)$。<br>
+    展開：$f(x)=2(x^2+6x+9)-1=2x^2+12x+17$。<br>
+    <strong>檢查：</strong>由展開式用 $h=-\dfrac{12}{2\cdot 2}=-3$，$k=f(-3)=18-36+17=-1$，與頂點一致。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7e（易錯：「相切」與「兩個交點」）</span>
+  二次函數 $f(x)=x^2-2x+c$ 的圖形與 $x$ 軸只有一個交點。求 $c$ 與該交點坐標。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>「只有一個交點」等於判別式 $D=0$（相切）。很多人會誤以為只要「交點少」就是 $D\lt 0$，那是「沒有交點」，要分清楚。<br>
+    $D=(-2)^2-4\cdot 1\cdot c=4-4c=0$，得 $c=1$。<br>
+    此時 $f(x)=x^2-2x+1=(x-1)^2$，交點為 $(1,0)$。因為是二重根，圖形相切於 $x$ 軸。<br>
+    <strong>檢查：</strong>$f(1)=0$，且頂點為 $(1,0)$ 恰好在 $x$ 軸上，與「相切」的圖形一致。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠ 常見錯誤</span>
+  <ul>
+    <li><strong>頂點公式記成 $\left(-\frac{b}{2a},\ \frac{b^2-4ac}{4a}\right)$ 而漏了負號。</strong>正確是 $k=\dfrac{4ac-b^2}{4a}$。最保險的做法是<strong>先算出 $h$，再代回求 $k=f(h)$</strong>，不必背 $k$ 的公式。</li>
+    <li><strong>把「$a\gt 0$ 開口向上」與「有最大值」搞混。</strong>開口向上是「兩端往上」，所以只有最小值；開口向下才有最大值。</li>
+    <li><strong>配方時只補平方、忘了減掉。</strong>$x^2-4x$ 寫成 $(x-2)^2$ 是錯的，必須寫 $(x-2)^2-4$，因為 $(x-2)^2=x^2-4x+4$ 多加了 $4$。</li>
+    <li><strong>以為 $D=0$ 是「沒有交點」。</strong>$D=0$ 表示<strong>恰有一個</strong>交點（圖形與 $x$ 軸相切）；$D\lt 0$ 才是沒有交點。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結（二）</span>
+  <ul>
+    <li>一次函數由斜率與 $y$ 截距決定；二次函數 $f(x)=a(x-h)^2+k$ 的頂點是 $(h,k)$，對稱軸是 $x=h$。</li>
+    <li>一般式轉頂點式時，$h=-\dfrac{b}{2a}$，$k=f(h)$；配方的核心是「補一半再平方，同時減掉」。</li>
+    <li>$a\gt 0$ 有最小值 $k$，$a\lt 0$ 有最大值 $k$；先看開口，再談最值。</li>
+    <li>平移：$f(x-h)+k$ 是向右 $h$、向上 $k$；所有平移都要把 $x$ 與 $y$ 的改法分開想。</li>
+  </ul>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、多項式函數圖形的共同特徵</h2>
+<p>一次與二次的圖形我們已經很熟。三次、四次、甚至十次的多項式，圖形會是什麼樣子？它們當然比拋物線複雜，但仍然遵守幾個共同的規律。掌握這些規律，就算不畫圖也能預測圖形的大致形狀。</p>
+
+<div class="box thm">
+  <span class="label">性質　多項式函數圖形的共同特徵</span>
+  <ul>
+    <li><strong>定義域是全體實數</strong>：圖形在 $x$ 方向上沒有缺口，從最左延伸到最右。</li>
+    <li><strong>圖形連續</strong>：一筆畫得出來，沒有斷點、跳躍。因此若 $f(a)$ 與 $f(b)$ 異號，中間必有一點讓 $f=0$（這是下一節「勘根」的基礎）。</li>
+    <li><strong>圖形光滑</strong>：沒有尖角、沒有折角。曲線在每一點都有「切線方向」。（這一點在微積分會嚴格說明。）</li>
+    <li><strong>沒有漸近線</strong>：不會像 $\dfrac1x$ 那樣貼近某條線卻不相交；多項式的圖形只會愈跑愈遠。</li>
+    <li><strong>兩端行為由最高次項決定</strong>：當 $|x|$ 很大時，$a_nx^n$ 的影響遠大於其他所有項，圖形兩端的走向只看 $a_nx^n$。</li>
+    <li><strong>與 $x$ 軸的交點個數最多等於次數</strong>：$n$ 次多項式最多有 $n$ 個實根，所以圖形最多穿過 $x$ 軸 $n$ 次。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼「遠處只看最高次項」？</span>
+  把 $f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_0$ 提出最高次項：
+  $$f(x)=a_nx^n\left(1+\frac{a_{n-1}}{a_n}\cdot\frac1x+\frac{a_{n-2}}{a_n}\cdot\frac1{x^2}+\cdots+\frac{a_0}{a_n}\cdot\frac1{x^n}\right).$$
+  當 $|x|$ 很大時，$\dfrac1x,\dfrac1{x^2},\ldots$ 都很小，括號裡除了第一個 $1$ 以外的每一項都趨近於 $0$。所以括號的值趨近於 $1$，整個 $f(x)$ 的行為就由 $a_nx^n$ 主宰。<br>
+  <strong>具體數字：</strong>取 $f(x)=x^3-100x^2$。在 $x=1000$ 時，$x^3=10^9$，$100x^2=10^8$，後者只有前者的十分之一；在 $x=10000$ 時差距更大。所以雖然 $x=100$ 附近 $x^3$ 與 $100x^2$ 差不多大，但「遠處」一定是 $x^3$ 贏。<br>
+  這也解釋了為什麼<strong>次數</strong>與<strong>領導係數</strong>足以決定兩端的方向，而中間的係數只影響「中間怎麼彎」。
+</div>
+
+<div class="box thm">
+  <span class="label">性質　端點行為的四種情況</span>
+  設 $f(x)=a_nx^n+\cdots$，$a_n\neq 0$。圖形兩端的走向由「$n$ 的奇偶」與「$a_n$ 的正負」決定：
+  <table>
+    <tr><th>次數 $n$</th><th>領導係數 $a_n$</th><th>$x\to+\infty$</th><th>$x\to-\infty$</th><th>形狀</th></tr>
+    <tr><td>偶數</td><td>$a_n\gt 0$</td><td>$+\infty$</td><td>$+\infty$</td><td>兩端都向上（像 U）</td></tr>
+    <tr><td>偶數</td><td>$a_n\lt 0$</td><td>$-\infty$</td><td>$-\infty$</td><td>兩端都向下（像 ∩）</td></tr>
+    <tr><td>奇數</td><td>$a_n\gt 0$</td><td>$+\infty$</td><td>$-\infty$</td><td>左下、右上</td></tr>
+    <tr><td>奇數</td><td>$a_n\lt 0$</td><td>$-\infty$</td><td>$+\infty$</td><td>左上、右下</td></tr>
+  </table>
+  口訣：<strong>偶次同向、奇次反向；正號右端向上、負號右端向下。</strong>
+</div>
+
+<svg width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="四種端點行為：偶次正領導係數兩端向上、偶次負領導係數兩端向下、奇次正領導係數左下右上、奇次負領導係數左上右下">
+  <defs>
+    <marker id="ax6c" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L7,4 L0,8 Z" fill="#5f6b7a"/></marker>
+  </defs>
+  <!-- 左上：偶次、正 -->
+  <line x1="20" y1="110" x2="240" y2="110" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#ax6c)"/>
+  <line x1="130" y1="160" x2="130" y2="25" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#ax6c)"/>
+  <path d="M 90,40 Q 130,150 170,40" fill="none" stroke="#2f5d8a" stroke-width="2.5"/>
+  <text x="24" y="24" font-size="13" fill="#1f2933">偶次、a &gt; 0</text>
+  <text x="24" y="176" font-size="12" fill="#5f6b7a">兩端都向上</text>
+  <!-- 右上：偶次、負 -->
+  <line x1="340" y1="110" x2="560" y2="110" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#ax6c)"/>
+  <line x1="450" y1="160" x2="450" y2="25" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#ax6c)"/>
+  <path d="M 410,150 Q 450,40 490,150" fill="none" stroke="#b5523b" stroke-width="2.5"/>
+  <text x="344" y="24" font-size="13" fill="#1f2933">偶次、a &lt; 0</text>
+  <text x="344" y="176" font-size="12" fill="#5f6b7a">兩端都向下</text>
+  <!-- 左下：奇次、正 -->
+  <line x1="20" y1="280" x2="240" y2="280" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#ax6c)"/>
+  <line x1="130" y1="325" x2="130" y2="195" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#ax6c)"/>
+  <path d="M 90,320 C 110,300 120,290 130,280 C 140,270 150,250 170,200" fill="none" stroke="#2f5d8a" stroke-width="2.5"/>
+  <text x="24" y="194" font-size="13" fill="#1f2933">奇次、a &gt; 0</text>
+  <text x="24" y="345" font-size="12" fill="#5f6b7a">左下、右上</text>
+  <!-- 右下：奇次、負 -->
+  <line x1="340" y1="280" x2="560" y2="280" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#ax6c)"/>
+  <line x1="450" y1="325" x2="450" y2="195" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#ax6c)"/>
+  <path d="M 410,200 C 430,250 440,270 450,280 C 460,290 470,300 490,320" fill="none" stroke="#b5523b" stroke-width="2.5"/>
+  <text x="344" y="194" font-size="13" fill="#1f2933">奇次、a &lt; 0</text>
+  <text x="344" y="345" font-size="12" fill="#5f6b7a">左上、右下</text>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 8（判斷端點行為）</span>
+  判斷下列多項式圖形兩端的走向：<br>
+  (1) $f(x)=-3x^4+2x^3-x+7$　(2) $g(x)=x^5-x+1$　(3) $h(x)=-x^3+4x^2-x+2$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>只看兩件事：次數的奇偶、領導係數的正負。其他項一律不管。<br>
+    (1) 次數 $4$（偶），領導係數 $-3\lt 0$：兩端都趨向 $-\infty$，形狀像 ∩。<br>
+    (2) 次數 $5$（奇），領導係數 $1\gt 0$：$x\to+\infty$ 時 $y\to+\infty$，$x\to-\infty$ 時 $y\to-\infty$，左下右上。<br>
+    (3) 次數 $3$（奇），領導係數 $-1\lt 0$：$x\to+\infty$ 時 $y\to-\infty$，$x\to-\infty$ 時 $y\to+\infty$，左上右下。<br>
+    <strong>檢查：</strong>以 (1) 為例，$x=1000$ 時 $-3x^4\approx-3\times10^{12}$，$2x^3\approx2\times10^9$，後者只有前者的千分之一不到，所以整體是負的、而且非常負。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（進階：比較兩個多項式在遠處的大小）</span>
+  設 $f(x)=x^3$、$g(x)=100x^2$。當 $x$ 很大時，哪一個比較大？請找出「$f(x)\gt g(x)$」開始成立的門檻。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>解 $x^3\gt 100x^2$。因為 $x\gt 0$，兩邊同除以 $x^2$（正數，不等號方向不變）：
+    $$x\gt 100.$$
+    所以當 $x\gt 100$ 時 $f(x)\gt g(x)$；當 $0\lt x\lt 100$ 時 $g(x)\gt f(x)$。<br>
+    <strong>意義：</strong>雖然 $g$ 的係數 $100$ 很大，但 $f$ 的次數比較高，<strong>次數終究會贏過係數</strong>。這就是「遠處只看最高次項」的具體例子：$x^3-100x^2=x^2(x-100)$，在 $x\gt 100$ 之後恆正。<br>
+    <strong>推廣：</strong>任何兩個次數不同的多項式，在 $|x|$ 夠大時，次數高的那一個一定比較大（若領導係數為負則比較小）。這在分析演算法效率（$n^2$ 與 $n\log n$）時是同一個道理。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9b（逆向：由端點行為與兩點反求三次函數）</span>
+  設 $f(x)=-x^3+bx+c$，已知 $f(0)=4$、$f(2)=0$。求 $b,c$，並描述 $y=f(x)$ 的端點行為。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>代入 $x=0$ 直接得到常數項；代入 $x=2$ 得到關於 $b$ 的方程。<br>
+    $f(0)=c=4$。<br>
+    $f(2)=-8+2b+4=0$，得 $2b=4$，$b=2$。<br>
+    所以 $f(x)=-x^3+2x+4$。<br>
+    端點行為：次數 $3$（奇數），領導係數 $-1\lt 0$，所以 $x\to+\infty$ 時 $y\to-\infty$，$x\to-\infty$ 時 $y\to+\infty$（左上右下）。<br>
+    <strong>檢查：</strong>$f(2)=-8+4+4=0$，正確。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9c（應用：產量很大時利潤往哪裡走）</span>
+  某工廠的利潤 $P(x)$（單位：百萬元）與產量 $x$（單位：千件）的模型為 $P(x)=-x^3+30x^2$，$x\ge 0$。產量非常大時，利潤往哪個方向走？並求 $P(20)$ 與 $P(40)$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>產量「非常大」就是 $x\to+\infty$，此時只看最高次項 $-x^3$。<br>
+    最高次項 $-x^3$：次數 $3$（奇），領導係數 $-1\lt 0$，所以 $x\to+\infty$ 時 $P\to-\infty$，模型顯示產量愈大，利潤愈趨向大幅虧損。<br>
+    $P(20)=-8000+30\cdot 400=-8000+12000=4000$。<br>
+    $P(40)=-64000+30\cdot 1600=-64000+48000=-16000$。<br>
+    <strong>觀察：</strong>產量從 $20$ 增到 $40$，利潤由正轉負，與「遠處由最高次項主宰」的結論一致。（實際工廠的成本結構不一定如此，這裡只練習數學走向。）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9d（易錯：找真正的最高次項）</span>
+  判斷 $f(x)=x^4-x^5$ 圖形兩端的走向。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>端點行為只看「次數最高的那一項」，不是看「係數最大的那一項」。先把多項式依降冪排好。<br>
+    $f(x)=-x^5+x^4$，最高次項是 $-x^5$，次數 $5$（奇），領導係數 $-1\lt 0$。<br>
+    所以 $x\to+\infty$ 時 $y\to-\infty$，$x\to-\infty$ 時 $y\to+\infty$（左上右下）。<br>
+    <strong>錯誤示範：</strong>有人看到 $x^4$ 的係數是正的，就寫成「偶次正係數、兩端向上」，這是錯的，因為 $x^5$ 的次數更高。<br>
+    <strong>檢查：</strong>$x=-10$ 時 $-x^5=100000$，$x^4=10000$，整體為正，與「$x\to-\infty$ 時向上」一致。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15d（易錯：有波浪還是沒有波浪？）</span>
+  判斷 $f(x)=x^3-3x^2+3x+5$ 的圖形是否有波浪，並求其對稱中心。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>三次函數是否有波浪只看 $a$ 與 $p$ 是否異號，不看常數項，也不看有沒有實根。先求 $h=-\dfrac{b}{3a}=-\dfrac{-3}{3}=1$。<br>
+    令 $t=x-1$，則 $x=t+1$，代入展開：
+    $$f(t+1)=(t+1)^3-3(t+1)^2+3(t+1)+5$$
+    $$=(t^3+3t^2+3t+1)-3(t^2+2t+1)+(3t+3)+5$$
+    $$=t^3+(3-3)t^2+(3-6+3)t+(1-3+3+5)=t^3+6.$$
+    所以 $f(x)=(x-1)^3+6$，即 $a=1$、$p=0$、$k=6$。<br>
+    因為 $ap=0$（不是 $ap\lt 0$），圖形<strong>沒有波浪</strong>，對稱中心為 $(1,6)$。<br>
+    <strong>檢查：</strong>$f(1)=0+6=6$；$f(0)=-1+6=5$ 與原式 $f(0)=5$ 一致。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠ 常見錯誤</span>
+  <ul>
+    <li><strong>用「常數項」判斷端點行為。</strong>常數項只決定圖形與 $y$ 軸的交點高度，與兩端走向無關。端點行為只看最高次項。</li>
+    <li><strong>以為「奇次一定穿過原點」。</strong>奇次多項式兩端反向，由連續性可知<strong>至少有一個實根</strong>，但根不一定在 $x=0$，例如 $x^3-3x+1$ 的根就不是 $0$。</li>
+    <li><strong>把「光滑」誤解成「沒有極值」。</strong>光滑是指沒有尖角；三次以上的圖形可以有波浪（局部最高、最低），仍然光滑。</li>
+    <li><strong>以為 $n$ 次多項式一定有 $n$ 個實根。</strong>「最多 $n$ 個」不等於「恰有 $n$ 個」。例如 $x^2+1$ 是二次卻沒有實根。</li>
+  </ul>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、因式、重根與圖形和 $x$ 軸的交點</h2>
+<p>圖形上最容易觀察的特徵，就是它<strong>在哪裡穿過 $x$ 軸</strong>。穿過的位置就是方程式 $f(x)=0$ 的解，也就是多項式的<strong>根</strong>。第 7 課的因式定理告訴我們「$f(a)=0\iff (x-a)\mid f(x)$」；現在要把這個代數事實翻譯成圖形的語言。</p>
+
+<div class="box thm">
+  <span class="label">定理　根與 $x$ 截距</span>
+  <ul>
+    <li>$a$ 是 $f(x)=0$ 的實根 $\iff$ $f(a)=0$ $\iff$ $(x-a)$ 是 $f(x)$ 的因式 $\iff$ 圖形通過 $(a,0)$。</li>
+    <li>若 $(x-a)^m\mid f(x)$ 但 $(x-a)^{m+1}\nmid f(x)$，稱 $a$ 是 $f$ 的<strong>$m$ 重根</strong>。</li>
+    <li>$m=1$（單根）：圖形<strong>穿越</strong> $x$ 軸。</li>
+    <li>$m$ 為偶數（二重、四重……）：圖形與 $x$ 軸<strong>相切但不穿越</strong>，在 $a$ 的兩側同號。</li>
+    <li>$m$ 為奇數且 $m\ge 3$：圖形<strong>穿越</strong> $x$ 軸，但在 $a$ 附近會「壓平」再穿過（反曲）。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼重根的奇偶決定「穿越」或「相切」？</span>
+  設 $a$ 是 $m$ 重根，則可寫成
+  $$f(x)=(x-a)^m\cdot g(x),\qquad g(a)\neq 0.$$
+  在 $x=a$ 附近，$g(x)$ 的值接近 $g(a)$，是一個<strong>不為零的定數</strong>（而且不會變號）。所以 $f(x)$ 在 $a$ 附近的<strong>正負號</strong>，幾乎完全由 $(x-a)^m$ 決定：<br>
+  • $m$ 是偶數：$(x-a)^m\ge 0$，不論 $x\gt a$ 或 $x\lt a$ 都是正的。所以 $f$ 在 $a$ 的兩側<strong>同號</strong>，圖形碰到 $x$ 軸後又回到同一側——這就是「相切」。<br>
+  • $m$ 是奇數：$x\gt a$ 時 $(x-a)^m\gt 0$，$x\lt a$ 時 $(x-a)^m\lt 0$，兩側<strong>異號</strong>。所以圖形從軸的一邊穿到另一邊——這就是「穿越」。<br>
+  <strong>例子：</strong>$f(x)=(x-1)^2(x-2)$。在 $x=1$ 附近 $f\approx (x-1)^2\cdot(-1)$，因為 $(x-1)^2\ge0$，$f$ 在 $x=1$ 兩側都是負的（或零），所以相切；在 $x=2$ 附近 $f\approx(x-2)\cdot 1$，兩側異號，所以穿越。<br>
+  這個「提出重根、看剩下的部分」的想法，是判斷圖形局部行為最有效的方法。
+</div>
+
+<svg width="640" height="270" viewBox="0 0 640 270" role="img" aria-label="三種根與圖形的關係：左圖三個單根都穿越 x 軸；中圖在 x=1 為二重根相切、x=2 穿越；右圖在 x=1 為三重根，壓平後穿越">
+  <defs>
+    <marker id="ax6d" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L7,4 L0,8 Z" fill="#5f6b7a"/></marker>
+  </defs>
+  <!-- 左：三個單根 -->
+  <line x1="15" y1="165" x2="205" y2="165" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#ax6d)"/>
+  <line x1="55" y1="245" x2="55" y2="75" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#ax6d)"/>
+  <path d="M 74,240 C 82,205 87,180 93,165 C 101,142 117,142 131,165 C 145,188 161,188 169,165 C 175,150 180,125 188,90" fill="none" stroke="#2f5d8a" stroke-width="2.5"/>
+  <circle cx="93" cy="165" r="3.5" fill="#b5523b"/><circle cx="131" cy="165" r="3.5" fill="#b5523b"/><circle cx="169" cy="165" r="3.5" fill="#b5523b"/>
+  <text x="89" y="185" font-size="12" fill="#1f2933">1</text><text x="127" y="185" font-size="12" fill="#1f2933">2</text><text x="165" y="185" font-size="12" fill="#1f2933">3</text>
+  <text x="18" y="24" font-size="13" fill="#1f2933">三個單根：都穿越</text>
+  <text x="18" y="42" font-size="12" fill="#5f6b7a">y = (x−1)(x−2)(x−3)</text>
+  <!-- 中：二重根相切 -->
+  <line x1="225" y1="165" x2="415" y2="165" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#ax6d)"/>
+  <line x1="270" y1="245" x2="270" y2="75" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#ax6d)"/>
+  <path d="M 270,235 C 285,190 300,165 315,165 C 330,165 335,188 345,188 C 353,188 357,175 360,165 C 368,140 376,115 385,90" fill="none" stroke="#2f5d8a" stroke-width="2.5"/>
+  <circle cx="315" cy="165" r="3.5" fill="#b5523b"/><circle cx="360" cy="165" r="3.5" fill="#b5523b"/>
+  <text x="311" y="185" font-size="12" fill="#1f2933">1</text><text x="356" y="185" font-size="12" fill="#1f2933">2</text>
+  <text x="228" y="24" font-size="13" fill="#1f2933">二重根：相切</text>
+  <text x="228" y="42" font-size="12" fill="#5f6b7a">y = (x−1)²(x−2)</text>
+  <!-- 右：三重根 -->
+  <line x1="435" y1="165" x2="625" y2="165" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#ax6d)"/>
+  <line x1="485" y1="245" x2="485" y2="75" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#ax6d)"/>
+  <path d="M 476,234 C 494,165 512,165 530,165 C 548,165 566,165 584,96" fill="none" stroke="#2f5d8a" stroke-width="2.5"/>
+  <circle cx="530" cy="165" r="3.5" fill="#b5523b"/>
+  <text x="526" y="185" font-size="12" fill="#1f2933">1</text>
+  <text x="438" y="24" font-size="13" fill="#1f2933">三重根：壓平後穿越</text>
+  <text x="438" y="42" font-size="12" fill="#5f6b7a">y = (x−1)³</text>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 10（基本：判斷交點與行為）</span>
+  設 $f(x)=(x-1)^2(x-2)$。求圖形與 $x$ 軸的交點，並說明圖形在每個交點的行為。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>交點就是解 $f(x)=0$。因式已經分解好，直接看每個因式的重數。<br>
+    $f(x)=0$ 得 $x=1$（二重）或 $x=2$（單根）。所以交點是 $(1,0)$ 與 $(2,0)$。<br>
+    在 $x=1$：二重根，圖形<strong>與 $x$ 軸相切</strong>，不穿越。因為 $f$ 在 $x=1$ 附近約為 $(x-1)^2\cdot(-1)\le 0$，圖形在軸的下方碰到軸。<br>
+    在 $x=2$：單根，圖形<strong>穿越</strong> $x$ 軸。$x\lt 2$ 時 $f\lt 0$，$x\gt 2$ 時 $f\gt 0$。<br>
+    <strong>補充：</strong>展開得 $f(x)=x^3-4x^2+5x-2$，是三次、領導係數正，所以左下右上，與圖形一致。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（進階：由圖形條件反求係數）</span>
+  三次多項式 $f(x)=x^3+ax^2+bx+c$ 的圖形在 $x=2$ 與 $x$ 軸<strong>相切</strong>，且 $f(0)=8$。求 $a,b,c$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>「在 $x=2$ 相切」表示 $x=2$ 是<strong>二重根</strong>，所以 $(x-2)^2$ 是因式。三次多項式除以二次因式，剩下一個一次因式。<br>
+    設
+    $$f(x)=(x-2)^2(x-k).$$
+    由 $f(0)=8$：
+    $$f(0)=(-2)^2(-k)=4(-k)=-4k=8\ \Longrightarrow\ k=-2.$$
+    所以
+    $$f(x)=(x-2)^2(x+2)=(x^2-4x+4)(x+2)=x^3-2x^2-4x+8.$$
+    因此 $a=-2$、$b=-4$、$c=8$。<br>
+    <strong>驗算：</strong>$f(2)=8-8-8+8=0$，且 $f'(2)$ 的概念上（或用除法）可確認 $x=2$ 是二重根；$f(0)=8$ 也符合。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（根的重數與圖形）</span>
+  設 $f(x)=x^3-3x^2+3x-1$。<br>
+  (1) 分解 $f(x)$，判斷每個根的重數。<br>
+  (2) 說明圖形與 $x$ 軸的交點情形。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先猜一個根。係數 $1,-3,3,-1$ 很眼熟，試 $x=1$：$1-3+3-1=0$，所以 $x=1$ 是根。<br>
+    用綜合除法除以 $x-1$：
+    $$x^3-3x^2+3x-1=(x-1)(x^2-2x+1)=(x-1)(x-1)^2=(x-1)^3.$$
+    (1) 所以 $x=1$ 是<strong>三重根</strong>。<br>
+    (2) 三重根是奇數重，圖形<strong>穿越</strong> $x$ 軸，但在 $x=1$ 附近會先「壓平」再穿過（因為 $(x-1)^3$ 在 $x=1$ 附近變化非常緩慢）。圖形只有一個交點 $(1,0)$。<br>
+    <strong>對照：</strong>若把 $f$ 改成 $(x-1)^2$，圖形就只在 $x=1$ 相切、不穿越，交點仍是一個，但行為完全不同。所以「交點個數」不足以描述圖形，<strong>重數</strong>才是關鍵。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12b（逆向：由根的重數與一點反求三次函數）</span>
+  三次多項式 $f(x)$ 的實根為 $x=-1$（單根）與 $x=2$（二重根），且 $f(0)=4$。求 $f(x)$，並說明圖形在每個交點的行為。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>根與因式一一對應：單根 $x=-1$ 對應因式 $(x+1)$，二重根 $x=2$ 對應因式 $(x-2)^2$。三次多項式剛好由這三個因式相乘，只差一個常數 $a$。<br>
+    設 $f(x)=a(x+1)(x-2)^2$。代入 $(0,4)$：$f(0)=a\cdot 1\cdot 4=4a=4$，得 $a=1$。<br>
+    所以 $f(x)=(x+1)(x^2-4x+4)=x^3-3x^2+4$。<br>
+    行為：$x=-1$ 為單根，圖形穿越 $x$ 軸；$x=2$ 為二重根，圖形與 $x$ 軸相切、不穿越。<br>
+    <strong>檢查：</strong>$f(-1)=-1-3+4=0$，$f(2)=8-12+4=0$，$f(0)=4$，全部符合。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12c（應用：海岸線與海平面）</span>
+  某海岸線的高度模型為 $y=(x-1)^2(x-3)$（單位：百公尺，$x$ 為離海岸起點的水平距離，單位：百公尺）。$y\gt 0$ 表示在海平面上，$y\lt 0$ 表示在海平面下。求海岸線與海平面（$y=0$）相接的位置，並說明海岸線在這些位置是「穿過」還是「貼著」海平面。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>與海平面相接就是 $y=0$，也就是解 $(x-1)^2(x-3)=0$，這正是根與圖形的對應。<br>
+    根為 $x=1$（二重根）與 $x=3$（單根）。<br>
+    在 $x=1$：二重根，海岸線貼著海平面，不穿過去（兩側都在海平面下）。<br>
+    在 $x=3$：單根，海岸線由海平面下方穿到上方（或反過來），實際上是穿越。<br>
+    <strong>檢查：</strong>在 $x=2$ 時 $y=(1)^2(-1)=-1\lt 0$，確實在海平面下，與「兩根之間在海平面下」一致。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠ 常見錯誤</span>
+  <ul>
+    <li><strong>把「相切」誤認為「沒有交點」。</strong>相切是<strong>恰有一個交點</strong>，只是不穿越。真正沒有交點的是 $D\lt 0$ 或圖形完全在軸的一側。</li>
+    <li><strong>以為「重根」就是「重複寫兩次」。</strong>重根是代數概念：$(x-a)^m\mid f$ 且 $(x-a)^{m+1}\nmid f$。它決定圖形在 $a$ 附近的局部形狀。</li>
+    <li><strong>由「圖形穿過 $x$ 軸 $k$ 次」推論「有 $k$ 個根」。</strong>相切也算交點；而且複數根不表現在圖形上。正確說法是「實根的個數（含重數）等於圖形與軸的交點重數和」。</li>
+    <li><strong>反求係數時漏掉「相切」的條件。</strong>「相切」必須翻譯成「二重根」，也就是 $(x-a)^2$ 是因式，不能只寫 $f(a)=0$。</li>
+    <li><strong>反求因式時把根的符號寫反。</strong>根是 $-1$，因式就是 $(x+1)$，不是 $(x-1)$。寫完後把 $x=-1$ 代入檢查是否為 $0$，可以立刻發現錯誤。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結（四）</span>
+  <ul>
+    <li>$a$ 是 $f(x)=0$ 的實根，等同於 $(x-a)$ 是因式，也等同於圖形過 $(a,0)$。</li>
+    <li>單根（重數 $1$）穿越 $x$ 軸；二重根相切；三重根穿越但會先壓平。</li>
+    <li>求正負區間時，從最右邊開始，遇到奇數重根就變號，偶數重根就不變號。</li>
+    <li>「相切」是恰有一個交點，不是沒有交點；反求係數時，二重根要寫成 $(x-a)^2$。</li>
+  </ul>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、三次多項式函數的圖形與對稱中心</h2>
+<p>二次函數都有一個「對稱軸」，把圖形左右鏡射對稱；那麼<strong>三次函數</strong>有沒有類似的對稱性質？答案是肯定的：每一個三次函數 $f(x)=ax^3+bx^2+cx+d$ 的圖形，都是以某一點為中心的<strong>點對稱圖形</strong>！就像把二次函數「配方」成頂點式一樣，我們可以把三次函數「配立方」，一次看清它的中心、廣域形狀與局部走勢。</p>
+
+<div class="box thm">
+  <span class="label">定理　三次函數的標準式與對稱中心</span>
+  任何三次函數 $f(x)=ax^3+bx^2+cx+d$（$a\neq 0$）都可以寫成
+  $$f(x)=a(x-h)^3+p(x-h)+k,$$
+  其中 $h=-\dfrac{b}{3a}$，$k=f(h)$。這個形式稱為三次函數的<strong>對稱中心標準式</strong>，並有以下性質：
+  <ul>
+    <li><strong>對稱中心</strong>：點 $(h,k)$ 是圖形的對稱中心，也就是對任意實數 $t$，都有
+      $$f(h+t)+f(h-t)=2k.$$
+      幾何意義：圖形繞著 $(h,k)$ 旋轉 $180^\circ$ 後會與自己完全重合。</li>
+    <li><strong>平移關係</strong>：$y=a(x-h)^3+p(x-h)+k$ 的圖形，就是把 $y=ax^3+px$ 向右平移 $h$ 單位、向上平移 $k$ 單位（負數代表向左或向下）。</li>
+    <li><strong>局部特徵（一次近似）</strong>：當 $x$ 非常接近 $h$ 時，$(x-h)^3$ 比 $(x-h)$ 小得多，所以圖形在 $(h,k)$ 附近非常貼近直線
+      $$y=p(x-h)+k.$$
+      這條直線就是圖形在 $(h,k)$ 處的切線，斜率為 $p$。</li>
+    <li><strong>圖形形狀（由 $a$ 與 $p$ 的正負決定）</strong>：
+      <ul>
+        <li>若 $a$ 與 $p$ <strong>同號</strong>或 $p=0$（即 $ap\ge 0$）：圖形<strong>沒有波浪</strong>（單調上升或單調下降）。</li>
+        <li>若 $a$ 與 $p$ <strong>異號</strong>（即 $ap\lt 0$）：圖形<strong>有波浪</strong>（一個局部最高點與一個局部最低點，以 $(h,k)$ 為中心對稱）。</li>
+      </ul>
+    </li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼 $h=-\dfrac{b}{3a}$ 就能消去二次項，並得到對稱中心？</span>
+  先把 $x$ 改寫成 $(x-h)+h$，代入 $ax^3+bx^2+cx+d$ 展開。看三次項與二次項：
+  $$a\bigl((x-h)+h\bigr)^3+b\bigl((x-h)+h\bigr)^2=a(x-h)^3+(3ah+b)(x-h)^2+\cdots$$
+  要讓 $(x-h)^2$ 的係數為 $0$，只要令 $3ah+b=0$，就得到
+  $$h=-\frac{b}{3a}.$$
+  二次項一消失，剩下的式子就只含 $(x-h)^3$、$(x-h)$ 與常數項 $k$，即 $f(x)=a(x-h)^3+p(x-h)+k$。<br>
+  接著把 $x=h+t$ 與 $x=h-t$ 分別代入：
+  $$f(h+t)=at^3+pt+k,\qquad f(h-t)=a(-t)^3+p(-t)+k=-at^3-pt+k.$$
+  兩式相加，三次項與一次項剛好一正一負全抵消，得到 $f(h+t)+f(h-t)=2k$，也就是說點 $(h+t,f(h+t))$ 與 $(h-t,f(h-t))$ 的中點永遠是 $(h,k)$！<br>
+  <strong>實務算 $p,k$ 的好方法：</strong>除了展開比對係數，第 7 課學過的<strong>綜合除法</strong>（連續除以 $x-h$）能一次算出 $a,0,p,k$，既快又不容易算錯。
+</div>
+
+<svg width="620" height="280" viewBox="0 0 620 280" role="img" aria-label="三次函數的兩種圖形：左圖 a 大於 0 且 p 大於 0，單調上升無波浪；右圖 a 大於 0 且 p 小於 0，有波浪；兩者皆標出對稱中心 (h,k) 與一次近似直線">
+  <defs>
+    <marker id="ax6e" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L7,4 L0,8 Z" fill="#5f6b7a"/></marker>
+  </defs>
+  <!-- 左圖：a>0, p>0 無波浪 -->
+  <line x1="25" y1="210" x2="275" y2="210" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#ax6e)"/>
+  <line x1="110" y1="265" x2="110" y2="55" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#ax6e)"/>
+  <text x="279" y="214" font-size="12" fill="#5f6b7a">x</text>
+  <text x="115" y="54" font-size="12" fill="#5f6b7a">y</text>
+  <!-- 一次近似直線 -->
+  <line x1="92" y1="207" x2="198" y2="143" stroke="#b5523b" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <!-- 曲線 -->
+  <path d="M 96,252 C 129,137 161,213 194,98" fill="none" stroke="#2f5d8a" stroke-width="2.5"/>
+  <circle cx="145" cy="175" r="4" fill="#b5523b"/>
+  <text x="153" y="185" font-size="12" fill="#b5523b">(h, k)</text>
+  <text x="25" y="24" font-size="13" fill="#1f2933">a &gt; 0, p &gt; 0（同號）：無波浪</text>
+  <text x="25" y="42" font-size="12" fill="#5f6b7a">虛線為一次近似 y = p(x−h) + k</text>
+
+  <!-- 右圖：a>0, p<0 有波浪 -->
+  <line x1="340" y1="210" x2="595" y2="210" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#ax6e)"/>
+  <line x1="430" y1="265" x2="430" y2="55" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#ax6e)"/>
+  <text x="599" y="214" font-size="12" fill="#5f6b7a">x</text>
+  <text x="435" y="54" font-size="12" fill="#5f6b7a">y</text>
+  <!-- 一次近似直線 -->
+  <line x1="423" y1="118" x2="507" y2="232" stroke="#b5523b" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <!-- 曲線 -->
+  <path d="M 395,248 C 442,-24 488,374 535,102" fill="none" stroke="#2f5d8a" stroke-width="2.5"/>
+  <circle cx="465" cy="175" r="4" fill="#b5523b"/>
+  <text x="473" y="170" font-size="12" fill="#b5523b">(h, k)</text>
+  <text x="340" y="24" font-size="13" fill="#1f2933">a &gt; 0, p &lt; 0（異號）：有波浪</text>
+  <text x="340" y="42" font-size="12" fill="#5f6b7a">局部趨勢向下，遠處仍左下右上</text>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 13（基本：化為標準式並找對稱中心）</span>
+  設 $f(x)=x^3-6x^2+9x+1$。<br>
+  (1) 將 $f(x)$ 化為 $a(x-h)^3+p(x-h)+k$ 的形式。<br>
+  (2) 求圖形的對稱中心、在對稱中心附近的一次近似直線，並判斷圖形是否有波浪。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到三次函數問對稱中心，先用 $h=-\dfrac{b}{3a}$ 算出中心橫坐標，再用連續綜合除法（或代入展開）化為 $(x-h)$ 的多項式。<br>
+    (1) $a=1$，$b=-6$，所以
+    $$h=-\frac{-6}{3\cdot 1}=2.$$
+    設 $t=x-2$，則 $x=t+2$，代入 $f(x)$：
+    $$f(t+2)=(t+2)^3-6(t+2)^2+9(t+2)+1$$
+    $$=(t^3+6t^2+12t+8)-6(t^2+4t+4)+(9t+18)+1$$
+    $$=t^3+(6-6)t^2+(12-24+9)t+(8-24+18+1)=t^3-3t+3.$$
+    換回 $t=x-2$，得
+    $$f(x)=(x-2)^3-3(x-2)+3.$$
+    (2) 對稱中心為 $(2,3)$；在 $x=2$ 附近的一次近似直線為 $y=-3(x-2)+3=-3x+9$。<br>
+    因為 $a=1\gt 0$、$p=-3\lt 0$，兩者<strong>異號</strong>，所以圖形<strong>有波浪</strong>。<br>
+    <strong>檢查：</strong>$f(2)=8-24+18+1=3$；再檢查 $f(3)=27-54+27+1=1$、$f(1)=1-6+9+1=5$，$f(3)+f(1)=6=2\cdot 3$，確實對稱於 $(2,3)$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14（平移與圖形比較）</span>
+  設 $f(x)=2x^3+6x^2+10x+7$。說明 $y=f(x)$ 的圖形可以由哪一個形如 $y=ax^3+px$ 的圖形平移得到，並判斷圖形是否嚴格遞增。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>求出 $h=-\dfrac{b}{3a}$ 並化為標準式，就能直接看出平移量與 $p$ 的正負。<br>
+    $a=2$，$b=6$，故 $h=-\dfrac{6}{3\cdot 2}=-1$。令 $t=x+1$，即 $x=t-1$：
+    $$f(t-1)=2(t-1)^3+6(t-1)^2+10(t-1)+7$$
+    $$=2(t^3-3t^2+3t-1)+6(t^2-2t+1)+(10t-10)+7$$
+    $$=2t^3+(-6+6)t^2+(6-12+10)t+(-2+6-10+7)=2t^3+4t+1.$$
+    所以
+    $$f(x)=2(x+1)^3+4(x+1)+1.$$
+    因此 $y=f(x)$ 的圖形是由 $y=2x^3+4x$ <strong>向左平移 $1$ 單位、向上平移 $1$ 單位</strong>得到的，對稱中心為 $(-1,1)$。<br>
+    因為 $a=2\gt 0$ 且 $p=4\gt 0$（同號），所以圖形沒有波浪，從左到右<strong>嚴格遞增</strong>（對所有實數 $x_1\lt x_2$ 都有 $f(x_1)\lt f(x_2)$）。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15（進階：由對稱中心與點條件反求三次函數）</span>
+  已知三次函數 $f(x)$ 的圖形對稱中心為 $(1,-2)$，且通過 $(2,0)$ 與 $(3,14)$。求 $f(x)$，並求 $f(0)$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>已知對稱中心 $(1,-2)$，千萬不要設成 $ax^3+bx^2+cx+d$（四個未知數太麻煩）！直接用標準式 $f(x)=a(x-1)^3+p(x-1)-2$，只剩兩個未知數 $a,p$。<br>
+    設 $f(x)=a(x-1)^3+p(x-1)-2$。<br>
+    代入 $(2,0)$（此時 $x-1=1$）：
+    $$a(1)^3+p(1)-2=0\ \Longrightarrow\ a+p=2.$$
+    代入 $(3,14)$（此時 $x-1=2$）：
+    $$a(2)^3+p(2)-2=14\ \Longrightarrow\ 8a+2p=16\ \Longrightarrow\ 4a+p=8.$$
+    兩式相減：$(4a+p)-(a+p)=8-2$，得 $3a=6$，$a=2$；代回得 $p=0$。<br>
+    所以
+    $$f(x)=2(x-1)^3-2=2x^3-6x^2+6x-4.$$
+    求 $f(0)$：直接利用點對稱最省事！因為 $0$ 與 $2$ 對稱於 $1$，所以 $f(0)+f(2)=2(-2)=-4$，而 $f(2)=0$，故 $f(0)=-4$。（直接代入 $2(-1)^3-2=-4$，一致。）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15b（逆向：由對稱中心與一個條件求三次函數並判斷波浪）</span>
+  三次函數 $f(x)=x^3-6x^2+cx+5$ 滿足 $f(1)=0$。求 $c$，求 $f(x)$ 的對稱中心，並判斷圖形是否有波浪。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>$f$ 的 $x^3$ 係數為 $1$、$x^2$ 係數為 $-6$，所以對稱中心的橫坐標 $h=-\dfrac{-6}{3\cdot 1}=2$ 已經固定，不必再算。<br>
+    由 $f(1)=1-6+c+5=c=0$，得 $c=0$，故 $f(x)=x^3-6x^2+5$。<br>
+    對稱中心縱坐標 $k=f(2)=8-24+5=-11$，所以中心為 $(2,-11)$。<br>
+    標準式：令 $x=t+2$，$f(t+2)=t^3-12t-11$，因此 $p=-12$。因為 $a=1\gt 0$、$p=-12\lt 0$ 異號，圖形有波浪。<br>
+    <strong>檢查：</strong>$f(1)=1-6+5=0$（與條件相符）；$f(3)+f(1)=(27-54+5)+0=-22=2\cdot(-11)$，確實以 $(2,-11)$ 為中心對稱。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15c（應用：溫度變化的局部斜率）</span>
+  某化學反應的溫度（單位：$^\circ$C）隨時間 $t$（單位：小時）變化的模型為 $T(t)=(t-2)^3-3(t-2)+30$。求 $t=2$ 時的溫度，並說明在 $t=2$ 附近溫度的變化趨勢。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>模型已經是標準式 $a(t-h)^3+p(t-h)+k$，直接讀出 $h=2$、$k=30$、$p=-3$。<br>
+    $T(2)=0-0+30=30$，所以 $t=2$ 時溫度為 $30^\circ$C，這也是對稱中心的縱坐標。<br>
+    在 $t=2$ 附近，$(t-2)^3$ 很小，所以 $T(t)\approx -3(t-2)+30$。斜率 $p=-3$，表示在 $t=2$ 附近，每增加 $1$ 小時，溫度大約下降 $3^\circ$C。<br>
+    <strong>檢查：</strong>$T(2.1)=0.001-0.3+30=29.701$，確實略低於 $30$，且每增加 $0.1$ 小時下降約 $0.3$，與斜率 $-3$ 一致。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠ 常見錯誤</span>
+  <ul>
+    <li><strong>把三次函數對稱中心的公式背成 $-\dfrac{b}{2a}$。</strong>二次函數的頂點才是 $-\dfrac{b}{2a}$；三次函數因為 $(x-h)^3$ 展開會出現 $3h$，對稱中心橫坐標是 $h=-\dfrac{b}{3a}$。</li>
+    <li><strong>以為「$p=0$」會有波浪。</strong>當 $p=0$ 時，標準式為 $a(x-h)^3+k$，圖形在對稱中心壓平但<strong>沒有波浪</strong>（仍然單調）；只有 $a$ 與 $p$ <strong>嚴格異號</strong>（$ap\lt 0$）才有波浪。</li>
+    <li><strong>把「對稱中心」誤當成「對稱軸」。</strong>三次函數沒有對稱軸（不會左右鏡射），而是點對稱：$f(h+t)+f(h-t)=2k$，不是 $f(h+t)=f(h-t)$。</li>
+    <li><strong>直接展開 $(x-h)^3$ 而不先求 $h$。</strong>三次式展開的項很多，中間容易漏項。先用 $h=-\dfrac{b}{3a}$ 找中心，再做平移，計算量少很多，也比較不容易出錯。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結（五）</span>
+  <ul>
+    <li>三次函數一定能寫成 $a(x-h)^3+p(x-h)+k$，其中 $h=-\dfrac{b}{3a}$（注意分母是 $3a$，不是 $2a$）。</li>
+    <li>對稱中心是 $(h,k)$，滿足 $f(h+t)+f(h-t)=2k$；三次函數沒有對稱軸。</li>
+    <li>$p$ 是 $(h,k)$ 處的斜率；$ap\lt 0$ 時有波浪，$ap\ge 0$ 時沒有波浪。</li>
+    <li>已知對稱中心時，直接用標準式設未知數，只需兩個未知數，比設四個係數省力。</li>
+  </ul>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、描繪多項式草圖與勘根定理</h2>
+<p>現在我們把前面五節的工具全部組合起來：端點行為告訴我們「頭尾怎麼走」，因式分解告訴我們「在哪裡穿越或相切 $x$ 軸」，$f(0)$ 給出 $y$ 截距，而「連續性」則保證圖形不會憑空跳過 $x$ 軸——這就是實用的<strong>勘根定理</strong>。</p>
+
+<div class="box tip">
+  <span class="label">💡 畫多項式函數草圖的四步驟</span>
+  <ol>
+    <li><strong>看端點行為</strong>：由次數奇偶與領導係數正負，先定出最左端與最右端往上還是往下。</li>
+    <li><strong>求截距</strong>：求 $y$ 截距 $(0,f(0))$；若能因式分解，找出所有實根（$x$ 截距）與各自的重數。</li>
+    <li><strong>定正負區間</strong>：從最右端開始，每遇到<strong>奇數重根</strong>就穿越（變號），遇到<strong>偶數重根</strong>就相切（不變號）。</li>
+    <li><strong>連成光滑曲線</strong>：標出關鍵點（必要時多代一兩個整數點幫助定高度），用光滑曲線連接，不畫尖角。</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="label">定理　勘根定理（多項式版）</span>
+  設 $f(x)$ 為實係數多項式函數，$a\lt b$ 為兩實數。若
+  $$f(a)\cdot f(b)\lt 0$$
+  （也就是 $f(a)$ 與 $f(b)$ <strong>一正一負</strong>），則在開區間 $(a,b)$ 內<strong>至少有一個實數 $c$</strong> 滿足 $f(c)=0$。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼異號就一定有根？同號就一定沒根嗎？</span>
+  因為多項式函數的圖形是<strong>連續不斷</strong>的一條線。如果點 $(a,f(a))$ 在 $x$ 軸下方，點 $(b,f(b))$ 在 $x$ 軸上方，你從下方一筆畫到上方，不管怎麼繞路，都<strong>必定至少穿過 $x$ 軸一次</strong>——那個交點的 $x$ 坐標就是實根 $c$。<br>
+  反過來要特別小心：若 $f(a)\cdot f(b)\gt 0$（同號），<strong>不能</strong>說 $(a,b)$ 裡沒有實根！因為曲線可能從上方下去穿過 $x$ 軸再穿回來（兩個根），或者碰到 $x$ 軸相切又彈回去（二重根）。所以勘根定理只能「保證有根」，不能用來「否定有根」。
+</div>
+
+<svg width="600" height="270" viewBox="0 0 600 270" role="img" aria-label="四次多項式 f(x) 等於 (x 加 2) 乘 (x 減 1) 平方乘 (x 減 3) 的草圖：兩端向上，在 x=-2 與 x=3 穿越，在 x=1 相切">
+  <defs>
+    <marker id="ax6f" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L7,4 L0,8 Z" fill="#5f6b7a"/></marker>
+  </defs>
+  <!-- 坐標軸：原點 (260, 145)，x 1單位=65px -->
+  <line x1="40" y1="145" x2="565" y2="145" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#ax6f)"/>
+  <line x1="260" y1="255" x2="260" y2="25" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#ax6f)"/>
+  <text x="570" y="150" font-size="13" fill="#5f6b7a">x</text>
+  <text x="266" y="24" font-size="13" fill="#5f6b7a">y</text>
+  <!-- 曲線 y = (x+2)(x-1)^2(x-3)，x=-2(130), x=0(260,y=-6->193), x=1(325,y=0->145), x=3(455,y=0->145) -->
+  <path d="M 105,40 C 115,95 122,125 130,145 C 148,192 175,235 205,235 C 235,235 248,205 260,193 C 285,168 305,145 325,145 C 345,145 365,180 398,180 C 425,180 442,165 455,145 C 468,125 478,88 488,40" fill="none" stroke="#2f5d8a" stroke-width="2.5"/>
+  <!-- 關鍵點 -->
+  <circle cx="130" cy="145" r="4" fill="#b5523b"/>
+  <circle cx="325" cy="145" r="4" fill="#b5523b"/>
+  <circle cx="455" cy="145" r="4" fill="#b5523b"/>
+  <circle cx="260" cy="193" r="3.5" fill="#1f2933"/>
+  <text x="112" y="136" font-size="12" fill="#1f2933">(-2, 0)</text>
+  <text x="312" y="133" font-size="12" fill="#1f2933">(1, 0) 相切</text>
+  <text x="462" y="162" font-size="12" fill="#1f2933">(3, 0)</text>
+  <text x="266" y="204" font-size="12" fill="#1f2933">(0, -6)</text>
+  <!-- 正負號標記 -->
+  <text x="86" y="80" font-size="14" fill="#2f5d8a">＋</text>
+  <text x="198" y="218" font-size="14" fill="#b5523b">－</text>
+  <text x="390" y="168" font-size="14" fill="#b5523b">－</text>
+  <text x="492" y="80" font-size="14" fill="#2f5d8a">＋</text>
+  <text x="45" y="24" font-size="14" fill="#2f5d8a">y = (x + 2)(x − 1)²(x − 3)</text>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 16（畫草圖並判別正負區間）</span>
+  設 $f(x)=(x+2)(x-1)^2(x-3)$。<br>
+  (1) 分析端點行為、$y$ 截距、$x$ 截距及各根的穿越／相切情形。<br>
+  (2) 寫出所有使 $f(x)\lt 0$ 的 $x$ 範圍。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>照著描圖四步驟走一遍，草圖出來後，哪裡在 $x$ 軸下方（$f(x)\lt 0$）就一目了然。<br>
+    (1)
+    <ul>
+      <li><strong>端點行為</strong>：次數為 $1+2+1=4$（偶數），領導係數為 $1\gt 0$，所以兩端都向上（$x\to\pm\infty$ 時 $y\to+\infty$）。</li>
+      <li><strong>$y$ 截距</strong>：$f(0)=(2)(-1)^2(-3)=-6$，過 $(0,-6)$。</li>
+      <li><strong>$x$ 截距</strong>：實根為 $x=-2$（單根，穿越）、$x=1$（二重根，相切）、$x=3$（單根，穿越）。</li>
+    </ul>
+    (2) 從最右邊（$x\gt 3$）往左掃描正負號（對照上圖）：<br>
+    • $x\gt 3$：右端向上，故 $f(x)\gt 0$。<br>
+    • 過 $x=3$（單根，變號）：在 $1\lt x\lt 3$ 時 $f(x)\lt 0$。<br>
+    • 過 $x=1$（二重根，<strong>不變號</strong>）：在 $-2\lt x\lt 1$ 時仍為 $f(x)\lt 0$（注意 $x=1$ 本身 $f(1)=0$，不滿足嚴格小於 $0$）。<br>
+    • 過 $x=-2$（單根，變號）：在 $x\lt -2$ 時 $f(x)\gt 0$。<br>
+    因此 $f(x)\lt 0$ 的解為 $-2\lt x\lt 3$ 且 $x\neq 1$（也可寫成 $-2\lt x\lt 1$ 或 $1\lt x\lt 3$）。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 17（勘根定理的應用）</span>
+  設 $f(x)=x^3-3x-1$。<br>
+  (1) 計算 $f(-2)$、$f(-1)$、$f(0)$、$f(1)$、$f(2)$。<br>
+  (2) 說明 $f(x)=0$ 在哪些相鄰整數之間各有實根，並據此判斷 $f(x)=0$ 恰有幾個實根。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>遇到無法輕易因式分解的多項式，就代入整數檢查函數值的正負變化，利用勘根定理「框住」實根。<br>
+    (1) 逐一代入：
+    $$f(-2)=(-2)^3-3(-2)-1=-8+6-1=-3\lt 0,$$
+    $$f(-1)=(-1)^3-3(-1)-1=-1+3-1=1\gt 0,$$
+    $$f(0)=0-0-1=-1\lt 0,$$
+    $$f(1)=1-3-1=-3\lt 0,$$
+    $$f(2)=8-6-1=1\gt 0.$$
+    (2) 檢查相鄰整數的乘積：<br>
+    • $f(-2)\cdot f(-1)=(-3)(1)\lt 0$ $\implies$ 在 $(-2,-1)$ 間至少有一實根；<br>
+    • $f(-1)\cdot f(0)=(1)(-1)\lt 0$ $\implies$ 在 $(-1,0)$ 間至少有一實根；<br>
+    • $f(1)\cdot f(2)=(-3)(1)\lt 0$ $\implies$ 在 $(1,2)$ 間至少有一實根。<br>
+    這三個區間互不重疊，所以已經找到至少 $3$ 個相異實根。又因為 $f(x)$ 是<strong>三次多項式</strong>，最多只有 $3$ 個實根，因此 $f(x)=0$ <strong>恰有 $3$ 個相異實根</strong>，分別落在 $(-2,-1)$、$(-1,0)$ 與 $(1,2)$ 內。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 18（基本：勘根定理找根的位置）</span>
+  證明 $f(x)=x^4-3x+1$ 在 $(0,1)$ 與 $(1,2)$ 內各至少有一個實根。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>勘根定理只需要兩個端點的函數值異號。四次式無法輕易分解，就代入端點算值。<br>
+    $f(0)=0-0+1=1\gt 0$，$f(1)=1-3+1=-1\lt 0$，兩者異號，所以在 $(0,1)$ 內至少有一實根。<br>
+    $f(2)=16-6+1=11\gt 0$，與 $f(1)=-1$ 異號，所以在 $(1,2)$ 內至少有一實根。<br>
+    <strong>注意：</strong>兩個區間不重疊，所以這兩個根是不同的實根。這裡只證明「至少」，沒有說恰有幾個。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 18b（逆向：由根與重數反求四次多項式）</span>
+  四次多項式 $f(x)$ 的領導係數為 $1$，圖形與 $x$ 軸交於 $(-1,0)$（單根）與 $(2,0)$（單根），並在原點 $(0,0)$ 與 $x$ 軸相切（二重根）。求 $f(x)$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>三個根對應三個因式：$(x+1)$、$(x-2)$，以及二重根 $(x-0)^2=x^2$。四個根的重數加起來是 $1+1+2=4$，正好是四次，所以不需要額外的常數。<br>
+    $$f(x)=x^2(x+1)(x-2).$$
+    先算 $(x+1)(x-2)=x^2-x-2$，再乘上 $x^2$：$f(x)=x^4-x^3-2x^2$。<br>
+    <strong>檢查：</strong>$f(-1)=1+1-2=0$，$f(2)=16-8-8=0$，$f(0)=0$，且 $0$ 是二重根所以 $f$ 在 $0$ 附近不變號，符合題目描述。
+  </div></details>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼「水平線與圖形的交點」就是方程式的解？</span>
+  方程式 $g(x)=k$ 的意思是：找出所有 $x$，使圖形 $y=g(x)$ 的高度恰好是 $k$。在坐標平面上，高度為 $k$ 的點全部落在水平線 $y=k$ 上，所以 $g(x)=k$ 的實根，就是 $y=g(x)$ 與 $y=k$ 的交點的 $x$ 坐標。<br>
+  這個想法讓我們可以「只改 $k$，不重解方程」：圖形畫一次，水平線上下移動，交點個數一眼就能看出來。
+</div>
+
+<figure><svg width="480" height="340" viewBox="0 0 480 340" role="img" aria-label="y 等於 x 立方減 3x 的圖形，水平線 y 等於 2、y 等於負 2 分別在最高點、最低點與圖形相切">
+  <line x1="20" y1="170" x2="460" y2="170" stroke="#1f2933" stroke-width="1.5"/>
+  <polygon points="460,170 452,166 452,174" fill="#1f2933"/>
+  <text x="456" y="162" font-size="14" fill="#1f2933" font-style="italic">x</text>
+  <line x1="240" y1="320" x2="240" y2="20" stroke="#1f2933" stroke-width="1.5"/>
+  <polygon points="240,20 236,28 244,28" fill="#1f2933"/>
+  <text x="248" y="30" font-size="14" fill="#1f2933" font-style="italic">y</text>
+  <line x1="78.5" y1="166" x2="78.5" y2="174" stroke="#1f2933"/>
+  <text x="78.5" y="188" font-size="12" text-anchor="middle" fill="#1f2933">−2</text>
+  <line x1="159.2" y1="166" x2="159.2" y2="174" stroke="#1f2933"/>
+  <text x="159.2" y="188" font-size="12" text-anchor="middle" fill="#1f2933">−1</text>
+  <line x1="320.8" y1="166" x2="320.8" y2="174" stroke="#1f2933"/>
+  <text x="320.8" y="188" font-size="12" text-anchor="middle" fill="#1f2933">1</text>
+  <line x1="401.5" y1="166" x2="401.5" y2="174" stroke="#1f2933"/>
+  <text x="401.5" y="188" font-size="12" text-anchor="middle" fill="#1f2933">2</text>
+  <line x1="236" y1="286.7" x2="244" y2="286.7" stroke="#1f2933"/>
+  <text x="233" y="290.7" font-size="12" text-anchor="end" fill="#1f2933">−3</text>
+  <line x1="236" y1="247.8" x2="244" y2="247.8" stroke="#1f2933"/>
+  <text x="233" y="251.8" font-size="12" text-anchor="end" fill="#1f2933">−2</text>
+  <line x1="236" y1="208.9" x2="244" y2="208.9" stroke="#1f2933"/>
+  <text x="233" y="212.9" font-size="12" text-anchor="end" fill="#1f2933">−1</text>
+  <line x1="236" y1="131.1" x2="244" y2="131.1" stroke="#1f2933"/>
+  <text x="233" y="135.1" font-size="12" text-anchor="end" fill="#1f2933">1</text>
+  <line x1="236" y1="92.2" x2="244" y2="92.2" stroke="#1f2933"/>
+  <text x="233" y="96.2" font-size="12" text-anchor="end" fill="#1f2933">2</text>
+  <line x1="236" y1="53.3" x2="244" y2="53.3" stroke="#1f2933"/>
+  <text x="233" y="57.3" font-size="12" text-anchor="end" fill="#1f2933">3</text>
+  <text x="234" y="186" font-size="12" text-anchor="end" fill="#1f2933">O</text>
+  <line x1="30" y1="92.2" x2="450" y2="92.2" stroke="#c0392b" stroke-width="1.3" stroke-dasharray="5,4"/>
+  <line x1="30" y1="247.8" x2="450" y2="247.8" stroke="#c0392b" stroke-width="1.3" stroke-dasharray="5,4"/>
+  <path d="M62.3,327.4 L64.1,317.7 L65.9,308.2 L67.6,299 L69.4,290 L71.2,281.2 L73,272.7 L74.7,264.4 L76.5,256.3 L78.3,248.5 L80.1,240.9 L81.9,233.5 L83.6,226.3 L85.4,219.4 L87.2,212.7 L89,206.1 L90.7,199.8 L92.5,193.7 L94.3,187.8 L96.1,182.2 L97.8,176.7 L99.6,171.4 L101.4,166.3 L103.2,161.4 L105,156.7 L106.7,152.2 L108.5,147.9 L110.3,143.7 L112.1,139.8 L113.8,136 L115.6,132.4 L117.4,128.9 L119.2,125.7 L120.9,122.6 L122.7,119.6 L124.5,116.9 L126.3,114.3 L128.1,111.8 L129.8,109.6 L131.6,107.4 L133.4,105.4 L135.2,103.6 L136.9,101.9 L138.7,100.4 L140.5,99 L142.3,97.7 L144,96.6 L145.8,95.6 L147.6,94.8 L149.4,94 L151.2,93.4 L152.9,93 L154.7,92.6 L156.5,92.4 L158.3,92.2 L160,92.2 L161.8,92.3 L163.6,92.6 L165.4,92.9 L167.1,93.3 L168.9,93.8 L170.7,94.5 L172.5,95.2 L174.3,96 L176,96.9 L177.8,97.9 L179.6,99 L181.4,100.2 L183.1,101.4 L184.9,102.8 L186.7,104.2 L188.5,105.7 L190.2,107.2 L192,108.9 L193.8,110.5 L195.6,112.3 L197.4,114.1 L199.1,116 L200.9,117.9 L202.7,119.9 L204.5,122 L206.2,124.1 L208,126.2 L209.8,128.4 L211.6,130.6 L213.3,132.9 L215.1,135.2 L216.9,137.5 L218.7,139.9 L220.5,142.3 L222.2,144.7 L224,147.2 L225.8,149.7 L227.6,152.2 L229.3,154.7 L231.1,157.2 L232.9,159.8 L234.7,162.3 L236.4,164.9 L238.2,167.4 L240,170 L241.8,172.6 L243.6,175.1 L245.3,177.7 L247.1,180.2 L248.9,182.8 L250.7,185.3 L252.4,187.8 L254.2,190.3 L256,192.8 L257.8,195.3 L259.5,197.7 L261.3,200.1 L263.1,202.5 L264.9,204.8 L266.7,207.1 L268.4,209.4 L270.2,211.6 L272,213.8 L273.8,215.9 L275.5,218 L277.3,220.1 L279.1,222.1 L280.9,224 L282.6,225.9 L284.4,227.7 L286.2,229.5 L288,231.1 L289.8,232.8 L291.5,234.3 L293.3,235.8 L295.1,237.2 L296.9,238.6 L298.6,239.8 L300.4,241 L302.2,242.1 L304,243.1 L305.7,244 L307.5,244.8 L309.3,245.5 L311.1,246.2 L312.9,246.7 L314.6,247.1 L316.4,247.4 L318.2,247.7 L320,247.8 L321.7,247.8 L323.5,247.6 L325.3,247.4 L327.1,247 L328.8,246.6 L330.6,246 L332.4,245.2 L334.2,244.4 L336,243.4 L337.7,242.3 L339.5,241 L341.3,239.6 L343.1,238.1 L344.8,236.4 L346.6,234.6 L348.4,232.6 L350.2,230.4 L351.9,228.2 L353.7,225.7 L355.5,223.1 L357.3,220.4 L359.1,217.4 L360.8,214.3 L362.6,211.1 L364.4,207.6 L366.2,204 L367.9,200.2 L369.7,196.3 L371.5,192.1 L373.3,187.8 L375,183.3 L376.8,178.6 L378.6,173.7 L380.4,168.6 L382.2,163.3 L383.9,157.8 L385.7,152.2 L387.5,146.3 L389.3,140.2 L391,133.9 L392.8,127.3 L394.6,120.6 L396.4,113.7 L398.1,106.5 L399.9,99.1 L401.7,91.5 L403.5,83.7 L405.3,75.6 L407,67.3 L408.8,58.8 L410.6,50 L412.4,41 L414.1,31.8 L415.9,22.3 L417.7,12.6" fill="none" stroke="#2f5d8a" stroke-width="2.4"/>
+  <text x="312.7" y="41.7" font-size="14" fill="#2f5d8a" text-anchor="start">y = x³ − 3x</text>
+  <text x="421.7" y="78.6" font-size="13" fill="#c0392b" text-anchor="start">k = 2</text>
+  <text x="421.7" y="234.2" font-size="13" fill="#c0392b" text-anchor="start">k = −2</text>
+  <circle cx="159.2" cy="92.2" r="4" fill="#c0392b"/>
+  <text x="167.2" y="82.2" font-size="13" fill="#c0392b" text-anchor="start">(−1, 2) 局部最高</text>
+  <circle cx="320.8" cy="247.8" r="4" fill="#c0392b"/>
+  <text x="328.8" y="263.8" font-size="13" fill="#c0392b" text-anchor="start">(1, −2) 局部最低</text>
+</svg>
+  <figcaption>圖：$y=x^3-3x$ 與水平線 $y=k$。$k=\pm 2$ 時水平線與圖形相切，$-2\lt k\lt 2$ 時交於三點。</figcaption></figure>
+
+<div class="box ex">
+  <span class="label">例題 17b（圖形解方程：參數 $k$ 與實根個數）</span>
+  設 $g(x)=x^3-3x$。說明方程式 $x^3-3x=k$ 的相異實根個數如何隨實數 $k$ 改變，並求恰有兩個相異實根的 $k$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>依照上一個 why 的想法，先畫出 $y=g(x)$ 的形狀，再把水平線 $y=k$ 由上往下移動，數交點。<br>
+    (1) 先找高低點。$g(-1)=-1+3=2$，$g(1)=1-3=-2$。由端點行為知道三次且領導係數為正，左下右上。因此圖形從左下往上升到 $(-1,2)$，再下降到 $(1,-2)$，然後再上升。$x=-1$ 是局部最高點，$x=1$ 是局部最低點。<br>
+    (2) 逐段數交點：<br>
+    • $k\gt 2$：水平線在最高點上方，只在右側上升段與圖形交一次，共 $1$ 個實根。<br>
+    • $k=2$：水平線碰到最高點 $(-1,2)$（相切），右側還與上升段交於 $x=2$，共 $2$ 個相異實根。驗算：$x^3-3x-2=(x+1)^2(x-2)$，相異根為 $-1,2$。<br>
+    • $-2\lt k\lt 2$：水平線穿過中間的下降段，三段各一個交點，共 $3$ 個實根。例如 $k=0$ 時 $x(x^2-3)=0$，根為 $0,\pm\sqrt3$。<br>
+    • $k=-2$：水平線碰到最低點 $(1,-2)$（相切），左側還與上升段交於 $x=-2$，共 $2$ 個相異實根。驗算：$x^3-3x+2=(x-1)^2(x+2)$。<br>
+    • $k\lt -2$：只在左側上升段交一次，共 $1$ 個實根。<br>
+    <strong>答：</strong>恰有兩個相異實根的 $k$ 為 $k=2$ 或 $k=-2$。<br>
+    <strong>易錯提醒：</strong>這裡數的是「相異」實根。$k=\pm 2$ 時重根不另外重複計算，所以是 $2$ 個而非 $3$ 個。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 19（草圖綜合練習：由式子畫草圖）</span>
+  設 $f(x)=-(x+1)(x-2)^2$。依草圖四步驟分析，並寫出 $f(x)\gt 0$ 與 $f(x)\le 0$ 的解。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>照草圖四步驟：端點、截距、根與重數、由右往左掃描正負。<br>
+    (1) 端點行為：展開後 $f(x)=-x^3+3x^2-4$，最高次項為 $-x^3$，次數 $3$（奇），領導係數 $-1\lt 0$，所以左上右下。<br>
+    (2) $y$ 截距：$f(0)=-(1)(4)=-4$，過 $(0,-4)$。<br>
+    (3) 根：$x=-1$ 為單根（穿越）；$x=2$ 為二重根（相切）。<br>
+    (4) 正負：$x\gt 2$ 時 $(x+1)\gt 0$、$(x-2)^2\gt 0$，前面有負號，故 $f\lt 0$。$-1\lt x\lt 2$ 時仍 $f\lt 0$（$2$ 是二重根，不變號）。$x\lt -1$ 時 $(x+1)\lt 0$，故 $f\gt 0$。<br>
+    因此 $f(x)\gt 0$ 的解為 $x\lt -1$；$f(x)\le 0$ 的解為 $x\ge -1$。<br>
+    <strong>檢查：</strong>$f(-2)=-(-1)(16)=16\gt 0$，符合 $x\lt -1$；$f(3)=-(4)(1)=-4\lt 0$，符合 $x\gt 2$。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　圖形的平移與對稱變換</span>
+  除了三次函數的對稱中心平移，任何函數 $y=f(x)$ 的圖形都遵守一套通用的幾何變換規則：
+  <ul>
+    <li><strong>平移</strong>：$y=f(x-h)+k$ 是把 $y=f(x)$ 向右平移 $h$、向上平移 $k$（口訣：對 $x$ 減向右、對 $y$ 加向上）。</li>
+    <li><strong>對 $x$ 軸對稱（上下翻轉）</strong>：$y=-f(x)$。</li>
+    <li><strong>對 $y$ 軸對稱（左右翻轉）</strong>：$y=f(-x)$。</li>
+    <li><strong>偶函數與奇函數</strong>：若對所有 $x$ 都有 $f(-x)=f(x)$（例如 $x^4-3x^2+1$，只有偶次項），圖形對稱於 $y$ 軸；若都有 $f(-x)=-f(x)$（例如 $x^3-2x$，只有奇次項），圖形對稱於原點 $(0,0)$。</li>
+  </ul>
+  <strong>例：</strong>將 $y=x^3-2x$ 先對 $x$ 軸對稱，再向右平移 $1$ 單位、向上平移 $3$ 單位，求新函數的方程式。<br>
+  <strong>解：</strong>先對 $x$ 軸對稱得 $y=-(x^3-2x)=-x^3+2x$；再向右移 $1$（把 $x$ 換成 $x-1$）、向上移 $3$（整個加 $3$），得
+  $$y=-(x-1)^3+2(x-1)+3=-x^3+3x^2-x+2.$$
+  驗算：原函數對稱中心為 $(0,0)$，對 $x$ 軸對稱後仍在 $(0,0)$，再平移後對稱中心應為 $(1,3)$；新函數 $h=-\dfrac{3}{3(-1)}=1$，$f(1)=-1+3-1+2=3$，完全吻合。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼從右往左掃描就能知道全部的正負？</span>
+  在相鄰兩個根之間，圖形連續且不碰 $x$ 軸，所以函數值在該區間內不會變號，整段都是同一個正負。只要知道每個區間的一個代表點，或由該端點的根的重數判斷變號，就能決定整段的正負。從最右邊開始，是因為右端的正負直接由端點行為得到，不必再算。<br>
+  <strong>例：</strong>$f(x)=(x+2)(x-1)^2(x-3)$ 在 $x\gt 3$ 時右端向上，故 $f\gt 0$；過 $x=3$（單根）變號，故 $1\lt x\lt 3$ 時 $f\lt 0$；過 $x=1$（二重根）不變號，故 $-2\lt x\lt 1$ 時仍 $f\lt 0$；過 $x=-2$（單根）變號，故 $x\lt -2$ 時 $f\gt 0$。
+</div>
+
+<div class="box warn">
+  <span class="label">⚠ 常見錯誤</span>
+  <ul>
+    <li><strong>誤以為 $f(a)\cdot f(b)\gt 0$ 代表 $(a,b)$ 內沒有實根。</strong>例如 $f(x)=x^2-1$ 滿足 $f(-2)=3\gt 0$、$f(2)=3\gt 0$，同號卻在 $(-2,2)$ 裡有兩個根 $\pm 1$。</li>
+    <li><strong>把平移方向搞反。</strong>$y=f(x-2)$ 是<strong>向右</strong>平移 $2$ 單位，不是向左。檢查法：原本 $x=0$ 發生在原點，現在要 $x-2=0$（即 $x=2$）才會得到同樣的 $y$ 值，所以點從 $0$ 跑去 $2$，是向右。</li>
+    <li><strong>寫不等式範圍時忘了扣掉二重根。</strong>像例題 16 問 $f(x)\lt 0$，在 $x=1$ 處 $f(1)=0$ 並不小於 $0$，不能寫成 $-2\lt x\lt 3$，必須扣掉 $x=1$。</li>
+    <li><strong>草圖只畫端點，沒有標出關鍵點。</strong>草圖至少要標出所有 $x$ 截距與 $y$ 截距；否則看不出曲線在各區間的正負。</li>
+    <li><strong>把「穿越」畫成「相切」。</strong>單根在 $x$ 軸兩側異號，必須畫成穿過去；只有偶數重根才是碰到軸後彈回同一側。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結（六）</span>
+  <ul>
+    <li>畫草圖四步驟：端點行為、$y$ 截距、實根與重數、從右往左掃描正負並連成光滑曲線。</li>
+    <li>勘根定理：$f(a)\cdot f(b)\lt 0$ 則 $(a,b)$ 內至少有一實根；同號不能推論沒有根。</li>
+    <li>從草圖讀正負區間時，單根變號、偶數重根不變號，且根本身不滿足嚴格不等式。</li>
+    <li>平移與對稱：$f(x-h)+k$ 向右 $h$、向上 $k$；$f(-x)$ 是對 $y$ 軸翻轉；$-f(x)$ 是對 $x$ 軸翻轉。</li>
+    <li>圖形解方程：$g(x)=k$ 的相異實根個數，等於水平線 $y=k$ 與 $y=g(x)$ 的交點個數；重根只算一次。</li>
+  </ul>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、隨堂練習</h2>
+<ol class="practice">
+  <li>設 $f(x)=-2x^4+3x^2-x+5$，求 $\deg f$、領導係數、常數項與 $f(-1)$。<div class="answer-space"></div></li>
+  <li>將二次函數 $f(x)=-2x^2+8x-5$ 配成頂點式，求頂點、對稱軸與最大值。<div class="answer-space"></div></li>
+  <li>已知二次函數 $y=f(x)$ 的頂點為 $(-1,4)$，且圖形通過點 $(1,-4)$，求 $f(x)$。<div class="answer-space"></div></li>
+  <li>判斷下列多項式函數圖形的端點行為（$x\to+\infty$ 與 $x\to-\infty$ 的走向）：<br>
+      (1) $f(x)=4x^6-5x^3+1$　　(2) $g(x)=-2x^5+9x^2-3$<div class="answer-space"></div></li>
+  <li>設 $f(x)=-(x+1)(x-2)^2(x-4)$，求圖形與 $x$ 軸的所有交點，並說明在每個交點是「穿越」還是「相切」。<div class="answer-space"></div></li>
+  <li>將三次函數 $f(x)=x^3+3x^2+2x-1$ 化為 $a(x-h)^3+p(x-h)+k$ 的形式，並求對稱中心與判斷圖形是否有波浪。<div class="answer-space"></div></li>
+  <li>利用勘根定理，判斷 $f(x)=x^3+x-5$ 在哪兩個連續整數之間有實根。<div class="answer-space"></div></li>
+  <li>設 $f(x)=(x+3)(x-1)^2$，利用草圖寫出所有使 $f(x)\gt 0$ 的 $x$ 範圍。<div class="answer-space"></div></li>
+  <li>設 $f(x)=x^3-3x+2$，求 $f(x)$ 的所有實根與重數，並說明圖形在每個交點是穿越還是相切。<div class="answer-space"></div></li>
+  <li>求 $f(x)=x^2-4x+7$ 的最小值，並說明為什麼它沒有最大值。<div class="answer-space"></div></li>
+  <li>設 $f(x)=-x^2+6x-5$，求頂點、$x$ 軸交點，並求 $f(x)\gt 0$ 的 $x$ 範圍。<div class="answer-space"></div></li>
+  <li>設 $f(x)=x^3-x^2-x+1$，利用因式分解求圖形與 $x$ 軸的交點，並說明各交點是穿越還是相切。<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案</summary><div>
+  1. $\deg f=4$，領導係數 $-2$，常數項 $5$；$f(-1)=-2(-1)^4+3(-1)^2-(-1)+5=-2+3+1+5=7$。<br>
+  2. $f(x)=-2(x^2-4x)-5=-2(x-2)^2+8-5=-2(x-2)^2+3$；頂點 $(2,3)$，對稱軸 $x=2$，最大值 $3$。<br>
+  3. 設 $f(x)=a(x+1)^2+4$，代入 $(1,-4)$ 得 $4a+4=-4\implies a=-2$；故 $f(x)=-2(x+1)^2+4=-2x^2-4x+2$。<br>
+  4. (1) 偶次、領導係數正：兩端皆向上（$x\to\pm\infty$ 時 $y\to+\infty$）。<br>
+     (2) 奇次、領導係數負：左上右下（$x\to+\infty$ 時 $y\to-\infty$，$x\to-\infty$ 時 $y\to+\infty$）。<br>
+  5. 交點為 $(-1,0)$（單根，穿越）、$(2,0)$（二重根，相切）、$(4,0)$（單根，穿越）。<br>
+  6. $h=-\dfrac{3}{3\cdot 1}=-1$，令 $t=x+1$（即 $x=t-1$），代入得 $(t-1)^3+3(t-1)^2+2(t-1)-1=t^3-t-1$，故 $f(x)=(x+1)^3-(x+1)-1$；對稱中心 $(-1,-1)$；因 $a=1\gt 0$、$p=-1\lt 0$ 異號，圖形有波浪。<br>
+  7. $f(1)=1+1-5=-3\lt 0$，$f(2)=8+2-5=5\gt 0$，因為 $f(1)\cdot f(2)\lt 0$，故在 $(1,2)$ 之間至少有一實根。<br>
+  8. 三次、領導係數正（左下右上），根為 $-3$（單根）與 $1$（二重根）；在 $x\gt -3$ 時圖形在 $x$ 軸上方，但 $x=1$ 時 $f(1)=0$，故解為 $x\gt -3$ 且 $x\neq 1$。<br>
+  9. $f(x)=x^3-3x+2=(x-1)^2(x+2)$，驗算：$(x^2-2x+1)(x+2)=x^3-3x+2$。根 $1$ 為二重根，圖形與 $x$ 軸相切（不穿越）；根 $-2$ 為單根，圖形穿越 $x$ 軸。<br>
+  10. $f(x)=(x-2)^2+3$，最小值為 $3$（在 $x=2$ 取到）；因為 $a=1\gt 0$，開口向上，兩端都往上，所以沒有最大值。
+</div></details>
+  11. $f(x)=-(x^2-6x)-5=-(x-3)^2+4$，頂點 $(3,4)$。令 $f(x)=0$ 得 $x=1$ 或 $x=5$（因式 $-(x-1)(x-5)$）。因 $a=-1\lt 0$ 開口向下，$f(x)\gt 0$ 的解為 $1\lt x\lt 5$。驗算 $f(3)=-9+18-5=4$。<br>
+  12. $f(x)=x^2(x-1)-(x-1)=(x-1)(x^2-1)=(x-1)^2(x+1)$。驗算：$(x^2-2x+1)(x+1)=x^3-x^2-x+1$。交點 $(1,0)$ 為二重根，圖形相切；$(-1,0)$ 為單根，圖形穿越。
+
+
+<!-- ===================== 八 ===================== -->
+<h2>八、課後習題</h2>
+<h3>【基礎題】</h3>
+<ol class="practice">
+  <li>設 $f(x)=(2x^2-x+3)(x^3+4x-2)$，不展開求 $\deg f$、領導係數、常數項與 $f(1)$。</li>
+  <li>設二次函數 $f(x)=x^2-6x+k$ 的圖形與 $x$ 軸相切（恰有一個交點），求實數 $k$ 與切點坐標。</li>
+  <li>已知三次多項式 $f(x)$ 滿足 $f(-1)=f(1)=f(2)=0$，且 $f(0)=4$，求 $f(x)$。</li>
+  <li>設 $f(x)=x^3-9x^2+24x-16$，求圖形的對稱中心、在對稱中心附近的一次近似直線，並判斷圖形是否有波浪。</li>
+</ol>
+<h3>【進階題】</h3>
+<ol class="practice" start="5">
+  <li>二次函數 $f(x)$ 的圖形通過 $(-1,8)$、$(0,3)$、$(2,5)$ 三點，求 $f(x)$ 及其最小值。</li>
+  <li>已知三次多項式 $f(x)=2x^3+ax^2+bx+c$ 的圖形在 $x=-1$ 處與 $x$ 軸相切，且 $f(1)=12$，求 $f(x)$。</li>
+  <li>已知三次函數 $y=f(x)$ 的圖形可由 $y=-x^3+3x$ 平移得到，且對稱中心為 $(2,-1)$。求 $f(x)$ 及 $f(0)$。</li>
+  <li>設 $f(x)=x^4-2x^3-3x^2$。<br>
+      (1) 因式分解 $f(x)$，求圖形與 $x$ 軸的所有交點與各根的重數。<br>
+      (2) 寫出所有使 $f(x)\le 0$ 的 $x$ 範圍。</li>
+</ol>
+<h3>【挑戰題】</h3>
+<ol class="practice" start="9">
+  <li>已知三次函數 $f(x)=ax^3+bx^2+cx+d$ 的對稱中心為 $(1,3)$，且 $f(2)=5$、$f(3)=19$。求 $f(x)$ 與 $f(-1)$。</li>
+  <li>設 $f(x)=x^3-3x^2-2x+5$，證明 $f(x)=0$ 恰有 $3$ 個相異實根，並指出它們各自落在哪兩個連續整數之間。</li>
+  <li>已知領導係數為 $1$ 的四次多項式 $f(x)$，其圖形與直線 $y=2x+1$ 在 $x=1$ 及 $x=3$ 兩處都相切。求 $f(x)$。</li>
+  <li>設三次函數 $f(x)=x^3+ax^2+bx+c$ 的圖形對稱於點 $(2,-4)$，且通過原點 $(0,0)$。求 $a,b,c$，並求 $f(x)$ 在 $(2,-4)$ 附近的一次近似直線。</li>
+</ol>
+<h3>【補充題：綜合應用】</h3>
+<ol class="practice" start="13">
+  <li>求二次函數 $f(x)=-3x^2+12x-7$ 的頂點、對稱軸與最大值。</li>
+  <li>某拋物線頂點為 $(3,-2)$，且通過 $(1,6)$。求 $f(x)$，並求它與 $x$ 軸的兩個交點。</li>
+  <li>設 $f(x)=(x-1)(x+2)(x-4)$。求 $f(0)$，並求所有使 $f(x)\gt 0$ 的 $x$ 範圍。</li>
+  <li>判斷 $f(x)=-2x^5+x^3-7$ 與 $g(x)=3x^6-x$ 兩端的走向。</li>
+  <li>已知 $f(x)=x^3-4x^2+x+6$ 且 $f(-1)=0$。求 $f(x)$ 的所有實根與各自的重數，並寫出所有使 $f(x)\lt 0$ 的 $x$ 範圍。</li>
+  <li>利用勘根定理，說明 $f(x)=x^3+2x-1$ 在 $(0,1)$ 內至少有一實根。</li>
+  <li>某三次多項式 $f(x)$ 在 $x=0$ 為單根、在 $x=2$ 為二重根，且領導係數為 $-2$。求 $f(x)$ 與 $f(1)$。</li>
+  <li>設 $f(x)=x^3-3x^2+3x-1+t$（$t$ 為實數）。證明 $f(x)=0$ 對每個實數 $t$ 恰有一個實根，並用立方根表示此根。</li>
+</ol>
+<details><summary>課後習題答案</summary><div>
+  <strong>【基礎題】</strong><br>
+  1. $\deg f=2+3=5$；領導係數 $2\cdot 1=2$；常數項 $3\cdot(-2)=-6$；$f(1)=(2-1+3)(1+4-2)=4\cdot 3=12$。<br>
+  2. 相切即判別式 $D=(-6)^2-4\cdot 1\cdot k=36-4k=0\implies k=9$；此時 $f(x)=(x-3)^2$，切點 $(3,0)$。<br>
+  3. 設 $f(x)=a(x+1)(x-1)(x-2)$，由 $f(0)=a(1)(-1)(-2)=2a=4$ 得 $a=2$；故 $f(x)=2(x+1)(x-1)(x-2)=2x^3-4x^2-2x+4$。<br>
+  4. $h=-\dfrac{-9}{3\cdot 1}=3$，令 $t=x-3$（即 $x=t+3$）代入得 $f(t+3)=(t+3)^3-9(t+3)^2+24(t+3)-16=t^3-3t+2$，故 $f(x)=(x-3)^3-3(x-3)+2$。對稱中心 $(3,2)$；一次近似直線 $y=-3(x-3)+2=-3x+11$；因 $a=1$、$p=-3$ 異號，有波浪。<br>
+  <strong>【進階題】</strong><br>
+  5. 設 $f(x)=ax^2+bx+c$，代入三點得 $c=3$、$a-b=5$、$2a+b=1$；解得 $a=2$、$b=-3$。故 $f(x)=2x^2-3x+3=2\left(x-\dfrac34\right)^2+\dfrac{15}{8}$，最小值為 $\dfrac{15}{8}$。<br>
+  6. 在 $x=-1$ 相切表示 $(x+1)^2$ 為因式，設 $f(x)=2(x+1)^2(x-k)$。代入 $f(1)=2\cdot 4(1-k)=12\implies 1-k=\dfrac32\implies k=-\dfrac12$。故 $f(x)=2(x+1)^2\left(x+\dfrac12\right)=(x^2+2x+1)(2x+1)=2x^3+5x^2+4x+1$。<br>
+  7. 由平移得 $f(x)=-(x-2)^3+3(x-2)-1=-x^3+6x^2-9x+1$；$f(0)=1$。<br>
+  8. (1) $f(x)=x^2(x^2-2x-3)=x^2(x-3)(x+1)$，交點為 $(-1,0)$（單根）、$(0,0)$（二重根）、$(3,0)$（單根）。<br>
+     (2) 四次、領導係數正（兩端向上），在 $[-1,3]$ 上 $f(x)\le 0$（含 $x=0$），故解為 $-1\le x\le 3$。<br>
+  <strong>【挑戰題】</strong><br>
+  9. 設 $f(x)=a(x-1)^3+p(x-1)+3$。由 $f(2)=a+p+3=5\implies a+p=2$；由 $f(3)=8a+2p+3=19\implies 4a+p=8$。相減得 $3a=6\implies a=2$、$p=0$，故 $f(x)=2(x-1)^3+3=2x^3-6x^2+6x+1$。因 $-1$ 與 $3$ 對稱於 $1$，$f(-1)=2\cdot 3-f(3)=6-19=-13$。<br>
+  10. 計算整數點：$f(-2)=-11\lt 0$、$f(-1)=3\gt 0$、$f(1)=1\gt 0$、$f(2)=-3\lt 0$、$f(3)=-1\lt 0$、$f(4)=13\gt 0$。由勘根定理，在 $(-2,-1)$、$(1,2)$、$(3,4)$ 三個互不重疊區間內各至少有一實根；又 $f$ 為三次多項式最多只有 $3$ 個實根，故恰有 $3$ 個相異實根，分別落在 $(-2,-1)$、$(1,2)$、$(3,4)$。<br>
+  11. 令 $g(x)=f(x)-(2x+1)$，則 $g(x)$ 為領導係數 $1$ 的四次多項式，且在 $x=1$ 與 $x=3$ 皆為二重根，故 $g(x)=(x-1)^2(x-3)^2=(x^2-4x+3)^2=x^4-8x^3+22x^2-24x+9$。因此 $f(x)=g(x)+2x+1=x^4-8x^3+22x^2-22x+10$。<br>
+  12. 設 $f(x)=(x-2)^3+p(x-2)-4$。過 $(0,0)$ 得 $(-2)^3-2p-4=0\implies p=-6$。展開得 $f(x)=(x-2)^3-6(x-2)-4=x^3-6x^2+6x$，故 $a=-6$、$b=6$、$c=0$；一次近似直線為 $y=-6(x-2)-4=-6x+8$。<br>
+  13. 配方：$f(x)=-3(x^2-4x)-7=-3\left[(x-2)^2-4\right]-7=-3(x-2)^2+5$；頂點 $(2,5)$，對稱軸 $x=2$，因 $a=-3\lt 0$ 開口向下，最大值 $5$。驗算 $f(2)=-12+24-7=5$。<br>
+  14. 設 $f(x)=a(x-3)^2-2$，代入 $(1,6)$：$4a-2=6$，$a=2$；故 $f(x)=2(x-3)^2-2=2x^2-12x+16$。令 $f(x)=0$ 得 $(x-3)^2=1$，$x=2$ 或 $x=4$，交點為 $(2,0)$、$(4,0)$。<br>
+  15. $f(0)=(-1)(2)(-4)=8$。三根 $-2,1,4$ 皆為單根，右端向上。由右往左：$x\gt 4$ 為正，$1\lt x\lt 4$ 為負，$-2\lt x\lt 1$ 為正，$x\lt -2$ 為負。故 $f(x)\gt 0$ 的解為 $-2\lt x\lt 1$ 或 $x\gt 4$。驗算 $f(2)=(1)(4)(-2)=-8\lt 0$，與區間判斷一致。<br>
+  16. $f$：次數 $5$（奇），領導係數 $-2\lt 0$，左上右下（$x\to+\infty$ 時 $y\to-\infty$，$x\to-\infty$ 時 $y\to+\infty$）。$g$：次數 $6$（偶），領導係數 $3\gt 0$，兩端都向上。<br>
+  17. 由 $f(-1)=0$ 知 $(x+1)$ 為因式，除得 $f(x)=(x+1)(x^2-5x+6)=(x+1)(x-2)(x-3)$。驗算：$(x+1)(x^2-5x+6)=x^3-4x^2+x+6$。實根 $-1,2,3$ 皆為單根。由右往左：$x\gt 3$ 正，$2\lt x\lt 3$ 負，$-1\lt x\lt 2$ 正，$x\lt -1$ 負。故 $f(x)\lt 0$ 的解為 $x\lt -1$ 或 $2\lt x\lt 3$。<br>
+  18. $f(0)=-1\lt 0$，$f(1)=1+2-1=2\gt 0$，異號，由勘根定理在 $(0,1)$ 內至少有一實根。<br>
+  19. 單根 $x=0$、二重根 $x=2$，故設 $f(x)=a\,x(x-2)^2$。領導係數為 $-2$，即 $a=-2$，所以 $f(x)=-2x(x-2)^2=-2x^3+8x^2-8x$。$f(1)=-2\cdot 1\cdot 1=-2$。驗算：$-2+8-8=-2$。<br>
+  20. $(x-1)^3=x^3-3x^2+3x-1$，所以 $f(x)=(x-1)^3+t$。令 $f(x)=0$，得 $(x-1)^3=-t$。在實數中，立方根唯一，所以 $x-1=-\sqrt[3]{t}$ 唯一，即 $x=1-\sqrt[3]{t}$。故對每個實數 $t$ 恰有一個實根。驗算：$t=0$ 時 $x=1$，$(x-1)^3=0$ 正確；$t=8$ 時 $x=-1$，$f(-1)=(-2)^3+8=0$ 正確。
+</div></details>
+
+<h2>九、題型整理</h2>
+<p>下表依「看到什麼就想到什麼」整理本課所有常考題型。每一型都標明判斷線索與對應例題，遇到題目時先對照線索，再套用步驟。</p>
+<table>
+  <tr><th>題型</th><th>判斷線索</th><th>解題步驟</th><th>對應例題</th></tr>
+  <tr><td>求次數、領導係數、求值</td><td>問「$\deg$」、「領導係數」或某點的函數值</td><td>先合併同類項、找最高次項；求值時負數加括號</td><td>例 1、例 2、隨堂 1</td></tr>
+  <tr><td>由零點反求多項式</td><td>已知 $f(a)=0$ 或已知根與重數</td><td>每個根寫一個因式；缺的常數用另一點定出</td><td>例 3、例 11、例 12b</td></tr>
+  <tr><td>配方求頂點與最值</td><td>一般式 $ax^2+bx+c$，問頂點、對稱軸、最大或最小值</td><td>提出 $a$，補一半再平方，寫成 $a(x-h)^2+k$；看 $a$ 的正負決定最值</td><td>例 5、例 7b、例 7c</td></tr>
+  <tr><td>由頂點或點反求二次函數</td><td>已知頂點 $(h,k)$ 與一點，或三點</td><td>有頂點用頂點式設未知數；只有三點則設一般式解聯立</td><td>例 6、例 7、例 7b</td></tr>
+  <tr><td>平移問題</td><td>問「向左、向右、向上、向下平移後的式子」</td><td>$x$ 換成 $x\mp$ 平移量；整體加減 $y$ 方向的平移量</td><td>例 7d、例 14、延伸</td></tr>
+  <tr><td>端點行為</td><td>問「$x\to\pm\infty$ 時的走向」或「利潤、溫度在遠處的趨勢」</td><td>只看最高次項：次數奇偶、領導係數正負</td><td>例 8、例 9c、例 9d</td></tr>
+  <tr><td>根的重數與穿越、相切</td><td>題目給因式分解，或問「交點是穿越還是相切」</td><td>看每個因式的指數：奇數穿越，偶數相切；從右往左掃描正負</td><td>例 10、例 12、例 16</td></tr>
+  <tr><td>利用圖形解不等式</td><td>問 $f(x)\gt 0$ 或 $f(x)\le 0$ 的範圍</td><td>找所有根，畫草圖，依正負區間寫答案；相切點要分開寫</td><td>例 16、隨堂 8、課後 8</td></tr>
+  <tr><td>三次函數的對稱中心</td><td>問對稱中心、一次近似直線、是否有波浪</td><td>$h=-\dfrac{b}{3a}$，代入得 $p,k$；看 $ap$ 的正負</td><td>例 13、例 14、例 15、例 15b、例 15c</td></tr>
+  <tr><td>勘根定理與實根位置</td><td>問「實根在哪兩個整數之間」或「有沒有根」</td><td>代入整數算函數值；找異號的相鄰點；注意同號不能否定有根</td><td>例 17、例 18、課後挑戰 10</td></tr>
+</table>
+
+<!-- ===================== 題型 ===================== -->
+<h2>十、重點整理</h2>
+<div class="box tip">
+  <span class="label">📋 本課核心公式與圖形觀念總覽</span>
+  <table>
+    <tr><th>主題</th><th>核心公式／性質</th><th>關鍵判斷</th></tr>
+    <tr><td>多項式函數</td><td>$f(x)=a_nx^n+\cdots+a_0$（$a_n\neq 0$）</td><td>定義域為 $\mathbb{R}$；圖形連續、光滑、無漸近線；$f(0)=a_0$ 為 $y$ 截距</td></tr>
+    <tr><td>二次函數</td><td>$f(x)=a(x-h)^2+k$，$h=-\dfrac{b}{2a}$，$k=f(h)$</td><td>頂點 $(h,k)$、對稱軸 $x=h$；$a\gt 0$ 開口向上有最小值，$a\lt 0$ 開口向下有最大值</td></tr>
+    <tr><td>端點行為</td><td>遠處由最高次項 $a_nx^n$ 決定</td><td>偶次同向、奇次反向；$a_n\gt 0$ 右端向上，$a_n\lt 0$ 右端向下</td></tr>
+    <tr><td>重根與 $x$ 軸</td><td>$f(x)=(x-a)^m g(x)$，$g(a)\neq 0$</td><td>$m$ 奇數：穿越（$m\ge 3$ 會先壓平）；$m$ 偶數：相切不穿越（兩側同號）</td></tr>
+    <tr><td>三次函數</td><td>$f(x)=a(x-h)^3+p(x-h)+k$，$h=-\dfrac{b}{3a}$</td><td>對稱中心 $(h,k)$；一次近似 $y=p(x-h)+k$；$ap\lt 0$ 有波浪，$ap\ge 0$ 無波浪</td></tr>
+    <tr><td>勘根定理</td><td>$f(a)\cdot f(b)\lt 0$</td><td>$(a,b)$ 內至少有一實根；同號不能推論沒有實根</td></tr>
+  </table>
+  <p>掌握了「端點行為」與「重根的穿越／相切」之後，我們就能從圖形一眼讀出 $f(x)\gt 0$ 或 $f(x)\lt 0$ 的區間——這正是下一課<strong>〈多項式不等式〉</strong>最核心的解題武器！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_8_插值多項式.html">← 上一課：插值多項式</a>
+  <a href="lesson_10_多項式不等式.html">下一課：多項式不等式 →</a>
+</footer>
+</div>
+</body>
+</html>

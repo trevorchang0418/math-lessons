@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>國中二年級｜第 6 課 等差數列與等差級數</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">國中二年級</a> › 第 6 課</nav>
+
+<header class="lesson">
+  <div class="tag">國中二年級・第 6 課</div>
+  <h1>等差數列與等差級數</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>認識數列與級數的基本名詞（首項、末項、項數、第 $n$ 項、公差），並能從生活與圖形中觀察出數列的規律。</li>
+    <li>理解等差數列的意義，能自行推導並熟練運用一般項公式 $a_n = a_1 + (n-1)d$ 與推廣式 $a_n = a_m + (n-m)d$。</li>
+    <li>理解等差中項的代數與數線幾何意義，並能運用對稱性質簡化計算。</li>
+    <li>透過高斯配對法與梯形面積圖解，理解等差級數求和公式的由來，並能根據已知條件挑選最合適的公式。</li>
+    <li>能將等差數列與等差級數結合方程式、不等式，解決座位安排、儲蓄累積、圖形計數與倍數求和等應用問題。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  學習本課前，建議先確認以下前面課程的基礎工具：
+  <ul>
+    <li><strong>國一第 6、7 課（一元一次方程式、二元一次聯立方程式）</strong>：利用兩項條件列出 $a_1$ 與 $d$ 的聯立方程式求解。</li>
+    <li><strong>國一第 10 課（一元一次不等式）</strong>：判斷等差數列「從第幾項開始大於 $0$ 或小於 $0$」時，解出 $n$ 的範圍並取正整數。</li>
+    <li><strong>國二第 5 課（一元二次方程式）</strong>：已知等差級數的和 $S_n$ 反求項數 $n$ 時，常會化簡成 $an^2 + bn + c = 0$，利用十字交乘法或公式解 $n = \dfrac{-b \pm \sqrt{b^2-4ac}}{2a}$ 求解，並檢驗 $n$ 必須為正整數。</li>
+  </ul>
+</div>
+
+<p><strong>這一課在學什麼？為什麼要學？</strong><br>
+仔細觀察生活周遭，許多數字並不是雜亂無章地出現，而是按照固定的節奏前進：音樂廳裡第一排有 $20$ 個座位，往後每一排都多 $2$ 個座位；每天固定存下 $50$ 元，存摺裡的金額一天天穩定增加；或是日曆上同一個星期幾的日期總是相差 $7$ 天。這些「按照順序排好、相鄰兩項差都固定」的數字，就是<strong>等差數列</strong>；而當我們想知道「整個音樂廳總共有幾個座位？」或「連續存 $30$ 天總共存了多少錢？」時，把這些項全部加起來，就是<strong>等差級數</strong>。學會這個單元，你不只能一眼看穿數字背後的規律，更能用短短一行公式，瞬間算出上百項的總和，這也是高中學習「數列與級數」及「線型函數」的重要基石。</p>
+
+<h2>一、認識數列與等差數列</h2>
+
+<p>先來看三個生活中的數字排列：</p>
+<ul>
+  <li>小晴原本有 $100$ 元，之後每天多存 $30$ 元，每天結算的金額依序是：$100,\ 130,\ 160,\ 190,\ 220,\ \dots$</li>
+  <li>某高山步道海拔每上升 $100$ 公尺，氣溫就下降 $0.6^\circ\mathrm{C}$。若山腳氣溫為 $24^\circ\mathrm{C}$，每隔 $100$ 公尺測得的氣溫依序是：$24,\ 23.4,\ 22.8,\ 22.2,\ 21.6,\ \dots$</li>
+  <li>一星期七天的日期（從 3 號開始）：$3,\ 4,\ 5,\ 6,\ 7,\ 8,\ 9$。</li>
+</ul>
+<p>像這樣把一串數字按照先後順序排成一列，就稱為「數列」。</p>
+
+<div class="box def">
+  <span class="label">定義　數列與各項名詞</span>
+  <ul>
+    <li>將一群數依照一定順序排成一列，稱為<strong>數列</strong>，通常記作 $a_1,\ a_2,\ a_3,\ \dots,\ a_n,\ \dots$（簡記為 $\langle a_n \rangle$）。</li>
+    <li>數列中的每一個數稱為<strong>項</strong>。排在第 $1$ 個的數 $a_1$ 稱為<strong>首項</strong>，排在第 $2$ 個的數 $a_2$ 稱為<strong>第 $2$ 項</strong>，依此類推，排在第 $n$ 個的數 $a_n$ 稱為<strong>第 $n$ 項</strong>（或<strong>一般項</strong>）。</li>
+    <li>如果一個數列只有有限多項（例如共有 $n$ 項），稱為<strong>有窮數列</strong>，其最後一項 $a_n$ 稱為<strong>末項</strong>，$n$ 稱為<strong>項數</strong>；如果項數有無限多項，稱為<strong>無窮數列</strong>。</li>
+  </ul>
+</div>
+
+<p>回到剛才的例子，你會發現它們有一個共同特徵：<strong>「後一項減去前一項」的差永遠一樣</strong>！第一例每次都 $+30$，第二例每次都 $-0.6$，第三例每次都 $+1$。這種最基本、也最實用的數列，就叫做等差數列。</p>
+
+<div class="box def">
+  <span class="label">定義　等差數列與公差</span>
+  一個數列 $a_1,\ a_2,\ a_3,\ \dots,\ a_n$ 中，如果<strong>任意相鄰兩項，後項減去前項的差都相等</strong>，即
+  $$a_2 - a_1 = a_3 - a_2 = a_4 - a_3 = \dots = a_n - a_{n-1} = d$$
+  則稱此數列為<strong>等差數列</strong>，這個固定的差 $d$ 稱為<strong>公差</strong>。
+  <ul>
+    <li>當 $d \gt  0$ 時，數列由小到大，稱為<strong>遞增等差數列</strong>（例如 $2, 5, 8, 11$，$d=3$）。</li>
+    <li>當 $d \lt  0$ 時，數列由大到小，稱為<strong>遞減等差數列</strong>（例如 $10, 6, 2, -2$，$d=-4$）。</li>
+    <li>當 $d = 0$ 時，每一項都相等，稱為<strong>常數數列</strong>（例如 $7, 7, 7, 7$，$d=0$），它也是等差數列！</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基本）判斷等差數列與求公差</span>
+  判斷下列各數列是否為等差數列；若是，請寫出它的首項 $a_1$、公差 $d$ 與接下來兩項：
+  <ol>
+    <li>$-5,\ -1,\ 3,\ 7,\ \dots$</li>
+    <li>$12,\ 9.5,\ 7,\ 4.5,\ \dots$</li>
+    <li>$1,\ 4,\ 9,\ 16,\ \dots$</li>
+    <li>$\dfrac{1}{2},\ \dfrac{1}{2},\ \dfrac{1}{2},\ \dfrac{1}{2},\ \dots$</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>檢驗「每一組相鄰兩項的差（後項 $-$ 前項）」是否全部相同，不能只看前兩項就下結論！<br>
+    (1) $a_2 - a_1 = (-1) - (-5) = 4$，$a_3 - a_2 = 3 - (-1) = 4$，$a_4 - a_3 = 7 - 3 = 4$。<br>
+    差都相等，是等差數列。首項 $a_1 = -5$，公差 $d = 4$，接下來兩項為 $7 + 4 = 11$ 與 $11 + 4 = 15$。<br><br>
+    (2) $9.5 - 12 = -2.5$，$7 - 9.5 = -2.5$，$4.5 - 7 = -2.5$。<br>
+    差都相等，是等差數列。首項 $a_1 = 12$，公差 $d = -2.5$，接下來兩項為 $4.5 + (-2.5) = 2$ 與 $2 + (-2.5) = -0.5$。<br><br>
+    (3) $4 - 1 = 3$，$9 - 4 = 5$，$16 - 9 = 7$。相鄰兩項的差並不固定（它們是平方數 $1^2, 2^2, 3^2, 4^2$），所以<strong>不是</strong>等差數列。<br><br>
+    (4) $\dfrac{1}{2} - \dfrac{1}{2} = 0$，每一組相鄰兩項的差都是 $0$。差都相等，是等差數列（常數數列）。首項 $a_1 = \dfrac{1}{2}$，公差 $d = 0$，接下來兩項都是 $\dfrac{1}{2}$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（進階）從圖形規律找等差數列</span>
+  用等長的火柴棒依序排成相連的正方形：圖 1 排成 $1$ 個正方形用了 $4$ 根，圖 2 排成 $2$ 個相連正方形用了 $7$ 根，圖 3 排成 $3$ 個相連正方形用了 $10$ 根……依此規律：
+  <ol>
+    <li>寫出圖 1 到圖 5 所需的火柴棒根數，並說明為什麼它形成等差數列。</li>
+    <li>圖 10 需要幾根火柴棒？</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>遇到圖形規律題，先觀察「每多增加一個單位圖形，會多出幾根火柴棒」。<br>
+    (1) 第 1 個正方形需要 $4$ 根火柴棒；之後每往右多接 $1$ 個正方形，因為共用左邊那 $1$ 根，所以只需補上「上、右、下」共 $3$ 根火柴棒。<br>
+    因此圖 1 到圖 5 所需的火柴棒根數依序為：$4,\ 7,\ 10,\ 13,\ 16$。<br>
+    由於每多 $1$ 個正方形都固定增加 $3$ 根，任意相鄰兩項的差恆為 $3$，故為首項 $a_1 = 4$、公差 $d = 3$ 的等差數列。<br><br>
+    (2) 從圖 1 到圖 10，一共多接了 $10 - 1 = 9$ 個正方形，所以共增加 $9 \times 3 = 27$ 根火柴棒。<br>
+    因此圖 10 需要 $4 + 9 \times 3 = 4 + 27 = 31$ 根火柴棒。
+  </div></details>
+</div>
+
+<h2>二、等差數列的一般項公式</h2>
+
+<p>在例題 2 中，要算圖 10 的火柴棒數，我們並沒有從圖 1 一路慢慢加到圖 10，而是發現「從第 1 項走到第 10 項，一共加了 $9$ 次公差」。如果要算第 $100$ 項呢？只要把這個規律寫成公式，任何一項都能一步算出！</p>
+
+<div class="box why">
+  <span class="label">💡 推導　為什麼是 $(n-1)d$，而不是 $nd$？</span>
+  設等差數列的首項為 $a_1$、公差為 $d$，我們把前幾項一步一步寫出來：
+  <ul>
+    <li>第 $1$ 項：$a_1 = a_1 + 0 \cdot d$</li>
+    <li>第 $2$ 項：$a_2 = a_1 + d = a_1 + 1 \cdot d$</li>
+    <li>第 $3$ 項：$a_3 = a_2 + d = (a_1 + d) + d = a_1 + 2 \cdot d$</li>
+    <li>第 $4$ 項：$a_4 = a_3 + d = (a_1 + 2d) + d = a_1 + 3 \cdot d$</li>
+  </ul>
+  這就像「植樹問題」或「走樓梯」：從第 $1$ 棵樹走到第 $n$ 棵樹，中間只有 <strong>$(n-1)$ 個間隔</strong>。每跨越一個間隔就加上一個公差 $d$，所以從 $a_1$ 走到 $a_n$，總共加了 $(n-1)$ 個 $d$！<br>
+  同樣的道理，如果你是從第 $m$ 項 $a_m$ 出發，走到第 $n$ 項 $a_n$，中間跨越了 $(n-m)$ 個間隔，因此 $a_n = a_m + (n-m)d$。
+</div>
+
+<svg width="620" height="125" viewBox="0 0 620 125" role="img" aria-label="數線上等差數列 3, 7, 11, 15, 19 的等距跳躍圖，顯示從 a1 到 a5 共有 4 個公差 d=4">
+  <line x1="30" y1="78" x2="590" y2="78" stroke="#1f2933" stroke-width="2"/>
+  <polygon points="590,78 580,73 580,83" fill="#1f2933"/>
+  <!-- 刻度與點：x = 80, 195, 310, 425, 540（間距 115） -->
+  <g fill="#2f5d8a" stroke="#2f5d8a">
+    <circle cx="80" cy="78" r="5"/>
+    <circle cx="195" cy="78" r="5"/>
+    <circle cx="310" cy="78" r="5"/>
+    <circle cx="425" cy="78" r="5"/>
+    <circle cx="540" cy="78" r="5"/>
+  </g>
+  <!-- 跳躍弧線 -->
+  <g fill="none" stroke="#c05621" stroke-width="2">
+    <path d="M 80 70 Q 137.5 22 195 70"/>
+    <path d="M 195 70 Q 252.5 22 310 70"/>
+    <path d="M 310 70 Q 367.5 22 425 70"/>
+    <path d="M 425 70 Q 482.5 22 540 70"/>
+  </g>
+  <!-- 弧線箭頭 -->
+  <g fill="#c05621">
+    <polygon points="195,70 186,63 190,59"/>
+    <polygon points="310,70 301,63 305,59"/>
+    <polygon points="425,70 416,63 420,59"/>
+    <polygon points="540,70 531,63 535,59"/>
+  </g>
+  <!-- +d 標籤 -->
+  <g font-size="14" text-anchor="middle" fill="#c05621" font-weight="700">
+    <text x="137.5" y="34">+d (+4)</text>
+    <text x="252.5" y="34">+d (+4)</text>
+    <text x="367.5" y="34">+d (+4)</text>
+    <text x="482.5" y="34">+d (+4)</text>
+  </g>
+  <!-- 數值與項次標籤 -->
+  <g font-size="15" text-anchor="middle" fill="#1f2933">
+    <text x="80" y="100">3</text>
+    <text x="195" y="100">7</text>
+    <text x="310" y="100">11</text>
+    <text x="425" y="100">15</text>
+    <text x="540" y="100">19</text>
+  </g>
+  <g font-size="13" text-anchor="middle" fill="#2f5d8a" font-weight="600">
+    <text x="80" y="118">a₁</text>
+    <text x="195" y="118">a₂</text>
+    <text x="310" y="118">a₃</text>
+    <text x="425" y="118">a₄</text>
+    <text x="540" y="118">a₅ = a₁ + 4d</text>
+  </g>
+</svg>
+
+<div class="box thm">
+  <span class="label">公式　等差數列的一般項公式</span>
+  設等差數列的首項為 $a_1$、公差為 $d$，則：
+  <ol>
+    <li><strong>基本式</strong>：$a_n = a_1 + (n - 1)d$</li>
+    <li><strong>推廣式（任意兩項關係）</strong>：$a_n = a_m + (n - m)d$</li>
+    <li><strong>公差捷徑公式</strong>：已知第 $m$ 項與第 $n$ 項（$m \neq n$），則
+      $$d = \frac{a_n - a_m}{n - m} = \frac{\text{兩項數值差}}{\text{兩項項數差}}$$
+    </li>
+    <li><strong>求項數公式</strong>：當 $d \neq 0$ 時，將基本式移項可得
+      $$n = \frac{a_n - a_1}{d} + 1$$
+      （記法：「頭尾距離除以公差」得到間隔數，<strong>最後記得加 $1$</strong> 才是總項數！）
+    </li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（基本）套用一般項公式求某項與項數</span>
+  已知一等差數列為 $7,\ 11,\ 15,\ 19,\ \dots$，回答下列問題：
+  <ol>
+    <li>求這個數列的第 $25$ 項 $a_{25}$。</li>
+    <li>$123$ 是這個數列的第幾項？</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先找出首項 $a_1$ 與公差 $d$，再套用 $a_n = a_1 + (n-1)d$。<br>
+    由題意得 $a_1 = 7$，公差 $d = 11 - 7 = 4$。<br><br>
+    (1) 將 $n = 25$ 代入一般項公式：
+    $$a_{25} = a_1 + (25 - 1)d = 7 + 24 \times 4 = 7 + 96 = 103$$
+    (2) 設 $123$ 是第 $n$ 項，即 $a_n = 123$：
+    $$7 + (n - 1) \times 4 = 123$$
+    $$(n - 1) \times 4 = 116$$
+    $$n - 1 = 29 \implies n = 30$$
+    故 $123$ 是第 $30$ 項。（驗算：$7 + 29 \times 4 = 7 + 116 = 123$，正確！）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（中階）已知任意兩項求公差與指定項</span>
+  已知一個等差數列的第 $5$ 項是 $17$，第 $12$ 項是 $45$，求：(1) 公差 $d$　(2) 首項 $a_1$　(3) 第 $20$ 項 $a_{20}$。
+  <details><summary>看詳解</summary><div>
+    <strong>方法一（推廣式捷徑法——最快！）：</strong><br>
+    (1) 從 $a_5$ 到 $a_{12}$ 間隔 $12 - 5 = 7$ 個公差，所以：
+    $$d = \frac{a_{12} - a_5}{12 - 5} = \frac{45 - 17}{7} = \frac{28}{7} = 4$$
+    (2) 由 $a_5 = a_1 + 4d$，代入 $a_5 = 17, d = 4$：
+    $$17 = a_1 + 4 \times 4 \implies a_1 = 17 - 16 = 1$$
+    (3) 求 $a_{20}$ 可以直接從 $a_{12}$ 往後跳 $8$ 格，或從 $a_1$ 往後跳 $19$ 格：
+    $$a_{20} = a_1 + 19d = 1 + 19 \times 4 = 1 + 76 = 77$$
+    （驗算：$a_{12} + 8d = 45 + 8 \times 4 = 45 + 32 = 77$，一致！）<br><br>
+    <strong>方法二（二元一次聯立方程式）：</strong><br>
+    依一般項公式列式：
+    $$\begin{cases} a_1 + 4d = 17 & \cdots (1) \\ a_1 + 11d = 45 & \cdots (2) \end{cases}$$
+    $(2) - (1)$ 得 $7d = 28 \implies d = 4$，代回 $(1)$ 得 $a_1 = 1$，再算 $a_{20} = 77$。兩種方法本質完全相同，熟練後推薦用方法一，心算就能解出 $d$！
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（進階）遞減等差數列的正負分界（結合不等式）</span>
+  已知等差數列 $85,\ 79,\ 73,\ 67,\ \dots$，請問從第幾項開始變成負數？這一個負數是多少？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到「從第幾項開始為負數」，立刻想到列不等式 $a_n \lt  0$，解出 $n$ 的範圍後取<strong>最小的正整數</strong>。<br>
+    首項 $a_1 = 85$，公差 $d = 79 - 85 = -6$。<br>
+    一般項為：
+    $$a_n = 85 + (n - 1)(-6) = 85 - 6n + 6 = 91 - 6n$$
+    令 $a_n \lt  0$：
+    $$91 - 6n \lt  0 \implies 91 \lt  6n \implies n \gt  \frac{91}{6} = 15\frac{1}{6}$$
+    因為項數 $n$ 必須是正整數，所以滿足條件的最小整數是 $n = 16$。<br>
+    代入檢驗：$a_{15} = 91 - 6 \times 15 = 1 \gt  0$（還是正數），而 $a_{16} = 91 - 6 \times 16 = -5 \lt  0$。<br>
+    <strong>答：</strong>從第 $16$ 項開始為負數，該項為 $-5$。
+  </div></details>
+</div>
+
+<h2>三、等差中項與對稱性質</h2>
+
+<p>如果要在 $4$ 和 $14$ 中間插入一個數 $m$，讓 $4,\ m,\ 14$ 成為等差數列，那麼 $m$ 應該是 $9$——你發現了嗎？$9$ 剛好就是 $4$ 和 $14$ 的<strong>平均數</strong>（在數線上剛好是兩點的中點）！</p>
+
+<div class="box def">
+  <span class="label">定義　等差中項</span>
+  若三數 $a,\ b,\ c$ 成等差數列，則中間的數 $b$ 稱為 $a$ 與 $c$ 的<strong>等差中項</strong>（也就是算術平均數），滿足：
+  $$b - a = c - b \iff 2b = a + c \iff b = \frac{a + c}{2}$$
+</div>
+
+<div class="box why">
+  <span class="label">💡 直觀解釋　等差數列的「中心對稱」魔力</span>
+  在等差數列中，因為相鄰兩項的距離固定都是 $d$，所以把數列標在數線上時，所有點會呈現<strong>等距且左右對稱</strong>的排列！<br>
+  以 5 項的等差數列 $a_1,\ a_2,\ a_3,\ a_4,\ a_5$ 為例：
+  <ul>
+    <li>$a_2 = a_3 - d$，$a_4 = a_3 + d$，相加時 $-d$ 與 $+d$ 剛好抵銷：$a_2 + a_4 = 2a_3$。</li>
+    <li>$a_1 = a_3 - 2d$，$a_5 = a_3 + 2d$，相加時 $-2d$ 與 $+2d$ 也抵銷：$a_1 + a_5 = 2a_3$。</li>
+  </ul>
+  更一般地，只要兩個項的<strong>「下標和」相等</strong>，也就是 $m + n = p + q$，那麼：
+  $$a_m + a_n = \bigl(a_1 + (m-1)d\bigr) + \bigl(a_1 + (n-1)d\bigr) = 2a_1 + (m+n-2)d$$
+  $$a_p + a_q = \bigl(a_1 + (p-1)d\bigr) + \bigl(a_1 + (q-1)d\bigr) = 2a_1 + (p+q-2)d$$
+  因為 $m + n = p + q$，兩式必定完全相等！這就是後面推導「等差級數求和公式」的核心秘密。
+</div>
+
+<svg width="600" height="140" viewBox="0 0 600 140" role="img" aria-label="等差數列的數線對稱圖：a1=4, a2=9, a3=14, a4=19, a5=24，顯示 a1+a5 = a2+a4 = 2a3 = 28">
+  <line x1="30" y1="88" x2="570" y2="88" stroke="#1f2933" stroke-width="2"/>
+  <polygon points="570,88 560,83 560,93" fill="#1f2933"/>
+  <!-- 5 個等距點：x = 80, 190, 300, 410, 520（間距 110） -->
+  <circle cx="80" cy="88" r="5" fill="#2f5d8a"/>
+  <circle cx="190" cy="88" r="5" fill="#2f5d8a"/>
+  <circle cx="300" cy="88" r="6" fill="#c05621"/>
+  <circle cx="410" cy="88" r="5" fill="#2f5d8a"/>
+  <circle cx="520" cy="88" r="5" fill="#2f5d8a"/>
+  <!-- 外層對稱弧：a1 到 a5 -->
+  <path d="M 80 80 Q 300 -6 520 80" fill="none" stroke="#2f5d8a" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="300" y="24" font-size="14" text-anchor="middle" fill="#2f5d8a" font-weight="700">a₁ + a₅ = 4 + 24 = 28 = 2a₃</text>
+  <!-- 內層對稱弧：a2 到 a4 -->
+  <path d="M 190 80 Q 300 40 410 80" fill="none" stroke="#3c8c74" stroke-width="2"/>
+  <text x="300" y="50" font-size="14" text-anchor="middle" fill="#3c8c74" font-weight="700">a₂ + a₄ = 9 + 19 = 28 = 2a₃</text>
+  <!-- 數值與標籤 -->
+  <g font-size="15" text-anchor="middle" fill="#1f2933">
+    <text x="80" y="110">4</text>
+    <text x="190" y="110">9</text>
+    <text x="300" y="110" fill="#c05621" font-weight="700">14</text>
+    <text x="410" y="110">19</text>
+    <text x="520" y="110">24</text>
+  </g>
+  <g font-size="13" text-anchor="middle" fill="#5f6b7a">
+    <text x="80" y="128">a₁</text>
+    <text x="190" y="128">a₂</text>
+    <text x="300" y="128" fill="#c05621" font-weight="700">a₃（中心）</text>
+    <text x="410" y="128">a₄</text>
+    <text x="520" y="128">a₅</text>
+  </g>
+</svg>
+
+<div class="box thm">
+  <span class="label">性質　等差數列的對稱性質與對稱假設法</span>
+  <ol>
+    <li><strong>下標和性質</strong>：在等差數列中，若 $m + n = p + q$，則 $a_m + a_n = a_p + a_q$。特別地，若 $m + n = 2k$，則 $a_m + a_n = 2a_k$。</li>
+    <li><strong>對稱假設技巧</strong>（題目給「連續幾項的和與積／平方和」時超好用！）：
+      <ul>
+        <li>三數成等差：設為 $x - d,\ x,\ x + d$（三數之和直接是 $3x$，立刻消掉 $d$！）。</li>
+        <li>四數成等差：設為 $x - 3k,\ x - k,\ x + k,\ x + 3k$（公差是 $2k$，四數之和直接是 $4x$）。</li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（基本）等差中項與插入多個等差中項</span>
+  <ol>
+    <li>若 $2x - 1,\ 3x + 2,\ 6x - 3$ 三數成等差數列，求 $x$ 的值。</li>
+    <li>在 $5$ 與 $33$ 之間插入 $6$ 個數，使這 $8$ 個數成等差數列，求插入的第 $4$ 個數。</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    (1) <strong>想法：</strong>三數成等差，直接套用「中間項的 $2$ 倍 $=$ 頭尾兩項之和」。
+    $$2(3x + 2) = (2x - 1) + (6x - 3)$$
+    $$6x + 4 = 8x - 4$$
+    $$8 = 2x \implies x = 4$$
+    （驗算：三數為 $7,\ 14,\ 21$，公差都是 $7$，正確！）<br><br>
+    (2) <strong>想法：</strong>注意項數！「原本 $2$ 個數 $+$ 插入 $6$ 個數 $=$ 共 $8$ 個數」，所以 $a_1 = 5$、$a_8 = 33$。<br>
+    先求公差：
+    $$d = \frac{a_8 - a_1}{8 - 1} = \frac{33 - 5}{7} = \frac{28}{7} = 4$$
+    題目問「插入的第 $4$ 個數」，它排在 $a_1$ 後面的第 $4$ 個位置，也就是整個數列的<strong>第 $5$ 項 $a_5$</strong>！
+    $$a_5 = a_1 + 4d = 5 + 4 \times 4 = 21$$
+    <strong>答：</strong>(1) $x = 4$　(2) $21$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（進階）三數成等差的對稱假設法</span>
+  已知三數成等差數列，其和為 $24$，其積為 $440$，求這三個數。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到「三數成等差，已知和與積」，不要傻傻設 $a_1,\ a_1+d,\ a_1+2d$，改用對稱假設 $x - d,\ x,\ x + d$，計算會瞬間簡化！<br>
+    設此三數為 $x - d,\ x,\ x + d$。<br>
+    步驟 1：利用「和為 $24$」求中心數 $x$：
+    $$(x - d) + x + (x + d) = 24 \implies 3x = 24 \implies x = 8$$
+    步驟 2：將 $x = 8$ 代入「積為 $440$」，並運用平方差公式 $(a-b)(a+b) = a^2 - b^2$：
+    $$(8 - d) \cdot 8 \cdot (8 + d) = 440$$
+    兩邊同除以 $8$：
+    $$(8 - d)(8 + d) = 55$$
+    $$64 - d^2 = 55 \implies d^2 = 9 \implies d = \pm 3$$
+    步驟 3：檢驗兩組公差：
+    <ul>
+      <li>當 $d = 3$ 時，三數為 $5,\ 8,\ 11$。</li>
+      <li>當 $d = -3$ 時，三數為 $11,\ 8,\ 5$。</li>
+    </ul>
+    兩組其實是同樣三個數（順序相反）。<br>
+    <strong>答：</strong>這三個數為 $5,\ 8,\ 11$（或 $11,\ 8,\ 5$）。
+  </div></details>
+</div>
+
+<h2>四、認識級數與等差級數的和</h2>
+
+<p>傳說德國數學王子高斯（Carl Friedrich Gauss）在國小三年級時，老師出了題「計算 $1 + 2 + 3 + \dots + 100$」，原本想讓全班安靜算個半小時，沒想到高斯幾秒鐘就把正確答案 $5050$ 寫在石板上！他是怎麼做到的？我們先來定義「級數」，再重現高斯的絕妙巧思。</p>
+
+<div class="box def">
+  <span class="label">定義　級數與等差級數</span>
+  <ul>
+    <li>把一個數列的各項用「$+$」號連接起來的算式，稱為<strong>級數</strong>。</li>
+    <li>把等差數列 $a_1,\ a_2,\ \dots,\ a_n$ 的各項相加所得的式子
+      $$S_n = a_1 + a_2 + a_3 + \dots + a_n$$
+      稱為<strong>等差級數</strong>，其中 $S_n$ 表示這個等差級數<strong>前 $n$ 項的和</strong>。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">💡 推導　高斯「倒寫相加法」推導等差級數求和公式</span>
+  為什麼高斯算 $1 + 2 + \dots + 100$ 這麼快？因為他發現 $1+100 = 101$、$2+99 = 101$、$3+98 = 101$……每一對頭尾相加都一樣！<br>
+  我們把這個方法用在任意等差級數 $S_n = a_1 + a_2 + \dots + a_n$ 上：將 $S_n$ 正著寫一遍，再倒著寫一遍，上下對齊相加：
+  $$\begin{aligned}
+  S_n &= a_1 + a_2 + a_3 + \dots + a_{n-1} + a_n \\
+  +\ ) \quad S_n &= a_n + a_{n-1} + a_{n-2} + \dots + a_2 + a_1 \\
+  \hline
+  2S_n &= (a_1 + a_n) + (a_2 + a_{n-1}) + \dots + (a_n + a_1)
+  \end{aligned}$$
+  根據前面學過的<strong>對稱性質</strong>，每一組括號的下標和都是 $n+1$，所以每一組括號的值都等於 $(a_1 + a_n)$！<br>
+  總共有 $n$ 組括號，因此：
+  $$2S_n = n(a_1 + a_n) \implies S_n = \frac{n(a_1 + a_n)}{2}$$
+  如果題目沒有直接給末項 $a_n$，而是給公差 $d$，我們只要把 $a_n = a_1 + (n-1)d$ 代入上式：
+  $$S_n = \frac{n\bigl(a_1 + [a_1 + (n-1)d]\bigr)}{2} = \frac{n\bigl[2a_1 + (n-1)d\bigr]}{2}$$
+  這就是第二個最常用的求和公式！
+</div>
+
+<div class="box why">
+  <span class="label">💡 幾何直觀　用「梯形面積」看見等差級數的和</span>
+  把等差級數 $2 + 4 + 6 + 8$ 想成由單位方格排成的 $4$ 層階梯（上底 $a_1 = 2$、下底 $a_4 = 8$、高 $n = 4$）。<br>
+  將一模一樣的階梯<strong>上下倒扣</strong>拼在右邊，就剛好組成一個高為 $4$、寬為 $2 + 8 = 10$ 的完整長方形，總方格數是 $4 \times 10 = 40$。原本的階梯剛好是長方形的一半，所以總和為 $\dfrac{4 \times (2 + 8)}{2} = 20$。<br>
+  這正是國小學過的<strong>梯形面積公式</strong>：$\dfrac{(\text{上底} + \text{下底}) \times \text{高}}{2}$！
+</div>
+
+<svg width="520" height="175" viewBox="0 0 520 175" role="img" aria-label="等差級數 2+4+6+8 的梯形面積圖解：兩組階梯拼成長寬為 10 與 4 的矩形，面積 40 的一半為 20">
+  <!-- 每個單位方格 32x26，起始點 (100, 25)，共 10 欄 4 列 -->
+  <!-- 藍色階梯：列0: 2格, 列1: 4格, 列2: 6格, 列3: 8格 -->
+  <g fill="#cfe2f3" stroke="#2f5d8a" stroke-width="1.5">
+    <rect x="100" y="25" width="64" height="26"/>
+    <rect x="100" y="51" width="128" height="26"/>
+    <rect x="100" y="77" width="192" height="26"/>
+    <rect x="100" y="103" width="256" height="26"/>
+  </g>
+  <!-- 橘色倒扣階梯：列0: 8格, 列1: 6格, 列2: 4格, 列3: 2格 -->
+  <g fill="#fce5cd" stroke="#c05621" stroke-width="1.5">
+    <rect x="164" y="25" width="256" height="26"/>
+    <rect x="228" y="51" width="192" height="26"/>
+    <rect x="292" y="77" width="128" height="26"/>
+    <rect x="356" y="103" width="64" height="26"/>
+  </g>
+  <!-- 標示各列數值 -->
+  <g font-size="13" text-anchor="middle" fill="#1f2933" font-weight="600">
+    <text x="132" y="43">2</text>
+    <text x="164" y="69">4</text>
+    <text x="196" y="95">6</text>
+    <text x="228" y="121">8</text>
+  </g>
+  <g font-size="13" text-anchor="middle" fill="#9c4221" font-weight="600">
+    <text x="292" y="43">8</text>
+    <text x="324" y="69">6</text>
+    <text x="356" y="95">4</text>
+    <text x="388" y="121">2</text>
+  </g>
+  <!-- 左側標示項數 n=4 -->
+  <line x1="82" y1="25" x2="82" y2="129" stroke="#1f2933" stroke-width="1.5"/>
+  <line x1="77" y1="25" x2="87" y2="25" stroke="#1f2933" stroke-width="1.5"/>
+  <line x1="77" y1="129" x2="87" y2="129" stroke="#1f2933" stroke-width="1.5"/>
+  <text x="46" y="82" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="700">n = 4</text>
+  <!-- 下方標示寬度 a1 + a4 = 10 -->
+  <line x1="100" y1="143" x2="420" y2="143" stroke="#1f2933" stroke-width="1.5"/>
+  <line x1="100" y1="138" x2="100" y2="148" stroke="#1f2933" stroke-width="1.5"/>
+  <line x1="420" y1="138" x2="420" y2="148" stroke="#1f2933" stroke-width="1.5"/>
+  <text x="260" y="165" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="700">總寬 = a₁ + a₄ = 2 + 8 = 10，故 S₄ = (4 × 10) ÷ 2 = 20</text>
+</svg>
+
+<div class="box thm">
+  <span class="label">公式　等差級數求和公式（三種視角）</span>
+  <table>
+    <thead>
+      <tr><th>公式形式</th><th>數學式</th><th>什麼時候最好用？</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>首末項法</strong>（梯形公式）</td>
+        <td>$S_n = \dfrac{n(a_1 + a_n)}{2}$</td>
+        <td>已知首項 $a_1$、末項 $a_n$ 與項數 $n$</td>
+      </tr>
+      <tr>
+        <td><strong>首項公差法</strong></td>
+        <td>$S_n = \dfrac{n\bigl[2a_1 + (n-1)d\bigr]}{2}$</td>
+        <td>已知首項 $a_1$、公差 $d$ 與項數 $n$（或反求 $n$）</td>
+      </tr>
+      <tr>
+        <td><strong>中項法</strong>（平均數法）</td>
+        <td>$S_n = n \cdot a_{\text{中}}$（$n$ 為奇數時，$a_{\text{中}} = a_{\frac{n+1}{2}}$）</td>
+        <td>項數為奇數且已知正中間那一項（例如 $S_9 = 9a_5$）</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（基本）計算等差級數的和</span>
+  計算下列各等差級數的和：
+  <ol>
+    <li>$5 + 9 + 13 + \dots + 81$</li>
+    <li>首項為 $30$、公差為 $-4$ 的等差級數，求前 $18$ 項的和 $S_{18}$。</li>
+    <li>前 $n$ 個正奇數之和：$1 + 3 + 5 + \dots + (2n - 1)$。</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    (1) <strong>想法：</strong>已知 $a_1 = 5$、$a_n = 81$、$d = 9 - 5 = 4$，但還不知道項數 $n$，所以先算 $n$，再用首末項法。<br>
+    $$n = \frac{81 - 5}{4} + 1 = \frac{76}{4} + 1 = 19 + 1 = 20$$
+    $$S_{20} = \frac{20 \times (5 + 81)}{2} = 10 \times 86 = 860$$
+    (2) <strong>想法：</strong>已知 $a_1 = 30,\ d = -4,\ n = 18$，直接代入首項公差法：
+    $$S_{18} = \frac{18 \times \bigl[2(30) + (18 - 1)(-4)\bigr]}{2} = 9 \times (60 - 68) = 9 \times (-8) = -72$$
+    （因為後面有很多負數項，總和可以是負的！）<br><br>
+    (3) <strong>想法：</strong>這是一個超經典的結論！首項 $a_1 = 1$、末項 $a_n = 2n - 1$、共 $n$ 項，代入首末項法：
+    $$S_n = \frac{n\bigl[1 + (2n - 1)\bigr]}{2} = \frac{n \cdot 2n}{2} = n^2$$
+    也就是說：前 $n$ 個正奇數的和剛好等於 $n^2$（例如 $1+3+5+7 = 4^2 = 16$），記起來非常有幫助！
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（進階）已知級數和反求項數（連結一元二次方程式）</span>
+  已知等差級數 $25 + 22 + 19 + \dots$ 的前 $n$ 項和 $S_n = 110$，求項數 $n$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>已知 $a_1 = 25$、$d = 22 - 25 = -3$、$S_n = 110$，代入 $S_n = \dfrac{n[2a_1 + (n-1)d]}{2}$ 會得到一個關於 $n$ 的<strong>一元二次方程式</strong>！<br>
+    $$\frac{n\bigl[2(25) + (n - 1)(-3)\bigr]}{2} = 110$$
+    兩邊同乘以 $2$：
+    $$n(50 - 3n + 3) = 220$$
+    $$n(53 - 3n) = 220$$
+    展開並移項成標準式：
+    $$3n^2 - 53n + 220 = 0$$
+    利用十字交乘法分解（$3 \times (-11) + 1 \times (-20) = -33 - 20 = -53$）：
+    $$(3n - 20)(n - 11) = 0$$
+    $$n = \frac{20}{3} \quad \text{或} \quad n = 11$$
+    因為項數 $n$ 必須是正整數，所以 $n = \dfrac{20}{3}$ 不合，故 $n = 11$。<br>
+    （思考一下：如果是遞減數列，有時會解出<strong>兩個正整數解</strong>，為什麼？因為數列加到正負交界處後，後面加上負數項，總和又會掉回原本的數值！那種情況兩個正整數解都是合法答案喔！）
+  </div></details>
+</div>
+<h2>五、等差級數的進階性質與生活應用</h2>
+
+<p>除了直接套用求和公式，等差級數還有兩個非常實用的結構性質，能幫我們在複雜題目中「跳過求 $a_1$ 與 $d$」，直接秒殺答案！</p>
+
+<div class="box thm">
+  <span class="label">性質　等差級數的片段和與奇偶項和</span>
+  設等差數列 $\langle a_n \rangle$ 的公差為 $d$，前 $n$ 項和為 $S_n$，則：
+  <ol>
+    <li><strong>等長片段和仍成等差數列</strong>：每 $k$ 項切一段相加，即
+      $$S_k,\quad S_{2k} - S_k,\quad S_{3k} - S_{2k},\quad \dots$$
+      這三段（以及後續各段）本身仍成等差數列，而且新的公差為 $k^2 d$。<br>
+      <em>（直觀理解：第二段的每一項都比第一段對應項多 $kd$，共有 $k$ 項，所以整段多了 $k \cdot kd = k^2 d$！）</em>
+    </li>
+    <li><strong>偶數項的奇、偶位差</strong>：若有 $2m$ 項，則「偶數項之和」減去「奇數項之和」等於 $m \cdot d$：
+      $$(a_2 + a_4 + \dots + a_{2m}) - (a_1 + a_3 + \dots + a_{2m-1}) = \underbrace{(a_2 - a_1)}_{d} + \underbrace{(a_4 - a_3)}_{d} + \dots + \underbrace{(a_{2m} - a_{2m-1})}_{d} = md$$
+    </li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（生活應用）演藝廳座位與票房計算</span>
+  某演藝廳共有 $25$ 排座位，第 $1$ 排有 $18$ 個座位，往後每一排都比前一排多 $2$ 個座位。請問：
+  <ol>
+    <li>最後一排（第 $25$ 排）有幾個座位？</li>
+    <li>整個演藝廳總共有幾個座位？</li>
+    <li>若音樂會每張門票定價 $350$ 元且全場售罄，總票房為多少元？</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>將文字翻譯成數學符號：首項 $a_1 = 18$、公差 $d = 2$、項數 $n = 25$。<br>
+    (1) 求第 $25$ 排座位數 $a_{25}$：
+    $$a_{25} = a_1 + (25 - 1)d = 18 + 24 \times 2 = 18 + 48 = 66\text{（個）}$$
+    (2) 既然已經算出首項 $a_1 = 18$ 與末項 $a_{25} = 66$，直接用「首末項法」最簡潔：
+    $$S_{25} = \frac{25 \times (18 + 66)}{2} = \frac{25 \times 84}{2} = 25 \times 42 = 1050\text{（個）}$$
+    (3) 總票房為總座位數乘以單價：
+    $$1050 \times 350 = 367500\text{（元）}$$
+    <strong>答：</strong>(1) $66$ 個　(2) $1050$ 個　(3) $367500$ 元。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（進階）善用片段和性質秒解分段求和</span>
+  已知一個等差級數的前 $10$ 項和 $S_{10} = 100$，前 $20$ 項和 $S_{20} = 300$，求前 $30$ 項和 $S_{30}$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到 $S_{10},\ S_{20},\ S_{30}$（項數是 $10$ 的倍數），立刻想到「等長片段和成等差」！不需要去硬解 $a_1$ 與 $d$。<br>
+    把前 $30$ 項每 $10$ 項切成三段：
+    <ul>
+      <li>第 1 段（第 $1 \sim 10$ 項和）：$S_{10} = 100$</li>
+      <li>第 2 段（第 $11 \sim 20$ 項和）：$S_{20} - S_{10} = 300 - 100 = 200$</li>
+      <li>第 3 段（第 $21 \sim 30$ 項和）：$S_{30} - S_{20}$</li>
+    </ul>
+    因為三段成等差數列（$100,\ 200,\ \text{第 3 段}$），可見這三段的公差是 $200 - 100 = 100$，所以：
+    $$\text{第 3 段} = S_{30} - S_{20} = 200 + 100 = 300$$
+    因此：
+    $$S_{30} = S_{20} + 300 = 300 + 300 = 600$$
+    <strong>答：</strong>$S_{30} = 600$。（注意：千萬不要誤以為 $S_{10}, S_{20}, S_{30}$ 直接成等差而寫成 $500$！成等差的是「每一段的和」，不是「累積和」！）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（進階）範圍內的倍數求和問題</span>
+  在 $1$ 到 $200$ 的所有正整數中：
+  <ol>
+    <li>求所有 $3$ 的倍數之和。</li>
+    <li>求所有「是 $3$ 的倍數，但不是 $4$ 的倍數」之正整數和。</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>某個正整數 $k$ 的倍數依序排列，公差就是 $k$，天然形成等差數列！<br>
+    (1) 在 $1 \sim 200$ 中，$3$ 的倍數最小是 $3 \times 1 = 3$，最大是 $3 \times 66 = 198$（因為 $200 \div 3 = 66 \cdots 2$），共有 $66$ 項：
+    $$S_{3\text{倍數}} = \frac{66 \times (3 + 198)}{2} = 33 \times 201 = 6633$$
+    (2) 「是 $3$ 的倍數，但不是 $4$ 的倍數」＝「全部 $3$ 的倍數」扣掉「同時是 $3$ 與 $4$ 的倍數」。<br>
+    同時是 $3$ 與 $4$ 的倍數，就是 $[3, 4] = 12$ 的倍數！<br>
+    在 $1 \sim 200$ 中，$12$ 的倍數最小是 $12 \times 1 = 12$，最大是 $12 \times 16 = 192$（因為 $200 \div 12 = 16 \cdots 8$），共有 $16$ 項：
+    $$S_{12\text{倍數}} = \frac{16 \times (12 + 192)}{2} = 8 \times 204 = 1632$$
+    兩者相減即得所求：
+    $$6633 - 1632 = 5001$$
+    <strong>答：</strong>(1) $6633$　(2) $5001$。
+  </div></details>
+</div>
+
+<h2>六、延伸探索（進階與競賽入門）</h2>
+
+<p>以下三個主題常出現在段考壓軸題、高中數列單元與數學競賽中，掌握它們可以讓你對等差數列與級數的理解更上一層樓。</p>
+
+<div class="box ext">
+  <span class="label">延伸 1　由前 $n$ 項和 $S_n$ 反推一般項 $a_n$</span>
+  前面我們都是「已知 $a_n$ 求 $S_n$」；如果題目反過來，直接給你前 $n$ 項和的公式 $S_n$，要你反推第 $n$ 項 $a_n$，該怎麼辦？<br>
+  <strong>核心公式（適用於任何數列，不只等差！）：</strong>
+  $$a_n = \begin{cases} S_1, & n = 1 \\ S_n - S_{n-1}, & n \ge 2 \end{cases}$$
+  <div class="box why">
+    <span class="label">💡 為什麼必須把 $n = 1$ 分開檢驗？</span>
+    因為當 $n \ge 2$ 時，$S_n = a_1 + a_2 + \dots + a_{n-1} + a_n$，而 $S_{n-1} = a_1 + a_2 + \dots + a_{n-1}$，兩式相減，前面 $(n-1)$ 項全部抵銷，正好剩下 $a_n$！<br>
+    但當 $n = 1$ 時，$S_{n-1} = S_0$ 並沒有定義，所以 $a_1$ 只能直接用 $S_1$ 來算。<br>
+    <strong>關鍵判別法：</strong>對於等差級數，$S_n = \dfrac{d}{2}n^2 + \left(a_1 - \dfrac{d}{2}\right)n$，是一個<strong>沒有常數項的 $n$ 的二次式（或一次式）</strong>！如果題目給的 $S_n = An^2 + Bn + C$ 中常數項 $C \neq 0$，算出來的 $a_1$ 會與 $n \ge 2$ 的式子不合，整個數列就<strong>不是</strong>等差數列（只有從第 $2$ 項起才成等差）。
+  </div>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（延伸）已知 $S_n$ 求一般項 $a_n$</span>
+  分別根據下列前 $n$ 項和 $S_n$，求數列的一般項 $a_n$，並判斷是否為等差數列：
+  <ol>
+    <li>$S_n = 2n^2 + 3n$</li>
+    <li>$S_n = n^2 + 2n + 1$</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    (1) 步驟 1（求 $n=1$）：$a_1 = S_1 = 2(1)^2 + 3(1) = 5$。<br>
+    步驟 2（求 $n \ge 2$）：
+    $$\begin{aligned}
+    a_n &= S_n - S_{n-1} \\
+    &= (2n^2 + 3n) - \bigl[2(n - 1)^2 + 3(n - 1)\bigr] \\
+    &= (2n^2 + 3n) - \bigl[2(n^2 - 2n + 1) + 3n - 3\bigr] \\
+    &= (2n^2 + 3n) - (2n^2 - n - 1) \\
+    &= 4n + 1
+    \end{aligned}$$
+    步驟 3（檢驗合併）：將 $n = 1$ 代入 $4n + 1$，得 $4(1) + 1 = 5$，正好等於 $a_1$！<br>
+    所以可合併寫成 $a_n = 4n + 1$（對所有正整數 $n$ 皆成立），且 $a_n - a_{n-1} = 4$ 為定值，故<strong>是</strong>等差數列。<br><br>
+    (2) 步驟 1（求 $n=1$）：$a_1 = S_1 = 1^2 + 2(1) + 1 = 4$。<br>
+    步驟 2（求 $n \ge 2$）：
+    $$\begin{aligned}
+    a_n &= S_n - S_{n-1} \\
+    &= (n^2 + 2n + 1) - \bigl[(n - 1)^2 + 2(n - 1) + 1\bigr] \\
+    &= (n^2 + 2n + 1) - n^2 \\
+    &= 2n + 1
+    \end{aligned}$$
+    步驟 3（檢驗合併）：將 $n = 1$ 代入 $2n + 1$，得 $3 \neq 4$，<strong>不能合併</strong>！<br>
+    必須分段寫出：
+    $$a_n = \begin{cases} 4, & n = 1 \\ 2n + 1, & n \ge 2 \end{cases}$$
+    前幾項為 $4,\ 5,\ 7,\ 9,\ 11,\ \dots$，因為 $a_2 - a_1 = 1 \neq a_3 - a_2 = 2$，故<strong>不是</strong>等差數列！
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸 2　等差級數前 $n$ 項和 $S_n$ 的最大值與最小值</span>
+  當等差數列是<strong>「由正轉負」</strong>（$a_1 \gt  0,\ d \lt  0$）時，前面一直加正數，$S_n$ 會越來越大；一旦開始加到負數，$S_n$ 就會開始變小。因此，<strong>把所有非負的項全部加完的那一刻，$S_n$ 會達到最大值</strong>！<br>
+  同理，當等差數列是<strong>「由負轉正」</strong>（$a_1 \lt  0,\ d \gt  0$）時，把所有非正的項全部加完的那一刻，$S_n$ 會達到最小值。<br>
+  <ul>
+    <li><strong>正負分界法（最推薦）</strong>：求最大值就解 $a_n \ge 0$ 的最大正整數 $n$（若剛好有一項 $a_k = 0$，則 $S_{k-1} = S_k$ 同為最大值）；求最小值就解 $a_n \le 0$ 的最大正整數 $n$。</li>
+    <li><strong>配方法（代數觀點）</strong>：把 $S_n$ 展開成 $An^2 + Bn$ 後配方，找最接近頂點橫坐標的正整數 $n$。</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14（延伸）求等差級數前 $n$ 項和的最大值</span>
+  已知一等差數列的首項 $a_1 = 47$、公差 $d = -4$，求前 $n$ 項和 $S_n$ 的最大值，以及此時 $n$ 的值。
+  <details><summary>看詳解</summary><div>
+    <strong>方法一（正負分界法——直觀又不易算錯）：</strong><br>
+    先寫出一般項：
+    $$a_n = 47 + (n - 1)(-4) = 51 - 4n$$
+    只要項還是正的，加進去就會讓總和變大，因此令 $a_n \ge 0$：
+    $$51 - 4n \ge 0 \implies 4n \le 51 \implies n \le 12.75$$
+    因為 $n$ 為正整數，所以前 $12$ 項皆為正數（$a_{12} = 51 - 48 = 3 \gt  0$），從第 $13$ 項開始為負數（$a_{13} = 51 - 52 = -1 \lt  0$）。<br>
+    故當 $n = 12$ 時，$S_n$ 有最大值：
+    $$S_{12} = \frac{12 \times (a_1 + a_{12})}{2} = 6 \times (47 + 3) = 300$$
+    <strong>方法二（配方法驗證）：</strong><br>
+    $S_n = \dfrac{n[94 + (n-1)(-4)]}{2} = n(49 - 2n) = -2n^2 + 49n = -2\left(n - \dfrac{49}{4}\right)^2 + \dfrac{2401}{8}$。<br>
+    頂點在 $n = 12.25$，最接近的正整數是 $n = 12$，代入得 $S_{12} = 12(49 - 24) = 300$，完全一致！<br>
+    <strong>答：</strong>當 $n = 12$ 時，$S_n$ 有最大值 $300$。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸 3　兩等差級數和之比與「二階等差數列」</span>
+  <ol>
+    <li><strong>兩等差級數前項和之比</strong>：設兩等差數列 $\langle a_n \rangle$、$\langle b_n \rangle$ 的前 $n$ 項和分別為 $S_n$、$T_n$。利用中項法 $S_{2n-1} = (2n-1)a_n$ 與 $T_{2n-1} = (2n-1)b_n$，兩式相除立刻消去 $(2n-1)$，得到極好用的轉換公式：
+      $$\frac{a_n}{b_n} = \frac{S_{2n-1}}{T_{2n-1}}$$
+    </li>
+    <li><strong>二階等差數列（階差數列）</strong>：有些數列本身不是等差數列，但<strong>相鄰兩項的差</strong>卻形成等差數列！例如：$1,\ 2,\ 4,\ 7,\ 11,\ 16,\ \dots$，相鄰兩項之差依序為 $1,\ 2,\ 3,\ 4,\ 5,\ \dots$。求第 $n$ 項時，只要從首項開始把前面 $(n-1)$ 個差全部加起來即可！</li>
+  </ol>
+  <details><summary>看延伸演練與詳解（二階等差數列求第 10 項）</summary><div>
+    <strong>題目：</strong>觀察數列 $1,\ 2,\ 4,\ 7,\ 11,\ 16,\ \dots$，求第 $10$ 項 $a_{10}$。<br>
+    <strong>詳解：</strong><br>
+    相鄰兩項的差依序為：$a_2 - a_1 = 1$，$a_3 - a_2 = 2$，$a_4 - a_3 = 3$，$\dots$，$a_{10} - a_9 = 9$。<br>
+    把這 $9$ 個式子左右兩邊分別相加（中間項全部對消，稱為「累加法」）：
+    $$a_{10} - a_1 = 1 + 2 + 3 + \dots + 9 = \frac{9 \times (1 + 9)}{2} = 45$$
+    因為 $a_1 = 1$，所以 $a_{10} = 1 + 45 = 46$。
+  </div></details>
+</div>
+
+<h2>七、常見錯誤大掃除</h2>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤與正確做法</span>
+  <ol>
+    <li><strong>公差正負號寫反</strong>：看到遞減數列 $15,\ 11,\ 7,\ 3$，誤寫成 $d = 15 - 11 = 4$。<br>
+      👉 <strong>正確做法</strong>：公差永遠是「<strong>後項減前項</strong>」，即 $d = 11 - 15 = -4$。</li>
+    <li><strong>求項數忘記「加 $1$」</strong>：算 $5,\ 9,\ 13,\ \dots,\ 81$ 共有幾項時，直接算 $\dfrac{81 - 5}{4} = 19$ 項。<br>
+      👉 <strong>正確做法</strong>：$\dfrac{a_n - a_1}{d}$ 算出的是「間隔數」，總項數必須再加 $1$，所以是 $19 + 1 = 20$ 項。</li>
+    <li><strong>「插入 $k$ 個數」的總項數搞錯</strong>：在 $a$ 與 $b$ 之間插入 $6$ 個數成等差，誤把 $b$ 當成 $a_6$ 或 $a_7$，且把「插入的第 $4$ 個數」當成 $a_4$。<br>
+      👉 <strong>正確做法</strong>：加上原本兩端的數，總共有 $k + 2 = 8$ 項，所以 $b = a_8$；而插入的第 $m$ 個數是整個數列的第 $(m + 1)$ 項 $a_{m+1}$。</li>
+    <li><strong>套求和公式忘記除以 $2$，或把 $2a_1$ 寫成 $a_1$</strong>：把 $S_n = \dfrac{n[2a_1 + (n-1)d]}{2}$ 寫漏了分母 $2$，或寫成 $a_1 + (n-1)d$。<br>
+      👉 <strong>正確做法</strong>：隨時聯想梯形面積 $\dfrac{(\text{上底}+\text{下底})\times\text{高}}{2}$；因為上底是 $a_1$、下底是 $a_1+(n-1)d$，加起來當然有<strong>兩個 $a_1$</strong>，且最後一定要除以 $2$！</li>
+    <li><strong>把 $S_{10},\ S_{20},\ S_{30}$ 直接當成等差數列</strong>：已知 $S_{10}=100,\ S_{20}=300$，誤寫 $S_{30} = 500$。<br>
+      👉 <strong>正確做法</strong>：成等差的是「各段和」$S_{10},\ S_{20}-S_{10},\ S_{30}-S_{20}$（即 $100,\ 200,\ 300$），故 $S_{30} = 300 + 300 = 600$。</li>
+  </ol>
+</div>
+
+<h2>八、隨堂練習</h2>
+<ol class="practice">
+  <li>已知等差數列 $-8,\ -3,\ 2,\ 7,\ \dots$，求公差 $d$ 與第 $15$ 項 $a_{15}$。<div class="answer-space"></div></li>
+  <li>等差數列 $100,\ 93,\ 86,\ \dots,\ -5$ 總共有幾項？<div class="answer-space"></div></li>
+  <li>已知一等差數列中 $a_4 = 11$，$a_{10} = 29$，求首項 $a_1$ 與第 $20$ 項 $a_{20}$。<div class="answer-space"></div></li>
+  <li>若 $x + 3,\ 2x + 1,\ 5x - 5$ 三數成等差數列，求 $x$ 的值。<div class="answer-space"></div></li>
+  <li>計算等差級數的和：$3 + 7 + 11 + \dots + 43$。<div class="answer-space"></div></li>
+  <li>已知等差級數的首項為 $-12$、公差為 $5$，求前 $12$ 項的和 $S_{12}$。<div class="answer-space"></div></li>
+  <li>已知一個等差數列的第 $6$ 項 $a_6 = 15$，求此數列前 $11$ 項的和 $S_{11}$。<div class="answer-space"></div></li>
+  <li>已知等差數列 $50,\ 46,\ 42,\ \dots$，請問從第幾項開始小於 $0$？該項的值為何？<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案與關鍵步驟</summary><div>
+  1. $d = (-3) - (-8) = 5$；$a_{15} = -8 + 14 \times 5 = 62$。<br>
+  2. $d = -7$；$n = \dfrac{-5 - 100}{-7} + 1 = 15 + 1 = 16$ 項。<br>
+  3. $d = \dfrac{29 - 11}{10 - 4} = 3$；$a_1 = 11 - 3(3) = 2$；$a_{20} = 2 + 19(3) = 59$。<br>
+  4. 由等差中項 $2(2x + 1) = (x + 3) + (5x - 5) \implies 4x + 2 = 6x - 2 \implies x = 2$。<br>
+  5. $n = \dfrac{43 - 3}{4} + 1 = 11$；$S_{11} = \dfrac{11 \times (3 + 43)}{2} = 11 \times 23 = 253$。<br>
+  6. $S_{12} = \dfrac{12 \times [2(-12) + 11 \times 5]}{2} = 6 \times (-24 + 55) = 6 \times 31 = 186$。<br>
+  7. 前 $11$ 項的正中間是第 $6$ 項，由中項法得 $S_{11} = 11 \cdot a_6 = 11 \times 15 = 165$。<br>
+  8. $a_n = 50 + (n-1)(-4) = 54 - 4n \lt  0 \implies n \gt  13.5$，故從第 $14$ 項開始為負，且 $a_{14} = 54 - 56 = -2$。
+</div></details>
+
+<h2>九、課後習題</h2>
+
+<h3>基礎題</h3>
+<ol class="practice">
+  <li>已知等差數列的首項 $a_1 = 9$、公差 $d = -3$，求第 $12$ 項 $a_{12}$ 與前 $12$ 項和 $S_{12}$。</li>
+  <li>在 $-7$ 與 $29$ 之間插入 $8$ 個數，使這 $10$ 個數成等差數列，求公差 $d$ 與插入的第 $5$ 個數。</li>
+  <li>計算等差級數的和：$(-15) + (-12) + (-9) + \dots + 30$。</li>
+  <li>若一等差數列滿足 $a_3 + a_{11} = 36$，求 $a_7$ 與前 $13$ 項的和 $S_{13}$。</li>
+  <li>小明準備英文單字比賽，第 $1$ 天背 $15$ 個單字，之後每天都比前一天多背 $3$ 個單字，連續背 $14$ 天。請問第 $14$ 天背幾個單字？這 $14$ 天總共背了幾個單字？</li>
+</ol>
+
+<h3>進階題</h3>
+<ol class="practice" start="6">
+  <li>已知三數成等差數列，其和為 $18$，其平方和為 $126$，求這三個數。</li>
+  <li>已知等差級數 $2 + 5 + 8 + \dots$ 的前 $n$ 項和為 $155$，求項數 $n$。</li>
+  <li>求 $100$ 到 $300$ 之間（包含 $100$ 與 $300$），所有 $7$ 的倍數之和。</li>
+  <li>已知一等差級數的前 $8$ 項和 $S_8 = 48$，前 $16$ 項和 $S_{16} = 160$，求前 $24$ 項和 $S_{24}$。</li>
+</ol>
+
+<h3>挑戰題</h3>
+<ol class="practice" start="10">
+  <li>已知等差數列首項 $a_1 = -34$、公差 $d = 5$，求前 $n$ 項和 $S_n$ 的最小值，以及此時 $n$ 的值。</li>
+  <li>已知某數列的前 $n$ 項和為 $S_n = 3n^2 - 2n$，求：(1) 一般項 $a_n$；(2) 此數列是否為等差數列？若是，寫出首項與公差。</li>
+  <li>設兩等差數列 $\langle a_n \rangle$ 與 $\langle b_n \rangle$ 的前 $n$ 項和分別為 $S_n$ 與 $T_n$，若對所有正整數 $n$ 皆滿足 $\dfrac{S_n}{T_n} = \dfrac{2n + 3}{3n - 1}$，求 $\dfrac{a_6}{b_6}$ 的值。</li>
+</ol>
+
+<details><summary>課後習題答案與關鍵步驟</summary><div>
+  <strong>【基礎題】</strong><br>
+  1. $a_{12} = 9 + 11(-3) = -24$；$S_{12} = \dfrac{12(9 - 24)}{2} = 6(-15) = -90$。<br>
+  2. 共 $10$ 項，$a_1 = -7,\ a_{10} = 29$，故 $d = \dfrac{29 - (-7)}{9} = 4$；插入的第 $5$ 個數為 $a_6 = -7 + 5(4) = 13$。<br>
+  3. $d = 3$，$n = \dfrac{30 - (-15)}{3} + 1 = 16$；$S_{16} = \dfrac{16(-15 + 30)}{2} = 8 \times 15 = 120$。<br>
+  4. 由對稱性質 $a_3 + a_{11} = 2a_7 = 36 \implies a_7 = 18$；再由中項法得 $S_{13} = 13 a_7 = 13 \times 18 = 234$。<br>
+  5. $a_{14} = 15 + 13(3) = 54$ 個；$S_{14} = \dfrac{14(15 + 54)}{2} = 7 \times 69 = 483$ 個。<br><br>
+  <strong>【進階題】</strong><br>
+  6. 設三數為 $x - d,\ x,\ x + d$。由和為 $18$ 得 $3x = 18 \implies x = 6$；代入平方和：$(6 - d)^2 + 6^2 + (6 + d)^2 = 108 + 2d^2 = 126 \implies d^2 = 9 \implies d = \pm 3$，故三數為 $3,\ 6,\ 9$（或 $9,\ 6,\ 3$）。<br>
+  7. $a_1 = 2,\ d = 3$，$\dfrac{n[4 + 3(n - 1)]}{2} = 155 \implies n(3n + 1) = 310 \implies 3n^2 + n - 310 = 0 \implies (3n + 31)(n - 10) = 0$，取正整數得 $n = 10$。<br>
+  8. $100 \div 7 = 14 \cdots 2$，最小為 $7 \times 15 = 105$；$300 \div 7 = 42 \cdots 6$，最大為 $7 \times 42 = 294$。項數 $n = 42 - 15 + 1 = 28$；和 $S = \dfrac{28(105 + 294)}{2} = 14 \times 399 = 5586$。<br>
+  9. 三段和依序為 $S_8 = 48$、$S_{16} - S_8 = 160 - 48 = 112$、$S_{24} - S_{16}$。公差為 $112 - 48 = 64$，故 $S_{24} - S_{16} = 112 + 64 = 176 \implies S_{24} = 160 + 176 = 336$。<br><br>
+  <strong>【挑戰題】</strong><br>
+  10. $a_n = -34 + 5(n - 1) = 5n - 39 \le 0 \implies n \le 7.8$，取 $n = 7$（此時 $a_7 = -4 \lt  0$，$a_8 = 1 \gt  0$）。最小值 $S_7 = \dfrac{7(-34 - 4)}{2} = 7(-19) = -133$。<br>
+  11. (1) $a_1 = S_1 = 3(1) - 2(1) = 1$；當 $n \ge 2$ 時，$a_n = S_n - S_{n-1} = (3n^2 - 2n) - [3(n-1)^2 - 2(n-1)] = 6n - 5$。檢驗 $n=1$ 得 $6(1) - 5 = 1 = a_1$，故 $a_n = 6n - 5$（對所有正整數 $n$ 成立）。(2) 是等差數列，首項 $a_1 = 1$，公差 $d = 6$。<br>
+  12. 利用中項法轉換：$\dfrac{a_6}{b_6} = \dfrac{11 a_6}{11 b_6} = \dfrac{S_{11}}{T_{11}} = \dfrac{2(11) + 3}{3(11) - 1} = \dfrac{25}{32}$。
+</div></details>
+
+<h2>十、重點整理</h2>
+
+<div class="box tip">
+  <span class="label">📋 本課核心公式總表</span>
+  <table>
+    <thead>
+      <tr><th>概念</th><th>核心公式／性質</th><th>關鍵提醒</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>公差與一般項</td>
+        <td>$d = a_{k+1} - a_k$<br>$a_n = a_1 + (n - 1)d$<br>$a_n = a_m + (n - m)d$</td>
+        <td>永遠是「後項 $-$ 前項」；從第 $m$ 項到第 $n$ 項跨越 $(n-m)$ 個間隔。</td>
+      </tr>
+      <tr>
+        <td>求項數</td>
+        <td>$n = \dfrac{a_n - a_1}{d} + 1$</td>
+        <td>間隔數最後一定要<strong>加 $1$</strong>！</td>
+      </tr>
+      <tr>
+        <td>等差中項與對稱</td>
+        <td>$b = \dfrac{a + c}{2}$<br>$m + n = p + q \Rightarrow a_m + a_n = a_p + a_q$</td>
+        <td>三數成等差常設 $x-d,\ x,\ x+d$。</td>
+      </tr>
+      <tr>
+        <td>等差級數和</td>
+        <td>$S_n = \dfrac{n(a_1 + a_n)}{2}$<br>$S_n = \dfrac{n[2a_1 + (n-1)d]}{2}$<br>$S_n = n \cdot a_{\text{中}}$（$n$ 為奇數）</td>
+        <td>已知末項用第一式；已知公差或反求 $n$ 用第二式；奇數項已知正中間項用第三式。</td>
+      </tr>
+      <tr>
+        <td>進階性質</td>
+        <td>$S_k,\ S_{2k}-S_k,\ S_{3k}-S_{2k}$ 成等差<br>$a_n = S_n - S_{n-1}\ (n \ge 2)$</td>
+        <td>由 $S_n$ 反推 $a_n$ 時，務必單獨檢驗 $a_1 = S_1$！</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>🔗 預告下一課：</strong>在這一課裡，相鄰兩項是用「加上固定公差 $d$」前進的；下一課《等比數列》，我們將把「加法」換成「乘法」——當相鄰兩項改成「乘以固定倍率（公比 $r$）」時，數字會呈現驚人的指數成長或縮減，準備好進入下一課吧！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_5_一元二次方程式.html">← 上一課：一元二次方程式</a>
+  <a href="lesson_7_等比數列.html">下一課：等比數列 →</a>
+</footer>
+</div>
+</body>
+</html>

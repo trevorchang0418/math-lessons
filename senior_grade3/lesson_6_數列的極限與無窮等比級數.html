@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中三年級（數甲）｜第 6 課 數列的極限與無窮等比級數</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">高中三年級（數甲）</a> › 第 6 課</nav>
+
+<header class="lesson">
+  <div class="tag">高中三年級（數甲）・第 6 課</div>
+  <h1>數列的極限與無窮等比級數</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>理解「數列的極限」的意義：能說明收斂與發散的差別，並判斷簡單數列是否收斂。</li>
+    <li>熟練極限的四則運算性質，能求多項式比值、根式、等比型數列的極限。</li>
+    <li>理解無窮級數是「部分和的極限」，能判斷無窮等比級數何時收斂。</li>
+    <li>會用 $\dfrac{a}{1-r}$ 求無窮等比級數的和，並用來化循環小數、解決幾何與生活應用問題。</li>
+    <li>認識夾擠定理與常見的極限技巧，為下一課〈函數的極限〉與後面的微積分打好基礎。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li><strong>數列與等差、等比數列</strong>（高一〈數列與級數〉）：數列是把數字依序排成一列 $a_1,a_2,a_3,\dots$；等比數列的首項為 $a$、公比為 $r$，第 $n$ 項 $a_n=ar^{n-1}$。</li>
+    <li><strong>等比級數的前 $n$ 項和</strong>：$r\ne1$ 時
+    $$S_n=a+ar+ar^2+\cdots+ar^{n-1}=\frac{a(1-r^n)}{1-r};$$
+    $r=1$ 時 $S_n=na$。這個公式是這一課推導無窮等比級數的起點。</li>
+    <li><strong>指數律</strong>：$r^{m+n}=r^mr^n$、$(r^m)^n=r^{mn}$、$r^{-n}=\dfrac{1}{r^n}$；以及 $0\lt r\lt 1$ 時 $r^n$ 會越來越小。</li>
+    <li><strong>絕對值與不等式</strong>：$|x|$ 表示 $x$ 與 $0$ 的距離；$|x-L|\lt \varepsilon$ 表示 $x$ 與 $L$ 的距離小於 $\varepsilon$。這是把「接近」寫成式子的工具。</li>
+    <li><strong>分式與多項式</strong>：能對分式約分、通分，知道「分子分母同除以一個不為 $0$ 的數，值不變」。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 這一課在學什麼、為什麼要學</span>
+  <p>先看一個古老的謎題：阿基里斯與烏龜賽跑，烏龜先跑 $100$ 公尺，阿基里斯的速度是烏龜的 $10$ 倍。當阿基里斯跑到烏龜的起點時，烏龜又前進了 $10$ 公尺；當他跑到那裡，烏龜又前進了 $1$ 公尺……照這樣下去，好像永遠追不上。但我們都知道他一定追得上。問題出在哪裡？出在「把無限多段時間加起來」這件事：這些時間段是 $10,1,0.1,0.01,\dots$ 秒，雖然有無限多段，總和卻是有限的
+  $$10+1+0.1+0.01+\cdots=\frac{10}{1-0.1}=\frac{100}{9}\ \text{秒}.$$
+  也就是說，<strong>無限多項相加，不一定會變成無限大</strong>。要講清楚這件事，就需要「數列的極限」與「無窮級數」。</p>
+  <p>這一課有兩條主線。第一條是<strong>數列的極限</strong>：當 $n$ 越來越大，$a_n$ 會不會穩定地靠近某個數？第二條是<strong>無窮等比級數</strong>：把一個等比數列的所有項加起來，什麼時候會得到一個有限的數？這兩條線其實是同一件事的兩面——無窮級數的和，就是「部分和數列」的極限。</p>
+  <p>為什麼要學？因為整個微積分都建立在極限上：導數是「差商的極限」，定積分是「黎曼和的極限」，而 $0.999\cdots=1$、$e$ 的定義、機率中的無窮級數，也都要用極限說清楚。下一課〈函數的極限〉會把同樣的想法從「離散的 $n$」推廣到「連續的 $x$」，所以這一課是微積分的第一塊基石。</p>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、數列的極限：從「越來越接近」到精確定義</h2>
+<p>先觀察四個數列，把它們的前幾項寫出來，看看 $n$ 很大時會發生什麼事：</p>
+<ul>
+  <li>$a_n=\dfrac1n$：$1,\ \dfrac12,\ \dfrac13,\ \dfrac14,\ \dfrac15,\dots$</li>
+  <li>$b_n=\dfrac{n+1}{n}=1+\dfrac1n$：$2,\ \dfrac32,\ \dfrac43,\ \dfrac54,\ \dfrac65,\dots$</li>
+  <li>$c_n=(-1)^n$：$-1,\ 1,\ -1,\ 1,\ -1,\dots$</li>
+  <li>$d_n=2$：$2,\ 2,\ 2,\ 2,\ 2,\dots$</li>
+</ul>
+<p>第一個數列越走越靠近 $0$；第二個數列越走越靠近 $1$；第三個數列在 $-1$ 與 $1$ 之間跳來跳去，不會穩定靠近任何一個數；第四個數列從頭到尾都是 $2$，當然「靠近 $2$」。這種「$n$ 很大時，$a_n$ 穩定地靠近某個定值」的行為，就是<strong>數列的極限</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義　數列的極限（收斂與發散）</span>
+  設 $\langle a_n\rangle$ 是一個數列。若當 $n$ 越來越大時，$a_n$ 會<strong>任意地接近</strong>某一個定值 $L$，就稱數列 $\langle a_n\rangle$ <strong>收斂</strong>，並稱 $L$ 為它的<strong>極限</strong>，記作
+  $$\lim_{n\to\infty}a_n=L\qquad(\text{或寫成 }a_n\to L\text{ 當 }n\to\infty).$$
+  若數列沒有極限（不靠近任何定值），就稱它<strong>發散</strong>。<br>
+  特別地，若 $a_n$ 越過某個界之後都保持愈來愈大（沒有上界），我們也常寫 $\lim\limits_{n\to\infty}a_n=\infty$，但這只是「發散的一種描述」，$\infty$ 不是實數，數列仍然算發散。
+</div>
+
+<div class="box ext">
+  <span class="label">🔭 延伸：把「任意接近」寫成 $\varepsilon$-$N$ 定義</span>
+  <p>「任意地接近」在數學上必須量化。正式定義是：</p>
+  $$\lim_{n\to\infty}a_n=L\iff \text{對任意 }\varepsilon\gt 0\text{，存在正整數 }N\text{，使得當 }n\gt N\text{ 時，}|a_n-L|\lt \varepsilon.$$
+  <p>意思是：<strong>不管你規定多小的誤差 $\varepsilon$</strong>（例如 $0.01$、$0.000001$），我都能找到一個門檻 $N$，讓第 $N$ 項之後的每一項都落在 $L$ 的 $\varepsilon$ 範圍內。這個定義把「接近」從感覺變成可以檢驗的條件，是大學微積分的第一個重要定義。</p>
+  <details><summary>看例子：驗證 $\lim\limits_{n\to\infty}\dfrac1n=0$</summary><div>
+    給定 $\varepsilon\gt 0$，要讓 $\left|\dfrac1n-0\right|=\dfrac1n\lt \varepsilon$，只要 $n\gt \dfrac1\varepsilon$。所以取 $N$ 為大於 $\dfrac1\varepsilon$ 的正整數即可。<br>
+    例如 $\varepsilon=0.01$ 時取 $N=100$：$n\gt 100$ 時 $\dfrac1n\lt 0.01$；$\varepsilon=0.0001$ 時取 $N=10000$。$\varepsilon$ 越小，門檻 $N$ 越大，但一定找得到。<br>
+    <strong>注意：</strong>定義只要求「$n\gt N$ 之後」都成立，前面有限多項長什麼樣子完全不影響極限。
+  </div></details>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼「越來越接近」還不夠？——極限不是「最後一項」</span>
+  數列是無限延伸的，<strong>沒有最後一項</strong>，所以不能說「最後停在 $L$」。我們能說的只有「第 $n$ 項之後，誤差可以多小」。<br>
+  用兩個例子比較：$a_n=1+\dfrac1n$ 與 $b_n=1+\dfrac{100}{n}$ 都趨近 $1$，但 $b_n$ 靠近得比較慢（$n=100$ 時 $b_n=2$，$a_n=1.01$）。「接近的速度」不重要，重要的是<strong>誤差能不能被壓到任意小</strong>。這就是為什麼定義裡用的是「對任意 $\varepsilon\gt 0$」，而不是「看起來很近」。<br>
+  另一個重點：極限只由「$n$ 很大時的行為」決定。把數列的前 $100$ 項全部改成 $999$，只要第 $101$ 項之後照原來的規則，極限仍然不變。
+</div>
+
+<div class="box thm">
+  <span class="label">定理　極限的唯一性</span>
+  若數列 $\langle a_n\rangle$ 收斂，則它的極限<strong>只有一個</strong>。
+</div>
+
+<div class="box why">
+  <span class="label">證明：不可能同時靠近兩個不同的數</span>
+  假設 $a_n\to L$ 且 $a_n\to M$，而 $L\ne M$。取 $\varepsilon=\dfrac{|L-M|}{2}\gt 0$。<br>
+  因為 $a_n\to L$，存在 $N_1$ 使 $n\gt N_1$ 時 $|a_n-L|\lt \varepsilon$；因為 $a_n\to M$，存在 $N_2$ 使 $n\gt N_2$ 時 $|a_n-M|\lt \varepsilon$。<br>
+  取 $n$ 同時大於 $N_1,N_2$，由三角不等式
+  $$|L-M|\le|L-a_n|+|a_n-M|\lt \varepsilon+\varepsilon=|L-M|,$$
+  得到 $|L-M|\lt |L-M|$，矛盾。所以 $L=M$。<br>
+  <strong>想法：</strong>兩個不同的數之間有正的距離，只要 $n$ 夠大，$a_n$ 不可能同時待在兩者的「小範圍」裡。這個證明只用了三角不等式，是極限證明的典型手法。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基本）</span>
+  寫出下列數列的前五項，並判斷它是否收斂；若收斂，求極限。<br>
+  (1) $a_n=\dfrac{2n+1}{n}$　(2) $b_n=3+\dfrac{(-1)^n}{n}$　(3) $c_n=\dfrac{n}{n+1}$　(4) $d_n=(-1)^n$
+  <details><summary>看詳解</summary><div>
+    (1) 先化簡：$a_n=\dfrac{2n+1}{n}=2+\dfrac1n$。前五項為 $3,\ \dfrac52,\ \dfrac73,\ \dfrac94,\ \dfrac{11}5$，越來越靠近 $2$。因為 $\dfrac1n\to0$，所以 $\lim\limits_{n\to\infty}a_n=2$。<br>
+    (2) 前五項：$n=1$ 時 $3-1=2$；$n=2$ 時 $3+\dfrac12=\dfrac72$；$n=3$ 時 $3-\dfrac13=\dfrac83$；$n=4$ 時 $3+\dfrac14=\dfrac{13}4$；$n=5$ 時 $3-\dfrac15=\dfrac{14}5$。數列在 $3$ 的上下擺動，但擺動幅度 $\dfrac1n\to0$，所以 $\lim\limits_{n\to\infty}b_n=3$。<br>
+    <strong>看到</strong>「$(-1)^n$ 乘以一個趨近 $0$ 的量」，<strong>先想到</strong>它會被夾在 $-\dfrac1n$ 與 $\dfrac1n$ 之間，兩邊都趨近 $0$。<br>
+    (3) $c_n=\dfrac{n}{n+1}=1-\dfrac1{n+1}$，前五項為 $\dfrac12,\ \dfrac23,\ \dfrac34,\ \dfrac45,\ \dfrac56$，極限為 $1$。<br>
+    (4) 前五項為 $-1,1,-1,1,-1$，在兩個值之間跳動，不會穩定靠近任何數，所以<strong>發散</strong>。<br>
+    <strong>小結：</strong>判斷極限時，先把式子改寫成「常數 + 一個趨近 $0$ 的量」是最常用的第一步。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（進階：用 $\varepsilon$-$N$ 檢驗）</span>
+  用 $\varepsilon$-$N$ 的定義驗證 $\lim\limits_{n\to\infty}\dfrac{2n+1}{n+3}=2$。並求出當 $\varepsilon=0.01$ 時，$N$ 最小可以取多少。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先算誤差 $|a_n-2|$，想辦法把它化成「一個容易控制大小的式子」。<br>
+    $$\left|\frac{2n+1}{n+3}-2\right|=\left|\frac{2n+1-2(n+3)}{n+3}\right|=\left|\frac{-5}{n+3}\right|=\frac{5}{n+3}.$$
+    給定 $\varepsilon\gt 0$，要 $\dfrac{5}{n+3}\lt \varepsilon$，即 $n+3\gt \dfrac5\varepsilon$，也就是 $n\gt \dfrac5\varepsilon-3$。取 $N$ 為大於 $\dfrac5\varepsilon-3$ 的正整數，則 $n\gt N$ 時誤差小於 $\varepsilon$。這就證明了極限是 $2$。<br>
+    當 $\varepsilon=0.01$：$n\gt \dfrac5{0.01}-3=500-3=497$，所以取 $N=497$（或 $498$）即可；也就是第 $498$ 項之後，每一項與 $2$ 的差距都小於 $0.01$。<br>
+    <strong>驗算：</strong>$n=498$ 時 $\dfrac{2\cdot498+1}{501}=\dfrac{997}{501}\approx1.99002$，與 $2$ 差約 $0.00998\lt 0.01$。✔
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（觀念判斷）</span>
+  判斷下列敘述的對錯，錯的請說明理由。<br>
+  (1) 若數列 $\langle a_n\rangle$ 的第 $100$ 項之後都是 $5$，則 $\lim\limits_{n\to\infty}a_n=5$。<br>
+  (2) 若 $\lim\limits_{n\to\infty}a_n=3$，則數列中一定有一項等於 $3$。<br>
+  (3) 數列 $1,\ 0,\ 1,\ 0,\ 1,\ 0,\dots$ 發散。<br>
+  (4) 若 $a_n$ 越來越大，則 $\lim\limits_{n\to\infty}a_n=\infty$。
+  <details><summary>看詳解</summary><div>
+    (1) <strong>對</strong>。極限只看 $n$ 很大時的行為；第 $100$ 項之後恆為 $5$，誤差為 $0$，當然收斂到 $5$。<br>
+    (2) <strong>錯</strong>。例如 $a_n=3+\dfrac1n$，每一項都大於 $3$，沒有任何一項等於 $3$，但極限是 $3$。極限描述的是「趨勢」，不要求「達到」。<br>
+    (3) <strong>對</strong>。它在 $0$ 與 $1$ 之間跳動，不會穩定靠近任何一個數；用 $\varepsilon$-$N$ 的語言說，取 $\varepsilon=\dfrac12$ 就找不到能讓之後所有項都落在同一個長度 $1$ 的區間裡的 $N$。<br>
+    (4) <strong>錯</strong>。「越來越大」只表示遞增，不一定無界。例如 $a_n=1-\dfrac1n$ 越來越大，但極限是 $1$，不是 $\infty$。要得到 $\infty$ 必須「要多大有多大」（無上界）。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>把「接近」當成「等於」：</strong>寫「因為 $a_n$ 越來越接近 $1$，所以某一項等於 $1$」。錯。極限不需要被達到，$a_n=1+\dfrac1n$ 永遠大於 $1$。</li>
+    <li><strong>用前幾項判斷極限：</strong>只看 $a_1,a_2,a_3$ 就下結論。前幾項可以任意設計，真正決定極限的是 $n$ 很大時的行為；一定要把通項化簡或估計。</li>
+    <li><strong>以為發散就是趨向 $\infty$：</strong>發散包含「趨向 $\pm\infty$」與「來回跳動」兩種情形，$(-1)^n$ 就是後者。</li>
+    <li><strong>把 $\infty$ 當成數：</strong>寫 $\lim a_n=\infty$ 只是描述「無上界」，不能對 $\infty$ 做加減乘除，也不能說「$\infty-\infty=0$」。</li>
+  </ul>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、極限的運算性質與常見極限</h2>
+<p>如果每次求極限都要回到 $\varepsilon$-$N$ 定義，那就太辛苦了。幸好極限對加、減、乘、除都很「聽話」：只要兩個數列都收斂，就可以把極限拆開來算。這一節先把這些規則建立起來，再用它們快速求出各種數列的極限。</p>
+
+<div class="box thm">
+  <span class="label">定理　極限的四則運算性質</span>
+  設 $\lim\limits_{n\to\infty}a_n=A$、$\lim\limits_{n\to\infty}b_n=B$（兩個極限都存在），$c$ 為常數，則
+  <ul>
+    <li>$\lim\limits_{n\to\infty}(a_n\pm b_n)=A\pm B$</li>
+    <li>$\lim\limits_{n\to\infty}(c\,a_n)=cA$</li>
+    <li>$\lim\limits_{n\to\infty}(a_nb_n)=AB$</li>
+    <li>若 $B\ne0$ 且 $b_n\ne0$，則 $\lim\limits_{n\to\infty}\dfrac{a_n}{b_n}=\dfrac AB$</li>
+    <li>$\lim\limits_{n\to\infty}a_n^k=A^k$（$k$ 為正整數）；若 $A\ge0$，則 $\lim\limits_{n\to\infty}\sqrt{a_n}=\sqrt A$</li>
+  </ul>
+  <strong>前提很重要：</strong>必須「兩個極限都存在」才能拆。若其中一個發散，拆開來算可能得到錯誤答案（見下面的警告框）。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼可以拆開算？——用誤差估計看</span>
+  <strong>加法：</strong>要估計 $(a_n+b_n)$ 與 $A+B$ 的差距，用三角不等式：
+  $$|(a_n+b_n)-(A+B)|\le|a_n-A|+|b_n-B|.$$
+  右邊兩項都可以隨 $n$ 變大而小於任意給定的 $\varepsilon/2$，所以左邊可以小於 $\varepsilon$。<br>
+  <strong>乘法：</strong>關鍵技巧是「補一項」：
+  $$|a_nb_n-AB|=|a_n(b_n-B)+B(a_n-A)|\le|a_n|\,|b_n-B|+|B|\,|a_n-A|.$$
+  收斂數列一定有界（存在 $M$ 使 $|a_n|\le M$），所以右邊 $\le M|b_n-B|+|B||a_n-A|$，同樣可以壓到任意小。<br>
+  <strong>除法：</strong>先處理倒數。因為 $b_n\to B\ne0$，$n$ 夠大時 $|b_n|\gt \dfrac{|B|}2$，於是
+  $$\left|\frac1{b_n}-\frac1B\right|=\frac{|b_n-B|}{|b_n|\,|B|}\lt \frac{2|b_n-B|}{B^2},$$
+  可以任意小；再用乘法性質得到 $\dfrac{a_n}{b_n}=a_n\cdot\dfrac1{b_n}\to\dfrac AB$。<br>
+  <strong>重點：</strong>這些證明的精神都是「把誤差拆成幾塊，每一塊都可以變小」。背後的工具只有三角不等式與「收斂必有界」。
+</div>
+
+<div class="box thm">
+  <span class="label">定理　幾個必須記住的極限</span>
+  <table>
+    <tr><th>數列</th><th>極限</th><th>條件</th></tr>
+    <tr><td>$\dfrac1{n^k}$（$k\gt 0$）</td><td>$0$</td><td>—</td></tr>
+    <tr><td>$c$（常數列）</td><td>$c$</td><td>—</td></tr>
+    <tr><td>$r^n$</td><td>$0$</td><td>$|r|\lt 1$</td></tr>
+    <tr><td>$r^n$</td><td>$1$</td><td>$r=1$</td></tr>
+    <tr><td>$r^n$</td><td>發散</td><td>$r\gt 1$ 或 $r\le-1$</td></tr>
+    <tr><td>$\left(1+\dfrac1n\right)^n$</td><td>$e\approx2.71828$</td><td>（延伸）</td></tr>
+    <tr><td>$\sqrt[n]{n}=n^{1/n}$</td><td>$1$</td><td>（延伸）</td></tr>
+  </table>
+  其中 $|r|\lt 1$ 包含 $-1\lt r\lt 0$ 的情形：此時 $r^n$ 正負交替，但絕對值趨近 $0$，所以整體仍趨近 $0$。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼 $|r|\lt 1$ 時 $r^n\to0$？</span>
+  設 $0\lt r\lt 1$。把 $r$ 寫成 $r=\dfrac1{1+h}$，其中 $h=\dfrac1r-1\gt 0$。由伯努利不等式（或二項式展開），對 $n\ge1$
+  $$(1+h)^n\ge1+nh\gt nh,$$
+  所以
+  $$0\lt r^n=\frac1{(1+h)^n}\le\frac1{nh}\to0.$$
+  由夾擠定理（第四節會正式介紹），$r^n\to0$。<br>
+  若 $-1\lt r\lt 0$，則 $|r^n|=|r|^n\to0$，所以 $r^n\to0$。若 $r\gt 1$，寫 $r=1+h$，則 $r^n\ge1+nh\to\infty$，發散；$r=-1$ 時在 $-1,1$ 間跳動，也發散；$r\lt -1$ 時絕對值越來越大，發散。<br>
+  <strong>直觀：</strong>每次乘一個小於 $1$ 的正數，就像每次把一張紙對摺，厚度（或長度）越來越小，最後趨近 $0$。
+</div>
+
+<div class="box thm">
+  <span class="label">定理　多項式比值的極限（次數比較法）</span>
+  設
+  $$a_n=\frac{p_k n^k+p_{k-1}n^{k-1}+\cdots+p_0}{q_m n^m+q_{m-1}n^{m-1}+\cdots+q_0},\qquad p_k\ne0,\ q_m\ne0.$$
+  則
+  <ul>
+    <li>若 $k\lt m$（分子次數較低）：$\lim\limits_{n\to\infty}a_n=0$；</li>
+    <li>若 $k=m$（次數相同）：$\lim\limits_{n\to\infty}a_n=\dfrac{p_k}{q_m}$（最高次項係數比）；</li>
+    <li>若 $k\gt m$（分子次數較高）：數列發散（趨向 $\pm\infty$，符號由 $p_k/q_m$ 決定）。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼是「看最高次項」？——同除最高次</span>
+  以 $k=m$ 為例，分子分母同除以 $n^k$：
+  $$a_n=\frac{p_k+\dfrac{p_{k-1}}n+\cdots+\dfrac{p_0}{n^k}}{q_k+\dfrac{q_{k-1}}n+\cdots+\dfrac{q_0}{n^k}}.$$
+  因為 $\dfrac1{n^j}\to0$（$j\ge1$），分子趨近 $p_k$、分母趨近 $q_k$，由除法性質得 $a_n\to\dfrac{p_k}{q_k}$。<br>
+  若 $k\lt m$，同除以 $n^m$：分子各項都含 $\dfrac1{n^{m-j}}$ 且 $m-j\gt 0$，全部趨近 $0$，分母趨近 $q_m$，所以極限為 $0$。<br>
+  若 $k\gt m$，同除以 $n^m$：分母趨近 $q_m$，分子有一項 $p_k n^{k-m}\to\pm\infty$，所以整體發散。<br>
+  <strong>一句話：</strong>$n$ 很大時，最高次項會「壓過」其他所有項，所以極限只由最高次項決定。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（基本：次數相同）</span>
+  求 $\lim\limits_{n\to\infty}\dfrac{3n^2+2n+1}{2n^2-5}$。
+  <details><summary>看詳解</summary><div>
+    <strong>看到</strong>分子分母都是 $n$ 的二次多項式，<strong>先想到</strong>「同除以 $n^2$」：
+    $$\frac{3n^2+2n+1}{2n^2-5}=\frac{3+\dfrac2n+\dfrac1{n^2}}{2-\dfrac5{n^2}}.$$
+    當 $n\to\infty$，$\dfrac2n\to0$、$\dfrac1{n^2}\to0$、$\dfrac5{n^2}\to0$，所以原式 $\to\dfrac{3+0+0}{2-0}=\dfrac32$。<br>
+    <strong>驗算：</strong>$n=100$ 時原式 $=\dfrac{30201}{19995}\approx1.5104$，確實靠近 $1.5$。✔
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（次數比較三種情形）</span>
+  求下列各極限，或說明它發散。<br>
+  (1) $\lim\limits_{n\to\infty}\dfrac{5n+2}{n^2+3n}$　(2) $\lim\limits_{n\to\infty}\dfrac{4n^2-3n}{2n^2+n+1}$　(3) $\lim\limits_{n\to\infty}\dfrac{n^3-1}{2n^2+1}$
+  <details><summary>看詳解</summary><div>
+    (1) 分子次數 $1$、分母次數 $2$，分子次數較低，極限為 $0$。<br>
+    驗算：同除以 $n^2$，得 $\dfrac{\dfrac5n+\dfrac2{n^2}}{1+\dfrac3n}\to\dfrac01=0$。✔<br>
+    (2) 次數相同（都是 $2$），極限為最高次係數比 $\dfrac42=2$。<br>
+    驗算：同除以 $n^2$，$\dfrac{4-\dfrac3n}{2+\dfrac1n+\dfrac1{n^2}}\to\dfrac42=2$。✔<br>
+    (3) 分子次數 $3$ 大於分母次數 $2$，數列發散。同除以 $n^2$ 得 $\dfrac{n-\dfrac1{n^2}}{2+\dfrac1{n^2}}\to\infty$（因為 $n\to\infty$、分母趨近 $2$）。✔<br>
+    <strong>口訣：</strong>「分母大 → $0$；一樣大 → 係數比；分子大 → 發散」。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（根式：有理化）</span>
+  求 $\lim\limits_{n\to\infty}\left(\sqrt{n+1}-\sqrt n\right)$ 與 $\lim\limits_{n\to\infty}\left(\sqrt{n^2+n}-n\right)$。
+  <details><summary>看詳解</summary><div>
+    <strong>看到</strong>「$\sqrt{\ }-\sqrt{\ }$」且兩項都趨向 $\infty$，<strong>先想到</strong>分子有理化：乘以共軛式 $\dfrac{\sqrt{n+1}+\sqrt n}{\sqrt{n+1}+\sqrt n}$。<br>
+    (1)
+    $$\sqrt{n+1}-\sqrt n=\frac{(n+1)-n}{\sqrt{n+1}+\sqrt n}=\frac1{\sqrt{n+1}+\sqrt n}.$$
+    分母趨向 $\infty$，所以極限為 $0$。<br>
+    驗算：$n=10000$ 時，$\sqrt{10001}-\sqrt{10000}\approx0.0049999$，確實很小。✔<br>
+    (2)
+    $$\sqrt{n^2+n}-n=\frac{(n^2+n)-n^2}{\sqrt{n^2+n}+n}=\frac{n}{\sqrt{n^2+n}+n}=\frac{1}{\sqrt{1+\dfrac1n}+1}.$$
+    當 $n\to\infty$，$\dfrac1n\to0$，所以極限為 $\dfrac{1}{\sqrt1+1}=\dfrac12$。<br>
+    <strong>注意：</strong>第 (2) 題不能直接說「$\infty-\infty=0$」；$\infty-\infty$ 是未定式，必須先有理化再判斷。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（等比型：同除最大的底）</span>
+  求 $\lim\limits_{n\to\infty}\dfrac{2^n+3^n}{3^n-2^n}$。
+  <details><summary>看詳解</summary><div>
+    <strong>看到</strong>分子分母都是「兩個指數的和／差」，<strong>先想到</strong>同除以成長最快的 $3^n$：
+    $$\frac{2^n+3^n}{3^n-2^n}=\frac{\left(\dfrac23\right)^n+1}{1-\left(\dfrac23\right)^n}.$$
+    因為 $0\lt \dfrac23\lt 1$，$\left(\dfrac23\right)^n\to0$，所以原式 $\to\dfrac{0+1}{1-0}=1$。<br>
+    <strong>驗算：</strong>$n=10$ 時原式 $=\dfrac{1024+59049}{59049-1024}=\dfrac{60073}{58025}\approx1.0353$，靠近 $1$。✔<br>
+    <strong>推廣：</strong>若分子分母是多個指數的和，同除以「底最大」的那一項，其餘項都會趨近 $0$。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>沒有檢查存在性就拆：</strong>設 $a_n=n$、$b_n=-n$，直接寫 $\lim(a_n+b_n)=\lim a_n+\lim b_n=\infty-\infty$。錯。個別極限不存在時不能拆；本題 $a_n+b_n=0$，極限其實是 $0$。</li>
+    <li><strong>把 $\dfrac{\infty}{\infty}$ 直接約成 $1$：</strong>$\dfrac{2n}{n}$ 是 $2$ 不是 $1$；$\dfrac{n^2}{n}$ 發散。一定要同除最高次或化簡後再看。</li>
+    <li><strong>忘記 $r$ 的範圍：</strong>看到 $r^n$ 就寫 $0$。只有 $|r|\lt 1$ 才是 $0$；$r=1$ 是 $1$，$r=2$ 發散，$r=-1$ 發散。</li>
+    <li><strong>根式直接相減：</strong>$\sqrt{n+1}-\sqrt n$ 不是 $\sqrt{(n+1)-n}=1$。根號不能這樣拆，必須有理化。</li>
+    <li><strong>除以 $n$ 時漏掉常數項：</strong>$\dfrac{3n^2+2n+1}{2n^2-5}$ 同除以 $n^2$ 後，常數項是 $\dfrac{1}{n^2}$ 不是 $1$；分子分母每一項都要除。</li>
+  </ul>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、無窮等比級數</h2>
+<p>現在回到開頭的問題：$0.999\cdots$ 到底等於多少？把它拆開來看：
+$$0.999\cdots=\frac9{10}+\frac9{100}+\frac9{1000}+\cdots$$
+這是無限多項相加。我們不能真的「一項一項加完」，但可以看<strong>前 $n$ 項的和</strong>：
+$$S_1=0.9,\quad S_2=0.99,\quad S_3=0.999,\quad\dots$$
+這些部分和越來越靠近 $1$。於是我們<strong>定義</strong>：這個無窮級數的和就是部分和數列的極限，也就是 $1$。這就是「無窮級數」的核心想法。</p>
+
+<div class="box def">
+  <span class="label">定義　無窮級數與部分和</span>
+  給定數列 $\langle a_n\rangle$，把各項用加號連起來
+  $$\sum_{n=1}^{\infty}a_n=a_1+a_2+a_3+\cdots$$
+  稱為<strong>無窮級數</strong>。定義它的<strong>部分和</strong>為
+  $$S_n=a_1+a_2+\cdots+a_n.$$
+  若部分和數列 $\langle S_n\rangle$ 收斂，極限為 $S$，就稱此無窮級數<strong>收斂</strong>，其和為 $S$，記作
+  $$\sum_{n=1}^{\infty}a_n=S.$$
+  若 $\langle S_n\rangle$ 發散，就稱此無窮級數<strong>發散</strong>（沒有和）。
+</div>
+
+<div class="box def">
+  <span class="label">定義　無窮等比級數</span>
+  形如
+  $$a+ar+ar^2+ar^3+\cdots=\sum_{n=1}^{\infty}ar^{n-1}\qquad(a\ne0)$$
+  的無窮級數，稱為<strong>無窮等比級數</strong>，其中 $a$ 是首項、$r$ 是公比。
+</div>
+
+<div class="box thm">
+  <span class="label">定理　無窮等比級數的收斂條件與求和公式</span>
+  設首項 $a\ne0$、公比 $r$。
+  <ul>
+    <li>若 $|r|\lt 1$，則級數<strong>收斂</strong>，且
+    $$\sum_{n=1}^{\infty}ar^{n-1}=\frac{a}{1-r}.$$</li>
+    <li>若 $|r|\ge1$，則級數<strong>發散</strong>（沒有和）。</li>
+  </ul>
+  <strong>使用前必檢查：</strong>先確認 $|r|\lt 1$，再代公式；$r$ 的絕對值大於等於 $1$ 時，公式給出的數沒有意義。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼和是 $\dfrac{a}{1-r}$？——對部分和取極限</span>
+  由先備知識，前 $n$ 項和為
+  $$S_n=a+ar+\cdots+ar^{n-1}=\frac{a(1-r^n)}{1-r}\qquad(r\ne1).$$
+  無窮級數的和定義為 $\lim\limits_{n\to\infty}S_n$。當 $|r|\lt 1$ 時，由第二節的結果 $r^n\to0$，所以
+  $$\lim_{n\to\infty}S_n=\lim_{n\to\infty}\frac{a(1-r^n)}{1-r}=\frac{a(1-0)}{1-r}=\frac{a}{1-r}.$$
+  當 $|r|\gt 1$ 時，$|r^n|\to\infty$，$S_n$ 不會穩定；$r=1$ 時 $S_n=na\to\pm\infty$；$r=-1$ 時 $S_n$ 在 $a$ 與 $0$ 之間跳動。這些情形都發散。<br>
+  <strong>直觀檢查：</strong>若 $a=1$、$r=\dfrac12$，和應該是 $2$：$1+\dfrac12+\dfrac14+\cdots$，每加一項就補上剩下距離的一半，最後補滿到 $2$。公式 $\dfrac1{1-\frac12}=2$ 相符。
+</div>
+
+<svg width="640" height="150" viewBox="0 0 640 150" role="img" aria-label="數線從 0 到 1，依序標出 1/2、1/4、1/8、1/16 的區間，說明無窮等比級數 1/2+1/4+1/8+… 的和為 1">
+  <line x1="40" y1="95" x2="600" y2="95" stroke="#1f2933" stroke-width="2"/>
+  <line x1="40" y1="88" x2="40" y2="102" stroke="#1f2933" stroke-width="2"/>
+  <line x1="320" y1="88" x2="320" y2="102" stroke="#1f2933" stroke-width="2"/>
+  <line x1="460" y1="88" x2="460" y2="102" stroke="#1f2933" stroke-width="2"/>
+  <line x1="530" y1="88" x2="530" y2="102" stroke="#1f2933" stroke-width="2"/>
+  <line x1="565" y1="88" x2="565" y2="102" stroke="#1f2933" stroke-width="2"/>
+  <line x1="600" y1="88" x2="600" y2="102" stroke="#1f2933" stroke-width="2"/>
+  <rect x="40" y="70" width="280" height="14" fill="#2f5d8a" opacity="0.85"/>
+  <rect x="320" y="70" width="140" height="14" fill="#4a7ba7" opacity="0.85"/>
+  <rect x="460" y="70" width="70" height="14" fill="#6f97bb" opacity="0.85"/>
+  <rect x="530" y="70" width="35" height="14" fill="#93b3cd" opacity="0.85"/>
+  <rect x="565" y="70" width="35" height="14" fill="#c3d4e3" opacity="0.85"/>
+  <text x="34" y="122" font-size="14" fill="#1f2933">0</text>
+  <text x="314" y="122" font-size="14" fill="#1f2933">1/2</text>
+  <text x="450" y="122" font-size="14" fill="#1f2933">3/4</text>
+  <text x="520" y="122" font-size="14" fill="#1f2933">7/8</text>
+  <text x="552" y="122" font-size="14" fill="#1f2933">15/16</text>
+  <text x="592" y="122" font-size="14" fill="#1f2933">1</text>
+  <text x="150" y="60" font-size="14" fill="#2f5d8a" text-anchor="middle">1/2</text>
+  <text x="390" y="60" font-size="14" fill="#4a7ba7" text-anchor="middle">1/4</text>
+  <text x="495" y="60" font-size="14" fill="#6f97bb" text-anchor="middle">1/8</text>
+  <text x="547" y="60" font-size="14" fill="#93b3cd" text-anchor="middle">1/16</text>
+  <text x="582" y="60" font-size="14" fill="#5f6b7a" text-anchor="middle">…</text>
+  <text x="320" y="145" font-size="14" fill="#5f6b7a" text-anchor="middle">每一段都是前一段的一半，所有段接起來正好填滿 0 到 1</text>
+</svg>
+<p>上圖把 $\dfrac12+\dfrac14+\dfrac18+\cdots$ 畫在數線上：第一段佔 $\dfrac12$，第二段佔剩下的 $\dfrac12$ 的一半，也就是 $\dfrac14$，依此類推。所有段接起來剛好填滿 $0$ 到 $1$，所以和是 $1$。用公式驗證：首項 $a=\dfrac12$、公比 $r=\dfrac12$，和 $=\dfrac{\frac12}{1-\frac12}=1$。✔</p>
+
+<div class="box ex">
+  <span class="label">例題 8（基本求和）</span>
+  判斷下列無窮等比級數是否收斂；若收斂，求其和。<br>
+  (1) $1+\dfrac13+\dfrac19+\dfrac1{27}+\cdots$<br>
+  (2) $3-\dfrac34+\dfrac3{16}-\dfrac3{64}+\cdots$<br>
+  (3) $2+4+8+16+\cdots$
+  <details><summary>看詳解</summary><div>
+    (1) 首項 $a=1$，公比 $r=\dfrac13$。因為 $|r|=\dfrac13\lt 1$，收斂，和為 $\dfrac{1}{1-\frac13}=\dfrac{1}{\frac23}=\dfrac32$。<br>
+    (2) 首項 $a=3$，公比 $r=-\dfrac14$（每一項乘以 $-\dfrac14$）。$|r|=\dfrac14\lt 1$，收斂，和為 $\dfrac{3}{1-\left(-\frac14\right)}=\dfrac{3}{\frac54}=\dfrac{12}5$。<br>
+    <strong>注意：</strong>公比是負的沒關係，只要絕對值小於 $1$ 就收斂；公式中的 $1-r$ 要把負號一起代入。<br>
+    (3) 首項 $a=2$，公比 $r=2$。$|r|=2\ge1$，發散，沒有和。部分和 $S_n=2(2^n-1)\to\infty$。<br>
+    <strong>驗算 (1)：</strong>前 $10$ 項和 $=\dfrac{1-\left(\frac13\right)^{10}}{1-\frac13}\approx1.49997$，靠近 $\dfrac32$。✔
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（循環小數化成分數）</span>
+  把下列循環小數化成分數：(1) $0.\overline{27}=0.272727\cdots$　(2) $0.\overline{123}=0.123123\cdots$　(3) $0.9\overline{9}=0.999\cdots$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>循環小數就是一個無窮等比級數，先把它拆成「循環節 / $10^k$ + 循環節 / $10^{2k}$ + …」。<br>
+    (1) $0.272727\cdots=\dfrac{27}{100}+\dfrac{27}{100^2}+\dfrac{27}{100^3}+\cdots$。首項 $a=\dfrac{27}{100}$、公比 $r=\dfrac1{100}$，和
+    $$\frac{\frac{27}{100}}{1-\frac1{100}}=\frac{27}{99}=\frac3{11}.$$
+    (2) $0.123123\cdots=\dfrac{123}{1000}+\dfrac{123}{1000^2}+\cdots$，首項 $\dfrac{123}{1000}$、公比 $\dfrac1{1000}$，和
+    $$\frac{\frac{123}{1000}}{1-\frac1{1000}}=\frac{123}{999}=\frac{41}{333}.$$
+    (3) $0.999\cdots=\dfrac9{10}+\dfrac9{100}+\cdots$，首項 $\dfrac9{10}$、公比 $\dfrac1{10}$，和
+    $$\frac{\frac9{10}}{1-\frac1{10}}=\frac{9}{9}=1.$$
+    所以 $0.999\cdots=1$，不是「很接近 $1$」，而是<strong>等於</strong> $1$。<br>
+    <strong>速算法：</strong>循環節有 $k$ 位，就把循環節除以「$k$ 個 $9$」。例如 $0.\overline{27}=\dfrac{27}{99}$、$0.\overline{123}=\dfrac{123}{999}$。這個速算法的原理正是上面的等比級數求和。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（應用：彈跳球）</span>
+  一顆球從離地 $10$ 公尺處落下，每次反彈的高度是前一次落下高度的 $\dfrac35$。假設球一直彈下去，求它總共經過的距離。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>把運動拆成「第一次落下」與「之後每一次的上彈＋落下」。<br>
+    第一次落下：$10$ 公尺。<br>
+    第一次反彈高度：$10\cdot\dfrac35=6$ 公尺，上升 $6$、下降 $6$，共 $12$ 公尺。<br>
+    第二次反彈高度：$10\cdot\left(\dfrac35\right)^2=\dfrac{18}5=3.6$ 公尺，上升＋下降共 $7.2$ 公尺。<br>
+    之後每一趟（上升＋下降）的距離形成等比數列：
+    $$2\cdot10\cdot\frac35,\quad 2\cdot10\cdot\left(\frac35\right)^2,\quad 2\cdot10\cdot\left(\frac35\right)^3,\dots$$
+    首項 $a=12$、公比 $r=\dfrac35$，因為 $|r|\lt 1$，總和為
+    $$10+\frac{12}{1-\frac35}=10+\frac{12}{\frac25}=10+30=40\ \text{公尺}.$$
+    <strong>驗算：</strong>前幾趟 $10+12+7.2+4.32+2.592+\cdots$，部分和依序為 $10,22,29.2,33.52,36.112,\dots$，越來越靠近 $40$。✔<br>
+    <strong>提醒：</strong>第一次落下只算一次，不要寫成 $2\cdot10$；「上升＋下降」成對計算時才乘以 $2$。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>沒檢查 $|r|\lt 1$ 就代公式：</strong>$2+4+8+\cdots$ 代 $\dfrac{2}{1-2}=-2$，得到負數，明顯荒謬。發散的級數沒有和，公式不適用。</li>
+    <li><strong>首項抓錯：</strong>$\displaystyle\sum_{n=1}^{\infty}3\left(\dfrac14\right)^n$ 的首項是 $3\cdot\dfrac14=\dfrac34$（$n=1$），不是 $3$。若從 $n=0$ 開始，首項才是 $3$。求和前先確認「第一項是哪一項」。</li>
+    <li><strong>公比的正負：</strong>$3-\dfrac34+\dfrac3{16}-\cdots$ 的公比是 $-\dfrac14$，不是 $\dfrac14$；代入 $1-r$ 時要保留負號。</li>
+    <li><strong>把「部分和」當成「和」：</strong>$S_{100}$ 只是近似值，真正的和是 $\lim S_n$。$0.999\cdots$ 的第 $100$ 個部分和是 $0.\underbrace{99\cdots9}_{100\text{ 個}}$，還不是 $1$，但極限是 $1$。</li>
+    <li><strong>循環小數位數算錯：</strong>$0.\overline{27}$ 的循環節是兩位，分母是 $99$；$0.\overline{027}$ 的循環節是三位，分母是 $999$。位數不同，分母的 $9$ 的個數也不同。</li>
+  </ul>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、夾擠定理</h2>
+<p>有些數列的通項不容易直接化簡，但可以把它「夾」在兩個好算的數列之間。例如 $a_n=\dfrac{(-1)^n}{n}$ 正負跳動，直接看很麻煩；但不論 $n$ 是多少，都有 $-\dfrac1n\le a_n\le\dfrac1n$，而左右兩邊都趨近 $0$，所以 $a_n$ 也只能趨近 $0$。把這個想法寫成定理，就是<strong>夾擠定理</strong>。</p>
+
+<div class="box thm">
+  <span class="label">定理　夾擠定理（Squeeze Theorem）</span>
+  若存在正整數 $N$，使得當 $n\gt N$ 時
+  $$b_n\le a_n\le c_n,$$
+  且 $\lim\limits_{n\to\infty}b_n=\lim\limits_{n\to\infty}c_n=L$，則
+  $$\lim_{n\to\infty}a_n=L.$$
+  <strong>一句話：</strong>被夾在兩個都趨近 $L$ 的數列之間，$a_n$ 也只能趨近 $L$。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼「被夾住」就一定趨近 $L$？</span>
+  用誤差的角度看。給定 $\varepsilon\gt 0$，因為 $b_n\to L$、$c_n\to L$，只要 $n$ 夠大，就有
+  $$L-\varepsilon\lt b_n\le a_n\le c_n\lt L+\varepsilon,$$
+  於是 $|a_n-L|\lt \varepsilon$。也就是說，$a_n$ 與 $L$ 的距離可以被壓到任意小。<br>
+  <strong>威力：</strong>不必直接算出 $a_n$ 的極限，只要找到兩個「好算」的上下界，而且它們的極限相同，就能確定 $a_n$ 的極限。它特別適合處理「有界震盪 × 趨近 $0$」的數列。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（基本：有界震盪乘以趨近 $0$）</span>
+  求 $\lim\limits_{n\to\infty}\dfrac{(-1)^n}{n}$。
+  <details><summary>看詳解</summary><div>
+    <strong>看到</strong> $(-1)^n$ 在 $-1$ 與 $1$ 之間跳動，<strong>先想到</strong>用夾擠定理把它夾住。因為 $-1\le(-1)^n\le1$，兩邊同除以 $n\gt 0$：
+    $$-\frac1n\le\frac{(-1)^n}{n}\le\frac1n.$$
+    而 $\lim\limits_{n\to\infty}\left(-\dfrac1n\right)=0$、$\lim\limits_{n\to\infty}\dfrac1n=0$，由夾擠定理，
+    $$\lim_{n\to\infty}\frac{(-1)^n}{n}=0.$$
+    <strong>驗算：</strong>$n=100$ 時 $\dfrac{(-1)^{100}}{100}=0.01$，$n=101$ 時為 $-0.0099$，確實越來越靠近 $0$。✔
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（三角函數型）</span>
+  求 $\lim\limits_{n\to\infty}\dfrac{\sin n}{n}$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>$\sin n$ 的值永遠在 $-1$ 與 $1$ 之間，但 $n$ 越來越大，所以整個分數被 $-\dfrac1n$ 與 $\dfrac1n$ 夾住：
+    $$-\frac1n\le\frac{\sin n}{n}\le\frac1n\qquad(n\gt 0).$$
+    兩邊都趨近 $0$，由夾擠定理，$\lim\limits_{n\to\infty}\dfrac{\sin n}{n}=0$。<br>
+    <strong>注意：</strong>$\sin n$ 本身沒有極限（在 $-1$ 與 $1$ 之間震盪），但除以 $n$ 之後就被「壓平」了。這正是夾擠定理最典型的用法。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（進階：$n$ 項和的夾擠）</span>
+  求 $\lim\limits_{n\to\infty}\left(\dfrac1{\sqrt{n^2+1}}+\dfrac1{\sqrt{n^2+2}}+\cdots+\dfrac1{\sqrt{n^2+n}}\right)$。
+  <details><summary>看詳解</summary><div>
+    <strong>看到</strong> 一共有 $n$ 項，每一項的分母都介於 $\sqrt{n^2+1}$ 與 $\sqrt{n^2+n}$ 之間，<strong>先想到</strong>把每一項都換成最大與最小的分母，得到上下界。<br>
+    最小項是 $\dfrac1{\sqrt{n^2+n}}$，最大項是 $\dfrac1{\sqrt{n^2+1}}$，所以
+    $$\frac{n}{\sqrt{n^2+n}}\le S_n\le\frac{n}{\sqrt{n^2+1}}.$$
+    分別化簡：
+    $$\frac{n}{\sqrt{n^2+n}}=\frac1{\sqrt{1+\frac1n}}\to1,\qquad
+    \frac{n}{\sqrt{n^2+1}}=\frac1{\sqrt{1+\frac1{n^2}}}\to1.$$
+    兩邊都趨近 $1$，由夾擠定理，$S_n\to1$。<br>
+    <strong>驗算：</strong>$n=100$ 時 $S_{100}\approx\dfrac{100}{\sqrt{10050}}\approx0.9975$，靠近 $1$。✔
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>只夾住、沒檢查兩邊的極限：</strong>$-1\le(-1)^n\le1$ 確實成立，但上下界的極限不相等，不能推出任何結論。夾擠定理要求<strong>兩邊趨近同一個數</strong>。</li>
+    <li><strong>上下界寫反：</strong>要確認 $b_n\le a_n\le c_n$ 的方向；若把大的寫成下界，夾擠定理不成立。</li>
+    <li><strong>以為夾擠定理能求出精確值：</strong>它只能確定極限「是什麼」，不會告訴你 $a_n$ 每一項的值；求極限後仍可用數值代入檢查趨勢。</li>
+  </ul>
+</div>
+
+<!-- ===================== 練習 ===================== -->
+<h2>五、隨堂練習</h2>
+<ol class="practice">
+  <li>判斷數列 $a_n=\dfrac{3n-1}{n+2}$ 是否收斂；若收斂，求極限。<div class="answer-space"></div></li>
+  <li>求 $\lim\limits_{n\to\infty}\dfrac{2n^2-3n+1}{5n^2+n}$。<div class="answer-space"></div></li>
+  <li>求 $\lim\limits_{n\to\infty}\left(\sqrt{n+3}-\sqrt n\right)$。<div class="answer-space"></div></li>
+  <li>求 $\lim\limits_{n\to\infty}\dfrac{3^n+4^n}{4^n-3^n}$。<div class="answer-space"></div></li>
+  <li>判斷無窮等比級數 $1+\dfrac14+\dfrac1{16}+\cdots$ 是否收斂；若收斂，求其和。<div class="answer-space"></div></li>
+  <li>求無窮等比級數 $2-\dfrac23+\dfrac29-\dfrac2{27}+\cdots$ 的和。<div class="answer-space"></div></li>
+  <li>把循環小數 $0.\overline{45}$ 化成分數。<div class="answer-space"></div></li>
+  <li>一顆球從離地 $8$ 公尺處落下，每次反彈的高度是前一次落下高度的 $\dfrac12$。球一直彈下去，求總共經過的距離。<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案</summary><div>
+  1. $a_n=\dfrac{3n-1}{n+2}=3-\dfrac7{n+2}$，收斂，極限為 $3$。<br>
+  2. 分子分母同除以 $n^2$：$\dfrac{2-\frac3n+\frac1{n^2}}{5+\frac1n}\to\dfrac25$。<br>
+  3. 有理化：$\dfrac{3}{\sqrt{n+3}+\sqrt n}\to0$。<br>
+  4. 同除以 $4^n$：$\dfrac{\left(\frac34\right)^n+1}{1-\left(\frac34\right)^n}\to\dfrac{0+1}{1-0}=1$。<br>
+  5. 首項 $1$、公比 $\dfrac14$，$|r|\lt 1$，和為 $\dfrac1{1-\frac14}=\dfrac43$。<br>
+  6. 首項 $2$、公比 $-\dfrac13$，和為 $\dfrac2{1+\frac13}=\dfrac2{\frac43}=\dfrac32$。<br>
+  7. $0.\overline{45}=\dfrac{45}{99}=\dfrac5{11}$。<br>
+  8. 第一次落下 $8$；之後上升＋下降的距離首項 $2\cdot8\cdot\dfrac12=8$、公比 $\dfrac12$，和為 $8+\dfrac8{1-\frac12}=8+16=24$ 公尺。
+</div></details>
+
+<h2>六、課後習題</h2>
+<h3>基礎題</h3>
+<ol class="practice">
+  <li>求 $\lim\limits_{n\to\infty}\dfrac{4n+3}{2n-1}$。</li>
+  <li>求 $\lim\limits_{n\to\infty}\dfrac{n^2+2n}{3n^2-n+5}$。</li>
+  <li>求 $\lim\limits_{n\to\infty}\left(\sqrt{n^2+4n}-n\right)$。</li>
+  <li>判斷無窮等比級數 $\displaystyle\sum_{n=1}^{\infty}5\left(\dfrac13\right)^{n-1}$ 是否收斂；若收斂，求其和。</li>
+  <li>把循環小數 $0.\overline{36}$ 化成分數。</li>
+</ol>
+<h3>進階題</h3>
+<ol class="practice" start="6">
+  <li>求 $\lim\limits_{n\to\infty}\dfrac{2^{n+1}+3^{n+1}}{3^n+2^n}$。</li>
+  <li>求無窮等比級數 $1+\dfrac25+\dfrac4{25}+\dfrac8{125}+\cdots$ 的和。</li>
+  <li>求無窮等比級數 $3-1+\dfrac13-\dfrac19+\cdots$ 的和。</li>
+  <li>把循環小數 $0.\overline{8}$ 化成分數。</li>
+  <li>用夾擠定理求 $\lim\limits_{n\to\infty}\dfrac{\sin n}{n}$。</li>
+</ol>
+<h3>挑戰題</h3>
+<ol class="practice" start="11">
+  <li>用夾擠定理求 $\lim\limits_{n\to\infty}\left(\dfrac1{\sqrt{n^2+1}}+\dfrac1{\sqrt{n^2+2}}+\cdots+\dfrac1{\sqrt{n^2+n}}\right)$。</li>
+  <li>一顆球從離地 $6$ 公尺處落下，每次反彈的高度是前一次落下高度的 $\dfrac12$。球一直彈下去，求總共經過的距離。</li>
+  <li>求 $0.\overline{27}+0.\overline{3}$ 的值（以分數表示）。</li>
+</ol>
+<details><summary>課後習題答案</summary><div>
+  1. 同除以 $n$：$\dfrac{4+\frac3n}{2-\frac1n}\to\dfrac42=2$。<br>
+  2. 同除以 $n^2$：$\dfrac{1+\frac2n}{3-\frac1n+\frac5{n^2}}\to\dfrac13$。<br>
+  3. 有理化：$\dfrac{4n}{\sqrt{n^2+4n}+n}=\dfrac4{\sqrt{1+\frac4n}+1}\to\dfrac4{1+1}=2$。<br>
+  4. 首項 $5$、公比 $\dfrac13$，$|r|\lt 1$，和為 $\dfrac5{1-\frac13}=\dfrac5{\frac23}=\dfrac{15}2$。<br>
+  5. $0.\overline{36}=\dfrac{36}{99}=\dfrac4{11}$。<br>
+  6. 同除以 $3^n$：$\dfrac{2\left(\frac23\right)^n+3}{1+\left(\frac23\right)^n}\to\dfrac{0+3}{1+0}=3$。<br>
+  7. 首項 $1$、公比 $\dfrac25$，和為 $\dfrac1{1-\frac25}=\dfrac1{\frac35}=\dfrac53$。<br>
+  8. 首項 $3$、公比 $-\dfrac13$，和為 $\dfrac3{1+\frac13}=\dfrac3{\frac43}=\dfrac94$。<br>
+  9. $0.\overline{8}=\dfrac89$。<br>
+  10. $-\dfrac1n\le\dfrac{\sin n}{n}\le\dfrac1n$，兩邊都趨近 $0$，由夾擠定理極限為 $0$。<br>
+  11. 設 $S_n$ 為括號內的和。最小項 $\dfrac1{\sqrt{n^2+n}}$、最大項 $\dfrac1{\sqrt{n^2+1}}$，共 $n$ 項，所以 $\dfrac{n}{\sqrt{n^2+n}}\le S_n\le\dfrac{n}{\sqrt{n^2+1}}$。兩邊都趨近 $1$，由夾擠定理 $S_n\to1$。<br>
+  12. 第一次落下 $6$；之後上升＋下降的距離首項 $2\cdot6\cdot\dfrac12=6$、公比 $\dfrac12$，和為 $6+\dfrac6{1-\frac12}=6+12=18$ 公尺。<br>
+  13. $0.\overline{27}=\dfrac{27}{99}=\dfrac3{11}$、$0.\overline{3}=\dfrac39=\dfrac13$，相加得 $\dfrac3{11}+\dfrac13=\dfrac9{33}+\dfrac{11}{33}=\dfrac{20}{33}$。
+</div></details>
+
+<h2>七、重點整理</h2>
+<div class="box tip">
+  <span class="label">📋 重點整理</span>
+  <table>
+    <tr><th>主題</th><th>公式／重點</th></tr>
+    <tr><td>收斂與發散</td><td>$a_n\to L$：$n$ 很大時 $a_n$ 任意接近 $L$；沒有極限就是發散</td></tr>
+    <tr><td>$\varepsilon$-$N$ 定義</td><td>對任意 $\varepsilon\gt 0$，存在 $N$，使 $n\gt N$ 時 $|a_n-L|\lt \varepsilon$</td></tr>
+    <tr><td>四則運算</td><td>兩個極限都存在時，才能拆開加減乘除；除法要求分母極限 $\ne0$</td></tr>
+    <tr><td>基本極限</td><td>$\dfrac1{n^k}\to0$；$|r|\lt 1$ 時 $r^n\to0$；$r=1$ 時 $r^n\to1$；$|r|\ge1$ 且 $r\ne1$ 時發散</td></tr>
+    <tr><td>多項式比值</td><td>分母次數大 $\to0$；次數相同 $\to$ 最高次係數比；分子次數大 $\to$ 發散</td></tr>
+    <tr><td>根式</td><td>$\sqrt{\ }-\sqrt{\ }$ 先有理化，乘以共軛式</td></tr>
+    <tr><td>指數型</td><td>分子分母同除以底最大的那一項</td></tr>
+    <tr><td>夾擠定理</td><td>$b_n\le a_n\le c_n$ 且 $b_n,c_n\to L$，則 $a_n\to L$</td></tr>
+    <tr><td>無窮等比級數</td><td>$|r|\lt 1$ 時和為 $\dfrac{a}{1-r}$；$|r|\ge1$ 時發散</td></tr>
+    <tr><td>循環小數</td><td>循環節 $k$ 位，分母就是 $k$ 個 $9$；例如 $0.\overline{27}=\dfrac{27}{99}$</td></tr>
+  </table>
+  <ul>
+    <li>求極限的流程：先看能不能化簡或同除最高次 → 再檢查是否為未定式（如 $\infty-\infty$、$\frac{\infty}{\infty}$）→ 必要時有理化或用夾擠定理。</li>
+    <li>求無窮級數的和：先確認是等比、再確認 $|r|\lt 1$，最後代 $\dfrac{a}{1-r}$；首項要抓「第一項」，不要抓錯。</li>
+    <li>這一課處理的是「離散」的 $n\to\infty$；下一課〈函數的極限〉把同樣的想法推廣到「連續」的 $x\to a$，並介紹單側極限、無窮大的極限與連續性。</li>
+  </ul>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_5_二次曲線.html">← 上一課：二次曲線</a>
+  <a href="lesson_7_函數的極限.html">下一課：函數的極限 →</a>
+</footer>
+</div>
+</body>
+</html>

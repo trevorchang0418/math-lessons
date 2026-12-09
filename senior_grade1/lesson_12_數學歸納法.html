@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中一年級｜第 12 課 數學歸納法</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">高中一年級</a> › 第 12 課</nav>
+
+<header class="lesson">
+  <div class="tag">高中一年級・第 12 課</div>
+  <h1>數學歸納法</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>辨別「不完全歸納（觀察猜想）」與「嚴格演繹證明」的差別，明白為何有限個例子不足以證明對所有正整數成立。</li>
+    <li>理解數學歸納法的原理（骨牌效應與良序原理），並掌握標準的兩步驟證明格式。</li>
+    <li>能熟練運用數學歸納法證明級數和等式、指數與多項式的整除（倍數）問題。</li>
+    <li>學會推廣起始值 $n_0$，並運用「過橋放縮法」證明與正整數有關的不等式。</li>
+    <li>能結合第 11 課的遞迴數列與幾何分割問題，完成「算出前幾項 → 觀察猜想 → 歸納證明」的完整推理流程。</li>
+    <li>認識進階延伸技巧：強數學歸納法（第二數學歸納法）與加強歸納假設，並能識破常見的歸納偽證明。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li><strong>第 11 課〈數列與級數〉</strong>：等差與等比級數公式、$\sum$ 級數和公式（例如 $\sum_{i=1}^n i = \dfrac{n(n+1)}{2}$、$\sum_{i=1}^n i^2 = \dfrac{n(n+1)(2n+1)}{6}$）、數列的遞迴關係式與一般項。</li>
+    <li><strong>第 7 課〈多項式的運算與除法原理〉</strong>：多項式展開、提公因式、因式分解與整除的概念（$d \mid A$ 表示存在整數 $q$ 使 $A = dq$）。</li>
+    <li><strong>第 3 課〈絕對值與不等式〉</strong>：不等式的基本性質（遞移律：若 $A\gt M$ 且 $M\ge B$，則 $A\gt B$；兩邊同乘正數方向不變）。</li>
+    <li><strong>國三〈推理證明〉</strong>：演繹推理的基本架構，以及「推翻一個『全部都成立』的敘述，只需舉出一個反例」的邏輯觀念。</li>
+  </ul>
+</div>
+
+<p><strong>這一課在學什麼、為什麼要學？</strong>在上一課〈數列與級數〉中，我們常透過計算前幾項來發現規律：例如 $1=1^2$、$1+3=4=2^2$、$1+3+5=9=3^2$、$1+3+5+7=16=4^2$，自然會猜想「前 $n$ 個正奇數的和等於 $n^2$」。但是正整數有無窮多個，就算你用電腦驗證到 $n=10^{12}$ 都正確，誰能保證第 $10^{12}+1$ 項不會突然出錯？<strong>數學歸納法（Mathematical Induction）</strong>正是為了解決這個難題而生的核心工具——它只用<strong>有限的兩個步驟</strong>，就能把無窮多個正整數一網打盡，提供滴水不漏的嚴格證明。這不只是高中數學（包含後續二項式定理、多項式、矩陣冪次）的必備武器，更是資訊科學中證明「迴圈與遞迴演算法正確性」的根本邏輯。</p>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、從「觀察猜想」到「嚴格證明」</h2>
+<p>在科學探索與數學解題中，先從幾個具體例子觀察規律、提出假設，是非常寶貴的起點——這種從特例推測通則的思考方式叫做<strong>不完全歸納（觀察猜想）</strong>。然而，在數學裡，<strong>猜想絕對不等於證明</strong>。我們來看兩個歷史上最震撼的「規律突然破功」案例：</p>
+
+<ul>
+  <li><strong>案例一（尤拉的質數多項式）：</strong>大數學家尤拉（Euler）發現多項式 $f(n)=n^2-n+41$ 非常神奇：
+    <ul>
+      <li>$n=1$：$f(1)=41$（質數）</li>
+      <li>$n=2$：$f(2)=43$（質數）</li>
+      <li>$n=3$：$f(3)=47$（質數）</li>
+      <li>$n=4$：$f(4)=53$（質數）</li>
+      <li>……一路算到 $n=40$：$f(40)=1601$（依然是質數！）</li>
+    </ul>
+    連續 <strong>40 個</strong>正整數全都是質數！如果只靠經驗就斷言「對所有正整數 $n$，$n^2-n+41$ 都是質數」，那就在第 41 步翻車了：當 $n=41$ 時，
+    $$f(41)=41^2-41+41=41^2=1681,$$
+    它竟然是 $41$ 的倍數，不是質數！
+  </li>
+  <li><strong>案例二（圓周取點分割圓面——莫瑟圓分割問題）：</strong>在一個圓的圓周上任取 $n$ 個點，將任兩點用線段（弦）連起來，並使圓內沒有三條弦交於同一點，問圓最多被分割成幾個區域？
+    我們先動手畫出 $n=2, 3, 4, 5$ 的情形：
+  </li>
+</ul>
+
+<svg width="720" height="190" viewBox="0 0 720 190" role="img" aria-label="圓周上取 2、3、4、5 個點兩兩相連，將圓分別分割為 2、4、8、16 個區域，但 n=6 時僅有 31 個區域">
+  <!-- n=2 -->
+  <circle cx="90" cy="78" r="52" fill="#fdfcf8" stroke="#1f2933" stroke-width="2"/>
+  <line x1="90" y1="26" x2="90" y2="130" stroke="#2f5d8a" stroke-width="1.8"/>
+  <circle cx="90" cy="26" r="4" fill="#c0392b"/>
+  <circle cx="90" cy="130" r="4" fill="#c0392b"/>
+  <text x="90" y="154" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="700">n = 2 → 2 塊</text>
+
+  <!-- n=3 -->
+  <circle cx="260" cy="78" r="52" fill="#fdfcf8" stroke="#1f2933" stroke-width="2"/>
+  <polygon points="260,26 305,104 215,104" fill="none" stroke="#2f5d8a" stroke-width="1.8"/>
+  <circle cx="260" cy="26" r="4" fill="#c0392b"/>
+  <circle cx="305" cy="104" r="4" fill="#c0392b"/>
+  <circle cx="215" cy="104" r="4" fill="#c0392b"/>
+  <text x="260" y="154" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="700">n = 3 → 4 塊</text>
+
+  <!-- n=4 -->
+  <circle cx="430" cy="78" r="52" fill="#fdfcf8" stroke="#1f2933" stroke-width="2"/>
+  <polygon points="430,26 482,78 430,130 378,78" fill="none" stroke="#2f5d8a" stroke-width="1.8"/>
+  <line x1="430" y1="26" x2="430" y2="130" stroke="#2f5d8a" stroke-width="1.6"/>
+  <line x1="378" y1="78" x2="482" y2="78" stroke="#2f5d8a" stroke-width="1.6"/>
+  <circle cx="430" cy="26" r="4" fill="#c0392b"/>
+  <circle cx="482" cy="78" r="4" fill="#c0392b"/>
+  <circle cx="430" cy="130" r="4" fill="#c0392b"/>
+  <circle cx="378" cy="78" r="4" fill="#c0392b"/>
+  <text x="430" y="154" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="700">n = 4 → 8 塊</text>
+
+  <!-- n=5 -->
+  <circle cx="600" cy="78" r="52" fill="#fdfcf8" stroke="#1f2933" stroke-width="2"/>
+  <polygon points="600,26 649.5,61.9 630.6,120.1 569.4,120.1 550.5,61.9" fill="none" stroke="#2f5d8a" stroke-width="1.6"/>
+  <line x1="600" y1="26" x2="630.6" y2="120.1" stroke="#2f5d8a" stroke-width="1.4"/>
+  <line x1="600" y1="26" x2="569.4" y2="120.1" stroke="#2f5d8a" stroke-width="1.4"/>
+  <line x1="649.5" y1="61.9" x2="569.4" y2="120.1" stroke="#2f5d8a" stroke-width="1.4"/>
+  <line x1="649.5" y1="61.9" x2="550.5" y2="61.9" stroke="#2f5d8a" stroke-width="1.4"/>
+  <line x1="630.6" y1="120.1" x2="550.5" y2="61.9" stroke="#2f5d8a" stroke-width="1.4"/>
+  <circle cx="600" cy="26" r="4" fill="#c0392b"/>
+  <circle cx="649.5" cy="61.9" r="4" fill="#c0392b"/>
+  <circle cx="630.6" cy="120.1" r="4" fill="#c0392b"/>
+  <circle cx="569.4" cy="120.1" r="4" fill="#c0392b"/>
+  <circle cx="550.5" cy="61.9" r="4" fill="#c0392b"/>
+  <text x="600" y="154" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="700">n = 5 → 16 塊</text>
+
+  <!-- Caption callout -->
+  <rect x="70" y="164" width="580" height="22" rx="4" fill="#fdf1ec" stroke="#e2a898"/>
+  <text x="360" y="179" font-size="13" text-anchor="middle" fill="#9c2f1a" font-weight="600">前 5 項是 1, 2, 4, 8, 16，看似 2ⁿ⁻¹，但 n = 6 時實際上只有 31 塊（不是 32 塊）！</text>
+</svg>
+
+<p>當 $n=1,2,3,4,5$ 時，區域數依序是 $1, 2, 4, 8, 16$，幾乎所有人都會毫不猶豫地猜測公式是 $2^{n-1}$。可是當你真的在圓周上點出第 $6$ 個點並仔細數區域時，最多只能切出 <strong>$31$ 塊</strong>！（真正的公式其實是 $C^n_4+C^n_2+1$，學完第 14 課〈排列與組合〉後就能推導出來。）</p>
+
+<div class="box def">
+  <span class="label">定義　不完全歸納 vs. 數學歸納法</span>
+  <ul>
+    <li><strong>不完全歸納（經驗猜想）：</strong>檢驗有限個特例（如 $n=1,2,3,4,5$）後推測一般規律。它能幫助我們<strong>發現猜想</strong>，但不能當作數學證明。</li>
+    <li><strong>數學歸納法（嚴格演繹）：</strong>雖然名字裡有「歸納」二字，但它其實是<strong>百分百嚴格的演繹推理</strong>！透過「起點成立」加上「前項必能推導出後項」的邏輯鎖鏈，確保所有無窮多個正整數無一例外全部成立。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">直觀思考　我們如何用有限的步驟，鎖住無窮多個正整數？</span>
+  既然不可能把 $n=1,2,3,\dots$ 無限個數字逐一代入檢查，數學家反過來思考：正整數有一個最特別的結構——它們像樓梯或排成一列的骨牌，從 $1$ 開始，每一步都是「$+1$」走到下一個數。因此，只要我們能夠做到兩件事：
+  <ol>
+    <li>確定我們能站上<strong>第一階樓梯</strong>（$n=1$ 成立）；</li>
+    <li>確定只要站在<strong>任何一階樓梯</strong>（$n=k$ 成立），我們就一定有辦法跨上<strong>下一階</strong>（$n=k+1$ 成立）；</li>
+  </ol>
+  那麼從第 $1$ 階可以到第 $2$ 階，從第 $2$ 階可以到第 $3$ 階……無論你想去多高的第 $n$ 階（哪怕 $n=10^{100}$），只要沿著這個規則一步步跨上去，都保證必然到達！這就是數學歸納法的核心精神。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基本）</span>
+  判斷下列關於正整數 $n$ 的敘述是否「對所有正整數 $n$ 皆成立」；若不成立，請舉出最小的反例：
+  <br>(1) $2^n \gt  n^2$
+  <br>(2) $n^2+n+11$ 恆為質數
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>遇到「是否對所有正整數都成立」，先從小數字 $n=1,2,3,\dots$ 開始測試；只要找到<strong>一個</strong>不成立的 $n$，就能推翻整個敘述。<br>
+    (1) 逐一代入測試：
+    <ul>
+      <li>$n=1$：$2^1=2 \gt  1^2=1$（成立）</li>
+      <li>$n=2$：$2^2=4$，$2^2=4$，兩邊相等，並不滿足 $2^2 \gt  2^2$（<strong>不成立！</strong>）</li>
+    </ul>
+    因此敘述<strong>不成立</strong>，最小反例為 $n=2$。（順帶一提，$n=3$ 時 $8\lt 9$、$n=4$ 時 $16=16$ 也不成立；直到 $n\ge 5$ 才永遠成立，第五節會嚴格證明！）<br>
+    (2) 設 $g(n)=n^2+n+11=n(n+1)+11$，先代前幾項：
+    $n=1\to 13$、$n=2\to 17$、$n=3\to 23$、$n=4\to 31$、$n=5\to 41$、$n=6\to 53$、$n=7\to 67$、$n=8\to 83$、$n=9\to 101$，全都是質數！<br>
+    但不要被騙了——觀察結構 $n(n+1)+11$，只要 $n$ 或 $n+1$ 是 $11$ 的倍數，整個式子就會被 $11$ 整除！取最小的 $n+1=11$，即 $n=10$：
+    $$g(10)=10^2+10+11=121=11\times 11\text{（合數）}.$$
+    因此敘述<strong>不成立</strong>，最小反例為 $n=10$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（進階）</span>
+  設級數和 $S_n = \dfrac{1}{1\cdot 2}+\dfrac{1}{2\cdot 3}+\dfrac{1}{3\cdot 4}+\dots+\dfrac{1}{n(n+1)}$。
+  <br>(1) 計算 $S_1, S_2, S_3, S_4$ 的值，並猜測 $S_n$ 的一般公式 $P(n)$。
+  <br>(2) 若之後要用「由 $n=k$ 推到 $n=k+1$」的方式證明你的猜測，請寫出：當 $n$ 從 $k$ 變成 $k+1$ 時，等式左邊多加上了哪一項？等式右邊的目標又應該變成什麼？
+  <details><summary>看詳解</summary><div>
+    (1) 逐項計算並化為最簡分數：
+    <ul>
+      <li>$S_1 = \dfrac{1}{1\cdot 2} = \dfrac{1}{2}$</li>
+      <li>$S_2 = \dfrac{1}{2} + \dfrac{1}{2\cdot 3} = \dfrac{1}{2}+\dfrac{1}{6} = \dfrac{4}{6} = \dfrac{2}{3}$</li>
+      <li>$S_3 = \dfrac{2}{3} + \dfrac{1}{3\cdot 4} = \dfrac{8}{12}+\dfrac{1}{12} = \dfrac{9}{12} = \dfrac{3}{4}$</li>
+      <li>$S_4 = \dfrac{3}{4} + \dfrac{1}{4\cdot 5} = \dfrac{15}{20}+\dfrac{1}{20} = \dfrac{16}{20} = \dfrac{4}{5}$</li>
+    </ul>
+    觀察分子依序為 $1,2,3,4$，分母依序為 $2,3,4,5$，故猜想命題 $P(n)$ 為：
+    $$S_n = \dfrac{1}{1\cdot 2}+\dfrac{1}{2\cdot 3}+\dots+\dfrac{1}{n(n+1)} = \dfrac{n}{n+1}.$$
+    (2) 當 $n=k$ 時，左式為 $S_k = \dfrac{1}{1\cdot 2}+\dots+\dfrac{1}{k(k+1)}$；當 $n=k+1$ 時，左式變成
+    $$S_{k+1} = \underbrace{\dfrac{1}{1\cdot 2}+\dots+\dfrac{1}{k(k+1)}}_{S_k} + \dfrac{1}{(k+1)(k+2)}.$$
+    所以左式多加上了第 $k+1$ 項 $\dfrac{1}{(k+1)(k+2)}$。<br>
+    至於右式的目標，把公式 $\dfrac{n}{n+1}$ 中的 $n$ 全部換成 $k+1$，得到目標式為 $\dfrac{k+1}{(k+1)+1} = \dfrac{k+1}{k+2}$。<br>
+    <strong>預告：</strong>把 $\dfrac{k}{k+1}$ 加上新增項 $\dfrac{1}{(k+1)(k+2)}$，通分剛好就是 $\dfrac{k(k+2)+1}{(k+1)(k+2)}=\dfrac{(k+1)^2}{(k+1)(k+2)}=\dfrac{k+1}{k+2}$！下一節我們就正式學會如何寫出完整證明。
+  </div></details>
+</div>
+
+
+<div class="box ex">
+  <span class="label">例題 1A（逆向——前幾項相同，通式不一定相同）</span>
+  已知某數列的前四項為 $1,3,7,15$。小華猜測 $a_n=2^n-1$。試問：能否只憑前四項就斷定 $a_n=2^n-1$？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>逆向思考：如果能找到<strong>另一個</strong>公式，它也剛好產生 $1,3,7,15$，那麼前四項就無法唯一決定通式。<br>
+    <strong>步驟一（構造新公式）：</strong>令
+    $$g(n)=2^n-1+(n-1)(n-2)(n-3)(n-4).$$
+    為什麼要加上 $(n-1)(n-2)(n-3)(n-4)$？因為當 $n=1,2,3,4$ 時，這四個因子中必有一個等於 $0$，乘積為 $0$，所以前四項完全不受影響。<br>
+    <strong>步驟二（檢查前四項）：</strong>$g(1)=1,\ g(2)=3,\ g(3)=7,\ g(4)=15$，與原數列完全相同。<br>
+    <strong>步驟三（看第五項）：</strong>$g(5)=2^5-1+4\cdot 3\cdot 2\cdot 1=31+24=55$，而 $2^5-1=31$。兩個公式在 $n=5$ 給出不同的值。<br>
+    <strong>結論：</strong>前四項相同，不能斷定通式。猜想必須有額外條件，或用數學歸納法證明（但證明的對象必須是一個<strong>明確的</strong>公式）。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1B（易錯陷阱——「$2^n-1$ 都是質數」？）</span>
+  有同學算出 $2^n-1$ 在 $n=2,3,5,7$ 時都是質數（依序為 $3,7,31,127$），就斷言「對所有正整數 $n$，$2^n-1$ 都是質數」。請判斷這個結論是否正確，並舉出反例。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>「對所有 $n$」的斷言，只要找到<strong>一個</strong>反例就足以推翻。<br>
+    <strong>逐一檢查：</strong>
+    <ul>
+      <li>$n=2$：$2^2-1=3$（質數）</li>
+      <li>$n=3$：$2^3-1=7$（質數）</li>
+      <li>$n=4$：$2^4-1=15=3\times 5$（合數！）</li>
+    </ul>
+    在 $n=4$ 就已經失敗，所以結論不正確，最小反例為 $n=4$。<br>
+    <strong>易錯原因：</strong>同學只挑了「質數的 $n$」來檢驗，就以為 $n$ 為質數時 $2^n-1$ 一定是質數。事實上 $n=11$ 是質數，但 $2^{11}-1=2047=23\times 89$ 是合數。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1C（應用——聚會握手問題的觀察猜想）</span>
+  班上有 $n$ 位同學聚會，每兩人之間恰握手一次。設總握手次數為 $H_n$。
+  <br>(1) 算出 $H_2,H_3,H_4,H_5$，並猜測 $H_n$ 的公式。
+  <br>(2) 這一題能否用數學歸納法證明？為什麼本節只要求「猜」？
+  <details><summary>看詳解</summary><div>
+    (1) 依序計算：$H_2=1$（兩人握一次）；$H_3=3$（三對）；$H_4=6$；$H_5=10$。<br>
+    數列 $1,3,6,10$ 的相鄰差為 $2,3,4$，於是猜測
+    $$H_n=\dfrac{n(n-1)}{2}.$$
+    檢驗：$n=2\to 1$、$n=3\to 3$、$n=4\to 6$、$n=5\to 10$，全部吻合。<br>
+    (2) 其實可以用歸納證明：第 $k+1$ 人加入時，要和原本 $k$ 人各握一次，多出 $k$ 次。但「新增 $k$ 次」這個計數推理本身需要組合的語言，我們在第 14 課〈排列與組合〉再系統化。本節先練習「觀察、猜測」的能力。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">常見錯誤　把「試了很多例子都對」當成證明</span>
+  <ul>
+    <li><strong>錯誤寫法 A：</strong>「我算了 $n=1,2,3,4,5$ 都成立，所以對所有正整數都成立。」<br>
+      <strong>為什麼錯：</strong>有限個例子只說明「到目前為止沒有反例」。無窮多個正整數中，第一個反例可能出現在很後面（如 $n=41$ 時的 $n^2-n+41$）。<br>
+      <strong>怎麼避免：</strong>例子只用來提出猜想；要下「對所有 $n$」的結論，必須寫出證明。</li>
+    <li><strong>錯誤寫法 B：</strong>「找不到反例，所以命題為真。」<br>
+      <strong>為什麼錯：</strong>數學的「真」需要演繹推理；找不到反例不等於證明。<br>
+      <strong>怎麼避免：</strong>寫作時明確區分「猜想」與「證明」兩個階段。</li>
+    <li><strong>錯誤寫法 C：</strong>把數學歸納法寫成「由 $1,2,3$ 歸納得出 ……」。<br>
+      <strong>為什麼錯：</strong>這只是不完全歸納，不是數學歸納法。數學歸納法的核心是兩個步驟的邏輯鎖鏈。<br>
+      <strong>怎麼避免：</strong>考試時一定要寫出「基礎步驟」與「歸納步驟」的標題。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 本節小結</span>
+  <ol>
+    <li>觀察有限個特例，只能<strong>提出猜想</strong>，不能<strong>證明</strong>所有正整數都成立。</li>
+    <li>找到<strong>一個</strong>反例（如 $n=41$、$n=4$）就足以推翻「對所有 $n$」的敘述。</li>
+    <li>前幾項相同，未必有相同的通式（例題 1A）；猜測之後一定要有證明或額外條件。</li>
+    <li>數學歸納法名字裡有「歸納」，但它是<strong>嚴格的演繹證明</strong>，與只看例子的「不完全歸納」不同。</li>
+  </ol>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、數學歸納法的原理與標準書寫步驟</h2>
+<p>把上一節「爬樓梯」的想法換成更生動的畫面，就是著名的<strong>骨牌效應（Domino Effect）</strong>：想像有無窮多張骨牌依序編號為 $1, 2, 3, \dots, k, k+1, \dots$，每一張骨牌代表命題 $P(n)$。怎樣才能保證這無窮多張骨牌<strong>全部倒下</strong>？</p>
+
+<svg width="700" height="235" viewBox="0 0 700 235" role="img" aria-label="骨牌效應與數學歸納法兩步驟的對應關係，以及缺少步驟一或步驟二的失敗情形對照">
+  <!-- Top frame: normal induction -->
+  <rect x="10" y="8" width="680" height="122" rx="8" fill="#ffffff" stroke="#e4e1d8"/>
+  <text x="26" y="30" font-size="14" fill="#2f5d8a" font-weight="700">數學歸納法兩步驟 ＝ 無窮骨牌全倒的充要機制</text>
+
+  <!-- Pushing hand/arrow for P(1) -->
+  <line x1="36" y1="74" x2="72" y2="74" stroke="#c0392b" stroke-width="3"/>
+  <polygon points="78,74 68,68 68,80" fill="#c0392b"/>
+  <text x="28" y="54" font-size="12" fill="#c0392b" font-weight="700">① 基礎步驟</text>
+  <text x="28" y="100" font-size="12" fill="#c0392b">推倒 P(1)</text>
+
+  <!-- Ground line -->
+  <line x1="70" y1="114" x2="660" y2="114" stroke="#5f6b7a" stroke-width="1.5"/>
+
+  <!-- Falling dominoes 1, 2, 3 -->
+  <g transform="translate(96,114) rotate(26)">
+    <rect x="-7" y="-56" width="14" height="56" rx="2" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="2"/>
+  </g>
+  <text x="100" y="126" font-size="12" text-anchor="middle" fill="#1f2933">P(1)</text>
+
+  <g transform="translate(134,114) rotate(20)">
+    <rect x="-7" y="-56" width="14" height="56" rx="2" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="2"/>
+  </g>
+  <text x="138" y="126" font-size="12" text-anchor="middle" fill="#1f2933">P(2)</text>
+
+  <g transform="translate(172,114) rotate(12)">
+    <rect x="-7" y="-56" width="14" height="56" rx="2" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="2"/>
+  </g>
+  <text x="176" y="126" font-size="12" text-anchor="middle" fill="#1f2933">P(3)</text>
+
+  <!-- Ellipsis -->
+  <text x="262" y="88" font-size="22" text-anchor="middle" fill="#5f6b7a">···</text>
+
+  <!-- Domino k and k+1 -->
+  <g transform="translate(358,114) rotate(26)">
+    <rect x="-9" y="-58" width="18" height="58" rx="2" fill="#fcf8e6" stroke="#c58a17" stroke-width="2"/>
+  </g>
+  <text x="360" y="126" font-size="12" text-anchor="middle" fill="#1f2933" font-weight="700">P(k)</text>
+
+  <g transform="translate(398,114) rotate(10)">
+    <rect x="-9" y="-58" width="18" height="58" rx="2" fill="#f3eefb" stroke="#6c4ba6" stroke-width="2"/>
+  </g>
+  <text x="404" y="126" font-size="12" text-anchor="middle" fill="#1f2933" font-weight="700">P(k+1)</text>
+
+  <!-- Curved induction arrow from k to k+1 -->
+  <path d="M 378 52 Q 396 34 412 50" fill="none" stroke="#6c4ba6" stroke-width="2.2"/>
+  <polygon points="416,54 406,51 412,44" fill="#6c4ba6"/>
+  <text x="454" y="42" font-size="12" fill="#6c4ba6" font-weight="700">② 歸納步驟：P(k) ⇒ P(k+1)</text>
+  <text x="454" y="58" font-size="12" fill="#5f6b7a">若第 k 張倒下，必撞倒第 k+1 張</text>
+
+  <!-- More dominoes -->
+  <g transform="translate(468,114) rotate(0)">
+    <rect x="-7" y="-56" width="14" height="56" rx="2" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.6"/>
+  </g>
+  <g transform="translate(510,114) rotate(0)">
+    <rect x="-7" y="-56" width="14" height="56" rx="2" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.6"/>
+  </g>
+  <text x="580" y="88" font-size="22" text-anchor="middle" fill="#5f6b7a">···</text>
+
+  <!-- Bottom left: missing step 1 -->
+  <rect x="10" y="142" width="332" height="84" rx="8" fill="#fdf1ec" stroke="#e4c5ba"/>
+  <text x="24" y="162" font-size="13" fill="#9c2f1a" font-weight="700">✗ 若少了步驟①（沒人推第一張）</text>
+  <line x1="26" y1="210" x2="210" y2="210" stroke="#5f6b7a" stroke-width="1.2"/>
+  <rect x="40" y="176" width="10" height="34" fill="#fff" stroke="#9c2f1a" stroke-width="1.5"/>
+  <rect x="68" y="176" width="10" height="34" fill="#fff" stroke="#9c2f1a" stroke-width="1.5"/>
+  <rect x="96" y="176" width="10" height="34" fill="#fff" stroke="#9c2f1a" stroke-width="1.5"/>
+  <rect x="124" y="176" width="10" height="34" fill="#fff" stroke="#9c2f1a" stroke-width="1.5"/>
+  <rect x="152" y="176" width="10" height="34" fill="#fff" stroke="#9c2f1a" stroke-width="1.5"/>
+  <text x="225" y="190" font-size="12" fill="#1f2933">間距再完美，</text>
+  <text x="225" y="208" font-size="12" fill="#9c2f1a" font-weight="700">一張也不會倒！</text>
+
+  <!-- Bottom right: missing step 2 -->
+  <rect x="358" y="142" width="332" height="84" rx="8" fill="#fdf1ec" stroke="#e4c5ba"/>
+  <text x="372" y="162" font-size="13" fill="#9c2f1a" font-weight="700">✗ 若少了步驟②（某兩張間距太大）</text>
+  <line x1="374" y1="210" x2="560" y2="210" stroke="#5f6b7a" stroke-width="1.2"/>
+  <!-- P(1) fallen flat -->
+  <rect x="386" y="200" width="34" height="10" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.5"/>
+  <!-- Big gap -->
+  <text x="450" y="198" font-size="11" text-anchor="middle" fill="#9c2f1a">撞不到!</text>
+  <!-- P(2), P(3) standing -->
+  <rect x="484" y="176" width="10" height="34" fill="#fff" stroke="#9c2f1a" stroke-width="1.5"/>
+  <rect x="512" y="176" width="10" height="34" fill="#fff" stroke="#9c2f1a" stroke-width="1.5"/>
+  <text x="572" y="190" font-size="12" fill="#1f2933">倒了第 1 張後，</text>
+  <text x="572" y="208" font-size="12" fill="#9c2f1a" font-weight="700">後面停住不動！</text>
+</svg>
+
+<div class="box thm">
+  <span class="label">定理　數學歸納法原理（Principle of Mathematical Induction）</span>
+  設 $P(n)$ 是一個與正整數 $n$ 有關的命題（敘述）。如果 $P(n)$ 同時滿足下列兩個步驟：
+  <ol>
+    <li><strong>基礎步驟（起始驗證）：</strong>當 $n=1$ 時，命題 $P(1)$ 成立。</li>
+    <li><strong>歸納步驟（遞推傳遞）：</strong>假設當 $n=k$（$k$ 為任意正整數）時，命題 $P(k)$ 成立（此假設稱為<strong>歸納假設</strong>）；由此能嚴格推導出當 $n=k+1$ 時，命題 $P(k+1)$ 也成立。</li>
+  </ol>
+  則根據數學歸納法原理，對於<strong>所有正整數 $n$</strong>，命題 $P(n)$ 皆成立。
+</div>
+
+<div class="box tip">
+  <span class="label">📌 標準書寫四步口訣：「驗起點、設 $n=k$、看目標、推 $n=k+1$」</span>
+  初學者在考試時，照著以下固定模板書寫，最不容易漏掉關鍵分數：
+  <ol>
+    <li><strong>(1) 當 $n=1$ 時：</strong>分別算出左式與右式（或直接代入檢驗），確認命題成立。</li>
+    <li><strong>(2) 設 $n=k$（$k$ 為正整數）時命題成立：</strong>把 $n=k$ 的式子清楚寫出來（這就是你可以合法使用的武器！）。</li>
+    <li><strong>（草稿紙先偷看目標！）</strong>在心裡或草稿紙寫出「把 $n$ 換成 $k+1$ 後，最後應該長什麼樣子」，心中有目標才知道要往哪裡化簡。</li>
+    <li><strong>當 $n=k+1$ 時：</strong>從 $n=k+1$ 的左式出發，<strong>明確代入歸納假設</strong>，一步步化簡成目標右式，最後補上結語：「<strong>故當 $n=k+1$ 時原式亦成立。由數學歸納法原理，對所有正整數 $n$，原命題皆成立。</strong>」</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">邏輯深究　「先假設 $n=k$ 成立」難道不是循環論證（倒果為因）嗎？</span>
+  這是學習數學歸納法時<strong>最重要、也最深刻</strong>的疑問！回答分為兩層：<br>
+  <strong>第一層（釐清邏輯對象）：</strong>我們並沒有假設「對<em>所有</em>正整數 $n$ 都成立」，否則確實是循環論證。在步驟二中，我們證明的其實是一個<strong>條件句（若 A 則 B）</strong>：「<em>如果</em>某個正整數 $k$ 剛好成立，<em>那麼</em>它下一個數 $k+1$ 也必須成立。」證明條件句時，把「如果」後面的條件暫時當成前提，是完全合法的邏輯推理。<br>
+  <strong>第二層（用良序原理嚴格證明數學歸納法為何必對）：</strong>正整數有一個基本公理叫<strong>良序原理（Well-Ordering Principle）</strong>：<em>任何非空的正整數集合，裡面一定存在一個最小的數。</em><br>
+  現在假設命題 $P(n)$ 已經通過步驟一與步驟二，我們用<strong>反證法</strong>來驗證它不可能在任何正整數上出錯：
+  <ul>
+    <li>反設：存在某些正整數讓 $P(n)$ 不成立。把所有讓 $P(n)$ 失敗的正整數收集成集合 $S$，則 $S$ 是非空的正整數集合。</li>
+    <li>由良序原理，$S$ 裡必有一個<strong>最小元素</strong>，記作 $m$（也就是「第一個出錯的號碼」）。</li>
+    <li>因為步驟一保證 $P(1)$ 成立，所以 $1\notin S$，故 $m\ne 1$，因此 $m\ge 2$，這表示 $m-1$ 是一個正整數。</li>
+    <li>又因為 $m$ 是「最小」的失敗號碼，比它小的 $m-1$ 絕不在 $S$ 中，換句話說 <strong>$P(m-1)$ 一定成立！</strong></li>
+    <li>但步驟二已經保證：只要某個數成立，它的下一個數就必成立。把 $k=m-1$ 套進步驟二，就推得 <strong>$P(m)$ 必須成立</strong>——這與「$m$ 是失敗號碼」產生矛盾！</li>
+  </ul>
+  既然假設「有失敗號碼」必然導致矛盾，那麼失敗集合 $S$ 只能是空集合——對所有正整數 $n$，$P(n)$ 皆成立！
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（基本）</span>
+  用數學歸納法證明：對所有正整數 $n$，前 $n$ 個正奇數的和等於 $n^2$，即
+  $$1+3+5+\dots+(2n-1)=n^2.$$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先在草稿紙看目標：當 $n=k+1$ 時，最後一項是 $2(k+1)-1=2k+1$，目標右式是 $(k+1)^2$。我們從 $n=k+1$ 的左式出發，把前面 $k$ 項換成 $k^2$，再加上 $2k+1$。<br><br>
+    <strong>證明：</strong><br>
+    (1) 當 $n=1$ 時：左式 $= 1$，右式 $= 1^2 = 1$，左式 $=$ 右式，故 $n=1$ 時原式成立。<br>
+    (2) 假設當 $n=k$（$k$ 為正整數）時原式成立，即
+    $$1+3+5+\dots+(2k-1)=k^2.$$
+    當 $n=k+1$ 時，
+    $$\begin{aligned}
+    \text{左式} &= \bigl[1+3+5+\dots+(2k-1)\bigr] + \bigl(2(k+1)-1\bigr) \\
+    &= k^2 + (2k+1) \qquad\text{（代入歸納假設）} \\
+    &= (k+1)^2 = \text{右式}.
+    \end{aligned}$$
+    故當 $n=k+1$ 時，原式亦成立。<br>
+    由 (1)、(2) 根據數學歸納法原理，對所有正整數 $n$，$1+3+5+\dots+(2n-1)=n^2$ 皆成立。
+  </div></details>
+</div>
+
+<p>例題 3 的代數步驟 $k^2+(2k+1)=(k+1)^2$ 其實有一個非常直觀的幾何畫面：每從 $k$ 走到 $k+1$，就是在原本的 $k\times k$ 正方形右邊與下邊，包上一層寬為 $1$ 的「L 型外框」，外框剛好有 $k+k+1=2k+1$ 個單位方格，拼出 $(k+1)\times(k+1)$ 的大正方形！</p>
+
+<svg width="590" height="186" viewBox="0 0 590 186" role="img" aria-label="4乘4正方形分成四層L型，分別包含1、3、5、7個方格，幾何直觀對應 k^2 + (2k+1) = (k+1)^2">
+  <!-- 4x4 grid starting at (28, 22), cell size 34 -->
+  <!-- Layer 1: (0,0) -->
+  <rect x="28" y="22" width="34" height="34" fill="#2f5d8a" stroke="#fff" stroke-width="2"/>
+  <text x="45" y="44" font-size="14" text-anchor="middle" fill="#fff" font-weight="700">1</text>
+
+  <!-- Layer 2: (0,1), (1,0), (1,1) -->
+  <rect x="62" y="22" width="34" height="34" fill="#5e8fb8" stroke="#fff" stroke-width="2"/>
+  <rect x="28" y="56" width="34" height="34" fill="#5e8fb8" stroke="#fff" stroke-width="2"/>
+  <rect x="62" y="56" width="34" height="34" fill="#5e8fb8" stroke="#fff" stroke-width="2"/>
+  <text x="79" y="78" font-size="14" text-anchor="middle" fill="#fff" font-weight="700">3</text>
+
+  <!-- Layer 3: col 2 rows 0..2, row 2 cols 0..1 -->
+  <rect x="96" y="22" width="34" height="34" fill="#9bc0de" stroke="#fff" stroke-width="2"/>
+  <rect x="96" y="56" width="34" height="34" fill="#9bc0de" stroke="#fff" stroke-width="2"/>
+  <rect x="96" y="90" width="34" height="34" fill="#9bc0de" stroke="#fff" stroke-width="2"/>
+  <rect x="28" y="90" width="34" height="34" fill="#9bc0de" stroke="#fff" stroke-width="2"/>
+  <rect x="62" y="90" width="34" height="34" fill="#9bc0de" stroke="#fff" stroke-width="2"/>
+  <text x="113" y="112" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="700">5</text>
+
+  <!-- Layer 4 (highlight newly added 2k+1 = 7): col 3 rows 0..3, row 3 cols 0..2 -->
+  <rect x="130" y="22" width="34" height="34" fill="#f2b866" stroke="#fff" stroke-width="2"/>
+  <rect x="130" y="56" width="34" height="34" fill="#f2b866" stroke="#fff" stroke-width="2"/>
+  <rect x="130" y="90" width="34" height="34" fill="#f2b866" stroke="#fff" stroke-width="2"/>
+  <rect x="130" y="124" width="34" height="34" fill="#f2b866" stroke="#fff" stroke-width="2"/>
+  <rect x="28" y="124" width="34" height="34" fill="#f2b866" stroke="#fff" stroke-width="2"/>
+  <rect x="62" y="124" width="34" height="34" fill="#f2b866" stroke="#fff" stroke-width="2"/>
+  <rect x="96" y="124" width="34" height="34" fill="#f2b866" stroke="#fff" stroke-width="2"/>
+  <text x="147" y="146" font-size="14" text-anchor="middle" fill="#6b3e00" font-weight="700">7</text>
+
+  <!-- Outer border of 3x3 dashed -->
+  <rect x="28" y="22" width="102" height="102" fill="none" stroke="#1f2933" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <text x="79" y="15" font-size="12" text-anchor="middle" fill="#1f2933">k = 3</text>
+  <text x="147" y="15" font-size="12" text-anchor="middle" fill="#b36200">+1</text>
+
+  <!-- Right side annotations -->
+  <text x="198" y="48" font-size="15" fill="#1f2933" font-weight="700">幾何直覺（以 k = 3 → 4 為例）：</text>
+  <rect x="198" y="64" width="16" height="16" fill="#5e8fb8" rx="2"/>
+  <text x="222" y="77" font-size="14" fill="#1f2933">原有藍色正方形：k × k = k² 格（1+3+5 = 3²）</text>
+  <rect x="198" y="94" width="16" height="16" fill="#f2b866" rx="2"/>
+  <text x="222" y="107" font-size="14" fill="#1f2933">新增橘色 L 型外框：k + k + 1 = 2k + 1 格</text>
+  <line x1="198" y1="126" x2="570" y2="126" stroke="#e4e1d8" stroke-width="1.5"/>
+  <text x="198" y="150" font-size="15" fill="#2f5d8a" font-weight="700">合併成大正方形：k² + (2k + 1) = (k + 1)²</text>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 4（進階）</span>
+  用數學歸納法證明第 11 課學過的平方和公式：對所有正整數 $n$，
+  $$1^2+2^2+3^2+\dots+n^2 = \dfrac{n(n+1)(2n+1)}{6}.$$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先確認 $n=k+1$ 的目標右式：把 $n$ 換成 $k+1$，得到
+    $$\dfrac{(k+1)\bigl((k+1)+1\bigr)\bigl(2(k+1)+1\bigr)}{6} = \dfrac{(k+1)(k+2)(2k+3)}{6}.$$
+    <strong>關鍵技巧：</strong>代入歸納假設後，千萬不要急著把三次多項式全部展開！先觀察兩項都有公因式 $(k+1)$，立刻提出 $\dfrac{k+1}{6}$，剩下只是簡單的二次式因式分解！<br><br>
+    <strong>證明：</strong><br>
+    (1) 當 $n=1$ 時：左式 $= 1^2 = 1$，右式 $= \dfrac{1\cdot 2\cdot 3}{6} = 1$，左式 $=$ 右式，故 $n=1$ 時成立。<br>
+    (2) 假設當 $n=k$（$k$ 為正整數）時原式成立，即
+    $$1^2+2^2+\dots+k^2 = \dfrac{k(k+1)(2k+1)}{6}.$$
+    當 $n=k+1$ 時，
+    $$\begin{aligned}
+    \text{左式} &= (1^2+2^2+\dots+k^2) + (k+1)^2 \\
+    &= \dfrac{k(k+1)(2k+1)}{6} + (k+1)^2 \qquad\text{（代入歸納假設）} \\
+    &= \dfrac{k+1}{6}\Bigl[k(2k+1) + 6(k+1)\Bigr] \qquad\text{（提公因式 }\dfrac{k+1}{6}\text{）} \\
+    &= \dfrac{k+1}{6}(2k^2+7k+6) \\
+    &= \dfrac{(k+1)(k+2)(2k+3)}{6} \\
+    &= \dfrac{(k+1)\bigl((k+1)+1\bigr)\bigl(2(k+1)+1\bigr)}{6} = \text{右式}.
+    \end{aligned}$$
+    故當 $n=k+1$ 時，原式亦成立。<br>
+    由 (1)、(2) 根據數學歸納法原理，對所有正整數 $n$，原公式皆成立。
+  </div></details>
+</div>
+
+
+<div class="box ex">
+  <span class="label">例題 3A（基本——先學會把 $n$ 換成 $k$ 與 $k+1$）</span>
+  設命題 $P(n)$：「$n^2+n$ 是 $2$ 的倍數」。請寫出 $P(k)$ 與 $P(k+1)$ 的具體式子，並算出兩者的差。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>歸納步驟最常見的困惑是「$n=k+1$ 要寫成什麼？」規則很簡單：<strong>把式子裡每一個 $n$ 都換成 $k+1$，並且加上括號</strong>。<br>
+    <strong>步驟一：</strong>$P(k)$：$k^2+k$ 是 $2$ 的倍數。<br>
+    <strong>步驟二：</strong>$P(k+1)$：$(k+1)^2+(k+1)$ 是 $2$ 的倍數。注意 $(k+1)^2$ 要整個當作一個平方，不是 $k^2+1$！<br>
+    <strong>步驟三（求差）：</strong>展開得 $(k+1)^2+(k+1)=k^2+2k+1+k+1=(k^2+k)+(2k+2)$。<br>
+    所以 $P(k+1)$ 的式子 $=$ $P(k)$ 的式子 $+\ 2(k+1)$。<br>
+    <strong>目的：</strong>差 $2(k+1)$ 一定是 $2$ 的倍數，而 $k^2+k$ 已假設是 $2$ 的倍數；兩者相加仍是 $2$ 的倍數。這就是第四節「作差法」的雛形。<br>
+    <strong>檢查：</strong>取 $k=3$：$P(3)$ 的值為 $12$，$P(4)$ 的值為 $20$，差為 $8=2\times(3+1)$ ✓。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3B（逆向——找出哪一張骨牌推不倒）</span>
+  設命題 $P(n)$：「$n^2 \le 2n$」。(1) 判斷 $P(1)$、$P(2)$ 是否成立。(2) 判斷「$P(k)\Rightarrow P(k+1)$」能否在 $k=2$ 這一步成立，並說明為什麼整個命題無法用歸納法證明。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>逆向檢查時，把兩步驟拆開看：先看基礎步驟，再逐一測試「相鄰兩張骨牌」能否銜接。<br>
+    <table>
+      <tr><th>$n$</th><th>$n^2$</th><th>$2n$</th><th>$P(n)$ 是否成立</th></tr>
+      <tr><td>1</td><td>1</td><td>2</td><td>成立</td></tr>
+      <tr><td>2</td><td>4</td><td>4</td><td>成立（等號）</td></tr>
+      <tr><td>3</td><td>9</td><td>6</td><td>不成立</td></tr>
+    </table>
+    <strong>(1)</strong>$P(1)$ 與 $P(2)$ 都成立，基礎步驟通過。<br>
+    <strong>(2)</strong>在 $k=2$ 這一步：$P(2)$ 成立，但 $P(3)$ 不成立，所以「$P(2)\Rightarrow P(3)$」無法成立，第 2 張骨牌撞不倒第 3 張。<br>
+    <strong>結論：</strong>歸納步驟必須對<strong>所有</strong> $k$ 成立，只要有一處斷掉，整個命題就不能用數學歸納法證明（事實上對 $n\ge 3$ 都不成立，只能否定它）。<br>
+    <strong>要點：</strong>兩步驟要同時檢查，缺一不可；找出斷點是逆向思考的好方法。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3C（應用——電腦迴圈的正確性）</span>
+  某程式設定 $x_0=1$，然後重複執行「把 $x$ 換成 $2x+1$」，共執行 $n$ 次後的值記為 $x_n$。試用數學歸納法證明：$x_n=2^{n+1}-1$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>程式每跑一次，就是把舊的 $x$ 代入 $2x+1$，這正是遞迴式 $x_{k+1}=2x_k+1$。先算幾次：$x_0=1$、$x_1=3$、$x_2=7$、$x_3=15$，猜測 $x_n=2^{n+1}-1$（見下方階梯圖）。<br>
+    <strong>(1) 基礎步驟：</strong>$n=0$：$x_0=1=2^1-1$，成立。<br>
+    <strong>(2) 歸納步驟：</strong>設 $x_k=2^{k+1}-1$。由程式規則：
+    $$\begin{aligned}
+    x_{k+1} &= 2x_k+1 \\
+    &= 2\bigl(2^{k+1}-1\bigr)+1 &&\text{（代入歸納假設）}\\
+    &= 2^{k+2}-2+1 \\
+    &= 2^{k+2}-1 = 2^{(k+1)+1}-1.
+    \end{aligned}$$
+    故 $n=k+1$ 時也成立。<br>
+    由 (1)、(2) 及數學歸納法，對所有非負整數 $n$，$x_n=2^{n+1}-1$。<br>
+    <strong>應用說明：</strong>這表示一個看似隨意的迴圈，每跑一次數值就約翻一倍，執行 $n$ 次後恰為 $2^{n+1}-1$。電腦科學中證明迴圈正確性，用的也是同樣的兩步驟。
+  </div></details>
+</div>
+
+<figure>
+<svg width="600" height="236" viewBox="0 0 600 236" role="img" aria-label="x0到x4的階梯圖，數值依序為1,3,7,15,31，每一階是前一階乘2再加1">
+  <text x="300" y="24" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="700">每跑一次迴圈：x 變成 2x+1，數值的階梯越爬越高</text>
+  <line x1="40" y1="200" x2="580" y2="200" stroke="#1f2933" stroke-width="1.6"/>
+  <rect x="60" y="196" width="70" height="4" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.5"/>
+  <rect x="165" y="188" width="70" height="12" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.5"/>
+  <rect x="270" y="172" width="70" height="28" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.5"/>
+  <rect x="375" y="140" width="70" height="60" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.5"/>
+  <rect x="480" y="76" width="70" height="124" fill="#fcf8e6" stroke="#c58a17" stroke-width="1.8"/>
+  <text x="95" y="186" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="700">x=1</text>
+  <text x="200" y="178" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="700">x=3</text>
+  <text x="305" y="162" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="700">x=7</text>
+  <text x="410" y="130" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="700">x=15</text>
+  <text x="515" y="66" font-size="13" text-anchor="middle" fill="#b36200" font-weight="700">x=31</text>
+  <text x="95" y="220" font-size="13" text-anchor="middle" fill="#5f6b7a">n=0</text>
+  <text x="200" y="220" font-size="13" text-anchor="middle" fill="#5f6b7a">n=1</text>
+  <text x="305" y="220" font-size="13" text-anchor="middle" fill="#5f6b7a">n=2</text>
+  <text x="410" y="220" font-size="13" text-anchor="middle" fill="#5f6b7a">n=3</text>
+  <text x="515" y="220" font-size="13" text-anchor="middle" fill="#5f6b7a">n=4</text>
+</svg>
+<figcaption>例題 3C 的階梯圖：每一階的高度是前一階的 2 倍再加 1，所以階數 $n$ 增加時，高度依 $2^{n+1}-1$ 變化。</figcaption>
+</figure>
+
+<div class="box ex">
+  <span class="label">例題 3D（易錯陷阱——新增的那一項寫錯）</span>
+  某生證明「$1+3+5+\dots+(2n-1)=n^2$」時，在歸納步驟寫道：「$n=k+1$ 時，左式 $=k^2+(2k-1)$，無法化為 $(k+1)^2$，所以這個等式錯了。」請指出錯誤並修正。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>檢查「新增的那一項」是否正確。<br>
+    <strong>錯誤來源：</strong>$2k-1$ 是 $n=k$ 時的最後一項，而 $n=k+1$ 時的最後一項應為 $2(k+1)-1=2k+1$。把舊的末項直接拿來用，就會得到錯誤的 $k^2+2k-1$。<br>
+    <strong>修正：</strong>左式 $=k^2+(2k+1)=(k+1)^2$，與右式相符。<br>
+    <strong>檢查：</strong>取 $k=2$：$1+3+5=9=2^2+(2\cdot 2+1)=4+5$ ✓。<br>
+    <strong>要點：</strong>寫歸納步驟前，先用草稿寫出 $n=k+1$ 的<strong>末項</strong>，再接到左式尾端。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">常見錯誤　歸納步驟寫錯的三種樣子</span>
+  <ul>
+    <li><strong>錯誤寫法 A（忘記改 $n$）：</strong>把 $n=k+1$ 的式子寫成仍含 $k$ 的舊式，例如把 $(k+1)^2$ 寫成 $k^2+1$。<br>
+      <strong>為什麼錯：</strong>$(k+1)^2=k^2+2k+1$，少寫 $2k$ 就不是 $n=k+1$ 的命題，推導等於沒做。<br>
+      <strong>怎麼避免：</strong>替換 $n$ 時一律加括號，並展開檢查。</li>
+    <li><strong>錯誤寫法 B（沒寫目標就開始化簡）：</strong>一看到 $k+1$ 就亂湊，最後得到的式子與右式不同，只好強行改寫。<br>
+      <strong>怎麼避免：</strong>先寫出「目標右式應該是……」，再從左式出發，逐步靠近目標。</li>
+    <li><strong>錯誤寫法 C（結語不完整）：</strong>寫完步驟二卻不寫「由數學歸納法原理，對所有正整數 $n$ 皆成立」。<br>
+      <strong>為什麼錯：</strong>少了結語，就沒有完成兩步驟的邏輯鎖鏈。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 本節小結</span>
+  <ol>
+    <li>數學歸納法的兩步驟缺一不可：基礎步驟推倒第一張骨牌，歸納步驟保證相鄰骨牌會相撞。</li>
+    <li>寫歸納步驟時，先寫 $P(k)$，再寫 $P(k+1)$，求出兩者的差，檢查差是否有已知的性質。</li>
+    <li>逐項檢查「新增的那一項」：$n=k+1$ 時的末項是 $f(k+1)$，不是 $f(k)$。</li>
+    <li>書寫證明時必須有「基礎步驟」「歸納假設」「歸納步驟」「結語」四個部分。</li>
+  </ol>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、等式與級數和的數學歸納法</h2>
+<p>例題 3 與例題 4 都是最基本的「在尾巴加上一項」型等式。實戰中，等式型問題還會出現<strong>指數（等比）型</strong>、<strong>階乘型</strong>，甚至是<strong>從 $n=k$ 到 $n=k+1$ 時頭尾都會變動</strong>的級數！掌握「比較 $n=k$ 與 $n=k+1$ 左式的差異」這個核心動作，就能迎刃而解。</p>
+
+<div class="box ex">
+  <span class="label">例題 5（基本——等比級數公式）</span>
+  設實數 $r \ne 1$，用數學歸納法證明：對所有正整數 $n$，
+  $$1+r+r^2+\dots+r^{n-1} = \dfrac{1-r^n}{1-r}.$$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看清楚最後一項的指數是 $n-1$！所以 $n=k$ 時最後一項是 $r^{k-1}$，而 $n=k+1$ 時最後一項是 $r^{(k+1)-1}=r^k$，目標右式是 $\dfrac{1-r^{k+1}}{1-r}$。<br><br>
+    <strong>證明：</strong><br>
+    (1) 當 $n=1$ 時：左式 $= 1$（即 $r^0$），右式 $= \dfrac{1-r^1}{1-r} = 1$（因 $r\ne 1$），左式 $=$ 右式，成立。<br>
+    (2) 假設當 $n=k$（$k$ 為正整數）時原式成立，即
+    $$1+r+r^2+\dots+r^{k-1} = \dfrac{1-r^k}{1-r}.$$
+    當 $n=k+1$ 時，
+    $$\begin{aligned}
+    \text{左式} &= (1+r+r^2+\dots+r^{k-1}) + r^k \\
+    &= \dfrac{1-r^k}{1-r} + r^k \qquad\text{（代入歸納假設）} \\
+    &= \dfrac{(1-r^k) + r^k(1-r)}{1-r} \qquad\text{（通分）} \\
+    &= \dfrac{1-r^k+r^k-r^{k+1}}{1-r} \\
+    &= \dfrac{1-r^{k+1}}{1-r} = \text{右式}.
+    \end{aligned}$$
+    故當 $n=k+1$ 時原式亦成立。<br>
+    由 (1)、(2) 根據數學歸納法原理，對所有正整數 $n$，原式皆成立。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（中階——階乘級數）</span>
+  提醒：階乘記號 $n! = 1\times 2\times 3\times\dots\times n$，具有核心性質 $(m+1)! = (m+1)\cdot m!$。用數學歸納法證明：對所有正整數 $n$，
+  $$1\cdot 1! + 2\cdot 2! + 3\cdot 3! + \dots + n\cdot n! = (n+1)! - 1.$$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到階乘相加，立刻想到<strong>提出較小的階乘當公因式</strong>！目標右式（$n=k+1$）是 $(k+2)! - 1$。<br><br>
+    <strong>證明：</strong><br>
+    (1) 當 $n=1$ 時：左式 $= 1\cdot 1! = 1$，右式 $= (1+1)! - 1 = 2! - 1 = 2-1 = 1$，左式 $=$ 右式，成立。<br>
+    (2) 假設當 $n=k$（$k$ 為正整數）時原式成立，即
+    $$1\cdot 1! + 2\cdot 2! + \dots + k\cdot k! = (k+1)! - 1.$$
+    當 $n=k+1$ 時，
+    $$\begin{aligned}
+    \text{左式} &= (1\cdot 1! + 2\cdot 2! + \dots + k\cdot k!) + (k+1)\cdot(k+1)! \\
+    &= \bigl[(k+1)! - 1\bigr] + (k+1)\cdot(k+1)! \qquad\text{（代入歸納假設）} \\
+    &= \bigl[1 + (k+1)\bigr]\cdot(k+1)! - 1 \qquad\text{（提出公因式 }(k+1)!\text{）} \\
+    &= (k+2)\cdot(k+1)! - 1 \\
+    &= (k+2)! - 1 = \bigl((k+1)+1\bigr)! - 1 = \text{右式}.
+    \end{aligned}$$
+    故當 $n=k+1$ 時原式亦成立。<br>
+    由 (1)、(2) 根據數學歸納法原理，對所有正整數 $n$，原式皆成立。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（進階——頭尾同時變動的級數）</span>
+  用數學歸納法證明：對所有正整數 $n$，
+  $$\dfrac{1}{n+1}+\dfrac{1}{n+2}+\dots+\dfrac{1}{2n} = 1-\dfrac{1}{2}+\dfrac{1}{3}-\dfrac{1}{4}+\dots+\dfrac{1}{2n-1}-\dfrac{1}{2n}.$$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>這題超級經典！很多同學卡住是因為沒看清楚「左式從 $n=k$ 變成 $n=k+1$ 到底發生了什麼事」。我們先寫出 $n=2$ 和 $n=3$ 的左式感受一下：
+    <ul>
+      <li>$n=2$：$\dfrac{1}{3}+\dfrac{1}{4}$</li>
+      <li>$n=3$：$\dfrac{1}{4}+\dfrac{1}{5}+\dfrac{1}{6}$</li>
+    </ul>
+    發現了嗎？從 $n=2$ 到 $n=3$，開頭<strong>少掉了一項 $\dfrac{1}{3}$</strong>，尾巴<strong>多出了兩項 $\dfrac{1}{5}+\dfrac{1}{6}$</strong>！<br>
+    一般地，從 $n=k$ 到 $n=k+1$：
+    <ul>
+      <li>$n=k$ 左式：$\dfrac{1}{k+1}+\dfrac{1}{k+2}+\dots+\dfrac{1}{2k}$</li>
+      <li>$n=k+1$ 左式：$\dfrac{1}{k+2}+\dots+\dfrac{1}{2k}+\dfrac{1}{2k+1}+\dfrac{1}{2k+2}$</li>
+    </ul>
+    也就是說，<strong>新左式 $=$ 舊左式 $-\dfrac{1}{k+1} + \dfrac{1}{2k+1} + \dfrac{1}{2k+2}$</strong>！而右式從 $n=k$ 到 $n=k+1$ 剛好多了兩項 $+\dfrac{1}{2k+1}-\dfrac{1}{2k+2}$。<br><br>
+    <strong>證明：</strong><br>
+    (1) 當 $n=1$ 時：左式 $= \dfrac{1}{1+1}=\dfrac{1}{2}$；右式 $= 1-\dfrac{1}{2}=\dfrac{1}{2}$，左式 $=$ 右式，成立。<br>
+    (2) 假設當 $n=k$（$k$ 為正整數）時原式成立，即
+    $$\dfrac{1}{k+1}+\dfrac{1}{k+2}+\dots+\dfrac{1}{2k} = 1-\dfrac{1}{2}+\dfrac{1}{3}-\dfrac{1}{4}+\dots+\dfrac{1}{2k-1}-\dfrac{1}{2k}.$$
+    當 $n=k+1$ 時，左式為
+    $$\begin{aligned}
+    \text{左式} &= \dfrac{1}{k+2}+\dfrac{1}{k+3}+\dots+\dfrac{1}{2k}+\dfrac{1}{2k+1}+\dfrac{1}{2k+2} \\
+    &= \left(\dfrac{1}{k+1}+\dfrac{1}{k+2}+\dots+\dfrac{1}{2k}\right) - \dfrac{1}{k+1} + \dfrac{1}{2k+1} + \dfrac{1}{2k+2} \\
+    &= \left(1-\dfrac{1}{2}+\dots+\dfrac{1}{2k-1}-\dfrac{1}{2k}\right) + \dfrac{1}{2k+1} + \left(\dfrac{1}{2k+2} - \dfrac{1}{k+1}\right) \qquad\text{（代入歸納假設）}
+    \end{aligned}$$
+    計算最後括號內的分數：
+    $$\dfrac{1}{2k+2}-\dfrac{1}{k+1} = \dfrac{1}{2k+2}-\dfrac{2}{2k+2} = -\dfrac{1}{2k+2}.$$
+    代回上式得
+    $$\text{左式} = 1-\dfrac{1}{2}+\dots+\dfrac{1}{2k-1}-\dfrac{1}{2k}+\dfrac{1}{2k+1}-\dfrac{1}{2k+2} = \text{右式}.$$
+    故當 $n=k+1$ 時原式亦成立。<br>
+    由 (1)、(2) 根據數學歸納法原理，對所有正整數 $n$，原式皆成立。
+  </div></details>
+</div>
+
+
+<div class="box why">
+  <span class="label">推導　$1+2+\dots+n=\dfrac{n(n+1)}{2}$ 的由來（高斯配對）</span>
+  設 $S=1+2+\dots+n$。把和式倒過來寫：$S=n+(n-1)+\dots+1$。上下相加，每一列的兩數和都是 $n+1$：
+  $$2S=(1+n)+\bigl(2+(n-1)\bigr)+\dots+(n+1)=n(n+1).$$
+  共有 $n$ 對，所以 $2S=n(n+1)$，即 $S=\dfrac{n(n+1)}{2}$。<br>
+  <strong>數字驗證：</strong>$n=4$：$1+2+3+4=10$，而 $\dfrac{4\cdot 5}{2}=10$ ✓。<br>
+  <strong>本節用途：</strong>高斯配對是一次性的巧思；數學歸納法則是「先猜公式、再逐步驗證」的通用方法。兩者可以互相印證。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6A（基本——最簡單的等差級數和）</span>
+  用數學歸納法證明：$1+2+\dots+n=\dfrac{n(n+1)}{2}$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>$n=k+1$ 時，左式比 $n=k$ 多了一項 $k+1$；右式應為 $\dfrac{(k+1)(k+2)}{2}$。<br>
+    <strong>(1)</strong> $n=1$：左式 $=1$，右式 $=\dfrac{1\cdot 2}{2}=1$，成立。<br>
+    <strong>(2)</strong> 設 $n=k$ 時成立，即 $1+2+\dots+k=\dfrac{k(k+1)}{2}$。<br>
+    當 $n=k+1$ 時：
+    $$\begin{aligned}
+    \text{左式}&=(1+2+\dots+k)+(k+1) \\
+    &=\dfrac{k(k+1)}{2}+(k+1) &&\text{（代入歸納假設）}\\
+    &=\dfrac{k(k+1)+2(k+1)}{2} &&\text{（通分，把兩項合併成同一個分數）}\\
+    &=\dfrac{(k+1)(k+2)}{2} &&\text{（提出公因式 }k+1\text{）}\\
+    &=\text{右式}.
+    \end{aligned}$$
+    由 (1)、(2) 及數學歸納法，原式對所有正整數 $n$ 成立。<br>
+    <strong>檢查：</strong>$k=3$：$1+2+3+4=10=\dfrac{4\cdot 5}{2}$ ✓。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7A（逆向——公式不給你，如何找出來？）</span>
+  設 $S_n=1\cdot 2+2\cdot 3+3\cdot 4+\dots+n(n+1)$。(1) 算出 $S_1,S_2,S_3,S_4$。(2) 猜測 $S_n$ 的公式，並用數學歸納法證明。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>題目沒有給公式，所以先算幾項，再從數字的結構猜。<br>
+    (1) $S_1=2$；$S_2=2+6=8$；$S_3=8+12=20$；$S_4=20+20=40$。<br>
+    (2) 觀察結構：$2=\dfrac{1\cdot 2\cdot 3}{3}$，$8=\dfrac{2\cdot 3\cdot 4}{3}$，$20=\dfrac{3\cdot 4\cdot 5}{3}$，$40=\dfrac{4\cdot 5\cdot 6}{3}$。每個值都是「三個連續整數的乘積除以 $3$」。<br>
+    因此猜測 $S_n=\dfrac{n(n+1)(n+2)}{3}$。<br>
+    <strong>證明：</strong><br>
+    (i) $n=1$：左式 $=2$，右式 $=\dfrac{1\cdot 2\cdot 3}{3}=2$，成立。<br>
+    (ii) 設 $n=k$ 時 $S_k=\dfrac{k(k+1)(k+2)}{3}$。當 $n=k+1$ 時，
+    $$\begin{aligned}
+    S_{k+1}&=S_k+(k+1)(k+2) \\
+    &=\dfrac{k(k+1)(k+2)}{3}+(k+1)(k+2) &&\text{（代入歸納假設）}\\
+    &=\dfrac{(k+1)(k+2)\,(k+3)}{3} &&\text{（提出公因式 }(k+1)(k+2)\text{，括號內為 }\dfrac{k}{3}+1=\dfrac{k+3}{3}\text{）}.
+    \end{aligned}$$
+    這正是目標右式。由 (i)、(ii) 知猜測成立。<br>
+    <strong>逆向心得：</strong>猜公式時，先看<strong>因式結構</strong>（三個連續整數的乘積），會比直接猜快得多。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">常見錯誤　等式型歸納的三個陷阱</span>
+  <ul>
+    <li><strong>錯誤 A（通分漏乘分母）：</strong>把 $\dfrac{1-r^k}{1-r}+r^k$ 寫成 $\dfrac{1-r^k+r^k}{1-r}$。<br>
+      <strong>為什麼錯：</strong>$r^k$ 要變成 $\dfrac{r^k(1-r)}{1-r}$ 才能通分，分子應為 $(1-r^k)+r^k(1-r)$。<br>
+      <strong>怎麼避免：</strong>通分前先寫出「每一項要乘上的分母」。</li>
+    <li><strong>錯誤 B（展開變號）：</strong>把 $r^k(1-r)$ 展開成 $r^k+r^{k+1}$。<br>
+      <strong>怎麼避免：</strong>展開後代入具體數字（例如 $r=2,\ k=1$）檢查：$2\cdot(1-2)=-2$，而 $2-4=-2$ ✓。</li>
+    <li><strong>錯誤 C（跳步、只寫結論）：</strong>直接寫「$=\dfrac{k+1}{k+2}$，故成立」，中間沒有任何代數步驟。<br>
+      <strong>為什麼錯：</strong>評分與學習都重視每一步的理由，尤其是「代入歸納假設」這一步。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 本節小結</span>
+  <ol>
+    <li>等式證明的主軸：從 $n=k+1$ 的左式<strong>拆出</strong> $n=k$ 的左式，代入歸納假設，再化簡到右式。</li>
+    <li>常用化簡工具：提公因式、通分、因式分解、階乘性質 $(m+1)!=(m+1)\cdot m!$。</li>
+    <li>級數的頭與尾都可能變動（例題 7），寫出 $n=k$ 與 $n=k+1$ 的首尾項，比較差異最穩。</li>
+    <li>猜公式時先看結構（如三個連續整數的乘積），算幾項驗證，最後才歸納證明。</li>
+  </ol>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、整除性與倍數問題的數學歸納法</h2>
+<p>除了等式之外，段考與大考最愛考的另一大題型是<strong>整除（倍數）問題</strong>，例如「證明 $4^n-1$ 恆為 $3$ 的倍數」或「證明 $3^{2n+1}+2^{n+2}$ 恆為 $7$ 的倍數」。</p>
+<p>先複習記號與定義：若 $A, d$ 為整數且 $d\ne 0$，「$A$ 是 $d$ 的倍數」（或「$d$ 整除 $A$」，記作 $d \mid A$）的意思是<strong>存在整數 $q$，使得 $A = dq$</strong>。它的線性性質非常好用：若 $d\mid A$ 且 $d\mid B$，則對任意整數 $u, v$，$d\mid (uA+vB)$。</p>
+
+<div class="box tip">
+  <span class="label">📌 整除性歸納的兩大黃金手法</span>
+  設命題是「$f(n)$ 為 $d$ 的倍數」。在歸納步驟中，已知 $f(k) = dq$（$q$ 為整數），目標是證明 $f(k+1)$ 也是 $d$ 的倍數：
+  <ol>
+    <li><strong>拆項硬湊法（最適合指數型）：</strong>把 $f(k+1)$ 的指數降回 $k$ 次，然後<strong>刻意配出「常數 $\times f(k)$」</strong>，多出來的餘項會自動出現 $d$ 的倍數！<br>
+      例如 $f(k)=a^k + b^k$，則 $f(k+1)=a\cdot a^k + b\cdot b^k = a(a^k+b^k) + (b-a)b^k = a\cdot f(k) + (b-a)b^k$。</li>
+    <li><strong>作差法（最適合多項式型）：</strong>直接計算差值 $f(k+1)-f(k)$（或 $f(k+1)-c\cdot f(k)$）。如果差值是 $d$ 的倍數，而 $f(k)$ 本身已經是 $d$ 的倍數，那麼 $f(k+1) = f(k) + \bigl(f(k+1)-f(k)\bigr)$ 當然也是 $d$ 的倍數！</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">代數直覺　為什麼「拆項硬湊法」幾乎每次都能把倍數擠出來？</span>
+  以雙底數指數 $A\cdot p^k + B\cdot q^k$ 為例，當 $k$ 增加 $1$ 變成 $k+1$ 時，第一項乘以 $p$，第二項乘以 $q$，變成 $p(A\cdot p^k) + q(B\cdot q^k)$。如果兩項乘上的倍率一樣，我們就可以直接提出公因數並代入 $f(k)$；既然倍率不同（一個是 $p$、一個是 $q$），我們就強行把 $p$ 寫成 $q + (p-q)$（或把 $q$ 寫成 $p + (q-p)$）：
+  $$p(A\cdot p^k) + q(B\cdot q^k) = q(A\cdot p^k + B\cdot q^k) + (p-q)\cdot A\cdot p^k.$$
+  關鍵就在這裡：如果原本 $d$ 真的能整除所有 $f(n)$，那麼 $(p-q)$ 通常就是 $d$ 的倍數！這就像把「整數倍的舊式子」整塊搬走，剩下的餘料自然就露出因數 $d$。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（基本）</span>
+  用數學歸納法證明：對所有正整數 $n$，$4^n - 1$ 恆為 $3$ 的倍數。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>當 $n=k+1$ 時，目標式為 $4^{k+1}-1 = 4\cdot 4^k - 1$。為了用到歸納假設 $4^k-1 = 3q$，有兩種等價寫法：
+    <ul>
+      <li>寫法 A（拆項湊 $4^k-1$）：$4\cdot 4^k - 1 = 4(4^k-1) + 4 - 1 = 4(4^k-1) + 3$。</li>
+      <li>寫法 B（直接把 $4^k = 3q+1$ 代入）：$4^{k+1}-1 = 4(3q+1)-1 = 12q+3 = 3(4q+1)$。</li>
+    </ul>
+    兩種都極其俐落，以下用寫法 B 示範（寫法 A 也完全標準）：<br><br>
+    <strong>證明：</strong><br>
+    (1) 當 $n=1$ 時：$4^1 - 1 = 3 = 3\times 1$，是 $3$ 的倍數，成立。<br>
+    (2) 假設當 $n=k$（$k$ 為正整數）時原敘述成立，即 $4^k - 1$ 為 $3$ 的倍數，可設
+    $$4^k - 1 = 3q \quad\text{（}q\text{ 為整數）},\quad\text{即 } 4^k = 3q+1.$$
+    當 $n=k+1$ 時，
+    $$4^{k+1}-1 = 4\cdot 4^k - 1 = 4(3q+1)-1 = 12q+3 = 3(4q+1).$$
+    因為 $q$ 為整數，故 $4q+1$ 亦為整數，所以 $4^{k+1}-1$ 是 $3$ 的倍數。<br>
+    由 (1)、(2) 根據數學歸納法原理，對所有正整數 $n$，$4^n-1$ 恆為 $3$ 的倍數。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（進階——雙底數指數整除）</span>
+  用數學歸納法證明：對所有正整數 $n$，$3^{2n+1} + 2^{n+2}$ 恆為 $7$ 的倍數。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先觀察指數如何隨 $n$ 變化！
+    當 $n=k$ 時，原式為 $3^{2k+1}+2^{k+2}$。
+    當 $n=k+1$ 時，原式為 $3^{2(k+1)+1}+2^{(k+1)+2} = 3^{2k+3}+2^{k+3} = 3^2\cdot 3^{2k+1} + 2\cdot 2^{k+2} = 9\cdot 3^{2k+1} + 2\cdot 2^{k+2}$。<br>
+    眼睛一亮！係數 $9$ 與 $2$ 的差剛好是 $9-2=7$！<br>
+    因此把 $9$ 拆成 $2+7$（湊出 $2$ 倍的歸納假設），立刻得出 $2(3^{2k+1}+2^{k+2}) + 7\cdot 3^{2k+1}$！（或者把 $2$ 寫成 $9-7$，湊出 $9(3^{2k+1}+2^{k+2}) - 7\cdot 2^{k+2}$，一樣完美！）<br><br>
+    <strong>證明：</strong><br>
+    (1) 當 $n=1$ 時：$3^{2(1)+1}+2^{1+2} = 3^3+2^3 = 27+8 = 35 = 7\times 5$，為 $7$ 的倍數，成立。<br>
+    (2) 假設當 $n=k$（$k$ 為正整數）時原敘述成立，即存在整數 $q$ 使得
+    $$3^{2k+1}+2^{k+2} = 7q.$$
+    當 $n=k+1$ 時，
+    $$\begin{aligned}
+    3^{2(k+1)+1}+2^{(k+1)+2} &= 3^{2k+3}+2^{k+3} \\
+    &= 9\cdot 3^{2k+1} + 2\cdot 2^{k+2} \\
+    &= (7+2)\cdot 3^{2k+1} + 2\cdot 2^{k+2} \\
+    &= 7\cdot 3^{2k+1} + 2\bigl(3^{2k+1}+2^{k+2}\bigr) \\
+    &= 7\cdot 3^{2k+1} + 2(7q) \qquad\text{（代入歸納假設）} \\
+    &= 7\bigl(3^{2k+1} + 2q\bigr).
+    \end{aligned}$$
+    因為 $k$ 為正整數、$q$ 為整數，故 $3^{2k+1}+2q$ 為整數，因此 $3^{2(k+1)+1}+2^{(k+1)+2}$ 亦為 $7$ 的倍數。<br>
+    由 (1)、(2) 根據數學歸納法原理，對所有正整數 $n$，$3^{2n+1}+2^{n+2}$ 恆為 $7$ 的倍數。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（進階——多項式整除）</span>
+  用數學歸納法證明：對所有正整數 $n$，$n^3 + 5n$ 恆為 $6$ 的倍數。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>遇到多項式整除，首選「展開後把舊式 $k^3+5k$ 抽出來」，看看剩下的部分長什麼樣子。展開 $(k+1)^3+5(k+1)$ 會剩下 $3k^2+3k+6 = 3k(k+1)+6$。別忘了超好用的數論小事實：<strong>相鄰兩個整數 $k$ 與 $k+1$ 必為一奇一偶，所以乘積 $k(k+1)$ 必為偶數（$2$ 的倍數）</strong>，乘上 $3$ 後就是 $6$ 的倍數！<br><br>
+    <strong>證明：</strong><br>
+    (1) 當 $n=1$ 時：$1^3+5(1) = 6 = 6\times 1$，為 $6$ 的倍數，成立。<br>
+    (2) 假設當 $n=k$（$k$ 為正整數）時原敘述成立，即 $k^3+5k = 6q$（$q$ 為整數）。<br>
+    當 $n=k+1$ 時，
+    $$\begin{aligned}
+    (k+1)^3 + 5(k+1) &= (k^3+3k^2+3k+1) + (5k+5) \\
+    &= (k^3+5k) + 3k^2 + 3k + 6 \\
+    &= 6q + 3k(k+1) + 6 \qquad\text{（代入歸納假設）}.
+    \end{aligned}$$
+    因為 $k$ 與 $k+1$ 是兩個連續正整數，其中必有一個是偶數，所以 $k(k+1)$ 為 $2$ 的倍數，設 $k(k+1)=2m$（$m$ 為整數）。代回得
+    $$(k+1)^3+5(k+1) = 6q + 3(2m) + 6 = 6(q+m+1).$$
+    因為 $q+m+1$ 為整數，故 $(k+1)^3+5(k+1)$ 亦為 $6$ 的倍數。<br>
+    由 (1)、(2) 根據數學歸納法原理，對所有正整數 $n$，$n^3+5n$ 恆為 $6$ 的倍數。
+  </div></details>
+</div>
+
+
+<div class="box ex">
+  <span class="label">例題 8A（基本——作差法的第一次練習）</span>
+  用數學歸納法證明：對所有正整數 $n$，$n(n+1)(n+2)$ 恆為 $6$ 的倍數。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>設 $f(n)=n(n+1)(n+2)$。目標是證明 $f(k+1)$ 也是 $6$ 的倍數。把 $f(k+1)$ 拆成「$f(k)$ 加上差值」，檢查差值是不是 $6$ 的倍數。<br>
+    <strong>(1)</strong> $n=1$：$f(1)=1\cdot 2\cdot 3=6$，是 $6$ 的倍數，成立。<br>
+    <strong>(2)</strong> 設 $f(k)=6q$（$q$ 為整數）。
+    $$\begin{aligned}
+    f(k+1)&=(k+1)(k+2)(k+3) \\
+    &=k(k+1)(k+2)+3(k+1)(k+2) &&\text{（把 }(k+3)\text{ 拆成 }k+3\text{，目的是取出舊式 }f(k)\text{）}\\
+    &=f(k)+3(k+1)(k+2).
+    \end{aligned}$$
+    因為 $(k+1)(k+2)$ 是兩個連續整數的乘積，必為偶數，設 $(k+1)(k+2)=2m$（$m$ 為整數）。於是 $3(k+1)(k+2)=6m$，所以
+    $$f(k+1)=6q+6m=6(q+m).$$
+    因 $q+m$ 為整數，故 $f(k+1)$ 是 $6$ 的倍數。<br>
+    由 (1)、(2) 及數學歸納法得證。<br>
+    <strong>檢查：</strong>$f(2)=24$、$f(3)=60$，兩者皆為 $6$ 的倍數，且 $f(2)-f(1)=18=3\cdot 2\cdot 3$ ✓。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8B（逆向——先找反例，再談證明）</span>
+  判斷「對所有正整數 $n$，$2^n+1$ 恆為 $3$ 的倍數」是否成立。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>要證明「對所有 $n$」之前，先用小的 $n$ 檢查。若失敗，就不必再做歸納證明。<br>
+    $n=1$：$2+1=3$，是 $3$ 的倍數。<br>
+    $n=2$：$4+1=5$，不是 $3$ 的倍數。<br>
+    所以命題<strong>不成立</strong>，$n=2$ 為反例。<br>
+    <strong>要點：</strong>整除的歸納法只有在命題<strong>本身</strong>正確時才適用。先檢查前幾項，可以省下很多時間。例如 $4^n+2$ 恆為 $3$ 的倍數（見隨堂練習第 9 題）。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8C（應用——個位數的規律）</span>
+  用數學歸納法證明：對所有正整數 $n$，$11^n-1$ 恆為 $10$ 的倍數。並說明這如何解釋「$11^n$ 的個位數恆為 $1$」。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>在 $11^{k+1}-1$ 中，要湊出舊式 $11^k-1$。拆項：$11\cdot 11^k-1=11(11^k-1)+(11-1)$。<br>
+    <strong>(1)</strong> $n=1$：$11-1=10$，是 $10$ 的倍數，成立。<br>
+    <strong>(2)</strong> 設 $11^k-1=10q$（$q$ 為整數）。則
+    $$11^{k+1}-1=11(11^k-1)+10=11(10q)+10=10(11q+1).$$
+    因 $11q+1$ 為整數，故 $11^{k+1}-1$ 是 $10$ 的倍數。<br>
+    由 (1)、(2) 及數學歸納法，對所有正整數 $n$，$11^n-1$ 都是 $10$ 的倍數。<br>
+    <strong>應用：</strong>$11^n-1$ 是 $10$ 的倍數，等於說 $11^n$ 與 $1$ 的個位數相同，所以 $11^n$ 的個位數恆為 $1$。<br>
+    <strong>檢查：</strong>$11^2=121$（個位 $1$ ✓），$11^3=1331$（個位 $1$ ✓）；$11^2-1=120$、$11^3-1=1330$ 都是 $10$ 的倍數 ✓。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8D（綜合——高次多項式，只算差值）</span>
+  用數學歸納法證明：對所有正整數 $n$，$n^5-n$ 恆為 $5$ 的倍數。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>次數較高時，不要硬展開整個式子，而是<strong>只算差值</strong>。設 $f(n)=n^5-n$，目標是檢查 $f(k+1)-f(k)$ 是否為 $5$ 的倍數。<br>
+    <strong>(1)</strong> $n=1$：$1^5-1=0=5\times 0$，成立。<br>
+    <strong>(2)</strong> 設 $f(k)=5q$。計算差值：
+    $$\begin{aligned}
+    f(k+1)-f(k)&=\bigl[(k+1)^5-(k+1)\bigr]-\bigl[k^5-k\bigr] \\
+    &=(k+1)^5-k^5-1.
+    \end{aligned}$$
+    展開 $(k+1)^5=k^5+5k^4+10k^3+10k^2+5k+1$，代入：
+    $$f(k+1)-f(k)=5k^4+10k^3+10k^2+5k=5\bigl(k^4+2k^3+2k^2+k\bigr).$$
+    （$k^5$ 與常數 $1$ 恰好抵消，剩下的係數全是 $5$ 的倍數。）<br>
+    因此 $f(k+1)=5q+5(k^4+2k^3+2k^2+k)=5\bigl(q+k^4+2k^3+2k^2+k\bigr)$，為 $5$ 的倍數。<br>
+    由 (1)、(2) 及數學歸納法得證。<br>
+    <strong>易錯提醒：</strong>展開後常有人漏掉「減去的 $1$」，或忘了 $-(k+1)$ 中的 $-1$。檢查方法：取 $k=1$，差值應為 $f(2)-f(1)=30-0=30$；公式右式 $5(1+2+2+1)=30$ ✓。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">常見錯誤　整除型歸納的三個陷阱</span>
+  <ul>
+    <li><strong>錯誤 A（指數加錯）：</strong>把 $3^{2(k+1)+1}$ 寫成 $3^{2k+1}\cdot 3$。<br>
+      <strong>為什麼錯：</strong>$3^{2(k+1)+1}=3^{2k+3}=3^{2k+1}\cdot 3^2=9\cdot 3^{2k+1}$，指數加的是 $2$，不是 $1$。<br>
+      <strong>怎麼避免：</strong>先把指數化簡成 $2k+3$，再拆成 $(2k+1)+2$。</li>
+    <li><strong>錯誤 B（只說「明顯是倍數」）：</strong>寫完 $f(k+1)=\dots$ 直接說「明顯是倍數」，沒有寫成「$d\times$整數」。<br>
+      <strong>怎麼避免：</strong>一定要寫成 $d\times(\text{整數})$ 的形式，並說明括號內是整數。</li>
+    <li><strong>錯誤 C（不知道為何是偶數）：</strong>例題 10 中看到 $3k(k+1)$，卻不知道為何它是 $6$ 的倍數。<br>
+      <strong>怎麼避免：</strong>記住「相鄰兩個整數的乘積必為偶數」，並寫出理由：$k$ 與 $k+1$ 必有一為偶數。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 本節小結</span>
+  <ol>
+    <li>整除問題的目標永遠是寫成「$d\times$ 整數」；歸納假設 $f(k)=dq$ 給我們一個可以拿來用的倍數。</li>
+    <li>指數型：拆項硬湊成 $f(k+1)=a\cdot f(k)+(\text{餘項})$，餘項要能被 $d$ 整除。</li>
+    <li>多項式型：算差值 $f(k+1)-f(k)$，常用二項式展開，並檢查係數是否都是 $d$ 的倍數。</li>
+    <li>「相鄰整數乘積為偶數」是整除證明的常用小工具。</li>
+  </ol>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、起始值不為 1 的推廣與不等式證明</h2>
+<p>回頭看第一節的例題 1(1)：不等式 $2^n \gt  n^2$ 在 $n=2, 3, 4$ 時並不成立（$4=4$、$8\lt 9$、$16=16$），但從 $n=5$ 開始，我們看到 $32\gt 25$、$64\gt 36$、$128\gt 49$……似乎從 $n=5$ 之後永遠成立！</p>
+<p>面對這種「不是從 $n=1$ 開始，而是從某個整數 $n_0$ 之後才永遠成立」的命題，只要把骨牌的起點往後移到第 $n_0$ 張即可：</p>
+
+<div class="box thm">
+  <span class="label">定理　數學歸納法的推廣（起始值為 $n_0$）</span>
+  設 $n_0$ 為一個給定的整數，$P(n)$ 為與整數 $n$ 有關的命題。若 $P(n)$ 同時滿足：
+  <ol>
+    <li><strong>基礎步驟：</strong>當 $n=n_0$ 時，$P(n_0)$ 成立。</li>
+    <li><strong>歸納步驟：</strong>假設當 $n=k$（<strong>$k \ge n_0$</strong>）時 $P(k)$ 成立，可推導出當 $n=k+1$ 時 $P(k+1)$ 也成立。</li>
+  </ol>
+  則對於<strong>所有整數 $n \ge n_0$</strong>，命題 $P(n)$ 皆成立。
+</div>
+
+<div class="box why">
+  <span class="label">解題心法　不等式歸納的「過橋放縮法」</span>
+  證明<strong>等式</strong> $A_n = B_n$ 時，從 $A_{k+1}$ 一路用等號化簡到 $B_{k+1}$ 即可；但證明<strong>不等式</strong> $A_n \gt  B_n$（或 $A_n \ge B_n$）時，代入歸納假設 $A_k \gt  B_k$ 後，得到的是一個中間式子 $M$，它<strong>不一定剛好等於</strong> $B_{k+1}$！<br>
+  這時候就要運用第 3 課的不等式<strong>遞移律</strong>搭一座「橋樑」：
+  $$A_{k+1} \;\overset{\text{代入歸納假設}}{\gt }\; M \;\overset{\text{過橋：證 }M \ge B_{k+1}}{\ge}\; B_{k+1}.$$
+  <ul>
+    <li>只要證明「中間橋樑 $M$ 至少大於等於目標 $B_{k+1}$」（也就是 $M - B_{k+1} \ge 0$），整條不等式鏈就打通了！</li>
+    <li>而且你常會發現，$M - B_{k+1} \ge 0$ 只有在 $k$ 足夠大（例如 $k\ge n_0$）時才成立——這正好就是歸納假設裡強調「<strong>$k \ge n_0$</strong>」派上用場的地方！</li>
+  </ul>
+</div>
+
+<svg width="600" height="275" viewBox="0 0 600 275" role="img" aria-label="2的n次方與n平方的數值比較圖，顯示在n=2與n=4交會、n=3時n平方較大，從n=5起2的n次方永遠超越n平方">
+  <!-- Shaded region for n >= 5 (x from 392 to 552) -->
+  <rect x="392" y="16" width="160" height="219" fill="#eef7f4" stroke="none"/>
+  <text x="472" y="34" font-size="12" text-anchor="middle" fill="#2c6e58" font-weight="700">n ≥ 5 起 2ⁿ 永遠 &gt; n²</text>
+
+  <!-- Grid lines (y_svg = 235 - 2.7*v) -->
+  <g stroke="#e4e1d8" stroke-width="1" stroke-dasharray="3,3">
+    <line x1="65" y1="208" x2="552" y2="208"/>
+    <line x1="65" y1="181" x2="552" y2="181"/>
+    <line x1="65" y1="154" x2="552" y2="154"/>
+    <line x1="65" y1="127" x2="552" y2="127"/>
+    <line x1="65" y1="100" x2="552" y2="100"/>
+    <line x1="65" y1="73" x2="552" y2="73"/>
+  </g>
+
+  <!-- Axes -->
+  <line x1="65" y1="235" x2="564" y2="235" stroke="#1f2933" stroke-width="1.8"/>
+  <polygon points="568,235 559,231 559,239" fill="#1f2933"/>
+  <line x1="65" y1="235" x2="65" y2="22" stroke="#1f2933" stroke-width="1.8"/>
+  <polygon points="65,18 61,27 69,27" fill="#1f2933"/>
+  <text x="573" y="239" font-size="13" fill="#1f2933" font-weight="700">n</text>
+  <text x="54" y="24" font-size="13" text-anchor="end" fill="#1f2933" font-weight="700">y</text>
+
+  <!-- Y axis labels (scale: y_svg = 235 - 2.7*v) -->
+  <g font-size="12" text-anchor="end" fill="#5f6b7a">
+    <text x="57" y="239">0</text>
+    <text x="57" y="212">10</text>
+    <text x="57" y="185">20</text>
+    <text x="57" y="158">30</text>
+    <text x="57" y="131">40</text>
+    <text x="57" y="104">50</text>
+    <text x="57" y="77">60</text>
+  </g>
+
+  <!-- X axis ticks and labels: x = 65 + 70*n -->
+  <g font-size="13" text-anchor="middle" fill="#1f2933">
+    <line x1="135" y1="231" x2="135" y2="239" stroke="#1f2933"/><text x="135" y="255">1</text>
+    <line x1="205" y1="231" x2="205" y2="239" stroke="#1f2933"/><text x="205" y="255">2</text>
+    <line x1="275" y1="231" x2="275" y2="239" stroke="#1f2933"/><text x="275" y="255">3</text>
+    <line x1="345" y1="231" x2="345" y2="239" stroke="#1f2933"/><text x="345" y="255">4</text>
+    <line x1="415" y1="231" x2="415" y2="239" stroke="#1f2933"/><text x="415" y="255" font-weight="700" fill="#2c6e58">5</text>
+    <line x1="485" y1="231" x2="485" y2="239" stroke="#1f2933"/><text x="485" y="255" font-weight="700" fill="#2c6e58">6</text>
+  </g>
+
+  <!-- n^2 polyline (red dashed): (1,1),(2,4),(3,9),(4,16),(5,25),(6,36) -->
+  <polyline points="135,232.3 205,224.2 275,210.7 345,191.8 415,167.5 485,137.8" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="6,4"/>
+  <!-- 2^n polyline (blue solid): (1,2),(2,4),(3,8),(4,16),(5,32),(6,64) -->
+  <polyline points="135,229.6 205,224.2 275,213.4 345,191.8 415,148.6 485,62.2" fill="none" stroke="#2f5d8a" stroke-width="2.4"/>
+
+  <!-- Points for n^2 (red squares) -->
+  <g fill="#c0392b">
+    <rect x="131.5" y="228.8" width="7" height="7"/>
+    <rect x="201.5" y="220.7" width="7" height="7"/>
+    <rect x="271.5" y="207.2" width="7" height="7"/>
+    <rect x="341.5" y="188.3" width="7" height="7"/>
+    <rect x="411.5" y="164.0" width="7" height="7"/>
+    <rect x="481.5" y="134.3" width="7" height="7"/>
+  </g>
+
+  <!-- Points for 2^n (blue circles) -->
+  <g fill="#2f5d8a">
+    <circle cx="135" cy="229.6" r="4"/>
+    <circle cx="205" cy="224.2" r="4"/>
+    <circle cx="275" cy="213.4" r="4"/>
+    <circle cx="345" cy="191.8" r="4"/>
+    <circle cx="415" cy="148.6" r="4.5"/>
+    <circle cx="485" cy="62.2" r="4.5"/>
+  </g>
+
+  <!-- Annotations -->
+  <text x="205" y="211" font-size="11" text-anchor="middle" fill="#5f6b7a">相等(4)</text>
+  <text x="275" y="199" font-size="11" text-anchor="middle" fill="#c0392b">9 &gt; 8</text>
+  <text x="345" y="179" font-size="11" text-anchor="middle" fill="#5f6b7a">相等(16)</text>
+  <text x="427" y="143" font-size="12" fill="#2f5d8a" font-weight="700">(5, 32)</text>
+  <text x="427" y="175" font-size="12" fill="#c0392b">(5, 25)</text>
+  <text x="495" y="66" font-size="12" fill="#2f5d8a" font-weight="700">(6, 64)</text>
+  <text x="495" y="142" font-size="12" fill="#c0392b">(6, 36)</text>
+
+  <!-- Legend -->
+  <rect x="82" y="32" width="160" height="48" rx="6" fill="#fff" stroke="#e4e1d8"/>
+  <line x1="94" y1="49" x2="122" y2="49" stroke="#2f5d8a" stroke-width="2.4"/>
+  <circle cx="108" cy="49" r="3.5" fill="#2f5d8a"/>
+  <text x="130" y="53" font-size="13" fill="#2f5d8a" font-weight="700">y = 2ⁿ（指數）</text>
+  <line x1="94" y1="69" x2="122" y2="69" stroke="#c0392b" stroke-width="2" stroke-dasharray="5,3"/>
+  <rect x="104.5" y="65.5" width="7" height="7" fill="#c0392b"/>
+  <text x="130" y="73" font-size="13" fill="#c0392b" font-weight="700">y = n²（二次）</text>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 11（基本——伯努利不等式 Bernoulli's Inequality）</span>
+  設實數 $x \gt  -1$，用數學歸納法證明：對所有正整數 $n$，
+  $$(1+x)^n \ge 1 + nx.$$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>這是不等式歸納最基本也最重要的一題！從 $(1+x)^k \ge 1+kx$ 走到 $(1+x)^{k+1}$ 需要兩邊同乘 $(1+x)$。<strong>特別注意第 3 課的規則：</strong>不等式同乘一個數前，一定要確認它的正負號！題目給 $x \gt  -1$，正是為了保證 $1+x \gt  0$，相乘不變號！<br><br>
+    <strong>證明：</strong><br>
+    (1) 當 $n=1$ 時：左式 $= (1+x)^1 = 1+x$，右式 $= 1 + 1\cdot x = 1+x$，左式 $=$ 右式，故「$\ge$」成立。<br>
+    (2) 假設當 $n=k$（$k$ 為正整數）時不等式成立，即
+    $$(1+x)^k \ge 1 + kx.$$
+    當 $n=k+1$ 時，因為 $x \gt  -1$，所以 $1+x \gt  0$。將歸納假設兩邊同乘正數 $(1+x)$（不等號方向不變）：
+    $$\begin{aligned}
+    (1+x)^{k+1} &= (1+x)^k (1+x) \\
+    &\ge (1+kx)(1+x) \qquad\text{（代入歸納假設且 }1+x\gt 0\text{）} \\
+    &= 1 + (k+1)x + kx^2.
+    \end{aligned}$$
+    因為 $k$ 為正整數且 $x^2 \ge 0$，所以 $kx^2 \ge 0$，故
+    $$1 + (k+1)x + kx^2 \ge 1 + (k+1)x.$$
+    由不等式的遞移律得 $(1+x)^{k+1} \ge 1+(k+1)x$，即 $n=k+1$ 時亦成立。<br>
+    由 (1)、(2) 根據數學歸納法原理，對所有正整數 $n$，$(1+x)^n \ge 1+nx$ 皆成立。<br>
+    <strong>補充直覺：</strong>在金融複利計算中，若每期利率為 $x\gt 0$，$(1+x)^n$ 是「複利本利和」，$1+nx$ 是「單利本利和」，伯努利不等式就嚴格證明了<strong>複利永遠大於等於單利</strong>！
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（進階——起點為 $n_0=5$ 的指數不等式）</span>
+  用數學歸納法證明：對所有整數 $n \ge 5$，$2^n \gt  n^2$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>按照「過橋放縮法」：
+    當 $n=k+1$ 時，$2^{k+1} = 2\cdot 2^k \gt  2k^2$（這是橋樑 $M=2k^2$）。目標是證明 $2k^2 \ge (k+1)^2$。<br>
+    來比較兩者差值：$2k^2 - (k+1)^2 = 2k^2 - (k^2+2k+1) = k^2-2k-1 = (k-1)^2 - 2$。<br>
+    因為現在的前提是 $k \ge 5$，所以 $k-1 \ge 4$，$(k-1)^2 \ge 16 \gt  2$，橋樑穩穩過關！<br><br>
+    <strong>證明：</strong><br>
+    (1) 當 $n=5$ 時：左式 $= 2^5 = 32$，右式 $= 5^2 = 25$。因 $32 \gt  25$，故 $n=5$ 時成立。<br>
+    (2) 假設當 $n=k$（<strong>$k \ge 5$</strong>）時原不等式成立，即 $2^k \gt  k^2$。<br>
+    當 $n=k+1$ 時，
+    $$2^{k+1} = 2\cdot 2^k \gt  2k^2 \qquad\text{（代入歸納假設）}.$$
+    接著比較 $2k^2$ 與 $(k+1)^2$ 的大小：
+    $$2k^2 - (k+1)^2 = k^2 - 2k - 1 = (k-1)^2 - 2.$$
+    因為 $k \ge 5$，所以 $k-1 \ge 4$，從而 $(k-1)^2 - 2 \ge 4^2 - 2 = 14 \gt  0$，即
+    $$2k^2 \gt  (k+1)^2.$$
+    結合前面結果，得 $2^{k+1} \gt  2k^2 \gt  (k+1)^2$，故當 $n=k+1$ 時原不等式亦成立。<br>
+    由 (1)、(2) 根據數學歸納法原理，對所有整數 $n \ge 5$，$2^n \gt  n^2$ 皆成立。<br>
+    <strong>反思：</strong>注意到 $(k-1)^2-2\gt 0$ 其實只要 $k \ge 3$ 就成立！那為什麼起點不能設在 $n_0=3$ 或 $n_0=4$？因為 $n=3$（$8\lt 9$）和 $n=4$（$16=16$）的「基礎步驟」不成立——第 3、4 張骨牌根本推不倒，直到第 5 張才真正倒下！
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（進階——平方倒數和的上界估計）</span>
+  用數學歸納法證明：對所有整數 $n \ge 2$，
+  $$\dfrac{1}{1^2} + \dfrac{1}{2^2} + \dfrac{1}{3^2} + \dots + \dfrac{1}{n^2} \lt 2 - \dfrac{1}{n}.$$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>代入歸納假設後，左式會小於橋樑 $M = 2 - \dfrac{1}{k} + \dfrac{1}{(k+1)^2}$，而目標右式是 $2 - \dfrac{1}{k+1}$。我們要驗證 $M \lt 2 - \dfrac{1}{k+1}$，直接把「橋樑 $-$ 目標」算出來看它是不是負數！<br><br>
+    <strong>證明：</strong><br>
+    (1) 當 $n=2$ 時：左式 $= 1 + \dfrac{1}{4} = \dfrac{5}{4}$，右式 $= 2 - \dfrac{1}{2} = \dfrac{3}{2} = \dfrac{6}{4}$。因為 $\dfrac{5}{4} \lt \dfrac{6}{4}$，故 $n=2$ 時成立。<br>
+    (2) 假設當 $n=k$（$k \ge 2$）時原不等式成立，即
+    $$\dfrac{1}{1^2} + \dfrac{1}{2^2} + \dots + \dfrac{1}{k^2} \lt 2 - \dfrac{1}{k}.$$
+    當 $n=k+1$ 時，
+    $$\begin{aligned}
+    \text{左式} &= \left(\dfrac{1}{1^2} + \dfrac{1}{2^2} + \dots + \dfrac{1}{k^2}\right) + \dfrac{1}{(k+1)^2} \\
+    &\lt \left(2 - \dfrac{1}{k}\right) + \dfrac{1}{(k+1)^2} \qquad\text{（代入歸納假設）}.
+    \end{aligned}$$
+    現在比較橋樑 $2 - \dfrac{1}{k} + \dfrac{1}{(k+1)^2}$ 與目標 $2 - \dfrac{1}{k+1}$：
+    $$\begin{aligned}
+    \left(2 - \dfrac{1}{k} + \dfrac{1}{(k+1)^2}\right) - \left(2 - \dfrac{1}{k+1}\right)
+    &= \dfrac{1}{(k+1)^2} - \left(\dfrac{1}{k} - \dfrac{1}{k+1}\right) \\
+    &= \dfrac{1}{(k+1)^2} - \dfrac{1}{k(k+1)} \\
+    &= \dfrac{k - (k+1)}{k(k+1)^2} = \dfrac{-1}{k(k+1)^2} \lt 0.
+    \end{aligned}$$
+    因此 $2 - \dfrac{1}{k} + \dfrac{1}{(k+1)^2} \lt 2 - \dfrac{1}{k+1}$，由遞移律得
+    $$\dfrac{1}{1^2} + \dfrac{1}{2^2} + \dots + \dfrac{1}{(k+1)^2} \lt 2 - \dfrac{1}{k+1}.$$
+    故當 $n=k+1$ 時原不等式亦成立。<br>
+    由 (1)、(2) 根據數學歸納法原理，對所有整數 $n \ge 2$，原不等式皆成立。<br>
+    <strong>放縮捷徑：</strong>其實也可以一眼看出 $\dfrac{1}{(k+1)^2} \lt \dfrac{1}{k(k+1)} = \dfrac{1}{k}-\dfrac{1}{k+1}$（因為分母 $(k+1)^2 \gt  k(k+1)$，分母越大、分數越小），於是立刻得到 $2 - \dfrac{1}{k} + \dfrac{1}{(k+1)^2} \lt 2 - \dfrac{1}{k} + \left(\dfrac{1}{k}-\dfrac{1}{k+1}\right) = 2 - \dfrac{1}{k+1}$！
+  </div></details>
+</div>
+
+
+<div class="box ex">
+  <span class="label">例題 11A（基本——不等式的基礎練習）</span>
+  用數學歸納法證明：對所有正整數 $n$，$2^n\ge n+1$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>目標是 $2^{k+1}\ge (k+1)+1=k+2$。歸納假設給出 $2^k\ge k+1$，把兩邊乘以 $2$ 就得到 $2^{k+1}$ 的下界。<br>
+    <strong>(1)</strong> $n=1$：$2^1=2\ge 1+1=2$，等號成立，故成立。<br>
+    <strong>(2)</strong> 設 $2^k\ge k+1$。兩邊同乘正數 $2$（不等號方向不變）：$2^{k+1}\ge 2k+2$。<br>
+    因為 $k\ge 1$，所以 $2k+2=(k+2)+k\ge k+2$。<br>
+    由遞移律得 $2^{k+1}\ge 2k+2\ge k+2=(k+1)+1$，故 $n=k+1$ 時成立。<br>
+    由 (1)、(2) 及數學歸納法，對所有正整數 $n$，$2^n\ge n+1$ 成立。<br>
+    <strong>檢查：</strong>$n=3$：$8\ge 4$ ✓；$n=10$：$1024\ge 11$ ✓。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11B（逆向——先用數字找起點 $n_0$，再證明）</span>
+  求最小的正整數 $n_0$，使得對所有整數 $n\ge n_0$，$2^n\gt n^3$ 皆成立，並用數學歸納法證明。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>逆向思考：先列表找出「從哪裡開始穩定成立」，再證明。<br>
+    <table>
+      <tr><th>$n$</th><th>$2^n$</th><th>$n^3$</th><th>比較</th></tr>
+      <tr><td>8</td><td>256</td><td>512</td><td>$2^n\lt n^3$</td></tr>
+      <tr><td>9</td><td>512</td><td>729</td><td>$2^n\lt n^3$</td></tr>
+      <tr><td>10</td><td>1024</td><td>1000</td><td>$2^n\gt n^3$ ✓</td></tr>
+      <tr><td>11</td><td>2048</td><td>1331</td><td>$2^n\gt n^3$ ✓</td></tr>
+    </table>
+    $n=9$ 不成立，而 $n=10,11$ 都成立，所以 $n_0=10$。<br>
+    <strong>(1)</strong> $n=10$：$1024\gt 1000$，成立。<br>
+    <strong>(2)</strong> 設 $k\ge 10$ 且 $2^k\gt k^3$。則 $2^{k+1}=2\cdot 2^k\gt 2k^3$（橋樑 $M=2k^3$）。<br>
+    接著要證 $2k^3\ge (k+1)^3$。計算差值：
+    $$2k^3-(k+1)^3=k^3-3k^2-3k-1=k^2(k-3)-(3k+1).$$
+    因為 $k\ge 10$，所以 $k-3\ge 7$，於是 $k^2(k-3)\ge 7k^2$，從而
+    $$2k^3-(k+1)^3\ge 7k^2-3k-1\gt 0\quad(k\ge 10).$$
+    因此 $2^{k+1}\gt 2k^3\gt (k+1)^3$，故 $n=k+1$ 時成立。<br>
+    由 (1)、(2) 及數學歸納法，對所有整數 $n\ge 10$，$2^n\gt n^3$ 成立。<br>
+    <strong>要點：</strong>$k\ge 10$ 這個條件正是橋樑成立的關鍵；如果把起點寫成 $n_0=9$，就會在 $n=9$ 的基礎步驟失敗。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11C（應用——存款的複利估計）</span>
+  某存款年利率為 $2\%$，以複利計算。試用伯努利不等式證明：經過 $50$ 年後，本利和至少為本金的 $2$ 倍。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>$50$ 年後的本利和為本金乘以 $(1+0.02)^{50}=1.02^{50}$。只要證明 $1.02^{50}\ge 2$。<br>
+    <strong>步驟一：</strong>取 $x=0.02$，滿足 $x\gt -1$，由例題 11 的伯努利不等式 $(1+x)^n\ge 1+nx$。<br>
+    <strong>步驟二：</strong>令 $n=50$：$1.02^{50}\ge 1+50\times 0.02=1+1=2$。<br>
+    <strong>檢查：</strong>用計算機可得 $1.02^{50}\approx 2.69$，確實大於 $2$（伯努利不等式只給下界，所以實際值更大）。<br>
+    <strong>應用結論：</strong>不必計算機，只靠不等式就能估出最少的倍數，這正是數學估計的威力。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13A（易錯——哪些 $n$ 使 $n^2\gt 2n$ 成立？）</span>
+  判斷「對所有正整數 $n$，$n^2\gt 2n$」是否成立；若不成立，求出正確的起點 $n_0$，並證明。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先找起點，再用歸納法證明。<br>
+    $n=1$：$1\gt 2$ 不成立；$n=2$：$4\gt 4$ 不成立（只有等號）；$n=3$：$9\gt 6$ 成立。<br>
+    所以原命題不成立，正確起點是 $n_0=3$。<br>
+    <strong>證明（對所有 $n\ge 3$）：</strong><br>
+    (1) $n=3$：$9\gt 6$，成立。<br>
+    (2) 設 $k\ge 3$ 且 $k^2\gt 2k$。當 $n=k+1$ 時：
+    $$(k+1)^2=k^2+2k+1\gt 2k+2k+1=4k+1\gt 2k+2=2(k+1).$$
+    第一個 $\gt$ 用了歸納假設 $k^2\gt 2k$；第二個 $\gt$ 因為 $4k+1\gt 2k+2$ 等價於 $2k\gt 1$，對 $k\ge 3$ 成立。<br>
+    由 (1)、(2) 及數學歸納法，對所有整數 $n\ge 3$，$n^2\gt 2n$ 成立。<br>
+    <strong>易錯點：</strong>若把 $n=2$ 寫成「$4\ge 4$ 所以成立」，就混淆了 $\ge$ 與 $\gt$。題目是嚴格不等式，$n=2$ 不符合。
+  </div></details>
+</div>
+
+<figure>
+<svg width="660" height="150" viewBox="0 0 660 150" role="img" aria-label="數線上 n 等於 1、2 時不等式不成立，從 n 等於 3 起永遠成立">
+  <text x="330" y="22" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="700">n² 與 2n 的比較：n = 1、2 不成立，n ≥ 3 起永遠成立</text>
+  <rect x="318" y="34" width="322" height="50" rx="6" fill="#eef7f4"/>
+  <line x1="40" y1="90" x2="640" y2="90" stroke="#1f2933" stroke-width="1.8"/>
+  <polygon points="646,90 636,85 636,95" fill="#1f2933"/>
+  <circle cx="150" cy="90" r="7" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+  <circle cx="240" cy="90" r="7" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+  <circle cx="330" cy="90" r="7" fill="#2c6e58"/>
+  <circle cx="420" cy="90" r="7" fill="#2c6e58"/>
+  <circle cx="510" cy="90" r="7" fill="#2c6e58"/>
+  <circle cx="600" cy="90" r="7" fill="#2c6e58"/>
+  <text x="150" y="66" font-size="14" text-anchor="middle" fill="#c0392b" font-weight="700">✗</text>
+  <text x="240" y="66" font-size="14" text-anchor="middle" fill="#c0392b" font-weight="700">✗（等號）</text>
+  <text x="330" y="66" font-size="14" text-anchor="middle" fill="#2c6e58" font-weight="700">✓</text>
+  <text x="420" y="66" font-size="14" text-anchor="middle" fill="#2c6e58" font-weight="700">✓</text>
+  <text x="510" y="66" font-size="14" text-anchor="middle" fill="#2c6e58" font-weight="700">✓</text>
+  <text x="600" y="66" font-size="14" text-anchor="middle" fill="#2c6e58" font-weight="700">✓</text>
+  <text x="150" y="116" font-size="13" text-anchor="middle" fill="#1f2933">n=1</text>
+  <text x="240" y="116" font-size="13" text-anchor="middle" fill="#1f2933">n=2</text>
+  <text x="330" y="116" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="700">n=3</text>
+  <text x="420" y="116" font-size="13" text-anchor="middle" fill="#1f2933">n=4</text>
+  <text x="510" y="116" font-size="13" text-anchor="middle" fill="#1f2933">n=5</text>
+  <text x="600" y="116" font-size="13" text-anchor="middle" fill="#1f2933">n=6</text>
+  <text x="330" y="142" font-size="12" text-anchor="middle" fill="#5f6b7a">正確起點 n₀ = 3（n = 2 時是等號，不符合嚴格大於）</text>
+</svg>
+<figcaption>例題 13A 的數線示意：紅色空心圓表示不成立，綠色實心圓表示成立，綠色底色區域為 $n\ge 3$ 的範圍。</figcaption>
+</figure>
+
+<div class="box warn">
+  <span class="label">常見錯誤　不等式型歸納的四個陷阱</span>
+  <ul>
+    <li><strong>錯誤 A（$\ge$ 與 $\gt$ 混用）：</strong>題目要求嚴格不等式，卻在起點寫成「相等也可以」。<br>
+      <strong>怎麼避免：</strong>每一步都檢查不等號的種類；例題 13A 中 $n=2$ 的等號就是關鍵。</li>
+    <li><strong>錯誤 B（乘以負數忘了變號）：</strong>兩邊同乘一個可能為負的數時，不等號方向不能保留。例題 11 中題目給 $x\gt -1$，正是為了讓 $1+x\gt 0$。<br>
+      <strong>怎麼避免：</strong>相乘前先寫出「這個數是正的」的理由。</li>
+    <li><strong>錯誤 C（橋樑沒有驗證）：</strong>寫成 $2^{k+1}\gt 2k^2\gt (k+1)^2$，卻沒證明 $2k^2\gt (k+1)^2$。<br>
+      <strong>怎麼避免：</strong>每座橋都要寫出差值的計算，並說明為何為正。</li>
+    <li><strong>錯誤 D（結語範圍寫大了）：</strong>在歸納步驟中用到了 $k\ge 5$，結語卻寫「對所有正整數 $n$」。<br>
+      <strong>怎麼避免：</strong>結語的範圍必須和起點 $n_0$ 一致。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 本節小結</span>
+  <ol>
+    <li>起點 $n_0$ 不一定是 $1$；先列表找出「從哪裡開始穩定成立」（例題 11B、13A）。</li>
+    <li>不等式歸納用「過橋放縮法」：$A_{k+1}\gt M\ge B_{k+1}$，橋樑 $M$ 必須被證明。</li>
+    <li>乘法或開方前要確認正負；嚴格與非嚴格不等號要分清楚。</li>
+    <li>有些不等式只在 $k$ 夠大時才能推下去，結語要寫出正確的範圍。</li>
+  </ol>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、遞迴數列與幾何問題的「先猜後證」</h2>
+<p>在前面的題目裡，結論都已經明明白白印在題幹上；但在真實的數學探索（以及大考壓軸題）中，常常<strong>沒有告訴你公式</strong>，只給你一個遞迴規則或幾何情境。此時就要使出最經典的兩段式戰術：</p>
+<p><strong>第一步：算出前 3～4 項，從數據裡觀察規律並猜測通式 $\longrightarrow$ 第二步：用數學歸納法嚴格證明你的猜測！</strong></p>
+
+<div class="box ex">
+  <span class="label">例題 14（基本——遞迴數列猜測通項）</span>
+  已知數列 $\langle a_n \rangle$ 滿足 $a_1 = 1$，且對所有正整數 $n$，
+  $$a_{n+1} = \dfrac{a_n}{2a_n + 1}.$$
+  (1) 試求 $a_2, a_3, a_4$ 的值，並猜測一般項 $a_n$ 的公式。<br>
+  (2) 用數學歸納法證明你的猜測。
+  <details><summary>看詳解</summary><div>
+    (1) 依序代入遞迴式計算：
+    <ul>
+      <li>$a_1 = 1 = \dfrac{1}{1}$</li>
+      <li>$a_2 = \dfrac{a_1}{2a_1+1} = \dfrac{1}{2(1)+1} = \dfrac{1}{3}$</li>
+      <li>$a_3 = \dfrac{a_2}{2a_2+1} = \dfrac{\frac{1}{3}}{2(\frac{1}{3})+1} = \dfrac{\frac{1}{3}}{\frac{5}{3}} = \dfrac{1}{5}$</li>
+      <li>$a_4 = \dfrac{a_3}{2a_3+1} = \dfrac{\frac{1}{5}}{2(\frac{1}{5})+1} = \dfrac{\frac{1}{5}}{\frac{7}{5}} = \dfrac{1}{7}$</li>
+    </ul>
+    觀察分子恆為 $1$，分母 $1, 3, 5, 7$ 恰好是第 $n$ 個正奇數 $2n-1$，故猜測一般項為
+    $$a_n = \dfrac{1}{2n-1}.$$
+    (2) <strong>以數學歸納法證明：</strong><br>
+    ① 當 $n=1$ 時：由題意 $a_1 = 1$，而公式給出 $\dfrac{1}{2(1)-1} = 1$，兩者相等，成立。<br>
+    ② 假設當 $n=k$（$k$ 為正整數）時猜測成立，即 $a_k = \dfrac{1}{2k-1}$。<br>
+    當 $n=k+1$ 時，利用題目給的遞迴關係並代入歸納假設：
+    $$a_{k+1} = \dfrac{a_k}{2a_k+1} = \dfrac{\dfrac{1}{2k-1}}{2\cdot\dfrac{1}{2k-1}+1} = \dfrac{1}{2 + (2k-1)} = \dfrac{1}{2k+1} = \dfrac{1}{2(k+1)-1}.$$
+    故當 $n=k+1$ 時，公式亦成立。<br>
+    由 ①、② 根據數學歸納法原理，對所有正整數 $n$，$a_n = \dfrac{1}{2n-1}$ 皆成立。<br>
+    <strong>連結第 11 課：</strong>這題若直接把遞迴式兩邊取倒數，得 $\dfrac{1}{a_{n+1}} = \dfrac{2a_n+1}{a_n} = 2 + \dfrac{1}{a_n}$，立刻看出 $\left\langle\dfrac{1}{a_n}\right\rangle$ 是首項為 $1$、公差為 $2$ 的等差數列！兩種方法互相印證，數學之美油然而生。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15（進階——幾何應用：直線分割平面）</span>
+  在一個平面上畫 $n$ 條直線，滿足「任兩條直線都不平行」且「任三條直線都不交於同一點」。設這 $n$ 條直線將平面分割成 $R_n$ 個區域。
+  <br>(1) 觀察 $n=1, 2, 3, 4$ 時的區域數 $R_1, R_2, R_3, R_4$，找出 $R_{k+1}$ 與 $R_k$ 的遞迴關係，並猜測 $R_n$ 的公式。
+  <br>(2) 用數學歸納法證明你的公式對所有正整數 $n$ 皆成立。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>幾何歸納的關鍵，是弄清楚「<strong>加上第 $k+1$ 條直線時，到底會多切出幾個新區域？</strong>」<br>
+    請對照下方的幾何示意圖思考：平面上原本已有 $k$ 條直線、共 $R_k$ 個區域。現在畫進第 $k+1$ 條直線 $L_{k+1}$：
+    <ul>
+      <li>因為任兩線不平行，$L_{k+1}$ 必與前面每條線都相交；</li>
+      <li>因為任三線不共點，這 $k$ 個交點全都不重合，所以 $L_{k+1}$ 上會出現 <strong>$k$ 個相異交點</strong>；</li>
+      <li>一條直線上點出 $k$ 個點，會把這條直線切成 <strong>$k+1$ 段</strong>（$k-1$ 條線段加上兩端各 $1$ 條射線）；</li>
+      <li>這 $k+1$ 段中的每一段，都剛好橫跨一個原本的舊區域，把它一分為二，使區域數恰好增加 $1$！</li>
+    </ul>
+    因此我們得到核心遞迴關係：<strong>$R_{k+1} = R_k + (k+1)$</strong>！<br><br>
+    (1) 依此計算前幾項：
+    <ul>
+      <li>$n=1$：$R_1 = 2$</li>
+      <li>$n=2$：$R_2 = R_1 + 2 = 2 + 2 = 4$</li>
+      <li>$n=3$：$R_3 = R_2 + 3 = 4 + 3 = 7$</li>
+      <li>$n=4$：$R_4 = R_3 + 4 = 7 + 4 = 11$</li>
+    </ul>
+    觀察結構：$R_n = 1 + (1 + 2 + 3 + \dots + n) = 1 + \dfrac{n(n+1)}{2} = \dfrac{n^2+n+2}{2}$。
+    （檢驗：$n=1\to 2$、$n=2\to 4$、$n=3\to 7$、$n=4\to 11$，全部吻合！）<br><br>
+    (2) <strong>以數學歸納法證明 $R_n = \dfrac{n^2+n+2}{2}$：</strong><br>
+    ① 當 $n=1$ 時：平面上 $1$ 條直線將平面分成 $2$ 個半平面，即 $R_1=2$；公式為 $\dfrac{1^2+1+2}{2}=2$，成立。<br>
+    ② 假設當 $n=k$（$k$ 為正整數）時公式成立，即 $R_k = \dfrac{k^2+k+2}{2}$。<br>
+    當 $n=k+1$ 時，由上述幾何分析，新增的第 $k+1$ 條直線與原有 $k$ 條直線交於 $k$ 個相異點，本身被分為 $k+1$ 段，共新增 $k+1$ 個區域，因此
+    $$\begin{aligned}
+    R_{k+1} &= R_k + (k+1) \\
+    &= \dfrac{k^2+k+2}{2} + (k+1) \qquad\text{（代入歸納假設）} \\
+    &= \dfrac{k^2+k+2+2k+2}{2} \\
+    &= \dfrac{k^2+3k+4}{2} \\
+    &= \dfrac{(k+1)^2 + (k+1) + 2}{2}.
+    \end{aligned}$$
+    （驗算分子：$(k+1)^2+(k+1)+2 = (k^2+2k+1)+k+3 = k^2+3k+4$ ✔）<br>
+    故當 $n=k+1$ 時，公式亦成立。<br>
+    由 ①、② 根據數學歸納法原理，對所有正整數 $n$，$R_n = \dfrac{n^2+n+2}{2}$ 皆成立。
+  </div></details>
+</div>
+
+<svg width="660" height="196" viewBox="0 0 660 196" role="img" aria-label="1條、2條、3條直線依序分割平面的示意圖，顯示第3條直線與前2條直線交於2點並被分成3段，因而新增3個區域成為7個區域">
+  <!-- Box 1: n=1 -->
+  <g transform="translate(25, 16)">
+    <rect x="0" y="0" width="170" height="135" rx="6" fill="#fff" stroke="#1f2933" stroke-width="1.6"/>
+    <line x1="20" y1="15" x2="150" y2="125" stroke="#2f5d8a" stroke-width="2.2"/>
+    <text x="115" y="48" font-size="14" text-anchor="middle" fill="#2f5d8a" font-weight="700">①</text>
+    <text x="55" y="102" font-size="14" text-anchor="middle" fill="#2f5d8a" font-weight="700">②</text>
+    <text x="85" y="158" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="700">n = 1 → R₁ = 2</text>
+  </g>
+
+  <!-- Box 2: n=2 -->
+  <g transform="translate(245, 16)">
+    <rect x="0" y="0" width="170" height="135" rx="6" fill="#fff" stroke="#1f2933" stroke-width="1.6"/>
+    <line x1="20" y1="15" x2="150" y2="125" stroke="#5f6b7a" stroke-width="2"/>
+    <line x1="20" y1="125" x2="150" y2="15" stroke="#2f5d8a" stroke-width="2.2"/>
+    <circle cx="85" cy="70" r="3.8" fill="#1f2933"/>
+    <text x="85" y="34" font-size="14" text-anchor="middle" fill="#2f5d8a" font-weight="700">①</text>
+    <text x="132" y="74" font-size="14" text-anchor="middle" fill="#2f5d8a" font-weight="700">②</text>
+    <text x="38" y="74" font-size="14" text-anchor="middle" fill="#2f5d8a" font-weight="700">③</text>
+    <text x="85" y="114" font-size="14" text-anchor="middle" fill="#2f5d8a" font-weight="700">④</text>
+    <text x="85" y="158" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="700">n = 2 → R₂ = 2 + 2 = 4</text>
+  </g>
+
+  <!-- Box 3: n=3 (highlight L3 and its 2 intersections / 3 segments) -->
+  <g transform="translate(465, 16)">
+    <rect x="0" y="0" width="170" height="135" rx="6" fill="#fff" stroke="#1f2933" stroke-width="1.6"/>
+    <!-- Existing L1, L2 -->
+    <line x1="20" y1="15" x2="150" y2="125" stroke="#5f6b7a" stroke-width="1.8"/>
+    <line x1="20" y1="125" x2="150" y2="15" stroke="#5f6b7a" stroke-width="1.8"/>
+    <!-- New L3 in red -->
+    <line x1="10" y1="102" x2="160" y2="92" stroke="#c0392b" stroke-width="2.5"/>
+    <text x="155" y="86" font-size="11" text-anchor="end" fill="#c0392b" font-weight="700">L₃</text>
+    <!-- Intersections on L3 -->
+    <circle cx="85" cy="70" r="3" fill="#5f6b7a"/>
+    <circle cx="50.4" cy="99.3" r="4.5" fill="#c0392b" stroke="#fff" stroke-width="1.2"/>
+    <circle cx="114.6" cy="95.0" r="4.5" fill="#c0392b" stroke="#fff" stroke-width="1.2"/>
+    <!-- 7 regions at verified centroids -->
+    <text x="85" y="34" font-size="13" text-anchor="middle" fill="#2f5d8a" font-weight="700">1</text>
+    <text x="132" y="64" font-size="13" text-anchor="middle" fill="#2f5d8a" font-weight="700">2</text>
+    <text x="38" y="66" font-size="13" text-anchor="middle" fill="#2f5d8a" font-weight="700">3</text>
+    <text x="83" y="90" font-size="13" text-anchor="middle" fill="#2f5d8a" font-weight="700">4</text>
+    <text x="25" y="114" font-size="13" text-anchor="middle" fill="#c0392b" font-weight="700">5</text>
+    <text x="86" y="118" font-size="13" text-anchor="middle" fill="#c0392b" font-weight="700">6</text>
+    <text x="144" y="111" font-size="13" text-anchor="middle" fill="#c0392b" font-weight="700">7</text>
+    <text x="85" y="158" font-size="14" text-anchor="middle" fill="#c0392b" font-weight="700">n = 3 → R₃ = 4 + 3 = 7</text>
+  </g>
+  <text x="330" y="191" font-size="12" text-anchor="middle" fill="#5f6b7a">紅線 L₃ 與前 2 條線交於 2 個紅點，分成 3 段，各自把一個舊區域一分為二（多出區域 5、6、7）</text>
+</svg>
+
+
+<div class="box ex">
+  <span class="label">例題 14A（基本——等差遞迴數列）</span>
+  已知 $a_1=2$，且 $a_{n+1}=a_n+3$。求 $a_n$ 的一般項，並用數學歸納法證明。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>每次加 $3$，是等差數列，首項 $2$、公差 $3$，猜測 $a_n=3n-1$。<br>
+    <strong>檢查前幾項：</strong>$a_1=2$，$a_2=5$，$a_3=8$；公式 $3n-1$ 給出 $2,5,8$ ✓。<br>
+    <strong>證明：</strong><br>
+    (1) $n=1$：$3(1)-1=2=a_1$，成立。<br>
+    (2) 設 $a_k=3k-1$。由遞迴式，$a_{k+1}=a_k+3=(3k-1)+3=3k+2=3(k+1)-1$，成立。<br>
+    由 (1)、(2) 及數學歸納法，$a_n=3n-1$ 對所有正整數 $n$ 成立。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14B（逆向——給通項，檢驗遞迴式是否正確）</span>
+  某人宣稱數列 $a_n=2^n+n$ 滿足遞迴式 $a_{n+1}=2a_n-n$。請檢驗這個說法，並找出正確的遞迴式。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>把通項代入遞迴式兩邊，看等式是否成立。<br>
+    $$a_{n+1}=2^{n+1}+(n+1)=2^{n+1}+n+1,$$
+    $$2a_n-n=2(2^n+n)-n=2^{n+1}+2n-n=2^{n+1}+n.$$
+    兩者相差 $1$，所以這個說法<strong>不正確</strong>。<br>
+    <strong>檢查：</strong>取 $n=1$：$a_1=3$，$a_2=6$；而 $2a_1-1=5\ne 6$，反例成立。<br>
+    <strong>找正確的遞迴式：</strong>由上式知 $2a_n-n+1=2^{n+1}+n+1=a_{n+1}$，故 $a_{n+1}=2a_n-n+1$。<br>
+    <strong>逆向心得：</strong>通項與遞迴互相推導。若只給其中一個，就用「代入」的方式驗證另一個。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14C（應用——複利存款的遞迴）</span>
+  本金 $1000$ 元存入銀行，年利率 $10\%$，每年底把利息加入本金（複利）。設第 $n$ 年底的本利和為 $a_n$，$a_0=1000$。試寫出遞迴式，並用數學歸納法證明 $a_n=1000\cdot 1.1^n$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>第 $n+1$ 年底的金額 $=$ 第 $n$ 年底的金額 $\times 1.1$（本金加上 $10\%$ 利息），遞迴式為 $a_{n+1}=1.1\,a_n$。<br>
+    <strong>檢查：</strong>$a_1=1100$，$a_2=1210$；公式 $1000\cdot 1.1^1=1100$、$1000\cdot 1.1^2=1210$ ✓。<br>
+    <strong>證明：</strong><br>
+    (1) $n=0$：$1000\cdot 1.1^0=1000=a_0$，成立。<br>
+    (2) 設 $a_k=1000\cdot 1.1^k$。則 $a_{k+1}=1.1\,a_k=1.1\cdot 1000\cdot 1.1^k=1000\cdot 1.1^{k+1}$，成立。<br>
+    由數學歸納法，對所有非負整數 $n$，$a_n=1000\cdot 1.1^n$。<br>
+    <strong>應用說明：</strong>「每期乘以同一倍率」的遞迴式會產生等比數列，這是存款、人口成長等問題的基本模型。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14D（易錯陷阱——只看前兩項就下結論）</span>
+  已知數列前兩項為 $a_1=1$，$a_2=3$。甲猜 $a_n=2n-1$；乙猜 $b_n=\dfrac{n(n+1)}{2}$。兩人的猜測都符合前兩項。請說明只看前兩項為何無法判斷，並算出第三項來分辨。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>要區分兩個猜測，必須找出它們不同的地方。<br>
+    <ul>
+      <li>甲：$a_1=1$，$a_2=3$，$a_3=5$</li>
+      <li>乙：$b_1=1$，$b_2=3$，$b_3=6$</li>
+    </ul>
+    前兩項完全一樣，第三項不同。若題目給 $a_3=5$，則甲的猜測較可能正確；若給 $a_3=6$，則乙較可能正確。<br>
+    <strong>教訓：</strong>兩項「剛好對」並不代表規律找到了，通常要多算幾項，最後仍需用歸納法證明。這與例題 1A 的精神相同。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15A（逆向——由公式反推「新增的區域數」）</span>
+  例題 15 的結論為 $R_n=\dfrac{n^2+n+2}{2}$。試由此公式求出 $R_{n+1}-R_n$，並說明它與幾何上「第 $n+1$ 條直線新增的區域數」是否一致。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>逆向從公式出發，計算差值，看它是否等於每加一條線新增的區域數。<br>
+    $$\begin{aligned}
+    R_{n+1}-R_n &= \dfrac{(n+1)^2+(n+1)+2}{2}-\dfrac{n^2+n+2}{2} \\
+    &= \dfrac{(n^2+2n+1)+(n+1)+2-n^2-n-2}{2} \\
+    &= \dfrac{2n+2}{2} = n+1.
+    \end{aligned}$$
+    <strong>一致性：</strong>差值為 $n+1$，與幾何分析「第 $n+1$ 條線被切成 $n+1$ 段，新增 $n+1$ 個區域」完全一致。<br>
+    <strong>檢查：</strong>$R_3-R_2=7-4=3$ ✓（取 $n=2$ 時差值為 $n+1=3$）。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15B（基本——$n$ 條平行線分割平面）</span>
+  平面上畫 $n$ 條互相平行的直線（任兩線不重合）。設它們把平面分成 $R_n$ 個區域，用數學歸納法證明 $R_n=n+1$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>平行線沒有交點。第 $k+1$ 條線加入時，它不與任何舊線相交，只會整條切過一個舊區域。<br>
+    <strong>(1)</strong> $n=1$：$1$ 條直線分平面為 $2$ 區，$R_1=2=1+1$，成立。<br>
+    <strong>(2)</strong> 設 $n=k$ 時 $R_k=k+1$。加入第 $k+1$ 條線後，它與舊線沒有交點，所以只有 $1$ 段（整條線），恰好把一個舊區域一分為二，新增 $1$ 個區域。因此
+    $$R_{k+1}=R_k+1=(k+1)+1.$$
+    故 $n=k+1$ 時成立。由 (1)、(2) 及數學歸納法，$R_n=n+1$ 對所有正整數 $n$ 成立。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15C（易錯陷阱——平行或共點會改變遞迴）</span>
+  平面上有三條直線 $L_1,L_2,L_3$，其中 $L_1\parallel L_2$，而 $L_3$ 與它們都相交（交於兩個不同點）。這三條線把平面分成幾個區域？若直接套用例題 15 的公式 $R_3=\dfrac{3^2+3+2}{2}$，結果是否正確？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>例題 15 的遞迴 $R_{k+1}=R_k+(k+1)$ 假設「任兩線不平行，任三線不共點」。本題條件被破壞，要重新數交點。<br>
+    <strong>逐步計算：</strong>
+    <ul>
+      <li>$L_1,L_2$ 平行：兩條平行線把平面分成 $3$ 區。</li>
+      <li>$L_3$ 與 $L_1$、$L_2$ 各交於一點，共 $2$ 個交點，把 $L_3$ 切成 $3$ 段。每段切開一個舊區域，新增 $3$ 個區域。</li>
+      <li>總區域數 $R_3=3+3=6$。</li>
+    </ul>
+    公式給出 $\dfrac{9+3+2}{2}=7\ne 6$，所以<strong>直接套用不正確</strong>。<br>
+    <strong>要點：</strong>區域數的遞迴關係取決於「新線與舊線的交點數」。交點數 $=k$ 時新增 $k+1$ 區域，交點數較少時增加得較少。題目若沒有保證一般位置（任兩線不平行、任三線不共點），就不能用例題 15 的公式。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">常見錯誤　遞迴與幾何問題的四個陷阱</span>
+  <ul>
+    <li><strong>錯誤 A（只猜不證）：</strong>算出 $a_1,a_2,a_3$ 後直接寫「故 $a_n=\dots$」。<br>
+      <strong>怎麼避免：</strong>猜測之後一定要用歸納法證明，這是本節的兩段式流程。</li>
+    <li><strong>錯誤 B（歸納步驟沒用遞迴式）：</strong>證 $a_{k+1}$ 時直接寫出猜測的公式，沒有從 $a_{k+1}=f(a_k)$ 出發。<br>
+      <strong>怎麼避免：</strong>寫出「由遞迴式 $a_{k+1}=\dots$，代入歸納假設」，讓推導有依據。</li>
+    <li><strong>錯誤 C（幾何計數忘了交點）：</strong>以為新直線只增加 $1$ 個區域。<br>
+      <strong>怎麼避免：</strong>新線與舊線的交點會把它切成若干段，每一段各自切開一個舊區域。</li>
+    <li><strong>錯誤 D（$n$ 與 $k$ 混用）：</strong>歸納步驟中寫 $a_n=\dfrac{1}{2n-1}$，卻沒有把 $n$ 換成 $k+1$。<br>
+      <strong>怎麼避免：</strong>歸納步驟只使用 $k$ 與 $k+1$，不要留下 $n$。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 本節小結</span>
+  <ol>
+    <li>「先猜後證」：先算 $3\sim 4$ 項，觀察規律，寫出猜測，再用歸納法證明。</li>
+    <li>遞迴式 $a_{k+1}=f(a_k)$ 是歸納步驟的橋樑；把歸納假設代入它即可。</li>
+    <li>幾何計數的關鍵是「第 $k+1$ 個物件會新增幾個區域」，它通常取決於交點與段數。</li>
+    <li>逆向檢驗：用通項代入遞迴式，或由通項求差值，都能驗證猜測是否一致。</li>
+  </ol>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、進階視野：強數學歸納法與競賽經典技巧</h2>
+<p>課綱內標準的數學歸納法只用「前一張骨牌 $P(k)$」推倒「下一張骨牌 $P(k+1)$」。但在更進階的數列、數論與競賽問題中，有時只靠前一張骨牌不夠力，或是需要巧妙調整命題形式。下面這兩個延伸主題，會大大打開你對數學歸納法的視野！</p>
+
+<div class="box ext">
+  <span class="label">延伸　強數學歸納法（第二數學歸納法，Strong Mathematical Induction）</span>
+  想像一排特別重的骨牌：第 $k+1$ 張骨牌單靠第 $k$ 張撞不倒，但如果你把「<strong>前面已經倒下的全部骨牌 $P(n_0), P(n_0+1), \dots, P(k)$</strong>」的資訊一起拿來用，就能推倒 $P(k+1)$！<br>
+  <strong>定理敘述：</strong>若命題 $P(n)$ 滿足：
+  <ol>
+    <li><strong>基礎步驟：</strong>$P(n_0)$ 成立（若遞推過程會往回用到前兩項，則需驗證 $P(n_0)$ 與 $P(n_0+1)$ 兩張起點骨牌，以此類推）。</li>
+    <li><strong>強歸納步驟：</strong>假設對<strong>所有</strong>滿足 $n_0 \le m \le k$ 的整數 $m$，$P(m)$ 皆成立，由此可推導出 $P(k+1)$ 也成立。</li>
+  </ol>
+  則對所有整數 $n \ge n_0$，$P(n)$ 皆成立。<br>
+  <strong>為什麼它是對的？</strong>與一般數學歸納法一樣由<strong>良序原理</strong>保證：若失敗集合 $S$ 非空且最小失敗號碼是 $m$，那麼比 $m$ 小的<em>所有</em>號碼（從 $n_0$ 到 $m-1$）全都不在 $S$ 中，也就是<em>全部成立</em>！套用強歸納步驟立即推出 $P(m)$ 也必須成立，矛盾！<br>
+  <strong>經典應用：</strong>證明「任何大於 $1$ 的整數都能寫成有限個質數的乘積（算術基本定理的存在性）」時，若 $k+1$ 是合數，可寫成 $k+1 = ab$（其中 $2 \le a, b \le k$）。因為 $a, b$ 不見得等於 $k$，只能用強歸納假設說 $a, b$ 都可質因數分解，乘在一起即完成 $k+1$ 的分解！
+
+  <div class="box ex">
+    <span class="label">延伸例題 1（雙項遞迴數列）</span>
+    已知數列 $\langle a_n \rangle$ 滿足 $a_1 = 3$，$a_2 = 5$，且對所有正整數 $n \ge 1$，
+    $$a_{n+2} = 3a_{n+1} - 2a_n.$$
+    試猜測一般項 $a_n$，並用強數學歸納法證明你的猜測。
+    <details><summary>看詳解</summary><div>
+      <strong>觀察猜測：</strong>先多算幾項：$a_1 = 3 = 2^1+1$，$a_2 = 5 = 2^2+1$，$a_3 = 3(5)-2(3) = 9 = 2^3+1$，$a_4 = 3(9)-2(5) = 17 = 2^4+1$。猜測 $a_n = 2^n + 1$。<br>
+      <strong>為什麼要用強歸納？</strong>因為算 $a_{k+1}$ 需要用到 $a_k$ 與 $a_{k-1}$ 兩項！所以起點必須驗證 <strong>$n=1$ 與 $n=2$ 兩張骨牌</strong>，再從 $k \ge 2$ 開始往後推。<br><br>
+      <strong>證明：</strong><br>
+      (1) <strong>基礎步驟：</strong>
+      <ul>
+        <li>當 $n=1$ 時：$a_1 = 3 = 2^1+1$，成立。</li>
+        <li>當 $n=2$ 時：$a_2 = 5 = 2^2+1$，成立。</li>
+      </ul>
+      (2) <strong>強歸納步驟：</strong>設 $k \ge 2$，假設對所有滿足 $1 \le m \le k$ 的正整數 $m$，皆有 $a_m = 2^m + 1$。<br>
+      （特別地，因為 $k \ge 2$，所以 $k-1 \ge 1$，因此 $a_{k-1} = 2^{k-1}+1$ 與 $a_k = 2^k+1$ 同時成立！）<br>
+      當 $n=k+1$ 時，由遞迴式（將 $n$ 代為 $k-1$）得
+      $$\begin{aligned}
+      a_{k+1} &= 3a_k - 2a_{k-1} \\
+      &= 3(2^k + 1) - 2(2^{k-1} + 1) \qquad\text{（代入強歸納假設）} \\
+      &= 3\cdot 2^k + 3 - 2^k - 2 \\
+      &= 2\cdot 2^k + 1 \\
+      &= 2^{k+1} + 1.
+      \end{aligned}$$
+      故當 $n=k+1$ 時公式亦成立。<br>
+      由 (1)、(2) 根據強數學歸納法原理，對所有正整數 $n$，$a_n = 2^n+1$ 皆成立。
+    </div></details>
+  </div>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　加強歸納假設與組合幾何歸納（競賽入門技巧）</span>
+  <strong>一、奇妙的「加強歸納假設」（欲弱先強）：</strong><br>
+  回頭看例題 13！假如題目原本只要求你證明比較「弱」的不等式：
+  $$\dfrac{1}{1^2} + \dfrac{1}{2^2} + \dots + \dfrac{1}{n^2} \lt 2.$$
+  你試著直接用數學歸納法證明看看：假設 $n=k$ 時左式 $\lt 2$，那 $n=k+1$ 時只能得到左式 $\lt 2 + \dfrac{1}{(k+1)^2}$——它比 $2$ 大了一點點，根本沒辦法推回「$\lt 2$」，證明當場卡死！<br>
+  反直覺的解法是：<strong>把原本想證的命題故意改得「更強」</strong>，改成「$\lt 2 - \dfrac{1}{n}$」！為什麼更強的命題反而更好證？因為結論變嚴格的同時，你手上能用的<strong>歸納假設也同步變強了</strong>，多出的安全緩衝空間 $-\dfrac{1}{k}$ 剛好能吸收新增的 $+\dfrac{1}{(k+1)^2}$！<br><br>
+  <strong>二、組合幾何歸納（把大問題切成小問題）：</strong><br>
+  數學歸納法不只用來證代數式，還能做超漂亮的構造性幾何證明，下面這道 1954 年由數學家 Golomb 提出的「L 型骨牌覆蓋棋盤問題」是全球競賽與演算法教材的經典名題：
+
+  <div class="box ex">
+    <span class="label">延伸例題 2（L 型骨牌覆蓋 $2^n\times 2^n$ 缺一格棋盤）</span>
+    在一個 $2^n \times 2^n$ 的方格棋盤上，任意挖掉其中的 $1$ 個小方格。證明：對所有正整數 $n$，剩下的區域一定能用若干塊「由 3 個小方格組成的 L 型骨牌」完全不重疊地拼滿。
+    <details><summary>看詳解</summary><div>
+      <strong>想法：</strong>從 $2^k\times 2^k$ 放大到 $2^{k+1}\times 2^{k+1}$，棋盤面積變成原本的 $4$ 倍——沿著水平與垂直中線十字一刀，剛好切成 <strong>4 個 $2^k\times 2^k$ 的子棋盤</strong>！<br>
+      可是原本只有 $1$ 個缺口，只會落在這 4 個子棋盤中的「其中 $1$ 個」裡；另外 $3$ 個子棋盤是完整的，沒辦法套用「缺一格」的歸納假設！怎麼辦？<br>
+      <strong>神來一筆：</strong>在整個大棋盤正中央的交叉點，放上 <strong>1 塊 L 型骨牌</strong>，讓它的 3 個方格剛好蓋住「另外 3 個完整子棋盤」緊靠中心的那 $1$ 個角！這麼一來，4 個子棋盤現在<strong>每一個都剛好缺了 1 格</strong>，全部都能套用歸納假設一次拼滿！<br><br>
+      <strong>證明：</strong><br>
+      (1) 當 $n=1$ 時：棋盤是 $2\times 2$（共 $4$ 格），無論挖掉哪 $1$ 格，剩下的 $3$ 格形狀恰好就是一塊 L 型骨牌，直接用 $1$ 塊拼滿，成立。<br>
+      (2) 假設當 $n=k$（$k$ 為正整數）時命題成立，即「任何 $2^k\times 2^k$ 缺一格棋盤」皆可用 L 型骨牌完全覆蓋。<br>
+      當 $n=k+1$ 時，考慮任意一個被挖掉 $1$ 格的 $2^{k+1}\times 2^{k+1}$ 棋盤：
+      <ol>
+        <li>沿水平與垂直中線將它平分為四個 $2^k\times 2^k$ 的象限子棋盤。</li>
+        <li>原本被挖掉的那一格必落在其中某一個子棋盤（不妨設為左上象限）。此時左上象限已是一個「$2^k\times 2^k$ 缺一格棋盤」。</li>
+        <li>在棋盤正中央放上一塊 L 型骨牌，使其三個方格分別覆蓋其餘三個象限（右上、左下、右下）最靠近大棋盤中心的那一格。</li>
+        <li>把這塊中央 L 型骨牌占據的格子視為「已填滿的缺口」，則現在四個 $2^k\times 2^k$ 子棋盤<strong>各自都恰好缺了 1 格</strong>。</li>
+        <li>根據歸納假設，這四個子棋盤各自都能用 L 型骨牌完全覆蓋；再合上中央那一塊，整個 $2^{k+1}\times 2^{k+1}$ 缺一格棋盤即完全拼滿且不重疊！</li>
+      </ol>
+      故當 $n=k+1$ 時命題亦成立。<br>
+      由 (1)、(2) 根據數學歸納法原理，對所有正整數 $n$，命題皆成立。（順帶一提，這也同時幾何證明了 $4^n-1 = (2^n)^2-1$ 恆為 $3$ 的倍數——回頭看看例題 8，是不是超神奇！）
+    </div></details>
+  </div>
+
+  <svg width="620" height="202" viewBox="0 0 620 202" role="img" aria-label="4乘4缺一格棋盤以分治與數學歸納法拼滿L型骨牌的三步驟圖解">
+    <!-- Left board: 4x4 at (30, 22), cell=36 -->
+    <g>
+      <rect x="30" y="22" width="144" height="144" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+      <!-- Grid lines -->
+      <line x1="66" y1="22" x2="66" y2="166" stroke="#ccc" stroke-width="1"/>
+      <line x1="138" y1="22" x2="138" y2="166" stroke="#ccc" stroke-width="1"/>
+      <line x1="30" y1="58" x2="174" y2="58" stroke="#ccc" stroke-width="1"/>
+      <line x1="30" y1="130" x2="174" y2="130" stroke="#ccc" stroke-width="1"/>
+      <!-- Missing cell (0,1) -->
+      <rect x="66" y="22" width="36" height="36" fill="#1f2933"/>
+      <text x="84" y="45" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">缺</text>
+      <!-- Quadrant divider dashed red -->
+      <line x1="102" y1="18" x2="102" y2="170" stroke="#c0392b" stroke-width="2" stroke-dasharray="5,3"/>
+      <line x1="26" y1="94" x2="178" y2="94" stroke="#c0392b" stroke-width="2" stroke-dasharray="5,3"/>
+      <text x="102" y="188" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="700">① 十字切成 4 個 2×2</text>
+    </g>
+
+    <!-- Arrow 1 -->
+    <line x1="186" y1="94" x2="220" y2="94" stroke="#2f5d8a" stroke-width="2.2"/>
+    <polygon points="225,94 216,89 216,99" fill="#2f5d8a"/>
+
+    <!-- Middle board: 4x4 at (235, 22) -->
+    <g>
+      <rect x="235" y="22" width="144" height="144" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+      <line x1="271" y1="22" x2="271" y2="166" stroke="#ccc" stroke-width="1"/>
+      <line x1="343" y1="22" x2="343" y2="166" stroke="#ccc" stroke-width="1"/>
+      <line x1="235" y1="58" x2="379" y2="58" stroke="#ccc" stroke-width="1"/>
+      <line x1="235" y1="130" x2="379" y2="130" stroke="#ccc" stroke-width="1"/>
+      <!-- Missing cell (0,1) -->
+      <rect x="271" y="22" width="36" height="36" fill="#1f2933"/>
+      <!-- Center L-tromino -->
+      <polygon points="307,58 343,58 343,130 271,130 271,94 307,94" fill="#f2b866" stroke="#9a5b00" stroke-width="2"/>
+      <!-- Quadrant divider -->
+      <line x1="307" y1="18" x2="307" y2="170" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <line x1="231" y1="94" x2="383" y2="94" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <text x="307" y="188" font-size="13" text-anchor="middle" fill="#9a5b00" font-weight="700">② 中心放 1 塊 L 骨牌</text>
+    </g>
+
+    <!-- Arrow 2 -->
+    <line x1="391" y1="94" x2="425" y2="94" stroke="#2f5d8a" stroke-width="2.2"/>
+    <polygon points="430,94 421,89 421,99" fill="#2f5d8a"/>
+
+    <!-- Right board: complete tiling at (440, 22) -->
+    <g>
+      <rect x="440" y="22" width="144" height="144" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+      <!-- 5 L-trominoes -->
+      <polygon points="512,58 548,58 548,130 476,130 476,94 512,94" fill="#f2b866" stroke="#1f2933" stroke-width="1.8"/>
+      <polygon points="440,22 476,22 476,58 512,58 512,94 440,94" fill="#89b4d8" stroke="#1f2933" stroke-width="1.8"/>
+      <polygon points="512,22 584,22 584,94 548,94 548,58 512,58" fill="#8ec7a8" stroke="#1f2933" stroke-width="1.8"/>
+      <polygon points="440,94 476,94 476,130 512,130 512,166 440,166" fill="#b4a0d6" stroke="#1f2933" stroke-width="1.8"/>
+      <polygon points="548,94 584,94 584,166 512,166 512,130 548,130" fill="#e59a94" stroke="#1f2933" stroke-width="1.8"/>
+      <!-- Missing cell (0,1) -->
+      <rect x="476" y="22" width="36" height="36" fill="#1f2933"/>
+      <text x="512" y="188" font-size="13" text-anchor="middle" fill="#2c6e58" font-weight="700">③ 四象限各自歸納拼滿</text>
+    </g>
+  </svg>
+</div>
+
+
+<div class="box ex">
+  <span class="label">延伸例題 3（強歸納——費氏型數列的上界）</span>
+  數列 $a_1=1$，$a_2=2$，且 $a_{n+2}=a_{n+1}+a_n$。證明：對所有正整數 $n$，$a_n\le 2^{n-1}$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>算 $a_{k+1}$ 需要 $a_k$ 與 $a_{k-1}$ 兩項，所以要用強歸納，起點驗證 $n=1$ 與 $n=2$。<br>
+    <strong>(1) 基礎步驟：</strong>$a_1=1\le 2^0=1$ ✓；$a_2=2\le 2^1=2$ ✓。<br>
+    <strong>(2) 強歸納步驟：</strong>設 $k\ge 2$，且對所有 $1\le m\le k$ 皆有 $a_m\le 2^{m-1}$。特別地，$a_k\le 2^{k-1}$、$a_{k-1}\le 2^{k-2}$。<br>
+    當 $n=k+1$ 時，由遞迴式：
+    $$\begin{aligned}
+    a_{k+1}&=a_k+a_{k-1} \\
+    &\le 2^{k-1}+2^{k-2} &&\text{（代入強歸納假設）}\\
+    &=3\cdot 2^{k-2} \\
+    &\le 4\cdot 2^{k-2}=2^k=2^{(k+1)-1} &&\text{（因為 }3\le 4\text{）}.
+    \end{aligned}$$
+    故 $n=k+1$ 時成立。<br>
+    由 (1)、(2) 及強數學歸納法，對所有正整數 $n$，$a_n\le 2^{n-1}$ 成立。<br>
+    <strong>檢查：</strong>$a_3=3\le 4$，$a_4=5\le 8$，$a_5=8\le 16$ ✓。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">延伸例題 4（強歸納——質因數分解的存在性）</span>
+  證明：每個大於 $1$ 的整數 $n$，都可以寫成有限個質數的乘積（只有一個質數也算）。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>若 $n$ 是合數，它可以拆成兩個較小因數的乘積，而這兩個因數已由歸納假設處理。<br>
+    <strong>(1) 基礎步驟：</strong>$n=2$ 是質數，本身就是「一個質數的乘積」，成立。<br>
+    <strong>(2) 強歸納步驟：</strong>設 $m\gt 1$，且對所有滿足 $2\le j\lt m$ 的整數 $j$，$j$ 都可寫成質數的乘積。<br>
+    若 $m$ 是質數，結論直接成立。若 $m$ 是合數，則存在整數 $a,b$ 使得 $m=ab$，且 $1\lt a,b\lt m$，即 $2\le a,b\lt m$。由強歸納假設，$a$ 與 $b$ 都可寫成質數的乘積，相乘即得 $m$ 的質數分解。<br>
+    由 (1)、(2) 及強數學歸納法，每個大於 $1$ 的整數都可寫成質數的乘積。<br>
+    <strong>為什麼要用「強」歸納？</strong>因為 $a,b$ 一般不是 $m-1$，只用 $P(m-1)$ 無法得到 $P(a)$ 與 $P(b)$ 的資訊；強歸納假設讓我們能使用所有較小的數。
+  </div></details>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 本節小結</span>
+  <ol>
+    <li>強歸納的假設是「所有較小的值都成立」，適合二階以上遞迴，或能拆成較小因數的問題。</li>
+    <li>使用強歸納時，起點要驗證足夠多的值（二階遞迴要驗證 $n=1,2$）。</li>
+    <li>加強歸納假設（欲證弱，先證強）：改寫命題讓歸納假設更有力，但必須確認加強後的命題仍然成立。</li>
+    <li>組合幾何的歸納常用「分治」完成：把大問題切成若干個同型的小問題，再逐一用假設解決。</li>
+  </ol>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤與偽證明大剖析</span>
+  <ul>
+    <li><strong>錯誤 1：忘記驗證基礎步驟（$n=1$ 或 $n=n_0$）。</strong><br>
+      看看這個荒謬的「證明」：想要證明「$1+2+\dots+n = \dfrac{n(n+1)}{2} + 100$」。若假設 $n=k$ 成立，則 $n=k+1$ 時左式 $= \left(\dfrac{k(k+1)}{2}+100\right)+(k+1) = \dfrac{(k+1)(k+2)}{2}+100$，<strong>歸納步驟竟然百分之百正確！</strong>但整個公式大錯特錯，因為 $n=1$ 時 $1 \ne 101$，第一張骨牌根本沒倒！基礎步驟絕不可省。</li>
+    <li><strong>錯誤 2：循環論證（直接把 $n=k+1$ 的等式當成已知來移項）。</strong><br>
+      有些同學在證 $n=k+1$ 時，第一行就直接寫「$\dfrac{k(k+1)}{2}+(k+1) = \dfrac{(k+1)(k+2)}{2}$」，然後兩邊同乘 $2$、展開抵銷得到 $0=0$。這是<strong>倒果為因</strong>的錯誤寫法！正確做法是<strong>只從左式出發</strong>，單向推導出右式（或是寫「左式 $-$ 右式 $=$ …… $= 0$」）。</li>
+    <li><strong>錯誤 3：歸納步驟裡根本沒用到「歸納假設」。</strong><br>
+      例如證明 $1+2+\dots+n = \dfrac{n(n+1)}{2}$ 時，直接用等差級數公式寫出 $n=k+1$ 的結果，完全沒引用 $n=k$ 的假設——這雖然是對的等差證明，但並不是數學歸納法，考試要求用數學歸納法時會被扣分。</li>
+    <li><strong>錯誤 4：遞推時偷藏「$k$ 的範圍漏洞」——歷史名案「全世界的馬都是同一種顏色」！</strong><br>
+      <em>偽證明：</em>設 $P(n)$ 為「任意 $n$ 匹馬的顏色都相同」。① $n=1$ 時只有 $1$ 匹馬，顏色當然相同，成立！② 假設任意 $k$ 匹馬都同色；今任取 $k+1$ 匹馬排成一列，編號 $1,2,\dots,k+1$。前 $k$ 匹馬（$1$ 到 $k$ 號）由假設同色，後 $k$ 匹馬（$2$ 到 $k+1$ 號）由假設也同色；因為這兩群馬都包含中間的馬（$2$ 到 $k$ 號），所以所有 $k+1$ 匹馬都同色！故全世界的馬都同色！？<br>
+      <em>破案關鍵：</em>檢查 <strong>$k=1 \Rightarrow k+1=2$</strong> 這一步！當 $k=1$ 時，前 $1$ 匹馬是 $\{1\}$，後 $1$ 匹馬是 $\{2\}$，<strong>中間根本沒有重疊的馬！</strong>這個歸納步驟實際上只在 $k \ge 2$ 時才成立，骨牌鏈在「第 1 張撞第 2 張」這一步就斷裂了！</li>
+    <li><strong>錯誤 5：起始值 $n_0$ 找錯，或推導時忘記檢驗 $k \ge n_0$。</strong><br>
+      例如要證 $2^n \gt  n^2$，看到 $n=1$ 時 $2^1 \gt  1^2$ 成立就開心從 $n=1$ 開始推，沒發現後面 $2k^2 \gt  (k+1)^2$ 在 $k=1, 2$ 時都不成立！正確做法是確認基礎步驟與歸納步驟的條件在同一個 $n_0$ 上完整銜接。</li>
+    <li><strong>錯誤 6：強歸納（二階遞迴）只驗 $n=1$、漏驗 $n=2$。</strong><br>
+      只要 $P(k+1)$ 的證明同時用到了 $P(k)$ 與 $P(k-1)$，就一定要確認 $k-1 \ge 1$（即 $k \ge 2$），因此起點必須把 $n=1$ 和 $n=2$ <strong>兩張骨牌都驗證完畢</strong>。</li>
+  </ul>
+</div>
+
+<!-- ===================== 八 ===================== -->
+<h2>八、隨堂練習</h2>
+<ol class="practice">
+  <li>判斷命題「對所有正整數 $n$，$n^2+n+17$ 恆為質數」是否成立？若不成立，找出使它成為合數的最小正整數 $n$。<div class="answer-space"></div></li>
+  <li>用數學歸納法證明：對所有正整數 $n$，$2+4+6+\dots+2n = n(n+1)$。<div class="answer-space"></div></li>
+  <li>用數學歸納法證明：對所有正整數 $n$，$\dfrac{1}{1\cdot 2}+\dfrac{1}{2\cdot 3}+\dots+\dfrac{1}{n(n+1)} = \dfrac{n}{n+1}$。<div class="answer-space"></div></li>
+  <li>用數學歸納法證明立方和公式：對所有正整數 $n$，$1^3+2^3+3^3+\dots+n^3 = \left[\dfrac{n(n+1)}{2}\right]^2$。<div class="answer-space"></div></li>
+  <li>用數學歸納法證明：對所有正整數 $n$，$5^n - 1$ 恆為 $4$ 的倍數。<div class="answer-space"></div></li>
+  <li>用數學歸納法證明：對所有正整數 $n$，$n^3 - n$ 恆為 $3$ 的倍數。<div class="answer-space"></div></li>
+  <li>找出使不等式 $2^n \gt  2n+1$ 成立的最小正整數 $n_0$，並用數學歸納法證明：對所有整數 $n \ge n_0$，此不等式皆成立。<div class="answer-space"></div></li>
+  <li>已知數列 $\langle a_n \rangle$ 滿足 $a_1 = 2$，且對所有正整數 $n$，$a_{n+1} = 2a_n - 1$。試求 $a_2, a_3, a_4$，猜測一般項 $a_n$ 並以數學歸納法證明。<div class="answer-space"></div></li>
+  <li>用數學歸納法證明：對所有正整數 $n$，$4^n+2$ 恆為 $3$ 的倍數。<div class="answer-space"></div></li>
+  <li>用數學歸納法證明：對所有正整數 $n$，$3^n \ge 2n+1$。<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案與關鍵步驟</summary><div>
+  <strong>1.</strong> <strong>不成立</strong>，最小反例為 $n=16$。<br>
+  說明：當 $n=1,2,\dots,15$ 時，$n^2+n+17$ 依序為 $19,23,29,37,47,59,73,89,107,127,149,173,199,227,257$（全為質數）；但當 $n=16$ 時，$16^2+16+17 = 16(17)+17 = 17^2 = 289$ 為合數。<br><br>
+
+  <strong>2.</strong> ① $n=1$：左 $=2$，右 $=1\cdot 2=2$，成立。<br>
+  ② 設 $n=k$ 成立，即 $2+4+\dots+2k = k(k+1)$。當 $n=k+1$ 時，左 $= k(k+1) + 2(k+1) = (k+1)(k+2) =$ 右。由數學歸納法得證。<br><br>
+
+  <strong>3.</strong> ① $n=1$：左 $=\dfrac{1}{1\cdot 2}=\dfrac{1}{2}$，右 $=\dfrac{1}{1+1}=\dfrac{1}{2}$，成立。<br>
+  ② 設 $n=k$ 成立。當 $n=k+1$ 時，左 $= \dfrac{k}{k+1}+\dfrac{1}{(k+1)(k+2)} = \dfrac{k(k+2)+1}{(k+1)(k+2)} = \dfrac{(k+1)^2}{(k+1)(k+2)} = \dfrac{k+1}{k+2} =$ 右。得證。<br><br>
+
+  <strong>4.</strong> ① $n=1$：左 $=1^3=1$，右 $=\left(\dfrac{1\cdot 2}{2}\right)^2=1$，成立。<br>
+  ② 設 $n=k$ 成立。當 $n=k+1$ 時，
+  $$\text{左} = \dfrac{k^2(k+1)^2}{4} + (k+1)^3 = \dfrac{(k+1)^2\bigl(k^2+4(k+1)\bigr)}{4} = \dfrac{(k+1)^2(k+2)^2}{4} = \left[\dfrac{(k+1)(k+2)}{2}\right]^2 = \text{右}.$$
+  由數學歸納法得證。<br><br>
+
+  <strong>5.</strong> ① $n=1$：$5^1-1=4=4\times 1$，成立。<br>
+  ② 設 $n=k$ 時 $5^k-1=4q$（$q\in\mathbb{Z}$）。當 $n=k+1$ 時，$5^{k+1}-1 = 5\cdot 5^k - 1 = 5(5^k-1) + 4 = 5(4q) + 4 = 4(5q+1)$，為 $4$ 的倍數。得證。<br><br>
+
+  <strong>6.</strong> ① $n=1$：$1^3-1=0=3\times 0$，為 $3$ 的倍數，成立。<br>
+  ② 設 $n=k$ 時 $k^3-k=3q$（$q\in\mathbb{Z}$）。當 $n=k+1$ 時，$(k+1)^3-(k+1) = (k^3+3k^2+3k+1)-(k+1) = (k^3-k) + 3(k^2+k) = 3q + 3(k^2+k) = 3(q+k^2+k)$，為 $3$ 的倍數。得證。<br><br>
+
+  <strong>7.</strong> 最小正整數為 <strong>$n_0 = 3$</strong>（驗算：$n=1\Rightarrow 2\not\gt 3$；$n=2\Rightarrow 4\not\gt 5$；$n=3\Rightarrow 8\gt 7$ ✔）。<br>
+  證明：① $n=3$：$2^3=8 \gt  7=2(3)+1$，成立。<br>
+  ② 設 $n=k$（$k\ge 3$）時 $2^k \gt  2k+1$。當 $n=k+1$ 時，
+  $$2^{k+1} = 2\cdot 2^k \gt  2(2k+1) = 4k+2 = (2k+3) + (2k-1) \gt  2k+3 = 2(k+1)+1$$
+  （因 $k\ge 3 \implies 2k-1 \ge 5 \gt  0$）。由數學歸納法得證。<br><br>
+
+  <strong>8.</strong> $a_2 = 2(2)-1 = 3$，$a_3 = 2(3)-1 = 5$，$a_4 = 2(5)-1 = 9$。猜測 <strong>$a_n = 2^{n-1}+1$</strong>。<br>
+  證明：① $n=1$：$a_1 = 2 = 2^0+1$，成立。<br>
+  ② 設 $n=k$ 時 $a_k = 2^{k-1}+1$。當 $n=k+1$ 時，$a_{k+1} = 2a_k - 1 = 2(2^{k-1}+1)-1 = 2^k + 2 - 1 = 2^k + 1 = 2^{(k+1)-1}+1$。由數學歸納法得證。<br><br>
+
+  <strong>9.</strong> ① $n=1$：$4+2=6=3\times 2$，成立。<br>
+  ② 設 $n=k$ 時 $4^k+2=3q$（$q\in\mathbb{Z}$）。當 $n=k+1$ 時，$4^{k+1}+2 = 4(4^k+2)-6 = 4(3q)-6 = 3(4q-2)$，為 $3$ 的倍數。得證。<br><br>
+
+  <strong>10.</strong> ① $n=1$：左 $=3$，右 $=2(1)+1=3$，成立。<br>
+  ② 設 $n=k$ 時 $3^k\ge 2k+1$。當 $n=k+1$ 時，$3^{k+1}=3\cdot 3^k\ge 3(2k+1)=6k+3=2(k+1)+1+4k$。因 $4k\ge 0$，故 $3^{k+1}\ge 2(k+1)+1$。得證。
+</div></details>
+
+<!-- ===================== 九 ===================== -->
+<h2>九、課後習題</h2>
+<p><strong>基礎題</strong></p>
+<ol class="practice">
+  <li>用數學歸納法證明：對所有正整數 $n$，$1\cdot 3 + 2\cdot 4 + 3\cdot 5 + \dots + n(n+2) = \dfrac{n(n+1)(2n+7)}{6}$。</li>
+  <li>用數學歸納法證明：對所有正整數 $n$，$1\cdot 2^0 + 2\cdot 2^1 + 3\cdot 2^2 + \dots + n\cdot 2^{n-1} = (n-1)\cdot 2^n + 1$。</li>
+  <li>用數學歸納法證明：對所有正整數 $n$，$7^n - 2^n$ 恆為 $5$ 的倍數。</li>
+  <li>用數學歸納法證明：對所有整數 $n \ge 4$，$n! \gt  2^n$。</li>
+  <li>用數學歸納法證明：對所有正整數 $n$，$n^3+2n$ 恆為 $3$ 的倍數。</li>
+  <li>用數學歸納法證明：對所有正整數 $n$，$1+2+2^2+\dots+2^{n-1}=2^n-1$。</li>
+  <li>用數學歸納法證明：對所有正整數 $n$，$2^n \gt  n$。</li>
+  <li>用數學歸納法證明：對所有正整數 $n$，$6^n-1$ 恆為 $5$ 的倍數。</li>
+</ol>
+<p><strong>進階題</strong></p>
+<ol class="practice" start="9">
+  <li>用數學歸納法證明：對所有正整數 $n$，$\dfrac{1}{1\cdot 3}+\dfrac{1}{3\cdot 5}+\dots+\dfrac{1}{(2n-1)(2n+1)} = \dfrac{n}{2n+1}$。</li>
+  <li>用數學歸納法證明：對所有正整數 $n$，$11^{n+2} + 12^{2n+1}$ 恆為 $133$ 的倍數。</li>
+  <li>用數學歸納法證明：對所有正整數 $n$，$\dfrac{1}{\sqrt{1}}+\dfrac{1}{\sqrt{2}}+\dfrac{1}{\sqrt{3}}+\dots+\dfrac{1}{\sqrt{n}} \ge \sqrt{n}$。</li>
+  <li>已知數列 $\langle a_n \rangle$ 的前 $n$ 項和 $S_n = a_1+a_2+\dots+a_n$ 對所有正整數 $n$ 皆滿足 $S_n = 2 - a_n$。試求 $a_1, a_2, a_3, a_4$，猜測一般項 $a_n$ 並用數學歸納法證明。</li>
+  <li>已知 $a_1=1$，$a_{n+1}=\dfrac{2a_n}{a_n+2}$。試算出 $a_2,a_3,a_4$，猜測 $a_n$ 的公式，並用數學歸納法證明。</li>
+  <li>用數學歸納法證明：對所有正整數 $n$，$\dfrac{1}{2}+\dfrac{2}{2^2}+\dfrac{3}{2^3}+\dots+\dfrac{n}{2^n} = 2-\dfrac{n+2}{2^n}$。</li>
+  <li>用數學歸納法證明：對所有正整數 $n$，$1\cdot 2\cdot 3+2\cdot 3\cdot 4+\dots+n(n+1)(n+2) = \dfrac{n(n+1)(n+2)(n+3)}{4}$。</li>
+  <li>已知 $a_1=1$，$a_{n+1}=a_n+\dfrac{1}{n(n+1)}$。試猜測 $a_n$ 的公式，並用數學歸納法證明。</li>
+</ol>
+<p><strong>挑戰題</strong></p>
+<ol class="practice" start="17">
+  <li>用數學歸納法證明：對所有整數 $n \ge 2$，$\dfrac{1}{n+1}+\dfrac{1}{n+2}+\dots+\dfrac{1}{2n} \gt  \dfrac{13}{24}$。</li>
+  <li>用數學歸納法證明：凸 $n$ 邊形（$n \ge 3$）的對角線總條數為 $\dfrac{n(n-3)}{2}$ 條。</li>
+  <li>（強數學歸納法）某郵局只販售 $3$ 元與 $5$ 元兩種面額的郵票。證明：對所有整數 $n \ge 8$，價值 $n$ 元的郵資都可以剛好只用 $3$ 元與 $5$ 元郵票湊出來。</li>
+  <li>（加強歸納假設）設 $a_n = \dfrac{1}{2}\cdot\dfrac{3}{4}\cdot\dfrac{5}{6}\cdots\dfrac{2n-1}{2n}$。證明：對所有正整數 $n$，$a_n \le \dfrac{1}{\sqrt{3n+1}}$。</li>
+</ol>
+<details><summary>課後習題答案與關鍵步驟</summary><div>
+  <strong>1.</strong> ① $n=1$：左 $=1\cdot 3=3$，右 $=\dfrac{1\cdot 2\cdot 9}{6}=3$，成立。<br>
+  ② 設 $n=k$ 成立。$n=k+1$ 時，
+  $$\text{左} = \dfrac{k(k+1)(2k+7)}{6} + (k+1)(k+3) = \dfrac{(k+1)\bigl[k(2k+7)+6(k+3)\bigr]}{6} = \dfrac{(k+1)(2k^2+13k+18)}{6} = \dfrac{(k+1)(k+2)(2k+9)}{6} = \text{右}.$$
+  （$2k^2+13k+18=(k+2)(2k+9)$；右式中 $n=k+1$ 時的 $2(k+1)+7=2k+9$。）得證。<br><br>
+
+  <strong>2.</strong> ① $n=1$：左 $=1\cdot 2^0=1$，右 $=(1-1)\cdot 2^1+1=1$，成立。<br>
+  ② 設 $n=k$ 成立。$n=k+1$ 時，左 $= \bigl[(k-1)\cdot 2^k + 1\bigr] + (k+1)\cdot 2^k = 2k\cdot 2^k + 1 = k\cdot 2^{k+1} + 1 = \bigl((k+1)-1\bigr)\cdot 2^{k+1} + 1 =$ 右。得證。<br><br>
+
+  <strong>3.</strong> ① $n=1$：$7^1-2^1=5$，為 $5$ 的倍數，成立。<br>
+  ② 設 $n=k$ 時 $7^k-2^k=5q$（$q\in\mathbb{Z}$）。$n=k+1$ 時，$7^{k+1}-2^{k+1} = 7\cdot 7^k - 2\cdot 2^k = 7(7^k-2^k) + 5\cdot 2^k = 7(5q) + 5\cdot 2^k = 5(7q+2^k)$，為 $5$ 的倍數。得證。<br><br>
+
+  <strong>4.</strong> ① $n=4$：左 $=4!=24$，右 $=2^4=16$，$24\gt 16$，成立。<br>
+  ② 設 $n=k$（$k\ge 4$）時 $k! \gt  2^k$。$n=k+1$ 時，$(k+1)! = (k+1)\cdot k! \gt  (k+1)\cdot 2^k \gt  2\cdot 2^k = 2^{k+1}$（因 $k\ge 4 \implies k+1 \ge 5 \gt  2$）。得證。<br><br>
+
+  <strong>5.</strong> ① $n=1$：$1^3+2\cdot 1=3=3\times 1$，成立。<br>
+  ② 設 $n=k$ 時 $k^3+2k=3q$。$n=k+1$ 時，$(k+1)^3+2(k+1) = (k^3+2k)+3k^2+3k+3 = 3q+3(k^2+k+1) = 3(q+k^2+k+1)$，為 $3$ 的倍數。得證。<br><br>
+
+  <strong>6.</strong> ① $n=1$：左 $=1$，右 $=2^1-1=1$，成立。<br>
+  ② 設 $n=k$ 時 $1+2+\dots+2^{k-1}=2^k-1$。$n=k+1$ 時，左 $=(2^k-1)+2^k=2^{k+1}-1=$ 右。得證。<br><br>
+
+  <strong>7.</strong> ① $n=1$：$2\gt 1$，成立。<br>
+  ② 設 $n=k$ 時 $2^k\gt k$。$n=k+1$ 時，$2^{k+1}=2\cdot 2^k\gt 2k\ge k+1$（因 $k\ge 1$），故 $2^{k+1}\gt k+1$。得證。<br><br>
+
+  <strong>8.</strong> ① $n=1$：$6-1=5$，成立。<br>
+  ② 設 $n=k$ 時 $6^k-1=5q$。$n=k+1$ 時，$6^{k+1}-1=6(6^k-1)+5=30q+5=5(6q+1)$，為 $5$ 的倍數。得證。<br><br>
+
+  <strong>9.</strong> ① $n=1$：左 $=\dfrac{1}{3}$，右 $=\dfrac{1}{2+1}=\dfrac{1}{3}$，成立。<br>
+  ② 設 $n=k$ 成立。$n=k+1$ 時，左 $= \dfrac{k}{2k+1} + \dfrac{1}{(2k+1)(2k+3)} = \dfrac{k(2k+3)+1}{(2k+1)(2k+3)} = \dfrac{(2k+1)(k+1)}{(2k+1)(2k+3)} = \dfrac{k+1}{2(k+1)+1} = $ 右。得證。<br><br>
+
+  <strong>10.</strong> ① $n=1$：$11^3+12^3 = 1331+1728 = 3059 = 133\times 23$，成立。<br>
+  ② 設 $n=k$ 時 $11^{k+2}+12^{2k+1} = 133q$。$n=k+1$ 時，$11^{k+3}+12^{2k+3} = 11\bigl(11^{k+2}+12^{2k+1}\bigr) + (144-11)\cdot 12^{2k+1} = 133\bigl(11q+12^{2k+1}\bigr)$，為 $133$ 的倍數。得證。（關鍵在於看出 $144-11=133$。）<br><br>
+
+  <strong>11.</strong> ① $n=1$：左 $=\dfrac{1}{\sqrt{1}}=1$，右 $=\sqrt{1}=1$，成立。<br>
+  ② 設 $n=k$ 成立。$n=k+1$ 時，
+  $$\text{左} \ge \sqrt{k} + \dfrac{1}{\sqrt{k+1}} = \dfrac{\sqrt{k(k+1)} + 1}{\sqrt{k+1}} \gt  \dfrac{\sqrt{k\cdot k} + 1}{\sqrt{k+1}} = \dfrac{k+1}{\sqrt{k+1}} = \sqrt{k+1}.$$
+  故 $n=k+1$ 時亦成立。得證。<br><br>
+
+  <strong>12.</strong> 由 $S_n = 2-a_n$ 逐項求解：
+  <ul>
+    <li>$n=1$：$a_1 = S_1 = 2-a_1 \implies a_1=1$；</li>
+    <li>$n=2$：$1+a_2 = 2-a_2 \implies a_2=\dfrac{1}{2}$；</li>
+    <li>$n=3$：$1+\dfrac{1}{2}+a_3 = 2-a_3 \implies a_3=\dfrac{1}{4}$；</li>
+    <li>$n=4$：$1+\dfrac{1}{2}+\dfrac{1}{4}+a_4 = 2-a_4 \implies a_4=\dfrac{1}{8}$。</li>
+  </ul>
+  猜測 <strong>$a_n = \dfrac{1}{2^{n-1}}$</strong>。證明：由 $S_{k+1}=S_k+a_{k+1}$ 與 $S_{k+1}=2-a_{k+1}$、$S_k=2-a_k$，得 $(2-a_k)+a_{k+1}=2-a_{k+1}$，即 $a_{k+1}=\dfrac{1}{2}a_k$。① $n=1$：$a_1=1$，成立。② 設 $a_k=\dfrac{1}{2^{k-1}}$，則 $a_{k+1}=\dfrac{1}{2}a_k=\dfrac{1}{2^k}=\dfrac{1}{2^{(k+1)-1}}$，成立。得證。<br><br>
+
+  <strong>13.</strong> 計算：$a_2=\dfrac{2}{3}$，$a_3=\dfrac{1}{2}$，$a_4=\dfrac{2}{5}$。猜測 <strong>$a_n=\dfrac{2}{n+1}$</strong>。<br>
+  ① $n=1$：$\dfrac{2}{2}=1=a_1$，成立。<br>
+  ② 設 $a_k=\dfrac{2}{k+1}$。則 $a_{k+1}=\dfrac{2a_k}{a_k+2}=\dfrac{\frac{4}{k+1}}{\frac{2}{k+1}+2}=\dfrac{4}{2+2(k+1)}=\dfrac{4}{2k+4}=\dfrac{2}{k+2}=\dfrac{2}{(k+1)+1}$。得證。<br><br>
+
+  <strong>14.</strong> ① $n=1$：左 $=\dfrac{1}{2}$，右 $=2-\dfrac{3}{2}=\dfrac{1}{2}$，成立。<br>
+  ② 設 $n=k$ 時成立。$n=k+1$ 時，左 $=\left[2-\dfrac{k+2}{2^k}\right]+\dfrac{k+1}{2^{k+1}} = 2-\dfrac{2(k+2)-(k+1)}{2^{k+1}} = 2-\dfrac{k+3}{2^{k+1}}=2-\dfrac{(k+1)+2}{2^{k+1}}=$ 右。得證。<br><br>
+
+  <strong>15.</strong> ① $n=1$：左 $=6$，右 $=\dfrac{1\cdot 2\cdot 3\cdot 4}{4}=6$，成立。<br>
+  ② 設 $n=k$ 成立。$n=k+1$ 時，左 $=\dfrac{k(k+1)(k+2)(k+3)}{4}+(k+1)(k+2)(k+3) = (k+1)(k+2)(k+3)\left(\dfrac{k}{4}+1\right) = \dfrac{(k+1)(k+2)(k+3)(k+4)}{4}=$ 右。得證。<br><br>
+
+  <strong>16.</strong> 計算得 $a_2=\dfrac{3}{2}$，$a_3=\dfrac{5}{3}$，猜測 <strong>$a_n=2-\dfrac{1}{n}$</strong>。<br>
+  ① $n=1$：$2-1=1=a_1$，成立。<br>
+  ② 設 $a_k=2-\dfrac{1}{k}$。則 $a_{k+1}=a_k+\dfrac{1}{k(k+1)}=2-\dfrac{1}{k}+\left(\dfrac{1}{k}-\dfrac{1}{k+1}\right)=2-\dfrac{1}{k+1}$。得證。<br><br>
+
+  <strong>17.</strong> 記左式為 $L_n = \dfrac{1}{n+1}+\dfrac{1}{n+2}+\dots+\dfrac{1}{2n}$。<br>
+  ① $n=2$：$L_2 = \dfrac{1}{3}+\dfrac{1}{4} = \dfrac{7}{12} = \dfrac{14}{24} \gt  \dfrac{13}{24}$，成立。<br>
+  ② 設 $n=k$（$k\ge 2$）時 $L_k \gt  \dfrac{13}{24}$。當 $n=k+1$ 時（仿照例題 7 比較頭尾變化）：
+  $$\begin{aligned}
+  L_{k+1} &= L_k - \dfrac{1}{k+1} + \dfrac{1}{2k+1} + \dfrac{1}{2k+2} \\
+  &= L_k + \left(\dfrac{1}{2k+1} - \dfrac{1}{2k+2}\right) \\
+  &= L_k + \dfrac{1}{(2k+1)(2k+2)} \gt  L_k \gt  \dfrac{13}{24}.
+  \end{aligned}$$
+  故 $n=k+1$ 時亦成立。得證。<br><br>
+
+  <strong>18.</strong> 設凸 $n$ 邊形的對角線條數為 $D_n$。<br>
+  ① $n=3$：三角形沒有對角線，$D_3=0$；公式 $\dfrac{3(3-3)}{2}=0$，成立。<br>
+  ② 設 $n=k$（$k\ge 3$）時 $D_k = \dfrac{k(k-3)}{2}$。在凸 $(k+1)$ 邊形 $A_1A_2\dots A_kA_{k+1}$ 中，去掉頂點 $A_{k+1}$ 即得凸 $k$ 邊形，已有 $D_k$ 條對角線。放回 $A_{k+1}$ 時新增的對角線有兩類：邊 $\overline{A_1A_k}$ 變成 $1$ 條新對角線；從 $A_{k+1}$ 連往 $A_2,\dots,A_{k-1}$ 共 $(k-2)$ 條。合計新增 $k-1$ 條，故
+  $$D_{k+1} = D_k + (k-1) = \dfrac{k^2-k-2}{2} = \dfrac{(k+1)\bigl((k+1)-3\bigr)}{2}.$$
+  由數學歸納法得證。<br><br>
+
+  <strong>19.</strong> <strong>想法：</strong>因為要用「往回扣 $3$ 元（再多貼一張 $3$ 元郵票）」的方式遞推，所以需要連續驗證 <strong>$3$ 張起點骨牌</strong>：$n=8, 9, 10$。<br>
+  ① 基礎步驟：$8=3+5$；$9=3+3+3$；$10=5+5$，皆成立。<br>
+  ② 強歸納步驟：設 $k\ge 10$，假設對所有滿足 $8\le m\le k$ 的整數 $m$，$m$ 元郵資皆可用 $3$ 元與 $5$ 元郵票湊出。考慮 $k+1$ 元：因為 $k\ge 10$，所以 $8\le k-2\le k$，由強歸納假設，$k-2$ 元可以湊出；再多貼 $1$ 張 $3$ 元郵票，總金額為 $(k-2)+3=k+1$ 元。<br>
+  由 ①、② 根據強數學歸納法原理，對所有整數 $n\ge 8$，命題皆成立。<br><br>
+
+  <strong>20.</strong> ① $n=1$：左 $= a_1 = \dfrac{1}{2}$，右 $= \dfrac{1}{\sqrt{3(1)+1}} = \dfrac{1}{2}$，等號成立，故「$\le$」成立。<br>
+  ② 設 $n=k$（$k\ge 1$）時 $a_k \le \dfrac{1}{\sqrt{3k+1}}$。當 $n=k+1$ 時，$a_{k+1} = a_k \cdot \dfrac{2k+1}{2k+2} \le \dfrac{1}{\sqrt{3k+1}} \cdot \dfrac{2k+1}{2k+2}$。橋樑為 $\dfrac{2k+1}{(2k+2)\sqrt{3k+1}}$，要證它不超過 $\dfrac{1}{\sqrt{3k+4}}$。兩邊皆為正數，比較平方後交叉相乘：
+  $$\begin{aligned}
+  (2k+2)^2(3k+1) - (2k+1)^2(3k+4)
+  &= (4k^2+8k+4)(3k+1) - (4k^2+4k+1)(3k+4) \\
+  &= (12k^3+28k^2+20k+4) - (12k^3+28k^2+19k+4) \\
+  &= k \gt  0.
+  \end{aligned}$$
+  因此 $(2k+1)^2(3k+4) \lt (2k+2)^2(3k+1)$，開正平方根並移項得 $\dfrac{2k+1}{(2k+2)\sqrt{3k+1}} \lt \dfrac{1}{\sqrt{3k+4}}$。結合前式得 $a_{k+1}\lt \dfrac{1}{\sqrt{3(k+1)+1}}$，故 $n=k+1$ 時亦成立。由數學歸納法得證。
+</div></details>
+
+<!-- ===================== 十 ===================== -->
+<h2>十、題型整理</h2>
+<p>下表依「看到題目時的判斷線索」整理本課常考題型。每型列出判斷線索、解題步驟與對應例題（隨堂與課後題號也一併標示），考前可逐型複習。</p>
+<div class="box tip">
+  <span class="label">📌 本課常考題型總表</span>
+  <table>
+    <thead>
+      <tr>
+        <th>題型</th>
+        <th>判斷線索</th>
+        <th>解題步驟</th>
+        <th>對應例題與練習</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>一、反例與猜想檢驗</strong></td>
+        <td>題目說「對所有正整數」，但只給了幾個例子或一個猜想</td>
+        <td>① 先代入小的 $n$ 找反例；② 找不到反例時，算幾項猜公式，再以歸納法證明；③ 找到反例就直接否定。</td>
+        <td>例題 1、1A、1B、1C；隨堂第 1 題</td>
+      </tr>
+      <tr>
+        <td><strong>二、等式與級數和</strong></td>
+        <td>含 $\sum$、連續加項、階乘、等比、平方和、分數裂項</td>
+        <td>① 寫出 $P(k)$ 與 $P(k+1)$；② 找出 $n=k+1$ 比 $n=k$ 多的那一項；③ 代入歸納假設，通分或提公因式化簡到目標右式。</td>
+        <td>例題 3、3A、3D、4、5、6、6A、7、7A；隨堂第 2～4 題；課後第 1、2、9、14、15 題</td>
+      </tr>
+      <tr>
+        <td><strong>三、整除與倍數</strong></td>
+        <td>「證明 … 是 $d$ 的倍數」；指數型 $a^n\pm b^n$；多項式型 $n^m\pm n$</td>
+        <td>① 指數型：拆項配出 $f(k)$ 的常數倍，餘項再檢查；② 多項式型：算差值 $f(k+1)-f(k)$ 並展開；③ 結論寫成「$d\times$整數」。</td>
+        <td>例題 8、8A、8B、8C、8D、9、10；隨堂第 5、6、9 題；課後第 3、5、8、10 題</td>
+      </tr>
+      <tr>
+        <td><strong>四、不等式</strong></td>
+        <td>含 $\gt$、$\lt$、$\ge$、$\le$；或指數與多項式比大小</td>
+        <td>① 列表找起點 $n_0$；② 寫出歸納假設與橋樑 $M$；③ 證明 $M$ 與目標的大小關係；④ 結語寫明 $n\ge n_0$。</td>
+        <td>例題 11、11A、11B、11C、12、13、13A；隨堂第 7、10 題；課後第 4、7、11 題</td>
+      </tr>
+      <tr>
+        <td><strong>五、遞迴數列</strong></td>
+        <td>給出 $a_{n+1}=f(a_n)$ 或 $a_{n+2}=\dots$，要求一般項</td>
+        <td>① 算前 $3\sim 4$ 項；② 猜通項；③ 以 $a_{k+1}=f(a_k)$ 代入歸納假設；④ 二階遞迴改用強歸納。</td>
+        <td>例題 14、14A、14B、14C、14D、延伸例題 1、延伸例題 3；隨堂第 8 題；課後第 12、13、16 題</td>
+      </tr>
+      <tr>
+        <td><strong>六、幾何計數</strong></td>
+        <td>直線、圓、多邊形的分割或對角線數目</td>
+        <td>① 找出「加入第 $k+1$ 個物件」新增的區域或對象數；② 分析交點與段數；③ 寫出 $R_{k+1}=R_k+(\text{新增數})$ 並歸納。</td>
+        <td>例題 15、15A、15B、15C、延伸例題 2；課後第 18 題（凸多邊形對角線）</td>
+      </tr>
+      <tr>
+        <td><strong>七、強歸納與加強假設</strong></td>
+        <td>遞迴需要前兩項以上；或能拆成較小因數；或弱命題歸納不下去</td>
+        <td>① 驗證足夠多的起點；② 假設所有較小的值都成立；③ 卡住時，把命題加強後重新歸納。</td>
+        <td>延伸例題 1～4；課後第 19（郵票）、20（加強假設）題</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<h2>十一、重點整理</h2>
+<div class="box tip">
+  <span class="label">📌 數學歸納法五大題型與解題策略總表</span>
+  <table>
+    <thead>
+      <tr>
+        <th>題型</th>
+        <th>代表例子</th>
+        <th>起點檢查</th>
+        <th>歸納步驟核心手法</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>級數和與等式</strong></td>
+        <td>$\sum_{i=1}^n i^2 = \dfrac{n(n+1)(2n+1)}{6}$</td>
+        <td>通常 $n=1$</td>
+        <td>從 $n=k+1$ 左式拆出 $n=k$ 左式並代入假設；<strong>優先提公因式</strong>再化簡；留意頭尾皆變動的級數。</td>
+      </tr>
+      <tr>
+        <td><strong>整除與倍數</strong></td>
+        <td>$7 \mid (3^{2n+1}+2^{n+2})$<br>$6 \mid (n^3+5n)$</td>
+        <td>通常 $n=1$</td>
+        <td>指數型用<strong>拆項硬湊法</strong>配出 $c\cdot f(k)$；多項式型用<strong>展開作差法</strong>，常配合「$k(k+1)$ 必為偶數」。</td>
+      </tr>
+      <tr>
+        <td><strong>不等式證明</strong></td>
+        <td>$2^n \gt  n^2\ (n\ge 5)$<br>$(1+x)^n \ge 1+nx$</td>
+        <td>先找正確起點 $n_0$</td>
+        <td><strong>過橋放縮法</strong>：$A_{k+1} \gt  M \ge B_{k+1}$；確認乘數正負與善用 $k\ge n_0$；必要時<strong>加強歸納假設</strong>。</td>
+      </tr>
+      <tr>
+        <td><strong>遞迴與幾何</strong></td>
+        <td>$a_{n+1}=\dfrac{a_n}{2a_n+1}$<br>直線分割平面 $R_n$</td>
+        <td>$n=1$（或 $n=3$ 等）</td>
+        <td>先算前 $3\sim 4$ 項<strong>觀察猜想</strong>，建立 $k\to k+1$ 的遞迴關係，再以歸納法嚴格證明。</td>
+      </tr>
+      <tr>
+        <td><strong>強歸納（延伸）</strong></td>
+        <td>$a_{n+2}=3a_{n+1}-2a_n$<br>郵票湊額問題</td>
+        <td>驗足前 $2$ 或 $3$ 張起點骨牌</td>
+        <td>假設 $n_0 \le m \le k$ <strong>全部成立</strong>，視需要往回取用 $P(k-1)$、$P(k-2)$ 或因數 $P(a), P(b)$。</td>
+      </tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><strong>兩步驟缺一不可：</strong>① 基礎步驟（推倒第 $n_0$ 張骨牌）；② 歸納步驟（確保 $P(k)\Rightarrow P(k+1)$ 對所有 $k\ge n_0$ 皆無縫銜接）。</li>
+    <li><strong>邏輯本質：</strong>數學歸納法不是猜測，而是以正整數<strong>良序原理</strong>為根基的嚴格演繹法；絕不可把 $n=k+1$ 結論當已知來移項（避免循環論證）。</li>
+    <li><strong>寫作防雷：</strong>永遠在草稿紙先寫出 $n=k+1$ 的目標式，並檢查起點 $n_0$ 與歸納步驟中 $k$ 的有效下界是否完全對齊。</li>
+  </ul>
+  <p>到這裡，我們用嚴謹的演繹工具完成了數列與級數的理論拼圖。下一課〈數據分析〉，我們將切換視角，從完全確定的數學公式走進充滿變異的真實世界——學習如何整理一維與二維數據，透過平均數、標準差與相關係數洞察大量資料背後的統計規律。</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_11_數列與級數.html">← 上一課：數列與級數</a>
+  <a href="lesson_13_數據分析.html">下一課：數據分析 →</a>
+</footer>
+</div>
+</body>
+</html>

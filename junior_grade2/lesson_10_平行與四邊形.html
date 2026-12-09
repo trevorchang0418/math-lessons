@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>國中二年級｜第 10 課 平行與四邊形</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">國中二年級</a> › 第 10 課</nav>
+
+<header class="lesson">
+  <div class="tag">國中二年級・第 10 課</div>
+  <h1>平行與四邊形</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>認識截線與同位角、內錯角、同側內角，理解並應用平行線的截角性質。</li>
+    <li>能利用角的相等或互補判斷兩直線平行，並理解平行線間距離處處相等。</li>
+    <li>理解平行四邊形的定義，並用全等三角形證明「對邊相等、對角相等、對角線互相平分」。</li>
+    <li>能運用多種判別法判斷一個四邊形是不是平行四邊形。</li>
+    <li>認識矩形、菱形、正方形、梯形與等腰梯形的性質，並能分辨它們之間的包含關係。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li><strong>三角形的基本性質</strong>（國二 第 9 課）：三角形內角和為 $180^\circ$；全等性質 SSS、SAS、ASA、AAS；等腰三角形「等邊對等角、等角對等邊」；角平分線上的點到角的兩邊等距；中垂線上的點到線段兩端等距。</li>
+    <li><strong>平行線的意義</strong>（國小、國一）：在同一平面上，兩條直線如果永遠不相交，就稱它們<strong>平行</strong>，記作 $L_1\parallel L_2$。過直線外一點，恰有一條直線與已知直線平行。</li>
+    <li><strong>一元一次方程式</strong>（國一 第 6 課）：能解 $ax+b=c$ 型的方程式；這一課常把角用 $x$ 表示，列式求 $x$。</li>
+    <li><strong>乘法公式與多項式</strong>（國二 第 1 課）：能化簡 $(2x+10)+(3x-20)$ 這類式子，並代入求值。</li>
+  </ul>
+</div>
+
+<h2>引言：這一課在學什麼？為什麼要學？</h2>
+<p>窗框的上下兩根橫桿互相平行，左右兩根直桿也互相平行，圍出一個<strong>平行四邊形</strong>；伸縮鐵門由許多平行四邊形連成，拉開時每個平行四邊形都被壓扁，但仍然保持平行四邊形的形狀。生活中到處都是平行線與四邊形。</p>
+<p>這一課要把「看起來平行」變成「可以證明平行」。我們先研究一條截線穿過兩條平行線時，八個角之間有什麼關係；再用這些角的關係證明平行四邊形的性質；最後用全等三角形把平行四邊形的性質一條一條證出來。你會發現：<strong>第 9 課學的全等三角形，正是研究四邊形最有力的工具</strong>。把對角線一畫，四邊形就拆成兩個三角形，所有問題都回到三角形。</p>
+<p>這一課也是國三「相似形」與「圓」的基礎：平行線的比例性質、平行四邊形的對邊平行，都會在後面的課程一再出現。</p>
+
+<!-- ============ 一 ============ -->
+<h2>一、截線與平行線的截角性質</h2>
+<p>拿一張紙，畫兩條平行的橫線，再用一把尺斜斜地畫一條直線穿過它們。這條穿過兩條直線的直線稱為<strong>截線</strong>。截線與兩條平行線交於兩點，一共形成八個角。先觀察：哪些角看起來一樣大？</p>
+
+<svg width="520" height="280" viewBox="0 0 520 280" role="img" aria-label="兩條平行線 L1、L2 被截線 M 所截，交於 P、Q 兩點，形成八個角，依序標為角 1 到角 8">
+  <line x1="30" y1="80" x2="490" y2="80" stroke="#1f2933" stroke-width="2"/>
+  <line x1="30" y1="200" x2="490" y2="200" stroke="#1f2933" stroke-width="2"/>
+  <line x1="100" y1="20" x2="380" y2="260" stroke="#2f5d8a" stroke-width="2"/>
+  <g fill="#1f2933">
+    <circle cx="170" cy="80" r="3.5"/>
+    <circle cx="310" cy="200" r="3.5"/>
+  </g>
+  <g font-size="15" font-weight="600" fill="#1f2933">
+    <text x="158" y="70">P</text>
+    <text x="298" y="194">Q</text>
+    <text x="20" y="74">L₁</text>
+    <text x="20" y="194">L₂</text>
+    <text x="386" y="258">M</text>
+  </g>
+  <g font-size="14" font-weight="700" fill="#c0392b">
+    <text x="180" y="68">1</text>
+    <text x="146" y="68">2</text>
+    <text x="146" y="98">3</text>
+    <text x="180" y="98">4</text>
+    <text x="320" y="188">5</text>
+    <text x="286" y="188">6</text>
+    <text x="286" y="218">7</text>
+    <text x="326" y="226">8</text>
+  </g>
+</svg>
+
+<div class="box def">
+  <span class="label">定義　截線與三種角</span>
+  直線 $M$ 與直線 $L_1$、$L_2$ 分別交於 $P$、$Q$，稱 $M$ 為<strong>截線</strong>。
+  <ul>
+    <li><strong>同位角：</strong>在兩交點的「同一側、同一方位」的兩個角，例如圖中的 $\angle 1$ 與 $\angle 5$、$\angle 2$ 與 $\angle 6$、$\angle 3$ 與 $\angle 7$、$\angle 4$ 與 $\angle 8$。</li>
+    <li><strong>內錯角：</strong>在兩平行線<strong>之間</strong>（內部），且在截線<strong>兩側</strong>的一對角，例如 $\angle 4$ 與 $\angle 6$、$\angle 3$ 與 $\angle 5$。</li>
+    <li><strong>同側內角：</strong>在兩平行線之間，且在截線<strong>同一側</strong>的一對角，例如 $\angle 3$ 與 $\angle 6$、$\angle 4$ 與 $\angle 5$。</li>
+  </ul>
+</div>
+
+<div class="box thm">
+  <span class="label">性質　平行線的截角性質</span>
+  若 $L_1\parallel L_2$，被截線 $M$ 所截，則：
+  <ol>
+    <li><strong>同位角相等：</strong>$\angle 1=\angle 5$，$\angle 2=\angle 6$，$\angle 3=\angle 7$，$\angle 4=\angle 8$。</li>
+    <li><strong>內錯角相等：</strong>$\angle 4=\angle 6$，$\angle 3=\angle 5$。</li>
+    <li><strong>同側內角互補：</strong>$\angle 3+\angle 6=180^\circ$，$\angle 4+\angle 5=180^\circ$。</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼？</span>
+  <strong>① 同位角相等</strong>是平行線最基本的性質。直觀上，把 $L_1$ 沿著截線 $M$ 的方向「平移」到 $L_2$，因為 $L_1\parallel L_2$，平移後兩線完全重合，角也跟著重合，所以同位角相等。課本把它當作平行線的定義性質之一。<br><br>
+  <strong>② 內錯角相等：</strong>以 $\angle 4$ 與 $\angle 6$ 為例。<br>
+  　$\angle 2$ 與 $\angle 4$ 是對頂角，所以 $\angle 2=\angle 4$。<br>
+  　$\angle 2$ 與 $\angle 6$ 是同位角，由 ① 得 $\angle 2=\angle 6$。<br>
+  　兩式合起來：$\angle 4=\angle 2=\angle 6$。同理 $\angle 3=\angle 5$。<br><br>
+  <strong>③ 同側內角互補：</strong>以 $\angle 3$ 與 $\angle 6$ 為例。<br>
+  　$\angle 1$ 與 $\angle 3$ 是對頂角，$\angle 1=\angle 3$；$\angle 1$ 與 $\angle 5$ 是同位角，$\angle 1=\angle 5$，所以 $\angle 3=\angle 5$。<br>
+  　在 $Q$ 點，$\angle 5$ 與 $\angle 6$ 合起來是一條直線（$L_2$），所以 $\angle 5+\angle 6=180^\circ$。<br>
+  　因此 $\angle 3+\angle 6=\angle 5+\angle 6=180^\circ$。同理 $\angle 4+\angle 5=180^\circ$。<br><br>
+  <strong>關鍵想法：</strong>只要知道「同位角相等」，其餘兩組角都可以用<strong>對頂角</strong>與<strong>平角</strong>推出來，不需要另外背。
+</div>
+
+<div class="box tip">
+  <span class="label">💡 小技巧：用「F、Z、C」記三種角</span>
+  <ul>
+    <li><strong>F 形</strong>（同位角）：沿著截線與兩平行線畫出的形狀像字母 F，兩個角在相同位置，相等。</li>
+    <li><strong>Z 形</strong>（內錯角）：兩平行線與截線圍出的形狀像字母 Z（或 N），兩個角在截線兩側，相等。</li>
+    <li><strong>C 形</strong>（同側內角）：兩個角在截線同一側，像字母 C 的兩個端點，<strong>互補</strong>（相加 $180^\circ$）。</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基本：由一個角求其他角）</span>
+  如圖，$L_1\parallel L_2$，$\angle 1=65^\circ$。求 $\angle 3$、$\angle 5$、$\angle 6$、$\angle 8$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先判斷每個角與 $\angle 1$ 的關係，再套用截角性質。<br>
+    $\angle 3$ 與 $\angle 1$ 是對頂角：$\angle 3=65^\circ$。<br>
+    $\angle 5$ 與 $\angle 1$ 是同位角：$\angle 5=65^\circ$。<br>
+    $\angle 6$ 與 $\angle 5$ 在 $Q$ 點合起來是平角：$\angle 6=180^\circ-65^\circ=115^\circ$。<br>
+    $\angle 8$ 與 $\angle 6$ 是對頂角：$\angle 8=115^\circ$。<br>
+    <strong>驗算：</strong>$\angle 4$ 與 $\angle 1$ 互補（同一直線），$\angle 4=115^\circ$；$\angle 4$ 與 $\angle 8$ 是同位角，$115^\circ=115^\circ$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（進階：用代數列式）</span>
+  如圖，$L_1\parallel L_2$，$\angle 3=(3x+10)^\circ$，$\angle 6=(5x-30)^\circ$。求 $x$，並求 $\angle 4$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>$\angle 3$ 與 $\angle 6$ 是同側內角，互補，所以相加等於 $180^\circ$。<br>
+    $(3x+10)+(5x-30)=180$ ⇒ $8x-20=180$ ⇒ $8x=200$ ⇒ $x=25$。<br>
+    代回：$\angle 3=3\times25+10=85^\circ$，$\angle 6=5\times25-30=95^\circ$，$85+95=180$ ✔。<br>
+    $\angle 4$ 與 $\angle 3$ 合起來是平角（在 $P$ 點沿 $L_1$）：$\angle 4=180^\circ-85^\circ=95^\circ$。<br>
+    （也可以說 $\angle 4$ 與 $\angle 6$ 是內錯角，直接得 $\angle 4=95^\circ$。）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（進階：兩次平行）</span>
+  如圖，$L_1\parallel L_2$，$L_2\parallel L_3$，截線 $M$ 與三條平行線交於 $P$、$Q$、$R$。若 $\angle APQ=70^\circ$（$A$ 在 $L_1$ 上、$P$ 的左側），求 $\angle QRS$（$S$ 在 $L_3$ 上、$R$ 的右側）。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>「平行」有遞移性：$L_1\parallel L_2$ 且 $L_2\parallel L_3$，所以 $L_1\parallel L_3$。可以一次用 $L_1$ 與 $L_3$。<br>
+    $\angle APQ$ 與 $\angle QRS$ 是 $L_1$、$L_3$ 被 $M$ 所截的內錯角（一個在截線左側、一個在右側），所以相等。<br>
+    答：$\angle QRS=70^\circ$。<br>
+    <strong>另一種看法：</strong>先由 $L_1\parallel L_2$ 得 $L_2$ 上的同位角也是 $70^\circ$，再由 $L_2\parallel L_3$ 傳到 $L_3$ 上左下方的同位角，最後由對頂角相等得到右上方的 $\angle QRS$，結果一樣是 $70^\circ$。
+  </div></details>
+</div>
+
+<!-- ============ 二 ============ -->
+<h2>二、平行線的判別與平行線間的距離</h2>
+<p>上一節是「已知平行，推出角相等」。反過來，如果我們量到某些角相等或互補，能不能斷定兩條直線平行？可以，而且這是作圖與證明的常用方法。</p>
+
+<div class="box thm">
+  <span class="label">性質　平行線的判別</span>
+  兩直線被一條截線所截，只要滿足下列任一條件，兩直線就平行：
+  <ol>
+    <li><strong>同位角相等</strong>（例如 $\angle 1=\angle 5$）。</li>
+    <li><strong>內錯角相等</strong>（例如 $\angle 4=\angle 6$）。</li>
+    <li><strong>同側內角互補</strong>（例如 $\angle 3+\angle 6=180^\circ$）。</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼？</span>
+  以「內錯角相等」為例。假設 $\angle 4=\angle 6$，但 $L_1$ 與 $L_2$ 不平行，那麼過 $P$ 可以作一條與 $L_2$ 平行的直線 $L_1'$。由平行線的截角性質，$L_1'$ 與 $M$ 的內錯角會等於 $\angle 6$，也就是 $L_1'$ 與 $M$ 的夾角也是 $\angle 4$。<br>
+  但過 $P$ 且與 $M$ 夾角為 $\angle 4$ 的直線只有兩條（在 $M$ 的兩側各一條），其中一條就是 $L_1$，另一條與 $L_1$ 對稱。而 $L_1'$ 與 $L_1$ 在 $M$ 的同一側、夾角又相同，所以 $L_1'$ 與 $L_1$ 重合，$L_1\parallel L_2$。<br>
+  <strong>簡單說：</strong>「角相等」只有平行時才會發生；不平行時，同位角會一大一小。
+</div>
+
+<div class="box def">
+  <span class="label">定義　平行線間的距離</span>
+  兩條平行線 $L_1\parallel L_2$ 之間，從 $L_1$ 上一點 $A$ 作 $L_2$ 的垂線，垂足為 $B$，則垂線段 $\overline{AB}$ 的長度稱為<strong>兩平行線間的距離</strong>。
+</div>
+
+<div class="box thm">
+  <span class="label">性質　平行線間距離處處相等</span>
+  若 $L_1\parallel L_2$，則 $L_1$ 上<strong>任何一點</strong>到 $L_2$ 的距離都相等。也就是說，平行線之間的距離是一個固定的數。
+</div>
+
+<svg width="480" height="220" viewBox="0 0 480 220" role="img" aria-label="兩條平行線 L1、L2，從 L1 上兩點 A、C 分別作垂線到 L2，垂足為 B、D，四邊形 ABDC 是矩形">
+  <line x1="30" y1="50" x2="450" y2="50" stroke="#1f2933" stroke-width="2"/>
+  <line x1="30" y1="170" x2="450" y2="170" stroke="#1f2933" stroke-width="2"/>
+  <line x1="120" y1="50" x2="120" y2="170" stroke="#c0392b" stroke-width="1.8"/>
+  <line x1="330" y1="50" x2="330" y2="170" stroke="#c0392b" stroke-width="1.8"/>
+  <polyline points="120,158 132,158 132,170" fill="none" stroke="#c0392b" stroke-width="1.2"/>
+  <polyline points="330,158 342,158 342,170" fill="none" stroke="#c0392b" stroke-width="1.2"/>
+  <g font-size="15" font-weight="600" fill="#1f2933">
+    <text x="108" y="42">A</text><text x="108" y="188">B</text>
+    <text x="318" y="42">C</text><text x="318" y="188">D</text>
+    <text x="18" y="44">L₁</text><text x="18" y="164">L₂</text>
+  </g>
+  <text x="126" y="115" font-size="14" fill="#c0392b">h</text>
+  <text x="336" y="115" font-size="14" fill="#c0392b">h</text>
+</svg>
+
+<div class="box why">
+  <span class="label">為什麼？</span>
+  在 $L_1$ 上任取兩點 $A$、$C$，分別作 $L_2$ 的垂線，垂足為 $B$、$D$。<br>
+  <strong>①</strong> $\overline{AB}\perp L_2$、$\overline{CD}\perp L_2$，垂直於同一直線的兩直線互相平行，所以 $\overline{AB}\parallel\overline{CD}$。<br>
+  <strong>②</strong> 又 $A$、$C$ 都在 $L_1$ 上，所以 $\overline{AC}\parallel\overline{BD}$。<br>
+  <strong>③</strong> 四邊形 $ABDC$ 的兩組對邊分別平行，是平行四邊形（下一節會正式定義），所以對邊相等：$\overline{AB}=\overline{CD}$。<br>
+  因此不論取哪一點，垂線段長度都一樣，距離固定。<br>
+  <strong>直觀：</strong>平行線就像兩條平行的鐵軌，中間的寬度處處相同。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（基本：判斷平行）</span>
+  兩直線 $L_1$、$L_2$ 被截線 $M$ 所截。已知 $\angle 2=115^\circ$，$\angle 6=115^\circ$。$L_1$ 與 $L_2$ 平行嗎？
+  <details><summary>看詳解</summary><div>
+    $\angle 2$ 與 $\angle 6$ 是同位角（都在截線同一側、同一方位）。<br>
+    同位角相等（$115^\circ=115^\circ$），由判別性質，$L_1\parallel L_2$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（進階：先算角再判斷）</span>
+  如圖，$\angle 3=(2x+5)^\circ$，$\angle 5=(3x-15)^\circ$。若 $L_1\parallel L_2$，求 $x$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>$\angle 3$ 與 $\angle 5$ 是內錯角，平行時相等。<br>
+    $2x+5=3x-15$ ⇒ $5+15=3x-2x$ ⇒ $x=20$。<br>
+    代回：$\angle 3=45^\circ$，$\angle 5=45^\circ$ ✔。<br>
+    <strong>注意：</strong>若題目改成「$\angle 3$ 與 $\angle 6$」，它們是同側內角，就要列 $(2x+5)+(3x-15)=180$，答案不同。先認清是哪一種角，再列式。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（進階：距離的應用）</span>
+  平行線 $L_1\parallel L_2$，距離為 $6$。$A$、$C$ 在 $L_1$ 上，$\overline{AC}=10$；$B$、$D$ 在 $L_2$ 上，且 $\overline{AB}\perp L_2$、$\overline{CD}\perp L_2$。求四邊形 $ABDC$ 的面積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>由上一段的證明，$ABDC$ 是平行四邊形，而且 $\angle ABD=90^\circ$，所以它其實是<strong>矩形</strong>。<br>
+    矩形的面積 = 長 $\times$ 寬 = $\overline{AC}\times\overline{AB}=10\times6=60$。<br>
+    <strong>另一種算法：</strong>平行四邊形面積 = 底 $\times$ 高，底 $\overline{AC}=10$，高就是兩平行線間的距離 $6$，面積 $=60$，結果相同。
+  </div></details>
+</div>
+
+<!-- ============ 三 ============ -->
+<h2>三、平行四邊形的定義與基本性質</h2>
+<p>把兩組平行線互相交疊，就圍出一個<strong>平行四邊形</strong>。它是這一課的主角：看起來簡單，卻有許多好用的性質，而且每一條都可以用全等三角形證明。</p>
+
+<div class="box def">
+  <span class="label">定義　平行四邊形</span>
+  四邊形 $ABCD$ 中，若 $\overline{AB}\parallel\overline{CD}$ 且 $\overline{AD}\parallel\overline{BC}$，則稱 $ABCD$ 為<strong>平行四邊形</strong>，記作「▱$ABCD$」。<br>
+  也就是說：<strong>兩組對邊分別平行的四邊形</strong>就是平行四邊形。
+</div>
+
+<svg width="460" height="240" viewBox="0 0 460 240" role="img" aria-label="平行四邊形 ABCD，AB 平行 CD，AD 平行 BC，對角線 AC 與 BD 交於 O">
+  <polygon points="110,50 330,50 390,190 170,190" fill="#eaf2fb" stroke="#1f2933" stroke-width="2"/>
+  <line x1="110" y1="50" x2="390" y2="190" stroke="#5f6b7a" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <line x1="330" y1="50" x2="170" y2="190" stroke="#5f6b7a" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <circle cx="250" cy="120" r="3.5" fill="#c0392b"/>
+  <g font-size="15" font-weight="600" fill="#1f2933">
+    <text x="98" y="42">A</text><text x="334" y="42">B</text>
+    <text x="396" y="204">C</text><text x="156" y="204">D</text>
+    <text x="256" y="112" fill="#c0392b">O</text>
+  </g>
+</svg>
+
+<div class="box thm">
+  <span class="label">性質　平行四邊形的三組基本性質</span>
+  平行四邊形 $ABCD$ 中：
+  <ol>
+    <li><strong>對邊相等：</strong>$\overline{AB}=\overline{CD}$，$\overline{AD}=\overline{BC}$。</li>
+    <li><strong>對角相等：</strong>$\angle A=\angle C$，$\angle B=\angle D$。</li>
+    <li><strong>對角線互相平分：</strong>兩條對角線 $\overline{AC}$、$\overline{BD}$ 交於 $O$，則 $\overline{OA}=\overline{OC}$，$\overline{OB}=\overline{OD}$。</li>
+  </ol>
+  此外，<strong>鄰角互補</strong>：$\angle A+\angle B=180^\circ$，$\angle B+\angle C=180^\circ$，$\angle C+\angle D=180^\circ$，$\angle D+\angle A=180^\circ$。
+</div>
+
+<div class="box why">
+  <span class="label">證明（用全等三角形）</span>
+  <strong>① 對邊相等與對角相等：</strong>連對角線 $\overline{AC}$，把平行四邊形分成 $\triangle ABC$ 與 $\triangle CDA$。<br>
+  　$\overline{AB}\parallel\overline{CD}$，所以內錯角 $\angle BAC=\angle DCA$。<br>
+  　$\overline{AD}\parallel\overline{BC}$，所以內錯角 $\angle BCA=\angle DAC$。<br>
+  　又 $\overline{AC}$ 是公共邊，由 <strong>ASA</strong>（兩角夾一邊）得 $\triangle ABC\cong\triangle CDA$。<br>
+  　因此對應邊相等：$\overline{AB}=\overline{CD}$、$\overline{BC}=\overline{DA}$；對應角相等：$\angle B=\angle D$。<br>
+  　而 $\angle A=\angle BAC+\angle DAC$，$\angle C=\angle DCA+\angle BCA$，兩組角分別相等，所以 $\angle A=\angle C$。<br><br>
+  <strong>② 對角線互相平分：</strong>連兩條對角線交於 $O$，看 $\triangle OAB$ 與 $\triangle OCD$。<br>
+  　$\overline{AB}\parallel\overline{CD}$，內錯角 $\angle OAB=\angle OCD$、$\angle OBA=\angle ODC$。<br>
+  　又 $\overline{AB}=\overline{CD}$（剛證過），由 <strong>AAS</strong>（或 ASA）得 $\triangle OAB\cong\triangle OCD$。<br>
+  　所以 $\overline{OA}=\overline{OC}$、$\overline{OB}=\overline{OD}$，對角線互相平分。<br><br>
+  <strong>③ 鄰角互補：</strong>$\overline{AB}\parallel\overline{CD}$，$\angle A$ 與 $\angle D$ 是同側內角，互補；同理其他鄰角。<br><br>
+  <strong>關鍵想法：</strong>四邊形的問題，<strong>連一條對角線</strong>就變成兩個三角形；再用平行線的內錯角找相等的角，用全等找相等的邊。
+</div>
+
+<div class="box tip">
+  <span class="label">💡 小技巧：平行四邊形的「三同一異」</span>
+  <ul>
+    <li>三組性質都來自同一個動作：<strong>連對角線、找內錯角、證全等</strong>。</li>
+    <li>看到平行四邊形，先問自己：「我要用的是邊、角，還是對角線？」再決定連哪一條對角線。</li>
+    <li>平行四邊形的<strong>對角線不一定相等</strong>（矩形才相等），也<strong>不一定垂直</strong>（菱形才垂直）。這是後面常見的陷阱。</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（基本：求邊與角）</span>
+  平行四邊形 $ABCD$ 中，$\overline{AB}=8$，$\overline{BC}=5$，$\angle A=70^\circ$。求 $\overline{CD}$、$\overline{AD}$、$\angle C$、$\angle B$。
+  <details><summary>看詳解</summary><div>
+    對邊相等：$\overline{CD}=\overline{AB}=8$，$\overline{AD}=\overline{BC}=5$。<br>
+    對角相等：$\angle C=\angle A=70^\circ$。<br>
+    鄰角互補：$\angle B=180^\circ-\angle A=110^\circ$（也可以由 $\angle D=\angle B=110^\circ$ 驗證）。<br>
+    <strong>驗算：</strong>四邊形內角和 $360^\circ$：$70+110+70+110=360$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（進階：用代數求角）</span>
+  平行四邊形 $ABCD$ 中，$\angle A=(3x+20)^\circ$，$\angle B=(2x-10)^\circ$。求 $x$ 與 $\angle D$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>$\angle A$ 與 $\angle B$ 是鄰角，互補。<br>
+    $(3x+20)+(2x-10)=180$ ⇒ $5x+10=180$ ⇒ $5x=170$ ⇒ $x=34$。<br>
+    $\angle A=3\times34+20=122^\circ$，$\angle B=2\times34-10=58^\circ$，$122+58=180$ ✔。<br>
+    $\angle D$ 與 $\angle B$ 是對角，$\angle D=\angle B=58^\circ$。<br>
+    （$\angle C=\angle A=122^\circ$，四個角和 $122+58+122+58=360$ ✔。）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（進階：對角線互相平分）</span>
+  平行四邊形 $ABCD$ 的對角線交於 $O$。若 $\overline{AC}=14$，$\overline{BD}=10$，求 $\overline{OA}$、$\overline{OB}$。又若 $\triangle OAB$ 的周長為 $15$，求 $\overline{AB}$。
+  <details><summary>看詳解</summary><div>
+    對角線互相平分：$\overline{OA}=\overline{OC}=\dfrac{14}{2}=7$，$\overline{OB}=\overline{OD}=\dfrac{10}{2}=5$。<br>
+    $\triangle OAB$ 周長 $=\overline{OA}+\overline{OB}+\overline{AB}=7+5+\overline{AB}=15$，所以 $\overline{AB}=3$。<br>
+    <strong>檢查：</strong>$\overline{AB}=3$ 必須小於 $\overline{OA}+\overline{OB}=12$（三角形不等式），$3\lt 12$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（進階：證明線段相等）</span>
+  平行四邊形 $ABCD$ 中，$E$、$F$ 分別在 $\overline{AB}$、$\overline{CD}$ 上，且 $\overline{AE}=\overline{CF}$。證明 $\overline{DE}=\overline{BF}$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>要證兩條線段相等，先找它們所在的三角形，想辦法證全等。<br>
+    看 $\triangle ADE$ 與 $\triangle CBF$：<br>
+    　$\overline{AD}=\overline{CB}$（平行四邊形對邊相等）。<br>
+    　$\angle A=\angle C$（平行四邊形對角相等）。<br>
+    　$\overline{AE}=\overline{CF}$（已知）。<br>
+    由 <strong>SAS</strong> 得 $\triangle ADE\cong\triangle CBF$，所以對應邊 $\overline{DE}=\overline{BF}$。<br>
+    <strong>補充：</strong>進一步可證 $DEBF$ 也是平行四邊形（因為 $\overline{DE}=\overline{BF}$ 且 $\overline{BE}=\overline{DF}$，兩組對邊相等）。
+  </div></details>
+</div>
+
+<!-- ============ 四 ============ -->
+<h2>四、平行四邊形的判別</h2>
+<p>定義說「兩組對邊分別平行」才是平行四邊形，但「平行」其實很難直接用眼睛或尺確認；我們比較容易量的是<strong>邊長</strong>、<strong>角度</strong>，或畫出<strong>對角線</strong>。所以數學家發展出五種等價的判別法：只要符合其中一種，就可以確定它是平行四邊形。這一節要把「看起來像」變成「確定是」。</p>
+
+<div class="box thm">
+  <span class="label">性質　平行四邊形的五種判別法</span>
+  四邊形 $ABCD$ 中，只要滿足下列任一條件，它就是平行四邊形：
+  <ol>
+    <li><strong>定義：</strong>兩組對邊分別平行，即 $\overline{AB}\parallel\overline{CD}$ 且 $\overline{AD}\parallel\overline{BC}$。</li>
+    <li><strong>兩組對邊分別相等：</strong>$\overline{AB}=\overline{CD}$ 且 $\overline{AD}=\overline{BC}$。</li>
+    <li><strong>一組對邊平行且相等：</strong>$\overline{AB}\parallel\overline{CD}$ 且 $\overline{AB}=\overline{CD}$（換成另一組也一樣）。</li>
+    <li><strong>兩組對角分別相等：</strong>$\angle A=\angle C$ 且 $\angle B=\angle D$。</li>
+    <li><strong>對角線互相平分：</strong>$\overline{AC}$、$\overline{BD}$ 交於 $O$，且 $\overline{OA}=\overline{OC}$、$\overline{OB}=\overline{OD}$。</li>
+  </ol>
+</div>
+
+<svg width="480" height="250" viewBox="0 0 480 250" role="img" aria-label="平行四邊形 ABCD，連對角線 AC，AB 與 CD 上畫等長記號，AD 與 BC 上畫平行記號">
+  <polygon points="90,50 310,50 390,190 170,190" fill="#eaf2fb" stroke="#1f2933" stroke-width="2"/>
+  <line x1="90" y1="50" x2="390" y2="190" stroke="#5f6b7a" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <g stroke="#c0392b" stroke-width="2">
+    <line x1="200" y1="44" x2="200" y2="56"/>
+    <line x1="280" y1="184" x2="280" y2="196"/>
+  </g>
+  <g stroke="#2f5d8a" stroke-width="2">
+    <line x1="124" y1="114" x2="136" y2="126"/>
+    <line x1="344" y1="114" x2="356" y2="126"/>
+  </g>
+  <g font-size="15" font-weight="600" fill="#1f2933">
+    <text x="78" y="42">A</text><text x="314" y="42">B</text>
+    <text x="396" y="204">C</text><text x="156" y="204">D</text>
+  </g>
+</svg>
+
+<div class="box why">
+  <span class="label">為什麼這些條件「夠用」？</span>
+  每一條都用同一套路：<strong>連對角線 → 找全等三角形 → 得到內錯角相等 → 推出平行</strong>。以下以 $ABCD$ 為例。<br><br>
+  <strong>② 兩組對邊分別相等 ⇒ 平行：</strong>連 $\overline{AC}$。在 $\triangle ABC$ 與 $\triangle CDA$ 中，$\overline{AB}=\overline{CD}$、$\overline{BC}=\overline{DA}$、$\overline{AC}=\overline{AC}$（公共邊），由 <strong>SSS</strong> 得 $\triangle ABC\cong\triangle CDA$。所以 $\angle BAC=\angle DCA$，這是一對內錯角，故 $\overline{AB}\parallel\overline{CD}$；同理 $\angle BCA=\angle DAC$，故 $\overline{AD}\parallel\overline{BC}$。<br><br>
+  <strong>③ 一組對邊平行且相等 ⇒ 平行：</strong>設 $\overline{AB}\parallel\overline{CD}$ 且 $\overline{AB}=\overline{CD}$。連 $\overline{AC}$，由平行得內錯角 $\angle BAC=\angle DCA$；再加上 $\overline{AB}=\overline{CD}$、$\overline{AC}$ 公共，由 <strong>SAS</strong> 得 $\triangle ABC\cong\triangle CDA$。所以 $\angle BCA=\angle DAC$，內錯角相等 ⇒ $\overline{AD}\parallel\overline{BC}$。<br><br>
+  <strong>④ 兩組對角分別相等 ⇒ 平行：</strong>四邊形內角和 $360^\circ$。設 $\angle A=\angle C$、$\angle B=\angle D$，則 $2\angle A+2\angle B=360^\circ$，即 $\angle A+\angle B=180^\circ$。$\angle A$ 與 $\angle B$ 是 $\overline{AD}$、$\overline{BC}$ 被 $\overline{AB}$ 所截的同側內角，互補 ⇒ $\overline{AD}\parallel\overline{BC}$。同理 $\angle B+\angle C=180^\circ$ ⇒ $\overline{AB}\parallel\overline{CD}$。<br><br>
+  <strong>⑤ 對角線互相平分 ⇒ 平行：</strong>設 $\overline{OA}=\overline{OC}$、$\overline{OB}=\overline{OD}$。$\angle AOB$ 與 $\angle COD$ 是對頂角，相等；由 <strong>SAS</strong> 得 $\triangle OAB\cong\triangle OCD$，所以 $\angle OAB=\angle OCD$，內錯角相等 ⇒ $\overline{AB}\parallel\overline{CD}$。同理 $\triangle OAD\cong\triangle OCB$ ⇒ $\overline{AD}\parallel\overline{BC}$。<br><br>
+  <strong>關鍵想法：</strong>五種判別法其實是同一件事的五種「外觀」。看到邊、角、對角線的任何一組條件，都可以連對角線把它翻譯成「平行」。
+</div>
+
+<div class="box tip">
+  <span class="label">💡 小技巧：判別法怎麼選？</span>
+  <ul>
+    <li>題目給<strong>邊長</strong>：優先想「兩組對邊相等」或「一組對邊平行且相等」。</li>
+    <li>題目給<strong>角度</strong>：優先想「兩組對角相等」，或「同側內角互補 ⇒ 平行」。</li>
+    <li>題目給<strong>對角線交點</strong>：直接看「是否互相平分」。</li>
+    <li><strong>陷阱：</strong>「一組對邊平行、另一組對邊相等」<strong>不能</strong>保證是平行四邊形——等腰梯形就是反例（見下方「常見錯誤」）。</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（基本：由角度判斷）</span>
+  四邊形 $ABCD$ 中，$\angle A=80^\circ$，$\angle B=100^\circ$，$\angle C=80^\circ$。求 $\angle D$，並判斷 $ABCD$ 是不是平行四邊形。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先用內角和求 $\angle D$，再檢查是否符合判別法。<br>
+    四邊形內角和 $360^\circ$：$\angle D=360^\circ-80^\circ-100^\circ-80^\circ=100^\circ$。<br>
+    現在 $\angle A=\angle C=80^\circ$，$\angle B=\angle D=100^\circ$，<strong>兩組對角分別相等</strong>。<br>
+    由判別法 ④，$ABCD$ 是平行四邊形。<br>
+    <strong>另一種看法：</strong>$\angle A+\angle B=80^\circ+100^\circ=180^\circ$，這兩個是同側內角，互補 ⇒ $\overline{AD}\parallel\overline{BC}$；$\angle B+\angle C=180^\circ$ ⇒ $\overline{AB}\parallel\overline{CD}$。也得到平行四邊形。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（進階：一組對邊平行且相等）</span>
+  四邊形 $ABCD$ 中，$\overline{AB}\parallel\overline{CD}$ 且 $\overline{AB}=\overline{CD}=8$。已知 $\overline{BC}=5$，求 $\overline{AD}$ 與周長，並說明為什麼 $ABCD$ 是平行四邊形。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>「一組對邊平行且相等」正是判別法 ③，先確定它是平行四邊形，再用性質求邊。<br>
+    連 $\overline{AC}$：$\overline{AB}\parallel\overline{CD}$ ⇒ 內錯角 $\angle BAC=\angle DCA$；又 $\overline{AB}=\overline{CD}$、$\overline{AC}$ 公共 ⇒ SAS ⇒ $\triangle ABC\cong\triangle CDA$ ⇒ $\angle BCA=\angle DAC$ ⇒ $\overline{AD}\parallel\overline{BC}$。所以 $ABCD$ 是平行四邊形。<br>
+    由平行四邊形對邊相等：$\overline{AD}=\overline{BC}=5$。<br>
+    周長 $=\overline{AB}+\overline{BC}+\overline{CD}+\overline{AD}=8+5+8+5=26$。<br>
+    <strong>檢查：</strong>平行四邊形周長也可用 $2\times(8+5)=26$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（進階：對角線互相平分）</span>
+  四邊形 $ABCD$ 的對角線 $\overline{AC}$、$\overline{BD}$ 交於 $O$。已知 $\overline{OA}=\overline{OC}=5$，$\overline{OB}=\overline{OD}=3$，$\angle AOB=70^\circ$。判斷 $ABCD$ 的形狀，並求 $\angle COD$ 與 $\overline{AC}$、$\overline{BD}$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>對角線互相平分 ⇒ 判別法 ⑤ ⇒ 平行四邊形。<br>
+    $\overline{OA}=\overline{OC}$、$\overline{OB}=\overline{OD}$，所以對角線互相平分，$ABCD$ 是平行四邊形。<br>
+    $\angle AOB$ 與 $\angle COD$ 是對頂角：$\angle COD=70^\circ$。<br>
+    $\overline{AC}=\overline{OA}+\overline{OC}=5+5=10$，$\overline{BD}=\overline{OB}+\overline{OD}=3+3=6$。<br>
+    <strong>注意：</strong>對角線互相平分<strong>不代表</strong>對角線等長或垂直；這裡 $\overline{AC}=10\ne\overline{BD}=6$，所以它不是矩形，也不是菱形，只是一般的平行四邊形。
+  </div></details>
+</div>
+
+<!-- ============ 五 ============ -->
+<h2>五、矩形、菱形與正方形</h2>
+<p>平行四邊形加上「一個額外條件」，就會變成更特殊的四邊形：加「一個直角」得到<strong>矩形</strong>；加「一組鄰邊相等」得到<strong>菱形</strong>；兩者都加，就是<strong>正方形</strong>。它們都繼承平行四邊形的全部性質，另外還多出一些好用的性質。</p>
+
+<div class="box def">
+  <span class="label">定義　矩形、菱形、正方形</span>
+  <ul>
+    <li><strong>矩形：</strong>四個角都是直角的四邊形（也就是有一個直角的平行四邊形）。</li>
+    <li><strong>菱形：</strong>四條邊都相等的四邊形（也就是一組鄰邊相等的平行四邊形）。</li>
+    <li><strong>正方形：</strong>四個角都是直角，且四條邊都相等的四邊形（既是矩形又是菱形）。</li>
+  </ul>
+</div>
+
+<svg width="560" height="230" viewBox="0 0 560 230" role="img" aria-label="三種特殊平行四邊形：左為矩形，中為菱形，右為正方形">
+  <rect x="40" y="50" width="150" height="90" fill="#eaf2fb" stroke="#1f2933" stroke-width="2"/>
+  <polyline points="40,128 52,128 52,140" fill="none" stroke="#c0392b" stroke-width="1.4"/>
+  <polygon points="300,40 370,105 300,170 230,105" fill="#eaf2fb" stroke="#1f2933" stroke-width="2"/>
+  <line x1="230" y1="105" x2="370" y2="105" stroke="#5f6b7a" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="300" y1="40" x2="300" y2="170" stroke="#5f6b7a" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <rect x="430" y="50" width="100" height="100" fill="#eaf2fb" stroke="#1f2933" stroke-width="2"/>
+  <polyline points="430,138 442,138 442,150" fill="none" stroke="#c0392b" stroke-width="1.4"/>
+  <g font-size="15" font-weight="600" fill="#1f2933" text-anchor="middle">
+    <text x="115" y="180">矩形</text>
+    <text x="300" y="205">菱形</text>
+    <text x="480" y="180">正方形</text>
+  </g>
+</svg>
+
+<div class="box thm">
+  <span class="label">性質　三種特殊平行四邊形的額外性質</span>
+  <ol>
+    <li><strong>矩形：</strong>四個角都是 $90^\circ$；<strong>兩條對角線等長</strong>且互相平分。</li>
+    <li><strong>菱形：</strong>四邊相等；<strong>兩條對角線互相垂直</strong>且互相平分；每一條對角線<strong>平分一組對角</strong>。</li>
+    <li><strong>正方形：</strong>同時具備矩形與菱形的所有性質：四邊相等、四角直角、對角線等長、垂直、互相平分，且平分對角。</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼？</span>
+  <strong>① 矩形對角線等長：</strong>矩形 $ABCD$ 中，看 $\triangle ABC$ 與 $\triangle DCB$。$\overline{AB}=\overline{DC}$（平行四邊形對邊相等），$\angle ABC=\angle DCB=90^\circ$，$\overline{BC}$ 公共，由 <strong>SAS</strong> 得兩三角形全等，所以 $\overline{AC}=\overline{DB}$。<br><br>
+  <strong>② 菱形對角線垂直：</strong>菱形 $ABCD$ 中，$\overline{AB}=\overline{AD}$，所以 $\triangle ABD$ 是等腰三角形。設對角線交於 $O$，平行四邊形已保證 $\overline{OB}=\overline{OD}$，也就是 $O$ 是 $\overline{BD}$ 的中點。等腰三角形底邊上的中線也是高，所以 $\overline{AO}\perp\overline{BD}$，即 $\overline{AC}\perp\overline{BD}$。<br><br>
+  <strong>③ 菱形對角線平分對角：</strong>同上，等腰 $\triangle ABD$ 中 $\overline{AO}$ 是底邊中線，也是頂角平分線，所以 $\angle BAO=\angle DAO$，即 $\overline{AC}$ 平分 $\angle A$。同理另一條對角線平分 $\angle B$、$\angle D$。<br><br>
+  <strong>④ 正方形：</strong>正方形同時是矩形與菱形，上述性質全部成立。<br><br>
+  <strong>關鍵想法：</strong>特殊平行四邊形的性質，都是把「等腰三角形」或「全等三角形」的結果搬過來用。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14（基本：矩形求對角線）</span>
+  矩形 $ABCD$ 中，$\overline{AB}=5$，$\overline{BC}=12$。求對角線 $\overline{AC}$ 的長，以及另一條對角線 $\overline{BD}$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>矩形的四個角是直角，所以 $\triangle ABC$ 是直角三角形，可以用畢氏定理。<br>
+    $\overline{AC}^2=\overline{AB}^2+\overline{BC}^2=5^2+12^2=25+144=169$，所以 $\overline{AC}=13$。<br>
+    矩形對角線等長：$\overline{BD}=\overline{AC}=13$。<br>
+    <strong>檢查：</strong>$5$、$12$、$13$ 是常見的畢氏數組，$25+144=169=13^2$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15（進階：菱形求邊與面積）</span>
+  菱形 $ABCD$ 的兩條對角線 $\overline{AC}=8$、$\overline{BD}=6$，交於 $O$。求邊長與面積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>菱形對角線互相垂直平分，所以四個小三角形都是直角三角形。<br>
+    $\overline{OA}=\overline{OC}=4$，$\overline{OB}=\overline{OD}=3$，且 $\angle AOB=90^\circ$。<br>
+    在 $\triangle AOB$ 中，$\overline{AB}^2=4^2+3^2=16+9=25$，所以邊長 $\overline{AB}=5$。<br>
+    面積：菱形被兩條對角線分成四個全等直角三角形，每個面積 $\dfrac12\times4\times3=6$，共 $4\times6=24$。<br>
+    <strong>公式：</strong>菱形面積 $=\dfrac12\times$（對角線乘積）$=\dfrac12\times8\times6=24$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 16（進階：正方形由對角線求邊）</span>
+  正方形 $ABCD$ 的對角線 $\overline{AC}=10$。求邊長與面積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>正方形的對角線把它分成兩個等腰直角三角形。<br>
+    設邊長為 $a$，則 $a^2+a^2=10^2$，即 $2a^2=100$，$a^2=50$，$a=\sqrt{50}=5\sqrt2$。<br>
+    面積 $=a^2=50$。<br>
+    <strong>另一種算法：</strong>正方形面積 $=\dfrac12\times$對角線$^2=\dfrac12\times100=50$ ✔。<br>
+    <strong>注意：</strong>邊長是 $5\sqrt2\approx7.07$，不是 $5$；對角線和邊長的比例是 $\sqrt2:1$。
+  </div></details>
+</div>
+
+<!-- ============ 六 ============ -->
+<h2>六、梯形與等腰梯形</h2>
+<p>到目前為止，我們研究的四邊形都有「兩組對邊平行」。如果<strong>只有一組</strong>對邊平行，另一組不平行，這種四邊形稱為<strong>梯形</strong>。梯形在生活裡也很常見：堤防的橫截面、梯子的側面、水壩的形狀。</p>
+
+<div class="box def">
+  <span class="label">定義　梯形、等腰梯形、直角梯形</span>
+  <ul>
+    <li><strong>梯形：</strong>只有一組對邊平行的四邊形。平行的兩邊稱為<strong>底</strong>（較長的叫下底，較短的叫上底），不平行的兩邊稱為<strong>腰</strong>；兩底之間的垂直距離稱為<strong>高</strong>。</li>
+    <li><strong>等腰梯形：</strong>兩腰相等的梯形。</li>
+    <li><strong>直角梯形：</strong>有一腰垂直於兩底的梯形（此時這條腰就是高）。</li>
+  </ul>
+</div>
+
+<svg width="460" height="220" viewBox="0 0 460 220" role="img" aria-label="等腰梯形 ABCD，AD 為上底、BC 為下底，AB 與 CD 為兩腰，A 到 BC 的垂線段為高">
+  <polygon points="140,50 260,50 340,150 60,150" fill="#eaf2fb" stroke="#1f2933" stroke-width="2"/>
+  <line x1="140" y1="50" x2="140" y2="150" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <polyline points="140,138 152,138 152,150" fill="none" stroke="#c0392b" stroke-width="1.2"/>
+  <g font-size="15" font-weight="600" fill="#1f2933">
+    <text x="128" y="42">A</text><text x="264" y="42">D</text>
+    <text x="46" y="166">B</text><text x="346" y="166">C</text>
+    <text x="146" y="108" fill="#c0392b">h</text>
+  </g>
+</svg>
+
+<div class="box thm">
+  <span class="label">性質　等腰梯形的性質</span>
+  等腰梯形 $ABCD$ 中，$\overline{AD}\parallel\overline{BC}$，$\overline{AB}=\overline{CD}$，則：
+  <ol>
+    <li><strong>兩底角相等：</strong>$\angle B=\angle C$，$\angle A=\angle D$。</li>
+    <li><strong>兩條對角線等長：</strong>$\overline{AC}=\overline{BD}$。</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼？</span>
+  <strong>① 底角相等：</strong>從 $A$、$D$ 分別作 $\overline{BC}$ 的垂線，垂足為 $E$、$F$。則 $\overline{AE}=\overline{DF}$（兩平行線間距離處處相等），$\angle AEB=\angle DFC=90^\circ$，又 $\overline{AB}=\overline{CD}$，由 <strong>RHS</strong>（斜邊與一股）得 $\triangle ABE\cong\triangle DCF$。所以 $\angle B=\angle C$。<br>
+  再由 $\overline{AD}\parallel\overline{BC}$，$\angle A$ 與 $\angle B$ 是同側內角，互補；$\angle D$ 與 $\angle C$ 也互補。既然 $\angle B=\angle C$，就有 $\angle A=\angle D$。<br><br>
+  <strong>② 對角線等長：</strong>看 $\triangle ABC$ 與 $\triangle DCB$：$\overline{AB}=\overline{DC}$（等腰梯形定義），$\angle ABC=\angle DCB$（剛證的底角相等），$\overline{BC}$ 公共，由 <strong>SAS</strong> 得全等，所以 $\overline{AC}=\overline{BD}$。<br><br>
+  <strong>關鍵想法：</strong>等腰梯形的證明，靠的是「作高」把梯形拆成兩個直角三角形加一個矩形。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 17（基本：梯形面積）</span>
+  梯形 $ABCD$ 中，$\overline{AD}\parallel\overline{BC}$，上底 $\overline{AD}=6$，下底 $\overline{BC}=10$，高為 $4$。求面積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>梯形面積公式 $=\dfrac12\times(\text{上底}+\text{下底})\times\text{高}$。<br>
+    面積 $=\dfrac12\times(6+10)\times4=\dfrac12\times16\times4=32$。<br>
+    <strong>為什麼是這個公式？</strong>把兩個全等的梯形拼成一個平行四邊形：底是 $6+10=16$，高是 $4$，面積 $16\times4=64$；一個梯形是它的一半，所以是 $32$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 18（進階：等腰梯形求高）</span>
+  等腰梯形 $ABCD$ 中，$\overline{AD}\parallel\overline{BC}$，$\overline{AD}=4$，$\overline{BC}=10$，兩腰 $\overline{AB}=\overline{CD}=5$。求高與面積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>作高，把梯形拆成「直角三角形＋矩形＋直角三角形」。<br>
+    從 $A$、$D$ 作 $\overline{BC}$ 的垂線，垂足為 $E$、$F$。則 $EF=AD=4$，剩下的 $\overline{BE}+\overline{FC}=10-4=6$；由對稱（兩直角三角形全等），$\overline{BE}=\overline{FC}=3$。<br>
+    在 $\triangle ABE$ 中，$\overline{AE}^2=5^2-3^2=25-9=16$，所以高 $\overline{AE}=4$。<br>
+    面積 $=\dfrac12\times(4+10)\times4=28$。<br>
+    <strong>檢查：</strong>$3$、$4$、$5$ 是直角三角形的一組邊，$9+16=25$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 19（進階：梯形中線）</span>
+  梯形 $ABCD$ 中，$\overline{AD}\parallel\overline{BC}$，上底 $6$、下底 $12$，兩腰中點連線為 $\overline{MN}$。求 $\overline{MN}$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>梯形兩腰中點的連線稱為<strong>梯形中線</strong>，它平行於兩底，長度等於兩底的平均。<br>
+    $\overline{MN}=\dfrac{\overline{AD}+\overline{BC}}{2}=\dfrac{6+12}{2}=9$。<br>
+    <strong>為什麼？</strong>連對角線 $\overline{AC}$，交 $\overline{MN}$ 於 $G$。在 $\triangle ABC$ 中，$M$ 是 $\overline{AB}$ 中點、$MG\parallel BC$，由三角形中點連線性質，$\overline{MG}=\dfrac12\overline{BC}=6$；在 $\triangle ACD$ 中，$N$ 是 $\overline{CD}$ 中點、$GN\parallel AD$，$\overline{GN}=\dfrac12\overline{AD}=3$。所以 $\overline{MN}=6+3=9$。<br>
+    <strong>連結：</strong>這個性質會在國三「比例線段」再正式證明。
+  </div></details>
+</div>
+
+<!-- ============ 七 ============ -->
+<h2>七、四邊形的包含關係與對角線性質整理</h2>
+<p>學了這麼多種四邊形，很容易搞混。其實它們之間有清楚的<strong>包含關係</strong>：正方形是特殊的矩形，也是特殊的菱形；矩形和菱形都是特殊的平行四邊形；平行四邊形又是特殊的四邊形。用一張圖表示，就不會再弄錯。</p>
+
+<svg width="520" height="270" viewBox="0 0 520 270" role="img" aria-label="四邊形的包含關係樹狀圖：四邊形包含平行四邊形，平行四邊形包含矩形與菱形，矩形與菱形共同包含正方形">
+  <g stroke="#5f6b7a" stroke-width="1.6" fill="none">
+    <line x1="260" y1="56" x2="260" y2="80"/>
+    <line x1="260" y1="116" x2="160" y2="140"/>
+    <line x1="260" y1="116" x2="360" y2="140"/>
+    <line x1="160" y1="176" x2="260" y2="200"/>
+    <line x1="360" y1="176" x2="260" y2="200"/>
+  </g>
+  <g fill="#eaf2fb" stroke="#1f2933" stroke-width="1.8">
+    <rect x="190" y="20" width="140" height="36" rx="8"/>
+    <rect x="180" y="80" width="160" height="36" rx="8"/>
+    <rect x="90" y="140" width="140" height="36" rx="8"/>
+    <rect x="290" y="140" width="140" height="36" rx="8"/>
+    <rect x="190" y="200" width="140" height="36" rx="8"/>
+  </g>
+  <g font-size="15" font-weight="600" fill="#1f2933" text-anchor="middle">
+    <text x="260" y="44">四邊形</text>
+    <text x="260" y="104">平行四邊形</text>
+    <text x="160" y="164">矩形</text>
+    <text x="360" y="164">菱形</text>
+    <text x="260" y="224">正方形</text>
+  </g>
+</svg>
+
+<div class="box tip">
+  <span class="label">💡 小技巧：用「加條件」記包含關係</span>
+  <ul>
+    <li>四邊形 <strong>＋ 兩組對邊平行</strong> → 平行四邊形。</li>
+    <li>平行四邊形 <strong>＋ 一個直角</strong> → 矩形。</li>
+    <li>平行四邊形 <strong>＋ 一組鄰邊相等</strong> → 菱形。</li>
+    <li>矩形 <strong>＋ 一組鄰邊相等</strong>（或菱形 ＋ 一個直角）→ 正方形。</li>
+    <li>所以「正方形一定是矩形」是對的；「矩形一定是正方形」是錯的。判斷包含關係時，<strong>條件越多、範圍越小</strong>。</li>
+  </ul>
+</div>
+
+<div class="box thm">
+  <span class="label">整理　各種四邊形的對角線性質</span>
+  <table>
+    <thead><tr><th>四邊形</th><th>對角線互相平分</th><th>對角線等長</th><th>對角線垂直</th><th>對角線平分對角</th></tr></thead>
+    <tbody>
+      <tr><td>平行四邊形</td><td>✔</td><td>不一定</td><td>不一定</td><td>不一定</td></tr>
+      <tr><td>矩形</td><td>✔</td><td>✔</td><td>不一定</td><td>不一定</td></tr>
+      <tr><td>菱形</td><td>✔</td><td>不一定</td><td>✔</td><td>✔</td></tr>
+      <tr><td>正方形</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+      <tr><td>等腰梯形</td><td>不會</td><td>✔</td><td>不一定</td><td>不一定</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 20（基本：由對角線判斷形狀）</span>
+  四邊形 $ABCD$ 的兩條對角線互相平分、等長，但不垂直。判斷 $ABCD$ 是什麼四邊形。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>逐條比對表格。<br>
+    對角線互相平分 ⇒ 平行四邊形。<br>
+    再加上對角線等長 ⇒ 矩形。<br>
+    但不垂直 ⇒ 不是菱形，也就不是正方形。<br>
+    答：$ABCD$ 是<strong>矩形</strong>（不是正方形）。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 21（進階：菱形與矩形的綜合）</span>
+  菱形 $ABCD$ 的對角線 $\overline{AC}=12$、$\overline{BD}=16$。求邊長、周長與面積；若把這個菱形改成「對角線等長」的矩形，面積會變成多少？（假設邊長不變）
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>菱形對角線垂直平分，先求邊長。<br>
+    半對角線為 $6$、$8$，邊長 $=\sqrt{6^2+8^2}=\sqrt{36+64}=\sqrt{100}=10$。<br>
+    周長 $=4\times10=40$。<br>
+    面積 $=\dfrac12\times12\times16=96$。<br>
+    <strong>改成矩形：</strong>邊長不變表示矩形的一邊是 $10$；但題目只說「對角線等長」，沒有給另一邊，所以<strong>面積無法唯一決定</strong>。例如另一邊是 $10$ 時面積 $100$（正方形），另一邊是 $24$ 時面積 $240$。這題提醒我們：<strong>條件不足時不能硬算</strong>，要先確認題目給的資訊夠不夠。
+  </div></details>
+</div>
+
+<!-- ============ 延伸 ============ -->
+<h2>延伸：超出課綱的四邊形性質</h2>
+
+<div class="box ext">
+  <span class="label">延伸　中點四邊形（Varignon 定理）</span>
+  任意四邊形 $ABCD$ 中，取四邊的中點 $E$、$F$、$G$、$H$（依序在 $\overline{AB}$、$\overline{BC}$、$\overline{CD}$、$\overline{DA}$ 上），則 $EFGH$ 一定是<strong>平行四邊形</strong>，而且它的邊分別平行於原四邊形的對角線、長度是對角線的一半。<br><br>
+  <strong>例題 22：</strong>四邊形 $ABCD$ 的對角線 $\overline{AC}=14$、$\overline{BD}=10$，取四邊中點依序連成 $EFGH$。求 $EFGH$ 的邊長與周長。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>在 $\triangle ABC$ 中，$E$、$F$ 分別是 $\overline{AB}$、$\overline{BC}$ 的中點，由三角形中點連線性質，$\overline{EF}\parallel\overline{AC}$ 且 $\overline{EF}=\dfrac12\overline{AC}=7$。<br>
+    同理在 $\triangle ACD$ 中，$\overline{HG}\parallel\overline{AC}$ 且 $\overline{HG}=7$；在 $\triangle ABD$ 中，$\overline{EH}\parallel\overline{BD}$ 且 $\overline{EH}=5$；在 $\triangle BCD$ 中，$\overline{FG}=5$。<br>
+    所以 $EFGH$ 的兩組對邊分別平行且相等，是平行四邊形，邊長為 $7$、$5$，周長 $=2\times(7+5)=24$。<br>
+    <strong>有趣的是：</strong>不管原四邊形多奇怪（甚至不是凸四邊形），中點四邊形永遠是平行四邊形。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　菱形面積公式與箏形</span>
+  <strong>菱形面積</strong> $=\dfrac12\times$（兩對角線乘積）。這是因為對角線把菱形分成四個全等直角三角形。<br><br>
+  <strong>箏形</strong>（舊課綱內容）：兩組<strong>鄰邊</strong>分別相等的四邊形，例如 $AB=AD$、$CB=CD$。箏形的對角線互相垂直，且其中一條平分另一條；面積也可以用 $\dfrac12\times$（對角線乘積）計算。<br><br>
+  <strong>例題 23：</strong>菱形 $ABCD$ 的對角線 $\overline{AC}=10$、$\overline{BD}=24$。求邊長、面積，並說明為什麼面積公式成立。
+  <details><summary>看詳解</summary><div>
+    半對角線為 $5$、$12$，邊長 $=\sqrt{5^2+12^2}=\sqrt{25+144}=\sqrt{169}=13$。<br>
+    面積 $=\dfrac12\times10\times24=120$。<br>
+    <strong>為什麼？</strong>對角線交於 $O$，四個直角三角形 $\triangle AOB$、$\triangle BOC$、$\triangle COD$、$\triangle DOA$ 全等，每個面積 $\dfrac12\times5\times12=30$，共 $4\times30=120$。<br>
+    <strong>對照：</strong>若用「底 $\times$ 高」，底 $13$、高 $=\dfrac{120}{13}\approx9.23$，也可以得到 $120$ ✔。
+  </div></details>
+</div>
+
+<!-- ============ 常見錯誤 ============ -->
+<h2>常見錯誤</h2>
+
+<div class="box warn">
+  <span class="label">⚠ 錯誤 1：把「一組對邊平行、另一組對邊相等」當成平行四邊形</span>
+  <strong>錯在哪：</strong>這個條件<strong>不足以</strong>判定平行四邊形。等腰梯形就是反例：$\overline{AD}\parallel\overline{BC}$，且 $\overline{AB}=\overline{CD}$，但它不是平行四邊形。<br>
+  <strong>正確做法：</strong>要嘛「兩組對邊都平行」，要嘛「兩組對邊都相等」，要嘛「<strong>同一組</strong>對邊平行且相等」。注意「平行」和「相等」必須落在<strong>同一組</strong>對邊上。
+</div>
+
+<div class="box warn">
+  <span class="label">⚠ 錯誤 2：以為平行四邊形的對角線一定等長或垂直</span>
+  <strong>錯在哪：</strong>平行四邊形只保證對角線<strong>互相平分</strong>。對角線等長是矩形的性質，垂直是菱形的性質，兩者都不是平行四邊形的通性。<br>
+  <strong>正確做法：</strong>看到「平行四邊形」只能用「對邊相等、對角相等、對角線互相平分、鄰角互補」；要用對角線等長或垂直，必須先確認它是矩形或菱形。
+</div>
+
+<div class="box warn">
+  <span class="label">⚠ 錯誤 3：梯形面積忘記除以 2</span>
+  <strong>錯在哪：</strong>把 $\dfrac12\times(\text{上底}+\text{下底})\times\text{高}$ 寫成 $(\text{上底}+\text{下底})\times\text{高}$，答案會變成兩倍。<br>
+  <strong>正確做法：</strong>記住「兩個梯形拼成一個平行四邊形」，所以一個梯形是平行四邊形的一半，一定要除以 $2$。
+</div>
+
+<div class="box warn">
+  <span class="label">⚠ 錯誤 4：菱形面積用「邊長 $\times$ 邊長」</span>
+  <strong>錯在哪：</strong>菱形不是正方形，四個角不是直角，不能用邊長平方當面積。<br>
+  <strong>正確做法：</strong>菱形面積 $=\dfrac12\times$（兩對角線乘積）；或先求高，再用「底 $\times$ 高」。
+</div>
+
+<div class="box warn">
+  <span class="label">⚠ 錯誤 5：證明全等時對應角寫錯</span>
+  <strong>錯在哪：</strong>在平行四邊形 $ABCD$ 中連 $\overline{AC}$，$\angle BAC$ 的內錯角是 $\angle DCA$，不是 $\angle DAC$。寫錯對應角，全等就會證錯。<br>
+  <strong>正確做法：</strong>先看「哪兩條平行線被哪條截線所截」：$\overline{AB}\parallel\overline{CD}$ 被 $\overline{AC}$ 所截，內錯角是 $\angle BAC$ 與 $\angle DCA$；$\overline{AD}\parallel\overline{BC}$ 被 $\overline{AC}$ 所截，內錯角是 $\angle DAC$ 與 $\angle BCA$。
+</div>
+
+<!-- ============ 隨堂練習 ============ -->
+<h2>隨堂練習</h2>
+<ol>
+  <li>兩平行線 $L_1\parallel L_2$ 被截線所截，$\angle 1=72^\circ$。求 $\angle 4$ 與 $\angle 6$（沿用第一節圖的編號）。</li>
+  <li>平行四邊形 $ABCD$ 中，$\angle A=(2x+30)^\circ$，$\angle C=(4x-10)^\circ$。求 $x$ 與 $\angle A$。</li>
+  <li>平行四邊形 $ABCD$ 中，$\overline{AB}=7$，$\overline{BC}=4$。求 $\overline{CD}$、$\overline{AD}$ 與周長。</li>
+  <li>平行四邊形 $ABCD$ 的對角線交於 $O$，$\overline{AC}=16$，$\overline{BD}=12$。求 $\overline{OA}$ 與 $\overline{OB}$。</li>
+  <li>四邊形 $ABCD$ 中，$\overline{AB}\parallel\overline{CD}$，$\overline{AD}=\overline{BC}$。它一定是平行四邊形嗎？請說明或舉反例。</li>
+  <li>菱形 $ABCD$ 的對角線 $\overline{AC}=10$、$\overline{BD}=24$。求邊長與面積。</li>
+  <li>矩形 $ABCD$ 中，$\overline{AB}=8$，對角線 $\overline{AC}=17$。求 $\overline{BC}$ 與面積。</li>
+  <li>等腰梯形 $ABCD$ 中，$\overline{AD}\parallel\overline{BC}$，$\overline{AD}=5$，$\overline{BC}=11$，兩腰均為 $5$。求高與面積。</li>
+</ol>
+<details><summary>隨堂練習答案</summary><div>
+  1. $\angle 4$ 與 $\angle 1$ 在 $P$ 點合起來是平角：$\angle 4=180^\circ-72^\circ=108^\circ$；$\angle 6$ 與 $\angle 4$ 是內錯角：$\angle 6=108^\circ$。<br>
+  2. 對角相等：$2x+30=4x-10$ ⇒ $2x=40$ ⇒ $x=20$；$\angle A=2\times20+30=70^\circ$。<br>
+  3. 對邊相等：$\overline{CD}=7$，$\overline{AD}=4$；周長 $=2\times(7+4)=22$。<br>
+  4. 對角線互相平分：$\overline{OA}=\dfrac{16}{2}=8$，$\overline{OB}=\dfrac{12}{2}=6$。<br>
+  5. 不一定。等腰梯形就是反例：$\overline{AD}\parallel\overline{BC}$、$\overline{AB}=\overline{CD}$，但不是平行四邊形。要「同一組對邊平行且相等」才可以。<br>
+  6. 半對角線 $5$、$12$，邊長 $=\sqrt{5^2+12^2}=13$；面積 $=\dfrac12\times10\times24=120$。<br>
+  7. 矩形 $\triangle ABC$ 為直角三角形：$\overline{BC}=\sqrt{17^2-8^2}=\sqrt{289-64}=\sqrt{225}=15$；面積 $=8\times15=120$。<br>
+  8. 作高，兩側各突出 $\dfrac{11-5}{2}=3$；高 $=\sqrt{5^2-3^2}=4$；面積 $=\dfrac12\times(5+11)\times4=32$。
+</div></details>
+
+<!-- ============ 課後習題 ============ -->
+<h2>課後習題</h2>
+<h3>基礎題</h3>
+<ol>
+  <li>兩平行線被截線所截，$\angle 3=(4x-5)^\circ$，$\angle 6=(2x+35)^\circ$，且 $\angle 3$、$\angle 6$ 是同側內角。求 $x$、$\angle 3$、$\angle 6$。</li>
+  <li>平行四邊形 $ABCD$ 中，$\angle B=115^\circ$。求 $\angle A$、$\angle C$、$\angle D$。</li>
+  <li>平行四邊形 $ABCD$ 中，$\overline{AB}=9$，$\overline{BC}=6$。求周長。</li>
+  <li>矩形長 $12$、寬 $5$。求對角線長。</li>
+</ol>
+<h3>進階題</h3>
+<ol start="5">
+  <li>平行四邊形 $ABCD$ 中，$\overline{AB}=8$，$\overline{BC}=12$，$\angle A$ 的角平分線交 $\overline{BC}$ 於 $E$。求 $\overline{EC}$。</li>
+  <li>平行四邊形 $ABCD$ 的面積為 $48$，$\overline{AB}=8$。求 $\overline{AB}$ 邊上的高。</li>
+  <li>菱形 $ABCD$ 中，$\angle A=60^\circ$，邊長為 $6$。求對角線 $\overline{BD}$ 與 $\overline{AC}$。</li>
+  <li>等腰梯形 $ABCD$ 中，$\overline{AD}\parallel\overline{BC}$，$\overline{AD}=6$，$\overline{BC}=14$，兩腰均為 $5$。求高與面積。</li>
+</ol>
+<h3>挑戰題</h3>
+<ol start="9">
+  <li>平行四邊形 $ABCD$ 的對角線交於 $O$，過 $O$ 作一直線交 $\overline{AB}$ 於 $E$、交 $\overline{CD}$ 於 $F$。證明 $\overline{OE}=\overline{OF}$。</li>
+  <li>四邊形 $ABCD$ 的對角線交於 $O$，且 $\overline{OA}=\overline{OC}$、$\overline{OB}=\overline{OD}$。證明 $ABCD$ 是平行四邊形。</li>
+  <li>梯形 $ABCD$ 中，$\overline{AD}\parallel\overline{BC}$，$\overline{AD}=4$，$\overline{BC}=10$，高為 $5$。兩腰中點連線 $\overline{MN}$ 交對角線 $\overline{AC}$ 於 $P$。求 $\overline{MN}$ 與 $\overline{MP}$。</li>
+</ol>
+<details><summary>課後習題答案</summary><div>
+  1. 同側內角互補：$(4x-5)+(2x+35)=180$ ⇒ $6x+30=180$ ⇒ $x=25$；$\angle 3=4\times25-5=95^\circ$，$\angle 6=2\times25+35=85^\circ$，$95+85=180$ ✔。<br>
+  2. 鄰角互補：$\angle A=180^\circ-115^\circ=65^\circ$；對角相等：$\angle C=\angle A=65^\circ$，$\angle D=\angle B=115^\circ$。<br>
+  3. 周長 $=2\times(9+6)=30$。<br>
+  4. 對角線 $=\sqrt{12^2+5^2}=\sqrt{144+25}=\sqrt{169}=13$。<br>
+  5. $\overline{AD}\parallel\overline{BC}$ ⇒ $\angle DAE=\angle AEB$；$\overline{AE}$ 平分 $\angle A$ ⇒ $\angle BAE=\angle DAE$；所以 $\angle BAE=\angle AEB$，$\triangle ABE$ 等腰，$\overline{BE}=\overline{AB}=8$。$\overline{EC}=\overline{BC}-\overline{BE}=12-8=4$。<br>
+  6. 面積 $=$ 底 $\times$ 高 ⇒ $48=8\times h$ ⇒ $h=6$。<br>
+  7. $\angle A=60^\circ$ 且 $\overline{AB}=\overline{AD}=6$ ⇒ $\triangle ABD$ 是正三角形 ⇒ $\overline{BD}=6$。菱形對角線垂直平分，半對角線 $\overline{BO}=3$，$\overline{AO}=\sqrt{6^2-3^2}=\sqrt{27}=3\sqrt3$，所以 $\overline{AC}=2\times3\sqrt3=6\sqrt3$。<br>
+  8. 兩側各突出 $\dfrac{14-6}{2}=4$；高 $=\sqrt{5^2-4^2}=3$；面積 $=\dfrac12\times(6+14)\times3=30$。<br>
+  9. 在 $\triangle OAE$ 與 $\triangle OCF$ 中：$\angle OAE=\angle OCF$（$\overline{AB}\parallel\overline{CD}$ 的內錯角）、$\overline{OA}=\overline{OC}$（對角線互相平分）、$\angle AOE=\angle COF$（對頂角），由 ASA 得全等，所以 $\overline{OE}=\overline{OF}$。<br>
+  10. $\angle AOB=\angle COD$（對頂角），$\overline{OA}=\overline{OC}$、$\overline{OB}=\overline{OD}$，由 SAS 得 $\triangle OAB\cong\triangle OCD$ ⇒ $\angle OAB=\angle OCD$ ⇒ $\overline{AB}\parallel\overline{CD}$；同理 $\overline{AD}\parallel\overline{BC}$。所以 $ABCD$ 是平行四邊形。<br>
+  11. 梯形中線 $\overline{MN}=\dfrac{4+10}{2}=7$。在 $\triangle ABC$ 中，$M$ 為 $\overline{AB}$ 中點且 $\overline{MP}\parallel\overline{BC}$，由中點連線性質 $\overline{MP}=\dfrac12\overline{BC}=5$。（$\overline{PN}=7-5=2=\dfrac12\overline{AD}$ ✔）
+</div></details>
+
+<!-- ============ 重點整理 ============ -->
+<h2>八、重點整理</h2>
+<div class="box tip">
+  <span class="label">📋 重點整理</span>
+  <table>
+    <thead><tr><th>主題</th><th>條件</th><th>結論</th></tr></thead>
+    <tbody>
+      <tr><td>平行線截角</td><td>$L_1\parallel L_2$</td><td>同位角相等、內錯角相等、同側內角互補</td></tr>
+      <tr><td>平行判別</td><td>同位角相等或內錯角相等或同側內角互補</td><td>兩直線平行</td></tr>
+      <tr><td>平行線距離</td><td>$L_1\parallel L_2$</td><td>處處相等，是定值</td></tr>
+      <tr><td>平行四邊形性質</td><td>兩組對邊平行</td><td>對邊相等、對角相等、鄰角互補、對角線互相平分</td></tr>
+      <tr><td>平行四邊形判別</td><td>兩組對邊相等／一組對邊平行且相等／兩組對角相等／對角線互相平分</td><td>平行四邊形</td></tr>
+      <tr><td>矩形</td><td>平行四邊形 ＋ 一個直角</td><td>四角直角、對角線等長</td></tr>
+      <tr><td>菱形</td><td>平行四邊形 ＋ 一組鄰邊相等</td><td>四邊相等、對角線垂直、對角線平分對角</td></tr>
+      <tr><td>正方形</td><td>矩形 ＋ 菱形</td><td>兼具兩者所有性質</td></tr>
+      <tr><td>梯形</td><td>只有一組對邊平行</td><td>面積 $=\dfrac12\times(\text{上底}+\text{下底})\times\text{高}$</td></tr>
+      <tr><td>等腰梯形</td><td>兩腰相等</td><td>兩底角相等、對角線等長</td></tr>
+      <tr><td>梯形中線</td><td>兩腰中點連線</td><td>平行兩底，長 $=\dfrac{\text{上底}+\text{下底}}{2}$</td></tr>
+    </tbody>
+  </table>
+  <p>解題口訣：<strong>看到平行先找角，看到四邊形先連對角線；證邊相等用全等，證平行用內錯角。</strong></p>
+  <p>下一課「相似形」會把這一課的「平行 ⇒ 角相等」升級成「平行 ⇒ 三角形相似」，並用比例關係處理更多圖形問題。這一課的平行四邊形與梯形，也會在相似形的題目中大量出現。</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_9_三角形的基本性質.html">← 上一課：三角形的基本性質</a>
+  <span></span>
+</footer>
+</div>
+</body>
+</html>

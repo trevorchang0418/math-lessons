@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中三年級（數甲）｜第 1 課 隨機變數與期望值</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">高中三年級（數甲）</a> › 第 1 課</nav>
+
+<header class="lesson">
+  <div class="tag">高中三年級（數甲）・第 1 課</div>
+  <h1>隨機變數與期望值</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>理解<strong>隨機變數</strong>是「把每個試驗結果對應到一個數」的規則，並能寫出離散型隨機變數的<strong>機率分布</strong>。</li>
+    <li>理解<strong>期望值</strong>是「長期平均」，能計算 $E(X)$，並用來判斷遊戲是否公平、做決策。</li>
+    <li>會用 $E(aX+b)=aE(X)+b$ 簡化計算。</li>
+    <li>理解<strong>變異數</strong>與<strong>標準差</strong>衡量「分散程度」，會用 $\operatorname{Var}(X)=E(X^2)-\mu^2$ 計算。</li>
+    <li>會用 $\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)$ 處理線性變換（例如調分、單位換算）。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li><strong>高一「排列與組合」</strong>：$C^n_k=\dfrac{n!}{k!\,(n-k)!}$，用來數樣本點。</li>
+    <li><strong>高一「機率」</strong>：古典機率 $P(A)=\dfrac{n(A)}{n(S)}$（每個樣本點出現機會相等時）；餘事件 $P(A')=1-P(A)$；互斥事件 $P(A\cup B)=P(A)+P(B)$。</li>
+    <li><strong>高一「數據分析」</strong>：一組資料 $x_1,\dots,x_n$ 的算術平均數 $\bar x=\dfrac1n\sum x_i$、標準差 $\sigma=\sqrt{\dfrac1n\sum (x_i-\bar x)^2}=\sqrt{\dfrac1n\sum x_i^2-\bar x^2}$。本課的期望值、標準差正是它們的「機率版本」。</li>
+    <li><strong>高二「條件機率與貝氏定理」</strong>：獨立事件 $P(A\cap B)=P(A)P(B)$。</li>
+  </ul>
+</div>
+
+<h2>引言：這一課在學什麼、為什麼要學</h2>
+<p>夜市有一個攤位：付 20 元擲一顆骰子，擲出 6 點可以拿 100 元，其他點數什麼都拿不到。你該玩嗎？玩一次的結果無法預測——可能賺 80 元，也可能虧 20 元。但如果玩很多次，「平均每次」會賺還是虧？這就是<strong>期望值</strong>要回答的問題。</p>
+<p>過去學機率時，我們關心「某個事件發生的機率」；這一課我們進一步把每個結果<strong>換成一個數</strong>（獎金、正面個數、點數和……），這個「會隨機改變的數」就叫做<strong>隨機變數</strong>。有了數，就可以算平均（期望值）、算分散程度（變異數、標準差）。保險公司訂保費、遊戲設計獎金、品管估計不良品數，用的都是這一套工具；下一課的二項分布也是建立在這裡。</p>
+
+<!-- ============ 一 ============ -->
+<h2>一、隨機變數</h2>
+<p>先看一個具體的例子。投擲兩枚公正硬幣，樣本空間為 $S=\{\text{正正},\ \text{正反},\ \text{反正},\ \text{反反}\}$。如果我們只關心「出現幾個正面」，就可以把每個結果對應到一個數：</p>
+<p style="text-align:center">正正 $\to 2$，　正反 $\to 1$，　反正 $\to 1$，　反反 $\to 0$。</p>
+<p>這個「對應規則」就是一個函數，定義域是樣本空間，值域是實數。</p>
+
+<div class="box def">
+  <span class="label">定義　隨機變數</span>
+  設 $S$ 為某隨機試驗的樣本空間。若 $X$ 是一個規則，把 $S$ 中的<strong>每一個</strong>樣本點對應到<strong>恰好一個</strong>實數，則稱 $X$ 為一個<strong>隨機變數</strong>（random variable），通常用大寫英文字母 $X,Y,Z$ 表示。
+  <ul>
+    <li>「$X=k$」表示「所有對應到 $k$ 的樣本點所成的事件」，例如上例中 $\{X=1\}=\{\text{正反},\text{反正}\}$。</li>
+    <li>若 $X$ 的可能值只有有限個（或可以一個一個列出來），稱為<strong>離散型隨機變數</strong>。高中只處理離散型。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼要把結果變成數？</span>
+  樣本點本身（「正反」「紅白」）沒辦法相加或平均，但數可以。把結果換成數以後，我們才能問「平均會得到多少」「結果會差多遠」。另外，同一個試驗可以定義很多不同的隨機變數：擲兩顆骰子，可以看「點數和」「點數差」「較大的點數」「是否出現 6」……要看哪一個，取決於你關心的問題。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基本）</span>
+  擲一顆公正骰子兩次。設 $X$ 為兩次點數和，$Y$ 為兩次中較大的點數（相同時取該點數）。<br>
+  (1) 分別寫出 $X$、$Y$ 所有可能的值。　(2) 事件 $\{X=4\}$ 包含哪些樣本點？求 $P(X=4)$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>樣本點是有序數對 $(a,b)$，共 $6\times6=36$ 個，且每個機會相等。<br>
+    (1) 點數和最小 $1+1=2$，最大 $6+6=12$，中間每個整數都做得到，所以 $X$ 的可能值為 $2,3,\dots,12$。<br>
+    　　較大點數最小是 $1$（兩次都 1），最大是 $6$，所以 $Y$ 的可能值為 $1,2,3,4,5,6$。<br>
+    (2) 和為 4 的有序數對：$(1,3),(2,2),(3,1)$，所以 $\{X=4\}=\{(1,3),(2,2),(3,1)\}$，$P(X=4)=\dfrac{3}{36}=\dfrac1{12}$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（進階）</span>
+  袋中有 3 顆紅球、2 顆白球，一次取出 2 顆。設 $X$ 為取到的紅球數。寫出 $X$ 的可能值，並說明 $\{X=1\}$ 有幾個樣本點。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>「一次取 2 顆」不計順序，樣本空間大小用組合數：$n(S)=C^5_2=10$。把 5 顆球想成可區分的（紅$_1$、紅$_2$、紅$_3$、白$_1$、白$_2$），每種取法機會相等。<br>
+    紅球數可以是 $0$（取到 2 白）、$1$（1 紅 1 白）、$2$（2 紅），所以 $X\in\{0,1,2\}$。<br>
+    $\{X=1\}$：從 3 紅中選 1、從 2 白中選 1，共 $C^3_1\cdot C^2_1=6$ 個樣本點。
+  </div></details>
+</div>
+
+<!-- ============ 二 ============ -->
+<h2>二、機率分布</h2>
+<p>知道 $X$ 可能取哪些值還不夠，還要知道<strong>取各個值的機率</strong>。把這些資訊列成一張表，就得到 $X$ 的機率分布。</p>
+
+<div class="box def">
+  <span class="label">定義　機率分布</span>
+  設離散型隨機變數 $X$ 的可能值為 $x_1,x_2,\dots,x_n$，且 $P(X=x_i)=p_i$。把它們列成
+  <table>
+    <tr><th>$X=x_i$</th><td>$x_1$</td><td>$x_2$</td><td>$\cdots$</td><td>$x_n$</td></tr>
+    <tr><th>$P(X=x_i)$</th><td>$p_1$</td><td>$p_2$</td><td>$\cdots$</td><td>$p_n$</td></tr>
+  </table>
+  稱為 $X$ 的<strong>機率分布</strong>。它一定滿足：
+  $$\text{(1) } p_i\ge 0\quad\text{(2) } p_1+p_2+\cdots+p_n=1.$$
+</div>
+
+<div class="box why">
+  <span class="label">為什麼機率和一定是 1？</span>
+  因為每個樣本點<strong>恰好</strong>對應到一個值，所以事件 $\{X=x_1\},\{X=x_2\},\dots,\{X=x_n\}$ 兩兩互斥，而且合起來就是整個樣本空間 $S$。由互斥事件的加法，$p_1+\cdots+p_n=P(S)=1$。寫完分布後<strong>一定要檢查總和是否為 1</strong>，這是最好用的驗算。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（基本）</span>
+  承例題 2（3 紅 2 白取 2 顆，$X$ 為紅球數），寫出 $X$ 的機率分布。
+  <details><summary>看詳解</summary><div>
+    $n(S)=C^5_2=10$。<br>
+    $P(X=0)=\dfrac{C^2_2}{10}=\dfrac1{10}$（2 顆都白）；<br>
+    $P(X=1)=\dfrac{C^3_1C^2_1}{10}=\dfrac6{10}$；<br>
+    $P(X=2)=\dfrac{C^3_2}{10}=\dfrac3{10}$。<br>
+    <table>
+      <tr><th>$X$</th><td>0</td><td>1</td><td>2</td></tr>
+      <tr><th>$P$</th><td>$\frac1{10}$</td><td>$\frac6{10}$</td><td>$\frac3{10}$</td></tr>
+    </table>
+    驗算：$\frac{1+6+3}{10}=1$ ✓。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（進階）</span>
+  擲一顆公正骰子兩次，$Y$ 為較大的點數。求 $Y$ 的機率分布，並畫出機率分布圖。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>直接數「最大值恰為 $k$」容易數錯（$(k,k)$ 會重複算），先數比較好數的「最大值 $\le k$」。<br>
+    「$Y\le k$」等於「兩次都 $\le k$」，有 $k\times k=k^2$ 種。<br>
+    所以「$Y=k$」$=$「$Y\le k$」扣掉「$Y\le k-1$」，有 $k^2-(k-1)^2=2k-1$ 種：
+    $$P(Y=k)=\frac{2k-1}{36},\quad k=1,2,\dots,6.$$
+    <table>
+      <tr><th>$Y$</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+      <tr><th>$P$</th><td>$\frac1{36}$</td><td>$\frac3{36}$</td><td>$\frac5{36}$</td><td>$\frac7{36}$</td><td>$\frac9{36}$</td><td>$\frac{11}{36}$</td></tr>
+    </table>
+    驗算：$1+3+5+7+9+11=36$ ✓。分布圖如下（長條高度與機率成正比）。
+  </div></details>
+</div>
+
+<svg width="520" height="240" viewBox="0 0 520 240" role="img" aria-label="Y 為兩次擲骰較大點數的機率分布長條圖，Y=1 到 6 的機率依序為 1/36、3/36、5/36、7/36、9/36、11/36">
+  <line x1="40" y1="200" x2="500" y2="200" stroke="#1f2933" stroke-width="2"/>
+  <line x1="40" y1="200" x2="40" y2="20" stroke="#1f2933" stroke-width="2"/>
+  <g fill="#2f5d8a">
+    <rect x="45" y="185" width="30" height="15"/>
+    <rect x="115" y="155" width="30" height="45"/>
+    <rect x="185" y="125" width="30" height="75"/>
+    <rect x="255" y="95" width="30" height="105"/>
+    <rect x="325" y="65" width="30" height="135"/>
+    <rect x="395" y="35" width="30" height="165"/>
+  </g>
+  <g font-size="13" text-anchor="middle" fill="#1f2933">
+    <text x="60" y="218">1</text><text x="130" y="218">2</text><text x="200" y="218">3</text>
+    <text x="270" y="218">4</text><text x="340" y="218">5</text><text x="410" y="218">6</text>
+    <text x="60" y="180">1/36</text><text x="130" y="150">3/36</text><text x="200" y="120">5/36</text>
+    <text x="270" y="90">7/36</text><text x="340" y="60">9/36</text><text x="410" y="30">11/36</text>
+    <text x="480" y="218">Y</text>
+  </g>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 5（進階）</span>
+  隨機變數 $X$ 的機率分布為 $P(X=k)=ck$，$k=1,2,3,4$，其中 $c$ 為常數。求 $c$ 與 $P(X\ge 3)$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>分布裡有未知常數，先想到「機率總和為 1」。<br>
+    $c(1+2+3+4)=10c=1\Rightarrow c=\dfrac1{10}$。<br>
+    $P(X\ge3)=P(X=3)+P(X=4)=\dfrac{3+4}{10}=\dfrac7{10}$。
+  </div></details>
+</div>
+
+<!-- ============ 三 ============ -->
+<h2>三、期望值</h2>
+<p>回到引言的夜市遊戲。假設玩了 600 次，按照機率，大約有 $100$ 次擲出 6 點（每次淨賺 80 元），$500$ 次沒有（每次淨虧 20 元）。總淨利約 $100\times80+500\times(-20)=-2000$ 元，平均每次約 $-\dfrac{2000}{600}=-\dfrac{10}{3}$ 元。注意這個平均可以改寫成
+$$\frac{100}{600}\times 80+\frac{500}{600}\times(-20)=\frac16\times80+\frac56\times(-20)=-\frac{10}3.$$
+也就是「<strong>每個值 × 它的機率，再全部加起來</strong>」。</p>
+
+<div class="box def">
+  <span class="label">定義　期望值</span>
+  設離散型隨機變數 $X$ 的機率分布為 $P(X=x_i)=p_i$，$i=1,\dots,n$。定義 $X$ 的<strong>期望值</strong>（expected value）為
+  $$E(X)=x_1p_1+x_2p_2+\cdots+x_np_n=\sum_{i=1}^{n}x_ip_i.$$
+  常記為 $\mu$ 或 $\mu_X$，也稱為 $X$ 的<strong>平均數</strong>。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼期望值就是「長期平均」？</span>
+  把試驗重複做 $N$ 次，設 $X=x_i$ 出現 $f_i$ 次。這 $N$ 個觀察值的算術平均數是
+  $$\bar x=\frac{x_1f_1+x_2f_2+\cdots+x_nf_n}{N}=x_1\cdot\frac{f_1}N+x_2\cdot\frac{f_2}N+\cdots+x_n\cdot\frac{f_n}N.$$
+  當 $N$ 很大時，相對次數 $\dfrac{f_i}{N}$ 會趨近於機率 $p_i$（這就是機率的頻率解釋，數學上稱為「大數法則」），所以 $\bar x$ 會趨近於 $\sum x_ip_i=E(X)$。<br>
+  另一個直觀：把機率分布想成數線上的「重量」——在 $x_i$ 的位置放重量 $p_i$，則 $E(X)$ 就是這根數線的<strong>平衡點（重心）</strong>。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（基本）</span>
+  (1) 擲一顆公正骰子，$X$ 為點數，求 $E(X)$。<br>
+  (2) 承例題 3（3 紅 2 白取 2 顆），求紅球數的期望值。
+  <details><summary>看詳解</summary><div>
+    (1) $E(X)=\dfrac{1+2+3+4+5+6}{6}=\dfrac{21}6=3.5$。<br>
+    　　注意 $3.5$ 不是骰子可能擲出的點數——期望值是「平均」，不需要是可能值。<br>
+    (2) $E(X)=0\cdot\dfrac1{10}+1\cdot\dfrac6{10}+2\cdot\dfrac3{10}=\dfrac{12}{10}=1.2$（顆）。<br>
+    　　直觀檢查：5 顆中紅球佔 $\frac35$，取 2 顆平均應有 $2\times\frac35=1.2$ 顆紅球，一致。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（基本：判斷遊戲公平）</span>
+  擲一顆公正骰子：擲出 6 點得 100 元；擲出 4 或 5 點得 30 元；擲出 1、2、3 點要付 40 元。設 $X$ 為玩一次的淨收入（元）。求 $E(X)$，並判斷對玩家是否有利。
+  <details><summary>看詳解</summary><div>
+    <table>
+      <tr><th>$X$</th><td>$100$</td><td>$30$</td><td>$-40$</td></tr>
+      <tr><th>$P$</th><td>$\frac16$</td><td>$\frac26$</td><td>$\frac36$</td></tr>
+    </table>
+    $E(X)=\dfrac{100+60-120}{6}=\dfrac{40}6=\dfrac{20}3\approx6.67$（元）。<br>
+    期望值為正，長期而言玩家平均每次約賺 6.67 元，對玩家有利。若期望值為 0，稱為<strong>公平遊戲</strong>。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（進階）</span>
+  (1) 承例題 4，求兩次擲骰較大點數 $Y$ 的期望值。<br>
+  (2) 某彩券發行 1000 張，每張售價 20 元。頭獎 1 張 5000 元、二獎 10 張各 500 元、三獎 50 張各 100 元。求買一張彩券的期望淨收入。
+  <details><summary>看詳解</summary><div>
+    (1) $E(Y)=\dfrac{1\cdot1+2\cdot3+3\cdot5+4\cdot7+5\cdot9+6\cdot11}{36}=\dfrac{1+6+15+28+45+66}{36}=\dfrac{161}{36}\approx4.47$。<br>
+    　　合理性：比一顆骰子的 $3.5$ 大，因為取兩次中較大的。<br>
+    (2) <strong>想法：</strong>先算「期望獎金」，再扣售價（下一節會說明為什麼可以直接扣）。<br>
+    　　設 $W$ 為獎金：$E(W)=5000\cdot\dfrac1{1000}+500\cdot\dfrac{10}{1000}+100\cdot\dfrac{50}{1000}+0\cdot\dfrac{939}{1000}=5+5+5=15$（元）。<br>
+    　　淨收入 $=W-20$，期望淨收入 $=15-20=-5$ 元。平均每買一張虧 5 元。
+  </div></details>
+</div>
+
+<!-- ============ 四 ============ -->
+<h2>四、期望值的性質</h2>
+<p>例題 8(2) 裡我們直接用「期望獎金 − 售價」。這樣做對嗎？更一般地，如果把隨機變數乘上一個數再加一個數（例如換單位、調分、扣成本），期望值怎麼變？</p>
+
+<div class="box thm">
+  <span class="label">性質　期望值的線性</span>
+  設 $X$ 為隨機變數，$a,b$ 為常數，則
+  $$E(aX+b)=aE(X)+b.$$
+  特例：$E(b)=b$（常數的期望值是自己），$E(aX)=aE(X)$。
+</div>
+
+<div class="box why">
+  <span class="label">證明</span>
+  設 $P(X=x_i)=p_i$。$Y=aX+b$ 在 $X=x_i$ 時取值 $ax_i+b$，機率也是 $p_i$，所以
+  $$E(aX+b)=\sum(ax_i+b)p_i=a\sum x_ip_i+b\sum p_i=aE(X)+b\cdot1.$$
+  關鍵是 $\sum p_i=1$。直觀上：每個資料都乘 $a$ 再加 $b$，平均數也跟著乘 $a$ 再加 $b$。
+</div>
+
+<div class="box thm">
+  <span class="label">性質　函數的期望值</span>
+  若 $g$ 是函數，則 $g(X)$ 也是隨機變數，且
+  $$E\big(g(X)\big)=\sum g(x_i)\,p_i.$$
+  例如 $E(X^2)=\sum x_i^2p_i$。不必先求出 $g(X)$ 的分布。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（基本）</span>
+  擲一顆公正骰子，點數為 $X$。(1) 若得分 $Y=2X-1$，求 $E(Y)$。(2) 若得 $X^2$ 元，求期望得多少元。
+  <details><summary>看詳解</summary><div>
+    (1) $E(X)=3.5$，所以 $E(Y)=2(3.5)-1=6$。<br>
+    (2) 這是 $g(X)=X^2$，不能用線性性質（$X^2$ 不是 $aX+b$ 型）。直接算：
+    $$E(X^2)=\frac{1+4+9+16+25+36}6=\frac{91}6\approx15.17\ \text{元}.$$
+    注意 $\big(E(X)\big)^2=12.25\ne\dfrac{91}6$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（進階）</span>
+  某城市七月每日最高氣溫 $C$（°C）的期望值為 $33$。華氏溫度 $F=\dfrac95C+32$。(1) 求 $E(F)$。(2) 某冷飲店每日利潤 $R=150C-2000$（元），求期望日利潤。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>兩者都是 $C$ 的一次式，直接用 $E(aX+b)=aE(X)+b$，完全不需要知道 $C$ 的分布。<br>
+    (1) $E(F)=\dfrac95\times33+32=59.4+32=91.4$（°F）。<br>
+    (2) $E(R)=150\times33-2000=4950-2000=2950$（元）。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　和的期望值與指標變數（超出課綱）</span>
+  對任意兩個隨機變數（同一個試驗上定義），總有
+  $$E(X+Y)=E(X)+E(Y),$$
+  <strong>不需要獨立</strong>。（證明：$E(X+Y)=\sum_{\text{樣本點 }s}\big(X(s)+Y(s)\big)P(s)=\sum X(s)P(s)+\sum Y(s)P(s)$。）<br>
+  這讓我們可以把複雜的「計數」拆成很多個 0／1 的<strong>指標變數</strong>：若事件 $A$ 發生令 $I=1$，否則 $I=0$，則 $E(I)=1\cdot P(A)+0=P(A)$。
+  <div class="box ex">
+    <span class="label">延伸例題</span>
+    4 封信隨機放入 4 個寫好地址的信封（每封一個）。求「放對信封的信數」的期望值。
+    <details><summary>看詳解</summary><div>
+      <strong>想法：</strong>直接寫分布很麻煩（要用錯排），改用指標變數。<br>
+      令 $I_k=1$ 表示第 $k$ 封信放對，否則 $0$。第 $k$ 封信放對的機率是 $\dfrac14$，所以 $E(I_k)=\dfrac14$。<br>
+      放對的信數 $X=I_1+I_2+I_3+I_4$，所以 $E(X)=4\times\dfrac14=1$。<br>
+      驗證（直接寫分布）：$P(X=0)=\frac9{24}$、$P(X=1)=\frac8{24}$、$P(X=2)=\frac6{24}$、$P(X=4)=\frac1{24}$，$E(X)=\frac{8+12+4}{24}=1$ ✓。有趣的是，不管幾封信，答案都是 1。
+    </div></details>
+  </div>
+</div>
+
+<!-- ============ 五 ============ -->
+<h2>五、變異數與標準差</h2>
+<p>比較兩個遊戲：遊戲甲淨收入 $X$ 為 $\pm1$ 元各一半機率；遊戲乙淨收入 $Y$ 為 $\pm1000$ 元各一半機率。兩者期望值都是 0，但乙的風險顯然大得多。期望值只告訴我們「中心」在哪，還需要一個量描述「離中心多遠」。</p>
+
+<div class="box def">
+  <span class="label">定義　變異數、標準差</span>
+  設 $X$ 的期望值為 $\mu$，$P(X=x_i)=p_i$。定義
+  $$\operatorname{Var}(X)=E\big((X-\mu)^2\big)=\sum_{i=1}^n(x_i-\mu)^2p_i,\qquad \sigma_X=\sqrt{\operatorname{Var}(X)}.$$
+  $\operatorname{Var}(X)$ 稱為<strong>變異數</strong>（也記為 $\sigma^2$），$\sigma_X$ 稱為<strong>標準差</strong>。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼用「平方」、為什麼要開根號？</span>
+  <ul>
+    <li>直接平均「偏差」$x_i-\mu$ 沒用：$E(X-\mu)=E(X)-\mu=0$，正負互相抵消。</li>
+    <li>取平方後都變成非負，離中心越遠貢獻越大；而且平方好做代數運算（下面的公式就靠它）。</li>
+    <li>平方會讓單位也變平方（元 → 元²），所以再開根號，標準差的單位就和 $X$ 一樣，可以直接和期望值比較。</li>
+  </ul>
+  上面的兩個遊戲：$\operatorname{Var}(X)=1$、$\sigma_X=1$；$\operatorname{Var}(Y)=1000^2$、$\sigma_Y=1000$，清楚反映風險差異。
+</div>
+
+<div class="box thm">
+  <span class="label">定理　變異數的計算公式</span>
+  $$\operatorname{Var}(X)=E(X^2)-\big(E(X)\big)^2=\sum x_i^2p_i-\mu^2.$$
+  口訣：「<strong>平方的平均 減 平均的平方</strong>」。
+</div>
+
+<div class="box why">
+  <span class="label">證明</span>
+  展開平方：
+  $$\sum(x_i-\mu)^2p_i=\sum x_i^2p_i-2\mu\sum x_ip_i+\mu^2\sum p_i=E(X^2)-2\mu\cdot\mu+\mu^2\cdot1=E(X^2)-\mu^2.$$
+  由於 $\operatorname{Var}(X)\ge0$，順便得到 $E(X^2)\ge\big(E(X)\big)^2$，等號成立若且唯若 $X$ 只取一個值（$X$ 為常數）。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（基本）</span>
+  擲一顆公正骰子，點數為 $X$。求 $\operatorname{Var}(X)$ 與 $\sigma_X$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>用定義要算 6 個 $(x_i-3.5)^2$，有小數；用公式較快。<br>
+    $E(X)=\dfrac72$，$E(X^2)=\dfrac{91}6$（例題 9）。<br>
+    $\operatorname{Var}(X)=\dfrac{91}6-\dfrac{49}4=\dfrac{182-147}{12}=\dfrac{35}{12}$，$\sigma_X=\sqrt{\dfrac{35}{12}}\approx1.71$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（進階）</span>
+  承例題 3（3 紅 2 白取 2 顆，$X$ 為紅球數，分布為 $\frac1{10},\frac6{10},\frac3{10}$），分別用定義與公式求 $\operatorname{Var}(X)$，並求標準差。
+  <details><summary>看詳解</summary><div>
+    $\mu=1.2$。<br>
+    <strong>定義：</strong>$(0-1.2)^2\cdot0.1+(1-1.2)^2\cdot0.6+(2-1.2)^2\cdot0.3=0.144+0.024+0.192=0.36$。<br>
+    <strong>公式：</strong>$E(X^2)=0\cdot0.1+1\cdot0.6+4\cdot0.3=1.8$，$\operatorname{Var}(X)=1.8-1.2^2=1.8-1.44=0.36$。<br>
+    兩法一致，$\sigma_X=\sqrt{0.36}=0.6$。
+  </div></details>
+</div>
+
+<!-- ============ 六 ============ -->
+<h2>六、線性變換下的變異數與標準化</h2>
+<p>如果把成績全部加 10 分，分數的「分散程度」會變嗎？不會——整體往右平移，彼此的差距不變。如果全部乘以 2 呢？差距變 2 倍，平方後的變異數就變 4 倍。</p>
+
+<div class="box thm">
+  <span class="label">定理　$\operatorname{Var}(aX+b)$</span>
+  設 $a,b$ 為常數，則
+  $$\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X),\qquad \sigma_{aX+b}=|a|\,\sigma_X.$$
+</div>
+
+<div class="box why">
+  <span class="label">證明</span>
+  令 $Y=aX+b$，則 $E(Y)=a\mu+b$，偏差 $Y-E(Y)=(aX+b)-(a\mu+b)=a(X-\mu)$——加的 $b$ 被抵消了。所以
+  $$\operatorname{Var}(Y)=E\big(a^2(X-\mu)^2\big)=a^2E\big((X-\mu)^2\big)=a^2\operatorname{Var}(X).$$
+  開根號時 $\sqrt{a^2}=|a|$，所以標準差乘的是 $|a|$，不是 $a$（標準差不會是負的）。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（基本）</span>
+  擲一顆公正骰子，點數為 $X$，令 $Y=-2X+5$。求 $E(Y)$、$\operatorname{Var}(Y)$、$\sigma_Y$。
+  <details><summary>看詳解</summary><div>
+    $E(Y)=-2\cdot\dfrac72+5=-2$。<br>
+    $\operatorname{Var}(Y)=(-2)^2\cdot\dfrac{35}{12}=\dfrac{35}3$；$\sigma_Y=|-2|\sigma_X=2\sqrt{\dfrac{35}{12}}=\sqrt{\dfrac{35}3}\approx3.42$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14（進階：調分）</span>
+  某次考試成績 $X$ 的平均 $60$ 分、標準差 $10$ 分。老師想用 $Y=aX+b$（$a\gt 0$）調分，使調整後平均 $70$ 分、標準差 $8$ 分。(1) 求 $a,b$。(2) 原本考 $85$ 分的同學調分後幾分？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>標準差只受 $a$ 影響，先由標準差求 $a$，再由平均求 $b$。<br>
+    (1) $\sigma_Y=|a|\cdot10=8\Rightarrow a=0.8$（$a\gt 0$）。$E(Y)=0.8\times60+b=70\Rightarrow b=22$。<br>
+    (2) $Y=0.8\times85+22=68+22=90$ 分。<br>
+    觀察：原本 85 分高於平均 $2.5$ 個標準差（$\frac{85-60}{10}=2.5$），調分後 $\frac{90-70}{8}=2.5$，相對位置不變。
+  </div></details>
+</div>
+
+<div class="box thm">
+  <span class="label">性質　標準化</span>
+  若 $E(X)=\mu$、$\sigma_X=\sigma\gt 0$，令 $Z=\dfrac{X-\mu}{\sigma}$，則 $E(Z)=0$、$\sigma_Z=1$。$Z$ 稱為 $X$ 的<strong>標準化</strong>，表示「比平均高幾個標準差」，可以用來比較不同考試的成績。
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　獨立隨機變數和的變異數（下一課會用到）</span>
+  若 $X,Y$ 獨立（任意 $P(X=x,Y=y)=P(X=x)P(Y=y)$），則
+  $$\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y).$$
+  （證明概要：$\operatorname{Var}(X+Y)=\operatorname{Var}X+\operatorname{Var}Y+2E\big((X-\mu_X)(Y-\mu_Y)\big)$，獨立時最後一項 $=2E(X-\mu_X)E(Y-\mu_Y)=0$。）
+  <div class="box ex">
+    <span class="label">延伸例題</span>
+    擲兩顆公正骰子，求點數和 $S$ 的期望值與變異數。
+    <details><summary>看詳解</summary><div>
+      $S=X_1+X_2$，$X_1,X_2$ 為各骰點數，彼此獨立。<br>
+      $E(S)=3.5+3.5=7$；$\operatorname{Var}(S)=\dfrac{35}{12}+\dfrac{35}{12}=\dfrac{35}6$。<br>
+      驗證：直接由 $S$ 的分布 $P(S=s)=\frac{6-|s-7|}{36}$ 計算，$E(S^2)=\frac{1974}{36}=\frac{329}6$，$\operatorname{Var}(S)=\frac{329}6-49=\frac{35}6$ ✓。<br>
+      注意：<strong>不獨立時不能這樣加</strong>。例如 $\operatorname{Var}(X+X)=\operatorname{Var}(2X)=4\operatorname{Var}(X)\ne2\operatorname{Var}(X)$。
+    </div></details>
+  </div>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>機率分布總和不是 1 還繼續算。</strong>錯在漏列了某些值或樣本點數錯（例如「較大點數為 $k$」把 $(k,k)$ 算兩次）。正確：寫完分布先檢查 $\sum p_i=1$。</li>
+    <li><strong>把 $E(X^2)$ 當成 $\big(E(X)\big)^2$。</strong>骰子 $E(X^2)=\frac{91}6$，但 $\big(E(X)\big)^2=\frac{49}4$，兩者之差正是變異數。正確：$E(X^2)$ 要用 $\sum x_i^2p_i$ 算。</li>
+    <li><strong>$\operatorname{Var}(aX+b)$ 寫成 $a\operatorname{Var}(X)+b$。</strong>錯在把期望值的性質套到變異數。加常數不改變分散程度，乘 $a$ 讓變異數變 $a^2$ 倍。正確：$\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)$。</li>
+    <li><strong>$\sigma_{-2X}$ 寫成 $-2\sigma_X$。</strong>標準差不可能是負的，正確是 $|{-2}|\sigma_X=2\sigma_X$。</li>
+    <li><strong>以為期望值一定是 $X$ 的可能值，或以為「最可能出現的值」就是期望值。</strong>骰子期望值 3.5 根本擲不出來；例題 4 中最可能的值是 6，但期望值約 4.47。</li>
+    <li><strong>計算淨收入時忘了扣成本，或把「付錢」寫成正數。</strong>正確：先定清楚 $X$ 代表什麼（獎金或淨收入），付出的錢記為負值。</li>
+  </ul>
+</div>
+
+<h2>七、隨堂練習</h2>
+<ol class="practice">
+  <li>投擲三枚公正硬幣，$X$ 為正面個數。寫出 $X$ 的機率分布。<div class="answer-space"></div></li>
+  <li>承上題，求 $E(X)$ 與 $\operatorname{Var}(X)$。<div class="answer-space"></div></li>
+  <li>$P(X=k)=ck^2$，$k=1,2,3$。求 $c$ 與 $E(X)$。<div class="answer-space"></div></li>
+  <li>已知 $E(X)=4$、$\operatorname{Var}(X)=9$，令 $Y=3-2X$。求 $E(Y)$、$\operatorname{Var}(Y)$、$\sigma_Y$。<div class="answer-space"></div></li>
+  <li>$X$ 取值 $1,2,3$ 的機率依序為 $0.2,0.5,0.3$。求 $E(X)$、$\operatorname{Var}(X)$、$\sigma_X$。<div class="answer-space"></div></li>
+  <li>付 10 元擲兩顆公正骰子，點數和為 7 可得 50 元，否則什麼都沒有。求玩一次的期望淨收入；若要成為公平遊戲，獎金應改為多少元？<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案</summary><div>
+  1. $P(X=0)=\frac18$、$P(X=1)=\frac38$、$P(X=2)=\frac38$、$P(X=3)=\frac18$（$C^3_k$ 種排法，每種機率 $\frac18$）。<br>
+  2. $E(X)=\frac{0+3+6+3}8=\frac32$；$E(X^2)=\frac{0+3+12+9}8=3$，$\operatorname{Var}(X)=3-\frac94=\frac34$。<br>
+  3. $c(1+4+9)=1\Rightarrow c=\frac1{14}$；$E(X)=\frac{1+8+27}{14}=\frac{36}{14}=\frac{18}7$。<br>
+  4. $E(Y)=3-8=-5$；$\operatorname{Var}(Y)=4\times9=36$；$\sigma_Y=6$。<br>
+  5. $E(X)=0.2+1.0+0.9=2.1$；$E(X^2)=0.2+2.0+2.7=4.9$；$\operatorname{Var}(X)=4.9-4.41=0.49$；$\sigma_X=0.7$。<br>
+  6. 和為 7 的機率 $\frac6{36}=\frac16$。期望獎金 $\frac{50}6$，期望淨收入 $\frac{50}6-10=-\frac53\approx-1.67$ 元。公平：獎金 $w$ 滿足 $\frac w6-10=0$，$w=60$ 元。
+</div></details>
+
+<h2>八、課後習題</h2>
+<p><strong>基礎題</strong></p>
+<ol class="practice">
+  <li>袋中有 4 顆紅球、2 顆白球，一次取 2 顆。$X$ 為白球數，寫出 $X$ 的機率分布並求 $E(X)$。</li>
+  <li>$P(X=k)=\dfrac{k}{15}$，$k=1,2,3,4,5$。驗證這是機率分布，並求 $E(X)$。</li>
+  <li>已知 $E(X)=2$、$E(X^2)=13$，求 $\operatorname{Var}(X)$ 與 $\sigma_X$。</li>
+  <li>已知 $E(X)=5$、$\sigma_X=2$，令 $Y=4X-3$，求 $E(Y)$ 與 $\sigma_Y$。</li>
+</ol>
+<p><strong>進階題</strong></p>
+<ol class="practice" start="5">
+  <li>投擲公正硬幣，出現正面就停止，但最多擲 3 次。$X$ 為擲的次數，求 $X$ 的機率分布與 $E(X)$。</li>
+  <li>$X$ 只取 $0$ 與 $1$，且 $E(X)=0.3$。求 $\operatorname{Var}(X)$。</li>
+  <li>保險公司推出一年期保單：被保人若發生意外，理賠 100 萬元。意外的機率為 $0.001$。若公司希望每張保單的期望獲利至少 500 元，保費至少要訂多少元？</li>
+  <li>從 $1,2,\dots,10$ 中任取兩個相異的數，$X$ 為較大者。求 $P(X=k)$ 與 $E(X)$。</li>
+  <li>某次考試成績平均 50 分、標準差 15 分。用 $Y=aX+b$（$a\gt 0$）調分，使平均 65 分、標準差 12 分。求 $a,b$，並求原本 80 分的同學調分後的分數。</li>
+  <li>$X$ 的分布為 $P(X=-1)=a$、$P(X=0)=b$、$P(X=2)=c$，且 $E(X)=0.5$、$E(X^2)=1.5$。求 $a,b,c$。</li>
+</ol>
+<p><strong>挑戰題</strong></p>
+<ol class="practice" start="11">
+  <li>（延伸）5 個人把帽子交出後隨機各拿回一頂。求拿回自己帽子的人數之期望值。</li>
+  <li>（延伸）不斷擲一顆公正骰子直到出現 6 點為止，求所擲次數的期望值。（提示：考慮第一次的結果）</li>
+  <li>設 $E(X)=\mu$。證明對任意實數 $t$，$E\big((X-t)^2\big)=\operatorname{Var}(X)+(\mu-t)^2$，並說明 $t$ 為何值時 $E\big((X-t)^2\big)$ 最小。</li>
+</ol>
+<details><summary>課後習題答案</summary><div>
+  1. $n(S)=C^6_2=15$。$P(X=0)=\frac{C^4_2}{15}=\frac6{15}$、$P(X=1)=\frac{4\cdot2}{15}=\frac8{15}$、$P(X=2)=\frac1{15}$。$E(X)=\frac{8+2}{15}=\frac23$。<br>
+  2. 各項 $\ge0$ 且 $\frac{1+2+3+4+5}{15}=1$。$E(X)=\frac{1+4+9+16+25}{15}=\frac{55}{15}=\frac{11}3$。<br>
+  3. $\operatorname{Var}(X)=13-4=9$，$\sigma_X=3$。<br>
+  4. $E(Y)=20-3=17$；$\sigma_Y=4\times2=8$。<br>
+  5. $P(X=1)=\frac12$（第一次正）、$P(X=2)=\frac14$（反正）、$P(X=3)=\frac14$（前兩次反，第三次不論正反都停）。$E(X)=\frac12+\frac24+\frac34=\frac74$。<br>
+  6. $P(X=1)=0.3$，$E(X^2)=0.3$，$\operatorname{Var}(X)=0.3-0.09=0.21$。（一般：$p(1-p)$，下一課會再看到。）<br>
+  7. 設保費 $x$ 元，公司獲利 $G$：無意外得 $x$，有意外得 $x-1000000$。$E(G)=x-1000000\times0.001=x-1000\ge500$，$x\ge1500$ 元。<br>
+  8. 較大者為 $k$：另一數從 $1,\dots,k-1$ 選，$P(X=k)=\frac{k-1}{C^{10}_2}=\frac{k-1}{45}$，$k=2,\dots,10$。$E(X)=\frac{\sum k(k-1)}{45}=\frac{385-55}{45}=\frac{330}{45}=\frac{22}3$。<br>
+  9. $15a=12\Rightarrow a=0.8$；$0.8\times50+b=65\Rightarrow b=25$。$0.8\times80+25=89$ 分。<br>
+  10. $a+b+c=1$、$-a+2c=0.5$、$a+4c=1.5$。後兩式相加 $6c=2$，$c=\frac13$；$a=2c-0.5=\frac16$；$b=1-\frac16-\frac13=\frac12$。<br>
+  11. 用指標變數：每人拿對的機率 $\frac15$，期望值 $5\times\frac15=1$。<br>
+  12. 設期望次數為 $m$。第一次是 6（機率 $\frac16$）就用了 1 次；不是 6（機率 $\frac56$）則用掉 1 次後「重新開始」，之後平均還要 $m$ 次。$m=\frac16\cdot1+\frac56(1+m)\Rightarrow m=1+\frac56m\Rightarrow m=6$。<br>
+  13. $(X-t)^2=\big((X-\mu)+(\mu-t)\big)^2=(X-\mu)^2+2(\mu-t)(X-\mu)+(\mu-t)^2$。取期望值，中間項 $2(\mu-t)E(X-\mu)=0$，得 $\operatorname{Var}(X)+(\mu-t)^2$。所以 $t=\mu$ 時最小，最小值為 $\operatorname{Var}(X)$：期望值是「平方誤差最小」的中心。
+</div></details>
+
+<h2>九、重點整理</h2>
+<div class="box tip">
+  <span class="label">📋 公式表</span>
+  <table>
+    <tr><th>概念</th><th>公式</th><th>重點</th></tr>
+    <tr><td>機率分布</td><td>$p_i\ge0,\ \sum p_i=1$</td><td>寫完先驗算總和</td></tr>
+    <tr><td>期望值</td><td>$E(X)=\sum x_ip_i$</td><td>長期平均、平衡點</td></tr>
+    <tr><td>函數的期望值</td><td>$E\big(g(X)\big)=\sum g(x_i)p_i$</td><td>$E(X^2)\ne(EX)^2$</td></tr>
+    <tr><td>線性性質</td><td>$E(aX+b)=aE(X)+b$</td><td>不需知道分布</td></tr>
+    <tr><td>變異數</td><td>$\operatorname{Var}(X)=\sum(x_i-\mu)^2p_i=E(X^2)-\mu^2$</td><td>平方的平均 − 平均的平方</td></tr>
+    <tr><td>標準差</td><td>$\sigma_X=\sqrt{\operatorname{Var}(X)}$</td><td>單位與 $X$ 相同</td></tr>
+    <tr><td>線性變換</td><td>$\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)$，$\sigma_{aX+b}=|a|\sigma_X$</td><td>加常數不影響分散</td></tr>
+    <tr><td>標準化</td><td>$Z=\frac{X-\mu}{\sigma}$</td><td>$E(Z)=0,\ \sigma_Z=1$</td></tr>
+  </table>
+  <p>解題流程：<strong>定義 $X$ → 列可能值 → 求各機率（驗算和為 1）→ 算 $E(X)$、$E(X^2)$ → 得 $\operatorname{Var}(X)$</strong>；遇到 $aX+b$ 直接用性質。</p>
+  <p>下一課要學一個最重要的離散分布：把「成功機率 $p$」的獨立試驗重複做 $n$ 次，成功次數 $X$ 的分布——<strong>二項分布</strong>，並用本課的工具推出它的期望值 $np$ 與變異數 $np(1-p)$。</p>
+</div>
+
+<footer class="lesson">
+  <span></span>
+  <a href="lesson_2_二項分布.html">下一課：二項分布 →</a>
+</footer>
+</div>
+</body>
+</html>

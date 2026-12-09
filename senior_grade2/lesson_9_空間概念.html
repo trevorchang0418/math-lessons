@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中二年級（數A）｜第 9 課 空間概念</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">高中二年級（數A）</a> › 第 9 課</nav>
+
+<header class="lesson">
+  <div class="tag">高中二年級（數A）・第 9 課</div>
+  <h1>空間概念</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>理解空間中的基本公設，熟練決定唯一平面的四種充要條件，並能判斷空間中點、線、面的共面關係。</li>
+    <li>清楚掌握空間中兩直線（相交、平行、歪斜）、直線與平面、兩平面之間的所有位置關係，並能辨識哪些平面性質不能直接搬到空間。</li>
+    <li>理解「直線與平面垂直」的定義與判定定理，能求直線與平面的夾角及點到平面的距離。</li>
+    <li>熟練<strong>三垂線定理</strong>與其逆定理的推導與應用，能快速建立空間中的直角三角形並求線段長。</li>
+    <li>理解<strong>二面角</strong>與其平面角的定義、兩平面垂直的判定，並能用定義法、三垂線法或正射影面積法求兩平面的夾角。</li>
+    <li>深入掌握正四面體、正八面體、正四角錐與長方體的幾何結構（高、二面角、對稜距離、體積），並能利用展開圖求立體表面最短路徑。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li><strong>畢氏定理與三角形性質</strong>（國中二年級〈畢氏定理〉、〈三角形的基本性質〉）：直角三角形中 $a^2+b^2=c^2$；等腰三角形頂角平分線垂直平分底邊；邊長為 $a$ 的正三角形高為 $\dfrac{\sqrt{3}}{2}a$、面積為 $\dfrac{\sqrt{3}}{4}a^2$，重心分中線為 $2:1$。</li>
+    <li><strong>立體圖形與體積</strong>（國中三年級〈立體圖形〉）：柱體體積 $V = \text{底面積}\times\text{高}$；錐體體積 $V = \dfrac{1}{3}\times\text{底面積}\times\text{高}$；長方體與圓柱、圓錐的側面展開圖概念。</li>
+    <li><strong>正弦定理、餘弦定理與面積公式</strong>（本冊第 2 課〈正弦定理與餘弦定理〉）：在 $\triangle ABC$ 中，$c^2 = a^2 + b^2 - 2ab\cos C$，海龍公式 $\triangle = \sqrt{s(s-a)(s-b)(s-c)}$（其中 $s=\dfrac{a+b+c}{2}$）。</li>
+    <li><strong>垂直與投影觀念</strong>（本冊第 8 課〈向量的內積〉）：兩線垂直夾角為 $90^\circ$；向量在直線上的正射影概念將在此課推廣為「點、線段與圖形在平面上的正射影」。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 這一課在學什麼、為什麼要學</span>
+  <p>從國小到高二上學期，我們學的絕大多數幾何——直線、圓、三角形、平面向量——全都發生在一張平坦的紙上（二維平面）。但我們真實生活的世界是立體的三維空間！當幾何舞台從 2D 擴展到 3D，許多在平面上「理所當然」的直覺都會悄悄失效：平面上兩條不相交的直線必定平行，但在空間中，高架橋上的車道與底下垂直穿越的馬路互不相交，卻也完全不平行；平面上同垂直於第三條線的兩條線必定平行，但在空間中，房間牆角處地板的兩條交線都垂直於直立牆稜，彼此卻互相垂直而非平行！</p>
+  <p>因此，在我們把向量與坐標系搬進三維空間之前，必須先建立一套嚴密而清晰的<strong>空間幾何語言</strong>：怎麼確定一個平面？怎麼證明一根旗桿垂直地面？怎麼量兩面牆壁或斜屋頂之間打開的角度（二面角）？怎麼不靠猜測就能算出正四面體的高與體積？</p>
+  <p>這一課正是整個空間幾何的基石。透過公設、判定定理與<strong>三垂線定理</strong>，我們會把看似複雜的立體圖形拆解成一個個熟悉的「平面直角三角形」來處理；而這裡鍛鍊出的立體洞察力，也將直接成為下一課〈空間向量〉與後續〈空間中的平面與直線〉最強大的幾何直覺！</p>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、決定平面的條件與空間基本公設</h2>
+
+<p>先思考兩個日常現象：</p>
+<ul>
+  <li>為什麼相機腳架、繪圖架、高腳凳往往只需要<strong>三隻腳</strong>就能穩穩貼在地上不晃動，而四隻腳的桌子在稍微不平的地板上反而常常「翹一隻腳」？</li>
+  <li>教室的門裝在門框的兩個合頁（鉸鏈）上，即使合頁把整條門軸都固定住了，門還是可以自由轉動；必須等門鎖「喀噠」扣住門框上的第三個點，整片門板才完全定下來。</li>
+</ul>
+<p>這兩個現象背後，藏著三維空間最底層的規則——<strong>空間基本公設</strong>（不需證明、由幾何直觀抽象出來的出發點）。</p>
+
+<div class="box def">
+  <span class="label">定義與基本公設　空間中的點、直線與平面</span>
+  <p>在空間幾何中，我們以大寫英文字母 $A, B, P, \dots$ 表示<strong>點</strong>，以 $L, M$ 或 $\overleftrightarrow{AB}$ 表示<strong>直線</strong>，以 $E, F$ 或希臘字母 $\alpha, \beta$ 表示<strong>平面</strong>（平面沒有邊界，向四周無限延伸，繪圖時通常以平行四邊形代表其局部）。空間具有以下四條基本公設：</p>
+  <ol>
+    <li><strong>公設 1（兩點定線）</strong>：過空間中相異兩點，<strong>恰有唯一一條</strong>直線。</li>
+    <li><strong>公設 2（不共線三點定面）</strong>：過空間中<strong>不共線的三點</strong>，<strong>恰有唯一一個</strong>平面。（這正是三腳架永遠穩固的原因！）</li>
+    <li><strong>公設 3（線在面上）</strong>：若一直線上有<strong>相異兩點</strong>落在某個平面 $E$ 上，則整條直線都完全落在平面 $E$ 上，記作 $L \subset E$。（檢驗桌面平不平時，把直尺平貼桌面看有沒有透光，用的就是這條公設！）</li>
+    <li><strong>公設 4（兩面交於一線）</strong>：若兩個相異平面有<strong>一個公共點</strong>，則它們的所有公共點必構成一條通過該點的直線（稱為兩平面的<strong>交線</strong>）。換句話說，空間中兩個相異平面<strong>不可能只交於單獨一點</strong>！</li>
+  </ol>
+</div>
+
+<p>除了「不共線三點」之外，剛才提到的「門軸加上門鎖那一點」也能固定門面。整理起來，空間中共有四種最常用來「決定唯一一個平面」的條件：</p>
+
+<div class="box thm">
+  <span class="label">定理　決定唯一平面的四種條件</span>
+  <p>下列四種情形，每一種都<strong>恰能決定唯一一個平面</strong>：</p>
+  <ol>
+    <li><strong>不共線的三點</strong> $A, B, C$。（即公設 2）</li>
+    <li><strong>一直線 $L$ 與線外一點 $P$</strong>。（如門軸與門鎖）</li>
+    <li><strong>相交於一點的兩條相異直線</strong> $L_1, L_2$。</li>
+    <li><strong>兩條平行的直線</strong> $L_1, L_2$。（註：空間中兩直線<strong>平行</strong>的定義本身就要求它們「<strong>共面且不相交</strong>」！）</li>
+  </ol>
+</div>
+
+<svg width="580" height="285" viewBox="0 0 580 285" role="img" aria-label="決定唯一平面的四種條件：不共線三點、直線與線外一點、兩相交直線、兩平行直線">
+  <!-- Panel 1: 不共線三點 -->
+  <g transform="translate(15,10)">
+    <polygon points="15,100 185,100 245,35 75,35" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.6"/>
+    <circle cx="95" cy="82" r="4" fill="#c0392b"/><text x="86" y="96" font-size="13" fill="#1f2933" font-weight="600">A</text>
+    <circle cx="170" cy="78" r="4" fill="#c0392b"/><text x="174" y="92" font-size="13" fill="#1f2933" font-weight="600">B</text>
+    <circle cx="138" cy="52" r="4" fill="#c0392b"/><text x="145" y="52" font-size="13" fill="#1f2933" font-weight="600">C</text>
+    <text x="130" y="122" font-size="13.5" text-anchor="middle" fill="#1f2933" font-weight="600">① 不共線的三點</text>
+  </g>
+  <!-- Panel 2: 一直線與線外一點 -->
+  <g transform="translate(300,10)">
+    <polygon points="15,100 185,100 245,35 75,35" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.6"/>
+    <line x1="65" y1="84" x2="198" y2="70" stroke="#2f5d8a" stroke-width="2.2"/>
+    <text x="202" y="74" font-size="13" fill="#2f5d8a" font-style="italic" font-weight="600">L</text>
+    <circle cx="132" cy="51" r="4" fill="#c0392b"/><text x="140" y="51" font-size="13" fill="#c0392b" font-weight="600">P</text>
+    <text x="130" y="122" font-size="13.5" text-anchor="middle" fill="#1f2933" font-weight="600">② 一直線與線外一點</text>
+  </g>
+  <!-- Panel 3: 兩相交直線 -->
+  <g transform="translate(15,150)">
+    <polygon points="15,100 185,100 245,35 75,35" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.6"/>
+    <line x1="65" y1="86" x2="195" y2="54" stroke="#2f5d8a" stroke-width="2.2"/>
+    <line x1="88" y1="48" x2="178" y2="90" stroke="#3c8c74" stroke-width="2.2"/>
+    <circle cx="134" cy="69" r="3.8" fill="#c0392b"/><text x="139" y="64" font-size="12.5" fill="#c0392b" font-weight="600">O</text>
+    <text x="198" y="56" font-size="13" fill="#2f5d8a" font-style="italic" font-weight="600">L₁</text>
+    <text x="180" y="95" font-size="13" fill="#3c8c74" font-style="italic" font-weight="600">L₂</text>
+    <text x="130" y="122" font-size="13.5" text-anchor="middle" fill="#1f2933" font-weight="600">③ 相交於一點的兩直線</text>
+  </g>
+  <!-- Panel 4: 兩平行直線 -->
+  <g transform="translate(300,150)">
+    <polygon points="15,100 185,100 245,35 75,35" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.6"/>
+    <line x1="75" y1="58" x2="205" y2="58" stroke="#2f5d8a" stroke-width="2.2"/>
+    <line x1="55" y1="82" x2="185" y2="82" stroke="#3c8c74" stroke-width="2.2"/>
+    <text x="208" y="62" font-size="13" fill="#2f5d8a" font-style="italic" font-weight="600">L₁</text>
+    <text x="188" y="86" font-size="13" fill="#3c8c74" font-style="italic" font-weight="600">L₂</text>
+    <text x="130" y="122" font-size="13.5" text-anchor="middle" fill="#1f2933" font-weight="600">④ 兩平行直線（共面且不相交）</text>
+  </g>
+</svg>
+
+<div class="box why">
+  <span class="label">🔍 推導　為什麼條件 ②、③、④ 都能由基本公設推出？</span>
+  <p>證明「恰能決定唯一一個平面」，必須說明兩件事：<strong>存在性</strong>（至少有一個平面包含它們）與<strong>唯一性</strong>（不可能有兩個不同平面都包含它們）。</p>
+  <ul>
+    <li><strong>證 ②（直線 $L$ 與線外一點 $P$）</strong>：在直線 $L$ 上任取相異兩點 $A, B$。因為 $P \notin L$，所以 $A, B, P$ 三點不共線。由公設 2，存在唯一平面 $E$ 過 $A, B, P$；又 $A, B \in L$ 且 $A, B \in E$，由公設 3 得整條直線 $L \subset E$（存在性）。另一方面，任何同時包含 $L$ 與 $P$ 的平面必包含 $A, B, P$ 三點，由公設 2 知該平面必與 $E$ 重合（唯一性）。</li>
+    <li><strong>證 ③（兩相交直線 $L_1, L_2$ 交於 $O$）</strong>：在 $L_1$ 上取異於 $O$ 的點 $A$，在 $L_2$ 上取異於 $O$ 的點 $B$。因兩直線相異，$O, A, B$ 不共線，故決定唯一平面 $E$。由公設 3，$O, A \in E \Rightarrow L_1 \subset E$ 且 $O, B \in E \Rightarrow L_2 \subset E$，唯一性亦由 $O, A, B$ 保證。</li>
+    <li><strong>證 ④（兩平行直線 $L_1 \parallel L_2$）</strong>：由平行的定義，$L_1$ 與 $L_2$ 已存在至少一個包含兩者的平面 $E$（存在性）。在 $L_2$ 上任取一點 $P$，因 $L_1 \parallel L_2$ 不相交，故 $P \notin L_1$；任何同時包含 $L_1$ 與 $L_2$ 的平面必包含 $L_1$ 與線外一點 $P$，由剛證完的條件 ② 知此平面唯一！</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（決定平面的個數）</span>
+  <p>(1) 空間中有 $5$ 個點，其中任意 $4$ 點都不共面，這 $5$ 個點最多可以決定幾個不同的平面？<br>
+  (2) 若這 $5$ 個點恰好是一個四角錐 $P\text{-}ABCD$ 的五個頂點（底面 $A, B, C, D$ 共面為四邊形，頂點 $P$ 不在底面上），這 $5$ 個點一共可以決定幾個不同的平面？</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：看到「幾個點決定幾個平面」，先想到「不共線三點決定一平面」，用組合 $C^n_3$ 計算；但若有「四點（或以上）共面」，這四點任選三點決定的都是<strong>同一個平面</strong>，必須扣除重複計算！</p>
+    <p>(1) 因為任意 $4$ 點不共面，當然也不會有 $3$ 點共線（若 $3$ 點共線，再加第 $4$ 點仍共面，矛盾）。因此任取 $3$ 個點都能決定一個<strong>互不相同</strong>的平面，共有：
+    $$C^5_3 = \frac{5 \times 4 \times 3}{3 \times 2 \times 1} = 10\text{（個平面）}.$$</p>
+    <p>(2) 五個頂點中，$A, B, C, D$ 四點共面（且無三點共線），因此從這四點任取 $3$ 點共有 $C^4_3 = 4$ 種選法，卻全部決定同一個底面 $ABCD$（多算了 $4 - 1 = 3$ 個）。<br>
+    其餘包含頂點 $P$ 的選法，是從底面四點任選 $2$ 點配 $P$，共有 $C^4_2 = 6$ 個平面：分別是四個側面（$PAB, PBC, PCD, PDA$）與兩個對角截面（$PAC, PBD$），這 $6$ 個平面互不相同且皆異於底面。<br>
+    故總平面數為：
+    $$C^5_3 - C^4_3 + 1 = 10 - 4 + 1 = 7\text{（個平面）}.$$
+    （也可以直接點算：底面 $1$ 個 $+$ 側面 $4$ 個 $+$ 對角截面 $2$ 個 $= 7$ 個，兩種算法互相驗算！）</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（利用空間公設證明三點共線）</span>
+  <p>已知 $\triangle ABC$ 不在平面 $E$ 上，但其三邊所在的直線 $\overleftrightarrow{AB}$、$\overleftrightarrow{BC}$、$\overleftrightarrow{CA}$ 分別與平面 $E$ 交於 $P, Q, R$ 三點。試證明：$P, Q, R$ 三點共線。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：在空間裡要證明「好幾個點共線」，最有力的招式不是算斜率，而是<strong>公設 4</strong>——想辦法證明這三個點<strong>同時落在某兩個相異平面的交線上</strong>！看到 $\triangle ABC$ 和平面 $E$，立刻想到兩個主角平面：平面 $ABC$ 與平面 $E$。</p>
+    <p><strong>證明</strong>：</p>
+    <ol>
+      <li>因為 $A, B, C$ 不共線，由公設 2，它們決定唯一一個平面 $F$（即平面 $ABC$）。又題設 $\triangle ABC$ 不在平面 $E$ 上，故平面 $F$ 與平面 $E$ 是兩個相異平面。</li>
+      <li>因為 $A, B \in F$，由公設 3 可知整條直線 $\overleftrightarrow{AB} \subset F$。又 $P$ 是 $\overleftrightarrow{AB}$ 與 $E$ 的交點，故 $P \in \overleftrightarrow{AB} \subset F$ 且 $P \in E$，也就是說 $P$ 是平面 $E$ 與平面 $F$ 的公共點。</li>
+      <li>同理，$Q \in \overleftrightarrow{BC} \subset F$ 且 $Q \in E$；$R \in \overleftrightarrow{CA} \subset F$ 且 $R \in E$。所以 $P, Q, R$ 三點皆為平面 $E$ 與平面 $F$ 的公共點。</li>
+      <li>由公設 4，兩個相異平面 $E$ 與 $F$ 若有公共點，所有公共點必落在它們唯一的交線 $L$ 上。因此 $P, Q, R$ 三點皆在直線 $L$ 上，即 <strong>$P, Q, R$ 三點共線</strong>。$\square$</li>
+    </ol>
+  </div></details>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、空間中直線與平面的位置關係</h2>
+
+<p>請環顧你所在的教室或房間——把天花板、地板與四面牆壁想像成一個長方體。空間中任意兩條直線、一條直線與一個平面、以及兩個平面之間，各自有哪些可能的位置關係？</p>
+
+<div class="box def">
+  <span class="label">定義　空間中兩相異直線的三種位置關係</span>
+  <p>空間中兩條相異直線 $L_1$ 與 $L_2$，依是否共面可分為三大類：</p>
+  <ol>
+    <li><strong>相交於一點</strong>：共面，且恰有一個公共點（記為 $L_1 \cap L_2 = \{P\}$）。特別地，夾角為 $90^\circ$ 時稱兩直線<strong>垂直</strong>。</li>
+    <li><strong>平行</strong>：<strong>共面</strong>，且沒有公共點（記為 $L_1 \parallel L_2$）。</li>
+    <li><strong>歪斜</strong>：<strong>不共面</strong>（因此也絕無公共點）。這兩條直線互稱為<strong>歪斜線（skew lines）</strong>。</li>
+  </ol>
+</div>
+
+<p>「<strong>歪斜線</strong>」是三維空間才有的全新現象！你可以拿兩支原子筆在空中一橫一豎錯開比劃：它們既不相交，也無法放在同一張平坦的桌上（不平行）。我們用最常見的<strong>正立方體 $ABCD\text{-}EFGH$</strong>（下底面 $ABCD$、上底面 $EFGH$，且 $E, F, G, H$ 分別位於 $A, B, C, D$ 正上方）來一次看懂所有位置關係：</p>
+
+<svg width="605" height="275" viewBox="0 0 605 275" role="img" aria-label="正立方體 ABCD-EFGH 中，與基準稜 AB 呈現平行、相交與歪斜關係的各條稜線">
+  <!-- Hidden cube edges: AD (intersecting), DH (skew), CD (parallel) -->
+  <line x1="160" y1="235" x2="226.3" y2="183.2" stroke="#5f6b7a" stroke-width="2" stroke-dasharray="6,4"/>
+  <line x1="226.3" y1="183.2" x2="226.3" y2="38.2" stroke="#d9534f" stroke-width="2.2" stroke-dasharray="6,4"/>
+  <line x1="226.3" y1="183.2" x2="371.3" y2="183.2" stroke="#2e856e" stroke-width="2.4" stroke-dasharray="6,4"/>
+  <!-- Visible intersecting edges: AE, BC, BF -->
+  <line x1="160" y1="235" x2="160" y2="90" stroke="#5f6b7a" stroke-width="2.2"/>
+  <line x1="305" y1="235" x2="371.3" y2="183.2" stroke="#5f6b7a" stroke-width="2.2"/>
+  <line x1="305" y1="235" x2="305" y2="90" stroke="#5f6b7a" stroke-width="2.2"/>
+  <!-- Skew visible edges: FG, CG, EH -->
+  <line x1="305" y1="90" x2="371.3" y2="38.2" stroke="#d9534f" stroke-width="2.6"/>
+  <!-- Parallel visible edges: EF, GH -->
+  <line x1="160" y1="90" x2="305" y2="90" stroke="#2e856e" stroke-width="2.6"/>
+  <line x1="226.3" y1="38.2" x2="371.3" y2="38.2" stroke="#2e856e" stroke-width="2.4"/>
+  <!-- Skew visible edges: CG, EH (and FG) -->
+  <line x1="371.3" y1="183.2" x2="371.3" y2="38.2" stroke="#d9534f" stroke-width="2.8"/>
+  <line x1="160" y1="90" x2="226.3" y2="38.2" stroke="#d9534f" stroke-width="2.8"/>
+  <!-- Reference edge AB -->
+  <line x1="160" y1="235" x2="305" y2="235" stroke="#1d4ed8" stroke-width="4"/>
+
+  <!-- Vertices -->
+  <g fill="#1f2933" font-size="14" font-weight="700">
+    <circle cx="160" cy="235" r="3.8" fill="#1d4ed8"/><text x="143" y="247">A</text>
+    <circle cx="305" cy="235" r="3.8" fill="#1d4ed8"/><text x="309" y="247">B</text>
+    <circle cx="371.3" cy="183.2" r="3.5"/><text x="379" y="188">C</text>
+    <circle cx="226.3" cy="183.2" r="3.5" fill="#7b8794"/><text x="210" y="182" fill="#5f6b7a">D</text>
+    <circle cx="160" cy="90" r="3.5"/><text x="142" y="92">E</text>
+    <circle cx="305" cy="90" r="3.5"/><text x="311" y="98">F</text>
+    <circle cx="371.3" cy="38.2" r="3.5"/><text x="378" y="38">G</text>
+    <circle cx="226.3" cy="38.2" r="3.5"/><text x="210" y="36">H</text>
+  </g>
+
+  <!-- Legend on right -->
+  <g transform="translate(412,55)" font-size="13" fill="#1f2933">
+    <text x="0" y="0" font-weight="700">以稜 AB 為基準：</text>
+    <line x1="0" y1="22" x2="26" y2="22" stroke="#1d4ed8" stroke-width="4"/>
+    <text x="34" y="26">基準線 AB</text>
+    <line x1="0" y1="48" x2="26" y2="48" stroke="#2e856e" stroke-width="2.6"/>
+    <text x="34" y="52">平行：CD, EF, GH</text>
+    <line x1="0" y1="74" x2="26" y2="74" stroke="#5f6b7a" stroke-width="2.2"/>
+    <text x="34" y="78">相交：AD, AE, BC, BF</text>
+    <line x1="0" y1="100" x2="26" y2="100" stroke="#d9534f" stroke-width="2.8"/>
+    <text x="34" y="104">歪斜：CG, DH, EH, FG</text>
+    <text x="0" y="132" font-size="12" fill="#5f6b7a">（虛線表示被遮擋的稜）</text>
+  </g>
+</svg>
+
+<p>接著整理「直線與平面」以及「兩相異平面」的位置關係：</p>
+
+<div class="box def">
+  <span class="label">定義　直線與平面、兩相異平面的位置關係</span>
+  <p><strong>一、空間中一直線 $L$ 與一平面 $E$ 的三種位置關係：</strong></p>
+  <ol>
+    <li><strong>直線落在平面上</strong>（$L \subset E$）：有無窮多個公共點（只要有兩點落在 $E$ 上，由公設 3 即保證整條線都在 $E$ 上）。</li>
+    <li><strong>直線與平面相交於一點</strong>（$L \cap E = \{P\}$）：恰有一個公共點（又稱直線貫穿平面）。</li>
+    <li><strong>直線與平面平行</strong>（$L \parallel E$）：沒有任何公共點。</li>
+  </ol>
+  <p><strong>二、空間中兩相異平面 $E_1$ 與 $E_2$ 的兩種位置關係：</strong></p>
+  <ol>
+    <li><strong>相交於一直線</strong>（$E_1 \cap E_2 = L$）：有公共點時，由公設 4 必交於一條直線。</li>
+    <li><strong>平行</strong>（$E_1 \parallel E_2$）：沒有任何公共點。</li>
+  </ol>
+</div>
+
+<p>在平面幾何中，「平行具有傳遞性」，到了空間依然成立嗎？「垂直」呢？下面這組性質是空間推理最常用的工具，請把「成立」與「不成立」的界線記清楚！</p>
+
+<div class="box thm">
+  <span class="label">定理　空間中的平行性質與等角定理</span>
+  <ol>
+    <li><strong>平行的傳遞性（線線、面面）</strong>：
+      <ul>
+        <li>空間中三條相異直線，若 $L_1 \parallel L_2$ 且 $L_2 \parallel L_3$，則必有 $L_1 \parallel L_3$。</li>
+        <li>空間中三個相異平面，若 $E_1 \parallel E_2$ 且 $E_2 \parallel E_3$，則必有 $E_1 \parallel E_3$。</li>
+      </ul>
+    </li>
+    <li><strong>平行平面的截線定理</strong>：若兩平行平面 $E_1 \parallel E_2$ 同時被第三個平面 $F$ 所截，交線分別為 $L_1$ 與 $L_2$，則必有 $L_1 \parallel L_2$。</li>
+    <li><strong>線面平行的性質</strong>：若直線 $L \parallel$ 平面 $E$，而包含 $L$ 的另一平面 $F$ 與 $E$ 交於直線 $M$，則必有 $L \parallel M$。</li>
+    <li><strong>空間等角定理</strong>：如果空間中兩個角的兩邊分別對應平行，則這兩個角<strong>相等或互補</strong>（若兩組對應射線方向皆相同，則兩角必相等）。</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 推導　為什麼「兩平行平面被第三平面所截，交線必平行」？又為什麼「垂直沒有傳遞性」？</span>
+  <p><strong>1. 證明「平行平面的截線定理」：</strong><br>
+  設 $E_1 \parallel E_2$，平面 $F$ 與 $E_1, E_2$ 分別交於直線 $L_1, L_2$。要證明空間兩直線 $L_1 \parallel L_2$，必須驗證平行定義的<strong>兩個條件</strong>：「共面」且「不相交」：</p>
+  <ul>
+    <li><strong>共面</strong>：因為 $L_1 = F \cap E_1 \subset F$ 且 $L_2 = F \cap E_2 \subset F$，所以 $L_1$ 與 $L_2$ <strong>都在同一個平面 $F$ 上</strong>！</li>
+    <li><strong>不相交（反證法）</strong>：假設 $L_1$ 與 $L_2$ 有公共點 $P$。因為 $L_1 \subset E_1$ 且 $L_2 \subset E_2$，那麼 $P \in E_1$ 且 $P \in E_2$，代表 $E_1$ 與 $E_2$ 有公共點，與 $E_1 \parallel E_2$ 矛盾！</li>
+  </ul>
+  <p>既然 $L_1, L_2$ 共面又不相交，故必有 $L_1 \parallel L_2$！$\square$</p>
+  <p><strong>2. 為什麼「垂直」在空間裡沒有傳遞性？（善用正立方體找反例！）</strong><br>
+  在平面上，若 $L_1 \perp L_3$ 且 $L_2 \perp L_3$，一定推出 $L_1 \parallel L_2$。但在空間裡，立刻抓出正立方體 $ABCD\text{-}EFGH$ 檢驗：取 $L_3 = \overleftrightarrow{AE}$（直立的牆角線），此時 $L_1 = \overleftrightarrow{AB}$ 垂直 $L_3$，$L_2 = \overleftrightarrow{AD}$ 也垂直 $L_3$，但 $L_1$ 與 $L_2$ 卻是<strong>相交且垂直</strong>！如果改取 $L_2 = \overleftrightarrow{EH}$，甚至 $L_1$ 與 $L_2$ 變成<strong>歪斜</strong>！<br>
+  同樣地，兩相異平面 $E_1 \perp E_3$ 且 $E_2 \perp E_3$，也推不出 $E_1 \parallel E_2$——想像兩面相鄰的牆壁都垂直於地板，但這兩面牆壁卻互相垂直相交於牆角線！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（正立方體中的位置關係計數）</span>
+  <p>在正立方體 $ABCD\text{-}EFGH$（如上圖）中，回答下列問題：<br>
+  (1) 共有 $12$ 條稜所在的直線，除去 $\overleftrightarrow{AB}$ 本身外，其餘 $11$ 條稜中與 $\overleftrightarrow{AB}$ 平行、相交、歪斜的各有幾條？<br>
+  (2) 在六個面的 $12$ 條面對角線中，與稜 $\overleftrightarrow{AB}$ 構成<strong>歪斜線</strong>的有幾條？請全部列出來。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：找「歪斜線」最不容易漏算的方法是用<strong>排去法</strong>——先把「跟它有公共端點（相交）」與「跟它共面（包含平行與共面相交）」的線劃掉，剩下的就全都是歪斜線！</p>
+    <p>(1) 以 $\overleftrightarrow{AB}$ 為基準（如上圖）：</p>
+    <ul>
+      <li><strong>平行（$3$ 條）</strong>：$\overleftrightarrow{CD}$、$\overleftrightarrow{EF}$、$\overleftrightarrow{GH}$。</li>
+      <li><strong>相交（$4$ 條）</strong>：過 $A$ 點的 $\overleftrightarrow{AD}, \overleftrightarrow{AE}$；過 $B$ 點的 $\overleftrightarrow{BC}, \overleftrightarrow{BF}$。</li>
+      <li><strong>歪斜（$4$ 條）</strong>：剩下的 $\overleftrightarrow{CG}$、$\overleftrightarrow{DH}$、$\overleftrightarrow{EH}$、$\overleftrightarrow{FG}$。（驗算：$3+4+4 = 11$ 條，不重不漏！）</li>
+    </ul>
+    <p>(2) 正立方體的 $6$ 個面中，與 $\overleftrightarrow{AB}$ 共面的只有<strong>底面 $ABCD$</strong> 與<strong>前面 $ABFE$</strong>，這兩個面的 $4$ 條面對角線（$\overleftrightarrow{AC}, \overleftrightarrow{BD}, \overleftrightarrow{AF}, \overleftrightarrow{BE}$）都與 $\overleftrightarrow{AB}$ 相交於 $A$ 或 $B$，不是歪斜。接著看其餘 $4$ 個面（各 $2$ 條面對角線，共 $8$ 條）：</p>
+    <ul>
+      <li><strong>左面 $ADHE$</strong>：$\overleftrightarrow{AH}$ 交於 $A$（相交，剔除）；$\overleftrightarrow{DE}$ 不過 $A, B$ 且不平行 $\overleftrightarrow{AB}$（<strong>歪斜</strong>）。</li>
+      <li><strong>右面 $BCGF$</strong>：$\overleftrightarrow{BG}$ 交於 $B$（相交，剔除）；$\overleftrightarrow{CF}$ 不過 $A, B$ 且不平行 $\overleftrightarrow{AB}$（<strong>歪斜</strong>）。</li>
+      <li><strong>後面 $CDHG$</strong>：$\overleftrightarrow{CH}$ 與 $\overleftrightarrow{DG}$ 都在與 $\overleftrightarrow{AB}$ 平行的後面上，但方向與 $\overleftrightarrow{AB}$ 夾 $45^\circ$（不平行），也不相交，故<strong>兩條皆歪斜</strong>。</li>
+      <li><strong>頂面 $EFGH$</strong>：$\overleftrightarrow{EG}$ 與 $\overleftrightarrow{FH}$ 都在與 $\overleftrightarrow{AB}$ 平行的頂面上，方向與 $\overleftrightarrow{AB}$ 夾 $45^\circ$（不平行），也不相交，故<strong>兩條皆歪斜</strong>。</li>
+    </ul>
+    <p>因此與 $\overleftrightarrow{AB}$ 歪斜的面對角線共有 $1+1+2+2 = 6$ 條，分別是 $\overleftrightarrow{DE}, \overleftrightarrow{CF}, \overleftrightarrow{CH}, \overleftrightarrow{DG}, \overleftrightarrow{EG}, \overleftrightarrow{FH}$。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（空間位置關係的是非辨析——學測高頻考題）</span>
+  <p>下列關於空間中相異直線 $L_1, L_2, L_3$ 與相異平面 $E_1, E_2, E_3$ 的敘述，哪些是<strong>正確</strong>的？對錯誤的敘述，請舉出具體反例說明。</p>
+  <ol>
+    <li>(A) 若 $L_1$ 與 $L_2$ 歪斜，$L_2$ 與 $L_3$ 歪斜，則 $L_1$ 與 $L_3$ 必歪斜。</li>
+    <li>(B) 若直線 $L_1 \parallel$ 平面 $E_1$，且平面 $E_1 \parallel$ 平面 $E_2$，則 $L_1 \parallel E_2$。</li>
+    <li>(C) 若兩相異平面 $E_1, E_2$ 分別包含兩條平行直線 $L_1, L_2$，且 $E_1$ 與 $E_2$ 交於異於 $L_1, L_2$ 的直線 $M$，則 $M \parallel L_1 \parallel L_2$。</li>
+    <li>(D) 過空間中任一點 $P$，恰有唯一一條直線與給定直線 $L$ 垂直。</li>
+    <li>(E) 若直線 $L_1$ 與 $L_2$ 歪斜，則過 $L_1$ 恰存在唯一一個平面與 $L_2$ 平行。</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：遇見空間是非題，心法是「<strong>懷疑錯就拿正立方體找反例；覺得對就用公設或定理推一步</strong>」。</p>
+    <ul>
+      <li><strong>(A) 錯誤</strong>：「歪斜」沒有傳遞性！反例（正立方體 $ABCD\text{-}EFGH$）：取 $L_1 = \overleftrightarrow{AB}$、$L_2 = \overleftrightarrow{CG}$、$L_3 = \overleftrightarrow{EF}$。則 $L_1$ 與 $L_2$ 歪斜，$L_2$ 與 $L_3$ 歪斜，但 $L_1 \parallel L_3$！（甚至取 $L_3 = \overleftrightarrow{AD}$，則 $L_1$ 與 $L_3$ 相交！）</li>
+      <li><strong>(B) 錯誤</strong>：容易漏掉「直線落在平面上」的情況！反例：令 $E_1$ 為地板、$E_2$ 為天花板，取天花板上的一條邊線 $L_1 \subset E_2$。此時 $L_1 \parallel E_1$ 且 $E_1 \parallel E_2$，但 $L_1$ 是<strong>落在 $E_2$ 上</strong>，而不是平行於 $E_2$！正確結論應為「$L_1 \parallel E_2$ 或 $L_1 \subset E_2$」。</li>
+      <li><strong>(C) 正確</strong>：想像打開的屋頂（兩片斜屋頂 $E_1, E_2$ 交於屋脊 $M$，兩條屋簷 $L_1 \parallel L_2$）。嚴格證明：因為 $L_1 \parallel L_2$ 且 $L_2 \subset E_2$，又交線 $M$ 異於 $L_1$（故 $L_1 \not\subset E_2$），於是 $L_1$ 與平面 $E_2$ 無公共點，即 $L_1 \parallel E_2$。再由「線面平行的性質」（含 $L_1$ 的平面 $E_1$ 與 $E_2$ 交於 $M$）得 $M \parallel L_1$，最後由平行傳遞性得 $M \parallel L_1 \parallel L_2$！</li>
+      <li><strong>(D) 錯誤</strong>：在平面上是唯一，但在空間裡有<strong>無窮多條</strong>！反例：無論 $P$ 在 $L$ 上或 $L$ 外，過 $P$ 且垂直於 $L$ 的直線會填滿整個與 $L$ 垂直的平面（想像把一把雨傘繞著傘柄 $L$ 旋轉，所有傘骨都與傘柄垂直！）。注意：如果題目說「過線外一點 $P$，恰有唯一一條直線與 $L$ <strong>垂直且相交</strong>」，那才是對的（因為 $P$ 與 $L$ 決定唯一平面，退回平面幾何！）。</li>
+      <li><strong>(E) 正確</strong>：在 $L_1$ 上任取一點 $A$，過 $A$ 作直線 $L_2' \parallel L_2$。因為 $L_1$ 與 $L_2$ 歪斜，所以 $L_1$ 與 $L_2'$ 不重合且相交於 $A$，它們決定唯一平面 $E$。容易驗證 $L_2 \parallel E$（若 $L_2$ 與 $E$ 有交點，與 $L_2 \parallel L_2' \subset E$ 及不共面矛盾），且任何包含 $L_1$ 又平行 $L_2$ 的平面必包含 $L_2'$，故唯一！</li>
+    </ul>
+    <p><strong>答案</strong>：(C)、(E)。</p>
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🌟 延伸　歪斜線的夾角與公垂線段（最短距離）</span>
+  <p>兩條歪斜線 $L_1, L_2$ 根本不相交，為什麼數學家還是能談論它們的「夾角」與「距離」呢？</p>
+  <ul>
+    <li><strong>歪斜線的夾角</strong>：在空間中任取一點 $O$，分別過 $O$ 作直線 $L_1' \parallel L_1$ 與 $L_2' \parallel L_2$，則相交直線 $L_1'$ 與 $L_2'$ 所成的<strong>銳角或直角</strong> $\theta \in (0^\circ, 90^\circ]$（由等角定理知與 $O$ 的選取無關），就稱為歪斜線 $L_1$ 與 $L_2$ 的夾角。若 $\theta = 90^\circ$，則稱這兩條歪斜線<strong>互相垂直</strong>（例如正立方體中的 $\overleftrightarrow{AB}$ 與 $\overleftrightarrow{CG}$）。</li>
+    <li><strong>公垂線與最短距離</strong>：對於空間中任意兩條歪斜線 $L_1, L_2$，<strong>存在唯一一條</strong>同時與 $L_1, L_2$ <strong>垂直且相交</strong>的直線，稱為 $L_1, L_2$ 的<strong>公垂線</strong>；公垂線夾在兩歪斜線之間的線段稱為<strong>公垂線段</strong>，它的長度就是分別在 $L_1, L_2$ 上任取兩點所能得到的<strong>最短距離</strong>！</li>
+  </ul>
+  <p><strong>【延伸例題】</strong>在稜長為 $a$ 的正立方體 $ABCD\text{-}EFGH$ 中：<br>
+  (1) 求兩條歪斜的面對角線 $\overleftrightarrow{AC}$ 與 $\overleftrightarrow{BG}$ 的夾角。<br>
+  (2) 求歪斜線 $\overleftrightarrow{AB}$ 與 $\overleftrightarrow{CH}$ 的夾角，以及它們之間的距離（公垂線段長）。</p>
+  <details><summary>看詳解</summary><div>
+    <p>(1) <strong>平移成相交三角形法</strong>：觀察發現面對角線 $\overleftrightarrow{AH} \parallel \overleftrightarrow{BG}$（因為四邊形 $ABGH$ 是平行四邊形）。因此 $\overleftrightarrow{AC}$ 與 $\overleftrightarrow{BG}$ 的夾角，就等於相交線 $\overleftrightarrow{AC}$ 與 $\overleftrightarrow{AH}$ 的夾角 $\angle CAH$！<br>
+    連 $\overline{CH}$，觀察 $\triangle ACH$：三邊 $\overline{AC} = \overline{AH} = \overline{CH} = \sqrt{2}a$，全都是正立方體的面對角線！所以 $\triangle ACH$ 是正三角形，$\angle CAH = 60^\circ$。<br>
+    故 $\overleftrightarrow{AC}$ 與 $\overleftrightarrow{BG}$ 的夾角為 $60^\circ$！</p>
+    <p>(2) <strong>求夾角</strong>：因為 $\overleftrightarrow{CD} \parallel \overleftrightarrow{AB}$，所以 $\overleftrightarrow{AB}$ 與 $\overleftrightarrow{CH}$ 的夾角等於相交線 $\overleftrightarrow{CD}$ 與 $\overleftrightarrow{CH}$ 的夾角 $\angle DCH$。在正方形 $CDHG$ 中，$\overline{CH}$ 為對角線，故 $\angle DCH = 45^\circ$！</p>
+    <p><strong>求距離（公垂線段長）</strong>：觀察線段 $\overline{BC}$：</p>
+    <ul>
+      <li>$\overline{BC}$ 交 $\overleftrightarrow{AB}$ 於 $B$，且 $\overline{BC} \perp \overleftrightarrow{AB}$。</li>
+      <li>$\overline{BC}$ 交 $\overleftrightarrow{CH}$ 於 $C$，且因為 $\overline{BC} \perp$ 後面 $CDHG$（下節會正式證明），所以 $\overline{BC}$ 垂直於後面上的每一條線，當然包含 $\overline{BC} \perp \overleftrightarrow{CH}$！</li>
+    </ul>
+    <p>既然 $\overline{BC}$ 同時與 $\overleftrightarrow{AB}$、$\overleftrightarrow{CH}$ 垂直且相交，由唯一性知 $\overline{BC}$ 就是這兩條歪斜線的<strong>公垂線段</strong>！故兩線距離為 $\overline{BC} = a$。</p>
+  </div></details>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、直線與平面垂直的判定與性質</h2>
+
+<p>想像操場中央豎立著一根旗桿 $L$，地面是平面 $E$，旗桿底座在 $H$ 點。怎麼樣才算「旗桿完全垂直於地面」？直觀上，無論你站在操場哪個方向看它，旗桿跟地面上過 $H$ 點的那條線都應該呈 $90^\circ$。</p>
+
+<div class="box def">
+  <span class="label">定義　直線與平面垂直、垂足、正射影與距離</span>
+  <ul>
+    <li>若直線 $L$ 與平面 $E$ 交於一點 $H$，且 $L$ 與平面 $E$ 上<strong>所有通過 $H$ 的直線</strong>都垂直，就稱直線 $L$ <strong>垂直於</strong>平面 $E$，記作 $L \perp E$，交點 $H$ 稱為<strong>垂足</strong>（又稱為 $L$ 上一點 $P$ 在平面 $E$ 上的<strong>正射影</strong>）。</li>
+    <li>事實上，只要 $L \perp E$，那麼 $L$ 與平面 $E$ 上的<strong>任意一條直線</strong>（即使沒經過 $H$，也就是與 $L$ 歪斜的線）夾角都是 $90^\circ$（平移至過 $H$ 即可）。</li>
+    <li>設 $P$ 為平面 $E$ 外一點，過 $P$ 作直線垂直 $E$ 於 $H$，則線段長 $\overline{PH}$ 稱為<strong>點 $P$ 到平面 $E$ 的距離</strong>（對 $E$ 上任一點 $Q \ne H$，直角 $\triangle PHQ$ 中斜邊 $\overline{PQ}  \gt  \overline{PH}$，故 $\overline{PH}$ 是最短距離）。</li>
+  </ul>
+</div>
+
+<p>可是問題來了！地面上過 $H$ 的直線有「無窮多條」，工程師檢查電線桿垂不垂直地面時，總不可能拿著直角尺繞一圈量無窮多次吧？其實，只要量<strong>兩條</strong>就夠了！</p>
+
+<div class="box thm">
+  <span class="label">定理　直線與平面垂直的判定定理</span>
+  <p>設直線 $L$ 與平面 $E$ 交於點 $H$。如果平面 $E$ 上存在<strong>兩條通過 $H$ 的相異直線</strong> $L_1, L_2$，使得 $L \perp L_1$ 且 $L \perp L_2$，那麼必有 $L \perp E$（也就是說，$L$ 自動與平面 $E$ 上所有通過 $H$ 的直線都垂直！）。</p>
+</div>
+
+<svg width="560" height="295" viewBox="0 0 560 295" role="img" aria-label="直線 L 垂直平面 E 上過垂足 H 的兩條相交直線 L1 與 L2，從而垂直於任意直線 L3">
+  <!-- Plane E -->
+  <polygon points="59.1,204.1 389.1,204.1 500.9,125.9 170.9,125.9" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.8"/>
+  <text x="360" y="196" font-size="15" fill="#2f5d8a" font-weight="700" font-style="italic">E</text>
+
+  <!-- Line L below plane (dashed) -->
+  <line x1="280" y1="165" x2="280" y2="284" stroke="#1d4ed8" stroke-width="2.2" stroke-dasharray="6,4"/>
+  <!-- Lines L1, L2, L3 in plane E -->
+  <line x1="152.5" y1="165" x2="407.5" y2="165" stroke="#2e856e" stroke-width="2.2"/>
+  <text x="413" y="169" font-size="13.5" fill="#2e856e" font-style="italic" font-weight="700">L₁</text>
+  <line x1="232.1" y1="198.6" x2="327.9" y2="131.4" stroke="#2e856e" stroke-width="2.2"/>
+  <text x="332" y="135" font-size="13.5" fill="#2e856e" font-style="italic" font-weight="700">L₂</text>
+  <line x1="154.1" y1="190.2" x2="405.9" y2="139.8" stroke="#d97706" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="409" y="144" font-size="13.5" fill="#b45309" font-style="italic" font-weight="700">L₃（任意）</text>
+
+  <!-- Right-angle marks between L and L1, L and L2 -->
+  <polyline points="301,165 301,144 280,144" fill="none" stroke="#c0392b" stroke-width="1.7"/>
+  <polyline points="294,155.2 294,134.2 280,144" fill="none" stroke="#c0392b" stroke-width="1.7"/>
+
+  <!-- Line L above plane (solid) -->
+  <line x1="280" y1="22" x2="280" y2="165" stroke="#1d4ed8" stroke-width="2.8"/>
+  <text x="290" y="29" font-size="14" fill="#1d4ed8" font-style="italic" font-weight="700">L</text>
+
+  <!-- Points P, H, P' (PH = P'H = 100) -->
+  <circle cx="280" cy="65" r="4" fill="#1d4ed8"/><text x="261" y="69" font-size="14" fill="#1d4ed8" font-weight="700">P</text>
+  <circle cx="280" cy="165" r="4" fill="#c0392b"/><text x="260" y="182" font-size="14" fill="#c0392b" font-weight="700">H</text>
+  <circle cx="280" cy="265" r="4" fill="#1d4ed8"/><text x="290" y="269" font-size="14" fill="#1d4ed8" font-weight="700">P'</text>
+</svg>
+
+<div class="box why">
+  <span class="label">🔍 推導　為什麼「兩條相交直線」就能保證垂直整個平面？（經典全等證明）</span>
+  <p>先思考為什麼只垂直<strong>一條</strong>線不夠：想像電線桿斜斜倒向北邊，它依然垂直於「東西向」的那條直線！為什麼垂直<strong>兩條平行線</strong>也不夠？因為平行的兩條線方向相同，跟只檢查一條線一樣，沒有鎖住另一個方向。只有<strong>兩條相交直線</strong>才張出整個二維平面的兩個獨立方向！</p>
+  <p><strong>嚴格幾何證明</strong>：設 $L \perp L_1$ 且 $L \perp L_2$ 於 $H$。我們在平面 $E$ 上任取一條過 $H$ 且異於 $L_1, L_2$ 的直線 $L_3$，要證 $L \perp L_3$：</p>
+  <ol>
+    <li>在直線 $L$ 上位於平面 $E$ 的兩側取對稱點 $P$ 與 $P'$，使 $\overline{PH} = \overline{P'H}$。</li>
+    <li>在平面 $E$ 內畫一條不經過 $H$ 的直線，同時與 $L_1, L_2, L_3$ 分別交於 $A, B, C$ 三點（只要調整方向避開與 $L_1, L_2, L_3$ 平行即可）。</li>
+    <li>因為 $L_1 \perp \overline{PP'}$ 且平分 $\overline{PP'}$，點 $A$ 在 $\overline{PP'}$ 的中垂線上，故 $\overline{PA} = \overline{P'A}$。同理，$B \in L_2$ 推出 $\overline{PB} = \overline{P'B}$。</li>
+    <li>比較 $\triangle PAB$ 與 $\triangle P'AB$：$\overline{PA}=\overline{P'A}$、$\overline{PB}=\overline{P'B}$、$\overline{AB}=\overline{AB}$，由 <strong>SSS 全等</strong>得 $\triangle PAB \cong \triangle P'AB$，於是 $\angle PAC = \angle P'AC$！</li>
+    <li>再比較 $\triangle PAC$ 與 $\triangle P'AC$：$\overline{PA}=\overline{P'A}$、$\angle PAC = \angle P'AC$、$\overline{AC}=\overline{AC}$，由 <strong>SAS 全等</strong>得 $\triangle PAC \cong \triangle P'AC$，於是 $\overline{PC} = \overline{P'C}$！</li>
+    <li>在等腰 $\triangle PCP'$ 中，$H$ 是底邊 $\overline{PP'}$ 的中點，故中線 $\overline{CH} \perp \overline{PP'}$，也就是 $L_3 \perp L$！$\square$</li>
+  </ol>
+  <p>這套「<strong>兩步全等（SSS $\to$ SAS）</strong>」是歐幾里得《幾何原本》流傳兩千多年的神來之筆，只用國中的中垂線與全等三角形，就從「兩條線」一路管到平面上「無限多條線」！（在下一課學了空間向量後，你會發現這個定理用內積的分配律兩行就能再證一次！）</p>
+</div>
+
+<div class="box thm">
+  <span class="label">定義與性質　直線與平面的夾角（線面角）</span>
+  <p>如果直線 $L$ 與平面 $E$ 交於 $A$ 但不垂直（稱為平面 $E$ 的<strong>斜線</strong>），我們如何定義「直線 $L$ 與平面 $E$ 的夾角」？</p>
+  <ol>
+    <li>在 $L$ 上取異於 $A$ 的一點 $P$，過 $P$ 作垂線交 $E$ 於垂足 $H$（即 $P$ 在 $E$ 上的正射影），則直線 $\overleftrightarrow{AH}$ 稱為直線 $L$ 在平面 $E$ 上的<strong>正射影</strong>。</li>
+    <li>斜線 $L$ 與其在 $E$ 上的正射影 $\overleftrightarrow{AH}$ 所成的銳角 $\theta = \angle PAH \in (0^\circ, 90^\circ)$，就定義為<strong>直線 $L$ 與平面 $E$ 的夾角</strong>。（特例：若 $L \parallel E$ 或 $L \subset E$，定義夾角為 $0^\circ$；若 $L \perp E$，夾角為 $90^\circ$。）</li>
+    <li><strong>重要極值性質</strong>：線面角 $\theta = \angle PAH$ 是斜線 $L$ 與平面 $E$ 上所有通過 $A$ 的直線所成夾角中的<strong>最小值</strong>！（原因見課後挑戰題 13 的三餘弦定理。）</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（長方體的體對角線與線面夾角）</span>
+  <p>長方體 $ABCD\text{-}EFGH$ 中，底面邊長 $\overline{AB} = 4$、$\overline{BC} = 3$，高 $\overline{AE} = 12$。求：<br>
+  (1) 體對角線 $\overline{AG}$ 的長度。<br>
+  (2) 直線 $\overleftrightarrow{AG}$ 與底面 $ABCD$ 所成夾角 $\theta$ 的 $\sin\theta$、$\cos\theta$ 與 $\tan\theta$。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：看到「求直線 $\overleftrightarrow{AG}$ 與底面 $ABCD$ 的夾角」，立刻找<strong>交點 $A$</strong>，再從另一端點 $G$ 往底面作<strong>垂足 $C$</strong>（因為 $\overline{GC} \perp$ 底面 $ABCD$），連成直角 $\triangle ACG$，一切都在這塊直角三角形裡解決！</p>
+    <p>(1) 在底面矩形 $ABCD$ 中，先由畢氏定理求面對角線 $\overline{AC}$：
+    $$\overline{AC} = \sqrt{\overline{AB}^2 + \overline{BC}^2} = \sqrt{4^2 + 3^2} = 5.$$
+    因為稜 $\overline{CG}$ 同時垂直於底面的兩相交稜 $\overline{CB}$ 與 $\overline{CD}$，由線面垂直判定定理知 $\overline{CG} \perp$ 底面 $ABCD$，因此 $\overline{CG} \perp \overline{AC}$。<br>
+    在直角 $\triangle ACG$ 中，$\overline{CG} = \overline{AE} = 12$，故：
+    $$\overline{AG} = \sqrt{\overline{AC}^2 + \overline{CG}^2} = \sqrt{5^2 + 12^2} = 13.$$
+    （這也同時驗證了長方體的體對角線公式：$\overline{AG} = \sqrt{a^2 + b^2 + c^2} = \sqrt{4^2 + 3^2 + 12^2} = 13$！）</p>
+    <p>(2) 因為 $G$ 在底面 $ABCD$ 上的正射影就是 $C$，所以 $\overleftrightarrow{AG}$ 在底面的正射影是 $\overleftrightarrow{AC}$，線面夾角即為 $\theta = \angle GAC$。在直角 $\triangle ACG$ 中：
+    $$\sin\theta = \frac{\overline{CG}}{\overline{AG}} = \frac{12}{13}, \qquad \cos\theta = \frac{\overline{AC}}{\overline{AG}} = \frac{5}{13}, \qquad \tan\theta = \frac{\overline{CG}}{\overline{AC}} = \frac{12}{5}.$$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（用線面垂直連鎖證明空間垂直與求點到面距離）</span>
+  <p>在四面體 $P\text{-}ABC$ 中，已知 $\overline{PA} \perp$ 平面 $ABC$，且 $\triangle ABC$ 中 $\angle ABC = 90^\circ$。<br>
+  (1) 試證：$\overline{BC} \perp$ 平面 $PAB$，從而 $\overline{BC} \perp \overline{PB}$。<br>
+  (2) 過 $A$ 點作 $\overline{AH} \perp \overline{PB}$ 交 $\overline{PB}$ 於 $H$，試證：$\overline{AH} \perp$ 平面 $PBC$。<br>
+  (3) 若 $\overline{PA} = 3$、$\overline{AB} = 4$、$\overline{BC} = 12$，求 $\overline{PC}$ 的長度及點 $A$ 到平面 $PBC$ 的距離。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：這是最經典的「<strong>線面垂直 $\leftrightarrow$ 線線垂直</strong>」雙向轉換題！想證明「某條線垂直某個面」，就去這個面裡找<strong>兩條相交直線</strong>都與它垂直；一旦證出「線垂直面」，這條線就免費垂直於該面上的<strong>任何直線</strong>！</p>
+    <p>(1) 我們要在平面 $PAB$ 內找兩條相交直線都垂直於 $\overline{BC}$：</p>
+    <ul>
+      <li>已知 $\angle ABC = 90^\circ$，故 $\overline{BC} \perp \overline{AB}$。</li>
+      <li>又已知 $\overline{PA} \perp$ 平面 $ABC$，而 $\overline{BC} \subset$ 平面 $ABC$，故 $\overline{PA} \perp \overline{BC}$。</li>
+    </ul>
+    <p>因為 $\overline{AB}$ 與 $\overline{PA}$ 是平面 $PAB$ 內交於 $A$ 的兩條相交直線，由線面垂直判定定理得 <strong>$\overline{BC} \perp$ 平面 $PAB$</strong>。<br>
+    又因為 $\overline{PB} \subset$ 平面 $PAB$，由線面垂直定義立即得 <strong>$\overline{BC} \perp \overline{PB}$</strong>！$\square$</p>
+    <p>(2) 要證 $\overline{AH} \perp$ 平面 $PBC$，在平面 $PBC$ 內找兩條相交直線：</p>
+    <ul>
+      <li>題設已作 $\overline{AH} \perp \overline{PB}$。</li>
+      <li>由 (1) 已證 $\overline{BC} \perp$ 平面 $PAB$，而 $\overline{AH} \subset$ 平面 $PAB$，因此 $\overline{BC} \perp \overline{AH}$！</li>
+    </ul>
+    <p>因為 $\overline{PB}$ 與 $\overline{BC}$ 在平面 $PBC$ 內交於 $B$，故由判定定理得 <strong>$\overline{AH} \perp$ 平面 $PBC$</strong>！$\square$</p>
+    <p>(3) 先在直角 $\triangle PAB$ 中求斜邊 $\overline{PB}$：
+    $$\overline{PB} = \sqrt{\overline{PA}^2 + \overline{AB}^2} = \sqrt{3^2 + 4^2} = 5.$$
+    由 (1) 知 $\triangle PBC$ 也是直角三角形（$\angle PBC = 90^\circ$），故：
+    $$\overline{PC} = \sqrt{\overline{PB}^2 + \overline{BC}^2} = \sqrt{5^2 + 12^2} = 13.$$
+    由 (2) 知 $\overline{AH} \perp$ 平面 $PBC$，所以<strong>點 $A$ 到平面 $PBC$ 的距離正是 $\overline{AH}$ 的長度</strong>！在直角 $\triangle PAB$ 中，利用面積相等 $\tfrac{1}{2}\overline{PA}\cdot\overline{AB} = \tfrac{1}{2}\overline{PB}\cdot\overline{AH}$：
+    $$\overline{AH} = \frac{\overline{PA}\cdot\overline{AB}}{\overline{PB}} = \frac{3 \times 4}{5} = \frac{12}{5}.$$
+    （驗算：四面體體積 $V = \tfrac{1}{3}\times\triangle ABC\times\overline{PA} = \tfrac{1}{3}\times(\tfrac{1}{2}\times 4\times 12)\times 3 = 24$；又 $\triangle PBC$ 面積為 $\tfrac{1}{2}\times 5\times 12 = 30$，故高 $d = \dfrac{3V}{\triangle PBC} = \dfrac{72}{30} = \dfrac{12}{5}$，完全吻合！）</p>
+  </div></details>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、三垂線定理與其逆定理</h2>
+
+<p>回頭再看剛剛例題 6 的第 (1) 題：$\overline{PA} \perp$ 平面 $ABC$、底面上 $\overline{AB} \perp \overline{BC}$，我們竟然推出了空中的斜線 $\overline{PB} \perp \overline{BC}$！這個結論其實不限於四面體，它在整個立體幾何中頻繁出現到數學家幫它取了一個響亮的名字——<strong>三垂線定理</strong>，它是高二空間概念裡<strong>最重要的核心定理</strong>！</p>
+
+<div class="box thm">
+  <span class="label">定理　三垂線定理（Three Perpendiculars Theorem）</span>
+  <p>設 $P$ 為平面 $E$ 外一點，$L$ 為平面 $E$ 上的一條直線。若：</p>
+  <ol>
+    <li><strong>（第一垂・面垂）</strong>$\overline{PA} \perp$ 平面 $E$ 於垂足 $A$；</li>
+    <li><strong>（第二垂・底垂）</strong>$\overline{AB} \perp L$ 於垂足 $B$；</li>
+  </ol>
+  <p>則必有：</p>
+  <ol start="3">
+    <li><strong>（第三垂・斜垂）</strong>$\overline{PB} \perp L$ 於 $B$（也就是說，$\overline{PB}$ 就是點 $P$ 到直線 $L$ 的最短距離！）。</li>
+  </ol>
+  <p><strong>記憶口訣</strong>：「<strong>面垂 $+$ 底垂 $\Longrightarrow$ 斜垂</strong>」。</p>
+</div>
+
+<div class="box thm">
+  <span class="label">定理　三垂線逆定理與空間畢氏關係</span>
+  <p>條件同上，若已知<strong>（第一垂・面垂）</strong>$\overline{PA} \perp E$ 於 $A$，且<strong>（第三垂・斜垂）</strong>$\overline{PB} \perp L$ 於 $B$，則必有<strong>（第二垂・底垂）</strong>$\overline{AB} \perp L$ 於 $B$！</p>
+  <p><strong>記憶口訣</strong>：「<strong>面垂 $+$ 斜垂 $\Longrightarrow$ 底垂</strong>」。</p>
+  <p>此外，若在直線 $L$ 上另取一點 $Q$，則圖中同時藏著<strong>四個直角三角形</strong>（$\triangle PAB$、$\triangle PAQ$、$\triangle ABQ$、$\triangle PBQ$），滿足極實用的計算公式：</p>
+  $$\overline{PB}^2 = \overline{PA}^2 + \overline{AB}^2, \qquad \overline{PQ}^2 = \overline{PB}^2 + \overline{BQ}^2 = \overline{PA}^2 + \overline{AB}^2 + \overline{BQ}^2.$$
+</div>
+
+<svg width="550" height="265" viewBox="0 0 550 265" role="img" aria-label="三垂線定理立體圖：PA 垂直平面 E 於 A，AB 垂直直線 L 於 B，從而 PB 垂直直線 L 於 B，且 Q 為 L 上另一點">
+  <!-- Plane E -->
+  <polygon points="27.3,233.7 401.7,233.7 516.5,150.3 142.1,150.3" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.8"/>
+  <text x="58" y="220" font-size="15" fill="#2f5d8a" font-weight="700" font-style="italic">E</text>
+
+  <!-- Shaded right triangle PAB -->
+  <polygon points="197.6,50.7 197.6,195 345.8,195" fill="#dbeafe" fill-opacity="0.72" stroke="none"/>
+
+  <!-- Line L in plane E -->
+  <line x1="298.6" y1="229.3" x2="420" y2="141.2" stroke="#1f2933" stroke-width="2.4"/>
+  <text x="424" y="143" font-size="14" fill="#1f2933" font-style="italic" font-weight="700">L</text>
+
+  <!-- Segments PA, AB, PB, AQ, PQ -->
+  <line x1="197.6" y1="50.7" x2="197.6" y2="195" stroke="#1d4ed8" stroke-width="2.8"/>
+  <line x1="197.6" y1="195" x2="345.8" y2="195" stroke="#2e856e" stroke-width="2.6"/>
+  <line x1="197.6" y1="50.7" x2="345.8" y2="195" stroke="#c0392b" stroke-width="2.8"/>
+  <line x1="197.6" y1="195" x2="388.9" y2="163.7" stroke="#7b8794" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <line x1="197.6" y1="50.7" x2="388.9" y2="163.7" stroke="#7b8794" stroke-width="1.7" stroke-dasharray="5,4"/>
+
+  <!-- Right angle 1 at A (PA perp AB) -->
+  <polyline points="217.1,195 217.1,175.5 197.6,175.5" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>
+  <!-- Right angle 2 at B (AB perp L) -->
+  <polyline points="326.3,195 339.4,185.5 358.9,185.5" fill="none" stroke="#2e856e" stroke-width="1.8"/>
+  <!-- Right angle 3 at B (PB perp L) -->
+  <polyline points="326.5,176.2 339.6,166.7 358.9,185.5" fill="none" stroke="#c0392b" stroke-width="1.9"/>
+
+  <!-- Points & Labels -->
+  <circle cx="197.6" cy="50.7" r="4.2" fill="#1d4ed8"/><text x="180" y="49" font-size="14.5" fill="#1d4ed8" font-weight="700">P</text>
+  <circle cx="197.6" cy="195" r="4" fill="#1d4ed8"/><text x="180" y="209" font-size="14.5" fill="#1d4ed8" font-weight="700">A</text>
+  <circle cx="345.8" cy="195" r="4" fill="#c0392b"/><text x="353" y="209" font-size="14.5" fill="#c0392b" font-weight="700">B</text>
+  <circle cx="388.9" cy="163.7" r="3.6" fill="#5f6b7a"/><text x="398" y="166" font-size="14" fill="#5f6b7a" font-weight="700">Q</text>
+
+  <!-- Callouts -->
+  <text x="188" y="128" font-size="12.5" text-anchor="end" fill="#1d4ed8" font-weight="600">① 面垂 PA⊥E</text>
+  <text x="272" y="213" font-size="12.5" text-anchor="middle" fill="#2e856e" font-weight="600">② 底垂 AB⊥L</text>
+  <text x="276" y="108" font-size="12.5" fill="#c0392b" font-weight="600">③ 斜垂 PB⊥L</text>
+</svg>
+
+<div class="box why">
+  <span class="label">🔍 推導　兩種觀點證透三垂線定理（與逆定理）</span>
+  <p><strong>證法一（線面垂直判定法——最標準、最俐落）：</strong></p>
+  <ul>
+    <li><strong>正定理</strong>：已知 $\overline{PA} \perp E$ 且 $L \subset E$，故 $L \perp \overline{PA}$；又已知 $L \perp \overline{AB}$。因為 $\overline{PA}$ 與 $\overline{AB}$ 在平面 $PAB$ 內交於點 $A$，由「線面垂直判定定理」得 <strong>$L \perp$ 平面 $PAB$</strong>！既然 $L$ 垂直整個平面 $PAB$，而 $\overline{PB} \subset$ 平面 $PAB$，立即推出 <strong>$L \perp \overline{PB}$</strong>！$\square$</li>
+    <li><strong>逆定理</strong>：已知 $\overline{PA} \perp E$（故 $L \perp \overline{PA}$）且 $L \perp \overline{PB}$。因 $\overline{PA}$ 與 $\overline{PB}$ 在平面 $PAB$ 內交於點 $P$，同樣推出 <strong>$L \perp$ 平面 $PAB$</strong>！而 $\overline{AB} \subset$ 平面 $PAB$，故立即推出 <strong>$L \perp \overline{AB}$</strong>！$\square$</li>
+  </ul>
+  <p><strong>證法二（雙重畢氏定理法——最直觀驗算）：</strong><br>
+  在 $L$ 上任取異於 $B$ 的點 $Q$。因為 $\overline{PA} \perp E$，故 $\triangle PAQ$ 與 $\triangle PAB$ 皆以 $A$ 為直角；又 $\overline{AB} \perp L$，故 $\triangle ABQ$ 以 $B$ 為直角。於是：
+  $$\overline{PQ}^2 = \overline{PA}^2 + \overline{AQ}^2 = \overline{PA}^2 + (\overline{AB}^2 + \overline{BQ}^2) = (\overline{PA}^2 + \overline{AB}^2) + \overline{BQ}^2 = \overline{PB}^2 + \overline{BQ}^2.$$
+  由畢氏定理的逆定理，在 $\triangle PBQ$ 中必有 $\angle PBQ = 90^\circ$，即 $\overline{PB} \perp L$！</p>
+  <p><em>（小提醒：注意如果只給「② 底垂 $\overline{AB}\perp L$」和「③ 斜垂 $\overline{PB}\perp L$」，能推出「① 面垂 $\overline{PA}\perp E$」嗎？<strong>不能！</strong>這只能推出 $L \perp$ 平面 $PAB$，也就是 $\overline{PA} \perp L$，卻無法保證 $\overline{PA}$ 垂直於平面 $E$ 上的其他直線——例如把 $\triangle PAB$ 繞著 $B$ 點往 $L$ 的法線方向斜傾，② 和 ③ 依然成立，但 $\overline{PA}$ 已經歪掉了！）</em></p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（三垂線定理的標準計算）</span>
+  <p>設 $P$ 為平面 $E$ 外一點，$\overline{PA} \perp$ 平面 $E$ 於 $A$，直線 $L \subset E$，$\overline{AB} \perp L$ 於 $B$，$Q$ 為 $L$ 上另一點。已知 $\overline{PA} = 6$、$\overline{AB} = 8$、$\overline{BQ} = 24$，求：<br>
+  (1) 點 $P$ 到直線 $L$ 的距離 $\overline{PB}$；　(2) 線段 $\overline{PQ}$ 與 $\overline{AQ}$ 的長度。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：先逐一檢查三垂線的條件：有 $\overline{PA} \perp E$（面垂）與 $\overline{AB} \perp L$（底垂），馬上召喚三垂線定理得 $\overline{PB} \perp L$（斜垂），再把四個直角三角形一一解開！</p>
+    <p>(1) 因為 $\overline{PA} \perp E$ 且 $\overline{AB} \perp L$，由三垂線定理知 $\overline{PB} \perp L$，因此點 $P$ 到 $L$ 的距離正是 $\overline{PB}$。<br>
+    在直角 $\triangle PAB$（$\angle PAB = 90^\circ$）中：
+    $$\overline{PB} = \sqrt{\overline{PA}^2 + \overline{AB}^2} = \sqrt{6^2 + 8^2} = 10.$$</p>
+    <p>(2) 因為 $\overline{PB} \perp L$，所以 $\triangle PBQ$ 是以 $B$ 為直角的直角三角形，故：
+    $$\overline{PQ} = \sqrt{\overline{PB}^2 + \overline{BQ}^2} = \sqrt{10^2 + 24^2} = \sqrt{676} = 26.$$
+    而在平面 $E$ 內的直角 $\triangle ABQ$（$\angle ABQ = 90^\circ$）中：
+    $$\overline{AQ} = \sqrt{\overline{AB}^2 + \overline{BQ}^2} = \sqrt{8^2 + 24^2} = \sqrt{64 + 576} = \sqrt{640} = 8\sqrt{10}.$$
+    （驗算直角 $\triangle PAQ$：$\overline{PA}^2 + \overline{AQ}^2 = 6^2 + (8\sqrt{10})^2 = 36 + 640 = 676 = 26^2 = \overline{PQ}^2$，完全正確！）</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（三垂線定理與海龍公式的結合）</span>
+  <p>平坦的操場（平面 $E$）上畫有一個 $\triangle ABC$，三邊長分別為 $\overline{AB} = 13$ 公尺、$\overline{BC} = 14$ 公尺、$\overline{CA} = 15$ 公尺。現在於頂點 $A$ 處垂直地面豎立一根高 $5$ 公尺的旗桿 $\overline{PA}$，求旗桿頂端 $P$ 到直線 $\overleftrightarrow{BC}$ 的距離。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：看到「求空中一點 $P$ 到地面某條直線 $\overleftrightarrow{BC}$ 的距離」，第一步別急著直接連 $P$ 到 $\overleftrightarrow{BC}$！先看 $P$ 在地面的垂足是誰——就是 $A$！所以只要先在地面上求出<strong>$A$ 到直線 $\overleftrightarrow{BC}$ 的距離（也就是 $\triangle ABC$ 在 $\overline{BC}$ 邊上的高 $\overline{AH}$）</strong>，再用三垂線定理就立刻秒殺！</p>
+    <ol>
+      <li><strong>先求底面高 $\overline{AH}$</strong>：在地面 $\triangle ABC$ 中，半周長 $s = \dfrac{13 + 14 + 15}{2} = 21$。由海龍公式得面積：
+      $$\triangle ABC = \sqrt{21(21-13)(21-14)(21-15)} = \sqrt{21 \times 8 \times 7 \times 6} = \sqrt{(7 \times 3) \times (4 \times 2) \times 7 \times (3 \times 2)} = 7 \times 3 \times 4 = 84.$$
+      設過 $A$ 作 $\overline{AH} \perp \overleftrightarrow{BC}$ 於 $H$，由 $\dfrac{1}{2} \cdot \overline{BC} \cdot \overline{AH} = 84$ 得：
+      $$\overline{AH} = \frac{2 \times 84}{14} = 12\text{（公尺）}.$$
+      （也可用勾股數直觀看出：$13\text{-}14\text{-}15$ 三角形恰好由一個 $5\text{-}12\text{-}13$ 和一個 $9\text{-}12\text{-}15$ 直角三角形拼成，高就是 $12$！）</li>
+      <li><strong>套用三垂線定理</strong>：因為 $\overline{PA} \perp$ 地面 $E$ 於 $A$，且 $\overline{AH} \perp \overleftrightarrow{BC}$ 於 $H$，由三垂線定理得 $\overline{PH} \perp \overleftrightarrow{BC}$！因此 $P$ 到 $\overleftrightarrow{BC}$ 的距離就是 $\overline{PH}$。</li>
+      <li>在直角 $\triangle PAH$（$\angle PAH = 90^\circ$）中：
+      $$\overline{PH} = \sqrt{\overline{PA}^2 + \overline{AH}^2} = \sqrt{5^2 + 12^2} = 13\text{（公尺）}.$$</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（三垂線逆定理的應用）</span>
+  <p>空間中有一點 $P$ 在平面 $E$ 之外，且 $\overline{PA} \perp E$ 於 $A$，$L$ 為平面 $E$ 上一直線。已知 $\overline{PA} = 3$，點 $P$ 到直線 $L$ 的距離為 $5$（設垂足為 $B$），又在 $L$ 上取另一點 $Q$ 使得 $\overline{PQ} = 13$。試求：<br>
+  (1) 點 $A$ 到直線 $L$ 的距離；　(2) 線段 $\overline{BQ}$ 與 $\overline{AQ}$ 的長度。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：題目沒有直接告訴我們 $\overline{AB} \perp L$，而是給了「面垂 $\overline{PA} \perp E$」和「斜垂 $\overline{PB} \perp L$」！這正是<strong>三垂線逆定理</strong>發威的時刻——它幫我們把垂足 $B$ 的直角反推回地面上！</p>
+    <p>(1) 因為 $\overline{PA} \perp E$ 於 $A$ 且 $\overline{PB} \perp L$ 於 $B$，由<strong>三垂線逆定理</strong>可知 $\overline{AB} \perp L$ 於 $B$！因此點 $A$ 到直線 $L$ 的距離正是 $\overline{AB}$。<br>
+    在直角 $\triangle PAB$（$\angle PAB = 90^\circ$，斜邊為 $\overline{PB} = 5$）中：
+    $$\overline{AB} = \sqrt{\overline{PB}^2 - \overline{PA}^2} = \sqrt{5^2 - 3^2} = 4.$$
+    （提醒：千萬別把斜邊搞錯成 $\sqrt{5^2+3^2}$！）</p>
+    <p>(2) 因為 $\overline{PB} \perp L$，故 $\triangle PBQ$ 中 $\angle PBQ = 90^\circ$，得：
+    $$\overline{BQ} = \sqrt{\overline{PQ}^2 - \overline{PB}^2} = \sqrt{13^2 - 5^2} = 12.$$
+    最後在平面 $E$ 內的直角 $\triangle ABQ$（$\angle ABQ = 90^\circ$）中：
+    $$\overline{AQ} = \sqrt{\overline{AB}^2 + \overline{BQ}^2} = \sqrt{4^2 + 12^2} = \sqrt{160} = 4\sqrt{10}.$$
+    （驗算：$\overline{PA}^2 + \overline{AQ}^2 = 3^2 + 160 = 169 = 13^2 = \overline{PQ}^2$，無誤！）</p>
+  </div></details>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、兩平面的夾角：二面角與兩面垂直</h2>
+
+<p>翻開一本精裝書，左右兩頁紙沿著書背交成一條直線 $L$；或是抬頭看斜屋頂與天花板的交界線。如果有人問你：「這兩片平面之間打開了幾度？」你該怎麼量？</p>
+<p>如果你在書背上取一點 $O$，卻在左右兩頁上「隨便斜著畫兩條射線」量夾角，每個人畫的斜度不同，量出來的角度就會五花八門！為了讓兩平面的夾角有唯一、客觀的定義，我們必須讓這兩條射線都<strong>嚴格垂直於交線 $L$</strong>——就像拿著一張卡片垂直切過書背時看到的截角一樣。</p>
+
+<div class="box def">
+  <span class="label">定義　半平面、二面角與二面角的平面角</span>
+  <ul>
+    <li><strong>半平面</strong>：平面上的一條直線 $L$ 會將此平面分成兩個部分，每個部分連同直線 $L$ 都稱為一個<strong>半平面</strong>。</li>
+    <li><strong>二面角</strong>：由同一條直線 $L$ 出發的兩個半平面 $E_1, E_2$ 所組成的空間圖形，稱為<strong>二面角</strong>，記作 $E_1\text{-}L\text{-}E_2$；其中 $L$ 稱為二面角的<strong>稜</strong>，$E_1, E_2$ 稱為二面角的兩個<strong>面</strong>。</li>
+    <li><strong>二面角的平面角</strong>：在稜 $L$ 上任取一點 $O$，分別在半平面 $E_1, E_2$ 內過 $O$ 作垂直於 $L$ 的射線 $\overrightarrow{OA}$ 與 $\overrightarrow{OB}$（即 $\overrightarrow{OA} \perp L$ 且 $\overrightarrow{OB} \perp L$），則 $\angle AOB$ 稱為此二面角的<strong>平面角</strong>（度數範圍 $0^\circ  \lt  \theta  \lt  180^\circ$），我們即以 $\angle AOB$ 的大小作為二面角的大小。</li>
+    <li><strong>兩相交平面的夾角</strong>：兩個完整平面相交於直線 $L$ 時，會切出四個二面角，其中相鄰兩角互補、對頂兩角相等（即一組 $\theta$ 與 $180^\circ-\theta$）。題目若問「兩平面的夾角」，通常會有互補的兩個（或特別指其中的銳角／直角 $\theta \in (0^\circ, 90^\circ]$）；但題目若問「兩個面（如某兩側面）所成的二面角」，則是由該兩半平面所張出的<strong>唯一</strong>角度（可能是銳角、直角，也可能是鈍角！）。</li>
+  </ul>
+</div>
+
+<svg width="585" height="270" viewBox="0 0 585 270" role="img" aria-label="左圖：二面角 E1-L-E2 及其平面角 ∠AOB；右圖：利用三垂線定理作出二面角的平面角 ∠PMH">
+  <!-- === LEFT PANEL: Definition === -->
+  <!-- Half-plane E2 -->
+  <polygon points="41.4,246.1 182,246.1 289.2,173.9 148.6,173.9" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.6"/>
+  <!-- Half-plane E1 -->
+  <polygon points="41.4,246.1 116,126.9 223.1,54.6 148.6,173.9" fill="#f3eefb" fill-opacity="0.88" stroke="#5b3e96" stroke-width="1.6"/>
+  <!-- Edge L -->
+  <line x1="28" y1="255" x2="162" y2="165" stroke="#1f2933" stroke-width="2.6"/>
+  <text x="165" y="168" font-size="13.5" fill="#1f2933" font-style="italic" font-weight="700">L</text>
+  <!-- Rays OA and OB -->
+  <line x1="95" y1="210" x2="205.2" y2="210" stroke="#2e856e" stroke-width="2.5"/>
+  <line x1="95" y1="210" x2="153.4" y2="116.5" stroke="#c0392b" stroke-width="2.5"/>
+  <!-- Right-angle marks at O (OB⊥L and OA⊥L) -->
+  <polyline points="110,199.9 126,199.9 111,210" fill="none" stroke="#2e856e" stroke-width="1.5"/>
+  <polyline points="110,199.9 119.9,184 104.9,194.1" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+  <!-- Angle arc -->
+  <path d="M 134.5,210 Q 132,188 115.9,176.5" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <text x="137" y="191" font-size="14" fill="#c0392b" font-style="italic" font-weight="700">θ</text>
+  <!-- Points -->
+  <circle cx="95" cy="210" r="3.6" fill="#1f2933"/><text x="77" y="212" font-size="13.5" font-weight="700">O</text>
+  <circle cx="205.2" cy="210" r="3.4" fill="#2e856e"/><text x="209" y="214" font-size="13.5" fill="#2e856e" font-weight="700">B</text>
+  <circle cx="153.4" cy="116.5" r="3.4" fill="#c0392b"/><text x="159" y="116" font-size="13.5" fill="#c0392b" font-weight="700">A</text>
+  <text x="242" y="193" font-size="13.5" fill="#2f5d8a" font-weight="700" font-style="italic">E₂</text>
+  <text x="188" y="88" font-size="13.5" fill="#5b3e96" font-weight="700" font-style="italic">E₁</text>
+  <text x="155" y="264" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="600">(a) 定義法：OA⊥L 且 OB⊥L</text>
+
+  <!-- === RIGHT PANEL: Three-Perpendiculars Method === -->
+  <!-- Half-plane E2 -->
+  <polygon points="321.4,246.1 462,246.1 569.2,173.9 428.6,173.9" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.6"/>
+  <!-- Half-plane E1 -->
+  <polygon points="321.4,246.1 396,126.9 503.1,54.6 428.6,173.9" fill="#f3eefb" fill-opacity="0.82" stroke="#5b3e96" stroke-width="1.6"/>
+  <!-- Shaded right triangle PMH -->
+  <polygon points="375,210 433.4,210 433.4,116.5" fill="#fde68a" fill-opacity="0.55" stroke="none"/>
+  <!-- Edge L -->
+  <line x1="308" y1="255" x2="442" y2="165" stroke="#1f2933" stroke-width="2.6"/>
+  <text x="445" y="168" font-size="13.5" fill="#1f2933" font-style="italic" font-weight="700">L</text>
+  <!-- Segments PH, HM, PM -->
+  <line x1="433.4" y1="116.5" x2="433.4" y2="210" stroke="#1d4ed8" stroke-width="2.6"/>
+  <line x1="375" y1="210" x2="433.4" y2="210" stroke="#2e856e" stroke-width="2.5"/>
+  <line x1="375" y1="210" x2="433.4" y2="116.5" stroke="#c0392b" stroke-width="2.6"/>
+  <!-- Right angle at H -->
+  <polyline points="419.4,210 419.4,196 433.4,196" fill="none" stroke="#1d4ed8" stroke-width="1.7"/>
+  <!-- Angle arc at M -->
+  <path d="M 405,210 Q 403,193 391,184" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <text x="401" y="201" font-size="14" fill="#c0392b" font-style="italic" font-weight="700">θ</text>
+  <!-- Points -->
+  <circle cx="375" cy="210" r="3.6" fill="#1f2933"/><text x="355" y="212" font-size="13.5" font-weight="700">M</text>
+  <circle cx="433.4" cy="210" r="3.6" fill="#1d4ed8"/><text x="439" y="216" font-size="13.5" fill="#1d4ed8" font-weight="700">H</text>
+  <circle cx="433.4" cy="116.5" r="3.8" fill="#c0392b"/><text x="439" y="114" font-size="13.5" fill="#c0392b" font-weight="700">P</text>
+  <text x="524" y="193" font-size="13.5" fill="#2f5d8a" font-weight="700" font-style="italic">E₂</text>
+  <text x="470" y="88" font-size="13.5" fill="#5b3e96" font-weight="700" font-style="italic">E₁</text>
+  <text x="440" y="264" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="600">(b) 三垂線法：PH⊥E₂，HM⊥L ⇒ ∠PMH = θ</text>
+</svg>
+
+<div class="box why">
+  <span class="label">🔍 推導　為什麼二面角大小與稜上取點無關？以及「找二面角」的兩大標準 SOP</span>
+  <p><strong>1. 與取點 $O$ 無關</strong>：若在稜 $L$ 上另取一點 $O'$，分別在 $E_1, E_2$ 上作射線 $\overrightarrow{O'A'} \perp L$ 與 $\overrightarrow{O'B'} \perp L$。因為在同一個半平面 $E_1$ 中，同垂直於 $L$ 的兩射線必同向平行（$\overrightarrow{O'A'} \parallel \overrightarrow{OA}$）；同理在 $E_2$ 中 $\overrightarrow{O'B'} \parallel \overrightarrow{OB}$。由前面學過的<strong>空間等角定理</strong>，立刻得到 $\angle A'O'B' = \angle AOB$！因此二面角的定義是完全嚴謹且唯一的。</p>
+  <p><strong>2. 實戰解題兩大 SOP：</strong></p>
+  <ul>
+    <li><strong>SOP ①（定義法／雙垂線法）</strong>：先找到兩平面的<strong>交線 $L$</strong>，直接從兩個面上各找一條垂直於 $L$ 且交於<strong>同一點 $O$</strong> 的線段（常見於對稱圖形：等腰三角形中線、正方形對角線、相鄰側面過頂點的兩條高），再連成 $\triangle AOB$，用<strong>餘弦定理</strong>求 $\cos\theta$！</li>
+    <li><strong>SOP ②（三垂線造角法，如右圖）</strong>：從面 $E_1$ 上挑一個好算的點 $P$，先往面 $E_2$ 作垂足 $H$（面垂 $\overline{PH}\perp E_2$），再從 $H$ 往交線 $L$ 作垂足 $M$（底垂 $\overline{HM}\perp L$）。由<strong>三垂線定理</strong>自動免費得到 $\overline{PM} \perp L$！這時 $\overline{PM} \perp L$ 且 $\overline{HM} \perp L$，故 <strong>$\angle PMH$ 就是二面角的平面角</strong>，而且 $\triangle PMH$ 是<strong>直角三角形</strong>，直接用 $\cos\theta = \dfrac{\overline{HM}}{\overline{PM}}$、$\tan\theta = \dfrac{\overline{PH}}{\overline{HM}}$ 秒出答案！</li>
+  </ul>
+</div>
+
+<div class="box thm">
+  <span class="label">定義與定理　兩平面垂直（直二面角）</span>
+  <p>若兩平面 $E_1, E_2$ 所成的二面角為 $90^\circ$（稱為<strong>直二面角</strong>），則稱這兩平面<strong>互相垂直</strong>，記作 $E_1 \perp E_2$。</p>
+  <ol>
+    <li><strong>面面垂直的判定定理</strong>：若平面 $E_1$ 包含一條直線 $L$，且 $L \perp$ 平面 $E_2$，則必有 $E_1 \perp E_2$。（生活直觀：只要門軸 $L$ 垂直地板 $E_2$，無論門板 $E_1$ 怎麼轉，門板永遠垂直地板！）</li>
+    <li><strong>面面垂直的性質定理</strong>：若 $E_1 \perp E_2$ 且交線為 $L$，則在 $E_1$ 內任何一條<strong>垂直於交線 $L$ 的直線</strong>，必<strong>垂直於整個平面 $E_2$</strong>！（這是做題時把「面面垂直」轉成「線面垂直」的黃金橋樑！）</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（摺紙問題與二面角——定義法經典題）</span>
+  <p>將一張邊長為 $4$ 的正方形紙片 $ABCD$ 沿對角線 $\overline{BD}$ 摺起，使得平面 $ABD$ 與平面 $CBD$ 形成二面角 $\theta$。<br>
+  (1) 當 $\theta = 60^\circ$ 時，求摺起後 $A, C$ 兩點的距離 $\overline{AC}$。<br>
+  (2) 當 $\theta = 120^\circ$ 時，求摺起後 $\overline{AC}$ 的長度。<br>
+  (3) 若測得摺起後 $\overline{AC} = 4$，求此時二面角 $\theta$ 的度數。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：看到「沿線段 $\overline{BD}$ 摺紙」，交線就是 $\overline{BD}$！先在<strong>摺紙前</strong>的平面正方形裡，找出垂直於摺痕 $\overline{BD}$ 的線段——正方形兩對角線互相垂直平分！設對角線交點為 $O$，摺起來之後 $\overline{OA} \perp \overline{BD}$ 與 $\overline{OC} \perp \overline{BD}$ 依然保持垂直，所以 $\angle AOC$ 就是二面角 $\theta$！</p>
+    <p>在邊長為 $4$ 的正方形 $ABCD$ 中，對角線 $\overline{BD} = 4\sqrt{2}$。設 $O$ 為 $\overline{BD}$ 中點，則 $\overline{OA} \perp \overline{BD}$、$\overline{OC} \perp \overline{BD}$，且
+    $$\overline{OA} = \overline{OC} = \frac{1}{2}\overline{BD} = 2\sqrt{2}.$$
+    摺起後，$\overline{OA}$ 與 $\overline{OC}$ 仍在兩個半平面內且同垂直於交線 $\overline{BD}$ 於 $O$，故二面角的平面角即為 $\theta = \angle AOC$！接下來在 $\triangle AOC$ 中使用餘弦定理即可：</p>
+    <p>(1) 當 $\theta = 60^\circ$ 時，等腰 $\triangle AOC$ 頂角為 $60^\circ$，故為正三角形：
+    $$\overline{AC} = \overline{OA} = 2\sqrt{2}.$$</p>
+    <p>(2) 當 $\theta = 120^\circ$ 時，由餘弦定理：
+    $$\overline{AC}^2 = \overline{OA}^2 + \overline{OC}^2 - 2\cdot\overline{OA}\cdot\overline{OC}\cdot\cos 120^\circ = (2\sqrt{2})^2 + (2\sqrt{2})^2 - 2(2\sqrt{2})(2\sqrt{2})\left(-\frac{1}{2}\right) = 8 + 8 + 8 = 24,$$
+    故 $\overline{AC} = \sqrt{24} = 2\sqrt{6}$。</p>
+    <p>(3) 若 $\overline{AC} = 4$，檢查 $\overline{OA}^2 + \overline{OC}^2 = 8 + 8 = 16 = 4^2 = \overline{AC}^2$，由畢氏定理逆定理知 $\angle AOC = 90^\circ$，故 $\theta = 90^\circ$（即兩半平面互相垂直）。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（正四角錐的兩種二面角——學測分科必考題型）</span>
+  <p>設正四角錐（金字塔）$P\text{-}ABCD$ 的底面 $ABCD$ 是邊長為 $2$ 的正方形，且四條側稜長皆為 $2$（即四個側面全都是邊長為 $2$ 的正三角形）。試求：<br>
+  (1) 側面 $PAB$ 與底面 $ABCD$ 所成二面角 $\alpha$ 的餘弦值 $\cos\alpha$，以及此四角錐的高。<br>
+  (2) 相鄰兩側面 $PAB$ 與 $PBC$ 所成二面角 $\beta$ 的餘弦值 $\cos\beta$。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：這一題一次演練「<strong>SOP ② 三垂線法</strong>」與「<strong>SOP ① 定義雙垂線法</strong>」：<br>
+    • 第 (1) 題有「底面」和明顯的「頂點投影（底面中心 $O$）」，用<strong>三垂線法</strong>秒殺！<br>
+    • 第 (2) 題是「兩個相鄰側面」，交線是側稜 $\overline{PB}$，兩側面全等對稱，在 $\overline{PB}$ 上作雙垂線（剛好垂足重合於同一點！）再用<strong>餘弦定理</strong>秒殺！</p>
+    <p>(1) <strong>求側面與底面的二面角 $\alpha$</strong>：<br>
+    由對稱性，頂點 $P$ 在底面正方形 $ABCD$ 上的正射影為正方形中心 $O$（即 $\overline{PO} \perp$ 底面 $ABCD$）。<br>
+    交線為 $\overline{AB}$。取 $\overline{AB}$ 中點 $M$，在正方形底面中顯然 $\overline{OM} \perp \overline{AB}$ 且 $\overline{OM} = \dfrac{1}{2}\overline{BC} = 1$。<br>
+    由三垂線定理，$\overline{PM} \perp \overline{AB}$（同時在正三角形 $PAB$ 中，$M$ 為底邊中點，斜高 $\overline{PM} = \dfrac{\sqrt{3}}{2}\times 2 = \sqrt{3}$）。<br>
+    因此 $\angle PMO$ 即為二面角 $\alpha$！在直角 $\triangle POM$（$\angle POM = 90^\circ$）中：
+    $$\cos\alpha = \frac{\overline{OM}}{\overline{PM}} = \frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3}, \qquad \text{四角錐的高 }\overline{PO} = \sqrt{\overline{PM}^2 - \overline{OM}^2} = \sqrt{3 - 1} = \sqrt{2}.$$</p>
+    <p>(2) <strong>求相鄰側面 $PAB$ 與 $PBC$ 的二面角 $\beta$</strong>：<br>
+    兩平面的交線是側稜 $\overline{PB}$。因為 $\triangle PAB$ 與 $\triangle PBC$ 都是邊長為 $2$ 的正三角形，若取 $\overline{PB}$ 的中點 $H$，則：</p>
+    <ul>
+      <li>在正 $\triangle PAB$ 中，$\overline{AH} \perp \overline{PB}$，且 $\overline{AH} = \sqrt{3}$；</li>
+      <li>在正 $\triangle PBC$ 中，$\overline{CH} \perp \overline{PB}$，且 $\overline{CH} = \sqrt{3}$！</li>
+    </ul>
+    <p>太巧了！從 $A$ 與 $C$ 向交線 $\overline{PB}$ 作的垂線，<strong>剛好落在同一個垂足 $H$ 上</strong>！因此 $\beta = \angle AHC$ 就是兩側面所成的二面角！<br>
+    連底面正方形的對角線 $\overline{AC} = 2\sqrt{2}$。在等腰 $\triangle AHC$（三邊 $\sqrt{3}, \sqrt{3}, 2\sqrt{2}$）中，由餘弦定理得：
+    $$\cos\beta = \frac{\overline{AH}^2 + \overline{CH}^2 - \overline{AC}^2}{2\cdot\overline{AH}\cdot\overline{CH}} = \frac{(\sqrt{3})^2 + (\sqrt{3})^2 - (2\sqrt{2})^2}{2 \times \sqrt{3} \times \sqrt{3}} = \frac{3 + 3 - 8}{6} = -\frac{1}{3}.$$
+    （注意 $\cos\beta = -\dfrac{1}{3}  \lt  0$，表示這兩個相鄰側面所張開的二面角是<strong>鈍角</strong>，約 $109.47^\circ$！）</p>
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🌟 延伸　正射影面積公式（面積射影定理）$A' = A\cos\theta$</span>
+  <p>有時候兩平面的交線藏在圖形外面、很難畫出二面角的平面角，這時有一個威力無窮的超強工具——<strong>正射影面積公式</strong>：</p>
+  <p><strong>定理</strong>：設平面 $E_1$ 上有一封閉圖形（例如多邊形或圓），面積為 $A$；若它垂直投影（正射影）到平面 $E_2$ 上得到的圖形面積為 $A'$，且平面 $E_1$ 與 $E_2$ 所成的銳（或直）二面角為 $\theta$，則必有：
+  $$A' = A\cos\theta \quad\Longleftrightarrow\quad \cos\theta = \frac{A'}{A} = \frac{\text{正射影面積}}{\text{原圖形面積}}.$$</p>
+  <p><strong>為什麼成立？</strong><br>
+  先看最基本的情形：設 $\triangle ABC$ 在平面 $E_1$ 上，且底邊 $\overline{BC}$ 恰好落在交線 $L$ 上（或平行於交線 $L$）。令 $A$ 在 $E_2$ 的正射影為 $A'$，過 $A'$ 作 $\overline{A'H} \perp \overline{BC}$ 於 $H$，由三垂線定理知 $\overline{AH} \perp \overline{BC}$ 且 $\angle AHA' = \theta$。投影後的 $\triangle A'BC$ 與原 $\triangle ABC$ <strong>底邊 $\overline{BC}$ 長度完全不變</strong>，但高從 $\overline{AH}$ 縮短為 $\overline{A'H} = \overline{AH}\cos\theta$！因此：
+  $$\triangle A'BC = \frac{1}{2}\overline{BC}\cdot\overline{A'H} = \frac{1}{2}\overline{BC}\cdot(\overline{AH}\cos\theta) = (\triangle ABC)\cos\theta.$$
+  對於一般的三角形或任意多邊形，總可以透過平行於交線 $L$ 的直線將它分割成若干個「有一邊平行於交線」的小三角形，每塊面積都乘上同一個倍率 $\cos\theta$，加總後依然有 $A' = A\cos\theta$！$\square$</p>
+  <p><strong>【延伸例題】</strong>在稜長為 $a$ 的正立方體 $ABCD\text{-}EFGH$ 中，求截面 $\triangle BDE$ 與底面 $ABCD$ 所成二面角 $\theta$ 的餘弦值（請分別用「正射影面積法」與「三垂線法」驗算）。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>方法一（正射影面積法——不用找垂足、秒算！）</strong>：<br>
+    • <strong>原面積 $A$</strong>：$\triangle BDE$ 的三邊 $\overline{BD} = \overline{DE} = \overline{EB} = \sqrt{2}a$，是邊長為 $\sqrt{2}a$ 的正三角形，面積為：
+    $$A = \frac{\sqrt{3}}{4}(\sqrt{2}a)^2 = \frac{\sqrt{3}}{2}a^2.$$
+    • <strong>正射影面積 $A'$</strong>：將 $\triangle BDE$ 的三個頂點垂直投影到底面 $ABCD$：$B \to B$，$D \to D$，$E \to A$！所以投影圖形就是直角 $\triangle BDA$，面積為：
+    $$A' = \frac{1}{2}a \cdot a = \frac{1}{2}a^2.$$
+    • 直接套公式：
+    $$\cos\theta = \frac{A'}{A} = \frac{\frac{1}{2}a^2}{\frac{\sqrt{3}}{2}a^2} = \frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3}.$$</p>
+    <p><strong>方法二（三垂線法交叉驗算）</strong>：<br>
+    交線為 $\overline{BD}$。$E$ 在底面的正射影為 $A$；取 $\overline{BD}$ 中點 $O$，在正方形底面中 $\overline{AO} \perp \overline{BD}$ 且 $\overline{AO} = \dfrac{\sqrt{2}}{2}a$。由三垂線定理 $\overline{EO} \perp \overline{BD}$，且在直角 $\triangle EAO$ 中 $\overline{EO} = \sqrt{a^2 + (\tfrac{\sqrt{2}}{2}a)^2} = \dfrac{\sqrt{6}}{2}a$。<br>
+    故二面角 $\theta = \angle EOA$，其餘弦值：
+    $$\cos\theta = \frac{\overline{AO}}{\overline{EO}} = \frac{\frac{\sqrt{2}}{2}a}{\frac{\sqrt{6}}{2}a} = \frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3}.$$
+    兩種方法結果完全一致！當題目沒有明顯交線（例如課後挑戰題 12 的正六邊形截面）時，正射影面積法尤其神速！</p>
+  </div></details>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、重要立體圖形的幾何分析：正四面體與正八面體</h2>
+
+<p>把前面所有的武器——線面垂直、三垂線定理、二面角——集結起來，我們要徹底解剖高中數學最常考的兩位主角：<strong>正四面體</strong>與<strong>正八面體</strong>。別急著死背公式，看懂它們的幾何構造後，每一條公式都能在 10 秒內自己推出來！</p>
+
+<div class="box thm">
+  <span class="label">定理　正四面體的核心性質（設稜長為 $a$）</span>
+  <p>四個面全都是邊長為 $a$ 的正三角形之三角錐 $A\text{-}BCD$，稱為<strong>正四面體（regular tetrahedron）</strong>。其核心幾何量如下：</p>
+  <ol>
+    <li><strong>高</strong>：$h = \overline{AG} = \dfrac{\sqrt{6}}{3}a$（頂點 $A$ 在底面 $\triangle BCD$ 的正射影 $G$ 正是底面正三角形的<strong>重心／外心／內心／垂心</strong>）。</li>
+    <li><strong>體積</strong>：$V = \dfrac{\sqrt{2}}{12}a^3$。</li>
+    <li><strong>相鄰兩面的二面角 $\theta$</strong>：$\cos\theta = \dfrac{1}{3}$（$\sin\theta = \dfrac{2\sqrt{2}}{3}$，$\theta \approx 70.53^\circ$）。</li>
+    <li><strong>側稜與底面的夾角 $\phi$</strong>：$\cos\phi = \dfrac{\sqrt{3}}{3}$，$\sin\phi = \dfrac{\sqrt{6}}{3}$。</li>
+    <li><strong>對稜關係</strong>：任兩條不相交的稜（對稜，如 $\overline{AB}$ 與 $\overline{CD}$）<strong>互相垂直</strong>，且它們中點的連線段就是公垂線段，兩對稜的最短距離為 $d = \dfrac{\sqrt{2}}{2}a$！</li>
+  </ol>
+</div>
+
+<svg width="615" height="275" viewBox="0 0 615 275" role="img" aria-label="左圖：正四面體 A-BCD 的高 AG、底面重心 G、中點 M 與二面角 θ；右圖：正四面體 E-GBD 內接於正立方體 ABCD-EFGH，對稜 EG 與 BD 的公垂線段即為頂底中心連線 TO">
+  <!-- === LEFT: Regular Tetrahedron A-BCD === -->
+  <!-- Shaded right triangle AGM -->
+  <polygon points="155,59.9 155,215 216.1,209.4" fill="#dbeafe" fill-opacity="0.72" stroke="none"/>
+  <!-- Hidden back edge BD -->
+  <line x1="32.8" y1="226.1" x2="234.2" y2="179.7" stroke="#7b8794" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <!-- Median BM in base (dashed) -->
+  <line x1="32.8" y1="226.1" x2="216.1" y2="209.4" stroke="#2e856e" stroke-width="2" stroke-dasharray="5,3"/>
+  <!-- Altitude AG (blue) -->
+  <line x1="155" y1="59.9" x2="155" y2="215" stroke="#1d4ed8" stroke-width="2.6"/>
+  <!-- Slant height AM (red) -->
+  <line x1="155" y1="59.9" x2="216.1" y2="209.4" stroke="#c0392b" stroke-width="2.4"/>
+  <!-- Visible outer edges of tetrahedron -->
+  <line x1="155" y1="59.9" x2="32.8" y2="226.1" stroke="#1f2933" stroke-width="2.4"/>
+  <line x1="155" y1="59.9" x2="197.9" y2="239.1" stroke="#1f2933" stroke-width="2.4"/>
+  <line x1="155" y1="59.9" x2="234.2" y2="179.7" stroke="#1f2933" stroke-width="2.4"/>
+  <line x1="32.8" y1="226.1" x2="197.9" y2="239.1" stroke="#1f2933" stroke-width="2.4"/>
+  <line x1="197.9" y1="239.1" x2="234.2" y2="179.7" stroke="#1f2933" stroke-width="2.4"/>
+  <!-- Right angle mark at G -->
+  <polyline points="169,213.7 169,199.7 155,201" fill="none" stroke="#1d4ed8" stroke-width="1.6"/>
+  <!-- Angle theta at M -->
+  <path d="M 192.2,211.6 Q 192,197 207,187.2" fill="none" stroke="#c0392b" stroke-width="1.9"/>
+  <text x="180" y="199" font-size="13.5" fill="#c0392b" font-style="italic" font-weight="700">θ</text>
+  <!-- Points -->
+  <circle cx="155" cy="59.9" r="3.8" fill="#1f2933"/><text x="150" y="48" font-size="14" font-weight="700">A</text>
+  <circle cx="32.8" cy="226.1" r="3.6" fill="#1f2933"/><text x="16" y="233" font-size="14" font-weight="700">B</text>
+  <circle cx="197.9" cy="239.1" r="3.6" fill="#1f2933"/><text x="197" y="255" font-size="14" font-weight="700">C</text>
+  <circle cx="234.2" cy="179.7" r="3.6" fill="#1f2933"/><text x="242" y="182" font-size="14" font-weight="700">D</text>
+  <circle cx="155" cy="215" r="3.6" fill="#1d4ed8"/><text x="142" y="229" font-size="13.5" fill="#1d4ed8" font-weight="700">G</text>
+  <circle cx="216.1" cy="209.4" r="3.6" fill="#c0392b"/><text x="224" y="216" font-size="13.5" fill="#c0392b" font-weight="700">M</text>
+  <text x="135" y="269" font-size="12.8" text-anchor="middle" fill="#1f2933" font-weight="600">(a) 正四面體的中心高與二面角</text>
+
+  <!-- === RIGHT: Regular Tetrahedron Inscribed in Cube === -->
+  <!-- Hidden cube edges -->
+  <line x1="390" y1="225" x2="453.3" y2="179" stroke="#cbd2d9" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="453.3" y1="179" x2="588.3" y2="179" stroke="#cbd2d9" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="453.3" y1="179" x2="453.3" y2="44" stroke="#cbd2d9" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <!-- Visible cube edges -->
+  <polygon points="390,225 525,225 525,90 390,90" fill="none" stroke="#9aa5b1" stroke-width="1.5"/>
+  <polygon points="390,90 525,90 588.3,44 453.3,44" fill="none" stroke="#9aa5b1" stroke-width="1.5"/>
+  <line x1="525" y1="225" x2="588.3" y2="179" stroke="#9aa5b1" stroke-width="1.5"/>
+  <line x1="588.3" y1="179" x2="588.3" y2="44" stroke="#9aa5b1" stroke-width="1.5"/>
+
+  <!-- Inscribed tetrahedron E-GBD (vertices E, G, B, D) -->
+  <!-- Back edges of tetrahedron (to D) -->
+  <line x1="390" y1="90" x2="453.3" y2="179" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6,3"/>
+  <line x1="525" y1="225" x2="453.3" y2="179" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6,3"/>
+  <line x1="588.3" y1="44" x2="453.3" y2="179" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6,3"/>
+  <!-- Front edges of tetrahedron (EB, BG, EG) -->
+  <line x1="390" y1="90" x2="525" y2="225" stroke="#1d4ed8" stroke-width="2.7"/>
+  <line x1="525" y1="225" x2="588.3" y2="44" stroke="#1d4ed8" stroke-width="2.7"/>
+  <line x1="390" y1="90" x2="588.3" y2="44" stroke="#1d4ed8" stroke-width="2.7"/>
+
+  <!-- Common perpendicular segment TO connecting midpoints of EG and BD -->
+  <line x1="489.2" y1="67" x2="489.2" y2="202" stroke="#c0392b" stroke-width="2.6"/>
+  <circle cx="489.2" cy="67" r="3.6" fill="#c0392b"/><text x="480" y="60" font-size="13" fill="#c0392b" font-weight="700">T</text>
+  <circle cx="489.2" cy="202" r="3.6" fill="#c0392b"/><text x="479" y="218" font-size="13" fill="#c0392b" font-weight="700">O</text>
+
+  <!-- Key vertices -->
+  <circle cx="390" cy="90" r="4" fill="#1d4ed8"/><text x="372" y="93" font-size="13.5" fill="#1d4ed8" font-weight="700">E</text>
+  <circle cx="588.3" cy="44" r="4" fill="#1d4ed8"/><text x="594" y="46" font-size="13.5" fill="#1d4ed8" font-weight="700">G</text>
+  <circle cx="525" cy="225" r="4" fill="#1d4ed8"/><text x="530" y="236" font-size="13.5" fill="#1d4ed8" font-weight="700">B</text>
+  <circle cx="453.3" cy="179" r="3.8" fill="#1d4ed8"/><text x="437" y="177" font-size="13.5" fill="#1d4ed8" font-weight="700">D</text>
+  <text x="375" y="232" font-size="12" fill="#7b8794">A</text>
+  <text x="593" y="184" font-size="12" fill="#7b8794">C</text>
+  <text x="531" y="96" font-size="12" fill="#7b8794">F</text>
+  <text x="441" y="42" font-size="12" fill="#7b8794">H</text>
+  <text x="475" y="269" font-size="12.8" text-anchor="middle" fill="#1f2933" font-weight="600">(b) 內接於正立方體（秒看對稜垂直與距離）</text>
+</svg>
+
+<div class="box why">
+  <span class="label">🔍 推導　一次推出正四面體的所有公式（搭配「正立方體內接法」！）</span>
+  <p><strong>一、高、體積、二面角與線面角（如左圖）：</strong><br>
+  設正四面體 $A\text{-}BCD$ 稜長為 $a$，$G$ 為 $A$ 在底面 $\triangle BCD$ 上的正射影。</p>
+  <ol>
+    <li>因為 $\overline{AB} = \overline{AC} = \overline{AD} = a$ 且 $\overline{AG} \perp$ 底面，由 RHS 全等知 $\triangle AGB \cong \triangle AGC \cong \triangle AGD$，所以 $\overline{GB} = \overline{GC} = \overline{GD}$，即 $G$ 是正 $\triangle BCD$ 的外心（同時也是<strong>重心</strong>與內心）！</li>
+    <li>取 $\overline{CD}$ 中點 $M$，連 $\overline{BM}$ 與 $\overline{AM}$。底面中線與側面斜高皆為正三角形的高：
+    $$\overline{BM} = \overline{AM} = \frac{\sqrt{3}}{2}a.$$
+    重心 $G$ 將中線 $\overline{BM}$ 分成 $2:1$，故：
+    $$\overline{BG} = \frac{2}{3}\overline{BM} = \frac{\sqrt{3}}{3}a, \qquad \overline{GM} = \frac{1}{3}\overline{BM} = \frac{\sqrt{3}}{6}a.$$</li>
+    <li><strong>求高 $h = \overline{AG}$</strong>：在直角 $\triangle AGB$ 中（或 $\triangle AGM$ 中）：
+    $$h = \overline{AG} = \sqrt{\overline{AB}^2 - \overline{BG}^2} = \sqrt{a^2 - \frac{1}{3}a^2} = \sqrt{\frac{2}{3}}a = \frac{\sqrt{6}}{3}a.$$</li>
+    <li><strong>求體積 $V$</strong>：
+    $$V = \frac{1}{3}\times (\triangle BCD)\times h = \frac{1}{3}\left(\frac{\sqrt{3}}{4}a^2\right)\left(\frac{\sqrt{6}}{3}a\right) = \frac{\sqrt{18}}{36}a^3 = \frac{\sqrt{2}}{12}a^3.$$</li>
+    <li><strong>求相鄰兩面的二面角 $\theta$</strong>：因為 $\overline{AM} \perp \overline{CD}$ 且 $\overline{BM} \perp \overline{CD}$，故 $\theta = \angle AMB$。在直角 $\triangle AGM$ 中：
+    $$\cos\theta = \frac{\overline{GM}}{\overline{AM}} = \frac{\frac{1}{3}\overline{BM}}{\overline{BM}} = \frac{1}{3}!$$
+    （太驚人了！因為 $\overline{AM} = \overline{BM}$ 且 $\overline{GM} = \dfrac{1}{3}\overline{BM}$，根本連數字都不用算，一眼就看出 $\cos\theta = \dfrac{1}{3}$！）</li>
+    <li><strong>求側稜與底面夾角 $\phi = \angle ABG$</strong>：在直角 $\triangle AGB$ 中，$\cos\phi = \dfrac{\overline{BG}}{\overline{AB}} = \dfrac{\sqrt{3}}{3}$。</li>
+  </ol>
+  <p><strong>二、對稜垂直與最短距離（神奇的「正立方體內接法」，如右圖！）：</strong><br>
+  在一個邊長為 $s$ 的正立方體 $ABCD\text{-}EFGH$ 中，刻意挑出互不共邊的四個頂點 $E, G, B, D$！兩兩連線後，這 $6$ 條線段（$\overline{EG}, \overline{EB}, \overline{ED}, \overline{GB}, \overline{GD}, \overline{BD}$）全都是正立方體的<strong>面對角線</strong>，長度一律等於 $\sqrt{2}s$！因此 $E\text{-}GBD$ 就是一個<strong>稜長 $a = \sqrt{2}s$ 的正四面體</strong>（換句話說，正立方體邊長 $s = \dfrac{a}{\sqrt{2}} = \dfrac{\sqrt{2}}{2}a$）！<br>
+  看右圖瞬間秒懂兩件原本很難想的事：</p>
+  <ul>
+    <li>對稜 $\overline{EG}$ 是頂面的一條對角線，對稜 $\overline{BD}$ 是底面的另一條對角線——兩者在俯視圖中正是正方形互相垂直的兩對角線，故<strong>對稜必互相垂直</strong>！（也可用線面垂直直接證：$\overline{CD} \perp \overline{AM}$ 且 $\overline{CD} \perp \overline{BM} \Rightarrow \overline{CD} \perp$ 平面 $ABM \Rightarrow \overline{CD} \perp \overline{AB}$！）</li>
+    <li>對稜 $\overline{EG}$ 的中點是頂面中心 $T$，對稜 $\overline{BD}$ 的中點是底面中心 $O$。連線 $\overline{TO}$ 垂直於整個頂面與底面，故同時垂直且相交於 $\overline{EG}$ 與 $\overline{BD}$——它就是<strong>公垂線段</strong>，長度等於正立方體的邊長 $s = \dfrac{\sqrt{2}}{2}a$！</li>
+  </ul>
+</div>
+
+<p>接下來看第二位立體明星——<strong>正八面體</strong>。只要把它看成「兩個底面正方形黏在一起的全等正四角錐」，它的所有秘密立刻一覽無遺！</p>
+
+<div class="box thm">
+  <span class="label">定理　正八面體的核心性質（設稜長為 $a$）</span>
+  <p>八個面全都是邊長為 $a$ 的正三角形的立體圖形，稱為<strong>正八面體（regular octahedron）</strong>（共有 $6$ 個頂點、$12$ 條稜、$8$ 個面）。將它沿赤道正方形切開，正好是<strong>兩個全等、各稜長皆為 $a$ 的正四角錐</strong>（即例題 11 的放大版）：</p>
+  <ol>
+    <li><strong>兩相對頂點的距離（對角線長）</strong>：$D = \sqrt{2}a$（三條過中心的對角線兩兩互相垂直平分，恰如空間三坐標軸！）。</li>
+    <li><strong>體積</strong>：$V = 2 \times \left(\dfrac{1}{3} \cdot a^2 \cdot \dfrac{\sqrt{2}}{2}a\right) = \dfrac{\sqrt{2}}{3}a^3$（正好是同稜長正四面體體積的 <strong>$4$ 倍</strong>！）。</li>
+    <li><strong>相鄰兩面的二面角 $\beta$</strong>：$\cos\beta = -\dfrac{1}{3}$（與正四面體的二面角 $\cos\theta = \dfrac{1}{3}$ <strong>完全互補</strong>！這也是為什麼正四面體與正八面體可以完美拼接成「八面體－四面體空間密鋪」的原因！）。</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（正四面體的完整幾何計算）</span>
+  <p>已知正四面體 $A\text{-}BCD$ 的稜長為 $6$，試求：<br>
+  (1) 此正四面體的高與體積；<br>
+  (2) 相鄰兩面所成二面角 $\theta$ 的 $\cos\theta$ 與 $\sin\theta$；<br>
+  (3) 對稜 $\overline{AB}$ 與 $\overline{CD}$ 之間的距離；<br>
+  (4) 側稜 $\overline{AB}$ 與底面 $BCD$ 所成夾角 $\phi$ 的餘弦值 $\cos\phi$。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：即使記得公式，也建議配合圖形裡的直角三角形 $\triangle AGB$、$\triangle AGM$ 驗算一次，確保係數不混淆。</p>
+    <p>(1) 稜長 $a = 6$：</p>
+    <ul>
+      <li>底面正 $\triangle BCD$ 中線 $\overline{BM} = \dfrac{\sqrt{3}}{2}\times 6 = 3\sqrt{3}$，故 $\overline{BG} = \dfrac{2}{3}(3\sqrt{3}) = 2\sqrt{3}$。</li>
+      <li>高 $h = \overline{AG} = \sqrt{6^2 - (2\sqrt{3})^2} = \sqrt{36 - 12} = \sqrt{24} = 2\sqrt{6}$。（驗算公式：$\dfrac{\sqrt{6}}{3}\times 6 = 2\sqrt{6}$。）</li>
+      <li>體積 $V = \dfrac{1}{3}\times\left(\dfrac{\sqrt{3}}{4}\times 6^2\right)\times 2\sqrt{6} = \dfrac{1}{3}\times 9\sqrt{3}\times 2\sqrt{6} = 6\sqrt{18} = 18\sqrt{2}$。（驗算公式：$\dfrac{\sqrt{2}}{12}\times 6^3 = 18\sqrt{2}$。）</li>
+    </ul>
+    <p>(2) $\cos\theta = \dfrac{1}{3}$；因 $0^\circ  \lt  \theta  \lt  180^\circ$，故 $\sin\theta = \sqrt{1 - \left(\dfrac{1}{3}\right)^2} = \sqrt{\dfrac{8}{9}} = \dfrac{2\sqrt{2}}{3}$。</p>
+    <p>(3) 設 $N, M$ 分別為對稜 $\overline{AB}, \overline{CD}$ 的中點，則 $\overline{MN}$ 即為公垂線段！在等腰 $\triangle ABM$ 中，$\overline{AM} = \overline{BM} = 3\sqrt{3}$，底邊 $\overline{AB} = 6$，半底邊 $\overline{AN} = 3$，故：
+    $$\overline{MN} = \sqrt{\overline{AM}^2 - \overline{AN}^2} = \sqrt{(3\sqrt{3})^2 - 3^2} = \sqrt{27 - 9} = \sqrt{18} = 3\sqrt{2}.$$
+    （驗算內接正立方體法：$d = \dfrac{\sqrt{2}}{2}a = \dfrac{\sqrt{2}}{2}\times 6 = 3\sqrt{2}$，一致！）</p>
+    <p>(4) $A$ 在底面的正射影為 $G$，故 $\overline{AB}$ 與底面的夾角即為 $\phi = \angle ABG$：
+    $$\cos\phi = \frac{\overline{BG}}{\overline{AB}} = \frac{2\sqrt{3}}{6} = \frac{\sqrt{3}}{3}.$$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（正立方體的對偶——六面中心連成的正八面體）</span>
+  <p>將稜長為 $2$ 的正立方體六個面的中心兩兩相連，可圍成一個內接的<strong>正八面體</strong>。試求：<br>
+  (1) 此正八面體的稜長與體積，並問其體積占原正立方體體積的幾分之幾？<br>
+  (2) 此正八面體任兩相鄰面所成二面角的餘弦值。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：想像正立方體的上下、左右、前後六個面的中心點，剛好形成一組對稱的「上頂點、下頂點、四個水平赤道頂點」，赤道面正好切在正立方體一半高度處！</p>
+    <p>(1) <strong>求稜長</strong>：考慮正立方體高度一半的水平截面，它是一個邊長為 $2$ 的正方形，而正立方體的 $4$ 個側面中心（即正八面體的 $4$ 個赤道頂點）恰好落在這個正方形的四邊中點上！相鄰兩中點連成的線段（即正八面體的稜長 $a$）是腰長為 $1$ 的等腰直角三角形斜邊：
+    $$a = \sqrt{1^2 + 1^2} = \sqrt{2}.$$
+    （檢驗上下兩頂點到這四個中點的距離，同樣是水平距離 $1$、垂直距離 $1$，距離也都是 $\sqrt{1^2+1^2} = \sqrt{2}$，確為正八面體！）<br>
+    <strong>求體積</strong>：赤道正方形的面積為 $a^2 = (\sqrt{2})^2 = 2$；上半部正四角錐的高正好是正立方體高的一半，即 $h_1 = 1$！上下兩個全等正四角錐合起來的總體積為：
+    $$V_{\text{八}} = 2 \times \left(\frac{1}{3} \times 2 \times 1\right) = \frac{4}{3}.$$
+    （驗算公式：$\dfrac{\sqrt{2}}{3}a^3 = \dfrac{\sqrt{2}}{3}(\sqrt{2})^3 = \dfrac{4}{3}$！）<br>
+    原正立方體體積為 $V_{\text{立}} = 2^3 = 8$，故所占比例為：
+    $$\frac{V_{\text{八}}}{V_{\text{立}}} = \frac{4/3}{8} = \frac{1}{6}.$$
+    （這個「$\dfrac{1}{6}$」與立方體邊長無關，是正立方體與其對偶正八面體永恆的體積比！）</p>
+    <p>(2) 由於所有正八面體皆相似，二面角與稜長無關！仿照例題 11 第 (2) 題（或直接以赤道正方形四頂點配上下頂點驗證）：取相鄰兩正三角形側面的公共稜中點作雙垂線，兩高均為 $\dfrac{\sqrt{3}}{2}a$，相對兩頂點距離為對角線長 $\sqrt{2}a$，由餘弦定理得：
+    $$\cos\beta = \frac{\left(\frac{\sqrt{3}}{2}a\right)^2 + \left(\frac{\sqrt{3}}{2}a\right)^2 - (\sqrt{2}a)^2}{2\left(\frac{\sqrt{3}}{2}a\right)\left(\frac{\sqrt{3}}{2}a\right)} = \frac{\frac{3}{4} + \frac{3}{4} - 2}{\frac{3}{2}} = \frac{-\frac{1}{2}}{\frac{3}{2}} = -\frac{1}{3}.$$</p>
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🌟 延伸　柏拉圖立體、歐拉公式 $V - E + F = 2$，以及正四面體的內切球與外接球</span>
+  <p><strong>一、為什麼三維空間中恰好只有 5 種「正多面體（柏拉圖立體）」？</strong><br>
+  如果一個凸多面體的每個面都是全等的正 $n$ 邊形，且每個頂點匯聚相同個數 $k$ 個面，就稱為<strong>正多面體</strong>。要能「圍成一個立體頂角」，每個頂點至少要有 $k \ge 3$ 個面，而且這 $k$ 個面的內角總和必須<strong>嚴格小於 $360^\circ$</strong>（等於 $360^\circ$ 會攤平成平面！）。逐一檢驗每種正 $n$ 邊形的一個內角：</p>
+  <ul>
+    <li>正三角形（內角 $60^\circ$）：$k = 3$（$180^\circ$，<strong>正四面體</strong>）、$k = 4$（$240^\circ$，<strong>正八面體</strong>）、$k = 5$（$300^\circ$，<strong>正二十面體</strong>）；$k \ge 6$ 時 $\ge 360^\circ$（不合）。</li>
+    <li>正方形（內角 $90^\circ$）：只有 $k = 3$（$270^\circ$，<strong>正六面體／正立方體</strong>）；$k \ge 4$ 時 $\ge 360^\circ$（不合）。</li>
+    <li>正五邊形（內角 $108^\circ$）：只有 $k = 3$（$324^\circ$，<strong>正十二面體</strong>）；$k \ge 4$ 時 $\ge 432^\circ$（不合）。</li>
+    <li>正六邊形以上（內角 $\ge 120^\circ$）：即使 $k = 3$ 也已 $\ge 360^\circ$，全都不可能圍成立體！</li>
+  </ul>
+  <p>於是三維世界只有這五種正多面體！而且任何凸多面體的頂點數 $V$、稜數 $E$、面數 $F$，都神奇地滿足<strong>歐拉多面體公式：$V - E + F = 2$</strong>！</p>
+  <table>
+    <tr><th>正多面體</th><th>面的形狀</th><th>頂點數 $V$</th><th>稜數 $E$</th><th>面數 $F$</th><th>驗證 $V - E + F$</th></tr>
+    <tr><td>正四面體</td><td>正三角形</td><td>$4$</td><td>$6$</td><td>$4$</td><td>$4 - 6 + 4 = 2$</td></tr>
+    <tr><td>正六面體（正立方體）</td><td>正方形</td><td>$8$</td><td>$12$</td><td>$6$</td><td>$8 - 12 + 6 = 2$</td></tr>
+    <tr><td>正八面體</td><td>正三角形</td><td>$6$</td><td>$12$</td><td>$8$</td><td>$6 - 12 + 8 = 2$</td></tr>
+    <tr><td>正十二面體</td><td>正五邊形</td><td>$20$</td><td>$30$</td><td>$12$</td><td>$20 - 30 + 12 = 2$</td></tr>
+    <tr><td>正二十面體</td><td>正三角形</td><td>$12$</td><td>$30$</td><td>$20$</td><td>$12 - 30 + 20 = 2$</td></tr>
+  </table>
+  <p><strong>二、正四面體的內切球半徑 $r$ 與外接球半徑 $R$（等體積法秒推！）</strong><br>
+  對稜長為 $a$、高為 $h = \dfrac{\sqrt{6}}{3}a$ 的正四面體，由對稱性知內切球心與外接球心重合於同一中心點 $O$（落在高 $\overline{AG}$ 上）。<br>
+  連接 $O$ 與四個頂點，可將正四面體分割為 <strong>$4$ 個全等的小三角錐</strong>，每個小三角錐的底面積都是正四面體的一面面積 $S_0$、高都是內切球半徑 $r$！比較總體積：</p>
+  $$V = \frac{1}{3}S_0 h = 4 \times \left(\frac{1}{3}S_0 r\right) \implies r = \frac{1}{4}h = \frac{\sqrt{6}}{12}a!$$
+  <p>因為 $O$ 落在高 $\overline{AG}$ 上，到地板的距離是 $r = \dfrac{1}{4}h$，那麼 $O$ 到頂點 $A$ 的距離（即外接球半徑 $R$）正是剩下的那一段：</p>
+  $$R = h - r = \frac{3}{4}h = \frac{\sqrt{6}}{4}a, \qquad R : r = 3 : 1!$$
+  <p><strong>【延伸例題】</strong>求稜長為 $6$ 的正四面體之內切球半徑 $r$ 與外接球半徑 $R$，並直接用畢氏定理檢驗球心 $O$ 到四個頂點的距離確為 $R$。</p>
+  <details><summary>看詳解</summary><div>
+    <p>由例題 12 已算得稜長 $a = 6$ 的正四面體高 $h = 2\sqrt{6}$，故：</p>
+    $$r = \frac{1}{4}h = \frac{\sqrt{6}}{2}, \qquad R = \frac{3}{4}h = \frac{3\sqrt{6}}{2}.$$
+    <p><strong>獨立驗算</strong>：$O$ 到頂點 $A$ 的距離為 $\overline{OA} = R = \dfrac{3\sqrt{6}}{2}$。再看 $O$ 到底面頂點 $B$ 的距離：在直角 $\triangle OGB$ 中，$\overline{OG} = r = \dfrac{\sqrt{6}}{2}$，$\overline{GB} = 2\sqrt{3}$，故：
+    $$\overline{OB} = \sqrt{\overline{OG}^2 + \overline{GB}^2} = \sqrt{\left(\frac{\sqrt{6}}{2}\right)^2 + (2\sqrt{3})^2} = \sqrt{\frac{6}{4} + 12} = \sqrt{\frac{54}{4}} = \frac{3\sqrt{6}}{2} = R!$$
+    同理 $\overline{OC} = \overline{OD} = R$，驗算分毫不差！（順帶一提：由正立方體內接法，外接球直徑就是邊長 $s=\dfrac{a}{\sqrt{2}}$ 的正立方體體對角線 $\sqrt{3}s = \dfrac{\sqrt{6}}{2}a$，半徑馬上又是 $\dfrac{\sqrt{6}}{4}a$！）</p>
+  </div></details>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、立體表面最短路徑（展開圖法）</h2>
+
+<p>想像一隻不會飛的螞蟻，正停在一個長方體禮盒左下角的頂點 $A$，想要沿著盒子的<strong>外表面</strong>爬到斜對角（右上後方）的頂點 $G$。因為不能鑽洞穿越盒內，牠必須跨過一條稜、走過至少兩個面。請問怎麼爬路線最短？</p>
+<p>這類問題的核心思想只有一句話：<strong>「化立體為平面——把螞蟻經過的面沿著共同的稜攤平（作展開圖），平面上兩點之間直線段最短！」</strong></p>
+<p>但是有一個超級關鍵的細節：<strong>通往目的地往往不只一種「跨稜路線」，每一種跨法對應一張不同的展開圖，必須把所有可能的展開方式都列出來比較，取最小值！</strong></p>
+
+<div class="box thm">
+  <span class="label">定理　長方體與圓錐的表面最短路徑法則</span>
+  <ol>
+    <li><strong>長方體體對角頂點間的最短路徑</strong>：設長方體的三稜長依大小排為 $a \le b \le c$，則從任一頂點沿表面爬到體對角頂點，共有三種不同展開方式，路徑長分別為 $\sqrt{(a+b)^2+c^2}$、$\sqrt{(a+c)^2+b^2}$、$\sqrt{(b+c)^2+a^2}$。其中<strong>最短路徑長必為</strong>：
+    $$d_{\min} = \sqrt{(a+b)^2 + c^2}$$
+    （記憶口訣：「<strong>兩短邊合併，最長邊留單獨</strong>」——換言之，最短路徑一定會跨過那條長度為最長邊 $c$ 的稜！）。</li>
+    <li><strong>圓錐側面最短路徑</strong>：底面半徑為 $r$、母線長（頂點到底面圓周的斜線長）為 $l$ 的直圓錐，將側面沿母線剪開展開成一個扇形時，扇形的半徑為 $l$，弧長為底面圓周長 $2\pi r$，故<strong>展開扇形的圓心角</strong>為：
+    $$\alpha = \frac{2\pi r}{2\pi l} \times 360^\circ = \frac{r}{l} \times 360^\circ.$$
+    接著在扇形上標出起點與終點，連直線段（利用餘弦定理或畢氏定理）即得最短路徑長！</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 推導　為什麼長方體一定是「兩短邊相加」的展開圖最短？</span>
+  <p>把三種展開圖的路徑長全都取平方展開來比較：</p>
+  <ul>
+    <li>合併 $a, b$：$(a+b)^2 + c^2 = (a^2 + b^2 + c^2) + 2ab$；</li>
+    <li>合併 $a, c$：$(a+c)^2 + b^2 = (a^2 + b^2 + c^2) + 2ac$；</li>
+    <li>合併 $b, c$：$(b+c)^2 + a^2 = (a^2 + b^2 + c^2) + 2bc$。</li>
+  </ul>
+  <p>三條式子前面都藏著完全一樣的 $(a^2 + b^2 + c^2)$（正是體對角線的平方！），勝負完全取決於後面的交叉項 $2ab$、$2ac$、$2bc$！因為 $0  \lt  a \le b \le c$，顯然兩個最小數的乘積 $ab$ 最小（$ab \le ac \le bc$），所以<strong>$(a+b)^2 + c^2$ 必定最小</strong>！$\square$</p>
+</div>
+
+<svg width="585" height="270" viewBox="0 0 585 270" role="img" aria-label="左圖：長 5、寬 4、高 3 的長方體中，從 A 跨過稜 EF 上一點 P 到 G 的表面最短路徑；右圖：將前面 ABFE 與頂面 EFGH 攤平後的展開圖，AG 連成直線且 EP:PF = 3:4">
+  <!-- === LEFT: 3D Cuboid 5x4x3 === -->
+  <!-- Hidden edges -->
+  <line x1="45" y1="220" x2="103.5" y2="174.3" stroke="#9aa5b1" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <line x1="103.5" y1="174.3" x2="263.5" y2="174.3" stroke="#9aa5b1" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <line x1="103.5" y1="174.3" x2="103.5" y2="78.3" stroke="#9aa5b1" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <!-- Highlighted faces ABFE and EFGH -->
+  <polygon points="45,220 205,220 205,124 45,124" fill="#eaf2fb" fill-opacity="0.7" stroke="#2f5d8a" stroke-width="1.8"/>
+  <polygon points="45,124 205,124 263.5,78.3 103.5,78.3" fill="#eef7f4" fill-opacity="0.8" stroke="#2f5d8a" stroke-width="1.8"/>
+  <!-- Right face BCGF -->
+  <polygon points="205,220 263.5,174.3 263.5,78.3 205,124" fill="#f8fafc" fill-opacity="0.5" stroke="#2f5d8a" stroke-width="1.8"/>
+  <!-- Shortest path A -> P -> G on surface -->
+  <line x1="45" y1="220" x2="113.6" y2="124" stroke="#c0392b" stroke-width="3"/>
+  <line x1="113.6" y1="124" x2="263.5" y2="78.3" stroke="#c0392b" stroke-width="3"/>
+  <!-- Vertices & lengths -->
+  <circle cx="45" cy="220" r="4" fill="#c0392b"/><text x="29" y="229" font-size="13.5" font-weight="700" fill="#c0392b">A</text>
+  <circle cx="205" cy="220" r="3.4" fill="#1f2933"/><text x="208" y="233" font-size="13.5" font-weight="700">B</text>
+  <circle cx="263.5" cy="174.3" r="3.4" fill="#1f2933"/><text x="270" y="179" font-size="13.5" font-weight="700">C</text>
+  <circle cx="103.5" cy="174.3" r="3" fill="#7b8794"/><text x="90" y="171" font-size="12.5" fill="#5f6b7a">D</text>
+  <circle cx="45" cy="124" r="3.4" fill="#1f2933"/><text x="29" y="126" font-size="13.5" font-weight="700">E</text>
+  <circle cx="205" cy="124" r="3.4" fill="#1f2933"/><text x="210" y="133" font-size="13.5" font-weight="700">F</text>
+  <circle cx="263.5" cy="78.3" r="4" fill="#c0392b"/><text x="269" y="79" font-size="13.5" font-weight="700" fill="#c0392b">G</text>
+  <circle cx="103.5" cy="78.3" r="3.4" fill="#1f2933"/><text x="95" y="71" font-size="13.5" font-weight="700">H</text>
+  <circle cx="113.6" cy="124" r="4" fill="#c0392b"/><text x="108" y="114" font-size="13.5" font-weight="700" fill="#c0392b">P</text>
+  <!-- Edge dimensions -->
+  <text x="125" y="238" font-size="13" text-anchor="middle" fill="#2f5d8a" font-weight="600">5</text>
+  <text x="242" y="207" font-size="13" fill="#2f5d8a" font-weight="600">4</text>
+  <text x="29" y="176" font-size="13" fill="#2f5d8a" font-weight="600">3</text>
+  <text x="150" y="262" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="600">(a) 立體表面折線 A → P → G</text>
+
+  <!-- Arrow between left and right -->
+  <line x1="295" y1="145" x2="342" y2="145" stroke="#5f6b7a" stroke-width="2"/>
+  <polygon points="348,145 338,139 338,151" fill="#5f6b7a"/>
+  <text x="320" y="136" font-size="12.5" text-anchor="middle" fill="#5f6b7a" font-weight="600">沿 EF 攤平</text>
+
+  <!-- === RIGHT: Unfolded Net (5 x (3+4)) === -->
+  <rect x="385" y="157" width="130" height="78" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.8"/>
+  <rect x="385" y="53" width="130" height="104" fill="#eef7f4" stroke="#2f5d8a" stroke-width="1.8"/>
+  <!-- Straight line AG -->
+  <line x1="385" y1="235" x2="515" y2="53" stroke="#c0392b" stroke-width="3"/>
+  <!-- Points -->
+  <circle cx="385" cy="235" r="4" fill="#c0392b"/><text x="370" y="242" font-size="13.5" font-weight="700" fill="#c0392b">A</text>
+  <circle cx="515" cy="235" r="3.4" fill="#1f2933"/><text x="521" y="242" font-size="13.5" font-weight="700">B</text>
+  <circle cx="385" cy="157" r="3.4" fill="#1f2933"/><text x="370" y="161" font-size="13.5" font-weight="700">E</text>
+  <circle cx="515" cy="157" r="3.4" fill="#1f2933"/><text x="521" y="161" font-size="13.5" font-weight="700">F</text>
+  <circle cx="385" cy="53" r="3.4" fill="#1f2933"/><text x="370" y="56" font-size="13.5" font-weight="700">H</text>
+  <circle cx="515" cy="53" r="4" fill="#c0392b"/><text x="521" y="56" font-size="13.5" font-weight="700" fill="#c0392b">G</text>
+  <circle cx="440.7" cy="157" r="4" fill="#c0392b"/><text x="448" y="173" font-size="13.5" font-weight="700" fill="#c0392b">P</text>
+  <!-- Dimension labels -->
+  <text x="450" y="250" font-size="13" text-anchor="middle" fill="#2f5d8a" font-weight="600">5</text>
+  <text x="528" y="200" font-size="13" fill="#2f5d8a" font-weight="600">3</text>
+  <text x="528" y="108" font-size="13" fill="#2f5d8a" font-weight="600">4</text>
+  <text x="432" y="112" font-size="12.5" fill="#c0392b" font-weight="700">√74</text>
+  <text x="450" y="266" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="600">(b) 平面展開圖：EP : PF = 3 : 4</text>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 14（長方體表面最短路徑與交點比例）</span>
+  <p>如上圖，長方體 $ABCD\text{-}EFGH$ 的長 $\overline{AB} = 5$、寬 $\overline{BC} = 4$、高 $\overline{AE} = 3$。一隻螞蟻從下底頂點 $A$ 出發，沿著長方體的外表面爬到體對角頂點 $G$。<br>
+  (1) 求最短路徑長。<br>
+  (2) 若這條最短路徑經過前方面 $ABFE$ 與頂面 $EFGH$，求路徑與稜 $\overline{EF}$ 的交點 $P$ 將 $\overline{EF}$ 分成 $\overline{EP} : \overline{PF}$ 為幾比幾？</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：先列出全部三種展開方式比大小，確認哪一種合併兩短邊；再用展開圖上的「相似三角形」秒出交點比例！</p>
+    <p>(1) 將三條稜長排序：$3  \lt  4  \lt  5$。列出三種展開方式的路徑長：</p>
+    <ul>
+      <li>跨過長為 $5$ 的稜（例如 $\overline{EF}$ 或 $\overline{CD}$）：$\sqrt{(3 + 4)^2 + 5^2} = \sqrt{49 + 25} = \sqrt{74}$；</li>
+      <li>跨過長為 $4$ 的稜（例如 $\overline{EH}$ 或 $\overline{BC}$）：$\sqrt{(3 + 5)^2 + 4^2} = \sqrt{64 + 16} = \sqrt{80}$；</li>
+      <li>跨過長為 $3$ 的稜（例如 $\overline{BF}$ 或 $\overline{DH}$）：$\sqrt{(4 + 5)^2 + 3^2} = \sqrt{81 + 9} = \sqrt{90}$。</li>
+    </ul>
+    <p>比較三者，最短路徑長為 $\sqrt{74}$。</p>
+    <p>(2) 如右展開圖所示，將前面 $ABFE$（$5 \times 3$）與頂面 $EFGH$（$5 \times 4$）沿稜 $\overline{EF}$ 攤平，形成長 $5$、高 $3+4=7$ 的大矩形 $ABGH$，直線段 $\overline{AG}$ 交 $\overline{EF}$ 於 $P$。<br>
+    觀察 $\triangle AEP$ 與 $\triangle AHG$：因為 $\overline{EP} \parallel \overline{HG}$，兩三角形相似（AA 相似）！故：
+    $$\frac{\overline{EP}}{\overline{HG}} = \frac{\overline{AE}}{\overline{AH}} = \frac{3}{3 + 4} = \frac{3}{7} \implies \overline{EP} = 5 \times \frac{3}{7} = \frac{15}{7}.$$
+    剩下的 $\overline{PF} = 5 - \dfrac{15}{7} = \dfrac{20}{7}$，因此：
+    $$\overline{EP} : \overline{PF} = \frac{15}{7} : \frac{20}{7} = 3 : 4!$$
+    （也可以更直觀看出：$\triangle AEP \sim \triangle GFP$，高之比 $\overline{AE} : \overline{GF} = 3 : 4$，所以底之比 $\overline{EP} : \overline{PF} = 3 : 4$！此外若改走底面 $ABCD$ 與後面 $CDHG$ 跨過稜 $\overline{CD}$，交點一樣把 $\overline{CD}$ 分成 $4:3$，總長同為 $\sqrt{74}$！）</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15（圓錐與正四角錐繞行側面的最短路徑）</span>
+  <p>(1) 設一直圓錐的底面半徑 $r = 3$、母線長 $l = 12$，頂點為 $V$，$A$ 為底面圓周上一點。若一隻螞蟻從 $A$ 出發，沿著圓錐側面繞行一圈，分別求：① 回到 $A$ 點的最短路徑長；② 到達母線 $\overline{VA}$ 中點 $M$ 的最短路徑長。<br>
+  (2) 設正四角錐 $P\text{-}ABCD$ 的四個側面全都是腰長為 $6$、頂角為 $30^\circ$ 的等腰三角形（即 $\overline{PA} = \overline{PB} = \overline{PC} = \overline{PD} = 6$，$\angle APB = \angle BPC = \angle CPD = \angle DPA = 30^\circ$）。若一條拉緊的細繩從 $A$ 點出發，繞過四個側面一圈回到 $A$ 點，求這條細繩的最短長度。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：圓錐與角錐的側面都可以沿著「過起點 $A$ 的那一條母線／側稜」剪開攤平！切開之後，原本同一個點 $A$ 會裂成展開圖兩側的 $A$ 與 $A'$，連接 $A$ 到 $A'$（或 $A$ 到 $M'$）的直線段就是最短路徑！</p>
+    <p>(1) 將直圓錐沿母線 $\overline{VA}$ 剪開攤平成扇形 $VAA'$，半徑 $\overline{VA} = \overline{VA'} = l = 12$。先算展開扇形的圓心角 $\alpha$：
+    $$\alpha = \frac{r}{l} \times 360^\circ = \frac{3}{12} \times 360^\circ = 90^\circ!$$
+    太棒了！展開後正好是一個<strong>四分之一圓扇形（直角扇形）</strong>！</p>
+    <ul>
+      <li>① <strong>繞一圈回到 $A$</strong>：連接 $A$ 與 $A'$，在等腰直角 $\triangle VAA'$（$\angle AVA' = 90^\circ$，$\overline{VA}=\overline{VA'}=12$）中：
+      $$\overline{AA'} = \sqrt{12^2 + 12^2} = 12\sqrt{2}.$$</li>
+      <li>② <strong>繞一圈到達母線中點 $M$</strong>：在另一邊半徑 $\overline{VA'}$ 上取中點 $M'$（$\overline{VM'} = 6$），連接 $A$ 與 $M'$。在直角 $\triangle VAM'$（$\angle AVM' = 90^\circ$）中：
+      $$\overline{AM'} = \sqrt{12^2 + 6^2} = \sqrt{144 + 36} = \sqrt{180} = 6\sqrt{5}.$$</li>
+    </ul>
+    <p>(2) 將正四角錐的四個側面沿側稜 $\overline{PA}$ 剪開並攤平，得到四個相連的等腰三角形 $\triangle PAB$、$\triangle PBC$、$\triangle PCD$、$\triangle PDA'$，共同頂點為 $P$。總張角為：
+    $$\angle APA' = 4 \times 30^\circ = 120^\circ.$$
+    因為 $120^\circ  \lt  180^\circ$，線段 $\overline{AA'}$ 完全落在展開的四個側面內部，是合法的表面路徑！在等腰 $\triangle PAA'$（$\overline{PA} = \overline{PA'} = 6$，$\angle APA' = 120^\circ$）中，由餘弦定理得：
+    $$\overline{AA'} = \sqrt{6^2 + 6^2 - 2\cdot 6\cdot 6\cdot\cos 120^\circ} = \sqrt{36 + 36 + 36} = \sqrt{108} = 6\sqrt{3}.$$
+    （提醒：如果展開後的總張角 $\ge 180^\circ$，連出來的直線就會跑到展開圖外面，此時最短路徑就不是那條直線，而是要繞過頂點 $P$，長為 $2l$——算題前一定要檢查總張角有沒有小於 $180^\circ$！）</p>
+  </div></details>
+</div>
+
+<!-- ===================== 八 ===================== -->
+<h2>八、常見錯誤總整理</h2>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤與避雷指南</span>
+  <ol>
+    <li><strong>誤以為「空間中兩條不相交的直線必定平行」</strong><br>
+    <em>錯在哪</em>：這是把二維平面的直覺硬搬到三維空間，忘記了<strong>歪斜線</strong>的存在。<br>
+    <em>正確做法</em>：要證明空間兩直線平行，必須同時說明兩件事——「<strong>共面</strong>」且「<strong>不相交</strong>」（或用平行傳遞性）。</li>
+    <li><strong>誤用「垂直傳遞性」</strong><br>
+    <em>錯在哪</em>：看到 $L_1 \perp L_3$ 且 $L_2 \perp L_3$ 就寫 $L_1 \parallel L_2$；或看到 $E_1 \perp E_3$ 且 $E_2 \perp E_3$ 就寫 $E_1 \parallel E_2$。<br>
+    <em>正確做法</em>：空間中垂直<strong>沒有</strong>傳遞性！記住「牆角模型」：地板的兩鄰邊都垂直牆角柱，但它們彼此垂直；相鄰兩面牆都垂直地板，但它們彼此垂直。唯有「<strong>同垂直於同一平面 $E$ 的兩相異直線</strong>」才保證平行（$L_1 \perp E, L_2 \perp E \Rightarrow L_1 \parallel L_2$），以及「<strong>同垂直於同一直線 $L$ 的兩相異平面</strong>」才保證平行（$E_1 \perp L, E_2 \perp L \Rightarrow E_1 \parallel E_2$）！</li>
+    <li><strong>判定線面垂直時漏掉「相交」條件</strong><br>
+    <em>錯在哪</em>：只檢查直線 $L$ 垂直平面 $E$ 上的一條線（或兩條平行線），就斷定 $L \perp E$。<br>
+    <em>正確做法</em>：必須驗證 $L$ 垂直平面 $E$ 上的<strong>兩條相交直線</strong>（或兩條不平行的直線）。</li>
+    <li><strong>亂抓兩條線當成二面角的平面角</strong><br>
+    <em>錯在哪</em>：例如在正四面體 $A\text{-}BCD$ 中，想求面 $ABC$ 與面 $BCD$ 的二面角，直接拿 $\angle ABD = 60^\circ$ 當答案！可是 $\overline{AB}$ 與 $\overline{BD}$ 根本都不垂直於交線 $\overline{BC}$！<br>
+    <em>正確做法</em>：求二面角前，<strong>先把交線 $L$ 圈出來</strong>，確保找到的兩條射線都「<strong>垂直於 $L$</strong>」且「<strong>落在交線的同一垂足上</strong>」，或改用正射影面積法 $\cos\theta = A'/A$。</li>
+    <li><strong>套用三垂線定理時把斜邊擺錯位置</strong><br>
+    <em>錯在哪</em>：在三垂線圖形（$\overline{PA} \perp E$、$\overline{AB} \perp L$、$\overline{PB} \perp L$）中，搞混誰是斜邊，誤寫成 $\overline{AB}^2 = \overline{PA}^2 + \overline{PB}^2$。<br>
+    <em>正確做法</em>：永遠牢記直角在垂足 $A$（$\angle PAB = 90^\circ$），<strong>空中那條斜線 $\overline{PB}$ 才是直角 $\triangle PAB$ 的斜邊</strong>，永遠滿足 $\overline{PB}^2 = \overline{PA}^2 + \overline{AB}^2$！</li>
+    <li><strong>展開圖只展一種就交卷，或忽略張角限制</strong><br>
+    <em>錯在哪</em>：算長方體表面最短路徑只隨便挑兩個相鄰面攤平，沒有把三種展開方式都比完；或者圓錐展開扇形圓心角超過 $180^\circ$（例如 $240^\circ$），還傻傻拿 $\cos 240^\circ$ 套餘弦定理。<br>
+    <em>正確做法</em>：長方體永遠記得「<strong>兩短邊合併、留最長邊</strong>」；圓錐／角錐展開時，先確認圓心角 $\alpha  \lt  180^\circ$（若 $\alpha \ge 180^\circ$，最短路徑會改走兩段半徑經過頂點，長為 $2l$；而若題目允許繞行少於一圈，則兩點間取小於 $180^\circ$ 的夾角）。</li>
+  </ol>
+</div>
+
+<!-- ===================== 九 ===================== -->
+<h2>九、隨堂練習</h2>
+
+<ol class="practice">
+  <li>空間中有 $6$ 個點，其中任意 $4$ 個點都不共面，這 $6$ 個點最多可決定多少條直線？多少個平面？<div class="answer-space"></div></li>
+  <li>在正立方體 $ABCD\text{-}EFGH$（下底 $ABCD$、上底 $EFGH$，且 $E, F, G, H$ 分別在 $A, B, C, D$ 正上方）中，判斷下列各組直線的位置關係（填「相交」、「平行」或「歪斜」）：<br>
+  (1) $\overleftrightarrow{AD}$ 與 $\overleftrightarrow{FG}$；　(2) $\overleftrightarrow{AD}$ 與 $\overleftrightarrow{CG}$；　(3) $\overleftrightarrow{AC}$ 與 $\overleftrightarrow{EG}$；　(4) $\overleftrightarrow{AC}$ 與 $\overleftrightarrow{DH}$。<div class="answer-space"></div></li>
+  <li>在長方體 $ABCD\text{-}EFGH$ 中，已知 $\overline{AB} = 6$、$\overline{BC} = 8$、$\overline{AE} = 10$。求體對角線 $\overline{AG}$ 的長度，以及直線 $\overleftrightarrow{AG}$ 與底面 $ABCD$ 所成夾角 $\theta$ 的度數。<div class="answer-space"></div></li>
+  <li>設 $P$ 為平面 $E$ 外一點，$\overline{PA} \perp$ 平面 $E$ 於 $A$，直線 $L \subset E$，$\overline{AB} \perp L$ 於 $B$，$Q$ 為 $L$ 上另一點。已知 $\overline{PA} = 5$、$\overline{AB} = 12$、$\overline{AQ} = 15$，求 $\overline{PB}$、$\overline{BQ}$ 與 $\overline{PQ}$ 之長。<div class="answer-space"></div></li>
+  <li>將一張邊長為 $6$ 的正三角形紙片 $ABC$ 沿著中線 $\overline{AD}$（$D$ 為 $\overline{BC}$ 中點）摺起，使得平面 $ABD$ 與平面 $ACD$ 所成的二面角為 $60^\circ$，求摺起後 $B, C$ 兩點的距離 $\overline{BC}$。<div class="answer-space"></div></li>
+  <li>已知一正四面體的稜長為 $4$，求其高、體積，以及相鄰兩面所成二面角的餘弦值。<div class="answer-space"></div></li>
+  <li>已知一正四角錐的底面正方形邊長為 $6$，高為 $4$，求：(1) 側面三角形的斜高；(2) 側面與底面所成二面角 $\theta$ 的 $\tan\theta$ 與 $\cos\theta$；(3) 側稜長。<div class="answer-space"></div></li>
+  <li>一個長方體禮盒長 $6$、寬 $3$、高 $2$，一隻螞蟻從下底一頂點沿禮盒外表面爬至體對角頂點，最短路徑長為何？<div class="answer-space"></div></li>
+</ol>
+
+<details><summary>隨堂練習答案與關鍵步驟</summary><div>
+  <ol>
+    <li><strong>$15$ 條直線；$20$ 個平面。</strong><br>
+    任意 $4$ 點不共面 $\Rightarrow$ 任意 $3$ 點不共線，故直線數 $C^6_2 = 15$，平面數 $C^6_3 = 20$。</li>
+    <li>(1) <strong>平行</strong>（$\overleftrightarrow{AD}\parallel\overleftrightarrow{BC}\parallel\overleftrightarrow{FG}$）；(2) <strong>歪斜</strong>（不共面）；(3) <strong>平行</strong>（正方形對角線，同在對角矩形 $ACGE$ 上且不相交）；(4) <strong>歪斜</strong>（$\overleftrightarrow{DH}$ 交底面於 $D$，而 $D \notin \overleftrightarrow{AC}$）。</li>
+    <li><strong>$\overline{AG} = 10\sqrt{2}$；$\theta = 45^\circ$。</strong><br>
+    底面對角線 $\overline{AC} = \sqrt{6^2+8^2} = 10$；$\overline{CG} = \overline{AE} = 10$ 且 $\overline{CG}\perp$ 底面，故直角 $\triangle ACG$ 為等腰直角三角形，$\overline{AG} = 10\sqrt{2}$，$\theta = \angle GAC = 45^\circ$。</li>
+    <li><strong>$\overline{PB} = 13$，$\overline{BQ} = 9$，$\overline{PQ} = 5\sqrt{10}$。</strong><br>
+    由三垂線定理 $\overline{PB} \perp L$。直角 $\triangle PAB$ 中 $\overline{PB} = \sqrt{5^2+12^2} = 13$；直角 $\triangle ABQ$ 中 $\overline{BQ} = \sqrt{15^2-12^2} = 9$；直角 $\triangle PBQ$ 中 $\overline{PQ} = \sqrt{13^2+9^2} = \sqrt{250} = 5\sqrt{10}$。（驗算直角 $\triangle PAQ$：$\sqrt{5^2+15^2} = \sqrt{250} = 5\sqrt{10}$！）</li>
+    <li><strong>$\overline{BC} = 3$。</strong><br>
+    摺前正 $\triangle ABC$ 中 $\overline{BD} = \overline{CD} = 3$，且 $\overline{BD} \perp \overline{AD}$、$\overline{CD} \perp \overline{AD}$。摺起後二面角即為 $\angle BDC = 60^\circ$，故 $\triangle BDC$ 為邊長 $3$ 的正三角形，$\overline{BC} = 3$。</li>
+    <li><strong>高 $\dfrac{4\sqrt{6}}{3}$；體積 $\dfrac{16\sqrt{2}}{3}$；二面角餘弦值 $\dfrac{1}{3}$。</strong><br>
+    代入 $a = 4$：$h = \dfrac{\sqrt{6}}{3}\cdot 4 = \dfrac{4\sqrt{6}}{3}$；$V = \dfrac{\sqrt{2}}{12}\cdot 4^3 = \dfrac{64\sqrt{2}}{12} = \dfrac{16\sqrt{2}}{3}$；$\cos\theta = \dfrac{1}{3}$。</li>
+    <li><strong>(1) $5$；(2) $\tan\theta = \dfrac{4}{3}$，$\cos\theta = \dfrac{3}{5}$；(3) $\sqrt{34}$。</strong><br>
+    設底面中心為 $O$，底邊 $\overline{AB}$ 中點為 $M$，則 $\overline{OM} = 3$、高 $\overline{PO} = 4$。在直角 $\triangle POM$ 中，斜高 $\overline{PM} = \sqrt{3^2+4^2} = 5$，$\tan\theta = \dfrac{4}{3}$，$\cos\theta = \dfrac{3}{5}$。在側面直角 $\triangle PMA$ 中，側稜 $\overline{PA} = \sqrt{\overline{PM}^2 + \overline{MA}^2} = \sqrt{5^2 + 3^2} = \sqrt{34}$。</li>
+    <li><strong>$\sqrt{61}$。</strong><br>
+    三稜長 $2  \lt  3  \lt  6$，合併兩短邊 $2, 3$，留最長邊 $6$，得最短路徑長 $\sqrt{(2+3)^2 + 6^2} = \sqrt{25+36} = \sqrt{61}$。</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 十 ===================== -->
+<h2>十、課後習題</h2>
+
+<h3>【基礎題】</h3>
+<ol class="practice">
+  <li>空間中有 $5$ 個點 $A, B, C, D, E$，其中恰有 $A, B, C$ 三點共線（令此直線為 $L$），且這 $5$ 個點不共面。試問這 $5$ 個點一共可以決定幾個不同的平面？</li>
+  <li>（多選）關於空間中相異直線 $L_1, L_2, L_3$ 與相異平面 $E_1, E_2, E_3$，下列敘述哪些<strong>正確</strong>？<br>
+  (A) 若 $L_1 \parallel L_2$ 且 $L_2 \parallel L_3$，則 $L_1 \parallel L_3$<br>
+  (B) 若 $L_1 \perp L_2$ 且 $L_2 \perp L_3$，則 $L_1 \parallel L_3$<br>
+  (C) 若 $E_1 \perp E_3$ 且 $E_2 \perp E_3$，則 $E_1 \parallel E_2$<br>
+  (D) 過空間中直線外一點，恰有唯一一條直線與該直線平行<br>
+  (E) 過空間中平面外一點，恰有唯一一條直線與該平面垂直</li>
+  <li>在空間中，已知 $\overline{OA} \perp$ 平面 $E$ 於 $A$，直線 $L \subset E$，$\overline{AB} \perp L$ 於 $B$，$C$ 為 $L$ 上另一點。若 $\overline{OA} = 4$、$\overline{OB} = 5$、$\overline{BC} = 5\sqrt{3}$，求 $\overline{AB}$、$\overline{OC}$ 與 $\overline{AC}$ 的長度。</li>
+  <li>兩個半平面 $E_1, E_2$ 交於直線 $L$，所成的二面角為 $60^\circ$。已知點 $P$ 落在半平面 $E_1$ 上，且點 $P$ 到交線 $L$ 的距離為 $8$，求：(1) 點 $P$ 到半平面 $E_2$ 的距離；(2) $P$ 在 $E_2$ 上的正射影 $H$ 到交線 $L$ 的距離。</li>
+  <li>已知一正四面體的高為 $4\sqrt{6}$，試求此正四面體的稜長與體積。</li>
+</ol>
+
+<h3>【進階題】</h3>
+<ol class="practice" start="6">
+  <li>四面體 $O\text{-}ABC$ 中，三條稜 $\overline{OA}$、$\overline{OB}$、$\overline{OC}$ 兩兩互相垂直，且 $\overline{OA} = 2$、$\overline{OB} = 4$、$\overline{OC} = 6$。試求：<br>
+  (1) $\triangle ABC$ 的面積；　(2) 點 $O$ 到平面 $ABC$ 的距離；　(3) 平面 $ABC$ 與平面 $OBC$ 所成二面角的餘弦值。</li>
+  <li>將一張長方形紙片 $ABCD$（其中 $\overline{AB} = 3$、$\overline{BC} = 4$）沿對角線 $\overline{BD}$ 摺起，使得平面 $ABD$ 與平面 $CBD$ 互相垂直（成直二面角），求摺起後 $A, C$ 兩點的距離 $\overline{AC}$。</li>
+  <li>在稜長為 $2$ 的正立方體 $ABCD\text{-}EFGH$ 中，$M$ 為稜 $\overline{CG}$ 的中點。試求：<br>
+  (1) $\triangle BDM$ 的面積；　(2) 平面 $BDM$ 與底面 $ABCD$ 所成二面角的正切值與餘弦值；　(3) 頂點 $C$ 到平面 $BDM$ 的距離。</li>
+  <li>有一個直圓柱，底面圓周長為 $6$、高為 $8$。一隻螞蟻從下底圓周上一點 $A$ 出發，沿著圓柱外側面爬到 $A$ 點正上方的上底圓周點 $B$：(1) 若沿側面繞行<strong>剛好一圈</strong>到達 $B$，最短路徑長為何？(2) 若沿側面繞行<strong>剛好兩圈</strong>到達 $B$，最短路徑長為何？</li>
+  <li>平坦的平面 $E$ 上有一等腰 $\triangle ABC$，其中 $\overline{AB} = \overline{CA} = 10$、$\overline{BC} = 12$。空間中一點 $P$ 在平面 $E$ 上的正射影為 $A$，且已知點 $P$ 到直線 $\overleftrightarrow{BC}$ 的距離為 $10$。試求：<br>
+  (1) $\overline{PA}$ 的長度；　(2) 平面 $PBC$ 與平面 $ABC$ 所成二面角的正弦值；　(3) $\overline{PB}$ 的長度。</li>
+</ol>
+
+<h3>【挑戰題】</h3>
+<ol class="practice" start="11">
+  <li><strong>（截角正四面體與歐拉公式）</strong>將稜長為 $6$ 的正四面體之四個頂點處，各切去一個稜長為 $2$ 的小正四面體，所剩下的立體稱為「截角正四面體」。<br>
+  (1) 求此截角正四面體的頂點數 $V$、稜數 $E$、面數 $F$，並驗證 $V - E + F = 2$；<br>
+  (2) 求此截角正四面體的表面積與體積。</li>
+  <li><strong>（正立方體的正六邊形截面）</strong>在稜長為 $2$ 的正立方體 $ABCD\text{-}EFGH$ 中，取六條稜 $\overline{AB}, \overline{BC}, \overline{CG}, \overline{GH}, \overline{HE}, \overline{EA}$ 的中點，依序記為 $M_1, M_2, M_3, M_4, M_5, M_6$。<br>
+  (1) 試證這六個點共面，且構成一個正六邊形；<br>
+  (2) 求此正六邊形的面積；<br>
+  (3) 利用正射影面積法，求此正六邊形所在平面與底面 $ABCD$ 所成二面角的餘弦值。</li>
+  <li><strong>（三餘弦定理與線面角的極小性）</strong>設斜線 $\overleftrightarrow{PA}$ 與平面 $E$ 交於 $A$（不垂直），$\overleftrightarrow{PA}$ 在平面 $E$ 上的正射影為直線 $L_1$，$L_2$ 為平面 $E$ 上過 $A$ 的另一條直線。記 $\overleftrightarrow{PA}$ 與 $L_1$ 的銳夾角為 $\alpha$（線面角），$L_1$ 與 $L_2$ 的銳夾角為 $\beta$，$\overleftrightarrow{PA}$ 與 $L_2$ 的銳夾角為 $\gamma$。<br>
+  (1) 利用三垂線定理證明<strong>三餘弦定理</strong>：$\cos\gamma = \cos\alpha\cos\beta$，並藉此說明為何 $\alpha \le \gamma$（即線面角是斜線與平面內所有直線所成角的最小值）；<br>
+  (2) 應用此定理，在正立方體 $ABCD\text{-}EFGH$ 中由 $\angle GAC$ 與 $\angle CAB$ 算出體對角線 $\overleftrightarrow{AG}$ 與稜 $\overleftrightarrow{AB}$ 夾角的餘弦值，並與直接計算結果交叉驗算。</li>
+  <li><strong>（正八面體的外接球與內切球）</strong>設一正八面體的稜長為 $a$。試求：<br>
+  (1) 其外接球半徑 $R$；　(2) 利用等體積法求其內切球半徑 $r$；　(3) 比值 $R : r$。</li>
+</ol>
+
+<details><summary>課後習題答案與關鍵步驟</summary><div>
+  <p><strong>【基礎題】</strong></p>
+  <ol>
+    <li><strong>$5$ 個平面。</strong><br>
+    直線 $L$（含 $A,B,C$）與 $D$、$E$ 不共面，故 $\overleftrightarrow{DE}$ 與 $L$ 必為歪斜線（若相交或平行則 $5$ 點共面，矛盾）。這 $5$ 個點所決定的平面有：① $L$ 與 $D$（$1$ 個）；② $L$ 與 $E$（$1$ 個）；③ 直線 $\overleftrightarrow{DE}$ 分別與線外三點 $A, B, C$ 所決定的三個相異平面（$3$ 個）。共 $1 + 1 + 3 = 5$ 個平面。</li>
+    <li><strong>(A)、(D)、(E)。</strong><br>
+    (A) 空間中平行具傳遞性，正確；(B)(C) 垂直無傳遞性（以正立方體相交稜與相鄰牆面為反例），錯誤；(D) 線與線外一點決定唯一平面，回歸平面幾何的平行公設，正確；(E) 過平面外一點作平面的垂線必唯一（若存在兩條，該兩條垂線與兩垂足連線構成內角和超過 $180^\circ$ 的三角形，矛盾），正確。</li>
+    <li><strong>$\overline{AB} = 3$，$\overline{OC} = 10$，$\overline{AC} = 2\sqrt{21}$。</strong><br>
+    由三垂線定理 $\overline{OB} \perp L$。直角 $\triangle OAB$ 中 $\overline{AB} = \sqrt{5^2-4^2} = 3$；直角 $\triangle OBC$ 中 $\overline{OC} = \sqrt{5^2+(5\sqrt{3})^2} = \sqrt{25+75} = 10$；直角 $\triangle ABC$ 中 $\overline{AC} = \sqrt{3^2+(5\sqrt{3})^2} = \sqrt{84} = 2\sqrt{21}$。（驗算：$\overline{OA}^2 + \overline{AC}^2 = 16 + 84 = 100 = \overline{OC}^2$。）</li>
+    <li><strong>(1) $4\sqrt{3}$；(2) $4$。</strong><br>
+    過 $P$ 作 $\overline{PM} \perp L$ 於 $M$（$\overline{PM}=8$），過 $P$ 作 $\overline{PH} \perp E_2$ 於 $H$。由三垂線逆定理知 $\overline{HM} \perp L$，故二面角 $\angle PMH = 60^\circ$。在直角 $\triangle PHM$ 中：$\overline{PH} = 8\sin 60^\circ = 4\sqrt{3}$，$\overline{HM} = 8\cos 60^\circ = 4$。</li>
+    <li><strong>稜長 $12$；體積 $144\sqrt{2}$。</strong><br>
+    由 $h = \dfrac{\sqrt{6}}{3}a = 4\sqrt{6} \Rightarrow a = 12$；體積 $V = \dfrac{\sqrt{2}}{12}\times 12^3 = 144\sqrt{2}$。</li>
+  </ol>
+  <p><strong>【進階題】</strong></p>
+  <ol start="6">
+    <li><strong>(1) $14$；(2) $\dfrac{12}{7}$；(3) $\dfrac{6}{7}$。</strong><br>
+    在直角 $\triangle OBC$ 中，$\overline{BC} = \sqrt{4^2+6^2} = 2\sqrt{13}$，過 $O$ 作 $\overline{OH} \perp \overline{BC}$ 於 $H$，則 $\overline{OH} = \dfrac{4\times 6}{2\sqrt{13}} = \dfrac{12}{\sqrt{13}}$。因 $\overline{OA} \perp$ 平面 $OBC$，由三垂線定理知 $\overline{AH} \perp \overline{BC}$！在直角 $\triangle OAH$ 中：
+    $$\overline{AH} = \sqrt{\overline{OA}^2 + \overline{OH}^2} = \sqrt{4 + \frac{144}{13}} = \sqrt{\frac{196}{13}} = \frac{14}{\sqrt{13}}.$$
+    (1) $\triangle ABC = \dfrac{1}{2}\cdot\overline{BC}\cdot\overline{AH} = \dfrac{1}{2}\cdot 2\sqrt{13}\cdot\dfrac{14}{\sqrt{13}} = 14$！（順帶見證立體畢氏定理——瓜氏定理：$\triangle ABC^2 = \triangle OAB^2 + \triangle OBC^2 + \triangle OCA^2 = 4^2 + 12^2 + 6^2 = 196 = 14^2$！）<br>
+    (2) 四面體體積 $V = \dfrac{1}{3}\times(\dfrac{1}{2}\times 4\times 6)\times 2 = 8$，故 $O$ 到平面 $ABC$ 距離 $d = \dfrac{3V}{\triangle ABC} = \dfrac{24}{14} = \dfrac{12}{7}$。<br>
+    (3) 平面 $ABC$ 與 $OBC$ 的二面角為 $\angle OHA$，故 $\cos(\angle OHA) = \dfrac{\overline{OH}}{\overline{AH}} = \dfrac{12/\sqrt{13}}{14/\sqrt{13}} = \dfrac{6}{7}$。（用正射影面積法更神速：$\cos\theta = \dfrac{\triangle OBC}{\triangle ABC} = \dfrac{12}{14} = \dfrac{6}{7}$！）</li>
+    <li><strong>$\overline{AC} = \dfrac{\sqrt{337}}{5}$。</strong><br>
+    在摺前矩形中，$\overline{BD} = 5$。分別過 $A, C$ 作 $\overline{AE} \perp \overline{BD}$ 於 $E$、$\overline{CF} \perp \overline{BD}$ 於 $F$，可得高 $\overline{AE} = \overline{CF} = \dfrac{3\times 4}{5} = \dfrac{12}{5}$，且 $\overline{BE} = \overline{DF} = \dfrac{3^2}{5} = \dfrac{9}{5}$，故兩垂足距離 $\overline{EF} = 5 - 2\times\dfrac{9}{5} = \dfrac{7}{5}$。<br>
+    摺成直二面角（平面 $ABD \perp$ 平面 $CBD$）後，由面面垂直性質定理得 $\overline{AE} \perp$ 平面 $CBD$！因此 $\overline{AE} \perp \overline{EC}$！<br>
+    先在底面直角 $\triangle EFC$ 中求 $\overline{EC}^2 = \overline{EF}^2 + \overline{CF}^2 = \left(\dfrac{7}{5}\right)^2 + \left(\dfrac{12}{5}\right)^2 = \dfrac{49 + 144}{25} = \dfrac{193}{25}$；<br>
+    再在直角 $\triangle AEC$ 中求 $\overline{AC}^2 = \overline{AE}^2 + \overline{EC}^2 = \dfrac{144}{25} + \dfrac{193}{25} = \dfrac{337}{25}$，故 $\overline{AC} = \dfrac{\sqrt{337}}{5}$！</li>
+    <li><strong>(1) $\sqrt{6}$；(2) $\tan\theta = \dfrac{\sqrt{2}}{2}$，$\cos\theta = \dfrac{\sqrt{6}}{3}$；(3) $\dfrac{\sqrt{6}}{3}$。</strong><br>
+    設底面正方形對角線交點為 $O$，則 $\overline{BD} = 2\sqrt{2}$，$\overline{CO} \perp \overline{BD}$ 且 $\overline{CO} = \sqrt{2}$。因 $\overline{MC} \perp$ 底面（$\overline{MC} = 1$），由三垂線定理 $\overline{MO} \perp \overline{BD}$，故 $\overline{MO} = \sqrt{\overline{CO}^2 + \overline{MC}^2} = \sqrt{2 + 1} = \sqrt{3}$。<br>
+    (1) $\triangle BDM = \dfrac{1}{2}\cdot\overline{BD}\cdot\overline{MO} = \dfrac{1}{2}(2\sqrt{2})(\sqrt{3}) = \sqrt{6}$。<br>
+    (2) 二面角為 $\angle MOC$，故 $\tan\theta = \dfrac{\overline{MC}}{\overline{CO}} = \dfrac{1}{\sqrt{2}} = \dfrac{\sqrt{2}}{2}$，$\cos\theta = \dfrac{\overline{CO}}{\overline{MO}} = \dfrac{\sqrt{2}}{\sqrt{3}} = \dfrac{\sqrt{6}}{3}$。<br>
+    (3) 用體積法 $V(M\text{-}BCD) = \dfrac{1}{3}\times 2\times 1 = \dfrac{2}{3}$，故 $d(C, BDM) = \dfrac{3\cdot(2/3)}{\sqrt{6}} = \dfrac{2}{\sqrt{6}} = \dfrac{\sqrt{6}}{3}$（或在直角 $\triangle MCO$ 中求斜邊上的高 $\dfrac{\sqrt{2}\cdot 1}{\sqrt{3}} = \dfrac{\sqrt{6}}{3}$）。</li>
+    <li><strong>(1) $10$；(2) $4\sqrt{13}$。</strong><br>
+    (1) 沿母線 $\overline{AB}$ 剪開成寬 $6$、高 $8$ 的矩形，對角線長 $\sqrt{6^2 + 8^2} = 10$。<br>
+    (2) 繞兩圈相當於將兩個展開矩形左右並排，總寬 $12$、高 $8$，對角線長 $\sqrt{12^2 + 8^2} = \sqrt{208} = 4\sqrt{13}$。</li>
+    <li><strong>(1) $6$；(2) $\dfrac{3}{5}$；(3) $2\sqrt{34}$。</strong><br>
+    取底邊 $\overline{BC}$ 中點 $M$，等腰 $\triangle ABC$ 中 $\overline{AM} \perp \overline{BC}$ 且 $\overline{AM} = \sqrt{10^2 - 6^2} = 8$。由三垂線定理知 $\overline{PM} \perp \overline{BC}$，故題設 $\overline{PM} = 10$。<br>
+    (1) 直角 $\triangle PAM$ 中，$\overline{PA} = \sqrt{10^2 - 8^2} = 6$。<br>
+    (2) 二面角即 $\angle PMA$，$\sin(\angle PMA) = \dfrac{\overline{PA}}{\overline{PM}} = \dfrac{6}{10} = \dfrac{3}{5}$。<br>
+    (3) 在直角 $\triangle PAB$（$\angle PAB = 90^\circ$）中，$\overline{PB} = \sqrt{6^2 + 10^2} = \sqrt{136} = 2\sqrt{34}$。（驗算直角 $\triangle PMB$：$\sqrt{10^2 + 6^2} = 2\sqrt{34}$！）</li>
+  </ol>
+  <p><strong>【挑戰題】</strong></p>
+  <ol start="11">
+    <li><strong>(1) $V = 12, E = 18, F = 8$（$12 - 18 + 8 = 2$）；(2) 表面積 $28\sqrt{3}$，體積 $\dfrac{46\sqrt{2}}{3}$。</strong><br>
+    (1) 原正四面體 $4$ 個頂點各被切掉換成 $3$ 個新頂點，$V = 4\times 3 = 12$；原 $6$ 條稜各留中段（長 $2$），加上 $4$ 個切口各增 $3$ 條新稜，$E = 6 + 12 = 18$；原 $4$ 個三角形面變成 $4$ 個邊長 $2$ 的正六邊形，加上 $4$ 個切口新增的邊長 $2$ 正三角形，$F = 4 + 4 = 8$。驗證：$12 - 18 + 8 = 2$！<br>
+    (2) 邊長 $2$ 的正三角形面積為 $\sqrt{3}$，邊長 $2$ 的正六邊形面積為 $6\sqrt{3}$，故總表面積 $= 4(6\sqrt{3}) + 4(\sqrt{3}) = 28\sqrt{3}$。<br>
+    原體積 $V_0 = \dfrac{\sqrt{2}}{12}\cdot 6^3 = 18\sqrt{2}$；每個切去的小正四面體與原圖相似比為 $2:6 = 1:3$，體積比為 $1:27$，切去 $4$ 個後剩餘體積為：
+    $$V = \left(1 - \frac{4}{27}\right) V_0 = \frac{23}{27}\times 18\sqrt{2} = \frac{46\sqrt{2}}{3}.$$</li>
+    <li><strong>(1) 詳見下方證明；(2) $3\sqrt{3}$；(3) $\dfrac{\sqrt{3}}{3}$。</strong><br>
+    (1) 設體對角線 $\overline{DF}$ 的中點（正立方體中心）為 $O$。對這六個中點 $M_1, \dots, M_6$ 中的任一點（例如 $M_1$ 為 $\overline{AB}$ 中點），計算它到 $D$ 與 $F$ 的距離：
+    $$\overline{DM_1} = \sqrt{\overline{DA}^2 + \overline{AM_1}^2} = \sqrt{2^2 + 1^2} = \sqrt{5}, \qquad \overline{FM_1} = \sqrt{\overline{FB}^2 + \overline{BM_1}^2} = \sqrt{2^2 + 1^2} = \sqrt{5}.$$
+    由對稱性，六個中點到 $D$ 與 $F$ 的距離全部都是 $\sqrt{5}$！因此等腰 $\triangle DM_i F$ 的中線 $\overline{OM_i}$ 全都垂直於體對角線 $\overline{DF}$——意即這六個點<strong>全部共面</strong>（同落在過中心 $O$ 且垂直於 $\overline{DF}$ 的唯一平面上）！<br>
+    再計算每條邊與半徑：相鄰兩中點連線長皆為 $\sqrt{1^2+1^2} = \sqrt{2}$；而在直角 $\triangle DOM_i$ 中，$\overline{OD} = \tfrac{1}{2}\overline{DF} = \sqrt{3}$，故 $\overline{OM_i} = \sqrt{(\sqrt{5})^2 - (\sqrt{3})^2} = \sqrt{2}$！於是六個共面三角形 $\triangle OM_i M_{i+1}$ 全都是邊長 $\sqrt{2}$ 的正三角形，故 $M_1 M_2 M_3 M_4 M_5 M_6$ 為<strong>邊長 $\sqrt{2}$ 的正六邊形</strong>！$\square$<br>
+    (2) 正六邊形面積 $A = 6 \times \dfrac{\sqrt{3}}{4}(\sqrt{2})^2 = 3\sqrt{3}$。<br>
+    (3) 將六個頂點垂直投影到底面正方形 $ABCD$ 上：$M_1$（$\overline{AB}$ 中點）、$M_2$（$\overline{BC}$ 中點）、$M_3 \to C$、$M_4 \to M_4'$（$\overline{CD}$ 中點）、$M_5 \to M_5'$（$\overline{DA}$ 中點）、$M_6 \to A$。這個投影六邊形恰好是 $2 \times 2$ 正方形 $ABCD$ 剪去頂點 $B$ 與頂點 $D$ 處的兩個腰長為 $1$ 的等腰直角三角形（$\triangle M_1 B M_2$ 與 $\triangle M_4' D M_5'$）！故投影面積 $A' = 4 - \dfrac{1}{2} - \dfrac{1}{2} = 3$。由正射影面積公式：
+    $$\cos\theta = \frac{A'}{A} = \frac{3}{3\sqrt{3}} = \frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3}.$$</li>
+    <li><strong>(1) 詳見證明；(2) $\cos(\angle GAB) = \dfrac{\sqrt{3}}{3}$。</strong><br>
+    (1) 在斜線 $\overleftrightarrow{PA}$ 上取點 $P$，作 $\overline{PH} \perp E$ 於 $H$（故 $H \in L_1$，且 $\alpha = \angle PAH$）。再於平面 $E$ 內過 $H$ 作 $\overline{HB} \perp L_2$ 於 $B$（故 $\beta = \angle HAB$）。由<strong>三垂線定理</strong>知 $\overline{PB} \perp L_2$（故 $\gamma = \angle PAB$）！直接計算三個直角三角形中的餘弦值：
+    $$\cos\alpha \cdot \cos\beta = \frac{\overline{AH}}{\overline{AP}} \cdot \frac{\overline{AB}}{\overline{AH}} = \frac{\overline{AB}}{\overline{AP}} = \cos\gamma! \quad \square$$
+    因為 $0 \le \cos\beta \le 1$ 且 $\cos\alpha  \gt  0$，立刻得 $\cos\gamma = \cos\alpha\cos\beta \le \cos\alpha$；又在銳角範圍內餘弦函數嚴格遞減，故必有 <strong>$\alpha \le \gamma$</strong>！（當且僅當 $\beta = 0^\circ$，即 $L_2$ 與正射影 $L_1$ 重合時等號成立！）<br>
+    (2) 設正立方體稜長為 $a$。$\overleftrightarrow{AG}$ 在底面 $ABCD$ 的正射影是 $\overleftrightarrow{AC}$：$\cos\alpha = \cos(\angle GAC) = \dfrac{\overline{AC}}{\overline{AG}} = \dfrac{\sqrt{2}a}{\sqrt{3}a} = \dfrac{\sqrt{6}}{3}$；又 $\beta = \angle CAB = 45^\circ$，$\cos\beta = \dfrac{\sqrt{2}}{2}$。由三餘弦定理：
+    $$\cos(\angle GAB) = \frac{\sqrt{6}}{3} \times \frac{\sqrt{2}}{2} = \frac{\sqrt{12}}{6} = \frac{\sqrt{3}}{3}.$$
+    直接驗算：因 $\overline{AB} \perp$ 右面 $BCGF$，故 $\overline{AB} \perp \overline{BG}$，在直角 $\triangle ABG$ 中 $\cos(\angle GAB) = \dfrac{\overline{AB}}{\overline{AG}} = \dfrac{a}{\sqrt{3}a} = \dfrac{\sqrt{3}}{3}$，完全一致！</li>
+    <li><strong>(1) $R = \dfrac{\sqrt{2}}{2}a$；(2) $r = \dfrac{\sqrt{6}}{6}a$；(3) $R : r = \sqrt{3} : 1$。</strong><br>
+    (1) 正八面體的中心 $O$ 到六個頂點的距離相等，即為赤道正方形對角線的一半：$R = \dfrac{\sqrt{2}}{2}a$。<br>
+    (2) 正八面體體積 $V = \dfrac{\sqrt{2}}{3}a^3$；總表面積（$8$ 個邊長 $a$ 的正三角形）$S = 8 \times \dfrac{\sqrt{3}}{4}a^2 = 2\sqrt{3}a^2$。將中心 $O$ 與六個頂點相連，分成 $8$ 個高為內切球半徑 $r$ 的小三角錐，由 $V = \dfrac{1}{3}Sr$ 得：
+    $$r = \frac{3V}{S} = \frac{\sqrt{2}a^3}{2\sqrt{3}a^2} = \frac{\sqrt{6}}{6}a.$$
+    (3) $R : r = \dfrac{\sqrt{2}}{2} : \dfrac{\sqrt{6}}{6} = 3\sqrt{2} : \sqrt{6} = \sqrt{3} : 1$。</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 十一 ===================== -->
+<h2>十一、重點整理</h2>
+
+<div class="box tip">
+  <span class="label">📋 全課核心概念與公式速查表</span>
+  <p><strong>1. 決定唯一平面的四條件</strong>：① 不共線三點；② 一直線與線外一點；③ 相交兩相異直線；④ 兩平行直線。</p>
+  <p><strong>2. 空間位置關係總覽</strong>：</p>
+  <table>
+    <tr><th>對象</th><th>所有可能位置關係</th><th>關鍵提醒</th></tr>
+    <tr><td>兩相異直線</td><td>相交於一點、平行（共面）、<strong>歪斜（不共面）</strong></td><td>不相交 $\not\Rightarrow$ 平行；垂直無傳遞性</td></tr>
+    <tr><td>直線與平面</td><td>線在面上、交於一點、平行</td><td>$L \perp E$ 只需證 $L$ 垂直 $E$ 上兩條相交直線</td></tr>
+    <tr><td>兩相異平面</td><td>相交於一直線、平行</td><td>兩面有公共點必交於一線；交線與兩垂線定二面角</td></tr>
+  </table>
+  <p><strong>3. 空間計算四大法寶</strong>：</p>
+  <ul>
+    <li><strong>三垂線定理與逆定理</strong>：$\overline{PA} \perp E$ 於 $A$，$L \subset E$，則 $\overline{AB} \perp L \iff \overline{PB} \perp L$；且 $\overline{PB}^2 = \overline{PA}^2 + \overline{AB}^2$，$\overline{PQ}^2 = \overline{PA}^2 + \overline{AB}^2 + \overline{BQ}^2$。</li>
+    <li><strong>二面角三法</strong>：① 定義雙垂線法（找交線作雙垂線＋餘弦定理）；② 三垂線造角法（面垂＋底垂成直角三角形）；③ 正射影面積法（$\cos\theta = \dfrac{A'}{A}$）。</li>
+    <li><strong>重要正多面體（稜長 $a$）</strong>：
+      <ul>
+        <li><strong>正四面體</strong>：高 $h = \dfrac{\sqrt{6}}{3}a$，體積 $V = \dfrac{\sqrt{2}}{12}a^3$，二面角 $\cos\theta = \dfrac{1}{3}$，對稜垂直且距離 $d = \dfrac{\sqrt{2}}{2}a$，內切球 $r = \dfrac{1}{4}h$、外接球 $R = \dfrac{3}{4}h$。</li>
+        <li><strong>正八面體</strong>：對角線 $\sqrt{2}a$，體積 $V = \dfrac{\sqrt{2}}{3}a^3$，二面角 $\cos\beta = -\dfrac{1}{3}$，外接球 $R = \dfrac{\sqrt{2}}{2}a$、內切球 $r = \dfrac{\sqrt{6}}{6}a$。</li>
+      </ul>
+    </li>
+    <li><strong>展開圖最短路徑</strong>：長方體（$a \le b \le c$）最短路徑 $\sqrt{(a+b)^2 + c^2}$；圓錐展開扇形圓心角 $\alpha = \dfrac{r}{l}\times 360^\circ$。</li>
+  </ul>
+  <p><strong>🔗 銜接下一課</strong>：在這一課中，我們靠「看圖、找垂直、作輔助線」建立了紮實的立體直覺，但也發現碰到不規則四面體或複雜歪斜線距離時，找輔助線往往需要靈光一閃。在下一課<strong>〈第 10 課 空間向量〉</strong>裡，我們將引進三維空間坐標系 $(x, y, z)$，把平面向量的加減、內積與投影完整搬到三維空間——從此，空間中的距離、垂直與夾角都能化為俐落的代數運算！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_8_向量的內積.html">← 上一課：向量的內積</a>
+  <a href="lesson_10_空間向量.html">下一課：空間向量 →</a>
+</footer>
+</div>
+</body>
+</html>

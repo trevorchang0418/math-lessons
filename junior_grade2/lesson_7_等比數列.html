@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>國中二年級｜第 7 課 等比數列</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">國中二年級</a> › 第 7 課</nav>
+
+<header class="lesson">
+  <div class="tag">國中二年級・第 7 課</div>
+  <h1>等比數列</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>理解等比數列的意義，能判別一個數列是否為等比數列，並找出首項與公比。</li>
+    <li>理解並熟練運用等比數列的一般項公式 $a_n = a_1 r^{n-1}$ 與任兩項關係式 $a_n = a_m r^{n-m}$。</li>
+    <li>理解等比中項的意義與公式 $b^2 = ac$，並能運用等比數列的對稱乘積性質簡化計算。</li>
+    <li>能判斷等比數列經過倍數縮放、取倒數、次方或等距抽取後的結構變化。</li>
+    <li>能將等比數列應用於複利、折舊、細胞分裂、彈跳球與幾何圖形縮放等生活與數學情境。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  學習本課前，請先快速複習以下前面課程的關鍵工具：
+  <ul>
+    <li><strong>指數律（國一第 3 課）</strong>：當 $a \neq 0$ 時，$a^m \cdot a^n = a^{m+n}$、$\dfrac{a^m}{a^n} = a^{m-n}$、$(a^m)^n = a^{mn}$、$a^0 = 1$；特別注意 $(-2)^4 = 16$ 與 $-2^4 = -16$ 的差別。</li>
+    <li><strong>平方根與一元二次方程式（國二第 2、5 課）</strong>：若 $x^2 = k\ (k \gt  0)$，則 $x = \pm\sqrt{k}$，共有<strong>正負兩個解</strong>；並能用因式分解或公式解求一元二次方程式的根。</li>
+    <li><strong>等差數列（國二第 6 課）</strong>：相鄰兩項「差」固定為公差 $d$，一般項 $a_n = a_1 + (n-1)d$，等差中項 $b = \dfrac{a+c}{2}$。本課將把「每次加上 $d$」升級為「每次乘上 $r$」！</li>
+  </ul>
+</div>
+
+<p><strong>為什麼要學等比數列？</strong><br>
+上一課的等差數列描述的是「每次增加或減少固定數量」的規律，例如每天存 $50$ 元、樓梯每階高度相同。但在自然界與金融世界裡，許多變化不是「每次多一點」，而是「每次變成原來的幾倍」：細菌每隔一段時間分裂成 $2$ 倍、一張紙每對折一次厚度變 $2$ 倍、銀行存款按複利每年變成 $1.05$ 倍、一顆皮球每次彈起的高度變成前一次的 $\dfrac{3}{4}$。這種<strong>按固定倍率變化</strong>的數列，就是<strong>等比數列</strong>。掌握等比數列，不只讓你看懂「複利效應」與「指數爆炸」有多驚人，也是未來高中學習等比級數與指數函數的重要基石。</p>
+
+<h2>一、從生活現象認識等比數列</h2>
+
+<p>先看兩個具體的例子：</p>
+<ul>
+  <li><strong>例 A（細胞分裂）</strong>：實驗室裡原本有 $1$ 個細胞，每隔 $1$ 小時每個細胞都會分裂成 $2$ 個。從開始算起，各階段的細胞數量依序是：
+  $$1,\ 2,\ 4,\ 8,\ 16,\ 32,\ \dots$$
+  你會發現：每一項都是前一項的 $2$ 倍，也就是 $\dfrac{2}{1} = \dfrac{4}{2} = \dfrac{8}{4} = \dfrac{16}{8} = 2$。</li>
+  <li><strong>例 B（對半切蛋糕）</strong>：一塊面積為 $64$ 平方公分的蛋糕，每次都切掉一半，剩下的面積依序是：
+  $$64,\ 32,\ 16,\ 8,\ 4,\ 2,\ \dots$$
+  每一項都是前一項的 $\dfrac{1}{2}$ 倍，也就是 $\dfrac{32}{64} = \dfrac{16}{32} = \dfrac{8}{16} = \dfrac{1}{2}$。</li>
+</ul>
+
+<svg width="620" height="230" viewBox="0 0 620 230" role="img" aria-label="細胞分裂樹狀圖與等比數列乘以2的規律示意圖">
+  <defs>
+    <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2f5d8a"/>
+    </marker>
+  </defs>
+  <!-- 標題 -->
+  <text x="155" y="22" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2933">細胞分裂樹狀圖</text>
+  <text x="465" y="22" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2933">對應的等比數列</text>
+  <!-- 左側樹狀圖 -->
+  <!-- 第1層: (155, 50) -->
+  <!-- 第2層: (95, 100), (215, 100) -->
+  <!-- 第3層: (65, 150), (125, 150), (185, 150), (245, 150) -->
+  <!-- 第4層: 50, 80, 110, 140, 170, 200, 230, 260 at y=200 -->
+  <g stroke="#5f6b7a" stroke-width="1.6">
+    <line x1="155" y1="50" x2="95" y2="100"/>
+    <line x1="155" y1="50" x2="215" y2="100"/>
+    <line x1="95" y1="100" x2="65" y2="150"/>
+    <line x1="95" y1="100" x2="125" y2="150"/>
+    <line x1="215" y1="100" x2="185" y2="150"/>
+    <line x1="215" y1="100" x2="245" y2="150"/>
+    <line x1="65" y1="150" x2="50" y2="200"/>
+    <line x1="65" y1="150" x2="80" y2="200"/>
+    <line x1="125" y1="150" x2="110" y2="200"/>
+    <line x1="125" y1="150" x2="140" y2="200"/>
+    <line x1="185" y1="150" x2="170" y2="200"/>
+    <line x1="185" y1="150" x2="200" y2="200"/>
+    <line x1="245" y1="150" x2="230" y2="200"/>
+    <line x1="245" y1="150" x2="260" y2="200"/>
+  </g>
+  <g fill="#2f5d8a">
+    <circle cx="155" cy="50" r="7"/>
+    <circle cx="95" cy="100" r="6.5"/><circle cx="215" cy="100" r="6.5"/>
+    <circle cx="65" cy="150" r="6"/><circle cx="125" cy="150" r="6"/><circle cx="185" cy="150" r="6"/><circle cx="245" cy="150" r="6"/>
+    <circle cx="50" cy="200" r="5"/><circle cx="80" cy="200" r="5"/><circle cx="110" cy="200" r="5"/><circle cx="140" cy="200" r="5"/>
+    <circle cx="170" cy="200" r="5"/><circle cx="200" cy="200" r="5"/><circle cx="230" cy="200" r="5"/><circle cx="260" cy="200" r="5"/>
+  </g>
+  <!-- 分隔虛線 -->
+  <line x1="315" y1="30" x2="315" y2="215" stroke="#d5d0c4" stroke-dasharray="4 4"/>
+  <!-- 右側數列對應 -->
+  <g font-size="14" fill="#1f2933">
+    <text x="340" y="55">第 1 項：</text><text x="415" y="55" font-weight="700" fill="#2f5d8a">a₁ = 1</text>
+    <text x="340" y="105">第 2 項：</text><text x="415" y="105" font-weight="700" fill="#2f5d8a">a₂ = 2</text>
+    <text x="340" y="155">第 3 項：</text><text x="415" y="155" font-weight="700" fill="#2f5d8a">a₃ = 4</text>
+    <text x="340" y="205">第 4 項：</text><text x="415" y="205" font-weight="700" fill="#2f5d8a">a₄ = 8</text>
+  </g>
+  <!-- 乘2箭頭 -->
+  <g fill="none" stroke="#2f5d8a" stroke-width="1.8" marker-end="url(#arr1)">
+    <path d="M475,52 Q525,75 478,98"/>
+    <path d="M475,102 Q525,125 478,148"/>
+    <path d="M475,152 Q525,175 478,198"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#b45309">
+    <text x="518" y="80">× 2</text>
+    <text x="518" y="130">× 2</text>
+    <text x="518" y="180">× 2</text>
+  </g>
+  <text x="465" y="225" font-size="12" text-anchor="middle" fill="#5f6b7a">相鄰兩項「後項 ÷ 前項」皆等於公比 r = 2</text>
+</svg>
+
+<div class="box def">
+  <span class="label">定義　等比數列、首項與公比</span>
+  一個數列 $a_1, a_2, a_3, \dots, a_n, \dots$ 中，若<strong>每一項都不為 $0$</strong>，且從第 $2$ 項起，<strong>後項除以前項的比值都是一個固定的非零常數 $r$</strong>，即
+  $$\frac{a_2}{a_1} = \frac{a_3}{a_2} = \frac{a_4}{a_3} = \dots = \frac{a_n}{a_{n-1}} = r \quad (r \neq 0)$$
+  （等價寫法：$a_{n} = a_{n-1} \cdot r$，其中 $n \ge 2$），則稱這個數列為<strong>等比數列</strong>（又稱幾何數列）。
+  <ul>
+    <li>$a_1$ 稱為<strong>首項</strong>（第 $1$ 項）。</li>
+    <li>固定的比值 $r$ 稱為<strong>公比</strong>（英文 ratio 的首字母）。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼等比數列的每一項與公比都不能是 $0$？</span>
+  想一想：如果首項 $a_1 = 3$、公比 $r = 0$，寫出來的數列會是 $3, 0, 0, 0, \dots$。當我們想檢查「後項除以前項」時，第 $2$ 項除以第 $1$ 項是 $\dfrac{0}{3} = 0$，但第 $3$ 項除以第 $2$ 項卻變成 $\dfrac{0}{0}$——<strong>分母為 $0$ 在數學上是無意義的</strong>！<br>
+  同樣地，全為 $0$ 的數列 $0, 0, 0, 0, \dots$ 雖然是<strong>等差數列</strong>（公差 $d = 0$），卻<strong>不是等比數列</strong>，因為任何相鄰兩項都無法定義比值 $\dfrac{0}{0}$。因此，等比數列嚴格規定：$a_1 \neq 0$ 且 $r \neq 0$，進而保證每一項 $a_n \neq 0$。
+</div>
+
+<p>公比 $r$ 可以是正數、負數、分數，甚至無理數（例如 $\sqrt{2}$）。不同的公比會讓數列呈現截然不同的變化趨勢（以下以 $a_1 \gt  0$ 為例）：</p>
+
+<table>
+  <tr>
+    <th>公比 $r$ 的範圍</th>
+    <th>範例（設 $a_1 = 2$）</th>
+    <th>數列變化特徵</th>
+  </tr>
+  <tr>
+    <td>$r \gt  1$</td>
+    <td>$r = 3$：$2, 6, 18, 54, \dots$</td>
+    <td>各項同號，數值越變越大（嚴格遞增）</td>
+  </tr>
+  <tr>
+    <td>$r = 1$</td>
+    <td>$r = 1$：$2, 2, 2, 2, \dots$</td>
+    <td><strong>非零常數數列</strong>：同時是等差（$d=0$）也是等比（$r=1$）</td>
+  </tr>
+  <tr>
+    <td>$0 \lt  r \lt  1$</td>
+    <td>$r = \dfrac{1}{2}$：$2, 1, \dfrac{1}{2}, \dfrac{1}{4}, \dots$</td>
+    <td>各項同號，數值越來越小並趨近於 $0$（嚴格遞減）</td>
+  </tr>
+  <tr>
+    <td>$r = -1$</td>
+    <td>$r = -1$：$2, -2, 2, -2, \dots$</td>
+    <td>正負交替、絕對值不變，來回擺盪</td>
+  </tr>
+  <tr>
+    <td>$r \lt  0$ 且 $r \neq -1$</td>
+    <td>$r = -2$：$2, -4, 8, -16, \dots$</td>
+    <td><strong>正負號交替出現</strong>（奇數項同號、偶數項同號）</td>
+  </tr>
+</table>
+
+<div class="box ex">
+  <span class="label">例題 1（判別等比數列）</span>
+  判斷下列各數列是否為等比數列；若是，請寫出首項 $a_1$、公比 $r$ 與第 $5$ 項 $a_5$：<br>
+  (1) $3,\ 12,\ 48,\ 192,\ \dots$<br>
+  (2) $81,\ -27,\ 9,\ -3,\ \dots$<br>
+  (3) $5,\ 5,\ 5,\ 5,\ \dots$<br>
+  (4) $1,\ 4,\ 9,\ 16,\ \dots$<br>
+  (5) $4,\ 0,\ 0,\ 0,\ \dots$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>判別等比數列的黃金法則——逐一檢查「每一項是否都不為 $0$」，以及「每一組後項 $\div$ 前項是否完全相等」。<br>
+    (1) $\dfrac{12}{3} = 4$，$\dfrac{48}{12} = 4$，$\dfrac{192}{48} = 4$，比值皆固定為 $4$。<br>
+    　　<strong>是等比數列</strong>，$a_1 = 3$，$r = 4$，$a_5 = 192 \times 4 = 768$。<br>
+    (2) $\dfrac{-27}{81} = -\dfrac{1}{3}$，$\dfrac{9}{-27} = -\dfrac{1}{3}$，$\dfrac{-3}{9} = -\dfrac{1}{3}$，比值皆固定為 $-\dfrac{1}{3}$。<br>
+    　　<strong>是等比數列</strong>，$a_1 = 81$，$r = -\dfrac{1}{3}$，$a_5 = (-3) \times \left(-\dfrac{1}{3}\right) = 1$。<br>
+    (3) 每一項都不為 $0$，且 $\dfrac{5}{5} = 1$。<br>
+    　　<strong>是等比數列</strong>，$a_1 = 5$，$r = 1$，$a_5 = 5$。（非零常數數列也是等比數列！）<br>
+    (4) $\dfrac{4}{1} = 4$，但 $\dfrac{9}{4} = 2.25 \neq 4$，比值不固定，所以<strong>不是</strong>等比數列。<br>
+    (5) 數列中含有 $0$，無法計算 $\dfrac{0}{0}$，所以<strong>不是</strong>等比數列。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（由定義求未知數）</span>
+  若 $x - 1,\ x + 2,\ x + 8$ 成等比數列，求 $x$ 的值，並寫出這三項與公比。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到三數成等比數列，立刻想到「後項 $\div$ 前項相等」，也就是 $\dfrac{\text{第 }2\text{ 項}}{\text{第 }1\text{ 項}} = \dfrac{\text{第 }3\text{ 項}}{\text{第 }2\text{ 項}}$。<br>
+    依定義列式：
+    $$\frac{x + 2}{x - 1} = \frac{x + 8}{x + 2}$$
+    交叉相乘得：
+    $$(x + 2)^2 = (x - 1)(x + 8)$$
+    展開兩邊：
+    $$x^2 + 4x + 4 = x^2 + 7x - 8$$
+    兩邊消去 $x^2$，移項整理：
+    $$12 = 3x \implies x = 4$$
+    <strong>檢驗（非常重要！）：</strong>將 $x = 4$ 代回三項，得：
+    $$x - 1 = 3,\quad x + 2 = 6,\quad x + 8 = 12$$
+    每一項皆不為 $0$，且 $\dfrac{6}{3} = \dfrac{12}{6} = 2$。<br>
+    <strong>答：</strong>$x = 4$，此三項為 $3,\ 6,\ 12$，公比 $r = 2$。
+  </div></details>
+</div>
+
+<h2>二、等比數列的一般項公式</h2>
+
+<p>如果一個等比數列的首項 $a_1 = 3$、公比 $r = 2$，要求第 $10$ 項 $a_{10}$，難道要一項一項慢慢乘嗎？我們把前面幾項寫開來找規律：</p>
+<ul>
+  <li>$a_1 = a_1 = a_1 \cdot r^0$（從 $a_1$ 出發，乘了 $0$ 次 $r$）</li>
+  <li>$a_2 = a_1 \cdot r = a_1 \cdot r^1$（從 $a_1$ 出發，乘了 $1$ 次 $r$）</li>
+  <li>$a_3 = a_2 \cdot r = (a_1 \cdot r) \cdot r = a_1 \cdot r^2$（從 $a_1$ 出發，乘了 $2$ 次 $r$）</li>
+  <li>$a_4 = a_3 \cdot r = (a_1 \cdot r^2) \cdot r = a_1 \cdot r^3$（從 $a_1$ 出發，乘了 $3$ 次 $r$）</li>
+</ul>
+<p>以此類推，走到第 $n$ 項 $a_n$ 時，一共乘了 $n - 1$ 次 $r$！</p>
+
+<svg width="620" height="145" viewBox="0 0 620 145" role="img" aria-label="等比數列從第1項到第n項經過n減1個間隔、每次乘以公比r的示意圖">
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2f5d8a"/>
+    </marker>
+    <marker id="arr2g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#3c8c74"/>
+    </marker>
+  </defs>
+  <!-- 節點 -->
+  <g fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.8">
+    <rect x="24" y="54" width="54" height="34" rx="6"/>
+    <rect x="134" y="54" width="54" height="34" rx="6"/>
+    <rect x="244" y="54" width="54" height="34" rx="6"/>
+    <rect x="384" y="54" width="54" height="34" rx="6"/>
+    <rect x="534" y="54" width="54" height="34" rx="6"/>
+  </g>
+  <g font-size="15" font-weight="700" text-anchor="middle" fill="#1f2933">
+    <text x="51" y="76">a₁</text>
+    <text x="161" y="76">a₂</text>
+    <text x="271" y="76">a₃</text>
+    <text x="341" y="76" fill="#5f6b7a">⋯</text>
+    <text x="411" y="76">aₘ</text>
+    <text x="486" y="76" fill="#5f6b7a">⋯</text>
+    <text x="561" y="76">aₙ</text>
+  </g>
+  <!-- 上方單步箭頭 -->
+  <g fill="none" stroke="#2f5d8a" stroke-width="1.6" marker-end="url(#arr2)">
+    <path d="M78,56 Q106,30 132,54"/>
+    <path d="M188,56 Q216,30 242,54"/>
+  </g>
+  <g font-size="13" font-weight="700" text-anchor="middle" fill="#2f5d8a">
+    <text x="106" y="34">× r</text>
+    <text x="216" y="34">× r</text>
+  </g>
+  <!-- 上方長箭頭 a_m 到 a_n -->
+  <path d="M411,54 Q486,12 560,52" fill="none" stroke="#3c8c74" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr2g)"/>
+  <text x="486" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="#3c8c74">共 n − m 個間隔：× rⁿ⁻ᵐ</text>
+  <!-- 下方總長箭頭 a_1 到 a_n -->
+  <path d="M51,90 Q306,136 560,91" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arr2)"/>
+  <text x="306" y="132" font-size="13" font-weight="700" text-anchor="middle" fill="#b45309">從第 1 項到第 n 項共有 (n − 1) 個間隔：aₙ = a₁ · rⁿ⁻¹</text>
+</svg>
+
+<div class="box thm">
+  <span class="label">公式　等比數列的一般項與任兩項關係</span>
+  設一等比數列的首項為 $a_1$、公比為 $r$（$a_1 \neq 0,\ r \neq 0$），則：
+  <ol>
+    <li><strong>一般項（第 $n$ 項）公式</strong>：
+    $$a_n = a_1 r^{n-1}$$</li>
+    <li><strong>任兩項 $a_m$ 與 $a_n$ 的關係</strong>：
+    $$a_n = a_m \cdot r^{n-m} \quad \Longleftrightarrow \quad \frac{a_n}{a_m} = r^{n-m}$$</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼指數是 $n-1$？又為什麼 $\dfrac{a_n}{a_m} = r^{n-m}$？</span>
+  就像排隊一樣，第 $1$ 個人到第 $n$ 個人之間只有 $n - 1$ 個空隙。在等差數列裡，每跨過 $1$ 個空隙就「$+ d$」，所以 $a_n = a_1 + (n-1)d$；在等比數列裡，每跨過 $1$ 個空隙就「$\times r$」，所以 $a_n = a_1 \cdot r^{n-1}$。<br>
+  至於任兩項的關係，可以直接用指數律推導：
+  $$\frac{a_n}{a_m} = \frac{a_1 r^{n-1}}{a_1 r^{m-1}} = r^{(n-1) - (m-1)} = r^{n-m}$$
+  把首項 $a_1$ 消掉後，只剩下公比 $r$！這招在題目「沒給首項，只給其中兩項」時超級好用，能直接一步算出 $r$。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（直接求第 $n$ 項）</span>
+  (1) 已知一等比數列的首項為 $5$、公比為 $2$，求第 $8$ 項 $a_8$。<br>
+  (2) 已知一等比數列的首項為 $16$、公比為 $-\dfrac{1}{2}$，求第 $7$ 項 $a_7$ 與第 $8$ 項 $a_8$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>已知 $a_1$ 與 $r$，直接代入 $a_n = a_1 r^{n-1}$，注意指數是「項數減 $1$」，負公比一定要加括號！<br>
+    (1) $a_1 = 5,\ r = 2,\ n = 8$：
+    $$a_8 = 5 \times 2^{8-1} = 5 \times 2^7 = 5 \times 128 = 640$$
+    (2) $a_1 = 16,\ r = -\dfrac{1}{2}$：
+    $$a_7 = 16 \times \left(-\frac{1}{2}\right)^{7-1} = 16 \times \left(-\frac{1}{2}\right)^6 = 16 \times \frac{1}{64} = \frac{1}{4}$$
+    $$a_8 = a_7 \times \left(-\frac{1}{2}\right) = \frac{1}{4} \times \left(-\frac{1}{2}\right) = -\frac{1}{8}$$
+    （也可以直接算 $a_8 = 16 \times \left(-\dfrac{1}{2}\right)^7 = 16 \times \left(-\dfrac{1}{128}\right) = -\dfrac{1}{8}$。）<br>
+    <strong>答：</strong>(1) $640$　(2) $a_7 = \dfrac{1}{4}$，$a_8 = -\dfrac{1}{8}$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（求公比或項數——留意偶次方的正負兩解！）</span>
+  (1) 一等比數列首項為 $3$，第 $5$ 項為 $48$，求公比 $r$。<br>
+  (2) 一等比數列首項為 $2$、公比為 $-3$，若第 $n$ 項為 $-162$，求 $n$。
+  <details><summary>看詳解</summary><div>
+    (1) <strong>想法：</strong>代入 $a_5 = a_1 r^4$，解 $r^4$ 時要特別注意：<strong>偶數次方有正負兩個解</strong>！
+    $$48 = 3 \cdot r^{5-1} \implies r^4 = 16$$
+    因為 $2^4 = 16$ 且 $(-2)^4 = 16$，所以 $r = 2$ 或 $r = -2$。<br>
+    （檢驗：若 $r = 2$，數列為 $3, 6, 12, 24, 48$；若 $r = -2$，數列為 $3, -6, 12, -24, 48$，兩者都符合！）<br>
+    (2) <strong>想法：</strong>代入 $a_n = a_1 r^{n-1}$，將數字寫成 $(-3)$ 的次方來對照指數。
+    $$-162 = 2 \cdot (-3)^{n-1} \implies (-3)^{n-1} = -81$$
+    注意：$81 = 3^4$，但 $(-3)^4 = +81 \neq -81$，所以要逐項列出 $(-3)$ 的各次方來檢查：<br>
+    $(-3)^1 = -3,\ (-3)^2 = 9,\ (-3)^3 = -27,\ (-3)^4 = 81,\ (-3)^5 = -243$。<br>
+    可見 $(-3)^{n-1}$ 為負時只會是 $-3,\ -27,\ -243,\dots$，沒有一項等於 $-81$，所以沒有正整數 $n$ 滿足 $(-3)^{n-1}=-81$。<br>
+    <em>（教學提醒：遇到負數底數時，奇數次方才是負的、偶數次方是正的。若第 $n$ 項為 $-54$，則 $(-3)^{n-1} = -27 = (-3)^3 \Rightarrow n-1=3 \Rightarrow n=4$；若第 $n$ 項為 $+162$，則 $(-3)^{n-1} = 81 = (-3)^4 \Rightarrow n-1=4 \Rightarrow n=5$。因此本題 $-162$ <strong>不在</strong>這個數列中，無正整數解！）</em><br>
+    <strong>答：</strong>(1) $r = 2$ 或 $r = -2$　(2) 無解（$-162$ 不是此等比數列的項；第 $4$ 項為 $-54$，第 $5$ 項為 $162$）。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（已知兩項求公比與指定項）</span>
+  已知一等比數列的第 $3$ 項 $a_3 = 12$，第 $6$ 項 $a_6 = -96$，求公比 $r$、首項 $a_1$ 與第 $8$ 項 $a_8$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>題目沒有給首項，只給 $a_3$ 和 $a_6$。看到「給兩項」就先想到<strong>兩項相除</strong>：$\dfrac{a_6}{a_3} = r^{6-3} = r^3$，直接消掉 $a_1$！<br>
+    <strong>步驟 1（求公比 $r$）：</strong>
+    $$\frac{a_6}{a_3} = r^{6-3} \implies \frac{-96}{12} = r^3 \implies r^3 = -8$$
+    因為奇數次方保持正負號，且 $(-2)^3 = -8$，所以唯一實數解為 $r = -2$。<br>
+    <strong>步驟 2（求首項 $a_1$）：</strong>由 $a_3 = a_1 r^2$ 代入 $a_3 = 12,\ r = -2$：
+    $$12 = a_1 \cdot (-2)^2 = 4a_1 \implies a_1 = 3$$
+    <strong>步驟 3（求第 $8$ 項 $a_8$）：</strong>可以直接從 $a_6$ 往後跳 $2$ 格，更快更不容易算錯！
+    $$a_8 = a_6 \cdot r^{8-6} = (-96) \times (-2)^2 = (-96) \times 4 = -384$$
+    （驗算：$a_8 = a_1 r^7 = 3 \times (-2)^7 = 3 \times (-128) = -384$，完全一致！）<br>
+    <strong>答：</strong>$r = -2$，$a_1 = 3$，$a_8 = -384$。
+  </div></details>
+</div>
+
+<h2>三、等比中項與對稱乘積性質</h2>
+
+<p>觀察三個成等比數列的數：$2,\ 6,\ 18$。我們發現中間項的平方 $6^2 = 36$，剛好等於頭尾兩項的乘積 $2 \times 18 = 36$。再換一組負公比的：$2,\ -6,\ 18$，中間項的平方 $(-6)^2 = 36$，一樣等於 $2 \times 18 = 36$！這不是巧合，而是等比數列最核心的性質之一。</p>
+
+<div class="box def">
+  <span class="label">定義與性質　等比中項</span>
+  若三個非零數 $a,\ b,\ c$ 依序成等比數列，則稱 $b$ 為 $a$ 與 $c$ 的<strong>等比中項</strong>。由定義 $\dfrac{b}{a} = \dfrac{c}{b}$ 交叉相乘可得：
+  $$b^2 = ac \quad \Longleftrightarrow \quad b = \pm\sqrt{ac}$$
+  <ul>
+    <li><strong>存在條件</strong>：因為實數的平方 $b^2 \gt  0$，所以 $ac \gt  0$，也就是 <strong>$a$ 與 $c$ 必須同號</strong>（同為正數或同為負數），兩數才有實數的等比中項。</li>
+    <li><strong>兩解特性</strong>：只要 $a, c$ 同號，等比中項必有<strong>正、負兩個解</strong>（互為相反數），分別對應公比為正或為負。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">💡 等比中項與「幾何平均數」的直觀意義</span>
+  為什麼等差中項 $b = \dfrac{a+c}{2}$ 又叫「算術平均數」，而正的等比中項 $b = \sqrt{ac}$ 又叫「幾何平均數」？<br>
+  想像一個長為 $a$、寬為 $c$ 的長方形，它的面積是 $ac$。如果要做一個<strong>面積與它完全相同</strong>的正方形，這個正方形的邊長 $b$ 必須滿足 $b^2 = ac$，也就是 $b = \sqrt{ac}$！在幾何上，$b$ 正是把長方形「等面積化」成正方形的邊長。<br>
+  另一方面，如果 $a \gt  0$ 且 $c \lt  0$（異號），那麼 $ac \lt  0$，任何實數的平方都不可能是負數，因此<strong>異號兩數沒有等比中項</strong>——從公比的角度看也一樣：從 $a$ 乘兩次公比變成 $c$（$c = a r^2$），而 $r^2 \gt  0$，所以 $c$ 一定跟 $a$ 同號！
+</div>
+
+<p>把等比中項推廣到任意多項的等比數列，會得到一個非常漂亮的「對稱乘積性質」：</p>
+
+<div class="box thm">
+  <span class="label">性質　等比數列的對稱乘積性質</span>
+  在等比數列 $a_1, a_2, \dots, a_n$ 中，只要項次（下標）的和相等，對應兩項的乘積就相等：
+  $$\text{若 } p + q = s + t\text{，則 } a_p \cdot a_q = a_s \cdot a_t$$
+  特別地：
+  <ul>
+    <li><strong>頭尾配對乘積相等</strong>：$a_1 \cdot a_n = a_2 \cdot a_{n-1} = a_3 \cdot a_{n-2} = \dots$</li>
+    <li><strong>奇數項數列的正中間項</strong>：若項數為 $2k-1$，則正中間項 $a_k$ 滿足 $a_k^2 = a_1 \cdot a_{2k-1}$。</li>
+  </ul>
+  <p style="margin:6px 0 0;font-size:15px;color:#5f6b7a;">證明很簡單：$a_p \cdot a_q = (a_1 r^{p-1})(a_1 r^{q-1}) = a_1^2 r^{p+q-2}$，只要 $p + q = s + t$，乘積就完全相同！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（求等比中項）</span>
+  (1) 求 $4$ 與 $9$ 的等比中項。<br>
+  (2) 求 $-3$ 與 $-27$ 的等比中項。<br>
+  (3) $5$ 與 $-20$ 有沒有等比中項？為什麼？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>設等比中項為 $x$，先檢查兩數是否同號，再套用 $x^2 = ac$，切記開根號要加 $\pm$！<br>
+    (1) $4$ 與 $9$ 同為正數，$x^2 = 4 \times 9 = 36 \implies x = \pm 6$。<br>
+    (2) $-3$ 與 $-27$ 同為負數，$x^2 = (-3) \times (-27) = 81 \implies x = \pm 9$。<br>
+    　　（檢驗：$-3, 9, -27$ 公比為 $-3$；$-3, -9, -27$ 公比為 $3$，兩者皆成立！）<br>
+    (3) $5$ 與 $-20$ 一正一負（異號），$x^2 = 5 \times (-20) = -100 \lt  0$，在實數範圍內無解，所以<strong>沒有等比中項</strong>。<br>
+    <strong>答：</strong>(1) $\pm 6$　(2) $\pm 9$　(3) 沒有，因為兩數異號。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（善用對稱乘積性質秒殺題目）</span>
+  已知一等比數列的每一項皆為正數，且 $a_3 \cdot a_7 = 36$，求：<br>
+  (1) $a_1 \cdot a_9$　(2) $a_5$　(3) $a_2 \cdot a_4 \cdot a_5 \cdot a_6 \cdot a_8$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>題目沒有給 $a_1$ 也沒有給 $r$，不可能把每一項個別算出來！看到「乘積」與「項次對稱」，立刻想到 $p + q = s + t \Rightarrow a_p a_q = a_s a_t$。<br>
+    (1) 因為 $1 + 9 = 3 + 7 = 10$，所以 $a_1 \cdot a_9 = a_3 \cdot a_7 = 36$。<br>
+    (2) 因為 $5 + 5 = 3 + 7 = 10$，所以 $a_5^2 = a_3 \cdot a_7 = 36$。<br>
+    　　題目已知<strong>每一項皆為正數</strong>，故取正根得 $a_5 = 6$。<br>
+    (3) 把五個項兩兩配對，看下標和是否都等於 $10$：
+    $$a_2 \cdot a_4 \cdot a_5 \cdot a_6 \cdot a_8 = (a_2 \cdot a_8) \cdot (a_4 \cdot a_6) \cdot a_5$$
+    因為 $2 + 8 = 10$ 且 $4 + 6 = 10$，所以 $a_2 \cdot a_8 = 36$，$a_4 \cdot a_6 = 36$，而 $a_5 = 6$。<br>
+    因此乘積 $= 36 \times 36 \times 6 = 7776$（也可以寫成 $a_5^5 = 6^5 = 7776$）。<br>
+    <strong>答：</strong>(1) $36$　(2) $6$　(3) $7776$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（三數成等比的對稱設項法）</span>
+  有三個數成等比數列，它們的乘積為 $216$，和為 $21$，求這三個數。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>如果設三數為 $a,\ ar,\ ar^2$，乘起來會變成 $a^3 r^3 = 216$，雖然也能解，但如果模仿等差數列的對稱設法，改設為 $\dfrac{a}{r},\ a,\ ar$，三數相乘時 <strong>$r$ 直接約掉</strong>，立刻先算出中間項 $a$！<br>
+    <strong>步驟 1（由乘積求中間項 $a$）：</strong>設三數為 $\dfrac{a}{r},\ a,\ ar$（$a \neq 0,\ r \neq 0$），則
+    $$\frac{a}{r} \cdot a \cdot ar = a^3 = 216 \implies a = 6$$
+    <strong>步驟 2（由和求公比 $r$）：</strong>將 $a = 6$ 代入三數之和：
+    $$\frac{6}{r} + 6 + 6r = 21 \implies \frac{6}{r} + 6r = 15$$
+    兩邊同除以 $3$ 得 $\dfrac{2}{r} + 2r = 5$，再同乘以 $r$：
+    $$2r^2 - 5r + 2 = 0 \implies (2r - 1)(r - 2) = 0$$
+    解得 $r = \dfrac{1}{2}$ 或 $r = 2$。<br>
+    <strong>步驟 3（寫出三數）：</strong>
+    <ul>
+      <li>當 $r = 2$ 時，三數為 $3,\ 6,\ 12$。</li>
+      <li>當 $r = \dfrac{1}{2}$ 時，三數為 $12,\ 6,\ 3$。</li>
+    </ul>
+    兩組解其實是同一組三個數，只是排列順序相反。<br>
+    <strong>答：</strong>這三個數為 $3,\ 6,\ 12$（或 $12,\ 6,\ 3$）。
+  </div></details>
+</div>
+
+<h2>四、等比數列的結構變換與性質</h2>
+
+<p>在上一課我們學過：把等差數列的每一項同加常數、同乘常數，或等距離抽取部分項，得到的仍然是等差數列。那麼，對<strong>等比數列</strong>做各種運算，哪些會保持「等比」，哪些會破壞「等比」呢？</p>
+
+<div class="box thm">
+  <span class="label">性質　等比數列的衍生數列</span>
+  設 $a_1, a_2, a_3, \dots$ 為首項 $a_1$、公比 $r$ 的等比數列，則：
+  <ol>
+    <li><strong>同乘非零常數 $k$</strong>：$ka_1,\ ka_2,\ ka_3,\ \dots$ 仍為等比數列，公比<strong>仍為 $r$</strong>。</li>
+    <li><strong>各項取倒數</strong>：$\dfrac{1}{a_1},\ \dfrac{1}{a_2},\ \dfrac{1}{a_3},\ \dots$ 仍為等比數列，公比變為 <strong>$\dfrac{1}{r}$</strong>。</li>
+    <li><strong>各項取 $k$ 次方</strong>：$a_1^k,\ a_2^k,\ a_3^k,\ \dots$ 仍為等比數列，公比變為 <strong>$r^k$</strong>（例如每項平方，公比變 $r^2$）。</li>
+    <li><strong>等距抽取</strong>：每隔固定間隔取出，例如 $a_1, a_3, a_5, \dots$（奇數項）公比為 <strong>$r^2$</strong>；$a_1, a_4, a_7, \dots$ 公比為 <strong>$r^3$</strong>。</li>
+    <li><strong>兩等比數列對應項相乘或相除</strong>：若 $\{a_n\}$ 公比為 $r_1$、$\{b_n\}$ 公比為 $r_2$，則 $\{a_n b_n\}$ 公比為 <strong>$r_1 r_2$</strong>，$\left\{\dfrac{a_n}{b_n}\right\}$ 公比為 <strong>$\dfrac{r_1}{r_2}$</strong>。</li>
+    <li><strong>反序排列</strong>：有限等比數列 $a_1, a_2, \dots, a_n$ 倒過來排成 $a_n, a_{n-1}, \dots, a_1$，仍為等比數列，公比為 <strong>$\dfrac{1}{r}$</strong>。</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼「同加一個非零常數」通常不會維持等比數列？</span>
+  檢驗一個新數列 $\{b_n\}$ 是不是等比數列，最可靠的武器永遠是回到定義——算 $\dfrac{b_{n+1}}{b_n}$ 看是不是定值！
+  <ul>
+    <li>以「取倒數」為例：$b_n = \dfrac{1}{a_n}$，則 $\dfrac{b_{n+1}}{b_n} = \dfrac{1/a_{n+1}}{1/a_n} = \dfrac{a_n}{a_{n+1}} = \dfrac{1}{r}$，是固定常數，所以必為等比數列。</li>
+    <li>以「同加常數 $c \neq 0$」為例：取等比數列 $1, 2, 4, 8$（$r=2$），每項同加 $1$ 變成 $2, 3, 5, 9$。檢查比值：$\dfrac{3}{2} = 1.5$，但 $\dfrac{5}{3} \approx 1.67$，比值跑掉了！<br>
+    只有在原數列是常數數列（$r = 1$，且 $a_1 + c \neq 0$）時，同加 $c$ 才會碰巧還是等比數列。</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（判斷衍生數列的公比）</span>
+  已知等比數列 $a_1, a_2, a_3, \dots$ 的公比為 $r = -3$，試判斷下列各數列是否為等比數列；若是，請寫出其公比：<br>
+  (1) $5a_1,\ 5a_2,\ 5a_3,\ \dots$<br>
+  (2) $a_1^2,\ a_2^2,\ a_3^2,\ \dots$<br>
+  (3) $a_2,\ a_5,\ a_8,\ a_{11},\ \dots$<br>
+  (4) $a_1 + 2,\ a_2 + 2,\ a_3 + 2,\ \dots$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>用「後項 $\div$ 前項」檢驗，或直接對應性質。<br>
+    (1) $\dfrac{5a_{n+1}}{5a_n} = \dfrac{a_{n+1}}{a_n} = -3$，<strong>是等比數列</strong>，公比為 $-3$。<br>
+    (2) $\dfrac{a_{n+1}^2}{a_n^2} = \left(\dfrac{a_{n+1}}{a_n}\right)^2 = (-3)^2 = 9$，<strong>是等比數列</strong>，公比為 $9$。<br>
+    (3) 觀察項次 $2, 5, 8, 11$，每次間隔 $3$ 項，所以 $\dfrac{a_5}{a_2} = r^{5-2} = r^3 = (-3)^3 = -27$，<strong>是等比數列</strong>，公比為 $-27$。<br>
+    (4) 每項同加常數 $2$，且原公比 $r = -3 \neq 1$（非定值數列）。舉特例 $a_1=1 \Rightarrow 1,-3,9$，加 $2$ 後變 $3,-1,11$，$\dfrac{-1}{3} \neq \dfrac{11}{-1}$，所以<strong>不是等比數列</strong>。<br>
+    <strong>答：</strong>(1) 是，公比 $-3$　(2) 是，公比 $9$　(3) 是，公比 $-27$　(4) 不是。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（等差與等比綜合問題）</span>
+  有三個數成等差數列，它們的和為 $15$。若將第 $1$ 數加上 $1$、第 $2$ 數加上 $1$、第 $3$ 數加上 $4$，則所得的新三數依序成等比數列，求原來的三個數。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到「三數成等差且已知和」，立刻用對稱設法設為 $a - d,\ a,\ a + d$，先一步把 $a$ 算出來，減少未知數！<br>
+    <strong>步驟 1（求中間項 $a$）：</strong>設原三數為 $a - d,\ a,\ a + d$，則
+    $$(a - d) + a + (a + d) = 3a = 15 \implies a = 5$$
+    所以原三數為 $5 - d,\ 5,\ 5 + d$。<br>
+    <strong>步驟 2（依題意調整後列等比中項方程式）：</strong>分別加上 $1,\ 1,\ 4$ 後，新三數為：
+    $$(5 - d) + 1 = 6 - d,\quad 5 + 1 = 6,\quad (5 + d) + 4 = 9 + d$$
+    因為新三數成等比數列，由等比中項公式 $b^2 = ac$ 得：
+    $$6^2 = (6 - d)(9 + d)$$
+    展開整理：
+    $$36 = 54 + 6d - 9d - d^2 \implies d^2 + 3d - 18 = 0$$
+    因式分解：
+    $$(d + 6)(d - 3) = 0 \implies d = -6 \text{ 或 } d = 3$$
+    <strong>步驟 3（分別檢驗兩組解）：</strong>
+    <ul>
+      <li>當 $d = 3$ 時，原三數為 $2,\ 5,\ 8$；新三數為 $3,\ 6,\ 12$（公比 $2$，各項非零，合乎題意）。</li>
+      <li>當 $d = -6$ 時，原三數為 $11,\ 5,\ -1$；新三數為 $12,\ 6,\ 3$（公比 $\dfrac{1}{2}$，各項非零，合乎題意）。</li>
+    </ul>
+    <strong>答：</strong>原來的三個數為 $2,\ 5,\ 8$ 或 $11,\ 5,\ -1$。
+  </div></details>
+</div>
+
+<h2>五、等比數列的生活與幾何應用</h2>
+
+<p>把等比數列放進生活與幾何問題時，最關鍵的一步是<strong>看清楚「第 $1$ 項」對應的是哪個時間點</strong>：如果題目問「經過 $n$ 年後」、「對折 $n$ 次後」、「反彈第 $n$ 次後」，初始狀態通常是「第 $0$ 次」$h_0$，那麼經過 $n$ 次變化後的值就是 <strong>$h_0 \cdot r^n$</strong>，而不是 $h_0 \cdot r^{n-1}$！</p>
+
+<svg width="620" height="245" viewBox="0 0 620 245" role="img" aria-label="彈跳球從160公分落下每次反彈為前一次四分之三的高度遞減圖">
+  <!-- 坐標軸與地面 -->
+  <line x1="50" y1="210" x2="585" y2="210" stroke="#1f2933" stroke-width="2"/>
+  <line x1="50" y1="30" x2="50" y2="210" stroke="#1f2933" stroke-width="1.6"/>
+  <text x="46" y="24" font-size="13" text-anchor="middle" fill="#1f2933">高度 (cm)</text>
+  <text x="585" y="228" font-size="12" text-anchor="end" fill="#5f6b7a">地面</text>
+  <!-- y 軸刻度: y = 210 - h -->
+  <g font-size="12" text-anchor="end" fill="#5f6b7a">
+    <line x1="45" y1="50" x2="50" y2="50" stroke="#1f2933"/><text x="42" y="54">160</text>
+    <line x1="45" y1="90" x2="50" y2="90" stroke="#1f2933"/><text x="42" y="94">120</text>
+    <line x1="45" y1="130" x2="50" y2="130" stroke="#1f2933"/><text x="42" y="134">80</text>
+    <line x1="45" y1="170" x2="50" y2="170" stroke="#1f2933"/><text x="42" y="174">40</text>
+    <text x="42" y="214">0</text>
+  </g>
+  <!-- 輔助高度虛線 -->
+  <g stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3">
+    <line x1="80" y1="50" x2="80" y2="210"/>
+    <line x1="190" y1="90" x2="190" y2="210"/>
+    <line x1="300" y1="120" x2="300" y2="210"/>
+    <line x1="410" y1="142.5" x2="410" y2="210"/>
+    <line x1="520" y1="159.4" x2="520" y2="210"/>
+  </g>
+  <!-- 彈跳軌跡 -->
+  <g fill="none" stroke="#2f5d8a" stroke-width="2">
+    <path d="M80,50 Q120,50 135,210"/>
+    <path d="M135,210 Q155,90 190,90 Q225,90 245,210"/>
+    <path d="M245,210 Q265,120 300,120 Q335,120 355,210"/>
+    <path d="M355,210 Q375,142.5 410,142.5 Q445,142.5 465,210"/>
+    <path d="M465,210 Q485,159.4 520,159.4 Q545,159.4 560,210"/>
+  </g>
+  <!-- 頂點球與標籤 -->
+  <g fill="#d97706" stroke="#fff" stroke-width="1.5">
+    <circle cx="80" cy="50" r="6"/>
+    <circle cx="190" cy="90" r="6"/>
+    <circle cx="300" cy="120" r="6"/>
+    <circle cx="410" cy="142.5" r="6"/>
+    <circle cx="520" cy="159.4" r="6"/>
+  </g>
+  <g font-size="12" font-weight="700" text-anchor="middle" fill="#1f2933">
+    <text x="80" y="38">160</text>
+    <text x="190" y="78">120</text>
+    <text x="300" y="108">90</text>
+    <text x="410" y="130">67.5</text>
+    <text x="520" y="147">50.625</text>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#5f6b7a">
+    <text x="80" y="228">落下前</text>
+    <text x="190" y="228">第 1 次反彈</text>
+    <text x="300" y="228">第 2 次反彈</text>
+    <text x="410" y="228">第 3 次反彈</text>
+    <text x="520" y="228">第 4 次反彈</text>
+  </g>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 11（複利計息與資產折舊）</span>
+  (1) 小明將 $10000$ 元存入銀行，年利率為 $10\%$，每年按<strong>複利</strong>計息一次（每年的利息併入本金再生息），請問 $3$ 年後的本利和為多少元？<br>
+  (2) 一台價值 $50000$ 元的筆電，每年價值會比前一年折舊 $20\%$（也就是剩餘價值為前一年的 $80\%$），請問使用 $3$ 年後這台筆電的剩餘價值為多少元？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>年增 $10\%$ 表示每年乘以 $(1 + 10\%) = 1.1$；年折舊 $20\%$ 表示每年乘以 $(1 - 20\%) = 0.8$。留意初始本金是「第 $0$ 年」，所以過了 $3$ 年要乘以公比的 <strong>$3$ 次方</strong>！<br>
+    (1) 本金 $10000$ 元，每年公比 $r = 1 + 0.1 = 1.1$：
+    <ul>
+      <li>第 $1$ 年底：$10000 \times 1.1 = 11000$ 元</li>
+      <li>第 $2$ 年底：$10000 \times (1.1)^2 = 12100$ 元</li>
+      <li>第 $3$ 年底：$10000 \times (1.1)^3 = 10000 \times 1.331 = 13310$ 元</li>
+    </ul>
+    (2) 原價 $50000$ 元，每年公比 $r = 1 - 0.2 = 0.8$：
+    $$50000 \times (0.8)^3 = 50000 \times 0.512 = 25600\text{ 元}$$
+    <strong>答：</strong>(1) $13310$ 元　(2) $25600$ 元。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（幾何圖形縮放——連中點正方形）</span>
+  有一個邊長為 $8$ 公分的正方形 $A_1B_1C_1D_1$，將它四邊的中點依序連接，得到第 $2$ 個正方形 $A_2B_2C_2D_2$；再將第 $2$ 個正方形四邊中點依序連接得到第 $3$ 個正方形，如此重複下去。<br>
+  (1) 求各正方形<strong>面積</strong>所成的數列公比，以及第 $6$ 個正方形的面積。<br>
+  (2) 求各正方形<strong>邊長</strong>所成的數列公比。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>用畢氏定理算第 $2$ 個正方形的邊長，或者直接從對稱切割看出面積是一半！<br>
+    (1) 第 $1$ 個正方形邊長為 $8$，面積 $S_1 = 8^2 = 64$ 平方公分。<br>
+    連接四邊中點時，外圍切出 $4$ 個全等的等腰直角三角形，兩股長各為 $4$，這 $4$ 個三角形的面積總和為 $4 \times \left(\dfrac{1}{2} \times 4 \times 4\right) = 32$。<br>
+    因此第 $2$ 個正方形的面積 $S_2 = 64 - 32 = 32$，恰好是第 $1$ 個正方形面積的 $\dfrac{1}{2}$！<br>
+    每一次取中點連線，面積都會變成前一個的 $\dfrac{1}{2}$，故面積數列是首項 $S_1 = 64$、公比 $r = \dfrac{1}{2}$ 的等比數列。<br>
+    第 $6$ 個正方形的面積為：
+    $$S_6 = S_1 \cdot \left(\frac{1}{2}\right)^{6-1} = 64 \times \left(\frac{1}{2}\right)^5 = 64 \times \frac{1}{32} = 2\text{（平方公分）}$$
+    (2) 由畢氏定理，第 $2$ 個正方形的邊長為 $\sqrt{4^2 + 4^2} = \sqrt{32} = 4\sqrt{2}$，與第 $1$ 個邊長 $8$ 的比值為：
+    $$\frac{4\sqrt{2}}{8} = \frac{\sqrt{2}}{2} = \frac{1}{\sqrt{2}}$$
+    （也可直接想：面積變 $\dfrac{1}{2}$ 倍，邊長就變 $\sqrt{\dfrac{1}{2}} = \dfrac{\sqrt{2}}{2}$ 倍！）<br>
+    <strong>答：</strong>(1) 面積公比為 $\dfrac{1}{2}$，第 $6$ 個正方形面積為 $2$ 平方公分　(2) 邊長公比為 $\dfrac{\sqrt{2}}{2}$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（彈跳球與對折紙張）</span>
+  (1) 如上方圖示，一顆皮球從離地 $160$ 公分高處自由落下，每次落地後反彈的高度都是前一次落下高度的 $\dfrac{3}{4}$，求第 $4$ 次反彈的高度。<br>
+  (2) 一張厚度為 $0.01$ 公分的白紙，假設可以不斷對折，每對折一次厚度變為原來的 $2$ 倍。請問對折 $10$ 次後的總厚度為多少公分？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>兩題的初始值都是「第 $0$ 次」，經過 $n$ 次操作後直接乘上 $r^n$。<br>
+    (1) 落下前高度 $h_0 = 160$ 公分，每次反彈乘以 $\dfrac{3}{4}$，第 $4$ 次反彈高度為：
+    $$h_4 = 160 \times \left(\frac{3}{4}\right)^4 = 160 \times \frac{81}{256} = \frac{5 \times 81}{8} = \frac{405}{8} = 50.625\text{（公分）}$$
+    (2) 初始厚度 $0.01$ 公分，對折 $10$ 次後總厚度為：
+    $$0.01 \times 2^{10} = 0.01 \times 1024 = 10.24\text{（公分）}$$
+    （想想看：如果再多折 $10$ 次到 $20$ 次，厚度就會暴增到 $0.01 \times 1024^2 \approx 10486$ 公分，超過 $100$ 公尺——比 $30$ 層樓還高！）<br>
+    <strong>答：</strong>(1) $50.625$ 公分（或 $\dfrac{405}{8}$ 公分）　(2) $10.24$ 公分。
+  </div></details>
+</div>
+
+<h2>六、延伸探索：等比級數與指數成長</h2>
+
+<div class="box ext">
+  <span class="label">🌟 延伸一（舊課綱與高中銜接）：等比級數的求和公式</span>
+  把等比數列的前 $n$ 項全部加起來，稱為<strong>等比級數</strong>，記作 $S_n$：
+  $$S_n = a_1 + a_1 r + a_1 r^2 + \dots + a_1 r^{n-1}$$
+  在 108 課綱中，等比級數求和公式已移至高一「數列與級數」單元，但在舊課綱國中數學與各項數學競賽中非常常見。它的公式如下：
+  $$S_n = \begin{cases} n a_1, & r = 1 \\[6pt] \dfrac{a_1(1 - r^n)}{1 - r} = \dfrac{a_1(r^n - 1)}{r - 1}, & r \neq 1 \end{cases}$$
+  <p style="margin:6px 0 0;">小技巧：當 $r \gt  1$ 時用 $\dfrac{a_1(r^n - 1)}{r - 1}$ 讓分母為正；當 $r \lt  1$ 時用 $\dfrac{a_1(1 - r^n)}{1 - r}$ 讓分母為正，比較不容易算錯負號！</p>
+</div>
+
+<div class="box why">
+  <span class="label">💡 推導等比級數公式的絕招：「錯位相減法」</span>
+  等差級數是「倒過來相加」，而等比級數則是「<strong>乘以公比 $r$ 往右錯開一格再相減</strong>」！<br>
+  設 $S_n = a_1 + a_1 r + a_1 r^2 + \dots + a_1 r^{n-1}$　…… (1)<br>
+  將 (1) 式兩邊同乘以 $r$，每一項都剛好往右平移一格：
+  $$r S_n = \phantom{a_1 +\ } a_1 r + a_1 r^2 + \dots + a_1 r^{n-1} + a_1 r^n \quad \text{…… (2)}$$
+  用 (1) 式減去 (2) 式，中間的 $a_1 r,\ a_1 r^2,\ \dots,\ a_1 r^{n-1}$ <strong>全部一對一消掉</strong>，只剩下最頭和最尾兩項：
+  $$(1 - r) S_n = a_1 - a_1 r^n = a_1(1 - r^n)$$
+  當 $r \neq 1$ 時，兩邊同除以 $(1 - r)$，立刻得到：
+  $$S_n = \frac{a_1(1 - r^n)}{1 - r}$$
+  這個「錯位相減法」是代數裡極具威力的技巧，高中還會用來算更進階的「等差乘等比」級數！
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14（延伸：計算等比級數之和）</span>
+  (1) 求等比級數 $1 + 2 + 4 + 8 + \dots + 2^9$ 的和。<br>
+  (2) 求等比級數 $3 + (-6) + 12 + (-24) + \dots$ 的前 $6$ 項和 $S_6$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先找出首項 $a_1$、公比 $r$ 與<strong>項數 $n$</strong>（千萬別把最後一項的次方直接當成項數！），再代入等比級數公式。<br>
+    (1) $a_1 = 1 = 2^0$，$r = 2$，最後一項是 $2^9$，從 $2^0$ 到 $2^9$ 共有 $n = 9 - 0 + 1 = 10$ 項！<br>
+    因為 $r = 2 \gt  1$，選用 $\dfrac{a_1(r^n - 1)}{r - 1}$：
+    $$S_{10} = \frac{1 \times (2^{10} - 1)}{2 - 1} = 1024 - 1 = 1023$$
+    （有趣觀察：$1 + 2 + 4 + \dots + 2^9$ 剛好比下一項 $2^{10} = 1024$ 少 $1$！）<br>
+    (2) $a_1 = 3$，$r = \dfrac{-6}{3} = -2$，$n = 6$。因為 $r \lt  1$，選用 $\dfrac{a_1(1 - r^n)}{1 - r}$：
+    $$S_6 = \frac{3 \times \left[1 - (-2)^6\right]}{1 - (-2)} = \frac{3 \times (1 - 64)}{3} = -63$$
+    （驗算：$3 - 6 + 12 - 24 + 48 - 96 = -3 - 12 - 48 = -63$，完全正確！）<br>
+    <strong>答：</strong>(1) $1023$　(2) $-63$。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🌟 延伸二：等差 vs. 等比——指數成長的驚人威力</span>
+  假設老闆給你兩種為期 $20$ 天的打工薪水方案：<br>
+  ・<strong>方案 A（等差）</strong>：每天固定領 $1000$ 元（第 $n$ 天領 $1000$ 元，累計 $1000n$ 元）。<br>
+  ・<strong>方案 B（等比）</strong>：第 $1$ 天領 $1$ 元，之後每天都是前一天的 $2$ 倍（第 $n$ 天領 $2^{n-1}$ 元）。<br>
+  前幾天看起來方案 B 少得可憐，但把兩者並排比較就會大吃一驚：
+  <table>
+    <tr><th>天數 $n$</th><th>第 $1$ 天</th><th>第 $5$ 天</th><th>第 $10$ 天</th><th>第 $15$ 天</th><th>第 $20$ 天</th></tr>
+    <tr><td>方案 A 累計（等差）</td><td>$1000$ 元</td><td>$5000$ 元</td><td>$10000$ 元</td><td>$15000$ 元</td><td>$20000$ 元</td></tr>
+    <tr><td>方案 B 當日（$2^{n-1}$）</td><td>$1$ 元</td><td>$16$ 元</td><td>$512$ 元</td><td>$16384$ 元</td><td>$524288$ 元</td></tr>
+    <tr><td>方案 B 累計（$2^n - 1$）</td><td>$1$ 元</td><td>$31$ 元</td><td>$1023$ 元</td><td>$32767$ 元</td><td>$1048575$ 元</td></tr>
+  </table>
+  到了第 $20$ 天，方案 B 光是累計金額就超過 <strong>$104$ 萬元</strong>，是方案 A 的 $50$ 倍以上！這就是為什麼只要公比 $r \gt  1$，等比數列（指數成長）在後期一定會遠遠甩開任何等差數列（線性成長）。
+  <details><summary>延伸思考題：方案 B 在第幾天「當日薪水」首次超過方案 A 的 $1000$ 元？</summary><div>
+    方案 B 第 $n$ 天當日薪水為 $2^{n-1}$ 元。檢查 $2$ 的次方：$2^9 = 512 \lt  1000$，$2^{10} = 1024 \gt  1000$。<br>
+    由 $n - 1 = 10$ 得 $n = 11$，因此在<strong>第 $11$ 天</strong>，方案 B 的當日薪水（$1024$ 元）就首次超過 $1000$ 元；而「累計總額」則在第 $14$ 天（$2^{14}-1 = 16383 \gt  14000$）正式反超方案 A！
+  </div></details>
+</div>
+
+<h2>七、常見錯誤診斷</h2>
+
+<div class="box warn">
+  <span class="label">⚠️ 學習等比數列最常踩的 6 個地雷</span>
+  <ol>
+    <li><strong>負公比忘記加括號</strong>：<br>
+    ❌ 錯把 $a_5 = 3 \times (-2)^4$ 寫成 $3 \times -2^4 = -48$。<br>
+    ✅ 正確做法：底數是負數時一定要加括號，$(-2)^4 = +16$，所以 $a_5 = 3 \times 16 = 48$。</li>
+    <li><strong>把「經過 $n$ 次」誤套成 $r^{n-1}$</strong>：<br>
+    ❌ 本金 $10000$ 元年利率 $10\%$，求 $3$ 年後本利和卻算 $10000 \times (1.1)^{3-1}$。<br>
+    ✅ 正確做法：先標出起始狀態是「第 $0$ 年」（$10000$ 元），第 $1$ 年底才是乘 $1$ 次，故 $3$ 年後是 $10000 \times (1.1)^3$。</li>
+    <li><strong>偶數次方或求等比中項時漏掉負解</strong>：<br>
+    ❌ 看到 $r^4 = 16$ 只寫 $r = 2$；求 $4$ 與 $9$ 的等比中項只寫 $6$。<br>
+    ✅ 正確做法：偶數次方開根號必有 $\pm$ 兩解（$r = \pm 2$，等比中項為 $\pm 6$），除非題目明確限定「各項皆為正數」或「公比大於 $0$」。</li>
+    <li><strong>誤以為 $0$ 可以當作等比數列的項或公比</strong>：<br>
+    ❌ 認為 $0, 0, 0, 0$ 或 $5, 0, 0, 0$ 是等比數列。<br>
+    ✅ 正確做法：等比數列定義要求 $a_1 \neq 0$ 且 $r \neq 0$，避免出現無意義的 $\dfrac{0}{0}$。</li>
+    <li><strong>誤以為「各項同加常數」仍是等比數列</strong>：<br>
+    ❌ 看到 $a_1, a_2, a_3$ 成等比，就以為 $a_1+5,\ a_2+5,\ a_3+5$ 也是等比。<br>
+    ✅ 正確做法：等差數列同加常數仍為等差；等比數列要<strong>同乘非零常數</strong>才仍為等比。</li>
+    <li><strong>把等比中項和等差中項搞混，或對異號兩數硬求等比中項</strong>：<br>
+    ❌ 把 $4$ 與 $9$ 的等比中項算成 $\dfrac{4+9}{2} = 6.5$，或算 $-4$ 與 $9$ 的等比中項寫成 $\pm 6$。<br>
+    ✅ 正確做法：等比中項滿足 $b^2 = ac$（不是相加除以 $2$），且必須先確認 $a, c$ 同號（$ac \gt  0$）。</li>
+  </ol>
+</div>
+
+<h2>八、隨堂練習</h2>
+
+<ol class="practice">
+  <li>下列各數列中，哪些是等比數列？若是，請寫出首項 $a_1$ 與公比 $r$：<br>
+  (1) $2,\ -6,\ 18,\ -54,\ \dots$　(2) $-7,\ -7,\ -7,\ -7,\ \dots$　(3) $0,\ 3,\ 6,\ 9,\ \dots$<div class="answer-space"></div></li>
+  <li>已知一等比數列的首項為 $4$，公比為 $\dfrac{1}{2}$，求第 $6$ 項 $a_6$。<div class="answer-space"></div></li>
+  <li>已知一等比數列的第 $2$ 項為 $6$，第 $5$ 項為 $48$，求公比 $r$ 與首項 $a_1$。<div class="answer-space"></div></li>
+  <li>求 $12$ 與 $27$ 的等比中項。<div class="answer-space"></div></li>
+  <li>若 $2,\ x,\ 32$ 成等比數列，且公比為負數，求 $x$ 的值。<div class="answer-space"></div></li>
+  <li>已知等比數列 $a_1, a_2, \dots, a_9$ 的各項皆為正數，且 $a_2 \cdot a_8 = 49$，求 $a_5$ 與 $a_1 \cdot a_9$。<div class="answer-space"></div></li>
+  <li>已知等比數列 $a_1, a_2, a_3, \dots$ 的公比為 $2$，求新數列 $a_1, a_4, a_7, a_{10}, \dots$ 的公比。<div class="answer-space"></div></li>
+  <li>某種細菌每 $20$ 分鐘分裂一次，每次數量都變為原來的 $2$ 倍。若最初有 $50$ 隻細菌，請問經過 $2$ 小時後共有多少隻細菌？<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案與關鍵步驟</summary><div>
+  1. (1) 是，$a_1 = 2,\ r = -3$　(2) 是，$a_1 = -7,\ r = 1$　(3) 不是（含 $0$，此為等差數列）<br>
+  2. $a_6 = 4 \times \left(\dfrac{1}{2}\right)^5 = \dfrac{4}{32} = \dfrac{1}{8}$<br>
+  3. $\dfrac{a_5}{a_2} = r^3 = \dfrac{48}{6} = 8 \Rightarrow r = 2$；$a_1 = \dfrac{a_2}{r} = \dfrac{6}{2} = 3$<br>
+  4. $x^2 = 12 \times 27 = 324 \Rightarrow x = \pm 18$<br>
+  5. $x^2 = 2 \times 32 = 64 \Rightarrow x = \pm 8$；因公比為負數，故 $x = -8$<br>
+  6. $a_5^2 = a_2 a_8 = 49$，各項皆正故 $a_5 = 7$；$1+9 = 2+8$ 故 $a_1 a_9 = 49$<br>
+  7. 每隔 $3$ 項抽取，公比為 $r^3 = 2^3 = 8$<br>
+  8. $2$ 小時 $= 120$ 分鐘，共分裂 $\dfrac{120}{20} = 6$ 次，細菌數 $= 50 \times 2^6 = 50 \times 64 = 3200$ 隻
+</div></details>
+
+<h2>九、課後習題</h2>
+
+<h3>【基礎題】</h3>
+<ol class="practice">
+  <li>已知等比數列的首項 $a_1 = 81$、公比 $r = -\dfrac{1}{3}$，求第 $5$ 項 $a_5$ 與第 $6$ 項 $a_6$。</li>
+  <li>一等比數列的首項為 $5$，第 $4$ 項為 $-40$，求公比 $r$ 與第 $7$ 項 $a_7$。</li>
+  <li>若 $x,\ 6,\ 18$ 成等比數列，且 $y,\ -12,\ -36$ 也成等比數列，求 $x + y$ 的值。</li>
+  <li>求 $-8$ 與 $-18$ 的等比中項；又 $-8$ 與 $18$ 是否有等比中項？</li>
+  <li>若 $2x - 1,\ x + 2,\ x + 8$ 成等比數列，求 $x$ 的所有可能值（記得檢驗各項是否皆不為 $0$）。</li>
+</ol>
+
+<h3>【進階題】</h3>
+<ol class="practice" start="6">
+  <li>已知一等比數列的第 $3$ 項為 $18$，第 $7$ 項為 $1458$，求此數列的公比 $r$ 與首項 $a_1$。</li>
+  <li>在 $3$ 與 $96$ 之間插入 $4$ 個數，使這 $6$ 個數成等比數列，求插入的第 $2$ 個數（即整個數列的第 $3$ 項）。</li>
+  <li>已知等比數列 $a_1, a_2, \dots, a_{11}$ 中，$a_6 = -4$，求 $a_1 \cdot a_3 \cdot a_6 \cdot a_9 \cdot a_{11}$ 的值。</li>
+  <li>已知等比數列 $\{a_n\}$ 的公比為 $\dfrac{1}{2}$，等比數列 $\{b_n\}$ 的公比為 $-6$，則數列 $a_1 b_1,\ a_2 b_2,\ a_3 b_3,\ \dots$ 是否為等比數列？若是，求其公比；又數列 $\dfrac{1}{a_1},\ \dfrac{1}{a_2},\ \dfrac{1}{a_3},\ \dots$ 的公比為何？</li>
+</ol>
+
+<h3>【挑戰題】</h3>
+<ol class="practice" start="10">
+  <li>有三個正數成等比數列，它們的乘積為 $64$，和為 $14$，求這三個數。</li>
+  <li>有三個數成等比數列，若將第 $2$ 數加上 $4$，則變成等差數列；若再將這個等差數列的第 $3$ 數加上 $32$，則又變回等比數列。求原來的三個數。</li>
+  <li>（延伸應用）已知等比數列的首項為 $2$、公比為 $3$：(1) 寫出此數列前 $6$ 項；(2) 利用等比級數公式求前 $6$ 項的和 $S_6$；(3) 若某正數 $x$ 滿足 $2 + 6 + 18 + \dots + x = 2186$，求 $x$。</li>
+</ol>
+
+<details><summary>課後習題解答與關鍵步驟</summary><div>
+  <strong>【基礎題】</strong><br>
+  1. $a_5 = 81 \times \left(-\dfrac{1}{3}\right)^4 = 81 \times \dfrac{1}{81} = 1$；$a_6 = 1 \times \left(-\dfrac{1}{3}\right) = -\dfrac{1}{3}$。<br>
+  2. $a_4 = 5 r^3 = -40 \Rightarrow r^3 = -8 \Rightarrow r = -2$；$a_7 = a_4 \cdot r^3 = (-40) \times (-8) = 320$。<br>
+  3. 由等比中項：$6^2 = 18x \Rightarrow x = 2$；$(-12)^2 = -36y \Rightarrow 144 = -36y \Rightarrow y = -4$。故 $x + y = 2 + (-4) = -2$。<br>
+  4. $(-8) \times (-18) = 144 \Rightarrow$ 等比中項為 $\pm 12$；$-8$ 與 $18$ 異號（乘積為 $-144 \lt  0$），故沒有實數等比中項。<br>
+  5. $(x + 2)^2 = (2x - 1)(x + 8) \Rightarrow x^2 + 4x + 4 = 2x^2 + 15x - 8 \Rightarrow x^2 + 11x - 12 = 0 \Rightarrow (x + 12)(x - 1) = 0 \Rightarrow x = 1$ 或 $x = -12$。<br>
+  　檢驗：$x = 1$ 得 $1, 3, 9$（$r = 3$，合）；$x = -12$ 得 $-25, -10, -4$（$r = \dfrac{2}{5}$，合）。故 $x = 1$ 或 $-12$。<br><br>
+  <strong>【進階題】</strong><br>
+  6. $\dfrac{a_7}{a_3} = r^4 = \dfrac{1458}{18} = 81 \Rightarrow r = \pm 3$（偶次方有兩解！）。<br>
+  　由 $a_3 = a_1 r^2 \Rightarrow 18 = 9a_1 \Rightarrow a_1 = 2$。故 $r = 3$ 或 $-3$，$a_1 = 2$。<br>
+  7. 共 $6$ 項，$a_1 = 3,\ a_6 = 96 \Rightarrow r^5 = \dfrac{96}{3} = 32 \Rightarrow r = 2$。插入的第 $2$ 個數為 $a_3 = 3 \times 2^2 = 12$。<br>
+  8. 觀察下標對稱：$1 + 11 = 12 = 6 + 6$，$3 + 9 = 12 = 6 + 6$，所以 $a_1 a_{11} = a_6^2$、$a_3 a_9 = a_6^2$。<br>
+  　原式 $= (a_1 a_{11})(a_3 a_9) a_6 = a_6^5 = (-4)^5 = -1024$。<br>
+  9. $\dfrac{a_{n+1} b_{n+1}}{a_n b_n} = r_1 r_2 = \dfrac{1}{2} \times (-6) = -3$，故 $\{a_n b_n\}$ 是等比數列，公比為 $-3$；倒數數列 $\left\{\dfrac{1}{a_n}\right\}$ 公比為 $\dfrac{1}{1/2} = 2$。<br><br>
+  <strong>【挑戰題】</strong><br>
+  10. 設三正數為 $\dfrac{a}{r},\ a,\ ar$（$a \gt  0,\ r \gt  0$）。乘積 $a^3 = 64 \Rightarrow a = 4$。<br>
+  　由和得 $\dfrac{4}{r} + 4 + 4r = 14 \Rightarrow \dfrac{4}{r} + 4r = 10 \Rightarrow 2r^2 - 5r + 2 = 0 \Rightarrow (2r - 1)(r - 2) = 0 \Rightarrow r = 2$ 或 $\dfrac{1}{2}$。<br>
+  　三數為 $2,\ 4,\ 8$（或 $8,\ 4,\ 2$）。<br>
+  11. 設原等比三數為 $a,\ ar,\ ar^2$，則 $a,\ ar + 4,\ ar^2$ 成等差，故 $2(ar + 4) = a + ar^2 \Rightarrow a(r - 1)^2 = 8$ …… (1)。<br>
+  　又 $a,\ ar + 4,\ ar^2 + 32$ 成等比，故 $(ar + 4)^2 = a(ar^2 + 32) \Rightarrow a^2 r^2 + 8ar + 16 = a^2 r^2 + 32a \Rightarrow 8ar + 16 = 32a \Rightarrow a(4 - r) = 2$ …… (2)。<br>
+  　(1) $\div$ (2) 得 $\dfrac{(r - 1)^2}{4 - r} = 4 \Rightarrow r^2 - 2r + 1 = 16 - 4r \Rightarrow r^2 + 2r - 15 = 0 \Rightarrow (r + 5)(r - 3) = 0 \Rightarrow r = 3$ 或 $r = -5$。<br>
+  　・當 $r = 3$：代入 (2) 得 $a(1) = 2 \Rightarrow a = 2$，原三數為 $2,\ 6,\ 18$。<br>
+  　・當 $r = -5$：代入 (2) 得 $a(9) = 2 \Rightarrow a = \dfrac{2}{9}$，原三數為 $\dfrac{2}{9},\ -\dfrac{10}{9},\ \dfrac{50}{9}$。<br>
+  　（檢驗：$2, 10, 18$ 等差，$2, 10, 50$ 等比；$\dfrac{2}{9}, \dfrac{26}{9}, \dfrac{50}{9}$ 等差，$\dfrac{2}{9}, \dfrac{26}{9}, \dfrac{338}{9}$ 等比，公比 $13$，皆合！）<br>
+  12. (1) $2,\ 6,\ 18,\ 54,\ 162,\ 486$。<br>
+  　(2) $S_6 = \dfrac{2(3^6 - 1)}{3 - 1} = 3^6 - 1 = 729 - 1 = 728$。<br>
+  　(3) $S_n = \dfrac{2(3^n - 1)}{3 - 1} = 3^n - 1 = 2186 \Rightarrow 3^n = 2187 = 3^7 \Rightarrow n = 7$，故 $x = a_7 = 2 \times 3^6 = 1458$。
+</div></details>
+
+<h2>十、重點整理</h2>
+
+<div class="box tip">
+  <span class="label">📋 等差數列 vs. 等比數列　核心對照表</span>
+  <table>
+    <tr>
+      <th>比較項目</th>
+      <th>等差數列（第 6 課）</th>
+      <th>等比數列（本課）</th>
+    </tr>
+    <tr>
+      <td>相鄰兩項關係</td>
+      <td>$a_n - a_{n-1} = d$（公差）</td>
+      <td>$\dfrac{a_n}{a_{n-1}} = r$（公比，$a_n \neq 0,\ r \neq 0$）</td>
+    </tr>
+    <tr>
+      <td>一般項公式</td>
+      <td>$a_n = a_1 + (n-1)d$</td>
+      <td>$a_n = a_1 r^{n-1}$</td>
+    </tr>
+    <tr>
+      <td>任兩項關係</td>
+      <td>$a_n - a_m = (n-m)d$</td>
+      <td>$\dfrac{a_n}{a_m} = r^{n-m}$</td>
+    </tr>
+    <tr>
+      <td>中項公式</td>
+      <td>$b = \dfrac{a + c}{2}$（唯一解）</td>
+      <td>$b^2 = ac \Rightarrow b = \pm\sqrt{ac}$（$a, c$ 須同號，兩解）</td>
+    </tr>
+    <tr>
+      <td>對稱性質（$p+q = s+t$）</td>
+      <td>$a_p + a_q = a_s + a_t$</td>
+      <td>$a_p \cdot a_q = a_s \cdot a_t$</td>
+    </tr>
+    <tr>
+      <td>三數對稱設法</td>
+      <td>$a - d,\ a,\ a + d$</td>
+      <td>$\dfrac{a}{r},\ a,\ ar$</td>
+    </tr>
+    <tr>
+      <td>前 $n$ 項和 $S_n$</td>
+      <td>$\dfrac{n(a_1 + a_n)}{2}$</td>
+      <td>$\dfrac{a_1(1 - r^n)}{1 - r}\ (r \neq 1)$（延伸）</td>
+    </tr>
+  </table>
+  <p style="margin:8px 0 0;"><strong>通往下一課的橋樑：</strong>回頭看看等差數列的一般項 $a_n = a_1 + (n-1)d = dn + (a_1 - d)$，如果把項次 $n$ 換成連續變動的 $x$，它就變成 $y = ax + b$ 的形式，所有點都精準地落在一條直線上——這正是我們下一課<strong>「線型函數及其圖形」</strong>要正式探討的主角！而等比數列 $a_n = a_1 r^{n-1}$ 的倍數曲線，未來也會在高中「指數函數」與你再度相遇。</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_6_等差數列與等差級數.html">← 上一課：等差數列與等差級數</a>
+  <a href="lesson_8_線型函數及其圖形.html">下一課：線型函數及其圖形 →</a>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中一年級｜第 3 課 絕對值與不等式</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">高中一年級</a> › 第 3 課</nav>
+
+<header class="lesson">
+  <div class="tag">高中一年級・第 3 課</div>
+  <h1>絕對值與不等式</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>熟悉不等式的基本性質，能說出每一條性質的理由，特別是「乘以負數要變號」為什麼成立。</li>
+    <li>能解一元一次不等式與聯立不等式，並用區間符號與數線表示解。</li>
+    <li>理解絕對值的代數定義與幾何意義：$|x-a|$ 是 $x$ 到 $a$ 的距離。</li>
+    <li>能用「分段討論」與「距離觀點」解絕對值方程式與不等式，並會檢查答案是否合理。</li>
+    <li>理解三角不等式與算幾不等式，能判斷等號成立的條件，並用算幾不等式求最大值、最小值。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li><strong>第 2 課〈實數與數線〉</strong>：數線上 $A(a)$、$B(b)$ 的距離 $\overline{AB}=|b-a|$，中點 $\dfrac{a+b}2$；$\sqrt{x^2}=|x|$；兩個非負數比大小可以用平方。</li>
+    <li><strong>國一〈一元一次不等式〉</strong>：不等式兩邊同乘以負數，不等號要改變方向。</li>
+    <li><strong>國一〈整數與數線〉</strong>：$|a|=\begin{cases}a,&a\ge0\\-a,&a\lt0\end{cases}$。</li>
+    <li><strong>國二〈乘法公式〉</strong>：$(a-b)^2=a^2-2ab+b^2\ge0$。</li>
+  </ul>
+</div>
+
+<p><strong>這一課在學什麼、為什麼要學？</strong>等式描述「剛好相等」，不等式描述「範圍」：誤差不超過 0.1、成績介於 60 到 100、成本不能超過預算。科學與工程中的「誤差」就是用絕對值不等式寫的，例如「量測值 $x$ 與真實值 $5$ 的誤差小於 $0.1$」寫成 $|x-5|\lt0.1$。這一課從不等式的基本性質出發，學會解一次不等式，接著用上一課的「數線距離」看懂絕對值，然後學習絕對值方程式與不等式，最後學習高中最重要的兩個不等式：三角不等式與算幾不等式，用來判斷範圍與求最大值、最小值。後面的多項式不等式（第 10 課）、圓與直線（第 6 課）都會用到這一課的觀念。</p>
+
+<p><strong>怎麼讀這一課？</strong>每一節都依照同樣的順序：先看動機（為什麼需要這個概念），再看定義與性質，接著看推導（每一步為什麼成立），然後用由淺到深的例題練習。例題的「看詳解」裡，會先寫<strong>想法</strong>，再寫<strong>計算</strong>，最後寫<strong>檢查</strong>。建議你先自己想一想想法，再打開詳解對照，這樣比直接看答案更能學會。</p>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、不等式的基本性質</h2>
+<p><strong>動機。</strong>國中時我們常把不等式當成「畫一條線、標一個範圍」來用。到了高中，要能「證明」一個不等式成立，也要能在只知道範圍、不知道確切數值時，推出另一個量的範圍。這就需要先把不等式的規則建立在一個最基本的事實上，而不是只背「負數要變號」這句口訣。</p>
+<p>先看一個小問題：已知 $a\gt b$，那麼 $-2a$ 和 $-2b$ 哪一個大？取 $a=3,\ b=1$ 代入：$-2a=-6$，$-2b=-2$，所以 $-2a\lt-2b$，大小反過來了。為什麼會這樣？下面的定義告訴我們，所有性質都可以回到一件事：<strong>看差的正負</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義　實數的大小</span>
+  $$a\gt b\iff a-b\gt 0,\qquad a\lt b\iff a-b\lt0.$$
+  也就是說，「比大小」就是「看差的正負」。另外，正數 $\times$ 正數 $=$ 正數，正數 $\times$ 負數 $=$ 負數，負數 $\times$ 負數 $=$ 正數。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼要用「差」來比大小？</span>
+  在數線上，若 $a\gt b$，表示 $a$ 在 $b$ 的右邊。從 $b$ 走到 $a$ 是一段<strong>向右</strong>的位移，位移為正；這段位移的大小就是 $a-b$。所以「$a$ 在右邊」等同於「$a-b$ 是正的」。這個想法和國中學過的「數線上數字越往右越大」完全一致，只是把「往右」換成了「差是正的」，方便之後做代數運算。
+</div>
+
+<div class="box thm">
+  <span class="label">性質　不等式的基本性質</span>
+  <ol>
+    <li><strong>遞移律：</strong>若 $a\gt b$ 且 $b\gt c$，則 $a\gt c$。</li>
+    <li><strong>加法：</strong>若 $a\gt b$，則 $a+c\gt b+c$（同加減一數，方向不變）。</li>
+    <li><strong>乘法：</strong>若 $a\gt b$ 且 $c\gt 0$，則 $ac\gt bc$；若 $a\gt b$ 且 $c\lt0$，則 $ac\lt bc$（乘負數要<strong>變號</strong>）。</li>
+    <li><strong>同向相加：</strong>若 $a\gt b$ 且 $c\gt d$，則 $a+c\gt b+d$。</li>
+    <li><strong>倒數：</strong>若 $a\gt b\gt 0$ 或 $0\gt a\gt b$（同號），則 $\dfrac1a\lt\dfrac1b$。</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">證明一：乘負數為什麼要變號？</span>
+  設 $a\gt b$、$c\lt0$。我們看 $ac$ 與 $bc$ 的差：
+  $$ac-bc=(a-b)\,c.$$
+  其中 $a-b\gt 0$（由假設），$c\lt0$（由假設）。「正 $\times$ 負 $=$ 負」，所以 $ac-bc\lt0$，即 $ac\lt bc$。<br>
+  <strong>直觀解釋：</strong>乘以一個負數，等於先取相反數再放大，相反數會把數線上的左右順序整個翻轉。例如 $3\gt1$，乘以 $-2$ 得到 $-6\lt-2$，左右順序確實翻過來了。
+</div>
+
+<div class="box why">
+  <span class="label">證明二：倒數為什麼要求「同號」？</span>
+  $$\dfrac1a-\dfrac1b=\dfrac{b-a}{ab}.$$
+  假設 $a\gt b$，所以分子 $b-a\lt0$。若 $a,b$ 同號，則 $ab\gt0$，於是整個分式是負的，$\dfrac1a\lt\dfrac1b$。<br>
+  <strong>反例（為什麼不能少同號條件）：</strong>取 $a=2$、$b=-3$，$a\gt b$ 成立，但 $\dfrac12\gt-\dfrac13$，結論反過來了。這時 $ab\lt0$，分式的正負就不能確定。
+</div>
+
+<div class="box why">
+  <span class="label">證明三：加法與同向相加</span>
+  <strong>加法：</strong>$(a+c)-(b+c)=a-b\gt0$，所以 $a+c\gt b+c$。這說明「同加一數」只是把整條數線平移，順序不變。<br>
+  <strong>同向相加：</strong>$(a+c)-(b+d)=(a-b)+(c-d)$，兩個正數相加仍是正數，所以 $a+c\gt b+d$。<br>
+  <strong>注意：</strong>沒有「同向相減」的性質。$(a-c)-(b-d)=(a-b)-(c-d)$，後面那一項的正負不知道，所以不能得到結論。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基本：判斷性質）</span>
+  已知 $a\gt b$，判斷下列敘述是否一定成立：(1) $a-3\gt b-3$　(2) $-2a\lt-2b$　(3) $a^2\gt b^2$　(4) $\dfrac1a\lt\dfrac1b$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>「一定成立」要用性質證明；「不一定」只要舉一個反例。<br>
+    (1) 同減 3，方向不變（性質 2）。<strong>成立</strong>。<br>
+    (2) 同乘 $-2$，是負數，方向改變（性質 3）。<strong>成立</strong>。<br>
+    (3) <strong>不一定</strong>。反例：$a=1\gt b=-2$，但 $a^2=1\lt4=b^2$。平方只有在 $a\gt b\ge0$ 時才保持大小順序，因為負數平方後會變大。<br>
+    (4) <strong>不一定</strong>。反例：$a=2\gt b=-1$，$\dfrac12\gt-1$，不等號方向反了。必須 $a,b$ 同號才成立（見證明二）。<br>
+    <strong>檢查：</strong>每個反例都要代入驗算。(3) 中 $1\lt4$ ✔；(4) 中 $\dfrac12\gt-1$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（進階：範圍的加減）</span>
+  已知 $2\lt x\lt5$，$-3\lt y\lt1$，求 $x+y$ 與 $x-y$ 的範圍。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>$x+y$ 是同向相加，直接用性質 4。$x-y$ 不能直接相減，要先求 $-y$ 的範圍，再同向相加。<br>
+    <strong>計算：</strong><br>
+    $x+y$：$2+(-3)\lt x+y\lt5+1$，即 $-1\lt x+y\lt6$。<br>
+    $-y$：$-3\lt y\lt1$ 每一項同乘 $-1$（負數，要變號），得 $-1\lt-y\lt3$。<br>
+    $x-y=x+(-y)$：$2+(-1)\lt x+(-y)\lt5+3$，即 $1\lt x-y\lt8$。<br>
+    <strong>檢查：</strong>要讓 $x-y$ 最大，就取 $x$ 最大（接近 5）、$y$ 最小（接近 $-3$），得接近 $5-(-3)=8$ ✔；要讓它最小，就取 $x$ 接近 2、$y$ 接近 1，得接近 $2-1=1$ ✔。範圍與端點情況一致。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（逆向：由範圍反推變數）</span>
+  已知 $-2\lt 3x-1\lt5$，求 $x$ 的範圍。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>把中間的 $3x-1$ 當成一個整體，先消去「$-1$」，再消去「$3$」。<br>
+    同加 $1$（性質 2）：$-1\lt3x\lt6$。<br>
+    同除以 $3$（正數，方向不變）：$-\dfrac13\lt x\lt2$。<br>
+    <strong>檢查：</strong>取區間內一點 $x=0$，$3\cdot0-1=-1$，確實在 $(-2,5)$ 內 ✔；取端點外的 $x=2.1$，$3(2.1)-1=5.3\gt5$，不在範圍內 ✔。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（本節）</span>
+  <ul>
+    <li><strong>乘除負數忘記變號。</strong>把 $-4x\gt8$ 寫成 $x\gt-2$ 是錯的，正確要除以 $-4$ 再變號，得 $x\lt-2$。</li>
+    <li><strong>不等式「同向相減」。</strong>由 $2\lt x\lt5$、$-3\lt y\lt1$ 寫出 $2-(-3)\lt x-y\lt5-1$ 是錯的。正確做法：先求 $-y$ 的範圍再相加（見例題 2）。</li>
+    <li><strong>倒數或平方時忘記條件。</strong>$a\gt b$ 不能推出 $\dfrac1a\lt\dfrac1b$，也不能推出 $a^2\gt b^2$，要先確認同號或非負。</li>
+  </ul>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、一元一次不等式與區間</h2>
+<p><strong>動機。</strong>方程式是「找出剛好相等的那個數」，答案通常只有一個或幾個；不等式是「找出一段範圍」，答案通常是一整段實數。因此我們需要一套簡潔的寫法來表示一段範圍，這就是<strong>區間</strong>。</p>
+<p>解一元一次不等式的步驟幾乎和解方程式一樣，唯一要小心的是<strong>乘或除以負數時要變號</strong>。</p>
+
+<div class="box tip">
+  <span class="label">📌 解一元一次不等式的步驟</span>
+  <ol>
+    <li><strong>去分母：</strong>若有分數，同乘分母的最小公倍數。若這個公倍數是正數，方向不變。</li>
+    <li><strong>去括號：</strong>用分配律展開。</li>
+    <li><strong>移項：</strong>把含 $x$ 的項放在一邊、常數放在另一邊。移項就是「同加或同減一數」，方向不變。</li>
+    <li><strong>合併同類項。</strong></li>
+    <li><strong>係數化為 1：</strong>兩邊同除以 $x$ 的係數。係數是負數時，<strong>不等號要變向</strong>。</li>
+  </ol>
+</div>
+
+<div class="box def">
+  <span class="label">定義　區間（設 $a\lt b$）</span>
+  <ul>
+    <li>閉區間 $[a,b]=\{x\mid a\le x\le b\}$；開區間 $(a,b)=\{x\mid a\lt x\lt b\}$。</li>
+    <li>半開區間 $[a,b)=\{x\mid a\le x\lt b\}$，$(a,b]=\{x\mid a\lt x\le b\}$。</li>
+    <li>無窮區間 $[a,\infty)=\{x\mid x\ge a\}$，$(-\infty,b)=\{x\mid x\lt b\}$ 等；全體實數 $\mathbb R=(-\infty,\infty)$。</li>
+  </ul>
+  方括號表示<strong>包含端點</strong>（數線上畫實心點），圓括號表示<strong>不包含端點</strong>（畫空心圈）。$\infty$ 不是一個數，所以旁邊永遠用圓括號。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼 $\infty$ 旁邊要用圓括號？</span>
+  $[a,\infty]$ 的寫法暗示「包含 $\infty$」，但 $\infty$ 不是實數，不能被取到，所以一律用 $(a,\infty)$ 或 $[a,\infty)$。這和「無限長的路走不完」是同一個道理：你可以無限靠近，卻永遠到不了終點。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（基本：一次不等式）</span>
+  解下列不等式，並用區間表示：(1) $3x-5\gt 7x+3$　(2) $\dfrac{x-1}{2}-\dfrac{2x+1}{3}\le1$
+  <details><summary>看詳解</summary><div>
+    <strong>(1) 想法：</strong>把含 $x$ 的項移到左邊，常數移到右邊。<br>
+    移項：$3x-7x\gt 3+5$，合併：$-4x\gt 8$。<br>
+    兩邊同除以 $-4$（負數），<strong>不等號變向</strong>：$x\lt-2$。解為 $(-\infty,-2)$。<br>
+    <strong>檢查：</strong>代 $x=-3$：左邊 $3(-3)-5=-14$，右邊 $7(-3)+3=-18$，$-14\gt-18$ ✔；代 $x=-1$：左 $-8$，右 $-4$，$-8\gt-4$ 不成立，不在解內 ✔。<br><br>
+    <strong>(2) 想法：</strong>先同乘分母的最小公倍數 $6$ 去分母。6 是正數，方向不變。<br>
+    $3(x-1)-2(2x+1)\le6$（每一項都要乘 6，包括 $1$）。<br>
+    去括號：$3x-3-4x-2\le6$，合併：$-x-5\le6$，移項：$-x\le11$。<br>
+    同乘 $-1$ 變號：$x\ge-11$。解為 $[-11,\infty)$。<br>
+    <strong>驗算：</strong>代端點 $x=-11$：$\dfrac{-12}{2}-\dfrac{-21}{3}=-6+7=1\le1$ ✔（端點等號成立，所以要包含）。再代 $x=-12$：$\dfrac{-13}{2}-\dfrac{-23}{3}=-6.5+7.67\approx1.17\gt1$，不在解內 ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（進階：聯立不等式）</span>
+  解聯立不等式 $\begin{cases}2x-1\lt5\\ 3x+2\ge-4\end{cases}$，並寫出所有整數解。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>「聯立」表示兩個都要成立，所以各自解出後取<strong>交集</strong>（數線上重疊的部分）。<br>
+    第一式：$2x\lt6$，$x\lt3$。第二式：$3x\ge-6$，$x\ge-2$。<br>
+    <strong>畫數線：</strong>第一式是 $3$ 的左邊，第二式是 $-2$ 的右邊，重疊處是 $-2$ 到 $3$。<br>
+    交集：$-2\le x\lt3$，即 $[-2,3)$。整數解為 $-2,-1,0,1,2$，共 5 個。<br>
+    <strong>檢查：</strong>代 $x=-2$：$2(-2)-1=-5\lt5$ ✔，$3(-2)+2=-4\ge-4$ ✔（兩式都成立）；代 $x=3$：$2\cdot3-1=5\not\lt5$，不在解內 ✔。
+    <svg width="480" height="70" viewBox="0 0 480 70" role="img" aria-label="數線上 -2 為實心點、3 為空心圈，中間塗色，表示區間 [-2,3)">
+      <line x1="20" y1="35" x2="460" y2="35" stroke="#1f2933" stroke-width="2"/>
+      <polygon points="460,35 450,30 450,40" fill="#1f2933"/>
+      <g font-size="13" text-anchor="middle" fill="#1f2933">
+        <line x1="40" y1="30" x2="40" y2="40" stroke="#1f2933"/><text x="40" y="60">−3</text>
+        <line x1="80" y1="30" x2="80" y2="40" stroke="#1f2933"/><text x="80" y="60">−2</text>
+        <line x1="120" y1="30" x2="120" y2="40" stroke="#1f2933"/><text x="120" y="60">−1</text>
+        <line x1="160" y1="30" x2="160" y2="40" stroke="#1f2933"/><text x="160" y="60">0</text>
+        <line x1="200" y1="30" x2="200" y2="40" stroke="#1f2933"/><text x="200" y="60">1</text>
+        <line x1="240" y1="30" x2="240" y2="40" stroke="#1f2933"/><text x="240" y="60">2</text>
+        <line x1="280" y1="30" x2="280" y2="40" stroke="#1f2933"/><text x="280" y="60">3</text>
+        <line x1="320" y1="30" x2="320" y2="40" stroke="#1f2933"/><text x="320" y="60">4</text>
+        <line x1="360" y1="30" x2="360" y2="40" stroke="#1f2933"/><text x="360" y="60">5</text>
+      </g>
+      <line x1="80" y1="35" x2="280" y2="35" stroke="#c0392b" stroke-width="5"/>
+      <circle cx="80" cy="35" r="6" fill="#c0392b"/>
+      <circle cx="280" cy="35" r="6" fill="#ffffff" stroke="#c0392b" stroke-width="2"/>
+    </svg>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（易錯：分母為負數）</span>
+  解 $\dfrac{x-3}{2}\gt\dfrac{x+1}{-3}$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>分母 $-3$ 是負數，很容易想到「要變號」，但這裡的變號其實不是因為分母，而是因為<strong>不等式兩邊同乘 $6$ 時，我們用的是正數 $6$</strong>，方向本來不會變。負號只是跟著分子走。<br>
+    兩邊同乘 $6$（正數，方向不變）：$3(x-3)\gt 6\cdot\dfrac{x+1}{-3}=-2(x+1)$。<br>
+    去括號：$3x-9\gt-2x-2$，移項：$5x\gt7$，所以 $x\gt\dfrac75$。解為 $\left(\dfrac75,\infty\right)$。<br>
+    <strong>檢查：</strong>取解內 $x=2$：左邊 $\dfrac{-1}{2}=-0.5$，右邊 $\dfrac{3}{-3}=-1$，$-0.5\gt-1$ ✔。取解外 $x=1$：左邊 $\dfrac{-2}{2}=-1$，右邊 $\dfrac{2}{-3}\approx-0.67$，$-1\gt-0.67$ 不成立 ✔。<br>
+    <strong>易錯：</strong>有些同學會先把 $\dfrac{x+1}{-3}$ 改寫成 $-\dfrac{x+1}{3}$，這也對，但要記得負號是整個分式的負號。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　含參數的一次不等式 $ax\gt b$</span>
+  係數 $a$ 的正負未知時，<strong>不能直接除</strong>，要分情況：
+  <ul>
+    <li>$a\gt 0$：$x\gt \dfrac ba$。</li>
+    <li>$a\lt0$：$x\lt\dfrac ba$（變號）。</li>
+    <li>$a=0$：變成 $0\gt b$。若 $b\lt0$，任何實數都是解；若 $b\ge0$，無解。</li>
+  </ul>
+  <div class="box ex">
+    <span class="label">延伸例題</span>
+    若關於 $x$ 的不等式 $(a-1)x\gt a-1$ 的解為 $x\lt1$，求 $a$ 的範圍。
+    <details><summary>看詳解</summary><div>
+      解是「$x\lt1$」，方向與原式的「$\gt$」相反，代表除以 $a-1$ 時變了號，所以 $a-1\lt0$，即 $a\lt1$。<br>
+      檢查：$a\lt1$ 時，兩邊除以負數 $a-1$，得 $x\lt\dfrac{a-1}{a-1}=1$ ✔。
+    </div></details>
+  </div>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（本節）</span>
+  <ul>
+    <li><strong>去分母漏乘。</strong>$\dfrac{x-1}{2}-\dfrac{2x+1}{3}\le1$ 同乘 6 後，每一項都要乘 6，包括右邊的 $1$。只乘前面幾項是最常見的錯誤。</li>
+    <li><strong>移項時忘記變號。</strong>移項是「同加減」，不變號；但把 $-x$ 變成 $x$ 是「同乘 $-1$」，要變號。兩件事不要混在一起。</li>
+    <li><strong>聯立取成並集。</strong>聯立要同時成立，應取交集；寫成「$x\lt3$ 或 $x\ge-2$」會得到整條數線，是錯的。</li>
+    <li><strong>區間端點的括號。</strong>$x\ge-11$ 要寫成 $[-11,\infty)$，端點用方括號；寫成 $(-11,\infty)$ 就把 $-11$ 排除了。</li>
+  </ul>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、絕對值的意義與性質</h2>
+<p><strong>動機。</strong>國中學過「$|a|$ 是 $a$ 到原點的距離」，這個說法完全正確，但還不夠用。上一課又知道 $A(a)$、$B(b)$ 的距離是 $|b-a|$。把這兩件事合起來，就得到這一課最重要的觀點：<strong>絕對值是距離</strong>。</p>
+
+<svg width="560" height="120" viewBox="0 0 560 120" role="img" aria-label="數線上，定點 a=2 與動點 x=-1 之間的距離為 3，記作 |x-2|=3">
+  <line x1="60" y1="50" x2="500" y2="50" stroke="#1f2933" stroke-width="2"/>
+  <polygon points="500,50 490,45 490,55" fill="#1f2933"/>
+  <g font-size="13" text-anchor="middle" fill="#1f2933">
+    <line x1="120" y1="44" x2="120" y2="56" stroke="#1f2933"/><text x="120" y="75">−3</text>
+    <line x1="160" y1="44" x2="160" y2="56" stroke="#1f2933"/><text x="160" y="75">−2</text>
+    <line x1="200" y1="44" x2="200" y2="56" stroke="#1f2933"/><text x="200" y="75">−1</text>
+    <line x1="240" y1="44" x2="240" y2="56" stroke="#1f2933"/><text x="240" y="75">0</text>
+    <line x1="280" y1="44" x2="280" y2="56" stroke="#1f2933"/><text x="280" y="75">1</text>
+    <line x1="320" y1="44" x2="320" y2="56" stroke="#1f2933"/><text x="320" y="75">2</text>
+    <line x1="360" y1="44" x2="360" y2="56" stroke="#1f2933"/><text x="360" y="75">3</text>
+    <line x1="400" y1="44" x2="400" y2="56" stroke="#1f2933"/><text x="400" y="75">4</text>
+    <line x1="440" y1="44" x2="440" y2="56" stroke="#1f2933"/><text x="440" y="75">5</text>
+  </g>
+  <line x1="200" y1="50" x2="312" y2="50" stroke="#c0392b" stroke-width="4"/>
+  <circle cx="200" cy="50" r="6" fill="#c0392b"/>
+  <circle cx="320" cy="50" r="6" fill="#1f2933"/>
+  <text x="260" y="30" font-size="13" text-anchor="middle" fill="#c0392b">距離 3</text>
+  <text x="200" y="100" font-size="13" text-anchor="middle" fill="#c0392b">動點 x = −1</text>
+  <text x="320" y="100" font-size="13" text-anchor="middle" fill="#1f2933">定點 a = 2</text>
+</svg>
+
+<div class="box def">
+  <span class="label">定義　絕對值的兩種觀點</span>
+  <ul>
+    <li><strong>代數定義：</strong>$|x|=\begin{cases}x,&x\ge0\\-x,&x\lt0\end{cases}$，也可以寫成 $|x|=\sqrt{x^2}$。</li>
+    <li><strong>幾何意義：</strong>$|x-a|$ 表示數線上點 $x$ 與點 $a$ 的<strong>距離</strong>。特別地，$|x+3|=|x-(-3)|$ 是 $x$ 到 $-3$ 的距離。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼兩種定義一致？</span>
+  取 $a=0$，幾何意義說 $|x|$ 是 $x$ 到 $0$ 的距離。若 $x\ge0$，點 $x$ 在原點右邊，距離就是 $x-0=x$；若 $x\lt0$，點 $x$ 在原點左邊，距離是 $0-x=-x$（正數）。這正好就是代數定義。<br>
+  再看 $\sqrt{x^2}=|x|$：$\sqrt{\ }$ 的值永遠不是負數。若 $x\ge0$，$\sqrt{x^2}=x$；若 $x\lt0$，$x^2$ 的正平方根是 $-x$。兩種情形都和代數定義相符。
+</div>
+
+<div class="box thm">
+  <span class="label">性質　絕對值的運算</span>
+  對任意實數 $a,b$：
+  <ul>
+    <li>$|a|\ge0$，且 $|a|=0\iff a=0$；$|-a|=|a|$；$-|a|\le a\le|a|$。</li>
+    <li>$|ab|=|a||b|$；$\left|\dfrac ab\right|=\dfrac{|a|}{|b|}\ (b\ne0)$；$|a|^2=a^2$。</li>
+    <li>注意：$|a+b|$ 一般<strong>不等於</strong> $|a|+|b|$（見第六節的三角不等式）。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼 $|ab|=|a||b|$？</span>
+  用 $|x|=\sqrt{x^2}$：$|ab|=\sqrt{a^2b^2}=\sqrt{a^2}\sqrt{b^2}=|a||b|$。（根號可以拆乘法，因為 $a^2,b^2\ge0$，兩個都非負才能拆。）<br>
+  <strong>另一種想法（分情況）：</strong>若 $a,b$ 同號，$ab$ 的符號和 $a,b$ 相同，左右都等於 $|a||b|$；若異號，$ab\lt0$，$|ab|=-ab$，而 $|a||b|=(a)(-b)$ 或 $(-a)(b)$，也等於 $-ab$。兩種分法結果相同。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼 $-|a|\le a\le|a|$？</span>
+  若 $a\ge0$，$|a|=a$，所以 $-|a|=-a\le0\le a=|a|$ 成立，中間的 $a$ 在 $-a$ 與 $a$ 之間。若 $a\lt0$，$|a|=-a$，於是 $-|a|=a$，而 $|a|=-a\gt0\gt a$，中間的 $a$ 同樣在兩者之間。這個式子之後會用來證明三角不等式。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（基本：去絕對值）</span>
+  化簡 $|\pi-4|+|\pi-3|$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>去絕對值的關鍵是「判斷裡面的正負」。要判斷 $\pi-4$ 與 $\pi-3$ 的正負，只要知道 $\pi$ 大約是 $3.14$。<br>
+    <strong>計算：</strong>$\pi-4\approx-0.86\lt0$，所以 $|\pi-4|=-(\pi-4)=4-\pi$；$\pi-3\approx0.14\gt0$，所以 $|\pi-3|=\pi-3$。<br>
+    相加：$(4-\pi)+(\pi-3)=1$。<br>
+    <strong>幾何看法：</strong>$\pi$ 在 3 與 4 之間，它到 3 的距離加上到 4 的距離，恰好是 3 到 4 的長度 $1$。<br>
+    <strong>檢查：</strong>把 $\pi$ 換成 $3.5$（也在 3 與 4 之間），$|3.5-4|+|3.5-3|=0.5+0.5=1$ ✔，結果與 $\pi$ 無關，確認了幾何的想法。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（應用：兩個絕對值相減）</span>
+  化簡 $f(x)=|x-1|-|x-4|$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>分界點是 $x=1$ 與 $x=4$，數線被切成三段，每段內兩個絕對值裡面的正負固定。<br>
+    <strong>計算：</strong><br>
+    (i) $x\lt1$：$x-1\lt0$，$x-4\lt0$。$f(x)=-(x-1)+(x-4)=-3$。<br>
+    (ii) $1\le x\le4$：$x-1\ge0$，$x-4\le0$。這時 $|x-1|=x-1$，而 $|x-4|=-(x-4)=4-x$，所以 $f(x)=(x-1)-(4-x)=2x-5$。<br>
+    (iii) $x\gt4$：兩者皆正。$f(x)=(x-1)-(x-4)=3$。<br>
+    <strong>檢查：</strong>取 $x=2.5$（第二段）：$|1.5|-|-1.5|=0$，而 $2(2.5)-5=0$ ✔；取 $x=0$（第一段）：$|-1|-|-4|=1-4=-3$ ✔；取 $x=6$（第三段）：$5-2=3$ ✔。<br>
+    <strong>幾何解釋：</strong>$f(x)$ 是「到 1 的距離」減去「到 4 的距離」。在 $x\lt1$ 時，點 $x$ 離 1 比離 4 近 3 個單位，差恆為 $-3$；$x\gt4$ 時離 4 比離 1 近，差恆為 $3$；中間逐步變化。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（進階：分段與最小值）</span>
+  化簡 $f(x)=|x+2|+|x-3|$，分別在 (1) $-2\le x\le3$　(2) $x\gt 3$　(3) $x\lt-2$ 的情形。並求 $f(x)$ 的最小值。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>絕對值裡面變號的地方（$x=-2$、$x=3$）稱為<strong>分界點</strong>，把數線切成幾段，每段內正負固定，就能拿掉絕對值。<br>
+    (1) $-2\le x\le3$：$x+2\ge0$，$x-3\le0$，所以 $|x-3|=3-x$。$f(x)=(x+2)+(3-x)=5$。<br>
+    (2) $x\gt 3$：兩者皆正。$f(x)=(x+2)+(x-3)=2x-1$。<br>
+    (3) $x\lt-2$：兩者皆負。$f(x)=-(x+2)-(x-3)=-2x+1$。<br>
+    <strong>檢查：</strong>代 $x=4$：$|6|+|1|=7$，$2(4)-1=7$ ✔；代 $x=-3$：$|-1|+|-6|=7$，$-2(-3)+1=7$ ✔；代 $x=0$：$2+3=5$ ✔。<br>
+    <strong>最小值：</strong>三段中只有 (1) 的值是常數 5，(2)(3) 都在端點外變大（$x\gt3$ 時 $2x-1\gt5$，$x\lt-2$ 時 $-2x+1\gt5$）。所以最小值為 $5$，在 $-2\le x\le3$ 時取得。
+    <svg width="560" height="120" viewBox="0 0 560 120" role="img" aria-label="距離和：-2 與 3 為兩定點，兩點之間的距離和恆為 5，兩點外側距離和變大">
+      <line x1="40" y1="55" x2="520" y2="55" stroke="#1f2933" stroke-width="2"/>
+      <polygon points="520,55 510,50 510,60" fill="#1f2933"/>
+      <g font-size="13" text-anchor="middle" fill="#1f2933">
+        <line x1="80" y1="49" x2="80" y2="61" stroke="#1f2933"/><text x="80" y="80">−4</text>
+        <line x1="120" y1="49" x2="120" y2="61" stroke="#1f2933"/><text x="120" y="80">−3</text>
+        <line x1="160" y1="49" x2="160" y2="61" stroke="#1f2933"/><text x="160" y="80">−2</text>
+        <line x1="200" y1="49" x2="200" y2="61" stroke="#1f2933"/><text x="200" y="80">−1</text>
+        <line x1="240" y1="49" x2="240" y2="61" stroke="#1f2933"/><text x="240" y="80">0</text>
+        <line x1="280" y1="49" x2="280" y2="61" stroke="#1f2933"/><text x="280" y="80">1</text>
+        <line x1="320" y1="49" x2="320" y2="61" stroke="#1f2933"/><text x="320" y="80">2</text>
+        <line x1="360" y1="49" x2="360" y2="61" stroke="#1f2933"/><text x="360" y="80">3</text>
+        <line x1="400" y1="49" x2="400" y2="61" stroke="#1f2933"/><text x="400" y="80">4</text>
+        <line x1="440" y1="49" x2="440" y2="61" stroke="#1f2933"/><text x="440" y="80">5</text>
+      </g>
+      <line x1="160" y1="55" x2="360" y2="55" stroke="#2f5d8a" stroke-width="5"/>
+      <circle cx="160" cy="55" r="6" fill="#2f5d8a"/>
+      <circle cx="360" cy="55" r="6" fill="#2f5d8a"/>
+      <text x="260" y="32" font-size="13" text-anchor="middle" fill="#2f5d8a">兩點之間：距離和 = 5</text>
+      <text x="500" y="32" font-size="13" text-anchor="middle" fill="#c0392b">外側：距離和變大</text>
+    </svg>
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（本節）</span>
+  <ul>
+    <li><strong>去絕對值沒有先判斷正負。</strong>直接寫 $|\pi-4|=\pi-4$ 是錯的。一定要先判斷裡面的數是正還是負，再決定要不要加負號。</li>
+    <li><strong>$|x+3|$ 看成到 $3$ 的距離。</strong>$|x+3|=|x-(-3)|$ 是到 $-3$ 的距離。這個符號的翻轉是最常見的錯誤。</li>
+    <li><strong>分段後忘記檢查範圍。</strong>例題 9 中分段後，每段的表達式只在該段內成立，不能拿到別段去用。</li>
+    <li><strong>分界點漏掉。</strong>有兩個絕對值，就有兩個分界點，數線要切成三段，而不是兩段。</li>
+  </ul>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、絕對值方程式</h2>
+<p><strong>動機。</strong>方程式 $|x-a|=r$ 的意思是「數線上到點 $a$ 的距離恰為 $r$ 的點」。在數線上，這樣的點只可能在 $a$ 的左右兩側各一個，所以答案是 $x=a\pm r$。這個幾何圖像比死背公式更不容易出錯。</p>
+
+<div class="box thm">
+  <span class="label">性質　基本型</span>
+  設 $r$ 是實數：
+  <ul>
+    <li>$r\gt 0$ 時，$|x-a|=r\iff x=a+r$ 或 $x=a-r$（到 $a$ 距離為 $r$ 的點，左右各一個）。</li>
+    <li>$r=0$ 時，$x=a$；$r\lt0$ 時無解（距離不會是負的）。</li>
+    <li>$|A|=|B|\iff A=B$ 或 $A=-B$。</li>
+  </ul>
+  當右邊含有 $x$ 時（例如 $|x-1|=2x+1$），就要用<strong>分段討論</strong>，並檢查解是否落在該段範圍內。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼 $|A|=|B|\iff A=B$ 或 $A=-B$？</span>
+  因為兩邊都非負，可以平方而不改變解：$|A|=|B|\iff |A|^2=|B|^2\iff A^2=B^2$。再移項分解：$A^2-B^2=(A-B)(A+B)=0$。所以 $A-B=0$ 或 $A+B=0$，也就是 $A=B$ 或 $A=-B$。<br>
+  <strong>同樣的道理：</strong>$|A|=r\ (r\ge0)\iff A^2=r^2\iff A=\pm r$。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（基本：右邊是常數或含 $x$）</span>
+  解：(1) $|2x-3|=5$　(2) $|x-1|=2x+1$
+  <details><summary>看詳解</summary><div>
+    <strong>(1) 想法：</strong>右邊 $5$ 是正數，直接拆成兩式。<br>
+    $2x-3=5$ 或 $2x-3=-5$，得 $x=4$ 或 $x=-1$。<br>
+    <strong>檢查：</strong>$|2(4)-3|=5$ ✔；$|2(-1)-3|=|-5|=5$ ✔。<br><br>
+    <strong>(2) 想法：</strong>右邊含 $x$，不能直接拆成 $x-1=\pm(2x+1)$ 就算完，因為拆開的每一式只在某些 $x$ 範圍內才和原式相同。所以要用分界點 $x=1$ 分段。<br>
+    ① $x\ge1$：$|x-1|=x-1$，方程式變成 $x-1=2x+1$，得 $x=-2$。但 $-2$ 不滿足 $x\ge1$，<strong>不合</strong>，捨去。<br>
+    ② $x\lt1$：$|x-1|=1-x$，方程式變成 $1-x=2x+1$，得 $x=0$，滿足 $x\lt1$ ✔。<br>
+    故 $x=0$。<br>
+    <strong>驗算：</strong>$|0-1|=1$，$2\cdot0+1=1$，兩邊相等 ✔。<br>
+    <strong>另解：</strong>右邊必須 $\ge0$，即 $x\ge-\dfrac12$。再解 $x-1=\pm(2x+1)$ 得 $x=-2$ 或 $x=0$，只留 $x\ge-\dfrac12$ 的 $x=0$。兩種方法結果相同。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（進階：兩個絕對值相加）</span>
+  解 $|x-1|+|x+2|=5$。
+  <details><summary>看詳解</summary><div>
+    <strong>方法一（距離觀點）：</strong>$|x-1|+|x+2|$ 是 $x$ 到 $1$ 與到 $-2$ 的距離和。兩點相距 $3$。若 $x$ 在兩點之間，距離和恆為 $3$，不可能是 $5$，所以 $x$ 必須在外側。外側每往外走 1 個單位，距離和就多 2（因為「離開的那一端」多走 1，另一端也要多走 1）。多出的 $5-3=2$，所以要往外走 $1$ 個單位。<br>
+    右側：$x=1+1=2$。左側：$x=-2-1=-3$。<br>
+    <strong>方法二（分段討論）：</strong>分界點 $-2$、$1$，數線切成三段。<br>
+    ① $x\ge1$：$(x-1)+(x+2)=5$，$2x+1=5$，$x=2$ ✔（$2\ge1$）。<br>
+    ② $-2\le x\lt1$：$(1-x)+(x+2)=3\ne5$，無解。<br>
+    ③ $x\lt-2$：$(1-x)-(x+2)=5$，$-2x-1=5$，$x=-3$ ✔（$-3\lt-2$）。<br>
+    故 $x=2$ 或 $x=-3$。<br>
+    <strong>檢查：</strong>代 $x=2$：$|1|+|4|=5$ ✔；代 $x=-3$：$|-4|+|-1|=5$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（應用：兩邊都是絕對值）</span>
+  解 $|x-2|=|2x+1|$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>兩邊都是絕對值，用性質 $|A|=|B|\iff A=B$ 或 $A=-B$，不必分段。<br>
+    情形一：$x-2=2x+1$，得 $x=-3$。<br>
+    情形二：$x-2=-(2x+1)=-2x-1$，得 $3x=1$，$x=\dfrac13$。<br>
+    <strong>檢查：</strong>$x=-3$：$|-5|=5$，$|-5|=5$ ✔。$x=\dfrac13$：$\left|\dfrac13-2\right|=\dfrac53$，$\left|\dfrac23+1\right|=\dfrac53$ ✔。<br>
+    <strong>易錯：</strong>只寫「$x-2=2x+1$」就漏掉了另一個解；另一種錯誤是把兩邊直接去掉絕對值、保留 $x-2=-(2x+1)$ 的正號位置寫錯。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（逆向：由解反推參數）</span>
+  已知方程式 $|x-a|=3$ 的兩個解之和為 $4$，求實數 $a$，並求出兩個解。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先把解用 $a$ 表示。由基本型，$x=a\pm3$。<br>
+    兩解之和：$(a+3)+(a-3)=2a$。<br>
+    由題意 $2a=4$，得 $a=2$。此時兩解為 $5$ 與 $-1$。<br>
+    <strong>檢查：</strong>$|5-2|=3$ ✔，$|-1-2|=3$ ✔；兩解之和 $5+(-1)=4$ ✔。<br>
+    <strong>想想看：</strong>這題的幾何意義是什麼？兩個解關於點 $a$ 對稱，所以它們的平均就是 $a$，而平均是 $\dfrac42=2$，正好是 $a$。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（本節）</span>
+  <ul>
+    <li><strong>$|x-a|=r$ 沒有檢查 $r\ge0$。</strong>$|x-3|=-2$ 沒有解，不能寫成 $x=3\pm(-2)$ 再相信它。</li>
+    <li><strong>分段後沒有檢驗範圍。</strong>例題 10(2) 中 $x=-2$ 代入 $x-1=2x+1$ 雖然解得出來，但不滿足 $x\ge1$，必須捨去。</li>
+    <li><strong>$|A|=|B|$ 只取一種。</strong>要取 $A=B$ 與 $A=-B$ 兩種情形，漏掉任何一種都會少解。</li>
+    <li><strong>右邊是 $x$ 的式子卻直接拆開。</strong>例如 $|x-1|=2x+1$ 不能直接寫成 $x-1=\pm(2x+1)$ 就停，還是要用分段或取「右邊 $\ge0$」來篩選。</li>
+  </ul>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、絕對值不等式</h2>
+<p><strong>動機。</strong>「誤差小於 3」寫成 $|x-2|\lt3$：它表示 $x$ 到 $2$ 的距離小於 3，也就是 $x$ 落在以 $2$ 為中心、半徑 $3$ 的範圍內。反過來，$|x-2|\gt 3$ 表示 $x$ 離 $2$ 超過 $3$，在範圍外面。<strong>把絕對值不等式想成「在某點附近」或「離某點遠」，就能不用死背公式。</strong></p>
+
+<svg width="480" height="150" viewBox="0 0 480 150" role="img" aria-label="上方數線：|x-2|小於3，解為-1到5之間的開區間；下方數線：|x-2|大於3，解為小於-1或大於5">
+  <g font-size="13" text-anchor="middle" fill="#1f2933">
+    <line x1="20" y1="40" x2="460" y2="40" stroke="#1f2933" stroke-width="2"/>
+    <polygon points="460,40 450,35 450,45" fill="#1f2933"/>
+    <line x1="20" y1="115" x2="460" y2="115" stroke="#1f2933" stroke-width="2"/>
+    <polygon points="460,115 450,110 450,120" fill="#1f2933"/>
+    <line x1="40" y1="35" x2="40" y2="45" stroke="#1f2933"/><line x1="40" y1="110" x2="40" y2="120" stroke="#1f2933"/><text x="40" y="140">−3</text>
+    <line x1="120" y1="35" x2="120" y2="45" stroke="#1f2933"/><line x1="120" y1="110" x2="120" y2="120" stroke="#1f2933"/><text x="120" y="140">−1</text>
+    <line x1="160" y1="35" x2="160" y2="45" stroke="#1f2933"/><line x1="160" y1="110" x2="160" y2="120" stroke="#1f2933"/><text x="160" y="140">0</text>
+    <line x1="240" y1="35" x2="240" y2="45" stroke="#1f2933"/><line x1="240" y1="110" x2="240" y2="120" stroke="#1f2933"/><text x="240" y="140">2</text>
+    <line x1="360" y1="35" x2="360" y2="45" stroke="#1f2933"/><line x1="360" y1="110" x2="360" y2="120" stroke="#1f2933"/><text x="360" y="140">5</text>
+    <line x1="440" y1="35" x2="440" y2="45" stroke="#1f2933"/><line x1="440" y1="110" x2="440" y2="120" stroke="#1f2933"/><text x="440" y="140">7</text>
+    <text x="120" y="62">−1</text><text x="240" y="62">2</text><text x="360" y="62">5</text>
+  </g>
+  <line x1="120" y1="40" x2="360" y2="40" stroke="#c0392b" stroke-width="5"/>
+  <circle cx="120" cy="40" r="6" fill="#ffffff" stroke="#c0392b" stroke-width="2"/>
+  <circle cx="360" cy="40" r="6" fill="#ffffff" stroke="#c0392b" stroke-width="2"/>
+  <text x="180" y="22" font-size="12" text-anchor="middle" fill="#2f5d8a">距離 3</text>
+  <text x="300" y="22" font-size="12" text-anchor="middle" fill="#2f5d8a">距離 3</text>
+  <text x="400" y="22" font-size="13" text-anchor="start" fill="#1f2933">|x−2| &lt; 3</text>
+  <line x1="20" y1="115" x2="120" y2="115" stroke="#c0392b" stroke-width="5"/>
+  <line x1="360" y1="115" x2="455" y2="115" stroke="#c0392b" stroke-width="5"/>
+  <circle cx="120" cy="115" r="6" fill="#ffffff" stroke="#c0392b" stroke-width="2"/>
+  <circle cx="360" cy="115" r="6" fill="#ffffff" stroke="#c0392b" stroke-width="2"/>
+  <text x="240" y="98" font-size="13" text-anchor="middle" fill="#1f2933">|x−2| &gt; 3</text>
+</svg>
+
+<div class="box thm">
+  <span class="label">性質　絕對值不等式（$r\gt 0$）</span>
+  $$|x-a|\lt r\iff a-r\lt x\lt a+r,\qquad |x-a|\gt r\iff x\lt a-r\ \text{或}\ x\gt a+r.$$
+  把 $\lt$ 換成 $\le$、$\gt $ 換成 $\ge$，就是包含端點。更一般地，$|A|\lt r\iff -r\lt A\lt r$；$|A|\gt r\iff A\lt-r$ 或 $A\gt r$。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼？（代數證明）</span>
+  以 $|A|\lt r$ 為例，分兩種情形：$A\ge0$ 時，$|A|=A\lt r$，得 $0\le A\lt r$；$A\lt0$ 時，$|A|=-A\lt r$，得 $-r\lt A\lt0$。兩種情形合起來就是 $-r\lt A\lt r$。<br>
+  <strong>$|A|\gt r$ 的證明：</strong>$A\ge0$ 時 $A\gt r$；$A\lt0$ 時 $-A\gt r$，即 $A\lt-r$。合起來是「$A\gt r$ 或 $A\lt-r$」。<br>
+  <strong>幾何解釋：</strong>$|x-a|\lt r$ 是「$x$ 離 $a$ 近」，所以 $x$ 在 $a$ 的兩側各 $r$ 以內，形成夾在中間的一段；$|x-a|\gt r$ 是「$x$ 離 $a$ 遠」，所以 $x$ 在外側，形成兩段。<br>
+  <strong>注意：</strong>「小於」得到的是一段「<strong>且</strong>」（夾在中間，同時滿足兩個不等式）；「大於」得到的是兩段「<strong>或</strong>」（往兩邊跑，滿足其中一個即可）。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14（基本：一般型）</span>
+  解：(1) $|2x-1|\le5$　(2) $|x+3|\gt 2$
+  <details><summary>看詳解</summary><div>
+    <strong>(1) 想法：</strong>形如 $|A|\le r$，用 $-r\le A\le r$ 拆成一組聯立。<br>
+    $-5\le2x-1\le5$。三邊同加 1：$-4\le2x\le6$。三邊同除以 2（正數）：$-2\le x\le3$，即 $[-2,3]$。<br>
+    <strong>檢查：</strong>代 $x=-2$：$|-5|=5$，等號成立 ✔；代 $x=3$：$|5|=5$ ✔；代 $x=4$：$|7|=7\gt5$，不在解內 ✔。<br><br>
+    <strong>(2) 想法：</strong>形如 $|A|\gt r$，要拆成兩段「或」。<br>
+    $x+3\gt 2$ 或 $x+3\lt-2$，得 $x\gt-1$ 或 $x\lt-5$。解為 $(-\infty,-5)\cup(-1,\infty)$。<br>
+    <strong>幾何檢查：</strong>$x$ 到 $-3$ 的距離大於 2，所以 $x$ 在 $-3\pm2$（即 $-5$ 與 $-1$）的外側 ✔。<br>
+    <strong>檢查：</strong>代 $x=0$：$|3|=3\gt2$ ✔（在解內）；代 $x=-3$：$|0|=0\not\gt2$ ✔（在解外）。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15（基本：係數不是 1）</span>
+  解 $|3x-2|\lt4$，並說明它的解區間長度。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>形如 $|A|\lt r$，拆成 $-4\lt3x-2\lt4$。<br>
+    三邊同加 2：$-2\lt3x\lt6$。三邊同除以 3（正數，方向不變）：$-\dfrac23\lt x\lt2$。解為 $\left(-\dfrac23,2\right)$。<br>
+    <strong>區間長度：</strong>$2-\left(-\dfrac23\right)=\dfrac83$。由距離觀點，中心是 $\dfrac{-\frac23+2}{2}=\dfrac23$，半徑是 $\dfrac43$，長度為 $2\cdot\dfrac43=\dfrac83$ ✔。<br>
+    <strong>檢查：</strong>代 $x=0$：$|-2|=2\lt4$ ✔；代 $x=2.1$：$|4.3|\gt4$，不在解內 ✔。<br>
+    <strong>易錯：</strong>係數 $3$ 不能忘記除以它。若只除以 $3$ 之前的部分而忘了右邊的 $4$ 與 $2$，會得到錯誤的區間。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 16（進階：一大一小的雙邊型）</span>
+  解 $1\lt|x-2|\le4$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>同時有「大於」與「小於等於」，就拆成兩個不等式取<strong>交集</strong>，再把結果合併。<br>
+    (a) $|x-2|\le4$：$-4\le x-2\le4$，得 $-2\le x\le6$。<br>
+    (b) $|x-2|\gt1$：$x-2\gt1$ 或 $x-2\lt-1$，得 $x\gt3$ 或 $x\lt1$。<br>
+    交集：$[-2,6]$ 與 $(-\infty,1)\cup(3,\infty)$ 取交集，得 $[-2,1)\cup(3,6]$。<br>
+    <strong>幾何說明：</strong>到 2 的距離介於 1 與 4 之間（不含 1，含 4），像一個「去掉中間的環」。<br>
+    <strong>檢查：</strong>代 $x=0$：$|-2|=2$，在 $(1,4]$ 內 ✔；代 $x=1$：$|-1|=1$，不大於 1，不在解內 ✔；代 $x=3.5$：$|1.5|=1.5$ ✔；代 $x=-2$：$|-4|=4$，等號成立 ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 17（逆向：由解反推參數）</span>
+  若不等式 $|x-a|\lt b$ 的解為 $-1\lt x\lt5$，求 $a,b$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>$|x-a|\lt b$ 的解是以 $a$ 為中心、半徑 $b$ 的區間，即 $(a-b,a+b)$。所以 $a$ 是區間中點、$b$ 是半長。<br>
+    $a=\dfrac{-1+5}2=2$，$b=\dfrac{5-(-1)}2=3$。<br>
+    <strong>檢查：</strong>代回去：$|x-2|\lt3$ 的解為 $-1\lt x\lt5$ ✔。<br>
+    <strong>想想看：</strong>如果題目給的是 $|x-a|\gt b$ 的解 $-1\lt x\lt5$，還能不能這樣做？答案是不能，因為「大於」的解是外側兩段，不是中間一段。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 18（挑戰：距離和型）</span>
+  解 $|x-1|+|x+2|\lt5$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>由例題 11，距離和等於 5 的點是 $x=-3$ 與 $x=2$；兩點之間的距離和恆為 3，越往外越大。所以解應該是 $-3\lt x\lt2$。<br>
+    <strong>分段驗證：</strong><br>
+    $x\ge1$：$2x+1\lt5$，$x\lt2$，得 $1\le x\lt2$。<br>
+    $-2\le x\lt1$：$3\lt5$ 恆成立，整段都是解。<br>
+    $x\lt-2$：$-2x-1\lt5$，$x\gt-3$，得 $-3\lt x\lt-2$。<br>
+    合併得 $-3\lt x\lt2$ ✔。<br>
+    <strong>檢查：</strong>代 $x=0$：$1+2=3\lt5$ ✔；代 $x=-3$：$4+1=5$，等號不成立，所以不包含 ✔；代 $x=2$：$1+4=5$，不包含 ✔。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（本節）</span>
+  <ul>
+    <li><strong>$|x-a|\gt r$ 寫成連寫的一段。</strong>寫成 $a-r\gt x\gt a+r$ 是錯的，這個式子沒有任何 $x$ 滿足（左邊比右邊大）。正確是「$x\lt a-r$ <strong>或</strong> $x\gt a+r$」，兩段不能連寫。</li>
+    <li><strong>$|x-a|\lt r$ 寫成「或」。</strong>小於是夾在中間，要「且」。把它寫成 $x\lt a-r$ 或 $x\gt a+r$ 就完全反了。</li>
+    <li><strong>係數 $a$ 是負數時忘記變號。</strong>解 $|-2x+1|\lt3$ 時，拆成 $-3\lt-2x+1\lt3$ 後，若要除以 $-2$，不等號要變向。</li>
+    <li><strong>距離和型寫成「在兩點之間」。</strong>$|x-1|+|x+2|\lt5$ 的解不是「$1$ 與 $-2$ 之間」，而是比 $-3$ 與 $2$ 之間更大的那一段（見例題 18）。</li>
+  </ul>
+</div>
+
+<p><strong>本節小結。</strong>絕對值不等式的關鍵是「距離」：$|x-a|\lt r$ 是「離 $a$ 近」，解是夾在中間的一段；$|x-a|\gt r$ 是「離 $a$ 遠」，解在外側的兩段。能用距離想清楚，就很少會把「且」和「或」寫反。遇到兩個絕對值相加時，分界點與距離和的觀點常常比硬拆更快。</p>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、三角不等式與算幾不等式</h2>
+<p><strong>動機。</strong>前面提過 $|a+b|$ 一般不等於 $|a|+|b|$，例如 $|3+(-5)|=2$，但 $|3|+|-5|=8$。那兩者之間有沒有固定的大小關係？還有，當題目只給範圍、不給具體值，要求某個式子的最大或最小值時，該用什麼工具？這一節回答這兩個問題。</p>
+
+<div class="box thm">
+  <span class="label">定理　三角不等式</span>
+  對任意實數 $a,b$：$$|a+b|\le|a|+|b|,$$ 等號成立 $\iff ab\ge0$（同號或有一個是 0）。另有 $\big||a|-|b|\big|\le|a-b|$。
+</div>
+
+<div class="box why">
+  <span class="label">證明（第一式）</span>
+  兩邊都非負，可以用平方比較（第 2 課的方法）。計算兩邊平方的差：
+  $$(|a|+|b|)^2-|a+b|^2=(a^2+2|a||b|+b^2)-(a^2+2ab+b^2)=2(|ab|-ab).$$
+  因為 $|ab|\ge ab$（由 $-|x|\le x$，取 $x=ab$），所以上式 $\ge0$，即 $(|a|+|b|)^2\ge|a+b|^2$。兩邊都非負，開根號得 $|a|+|b|\ge|a+b|$。<br>
+  <strong>等號條件：</strong>等號成立 $\iff |ab|=ab\iff ab\ge0$。
+</div>
+
+<div class="box why">
+  <span class="label">證明（第二式）與直觀</span>
+  由第一式，$|a|=|(a-b)+b|\le|a-b|+|b|$，移項得 $|a|-|b|\le|a-b|$。把 $a,b$ 對調，得 $|b|-|a|\le|a-b|$。兩式合起來：$\big||a|-|b|\big|\le|a-b|$。<br>
+  <strong>直觀：</strong>往同一方向走，總位移等於總路程；方向相反時會互相抵消，位移就比路程短。叫「三角」不等式，是因為在平面上它對應「三角形兩邊之和大於第三邊」。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 19（應用：估計範圍）</span>
+  已知 $|x|\le2$，$|y|\le3$，求 $|x+2y|$ 的最大值，並說明等號成立的條件。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>要估計 $|x+2y|$ 的上界，直接用三角不等式把它拆開。<br>
+    $|x+2y|\le|x|+|2y|=|x|+2|y|\le2+2\cdot3=8$。<br>
+    <strong>等號條件：</strong>第一個 $\le$ 要 $x$ 與 $2y$ 同號（或有 0）；第二個 $\le$ 要 $|x|=2$、$|y|=3$。取 $x=2$、$y=3$：$x+2y=8$，確實取到 8 ✔。<br>
+    <strong>答案：</strong>最大值為 $8$。（同理，取 $x=-2$、$y=-3$ 時 $|x+2y|=8$，所以它的最大值 $8$ 同時在兩組點取得。）<br>
+    <strong>檢查：</strong>試 $x=1$、$y=-1$：$|1-2|=1\le8$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 20（逆向：由等號條件判斷符號）</span>
+  若 $|a+b|=|a|+|b|$，判斷 $ab$ 的正負。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>三角不等式的等號條件是 $ab\ge0$。題目給的正是等號成立，所以反過來推出 $ab\ge0$。<br>
+    <strong>推導：</strong>由證明中的 $(|a|+|b|)^2-|a+b|^2=2(|ab|-ab)$，等號成立表示 $|ab|-ab=0$，即 $|ab|=ab$，所以 $ab\ge0$。<br>
+    <strong>檢查：</strong>取 $a=2$、$b=3$：$|5|=5=2+3$ ✔，$ab=6\gt0$ ✔。取 $a=2$、$b=-3$：$|-1|=1\ne5$，等號不成立，且 $ab\lt0$，與推論一致 ✔。
+  </div></details>
+</div>
+
+<p>再看另一個問題：周長固定為 20 的長方形，什麼時候面積最大？試幾個：$1\times9=9$、$3\times7=21$、$4\times6=24$、$5\times5=25$。看起來正方形最大。這背後就是算幾不等式。</p>
+
+<div class="box thm">
+  <span class="label">定理　算幾不等式（算術平均數 $\ge$ 幾何平均數）</span>
+  若 $a,b\ge0$，則 $$\frac{a+b}{2}\ge\sqrt{ab},$$ 等號成立 $\iff a=b$。等價的寫法：$a+b\ge2\sqrt{ab}$，或 $ab\le\left(\dfrac{a+b}{2}\right)^2$。
+</div>
+
+<div class="box why">
+  <span class="label">證明與幾何意義</span>
+  <strong>代數證明：</strong>因為 $a,b\ge0$，所以 $\sqrt a,\sqrt b$ 有意義。計算：
+  $$\dfrac{a+b}2-\sqrt{ab}=\dfrac{(\sqrt a)^2-2\sqrt a\sqrt b+(\sqrt b)^2}{2}=\dfrac{(\sqrt a-\sqrt b)^2}{2}\ge0.$$
+  等號成立 $\iff\sqrt a=\sqrt b\iff a=b$。<br>
+  <strong>為什麼一定要 $a,b\ge0$？</strong>若 $a=-2$、$b=-8$，左邊 $\dfrac{a+b}2=-5$，右邊 $\sqrt{ab}=\sqrt{16}=4$，$-5\ge4$ 不成立。根號要求 $ab\ge0$，而「平均」的大小關係只在非負數中才有意義。<br>
+  <strong>幾何意義：</strong>在直徑 $\overline{AB}$ 上取點 $D$，使 $\overline{AD}=a$、$\overline{DB}=b$，在 $D$ 作垂線交半圓於 $C$。由國三〈相似形〉的母子相似，$\overline{CD}^2=\overline{AD}\cdot\overline{DB}=ab$，所以 $\overline{CD}=\sqrt{ab}$；而半徑是 $\dfrac{a+b}2$。垂線段不會比半徑長，所以 $\sqrt{ab}\le\dfrac{a+b}2$；只有 $D$ 在圓心（$a=b$）時兩者相等。
+  <svg width="380" height="230" viewBox="0 0 380 230" role="img" aria-label="算幾不等式的幾何意義：直徑AB上一點D分成a=4與b=1，D上方垂線段CD長為根號ab=2，半徑為(a+b)/2=2.5">
+    <path d="M40,200 A150,150 0 0,1 340,200" fill="none" stroke="#2f5d8a" stroke-width="2"/>
+    <line x1="40" y1="200" x2="340" y2="200" stroke="#1f2933" stroke-width="2"/>
+    <line x1="280" y1="200" x2="280" y2="80" stroke="#c0392b" stroke-width="2.5"/>
+    <line x1="190" y1="200" x2="190" y2="50" stroke="#2f5d8a" stroke-width="2" stroke-dasharray="6,4"/>
+    <circle cx="40" cy="200" r="3.5" fill="#1f2933"/><circle cx="340" cy="200" r="3.5" fill="#1f2933"/>
+    <circle cx="280" cy="200" r="3.5" fill="#1f2933"/><circle cx="280" cy="80" r="3.5" fill="#c0392b"/>
+    <circle cx="190" cy="200" r="3.5" fill="#2f5d8a"/>
+    <g font-size="14" fill="#1f2933" text-anchor="middle">
+      <text x="30" y="218">A</text><text x="350" y="218">B</text><text x="280" y="218">D</text><text x="190" y="218">O</text>
+      <text x="288" y="72">C</text>
+      <text x="115" y="192">a</text><text x="310" y="192">b</text>
+    </g>
+    <text x="286" y="145" font-size="14" fill="#c0392b">√(ab)</text>
+    <text x="96" y="120" font-size="14" fill="#2f5d8a">(a+b)/2</text>
+  </svg>
+  （圖中 $a=4$、$b=1$：半徑 $\dfrac{5}{2}=2.5$，$\overline{CD}=\sqrt{4}=2$，確實 $2\lt2.5$。）
+</div>
+
+<div class="box thm">
+  <span class="label">小技巧　用算幾不等式求極值的口訣：「一正、二定、三相等」</span>
+  <ul>
+    <li><strong>一正：</strong>兩個數都要非負（正）。若題目給的是負數範圍，先想辦法改寫（例如提出負號）。</li>
+    <li><strong>二定：</strong>求和的最小值時，積要是定值；求積的最大值時，和要是定值。若不是定值，要想辦法「湊」出定值（例如 $(x-1)\cdot\dfrac{4}{x-1}=4$）。</li>
+    <li><strong>三相等：</strong>要檢查等號真的取得到（兩數能相等，而且該點在題目範圍內）。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼要「三相等」？</span>
+  算幾不等式的等號只在 $a=b$ 時成立。若題目限制的範圍使得 $a=b$ 不可能，那麼用算幾得到的界就取不到，最小值（或最大值）要另外找，通常在端點或用單調性判斷。例題 24 會示範這種情況。
+</div>
+
+<p>要注意，算幾不等式本身只是一個不等式：它給出「和 $\ge$ 某值」或「積 $\le$ 某值」的界。它能用來求最值，是因為這個界在某一點真的被取到，兩件事缺一不可。只要界取不到，就只能說它是一個理論上的界，不能當作答案。接下來的例題都在練習這一點。</p>
+
+<div class="box ex">
+  <span class="label">例題 21（基本：和與積的極值）</span>
+  (1) 若 $x\gt 0$，求 $x+\dfrac9x$ 的最小值。(2) 周長為 20 的長方形，面積最大是多少？
+  <details><summary>看詳解</summary><div>
+    <strong>(1) 想法：</strong>$x$ 與 $\dfrac9x$ 都正（一正），乘積 $x\cdot\dfrac9x=9$ 是定值（二定），所以和有最小值。<br>
+    <strong>計算：</strong>$x+\dfrac9x\ge2\sqrt{x\cdot\dfrac9x}=2\sqrt9=6$。<br>
+    <strong>等號：</strong>$x=\dfrac9x$，$x^2=9$，$x=3$（因 $x\gt0$）。檢查等號確實可以取到（三相等 ✔）。最小值為 $6$。<br>
+    <strong>檢查：</strong>代 $x=3$：$3+3=6$ ✔；代 $x=2$：$2+4.5=6.5\gt6$ ✔；代 $x=4$：$4+2.25=6.25\gt6$ ✔。<br><br>
+    <strong>(2) 想法：</strong>設長、寬為 $x,y\gt0$，周長 $2(x+y)=20$，所以 $x+y=10$（和為定值，應該用它求積的最大值）。<br>
+    <strong>計算：</strong>$xy\le\left(\dfrac{x+y}{2}\right)^2=\left(\dfrac{10}{2}\right)^2=25$，等號在 $x=y=5$。最大面積 $25$，此時為正方形。<br>
+    <strong>檢查：</strong>表中 $5\times5=25$ 確實最大，與先前的試算一致 ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 22（進階：湊出定值）</span>
+  (1) 若 $x\gt 1$，求 $x+\dfrac{4}{x-1}$ 的最小值。(2) 若 $a,b\gt 0$ 且 $2a+3b=12$，求 $ab$ 的最大值。
+  <details><summary>看詳解</summary><div>
+    <strong>(1) 想法：</strong>$x\cdot\dfrac4{x-1}$ 不是定值，但 $(x-1)\cdot\dfrac4{x-1}=4$ 是！所以先把 $x$ 拆成 $(x-1)+1$，對 $x-1$ 與 $\dfrac4{x-1}$ 用算幾。<br>
+    <strong>計算：</strong>$x+\dfrac4{x-1}=(x-1)+\dfrac4{x-1}+1\ge2\sqrt4+1=5$。<br>
+    <strong>等號：</strong>$x-1=\dfrac4{x-1}$，$(x-1)^2=4$，因 $x-1\gt0$，得 $x-1=2$，$x=3$。最小值為 $5$。<br>
+    <strong>檢查：</strong>代 $x=3$：$3+2=5$ ✔；代 $x=2$：$2+4=6\gt5$ ✔。<br><br>
+    <strong>(2) 想法：</strong>和為定值的是 $2a$ 與 $3b$，不是 $a$ 與 $b$。所以對 $2a$、$3b$ 用算幾，並注意乘積要拆成 $6ab$。<br>
+    <strong>計算：</strong>$2a\cdot3b\le\left(\dfrac{2a+3b}2\right)^2=36$，所以 $6ab\le36$，$ab\le6$。<br>
+    <strong>等號：</strong>$2a=3b=6$，$a=3$，$b=2$。最大值為 $6$。<br>
+    <strong>檢查：</strong>代 $a=3$、$b=2$：$2\cdot3+3\cdot2=12$ ✔，$ab=6$ ✔；代 $a=2$、$b=8/3$：$4+8=12$ ✔，$ab=16/3\approx5.33\lt6$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 23（應用：約束條件下的最大值）</span>
+  已知 $x\gt0$，$y\gt0$，且 $x+2y=6$，求 $xy$ 的最大值，並求此時的 $x,y$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>要求 $xy$ 的最大值，應該用「和為定值」的算幾。現在 $x+2y=6$ 是定值，但 $x$ 與 $y$ 的係數不同，所以要改寫成 $x$ 與 $2y$ 的和。<br>
+    <strong>計算：</strong>$x\cdot(2y)\le\left(\dfrac{x+2y}{2}\right)^2=\left(\dfrac62\right)^2=9$，所以 $2xy\le9$，$xy\le\dfrac92$。<br>
+    <strong>等號：</strong>$x=2y$，代入 $x+2y=6$：$4y=6$，$y=\dfrac32$，$x=3$。最大值為 $\dfrac92$。<br>
+    <strong>檢查：</strong>代 $x=3$、$y=\dfrac32$：$3+3=6$ ✔，$xy=\dfrac92$ ✔；代 $x=4$、$y=1$：$xy=4\lt\dfrac92$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 24（易錯：三相等失敗）</span>
+  若 $x\ge3$，求 $x+\dfrac4x$ 的最小值。
+  <details><summary>看詳解</summary><div>
+    <strong>錯誤想法：</strong>$x+\dfrac4x\ge2\sqrt4=4$，所以最小值是 4。這是錯的！等號要 $x=\dfrac4x$，即 $x=2$，但 $2\lt3$，不在範圍內，所以取不到 4。<br>
+    <strong>正確做法：</strong>這時候不能只用算幾，要看函數的走勢。設 $f(x)=x+\dfrac4x$。對任意 $3\le s\lt t$，<br>
+    $f(t)-f(s)=(t-s)+4\left(\dfrac1t-\dfrac1s\right)=(t-s)\left(1-\dfrac4{st}\right)$。<br>
+    因為 $s,t\ge3$，所以 $st\ge9\gt4$，於是 $1-\dfrac4{st}\gt0$，$f(t)\gt f(s)$。所以 $f$ 在 $[3,\infty)$ 遞增，最小值在左端點 $x=3$ 取得。<br>
+    <strong>計算：</strong>$f(3)=3+\dfrac43=\dfrac{13}3$。最小值為 $\dfrac{13}3$。<br>
+    <strong>檢查：</strong>代 $x=4$：$4+1=5\gt\dfrac{13}3\approx4.33$ ✔；代 $x=3.5$：$3.5+\dfrac87\approx4.64\gt4.33$ ✔。<br>
+    <strong>重點：</strong>算幾給出的「4」只是理論下界，等號取不到，所以不能當作答案。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　柯西不等式（舊課綱內容，高二向量會再證明）</span>
+  對任意實數 $a,b,x,y$：$$(a^2+b^2)(x^2+y^2)\ge(ax+by)^2,$$ 等號成立 $\iff$ $a:b=x:y$（含其中一組全為 0 的情形）。<br>
+  <strong>證明：</strong>左 $-$ 右 $=a^2y^2+b^2x^2-2abxy=(ay-bx)^2\ge0$。
+  <div class="box ex">
+    <span class="label">延伸例題</span>
+    若實數 $x,y$ 滿足 $x^2+y^2=1$，求 $3x+4y$ 的最大值與最小值。
+    <details><summary>看詳解</summary><div>
+      由柯西不等式：$(3^2+4^2)(x^2+y^2)\ge(3x+4y)^2$，即 $(3x+4y)^2\le25$，所以 $-5\le3x+4y\le5$。<br>
+      等號在 $x:y=3:4$ 時，設 $x=3t,y=4t$，代入 $25t^2=1$，$t=\pm\dfrac15$。<br>
+      最大值 5（$x=\dfrac35,y=\dfrac45$），最小值 $-5$（$x=-\dfrac35,y=-\dfrac45$）。<br>
+      <strong>檢查：</strong>$\left(\dfrac35\right)^2+\left(\dfrac45\right)^2=1$ ✔，$3\cdot\dfrac35+4\cdot\dfrac45=5$ ✔。<br>
+      （第 6 課學圓與直線後，可以把它看成「直線 $3x+4y=k$ 與單位圓相切」的幾何問題。）
+    </div></details>
+  </div>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（本節）</span>
+  <ul>
+    <li><strong>算幾不等式忽略「一正」。</strong>例如 $x\gt 0$ 時寫 $x^2+\dfrac{1}{x}\ge2\sqrt{x}$，右邊不是定值，不能說最小值是 $2\sqrt x$。</li>
+    <li><strong>忘記「三相等」。</strong>例題 24 中 $x\ge3$ 時，等號要 $x=2$，不在範圍內，所以答案不是 $4$，實際最小值是 $\dfrac{13}3$。</li>
+    <li><strong>三角不等式等號條件寫反。</strong>$|a+b|=|a|+|b|$ 要 $ab\ge0$（同號），不是異號。</li>
+    <li><strong>湊定值時漏掉係數。</strong>例題 22(2) 中，$2a+3b$ 是定值，對 $a$、$b$ 直接用算幾會得到錯的界。</li>
+  </ul>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、題型整理</h2>
+<p>這一節把本課的題目依「看到什麼、做什麼」整理成幾類。每一類都先看<strong>特徵</strong>，再照<strong>步驟</strong>做，最後做<strong>檢查</strong>。</p>
+<p><strong>解題前先問自己三個問題：</strong>(1) 題目是等式還是不等式？等式通常找點，不等式通常找一段或兩段。(2) 絕對值有幾個？每一個都有一個分界點，兩個絕對值就會切出三段。(3) 答案會是什麼形狀？點、一段、還是兩段？先想好形狀，就能預測答案的樣子，最後的檢查也更有方向。</p>
+
+<div class="box tip">
+  <span class="label">📌 題型 A　不等式性質與範圍估計</span>
+  <ul>
+    <li><strong>特徵：</strong>已知 $a\lt x\lt b$，要求 $x+y$、$x-y$、$ax$ 等的範圍；或判斷一個敘述是否一定成立。</li>
+    <li><strong>步驟：</strong>(1) 把要求的式子拆成「單一變數的倍數」加上「另一變數」。(2) 若含負係數，先同乘 $-1$ 並變號，得到該變數的範圍。(3) 同向相加。(4) 判斷「一定成立」時要證明，「不一定」時只要舉反例。</li>
+    <li><strong>檢查：</strong>取端點附近的值，代入原式，看結果是否在算出的範圍內（見例題 2）。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 題型 B　一次不等式與聯立</span>
+  <ul>
+    <li><strong>特徵：</strong>含 $x$ 的一次式，有分數、括號、負係數，或有兩個不等式要同時成立。</li>
+    <li><strong>步驟：</strong>(1) 去分母（同乘正數）。(2) 去括號、移項、合併。(3) 係數化為 1，負係數要變號。(4) 聯立則各自解出後取交集，畫數線幫助判斷。</li>
+    <li><strong>檢查：</strong>代端點驗證等號是否應該包含；代區間內與外的各一點驗證（見例題 4、例題 6）。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 題型 C　化簡含絕對值的式子</span>
+  <ul>
+    <li><strong>特徵：</strong>式子中有一或多個 $|x-a|$ 或 $|\text{一次式}|$。</li>
+    <li><strong>步驟：</strong>(1) 找出所有分界點（令每個絕對值裡面為 0）。(2) 把數線切成若干段。(3) 每段內判斷裡面的正負，去絕對值。(4) 整理每段的結果。</li>
+    <li><strong>檢查：</strong>代每段內的一個點，比較原式與化簡式的值是否相同（見例題 8、例題 9）。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 題型 D　絕對值方程式</span>
+  <ul>
+    <li><strong>特徵一：</strong>$|A|=r$ 且 $r$ 是常數。<strong>做法：</strong>先看 $r\ge0$，再拆成 $A=\pm r$。</li>
+    <li><strong>特徵二：</strong>$|A|=|B|$。<strong>做法：</strong>拆成 $A=B$ 或 $A=-B$，不必分段（見例題 12）。</li>
+    <li><strong>特徵三：</strong>$|A|=\text{含 }x\text{ 的式子}$，或多個絕對值相加。<strong>做法：</strong>分段（以分界點為界），每段解完後檢查是否落在該段內，最後合併（見例題 10、例題 11）。</li>
+    <li><strong>檢查：</strong>把解代回原方程，左右兩邊都要相等。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 題型 E　絕對值不等式</span>
+  <ul>
+    <li><strong>特徵一：</strong>$|A|\lt r$（小於）。<strong>做法：</strong>拆成 $-r\lt A\lt r$，取中間一段（例題 14、例題 15）。</li>
+    <li><strong>特徵二：</strong>$|A|\gt r$（大於）。<strong>做法：</strong>拆成 $A\lt-r$ 或 $A\gt r$，取兩側（例題 14(2)）。</li>
+    <li><strong>特徵三：</strong>兩個絕對值相加，或一大一小的雙邊型。<strong>做法：</strong>用距離和觀點找出端點，或分段討論，並取交集（例題 16、例題 18）。</li>
+    <li><strong>特徵四：</strong>從解反推參數。<strong>做法：</strong>利用區間的中點與半長，或直接代回檢查（例題 17）。</li>
+    <li><strong>檢查：</strong>代區間內一點與區間外一點，確認不等式的方向（見例題 18）。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 題型 F　算幾不等式求極值</span>
+  <ul>
+    <li><strong>特徵：</strong>求某個式子的最大或最小值，且題目給了正數條件與某種「和」或「積」的限制。</li>
+    <li><strong>步驟：</strong>(1) 檢查一正：各數是否都非負。(2) 找二定：若要求和的最小，找積是否為定值；若要求積的最大，找和是否為定值。若不是，嘗試湊係數或拆項。(3) 寫出算幾，並求等號條件。(4) 檢查三相等：等號位置是否在題目範圍內。若不在，改用單調性或端點（見例題 24）。</li>
+    <li><strong>檢查：</strong>代入等號位置，驗證確實取到該值；代範圍內其他點，確認沒有更小（或更大）的值。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 題型 G　三角不等式的上下界</span>
+  <ul>
+    <li><strong>特徵：</strong>已知 $|x|$、$|y|$ 的上界，要估計 $|x+cy|$ 或 $|x-y|$ 的範圍。</li>
+    <li><strong>步驟：</strong>(1) 用三角不等式拆開，把係數的絕對值帶進去。(2) 代入已知上界，得到上界。(3) 找等號條件：各項同號，且都取到上界（見例題 19）。</li>
+    <li><strong>檢查：</strong>取等號位置代入，確認值確實達到上界。</li>
+  </ul>
+</div>
+
+<!-- ===================== 八 ===================== -->
+<h2>八、隨堂練習</h2>
+<ol class="practice">
+  <li>解 $5-2x\ge3x-10$，並以區間表示。<div class="answer-space"></div></li>
+  <li>若 $-1\le x\le2$，$1\le y\le3$，求 $2x-y$ 的範圍。<div class="answer-space"></div></li>
+  <li>化簡 $|\sqrt3-2|+|\sqrt3-1|$。<div class="answer-space"></div></li>
+  <li>解 $|3x+1|=8$。<div class="answer-space"></div></li>
+  <li>解 $|x-4|\lt3$。<div class="answer-space"></div></li>
+  <li>解 $|2x+1|\ge3$。<div class="answer-space"></div></li>
+  <li>若 $x\gt 0$，求 $4x+\dfrac1x$ 的最小值及此時的 $x$。<div class="answer-space"></div></li>
+  <li>若 $-2\lt x\lt3$，求 $2x+1$ 的範圍。<div class="answer-space"></div></li>
+  <li>化簡 $|2-\sqrt5|$。<div class="answer-space"></div></li>
+  <li>解 $|2x+3|\lt1$，並以區間表示。<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案</summary><div>
+  1. 移項：$-2x-3x\ge-10-5$，即 $-5x\ge-15$；兩邊除以 $-5$，不等號變向：$x\le3$，即 $(-\infty,3]$。<br>
+  <strong>檢查：</strong>代 $x=3$：$5-6=-1\ge9-10=-1$ ✔。<br>
+  2. $-2\le2x\le4$，$-3\le-y\le-1$，相加得 $-5\le2x-y\le3$。<br>
+  <strong>檢查：</strong>取 $x=2,y=1$：$3$ ✔（右端點）；取 $x=-1,y=3$：$-5$ ✔（左端點）。<br>
+  3. $\sqrt3\approx1.732$，$\sqrt3-2\lt0$，$\sqrt3-1\gt0$。$|\sqrt3-2|=2-\sqrt3$，$|\sqrt3-1|=\sqrt3-1$。相加：$(2-\sqrt3)+(\sqrt3-1)=1$。<br>
+  <strong>幾何看法：</strong>$\sqrt3$ 在 1 與 2 之間，到兩端距離和恰為 1。<br>
+  4. $3x+1=8$ 或 $3x+1=-8$，得 $x=\dfrac73$ 或 $x=-3$。<br>
+  <strong>檢查：</strong>$|3\cdot\dfrac73+1|=|8|=8$ ✔；$|-9+1|=8$ ✔。<br>
+  5. $-3\lt x-4\lt3$，同加 4：$1\lt x\lt7$，即 $(1,7)$。<br>
+  <strong>檢查：</strong>代 $x=4$：$|0|=0\lt3$ ✔；代 $x=7$：$3\not\lt3$ ✔（不在解內）。<br>
+  6. $2x+1\ge3$ 或 $2x+1\le-3$，得 $x\ge1$ 或 $x\le-2$，即 $(-\infty,-2]\cup[1,\infty)$。<br>
+  <strong>檢查：</strong>代 $x=0$：$|1|=1\not\ge3$，不在解內 ✔。<br>
+  7. $4x+\dfrac1x\ge2\sqrt{4}=4$，等號在 $4x=\dfrac1x$，$x^2=\dfrac14$，$x=\dfrac12$（因 $x\gt0$）；最小值 $4$。<br>
+  <strong>檢查：</strong>代 $x=\dfrac12$：$2+2=4$ ✔。<br>
+  8. 由 $-2\lt x\lt3$，$-4\lt2x\lt6$，$-3\lt2x+1\lt7$。<br>
+  <strong>檢查：</strong>代 $x=0$：$1$，在 $(-3,7)$ 內 ✔。<br>
+  9. $\sqrt5\approx2.236\gt2$，所以 $2-\sqrt5\lt0$，$|2-\sqrt5|=\sqrt5-2$。<br>
+  <strong>檢查：</strong>$\sqrt5-2\approx0.236\gt0$ ✔。<br>
+  10. $-1\lt2x+3\lt1$，同減 3：$-4\lt2x\lt-2$，同除以 2：$-2\lt x\lt-1$，即 $(-2,-1)$。<br>
+  <strong>檢查：</strong>代 $x=-1.5$：$|0|=0\lt1$ ✔；代 $x=-1$：$|1|=1\not\lt1$ ✔。
+</div></details>
+
+<!-- ===================== 九 ===================== -->
+<h2>九、課後習題</h2>
+<p><strong>基礎題</strong></p>
+<ol class="practice">
+  <li>解 $\dfrac{2x-1}{3}-\dfrac{x+2}{2}\gt 1$。<div class="answer-space"></div></li>
+  <li>解 $|x+1|=4$。<div class="answer-space"></div></li>
+  <li>解 $|x-2|\le5$，並求整數解的個數。<div class="answer-space"></div></li>
+  <li>解 $|3-x|\gt 1$。<div class="answer-space"></div></li>
+  <li>解 $|3x-2|\lt4$。<div class="answer-space"></div></li>
+</ol>
+<p><strong>進階題</strong></p>
+<ol class="practice" start="6">
+  <li>解 $|x-3|=2x$。<div class="answer-space"></div></li>
+  <li>解 $|x+1|+|x-2|=7$。<div class="answer-space"></div></li>
+  <li>若不等式 $|ax-1|\lt3$ 的解為 $-1\lt x\lt2$，求實數 $a$。<div class="answer-space"></div></li>
+  <li>農夫用 40 公尺長的籬笆圍一塊長方形菜園，其中一邊靠牆不用籬笆。菜園面積最大是多少？此時長、寬各多少？<div class="answer-space"></div></li>
+  <li>解 $|x-2|=|2x+1|$。<div class="answer-space"></div></li>
+  <li>已知方程式 $|x-a|=3$ 的兩個解之和為 $4$，求 $a$。<div class="answer-space"></div></li>
+</ol>
+<p><strong>挑戰題</strong></p>
+<ol class="practice" start="12">
+  <li>解 $|x-1|+|x+3|\le6$。<div class="answer-space"></div></li>
+  <li>若 $x,y\gt 0$ 且 $x+y=1$，求 $\dfrac1x+\dfrac4y$ 的最小值。<div class="answer-space"></div></li>
+  <li>證明：對任意實數 $a,b$，$|a|-|b|\le|a-b|$。<div class="answer-space"></div></li>
+  <li>若 $|x-2|\lt1$，證明 $|x^2-4|\lt5$。<div class="answer-space"></div></li>
+  <li>若 $x\ge3$，求 $x+\dfrac4x$ 的最小值，並說明為什麼不能直接用算幾得到 $4$。<div class="answer-space"></div></li>
+  <li>若 $x,y\gt0$ 且 $x+2y=6$，求 $xy$ 的最大值。<div class="answer-space"></div></li>
+</ol>
+<details><summary>課後習題答案</summary><div>
+  1. 同乘 6：$2(2x-1)-3(x+2)\gt 6$，$4x-2-3x-6\gt 6$，$x-8\gt6$，$x\gt 14$，即 $(14,\infty)$。<br>
+  <strong>檢查：</strong>代 $x=15$：$\dfrac{29}{3}-\dfrac{17}{2}\approx9.67-8.5=1.17\gt1$ ✔。<br>
+  2. $x+1=\pm4$，$x=3$ 或 $x=-5$。<br>
+  3. $-5\le x-2\le5$，$-3\le x\le7$；整數 $-3,-2,\dots,7$ 共 11 個。<br>
+  4. $|3-x|=|x-3|\gt 1$，$x\lt2$ 或 $x\gt 4$。<br>
+  5. $-4\lt3x-2\lt4$，$-2\lt3x\lt6$，$-\dfrac23\lt x\lt2$，即 $\left(-\dfrac23,2\right)$。<br>
+  6. 右邊 $2x\ge0$，故 $x\ge0$。$x\ge3$：$x-3=2x$，$x=-3$ 不合；$0\le x\lt3$：$3-x=2x$，$x=1$ ✔。答：$x=1$。<br>
+  <strong>檢查：</strong>$|1-3|=2=2\cdot1$ ✔。<br>
+  7. 距離觀點：$-1$ 與 $2$ 相距 3，距離和 7 比 3 多 4，往外各走 2：$x=4$ 或 $x=-3$。<br>
+  <strong>檢查：</strong>$|5|+|2|=7$ ✔；$|-2|+|-5|=7$ ✔。<br>
+  8. $-3\lt ax-1\lt3$，$-2\lt ax\lt4$。若 $a\gt 0$：$-\dfrac2a\lt x\lt\dfrac4a$，由 $-\dfrac2a=-1$ 得 $a=2$，此時 $\dfrac4a=2$ ✔。若 $a\lt0$：$\dfrac4a\lt x\lt-\dfrac2a$，由 $\dfrac4a=-1$ 得 $a=-4$，但 $-\dfrac2a=\dfrac12\ne2$ ✗。$a=0$ 時解為全體實數 ✗。答：$a=2$。<br>
+  9. 設垂直牆的兩邊各 $x$，平行牆的一邊 $y$：$2x+y=40$。$2x\cdot y\le\left(\dfrac{2x+y}{2}\right)^2=400$，$xy\le200$；等號 $2x=y=20$，$x=10$。最大面積 200 平方公尺，平行牆邊 20 公尺、垂直牆邊 10 公尺。<br>
+  <strong>檢查：</strong>$x=9$：$9\cdot22=198\lt200$ ✔。<br>
+  10. 由例題 11 的思路，$|x-2|=|2x+1|$ 拆成 $x-2=2x+1$ 得 $x=-3$；$x-2=-(2x+1)$ 得 $x=\dfrac13$。<br>
+  <strong>檢查：</strong>$|-5|=5$，$|-5|=5$ ✔；$\left|-\dfrac53\right|=\dfrac53$，$\left|\dfrac53\right|=\dfrac53$ ✔。<br>
+  11. 兩解為 $a+3$ 與 $a-3$，和為 $2a=4$，所以 $a=2$。<br>
+  12. $1$ 與 $-3$ 相距 4，距離和 $\le6$，往外最多各走 1：$-4\le x\le2$。<br>
+  <strong>檢查：</strong>$x=2$：$1+5=6$ ✔；$x=-4$：$5+1=6$ ✔。<br>
+  13. $\left(\dfrac1x+\dfrac4y\right)(x+y)=5+\dfrac yx+\dfrac{4x}y\ge5+2\sqrt4=9$；等號 $\dfrac yx=\dfrac{4x}{y}$，$y^2=4x^2$，$y=2x$，代入 $x+y=1$ 得 $x=\dfrac13$，$y=\dfrac23$。最小值 9。<br>
+  <strong>檢查：</strong>代入 $x=\dfrac13$、$y=\dfrac23$：$\dfrac{1}{1/3}+\dfrac{4}{2/3}=3+6=9$ ✔。<br>
+  14. $|a|=|(a-b)+b|\le|a-b|+|b|$（三角不等式），移項得 $|a|-|b|\le|a-b|$。<br>
+  <strong>檢查：</strong>取 $a=1,b=3$：$|1|-|3|=-2\le|-2|=2$ ✔。<br>
+  15. $|x-2|\lt1$ 得 $1\lt x\lt3$，$3\lt x+2\lt5$，故 $|x+2|\lt5$。又 $|x^2-4|=|x-2|\cdot|x+2|\lt1\cdot5=5$。<br>
+  <strong>檢查：</strong>取 $x=2.5$：$|6.25-4|=2.25\lt5$ ✔。<br>
+  16. 由例題 24，$f(x)=x+\dfrac4x$ 在 $[3,\infty)$ 遞增，最小值在 $x=3$ 取得：$3+\dfrac43=\dfrac{13}3$。算幾給出的 4 只在 $x=2$ 時取得，而 $2\lt3$ 不在範圍內，所以不能用。<br>
+  <strong>檢查：</strong>代 $x=3$：$\dfrac{13}3\approx4.33\lt5$ ✔。<br>
+  17. $x+2y=6$，$x\cdot2y\le\left(\dfrac{6}{2}\right)^2=9$，$xy\le\dfrac92$；等號 $x=2y$，得 $x=3$，$y=\dfrac32$。最大值 $\dfrac92$。<br>
+  <strong>檢查：</strong>代 $x=3$、$y=\dfrac32$：$xy=\dfrac92$ ✔。
+</div></details>
+
+<!-- ===================== 十 ===================== -->
+<h2>十、重點整理</h2>
+<div class="box tip">
+  <span class="label">📌 重點整理</span>
+  <ul>
+    <li><strong>不等式性質：</strong>$a\gt b\iff a-b\gt 0$；同加減不變號；乘除正數不變號、<strong>負數變號</strong>；只能同向相加，不能同向相減。</li>
+    <li><strong>區間：</strong>$[\ ]$ 含端點（實心）、$(\ )$ 不含端點（空心）；聯立不等式取交集；$\infty$ 旁邊一律用圓括號。</li>
+    <li><strong>絕對值：</strong>$|x|=\sqrt{x^2}$；$|x-a|$ 是 $x$ 到 $a$ 的距離；$|ab|=|a||b|$；$-|a|\le a\le|a|$。</li>
+    <li><strong>方程式：</strong>$|x-a|=r\ (r\gt 0)\Rightarrow x=a\pm r$；$|A|=|B|\Rightarrow A=\pm B$；右邊含 $x$ 或多個絕對值時，用分界點分段討論並檢查範圍。</li>
+    <li><strong>不等式：</strong>$|x-a|\lt r\iff a-r\lt x\lt a+r$（夾中間，且）；$|x-a|\gt r\iff x\lt a-r$ 或 $x\gt a+r$（往外跑，或）。</li>
+    <li><strong>距離和：</strong>$|x-p|+|x-q|$ 的最小值為 $|p-q|$，在 $p,q$ 之間取得；超出兩點時變大。</li>
+    <li><strong>三角不等式：</strong>$|a+b|\le|a|+|b|$，等號 $\iff ab\ge0$；$\big||a|-|b|\big|\le|a-b|$。</li>
+    <li><strong>算幾不等式：</strong>$a,b\ge0$，$\dfrac{a+b}2\ge\sqrt{ab}$，等號 $\iff a=b$；求極值記得「一正、二定、三相等」，等號取不到時改用單調性。</li>
+  </ul>
+  下一課〈直線方程式〉，我們從一維的數線走到二維的坐標平面：用斜率描述直線的傾斜程度，並把上一課與這一課的「距離」推廣成平面上的點到直線距離。
+</div>
+
+<footer class="lesson">
+  <a href="lesson_2_實數與數線.html">← 上一課：實數與數線</a>
+  <a href="lesson_4_直線方程式.html">下一課：直線方程式 →</a>
+</footer>
+</div>
+</body>
+</html>

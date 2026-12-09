@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>國中二年級｜第 4 課 因式分解</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">國中二年級</a> › 第 4 課</nav>
+
+<header class="lesson">
+  <div class="tag">國中二年級・第 4 課</div>
+  <h1>因式分解</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>理解多項式的<strong>因式</strong>、<strong>倍式</strong>與<strong>因式分解</strong>的意義，並能判別某多項式是否為另一多項式的因式。</li>
+    <li>熟練運用<strong>提公因式法</strong>與<strong>分組分解法</strong>進行因式分解。</li>
+    <li>能逆向運用<strong>乘法公式</strong>（平方差、和的平方、差的平方）將多項式因式分解。</li>
+    <li>精通<strong>十字交乘法</strong>，能快速分解 $x^2 + px + q$ 型與 $ax^2 + bx + c$ 型的二次三項式。</li>
+    <li>建立完整的<strong>因式分解思考流程</strong>，並能運用換元法、分組與延伸公式處理綜合題型。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  學習本課前，請確認已熟練以下兩個單元的內容：
+  <ul>
+    <li><strong>國中一年級第 4 課〈因數與倍數〉</strong>：整數的因數分解與最大公因數（例如 $12 = 2^2 \times 3$、$(18, 24) = 6$）。</li>
+    <li><strong>國中二年級第 1 課〈乘法公式與多項式〉</strong>：
+      <ul>
+        <li>分配律：$m(a + b) = ma + mb$，$(a + b)(c + d) = ac + ad + bc + bd$。</li>
+        <li>平方差公式：$(a + b)(a - b) = a^2 - b^2$。</li>
+        <li>和的平方公式：$(a + b)^2 = a^2 + 2ab + b^2$。</li>
+        <li>差的平方公式：$(a - b)^2 = a^2 - 2ab + b^2$。</li>
+        <li>多項式除法：被除式 $=$ 除式 $\times$ 商式 $+$ 餘式。</li>
+      </ul>
+    </li>
+  </ul>
+</div>
+
+<p>在第 1 課中，我們學會了如何把括號相乘的式子「展開」成多項式，例如把 $(x+2)(x+3)$ 展開成 $x^2+5x+6$。展開就像把一塊拼圖拆散成一堆零件；而這一課要學的<strong>因式分解</strong>，則是反過來把一堆零散的項，重新組裝回「幾個多項式相乘」的形式。</p>
+<p>你可能會問：「好不容易展開了，為什麼又要組回去？」原因非常實際：在下一課〈一元二次方程式〉中，如果題目要你解 $x^2 + 5x + 6 = 0$，光看展開式很難猜出 $x$ 是多少；但一旦因式分解成 $(x+2)(x+3) = 0$，因為「兩數相乘為 $0$，必至少有一數為 $0$」，答案 $x = -2$ 或 $x = -3$ 立刻呼之欲出！不僅如此，未來高中的分式約分、不等式求解、函數求根，幾乎都離不開因式分解，它是整個代數世界最核心的武器之一。</p>
+
+<h2>一、因式、倍式與因式分解的意義</h2>
+<p>我們先從熟悉的整數出發。在整數裡，$12 \div 3 = 4$ 餘 $0$，我們說 $3$ 整除 $12$，因此 $3$ 和 $4$ 都是 $12$ 的<strong>因數</strong>，$12$ 是 $3$ 和 $4$ 的<strong>倍數</strong>。把同樣的想法搬到多項式上，就得到了「因式」與「倍式」。</p>
+
+<div class="box def">
+  <span class="label">定義　因式與倍式</span>
+  設 $A$、$B$、$C$ 為三個多項式（其中 $B$、$C$ 皆不為零多項式）。如果 $A$ 除以 $B$ 的商式是 $C$ 且餘式為 $0$，也就是
+  $$A = B \cdot C$$
+  那麼我們稱：
+  <ul>
+    <li>$B$ 與 $C$ 都是 $A$ 的<strong>因式</strong>（factor）。</li>
+    <li>$A$ 是 $B$ 與 $C$ 的<strong>倍式</strong>（multiple）。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼？　展開與因式分解的幾何與代數意義</span>
+  <p>觀察多項式 $x^2 + 5x + 6$，假設 $x \gt  0$，我們可以把 $x^2$ 想成邊長為 $x$ 的正方形面積，$5x$ 拆成 $3x$ 和 $2x$ 兩個長方形，再加上面積為 $6 = 2 \times 3$ 的小長方形。把這四塊拼起來，剛好拼成一個長為 $(x+3)$、寬為 $(x+2)$ 的大長方形：</p>
+  <svg width="600" height="220" viewBox="0 0 600 220" role="img" aria-label="矩形面積模型說明 (x+2)(x+3) 與 x²+5x+6 互為展開與因式分解">
+    <rect x="60" y="35" width="110" height="110" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.5"/>
+    <rect x="170" y="35" width="90" height="110" fill="#fcf8e6" stroke="#2f5d8a" stroke-width="1.5"/>
+    <rect x="60" y="145" width="110" height="60" fill="#fcf8e6" stroke="#2f5d8a" stroke-width="1.5"/>
+    <rect x="170" y="145" width="90" height="60" fill="#eef7f4" stroke="#2f5d8a" stroke-width="1.5"/>
+    <g font-size="16" text-anchor="middle" fill="#1f2933">
+      <text x="115" y="96">x²</text>
+      <text x="215" y="96">3x</text>
+      <text x="115" y="180">2x</text>
+      <text x="215" y="180">6</text>
+      <text x="115" y="24" fill="#2f5d8a" font-weight="600">x</text>
+      <text x="215" y="24" fill="#2f5d8a" font-weight="600">3</text>
+      <text x="45" y="95" fill="#2f5d8a" font-weight="600">x</text>
+      <text x="45" y="180" fill="#2f5d8a" font-weight="600">2</text>
+    </g>
+    <rect x="305" y="75" width="118" height="44" rx="6" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.5"/>
+    <text x="364" y="102" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="600">(x+2)(x+3)</text>
+    <rect x="468" y="75" width="118" height="44" rx="6" fill="#f6f8f3" stroke="#3c8c74" stroke-width="1.5"/>
+    <text x="527" y="102" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="600">x² + 5x + 6</text>
+    <path d="M 380 70 Q 445 35 510 70" fill="none" stroke="#2f5d8a" stroke-width="2"/>
+    <polygon points="511,71 504,61 499,69" fill="#2f5d8a"/>
+    <text x="445" y="42" font-size="13" text-anchor="middle" fill="#2f5d8a" font-weight="600">展開（乘開）</text>
+    <path d="M 510 124 Q 445 159 380 124" fill="none" stroke="#3c8c74" stroke-width="2"/>
+    <polygon points="379,123 386,133 391,125" fill="#3c8c74"/>
+    <text x="445" y="168" font-size="13" text-anchor="middle" fill="#3c8c74" font-weight="600">因式分解（逆運算）</text>
+  </svg>
+  <p>因此，<strong>展開</strong>是把「乘積」化為「多項式的和」，而<strong>因式分解</strong>則是把「多項式的和」化為「乘積」。</p>
+  <p>另外要注意一個細節：任何非零常數（如 $2$、$-1$、$\frac{1}{3}$）都能整除任何多項式，例如 $x + 2 = 2 \cdot \left(\frac{1}{2}x + 1\right)$。因此如果 $B$ 是 $A$ 的因式，那 $k \cdot B$（$k \ne 0$）也一樣是 $A$ 的因式。但在做因式分解時，我們通常追求把多項式分解成<strong>係數最簡潔的整數係數多項式</strong>（或有理數係數多項式）之積，而且要「分解到不能再分解為止」。</p>
+</div>
+
+<div class="box def">
+  <span class="label">定義　因式分解</span>
+  將一個多項式寫成兩個或兩個以上<strong>次數大於或等於 $1$</strong> 的多項式乘積（若有公因數常數則一併提出），稱為將該多項式<strong>因式分解</strong>。除非題目特別指定，國中階段的因式分解都在<strong>有理數係數（通常化為整數係數）</strong>的範圍內分解到不能再分解為止。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1　判別因式與利用整除求未知數</span>
+  (1) 判別 $x - 3$ 是不是 $2x^2 - 5x - 3$ 的因式。<br>
+  (2) 已知 $x + 2$ 是 $3x^2 + 5x + k$ 的因式，求常數 $k$ 的值。
+  <details><summary>看詳解</summary><div>
+    <strong>想法</strong>：根據定義，要檢查 $B$ 是不是 $A$ 的因式，最直接的方法就是做多項式除法，看「餘式是否為 $0$」。<br><br>
+    (1) 將 $2x^2 - 5x - 3$ 除以 $x - 3$：
+    <ul>
+      <li>首項 $2x^2 \div x = 2x$，得 $2x(x-3) = 2x^2 - 6x$。</li>
+      <li>相減：$(2x^2 - 5x - 3) - (2x^2 - 6x) = x - 3$。</li>
+      <li>次項 $x \div x = 1$，得 $1(x-3) = x - 3$，相減餘式為 $0$。</li>
+    </ul>
+    因此 $2x^2 - 5x - 3 = (x - 3)(2x + 1)$，餘式為 $0$，所以 $x - 3$ <strong>是</strong> $2x^2 - 5x - 3$ 的因式。<br><br>
+    (2) 將 $3x^2 + 5x + k$ 除以 $x + 2$：
+    <ul>
+      <li>首項 $3x^2 \div x = 3x$，得 $3x(x+2) = 3x^2 + 6x$。</li>
+      <li>相減：$(3x^2 + 5x + k) - (3x^2 + 6x) = -x + k$。</li>
+      <li>次項 $(-x) \div x = -1$，得 $-1(x+2) = -x - 2$。</li>
+      <li>相減得餘式：$(-x + k) - (-x - 2) = k + 2$。</li>
+    </ul>
+    因為 $x + 2$ 是它的因式，所以餘式必須為 $0$：
+    $$k + 2 = 0 \implies k = -2$$
+    （驗算：$3x^2 + 5x - 2 = (x+2)(3x-1)$，正確！）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2　由分解結果判斷所有因式</span>
+  已知多項式 $P(x) = 3x(x - 2)(2x + 5)$，判斷下列哪些是 $P(x)$ 的因式：
+  $$\text{(A) } x \quad \text{(B) } x + 2 \quad \text{(C) } 2 - x \quad \text{(D) } 4x + 10 \quad \text{(E) } x^2 - 2x \quad \text{(F) } 2x^2 + x - 10$$
+  <details><summary>看詳解</summary><div>
+    <strong>想法</strong>：乘積中的每一個因式、因式彼此的乘積，以及它們乘上任意非零常數倍，通通都是 $P(x)$ 的因式。<br>
+    <ul>
+      <li>(A) $x$ 直接出現在乘積中，$\therefore$ <strong>是</strong>。</li>
+      <li>(B) $x + 2$ 與 $x - 2$ 不同，無法整除 $P(x)$，$\therefore$ <strong>不是</strong>。</li>
+      <li>(C) $2 - x = -(x - 2)$，只是 $(x - 2)$ 的 $-1$ 倍，所以 $P(x) = (-3x)(2 - x)(2x + 5)$，$\therefore$ <strong>是</strong>。</li>
+      <li>(D) $4x + 10 = 2(2x + 5)$，是 $(2x + 5)$ 的 $2$ 倍，所以 $P(x) = \frac{3}{2}x(x-2)(4x+10)$，$\therefore$ <strong>是</strong>。</li>
+      <li>(E) $x^2 - 2x = x(x - 2)$，是其中兩個因式的乘積，$\therefore$ <strong>是</strong>。</li>
+      <li>(F) 展開 $(x - 2)(2x + 5) = 2x^2 + 5x - 4x - 10 = 2x^2 + x - 10$，剛好是後兩個因式的乘積，$\therefore$ <strong>是</strong>。</li>
+    </ul>
+    故答案為 <strong>(A)、(C)、(D)、(E)、(F)</strong>。
+  </div></details>
+</div>
+
+<h2>二、提公因式法與分組分解法</h2>
+<p>拿到一個多項式要因式分解，<strong>永遠第一個要做的動作</strong>就是檢查：「每一項有沒有共同的因式？」這就是最基本卻也最關鍵的<strong>提公因式法</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義　公因式與提公因式法</span>
+  如果一個多項式的<strong>每一項</strong>都含有相同的因式 $M$，則 $M$ 稱為各項的<strong>公因式</strong>。將這個公因式提到括號外面，寫成 $M \times (\text{剩餘部分})$ 的方法，稱為<strong>提公因式法</strong>。
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼？　提公因式的原理與「變號技巧」</span>
+  <p>提公因式法其實就是把分配律倒過來寫：</p>
+  $$ma + mb + mc = m(a + b + c)$$
+  <p>為了讓括號內不再留有公因式，我們要提出「最大公因式」，規則如下：</p>
+  <ol>
+    <li><strong>數字係數</strong>：取各項係數的<strong>最大公因數</strong>（若第一項係數為負，通常順便把負號一起提出，讓括號內首項為正）。</li>
+    <li><strong>文字符號</strong>：取各項都出現的字母，並取它在各項中的<strong>最低次方</strong>。</li>
+    <li><strong>多項式括號</strong>：如果各項含有相同的括號（例如 $(x - 3)$），可以直接把整個括號當成一個整體提出來！</li>
+  </ol>
+  <p><strong>特別注意「互為相反數的括號」</strong>：很多題目會故意寫成 $(a - b)$ 與 $(b - a)$。只要記住恆等式：</p>
+  $$b - a = -(a - b) \qquad \text{以及} \qquad (b - a)^2 = (a - b)^2$$
+  <p>就能把看似不同的括號變成一模一樣的公因式！（注意：偶數次方變號不影響正負，奇數次方變號則前面要多一個負號。）</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3　提公因式法（單項、多項與變號）</span>
+  將下列各式因式分解：<br>
+  (1) $12x^3y^2 - 18x^2y^3 + 6x^2y^2$<br>
+  (2) $3x(x - 5) - 2(5 - x)$<br>
+  (3) $(2x - 1)(x + 4) - (1 - 2x)^2$
+  <details><summary>看詳解</summary><div>
+    (1) <strong>看到多項式先找係數最大公因數與字母最低次方</strong>：<br>
+    係數 $12, 18, 6$ 的最大公因數是 $6$；$x$ 的最低次方是 $x^2$；$y$ 的最低次方是 $y^2$。因此公因式是 $6x^2y^2$。
+    $$12x^3y^2 - 18x^2y^3 + 6x^2y^2 = 6x^2y^2(2x - 3y + 1)$$
+    <em>（提醒：最後一項 $6x^2y^2$ 被整個提出後，括號裡一定要留下 $+1$，不可憑空消失！）</em><br><br>
+    (2) <strong>看到 $(x - 5)$ 和 $(5 - x)$ 互為相反數，立刻變號</strong>：<br>
+    因為 $5 - x = -(x - 5)$，所以 $-2(5 - x) = -2[-(x - 5)] = +2(x - 5)$。
+    $$3x(x - 5) - 2(5 - x) = 3x(x - 5) + 2(x - 5) = (x - 5)(3x + 2)$$
+    <br>
+    (3) <strong>看到 $(2x - 1)$ 與 $(1 - 2x)^2$，利用「偶次方內變號值不變」</strong>：<br>
+    因為 $(1 - 2x)^2 = [-(2x - 1)]^2 = (2x - 1)^2$，所以原式改寫為：
+    $$(2x - 1)(x + 4) - (2x - 1)^2$$
+    提出公因式 $(2x - 1)$，並注意第二項剩下的括號前面有減號：
+    $$= (2x - 1)\bigl[(x + 4) - (2x - 1)\bigr] = (2x - 1)(x + 4 - 2x + 1) = (2x - 1)(-x + 5)$$
+    通常習慣把括號內首項負號提出，寫成 $-(2x - 1)(x - 5)$ 或 $(2x - 1)(5 - x)$。
+  </div></details>
+</div>
+
+<p>如果整個多項式<strong>全部一起看沒有公因式</strong>，但是「兩兩一組」或「適當分組」後，各組各自提公因式，竟然跑出相同的括號，就可以再提一次公因式！這種技巧稱為<strong>分組分解法</strong>。</p>
+
+<div class="box ex">
+  <span class="label">例題 4　分組提公因式法</span>
+  將下列各式因式分解：<br>
+  (1) $ax + ay + bx + by$<br>
+  (2) $x^3 - 2x^2 - 3x + 6$<br>
+  (3) $ab - 2a - 3b + 6$
+  <details><summary>看詳解</summary><div>
+    (1) 四項沒有共同的公因式，試著「前兩項一組、後兩項一組」：
+    $$ax + ay + bx + by = (ax + ay) + (bx + by) = a(x + y) + b(x + y) = (x + y)(a + b)$$
+    <em>（想一想：如果改成「一三一組、二四一組」呢？$(ax + bx) + (ay + by) = x(a + b) + y(a + b) = (a + b)(x + y)$，結果完全相同！）</em><br><br>
+    (2) 觀察係數比：前兩項係數比為 $1 : (-2)$，後兩項係數比為 $(-3) : 6 = 1 : (-2)$，比例一致，所以「二二分組」一定成功！
+    $$x^3 - 2x^2 - 3x + 6 = (x^3 - 2x^2) - (3x - 6)$$
+    <em>（注意：括號前加負號，括號內的 $+6$ 要變號成 $-6$！）</em>
+    $$= x^2(x - 2) - 3(x - 2) = (x - 2)(x^2 - 3)$$
+    在有理數係數範圍內，$x^2 - 3$ 無法再分解，故答案為 $(x - 2)(x^2 - 3)$。<br><br>
+    (3) 觀察係數比：$ab$ 與 $-2a$ 提 $a$ 得 $(b - 2)$；$-3b$ 與 $+6$ 提 $-3$ 也得 $(b - 2)$：
+    $$ab - 2a - 3b + 6 = a(b - 2) - 3(b - 2) = (b - 2)(a - 3)$$
+  </div></details>
+</div>
+
+<h2>三、利用乘法公式作因式分解</h2>
+<p>當多項式提完公因式後，如果發現它長得很像第 1 課學過的乘法公式的右邊，就可以直接把公式「倒過來用」，瞬間完成分解！</p>
+
+<div class="box thm">
+  <span class="label">公式　三大乘法公式的因式分解形式</span>
+  對任意多項式 $A$、$B$：
+  <ol>
+    <li><strong>平方差公式</strong>：$A^2 - B^2 = (A + B)(A - B)$</li>
+    <li><strong>和的平方公式</strong>：$A^2 + 2AB + B^2 = (A + B)^2$</li>
+    <li><strong>差的平方公式</strong>：$A^2 - 2AB + B^2 = (A - B)^2$</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼？　平方差的幾何拼補與完全平方式的辨識法</span>
+  <p><strong>1. 平方差公式的直觀幾何解釋</strong>：在大正方形（面積 $a^2$）右下角挖掉一個小正方形（面積 $b^2$），剩下的 L 形面積就是 $a^2 - b^2$。沿著虛線把左下角寬為 $b$、長為 $a - b$ 的長方形剪下來，旋轉 $90^\circ$ 接到右邊，就拼成一個寬為 $(a + b)$、高為 $(a - b)$ 的長方形！</p>
+  <svg width="600" height="205" viewBox="0 0 600 205" role="img" aria-label="平方差公式 a²-b²=(a+b)(a-b) 的幾何切割與拼補示意圖">
+    <rect x="40" y="30" width="140" height="90" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.5"/>
+    <rect x="40" y="120" width="90" height="50" fill="#eef7f4" stroke="#3c8c74" stroke-width="1.5"/>
+    <rect x="130" y="120" width="50" height="50" fill="#fdf1ec" stroke="#b94a48" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <g font-size="14" text-anchor="middle" fill="#1f2933">
+      <text x="110" y="80">a(a−b)</text>
+      <text x="85" y="150">b(a−b)</text>
+      <text x="155" y="150" fill="#b94a48">b²</text>
+      <text x="110" y="21" fill="#2f5d8a" font-weight="600">a</text>
+      <text x="20" y="79" fill="#2f5d8a" font-weight="600">a−b</text>
+      <text x="24" y="150" fill="#3c8c74" font-weight="600">b</text>
+      <text x="85" y="188" fill="#2f5d8a" font-weight="600">a−b</text>
+      <text x="155" y="188" fill="#b94a48" font-weight="600">b</text>
+    </g>
+    <line x1="208" y1="100" x2="275" y2="100" stroke="#1f2933" stroke-width="2"/>
+    <polygon points="278,100 268,94 268,106" fill="#1f2933"/>
+    <text x="242" y="88" font-size="13" text-anchor="middle" fill="#5f6b7a">切割拼補</text>
+    <rect x="305" y="55" width="140" height="90" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.5"/>
+    <rect x="445" y="55" width="50" height="90" fill="#eef7f4" stroke="#3c8c74" stroke-width="1.5"/>
+    <g font-size="14" text-anchor="middle" fill="#1f2933">
+      <text x="375" y="105">a(a−b)</text>
+      <text x="470" y="105">b(a−b)</text>
+      <text x="375" y="44" fill="#2f5d8a" font-weight="600">a</text>
+      <text x="470" y="44" fill="#3c8c74" font-weight="600">b</text>
+      <text x="520" y="105" fill="#2f5d8a" font-weight="600">a−b</text>
+      <text x="400" y="176" fill="#1f2933" font-weight="600">面積 = (a + b)(a − b)</text>
+    </g>
+  </svg>
+  <p><strong>2. 如何一眼辨識「完全平方式」$A^2 \pm 2AB + B^2$？</strong></p>
+  <ul>
+    <li>先看是不是<strong>三項式</strong>。</li>
+    <li>檢查有沒有<strong>兩個正的平方項</strong>（如果兩個平方項都是負的，先提出負號再檢查！）。</li>
+    <li>把這兩個平方項開方得到 $A$ 和 $B$，檢驗剩下那一項是否正好等於 $+2AB$ 或 $-2AB$。若吻合，答案就是 $(A + B)^2$ 或 $(A - B)^2$！</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5　利用平方差公式因式分解</span>
+  將下列各式因式分解：<br>
+  (1) $9x^2 - 25y^2$<br>
+  (2) $2x^4 - 32$<br>
+  (3) $(2x + 1)^2 - (x - 3)^2$
+  <details><summary>看詳解</summary><div>
+    (1) <strong>看到「兩項相減」，先檢查是不是「某數平方減某數平方」</strong>：<br>
+    $9x^2 = (3x)^2$，$25y^2 = (5y)^2$，套用 $A^2 - B^2 = (A + B)(A - B)$：
+    $$9x^2 - 25y^2 = (3x)^2 - (5y)^2 = (3x + 5y)(3x - 5y)$$
+    <br>
+    (2) <strong>永遠先提公因式！</strong>兩項都有公因數 $2$，先提出 $2$：
+    $$2x^4 - 32 = 2(x^4 - 16) = 2\bigl[(x^2)^2 - 4^2\bigr] = 2(x^2 + 4)(x^2 - 4)$$
+    <strong>停一下，檢查有沒有分解完全！</strong>括號裡的 $x^2 - 4$ 還是平方差，可以再分解一次（但 $x^2 + 4$ 是平方和，在有理數範圍內不能再分解）：
+    $$= 2(x^2 + 4)(x + 2)(x - 2)$$
+    <br>
+    (3) <strong>把整個括號當成 $A$ 和 $B$</strong>，令 $A = 2x + 1$、$B = x - 3$：
+    $$(2x + 1)^2 - (x - 3)^2 = \bigl[(2x + 1) + (x - 3)\bigr]\bigl[(2x + 1) - (x - 3)\bigr]$$
+    小心去括號變號：
+    $$= (2x + 1 + x - 3)(2x + 1 - x + 3) = (3x - 2)(x + 4)$$
+    <em>（比較：如果傻傻地把兩個平方展開再合併，雖然也能算，但直接套平方差快上許多，而且不容易算錯！）</em>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6　利用和差平方公式與「三一分組」因式分解</span>
+  將下列各式因式分解：<br>
+  (1) $4x^2 + 20x + 25$<br>
+  (2) $-9x^2 + 24xy - 16y^2$<br>
+  (3) $x^2 - 6x + 9 - y^2$
+  <details><summary>看詳解</summary><div>
+    (1) <strong>檢查首尾平方項與中間項</strong>：<br>
+    $4x^2 = (2x)^2$，$25 = 5^2$，而中間項 $20x = 2 \cdot (2x) \cdot 5$，完全符合 $A^2 + 2AB + B^2$！
+    $$4x^2 + 20x + 25 = (2x + 5)^2$$
+    <br>
+    (2) <strong>首項是負號，先提負號</strong>：
+    $$-9x^2 + 24xy - 16y^2 = -(9x^2 - 24xy + 16y^2)$$
+    檢查括號內：$9x^2 = (3x)^2$，$16y^2 = (4y)^2$，中間項 $-24xy = -2(3x)(4y)$，符合差的平方公式：
+    $$= -(3x - 4y)^2$$
+    <br>
+    (3) <strong>四項式若「二二分組」行不通，立刻想到「三一分組」配出完全平方式再平方差！</strong><br>
+    觀察前三項 $x^2 - 6x + 9$，恰好就是 $(x - 3)^2$：
+    $$x^2 - 6x + 9 - y^2 = (x^2 - 6x + 9) - y^2 = (x - 3)^2 - y^2$$
+    再套用平方差公式：
+    $$= (x - 3 + y)(x - 3 - y)$$
+  </div></details>
+</div>
+
+<h2>四、十字交乘法（$x^2 + px + q$ 型）</h2>
+<p>不是所有的二次三項式都是完全平方式。例如 $x^2 + 5x + 6$，它的常數項 $6$ 並不是整數的平方，無法直接套用和差平方公式。那要怎麼分解它呢？我們把 $(x + a)(x + b)$ 展開來找線索！</p>
+
+<div class="box why">
+  <span class="label">💡 為什麼？　十字交乘法的原理（領導係數為 $1$）</span>
+  <p>將兩個一次式 $(x + a)$ 與 $(x + b)$ 相乘展開：</p>
+  $$(x + a)(x + b) = x^2 + bx + ax + ab = x^2 + \underbrace{(a + b)}_{p}x + \underbrace{ab}_{q}$$
+  <p>倒過來看，若要把 $x^2 + px + q$ 分解成 $(x + a)(x + b)$，我們只需要找到兩個整數 $a$、$b$，同時滿足兩個條件：</p>
+  <ul>
+    <li><strong>相乘等於常數項</strong>：$a \times b = q$</li>
+    <li><strong>相加等於一次項係數</strong>：$a + b = p$</li>
+  </ul>
+  <p>為了有系統地記錄嘗試過程，我們把 $x^2$ 拆成 $x \cdot x$ 寫在左邊，把常數項 $q$ 拆成 $a \cdot b$ 寫在右邊，<strong>交叉相乘再相加</strong>，檢查是否等於中間項 $px$。這就是大名鼎鼎的<strong>十字交乘法</strong>：</p>
+  <svg width="580" height="185" viewBox="0 0 580 185" role="img" aria-label="十字交乘法示意圖：分解 x²+5x+6 與 x²-x-12">
+    <text x="140" y="24" font-size="16" text-anchor="middle" fill="#2f5d8a" font-weight="700">x² + 5x + 6</text>
+    <g font-size="16" text-anchor="middle" fill="#1f2933">
+      <text x="85" y="68">x</text>
+      <text x="185" y="68">+2</text>
+      <text x="85" y="116">x</text>
+      <text x="185" y="116">+3</text>
+    </g>
+    <line x1="102" y1="62" x2="165" y2="110" stroke="#2f5d8a" stroke-width="1.8"/>
+    <line x1="102" y1="110" x2="165" y2="62" stroke="#2f5d8a" stroke-width="1.8"/>
+    <line x1="55" y1="130" x2="225" y2="130" stroke="#1f2933" stroke-width="1.5"/>
+    <text x="140" y="152" font-size="14" text-anchor="middle" fill="#3c8c74" font-weight="600">2x + 3x = +5x ✓</text>
+    <text x="140" y="175" font-size="14" text-anchor="middle" fill="#1f2933">橫著讀：(x + 2)(x + 3)</text>
+    <line x1="290" y1="12" x2="290" y2="175" stroke="#e4e1d8" stroke-width="2" stroke-dasharray="5,4"/>
+    <text x="438" y="24" font-size="16" text-anchor="middle" fill="#2f5d8a" font-weight="700">x² − x − 12</text>
+    <g font-size="16" text-anchor="middle" fill="#1f2933">
+      <text x="383" y="68">x</text>
+      <text x="483" y="68">−4</text>
+      <text x="383" y="116">x</text>
+      <text x="483" y="116">+3</text>
+    </g>
+    <line x1="400" y1="62" x2="463" y2="110" stroke="#2f5d8a" stroke-width="1.8"/>
+    <line x1="400" y1="110" x2="463" y2="62" stroke="#2f5d8a" stroke-width="1.8"/>
+    <line x1="353" y1="130" x2="523" y2="130" stroke="#1f2933" stroke-width="1.5"/>
+    <text x="438" y="152" font-size="14" text-anchor="middle" fill="#3c8c74" font-weight="600">(−4x) + 3x = −x ✓</text>
+    <text x="438" y="175" font-size="14" text-anchor="middle" fill="#1f2933">橫著讀：(x − 4)(x + 3)</text>
+  </svg>
+</div>
+
+<div class="box thm">
+  <span class="label">技巧　判斷 $a$、$b$ 正負號的快速口訣</span>
+  分解 $x^2 + px + q = (x + a)(x + b)$ 時，先看常數項 $q$ 的正負，再看一次項係數 $p$ 的正負：
+  <ul>
+    <li><strong>$q \gt  0$（積為正）</strong>：$a$、$b$ 必<strong>同號</strong>（兩正或兩負）。此時看 $p$：若 $p \gt  0$ 則兩正；若 $p \lt  0$ 則兩負。兩數絕對值「相加」等於 $|p|$。</li>
+    <li><strong>$q \lt  0$（積為負）</strong>：$a$、$b$ 必<strong>異號</strong>（一正一負）。此時兩數絕對值「相減」等於 $|p|$，且<strong>絕對值較大的那個數跟 $p$ 同號</strong>。</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7　十字交乘法基本型（四種正負號組合）</span>
+  將下列各式因式分解：<br>
+  (1) $x^2 + 7x + 12$<br>
+  (2) $x^2 - 9x + 20$<br>
+  (3) $x^2 + 2x - 15$<br>
+  (4) $x^2 - 4x - 21$
+  <details><summary>看詳解</summary><div>
+    (1) 常數項 $+12 \gt  0$（同號），中間項 $+7 \gt  0$（兩正）。找相乘為 $12$、相加為 $7$ 的兩正數：$3$ 和 $4$。
+    $$x^2 + 7x + 12 = (x + 3)(x + 4)$$
+    (2) 常數項 $+20 \gt  0$（同號），中間項 $-9 \lt  0$（兩負）。找相乘為 $20$、相加為 $-9$ 的兩負數：$-4$ 和 $-5$。
+    $$x^2 - 9x + 20 = (x - 4)(x - 5)$$
+    (3) 常數項 $-15 \lt  0$（異號），中間項 $+2 \gt  0$（大數為正）。找相乘為 $15$、相差為 $2$ 的兩數：$5$ 和 $3$，大數取正得 $+5$ 與 $-3$（驗算：$5 + (-3) = +2$）。
+    $$x^2 + 2x - 15 = (x + 5)(x - 3)$$
+    (4) 常數項 $-21 \lt  0$（異號），中間項 $-4 \lt  0$（大數為負）。找相乘為 $21$、相差為 $4$ 的兩數：$7$ 和 $3$，大數取負得 $-7$ 與 $+3$（驗算：$-7 + 3 = -4$）。
+    $$x^2 - 4x - 21 = (x - 7)(x + 3)$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8　先提公因式與雙變數二次三項式</span>
+  將下列各式因式分解：<br>
+  (1) $2x^2 - 14x + 24$<br>
+  (2) $x^2 - 3xy - 10y^2$
+  <details><summary>看詳解</summary><div>
+    (1) <strong>永遠先提公因式！</strong>三項皆為偶數，先提出 $2$：
+    $$2x^2 - 14x + 24 = 2(x^2 - 7x + 12)$$
+    接著對 $x^2 - 7x + 12$ 做十字交乘：兩負數相乘為 $12$、相加為 $-7$，即 $-3$ 與 $-4$：
+    $$= 2(x - 3)(x - 4)$$
+    <br>
+    (2) <strong>看到 $x^2$、$xy$、$y^2$（齊次二次式），把 $y$ 先當成常數看待</strong>：<br>
+    只要在常數項拆出來的兩個數字後面都補上 $y$ 即可！找相乘為 $-10$、相加為 $-3$ 的兩數：$-5$ 與 $+2$。
+    $$x^2 - 3xy - 10y^2 = (x - 5y)(x + 2y)$$
+    （驗算：展開得 $x^2 + 2xy - 5xy - 10y^2 = x^2 - 3xy - 10y^2$，完全正確！）
+  </div></details>
+</div>
+
+<h2>五、十字交乘法（$ax^2 + bx + c$ 型，$a \ne 1$）</h2>
+<p>當 $x^2$ 的係數 $a$ 不等於 $1$（例如 $6x^2 - 7x - 3$）時，除了右邊的常數項 $c$ 要拆成兩數相乘，左邊的 $a$ 也要跟著拆成兩數相乘！</p>
+
+<div class="box why">
+  <span class="label">💡 為什麼？　一般型十字交乘法與「無公因式剪枝原則」</span>
+  <p>將 $(px + r)(qx + s)$ 展開，得到：</p>
+  $$(px + r)(qx + s) = \underbrace{pq}_{a}x^2 + \underbrace{(ps + qr)}_{b}x + \underbrace{rs}_{c}$$
+  <p>因此，把左邊 $a$ 拆成 $p \cdot q$、右邊 $c$ 拆成 $r \cdot s$，只要交叉相乘的和 $ps + qr$ 恰好等於 $b$，橫著讀就是答案 $(px + r)(qx + s)$！</p>
+  <p><strong>高手秘訣（無公因式剪枝原則）</strong>：當 $a$ 和 $c$ 的因數很多時，難道要盲目亂試嗎？不需要！</p>
+  <p>假設原本的 $ax^2 + bx + c$ 已經提完公因式（也就是 $a, b, c$ 沒有共同大於 $1$ 的公因數），那麼<strong>在十字交乘的同一橫列中，$(p, r)$ 必互質，$(q, s)$ 也必互質</strong>！因為如果 $p$ 和 $r$ 有公因數 $d \gt  1$，那麼 $(px + r)$ 就能提出 $d$，這會導致原式也能提出 $d$，與「原式已無公因式」矛盾！利用這個原則，往往一兩次就能鎖定唯一正確的組合。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9　一般型二次三項式的十字交乘</span>
+  將下列各式因式分解：<br>
+  (1) $3x^2 + 10x + 8$<br>
+  (2) $6x^2 - 7x - 3$
+  <details><summary>看詳解</summary><div>
+    (1) 先檢查 $3, 10, 8$ 無公因數。左邊 $3$ 只能拆成 $3 \times 1$；右邊 $+8$ 且中間項 $+10$ 皆為正，所以兩數皆正，可能是 $(1, 8)$ 或 $(2, 4)$：
+    <ul>
+      <li>試 $3x$ 配 $+4$、$x$ 配 $+2$：交叉和 $= 3x(2) + x(4) = 6x + 4x = 10x$，命中！</li>
+    </ul>
+    橫著讀寫出答案：
+    $$3x^2 + 10x + 8 = (3x + 4)(x + 2)$$
+    <br>
+    (2) 先檢查 $6, -7, -3$ 無公因數。右邊 $-3$ 只能拆成 $1$ 與 $3$（一正一負）；左邊 $6$ 可拆成 $1 \times 6$ 或 $2 \times 3$。
+    <ul>
+      <li><strong>用「無公因式原則」秒殺</strong>：$6$ 和 $3$ 有公因數 $3$，所以 $3$ 絕對不能跟 $6$ 或 $3$ 放在同一橫列！因此如果左邊拆成 $2 \times 3$，右邊的 $3$ <strong>只能</strong>放在 $2$ 的那一列，而 $1$ 放在 $3$ 的那一列！</li>
+      <li>試 $(2x, -3)$ 與 $(3x, +1)$：交叉和 $= 2x(1) + 3x(-3) = 2x - 9x = -7x$，一次命中！</li>
+    </ul>
+    橫著讀寫出答案：
+    $$6x^2 - 7x - 3 = (2x - 3)(3x + 1)$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10　負領導係數、高次降次與分數係數</span>
+  將下列各式因式分解：<br>
+  (1) $-4x^2 + 11x + 3$<br>
+  (2) $2x^4 - 7x^2 - 4$<br>
+  (3) $\dfrac{1}{2}x^2 - \dfrac{5}{2}x + 3$
+  <details><summary>看詳解</summary><div>
+    (1) <strong>看到首項為負，先提負號</strong>，讓領導係數變正，十字交乘才不容易搞混正負號：
+    $$-4x^2 + 11x + 3 = -(4x^2 - 11x - 3)$$
+    對 $4x^2 - 11x - 3$ 做十字交乘：左邊拆 $4 \times 1$，右邊拆 $(+1) \times (-3)$，交叉和 $= 4x(-3) + x(1) = -12x + x = -11x$，正確！
+    $$= -(4x + 1)(x - 3)$$
+    <br>
+    (2) <strong>看到只有 $x^4$ 與 $x^2$（雙二次式），把 $x^2$ 當成一個整體</strong>做十字交乘：<br>
+    左邊 $2x^4 = (2x^2)(x^2)$，右邊 $-4 = (+1)(-4)$，交叉和 $= 2x^2(-4) + x^2(1) = -7x^2$：
+    $$2x^4 - 7x^2 - 4 = (2x^2 + 1)(x^2 - 4)$$
+    <strong>千萬別忘記檢查完全分解！</strong>$x^2 - 4$ 還可以套平方差公式：
+    $$= (2x^2 + 1)(x + 2)(x - 2)$$
+    <br>
+    (3) <strong>看到分數係數，先把分母的最小公倍數的倒數提出來</strong>，讓括號內變成整係數多項式！<br>
+    這裡先提出 $\frac{1}{2}$：
+    $$\frac{1}{2}x^2 - \frac{5}{2}x + 3 = \frac{1}{2}(x^2 - 5x + 6) = \frac{1}{2}(x - 2)(x - 3)$$
+  </div></details>
+</div>
+
+<h2>六、綜合運用與進階技巧</h2>
+<p>學完了提公因式、分組、乘法公式與十字交乘，當考卷上同時混合各種題型出現時，要怎麼冷靜判斷該用哪一招？請把下面的<strong>因式分解標準思考流程（SOP）</strong>刻在腦海裡：</p>
+
+<svg width="600" height="265" viewBox="0 0 600 265" role="img" aria-label="因式分解標準思考流程圖：先提公因式，再依項數選方法，最後檢查是否完全分解">
+  <rect x="155" y="8" width="290" height="38" rx="8" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.8"/>
+  <text x="300" y="32" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="700">步驟 1：先提公因式（含首項負號）</text>
+  <line x1="300" y1="46" x2="300" y2="70" stroke="#1f2933" stroke-width="1.8"/>
+  <polygon points="300,74 295,65 305,65" fill="#1f2933"/>
+  <rect x="190" y="74" width="220" height="34" rx="8" fill="#fcf8e6" stroke="#b59a3a" stroke-width="1.6"/>
+  <text x="300" y="96" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="700">步驟 2：數一數括號內有幾項？</text>
+  <line x1="230" y1="108" x2="105" y2="134" stroke="#1f2933" stroke-width="1.6"/>
+  <polygon points="102,135 112,136 109,128" fill="#1f2933"/>
+  <line x1="300" y1="108" x2="300" y2="132" stroke="#1f2933" stroke-width="1.6"/>
+  <polygon points="300,136 295,127 305,127" fill="#1f2933"/>
+  <line x1="370" y1="108" x2="495" y2="134" stroke="#1f2933" stroke-width="1.6"/>
+  <polygon points="498,135 491,128 488,136" fill="#1f2933"/>
+  <rect x="20" y="136" width="165" height="58" rx="6" fill="#f3eefb" stroke="#6f52a3" stroke-width="1.5"/>
+  <text x="102" y="156" font-size="14" text-anchor="middle" fill="#6f52a3" font-weight="700">兩項</text>
+  <text x="102" y="175" font-size="13" text-anchor="middle" fill="#1f2933">平方差 A² − B²</text>
+  <text x="102" y="190" font-size="12" text-anchor="middle" fill="#5f6b7a">（延伸：立方和／差）</text>
+  <rect x="218" y="136" width="165" height="58" rx="6" fill="#f6f8f3" stroke="#3c8c74" stroke-width="1.5"/>
+  <text x="300" y="156" font-size="14" text-anchor="middle" fill="#3c8c74" font-weight="700">三項</text>
+  <text x="300" y="175" font-size="13" text-anchor="middle" fill="#1f2933">和／差平方公式</text>
+  <text x="300" y="190" font-size="13" text-anchor="middle" fill="#1f2933">或 十字交乘法</text>
+  <rect x="415" y="136" width="165" height="58" rx="6" fill="#fdf1ec" stroke="#b94a48" stroke-width="1.5"/>
+  <text x="498" y="156" font-size="14" text-anchor="middle" fill="#b94a48" font-weight="700">四項以上／複雜式</text>
+  <text x="498" y="175" font-size="13" text-anchor="middle" fill="#1f2933">二二或三一分組</text>
+  <text x="498" y="190" font-size="13" text-anchor="middle" fill="#1f2933">或 換元法（整體代換）</text>
+  <line x1="102" y1="194" x2="102" y2="206" stroke="#1f2933" stroke-width="1.6"/>
+  <line x1="300" y1="194" x2="300" y2="214" stroke="#1f2933" stroke-width="1.6"/>
+  <line x1="498" y1="194" x2="498" y2="206" stroke="#1f2933" stroke-width="1.6"/>
+  <line x1="102" y1="206" x2="498" y2="206" stroke="#1f2933" stroke-width="1.6"/>
+  <polygon points="300,218 295,209 305,209" fill="#1f2933"/>
+  <rect x="115" y="218" width="370" height="38" rx="8" fill="#eef7f4" stroke="#3c8c74" stroke-width="1.8"/>
+  <text x="300" y="242" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="700">步驟 3：檢查每個括號，分解到不能再分解！</text>
+</svg>
+
+<div class="box thm">
+  <span class="label">技巧　換元法（整體代換）</span>
+  當一個多項式中，某個相同的「多項式區塊」（例如 $x^2 + 3x$）重複出現多次時，可以暫時令它等於一個新符號 $A$，把原本複雜的高次式化簡成熟悉的二次式來分解，分解完再把 $A$ 換回原式並繼續檢查是否能再分解。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11　換元法與適當配對展開</span>
+  將下列各式因式分解：<br>
+  (1) $(x^2 + 3x)^2 - 2(x^2 + 3x) - 8$<br>
+  (2) $(x + 1)(x + 2)(x + 3)(x + 4) - 24$
+  <details><summary>看詳解</summary><div>
+    (1) <strong>看到 $(x^2 + 3x)$ 重複出現，立刻用換元法！</strong><br>
+    令 $A = x^2 + 3x$，原式變成：
+    $$A^2 - 2A - 8 = (A - 4)(A + 2)$$
+    把 $A = x^2 + 3x$ 換回來：
+    $$= (x^2 + 3x - 4)(x^2 + 3x + 2)$$
+    <strong>檢查每個括號能不能再分解</strong>：兩個二次三項式都還能再做十字交乘！
+    $$= (x + 4)(x - 1)(x + 1)(x + 2)$$
+    <br>
+    (2) <strong>看到四個連續一次式相乘再加減常數，千萬別亂乘，要「頭尾配對、中間配對」</strong>，讓它們展開後產生相同的 $x^2 + 5x$！<br>
+    因為 $1 + 4 = 2 + 3 = 5$，所以把 $(x+1)(x+4)$ 與 $(x+2)(x+3)$ 兩兩先乘開：
+    $$\bigl[(x + 1)(x + 4)\bigr]\bigl[(x + 2)(x + 3)\bigr] - 24 = (x^2 + 5x + 4)(x^2 + 5x + 6) - 24$$
+    令 $A = x^2 + 5x$，原式變成：
+    $$(A + 4)(A + 6) - 24 = (A^2 + 10A + 24) - 24 = A^2 + 10A = A(A + 10)$$
+    把 $A = x^2 + 5x$ 換回來：
+    $$= (x^2 + 5x)(x^2 + 5x + 10) = x(x + 5)(x^2 + 5x + 10)$$
+    檢查 $x^2 + 5x + 10$：找兩正數相乘為 $10$（$1\times 10$ 或 $2\times 5$），相加分別為 $11$ 和 $7$，都不等於 $5$，無法在有理數範圍內再分解，故答案為 $x(x + 5)(x^2 + 5x + 10)$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12　因式分解的數值巧算與幾何應用</span>
+  (1) 利用因式分解，求 $999^2 - 1$ 與 $199^2 + 2 \times 199 + 1$ 的值。<br>
+  (2) 一個長方形的面積為 $(6x^2 + 13x - 5)$ 平方公分（其中 $x \gt  1$）。若長方形的長與寬皆為 $x$ 的整係數一次多項式，求此長方形的周長。
+  <details><summary>看詳解</summary><div>
+    (1) 看到平方差與和的平方結構，直接套用公式化簡成整百、整千的乘法：
+    <ul>
+      <li>$999^2 - 1 = 999^2 - 1^2 = (999 + 1)(999 - 1) = 1000 \times 998 = 998000$。</li>
+      <li>$199^2 + 2 \times 199 + 1 = (199 + 1)^2 = 200^2 = 40000$。</li>
+    </ul>
+    (2) 長方形面積 $=$ 長 $\times$ 寬，因此只要將 $6x^2 + 13x - 5$ 因式分解，兩個一次因式就是長與寬！<br>
+    用十字交乘法分解 $6x^2 + 13x - 5$：左邊拆 $2 \times 3$，右邊拆 $(+5) \times (-1)$，交叉和 $= 2x(-1) + 3x(5) = -2x + 15x = +13x$，正確！
+    $$6x^2 + 13x - 5 = (2x + 5)(3x - 1)$$
+    因為 $x \gt  1$，兩因式皆為正數，故長與寬分別為 $(2x + 5)$ 公分與 $(3x - 1)$ 公分。<br>
+    周長 $= 2\bigl[(2x + 5) + (3x - 1)\bigr] = 2(5x + 4) = (10x + 8)$ 公分。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🌟 延伸 1　立方和與立方差公式（高中銜接／競賽常用）</span>
+  <p>我們知道平方差 $a^2 - b^2$ 可以分解，但平方和 $a^2 + b^2$ 在實數範圍內不能分解。然而到了<strong>三次方</strong>，不論是「立方和」還是「立方差」竟然都可以因式分解！</p>
+  $$a^3 + b^3 = (a + b)(a^2 - ab + b^2)$$
+  $$a^3 - b^3 = (a - b)(a^2 + ab + b^2)$$
+  <p><strong>為什麼？</strong>直接將右邊乘開驗證：
+  $$(a + b)(a^2 - ab + b^2) = a^3 - a^2b + ab^2 + a^2b - ab^2 + b^3 = a^3 + b^3$$
+  把 $b$ 換成 $-b$ 就立刻得到立方差公式！記憶口訣：<strong>前面括號同號，後面括號中間項變號（且沒有 $2$！）</strong>。</p>
+  <p><strong>範例</strong>：因式分解 (1) $8x^3 - 27$；(2) $x^6 - 1$。</p>
+  <details><summary>看詳解</summary><div>
+    (1) 把 $8x^3$ 看成 $(2x)^3$，$27$ 看成 $3^3$，套用立方差公式：
+    $$8x^3 - 27 = (2x)^3 - 3^3 = (2x - 3)\bigl[(2x)^2 + (2x)(3) + 3^2\bigr] = (2x - 3)(4x^2 + 6x + 9)$$
+    (2) $x^6 - 1$ 既是平方差也是立方差，建議<strong>先平方差再立方和／差</strong>（分解最徹底！）：
+    $$x^6 - 1 = (x^3)^2 - 1^2 = (x^3 + 1)(x^3 - 1)$$
+    再分別套用立方和與立方差公式：
+    $$= (x + 1)(x^2 - x + 1)(x - 1)(x^2 + x + 1)$$
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🌟 延伸 2　「補項配平方差」與高中因式定理預告</span>
+  <p><strong>1. 蘇菲・熱爾曼恆等式（拆項／補項技巧）</strong>：多項式 $x^4 + 4$ 看起來像是「平方和」$(x^2)^2 + 2^2$，好像不能分解？其實在整係數範圍內它<strong>可以</strong>分解！關鍵在於「補上中間項 $+4x^2$ 湊成完全平方，再減掉 $4x^2$ 製造平方差」：</p>
+  $$x^4 + 4 = (x^4 + 4x^2 + 4) - 4x^2 = (x^2 + 2)^2 - (2x)^2 = (x^2 + 2x + 2)(x^2 - 2x + 2)$$
+  <p><strong>2. 預告高中「因式定理」</strong>：在例題 1 中，我們用多項式除法檢查 $x + 2$ 是否為 $3x^2 + 5x + k$ 的因式。到高一〈多項式的運算與除法原理〉時，你會學到一個超快的定理：<strong>$x - a$ 是 $P(x)$ 的因式 $\iff P(a) = 0$</strong>！</p>
+  <p>拿例題 1(2) 試試看：令 $x = -2$ 代入 $3x^2 + 5x + k = 0$，得 $3(-2)^2 + 5(-2) + k = 12 - 10 + k = 0 \implies k = -2$，三秒鐘就得到一模一樣的答案！</p>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>提公因式時漏掉「$1$」</strong>：例如把 $3x^2 + 3x$ 錯寫成 $3x(x)$。當一整項剛好等於公因式時，提出後括號內應留下 $1$，正確為 $3x(x + 1)$（展開驗算立刻會發現錯誤）。</li>
+    <li><strong>忘記先提公因式，或分解不完全</strong>：例如把 $2x^2 - 8$ 寫成 $(2x + 4)(x - 2)$，或把 $x^4 - 1$ 寫成 $(x^2 + 1)(x^2 - 1)$ 就停筆。前者還可從 $(2x+4)$ 提出 $2$ 得 $2(x+2)(x-2)$；後者的 $(x^2 - 1)$ 還可再分解成 $(x+1)(x-1)$。</li>
+    <li><strong>誤把「平方和」當成可套公式分解</strong>：例如誤以為 $x^2 + 9 = (x + 3)^2$ 或 $(x + 3)(x - 3)$。實際上 $(x+3)^2 = x^2 + 6x + 9$（少了中間項 $6x$），而 $x^2 + 9$ 在實數範圍內無法因式分解。</li>
+    <li><strong>十字交乘寫答案時「交叉寫」</strong>：十字交乘是「交叉相乘來驗算中間項」，但最後寫出因式時一定要<strong>橫著讀</strong>！例如 $2x$ 與 $-3$ 在第一列、$3x$ 與 $+1$ 在第二列，答案是 $(2x - 3)(3x + 1)$，絕不是 $(2x + 1)(3x - 3)$。</li>
+    <li><strong>提負號或加括號時漏變號</strong>：例如 $x^3 - 2x^2 - 3x + 6$ 錯寫成 $(x^3 - 2x^2) - (3x + 6)$。括號前是減號時，括號內每一項都要變號，正確應為 $(x^3 - 2x^2) - (3x - 6)$。</li>
+  </ul>
+</div>
+
+<h2>七、隨堂練習</h2>
+<ol class="practice">
+  <li>判別 $x - 2$ 是不是 $x^2 + x - 6$ 的因式。<div class="answer-space"></div></li>
+  <li>因式分解：$8x^3 - 12x^2$。<div class="answer-space"></div></li>
+  <li>因式分解：$5(x - 2) - x(2 - x)$。<div class="answer-space"></div></li>
+  <li>因式分解：$16x^2 - 49$。<div class="answer-space"></div></li>
+  <li>因式分解：$x^2 - 10x + 25$。<div class="answer-space"></div></li>
+  <li>因式分解：$x^2 + 5x - 14$。<div class="answer-space"></div></li>
+  <li>因式分解：$2x^2 + 7x + 3$。<div class="answer-space"></div></li>
+  <li>因式分解：$x^3 + 3x^2 - 4x - 12$。<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案與關鍵步驟</summary><div>
+  1. <strong>是</strong>；$(x^2 + x - 6) \div (x - 2) = x + 3$ 餘 $0$，即 $x^2 + x - 6 = (x - 2)(x + 3)$。<br>
+  2. $4x^2(2x - 3)$（提公因式 $4x^2$）。<br>
+  3. $(x - 2)(x + 5)$（先將 $-x(2-x)$ 變號為 $+x(x-2)$，再提 $(x-2)$）。<br>
+  4. $(4x + 7)(4x - 7)$（平方差：$(4x)^2 - 7^2$）。<br>
+  5. $(x - 5)^2$（差的平方：$x^2 - 2\cdot x\cdot 5 + 5^2$）。<br>
+  6. $(x + 7)(x - 2)$（十字交乘：$7 \times (-2) = -14$ 且 $7 + (-2) = 5$）。<br>
+  7. $(2x + 1)(x + 3)$（十字交乘：$2x\cdot 3 + x\cdot 1 = 7x$）。<br>
+  8. $(x + 3)(x + 2)(x - 2)$（二二分組得 $x^2(x+3) - 4(x+3) = (x+3)(x^2-4)$，再套平方差）。
+</div></details>
+
+<h2>八、課後習題</h2>
+<h3>基礎題</h3>
+<ol class="practice">
+  <li>已知 $x - 4$ 是 $2x^2 - 5x + m$ 的因式，求常數 $m$ 的值，並將此多項式因式分解。</li>
+  <li>因式分解：$3a^2b - 6ab^2 + 9ab$。</li>
+  <li>因式分解：$25x^2 - 30xy + 9y^2$。</li>
+  <li>因式分解：$x^2 - 11x + 28$。</li>
+  <li>因式分解：$3x^2 - 10x - 8$。</li>
+</ol>
+<h3>進階題</h3>
+<ol class="practice" start="6">
+  <li>因式分解：$3x^3 - 27x$。</li>
+  <li>因式分解：$a^2 - b^2 + 4b - 4$。</li>
+  <li>因式分解：$-6x^2 + 19x - 10$。</li>
+  <li>因式分解：$(x^2 - 2x)^2 - 2(x^2 - 2x) - 3$。</li>
+</ol>
+<h3>挑戰題</h3>
+<ol class="practice" start="10">
+  <li>因式分解：$x^4 - 13x^2 + 36$。</li>
+  <li>已知一個正方形的面積為 $(x^2 + 8x + 16)$ 平方公分，另一個長方形的面積為 $(x^2 + 5x + 4)$ 平方公分（其中 $x \gt  0$）。若將這兩塊圖形沿著長度為 $(x + 4)$ 公分的共用邊拼成一個大長方形，求此大長方形的另一邊長與周長。</li>
+  <li>（延伸挑戰）仿照延伸 2 的補項配平方差技巧，因式分解 $x^4 + x^2 + 1$。</li>
+</ol>
+<details><summary>課後習題答案與關鍵步驟</summary><div>
+  1. $m = -12$；因式分解結果為 $(x - 4)(2x + 3)$。（以多項式除法得商式 $2x + 3$、餘式 $m + 12 = 0 \implies m = -12$）<br>
+  2. $3ab(a - 2b + 3)$。（提出最大公因式 $3ab$）<br>
+  3. $(5x - 3y)^2$。（$(5x)^2 - 2(5x)(3y) + (3y)^2$）<br>
+  4. $(x - 4)(x - 7)$。（兩負數 $(-4)(-7) = 28$，$(-4)+(-7) = -11$）<br>
+  5. $(3x + 2)(x - 4)$。（十字交乘：$3x(-4) + x(2) = -10x$）<br>
+  6. $3x(x + 3)(x - 3)$。（先提公因式 $3x$ 得 $3x(x^2 - 9)$，再套平方差）<br>
+  7. $(a + b - 2)(a - b + 2)$。（三一分組：$a^2 - (b^2 - 4b + 4) = a^2 - (b - 2)^2$，再套平方差）<br>
+  8. $-(2x - 5)(3x - 2)$。（先提負號得 $-(6x^2 - 19x + 10)$，再十字交乘：$2x(-2) + 3x(-5) = -19x$）<br>
+  9. $(x - 3)(x + 1)(x - 1)^2$。（令 $A = x^2 - 2x$，原式 $= A^2 - 2A - 3 = (A - 3)(A + 1) = (x^2 - 2x - 3)(x^2 - 2x + 1) = (x - 3)(x + 1)(x - 1)^2$）<br>
+  10. $(x + 2)(x - 2)(x + 3)(x - 3)$。（先對 $x^2$ 十字交乘得 $(x^2 - 4)(x^2 - 9)$，兩括號各再套一次平方差）<br>
+  11. 另一邊長為 $(2x + 5)$ 公分，周長為 $(6x + 18)$ 公分。（總面積 $= (x^2+8x+16)+(x^2+5x+4) = (x+4)^2 + (x+4)(x+1) = (x+4)\bigl[(x+4)+(x+1)\bigr] = (x+4)(2x+5)$，故另一邊長為 $2x+5$；周長 $= 2\bigl[(x+4)+(2x+5)\bigr] = 6x+18$）<br>
+  12. $(x^2 + x + 1)(x^2 - x + 1)$。（補上 $x^2$ 再減去 $x^2$：$x^4 + x^2 + 1 = (x^4 + 2x^2 + 1) - x^2 = (x^2 + 1)^2 - x^2 = (x^2 + x + 1)(x^2 - x + 1)$）
+</div></details>
+
+<h2>九、重點整理</h2>
+<div class="box tip">
+  <span class="label">📋 因式分解核心方法總表</span>
+  <table>
+    <thead>
+      <tr>
+        <th>方法</th>
+        <th>適用時機與特徵</th>
+        <th>核心公式／操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>提公因式法</strong></td>
+        <td><strong>永遠第一步！</strong>各項有共同數字、字母或括號</td>
+        <td>$ma + mb = m(a + b)$；注意 $b - a = -(a - b)$</td>
+      </tr>
+      <tr>
+        <td><strong>平方差公式</strong></td>
+        <td>兩項相減，且皆為平方形式</td>
+        <td>$A^2 - B^2 = (A + B)(A - B)$</td>
+      </tr>
+      <tr>
+        <td><strong>和差平方公式</strong></td>
+        <td>三項式，首尾為正平方項，中間為 $\pm 2AB$</td>
+        <td>$A^2 \pm 2AB + B^2 = (A \pm B)^2$</td>
+      </tr>
+      <tr>
+        <td><strong>十字交乘法</strong></td>
+        <td>一般二次三項式 $ax^2 + bx + c$</td>
+        <td>拆 $a = pq$、$c = rs$，使 $ps + qr = b$，橫寫 $(px+r)(qx+s)$</td>
+      </tr>
+      <tr>
+        <td><strong>分組分解法</strong></td>
+        <td>四項以上，整體無公因式</td>
+        <td>「二二分組」提公因式，或「三一分組」配平方差</td>
+      </tr>
+      <tr>
+        <td><strong>換元法</strong></td>
+        <td>相同多項式區塊重複出現</td>
+        <td>令重複區塊為 $A$，降次分解後再代回並檢查完全分解</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>最後提醒：做完因式分解後，花三秒鐘「心算展開檢查一次」，並確認「每個括號都已經分解到不能再分解」，正確率就能大幅提升！</p>
+  <p>準備好進入下一課了嗎？在下一課<strong>〈一元二次方程式〉</strong>中，我們將立刻把今天練熟的因式分解派上用場，把看似棘手的二次方程式 $ax^2 + bx + c = 0$ 拆解成兩個一次因式的乘積，輕鬆解出所有未知數的解！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_3_畢氏定理.html">← 上一課：畢氏定理</a>
+  <a href="lesson_5_一元二次方程式.html">下一課：一元二次方程式 →</a>
+</footer>
+</div>
+</body>
+</html>

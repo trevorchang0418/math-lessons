@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中一年級｜第 4 課 直線方程式</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">高中一年級</a> › 第 4 課</nav>
+
+<header class="lesson">
+  <div class="tag">高中一年級・第 4 課</div>
+  <h1>直線方程式</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>理解斜率的意義，會由兩點求斜率，並能用斜率判斷三點共線。</li>
+    <li>理解傾斜角與斜率的關係 $m=\tan\theta$，能由斜率求出常見特殊角的傾斜角。</li>
+    <li>熟練直線方程式的五種形式：點斜式、斜截式、兩點式、截距式、一般式，並能依題目條件選用最方便的形式。</li>
+    <li>能用斜率與一般式係數判斷兩直線平行或垂直，並求出平行線、垂直線的方程式。</li>
+    <li>理解兩直線交點與聯立方程式的關係，能判斷兩直線相交、平行或重合，並處理三角形外心、垂心等幾何應用。</li>
+    <li>理解並熟練「點到直線的距離公式」與「兩平行線間的距離公式」，能求出已知距離的直線。</li>
+    <li>會求點關於直線的投影點與對稱點、處理最短路徑問題，並能用二元一次不等式判斷點在直線的同側或異側。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li><strong>第 2 課〈實數與數線〉</strong>：數線上兩點距離、絕對值的意義與 $\sqrt{x^2}=|x|$。這一課的距離公式會用到平方與開方。</li>
+    <li><strong>第 3 課〈絕對值與不等式〉</strong>：$|x-a|$ 是 $x$ 到 $a$ 的距離；解絕對值與二次不等式時需要分析正負號與分段討論。距離公式與直線兩側判斷都會直接用到。</li>
+    <li><strong>國中〈直角坐標平面〉</strong>：點 $P(x,y)$ 的意義；$A(x_1,y_1)$、$B(x_2,y_2)$ 的距離 $\overline{AB}=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$，中點坐標 $\left(\dfrac{x_1+x_2}{2},\dfrac{y_1+y_2}{2}\right)$。</li>
+    <li><strong>國中〈二元一次聯立方程式〉</strong>：加減消去法、代入消去法；兩條直線的交點坐標就是聯立方程式的解。</li>
+    <li><strong>國中〈相似三角形與畢氏定理〉</strong>：相似三角形對應邊成比例；直角三角形兩股平方和等於斜邊平方。這兩個工具是推導「斜率與選點無關」、「垂直條件」與「點到直線距離」的關鍵。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 這一課在學什麼、為什麼要學</span>
+  <p>國中我們已經會在坐標平面上「畫」直線：給兩個點，拿直尺連起來就是一條直線。但數學家不滿足於「畫」，他們想用<strong>算式</strong>把圖形說清楚。因為一旦圖形有了方程式，幾何問題就能變成代數問題：想知道兩條路會不會相交，解聯立方程式就好；想知道村莊離筆直的公路有多遠，代入距離公式就好。</p>
+  <p>這一課的核心只有一個問題：<strong>一條直線，需要多少資訊才能被完全確定？</strong>答案是「一個點 + 一個方向」，而「方向」可以用一個數字——<strong>斜率</strong>——來描述。整課依序推進：先定義斜率（第一節），再用斜率寫出五種直線方程式（第二節），接著用斜率與係數判斷平行與垂直（第三節），處理兩直線的交點與位置關係（第四節），推導點到直線與平行線的距離（第五節），最後結合垂直、交點與不等式，解決投影點、對稱點與直線兩側問題（第六節）。</p>
+  <p>直線方程式是高中解析幾何的起點。第 6 課〈圓與直線的關係〉會把圓的方程式和直線方程式放在一起，用這一課的「交點」與「距離公式」判斷直線與圓相交、相切或不相交；再往後的圓錐曲線、向量、微積分中的切線，全都建立在「用方程式描述圖形」這個想法上。因此每一個公式都不只是要背，而是要弄懂它<strong>從哪裡來</strong>。</p>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、坐標平面與直線的斜率</h2>
+<p>先看一個具體的問題。小明在爬一座山坡，他從海拔 $100$ 公尺處出發，水平前進了 $200$ 公尺後，海拔變成 $300$ 公尺。我們會說這座山坡「水平每走 $1$ 公尺，海拔上升 $1$ 公尺」，也就是坡度是 $1$。如果另一座山坡水平走 $200$ 公尺只上升 $50$ 公尺，坡度是 $\dfrac{50}{200}=\dfrac{1}{4}$，就會明顯平緩許多。</p>
+<p>把這個想法搬到坐標平面上：一條直線的傾斜程度，就是<strong>鉛直變化量</strong>與<strong>水平變化量</strong>的比值。這個比值有一個專門的名字，叫做<strong>斜率</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義　直線的斜率</span>
+  設 $P_1(x_1,y_1)$、$P_2(x_2,y_2)$ 是直線 $L$ 上兩個相異的點，且 $x_1\ne x_2$。定義直線 $L$ 的<strong>斜率</strong>為
+  $$m=\frac{y_2-y_1}{x_2-x_1}=\frac{\text{鉛直變化量（}y\text{ 的差）}}{\text{水平變化量（}x\text{ 的差）}}.$$
+  <ul>
+    <li>分子 $y_2-y_1$ 代表「往上或往下多少」，分母 $x_2-x_1$ 代表「往右或往左多少」。</li>
+    <li>若 $x_1=x_2$（兩點在同一條<strong>鉛直線</strong>上），分母為 $0$，此時<strong>斜率不存在</strong>（不是 $0$）。</li>
+    <li>若 $y_1=y_2$（兩點在同一條<strong>水平線</strong>上），分子為 $0$，斜率 $m=0$。</li>
+  </ul>
+</div>
+
+<svg width="390" height="338" viewBox="0 -8 390 338" role="img" aria-label="坐標平面上過 A(1,1) 與 B(3,5) 的直線，水平變化量 2、鉛直變化量 4，斜率為 2">
+  <defs>
+    <marker id="axisArr1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#1f2933"/>
+    </marker>
+  </defs>
+  <g stroke="#e4e1d8" stroke-width="1">
+    <line x1="100" y1="20" x2="100" y2="290"/>
+    <line x1="140" y1="20" x2="140" y2="290"/>
+    <line x1="180" y1="20" x2="180" y2="290"/>
+    <line x1="220" y1="20" x2="220" y2="290"/>
+    <line x1="260" y1="20" x2="260" y2="290"/>
+    <line x1="300" y1="20" x2="300" y2="290"/>
+    <line x1="40" y1="240" x2="345" y2="240"/>
+    <line x1="40" y1="200" x2="345" y2="200"/>
+    <line x1="40" y1="160" x2="345" y2="160"/>
+    <line x1="40" y1="120" x2="345" y2="120"/>
+    <line x1="40" y1="80" x2="345" y2="80"/>
+    <line x1="40" y1="40" x2="345" y2="40"/>
+  </g>
+  <line x1="35" y1="280" x2="358" y2="280" stroke="#1f2933" stroke-width="1.5" marker-end="url(#axisArr1)"/>
+  <line x1="60" y1="305" x2="60" y2="14" stroke="#1f2933" stroke-width="1.5" marker-end="url(#axisArr1)"/>
+  <text x="364" y="284" font-size="14">x</text>
+  <text x="54" y="13" font-size="14">y</text>
+  <text x="44" y="296" font-size="13" fill="#5f6b7a">O</text>
+  <g font-size="12" fill="#5f6b7a" text-anchor="middle">
+    <text x="100" y="296">1</text><text x="140" y="296">2</text><text x="180" y="296">3</text><text x="220" y="296">4</text><text x="260" y="296">5</text><text x="300" y="296">6</text>
+    <text x="46" y="244">1</text><text x="46" y="204">2</text><text x="46" y="164">3</text><text x="46" y="124">4</text><text x="46" y="84">5</text><text x="46" y="44">6</text>
+  </g>
+  <line x1="80" y1="280" x2="200" y2="40" stroke="#2f5d8a" stroke-width="2.5"/>
+  <line x1="100" y1="240" x2="180" y2="240" stroke="#b5523b" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <line x1="180" y1="240" x2="180" y2="80" stroke="#b5523b" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <polyline points="170,240 170,230 180,230" fill="none" stroke="#b5523b" stroke-width="1.4"/>
+  <circle cx="100" cy="240" r="4.5" fill="#1f2933"/>
+  <circle cx="180" cy="80" r="4.5" fill="#1f2933"/>
+  <text x="64" y="232" font-size="14">A(1,1)</text>
+  <text x="188" y="76" font-size="14">B(3,5)</text>
+  <text x="122" y="258" font-size="14" fill="#b5523b">水平 2</text>
+  <text x="188" y="176" font-size="14" fill="#b5523b">鉛直 4</text>
+  <text x="205" y="126" font-size="14" fill="#2f5d8a" font-weight="600">斜率 m = 4 ÷ 2 = 2</text>
+</svg>
+<p>上圖中 $A(1,1)$、$B(3,5)$，水平走了 $3-1=2$，鉛直上升了 $5-1=4$，所以斜率 $m=\dfrac{4}{2}=2$。幾何意思是：<strong>從這條直線上任一點往右走 $1$ 單位，就會往上走 $2$ 單位。</strong></p>
+
+<div class="box why">
+  <span class="label">為什麼斜率與「選哪兩個點」無關？</span>
+  斜率如果會隨著選點而改變，它就不能代表「整條直線的傾斜程度」，這個定義就沒有意義了。所以我們必須證明：在同一直線上任取兩組點，算出來的比值都一樣。<br>
+  設 $P_1(x_1,y_1)$、$P_2(x_2,y_2)$ 與 $P_3(x_3,y_3)$、$P_4(x_4,y_4)$ 都在同一條非鉛直、非水平的直線 $L$ 上。分別過 $P_1,P_3$ 畫水平線，過 $P_2,P_4$ 畫鉛直線，交出兩個直角三角形。<br>
+  因為線段 $\overline{P_1P_2}$ 與 $\overline{P_3P_4}$ 都在直線 $L$ 上，兩水平線平行，所以兩個三角形與水平方向的夾角相等（同位角相等）；又各有一個直角，因此<strong>兩個直角三角形相似（AA 相似）</strong>。<br>
+  由相似三角形對應邊成比例，加上方向一致（同時往右上或同時往右下），可得
+  $$\frac{y_2-y_1}{x_2-x_1}=\frac{y_4-y_3}{x_4-x_3}.$$
+  也就是說，不論選直線上哪兩個相異點，算出來的斜率完全相同。$\blacksquare$<br>
+  這個證明同時揭示了斜率的幾何意義：<strong>斜率就是「直線與 $x$ 軸正向夾角」的正切值</strong>。
+</div>
+
+<div class="box thm">
+  <span class="label">定理　斜率與傾斜角</span>
+  直線 $L$ 與 $x$ 軸正向（往右上方量）所夾的角 $\theta$（規定 $0^\circ\le\theta\lt 180^\circ$）稱為 $L$ 的<strong>傾斜角</strong>。當 $\theta\ne90^\circ$ 時，斜率與傾斜角滿足
+  $$m=\tan\theta.$$
+  <ul>
+    <li>$m\gt 0\iff 0^\circ\lt \theta\lt 90^\circ$：直線由左下往右上傾斜。</li>
+    <li>$m\lt 0\iff 90^\circ\lt \theta\lt 180^\circ$：直線由左上往右下傾斜。</li>
+    <li>$m=0\iff\theta=0^\circ$：水平線（與 $x$ 軸平行或重合）。</li>
+    <li>$\theta=90^\circ$：鉛直線（與 $x$ 軸垂直），斜率不存在。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼 $m=\tan\theta$？</span>
+  先看直線往右上傾斜（$0^\circ\lt \theta\lt 90^\circ$）的情形：在直線上任取一點 $P$，從 $P$ 往右走 $1$ 單位到 $Q$，再從 $Q$ 往上走到直線上的 $R$。則 $\triangle PQR$ 是直角三角形，且 $\angle QPR=\theta$（因為 $\overline{PQ}$ 與 $x$ 軸正向平行，同位角相等）。<br>
+  由正切的定義：
+  $$\tan\theta=\frac{\text{對邊}}{\text{鄰邊}}=\frac{\overline{QR}}{\overline{PQ}}=\frac{\text{鉛直上升量}}{1}=\text{斜率 }m.$$
+  再看直線往右下傾斜（$90^\circ\lt \theta\lt 180^\circ$）的情形：此時從 $P$ 往右走 $1$ 單位，直線反而往下降了 $|m|=-m$ 單位，而直線與 $x$ 軸負向所夾的銳角為 $180^\circ-\theta$，於是 $\tan(180^\circ-\theta)=-m$。高一第 17 課〈三角比〉會把三角函數推廣到鈍角，定義 $\tan\theta=-\tan(180^\circ-\theta)$，因此鈍角時 $m=\tan\theta$ 依然成立！<br>
+  這也同時解釋了為什麼鉛直線沒有斜率：當 $\theta=90^\circ$ 時，$\tan90^\circ$ 沒有定義。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基本：由兩點求斜率）</span>
+  求下列各直線的斜率：<br>
+  (1) 通過 $A(1,2)$、$B(4,8)$ 的直線。<br>
+  (2) 通過 $C(-2,5)$、$D(2,-3)$ 的直線。<br>
+  (3) 通過 $E(3,1)$、$F(3,7)$ 的直線。<br>
+  (4) 通過 $G(-1,4)$、$H(5,4)$ 的直線。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到兩點求斜率，直接套 $m=\dfrac{y_2-y_1}{x_2-x_1}$，但<strong>先看 $x$ 坐標</strong>：若兩點 $x$ 坐標相同，分母為 $0$，斜率不存在，不必算。<br>
+    (1) $m=\dfrac{8-2}{4-1}=\dfrac{6}{3}=2$。<br>
+    (2) $m=\dfrac{-3-5}{2-(-2)}=\dfrac{-8}{4}=-2$。分子、分母都帶負號時要特別小心：$2-(-2)=4$。<br>
+    (3) $x$ 坐標同為 $3$，分母 $3-3=0$，所以<strong>斜率不存在</strong>。這是一條鉛直線 $x=3$。<br>
+    (4) $y$ 坐標同為 $4$，分子 $4-4=0$，所以 $m=\dfrac{0}{5-(-1)}=0$。這是一條水平線 $y=4$。<br>
+    <strong>檢查：</strong>(1) 斜率為正，往右上；(2) 斜率為負，往右下；(3) 鉛直；(4) 水平。與幾何直覺完全一致。✔
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（斜率與三點共線）</span>
+  判斷下列各組相異三點是否共線：<br>
+  (1) $A(1,2)$、$B(3,6)$、$C(5,10)$。<br>
+  (2) $P(-1,3)$、$Q(2,5)$、$R(4,7)$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>相異三點共線 $\iff$ 任取其中兩組（必然共用一個點）算出的斜率相等（或三點 $x$ 坐標皆相同，同在鉛直線上）。實務上常算 $m_{AB}$ 與 $m_{BC}$。<br>
+    (1) $m_{AB}=\dfrac{6-2}{3-1}=\dfrac{4}{2}=2$，$m_{BC}=\dfrac{10-6}{5-3}=\dfrac{4}{2}=2$。兩斜率相等且共用點 $B$，所以 $A,B,C$ <strong>共線</strong>。<br>
+    （附帶觀察：$B$ 恰好是 $\overline{AC}$ 的中點，$\left(\dfrac{1+5}{2},\dfrac{2+10}{2}\right)=(3,6)$。）<br>
+    (2) $m_{PQ}=\dfrac{5-3}{2-(-1)}=\dfrac{2}{3}$，$m_{QR}=\dfrac{7-5}{4-2}=\dfrac{2}{2}=1$。因為 $\dfrac{2}{3}\ne 1$，所以 $P,Q,R$ <strong>不共線</strong>。<br>
+    <strong>提醒：</strong>判斷三點共線時，算 $m_{AB}=m_{BC}$ 或 $m_{AB}=m_{AC}$ 都可以（兩組線段都共用一個端點）；但若遇到四點 $A,B,C,D$，僅有 $m_{AB}=m_{CD}$ 只能保證兩線平行，不代表四點共線。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（由斜率求傾斜角）</span>
+  求下列各直線的傾斜角 $\theta$（$0^\circ\le\theta\lt 180^\circ$）：<br>
+  (1) $m=\sqrt3$。　(2) $m=-1$。　(3) $m=-\sqrt3$。　(4) $m=\dfrac{1}{\sqrt3}$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先記熟常見銳角正切值：$\tan30^\circ=\dfrac{1}{\sqrt3}$、$\tan45^\circ=1$、$\tan60^\circ=\sqrt3$。若 $m\lt 0$，先找銳角 $\alpha$ 使 $\tan\alpha=|m|$，再取補角 $\theta=180^\circ-\alpha$。<br>
+    (1) $\tan60^\circ=\sqrt3$，故 $\theta=60^\circ$。<br>
+    (2) $|m|=1=\tan45^\circ$，因 $m\lt 0$ 取補角：$\theta=180^\circ-45^\circ=135^\circ$。（注意傾斜角規定在 $0^\circ\le\theta\lt 180^\circ$，不可寫 $-45^\circ$。）<br>
+    (3) $|m|=\sqrt3=\tan60^\circ$，因 $m\lt 0$ 取補角：$\theta=180^\circ-60^\circ=120^\circ$。<br>
+    (4) $\tan30^\circ=\dfrac{1}{\sqrt3}=\dfrac{\sqrt3}{3}$，故 $\theta=30^\circ$。<br>
+    <strong>觀察：</strong>比較四個斜率：$\sqrt3\gt \dfrac{1}{\sqrt3}\gt -1\gt -\sqrt3$，對應傾斜角是 $60^\circ,30^\circ,135^\circ,120^\circ$。當 $\theta$ 在 $(0^\circ,90^\circ)$ 遞增時，$m$ 由 $0$ 遞增到 $+\infty$；跨過 $90^\circ$ 後在 $(90^\circ,180^\circ)$ 遞增時，$m$ 則由 $-\infty$ 遞增回 $0$。因此比較「誰比較陡」看的是 $|m|$，不是 $m$ 本身。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（進階：用共線條件求未知數）</span>
+  已知 $A(2,3)$、$B(5,7)$、$C(k,11)$ 三點共線，求實數 $k$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到「三點共線求未知數」，立刻想到 $m_{AB}=m_{BC}$。<br>
+    先算已知兩點的斜率：$m_{AB}=\dfrac{7-3}{5-2}=\dfrac{4}{3}$。<br>
+    因 $A,B,C$ 共線且 $m_{AB}$ 存在，直線不是鉛直線，故 $k\ne 5$，且
+    $$m_{BC}=\frac{11-7}{k-5}=\frac{4}{k-5}.$$
+    由 $m_{BC}=m_{AB}$ 得 $\dfrac{4}{k-5}=\dfrac{4}{3}$，兩邊同除以 $4$ 得 $\dfrac{1}{k-5}=\dfrac{1}{3}$，所以 $k-5=3$，解得 $k=8$。<br>
+    <strong>驗算：</strong>$C(8,11)$，$m_{AC}=\dfrac{11-3}{8-2}=\dfrac{8}{6}=\dfrac{4}{3}=m_{AB}$ ✔。<br>
+    <strong>另一種思路：</strong>也可以先寫出直線 $AB$ 的方程式，再把 $y=11$ 代入求 $x$（第二節會學）。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（逆向：已知斜率與一點，求直線上的另一點）</span>
+  直線 $L$ 通過 $A(2,-1)$，斜率為 $-\dfrac34$。若 $L$ 上另一點 $B$ 的橫坐標是 $6$，求 $B$ 的縱坐標。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>斜率的定義是「縱向變化量 ÷ 橫向變化量」。已知橫向變化量是 $6-2=4$，唯一未知的是縱向變化量，把它設成未知數，列一個方程式即可。<br>
+    <strong>逐步計算：</strong><br>
+    第 1 步：列斜率式 $\dfrac{y_B-(-1)}{6-2}=-\dfrac34$。理由：直線上任兩點算出的斜率都等於 $m$，所以 $A,B$ 的斜率也要等於 $-\dfrac34$。<br>
+    第 2 步：化簡分母 $6-2=4$，得 $\dfrac{y_B+1}{4}=-\dfrac34$。<br>
+    第 3 步：兩邊乘 $4$，得 $y_B+1=-3$，所以 $y_B=-4$。<br>
+    <strong>檢查：</strong>$B(6,-4)$，斜率 $\dfrac{-4-(-1)}{6-2}=\dfrac{-3}{4}$ ✔。另一種理解：斜率 $-\dfrac34$ 代表「往右走 $4$ 格，就往下走 $3$ 格」。從 $A$ 往右 $4$ 格到 $x=6$，往下 $3$ 格到 $y=-1-3=-4$，與計算相符。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（生活應用：山路的坡度與海拔）</span>
+  某段山路可以看成一條直線。水平每前進 $100$ 公尺，海拔就上升 $12$ 公尺。(1) 求這段路的斜率（坡度）。(2) 若起點海拔為 $300$ 公尺，水平前進 $500$ 公尺後海拔是多少？(3) 若要從海拔 $300$ 公尺爬到 $420$ 公尺，水平需要走多遠？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>把「水平前進量」當成 $x$、「海拔」當成 $y$，這段路就是坐標平面上的一條直線，它的斜率就是坡度。後面兩小題是把斜率反過來使用。<br>
+    (1) 斜率 $m=\dfrac{\text{海拔上升}}{\text{水平前進}}=\dfrac{12}{100}=0.12$。意思是「每走 $1$ 公尺，海拔上升 $0.12$ 公尺」，也就是坡度 $12\%$。<br>
+    (2) 水平前進 $500$ 公尺，海拔上升 $0.12\times 500=60$ 公尺，終點海拔為 $300+60=360$ 公尺。<br>
+    (3) 需要上升 $420-300=120$ 公尺。由 $\dfrac{120}{\text{水平距離}}=0.12$ 得水平距離 $=\dfrac{120}{0.12}=1000$ 公尺。<br>
+    <strong>檢查：</strong>水平走 $1000$ 公尺上升 $120$ 公尺，比值 $\dfrac{120}{1000}=0.12$ ✔。它與「$100$ 公尺升 $12$ 公尺」是同樣的比例，只是放大 $10$ 倍，所以結果合理。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（綜合：斜率、共線與中點）</span>
+  已知 $A(1,2)$、$B(3,b)$、$C(c,8)$ 三點共線，且 $B$ 恰為線段 $\overline{AC}$ 的中點。求 $b$ 與 $c$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>題目給了兩個條件：「中點」與「共線」。中點條件可以直接用中點公式列式，列完後再用斜率檢驗共線，兩個條件都要用到。<br>
+    <strong>逐步計算：</strong><br>
+    第 1 步：用中點公式。$B$ 是 $\overline{AC}$ 的中點，所以 $\left(\dfrac{1+c}{2},\dfrac{2+8}{2}\right)=(3,b)$。<br>
+    第 2 步：比較坐標。由 $\dfrac{1+c}{2}=3$ 得 $c=5$；由 $\dfrac{10}{2}=b$ 得 $b=5$。<br>
+    第 3 步：用斜率檢驗共線。$m_{AB}=\dfrac{5-2}{3-1}=\dfrac32$，$m_{BC}=\dfrac{8-5}{5-3}=\dfrac32$，兩者相等且共用點 $B$，所以 $A,B,C$ 共線 ✔。<br>
+    <strong>檢查：</strong>中點的橫坐標 $\dfrac{1+5}{2}=3$ ✔，縱坐標 $\dfrac{2+8}{2}=5$ ✔。<br>
+    <strong>易錯點：</strong>若只用「共線」條件，$b,c$ 之間只會得到一個關係式，答案不唯一。必須同時使用中點條件，才能得到唯一解。
+  </div></details>
+</div>
+<div class="box ex">
+  <span class="label">例題 8（應用：用斜率判斷四邊形是否為平行四邊形）</span>
+  四點 $A(1,1)$、$B(4,2)$、$C(6,6)$、$D(3,5)$ 依序為四邊形 $ABCD$ 的頂點。判斷 $ABCD$ 是否為平行四邊形。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>平行四邊形的兩組對邊各自平行。兩直線平行就是斜率相等，所以檢查兩組對邊的斜率即可。斜率相等還要排除兩線重合的情形。<br>
+    第 1 步：算 $\overline{AB}$ 與 $\overline{DC}$ 的斜率。$m_{AB}=\dfrac{2-1}{4-1}=\dfrac13$，$m_{DC}=\dfrac{6-5}{6-3}=\dfrac13$，故 $\overline{AB}\parallel\overline{DC}$。<br>
+    第 2 步：算 $\overline{BC}$ 與 $\overline{AD}$ 的斜率。$m_{BC}=\dfrac{6-2}{6-4}=2$，$m_{AD}=\dfrac{5-1}{3-1}=2$，故 $\overline{BC}\parallel\overline{AD}$。<br>
+    第 3 步：排除重合。過 $A$ 的直線 $AB$ 在 $x=1$ 時的縱坐標為 $1$，過 $D$ 的直線 $DC$ 在 $x=1$ 時的縱坐標為 $5-\dfrac23=\dfrac{13}{3}\ne 1$，兩線不重合；同理 $BC$ 與 $AD$ 也不重合（$BC$ 在 $x=1$ 時縱坐標為 $-4$，$AD$ 為 $1$）。<br>
+    第 4 步：結論。兩組對邊各自平行且不重合，所以 $ABCD$ 是平行四邊形。<br>
+    <strong>檢查（對角線互相平分）：</strong>$\overline{AC}$ 中點 $\left(\dfrac{1+6}{2},\dfrac{1+6}{2}\right)=\left(\dfrac72,\dfrac72\right)$；$\overline{BD}$ 中點 $\left(\dfrac{4+3}{2},\dfrac{2+5}{2}\right)=\left(\dfrac72,\dfrac72\right)$，兩者相同 ✔。
+    <br><strong>易錯：</strong>只有一組對邊平行的四邊形是梯形，不是平行四邊形；必須兩組對邊都平行。
+  </div></details>
+</div>
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>分子分母放反：</strong>把斜率誤寫成 $\dfrac{x_2-x_1}{y_2-y_1}$。斜率是「上升量 ÷ 水平量」，分子一定是 $y$ 的差。記法：<strong>「$y$ 在上、$x$ 在下」</strong>。</li>
+    <li><strong>把「斜率不存在」寫成「斜率 $=0$」：</strong>鉛直線 $x=3$ 的斜率<strong>不存在</strong>（分母為 $0$）；水平線 $y=4$ 的斜率才是 $0$（分子為 $0$）。兩者完全不同。</li>
+    <li><strong>兩點相減順序不一致：</strong>分子用 $y_2-y_1$，分母卻寫成 $x_1-x_2$，會導致斜率差一個負號。分子與分母必須對齊同一順序（同為「點 2 減點 1」或同為「點 1 減點 2」）。</li>
+    <li><strong>以為斜率越大就越陡：</strong>斜率 $-5$ 的直線比斜率 $1$ 的直線陡得多，雖然 $-5\lt 1$。陡峭程度要看 $|m|$，正負號只代表往右上還是往右下。</li>
+    <li><strong>四點共線誤以為只要 $m_{AB}=m_{CD}$：</strong>三點 $A,B,C$ 因為共用頂點，算 $m_{AB}=m_{BC}$ 即可判共線；但四點 $A,B,C,D$ 若只算 $m_{AB}=m_{CD}$，沒有共用點，只能說明 $AB\parallel CD$，必須再確認 $m_{AB}=m_{AC}$。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 本節小結</span>
+  <ul>
+    <li>斜率 $m=\dfrac{y_2-y_1}{x_2-x_1}$ 就是「縱向變化量 ÷ 橫向變化量」，與選哪兩點無關（由相似三角形保證）。</li>
+    <li>斜率與傾斜角的關係是 $m=\tan\theta$：$m\gt 0$ 往右上，$m\lt 0$ 往右下，$m=0$ 為水平線，斜率不存在則為鉛直線。</li>
+    <li>判斷三點共線：找出共用點的兩段斜率，相等即共線；若題目給中點，可先用中點公式列式。</li>
+    <li>比較「陡不陡」要看 $|m|$，不可只看 $m$ 的大小。</li>
+  </ul>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、直線方程式的各種形式</h2>
+<p>有了斜率，我們就能回答這一課的核心問題：<strong>「一個點 + 一個斜率」能不能唯一確定一條直線？</strong>答案是肯定的。想像一根釘在點 $A$ 上的直尺，只能繞 $A$ 旋轉；一旦規定它的斜率（傾斜程度），它的位置就被完全鎖死了。</p>
+<p>把這個幾何條件翻譯成代數算式：設直線 $L$ 通過 $A(x_1,y_1)$、斜率為 $m$，直線上任一異於 $A$ 的點 $P(x,y)$ 都必須滿足「$P$ 與 $A$ 連線的斜率等於 $m$」，也就是
+$$\frac{y-y_1}{x-x_1}=m.$$
+兩邊同乘 $(x-x_1)$，整理得到 $y-y_1=m(x-x_1)$，而且把 $A(x_1,y_1)$ 代入時兩邊都是 $0$，也滿足此式！這就是<strong>點斜式</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義　點斜式</span>
+  直線通過點 $A(x_1,y_1)$ 且斜率為 $m$，其方程式為
+  $$y-y_1=m(x-x_1).$$
+  這是<strong>最常用、最根本</strong>的形式：只要知道一點和斜率，就能立刻寫出來。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼點斜式能代表「整條」直線？有沒有漏掉什麼直線？</span>
+  對任何 $x\ne x_1$ 的點 $P(x,y)$，$y-y_1=m(x-x_1)$ 完全等價於 $\dfrac{y-y_1}{x-x_1}=m$，也就是「$P$ 在過 $A$ 且斜率為 $m$ 的直線上」。當 $x=x_1$ 時，代入方程式得 $y-y_1=m\cdot 0=0$，恰好只給出點 $A(x_1,y_1)$ 本身。因此方程式的<strong>解集合</strong>就等於這條直線上的所有點。<br>
+  <strong>特別注意限制：</strong>點斜式需要斜率 $m$ 存在，所以它<strong>無法表示鉛直線</strong>；通過 $A(x_1,y_1)$ 的鉛直線必須另外寫成 $x=x_1$。
+</div>
+
+<div class="box def">
+  <span class="label">定義　斜截式</span>
+  若已知斜率為 $m$，且直線與 $y$ 軸交於 $(0,b)$，把 $(0,b)$ 代入點斜式得
+  $$y-b=m(x-0)\quad\Longrightarrow\quad y=mx+b.$$
+  其中 $b$ 稱為直線的 <strong>$y$ 截距</strong>（與 $y$ 軸交點的 $y$ 坐標），$m$ 是斜率。<br>
+  <strong>注意：</strong>「截距」是一個<strong>有正負號的實數</strong>，不是距離，也不是點；$y$ 截距 $b$ 對應的交點是 $(0,b)$。
+</div>
+
+<div class="box def">
+  <span class="label">定義　兩點式</span>
+  直線通過相異兩點 $A(x_1,y_1)$、$B(x_2,y_2)$（其中 $x_1\ne x_2$），先把斜率 $m=\dfrac{y_2-y_1}{x_2-x_1}$ 代入點斜式得
+  $$y-y_1=\frac{y_2-y_1}{x_2-x_1}(x-x_1).$$
+  當 $y_1\ne y_2$ 時也可寫成對稱形式：$\dfrac{y-y_1}{y_2-y_1}=\dfrac{x-x_1}{x_2-x_1}$。實務上「先算斜率，再套點斜式」最不易出錯。
+</div>
+
+<div class="box def">
+  <span class="label">定義　截距式</span>
+  若直線的 $x$ 截距為 $a$（過 $(a,0)$）、$y$ 截距為 $b$（過 $(0,b)$），且 $a\ne 0$、$b\ne 0$，則方程式為
+  $$\frac{x}{a}+\frac{y}{b}=1.$$
+  （驗證：將 $(a,0)$ 代入得 $1+0=1$ ✔；將 $(0,b)$ 代入得 $0+1=1$ ✔。凡是過原點、水平線或鉛直線，都<strong>不能</strong>寫成截距式。）
+</div>
+
+<div class="box why">
+  <span class="label">為什麼截距式是 $\dfrac{x}{a}+\dfrac{y}{b}=1$？（由兩點式推導）</span>
+  設直線過 $A(a,0)$ 與 $B(0,b)$（$a,b\ne 0$）。由兩點式，斜率為 $\dfrac{b-0}{0-a}=-\dfrac{b}{a}$，於是
+  $$y-0=-\frac{b}{a}(x-a).$$
+  第 1 步：展開右邊，得 $y=-\dfrac{b}{a}x+b$。理由：乘法分配律。<br>
+  第 2 步：兩邊同除以 $b$（$b\ne 0$），得 $\dfrac{y}{b}=-\dfrac{x}{a}+1$。理由：兩邊同除以同一個非零數，等式仍成立。<br>
+  第 3 步：移項，得 $\dfrac{x}{a}+\dfrac{y}{b}=1$。$\blacksquare$<br>
+  <strong>數字驗證：</strong>取 $a=2$、$b=-4$，得 $y=-\dfrac{-4}{2}(x-2)=2x-4$，即 $2x-y-4=0$，與下方「由兩軸截距寫出直線」例題的答案相同 ✔。
+</div>
+
+<div class="box def">
+  <span class="label">定義　一般式</span>
+  坐標平面上<strong>任何一條直線</strong>都可以寫成二元一次方程式
+  $$ax+by+c=0\qquad(a,b\text{ 不全為 }0).$$
+  一般式是唯一能統一表示所有直線（包含鉛直線 $x=k$ 與水平線 $y=k$）的形式。
+</div>
+
+<div class="box thm">
+  <span class="label">性質　由一般式讀出斜率與截距</span>
+  設直線 $L:ax+by+c=0$（$a,b$ 不全為 $0$）：
+  <ul>
+    <li>若 $b\ne 0$，移項得 $y=-\dfrac{a}{b}x-\dfrac{c}{b}$，故<strong>斜率 $m=-\dfrac{a}{b}$</strong>、<strong>$y$ 截距 $-\dfrac{c}{b}$</strong>。</li>
+    <li>若 $a\ne 0$，令 $y=0$ 得 $x=-\dfrac{c}{a}$，故<strong>$x$ 截距 $-\dfrac{c}{a}$</strong>。</li>
+    <li>若 $b=0$（此時 $a\ne 0$），則 $x=-\dfrac{c}{a}$，為<strong>鉛直線</strong>，斜率不存在。</li>
+    <li>若 $a=0$（此時 $b\ne 0$），則 $y=-\dfrac{c}{b}$，為<strong>水平線</strong>，斜率為 $0$。</li>
+  </ul>
+</div>
+
+<table>
+  <thead>
+    <tr><th>名稱</th><th>方程式</th><th>適用條件</th><th>無法表示的直線</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>點斜式</td><td>$y-y_1=m(x-x_1)$</td><td>已知一點 $(x_1,y_1)$ 與斜率 $m$</td><td>鉛直線</td></tr>
+    <tr><td>斜截式</td><td>$y=mx+b$</td><td>已知斜率 $m$ 與 $y$ 截距 $b$</td><td>鉛直線</td></tr>
+    <tr><td>兩點式</td><td>$y-y_1=\dfrac{y_2-y_1}{x_2-x_1}(x-x_1)$</td><td>已知相異兩點 $(x_1,y_1),(x_2,y_2)$</td><td>鉛直線（若 $x_1=x_2$ 寫 $x=x_1$）</td></tr>
+    <tr><td>截距式</td><td>$\dfrac{x}{a}+\dfrac{y}{b}=1$</td><td>已知非零兩軸截距 $a,b$</td><td>過原點、水平線、鉛直線</td></tr>
+    <tr><td>一般式</td><td>$ax+by+c=0$</td><td>任意直線（$a,b$ 不全為 $0$）</td><td>無（皆可表示）</td></tr>
+  </tbody>
+</table>
+
+<svg width="390" height="338" viewBox="0 -8 390 338" role="img" aria-label="直線 3x+4y-12=0，x 截距 4、y 截距 3，斜率為負四分之三">
+  <defs>
+    <marker id="axisArr2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#1f2933"/>
+    </marker>
+  </defs>
+  <g stroke="#e4e1d8" stroke-width="1">
+    <line x1="110" y1="20" x2="110" y2="295"/>
+    <line x1="160" y1="20" x2="160" y2="295"/>
+    <line x1="210" y1="20" x2="210" y2="295"/>
+    <line x1="260" y1="20" x2="260" y2="295"/>
+    <line x1="310" y1="20" x2="310" y2="295"/>
+    <line x1="35" y1="210" x2="350" y2="210"/>
+    <line x1="35" y1="160" x2="350" y2="160"/>
+    <line x1="35" y1="110" x2="350" y2="110"/>
+    <line x1="35" y1="60" x2="350" y2="60"/>
+  </g>
+  <line x1="30" y1="260" x2="364" y2="260" stroke="#1f2933" stroke-width="1.5" marker-end="url(#axisArr2)"/>
+  <line x1="60" y1="305" x2="60" y2="14" stroke="#1f2933" stroke-width="1.5" marker-end="url(#axisArr2)"/>
+  <text x="370" y="264" font-size="14">x</text>
+  <text x="54" y="13" font-size="14">y</text>
+  <text x="44" y="276" font-size="13" fill="#5f6b7a">O</text>
+  <g font-size="12" fill="#5f6b7a" text-anchor="middle">
+    <text x="110" y="276">1</text><text x="160" y="276">2</text><text x="210" y="276">3</text><text x="260" y="276">4</text><text x="310" y="276">5</text>
+    <text x="46" y="214">1</text><text x="46" y="164">2</text><text x="46" y="114">3</text><text x="46" y="64">4</text>
+  </g>
+  <line x1="40" y1="95" x2="300" y2="290" stroke="#2f5d8a" stroke-width="2.5"/>
+  <circle cx="260" cy="260" r="4.5" fill="#b5523b"/>
+  <circle cx="60" cy="110" r="4.5" fill="#b5523b"/>
+  <text x="264" y="246" font-size="14" fill="#b5523b">(4,0)</text>
+  <text x="68" y="102" font-size="14" fill="#b5523b">(0,3)</text>
+  <text x="158" y="152" font-size="14" fill="#2f5d8a" font-weight="600">3x + 4y − 12 = 0</text>
+</svg>
+<p>上圖是 $3x+4y-12=0$。改寫成斜截式：$4y=-3x+12 \implies y=-\dfrac34x+3$，斜率為 $-\dfrac34$、$y$ 截距 $3$；令 $y=0$ 得 $x=4$，$x$ 截距 $4$；也可直接寫成截距式 $\dfrac{x}{4}+\dfrac{y}{3}=1$。</p>
+
+<div class="box ex">
+  <span class="label">例題 9（基本：點斜式 → 斜截式與一般式）</span>
+  求通過 $A(1,3)$ 且斜率為 $2$ 的直線方程式，並寫成斜截式與一般式。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>已知一點和斜率，立刻用點斜式 $y-y_1=m(x-x_1)$。<br>
+    點斜式：$y-3=2(x-1)$。<br>
+    展開整理：$y-3=2x-2 \implies y=2x+1$（斜截式）。<br>
+    移項使 $x$ 係數為正：$2x-y+1=0$（一般式）。<br>
+    <strong>驗算：</strong>代入 $A(1,3)$：$2(1)-3+1=0$ ✔；斜率 $-\dfrac{a}{b}=-\dfrac{2}{-1}=2$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（兩點求直線方程式）</span>
+  求通過 $A(-1,2)$、$B(3,-4)$ 的直線方程式，並寫成一般式。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>已知兩點，先確認 $x_1\ne x_2$，再算斜率並套點斜式（代 $A$ 或 $B$ 皆可）。<br>
+    先算斜率：$m=\dfrac{-4-2}{3-(-1)}=\dfrac{-6}{4}=-\dfrac32$。<br>
+    以 $A(-1,2)$ 套點斜式：$y-2=-\dfrac32(x+1)$。<br>
+    兩邊同乘 $2$ 去分母：$2y-4=-3(x+1)=-3x-3$，移項得 $3x+2y-1=0$。<br>
+    <strong>驗算：</strong>代入 $A(-1,2)$：$-3+4-1=0$ ✔；代入 $B(3,-4)$：$9-8-1=0$ ✔。<br>
+    <strong>另解（兩點式）：</strong>$\dfrac{y-2}{-4-2}=\dfrac{x-(-1)}{3-(-1)} \implies \dfrac{y-2}{-6}=\dfrac{x+1}{4}$，交叉相乘化簡得同樣結果 $3x+2y-1=0$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（截距式）</span>
+  求 $x$ 截距為 $3$、$y$ 截距為 $2$ 的直線方程式（寫成一般式），並求其斜率。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到兩個非零截距，直接套截距式 $\dfrac{x}{a}+\dfrac{y}{b}=1$ 最快。<br>
+    截距式：$\dfrac{x}{3}+\dfrac{y}{2}=1$。<br>
+    兩邊同乘 $6$：$2x+3y=6$，即 $2x+3y-6=0$。<br>
+    由一般式讀斜率：$m=-\dfrac{a}{b}=-\dfrac{2}{3}$。<br>
+    <strong>驗算：</strong>令 $y=0$ 得 $x=3$ ✔；令 $x=0$ 得 $y=2$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（由一般式讀資訊與判點在線上）</span>
+  已知直線 $L:3x+4y-12=0$。(1) 求斜率與兩軸截距。(2) 畫出圖形。(3) 判斷點 $P(2,1.5)$ 是否在 $L$ 上。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>由 $ax+by+c=0$ 求斜率用 $m=-\dfrac{a}{b}$；求截距分別令 $y=0$ 與 $x=0$；判點是否在直線上，把坐標代入看等號成不成立。<br>
+    (1) $4y=-3x+12 \implies y=-\dfrac34x+3$，故斜率為 $-\dfrac34$、$y$ 截距為 $3$。令 $y=0$ 得 $3x=12 \implies x=4$，故 $x$ 截距為 $4$。<br>
+    (2) 描出兩軸交點 $(4,0)$ 與 $(0,3)$，連線即得（見上方坐標圖）。<br>
+    (3) 代入 $P(2,1.5)$：$3(2)+4(1.5)-12=6+6-12=0$，等號成立，所以<strong>$P$ 在直線 $L$ 上</strong>。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（鉛直線與水平線）</span>
+  求通過 $A(2,5)$ 的鉛直線與水平線方程式。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>鉛直線沒有斜率、水平線斜率為 $0$，直接用「$x$ 固定」或「$y$ 固定」寫出最直觀。<br>
+    <strong>鉛直線：</strong>直線上每一點的 $x$ 坐標都是 $2$，方程式為 $x=2$（一般式 $x-2=0$）。注意它不能寫成 $y=mx+b$。<br>
+    <strong>水平線：</strong>直線上每一點的 $y$ 坐標都是 $5$，方程式為 $y=5$（一般式 $y-5=0$），斜率為 $0$。<br>
+    <strong>提醒：</strong>遇到「求通過點 $A(x_1,y_1)$ 的直線」，若我們先設點斜式 $y-y_1=m(x-x_1)$，最後務必要額外檢查「鉛直線 $x=x_1$ 是否也合題意」！這在第五節求距離問題與第 6 課求圓切線時極為關鍵。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14（負截距的截距式）</span>
+  某直線與 $x$ 軸交於 $(2,0)$、與 $y$ 軸交於 $(0,-3)$。求其一般式方程式與斜率。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>由交點直接讀出 $x$ 截距 $a=2$、$y$ 截距 $b=-3$（截距保留負號），套截距式。<br>
+    $\dfrac{x}{2}+\dfrac{y}{-3}=1$。<br>
+    兩邊同乘 $6$：$3x-2y=6$，整理得一般式 $3x-2y-6=0$。<br>
+    斜率：$m=-\dfrac{3}{-2}=\dfrac32$。<br>
+    <strong>驗算：</strong>代入 $(2,0)$：$6-0-6=0$ ✔；代入 $(0,-3)$：$0+6-6=0$ ✔。直線過第四象限往右上爬，斜率為正合理。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🔭 延伸：直線系（一族直線）</span>
+  <p>有些題目會描述「滿足某個條件的所有直線」，數學上把這樣一整族直線稱為<strong>直線系</strong>：</p>
+  <ul>
+    <li><strong>過定點 $A(1,2)$ 的所有直線</strong>：不能只寫 $y-2=m(x-1)$（會漏掉鉛直線 $x=1$）。完整寫法是
+    $$a(x-1)+b(y-2)=0\qquad(a,b\text{ 不全為 }0),$$
+    其中 $a=0$ 給出水平線 $y=2$，$b=0$ 給出鉛直線 $x=1$，其餘給出所有不同斜率的直線。</li>
+    <li><strong>與 $L:3x+4y-5=0$ 平行的所有直線（平行線系）</strong>：可寫成 $3x+4y+k=0$（$k$ 為任意實數）。</li>
+    <li><strong>與 $L:3x+4y-5=0$ 垂直的所有直線（垂直線系）</strong>：可寫成 $4x-3y+k=0$（$k$ 為任意實數）。</li>
+  </ul>
+  <details><summary>看詳解：為什麼與 $3x+4y-5=0$ 垂直的線系是 $4x-3y+k=0$？</summary><div>
+    $3x+4y-5=0$ 的斜率是 $-\dfrac34$。第三節將證明兩直線垂直時斜率乘積為 $-1$，故垂直線的斜率必為 $\dfrac43$。<br>
+    設垂直線為 $y=\dfrac43x+c$，兩邊乘 $3$ 並移項得 $4x-3y+3c=0$。令 $k=3c$（$k$ 為任意實數），即得 $4x-3y+k=0$。<br>
+    <strong>口訣：</strong>求垂直線系時，把 $x$、$y$ 的係數<strong>互換，並把其中一個變號</strong>：$3x+4y \longrightarrow 4x-3y$。這個方法即使對鉛直線 $x=c$（變為水平線 $y=k$）也完全適用！
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15（生活應用：手機月費）</span>
+  某電信方案每月基本費 $200$ 元，另外每使用 $1$ GB 加收 $50$ 元。設使用 $x$ GB 時，月費為 $y$ 元。(1) 寫出 $y$ 與 $x$ 的關係式。(2) 月費為 $500$ 元時，使用了多少 GB？(3) 說明斜率與 $y$ 截距的實際意義。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>「每多用 $1$ GB 多付 $50$ 元」是變化率，正是斜率；「不用也要付的 $200$ 元」是起點，正是 $y$ 截距。直接寫成斜截式最自然。<br>
+    (1) 斜率 $m=50$，$y$ 截距 $b=200$，故 $y=50x+200$。<br>
+    (2) 令 $y=500$：$500=50x+200 \implies 50x=300 \implies x=6$，所以使用 $6$ GB。<br>
+    (3) 斜率 $50$ 的意義是「每多 $1$ GB，月費增加 $50$ 元」；$y$ 截距 $200$ 的意義是「使用量為 $0$ 時仍要付的基本費」，對應坐標平面上的點 $(0,200)$。<br>
+    <strong>檢查：</strong>$x=6$ 代回 $50\times 6+200=300+200=500$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 16（逆向：由兩軸截距寫出直線，並改寫成斜率形式）</span>
+  求通過 $A(2,0)$、$B(0,-4)$ 的直線方程式（寫成一般式），並求其斜率。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>$A$ 在 $x$ 軸上，所以它的橫坐標是 $x$ 截距；$B$ 在 $y$ 軸上，所以它的縱坐標是 $y$ 截距。兩個截距都不是零，直接用截距式最快。<br>
+    第 1 步：$x$ 截距 $a=2$，$y$ 截距 $b=-4$，代入截距式 $\dfrac{x}{2}+\dfrac{y}{-4}=1$。<br>
+    第 2 步：兩邊同乘 $4$ 去分母，得 $2x-y=4$。<br>
+    第 3 步：移項成一般式 $2x-y-4=0$。<br>
+    第 4 步：由一般式讀斜率 $m=-\dfrac{a}{b}=-\dfrac{2}{-1}=2$。<br>
+    <strong>檢查：</strong>代入 $A$：$4-0-4=0$ ✔；代入 $B$：$0+4-4=0$ ✔。再用兩點斜率驗算：$\dfrac{-4-0}{0-2}=2$ ✔。
+  </div></details>
+</div>
+<div class="box ex">
+  <span class="label">例題 17（綜合：由點斜式化成截距式，求三角形面積）</span>
+  求過點 $P(3,2)$ 且斜率為 $-\dfrac12$ 的直線，並求此直線與兩坐標軸所圍成三角形的面積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先用點斜式寫出直線，再化成截距式，由截距直接讀出三角形的兩股長。三角形的兩股就是兩個截距的絕對值。<br>
+    第 1 步：點斜式 $y-2=-\dfrac12(x-3)$。<br>
+    第 2 步：兩邊乘 $2$ 得 $2y-4=-x+3$，整理成一般式 $x+2y-7=0$。<br>
+    第 3 步：化成截距式。令 $y=0$ 得 $x=7$；令 $x=0$ 得 $y=\dfrac72$，故 $\dfrac{x}{7}+\dfrac{y}{\frac72}=1$，即 $\dfrac{x}{7}+\dfrac{2y}{7}=1$。<br>
+    第 4 步：三角形面積 $=\dfrac12\times 7\times\dfrac72=\dfrac{49}{4}$。<br>
+    <strong>檢查：</strong>$P(3,2)$ 代入 $3+4=7$ ✔；兩截距點 $(7,0)$、$(0,\frac72)$ 都在直線上 ✔。
+  </div></details>
+</div>
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>點斜式代入負坐標時漏變號：</strong>通過 $A(-1,2)$ 卻寫成 $y-2=m(x-1)$。正確應為 $y-2=m(x-(-1))=m(x+1)$。</li>
+    <li><strong>把截距誤當成距離（硬加絕對值）：</strong>「$y$ 截距為 $-3$」代表交點是 $(0,-3)$，截距式分母要填 $-3$，不能填 $+3$。</li>
+    <li><strong>過原點的直線硬套截距式：</strong>過原點時兩軸截距都是 $0$，分母不能為 $0$，不可寫成 $\dfrac{x}{0}+\dfrac{y}{0}=1$；若題目說「兩軸截距相等」，要記得分成「$a=b\ne 0$」與「$a=b=0$（過原點）」兩類討論！</li>
+    <li><strong>兩點式的分子分母寫法不一致：</strong>寫成 $\dfrac{y-y_1}{y_2-y_1}=\dfrac{x-x_1}{x_1-x_2}$ 會多出一個負號。分子與分母的差都必須是「點 2 減點 1」，或都是「點 1 減點 2」。</li>
+    <li><strong>截距式的符號抄錯：</strong>$y$ 截距為 $-4$ 時，分母要寫成 $\dfrac{y}{-4}$，不是 $\dfrac{y}{4}$（後者代表 $y$ 截距為 $4$）。</li>
+    <li><strong>以為 $y=mx+b$ 能表示所有直線：</strong>鉛直線 $x=2$ 沒有斜率，無法寫成斜截式。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 本節小結</span>
+  <ul>
+    <li>點斜式 $y-y_1=m(x-x_1)$ 是最根本的形式，其他形式都能由它推出。</li>
+    <li>斜截式 $y=mx+b$ 中，$m$ 是斜率、$b$ 是 $y$ 截距，適合處理「每增加一單位，變化多少」的應用題。</li>
+    <li>已知兩點時，先算斜率再套點斜式最不易出錯；截距式適用於兩軸上的點最好算的情形。</li>
+    <li>一般式 $ax+by+c=0$ 能表示所有直線，當 $b\ne 0$ 時斜率為 $-\dfrac{a}{b}$。鉛直線與過原點的直線要特別檢查，不可硬套公式。</li>
+  </ul>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、直線的平行與垂直</h2>
+<p>把兩條相異直線放在坐標平面上，它們不是相交就是平行。這一節先討論兩個最特殊的幾何關係：<strong>平行</strong>與<strong>垂直</strong>。</p>
+<p>直覺上，兩條直線平行表示傾斜方向完全相同，因此斜率相等；而兩條直線垂直時，若一條往右上爬（斜率為正），另一條必然往右下掉（斜率為負），而且一條越陡、另一條就越平緩——精確來說，它們的斜率<strong>乘積剛好等於 $-1$</strong>。</p>
+
+<div class="box thm">
+  <span class="label">定理　平行的條件</span>
+  設直線 $L_1$、$L_2$ 的斜率皆存在，分別為 $m_1$、$m_2$。則
+  $$L_1\parallel L_2 \text{ 或 } L_1\text{ 與 }L_2\text{ 重合}\iff m_1=m_2.$$
+  <ul>
+    <li>要確定是<strong>平行（不相交）</strong>而非重合，還必須確認兩直線不共享任何一點（例如 $y$ 截距不同）。</li>
+    <li>若兩條都是鉛直線（斜率皆不存在），它們彼此平行（或重合）。</li>
+  </ul>
+</div>
+
+<div class="box thm">
+  <span class="label">定理　垂直的條件</span>
+  設直線 $L_1$、$L_2$ 的斜率皆存在，分別為 $m_1$、$m_2$。則
+  $$L_1\perp L_2\iff m_1m_2=-1 \quad\left(\text{即 } m_2=-\frac{1}{m_1}\text{，互為負倒數}\right).$$
+  <strong>例外情形：</strong>鉛直線（斜率不存在）與水平線（斜率為 $0$）互相垂直，但不能套用 $m_1m_2=-1$。
+</div>
+
+<svg width="380" height="307" viewBox="0 -7 380 307" role="img" aria-label="過原點兩垂直線 y=2x 與 y=-0.5x，取 A(1,2) 與 B(1,-0.5) 構成直角三角形 AOB 以證明 m1*m2=-1">
+  <defs>
+    <marker id="axisArr3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#1f2933"/>
+    </marker>
+  </defs>
+  <line x1="25" y1="180" x2="355" y2="180" stroke="#1f2933" stroke-width="1.5" marker-end="url(#axisArr3)"/>
+  <line x1="120" y1="285" x2="120" y2="18" stroke="#1f2933" stroke-width="1.5" marker-end="url(#axisArr3)"/>
+  <text x="360" y="184" font-size="14">x</text>
+  <text x="114" y="14" font-size="14">y</text>
+  <line x1="78" y1="264" x2="195" y2="30" stroke="#2f5d8a" stroke-width="2.5"/>
+  <line x1="30" y1="135" x2="270" y2="255" stroke="#3c8c74" stroke-width="2.5"/>
+  <line x1="180" y1="60" x2="180" y2="210" stroke="#b5523b" stroke-width="2" stroke-dasharray="5,4"/>
+  <polyline points="125.4,169.3 136.1,174.7 130.7,185.4" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+  <circle cx="120" cy="180" r="4" fill="#1f2933"/>
+  <circle cx="180" cy="60" r="4.5" fill="#2f5d8a"/>
+  <circle cx="180" cy="210" r="4.5" fill="#3c8c74"/>
+  <text x="56" y="198" font-size="13">O(0,0)</text>
+  <text x="188" y="60" font-size="14" fill="#2f5d8a">A(1, m₁)</text>
+  <text x="188" y="204" font-size="14" fill="#3c8c74">B(1, m₂)</text>
+  <text x="186" y="174" font-size="13" fill="#b5523b">x = 1</text>
+  <text x="200" y="36" font-size="14" fill="#2f5d8a" font-weight="600">L₁: y = m₁x</text>
+  <text x="268" y="246" font-size="14" fill="#3c8c74" font-weight="600">L₂: y = m₂x</text>
+</svg>
+
+<div class="box why">
+  <span class="label">為什麼兩直線垂直時 $m_1m_2=-1$？</span>
+  先把兩條直線分別平移到通過原點 $O(0,0)$（平移不會改變直線的斜率，也不會改變兩線是否垂直）。設平移後的兩直線為
+  $$L_1:\ y=m_1x,\qquad L_2:\ y=m_2x.$$
+  作鉛直線 $x=1$ 分別交 $L_1,L_2$ 於 $A(1,m_1)$ 與 $B(1,m_2)$。如上圖所示，$\overline{AB}$ 是一條鉛直線段，長度為 $|m_1-m_2|$。<br>
+  由畢氏定理及其逆定理：$L_1\perp L_2 \iff \angle AOB=90^\circ \iff \overline{OA}^2+\overline{OB}^2=\overline{AB}^2$。<br>
+  利用兩點距離公式，將 $\overline{OA}^2=1^2+m_1^2$、$\overline{OB}^2=1^2+m_2^2$、$\overline{AB}^2=(m_1-m_2)^2$ 代入：
+  $$(1+m_1^2)+(1+m_2^2)=(m_1-m_2)^2=m_1^2-2m_1m_2+m_2^2.$$
+  兩邊同時消去 $m_1^2+m_2^2$，得到 $2=-2m_1m_2$，同除以 $-2$ 即證得
+  $$m_1m_2=-1.\qquad\blacksquare$$
+  <strong>直觀驗證：</strong>$m_1=2$ 表示「每往右 $1$ 格、往上 $2$ 格」；把它逆時針或順時針旋轉 $90^\circ$，方向變成「每往右 $2$ 格、往下 $1$ 格」，斜率恰好是 $-\dfrac12$，乘積 $2\cdot\left(-\dfrac12\right)=-1$ ✔。
+</div>
+
+<div class="box thm">
+  <span class="label">性質　一般式的平行與垂直條件（不含鉛直線例外！）</span>
+  設兩直線 $L_1:a_1x+b_1y+c_1=0$ 與 $L_2:a_2x+b_2y+c_2=0$（每條直線的 $x,y$ 係數不全為 $0$），則：
+  <ul>
+    <li><strong>方向相同（平行或重合）</strong> $\iff a_1b_2-a_2b_1=0$。</li>
+    <li><strong>互相垂直</strong> $\iff a_1a_2+b_1b_2=0$。</li>
+  </ul>
+  <strong>為什麼這個形式更強大？</strong>當 $b_1,b_2\ne 0$ 時，$m_1=-\dfrac{a_1}{b_1}$、$m_2=-\dfrac{a_2}{b_2}$，代入 $m_1=m_2$ 交叉相乘得 $a_1b_2-a_2b_1=0$；代入 $m_1m_2=-1$ 得 $\dfrac{a_1a_2}{b_1b_2}=-1 \iff a_1a_2+b_1b_2=0$。更棒的是，即使其中一條是鉛直線（$b_1=0, a_1\ne 0$），$a_1b_2-a_2b_1=0 \iff b_2=0$（兩條都是鉛直線），而 $a_1a_2+b_1b_2=0 \iff a_2=0$（另一條是水平線）——<strong>不需要分開討論斜率存不存在！</strong>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 18（基本：判斷平行、重合或相交）</span>
+  判斷下列各組直線的關係（平行、重合或相交）：<br>
+  (1) $L_1:2x-3y+1=0$，$L_2:4x-6y+5=0$。<br>
+  (2) $L_1:2x-3y+1=0$，$L_2:4x-6y+2=0$。<br>
+  (3) $L_1:x=3$，$L_2:x=-1$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先比較斜率（或 $a_1b_2-a_2b_1$）。若方向相同，再比常數項是否成同比例以區分「平行」與「重合」。<br>
+    (1) $L_1:y=\dfrac23x+\dfrac13$（斜率 $\dfrac23$），$L_2:y=\dfrac23x+\dfrac56$（斜率 $\dfrac23$）。斜率相同但 $y$ 截距不同（$\dfrac13\ne\dfrac56$），故兩直線<strong>平行</strong>。<br>
+    （也可用係數比：$\dfrac{2}{4}=\dfrac{-3}{-6}=\dfrac12\ne\dfrac{1}{5}$，故平行。）<br>
+    (2) 將 $L_2$ 兩邊同除以 $2$，得到 $2x-3y+1=0$，與 $L_1$ 完全相同，故兩直線<strong>重合</strong>。<br>
+    (3) 兩條都是鉛直線，位置分別在 $x=3$ 與 $x=-1$，方向相同且不相交，故兩直線<strong>平行</strong>。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 19（求平行線與垂直線）</span>
+  設 $L:3x+4y=7$。求通過 $A(2,-1)$ 且 (1) 與 $L$ 平行、(2) 與 $L$ 垂直的直線方程式。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>直接用第二節延伸學過的「平行線系」與「垂直線系」設方程式，再代入已知點求常數 $k$，最快也不易算錯！<br>
+    (1) 平行線系：設所求為 $3x+4y=k$。代入 $A(2,-1)$ 得 $k=3(2)+4(-1)=6-4=2$。<br>
+    故平行線方程式為 $3x+4y=2$，即 $3x+4y-2=0$。<br>
+    (2) 垂直線系（係數互換並變一號）：設所求為 $4x-3y=k$。代入 $A(2,-1)$ 得 $k=4(2)-3(-1)=8+3=11$。<br>
+    故垂直線方程式為 $4x-3y=11$，即 $4x-3y-11=0$。<br>
+    <strong>驗算：</strong>$L$ 的斜率 $-\dfrac34$，(1) 斜率 $-\dfrac34$ ✔，(2) 斜率 $\dfrac43$，乘積 $-\dfrac34\cdot\dfrac43=-1$ ✔；兩式皆過 $A(2,-1)$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 20（進階：含參數的平行與垂直）</span>
+  設 $L_1:(k-1)x+2y=3$、$L_2:3x+(k+1)y=5$。<br>
+  (1) 若 $L_1\perp L_2$，求實數 $k$。<br>
+  (2) 若 $L_1\parallel L_2$，求實數 $k$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>直線係數含有未知參數 $k$ 時，用一般式條件（垂直 $a_1a_2+b_1b_2=0$、平行先檢驗 $a_1b_2-a_2b_1=0$ 再排除重合）最穩健，不怕出現分母為 $0$ 的漏洞。<br>
+    (1) 垂直條件：$a_1a_2+b_1b_2=0 \implies (k-1)\cdot 3+2\cdot(k+1)=0$。<br>
+    展開：$3k-3+2k+2=0 \implies 5k-1=0 \implies k=\dfrac15$。<br>
+    驗算：$k=\dfrac15$ 時 $L_1:-\dfrac45x+2y=3$（斜率 $\dfrac25$），$L_2:3x+\dfrac65y=5$（斜率 $-\dfrac52$），乘積 $-1$ ✔。<br>
+    (2) 方向相同條件：$a_1b_2-a_2b_1=0 \implies (k-1)(k+1)-2\cdot 3=0$。<br>
+    展開：$k^2-1-6=0 \implies k^2=7 \implies k=\pm\sqrt7$。<br>
+    <strong>關鍵檢驗（排除重合）：</strong>若兩線重合，須滿足 $\dfrac{k-1}{3}=\dfrac{3}{5} \implies k-1=\dfrac95 \implies k=\dfrac{14}{5}$。因為 $\pm\sqrt7\ne\dfrac{14}{5}$，所以 $k=\sqrt7$ 與 $k=-\sqrt7$ 時兩線皆為<strong>平行（不重合）</strong>。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 21（綜合：判斷直角三角形）</span>
+  $\triangle ABC$ 的頂點為 $A(0,0)$、$B(4,2)$、$C(1,-2)$。判斷此三角形是否為直角三角形，若是，指出直角的頂點。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>直角一定出現在某個頂點，而該頂點的兩邊互相垂直。因此先算三條邊的斜率，再檢查哪一對邊的斜率乘積為 $-1$。<br>
+    第 1 步：算三邊斜率。$m_{AB}=\dfrac{2-0}{4-0}=\dfrac12$；$m_{AC}=\dfrac{-2-0}{1-0}=-2$；$m_{BC}=\dfrac{-2-2}{1-4}=\dfrac43$。<br>
+    第 2 步：檢查垂直。$m_{AB}\cdot m_{AC}=\dfrac12\times(-2)=-1$，故 $\overline{AB}\perp\overline{AC}$，直角在 $A$。<br>
+    第 3 步：用畢氏定理驗算。$\overline{AB}^2=4^2+2^2=20$，$\overline{AC}^2=1^2+2^2=5$，$\overline{BC}^2=3^2+4^2=25$。因為 $20+5=25$，符合畢氏定理的逆定理 ✔。<br>
+    <strong>易錯提醒：</strong>直角只會出現在一個頂點。找到一組互相垂直的邊後，其餘兩組斜率乘積應該都不是 $-1$（$m_{AB}m_{BC}=\dfrac23$，$m_{AC}m_{BC}=-\dfrac83$），確認沒有第二個直角。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 22（應用：垂直的小路與最短距離）</span>
+  一條東西向的主道可視為直線 $y=x$。一位居民住在 $P(2,6)$，想修一條從家裡通往主道、且與主道垂直的小路。(1) 求小路所在直線的方程式。(2) 求小路與主道的交點 $H$ 坐標。(3) 求 $P$ 到主道的最短距離。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>「與主道垂直」表示斜率互為負倒數。主道斜率為 $1$，所以小路斜率為 $-1$。而「最短距離」就是垂線段的長度，因此交點 $H$ 就是垂足。<br>
+    (1) 小路過 $P(2,6)$、斜率 $-1$：$y-6=-(x-2)$，整理得 $x+y-8=0$。<br>
+    (2) 解聯立 $\begin{cases}y=x\\x+y=8\end{cases}$，代入得 $x+x=8$，$x=4$，$y=4$，故 $H(4,4)$。<br>
+    (3) 方法一（距離公式）：主道的一般式為 $x-y=0$，$d=\dfrac{|2-6|}{\sqrt{1^2+(-1)^2}}=\dfrac{4}{\sqrt2}=2\sqrt2$。方法二（直接算垂線段）：$\overline{PH}=\sqrt{(4-2)^2+(4-6)^2}=\sqrt8=2\sqrt2$，兩種方法結果一致 ✔。<br>
+    <strong>檢查：</strong>$H(4,4)$ 在主道 $y=x$ 上 ✔，也在小路 $x+y=8$ 上 ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 23（進階：求與已知直線垂直的直線，並比較兩種解法）</span>
+  求過點 $A(-3,1)$ 且與直線 $L:2x-5y+7=0$ 垂直的直線方程式，並判斷點 $B(-1,-3)$ 是否在所求直線上。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>$L$ 的斜率是 $\dfrac25$，所以垂線斜率為 $-\dfrac52$。也可以用「垂直線系」：把 $x,y$ 係數互換並改一個符號，免去分數運算。<br>
+    方法一（斜率）：所求直線為 $y-1=-\dfrac52(x+3)$，兩邊乘 $2$ 得 $2y-2=-5x-15$，即 $5x+2y+13=0$。<br>
+    方法二（垂直線系）：$L$ 的係數為 $(2,-5)$，互換得 $(-5,2)$，再改一個符號得 $(5,2)$，設所求為 $5x+2y=k$。代入 $A(-3,1)$：$k=-15+2=-13$，故 $5x+2y+13=0$，與方法一相同 ✔。<br>
+    判斷 $B$：代入 $5(-1)+2(-3)+13=-5-6+13=2\ne 0$，故 $B$ 不在所求直線上。<br>
+    <strong>檢查：</strong>所求直線斜率 $-\dfrac52$，$L$ 斜率 $\dfrac25$，乘積 $-\dfrac52\cdot\dfrac25=-1$ ✔。
+  </div></details>
+</div>
+<div class="box ex">
+  <span class="label">例題 24（應用：平行線系求與坐標軸圍成的三角形面積）</span>
+  求過點 $P(1,1)$ 且與直線 $L:x+2y-4=0$ 平行的直線方程式，並求此直線與兩坐標軸所圍成三角形的面積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>平行線系是把 $x,y$ 係數保持不變，只改常數項。設為 $x+2y=k$，再用點 $P$ 求出 $k$。<br>
+    第 1 步：代入 $P(1,1)$：$k=1+2=3$，所求直線為 $x+2y-3=0$。<br>
+    第 2 步：求截距。令 $y=0$ 得 $x=3$；令 $x=0$ 得 $y=\dfrac32$。<br>
+    第 3 步：面積 $=\dfrac12\times 3\times\dfrac32=\dfrac94$。<br>
+    <strong>檢查：</strong>斜率 $-\dfrac12$ 與 $L$ 的斜率 $-\dfrac{1}{2}$ 相同 ✔；$P$ 代入 $1+2-3=0$ ✔。
+  </div></details>
+</div>
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>垂直誤寫成 $m_2=-m_1$：</strong>垂直是「負倒數」$m_2=-\dfrac{1}{m_1}$，不是「相反數」。斜率 $2$ 的垂直線斜率是 $-\dfrac12$，不是 $-2$。</li>
+    <li><strong>忘記鉛直線與水平線的垂直例外：</strong>$x=3$ 與 $y=5$ 互相垂直，但無法套 $m_1m_2=-1$；改用一般式條件 $a_1a_2+b_1b_2=1\cdot 0+0\cdot 1=0$ 就能統一處理。</li>
+    <li><strong>解出 $a_1b_2-a_2b_1=0$ 就直接回答「平行」：</strong>必須把解代回原方程式檢查是不是「重合」！很多考題會故意設計其中一個解讓兩直線重合，沒檢查就會多寫答案被扣分。</li>
+    <li><strong>平行線系與垂直線系混用：</strong>求與 $3x+4y=0$ 垂直的直線，應設為 $4x-3y=k$。若誤設成 $3x+4y=k$，那是與原線平行的直線，方向就錯了。</li>
+    <li><strong>設平行線或垂直線時忘記改常數項：</strong>與 $3x+4y=7$ 平行的線應設為 $3x+4y=k$，再用題目給的條件求 $k$，不可沿用原本的 $7$。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 本節小結</span>
+  <ul>
+    <li>平行：斜率相等且不重合；一般式可用 $a_1b_2-a_2b_1=0$ 判斷，不必討論斜率是否存在。</li>
+    <li>垂直：斜率乘積為 $-1$；鉛直線與水平線互相垂直，但不能用乘積公式，應改用 $a_1a_2+b_1b_2=0$。</li>
+    <li>求平行線用平行線系 $ax+by=k$，求垂直線用垂直線系 $bx-ay=k$，再代入已知點求 $k$。</li>
+    <li>含參數時先用條件列式，求出解後一定要代回檢驗，排除重合或分母為零的情形。</li>
+  </ul>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、兩直線的位置關係與交點</h2>
+<p>國中學過：求兩條直線的交點，就是解它們的二元一次聯立方程式。現在我們把代數解的三種結果——<strong>恰有一組解</strong>、<strong>無解</strong>、<strong>無限多組解</strong>——與幾何圖形上的三種位置關係完整對應起來。</p>
+
+<svg width="640" height="210" viewBox="0 0 640 210" role="img" aria-label="兩直線的三種位置關係：左圖恰交一點、中圖兩線平行、右圖兩線重合">
+  <!-- Panel 1: Intersecting -->
+  <rect x="15" y="15" width="190" height="150" rx="8" fill="#fff" stroke="#e4e1d8"/>
+  <line x1="30" y1="135" x2="190" y2="135" stroke="#9aa5b1" stroke-width="1"/>
+  <line x1="55" y1="155" x2="55" y2="28" stroke="#9aa5b1" stroke-width="1"/>
+  <line x1="40" y1="145" x2="175" y2="35" stroke="#2f5d8a" stroke-width="2.4"/>
+  <line x1="40" y1="45" x2="180" y2="130" stroke="#3c8c74" stroke-width="2.4"/>
+  <circle cx="109" cy="87" r="4.5" fill="#b5523b"/>
+  <text x="80" y="58" font-size="13" fill="#b5523b" font-weight="600">交點 P</text>
+  <text x="160" y="34" font-size="12" fill="#2f5d8a">L₁</text>
+  <text x="166" y="122" font-size="12" fill="#3c8c74">L₂</text>
+  <text x="110" y="192" font-size="14" text-anchor="middle" font-weight="600" fill="#1f2933">(1) 恰交一點（唯一解）</text>
+
+  <!-- Panel 2: Parallel -->
+  <rect x="225" y="15" width="190" height="150" rx="8" fill="#fff" stroke="#e4e1d8"/>
+  <line x1="240" y1="135" x2="400" y2="135" stroke="#9aa5b1" stroke-width="1"/>
+  <line x1="265" y1="155" x2="265" y2="28" stroke="#9aa5b1" stroke-width="1"/>
+  <line x1="245" y1="110" x2="375" y2="35" stroke="#2f5d8a" stroke-width="2.4"/>
+  <line x1="265" y1="148" x2="395" y2="73" stroke="#3c8c74" stroke-width="2.4"/>
+  <text x="358" y="35" font-size="12" fill="#2f5d8a">L₁</text>
+  <text x="378" y="73" font-size="12" fill="#3c8c74">L₂</text>
+  <text x="320" y="192" font-size="14" text-anchor="middle" font-weight="600" fill="#1f2933">(2) 兩線平行（無解）</text>
+
+  <!-- Panel 3: Coincident -->
+  <rect x="435" y="15" width="190" height="150" rx="8" fill="#fff" stroke="#e4e1d8"/>
+  <line x1="450" y1="135" x2="610" y2="135" stroke="#9aa5b1" stroke-width="1"/>
+  <line x1="475" y1="155" x2="475" y2="28" stroke="#9aa5b1" stroke-width="1"/>
+  <line x1="455" y1="138" x2="600" y2="42" stroke="#2f5d8a" stroke-width="4"/>
+  <line x1="455" y1="138" x2="600" y2="42" stroke="#fcf8e6" stroke-width="2" stroke-dasharray="7,5"/>
+  <text x="550" y="42" font-size="12" fill="#2f5d8a" font-weight="600">L₁ = L₂</text>
+  <text x="530" y="192" font-size="14" text-anchor="middle" font-weight="600" fill="#1f2933">(3) 兩線重合（無限多解）</text>
+</svg>
+
+<div class="box thm">
+  <span class="label">定理　兩直線位置關係的代數判別</span>
+  設兩直線 $L_1:a_1x+b_1y=c_1$ 與 $L_2:a_2x+b_2y=c_2$。考慮聯立方程式 $\begin{cases} a_1x+b_1y=c_1 \\ a_2x+b_2y=c_2 \end{cases}$：
+  <ul>
+    <li><strong>恰交一點（恰有一組解）</strong> $\iff a_1b_2-a_2b_1\ne 0$（當 $a_2,b_2\ne 0$ 時，即 $\dfrac{a_1}{a_2}\ne\dfrac{b_1}{b_2}$）。</li>
+    <li><strong>兩線平行（無解）</strong> $\iff a_1b_2-a_2b_1=0$，但兩方程式不成同比例（當 $a_2,b_2,c_2\ne 0$ 時，即 $\dfrac{a_1}{a_2}=\dfrac{b_1}{b_2}\ne\dfrac{c_1}{c_2}$）。</li>
+    <li><strong>兩線重合（無限多組解）</strong> $\iff$ 存在非零實數 $t$ 使 $(a_1,b_1,c_1)=t(a_2,b_2,c_2)$（當 $a_2,b_2,c_2\ne 0$ 時，即 $\dfrac{a_1}{a_2}=\dfrac{b_1}{b_2}=\dfrac{c_1}{c_2}$）。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼看 $a_1b_2-a_2b_1$ 就能一口氣判出三種關係？</span>
+  用國中學過的加減消去法，把第一式乘 $b_2$ 減去第二式乘 $b_1$（消去 $y$），得到
+  $$(a_1b_2-a_2b_1)x = c_1b_2-c_2b_1.$$
+  同理，把第二式乘 $a_1$ 減去第一式乘 $a_2$（消去 $x$），得到
+  $$(a_1b_2-a_2b_1)y = a_1c_2-a_2c_1.$$
+  記 $\Delta = a_1b_2-a_2b_1$：
+  <ul>
+    <li>若 $\Delta\ne 0$，兩邊直接除以 $\Delta$，就能唯一解出 $x=\dfrac{c_1b_2-c_2b_1}{\Delta}$、$y=\dfrac{a_1c_2-a_2c_1}{\Delta}$，故兩直線<strong>恰交於一點</strong>。</li>
+    <li>若 $\Delta=0$，等號左邊都是 $0$。此時只要右邊 $c_1b_2-c_2b_1$ 與 $a_1c_2-a_2c_1$ <strong>有一個不是 $0$</strong>，就會出現「$0=$ 非零數」的矛盾，聯立方程式<strong>無解</strong>（兩直線平行）；若兩個右邊也都是 $0$，表示兩式只差一個倍數（成同比例），方程式有<strong>無限多組解</strong>（兩直線重合）。$\blacksquare$</li>
+  </ul>
+  （這個把 $\Delta$ 寫成 $\begin{vmatrix}a_1&b_1\\a_2&b_2\end{vmatrix}$ 的解法，高二還會正式命名為「克拉瑪公式」！）
+</div>
+
+<div class="box ex">
+  <span class="label">例題 25（基本：求兩直線交點與圍成的三角形面積）</span>
+  已知兩直線 $L_1:2x-y=1$ 與 $L_2:x+y=5$。<br>
+  (1) 求 $L_1$ 與 $L_2$ 的交點 $P$ 坐標。<br>
+  (2) 求 $L_1$、$L_2$ 與 $x$ 軸所圍成的三角形面積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>交點就是聯立方程式的解；三角形的一邊在 $x$ 軸上，把這一邊當「底」，交點 $P$ 的 $|y|$ 坐標就是「高」，不必算繁瑣的邊長！<br>
+    (1) 解聯立 $\begin{cases} 2x-y=1 \\ x+y=5 \end{cases}$：<br>
+    兩式相加消去 $y$：$3x=6 \implies x=2$。<br>
+    代回第二式：$2+y=5 \implies y=3$。故交點為 $P(2,3)$。<br>
+    (2) 求兩直線與 $x$ 軸的交點（令 $y=0$）：<br>
+    $L_1$ 交 $x$ 軸於 $A\left(\dfrac12,0\right)$；$L_2$ 交 $x$ 軸於 $B(5,0)$。<br>
+    三角形底邊 $\overline{AB}=\left|5-\dfrac12\right|=\dfrac92$，高為 $P$ 點到 $x$ 軸的距離 $|3|=3$。<br>
+    故三角形面積 $=\dfrac12\times\dfrac92\times 3=\dfrac{27}{4}$。<br>
+    <strong>驗算：</strong>$P(2,3)$ 代入 $L_1:4-3=1$ ✔、代入 $L_2:2+3=5$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 26（進階：含參數討論兩直線位置關係）</span>
+  設兩直線 $L_1:kx+2y=6$ 與 $L_2:3x+(k+1)y=k+7$。試依實數 $k$ 的值，討論 $L_1$ 與 $L_2$ 何時：(1) 恰交一點、(2) 平行、(3) 重合。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先算判別式 $a_1b_2-a_2b_1=0$ 找出「可能平行或重合」的臨界 $k$ 值，再把每個臨界值<strong>直接代回原聯立方程式</strong>檢驗，既清楚又絕不會出錯！<br>
+    第一步：令 $a_1b_2-a_2b_1=0$：
+    $$k(k+1)-2\cdot 3=0 \implies k^2+k-6=0 \implies (k+3)(k-2)=0,$$
+    解得 $k=2$ 或 $k=-3$。<br>
+    第二步：逐一代回檢查臨界值：<br>
+    ・當 $k=2$ 時，$L_1:2x+2y=6$（即 $x+y=3$），$L_2:3x+3y=9$（即 $x+y=3$）。兩式完全相同，故<strong>兩直線重合</strong>。<br>
+    ・當 $k=-3$ 時，$L_1:-3x+2y=6$，$L_2:3x-2y=4$（同乘 $-1$ 得 $-3x+2y=-4$）。左邊相同而右邊 $6\ne -4$，無解，故<strong>兩直線平行</strong>。<br>
+    第三步：統整結論：<br>
+    (1) 當 $k\ne 2$ 且 $k\ne -3$ 時，兩直線<strong>恰交一點</strong>。<br>
+    (2) 當 $k=-3$ 時，兩直線<strong>平行</strong>。<br>
+    (3) 當 $k=2$ 時，兩直線<strong>重合</strong>。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 27（幾何綜合：求三角形的外心坐標）</span>
+  已知 $\triangle ABC$ 的三頂點坐標為 $A(-4,7)$、$B(-6,1)$、$C(2,-5)$，求 $\triangle ABC$ 的外心 $O$ 坐標。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>回憶國中幾何——三角形的<strong>外心</strong>是三邊「中垂線（垂直平分線）」的交點。我們只要寫出其中兩邊的中垂線方程式，再求它們的交點即可！<br>
+    <strong>步驟 1：求 $\overline{AB}$ 的中垂線 $L_1$。</strong><br>
+    $\overline{AB}$ 中點 $M_1=\left(\dfrac{-4+(-6)}{2},\dfrac{7+1}{2}\right)=(-5,4)$。<br>
+    斜率 $m_{AB}=\dfrac{1-7}{-6-(-4)}=\dfrac{-6}{-2}=3$，故中垂線斜率 $m_1=-\dfrac13$。<br>
+    由點斜式：$y-4=-\dfrac13(x+5) \implies 3y-12=-x-5 \implies x+3y=7$。<br>
+    <strong>步驟 2：求 $\overline{BC}$ 的中垂線 $L_2$。</strong><br>
+    $\overline{BC}$ 中點 $M_2=\left(\dfrac{-6+2}{2},\dfrac{1+(-5)}{2}\right)=(-2,-2)$。<br>
+    斜率 $m_{BC}=\dfrac{-5-1}{2-(-6)}=\dfrac{-6}{8}=-\dfrac34$，故中垂線斜率 $m_2=\dfrac43$。<br>
+    由點斜式：$y+2=\dfrac43(x+2) \implies 3y+6=4x+8 \implies 4x-3y=-2$。<br>
+    <strong>步驟 3：求 $L_1$ 與 $L_2$ 的交點。</strong><br>
+    解 $\begin{cases} x+3y=7 \\ 4x-3y=-2 \end{cases}$，兩式相加得 $5x=5 \implies x=1$，代回第一式得 $1+3y=7 \implies y=2$。<br>
+    故外心坐標為 $O(1,2)$。<br>
+    <strong>驗算（外心到三頂點等距）：</strong><br>
+    $\overline{OA}^2=(-4-1)^2+(7-2)^2=25+25=50$，<br>
+    $\overline{OB}^2=(-6-1)^2+(1-2)^2=49+1=50$，<br>
+    $\overline{OC}^2=(2-1)^2+(-5-2)^2=1+49=50$。三者完全相等！✔
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🔭 延伸：過兩直線交點的直線系（$L_1+kL_2=0$）</span>
+  <p>設兩相交直線為 $L_1:a_1x+b_1y+c_1=0$ 與 $L_2:a_2x+b_2y+c_2=0$，交點為 $P(x_0,y_0)$。考慮方程式
+  $$(a_1x+b_1y+c_1)+k(a_2x+b_2y+c_2)=0\qquad(k\text{ 為任意實數}).$$
+  因為把 $P(x_0,y_0)$ 代入時，兩個括號同時等於 $0$，所以 $0+k\cdot 0=0$ 恆成立！這代表它一定是一條<strong>通過交點 $P$ 的直線</strong>（可表示過 $P$ 且異於 $L_2$ 的所有直線）。</p>
+  <p><strong>威力在哪裡？</strong>不用先解出交點 $P$（特別是交點坐標很醜的分數時），就能直接求出過交點且滿足另一條件的直線！</p>
+  <p><strong>延伸例題：</strong>求通過 $L_1:2x-y-3=0$ 與 $L_2:x+3y-5=0$ 的交點，且與直線 $3x+2y=0$ 平行的直線方程式。</p>
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>設所求直線為 $(2x-y-3)+k(x+3y-5)=0$，整理出 $x$ 與 $y$ 的係數後，套用平行條件即可求出 $k$。<br>
+    整理方程式：$(2+k)x+(-1+3k)y+(-3-5k)=0$。<br>
+    因為與 $3x+2y=0$ 平行，由係數成比例條件：
+    $$2(2+k)-3(-1+3k)=0 \implies 4+2k+3-9k=0 \implies 7-7k=0 \implies k=1.$$
+    將 $k=1$ 代回，得 $(2+1)x+(-1+3)y+(-3-5)=0$，即 $3x+2y-8=0$。<br>
+    <strong>驗算：</strong>先直接解 $L_1,L_2$ 交點得 $(2,1)$，代入 $3x+2y-8=0$：$3(2)+2(1)-8=0$ ✔，且與 $3x+2y=0$ 平行（常數不同不重合）✔。<br>
+    <strong>提醒：</strong>$L_1+kL_2=0$ 無法表示 $L_2$ 本身（相當於 $k\to\infty$），做題時若發現 $L_2$ 本身就合題意，別漏掉它！
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 28（三線共點：由交點代入求參數）</span>
+  設 $L_1:2x+y=4$、$L_2:x-y=-1$、$L_3:kx+2y=5$。若三直線交於同一點，求實數 $k$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>三線共點的意思是：$L_1$ 與 $L_2$ 的交點，也在 $L_3$ 上。先求出 $L_1,L_2$ 的交點，再代入 $L_3$ 求 $k$，比同時解三條方程式更省力。<br>
+    第 1 步：解 $\begin{cases}2x+y=4\\x-y=-1\end{cases}$。兩式相加得 $3x=3$，故 $x=1$；代入第二式得 $1-y=-1$，故 $y=2$。交點為 $P(1,2)$。<br>
+    第 2 步：因為 $P$ 必須在 $L_3$ 上，代入得 $k(1)+2(2)=5$，即 $k+4=5$，所以 $k=1$。<br>
+    <strong>檢查：</strong>$k=1$ 時 $L_3:x+2y=5$，代入 $P(1,2)$：$1+4=5$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 29（應用：兩人路線的相遇點）</span>
+  甲沿直線 $y=x+1$ 行走，乙沿直線 $y=-2x+7$ 行走（兩條路線都畫在同一張坐標平面上）。求兩人路線的交點，也就是相遇點的坐標。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>「兩條路線的交會處」就是兩條直線的交點：這一點同時在兩條直線上，因此兩式的 $y$ 必定相同。<br>
+    第 1 步：令兩式的 $y$ 相等：$x+1=-2x+7$。<br>
+    第 2 步：移項得 $3x=6$，所以 $x=2$。<br>
+    第 3 步：代回 $y=x+1$，得 $y=3$。相遇點為 $(2,3)$。<br>
+    <strong>檢查：</strong>代入乙的路線：$-2(2)+7=3$ ✔；代入甲的路線：$2+1=3$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 30（逆向：過兩直線交點，且過指定點的直線）</span>
+  求通過直線 $L_1:x+y-2=0$ 與 $L_2:2x-y+5=0$ 的交點，且通過原點 $O(0,0)$ 的直線方程式。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>所求直線要經過兩個指定的點：交點 $P$ 與原點 $O$。因此先求 $P$，再用兩點式。<br>
+    第 1 步：解聯立。兩式相加得 $3x=-3$，故 $x=-1$；代回 $x+y=2$ 得 $y=3$。交點 $P(-1,3)$。<br>
+    第 2 步：過 $O(0,0)$ 與 $P(-1,3)$ 的斜率為 $\dfrac{3-0}{-1-0}=-3$，因此直線為 $y=-3x$，即 $3x+y=0$。<br>
+    <strong>檢查：</strong>$P$ 代入 $3(-1)+3=0$ ✔；$O$ 代入 $0=0$ ✔。
+  </div></details>
+</div>
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>直接寫 $\dfrac{a_1}{a_2}=\dfrac{b_1}{b_2}$ 沒檢查分母是否為 $0$：</strong>當係數含參數 $k$ 時，$a_2$ 或 $b_2$ 可能變成 $0$，導致除以 $0$ 或漏解。務必改用交叉乘積 $a_1b_2-a_2b_1=0$，再將解逐一代回原式檢驗。</li>
+    <li><strong>交點代入時只代了一個坐標：</strong>求出交點 $(1,2)$ 後，代入第三條直線時必須把 $x=1$ 與 $y=2$ 同時代入，不可只代其中一個數。</li>
+    <li><strong>常數項放在等號不同邊就比較係數比：</strong>例如 $L_1:2x+y+3=0$ 與 $L_2:4x+2y=6$，若沒先統一格式（都放等號左邊或都放等號右邊），會誤判成重合，實際上 $L_1$ 是 $2x+y=-3$ 而 $L_2$ 是 $2x+y=3$，兩線平行！</li>
+    <li><strong>中垂線誤代原線段端點：</strong>求 $\overline{AB}$ 的中垂線時，點斜式要代入的是「<strong>中點</strong> $M$」，不是端點 $A$ 或 $B$。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 本節小結</span>
+  <ul>
+    <li>兩直線交點就是聯立方程式的解：恰一組解為相交，無解為平行，無限多組解為重合。</li>
+    <li>三線共點：先求其中兩線的交點，再代入第三條線求參數。</li>
+    <li>應用題中的「相遇」「交會」，就是把條件翻譯成「兩個方程式同時成立」。</li>
+    <li>含參數時，判別式 $a_1b_2-a_2b_1\ne 0$ 表示恰交一點；等於 $0$ 時還要檢驗是否重合。</li>
+  </ul>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、點到直線的距離與兩平行線的距離</h2>
+<p>先看一個生活情境：坐標平面上，村莊位於點 $P(2,-3)$，附近有一條筆直的公路 $L:3x-4y+7=0$。如果要在村莊與公路之間修一條<strong>最短的聯外道路</strong>，這條路有多長？</p>
+<p>國中幾何告訴我們：直線外一點到直線的所有連線段中，<strong>垂線段最短</strong>。因此點 $P$ 到直線 $L$ 的距離，定義為過 $P$ 向 $L$ 作垂線所得垂線段 $\overline{PH}$ 的長度（$H$ 稱為垂足）。當然我們可以每次都先求垂線、再解交點 $H$、再算 $\overline{PH}$——但這樣太慢了！能不能推導出一個「直接把坐標代進去就得出答案」的公式？</p>
+
+<div class="box thm">
+  <span class="label">定理　點到直線的距離公式</span>
+  設點 $P(x_0,y_0)$ 與直線 $L:ax+by+c=0$（$a,b$ 不全為 $0$），則點 $P$ 到直線 $L$ 的距離為
+  $$d(P,L)=\frac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}.$$
+  <strong>口訣：</strong>分子是「把點代入<strong>一般式左邊</strong>加絕對值」，分母是「$x,y$ 係數的平方和開根號」。
+</div>
+
+<svg width="420" height="315" viewBox="0 0 420 315" role="img" aria-label="點到直線距離公式推導示意圖：過 P(x0,y0) 作鉛直線交直線 L 於 Q、作水平線交直線 L 於 R，構成直角三角形 PQR，其斜邊上的高 PH 即為距離 d">
+  <line x1="32.5" y1="74.4" x2="324" y2="293" stroke="#2f5d8a" stroke-width="2.5"/>
+  <line x1="280" y1="95" x2="60" y2="95" stroke="#5f6b7a" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <line x1="280" y1="95" x2="280" y2="260" stroke="#5f6b7a" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <line x1="280" y1="95" x2="200.8" y2="200.6" stroke="#b5523b" stroke-width="2.5"/>
+  <polyline points="268,95 268,107 280,107" fill="none" stroke="#5f6b7a" stroke-width="1.4"/>
+  <polyline points="208.0,191.0 217.6,198.2 210.4,207.8" fill="none" stroke="#b5523b" stroke-width="1.4"/>
+  <circle cx="280" cy="95" r="4.5" fill="#1f2933"/>
+  <circle cx="280" cy="260" r="4" fill="#2f5d8a"/>
+  <circle cx="60" cy="95" r="4" fill="#2f5d8a"/>
+  <circle cx="200.8" cy="200.6" r="4.5" fill="#b5523b"/>
+  <text x="288" y="88" font-size="14" font-weight="600">P(x₀, y₀)</text>
+  <text x="292" y="252" font-size="14" fill="#2f5d8a">Q(x₀, y_Q)</text>
+  <text x="4" y="126" font-size="14" fill="#2f5d8a">R(x_R, y₀)</text>
+  <text x="148" y="226" font-size="14" fill="#b5523b" font-weight="600">H（垂足）</text>
+  <text x="248" y="156" font-size="15" fill="#b5523b" font-weight="700">d</text>
+  <text x="145" y="82" font-size="13" fill="#5f6b7a">水平長 |x₀ − x_R|</text>
+  <text x="288" y="182" font-size="13" fill="#5f6b7a">鉛直長 |y₀ − y_Q|</text>
+  <text x="30" y="200" font-size="14" fill="#2f5d8a" font-weight="600">L: ax + by + c = 0</text>
+</svg>
+
+<div class="box why">
+  <span class="label">為什麼點到直線的距離公式是 $\dfrac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}$？（直角三角形面積法）</span>
+  我們完全只用國中「直角三角形面積 $=$ 兩股乘積 $\div 2 =$ 斜邊 $\times$ 斜邊上的高 $\div 2$」就能嚴謹證出來！<br>
+  <strong>情況一：$a\ne 0$ 且 $b\ne 0$（斜線），且 $P$ 不在 $L$ 上。</strong><br>
+  如上圖，過 $P(x_0,y_0)$ 作鉛直線交 $L$ 於 $Q(x_0,y_Q)$，作水平線交 $L$ 於 $R(x_R,y_0)$。則 $\triangle PQR$ 是以 $\angle P=90^\circ$ 的直角三角形，點 $P$ 到 $L$ 的距離 $d=\overline{PH}$ 正是斜邊 $\overline{QR}$ 上的高。<br>
+  1. 因為 $Q(x_0,y_Q)$ 在 $L$ 上，滿足 $ax_0+by_Q+c=0 \implies y_Q=-\dfrac{ax_0+c}{b}$，故鉛直股長為
+  $$\overline{PQ}=|y_0-y_Q|=\left|y_0+\frac{ax_0+c}{b}\right|=\frac{|ax_0+by_0+c|}{|b|}.$$
+  2. 因為 $R(x_R,y_0)$ 在 $L$ 上，滿足 $ax_R+by_0+c=0 \implies x_R=-\dfrac{by_0+c}{a}$，故水平股長為
+  $$\overline{PR}=|x_0-x_R|=\left|x_0+\frac{by_0+c}{a}\right|=\frac{|ax_0+by_0+c|}{|a|}.$$
+  3. 由畢氏定理，斜邊長為
+  $$\overline{QR}=\sqrt{\overline{PQ}^2+\overline{PR}^2}=|ax_0+by_0+c|\sqrt{\frac{1}{b^2}+\frac{1}{a^2}}=\frac{|ax_0+by_0+c|\sqrt{a^2+b^2}}{|ab|}.$$
+  4. 由 $\triangle PQR$ 面積相等：$\dfrac12\,\overline{PQ}\cdot\overline{PR}=\dfrac12\,\overline{QR}\cdot d$，所以
+  $$d=\frac{\overline{PQ}\cdot\overline{PR}}{\overline{QR}}=\frac{\dfrac{|ax_0+by_0+c|^2}{|ab|}}{\dfrac{|ax_0+by_0+c|\sqrt{a^2+b^2}}{|ab|}}=\frac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}.$$
+  <strong>情況二（特殊情形檢驗）：</strong><br>
+  ・若 $P$ 在 $L$ 上，則 $ax_0+by_0+c=0$，公式算得 $d=0$，成立。<br>
+  ・若 $a=0$（水平線 $y=-\dfrac{c}{b}$），距離為 $\left|y_0-\left(-\dfrac{c}{b}\right)\right|=\dfrac{|by_0+c|}{|b|}=\dfrac{|0\cdot x_0+by_0+c|}{\sqrt{0^2+b^2}}$，公式仍成立。<br>
+  ・若 $b=0$（鉛直線 $x=-\dfrac{c}{a}$），距離為 $\left|x_0-\left(-\dfrac{c}{a}\right)\right|=\dfrac{|ax_0+c|}{|a|}=\dfrac{|ax_0+0\cdot y_0+c|}{\sqrt{a^2+0^2}}$，公式仍成立。$\blacksquare$
+</div>
+
+<div class="box why">
+  <span class="label">數字驗證：用垂足 $H$ 算一次距離</span>
+  以 $P(2,-3)$ 與 $L:3x-4y+7=0$ 為例，公式給出 $d=\dfrac{|6+12+7|}{5}=5$。現在用垂足直接驗證。<br>
+  第 1 步：過 $P$ 且垂直 $L$ 的直線方向與法向量 $(3,-4)$ 相同，設 $H=(2+3t,\,-3-4t)$。<br>
+  第 2 步：$H$ 在 $L$ 上，代入 $3x-4y+7=0$：$3(2+3t)-4(-3-4t)+7=25+25t=0$，得 $t=-1$。<br>
+  第 3 步：$H=(-1,\,1)$。檢查：$3(-1)-4(1)+7=0$ ✔。<br>
+  第 4 步：$\overline{PH}=|t|\cdot\sqrt{3^2+(-4)^2}=1\times 5=5$，與公式結果相同 ✔。<br>
+  <strong>一般化：</strong>把 $t=-\dfrac{ax_0+by_0+c}{a^2+b^2}$ 代入，就得到 $\overline{PH}=\dfrac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}$，這正是距離公式。
+</div>
+
+<p>有了點到直線的距離公式，兩條<strong>平行線</strong>之間的距離也能瞬間推出來：因為平行線上每一點到另一條直線的距離都一樣！</p>
+
+<div class="box thm">
+  <span class="label">定理　兩平行線的距離公式</span>
+  設兩平行線為 $L_1:ax+by+c_1=0$ 與 $L_2:ax+by+c_2=0$（<strong>注意：$x$ 與 $y$ 的係數必須先化為完全相同！</strong>），則兩平行線間的距離為
+  $$d(L_1,L_2)=\frac{|c_1-c_2|}{\sqrt{a^2+b^2}}.$$
+</div>
+
+<div class="box why">
+  <span class="label">為什麼兩平行線距離是 $\dfrac{|c_1-c_2|}{\sqrt{a^2+b^2}}$？</span>
+  在 $L_1$ 上任取一點 $P(x_0,y_0)$，則 $P$ 滿足 $ax_0+by_0+c_1=0$，亦即 $ax_0+by_0=-c_1$。<br>
+  將 $P(x_0,y_0)$ 代入點到直線 $L_2$ 的距離公式：
+  $$d(L_1,L_2)=d(P,L_2)=\frac{|ax_0+by_0+c_2|}{\sqrt{a^2+b^2}}=\frac{|-c_1+c_2|}{\sqrt{a^2+b^2}}=\frac{|c_1-c_2|}{\sqrt{a^2+b^2}}.\qquad\blacksquare$$
+  推導過程也解釋了為什麼<strong>必須把兩式的 $a,b$ 係數化到一樣</strong>：唯有係數完全相同，才能把 $ax_0+by_0$ 整塊替換成 $-c_1$！
+</div>
+
+<div class="box ex">
+  <span class="label">例題 31（基本：點到直線的距離）</span>
+  (1) 求點 $P(2,-3)$ 到直線 $L:3x-4y+7=0$ 的距離。<br>
+  (2) 求點 $Q(-1,4)$ 到直線 $M:y=2x-1$ 的距離。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>套距離公式前，<strong>第一步永遠是把直線寫成一般式 $ax+by+c=0$</strong>，再代入公式。<br>
+    (1) $L$ 已是一般式（$a=3,b=-4,c=7$）：
+    $$d(P,L)=\frac{|3(2)-4(-3)+7|}{\sqrt{3^2+(-4)^2}}=\frac{|6+12+7|}{\sqrt{9+16}}=\frac{25}{5}=5.$$
+    (2) 先把 $M:y=2x-1$ 移項化為一般式：$2x-y-1=0$（$a=2,b=-1,c=-1$）：
+    $$d(Q,M)=\frac{|2(-1)-1(4)-1|}{\sqrt{2^2+(-1)^2}}=\frac{|-2-4-1|}{\sqrt{5}}=\frac{7}{\sqrt{5}}=\frac{7\sqrt{5}}{5}.$$
+    <strong>提醒：</strong>第 (2) 題若忘記化一般式，或把分母算成 $\sqrt{2^2+1^2}$ 卻把點代錯邊，都會錯；記得移項後把整條左式當分子！
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 32（兩平行線間的距離——係數化齊）</span>
+  求兩平行線 $L_1:3x-4y+5=0$ 與 $L_2:6x-8y-15=0$ 之間的距離。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到兩平行線求距離，先檢查 $x,y$ 係數是否相同！這裡 $L_1$ 是 $3x-4y$，$L_2$ 是 $6x-8y$，<strong>絕對不能直接算 $|5-(-15)|$</strong>，必須先把係數化同。<br>
+    方法一（將 $L_1$ 同乘 $2$ 化齊成 $6x-8y$）：<br>
+    $L_1:6x-8y+10=0$，$L_2:6x-8y-15=0$。<br>
+    套公式：
+    $$d(L_1,L_2)=\frac{|10-(-15)|}{\sqrt{6^2+(-8)^2}}=\frac{25}{\sqrt{100}}=\frac{25}{10}=\frac{5}{2}.$$
+    方法二（將 $L_2$ 同除以 $2$ 化齊成 $3x-4y$）：<br>
+    $L_1:3x-4y+5=0$，$L_2:3x-4y-\dfrac{15}{2}=0$。<br>
+    $d(L_1,L_2)=\dfrac{\left|5-\left(-\dfrac{15}{2}\right)\right|}{\sqrt{3^2+(-4)^2}}=\dfrac{25/2}{5}=\dfrac{5}{2}$。<br>
+    兩種化齊方式結果完全一致！✔
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 33（進階必考：已知距離求直線——別漏掉鉛直線！）</span>
+  求通過點 $P(2,3)$ 且與原點 $O(0,0)$ 的距離為 $2$ 的所有直線方程式。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先畫草圖或想幾何意義——點 $P(2,3)$ 離原點的距離是 $\sqrt{2^2+3^2}=\sqrt{13}\gt 2$，過直線外一點到一個距離為 $2$ 的範圍（其實就是半徑 $2$ 的圓！）應該有<strong>兩條</strong>直線符合條件！用點斜式設直線時，若最後只算出一個斜率 $m$，就代表另一條一定是<strong>沒有斜率的鉛直線</strong>！<br>
+    <strong>情況一：斜率 $m$ 存在。</strong><br>
+    設直線為 $y-3=m(x-2)$，整理成一般式：$mx-y+(3-2m)=0$。<br>
+    由 $d(O,L)=2$ 得
+    $$\frac{|m(0)-0+(3-2m)|}{\sqrt{m^2+(-1)^2}}=2 \implies |3-2m|=2\sqrt{m^2+1}.$$
+    兩邊平方（因為兩邊皆非負，平方等價）：
+    $$(3-2m)^2=4(m^2+1) \implies 9-12m+4m^2=4m^2+4.$$
+    注意 $4m^2$ 消掉了！整理得 $12m=5 \implies m=\dfrac{5}{12}$。<br>
+    代回 $mx-y+(3-2m)=0$：$\dfrac{5}{12}x-y+\left(3-\dfrac{10}{12}\right)=0$，同乘 $12$ 得 $5x-12y+26=0$。<br>
+    <strong>情況二：斜率不存在（鉛直線）。</strong><br>
+    過 $P(2,3)$ 的鉛直線為 $x=2$（即 $x-2=0$）。<br>
+    檢查原點到 $x=2$ 的距離：$|0-2|=2$，完全符合題意！<br>
+    <strong>答案：</strong>$5x-12y+26=0$ 或 $x=2$。<br>
+    <strong>驗算：</strong>$5(2)-12(3)+26=10-36+26=0$ ✔，$d(O,L_1)=\dfrac{|26|}{\sqrt{5^2+(-12)^2}}=\dfrac{26}{13}=2$ ✔；$x=2$ 過 $P(2,3)$ 且距原點 $2$ ✔。<br>
+    （<strong>伏筆：</strong>這題其實就是第 6 課〈圓與直線的關係〉中「過圓外一點 $P(2,3)$ 求圓 $x^2+y^2=4$ 的切線」！）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 34（逆向：已知距離求參數）</span>
+  設點 $P(1,2)$ 到直線 $L:3x+4y+k=0$ 的距離為 $2$，求實數 $k$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>套用點到直線距離公式，把距離已知為 $2$ 代入，得到關於 $k$ 的絕對值方程式。<br>
+    第 1 步：列式 $\dfrac{|3(1)+4(2)+k|}{\sqrt{3^2+4^2}}=2$，即 $\dfrac{|11+k|}{5}=2$。<br>
+    第 2 步：去分母得 $|11+k|=10$。絕對值方程式要分兩種情形：$11+k=10$ 或 $11+k=-10$。<br>
+    第 3 步：解得 $k=-1$ 或 $k=-21$。<br>
+    <strong>檢查：</strong>$k=-1$ 時 $\dfrac{|11-1|}{5}=2$ ✔；$k=-21$ 時 $\dfrac{|11-21|}{5}=2$ ✔。兩個答案都要保留。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 35（應用：用距離公式求三角形面積）</span>
+  求三角形 $ABC$ 的面積，其中 $A(1,2)$、$B(4,6)$、$C(8,3)$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>三角形面積 $=\dfrac12\times$ 底 $\times$ 高。取 $\overline{BC}$ 為底，高就是 $A$ 到直線 $BC$ 的距離，正好用到點到直線的距離公式。<br>
+    第 1 步：求直線 $BC$。斜率 $\dfrac{3-6}{8-4}=-\dfrac34$，由點斜式 $y-6=-\dfrac34(x-4)$，整理成 $3x+4y-36=0$。<br>
+    第 2 步：求高。$h=\dfrac{|3(1)+4(2)-36|}{\sqrt{3^2+4^2}}=\dfrac{|-25|}{5}=5$。<br>
+    第 3 步：求底。$\overline{BC}=\sqrt{(8-4)^2+(3-6)^2}=\sqrt{16+9}=5$。<br>
+    第 4 步：面積 $=\dfrac12\times 5\times 5=\dfrac{25}{2}$。<br>
+    <strong>檢查：</strong>用鞋帶公式（不需要高）：$\dfrac12\left|1(6-3)+4(3-2)+8(2-6)\right|=\dfrac12\left|3+4-32\right|=\dfrac{25}{2}$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 36（易錯：平行線距離求直線，注意兩解）</span>
+  求與直線 $L:3x-4y+5=0$ 平行，且兩直線間距離為 $3$ 的直線方程式。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>平行線的 $x,y$ 係數相同，因此所求直線可設為 $3x-4y+c=0$（$c\ne 5$）。再用平行線距離公式列出關於 $c$ 的方程式。<br>
+    第 1 步：兩平行線距離 $\dfrac{|c-5|}{\sqrt{3^2+(-4)^2}}=3$，即 $\dfrac{|c-5|}{5}=3$，故 $|c-5|=15$。<br>
+    第 2 步：分兩種情形：$c-5=15$ 得 $c=20$；$c-5=-15$ 得 $c=-10$。<br>
+    第 3 步：所求直線為 $3x-4y+20=0$ 或 $3x-4y-10=0$。<br>
+    <strong>檢查：</strong>$L$ 與 $3x-4y+20=0$ 的距離 $\dfrac{|5-20|}{5}=3$ ✔；$L$ 與 $3x-4y-10=0$ 的距離 $\dfrac{|5+10|}{5}=3$ ✔。<br>
+    <strong>易錯：</strong>平行線在 $L$ 的兩側各有一條，只寫一個答案會被扣分。
+  </div></details>
+</div>
+<div class="box ex">
+  <span class="label">例題 37（應用：直線上離原點最近的點）</span>
+  求直線 $L:3x+4y=10$ 上與原點 $O$ 距離最近的點 $Q$，並求最短距離。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>直線外一點到直線的最短距離，是過該點的垂線段，垂足就是最近點。所以最短距離用點到直線距離公式算，最近點則是垂足。<br>
+    第 1 步：最短距離 $d=\dfrac{|3\cdot 0+4\cdot 0-10|}{\sqrt{3^2+4^2}}=\dfrac{10}{5}=2$。<br>
+    第 2 步：求垂足。過 $O$ 且垂直 $L$ 的直線，其方向與 $(3,4)$ 相同，設為 $(3t,4t)$。代入 $L$：$9t+16t=10$，得 $t=\dfrac{2}{5}$。<br>
+    第 3 步：所以 $Q=\left(\dfrac{6}{5},\dfrac{8}{5}\right)$。<br>
+    <strong>檢查：</strong>$Q$ 代入 $3\cdot\dfrac65+4\cdot\dfrac85=\dfrac{18+32}{5}=10$ ✔，在 $L$ 上；$\overline{OQ}=\sqrt{\dfrac{36}{25}+\dfrac{64}{25}}=\sqrt{4}=2$ ✔，與公式結果相同。<br>
+    <strong>提醒：</strong>只要 $L$ 上其他點，距離一定比 $2$ 大，因為垂線段是最短的。
+  </div></details>
+</div>
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>未化成一般式就套公式：</strong>看到 $3x-4y=7$，分子卻寫成 $|3x_0-4y_0+7|$。一定要先移項成 $3x-4y-7=0$，再把坐標代入左式！</li>
+    <li><strong>兩平行線係數沒化齊就套 $\dfrac{|c_1-c_2|}{\sqrt{a^2+b^2}}$：</strong>像 $3x-4y+5=0$ 與 $6x-8y-15=0$ 必須先統一成同一組 $(a,b)$，否則分子與分母對不起來。</li>
+    <li><strong>分母誤代入點坐標：</strong>分母永遠是直線 $x,y$ 係數的 $\sqrt{a^2+b^2}$，與點坐標 $(x_0,y_0)$ 無關。</li>
+    <li><strong>設點斜式解距離問題時，只算到一個 $m$ 就收工：</strong>當 $m^2$ 項恰好消掉變成一次方程式時，幾乎就是在提醒你「另一條解是鉛直線 $x=x_0$」！務必多做一步檢查。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 本節小結</span>
+  <ul>
+    <li>點到直線距離：先化成一般式，再代入 $\dfrac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}$。</li>
+    <li>平行線距離：必須先把 $x,y$ 係數化成相同，再套 $\dfrac{|c_1-c_2|}{\sqrt{a^2+b^2}}$。</li>
+    <li>已知距離求直線或參數：絕對值方程式要分兩種情形，常有兩解；鉛直線也可能是答案。</li>
+    <li>距離公式也能用來求三角形的高與面積，通常取一邊為底，另一頂點到該邊的距離為高。</li>
+  </ul>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、投影點、對稱點與直線的兩側（二元一次不等式）</h2>
+<p>學會了垂直、交點與距離之後，這一節我們把這些工具串起來，處理兩個解析幾何最經典的應用：第一是<strong>點關於直線的投影點與對稱點</strong>（用來解決光線反射與最短路徑）；第二是<strong>直線將平面分成兩側</strong>（用二元一次不等式判斷同側與異側）。</p>
+
+<h3>6.1 投影點與對稱點</h3>
+<div class="box def">
+  <span class="label">定義　投影點（垂足）與對稱點</span>
+  設點 $P$ 不在直線 $L$ 上：
+  <ul>
+    <li>過 $P$ 作直線 $L$ 的垂線，交 $L$ 於點 $H$，稱 $H$ 為點 $P$ 在直線 $L$ 上的<strong>投影點</strong>（或<strong>垂足</strong>）。</li>
+    <li>在直線 $PH$ 上取點 $P'$，使 $H$ 為線段 $\overline{PP'}$ 的<strong>中點</strong>（也就是 $L$ 恰好是 $\overline{PP'}$ 的中垂線），稱 $P'$ 為點 $P$ 關於直線 $L$ 的<strong>對稱點</strong>。</li>
+  </ul>
+</div>
+
+<svg width="400" height="333" viewBox="0 -8 400 333" role="img" aria-label="點 P(1,4) 關於直線 L: x-2y+2=0 的投影點 H(2,2) 與對稱點 P'(3,0)">
+  <defs>
+    <marker id="axisArr6" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#1f2933"/>
+    </marker>
+  </defs>
+  <g stroke="#e4e1d8" stroke-width="1">
+    <line x1="20" y1="15" x2="20" y2="305"/>
+    <line x1="70" y1="15" x2="70" y2="305"/>
+    <line x1="170" y1="15" x2="170" y2="305"/>
+    <line x1="220" y1="15" x2="220" y2="305"/>
+    <line x1="270" y1="15" x2="270" y2="305"/>
+    <line x1="320" y1="15" x2="320" y2="305"/>
+    <line x1="370" y1="15" x2="370" y2="305"/>
+    <line x1="15" y1="210" x2="380" y2="210"/>
+    <line x1="15" y1="160" x2="380" y2="160"/>
+    <line x1="15" y1="110" x2="380" y2="110"/>
+    <line x1="15" y1="60" x2="380" y2="60"/>
+  </g>
+  <line x1="12" y1="260" x2="385" y2="260" stroke="#1f2933" stroke-width="1.5" marker-end="url(#axisArr6)"/>
+  <line x1="120" y1="312" x2="120" y2="14" stroke="#1f2933" stroke-width="1.5" marker-end="url(#axisArr6)"/>
+  <text x="388" y="264" font-size="14">x</text>
+  <text x="114" y="13" font-size="14">y</text>
+  <text x="106" y="276" font-size="13" fill="#5f6b7a">O</text>
+  <g font-size="12" fill="#5f6b7a" text-anchor="middle">
+    <text x="20" y="276">−2</text><text x="70" y="276">−1</text>
+    <text x="170" y="276">1</text><text x="220" y="276">2</text><text x="270" y="276">3</text><text x="320" y="276">4</text><text x="370" y="276">5</text>
+    <text x="108" y="214">1</text><text x="108" y="164">2</text><text x="108" y="114">3</text><text x="108" y="64">4</text>
+  </g>
+  <line x1="20" y1="260" x2="370" y2="85" stroke="#2f5d8a" stroke-width="2.5"/>
+  <line x1="170" y1="60" x2="270" y2="260" stroke="#b5523b" stroke-width="2" stroke-dasharray="5,4"/>
+  <polyline points="214.6,149.3 225.3,143.9 230.7,154.6" fill="none" stroke="#1f2933" stroke-width="1.4"/>
+  <line x1="189" y1="113" x2="201" y2="107" stroke="#b5523b" stroke-width="1.8"/>
+  <line x1="239" y1="213" x2="251" y2="207" stroke="#b5523b" stroke-width="1.8"/>
+  <circle cx="170" cy="60" r="4.5" fill="#1f2933"/>
+  <circle cx="220" cy="160" r="4.5" fill="#2f5d8a"/>
+  <circle cx="270" cy="260" r="4.5" fill="#b5523b"/>
+  <text x="178" y="56" font-size="14" font-weight="600">P(1,4)</text>
+  <text x="232" y="172" font-size="14" fill="#2f5d8a" font-weight="600">H(2,2)</text>
+  <text x="278" y="250" font-size="14" fill="#b5523b" font-weight="600">P'(3,0)</text>
+  <text x="250" y="66" font-size="14" fill="#2f5d8a" font-weight="600">L: x − 2y + 2 = 0</text>
+</svg>
+
+<div class="box why">
+  <span class="label">為什麼對稱點是 $P'=2H-P$？</span>
+  因為 $H$ 是 $\overline{PP'}$ 的中點，由中點公式 $H=\left(\dfrac{x_0+x'}{2},\dfrac{y_0+y'}{2}\right)$。<br>
+  第 1 步：拆成兩個坐標分別看，$h_1=\dfrac{x_0+x'}{2}$。<br>
+  第 2 步：兩邊乘 $2$，得 $2h_1=x_0+x'$。<br>
+  第 3 步：移項，$x'=2h_1-x_0$。縱坐標同理得 $y'=2h_2-y_0$。合起來就是 $P'=2H-P$。<br>
+  <strong>數字驗證：</strong>前面投影點的例子中，$H(2,2)$、$P(1,4)$，得 $P'=(2\cdot 2-1,\ 2\cdot 2-4)=(3,0)$，與直接觀察的結果一致 ✔。
+</div>
+
+<div class="box tip">
+  <span class="label">📌 求投影點 $H$ 與對稱點 $P'$ 的三步驟流程</span>
+  <ol>
+    <li><strong>求垂線 $L'$</strong>：用垂直線系寫出過點 $P$ 且垂直 $L$ 的直線方程式。</li>
+    <li><strong>聯立求投影點 $H$</strong>：解 $L$ 與 $L'$ 的聯立方程式，交點就是垂足 $H(h_1,h_2)$。</li>
+    <li><strong>中點公式求對稱點 $P'$</strong>：因 $H$ 是 $\overline{PP'}$ 的中點，$\dfrac{P+P'}{2}=H \implies P'=2H-P$（各坐標分別計算：$x'=2h_1-x_0$、$y'=2h_2-y_0$）。</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 38（基本：求投影點與對稱點）</span>
+  求點 $P(1,4)$ 關於直線 $L:x-2y+2=0$ 的投影點 $H$ 與對稱點 $P'$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>照「求垂線 → 聯立求垂足 $H$ → 用 $P'=2H-P$ 求對稱點」三步驟穩穩做。<br>
+    <strong>步驟 1：求過 $P(1,4)$ 且垂直 $L$ 的直線 $L'$。</strong><br>
+    $L:x-2y+2=0$ 的垂直線系為 $2x+y=k$。代入 $P(1,4)$ 得 $k=2(1)+4=6$，故 $L':2x+y=6$。<br>
+    <strong>步驟 2：解聯立求投影點 $H$。</strong><br>
+    $$\begin{cases} x-2y=-2 \\ 2x+y=6 \end{cases}$$
+    第二式乘 $2$ 得 $4x+2y=12$，與第一式相加得 $5x=10 \implies x=2$；代回第二式得 $4+y=6 \implies y=2$。<br>
+    故投影點為 $H(2,2)$。<br>
+    <strong>步驟 3：由中點關係求對稱點 $P'(x',y')$。</strong><br>
+    $\dfrac{1+x'}{2}=2 \implies x'=3$；$\dfrac{4+y'}{2}=2 \implies y'=0$。<br>
+    故對稱點為 $P'(3,0)$（見上方坐標圖）。<br>
+    <strong>驗算：</strong>$P(1,4)$ 與 $P'(3,0)$ 中點為 $(2,2)$，代入 $L:2-4+2=0$ ✔；斜率 $m_{PP'}=\dfrac{0-4}{3-1}=-2$，與 $m_L=\dfrac12$ 乘積為 $-1$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 39（進階應用：河岸抽水站／光線反射最短路徑）</span>
+  坐標平面上，直線 $L:x-y-1=0$ 代表一條筆直的河岸，兩村莊位於河岸同側的 $A(1,4)$ 與 $B(3,6)$。現在要在河岸 $L$ 上選一點 $Q$ 興建抽水站，使鋪設的總管線長 $\overline{QA}+\overline{QB}$ 最短，求 $Q$ 點坐標與最短總長。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到「同側兩點到一直線的折線段和 $\overline{QA}+\overline{QB}$ 最短」，立刻想到<strong>鏡射（找對稱點）</strong>！把其中一點（例如 $A$）對稱到河岸另一側變成 $A'$，因為 $L$ 是 $\overline{AA'}$ 的中垂線，對 $L$ 上任一點 $Q$ 恆有 $\overline{QA}=\overline{QA'}$。由「兩點之間線段最短」，$\overline{QA}+\overline{QB}=\overline{QA'}+\overline{QB}\ge\overline{A'B}$，等號恰好在 $Q$ 為線段 $\overline{A'B}$ 與 $L$ 的交點時成立！<br>
+    <strong>步驟 1：確認 $A,B$ 在 $L$ 同側。</strong><br>
+    將兩點代入 $x-y-1$：$A(1,4)\mapsto 1-4-1=-4\lt 0$，$B(3,6)\mapsto 3-6-1=-4\lt 0$，同為負號，確實在同側。<br>
+    <strong>步驟 2：求 $A(1,4)$ 關於 $L:x-y-1=0$ 的對稱點 $A'$。</strong><br>
+    過 $A$ 且垂直 $L$ 的直線為 $x+y=1+4=5$。<br>
+    解聯立 $\begin{cases} x-y=1 \\ x+y=5 \end{cases}$ 得垂足 $H(3,2)$。<br>
+    由中點公式：$A'=2H-A=(2\times 3-1,\,2\times 2-4)=(5,0)$。<br>
+    <strong>步驟 3：求直線 $A'B$ 及其與 $L$ 的交點 $Q$。</strong><br>
+    $A'(5,0)$ 與 $B(3,6)$ 的斜率 $m=\dfrac{6-0}{3-5}=-3$，直線 $A'B$ 為 $y-0=-3(x-5) \implies 3x+y=15$。<br>
+    解聯立 $\begin{cases} x-y=1 \\ 3x+y=15 \end{cases}$，兩式相加得 $4x=16 \implies x=4$，代回得 $y=3$，故 $Q(4,3)$。<br>
+    <strong>步驟 4：求最短總長。</strong><br>
+    $$\overline{QA}+\overline{QB}=\overline{A'B}=\sqrt{(3-5)^2+(6-0)^2}=\sqrt{4+36}=\sqrt{40}=2\sqrt{10}.$$
+    <strong>驗算：</strong>直接算 $\overline{QA}=\sqrt{(4-1)^2+(3-4)^2}=\sqrt{10}$、$\overline{QB}=\sqrt{(4-3)^2+(3-6)^2}=\sqrt{10}$，總和為 $2\sqrt{10}$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 40（逆向：由兩個對稱點求對稱軸）</span>
+  已知 $P(1,4)$ 與 $Q(3,0)$ 關於某直線 $L$ 對稱，求 $L$ 的方程式。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>對稱軸有兩個性質：(i) 它是 $\overline{PQ}$ 的中垂線，所以經過中點；(ii) 它與 $\overline{PQ}$ 垂直。用這兩個性質就能寫出直線。<br>
+    第 1 步：中點 $M=\left(\dfrac{1+3}{2},\dfrac{4+0}{2}\right)=(2,2)$，$L$ 必過 $M$。<br>
+    第 2 步：$\overline{PQ}$ 的斜率為 $\dfrac{0-4}{3-1}=-2$，故 $L$ 的斜率為 $\dfrac12$。<br>
+    第 3 步：點斜式 $y-2=\dfrac12(x-2)$，去分母整理得 $x-2y+2=0$。<br>
+    <strong>檢查：</strong>$M(2,2)$ 代入 $2-4+2=0$ ✔；$\overline{PQ}$ 斜率 $-2$ 與 $L$ 斜率 $\dfrac12$ 的乘積為 $-1$ ✔。這正是前面投影點範例中的直線。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 41（基本：公式法求對稱點）</span>
+  求點 $P(0,0)$ 關於直線 $L:3x+4y=10$ 的對稱點 $P'$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先把 $L$ 寫成一般式 $3x+4y-10=0$，計算 $P$ 代入後的值，再用它求垂足 $H$，最後用中點公式得到 $P'$。<br>
+    第 1 步：一般式 $3x+4y-10=0$，代入 $P(0,0)$ 得 $f(P)=-10$。<br>
+    第 2 步：垂直於 $L$ 的方向就是法向量 $(3,4)$，因此垂足 $H=P-\dfrac{f(P)}{3^2+4^2}(3,4)=(0,0)+\dfrac{10}{25}(3,4)=\left(\dfrac65,\dfrac85\right)$。<br>
+    第 3 步：中點公式 $P'=2H-P=\left(\dfrac{12}{5},\dfrac{16}{5}\right)$。<br>
+    <strong>檢查：</strong>$\overline{PP'}$ 的中點為 $H\left(\dfrac65,\dfrac85\right)$，代入 $3\cdot\dfrac65+4\cdot\dfrac85=\dfrac{18+32}{5}=10$ ✔，恰在 $L$ 上；$\overline{PP'}$ 的方向 $\left(\dfrac{12}{5},\dfrac{16}{5}\right)\propto(3,4)$，與 $L$ 垂直 ✔。
+  </div></details>
+</div>
+<div class="box ex">
+  <span class="label">例題 42（應用：光線經 $x$ 軸反射的路徑）</span>
+  一束光從 $A(1,3)$ 射出，先射到 $x$ 軸上的點 $P$ 反射，再通過 $B(5,1)$。求反射點 $P$ 的坐標，以及光線走過的總路徑長 $\overline{AP}+\overline{PB}$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>$A,B$ 都在 $x$ 軸的上方（同側）。光線反射時入射角等於反射角，效果上等於把 $B$ 對 $x$ 軸作鏡射得到 $B'$，光線就像直接從 $A$ 射向 $B'$。因此 $\overline{PB}=\overline{PB'}$，總路徑 $\overline{AP}+\overline{PB}=\overline{AP}+\overline{PB'}\ge\overline{AB'}$，等號在 $P$ 位於 $\overline{AB'}$ 上時成立。<br>
+    第 1 步：$B(5,1)$ 對 $x$ 軸的對稱點為 $B'(5,-1)$（縱坐標變號）。<br>
+    第 2 步：直線 $AB'$ 的斜率為 $\dfrac{-1-3}{5-1}=-1$，方程式 $y-3=-(x-1)$，即 $y=-x+4$。<br>
+    第 3 步：與 $x$ 軸交點：令 $y=0$，得 $x=4$，故 $P(4,0)$。<br>
+    第 4 步：總路徑長 $\overline{AB'}=\sqrt{(5-1)^2+(-1-3)^2}=\sqrt{32}=4\sqrt2$。<br>
+    <strong>檢查：</strong>$\overline{AP}=\sqrt{(4-1)^2+(0-3)^2}=3\sqrt2$，$\overline{PB}=\sqrt{(5-4)^2+(1-0)^2}=\sqrt2$，和為 $4\sqrt2$ ✔。
+  </div></details>
+</div>
+<h3>6.2 直線的兩側：二元一次不等式</h3>
+<p>剛剛在例題 39 中，我們把點代入 $x-y-1$，只看結果是正是負，就能判斷兩點是不是在直線同一側。這背後其實是坐標平面上一個極為實用的性質：<strong>每一條直線都把平面分成兩塊「半平面」，而這兩塊區域剛好對應 $ax+by+c$ 的「正」與「負」！</strong></p>
+
+<div class="box thm">
+  <span class="label">定理　二元一次不等式與同側、異側判別法</span>
+  設直線 $L:ax+by+c=0$（令 $f(x,y)=ax+by+c$）：
+  <ul>
+    <li><strong>左右半平面規則：</strong>先把方程式整理到 <strong>$a\gt 0$</strong>（若 $a\lt 0$ 則兩邊同乘 $-1$）。則
+      $$ax+by+c\gt 0\text{ 代表 }L\text{ 的右側半平面},\qquad ax+by+c\lt 0\text{ 代表 }L\text{ 的左側半平面}.$$
+      （若是水平線 $a=0$，則整理到 $b\gt 0$，此時 $by+c\gt 0$ 是上方、$by+c\lt 0$ 是下方。）</li>
+    <li><strong>同側與異側判別法：</strong>對不在 $L$ 上的兩點 $P(x_1,y_1)$、$Q(x_2,y_2)$：
+      <ul>
+        <li>$P,Q$ 在 $L$ 的<strong>同側</strong> $\iff f(x_1,y_1)\cdot f(x_2,y_2)\gt 0$。</li>
+        <li>$P,Q$ 在 $L$ 的<strong>異側</strong>（即 $L$ 與線段 $\overline{PQ}$ 相交且不過端點）$\iff f(x_1,y_1)\cdot f(x_2,y_2)\lt 0$。</li>
+        <li>$L$ 與線段 $\overline{PQ}$ <strong>相交（含端點）</strong> $\iff f(x_1,y_1)\cdot f(x_2,y_2)\le 0$。</li>
+      </ul>
+    </li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼 $a\gt 0$ 時 $ax+by+c\gt 0$ 一定是直線的右側？</span>
+  在直線 $L:ax+by+c=0$（其中 $a\gt 0$）上任取一點 $M(x_0,y_0)$，則 $ax_0+by_0+c=0$。<br>
+  現在把點 $M$ 保持同一水平高度（$y_0$ 不變），往<strong>右</strong>移動到點 $P(x,y_0)$，於是 $x\gt x_0$。因為 $a\gt 0$，兩邊同乘 $a$ 不等號不變向，得 $ax\gt ax_0$，兩邊同時加上 $by_0+c$：
+  $$ax+by_0+c \gt  ax_0+by_0+c = 0.$$
+  也就是說，凡是位於直線 $L$ <strong>右側</strong>的點，代入 $ax+by+c$ 必為正數；同理，往左移動時 $x\lt x_0 \implies ax+by_0+c\lt 0$，所以<strong>左側</strong>的點代入必為負數！<br>
+  因此同一側的所有點同號（乘積 $\gt 0$），異側的兩點必一正一負（乘積 $\lt 0$）；而且就算不特意把 $a$ 調成正的，這個「同號同側、異號異側」的乘積判別法也完全成立！$\blacksquare$<br>
+  <strong>最保險的檢驗習慣：</strong>如果不確定圖形哪邊是正、哪邊是負，隨便找一個不在直線上的好算點——通常選<strong>原點 $(0,0)$</strong>——代入測試，就能立刻確認哪一側是正、哪一側是負！
+</div>
+
+<svg width="390" height="329" viewBox="0 -9 390 329" role="img" aria-label="直線 L: 2x-y-2=0 將平面分成左側 2x-y-2 小於 0 與右側 2x-y-2 大於 0 兩半平面，原點 O(0,0) 在左側，A(3,1) 在右側">
+  <defs>
+    <marker id="axisArr7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#1f2933"/>
+    </marker>
+  </defs>
+  <!-- Half-plane shading -->
+  <polygon points="20,20 245,20 110,290 20,290" fill="rgba(181, 82, 59, 0.11)"/>
+  <polygon points="245,20 350,20 350,290 110,290" fill="rgba(47, 93, 138, 0.12)"/>
+  <!-- Grid -->
+  <g stroke="#e4e1d8" stroke-width="1">
+    <line x1="65" y1="20" x2="65" y2="290"/>
+    <line x1="155" y1="20" x2="155" y2="290"/>
+    <line x1="200" y1="20" x2="200" y2="290"/>
+    <line x1="245" y1="20" x2="245" y2="290"/>
+    <line x1="290" y1="20" x2="290" y2="290"/>
+    <line x1="335" y1="20" x2="335" y2="290"/>
+    <line x1="20" y1="245" x2="350" y2="245"/>
+    <line x1="20" y1="155" x2="350" y2="155"/>
+    <line x1="20" y1="110" x2="350" y2="110"/>
+    <line x1="20" y1="65" x2="350" y2="65"/>
+  </g>
+  <!-- Axes -->
+  <line x1="15" y1="200" x2="365" y2="200" stroke="#1f2933" stroke-width="1.5" marker-end="url(#axisArr7)"/>
+  <line x1="110" y1="302" x2="110" y2="12" stroke="#1f2933" stroke-width="1.5" marker-end="url(#axisArr7)"/>
+  <text x="370" y="204" font-size="14">x</text>
+  <text x="104" y="12" font-size="14">y</text>
+  <g font-size="12" fill="#5f6b7a" text-anchor="middle">
+    <text x="65" y="216">−1</text><text x="155" y="216">1</text><text x="200" y="216">2</text><text x="245" y="216">3</text><text x="290" y="216">4</text><text x="335" y="216">5</text>
+    <text x="96" y="249">−1</text><text x="96" y="159">1</text><text x="96" y="114">2</text><text x="96" y="69">3</text>
+  </g>
+  <!-- Line 2x - y - 2 = 0 -->
+  <line x1="110" y1="290" x2="245" y2="20" stroke="#2f5d8a" stroke-width="2.6"/>
+  <!-- Test points -->
+  <circle cx="110" cy="200" r="4.5" fill="#b5523b"/>
+  <circle cx="245" cy="155" r="4.5" fill="#2f5d8a"/>
+  <text x="68" y="192" font-size="13" fill="#b5523b" font-weight="600">O(0,0)</text>
+  <text x="253" y="160" font-size="13" fill="#2f5d8a" font-weight="600">A(3,1)</text>
+  <text x="12" y="44" font-size="13" fill="#b5523b" font-weight="600">2x − y − 2 &lt; 0</text>
+  <text x="12" y="62" font-size="12" fill="#b5523b">（左側）</text>
+  <text x="234" y="114" font-size="14" fill="#2f5d8a" font-weight="600">2x − y − 2 &gt; 0</text>
+  <text x="258" y="134" font-size="12" fill="#2f5d8a">（右側）</text>
+  <text x="248" y="42" font-size="13" fill="#2f5d8a" font-weight="600">L: 2x − y − 2 = 0</text>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 43（進階：直線與線段相交的參數範圍）</span>
+  設兩點 $A(-1,2)$、$B(3,1)$，直線 $L:x+ky-2=0$。若直線 $L$ 與線段 $\overline{AB}$ 相交（包含端點 $A$ 或 $B$），求實數 $k$ 的範圍。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>「直線 $L$ 與線段 $\overline{AB}$ 相交（含端點）」$\iff$ 「$A,B$ 在 $L$ 的異側，或至少一點在 $L$ 上」$\iff f(A)\cdot f(B)\le 0$！這把幾何相交問題瞬間轉成第 3 課學過的一元二次不等式。<br>
+    令 $f(x,y)=x+ky-2$，分別代入兩端點：<br>
+    $$f(-1,2)=-1+2k-2=2k-3,$$
+    $$f(3,1)=3+k-2=k+1.$$
+    由相交條件 $f(-1,2)\cdot f(3,1)\le 0$：
+    $$(2k-3)(k+1)\le 0.$$
+    兩根為 $k=-1$ 與 $k=\dfrac32$，因二次項係數 $2\gt 0$，小於等於 $0$ 取兩根之間（含端點）：
+    $$-1\le k\le \frac32.$$
+    <strong>驗算：</strong><br>
+    ・當 $k=-1$ 時 $L:x-y-2=0$，代入 $B(3,1)$ 得 $3-1-2=0$（恰過端點 $B$）✔。<br>
+    ・當 $k=\dfrac32$ 時 $L:x+\dfrac32y-2=0$，代入 $A(-1,2)$ 得 $-1+3-2=0$（恰過端點 $A$）✔。<br>
+    ・當 $k=0$（落在範圍內）時 $L:x=2$，顯然夾在 $x=-1$ 與 $x=3$ 之間，與 $\overline{AB}$ 相交 ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 44（基本：判斷兩點在直線的同側或異側）</span>
+  直線 $L:2x-y-2=0$。判斷 $P(0,0)$ 與 $Q(3,1)$ 位於 $L$ 的同側還是異側。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>把兩點分別代入 $f(x,y)=2x-y-2$，看兩個數的符號：同號為同側，異號為異側。只要算乘積 $f(P)\cdot f(Q)$ 的正負，不必畫圖。<br>
+    第 1 步：$f(P)=f(0,0)=0-0-2=-2$。<br>
+    第 2 步：$f(Q)=f(3,1)=6-1-2=3$。<br>
+    第 3 步：乘積 $(-2)\times 3=-6\lt 0$，兩數異號，故 $P,Q$ 位於 $L$ 的<strong>異側</strong>。<br>
+    <strong>檢查：</strong>異側表示線段 $\overline{PQ}$ 與 $L$ 相交。$\overline{PQ}$ 的方程式為 $y=\dfrac13x$，與 $2x-y-2=0$ 聯立得 $x=\dfrac65$，確實落在 $0\le x\le 3$ 之間 ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 45（應用：判斷點是否落在不等式區域內）</span>
+  判斷 $O(0,0)$ 與 $M(1,3)$ 是否同時滿足不等式組
+  $$\begin{cases}x-y+1\gt 0\\ 2x+y-2\lt 0\end{cases}$$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>不等式組表示的區域，是兩個半平面的交集。一個點要在區域內，必須同時滿足兩個不等式，只要有一個不成立就不在區域內。<br>
+    第 1 步：代入 $O(0,0)$。第一式：$0-0+1=1\gt 0$ ✔；第二式：$0+0-2=-2\lt 0$ ✔。兩式都成立，故 $O$ 在區域內。<br>
+    第 2 步：代入 $M(1,3)$。第一式：$1-3+1=-1\gt 0$ 不成立 ✘，故 $M$ 不在區域內（第二式不必再看）。<br>
+    <strong>檢查：</strong>直線 $y=x+1$ 把平面分成上下兩側，$O$ 在下側、$M$ 在上側，與第一式的結果一致；直線 $2x+y=2$ 的下方含有 $O$，所以 $O$ 也滿足第二式。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 46（逆向：由「異側」條件求參數範圍）</span>
+  設直線 $L:2x-y+k=0$。若點 $A(1,1)$ 與 $B(3,-2)$ 位於 $L$ 的異側，求實數 $k$ 的範圍。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>異側的判別條件是 $f(A)\cdot f(B)\lt 0$，其中 $f(x,y)=2x-y+k$。這是一個含參數的一元二次不等式，解出來即可。<br>
+    第 1 步：$f(A)=2(1)-1+k=1+k$，$f(B)=2(3)-(-2)+k=8+k$。<br>
+    第 2 步：列式 $(1+k)(8+k)\lt 0$。<br>
+    第 3 步：兩根為 $k=-1$ 與 $k=-8$，二次項係數為正，兩根之間的值使乘積小於 $0$，故 $-8\lt k\lt -1$。<br>
+    <strong>檢查：</strong>取 $k=-4$（在範圍內）：$f(A)=-3$，$f(B)=4$，乘積 $-12\lt 0$ ✔。取 $k=0$（範圍外）：$f(A)=1$，$f(B)=8$，同號，確實同側 ✔。
+  </div></details>
+</div>
+<div class="box ext">
+  <span class="label">🔭 延伸：角平分線方程式與兩直線夾角</span>
+  <p><strong>1. 角平分線方程式：</strong>國中幾何學過「角平分線上的點到角兩邊的距離相等」。因此兩相交直線 $L_1:a_1x+b_1y+c_1=0$ 與 $L_2:a_2x+b_2y+c_2=0$ 的<strong>兩條角平分線</strong>（一條平分銳角、一條平分鈍角，且兩條角平分線互相垂直），就是所有滿足
+  $$\frac{|a_1x+b_1y+c_1|}{\sqrt{a_1^2+b_1^2}}=\frac{|a_2x+b_2y+c_2|}{\sqrt{a_2^2+b_2^2}}$$
+  的點 $(x,y)$，去絕對值後寫成 $\dfrac{a_1x+b_1y+c_1}{\sqrt{a_1^2+b_1^2}}=\pm\dfrac{a_2x+b_2y+c_2}{\sqrt{a_2^2+b_2^2}}$，一次就給出兩條直線！</p>
+  <p><strong>2. 兩直線夾角公式（銜接高二〈和角公式〉）：</strong>若 $L_1,L_2$ 的斜率分別為 $m_1,m_2$（且不垂直，即 $m_1m_2\ne -1$），則兩直線所夾的銳角 $\phi$ 滿足
+  $$\tan\phi=\left|\frac{m_1-m_2}{1+m_1m_2}\right|.$$
+  （高二學到 $\tan(\theta_1-\theta_2)=\dfrac{\tan\theta_1-\tan\theta_2}{1+\tan\theta_1\tan\theta_2}$ 後，把 $\tan\theta_1=m_1$、$\tan\theta_2=m_2$ 代入就證出來了！）</p>
+  <p><strong>延伸例題：</strong>求兩直線 $L_1:3x-4y+1=0$ 與 $L_2:4x-3y-2=0$ 的兩條角平分線方程式，並判斷哪一條是銳角平分線。</p>
+  <details><summary>看詳解</summary><div>
+    <strong>步驟 1：利用等距列式。</strong><br>
+    兩條直線的分母恰好都是 $\sqrt{3^2+(-4)^2}=5$ 與 $\sqrt{4^2+(-3)^2}=5$！所以
+    $$\frac{|3x-4y+1|}{5}=\frac{|4x-3y-2|}{5}\implies 3x-4y+1=\pm(4x-3y-2).$$
+    ・取「$+$」號：$3x-4y+1=4x-3y-2 \implies x+y-3=0$（斜率為 $-1$）。<br>
+    ・取「$-$」號：$3x-4y+1=-4x+3y+2 \implies 7x-7y-1=0$（斜率為 $+1$）。<br>
+    （檢查兩角平分線斜率乘積：$(-1)\times 1=-1$，互相垂直！✔）<br>
+    <strong>步驟 2：分辨哪一條是銳角平分線。</strong><br>
+    看斜率最直觀：$L_1$ 斜率為 $\dfrac34$，$L_2$ 斜率為 $\dfrac43$，兩條線都是往右上傾斜、且都貼近斜率 $+1$ 的方向（夾在它們中間的正是銳角！）。<br>
+    因此斜率為 $+1$ 的 <strong>$7x-7y-1=0$ 是銳角平分線</strong>，而斜率為 $-1$ 的 <strong>$x+y-3=0$ 是鈍角平分線</strong>。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>求對稱點時算出垂足 $H$ 就當成答案：</strong>$H$ 是直線上的<strong>投影點</strong>，還必須多做一步中點公式 $P'=2H-P$ 才是對稱點。</li>
+    <li><strong>沒先把 $a$ 調成正數就背「大於 $0$ 在右側」：</strong>例如 $-2x+y+1\gt 0$ 因為 $x$ 係數是負的，其實代表的是直線 $2x-y-1=0$ 的<strong>左側</strong>！永遠記得先確認 $a\gt 0$，或直接代原點 $(0,0)$ 測試最安全。</li>
+    <li><strong>線段相交忘記確認「是否含端點」：</strong>「與線段相交（含端點）」對應 $f(A)\cdot f(B)\le 0$；「嚴格異側（不過端點）」對應 $f(A)\cdot f(B)\lt 0$；「不相交」則對應 $f(A)\cdot f(B)\gt 0$。題目問法差一個字，等號有無就不同！</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 本節小結</span>
+  <ul>
+    <li>投影點是垂線與直線的交點；對稱點則是以投影點為中點的另一端，公式為 $P'=2H-P$。</li>
+    <li>同側兩點到一直線的折線最短問題，常取其中一點的對稱點，把折線變成一條直線。</li>
+    <li>直線把平面分成兩個半平面，代入 $f(x,y)=ax+by+c$ 的正負即可判斷位置。</li>
+    <li>同側為 $f(P)f(Q)\gt 0$，異側為 $f(P)f(Q)\lt 0$；區域題必須同時滿足所有不等式。</li>
+  </ul>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、隨堂練習</h2>
+<ol class="practice">
+  <li>已知三點 $A(-2,1)$、$B(1,7)$、$C(4,k)$ 共線，求直線 $AB$ 的斜率與實數 $k$ 的值。<div class="answer-space"></div></li>
+  <li>求通過 $A(2,-3)$ 且斜率為 $-\dfrac23$ 的直線方程式（寫成一般式），並求此直線的 $x$ 截距與 $y$ 截距。<div class="answer-space"></div></li>
+  <li>已知直線 $L:2x-5y+4=0$，求通過 $P(-1,3)$ 且 (1) 與 $L$ 平行、(2) 與 $L$ 垂直的直線方程式。<div class="answer-space"></div></li>
+  <li>求兩直線 $L_1:3x+2y=13$ 與 $L_2:x-y=1$ 的交點坐標。<div class="answer-space"></div></li>
+  <li>求點 $P(3,-2)$ 到直線 $L:5x+12y-17=0$ 的距離。<div class="answer-space"></div></li>
+  <li>求兩平行線 $L_1:4x-3y+2=0$ 與 $L_2:8x-6y-21=0$ 之間的距離。<div class="answer-space"></div></li>
+  <li>求點 $A(2,5)$ 關於直線 $L:x+y-3=0$ 的投影點 $H$ 與對稱點 $A'$。<div class="answer-space"></div></li>
+  <li>已知直線 $L:2x-3y-6=0$，判斷兩點 $P(1,-2)$ 與 $Q(4,2)$ 位於 $L$ 的同側還是異側？線段 $\overline{PQ}$ 是否與 $L$ 相交？<div class="answer-space"></div></li>
+  <li>求過 $A(1,2)$、$B(4,6)$ 的直線與 $x$ 軸的交點坐標。<div class="answer-space"></div></li>
+  <li>求 $k$，使直線 $3x+ky-5=0$ 與 $2x-y+1=0$ 互相垂直。<div class="answer-space"></div></li>
+  <li>判斷點 $A(1,1)$ 與 $B(-2,3)$ 位於直線 $L:x-y+2=0$ 的同側還是異側。<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案</summary><div>
+  1. 斜率 $m_{AB}=\dfrac{7-1}{1-(-2)}=2$；由 $\dfrac{k-7}{4-1}=2$ 得 $k=13$。<br>
+  2. 點斜式 $y+3=-\dfrac23(x-2)$，去分母整理得 $2x+3y+5=0$；$x$ 截距為 $-\dfrac52$，$y$ 截距為 $-\dfrac53$。<br>
+  3. (1) 設 $2x-5y=k$，代入 $(-1,3)$ 得 $k=-17$，故 $2x-5y+17=0$；(2) 設 $5x+2y=k$，代入 $(-1,3)$ 得 $k=1$，故 $5x+2y-1=0$。<br>
+  4. 由 $x=y+1$ 代入第一式得 $3(y+1)+2y=13 \implies 5y=10 \implies y=2,\ x=3$，交點為 $(3,2)$。<br>
+  5. $d=\dfrac{|5(3)+12(-2)-17|}{\sqrt{5^2+12^2}}=\dfrac{|15-24-17|}{13}=\dfrac{26}{13}=2$。<br>
+  6. 將 $L_1$ 同乘 $2$ 得 $8x-6y+4=0$，故 $d=\dfrac{|4-(-21)|}{\sqrt{8^2+(-6)^2}}=\dfrac{25}{10}=\dfrac52$。<br>
+  7. 過 $A$ 垂直 $L$ 的直線為 $x-y=-3$；解聯立 $\begin{cases} x+y=3 \\ x-y=-3 \end{cases}$ 得投影點 $H(0,3)$；對稱點 $A'=2H-A=(-2,1)$。<br>
+  8. 令 $f(x,y)=2x-3y-6$，得 $f(1,-2)=2+6-6=2\gt 0$，$f(4,2)=8-6-6=-4\lt 0$。乘積 $2\cdot(-4)=-8\lt 0$，故兩點位於<strong>異側</strong>，線段 $\overline{PQ}$ 與 $L$ <strong>相交</strong>。<br>
+  9. 斜率 $\dfrac{6-2}{4-1}=\dfrac43$，$y-2=\dfrac43(x-1)$；令 $y=0$ 得 $-2=\dfrac43(x-1)$，$x-1=-\dfrac32$，$x=-\dfrac12$。交點為 $\left(-\dfrac12,0\right)$。驗算：$y=\dfrac43x+\dfrac23$，代入 $x=-\dfrac12$ 得 $-\dfrac23+\dfrac23=0$ ✔。<br>
+  10. 垂直條件 $3\cdot 2+k\cdot(-1)=0$，即 $6-k=0$，故 $k=6$。<br>
+  11. $f(x,y)=x-y+2$，$f(A)=1-1+2=2$，$f(B)=-2-3+2=-3$，乘積 $2\cdot(-3)=-6\lt 0$，故為<strong>異側</strong>。
+</div></details>
+
+<!-- ===================== 八 ===================== -->
+<h2>八、課後習題</h2>
+<h3>基礎題</h3>
+<ol class="practice">
+  <li>求通過 $A(-2,6)$、$B(4,-3)$ 兩點的直線斜率與一般式方程式，並求此直線與兩坐標軸所圍成的三角形面積。</li>
+  <li>已知一直線的傾斜角為 $120^\circ$，且通過點 $(2,-\sqrt3)$，求此直線的斜截式與一般式方程式。</li>
+  <li>已知兩點 $A(1,2)$、$B(5,-2)$，求線段 $\overline{AB}$ 的中垂線方程式。</li>
+  <li>求點 $P(-2,5)$ 到直線 $L:3x+4y-4=0$ 的距離；並求所有與 $L$ 平行且與 $L$ 相距 $2$ 的直線方程式。</li>
+  <li>求過 $A(3,-1)$ 且斜率為 $-2$ 的直線之斜截式，並求其 $x$ 截距與 $y$ 截距。</li>
+  <li>求通過 $(1,2)$、$(3,4)$ 的直線與 $x$ 軸的交點坐標。</li>
+</ol>
+
+<h3>進階題</h3>
+<ol class="practice" start="7">
+  <li>設兩直線 $L_1:(a-2)x+3y=a$ 與 $L_2:2x+(a-1)y=4$。試求實數 $a$ 的值或範圍，使兩直線：(1) 重合、(2) 平行、(3) 恰交一點、(4) 互相垂直。</li>
+  <li>求通過點 $P(2,3)$ 且在 $x$ 軸、$y$ 軸上<strong>截距相等</strong>的所有直線方程式。（提示：記得討論截距為 $0$ 的情形！）</li>
+  <li>求通過點 $A(1,-2)$ 且與原點 $O(0,0)$ 距離為 $1$ 的所有直線方程式。</li>
+  <li>已知點 $P(-1,5)$ 關於直線 $L$ 的對稱點為 $Q(3,1)$。(1) 求直線 $L$ 的方程式；(2) 求點 $R(4,2)$ 關於直線 $L$ 的對稱點 $R'$。</li>
+  <li>已知 $A(2,-1)$、$B(1,3)$，若直線 $L:mx-y+m+1=0$ 與線段 $\overline{AB}$ <strong>不相交</strong>，求實數 $m$ 的範圍。</li>
+  <li>已知 $\triangle ABC$ 中 $A(1,4)$、$B(-1,3)$、$C(4,-2)$，求 $A$ 到 $\overline{BC}$ 的距離（即 $\overline{BC}$ 邊上的高）。</li>
+  <li>過點 $P(3,4)$ 作一直線，使其與兩正坐標軸圍成的三角形面積最小。求此直線方程式與最小面積。（提示：設 $x$ 截距為 $a$、$y$ 截距為 $b$，利用 $\dfrac3a+\dfrac4b=1$ 與算幾不等式。）</li>
+  <li>求通過兩直線 $L_1:2x+3y=8$ 與 $L_2:x-y=-1$ 的交點，且與直線 $4x-y+1=0$ 平行的直線方程式。</li>
+</ol>
+
+<h3>挑戰題</h3>
+<ol class="practice" start="15">
+  <li>已知 $\triangle ABC$ 的三頂點坐標為 $A(1,4)$、$B(-2,1)$、$C(4,-2)$，求 $\triangle ABC$ 的<strong>垂心</strong> $H$ 坐標。（提示：垂心是三角形三條高線的交點，高線過一頂點且垂直對邊。）</li>
+  <li>一束光線從 $A(2,2)$ 射出，先照到 $x$ 軸上的點 $P$ 反射，再照到直線 $L:x+y-6=0$ 上的點 $Q$ 反射後，恰好通過 $B(2,1)$。求這束光線走過的最短路徑長 $\overline{AP}+\overline{PQ}+\overline{QB}$，並求反射點 $P$ 與 $Q$ 的坐標。</li>
+  <li>求通過兩直線 $L_1:2x+y-5=0$ 與 $L_2:x-3y+1=0$ 的交點，且與點 $A(1,-2)$ 的距離為 $\sqrt5$ 的所有直線方程式。</li>
+  <li>設 $P(x,y)$ 到定點 $A(1,0)$ 的距離，等於到直線 $x=-1$ 的距離，求 $P$ 的軌跡方程式。（只要求列式並化簡；這條曲線的名稱高二會再學到。）</li>
+  <li>$A(0,0)$、$B(6,0)$，點 $C$ 在直線 $y=x+2$ 上，且 $\triangle ABC$ 的面積為 $9$。求 $C$ 所有可能的坐標。</li>
+  <li>在直線 $L:x-y+1=0$ 上找一點 $Q$，使 $\overline{QA}+\overline{QB}$ 最小，其中 $A(1,0)$、$B(3,2)$。求 $Q$ 的坐標與最小值。</li>
+</ol>
+
+<details><summary>課後習題答案</summary><div>
+  <strong>【基礎題】</strong><br>
+  1. 斜率 $m=\dfrac{-3-6}{4-(-2)}=-\dfrac32$；由 $y-6=-\dfrac32(x+2)$ 整理得一般式 $3x+2y-6=0$。$x$ 截距 $2$、$y$ 截距 $3$，三角形面積 $=\dfrac12\times 2\times 3=3$。<br>
+  2. 斜率 $m=\tan 120^\circ=-\sqrt3$；點斜式 $y+\sqrt3=-\sqrt3(x-2)$，斜截式 $y=-\sqrt3 x+\sqrt3$；一般式 $\sqrt3 x+y-\sqrt3=0$。<br>
+  3. $\overline{AB}$ 中點 $M(3,0)$，$m_{AB}=\dfrac{-2-2}{5-1}=-1$，故中垂線斜率為 $1$，方程式 $y=x-3$，即 $x-y-3=0$。<br>
+  4. $d(P,L)=\dfrac{|3(-2)+4(5)-4|}{\sqrt{3^2+4^2}}=\dfrac{10}{5}=2$。設平行線為 $3x+4y+k=0$，由 $\dfrac{|k+4|}{5}=2$ 得 $|k+4|=10$，故 $k=6$ 或 $k=-14$，兩直線為 $3x+4y+6=0$ 與 $3x+4y-14=0$。<br>
+  5. 點斜式 $y+1=-2(x-3)$，整理得 $y=-2x+5$（斜截式）。令 $y=0$ 得 $x=\dfrac52$，故 $x$ 截距 $\dfrac52$、$y$ 截距 $5$。檢查：$x=3$ 時 $y=-1$，與 $A$ 的縱坐標相同 ✔。<br>
+  6. 斜率 $\dfrac{4-2}{3-1}=1$，$y-2=x-1$，即 $y=x+1$。令 $y=0$ 得 $x=-1$，交點為 $(-1,0)$。<br>
+  <strong>【進階題】</strong><br>
+  7. 由 $(a-2)(a-1)-3\cdot 2=0 \implies a^2-3a-4=0 \implies (a-4)(a+1)=0$，臨界值為 $a=4$ 或 $a=-1$。<br>
+  　代回檢驗：$a=4$ 時兩式同為 $2x+3y=4$（重合）；$a=-1$ 時 $L_1:-3x+3y=-1$ 與 $L_2:2x-2y=4$（斜率皆為 $1$，平行）。<br>
+  　(1) $a=4$；(2) $a=-1$；(3) $a\ne 4$ 且 $a\ne -1$；(4) 由 $2(a-2)+3(a-1)=0 \implies 5a-7=0 \implies a=\dfrac75$。<br>
+  8. 分兩類討論：(i) 兩截距同為非零數 $a$：設 $\dfrac{x}{a}+\dfrac{y}{a}=1 \implies x+y=a$，代入 $(2,3)$ 得 $a=5$，即 $x+y-5=0$；(ii) 兩截距皆為 $0$（過原點）：過 $(0,0)$ 與 $(2,3)$ 得 $y=\dfrac32x$，即 $3x-2y=0$。答案：$x+y-5=0$ 或 $3x-2y=0$。<br>
+  9. (i) 斜率 $m$ 存在：設 $y+2=m(x-1)$，即 $mx-y-(m+2)=0$，由 $\dfrac{|m+2|}{\sqrt{m^2+1}}=1 \implies m^2+4m+4=m^2+1 \implies m=-\dfrac34$，整理得 $3x+4y+5=0$；(ii) 檢查鉛直線 $x=1$：過 $A(1,-2)$，且到原點距離為 $|1|=1$，合題意！答案：$3x+4y+5=0$ 或 $x=1$。<br>
+  10. (1) $L$ 即為 $\overline{PQ}$ 的中垂線：中點 $M(1,3)$，$m_{PQ}=\dfrac{1-5}{3-(-1)}=-1 \implies m_L=1$，故 $L:y-3=x-1$，即 $x-y+2=0$。<br>
+  　(2) 過 $R(4,2)$ 垂直 $L$ 的直線為 $x+y=6$；與 $x-y=-2$ 聯立得垂足 $H(2,4)$，故對稱點 $R'=2H-R=(0,6)$。<br>
+  11. 令 $f(x,y)=mx-y+m+1$。不相交代表 $A,B$ 在同側（且皆不在線上），即 $f(2,-1)\cdot f(1,3)\gt 0$。計算得 $f(2,-1)=3m+2$、$f(1,3)=2m-2=2(m-1)$，故 $(3m+2)(m-1)\gt 0$，解得 $m\lt -\dfrac23$ 或 $m\gt 1$。<br>
+  12. $\overline{BC}$ 斜率 $\dfrac{-2-3}{4-(-1)}=-1$，直線 $x+y-2=0$。$A(1,4)$ 到此直線的距離 $\dfrac{|1+4-2|}{\sqrt2}=\dfrac{3\sqrt2}{2}$。驗算：$|BC|=\sqrt{5^2+5^2}=5\sqrt2$，面積 $=\dfrac12\cdot 5\sqrt2\cdot\dfrac{3\sqrt2}{2}=\dfrac{15}{2}$，與鞋帶公式算得的 $\dfrac{15}{2}$ 相符 ✔。<br>
+  13. 設截距 $a,b\gt 0$，直線 $\dfrac xa+\dfrac yb=1$ 過 $P$，得 $\dfrac3a+\dfrac4b=1$。由算幾不等式 $\dfrac3a+\dfrac4b\ge 2\sqrt{\dfrac{12}{ab}}$，得 $1\ge 2\sqrt{\dfrac{12}{ab}}$，故 $ab\ge 48$，面積 $\dfrac{ab}{2}\ge 24$。等號成立時 $\dfrac3a=\dfrac4b=\dfrac12$，即 $a=6$、$b=8$，直線為 $\dfrac x6+\dfrac y8=1$，即 $4x+3y-24=0$，最小面積 $24$。驗算：$P$ 代入 $12+12=24$ ✔。<br>
+  14. 由 $x-y=-1$ 得 $y=x+1$，代入 $2x+3y=8$：$2x+3x+3=8$，$x=1$，$y=2$，交點 $(1,2)$。驗算：$2+6=8$ ✔，$1-2=-1$ ✔。平行直線設為 $4x-y+k=0$，代入 $(1,2)$：$4-2+k=0$，$k=-2$，故 $4x-y-2=0$。<br>
+  <strong>【挑戰題】</strong><br>
+  15. $H(0,2)$。$\overline{BC}$ 斜率 $\dfrac{-2-1}{4-(-2)}=-\dfrac12$，過 $A(1,4)$ 的高線斜率為 $2$，方程式 $2x-y=-2$。$\overline{AC}$ 斜率 $\dfrac{-2-4}{4-1}=-2$，過 $B(-2,1)$ 的高線斜率為 $\dfrac12$，方程式 $x-2y=-4$。解聯立得 $x=0$、$y=2$。驗算：過 $C(4,-2)$ 的第三條高線為 $x+y=2$，亦過 $(0,2)$ ✔。<br>
+  16. 將 $A(2,2)$ 對 $x$ 軸作對稱得 $A_1(2,-2)$；將 $B(2,1)$ 對 $L:x+y-6=0$ 作對稱得 $B_1(5,4)$（$f(B)=-3$，$B_1=B-\dfrac{2f(B)}{2}(1,1)=(5,4)$）。<br>
+  　路徑長 $\overline{AP}+\overline{PQ}+\overline{QB}=\overline{A_1P}+\overline{PQ}+\overline{QB_1}\ge\overline{A_1B_1}=\sqrt{3^2+6^2}=3\sqrt5$。<br>
+  　直線 $A_1B_1$ 斜率為 $2$，方程式 $2x-y-6=0$。與 $x$ 軸交於 $P(3,0)$；與 $L$ 聯立得 $3x=12$，即 $Q(4,2)$。<br>
+  17. 先解 $L_1,L_2$ 交點：由 $x=3y-1$ 代入 $2x+y=5$ 得 $7y=7$，$y=1$，$x=2$，交點 $P(2,1)$。<br>
+  　(i) 斜率 $m$ 存在：設 $y-1=m(x-2)$，即 $mx-y+(1-2m)=0$。由 $d(A,L)=\sqrt5$：$\dfrac{|m+2+1-2m|}{\sqrt{m^2+1}}=\sqrt5$，即 $|3-m|=\sqrt5\sqrt{m^2+1}$。<br>
+  　兩邊平方：$9-6m+m^2=5m^2+5 \implies 2m^2+3m-2=0 \implies (2m-1)(m+2)=0$，得 $m=\dfrac12$ 或 $m=-2$，分別得 $x-2y=0$ 與 $2x+y-5=0$。<br>
+  　(ii) 檢查鉛直線 $x=2$：點 $A(1,-2)$ 到它的距離為 $1\ne\sqrt5$，不合。<br>
+  　故所求為 $2x+y-5=0$ 與 $x-2y=0$。<br>
+  18. 由 $\sqrt{(x-1)^2+y^2}=|x+1|$，兩邊平方：$x^2-2x+1+y^2=x^2+2x+1$，整理得 $y^2=4x$。驗算：$P(1,2)$ 到 $A(1,0)$ 的距離為 $2$，到 $x=-1$ 的距離為 $2$，且 $y^2=4=4x$ ✔。<br>
+  19. $\overline{AB}=6$ 為底，高為 $|y_C|$，面積 $\dfrac12\cdot 6\cdot|y_C|=9$，故 $|y_C|=3$。$y_C=3$ 時 $x=1$，$C(1,3)$；$y_C=-3$ 時 $x=-5$，$C(-5,-3)$。檢查：$3=1+2$ ✔，$-3=-5+2$ ✔。<br>
+  20. $f(A)=1-0+1=2$，$f(B)=3-2+1=2$，同號，$A,B$ 同側。作 $A$ 關於 $L$ 的對稱點 $A'(-1,2)$（驗算：$\overline{AA'}$ 中點 $(0,1)$ 在 $L$ 上 ✔，$\overline{AA'}$ 斜率 $-1$ 與 $L$ 斜率 $1$ 乘積為 $-1$ ✔）。則 $\overline{QA}+\overline{QB}=\overline{QA'}+\overline{QB}\ge\overline{A'B}=4$。$\overline{A'B}$ 為直線 $y=2$，與 $L$ 交於 $x=1$，即 $Q(1,2)$。最小值 $4$。驗算：$\overline{QA}=\sqrt{0+4}=2$，$\overline{QB}=\sqrt{4+0}=2$，和為 $4$ ✔。
+</div></details>
+
+<!-- ===================== 九 ===================== -->
+<h2>九、題型整理</h2>
+<p>下表依「看到什麼條件，就想到什麼方法」整理本課常考題型。遇到題目時，先對照「判斷線索」找到題型，再依「解題步驟」作答，最後看「對應例題」複習同類題。</p>
+<table>
+  <thead>
+    <tr><th>題型</th><th>判斷線索</th><th>解題步驟</th><th>對應例題</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>一、斜率與傾斜角</td><td>給兩點求斜率；給斜率或傾斜角要互換；問水平、鉛直</td><td>先看兩點的 $x$ 是否相同（相同則斜率不存在）；否則用 $m=\dfrac{y_2-y_1}{x_2-x_1}$。由斜率求傾斜角時，先找銳角 $\alpha$ 使 $\tan\alpha=|m|$，若 $m\lt 0$ 再取 $180^\circ-\alpha$。</td><td>例題 1、例題 3、例題 5</td></tr>
+    <tr><td>二、三點共線與共線求未知數</td><td>題目說「三點在同一直線」「共線」；或給中點條件</td><td>取共用點算兩段斜率並列等式；若有中點條件，先用中點公式列式；求出解後代回檢驗。</td><td>例題 2、例題 4、例題 7</td></tr>
+    <tr><td>三、由條件寫直線方程式</td><td>給一點加斜率→點斜式；給兩點→先算斜率；給兩截距→截距式；要求一般式或鉛直、水平線</td><td>先選最方便的形式：點斜式、兩點式或截距式；整理成 $ax+by+c=0$ 時，注意不可漏掉鉛直線 $x=k$。</td><td>例題 9、例題 10、例題 11、例題 14、例題 16、例題 13</td></tr>
+    <tr><td>四、由一般式讀資訊</td><td>給 $ax+by+c=0$，問斜率、截距或某點是否在線上</td><td>$b\ne 0$ 時斜率為 $-\dfrac{a}{b}$；令 $y=0$、$x=0$ 得兩截距；判點是否在線上就代入等號是否成立。</td><td>例題 12</td></tr>
+    <tr><td>五、平行、垂直與含參數</td><td>問平行、垂直；或係數含未知數 $k$</td><td>平行：$a_1b_2-a_2b_1=0$，再排除重合；垂直：$a_1a_2+b_1b_2=0$ 或斜率乘積為 $-1$；求平行線或垂直線用平行線系或垂直線系，再代點求常數。</td><td>例題 18、例題 19、例題 20、例題 21、例題 22、例題 23</td></tr>
+    <tr><td>六、兩直線交點與位置關係</td><td>題目說「交點」「交會」「相遇」「三線共點」，或討論含參數的位置關係</td><td>把兩直線方程式聯立求解；三線共點時先求兩線交點，再代入第三線；含參數時用 $a_1b_2-a_2b_1$ 找臨界值，並代回檢驗。</td><td>例題 25、例題 26、例題 28、例題 29、例題 30</td></tr>
+    <tr><td>七、三角形的外心、面積與高</td><td>題目給三角形三頂點，問外心、垂心或面積</td><td>外心：取兩邊的中垂線求交點；面積：取一邊為底，用點到直線距離求高，或用鞋帶公式驗算。</td><td>例題 27、例題 35</td></tr>
+    <tr><td>八、點到直線的距離</td><td>問某點到某直線的距離；或給距離，求直線或參數</td><td>先化成一般式 $ax+by+c=0$，代入 $\dfrac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}$；已知距離時，絕對值方程式分兩種情形求解；鉛直線也要檢查。</td><td>例題 31、例題 34、例題 33</td></tr>
+    <tr><td>九、兩平行線的距離</td><td>題目給兩條平行線，問距離或要求與某線相距一定距離的平行線</td><td>先把 $x,y$ 係數化成相同，再代入 $\dfrac{|c_1-c_2|}{\sqrt{a^2+b^2}}$；求平行線時注意兩解。</td><td>例題 32、例題 36</td></tr>
+    <tr><td>十、投影點、對稱點與最短路徑</td><td>求垂足、對稱點、對稱軸；同側兩點到一直線的折線最短</td><td>求投影點：垂線與直線的交點；求對稱點：$P'=2H-P$；對稱軸：中垂線；最短路徑：取一點的對稱點，化為兩點間距離。</td><td>例題 38、例題 40、例題 41、例題 39</td></tr>
+    <tr><td>十一、同側、異側、線段相交與不等式區域</td><td>問同側或異側；線段是否與直線相交；點是否在不等式區域內；求參數範圍</td><td>代入 $f(x,y)=ax+by+c$，比較兩點的乘積符號：同側 $f(P)f(Q)\gt 0$，異側 $f(P)f(Q)\lt 0$，相交（含端點）$f(P)f(Q)\le 0$；區域題要同時滿足所有不等式。</td><td>例題 43、例題 44、例題 45、例題 46</td></tr>
+  </tbody>
+</table>
+
+<!-- ===================== 十 ===================== -->
+<h2>十、重點整理</h2>
+<div class="box tip">
+  <span class="label">📋 直線方程式核心公式一覽表</span>
+  <table>
+    <thead>
+      <tr><th>主題</th><th>公式／判別條件</th><th>關鍵提醒</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>斜率與傾斜角</td><td>$m=\dfrac{y_2-y_1}{x_2-x_1}=\tan\theta$</td><td>鉛直線（$\theta=90^\circ$）斜率不存在；水平線 $m=0$</td></tr>
+      <tr><td>點斜式／斜截式</td><td>$y-y_1=m(x-x_1)$；$y=mx+b$</td><td>皆無法表示鉛直線 $x=k$</td></tr>
+      <tr><td>截距式</td><td>$\dfrac{x}{a}+\dfrac{y}{b}=1$</td><td>須 $a\ne 0,b\ne 0$；截距帶有正負號</td></tr>
+      <tr><td>一般式</td><td>$ax+by+c=0$（$a,b$ 不全為 $0$）</td><td>$b\ne 0$ 時斜率 $m=-\dfrac{a}{b}$；可表示所有直線</td></tr>
+      <tr><td>平行與垂直</td><td>平行：$m_1=m_2$（且不重合）<br>垂直：$m_1m_2=-1$ 或 $a_1a_2+b_1b_2=0$</td><td>含參數用 $a_1b_2-a_2b_1=0$ 與 $a_1a_2+b_1b_2=0$，並檢查重合</td></tr>
+      <tr><td>點到直線距離</td><td>$d(P,L)=\dfrac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}$</td><td>必先化成一般式 $ax+by+c=0$</td></tr>
+      <tr><td>兩平行線距離</td><td>$d(L_1,L_2)=\dfrac{|c_1-c_2|}{\sqrt{a^2+b^2}}$</td><td>必先把兩式的 $a,b$ 係數化為完全相同</td></tr>
+      <tr><td>投影點與對稱點</td><td>求垂線 → 聯立求垂足 $H$ → $P'=2H-P$</td><td>最短路徑（同側反射）先找對稱點再連線</td></tr>
+      <tr><td>直線兩側（不等式）</td><td>同側：$f(P)\cdot f(Q)\gt 0$<br>異側：$f(P)\cdot f(Q)\lt 0$</td><td>$a\gt 0$ 時 $ax+by+c\gt 0$ 在右側；代原點 $(0,0)$ 測試最穩</td></tr>
+    </tbody>
+  </table>
+  <p>學完直線方程式後，我們已經掌握了「用方程式描述直線、求交點、算距離」的完整武器。<strong>第 6 課〈圓與直線的關係〉</strong>將把第二個最基本也最優美的幾何圖形——<strong>圓</strong>——放進坐標平面，我們會直接拿這一課的聯立方程式與「點到直線距離公式」，來判斷直線與圓相交、相切或不相交，並求出圓的切線方程式！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_3_絕對值與不等式.html">← 上一課：絕對值與不等式</a>
+  <a href="lesson_5_線性規劃.html">下一課：線性規劃 →</a>
+</footer>
+</div>
+</body>
+</html>

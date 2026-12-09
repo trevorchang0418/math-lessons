@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中一年級｜第 2 課 實數與數線</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">高中一年級</a> › 第 2 課</nav>
+
+<header class="lesson">
+  <div class="tag">高中一年級・第 2 課</div>
+  <h1>實數與數線</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>能說出自然數、整數、有理數、無理數、實數之間的包含關係，並判斷一個數屬於哪些數系。</li>
+    <li>能把循環小數化成分數，並判斷一個分數是有限小數還是循環小數。</li>
+    <li>能用反證法證明 $\sqrt2$ 是無理數，並利用「有理數部分、無理數部分分別相等」解題。</li>
+    <li>理解「實數與數線上的點一一對應」，能在數線上作出 $\sqrt2$、$\sqrt5$ 等點，並用夾擠法估計無理數的近似值。</li>
+    <li>熟練根式的化簡、分母有理化，以及雙重根號的化簡。</li>
+    <li>能用數線上的距離公式與分點公式解題，並比較實數的大小。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li><strong>國一〈整數與數線〉</strong>：數線三要素是原點、正向、單位長；右邊的數比左邊大；$|a|$ 是 $a$ 到原點的距離。</li>
+    <li><strong>國一〈分數的運算〉</strong>：約分、通分，以及最簡分數 $\dfrac{p}{q}$（$p,q$ 互質）。</li>
+    <li><strong>國二〈平方根與近似值〉</strong>：$\sqrt a$ 表示 $a$ 的正平方根（$a\ge 0$），例如 $\sqrt9=3$；並有 $\sqrt a\times\sqrt b=\sqrt{ab}$。</li>
+    <li><strong>國二〈乘法公式〉</strong>：$(a+b)^2=a^2+2ab+b^2$、$(a-b)^2=a^2-2ab+b^2$、$(a+b)(a-b)=a^2-b^2$。</li>
+  </ul>
+</div>
+
+<p><strong>這一課在學什麼、為什麼要學？</strong>國中時，我們從自然數一路擴充到負數、分數，也碰到了 $\sqrt2$ 這種「開不盡」的數。但當時沒有回答幾個根本問題：$\sqrt2$ 到底能不能寫成分數？數線上的每一個點都有一個數對應嗎？分數和小數之間的關係是什麼？高中數學幾乎所有的內容（函數、方程式、不等式、坐標幾何）都建立在「實數」上，所以這一課要把「數」的地基打穩：弄清楚實數的成員、它們在數線上的位置，以及根式的計算技巧。這些技巧會在下一課的絕對值與不等式、第 4 課的距離公式中反覆用到。</p>
+
+<p>學這一課時，建議你抱著三個問題讀下去：<strong>(1)</strong> 這個數屬於哪一種數？<strong>(2)</strong> 它在數線上的哪裡？<strong>(3)</strong> 我能不能把它算成最簡的樣子？多數題目都可以拆解成這三個問題。</p>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、數系的擴充：從自然數到有理數</h2>
+<p><strong>動機：</strong>數的擴充，每一步都是為了「讓某種運算永遠做得到」。國中時，我們已經經歷過這個過程：一開始只會數「1、2、3」，後來遇到「欠債」「溫度低於零度」才需要負數，遇到「半個披薩」才需要分數。數學家的做法是：當一種運算在現有的數裡做不到時，就把數的範圍擴大，直到這種運算永遠做得到為止。</p>
+<ul>
+  <li>自然數 $\mathbb N=\{1,2,3,\dots\}$：加法、乘法永遠做得到，但 $3-5$ 在自然數裡找不到答案。</li>
+  <li>加入 $0$ 和負整數，得到整數 $\mathbb Z=\{\dots,-2,-1,0,1,2,\dots\}$：減法也永遠做得到，但 $3\div 5$ 不是整數。</li>
+  <li>加入分數，得到有理數 $\mathbb Q$：除了不能除以 $0$，加減乘除都做得到。</li>
+</ul>
+<p>注意：自然數、整數都是有理數的一部分。也就是說，每一步擴充都是「把舊的數包進新的數裡」，舊的數不會消失。</p>
+
+<div class="box def">
+  <span class="label">定義　有理數</span>
+  能寫成 $\dfrac{p}{q}$（$p,q$ 為整數，$q\ne0$）形式的數，稱為<strong>有理數</strong>。所有有理數組成的集合記為 $\mathbb Q$。<br>
+  整數也是有理數，因為 $n=\dfrac{n}{1}$。任何有理數都可以約成<strong>最簡分數</strong> $\dfrac{p}{q}$（$q\gt 0$，且 $p,q$ 互質）。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼？　為什麼「整數也是有理數」</span>
+  定義裡只要求分子 $p$、分母 $q$ 都是整數，且 $q\ne0$。取整數 $n$，分子取 $n$、分母取 $1$，就得到 $\dfrac{n}{1}=n$，所以 $n$ 符合定義。例如 $-4=\dfrac{-4}{1}=\dfrac{4}{-1}$，兩種寫法都合法。<br>
+  這也說明為什麼「最簡分數」要規定 $q\gt0$：同一個有理數可以寫成 $\dfrac{-3}{5}$ 或 $\dfrac{3}{-5}$，規定分母為正，寫法就唯一了。
+</div>
+
+<p>把分數化成小數，有時會「除得盡」，例如 $\dfrac38=0.375$；有時「除不盡但會循環」，例如 $\dfrac{5}{11}=0.454545\cdots=0.\overline{45}$。為什麼不會出現「除不盡又不循環」的情形？</p>
+
+<div class="box why">
+  <span class="label">為什麼？　分數化成小數一定是有限或循環</span>
+  用長除法計算 $p\div q$ 時，每一步的餘數都只可能是 $0,1,2,\dots,q-1$ 這 $q$ 種之一。
+  <ul>
+    <li>若某一步餘數為 $0$，就除盡了，得到<strong>有限小數</strong>。</li>
+    <li>若餘數永遠不是 $0$，那它只能在 $1,\dots,q-1$ 這 $q-1$ 個值中打轉，最多 $q-1$ 步內一定會出現重複的餘數。餘數一重複，之後的商就完全照抄，形成<strong>循環小數</strong>。</li>
+  </ul>
+  例如 $1\div7$ 的餘數依序為 $3,2,6,4,5,1$，又回到 $1$（剛開始時被除的就是 $1$），所以 $\dfrac17=0.\overline{142857}$，循環節長度 $6=7-1$。<br>
+  <strong>重點：</strong>循環節的長度最多只會是 $q-1$。所以分母越大，循環節可以越長，但它「一定有限」，這是有理數的特色。
+</div>
+
+<div class="box thm">
+  <span class="label">性質　有限小數的判別</span>
+  最簡分數 $\dfrac pq$ 能化成有限小數 $\iff$ 分母 $q$ 的質因數只有 $2$ 或 $5$。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼？</span>
+  有限小數都能寫成 $\dfrac{整數}{10^k}$，而 $10^k=2^k5^k$，約分後分母的質因數只會剩 $2$、$5$。反過來，若 $q=2^m5^n$，取 $k=\max(m,n)$，就可以把分子分母同乘適當的 $2$ 或 $5$ 的次方，讓分母變成 $10^k$，於是是有限小數。例如 $\dfrac{3}{40}=\dfrac{3}{2^3\cdot5}=\dfrac{3\cdot 25}{2^3\cdot 5^3}=\dfrac{75}{1000}=0.075$。<br>
+  <strong>注意「最簡」的前提：</strong>必須先約分。例如 $\dfrac{6}{30}=\dfrac15$，分母 $30$ 含質因數 $3$，看起來不行，但約分後是 $\dfrac15=0.2$，所以是有限小數。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基本）數系歸屬</span>
+  判斷下列各數屬於 $\mathbb N,\mathbb Z,\mathbb Q$ 中的哪些集合：$-\dfrac{8}{4}$、$\dfrac75$、$\sqrt{16}$、$0.\overline6$、$\sqrt7$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先化簡，把每個數寫成最簡的樣子，再看它像不像整數或分數。<br>
+    $-\dfrac84=-2$：是整數，屬於 $\mathbb Z$、$\mathbb Q$，但不是自然數（自然數不含負數）。<br>
+    $\dfrac75$：分子分母都是整數，最簡，屬於 $\mathbb Q$，不是整數。<br>
+    $\sqrt{16}=4$：是自然數，所以屬於 $\mathbb N$、$\mathbb Z$、$\mathbb Q$。<br>
+    $0.\overline6=\dfrac23$（設 $x=0.666\cdots$，$10x-x=6$，$x=\dfrac23$）：屬於 $\mathbb Q$。<br>
+    $\sqrt7$：$7$ 不是完全平方數，之後會證明它是無理數，所以它<strong>不屬於</strong> $\mathbb Q$，只屬於實數 $\mathbb R$。<br>
+    <strong>檢查：</strong>每個有理數都必須能寫成分數，$-2$、$\dfrac75$、$4$、$\dfrac23$ 都可以，而 $\sqrt7$ 無法寫成分數，所以分類正確。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（基本）有限或循環</span>
+  判斷 $\dfrac{7}{40}$ 與 $\dfrac{5}{12}$ 何者可化為有限小數，並寫出結果。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先確認兩個分數都是最簡分數，再看分母的質因數。<br>
+    $\dfrac{7}{40}$：$7$ 與 $40$ 互質，已是最簡。$40=2^3\times5$，只有 $2$ 和 $5$ → 有限小數。驗算：$\dfrac{7}{40}=\dfrac{7\cdot25}{1000}=\dfrac{175}{1000}=0.175$。<br>
+    $\dfrac{5}{12}$：已最簡，$12=2^2\times 3$，含質因數 $3$ → 循環小數。驗算：$\dfrac{5}{12}=0.41\overline{6}$，因為 $\dfrac{5}{12}\cdot 10=\dfrac{50}{12}=4\dfrac16$，取整數部分 $4$，剩 $\dfrac16=0.1\overline{6}$。<br>
+    <strong>檢查：</strong>$0.175\times40=7$ ✔；$0.41\overline6\times12=5$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（逆向）找出所有符合條件的數</span>
+  求所有 $1\le n\le 20$ 的正整數 $n$，使 $\dfrac{n}{30}$ 可以化成有限小數。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>這是把判別法「倒過來用」。分母 $30=2\times3\times5$ 含有質因數 $3$。要讓 $\dfrac{n}{30}$ 最簡後的分母不含 $3$，分子 $n$ 必須能把這個 $3$ 約掉，也就是 $3\mid n$。<br>
+    反過來檢查：若 $3\mid n$，則 $\dfrac{n}{30}=\dfrac{n/3}{10}$，分母是 $10$，是有限小數；若 $3\nmid n$，約分後分母仍含 $3$，是循環小數。<br>
+    在 $1\sim20$ 中是 $3$ 的倍數的有 $3,6,9,12,15,18$，共 $6$ 個。驗算：$\dfrac{3}{30}=\dfrac1{10}$，$\dfrac{10}{30}=\dfrac13$（$10$ 不是 $3$ 的倍數，結果是循環小數 ✔）。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（基本）循環小數化分數</span>
+  (1) 將 $0.\overline{36}$ 化成最簡分數。　(2) 將 $2.\overline{45}$ 化成最簡分數。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>純循環，循環節有 2 位，所以分母寫兩個 $9$。<br>
+    (1) $0.\overline{36}=\dfrac{36}{99}=\dfrac{4}{11}$（分子分母同除以 $9$）。驗算：$\dfrac{4}{11}=0.363636\cdots$ ✔。<br>
+    (2) 小數點前的整數 $2$ 先拿出來：$2.\overline{45}=2+0.\overline{45}=2+\dfrac{45}{99}=2+\dfrac{5}{11}=\dfrac{27}{11}$。<br>
+    <strong>檢查：</strong>$\dfrac{27}{11}=2.4545\cdots$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（進階）混循環</span>
+  將 $1.2\overline{3}$ 化成最簡分數。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到「混循環」（不循環的 $2$ 與循環的 $3$ 混在一起），要先用乘以 $10$ 的次方把不循環的部分移到小數點左邊，再對齊循環節相減。<br>
+    設 $x=1.2333\cdots$。<br>
+    $10x=12.333\cdots$（小數點後只剩循環部分）<br>
+    $100x=123.333\cdots$（再往左移一個循環節）<br>
+    相減：$100x-10x=123-12=111$，所以 $90x=111$，$x=\dfrac{111}{90}=\dfrac{37}{30}$。<br>
+    <strong>驗算：</strong>$37\div30=1.2333\cdots$ ✔。也可以直接套公式：$1+\dfrac{23-2}{90}=1+\dfrac{21}{90}=\dfrac{111}{90}=\dfrac{37}{30}$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（應用）循環小數的加法</span>
+  求 $0.\overline{12}+0.\overline{3}$ 的值（寫成最簡分數）。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>不必先加小數，各自化成分數再加，最不容易出錯。<br>
+    $0.\overline{12}=\dfrac{12}{99}=\dfrac{4}{33}$；$0.\overline{3}=\dfrac{3}{9}=\dfrac13$。<br>
+    通分：$\dfrac{4}{33}+\dfrac{1}{3}=\dfrac{4}{33}+\dfrac{11}{33}=\dfrac{15}{33}=\dfrac{5}{11}$。<br>
+    <strong>檢查：</strong>$0.1212\cdots+0.3333\cdots=0.4545\cdots$，而 $\dfrac{5}{11}=0.4545\cdots$ ✔。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>$0.\overline9$ 比 1 小一點點？</strong>很多人以為 $0.999\cdots$「永遠差一點點才到 1」。用剛才的方法：設 $x=0.\overline9$，則 $10x=9.\overline 9$，相減得 $9x=9$，$x=1$。所以 $0.\overline9=1$，它們是<strong>同一個數</strong>的兩種寫法；「差一點點」的那個差距，不可能是任何正數。</li>
+    <li><strong>循環節寫錯位數。</strong>$0.\overline{36}$ 的循環節有 2 位，分母是 $99$，不是 $100$ 也不是 $90$。混循環時，要數清楚「不循環的位數 $m$」和「循環節的位數 $n$」，分母是 $n$ 個 $9$ 後面接 $m$ 個 $0$。</li>
+    <li><strong>用計算機看到 $0.3333$ 就以為是 $0.3$。</strong>計算機只顯示有限位，$\dfrac13$ 永遠寫不完。判斷是否為循環，要看規律，不能只看前幾位。</li>
+  </ul>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、無理數</h2>
+<p>邊長為 $1$ 的正方形，對角線長為 $\sqrt{1^2+1^2}=\sqrt2$（畢氏定理）。$\sqrt2=1.41421356\cdots$ 看起來既不會除盡，也看不出循環。它到底是不是有理數？我們用<strong>反證法</strong>來證明它不是。</p>
+
+<div class="box def">
+  <span class="label">定義　無理數、實數</span>
+  不能寫成 $\dfrac pq$（$p,q$ 為整數，$q\ne0$）的數稱為<strong>無理數</strong>，也就是<strong>無限不循環小數</strong>，例如 $\sqrt2$、$\sqrt3$、$\pi$、$0.101001000100001\cdots$。<br>
+  有理數與無理數合稱<strong>實數</strong>，記為 $\mathbb R$。包含關係：$\mathbb N\subset\mathbb Z\subset\mathbb Q\subset\mathbb R$。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼？　無理數與「有限或循環」的關係</span>
+  前一節說過：有理數化成小數，一定是有限小數或循環小數。所以反過來，<strong>一個小數若是無限不循環，它就不可能是有理數</strong>。這正是無理數的定義來源。<br>
+  例如 $0.101001000100001\cdots$，每次多一個 $0$，沒有固定的循環節，所以是無理數。它的規律很清楚，卻不循環，這一點和 $\sqrt2$ 的情形不同：$\sqrt2$ 雖然沒有明顯規律，但我們要靠反證法證明它不循環。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼要用反證法？</span>
+  證明「$\sqrt2$ 不是有理數」，直接做會很難，因為要排除「所有分數」。反證法的想法是：先假設它是有理數，再由這個假設推出矛盾，矛盾代表假設錯，所以原命題成立。<br>
+  這種方法的邏輯依據是：一個命題與它的否定中，必有一個為真，若否定導出矛盾，則原命題為真。
+</div>
+
+<div class="box why">
+  <span class="label">證明　$\sqrt2$ 是無理數（反證法）</span>
+  <strong>步驟 1　假設。</strong>假設 $\sqrt2$ 是有理數，則可寫成最簡分數 $\sqrt2=\dfrac pq$（$p,q$ 為正整數且互質）。<br>
+  <strong>理由：</strong>有理數一定能約成最簡分數，所以這個寫法合法。互質是為了之後能找出矛盾。<br>
+  <strong>步驟 2　平方去根號。</strong>兩邊平方：$2=\dfrac{p^2}{q^2}$，去分母得 $p^2=2q^2$。<br>
+  <strong>理由：</strong>平方可以去掉根號，且兩邊都是正數，平方不會改變等式成立與否。<br>
+  <strong>步驟 3　判斷 $p$ 的奇偶。</strong>$p^2=2q^2$ 表示 $p^2$ 是偶數。若 $p$ 是奇數，則 $p^2$ 也是奇數（奇數乘奇數仍是奇數），矛盾；所以 $p$ 是偶數，設 $p=2k$。<br>
+  <strong>理由：</strong>「$p^2$ 為偶數 $\Rightarrow p$ 為偶數」是奇偶性的基本事實。<br>
+  <strong>步驟 4　代回找 $q$ 的奇偶。</strong>代入得 $4k^2=2q^2$，即 $q^2=2k^2$，所以 $q^2$ 是偶數，同理 $q$ 也是偶數。<br>
+  <strong>步驟 5　導出矛盾。</strong>$p,q$ 都是偶數，它們有公因數 $2$，和「$p,q$ 互質」矛盾。因此假設不成立，$\sqrt2$ 不是有理數。$\blacksquare$
+</div>
+
+<div class="box thm">
+  <span class="label">性質　有理數與無理數的運算</span>
+  設 $r,s$ 是有理數，$\alpha$ 是無理數：
+  <ul>
+    <li>$r\pm s$、$r\times s$、$r\div s\,(s\ne 0)$ 都是有理數（有理數對四則運算封閉）。</li>
+    <li>$r+\alpha$ 是無理數；當 $r\ne0$ 時，$r\alpha$ 也是無理數。</li>
+    <li>兩個無理數的和或積<strong>不一定</strong>是無理數：$\sqrt2+(-\sqrt2)=0$，$\sqrt2\times\sqrt2=2$。</li>
+    <li>若 $a,b,c,d$ 為有理數，且 $a+b\sqrt2=c+d\sqrt2$，則 $a=c$ 且 $b=d$。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼？</span>
+  (1) 若 $r+\alpha=s$ 是有理數，則 $\alpha=s-r$ 是有理數（有理數減有理數仍是有理數），矛盾。同理，若 $r\alpha=s$ 為有理數，則 $\alpha=\dfrac sr$ 是有理數，矛盾。<br>
+  (2) 由 $a+b\sqrt2=c+d\sqrt2$ 得 $(b-d)\sqrt2=c-a$。若 $b\ne d$，則 $\sqrt2=\dfrac{c-a}{b-d}$ 是有理數，矛盾；所以 $b=d$，接著得 $a=c$。<br>
+  這就是常說的「<strong>有理部分等於有理部分，無理部分等於無理部分</strong>」，前提是係數都是有理數。之後解題時，這是最常用的比較係數的工具。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（基本）證明無理數</span>
+  證明 $1+\sqrt2$ 是無理數。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>要證「不是有理數」，用反證法，並把已知的無理數 $\sqrt2$ 拉出來。<br>
+    假設 $1+\sqrt2=r$ 是有理數，則 $\sqrt2=r-1$。有理數減有理數仍是有理數，所以 $\sqrt2$ 是有理數，與「$\sqrt2$ 是無理數」矛盾。故 $1+\sqrt2$ 是無理數。$\blacksquare$<br>
+    <strong>要點：</strong>「有理數 $\pm$ 無理數」一定是無理數，這就是上一個性質的用法。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（進階）係數比較</span>
+  (1) 若 $a,b$ 為有理數，且 $(a+2)+(b-1)\sqrt2=0$，求 $a,b$。<br>
+  (2) 若 $a,b$ 為有理數，且 $a+b\sqrt2=(1+\sqrt2)^2$，求 $a,b$。
+  <details><summary>看詳解</summary><div>
+    (1) <strong>想法：</strong>看到「有理數 $+$ 有理數 $\times\sqrt2$ $=0$」，就比較有理部分與無理部分。<br>
+    右邊 $0=0+0\sqrt2$。因為 $a+2$、$b-1$ 都是有理數，所以比較有理部分與無理部分：$a+2=0$，$b-1=0$，得 $a=-2$，$b=1$。<br>
+    <strong>驗算：</strong>代回 $(0)+(0)\sqrt2=0$ ✔。<br>
+    (2) <strong>想法：</strong>先把右邊展開成「有理數 $+$ 有理數 $\times\sqrt2$」的形式。<br>
+    $(1+\sqrt2)^2=1+2\sqrt2+2=3+2\sqrt2$。<br>
+    比較：$a=3$，$b=2$。<br>
+    <strong>注意：</strong>一定要先確認 $a,b$ 是有理數才能比較係數。若沒有這個條件，$a+b\sqrt2=3+2\sqrt2$ 有無限多組解，例如 $a=3+\sqrt2$，$b=1$（代入：$3+\sqrt2+\sqrt2=3+2\sqrt2$ ✔）。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（應用）證明 $\sqrt3$ 是無理數</span>
+  仿照 $\sqrt2$ 的做法證明 $\sqrt3$ 是無理數。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>結構和 $\sqrt2$ 一樣，只是要判斷的是「$3$ 的倍數」。<br>
+    假設 $\sqrt3=\dfrac pq$，$p,q$ 為互質的正整數。平方得 $p^2=3q^2$，所以 $3\mid p^2$。<br>
+    因為 $3$ 是質數，若 $3\mid p^2$ 則 $3\mid p$。設 $p=3k$，代入得 $9k^2=3q^2$，即 $q^2=3k^2$，所以 $3\mid q^2$，進而 $3\mid q$。<br>
+    $p,q$ 都是 $3$ 的倍數，與互質矛盾。故 $\sqrt3$ 是無理數。$\blacksquare$<br>
+    <strong>比較：</strong>$\sqrt2$ 用的是「2 的倍數」，$\sqrt3$ 用的是「3 的倍數」。這種方法對任意質數 $t$，都能證明 $\sqrt t$ 是無理數。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（易錯陷阱）根號的和與積</span>
+  判斷 $\sqrt8-\sqrt2$ 與 $\sqrt2\cdot\sqrt3-\sqrt6$ 是不是有理數。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先化簡，不要憑直覺判斷。兩個看起來都是無理數的根號，相加減後可能變成有理數，或仍是無理數。<br>
+    $\sqrt8=2\sqrt2$，所以 $\sqrt8-\sqrt2=2\sqrt2-\sqrt2=\sqrt2$，是無理數。<br>
+    $\sqrt2\cdot\sqrt3=\sqrt6$，所以 $\sqrt2\cdot\sqrt3-\sqrt6=\sqrt6-\sqrt6=0$，是有理數。<br>
+    <strong>檢查：</strong>第一題 $\sqrt8-\sqrt2\approx2.828-1.414=1.414$，就是 $\sqrt2$ ✔。第二題兩項相等，差為 $0$ ✔。<br>
+    <strong>結論：</strong>無理數的和與積，可能是有理數，也可能是無理數，不能一概而論，要化簡後再判斷。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　$\sqrt n$ 何時是無理數？</span>
+  一般地，<strong>若正整數 $n$ 不是完全平方數，則 $\sqrt n$ 是無理數</strong>。證明想法與 $\sqrt2$ 相同：若 $\sqrt n=\dfrac pq$（互質），則 $p^2=nq^2$。取 $n$ 的某個質因數 $t$，使 $t$ 在 $n$ 中出現奇數次（$n$ 不是完全平方數，所以一定有這樣的 $t$）。比較等號兩邊 $t$ 的次數：左邊 $p^2$ 中 $t$ 的次數是偶數，右邊 $nq^2$ 中是「奇數 + 偶數」= 奇數，矛盾。<br>
+  例如 $\sqrt{12}$：$12=2^2\cdot3$，質因數 3 出現 1 次（奇數次），所以 $\sqrt{12}=2\sqrt3$ 是無理數。
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>以為含根號的數一定是無理數。</strong>$\sqrt{16}=4$、$\sqrt{\dfrac14}=\dfrac12$ 都是有理數。判斷標準是「能否寫成分數」，而不是「有沒有根號」。</li>
+    <li><strong>以為兩個無理數的積一定是無理數。</strong>$\sqrt2\cdot\sqrt8=\sqrt{16}=4$。先化簡再判斷，才不會誤判。</li>
+    <li><strong>用有限位的近似值代替精確值。</strong>$\sqrt2\approx1.41$ 只是近似，不等於 $1.41$。解題時要保留根號，不要中途把它換成小數。</li>
+    <li><strong>反證法寫成「因為 $\sqrt2$ 寫不成分數，所以是無理數」。</strong>這是循環論證，因為「寫不成分數」本身就是要證明的事。正確寫法一定要從「假設是有理數」開始。</li>
+  </ul>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、實數與數線</h2>
+<p><strong>動機：</strong>在國中，我們把數線畫出來，把整數與分數標在上面。但你可能注意到，數線上好像「每個位置都有數」，這個直覺到底對不對？我們先看有理數：任兩個有理數 $a$ 與 $b$ 之間，平均數 $\dfrac{a+b}2$ 也是有理數，而且位於 $a$、$b$ 中間，所以中間一定還有有理數，而且可以一直找下去，有無限多個。這叫做有理數的<strong>稠密性</strong>。</p>
+<p>但是有理數再密，數線上還是有「洞」：$\sqrt2$ 所在的點就不是有理數。把無理數填進去之後，數線才被完全填滿。這就是「實數」之所以要引進的原因。</p>
+
+<div class="box why">
+  <span class="label">為什麼？　有理數的稠密性</span>
+  設 $a\lt b$ 是有理數，則 $\dfrac{a+b}{2}$ 也是有理數（有理數對加法、除以 $2$ 封閉），且 $a\lt\dfrac{a+b}2\lt b$。<br>
+  <strong>理由：</strong>$\dfrac{a+b}2-a=\dfrac{b-a}2\gt0$，$b-\dfrac{a+b}2=\dfrac{b-a}2\gt0$。<br>
+  重複這個操作，就能在 $a,b$ 之間不斷找到新的有理數，所以有無限多個。
+</div>
+
+<div class="box thm">
+  <span class="label">性質　實數與數線</span>
+  <ul>
+    <li>每一個實數都對應數線上唯一的一點；反過來，數線上每一點都對應唯一的一個實數。我們說實數與數線上的點<strong>一一對應</strong>。</li>
+    <li><strong>稠密性：</strong>任兩個相異實數之間，必有無限多個有理數，也有無限多個無理數。</li>
+    <li>數線上右邊的點對應的實數較大：$a\lt b\iff$ 點 $a$ 在點 $b$ 的左邊。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼？　「一一對應」是怎麼來的？</span>
+  <strong>對應的方向：</strong>給定實數，就能在數線上找到它的位置（例如 $\sqrt2$ 可以用尺規作出）。<br>
+  <strong>完備的方向：</strong>數線上的每一點都對應一個實數。這一點在高中不做證明，屬於實數的基本假設（數學上稱為「完備性」）。直觀地說，數線上沒有「缺少的點」，因為每一個點都能由有理數逼近得到。<br>
+  所以 $\sqrt2$ 雖然沒有有限的小數表示，它在數線上卻有一個確定的位置，這一點在作圖時會看得很清楚。
+</div>
+
+<p>無理數雖然寫不完小數，但有些可以用尺規在數線上<strong>準確地</strong>作出來。以 $\sqrt2$ 為例：</p>
+
+<svg width="440" height="190" viewBox="0 0 440 190" role="img" aria-label="在數線上作出根號2：以0到1為邊作正方形，以原點為圓心、對角線長為半徑畫弧，交數線於根號2">
+  <line x1="20" y1="150" x2="420" y2="150" stroke="#1f2933" stroke-width="2"/>
+  <polygon points="420,150 410,145 410,155" fill="#1f2933"/>
+  <g font-size="14" text-anchor="middle" fill="#1f2933">
+    <line x1="80" y1="144" x2="80" y2="156" stroke="#1f2933"/><text x="80" y="175">0</text>
+    <line x1="180" y1="144" x2="180" y2="156" stroke="#1f2933"/><text x="180" y="175">1</text>
+    <line x1="280" y1="144" x2="280" y2="156" stroke="#1f2933"/><text x="280" y="175">2</text>
+    <line x1="380" y1="144" x2="380" y2="156" stroke="#1f2933"/><text x="380" y="175">3</text>
+  </g>
+  <rect x="80" y="50" width="100" height="100" fill="none" stroke="#2f5d8a" stroke-width="1.5"/>
+  <line x1="80" y1="150" x2="180" y2="50" stroke="#c0392b" stroke-width="2"/>
+  <path d="M180,50 A141.42,141.42 0 0,1 221.42,150" fill="none" stroke="#c0392b" stroke-dasharray="5,4" stroke-width="1.5"/>
+  <circle cx="221.42" cy="150" r="5" fill="#c0392b"/>
+  <text x="221" y="135" font-size="14" text-anchor="middle" fill="#c0392b">√2</text>
+  <text x="120" y="92" font-size="14" fill="#c0392b">√2</text>
+  <text x="188" y="100" font-size="13" fill="#2f5d8a">1</text>
+  <text x="130" y="44" font-size="13" text-anchor="middle" fill="#2f5d8a">1</text>
+</svg>
+<p>以 $0$ 到 $1$ 的線段為邊作正方形，對角線長 $\sqrt{1^2+1^2}=\sqrt2$。以原點為圓心、對角線長為半徑畫弧，交數線正向於一點，這點的坐標就是 $\sqrt2\approx1.414$。</p>
+<p>這個作法的道理很簡單：圓的半徑都相等，所以圓弧上每一點到圓心的距離都是 $\sqrt2$，而數線正向與圓弧的交點，到原點的距離正好是 $\sqrt2$。這就是「用幾何把無理數放到數線上」的基本想法。</p>
+
+<div class="box ex">
+  <span class="label">例題 11（基本）稠密性</span>
+  寫出介於 $\dfrac13$ 與 $\dfrac12$ 之間的三個有理數。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>通分後如果分子是相鄰整數，就「放大分母」把中間撐開。<br>
+    $\dfrac13=\dfrac{8}{24}$，$\dfrac12=\dfrac{12}{24}$，中間有 $\dfrac9{24}=\dfrac38$、$\dfrac{10}{24}=\dfrac5{12}$、$\dfrac{11}{24}$。<br>
+    （答案不唯一。也可以用稠密性的方法：取平均 $\dfrac{1}{2}\left(\dfrac13+\dfrac12\right)=\dfrac5{12}$，再對 $\dfrac13$ 與 $\dfrac5{12}$ 取平均，得 $\dfrac{3}{8}$。）<br>
+    <strong>檢查：</strong>$\dfrac13\approx0.333$，$\dfrac38=0.375$，$\dfrac12=0.5$，確實在中間 ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（基本）作圖 $\sqrt5$</span>
+  說明如何在數線上作出坐標為 $\sqrt5$ 的點，以及坐標為 $-\sqrt5$ 的點。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到 $\sqrt5$，先想「哪兩個整數的平方和是 $5$」：$5=2^2+1^2$。所以兩股為 $2$、$1$ 的直角三角形，斜邊長就是 $\sqrt5$。<br>
+    作法：在數線上從原點 $O$ 往右量到坐標 $2$ 的點 $A$，在 $A$ 作垂直數線、長度 $1$ 的線段 $\overline{AB}$。則 $\overline{OB}=\sqrt{2^2+1^2}=\sqrt5$。以 $O$ 為圓心、$\overline{OB}$ 為半徑畫圓，交數線的正向於 $\sqrt5$，負向於 $-\sqrt5$。<br>
+    <strong>檢查：</strong>$\sqrt5\approx2.236$，確實落在 $2$ 與 $3$ 之間，位置合理。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（進階）夾擠法估計 $\sqrt{10}$</span>
+  求 $\sqrt{10}$ 的近似值到小數點後第 2 位（無條件捨去）。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>用「夾擠」：一位一位地找出平方剛好跨過 $10$ 的兩個數。平方是遞增的（$x\gt0$ 時 $x$ 越大，$x^2$ 越大），所以如果 $a^2\lt10\lt b^2$，就有 $a\lt\sqrt{10}\lt b$。<br>
+    第一步：$3^2=9\lt10\lt16=4^2$，所以 $3\lt\sqrt{10}\lt4$。<br>
+    第二步：$3.1^2=9.61$，$3.2^2=10.24$，所以 $3.1\lt\sqrt{10}\lt3.2$。<br>
+    第三步：$3.16^2=9.9856$，$3.17^2=10.0489$，所以 $3.16\lt\sqrt{10}\lt3.17$。<br>
+    因為 $\sqrt{10}$ 介於 $3.16$ 與 $3.17$ 之間，無條件捨去到小數點後第 2 位，得 $\sqrt{10}\approx3.16$。<br>
+    <strong>檢查：</strong>$3.16\times3.16=9.9856$，非常接近 $10$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14（應用）夾擠法的另一種用法</span>
+  求 $\sqrt7$ 到小數點後第 1 位（四捨五入）。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先找到 $\sqrt7$ 的無條件捨去值，再看下一位決定是否進位。<br>
+    $2^2=4\lt7\lt9=3^2$，所以 $2\lt\sqrt7\lt3$。<br>
+    $2.6^2=6.76\lt7$，$2.7^2=7.29\gt7$，所以 $2.6\lt\sqrt7\lt2.7$。<br>
+    雖然夾擠已經確定第 1 位是 $6$，但四捨五入要看第 2 位，所以要再夾。$2.64^2=6.9696\lt7$，$2.65^2=7.0225\gt7$，所以 $2.64\lt\sqrt7\lt2.65$。因此 $\sqrt7\approx2.6$（四捨五入到第 1 位）。<br>
+    <strong>檢查：</strong>$\sqrt7\approx2.6458$，四捨五入到小數點後第 1 位確實是 $2.6$ ✔。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>以為 $\sqrt5$ 就是 $2.5$。</strong>$2.5^2=6.25\gt5$，所以 $\sqrt5\lt2.5$。正確的估計是 $2.2\lt\sqrt5\lt2.3$（因為 $2.2^2=4.84\lt5\lt5.29=2.3^2$）。估計時，用平方來檢查，不要憑感覺。</li>
+    <li><strong>以為「有理數很密，所以數線沒有空隙」。</strong>有理數雖然稠密，但 $\sqrt2$ 等點不是有理數，這些點被稱為數線上的「洞」，要靠無理數填滿。稠密性與完備性是兩件不同的事。</li>
+    <li><strong>作圖時量得很近就當成答案。</strong>尺規作圖是精確的，但手畫只是近似。解題時請用「平方和」或「勾股定理」來說明作法，而不是依靠目測。</li>
+  </ul>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、根式的運算與分母有理化</h2>
+<p><strong>動機：</strong>國二我們學過平方根，知道 $\sqrt a\times\sqrt b=\sqrt{ab}$。但進入高中後，根式出現在分數的分母、方程式的係數、距離的計算中，如果不會化簡，後面的題目會很難算。這一節的目標是：讓根式「盡量簡單」，並學會把分母中的根號去掉。</p>
+
+<div class="box thm">
+  <span class="label">性質　根式的運算（$a,b\ge0$）</span>
+  <ul>
+    <li>$\sqrt a\times\sqrt b=\sqrt{ab}$；$\dfrac{\sqrt a}{\sqrt b}=\sqrt{\dfrac ab}\ (b\gt 0)$。</li>
+    <li>$\sqrt{a^2b}=a\sqrt b$，用來把根號裡的平方因數「提出來」，例如 $\sqrt{72}=\sqrt{36\cdot2}=6\sqrt2$。</li>
+    <li>對任意實數 $x$：$\sqrt{x^2}=|x|$（不是 $x$）。</li>
+    <li>只有「同類方根」（根號內相同）可以合併：$3\sqrt2+5\sqrt2=8\sqrt2$，但 $\sqrt2+\sqrt3\ne\sqrt5$。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼「$\sqrt a\times\sqrt b=\sqrt{ab}$」成立？</span>
+  設 $u=\sqrt a\sqrt b$。因為 $\sqrt a,\sqrt b\ge0$，所以 $u\ge0$。平方：$u^2=(\sqrt a)^2(\sqrt b)^2=a\cdot b$。<br>
+  $u$ 是非負數，且 $u^2=ab$，依定義 $u=\sqrt{ab}$。<br>
+  <strong>注意：</strong>這個證明需要 $a,b\ge0$。若 $a,b$ 都是負數，例如 $\sqrt{-2}\times\sqrt{-3}$，在實數範圍內沒有意義，因此不能隨便套用。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼 $\sqrt{x^2}=|x|$？</span>
+  $\sqrt{\ \ }$ 的定義是「非負的平方根」。$x^2$ 的平方根有 $x$ 和 $-x$，其中非負的那一個就是 $|x|$。例如 $\sqrt{(-3)^2}=\sqrt9=3=|-3|$，而不是 $-3$。<br>
+  <strong>對照：</strong>$\sqrt{x^2}=x$ 只在 $x\ge0$ 時成立。這個細節在解題時非常重要，之後的絕對值題目也會反覆用到。
+</div>
+
+<div class="box def">
+  <span class="label">定義　分母有理化</span>
+  把分母中的根號去掉的過程，稱為<strong>分母有理化</strong>。關鍵是利用平方差公式 $(\sqrt a+\sqrt b)(\sqrt a-\sqrt b)=a-b$：
+  $$\frac{1}{\sqrt a}=\frac{\sqrt a}{a},\qquad \frac{1}{\sqrt a+\sqrt b}=\frac{\sqrt a-\sqrt b}{a-b},\qquad \frac{1}{\sqrt a-\sqrt b}=\frac{\sqrt a+\sqrt b}{a-b}\ (a\ne b).$$
+  $\sqrt a+\sqrt b$ 與 $\sqrt a-\sqrt b$ 互稱<strong>共軛根式</strong>（也叫有理化因式）。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼要分母有理化？</span>
+  把分母的根號去掉，主要有兩個好處：<br>
+  <ul>
+    <li><strong>方便比較大小與估計：</strong>$\dfrac{1}{\sqrt3+\sqrt2}$ 不容易看出近似值，但有理化後變成 $\sqrt3-\sqrt2$，兩個根號的差很容易估計。</li>
+    <li><strong>方便統一形式：</strong>答案要求「分母不含根號」時，這是標準寫法，也能避免兩個看起來不同的答案其實相等卻難以看出。</li>
+  </ul>
+  <strong>原理：</strong>共軛根式相乘會消去根號，因為 $(\sqrt a+\sqrt b)(\sqrt a-\sqrt b)=a-b$ 是有理數。把分子分母同乘一個數，等於乘以 $1$，值不變。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15（基本）根式化簡與有理化</span>
+  化簡：(1) $\sqrt{12}+\sqrt{27}-\sqrt{48}$　(2) $\dfrac{1}{\sqrt3-\sqrt2}$　(3) $\dfrac{2}{\sqrt5+1}$
+  <details><summary>看詳解</summary><div>
+    (1) <strong>想法：</strong>先把每個根號裡的平方因數提出來，變成同類方根，再合併。<br>
+    $\sqrt{12}=\sqrt{4\cdot3}=2\sqrt3$；$\sqrt{27}=\sqrt{9\cdot3}=3\sqrt3$；$\sqrt{48}=\sqrt{16\cdot3}=4\sqrt3$。<br>
+    原式 $=2\sqrt3+3\sqrt3-4\sqrt3=\sqrt3$。<br>
+    (2) <strong>想法：</strong>分母是「差」的形式，乘上它的共軛根式 $\sqrt3+\sqrt2$。<br>
+    $\dfrac{\sqrt3+\sqrt2}{(\sqrt3)^2-(\sqrt2)^2}=\dfrac{\sqrt3+\sqrt2}{3-2}=\sqrt3+\sqrt2$。<br>
+    (3) 同乘 $\sqrt5-1$：$\dfrac{2(\sqrt5-1)}{(\sqrt5)^2-1^2}=\dfrac{2(\sqrt5-1)}{4}=\dfrac{\sqrt5-1}{2}$。<br>
+    <strong>檢查：</strong>(2) $\dfrac1{\sqrt3-\sqrt2}\approx\dfrac{1}{0.318}\approx3.146$，而 $\sqrt3+\sqrt2\approx3.146$ ✔。(3) $\dfrac{2}{3.236}\approx0.618$，而 $\dfrac{\sqrt5-1}{2}\approx0.618$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 16（進階）倒數與整數部分</span>
+  設 $x=\dfrac{1}{2-\sqrt3}$。(1) 求 $x+\dfrac1x$ 與 $x^2+\dfrac1{x^2}$。(2) 設 $x$ 的整數部分為 $a$，小數部分為 $b$，求 $a+\dfrac1b$。
+  <details><summary>看詳解</summary><div>
+    先有理化：$x=\dfrac{2+\sqrt3}{(2-\sqrt3)(2+\sqrt3)}=\dfrac{2+\sqrt3}{4-3}=2+\sqrt3$，而 $\dfrac1x=2-\sqrt3$。<br>
+    (1) $x+\dfrac1x=(2+\sqrt3)+(2-\sqrt3)=4$。<br>
+    <strong>想法：</strong>看到 $x^2+\dfrac1{x^2}$，先想到 $\left(x+\dfrac1x\right)^2=x^2+2+\dfrac1{x^2}$，這樣不用硬算平方。<br>
+    $x^2+\dfrac1{x^2}=\left(x+\dfrac1x\right)^2-2=16-2=14$。<br>
+    <strong>檢查：</strong>直接算 $x^2=7+4\sqrt3$，$\dfrac1{x^2}=7-4\sqrt3$，相加得 $14$ ✔。<br>
+    (2) <strong>想法：</strong>先確定 $x$ 落在哪兩個整數之間。$1\lt\sqrt3\lt2$，所以 $3\lt2+\sqrt3\lt4$，整數部分 $a=3$；小數部分 $b=x-a=(2+\sqrt3)-3=\sqrt3-1$。<br>
+    $\dfrac1b=\dfrac1{\sqrt3-1}=\dfrac{\sqrt3+1}{3-1}=\dfrac{\sqrt3+1}2$，所以 $a+\dfrac1b=3+\dfrac{\sqrt3+1}2=\dfrac{7+\sqrt3}2$。<br>
+    <strong>檢查：</strong>$b\approx0.732$，$\dfrac1b\approx1.366$，$3+1.366=4.366$；而 $\dfrac{7+\sqrt3}2\approx\dfrac{8.732}2=4.366$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 17（易錯陷阱）含絕對值的根式</span>
+  (1) 求 $\sqrt{(a-3)^2}$，其中 $a=1$。(2) 設 $-2\lt x\lt 1$，化簡 $\sqrt{(x+2)^2}+\sqrt{(x-1)^2}$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>遇到 $\sqrt{(\cdots)^2}$，一律先寫成絕對值 $|\cdots|$，再依正負去掉絕對值。<br>
+    (1) $\sqrt{(1-3)^2}=\sqrt{(-2)^2}=\sqrt4=2$。若直接寫成 $a-3=-2$，就錯了。<br>
+    (2) 題目給的範圍告訴我們：$x+2\gt0$（因為 $x\gt-2$），$x-1\lt0$（因為 $x\lt1$）。<br>
+    所以 $\sqrt{(x+2)^2}=|x+2|=x+2$，$\sqrt{(x-1)^2}=|x-1|=-(x-1)=1-x$。<br>
+    原式 $=(x+2)+(1-x)=3$，與 $x$ 無關。<br>
+    <strong>檢查：</strong>取 $x=0$，$\sqrt4+\sqrt1=2+1=3$ ✔。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　雙重根號的化簡</span>
+  因為 $(\sqrt a+\sqrt b)^2=(a+b)+2\sqrt{ab}$，所以當 $a\gt b\gt 0$ 時：
+  $$\sqrt{(a+b)+2\sqrt{ab}}=\sqrt a+\sqrt b,\qquad \sqrt{(a+b)-2\sqrt{ab}}=\sqrt a-\sqrt b.$$
+  <strong>技巧：</strong>先把內層根號整理成「$2\sqrt{\ \ }$」的樣子，再找「和為外面的數、積為根號內的數」的兩個數。注意減號的情形要大減小，結果才是正的。
+  <div class="box ex">
+    <span class="label">延伸例題</span>
+    化簡：(1) $\sqrt{5+2\sqrt6}$　(2) $\sqrt{4-2\sqrt3}$　(3) $\sqrt{7-\sqrt{40}}$
+    <details><summary>看詳解</summary><div>
+      (1) 找和為 $5$、積為 $6$ 的兩數：$3$ 與 $2$。$\sqrt{5+2\sqrt6}=\sqrt3+\sqrt2$。<br>
+      (2) 和為 $4$、積為 $3$：$3$ 與 $1$。$\sqrt{4-2\sqrt3}=\sqrt3-\sqrt1=\sqrt3-1$。<br>
+      (3) 先湊出「$2$」：$\sqrt{40}=\sqrt{4\cdot10}=2\sqrt{10}$。和為 $7$、積為 $10$：$5$ 與 $2$。$\sqrt{7-2\sqrt{10}}=\sqrt5-\sqrt2$。<br>
+      驗算 (3)：$(\sqrt5-\sqrt2)^2=7-2\sqrt{10}$ ✔，且 $\sqrt5-\sqrt2\gt 0$ ✔。
+    </div></details>
+  </div>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>$\sqrt{a+b}=\sqrt a+\sqrt b$？</strong>錯。例如 $\sqrt{9+16}=5$，但 $\sqrt9+\sqrt{16}=7$。正確：只有乘除可以拆，$\sqrt{ab}=\sqrt a\sqrt b$。</li>
+    <li><strong>$\sqrt{x^2}=x$？</strong>錯。正確為 $|x|$，例如 $\sqrt{(3-\pi)^2}=|3-\pi|=\pi-3$。</li>
+    <li><strong>有理化只乘分母，忘了分子。</strong>$\dfrac{1}{\sqrt3-\sqrt2}=\dfrac{\sqrt3+\sqrt2}{1}$，分子也要乘上 $\sqrt3+\sqrt2$。分子分母必須同乘，才是乘以 $1$。</li>
+    <li><strong>共軛符號抄錯。</strong>$\sqrt a+\sqrt b$ 的共軛是 $\sqrt a-\sqrt b$，不是 $-\sqrt a-\sqrt b$。符號一改，平方差就不成立。</li>
+  </ul>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、數線上的距離與分點公式</h2>
+<p><strong>動機：</strong>有了實數與數線的對應，我們可以用「數」來處理數線上的「點」。國一學過 $A(-6)$、$B(4)$ 的距離是 $10$，只要數一數中間有幾格。但當點的坐標是 $\sqrt2$、$\dfrac{7}{3}$ 這種數時，數格子就不方便了，所以要把它寫成一般公式。</p>
+
+<div class="box why">
+  <span class="label">為什麼？　距離公式 $|b-a|$ 從哪裡來</span>
+  點 $A(a)$ 到原點的距離是 $|a|$（國一學過）。點 $A(a)$ 到 $B(b)$ 的距離，可以把 $A$ 平移到原點：平移不改變距離，所以距離等於「$B$ 平移後的坐標」的絕對值，也就是 $|b-a|$。<br>
+  <strong>例如：</strong>$A(-6)$、$B(4)$，$|4-(-6)|=|10|=10$ ✔。<br>
+  因為距離不能是負的，所以要加絕對值，這也是 $|b-a|=|a-b|$ 的原因。
+</div>
+
+<div class="box thm">
+  <span class="label">公式　距離與中點</span>
+  數線上兩點 $A(a)$、$B(b)$：
+  <ul>
+    <li>距離：$\overline{AB}=|b-a|$（也等於 $|a-b|$）。</li>
+    <li>中點坐標：$M=\dfrac{a+b}{2}$。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼中點是 $\dfrac{a+b}2$？</span>
+  設中點為 $M(m)$，則 $\overline{AM}=\overline{MB}$，即 $|m-a|=|b-m|$。設 $a\lt b$，$M$ 在中間，則 $m-a=b-m$，解得 $2m=a+b$，$m=\dfrac{a+b}2$。<br>
+  直觀地說：中點就是「兩端的平均數」，它到兩端的距離相等。
+</div>
+
+<div class="box thm">
+  <span class="label">公式　內分點</span>
+  若點 $P$ 在線段 $\overline{AB}$ 上，且 $\overline{AP}:\overline{PB}=m:n$（$m,n\gt 0$），則
+  $$P=\frac{n\,a+m\,b}{m+n}.$$
+  口訣：<strong>交叉相乘</strong>——$a$ 配的是遠端的比 $n$，$b$ 配的是 $m$。
+</div>
+
+<div class="box why">
+  <span class="label">推導</span>
+  設 $a\lt b$，$P$ 在 $A$、$B$ 之間。$\overline{AP}$ 佔整段 $\overline{AB}$ 的 $\dfrac{m}{m+n}$（因為 $\overline{AP}:\overline{AB}=m:(m+n)$），所以從 $A$ 往右走 $\dfrac{m}{m+n}(b-a)$：
+  $$P=a+\frac{m}{m+n}(b-a)=\frac{(m+n)a+mb-ma}{m+n}=\frac{na+mb}{m+n}.$$
+  （$a\gt b$ 時同理可得相同的式子。）直觀地看，$P$ 是 $a$、$b$ 的「加權平均」，離哪一點近，那一點的權重就大。當 $m=n$ 時就是中點公式。<br>
+  <strong>驗證：</strong>若 $P$ 恰為 $A$，則 $m=0$，代入得 $P=\dfrac{na}{n}=a$ ✔；若 $P$ 為 $B$，則 $n=0$，$P=b$ ✔。
+</div>
+
+<svg width="580" height="80" viewBox="0 0 580 80" role="img" aria-label="數線上A在-2、P在0、B在6，AP比PB為1比3">
+  <line x1="10" y1="40" x2="570" y2="40" stroke="#1f2933" stroke-width="2"/>
+  <polygon points="570,40 560,35 560,45" fill="#1f2933"/>
+  <g font-size="13" text-anchor="middle" fill="#1f2933">
+    <line x1="40" y1="35" x2="40" y2="45" stroke="#1f2933"/><text x="40" y="65">−3</text>
+    <line x1="90" y1="35" x2="90" y2="45" stroke="#1f2933"/><text x="90" y="65">−2</text>
+    <line x1="140" y1="35" x2="140" y2="45" stroke="#1f2933"/><text x="140" y="65">−1</text>
+    <line x1="190" y1="35" x2="190" y2="45" stroke="#1f2933"/><text x="190" y="65">0</text>
+    <line x1="240" y1="35" x2="240" y2="45" stroke="#1f2933"/><text x="240" y="65">1</text>
+    <line x1="290" y1="35" x2="290" y2="45" stroke="#1f2933"/><text x="290" y="65">2</text>
+    <line x1="340" y1="35" x2="340" y2="45" stroke="#1f2933"/><text x="340" y="65">3</text>
+    <line x1="390" y1="35" x2="390" y2="45" stroke="#1f2933"/><text x="390" y="65">4</text>
+    <line x1="440" y1="35" x2="440" y2="45" stroke="#1f2933"/><text x="440" y="65">5</text>
+    <line x1="490" y1="35" x2="490" y2="45" stroke="#1f2933"/><text x="490" y="65">6</text>
+    <line x1="540" y1="35" x2="540" y2="45" stroke="#1f2933"/><text x="540" y="65">7</text>
+  </g>
+  <circle cx="90" cy="40" r="5" fill="#2f5d8a"/><text x="90" y="24" font-size="14" text-anchor="middle" fill="#2f5d8a">A</text>
+  <circle cx="490" cy="40" r="5" fill="#2f5d8a"/><text x="490" y="24" font-size="14" text-anchor="middle" fill="#2f5d8a">B</text>
+  <circle cx="190" cy="40" r="5" fill="#c0392b"/><text x="190" y="24" font-size="14" text-anchor="middle" fill="#c0392b">P</text>
+  <text x="140" y="14" font-size="12" text-anchor="middle" fill="#c0392b">1 份</text>
+  <text x="340" y="14" font-size="12" text-anchor="middle" fill="#c0392b">3 份</text>
+</svg>
+<p>上圖中 $A(-2)$ 到 $B(6)$ 長 $8$，分成 $1+3=4$ 份，每份 $2$；$P$ 距 $A$ 一份，坐標 $-2+2=0$，距 $B$ 三份（$6$ 單位）。</p>
+
+<div class="box ex">
+  <span class="label">例題 18（基本）距離與中點</span>
+  數線上 $A(-3)$、$B(5)$。求 $\overline{AB}$、中點 $M$ 的坐標，並求 $M$ 到 $A$ 的距離。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>直接套用公式。<br>
+    $\overline{AB}=|5-(-3)|=|8|=8$。<br>
+    中點 $M=\dfrac{-3+5}{2}=1$。<br>
+    $\overline{AM}=|1-(-3)|=4$，恰為 $\overline{AB}$ 的一半 ✔。<br>
+    <strong>檢查：</strong>中點到兩端的距離相等，$\overline{MB}=|5-1|=4$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 19（基本）內分點的正用</span>
+  數線上 $A(-2)$、$B(6)$。(1) 若 $P$ 在 $\overline{AB}$ 上且 $\overline{AP}:\overline{PB}=1:3$，求 $P$。(2) 若 $Q$ 在 $\overline{AB}$ 上且 $\overline{AQ}:\overline{QB}=3:1$，求 $Q$。
+  <details><summary>看詳解</summary><div>
+    (1) $m=1,n=3$：$P=\dfrac{3\times(-2)+1\times6}{1+3}=\dfrac{0}{4}=0$。<br>
+    <strong>檢查：</strong>$\overline{AP}=2$，$\overline{PB}=6$，比為 $1:3$ ✔。<br>
+    (2) $m=3,n=1$：$Q=\dfrac{1\times(-2)+3\times6}{4}=\dfrac{16}{4}=4$。<br>
+    <strong>檢查：</strong>$\overline{AQ}=6$，$\overline{QB}=2$，比為 $3:1$ ✔。$Q$ 靠近 $B$，合理。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 20（進階）三等分點與反求坐標</span>
+  (1) 數線上 $A(-3)$、$B(7)$，求 $\overline{AB}$ 的兩個三等分點。<br>
+  (2) 數線上 $A(1)$、$B(x)$，點 $P(5)$ 在 $\overline{AB}$ 上且 $\overline{AP}:\overline{PB}=2:3$，求 $x$。
+  <details><summary>看詳解</summary><div>
+    (1) 三等分點就是比為 $1:2$ 與 $2:1$ 的內分點。<br>
+    $1:2$：$\dfrac{2(-3)+1\cdot7}{3}=\dfrac13$；$2:1$：$\dfrac{1\cdot(-3)+2\cdot7}{3}=\dfrac{11}3$。<br>
+    （也可以想：全長 $10$，每份 $\dfrac{10}3$，$-3+\dfrac{10}3=\dfrac13$，$-3+\dfrac{20}3=\dfrac{11}3$。）<br>
+    <strong>檢查：</strong>$\dfrac13-(-3)=\dfrac{10}3$，$7-\dfrac{11}3=\dfrac{10}3$，兩段相等 ✔。<br>
+    (2) <strong>想法：</strong>已知分點 $P$ 與比例，要反求 $B$ 的坐標，把公式倒過來解。<br>
+    $5=\dfrac{3\cdot1+2x}{2+3}$（這裡 $m=2$，$n=3$，$a=1$，$b=x$，$P=\dfrac{na+mb}{m+n}=\dfrac{3\cdot1+2x}{5}$），所以 $25=3+2x$，$x=11$。<br>
+    <strong>檢查：</strong>$\overline{AP}=4$，$\overline{PB}=6$，$4:6=2:3$ ✔。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　外分點</span>
+  若 $P$ 在直線 $AB$ 上但在線段 $\overline{AB}$ <strong>外</strong>，且 $\overline{AP}:\overline{PB}=m:n$（$m\ne n$），則 $P=\dfrac{-n\,a+m\,b}{m-n}$（把內分點公式中的 $n$ 換成 $-n$）。<br>
+  例：$A(-2)$、$B(6)$，$P$ 在 $\overline{AB}$ 外且 $\overline{AP}:\overline{PB}=3:1$。$P=\dfrac{-1\cdot(-2)+3\cdot6}{3-1}=\dfrac{20}{2}=10$。<br>
+  檢查：$\overline{AP}=12$，$\overline{PB}=4$，比為 $3:1$ ✔；因為 $\overline{AP}\gt \overline{PB}$，$P$ 在 $B$ 的外側，合理。這個概念在高二〈平面向量〉的分點公式會再次出現。
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>分點公式配錯比。</strong>$\overline{AP}:\overline{PB}=m:n$ 時，$P=\dfrac{na+mb}{m+n}$，不是 $\dfrac{ma+nb}{m+n}$。做完用「$P$ 應靠近比例小的那一端」檢查：例如比為 $1:3$ 時，$P$ 應靠近 $A$。</li>
+    <li><strong>距離寫成 $a-b$ 而沒有加絕對值。</strong>若 $a\lt b$，$a-b$ 是負數，不能當距離。寫成 $|b-a|$ 就不會出錯。</li>
+    <li><strong>把外分點當成內分點。</strong>若題目說「在線段外」，就要改用外分點公式，並檢查 $P$ 是否在 $A$ 或 $B$ 的外側。</li>
+  </ul>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、實數的大小比較</h2>
+<p><strong>動機：</strong>兩個實數在數線上一定分得出左右，所以一定比得出大小。但含根號的數不容易直接看出，例如 $\sqrt5+\sqrt3$ 與 $\sqrt6+\sqrt2$，哪一個大？直接用計算機算出近似值雖然可以，但考試時沒有計算機，而且近似值相差很小時容易出錯。下面是幾種不靠計算機的常用方法。</p>
+
+<div class="box thm">
+  <span class="label">方法　比較大小的常用技巧</span>
+  <ul>
+    <li><strong>相減法：</strong>$a-b\gt 0\iff a\gt b$。</li>
+    <li><strong>平方法：</strong>若 $a,b\ge0$，則 $a\gt b\iff a^2\gt b^2$。（兩數都要非負！）</li>
+    <li><strong>把係數移進根號：</strong>$3\sqrt2=\sqrt{18}$，$2\sqrt3=\sqrt{12}$，所以 $3\sqrt2\gt 2\sqrt3$。</li>
+    <li><strong>有理化（倒數）法：</strong>若 $a,b\gt 0$，則 $a\gt b\iff\dfrac1a\lt\dfrac1b$。差形式的根式 $\sqrt{n+1}-\sqrt n=\dfrac{1}{\sqrt{n+1}+\sqrt n}$ 特別好用。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼平方法要求非負？</span>
+  $a^2-b^2=(a-b)(a+b)$。當 $a,b\ge0$ 且不同時為 $0$ 時 $a+b\gt 0$，所以 $a^2-b^2$ 與 $a-b$ 同號。若允許負數，例如 $-3\lt1$ 但 $(-3)^2\gt 1^2$，平方會讓大小關係顛倒。<br>
+  <strong>實用判斷：</strong>看到兩數中有負數，就不能直接平方；先把負號處理掉，或改用相減法。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼「倒數」法會反轉大小？</span>
+  若 $a\gt b\gt0$，則 $\dfrac1b-\dfrac1a=\dfrac{a-b}{ab}\gt0$，所以 $\dfrac1b\gt\dfrac1a$，即 $\dfrac1a\lt\dfrac1b$。<br>
+  直觀地說：分母越大，分數越小。這也解釋了為什麼 $\sqrt{n+1}-\sqrt n$ 會隨 $n$ 增大而變小。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 21（基本）平方法</span>
+  比較 $\sqrt5+\sqrt3$ 與 $\sqrt6+\sqrt2$ 的大小。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>兩邊都是正數，且都是「兩根號相加」，平方後會出現相同的有理部分，只剩根號部分要比。<br>
+    $(\sqrt5+\sqrt3)^2=8+2\sqrt{15}$，$(\sqrt6+\sqrt2)^2=8+2\sqrt{12}$。<br>
+    因為 $\sqrt{15}\gt \sqrt{12}$，所以 $(\sqrt5+\sqrt3)^2\gt (\sqrt6+\sqrt2)^2$，又兩數為正，得 $\sqrt5+\sqrt3\gt \sqrt6+\sqrt2$。<br>
+    <strong>檢查：</strong>$\sqrt5+\sqrt3\approx3.968$，$\sqrt6+\sqrt2\approx3.864$，確實前者較大 ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 22（進階）有理化法</span>
+  比較 $a=\sqrt7-\sqrt6$ 與 $b=\sqrt6-\sqrt5$ 的大小。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到「兩個根號相減」，平方會很亂；改用有理化把差變成「$1$ 除以和」。<br>
+    $a=\dfrac{1}{\sqrt7+\sqrt6}$，$b=\dfrac{1}{\sqrt6+\sqrt5}$。<br>
+    分子相同，分母 $\sqrt7+\sqrt6\gt \sqrt6+\sqrt5$，分母大的反而小，所以 $a\lt b$。<br>
+    <strong>直觀：</strong>$\sqrt n$ 增加得越來越慢，相鄰兩個根號的差會越來越小。<br>
+    <strong>檢查：</strong>$a\approx2.6458-2.4495=0.1963$，$b\approx2.4495-2.2361=0.2134$，確實 $a\lt b$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 23（基本）移入根號</span>
+  比較 $2\sqrt3$ 與 $3\sqrt2$ 的大小。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>兩數都是「整數乘根號」，把整數移進根號內，就只需要比根號內的數。<br>
+    $2\sqrt3=\sqrt{4\cdot3}=\sqrt{12}$；$3\sqrt2=\sqrt{9\cdot2}=\sqrt{18}$。<br>
+    因為 $12\lt18$，所以 $\sqrt{12}\lt\sqrt{18}$，即 $2\sqrt3\lt3\sqrt2$。<br>
+    <strong>檢查：</strong>$2\sqrt3\approx3.464$，$3\sqrt2\approx4.243$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 24（易錯陷阱）負數的比較</span>
+  比較 $-\sqrt5$ 與 $-2$ 的大小。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>兩數都是負數，平方法會失效（見上面的理由）。直接看數線最穩。<br>
+    $\sqrt5\gt2$（因為 $5\gt4$），所以 $-\sqrt5\lt-2$。<br>
+    <strong>錯誤示範：</strong>若誤用平方，$(-\sqrt5)^2=5\gt4=(-2)^2$，就會錯誤地得到 $-\sqrt5\gt-2$。<br>
+    <strong>檢查：</strong>$-\sqrt5\approx-2.236$，$-2$ 在它右邊，所以 $-\sqrt5\lt-2$ ✔。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>$\sqrt{a+b}=\sqrt a+\sqrt b$？</strong>錯（見第四節）。比大小時也常見這個錯誤，例如誤以為 $\sqrt{9+16}\gt\sqrt9+\sqrt{16}$。</li>
+    <li><strong>對負數用平方法比大小。</strong>先確認兩數都非負；若有負數，改用相減法或數線。</li>
+    <li><strong>把係數移進根號時忘了平方。</strong>$3\sqrt2=\sqrt{3^2\cdot 2}=\sqrt{18}$，不是 $\sqrt{3\cdot2}=\sqrt6$。係數要「平方」後才能放進根號。</li>
+    <li><strong>用近似值比較而沒有確認誤差。</strong>若兩數非常接近，例如 $\sqrt{11}-\sqrt{10}$ 與 $\sqrt{10}-3$，近似值可能不夠精確，應改用有理化等代數方法。</li>
+  </ul>
+</div>
+
+<!-- ===================== 練習 ===================== -->
+<h2>七、隨堂練習</h2>
+<p>下面 10 題涵蓋本課各節，建議先自己做完再看答案。做題時，每一題先想「它屬於哪一節的題型」，再決定用哪個方法。</p>
+<ol class="practice">
+  <li>將 $0.\overline{27}$ 化成最簡分數。<div class="answer-space"></div></li>
+  <li>判斷 $\dfrac{3}{64}$、$\dfrac{7}{150}$ 能否化成有限小數。<div class="answer-space"></div></li>
+  <li>化簡 $\sqrt{50}-\sqrt{18}+\sqrt8$。<div class="answer-space"></div></li>
+  <li>將 $\dfrac{6}{\sqrt5-\sqrt2}$ 分母有理化。<div class="answer-space"></div></li>
+  <li>若 $a,b$ 為有理數，且 $a+b\sqrt3=(2-\sqrt3)^2$，求 $a,b$。<div class="answer-space"></div></li>
+  <li>數線上 $A(-4)$、$B(8)$，$P$ 在 $\overline{AB}$ 上且 $\overline{AP}:\overline{PB}=1:2$，求 $P$ 的坐標。<div class="answer-space"></div></li>
+  <li>比較 $\sqrt{11}-\sqrt{10}$ 與 $\sqrt{10}-3$ 的大小。<div class="answer-space"></div></li>
+  <li>化簡 $\sqrt{7+4\sqrt3}$。<div class="answer-space"></div></li>
+  <li>若 $a,b$ 為有理數，且 $a+b\sqrt5=\sqrt{20}-\dfrac{1}{\sqrt5}$，求 $a,b$。<div class="answer-space"></div></li>
+  <li>化簡 $\sqrt{(2-\sqrt5)^2}$。<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案</summary><div>
+  1. $\dfrac{27}{99}=\dfrac{3}{11}$。<br>
+  2. $64=2^6$，只含質因數 $2$ → 可以（$\dfrac{3}{64}=0.046875$）；$\dfrac7{150}$ 已最簡，$150=2\cdot3\cdot5^2$ 含質因數 $3$ → 不行（循環小數）。<br>
+  3. $5\sqrt2-3\sqrt2+2\sqrt2=4\sqrt2$。<br>
+  4. $\dfrac{6(\sqrt5+\sqrt2)}{5-2}=2\sqrt5+2\sqrt2$。<br>
+  5. $(2-\sqrt3)^2=4-4\sqrt3+3=7-4\sqrt3$，比較係數得 $a=7$，$b=-4$。<br>
+  6. $P=\dfrac{2\cdot(-4)+1\cdot8}{1+2}=0$。檢查：$\overline{AP}=4$，$\overline{PB}=8$，比為 $1:2$ ✔。<br>
+  7. $\sqrt{11}-\sqrt{10}=\dfrac1{\sqrt{11}+\sqrt{10}}$，$\sqrt{10}-3=\dfrac{1}{\sqrt{10}+3}$；因為 $\sqrt{11}+\sqrt{10}\gt \sqrt{10}+3$（$\sqrt{11}\gt3$），所以 $\sqrt{11}-\sqrt{10}\lt\sqrt{10}-3$。<br>
+  8. $4+3=7$，$4\cdot3=12$，$\sqrt{7+4\sqrt3}=\sqrt{7+2\sqrt{12}}$，找和為 $7$、積為 $12$ 的兩數 $4$ 與 $3$：$\sqrt{7+4\sqrt3}=2+\sqrt3$。驗算：$(2+\sqrt3)^2=7+4\sqrt3$ ✔。<br>
+  9. $\sqrt{20}=2\sqrt5$，$\dfrac1{\sqrt5}=\dfrac{\sqrt5}{5}$，所以右邊 $=2\sqrt5-\dfrac{\sqrt5}5=\dfrac{9}{5}\sqrt5$。比較係數：$a=0$，$b=\dfrac95$。<br>
+  10. $\sqrt{5}\gt2$，所以 $2-\sqrt5\lt0$，$\sqrt{(2-\sqrt5)^2}=|2-\sqrt5|=\sqrt5-2$。
+</div></details>
+
+<h2>八、課後習題</h2>
+<p>課後習題分為基礎、進階、挑戰三級。基礎題練熟定義與公式；進階題需要組合兩、三個技巧；挑戰題需要自己想出證明或比較的策略。</p>
+<p><strong>基礎題</strong></p>
+<ol class="practice">
+  <li>將 $2.\overline{45}$ 化成最簡分數。<div class="answer-space"></div></li>
+  <li>下列何者為無理數？$\sqrt{16}$、$0.\overline3$、$\pi$、$\sqrt{\dfrac28}$、$1+\sqrt3$。<div class="answer-space"></div></li>
+  <li>化簡 $\sqrt{(-5)^2}+\sqrt{(3-\pi)^2}$。<div class="answer-space"></div></li>
+  <li>數線上 $A\left(-\dfrac72\right)$、$B\left(\dfrac52\right)$，求 $\overline{AB}$ 與中點坐標。<div class="answer-space"></div></li>
+  <li>化簡 $\sqrt{27}-\sqrt{12}+\sqrt{\dfrac13}$。<div class="answer-space"></div></li>
+  <li>將 $\dfrac{3}{\sqrt7+2}$ 分母有理化。<div class="answer-space"></div></li>
+</ol>
+<p><strong>進階題</strong></p>
+<ol class="practice" start="7">
+  <li>求 $\dfrac1{\sqrt2+1}+\dfrac1{\sqrt3+\sqrt2}+\dfrac1{\sqrt4+\sqrt3}+\cdots+\dfrac1{\sqrt9+\sqrt8}$。<div class="answer-space"></div></li>
+  <li>設 $x=\dfrac{\sqrt5+1}{2}$，求 $x^2-x$ 的值。<div class="answer-space"></div></li>
+  <li>化簡 $\sqrt{8+2\sqrt{15}}$。<div class="answer-space"></div></li>
+  <li>設 $2\sqrt6$ 的整數部分為 $a$，小數部分為 $b$，求 $a$ 與 $b$。<div class="answer-space"></div></li>
+  <li>設 $a=\sqrt7+\sqrt5$，$b=\sqrt7-\sqrt5$，求 $a^2+b^2$ 與 $ab$。<div class="answer-space"></div></li>
+  <li>比較 $\sqrt2+\sqrt5$ 與 $\sqrt3+2$ 的大小。<div class="answer-space"></div></li>
+</ol>
+<p><strong>挑戰題</strong></p>
+<ol class="practice" start="13">
+  <li>證明 $\sqrt6$ 是無理數。<div class="answer-space"></div></li>
+  <li>若 $a,b$ 為有理數，且 $x=1+\sqrt2$ 是方程式 $x^2+ax+b=0$ 的一根，求 $a,b$。<div class="answer-space"></div></li>
+  <li>比較 $\sqrt3+\sqrt7$ 與 $\sqrt2+\sqrt8$ 的大小。<div class="answer-space"></div></li>
+  <li>數線上 $A(-5)$、$B(10)$，$P$ 在直線 $AB$ 上、線段 $\overline{AB}$ 外，且 $\overline{AP}:\overline{PB}=2:3$，求 $P$。<div class="answer-space"></div></li>
+  <li>證明 $\sqrt2+\sqrt3$ 是無理數。<div class="answer-space"></div></li>
+</ol>
+<details><summary>課後習題答案</summary><div>
+  1. $2+\dfrac{45}{99}=2+\dfrac5{11}=\dfrac{27}{11}$。<br>
+  2. $\pi$、$1+\sqrt3$（$\sqrt{16}=4$；$0.\overline3=\dfrac13$；$\sqrt{\dfrac28}=\sqrt{\dfrac14}=\dfrac12$）。<br>
+  3. $|-5|+|3-\pi|=5+(\pi-3)=\pi+2$。<br>
+  4. $\overline{AB}=\left|\dfrac52-\left(-\dfrac72\right)\right|=6$；中點 $\dfrac{-\frac72+\frac52}{2}=-\dfrac12$。<br>
+  5. $\sqrt{27}=3\sqrt3$，$\sqrt{12}=2\sqrt3$，$\sqrt{\dfrac13}=\dfrac{\sqrt3}{3}$，所以原式 $=3\sqrt3-2\sqrt3+\dfrac{\sqrt3}3=\dfrac43\sqrt3$。驗算：$\dfrac43\sqrt3\approx2.309$，與直接計算的 $2.309$ 相符 ✔。<br>
+  6. $\dfrac{3(\sqrt7-2)}{7-4}=\sqrt7-2$。驗算：$\sqrt7-2\approx0.6458$，$\dfrac{3}{\sqrt7+2}\approx0.6458$ ✔。<br>
+  7. 每項有理化：$\dfrac{1}{\sqrt{k+1}+\sqrt k}=\sqrt{k+1}-\sqrt k$，相加後中間全部消去（望遠鏡相消），剩 $\sqrt9-\sqrt1=3-1=2$。<br>
+  8. $x^2=\dfrac{6+2\sqrt5}{4}=\dfrac{3+\sqrt5}{2}$，$x^2-x=\dfrac{3+\sqrt5-\sqrt5-1}{2}=1$。（另解：$2x-1=\sqrt5$，平方得 $4x^2-4x+1=5$，$x^2-x=1$。）<br>
+  9. 和為 $8$、積為 $15$ 的兩數是 $5$、$3$：$\sqrt{8+2\sqrt{15}}=\sqrt5+\sqrt3$。<br>
+  10. $2\sqrt6=\sqrt{24}$，$16\lt24\lt25$，所以 $4\lt2\sqrt6\lt5$，$a=4$，$b=2\sqrt6-4$。<br>
+  11. $a^2=(\sqrt7+\sqrt5)^2=12+2\sqrt{35}$，$b^2=12-2\sqrt{35}$，$a^2+b^2=24$；$ab=(\sqrt7)^2-(\sqrt5)^2=2$。<br>
+  12. $(\sqrt2+\sqrt5)^2=7+2\sqrt{10}$，$(\sqrt3+2)^2=7+4\sqrt3=7+2\sqrt{12}$。因為 $\sqrt{10}\lt\sqrt{12}$，所以 $\sqrt2+\sqrt5\lt\sqrt3+2$。驗算：$3.650\lt3.732$ ✔。<br>
+  13. 假設 $\sqrt6=\dfrac pq$（$p,q$ 互質的正整數），則 $p^2=6q^2$，$p^2$ 為偶數，故 $p$ 為偶數，設 $p=2k$，得 $4k^2=6q^2$，$2k^2=3q^2$，所以 $3q^2$ 為偶數，$q$ 為偶數。$p,q$ 皆偶與互質矛盾，故 $\sqrt6$ 為無理數。<br>
+  14. 代入：$(1+\sqrt2)^2=3+2\sqrt2$，所以 $(3+2\sqrt2)+a(1+\sqrt2)+b=(3+a+b)+(2+a)\sqrt2=0$。$a,b$ 為有理數，所以 $2+a=0$、$3+a+b=0$，得 $a=-2$，$b=-1$。<br>
+  15. $(\sqrt3+\sqrt7)^2=10+2\sqrt{21}$，$(\sqrt2+\sqrt8)^2=10+2\sqrt{16}$；$\sqrt{21}\gt \sqrt{16}$，所以 $\sqrt3+\sqrt7\gt \sqrt2+\sqrt8$。驗算：$4.378\gt4.243$ ✔。<br>
+  16. 外分點：$P=\dfrac{-3\cdot(-5)+2\cdot10}{2-3}=\dfrac{35}{-1}=-35$。檢查：$\overline{AP}=30$，$\overline{PB}=45$，$30:45=2:3$ ✔（$\overline{AP}\lt\overline{PB}$，所以 $P$ 在 $A$ 的外側）。<br>
+  17. 假設 $\sqrt2+\sqrt3=r$ 為有理數。$r\gt0$。移項得 $\sqrt3=r-\sqrt2$，兩邊平方：$3=r^2-2r\sqrt2+2$，即 $2r\sqrt2=r^2-1$。因為 $r\ne0$，所以 $\sqrt2=\dfrac{r^2-1}{2r}$ 是有理數，與 $\sqrt2$ 是無理數矛盾。故 $\sqrt2+\sqrt3$ 是無理數。
+</div></details>
+
+<!-- ===================== 九 ===================== -->
+<h2>九、題型整理</h2>
+<p>本課的題目大多可以歸類為以下幾種題型。每種題型都列出判斷的線索與解題步驟，建議對照例題複習。</p>
+
+<div class="box thm">
+  <span class="label">題型一　數系歸屬與有限／循環判別</span>
+  <ol>
+    <li><strong>線索：</strong>題目問「屬於哪個數系」或「是否為有限小數」。</li>
+    <li><strong>步驟：</strong>先把數化簡（如 $\sqrt{16}=4$、$\dfrac{6}{30}=\dfrac15$）；有根號且開不盡 → 考慮無理數；分數 → 約成最簡，看分母的質因數是否只有 $2$、$5$。</li>
+    <li><strong>對應例題：</strong>例題 1、2、3。</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="label">題型二　循環小數化分數</span>
+  <ol>
+    <li><strong>線索：</strong>題目給的是帶有上方橫線的循環小數。</li>
+    <li><strong>步驟：</strong>(a) 設 $x$ 為該數；(b) 判斷是純循環還是混循環；(c) 乘以 $10^k$ 讓循環節「對齊」（$k$ 為不循環的位數加上循環節的位數）；(d) 相減消去無窮多位；(e) 解出 $x$ 並約分。</li>
+    <li><strong>對應例題：</strong>例題 4、5、6。</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="label">題型三　證明無理數（反證法）</span>
+  <ol>
+    <li><strong>線索：</strong>題目要求證明某數是無理數，或「不是有理數」。</li>
+    <li><strong>步驟：</strong>(a) 假設它是有理數，寫成互質的分數 $\dfrac pq$；(b) 平方或移項，整理成 $p^2=t\cdot q^2$ 的形式；(c) 由奇偶性（或質因數）推出 $p,q$ 都是 $t$ 的倍數；(d) 與互質矛盾。</li>
+    <li><strong>捷徑：</strong>若已知某個無理數 $\alpha$，要證 $r\pm\alpha$ 或 $r\alpha$（$r\ne0$ 有理）是無理數，直接用「有理數 $\pm$ 無理數」的性質，不必再反證。</li>
+    <li><strong>對應例題：</strong>例題 7、9、10；課後習題第 13、17 題。</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="label">題型四　根式化簡、有理化與整數部分</span>
+  <ol>
+    <li><strong>線索：</strong>根號中含平方因數，或分母含根號，或要求 $\lfloor\cdot\rfloor$ 型的整數部分。</li>
+    <li><strong>步驟：</strong>(a) 先把根號內的平方因數提出，合併同類方根；(b) 分母有根號時，乘上共軛根式（分子分母同乘）；(c) 求整數部分時，用平方夾擠找出夾住的兩個整數。</li>
+    <li><strong>對應例題：</strong>例題 15、16；課後習題第 5、6、10 題。</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="label">題型五　係數比較（有理部分對應有理部分）</span>
+  <ol>
+    <li><strong>線索：</strong>題目給出「$a+b\sqrt n=\cdots$」，且已知 $a,b$ 為有理數。</li>
+    <li><strong>步驟：</strong>(a) 把等號兩邊都整理成「有理數 $+$ 有理數 $\times\sqrt n$」的形式（展開、化簡）；(b) 比較有理部分與無理部分；(c) 解聯立方程式。</li>
+    <li><strong>注意：</strong>若沒有「$a,b$ 為有理數」的條件，不能比較係數。</li>
+    <li><strong>對應例題：</strong>例題 8；練習題第 5、9 題；課後習題第 14 題。</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="label">題型六　雙重根號與絕對值根式</span>
+  <ol>
+    <li><strong>線索：</strong>根號內有 $\pm2\sqrt{\ \ }$ 的形式，或根號內是平方式。</li>
+    <li><strong>步驟：</strong>(a) 雙重根號：找和為外面的數、積為根號內的數的兩數，化為完全平方；(b) 平方式：先寫成絕對值，依範圍去掉絕對值。</li>
+    <li><strong>對應例題：</strong>例題 17；延伸例題；練習題第 8、10 題；課後習題第 9 題。</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="label">題型七　數線上的距離、中點與分點</span>
+  <ol>
+    <li><strong>線索：</strong>題目給數線上的兩點，問距離、中點，或點 $P$ 的位置。</li>
+    <li><strong>步驟：</strong>(a) 距離 $=|b-a|$；中點 $=\dfrac{a+b}2$；(b) 確認分點是內分還是外分；(c) 內分用 $P=\dfrac{na+mb}{m+n}$，外分用 $P=\dfrac{-na+mb}{m-n}$；(d) 用長度檢查比例是否正確。</li>
+    <li><strong>對應例題：</strong>例題 18、19、20；練習題第 6 題；課後習題第 4、16 題。</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="label">題型八　實數大小比較</span>
+  <ol>
+    <li><strong>線索：</strong>題目問兩個含根號的數哪個較大。</li>
+    <li><strong>步驟：</strong>(a) 先判斷正負；(b) 若是正數且形式為「根號和」，用平方法比較根號部分；(c) 若是「根號差」，用有理化變成「$1$ 除以和」再比較分母；(d) 若含整數係數，移入根號後比較；(e) 負數改用數線或相減法。</li>
+    <li><strong>對應例題：</strong>例題 21、22、23、24；練習題第 7 題；課後習題第 12、15 題。</li>
+  </ol>
+</div>
+
+<h2>十、重點整理</h2>
+<div class="box tip">
+  <span class="label">📌 重點整理</span>
+  <ul>
+    <li><strong>數系：</strong>$\mathbb N\subset\mathbb Z\subset\mathbb Q\subset\mathbb R$；實數 = 有理數（有限或循環小數）+ 無理數（無限不循環小數）。</li>
+    <li><strong>有限小數判別：</strong>最簡分數的分母只含質因數 $2$、$5$。</li>
+    <li><strong>循環小數化分數：</strong>$0.\overline{36}=\dfrac{36}{99}$；$1.2\overline3=\dfrac{123-12}{90}$。</li>
+    <li><strong>$\sqrt2$ 是無理數：</strong>反證法，推出 $p,q$ 都是偶數的矛盾。</li>
+    <li><strong>係數比較：</strong>$a,b,c,d\in\mathbb Q$，$a+b\sqrt2=c+d\sqrt2\Rightarrow a=c,\ b=d$。</li>
+    <li><strong>根式：</strong>$\sqrt a\sqrt b=\sqrt{ab}$，$\sqrt{x^2}=|x|$；有理化用共軛根式；$\sqrt{(a+b)\pm2\sqrt{ab}}=\sqrt a\pm\sqrt b\ (a\gt b)$。</li>
+    <li><strong>數線：</strong>實數與數線上的點一一對應；距離 $|b-a|$，中點 $\dfrac{a+b}2$，內分點 $\dfrac{na+mb}{m+n}$。</li>
+    <li><strong>比大小：</strong>相減、平方（限非負）、移入根號、有理化。</li>
+  </ul>
+  下一課〈絕對值與不等式〉，我們要把「數線上的距離 $|b-a|$」發揮到極致：用距離的觀點解絕對值方程式與不等式，並學習算幾不等式。
+</div>
+
+<footer class="lesson">
+  <a href="lesson_1_集合與邏輯.html">← 上一課：集合與邏輯</a>
+  <a href="lesson_3_絕對值與不等式.html">下一課：絕對值與不等式 →</a>
+</footer>
+</div>
+</body>
+</html>

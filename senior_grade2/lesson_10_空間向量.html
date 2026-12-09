@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中二年級（數A）｜第 10 課 空間向量</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">高中二年級（數A）</a> › 第 10 課</nav>
+
+<header class="lesson">
+  <div class="tag">高中二年級（數A）・第 10 課</div>
+  <h1>空間向量</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>熟悉空間坐標系，能求空間中兩點距離、點在坐標軸與坐標平面上的投影與對稱點。</li>
+    <li>能用坐標表示空間向量，並做加減、係數積、長度、單位向量與平行的判斷。</li>
+    <li>能用分點公式求內分點、重心，並判斷三點共線。</li>
+    <li>能用坐標計算空間向量的內積，求夾角、判斷垂直、求正射影與三角形面積。</li>
+    <li>會用柯西不等式處理三個變數的最大最小值問題。</li>
+    <li>（延伸）認識外積與三階行列式，能求法向量、平行六面體與四面體體積。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li><strong>第 7 課 平面向量</strong>：$\overrightarrow{AB}=(x_2-x_1,\,y_2-y_1)$；$|\vec a|=\sqrt{a_1^2+a_2^2}$；$\vec a\parallel\vec b \iff \vec a=t\vec b$；分點公式 $P=\dfrac{nA+mB}{m+n}$（$\overline{AP}:\overline{PB}=m:n$）。</li>
+    <li><strong>第 8 課 向量的內積</strong>：$\vec a\cdot\vec b=|\vec a||\vec b|\cos\theta=a_1b_1+a_2b_2$；$\vec a\perp\vec b\iff\vec a\cdot\vec b=0$；正射影 $\dfrac{\vec a\cdot\vec b}{|\vec b|^2}\vec b$；$\triangle$ 面積 $=\tfrac12\sqrt{|\vec a|^2|\vec b|^2-(\vec a\cdot\vec b)^2}$。</li>
+    <li><strong>第 9 課 空間概念</strong>：直線與平面垂直、三垂線定理、二面角；空間中兩直線可能平行、相交或歪斜。</li>
+    <li><strong>第 2 課 餘弦定理</strong>：$c^2=a^2+b^2-2ab\cos C$（用來推導內積的坐標公式）。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 這一課在學什麼、為什麼要學</span>
+  <p>第 9 課我們用「看圖、找垂直」的方式處理空間問題，常常需要靈光一閃畫出輔助線。這一課要把平面向量的工具<strong>原封不動搬到三維</strong>：只要多一個坐標 $z$，距離、分點、內積、夾角、投影的公式幾乎長得一模一樣。這樣一來，許多空間幾何題就變成「代公式、算數字」，不必再靠直覺找輔助線。</p>
+  <p>學會空間向量之後，下一課就能用「法向量」寫出平面方程式、用「方向向量」寫出直線方程式，把空間幾何完全代數化。</p>
+</div>
+
+<h2>一、空間坐標系與兩點距離</h2>
+<p>在平面上我們用兩條互相垂直的數線（$x$ 軸、$y$ 軸）定位一個點。空間多了「高度」，所以再加一條同時垂直於這兩條軸的 $z$ 軸，就能用三個數 $(x,y,z)$ 標出任何一點。</p>
+
+<div class="box def">
+  <span class="label">定義　空間坐標系</span>
+  <ul>
+    <li>過原點 $O$ 取三條兩兩垂直的數線，稱為 $x$ 軸、$y$ 軸、$z$ 軸。採用<strong>右手系</strong>：右手四指由 $x$ 軸正向彎向 $y$ 軸正向時，大拇指所指為 $z$ 軸正向。</li>
+    <li>任兩軸決定一個<strong>坐標平面</strong>：$xy$ 平面（$z=0$）、$yz$ 平面（$x=0$）、$xz$ 平面（$y=0$）。三個坐標平面把空間分成 8 個<strong>卦限</strong>。</li>
+    <li>過點 $P$ 作三個分別垂直三軸的平面，與 $x,y,z$ 軸交於 $a,b,c$，則 $P$ 的坐標為 $(a,b,c)$。</li>
+  </ul>
+</div>
+
+<svg width="420" height="250" viewBox="0 0 420 250" role="img" aria-label="空間坐標系示意圖：點 P(2,3,4) 與它在 xy 平面上的投影 Q(2,3,0)，以及它所形成的長方體">
+  <g stroke="#1f2933" stroke-width="1.6" fill="none">
+    <line x1="200" y1="170" x2="370" y2="170"/>
+    <line x1="200" y1="170" x2="200" y2="20"/>
+    <line x1="200" y1="170" x2="110" y2="237"/>
+  </g>
+  <polygon points="370,170 360,165 360,175" fill="#1f2933"/>
+  <polygon points="200,20 195,30 205,30" fill="#1f2933"/>
+  <polygon points="110,237 115,227 121,233" fill="#1f2933"/>
+  <g font-size="14" fill="#1f2933">
+    <text x="374" y="175">y</text><text x="206" y="22">z</text><text x="96" y="242">x</text>
+    <text x="186" y="168">O</text>
+  </g>
+  <g stroke="#2f5d8a" stroke-width="1.2" stroke-dasharray="4 3" fill="none">
+    <line x1="160" y1="200" x2="280" y2="200"/>
+    <line x1="320" y1="170" x2="280" y2="200"/>
+    <line x1="280" y1="200" x2="280" y2="80"/>
+    <line x1="160" y1="200" x2="160" y2="80"/>
+    <line x1="320" y1="170" x2="320" y2="50"/>
+    <line x1="160" y1="80" x2="280" y2="80"/>
+    <line x1="320" y1="50" x2="280" y2="80"/>
+    <line x1="160" y1="80" x2="200" y2="50"/>
+    <line x1="200" y1="50" x2="320" y2="50"/>
+  </g>
+  <circle cx="280" cy="80" r="4" fill="#c0392b"/>
+  <circle cx="280" cy="200" r="4" fill="#2f5d8a"/>
+  <g font-size="13">
+    <text x="286" y="76" fill="#c0392b">P(2,3,4)</text>
+    <text x="286" y="215" fill="#2f5d8a">Q(2,3,0)</text>
+    <text x="130" y="212" fill="#1f2933">(2,0,0)</text>
+    <text x="324" y="185" fill="#1f2933">(0,3,0)</text>
+    <text x="206" y="46" fill="#1f2933">(0,0,4)</text>
+  </g>
+</svg>
+<p>上圖中，從原點沿 $x$ 軸走 2、沿 $y$ 方向走 3、再往上走 4，就到達 $P(2,3,4)$；$P$ 正下方的 $Q(2,3,0)$ 是 $P$ 在 $xy$ 平面上的<strong>投影點</strong>。</p>
+
+<div class="box thm">
+  <span class="label">公式　投影點、對稱點與兩點距離</span>
+  設 $P(a,b,c)$：
+  <ul>
+    <li>在 $xy$ 平面的投影點 $(a,b,0)$；在 $x$ 軸的投影點 $(a,0,0)$（其餘類推：「不在的坐標變 0」）。</li>
+    <li>對 $xy$ 平面的對稱點 $(a,b,-c)$；對 $x$ 軸的對稱點 $(a,-b,-c)$；對原點的對稱點 $(-a,-b,-c)$（「不在的坐標變號」）。</li>
+    <li>$P$ 到 $xy$ 平面的距離 $|c|$；到 $z$ 軸的距離 $\sqrt{a^2+b^2}$；到原點的距離 $\sqrt{a^2+b^2+c^2}$。</li>
+  </ul>
+  兩點 $A(x_1,y_1,z_1)$、$B(x_2,y_2,z_2)$ 的距離：
+  $$\overline{AB}=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}$$
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　距離公式就是用兩次畢氏定理</span>
+  以上圖為例求 $\overline{OP}$。先在 $xy$ 平面上看：$\overline{OQ}^2=2^2+3^2$（第一次畢氏定理）。再看 $\triangle OQP$：$\overline{PQ}$ 垂直 $xy$ 平面，所以垂直平面上的 $\overline{OQ}$，$\angle OQP=90^\circ$，於是
+  $$\overline{OP}^2=\overline{OQ}^2+\overline{PQ}^2=2^2+3^2+4^2=29$$
+  （第二次畢氏定理）。一般兩點時，把 $A$ 平移到原點，三個方向的差分別是 $x_2-x_1$、$y_2-y_1$、$z_2-z_1$，同理得到公式。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基本）</span>
+  已知 $P(2,-3,4)$。求：(1) $P$ 在 $xy$ 平面與 $x$ 軸上的投影點；(2) $P$ 對 $xy$ 平面、對原點的對稱點；(3) $P$ 到 $z$ 軸與到 $xy$ 平面的距離。
+  <details><summary>看詳解</summary><div>
+    看到「投影」想到「不在的坐標變 0」；看到「對稱」想到「不在的坐標變號」。<br>
+    (1) 投影到 $xy$ 平面：$z$ 變 0，得 $(2,-3,0)$；投影到 $x$ 軸：$y,z$ 都變 0，得 $(2,0,0)$。<br>
+    (2) 對 $xy$ 平面對稱：只有 $z$ 變號，得 $(2,-3,-4)$；對原點對稱：三個都變號，得 $(-2,3,-4)$。<br>
+    (3) $P$ 到 $z$ 軸的垂足是 $(0,0,4)$（同高度），距離 $=\sqrt{2^2+(-3)^2}=\sqrt{13}$；到 $xy$ 平面的距離就是高度的絕對值 $|4|=4$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（基本）</span>
+  求 $A(1,2,3)$ 與 $B(4,-2,15)$ 的距離。
+  <details><summary>看詳解</summary><div>
+    三個坐標差分別為 $4-1=3$、$-2-2=-4$、$15-3=12$。<br>
+    $\overline{AB}=\sqrt{3^2+(-4)^2+12^2}=\sqrt{9+16+144}=\sqrt{169}=13$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（進階）</span>
+  在 $x$ 軸上找一點 $P$，使 $P$ 到 $A(1,2,3)$ 與 $B(3,-1,2)$ 的距離相等。
+  <details><summary>看詳解</summary><div>
+    「在 $x$ 軸上」→ 設 $P(x,0,0)$，只剩一個未知數。<br>
+    $\overline{PA}^2=\overline{PB}^2$（用平方避免根號）：
+    $$(x-1)^2+2^2+3^2=(x-3)^2+(-1)^2+2^2$$
+    $$x^2-2x+14=x^2-6x+14\ \Rightarrow\ 4x=0\ \Rightarrow\ x=0$$
+    所以 $P(0,0,0)$。驗算：$\overline{PA}=\sqrt{14}$，$\overline{PB}=\sqrt{9+1+4}=\sqrt{14}$。
+  </div></details>
+</div>
+
+<h2>二、空間向量的坐標表示與運算</h2>
+<p>平面向量 $\overrightarrow{AB}$ 用「終點減始點」得到兩個分量；空間中完全一樣，只是多了第三個分量。所有運算都是「分量各自運算」。</p>
+
+<div class="box def">
+  <span class="label">定義　空間向量的坐標</span>
+  <ul>
+    <li>$A(x_1,y_1,z_1)$、$B(x_2,y_2,z_2)$，則 $\overrightarrow{AB}=(x_2-x_1,\ y_2-y_1,\ z_2-z_1)$（終點減始點）。</li>
+    <li>若 $\vec a=(a_1,a_2,a_3)$，長度 $|\vec a|=\sqrt{a_1^2+a_2^2+a_3^2}$。</li>
+    <li>令 $\vec i=(1,0,0)$、$\vec j=(0,1,0)$、$\vec k=(0,0,1)$，則 $\vec a=a_1\vec i+a_2\vec j+a_3\vec k$。</li>
+    <li>兩向量相等 $\iff$ 三個分量分別相等（與始點位置無關）。</li>
+  </ul>
+</div>
+
+<div class="box thm">
+  <span class="label">性質　向量運算</span>
+  設 $\vec a=(a_1,a_2,a_3)$、$\vec b=(b_1,b_2,b_3)$，$t$ 為實數：
+  <ul>
+    <li>$\vec a\pm\vec b=(a_1\pm b_1,\ a_2\pm b_2,\ a_3\pm b_3)$，$t\vec a=(ta_1,ta_2,ta_3)$。</li>
+    <li>$|t\vec a|=|t|\,|\vec a|$；與 $\vec a$ 同向的單位向量為 $\dfrac{\vec a}{|\vec a|}$，反向的為 $-\dfrac{\vec a}{|\vec a|}$。</li>
+    <li>$\vec a\parallel\vec b$（$\vec b\ne\vec 0$）$\iff$ 存在實數 $t$ 使 $\vec a=t\vec b$；當 $b_1b_2b_3\ne 0$ 時可寫成 $\dfrac{a_1}{b_1}=\dfrac{a_2}{b_2}=\dfrac{a_3}{b_3}$。</li>
+    <li>三點 $A,B,C$ 共線 $\iff\overrightarrow{AB}\parallel\overrightarrow{AC}$。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　分量相加就是向量相加</span>
+  $\vec a+\vec b=(a_1\vec i+a_2\vec j+a_3\vec k)+(b_1\vec i+b_2\vec j+b_3\vec k)=(a_1+b_1)\vec i+(a_2+b_2)\vec j+(a_3+b_3)\vec k$，只用到向量加法的交換律、結合律與分配律，這些在平面上成立的規則在空間照樣成立。因此「空間向量 = 平面向量多一個分量」。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（基本）</span>
+  已知 $A(1,-2,3)$、$B(3,1,-3)$。求 $\overrightarrow{AB}$、$|\overrightarrow{AB}|$，以及與 $\overrightarrow{AB}$ 同方向的單位向量。
+  <details><summary>看詳解</summary><div>
+    終點減始點：$\overrightarrow{AB}=(3-1,\ 1-(-2),\ -3-3)=(2,3,-6)$。<br>
+    $|\overrightarrow{AB}|=\sqrt{4+9+36}=\sqrt{49}=7$。<br>
+    單位向量 $=\dfrac{1}{7}(2,3,-6)=\left(\dfrac27,\dfrac37,-\dfrac67\right)$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（基本）</span>
+  $\vec a=(1,2,-1)$、$\vec b=(3,-1,2)$。求 $2\vec a-3\vec b$ 與 $|\vec a+\vec b|$。
+  <details><summary>看詳解</summary><div>
+    $2\vec a=(2,4,-2)$，$3\vec b=(9,-3,6)$，$2\vec a-3\vec b=(2-9,\ 4+3,\ -2-6)=(-7,7,-8)$。<br>
+    $\vec a+\vec b=(4,1,1)$，$|\vec a+\vec b|=\sqrt{16+1+1}=\sqrt{18}=3\sqrt2$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（進階）</span>
+  平行四邊形 $ABCD$ 中，$A(1,0,2)$、$B(3,1,-1)$、$C(4,3,0)$，求 $D$。又若 $\vec a=(2,-1,3)$ 與 $\vec b=(x,2,y)$ 平行，求 $x,y$。
+  <details><summary>看詳解</summary><div>
+    (1) 平行四邊形 $ABCD$（頂點依序）→ 對邊向量相等：$\overrightarrow{AD}=\overrightarrow{BC}$。<br>
+    $\overrightarrow{BC}=(1,2,1)$，所以 $D=A+(1,2,1)=(2,2,3)$。<br>
+    （另解：對角線互相平分，$A+C=B+D$，$D=A+C-B=(2,2,3)$。）<br>
+    (2) 平行 → $\vec b=t\vec a$。看已知的第二分量：$2=t\cdot(-1)$，得 $t=-2$。<br>
+    所以 $x=-2\cdot 2=-4$，$y=-2\cdot 3=-6$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（進階）</span>
+  設 $\vec u=(1,1,0)$、$\vec v=(0,1,1)$、$\vec w=(1,0,1)$，將 $\vec c=(4,1,-1)$ 寫成 $x\vec u+y\vec v+z\vec w$。
+  <details><summary>看詳解</summary><div>
+    比較三個分量得聯立方程：$x+z=4$、$x+y=1$、$y+z=-1$。<br>
+    看到三式「輪流缺一個」，先全部相加：$2(x+y+z)=4$，$x+y+z=2$。<br>
+    再分別相減：$y=2-4=-2$，$z=2-1=1$，$x=2-(-1)=3$。<br>
+    驗算：$3(1,1,0)-2(0,1,1)+(1,0,1)=(4,1,-1)$。所以 $\vec c=3\vec u-2\vec v+\vec w$。<br>
+    這說明：三個「不共平面」的向量可以組合出空間中任何向量（就像平面上兩個不平行的向量可以組合出任何平面向量）。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>始點終點寫反</strong>：$\overrightarrow{AB}$ 是 $B-A$，不是 $A-B$。寫反會得到 $\overrightarrow{BA}=-\overrightarrow{AB}$，方向相反。</li>
+    <li><strong>用比例式判斷平行時分母為 0</strong>：例如 $(2,0,4)\parallel(1,0,2)$，不能寫 $\frac{2}{1}=\frac00=\frac42$。正確做法是用 $\vec a=t\vec b$ 逐分量檢查：$t=2$ 時三個分量都成立，所以平行。</li>
+    <li><strong>長度忘了開根號或把負號平方錯</strong>：$|(2,3,-6)|=\sqrt{4+9+36}$，不是 $\sqrt{4+9-36}$。</li>
+  </ul>
+</div>
+
+<h2>三、分點公式、重心與共線</h2>
+<div class="box thm">
+  <span class="label">公式　分點公式與重心</span>
+  <ul>
+    <li>$P$ 在 $\overline{AB}$ 上且 $\overline{AP}:\overline{PB}=m:n$，則 $P=\dfrac{n\,A+m\,B}{m+n}$（交叉相乘：靠近誰，誰的權重大）。中點 $M=\dfrac{A+B}{2}$。</li>
+    <li>$\triangle ABC$ 的重心 $G=\dfrac{A+B+C}{3}$。</li>
+    <li>四面體 $ABCD$ 的重心 $G=\dfrac{A+B+C+D}{4}$。</li>
+  </ul>
+  （這裡把點的坐標當作向量相加，例如 $A+B=(x_1+x_2,\,y_1+y_2,\,z_1+z_2)$。）
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　分點公式</span>
+  $P$ 在 $\overline{AB}$ 上且 $\overline{AP}=\dfrac{m}{m+n}\overline{AB}$，所以
+  $$\overrightarrow{OP}=\overrightarrow{OA}+\frac{m}{m+n}\overrightarrow{AB}=\overrightarrow{OA}+\frac{m}{m+n}(\overrightarrow{OB}-\overrightarrow{OA})=\frac{n}{m+n}\overrightarrow{OA}+\frac{m}{m+n}\overrightarrow{OB}$$
+  推導過程完全沒用到「維度」，所以平面、空間都成立。重心在中線上、把中線分成 $2:1$：$G=\dfrac{1\cdot A+2\cdot M_{BC}}{3}=\dfrac{A+(B+C)}{3}$。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（基本）</span>
+  $A(1,2,-3)$、$B(7,-4,6)$。(1) 求 $\overline{AB}$ 上一點 $P$ 使 $\overline{AP}:\overline{PB}=1:2$；(2) 求 $\triangle ABC$ 的重心，其中 $C(1,5,0)$。
+  <details><summary>看詳解</summary><div>
+    (1) $m:n=1:2$，$P=\dfrac{2A+1\cdot B}{3}=\dfrac{(2,4,-6)+(7,-4,6)}{3}=\dfrac{(9,0,0)}{3}=(3,0,0)$。<br>
+    想法檢查：$P$ 離 $A$ 較近，所以 $A$ 的權重 2 比較大，合理。<br>
+    (2) $G=\dfrac{(1+7+1,\ 2-4+5,\ -3+6+0)}{3}=\dfrac{(9,3,3)}{3}=(3,1,1)$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（進階）</span>
+  (1) 若 $A(1,2,3)$、$B(3,5,4)$、$C(7,11,t)$ 三點共線，求 $t$。<br>
+  (2) 求直線 $AB$ 與 $xy$ 平面的交點，其中 $A(1,2,3)$、$B(3,-1,-3)$，並說明此交點分 $\overline{AB}$ 的比。
+  <details><summary>看詳解</summary><div>
+    (1) 共線 $\iff\overrightarrow{AC}=k\overrightarrow{AB}$。$\overrightarrow{AB}=(2,3,1)$，$\overrightarrow{AC}=(6,9,t-3)$。由前兩分量 $k=3$，所以 $t-3=3$，$t=6$。<br>
+    (2) 直線上的點可寫成 $A+s\overrightarrow{AB}=(1+2s,\ 2-3s,\ 3-6s)$。在 $xy$ 平面上 → $z=0$：$3-6s=0$，$s=\tfrac12$。<br>
+    交點 $(2,\tfrac12,0)$。$s=\tfrac12$ 表示交點恰為中點，分 $\overline{AB}$ 為 $1:1$。<br>
+    另一個想法：$A$ 的高度 $3$、$B$ 的高度 $-3$，到 $xy$ 平面的距離比 $3:3$，所以交點把 $\overline{AB}$ 分成 $1:1$。
+  </div></details>
+</div>
+
+<h2>四、空間向量的內積</h2>
+<p>內積的定義 $\vec a\cdot\vec b=|\vec a||\vec b|\cos\theta$ 本來就不依賴坐標，所以空間中照樣可以用。重點是：有了坐標，要怎麼<strong>直接算</strong>？</p>
+
+<div class="box def">
+  <span class="label">定義　內積與夾角</span>
+  兩非零向量 $\vec a,\vec b$ 的夾角 $\theta$（$0^\circ\le\theta\le180^\circ$），定義 $\vec a\cdot\vec b=|\vec a||\vec b|\cos\theta$。若有一個是零向量，規定內積為 $0$。
+</div>
+
+<div class="box thm">
+  <span class="label">公式　內積的坐標計算</span>
+  $\vec a=(a_1,a_2,a_3)$、$\vec b=(b_1,b_2,b_3)$：
+  $$\vec a\cdot\vec b=a_1b_1+a_2b_2+a_3b_3,\qquad \cos\theta=\frac{\vec a\cdot\vec b}{|\vec a||\vec b|}$$
+  <ul>
+    <li>$\vec a\perp\vec b\iff\vec a\cdot\vec b=0$；$\vec a\cdot\vec a=|\vec a|^2$。</li>
+    <li>交換律、分配律成立；$|\vec a+\vec b|^2=|\vec a|^2+2\vec a\cdot\vec b+|\vec b|^2$。</li>
+    <li>$\vec a$ 在 $\vec b$ 上的正射影 $=\dfrac{\vec a\cdot\vec b}{|\vec b|^2}\vec b$，正射影長 $=\dfrac{|\vec a\cdot\vec b|}{|\vec b|}$。</li>
+    <li>由 $\vec a,\vec b$ 張成的三角形面積 $=\dfrac12\sqrt{|\vec a|^2|\vec b|^2-(\vec a\cdot\vec b)^2}$。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　坐標公式由餘弦定理而來</span>
+  把 $\vec a,\vec b$ 畫成 $\overrightarrow{OA},\overrightarrow{OB}$，則 $\overrightarrow{BA}=\vec a-\vec b$。在 $\triangle OAB$ 用餘弦定理：
+  $$|\vec a-\vec b|^2=|\vec a|^2+|\vec b|^2-2|\vec a||\vec b|\cos\theta$$
+  左邊展開成坐標：$(a_1-b_1)^2+(a_2-b_2)^2+(a_3-b_3)^2=|\vec a|^2+|\vec b|^2-2(a_1b_1+a_2b_2+a_3b_3)$。<br>
+  比較兩式，得 $|\vec a||\vec b|\cos\theta=a_1b_1+a_2b_2+a_3b_3$。和第 8 課的平面推導一模一樣，只是多了一項。
+</div>
+
+<svg width="400" height="190" viewBox="0 0 400 190" role="img" aria-label="正射影示意圖：向量 a 從 O 指向 A，向量 b 沿水平方向，A 到 b 所在直線的垂足為 H，向量 OH 是 a 在 b 上的正射影">
+  <line x1="40" y1="160" x2="360" y2="160" stroke="#1f2933" stroke-width="2"/>
+  <polygon points="360,160 350,155 350,165" fill="#1f2933"/>
+  <line x1="40" y1="160" x2="220" y2="40" stroke="#2f5d8a" stroke-width="2"/>
+  <polygon points="220,40 207,43 213,52" fill="#2f5d8a"/>
+  <line x1="220" y1="40" x2="220" y2="160" stroke="#888" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <polyline points="208,160 208,148 220,148" fill="none" stroke="#888"/>
+  <line x1="40" y1="160" x2="220" y2="160" stroke="#c0392b" stroke-width="4" opacity="0.6"/>
+  <g font-size="14">
+    <text x="24" y="176" fill="#1f2933">O</text>
+    <text x="226" y="40" fill="#2f5d8a">A</text>
+    <text x="110" y="92" fill="#2f5d8a">a</text>
+    <text x="340" y="180" fill="#1f2933">b 的方向</text>
+    <text x="224" y="178" fill="#1f2933">H</text>
+    <text x="90" y="180" fill="#c0392b">正射影 OH</text>
+    <text x="84" y="153" fill="#1f2933">θ</text>
+  </g>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 10（基本）</span>
+  (1) 求 $\vec a=(1,0,1)$ 與 $\vec b=(0,1,1)$ 的夾角。(2) 若 $(1,t,2)\perp(3,-1,t)$，求 $t$。
+  <details><summary>看詳解</summary><div>
+    (1) $\vec a\cdot\vec b=0+0+1=1$，$|\vec a|=|\vec b|=\sqrt2$，$\cos\theta=\dfrac{1}{2}$，$\theta=60^\circ$。<br>
+    （幾何意義：這是正方體兩個相鄰面上的面對角線，和另一條面對角線圍成正三角形，所以夾 $60^\circ$。）<br>
+    (2) 垂直 → 內積為 0：$3-t+2t=0$，$t=-3$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（進階）</span>
+  $\vec a=(3,1,2)$、$\vec b=(1,2,2)$。(1) 求 $\vec a$ 在 $\vec b$ 上的正射影；(2) 將 $\vec a$ 分解成「平行 $\vec b$」與「垂直 $\vec b$」兩部分。
+  <details><summary>看詳解</summary><div>
+    (1) $\vec a\cdot\vec b=3+2+4=9$，$|\vec b|^2=1+4+4=9$，正射影 $=\dfrac99(1,2,2)=(1,2,2)$，正射影長 $=\dfrac{9}{3}=3$。<br>
+    (2) 平行部分就是正射影 $(1,2,2)$；垂直部分 $=\vec a-(1,2,2)=(2,-1,0)$。<br>
+    驗算：$(2,-1,0)\cdot(1,2,2)=2-2+0=0$，確實垂直。<br>
+    延伸意義：若 $\vec a=\overrightarrow{OP}$，則 $P$ 到「過 $O$ 且方向為 $\vec b$ 的直線」的距離就是垂直部分的長 $\sqrt{4+1}=\sqrt5$。下一課求點到直線的距離會用到這個想法。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（進階）</span>
+  $A(1,0,0)$、$B(0,2,0)$、$C(0,0,3)$，求 $\triangle ABC$ 的面積與 $\cos\angle BAC$。
+  <details><summary>看詳解</summary><div>
+    以 $A$ 為共同始點：$\overrightarrow{AB}=(-1,2,0)$、$\overrightarrow{AC}=(-1,0,3)$。<br>
+    $|\overrightarrow{AB}|^2=5$，$|\overrightarrow{AC}|^2=10$，$\overrightarrow{AB}\cdot\overrightarrow{AC}=1+0+0=1$。<br>
+    $\cos\angle BAC=\dfrac{1}{\sqrt5\sqrt{10}}=\dfrac{1}{5\sqrt2}=\dfrac{\sqrt2}{10}$。<br>
+    面積 $=\dfrac12\sqrt{5\cdot10-1^2}=\dfrac12\sqrt{49}=\dfrac72$。
+  </div></details>
+</div>
+
+<div class="box thm">
+  <span class="label">性質　方向餘弦</span>
+  非零向量 $\vec a$ 與 $x,y,z$ 軸正向的夾角 $\alpha,\beta,\gamma$ 稱為方向角，$\cos\alpha=\dfrac{a_1}{|\vec a|}$、$\cos\beta=\dfrac{a_2}{|\vec a|}$、$\cos\gamma=\dfrac{a_3}{|\vec a|}$，且 $\cos^2\alpha+\cos^2\beta+\cos^2\gamma=1$。<br>
+  （理由：$\vec a\cdot\vec i=a_1=|\vec a|\cos\alpha$；而單位向量 $\frac{\vec a}{|\vec a|}=(\cos\alpha,\cos\beta,\cos\gamma)$ 長度為 1。）
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（基本）</span>
+  求 $\vec a=(1,1,\sqrt2)$ 的方向角。
+  <details><summary>看詳解</summary><div>
+    $|\vec a|=\sqrt{1+1+2}=2$。$\cos\alpha=\cos\beta=\dfrac12$，$\cos\gamma=\dfrac{\sqrt2}{2}$。<br>
+    所以 $\alpha=\beta=60^\circ$，$\gamma=45^\circ$。驗算 $\tfrac14+\tfrac14+\tfrac12=1$。
+  </div></details>
+</div>
+
+<div class="box thm">
+  <span class="label">定理　柯西不等式（三元）</span>
+  $(a_1^2+a_2^2+a_3^2)(b_1^2+b_2^2+b_3^2)\ge(a_1b_1+a_2b_2+a_3b_3)^2$，等號成立 $\iff(a_1,a_2,a_3)\parallel(b_1,b_2,b_3)$（含有零向量時也算）。
+</div>
+<div class="box why">
+  <span class="label">為什麼　柯西不等式就是 $|\cos\theta|\le1$</span>
+  $(\vec a\cdot\vec b)^2=|\vec a|^2|\vec b|^2\cos^2\theta\le|\vec a|^2|\vec b|^2$，寫成坐標就是柯西不等式；等號 $\iff\cos\theta=\pm1\iff$ 兩向量平行。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14（進階）</span>
+  實數 $x,y,z$ 滿足 $x^2+y^2+z^2=4$，求 $x+2y+2z$ 的最大值與此時的 $(x,y,z)$。
+  <details><summary>看詳解</summary><div>
+    看到「平方和固定、求一次式極值」→ 想到柯西不等式，把一次式的係數當成另一個向量 $(1,2,2)$。<br>
+    $(x^2+y^2+z^2)(1^2+2^2+2^2)\ge(x+2y+2z)^2$，即 $4\cdot9\ge(x+2y+2z)^2$，所以 $-6\le x+2y+2z\le6$。<br>
+    等號成立時 $(x,y,z)=t(1,2,2)$，代入 $x+2y+2z=6$：$9t=6$，$t=\tfrac23$。<br>
+    最大值 $6$，此時 $(x,y,z)=\left(\tfrac23,\tfrac43,\tfrac43\right)$（驗算平方和 $\tfrac{4+16+16}{9}=4$）。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>內積結果寫成向量</strong>：$\vec a\cdot\vec b$ 是一個<em>數</em>，例如 $(1,2,3)\cdot(4,5,6)=32$，不是 $(4,10,18)$。</li>
+    <li><strong>「正射影」與「正射影長」混淆</strong>：正射影是向量 $\frac{\vec a\cdot\vec b}{|\vec b|^2}\vec b$，分母是 $|\vec b|^2$；正射影長是數 $\frac{|\vec a\cdot\vec b|}{|\vec b|}$，分母是 $|\vec b|$。</li>
+    <li><strong>求三角形內角時向量方向選錯</strong>：求 $\angle A$ 要用 $\overrightarrow{AB}$、$\overrightarrow{AC}$（都從 $A$ 出發）。若用 $\overrightarrow{BA}$、$\overrightarrow{AC}$，算出的是 $180^\circ-\angle A$。</li>
+    <li><strong>以為可以「約掉」向量</strong>：由 $\vec a\cdot\vec b=\vec a\cdot\vec c$ 不能推出 $\vec b=\vec c$，只能得到 $\vec a\perp(\vec b-\vec c)$。</li>
+  </ul>
+</div>
+
+<h2>五、延伸：外積與法向量</h2>
+<p>在空間中常常需要一個「同時垂直兩個已知向量」的向量（下一課的平面法向量就是這樣）。用內積解聯立方程可以找到，但有一個直接的公式：外積。</p>
+
+<div class="box ext">
+  <span class="label">延伸　外積（數甲內容，數A 可選讀）</span>
+  <p>設 $\vec a=(a_1,a_2,a_3)$、$\vec b=(b_1,b_2,b_3)$，定義</p>
+  $$\vec a\times\vec b=\left(\begin{vmatrix}a_2&a_3\\b_2&b_3\end{vmatrix},\ \begin{vmatrix}a_3&a_1\\b_3&b_1\end{vmatrix},\ \begin{vmatrix}a_1&a_2\\b_1&b_2\end{vmatrix}\right)=(a_2b_3-a_3b_2,\ a_3b_1-a_1b_3,\ a_1b_2-a_2b_1)$$
+  <p>記法：把兩向量上下寫兩遍，「去掉第一行算第一個、去掉第二行時改從第三行開始、去掉第三行算第三個」，每個都是二階行列式（左上乘右下減右上乘左下）。</p>
+  <ul>
+    <li>$\vec a\times\vec b$ 同時垂直 $\vec a$ 與 $\vec b$，方向依右手定則（四指由 $\vec a$ 彎向 $\vec b$，拇指方向）。</li>
+    <li>$|\vec a\times\vec b|=|\vec a||\vec b|\sin\theta$ = 以 $\vec a,\vec b$ 為鄰邊的平行四邊形面積。</li>
+    <li>$\vec b\times\vec a=-\vec a\times\vec b$（不滿足交換律）；$\vec a\parallel\vec b\iff\vec a\times\vec b=\vec 0$。</li>
+  </ul>
+  <p><strong>為什麼垂直？</strong>直接驗算：$\vec a\cdot(\vec a\times\vec b)=a_1(a_2b_3-a_3b_2)+a_2(a_3b_1-a_1b_3)+a_3(a_1b_2-a_2b_1)=0$，六項兩兩抵消。<br>
+  <strong>為什麼長度是面積？</strong>可驗證恆等式 $|\vec a\times\vec b|^2=|\vec a|^2|\vec b|^2-(\vec a\cdot\vec b)^2=|\vec a|^2|\vec b|^2\sin^2\theta$（拉格朗日恆等式）。</p>
+
+  <svg width="400" height="200" viewBox="0 0 400 200" role="img" aria-label="外積示意圖：向量 a 與 b 張成平行四邊形，a 叉 b 垂直此平行四邊形向上">
+    <polygon points="120,170 300,170 370,120 190,120" fill="#dbe8f4" stroke="#2f5d8a" stroke-width="1.5"/>
+    <line x1="120" y1="170" x2="300" y2="170" stroke="#2f5d8a" stroke-width="2.5"/>
+    <polygon points="300,170 290,165 290,175" fill="#2f5d8a"/>
+    <line x1="120" y1="170" x2="190" y2="120" stroke="#3c8c74" stroke-width="2.5"/>
+    <polygon points="190,120 178,123 184,131" fill="#3c8c74"/>
+    <line x1="120" y1="170" x2="120" y2="30" stroke="#c0392b" stroke-width="2.5"/>
+    <polygon points="120,30 115,42 125,42" fill="#c0392b"/>
+    <g font-size="14">
+      <text x="210" y="190" fill="#2f5d8a">a</text>
+      <text x="140" y="135" fill="#3c8c74">b</text>
+      <text x="128" y="45" fill="#c0392b">a × b</text>
+      <text x="212" y="152" fill="#1f2933">面積 = |a × b|</text>
+    </g>
+  </svg>
+
+  <p><strong>例 A</strong>　用外積重算例題 12 的面積：$\overrightarrow{AB}=(-1,2,0)$、$\overrightarrow{AC}=(-1,0,3)$。</p>
+  <details><summary>看詳解</summary><div>
+    第一分量：$2\cdot3-0\cdot0=6$；第二分量：$0\cdot(-1)-(-1)\cdot3=3$；第三分量：$(-1)\cdot0-2\cdot(-1)=2$。<br>
+    $\overrightarrow{AB}\times\overrightarrow{AC}=(6,3,2)$，長度 $\sqrt{36+9+4}=7$，三角形面積 $=\tfrac72$，與例題 12 相同。<br>
+    檢查垂直：$(6,3,2)\cdot(-1,2,0)=-6+6=0$，$(6,3,2)\cdot(-1,0,3)=-6+6=0$。
+  </div></details>
+  <p><strong>例 B</strong>　求一個同時垂直 $(1,1,0)$ 與 $(0,1,1)$ 的單位向量。</p>
+  <details><summary>看詳解</summary><div>
+    $(1,1,0)\times(0,1,1)=(1\cdot1-0\cdot1,\ 0\cdot0-1\cdot1,\ 1\cdot1-1\cdot0)=(1,-1,1)$，長度 $\sqrt3$。<br>
+    單位向量 $\pm\dfrac{1}{\sqrt3}(1,-1,1)$（兩個方向都對）。<br>
+    不用外積的做法：設 $(a,b,c)$，$a+b=0$、$b+c=0$，得 $(a,b,c)=(t,-t,t)$，結果一樣。
+  </div></details>
+</div>
+
+<h2>六、延伸：三階行列式與體積</h2>
+<div class="box ext">
+  <span class="label">延伸　三階行列式、平行六面體體積與共平面</span>
+  $$\begin{vmatrix}a_1&a_2&a_3\\b_1&b_2&b_3\\c_1&c_2&c_3\end{vmatrix}=a_1\begin{vmatrix}b_2&b_3\\c_2&c_3\end{vmatrix}-a_2\begin{vmatrix}b_1&b_3\\c_1&c_3\end{vmatrix}+a_3\begin{vmatrix}b_1&b_2\\c_1&c_2\end{vmatrix}=\vec a\cdot(\vec b\times\vec c)$$
+  <ul>
+    <li>以 $\vec a,\vec b,\vec c$ 為三鄰邊的平行六面體體積 $=$ 上述行列式的<strong>絕對值</strong>。</li>
+    <li>以 $\vec a,\vec b,\vec c$ 為三鄰邊的四面體體積 $=\dfrac16\times$ 行列式的絕對值。</li>
+    <li>$\vec a,\vec b,\vec c$ 共平面 $\iff$ 行列式 $=0$。</li>
+  </ul>
+  <p><strong>為什麼？</strong>平行六面體體積 = 底面積 × 高。以 $\vec b,\vec c$ 為底，底面積 $=|\vec b\times\vec c|$；高是 $\vec a$ 在底面法向量 $\vec b\times\vec c$ 上的正射影長 $\dfrac{|\vec a\cdot(\vec b\times\vec c)|}{|\vec b\times\vec c|}$。相乘即得 $|\vec a\cdot(\vec b\times\vec c)|$。共平面時高為 0，所以體積為 0。</p>
+
+  <p><strong>例 C</strong>　求以 $(1,2,0)$、$(0,1,2)$、$(2,0,1)$ 為三鄰邊的平行六面體體積與四面體體積。</p>
+  <details><summary>看詳解</summary><div>
+    沿第一列展開：$1\cdot(1\cdot1-2\cdot0)-2\cdot(0\cdot1-2\cdot2)+0=1-2\cdot(-4)=9$。<br>
+    平行六面體體積 $9$，四面體體積 $\dfrac96=\dfrac32$。
+  </div></details>
+  <p><strong>例 D</strong>　若 $(1,2,0)$、$(2,0,1)$、$(1,k,1)$ 共平面，求 $k$。</p>
+  <details><summary>看詳解</summary><div>
+    共平面 → 行列式為 0：$1\cdot(0\cdot1-1\cdot k)-2\cdot(2\cdot1-1\cdot1)+0=-k-2=0$，$k=-2$。<br>
+    驗算：$(1,-2,1)=-(1,2,0)+(2,0,1)$，確實可以由前兩個組合出來，所以共平面。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>外積第二分量正負號弄錯</strong>：第二分量是 $a_3b_1-a_1b_3$（或寫成 $-(a_1b_3-a_3b_1)$），很多人寫成 $a_1b_3-a_3b_1$。算完一定要用內積檢查是否垂直兩向量。</li>
+    <li><strong>體積忘了取絕對值</strong>：行列式可能是負的（表示三向量是左手系排列），體積要取絕對值。</li>
+    <li><strong>四面體體積忘了乘 $\frac16$</strong>：四面體是三角錐，$\frac13\times$ 底面三角形（平行四邊形的一半）$\times$ 高 $=\frac16\times$ 平行六面體。</li>
+  </ul>
+</div>
+
+<h2>七、隨堂練習</h2>
+<ol class="practice">
+  <li>求 $A(2,-1,3)$ 與 $B(-1,3,3)$ 的距離。<div class="answer-space"></div></li>
+  <li>求與 $\vec a=(2,-1,2)$ 反方向的單位向量。<div class="answer-space"></div></li>
+  <li>求 $\vec a=(1,-2,3)$ 與 $\vec b=(2,1,0)$ 的夾角。<div class="answer-space"></div></li>
+  <li>若 $(2,m,-1)\parallel(-4,6,n)$，求 $m,n$。<div class="answer-space"></div></li>
+  <li>$A(0,1,2)$、$B(6,-2,5)$，$P$ 在 $\overline{AB}$ 上且 $\overline{AP}:\overline{PB}=2:1$，求 $P$。<div class="answer-space"></div></li>
+  <li>$|\vec a|=2$、$|\vec b|=3$，夾角 $60^\circ$，求 $|\vec a+2\vec b|$。<div class="answer-space"></div></li>
+  <li>求 $\vec a=(2,3,1)$ 在 $\vec b=(1,1,0)$ 上的正射影。<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案</summary><div>
+  1. $\sqrt{9+16+0}=5$<br>
+  2. $|\vec a|=3$，答案 $\left(-\tfrac23,\tfrac13,-\tfrac23\right)$<br>
+  3. 內積 $2-2+0=0$，夾角 $90^\circ$<br>
+  4. $(-4,6,n)=-2(2,m,-1)$ → $m=-3$，$n=2$<br>
+  5. $P=\dfrac{1\cdot A+2\cdot B}{3}=\dfrac{(12,-3,12)}{3}=(4,-1,4)$<br>
+  6. $\vec a\cdot\vec b=3$，$|\vec a+2\vec b|^2=4+4\cdot3+4\cdot9=52$，答案 $2\sqrt{13}$<br>
+  7. 內積 $5$，$|\vec b|^2=2$，正射影 $\left(\tfrac52,\tfrac52,0\right)$
+</div></details>
+
+<h2>八、課後習題</h2>
+<p><strong>基礎題</strong></p>
+<ol class="practice">
+  <li>$P(3,-4,12)$，求 $P$ 到原點、到 $z$ 軸、到 $xz$ 平面的距離。</li>
+  <li>$A(1,2,3)$、$B(3,0,-1)$，求 $\overline{AB}$ 的中點與長度。</li>
+  <li>求 $(1,1,0)$ 與 $(1,0,1)$ 的夾角。</li>
+  <li>若 $(t,2,-1)\perp(3,t,4)$，求 $t$。</li>
+</ol>
+<p><strong>進階題</strong></p>
+<ol class="practice" start="5">
+  <li>$A(1,0,1)$、$B(2,1,3)$、$C(0,2,2)$，求 $\angle BAC$ 與 $\triangle ABC$ 的面積。</li>
+  <li>$|\vec a|=3$、$|\vec b|=4$、$|\vec a-\vec b|=\sqrt{13}$，求 $\vec a,\vec b$ 的夾角與 $|\vec a+\vec b|$。</li>
+  <li>在 $z$ 軸上求一點 $P$，使 $\overline{PA}=\overline{PB}$，其中 $A(1,-1,2)$、$B(2,1,3)$。</li>
+  <li>求點 $P(1,2,3)$ 到「過原點、方向為 $(1,1,1)$ 的直線」的距離。</li>
+  <li>實數 $x,y,z$ 滿足 $2x-y+2z=9$，求 $x^2+y^2+z^2$ 的最小值及此時的 $(x,y,z)$。</li>
+</ol>
+<p><strong>挑戰題</strong></p>
+<ol class="practice" start="10">
+  <li>邊長 1 的正方體中，求 (1) 一條體對角線與一條同起點的面對角線夾角的餘弦；(2) 兩條體對角線夾角的餘弦。</li>
+  <li>單位向量 $\vec a,\vec b,\vec c$ 滿足 $\vec a+\vec b+\vec c=\vec 0$，求 $\vec a\cdot\vec b+\vec b\cdot\vec c+\vec c\cdot\vec a$。</li>
+  <li>（延伸）在單位正方體 $O(0,0,0)$ 中取四點 $O$、$(1,1,0)$、$(1,0,1)$、$(0,1,1)$，求此四面體的體積，並說明它是正四面體。</li>
+</ol>
+<details><summary>課後習題答案</summary><div>
+  1. 到原點 $\sqrt{9+16+144}=13$；到 $z$ 軸 $\sqrt{9+16}=5$；到 $xz$ 平面 $|-4|=4$。<br>
+  2. 中點 $(2,1,1)$；長度 $\sqrt{4+4+16}=2\sqrt6$。<br>
+  3. 內積 1，長度都 $\sqrt2$，$\cos\theta=\tfrac12$，$60^\circ$。<br>
+  4. $3t+2t-4=0$，$t=\tfrac45$。<br>
+  5. $\overrightarrow{AB}=(1,1,2)$、$\overrightarrow{AC}=(-1,2,1)$，內積 $3$，長度都 $\sqrt6$，$\cos=\tfrac12$，$\angle BAC=60^\circ$；面積 $\tfrac12\sqrt{36-9}=\tfrac{3\sqrt3}{2}$。<br>
+  6. $13=9+16-2\vec a\cdot\vec b$ → $\vec a\cdot\vec b=6$，$\cos\theta=\tfrac{6}{12}=\tfrac12$，夾角 $60^\circ$；$|\vec a+\vec b|^2=9+16+12=37$，$|\vec a+\vec b|=\sqrt{37}$。<br>
+  7. 設 $P(0,0,z)$：$2+(z-2)^2=5+(z-3)^2$ → $-4z+6=-6z+14$ → $z=4$，$P(0,0,4)$。<br>
+  8. $\overrightarrow{OP}\cdot(1,1,1)=6$，正射影 $\tfrac63(1,1,1)=(2,2,2)$，垂直部分 $(-1,0,1)$，距離 $\sqrt2$。<br>
+  9. $(4+1+4)(x^2+y^2+z^2)\ge81$，最小值 $9$；等號時 $(x,y,z)=t(2,-1,2)$，$9t=9$，$(2,-1,2)$。<br>
+  10. 取 $(1,1,1)$ 與 $(1,1,0)$：$\cos=\tfrac{2}{\sqrt3\sqrt2}=\tfrac{\sqrt6}{3}$；取 $(1,1,1)$ 與 $(-1,1,1)$：$\cos=\tfrac13$（另一個夾角的餘弦為 $-\tfrac13$，兩直線夾角取銳角 $\cos^{-1}\tfrac13$）。<br>
+  11. $|\vec a+\vec b+\vec c|^2=3+2S=0$，$S=-\tfrac32$。<br>
+  12. 行列式 $\begin{vmatrix}1&1&0\\1&0&1\\0&1&1\end{vmatrix}=1(0-1)-1(1-0)+0=-2$，體積 $\tfrac{|-2|}{6}=\tfrac13$；六條邊都是面對角線，長 $\sqrt2$，所以是正四面體。
+</div></details>
+
+<h2>九、重點整理</h2>
+<div class="box tip">
+  <table>
+    <tr><th>主題</th><th>公式／重點</th></tr>
+    <tr><td>兩點距離</td><td>$\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}$</td></tr>
+    <tr><td>投影／對稱</td><td>投影：不在的坐標變 0；對稱：不在的坐標變號</td></tr>
+    <tr><td>向量坐標</td><td>$\overrightarrow{AB}=B-A$；$|\vec a|=\sqrt{a_1^2+a_2^2+a_3^2}$</td></tr>
+    <tr><td>平行、共線</td><td>$\vec a=t\vec b$；$A,B,C$ 共線 $\iff\overrightarrow{AB}\parallel\overrightarrow{AC}$</td></tr>
+    <tr><td>分點、重心</td><td>$P=\dfrac{nA+mB}{m+n}$；$G=\dfrac{A+B+C}{3}$；四面體 $\dfrac{A+B+C+D}{4}$</td></tr>
+    <tr><td>內積</td><td>$a_1b_1+a_2b_2+a_3b_3=|\vec a||\vec b|\cos\theta$；垂直 $\iff$ 內積 0</td></tr>
+    <tr><td>正射影</td><td>$\dfrac{\vec a\cdot\vec b}{|\vec b|^2}\vec b$；長 $\dfrac{|\vec a\cdot\vec b|}{|\vec b|}$</td></tr>
+    <tr><td>面積</td><td>$\tfrac12\sqrt{|\vec a|^2|\vec b|^2-(\vec a\cdot\vec b)^2}=\tfrac12|\vec a\times\vec b|$</td></tr>
+    <tr><td>柯西不等式</td><td>$(\sum a_i^2)(\sum b_i^2)\ge(\sum a_ib_i)^2$，等號 $\iff$ 平行</td></tr>
+    <tr><td>（延伸）外積、體積</td><td>$\vec a\times\vec b\perp\vec a,\vec b$；體積 $=|\det|$，四面體 $\tfrac16|\det|$；共平面 $\iff\det=0$</td></tr>
+  </table>
+  <p>下一課要用這一課的工具描述空間中的「平面」與「直線」：垂直平面的向量叫<strong>法向量</strong>（用內積寫出平面方程式），沿著直線的向量叫<strong>方向向量</strong>（用係數積寫出直線參數式），再求距離、夾角與交點。</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_9_空間概念.html">← 上一課：空間概念</a>
+  <a href="lesson_11_空間中的平面與直線.html">下一課：空間中的平面與直線 →</a>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>國中二年級｜第 8 課 線型函數及其圖形</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">國中二年級</a> › 第 8 課</nav>
+
+<header class="lesson">
+  <div class="tag">國中二年級・第 8 課</div>
+  <h1>線型函數及其圖形</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>理解「函數」的意義，能從生活情境、表格、關係式與圖形中判斷 $y$ 是否為 $x$ 的函數，並計算函數值。</li>
+    <li>認識線型函數 $y = ax + b$，能區分<strong>一次函數</strong>（$a \neq 0$）與<strong>常數函數</strong>（$a = 0$）。</li>
+    <li>能在直角坐標平面上畫出線型函數的圖形，並理解係數 $a$（變化率／斜率）與常數項 $b$（$y$ 截距）的幾何意義。</li>
+    <li>能由兩組對應值、圖形上的兩點或平移／平行條件，求出線型函數的關係式。</li>
+    <li>能利用線型函數圖形的交點與高低位置解決聯立方程式、大小比較及生活應用問題（如費率比較、溫度換算、消耗模型）。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  學習本課之前，建議先快速回顧以下四個前面學過的單元：
+  <ul>
+    <li><strong>國中一年級・第 6 課《一元一次方程式》與第 7 課《二元一次聯立方程式》</strong>：代入消去法、加減消去法，用來從兩點坐標求出 $a, b$ 以及求兩直線交點。</li>
+    <li><strong>國中一年級・第 8 課《直角坐標與二元一次方程式的圖形》</strong>：點 $(x, y)$ 的描點、四個象限與坐標軸的符號特徵，以及二元一次方程式 $ax + by = c$ 的圖形是一條直線。</li>
+    <li><strong>國中一年級・第 10 課《一元一次不等式》</strong>：解 $ax + b \gt  cx + d$，用來分析哪一個方案較划算。</li>
+    <li><strong>國中二年級・第 6 課《等差數列與等差級數》</strong>：等差數列的一般項 $a_n = a_1 + (n - 1)d = dn + (a_1 - d)$，你會發現線型函數正是等差數列從「正整數項數 $n$」推廣到「連續實數 $x$」的自然結果！</li>
+  </ul>
+</div>
+
+<p><strong>這一課在學什麼？為什麼要學？</strong><br>
+在真實世界裡，許多數量都是「會互相連動」的：計程車開得越遠，車資越高；蠟燭燒得越久，剩餘長度越短；攝氏溫度升高，華氏溫度也跟著升高。數學家把「輸入一個數，就唯一決定一個輸出結果」的規律稱為<strong>函數（function）</strong>。其中最單純、也最常出現在物理、經濟與日常生活中的，就是「變化速率固定」的<strong>線型函數</strong>。學會線型函數，你不只可以把一條直線看成幾何圖形，更能把它讀成一個「預測未來的公式」；這也是未來九年級學《二次函數》與高中學《多項式函數》、《微積分》的關鍵起點。</p>
+
+<h2>一、認識函數：從變數的對應關係出發</h2>
+<p>先看三個生活中的對應情境：</p>
+<ol>
+  <li><strong>超商買紅茶</strong>：每瓶 25 元，買 $x$ 瓶要付 $y$ 元，則 $y = 25x$。只要決定買幾瓶（$x$），要付多少錢（$y$）就唯一確定。</li>
+  <li><strong>平年的月份與天數</strong>：輸入月份 $x$（$1, 2, \dots, 12$），輸出該月天數 $y$（例如 $x=1 \mapsto 31$，$x=2 \mapsto 28$，$x=3 \mapsto 31$）。雖然 1 月和 3 月都是 31 天，但只要給定某個月份，它的天數依然是唯一確定的。</li>
+  <li><strong>反過來：天數對應月份</strong>：輸入天數 $x = 31$，對應的月份 $y$ 可能是 1 月、3 月、5 月、7 月、8 月、10 月或 12 月，共有 7 種結果，無法唯一決定。</li>
+</ol>
+<p>上面第 1、2 種情況就是函數，而第 3 種不是函數。我們正式寫下函數的定義：</p>
+
+<div class="box def">
+  <span class="label">定義　函數（Function）</span>
+  對於兩個變數 $x$ 與 $y$，如果給定每一個（在合理範圍內的）$x$ 值，都<strong>恰有一個</strong>（存在且唯一）$y$ 值與之對應，我們就稱 <strong>$y$ 是 $x$ 的函數</strong>。
+  <ul>
+    <li>$x$ 稱為<strong>自變數</strong>（輸入值），$y$ 稱為<strong>應變數</strong>（輸出值）。</li>
+    <li>當 $x = a$ 時，對應到的唯一 $y$ 值稱為「<strong>$x = a$ 時的函數值</strong>」。</li>
+    <li>在常見的數學記法中，常把這個對應規則命名為 $f$（或 $g, h$），記作 $y = f(x)$，讀作「$f$ of $x$」；此時 $x = a$ 的函數值就記作 $f(a)$。</li>
+  </ul>
+</div>
+
+<p>把變數之間的對應畫成箭頭圖，可以一眼看出哪幾種對應是函數：</p>
+
+<svg width="680" height="205" viewBox="0 0 680 205" role="img" aria-label="函數對應關係示意圖：一對一與多對一是函數，一對多不是函數">
+  <!-- Panel 1: 一對一 -->
+  <rect x="10" y="10" width="205" height="185" rx="8" fill="#f6f8f3" stroke="#e4e1d8"/>
+  <text x="112" y="34" font-size="15" font-weight="700" text-anchor="middle" fill="#2f5d8a">一對一（是函數 ✓）</text>
+  <ellipse cx="60" cy="112" rx="28" ry="56" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.5"/>
+  <ellipse cx="164" cy="112" rx="28" ry="56" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.5"/>
+  <text x="60" y="50" font-size="13" text-anchor="middle" fill="#5f6b7a">x</text>
+  <text x="164" y="50" font-size="13" text-anchor="middle" fill="#5f6b7a">y</text>
+  <g font-size="14" text-anchor="middle" fill="#1f2933">
+    <text x="60" y="85">1</text><text x="60" y="117">2</text><text x="60" y="149">3</text>
+    <text x="164" y="85">25</text><text x="164" y="117">50</text><text x="164" y="149">75</text>
+  </g>
+  <g stroke="#2f5d8a" stroke-width="1.8" fill="none">
+    <line x1="74" y1="80" x2="146" y2="80"/>
+    <line x1="74" y1="112" x2="146" y2="112"/>
+    <line x1="74" y1="144" x2="146" y2="144"/>
+  </g>
+  <polygon points="148,80 140,76 140,84" fill="#2f5d8a"/>
+  <polygon points="148,112 140,108 140,116" fill="#2f5d8a"/>
+  <polygon points="148,144 140,140 140,148" fill="#2f5d8a"/>
+  <text x="112" y="185" font-size="12" text-anchor="middle" fill="#5f6b7a">每個 x 恰射出 1 支箭</text>
+
+  <!-- Panel 2: 多對一 -->
+  <rect x="237" y="10" width="205" height="185" rx="8" fill="#f6f8f3" stroke="#e4e1d8"/>
+  <text x="339" y="34" font-size="15" font-weight="700" text-anchor="middle" fill="#2f5d8a">多對一（是函數 ✓）</text>
+  <ellipse cx="287" cy="112" rx="28" ry="56" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.5"/>
+  <ellipse cx="391" cy="112" rx="28" ry="56" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.5"/>
+  <text x="287" y="50" font-size="13" text-anchor="middle" fill="#5f6b7a">月份 x</text>
+  <text x="391" y="50" font-size="13" text-anchor="middle" fill="#5f6b7a">天數 y</text>
+  <g font-size="14" text-anchor="middle" fill="#1f2933">
+    <text x="287" y="85">1</text><text x="287" y="117">2</text><text x="287" y="149">3</text>
+    <text x="391" y="97">31</text><text x="391" y="137">28</text>
+  </g>
+  <g stroke="#2f5d8a" stroke-width="1.8" fill="none">
+    <line x1="301" y1="80" x2="373" y2="91"/>
+    <line x1="301" y1="112" x2="373" y2="131"/>
+    <line x1="301" y1="144" x2="373" y2="96"/>
+  </g>
+  <polygon points="375,92 366,87 368,95" fill="#2f5d8a"/>
+  <polygon points="375,132 366,127 367,135" fill="#2f5d8a"/>
+  <polygon points="375,95 366,96 371,103" fill="#2f5d8a"/>
+  <text x="339" y="185" font-size="12" text-anchor="middle" fill="#5f6b7a">每個 x 依然只射出 1 支箭</text>
+
+  <!-- Panel 3: 一對多 -->
+  <rect x="464" y="10" width="205" height="185" rx="8" fill="#fdf1ec" stroke="#e4e1d8"/>
+  <text x="566" y="34" font-size="15" font-weight="700" text-anchor="middle" fill="#b8422b">一對多（不是函數 ✗）</text>
+  <ellipse cx="514" cy="112" rx="28" ry="56" fill="#fff" stroke="#b8422b" stroke-width="1.5"/>
+  <ellipse cx="618" cy="112" rx="28" ry="56" fill="#fff" stroke="#b8422b" stroke-width="1.5"/>
+  <text x="514" y="50" font-size="13" text-anchor="middle" fill="#5f6b7a">x</text>
+  <text x="618" y="50" font-size="13" text-anchor="middle" fill="#5f6b7a">y</text>
+  <g font-size="14" text-anchor="middle" fill="#1f2933">
+    <text x="514" y="100">4</text><text x="514" y="138">9</text>
+    <text x="618" y="85">2</text><text x="618" y="117">−2</text><text x="618" y="149">3</text>
+  </g>
+  <g stroke="#b8422b" stroke-width="1.8" fill="none">
+    <line x1="528" y1="95" x2="600" y2="81"/>
+    <line x1="528" y1="98" x2="600" y2="112"/>
+    <line x1="528" y1="134" x2="600" y2="144"/>
+  </g>
+  <polygon points="602,80 593,78 595,86" fill="#b8422b"/>
+  <polygon points="602,112 595,107 593,115" fill="#b8422b"/>
+  <polygon points="602,144 594,140 594,148" fill="#b8422b"/>
+  <text x="566" y="185" font-size="12" text-anchor="middle" fill="#b8422b">x=4 射出 2 支箭（不唯一）</text>
+</svg>
+
+<div class="box why">
+  <span class="label">💡 為什麼函數要求「每個 $x$ 只能對應唯一一個 $y$」？</span>
+  可以把函數想像成一台<strong>自動販賣機</strong>：按下一個按鈕（自變數 $x$），機器必須明確掉出唯一一種飲料（應變數 $y$）。
+  <ul>
+    <li>不同按鈕都賣同一款紅茶（<strong>多對一</strong>）完全沒問題，因為你按下去依然能百分百確定會掉出紅茶。</li>
+    <li>但如果按一個按鈕卻不知道會掉出綠茶還是咖啡（<strong>一對多</strong>），或者根本沒東西掉出來（<strong>一對無</strong>），這台機器就壞掉了，無法用來做可靠的預測。</li>
+  </ul>
+  所以判斷「$y$ 是否為 $x$ 的函數」，只要死守一個問題：<strong>「隨便給一個合法的 $x$，會不會跑出兩個以上不同的 $y$？」</strong>不會就是函數，會就不是函數。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（判斷是否為函數）</span>
+  判斷下列各敘述或關係式中，$y$ 是否為 $x$ 的函數？並說明理由。
+  <ol>
+    <li>(1) 某班學生座號 $x$ 與該生的身高 $y$（公分）。</li>
+    <li>(2) 某班學生身高 $x$（公分）與該生的座號 $y$。</li>
+    <li>(3) $y = x^2 - 3$。</li>
+    <li>(4) $y^2 = x$（其中 $x \ge 0$）。</li>
+    <li>(5) 關係表：
+      <table>
+        <tr><th>$x$</th><td>$-1$</td><td>$0$</td><td>$1$</td><td>$2$</td></tr>
+        <tr><th>$y$</th><td>$5$</td><td>$5$</td><td>$5$</td><td>$5$</td></tr>
+      </table>
+    </li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：對每一個小題，檢查「給定一個 $x$，對應的 $y$ 是否唯一」。<br>
+    (1) <strong>是函數</strong>。每位座號只代表一位學生，而一位學生在當下只有一個身高，屬於一對一或多對一。<br>
+    (2) <strong>不是函數</strong>。班上可能有兩位不同座號的學生身高一樣（例如座號 3 號與 15 號都是 165 公分），因此給定 $x = 165$ 時，$y$ 不唯一（一對多）。<br>
+    (3) <strong>是函數</strong>。隨便代入一個 $x$，平方再減 3 只會算出唯一一個 $y$（例如 $x = 2$ 與 $x = -2$ 都對應到 $y = 1$，這是多對一，仍為函數）。<br>
+    (4) <strong>不是函數</strong>。取 $x = 4$，由 $y^2 = 4$ 得 $y = 2$ 或 $y = -2$，同一個 $x$ 對應到兩個不同的 $y$（一對多）。<br>
+    (5) <strong>是函數</strong>。表中的每一個 $x$ 都只對應到唯一一個 $y = 5$（多對一），這正是接下來會學到的<strong>常數函數</strong>。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（計算函數值與反求自變數）</span>
+  已知函數關係為 $y = 4x - 7$（也可記作 $f(x) = 4x - 7$），求：
+  <ol>
+    <li>(1) 當 $x = 3$ 與 $x = -\tfrac{1}{2}$ 時的函數值（即 $f(3)$ 與 $f(-\tfrac{1}{2})$）。</li>
+    <li>(2) 若某個 $x = k$ 的函數值為 $13$（即 $f(k) = 13$），求 $k$ 的值。</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：求函數值就是把 $x$ 代入算 $y$；已知函數值反求自變數，就是把 $y$ 代入解一元一次方程式。<br>
+    (1) 當 $x = 3$ 時：$y = 4(3) - 7 = 12 - 7 = 5$，即 $f(3) = 5$。<br>
+    　　當 $x = -\tfrac{1}{2}$ 時：$y = 4\left(-\tfrac{1}{2}\right) - 7 = -2 - 7 = -9$，即 $f\left(-\tfrac{1}{2}\right) = -9$。<br>
+    (2) 將 $x = k$、$y = 13$ 代入 $y = 4x - 7$：
+    $$13 = 4k - 7 \implies 4k = 20 \implies k = 5$$
+    所以 $k = 5$。
+  </div></details>
+</div>
+
+<h2>二、線型函數的定義與分類</h2>
+<p>在國中階段，我們最先深入研究的是一類結構最乾淨的函數。想像一個實驗：一條原長 $10\text{ cm}$ 的彈簧，在彈性限度內每多掛 $1\text{ kg}$ 的砝碼，長度就增加 $2\text{ cm}$。掛上 $x\text{ kg}$ 時，彈簧總長 $y\text{ cm}$ 可以寫成：</p>
+$$y = 2x + 10$$
+<p>再看另一個例子：一家吃到飽餐廳不分食量，每個人固定收費 399 元。吃 $x$ 盤菜的費用 $y$ 元是：</p>
+$$y = 399 \quad (\text{也就是 } y = 0 \cdot x + 399)$$
+<p>這兩個關係式都具有「$y = ax + b$」的長相，我們稱之為<strong>線型函數</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義　線型函數、一次函數、常數函數</span>
+  設 $a, b$ 為常數，形如
+  $$y = ax + b$$
+  的函數稱為<strong>線型函數</strong>（linear function），依 $a$ 是否為 $0$ 分為兩類：
+  <ul>
+    <li><strong>一次函數</strong>：當 $a \neq 0$ 時，$y = ax + b$ 稱為 $x$ 的一次函數（$x$ 的最高次數為 $1$）。特別地，當 $b = 0$ 時，$y = ax$ 稱為<strong>正比函數</strong>。</li>
+    <li><strong>常數函數</strong>：當 $a = 0$ 時，$y = b$ 稱為常數函數。不論 $x$ 取任何數，函數值永遠固定為 $b$。</li>
+  </ul>
+  <p style="margin:6px 0 0;">用包含關係來說：<strong>線型函數 ＝ 一次函數 ＋ 常數函數</strong>。</p>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼叫「線型」函數？它和第 6 課的等差數列有什麼關係？</span>
+  取 $y = ax + b$，試著讓 $x$ 每次固定增加 $1$，看看 $y$ 怎麼變化：
+  <ul>
+    <li>當 $x = 0$ 時，$y = b$</li>
+    <li>當 $x = 1$ 時，$y = a + b$</li>
+    <li>當 $x = 2$ 時，$y = 2a + b$</li>
+    <li>當 $x = 3$ 時，$y = 3a + b$</li>
+  </ul>
+  你發現了嗎？只要 $x$ 每增加 $1$，$y$ 就<strong>固定增加 $a$</strong>（差值永遠是常數 $a$）；更一般地，當 $x$ 增加 $\Delta x$ 時，$y$ 的變化量 $\Delta y = a \cdot \Delta x$，兩者的比值 $\dfrac{\Delta y}{\Delta x} = a$ 永遠不變！<br>
+  回想第 6 課的等差數列：$a_n = a_1 + (n - 1)d = dn + (a_1 - d)$。如果把項數 $n$ 換成實數 $x$，公差 $d$ 換成 $a$，$(a_1 - d)$ 換成 $b$，就完完全全變成 $y = ax + b$！正因為「每往前走一格，往上爬的高度固定」，所有點排起來不會彎曲，剛好落在一條直線上，所以稱為<strong>線型函數</strong>。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（判別線型函數、一次函數與常數函數）</span>
+  下列各關係式中，哪些是「線型函數」？哪些是「一次函數」？哪些是「常數函數」？
+  <br>(A) $y = 3x - 5$　(B) $y = -4$　(C) $y = \dfrac{x - 2}{3}$　(D) $y = \dfrac{3}{x}$　(E) $y = x^2 + 1$　(F) $x = 6$　(G) $y = 0$
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：先檢查是否為 $x$ 的函數，再把式子整理成 $y = ax + b$ 的形式，確認 $x$ 不能在分母、不能有二次以上次方或根號。<br>
+    <ul>
+      <li>(A) $y = 3x - 5$：$a = 3 \neq 0, b = -5$，是<strong>一次函數</strong>（也是線型函數）。</li>
+      <li>(B) $y = -4 = 0x - 4$：$a = 0, b = -4$，是<strong>常數函數</strong>（也是線型函數）。</li>
+      <li>(C) $y = \dfrac{x - 2}{3} = \dfrac{1}{3}x - \dfrac{2}{3}$：$x$ 在分子而非分母，$a = \dfrac{1}{3} \neq 0$，是<strong>一次函數</strong>（也是線型函數）。</li>
+      <li>(D) $y = \dfrac{3}{x}$：$x$ 在分母（反比關係，圖形是雙曲線而非直線），<strong>不是線型函數</strong>。</li>
+      <li>(E) $y = x^2 + 1$：$x$ 是二次方（二次函數，圖形是拋物線），<strong>不是線型函數</strong>。</li>
+      <li>(F) $x = 6$：當 $x = 6$ 時，$y$ 可以是任意實數（一對多），<strong>連 $x$ 的函數都不是</strong>！</li>
+      <li>(G) $y = 0 = 0x + 0$：$a = 0, b = 0$，是<strong>常數函數</strong>（也是線型函數）。</li>
+    </ul>
+    <strong>結論</strong>：<br>
+    線型函數：(A)、(B)、(C)、(G)<br>
+    一次函數：(A)、(C)<br>
+    常數函數：(B)、(G)
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（利用定義求參數）</span>
+  設函數 $y = (m - 2)x^2 + (n + 3)x + (2m - n)$，試回答下列問題：
+  <ol>
+    <li>(1) 若此函數為<strong>線型函數</strong>，則 $m$ 與 $n$ 須滿足什麼條件？</li>
+    <li>(2) 若此函數為<strong>一次函數</strong>，則 $m$ 與 $n$ 須滿足什麼條件？</li>
+    <li>(3) 若此函數為<strong>常數函數</strong>，求 $m, n$ 的值以及此常數函數的關係式。</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：看到高次項 $x^2$，要變成線型函數，第一步一定是讓 $x^2$ 的係數等於 $0$！<br>
+    (1) 要成為線型函數 $y = ax + b$，二次項必須消失，即 $m - 2 = 0 \implies m = 2$；此時一次項係數 $n + 3$ 可以為任意數（$0$ 或非 $0$ 皆可）。<br>
+    　　故條件為：$m = 2$，$n$ 為任意實數。<br>
+    (2) 要成為一次函數，除了二次項係數為 $0$（$m = 2$），一次項係數還必須<strong>不等於 $0$</strong>，即 $n + 3 \neq 0 \implies n \neq -3$。<br>
+    　　故條件為：$m = 2$ 且 $n \neq -3$。<br>
+    (3) 要成為常數函數，二次項與一次項係數都必須為 $0$：
+    $$m - 2 = 0 \implies m = 2, \qquad n + 3 = 0 \implies n = -3$$
+    將 $m = 2, n = -3$ 代入常數項 $2m - n = 2(2) - (-3) = 4 + 3 = 7$。<br>
+    故此常數函數為 $y = 7$。
+  </div></details>
+</div>
+
+<h2>三、線型函數的圖形與幾何意義</h2>
+<p>把函數關係式的所有對應數對 $(x, y)$ 描在直角坐標平面上，所有這些點組成的集合，就是這個函數的<strong>圖形</strong>。在國一第 8 課我們已經知道，二元一次方程式 $ax - y = -b$（移項就是 $y = ax + b$）的圖形是一條直線。現在我們用更細緻的眼光，把三條典型的線型函數畫在一起比較：</p>
+<ul>
+  <li>$L_1: y = 2x - 1$（$a = 2 \gt  0$，$b = -1$）</li>
+  <li>$L_2: y = -x + 3$（$a = -1 \lt  0$，$b = 3$）</li>
+  <li>$L_3: y = 2$（$a = 0$，$b = 2$）</li>
+</ul>
+
+<svg width="520" height="400" viewBox="0 0 520 400" role="img" aria-label="直角坐標平面上的三條線型函數圖形：y=2x-1、y=-x+3 與常數函數 y=2">
+  <!-- Grid: origin at (240, 220), scale 40px per unit, x in [-5, 6], y in [-4, 5] -->
+  <g stroke="#e8e5dc" stroke-width="1">
+    <!-- Vertical grid lines x=-5..6 => px 40..480 -->
+    <line x1="40" y1="20" x2="40" y2="380"/><line x1="80" y1="20" x2="80" y2="380"/>
+    <line x1="120" y1="20" x2="120" y2="380"/><line x1="160" y1="20" x2="160" y2="380"/>
+    <line x1="200" y1="20" x2="200" y2="380"/><line x1="280" y1="20" x2="280" y2="380"/>
+    <line x1="320" y1="20" x2="320" y2="380"/><line x1="360" y1="20" x2="360" y2="380"/>
+    <line x1="400" y1="20" x2="400" y2="380"/><line x1="440" y1="20" x2="440" y2="380"/>
+    <line x1="480" y1="20" x2="480" y2="380"/>
+    <!-- Horizontal grid lines y=-4..5 => py 380..20 -->
+    <line x1="40" y1="20" x2="480" y2="20"/><line x1="40" y1="60" x2="480" y2="60"/>
+    <line x1="40" y1="100" x2="480" y2="100"/><line x1="40" y1="140" x2="480" y2="140"/>
+    <line x1="40" y1="180" x2="480" y2="180"/><line x1="40" y1="260" x2="480" y2="260"/>
+    <line x1="40" y1="300" x2="480" y2="300"/><line x1="40" y1="340" x2="480" y2="340"/>
+    <line x1="40" y1="380" x2="480" y2="380"/>
+  </g>
+
+  <!-- Axes -->
+  <line x1="30" y1="220" x2="495" y2="220" stroke="#1f2933" stroke-width="2"/>
+  <polygon points="498,220 488,215 488,225" fill="#1f2933"/>
+  <line x1="240" y1="390" x2="240" y2="12" stroke="#1f2933" stroke-width="2"/>
+  <polygon points="240,8 235,18 245,18" fill="#1f2933"/>
+  <text x="502" y="225" font-size="15" font-style="italic" fill="#1f2933">x</text>
+  <text x="248" y="18" font-size="15" font-style="italic" fill="#1f2933">y</text>
+
+  <!-- Axis ticks and labels -->
+  <g font-size="12" fill="#5f6b7a" text-anchor="middle">
+    <text x="80" y="236">−4</text><text x="120" y="236">−3</text><text x="160" y="236">−2</text><text x="200" y="236">−1</text>
+    <text x="228" y="236">O</text>
+    <text x="280" y="236">1</text><text x="320" y="236">2</text><text x="360" y="236">3</text><text x="400" y="236">4</text><text x="440" y="236">5</text>
+  </g>
+  <g font-size="12" fill="#5f6b7a" text-anchor="end">
+    <text x="233" y="64">4</text><text x="233" y="104">3</text><text x="233" y="144">2</text><text x="233" y="184">1</text>
+    <text x="233" y="264">−1</text><text x="233" y="304">−2</text><text x="233" y="344">−3</text>
+  </g>
+
+  <!-- L3: y = 2 => py = 140 -->
+  <line x1="40" y1="140" x2="480" y2="140" stroke="#3c8c74" stroke-width="2.5"/>
+  <text x="425" y="132" font-size="14" font-weight="700" fill="#3c8c74">y = 2</text>
+
+  <!-- L2: y = -x + 3 => x=-2 => y=5 (160,20); x=6 => y=-3 (480,340) -->
+  <line x1="160" y1="20" x2="480" y2="340" stroke="#b8422b" stroke-width="2.5"/>
+  <text x="395" y="322" font-size="14" font-weight="700" fill="#b8422b">y = −x + 3</text>
+
+  <!-- L1: y = 2x - 1 => x=-1.5 => y=-4 (180,380); x=3 => y=5 (360,20) -->
+  <line x1="180" y1="380" x2="360" y2="20" stroke="#2f5d8a" stroke-width="2.5"/>
+  <text x="365" y="45" font-size="14" font-weight="700" fill="#2f5d8a">y = 2x − 1</text>
+
+  <!-- Slope step on L1 from (1,1) to (2,3): (280,180) -> (320,180) -> (320,100) -->
+  <polyline points="280,180 320,180 320,100" fill="none" stroke="#2f5d8a" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <text x="300" y="196" font-size="12" text-anchor="middle" fill="#2f5d8a">+1</text>
+  <text x="336" y="144" font-size="12" fill="#2f5d8a">+2</text>
+
+  <!-- Key points -->
+  <circle cx="240" cy="260" r="4.5" fill="#2f5d8a"/><text x="250" y="274" font-size="12" fill="#2f5d8a">(0, −1)</text>
+  <circle cx="280" cy="180" r="4.5" fill="#2f5d8a"/>
+  <circle cx="320" cy="100" r="4.5" fill="#2f5d8a"/>
+  <circle cx="240" cy="100" r="4.5" fill="#b8422b"/><text x="248" y="96" font-size="12" fill="#b8422b">(0, 3)</text>
+  <circle cx="360" cy="220" r="4.5" fill="#b8422b"/><text x="362" y="212" font-size="12" fill="#b8422b">(3, 0)</text>
+  <circle cx="240" cy="140" r="4.5" fill="#3c8c74"/><text x="190" y="133" font-size="12" fill="#3c8c74">(0, 2)</text>
+</svg>
+
+<div class="box why">
+  <span class="label">💡 係數 $a$ 與常數項 $b$ 在圖形上代表什麼？</span>
+  對線型函數 $y = ax + b$ 做兩個最基本的觀察：
+  <ol>
+    <li><strong>常數項 $b$ 是直線與 $y$ 軸交點的 $y$ 坐標（稱為 $y$ 截距）</strong>：<br>
+      把 $x = 0$ 代入，立得 $y = a(0) + b = b$，所以直線必定通過點 $(0, b)$。
+      <ul>
+        <li>$b \gt  0$：交在 $y$ 軸正向（原點上方）。</li>
+        <li>$b = 0$：通過原點 $(0, 0)$。</li>
+        <li>$b \lt  0$：交在 $y$ 軸負向（原點下方）。</li>
+      </ul>
+    </li>
+    <li><strong>一次項係數 $a$ 控制直線的傾斜方向與陡峭程度（稱為斜率或變化率）</strong>：<br>
+      設點 $P(x_1, y_1)$ 沿著直線向右移動 $1$ 單位到 $Q(x_1 + 1, y_2)$，則
+      $$y_2 - y_1 = \big(a(x_1 + 1) + b\big) - (ax_1 + b) = a$$
+      這表示每向右走 $1$ 格，圖形在鉛直方向就變化 $a$ 格（見上圖 $y = 2x - 1$ 的虛線階梯）：
+      <ul>
+        <li>$a \gt  0$：向右走會往上爬，圖形<strong>由左下往右上傾斜</strong>（$y$ 隨 $x$ 增大而增大）。</li>
+        <li>$a \lt  0$：向右走會往下滑，圖形<strong>由左上往右下傾斜</strong>（$y$ 隨 $x$ 增大而減小）。</li>
+        <li>$a = 0$：不升也不降，圖形是一條<strong>水平線</strong>（與 $x$ 軸平行，若 $b = 0$ 則與 $x$ 軸重合）。</li>
+        <li>$|a|$ 越大，每走 1 格爬升或下降越多，直線就<strong>越陡峭</strong>。</li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="label">性質　線型函數 $y = ax + b$ 的係數符號與通過象限</span>
+  掌握「先看 $b$ 定起點（在 $y$ 軸上），再看 $a$ 定方向（往上爬或往下滑）」，不用死背也能瞬間判斷直線通過哪幾個象限：
+  <table>
+    <tr>
+      <th>$a$ 的符號</th><th>$b$ 的符號</th><th>圖形特徵</th><th>通過的象限</th><th>不通過的象限</th>
+    </tr>
+    <tr>
+      <td>$a \gt  0$</td><td>$b \gt  0$</td><td>左下往右上，交 $y$ 軸正向</td><td>一、二、三</td><td>第四象限</td>
+    </tr>
+    <tr>
+      <td>$a \gt  0$</td><td>$b = 0$</td><td>左下往右上，過原點</td><td>一、三</td><td>二、四象限</td>
+    </tr>
+    <tr>
+      <td>$a \gt  0$</td><td>$b \lt  0$</td><td>左下往右上，交 $y$ 軸負向</td><td>一、三、四</td><td>第二象限</td>
+    </tr>
+    <tr>
+      <td>$a \lt  0$</td><td>$b \gt  0$</td><td>左上往右下，交 $y$ 軸正向</td><td>一、二、四</td><td>第三象限</td>
+    </tr>
+    <tr>
+      <td>$a \lt  0$</td><td>$b = 0$</td><td>左上往右下，過原點</td><td>二、四</td><td>一、三象限</td>
+    </tr>
+    <tr>
+      <td>$a \lt  0$</td><td>$b \lt  0$</td><td>左上往右下，交 $y$ 軸負向</td><td>二、三、四</td><td>第一象限</td>
+    </tr>
+    <tr>
+      <td>$a = 0$</td><td>$b \gt  0$</td><td>水平線（在 $x$ 軸上方）</td><td>一、二</td><td>三、四象限</td>
+    </tr>
+    <tr>
+      <td>$a = 0$</td><td>$b \lt  0$</td><td>水平線（在 $x$ 軸下方）</td><td>三、四</td><td>一、二象限</td>
+    </tr>
+  </table>
+</div>
+
+<h3>如何從圖形判斷「$y$ 是否為 $x$ 的函數」？——鉛直線檢驗法</h3>
+<p>在直角坐標平面上，隨便畫一條曲線或直線，怎麼知道它是不是 $x$ 的函數？我們可以拿一把直尺垂直於 $x$ 軸，從左到右掃過去：</p>
+
+<div class="box thm">
+  <span class="label">性質　鉛直線檢驗法（Vertical Line Test）</span>
+  在直角坐標平面上，任意作一條<strong>鉛直線</strong> $x = k$（平行 $y$ 軸）：
+  <ul>
+    <li>如果每一條鉛直線與圖形<strong>最多只有 1 個交點</strong>，則此圖形代表「$y$ 是 $x$ 的函數」。</li>
+    <li>如果存在某一條鉛直線與圖形有 <strong>2 個（含）以上交點</strong>，代表同一個 $x$ 對應到多個 $y$，則此圖形<strong>不是</strong> $x$ 的函數。</li>
+  </ul>
+  特別注意：<strong>鉛直線 $x = k$ 本身不是 $x$ 的函數</strong>（與自身重合，有無限多個交點），但水平線 $y = b$ 是常數函數！
+</div>
+
+<svg width="640" height="210" viewBox="0 0 640 210" role="img" aria-label="鉛直線檢驗法對照圖：左圖一次函數每條鉛直線僅交於一點是函數；右圖圓形被鉛直線交於兩點不是函數">
+  <!-- Left panel: Function -->
+  <rect x="10" y="10" width="295" height="190" rx="8" fill="#f6f8f3" stroke="#e4e1d8"/>
+  <text x="157" y="34" font-size="14" font-weight="700" text-anchor="middle" fill="#2f5d8a">是函數（任意鉛直線最多交 1 點）</text>
+  <line x1="40" y1="125" x2="275" y2="125" stroke="#1f2933" stroke-width="1.5"/>
+  <line x1="150" y1="185" x2="150" y2="48" stroke="#1f2933" stroke-width="1.5"/>
+  <text x="278" y="129" font-size="12" font-style="italic">x</text>
+  <text x="155" y="54" font-size="12" font-style="italic">y</text>
+  <!-- Linear graph -->
+  <line x1="65" y1="170" x2="250" y2="60" stroke="#2f5d8a" stroke-width="2.5"/>
+  <!-- Vertical test line -->
+  <line x1="195" y1="48" x2="195" y2="185" stroke="#3c8c74" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <circle cx="195" cy="92.7" r="4.5" fill="#3c8c74"/>
+  <text x="202" y="176" font-size="12" fill="#3c8c74">x = k（僅 1 交點）</text>
+
+  <!-- Right panel: Not a function -->
+  <rect x="335" y="10" width="295" height="190" rx="8" fill="#fdf1ec" stroke="#e4e1d8"/>
+  <text x="482" y="34" font-size="14" font-weight="700" text-anchor="middle" fill="#b8422b">不是函數（鉛直線交於 2 點）</text>
+  <line x1="365" y1="125" x2="600" y2="125" stroke="#1f2933" stroke-width="1.5"/>
+  <line x1="480" y1="185" x2="480" y2="48" stroke="#1f2933" stroke-width="1.5"/>
+  <text x="603" y="129" font-size="12" font-style="italic">x</text>
+  <text x="485" y="54" font-size="12" font-style="italic">y</text>
+  <!-- Circle centered at (480, 125) r=48 -->
+  <circle cx="480" cy="125" r="48" fill="none" stroke="#b8422b" stroke-width="2.5"/>
+  <!-- Vertical test line at x=508 => dx=28, dy=sqrt(48^2-28^2)=sqrt(2304-784)=sqrt(1520)~=39 -->
+  <line x1="508" y1="48" x2="508" y2="185" stroke="#b8422b" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <circle cx="508" cy="86" r="4.5" fill="#b8422b"/>
+  <circle cx="508" cy="164" r="4.5" fill="#b8422b"/>
+  <text x="515" y="178" font-size="12" fill="#b8422b">同一個 x 有 2 個 y</text>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 5（繪製圖形與求坐標軸圍成面積）</span>
+  畫出線型函數 $y = -\dfrac{3}{2}x + 6$ 的圖形，並求此圖形與 $x$ 軸、$y$ 軸所圍成的三角形面積。
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：兩點決定一條直線！畫一次函數圖形最聰明的選點方式，就是分別令 $x = 0$ 與 $y = 0$，直接找出直線與兩坐標軸的交點（截距點），既好畫又直接算出三角形的底和高。<br>
+    <strong>步驟 1：求兩軸交點</strong><br>
+    <ul>
+      <li>令 $x = 0$，得 $y = -\dfrac{3}{2}(0) + 6 = 6$，所以與 $y$ 軸交於點 $A(0, 6)$。</li>
+      <li>令 $y = 0$，得 $0 = -\dfrac{3}{2}x + 6 \implies \dfrac{3}{2}x = 6 \implies x = 4$，所以與 $x$ 軸交於點 $B(4, 0)$。</li>
+    </ul>
+    在直角坐標平面上標出 $A(0, 6)$ 與 $B(4, 0)$，用直尺連成直線並向兩側延伸，即為 $y = -\dfrac{3}{2}x + 6$ 的圖形。<br>
+    <strong>步驟 2：求三角形面積</strong><br>
+    直線與兩軸圍成直角三角形 $\triangle OAB$，其中原點 $O(0, 0)$，兩股長分別為 $\overline{OB} = |4| = 4$、$\overline{OA} = |6| = 6$。
+    $$\triangle OAB \text{ 面積} = \frac{1}{2} \times \overline{OB} \times \overline{OA} = \frac{1}{2} \times 4 \times 6 = 12$$
+    <strong>答</strong>：與 $x$ 軸交於 $(4, 0)$，與 $y$ 軸交於 $(0, 6)$，圍成的三角形面積為 $12$ 平方單位。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（係數符號與象限判別）</span>
+  (1) 已知 $a \lt  0$ 且 $b \gt  0$，請問線型函數 $y = ax - b$ 的圖形<strong>不通過</strong>哪一個象限？<br>
+  (2) 若線型函數 $y = mx + n$ 的圖形通過第一、三、四象限，則點 $P(m - n,\ mn)$ 在第幾象限？
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：小心正負號陷阱！不要直接套公式，永遠看「$x$ 的係數」與「常數項本身」的正負。<br>
+    (1) 函數是 $y = ax + (-b)$：
+    <ul>
+      <li>常數項是 $-b$。因為 $b \gt  0$，所以 $-b \lt  0$，代表直線交 $y$ 軸於<strong>負向</strong>（原點下方）。</li>
+      <li>一次項係數 $a \lt  0$，代表直線由<strong>左上往右下</strong>傾斜。</li>
+    </ul>
+    想像一下：在原點下方畫一條由左上往右下的直線，它會經過第二、三、四象限，因此<strong>不通過第一象限</strong>。<br><br>
+    (2) 圖形通過第一、三、四象限（不通過第二象限）：
+    <ul>
+      <li>由左下往右上傾斜 $\implies m \gt  0$。</li>
+      <li>交 $y$ 軸於負向 $\implies n \lt  0$。</li>
+    </ul>
+    接著判斷 $P(m - n,\ mn)$ 的兩坐標正負：
+    <ul>
+      <li>$x$ 坐標：$m - n = (\text{正}) - (\text{負}) = \text{正} + \text{正} \gt  0$。</li>
+      <li>$y$ 坐標：$mn = (\text{正}) \times (\text{負}) \lt  0$。</li>
+    </ul>
+    因為 $(+, -)$ 位於第四象限，所以點 $P$ 在<strong>第四象限</strong>。
+  </div></details>
+</div>
+
+<h2>四、求線型函數關係式</h2>
+<p>在平面幾何中，「相異兩點決定唯一一條直線」。翻譯成代數語言就是：只要知道一個線型函數圖形上的<strong>兩個相異點</strong>（或兩組 $(x, y)$ 對應值），就能唯一算出它的關係式 $y = ax + b$。</p>
+
+<div class="box thm">
+  <span class="label">方法　求線型函數 $y = ax + b$ 的兩大武器</span>
+  設線型函數 $y = ax + b$ 的圖形通過相異兩點 $A(x_1, y_1)$ 與 $B(x_2, y_2)$（其中 $x_1 \neq x_2$）：
+  <ul>
+    <li><strong>方法一：待定係數法（解聯立方程式）</strong><br>
+      將兩點分別代入 $y = ax + b$，解聯立方程式：
+      $$\begin{cases} y_1 = ax_1 + b \\ y_2 = ax_2 + b \end{cases}$$
+      用兩式相減直接消去 $b$，求出 $a$ 後代回任一式即得 $b$。</li>
+    <li><strong>方法二：變化率（斜率）速算法</strong><br>
+      直接算出 $x$ 每增加 1 時 $y$ 的變化量：
+      $$a = \frac{y_2 - y_1}{x_2 - x_1}$$
+      再將 $a$ 與其中一點 $(x_1, y_1)$ 代入 $y = ax + b$ 求出 $b$。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼兩種方法本質上完全一樣？</span>
+  看方法一的兩條方程式：
+  $$y_2 = ax_2 + b \quad \cdots (1)$$
+  $$y_1 = ax_1 + b \quad \cdots (2)$$
+  把 $(1) - (2)$，$b$ 剛好被消掉：
+  $$y_2 - y_1 = a(x_2 - x_1)$$
+  因為兩點的 $x$ 坐標不同（$x_2 - x_1 \neq 0$），兩邊同除以 $(x_2 - x_1)$，就得到：
+  $$a = \frac{y_2 - y_1}{x_2 - x_1}$$
+  這也同時解釋了為什麼如果 $x_1 = x_2$（兩點在鉛直線上），分母會變 $0$ 而無法寫成 $y = ax + b$——因為鉛直線根本不是函數！<br>
+  特別地，如果 $y_1 = y_2$，則 $a = \dfrac{0}{x_2 - x_1} = 0$，這條線立刻就是常數函數 $y = y_1$。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（由兩點求線型函數）</span>
+  已知線型函數 $y = ax + b$ 的圖形通過 $A(-2, 7)$ 與 $B(4, -5)$ 兩點，求：
+  <ol>
+    <li>(1) 此線型函數的關係式。</li>
+    <li>(2) 當 $x = 10$ 時的函數值。</li>
+    <li>(3) 若點 $C(k, 1)$ 也在這條直線上，求 $k$。</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：看到「線型函數通過兩點」，先設 $y = ax + b$，用兩點求 $a$ 與 $b$。<br>
+    (1) <strong>用變化率（斜率）求 $a$</strong>：
+    $$a = \frac{y_2 - y_1}{x_2 - x_1} = \frac{-5 - 7}{4 - (-2)} = \frac{-12}{6} = -2$$
+    （也可以用聯立：$\begin{cases}7 = -2a + b \\ -5 = 4a + b\end{cases}$，下式減上式得 $-12 = 6a \implies a = -2$。）<br>
+    將 $a = -2$ 與 $A(-2, 7)$ 代入 $y = ax + b$：
+    $$7 = (-2)(-2) + b \implies 7 = 4 + b \implies b = 3$$
+    <strong>驗算</strong>：把 $B(4, -5)$ 代入 $y = -2x + 3$，得 $-2(4) + 3 = -5$，正確！<br>
+    故此線型函數為 $y = -2x + 3$。<br><br>
+    (2) 將 $x = 10$ 代入 $y = -2x + 3$：
+    $$y = -2(10) + 3 = -17$$
+    (3) 因為 $C(k, 1)$ 在直線上，代入 $y = -2x + 3$：
+    $$1 = -2k + 3 \implies 2k = 2 \implies k = 1$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（平行條件、平移與常數函數求式）</span>
+  依下列各條件，分別求出線型函數的關係式：
+  <ol>
+    <li>(1) 圖形與 $x$ 軸平行，且通過點 $(-3, 8)$。</li>
+    <li>(2) 圖形與直線 $y = 3x - 5$ 平行，且通過點 $(2, -1)$。</li>
+    <li>(3) 將 $y = -2x + 4$ 的圖形向下平移 $7$ 個單位後所得的新線型函數。</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：兩條直線「平行」代表傾斜程度完全一樣，也就是一次項係數 $a$ 相等（且常數項 $b$ 不同，才不重合）！<br>
+    (1) 與 $x$ 軸平行的直線是<strong>常數函數</strong>，形如 $y = b$。因為通過 $(-3, 8)$，所以 $b = 8$，關係式為 $y = 8$。<br><br>
+    (2) 與 $y = 3x - 5$ 平行，表示 $a = 3$，故設所求函數為 $y = 3x + b$。<br>
+    將點 $(2, -1)$ 代入：
+    $$-1 = 3(2) + b \implies -1 = 6 + b \implies b = -7$$
+    檢查常數項 $-7 \neq -5$，確實平行且不重合。故所求關係式為 $y = 3x - 7$。<br><br>
+    (3) 圖形向下平移 $7$ 個單位，代表每個點的 $x$ 不變、$y$ 坐標全部減 $7$：
+    $$y = (-2x + 4) - 7 = -2x - 3$$
+  </div></details>
+</div>
+
+<h2>五、線型函數圖形的交點、平移與大小比較</h2>
+<p>如果把兩個線型函數畫在同一個坐標平面上，兩條不平行的直線會交於一點。這個交點在代數與幾何上同時扮演關鍵角色！</p>
+
+<div class="box thm">
+  <span class="label">性質　兩線型函數圖形的交點與高低比較</span>
+  設兩線型函數為 $L_1: y = a_1 x + b_1$ 與 $L_2: y = a_2 x + b_2$（$a_1 \neq a_2$）：
+  <ol>
+    <li><strong>交點坐標＝聯立方程式的解</strong>：交點 $P(x_0, y_0)$ 同時在 $L_1$ 與 $L_2$ 上，因此 $(x_0, y_0)$ 正是聯立方程式 $\begin{cases} y = a_1 x + b_1 \\ y = a_2 x + b_2 \end{cases}$ 的唯一解（也就是滿足 $a_1 x_0 + b_1 = a_2 x_0 + b_2$）。</li>
+    <li><strong>圖形高低＝函數值大小</strong>：在同一個 $x$ 值的位置（沿著同一條鉛直線往上找），誰的圖形在<strong>上方</strong>，誰的函數值 $y$ 就<strong>比較大</strong>。</li>
+    <li><strong>圖形平移法則</strong>：將 $y = ax + b$ 的圖形
+      <ul>
+        <li>向上平移 $k$ 單位（$k \gt  0$）$\implies y = ax + b + k$</li>
+        <li>向下平移 $k$ 單位（$k \gt  0$）$\implies y = ax + b - k$</li>
+        <li>向右平移 $h$ 單位（$h \gt  0$）$\implies y = a(x - h) + b$</li>
+        <li>向左平移 $h$ 單位（$h \gt  0$）$\implies y = a(x + h) + b$</li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼「向右平移 $h$ 單位」是把 $x$ 換成 $(x - h)$，而不是 $(x + h)$？</span>
+  很多同學第一次看到「右移卻用減號」會覺得違反直覺，其實用具體的點一算就豁然開朗！<br>
+  設原直線 $y = 2x$ 上有一點 $A(1, 2)$。把整條直線<strong>向右平移 3 單位</strong>後，點 $A$ 會移動到新位置 $A'(4, 2)$（$x$ 坐標增加了 3，而 $y$ 坐標維持 2 不變）。<br>
+  為了讓新方程式在代入「比較大的新坐標 $x' = 4$」時，仍算出原本的 $y = 2$，我們必須先把新坐標<strong>扣回 3</strong>（還原成原本的 $x = x' - 3 = 1$），再丟進原公式 $y = 2(\text{原 } x)$！<br>
+  因此新關係式就是 $y = 2(x - 3) = 2x - 6$。驗算：把 $A'(4, 2)$ 代入 $y = 2(4 - 3) = 2$，完全吻合！<br>
+  由此可見：<strong>「上加下減」改的是輸出 $y$；「左加右減」是為了把新輸入 $x$ 還原回舊輸入。</strong>
+</div>
+
+<svg width="520" height="390" viewBox="0 0 520 390" role="img" aria-label="兩線型函數 y=x+1 與 y=-2x+7 的交點 (2,3) 及左右區間大小比較圖">
+  <!-- Origin at (160, 310), scale 40px per unit, x in [-3, 7], y in [-1, 7] -->
+  <g stroke="#e8e5dc" stroke-width="1">
+    <line x1="40" y1="30" x2="40" y2="350"/><line x1="80" y1="30" x2="80" y2="350"/>
+    <line x1="120" y1="30" x2="120" y2="350"/><line x1="200" y1="30" x2="200" y2="350"/>
+    <line x1="240" y1="30" x2="240" y2="350"/><line x1="280" y1="30" x2="280" y2="350"/>
+    <line x1="320" y1="30" x2="320" y2="350"/><line x1="360" y1="30" x2="360" y2="350"/>
+    <line x1="400" y1="30" x2="400" y2="350"/><line x1="440" y1="30" x2="440" y2="350"/>
+    <line x1="40" y1="30" x2="440" y2="30"/><line x1="40" y1="70" x2="440" y2="70"/>
+    <line x1="40" y1="110" x2="440" y2="110"/><line x1="40" y1="150" x2="440" y2="150"/>
+    <line x1="40" y1="190" x2="440" y2="190"/><line x1="40" y1="230" x2="440" y2="230"/>
+    <line x1="40" y1="270" x2="440" y2="270"/><line x1="40" y1="350" x2="440" y2="350"/>
+  </g>
+
+  <!-- Shaded triangle formed by L1, L2, and x-axis: (-1,0)->(120,310), (3.5,0)->(300,310), (2,3)->(240,190) -->
+  <polygon points="120,310 300,310 240,190" fill="#eaf2fb" opacity="0.75"/>
+
+  <!-- Axes -->
+  <line x1="30" y1="310" x2="465" y2="310" stroke="#1f2933" stroke-width="2"/>
+  <polygon points="468,310 458,305 458,315" fill="#1f2933"/>
+  <line x1="160" y1="365" x2="160" y2="18" stroke="#1f2933" stroke-width="2"/>
+  <polygon points="160,14 155,24 165,24" fill="#1f2933"/>
+  <text x="474" y="315" font-size="15" font-style="italic">x</text>
+  <text x="168" y="24" font-size="15" font-style="italic">y</text>
+
+  <!-- Axis labels -->
+  <g font-size="12" fill="#5f6b7a" text-anchor="middle">
+    <text x="80" y="326">−2</text><text x="120" y="326">−1</text>
+    <text x="148" y="326">O</text>
+    <text x="200" y="326">1</text><text x="240" y="326">2</text><text x="280" y="326">3</text>
+    <text x="320" y="326">4</text><text x="360" y="326">5</text><text x="400" y="326">6</text>
+  </g>
+  <g font-size="12" fill="#5f6b7a" text-anchor="end">
+    <text x="153" y="34">7</text><text x="153" y="74">6</text><text x="153" y="114">5</text>
+    <text x="153" y="154">4</text><text x="153" y="194">3</text><text x="153" y="234">2</text>
+    <text x="153" y="274">1</text>
+  </g>
+
+  <!-- Dashed guide at x=2 -->
+  <line x1="240" y1="30" x2="240" y2="310" stroke="#5f6b7a" stroke-width="1.3" stroke-dasharray="5,4"/>
+
+  <!-- L1: y = x + 1 => x=-2 => y=-1 (80,350); x=6 => y=7 (400,30) -->
+  <line x1="80" y1="350" x2="400" y2="30" stroke="#2f5d8a" stroke-width="2.6"/>
+  <text x="362" y="52" font-size="14" font-weight="700" fill="#2f5d8a">L₁: y = x + 1</text>
+
+  <!-- L2: y = -2x + 7 => x=0 => y=7 (160,30); x=4 => y=-1 (320,350) -->
+  <line x1="160" y1="30" x2="320" y2="350" stroke="#b8422b" stroke-width="2.6"/>
+  <text x="174" y="54" font-size="14" font-weight="700" fill="#b8422b">L₂: y = −2x + 7</text>
+
+  <!-- Key points -->
+  <circle cx="240" cy="190" r="5" fill="#1f2933"/>
+  <text x="250" y="186" font-size="13" font-weight="700" fill="#1f2933">P(2, 3)</text>
+  <circle cx="120" cy="310" r="4.5" fill="#2f5d8a"/>
+  <text x="108" y="298" font-size="12" text-anchor="middle" fill="#2f5d8a">(−1, 0)</text>
+  <circle cx="300" cy="310" r="4.5" fill="#b8422b"/>
+  <text x="328" y="298" font-size="12" fill="#b8422b">(3.5, 0)</text>
+
+  <!-- Region annotations -->
+  <text x="365" y="140" font-size="12" fill="#2f5d8a">x &gt; 2 時，L₁ 在上方</text>
+  <text x="365" y="156" font-size="12" fill="#2f5d8a">x + 1 &gt; −2x + 7</text>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 9（兩直線交點、不等式判讀與圍成面積）</span>
+  如上圖，已知兩線型函數 $L_1: y = x + 1$ 與 $L_2: y = -2x + 7$，試求：
+  <ol>
+    <li>(1) $L_1$ 與 $L_2$ 的交點 $P$ 坐標。</li>
+    <li>(2) 當 $x$ 滿足什麼範圍時，$L_1$ 的函數值大於 $L_2$ 的函數值（即 $x + 1 \gt  -2x + 7$）？</li>
+    <li>(3) $L_1$、$L_2$ 與 $x$ 軸所圍成的三角形面積。</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：交點解聯立；大小比較看交點左邊或右邊誰在上方；與 $x$ 軸圍成的三角形，底就在 $x$ 軸上，高就是交點的 $|y|$ 坐標。<br>
+    (1) 解聯立方程式 $\begin{cases} y = x + 1 \\ y = -2x + 7 \end{cases}$，令兩式相等：
+    $$x + 1 = -2x + 7 \implies 3x = 6 \implies x = 2$$
+    代回 $y = x + 1$ 得 $y = 2 + 1 = 3$。故交點為 $P(2, 3)$。<br><br>
+    (2) 從圖形觀察：交點在 $x = 2$。當 $x \gt  2$ 時，$L_1$（藍線）位在 $L_2$（紅線）的上方，表示 $L_1$ 的函數值較大。<br>
+    用代數驗證：$x + 1 \gt  -2x + 7 \implies 3x \gt  6 \implies x \gt  2$，結果完全一致！<br><br>
+    (3) 求兩直線與 $x$ 軸（$y = 0$）的交點：
+    <ul>
+      <li>$L_1$：令 $y = 0 \implies x + 1 = 0 \implies x = -1$，交於 $A(-1, 0)$。</li>
+      <li>$L_2$：令 $y = 0 \implies -2x + 7 = 0 \implies x = \dfrac{7}{2} = 3.5$，交於 $B\left(\dfrac{7}{2}, 0\right)$。</li>
+    </ul>
+    三角形 $\triangle PAB$ 的底 $\overline{AB} = \dfrac{7}{2} - (-1) = \dfrac{9}{2}$，高為點 $P(2, 3)$ 到 $x$ 軸的距離 $|3| = 3$。
+    $$\triangle PAB \text{ 面積} = \frac{1}{2} \times \frac{9}{2} \times 3 = \frac{27}{4}$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（善用線型函數的等差性質速解）</span>
+  設 $y = f(x)$ 為一個線型函數，已知當 $x = 2$ 時 $y = 5$（即 $f(2) = 5$），當 $x = 6$ 時 $y = 17$（即 $f(6) = 17$）。不一定要先求出 $a, b$，試求：
+  <ol>
+    <li>(1) $f(10)$ 的值。</li>
+    <li>(2) $f(2026) - f(2022)$ 的值。</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：看到 $x$ 的間距一樣（$2 \to 6 \to 10$ 每次都加 $4$，而 $2026 - 2022 = 4$），馬上想到線型函數的「固定變化率」與等差性質！<br>
+    (1) $x$ 從 $2$ 增加到 $6$（增加了 $4$），$y$ 從 $5$ 增加到 $17$（增加了 $12$）。<br>
+    現在 $x$ 從 $6$ 再增加 $4$ 到 $10$，因為線型函數的變化率固定，$y$ 也會再增加 $12$：
+    $$f(10) = 17 + 12 = 29$$
+    <em>（驗算：斜率 $a = \dfrac{17 - 5}{6 - 2} = 3$，設 $f(x) = 3x + b$，代入 $(2, 5)$ 得 $b = -1$，故 $f(10) = 3(10) - 1 = 29$。）</em><br><br>
+    (2) 因為 $2026 - 2022 = 4$，無論起點在哪裡，只要 $x$ 增加 $4$，線型函數的 $y$ 值就固定增加 $12$！
+    $$f(2026) - f(2022) = f(6) - f(2) = 17 - 5 = 12$$
+    （也可以用 $a(2026 - 2022) = 3 \times 4 = 12$ 驗證，超快又不會算錯大數字！）
+  </div></details>
+</div>
+
+<h2>六、線型函數的生活應用</h2>
+<p>在真實生活與自然科學中，只要某個量具有「<strong>固定初始值 $b$ ＋ 固定變化速率 $a$</strong>」，就可以用線型函數 $y = ax + b$ 建模！</p>
+
+<div class="box tip">
+  <span class="label">💡 建立線型函數應用模型的三步驟</span>
+  <ol>
+    <li><strong>定變數與範圍</strong>：寫清楚 $x$ 與 $y$ 各代表什麼量（連同單位），並注意 $x$ 的合理範圍（例如時間、人數、重量不能小於 $0$，蠟燭長度也不能變負的）。</li>
+    <li><strong>找參數列關係式</strong>：若題目直接給「初始值」與「每單位增加／減少量」，就直接寫 $y = (\text{速率})x + (\text{初始值})$；若題目給兩組測量數據，就用第四節的兩點求式法。</li>
+    <li><strong>代值計算並檢驗</strong>：算出答案後，檢查是否落在合理範圍內，單位是否正確。</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（科學應用：攝氏與華氏溫度換算）</span>
+  攝氏溫度（$x^\circ\mathrm{C}$）與華氏溫度（$y^\circ\mathrm{F}$）呈線型函數關係。已知在一大氣壓下，水的冰點是 $0^\circ\mathrm{C}$（相當於 $32^\circ\mathrm{F}$），水的沸點是 $100^\circ\mathrm{C}$（相當於 $212^\circ\mathrm{F}$）。求：
+  <ol>
+    <li>(1) $y$ 與 $x$ 的線型函數關係式。</li>
+    <li>(2) 室溫 $25^\circ\mathrm{C}$ 相當於華氏幾度？華氏 $68^\circ\mathrm{F}$ 又相當於攝氏幾度？</li>
+    <li>(3) 在幾度時，攝氏溫度與華氏溫度的讀數恰好相同？</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：題目給了兩組對應數據 $(0, 32)$ 與 $(100, 212)$，且其中一組剛好是 $x = 0$，直接送我們 $b = 32$！<br>
+    (1) 設 $y = ax + b$。將 $(0, 32)$ 代入得 $b = 32$。<br>
+    再將 $(100, 212)$ 代入 $y = ax + 32$：
+    $$212 = 100a + 32 \implies 100a = 180 \implies a = \frac{180}{100} = \frac{9}{5}$$
+    故關係式為 $y = \dfrac{9}{5}x + 32$。<br><br>
+    (2) 當 $x = 25$ 時：$y = \dfrac{9}{5}(25) + 32 = 45 + 32 = 77$，即 $77^\circ\mathrm{F}$。<br>
+    　　當 $y = 68$ 時：$68 = \dfrac{9}{5}x + 32 \implies 36 = \dfrac{9}{5}x \implies x = 36 \times \dfrac{5}{9} = 20$，即 $20^\circ\mathrm{C}$。<br><br>
+    (3) 讀數相同代表 $y = x$，代入關係式：
+    $$x = \frac{9}{5}x + 32 \implies -\frac{4}{5}x = 32 \implies x = 32 \times \left(-\frac{5}{4}\right) = -40$$
+    所以在 $-40^\circ\mathrm{C}$（同時也是 $-40^\circ\mathrm{F}$）時，兩者讀數相同。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（經濟決策：電信資費方案比較）</span>
+  某電信公司推出兩種通話費率方案：
+  <ul>
+    <li><strong>甲方案</strong>：月租費 200 元，每通話 1 分鐘另收 3 元。</li>
+    <li><strong>乙方案</strong>：月租費 500 元，每通話 1 分鐘另收 1 元。</li>
+  </ul>
+  設每月通話時間為 $x$ 分鐘（$x \ge 0$），兩方案的月費分別為 $y_1$ 元與 $y_2$ 元。試寫出關係式，並分析通話幾分鐘時哪一個方案較划算。
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：先列出兩個線型函數，求出交點（費率相同的門檻），再比較交點左右哪一條線在「下方」（費用較便宜）！<br>
+    <strong>步驟 1：列關係式</strong><br>
+    甲方案：$y_1 = 3x + 200$（$x \ge 0$）<br>
+    乙方案：$y_2 = x + 500$（$x \ge 0$）<br><br>
+    <strong>步驟 2：求兩方案費用相同的交點</strong><br>
+    令 $y_1 = y_2$：
+    $$3x + 200 = x + 500 \implies 2x = 300 \implies x = 150$$
+    此時兩方案費用皆為 $150 + 500 = 650$ 元，交點為 $(150, 650)$。<br><br>
+    <strong>步驟 3：分區間比較</strong><br>
+    <ul>
+      <li>當 $0 \le x \lt  150$ 分鐘時：$y_1 \lt  y_2$（甲方案圖形在下方），選<strong>甲方案</strong>較划算。</li>
+      <li>當 $x = 150$ 分鐘時：$y_1 = y_2 = 650$ 元，兩方案<strong>一樣划算</strong>。</li>
+      <li>當 $x \gt  150$ 分鐘時：$y_2 \lt  y_1$（乙方案圖形在下方），選<strong>乙方案</strong>較划算。</li>
+    </ul>
+  </div></details>
+</div>
+
+<svg width="555" height="270" viewBox="0 0 555 270" role="img" aria-label="電信甲方案 y=3x+200 與乙方案 y=x+500 費用比較圖，交點於通話 150 分鐘、費用 650 元">
+  <!-- Origin (70, 230); x: 0..250 min -> 0..400px (1.6px/min); y: 0..1000 yuan -> 0..200px (0.2px/yuan) -->
+  <g stroke="#e8e5dc" stroke-width="1">
+    <line x1="150" y1="30" x2="150" y2="230"/><line x1="230" y1="30" x2="230" y2="230"/>
+    <line x1="310" y1="30" x2="310" y2="230"/><line x1="390" y1="30" x2="390" y2="230"/>
+    <line x1="470" y1="30" x2="470" y2="230"/>
+    <line x1="70" y1="190" x2="470" y2="190"/><line x1="70" y1="150" x2="470" y2="150"/>
+    <line x1="70" y1="110" x2="470" y2="110"/><line x1="70" y1="70" x2="470" y2="70"/>
+    <line x1="70" y1="30" x2="470" y2="30"/>
+  </g>
+  <!-- Axes -->
+  <line x1="70" y1="230" x2="488" y2="230" stroke="#1f2933" stroke-width="2"/>
+  <polygon points="492,230 482,225 482,235" fill="#1f2933"/>
+  <line x1="70" y1="230" x2="70" y2="18" stroke="#1f2933" stroke-width="2"/>
+  <polygon points="70,14 65,24 75,24" fill="#1f2933"/>
+  <text x="455" y="258" font-size="12" fill="#1f2933">通話時間 x（分）</text>
+  <text x="15" y="13" font-size="12" fill="#1f2933">月費 y（元）</text>
+
+  <!-- Ticks -->
+  <g font-size="11" fill="#5f6b7a" text-anchor="middle">
+    <text x="70" y="245">0</text><text x="150" y="245">50</text><text x="230" y="245">100</text>
+    <text x="310" y="245">150</text><text x="390" y="245">200</text><text x="470" y="245">250</text>
+  </g>
+  <g font-size="11" fill="#5f6b7a" text-anchor="end">
+    <text x="63" y="194">200</text><text x="63" y="154">400</text><text x="63" y="114">600</text>
+    <text x="63" y="74">800</text><text x="63" y="34">1000</text>
+  </g>
+
+  <!-- Plan A: y = 3x + 200 => (0,200)->(70,190); (250,950)->(470,40) -->
+  <line x1="70" y1="190" x2="470" y2="40" stroke="#2f5d8a" stroke-width="2.5"/>
+  <text x="382" y="54" font-size="12" font-weight="700" fill="#2f5d8a">甲：y₁ = 3x + 200</text>
+
+  <!-- Plan B: y = x + 500 => (0,500)->(70,130); (250,750)->(470,80) -->
+  <line x1="70" y1="130" x2="470" y2="80" stroke="#3c8c74" stroke-width="2.5"/>
+  <text x="382" y="106" font-size="12" font-weight="700" fill="#3c8c74">乙：y₂ = x + 500</text>
+
+  <!-- Intersection (150, 650) => x=70+150*1.6=310, y=230-650*0.2=100 -->
+  <line x1="310" y1="100" x2="310" y2="230" stroke="#5f6b7a" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="70" y1="100" x2="310" y2="100" stroke="#5f6b7a" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <circle cx="310" cy="100" r="5" fill="#b8422b"/>
+  <text x="275" y="90" font-size="12" font-weight="700" fill="#b8422b">(150, 650)</text>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 13（負斜率消耗模型與合理範圍）</span>
+  有一根原長 $24\text{ cm}$ 的蠟燭，點燃後以固定速率燃燒。已知點燃 $2$ 小時後，蠟燭剩下 $18\text{ cm}$。設點燃 $x$ 小時後，蠟燭剩餘長度為 $y\text{ cm}$，求：
+  <ol>
+    <li>(1) $y$ 與 $x$ 的線型函數關係式，以及自變數 $x$ 的合理範圍。</li>
+    <li>(2) 點燃 $5$ 小時後，蠟燭還剩多少公分？</li>
+    <li>(3) 若點燃 $10$ 小時後，代入公式算出的 $y$ 是多少？這代表蠟燭長度真的是負的嗎？</li>
+  </ol>
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：消耗問題的斜率 $a$ 是負數！別忘了求蠟燭「完全燒完（$y = 0$）」的時間，那就是 $x$ 的上限。<br>
+    (1) 原長 $24\text{ cm}$ 表示點 $A(0, 24)$，點燃 $2$ 小時剩 $18\text{ cm}$ 表示點 $B(2, 18)$。<br>
+    每小時變化量（斜率）：
+    $$a = \frac{18 - 24}{2 - 0} = -3 \quad (\text{每小時燒掉 } 3\text{ cm})$$
+    初始值 $b = 24$，故關係式為 $y = -3x + 24$。<br>
+    當蠟燭燒完時 $y = 0 \implies -3x + 24 = 0 \implies x = 8$（小時）。<br>
+    因為時間不能小於 $0$、蠟燭長度也不能小於 $0$，所以合理範圍為 $0 \le x \le 8$（此時圖形是一條線段，而非無限延伸的直線）。<br><br>
+    (2) 當 $x = 5$（落在 $0 \le x \le 8$ 內）時：$y = -3(5) + 24 = 9$，還剩 $9\text{ cm}$。<br><br>
+    (3) 若硬把 $x = 10$ 代入，會算出 $-3(10) + 24 = -6$。但蠟燭在第 $8$ 小時就已經燒光了！因此 $x = 10$ 超出線性模型的適用範圍，實際剩餘長度為 $0\text{ cm}$。
+  </div></details>
+</div>
+
+<h2>七、進階延伸（舊課綱與高中銜接）</h2>
+<p>以下三個延伸主題在現行 108 課綱國中段考不一定必考，但在舊課綱題庫、資優競賽與高中數學裡非常重要，提前認識可以讓你視野大開！</p>
+
+<div class="box ext">
+  <span class="label">🌟 延伸 1　函數記法 $f(x)$ 的代換技巧（舊課綱／高中先修）</span>
+  當函數寫成 $f(x)$ 時，括號裡的 $x$ 其實只是一個「空位（佔位符）」。不管括號裡塞進什麼式子，等號右邊所有的 $x$ 都跟著換成那個式子！<br>
+  <strong>延伸例題</strong>：設函數 $f$ 滿足 $f(2x - 1) = 6x + 5$，求：(1) $f(7)$；(2) $f(x)$ 的關係式。
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：不要把 $7$ 直接代入 $6x + 5$！括號裡的是 $2x - 1$，必須讓整個 $2x - 1$ 等於 $7$。<br>
+    (1) 令 $2x - 1 = 7 \implies 2x = 8 \implies x = 4$。<br>
+    將 $x = 4$ 代入原式兩邊：
+    $$f(2 \times 4 - 1) = 6 \times 4 + 5 \implies f(7) = 29$$
+    (2) <strong>變數代換法</strong>：令 $t = 2x - 1$，反解出 $x = \dfrac{t + 1}{2}$，代入等號右邊：
+    $$f(t) = 6\left(\frac{t + 1}{2}\right) + 5 = 3(t + 1) + 5 = 3t + 8$$
+    把變數名稱 $t$ 改回習慣的 $x$，即得 $f(x) = 3x + 8$。<br>
+    <strong>驗算</strong>：用 $f(x) = 3x + 8$ 算 $f(7) = 3(7) + 8 = 29$，且 $f(2x - 1) = 3(2x - 1) + 8 = 6x + 5$，完全正確！
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🌟 延伸 2　斜率與兩直線垂直條件（高中直線方程式先修）</span>
+  在線型函數 $y = mx + b$ 中，我們把 $x$ 的係數 $m$ 稱為直線的<strong>斜率</strong>。兩條斜直線 $L_1: y = m_1 x + b_1$ 與 $L_2: y = m_2 x + b_2$ 有兩個超級好用的幾何判別公式：
+  <ul>
+    <li><strong>平行</strong>：$m_1 = m_2$（且 $b_1 \neq b_2$）。</li>
+    <li><strong>互相垂直</strong>：$m_1 \times m_2 = -1$（亦即兩斜率互為「負倒數」）。</li>
+  </ul>
+  <em>（為什麼垂直時 $m_1 m_2 = -1$？把向右 $1$、向上 $m_1$ 的直角三角形逆時針旋轉 $90^\circ$，它會變成向左 $m_1$、向上 $1$，斜率就是 $\dfrac{1}{-m_1} = -\dfrac{1}{m_1}$！）</em><br>
+  <strong>延伸例題</strong>：求通過點 $(4, 1)$ 且與直線 $y = 2x - 3$ 互相垂直的線型函數。
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：先由垂直條件 $m_1 m_2 = -1$ 求出新斜率，再代入已知點求 $b$。<br>
+    原直線斜率 $m_1 = 2$，設所求直線斜率為 $m_2$，由 $2 \cdot m_2 = -1$ 得 $m_2 = -\dfrac{1}{2}$。<br>
+    設所求線型函數為 $y = -\dfrac{1}{2}x + b$，代入點 $(4, 1)$：
+    $$1 = -\frac{1}{2}(4) + b \implies 1 = -2 + b \implies b = 3$$
+    故所求線型函數為 $y = -\dfrac{1}{2}x + 3$。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🌟 延伸 3　絕對值函數與分段線型圖形（競賽入門）</span>
+  形如 $y = |x - 2| + 1$ 的函數雖然有絕對值，但只要依照「絕對值裡面的正負」分段討論，它其實是由<strong>兩條射線拼接成的 V 字形折線</strong>！
+  <ul>
+    <li>當 $x \ge 2$ 時，$x - 2 \ge 0$，去絕對值不變號：$y = (x - 2) + 1 = x - 1$（斜率 $+1$）。</li>
+    <li>當 $x \lt  2$ 時，$x - 2 \lt  0$，去絕對值加負號：$y = -(x - 2) + 1 = -x + 3$（斜率 $-1$）。</li>
+  </ul>
+  <strong>延伸例題</strong>：求 $y = |x - 2| + 1$ 的最小值，以及此函數圖形與水平線 $y = 4$ 所圍成的三角形面積。
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：絕對值恆大於等於 $0$，所以最小值在絕對值為 $0$ 處發生；與 $y = 4$ 的交點只要解 $|x - 2| + 1 = 4$。<br>
+    (1) 因為 $|x - 2| \ge 0$，所以 $y = |x - 2| + 1 \ge 1$；當 $x = 2$ 時有<strong>最小值 $1$</strong>，折線頂點為 $V(2, 1)$。<br>
+    (2) 求與 $y = 4$ 的交點：
+    $$|x - 2| + 1 = 4 \implies |x - 2| = 3 \implies x - 2 = 3 \text{ 或 } -3 \implies x = 5 \text{ 或 } -1$$
+    得兩交點 $A(-1, 4)$、$B(5, 4)$。<br>
+    三角形 $\triangle VAB$ 的底 $\overline{AB} = 5 - (-1) = 6$，高為 $4 - 1 = 3$，面積為：
+    $$\frac{1}{2} \times 6 \times 3 = 9$$
+  </div></details>
+</div>
+
+<h2>八、常見錯誤總體檢</h2>
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤與避雷指南</span>
+  <ul>
+    <li><strong>錯誤 1：以為「多對一」不是函數。</strong><br>
+      <em>錯在哪</em>：誤以為函數必須一對一，於是把常數函數 $y = 5$ 或 $y = x^2$ 判成「不是函數」。<br>
+      <em>正確做法</em>：牢記「<strong>多對一可以，一對多不行</strong>」。只要每個 $x$ 都只射出 1 支箭（對應唯一 $y$），就是函數。</li>
+    <li><strong>錯誤 2：把鉛直線 $x = 3$ 當成線型函數。</strong><br>
+      <em>錯在哪</em>：因為 $x = 3$ 的圖形也是直線，就誤認為它是線型函數。<br>
+      <em>正確做法</em>：$x = 3$ 時 $y$ 可以是任意數（一對多），連函數都不是！線型函數只包含斜直線（$y = ax + b, a \neq 0$）和水平線（$y = b$）。</li>
+    <li><strong>錯誤 3：混淆「一次函數」與「線型函數」。</strong><br>
+      <em>錯在哪</em>：題目問「哪些是一次函數」，卻把常數函數 $y = -4$ 也選進去；或求「一次函數」的參數時忘記加上 $a \neq 0$ 的限制。<br>
+      <em>正確做法</em>：線型函數包含一次函數（$a \neq 0$）與常數函數（$a = 0$）；看到「一次函數」務必檢查 $x$ 的係數不可為 $0$。</li>
+    <li><strong>錯誤 4：把 $y = \dfrac{2}{x} + 1$ 當成線型函數。</strong><br>
+      <em>錯在哪</em>：看到 $x$ 沒有寫次方就以為是一次式。<br>
+      <em>正確做法</em>：$x$ 在<strong>分母</strong>代表 $x^{-1}$，不是線型函數；只有 $x$ 在分子（如 $y = \dfrac{x}{2} + 1$）才是線型函數。</li>
+    <li><strong>錯誤 5：判斷象限時忽略常數項前的負號。</strong><br>
+      <em>錯在哪</em>：題目給 $y = ax - b$ 且 $b \gt  0$，卻看到 $b \gt  0$ 就以為交在 $y$ 軸正向。<br>
+      <em>正確做法</em>：先令 $x = 0$ 直接算出 $y$ 截距（這裡是 $-b \lt  0$），再看斜率 $a$ 的正負，絕不死背符號表。</li>
+    <li><strong>錯誤 6：應用題算完忽略自變數的合理範圍。</strong><br>
+      <em>錯在哪</em>：蠟燭燒光後仍繼續代公式算出負長度，或畫圖時畫出 $x \lt  0$ 的負時間區域。<br>
+      <em>正確做法</em>：應用題一定要檢查實際意義（$x \ge 0$、$y \ge 0$ 或整數限制）。</li>
+  </ul>
+</div>
+
+<h2>九、隨堂練習</h2>
+<ol class="practice">
+  <li>下列敘述中，$y$ 是 $x$ 的函數的有哪些？（複選）<br>
+    (A) $y = 5x - 1$　(B) $y = -7$　(C) $x = 4$　(D) $y^2 = 4x$（$x \ge 0$）　(E) $y = |x|$
+    <div class="answer-space"></div>
+  </li>
+  <li>已知線型函數 $y = -3x + 5$，求：(1) 當 $x = -2$ 時的函數值；(2) 當函數值為 $-10$ 時，$x$ 的值。
+    <div class="answer-space"></div>
+  </li>
+  <li>若 $y = (k + 4)x^2 + (2k - 1)x + 3$ 為 $x$ 的線型函數，求 $k$ 的值，並判斷此時它是一次函數還是常數函數。
+    <div class="answer-space"></div>
+  </li>
+  <li>求線型函數 $y = 4x - 12$ 的圖形與 $x$ 軸、$y$ 軸的交點坐標，以及此圖形與兩坐標軸圍成的三角形面積。
+    <div class="answer-space"></div>
+  </li>
+  <li>已知線型函數 $y = ax + b$ 的圖形通過 $(1, -2)$ 與 $(3, 4)$ 兩點，求此線型函數的關係式。
+    <div class="answer-space"></div>
+  </li>
+  <li>若 $a \gt  0$ 且 $b \lt  0$，請問線型函數 $y = -ax + b$ 的圖形不通過第幾象限？
+    <div class="answer-space"></div>
+  </li>
+  <li>將線型函數 $y = -2x + 3$ 的圖形向上平移 $5$ 個單位後，得到新直線 $L$，求 $L$ 的關係式以及 $L$ 與 $x$ 軸的交點坐標。
+    <div class="answer-space"></div>
+  </li>
+  <li>一個水桶內原本有 $40$ 公升的水，打開水龍頭以固定速率排水，$4$ 分鐘後桶內剩下 $28$ 公升。設排水 $x$ 分鐘後桶內剩餘 $y$ 公升的水，求 $y$ 與 $x$ 的關係式，以及水排乾需要幾分鐘？
+    <div class="answer-space"></div>
+  </li>
+</ol>
+<details><summary>隨堂練習答案與關鍵步驟</summary><div>
+  <ol>
+    <li><strong>(A)、(B)、(E)</strong>。（(C) 鉛直線一對多；(D) $x = 1$ 時 $y = \pm 2$ 一對多。）</li>
+    <li>(1) $y = -3(-2) + 5 = 11$；(2) $-10 = -3x + 5 \implies 3x = 15 \implies x = 5$。</li>
+    <li>二次項係數為 $0 \implies k + 4 = 0 \implies k = -4$。代回一次項係數 $2(-4) - 1 = -9 \neq 0$，函數為 $y = -9x + 3$，是<strong>一次函數</strong>。</li>
+    <li>令 $y = 0 \implies x = 3$，交 $x$ 軸於 $(3, 0)$；令 $x = 0 \implies y = -12$，交 $y$ 軸於 $(0, -12)$。面積 $= \dfrac{1}{2} \times |3| \times |-12| = 18$。</li>
+    <li>$a = \dfrac{4 - (-2)}{3 - 1} = \dfrac{6}{2} = 3$；代入 $(1, -2)$ 得 $-2 = 3(1) + b \implies b = -5$，故為 $y = 3x - 5$。</li>
+    <li>因為 $a \gt  0$，所以 $-a \lt  0$（左上往右下）；又 $b \lt  0$（交 $y$ 軸負向），圖形過二、三、四象限，故<strong>不通過第一象限</strong>。</li>
+    <li>向上平移 $5$ 單位得 $y = -2x + 3 + 5 = -2x + 8$。令 $y = 0 \implies -2x + 8 = 0 \implies x = 4$，交 $x$ 軸於 $(4, 0)$。</li>
+    <li>每分鐘排水量 $\dfrac{28 - 40}{4 - 0} = -3$ 公升，關係式為 $y = -3x + 40$（$0 \le x \le \dfrac{40}{3}$）。令 $y = 0 \implies x = \dfrac{40}{3}$ 分鐘（即 $13$ 分 $20$ 秒）。</li>
+  </ol>
+</div></details>
+
+<h2>十、課後習題</h2>
+
+<h3>【基礎題】</h3>
+<ol class="practice">
+  <li>已知常數函數 $y = c$ 的圖形通過點 $(-5, 9)$，求當 $x = 100$ 時的函數值與當 $x = -2026$ 時的函數值之和。</li>
+  <li>已知線型函數 $y = ax + b$ 滿足：當 $x = 0$ 時 $y = -4$，當 $x = 2$ 時 $y = 6$。求 $a, b$ 的值，並求當 $x = -3$ 時的函數值。</li>
+  <li>已知直線 $L$ 與 $y = -\dfrac{1}{2}x + 7$ 平行，且通過點 $(-6, 2)$，求直線 $L$ 的函數關係式。</li>
+  <li>設點 $A(1, 3)$、$B(4, 9)$、$C(k, 17)$ 三點在同一條直線上，求 $k$ 的值。</li>
+</ol>
+
+<h3>【進階題】</h3>
+<ol class="practice" start="5">
+  <li>已知線型函數 $y = ax + b$ 的圖形通過第二、三、四象限，則線型函數 $y = bx - a$ 的圖形<strong>不通過</strong>第幾象限？</li>
+  <li>求兩線型函數 $L_1: y = 2x - 4$ 與 $L_2: y = -x + 5$ 的交點坐標，並求 $L_1$、$L_2$ 與 $y$ 軸所圍成的三角形面積。</li>
+  <li>已知 $y = f(x)$ 為一線型函數，且 $f(3) = 11$、$f(8) = 26$，求：(1) $f(13)$；(2) $f(105) - f(95)$。</li>
+  <li>某遊樂園有兩種購票方案：方案 A 是買一張 300 元的入園門票後，每玩一項遊樂設施再付 40 元；方案 B 是直接買 780 元的一票到底暢玩券。設玩 $x$ 項設施（$x$ 為非負整數），請問至少要玩幾項設施，選方案 B 才會比方案 A 便宜？</li>
+  <li>一彈簧在彈性限度內，掛上 $4\text{ kg}$ 重物時全長為 $18\text{ cm}$，掛上 $10\text{ kg}$ 重物時全長為 $27\text{ cm}$。求：(1) 彈簧原長（未掛重物時的長度）；(2) 若要使彈簧拉長到 $33\text{ cm}$，應掛上幾公斤的重物？</li>
+</ol>
+
+<h3>【挑戰題】</h3>
+<ol class="practice" start="10">
+  <li>（平移與圖形面積）將線型函數 $y = \dfrac{3}{4}x - 3$ 的圖形向左平移 $4$ 個單位後得到新直線 $L'$，求 $L'$ 的關係式，以及原直線、$L'$ 與 $x$ 軸、$y$ 軸所圍成的平行四邊形（提示：檢查四個頂點！）或四邊形面積。</li>
+  <li>（延伸應用：函數代換）已知函數 $f$ 滿足 $f(3x + 2) = 9x - 4$，求 $f(x)$ 的關係式與 $f(-1)$ 的值。</li>
+  <li>（延伸應用：分段線型／絕對值）在直角坐標平面上，求函數 $y = |2x - 6| - 2$ 的最小值，並求此函數圖形與 $x$ 軸所圍成的三角形面積。</li>
+</ol>
+
+<details><summary>課後習題詳解</summary><div>
+  <ol>
+    <li><strong>基礎 1</strong>：常數函數通過 $(-5, 9)$，故 $y = 9$。不論 $x$ 為何，函數值皆為 $9$，故和為 $9 + 9 = 18$。</li>
+    <li><strong>基礎 2</strong>：由 $(0, -4)$ 得 $b = -4$；代入 $(2, 6)$ 得 $6 = 2a - 4 \implies 2a = 10 \implies a = 5$。關係式為 $y = 5x - 4$。當 $x = -3$ 時，$y = 5(-3) - 4 = -19$。</li>
+    <li><strong>基礎 3</strong>：平行表示 $a = -\dfrac{1}{2}$，設 $y = -\dfrac{1}{2}x + b$。代入 $(-6, 2)$：$2 = -\dfrac{1}{2}(-6) + b = 3 + b \implies b = -1$。故 $L: y = -\dfrac{1}{2}x - 1$。</li>
+    <li><strong>基礎 4</strong>：三點共線表示斜率相等：$\dfrac{9 - 3}{4 - 1} = \dfrac{17 - 9}{k - 4} \implies \dfrac{6}{3} = \dfrac{8}{k - 4} \implies 2 = \dfrac{8}{k - 4} \implies k - 4 = 4 \implies k = 8$。</li>
+    <li><strong>進階 5</strong>：$y = ax + b$ 過二、三、四象限 $\implies a \lt  0$ 且 $b \lt  0$。新函數 $y = bx + (-a)$ 中，一次項係數 $b \lt  0$（左上往右下），常數項 $-a \gt  0$（交 $y$ 軸正向），圖形過一、二、四象限，故<strong>不通過第三象限</strong>。</li>
+    <li><strong>進階 6</strong>：解聯立 $2x - 4 = -x + 5 \implies 3x = 9 \implies x = 3$，$y = 2(3) - 4 = 2$，交點為 $P(3, 2)$。<br>
+      $L_1$ 交 $y$ 軸於 $A(0, -4)$，$L_2$ 交 $y$ 軸於 $B(0, 5)$。底 $\overline{AB} = 5 - (-4) = 9$，高為 $P$ 到 $y$ 軸的距離 $|3| = 3$。<br>
+      面積 $= \dfrac{1}{2} \times 9 \times 3 = \dfrac{27}{2}$。</li>
+    <li><strong>進階 7</strong>：斜率 $a = \dfrac{26 - 11}{8 - 3} = \dfrac{15}{5} = 3$。<br>
+      (1) $3, 8, 13$ 等差（公差 $5$），故 $f(13) = 26 + 15 = 41$。<br>
+      (2) $f(105) - f(95) = 3(105 - 95) = 3 \times 10 = 30$。</li>
+    <li><strong>進階 8</strong>：方案 A 費用 $y_A = 40x + 300$，方案 B 費用 $y_B = 780$。要使 B 比 A 便宜，須 $780 \lt  40x + 300 \implies 480 \lt  40x \implies x \gt  12$。因為 $x$ 為整數，所以至少要玩 <strong>13 項</strong>設施。</li>
+    <li><strong>進階 9</strong>：設彈簧長 $y = ax + b$（$x$ 為重物公斤數）。<br>
+      斜率 $a = \dfrac{27 - 18}{10 - 4} = \dfrac{9}{6} = \dfrac{3}{2} = 1.5$（每公斤伸長 $1.5\text{ cm}$）。<br>
+      代入 $(4, 18)$：$18 = 1.5(4) + b = 6 + b \implies b = 12$，故關係式為 $y = 1.5x + 12$。<br>
+      (1) 彈簧原長為 $b = 12\text{ cm}$。<br>
+      (2) 令 $y = 33 \implies 33 = 1.5x + 12 \implies 1.5x = 21 \implies x = 14$ 公斤。</li>
+    <li><strong>挑戰 10</strong>：向左平移 $4$ 單位，將 $x$ 換成 $(x + 4)$：
+      $$L': y = \frac{3}{4}(x + 4) - 3 = \frac{3}{4}x + 3 - 3 = \frac{3}{4}x$$
+      發現 $L'$ 恰好通過原點 $(0, 0)$！因此原直線 $y = \dfrac{3}{4}x - 3$（交兩軸於 $A(4, 0)$、$B(0, -3)$）與 $L'$ 平行，且 $L'$ 過原點 $O(0, 0)$，所以四邊形其實退化為由原直線與兩軸圍成的直角三角形 $\triangle OAB$，面積為 $\dfrac{1}{2} \times 4 \times 3 = 6$。（這題特意檢驗你有沒有把 $L'$ 畫出來確認頂點位置！）</li>
+    <li><strong>挑戰 11</strong>：令 $t = 3x + 2 \implies x = \dfrac{t - 2}{3}$，代入右式：
+      $$f(t) = 9\left(\frac{t - 2}{3}\right) - 4 = 3(t - 2) - 4 = 3t - 10$$
+      故 $f(x) = 3x - 10$，且 $f(-1) = 3(-1) - 10 = -13$。（驗算：令 $3x + 2 = -1 \implies x = -1$，$9(-1) - 4 = -13$，吻合！）</li>
+    <li><strong>挑戰 12</strong>：因為 $|2x - 6| \ge 0$，當 $2x - 6 = 0 \implies x = 3$ 時有<strong>最小值 $-2$</strong>，頂點為 $V(3, -2)$。<br>
+      求與 $x$ 軸（$y = 0$）交點：$|2x - 6| - 2 = 0 \implies |2x - 6| = 2 \implies 2x - 6 = 2$ 或 $-2 \implies x = 4$ 或 $2$。<br>
+      兩交點為 $A(2, 0)$、$B(4, 0)$，底 $\overline{AB} = 4 - 2 = 2$，高為 $|-2| = 2$，三角形面積 $= \dfrac{1}{2} \times 2 \times 2 = 2$。</li>
+  </ol>
+</div></details>
+
+<h2>十一、重點整理</h2>
+<div class="box tip">
+  <span class="label">📝 本課核心公式與概念總表</span>
+  <table>
+    <tr>
+      <th>核心主題</th><th>關鍵公式／判別法</th><th>重點提醒</th>
+    </tr>
+    <tr>
+      <td>函數定義</td>
+      <td>每個 $x$ 對應<strong>唯一</strong> $y$</td>
+      <td>一對一 ✓、多對一 ✓；一對多 ✗、一對無 ✗；圖形用<strong>鉛直線檢驗法</strong></td>
+    </tr>
+    <tr>
+      <td>線型函數</td>
+      <td>$y = ax + b$</td>
+      <td>$a \neq 0$：一次函數（斜直線）；$a = 0$：常數函數（水平線）；$x = k$ 不是函數</td>
+    </tr>
+    <tr>
+      <td>係數幾何意義</td>
+      <td>$a = \dfrac{y_2 - y_1}{x_2 - x_1}$，過 $(0, b)$</td>
+      <td>$a$ 決定傾斜方向與陡峭度（變化率）；$b$ 為 $y$ 截距</td>
+    </tr>
+    <tr>
+      <td>求關係式</td>
+      <td>兩點代入解聯立，或先求 $a$ 再求 $b$</td>
+      <td>平行直線的 $a$ 相同；上移加、下移減；左移 $x \to x + h$、右移 $x \to x - h$</td>
+    </tr>
+    <tr>
+      <td>交點與應用</td>
+      <td>解 $\begin{cases}y = a_1x + b_1 \\ y = a_2x + b_2\end{cases}$</td>
+      <td>交點即兩方案同價點；圖形在上函數值大；應用題別忘 $x$ 的合理範圍</td>
+    </tr>
+  </table>
+  <p style="margin:8px 0 0;">到這裡，國中二年級最重要的代數與坐標工具（多項式、平方根、畢氏定理、一元二次方程式、數列與線型函數）都已經全部就位！接下來進入幾何推理的世界——<strong>下一課《第 9 課：三角形的基本性質》</strong>，我們將從角與邊的關係出發，探索三角形內角和、外角定理與全等性質的嚴密推導。</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_7_等比數列.html">← 上一課：等比數列</a>
+  <a href="lesson_9_三角形的基本性質.html">下一課：三角形的基本性質 →</a>
+</footer>
+</div>
+</body>
+</html>

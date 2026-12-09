@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>國中三年級｜第 9 課 立體圖形</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">國中三年級</a> › 第 9 課</nav>
+
+<header class="lesson">
+  <div class="tag">國中三年級・第 9 課</div>
+  <h1>立體圖形</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>理解空間中「直線與平面垂直」與「兩平面垂直」的意義，並能辨識直角柱、直圓柱、正角錐與直圓錐的頂點、邊與面數特徵。</li>
+    <li>掌握直角柱與直圓柱的展開圖結構，能推導並計算柱體的側面積、表面積與體積（含切割與組合立體）。</li>
+    <li>區分正角錐的高、斜高與側稜長，能利用畢氏定理求出斜高並計算正角錐的表面積。</li>
+    <li>能從展開圖推導直圓錐的母線長、底面半徑與側面扇形圓心角之間的關係，並熟練計算圓錐的表面積。</li>
+    <li>能連續運用畢氏定理求長方體內部對角線與立體圖形中的空間距離，並善用「展開平面法」求立體表面的最短路徑。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  本單元會把國二、國三學過的平面幾何工具全面帶進三維空間，動筆前先複習以下關鍵公式：
+  <ul>
+    <li><strong>國二〈畢氏定理〉</strong>：直角三角形兩股 $a, b$ 與斜邊 $c$ 滿足 $a^2 + b^2 = c^2$。常見畢氏數：$(3,4,5)$、$(5,12,13)$、$(6,8,10)$、$(8,15,17)$、$(7,24,25)$。</li>
+    <li><strong>國二〈三角形的基本性質〉與〈平行與四邊形〉</strong>：等腰三角形頂角平分線垂直平分底邊（三線合一）；邊長為 $a$ 的正三角形高為 $\frac{\sqrt{3}}{2}a$、面積為 $\frac{\sqrt{3}}{4}a^2$；正方形對角線長為 $\sqrt{2}\,a$。</li>
+    <li><strong>國三〈圓的性質〉</strong>：半徑為 $r$ 的圓，周長 $= 2\pi r$、面積 $= \pi r^2$；半徑為 $R$、圓心角為 $\theta$ 的扇形，弧長 $= 2\pi R \times \frac{\theta}{360^\circ}$，面積 $= \pi R^2 \times \frac{\theta}{360^\circ} = \frac{1}{2} \times \text{弧長} \times R$。</li>
+  </ul>
+</div>
+
+<p><strong>【引言：這一課在學什麼？為什麼要學？】</strong><br>
+從國一到國三，我們畫的圖形幾乎都躺在平平的紙面上——三角形、四邊形、圓形都是二維的平面圖形。然而我們真實生活的世界是<strong>三維立體空間</strong>：手中的飲料罐是直圓柱、裝禮物的紙盒是長方體、冰淇淋甜筒是直圓錐、埃及金字塔是正四角錐。設計師想知道「做一個紙盒需要多少平方公分的紙板（表面積）？」、「這個水壺能裝多少毫升的水（體積）？」、「把一把長傘放進長方體行李箱，最多能放多長（空間對角線）？」、「如果螞蟻沿著箱子表面爬，怎麼走最省路（表面最短路徑）？」<br>
+這堂課的核心思維只有兩句話：<strong>「化立體為平面」</strong>（把立體圖形展開成平面圖形來算面積與最短路徑）與<strong>「在空間中找直角三角形」</strong>（用線面垂直找出隱藏的 $90^\circ$，交給畢氏定理求解）。學會這兩招，立體幾何就不再抽象！</p>
+
+<h2>一、空間中的線面關係與立體圖形的認識</h2>
+<p>抬頭看看教室的牆角：地板是一個平面，兩面牆壁是另外兩個平面，牆角那條豎直的邊線就像一把筆直的尺立在地板上。我們怎麼用嚴謹的數學語言描述「一條線垂直於一個平面」呢？</p>
+
+<div class="box def">
+  <span class="label">定義　直線與平面垂直、兩平面垂直</span>
+  <ul>
+    <li><strong>直線與平面垂直</strong>：設直線 $L$ 與平面 $E$ 交於一點 $P$。如果直線 $L$ 垂直於平面 $E$ 上通過 $P$ 點的<strong>任意兩條相異直線</strong> $L_1$、$L_2$，則稱直線 $L$ <strong>垂直於平面 $E$</strong>，記作 $L \perp E$，點 $P$ 稱為<strong>垂足</strong>。此時 $L$ 會垂直於平面 $E$ 上通過 $P$ 點的<strong>所有直線</strong>。</li>
+    <li><strong>兩平面垂直</strong>：如果一個平面 $E_1$ 包含一條垂直於平面 $E_2$ 的直線 $L$，那麼平面 $E_1$ 就垂直於平面 $E_2$，記作 $E_1 \perp E_2$（例如教室的牆面垂直於地面）。</li>
+  </ul>
+</div>
+
+<svg width="650" height="240" viewBox="0 0 650 240" role="img" aria-label="直線 L 垂直平面 E 與長方體 ABCD-EFGH 的線面垂直關係">
+  <!-- (a) 直線 L 垂直平面 E -->
+  <polygon points="58,118 262,118 222,196 18,196" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.6"/>
+  <text x="234" y="185" font-size="14" font-weight="700" fill="#2f5d8a">E</text>
+  <!-- 平面上兩條相異直線 L1, L2 交於 P(140, 156) -->
+  <line x1="70" y1="156" x2="210" y2="156" stroke="#5f6b7a" stroke-width="1.5"/>
+  <text x="216" y="160" font-size="13" fill="#5f6b7a">L₁</text>
+  <line x1="118" y1="191" x2="162" y2="121" stroke="#5f6b7a" stroke-width="1.5"/>
+  <text x="167" y="128" font-size="13" fill="#5f6b7a">L₂</text>
+  <!-- 直線 L -->
+  <line x1="140" y1="20" x2="140" y2="156" stroke="#1f2933" stroke-width="2.2"/>
+  <line x1="140" y1="156" x2="140" y2="196" stroke="#1f2933" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <line x1="140" y1="196" x2="140" y2="214" stroke="#1f2933" stroke-width="2.2"/>
+  <circle cx="140" cy="156" r="3.5" fill="#1f2933"/>
+  <!-- 直角記號 -->
+  <polyline points="140,144 152,144 152,156" fill="none" stroke="#1f2933" stroke-width="1.3"/>
+  <polyline points="140,144 147,133 147,145" fill="none" stroke="#1f2933" stroke-width="1.3"/>
+  <text x="150" y="34" font-size="14" font-weight="700" fill="#1f2933">L</text>
+  <text x="124" y="150" font-size="14" font-weight="700" fill="#1f2933">P</text>
+  <text x="140" y="232" font-size="14" text-anchor="middle" fill="#1f2933">(a) 直線 L ⊥ 平面 E</text>
+
+  <!-- (b) 長方體 ABCD-EFGH -->
+  <polygon points="390,176 530,176 582,140 442,140" fill="#eaf2fb" stroke="none"/>
+  <!-- 隱藏邊與底面對角線 EG -->
+  <line x1="390" y1="176" x2="442" y2="140" stroke="#5f6b7a" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="442" y1="140" x2="582" y2="140" stroke="#5f6b7a" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="442" y1="40" x2="442" y2="140" stroke="#5f6b7a" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="390" y1="176" x2="582" y2="140" stroke="#2f5d8a" stroke-width="1.7" stroke-dasharray="5,4"/>
+  <!-- 可見邊 -->
+  <polygon points="390,76 530,76 530,176 390,176" fill="none" stroke="#1f2933" stroke-width="1.8"/>
+  <polyline points="390,76 442,40 582,40 530,76" fill="none" stroke="#1f2933" stroke-width="1.8"/>
+  <polyline points="582,40 582,140 530,176" fill="none" stroke="#1f2933" stroke-width="1.8"/>
+  <!-- E 點直角記號 -->
+  <polyline points="390,164 402,164 402,176" fill="none" stroke="#2f5d8a" stroke-width="1.4"/>
+  <polyline points="390,164 400,157 400,169" fill="none" stroke="#2f5d8a" stroke-width="1.4"/>
+  <!-- 頂點標籤 -->
+  <g font-size="14" font-weight="600" fill="#1f2933">
+    <text x="375" y="77">A</text>
+    <text x="536" y="76">B</text>
+    <text x="590" y="43">C</text>
+    <text x="438" y="31">D</text>
+    <text x="375" y="183">E</text>
+    <text x="536" y="186">F</text>
+    <text x="590" y="145">G</text>
+    <text x="432" y="131" fill="#5f6b7a">H</text>
+  </g>
+  <text x="486" y="232" font-size="14" text-anchor="middle" fill="#1f2933">(b) 長方體 ABCD-EFGH</text>
+</svg>
+
+<div class="box why">
+  <span class="label">💡 為什麼只要垂直「兩條相異直線」就夠了？只垂直一條不行嗎？</span>
+  拿一支筆立在桌面上試試看！如果你只要求這支筆垂直於桌上的一條線 $L_1$（例如桌緣），你可以讓筆沿著與 $L_1$ 垂直的方向「前後傾斜」，此時筆雖然仍然與 $L_1$ 成 $90^\circ$，但它卻是斜倒在桌上的，並沒有真正垂直於桌面。<br>
+  一旦你多加一個條件——筆同時也要垂直於桌上另一條通過交點 $P$ 的直線 $L_2$，這支筆就「前後不能倒、左右也不能倒」，唯一剩下的方向就是筆直朝上！這正是木工師傅立柱子時，總要從<strong>兩個不同方向</strong>用直角尺（或水平儀）檢查的原因。反過來，只要確認了 $L \perp E$，我們就能立刻斷言 $L$ 與平面 $E$ 上通過 $P$ 的<strong>任何一條線</strong>（包括對角線）都垂直，這在後面找直角三角形時非常關鍵！
+</div>
+
+<p>有了線面垂直的概念，我們就能清楚定義國中階段最常出現的四類規則立體圖形：<strong>直角柱</strong>、<strong>直圓柱</strong>、<strong>正角錐</strong>與<strong>直圓錐</strong>。</p>
+
+<div class="box thm">
+  <span class="label">性質　柱體與錐體的結構特徵</span>
+  <ul>
+    <li><strong>直角柱與直圓柱</strong>：上、下兩個底面全等且互相平行，側面皆垂直於底面；兩底面之間的垂直距離稱為<strong>柱高</strong>。若直角柱的底面是正 $n$ 邊形，則稱為<strong>正 $n$ 角柱</strong>。</li>
+    <li><strong>正角錐與直圓錐</strong>：只有一個底面（正 $n$ 邊形或圓形）與一個頂點，且頂點到底面的垂直投影（垂足）恰好落在底面中心，此垂直距離稱為<strong>錐高</strong>。正角錐的側面都是全等的等腰三角形。</li>
+  </ul>
+  <table>
+    <thead>
+      <tr>
+        <th>立體圖形</th>
+        <th>底面形狀與個數</th>
+        <th>側面形狀</th>
+        <th>頂點數 ($V$)</th>
+        <th>邊數 ($E$)</th>
+        <th>面數 ($F$)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>正 $n$ 角柱（直角柱）</td>
+        <td>全等正 $n$ 邊形（2 個）</td>
+        <td>長方形（$n$ 個）</td>
+        <td>$2n$</td>
+        <td>$3n$</td>
+        <td>$n+2$</td>
+      </tr>
+      <tr>
+        <td>直圓柱</td>
+        <td>全等圓形（2 個）</td>
+        <td>曲面（展開為長方形）</td>
+        <td>$0$</td>
+        <td>$0$（2 條圓周界線）</td>
+        <td>$3$（含曲面）</td>
+      </tr>
+      <tr>
+        <td>正 $n$ 角錐</td>
+        <td>正 $n$ 邊形（1 個）</td>
+        <td>等腰三角形（$n$ 個）</td>
+        <td>$n+1$</td>
+        <td>$2n$</td>
+        <td>$n+1$</td>
+      </tr>
+      <tr>
+        <td>直圓錐</td>
+        <td>圓形（1 個）</td>
+        <td>曲面（展開為扇形）</td>
+        <td>$1$</td>
+        <td>$0$（1 條圓周界線）</td>
+        <td>$2$（含曲面）</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>記憶小訣竅</strong>：不要死背表格，用「結構」想一次就永遠不會忘——<br>
+  • <strong>$n$ 角柱</strong>：上、下各 $n$ 個頂點 $\Rightarrow V = 2n$；上底 $n$ 條邊、下底 $n$ 條邊、側稜 $n$ 條 $\Rightarrow E = 3n$；上、下 2 個底面加 $n$ 個側面 $\Rightarrow F = n+2$。<br>
+  • <strong>$n$ 角錐</strong>：底面 $n$ 個頂點加最上面 1 個頂點 $\Rightarrow V = n+1$；底面 $n$ 條邊加 $n$ 條側稜 $\Rightarrow E = 2n$；1 個底面加 $n$ 個側面 $\Rightarrow F = n+1$。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基本：頂點、邊、面數與線面垂直辨識）</span>
+  (1) 一個正五角柱與一個正六角錐，各自有幾個頂點、幾條邊、幾個面？<br>
+  (2) 觀察上圖 (b) 的長方體 $ABCD\text{-}EFGH$，哪些邊與底面 $EFGH$ 垂直？線段 $\overline{AE}$ 與底面對角線 $\overline{EG}$ 是否垂直？平面 $ABFE$ 與平面 $EFGH$ 是否垂直？
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：(1) 代入正 $n$ 角柱與正 $n$ 角錐的結構公式；(2) 用長方體鄰邊互相垂直的性質，先確認線面垂直，再推得線線垂直與面面垂直。<br><br>
+    (1) 正五角柱（$n = 5$）：<br>
+    　　頂點數 $= 2 \times 5 = 10$ 個，邊數 $= 3 \times 5 = 15$ 條，面數 $= 5 + 2 = 7$ 個。<br>
+    　　正六角錐（$n = 6$）：<br>
+    　　頂點數 $= 6 + 1 = 7$ 個，邊數 $= 2 \times 6 = 12$ 條，面數 $= 6 + 1 = 7$ 個。<br><br>
+    (2) 在長方體中，四條側稜 $\overline{AE}$、$\overline{BF}$、$\overline{CG}$、$\overline{DH}$ 皆垂直於底面 $EFGH$。<br>
+    　　因為 $\overline{AE} \perp \overline{EF}$ 且 $\overline{AE} \perp \overline{EH}$（垂直於底面上過 $E$ 的兩條相異直線），故 $\overline{AE} \perp$ 平面 $EFGH$。<br>
+    　　又因為底面對角線 $\overline{EG}$ 位於平面 $EFGH$ 上且通過交點 $E$，由線面垂直的性質必有 $\overline{AE} \perp \overline{EG}$。<br>
+    　　最後，平面 $ABFE$ 包含直線 $\overline{AE}$，且 $\overline{AE} \perp$ 平面 $EFGH$，故平面 $ABFE \perp$ 平面 $EFGH$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（進階：由頂點、邊、面數反推立體名稱）</span>
+  (1) 已知一個角柱的「邊數」與「面數」之和為 $34$，請問它是幾角柱？共有幾個頂點？<br>
+  (2) 已知某個正角錐與某個正角柱的「頂點數」相同，且這個正角錐的邊數比正角柱的邊數多 $4$ 條。請問它們分別是幾角錐與幾角柱？
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：看到「求它是幾角柱／幾角錐」，先設未知數 $n$（或 $m, n$），再把文字敘述列成方程式。<br><br>
+    (1) 設此角柱為 $n$ 角柱，則邊數為 $3n$、面數為 $n+2$。<br>
+    　　依題意列式：$3n + (n + 2) = 34 \Rightarrow 4n + 2 = 34 \Rightarrow 4n = 32 \Rightarrow n = 8$。<br>
+    　　故為<strong>八角柱</strong>，共有頂點數 $2 \times 8 = 16$ 個。<br><br>
+    (2) 設正角錐為正 $m$ 角錐（頂點 $m+1$、邊 $2m$），正角柱為正 $n$ 角柱（頂點 $2n$、邊 $3n$）。<br>
+    　　由題意列出聯立方程式：
+    $$\begin{cases} m + 1 = 2n \quad \cdots\text{(1)} \\ 2m = 3n + 4 \quad \cdots\text{(2)} \end{cases}$$
+    　　由 (1) 得 $m = 2n - 1$，代入 (2)：$2(2n - 1) = 3n + 4 \Rightarrow 4n - 2 = 3n + 4 \Rightarrow n = 6$。<br>
+    　　代回 (1) 得 $m = 2 \times 6 - 1 = 11$。<br>
+    　　故分別為<strong>正十一角錐</strong>與<strong>正六角柱</strong>。<br>
+    　　<em>（驗算：正十一角錐有 $12$ 個頂點、$22$ 條邊；正六角柱有 $12$ 個頂點、$18$ 條邊，頂點數相同且 $22 - 18 = 4$，完全符合！）</em>
+  </div></details>
+</div>
+
+<h2>二、柱體（直角柱與直圓柱）的展開圖、表面積與體積</h2>
+<p>如果想幫一個長方體禮盒或直圓柱餅乾罐包上包裝紙，至少需要多少面積的紙？最直覺的方法就是拿剪刀沿著接縫把盒子剪開、攤平在桌上，變成一張平面的<strong>展開圖</strong>，再計算整張展開圖的面積，那就是柱體的<strong>表面積</strong>。</p>
+
+<svg width="650" height="255" viewBox="0 0 650 255" role="img" aria-label="直圓柱與其展開圖，標示底面半徑 r、柱高 h 與側面展開寬度 2πr">
+  <!-- 左側：直圓柱 -->
+  <path d="M 75,55 L 75,175 A 55,18 0 0,0 185,175 L 185,55 Z" fill="#f6f8f3" stroke="none"/>
+  <ellipse cx="130" cy="55" rx="55" ry="18" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.8"/>
+  <path d="M 75,175 A 55,18 0 0,1 185,175" fill="none" stroke="#5f6b7a" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <path d="M 75,175 A 55,18 0 0,0 185,175" fill="none" stroke="#1f2933" stroke-width="1.8"/>
+  <line x1="75" y1="55" x2="75" y2="175" stroke="#1f2933" stroke-width="1.8"/>
+  <line x1="185" y1="55" x2="185" y2="175" stroke="#1f2933" stroke-width="1.8"/>
+  <!-- 半徑 r -->
+  <circle cx="130" cy="55" r="3" fill="#2f5d8a"/>
+  <line x1="130" y1="55" x2="185" y2="55" stroke="#2f5d8a" stroke-width="1.6"/>
+  <text x="157" y="49" font-size="15" font-style="italic" text-anchor="middle" fill="#2f5d8a">r</text>
+  <!-- 高 h -->
+  <line x1="202" y1="55" x2="202" y2="175" stroke="#1f2933" stroke-width="1.3"/>
+  <line x1="196" y1="55" x2="208" y2="55" stroke="#1f2933" stroke-width="1.3"/>
+  <line x1="196" y1="175" x2="208" y2="175" stroke="#1f2933" stroke-width="1.3"/>
+  <text x="216" y="120" font-size="15" font-style="italic" fill="#1f2933">h</text>
+  <text x="130" y="238" font-size="14" text-anchor="middle" fill="#1f2933">(a) 直圓柱</text>
+
+  <!-- 展開箭頭 -->
+  <line x1="252" y1="125" x2="300" y2="125" stroke="#2f5d8a" stroke-width="2.2"/>
+  <polygon points="306,125 294,119 294,131" fill="#2f5d8a"/>
+  <text x="278" y="114" font-size="13" text-anchor="middle" fill="#2f5d8a">展開</text>
+
+  <!-- 右側：展開圖 (r=30, 2πr≈188) -->
+  <circle cx="456" cy="50" r="30" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.8"/>
+  <circle cx="456" cy="50" r="2.8" fill="#2f5d8a"/>
+  <line x1="456" y1="50" x2="486" y2="50" stroke="#2f5d8a" stroke-width="1.5"/>
+  <text x="471" y="44" font-size="14" font-style="italic" text-anchor="middle" fill="#2f5d8a">r</text>
+
+  <rect x="362" y="80" width="188" height="90" fill="#f6f8f3" stroke="#1f2933" stroke-width="1.8"/>
+  <text x="456" y="122" font-size="14" text-anchor="middle" fill="#1f2933">側面展開為長方形</text>
+  <line x1="366" y1="154" x2="546" y2="154" stroke="#2f5d8a" stroke-width="1.3"/>
+  <polygon points="362,154 370,150 370,158" fill="#2f5d8a"/>
+  <polygon points="550,154 542,150 542,158" fill="#2f5d8a"/>
+  <text x="456" y="147" font-size="14" text-anchor="middle" fill="#2f5d8a">寬 = 2πr（底圓周長）</text>
+
+  <!-- 高 h -->
+  <line x1="566" y1="80" x2="566" y2="170" stroke="#1f2933" stroke-width="1.3"/>
+  <line x1="560" y1="80" x2="572" y2="80" stroke="#1f2933" stroke-width="1.3"/>
+  <line x1="560" y1="170" x2="572" y2="170" stroke="#1f2933" stroke-width="1.3"/>
+  <text x="580" y="130" font-size="15" font-style="italic" fill="#1f2933">h</text>
+
+  <circle cx="456" cy="200" r="30" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.8"/>
+  <circle cx="456" cy="200" r="2.8" fill="#2f5d8a"/>
+  <line x1="456" y1="200" x2="486" y2="200" stroke="#2f5d8a" stroke-width="1.5"/>
+  <text x="471" y="194" font-size="14" font-style="italic" text-anchor="middle" fill="#2f5d8a">r</text>
+  <text x="456" y="248" font-size="14" text-anchor="middle" fill="#1f2933">(b) 直圓柱展開圖</text>
+</svg>
+
+<div class="box thm">
+  <span class="label">公式　柱體的表面積與體積</span>
+  設柱體（無論是直角柱、直圓柱，或任何「上下底面全等、側面垂直底面」的柱狀立體）的底面積為 $A$、底面周長為 $C$、柱高為 $h$：
+  <ul>
+    <li><strong>側面積</strong> $= \text{底面周長} \times \text{柱高} = C \times h$　（直圓柱為 $2\pi r h$）</li>
+    <li><strong>表面積</strong> $= 2 \times \text{底面積} + \text{側面積} = 2A + Ch$　（直圓柱為 $2\pi r^2 + 2\pi r h$）</li>
+    <li><strong>體積</strong> $= \text{底面積} \times \text{柱高} = A \times h$　（直圓柱為 $\pi r^2 h$）</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼柱體側面積一律是「底面周長 × 柱高」，體積一律是「底面積 × 柱高」？</span>
+  <ul>
+    <li><strong>側面積的由來</strong>：把直角柱的 $n$ 個側面長方形（寬度分別是底面各邊長 $a_1, a_2, \dots, a_n$，高都是 $h$）連成一排展開，就拼成一個大長方形，面積為 $a_1 h + a_2 h + \cdots + a_n h = (a_1 + a_2 + \cdots + a_n) \times h = \text{底面周長} \times \text{柱高}$。直圓柱也是如此：把側面沿一條垂直線剪開攤平，長方形的寬必須剛好緊密包住整個圓周，因此寬 $= 2\pi r$，側面積 $= 2\pi r h$。</li>
+    <li><strong>體積的由來</strong>：想像把一個底面積為 $A\text{ cm}^2$、高為 $h\text{ cm}$ 的柱體，橫切成 $h$ 片厚度各為 $1\text{ cm}$ 的薄餅（就像一疊完全相同的銅板或一疊厚紙卡）。每一片薄餅的體積都是 $A \times 1 = A\text{ cm}^3$，疊高 $h$ 層後的總體積自然就是 $A \times h\text{ cm}^3$。這個道理對三角形底面、圓形底面、扇形底面，甚至中空環形底面的柱體都完全適用！</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（基本：直角三角柱的體積與表面積）</span>
+  一個直角三角柱的底面是兩股長分別為 $6\text{ cm}$、$8\text{ cm}$ 的直角三角形，柱高為 $10\text{ cm}$。求此三角柱的體積與表面積。
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：看到「求柱體體積與表面積」，先算出三個核心數字：<strong>底面積 $A$</strong>、<strong>底面周長 $C$</strong>、<strong>柱高 $h$</strong>。<br><br>
+    1. 求底面斜邊長：由畢氏定理得 $\sqrt{6^2 + 8^2} = \sqrt{36 + 64} = 10\text{ (cm)}$。<br>
+    2. 底面積 $A = \frac{1}{2} \times 6 \times 8 = 24\text{ (cm}^2)$。<br>
+    3. <strong>體積</strong> $= A \times h = 24 \times 10 = 240\text{ (cm}^3)$。<br>
+    4. 底面周長 $C = 6 + 8 + 10 = 24\text{ (cm)}$，故側面積 $= C \times h = 24 \times 10 = 240\text{ (cm}^2)$。<br>
+    5. <strong>表面積</strong> $= 2A + Ch = 2 \times 24 + 240 = 48 + 240 = 288\text{ (cm}^2)$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（進階：中空圓柱水管與切割半圓柱）</span>
+  (1) 一根直圓柱形水泥管，外圓半徑為 $10\text{ cm}$，內圓半徑為 $6\text{ cm}$，管長為 $20\text{ cm}$。求此水泥管的體積與總表面積（包含內壁與外壁）。<br>
+  (2) 將一個底面半徑為 $5\text{ cm}$、高為 $12\text{ cm}$ 的直圓柱，沿底面直徑縱切成兩個全等的半圓柱，求其中一個半圓柱的體積與表面積。（答案皆以 $\pi$ 表示）
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：只要是「上下截面一致」的立體，體積直接用「底面積 $\times$ 高」；算表面積時則要想像「泡進油漆桶裡，哪些面會沾到油漆」，千萬別漏掉<strong>內壁</strong>或<strong>切面</strong>！<br><br>
+    (1) <strong>水泥管</strong>（底面為同心圓環）：<br>
+    　　• 底面積（環形）$A = \pi \times 10^2 - \pi \times 6^2 = 100\pi - 36\pi = 64\pi\text{ (cm}^2)$。<br>
+    　　• <strong>體積</strong> $= A \times h = 64\pi \times 20 = 1280\pi\text{ (cm}^3)$。<br>
+    　　• 外側面積 $= 2\pi \times 10 \times 20 = 400\pi\text{ (cm}^2)$；內側面積（別漏算！）$= 2\pi \times 6 \times 20 = 240\pi\text{ (cm}^2)$。<br>
+    　　• <strong>總表面積</strong> $= 2 \times 64\pi + 400\pi + 240\pi = 128\pi + 640\pi = 768\pi\text{ (cm}^2)$。<br><br>
+    (2) <strong>半圓柱</strong>（底面為半圓）：<br>
+    　　• 底面積 $A = \frac{1}{2} \pi \times 5^2 = \frac{25}{2}\pi\text{ (cm}^2)$。<br>
+    　　• <strong>體積</strong> $= \frac{25}{2}\pi \times 12 = 150\pi\text{ (cm}^3)$。<br>
+    　　• 表面積包含三部分：<br>
+    　　　① 上、下兩個半圓底面合起來剛好是一個整圓：$\pi \times 5^2 = 25\pi\text{ (cm}^2)$；<br>
+    　　　② 半個圓柱曲面：$\frac{1}{2} \times (2\pi \times 5) \times 12 = 60\pi\text{ (cm}^2)$；<br>
+    　　　③ 縱切產生的長方形切面（寬為直徑 $10\text{ cm}$、高 $12\text{ cm}$）：$10 \times 12 = 120\text{ (cm}^2)$。<br>
+    　　• <strong>總表面積</strong> $= (25\pi + 60\pi) + 120 = (85\pi + 120)\text{ cm}^2$。
+  </div></details>
+</div>
+
+<h2>三、正角錐的展開圖、斜高與表面積</h2>
+<p>現在把目光轉向埃及金字塔——它是一個<strong>正四角錐</strong>。如果我們想計算金字塔四個三角形外牆的面積，能直接拿「金字塔的高度」去乘底邊再除以 $2$ 嗎？<strong>絕對不行！</strong>因為金字塔的「高」躲在金字塔內部正中央，而三角形外牆是斜著的，它的高比金字塔的高更長！</p>
+
+<div class="box def">
+  <span class="label">定義　正角錐的高、斜高與側稜長</span>
+  以底面為邊長 $a$ 的正方形之正四角錐 $V\text{-}ABCD$ 為例，設底面中心為 $O$、底面一邊 $\overline{BC}$ 的中點為 $M$：
+  <ul>
+    <li><strong>角錐的高（$h$）</strong>：頂點 $V$ 到底面中心 $O$ 的垂直距離，即 $\overline{VO} = h$。</li>
+    <li><strong>斜高（$s$）</strong>：側面等腰三角形底邊上的高，即 $\overline{VM} = s$（因為 $\triangle VBC$ 是等腰三角形，中線 $\overline{VM} \perp \overline{BC}$）。</li>
+    <li><strong>側稜長（$e$）</strong>：頂點 $V$ 到底面各頂點的線段長，即 $\overline{VA} = \overline{VB} = \overline{VC} = \overline{VD} = e$。</li>
+    <li><strong>正角錐表面積</strong> $= \text{底面積} + \text{所有側面等腰三角形面積的和}$。對底邊為 $a$、斜高為 $s$ 的正四角錐而言，表面積 $= a^2 + 4 \times \left(\frac{1}{2} a s\right) = a^2 + 2as$。</li>
+  </ul>
+</div>
+
+<svg width="660" height="255" viewBox="0 0 660 255" role="img" aria-label="正四角錐立體圖標示高 h、斜高 s、側稜 e，與正四角錐展開圖">
+  <!-- (a) 正四角錐立體圖 -->
+  <polygon points="40,196 180,196 225,150 85,150" fill="#eaf2fb" stroke="none"/>
+  <!-- 隱藏邊與內部輔助線 -->
+  <line x1="40" y1="196" x2="85" y2="150" stroke="#5f6b7a" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <line x1="85" y1="150" x2="225" y2="150" stroke="#5f6b7a" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <line x1="132.5" y1="36" x2="85" y2="150" stroke="#5f6b7a" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <!-- 高 VO 與底面中心到中點 OM -->
+  <line x1="132.5" y1="36" x2="132.5" y2="173" stroke="#5f6b7a" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <line x1="132.5" y1="173" x2="202.5" y2="173" stroke="#5f6b7a" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <!-- O 點直角記號 -->
+  <polyline points="132.5,162 143.5,162 143.5,173" fill="none" stroke="#1f2933" stroke-width="1.3"/>
+  <!-- 可見邊 -->
+  <polyline points="40,196 180,196 225,150" fill="none" stroke="#1f2933" stroke-width="1.8"/>
+  <line x1="132.5" y1="36" x2="40" y2="196" stroke="#1f2933" stroke-width="1.8"/>
+  <line x1="132.5" y1="36" x2="180" y2="196" stroke="#c2410c" stroke-width="2"/>
+  <line x1="132.5" y1="36" x2="225" y2="150" stroke="#1f2933" stroke-width="1.8"/>
+  <!-- 斜高 VM -->
+  <line x1="132.5" y1="36" x2="202.5" y2="173" stroke="#2f5d8a" stroke-width="2.2"/>
+  <circle cx="132.5" cy="173" r="2.8" fill="#1f2933"/>
+  <circle cx="202.5" cy="173" r="2.8" fill="#2f5d8a"/>
+  <!-- 標籤 -->
+  <text x="132.5" y="26" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2933">V</text>
+  <text x="27" y="203" font-size="13" fill="#1f2933">A</text>
+  <text x="182" y="210" font-size="13" fill="#1f2933">B</text>
+  <text x="232" y="153" font-size="13" fill="#1f2933">C</text>
+  <text x="74" y="146" font-size="13" fill="#5f6b7a">D</text>
+  <text x="120" y="178" font-size="13" fill="#5f6b7a">O</text>
+  <text x="210" y="182" font-size="13" font-weight="600" fill="#2f5d8a">M</text>
+  <text x="120" y="114" font-size="14" font-style="italic" fill="#5f6b7a">h</text>
+  <text x="176" y="102" font-size="14" font-style="italic" font-weight="700" fill="#2f5d8a">s</text>
+  <text x="148" y="138" font-size="14" font-style="italic" font-weight="700" fill="#c2410c">e</text>
+  <text x="166" y="168" font-size="12" fill="#5f6b7a">a/2</text>
+  <text x="110" y="213" font-size="14" font-style="italic" text-anchor="middle" fill="#1f2933">a</text>
+  <text x="132" y="242" font-size="14" text-anchor="middle" fill="#1f2933">(a) 正四角錐（h、s、e 的區別）</text>
+
+  <!-- 箭頭 -->
+  <line x1="270" y1="125" x2="316" y2="125" stroke="#2f5d8a" stroke-width="2.2"/>
+  <polygon points="322,125 310,119 310,131" fill="#2f5d8a"/>
+  <text x="294" y="114" font-size="13" text-anchor="middle" fill="#2f5d8a">展開</text>
+
+  <!-- (b) 正四角錐展開圖：中心正方形 (445..505, 95..155) 邊長 60，四個等腰三角形高 s=65 -->
+  <rect x="445" y="95" width="60" height="60" fill="#eaf2fb" stroke="#1f2933" stroke-width="1.8"/>
+  <!-- 上三角形 -->
+  <polygon points="445,95 505,95 475,30" fill="#f6f8f3" stroke="#1f2933" stroke-width="1.6"/>
+  <!-- 下三角形 -->
+  <polygon points="445,155 505,155 475,220" fill="#f6f8f3" stroke="#1f2933" stroke-width="1.6"/>
+  <!-- 左三角形 -->
+  <polygon points="445,95 445,155 380,125" fill="#f6f8f3" stroke="#1f2933" stroke-width="1.6"/>
+  <!-- 右三角形 -->
+  <polygon points="505,95 505,155 570,125" fill="#f6f8f3" stroke="#1f2933" stroke-width="1.6"/>
+  <!-- 標示斜高 s -->
+  <line x1="475" y1="30" x2="475" y2="95" stroke="#2f5d8a" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <polyline points="475,87 483,87 483,95" fill="none" stroke="#2f5d8a" stroke-width="1.2"/>
+  <text x="485" y="68" font-size="14" font-style="italic" font-weight="700" fill="#2f5d8a">s</text>
+  <text x="475" y="130" font-size="13" text-anchor="middle" fill="#2f5d8a">底面 a²</text>
+  <text x="536" y="102" font-size="13" font-style="italic" fill="#c2410c">e</text>
+  <text x="475" y="242" font-size="14" text-anchor="middle" fill="#1f2933">(b) 正四角錐展開圖</text>
+</svg>
+
+<div class="box why">
+  <span class="label">💡 推導：正四角錐裡藏著哪兩個必背的直角三角形？</span>
+  對照上圖 (a)，在正四角錐 $V\text{-}ABCD$ 中有兩個超好用的直角三角形，讓你可以在高 $h$、斜高 $s$、側稜 $e$ 與底邊 $a$ 之間自由換算：
+  <ol>
+    <li><strong>內部的直角 $\triangle VOM$</strong>：因為 $\overline{VO}$ 垂直於底面 $ABCD$，而 $\overline{OM}$ 位於底面且通過 $O$ 點，所以 $\angle VOM = 90^\circ$。正方形中心 $O$ 到各邊中點 $M$ 的距離剛好是邊長的一半 $\frac{a}{2}$，因此由畢氏定理得：
+      $$s^2 = h^2 + \left(\frac{a}{2}\right)^2$$
+    </li>
+    <li><strong>側面的直角 $\triangle VMB$</strong>：側面 $\triangle VBC$ 是等腰三角形，中點 $M$ 滿足 $\overline{VM} \perp \overline{BC}$ 且 $\overline{MB} = \frac{a}{2}$，因此在直角 $\triangle VMB$ 中可得：
+      $$e^2 = s^2 + \left(\frac{a}{2}\right)^2$$
+    </li>
+  </ol>
+  從這兩條式子立刻看出大小順序：<strong>$h \lt  s \lt  e$</strong>（高最短、斜高居中、側稜最長）！算完之後檢查一下答案是否滿足 $h \lt  s \lt  e$，就能避免把直角邊和斜邊搞反。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（基本：由底邊與高求正四角錐的斜高、側稜長與表面積）</span>
+  一個正四角錐的底面是邊長為 $12\text{ cm}$ 的正方形，角錐的高為 $8\text{ cm}$。求：<br>
+  (1) 此正四角錐的斜高 $s$ 與側稜長 $e$；<br>
+  (2) 此正四角錐的表面積。
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：先畫出內部的直角 $\triangle VOM$，找出兩股「高 $h=8$」與「底邊一半 $\frac{a}{2}=6$」，求斜高 $s$；再由側面等腰三角形求側稜與側面積。<br><br>
+    (1) 底面正方形中心到各邊中點的距離 $\overline{OM} = \frac{12}{2} = 6\text{ (cm)}$。<br>
+    　　在直角 $\triangle VOM$ 中，<strong>斜高</strong> $s = \sqrt{8^2 + 6^2} = \sqrt{64 + 36} = \sqrt{100} = 10\text{ (cm)}$。<br>
+    　　在側面直角 $\triangle VMB$ 中，<strong>側稜長</strong> $e = \sqrt{s^2 + 6^2} = \sqrt{10^2 + 6^2} = \sqrt{136} = 2\sqrt{34}\text{ (cm)}$。<br>
+    　　<em>（檢查大小：$8 \lt  10 \lt  2\sqrt{34} \approx 11.66$，合理！）</em><br><br>
+    (2) 底面積 $= 12 \times 12 = 144\text{ (cm}^2)$。<br>
+    　　側面積（4 個全等的等腰三角形，底 $12$、高 $s=10$）$= 4 \times \left(\frac{1}{2} \times 12 \times 10\right) = 240\text{ (cm}^2)$。<br>
+    　　<strong>總表面積</strong> $= 144 + 240 = 384\text{ (cm}^2)$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（進階：已知表面積反求高，以及正四面體表面積）</span>
+  (1) 一個正四角錐的底面正方形面積為 $100\text{ cm}^2$，總表面積為 $360\text{ cm}^2$，求此正四角錐的斜高 $s$ 與高 $h$。<br>
+  (2) 一個<strong>正四面體</strong>（底面與三個側面都是全等的正三角形）的每一條稜長皆為 $6\text{ cm}$，求此正四面體的表面積。
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：(1) 總表面積扣掉底面積就是 4 個側面的面積和，先反推斜高 $s$，再用畢氏定理回推高 $h$；(2) 正四面體由 4 個全等正三角形組成，直接用正三角形面積公式 $\frac{\sqrt{3}}{4}a^2$。<br><br>
+    (1) 底面正方形面積 $= 100\text{ cm}^2 \Rightarrow$ 底邊長 $a = \sqrt{100} = 10\text{ (cm)}$，故 $\frac{a}{2} = 5\text{ cm}$。<br>
+    　　四個側面的總面積 $= 360 - 100 = 260\text{ (cm}^2)$，每一個側面面積 $= 260 \div 4 = 65\text{ (cm}^2)$。<br>
+    　　由三角形面積公式：$\frac{1}{2} \times 10 \times s = 65 \Rightarrow 5s = 65 \Rightarrow s = 13\text{ (cm)}$。<br>
+    　　再由直角 $\triangle VOM$ 求高：$h = \sqrt{s^2 - \left(\frac{a}{2}\right)^2} = \sqrt{13^2 - 5^2} = \sqrt{169 - 25} = \sqrt{144} = 12\text{ (cm)}$。<br><br>
+    (2) 正四面體共有 $4$ 個全等的正三角形面，每個正三角形邊長為 $6\text{ cm}$：<br>
+    　　單一正三角形面積 $= \frac{\sqrt{3}}{4} \times 6^2 = 9\sqrt{3}\text{ (cm}^2)$。<br>
+    　　故正四面體<strong>總表面積</strong> $= 4 \times 9\sqrt{3} = 36\sqrt{3}\text{ (cm}^2)$。
+  </div></details>
+</div>
+
+<h2>四、直圓錐的展開圖、圓心角與表面積</h2>
+<p>如果把正 $n$ 角錐的底面邊數 $n$ 變得越來越大（正十邊形、正百邊形……），底面就會趨近於一個圓，側面則匯聚成一個平滑的曲面，這就是<strong>直圓錐</strong>。將直圓錐的側面沿著一條從頂點到底圓圓周的線段（稱為<strong>母線</strong>）剪開攤平，會得到一個<strong>扇形</strong>。</p>
+
+<svg width="670" height="255" viewBox="0 0 670 255" role="img" aria-label="直圓錐立體圖標示高 h、底面半徑 r、母線 l，以及其展開扇形圓心角 θ 與弧長 2πr">
+  <!-- (a) 直圓錐 -->
+  <ellipse cx="145" cy="186" rx="68" ry="20" fill="#eaf2fb" stroke="none"/>
+  <path d="M 77,186 A 68,20 0 0,1 213,186" fill="none" stroke="#5f6b7a" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <path d="M 77,186 A 68,20 0 0,0 213,186" fill="none" stroke="#1f2933" stroke-width="1.8"/>
+  <line x1="145" y1="36" x2="77" y2="186" stroke="#1f2933" stroke-width="1.8"/>
+  <line x1="145" y1="36" x2="213" y2="186" stroke="#2f5d8a" stroke-width="2.2"/>
+  <line x1="145" y1="36" x2="145" y2="186" stroke="#5f6b7a" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <line x1="145" y1="186" x2="213" y2="186" stroke="#5f6b7a" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <polyline points="145,174 157,174 157,186" fill="none" stroke="#1f2933" stroke-width="1.3"/>
+  <circle cx="145" cy="186" r="3" fill="#1f2933"/>
+  <text x="145" y="26" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2933">V</text>
+  <text x="131" y="122" font-size="15" font-style="italic" fill="#5f6b7a">h</text>
+  <text x="179" y="180" font-size="15" font-style="italic" fill="#5f6b7a">r</text>
+  <text x="191" y="108" font-size="15" font-style="italic" font-weight="700" fill="#2f5d8a">l（母線）</text>
+  <text x="145" y="240" font-size="14" text-anchor="middle" fill="#1f2933">(a) 直圓錐</text>
+
+  <!-- 箭頭 -->
+  <line x1="276" y1="125" x2="322" y2="125" stroke="#2f5d8a" stroke-width="2.2"/>
+  <polygon points="328,125 316,119 316,131" fill="#2f5d8a"/>
+  <text x="300" y="114" font-size="13" text-anchor="middle" fill="#2f5d8a">展開</text>
+
+  <!-- (b) 直圓錐展開圖 (O=(410,125), R=110, -60°~+60°, 圓心角 120° => r = l/3 = 36.7) -->
+  <path d="M 410,125 L 465,29.7 A 110,110 0 0,1 465,220.3 Z" fill="#f6f8f3" stroke="#1f2933" stroke-width="1.8"/>
+  <path d="M 423,102.5 A 26,26 0 0,1 423,147.5" fill="none" stroke="#2f5d8a" stroke-width="1.5"/>
+  <text x="446" y="130" font-size="15" font-style="italic" font-weight="700" fill="#2f5d8a">θ</text>
+  <text x="424" y="72" font-size="15" font-style="italic" font-weight="700" fill="#2f5d8a">l</text>
+  <text x="515" y="54" font-size="13" fill="#1f2933">弧長 = 2πr</text>
+  <!-- 底圓 r = 36.7, 相切於 (520, 125) => cx = 556.7 -->
+  <circle cx="556.7" cy="125" r="36.7" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.8"/>
+  <circle cx="556.7" cy="125" r="2.8" fill="#2f5d8a"/>
+  <line x1="556.7" y1="125" x2="593.4" y2="125" stroke="#2f5d8a" stroke-width="1.5"/>
+  <text x="575" y="119" font-size="14" font-style="italic" text-anchor="middle" fill="#2f5d8a">r</text>
+  <text x="505" y="240" font-size="14" text-anchor="middle" fill="#1f2933">(b) 直圓錐展開圖（側面扇形＋底圓）</text>
+</svg>
+
+<div class="box thm">
+  <span class="label">公式　直圓錐的母線、展開扇形圓心角與表面積</span>
+  設直圓錐的底面半徑為 $r$、高為 $h$、<strong>母線長</strong>（頂點到底面圓周上任一點的距離）為 $l$：
+  <ul>
+    <li><strong>畢氏定理關係</strong>：$l^2 = r^2 + h^2$（底面半徑、錐高與母線構成直角三角形）。</li>
+    <li><strong>展開扇形圓心角 $\theta$</strong>：
+      $$\frac{\theta}{360^\circ} = \frac{r}{l} \quad \Longleftrightarrow \quad \theta = 360^\circ \times \frac{r}{l}$$
+    </li>
+    <li><strong>側面積</strong> $= \pi r l$。</li>
+    <li><strong>總表面積</strong> $= \text{底面積} + \text{側面積} = \pi r^2 + \pi r l = \pi r (r + l)$。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼展開扇形的圓心角是 $360^\circ \times \frac{r}{l}$，且側面積剛好等於 $\pi r l$？</span>
+  一切的關鍵都在於一句話：<strong>「捲起來時，扇形的弧長必須剛好跟底圓的圓周完全密合！」</strong><br>
+  1. <strong>推導圓心角 $\theta$</strong>：展開後的扇形是以母線 $l$ 為半徑的大圓的一部分，其弧長為 $2\pi l \times \frac{\theta}{360^\circ}$。它必須等於底圓周長 $2\pi r$：
+  $$2\pi l \times \frac{\theta}{360^\circ} = 2\pi r \implies \text{兩邊同除以 } 2\pi l \implies \frac{\theta}{360^\circ} = \frac{r}{l} \implies \theta = 360^\circ \times \frac{r}{l}$$
+  2. <strong>推導側面積（兩種方法都超優雅）</strong>：
+  <ul>
+    <li><strong>比例法</strong>：扇形面積 $= \pi l^2 \times \frac{\theta}{360^\circ} = \pi l^2 \times \frac{r}{l} = \pi r l$。</li>
+    <li><strong>三角形類比法</strong>：扇形面積 $= \frac{1}{2} \times \text{弧長} \times \text{扇形半徑} = \frac{1}{2} \times (2\pi r) \times l = \pi r l$。</li>
+  </ul>
+  你看！只要記住 $\frac{\theta}{360^\circ} = \frac{r}{l}$，圓心角和側面積 $\pi r l$ 兩秒鐘就能自己推出來，完全不怕背錯。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（基本：已知底面半徑與高求展開扇形與表面積）</span>
+  一個直圓錐的底面半徑為 $6\text{ cm}$，高為 $8\text{ cm}$。求：<br>
+  (1) 側面展開圖的扇形半徑（母線長）與圓心角；<br>
+  (2) 此直圓錐的側面積與總表面積。（面積以 $\pi$ 表示）
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：看到直圓錐先求三個量 $(r, h, l)$，已知 $r=6, h=8$，立刻用畢氏定理補齊母線長 $l$。<br><br>
+    (1) 母線長 $l = \sqrt{r^2 + h^2} = \sqrt{6^2 + 8^2} = \sqrt{36 + 64} = 10\text{ (cm)}$，即展開扇形的半徑為 $10\text{ cm}$。<br>
+    　　展開扇形圓心角 $\theta = 360^\circ \times \frac{r}{l} = 360^\circ \times \frac{6}{10} = 216^\circ$。<br><br>
+    (2) <strong>側面積</strong> $= \pi r l = \pi \times 6 \times 10 = 60\pi\text{ (cm}^2)$。<br>
+    　　底面積 $= \pi r^2 = \pi \times 6^2 = 36\pi\text{ (cm}^2)$。<br>
+    　　<strong>總表面積</strong> $= 36\pi + 60\pi = 96\pi\text{ (cm}^2)$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（進階：由展開扇形反推直圓錐的底面半徑、高與表面積）</span>
+  小華拿一張半徑為 $15\text{ cm}$、圓心角為 $216^\circ$ 的扇形厚紙板，將兩條半徑黏合捲成一個無底的直圓錐形聖誕帽（接縫處不重疊）。求：<br>
+  (1) 這頂聖誕帽底圓的半徑 $r$ 與帽子的高 $h$；<br>
+  (2) 若要幫這頂帽子加上一個圓形底蓋使其成為封閉的直圓錐，則封閉後的總表面積為何？（以 $\pi$ 表示）
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：反推題是最愛考的題型！展開扇形的半徑就是母線長 $l = 15\text{ cm}$，先用 $\frac{r}{l} = \frac{\theta}{360^\circ}$ 算出底圓半徑 $r$，再用 $h = \sqrt{l^2 - r^2}$ 求高。<br><br>
+    (1) 由 $\frac{r}{l} = \frac{\theta}{360^\circ}$，代入 $l = 15$、$\theta = 216^\circ$：
+    $$\frac{r}{15} = \frac{216^\circ}{360^\circ} = \frac{3}{5} \implies r = 15 \times \frac{3}{5} = 9\text{ (cm)}$$
+    　　再由畢氏定理求帽子的高：
+    $$h = \sqrt{l^2 - r^2} = \sqrt{15^2 - 9^2} = \sqrt{225 - 81} = \sqrt{144} = 12\text{ (cm)}$$
+    (2) 側面積（原扇形面積）$= \pi r l = \pi \times 9 \times 15 = 135\pi\text{ (cm}^2)$。<br>
+    　　圓形底蓋面積 $= \pi r^2 = \pi \times 9^2 = 81\pi\text{ (cm}^2)$。<br>
+    　　<strong>封閉後總表面積</strong> $= 135\pi + 81\pi = 216\pi\text{ (cm}^2)$。
+  </div></details>
+</div>
+
+<h2>五、立體圖形中的畢氏定理與空間對角線</h2>
+<p>如果想把一根筆直的長雨傘或球棒放進長方體行李箱，它最多可以放多長？顯然斜著放、從箱子一個角落穿過內部空間直達對角頂點，能放得最長！這條穿透內部的線段就稱為長方體的<strong>空間對角線</strong>。</p>
+
+<div class="box thm">
+  <span class="label">公式　長方體的空間對角線</span>
+  設一個長方體的長、寬、高分別為 $a$、$b$、$c$，則其內部空間對角線長 $d$ 為：
+  $$d = \sqrt{a^2 + b^2 + c^2}$$
+  <strong>特例</strong>：若為邊長是 $a$ 的正方體，則空間對角線長為 $\sqrt{a^2 + a^2 + a^2} = \sqrt{3}\,a$。
+</div>
+
+<div class="box why">
+  <span class="label">💡 推導：為什麼長方體空間對角線是 $\sqrt{a^2 + b^2 + c^2}$？</span>
+  請回頭對照第一節的圖 (b) 長方體 $ABCD\text{-}EFGH$，設底面長 $\overline{EF} = a$、寬 $\overline{FG} = b$、高 $\overline{AE} = c$，我們要求穿透內部的 $\overline{AG}$：
+  <ol>
+    <li><strong>第一次畢氏定理（在底面）</strong>：底面 $EFGH$ 是長方形，$\angle EFG = 90^\circ$，所以底面對角線 $\overline{EG}$ 滿足：
+      $$\overline{EG}^2 = \overline{EF}^2 + \overline{FG}^2 = a^2 + b^2$$
+    </li>
+    <li><strong>確認空間中的直角</strong>：因為側稜 $\overline{AE} \perp$ 底面 $EFGH$，且 $\overline{EG}$ 在底面上並通過 $E$ 點，所以 $\angle AEG = 90^\circ$，也就是 $\triangle AEG$ 是一個<strong>直角三角形</strong>！</li>
+    <li><strong>第二次畢氏定理（在內部鉛直切面）</strong>：在直角 $\triangle AEG$ 中，斜邊為 $\overline{AG}$，兩股分別為 $\overline{AE} = c$ 與 $\overline{EG}$：
+      $$\overline{AG}^2 = \overline{EG}^2 + \overline{AE}^2 = (a^2 + b^2) + c^2 \implies \overline{AG} = \sqrt{a^2 + b^2 + c^2}$$
+    </li>
+  </ol>
+  這個「先在底面算對角線，再利用線面垂直找第二個直角三角形」的手法，不只是背長方體公式而已——在任何角柱、角錐裡求空間距離，用的都是完全相同的兩步驟！
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（基本：長方體空間對角線與正方體反推）</span>
+  (1) 一個長方體收納盒內部的長、寬、高分別為 $4\text{ cm}$、$3\text{ cm}$、$12\text{ cm}$，欲將一根細直棒完全放入盒內（不可彎曲），則這根直棒最長可以是多少公分？<br>
+  (2) 已知一個正方體的空間對角線長為 $6\sqrt{3}\text{ cm}$，求此正方體的表面積與體積。
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：(1) 直接代入空間對角線公式 $d = \sqrt{a^2 + b^2 + c^2}$；(2) 利用正方體空間對角線 $= \sqrt{3}\,a$ 先反推邊長 $a$。<br><br>
+    (1) 最長直棒即為長方體內部空間對角線長：
+    $$d = \sqrt{4^2 + 3^2 + 12^2} = \sqrt{16 + 9 + 144} = \sqrt{169} = 13\text{ (cm)}$$
+    　　<em>（技巧：心算時先看 $3^2 + 4^2 = 5^2$，再配 $5^2 + 12^2 = 13^2$，兩組經典畢氏數一氣呵成！）</em><br><br>
+    (2) 設正方體邊長為 $a\text{ cm}$，則 $\sqrt{3}\,a = 6\sqrt{3} \Rightarrow a = 6\text{ (cm)}$。<br>
+    　　<strong>表面積</strong> $= 6a^2 = 6 \times 6^2 = 216\text{ (cm}^2)$。<br>
+    　　<strong>體積</strong> $= a^3 = 6^3 = 216\text{ (cm}^3)$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（進階：已知正四角錐的底邊與側稜長，求錐高 $h$）</span>
+  一個正四角錐 $V\text{-}ABCD$ 的底面正方形邊長為 $8\text{ cm}$，每一條側稜長皆為 $9\text{ cm}$。求此正四角錐的高 $h$ 與斜高 $s$。（保留最簡根式）
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：已知底邊 $a = 8$ 與側稜 $e = 9$，有兩種路徑可以求高 $h$：<br>
+    • <strong>方法一（利用底面對角線）</strong>：頂點 $V$ 到底面中心 $O$ 垂直，故 $\triangle VOB$ 是直角三角形，其中 $\overline{VB} = e = 9$，$\overline{OB}$ 是底面正方形對角線的一半！<br>
+    • <strong>方法二（先求斜高再求高）</strong>：先在側面直角 $\triangle VMB$ 求斜高 $s$，再到內部直角 $\triangle VOM$ 求高 $h$。<br><br>
+    <strong>【方法一】</strong><br>
+    1. 底面正方形對角線 $\overline{BD} = 8\sqrt{2}\text{ cm}$，故中心 $O$ 到頂點 $B$ 的距離 $\overline{OB} = \frac{8\sqrt{2}}{2} = 4\sqrt{2}\text{ (cm)}$。<br>
+    2. 因為 $\overline{VO} \perp$ 底面 $ABCD$，所以 $\angle VOB = 90^\circ$。在直角 $\triangle VOB$ 中：
+    $$h = \overline{VO} = \sqrt{\overline{VB}^2 - \overline{OB}^2} = \sqrt{9^2 - (4\sqrt{2})^2} = \sqrt{81 - 32} = \sqrt{49} = 7\text{ (cm)}$$
+    3. 再求斜高 $s$：在內部直角 $\triangle VOM$ 中，$\overline{OM} = \frac{8}{2} = 4\text{ cm}$，故：
+    $$s = \sqrt{h^2 + \overline{OM}^2} = \sqrt{7^2 + 4^2} = \sqrt{49 + 16} = \sqrt{65}\text{ (cm)}$$
+    <strong>【方法二驗算】</strong>：在側面直角 $\triangle VMB$ 中，$s = \sqrt{e^2 - (\frac{a}{2})^2} = \sqrt{9^2 - 4^2} = \sqrt{81 - 16} = \sqrt{65}$，接著 $h = \sqrt{s^2 - 4^2} = \sqrt{65 - 16} = \sqrt{49} = 7$，答案完全一致！
+  </div></details>
+</div>
+
+<h2>六、表面最短路徑（展開圖的巧妙應用）</h2>
+<p>蒼蠅會飛，所以能沿著空間對角線直線穿透長方體內部；但螞蟻不會飛，只能緊貼著立體圖形的<strong>表面</strong>爬行。如果在立體圖形上直接看，路徑在稜線處轉彎，很難判斷要從稜線的哪一點轉彎才最短。<br>
+解決這個問題的終極絕招就是<strong>「把經過的面攤平到同一個平面上」</strong>——一旦變成平面，<strong>「兩點之間以直線線段最短」</strong>！</p>
+
+<div class="box thm">
+  <span class="label">性質　立體表面最短路徑（展開法）</span>
+  <ul>
+    <li><strong>長方體表面（長 $a$、寬 $b$、高 $c$）</strong>：從頂點 $A$ 沿表面爬至空間相對的頂點 $G$，必須經過兩個相鄰的側面。將這兩個相鄰面展開成大長方形，共有三種不同展開方向，直線距離分別為：
+      $$\sqrt{(a+b)^2 + c^2}\text{、}\quad \sqrt{(a+c)^2 + b^2}\text{、}\quad \sqrt{(b+c)^2 + a^2}$$
+      比較三者並取最小值，即為表面最短路徑。
+    </li>
+    <li><strong>直圓柱側面</strong>：將圓柱側面展開為寬 $= 2\pi r$（底圓周長）、高 $= h$ 的長方形。繞側面一圈到正上方時，水平位移為 $2\pi r$；若繞半圈到正對側上方，水平位移為 $\pi r$（底圓周長的一半），再用畢氏定理求斜邊長。</li>
+    <li><strong>直圓錐側面</strong>：將圓錐側面沿著過起點的母線剪開成半徑為 $l$、圓心角為 $\theta = 360^\circ \times \frac{r}{l}$ 的扇形，直接在扇形上連接起點與終點的直線線段（常見考題會搭配 $\theta = 60^\circ$、$90^\circ$ 或 $120^\circ$ 的特殊三角形）。</li>
+  </ul>
+</div>
+
+<svg width="660" height="255" viewBox="0 0 660 255" role="img" aria-label="長方體內部對角線與兩種展開方式比較，以及直圓柱繞側面爬行展開圖">
+  <!-- (a) 長方體 4x3x12 -->
+  <line x1="56" y1="199" x2="84" y2="177" stroke="#5f6b7a" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <line x1="84" y1="177" x2="132" y2="177" stroke="#5f6b7a" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <line x1="84" y1="33" x2="84" y2="177" stroke="#5f6b7a" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <!-- 內部對角線 AG (藍虛線) -->
+  <line x1="56" y1="55" x2="132" y2="177" stroke="#2f5d8a" stroke-width="2" stroke-dasharray="5,4"/>
+  <!-- 表面最短路徑 A->M->G (橘實線) -->
+  <polyline points="56,55 104,137.3 132,177" fill="none" stroke="#c2410c" stroke-width="2.2"/>
+  <circle cx="104" cy="137.3" r="2.8" fill="#c2410c"/>
+  <!-- 長方體可見邊 -->
+  <polygon points="56,55 104,55 104,199 56,199" fill="none" stroke="#1f2933" stroke-width="1.8"/>
+  <polyline points="56,55 84,33 132,33 104,55" fill="none" stroke="#1f2933" stroke-width="1.8"/>
+  <polyline points="132,33 132,177 104,199" fill="none" stroke="#1f2933" stroke-width="1.8"/>
+  <!-- 標籤 -->
+  <text x="42" y="56" font-size="14" font-weight="700" fill="#1f2933">A</text>
+  <text x="103" y="47" font-size="13" fill="#1f2933">B</text>
+  <text x="138" y="34" font-size="13" fill="#1f2933">C</text>
+  <text x="80" y="26" font-size="13" fill="#1f2933">D</text>
+  <text x="42" y="205" font-size="13" fill="#1f2933">E</text>
+  <text x="104" y="213" font-size="13" fill="#1f2933">F</text>
+  <text x="139" y="180" font-size="14" font-weight="700" fill="#1f2933">G</text>
+  <text x="80" y="216" font-size="13" fill="#5f6b7a">4</text>
+  <text x="125" y="198" font-size="13" fill="#5f6b7a">3</text>
+  <text x="36" y="132" font-size="13" fill="#5f6b7a">12</text>
+  <text x="94" y="242" font-size="14" text-anchor="middle" fill="#1f2933">(a) 長方體立體圖</text>
+
+  <!-- (b) 展開方式一：前面 + 右面 (44+33=77, h=132) -->
+  <rect x="218" y="45" width="44" height="132" fill="#eaf2fb" stroke="none"/>
+  <rect x="262" y="45" width="33" height="132" fill="#f6f8f3" stroke="none"/>
+  <rect x="218" y="45" width="77" height="132" fill="none" stroke="#1f2933" stroke-width="1.8"/>
+  <line x1="262" y1="45" x2="262" y2="177" stroke="#5f6b7a" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <polyline points="218,167 228,167 228,177" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+  <line x1="218" y1="45" x2="295" y2="177" stroke="#c2410c" stroke-width="2.4"/>
+  <text x="206" y="45" font-size="14" font-weight="700" fill="#1f2933">A</text>
+  <text x="262" y="38" font-size="13" text-anchor="middle" fill="#1f2933">B</text>
+  <text x="301" y="45" font-size="13" fill="#1f2933">C</text>
+  <text x="206" y="184" font-size="13" fill="#1f2933">E</text>
+  <text x="262" y="192" font-size="13" text-anchor="middle" fill="#1f2933">F</text>
+  <text x="301" y="184" font-size="14" font-weight="700" fill="#1f2933">G</text>
+  <text x="240" y="192" font-size="13" text-anchor="middle" fill="#5f6b7a">4</text>
+  <text x="279" y="192" font-size="13" text-anchor="middle" fill="#5f6b7a">3</text>
+  <text x="200" y="114" font-size="13" fill="#5f6b7a">12</text>
+  <text x="276" y="102" font-size="13" font-weight="700" fill="#c2410c">√193</text>
+  <text x="256" y="242" font-size="14" text-anchor="middle" fill="#1f2933">(b) 前面＋右面展開</text>
+
+  <!-- (c) 展開方式二：前面 + 底面 (44, 132+33=165) -->
+  <rect x="378" y="35" width="44" height="132" fill="#eaf2fb" stroke="none"/>
+  <rect x="378" y="167" width="44" height="33" fill="#f3eefb" stroke="none"/>
+  <rect x="378" y="35" width="44" height="165" fill="none" stroke="#1f2933" stroke-width="1.8"/>
+  <line x1="378" y1="167" x2="422" y2="167" stroke="#5f6b7a" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <polyline points="378,190 388,190 388,200" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+  <line x1="378" y1="35" x2="422" y2="200" stroke="#2f5d8a" stroke-width="2.2"/>
+  <text x="365" y="36" font-size="14" font-weight="700" fill="#1f2933">A</text>
+  <text x="427" y="36" font-size="13" fill="#1f2933">B</text>
+  <text x="365" y="170" font-size="13" fill="#1f2933">E</text>
+  <text x="427" y="170" font-size="13" fill="#1f2933">F</text>
+  <text x="364" y="206" font-size="13" fill="#1f2933">H</text>
+  <text x="427" y="206" font-size="14" font-weight="700" fill="#1f2933">G</text>
+  <text x="400" y="27" font-size="13" text-anchor="middle" fill="#5f6b7a">4</text>
+  <text x="358" y="106" font-size="13" fill="#5f6b7a">12</text>
+  <text x="363" y="188" font-size="13" fill="#5f6b7a">3</text>
+  <text x="428" y="122" font-size="13" font-weight="700" fill="#2f5d8a">√241</text>
+  <text x="400" y="242" font-size="14" text-anchor="middle" fill="#1f2933">(c) 前面＋底面展開</text>
+
+  <!-- (d) 直圓柱側面展開繞一圈 -->
+  <rect x="498" y="65" width="136" height="110" fill="#f6f8f3" stroke="#1f2933" stroke-width="1.8"/>
+  <line x1="498" y1="175" x2="634" y2="65" stroke="#c2410c" stroke-width="2.4"/>
+  <circle cx="498" cy="175" r="3.5" fill="#c2410c"/>
+  <circle cx="634" cy="65" r="3.5" fill="#c2410c"/>
+  <polyline points="624,175 624,165 634,165" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+  <text x="488" y="188" font-size="14" font-weight="700" fill="#1f2933">P</text>
+  <text x="638" y="62" font-size="14" font-weight="700" fill="#1f2933">Q</text>
+  <text x="566" y="196" font-size="13" text-anchor="middle" fill="#2f5d8a">底圓周長 2πr</text>
+  <text x="642" y="124" font-size="14" font-style="italic" fill="#5f6b7a">h</text>
+  <text x="566" y="112" font-size="13" font-weight="700" fill="#c2410c">最短路徑</text>
+  <text x="566" y="242" font-size="14" text-anchor="middle" fill="#1f2933">(d) 圓柱側面繞一圈展開</text>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 11（基本：長方體表面最短路徑與「兩短邊合併」規律）</span>
+  一個長方體的長為 $4\text{ cm}$、寬為 $3\text{ cm}$、高為 $12\text{ cm}$，頂點 $A$ 與 $G$ 為空間相對的兩個頂點（如上圖 (a)）。若一隻螞蟻只能沿著長方體表面從 $A$ 點爬到 $G$ 點，求最短路徑長。
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：將包含 $A$ 與 $G$ 的相鄰兩側面展開成平面，比較三種展開方向所得的斜邊長。<br><br>
+    1. <strong>前面＋右面展開</strong>（如上圖 (b)）：兩股為 $4+3 = 7$ 與 $12$，直線距離 $= \sqrt{7^2 + 12^2} = \sqrt{49 + 144} = \sqrt{193}\text{ (cm)}$。<br>
+    2. <strong>前面＋底面展開</strong>（如上圖 (c)）：兩股為 $4$ 與 $12+3 = 15$，直線距離 $= \sqrt{4^2 + 15^2} = \sqrt{16 + 225} = \sqrt{241}\text{ (cm)}$。<br>
+    3. <strong>左面＋底面展開</strong>：兩股為 $3$ 與 $12+4 = 16$，直線距離 $= \sqrt{3^2 + 16^2} = \sqrt{9 + 256} = \sqrt{265}\text{ (cm)}$。<br><br>
+    因為 $\sqrt{193} \lt  \sqrt{241} \lt  \sqrt{265}$，所以表面<strong>最短路徑長</strong>為 $\sqrt{193}\text{ cm}$（約 $13.89\text{ cm}$，比穿透內部的空間對角線 $13\text{ cm}$ 稍長）。<br><br>
+    <strong>【快速判斷秘訣】</strong>：把公式展開來看——
+    $$(a+b)^2 + c^2 = (a^2 + b^2 + c^2) + 2ab$$
+    因為 $a^2 + b^2 + c^2$ 是固定的，要讓結果最小，只要讓乘積 $2ab$ 最小！也就是永遠把<strong>最短的兩條邊合併成同一股</strong>，最長的邊獨立作為另一股，就一定是最短路徑！
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（進階：直圓柱與直圓錐表面的最短路徑）</span>
+  (1) 一個直圓柱的底圓周長為 $12\text{ cm}$，柱高為 $5\text{ cm}$。若一隻螞蟻從底面圓周上一點 $P$ 出發，沿著圓柱側面<strong>繞行一整圈</strong>爬到 $P$ 點正上方的頂面點 $Q$，求最短路徑長。<br>
+  (2) 一個直圓錐的母線長為 $10\text{ cm}$，底面半徑為 $2.5\text{ cm}$。若一隻螞蟻從底面圓周上一點 $A$ 出發，沿著圓錐側面繞行一圈後<strong>再回到 $A$ 點</strong>，求螞蟻爬行的最短路徑長。
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：曲面爬行一律先「沿過起點的線剪開成平面」！圓柱側面展開是長方形，圓錐側面展開是扇形。<br><br>
+    (1) <strong>直圓柱側面繞一圈</strong>（對照上圖 (d)）：<br>
+    　　沿著 $\overline{PQ}$ 把圓柱側面剪開攤平，會得到一個寬為底圓周長 $12\text{ cm}$、高為 $5\text{ cm}$ 的長方形。起點 $P$ 在左下角，終點 $Q$ 在右上角。<br>
+    　　由畢氏定理得最短路徑長 $= \sqrt{12^2 + 5^2} = \sqrt{144 + 25} = \sqrt{169} = 13\text{ (cm)}$。<br><br>
+    (2) <strong>直圓錐側面繞一圈回原點</strong>：<br>
+    　　沿著頂點 $V$ 到 $A$ 點的母線將圓錐側面剪開，展開成半徑 $l = 10\text{ cm}$ 的扇形 $VAA'$（點 $A$ 與 $A'$ 在捲回立體時是同一點！）。<br>
+    　　先算展開扇形的圓心角 $\theta$：
+    $$\theta = 360^\circ \times \frac{r}{l} = 360^\circ \times \frac{2.5}{10} = 360^\circ \times \frac{1}{4} = 90^\circ$$
+    　　因此展開圖是一個圓心角為 $90^\circ$ 的四分之一圓扇形，連接 $A$ 與 $A'$ 的直線線段就是等腰直角 $\triangle VAA'$ 的斜邊（兩股皆為母線長 $10\text{ cm}$）！<br>
+    　　故最短路徑長 $\overline{AA'} = \sqrt{10^2 + 10^2} = 10\sqrt{2}\text{ (cm)}$。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🌟 延伸一（舊課綱與高中銜接）　錐體體積、球體公式與圓錐台體積</span>
+  108 課綱在國中階段只要求計算「柱體體積」，但「錐體體積」與「球體體積、表面積」在國中競賽、科學素養題與高中數學中都極常出現，這裡一次幫你補齊：
+  <ul>
+    <li><strong>錐體體積（角錐與圓錐通用）</strong>：等底等高的錐體體積，恰好是柱體體積的 $\frac{1}{3}$！
+      $$V_{\text{錐體}} = \frac{1}{3} \times \text{底面積} \times \text{高} = \frac{1}{3} A h \quad\text{（直圓錐為 } \frac{1}{3}\pi r^2 h \text{）}$$
+      <em>（直觀體會：拿一個與圓柱等底等高的空心圓錐容器裝水倒進圓柱裡，剛好倒 3 次會裝滿！嚴謹證明需用到高中微積分或祖暅原理。）</em>
+    </li>
+    <li><strong>球體（半徑為 $R$）</strong>：
+      $$V_{\text{球}} = \frac{4}{3}\pi R^3\text{，}\qquad S_{\text{球表面積}} = 4\pi R^2$$
+    </li>
+  </ul>
+  <p><strong>【延伸例題】</strong>一個直圓錐底面半徑為 $6\text{ cm}$、高為 $12\text{ cm}$。現在用一個平行於底面的平面，在距離頂點 $4\text{ cm}$ 處將上方的尖端小圓錐水平切掉，剩下一個<strong>圓錐台（截頭圓錐）</strong>。求剩下圓錐台的體積。（以 $\pi$ 表示）</p>
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：利用「<strong>大圓錐體積 $-$ 上方小圓錐體積</strong>」，並結合國三學過的<strong>相似形</strong>求出小圓錐的底面半徑！<br><br>
+    1. 水平切面平行於底面，故上方小圓錐與原大圓錐相似，高之比為 $4 : 12 = 1 : 3$。<br>
+    2. 對應半徑比也為 $1 : 3$，因此小圓錐底面半徑 $r_1 = 6 \times \frac{1}{3} = 2\text{ (cm)}$。<br>
+    3. 大圓錐體積 $= \frac{1}{3} \pi \times 6^2 \times 12 = 144\pi\text{ (cm}^3)$。<br>
+    4. 小圓錐體積 $= \frac{1}{3} \pi \times 2^2 \times 4 = \frac{16}{3}\pi\text{ (cm}^3)$。<br>
+    5. <strong>圓錐台體積</strong> $= 144\pi - \frac{16}{3}\pi = \frac{432 - 16}{3}\pi = \frac{416}{3}\pi\text{ (cm}^3)$。<br>
+    <em>（快速驗算：相似立體的體積比等於邊長比的立方，小圓錐與大圓錐體積比為 $1^3 : 3^3 = 1 : 27$，故剩下圓錐台佔大圓錐的 $\frac{26}{27}$，$144\pi \times \frac{26}{27} = \frac{16 \times 26}{3}\pi = \frac{416}{3}\pi$，超快！）</em>
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🌟 延伸二（競賽入門與歷史名題）　多面體的歐拉公式 $V - E + F = 2$</span>
+  回頭看看第一節表格裡的正 $n$ 角柱與正 $n$ 角錐，試著把「頂點數 $V -$ 邊數 $E +$ 面數 $F$」算出來：
+  <ul>
+    <li>正 $n$ 角柱：$V - E + F = 2n - 3n + (n + 2) = 2$！</li>
+    <li>正 $n$ 角錐：$V - E + F = (n + 1) - 2n + (n + 1) = 2$！</li>
+  </ul>
+  這絕非巧合！十八世紀大數學家歐拉（Euler）發現：對<strong>任何沒有穿洞的凸多面體</strong>，其頂點數 $V$、邊數 $E$ 與面數 $F$ 永遠滿足著名的<strong>歐拉多面體公式</strong>：
+  $$V - E + F = 2$$
+  利用這個公式，數學家甚至證明了三維空間中只存在 5 種「每一面都是全等正多邊形、每個頂點交會面數相同」的<strong>正多面體（柏拉圖立體）</strong>：正四面體、正六面體（正方體）、正八面體、正十二面體與正二十面體。<br><br>
+  <p><strong>【延伸例題】</strong>傳統黑白相間的足球（截角二十面體）是由 $12$ 個正五邊形（黑色）與 $20$ 個正六邊形（白色）縫製而成的凸多面體，每個面共有 $32$ 個。請問這顆足球共有幾條縫線（邊數 $E$）與幾個頂點（$V$）？</p>
+  <details><summary>看詳解</summary><div>
+    <strong>思路</strong>：每條縫線（邊）都是兩個相鄰多邊形共用的，所以把所有多邊形的邊數總和除以 $2$，就是多面體的總邊數 $E$；最後代入歐拉公式 $V - E + F = 2$ 即可秒殺頂點數 $V$！<br><br>
+    1. 面數 $F = 12 + 20 = 32$。<br>
+    2. 邊數 $E$：$12$ 個五邊形共有 $12 \times 5 = 60$ 條邊，$20$ 個六邊形共有 $20 \times 6 = 120$ 條邊。因為每條邊被相鄰兩面各算一次，故
+    $$E = \frac{60 + 120}{2} = \frac{180}{2} = 90\text{ (條)}$$
+    3. 代入歐拉公式 $V - E + F = 2$：
+    $$V - 90 + 32 = 2 \implies V = 90 - 32 + 2 = 60\text{ (個頂點)}$$
+    <em>（驗算：足球每個頂點都剛好交會 1 個五邊形與 2 個六邊形，共 3 條邊，所以頂點數也可以用 $\frac{2E}{3} = \frac{180}{3} = 60$ 驗證！）</em>
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤總檢視（考試最愛考的五大陷阱）</span>
+  <ul>
+    <li><strong>錯誤 1：把正角錐的「高 $h$」直接當成側面三角形的高去算側面積</strong><br>
+      <em>錯在哪</em>：高 $h$ 在角錐內部，不是側面三角形的高。<br>
+      <em>正確做法</em>：一定要先用 $s = \sqrt{h^2 + (\frac{a}{2})^2}$ 算出<strong>斜高 $s$</strong>，再用 $\frac{1}{2} \times a \times s$ 算側面面積。</li>
+    <li><strong>錯誤 2：直圓錐展開扇形圓心角公式分子分母寫反</strong><br>
+      <em>錯在哪</em>：寫成 $360^\circ \times \frac{l}{r}$，算出來超過 $360^\circ$ 卻沒發現。<br>
+      <em>正確做法</em>：母線 $l$ 永遠大於底圓半徑 $r$，所以比值一定小於 $1$，公式是 $\theta = 360^\circ \times \frac{r}{l}$；另外算總表面積時別忘了加上底面積 $\pi r^2$。</li>
+    <li><strong>錯誤 3：柱體表面積漏算底面、內壁或切面</strong><br>
+      <em>錯在哪</em>：角柱／圓柱只算了一個底面；中空水管漏算「內側面積」；半圓柱漏算縱切出來的「長方形切面」。<br>
+      <em>正確做法</em>：算表面積時默念「浸入油漆桶裡，所有碰得到空氣的面都要算」。</li>
+    <li><strong>錯誤 4：求長方體表面最短路徑時，只隨便展開一種方向</strong><br>
+      <em>錯在哪</em>：展開不同相鄰面會得到不同距離，沒比較就直接作答容易錯。<br>
+      <em>正確做法</em>：列出三種展開方向比較，或記得「把較短的兩條邊加在一起作為一股」。</li>
+    <li><strong>錯誤 5：繞圓柱「半圈」與「一圈」搞混</strong><br>
+      <em>錯在哪</em>：螞蟻只爬到直徑對面的正上方（半圈），卻拿整個底圓周長 $2\pi r$ 去當水平寬度。<br>
+      <em>正確做法</em>：繞一圈水平寬度為 $2\pi r$，繞半圈水平寬度為 $\pi r$（半圓周長）；若題目給的是「圓周長 $C$」，則半圈水平寬度為 $\frac{C}{2}$。</li>
+  </ul>
+</div>
+
+<h2>七、隨堂練習</h2>
+<ol class="practice">
+  <li>一個正八角柱有 $a$ 個頂點、$b$ 條邊、$c$ 個面；一個正七角錐有 $d$ 個頂點、$e$ 條邊、$f$ 個面。求 $(a+b+c) - (d+e+f)$ 的值。<div class="answer-space"></div></li>
+  <li>一個底面為正三角形的直角柱，底面邊長為 $4\text{ cm}$，柱高為 $10\text{ cm}$，求此正三角柱的體積與表面積。（保留根號）<div class="answer-space"></div></li>
+  <li>一個直圓柱的底面直徑為 $12\text{ cm}$，側面積為 $120\pi\text{ cm}^2$，求此圓柱的高、體積與總表面積。（答案以 $\pi$ 表示）<div class="answer-space"></div></li>
+  <li>一個底面半徑為 $6\text{ cm}$、高為 $8\text{ cm}$ 的直圓柱，沿底面直徑縱切成兩個全等的半圓柱，求其中一個半圓柱的體積與表面積。（答案以 $\pi$ 表示）<div class="answer-space"></div></li>
+  <li>一個正四角錐的底面正方形邊長為 $10\text{ cm}$，角錐的高為 $12\text{ cm}$，求此正四角錐的斜高 $s$ 與總表面積。<div class="answer-space"></div></li>
+  <li>一個直圓錐側面展開後是一個半徑為 $20\text{ cm}$、圓心角為 $288^\circ$ 的扇形，求此直圓錐的底面半徑 $r$、高 $h$ 與總表面積。（表面積以 $\pi$ 表示）<div class="answer-space"></div></li>
+  <li>一個長方體的長、寬、高分別為 $2\text{ cm}$、$6\text{ cm}$、$9\text{ cm}$，求此長方體內部空間對角線的長度。<div class="answer-space"></div></li>
+  <li>一個直圓柱的底圓周長為 $16\text{ cm}$，高為 $6\text{ cm}$。若一隻螞蟻從底面圓周上的 $A$ 點出發，繞圓柱側面<strong>半圈</strong>爬到頂面正對側的 $B$ 點（即底面直徑另一端的正上方），求螞蟻爬行的最短距離。<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案與關鍵步驟</summary><div>
+  1. <strong>$20$</strong>。<br>
+  　步驟：正八角柱 $a = 16, b = 24, c = 10$，和為 $50$；正七角錐 $d = 8, e = 14, f = 8$，和為 $30$；$50 - 30 = 20$。<br>
+  2. <strong>體積 $40\sqrt{3}\text{ cm}^3$；表面積 $(8\sqrt{3} + 120)\text{ cm}^2$</strong>。<br>
+  　步驟：正三角形底面積 $= \frac{\sqrt{3}}{4} \times 4^2 = 4\sqrt{3}$，體積 $= 4\sqrt{3} \times 10 = 40\sqrt{3}$；側面積 $= (4 \times 3) \times 10 = 120$，表面積 $= 2 \times 4\sqrt{3} + 120 = 8\sqrt{3} + 120$。<br>
+  3. <strong>高 $10\text{ cm}$；體積 $360\pi\text{ cm}^3$；總表面積 $192\pi\text{ cm}^2$</strong>。<br>
+  　步驟：半徑 $r = 6$，底圓周長 $= 12\pi$，由 $12\pi \times h = 120\pi$ 得 $h = 10$；體積 $= \pi \times 6^2 \times 10 = 360\pi$；總表面積 $= 2 \times 36\pi + 120\pi = 192\pi$。<br>
+  4. <strong>體積 $144\pi\text{ cm}^3$；表面積 $(84\pi + 96)\text{ cm}^2$</strong>。<br>
+  　步驟：半圓底面積 $= \frac{1}{2}\pi \times 6^2 = 18\pi$，體積 $= 18\pi \times 8 = 144\pi$；表面積 $= 2 \times 18\pi + \frac{1}{2}(2\pi \times 6 \times 8) + 12 \times 8 = 36\pi + 48\pi + 96 = 84\pi + 96$。<br>
+  5. <strong>斜高 $13\text{ cm}$；總表面積 $360\text{ cm}^2$</strong>。<br>
+  　步驟：$\frac{a}{2} = 5$，斜高 $s = \sqrt{12^2 + 5^2} = 13$；底面積 $= 100$，側面積 $= 4 \times (\frac{1}{2} \times 10 \times 13) = 260$，總表面積 $= 360$。<br>
+  6. <strong>底面半徑 $16\text{ cm}$，高 $12\text{ cm}$，總表面積 $576\pi\text{ cm}^2$</strong>。<br>
+  　步驟：$\frac{r}{20} = \frac{288^\circ}{360^\circ} = \frac{4}{5} \Rightarrow r = 16$；$h = \sqrt{20^2 - 16^2} = 12$；底面積 $256\pi$、側面積 $\pi \times 16 \times 20 = 320\pi$，合計 $576\pi$。<br>
+  7. <strong>$11\text{ cm}$</strong>。<br>
+  　步驟：空間對角線 $= \sqrt{2^2 + 6^2 + 9^2} = \sqrt{4 + 36 + 81} = \sqrt{121} = 11$。<br>
+  8. <strong>$10\text{ cm}$</strong>。<br>
+  　步驟：展開半圈的水平寬度 $= 16 \div 2 = 8\text{ cm}$，垂直高 $= 6\text{ cm}$，最短距離 $= \sqrt{8^2 + 6^2} = 10$。
+</div></details>
+
+<h2>八、課後習題</h2>
+<h3>【基礎題】</h3>
+<ol class="practice">
+  <li>一個正角錐的邊數與一個正六角柱的邊數相等，請問這個正角錐是幾角錐？它共有幾個面？</li>
+  <li>一個直角柱的底面是上底 $5\text{ cm}$、下底 $11\text{ cm}$、兩腰皆為 $5\text{ cm}$ 的等腰梯形，柱高為 $10\text{ cm}$。求此直角梯形柱的體積與表面積。</li>
+  <li>將一個底面半徑為 $4\text{ cm}$、高為 $10\text{ cm}$ 的直圓柱沿底面直徑縱切為兩個全等的半圓柱，求其中一個半圓柱的體積與表面積。（答案以 $\pi$ 表示）</li>
+  <li>將一個半徑為 $12\text{ cm}$、圓心角為 $150^\circ$ 的扇形捲成一個直圓錐的側面（接縫不重疊），求此直圓錐的底面半徑 $r$ 與總表面積。（表面積以 $\pi$ 表示）</li>
+</ol>
+
+<h3>【進階題】</h3>
+<ol class="practice" start="5">
+  <li>一個長方體容器內部的長、寬、高分別為 $6\text{ cm}$、$8\text{ cm}$、$24\text{ cm}$。今欲將一根細直棒完全放入此長方體容器內（不可彎曲），則這根細直棒最長可以是幾公分？</li>
+  <li>一個正四角錐的底面正方形周長為 $64\text{ cm}$，角錐的高為 $15\text{ cm}$，求此正四角錐的斜高 $s$ 與總表面積。</li>
+  <li>一個直圓錐的總表面積為 $90\pi\text{ cm}^2$，底面半徑為 $5\text{ cm}$。求此直圓錐的母線長 $l$、高 $h$，以及側面展開扇形的圓心角。（高保留最簡根式）</li>
+  <li>一隻壁虎位於長、寬、高分別為 $5\text{ cm}$、$3\text{ cm}$、$15\text{ cm}$ 的長方體木塊底面一角 $P$，要沿木塊表面爬到空間相對的最遠頂點 $Q$。請問壁虎沿表面爬行的最短距離為多少公分？</li>
+  <li>一個直圓柱木塊，底面半徑為 $4\text{ cm}$，高為 $10\text{ cm}$。若在木塊正中央沿著柱軸垂直鑽出一個邊長為 $3\text{ cm}$ 的正方形貫穿方孔（上下穿透），求剩下木塊的體積與總表面積。（答案以 $\pi$ 表示）</li>
+</ol>
+
+<h3>【挑戰題】</h3>
+<ol class="practice" start="10">
+  <li>一個直圓錐的底面半徑為 $4\text{ cm}$，母線長為 $24\text{ cm}$。今有一隻螞蟻從底面圓周上一點 $A$ 出發，沿著圓錐側面繞行一圈後回到 $A$ 點，求螞蟻爬行的最短路徑長。</li>
+  <li>一個無蓋的直圓柱形玻璃杯，底圓周長為 $24\text{ cm}$，杯高為 $12\text{ cm}$（忽略玻璃厚度）。一隻螞蟻停在杯子<strong>外側</strong>距離杯底 $3\text{ cm}$ 的 $A$ 點，發現杯子<strong>內側</strong>正對面（繞半圈）距離杯口 $3\text{ cm}$ 的 $B$ 點有一滴蜂蜜。螞蟻從 $A$ 點出發，必須爬過杯口邊緣再進入杯內到達 $B$ 點，求最短爬行距離。</li>
+  <li>（延伸應用）一個正四角錐的底面是邊長為 $6\text{ cm}$ 的正方形，高為 $4\text{ cm}$。若在距頂點 $2\text{ cm}$ 處作一平行於底面的水平切面，切去上方小角錐後剩下一個正四角錐台，求此正四角錐台的總表面積與體積。</li>
+</ol>
+
+<details><summary>課後習題答案與關鍵步驟</summary><div>
+  1. <strong>正九角錐，共有 $10$ 個面</strong>。<br>
+  　關鍵步驟：正六角柱邊數 $= 3 \times 6 = 18$；設正 $n$ 角錐，則 $2n = 18 \Rightarrow n = 9$，面數 $= 9 + 1 = 10$。<br><br>
+  2. <strong>體積 $320\text{ cm}^3$；表面積 $324\text{ cm}^2$</strong>。<br>
+  　關鍵步驟：等腰梯形高 $= \sqrt{5^2 - \left(\frac{11-5}{2}\right)^2} = \sqrt{25 - 9} = 4\text{ cm}$；底面積 $= \frac{(5+11)\times 4}{2} = 32\text{ cm}^2$；體積 $= 32 \times 10 = 320$；底面周長 $= 5 + 11 + 5 + 5 = 26$，側面積 $= 26 \times 10 = 260$，表面積 $= 2 \times 32 + 260 = 324$。<br><br>
+  3. <strong>體積 $80\pi\text{ cm}^3$；表面積 $(56\pi + 80)\text{ cm}^2$</strong>。<br>
+  　關鍵步驟：半圓底面積 $= \frac{1}{2}\pi \cdot 4^2 = 8\pi$，體積 $= 8\pi \times 10 = 80\pi$；表面積含兩半圓底面（$16\pi$）、半個側面（$40\pi$）及長方形切面（$8 \times 10 = 80$），合計 $56\pi + 80$。<br><br>
+  4. <strong>底面半徑 $r = 5\text{ cm}$，總表面積 $85\pi\text{ cm}^2$</strong>。<br>
+  　關鍵步驟：母線 $l = 12$，$\frac{r}{12} = \frac{150^\circ}{360^\circ} = \frac{5}{12} \Rightarrow r = 5$；底面積 $25\pi$，側面積 $\pi \times 5 \times 12 = 60\pi$，合計 $85\pi$。<br><br>
+  5. <strong>$26\text{ cm}$</strong>。<br>
+  　關鍵步驟：內部空間對角線長 $= \sqrt{6^2 + 8^2 + 24^2} = \sqrt{36 + 64 + 576} = \sqrt{676} = 26$。<br><br>
+  6. <strong>斜高 $s = 17\text{ cm}$；總表面積 $800\text{ cm}^2$</strong>。<br>
+  　關鍵步驟：底邊長 $a = 64 \div 4 = 16$，故 $\frac{a}{2} = 8$；斜高 $s = \sqrt{15^2 + 8^2} = \sqrt{225 + 64} = 17$；底面積 $= 16^2 = 256$，側面積 $= 4 \times (\frac{1}{2} \times 16 \times 17) = 544$，總表面積 $= 256 + 544 = 800$。<br><br>
+  7. <strong>母線長 $l = 13\text{ cm}$，高 $h = 12\text{ cm}$，圓心角 $\frac{1800}{13}^\circ$（約 $138.46^\circ$）</strong>。<br>
+  　關鍵步驟：底面積 $= 25\pi$，側面積 $= 90\pi - 25\pi = 65\pi$；由 $\pi \times 5 \times l = 65\pi$ 得 $l = 13$；高 $h = \sqrt{13^2 - 5^2} = 12$；圓心角 $\theta = 360^\circ \times \frac{5}{13} = \frac{1800}{13}^\circ$。<br><br>
+  8. <strong>$17\text{ cm}$</strong>。<br>
+  　關鍵步驟：把較短的兩邊 $5$ 與 $3$ 合併成一股：$\sqrt{(5+3)^2 + 15^2} = \sqrt{64 + 225} = \sqrt{289} = 17$（另兩方向為 $\sqrt{409}$ 與 $\sqrt{349}$，皆大於 $17$）。<br><br>
+  9. <strong>體積 $(160\pi - 90)\text{ cm}^3$；總表面積 $(112\pi + 102)\text{ cm}^2$</strong>。<br>
+  　關鍵步驟：底面積 $= \pi \times 4^2 - 3^2 = 16\pi - 9$，體積 $= (16\pi - 9) \times 10 = 160\pi - 90$；總表面積 $=$ 上下兩底面 $2(16\pi - 9)$ $+$ 外側圓柱面 $(2\pi \times 4 \times 10)$ $+$ 內部方孔四壁 $(4 \times 3 \times 10) = (32\pi - 18) + 80\pi + 120 = 112\pi + 102$。<br><br>
+  10. <strong>$24\text{ cm}$</strong>。<br>
+  　關鍵步驟：展開扇形圓心角 $\theta = 360^\circ \times \frac{4}{24} = 60^\circ$，故 $\triangle VAA'$ 為頂角 $60^\circ$ 的等腰三角形，也就是<strong>正三角形</strong>！因此最短路徑長 $\overline{AA'} = l = 24\text{ cm}$。<br><br>
+  11. <strong>$12\sqrt{2}\text{ cm}$</strong>。<br>
+  　關鍵步驟：把圓柱半圈側面展開成寬 $24 \div 2 = 12\text{ cm}$、高 $12\text{ cm}$ 的長方形。起點 $A$ 在左邊緣距杯底 $3\text{ cm}$（距杯口 $12 - 3 = 9\text{ cm}$）；因螞蟻須爬過杯口（頂邊）再到內側距杯口 $3\text{ cm}$ 的 $B$ 點，將 $B$ 點對杯口作<strong>鏡射對稱</strong>到杯口上方 $3\text{ cm}$ 處得 $B'$。此時 $A$ 到 $B'$ 的水平距離為 $12\text{ cm}$，垂直距離為 $9 + 3 = 12\text{ cm}$，故最短爬行距離 $= \sqrt{12^2 + 12^2} = 12\sqrt{2}\text{ cm}$。<br><br>
+  12. <strong>總表面積 $90\text{ cm}^2$；體積 $42\text{ cm}^3$</strong>。<br>
+  　關鍵步驟：原正四角錐高 $4$、底邊 $6$，斜高 $s = \sqrt{4^2 + 3^2} = 5$。在距頂點 $2\text{ cm}$ 處水平切開（高之比 $2 : 4 = 1 : 2$），故上方小角錐底邊為 $3$、斜高為 $2.5$。<br>
+  　• 總表面積 $=$ 下底 $6^2 +$ 上底 $3^2 +$ 四個等腰梯形側面（原側面積 $4 \times \frac{1}{2} \times 6 \times 5 = 60$，小角錐側面積為其 $\frac{1}{4}$ 即 $15$，故剩餘側面積 $60 - 15 = 45$），合計 $36 + 9 + 45 = 90\text{ cm}^2$。<br>
+  　• 體積 $=$ 原體積 $\frac{1}{3} \times 36 \times 4 = 48$，減去小角錐體積 $48 \times (\frac{1}{2})^3 = 6$，得 $48 - 6 = 42\text{ cm}^3$。
+</div></details>
+
+<h2>九、重點整理</h2>
+<div class="box tip">
+  <span class="label">📋 本課公式與心法總表</span>
+  <table>
+    <thead>
+      <tr>
+        <th>立體圖形</th>
+        <th>關鍵幾何關係</th>
+        <th>側面積</th>
+        <th>總表面積</th>
+        <th>體積</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>直角柱</td>
+        <td>側稜 $\perp$ 底面</td>
+        <td>$Ch$</td>
+        <td>$2A + Ch$</td>
+        <td>$Ah$</td>
+      </tr>
+      <tr>
+        <td>直圓柱</td>
+        <td>$C = 2\pi r,\ A = \pi r^2$</td>
+        <td>$2\pi r h$</td>
+        <td>$2\pi r^2 + 2\pi r h$</td>
+        <td>$\pi r^2 h$</td>
+      </tr>
+      <tr>
+        <td>正四角錐</td>
+        <td>$s^2 = h^2 + (\frac{a}{2})^2$<br>$e^2 = s^2 + (\frac{a}{2})^2$</td>
+        <td>$2as$</td>
+        <td>$a^2 + 2as$</td>
+        <td>（延伸）$\frac{1}{3}a^2 h$</td>
+      </tr>
+      <tr>
+        <td>直圓錐</td>
+        <td>$l^2 = r^2 + h^2$<br>$\theta = 360^\circ \times \frac{r}{l}$</td>
+        <td>$\pi r l$</td>
+        <td>$\pi r^2 + \pi r l$</td>
+        <td>（延伸）$\frac{1}{3}\pi r^2 h$</td>
+      </tr>
+      <tr>
+        <td>長方體</td>
+        <td>空間對角線 $\sqrt{a^2+b^2+c^2}$</td>
+        <td>$2(a+b)c$</td>
+        <td>$2(ab+bc+ca)$</td>
+        <td>$abc$</td>
+      </tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><strong>兩大解題心法</strong>：① 遇到「求表面積、扇形圓心角、表面最短路徑」立刻<strong>畫展開圖</strong>，把立體攤平；② 遇到「求斜高、母線、錐高、空間對角線」立刻<strong>利用線面垂直找直角三角形</strong>，交給畢氏定理！</li>
+  </ul>
+  <p>恭喜你完成了國中數學的所有課程！這堂課對三維空間的直覺與線面垂直觀念，正是銜接高中二年級<strong>「空間概念」、「空間向量」與「空間中的平面與直線」</strong>最重要的基石；到了高中三年級學習<strong>「積分」</strong>時，我們更會親手證明為什麼圓錐體積是 $\frac{1}{3}\pi r^2 h$、球體體積是 $\frac{4}{3}\pi R^3$，把所有立體公式背後的奧秘徹底解開！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_8_機率.html">← 上一課：機率</a>
+  <span></span>
+</footer>
+</div>
+</body>
+</html>

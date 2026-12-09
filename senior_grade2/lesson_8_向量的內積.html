@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中二年級（數A）｜第 8 課 向量的內積</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">高中二年級（數A）</a> › 第 8 課</nav>
+
+<header class="lesson">
+  <div class="tag">高中二年級（數A）・第 8 課</div>
+  <h1>向量的內積</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>理解兩向量夾角與向量內積的定義，能從幾何與物理（作功、投影）兩種角度看懂內積的意義。</li>
+    <li>熟練內積的坐標公式 $\vec a\cdot\vec b = a_1b_1 + a_2b_2$ 與運算性質，並能搭配長度平方公式解決向量長度與夾角問題。</li>
+    <li>會利用內積判定兩向量垂直、銳角、鈍角，並能清楚區分平行與垂直的坐標條件。</li>
+    <li>理解正射影與正射影長的意義，會把向量做正交分解，並應用在垂足、對稱點與幾何內積計算。</li>
+    <li>掌握柯西不等式（向量型與坐標型）及等號成立條件，會用來求函數與幾何的極大值、極小值。</li>
+    <li>能用直線的法向量與方向向量處理直線的平行、垂直、夾角、角平分線與點到直線距離。</li>
+    <li>會用向量的內積形式與二階行列式公式計算平行四邊形與三角形的面積。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li><strong>平面向量</strong>（第 7 課〈平面向量〉）：向量的加減法、係數積、坐標表示 $\overrightarrow{AB}=(x_2-x_1,y_2-y_1)$、長度 $|(a_1,a_2)|=\sqrt{a_1^2+a_2^2}$，以及兩向量平行的條件 $\vec a=t\vec b$（坐標 $a_1b_2-a_2b_1=0$）。</li>
+    <li><strong>廣義角三角函數</strong>（第 1 課〈三角函數與單位圓〉）：當 $0^\circ\le\theta\le 180^\circ$ 時，$\cos\theta$ 在銳角為正、$90^\circ$ 為 $0$、鈍角為負；且 $\cos(180^\circ-\theta)=-\cos\theta$。</li>
+    <li><strong>餘弦定理與三角形面積</strong>（第 2 課〈正弦定理與餘弦定理〉）：在 $\triangle ABC$ 中，$c^2=a^2+b^2-2ab\cos C$，面積 $\triangle=\tfrac12 ab\sin C$。</li>
+    <li><strong>直線方程式與距離</strong>（高一〈直線方程式〉）：直線一般式 $ax+by+c=0$、斜率 $m=-\tfrac{a}{b}$、兩直線垂直條件 $m_1m_2=-1$。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 這一課在學什麼、為什麼要學</span>
+  <p>在上一課〈平面向量〉中，我們學會了向量的加減法與係數積，解決了「長度、平行、分點、共線」等幾何問題。但是幾何裡還有兩件最核心的事還沒辦法只靠加減法處理：<strong>「兩條線夾了幾度？」</strong>以及<strong>「兩條線有沒有垂直？」</strong></p>
+  <p>為了把「角度」與「垂直」也收編進向量代數裡，數學家引進了向量的一種乘法——<strong>內積（inner product / dot product）</strong>。這個看似簡單的定義，其實威力驚人：它一面連著物理的「力對物體作功」與幾何的「投影」，另一面透過餘弦定理化成了超好算的坐標乘法 $a_1b_1+a_2b_2$。</p>
+  <p>只要學會內積，我們不只能秒殺夾角、垂直與投影，還能一行證出大名鼎鼎的<strong>柯西不等式</strong>、重新推導高一背過的<strong>點到直線距離公式</strong>、以及用坐標直算<strong>三角形面積</strong>。更重要的是，這些公式到了接下來的〈空間向量〉與〈空間中的平面與直線〉幾乎一字不改，全部沿用！</p>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、向量內積的定義與幾何意義</h2>
+<p>先從一個生活中的物理情境出發：假設你在平坦的地板上斜斜地拉一個行李箱，拉力 $\vec F$ 的大小是 $10$ 牛頓，方向與地面成 $60^\circ$，把行李箱沿水平方向拉動了位移 $\vec s$（大小 $5$ 公尺）。物理學告訴我們，真正對「前進」有貢獻的，並不是整個拉力，而是拉力沿著位移方向的分量 $|\vec F|\cos 60^\circ = 5$ 牛頓，因此拉力所作的功是：</p>
+$$W = (|\vec F|\cos 60^\circ)\cdot |\vec s| = |\vec F||\vec s|\cos 60^\circ = 10\times 5\times \frac{1}{2} = 25\text{（焦耳）}.$$
+<p>注意這個式子裡的三個成分：第一個向量的長度 $|\vec F|$、第二個向量的長度 $|\vec s|$，以及兩者夾角的餘弦值 $\cos\theta$。數學上把這種運算抽離出來，就稱為兩個向量的<strong>內積</strong>。但在寫定義之前，必須先把「兩向量的夾角」講清楚——這是全課最容易踩雷的地方。</p>
+
+<div class="box def">
+  <span class="label">定義　兩向量的夾角</span>
+  <p>設 $\vec a$、$\vec b$ 為兩個非零向量。將它們平移，使兩者的<strong>始點重合</strong>於同一點 $O$，所張出介於 $0^\circ$ 與 $180^\circ$ 之間的角 $\theta$（即 $0^\circ \le \theta \le 180^\circ$），稱為 $\vec a$ 與 $\vec b$ 的<strong>夾角</strong>。</p>
+  <ul>
+    <li>當 $\theta = 0^\circ$ 時，$\vec a$ 與 $\vec b$ <strong>同向</strong>。</li>
+    <li>當 $\theta = 180^\circ$ 時，$\vec a$ 與 $\vec b$ <strong>反向</strong>。</li>
+    <li>當 $\theta = 90^\circ$ 時，$\vec a$ 與 $\vec b$ <strong>互相垂直</strong>，記作 $\vec a\perp\vec b$。</li>
+  </ul>
+</div>
+
+<svg width="600" height="215" viewBox="0 0 600 215" role="img" aria-label="比較始點對齊與首尾相接的向量夾角：左圖始點重合夾角為 60 度；右圖正三角形中 AB 與 BC 首尾相接，內角為 60 度但兩向量真正夾角為 120 度">
+  <defs>
+    <marker id="v8b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2f5d8a"/>
+    </marker>
+    <marker id="v8g" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#3c8c74"/>
+    </marker>
+    <marker id="v8m" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#8b95a1"/>
+    </marker>
+  </defs>
+  <!-- Left panel: correct tail-to-tail -->
+  <text x="140" y="17" font-size="15" font-weight="700" text-anchor="middle" fill="#2f5d8a">正確：始點對齊再看夾角</text>
+  <line x1="55" y1="165" x2="225" y2="165" stroke="#2f5d8a" stroke-width="2.5" marker-end="url(#v8b)"/>
+  <line x1="55" y1="165" x2="125" y2="43.8" stroke="#3c8c74" stroke-width="2.5" marker-end="url(#v8g)"/>
+  <path d="M 97,165 A 42,42 0 0,0 76,128.6" fill="none" stroke="#c05621" stroke-width="2"/>
+  <text x="108" y="148" font-size="15" fill="#c05621">θ = 60°</text>
+  <circle cx="55" cy="165" r="4" fill="#1f2933"/>
+  <text x="42" y="184" font-size="14" fill="#1f2933">O</text>
+  <text x="155" y="186" font-size="15" fill="#2f5d8a">a</text>
+  <text x="72" y="96" font-size="15" fill="#3c8c74">b</text>
+
+  <!-- Divider -->
+  <line x1="285" y1="18" x2="285" y2="198" stroke="#e4e1d8" stroke-width="1.5" stroke-dasharray="5,5"/>
+
+  <!-- Right panel: equilateral triangle trap -->
+  <text x="445" y="17" font-size="15" font-weight="700" text-anchor="middle" fill="#b83227">陷阱：首尾相接須先平移對齊</text>
+  <!-- side AC -->
+  <line x1="330" y1="165" x2="400" y2="43.8" stroke="#cbd2d9" stroke-width="1.5"/>
+  <!-- AB -->
+  <line x1="330" y1="165" x2="470" y2="165" stroke="#2f5d8a" stroke-width="2.5" marker-end="url(#v8b)"/>
+  <!-- translated AB from B to D -->
+  <line x1="470" y1="165" x2="580" y2="165" stroke="#8b95a1" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#v8m)"/>
+  <!-- BC -->
+  <line x1="470" y1="165" x2="400" y2="43.8" stroke="#3c8c74" stroke-width="2.5" marker-end="url(#v8g)"/>
+  <!-- interior 60 deg -->
+  <path d="M 456,140.8 A 28,28 0 0,0 442,165" fill="none" stroke="#8b95a1" stroke-width="1.5"/>
+  <text x="424" y="156" font-size="12" fill="#5f6b7a">60°</text>
+  <!-- true vector angle 120 deg -->
+  <path d="M 506,165 A 36,36 0 0,0 452,133.8" fill="none" stroke="#b83227" stroke-width="2.2"/>
+  <text x="498" y="128" font-size="14" font-weight="700" fill="#b83227">夾角 120°</text>
+  <circle cx="330" cy="165" r="3.5" fill="#1f2933"/>
+  <circle cx="470" cy="165" r="3.5" fill="#1f2933"/>
+  <circle cx="400" cy="43.8" r="3.5" fill="#1f2933"/>
+  <text x="318" y="185" font-size="14" fill="#1f2933">A</text>
+  <text x="466" y="185" font-size="14" fill="#1f2933">B</text>
+  <text x="407" y="45" font-size="14" fill="#1f2933">C</text>
+  <text x="392" y="186" font-size="14" fill="#2f5d8a">AB</text>
+  <text x="505" y="186" font-size="13" fill="#5f6b7a">平移後的 AB</text>
+  <text x="442" y="96" font-size="14" fill="#3c8c74">BC</text>
+</svg>
+
+<p>從右圖可以看出：在正三角形 $ABC$ 中，$\overrightarrow{AB}$ 的終點接到 $\overrightarrow{BC}$ 的始點 $B$，雖然三角形內角 $\angle B = 60^\circ$，但如果把 $\overrightarrow{AB}$ 往右平移使始點也落在 $B$，它與 $\overrightarrow{BC}$ 所張出來的才是真正的向量夾角 $180^\circ - 60^\circ = 120^\circ$！</p>
+
+<div class="box def">
+  <span class="label">定義　向量的內積</span>
+  <p>設 $\vec a$、$\vec b$ 為兩個平面向量，其<strong>內積</strong>記作 $\vec a\cdot\vec b$（讀作「$\vec a$ dot $\vec b$」），定義如下：</p>
+  <ul>
+    <li>若 $\vec a\ne\vec 0$ 且 $\vec b\ne\vec 0$，其夾角為 $\theta$（$0^\circ\le\theta\le 180^\circ$），則
+      $$\vec a\cdot\vec b = |\vec a|\,|\vec b|\cos\theta.$$
+    </li>
+    <li>若 $\vec a=\vec 0$ 或 $\vec b=\vec 0$，則規定 $\vec a\cdot\vec b = 0$。</li>
+  </ul>
+  <p><strong>特別注意：</strong>兩個向量做內積的結果是一個<strong>實數（純量）</strong>，而不是向量！而且中間的實心點「$\cdot$」不可省略，也不能寫成乘號「$\times$」（$\times$ 在空間向量中代表另一種叫「外積」的運算）。</p>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼內積要定義成 $|\vec a||\vec b|\cos\theta$？它的幾何直覺是什麼？</span>
+  <p>我們可以把 $|\vec a||\vec b|\cos\theta$ 改寫成 $(|\vec a|\cos\theta)\cdot |\vec b|$。其中的 $|\vec a|\cos\theta$，恰好就是「把 $\vec a$ 垂直投影到 $\vec b$ 所在直線上得到的<strong>有號投影長</strong>」（與 $\vec b$ 同向為正、反向為負）。</p>
+  <p>因此，內積 $\vec a\cdot\vec b$ 衡量的是<strong>「兩個向量互相配合（同向）的程度」</strong>：</p>
+  <ul>
+    <li><strong>同向（$\theta=0^\circ$）</strong>：$\cos 0^\circ=1$，配合度最高，內積達到最大值 $|\vec a||\vec b|$。</li>
+    <li><strong>銳角（$0^\circ  \lt  \theta  \lt  90^\circ$）</strong>：$\cos\theta  \gt  0$，有正向配合，內積<strong>大於 $0$</strong>。</li>
+    <li><strong>垂直（$\theta=90^\circ$）</strong>：$\cos 90^\circ=0$，毫無同向分量，內積<strong>等於 $0$</strong>。</li>
+    <li><strong>鈍角（$90^\circ  \lt  \theta  \lt  180^\circ$）</strong>：$\cos\theta  \lt  0$，方向互相拉扯，內積<strong>小於 $0$</strong>。</li>
+    <li><strong>反向（$\theta=180^\circ$）</strong>：$\cos 180^\circ=-1$，完全相反，內積達到最小值 $-|\vec a||\vec b|$。</li>
+  </ul>
+  <p>此外，當一個向量與自己做內積時，夾角是 $0^\circ$，所以立刻有極常用的核心公式：$\vec a\cdot\vec a = |\vec a||\vec a|\cos 0^\circ = |\vec a|^2$。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基本）</span>
+  已知正三角形 $ABC$ 的邊長為 $4$，求下列各內積：<br>
+  (1) $\overrightarrow{AB}\cdot\overrightarrow{AC}$　　(2) $\overrightarrow{AB}\cdot\overrightarrow{BC}$　　(3) $\overrightarrow{AB}\cdot\overrightarrow{CB}$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>用定義 $\vec u\cdot\vec v = |\vec u||\vec v|\cos\theta$ 時，每小題都先檢查兩個向量的<strong>始點有沒有對齊</strong>，沒有就先平移對齊再讀夾角。<br>
+    (1) $\overrightarrow{AB}$ 與 $\overrightarrow{AC}$ 的始點都是 $A$，已對齊！夾角即 $\angle A = 60^\circ$，長度皆為 $4$：
+    $$\overrightarrow{AB}\cdot\overrightarrow{AC} = 4\times 4\times \cos 60^\circ = 16\times \frac{1}{2} = 8.$$
+    (2) $\overrightarrow{AB}$ 的終點接到 $\overrightarrow{BC}$ 的始點 $B$，始點尚未對齊！把 $\overrightarrow{AB}$ 沿射線 $AB$ 往前平移使始點落在 $B$，與 $\overrightarrow{BC}$ 的夾角是 $\angle B$ 的補角 $180^\circ - 60^\circ = 120^\circ$：
+    $$\overrightarrow{AB}\cdot\overrightarrow{BC} = 4\times 4\times \cos 120^\circ = 16\times \left(-\frac{1}{2}\right) = -8.$$
+    (3) <strong>方法一（反向量轉換）：</strong>利用 $\overrightarrow{CB} = -\overrightarrow{BC}$，直接借用 (2) 的結果（下一節會正式證明係數可提出）：
+    $$\overrightarrow{AB}\cdot\overrightarrow{CB} = \overrightarrow{AB}\cdot(-\overrightarrow{BC}) = -(\overrightarrow{AB}\cdot\overrightarrow{BC}) = -(-8) = 8.$$
+    <strong>方法二（平移對齊）：</strong>$\overrightarrow{AB}$ 與 $\overrightarrow{CB}$ 的<strong>終點</strong>都是 $B$，兩向量同時反向變成 $\overrightarrow{BA}$ 與 $\overrightarrow{BC}$ 後，夾角同樣是 $\angle B = 60^\circ$（兩個始點未對齊、但終點對齊的向量，夾角也等於該處內角！），故 $4\times 4\times \cos 60^\circ = 8$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（進階）</span>
+  在 $\triangle ABC$ 中，已知三邊長為 $\overline{AB}=5$、$\overline{AC}=6$、$\overline{BC}=7$，求：<br>
+  (1) $\overrightarrow{AB}\cdot\overrightarrow{AC}$　　(2) $\overrightarrow{BA}\cdot\overrightarrow{BC}$　　(3) $\overrightarrow{AB}\cdot\overrightarrow{BC}$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>只給三角形的三邊長、沒有給角度，看到「已知三邊求夾角餘弦」立刻想到<strong>餘弦定理</strong>！而且把餘弦定理改寫一下，連分數都不用算兩次：<br>
+    在 $\triangle ABC$ 中，$\overline{BC}^2 = \overline{AB}^2 + \overline{AC}^2 - 2\,\overline{AB}\,\overline{AC}\cos A$，移項即得
+    $$\overrightarrow{AB}\cdot\overrightarrow{AC} = \overline{AB}\,\overline{AC}\cos A = \frac{\overline{AB}^2 + \overline{AC}^2 - \overline{BC}^2}{2}.$$
+    這個「兩鄰邊平方和減對邊平方再除以 $2$」的公式非常實用！<br>
+    (1) 直接代入：
+    $$\overrightarrow{AB}\cdot\overrightarrow{AC} = \frac{5^2 + 6^2 - 7^2}{2} = \frac{25 + 36 - 49}{2} = \frac{12}{2} = 6.$$
+    (2) $\overrightarrow{BA}$ 與 $\overrightarrow{BC}$ 始點都在 $B$，鄰邊是 $\overline{BA}=5$ 與 $\overline{BC}=7$，對邊是 $\overline{AC}=6$：
+    $$\overrightarrow{BA}\cdot\overrightarrow{BC} = \frac{5^2 + 7^2 - 6^2}{2} = \frac{25 + 49 - 36}{2} = \frac{38}{2} = 19.$$
+    (3) $\overrightarrow{AB} = -\overrightarrow{BA}$，故
+    $$\overrightarrow{AB}\cdot\overrightarrow{BC} = -(\overrightarrow{BA}\cdot\overrightarrow{BC}) = -19.$$
+  </div></details>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、內積的坐標表示與運算性質</h2>
+<p>用定義 $|\vec a||\vec b|\cos\theta$ 算內積時，必須知道兩向量的長度與夾角。可是在坐標平面上，我們常常只知道 $\vec a=(a_1,a_2)$ 與 $\vec b=(b_1,b_2)$，根本不知道夾角 $\theta$ 是幾度！難道還要先量角度才能算內積嗎？驚喜的是，透過餘弦定理，內積的坐標公式竟然簡單到不可思議。</p>
+
+<div class="box thm">
+  <span class="label">定理　向量內積的坐標公式</span>
+  <p>設 $\vec a=(a_1, a_2)$、$\vec b=(b_1, b_2)$，則</p>
+  $$\vec a\cdot\vec b = a_1b_1 + a_2b_2.$$
+  <p>口訣：<strong>$x$ 分量相乘，加上 $y$ 分量相乘</strong>。由此反推，當 $\vec a,\vec b$ 皆非零向量時，其夾角 $\theta$ 滿足：</p>
+  $$\cos\theta = \frac{\vec a\cdot\vec b}{|\vec a|\,|\vec b|} = \frac{a_1b_1 + a_2b_2}{\sqrt{a_1^2+a_2^2}\sqrt{b_1^2+b_2^2}}.$$
+</div>
+
+<div class="box why">
+  <span class="label">推導　為什麼 $\vec a\cdot\vec b$ 剛好等於 $a_1b_1 + a_2b_2$？</span>
+  <p>若 $\vec a=\vec 0$ 或 $\vec b=\vec 0$，左右兩邊顯然皆為 $0$。現設 $\vec a,\vec b$ 皆非零向量，將它們的始點平移到原點 $O(0,0)$，使 $\overrightarrow{OA}=\vec a=(a_1,a_2)$、$\overrightarrow{OB}=\vec b=(b_1,b_2)$，兩向量夾角為 $\theta$。</p>
+  <svg width="390" height="240" viewBox="0 0 390 240" role="img" aria-label="坐標平面上原點 O 與點 A(a1,a2)、B(b1,b2) 構成三角形 OAB，用來以餘弦定理推導內積坐標公式">
+    <defs>
+      <marker id="v8ax" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+        <path d="M0,1 L7,4 L0,7 Z" fill="#5f6b7a"/>
+      </marker>
+      <marker id="v8b2" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+        <path d="M0,1 L9,5 L0,9 Z" fill="#2f5d8a"/>
+      </marker>
+      <marker id="v8g2" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+        <path d="M0,1 L9,5 L0,9 Z" fill="#3c8c74"/>
+      </marker>
+    </defs>
+    <!-- Axes -->
+    <line x1="25" y1="210" x2="365" y2="210" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#v8ax)"/>
+    <line x1="70" y1="230" x2="70" y2="20" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#v8ax)"/>
+    <text x="368" y="215" font-size="14" fill="#5f6b7a">x</text>
+    <text x="76" y="28" font-size="14" fill="#5f6b7a">y</text>
+    <!-- Vectors OA, OB, segment AB -->
+    <line x1="70" y1="210" x2="290" y2="160" stroke="#2f5d8a" stroke-width="2.5" marker-end="url(#v8b2)"/>
+    <line x1="70" y1="210" x2="160" y2="55" stroke="#3c8c74" stroke-width="2.5" marker-end="url(#v8g2)"/>
+    <line x1="290" y1="160" x2="160" y2="55" stroke="#c05621" stroke-width="2" stroke-dasharray="6,4"/>
+    <!-- Angle arc -->
+    <path d="M 111.0,200.7 A 42,42 0 0,0 91.1,173.7" fill="none" stroke="#c05621" stroke-width="2"/>
+    <text x="112" y="182" font-size="15" fill="#c05621">θ</text>
+    <!-- Points and labels -->
+    <circle cx="70" cy="210" r="3.5" fill="#1f2933"/>
+    <circle cx="290" cy="160" r="3.5" fill="#1f2933"/>
+    <circle cx="160" cy="55" r="3.5" fill="#1f2933"/>
+    <text x="50" y="226" font-size="14" fill="#1f2933">O</text>
+    <text x="296" y="164" font-size="14" fill="#1f2933">A(a₁, a₂)</text>
+    <text x="166" y="50" font-size="14" fill="#1f2933">B(b₁, b₂)</text>
+    <text x="185" y="198" font-size="15" fill="#2f5d8a">a</text>
+    <text x="95" y="122" font-size="15" fill="#3c8c74">b</text>
+    <text x="234" y="98" font-size="14" fill="#c05621">b − a</text>
+  </svg>
+  <p>先考慮 $O,A,B$ 不共線（$0^\circ  \lt  \theta  \lt  180^\circ$）的情況。由第 7 課知 $\overrightarrow{AB} = \vec b - \vec a = (b_1-a_1,\ b_2-a_2)$。在 $\triangle OAB$ 中套用餘弦定理：</p>
+  $$|\vec b - \vec a|^2 = |\vec a|^2 + |\vec b|^2 - 2|\vec a|\,|\vec b|\cos\theta.$$
+  <p>移項後發現右邊的 $|\vec a||\vec b|\cos\theta$ 就是 $\vec a\cdot\vec b$！把長度平方換成坐標展開：</p>
+  $$\begin{aligned}
+  2(\vec a\cdot\vec b) &= |\vec a|^2 + |\vec b|^2 - |\vec b-\vec a|^2 \\
+  &= (a_1^2 + a_2^2) + (b_1^2 + b_2^2) - \bigl[(b_1-a_1)^2 + (b_2-a_2)^2\bigr] \\
+  &= (a_1^2+a_2^2) + (b_1^2+b_2^2) - (b_1^2 - 2a_1b_1 + a_1^2 + b_2^2 - 2a_2b_2 + a_2^2) \\
+  &= 2a_1b_1 + 2a_2b_2.
+  \end{aligned}$$
+  <p>兩邊同除以 $2$，得到 $\vec a\cdot\vec b = a_1b_1 + a_2b_2$。</p>
+  <p>那如果 $O,A,B$ 共線（$\theta=0^\circ$ 或 $180^\circ$）呢？此時 $\vec b = t\vec a$（$t  \gt  0$ 時 $\theta=0^\circ$，$t  \lt  0$ 時 $\theta=180^\circ$）。由定義 $\vec a\cdot\vec b = |\vec a|(|t||\vec a|)(\pm 1) = t|\vec a|^2 = t(a_1^2+a_2^2) = a_1(ta_1)+a_2(ta_2) = a_1b_1+a_2b_2$，依然完全成立！</p>
+</div>
+
+<p>有了坐標公式 $\vec a\cdot\vec b = a_1b_1 + a_2b_2$ 之後，內積的各種代數運算性質就能輕易驗證，而且它們長得跟實數乘法非常像——幾乎所有多項式展開公式都可以搬過來用！</p>
+
+<div class="box thm">
+  <span class="label">性質　向量內積的運算律與長度展開公式</span>
+  <p>設 $\vec a,\vec b,\vec c$ 為平面向量，$k$ 為實數，則：</p>
+  <ol>
+    <li><strong>交換律：</strong>$\vec a\cdot\vec b = \vec b\cdot\vec a$。</li>
+    <li><strong>係數結合律：</strong>$(k\vec a)\cdot\vec b = k(\vec a\cdot\vec b) = \vec a\cdot(k\vec b)$。</li>
+    <li><strong>分配律：</strong>$\vec a\cdot(\vec b+\vec c) = \vec a\cdot\vec b + \vec a\cdot\vec c$，且 $(\vec a+\vec b)\cdot\vec c = \vec a\cdot\vec c + \vec b\cdot\vec c$。</li>
+    <li><strong>自我內積與長度：</strong>$\vec a\cdot\vec a = |\vec a|^2 \ge 0$，且 $\vec a\cdot\vec a = 0 \iff \vec a = \vec 0$。</li>
+  </ol>
+  <p>將分配律與自我內積結合，立刻得到三大超級常用的<strong>長度展開公式</strong>：</p>
+  <ul>
+    <li><strong>和與差的平方：</strong>
+      $$|\vec a + \vec b|^2 = |\vec a|^2 + 2\vec a\cdot\vec b + |\vec b|^2, \qquad |\vec a - \vec b|^2 = |\vec a|^2 - 2\vec a\cdot\vec b + |\vec b|^2.$$
+    </li>
+    <li><strong>平方差公式：</strong>
+      $$(\vec a + \vec b)\cdot(\vec a - \vec b) = |\vec a|^2 - |\vec b|^2.$$
+    </li>
+    <li><strong>平行四邊形恆等式（兩式相加）：</strong>
+      $$|\vec a + \vec b|^2 + |\vec a - \vec b|^2 = 2\bigl(|\vec a|^2 + |\vec b|^2\bigr).$$
+      （幾何意義：平行四邊形兩條對角線的平方和，等於四條邊的平方和！）
+    </li>
+  </ul>
+  <p><strong>⚠️ 兩個「不成立」的陷阱：</strong></p>
+  <ul>
+    <li><strong>沒有結合律：</strong>$(\vec a\cdot\vec b)\vec c$ 是 $\vec c$ 的倍數，而 $\vec a(\vec b\cdot\vec c)$ 是 $\vec a$ 的倍數，兩者一般<strong>不相等</strong>！</li>
+    <li><strong>沒有消去律：</strong>即使 $\vec a\ne\vec 0$，由 $\vec a\cdot\vec b = \vec a\cdot\vec c$ 也<strong>不能</strong>推得 $\vec b = \vec c$（只能推得 $\vec a\cdot(\vec b-\vec c)=0$，即 $\vec b-\vec c$ 與 $\vec a$ 垂直或為 $\vec 0$）。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">推導與解題心法　為什麼分配律成立？看到 $|\vec a+\vec b|$ 為什麼先平方？</span>
+  <p><strong>驗證分配律：</strong>設 $\vec a=(a_1,a_2)$、$\vec b=(b_1,b_2)$、$\vec c=(c_1,c_2)$，則 $\vec b+\vec c=(b_1+c_1,\ b_2+c_2)$，因此
+  $$\vec a\cdot(\vec b+\vec c) = a_1(b_1+c_1) + a_2(b_2+c_2) = (a_1b_1+a_2b_2) + (a_1c_1+a_2c_2) = \vec a\cdot\vec b + \vec a\cdot\vec c.$$
+  如果只用幾何定義 $|\vec a||\vec b|\cos\theta$ 去證分配律會非常費工，但換成坐標公式，居然兩行就證完了——這就是坐標代數的威力！</p>
+  <p><strong>解題第一反應：</strong>向量的「絕對值（長度）」外面套著一層根號，無法直接拆開（$|\vec a+\vec b| \ne |\vec a|+|\vec b|$）。但只要一<strong>平方</strong>，就變成 $|\vec a+\vec b|^2 = (\vec a+\vec b)\cdot(\vec a+\vec b)$，馬上可以用分配律展開成 $|\vec a|^2 + 2\vec a\cdot\vec b + |\vec b|^2$！所以記住這個鐵則：<strong>題目沒給坐標，卻出現 $|\vec a+\vec b|$ 或 $|2\vec a-3\vec b|$ 時，第一步就是先平方再展開！</strong></p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（基本）</span>
+  已知 $\vec a = (3, 1)$、$\vec b = (1, 2)$。<br>
+  (1) 求 $\vec a\cdot\vec b$。　　(2) 求 $\vec a$ 與 $\vec b$ 的夾角 $\theta$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>有坐標就先套 $\vec a\cdot\vec b = a_1b_1 + a_2b_2$，再分別算出長度 $|\vec a|,|\vec b|$，代入 $\cos\theta = \dfrac{\vec a\cdot\vec b}{|\vec a||\vec b|}$。<br>
+    (1) $\vec a\cdot\vec b = 3\times 1 + 1\times 2 = 3 + 2 = 5$。<br>
+    (2) 計算兩向量的長度：
+    $$|\vec a| = \sqrt{3^2+1^2} = \sqrt{10}, \qquad |\vec b| = \sqrt{1^2+2^2} = \sqrt{5}.$$
+    因此夾角 $\theta$（$0^\circ\le\theta\le 180^\circ$）滿足
+    $$\cos\theta = \frac{\vec a\cdot\vec b}{|\vec a|\,|\vec b|} = \frac{5}{\sqrt{10}\cdot\sqrt{5}} = \frac{5}{\sqrt{50}} = \frac{5}{5\sqrt{2}} = \frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2}.$$
+    因為 $0^\circ\le\theta\le 180^\circ$，所以 $\theta = 45^\circ$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（進階）</span>
+  (1) 已知 $|\vec a|=3$、$|\vec b|=4$，且 $\vec a$ 與 $\vec b$ 的夾角為 $60^\circ$，求 $|\vec a + 2\vec b|$ 與 $|2\vec a - \vec b|$。<br>
+  (2) 已知 $|\vec a|=2$、$|\vec b|=3$，且 $|\vec a + \vec b|=\sqrt{19}$，求 $\vec a$ 與 $\vec b$ 的夾角 $\theta$，並求 $|\vec a - \vec b|$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>兩小題都沒給坐標，只給長度與線性組合的長度，直接套用鐵則「<strong>先平方再展開</strong>」。<br>
+    (1) 先算內積 $\vec a\cdot\vec b = |\vec a||\vec b|\cos 60^\circ = 3\times 4\times \tfrac12 = 6$。<br>
+    展開 $|\vec a + 2\vec b|^2$：
+    $$|\vec a + 2\vec b|^2 = |\vec a|^2 + 4(\vec a\cdot\vec b) + 4|\vec b|^2 = 3^2 + 4(6) + 4(4^2) = 9 + 24 + 64 = 97,$$
+    故 $|\vec a + 2\vec b| = \sqrt{97}$。<br>
+    展開 $|2\vec a - \vec b|^2$：
+    $$|2\vec a - \vec b|^2 = 4|\vec a|^2 - 4(\vec a\cdot\vec b) + |\vec b|^2 = 4(9) - 4(6) + 16 = 36 - 24 + 16 = 28,$$
+    故 $|2\vec a - \vec b| = \sqrt{28} = 2\sqrt{7}$。<br>
+    (2) 把 $|\vec a + \vec b| = \sqrt{19}$ 兩邊平方：
+    $$|\vec a + \vec b|^2 = |\vec a|^2 + 2\vec a\cdot\vec b + |\vec b|^2 \implies 19 = 2^2 + 2(\vec a\cdot\vec b) + 3^2 = 13 + 2(\vec a\cdot\vec b).$$
+    解得 $2(\vec a\cdot\vec b) = 6 \implies \vec a\cdot\vec b = 3$。<br>
+    代入夾角公式：
+    $$\cos\theta = \frac{\vec a\cdot\vec b}{|\vec a|\,|\vec b|} = \frac{3}{2\times 3} = \frac{1}{2} \implies \theta = 60^\circ.$$
+    再算 $|\vec a - \vec b|$：
+    $$|\vec a - \vec b|^2 = |\vec a|^2 - 2\vec a\cdot\vec b + |\vec b|^2 = 4 - 2(3) + 9 = 7 \implies |\vec a - \vec b| = \sqrt{7}.$$
+    （驗算平行四邊形恆等式：$|\vec a+\vec b|^2 + |\vec a-\vec b|^2 = 19 + 7 = 26 = 2(4+9)$，完全正確！）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（進階：中線長定理的向量證明與應用）</span>
+  在 $\triangle ABC$ 中，已知 $\overline{AB}=7$、$\overline{AC}=9$、$\overline{BC}=8$，且 $M$ 為 $\overline{BC}$ 的中點，求中線 $\overline{AM}$ 的長。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到中點 $M$，先用第 7 課的中點向量公式 $\overrightarrow{AM} = \tfrac12(\overrightarrow{AB}+\overrightarrow{AC})$；而第三邊則是 $\overrightarrow{BC} = \overrightarrow{AC}-\overrightarrow{AB}$。同時出現「和」與「差」，正好套用<strong>平行四邊形恆等式</strong>！<br>
+    設 $\vec u = \overrightarrow{AB}$（$|\vec u|=7$）、$\vec v = \overrightarrow{AC}$（$|\vec v|=9$），則 $\overrightarrow{BC} = \vec v - \vec u$（$|\vec v-\vec u|=8$），且 $2\overrightarrow{AM} = \vec u + \vec v$。<br>
+    由平行四邊形恆等式 $|\vec u+\vec v|^2 + |\vec v-\vec u|^2 = 2(|\vec u|^2+|\vec v|^2)$ 得：
+    $$(2\overline{AM})^2 + \overline{BC}^2 = 2\bigl(\overline{AB}^2 + \overline{AC}^2\bigr).$$
+    （這正是著名的<strong>阿波羅尼斯中線長定理</strong>：$\overline{AB}^2 + \overline{AC}^2 = 2(\overline{AM}^2 + \overline{BM}^2)$！）<br>
+    代入數字：
+    $$4\overline{AM}^2 + 8^2 = 2(7^2 + 9^2) = 2(49 + 81) = 260 \implies 4\overline{AM}^2 = 196 \implies \overline{AM}^2 = 49.$$
+    故 $\overline{AM} = 7$。<br>
+    <strong>另解（先算內積再平方）：</strong>由例題 2 的想法，$\vec u\cdot\vec v = \tfrac{7^2+9^2-8^2}{2} = \tfrac{66}{2} = 33$，因此 $|\overrightarrow{AM}|^2 = \tfrac14(|\vec u|^2 + 2\vec u\cdot\vec v + |\vec v|^2) = \tfrac14(49 + 66 + 81) = \tfrac{196}{4} = 49 \implies \overline{AM} = 7$。
+  </div></details>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、向量的垂直、平行與夾角判定</h2>
+<p>在所有角度當中，最特別也最常出現的就是 $90^\circ$（垂直）。在國中我們靠畢氏定理判斷直角，在高一靠斜率乘積 $m_1m_2=-1$ 判斷垂直（還得小心鉛直線沒有斜率的例外！）。現在有了向量內積，垂直條件變得完全沒有例外，而且異常簡潔。</p>
+
+<div class="box thm">
+  <span class="label">定理　兩非零向量的垂直與夾角判定</span>
+  <p>設 $\vec a=(a_1,a_2)$、$\vec b=(b_1,b_2)$ 為兩個<strong>非零向量</strong>，其夾角為 $\theta$，則：</p>
+  <ol>
+    <li><strong>垂直條件：</strong>
+      $$\vec a \perp \vec b \iff \vec a\cdot\vec b = 0 \iff a_1b_1 + a_2b_2 = 0.$$
+    </li>
+    <li><strong>平行條件（複習對照）：</strong>
+      $$\vec a \parallel \vec b \iff \vec a = t\vec b\ (\text{存在實數 }t\ne 0) \iff a_1b_2 - a_2b_1 = 0.$$
+    </li>
+    <li><strong>銳角與鈍角判定（務必注意共線例外！）：</strong>
+      <ul>
+        <li>$\theta$ 為<strong>銳角</strong>（$0^\circ  \lt  \theta  \lt  90^\circ$）$\iff \vec a\cdot\vec b  \gt  0$ <strong>且 $\vec a,\vec b$ 不同向</strong>（排除 $\theta = 0^\circ$）。</li>
+        <li>$\theta$ 為<strong>鈍角</strong>（$90^\circ  \lt  \theta  \lt  180^\circ$）$\iff \vec a\cdot\vec b  \lt  0$ <strong>且 $\vec a,\vec b$ 不反向</strong>（排除 $\theta = 180^\circ$）。</li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 快速構造垂直向量的小技巧</span>
+  <p>給你任意非零向量 $\vec v = (a, b)$，要立刻寫出一個與它垂直的向量，只要把兩個分量<strong>「交換位置，再把其中一個變號」</strong>即可：
+  $$(-b,\ a) \quad \text{或} \quad (b,\ -a).$$
+  驗算一下：$(a, b)\cdot(-b, a) = -ab + ba = 0$，而且 $(a,b)$ 逆時針旋轉 $90^\circ$ 就是 $(-b, a)$，順時針旋轉 $90^\circ$ 就是 $(b, -a)$！因此所有與 $(a,b)$ 垂直的非零向量，都可以設成 $t(-b, a)$（$t\ne 0$）。</p>
+  <p>另外也別搞混<strong>平行與垂直的坐標式</strong>：垂直是「<strong>對應相乘再相加</strong>」$a_1b_1 + a_2b_2 = 0$；平行是「<strong>交叉相乘再相減</strong>」$a_1b_2 - a_2b_1 = 0$。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（基本）</span>
+  (1) 已知 $\vec a = (2, -3)$、$\vec b = (k+1, 4)$。若 $\vec a \perp \vec b$，求 $k$；若 $\vec a \parallel \vec b$，求 $k$。<br>
+  (2) 求與 $\vec u = (3, -4)$ 垂直，且長度為 $10$ 的所有向量。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>(1) 直接套用垂直與平行的坐標公式；(2) 用「交換並變號」先造出一個與 $\vec u$ 垂直的基準向量，再調整倍數讓長度等於 $10$。<br>
+    (1) <strong>垂直時：</strong>$\vec a\cdot\vec b = 0$，即
+    $$2(k+1) + (-3)(4) = 0 \implies 2k + 2 - 12 = 0 \implies 2k = 10 \implies k = 5.$$
+    <strong>平行時：</strong>交叉相乘相減為 $0$，即
+    $$2\cdot 4 - (-3)(k+1) = 0 \implies 8 + 3k + 3 = 0 \implies 3k = -11 \implies k = -\frac{11}{3}.$$
+    (2) 把 $\vec u = (3, -4)$ 交換分量並把其中一個變號，得一垂直向量 $\vec v_0 = (4, 3)$（驗算：$3\cdot 4 + (-4)\cdot 3 = 0$）。<br>
+    設所求向量為 $\vec v = t(4, 3)$（$t\in\mathbb{R}$）。因 $|\vec v_0| = \sqrt{4^2+3^2} = 5$，題目要求 $|\vec v| = 10$：
+    $$|t|\cdot 5 = 10 \implies |t| = 2 \implies t = 2 \text{ 或 } t = -2.$$
+    因此所求向量有兩個：$(8, 6)$ 與 $(-8, -6)$。（注意垂直方向有正反兩側，別漏掉負號那一個！）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（進階）</span>
+  (1) 已知 $\vec a = (2, 1)$、$\vec b = (k, 3)$，若 $\vec a$ 與 $\vec b$ 的夾角為銳角，求實數 $k$ 的範圍。<br>
+  (2) 設非零向量 $\vec a, \vec b$ 不平行且滿足 $|\vec a| = |\vec b|$，證明 $(\vec a + \vec b) \perp (\vec a - \vec b)$，並說明這對應到哪一個國中幾何定理。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>(1) 看到「銳角」，除了算 $\vec a\cdot\vec b  \gt  0$，一定要拉響警報：<strong>扣掉同向（夾角 $0^\circ$）的 $k$ 值！</strong>(2) 要證兩個向量垂直，只要證明它們的內積等於 $0$ 且皆非零向量。<br>
+    (1) 夾角為銳角 $\iff \vec a\cdot\vec b  \gt  0$ 且 $\vec a, \vec b$ 不同向。<br>
+    第一步：$\vec a\cdot\vec b = 2k + 3  \gt  0 \implies k  \gt  -\dfrac{3}{2}$。<br>
+    第二步：檢查何時兩向量平行：$2\cdot 3 - 1\cdot k = 0 \implies k = 6$。當 $k = 6$ 時，$\vec b = (6, 3) = 3(2, 1) = 3\vec a$，與 $\vec a$ 同向，夾角是 $0^\circ$，<strong>不是銳角</strong>！<br>
+    所以必須排除 $k = 6$，故 $k$ 的範圍為 $k  \gt  -\dfrac{3}{2}$ 且 $k \ne 6$。<br>
+    (2) 因為 $\vec a, \vec b$ 不平行，所以 $\vec a + \vec b \ne \vec 0$ 且 $\vec a - \vec b \ne \vec 0$。計算兩者內積：
+    $$(\vec a + \vec b)\cdot(\vec a - \vec b) = \vec a\cdot\vec a - \vec a\cdot\vec b + \vec b\cdot\vec a - \vec b\cdot\vec b = |\vec a|^2 - |\vec b|^2.$$
+    已知 $|\vec a| = |\vec b|$，故 $|\vec a|^2 - |\vec b|^2 = 0$，即 $(\vec a + \vec b)\cdot(\vec a - \vec b) = 0$，所以 $(\vec a + \vec b) \perp (\vec a - \vec b)$。<br>
+    <strong>幾何意義：</strong>以 $\vec a, \vec b$ 為兩鄰邊作平行四邊形，因 $|\vec a| = |\vec b|$，鄰邊等長的平行四邊形就是<strong>菱形</strong>；而 $\vec a + \vec b$ 與 $\vec a - \vec b$ 正是菱形的兩條對角線。因此這個短短兩行的代數證明，就證出了「<strong>菱形的對角線互相垂直</strong>」！（同樣的方法也能兩行證出「直徑所對的圓周角是直角」：設圓心 $O$、直徑端點 $A,B$、圓上另一點 $P$，因 $\overrightarrow{OB}=-\overrightarrow{OA}$ 且 $|\overrightarrow{OP}|=|\overrightarrow{OA}|$，故 $\overrightarrow{PA}\cdot\overrightarrow{PB}=(\overrightarrow{OA}-\overrightarrow{OP})\cdot(-\overrightarrow{OA}-\overrightarrow{OP})=|\overrightarrow{OP}|^2-|\overrightarrow{OA}|^2=0$！）
+  </div></details>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、正射影與向量的正交分解</h2>
+<p>在物理學的斜面問題中，我們常需要把重力向量 $\vec a$ 拆成兩股互相垂直的力：一股「<strong>沿著斜面 $\vec b$ 方向</strong>（讓物體往下滑）」，另一股「<strong>垂直於斜面 $\vec b$</strong>（壓緊斜面）」。在幾何上，這就像用一束垂直於 $\vec b$ 的平行光從上方照下來，看看 $\vec a$ 在 $\vec b$ 所在直線上投下多長、朝哪個方向的影子——這個影子向量，就叫做<strong>正射影</strong>。</p>
+
+<svg width="600" height="225" viewBox="0 0 600 225" role="img" aria-label="向量 a 在向量 b 上的正射影示意圖：左圖為銳角情形，正射影 p 與 b 同向；右圖為鈍角情形，正射影 p 與 b 反向">
+  <defs>
+    <marker id="v8pb" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#2f5d8a"/>
+    </marker>
+    <marker id="v8pg" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#3c8c74"/>
+    </marker>
+    <marker id="v8pm" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <!-- Left: acute angle -->
+  <text x="150" y="24" font-size="15" font-weight="700" text-anchor="middle" fill="#2f5d8a">銳角（a·b &gt; 0）：正射影 p 與 b 同向</text>
+  <!-- b vector -->
+  <line x1="45" y1="175" x2="270" y2="175" stroke="#5f6b7a" stroke-width="2" marker-end="url(#v8pm)"/>
+  <!-- a vector -->
+  <line x1="45" y1="175" x2="175" y2="55" stroke="#2f5d8a" stroke-width="2.5" marker-end="url(#v8pb)"/>
+  <!-- perpendicular drop -->
+  <line x1="175" y1="55" x2="175" y2="175" stroke="#c05621" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <!-- right angle mark -->
+  <polyline points="163,175 163,163 175,163" fill="none" stroke="#c05621" stroke-width="1.5"/>
+  <!-- projection vector p -->
+  <line x1="45" y1="175" x2="175" y2="175" stroke="#3c8c74" stroke-width="4" marker-end="url(#v8pg)"/>
+  <!-- angle arc -->
+  <path d="M 83,175 A 38,38 0 0,0 72.9,149.2" fill="none" stroke="#2f5d8a" stroke-width="1.5"/>
+  <text x="90" y="162" font-size="14" fill="#2f5d8a">θ</text>
+  <circle cx="45" cy="175" r="3.5" fill="#1f2933"/>
+  <circle cx="175" cy="175" r="3.5" fill="#3c8c74"/>
+  <text x="34" y="195" font-size="14" fill="#1f2933">O</text>
+  <text x="170" y="195" font-size="14" fill="#3c8c74">H</text>
+  <text x="180" y="52" font-size="14" fill="#2f5d8a">A</text>
+  <text x="96" y="102" font-size="15" fill="#2f5d8a">a</text>
+  <text x="255" y="196" font-size="15" fill="#5f6b7a">b</text>
+  <text x="106" y="200" font-size="15" font-weight="700" fill="#3c8c74">p</text>
+  <text x="184" y="118" font-size="14" fill="#c05621">q = a − p</text>
+
+  <!-- Divider -->
+  <line x1="298" y1="18" x2="298" y2="210" stroke="#e4e1d8" stroke-width="1.5" stroke-dasharray="5,5"/>
+
+  <!-- Right: obtuse angle -->
+  <text x="450" y="24" font-size="15" font-weight="700" text-anchor="middle" fill="#b83227">鈍角（a·b &lt; 0）：正射影 p 與 b 反向</text>
+  <!-- dashed backward extension of b -->
+  <line x1="315" y1="175" x2="425" y2="175" stroke="#8b95a1" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <!-- b vector -->
+  <line x1="425" y1="175" x2="575" y2="175" stroke="#5f6b7a" stroke-width="2" marker-end="url(#v8pm)"/>
+  <!-- a vector -->
+  <line x1="425" y1="175" x2="340" y2="60" stroke="#2f5d8a" stroke-width="2.5" marker-end="url(#v8pb)"/>
+  <!-- perpendicular drop -->
+  <line x1="340" y1="60" x2="340" y2="175" stroke="#c05621" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <!-- right angle mark -->
+  <polyline points="352,175 352,163 340,163" fill="none" stroke="#c05621" stroke-width="1.5"/>
+  <!-- projection vector p pointing LEFT -->
+  <line x1="425" y1="175" x2="340" y2="175" stroke="#3c8c74" stroke-width="4" marker-end="url(#v8pg)"/>
+  <!-- obtuse angle arc -->
+  <path d="M 459,175 A 34,34 0 0,0 404.8,147.7" fill="none" stroke="#b83227" stroke-width="1.8"/>
+  <text x="444" y="142" font-size="14" fill="#b83227">θ</text>
+  <circle cx="425" cy="175" r="3.5" fill="#1f2933"/>
+  <circle cx="340" cy="175" r="3.5" fill="#3c8c74"/>
+  <text x="421" y="195" font-size="14" fill="#1f2933">O</text>
+  <text x="334" y="195" font-size="14" fill="#3c8c74">H</text>
+  <text x="328" y="54" font-size="14" fill="#2f5d8a">A</text>
+  <text x="394" y="106" font-size="15" fill="#2f5d8a">a</text>
+  <text x="556" y="196" font-size="15" fill="#5f6b7a">b</text>
+  <text x="378" y="200" font-size="15" font-weight="700" fill="#3c8c74">p</text>
+  <text x="319" y="118" font-size="13" text-anchor="middle" fill="#c05621">a − p</text>
+</svg>
+
+<div class="box def">
+  <span class="label">定義與公式　正射影與正射影長</span>
+  <p>設 $\vec a$ 為任意向量，$\vec b$ 為非零向量。將 $\vec a=\overrightarrow{OA}$、$\vec b=\overrightarrow{OB}$ 始點對齊於 $O$，過終點 $A$ 作直線 $OB$ 的垂線，垂足為 $H$，則向量 $\vec p = \overrightarrow{OH}$ 稱為<strong>$\vec a$ 在 $\vec b$ 上的正射影</strong>（記作 $\operatorname{proj}_{\vec b}\vec a$），其長度 $|\vec p|=\overline{OH}$ 稱為<strong>正射影長</strong>。</p>
+  <ul>
+    <li><strong>正射影（是一個向量）：</strong>
+      $$\vec p = \left(\frac{\vec a\cdot\vec b}{|\vec b|^2}\right)\vec b.$$
+    </li>
+    <li><strong>正射影長（是一個非負實數）：</strong>
+      $$|\vec p| = \frac{|\vec a\cdot\vec b|}{|\vec b|} = |\vec a|\,|\cos\theta|.$$
+    </li>
+    <li><strong>正交分解：</strong>令 $\vec q = \vec a - \vec p$，則 $\vec a = \vec p + \vec q$，其中 $\vec p \parallel \vec b$（或為 $\vec 0$）且 $\vec q \perp \vec b$（或為 $\vec 0$），且滿足畢氏定理 $|\vec a|^2 = |\vec p|^2 + |\vec q|^2$。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">推導　不用分銳角、鈍角，三行推出正射影公式！</span>
+  <p>正射影 $\vec p$ 落在 $\vec b$ 所在的直線上，所以一定可以寫成 $\vec b$ 的某個實數倍：設 $\vec p = t\vec b$。</p>
+  <p>關鍵幾何條件是「剩餘的分量 $\vec q = \vec a - \vec p = \vec a - t\vec b$ 必須與 $\vec b$ 垂直」，也就是它們的內積為 $0$：</p>
+  $$(\vec a - t\vec b)\cdot\vec b = 0 \implies \vec a\cdot\vec b - t(\vec b\cdot\vec b) = 0 \implies \vec a\cdot\vec b - t|\vec b|^2 = 0.$$
+  <p>因為 $\vec b\ne\vec 0$（所以 $|\vec b|^2  \gt  0$），立刻解出係數 $t = \dfrac{\vec a\cdot\vec b}{|\vec b|^2}$！代回 $\vec p = t\vec b$ 就得到：</p>
+  $$\vec p = \left(\frac{\vec a\cdot\vec b}{|\vec b|^2}\right)\vec b.$$
+  <p>你看這個推導有多優雅：不論 $\theta$ 是銳角、直角還是鈍角，這個公式<strong>完全通用</strong>！當 $\theta$ 為鈍角時，$\vec a\cdot\vec b  \lt  0$，係數 $t$ 自動為負，$\vec p = t\vec b$ 自然就會指向 $\vec b$ 的反方向！再對兩邊取長度：</p>
+  $$|\vec p| = |t|\,|\vec b| = \frac{|\vec a\cdot\vec b|}{|\vec b|^2}\cdot|\vec b| = \frac{|\vec a\cdot\vec b|}{|\vec b|}.$$
+  <p><strong>記憶口訣：</strong>「$\vec a$ 投影到 $\vec b$ 上」——誰是地板（被投影的對象 $\vec b$），分母就是誰的長度平方 $|\vec b|^2$，外面乘的也就是誰 $\vec b$！也可以寫成 $\left(\vec a\cdot\dfrac{\vec b}{|\vec b|}\right)\dfrac{\vec b}{|\vec b|}$：先和 $\vec b$ 的單位向量做內積得到有號長度，再乘回 $\vec b$ 的單位向量。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（基本）</span>
+  已知 $\vec a = (4, 3)$、$\vec b = (2, -1)$。<br>
+  (1) 求 $\vec a$ 在 $\vec b$ 上的正射影 $\vec p$ 及正射影長 $|\vec p|$。<br>
+  (2) 將 $\vec a$ 分解為 $\vec a = \vec p + \vec q$，其中 $\vec p \parallel \vec b$ 且 $\vec q \perp \vec b$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看清楚是「$\vec a$ 投影在 $\vec b$ 上」，所以地板是 $\vec b$，分母要算 $|\vec b|^2$。<br>
+    (1) 先算內積與地板長度平方：
+    $$\vec a\cdot\vec b = 4\cdot 2 + 3\cdot(-1) = 8 - 3 = 5, \qquad |\vec b|^2 = 2^2 + (-1)^2 = 5.$$
+    代入正射影公式：
+    $$\vec p = \left(\frac{\vec a\cdot\vec b}{|\vec b|^2}\right)\vec b = \frac{5}{5}(2, -1) = (2, -1).$$
+    正射影長為 $|\vec p| = \sqrt{2^2 + (-1)^2} = \sqrt{5}$（也可以用公式 $\dfrac{|\vec a\cdot\vec b|}{|\vec b|} = \dfrac{5}{\sqrt{5}} = \sqrt{5}$）。<br>
+    (2) 平行分量就是正射影 $\vec p = (2, -1)$；垂直分量為
+    $$\vec q = \vec a - \vec p = (4, 3) - (2, -1) = (2, 4).$$
+    <strong>驗算：</strong>$\vec q\cdot\vec b = 2\cdot 2 + 4\cdot(-1) = 0$（確實垂直！），而且 $|\vec p|^2 + |\vec q|^2 = 5 + 20 = 25 = |\vec a|^2$（滿足畢氏定理！）。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（進階：垂足、對稱點與幾何投影速算）</span>
+  (1) 坐標平面上有三點 $O(0,0)$、$A(5, 5)$、$B(3, 1)$，求點 $A$ 在直線 $OB$ 上的垂足 $H$，以及點 $A$ 關於直線 $OB$ 的對稱點 $A'$。<br>
+  (2) 如下圖，圓的圓心為 $O$，弦 $\overline{AB}$ 的長度為 $6$，求內積 $\overrightarrow{AB}\cdot\overrightarrow{AO}$。（注意：題目並沒有給圓的半徑！）
+  <svg width="320" height="205" viewBox="0 0 320 205" role="img" aria-label="圓心 O 與弦 AB 長度為 6，過 O 作弦 AB 的垂線垂足為中點 M，用來示範正射影計算內積">
+    <defs>
+      <marker id="v8c1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+        <path d="M0,1 L8,4.5 L0,8 Z" fill="#2f5d8a"/>
+      </marker>
+      <marker id="v8c2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+        <path d="M0,1 L8,4.5 L0,8 Z" fill="#3c8c74"/>
+      </marker>
+    </defs>
+    <circle cx="160" cy="105" r="85" fill="none" stroke="#8b95a1" stroke-width="1.8"/>
+    <!-- vectors AB and AO -->
+    <line x1="92" y1="156" x2="228" y2="156" stroke="#2f5d8a" stroke-width="2.5" marker-end="url(#v8c1)"/>
+    <line x1="92" y1="156" x2="160" y2="105" stroke="#3c8c74" stroke-width="2.5" marker-end="url(#v8c2)"/>
+    <!-- perpendicular OM -->
+    <line x1="160" y1="105" x2="160" y2="156" stroke="#c05621" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <polyline points="149,156 149,145 160,145" fill="none" stroke="#c05621" stroke-width="1.5"/>
+    <!-- points -->
+    <circle cx="160" cy="105" r="3.5" fill="#1f2933"/>
+    <circle cx="92" cy="156" r="3.5" fill="#1f2933"/>
+    <circle cx="228" cy="156" r="3.5" fill="#1f2933"/>
+    <circle cx="160" cy="156" r="3.5" fill="#c05621"/>
+    <text x="166" y="102" font-size="14" fill="#1f2933">O</text>
+    <text x="74" y="165" font-size="14" fill="#1f2933">A</text>
+    <text x="234" y="165" font-size="14" fill="#1f2933">B</text>
+    <text x="155" y="176" font-size="14" fill="#c05621">M</text>
+    <text x="190" y="176" font-size="13" fill="#2f5d8a">AB = 6</text>
+  </svg>
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>(1) 垂足 $H$ 滿足 $\overrightarrow{OH}$ 就是 $\overrightarrow{OA}$ 在 $\overrightarrow{OB}$ 上的正射影；再由 $H$ 為 $\overline{AA'}$ 中點即可秒出對稱點 $A'$。(2) 題目故意不給半徑，表示答案與半徑無關！這時要馬上想到「<strong>把一個向量投影到另一個向量上，內積值不變</strong>」：$\vec b\cdot\vec a = \vec b\cdot\vec p$。<br>
+    (1) 設 $\overrightarrow{OA}=(5,5)$、$\overrightarrow{OB}=(3,1)$，則
+    $$\overrightarrow{OH} = \left(\frac{\overrightarrow{OA}\cdot\overrightarrow{OB}}{|\overrightarrow{OB}|^2}\right)\overrightarrow{OB} = \frac{5\cdot 3 + 5\cdot 1}{3^2 + 1^2}(3, 1) = \frac{20}{10}(3, 1) = (6, 2).$$
+    因為始點是原點 $O(0,0)$，所以垂足坐標就是 $H(6, 2)$。<br>
+    又因 $H$ 是 $\overline{AA'}$ 的中點，即 $\dfrac{A + A'}{2} = H$，所以對稱點
+    $$A' = 2H - A = 2(6, 2) - (5, 5) = (7, -1).$$
+    （驗算：$\overrightarrow{AH} = (1, -3)$，$\overrightarrow{AH}\cdot\overrightarrow{OB} = 1\cdot 3 + (-3)\cdot 1 = 0$，完全垂直！）<br>
+    (2) 由國中圓的性質知，過圓心 $O$ 作弦 $\overline{AB}$ 的垂線，垂足 $M$ 必為弦 $\overline{AB}$ 的<strong>中點</strong>。因此 $\overrightarrow{AO}$ 在 $\overrightarrow{AB}$ 上的正射影正是 $\overrightarrow{AM} = \dfrac{1}{2}\overrightarrow{AB}$！<br>
+    利用內積的投影性質（$\overrightarrow{MO}\perp\overrightarrow{AB} \implies \overrightarrow{AB}\cdot\overrightarrow{MO}=0$）：
+    $$\overrightarrow{AB}\cdot\overrightarrow{AO} = \overrightarrow{AB}\cdot(\overrightarrow{AM} + \overrightarrow{MO}) = \overrightarrow{AB}\cdot\overrightarrow{AM} + 0 = \overrightarrow{AB}\cdot\left(\frac{1}{2}\overrightarrow{AB}\right) = \frac{1}{2}|\overrightarrow{AB}|^2 = \frac{1}{2}\times 6^2 = 18.$$
+    <strong>觀念收穫：</strong>只要 $\vec a = \vec p + \vec q$ 且 $\vec q\perp\vec b$，就有 $\vec a\cdot\vec b = \vec p\cdot\vec b$。這條「<strong>圓心弦內積公式</strong> $\overrightarrow{AB}\cdot\overrightarrow{AO} = \tfrac12\overline{AB}^2$」在大考非常常考，稍後我們也會用它來破解三角形外心問題！
+  </div></details>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、柯西不等式（Cauchy-Schwarz Inequality）</h2>
+<p>先看一個經典的極值問題：已知實數 $x, y$ 滿足 $x^2 + y^2 = 13$，試求 $2x + 3y$ 的最大值與最小值。如果你試著解出 $y = \pm\sqrt{13-x^2}$ 再代入，就會冒出很難處理的根號！但如果把它看成「兩個向量的內積」呢？把 $2x + 3y$ 拆成 $(x, y)\cdot(2, 3)$，因為 $|\cos\theta| \le 1$，答案竟然<strong>一行就出來了</strong>——這就是高中數學最著名的不等式之一：<strong>柯西不等式</strong>。</p>
+
+<div class="box thm">
+  <span class="label">定理　柯西不等式（二維形式）</span>
+  <ol>
+    <li><strong>向量型：</strong>對任意平面向量 $\vec a, \vec b$，恆有
+      $$|\vec a\cdot\vec b| \le |\vec a|\,|\vec b| \qquad \text{（等價於 }-|\vec a|\,|\vec b| \le \vec a\cdot\vec b \le |\vec a|\,|\vec b|\text{）}.$$
+      等號成立的充要條件是<strong>$\vec a$ 與 $\vec b$ 平行</strong>（或其中至少一者為 $\vec 0$）。
+      <ul>
+        <li>取最大值 $+|\vec a||\vec b|$：$\vec a$ 與 $\vec b$ <strong>同向</strong>（存在 $t \ge 0$ 使 $\vec a = t\vec b$ 或 $\vec b = t\vec a$）。</li>
+        <li>取最小值 $-|\vec a||\vec b|$：$\vec a$ 與 $\vec b$ <strong>反向</strong>（存在 $t \le 0$ 使 $\vec a = t\vec b$ 或 $\vec b = t\vec a$）。</li>
+      </ul>
+    </li>
+    <li><strong>坐標（代數）型：</strong>對任意實數 $a_1, a_2, b_1, b_2$，恆有
+      $$(a_1^2 + a_2^2)(b_1^2 + b_2^2) \ge (a_1b_1 + a_2b_2)^2.$$
+      等號成立的充要條件是 $a_1b_2 - a_2b_1 = 0$（當 $b_1, b_2 \ne 0$ 時，即<strong>分量成比例</strong>：$\dfrac{a_1}{b_1} = \dfrac{a_2}{b_2}$）。
+    </li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">證明　一行向量證明＋拉格朗日恆等式的代數真相</span>
+  <p><strong>方法一（向量法，超直覺）：</strong>若 $\vec a=\vec 0$ 或 $\vec b=\vec 0$，左右兩邊皆為 $0$，等號顯然成立。若 $\vec a,\vec b$ 皆非零向量，設其夾角為 $\theta$。因為 $-1 \le \cos\theta \le 1$，兩邊取絕對值 $|\cos\theta| \le 1$，同乘以正數 $|\vec a||\vec b|$ 即得：</p>
+  $$|\vec a\cdot\vec b| = |\vec a|\,|\vec b|\,|\cos\theta| \le |\vec a|\,|\vec b|.$$
+  <p>把兩邊平方，並代入 $\vec a=(a_1,a_2)$、$\vec b=(b_1,b_2)$，立即得到坐標型：</p>
+  $$(a_1^2 + a_2^2)(b_1^2 + b_2^2) \ge (a_1b_1 + a_2b_2)^2.$$
+  <p>等號成立於 $|\cos\theta| = 1$，也就是 $\theta = 0^\circ$（同向）或 $\theta = 180^\circ$（反向），即 $\vec a \parallel \vec b$！</p>
+  <p><strong>方法二（代數展開，順便揭示餘項！）：</strong>直接把左式減右式展開：</p>
+  $$\begin{aligned}
+  (a_1^2 + a_2^2)(b_1^2 + b_2^2) - (a_1b_1 + a_2b_2)^2
+  &= (a_1^2b_1^2 + a_1^2b_2^2 + a_2^2b_1^2 + a_2^2b_2^2) - (a_1^2b_1^2 + 2a_1a_2b_1b_2 + a_2^2b_2^2) \\
+  &= a_1^2b_2^2 - 2a_1a_2b_1b_2 + a_2^2b_1^2 \\
+  &= (a_1b_2 - a_2b_1)^2 \ge 0.
+  \end{aligned}$$
+  <p>這個漂亮的等式叫做<strong>拉格朗日恆等式</strong>！它同時告訴我們兩件事：(1) 等號成立 $\iff a_1b_2 - a_2b_1 = 0$；(2) 左邊減右邊剩下的 $(a_1b_2-a_2b_1)^2$，竟然正好是第七節要學的<strong>平行四邊形面積的平方</strong>！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（基本）</span>
+  (1) 已知實數 $x, y$ 滿足 $x^2 + y^2 = 13$，求 $2x + 3y$ 的最大值與最小值，並求此時 $(x, y)$ 的值。<br>
+  (2) 已知實數 $x, y$ 滿足 $3x - 4y = 25$，求 $x^2 + y^2$ 的最小值，並求此時 $(x, y)$ 的值。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到<strong>「平方和 $x^2+y^2$」配「一次式 $px+qy$」</strong>求極值，就是柯西不等式的標準信號！結構永遠是：（平方和）$\times$（係數平方和）$\ge$（一次式）$^2$。<br>
+    (1) 設 $\vec a = (x, y)$、$\vec b = (2, 3)$，代入柯西不等式：
+    $$(x^2 + y^2)(2^2 + 3^2) \ge (2x + 3y)^2 \implies 13\times 13 \ge (2x + 3y)^2 \implies (2x + 3y)^2 \le 169.$$
+    開根號得 $-13 \le 2x + 3y \le 13$。<br>
+    檢查等號成立條件：$\dfrac{x}{2} = \dfrac{y}{3} = t$（即 $x = 2t, y = 3t$），代入 $x^2 + y^2 = 13$ 得 $4t^2 + 9t^2 = 13 \implies t^2 = 1 \implies t = \pm 1$。<br>
+    <ul>
+      <li>當 $t = 1$，即 $(x, y) = (2, 3)$ 時，$2x + 3y$ 有<strong>最大值 $13$</strong>。</li>
+      <li>當 $t = -1$，即 $(x, y) = (-2, -3)$ 時，$2x + 3y$ 有<strong>最小值 $-13$</strong>。</li>
+    </ul>
+    (2) 設 $\vec a = (x, y)$、$\vec b = (3, -4)$，代入柯西不等式：
+    $$(x^2 + y^2)\bigl(3^2 + (-4)^2\bigr) \ge (3x - 4y)^2 \implies 25(x^2 + y^2) \ge 25^2 = 625 \implies x^2 + y^2 \ge 25.$$
+    檢查等號成立條件：$\dfrac{x}{3} = \dfrac{y}{-4} = t$（即 $x = 3t, y = -4t$），代入 $3x - 4y = 25$ 得 $9t + 16t = 25 \implies t = 1$。<br>
+    故當 $(x, y) = (3, -4)$ 時，$x^2 + y^2$ 有<strong>最小值 $25$</strong>。<br>
+    <strong>幾何直覺：</strong>$x^2 + y^2$ 就是點 $(x,y)$ 到原點距離的平方！所以這題其實在問「直線 $3x - 4y = 25$ 上哪一點離原點最近？」答案正是垂足 $(3, -4)$，最近距離為 $\sqrt{25} = 5$！
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（進階：平移與根號配湊）</span>
+  (1) 已知實數 $x, y$ 滿足 $(x - 1)^2 + (y + 2)^2 = 20$，求 $x + 2y$ 的最大值與最小值，以及最大值發生時的 $(x, y)$。<br>
+  (2) 已知 $x  \gt  0, y  \gt  0$ 且 $x + y = 9$，求 $\dfrac{1}{x} + \dfrac{4}{y}$ 的最小值，並求此時的 $x, y$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>柯西不等式的進階題，考的是<strong>「如何構造兩個向量 $\vec a, \vec b$」</strong>，讓 $\vec a\cdot\vec b$ 剛好變成常數或所求式。<br>
+    (1) <strong>平移配湊：</strong>已知條件是 $(x-1)^2 + (y+2)^2 = 20$，所以令 $u = x - 1$、$v = y + 2$，得 $u^2 + v^2 = 20$。<br>
+    把所求的 $x + 2y$ 也改寫成 $u, v$（不要憑空配，直接把 $x = u+1$、$y = v-2$ 代入最不易錯）：
+    $$x + 2y = (u + 1) + 2(v - 2) = u + 2v - 3.$$
+    對 $u, v$ 套用柯西不等式（取 $\vec a = (u, v)$、$\vec b = (1, 2)$）：
+    $$(u^2 + v^2)(1^2 + 2^2) \ge (u + 2v)^2 \implies 20\times 5 \ge (u + 2v)^2 \implies -10 \le u + 2v \le 10.$$
+    全部減 $3$，得 $-13 \le x + 2y \le 7$！<br>
+    最大值 $7$ 發生於 $u + 2v = 10$ 且 $\dfrac{u}{1} = \dfrac{v}{2} = t$：代入 $t + 4t = 10 \implies t = 2$，所以 $u = 2, v = 4$，還原回 $x = 2+1 = 3$、$y = 4-2 = 2$。<br>
+    答：最大值 $7$（發生於 $(3, 2)$），最小值 $-13$。<br>
+    (2) <strong>根號配湊：</strong>看到 $x, y  \gt  0$ 且同時出現 $x+y$ 與 $\dfrac{1}{x}+\dfrac{4}{y}$，把兩者相乘，希望內積把 $x, y$ 全部約掉！<br>
+    構造 $\vec a = (\sqrt{x},\ \sqrt{y})$、$\vec b = \left(\dfrac{1}{\sqrt{x}},\ \dfrac{2}{\sqrt{y}}\right)$，則 $|\vec a|^2 = x + y$、$|\vec b|^2 = \dfrac{1}{x} + \dfrac{4}{y}$，而 $\vec a\cdot\vec b = \sqrt{x}\cdot\dfrac{1}{\sqrt{x}} + \sqrt{y}\cdot\dfrac{2}{\sqrt{y}} = 1 + 2 = 3$！<br>
+    代入柯西不等式：
+    $$(x + y)\left(\frac{1}{x} + \frac{4}{y}\right) \ge (1 + 2)^2 = 9.$$
+    因 $x + y = 9$，兩邊同除以 $9$ 得 $\dfrac{1}{x} + \dfrac{4}{y} \ge 1$。<br>
+    檢查等號成立條件：$\dfrac{\sqrt{x}}{1/\sqrt{x}} = \dfrac{\sqrt{y}}{2/\sqrt{y}} \implies x = \dfrac{y}{2} \implies y = 2x$。代回 $x + y = 9$ 得 $3x = 9 \implies x = 3$、$y = 6$（均大於 $0$，符合條件！）。<br>
+    答：最小值為 $1$，發生於 $x = 3, y = 6$。
+  </div></details>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、直線的法向量、方向向量與點到直線距離</h2>
+<p>高一學〈直線方程式〉時，我們用「斜率」來描述直線的方向，可是斜率有個小缺點：鉛直線（例如 $x = 3$）沒有斜率，每次討論垂直都得另外分情況！而且點到直線距離公式 $d = \dfrac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}$ 在高一推導起來相當繁瑣。現在只要引進<strong>法向量</strong>與<strong>正射影</strong>，這一切不但沒有例外，推導過程還會變得賞心悅目。</p>
+
+<div class="box def">
+  <span class="label">定義與性質　直線的方向向量與法向量</span>
+  <p>設直線 $L$ 的一般式為 $ax + by + c = 0$（其中 $a, b$ 不全為 $0$）：</p>
+  <ul>
+    <li><strong>方向向量 $\vec v$：</strong>與直線 $L$ <strong>平行</strong>的非零向量。對 $ax + by + c = 0$，可取 $\vec v = (-b, a)$ 或 $(b, -a)$。</li>
+    <li><strong>法向量 $\vec n$：</strong>與直線 $L$ <strong>垂直</strong>的非零向量。對 $ax + by + c = 0$，係數直接讀出來就是法向量：
+      $$\vec n = (a,\ b).$$
+    </li>
+  </ul>
+  <p><strong>為什麼 $(a,b)$ 一定垂直於 $L$？</strong>在 $L$ 上任取兩相異點 $P_1(x_1, y_1)$、$P_2(x_2, y_2)$，則 $ax_1+by_1+c=0$ 且 $ax_2+by_2+c=0$。兩式相減得
+  $$a(x_2 - x_1) + b(y_2 - y_1) = 0 \iff (a, b)\cdot\overrightarrow{P_1P_2} = 0!$$
+  這說明 $(a,b)$ 垂直於直線上任何方向向量 $\overrightarrow{P_1P_2}$，所以 $\vec n=(a,b)$ 正是法向量！</p>
+  <p>反過來，已知直線 $L$ 過定點 $P_0(x_0, y_0)$ 且法向量為 $\vec n=(a, b)$，則動點 $P(x, y)$ 在 $L$ 上 $\iff \vec n\cdot\overrightarrow{P_0P}=0 \iff$
+  $$a(x - x_0) + b(y - y_0) = 0.$$
+  這個「<strong>點法式</strong>」寫直線完全不用管斜率存不存在，超級好用！</p>
+</div>
+
+<div class="box thm">
+  <span class="label">定理　用向量看兩直線關係與點到直線距離</span>
+  <p>設直線 $L_1: a_1x + b_1y + c_1 = 0$（法向量 $\vec n_1=(a_1,b_1)$）、$L_2: a_2x + b_2y + c_2 = 0$（法向量 $\vec n_2=(a_2,b_2)$）：</p>
+  <ol>
+    <li><strong>垂直與平行：</strong>
+      <ul>
+        <li>$L_1 \perp L_2 \iff \vec n_1 \perp \vec n_2 \iff \vec n_1\cdot\vec n_2 = a_1a_2 + b_1b_2 = 0$。</li>
+        <li>$L_1 \parallel L_2$（或重合）$\iff \vec n_1 \parallel \vec n_2 \iff a_1b_2 - a_2b_1 = 0$。</li>
+      </ul>
+    </li>
+    <li><strong>兩相交直線的夾角：</strong>兩直線相交會夾出一組互補的角 $\theta$ 與 $180^\circ-\theta$，它們與法向量 $\vec n_1,\vec n_2$ 的夾角相同或互補，因此夾角 $\theta$ 滿足
+      $$\cos\theta = \pm\frac{\vec n_1\cdot\vec n_2}{|\vec n_1|\,|\vec n_2|}$$
+      （取正號 $\dfrac{|\vec n_1\cdot\vec n_2|}{|\vec n_1||\vec n_2|}$ 對應<strong>銳角</strong>，取負號對應<strong>鈍角</strong>）。
+    </li>
+    <li><strong>點到直線的距離：</strong>點 $P(x_0, y_0)$ 到直線 $L: ax + by + c = 0$ 的距離為
+      $$d(P, L) = \frac{|ax_0 + by_0 + c|}{\sqrt{a^2 + b^2}}.$$
+      兩平行線 $ax+by+c_1=0$ 與 $ax+by+c_2=0$ 的距離為 $d = \dfrac{|c_1 - c_2|}{\sqrt{a^2+b^2}}$（注意兩式 $x,y$ 係數須先化為相同）。
+    </li>
+    <li><strong>角平分線方程式：</strong>角平分線上任一點 $(x,y)$ 到兩相交直線 $L_1, L_2$ 等距，故兩條互相垂直的角平分線方程式為
+      $$\frac{a_1x + b_1y + c_1}{\sqrt{a_1^2 + b_1^2}} = \pm\frac{a_2x + b_2y + c_2}{\sqrt{a_2^2 + b_2^2}}.$$
+    </li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">推導　用「正射影長」秒證點到直線距離公式！</span>
+  <p>這個推導是整課「內積＋法向量＋正射影」最精彩的一次合體，而且到了高二下〈空間中的平面與直線〉，證「點到平面距離」的步驟竟然<strong>一字不差</strong>！</p>
+  <svg width="500" height="230" viewBox="0 0 500 230" role="img" aria-label="點 P 到直線 L 的距離等於向量 QP 在法向量 n 上的正射影長，圖中 Q、H 在 L 上，PH 與 QK 垂直於 L 且等長">
+    <defs>
+      <marker id="v8db" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+        <path d="M0,1 L9,5 L0,9 Z" fill="#2f5d8a"/>
+      </marker>
+      <marker id="v8dg" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+        <path d="M0,1 L9,5 L0,9 Z" fill="#3c8c74"/>
+      </marker>
+    </defs>
+    <!-- Line L -->
+    <line x1="40" y1="200" x2="460" y2="116" stroke="#1f2933" stroke-width="2.2"/>
+    <text x="355" y="160" font-size="14" fill="#1f2933">L: ax + by + c = 0</text>
+    <!-- Dashed normal line from Q past K -->
+    <line x1="140" y1="180" x2="116" y2="60" stroke="#8b95a1" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <!-- Dashed projection line PK -->
+    <line x1="270" y1="50" x2="120" y2="80" stroke="#8b95a1" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <!-- Normal vector n from Q -->
+    <line x1="140" y1="180" x2="127.3" y2="116.3" stroke="#3c8c74" stroke-width="3" marker-end="url(#v8dg)"/>
+    <!-- Segment QK highlight (projection length = d) -->
+    <line x1="127.3" y1="116.3" x2="120" y2="80" stroke="#3c8c74" stroke-width="2" stroke-dasharray="3,3"/>
+    <!-- Vector QP -->
+    <line x1="140" y1="180" x2="270" y2="50" stroke="#2f5d8a" stroke-width="2.5" marker-end="url(#v8db)"/>
+    <!-- Perpendicular PH = d -->
+    <line x1="270" y1="50" x2="290" y2="150" stroke="#c05621" stroke-width="2.4"/>
+    <!-- Right-angle marks at H and K -->
+    <polyline points="277.3,152.5 274.7,139.8 287.5,137.3" fill="none" stroke="#c05621" stroke-width="1.5"/>
+    <polyline points="122.5,92.7 135.3,90.2 132.7,77.5" fill="none" stroke="#8b95a1" stroke-width="1.5"/>
+    <!-- Points -->
+    <circle cx="140" cy="180" r="3.8" fill="#1f2933"/>
+    <circle cx="290" cy="150" r="3.8" fill="#c05621"/>
+    <circle cx="270" cy="50" r="4" fill="#2f5d8a"/>
+    <circle cx="120" cy="80" r="3.5" fill="#3c8c74"/>
+    <text x="115" y="205" font-size="14" fill="#1f2933">Q(x₁, y₁)</text>
+    <text x="262" y="176" font-size="14" fill="#c05621">H（垂足）</text>
+    <text x="278" y="46" font-size="14" fill="#2f5d8a">P(x₀, y₀)</text>
+    <text x="98" y="84" font-size="14" fill="#3c8c74">K</text>
+    <text x="122" y="152" font-size="14" font-weight="700" text-anchor="end" fill="#3c8c74">n = (a, b)</text>
+    <text x="206" y="130" font-size="14" fill="#2f5d8a">QP</text>
+    <text x="290" y="102" font-size="14" font-weight="700" fill="#c05621">d = PH = QK</text>
+  </svg>
+  <p>在直線 $L: ax + by + c = 0$ 上任取一點 $Q(x_1, y_1)$，因為 $Q$ 在 $L$ 上，所以滿足 $ax_1 + by_1 = -c$。</p>
+  <p>從圖中可以看到，過 $P$ 作 $L$ 的垂足 $H$，同時把向量 $\overrightarrow{QP} = (x_0 - x_1,\ y_0 - y_1)$ 投影到直線的法向量 $\vec n = (a, b)$ 上得到 $\overrightarrow{QK}$。因為 $QHPK$ 是一個矩形，所以點 $P$ 到直線 $L$ 的距離 $\overline{PH}$，就等於 $\overrightarrow{QP}$ 在法向量 $\vec n$ 上的<strong>正射影長</strong> $\overline{QK}$！</p>
+  <p>直接代入第四節的正射影長公式：</p>
+  $$\begin{aligned}
+  d(P, L) = \frac{|\overrightarrow{QP}\cdot\vec n|}{|\vec n|}
+  &= \frac{|a(x_0 - x_1) + b(y_0 - y_1)|}{\sqrt{a^2 + b^2}} \\
+  &= \frac{|ax_0 + by_0 - (ax_1 + by_1)|}{\sqrt{a^2 + b^2}} \\
+  &= \frac{|ax_0 + by_0 + c|}{\sqrt{a^2 + b^2}} \qquad (\text{代入 } -(ax_1+by_1) = c).
+  \end{aligned}$$
+  <p>你看，原本高一要解聯立求垂足、寫滿半頁的公式，用正射影竟然三行收工，而且根本不管點 $Q$ 選在哪裡，最後通通化簡成 $+c$！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（基本）</span>
+  (1) 已知直線 $L: 3x - 4y + 5 = 0$ 與點 $A(2, -3)$，利用法向量求過 $A$ 且垂直於 $L$ 的直線方程式，以及過 $A$ 且平行於 $L$ 的直線方程式。<br>
+  (2) 求兩直線 $L_1: x - 3y + 2 = 0$ 與 $L_2: 2x - y - 5 = 0$ 的夾角（寫出銳角與鈍角）。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>(1) 看到一般式先讀出法向量 $\vec n=(3,-4)$。平行線法向量相同；垂直線就把法向量「交換並變號」。(2) 兩直線夾角就用兩法向量的夾角公式算 $\cos\theta$，記得直線交角有銳角與鈍角兩個！<br>
+    (1) $L$ 的法向量為 $\vec n = (3, -4)$。<br>
+    <ul>
+      <li><strong>垂直於 $L$ 的直線：</strong>其法向量與 $(3, -4)$ 垂直，可取 $\vec n_{\perp} = (4, 3)$。因過 $A(2, -3)$，用點法式得
+        $$4(x - 2) + 3(y + 3) = 0 \implies 4x + 3y + 1 = 0.$$
+      </li>
+      <li><strong>平行於 $L$ 的直線：</strong>其法向量仍為 $\vec n = (3, -4)$。過 $A(2, -3)$，用點法式得
+        $$3(x - 2) - 4(y + 3) = 0 \implies 3x - 4y - 18 = 0.$$
+      </li>
+    </ul>
+    (2) 讀取兩直線的法向量：$\vec n_1 = (1, -3)$、$\vec n_2 = (2, -1)$。<br>
+    計算內積與長度：
+    $$\vec n_1\cdot\vec n_2 = 1\cdot 2 + (-3)\cdot(-1) = 2 + 3 = 5, \qquad |\vec n_1| = \sqrt{1^2+(-3)^2} = \sqrt{10}, \qquad |\vec n_2| = \sqrt{2^2+(-1)^2} = \sqrt{5}.$$
+    因此兩直線夾角 $\theta$ 滿足
+    $$\cos\theta = \pm\frac{\vec n_1\cdot\vec n_2}{|\vec n_1|\,|\vec n_2|} = \pm\frac{5}{\sqrt{10}\cdot\sqrt{5}} = \pm\frac{5}{5\sqrt{2}} = \pm\frac{\sqrt{2}}{2}.$$
+    故兩直線的夾角為 $45^\circ$（銳角）與 $135^\circ$（鈍角）。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（進階：法向量參數法求垂足與對稱點＋角平分線）</span>
+  (1) 已知點 $P(3, 5)$ 與直線 $L: x + 2y - 3 = 0$，求點 $P$ 到 $L$ 的距離、在 $L$ 上的垂足 $H$，以及 $P$ 關於 $L$ 的對稱點 $P'$。<br>
+  (2) 求兩直線 $L_1: 3x + 4y - 5 = 0$ 與 $L_2: 5x - 12y + 1 = 0$ 的兩條角平分線方程式。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>(1) 求垂足別傻傻去算斜率解聯立！因為 $\overrightarrow{PH}$ 平行於法向量 $\vec n=(1, 2)$，只要直接設 $H = P + t\vec n = (3+t,\ 5+2t)$，代入直線 $L$ 解一個一元一次方程式求出 $t$，垂足和對稱點 $P' = P + 2t\vec n$ 一次搞定！(2) 角平分線上的點到兩直線距離相等。<br>
+    (1) 距離公式：
+    $$d(P, L) = \frac{|1\cdot 3 + 2\cdot 5 - 3|}{\sqrt{1^2 + 2^2}} = \frac{|10|}{\sqrt{5}} = 2\sqrt{5}.$$
+    直線 $L$ 的法向量為 $\vec n = (1, 2)$。因為 $P\to H$ 沿著法向量方向移動，可設垂足 $H = (3 + t,\ 5 + 2t)$。<br>
+    將 $H$ 代入 $L: x + 2y - 3 = 0$：
+    $$(3 + t) + 2(5 + 2t) - 3 = 0 \implies 5t + 10 = 0 \implies t = -2.$$
+    代回得垂足 $H = \bigl(3 + (-2),\ 5 + 2(-2)\bigr) = (1, 1)$。<br>
+    因為 $H$ 是 $\overline{PP'}$ 中點，對稱點就是沿 $\vec n$ 走兩倍步數 $P' = P + 2t\vec n = (3 - 4,\ 5 - 8) = (-1, -3)$（或由 $P' = 2H - P = (2-3, 2-5) = (-1, -3)$ 驗算，結果一致！）。<br>
+    (2) 設角平分線上任一點為 $Q(x, y)$，由 $d(Q, L_1) = d(Q, L_2)$ 得
+    $$\frac{|3x + 4y - 5|}{\sqrt{3^2 + 4^2}} = \frac{|5x - 12y + 1|}{\sqrt{5^2 + (-12)^2}} \implies \frac{|3x + 4y - 5|}{5} = \frac{|5x - 12y + 1|}{13}.$$
+    交叉相乘去絕對值：$13(3x + 4y - 5) = \pm 5(5x - 12y + 1)$。<br>
+    <ul>
+      <li><strong>取正號：</strong>$39x + 52y - 65 = 25x - 60y + 5 \implies 14x + 112y - 70 = 0$，同除以 $14$ 得 $x + 8y - 5 = 0$。</li>
+      <li><strong>取負號：</strong>$39x + 52y - 65 = -25x + 60y - 5 \implies 64x - 8y - 60 = 0$，同除以 $4$ 得 $16x - 2y - 15 = 0$。</li>
+    </ul>
+    <strong>驗算：</strong>兩條角平分線必互相垂直！檢查法向量內積 $(1, 8)\cdot(16, -2) = 16 - 16 = 0$，完全正確！
+  </div></details>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、向量的面積公式與二階行列式</h2>
+<p>高二上〈正弦定理與餘弦定理〉學過三角形面積公式 $\triangle = \tfrac12 ab\sin\theta$。現在如果我們知道三角形的兩邊向量 $\vec a, \vec b$（可能是長度與內積，也可能是坐標），不用先求角度 $\theta$、也不用算 $\sin\theta$，就能直接把面積算出來！而且這還會帶出一個超好用的記號——<strong>二階行列式</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義　二階行列式</span>
+  <p>對四個實數 $a_1, a_2, b_1, b_2$，排成 $2\times 2$ 方陣並加上兩條直線的記號，稱為<strong>二階行列式</strong>，定義為主對角線乘積減去副對角線乘積：</p>
+  $$\begin{vmatrix} a_1 & a_2 \\ b_1 & b_2 \end{vmatrix} = a_1b_2 - a_2b_1.$$
+  <p>（注意：行列式算出來是一個<strong>可正、可負、可為 $0$ 的實數</strong>！當它等於 $0$ 時，恰好就是 $\vec a=(a_1,a_2)$ 與 $\vec b=(b_1,b_2)$ 平行的條件！）</p>
+</div>
+
+<div class="box thm">
+  <span class="label">定理　向量的面積公式</span>
+  <p>設 $\vec a = (a_1, a_2)$、$\vec b = (b_1, b_2)$ 為兩個平面向量：</p>
+  <ul>
+    <li>以 $\vec a, \vec b$ 為兩鄰邊所張的<strong>平行四邊形面積</strong>為：
+      $$\text{面積} = \sqrt{|\vec a|^2|\vec b|^2 - (\vec a\cdot\vec b)^2} = |a_1b_2 - a_2b_1| = \left|\,\begin{vmatrix} a_1 & a_2 \\ b_1 & b_2 \end{vmatrix}\,\right|.$$
+    </li>
+    <li>以 $\vec a, \vec b$ 為兩鄰邊所張的<strong>三角形面積</strong>為平行四邊形面積的一半：
+      $$\triangle = \frac{1}{2}\sqrt{|\vec a|^2|\vec b|^2 - (\vec a\cdot\vec b)^2} = \frac{1}{2}|a_1b_2 - a_2b_1| = \frac{1}{2}\left|\,\begin{vmatrix} a_1 & a_2 \\ b_1 & b_2 \end{vmatrix}\,\right|.$$
+    </li>
+  </ul>
+  <p><strong>口訣：</strong>給長度與內積，用<strong>根號版</strong> $\tfrac12\sqrt{|\vec a|^2|\vec b|^2 - (\vec a\cdot\vec b)^2}$；給頂點坐標 $A, B, C$，先算出從同一頂點出發的兩向量 $\overrightarrow{AB}, \overrightarrow{AC}$，再套<strong>行列式版</strong> $\tfrac12|a_1b_2 - a_2b_1|$！</p>
+</div>
+
+<div class="box why">
+  <span class="label">推導　從 $\tfrac12|\vec a||\vec b|\sin\theta$ 一路推到二階行列式</span>
+  <p>設非零向量 $\vec a, \vec b$ 的夾角為 $\theta$（$0^\circ \le \theta \le 180^\circ$），因為 $\sin\theta \ge 0$，所以 $\sin\theta = \sqrt{1 - \cos^2\theta}$。以 $\vec a, \vec b$ 為鄰邊的平行四邊形面積 $S$ 為：</p>
+  $$\begin{aligned}
+  S = |\vec a|\,|\vec b|\sin\theta
+  &= |\vec a|\,|\vec b|\sqrt{1 - \cos^2\theta} \\
+  &= \sqrt{|\vec a|^2|\vec b|^2 - |\vec a|^2|\vec b|^2\cos^2\theta} \\
+  &= \sqrt{|\vec a|^2|\vec b|^2 - (\vec a\cdot\vec b)^2}.
+  \end{aligned}$$
+  <p>這就證明了<strong>根號版</strong>！接著把坐標 $\vec a=(a_1,a_2)$、$\vec b=(b_1,b_2)$ 代入根號裡面，還記得第五節證過的<strong>拉格朗日恆等式</strong>嗎？</p>
+  $$|\vec a|^2|\vec b|^2 - (\vec a\cdot\vec b)^2 = (a_1^2 + a_2^2)(b_1^2 + b_2^2) - (a_1b_1 + a_2b_2)^2 = (a_1b_2 - a_2b_1)^2.$$
+  <p>直接開根號（記得加絕對值！），就得到<strong>坐標行列式版</strong>：</p>
+  $$S = \sqrt{(a_1b_2 - a_2b_1)^2} = |a_1b_2 - a_2b_1| = \left|\,\begin{vmatrix} a_1 & a_2 \\ b_1 & b_2 \end{vmatrix}\,\right|.$$
+  <p>三角形面積正好是平行四邊形面積的一半，乘上 $\tfrac12$ 即得證！而且你看，當 $\vec a \parallel \vec b$（無法圍成面積）時，$a_1b_2 - a_2b_1 = 0$，面積自然等於 $0$，所有性質天衣無縫地串在一起！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14（基本）</span>
+  (1) 已知 $|\vec a| = 5$、$|\vec b| = 6$、$\vec a\cdot\vec b = 18$，求以 $\vec a, \vec b$ 為兩鄰邊所張三角形的面積。<br>
+  (2) 已知坐標平面上三點 $A(1, 2)$、$B(5, 4)$、$C(3, 8)$，求 $\triangle ABC$ 的面積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>(1) 給長度與內積，直接套根號版面積公式；(2) 給三頂點坐標，先從同一頂點（例如 $A$）拉出兩向量 $\overrightarrow{AB}, \overrightarrow{AC}$，再套二階行列式。<br>
+    (1) 代入三角形面積根號版：
+    $$\triangle = \frac{1}{2}\sqrt{|\vec a|^2|\vec b|^2 - (\vec a\cdot\vec b)^2} = \frac{1}{2}\sqrt{5^2\cdot 6^2 - 18^2} = \frac{1}{2}\sqrt{900 - 324} = \frac{1}{2}\sqrt{576} = \frac{24}{2} = 12.$$
+    （小技巧：算 $5^2\cdot 6^2 - 18^2$ 時，可以看成 $30^2 - 18^2 = (30+18)(30-18) = 48\times 12 = 576$，開根號更快不容易算錯！）<br>
+    (2) 以 $A(1,2)$ 為共同始點：
+    $$\overrightarrow{AB} = (5 - 1,\ 4 - 2) = (4, 2), \qquad \overrightarrow{AC} = (3 - 1,\ 8 - 2) = (2, 6).$$
+    代入二階行列式公式：
+    $$\triangle ABC = \frac{1}{2}\left|\,\begin{vmatrix} 4 & 2 \\ 2 & 6 \end{vmatrix}\,\right| = \frac{1}{2}|4\cdot 6 - 2\cdot 2| = \frac{1}{2}|24 - 4| = 10.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15（進階：線性組合所張的面積伸縮）</span>
+  已知以 $\vec a, \vec b$ 為兩鄰邊所張的平行四邊形面積為 $6$，求以 $\vec u = 2\vec a + \vec b$ 與 $\vec v = \vec a - 3\vec b$ 為兩鄰邊所張的三角形面積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>這是大考超級經典的題型！沒有給 $\vec a, \vec b$ 的坐標，但我們可以<strong>直接設坐標</strong> $\vec a = (a_1, a_2)$、$\vec b = (b_1, b_2)$，把新向量 $\vec u, \vec v$ 的行列式展開，就會發現一個超神奇的倍率規律！<br>
+    設 $\vec a = (a_1, a_2)$、$\vec b = (b_1, b_2)$，依題意 $|a_1b_2 - a_2b_1| = 6$。<br>
+    寫出新向量的坐標：
+    $$\vec u = (2a_1 + b_1,\ 2a_2 + b_2), \qquad \vec v = (a_1 - 3b_1,\ a_2 - 3b_2).$$
+    計算 $\vec u, \vec v$ 的行列式（交叉相乘相減並展開）：
+    $$\begin{aligned}
+    &\ (2a_1 + b_1)(a_2 - 3b_2) - (2a_2 + b_2)(a_1 - 3b_1) \\
+    =&\ (2a_1a_2 - 6a_1b_2 + b_1a_2 - 3b_1b_2) - (2a_2a_1 - 6a_2b_1 + b_2a_1 - 3b_2b_1) \\
+    =&\ -7a_1b_2 + 7a_2b_1 \\
+    =&\ -7(a_1b_2 - a_2b_1).
+    \end{aligned}$$
+    注意那個 $-7$ 剛好就是係數所組成的行列式 $\begin{vmatrix} 2 & 1 \\ 1 & -3 \end{vmatrix} = 2(-3) - 1\cdot 1 = -7$！<br>
+    因此 $\vec u, \vec v$ 所張的平行四邊形面積為 $|-7|\cdot|a_1b_2 - a_2b_1| = 7\times 6 = 42$。<br>
+    題目問的是<strong>三角形面積</strong>（別忘了乘 $\tfrac12$！）：
+    $$\triangle = \frac{1}{2}\times 42 = 21.$$
+    <strong>一般化結論（超實用）：</strong>若 $\vec u = p\vec a + q\vec b$、$\vec v = r\vec a + s\vec b$，則 $\vec u, \vec v$ 所張平行四邊形面積，等於 $\vec a, \vec b$ 所張平行四邊形面積的 $\left|\,\begin{vmatrix} p & q \\ r & s \end{vmatrix}\,\right| = |ps - qr|$ 倍！（這在後面第 13 課〈矩陣〉學線性變換時，正是「面積伸縮倍率等於變換矩陣行列式的絕對值」！）
+  </div></details>
+</div>
+
+<!-- ===================== 延伸 ===================== -->
+<div class="box ext">
+  <span class="label">延伸　三角形外心的向量公式與內積投影法</span>
+  <p>第 7 課我們學過三角形的重心向量 $\overrightarrow{AG} = \tfrac13\overrightarrow{AB} + \tfrac13\overrightarrow{AC}$。那麼<strong>外心 $O$</strong> 的向量 $\overrightarrow{AO} = x\overrightarrow{AB} + y\overrightarrow{AC}$ 要怎麼求？這在 108 課綱雖不要求背公式，但用本課的<strong>正射影＋內積</strong>卻能輕鬆破解，而且是學測與段考的超級熱門題！</p>
+  <svg width="360" height="240" viewBox="0 0 360 240" role="img" aria-label="三角形 ABC 內接於圓心為外心 O 的圓，OM 垂直平分 AB 於 M，ON 垂直平分 AC 於 N">
+    <circle cx="180" cy="125" r="95" fill="none" stroke="#8b95a1" stroke-width="1.6"/>
+    <!-- Triangle ABC -->
+    <polygon points="147.5,35.7 102.2,179.5 269.3,157.5" fill="none" stroke="#2f5d8a" stroke-width="2.2"/>
+    <!-- AO -->
+    <line x1="147.5" y1="35.7" x2="180" y2="125" stroke="#3c8c74" stroke-width="2.4"/>
+    <!-- Perpendiculars OM and ON -->
+    <line x1="180" y1="125" x2="124.8" y2="107.6" stroke="#c05621" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <line x1="180" y1="125" x2="208.4" y2="96.6" stroke="#c05621" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <!-- Right angle marks at M and N -->
+    <polyline points="127.9,98.1 137.4,101.1 134.4,110.6" fill="none" stroke="#c05621" stroke-width="1.5"/>
+    <polyline points="201.3,89.5 194.2,96.6 201.3,103.7" fill="none" stroke="#c05621" stroke-width="1.5"/>
+    <!-- Points -->
+    <circle cx="180" cy="125" r="4" fill="#3c8c74"/>
+    <circle cx="147.5" cy="35.7" r="3.5" fill="#1f2933"/>
+    <circle cx="102.2" cy="179.5" r="3.5" fill="#1f2933"/>
+    <circle cx="269.3" cy="157.5" r="3.5" fill="#1f2933"/>
+    <circle cx="124.8" cy="107.6" r="3.2" fill="#c05621"/>
+    <circle cx="208.4" cy="96.6" r="3.2" fill="#c05621"/>
+    <text x="143" y="24" font-size="14" fill="#1f2933">A</text>
+    <text x="86" y="192" font-size="14" fill="#1f2933">B</text>
+    <text x="278" y="164" font-size="14" fill="#1f2933">C</text>
+    <text x="184" y="144" font-size="14" font-weight="700" fill="#3c8c74">O（外心）</text>
+    <text x="106" y="108" font-size="14" fill="#c05621">M</text>
+    <text x="216" y="92" font-size="14" fill="#c05621">N</text>
+  </svg>
+  <p>因為外心 $O$ 是外接圓的圓心，$\overline{AB}$ 與 $\overline{AC}$ 都是外接圓的弦！套用例題 9(2) 的「圓心弦內積公式」，過 $O$ 作兩邊垂足恰為中點 $M, N$，因此立刻握有兩把鑰匙：</p>
+  $$\overrightarrow{AO}\cdot\overrightarrow{AB} = \frac{1}{2}|\overrightarrow{AB}|^2, \qquad \overrightarrow{AO}\cdot\overrightarrow{AC} = \frac{1}{2}|\overrightarrow{AC}|^2.$$
+  <p><strong>延伸例題：</strong>在 $\triangle ABC$ 中，已知 $\overline{AB} = 4$、$\overline{AC} = 6$、$\angle A = 60^\circ$，$O$ 為 $\triangle ABC$ 的外心。若 $\overrightarrow{AO} = x\overrightarrow{AB} + y\overrightarrow{AC}$，求實數 $x, y$。</p>
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>要求 $x, y$ 兩個未知數，把 $\overrightarrow{AO} = x\overrightarrow{AB} + y\overrightarrow{AC}$ 兩邊<strong>分別與 $\overrightarrow{AB}$、$\overrightarrow{AC}$ 做內積</strong>，利用外心的兩條黃金等式，馬上變出一個簡單的二元一次聯立方程組！<br>
+    先備好三個基本數值：
+    $$|\overrightarrow{AB}|^2 = 4^2 = 16, \qquad |\overrightarrow{AC}|^2 = 6^2 = 36, \qquad \overrightarrow{AB}\cdot\overrightarrow{AC} = 4\cdot 6\cdot\cos 60^\circ = 12.$$
+    由外心投影性質得：
+    $$\overrightarrow{AO}\cdot\overrightarrow{AB} = \frac{1}{2}|\overrightarrow{AB}|^2 = 8, \qquad \overrightarrow{AO}\cdot\overrightarrow{AC} = \frac{1}{2}|\overrightarrow{AC}|^2 = 18.$$
+    將 $\overrightarrow{AO} = x\overrightarrow{AB} + y\overrightarrow{AC}$ 兩邊分別與 $\overrightarrow{AB}$、$\overrightarrow{AC}$ 做內積：
+    $$\begin{cases}
+    x|\overrightarrow{AB}|^2 + y(\overrightarrow{AC}\cdot\overrightarrow{AB}) = 8 \\
+    x(\overrightarrow{AB}\cdot\overrightarrow{AC}) + y|\overrightarrow{AC}|^2 = 18
+    \end{cases}
+    \implies
+    \begin{cases}
+    16x + 12y = 8 \\
+    12x + 36y = 18
+    \end{cases}
+    \implies
+    \begin{cases}
+    4x + 3y = 2 & \cdots\text{(1)} \\
+    2x + 6y = 3 & \cdots\text{(2)}
+    \end{cases}$$
+    由 $2\times\text{(2)} - \text{(1)}$ 得 $9y = 4 \implies y = \dfrac{4}{9}$。<br>
+    代回 (1) 得 $4x + \dfrac{4}{3} = 2 \implies 4x = \dfrac{2}{3} \implies x = \dfrac{1}{6}$。<br>
+    答：$x = \dfrac{1}{6}$，$y = \dfrac{4}{9}$。<br>
+    （<strong>額外驗算外接圓半徑 $R$：</strong>由餘弦定理 $\overline{BC}^2 = 16+36-24 = 28$，再由正弦定理 $R^2 = \left(\dfrac{\overline{BC}}{2\sin 60^\circ}\right)^2 = \dfrac{28}{3}$；而 $|\overrightarrow{AO}|^2 = \tfrac{1}{36}(16) + 2\cdot\tfrac{4}{54}(12) + \tfrac{16}{81}(36) = \tfrac{4+16+64}{9} = \tfrac{84}{9} = \tfrac{28}{3}$，完全一致！）
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　三元柯西不等式與權方和不等式（預告空間向量與競賽入門）</span>
+  <p>柯西不等式並不限於二維平面！在接下來的〈空間向量〉中，三維向量 $\vec a=(a_1,a_2,a_3)$、$\vec b=(b_1,b_2,b_3)$ 同樣有內積 $a_1b_1+a_2b_2+a_3b_3$，因此立即推廣出<strong>三元柯西不等式</strong>：</p>
+  $$(a_1^2 + a_2^2 + a_3^2)(b_1^2 + b_2^2 + b_3^2) \ge (a_1b_1 + a_2b_2 + a_3b_3)^2$$
+  <p>（等號成立 $\iff \vec a \parallel \vec b$，當分量皆非零時即 $\dfrac{a_1}{b_1} = \dfrac{a_2}{b_2} = \dfrac{a_3}{b_3}$）。</p>
+  <p>此外，競賽中常把根號型柯西不等式寫成更順手的分式形式，稱為<strong>權方和不等式（Titu 引理）</strong>：對任意實數 $x, y$ 與正數 $p, q  \gt  0$，恆有</p>
+  $$\frac{x^2}{p} + \frac{y^2}{q} \ge \frac{(x + y)^2}{p + q} \qquad \left(\text{等號成立}\iff \frac{x}{p} = \frac{y}{q}\right).$$
+  <p>（證明只需把柯西不等式 $(p+q)\left(\tfrac{x^2}{p}+\tfrac{y^2}{q}\right)\ge(x+y)^2$ 兩邊同除以 $p+q$ 即可！）</p>
+  <p><strong>延伸例題：</strong>(1) 已知實數 $x, y, z$ 滿足 $x^2 + y^2 + z^2 = 14$，求 $x + 2y + 3z$ 的最大值及此時的 $(x, y, z)$。<br>
+  (2) 已知 $a  \gt  0, b  \gt  0$ 且 $2a + 3b = 10$，用權方和不等式求 $\dfrac{2}{a} + \dfrac{3}{b}$ 的最小值及此時的 $a, b$。</p>
+  <details><summary>看詳解</summary><div>
+    (1) 套用三元柯西不等式，取 $\vec a=(x, y, z)$、$\vec b=(1, 2, 3)$：
+    $$(x^2 + y^2 + z^2)(1^2 + 2^2 + 3^2) \ge (x + 2y + 3z)^2 \implies 14\times 14 \ge (x + 2y + 3z)^2 \implies -14 \le x + 2y + 3z \le 14.$$
+    等號取最大值時 $\dfrac{x}{1} = \dfrac{y}{2} = \dfrac{z}{3} = t  \gt  0$，代入 $t^2 + 4t^2 + 9t^2 = 14 \implies t = 1$，故 $(x, y, z) = (1, 2, 3)$，最大值為 $14$。<br>
+    (2) 為了讓分母相加剛好出現已知條件 $2a + 3b = 10$，把分子分母分別同乘以 $2$ 與 $3$：
+    $$\frac{2}{a} + \frac{3}{b} = \frac{4}{2a} + \frac{9}{3b} = \frac{2^2}{2a} + \frac{3^2}{3b} \ge \frac{(2 + 3)^2}{2a + 3b} = \frac{25}{10} = \frac{5}{2}.$$
+    等號成立條件：$\dfrac{2}{2a} = \dfrac{3}{3b} \implies a = b$。代回 $2a + 3b = 10$ 得 $5a = 10 \implies a = 2, b = 2$（均大於 $0$）。<br>
+    答：最小值為 $\dfrac{5}{2}$，發生於 $a = 2, b = 2$。
+  </div></details>
+</div>
+
+<!-- ===================== 常見錯誤 ===================== -->
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>求夾角忘了「始點對齊」：</strong>在正三角形 $ABC$ 中，誤把 $\overrightarrow{AB}\cdot\overrightarrow{BC}$ 當成 $a\cdot a\cdot\cos 60^\circ$。錯在兩向量是首尾相接，平移對齊始點後夾角是補角 $120^\circ$，內積應為負數。正確做法：先檢查始點是否相同（或終點是否相同），若首尾相接則夾角要取 $180^\circ$ 減去內角，或改寫成 $-\overrightarrow{BA}\cdot\overrightarrow{BC}$。</li>
+    <li><strong>把內積當向量，誤用結合律或消去律：</strong>寫出 $(\vec a\cdot\vec b)\vec c = \vec a(\vec b\cdot\vec c)$，或由 $\vec a\cdot\vec b = \vec a\cdot\vec c$（$\vec a\ne\vec 0$）直接消去 $\vec a$ 得到 $\vec b = \vec c$。錯在內積是純量而非向量，且只要 $\vec b-\vec c\perp\vec a$ 就會有相同的內積。正確做法：移項化簡為 $\vec a\cdot(\vec b-\vec c)=0$ 再分析。</li>
+    <li><strong>銳角、鈍角判定漏掉共線例外：</strong>看到「$\vec a$ 與 $\vec b$ 夾角為銳角」只列 $\vec a\cdot\vec b  \gt  0$，忘了排除夾角 $0^\circ$（同向平行）；看到「鈍角」只列 $\vec a\cdot\vec b  \lt  0$，忘了排除夾角 $180^\circ$（反向平行）。正確做法：算出不等式後，一定要再解一次 $a_1b_2-a_2b_1=0$，檢查平行點是否落在範圍內並扣除！</li>
+    <li><strong>正射影公式分母放錯，或混淆向量與純量：</strong>把「$\vec a$ 在 $\vec b$ 上的正射影」寫成 $\tfrac{\vec a\cdot\vec b}{|\vec a|^2}\vec a$，或者把「正射影長」寫成負數 $\tfrac{\vec a\cdot\vec b}{|\vec b|}$。正確做法：誰當地板（被投影的 $\vec b$），分母就是 $|\vec b|^2$ 且乘上 $\vec b$；正射影是<strong>向量</strong>，正射影長則是<strong>非負實數</strong> $\tfrac{|\vec a\cdot\vec b|}{|\vec b|}$。</li>
+    <li><strong>平行與垂直的坐標式記反：</strong>把垂直寫成 $a_1b_2 - a_2b_1 = 0$，或把平行寫成 $a_1b_1 + a_2b_2 = 0$。正確做法：垂直來自內積為 $0$，是「<strong>同位乘相加</strong>」$a_1b_1 + a_2b_2 = 0$；平行來自比例相等 $\tfrac{a_1}{b_1}=\tfrac{a_2}{b_2}$，交叉乘相減才是 $a_1b_2 - a_2b_1 = 0$。</li>
+    <li><strong>套柯西不等式忘記驗證等號成立條件：</strong>寫完 $(a_1^2+a_2^2)(b_1^2+b_2^2)\ge(a_1b_1+a_2b_2)^2$ 就直接宣稱極值，卻沒檢查比例 $\tfrac{a_1}{b_1}=\tfrac{a_2}{b_2}$ 在題目的範圍內（如 $x  \gt  0, y  \gt  0$）是否有解。正確做法：每次用柯西求極值，一律順手把等號發生時的 $(x, y)$ 算出來確認存在。</li>
+    <li><strong>直線夾角漏寫另一個角，或距離公式忘了移項：</strong>算兩直線夾角算出 $\cos\theta = -\tfrac{\sqrt2}{2}$ 就以為只有 $135^\circ$（忘了兩直線交角有銳角 $45^\circ$ 與鈍角 $135^\circ$）；或是把 $3x + 4y = 5$ 直接代 $c = +5$ 進距離公式。正確做法：套距離公式前先移項成一般式 $ax + by + c = 0$；求兩平行線距離前先把兩式 $x, y$ 係數調整到完全相同。</li>
+  </ul>
+</div>
+
+<!-- ===================== 八、隨堂練習 ===================== -->
+<h2>八、隨堂練習</h2>
+<ol class="practice">
+  <li>已知 $|\vec a| = 4$、$|\vec b| = 5$，且 $\vec a$ 與 $\vec b$ 的夾角為 $120^\circ$，求 $\vec a\cdot\vec b$。<div class="answer-space"></div></li>
+  <li>已知 $\vec a = (2, -1)$、$\vec b = (3, 6)$，求 $\vec a\cdot\vec b$，並判斷 $\vec a$ 與 $\vec b$ 是否垂直。<div class="answer-space"></div></li>
+  <li>已知 $\vec a = (1, \sqrt{3})$、$\vec b = (-1, \sqrt{3})$，求 $\vec a$ 與 $\vec b$ 的夾角 $\theta$。<div class="answer-space"></div></li>
+  <li>已知 $|\vec a| = 2$、$|\vec b| = 5$、$\vec a\cdot\vec b = -4$，求 $|3\vec a - \vec b|$。<div class="answer-space"></div></li>
+  <li>已知 $\vec a = (5, -2)$、$\vec b = (3, 4)$，求 $\vec a$ 在 $\vec b$ 上的正射影及正射影長。<div class="answer-space"></div></li>
+  <li>已知實數 $x, y$ 滿足 $x^2 + y^2 = 10$，求 $x - 3y$ 的最大值與最小值。<div class="answer-space"></div></li>
+  <li>求兩直線 $L_1: x - \sqrt{3}y + 1 = 0$ 與 $L_2: \sqrt{3}x - y - 2 = 0$ 的夾角（寫出銳角與鈍角）。<div class="answer-space"></div></li>
+  <li>已知坐標平面上三點 $A(-1, 2)$、$B(3, 1)$、$C(1, 6)$，求 $\triangle ABC$ 的面積。<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案</summary><div>
+  1. $\vec a\cdot\vec b = 4\times 5\times \cos 120^\circ = 20\times\left(-\tfrac12\right) = -10$。<br>
+  2. $\vec a\cdot\vec b = 2\cdot 3 + (-1)\cdot 6 = 0$；因兩者皆非零向量，故 $\vec a \perp \vec b$。<br>
+  3. $\vec a\cdot\vec b = -1 + 3 = 2$，$|\vec a| = 2$，$|\vec b| = 2$，$\cos\theta = \tfrac{2}{2\cdot 2} = \tfrac12$，故 $\theta = 60^\circ$。<br>
+  4. $|3\vec a - \vec b|^2 = 9|\vec a|^2 - 6(\vec a\cdot\vec b) + |\vec b|^2 = 9(4) - 6(-4) + 25 = 85$，故 $|3\vec a - \vec b| = \sqrt{85}$。<br>
+  5. $\vec a\cdot\vec b = 15 - 8 = 7$，$|\vec b|^2 = 25$。正射影 $\tfrac{7}{25}(3, 4) = \left(\tfrac{21}{25},\ \tfrac{28}{25}\right)$；正射影長 $\tfrac{|7|}{5} = \tfrac{7}{5}$。<br>
+  6. 由柯西不等式 $(x^2+y^2)\bigl(1^2+(-3)^2\bigr) \ge (x-3y)^2 \implies 100 \ge (x-3y)^2$，故最大值 $10$（發生於 $(1,-3)$），最小值 $-10$（發生於 $(-1,3)$）。<br>
+  7. 法向量 $\vec n_1 = (1, -\sqrt{3})$、$\vec n_2 = (\sqrt{3}, -1)$，$\vec n_1\cdot\vec n_2 = 2\sqrt{3}$，$|\vec n_1|=|\vec n_2|=2$，$\cos\theta = \pm\tfrac{2\sqrt{3}}{4} = \pm\tfrac{\sqrt{3}}{2}$，故夾角為 $30^\circ$（銳角）與 $150^\circ$（鈍角）。<br>
+  8. $\overrightarrow{AB} = (4, -1)$、$\overrightarrow{AC} = (2, 4)$，$\triangle ABC = \tfrac12|4\cdot 4 - (-1)\cdot 2| = \tfrac12|18| = 9$。
+</div></details>
+
+<!-- ===================== 九、課後習題 ===================== -->
+<h2>九、課後習題</h2>
+<h3>基礎題</h3>
+<ol class="practice">
+  <li>正方形 $ABCD$ 的邊長為 $3$，求下列各內積：(1) $\overrightarrow{AB}\cdot\overrightarrow{AD}$；(2) $\overrightarrow{AB}\cdot\overrightarrow{AC}$；(3) $\overrightarrow{AC}\cdot\overrightarrow{DB}$。</li>
+  <li>已知 $\vec a = (3, -2)$、$\vec b = (k, 6)$。(1) 若 $\vec a \perp \vec b$，求 $k$；(2) 若 $\vec a \parallel \vec b$，求 $k$。</li>
+  <li>已知 $|\vec a| = 4$、$|\vec b| = 3$，且 $|\vec a - \vec b| = \sqrt{13}$，求 $\vec a\cdot\vec b$、兩向量夾角 $\theta$ 與 $|\vec a + \vec b|$。</li>
+  <li>已知 $\vec a = (-1, 7)$、$\vec b = (1, -2)$，求 $\vec a$ 在 $\vec b$ 上的正射影 $\vec p$、正射影長 $|\vec p|$，以及 $\vec a$ 垂直於 $\vec b$ 的分量 $\vec q$。</li>
+  <li>已知直線 $L: 4x - 3y + 7 = 0$ 與點 $P(2, -5)$，求：(1) 點 $P$ 到直線 $L$ 的距離；(2) 與 $L$ 平行且距離為 $2$ 的所有直線方程式。</li>
+</ol>
+
+<h3>進階題</h3>
+<ol class="practice" start="6">
+  <li>已知 $\vec a = (k, 2)$、$\vec b = (1, k + 1)$，若 $\vec a$ 與 $\vec b$ 的夾角為鈍角，求實數 $k$ 的範圍。</li>
+  <li>已知坐標平面上三點 $A(1, 2)$、$B(4, 3)$、$C(2, k)$，若 $\triangle ABC$ 為直角三角形，求實數 $k$ 的所有可能值。</li>
+  <li>已知點 $P(4, 1)$ 與直線 $L: 3x - y - 1 = 0$，利用法向量求點 $P$ 在 $L$ 上的垂足 $H$ 與對稱點 $P'$。</li>
+  <li>已知 $x  \gt  0, y  \gt  0$ 且 $4x + 9y = 12$，求 $\dfrac{1}{x} + \dfrac{1}{y}$ 的最小值，並求此時的 $x, y$。</li>
+  <li>已知坐標平面上 $\vec u = (3, 1)$、$\vec v = (-1, 2)$，點 $P$ 滿足 $\overrightarrow{OP} = x\vec u + y\vec v$，其中 $-1 \le x \le 2$、$0 \le y \le 3$。求所有點 $P$ 所成區域的面積。</li>
+</ol>
+
+<h3>挑戰題</h3>
+<ol class="practice" start="11">
+  <li>已知非零向量 $\vec a, \vec b$ 滿足 $|\vec a| = 2$、$|\vec b| = 3$，且 $\vec a + 2\vec b$ 與 $3\vec a - \vec b$ 互相垂直，求 $\vec a$ 與 $\vec b$ 夾角的餘弦值 $\cos\theta$。</li>
+  <li>在 $\triangle ABC$ 中，已知 $\overline{AB} = 6$、$\overline{AC} = 8$、$\angle A = 60^\circ$，$O$ 為 $\triangle ABC$ 的外心。(1) 求 $\overrightarrow{AO}\cdot\overrightarrow{AB}$ 與 $\overrightarrow{AO}\cdot\overrightarrow{AC}$；(2) 若 $\overrightarrow{AO} = x\overrightarrow{AB} + y\overrightarrow{AC}$，求實數 $x, y$。</li>
+  <li>設 $x, y$ 為實數且滿足 $x^2 + y^2 - 4x + 2y - 4 = 0$，求 $3x - 4y + 5$ 的最大值與最小值。</li>
+  <li>設正六邊形 $ABCDEF$ 的邊長為 $2$，$P$ 為此正六邊形內部或邊界上的任意動點，利用正射影的幾何意義求內積 $\overrightarrow{AB}\cdot\overrightarrow{AP}$ 的最大值與最小值。</li>
+</ol>
+
+<details><summary>課後習題答案</summary><div>
+  <strong>基礎題</strong><br>
+  1. (1) $\overline{AB}\perp\overline{AD}$，故 $0$；(2) $\overrightarrow{AC}$ 在 $\overrightarrow{AB}$ 上的正射影為 $\overrightarrow{AB}$，故 $3\times 3 = 9$（或 $3\cdot 3\sqrt{2}\cdot\cos 45^\circ = 9$）；(3) 正方形兩對角線互相垂直，故 $0$。<br>
+  2. (1) 垂直：$3k + (-2)(6) = 0 \implies k = 4$；(2) 平行：$3\cdot 6 - (-2)k = 0 \implies 18 + 2k = 0 \implies k = -9$。<br>
+  3. $|\vec a - \vec b|^2 = 13 = 16 - 2\vec a\cdot\vec b + 9 \implies \vec a\cdot\vec b = 6$。$\cos\theta = \tfrac{6}{4\cdot 3} = \tfrac12 \implies \theta = 60^\circ$。$|\vec a + \vec b|^2 = 16 + 2(6) + 9 = 37 \implies |\vec a + \vec b| = \sqrt{37}$。<br>
+  4. $\vec a\cdot\vec b = -1 - 14 = -15$，$|\vec b|^2 = 1 + 4 = 5$。正射影 $\vec p = \tfrac{-15}{5}(1, -2) = (-3, 6)$（與 $\vec b$ 反向！）；正射影長 $|\vec p| = \sqrt{9+36} = 3\sqrt{5}$；垂直分量 $\vec q = \vec a - \vec p = (-1, 7) - (-3, 6) = (2, 1)$（驗算 $\vec q\cdot\vec b = 2 - 2 = 0$）。<br>
+  5. (1) $d = \dfrac{|4(2) - 3(-5) + 7|}{\sqrt{4^2 + (-3)^2}} = \dfrac{|30|}{5} = 6$。(2) 設平行線 $4x - 3y + c = 0$，由 $\dfrac{|c - 7|}{5} = 2 \implies |c - 7| = 10 \implies c = 17$ 或 $c = -3$，故方程式為 $4x - 3y + 17 = 0$ 或 $4x - 3y - 3 = 0$。<br>
+  <strong>進階題</strong><br>
+  6. 鈍角條件：$\vec a\cdot\vec b  \lt  0$ 且不反向共線。先解 $k + 2(k+1) = 3k + 2  \lt  0 \implies k  \lt  -\tfrac23$。再檢查共線：$k(k+1) - 2\cdot 1 = k^2 + k - 2 = (k+2)(k-1) = 0 \implies k = -2$ 或 $k = 1$。當 $k = -2$ 時，$\vec a = (-2, 2) = -2(1, -1) = -2\vec b$（反向，夾角 $180^\circ$），須排除！故 $k  \lt  -\tfrac23$ 且 $k \ne -2$。<br>
+  7. 先算三邊向量：$\overrightarrow{AB}=(3,1)$、$\overrightarrow{AC}=(1, k-2)$、$\overrightarrow{BC}=(-2, k-3)$。分三個角討論：<br>
+  　• $\angle A = 90^\circ$：$\overrightarrow{AB}\cdot\overrightarrow{AC} = 3 + (k-2) = 0 \implies k = -1$。<br>
+  　• $\angle B = 90^\circ$：$\overrightarrow{AB}\cdot\overrightarrow{BC} = -6 + (k-3) = 0 \implies k = 9$。<br>
+  　• $\angle C = 90^\circ$：$\overrightarrow{AC}\cdot\overrightarrow{BC} = -2 + (k-2)(k-3) = k^2 - 5k + 4 = (k-1)(k-4) = 0 \implies k = 1$ 或 $k = 4$。<br>
+  　檢驗 $k \in \{-1, 1, 4, 9\}$ 均不使三點共線，故 $k = -1,\ 1,\ 4,\ 9$。<br>
+  8. 法向量 $\vec n = (3, -1)$，設 $H = P + t\vec n = (4 + 3t,\ 1 - t)$。代入 $L$: $3(4+3t) - (1-t) - 1 = 0 \implies 10t + 10 = 0 \implies t = -1$。得垂足 $H = (1, 2)$，對稱點 $P' = P + 2t\vec n = (-2, 3)$。<br>
+  9. 取 $\vec a = (2\sqrt{x},\ 3\sqrt{y})$、$\vec b = \left(\tfrac{1}{\sqrt{x}},\ \tfrac{1}{\sqrt{y}}\right)$，由柯西不等式 $(4x+9y)\left(\tfrac{1}{x}+\tfrac{1}{y}\right) \ge (2+3)^2 = 25$，因 $4x+9y=12$，故 $\tfrac{1}{x}+\tfrac{1}{y} \ge \tfrac{25}{12}$。等號成立於 $\tfrac{2\sqrt{x}}{1/\sqrt{x}} = \tfrac{3\sqrt{y}}{1/\sqrt{y}} \implies 2x = 3y$，代回 $4x+9y=12$ 得 $x = \tfrac65$、$y = \tfrac45$。<br>
+  10. 區域為兩邊長分別為 $3\vec u$（$x$ 跨度 $2-(-1)=3$）與 $3\vec v$（$y$ 跨度 $3-0=3$）的平行四邊形。$\vec u,\vec v$ 所張基本平行四邊形面積為 $|3\cdot 2 - 1\cdot(-1)| = 7$，故總面積 $= 3\times 3\times 7 = 63$。<br>
+  <strong>挑戰題</strong><br>
+  11. 垂直即內積為 $0$：$(\vec a+2\vec b)\cdot(3\vec a-\vec b) = 3|\vec a|^2 + 5(\vec a\cdot\vec b) - 2|\vec b|^2 = 3(4) + 5(\vec a\cdot\vec b) - 2(9) = 5(\vec a\cdot\vec b) - 6 = 0 \implies \vec a\cdot\vec b = \tfrac65$。故 $\cos\theta = \dfrac{6/5}{2\cdot 3} = \dfrac{1}{5}$。<br>
+  12. (1) 由外心投影公式：$\overrightarrow{AO}\cdot\overrightarrow{AB} = \tfrac12\overline{AB}^2 = 18$，$\overrightarrow{AO}\cdot\overrightarrow{AC} = \tfrac12\overline{AC}^2 = 32$。<br>
+  　(2) 已知 $|\overrightarrow{AB}|^2=36$、$|\overrightarrow{AC}|^2=64$、$\overrightarrow{AB}\cdot\overrightarrow{AC} = 6\cdot 8\cdot\cos 60^\circ = 24$。將 $\overrightarrow{AO}=x\overrightarrow{AB}+y\overrightarrow{AC}$ 分別與 $\overrightarrow{AB},\overrightarrow{AC}$ 做內積得 $36x+24y=18$（即 $6x+4y=3$）與 $24x+64y=32$（即 $3x+8y=4$）。解聯立得 $x = \dfrac{2}{9}$，$y = \dfrac{5}{12}$。<br>
+  13. 先配方成圓方程式：$(x-2)^2 + (y+1)^2 = 9$。令 $u = x - 2$、$v = y + 1$，則 $u^2 + v^2 = 9$，且 $3x - 4y + 5 = 3(u+2) - 4(v-1) + 5 = 3u - 4v + 15$。由柯西不等式 $(u^2+v^2)\bigl(3^2+(-4)^2\bigr) \ge (3u-4v)^2 \implies 9\times 25 = 225 \ge (3u-4v)^2 \implies -15 \le 3u-4v \le 15$。加 $15$ 得 $0 \le 3x - 4y + 5 \le 30$，故最大值 $30$、最小值 $0$。<br>
+  14. $\overrightarrow{AB}\cdot\overrightarrow{AP} = |\overrightarrow{AB}|\times\text{（}\overrightarrow{AP}\text{ 在 }\overrightarrow{AB}\text{ 方向上的有號投影長）}$。將正六邊形放在平面上，使 $\overrightarrow{AB}$ 指向右方（長 $2$）：<br>
+  　• 往右投得最遠的點是頂點 $C$：$\overline{AB}$ 向右 $2$，加上 $\overline{BC}$ 向右投影 $2\cos 60^\circ = 1$，總有號投影長為 $2 + 1 = 3$，故最大值 $= 2\times 3 = 6$。<br>
+  　• 往左投得最遠的點是頂點 $F$：$\angle BAF = 120^\circ$，有號投影長為 $2\cos 120^\circ = -1$，故最小值 $= 2\times(-1) = -2$。
+</div></details>
+
+<!-- ===================== 十、重點整理 ===================== -->
+<h2>十、重點整理</h2>
+<div class="box tip">
+  <table>
+    <tr><th>主題</th><th>核心公式與判別重點</th></tr>
+    <tr><td>內積定義</td><td>$\vec a\cdot\vec b = |\vec a|\,|\vec b|\cos\theta$（始點對齊，$0^\circ\le\theta\le 180^\circ$）；結果為<strong>純量</strong></td></tr>
+    <tr><td>坐標公式與夾角</td><td>$\vec a\cdot\vec b = a_1b_1 + a_2b_2$；$\cos\theta = \dfrac{\vec a\cdot\vec b}{|\vec a|\,|\vec b|}$</td></tr>
+    <tr><td>長度展開公式</td><td>$|\vec a\pm\vec b|^2 = |\vec a|^2 \pm 2\vec a\cdot\vec b + |\vec b|^2$；$|\vec a+\vec b|^2+|\vec a-\vec b|^2 = 2(|\vec a|^2+|\vec b|^2)$</td></tr>
+    <tr><td>垂直與平行對照</td><td>垂直：$a_1b_1+a_2b_2 = 0$（$(a,b)\perp(-b,a)$）；平行：$a_1b_2-a_2b_1 = 0$</td></tr>
+    <tr><td>銳角／鈍角判定</td><td>銳角：$\vec a\cdot\vec b  \gt  0$ 且<strong>不同向</strong>；鈍角：$\vec a\cdot\vec b  \lt  0$ 且<strong>不反向</strong></td></tr>
+    <tr><td>正射影與正射影長</td><td>$\vec a$ 在 $\vec b$ 上正射影 $\vec p = \left(\dfrac{\vec a\cdot\vec b}{|\vec b|^2}\right)\vec b$；正射影長 $|\vec p| = \dfrac{|\vec a\cdot\vec b|}{|\vec b|}$</td></tr>
+    <tr><td>柯西不等式</td><td>$(a_1^2+a_2^2)(b_1^2+b_2^2) \ge (a_1b_1+a_2b_2)^2$；等號成立 $\iff \vec a\parallel\vec b$</td></tr>
+    <tr><td>直線與法向量</td><td>$ax+by+c=0$ 法向量 $\vec n=(a,b)$；兩直線夾角 $\cos\theta=\pm\dfrac{\vec n_1\cdot\vec n_2}{|\vec n_1||\vec n_2|}$；$d(P,L)=\dfrac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}$</td></tr>
+    <tr><td>面積與二階行列式</td><td>$\triangle = \dfrac12\sqrt{|\vec a|^2|\vec b|^2-(\vec a\cdot\vec b)^2} = \dfrac12\left|\,\begin{vmatrix} a_1 & a_2 \\ b_1 & b_2 \end{vmatrix}\,\right| = \dfrac12|a_1b_2-a_2b_1|$</td></tr>
+  </table>
+  <ul>
+    <li><strong>解題快速檢索心法：</strong>
+      <ul>
+        <li>看到 $|\vec a+\vec b|$ 或 $|2\vec a-3\vec b|$ → <strong>先平方再展開</strong>。</li>
+        <li>看到垂直 $\perp$ → 立刻寫<strong>內積等於 $0$</strong>；求垂直於 $(a,b)$ 的向量 → <strong>交換並變號</strong> $(-b,a)$。</li>
+        <li>看到圓的弦與圓心（或三角形外心）→ 用正射影秒得 $\overrightarrow{AB}\cdot\overrightarrow{AO}=\tfrac12\overline{AB}^2$。</li>
+        <li>看到平方和配一次式（或正數分式和）求極值 → 優先構造向量套<strong>柯西不等式</strong>並驗證等號條件。</li>
+        <li>看到點到直線垂足／對稱點 → 用法向量參數 $H = P + t\vec n$ 代入直線一次求 $t$。</li>
+      </ul>
+    </li>
+    <li>到這裡為止，我們已經把二維平面上的向量工具（加減、分點、內積、正射影、法向量與距離）全部打通！但真實世界是立體的三維空間——下一課〈空間概念〉將帶我們走出平面，認識空間中點、直線與平面的位置關係與三垂線定理，接著再把這兩課學到的向量與內積原汁原味升級到三維空間！</li>
+  </ul>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_7_平面向量.html">← 上一課：平面向量</a>
+  <a href="lesson_9_空間概念.html">下一課：空間概念 →</a>
+</footer>
+</div>
+</body>
+</html>

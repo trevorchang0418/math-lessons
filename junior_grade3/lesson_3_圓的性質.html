@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>國中三年級｜第 3 課 圓的性質</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">國中三年級</a> › 第 3 課</nav>
+
+<header class="lesson">
+  <div class="tag">國中三年級・第 3 課</div>
+  <h1>圓的性質</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>認識圓的基本名詞：圓心、半徑、弦、直徑、弧、圓心角、扇形、弓形，並會計算弧長與扇形面積。</li>
+    <li>理解並會用<strong>垂徑定理</strong>：圓心到弦的垂線會平分弦，並能用畢氏定理求半徑、弦長、弦心距。</li>
+    <li>理解<strong>圓心角、弧、弦、弦心距</strong>之間的對應關係。</li>
+    <li>理解並證明<strong>圓周角定理</strong>：圓周角等於同弧所對圓心角的一半；同弧的圓周角相等；半圓的圓周角是直角。</li>
+    <li>會用<strong>圓內接四邊形</strong>的性質（對角互補、外角等於內對角）求角度。</li>
+    <li>理解<strong>切線</strong>性質（切線垂直半徑、圓外一點的兩切線段等長），並處理三角形內切圓、外切四邊形問題。</li>
+    <li>理解<strong>弦切角、圓內角、圓外角</strong>與所對弧的關係，會用弧的度數求角度。</li>
+    <li>（延伸）認識圓冪定理：相交弦、割線、切割線定理。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li><strong>畢氏定理</strong>（國二）：直角三角形兩股為 $a,b$、斜邊為 $c$，則 $a^2+b^2=c^2$。本課的弦長、切線長幾乎都靠它。常用的整數邊三角形：$3\text{-}4\text{-}5$、$5\text{-}12\text{-}13$、$6\text{-}8\text{-}10$。</li>
+    <li><strong>三角形與四邊形的內角和</strong>：三角形內角和 $180^\circ$，四邊形內角和 $360^\circ$；等腰三角形兩底角相等。</li>
+    <li><strong>全等三角形</strong>（國二）：SSS、SAS、ASA、AAS、RHS 全等性質，用來證明「垂徑定理」「切線長相等」。</li>
+    <li><strong>圓周長與圓面積</strong>（國小、國一）：半徑 $r$ 的圓，周長 $2\pi r$，面積 $\pi r^2$。</li>
+    <li><strong>第 2 課「相似形」</strong>：相似三角形對應邊成比例（AA 相似）。延伸單元的「圓冪定理」會用 AA 相似來證明。</li>
+  </ul>
+</div>
+
+<h2>引言：為什麼要研究圓？</h2>
+<p>車輪、硬幣、鐘面、摩天輪、光碟……生活中到處都是圓。圓是最「對稱」的圖形：繞圓心轉任意角度仍與自己重合，沿著任何一條通過圓心的直線翻摺也會完全重合。正因為對稱性這麼強，圓裡藏著許多漂亮的關係：<strong>弦與弦心距的關係、角與弧的關係、切線與半徑垂直的關係</strong>。</p>
+<p>這一課的主線是「<strong>角度的轉移</strong>」：圓心角、圓周角、弦切角、圓內角、圓外角，看起來是五種不同的角，其實都可以用<strong>所對的弧的度數</strong>來表示。學會之後，面對圓的角度題，你只要問自己：「這個角看的是哪一段弧？」就能一步一步算出答案。我們依序處理：</p>
+<ol>
+  <li>圓的基本概念、弧長與扇形面積；</li>
+  <li>弦與圓心的關係（垂徑定理）；</li>
+  <li>圓心角、弧、弦的對應關係；</li>
+  <li>圓周角定理；</li>
+  <li>圓內接四邊形；</li>
+  <li>切線與切線長（含三角形內切圓）；</li>
+  <li>弦切角、圓內角與圓外角，最後以「圓冪定理」作延伸。</li>
+</ol>
+
+<h2>一、圓的基本概念、弧長與扇形面積</h2>
+<p>先把名詞說清楚，後面敘述定理才不會混亂。想像用圓規在紙上畫圓：針尖固定的點是圓心，筆尖到針尖的長度固定，就是半徑。</p>
+
+<div class="box def">
+  <span class="label">定義　圓與相關名詞</span>
+  <ul>
+    <li><strong>圓</strong>：平面上到定點 $O$ 的距離等於定長 $r$ 的所有點所成的圖形。$O$ 稱為<strong>圓心</strong>，$r$ 稱為<strong>半徑</strong>，記作「圓 $O$」。同一個圓所有半徑都相等。</li>
+    <li><strong>弦</strong>：圓上任意兩點的連線段，例如 $\overline{AB}$。通過圓心的弦稱為<strong>直徑</strong>，它是最長的弦，長度為 $2r$。</li>
+    <li><strong>弧</strong>：圓上兩點之間的一段圓周，記作 $\overset{\frown}{AB}$。直徑把圓分成兩個<strong>半圓</strong>；比半圓小的弧稱<strong>劣弧</strong>，比半圓大的稱<strong>優弧</strong>。</li>
+    <li><strong>圓心角</strong>：頂點在圓心、兩邊都是半徑的角，例如 $\angle AOB$。<strong>弧的度數</strong>規定為它所對圓心角的度數；整個圓周是 $360^\circ$。</li>
+    <li><strong>扇形</strong>：由兩條半徑與一段弧圍成的區域；<strong>弓形</strong>：由一條弦與它所對的弧圍成的區域。</li>
+  </ul>
+</div>
+
+<svg width="320" height="215" viewBox="0 0 320 215" role="img" aria-label="圓 O，半徑 OA 與 OB，弦 AB，劣弧 AB，圓心角 AOB 為 100 度，直徑 CD">
+  <circle cx="140" cy="110" r="80" fill="none" stroke="#1f2933" stroke-width="2"/>
+  <line x1="60" y1="110" x2="220" y2="110" stroke="#2f5d8a" stroke-width="1.5"/>
+  <line x1="140" y1="110" x2="78.7" y2="58.6" stroke="#1f2933" stroke-width="1.5"/>
+  <line x1="140" y1="110" x2="201.3" y2="58.6" stroke="#1f2933" stroke-width="1.5"/>
+  <line x1="78.7" y1="58.6" x2="201.3" y2="58.6" stroke="#b03a2e" stroke-width="1.5"/>
+  <path d="M78.7 58.6 A80 80 0 0 1 201.3 58.6" fill="none" stroke="#b03a2e" stroke-width="3"/>
+  <path d="M125 98 A18 18 0 0 1 155 98" fill="none" stroke="#2f5d8a" stroke-width="1.5"/>
+  <g font-size="14" fill="#1f2933">
+    <text x="134" y="127">O</text>
+    <text x="62" y="52">A</text>
+    <text x="205" y="52">B</text>
+    <text x="42" y="116">C</text>
+    <text x="224" y="116">D</text>
+    <text x="128" y="86" fill="#2f5d8a" font-size="12">100°</text>
+    <text x="118" y="46" fill="#b03a2e">劣弧 AB</text>
+    <text x="146" y="75" fill="#b03a2e" font-size="12">弦 AB</text>
+  </g>
+</svg>
+<p>圖中 $\overline{CD}$ 是直徑（通過圓心 $O$），$\overline{AB}$ 是弦，粗紅線是劣弧 $\overset{\frown}{AB}$，$\angle AOB=100^\circ$，所以劣弧 $\overset{\frown}{AB}$ 的度數是 $100^\circ$，優弧 $\overset{\frown}{AB}$（走另一條路從 $B$ 繞到 $A$）的度數是 $360^\circ-100^\circ=260^\circ$。</p>
+
+<div class="box why">
+  <span class="label">🔍 為什麼直徑是最長的弦？</span>
+  設 $\overline{AB}$ 是圓 $O$ 的任一弦，連 $\overline{OA}$、$\overline{OB}$。在 $\triangle OAB$ 中，由<strong>三角形兩邊和大於第三邊</strong>，$\overline{AB}\le\overline{OA}+\overline{OB}=r+r=2r$。當 $A,O,B$ 三點共線（弦通過圓心）時，等號成立，$\overline{AB}=2r$。所以直徑 $2r$ 是最長的弦。<br>
+  另外請記住：「<strong>弧的度數 = 圓心角的度數</strong>」是一個<strong>規定</strong>，它讓我們之後能把「角」和「弧」互相翻譯。注意「弧的度數」不是長度，半徑不同的兩個圓，同樣 $60^\circ$ 的弧長度並不一樣。
+</div>
+
+<p>知道圓心角之後，一整圈是 $360^\circ$，所以圓心角為 $n^\circ$ 的弧，佔整個圓周的 $\dfrac{n}{360}$；它所圍成的扇形，也佔整個圓面積的 $\dfrac{n}{360}$。這是「部分佔全部的比例」。</p>
+
+<div class="box thm">
+  <span class="label">公式　弧長與扇形面積</span>
+  半徑 $r$、圓心角 $n^\circ$ 的扇形：
+  $$\text{弧長 } \ell=2\pi r\times\frac{n}{360},\qquad \text{扇形面積 } S=\pi r^2\times\frac{n}{360}=\frac12\,\ell\, r.$$
+  <ul>
+    <li>弓形面積 = 扇形面積 − 三角形面積（圓心角小於 $180^\circ$ 時）。</li>
+    <li>兩個量只要知道其中一個與半徑，就能算出圓心角：$n=\dfrac{360\,\ell}{2\pi r}$。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 為什麼 $S=\tfrac12\ell r$？</span>
+  把扇形想成「很細的三角形」：弧很短時近似三角形，底是弧長 $\ell$，高是半徑 $r$，面積 $\tfrac12\ell r$。精確一點：$S=\pi r^2\cdot\dfrac{n}{360}$，而 $\ell=2\pi r\cdot\dfrac n{360}$，所以 $\tfrac12\ell r=\tfrac12\cdot 2\pi r\cdot\dfrac n{360}\cdot r=\pi r^2\cdot\dfrac n{360}=S$。兩者完全相等。這個式子和三角形面積公式「$\tfrac12\times$ 底 $\times$ 高」長得一樣，很好記。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1　弧長與扇形面積</span>
+  半徑 $6$ 的圓中，圓心角為 $100^\circ$ 的扇形，求弧長與面積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到「圓心角 $n^\circ$」就先算它佔整圈的幾分之幾：$\dfrac{100}{360}=\dfrac{5}{18}$。<br>
+    弧長 $\ell=2\pi\times6\times\dfrac5{18}=12\pi\times\dfrac5{18}=\dfrac{10\pi}{3}$。<br>
+    面積 $S=\pi\times6^2\times\dfrac5{18}=36\pi\times\dfrac5{18}=10\pi$。<br>
+    <strong>檢查：</strong>用 $S=\tfrac12\ell r=\tfrac12\times\dfrac{10\pi}3\times6=10\pi$，與上面一致。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2　由弧長反求圓心角</span>
+  半徑 $6$ 的扇形，弧長為 $4\pi$。求圓心角與扇形面積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>弧長公式 $\ell=2\pi r\cdot\dfrac n{360}$ 中，$\ell$、$r$ 已知，解出 $n$。<br>
+    整個圓周長 $=2\pi\times6=12\pi$。弧長 $4\pi$ 佔 $\dfrac{4\pi}{12\pi}=\dfrac13$，所以圓心角 $=360^\circ\times\dfrac13=120^\circ$。<br>
+    面積用 $S=\tfrac12\ell r=\tfrac12\times4\pi\times6=12\pi$。<br>
+    <strong>驗算：</strong>$\pi r^2\times\dfrac13=36\pi\times\dfrac13=12\pi$ ✓。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（弧長）</span>
+  <ul>
+    <li><strong>錯：</strong>「弧的度數就是弧長」。<strong>錯在</strong>混淆角度與長度。<strong>正確：</strong>弧的度數只決定它佔圓周的比例，弧長還要乘上圓周長 $2\pi r$。</li>
+    <li><strong>錯：</strong>把 $2\pi r\cdot\tfrac n{360}$ 寫成 $\pi r^2\cdot\tfrac n{360}$。<strong>錯在</strong>弧長（一維）與面積（二維）的公式搞混。<strong>正確：</strong>周長類用 $2\pi r$，面積類用 $\pi r^2$。</li>
+  </ul>
+</div>
+
+<h2>二、弦與圓心的關係：垂徑定理</h2>
+<p>圓是對稱圖形，弦當然也有很好的對稱性質。看一條不通過圓心的弦 $\overline{AB}$：從圓心 $O$ 向弦作垂線，垂足為 $M$，線段 $\overline{OM}$ 的長度稱為<strong>弦心距</strong>（圓心到弦的距離）。你猜 $M$ 會在哪裡？沒錯，正好是弦的中點。</p>
+
+<div class="box thm">
+  <span class="label">定理　垂徑定理</span>
+  在圓 $O$ 中：
+  <ul>
+    <li>(1) 若 $\overline{OM}\perp\overline{AB}$（$M$ 在弦 $\overline{AB}$ 上），則 $\overline{AM}=\overline{BM}$，也就是圓心到弦的垂線<strong>平分這條弦</strong>，同時平分弦所對的兩段弧。</li>
+    <li>(2) 反過來，連接圓心與<strong>弦的中點</strong>（弦不是直徑）的線段，會垂直於這條弦。</li>
+    <li>(3) <strong>弦的中垂線一定通過圓心</strong>。</li>
+  </ul>
+  計算公式：若半徑 $r$、弦長 $\ell$、弦心距 $d$，則 $$r^2=d^2+\left(\frac{\ell}{2}\right)^2.$$
+</div>
+
+<div class="box why">
+  <span class="label">🔍 為什麼垂線會平分弦？</span>
+  設 $O$ 為圓心，弦 $\overline{AB}$，$\overline{OM}\perp\overline{AB}$，垂足 $M$。連 $\overline{OA}$、$\overline{OB}$。<br>
+  在 $\triangle OMA$ 與 $\triangle OMB$ 中：$\angle OMA=\angle OMB=90^\circ$；$\overline{OA}=\overline{OB}=r$（同圓半徑）；$\overline{OM}=\overline{OM}$（公共邊）。依 <strong>RHS 全等</strong>，$\triangle OMA\cong\triangle OMB$，所以 $\overline{AM}=\overline{BM}$。<br>
+  這也告訴我們 $\angle AOM=\angle BOM$，圓心角被平分，因此弧 $\overset{\frown}{AB}$ 也被平分。<br>
+  <strong>換個角度看：</strong>$\triangle OAB$ 是等腰三角形（$\overline{OA}=\overline{OB}$），而等腰三角形「底邊上的高、中線、頂角平分線」三線合一，所以高 $\overline{OM}$ 就是中線。<br>
+  再看公式：$\triangle OMA$ 是直角三角形，斜邊 $\overline{OA}=r$，兩股是 $d$ 與 $\tfrac{\ell}2$，畢氏定理立刻得到 $r^2=d^2+(\tfrac\ell2)^2$。<strong>看到弦、半徑、弦心距三者中缺一個，就想到「作弦心距，造出直角三角形」。</strong>
+</div>
+
+<svg width="300" height="225" viewBox="0 0 300 225" role="img" aria-label="圓 O，半徑 5（比例 20 像素一單位），弦 AB 長 8，弦心距 OM 為 3，M 為 AB 中點">
+  <circle cx="150" cy="110" r="100" fill="none" stroke="#1f2933" stroke-width="2"/>
+  <line x1="70" y1="170" x2="230" y2="170" stroke="#b03a2e" stroke-width="2"/>
+  <line x1="150" y1="110" x2="150" y2="170" stroke="#2f5d8a" stroke-width="2"/>
+  <line x1="150" y1="110" x2="70" y2="170" stroke="#1f2933" stroke-width="1.5"/>
+  <line x1="150" y1="110" x2="230" y2="170" stroke="#1f2933" stroke-width="1.5"/>
+  <path d="M150 158 L162 158 L162 170" fill="none" stroke="#1f2933"/>
+  <g font-size="14" fill="#1f2933">
+    <text x="143" y="104">O</text>
+    <text x="52" y="182">A</text>
+    <text x="234" y="182">B</text>
+    <text x="144" y="190">M</text>
+    <text x="154" y="146" fill="#2f5d8a">3</text>
+    <text x="104" y="190" fill="#b03a2e">4</text>
+    <text x="190" y="190" fill="#b03a2e">4</text>
+    <text x="88" y="132">5</text>
+  </g>
+</svg>
+<p>此圖比例是 1 單位 $=20$ 像素：$O(150,110)$，$M(150,170)$，$A(70,170)$，$B(230,170)$。$\overline{OM}=60\div20=3$，$\overline{AM}=80\div20=4$，$\overline{OA}=\sqrt{80^2+60^2}\div20=5$，剛好是 $3\text{-}4\text{-}5$ 直角三角形，$\overline{AB}=8$。</p>
+
+<div class="box ex">
+  <span class="label">例題 3　已知半徑與弦長，求弦心距</span>
+  圓 $O$ 的半徑為 $5$，弦 $\overline{AB}=8$，求圓心到弦 $\overline{AB}$ 的距離。若另一條弦 $\overline{CD}$ 的弦心距為 $4$，求 $\overline{CD}$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>弦、半徑、弦心距三者形成直角三角形，先作弦心距 $\overline{OM}\perp\overline{AB}$。<br>
+    由垂徑定理 $\overline{AM}=\tfrac12\times8=4$。在直角 $\triangle OMA$ 中，斜邊 $\overline{OA}=5$，一股 $\overline{AM}=4$，另一股 $\overline{OM}=\sqrt{5^2-4^2}=\sqrt{9}=3$。所以弦心距是 $3$。<br>
+    對 $\overline{CD}$：弦心距 $4$，半邊弦長 $=\sqrt{5^2-4^2}=3$，所以 $\overline{CD}=2\times3=6$。<br>
+    <strong>觀察：</strong>弦 $8$ 的弦心距是 $3$；弦 $6$ 的弦心距是 $4$。弦越長，離圓心越近。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4　由弦長與弦心距求半徑</span>
+  圓 $O$ 的弦 $\overline{AB}=24$，圓心到 $\overline{AB}$ 的距離為 $5$，求圓的半徑與圓面積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>半徑是「圓心到圓上任一點」，就選到弦端點 $A$。作 $\overline{OM}\perp\overline{AB}$，$M$ 為中點，$\overline{AM}=12$，$\overline{OM}=5$。<br>
+    $r=\overline{OA}=\sqrt{12^2+5^2}=\sqrt{144+25}=\sqrt{169}=13$（$5\text{-}12\text{-}13$ 直角三角形）。<br>
+    圓面積 $=\pi r^2=169\pi$。<br>
+    <strong>提醒：</strong>別把 $24$ 直接當作直角三角形的邊——垂徑定理要先<strong>減半</strong>。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5　兩條平行弦（兩種情形）</span>
+  圓 $O$ 半徑為 $5$，兩弦 $\overline{AB}\parallel\overline{CD}$，$\overline{AB}=6$，$\overline{CD}=8$，求兩弦之間的距離。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>各自作弦心距。因為 $\overline{AB}\parallel\overline{CD}$，過圓心 $O$ 垂直 $\overline{AB}$ 的直線也垂直 $\overline{CD}$，所以兩個垂足與 $O$ 在<strong>同一條直線上</strong>。<br>
+    $\overline{AB}=6$：弦心距 $d_1=\sqrt{5^2-3^2}=4$。<br>
+    $\overline{CD}=8$：弦心距 $d_2=\sqrt{5^2-4^2}=3$。<br>
+    <strong>分類討論：</strong>兩弦可能在圓心的<strong>同一側</strong>，也可能在圓心的<strong>兩側</strong>。<br>
+    ① 同側：距離 $=4-3=1$；② 異側：距離 $=4+3=7$。<br>
+    所以兩弦之間的距離是 $1$ 或 $7$。<br>
+    <strong>重點：</strong>題目沒有圖時，平行弦的問題幾乎一定要考慮「同側／異側」兩種答案。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（垂徑定理）</span>
+  <ul>
+    <li><strong>錯：</strong>用半徑、弦心距直接算：$\overline{AB}=\sqrt{5^2-3^2}=4$。<strong>錯在</strong>這只是半弦長。<strong>正確：</strong>$\overline{AB}=2\times4=8$。</li>
+    <li><strong>錯：</strong>「連接圓心與弦的中點，一定垂直於弦」。<strong>錯在</strong>忽略弦本身就是直徑（過圓心）的情形，此時中點就是圓心，沒有「連線」。<strong>正確：</strong>弦<strong>不是直徑</strong>時，上述結論才成立。</li>
+    <li><strong>錯：</strong>平行弦問題只算出一個答案。<strong>正確：</strong>要討論兩弦在圓心同側或異側。</li>
+  </ul>
+</div>
+
+<h2>三、圓心角、弧、弦的對應關係</h2>
+<p>前面看到弦長與弦心距有關。更進一步：<strong>在同一個圓（或兩個等圓）中，圓心角、弧、弦、弦心距這四件事，只要其中一件相等，其他三件也跟著相等。</strong>這是「對稱」的直接結果：把一個圓心角連同它的弧、弦繞圓心旋轉，一定能與另一組完全重合。</p>
+
+<div class="box thm">
+  <span class="label">定理　圓心角、弧、弦、弦心距的關係</span>
+  在<strong>同圓或等圓</strong>中：
+  <ul>
+    <li>兩圓心角相等 $\Leftrightarrow$ 所對的弧相等 $\Leftrightarrow$ 所對的弦相等 $\Leftrightarrow$ 兩弦的弦心距相等。</li>
+    <li>弧的度數與圓心角成正比：圓心角變成 2 倍，弧長也是 2 倍（但<strong>弦長不是 2 倍</strong>）。</li>
+    <li>弦越長，弦心距越短；直徑最長，弦心距為 $0$。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 為什麼弦相等，圓心角就相等？</span>
+  設圓 $O$ 中 $\overline{AB}=\overline{CD}$。連 $\overline{OA},\overline{OB},\overline{OC},\overline{OD}$。$\triangle OAB$ 與 $\triangle OCD$：$\overline{OA}=\overline{OC}$、$\overline{OB}=\overline{OD}$（都是半徑）、$\overline{AB}=\overline{CD}$，依 SSS 全等，所以 $\angle AOB=\angle COD$（對應角相等）。圓心角相等，弧的度數就相等。弦心距是這兩個全等三角形<strong>對應邊上的高</strong>，當然也相等。<br>
+  反方向也成立：圓心角相等 $\Rightarrow$ SAS 全等 $\Rightarrow$ 弦相等。<br>
+  <strong>特別注意</strong>「弧長與圓心角成正比，但弦長不與圓心角成正比」：例如 $\angle AOB=60^\circ$ 時，$\triangle OAB$ 是正三角形，弦 $=r$；$\angle AOB=120^\circ$ 時，弦 $=\sqrt3 r\ne2r$。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6　用弧與弦的對應求角度、長度</span>
+  圓 $O$ 中，弦 $\overline{AB}=\overline{CD}$，$\angle AOB=70^\circ$，$\overline{AB}$ 的弦心距為 $4$。(1) 求 $\angle COD$ 與 $\overset{\frown}{CD}$ 的度數；(2) $\overline{CD}$ 的弦心距為何？(3) 若 $\overline{OA}=r$，且 $\angle AOB=60^\circ$ 時，$\overline{AB}$ 多長？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>同圓中「弦相等」是個強條件，圓心角、弧、弦心距全部跟著相等。<br>
+    (1) $\overline{AB}=\overline{CD}\Rightarrow\angle COD=\angle AOB=70^\circ$，弧 $\overset{\frown}{CD}=70^\circ$。<br>
+    (2) 弦相等 $\Rightarrow$ 弦心距相等，所以 $\overline{CD}$ 的弦心距也是 $4$。<br>
+    (3) $\angle AOB=60^\circ$ 且 $\overline{OA}=\overline{OB}=r$，所以 $\triangle OAB$ 是等腰且頂角 $60^\circ$，兩底角各 $(180^\circ-60^\circ)\div2=60^\circ$，是正三角形，$\overline{AB}=r$。<br>
+    <strong>結論：</strong>圓心角 $60^\circ$ 的弦，長度剛好等於半徑；這也是為什麼「圓內接正六邊形邊長 $=$ 半徑」。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7　比較弦的長短</span>
+  圓 $O$ 半徑為 $5$。弦 $\overline{AB}$ 的弦心距為 $2$，弦 $\overline{CD}$ 的弦心距為 $3$。(1) 哪一條弦較長？(2) 分別求兩弦長。(3) 若弦 $\overline{EF}$ 的弦心距為 $0$，$\overline{EF}$ 是什麼？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>弦心距越小，越靠近圓心，弦越長。(1) $2\lt3$，所以 $\overline{AB}$ 較長。<br>
+    (2) $\overline{AB}=2\sqrt{5^2-2^2}=2\sqrt{21}\approx9.17$；$\overline{CD}=2\sqrt{5^2-3^2}=2\times4=8$。確實 $2\sqrt{21}\gt8$（因為 $\sqrt{21}\gt4$）。<br>
+    (3) 弦心距 $0$ 表示弦通過圓心，$\overline{EF}$ 是直徑，長 $2\times5=10$，是最長的弦。<br>
+    <strong>驗算：</strong>$9.17\lt10$、$8\lt9.17$，順序 $\overline{CD}\lt\overline{AB}\lt\overline{EF}$ 與弦心距 $3\gt2\gt0$ 一致。
+  </div></details>
+</div>
+
+<h2>四、圓周角</h2>
+<p>圓心角的頂點在圓心。如果把頂點移到圓周上，會得到什麼？</p>
+
+<div class="box def">
+  <span class="label">定義　圓周角</span>
+  頂點在圓上，且兩邊都是這個圓的弦的角，稱為<strong>圓周角</strong>，例如 $\angle ACB$。這個角<strong>所對的弧</strong>，指的是夾在角的兩邊之內、不含頂點的那一段弧，例如 $\angle ACB$ 所對的弧是 $\overset{\frown}{AB}$（不含 $C$ 的那一段）。
+</div>
+
+<svg width="300" height="215" viewBox="0 0 300 215" role="img" aria-label="圓 O 上三點 A、B、C，圓周角 ACB 為 50 度，圓心角 AOB 為 100 度，同對弧 AB">
+  <circle cx="150" cy="110" r="90" fill="none" stroke="#1f2933" stroke-width="2"/>
+  <line x1="150" y1="20" x2="81.1" y2="167.9" stroke="#1f2933" stroke-width="1.5"/>
+  <line x1="150" y1="20" x2="218.9" y2="167.9" stroke="#1f2933" stroke-width="1.5"/>
+  <line x1="150" y1="110" x2="81.1" y2="167.9" stroke="#b03a2e" stroke-width="1.5"/>
+  <line x1="150" y1="110" x2="218.9" y2="167.9" stroke="#b03a2e" stroke-width="1.5"/>
+  <path d="M81.1 167.9 A90 90 0 0 0 218.9 167.9" fill="none" stroke="#2f5d8a" stroke-width="3"/>
+  <g font-size="14" fill="#1f2933">
+    <text x="145" y="14">C</text>
+    <text x="62" y="182">A</text>
+    <text x="222" y="182">B</text>
+    <text x="144" y="104">O</text>
+    <text x="138" y="52" fill="#1f2933" font-size="12">50°</text>
+    <text x="137" y="150" fill="#b03a2e" font-size="12">100°</text>
+    <text x="130" y="210" fill="#2f5d8a">弧 AB = 100°</text>
+  </g>
+</svg>
+<p>圖中 $A,B,C$ 在圓 $O$ 上，$C$ 點在優弧上，弧 $\overset{\frown}{AB}$ 的度數 $=\angle AOB=100^\circ$，而圓周角 $\angle ACB=50^\circ$，剛好是一半。（坐標：$O(150,110)$、$r=90$，$A$ 在 $220^\circ$、$B$ 在 $320^\circ$ 方向，所以 $\angle AOB=100^\circ$。）</p>
+
+<div class="box thm">
+  <span class="label">定理　圓周角定理</span>
+  <ul>
+    <li>(1) <strong>圓周角 = 所對弧度數的一半 = 同弧所對圓心角的一半。</strong>即 $\angle ACB=\tfrac12\angle AOB=\tfrac12\overset{\frown}{AB}$。</li>
+    <li>(2) <strong>同弧（或等弧）所對的圓周角相等。</strong></li>
+    <li>(3) <strong>半圓所對的圓周角是直角</strong>（$90^\circ$）；反之，直角三角形斜邊的中點是外心，斜邊是外接圓的直徑。</li>
+    <li>(4) 圓周角與它所對的弧：弧越大，圓周角越大；等弧對等圓周角，反之亦然。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 為什麼圓周角是圓心角的一半？（三種位置都要看）</span>
+  設圓周角 $\angle ACB$，圓心 $O$，連 $\overline{OC}$。證明分三種情形，核心都是<strong>「等腰三角形 + 外角定理」</strong>。<br>
+  <strong>情形一：圓心 $O$ 在 $\angle ACB$ 的一邊上</strong>（例如 $\overline{CB}$ 是直徑）。$\triangle OAC$ 中 $\overline{OA}=\overline{OC}$，所以 $\angle A=\angle C$。$\angle AOB$ 是 $\triangle OAC$ 的外角，等於兩個不相鄰內角之和：$\angle AOB=\angle A+\angle C=2\angle C$，所以 $\angle C=\tfrac12\angle AOB$。<br>
+  <strong>情形二：圓心 $O$ 在 $\angle ACB$ 的內部。</strong>作直徑 $\overline{CD}$，把 $\angle ACB$ 分成 $\angle ACD$ 與 $\angle DCB$，兩個角都符合情形一：$\angle ACD=\tfrac12\angle AOD$，$\angle DCB=\tfrac12\angle DOB$，相加得 $\angle ACB=\tfrac12(\angle AOD+\angle DOB)=\tfrac12\angle AOB$。<br>
+  <strong>情形三：圓心 $O$ 在 $\angle ACB$ 的外部。</strong>同樣作直徑 $\overline{CD}$，用「大角減小角」：$\angle ACB=\angle DCB-\angle DCA=\tfrac12\angle DOB-\tfrac12\angle DOA=\tfrac12\angle AOB$。<br>
+  三種情形都得到 $\angle ACB=\tfrac12\angle AOB$。<br>
+  <strong>由此得 (2)：</strong>同一段弧只有一個圓心角，所以它所對的所有圓周角都等於「圓心角的一半」，彼此相等。<br>
+  <strong>由此得 (3)：</strong>半圓所對圓心角是 $180^\circ$（直徑），所以圓周角是 $90^\circ$。
+</div>
+
+<svg width="300" height="190" viewBox="0 0 300 190" role="img" aria-label="圓 O，AB 為直徑，C 在圓上，角 ACB 為直角，角 CAB 為 30 度，角 ABC 為 60 度">
+  <circle cx="150" cy="110" r="90" fill="none" stroke="#1f2933" stroke-width="2"/>
+  <line x1="60" y1="110" x2="240" y2="110" stroke="#2f5d8a" stroke-width="2"/>
+  <line x1="60" y1="110" x2="195" y2="32.1" stroke="#1f2933" stroke-width="1.5"/>
+  <line x1="240" y1="110" x2="195" y2="32.1" stroke="#1f2933" stroke-width="1.5"/>
+  <path d="M184.6 38.1 L190.6 48.9 L201 42.5" fill="none" stroke="#b03a2e"/>
+  <g font-size="14" fill="#1f2933">
+    <text x="42" y="128">A</text>
+    <text x="244" y="128">B</text>
+    <text x="196" y="26">C</text>
+    <text x="144" y="128">O</text>
+    <text x="92" y="105" font-size="12">30°</text>
+    <text x="206" y="105" font-size="12">60°</text>
+  </g>
+</svg>
+<p>此圖 $A(60,110)$、$B(240,110)$、$O(150,110)$，$r=90$；$C$ 在 $60^\circ$ 方向，$C(195,32.1)$，弧 $\overset{\frown}{BC}=60^\circ$，所以 $\angle CAB=30^\circ$，弧 $\overset{\frown}{AC}=120^\circ$，$\angle ABC=60^\circ$，$\angle ACB=90^\circ$。</p>
+
+<div class="box ex">
+  <span class="label">例題 8　基本的圓周角與圓心角</span>
+  圓 $O$ 上有 $A,B,C$ 三點，$\angle AOB=80^\circ$。(1) 若 $C$ 在優弧 $\overset{\frown}{AB}$ 上，求 $\angle ACB$；(2) 若 $C$ 在劣弧 $\overset{\frown}{AB}$ 上，求 $\angle ACB$；(3) 若 $\angle ACB=35^\circ$（$C$ 在優弧上），求 $\angle AOB$ 與優弧 $\overset{\frown}{AB}$ 的度數。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>圓周角看的是「它所對的弧」。先找這個角夾住哪一段弧（不含頂點），再取一半。<br>
+    (1) $C$ 在優弧上，所對的是劣弧 $\overset{\frown}{AB}=80^\circ$，$\angle ACB=\tfrac12\times80^\circ=40^\circ$。<br>
+    (2) $C$ 在劣弧上，所對的是<strong>優弧</strong>，度數 $360^\circ-80^\circ=280^\circ$，$\angle ACB=\tfrac12\times280^\circ=140^\circ$。<br>
+    （檢查：$40^\circ+140^\circ=180^\circ$，這兩個角正是圓內接四邊形的對角，之後會再看到。）<br>
+    (3) 所對劣弧 $=2\times35^\circ=70^\circ$，所以 $\angle AOB=70^\circ$；優弧 $=360^\circ-70^\circ=290^\circ$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9　半圓的圓周角</span>
+  圓 $O$ 的直徑為 $\overline{AB}$，$C$ 為圓上異於 $A,B$ 的一點。(1) 若 $\angle CAB=35^\circ$，求 $\angle ABC$；(2) 若 $\overline{AC}=6$，$\overline{BC}=8$，求圓的半徑；(3) 若 $\overline{AB}=10$，$\overline{AC}=6$，求 $\triangle ABC$ 的面積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到「直徑」就想到「半圓所對的圓周角是 $90^\circ$」，立即得到直角三角形。<br>
+    (1) $\angle ACB=90^\circ$，所以 $\angle ABC=180^\circ-90^\circ-35^\circ=55^\circ$。<br>
+    (2) $\triangle ABC$ 中 $\angle C=90^\circ$，$\overline{AB}=\sqrt{6^2+8^2}=10$ 是直徑，半徑 $=5$。<br>
+    (3) $\angle C=90^\circ$，$\overline{BC}=\sqrt{10^2-6^2}=8$，面積 $=\tfrac12\times6\times8=24$。<br>
+    <strong>延伸結論：</strong>(2) 告訴我們「直角三角形的外接圓半徑 = 斜邊的一半」，所以斜邊上的中線 $=$ 斜邊的一半。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10　用弧的比例求三個圓周角</span>
+  $\triangle ABC$ 內接於圓，三段弧 $\overset{\frown}{AB}:\overset{\frown}{BC}:\overset{\frown}{CA}=2:3:4$（每一段都是不含第三個頂點的那段弧）。求 $\angle A,\angle B,\angle C$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>三段弧合起來是整個圓周 $360^\circ$，先按比例分配度數，再取一半。<br>
+    比例總和 $2+3+4=9$，每一份是 $360^\circ\div9=40^\circ$。所以 $\overset{\frown}{AB}=80^\circ$、$\overset{\frown}{BC}=120^\circ$、$\overset{\frown}{CA}=160^\circ$。<br>
+    $\angle C$ 所對的是 $\overset{\frown}{AB}$：$\angle C=40^\circ$；$\angle A$ 所對的是 $\overset{\frown}{BC}$：$\angle A=60^\circ$；$\angle B$ 所對的是 $\overset{\frown}{CA}$：$\angle B=80^\circ$。<br>
+    <strong>驗算：</strong>$40^\circ+60^\circ+80^\circ=180^\circ$ ✓（三角形內角和）。<br>
+    <strong>規律：</strong>圓內接三角形三個內角之比等於三段對弧之比，也是 $2:3:4$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11　同弧的圓周角相等</span>
+  圓上四點 $A,B,C,D$ 依序排列，弦 $\overline{AC}$ 與 $\overline{BD}$ 交於 $P$。已知 $\angle ABD=32^\circ$，$\angle CAB=48^\circ$。求 $\angle ACD$、$\angle BPC$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先找出相同的弧。$\angle ABD$ 與 $\angle ACD$ 都在 $B$、$C$ 這兩個頂點看同一段弧 $\overset{\frown}{AD}$（兩頂點在弦 $\overline{AD}$ 的同一側），所以相等。<br>
+    $\angle ACD=\angle ABD=32^\circ$。<br>
+    $\angle BPC$ 是 $\triangle ABP$ 的外角（$P$ 在 $\overline{AC}$ 上，$\angle BPC$ 與 $\angle APB$ 互補）：$\angle BPC=\angle PAB+\angle ABP=48^\circ+32^\circ=80^\circ$。<br>
+    <strong>驗算：</strong>$\angle BPC$ 是圓內角，等於 $\tfrac12(\overset{\frown}{BC}+\overset{\frown}{AD})$。這裡 $\overset{\frown}{AD}=2\times32^\circ=64^\circ$，$\overset{\frown}{BC}=2\times48^\circ=96^\circ$（$\angle CAB$ 對弧 $BC$，所以 $\overset{\frown}{BC}=2\angle CAB=96^\circ$），所以 $\tfrac12(96^\circ+64^\circ)=80^\circ$ ✓。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（圓周角）</span>
+  <ul>
+    <li><strong>錯：</strong>「圓周角等於圓心角」或「圓心角是圓周角的一半」。<strong>錯在</strong>倍數方向反了。<strong>正確：</strong>同弧時 圓心角 $=2\times$ 圓周角。</li>
+    <li><strong>錯：</strong>不分頂點在優弧或劣弧，一律取 $\tfrac12\angle AOB$。<strong>錯在</strong>頂點在劣弧上時，所對的是優弧。<strong>正確：</strong>先判斷所對弧是哪一段（例題 8 的 (2)，答案是 $140^\circ$ 而非 $40^\circ$）。</li>
+    <li><strong>錯：</strong>「兩個圓周角相等，它們一定對同一段弧」。<strong>錯在</strong>等弧（同圓中度數相等的不同弧）也對等圓周角；反過來，同弧的圓周角必須在<strong>同一側</strong>才相等，兩側的圓周角互補。</li>
+  </ul>
+</div>
+
+<h2>五、圓內接四邊形</h2>
+<p>四個頂點都在同一個圓上的四邊形，稱為<strong>圓內接四邊形</strong>（這個圓叫四邊形的外接圓）。四個角都是圓周角，每個角都對著一段弧，而四段弧合起來剛好是整個圓周 $360^\circ$。把這件事翻譯成角度，就得到非常好用的結論。</p>
+
+<svg width="300" height="215" viewBox="0 0 300 215" role="img" aria-label="圓內接四邊形 ABCD，角 A 95 度、角 B 85 度、角 C 85 度、角 D 95 度，對角互補">
+  <circle cx="150" cy="110" r="90" fill="none" stroke="#1f2933" stroke-width="2"/>
+  <polygon points="134.4,21.4 61.4,125.6 180.8,194.6 234.6,79.2" fill="none" stroke="#2f5d8a" stroke-width="2"/>
+  <g font-size="14" fill="#1f2933">
+    <text x="130" y="14">A</text>
+    <text x="42" y="132">B</text>
+    <text x="178" y="210">C</text>
+    <text x="240" y="76">D</text>
+    <text x="128" y="46" font-size="12" fill="#b03a2e">95°</text>
+    <text x="72" y="122" font-size="12" fill="#b03a2e">85°</text>
+    <text x="160" y="184" font-size="12" fill="#b03a2e">85°</text>
+    <text x="200" y="84" font-size="12" fill="#b03a2e">95°</text>
+  </g>
+</svg>
+<p>圖中 $A,B,C,D$ 分別在圓 $O$ 的 $100^\circ,190^\circ,290^\circ,20^\circ$ 方向（$O(150,110)$，$r=90$），四段弧 $\overset{\frown}{AB}=90^\circ$、$\overset{\frown}{BC}=100^\circ$、$\overset{\frown}{CD}=90^\circ$、$\overset{\frown}{DA}=80^\circ$，總和 $360^\circ$。$\angle A$ 所對的弧是 $\overset{\frown}{BCD}=100^\circ+90^\circ=190^\circ$，所以 $\angle A=95^\circ$；$\angle C$ 所對的弧是 $\overset{\frown}{DAB}=80^\circ+90^\circ=170^\circ$，所以 $\angle C=85^\circ$。$95^\circ+85^\circ=180^\circ$。</p>
+
+<div class="box thm">
+  <span class="label">定理　圓內接四邊形的性質</span>
+  圓內接四邊形 $ABCD$：
+  <ul>
+    <li>(1) <strong>對角互補</strong>：$\angle A+\angle C=180^\circ$，$\angle B+\angle D=180^\circ$。</li>
+    <li>(2) <strong>外角等於內對角</strong>：延長 $\overline{BC}$ 到 $E$，則 $\angle DCE=\angle A$。</li>
+    <li>(3) <strong>逆定理</strong>：若四邊形有一組對角互補（或一個外角等於內對角），則它的四個頂點共圓。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 為什麼對角互補？</span>
+  $\angle A$ 是圓周角，所對的弧是 $\overset{\frown}{BCD}$，所以 $\angle A=\tfrac12\overset{\frown}{BCD}$。$\angle C$ 所對的弧是 $\overset{\frown}{DAB}$，所以 $\angle C=\tfrac12\overset{\frown}{DAB}$。這兩段弧<strong>剛好合成整個圓</strong>（$\overset{\frown}{BCD}$ 與 $\overset{\frown}{DAB}$ 都以 $B,D$ 為端點，一段走 $C$ 那邊，一段走 $A$ 那邊）：<br>
+  $$\angle A+\angle C=\tfrac12(\overset{\frown}{BCD}+\overset{\frown}{DAB})=\tfrac12\times360^\circ=180^\circ.$$
+  <strong>外角：</strong>$\angle DCE=180^\circ-\angle BCD=180^\circ-\angle C$，而 $\angle A=180^\circ-\angle C$，所以 $\angle DCE=\angle A$。<br>
+  <strong>逆定理的直覺：</strong>過 $A,B,D$ 三點作圓（三點必共圓）。若 $C$ 在圓內或圓外，$\angle C$ 都會比 $180^\circ-\angle A$ 大或小，只有 $C$ 剛好在圓上時才互補。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12　用對角互補求角度</span>
+  四邊形 $ABCD$ 內接於圓，$\angle A=110^\circ$，$\angle B=85^\circ$。求 $\angle C$、$\angle D$，並求 $\overset{\frown}{BCD}$ 與 $\overset{\frown}{CDA}$ 的度數。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到「內接四邊形」，就想到「對角互補」。<br>
+    $\angle C=180^\circ-\angle A=70^\circ$；$\angle D=180^\circ-\angle B=95^\circ$。<br>
+    <strong>驗算：</strong>四邊形內角和 $110^\circ+85^\circ+70^\circ+95^\circ=360^\circ$ ✓。<br>
+    $\angle A$ 對弧 $\overset{\frown}{BCD}$，所以 $\overset{\frown}{BCD}=2\times110^\circ=220^\circ$；$\angle B$ 對弧 $\overset{\frown}{CDA}$，所以 $\overset{\frown}{CDA}=2\times85^\circ=170^\circ$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13　含未知數與外角</span>
+  圓內接四邊形 $ABCD$ 中，$\angle A=(2x+10)^\circ$，$\angle C=(3x-5)^\circ$。(1) 求 $x$ 與 $\angle A$、$\angle C$。(2) 延長 $\overline{BC}$ 至 $E$，求 $\angle DCE$。(3) 若 $\angle ABC=100^\circ$，求 $\angle ADC$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>$\angle A$、$\angle C$ 是對角，互補，列方程。<br>
+    (1) $(2x+10)+(3x-5)=180\Rightarrow5x+5=180\Rightarrow x=35$。$\angle A=2\times35+10=80^\circ$，$\angle C=3\times35-5=100^\circ$。<br>
+    (2) 外角等於內對角：$\angle DCE=\angle A=80^\circ$。（檢查：$180^\circ-\angle C=80^\circ$ ✓）<br>
+    (3) $\angle ABC$ 與 $\angle ADC$ 是另一組對角，$\angle ADC=180^\circ-100^\circ=80^\circ$。<br>
+    <strong>檢查：</strong>$80+100+100+80=360$ ✓。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（內接四邊形）</span>
+  <ul>
+    <li><strong>錯：</strong>「圓內接四邊形相鄰的角互補」。<strong>錯在</strong>互補的是<strong>對角</strong>。<strong>正確：</strong>$\angle A+\angle C=180^\circ$，不是 $\angle A+\angle B$。</li>
+    <li><strong>錯：</strong>「任何四邊形都有外接圓」。<strong>正確：</strong>只有對角互補的四邊形才能內接於圓。例如<strong>平行四邊形</strong>對角相等，要互補就必須都是 $90^\circ$，所以只有<strong>矩形</strong>（含正方形）能內接於圓；菱形（非正方形）、一般平行四邊形不行。</li>
+  </ul>
+</div>
+
+<h2>六、切線與切線長</h2>
+<p>前面談的是穿過圓的直線（弦所在的直線，稱為<strong>割線</strong>）。如果把割線慢慢平移，使它與圓的兩個交點越靠越近，最後合成一個點，這條只碰到圓一次的直線就是<strong>切線</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義　切線、切點、切線段</span>
+  <ul>
+    <li>與圓<strong>恰有一個交點</strong>的直線稱為圓的<strong>切線</strong>，那個交點稱為<strong>切點</strong>。</li>
+    <li>從圓外一點 $P$ 作圓的切線，切點為 $T$，則線段 $\overline{PT}$ 的長稱為<strong>切線長</strong>（切線段）。從圓外一點可以作<strong>兩條</strong>切線。</li>
+    <li>圓與三角形三邊都相切時，這個圓稱為三角形的<strong>內切圓</strong>，圓心稱為<strong>內心</strong>；圓與四邊形四邊都相切時，稱為<strong>外切四邊形</strong>（四邊形外切於圓）。</li>
+  </ul>
+</div>
+
+<div class="box thm">
+  <span class="label">定理　切線的性質</span>
+  <ul>
+    <li>(1) <strong>切線垂直於過切點的半徑</strong>：若直線 $L$ 切圓 $O$ 於 $T$，則 $\overline{OT}\perp L$。反之，過半徑外端且垂直於半徑的直線是切線。</li>
+    <li>(2) <strong>圓外一點 $P$ 的兩條切線長相等</strong>：$\overline{PA}=\overline{PB}$，且 $\overline{OP}$ 平分 $\angle APB$ 與 $\angle AOB$，並垂直平分 $\overline{AB}$。</li>
+    <li>(3) <strong>切線段計算</strong>：$\overline{PT}^2=\overline{OP}^2-r^2$（畢氏定理）。</li>
+    <li>(4) <strong>外切四邊形的對邊和相等</strong>：$\overline{AB}+\overline{CD}=\overline{BC}+\overline{DA}$。</li>
+    <li>(5) <strong>直角三角形的內切圓半徑</strong>：兩股 $a,b$、斜邊 $c$，$r=\dfrac{a+b-c}{2}$。一般三角形 $r=\dfrac{2\times\text{面積}}{\text{周長}}$。</li>
+  </ul>
+</div>
+
+<svg width="260" height="220" viewBox="0 0 260 220" role="img" aria-label="圓 O 半徑 3，圓外一點 P，OP 長 5，兩切線 PT 與 PT' 長 4，切線垂直半徑">
+  <circle cx="100" cy="110" r="60" fill="none" stroke="#1f2933" stroke-width="2"/>
+  <line x1="200" y1="110" x2="136" y2="62" stroke="#b03a2e" stroke-width="2"/>
+  <line x1="200" y1="110" x2="136" y2="158" stroke="#b03a2e" stroke-width="2"/>
+  <line x1="100" y1="110" x2="136" y2="62" stroke="#2f5d8a" stroke-width="1.5"/>
+  <line x1="100" y1="110" x2="136" y2="158" stroke="#2f5d8a" stroke-width="1.5"/>
+  <line x1="100" y1="110" x2="200" y2="110" stroke="#1f2933" stroke-width="1" stroke-dasharray="5 4"/>
+  <g font-size="14" fill="#1f2933">
+    <text x="90" y="104">O</text>
+    <text x="204" y="114">P</text>
+    <text x="138" y="56">T</text>
+    <text x="138" y="174">T'</text>
+    <text x="104" y="84" fill="#2f5d8a" font-size="12">3</text>
+    <text x="178" y="80" fill="#b03a2e" font-size="12">4</text>
+    <text x="146" y="104" font-size="12">5</text>
+  </g>
+</svg>
+<p>此圖比例 1 單位 $=20$ 像素：$O(100,110)$，$r=60\div20=3$；$P(200,110)$，$\overline{OP}=5$；切點 $T(136,62)$、$T'(136,158)$。$\overrightarrow{TO}=(-36,48)$、$\overrightarrow{TP}=(64,48)$，內積 $-36\times64+48\times48=0$，所以 $\overline{OT}\perp\overline{PT}$；$\overline{PT}=\sqrt{64^2+48^2}\div20=80\div20=4$。</p>
+
+<div class="box why">
+  <span class="label">🔍 為什麼切線垂直半徑？為什麼切線長相等？</span>
+  <strong>(1) 切線垂直半徑（反證法）：</strong>設直線 $L$ 切圓於 $T$，若 $\overline{OT}$ 不垂直 $L$，作 $\overline{OH}\perp L$（$H\ne T$）。垂線段最短，所以 $\overline{OH}\lt\overline{OT}=r$，表示 $H$ 在圓內。通過圓內一點的直線必與圓有兩個交點，與「切線只有一個交點」矛盾。所以 $\overline{OT}\perp L$。<br>
+  <strong>(2) 切線長相等：</strong>連 $\overline{OA},\overline{OB},\overline{OP}$。由 (1)，$\angle OAP=\angle OBP=90^\circ$；$\overline{OA}=\overline{OB}=r$，$\overline{OP}$ 是公共邊。依 <strong>RHS 全等</strong>，$\triangle OAP\cong\triangle OBP$，所以 $\overline{PA}=\overline{PB}$，$\angle APO=\angle BPO$，$\angle AOP=\angle BOP$。<br>
+  <strong>(4) 外切四邊形：</strong>四邊形四邊分別切圓於 $E,F,G,H$。同一頂點出發的兩條切線段相等，記頂點 $A$ 的切線段為 $a$、$B$ 為 $b$、$C$ 為 $c$、$D$ 為 $d$，則 $AB=a+b$，$CD=c+d$，$BC=b+c$，$DA=d+a$。於是 $AB+CD=a+b+c+d=BC+DA$。<br>
+  <strong>(5) 直角三角形內切圓：</strong>設 $\angle C=90^\circ$，內切圓 $I$ 與 $\overline{BC},\overline{CA}$ 切於 $E,D$。$\overline{IE}\perp\overline{BC}$，$\overline{ID}\perp\overline{CA}$，$\angle C=90^\circ$，$\overline{ID}=\overline{IE}=r$，所以 $CDIE$ 是正方形，$\overline{CD}=\overline{CE}=r$。由切線長相等：$\overline{AC}-r$ 與 $\overline{BC}-r$ 是頂點 $A$、$B$ 的切線段，兩者相加等於斜邊：$(b-r)+(a-r)=c$，所以 $r=\dfrac{a+b-c}2$。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14　切線長的計算</span>
+  圓 $O$ 半徑為 $3$，$P$ 是圓外一點，$\overline{OP}=5$，$\overline{PT}$ 切圓於 $T$。(1) 求切線長 $\overline{PT}$；(2) 若 $\overline{OP}=13$、半徑為 $5$，求切線長；(3) 若 $\overline{PT}=15$、$\overline{OP}=17$，求半徑。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到「切線」，立刻想到「連切點的半徑，造出直角」：$\angle OTP=90^\circ$，$\overline{OP}$ 是斜邊。<br>
+    (1) $\overline{PT}=\sqrt{5^2-3^2}=4$（$3\text{-}4\text{-}5$）。<br>
+    (2) $\overline{PT}=\sqrt{13^2-5^2}=\sqrt{144}=12$（$5\text{-}12\text{-}13$）。<br>
+    (3) $r=\sqrt{17^2-15^2}=\sqrt{289-225}=\sqrt{64}=8$（$8\text{-}15\text{-}17$）。<br>
+    <strong>注意：</strong>斜邊是 $\overline{OP}$（圓心到圓外點），不是切線長。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15　兩切線與夾角</span>
+  從圓外一點 $P$ 作圓 $O$ 的兩切線，切點為 $A,B$，$\angle APB=60^\circ$，$\overline{PA}=6$。求：(1) $\overline{AB}$；(2) $\angle AOB$；(3) 圓的半徑 $r$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>兩條切線段 $\overline{PA}=\overline{PB}$，所以 $\triangle PAB$ 是等腰三角形。<br>
+    (1) 頂角 $\angle P=60^\circ$ 的等腰三角形，兩底角各 $60^\circ$，是正三角形，$\overline{AB}=\overline{PA}=6$。<br>
+    (2) 四邊形 $OAPB$ 中 $\angle OAP=\angle OBP=90^\circ$，內角和 $360^\circ$，所以 $\angle AOB=360^\circ-90^\circ-90^\circ-60^\circ=120^\circ$。（所以「兩切線夾角 + 兩切點圓心角 $=180^\circ$」。）<br>
+    (3) $\overline{OP}$ 平分 $\angle APB$，$\angle APO=30^\circ$。在直角 $\triangle OAP$ 中，$\tan30^\circ=\dfrac{r}{6}$，$r=6\times\dfrac{1}{\sqrt3}=2\sqrt3$。（也可用 $30^\circ\text{-}60^\circ\text{-}90^\circ$ 邊長比 $1:\sqrt3:2$：$\overline{OA}:\overline{PA}=1:\sqrt3$，所以 $r=\tfrac{6}{\sqrt3}=2\sqrt3$。）<br>
+    <strong>驗算：</strong>$\overline{OP}=2r=4\sqrt3$，$\overline{OP}^2-r^2=48-12=36=6^2$ ✓。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 16　外切四邊形</span>
+  四邊形 $ABCD$ 外切於一圓，$\overline{AB}=9$、$\overline{BC}=8$、$\overline{CD}=7$。求 $\overline{DA}$ 與四邊形的周長。若另有一個四邊形 $EFGH$ 外切於圓，$\overline{EF}+\overline{GH}=21$，周長是多少？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>外切四邊形的對邊和相等：$\overline{AB}+\overline{CD}=\overline{BC}+\overline{DA}$。<br>
+    $9+7=8+\overline{DA}\Rightarrow\overline{DA}=8$。周長 $=9+8+7+8=32$（也等於 $2\times(9+7)=32$）。<br>
+    $EFGH$：$\overline{EF}+\overline{GH}=21$，另一組對邊和也是 $21$，周長 $=21+21=42$。<br>
+    <strong>重點：</strong>周長 $=$ 任何一組對邊和 $\times2$。
+  </div></details>
+</div>
+
+<svg width="220" height="195" viewBox="0 0 220 195" role="img" aria-label="直角三角形 ABC，C 為直角，AC 為 8，BC 為 6，AB 為 10，內切圓半徑為 2，切點 D、E、F">
+  <polygon points="60,40 60,160 150,160" fill="none" stroke="#1f2933" stroke-width="2"/>
+  <circle cx="90" cy="130" r="30" fill="none" stroke="#2f5d8a" stroke-width="2"/>
+  <path d="M60 148 L72 148 L72 160" fill="none" stroke="#1f2933"/>
+  <circle cx="60" cy="130" r="3" fill="#b03a2e"/>
+  <circle cx="90" cy="160" r="3" fill="#b03a2e"/>
+  <circle cx="114" cy="112" r="3" fill="#b03a2e"/>
+  <circle cx="90" cy="130" r="2" fill="#2f5d8a"/>
+  <g font-size="14" fill="#1f2933">
+    <text x="46" y="38">A</text>
+    <text x="44" y="172">C</text>
+    <text x="152" y="176">B</text>
+    <text x="42" y="134" fill="#b03a2e">E</text>
+    <text x="86" y="176" fill="#b03a2e">D</text>
+    <text x="118" y="110" fill="#b03a2e">F</text>
+    <text x="94" y="127" fill="#2f5d8a" font-size="12">I</text>
+    <text x="36" y="90" font-size="12">8</text>
+    <text x="104" y="176" font-size="12">6</text>
+    <text x="112" y="76" font-size="12">10</text>
+  </g>
+</svg>
+<p>此圖比例 1 單位 $=15$ 像素：$A(60,40)$、$C(60,160)$、$B(150,160)$，所以 $\overline{AC}=120\div15=8$，$\overline{BC}=90\div15=6$，$\overline{AB}=150\div15=10$。內心 $I(90,130)$，半徑 $30\div15=2$，三個切點 $E(60,130)$、$D(90,160)$、$F(114,112)$。</p>
+
+<div class="box ex">
+  <span class="label">例題 17　三角形的內切圓</span>
+  (1) $\triangle ABC$ 中，$\overline{AB}=7$、$\overline{BC}=8$、$\overline{CA}=9$，內切圓切 $\overline{AB},\overline{BC},\overline{CA}$ 於 $F,D,E$，求 $\overline{AF}$、$\overline{BD}$、$\overline{CE}$。(2) 直角三角形兩股 $6$ 與 $8$，求內切圓半徑與切線段長。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>從同一頂點出發的兩條切線段相等，設 $\overline{AF}=\overline{AE}=x$，$\overline{BF}=\overline{BD}=y$，$\overline{CD}=\overline{CE}=z$。<br>
+    (1) 列式：$x+y=\overline{AB}=7$，$y+z=\overline{BC}=8$，$z+x=\overline{CA}=9$。三式相加 $2(x+y+z)=24$，$x+y+z=12$。所以 $x=12-8=4$，$y=12-9=3$，$z=12-7=5$。即 $\overline{AF}=4$、$\overline{BD}=3$、$\overline{CE}=5$。<br>
+    <strong>驗算：</strong>$4+3=7$ ✓，$3+5=8$ ✓，$5+4=9$ ✓。<br>
+    (2) 斜邊 $=\sqrt{6^2+8^2}=10$，$r=\dfrac{6+8-10}{2}=2$。切線段：直角頂點 $C$ 的切線段為 $r=2$；$A$（接 $\overline{AC}=8$）的切線段 $8-2=6$；$B$ 的切線段 $6-2=4$；斜邊 $=6+4=10$ ✓。（對應上圖。）<br>
+    <strong>面積驗算：</strong>$r=\dfrac{2S}{\text{周長}}=\dfrac{2\times24}{24}=2$ ✓。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（切線）</span>
+  <ul>
+    <li><strong>錯：</strong>算切線長時用 $\sqrt{r^2+\overline{OP}^2}$。<strong>錯在</strong>以為 $\overline{OP}$ 是股。<strong>正確：</strong>$\overline{OP}$ 是斜邊，$\overline{PT}=\sqrt{\overline{OP}^2-r^2}$。</li>
+    <li><strong>錯：</strong>內切圓切線段只用「從頂點到切點」時忘記每個頂點有<strong>兩條</strong>切線段，且相等。<strong>正確：</strong>設未知數列方程組，如例題 17。</li>
+    <li><strong>錯：</strong>「外切四邊形對角互補」。<strong>錯在</strong>混淆內接與外切。<strong>正確：</strong>內接四邊形 → 對角互補；外切四邊形 → 對邊和相等。</li>
+  </ul>
+</div>
+
+<h2>七、弦切角、圓內角與圓外角</h2>
+<p>到目前為止，我們看過圓心角（頂點在圓心）、圓周角（頂點在圓上）。頂點還可以放在其他位置：在圓上但一邊是切線（弦切角）、在圓內（兩弦相交）、在圓外（兩割線或兩切線）。奇妙的是，它們的角度都是「所夾弧的度數」的簡單組合。</p>
+
+<div class="box def">
+  <span class="label">定義　弦切角</span>
+  頂點在圓上，一邊是<strong>切線</strong>、另一邊是<strong>弦</strong>的角，稱為<strong>弦切角</strong>。弦切角所對的弧，是夾在角的兩邊之內的那一段弧。
+</div>
+
+<svg width="300" height="215" viewBox="0 0 300 215" role="img" aria-label="圓 O，T 為切點，切線水平，弦 TA 與切線夾角為 60 度，所夾弧 TA 為 120 度，C 在圓上，圓周角 TCA 為 60 度">
+  <circle cx="150" cy="110" r="80" fill="none" stroke="#1f2933" stroke-width="2"/>
+  <line x1="50" y1="190" x2="260" y2="190" stroke="#1f2933" stroke-width="1.5"/>
+  <line x1="150" y1="190" x2="219.3" y2="70" stroke="#b03a2e" stroke-width="2"/>
+  <line x1="80.7" y1="70" x2="150" y2="190" stroke="#2f5d8a" stroke-width="1.5"/>
+  <line x1="80.7" y1="70" x2="219.3" y2="70" stroke="#2f5d8a" stroke-width="1.5"/>
+  <path d="M150 190 A80 80 0 0 0 219.3 70" fill="none" stroke="#b03a2e" stroke-width="3"/>
+  <g font-size="14" fill="#1f2933">
+    <text x="144" y="208">T</text>
+    <text x="224" y="68">A</text>
+    <text x="62" y="68">C</text>
+    <text x="244" y="206">Q</text>
+    <text x="172" y="178" font-size="12" fill="#b03a2e">60°</text>
+    <text x="226" y="140" font-size="12" fill="#b03a2e">弧 TA = 120°</text>
+    <text x="96" y="86" font-size="12" fill="#2f5d8a">60°</text>
+  </g>
+</svg>
+<p>此圖 $O(150,110)$，$r=80$，$T(150,190)$ 在 $270^\circ$ 方向，切線水平；$A$ 在 $30^\circ$ 方向 $(219.3,70)$；弧 $\overset{\frown}{TA}$（逆時針從 $270^\circ$ 到 $390^\circ$）$=120^\circ$。弦 $\overline{TA}$ 與切線射線 $\overrightarrow{TQ}$ 的夾角：$\overrightarrow{TA}=(69.3,-120)$，與水平夾角 $\arctan(120/69.3)=60^\circ$ ✓，剛好是弧的一半。$C$ 在 $150^\circ$ 方向，圓周角 $\angle TCA=60^\circ$。</p>
+
+<div class="box thm">
+  <span class="label">定理　弦切角、圓內角、圓外角</span>
+  <ul>
+    <li><strong>弦切角</strong> $=\tfrac12\times$ 所夾的弧 $=$ 同弧所對的圓周角。</li>
+    <li><strong>圓內角</strong>（兩弦 $\overline{AB},\overline{CD}$ 交於圓內 $P$）：$\angle APC=\tfrac12(\overset{\frown}{AC}+\overset{\frown}{BD})$，即「所夾的兩段弧（本角與對頂角各一段）之和的一半」。</li>
+    <li><strong>圓外角</strong>（兩割線／一切線一割線／兩切線，交於圓外 $P$）：$\angle P=\tfrac12(\text{遠弧}-\text{近弧})$，即「所夾兩弧之差的一半」。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 為什麼是這些公式？</span>
+  <strong>弦切角：</strong>設切線 $\overrightarrow{TQ}$、弦 $\overline{TA}$，作直徑 $\overline{TD}$，連 $\overline{AD}$。切線垂直半徑，$\angle QTD=90^\circ$，所以 $\angle QTA+\angle ATD=90^\circ$。又 $\angle TAD=90^\circ$（半圓的圓周角），所以 $\angle ATD+\angle ADT=90^\circ$。比較兩式 $\angle QTA=\angle ADT$。而 $\angle ADT$ 是弧 $\overset{\frown}{TA}$ 所對的圓周角，等於 $\tfrac12\overset{\frown}{TA}$。<br>
+  <strong>圓內角：</strong>連 $\overline{BC}$。$\angle APC$ 是 $\triangle PBC$ 在 $P$ 的外角（$A,P,B$ 共線），所以 $\angle APC=\angle PBC+\angle PCB=\angle ABC+\angle DCB=\tfrac12\overset{\frown}{AC}+\tfrac12\overset{\frown}{DB}$。<br>
+  <strong>圓外角：</strong>設割線 $P\!-\!B\!-\!A$ 與 $P\!-\!D\!-\!C$（$B,D$ 較近，$A,C$ 較遠），連 $\overline{AD}$。$\angle ADC$ 是 $\triangle PAD$ 在 $D$ 的外角：$\angle ADC=\angle P+\angle PAD$，所以 $\angle P=\angle ADC-\angle BAD=\tfrac12\overset{\frown}{AC}-\tfrac12\overset{\frown}{BD}$（遠弧減近弧的一半）。<br>
+  <strong>統一的想法：</strong>頂點在圓上 $\to$ 看一段弧取一半；在圓內 $\to$ 兩弧<strong>相加</strong>取一半；在圓外 $\to$ 兩弧<strong>相減</strong>取一半；在圓心 $\to$ 弧的度數本身。頂點「往外跑」，式子由加變減。
+</div>
+
+<svg width="300" height="215" viewBox="0 0 300 215" role="img" aria-label="圓 O 的兩弦 AB 與 CD 交於圓內 P，角 APC 等於弧 AC 與弧 BD 之和的一半">
+  <circle cx="150" cy="110" r="90" fill="none" stroke="#1f2933" stroke-width="2"/>
+  <line x1="134.4" y1="21.4" x2="119.2" y2="194.6" stroke="#2f5d8a" stroke-width="2"/>
+  <line x1="234.6" y1="79.2" x2="65.4" y2="140.8" stroke="#2f5d8a" stroke-width="2"/>
+  <path d="M134.4 21.4 A90 90 0 0 1 234.6 79.2" fill="none" stroke="#b03a2e" stroke-width="3" transform="translate(0,0)"/>
+  <path d="M65.4 140.8 A90 90 0 0 0 119.2 194.6" fill="none" stroke="#b03a2e" stroke-width="3"/>
+  <circle cx="125.9" cy="118.8" r="3" fill="#b03a2e"/>
+  <g font-size="14" fill="#1f2933">
+    <text x="130" y="14">A</text>
+    <text x="238" y="76">C</text>
+    <text x="50" y="146">D</text>
+    <text x="114" y="210">B</text>
+    <text x="130" y="134">P</text>
+    <text x="200" y="40" font-size="12" fill="#b03a2e">弧 AC = 80°</text>
+    <text x="52" y="196" font-size="12" fill="#b03a2e">弧 DB = 50°</text>
+  </g>
+</svg>
+<p>此圖 $A,C,D,B$ 分別在 $100^\circ,20^\circ,200^\circ,250^\circ$ 方向（$O(150,110)$，$r=90$）：弧 $\overset{\frown}{AC}=100^\circ-20^\circ=80^\circ$，弧 $\overset{\frown}{DB}=250^\circ-200^\circ=50^\circ$，兩弦交點 $P\approx(125.9,118.8)$，所以 $\angle APC=\tfrac12(80^\circ+50^\circ)=65^\circ$。</p>
+
+<svg width="380" height="220" viewBox="0 0 380 220" role="img" aria-label="圓 O 外一點 P，兩條割線 PBA 與 PDC，角 P 等於遠弧 AC 與近弧 BD 差的一半，此圖角 P 為 36 度">
+  <circle cx="130" cy="110" r="80" fill="none" stroke="#1f2933" stroke-width="2"/>
+  <line x1="330" y1="110" x2="100.8" y2="35.5" stroke="#2f5d8a" stroke-width="2"/>
+  <line x1="330" y1="110" x2="100.8" y2="184.5" stroke="#2f5d8a" stroke-width="2"/>
+  <path d="M100.8 35.5 A80 80 0 0 0 100.8 184.5" fill="none" stroke="#b03a2e" stroke-width="3"/>
+  <path d="M197.4 66.9 A80 80 0 0 1 197.4 153.1" fill="none" stroke="#b03a2e" stroke-width="3"/>
+  <g font-size="14" fill="#1f2933">
+    <text x="334" y="114">P</text>
+    <text x="86" y="30">A</text>
+    <text x="86" y="204">C</text>
+    <text x="200" y="62">B</text>
+    <text x="200" y="168">D</text>
+    <text x="24" y="114" font-size="12" fill="#b03a2e">遠弧 AC</text>
+    <text x="208" y="114" font-size="12" fill="#b03a2e">近弧 BD</text>
+    <text x="262" y="106" font-size="12">36°</text>
+  </g>
+</svg>
+<p>此圖 $O(130,110)$、$r=80$、$P(330,110)$，兩割線各與水平線成 $18^\circ$，所以 $\angle P=36^\circ$；交點 $B(197.4,66.9)$、$A(100.8,35.5)$、$D(197.4,153.1)$、$C(100.8,184.5)$。遠弧 $\overset{\frown}{AC}\approx137.2^\circ$，近弧 $\overset{\frown}{BD}\approx65.2^\circ$，差的一半 $=\tfrac12(137.2^\circ-65.2^\circ)=36^\circ$ ✓。</p>
+
+<div class="box ex">
+  <span class="label">例題 18　弦切角</span>
+  直線 $L$ 切圓 $O$ 於 $T$，$\overline{TA}$ 是弦，弦切角 $\angle QTA=50^\circ$（$Q$ 在切線上）。(1) 求所夾弧 $\overset{\frown}{TA}$ 的度數與圓心角 $\angle TOA$；(2) 若 $C$ 在優弧 $\overset{\frown}{TA}$ 上，求圓周角 $\angle TCA$；(3) 求 $\triangle OTA$ 的 $\angle OTA$、$\angle OAT$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>弦切角 $=\tfrac12\times$ 所夾弧。<br>
+    (1) 弧 $\overset{\frown}{TA}=2\times50^\circ=100^\circ$，圓心角 $\angle TOA=100^\circ$。<br>
+    (2) $C$ 在優弧上，所對的是劣弧 $\overset{\frown}{TA}=100^\circ$，$\angle TCA=50^\circ$（與弦切角相等，同弧所對）。<br>
+    (3) $\triangle OTA$ 為等腰（$\overline{OT}=\overline{OA}$），頂角 $100^\circ$，底角各 $(180^\circ-100^\circ)\div2=40^\circ$。<br>
+    <strong>驗算：</strong>切線垂直半徑，$\angle OTQ=90^\circ$，而 $\angle QTA+\angle OTA=50^\circ+40^\circ=90^\circ$ ✓。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 19　切線與圓周角、圓心角的綜合</span>
+  $\overline{PA}$ 切圓 $O$ 於 $A$，$B$ 在圓上，$\angle PAB=65^\circ$。(1) 求 $\overset{\frown}{AB}$ 的度數；(2) 求 $\angle AOB$；(3) 求 $\angle OAB$；(4) 若 $D$ 在優弧 $\overset{\frown}{AB}$ 上，求 $\angle ADB$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>$\angle PAB$ 是弦切角，所夾的弧是 $\overset{\frown}{AB}$。<br>
+    (1) $\overset{\frown}{AB}=2\times65^\circ=130^\circ$。(2) $\angle AOB=130^\circ$。<br>
+    (3) $\triangle OAB$ 等腰，頂角 $130^\circ$，$\angle OAB=(180^\circ-130^\circ)\div2=25^\circ$。（驗算：$\angle PAB+\angle OAB=65^\circ+25^\circ=90^\circ=\angle PAO$ ✓）<br>
+    (4) $\angle ADB$ 是圓周角，對劣弧 $130^\circ$，所以 $\angle ADB=65^\circ$，與弦切角相等。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 20　圓內角</span>
+  圓內兩弦 $\overline{AB}$、$\overline{CD}$ 交於 $P$。(1) 若 $\overset{\frown}{AC}=80^\circ$、$\overset{\frown}{BD}=50^\circ$，求 $\angle APC$ 與 $\angle APD$；(2) 若 $\angle APC=70^\circ$、$\overset{\frown}{AC}=90^\circ$，求 $\overset{\frown}{BD}$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>圓內角 $=\tfrac12$（本角所夾弧 $+$ 對頂角所夾弧）。<br>
+    (1) $\angle APC=\tfrac12(80^\circ+50^\circ)=65^\circ$。$\angle APD$ 與 $\angle APC$ 在直線 $\overline{CD}$ 上互補：$\angle APD=180^\circ-65^\circ=115^\circ$。（驗算：$\angle APD$ 所夾弧 $\overset{\frown}{AD}$ 與 $\overset{\frown}{BC}$，兩者和是 $360^\circ-80^\circ-50^\circ=230^\circ$，$\tfrac12\times230^\circ=115^\circ$ ✓）<br>
+    (2) $70^\circ=\tfrac12(90^\circ+\overset{\frown}{BD})\Rightarrow\overset{\frown}{BD}=140^\circ-90^\circ=50^\circ$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 21　圓外角</span>
+  (1) 從圓外 $P$ 作兩割線，遠弧為 $220^\circ$、近弧為 $80^\circ$，求 $\angle P$；(2) 從圓外 $P$ 作圓 $O$ 的兩切線，切點 $A,B$，$\angle P=40^\circ$，求劣弧 $\overset{\frown}{AB}$ 與優弧 $\overset{\frown}{AB}$；(3) 說明兩切線夾角與圓心角的關係。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>圓外角 $=\tfrac12$（遠弧 $-$ 近弧）。<br>
+    (1) $\angle P=\tfrac12(220^\circ-80^\circ)=70^\circ$。<br>
+    (2) 兩切線的「兩弧」就是劣弧與優弧，設劣弧 $=x$，優弧 $=360^\circ-x$：$40^\circ=\tfrac12(360^\circ-x-x)\Rightarrow 80^\circ=360^\circ-2x\Rightarrow x=140^\circ$。劣弧 $140^\circ$，優弧 $220^\circ$。<br>
+    (3) 劣弧 $140^\circ$ 對應圓心角 $\angle AOB=140^\circ$，而 $\angle P=40^\circ$，兩者相加 $180^\circ$，與例題 15 的結論一致（四邊形 $OAPB$ 兩個直角）。<br>
+    <strong>驗算：</strong>$\tfrac12(220^\circ-140^\circ)=40^\circ$ ✓。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（各種角與弧）</span>
+  <ul>
+    <li><strong>錯：</strong>圓外角寫成 $\tfrac12(\text{遠弧}+\text{近弧})$。<strong>錯在</strong>與圓內角混淆。<strong>正確：</strong>圓內「加」、圓外「減」。</li>
+    <li><strong>錯：</strong>圓內角只用本角所夾的那一段弧。<strong>正確：</strong>還要加上對頂角所夾的弧。</li>
+    <li><strong>錯：</strong>弦切角取所對的「整段弧」不除以 2。<strong>正確：</strong>弦切角 $=\tfrac12$ 弧，與圓周角相同。</li>
+    <li><strong>錯：</strong>弦切角選到另一側的弧。<strong>正確：</strong>要選夾在「切線與弦之間」的那段；另一側的弦切角是 $180^\circ$ 減去它，所夾的是優弧。</li>
+  </ul>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　圓冪定理（相交弦、割線、切割線）</span>
+  圓冪定理把「長度」也納入圓的性質（超出 108 課綱，常出現在競賽與高中）：
+  <ul>
+    <li><strong>相交弦定理</strong>：弦 $\overline{AB}$、$\overline{CD}$ 交於圓內 $P$，則 $\overline{PA}\cdot\overline{PB}=\overline{PC}\cdot\overline{PD}$。</li>
+    <li><strong>割線定理</strong>：從圓外 $P$ 作兩割線，分別交圓於 $A,B$ 與 $C,D$，則 $\overline{PA}\cdot\overline{PB}=\overline{PC}\cdot\overline{PD}$（各取「全長 $\times$ 外段」）。</li>
+    <li><strong>切割線定理</strong>：從圓外 $P$ 作切線 $\overline{PT}$ 與割線 $\overline{PAB}$，則 $\overline{PT}^2=\overline{PA}\cdot\overline{PB}$。</li>
+  </ul>
+  <strong>統一表示：</strong>過 $P$ 的任何割線，$P$ 到兩交點的距離乘積是常數，等於 $\left|\overline{OP}^2-r^2\right|$（稱為 $P$ 對圓的<strong>冪</strong>）。
+  <div class="box why" style="margin:8px 0">
+    <span class="label">🔍 為什麼成立？（用第 2 課的 AA 相似）</span>
+    <strong>相交弦：</strong>連 $\overline{AD},\overline{CB}$。$\triangle PAD$ 與 $\triangle PCB$ 中，$\angle APD=\angle CPB$（對頂角），$\angle PAD=\angle PCB$（都是弧 $\overset{\frown}{BD}$ 所對的圓周角），故 AA 相似，$\dfrac{\overline{PA}}{\overline{PC}}=\dfrac{\overline{PD}}{\overline{PB}}$，交叉相乘 $\overline{PA}\cdot\overline{PB}=\overline{PC}\cdot\overline{PD}$。<br>
+    <strong>割線：</strong>連 $\overline{AD},\overline{CB}$。$\triangle PAD$ 與 $\triangle PCB$ 共用 $\angle P$，且 $\angle PAD=\angle PCB$（皆對弧 $\overset{\frown}{BD}$），同樣 AA 相似。<br>
+    <strong>切割線：</strong>連 $\overline{TA},\overline{TB}$。$\triangle PTA$ 與 $\triangle PBT$ 共用 $\angle P$，弦切角 $\angle PTA=\angle PBT$（皆對弧 $\overset{\frown}{TA}$），AA 相似，$\dfrac{\overline{PT}}{\overline{PB}}=\dfrac{\overline{PA}}{\overline{PT}}$，所以 $\overline{PT}^2=\overline{PA}\cdot\overline{PB}$。
+  </div>
+  <div class="box ex" style="margin:8px 0">
+    <span class="label">例題 22（延伸）　相交弦定理</span>
+    圓內兩弦 $\overline{AB}$、$\overline{CD}$ 交於 $P$，$\overline{PA}=4$、$\overline{PB}=6$、$\overline{PC}=3$，求 $\overline{PD}$ 與 $\overline{CD}$。
+    <details><summary>看詳解</summary><div>
+      $\overline{PA}\cdot\overline{PB}=4\times6=24=\overline{PC}\cdot\overline{PD}=3\times\overline{PD}$，所以 $\overline{PD}=8$，$\overline{CD}=3+8=11$。<br>
+      <strong>檢查：</strong>$3\times8=24$ ✓。
+    </div></details>
+  </div>
+  <div class="box ex" style="margin:8px 0">
+    <span class="label">例題 23（延伸）　切割線定理</span>
+    從圓外 $P$ 作切線 $\overline{PT}=6$，割線交圓於 $A,B$（$A$ 較近），$\overline{PA}=4$。求 $\overline{PB}$ 與弦 $\overline{AB}$。
+    <details><summary>看詳解</summary><div>
+      $\overline{PT}^2=\overline{PA}\cdot\overline{PB}$：$36=4\times\overline{PB}$，$\overline{PB}=9$，所以 $\overline{AB}=9-4=5$。<br>
+      <strong>注意：</strong>公式用的是「$P$ 到<strong>遠點</strong> $B$ 的全長」$\overline{PB}=9$，不是弦 $\overline{AB}$ 的長。
+    </div></details>
+  </div>
+  <div class="box ex" style="margin:8px 0">
+    <span class="label">例題 24（延伸）　圓冪與最短弦</span>
+    圓 $O$ 半徑 $5$，$P$ 在圓內且 $\overline{OP}=3$。過 $P$ 的弦被 $P$ 分成兩段，兩段長之積是多少？過 $P$ 的最短弦多長？
+    <details><summary>看詳解</summary><div>
+      作直徑 $\overline{EF}$ 過 $P$：$\overline{PE}=5+3=8$、$\overline{PF}=5-3=2$，乘積 $8\times2=16=r^2-\overline{OP}^2=25-9$。由相交弦定理，過 $P$ 的任何弦，兩段乘積皆為 $16$。<br>
+      最短弦與 $\overline{OP}$ 垂直，由垂徑定理 $P$ 是中點，兩段相等，$x^2=16$，$x=4$，弦長 $8$（驗算：弦心距 $3$，半弦 $\sqrt{25-9}=4$ ✓）。<br>
+      <strong>想法：</strong>弦心距越大弦越短，所以「離圓心最遠的弦」就是與 $\overline{OP}$ 垂直的那條。
+    </div></details>
+  </div>
+</div>
+
+<h2>八、隨堂練習</h2>
+<ol class="practice">
+  <li>半徑 $9$ 的圓，圓心角 $40^\circ$ 的扇形，弧長與面積各為何？<div class="answer-space"></div></li>
+  <li>圓半徑 $10$，弦心距 $6$，求弦長。<div class="answer-space"></div></li>
+  <li>圓半徑 $17$，弦長 $30$，求弦心距。<div class="answer-space"></div></li>
+  <li>圓周角 $\angle ACB=35^\circ$（$C$ 在優弧上），求圓心角 $\angle AOB$。<div class="answer-space"></div></li>
+  <li>圓內接四邊形 $ABCD$，$\angle A=88^\circ$、$\angle B=100^\circ$，求 $\angle C$、$\angle D$。<div class="answer-space"></div></li>
+  <li>圓 $O$ 半徑 $5$，圓外一點 $P$ 到圓心距離 $13$，求切線長。<div class="answer-space"></div></li>
+  <li>弦切角 $72^\circ$，所夾的弧是幾度？<div class="answer-space"></div></li>
+  <li>從圓外一點作兩割線，遠弧 $160^\circ$、近弧 $40^\circ$，求夾角。<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案</summary><div>
+  1. $\ell=2\pi\times9\times\tfrac{40}{360}=2\pi$；$S=\pi\times81\times\tfrac19=9\pi$<br>
+  2. 半弦 $=\sqrt{10^2-6^2}=8$，弦長 $16$<br>
+  3. 半弦 $15$，弦心距 $=\sqrt{17^2-15^2}=8$<br>
+  4. $\angle AOB=2\times35^\circ=70^\circ$<br>
+  5. $\angle C=180^\circ-88^\circ=92^\circ$；$\angle D=180^\circ-100^\circ=80^\circ$（和 $88+100+92+80=360$ ✓）<br>
+  6. $\sqrt{13^2-5^2}=12$<br>
+  7. $2\times72^\circ=144^\circ$<br>
+  8. $\tfrac12(160^\circ-40^\circ)=60^\circ$
+</div></details>
+
+<h2>九、課後習題</h2>
+<h3>基礎</h3>
+<ol class="practice">
+  <li>半徑 $12$、圓心角 $150^\circ$ 的扇形，求弧長與面積。</li>
+  <li>圓半徑 $13$，弦長 $24$，求弦心距。</li>
+  <li>圓周角 $\angle ABC=50^\circ$（頂點 $B$ 在優弧上），求弧 $\overset{\frown}{AC}$ 的度數與圓心角 $\angle AOC$。</li>
+  <li>$\overline{AB}$ 為圓的直徑，$C$ 在圓上，$\angle A=40^\circ$，求 $\angle B$ 與 $\angle C$。</li>
+  <li>圓半徑 $6$，圓外一點 $P$ 與圓心相距 $10$，求切線長。</li>
+  <li>圓內接四邊形 $ABCD$ 中 $\angle A=3x^\circ$、$\angle C=2x^\circ$，求 $\angle A$、$\angle C$。</li>
+</ol>
+<h3>進階</h3>
+<ol class="practice" start="7">
+  <li>圓半徑 $10$，兩平行弦 $\overline{AB}=16$、$\overline{CD}=12$，求兩弦之間的距離（兩種情形）。</li>
+  <li>$\triangle ABC$ 內接於圓，$\overset{\frown}{AB}:\overset{\frown}{BC}:\overset{\frown}{CA}=3:4:5$，求三個內角。</li>
+  <li>四邊形 $ABCD$ 外切於圓，$\overline{AB}=10$、$\overline{BC}=7$、$\overline{CD}=8$，求 $\overline{DA}$ 與周長。</li>
+  <li>直角三角形 $\angle C=90^\circ$，$\overline{AC}=5$、$\overline{BC}=12$，求內切圓半徑與 $A,B,C$ 三頂點的切線段長。</li>
+  <li>$\overline{PT}$ 切圓 $O$ 於 $T$，弦 $\overline{TA}$，$\angle PTA=55^\circ$，$B$ 在優弧 $\overset{\frown}{TA}$ 上，求 $\angle TBA$、$\angle TOA$、$\angle OTA$。</li>
+</ol>
+<h3>挑戰</h3>
+<ol class="practice" start="12">
+  <li>從圓外 $P$ 作圓 $O$ 的切線 $\overline{PA}$、$\overline{PB}$，$\angle APB=50^\circ$，$C$ 為圓上另一點。若 $C$ 在優弧 $\overset{\frown}{AB}$ 上，求 $\angle ACB$；若在劣弧上，求 $\angle ACB$。</li>
+  <li>（延伸）從圓外 $P$ 作切線 $\overline{PT}=10$，割線交圓於 $A,B$（$A$ 較近），$\overline{PA}=5$，求 $\overline{PB}$ 與 $\overline{AB}$。</li>
+  <li>直角三角形三邊 $6,8,10$。求外接圓半徑 $R$、內切圓半徑 $r$，以及兩圓圓心的距離。</li>
+</ol>
+<details><summary>課後習題答案</summary><div>
+  <strong>基礎</strong><br>
+  1. $\ell=2\pi\times12\times\tfrac{150}{360}=10\pi$；$S=\pi\times144\times\tfrac{5}{12}=60\pi$<br>
+  2. 半弦 $12$，$d=\sqrt{13^2-12^2}=5$<br>
+  3. 弧 $\overset{\frown}{AC}=2\times50^\circ=100^\circ$，$\angle AOC=100^\circ$<br>
+  4. $\angle C=90^\circ$（半圓），$\angle B=180^\circ-90^\circ-40^\circ=50^\circ$<br>
+  5. $\sqrt{10^2-6^2}=8$<br>
+  6. 對角互補 $3x+2x=180$，$x=36$；$\angle A=108^\circ$，$\angle C=72^\circ$<br>
+  <strong>進階</strong><br>
+  7. $\overline{AB}=16$：$d_1=\sqrt{100-64}=6$；$\overline{CD}=12$：$d_2=\sqrt{100-36}=8$。同側 $8-6=2$；異側 $8+6=14$。答案 $2$ 或 $14$<br>
+  8. 比例和 $12$，每份 $30^\circ$：弧 $\overset{\frown}{AB}=90^\circ$、$\overset{\frown}{BC}=120^\circ$、$\overset{\frown}{CA}=150^\circ$。$\angle C=45^\circ$，$\angle A=60^\circ$，$\angle B=75^\circ$（和 $180^\circ$ ✓）<br>
+  9. $10+8=7+\overline{DA}$，$\overline{DA}=11$；周長 $10+7+8+11=36$<br>
+  10. 斜邊 $13$，$r=\tfrac{5+12-13}{2}=2$。$C$ 的切線段 $2$；$A$：$5-2=3$；$B$：$12-2=10$；$3+10=13$ ✓<br>
+  11. 弦切角 $55^\circ$ 對的弧 $\overset{\frown}{TA}=110^\circ$。$\angle TBA=55^\circ$；$\angle TOA=110^\circ$；$\angle OTA=(180^\circ-110^\circ)\div2=35^\circ$（驗算 $55^\circ+35^\circ=90^\circ$ ✓）<br>
+  <strong>挑戰</strong><br>
+  12. $\angle AOB=180^\circ-50^\circ=130^\circ$。$C$ 在優弧上：$\angle ACB=65^\circ$；在劣弧上：所對的是優弧 $230^\circ$，$\angle ACB=115^\circ$（$65^\circ+115^\circ=180^\circ$）<br>
+  13. $10^2=5\times\overline{PB}$，$\overline{PB}=20$，$\overline{AB}=15$<br>
+  14. 斜邊 $10$ 是外接圓直徑，$R=5$；$r=\tfrac{6+8-10}{2}=2$。設 $C(0,0)$、$B(6,0)$、$A(0,8)$：外心是斜邊中點 $(3,4)$；內心 $(2,2)$；距離 $\sqrt{(3-2)^2+(4-2)^2}=\sqrt5$。（驗算歐拉公式 $\overline{OI}^2=R^2-2Rr=25-20=5$ ✓）
+</div></details>
+
+<h2>十、重點整理</h2>
+<div class="box tip">
+  <span class="label">📌 本課公式與概念表</span>
+  <table>
+    <thead><tr><th>主題</th><th>重點</th><th>例子</th></tr></thead>
+    <tbody>
+      <tr><td>弧長、扇形</td><td>$\ell=2\pi r\tfrac n{360}$；$S=\pi r^2\tfrac n{360}=\tfrac12\ell r$</td><td>$r=6,n=100^\circ$：$\ell=\tfrac{10\pi}3$</td></tr>
+      <tr><td>垂徑定理</td><td>弦心距垂直平分弦；$r^2=d^2+(\tfrac\ell2)^2$</td><td>$r=5,\ell=8\Rightarrow d=3$</td></tr>
+      <tr><td>弦與圓心角</td><td>同圓中：圓心角＝弧＝弦＝弦心距互相對應；弦越長，弦心距越短</td><td>$\angle AOB=60^\circ\Rightarrow\overline{AB}=r$</td></tr>
+      <tr><td>圓周角</td><td>$=\tfrac12$ 圓心角 $=\tfrac12$ 弧；同弧相等；半圓 $90^\circ$</td><td>$80^\circ\to40^\circ$（優弧）或 $140^\circ$（劣弧）</td></tr>
+      <tr><td>圓內接四邊形</td><td>對角互補；外角＝內對角；逆定理成立</td><td>$110^\circ\leftrightarrow70^\circ$</td></tr>
+      <tr><td>切線</td><td>垂直半徑；切線長相等；$\overline{PT}^2=\overline{OP}^2-r^2$</td><td>$r=3,\overline{OP}=5\Rightarrow\overline{PT}=4$</td></tr>
+      <tr><td>外切四邊形、內切圓</td><td>對邊和相等；直角三角形 $r=\tfrac{a+b-c}2$；$r=\tfrac{2S}{\text{周長}}$</td><td>$6,8,10\Rightarrow r=2$</td></tr>
+      <tr><td>弦切角</td><td>$=\tfrac12$ 所夾弧 $=$ 同弧圓周角</td><td>$65^\circ\to$ 弧 $130^\circ$</td></tr>
+      <tr><td>圓內角／圓外角</td><td>內：$\tfrac12(\text{弧}+\text{弧})$；外：$\tfrac12(\text{遠弧}-\text{近弧})$</td><td>$\tfrac12(80+50)=65$；$\tfrac12(220-80)=70$</td></tr>
+      <tr><td>圓冪（延伸）</td><td>相交弦、割線、切割線：乘積相等；$\overline{PT}^2=\overline{PA}\cdot\overline{PB}$</td><td>$\overline{PT}=6,\overline{PA}=4\Rightarrow\overline{PB}=9$</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>解圓的題目口訣：<strong>看到弦，作弦心距；看到切線，連切點半徑；看到角，問它對哪一段弧；看到直徑，想到直角。</strong></li>
+    <li>下一課「推理證明」，我們要把這一課用過的全等三角形、等腰三角形、圓周角等工具，整理成嚴謹的證明方法，學習怎麼寫出條理分明的幾何證明（包含這一課許多定理的正式證明格式）。</li>
+  </ul>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_2_相似形.html">← 上一課：相似形</a>
+  <a href="lesson_4_推理證明.html">下一課：推理證明 →</a>
+</footer>
+</div>
+</body>
+</html>

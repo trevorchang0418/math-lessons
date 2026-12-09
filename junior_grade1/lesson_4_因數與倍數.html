@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>國中一年級｜第 4 課 因數與倍數</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">國中一年級</a> › 第 4 課</nav>
+
+<header class="lesson">
+  <div class="tag">國中一年級・第 4 課</div>
+  <h1>因數與倍數</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>理解整除、因數與倍數的意義，能成對找出一個正整數的所有正因數。</li>
+    <li>熟記並理解 $2, 3, 4, 5, 9, 11$ 的倍數判別法及其背後原理。</li>
+    <li>區分質數與合數，能利用質數表與試除法判斷一個數是否為質數。</li>
+    <li>能利用樹狀圖與短除法將正整數寫成標準分解式，並理解其唯一性。</li>
+    <li>掌握最大公因數與最小公倍數的求法（短除法與標準分解式法），理解互質的意義與兩數乘積性質。</li>
+    <li>能分辨生活情境中的公因數與公倍數問題（裁切分裝、週期相遇、餘數與不足數），並正確求解。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  學習本課前，請先確認你已熟悉以下前面課程的觀念：
+  <ul>
+    <li><strong>第 2 課《整數的四則運算》</strong>：整數的乘法與除法、帶餘除法（被除數 $=$ 除數 $\times$ 商 $+$ 餘數），以及乘法對加法的分配律 $a(b+c)=ab+ac$。</li>
+    <li><strong>第 3 課《指數律與科學記號》</strong>：次方記號 $a^n$ 的意義（$n$ 個 $a$ 相乘），以及同底數乘法 $a^m \times a^n = a^{m+n}$。這在寫「標準分解式」時會大量用到。</li>
+  </ul>
+</div>
+
+<p><strong>為什麼要學「因數與倍數」？</strong><br>
+在日常生活中，我們經常遇到「怎麼剛好平分」或「什麼時候會同時發生」的問題：把一大塊布裁成一樣大的正方形不能浪費、把糖果平分給同學、兩班公車隔幾分鐘會同時到站……這些都是因數與倍數的應用。更進一步，在數學裡，質數就像是組裝所有整數的「樂高積木」，把數字拆解成質數相乘後，不只下一課「分數的約分與通分」會變得極為輕鬆，連現代網路銀行與通訊軟體使用的加密技術（RSA 密碼），核心也建立在大質數的質因數分解上！</p>
+
+<h2>一、因數與倍數的意義與尋找方法</h2>
+<p>先從一個具體問題想起：老師有 $12$ 顆蘋果，想裝進幾個一樣大的盒子裡，每盒裝的顆數相同，而且不能剩下任何一顆。每盒可以裝幾顆？<br>
+試試看：$12 \div 1 = 12$、$12 \div 2 = 6$、$12 \div 3 = 4$、$12 \div 4 = 3$、$12 \div 6 = 2$、$12 \div 12 = 1$，這些都沒有餘數；但如果每盒裝 $5$ 顆，$12 \div 5 = 2 \text{ 餘 } 2$，就會剩下 $2$ 顆。這種「剛好除盡、餘數為 $0$」的關係，就是因數與倍數的起點。</p>
+
+<div class="box def">
+  <span class="label">定義　整除、因數與倍數</span>
+  設 $a, b$ 為正整數。若 $a \div b$ 的商為正整數且餘數為 $0$（也就是存在正整數 $q$，使得 $a = b \times q$），我們就說：
+  <ul>
+    <li>$a$ 能被 $b$ <strong>整除</strong>（或說 $b$ 整除 $a$）。</li>
+    <li>$b$ 是 $a$ 的<strong>因數</strong>（也稱為正因數）。</li>
+    <li>$a$ 是 $b$ 的<strong>倍數</strong>。</li>
+  </ul>
+  <p>例如 $12 = 3 \times 4$，所以 $3$ 和 $4$ 都是 $12$ 的因數，而 $12$ 是 $3$ 的倍數，也是 $4$ 的倍數。</p>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 關於 $1$ 與 $0$ 的小提醒</span>
+  <ul>
+    <li>對任何正整數 $a$，因為 $a = 1 \times a$，所以 <strong>$1$ 是任何正整數的因數</strong>，且 <strong>$a$ 本身也是 $a$ 的因數</strong>（同時也是 $a$ 最小的正倍數）。</li>
+    <li>在國中階段討論因數、倍數、最大公因數與最小公倍數時，通常都在<strong>正整數</strong>範圍內討論。若擴展到整數範圍，$0$ 可以被任何非零整數整除（$0 = b \times 0$），所以 $0$ 是任何非零整數的倍數，但 $0$ 不能當除數，因此 $0$ 不是任何正整數的因數。</li>
+    <li>一個正整數的因數個數是<strong>有限</strong>的（最小是 $1$，最大是自己）；但倍數個數是<strong>無限</strong>的（$a, 2a, 3a, 4a, \dots$）。</li>
+  </ul>
+</div>
+
+<p>如果要找出 $24$ 的所有正因數，一個一個從 $1$ 除到 $24$ 太慢了！其實只要觀察乘法式子：$24 = 1\times 24 = 2\times 12 = 3\times 8 = 4\times 6$，你會發現因數總是<strong>一對一對</strong>出現的。當我們找到 $4 \times 6$ 之後，下一個整數是 $5$（不能整除），再下一個是 $6$（已經出現過了），就可以立刻停止！</p>
+
+<svg width="580" height="150" viewBox="0 0 580 150" role="img" aria-label="24 的正因數成對配對圖">
+  <g font-size="16" font-weight="600" text-anchor="middle" fill="#1f2933">
+    <text x="60" y="115">1</text>
+    <text x="125" y="115">2</text>
+    <text x="190" y="115">3</text>
+    <text x="255" y="115">4</text>
+    <text x="325" y="115">6</text>
+    <text x="390" y="115">8</text>
+    <text x="455" y="115">12</text>
+    <text x="520" y="115">24</text>
+  </g>
+  <path d="M 60 95 Q 290 -10 520 95" fill="none" stroke="#2f5d8a" stroke-width="2"/>
+  <path d="M 125 95 Q 290 15 455 95" fill="none" stroke="#3c8c74" stroke-width="2"/>
+  <path d="M 190 95 Q 290 40 390 95" fill="none" stroke="#c06c3b" stroke-width="2"/>
+  <path d="M 255 95 Q 290 65 325 95" fill="none" stroke="#7b5299" stroke-width="2"/>
+  <g font-size="13" text-anchor="middle">
+    <text x="290" y="28" fill="#2f5d8a">1 × 24 = 24</text>
+    <text x="290" y="48" fill="#3c8c74">2 × 12 = 24</text>
+    <text x="290" y="68" fill="#c06c3b">3 × 8 = 24</text>
+    <text x="290" y="88" fill="#7b5299">4 × 6 = 24</text>
+  </g>
+  <line x1="290" y1="100" x2="290" y2="140" stroke="#9aa5b1" stroke-dasharray="4,4"/>
+  <text x="290" y="145" font-size="12" text-anchor="middle" fill="#5f6b7a">分界線：√24 ≈ 4.9（試到 4 即可）</text>
+</svg>
+
+<div class="box why">
+  <span class="label">💡 為什麼找因數只要試到 $\sqrt{n}$ 就能停？</span>
+  設 $n$ 是一個正整數，且寫成兩正整數的乘積 $n = d_1 \times d_2$（假設 $d_1 \le d_2$）。<br>
+  如果較小的那一個因數 $d_1$ 比 $\sqrt{n}$ 還大，那麼較大的 $d_2$ 也會比 $\sqrt{n}$ 大，兩者相乘就會變成：
+  $$d_1 \times d_2 \gt  \sqrt{n} \times \sqrt{n} = n,$$
+  這與 $d_1 \times d_2 = n$ 矛盾！<br>
+  因此，<strong>每一對因數中，較小的那一個一定小於或等於 $\sqrt{n}$</strong>。只要從 $1$ 開始一路試除到不大於 $\sqrt{n}$ 的最大整數，每找到一個較小的因數 $d_1$，就順手寫出配對的 $d_2 = n \div d_1$，絕對不會漏掉任何一個因數！
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1</span>
+  (1) 列出 $42$ 的所有正因數。<br>
+  (2) 列出 $36$ 的所有正因數，並觀察為什麼 $36$ 的正因數個數是「奇數」？
+  <details><summary>看詳解</summary><div>
+    <strong>想法</strong>：利用成對尋找法，只試除到平方不大於原數的整數即可。<br>
+    (1) 因為 $6^2 = 36 \le 42 \lt  49 = 7^2$，所以只要從 $1$ 試到 $6$：
+    <ul>
+      <li>$42 = 1 \times 42$</li>
+      <li>$42 = 2 \times 21$</li>
+      <li>$42 = 3 \times 14$</li>
+      <li>$4$ 不能整除 $42$；$5$ 不能整除 $42$</li>
+      <li>$42 = 6 \times 7$</li>
+    </ul>
+    由小到大排列，$42$ 的正因數為 $1, 2, 3, 6, 7, 14, 21, 42$，共 $8$ 個。<br><br>
+    (2) 因為 $6^2 = 36$，所以從 $1$ 試到 $6$：
+    <ul>
+      <li>$36 = 1 \times 36$</li>
+      <li>$36 = 2 \times 18$</li>
+      <li>$36 = 3 \times 12$</li>
+      <li>$36 = 4 \times 9$</li>
+      <li>$5$ 不能整除 $36$</li>
+      <li>$36 = 6 \times 6$</li>
+    </ul>
+    由小到大排列，$36$ 的正因數為 $1, 2, 3, 4, 6, 9, 12, 18, 36$，共 $9$ 個。<br>
+    <strong>關鍵觀察</strong>：因數本來是成對出現（偶數個），但 $36 = 6^2$ 是<strong>完全平方數</strong>，中間那一對 $6 \times 6$ 的兩個數相同，只能算 $1$ 個，所以正因數個數變成奇數！反過來說，<strong>只有完全平方數的正因數個數才是奇數</strong>。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2</span>
+  童軍課將 $48$ 位同學分成若干組，每組人數相同。規定每組至少 $2$ 人，且最多不超過 $15$ 人，請問共有幾種分法？每種分法各分成幾組？
+  <details><summary>看詳解</summary><div>
+    <strong>想法</strong>：看到「分成若干組，每組人數相同」，立刻想到「每組人數」必須是總人數 $48$ 的正因數。<br>
+    <strong>步驟 1</strong>：先找出 $48$ 的所有正因數。因為 $6^2 = 36 \lt  48 \lt  49 = 7^2$，從 $1$ 試到 $6$：
+    $$48 = 1 \times 48 = 2 \times 24 = 3 \times 16 = 4 \times 12 = 6 \times 8.$$
+    所以 $48$ 的正因數為 $1, 2, 3, 4, 6, 8, 12, 16, 24, 48$。<br>
+    <strong>步驟 2</strong>：篩選符合「至少 $2$ 人、不超過 $15$ 人」的每組人數，即 $2 \le \text{每組人數} \le 15$：<br>
+    符合條件的有 $2, 3, 4, 6, 8, 12$，共 $6$ 種。<br>
+    <strong>步驟 3</strong>：計算對應的組數（$48 \div \text{每組人數}$）：
+    <ul>
+      <li>每組 $2$ 人 $\rightarrow 24$ 組</li>
+      <li>每組 $3$ 人 $\rightarrow 16$ 組</li>
+      <li>每組 $4$ 人 $\rightarrow 12$ 組</li>
+      <li>每組 $6$ 人 $\rightarrow 8$ 組</li>
+      <li>每組 $8$ 人 $\rightarrow 6$ 組</li>
+      <li>每組 $12$ 人 $\rightarrow 4$ 組</li>
+    </ul>
+    答：共有 $6$ 種分法。
+  </div></details>
+</div>
+
+<h2>二、倍數的判別法</h2>
+<p>面對一個大數字，例如 $73524$，要判斷它能不能被 $3$、$4$、$9$ 或 $11$ 整除，難道每次都要列直式除法嗎？其實因為我們的記數系統是「十進位」，每個位數都有固定的規律，讓我們一眼就能看出它是不是某些數的倍數。</p>
+
+<div class="box thm">
+  <span class="label">性質　常用倍數判別法總表</span>
+  <table>
+    <thead>
+      <tr>
+        <th>判別對象</th>
+        <th>判別方法</th>
+        <th>例子</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>$2$ 的倍數</strong></td>
+        <td>個位數字是 $0, 2, 4, 6, 8$（偶數）</td>
+        <td>$1358$（個位 $8$）</td>
+      </tr>
+      <tr>
+        <td><strong>$5$ 的倍數</strong></td>
+        <td>個位數字是 $0$ 或 $5$</td>
+        <td>$2475$（個位 $5$）</td>
+      </tr>
+      <tr>
+        <td><strong>$4$ 的倍數</strong></td>
+        <td>末兩位數是 $4$ 的倍數（含 $00$）</td>
+        <td>$7324$（$24$ 是 $4$ 的倍數）</td>
+      </tr>
+      <tr>
+        <td><strong>$3$ 的倍數</strong></td>
+        <td>各位數字的和是 $3$ 的倍數</td>
+        <td>$417$（$4+1+7=12$）</td>
+      </tr>
+      <tr>
+        <td><strong>$9$ 的倍數</strong></td>
+        <td>各位數字的和是 $9$ 的倍數</td>
+        <td>$5634$（$5+6+3+4=18$）</td>
+      </tr>
+      <tr>
+        <td><strong>$11$ 的倍數</strong></td>
+        <td>（奇數位數字和）與（偶數位數字和）的差是 $11$ 的倍數（含 $0$）</td>
+        <td>$9185$（$(9+8)-(1+5)=11$）</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>組合判別</strong>：若要判斷 $6$ 的倍數，因為 $6 = 2 \times 3$ 且 $2, 3$ 沒有共同大於 $1$ 的因數，所以只要<strong>同時是 $2$ 與 $3$ 的倍數</strong>即可。同理，$12$ 的倍數只要同時滿足 $3$ 與 $4$ 的判別法（注意：不能用 $2$ 與 $6$，因為 $6$ 本身已包含 $2$！）。</p>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼 $4$ 看末兩位、$3$ 和 $9$ 看數字和、$11$ 看交錯和？</span>
+  以任意一個四位數 $\overline{abcd} = 1000a + 100b + 10c + d$ 為例來拆解：
+  <ul>
+    <li><strong>為什麼 $4$ 看末兩位？</strong><br>
+    把前兩位拆出來：$\overline{abcd} = 100(10a+b) + (10c+d)$。因為 $100 = 4 \times 25$ 已經是 $4$ 的倍數，前面那一大串保證能被 $4$ 整除，所以整個數能不能被 $4$ 整除，完全只看剩下的末兩位 $10c+d$！同理，$2$ 和 $5$ 因為整除 $10$，所以只看個位數；$8$ 因為整除 $1000$，所以只要看末三位數。</li>
+    <li><strong>為什麼 $3$ 和 $9$ 看各位數字和？</strong><br>
+    把 $1000, 100, 10$ 分別寫成 $999+1$、$99+1$、$9+1$：
+    $$\overline{abcd} = (999a + 99b + 9c) + (a + b + c + d) = 9(111a + 11b + c) + (a + b + c + d).$$
+    前半部 $9(111a+11b+c)$ 一定是 $9$ 的倍數（同時也是 $3$ 的倍數），所以整個數能不能被 $9$（或 $3$）整除，完全取決於後半部的各位數字和 $a+b+c+d$！</li>
+    <li><strong>為什麼 $11$ 看奇偶位數字和的差？</strong><br>
+    觀察 $10$ 的次方跟 $11$ 的距離：$10 = 11 - 1$，$100 = 99 + 1$，$1000 = 1001 - 1$（注意 $1001 = 11 \times 91$）。代入展開：
+    $$\overline{abcd} = (1001a + 99b + 11c) + (-a + b - c + d) = 11(91a + 9b + c) + \big[(b+d) - (a+c)\big].$$
+    前半部一定是 $11$ 的倍數，所以整個數是不是 $11$ 的倍數，就完全看「偶數位數字和」與「奇數位數字和」的差是不是 $11$ 的倍數（包括 $0$）！</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3</span>
+  請利用倍數判別法，判斷 $2358$、$4719$、$5040$ 分別是 $2, 3, 4, 5, 9, 11$ 中哪些數的倍數？
+  <details><summary>看詳解</summary><div>
+    <strong>(1) 檢查 $2358$</strong>：
+    <ul>
+      <li>個位是 $8$ $\Rightarrow$ 是 $2$ 的倍數，不是 $5$ 的倍數。</li>
+      <li>末兩位是 $58$，$58 \div 4 = 14 \text{ 餘 } 2$ $\Rightarrow$ 不是 $4$ 的倍數。</li>
+      <li>數字和 $2+3+5+8 = 18$，$18$ 是 $3$ 與 $9$ 的倍數 $\Rightarrow$ 是 $3$ 與 $9$ 的倍數。</li>
+      <li>奇偶位差：$(2+5)-(3+8) = 7 - 11 = -4$，不是 $11$ 的倍數。</li>
+    </ul>
+    所以 $2358$ 是 $2, 3, 9$ 的倍數。<br><br>
+    <strong>(2) 檢查 $4719$</strong>：
+    <ul>
+      <li>個位是 $9$（奇數，非 $0$ 非 $5$）$\Rightarrow$ 不是 $2, 4, 5$ 的倍數。</li>
+      <li>數字和 $4+7+1+9 = 21$，$21$ 是 $3$ 的倍數但不是 $9$ 的倍數 $\Rightarrow$ 是 $3$ 的倍數，不是 $9$ 的倍數。</li>
+      <li>奇偶位差：$(4+1)-(7+9) = 5 - 16 = -11$，$-11$ 是 $11$ 的倍數 $\Rightarrow$ 是 $11$ 的倍數。</li>
+    </ul>
+    所以 $4719$ 是 $3, 11$ 的倍數。<br><br>
+    <strong>(3) 檢查 $5040$</strong>：
+    <ul>
+      <li>個位是 $0$ $\Rightarrow$ 是 $2, 5$ 的倍數。</li>
+      <li>末兩位是 $40$，$40 = 4 \times 10$ $\Rightarrow$ 是 $4$ 的倍數。</li>
+      <li>數字和 $5+0+4+0 = 9$ $\Rightarrow$ 是 $3, 9$ 的倍數。</li>
+      <li>奇偶位差：$(5+4)-(0+0) = 9$，不是 $11$ 的倍數。</li>
+    </ul>
+    所以 $5040$ 是 $2, 3, 4, 5, 9$ 的倍數。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4</span>
+  (1) 設五位數 $47\square 82$ 是 $11$ 的倍數，求 $\square$ 中的數字。<br>
+  (2) 設五位數 $52a3b$ 同時是 $4$ 與 $9$ 的倍數，求所有可能的數字組 $(a, b)$。
+  <details><summary>看詳解</summary><div>
+    <strong>(1)</strong> 先分別算出奇數位（從右邊數第 1、3、5 位）與偶數位（第 2、4 位）的數字和：
+    <ul>
+      <li>奇數位和：$4 + \square + 2 = 6 + \square$</li>
+      <li>偶數位和：$7 + 8 = 15$</li>
+    </ul>
+    兩者的差為 $15 - (6 + \square) = 9 - \square$。因為 $\square$ 是 $0$ 到 $9$ 的整數，所以 $9 - \square$ 介於 $0$ 到 $9$ 之間。在這範圍內是 $11$ 的倍數只有 $0$：<br>
+    $$9 - \square = 0 \implies \square = 9.$$
+    驗算：$47982 \div 11 = 4362$，整除！故 $\square = 9$。<br><br>
+    <strong>(2)</strong> <strong>策略</strong>：遇到「同時滿足兩個倍數條件」的題目，<strong>先從限制較少的位數（如 $2, 4, 5$ 的末位條件）下手</strong>，決定出 $b$ 後，再用數字和決定 $a$！<br>
+    <strong>步驟 1</strong>：因為是 $4$ 的倍數，末兩位 $\overline{3b}$ 必須是 $4$ 的倍數。檢查 $30 \sim 39$ 中 $4$ 的倍數有 $32$ 和 $36$，因此 $b = 2$ 或 $b = 6$。<br>
+    <strong>步驟 2</strong>：因為是 $9$ 的倍數，數字和 $5 + 2 + a + 3 + b = 10 + a + b$ 必須是 $9$ 的倍數。分兩種情況討論：
+    <ul>
+      <li>當 $b = 2$ 時：數字和為 $12 + a$。因為 $0 \le a \le 9$，$12 \le 12+a \le 21$，其中 $9$ 的倍數只有 $18$，故 $12 + a = 18 \implies a = 6$。得 $(a, b) = (6, 2)$。</li>
+      <li>當 $b = 6$ 時：數字和為 $16 + a$。因為 $16 \le 16+a \le 25$，其中 $9$ 的倍數只有 $18$，故 $16 + a = 18 \implies a = 2$。得 $(a, b) = (2, 6)$。</li>
+    </ul>
+    答：$(a, b) = (6, 2)$ 或 $(2, 6)$（即 $52632$ 與 $52236$）。
+  </div></details>
+</div>
+
+<h2>三、質數、合數與埃拉托斯特尼篩法</h2>
+<p>把正整數按「正因數的個數」分類，你會發現一個非常整齊的現象：</p>
+<ul>
+  <li>正因數只有 $1$ 個的數：只有 $1$（因數：$1$）。</li>
+  <li>正因數剛好有 $2$ 個的數：$2, 3, 5, 7, 11, 13, \dots$（因數只有 $1$ 和自己，拆不開了！）。</li>
+  <li>正因數有 $3$ 個以上的數：$4, 6, 8, 9, 10, 12, \dots$（還可以拆成更小的整數相乘）。</li>
+</ul>
+
+<div class="box def">
+  <span class="label">定義　質數與合數</span>
+  <ul>
+    <li>大於 $1$ 的整數，如果<strong>只有 $1$ 與自己兩個正因數</strong>，稱為<strong>質數</strong>（Prime Number）。例如 $2, 3, 5, 7, 11, 13, \dots$</li>
+    <li>大於 $1$ 的整數，如果<strong>正因數有 $3$ 個以上</strong>（即除了 $1$ 和自己外還有其他因數），稱為<strong>合數</strong>（Composite Number）。例如 $4, 6, 8, 9, 10, 12, \dots$</li>
+    <li><strong>$1$ 既不是質數，也不是合數。</strong></li>
+    <li><strong>$2$ 是最小的質數，也是唯一的偶數質數</strong>（其他偶數都能被 $2$ 整除，至少有 $1, 2,$ 自己三個因數）。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼規定「$1$ 不是質數」？</span>
+  很多同學會問：$1$ 也不能再拆開了，為什麼不把 $1$ 當質數呢？<br>
+  原因是為了保護數學裡極重要的一條定理——<strong>算術基本定理（質因數分解的唯一性）</strong>。我們希望每個大於 $1$ 的整數，拆成質數乘積的方式只有<strong>唯一一種</strong>，例如 $12 = 2^2 \times 3$。<br>
+  如果把 $1$ 也算進質數，那 $12$ 就可以寫成 $2^2 \times 3$、$1 \times 2^2 \times 3$、$1^2 \times 2^2 \times 3$、$1^{100} \times 2^2 \times 3 \dots$ 會有無限多種寫法！把 $1$ 排除在質數之外，所有關於質因數分解的定理與公式才會乾淨、唯一。
+</div>
+
+<h3>如何找出 $1 \sim 100$ 的所有質數？（埃拉托斯特尼篩法）</h3>
+<p>古希臘數學家埃拉托斯特尼（Eratosthenes）發明了一個「過篩子」的方法：把 $1$ 到 $100$ 寫下來，先劃掉 $1$；接著圈起最小的 $2$，劃掉所有 $2$ 的倍數（$4, 6, 8, \dots$）；再圈起下一個沒被劃掉的 $3$，劃掉所有 $3$ 的倍數；再圈起 $5$，劃掉 $5$ 的倍數；再圈起 $7$，劃掉 $7$ 的倍數。因為 $11^2 = 121 \gt  100$，到 $7$ 就已經全部篩完了！剩下的 $25$ 個數就是 $100$ 以內的所有質數（下表中<strong>粗體</strong>標示）：</p>
+
+<table>
+  <tbody>
+    <tr>
+      <td>1</td><td><strong>2</strong></td><td><strong>3</strong></td><td>4</td><td><strong>5</strong></td><td>6</td><td><strong>7</strong></td><td>8</td><td>9</td><td>10</td>
+    </tr>
+    <tr>
+      <td><strong>11</strong></td><td>12</td><td><strong>13</strong></td><td>14</td><td>15</td><td>16</td><td><strong>17</strong></td><td>18</td><td><strong>19</strong></td><td>20</td>
+    </tr>
+    <tr>
+      <td>21</td><td>22</td><td><strong>23</strong></td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td><strong>29</strong></td><td>30</td>
+    </tr>
+    <tr>
+      <td><strong>31</strong></td><td>32</td><td>33</td><td>34</td><td>35</td><td>36</td><td><strong>37</strong></td><td>38</td><td>39</td><td>40</td>
+    </tr>
+    <tr>
+      <td><strong>41</strong></td><td>42</td><td><strong>43</strong></td><td>44</td><td>45</td><td>46</td><td><strong>47</strong></td><td>48</td><td>49</td><td>50</td>
+    </tr>
+    <tr>
+      <td>51</td><td>52</td><td><strong>53</strong></td><td>54</td><td>55</td><td>56</td><td>57</td><td>58</td><td><strong>59</strong></td><td>60</td>
+    </tr>
+    <tr>
+      <td><strong>61</strong></td><td>62</td><td>63</td><td>64</td><td>65</td><td>66</td><td><strong>67</strong></td><td>68</td><td>69</td><td>70</td>
+    </tr>
+    <tr>
+      <td><strong>71</strong></td><td>72</td><td><strong>73</strong></td><td>74</td><td>75</td><td>76</td><td>77</td><td>78</td><td><strong>79</strong></td><td>80</td>
+    </tr>
+    <tr>
+      <td>81</td><td>82</td><td><strong>83</strong></td><td>84</td><td>85</td><td>86</td><td>87</td><td>88</td><td><strong>89</strong></td><td>90</td>
+    </tr>
+    <tr>
+      <td>91</td><td>92</td><td>93</td><td>94</td><td>95</td><td>96</td><td><strong>97</strong></td><td>98</td><td>99</td><td>100</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="box tip">
+  <span class="label">📌 檢驗質數的黃金法則</span>
+  要判斷大於 $1$ 的整數 $n$ 是不是質數，只需用<strong>所有不大於 $\sqrt{n}$ 的質數</strong>去試除 $n$：
+  <ul>
+    <li>只要被其中一個質數整除，$n$ 就是<strong>合數</strong>。</li>
+    <li>如果全部都不能整除，$n$ 一定是<strong>質數</strong>！（因為若 $n$ 是合數，它必有一個 $\le \sqrt{n}$ 的因數，而這個因數又必有質因數。）</li>
+  </ul>
+  <strong>考場陷阱數</strong>：$51 = 3 \times 17$、$57 = 3 \times 19$、$87 = 3 \times 29$、$91 = 7 \times 13$、$119 = 7 \times 17$、$143 = 11 \times 13$，這些長得很像質數，其實都是合數，一定要特別小心！
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5</span>
+  判斷下列各數是質數還是合數：(1) $91$　(2) $101$　(3) $143$　(4) $173$。
+  <details><summary>看詳解</summary><div>
+    <strong>(1) $91$</strong>：$9^2 = 81 \lt  91 \lt  100 = 10^2$，只需試質數 $2, 3, 5, 7$。<br>
+    不是 $2, 3, 5$ 的倍數；試 $7$：$91 = 7 \times 13$，整除！故 $91$ 是<strong>合數</strong>。<br><br>
+    <strong>(2) $101$</strong>：$10^2 = 100 \lt  101 \lt  121 = 11^2$，只需試質數 $2, 3, 5, 7$。<br>
+    $101$ 明顯不是 $2, 3, 5$ 的倍數；$101 \div 7 = 14 \text{ 餘 } 3$，不能整除。故 $101$ 是<strong>質數</strong>。<br><br>
+    <strong>(3) $143$</strong>：$11^2 = 121 \lt  143 \lt  144 = 12^2$，只需試質數 $2, 3, 5, 7, 11$。<br>
+    不是 $2, 3, 5$ 的倍數；$143 \div 7 = 20 \text{ 餘 } 3$；用 $11$ 判別法：$(1+3)-4 = 0$，是 $11$ 的倍數（$143 = 11 \times 13$）。故 $143$ 是<strong>合數</strong>。<br><br>
+    <strong>(4) $173$</strong>：$13^2 = 169 \lt  173 \lt  196 = 14^2$，只需試質數 $2, 3, 5, 7, 11, 13$。<br>
+    <ul>
+      <li>不是 $2, 5$（個位 $3$）；數字和 $1+7+3=11$ 不是 $3$ 的倍數。</li>
+      <li>$173 \div 7 = 24 \text{ 餘 } 5$。</li>
+      <li>$(1+3)-7 = -3$，不是 $11$ 的倍數。</li>
+      <li>$173 \div 13 = 13 \text{ 餘 } 4$。</li>
+    </ul>
+    全部都不能整除，故 $173$ 是<strong>質數</strong>。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6</span>
+  已知兩個質數的和為 $40$，請問這兩個質數的乘積最大是多少？最小又是多少？
+  <details><summary>看詳解</summary><div>
+    <strong>想法</strong>：先找出所有小於 $40$ 的質數，配對出和為 $40$ 的組合。<br>
+    $40$ 以內的質數有：$2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37$。<br>
+    檢查「$40 -$ 質數」是否仍為質數（從較小的一邊找，只需找到 $20$ 為止）：
+    <ul>
+      <li>$40 = 2 + 38$（$38$ 非質數）</li>
+      <li>$40 = 3 + 37$（兩者皆質數 $\checkmark$，乘積 $3 \times 37 = 111$）</li>
+      <li>$40 = 5 + 35$（$35$ 非質數）</li>
+      <li>$40 = 7 + 33$（$33$ 非質數）</li>
+      <li>$40 = 11 + 29$（兩者皆質數 $\checkmark$，乘積 $11 \times 29 = 319$）</li>
+      <li>$40 = 13 + 27$（$27$ 非質數）</li>
+      <li>$40 = 17 + 23$（兩者皆質數 $\checkmark$，乘積 $17 \times 23 = 391$）</li>
+      <li>$40 = 19 + 21$（$21$ 非質數）</li>
+    </ul>
+    <strong>直覺驗證</strong>：和固定時，兩數越接近乘積越大，兩數差越遠乘積越小。<br>
+    答：乘積最大為 $391$（$17$ 與 $23$），最小為 $111$（$3$ 與 $37$）。
+  </div></details>
+</div>
+
+<h2>四、質因數分解與標準分解式</h2>
+<p>既然合數一定可以再拆開，如果我們不斷地把合數拆成更小的因數，直到每一個因數都拆不動（也就是全部變成質數）為止，會發生什麼事？</p>
+
+<div class="box def">
+  <span class="label">定義　質因數、質因數分解與標準分解式</span>
+  <ul>
+    <li>如果一個數 $p$ 是 $a$ 的因數，而且 $p$ 本身又是質數，就稱 $p$ 是 $a$ 的<strong>質因數</strong>。</li>
+    <li>把一個大於 $1$ 的正整數寫成幾個質數的連乘積，稱為<strong>質因數分解</strong>。</li>
+    <li>將質因數分解的結果，依質因數<strong>由小到大</strong>排列，並將相同的質因數合併寫成<strong>指數（次方）</strong>形式，稱為這個數的<strong>標準分解式</strong>。</li>
+  </ul>
+  例如 $72 = 2 \times 2 \times 2 \times 3 \times 3 = 2^3 \times 3^2$，其中 $2^3 \times 3^2$ 就是 $72$ 的標準分解式，而 $72$ 的質因數有 $2$ 和 $3$。
+</div>
+
+<p>做質因數分解有兩種最實用的工具：<strong>樹狀圖法</strong>（直觀，怎麼拆都會得到一樣的質數）與<strong>短除法</strong>（最常用、整齊快速）。下圖以 $72$ 為例，比較兩種不同的樹狀圖拆法，可以看到不管第一步先拆 $8\times 9$ 還是 $6\times 12$，最後底部的質數（深藍色圓圈）都完全一樣！</p>
+
+<svg width="560" height="200" viewBox="0 0 560 200" role="img" aria-label="72 的兩種質因數分解樹狀圖">
+  <!-- 左樹：72 -> 8 x 9 -->
+  <g stroke="#5f6b7a" stroke-width="1.8">
+    <line x1="135" y1="35" x2="85" y2="75"/>
+    <line x1="135" y1="35" x2="185" y2="75"/>
+    <line x1="85" y1="95" x2="55" y2="130"/>
+    <line x1="85" y1="95" x2="115" y2="130"/>
+    <line x1="115" y1="150" x2="90" y2="178"/>
+    <line x1="115" y1="150" x2="140" y2="178"/>
+    <line x1="185" y1="95" x2="165" y2="130"/>
+    <line x1="185" y1="95" x2="210" y2="130"/>
+  </g>
+  <g font-size="15" text-anchor="middle" font-weight="600">
+    <circle cx="135" cy="25" r="16" fill="#f1efe8" stroke="#5f6b7a"/><text x="135" y="30" fill="#1f2933">72</text>
+    <circle cx="85" cy="85" r="15" fill="#f1efe8" stroke="#5f6b7a"/><text x="85" y="90" fill="#1f2933">8</text>
+    <circle cx="185" cy="85" r="15" fill="#f1efe8" stroke="#5f6b7a"/><text x="185" y="90" fill="#1f2933">9</text>
+    <circle cx="55" cy="140" r="14" fill="#2f5d8a"/><text x="55" y="145" fill="#fff">2</text>
+    <circle cx="115" cy="140" r="14" fill="#f1efe8" stroke="#5f6b7a"/><text x="115" y="145" fill="#1f2933">4</text>
+    <circle cx="90" cy="184" r="14" fill="#2f5d8a"/><text x="90" y="189" fill="#fff">2</text>
+    <circle cx="140" cy="184" r="14" fill="#2f5d8a"/><text x="140" y="189" fill="#fff">2</text>
+    <circle cx="165" cy="140" r="14" fill="#2f5d8a"/><text x="165" y="145" fill="#fff">3</text>
+    <circle cx="210" cy="140" r="14" fill="#2f5d8a"/><text x="210" y="145" fill="#fff">3</text>
+  </g>
+  <!-- 中間等號 -->
+  <text x="280" y="105" font-size="16" text-anchor="middle" fill="#2f5d8a" font-weight="700">結果相同</text>
+  <text x="280" y="128" font-size="15" text-anchor="middle" fill="#1f2933">2³ × 3²</text>
+  <!-- 右樹：72 -> 6 x 12 -->
+  <g stroke="#5f6b7a" stroke-width="1.8">
+    <line x1="425" y1="35" x2="375" y2="75"/>
+    <line x1="425" y1="35" x2="475" y2="75"/>
+    <line x1="375" y1="95" x2="350" y2="130"/>
+    <line x1="375" y1="95" x2="400" y2="130"/>
+    <line x1="475" y1="95" x2="450" y2="130"/>
+    <line x1="475" y1="95" x2="505" y2="130"/>
+    <line x1="505" y1="150" x2="480" y2="178"/>
+    <line x1="505" y1="150" x2="530" y2="178"/>
+  </g>
+  <g font-size="15" text-anchor="middle" font-weight="600">
+    <circle cx="425" cy="25" r="16" fill="#f1efe8" stroke="#5f6b7a"/><text x="425" y="30" fill="#1f2933">72</text>
+    <circle cx="375" cy="85" r="15" fill="#f1efe8" stroke="#5f6b7a"/><text x="375" y="90" fill="#1f2933">6</text>
+    <circle cx="475" cy="85" r="15" fill="#f1efe8" stroke="#5f6b7a"/><text x="475" y="90" fill="#1f2933">12</text>
+    <circle cx="350" cy="140" r="14" fill="#2f5d8a"/><text x="350" y="145" fill="#fff">2</text>
+    <circle cx="400" cy="140" r="14" fill="#2f5d8a"/><text x="400" y="145" fill="#fff">3</text>
+    <circle cx="450" cy="140" r="14" fill="#2f5d8a"/><text x="450" y="145" fill="#fff">3</text>
+    <circle cx="505" cy="140" r="14" fill="#f1efe8" stroke="#5f6b7a"/><text x="505" y="145" fill="#1f2933">4</text>
+    <circle cx="480" cy="184" r="14" fill="#2f5d8a"/><text x="480" y="189" fill="#fff">2</text>
+    <circle cx="530" cy="184" r="14" fill="#2f5d8a"/><text x="530" y="189" fill="#fff">2</text>
+  </g>
+</svg>
+
+<div class="box thm">
+  <span class="label">定理　算術基本定理（唯一分解定理）</span>
+  每一個大於 $1$ 的正整數，都可以寫成質數的乘積，而且如果不計相乘的順序，這個寫法是<strong>唯一</strong>的。也就是說，每個大於 $1$ 的正整數都有唯一的一個<strong>標準分解式</strong>。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7</span>
+  將下列各數寫成標準分解式，並列出它們各自的所有質因數：<br>
+  (1) $180$　　(2) $540$
+  <details><summary>看詳解</summary><div>
+    <strong>想法</strong>：利用短除法，從最小的質數 $2, 3, 5, 7, \dots$ 依序試除，直到商成為質數為止。<br>
+    (1) 對 $180$ 做短除法：
+    $$180 \xrightarrow{\div 2} 90 \xrightarrow{\div 2} 45 \xrightarrow{\div 3} 15 \xrightarrow{\div 3} 5.$$
+    把左邊除數和最後的商全部乘起來：$180 = 2 \times 2 \times 3 \times 3 \times 5 = 2^2 \times 3^2 \times 5$。<br>
+    標準分解式為 $2^2 \times 3^2 \times 5$；所有質因數為 $2, 3, 5$。<br><br>
+    (2) 善用技巧：看到 $540 = 54 \times 10$，可以直接先拆開再合併！<br>
+    $54 = 2 \times 27 = 2 \times 3^3$，$10 = 2 \times 5$，合併起來：
+    $$540 = (2 \times 3^3) \times (2 \times 5) = 2^2 \times 3^3 \times 5.$$
+    （這比一步步除快得多，也呼應上一課的指數律！）<br>
+    標準分解式為 $2^2 \times 3^3 \times 5$；所有質因數為 $2, 3, 5$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8</span>
+  (1) 已知 $a = 2^3 \times 3^2 \times 5 \times 7$，請不算出 $a$ 的值，直接判斷 $18$、$45$、$56$、$75$ 中，哪些是 $a$ 的因數？<br>
+  (2) 求最小的正整數 $k$，使得 $180 \times k$ 成為一個完全平方數（即某個整數的平方）。
+  <details><summary>看詳解</summary><div>
+    <strong>(1) 想法</strong>：若 $b$ 是 $a$ 的因數，那麼 $b$ 的標準分解式裡，<strong>不能出現 $a$ 沒有的質因數，且每個質因數的次方都必須小於或等於 $a$ 中對應的次方</strong>。<br>
+    把四個數都寫成標準分解式，與 $a = 2^3 \times 3^2 \times 5^1 \times 7^1$ 比較：
+    <ul>
+      <li>$18 = 2^1 \times 3^2$：$2$ 的次方 $1 \le 3$，$3$ 的次方 $2 \le 2$ $\Rightarrow$ <strong>是</strong> $a$ 的因數。</li>
+      <li>$45 = 3^2 \times 5^1$：$3$ 的次方 $2 \le 2$，$5$ 的次方 $1 \le 1$ $\Rightarrow$ <strong>是</strong> $a$ 的因數。</li>
+      <li>$56 = 2^3 \times 7^1$：$2$ 的次方 $3 \le 3$，$7$ 的次方 $1 \le 1$ $\Rightarrow$ <strong>是</strong> $a$ 的因數。</li>
+      <li>$75 = 3^1 \times 5^2$：$5$ 的次方是 $2 \gt  1$（超過 $a$ 擁有的 $5^1$）$\Rightarrow$ <strong>不是</strong> $a$ 的因數。</li>
+    </ul>
+    答：$18, 45, 56$ 是 $a$ 的因數，$75$ 不是。<br><br>
+    <strong>(2) 想法</strong>：一個數如果是「完全平方數」（例如 $36 = (2 \times 3)^2 = 2^2 \times 3^2$），它標準分解式中<strong>每一個質因數的次方都必須是偶數</strong>！<br>
+    由例題 7 已知 $180 = 2^2 \times 3^2 \times 5^1$。<br>
+    觀察次方：$2^2$（偶數）、$3^2$（偶數），只有 $5^1$ 的次方是奇數，還差一個 $5$ 就能湊成 $5^2$。<br>
+    因此最小的 $k = 5$，此時 $180 \times 5 = 2^2 \times 3^2 \times 5^2 = (2 \times 3 \times 5)^2 = 30^2 = 900$。<br>
+    答：最小的 $k = 5$。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🌟 延伸　正因數的個數與正因數總和公式</span>
+  <p>如果題目問「$360$ 有幾個正因數？所有正因數的和是多少？」一個一個列出來太容易漏掉了！利用標準分解式，我們可以秒殺這個問題：</p>
+  <p>設正整數 $N$ 的標準分解式為 $N = p_1^{a_1} \times p_2^{a_2} \times \cdots \times p_k^{a_k}$。$N$ 的每一個正因數，都可以透過「決定每個質因數要取幾次方」來造出來：</p>
+  <ul>
+    <li>質因數 $p_1$ 可以取 $0, 1, 2, \dots, a_1$ 次方，共有 $(a_1 + 1)$ 種選法；</li>
+    <li>質因數 $p_2$ 可以取 $0, 1, 2, \dots, a_2$ 次方，共有 $(a_2 + 1)$ 種選法；依此類推。</li>
+  </ul>
+  <p>因此：
+  $$\text{正因數個數} = (a_1 + 1)(a_2 + 1)\cdots(a_k + 1),$$
+  $$\text{正因數總和} = (1 + p_1 + p_1^2 + \cdots + p_1^{a_1})(1 + p_2 + \cdots + p_2^{a_2})\cdots(1 + p_k + \cdots + p_k^{a_k}).$$
+  （把上面那串括號用分配律全部展開，每一項正好就是一個正因數，不重複也不遺漏！）</p>
+  <p><strong>延伸例題</strong>：求 $360$ 的正因數個數，以及所有正因數的總和。</p>
+  <details><summary>看詳解</summary><div>
+    <strong>步驟 1</strong>：先做標準分解式：$360 = 36 \times 10 = (2^2 \times 3^2) \times (2 \times 5) = 2^3 \times 3^2 \times 5^1$。<br>
+    <strong>步驟 2</strong>：代入正因數個數公式（次方各加 $1$ 相乘）：
+    $$(3 + 1)(2 + 1)(1 + 1) = 4 \times 3 \times 2 = 24 \text{（個）}.$$
+    <strong>步驟 3</strong>：代入正因數總和公式：
+    $$(1 + 2 + 2^2 + 2^3)(1 + 3 + 3^2)(1 + 5) = (1+2+4+8)(1+3+9)(1+5) = 15 \times 13 \times 6 = 1170.$$
+    答：$360$ 有 $24$ 個正因數，所有正因數的總和為 $1170$。
+  </div></details>
+</div>
+
+<h2>五、公因數、最大公因數與互質</h2>
+<p>學會把單一個數拆解成標準分解式後，接下來我們要同時比較「兩個或多個數」之間的共同結構。想像你有一張長 $36$ 公分、寬 $24$ 公分的色紙，想把它全部裁成大小相同的正方形（邊長是整數公分，且不能有剩下的碎紙）。正方形的邊長必須同時能整除 $36$ 和 $24$——這正是「公因數」的概念！</p>
+
+<div class="box def">
+  <span class="label">定義　公因數、最大公因數與互質</span>
+  <ul>
+    <li>若正整數 $d$ 同時是 $a$ 與 $b$ 的因數，則稱 $d$ 是 $a$ 與 $b$ 的<strong>公因數</strong>。</li>
+    <li>所有公因數中最大的那一個，稱為 $a$ 與 $b$ 的<strong>最大公因數</strong>，台灣教科書通常記作 $(a, b)$（在國際與電腦領域也常記作 $\gcd(a, b)$）。三個數 $a, b, c$ 的最大公因數記作 $(a, b, c)$。</li>
+    <li>若兩個正整數 $a, b$ 的最大公因數為 $1$，即 $(a, b) = 1$（它們沒有大於 $1$ 的公因數），則稱 $a$ 與 $b$ <strong>互質</strong>。例如 $(8, 9) = 1$，所以 $8$ 與 $9$ 互質（注意：互質的兩個數<strong>不需要</strong>本身都是質數！）。</li>
+  </ul>
+</div>
+
+<svg width="560" height="265" viewBox="0 0 560 265" role="img" aria-label="長 36 公分、寬 24 公分的長方形裁成 6 個邊長 12 公分的正方形">
+  <rect x="130" y="38" width="300" height="200" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="2.5"/>
+  <line x1="230" y1="38" x2="230" y2="238" stroke="#2f5d8a" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <line x1="330" y1="38" x2="330" y2="238" stroke="#2f5d8a" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <line x1="130" y1="138" x2="430" y2="138" stroke="#2f5d8a" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <g font-size="14" fill="#1f2933" text-anchor="middle">
+    <text x="280" y="24" font-weight="600">長 36 公分（= 3 × 12）</text>
+    <text x="65" y="135" font-weight="600">寬 24 公分</text>
+    <text x="65" y="154" fill="#5f6b7a">(= 2 × 12)</text>
+    <text x="180" y="93" fill="#2f5d8a" font-weight="600">12 × 12</text>
+    <text x="280" y="93" fill="#2f5d8a">12 × 12</text>
+    <text x="380" y="93" fill="#2f5d8a">12 × 12</text>
+    <text x="180" y="193" fill="#2f5d8a">12 × 12</text>
+    <text x="280" y="193" fill="#2f5d8a">12 × 12</text>
+    <text x="380" y="193" fill="#2f5d8a">12 × 12</text>
+    <text x="280" y="258" font-size="13" fill="#5f6b7a">最大正方形邊長 = (36, 24) = 12 公分，最少可裁成 3 × 2 = 6 塊</text>
+  </g>
+</svg>
+
+<div class="box thm">
+  <span class="label">性質　公因數的結構與求法</span>
+  <ol>
+    <li><strong>公因數就是最大公因數的因數</strong>：要找出 $a, b$ 的「所有」正公因數，不必分別列出 $a$ 和 $b$ 的因數再比對，只要先求出 $(a, b)$，再列出 $(a, b)$ 的所有正因數即可！</li>
+    <li><strong>標準分解式法求 $(a, b)$</strong>：把兩數寫成標準分解式，取<strong>共同質因數的最小次方</strong>相乘。若沒有共同質因數，則 $(a, b) = 1$（互質）。</li>
+    <li><strong>短除法求 $(a, b)$</strong>：反覆用它們的共同質因數去除，直到最底下的商互質（對三個數則是「沒有共同大於 $1$ 的公因數」）為止，把左側所有除數相乘即得最大公因數。</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼用標準分解式求 $(a, b)$ 要取「共同質因數的最小次方」？</span>
+  以 $a = 2^3 \times 3^2 \times 5$、$b = 2^2 \times 3^3 \times 7$ 為例。<br>
+  在例題 8 我們已經知道：一個數 $d$ 要能整除 $a$，$d$ 裡每個質因數的次方都必須「不超過 $a$ 的次方」。現在 $d$ 要<strong>同時</strong>整除 $a$ 與 $b$，就必須同時滿足「不超過 $a$」且「不超過 $b$」：
+  <ul>
+    <li>對於質因數 $2$：$d$ 的次方要 $\le 3$ 且 $\le 2$，所以最多只能取 $\min(3, 2) = 2$ 次方。</li>
+    <li>對於質因數 $3$：$d$ 的次方要 $\le 2$ 且 $\le 3$，所以最多只能取 $\min(2, 3) = 2$ 次方。</li>
+    <li>對於質因數 $5$：$a$ 有 $5^1$，但 $b$ 沒有 $5$（可視為 $5^0$），所以 $d$ 最多取 $\min(1, 0) = 0$ 次方（不能含 $5$）。</li>
+    <li>對於質因數 $7$：同理，最多取 $\min(0, 1) = 0$ 次方（不能含 $7$）。</li>
+  </ul>
+  把每個質因數能取的「最高上限」全部乘起來，就是最大的公因數：$(a, b) = 2^2 \times 3^2 = 36$！<br>
+  反過來，下一節要學的<strong>最小公倍數 $[a, b]$</strong>，因為倍數必須「至少包含 $a$ 和 $b$ 的次方」，每個質因數的次方要 $\ge a$ 的次方且 $\ge b$ 的次方，所以最少要取<strong>所有出現過的質因數的最大次方</strong>：$[a, b] = 2^3 \times 3^3 \times 5 \times 7$。記住「因數比原數小（取最小）、倍數比原數大（取最大）」，永遠不會搞混！
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9</span>
+  (1) 求 $(72, 120)$，並寫出 $72$ 與 $120$ 的所有正公因數。<br>
+  (2) 求 $(48, 72, 108)$。
+  <details><summary>看詳解</summary><div>
+    <strong>(1)</strong> 先寫出標準分解式：
+    $$72 = 2^3 \times 3^2, \qquad 120 = 12 \times 10 = 2^3 \times 3 \times 5.$$
+    共同質因數是 $2$ 和 $3$，取最小次方：
+    $$(72, 120) = 2^3 \times 3^1 = 8 \times 3 = 24.$$
+    <strong>求所有正公因數</strong>：因為公因數就是最大公因數 $24$ 的因數，只要列出 $24$ 的所有正因數即可：$1, 2, 3, 4, 6, 8, 12, 24$，共 $8$ 個。<br><br>
+    <strong>(2)</strong> 寫出三數的標準分解式：
+    $$48 = 2^4 \times 3, \qquad 72 = 2^3 \times 3^2, \qquad 108 = 4 \times 27 = 2^2 \times 3^3.$$
+    三個數的共同質因數是 $2$ 與 $3$，分別取三個次方中的最小值：
+    $$(48, 72, 108) = 2^{\min(4,3,2)} \times 3^{\min(1,2,3)} = 2^2 \times 3^1 = 12.$$
+    （也可以用短除法：同時除以 $2$ 得 $24, 36, 54$；再除以 $2$ 得 $12, 18, 27$；再除以 $3$ 得 $4, 6, 9$。注意 $4, 6, 9$ 雖然兩兩有公因數，但三個數沒有共同大於 $1$ 的公因數，求最大公因數到此停止，得 $2 \times 2 \times 3 = 12$。）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10</span>
+  有一張長 $84$ 公分、寬 $60$ 公分的長方形海報紙，要全部裁成大小相同且邊長為整數公分的正方形（不能有剩餘）。<br>
+  (1) 正方形的邊長最大可以是幾公分？這時可以裁成幾張？<br>
+  (2) 如果希望裁出來的正方形<strong>至少有 $50$ 張</strong>，那麼正方形的邊長最大可以取幾公分？
+  <details><summary>看詳解</summary><div>
+    <strong>想法</strong>：「大長方形裁成小正方形且無剩餘」$\Rightarrow$ 正方形邊長必為長 $84$ 與寬 $60$ 的<strong>公因數</strong>。<br>
+    <strong>(1)</strong> 最大邊長即為最大公因數 $(84, 60)$。<br>
+    標準分解式：$84 = 2^2 \times 3 \times 7$，$60 = 2^2 \times 3 \times 5$。<br>
+    所以 $(84, 60) = 2^2 \times 3 = 12$（公分）。<br>
+    這時長邊可切 $84 \div 12 = 7$ 段，寬邊可切 $60 \div 12 = 5$ 段，共可裁成 $7 \times 5 = 35$ 張。<br><br>
+    <strong>(2)</strong> 邊長必須是 $12$ 的正因數，即 $1, 2, 3, 4, 6, 12$ 公分。我們希望邊長盡量大，所以從最大的往下檢查張數：
+    <ul>
+      <li>邊長 $12$ 公分：張數 $= (84 \div 12) \times (60 \div 12) = 7 \times 5 = 35$ 張（未滿 $50$ 張，不合）。</li>
+      <li>邊長 $6$ 公分：張數 $= (84 \div 6) \times (60 \div 6) = 14 \times 10 = 140$ 張（$\ge 50$ 張，符合！）。</li>
+    </ul>
+    答：(1) 邊長最大 $12$ 公分，可裁成 $35$ 張；(2) 邊長最大可取 $6$ 公分。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🌟 延伸　輾轉相除法（歐幾里得演算法）</span>
+  <p>如果題目要你求 $(1071, 462)$，兩個數字都很大，一時看不出共同質因數怎麼辦？古希臘數學家歐幾里得發現了一個超級巧妙的性質：</p>
+  <p>設 $a \gt  b$，若 $a \div b = q \text{ 餘 } r$（即 $a = bq + r$），則 <strong>$(a, b) = (b, r)$</strong>！<br>
+  <strong>為什麼？</strong>因為如果 $d$ 同時整除 $a$ 和 $b$，那 $d$ 一定也整除 $r = a - bq$；反過來如果 $d$ 同時整除 $b$ 和 $r$，那 $d$ 也整除 $a = bq + r$。所以「$(a, b)$ 的公因數」和「$(b, r)$ 的公因數」完全一樣，最大公因數自然也相等！</p>
+  <p>因此，我們可以反覆用「較大數除以較小數取餘數」，把數字越變越小，直到<strong>餘數為 $0$ 時，最後那個除數就是最大公因數</strong>！</p>
+  <p><strong>延伸例題</strong>：利用輾轉相除法求 $(1071, 462)$。</p>
+  <details><summary>看詳解</summary><div>
+    不斷做帶餘除法，把大數換成餘數：
+    <ul>
+      <li>$1071 \div 462 = 2 \text{ 餘 } 147$ $\implies (1071, 462) = (462, 147)$</li>
+      <li>$462 \div 147 = 3 \text{ 餘 } 21$ $\implies (462, 147) = (147, 21)$</li>
+      <li>$147 \div 21 = 7 \text{ 餘 } 0$（整除！）</li>
+    </ul>
+    餘數變成 $0$ 了，最後的除數 $21$ 就是最大公因數！<br>
+    驗算：$1071 = 21 \times 51$，$462 = 21 \times 22$，且 $(51, 22) = 1$，完全正確！<br>
+    答：$(1071, 462) = 21$。
+  </div></details>
+</div>
+
+<h2>六、公倍數與最小公倍數</h2>
+<p>現在把剛才的裁紙問題反過來想：如果你有許多張長 $6$ 公分、寬 $4$ 公分的長方形磁磚，想用它們拼出一個<strong>實心的正方形</strong>（不能重疊也不能切割），拼出來的正方形邊長必須同時是 $6$ 的倍數，也是 $4$ 的倍數。這就是「公倍數」與「最小公倍數」。</p>
+
+<div class="box def">
+  <span class="label">定義　公倍數與最小公倍數</span>
+  <ul>
+    <li>若正整數 $m$ 同時是 $a$ 與 $b$ 的倍數，則稱 $m$ 是 $a$ 與 $b$ 的<strong>公倍數</strong>。</li>
+    <li>所有正公倍數中最小的那一個，稱為 $a$ 與 $b$ 的<strong>最小公倍數</strong>，台灣教科書通常記作 $[a, b]$（也常記作 $\operatorname{lcm}(a, b)$）。三個數 $a, b, c$ 的最小公倍數記作 $[a, b, c]$。</li>
+  </ul>
+</div>
+
+<div class="box thm">
+  <span class="label">性質　公倍數的結構、求法與兩數乘積公式</span>
+  <ol>
+    <li><strong>公倍數就是最小公倍數的倍數</strong>：$a, b$ 的所有正公倍數就是 $[a, b] \times 1, [a, b] \times 2, [a, b] \times 3, \dots$</li>
+    <li><strong>標準分解式法求 $[a, b]$</strong>：取<strong>所有出現過的質因數的最大次方</strong>相乘。</li>
+    <li><strong>短除法求 $[a, b, c]$（特別注意！）</strong>：兩個數用短除法時，除到商互質後，把<strong>左側除數與底部商全部相乘</strong>（呈 L 字形）。但<strong>三個數</strong>用短除法求最小公倍數時，即使三個數已經沒有共同公因數，<strong>只要任兩個數還有公因數，就必須繼續除</strong>（不能除的那個數直接照抄下來），直到底部三個商「兩兩互質」為止，再全部相乘！</li>
+    <li><strong>兩數乘積性質</strong>：對任意兩個正整數 $a, b$，恆有
+    $$a \times b = (a, b) \times [a, b].$$
+    特別地，若 $a, b$ 互質（$(a, b)=1$），則 $[a, b] = a \times b$。</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼對兩數恆有 $a \times b = (a, b) \times [a, b]$？（但三數不成立！）</span>
+  用標準分解式來看，證明只需要一行！<br>
+  對於任意一個質因數 $p$，假設它在 $a$ 中的次方是 $x$，在 $b$ 中的次方是 $y$（沒出現就當 $0$ 次方）。<br>
+  <ul>
+    <li>在左邊 $a \times b$ 中，由指數律 $p^x \times p^y = p^{x+y}$，質因數 $p$ 的次方是 <strong>$x + y$</strong>。</li>
+    <li>在右邊 $(a, b) \times [a, b]$ 中，$(a, b)$ 取較小的次方 $\min(x, y)$，$[a, b]$ 取較大的次方 $\max(x, y)$，相乘後 $p$ 的次方是 <strong>$\min(x, y) + \max(x, y)$</strong>。</li>
+  </ul>
+  不管 $x$ 和 $y$ 誰大誰小，「較小那個」加「較大那個」永遠等於「兩個相加」，即 $\min(x, y) + \max(x, y) = x + y$！每個質因數的次方都完全相同，所以兩邊必定相等！<br>
+  <strong>那為什麼三個數不成立？</strong>因為三個數的次方 $x, y, z$，光取「最小」和「最大」，會漏掉「中間那個」！例如 $a=2, b=2, c=4$：$a\times b\times c = 16$，但 $(2,2,4) \times [2,2,4] = 2 \times 4 = 8 \ne 16$。所以這個公式<strong>只能用在兩個數</strong>！
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11</span>
+  (1) 求 $[24, 36]$。<br>
+  (2) 求 $[12, 18, 30]$（分別用標準分解式與短除法示範，體會三數短除法的關鍵）。
+  <details><summary>看詳解</summary><div>
+    <strong>(1)</strong> $24 = 2^3 \times 3$，$36 = 2^2 \times 3^2$。<br>
+    取所有質因數的最大次方：$[24, 36] = 2^3 \times 3^2 = 8 \times 9 = 72$。<br>
+    （驗算：$24 \times 36 = 864$，$(24, 36) = 12$，$12 \times 72 = 864$，吻合！）<br><br>
+    <strong>(2) 方法一（標準分解式，最不容易出錯）</strong>：<br>
+    $12 = 2^2 \times 3$，$18 = 2 \times 3^2$，$30 = 2 \times 3 \times 5$。<br>
+    出現過的質因數有 $2, 3, 5$，各取最大次方：
+    $$[12, 18, 30] = 2^2 \times 3^2 \times 5 = 4 \times 9 \times 5 = 180.$$
+    <strong>方法二（三數短除法）</strong>：
+    <ul>
+      <li>第一輪：三數同除以 $2$，得 $6, 9, 15$。</li>
+      <li>第二輪：三數同除以 $3$，得 $2, 3, 5$。</li>
+      <li>檢查底部 $2, 3, 5$：兩兩之間都沒有大於 $1$ 的公因數（兩兩互質），停止！</li>
+    </ul>
+    把除數與底部的商全乘起來：$2 \times 3 \times 2 \times 3 \times 5 = 180$。<br>
+    （<em>小提醒</em>：如果今天是求 $[4, 6, 9]$，三數沒有共同公因數，但 $4, 6$ 可同除以 $2$ 得 $2, 3, 9$，接著 $3, 9$ 還要再同除以 $3$ 得 $2, 1, 3$，這時 $2, 1, 3$ 才兩兩互質，得 $2 \times 3 \times 2 \times 1 \times 3 = 36$！）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12</span>
+  (1) 已知兩個正整數的最大公因數是 $12$，最小公倍數是 $180$，其中一數是 $36$，求另一數。<br>
+  (2) 若改為不知道這兩個數，只知道它們的最大公因數是 $12$、最小公倍數是 $180$，且兩數都大於 $12$，求這兩個數。
+  <details><summary>看詳解</summary><div>
+    <strong>(1)</strong> 直接套用兩數乘積性質 $a \times b = (a, b) \times [a, b]$：
+    $$36 \times b = 12 \times 180 \implies b = \frac{12 \times 180}{36} = 60.$$
+    驗算：$(36, 60) = 12$，$[36, 60] = 180$，完全正確！答：另一數為 $60$。<br><br>
+    <strong>(2) 想法（設 $a = dh, b = dk$ 的黃金技巧）</strong>：<br>
+    因為 $(a, b) = 12$，所以我們可以設 $a = 12h$、$b = 12k$，其中 $h, k$ 是正整數且 <strong>$(h, k) = 1$（$h$ 與 $k$ 互質）</strong>！<br>
+    這時最小公倍數就是 $[a, b] = 12 \times h \times k = 180$，兩邊同除以 $12$ 得：
+    $$h \times k = 15.$$
+    把 $15$ 拆成兩個互質的正整數相乘（不計順序）：
+    <ul>
+      <li>$h = 1, k = 15$ $\Rightarrow$ 兩數為 $12 \times 1 = 12$ 與 $12 \times 15 = 180$（不合題意「兩數都大於 $12$」）。</li>
+      <li>$h = 3, k = 5$（確認 $(3, 5)=1$）$\Rightarrow$ 兩數為 $12 \times 3 = 36$ 與 $12 \times 5 = 60$（符合！）。</li>
+    </ul>
+    答：這兩個數是 $36$ 與 $60$。
+  </div></details>
+</div>
+
+<h2>七、最大公因數與最小公倍數的應用題型總整理</h2>
+<p>解應用題最關鍵的第一步，是判斷題目究竟要找「比原數小的公因數」還是「比原數大的公倍數」。以下口訣幫你一秒分類：</p>
+<ul>
+  <li><strong>「大拆小」用公因數（$(a, b)$）</strong>：把大東西切小（裁正方形、剪繩子）、把一堆東西平分給人（分糖果、分組）、問「最多可以分給幾人／邊長最大幾公分」。</li>
+  <li><strong>「小拼大／週期循環」用公倍數（$[a, b]$）</strong>：把小磁磚拼大正方形、幾人排隊剛好排完、多班車同時發車、多顆齒輪同時回到原位、問「最少需要幾個／下一次同時發生是什麼時候」。</li>
+</ul>
+
+<p>例如：甲公車每 $6$ 分鐘發一班，乙公車每 $8$ 分鐘發一班，兩車在 $0$ 分鐘同時發車。從下圖的數線可以一眼看出，兩車會在 $[6, 8] = 24$ 分鐘的倍數（$24$ 分、$48$ 分……）再次同時發車！</p>
+
+<svg width="560" height="150" viewBox="0 0 560 150" role="img" aria-label="甲車每 6 分鐘、乙車每 8 分鐘發車，在 0、24、48 分鐘同時發車示意圖">
+  <!-- 同時發車垂直高亮 -->
+  <line x1="40" y1="22" x2="40" y2="120" stroke="#c06c3b" stroke-width="2" stroke-dasharray="4,3"/>
+  <line x1="280" y1="22" x2="280" y2="120" stroke="#c06c3b" stroke-width="2" stroke-dasharray="4,3"/>
+  <line x1="520" y1="22" x2="520" y2="120" stroke="#c06c3b" stroke-width="2" stroke-dasharray="4,3"/>
+  <!-- 兩條時間軸 -->
+  <line x1="40" y1="48" x2="535" y2="48" stroke="#2f5d8a" stroke-width="2"/>
+  <line x1="40" y1="96" x2="535" y2="96" stroke="#3c8c74" stroke-width="2"/>
+  <text x="15" y="53" font-size="13" font-weight="700" fill="#2f5d8a">甲</text>
+  <text x="15" y="101" font-size="13" font-weight="700" fill="#3c8c74">乙</text>
+  <!-- 甲車節點 (每 6 分 = 60px) -->
+  <g fill="#2f5d8a" font-size="11" text-anchor="middle">
+    <circle cx="40" cy="48" r="5"/><text x="40" y="36">0</text>
+    <circle cx="100" cy="48" r="4.5"/><text x="100" y="36">6</text>
+    <circle cx="160" cy="48" r="4.5"/><text x="160" y="36">12</text>
+    <circle cx="220" cy="48" r="4.5"/><text x="220" y="36">18</text>
+    <circle cx="280" cy="48" r="5.5" fill="#c06c3b"/><text x="280" y="36" fill="#c06c3b" font-weight="700">24</text>
+    <circle cx="340" cy="48" r="4.5"/><text x="340" y="36">30</text>
+    <circle cx="400" cy="48" r="4.5"/><text x="400" y="36">36</text>
+    <circle cx="460" cy="48" r="4.5"/><text x="460" y="36">42</text>
+    <circle cx="520" cy="48" r="5.5" fill="#c06c3b"/><text x="520" y="36" fill="#c06c3b" font-weight="700">48</text>
+  </g>
+  <!-- 乙車節點 (每 8 分 = 80px) -->
+  <g fill="#3c8c74" font-size="11" text-anchor="middle">
+    <circle cx="40" cy="96" r="5"/><text x="40" y="116">0</text>
+    <circle cx="120" cy="96" r="4.5"/><text x="120" y="116">8</text>
+    <circle cx="200" cy="96" r="4.5"/><text x="200" y="116">16</text>
+    <circle cx="280" cy="96" r="5.5" fill="#c06c3b"/><text x="280" y="116" fill="#c06c3b" font-weight="700">24</text>
+    <circle cx="360" cy="96" r="4.5"/><text x="360" y="116">32</text>
+    <circle cx="440" cy="96" r="4.5"/><text x="440" y="116">40</text>
+    <circle cx="520" cy="96" r="5.5" fill="#c06c3b"/><text x="520" y="116" fill="#c06c3b" font-weight="700">48</text>
+  </g>
+  <text x="280" y="142" font-size="13" text-anchor="middle" fill="#c06c3b" font-weight="600">同時發車時間 = [6, 8] 的倍數 = 0, 24, 48, … 分鐘</text>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 13</span>
+  某校童軍露營，學生總人數在 $200$ 到 $300$ 人之間。若每 $6$ 人一帳會多出 $5$ 人，每 $8$ 人一帳會多出 $7$ 人，每 $10$ 人一帳會多出 $9$ 人，請問參加露營的學生共有多少人？
+  <details><summary>看詳解</summary><div>
+    <strong>想法</strong>：看到「除以 $6$ 餘 $5$、除以 $8$ 餘 $7$、除以 $10$ 餘 $9$」，三個餘數看起來不同，但換個角度看——<strong>它們都「剛好不夠 $1$ 人」</strong>！<br>
+    <ul>
+      <li>每 $6$ 人一帳多 $5$ 人 $\iff$ 再多 $1$ 人就剛好湊滿 $6$ 人一帳（被 $6$ 整除）。</li>
+      <li>每 $8$ 人一帳多 $7$ 人 $\iff$ 再多 $1$ 人就剛好被 $8$ 整除。</li>
+      <li>每 $10$ 人一帳多 $9$ 人 $\iff$ 再多 $1$ 人就剛好被 $10$ 整除。</li>
+    </ul>
+    <strong>步驟 1</strong>：設學生有 $N$ 人，則 <strong>$N + 1$ 是 $6, 8, 10$ 的公倍數</strong>。<br>
+    <strong>步驟 2</strong>：求最小公倍數：$6 = 2 \times 3$，$8 = 2^3$，$10 = 2 \times 5$，故
+    $$[6, 8, 10] = 2^3 \times 3 \times 5 = 120.$$
+    <strong>步驟 3</strong>：$N + 1$ 必須是 $120$ 的倍數，即 $120, 240, 360, \dots$，因此 $N$ 可能是 $119, 239, 359, \dots$。<br>
+    因為題目規定人數在 $200$ 到 $300$ 人之間，唯一符合的是 $239$。<br>
+    <strong>驗算</strong>：$239 \div 6 = 39 \text{ 餘 } 5$，$239 \div 8 = 29 \text{ 餘 } 7$，$239 \div 10 = 23 \text{ 餘 } 9$，完全正確！<br>
+    答：學生共有 $239$ 人。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14</span>
+  老師把 $78$ 顆軟糖與 $115$ 顆巧克力平均分給班上每一位同學。每位同學分到的軟糖顆數相同，結果軟糖剩下 $3$ 顆；巧克力則是「再多 $5$ 顆就能剛好讓每位同學分到相同顆數」。請問班上最多有幾位同學？這時每位同學分到幾顆軟糖？巧克力再補 $5$ 顆後，每人可分幾顆？
+  <details><summary>看詳解</summary><div>
+    <strong>想法</strong>：看到「把物品平分給同學，求最多有幾位同學」$\Rightarrow$ 用<strong>最大公因數</strong>！但這裡有「剩下」和「不夠」，要先調整成「剛好分完的數量」：<br>
+    <ul>
+      <li>軟糖 $78$ 顆分完後<strong>剩下 $3$ 顆</strong> $\implies$ 真正分出去（能被人數整除）的是 $78 - 3 = 75$ 顆。</li>
+      <li>巧克力 $115$ 顆<strong>再多 $5$ 顆才能剛好分完</strong> $\implies$ 補上 $5$ 顆後 $115 + 5 = 120$ 顆能被人數整除。</li>
+    </ul>
+    <strong>步驟 1</strong>：同學人數必須同時整除 $75$ 與 $120$，也就是 $75$ 與 $120$ 的公因數。<br>
+    求最大公因數：$75 = 3 \times 5^2$，$120 = 2^3 \times 3 \times 5$，得
+    $$(75, 120) = 3 \times 5 = 15.$$
+    <strong>步驟 2（重要檢驗！）</strong>：同學人數也必須<strong>大於餘數與不足數</strong>（此處 $15 \gt  3$ 且 $15 \gt  5$，沒問題！如果求出來的人數比餘數還小，代表可以再多發一輪，就不合題意）。<br>
+    <strong>步驟 3</strong>：計算每人分到的數量：
+    <ul>
+      <li>軟糖：$75 \div 15 = 5$ 顆（$15 \times 5 = 75$，剩 $3$ 顆）。</li>
+      <li>巧克力：補上 $5$ 顆後共 $120$ 顆，每人 $120 \div 15 = 8$ 顆（$15 \times 8 = 120$）。</li>
+    </ul>
+    答：班上最多有 $15$ 位同學；軟糖每人分到 $5$ 顆，巧克力補上 $5$ 顆後每人可分 $8$ 顆。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🌟 延伸　中國剩餘定理入門（餘數與不足數都不同時怎麼辦？）</span>
+  <p>在例題 13 中，三個條件的「不足數」剛好都是 $1$；如果遇到古書《孫子算經》裡的名題「物不知數」——<strong>除以 $3$ 餘 $2$、除以 $5$ 餘 $3$、除以 $7$ 餘 $2$</strong>，餘數既不相同，不足數（$1, 2, 5$）也不同，該怎麼找最小的正整數？</p>
+  <p><strong>策略：逐一滿足條件，用「前面除數的最小公倍數」往上加！</strong></p>
+  <p><strong>延伸例題</strong>：求滿足「除以 $3$ 餘 $2$、除以 $5$ 餘 $3$、除以 $7$ 餘 $2$」的最小正整數，以及所有符合條件的正整數通式。</p>
+  <details><summary>看詳解</summary><div>
+    <strong>步驟 1（先看較容易合併的兩個條件）</strong>：觀察到「除以 $3$ 餘 $2$」和「除以 $7$ 餘 $2$」餘數相同！<br>
+    所以這個數減 $2$ 後，同時是 $3$ 和 $7$ 的倍數（即 $21$ 的倍數），可寫成 $21k + 2$（$k = 0, 1, 2, \dots$）：
+    $$2,\ 23,\ 44,\ 65,\ 86,\ \dots$$
+    <strong>步驟 2（再篩選「除以 $5$ 餘 $3$」）</strong>：依序檢查上述數除以 $5$ 的餘數：
+    <ul>
+      <li>$2 \div 5 = 0 \text{ 餘 } 2$（不合）</li>
+      <li>$23 \div 5 = 4 \text{ 餘 } 3$（符合！）</li>
+    </ul>
+    <strong>步驟 3（寫出通式）</strong>：既然 $23$ 已經同時滿足三個條件，只要每次加上 $[3, 5, 7] = 105$，除以 $3, 5, 7$ 的餘數都不會改變！<br>
+    因此，最小正整數是 $23$，所有符合條件的正整數為 $23 + 105n$（$n = 0, 1, 2, \dots$，如 $23, 128, 233, \dots$）。<br>
+    答：最小正整數為 $23$。
+  </div></details>
+</div>
+
+
+<h2>八、常見錯誤</h2>
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>把 $1$ 當成質數，或把 $2$ 當成合數。</strong>錯在：質數要求「恰有兩個正因數」，$1$ 只有一個正因數（$1$ 自己），所以 $1$ 既非質數也非合數；$2$ 的正因數是 $1$ 與 $2$，恰有兩個，所以 $2$ 是質數，而且是唯一的偶質數。</li>
+    <li><strong>以為奇數都是質數。</strong>$9=3^2$、$15=3\times5$、$21=3\times7$、$91=7\times13$ 都是奇合數。正確做法：用不大於 $\sqrt{n}$ 的質數逐一試除。</li>
+    <li><strong>找因數時漏掉 $1$ 與自己，或只找一半。</strong>因數成對出現，找到 $d$ 就要寫出配對的 $n\div d$。例如 $42$ 的因數共 $8$ 個，不是只有 $1,2,3,6$。</li>
+    <li><strong>分不清因數與倍數。</strong>$3$ 是 $12$ 的因數，$12$ 是 $3$ 的倍數，方向不能顛倒。因數有限個、最大是自己；倍數有無限多個、最小是自己。</li>
+    <li><strong>用 $2$ 與 $6$ 判斷 $12$ 的倍數。</strong>$12$ 的倍數必須同時是 $3$ 與 $4$ 的倍數（$3$、$4$ 互質）。反例：$6$ 是 $2$ 與 $6$ 的倍數，但不是 $12$ 的倍數。正確做法：拆成「互質的兩個數」再合併判別。</li>
+    <li><strong>$11$ 的判別法差值只認 $0$。</strong>奇偶位數字和的差只要是 $11$ 的倍數即可，包含 $0$、$\pm 11$。例如 $4719$：$(4+1)-(7+9)=-11$，所以是 $11$ 的倍數。</li>
+    <li><strong>標準分解式忘了合併指數、順序亂排。</strong>$72=2\times2\times2\times3\times3$ 要寫成 $2^3\times3^2$，質因數由小到大排列。</li>
+    <li><strong>公因數與公倍數取反。</strong>最大公因數取共同質因數的「最小」次方，最小公倍數取所有質因數的「最大」次方。口訣：因數比原數小、倍數比原數大。</li>
+    <li><strong>三個數也用 $a\times b\times c=(a,b,c)\times[a,b,c]$。</strong>這個公式只適用於兩個數。反例：$a=2,b=2,c=4$ 時，左邊 $16$，右邊 $2\times4=8$。</li>
+    <li><strong>餘數題直接取最小公倍數。</strong>「除以 $6$ 餘 $5$」要先改寫成「多 $1$ 就整除」，答案是 $[6,8,10]\times n-1$，不是 $[6,8,10]$ 的倍數。</li>
+  </ul>
+</div>
+
+<h2>九、隨堂練習</h2>
+<ol class="practice">
+  <li>列出 $60$ 的所有正因數，並說明共有幾個。<div class="answer-space"></div></li>
+  <li>利用倍數判別法，判斷 $6237$ 是 $2, 3, 4, 5, 9, 11$ 中哪些數的倍數。<div class="answer-space"></div></li>
+  <li>判斷 $97$ 與 $119$ 是質數還是合數，並寫出理由。<div class="answer-space"></div></li>
+  <li>將 $504$ 寫成標準分解式。<div class="answer-space"></div></li>
+  <li>求 $(84, 126)$ 與 $[84, 126]$，並用 $a\times b=(a,b)\times[a,b]$ 驗算。<div class="answer-space"></div></li>
+  <li>老師有 $36$ 顆糖與 $48$ 塊餅乾，要平分成相同的禮物袋且沒有剩餘，最多可做幾袋？每袋各有幾顆糖、幾塊餅乾？<div class="answer-space"></div></li>
+  <li>甲每 $12$ 天值日一次，乙每 $18$ 天值日一次，今天兩人同時值日，至少再過幾天兩人會再同時值日？<div class="answer-space"></div></li>
+  <li>三位數 $4\square6$（$\square$ 為一個數字）是 $9$ 的倍數，求 $\square$。<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案</summary><div>
+  1. $60$ 的因數：$1,2,3,4,5,6,10,12,15,20,30,60$，共 $12$ 個。（$7^2=49\lt 60\lt 64=8^2$，試到 $7$，配對 $1\times60,2\times30,3\times20,4\times15,5\times12,6\times10$。）<br>
+  2. 個位 $7$：不是 $2,5$ 的倍數；末兩位 $37$ 不是 $4$ 的倍數；數字和 $6+2+3+7=18$，是 $3$ 與 $9$ 的倍數；$(7+2)-(3+6)=0$，是 $11$ 的倍數。答：$3, 9, 11$。（驗算：$6237=9\times693=11\times567$。）<br>
+  3. $97$：$9^2=81\lt 97\lt 100$，試 $2,3,5,7$ 都不整除（$97=7\times13+6$），所以是質數。$119=7\times17$，是合數。<br>
+  4. $504=8\times63=2^3\times(3^2\times7)=2^3\times3^2\times7$。<br>
+  5. $84=2^2\times3\times7$，$126=2\times3^2\times7$。$(84,126)=2\times3\times7=42$，$[84,126]=2^2\times3^2\times7=252$。驗算：$84\times126=10584=42\times252$。<br>
+  6. $(36,48)=12$，所以最多 $12$ 袋；每袋 $36\div12=3$ 顆糖、$48\div12=4$ 塊餅乾。<br>
+  7. $[12,18]=36$，所以至少再過 $36$ 天。<br>
+  8. 數字和 $4+\square+6=10+\square$ 要是 $9$ 的倍數，$\square$ 介於 $0\sim9$，故 $10+\square=18$，$\square=8$。（$486=9\times54$。）
+</div></details>
+
+<h2>十、課後習題</h2>
+<h3>基礎題</h3>
+<ol class="practice">
+  <li>列出 $72$ 的所有正因數，共有幾個？</li>
+  <li>$1$ 到 $50$ 之間共有幾個質數？請全部列出。</li>
+  <li>將 $1260$ 寫成標準分解式。</li>
+  <li>求 $(150, 225)$ 與 $[150, 225]$。</li>
+  <li>三位數 $5\square4$ 是 $11$ 的倍數，求 $\square$。</li>
+</ol>
+<h3>進階題</h3>
+<ol class="practice" start="6">
+  <li>求 $(56,84,140)$ 與 $[56,84,140]$。</li>
+  <li>長 $150$ 公分、寬 $90$ 公分的地板要用正方形磁磚鋪滿且不切割，邊長為整數公分。邊長最大是多少？此時需要幾塊磁磚？</li>
+  <li>三盞燈分別每 $4$ 秒、$6$ 秒、$10$ 秒閃一次，$0$ 秒時同時閃。從 $0$ 秒起到 $180$ 秒（含 $180$ 秒），三盞燈共再同時閃幾次（不含 $0$ 秒那次）？</li>
+  <li>兩個正整數的最大公因數是 $6$，最小公倍數是 $72$，求所有可能的數對（不計順序）。</li>
+  <li>求最小的正整數 $n$，使得 $n$ 除以 $4$、$5$、$6$ 都餘 $3$。</li>
+  <li>求最小的正整數 $k$，使得 $252\times k$ 是完全平方數。</li>
+  <li>五位數 $7a28b$ 是 $45$ 的倍數，求所有可能的 $(a,b)$。</li>
+</ol>
+<h3>挑戰題</h3>
+<ol class="practice" start="13">
+  <li>求 $600$ 的正因數個數與所有正因數的總和。</li>
+  <li>證明：任意兩個連續正整數 $n$ 與 $n+1$ 互質。</li>
+  <li>求恰有 $15$ 個正因數的最小正整數。</li>
+  <li>$1$ 到 $100$ 之間，恰有 $3$ 個正因數的整數有哪些？</li>
+</ol>
+<details><summary>課後習題答案</summary><div>
+  1. $72$ 的因數：$1,2,3,4,6,8,9,12,18,24,36,72$，共 $12$ 個（也可由 $72=2^3\times3^2$ 得 $(3+1)(2+1)=12$）。<br>
+  2. $2,3,5,7,11,13,17,19,23,29,31,37,41,43,47$，共 $15$ 個。<br>
+  3. $1260=126\times10=(2\times3^2\times7)\times(2\times5)=2^2\times3^2\times5\times7$。<br>
+  4. $150=2\times3\times5^2$，$225=3^2\times5^2$。$(150,225)=3\times5^2=75$，$[150,225]=2\times3^2\times5^2=450$。（驗算：$150\times225=33750=75\times450$。）<br>
+  5. 由右至左奇數位：$4+5=9$；偶數位：$\square$。差 $9-\square$ 要是 $11$ 的倍數，且在 $0\sim9$ 之間，故 $\square=9$。（$594=11\times54$。）<br>
+  6. $56=2^3\times7$，$84=2^2\times3\times7$，$140=2^2\times5\times7$。最大公因數取共同質因數 $2,7$ 的最小次方：$2^2\times7=28$。最小公倍數取所有質因數最大次方：$2^3\times3\times5\times7=840$。<br>
+  7. $(150,90)=30$（$150=2\times3\times5^2$，$90=2\times3^2\times5$，取 $2\times3\times5$）。邊長最大 $30$ 公分；塊數 $(150\div30)\times(90\div30)=5\times3=15$ 塊。<br>
+  8. 同時閃的時間是 $[4,6,10]$ 的倍數。$4=2^2$，$6=2\times3$，$10=2\times5$，$[4,6,10]=2^2\times3\times5=60$。在 $60,120,180$ 三個時間同時閃，共 $3$ 次。<br>
+  9. 設兩數為 $6h$、$6k$，$(h,k)=1$，則最小公倍數 $6hk=72$，$hk=12$。互質的拆法：$(1,12)$、$(3,4)$（$(2,6)$ 不互質，剔除）。數對：$(6,72)$ 與 $(18,24)$。<br>
+  10. $n-3$ 是 $4,5,6$ 的公倍數，$[4,5,6]=60$，最小的正整數 $n$ 取 $n-3=60$，得 $n=63$。（驗算：$63=4\times15+3=5\times12+3=6\times10+3$。）<br>
+  11. $252=2^2\times3^2\times7$，只有 $7$ 的次方是奇數，所以 $k=7$，此時 $252\times7=1764=42^2$。<br>
+  12. $45=9\times5$，且 $9,5$ 互質。是 $5$ 的倍數 $\Rightarrow b=0$ 或 $5$。數字和 $7+a+2+8+b=17+a+b$ 要是 $9$ 的倍數：$b=0$ 時 $17+a=18\Rightarrow a=1$；$b=5$ 時 $22+a=27\Rightarrow a=5$。答：$(a,b)=(1,0)$ 或 $(5,5)$，即 $71280$、$75285$。<br>
+  13. $600=2^3\times3\times5^2$。個數 $(3+1)(1+1)(2+1)=24$；總和 $(1+2+4+8)(1+3)(1+5+25)=15\times4\times31=1860$。<br>
+  14. 設 $d$ 同時整除 $n$ 與 $n+1$，則 $d$ 整除它們的差 $(n+1)-n=1$，所以 $d=1$。公因數只有 $1$，故 $(n,n+1)=1$，兩數互質。<br>
+  15. 因為 $15=15=3\times5$，正因數個數公式 $(a_1+1)(a_2+1)\cdots=15$。(i) 只有一個質因數：$2^{14}=16384$；(ii) 兩個質因數：指數為 $4,2$，最小取 $2^4\times3^2=144$。比較得最小為 $144$。<br>
+  16. 恰有 $3$ 個正因數表示 $N=p^2$（$p$ 為質數）。$p=2,3,5,7$：$4,9,25,49$。（$11^2=121\gt 100$。）
+</div></details>
+
+<h2>十一、重點整理</h2>
+<div class="box tip">
+  <span class="label">📌 公式與概念整理</span>
+  <table>
+    <thead>
+      <tr><th>主題</th><th>重點</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>因數與倍數</td><td>$a=b\times q$ 時，$b$ 是 $a$ 的因數，$a$ 是 $b$ 的倍數；因數成對出現，只要試到 $\sqrt{a}$。</td></tr>
+      <tr><td>倍數判別</td><td>$2,5$ 看個位；$4$ 看末兩位；$3,9$ 看數字和；$11$ 看奇偶位數字和的差。</td></tr>
+      <tr><td>質數與合數</td><td>質數恰有 $2$ 個正因數；$1$ 非質非合；$2$ 是唯一偶質數；判斷用 $\le\sqrt{n}$ 的質數試除。</td></tr>
+      <tr><td>標準分解式</td><td>質因數由小到大、相同的合併成次方；分解式唯一（算術基本定理）。</td></tr>
+      <tr><td>最大公因數 $(a,b)$</td><td>取共同質因數的最小次方；公因數就是 $(a,b)$ 的因數；$(a,b)=1$ 為互質。</td></tr>
+      <tr><td>最小公倍數 $[a,b]$</td><td>取所有質因數的最大次方；公倍數就是 $[a,b]$ 的倍數。</td></tr>
+      <tr><td>兩數乘積</td><td>$a\times b=(a,b)\times[a,b]$（只限兩個數）。</td></tr>
+      <tr><td>應用題</td><td>大拆小、平分用公因數；小拼大、週期同時發生用公倍數；餘數、不足數先調整成整除。</td></tr>
+      <tr><td>延伸</td><td>正因數個數 $(a_1+1)(a_2+1)\cdots$；輾轉相除法 $(a,b)=(b,r)$。</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>學會了最大公因數與最小公倍數，下一課「分數的運算」就能派上用場：約分要用最大公因數，通分則要用最小公倍數。</p>
+
+<footer class="lesson">
+  <a href="lesson_3_指數律與科學記號.html">← 上一課：指數律與科學記號</a>
+  <a href="lesson_5_分數的運算.html">下一課：分數的運算 →</a>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中二年級（數A）｜第 3 課 和角公式</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">高中二年級（數A）</a> › 第 3 課</nav>
+
+<header class="lesson">
+  <div class="tag">高中二年級（數A）・第 3 課</div>
+  <h1>和角公式</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>理解並能由單位圓與餘弦定理嚴謹推導<strong>餘弦差角公式</strong> $\cos(\alpha-\beta)$，進而一口氣串連推出 $\cos(\alpha\pm\beta)$、$\sin(\alpha\pm\beta)$ 與 $\tan(\alpha\pm\beta)$。</li>
+    <li>熟練順用與逆用和差角公式，能求 $15^\circ$、$75^\circ$、$105^\circ$ 等非特殊角的精確值，並能靈活運用「配角（拆角）」與象限判號求未知角的三角函數值。</li>
+    <li>能將正切差角公式應用於坐標幾何，計算<strong>兩直線的夾角</strong>並反求滿足指定夾角的直線方程式。</li>
+    <li>推導並靈活運用<strong>二倍角公式</strong>、<strong>降次公式</strong>與<strong>半角公式</strong>，熟悉 $\cos2\theta$ 三種形式的選用時機，以及由 $\theta$ 的範圍正確判定 $\dfrac{\theta}{2}$ 的象限與正負號。</li>
+    <li>理解並熟練<strong>正餘弦函數的疊合</strong> $a\sin x+b\cos x=\sqrt{a^2+b^2}\,\sin(x+\varphi)$，能求無限制與有限制角度範圍內的最大值、最小值，以及結合二倍角與幾何圖形的極值問題。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li>高二第 1 課<a href="lesson_1_三角函數與單位圓.html">「三角函數與單位圓」</a>：
+      <ul>
+        <li>單位圓上標準位置角 $\theta$ 的終邊交點為 $P(\cos\theta,\ \sin\theta)$。</li>
+        <li>基本恆等式：平方關係 $\sin^2\theta+\cos^2\theta=1$、商數關係 $\tan\theta=\dfrac{\sin\theta}{\cos\theta}$。</li>
+        <li>象限正負口訣（ASTC）與化銳角公式：負角 $\cos(-\theta)=\cos\theta$、$\sin(-\theta)=-\sin\theta$；餘角 $\sin(90^\circ-\theta)=\cos\theta$、$\cos(90^\circ-\theta)=\sin\theta$；補角 $\sin(180^\circ-\theta)=\sin\theta$、$\cos(180^\circ-\theta)=-\cos\theta$。</li>
+        <li>特殊角值：$30^\circ$、$45^\circ$、$60^\circ$ 與象限角 $0^\circ,90^\circ,180^\circ,270^\circ$ 的 $\sin,\cos,\tan$ 值。</li>
+      </ul>
+    </li>
+    <li>高二第 2 課<a href="lesson_2_正弦定理與餘弦定理.html">「正弦定理與餘弦定理」</a>：餘弦定理 $c^2=a^2+b^2-2ab\cos C$。</li>
+    <li>高一第 4 課「直線方程式」：兩點距離公式 $\overline{PQ}=\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}$、直線斜率 $m=\tan\theta$（$\theta$ 為斜角，$0^\circ\le\theta\lt 180^\circ$ 且 $\theta\ne90^\circ$）、兩直線垂直條件 $m_1m_2=-1$。</li>
+    <li>國中／高一多項式與根式：完全平方公式、分母有理化與雙重根號化簡 $\sqrt{(a+b)\pm2\sqrt{ab}}=\sqrt{a}\pm\sqrt{b}$（$a\gt b\gt 0$）。</li>
+  </ul>
+</div>
+
+<h2>引言：$\sin(30^\circ+45^\circ)$ 等於 $\sin30^\circ+\sin45^\circ$ 嗎？</h2>
+<p>學完前兩課後，我們已經熟記 $30^\circ$、$45^\circ$、$60^\circ$ 的三角函數值。現在遇到一個很自然的問題：如果題目問 $\sin75^\circ$ 或 $\cos15^\circ$，因為 $75^\circ=45^\circ+30^\circ$、$15^\circ=45^\circ-30^\circ$，我們能不能直接「把括號拆開」，寫成 $\sin(45^\circ+30^\circ)=\sin45^\circ+\sin30^\circ$ 呢？</p>
+<p>先拿一個更簡單的例子檢驗一下：取 $\alpha=30^\circ$、$\beta=60^\circ$。</p>
+<ul>
+  <li>左邊：$\sin(30^\circ+60^\circ)=\sin90^\circ=1$。</li>
+  <li>右邊：$\sin30^\circ+\sin60^\circ=\dfrac12+\dfrac{\sqrt3}{2}\approx 1.366$——竟然超過了 $1$！</li>
+</ul>
+<p>我們知道對任何實數角，正弦值絕不可能超過 $1$，所以<strong>三角函數絕對不能像乘法那樣直接套用分配律</strong>，$\sin(\alpha+\beta)\ne\sin\alpha+\sin\beta$，$\cos(\alpha+\beta)\ne\cos\alpha+\cos\beta$。</p>
+<p>那該怎麼正確地把兩個角的「和」或「差」拆成各自三角函數的運算呢？這就是本課的主角——<strong>和角公式</strong>。不要被「這一課好像有好多公式」嚇到了！其實整個高中三角裡看起來琳瑯滿目的和角、差角、二倍角、降次、半角與疊合公式，<strong>全部都是從同一條根公式 $\cos(\alpha-\beta)$ 像大樹分枝一樣長出來的</strong>：</p>
+<ul>
+  <li><strong>樹根</strong>：用單位圓＋餘弦定理推出 $\cos(\alpha-\beta)$；</li>
+  <li><strong>第一層分枝（和差角）</strong>：代 $-\beta$ 得 $\cos(\alpha+\beta)$；用餘角代換得 $\sin(\alpha\pm\beta)$；相除得 $\tan(\alpha\pm\beta)$；</li>
+  <li><strong>第二層分枝（倍角與半角）</strong>：令 $\alpha=\beta=\theta$ 得二倍角公式；反解 $\cos2\theta$ 得降次公式與半角公式；</li>
+  <li><strong>逆向威力（疊合）</strong>：把正弦和角公式「倒過來念」，就能把 $a\sin x+b\cos x$ 合成單一正弦波，直接看穿極值與波形！</li>
+</ul>
+<p>只要抓緊這棵「公式家族樹」的推導脈絡，不但每一條公式都忘不掉，而且無論角度怎麼變、題目怎麼包裝，你都能一眼看穿該用哪一條工具。現在就從樹根 $\cos(\alpha-\beta)$ 出發！</p>
+
+<div class="box def">
+  <span class="label">定義　廣義角與同界角（先認識本課的「角」）</span>
+  <ul>
+    <li>在坐標平面上，角的<strong>始邊</strong>固定在 $x$ 軸正向，<strong>終邊</strong>繞原點旋轉而得。逆時針旋轉為<strong>正角</strong>，順時針旋轉為<strong>負角</strong>。旋轉量可以超過 $360^\circ$，這樣的角稱為<strong>廣義角</strong>。例如 $-30^\circ$（順時針轉 $30^\circ$）與 $400^\circ$（逆時針轉一圈再多 $40^\circ$）都是廣義角。白話說：廣義角就是「可以轉好幾圈、也可以往回轉」的角。</li>
+    <li>若兩個角的終邊相同，就稱為<strong>同界角</strong>，它們相差 $360^\circ$ 的整數倍。例如 $400^\circ$ 與 $40^\circ$ 是同界角，因為 $400^\circ-40^\circ=360^\circ$；$-30^\circ$ 與 $330^\circ$ 也是同界角。同界角的三角函數值完全相同，例如 $\sin400^\circ=\sin40^\circ$，$\cos(-30^\circ)=\cos330^\circ=\dfrac{\sqrt3}{2}$。</li>
+    <li>本課所有公式中的 $\alpha,\beta,\theta$ 都可以是廣義角，因此公式對<strong>所有實數角</strong>都成立，不必擔心角度太大或為負。</li>
+  </ul>
+</div>
+
+<h2>一、餘弦的和角與差角公式</h2>
+<p>上一課結尾我們留下了一個伏筆：<strong>把餘弦定理搬回單位圓上，就會誕生和角公式</strong>。想像單位圓上有兩點 $P$ 和 $Q$，它們分別對應標準位置角 $\alpha$ 與 $\beta$，所以坐標是 $P(\cos\alpha,\ \sin\alpha)$ 與 $Q(\cos\beta,\ \sin\beta)$。這兩條半徑 $\overline{OP}$、$\overline{OQ}$ 長度都是 $1$，夾角就是 $\alpha-\beta$。我們只要用<strong>兩種不同方法</strong>計算弦長平方 $\overline{PQ}^2$，再讓兩者相等，答案就會自己掉出來！</p>
+
+<svg width="490" height="340" viewBox="0 0 490 340" role="img" aria-label="單位圓上標準位置角 alpha 與 beta 對應點 P(cos alpha, sin alpha) 與 Q(cos beta, sin beta)，夾角為 alpha 減 beta，用以推導餘弦差角公式">
+  <!-- 坐標軸 -->
+  <line x1="35" y1="175" x2="415" y2="175" stroke="#5f6b7a" stroke-width="1.5"/>
+  <polygon points="415,175 406,170 406,180" fill="#5f6b7a"/>
+  <line x1="220" y1="325" x2="220" y2="20" stroke="#5f6b7a" stroke-width="1.5"/>
+  <polygon points="220,20 215,29 225,29" fill="#5f6b7a"/>
+  <text x="422" y="180" font-size="14" fill="#5f6b7a">x</text>
+  <text x="228" y="24" font-size="14" fill="#5f6b7a">y</text>
+
+  <!-- 單位圓: 圓心 (220,175), 半徑 125 -->
+  <circle cx="220" cy="175" r="125" fill="#fafbfd" stroke="#2f5d8a" stroke-width="2"/>
+  <text x="352" y="192" font-size="13" fill="#5f6b7a">(1, 0)</text>
+  <text x="202" y="193" font-size="14" font-weight="600" fill="#1f2933">O</text>
+
+  <!-- 三角形 OPQ 填色 -->
+  <polygon points="220,175 167.17,61.71 328.25,112.50" fill="#eaf2fb" fill-opacity="0.7" stroke="none"/>
+
+  <!-- 半徑 OP, OQ 與弦 PQ -->
+  <line x1="220" y1="175" x2="167.17" y2="61.71" stroke="#2f5d8a" stroke-width="2.2"/>
+  <line x1="220" y1="175" x2="328.25" y2="112.50" stroke="#2f5d8a" stroke-width="2.2"/>
+  <line x1="167.17" y1="61.71" x2="328.25" y2="112.50" stroke="#c0392b" stroke-width="2.4"/>
+
+  <!-- 角度弧線: beta (0°~30°, r=34), alpha (0°~115°, r=52), alpha-beta (30°~115°, r=68) -->
+  <path d="M 254,175 A 34,34 0 0 0 249.44,158.00" fill="none" stroke="#3c8c74" stroke-width="1.8"/>
+  <path d="M 272,175 A 52,52 0 0 0 198.02,127.87" fill="none" stroke="#8e44ad" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <path d="M 278.89,141.00 A 68,68 0 0 0 191.26,113.37" fill="none" stroke="#c0392b" stroke-width="2"/>
+
+  <!-- 點 P, Q, O -->
+  <circle cx="220" cy="175" r="3.5" fill="#1f2933"/>
+  <circle cx="167.17" cy="61.71" r="4.5" fill="#2f5d8a"/>
+  <circle cx="328.25" cy="112.50" r="4.5" fill="#2f5d8a"/>
+
+  <!-- 標籤 -->
+  <text x="167" y="47" font-size="14" font-weight="600" text-anchor="middle" fill="#1f2933">P(cos α, sin α)</text>
+  <text x="336" y="106" font-size="14" font-weight="600" fill="#1f2933">Q(cos β, sin β)</text>
+  <text x="260" y="167" font-size="14" fill="#3c8c74">β</text>
+  <text x="242" y="142" font-size="13.5" fill="#8e44ad">α</text>
+  <text x="244" y="104" font-size="14" font-weight="600" fill="#c0392b">α − β</text>
+  <text x="178" y="128" font-size="13.5" fill="#2f5d8a">1</text>
+  <text x="282" y="154" font-size="13.5" fill="#2f5d8a">1</text>
+  <text x="256" y="79" font-size="13.5" fill="#c0392b">弦長 PQ</text>
+</svg>
+
+<div class="box why">
+  <span class="label">為什麼　推導餘弦差角公式 $\cos(\alpha-\beta)$</span>
+  在單位圓上取標準位置角 $\alpha$ 與 $\beta$ 的終邊交點 $P(\cos\alpha,\ \sin\alpha)$ 與 $Q(\cos\beta,\ \sin\beta)$，顯然 $\overline{OP}=\overline{OQ}=1$。我們用兩種方法算 $\overline{PQ}^2$：
+  <ol>
+    <li><strong>方法一（兩點距離公式）</strong>：
+      $$\begin{aligned}
+      \overline{PQ}^2 &= (\cos\alpha-\cos\beta)^2 + (\sin\alpha-\sin\beta)^2 \\
+      &= (\cos^2\alpha-2\cos\alpha\cos\beta+\cos^2\beta) + (\sin^2\alpha-2\sin\alpha\sin\beta+\sin^2\beta) \\
+      &= (\cos^2\alpha+\sin^2\alpha) + (\cos^2\beta+\sin^2\beta) - 2(\cos\alpha\cos\beta+\sin\alpha\sin\beta) \\
+      &= 2 - 2(\cos\alpha\cos\beta+\sin\alpha\sin\beta).
+      \end{aligned}$$
+    </li>
+    <li><strong>方法二（在 $\triangle OPQ$ 中用餘弦定理）</strong>：
+      設 $\overline{OP}$ 與 $\overline{OQ}$ 的夾角為 $\theta$（$0^\circ\le\theta\le 180^\circ$），則
+      $$\overline{PQ}^2 = \overline{OP}^2 + \overline{OQ}^2 - 2\cdot\overline{OP}\cdot\overline{OQ}\cdot\cos\theta = 1^2 + 1^2 - 2\cos\theta = 2 - 2\cos\theta.$$
+    </li>
+  </ol>
+  <strong>關鍵確認：為什麼對任意廣義角 $\alpha,\beta$ 都有 $\cos\theta=\cos(\alpha-\beta)$？</strong><br>
+  將 $\alpha-\beta$ 化成最小正同界角 $\gamma\in[0^\circ,360^\circ)$，必有 $\cos(\alpha-\beta)=\cos\gamma$：
+  <ul>
+    <li>若 $0^\circ\le\gamma\le 180^\circ$，則夾角 $\theta=\gamma$，直接有 $\cos\theta=\cos\gamma=\cos(\alpha-\beta)$（包含 $\gamma=0^\circ$ 時 $P,Q$ 重合 $\overline{PQ}=0$，與 $\gamma=180^\circ$ 時 $P,Q$ 為直徑兩端 $\overline{PQ}=2$，也都完全符合！）。</li>
+    <li>若 $180^\circ\lt \gamma\lt 360^\circ$，則較小的夾角為 $\theta=360^\circ-\gamma\in(0^\circ,180^\circ)$，而 $\cos\theta=\cos(360^\circ-\gamma)=\cos(-\gamma)=\cos\gamma=\cos(\alpha-\beta)$！</li>
+  </ul>
+  將兩種方法算出的 $\overline{PQ}^2$ 相等：
+  $$2 - 2\cos(\alpha-\beta) = 2 - 2(\cos\alpha\cos\beta+\sin\alpha\sin\beta),$$
+  兩邊減去 $2$ 再同除以 $-2$，就證明了對<strong>任意實數（廣義角）$\alpha,\beta$</strong> 都成立：
+  $$\cos(\alpha-\beta) = \cos\alpha\cos\beta + \sin\alpha\sin\beta.$$
+</div>
+
+<p>這條式子有多強大？因為它對<strong>任意</strong>廣義角都成立，所以只要把裡面的 $\beta$ 換成 $-\beta$，立刻就能生出餘弦的和角公式！</p>
+
+<div class="box why">
+  <span class="label">為什麼　由差角秒推餘弦和角公式 $\cos(\alpha+\beta)$</span>
+  把 $\alpha+\beta$ 改寫成 $\alpha-(-\beta)$，代入剛剛證好的差角公式，再套用負角公式 $\cos(-\beta)=\cos\beta$ 與 $\sin(-\beta)=-\sin\beta$：
+  $$\begin{aligned}
+  \cos(\alpha+\beta) &= \cos\big(\alpha-(-\beta)\big) \\
+  &= \cos\alpha\cos(-\beta) + \sin\alpha\sin(-\beta) \\
+  &= \cos\alpha\cos\beta - \sin\alpha\sin\beta.
+  \end{aligned}$$
+  完全不需要重新畫圖，三行就搞定！
+</div>
+
+<div class="box thm">
+  <span class="label">公式　餘弦的和角與差角公式</span>
+  對任意廣義角 $\alpha,\beta$，恆有：
+  $$\cos(\alpha-\beta) = \cos\alpha\cos\beta + \sin\alpha\sin\beta,$$
+  $$\cos(\alpha+\beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta.$$
+  <strong>記憶口訣：</strong>「<strong>$\cos$ 很自私，同類相乘放一起，中間符號要相反</strong>」（簡稱 <strong>cc ss 異號</strong>：括號內是「$-$」，展開就是「$+$」；括號內是「$+$」，展開就是「$-$」）。
+</div>
+
+<div class="box tip"><span class="label">🔢 數字驗證　餘弦差角公式</span>
+  取 $\alpha=60^\circ$、$\beta=30^\circ$，則 $\alpha-\beta=30^\circ$。左邊 $\cos30^\circ=\dfrac{\sqrt3}{2}$。右邊：$\cos60^\circ\cos30^\circ+\sin60^\circ\sin30^\circ=\dfrac12\cdot\dfrac{\sqrt3}{2}+\dfrac{\sqrt3}{2}\cdot\dfrac12=\dfrac{\sqrt3}{4}+\dfrac{\sqrt3}{4}=\dfrac{\sqrt3}{2}$，左右相等，公式通過檢驗。<br>
+  再取一組特殊情形 $\alpha=\beta=90^\circ$：左邊 $\cos0^\circ=1$；右邊 $\cos90^\circ\cos90^\circ+\sin90^\circ\sin90^\circ=0+1=1$，同樣成立。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基本：求非特殊角的精確值）</span>
+  利用餘弦的和角與差角公式，求下列各值：(1) $\cos15^\circ$；　(2) $\cos75^\circ$；　(3) $\cos105^\circ$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到 $15^\circ, 75^\circ, 105^\circ$ 這種「$15^\circ$ 的倍數」，先想到把它拆成兩個<strong>特殊角</strong>（$30^\circ, 45^\circ, 60^\circ$）的和或差。<br>
+    (1) 把 $15^\circ$ 寫成 $45^\circ-30^\circ$（也可以寫成 $60^\circ-45^\circ$，結果一樣）：
+    $$\begin{aligned}
+    \cos15^\circ &= \cos(45^\circ-30^\circ) \\
+    &= \cos45^\circ\cos30^\circ + \sin45^\circ\sin30^\circ \\
+    &= \dfrac{\sqrt2}{2}\cdot\dfrac{\sqrt3}{2} + \dfrac{\sqrt2}{2}\cdot\dfrac12 = \dfrac{\sqrt6+\sqrt2}{4}.
+    \end{aligned}$$
+    (2) 把 $75^\circ$ 寫成 $45^\circ+30^\circ$：
+    $$\begin{aligned}
+    \cos75^\circ &= \cos(45^\circ+30^\circ) \\
+    &= \cos45^\circ\cos30^\circ - \sin45^\circ\sin30^\circ \\
+    &= \dfrac{\sqrt2}{2}\cdot\dfrac{\sqrt3}{2} - \dfrac{\sqrt2}{2}\cdot\dfrac12 = \dfrac{\sqrt6-\sqrt2}{4}.
+    \end{aligned}$$
+    (3) 方法一（用和角公式）：$105^\circ=60^\circ+45^\circ$，
+    $$\cos105^\circ = \cos60^\circ\cos45^\circ - \sin60^\circ\sin45^\circ = \dfrac12\cdot\dfrac{\sqrt2}{2} - \dfrac{\sqrt3}{2}\cdot\dfrac{\sqrt2}{2} = \dfrac{\sqrt2-\sqrt6}{4}.$$
+    （方法二檢查：用補角公式 $\cos105^\circ = \cos(180^\circ-75^\circ) = -\cos75^\circ = -\dfrac{\sqrt6-\sqrt2}{4} = \dfrac{\sqrt2-\sqrt6}{4}$，負值也符合第二象限角餘弦為負的直覺！）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（易錯陷阱：角度不能拆開後逐項套用）</span>
+  (1) 判斷等式 $\cos75^\circ=\cos45^\circ+\cos30^\circ$ 是否正確。<br>
+  (2) 用正確的公式求 $\cos75^\circ$ 的精確值，並與數值比較。<br>
+  (3) 若把 $\cos(45^\circ+30^\circ)$ 的展開式的符號寫錯，會得到什麼值？如何發現錯誤？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到 $75^\circ=45^\circ+30^\circ$，很多人會本能地把 $\cos$「拆開分配」。這是最常見的錯誤，所以先用<strong>數值粗略估計</strong>來檢查：$\cos75^\circ$ 應該在 $0$ 與 $1$ 之間，而且因為 $75^\circ$ 比 $45^\circ$ 大，在 $0^\circ\sim90^\circ$ 內餘弦是遞減的，所以 $\cos75^\circ$ 必須<strong>小於</strong> $\cos45^\circ\approx0.707$。<br>
+    (1) 右邊 $\cos45^\circ+\cos30^\circ=\dfrac{\sqrt2}{2}+\dfrac{\sqrt3}{2}\approx0.707+0.866=1.573$，已經大於 $1$，而任何角的餘弦都不會超過 $1$。另外 $\cos75^\circ\approx0.259$，兩邊不相等，所以<strong>等式不成立</strong>。<br>
+    (2) 用餘弦差角的「正確」形式（$\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta$）：
+    $$\begin{aligned}
+    \cos75^\circ &= \cos(45^\circ+30^\circ) \\
+    &= \cos45^\circ\cos30^\circ-\sin45^\circ\sin30^\circ \\
+    &= \dfrac{\sqrt2}{2}\cdot\dfrac{\sqrt3}{2}-\dfrac{\sqrt2}{2}\cdot\dfrac12 = \dfrac{\sqrt6-\sqrt2}{4}\approx0.259.
+    \end{aligned}$$
+    數值一致，所以這次的結果是對的。<br>
+    (3) 若把符號寫成「$+$」，得到 $\cos45^\circ\cos30^\circ+\sin45^\circ\sin30^\circ=\dfrac{\sqrt6+\sqrt2}{4}\approx0.966$。這其實是 $\cos15^\circ$ 的值！因為 $\cos(45^\circ-30^\circ)$ 才是正的展開式。由「結果 $0.966$ 大於 $\cos45^\circ\approx0.707$」就能立刻看出它不可能是 $\cos75^\circ$，因此符號一定寫錯了。<br>
+    <strong>結論：</strong>三角函數的和差角<strong>不能</strong>分配，必須使用公式；而符號錯誤可以用「大小關係」與「代入特殊角」快速檢查。
+  </div></details>
+</div>
+<div class="box ex">
+  <span class="label">例題 3（進階：已知三角函數值與象限求值）</span>
+  已知 $\alpha$ 為第二象限角且 $\sin\alpha=\dfrac35$，$\beta$ 為第三象限角且 $\cos\beta=-\dfrac{5}{13}$，求 $\cos(\alpha+\beta)$ 與 $\cos(\alpha-\beta)$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>公式裡同時需要 $\cos\alpha,\sin\alpha,\cos\beta,\sin\beta$ 四個數，目前只知道兩個，所以第一步一定要先用「平方關係＋象限判號」把缺的兩個補齊。<br>
+    ① 求 $\cos\alpha$：因為 $\alpha$ 在第二象限，所以 $\cos\alpha\lt 0$：
+    $$\cos\alpha = -\sqrt{1-\sin^2\alpha} = -\sqrt{1-\left(\dfrac35\right)^2} = -\dfrac45.$$
+    ② 求 $\sin\beta$：因為 $\beta$ 在第三象限，所以 $\sin\beta\lt 0$：
+    $$\sin\beta = -\sqrt{1-\cos^2\beta} = -\sqrt{1-\left(-\dfrac{5}{13}\right)^2} = -\dfrac{12}{13}.$$
+    ③ 代入餘弦和角與差角公式（特別留意負負得正！）：
+    $$\begin{aligned}
+    \cos(\alpha+\beta) &= \cos\alpha\cos\beta - \sin\alpha\sin\beta \\
+    &= \left(-\dfrac45\right)\left(-\dfrac{5}{13}\right) - \left(\dfrac35\right)\left(-\dfrac{12}{13}\right) \\
+    &= \dfrac{20}{65} + \dfrac{36}{65} = \dfrac{56}{65}.
+    \end{aligned}$$
+    $$\begin{aligned}
+    \cos(\alpha-\beta) &= \cos\alpha\cos\beta + \sin\alpha\sin\beta \\
+    &= \left(-\dfrac45\right)\left(-\dfrac{5}{13}\right) + \left(\dfrac35\right)\left(-\dfrac{12}{13}\right) \\
+    &= \dfrac{20}{65} - \dfrac{36}{65} = -\dfrac{16}{65}.
+    \end{aligned}$$
+    （合理性檢查：兩個結果都在 $[-1,1]$ 內；且 $90^\circ\lt \alpha\lt 180^\circ$、$180^\circ\lt \beta\lt 270^\circ$，故 $270^\circ\lt \alpha+\beta\lt 450^\circ$ 落在第四或第一象限，$\cos(\alpha+\beta)\gt 0$ 完全合理！）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（進階：逆用公式與「配角」技巧）</span>
+  (1) 求 $\cos70^\circ\cos25^\circ+\sin70^\circ\sin25^\circ$ 的值。<br>
+  (2) 已知 $0^\circ\lt \beta\lt \alpha\lt 90^\circ$，且 $\cos\alpha=\dfrac17$、$\cos(\alpha-\beta)=\dfrac{13}{14}$，求 $\cos\beta$ 與 $\beta$ 的度數。
+  <details><summary>看詳解</summary><div>
+    (1) <strong>想法：</strong>看到「$\cos\cdot\cos + \sin\cdot\sin$」而且兩個角度重複出現（$70^\circ$ 與 $25^\circ$），立刻想到<strong>逆用餘弦差角公式</strong>：
+    $$\cos70^\circ\cos25^\circ + \sin70^\circ\sin25^\circ = \cos(70^\circ-25^\circ) = \cos45^\circ = \dfrac{\sqrt2}{2}.$$
+    (2) <strong>想法：</strong>千萬不要傻傻把 $\cos(\alpha-\beta)$ 展開去硬解聯立方程組！這題要養成一個高中三角最重要的習慣——<strong>「用已知角湊出目標角」（配角／拆角技巧）</strong>。<br>
+    觀察已知角是「$\alpha$」和「$\alpha-\beta$」，目標角是「$\beta$」。怎麼用它們湊出 $\beta$？
+    $$\beta = \alpha - (\alpha-\beta)\text{！}$$
+    ① 先確認兩個已知角的象限並求出它們的 $\sin$ 值：<br>
+    ・由 $0^\circ\lt \alpha\lt 90^\circ$ 得 $\sin\alpha\gt 0$，故 $\sin\alpha = \sqrt{1-\left(\dfrac17\right)^2} = \sqrt{\dfrac{48}{49}} = \dfrac{4\sqrt3}{7}$。<br>
+    ・由 $0^\circ\lt \beta\lt \alpha\lt 90^\circ$ 得 $0^\circ\lt \alpha-\beta\lt 90^\circ$，故 $\sin(\alpha-\beta)\gt 0$，
+    $$\sin(\alpha-\beta) = \sqrt{1-\left(\dfrac{13}{14}\right)^2} = \sqrt{\dfrac{196-169}{196}} = \sqrt{\dfrac{27}{196}} = \dfrac{3\sqrt3}{14}.$$
+    ② 將 $\beta=\alpha-(\alpha-\beta)$ 代入餘弦差角公式：
+    $$\begin{aligned}
+    \cos\beta &= \cos\big(\alpha-(\alpha-\beta)\big) \\
+    &= \cos\alpha\cos(\alpha-\beta) + \sin\alpha\sin(\alpha-\beta) \\
+    &= \dfrac17\cdot\dfrac{13}{14} + \dfrac{4\sqrt3}{7}\cdot\dfrac{3\sqrt3}{14} \\
+    &= \dfrac{13 + 36}{98} = \dfrac{49}{98} = \dfrac12.
+    \end{aligned}$$
+    ③ 因為 $0^\circ\lt \beta\lt 90^\circ$ 且 $\cos\beta=\dfrac12$，所以 $\beta = 60^\circ$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（應用：鐘面上兩根指針的距離）</span>
+  一個鐘的時針長 $10$ 公分、分針長 $10$ 公分（兩針長度相同）。求 <strong>1:20</strong> 時，兩針端點之間的距離（精確到小數點後兩位）。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>兩針的端點都在以鐘心為圓心、半徑 $10$ 的圓上，所以兩點距離就是「弦長」，與本課第一節的單位圓弦長是同一件事，只是半徑變成 $10$。弦長要用到<strong>夾角</strong>，因此先求兩針的夾角。<br>
+    (1) <strong>求夾角。</strong>時針每小時轉 $30^\circ$，每分鐘轉 $0.5^\circ$；分針每分鐘轉 $6^\circ$。<br>
+    1:20 時，時針離 $12$ 的角為 $30^\circ\times1+0.5^\circ\times20=40^\circ$；分針離 $12$ 的角為 $6^\circ\times20=120^\circ$。因此兩針的夾角 $\theta=120^\circ-40^\circ=80^\circ$。<br>
+    (2) <strong>套用弦長公式。</strong>把 $120^\circ$ 記為 $\alpha$、$40^\circ$ 記為 $\beta$，兩端點 $P,Q$ 到鐘心 $O$ 的距離都是 $r=10$。仿照本課的推導（把單位圓換成半徑 $r$ 的圓），弦長平方為
+    $$\overline{PQ}^2=r^2+r^2-2r^2\cos(\alpha-\beta)=2r^2\big(1-\cos80^\circ\big).$$
+    此時 $\cos80^\circ$ 不是特殊角，但我們可以用<strong>降次公式</strong>（本課第四節）：$1-\cos80^\circ=2\sin^240^\circ$。所以
+    $$\overline{PQ}^2=4r^2\sin^240^\circ \implies \overline{PQ}=2r\sin40^\circ=20\sin40^\circ.$$
+    (3) <strong>代數值。</strong>$\sin40^\circ\approx0.6428$，所以 $\overline{PQ}\approx20\times0.6428\approx12.86$ 公分。<br>
+    (4) <strong>檢查。</strong>兩針的夾角 $80^\circ$ 比直角略小，弦長應比半徑的 $\sqrt2$ 倍（$\approx14.1$）略短，$12.86$ 合理。另外直接用計算機驗證：$\cos80^\circ\approx0.1736$，$2\cdot10^2\cdot(1-0.1736)=165.3$，開平方得 $12.86$，與上面一致。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（第一節）</span>
+  <ul>
+    <li><strong>把 $\cos(\alpha-\beta)$ 寫成 $\cos\alpha-\cos\beta$。</strong>例如 $\alpha=60^\circ,\beta=30^\circ$ 時，正確值是 $\dfrac{\sqrt3}{2}\approx0.866$，錯誤寫法得到 $\dfrac12-\dfrac{\sqrt3}{2}\approx-0.366$。為什麼錯？餘弦不是線性函數，不能分配。避免方法：每次都代入一組簡單角（如 $60^\circ,30^\circ$）檢驗。</li>
+    <li><strong>把 $\cos(\alpha+\beta)$ 寫成 $\cos\alpha\cos\beta+\sin\alpha\sin\beta$。</strong>這其實是 $\cos(\alpha-\beta)$ 的展開式。例如 $\alpha=\beta=45^\circ$ 時，正確的 $\cos90^\circ=0$，錯誤寫法得到 $1$。避免方法：記住「括號內是加號，展開式的中間符號是減號（cc ss 異號）」。</li>
+    <li><strong>推導 $\cos(\alpha+\beta)$ 時忘記負角公式的負號。</strong>$\sin(-\beta)=-\sin\beta$ 的負號若漏掉，會得到錯誤的 $\cos\alpha\cos\beta+\sin\alpha\sin\beta$。避免方法：每一步寫出用了哪一條公式（例如「負角公式」），不要跳步。</li>
+    <li><strong>弦長平方漏掉係數 $2$。</strong>單位圓的弦長平方是 $2-2\cos(\alpha-\beta)$；若寫成 $1-\cos(\alpha-\beta)$，後面所有數值都會錯。避免方法：先畫圖，檢查兩條半徑與弦構成的三角形，再套餘弦定理。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 本節小結（餘弦和差角）</span>
+  <ol>
+    <li>差角公式 $\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta$ 是全課的根：用單位圓上兩點的弦長，算兩次 $\overline{PQ}^2$ 再令其相等即得。</li>
+    <li>以 $-\beta$ 代入即得和角公式 $\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta$（cc ss 異號）。</li>
+    <li>求非特殊角（如 $15^\circ,75^\circ,105^\circ$）的精確值，關鍵是把角拆成「特殊角的和或差」。</li>
+    <li>三角函數不能「分配」：$\cos(\alpha+\beta)\ne\cos\alpha+\cos\beta$。</li>
+    <li>鐘面、距離等生活題，都是先求夾角，再用弦長或餘弦定理。</li>
+  </ol>
+</div>
+
+<h2>二、正弦的和角與差角公式</h2>
+<p>有了餘弦和差角公式，正弦和差角公式根本不用重頭證明——只要借用第 1 課學過的<strong>餘角關係</strong> $\sin\theta=\cos(90^\circ-\theta)$，把 $\sin$ 轉成 $\cos$，再展開一次就完成了！</p>
+
+<div class="box why">
+  <span class="label">為什麼　由餘弦差角推導正弦和差角公式</span>
+  利用 $\sin\theta=\cos(90^\circ-\theta)$ 與 $\cos(90^\circ-\alpha)=\sin\alpha$、$\sin(90^\circ-\alpha)=\cos\alpha$：
+  $$\begin{aligned}
+  \sin(\alpha+\beta) &= \cos\big(90^\circ-(\alpha+\beta)\big) \\
+  &= \cos\big((90^\circ-\alpha)-\beta\big) \\
+  &= \cos(90^\circ-\alpha)\cos\beta + \sin(90^\circ-\alpha)\sin\beta \\
+  &= \sin\alpha\cos\beta + \cos\alpha\sin\beta.
+  \end{aligned}$$
+  接著把上式中的 $\beta$ 換成 $-\beta$，利用 $\cos(-\beta)=\cos\beta$ 與 $\sin(-\beta)=-\sin\beta$：
+  $$\begin{aligned}
+  \sin(\alpha-\beta) &= \sin\big(\alpha+(-\beta)\big) \\
+  &= \sin\alpha\cos(-\beta) + \cos\alpha\sin(-\beta) \\
+  &= \sin\alpha\cos\beta - \cos\alpha\sin\beta.
+  \end{aligned}$$
+  因為過程中每一步都對任意廣義角成立，所以 $\sin(\alpha\pm\beta)$ 也對<strong>所有廣義角</strong>成立！
+</div>
+
+<p>除了代數推導之外，當 $\alpha,\beta$ 與 $\alpha+\beta$ 都是銳角時，還有一幅經典的<strong>矩形拼接圖</strong>，讓你用眼睛就能直接「看見」正弦與餘弦的和角公式！</p>
+
+<svg width="600" height="269" viewBox="0 0 680 305" role="img" aria-label="銳角和角公式的矩形幾何證明圖：斜邊 OP 為 1 的直角三角形 OMP 鑲嵌在矩形 OABC 內，直觀顯示 sin(alpha+beta)=sin alpha cos beta + cos alpha sin beta 與 cos(alpha+beta)=cos alpha cos beta - sin alpha sin beta">
+  <!-- 矩形 OABC: O(115,250), A(292.45,250), B(292.45,76.64), C(115,76.64) -->
+  <!-- 內部點: M(292.45,155.65), P(250.45,76.64), D(250.45,250) -->
+  <rect x="115" y="76.64" width="177.45" height="173.36" fill="#fafbfd" stroke="#9aa5b1" stroke-width="1.3" stroke-dasharray="5,4"/>
+  <!-- 四個直角三角形各自輕柔著色 -->
+  <polygon points="115,250 292.45,155.65 250.45,76.64" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="2"/>
+  <polygon points="115,250 292.45,250 292.45,155.65" fill="#f6f8f3" stroke="#3c8c74" stroke-width="1.6"/>
+  <polygon points="292.45,155.65 292.45,76.64 250.45,76.64" fill="#fdf1ec" stroke="#c0392b" stroke-width="1.6"/>
+  <!-- 輔助鉛直線 PD -->
+  <line x1="250.45" y1="76.64" x2="250.45" y2="250" stroke="#8e44ad" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <!-- 頂邊 CP 與斜邊 OP 加粗 -->
+  <line x1="115" y1="76.64" x2="250.45" y2="76.64" stroke="#8e44ad" stroke-width="2.2"/>
+  <line x1="115" y1="250" x2="250.45" y2="76.64" stroke="#2f5d8a" stroke-width="2.4"/>
+
+  <!-- 直角記號: A, B, M, D -->
+  <polyline points="280.45,250 280.45,238 292.45,238" fill="none" stroke="#3c8c74" stroke-width="1.4"/>
+  <polyline points="280.45,76.64 280.45,88.64 292.45,88.64" fill="none" stroke="#c0392b" stroke-width="1.4"/>
+  <polyline points="281.86,161.28 276.23,150.68 286.82,145.05" fill="none" stroke="#2f5d8a" stroke-width="1.5"/>
+  <polyline points="240.45,250 240.45,240 250.45,240" fill="none" stroke="#8e44ad" stroke-width="1.3"/>
+
+  <!-- 角度弧線 -->
+  <path d="M 157,250 A 42,42 0 0 0 152.08,230.28" fill="none" stroke="#3c8c74" stroke-width="1.8"/>
+  <path d="M 166.21,222.77 A 58,58 0 0 0 150.71,204.30" fill="none" stroke="#2f5d8a" stroke-width="1.8"/>
+  <path d="M 292.45,125.65 A 30,30 0 0 0 278.37,129.16" fill="none" stroke="#c0392b" stroke-width="1.8"/>
+
+  <!-- 頂點標籤 -->
+  <text x="98" y="258" font-size="14" font-weight="600" fill="#1f2933">O</text>
+  <text x="298" y="258" font-size="14" font-weight="600" fill="#1f2933">A</text>
+  <text x="300" y="160" font-size="14" font-weight="600" fill="#1f2933">M</text>
+  <text x="299" y="75" font-size="14" font-weight="600" fill="#1f2933">B</text>
+  <text x="247" y="65" font-size="14" font-weight="600" fill="#1f2933">P</text>
+  <text x="99" y="78" font-size="14" font-weight="600" fill="#1f2933">C</text>
+  <text x="246" y="267" font-size="13.5" fill="#8e44ad">D</text>
+
+  <!-- 角度文字 -->
+  <text x="164" y="244" font-size="13.5" fill="#3c8c74">α</text>
+  <text x="166" y="207" font-size="13.5" fill="#2f5d8a">β</text>
+  <text x="279" y="121" font-size="13" fill="#c0392b">α</text>
+
+  <!-- 邊長標記 -->
+  <text x="167" y="162" font-size="14" font-weight="600" fill="#2f5d8a">1</text>
+  <text x="217" y="213" font-size="13" fill="#2f5d8a">cos β</text>
+  <text x="249" y="127" font-size="13" fill="#2f5d8a">sin β</text>
+
+  <!-- 矩形四邊的對應公式 -->
+  <text x="203" y="286" font-size="13.5" text-anchor="middle" fill="#3c8c74">OA = cos α cos β</text>
+  <text x="181" y="62" font-size="13.5" text-anchor="middle" fill="#8e44ad">CP = OD = cos(α+β)</text>
+  <text x="279" y="42" font-size="12.5" text-anchor="middle" fill="#c0392b">PB = sin α sin β</text>
+  <line x1="272" y1="47" x2="272" y2="73" stroke="#c0392b" stroke-width="1"/>
+  <text x="305" y="207" font-size="13" fill="#3c8c74">AM = sin α cos β</text>
+  <text x="305" y="118" font-size="13" fill="#c0392b">MB = cos α sin β</text>
+  <text x="104" y="158" font-size="13" text-anchor="end" fill="#8e44ad">OC =</text>
+  <text x="104" y="176" font-size="13" text-anchor="end" fill="#8e44ad">sin(α+β)</text>
+
+  <!-- 右側圖說整理 -->
+  <rect x="440" y="72" width="228" height="175" rx="8" fill="#fcf8e6" stroke="#e4e1d8"/>
+  <text x="452" y="96" font-size="13.5" font-weight="700" fill="#1f2933">矩形對邊相等：</text>
+  <text x="452" y="122" font-size="12.5" fill="#1f2933">① 左邊 OC = 右邊 AB</text>
+  <text x="452" y="142" font-size="12.5" fill="#2f5d8a">sin(α+β) = AM + MB</text>
+  <text x="452" y="160" font-size="12" fill="#5f6b7a">= sin α cos β + cos α sin β</text>
+  <text x="452" y="190" font-size="12.5" fill="#1f2933">② 上邊 CP = OA − PB</text>
+  <text x="452" y="210" font-size="12.5" fill="#2f5d8a">cos(α+β) = OA − PB</text>
+  <text x="452" y="228" font-size="12" fill="#5f6b7a">= cos α cos β − sin α sin β</text>
+</svg>
+<p>看上圖是不是超級一目了然？固定斜邊 $\overline{OP}=1$，先在 $\triangle OMP$ 得到兩股 $\overline{OM}=\cos\beta$、$\overline{PM}=\sin\beta$；接著下方 $\triangle OAM$ 與右上 $\triangle PMB$ 的角度都是 $\alpha$（因為 $\angle PMB=180^\circ-90^\circ-(90^\circ-\alpha)=\alpha$），立刻讀出矩形的每一段邊長，再由「矩形對邊相等」就把兩條和角公式一眼看穿！</p>
+
+<div class="box thm">
+  <span class="label">公式　正弦的和角與差角公式</span>
+  對任意廣義角 $\alpha,\beta$，恆有：
+  $$\sin(\alpha+\beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta,$$
+  $$\sin(\alpha-\beta) = \sin\alpha\cos\beta - \cos\alpha\sin\beta.$$
+  <strong>記憶口訣：</strong>「<strong>$\sin$ 很大方，異類交錯一起放，中間符號照原樣</strong>」（簡稱 <strong>sc cs 同號</strong>：括號內是「$+$」，展開就是「$+$」；括號內是「$-$」，展開就是「$-$」）。
+</div>
+
+<div class="box tip">
+  <span class="label">🔢 數字驗證　正弦和差角公式</span>
+  取 $\alpha=60^\circ$、$\beta=30^\circ$。左邊 $\sin90^\circ=1$。右邊 $\sin60^\circ\cos30^\circ+\cos60^\circ\sin30^\circ=\dfrac{\sqrt3}{2}\cdot\dfrac{\sqrt3}{2}+\dfrac12\cdot\dfrac12=\dfrac34+\dfrac14=1$ ✓，公式成立。
+</div>
+
+<div class="box tip">
+  <span class="label">💡 小技巧　四條和差角公式對照與 $15^\circ, 75^\circ$ 常用值</span>
+  <table>
+    <tr><th>公式名稱</th><th>展開式</th><th>結構口訣</th></tr>
+    <tr><td>$\sin(\alpha\pm\beta)$</td><td>$\sin\alpha\cos\beta \pm \cos\alpha\sin\beta$</td><td><strong>sc cs 同號</strong></td></tr>
+    <tr><td>$\cos(\alpha\pm\beta)$</td><td>$\cos\alpha\cos\beta \mp \sin\alpha\sin\beta$</td><td><strong>cc ss 異號</strong></td></tr>
+  </table>
+  由例題 1 與下一題例題 6，我們會經常遇到 $15^\circ$ 與 $75^\circ$ 的精確值，建議直接記下「<strong>四分之根號六加減根號二</strong>」，再依大小辨別正負號：
+  <ul>
+    <li>較大的值（大於 $\frac12$）：$\sin75^\circ = \cos15^\circ = \dfrac{\sqrt6+\sqrt2}{4} \approx 0.966$；</li>
+    <li>較小的值（小於 $\frac12$）：$\sin15^\circ = \cos75^\circ = \dfrac{\sqrt6-\sqrt2}{4} \approx 0.259$。</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（基本：正弦和差角求值與餘角轉換逆用）</span>
+  (1) 利用正弦的和差角公式求 $\sin75^\circ$ 與 $\sin15^\circ$。<br>
+  (2) 化簡並求值：$\sin55^\circ\cos10^\circ - \sin35^\circ\sin10^\circ$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>$75^\circ=45^\circ+30^\circ$、$15^\circ=45^\circ-30^\circ$ 都是兩個特殊角的和或差，所以直接用正弦和差角公式展開。<br>
+    (1)
+    $$\begin{aligned}
+    \sin75^\circ &= \sin(45^\circ+30^\circ) = \sin45^\circ\cos30^\circ + \cos45^\circ\sin30^\circ \\
+    &= \dfrac{\sqrt2}{2}\cdot\dfrac{\sqrt3}{2} + \dfrac{\sqrt2}{2}\cdot\dfrac12 = \dfrac{\sqrt6+\sqrt2}{4}.
+    \end{aligned}$$
+    $$\begin{aligned}
+    \sin15^\circ &= \sin(45^\circ-30^\circ) = \sin45^\circ\cos30^\circ - \cos45^\circ\sin30^\circ \\
+    &= \dfrac{\sqrt2}{2}\cdot\dfrac{\sqrt3}{2} - \dfrac{\sqrt2}{2}\cdot\dfrac12 = \dfrac{\sqrt6-\sqrt2}{4}.
+    \end{aligned}$$
+    （驗算：$\sin75^\circ=\cos15^\circ$ 且 $\sin15^\circ=\cos75^\circ$，完全符合餘角關係！）<br>
+    (2) <strong>想法：</strong>看到「兩項相減」，先檢查角度有沒有關係：$55^\circ$ 和 $35^\circ$ 剛好<strong>互餘</strong>（$55^\circ+35^\circ=90^\circ$）！<br>
+    所以把 $\sin35^\circ$ 改寫成 $\cos55^\circ$，式子瞬間變成標準的「sc − cs」結構：
+    $$\begin{aligned}
+    \sin55^\circ\cos10^\circ - \sin35^\circ\sin10^\circ
+    &= \sin55^\circ\cos10^\circ - \cos55^\circ\sin10^\circ \\
+    &= \sin(55^\circ-10^\circ) = \sin45^\circ = \dfrac{\sqrt2}{2}.
+    \end{aligned}$$
+    （訣竅：做逆用題時，如果發現四個角看起來只有「一對相同」而不是「兩對相同」，十之八九另外兩個角是<strong>互餘或互補</strong>，先做餘角／補角代換就能合起來！）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（進階：平方配對法與三角形內角求值）</span>
+  (1) 已知 $\sin\alpha-\cos\beta=\dfrac12$ 且 $\cos\alpha-\sin\beta=\dfrac{\sqrt3}{2}$，求 $\sin(\alpha+\beta)$。<br>
+  (2) 在 $\triangle ABC$ 中，已知 $\cos A=\dfrac45$、$\cos B=\dfrac{5}{13}$，求 $\sin C$ 與 $\cos C$，並判斷 $\triangle ABC$ 是銳角、直角還是鈍角三角形。
+  <details><summary>看詳解</summary><div>
+    (1) <strong>想法：</strong>看到同時給出「$\sin\alpha$ 配 $\cos\beta$」和「$\cos\alpha$ 配 $\sin\beta$」兩條式子，先想到<strong>兩式分別平方再相加</strong>！為什麼？因為平方後 $\sin^2\alpha+\cos^2\alpha=1$、$\cos^2\beta+\sin^2\beta=1$ 會自動消失成常數，而交叉項剛好湊出 $\sin\alpha\cos\beta+\cos\alpha\sin\beta = \sin(\alpha+\beta)$！<br>
+    兩式平方：
+    $$\sin^2\alpha - 2\sin\alpha\cos\beta + \cos^2\beta = \dfrac14,$$
+    $$\cos^2\alpha - 2\cos\alpha\sin\beta + \sin^2\beta = \dfrac34.$$
+    兩式相加：
+    $$(\sin^2\alpha+\cos^2\alpha) + (\cos^2\beta+\sin^2\beta) - 2(\sin\alpha\cos\beta+\cos\alpha\sin\beta) = \dfrac14 + \dfrac34,$$
+    $$1 + 1 - 2\sin(\alpha+\beta) = 1 \implies 2\sin(\alpha+\beta) = 1 \implies \sin(\alpha+\beta) = \dfrac12.$$
+    <br>
+    (2) <strong>想法：</strong>在 $\triangle ABC$ 中，三個內角滿足 $A+B+C=180^\circ$，所以 $C=180^\circ-(A+B)$。再套用補角公式：
+    $$\sin C = \sin(180^\circ-(A+B)) = \sin(A+B),\qquad \cos C = \cos(180^\circ-(A+B)) = -\cos(A+B).$$
+    ① 因為 $0^\circ\lt A,B\lt 180^\circ$，所以 $\sin A\gt 0$、$\sin B\gt 0$：
+    $$\sin A = \sqrt{1-\left(\dfrac45\right)^2} = \dfrac35,\qquad \sin B = \sqrt{1-\left(\dfrac{5}{13}\right)^2} = \dfrac{12}{13}.$$
+    ② 求 $\sin C$ 與 $\cos C$：
+    $$\sin C = \sin(A+B) = \sin A\cos B + \cos A\sin B = \dfrac35\cdot\dfrac{5}{13} + \dfrac45\cdot\dfrac{12}{13} = \dfrac{15+48}{65} = \dfrac{63}{65}.$$
+    $$\cos C = -\cos(A+B) = -(\cos A\cos B - \sin A\sin B) = -\left(\dfrac45\cdot\dfrac{5}{13} - \dfrac35\cdot\dfrac{12}{13}\right) = -\left(\dfrac{20-36}{65}\right) = \dfrac{16}{65}.$$
+    ③ 驗算：$\left(\dfrac{63}{65}\right)^2+\left(\dfrac{16}{65}\right)^2 = \dfrac{3969+256}{4225} = \dfrac{4225}{4225} = 1$，完全正確！<br>
+    ④ 判斷形狀：因為 $\cos A=\dfrac45\gt 0$、$\cos B=\dfrac{5}{13}\gt 0$、$\cos C=\dfrac{16}{65}\gt 0$，三個內角皆為銳角，故 $\triangle ABC$ 為<strong>銳角三角形</strong>。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（逆向：已知一角的值，求另一角的正弦）</span>
+  已知 $\theta$ 為銳角且 $\sin\theta=\dfrac35$，求 $\sin(\theta+45^\circ)$ 與 $\sin(\theta-45^\circ)$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>題目要的是「$\theta$ 加減 $45^\circ$」的正弦，兩個角都含有 $\theta$，所以必須用正弦和差角公式展開，然後代入 $\sin\theta$。但展開式還需要 $\cos\theta$，因此第一步是補出 $\cos\theta$。<br>
+    (1) <strong>補出 $\cos\theta$。</strong>因為 $\theta$ 為銳角，$\cos\theta\gt 0$，由平方關係：
+    $$\cos\theta=\sqrt{1-\left(\dfrac35\right)^2}=\sqrt{\dfrac{16}{25}}=\dfrac45.$$
+    (2) <strong>求 $\sin(\theta+45^\circ)$。</strong>展開：
+    $$\begin{aligned}
+    \sin(\theta+45^\circ) &= \sin\theta\cos45^\circ+\cos\theta\sin45^\circ \\
+    &= \dfrac{\sqrt2}{2}\left(\dfrac35+\dfrac45\right) = \dfrac{7\sqrt2}{10}\approx0.990.
+    \end{aligned}$$
+    (3) <strong>求 $\sin(\theta-45^\circ)$。</strong>注意減號時中間符號要變號：
+    $$\begin{aligned}
+    \sin(\theta-45^\circ) &= \sin\theta\cos45^\circ-\cos\theta\sin45^\circ \\
+    &= \dfrac{\sqrt2}{2}\left(\dfrac35-\dfrac45\right) = -\dfrac{\sqrt2}{10}\approx-0.141.
+    \end{aligned}$$
+    (4) <strong>檢查。</strong>$\theta=\arcsin0.6\approx36.87^\circ$。則 $\theta+45^\circ\approx81.87^\circ$，$\sin81.87^\circ\approx0.990$ ✓；$\theta-45^\circ\approx-8.13^\circ$，因為 $\theta\lt 45^\circ$，角是負的，正弦為負，$\sin(-8.13^\circ)\approx-0.141$ ✓。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（易錯陷阱：正弦差角的符號）</span>
+  判斷並修正：有同學寫 $\sin(\alpha-\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta$。取 $\alpha=30^\circ,\beta=60^\circ$ 檢驗，此式是否正確？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>正弦公式的口訣是「sc cs 同號」——括號內是加，展開也是加；括號內是減，展開也是減。這位同學只記得「加號」的版本，把差角也寫成加號。遇到這種「公式符號」問題，最快的方法就是<strong>挑兩個簡單角代入</strong>。<br>
+    (1) <strong>左邊。</strong>$\sin(30^\circ-60^\circ)=\sin(-30^\circ)=-\dfrac12$。<br>
+    (2) <strong>錯誤寫法的右邊。</strong>$\sin30^\circ\cos60^\circ+\cos30^\circ\sin60^\circ=\dfrac12\cdot\dfrac12+\dfrac{\sqrt3}{2}\cdot\dfrac{\sqrt3}{2}=\dfrac14+\dfrac34=1$。$1\ne-\dfrac12$，所以這個式子<strong>不正確</strong>。<br>
+    (3) <strong>正確寫法的右邊。</strong>$\sin\alpha\cos\beta-\cos\alpha\sin\beta=\dfrac14-\dfrac34=-\dfrac12$，與左邊相等 ✓。<br>
+    (4) <strong>避免方法。</strong>寫差角的正弦前先問自己：「括號裡是不是減號？」若是，中間的符號就要變成減號。另外一個快速檢查：當 $\alpha,\beta$ 都在 $0^\circ\sim90^\circ$ 且 $\alpha\lt \beta$ 時，$\sin(\alpha-\beta)$ 必為負數；如果算出正數，一定是符號寫錯。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（應用：三角形面積與 $75^\circ$ 的正弦）</span>
+  一塊三角形土地，兩邊長分別為 $4$ 公尺與 $6$ 公尺，這兩邊的夾角為 $75^\circ$。求此土地的面積（精確值，並化為約略值）。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>三角形面積公式 $S=\dfrac12ab\sin C$ 需要「夾角的正弦」。夾角 $75^\circ$ 不是特殊角，但它等於 $45^\circ+30^\circ$，兩個都是特殊角，所以可以用正弦和角公式求出精確值。<br>
+    (1) <strong>求 $\sin75^\circ$。</strong>
+    $$\begin{aligned}
+    \sin75^\circ &= \sin(45^\circ+30^\circ) = \sin45^\circ\cos30^\circ+\cos45^\circ\sin30^\circ \\
+    &= \dfrac{\sqrt2}{2}\cdot\dfrac{\sqrt3}{2}+\dfrac{\sqrt2}{2}\cdot\dfrac12 = \dfrac{\sqrt6+\sqrt2}{4}.
+    \end{aligned}$$
+    (2) <strong>代入面積公式。</strong>
+    $$S=\dfrac12\cdot4\cdot6\cdot\sin75^\circ=12\cdot\dfrac{\sqrt6+\sqrt2}{4}=3(\sqrt6+\sqrt2)\approx11.59\text{（平方公尺）}.$$
+    (3) <strong>檢查。</strong>$\dfrac12\cdot4\cdot6=12$ 是「夾角為 $90^\circ$」時的面積；夾角 $75^\circ$ 小於 $90^\circ$，$\sin75^\circ\approx0.966$ 接近 $1$，所以面積應該略小於 $12$，$11.59$ 合理。<br>
+    (4) <strong>易錯。</strong>若誤用 $\sin75^\circ=\sin45^\circ+\sin30^\circ\approx1.207$，會得到 $S=12\times1.207\approx14.5$，超過 $12$。但正弦值不可能大於 $1$，而且 $\dfrac12ab$ 已經是「夾角 $90^\circ$」時的最大面積，所以立刻知道答案錯誤。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（三角恆等式證明：展開、平方關係、整理）</span>
+  證明恆等式：$\sin(x+y)\sin(x-y)=\sin^2x-\sin^2y$。並以 $x=50^\circ,\ y=20^\circ$ 驗證。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>證明恆等式的原則是「挑比較複雜的一邊，展開到與另一邊一樣」。左邊是兩個和差角的乘積，展開後會出現 $\sin x\cos y$ 與 $\cos x\sin y$ 的平方，它們可以用平方差公式整理。右邊只有 $\sin^2$，因此最後要用平方關係把 $\cos^2$ 換掉。<br>
+    (1) <strong>展開。</strong>由正弦和差角公式：
+    $$\sin(x+y)\sin(x-y)=(\sin x\cos y+\cos x\sin y)(\sin x\cos y-\cos x\sin y).$$
+    (2) <strong>平方差。</strong>設 $A=\sin x\cos y$、$B=\cos x\sin y$，則 $(A+B)(A-B)=A^2-B^2$：
+    $$=\sin^2x\cos^2y-\cos^2x\sin^2y.$$
+    (3) <strong>用平方關係換掉 $\cos^2$。</strong>由 $\cos^2y=1-\sin^2y$、$\cos^2x=1-\sin^2x$：
+    $$=\sin^2x(1-\sin^2y)-(1-\sin^2x)\sin^2y.$$
+    (4) <strong>整理。</strong>展開後中間兩項 $-\sin^2x\sin^2y$ 與 $+\sin^2x\sin^2y$ 恰好互相抵消：
+    $$=\sin^2x-\sin^2x\sin^2y-\sin^2y+\sin^2x\sin^2y=\sin^2x-\sin^2y.$$
+    右邊與左邊相同，恆等式得證。<br>
+    (5) <strong>數字驗證。</strong>左邊 $\sin70^\circ\sin30^\circ\approx0.9397\times0.5=0.4698$；右邊 $\sin^250^\circ-\sin^220^\circ\approx0.5868-0.1170=0.4698$ ✓。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（第二節）</span>
+  <ul>
+    <li><strong>正弦差角的符號寫成加號。</strong>寫成 $\sin(\alpha-\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta$ 是最常見的錯。正確是 $\sin\alpha\cos\beta-\cos\alpha\sin\beta$。避免方法見例題 9：代入 $\alpha=30^\circ,\beta=60^\circ$ 立刻檢查。</li>
+    <li><strong>把 $\sin(\alpha+\beta)$ 寫成 $\sin\alpha\sin\beta+\cos\alpha\cos\beta$。</strong>這是餘弦差角的形式。例如 $\alpha=\beta=30^\circ$，正確值是 $\sin60^\circ\approx0.866$，錯誤寫法得 $\dfrac14+\dfrac34=1$。避免方法：正弦的展開式一定是「sin 配 cos」的交叉形式，不會出現兩個 sin 相乘。</li>
+    <li><strong>用餘角關係時把 sin 與 cos 搞混。</strong>例如寫 $\sin(90^\circ-30^\circ)=\sin30^\circ=\dfrac12$。正確是 $\sin60^\circ=\cos30^\circ=\dfrac{\sqrt3}{2}$。避免方法：餘角關係「正弦變餘弦」，若角度不是 $90^\circ$ 的差，要先算出角度值再代入。</li>
+    <li><strong>逆用公式時沒有找到互餘的角。</strong>看到 $\sin35^\circ\sin10^\circ$ 時若直接展開，會增加許多不必要的計算；先找出 $55^\circ+35^\circ=90^\circ$ 的互餘關係，才能湊成「sc − cs」的標準形式。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 本節小結（正弦和差角）</span>
+  <ol>
+    <li>$\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta$，由餘弦差角加上餘角關係 $\sin\theta=\cos(90^\circ-\theta)$ 得到。</li>
+    <li>記憶口訣「sc cs 同號」：括號同號，展開也同號。</li>
+    <li>逆用時先看角與角是否互餘（和為 $90^\circ$）或互補（和為 $180^\circ$），再湊成標準形式。</li>
+    <li>三角形中 $\sin C=\sin(A+B)$，因為 $C=180^\circ-(A+B)$。</li>
+    <li>恆等式證明三步驟：展開 → 平方關係或因式分解 → 整理成另一邊。</li>
+  </ol>
+</div>
+
+<h2>三、正切的和角與差角公式，以及兩直線的夾角</h2>
+<p>正弦與餘弦都有了和差角公式，下一個自然輪到正切 $\tan(\alpha\pm\beta)$。由商數關係 $\tan\theta=\dfrac{\sin\theta}{\cos\theta}$，我們能不能把 $\tan(\alpha\pm\beta)$ 全部只用 $\tan\alpha$ 與 $\tan\beta$ 表示出來呢？</p>
+
+<div class="box why">
+  <span class="label">為什麼　推導正切和差角公式</span>
+  當 $\alpha,\ \beta,\ \alpha+\beta$ 都不是 $90^\circ+180^\circ k$（$k$ 為整數，確保 $\cos\alpha,\ \cos\beta,\ \cos(\alpha+\beta)$ 皆不為 $0$）時：
+  $$\tan(\alpha+\beta) = \dfrac{\sin(\alpha+\beta)}{\cos(\alpha+\beta)} = \dfrac{\sin\alpha\cos\beta + \cos\alpha\sin\beta}{\cos\alpha\cos\beta - \sin\alpha\sin\beta}.$$
+  為了讓式子裡只剩下 $\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}$ 和 $\tan\beta=\dfrac{\sin\beta}{\cos\beta}$，我們把<strong>分子與分母同除以 $\cos\alpha\cos\beta$</strong>：
+  $$\tan(\alpha+\beta) = \dfrac{\dfrac{\sin\alpha\cos\beta}{\cos\alpha\cos\beta} + \dfrac{\cos\alpha\sin\beta}{\cos\alpha\cos\beta}}{\dfrac{\cos\alpha\cos\beta}{\cos\alpha\cos\beta} - \dfrac{\sin\alpha\sin\beta}{\cos\alpha\cos\beta}} = \dfrac{\tan\alpha + \tan\beta}{1 - \tan\alpha\tan\beta}.$$
+  （注意：$\cos(\alpha+\beta)\ne 0$ 等價於分母 $1-\tan\alpha\tan\beta\ne 0$，也就是 $\tan\alpha\tan\beta\ne 1$。）<br>
+  接著把 $\beta$ 換成 $-\beta$，由 $\tan(-\beta)=-\tan\beta$ 立刻得到差角公式：
+  $$\tan(\alpha-\beta) = \dfrac{\tan\alpha - \tan\beta}{1 + \tan\alpha\tan\beta}.$$
+</div>
+
+<div class="box thm">
+  <span class="label">公式　正切的和角與差角公式（及常用變形）</span>
+  當公式兩邊皆有意義時：
+  $$\tan(\alpha+\beta) = \dfrac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta},\qquad \tan(\alpha-\beta) = \dfrac{\tan\alpha-\tan\beta}{1+\tan\alpha\tan\beta}.$$
+  <strong>記憶口訣：</strong>「<strong>分子同號、分母異號</strong>」（括號內是「$+$」，分子是「$+$」、分母是「$-$」；括號內是「$-$」，分子是「$-$」、分母是「$+$」）。<br>
+  <strong>超常用變形（移項去分母）：</strong>
+  $$\tan\alpha+\tan\beta = \tan(\alpha+\beta)\,(1-\tan\alpha\tan\beta),$$
+  尤其當 $\alpha+\beta=45^\circ$（故 $\tan(\alpha+\beta)=1$）時，有非常漂亮的恆等式：
+  $$\tan\alpha + \tan\beta + \tan\alpha\tan\beta = 1 \iff (1+\tan\alpha)(1+\tan\beta) = 2.$$
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（基本：求 $\tan75^\circ, \tan15^\circ$ 與變形技巧）</span>
+  (1) 求 $\tan75^\circ$ 與 $\tan15^\circ$ 的精確值（分母需有理化）。<br>
+  (2) 求 $(1+\tan18^\circ)(1+\tan27^\circ)$ 的值。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>同上，兩角都可以拆成 $45^\circ$ 與 $30^\circ$ 的和差，代入正切和差角公式即可（分子分母都含根號，最後要有理化）。<br>
+    (1) 把 $75^\circ=45^\circ+30^\circ$、$15^\circ=45^\circ-30^\circ$ 代入正切公式（也可改用 $60^\circ\pm45^\circ$）：
+    $$\begin{aligned}
+    \tan75^\circ &= \tan(45^\circ+30^\circ) = \dfrac{\tan45^\circ+\tan30^\circ}{1-\tan45^\circ\tan30^\circ} = \dfrac{1+\frac{1}{\sqrt3}}{1-\frac{1}{\sqrt3}} \\
+    &= \dfrac{\sqrt3+1}{\sqrt3-1} = \dfrac{(\sqrt3+1)^2}{(\sqrt3-1)(\sqrt3+1)} = \dfrac{4+2\sqrt3}{2} = 2+\sqrt3.
+    \end{aligned}$$
+    $$\begin{aligned}
+    \tan15^\circ &= \tan(45^\circ-30^\circ) = \dfrac{1-\frac{1}{\sqrt3}}{1+\frac{1}{\sqrt3}} = \dfrac{\sqrt3-1}{\sqrt3+1} = \dfrac{(\sqrt3-1)^2}{2} = 2-\sqrt3.
+    \end{aligned}$$
+    （檢查：$\tan75^\circ\cdot\tan15^\circ = (2+\sqrt3)(2-\sqrt3) = 4-3 = 1$，完全符合互餘角正切互為倒數的性質！）<br>
+    (2) <strong>想法：</strong>$18^\circ$ 和 $27^\circ$ 都不是特殊角，但先看它們的和：$18^\circ+27^\circ = 45^\circ$！看到兩角和為 $45^\circ$，先想到 $\tan(18^\circ+27^\circ)=\tan45^\circ=1$。<br>
+    由正切和角公式：
+    $$\dfrac{\tan18^\circ+\tan27^\circ}{1-\tan18^\circ\tan27^\circ} = \tan45^\circ = 1 \implies \tan18^\circ+\tan27^\circ = 1-\tan18^\circ\tan27^\circ,$$
+    移項得 $\tan18^\circ+\tan27^\circ+\tan18^\circ\tan27^\circ = 1$。<br>
+    將原式展開：
+    $$(1+\tan18^\circ)(1+\tan27^\circ) = 1 + (\tan18^\circ+\tan27^\circ+\tan18^\circ\tan27^\circ) = 1 + 1 = 2.$$
+  </div></details>
+</div>
+
+<div class="box tip">
+  <span class="label">🔢 數字驗證　正切和角公式</span>
+  取 $\alpha=45^\circ$、$\beta=15^\circ$，$\tan15^\circ=2-\sqrt3$。左邊 $\tan60^\circ=\sqrt3$。右邊 $\dfrac{1+(2-\sqrt3)}{1-(2-\sqrt3)}=\dfrac{3-\sqrt3}{\sqrt3-1}$，分子分母同乘 $\sqrt3+1$：$\dfrac{(3-\sqrt3)(\sqrt3+1)}{(\sqrt3-1)(\sqrt3+1)}=\dfrac{3\sqrt3+3-3-\sqrt3}{2}=\dfrac{2\sqrt3}{2}=\sqrt3$ ✓。
+</div>
+
+<h3>正切差角公式的幾何應用：兩直線的夾角</h3>
+<p>還記得高一學過的「斜率」嗎？把直線的斜率與三角函數結合，就能讓正切差角公式直接解決坐標幾何裡的交角問題。</p>
+
+<div class="box def">
+  <span class="label">定義　直線的斜角與兩直線的夾角</span>
+  <ul>
+    <li>坐標平面上一條直線 $L$ 與 $x$ 軸正向逆時針所夾的角 $\theta$（$0^\circ\le\theta\lt 180^\circ$）稱為 $L$ 的<strong>斜角</strong>（與 $x$ 軸平行或重合時 $\theta=0^\circ$）。當 $\theta\ne 90^\circ$ 時，$L$ 的斜率為 $m=\tan\theta$。</li>
+    <li>兩條相交直線 $L_1, L_2$ 在交點處會形成兩組互補的交角（$\phi$ 與 $180^\circ-\phi$）；通常稱不大於 $90^\circ$ 的那個角 $\phi$（$0^\circ\lt \phi\le 90^\circ$）為兩直線的<strong>（銳）夾角</strong>（若兩直線重合或平行，夾角規定為 $0^\circ$）。</li>
+  </ul>
+</div>
+
+<svg width="565" height="275" viewBox="0 0 565 275" role="img" aria-label="坐標平面上兩條直線 L1 與 L2 分別與 x 軸正向夾斜角 theta1 與 theta2，交點為 I，由三角形外角定理得兩直線夾角 phi 等於 theta2 減 theta1">
+  <!-- 坐標軸 -->
+  <line x1="35" y1="220" x2="495" y2="220" stroke="#5f6b7a" stroke-width="1.6"/>
+  <polygon points="495,220 486,215 486,225" fill="#5f6b7a"/>
+  <line x1="80" y1="260" x2="80" y2="22" stroke="#5f6b7a" stroke-width="1.6"/>
+  <polygon points="80,22 75,31 85,31" fill="#5f6b7a"/>
+  <text x="502" y="225" font-size="14" fill="#5f6b7a">x</text>
+  <text x="88" y="28" font-size="14" fill="#5f6b7a">y</text>
+  <text x="64" y="237" font-size="13.5" fill="#5f6b7a">O</text>
+
+  <!-- 直線 L1 (斜角 25°, 過 A(130,220)) 與 L2 (斜角 65°, 過 B(250,220)), 交點 I(283.34, 148.49) -->
+  <line x1="95.00" y1="236.32" x2="440.00" y2="75.44" stroke="#2f5d8a" stroke-width="2.2"/>
+  <line x1="236.94" y1="248.00" x2="336.27" y2="35.00" stroke="#3c8c74" stroke-width="2.2"/>
+
+  <!-- 角度弧線 -->
+  <path d="M 168.00,220.00 A 38,38 0 0 0 164.44,203.94" fill="none" stroke="#2f5d8a" stroke-width="1.8"/>
+  <path d="M 282.00,220.00 A 32,32 0 0 0 263.52,191.00" fill="none" stroke="#3c8c74" stroke-width="1.8"/>
+  <path d="M 315.97,133.28 A 36,36 0 0 0 298.56,115.87" fill="none" stroke="#c0392b" stroke-width="2.2"/>
+
+  <!-- 標點 A, B, I -->
+  <circle cx="130" cy="220" r="3.5" fill="#2f5d8a"/>
+  <circle cx="250" cy="220" r="3.5" fill="#3c8c74"/>
+  <circle cx="283.34" cy="148.49" r="4" fill="#c0392b"/>
+
+  <!-- 標籤 -->
+  <text x="125" y="238" font-size="13.5" fill="#1f2933">A</text>
+  <text x="245" y="238" font-size="13.5" fill="#1f2933">B</text>
+  <text x="267" y="143" font-size="14" font-weight="600" fill="#c0392b">I</text>
+  <text x="174" y="213" font-size="14" fill="#2f5d8a">θ₁</text>
+  <text x="285" y="206" font-size="14" fill="#3c8c74">θ₂</text>
+  <text x="318" y="122" font-size="15" font-weight="600" fill="#c0392b">φ = θ₂ − θ₁</text>
+  <text x="408" y="68" font-size="13.5" font-weight="600" fill="#2f5d8a">L₁ (m₁ = tan θ₁)</text>
+  <text x="345" y="45" font-size="13.5" font-weight="600" fill="#3c8c74">L₂ (m₂ = tan θ₂)</text>
+</svg>
+
+<div class="box why">
+  <span class="label">為什麼　由斜率推出兩直線的夾角公式</span>
+  設兩條相交且不鉛直、不垂直的直線 $L_1, L_2$ 的斜角分別為 $\theta_1, \theta_2$（不妨設 $\theta_2\gt \theta_1$），斜率為 $m_1=\tan\theta_1$、$m_2=\tan\theta_2$（因兩直線不垂直，故 $m_1m_2\ne -1$）。<br>
+  由上圖的 $\triangle IAB$ 的<strong>外角定理</strong>，外角 $\theta_2$ 等於兩內對角之和，故對頂角（兩直線的交角之一）就是 $\theta_2-\theta_1$！套用正切差角公式：
+  $$\tan(\theta_2-\theta_1) = \dfrac{\tan\theta_2-\tan\theta_1}{1+\tan\theta_2\tan\theta_1} = \dfrac{m_2-m_1}{1+m_1m_2}.$$
+  兩條相交直線其實會夾出兩個互補的角：一個銳角 $\phi$ 與一個鈍角 $180^\circ-\phi$，而它們的正切值剛好差一個負號（$\tan(180^\circ-\phi)=-\tan\phi$）。既然銳角的正切值恆為正數，我們只要加上<strong>絕對值</strong>，就能保證算出來的就是<strong>銳夾角 $\phi$</strong>，而且根本不用管誰減誰：
+  $$\tan\phi = \left|\dfrac{m_1-m_2}{1+m_1m_2}\right|.$$
+</div>
+
+<div class="box thm">
+  <span class="label">公式　兩直線的夾角公式</span>
+  設兩直線 $L_1, L_2$ 的斜率分別為 $m_1, m_2$：
+  <ul>
+    <li>若 $m_1m_2 = -1$，則 $L_1\perp L_2$，夾角為 $90^\circ$。</li>
+    <li>若 $m_1m_2 \ne -1$，則 $L_1$ 與 $L_2$ 的<strong>銳夾角</strong> $\phi$（$0^\circ\le\phi\lt 90^\circ$）滿足
+      $$\tan\phi = \left|\dfrac{m_1-m_2}{1+m_1m_2}\right|,$$
+      另一組交角為鈍角 $180^\circ-\phi$。</li>
+    <li><strong>特例提醒：</strong>若其中一條直線是<strong>鉛直線</strong>（斜率不存在），切勿硬套公式！直接畫圖看另一條直線的斜角 $\theta$，它與鉛直線的銳夾角就是 $|90^\circ-\theta|$。</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（進階：求兩直線夾角與反求直線方程式）</span>
+  (1) 求直線 $L_1: 2x-y+1=0$ 與 $L_2: x-3y+4=0$ 的銳夾角。<br>
+  (2) 求通過點 $P(1,2)$ 且與直線 $L: 3x-y+5=0$ 夾角為 $45^\circ$ 的所有直線方程式。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>夾角公式只需要斜率，所以先把一般式化成斜截式 $y=mx+b$，讀出斜率。<br>
+    (1) 先把兩直線化成斜截式讀出斜率：$L_1$ 的斜率 $m_1=2$，$L_2$ 的斜率 $m_2=\dfrac13$。<br>
+    因為 $m_1m_2=\dfrac23\ne -1$，代入兩直線銳夾角公式：
+    $$\tan\phi = \left|\dfrac{2-\frac13}{1+2\cdot\frac13}\right| = \left|\dfrac{\frac53}{\frac53}\right| = 1.$$
+    因為 $0^\circ\le\phi\lt 90^\circ$，所以兩直線的銳夾角為 $\phi = 45^\circ$。<br>
+    (2) <strong>想法：</strong>過一點 $P$ 與一條已知直線 $L$ 夾 $45^\circ$ 的直線應該有<strong>兩條</strong>（分別在 $L$ 的左偏 $45^\circ$ 與右偏 $45^\circ$，且這兩條直線必互相垂直！）。如果最後只解出一個斜率，就要立刻警覺另一條可能是鉛直線。<br>
+    已知 $L: y=3x+5$ 的斜率為 $m_L=3$。設所求直線的斜率為 $m$，依夾角為 $45^\circ$ 列式：
+    $$\left|\dfrac{m-3}{1+3m}\right| = \tan45^\circ = 1.$$
+    拆開絕對值，分兩種情況求解：
+    <ul>
+      <li><strong>情況一：</strong>$\dfrac{m-3}{1+3m} = 1 \implies m-3 = 1+3m \implies -2m = 4 \implies m = -2$。<br>
+        由點斜式得 $y-2 = -2(x-1)$，整理為 $2x+y-4=0$。</li>
+      <li><strong>情況二：</strong>$\dfrac{m-3}{1+3m} = -1 \implies m-3 = -1-3m \implies 4m = 2 \implies m = \dfrac12$。<br>
+        由點斜式得 $y-2 = \dfrac12(x-1)$，整理為 $x-2y+3=0$。</li>
+    </ul>
+    （驗算：兩條所求直線的斜率乘積 $(-2)\cdot\dfrac12 = -1$，確實互相垂直！且都過 $P(1,2)$。）<br>
+    故所求直線方程式為 <strong>$2x+y-4=0$</strong> 與 <strong>$x-2y+3=0$</strong>。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14（逆向：已知 $\tan\alpha$ 與 $\tan(\alpha+\beta)$，求 $\tan\beta$）</span>
+  已知 $\tan\alpha=2$，且 $\tan(\alpha+\beta)=-3$，求 $\tan\beta$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>正切和角公式中只有 $\tan\alpha$、$\tan\beta$、$\tan(\alpha+\beta)$ 三個量。現在知道其中兩個，就可以把公式當作「關於 $\tan\beta$ 的方程式」來解。這是「逆用公式」的典型做法，把未知數放在公式裡，解方程即可。<br>
+    (1) <strong>列式。</strong>設 $t=\tan\beta$，代入 $\tan(\alpha+\beta)=\dfrac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}$：
+    $$\dfrac{2+t}{1-2t}=-3.$$
+    (2) <strong>去分母。</strong>兩邊同乘 $1-2t$（必須先確定 $1-2t\ne0$，即 $t\ne\dfrac12$，這一點之後檢查）：
+    $$2+t=-3(1-2t)=-3+6t.$$
+    (3) <strong>解方程。</strong>移項得 $5=5t$，所以 $t=1$，即 $\tan\beta=1$。<br>
+    (4) <strong>檢查。</strong>$t=1\ne\dfrac12$，分母 $1-2\cdot1=-1\ne0$，合法。代回原式：$\dfrac{2+1}{1-2}=\dfrac{3}{-1}=-3$ ✓。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15（易錯陷阱：分母為 $0$ 時公式不能使用）</span>
+  求 $\tan(30^\circ+60^\circ)$ 的值。有同學寫成 $\tan30^\circ+\tan60^\circ=\dfrac{1}{\sqrt3}+\sqrt3=\dfrac{4}{\sqrt3}$，這樣對嗎？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>正切和角公式的分母是 $1-\tan\alpha\tan\beta$。這個分母若為 $0$，公式根本無法使用。因此先計算分母，再決定能不能用公式，這是正切題的必要習慣。<br>
+    (1) <strong>檢查分母。</strong>$\tan30^\circ\tan60^\circ=\dfrac{1}{\sqrt3}\cdot\sqrt3=1$，所以 $1-\tan30^\circ\tan60^\circ=0$。<br>
+    (2) <strong>判斷。</strong>分母為 $0$，公式寫成 $\dfrac{\tan30^\circ+\tan60^\circ}{0}$，沒有意義，無法得到一個數字。<br>
+    (3) <strong>用正弦、餘弦檢驗。</strong>$30^\circ+60^\circ=90^\circ$，而 $\cos90^\circ=0$，所以 $\tan90^\circ=\dfrac{\sin90^\circ}{\cos90^\circ}$ 不存在，與分母為 $0$ 一致。<br>
+    (4) <strong>指出錯誤。</strong>同學的寫法把 $\tan(\alpha+\beta)$ 當成 $\tan\alpha+\tan\beta$，這是「分配律」的錯誤。正確結論是：$\tan(30^\circ+60^\circ)$ 不存在。<br>
+    (5) <strong>避免方法。</strong>使用正切公式前先算 $1\mp\tan\alpha\tan\beta$；若為 $0$，就改用「$\alpha\pm\beta=90^\circ$ 時正切不存在」的結論，或改用正弦、餘弦重新計算。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（第三節）</span>
+  <ul>
+    <li><strong>把 $\tan(\alpha+\beta)$ 寫成 $\tan\alpha+\tan\beta$。</strong>例如 $\alpha=\beta=45^\circ$ 時，正確的 $\tan90^\circ$ 不存在，錯誤寫法得到 $2$。避免方法：正切的和角一定要用分式公式，且先檢查分母是否為 $0$。</li>
+    <li><strong>差角公式的分母符號寫錯。</strong>$\tan(\alpha-\beta)$ 的分母是 $1+\tan\alpha\tan\beta$，若寫成 $1-\tan\alpha\tan\beta$，例如 $\alpha=60^\circ,\beta=30^\circ$ 時會得到 $\dfrac{\sqrt3-\frac{1}{\sqrt3}}{0}$，錯誤地認為不存在。正確值為 $\dfrac{\sqrt3-\frac{1}{\sqrt3}}{2}=\dfrac{1}{\sqrt3}=\tan30^\circ$ ✓。避免方法：記口訣「分子同號、分母異號」。</li>
+    <li><strong>求兩直線夾角時漏加絕對值，或沒檢查鉛直線。</strong>公式 $\tan\phi=\left|\dfrac{m_1-m_2}{1+m_1m_2}\right|$ 的絕對值不可省略；若其中一條直線斜率不存在，要改用畫圖判斷。</li>
+    <li><strong>把 $\tan\dfrac{\theta}{2}$ 寫成 $\dfrac{\tan\theta}{2}$。</strong>例如 $\theta=60^\circ$，正確的 $\tan30^\circ\approx0.577$，錯誤的 $\dfrac{\tan60^\circ}{2}\approx0.866$。半角的正切不是把正切除以 $2$。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 本節小結（正切和差角與直線夾角）</span>
+  <ol>
+    <li>$\tan(\alpha\pm\beta)=\dfrac{\tan\alpha\pm\tan\beta}{1\mp\tan\alpha\tan\beta}$，由 $\tan=\dfrac{\sin}{\cos}$ 與正餘弦和差角公式，分子分母同除以 $\cos\alpha\cos\beta$ 得到。</li>
+    <li>記憶口訣：分子同號、分母異號。</li>
+    <li>分母 $1\mp\tan\alpha\tan\beta=0$ 時公式不能用，要改回正弦與餘弦判斷。</li>
+    <li>逆用時把未知的正切當成未知數，列方程求解（例題 14）。</li>
+    <li>兩直線銳夾角 $\tan\phi=\left|\dfrac{m_1-m_2}{1+m_1m_2}\right|$，務必加絕對值；若 $\alpha+\beta=45^\circ$，則 $(1+\tan\alpha)(1+\tan\beta)=2$。</li>
+  </ol>
+</div>
+
+<h2>四、二倍角公式與降次公式</h2>
+<p>學會了兩個「不同角」$\alpha,\beta$ 的和角公式後，一個最直接的應用就是讓兩個角相等：令 $\alpha=\beta=\theta$，這時 $\alpha+\beta$ 就變成 $2\theta$，立刻誕生高中數學使用頻率最高的<strong>二倍角公式</strong>！</p>
+
+<div class="box why">
+  <span class="label">為什麼　推導二倍角公式與降次公式</span>
+  在三條和角公式中同時代入 $\alpha=\beta=\theta$：
+  <ol>
+    <li><strong>正弦二倍角：</strong>
+      $$\sin2\theta = \sin(\theta+\theta) = \sin\theta\cos\theta + \cos\theta\sin\theta = 2\sin\theta\cos\theta.$$
+    </li>
+    <li><strong>餘弦二倍角：</strong>
+      $$\cos2\theta = \cos(\theta+\theta) = \cos\theta\cos\theta - \sin\theta\sin\theta = \cos^2\theta - \sin^2\theta.$$
+      再利用平方關係 $\sin^2\theta=1-\cos^2\theta$ 與 $\cos^2\theta=1-\sin^2\theta$ 代入，還能變出兩個「只含單一函數」的超好用形式：
+      $$\cos2\theta = \cos^2\theta - (1-\cos^2\theta) = 2\cos^2\theta - 1,$$
+      $$\cos2\theta = (1-\sin^2\theta) - \sin^2\theta = 1 - 2\sin^2\theta.$$
+    </li>
+    <li><strong>正切二倍角：</strong>（當 $\tan\theta$ 與 $\tan2\theta$ 皆有意義，即 $\tan\theta\ne\pm 1$）
+      $$\tan2\theta = \tan(\theta+\theta) = \dfrac{\tan\theta+\tan\theta}{1-\tan\theta\tan\theta} = \dfrac{2\tan\theta}{1-\tan^2\theta}.$$
+    </li>
+    <li><strong>降次公式（把 $\cos2\theta$ 反解回去）：</strong><br>
+      由 $\cos2\theta = 1-2\sin^2\theta$ 移項得 $2\sin^2\theta = 1-\cos2\theta$；由 $\cos2\theta = 2\cos^2\theta-1$ 移項得 $2\cos^2\theta = 1+\cos2\theta$，同除以 $2$ 即得：
+      $$\sin^2\theta = \dfrac{1-\cos2\theta}{2},\qquad \cos^2\theta = \dfrac{1+\cos2\theta}{2}.$$
+      之所以叫「<strong>降次公式</strong>」，是因為它把左邊的「二次方（$\sin^2\theta,\cos^2\theta$）」換成了右邊的「一次方（$\cos2\theta$）」——代價只是角度加倍！這在後面求極值與高三微積分計算積分時是無可取代的利器。
+    </li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="label">公式　二倍角公式與降次公式</span>
+  <ul>
+    <li><strong>正弦二倍角：</strong>$\sin2\theta = 2\sin\theta\cos\theta$（也常逆用成 $\sin\theta\cos\theta = \dfrac12\sin2\theta$）。</li>
+    <li><strong>餘弦二倍角（三胞胎形式）：</strong>
+      $$\cos2\theta = \cos^2\theta - \sin^2\theta = 2\cos^2\theta - 1 = 1 - 2\sin^2\theta.$$</li>
+    <li><strong>正切二倍角：</strong>$\tan2\theta = \dfrac{2\tan\theta}{1-\tan^2\theta}$。</li>
+    <li><strong>降次公式（升角降次）：</strong>
+      $$\sin^2\theta = \dfrac{1-\cos2\theta}{2},\qquad \cos^2\theta = \dfrac{1+\cos2\theta}{2}.$$</li>
+  </ul>
+  <strong>$\cos2\theta$ 三種形式怎麼選？</strong>
+  <ul>
+    <li>算式裡已經只有 $\cos\theta$ 或要消掉「$+1$」時（如 $1+\cos2\theta=2\cos^2\theta$），選 <strong>$2\cos^2\theta-1$</strong>。</li>
+    <li>算式裡已經只有 $\sin\theta$ 或要消掉「$1-$」時（如 $1-\cos2\theta=2\sin^2\theta$），選 <strong>$1-2\sin^2\theta$</strong>。</li>
+    <li>需要做平方差因式分解 $(\cos\theta+\sin\theta)(\cos\theta-\sin\theta)$ 時，選 <strong>$\cos^2\theta-\sin^2\theta$</strong>。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">🔢 數字驗證　二倍角與降次公式</span>
+  取 $\theta=30^\circ$。$\sin2\theta=\sin60^\circ=\dfrac{\sqrt3}{2}$，而 $2\sin30^\circ\cos30^\circ=2\cdot\dfrac12\cdot\dfrac{\sqrt3}{2}=\dfrac{\sqrt3}{2}$ ✓。<br>
+  $\cos2\theta=\cos60^\circ=\dfrac12$，三種形式分別為 $\cos^2 30^\circ-\sin^230^\circ=\dfrac34-\dfrac14=\dfrac12$、$2\cos^230^\circ-1=\dfrac32-1=\dfrac12$、$1-2\sin^230^\circ=1-\dfrac12=\dfrac12$，全部相等 ✓。<br>
+  降次公式：$\sin^230^\circ=\dfrac{1-\cos60^\circ}{2}=\dfrac{1/2}{2}=\dfrac14$ ✓。
+</div>
+
+
+<div class="box ex">
+  <span class="label">例題 16（基本：二倍角求值與象限判斷）</span>
+  已知 $\sin\theta=\dfrac35$ 且 $90^\circ\lt \theta\lt 180^\circ$，求 $\sin2\theta$、$\cos2\theta$ 與 $\tan2\theta$，並判斷 $2\theta$ 是第幾象限角。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先用象限條件把 $\cos\theta$ 算出來，再套二倍角公式；最後根據 $\sin2\theta$ 與 $\cos2\theta$ 的正負號就能精準鎖定 $2\theta$ 的象限！<br>
+    ① 因為 $90^\circ\lt \theta\lt 180^\circ$（第二象限），故 $\cos\theta\lt 0$：
+    $$\cos\theta = -\sqrt{1-\left(\dfrac35\right)^2} = -\dfrac45.$$
+    ② 套用二倍角公式：
+    $$\sin2\theta = 2\sin\theta\cos\theta = 2\left(\dfrac35\right)\left(-\dfrac45\right) = -\dfrac{24}{25}.$$
+    $$\cos2\theta = 1 - 2\sin^2\theta = 1 - 2\left(\dfrac35\right)^2 = 1 - \dfrac{18}{25} = \dfrac{7}{25}.$$
+    （驗算：也可以用 $\cos^2\theta-\sin^2\theta = \dfrac{16}{25}-\dfrac{9}{25} = \dfrac{7}{25}$，而且 $\left(-\dfrac{24}{25}\right)^2+\left(\dfrac{7}{25}\right)^2 = \dfrac{576+49}{625}=1$！）
+    $$\tan2\theta = \dfrac{\sin2\theta}{\cos2\theta} = \dfrac{-24/25}{7/25} = -\dfrac{24}{7}.$$
+    ③ 判斷象限：因為 $\sin2\theta = -\dfrac{24}{25} \lt  0$ 且 $\cos2\theta = \dfrac{7}{25} \gt  0$，所以 $2\theta$ 是<strong>第四象限角</strong>。<br>
+    （幾何直覺檢查：$\sin\theta=\dfrac35=0.6 \lt  \dfrac{\sqrt2}{2}\approx 0.707 = \sin135^\circ$，在第二象限 $\sin$ 遞減，所以 $135^\circ\lt \theta\lt 180^\circ$，兩倍後 $270^\circ\lt 2\theta\lt 360^\circ$，確實在第四象限！）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 17（進階：二倍角轉二次函數求極值與連乘骨牌技巧）</span>
+  (1) 求函數 $f(\theta)=\cos2\theta+4\sin\theta+1$ 的最大值與最小值。<br>
+  (2) 計算 $\cos20^\circ\cos40^\circ\cos80^\circ$ 的值。
+  <details><summary>看詳解</summary><div>
+    (1) <strong>想法：</strong>看到式子裡同時出現 $\cos2\theta$（二倍角）和 $\sin\theta$（單角正弦），先想到「<strong>統一角度、統一函數名</strong>」——把 $\cos2\theta$ 選用含 $\sin\theta$ 的形式 $1-2\sin^2\theta$！<br>
+    $$f(\theta) = (1-2\sin^2\theta) + 4\sin\theta + 1 = -2\sin^2\theta + 4\sin\theta + 2.$$
+    令 $t=\sin\theta$，注意 $\theta$ 雖無限制，但<strong>變數 $t$ 有隱含範圍 $-1\le t\le 1$</strong>！配方法得：
+    $$f(\theta) = -2(t^2-2t) + 2 = -2(t-1)^2 + 4.$$
+    因為開口向下、頂點在 $t=1$（剛好落在 $[-1,1]$ 的右端點）：
+    <ul>
+      <li>當 $t=\sin\theta=1$ 時，取得<strong>最大值 $4$</strong>；</li>
+      <li>當 $t=\sin\theta=-1$（離頂點最遠）時，取得<strong>最小值 $-2(-1-1)^2+4 = -4$</strong>。</li>
+    </ul>
+    <br>
+    (2) <strong>想法：</strong>觀察三個角度 $20^\circ, 40^\circ, 80^\circ$，每次都正好<strong>乘以 $2$</strong>！看到「公比為 $2$ 的餘弦連乘」，經典神招是「<strong>缺 $\sin$ 補 $\sin$，推倒二倍角骨牌</strong>」：分子分母同乘 $2\sin20^\circ$！
+    $$\begin{aligned}
+    \cos20^\circ\cos40^\circ\cos80^\circ
+    &= \dfrac{(2\sin20^\circ\cos20^\circ)\cos40^\circ\cos80^\circ}{2\sin20^\circ} \\
+    &= \dfrac{\sin40^\circ\cos40^\circ\cos80^\circ}{2\sin20^\circ} \\
+    &= \dfrac{(2\sin40^\circ\cos40^\circ)\cos80^\circ}{4\sin20^\circ} \\
+    &= \dfrac{\sin80^\circ\cos80^\circ}{4\sin20^\circ} \\
+    &= \dfrac{2\sin80^\circ\cos80^\circ}{8\sin20^\circ} = \dfrac{\sin160^\circ}{8\sin20^\circ}.
+    \end{aligned}$$
+    最後一步最精彩：由補角公式 $\sin160^\circ = \sin(180^\circ-20^\circ) = \sin20^\circ$，分子分母正好約掉！
+    $$\dfrac{\sin160^\circ}{8\sin20^\circ} = \dfrac{\sin20^\circ}{8\sin20^\circ} = \dfrac18.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 18（逆向：已知 $\cos2\theta$，求 $\sin\theta,\cos\theta,\tan\theta$）</span>
+  已知 $\cos2\theta=\dfrac13$，且 $\theta$ 為銳角，求 $\sin\theta$、$\cos\theta$ 與 $\tan\theta$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>題目給的是「二倍角」$2\theta$ 的餘弦，但要求的是單角 $\theta$ 的值。這時應該用<strong>降次公式</strong>，把 $\sin^2\theta$ 與 $\cos^2\theta$ 用 $\cos2\theta$ 表示，再開平方。因為 $\theta$ 是銳角，所有值都取正號。<br>
+    (1) <strong>降次。</strong>由 $\sin^2\theta=\dfrac{1-\cos2\theta}{2}$ 與 $\cos^2\theta=\dfrac{1+\cos2\theta}{2}$：
+    $$\sin^2\theta=\dfrac{1-\frac13}{2}=\dfrac13,\qquad \cos^2\theta=\dfrac{1+\frac13}{2}=\dfrac23.$$
+    (2) <strong>開平方（銳角取正）。</strong>
+    $$\sin\theta=\sqrt{\dfrac13}=\dfrac{\sqrt3}{3},\qquad \cos\theta=\sqrt{\dfrac23}=\dfrac{\sqrt6}{3}.$$
+    (3) <strong>求正切。</strong>
+    $$\tan\theta=\dfrac{\sin\theta}{\cos\theta}=\dfrac{\sqrt3/3}{\sqrt6/3}=\dfrac{\sqrt3}{\sqrt6}=\dfrac{1}{\sqrt2}=\dfrac{\sqrt2}{2}.$$
+    (4) <strong>檢查。</strong>$\sin^2\theta+\cos^2\theta=\dfrac13+\dfrac23=1$ ✓；再用二倍角反過來驗證：$\cos2\theta=\cos^2\theta-\sin^2\theta=\dfrac23-\dfrac13=\dfrac13$，與題目相符 ✓。<br>
+    <strong>注意：</strong>若題目沒有說 $\theta$ 為銳角，$\sin\theta$ 與 $\cos\theta$ 各有正負兩種可能，應分別寫出。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 19（易錯陷阱：化簡根號時的正負號）</span>
+  (1) 化簡 $\sqrt{1+\cos100^\circ}$。<br>
+  (2) 化簡 $\sqrt{1+\cos200^\circ}$，並說明為什麼不能寫成 $\sqrt2\cos100^\circ$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到「$1+\cos$」與根號，就想到二倍角的一個形式 $2\cos^2\theta=1+\cos2\theta$。把根號內的式子配成完全平方，開根號後要記得<strong>根號的值永遠非負</strong>，所以必須用絕對值。<br>
+    (1) <strong>配成平方。</strong>令 $2\theta=100^\circ$，即 $\theta=50^\circ$，由 $1+\cos2\theta=2\cos^2\theta$：
+    $$1+\cos100^\circ=2\cos^250^\circ.$$
+    所以 $\sqrt{1+\cos100^\circ}=\sqrt{2\cos^250^\circ}=\sqrt2\,|\cos50^\circ|$。因為 $50^\circ$ 為銳角，$\cos50^\circ\gt 0$，故結果為 $\sqrt2\cos50^\circ\approx0.909$。<br>
+    (2) <strong>另一角度。</strong>令 $2\theta=200^\circ$，即 $\theta=100^\circ$：
+    $$1+\cos200^\circ=2\cos^2100^\circ \implies \sqrt{1+\cos200^\circ}=\sqrt2\,|\cos100^\circ|.$$
+    $100^\circ$ 在第二象限，$\cos100^\circ\lt 0$，所以 $|\cos100^\circ|=-\cos100^\circ$，結果為 $-\sqrt2\cos100^\circ\approx0.246$。<br>
+    錯誤寫法 $\sqrt2\cos100^\circ$ 是負數（約 $-0.246$），但根號的值不可能是負數，所以錯。<br>
+    (3) <strong>檢查。</strong>$1+\cos200^\circ\approx1-0.9397=0.0603$，開方得 $\approx0.2456$；$-\sqrt2\cos100^\circ\approx-1.4142\times(-0.1736)\approx0.2456$ ✓。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 20（應用：換元法與二倍角求最值）</span>
+  設 $\theta$ 為任意實數，求 $y=\sin\theta\cos\theta+\sin\theta+\cos\theta$ 的最大值與最小值，並指出發生時的 $\theta$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>式子中有 $\sin\theta\cos\theta$（可用二倍角化成 $\dfrac12\sin2\theta$）與 $\sin\theta+\cos\theta$。若令 $t=\sin\theta+\cos\theta$，因為 $t^2=1+2\sin\theta\cos\theta$，就能把 $\sin\theta\cos\theta$ 換成 $t$ 的式子，原式化為一元二次函數。關鍵是不能忘記 $t$ 的範圍。<br>
+    (1) <strong>換元。</strong>令 $t=\sin\theta+\cos\theta$。
+    (2) <strong>用 $t$ 表示 $\sin\theta\cos\theta$。</strong>平方得 $t^2=\sin^2\theta+2\sin\theta\cos\theta+\cos^2\theta=1+2\sin\theta\cos\theta$，所以
+    $$\sin\theta\cos\theta=\dfrac{t^2-1}{2}.$$
+    (3) <strong>代入。</strong>
+    $$y=\dfrac{t^2-1}{2}+t=\dfrac12t^2+t-\dfrac12=\dfrac12(t+1)^2-1.$$
+    (4) <strong>$t$ 的範圍。</strong>由疊合：$t=\sqrt2\sin\left(\theta+45^\circ\right)$，所以 $-\sqrt2\le t\le\sqrt2$。<br>
+    (5) <strong>求最值。</strong>二次函數開口向上，頂點在 $t=-1$，這在範圍 $[-\sqrt2,\sqrt2]$ 內：
+    <ul>
+      <li><strong>最小值</strong>：$t=-1$ 時 $y=-1$。此時 $\sin\theta+\cos\theta=-1$，例如 $\theta=180^\circ$（$\sin180^\circ=0$，$\cos180^\circ=-1$）。</li>
+      <li><strong>最大值</strong>：離頂點最遠的是右端點 $t=\sqrt2$，$y=\dfrac12(\sqrt2+1)^2-1=\dfrac12(3+2\sqrt2)-1=\dfrac12+\sqrt2$，發生於 $\theta=45^\circ$（此時 $t=\sqrt2$）。</li>
+    </ul>
+    (6) <strong>檢查。</strong>$\theta=45^\circ$：$\sin\theta\cos\theta=\dfrac12$，$\sin\theta+\cos\theta=\sqrt2$，代入 $y=\dfrac12+\sqrt2$ ✓。<br>
+    <strong>易錯：</strong>若忘記 $t$ 的範圍，就會以為 $t$ 可以取任意實數，於是誤以為函數沒有最大值（或把頂點 $t=-1$ 誤當成最大值）。正確做法是先求出 $t$ 的範圍 $[-\sqrt2,\sqrt2]$，再比較端點與頂點。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🌟 延伸 1　三倍角公式與 $\sin18^\circ$ 的精確值（黃金比例的秘密）</span>
+  把 $3\theta$ 拆成 $2\theta+\theta$，再套和角公式與二倍角公式，就能得到舊課綱與競賽常用的<strong>三倍角公式</strong>：
+  $$\begin{aligned}
+  \sin3\theta &= \sin(2\theta+\theta) = \sin2\theta\cos\theta + \cos2\theta\sin\theta \\
+  &= 2\sin\theta\cos^2\theta + (1-2\sin^2\theta)\sin\theta \\
+  &= 2\sin\theta(1-\sin^2\theta) + \sin\theta - 2\sin^3\theta = 3\sin\theta - 4\sin^3\theta.
+  \end{aligned}$$
+  同理可得餘弦三倍角公式：
+  $$\cos3\theta = 4\cos^3\theta - 3\cos\theta.$$
+  （超好記的對稱口訣：$\sin3\theta$ 是「<strong>三減四立方</strong>」，$\cos3\theta$ 是「<strong>四立方減三</strong>」！）<br>
+  <strong>延伸例題：</strong>利用 $\sin36^\circ=\cos54^\circ$，求 $\sin18^\circ$ 的精確值。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>$36^\circ$ 和 $54^\circ$ 互餘，而且分別是 $18^\circ$ 的 $2$ 倍與 $3$ 倍！設 $\theta=18^\circ$，則 $2\theta+3\theta=90^\circ$，故 $\sin2\theta=\cos3\theta$。<br>
+    將兩邊分別用二倍角與三倍角展開：
+    $$2\sin\theta\cos\theta = 4\cos^3\theta - 3\cos\theta.$$
+    因為 $\theta=18^\circ$，顯然 $\cos18^\circ\ne 0$，兩邊安心同除以 $\cos\theta$：
+    $$2\sin\theta = 4\cos^2\theta - 3 = 4(1-\sin^2\theta) - 3 = 1 - 4\sin^2\theta.$$
+    移項整理成關於 $x=\sin18^\circ$ 的一元二次方程式：
+    $$4x^2 + 2x - 1 = 0.$$
+    用公式解得 $x = \dfrac{-2\pm\sqrt{4+16}}{8} = \dfrac{-1\pm\sqrt5}{4}$。<br>
+    因為 $18^\circ$ 是銳角，$\sin18^\circ\gt 0$，取正根得
+    $$\sin18^\circ = \dfrac{\sqrt5-1}{4}.$$
+    （驚喜連結：正五邊形對角線與邊長之比為黃金比例 $\phi=\dfrac{1+\sqrt5}{2}$，而它的倒數正好是 $\dfrac{1}{\phi}=\dfrac{\sqrt5-1}{2}=2\sin18^\circ$！順帶一提，由 $\cos36^\circ=1-2\sin^2 18^\circ$ 還能再算出 $\cos36^\circ=\dfrac{\sqrt5+1}{4}=\dfrac{\phi}{2}$！）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 21（應用：由 $\cos\theta$ 求 $\cos3\theta$）</span>
+  (1) 已知 $\cos\theta=\dfrac13$，求 $\cos3\theta$。<br>
+  (2) 若 $\cos\theta=\dfrac12$，求 $\cos3\theta$，並與已知的特殊角結果比較。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>題目只給 $\cos\theta$，要求 $3\theta$ 的餘弦。三倍角公式 $\cos3\theta=4\cos^3\theta-3\cos\theta$ 的右邊<strong>只含 $\cos\theta$</strong>，所以直接代入即可，完全不需要知道角 $\theta$ 本身。<br>
+    (1) <strong>代入三倍角公式。</strong>
+    $$\cos3\theta=4\left(\dfrac13\right)^3-3\cdot\dfrac13=\dfrac{4}{27}-1=-\dfrac{23}{27}.$$
+    <strong>檢查（另一條路線）。</strong>取 $\theta$ 為銳角，則 $\sin\theta=\dfrac{2\sqrt2}{3}$，$\cos2\theta=2\left(\dfrac13\right)^2-1=-\dfrac79$，$\sin2\theta=2\cdot\dfrac{2\sqrt2}{3}\cdot\dfrac13=\dfrac{4\sqrt2}{9}$。由 $\cos3\theta=\cos(2\theta+\theta)=\cos2\theta\cos\theta-\sin2\theta\sin\theta$：
+    $$\cos3\theta=\left(-\dfrac79\right)\cdot\dfrac13-\dfrac{4\sqrt2}{9}\cdot\dfrac{2\sqrt2}{3}=-\dfrac{7}{27}-\dfrac{16}{27}=-\dfrac{23}{27}.$$
+    兩條路線結果相同，驗算通過。
+    (2) <strong>代入特殊值。</strong>$\cos\theta=\dfrac12$ 時，
+    $$\cos3\theta=4\cdot\dfrac18-3\cdot\dfrac12=\dfrac12-\dfrac32=-1.$$
+    這與 $\theta=60^\circ$ 時 $\cos180^\circ=-1$ 相符 ✓。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 22（易錯陷阱：三倍角不是「函數值乘 $3$」）</span>
+  有同學認為 $\sin3\theta=3\sin\theta$。請用 $\theta=30^\circ$ 檢驗這個想法，並給出正確的展開式。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到 $3\theta$ 就想把函數值乘以 $3$，是最直覺也最常見的錯誤。用特殊角代入，並檢查結果是否超出 $[-1,1]$，可以在幾秒內發現錯誤。<br>
+    (1) <strong>左邊。</strong>$\sin3\cdot30^\circ=\sin90^\circ=1$。<br>
+    (2) <strong>錯誤寫法。</strong>$3\sin30^\circ=\dfrac32$，已超過 $1$，但正弦值不可能超過 $1$，所以 $\sin3\theta=3\sin\theta$ 錯誤。<br>
+    (3) <strong>正確展開式。</strong>由 $\sin3\theta=3\sin\theta-4\sin^3\theta$（見延伸 1 的推導）：$3\cdot\dfrac12-4\cdot\dfrac18=\dfrac32-\dfrac12=1$ ✓。<br>
+    (4) <strong>同理檢驗餘弦。</strong>取 $\theta=60^\circ$，$\cos180^\circ=-1$。錯誤寫法 $3\cos60^\circ=\dfrac32$ 同樣超過 $1$；正確的 $4\cos^360^\circ-3\cos60^\circ=\dfrac12-\dfrac32=-1$ ✓。<br>
+    <strong>避免方法：</strong>三倍角一律先拆成 $3\theta=2\theta+\theta$，用和角與二倍角公式展開，不可以直接乘 $3$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 23（逆用：解三倍角方程，先整體換角）</span>
+  解方程 $\sin3\theta=1$，其中 $0^\circ\lt \theta\lt 180^\circ$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>方程中含有 $\sin3\theta$ 時，<strong>不要</strong>先展開成三次方程 $3\sin\theta-4\sin^3\theta=1$（這樣很難解）。正確做法是把 $3\theta$ 看成一個整體的角 $x$，先解出 $x$ 的所有可能值，最後再除以 $3$ 回到 $\theta$。這就是「整體換角」的思想。<br>
+    (1) <strong>求 $3\theta$ 的範圍。</strong>由 $0^\circ\lt \theta\lt 180^\circ$，每一項乘以 $3$（不等號方向不變）得 $0^\circ\lt 3\theta\lt 540^\circ$。<br>
+    (2) <strong>解 $\sin x=1$。</strong>在 $(0^\circ,540^\circ)$ 中，$\sin x=1$ 的角只有 $x=90^\circ$ 與 $x=90^\circ+360^\circ=450^\circ$。<br>
+    (3) <strong>還原。</strong>$3\theta=90^\circ$ 得 $\theta=30^\circ$；$3\theta=450^\circ$ 得 $\theta=150^\circ$。<br>
+    (4) <strong>檢查。</strong>$\sin90^\circ=1$ ✓；$\sin450^\circ=\sin90^\circ=1$ ✓。兩個解都在 $(0^\circ,180^\circ)$ 內 ✓。<br>
+    <strong>易錯：</strong>若只取 $3\theta=90^\circ$，會漏掉 $\theta=150^\circ$。因此先算出「$3\theta$ 的範圍」，再找出該範圍內的所有解，是解三角方程的標準流程。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（三倍角）</span>
+  <ul>
+    <li><strong>把三倍角寫成函數值的 $3$ 倍。</strong>$\sin3\theta\ne3\sin\theta$，$\cos3\theta\ne3\cos\theta$。例如 $\theta=30^\circ$ 時，錯誤寫法的 $\dfrac32$ 已超過 $1$。避免方法見例題 22。</li>
+    <li><strong>三倍角公式的係數記錯。</strong>正確是 $\sin3\theta=3\sin\theta-4\sin^3\theta$，$\cos3\theta=4\cos^3\theta-3\cos\theta$。常見錯誤是把 $\cos3\theta$ 寫成 $3\cos\theta-4\cos^3\theta$（符號相反），代入 $\theta=60^\circ$ 即可發現：正確值為 $-1$，錯誤寫法得 $1$。</li>
+    <li><strong>解三角方程時只取一個解。</strong>$3\theta$ 的範圍擴大後，會出現多個週期內的解；必須依範圍逐一列出，例題 23 是標準範例。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 本節小結（三倍角與半角前置）</span>
+  <ol>
+    <li>三倍角公式可由 $3\theta=2\theta+\theta$ 加和角與二倍角公式得到。</li>
+    <li>$\sin3\theta=3\sin\theta-4\sin^3\theta$，$\cos3\theta=4\cos^3\theta-3\cos\theta$：「三減四立方」與「四立方減三」。</li>
+    <li>若只給 $\cos\theta$（或 $\sin\theta$），直接代入三倍角公式即可求 $3\theta$ 的值。</li>
+    <li>解方程時採用「整體換角」：先求 $3\theta$ 的範圍，再找出所有解。</li>
+    <li>任何三倍角結果都要用特殊角檢驗，且其值必須在 $[-1,1]$ 之間。</li>
+  </ol>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（第四節）</span>
+  <ul>
+    <li><strong>把 $\cos2\theta$ 寫成 $2\cos\theta$。</strong>例如 $\theta=60^\circ$，正確的 $\cos120^\circ=-\dfrac12$，錯誤寫法 $2\cos60^\circ=1$。避免方法：二倍角的角度要「加倍」在函數內部，像 $\cos(2\theta)$ 一樣，不能拿到外面去乘。</li>
+    <li><strong>把 $\sin2\theta$ 寫成 $2\sin\theta$。</strong>例如 $\theta=30^\circ$，正確的 $\sin60^\circ=\dfrac{\sqrt3}{2}$，錯誤寫法得到 $1$。避免方法：二倍角公式只有「$2\sin\theta\cos\theta$」一種形式，不可能只有 $\sin$ 的一次式。</li>
+    <li><strong>降次公式的正負號寫反。</strong>寫成 $\sin^2\theta=\dfrac{1+\cos2\theta}{2}$ 是錯的，例如 $\theta=0^\circ$，左邊為 $0$，右邊為 $1$。避免方法：$\sin^2$ 對應「$1-\cos$」，$\cos^2$ 對應「$1+\cos$」（可以代入 $\theta=0^\circ$ 驗證）。</li>
+    <li><strong>正切二倍角漏掉分母。</strong>寫成 $\tan2\theta=2\tan\theta$ 是錯的，例如 $\theta=45^\circ$ 時，正確的 $\tan90^\circ$ 不存在，而錯誤寫法得到 $2$。避免方法：記住分母是 $1-\tan^2\theta$，而且 $\tan\theta=\pm1$ 時公式不能用。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 本節小結（二倍角與降次）</span>
+  <ol>
+    <li>二倍角公式是令 $\alpha=\beta=\theta$ 代入和角公式得到的；$\cos2\theta$ 有三種等價形式。</li>
+    <li>選形式的口訣：要消去「$+1$」用 $2\cos^2\theta-1$；要消去「$1-$」用 $1-2\sin^2\theta$；要做平方差分解用 $\cos^2\theta-\sin^2\theta$。</li>
+    <li>降次公式把平方變成一次，是求極值、疊合與積分的重要工具。</li>
+    <li>化簡根號時一定要判斷正負，必要時加絕對值（例題 19）。</li>
+    <li>遇到 $\sin\theta\cos\theta$ 與 $\sin\theta+\cos\theta$ 同時出現，可以考慮換元 $t=\sin\theta+\cos\theta$，並注意 $t$ 的範圍。</li>
+  </ol>
+</div>
+
+<h2>五、半角公式</h2>
+<p>上一節我們把二倍角公式反解，得到了降次公式 $\sin^2\theta=\dfrac{1-\cos2\theta}{2}$ 與 $\cos^2\theta=\dfrac{1+\cos2\theta}{2}$。現在把裡面的「角度名稱」換個寫法：用 $\dfrac{\theta}{2}$ 取代 $\theta$（那麼 $2\theta$ 就變成 $\theta$），立刻得到由「整角 $\theta$」反推「半角 $\dfrac{\theta}{2}$」的<strong>半角公式</strong>！</p>
+
+<div class="box why">
+  <span class="label">為什麼　推導半角公式（以及正切半角的無正負號寫法）</span>
+  <ol>
+    <li>在降次公式中以 $\dfrac{\theta}{2}$ 代換 $\theta$，得到
+      $$\sin^2\dfrac{\theta}{2} = \dfrac{1-\cos\theta}{2},\qquad \cos^2\dfrac{\theta}{2} = \dfrac{1+\cos\theta}{2}.$$
+      兩邊開平方根，立刻得到
+      $$\sin\dfrac{\theta}{2} = \pm\sqrt{\dfrac{1-\cos\theta}{2}},\qquad \cos\dfrac{\theta}{2} = \pm\sqrt{\dfrac{1+\cos\theta}{2}}.$$
+      兩式相除（當 $\cos\dfrac{\theta}{2}\ne 0$，即 $\cos\theta\ne -1$ 時）得
+      $$\tan\dfrac{\theta}{2} = \pm\sqrt{\dfrac{1-\cos\theta}{1+\cos\theta}}.$$
+      這裡的「$\pm$」<strong>不是</strong>兩個答案都取，而是要根據 <strong>$\dfrac{\theta}{2}$ 所在的象限</strong> 決定取正還是取負！
+    </li>
+    <li><strong>更漂亮的寫法（免判正負號的 $\tan\dfrac{\theta}{2}$）：</strong><br>
+      用倍角與平方的技巧直接化簡 $\tan\dfrac{\theta}{2}$（設分母不為 $0$）：
+      $$\tan\dfrac{\theta}{2} = \dfrac{\sin\frac{\theta}{2}}{\cos\frac{\theta}{2}} = \dfrac{2\sin^2\frac{\theta}{2}}{2\sin\frac{\theta}{2}\cos\frac{\theta}{2}} = \dfrac{1-\cos\theta}{\sin\theta}.$$
+      若改把分子分母同乘 $2\cos\dfrac{\theta}{2}$，則得到另一條等價式：
+      $$\tan\dfrac{\theta}{2} = \dfrac{2\sin\frac{\theta}{2}\cos\frac{\theta}{2}}{2\cos^2\frac{\theta}{2}} = \dfrac{\sin\theta}{1+\cos\theta}.$$
+      為什麼這兩條式子<strong>不需要寫 $\pm$ 號</strong>？因為不論 $\theta$ 在哪一象限，$1-\cos\theta$ 與 $1+\cos\theta$ 恆非負，而 $\tan\dfrac{\theta}{2}$ 與 $\sin\theta$ 的正負號永遠自動一致（當 $\sin\theta\ne 0$ 時）！實戰中這兩條有理式不僅省去判號，而且還沒根號，好算得多！
+    </li>
+  </ol>
+</div>
+
+<svg width="640" height="255" viewBox="0 0 640 255" role="img" aria-label="左圖：將等腰直角三角形 ABC 延長至 D 使 BD=AB=根號2，構造出 22.5 度直角三角形 ACD，一眼讀出 tan 22.5 度等於 1 除以 (1+根號2)；右圖：單位圓上 theta 介於 180 度至 270 度時，半角 theta/2 落在 90 度至 135 度第二象限">
+  <!-- 左圖：構造 22.5° 三角形 C(290,195), A(290,95), B(190,195), D(48.58,195) -->
+  <polygon points="290,195 290,95 190,195" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="2"/>
+  <polygon points="190,195 290,95 48.58,195" fill="#f6f8f3" stroke="#3c8c74" stroke-width="2"/>
+  <line x1="190" y1="195" x2="290" y2="95" stroke="#2f5d8a" stroke-width="2"/>
+  <!-- 直角記號於 C -->
+  <polyline points="278,195 278,183 290,183" fill="none" stroke="#2f5d8a" stroke-width="1.5"/>
+  <!-- 等腰記號 ticks on BD and BA -->
+  <line x1="115" y1="190" x2="123" y2="200" stroke="#c0392b" stroke-width="2"/>
+  <line x1="236" y1="141" x2="246" y2="147" stroke="#c0392b" stroke-width="2"/>
+  <!-- 角度弧線 B(45°) 與 D(22.5°) -->
+  <path d="M 218,195 A 28,28 0 0 0 209.80,175.20" fill="none" stroke="#2f5d8a" stroke-width="1.8"/>
+  <path d="M 90.58,195 A 42,42 0 0 0 87.38,178.93" fill="none" stroke="#3c8c74" stroke-width="1.8"/>
+  <!-- 頂點與邊長標籤 -->
+  <text x="297" y="92" font-size="14" font-weight="600" fill="#1f2933">A</text>
+  <text x="297" y="202" font-size="14" font-weight="600" fill="#1f2933">C</text>
+  <text x="186" y="213" font-size="14" font-weight="600" fill="#1f2933">B</text>
+  <text x="34" y="201" font-size="14" font-weight="600" fill="#1f2933">D</text>
+  <text x="224" y="187" font-size="12.5" fill="#2f5d8a">45°</text>
+  <text x="95" y="189" font-size="12.5" font-weight="600" fill="#3c8c74">22.5°</text>
+  <text x="298" y="150" font-size="13.5" fill="#2f5d8a">1</text>
+  <text x="240" y="213" font-size="13.5" text-anchor="middle" fill="#2f5d8a">1</text>
+  <text x="225" y="138" font-size="13.5" fill="#c0392b">√2</text>
+  <text x="119" y="213" font-size="13.5" text-anchor="middle" fill="#c0392b">√2</text>
+  <text x="170" y="242" font-size="13" text-anchor="middle" fill="#5f6b7a">(1) 幾何構造 22.5°：tan 22.5° = √2 − 1</text>
+
+  <!-- 右圖：單位圓判象限 圓心 (485,135), R=85 -->
+  <line x1="380" y1="135" x2="595" y2="135" stroke="#5f6b7a" stroke-width="1.4"/>
+  <polygon points="595,135 587,131 587,139" fill="#5f6b7a"/>
+  <line x1="485" y1="235" x2="485" y2="30" stroke="#5f6b7a" stroke-width="1.4"/>
+  <polygon points="485,30 481,38 489,38" fill="#5f6b7a"/>
+  <text x="600" y="139" font-size="13" fill="#5f6b7a">x</text>
+  <text x="492" y="34" font-size="13" fill="#5f6b7a">y</text>
+
+  <circle cx="485" cy="135" r="85" fill="none" stroke="#cfd8e3" stroke-width="1.6"/>
+  <!-- 扇形著色: theta (180°~270°, Q3) 紅色; theta/2 (90°~135°, Q2) 藍色 -->
+  <path d="M 485,135 L 400,135 A 85,85 0 0 0 485,220 Z" fill="#fdf1ec" stroke="#c0392b" stroke-width="2.2"/>
+  <path d="M 485,135 L 485,50 A 85,85 0 0 0 424.90,74.90 Z" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="2.2"/>
+  <!-- 標籤 -->
+  <text x="424" y="182" font-size="13" font-weight="600" fill="#c0392b">θ 的範圍</text>
+  <text x="415" y="198" font-size="12" fill="#c0392b">(180°~270°)</text>
+  <text x="448" y="88" font-size="13" font-weight="600" fill="#2f5d8a">θ/2</text>
+  <text x="405" y="55" font-size="12" fill="#2f5d8a">90°~135° (Q2)</text>
+  <text x="492" y="102" font-size="12" fill="#2f5d8a">sin(θ/2) &gt; 0</text>
+  <text x="492" y="118" font-size="12" fill="#2f5d8a">cos(θ/2) &lt; 0</text>
+  <text x="485" y="242" font-size="13" text-anchor="middle" fill="#5f6b7a">(2) 範圍除以 2，即得 θ/2 的象限與正負號</text>
+</svg>
+
+<div class="box thm">
+  <span class="label">公式　半角公式與象限判號原則</span>
+  $$\sin\dfrac{\theta}{2} = \pm\sqrt{\dfrac{1-\cos\theta}{2}},\qquad \cos\dfrac{\theta}{2} = \pm\sqrt{\dfrac{1+\cos\theta}{2}},$$
+  $$\tan\dfrac{\theta}{2} = \pm\sqrt{\dfrac{1-\cos\theta}{1+\cos\theta}} = \dfrac{1-\cos\theta}{\sin\theta} = \dfrac{\sin\theta}{1+\cos\theta}.$$
+  <strong>判號步驟（最重要！）：</strong>
+  <ol>
+    <li>題目給出明確區間（例如 $180^\circ\lt \theta\lt 270^\circ$）時，將不等式<strong>整個除以 $2$</strong>（得 $90^\circ\lt \dfrac{\theta}{2}\lt 135^\circ$），立刻確定 $\dfrac{\theta}{2}$ 在第二象限，從而判定 $\sin\dfrac{\theta}{2}\gt 0$、$\cos\dfrac{\theta}{2}\lt 0$、$\tan\dfrac{\theta}{2}\lt 0$。</li>
+    <li><strong>進階提醒：</strong>如果題目只說「$\theta$ 是第三象限角」而<strong>沒有</strong>限定 $0^\circ\sim 360^\circ$，那麼 $\theta$ 其實滿足 $180^\circ+360^\circ k \lt  \theta \lt  270^\circ+360^\circ k$（$k$ 為整數），除以 $2$ 後變成 $90^\circ+180^\circ k \lt  \dfrac{\theta}{2} \lt  135^\circ+180^\circ k$——當 $k$ 為偶數時 $\dfrac{\theta}{2}$ 在第二象限，當 $k$ 為奇數時 $\dfrac{\theta}{2}$ 在第四象限，此時 $\sin\dfrac{\theta}{2}$ 與 $\cos\dfrac{\theta}{2}$ 各有正負兩組解！</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">🔢 數字驗證　半角公式</span>
+  取 $\theta=60^\circ$，$\sin30^\circ=\dfrac12$。由半角公式 $\sin\dfrac\theta2=\sqrt{\dfrac{1-\cos60^\circ}{2}}=\sqrt{\dfrac{1/2}{2}}=\sqrt{\dfrac14}=\dfrac12$ ✓。<br>
+  再由 $\tan\dfrac\theta2=\dfrac{1-\cos\theta}{\sin\theta}=\dfrac{1/2}{\sqrt3/2}=\dfrac{1}{\sqrt3}=\tan30^\circ$ ✓，與直接計算一致。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 24（基本：求 $22.5^\circ$ 的三角函數值與雙重根號驗證）</span>
+  (1) 用半角公式求 $\sin22.5^\circ$、$\cos22.5^\circ$ 與 $\tan22.5^\circ$ 的精確值。<br>
+  (2) 用半角公式計算 $\sin15^\circ$，並化簡雙重根號，驗證它與第 2 節算出的 $\dfrac{\sqrt6-\sqrt2}{4}$ 完全相等。
+  <details><summary>看詳解</summary><div>
+    (1) <strong>想法：</strong>$22.5^\circ$ 是 $45^\circ$ 的一半，而且落在第一象限（$\sin,\cos,\tan$ 全為正）。代入半角公式（已知 $\cos45^\circ=\sin45^\circ=\dfrac{\sqrt2}{2}$）：
+    $$\sin22.5^\circ = \sqrt{\dfrac{1-\cos45^\circ}{2}} = \sqrt{\dfrac{1-\frac{\sqrt2}{2}}{2}} = \sqrt{\dfrac{2-\sqrt2}{4}} = \dfrac{\sqrt{2-\sqrt2}}{2}.$$
+    $$\cos22.5^\circ = \sqrt{\dfrac{1+\cos45^\circ}{2}} = \sqrt{\dfrac{1+\frac{\sqrt2}{2}}{2}} = \sqrt{\dfrac{2+\sqrt2}{4}} = \dfrac{\sqrt{2+\sqrt2}}{2}.$$
+    求 $\tan22.5^\circ$ 時，使用<strong>免開根號的有理式</strong>最爽快：
+    $$\tan22.5^\circ = \dfrac{1-\cos45^\circ}{\sin45^\circ} = \dfrac{1-\frac{\sqrt2}{2}}{\frac{\sqrt2}{2}} = \dfrac{2-\sqrt2}{\sqrt2} = \sqrt2 - 1.$$
+    （看上方左圖：幾何構造的 $22.5^\circ$ 直角三角形給出 $\tan22.5^\circ=\dfrac{1}{\sqrt2+1}=\sqrt2-1$，代數與幾何完美印證！）<br>
+    <strong>想法：</strong>$22.5^\circ$ 與 $15^\circ$ 分別是 $45^\circ$ 與 $30^\circ$ 的一半，因此都要用半角公式，並由 $\theta$ 的範圍（或角度所在象限）判斷正負。<br>
+    (2) 把 $15^\circ$ 看成 $\dfrac{30^\circ}{2}$，且 $15^\circ$ 在第一象限取正號（已知 $\cos30^\circ=\dfrac{\sqrt3}{2}$）：
+    $$\sin15^\circ = \sqrt{\dfrac{1-\cos30^\circ}{2}} = \sqrt{\dfrac{1-\frac{\sqrt3}{2}}{2}} = \sqrt{\dfrac{2-\sqrt3}{4}} = \dfrac{\sqrt{2-\sqrt3}}{2}.$$
+    為了化簡分子的雙重根號 $\sqrt{2-\sqrt3}$，根號內配出「$2\sqrt{\ \ }$」的格式（分子分母同乘 $2$）：
+    $$\sqrt{2-\sqrt3} = \sqrt{\dfrac{4-2\sqrt3}{2}} = \dfrac{\sqrt{4-2\sqrt3}}{\sqrt2} = \dfrac{\sqrt{(\sqrt3-1)^2}}{\sqrt2} = \dfrac{\sqrt3-1}{\sqrt2} = \dfrac{\sqrt6-\sqrt2}{2}.$$
+    代回即得 $\sin15^\circ = \dfrac{\sqrt6-\sqrt2}{4}$，與用 $\sin(45^\circ-30^\circ)$ 算出的結果分毫不差！
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 25（進階：給定區間求半角三角函數值）</span>
+  (1) 已知 $\cos\theta=-\dfrac{7}{25}$ 且 $180^\circ\lt \theta\lt 270^\circ$，求 $\sin\dfrac{\theta}{2}$、$\cos\dfrac{\theta}{2}$ 與 $\tan\dfrac{\theta}{2}$。<br>
+  (2) 已知 $\tan\theta=-\dfrac43$ 且 $270^\circ\lt \theta\lt 360^\circ$，求 $\sin\dfrac{\theta}{2}$ 與 $\tan\dfrac{\theta}{2}$。
+  <details><summary>看詳解</summary><div>
+    (1) <strong>想法：</strong>做半角題的第一步永遠不是套公式，而是<strong>先把範圍除以 $2$ 決定正負號</strong>！<br>
+    由 $180^\circ\lt \theta\lt 270^\circ$ 同除以 $2$，得 $90^\circ\lt \dfrac{\theta}{2}\lt 135^\circ$（第二象限），所以 $\sin\dfrac{\theta}{2}\gt 0$、$\cos\dfrac{\theta}{2}\lt 0$、$\tan\dfrac{\theta}{2}\lt 0$。<br>
+    代入半角公式：
+    $$\sin\dfrac{\theta}{2} = +\sqrt{\dfrac{1-\left(-\frac{7}{25}\right)}{2}} = \sqrt{\dfrac{\frac{32}{25}}{2}} = \sqrt{\dfrac{16}{25}} = \dfrac45.$$
+    $$\cos\dfrac{\theta}{2} = -\sqrt{\dfrac{1+\left(-\frac{7}{25}\right)}{2}} = -\sqrt{\dfrac{\frac{18}{25}}{2}} = -\sqrt{\dfrac{9}{25}} = -\dfrac35.$$
+    $$\tan\dfrac{\theta}{2} = \dfrac{\sin\frac{\theta}{2}}{\cos\frac{\theta}{2}} = \dfrac{4/5}{-3/5} = -\dfrac43.$$
+    <br>
+    (2) <strong>想法：</strong>半角公式需要用到 $\cos\theta$（與 $\sin\theta$），所以先由 $\tan\theta=-\dfrac43$ 及第四象限條件求出 $\sin\theta$ 與 $\cos\theta$。<br>
+    ① 因為 $270^\circ\lt \theta\lt 360^\circ$（第四象限），故 $\cos\theta\gt 0$、$\sin\theta\lt 0$。搭配 $3$-$4$-$5$ 直角三角形得：
+    $$\cos\theta = \dfrac35,\qquad \sin\theta = -\dfrac45.$$
+    ② 確定 $\dfrac{\theta}{2}$ 的象限：將 $270^\circ\lt \theta\lt 360^\circ$ 除以 $2$，得 $135^\circ\lt \dfrac{\theta}{2}\lt 180^\circ$（第二象限），故 $\sin\dfrac{\theta}{2}\gt 0$。<br>
+    ③ 代入半角公式：
+    $$\sin\dfrac{\theta}{2} = +\sqrt{\dfrac{1-\frac35}{2}} = \sqrt{\dfrac{1}{5}} = \dfrac{\sqrt5}{5}.$$
+    $$\tan\dfrac{\theta}{2} = \dfrac{1-\cos\theta}{\sin\theta} = \dfrac{1-\frac35}{-\frac45} = \dfrac{2/5}{-4/5} = -\dfrac12.$$
+    （驗算：$\tan\dfrac{\theta}{2}=-\dfrac12\lt 0$，與 $\dfrac{\theta}{2}$ 在第二象限一致！）
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🌟 延伸 2　萬能公式（半角正切代換 $t=\tan\dfrac{\theta}{2}$）</span>
+  在三角方程與高三微積分裡，常需要把同時含有 $\sin\theta,\ \cos\theta,\ \tan\theta$ 的式子全部轉成<strong>同一個有理代數變數</strong>。令 $t=\tan\dfrac{\theta}{2}$（其中 $\cos\dfrac{\theta}{2}\ne 0$），利用二倍角公式並將分母補上「$1=\cos^2\frac{\theta}{2}+\sin^2\frac{\theta}{2}$」，再同除以 $\cos^2\dfrac{\theta}{2}$：
+  $$\sin\theta = \dfrac{2\sin\frac{\theta}{2}\cos\frac{\theta}{2}}{\cos^2\frac{\theta}{2}+\sin^2\frac{\theta}{2}} = \dfrac{2t}{1+t^2},$$
+  $$\cos\theta = \dfrac{\cos^2\frac{\theta}{2}-\sin^2\frac{\theta}{2}}{\cos^2\frac{\theta}{2}+\sin^2\frac{\theta}{2}} = \dfrac{1-t^2}{1+t^2},$$
+  $$\tan\theta = \dfrac{2t}{1-t^2}\quad (t\ne\pm 1).$$
+  因為這組公式能把所有三角函數一次轉成有理分式，所以被稱為<strong>萬能公式</strong>（注意：因為要求 $\tan\frac{\theta}{2}$ 有意義，使用前需另外檢查 $\theta=180^\circ+360^\circ k$，即 $\cos\theta=-1$ 是否為解）。<br>
+  <strong>延伸例題：</strong>已知 $\sin\theta+2\cos\theta=2$，利用萬能公式求 $\tan\dfrac{\theta}{2}$ 與 $\sin\theta$ 的所有可能值。
+  <details><summary>看詳解</summary><div>
+    ① 先檢查特例 $\cos\theta=-1$（此時 $\sin\theta=0$）：代入左邊得 $0+2(-1)=-2\ne 2$，不合，故 $\tan\dfrac{\theta}{2}$ 必有意義。<br>
+    ② 令 $t=\tan\dfrac{\theta}{2}$，代入萬能公式 $\sin\theta=\dfrac{2t}{1+t^2}$、$\cos\theta=\dfrac{1-t^2}{1+t^2}$：
+    $$\dfrac{2t}{1+t^2} + 2\cdot\dfrac{1-t^2}{1+t^2} = 2.$$
+    兩邊同乘 $1+t^2$（恆正）：
+    $$2t + 2 - 2t^2 = 2 + 2t^2 \implies 4t^2 - 2t = 0 \implies 2t(2t-1) = 0.$$
+    解得 $t = 0$ 或 $t = \dfrac12$，也就是 $\tan\dfrac{\theta}{2} = 0$ 或 $\dfrac12$。<br>
+    ③ 代回 $\sin\theta=\dfrac{2t}{1+t^2}$：
+    <ul>
+      <li>當 $t=0$ 時：$\sin\theta = 0$（此時 $\cos\theta=1$，驗算 $0+2(1)=2$ ✓）；</li>
+      <li>當 $t=\dfrac12$ 時：$\sin\theta = \dfrac{2(\frac12)}{1+\frac14} = \dfrac{4}{5}$（此時 $\cos\theta=\dfrac35$，驗算 $\dfrac45+2\cdot\dfrac35=2$ ✓）。</li>
+    </ul>
+    故 $\tan\dfrac{\theta}{2}=0$ 或 $\dfrac12$；對應的 $\sin\theta=0$ 或 $\dfrac45$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 26（逆向：已知 $\tan\dfrac\theta2$，求 $\theta$ 的三角函數值）</span>
+  已知 $\tan\dfrac\theta2=2$，求 $\sin\theta$、$\cos\theta$ 與 $\tan\theta$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>題目給的是「半角」的正切，要求「整角」的值。若用半角公式，需要先判斷 $\dfrac\theta2$ 的象限；但本題只給 $\tan\dfrac\theta2$，沒有給範圍，這時最好用<strong>萬能公式</strong>：令 $t=\tan\dfrac\theta2$，則
+    $$\sin\theta=\dfrac{2t}{1+t^2},\qquad \cos\theta=\dfrac{1-t^2}{1+t^2},\qquad \tan\theta=\dfrac{2t}{1-t^2}.$$
+    這三條式子都是有理式，直接代入即可，不必開根號，也不必判號。<br>
+    (1) <strong>求 $\sin\theta$。</strong>$t=2$：$\sin\theta=\dfrac{2\cdot2}{1+4}=\dfrac45$。<br>
+    (2) <strong>求 $\cos\theta$。</strong>$\cos\theta=\dfrac{1-4}{1+4}=-\dfrac35$。<br>
+    (3) <strong>求 $\tan\theta$。</strong>$\tan\theta=\dfrac{2\cdot2}{1-4}=-\dfrac43$，也等於 $\dfrac{4/5}{-3/5}=-\dfrac43$ ✓。<br>
+    (4) <strong>檢查。</strong>$\left(\dfrac45\right)^2+\left(-\dfrac35\right)^2=\dfrac{16+9}{25}=1$ ✓。<br>
+    <strong>說明：</strong>$\cos\theta=-\dfrac35\lt 0$，所以 $\theta$ 在第二象限，$\dfrac\theta2$ 在第一象限（$\tan\gt 0$ 相符）。萬能公式不需要事先知道這些，代入即可得到正確答案。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 27（易錯陷阱：半角的正負號由 $\dfrac\theta2$ 的象限決定）</span>
+  已知 $\theta$ 為第三象限角，且 $\cos\theta=-\dfrac13$。求 $\sin\dfrac\theta2$、$\cos\dfrac\theta2$ 與 $\tan\dfrac\theta2$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>半角公式的根號前有 $\pm$。判斷正負的<strong>唯一依據</strong>是 $\dfrac\theta2$ 所在的象限，而不是 $\theta$ 所在的象限。很多人看到 $\theta$ 在第三象限，就直接說 $\sin\dfrac\theta2\lt 0$，這是錯的。<br>
+    (1) <strong>先把範圍除以 $2$。</strong>由 $180^\circ\lt \theta\lt 270^\circ$，同除以 $2$ 得 $90^\circ\lt \dfrac\theta2\lt 135^\circ$，所以 $\dfrac\theta2$ 在第二象限。<br>
+    (2) <strong>判號。</strong>第二象限中 $\sin\gt 0$、$\cos\lt 0$、$\tan\lt 0$。因此 $\sin\dfrac\theta2\gt 0$，$\cos\dfrac\theta2\lt 0$，$\tan\dfrac\theta2\lt 0$。<br>
+    (3) <strong>代入。</strong>$\sin\theta=-\sqrt{1-\dfrac19}=-\dfrac{2\sqrt2}{3}$（第三象限正弦為負）。
+    $$\sin\dfrac\theta2=+\sqrt{\dfrac{1-\left(-\frac13\right)}{2}}=\sqrt{\dfrac{4/3}{2}}=\sqrt{\dfrac23}=\dfrac{\sqrt6}{3}.$$
+    $$\cos\dfrac\theta2=-\sqrt{\dfrac{1+\left(-\frac13\right)}{2}}=-\sqrt{\dfrac{2/3}{2}}=-\sqrt{\dfrac13}=-\dfrac{\sqrt3}{3}.$$
+    $$\tan\dfrac\theta2=\dfrac{1-\cos\theta}{\sin\theta}=\dfrac{4/3}{-2\sqrt2/3}=-\dfrac{4}{2\sqrt2}=-\sqrt2.$$
+    (4) <strong>檢查。</strong>$\left(\dfrac{\sqrt6}{3}\right)^2+\left(-\dfrac{\sqrt3}{3}\right)^2=\dfrac23+\dfrac13=1$ ✓；$\dfrac{\sqrt6/3}{-\sqrt3/3}=-\sqrt2$，與 $\tan\dfrac\theta2=-\sqrt2$ 一致 ✓。<br>
+    <strong>易錯：</strong>若誤判 $\sin\dfrac\theta2\lt 0$，則三個答案的正負號全部錯誤，所以判號一定要先做「範圍除以 $2$」這一步。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 28（應用：求 $67.5^\circ$ 的精確值與餘角驗證）</span>
+  求 $\cos67.5^\circ$ 的精確值。並利用它求出圓內接正八邊形的一邊長（設圓半徑為 $1$）。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>$67.5^\circ=\dfrac{135^\circ}{2}$，而 $\cos135^\circ=-\dfrac{\sqrt2}{2}$ 是特殊角的值，所以可以用半角公式。$67.5^\circ$ 在第一象限，$\cos\gt 0$。<br>
+    (1) <strong>套用半角公式。</strong>
+    $$\cos67.5^\circ=\sqrt{\dfrac{1+\cos135^\circ}{2}}=\sqrt{\dfrac{1-\frac{\sqrt2}{2}}{2}}=\sqrt{\dfrac{2-\sqrt2}{4}}=\dfrac{\sqrt{2-\sqrt2}}{2}.$$
+    (2) <strong>餘角驗證。</strong>$\cos67.5^\circ=\sin(90^\circ-67.5^\circ)=\sin22.5^\circ$，而例題 24 已求得 $\sin22.5^\circ=\dfrac{\sqrt{2-\sqrt2}}{2}$，兩者完全相同 ✓。<br>
+    (3) <strong>應用。</strong>圓內接正八邊形把圓分成 $8$ 個中心角為 $45^\circ$ 的扇形。每一邊對應中心角 $45^\circ$，半徑為 $1$ 時，邊長為 $2\sin22.5^\circ=\sqrt{2-\sqrt2}\approx0.765$。這也說明了 $\sin22.5^\circ$ 的精確值在幾何上的意義。<br>
+    (4) <strong>檢查。</strong>$\cos67.5^\circ\approx0.3827$，$\dfrac{\sqrt{2-\sqrt2}}{2}\approx\dfrac{0.7654}{2}=0.3827$ ✓。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（第五節）</span>
+  <ul>
+    <li><strong>半角根號前漏掉 $\pm$，或只取一個號。</strong>只寫 $\sin\dfrac\theta2=\sqrt{\dfrac{1-\cos\theta}{2}}$ 而不判斷象限，會在 $\dfrac\theta2$ 為第三、第四象限時出錯。避免方法：每次都先寫出 $\pm$，再以範圍除以 $2$ 決定。</li>
+    <li><strong>用 $\theta$ 的象限代替 $\dfrac\theta2$ 的象限。</strong>例如 $\theta$ 在第三象限，不代表 $\dfrac\theta2$ 也在第三象限。避免方法：範圍除以 $2$ 的步驟不可省略（例題 27）。</li>
+    <li><strong>把半角的正切寫成正切除以 $2$。</strong>$\tan\dfrac\theta2\ne\dfrac{\tan\theta}{2}$。例如 $\theta=60^\circ$，正確值 $\tan30^\circ\approx0.577$，錯誤寫法得 $0.866$。</li>
+    <li><strong>$\cos\dfrac\theta2$ 的半角公式把 $1+\cos\theta$ 寫成 $1-\cos\theta$。</strong>代入 $\theta=0^\circ$ 即可發現：$\cos0^\circ=1$，正確的 $\sqrt{\frac{1+1}{2}}=1$，錯誤的 $\sqrt{\frac{1-1}{2}}=0$。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 本節小結（半角公式）</span>
+  <ol>
+    <li>半角公式由降次公式把 $\theta$ 換成 $\dfrac\theta2$ 得到，根號前的正負號由 $\dfrac\theta2$ 的象限決定。</li>
+    <li>判號第一步永遠是：把 $\theta$ 的範圍<strong>除以 $2$</strong>。</li>
+    <li>$\tan\dfrac\theta2=\dfrac{1-\cos\theta}{\sin\theta}=\dfrac{\sin\theta}{1+\cos\theta}$ 沒有根號、不必判號，通常最好算。</li>
+    <li>已知 $\tan\dfrac\theta2$ 時，用萬能公式可直接得到 $\sin\theta$、$\cos\theta$、$\tan\theta$。</li>
+    <li>$15^\circ$、$22.5^\circ$、$67.5^\circ$、$75^\circ$ 都是半角或和差角的典型應用，要熟悉其值。</li>
+  </ol>
+</div>
+
+<h2>六、正餘弦函數的疊合</h2>
+<p>現在來挑戰一個在物理波學與段考、學測都極度關鍵的問題：求函數 $f(x)=\sin x+\sqrt3\cos x$ 的最大值與最小值！</p>
+<p>先停下來想一想：有同學會說「$\sin x$ 最大是 $1$，$\cos x$ 最大是 $1$，所以 $f(x)$ 最大值是 $1+\sqrt3$」，這個想法對嗎？<strong>大錯特錯！</strong>因為當 $\sin x=1$ 時（例如 $x=90^\circ$），$\cos x$ 剛好是 $0$；當 $\cos x=1$ 時（$x=0^\circ$），$\sin x$ 又變成 $0$——<strong>$\sin x$ 和 $\cos x$ 永遠不可能同時等於 $1$</strong>！</p>
+<p>那我們怎麼找到 $a\sin x+b\cos x$ 真正的極值？答案藏在<strong>正弦和角公式的逆用</strong>裡——這個將「同角度的正弦與餘弦一次線性組合」合併成「單一三角函數」的方法，就稱為<strong>疊合</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義　正餘弦函數的疊合與輔助角</span>
+  對不全為 $0$ 的實數 $a, b$，將函數 $y=a\sin x+b\cos x$ 改寫成單一正弦函數 $y=r\sin(x+\varphi)$（其中 $r=\sqrt{a^2+b^2}\gt 0$）的過程，稱為<strong>正餘弦函數的疊合</strong>；其中滿足 $\cos\varphi=\dfrac{a}{r}$、$\sin\varphi=\dfrac{b}{r}$ 的角 $\varphi$ 稱為<strong>輔助角</strong>（或相位角）。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　把 $a\sin x+b\cos x$ 疊合成單一正弦函數</span>
+  對比正弦和角公式：
+  $$\sin(x+\varphi) = (\cos\varphi)\sin x + (\sin\varphi)\cos x.$$
+  我們手上的是 $a\sin x + b\cos x$（其中 $a,b$ 為不全為 $0$ 的實數）。能不能把係數 $a$ 當成 $\cos\varphi$、把 $b$ 當成 $\sin\varphi$？大部分時候不行，因為 $\cos^2\varphi+\sin^2\varphi$ 必須等於 $1$，而 $a^2+b^2$ 不一定等於 $1$！<br>
+  <strong>關鍵一步（正規化）：</strong>把 $r=\sqrt{a^2+b^2}\gt 0$ 提出來！
+  $$a\sin x + b\cos x = \sqrt{a^2+b^2}\left(\dfrac{a}{\sqrt{a^2+b^2}}\sin x + \dfrac{b}{\sqrt{a^2+b^2}}\cos x\right).$$
+  檢驗括號裡的兩個係數平方和：
+  $$\left(\dfrac{a}{\sqrt{a^2+b^2}}\right)^2 + \left(\dfrac{b}{\sqrt{a^2+b^2}}\right)^2 = \dfrac{a^2+b^2}{a^2+b^2} = 1\text{！}$$
+  平方和等於 $1$ 意味著：點 $\left(\dfrac{a}{r},\ \dfrac{b}{r}\right)$ 必定落在<strong>單位圓</strong>上！因此坐標平面上<strong>必定存在</strong>一個標準位置角 $\varphi$（輔助角），使得
+  $$\cos\varphi = \dfrac{a}{r} = \dfrac{a}{\sqrt{a^2+b^2}},\qquad \sin\varphi = \dfrac{b}{r} = \dfrac{b}{\sqrt{a^2+b^2}}.$$
+  把它代回括號並逆用正弦和角公式：
+  $$a\sin x + b\cos x = r(\sin x\cos\varphi + \cos x\sin\varphi) = r\sin(x+\varphi) = \sqrt{a^2+b^2}\,\sin(x+\varphi).$$
+  回頭看開頭的問題 $\sin x+\sqrt3\cos x$：提出 $r=\sqrt{1^2+(\sqrt3)^2}=2$，得到
+  $$\sin x+\sqrt3\cos x = 2\left(\dfrac12\sin x + \dfrac{\sqrt3}{2}\cos x\right) = 2(\sin x\cos60^\circ + \cos x\sin60^\circ) = 2\sin(x+60^\circ).$$
+  一看就知道：真正最大值是 <strong>$2$</strong>（比 $1+\sqrt3\approx 2.732$ 小多了！發生在 $x+60^\circ=90^\circ$ 即 $x=30^\circ$），真正最小值是 <strong>$-2$</strong>！<br>
+  （同理，若將 $b$ 對應 $\cos\psi$、$a$ 對應 $\sin\psi$，也可以疊合成餘弦形式 $r\cos(x-\psi)$，其中 $\cos\psi=\dfrac{b}{r}$、$\sin\psi=\dfrac{a}{r}$。）
+</div>
+
+<svg width="640" height="270" viewBox="0 0 640 270" role="img" aria-label="左圖：以輔助點 P(a,b) 決定疊合半徑 r=根號(a^2+b^2) 與輔助角 phi，滿足 cos phi = a/r、sin phi = b/r；右圖：單位圓上顯示限制範圍 0 度到 90 度平移後 x+60 度掃過 60 度到 150 度的弧段，直觀讀出 sin(x+60度) 的最大值為 1、最小值為 1/2">
+  <!-- 左圖：輔助點 P(a, b) O=(85,200), P=(149.31, 104.66), foot=(149.31, 200) -->
+  <line x1="35" y1="200" x2="265" y2="200" stroke="#5f6b7a" stroke-width="1.5"/>
+  <polygon points="265,200 257,196 257,204" fill="#5f6b7a"/>
+  <line x1="85" y1="235" x2="85" y2="35" stroke="#5f6b7a" stroke-width="1.5"/>
+  <polygon points="85,35 81,43 89,43" fill="#5f6b7a"/>
+  <text x="271" y="205" font-size="13.5" fill="#5f6b7a">x (a)</text>
+  <text x="92" y="40" font-size="13.5" fill="#5f6b7a">y (b)</text>
+  <text x="69" y="216" font-size="13.5" fill="#5f6b7a">O</text>
+
+  <!-- 直角三角形 -->
+  <polygon points="85,200 149.31,200 149.31,104.66" fill="#eaf2fb" stroke="none"/>
+  <line x1="85" y1="200" x2="149.31" y2="104.66" stroke="#2f5d8a" stroke-width="2.4"/>
+  <line x1="149.31" y1="104.66" x2="149.31" y2="200" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <line x1="85" y1="200" x2="149.31" y2="200" stroke="#3c8c74" stroke-width="2.2"/>
+  <polyline points="139.31,200 139.31,190 149.31,190" fill="none" stroke="#5f6b7a" stroke-width="1.3"/>
+  <path d="M 117,200 A 32,32 0 0 0 102.89,173.47" fill="none" stroke="#8e44ad" stroke-width="2"/>
+  <circle cx="149.31" cy="104.66" r="4.5" fill="#2f5d8a"/>
+
+  <text x="157" y="102" font-size="14" font-weight="600" fill="#1f2933">P(a, b)</text>
+  <text x="122" y="188" font-size="14" font-weight="600" fill="#8e44ad">φ</text>
+  <text x="117" y="218" font-size="13.5" text-anchor="middle" fill="#3c8c74">a = r cos φ</text>
+  <text x="156" y="156" font-size="13.5" fill="#c0392b">b = r sin φ</text>
+  <text x="111" y="138" font-size="12.5" font-weight="600" text-anchor="end" fill="#2f5d8a">r = √(a²+b²)</text>
+  <text x="150" y="255" font-size="13" text-anchor="middle" fill="#5f6b7a">(1) 用點 P(a, b) 找半徑 r 與輔助角 φ</text>
+
+  <!-- 右圖：單位圓上追蹤 60° <= x+60° <= 150°, 圓心 (465,145), R=95 -->
+  <line x1="340" y1="145" x2="590" y2="145" stroke="#5f6b7a" stroke-width="1.5"/>
+  <polygon points="590,145 582,141 582,149" fill="#5f6b7a"/>
+  <line x1="465" y1="240" x2="465" y2="25" stroke="#5f6b7a" stroke-width="1.5"/>
+  <polygon points="465,25 461,33 469,33" fill="#5f6b7a"/>
+  <text x="596" y="149" font-size="13" fill="#5f6b7a">x</text>
+  <text x="456" y="22" font-size="12.5" text-anchor="end" fill="#5f6b7a">y (sin 值)</text>
+
+  <circle cx="465" cy="145" r="95" fill="none" stroke="#cfd8e3" stroke-width="1.6"/>
+  <!-- 掃過扇形 60° (512.50, 62.73) 到 150° (382.73, 97.50) -->
+  <path d="M 465,145 L 512.50,62.73 A 95,95 0 0 0 382.73,97.50 Z" fill="#eaf2fb" fill-opacity="0.7" stroke="none"/>
+  <path d="M 512.50,62.73 A 95,95 0 0 0 382.73,97.50" fill="none" stroke="#2f5d8a" stroke-width="3.5"/>
+  <line x1="465" y1="145" x2="512.50" y2="62.73" stroke="#2f5d8a" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <line x1="465" y1="145" x2="382.73" y2="97.50" stroke="#2f5d8a" stroke-width="1.6" stroke-dasharray="4,3"/>
+
+  <!-- y 坐標投影線: 最高點 (465,50) y=1; 端點 60° y=√3/2 (62.73); 最低點 150° y=1/2 (97.50) -->
+  <line x1="382.73" y1="97.50" x2="465" y2="97.50" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="3,3"/>
+  <line x1="465" y1="50" x2="465" y2="97.50" stroke="#c0392b" stroke-width="3.2"/>
+
+  <circle cx="512.50" cy="62.73" r="4" fill="#2f5d8a"/>
+  <circle cx="465" cy="50" r="4.5" fill="#c0392b"/>
+  <circle cx="382.73" cy="97.50" r="4.5" fill="#c0392b"/>
+
+  <text x="522" y="70" font-size="12.5" fill="#2f5d8a">60° (x=0°)</text>
+  <text x="475" y="42" font-size="12.5" font-weight="600" fill="#c0392b">90° → 最大 y=1</text>
+  <text x="377" y="88" font-size="12.5" text-anchor="end" fill="#c0392b">150° (x=90°)</text>
+  <text x="473" y="102" font-size="12" font-weight="600" fill="#c0392b">最小 y=1/2</text>
+  <text x="465" y="255" font-size="13" text-anchor="middle" fill="#5f6b7a">(2) 有限範圍時，在單位圓上看 y 坐標（sin）的最值</text>
+</svg>
+
+<div class="box thm">
+  <span class="label">公式　正餘弦函數的疊合</span>
+  設 $a, b$ 為不全為 $0$ 的實數，令 $r=\sqrt{a^2+b^2}$，則對任意實數 $x$：
+  $$a\sin x + b\cos x = \sqrt{a^2+b^2}\,\sin(x+\varphi),$$
+  其中輔助角 $\varphi$ 由點 $P(a,b)$ 的終邊決定，滿足 $\cos\varphi=\dfrac{a}{\sqrt{a^2+b^2}}$、$\sin\varphi=\dfrac{b}{\sqrt{a^2+b^2}}$。<br>
+  <strong>極值結論：</strong>
+  <ul>
+    <li>當 $x$ 為<strong>任意實數（無範圍限制）</strong>時，因 $-1\le\sin(x+\varphi)\le 1$，故
+      $$\text{最大值} = \sqrt{a^2+b^2},\qquad \text{最小值} = -\sqrt{a^2+b^2}.$$</li>
+    <li>當 $x$ 有<strong>範圍限制</strong>（例如 $\alpha\le x\le\beta$）時，<strong>千萬不可直接套 $\pm\sqrt{a^2+b^2}$</strong>！必須先算出整個新角 $x+\varphi$ 的範圍 $[\alpha+\varphi,\ \beta+\varphi]$，再在單位圓上標出這段弧，直接讀出 $y$ 坐標（即 $\sin(x+\varphi)$）的最大與最小值！</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">🔢 數字驗證　疊合公式</span>
+  取 $x=30^\circ$，$y=\sin x+\sqrt3\cos x=\dfrac12+\dfrac{3}{2}=2$。疊合結果 $2\sin(30^\circ+60^\circ)=2\sin90^\circ=2$ ✓。
+</div>
+
+<figure>
+<svg viewBox="0 0 640 300" width="640" role="img" aria-label="sin x、根號3 cos x 與疊合後 2 sin(x+60度) 的曲線比較，紅色曲線為前二者相加的結果，最大值 2 在 x=30 度，最小值 -2 在 x=210 度">
+  <!-- 座標軸 -->
+  <line x1="52" y1="150" x2="410" y2="150" stroke="#5f6b7a" stroke-width="1.5"/>
+  <line x1="60" y1="24" x2="60" y2="276" stroke="#5f6b7a" stroke-width="1.5"/>
+  <text x="46" y="26" font-size="12" fill="#5f6b7a">y</text>
+  <text x="412" y="154" font-size="12" fill="#5f6b7a">x</text>
+  <!-- 振幅虛線 y=±2 -->
+  <line x1="60" y1="54.0" x2="400" y2="54.0" stroke="#9aa5b1" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="60" y1="246.0" x2="400" y2="246.0" stroke="#9aa5b1" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="54" y="58.0" font-size="12" text-anchor="end" fill="#5f6b7a">2</text>
+  <text x="54" y="250.0" font-size="12" text-anchor="end" fill="#5f6b7a">-2</text>
+  <text x="54" y="154.0" font-size="12" text-anchor="end" fill="#5f6b7a">0</text>
+  <!-- 角度刻度 -->
+  <text x="60.0" y="290" font-size="12" text-anchor="middle" fill="#5f6b7a">0°</text>
+  <text x="145.0" y="290" font-size="12" text-anchor="middle" fill="#5f6b7a">90°</text>
+  <text x="230.0" y="290" font-size="12" text-anchor="middle" fill="#5f6b7a">180°</text>
+  <text x="315.0" y="290" font-size="12" text-anchor="middle" fill="#5f6b7a">270°</text>
+  <text x="400.0" y="290" font-size="12" text-anchor="middle" fill="#5f6b7a">360°</text>
+  <!-- 三條曲線 -->
+  <polyline points="60.0,150.0 62.8,147.5 65.7,145.0 68.5,142.5 71.3,140.0 74.2,137.6 77.0,135.2 79.8,132.8 82.7,130.5 85.5,128.2 88.3,126.0 91.2,123.9 94.0,121.8 96.8,119.8 99.7,117.9 102.5,116.1 105.3,114.3 108.2,112.7 111.0,111.2 113.8,109.7 116.7,108.4 119.5,107.2 122.3,106.1 125.2,105.2 128.0,104.3 130.8,103.6 133.7,103.0 136.5,102.6 139.3,102.3 142.2,102.1 145.0,102.0 147.8,102.1 150.7,102.3 153.5,102.6 156.3,103.0 159.2,103.6 162.0,104.3 164.8,105.2 167.7,106.1 170.5,107.2 173.3,108.4 176.2,109.7 179.0,111.2 181.8,112.7 184.7,114.3 187.5,116.1 190.3,117.9 193.2,119.8 196.0,121.8 198.8,123.9 201.7,126.0 204.5,128.2 207.3,130.5 210.2,132.8 213.0,135.2 215.8,137.6 218.7,140.0 221.5,142.5 224.3,145.0 227.2,147.5 230.0,150.0 232.8,152.5 235.7,155.0 238.5,157.5 241.3,160.0 244.2,162.4 247.0,164.8 249.8,167.2 252.7,169.5 255.5,171.8 258.3,174.0 261.2,176.1 264.0,178.2 266.8,180.2 269.7,182.1 272.5,183.9 275.3,185.7 278.2,187.3 281.0,188.8 283.8,190.3 286.7,191.6 289.5,192.8 292.3,193.9 295.2,194.8 298.0,195.7 300.8,196.4 303.7,197.0 306.5,197.4 309.3,197.7 312.2,197.9 315.0,198.0 317.8,197.9 320.7,197.7 323.5,197.4 326.3,197.0 329.2,196.4 332.0,195.7 334.8,194.8 337.7,193.9 340.5,192.8 343.3,191.6 346.2,190.3 349.0,188.8 351.8,187.3 354.7,185.7 357.5,183.9 360.3,182.1 363.2,180.2 366.0,178.2 368.8,176.1 371.7,174.0 374.5,171.8 377.3,169.5 380.2,167.2 383.0,164.8 385.8,162.4 388.7,160.0 391.5,157.5 394.3,155.0 397.2,152.5 400.0,150.0" fill="none" stroke="#2f5d8a" stroke-width="2"/>
+  <polyline points="60.0,66.9 62.8,67.0 65.7,67.3 68.5,67.9 71.3,68.7 74.2,69.7 77.0,70.9 79.8,72.4 82.7,74.0 85.5,75.9 88.3,78.0 91.2,80.3 94.0,82.7 96.8,85.4 99.7,88.2 102.5,91.2 105.3,94.4 108.2,97.7 111.0,101.1 113.8,104.7 116.7,108.4 119.5,112.3 122.3,116.2 125.2,120.2 128.0,124.3 130.8,128.5 133.7,132.7 136.5,137.0 139.3,141.3 142.2,145.6 145.0,150.0 147.8,154.4 150.7,158.7 153.5,163.0 156.3,167.3 159.2,171.5 162.0,175.7 164.8,179.8 167.7,183.8 170.5,187.7 173.3,191.6 176.2,195.3 179.0,198.9 181.8,202.3 184.7,205.6 187.5,208.8 190.3,211.8 193.2,214.6 196.0,217.3 198.8,219.7 201.7,222.0 204.5,224.1 207.3,226.0 210.2,227.6 213.0,229.1 215.8,230.3 218.7,231.3 221.5,232.1 224.3,232.7 227.2,233.0 230.0,233.1 232.8,233.0 235.7,232.7 238.5,232.1 241.3,231.3 244.2,230.3 247.0,229.1 249.8,227.6 252.7,226.0 255.5,224.1 258.3,222.0 261.2,219.7 264.0,217.3 266.8,214.6 269.7,211.8 272.5,208.8 275.3,205.6 278.2,202.3 281.0,198.9 283.8,195.3 286.7,191.6 289.5,187.7 292.3,183.8 295.2,179.8 298.0,175.7 300.8,171.5 303.7,167.3 306.5,163.0 309.3,158.7 312.2,154.4 315.0,150.0 317.8,145.6 320.7,141.3 323.5,137.0 326.3,132.7 329.2,128.5 332.0,124.3 334.8,120.2 337.7,116.2 340.5,112.3 343.3,108.4 346.2,104.7 349.0,101.1 351.8,97.7 354.7,94.4 357.5,91.2 360.3,88.2 363.2,85.4 366.0,82.7 368.8,80.3 371.7,78.0 374.5,75.9 377.3,74.0 380.2,72.4 383.0,70.9 385.8,69.7 388.7,68.7 391.5,67.9 394.3,67.3 397.2,67.0 400.0,66.9" fill="none" stroke="#3c8c74" stroke-width="2" stroke-dasharray="6,4"/>
+  <polyline points="60.0,66.9 62.8,64.5 65.7,62.3 68.5,60.4 71.3,58.7 74.2,57.3 77.0,56.1 79.8,55.2 82.7,54.5 85.5,54.1 88.3,54.0 91.2,54.1 94.0,54.5 96.8,55.2 99.7,56.1 102.5,57.3 105.3,58.7 108.2,60.4 111.0,62.3 113.8,64.5 116.7,66.9 119.5,69.5 122.3,72.3 125.2,75.4 128.0,78.7 130.8,82.1 133.7,85.8 136.5,89.6 139.3,93.6 142.2,97.7 145.0,102.0 147.8,106.4 150.7,111.0 153.5,115.6 156.3,120.3 159.2,125.2 162.0,130.0 164.8,135.0 167.7,140.0 170.5,145.0 173.3,150.0 176.2,155.0 179.0,160.0 181.8,165.0 184.7,170.0 187.5,174.8 190.3,179.7 193.2,184.4 196.0,189.0 198.8,193.6 201.7,198.0 204.5,202.3 207.3,206.4 210.2,210.4 213.0,214.2 215.8,217.9 218.7,221.3 221.5,224.6 224.3,227.7 227.2,230.5 230.0,233.1 232.8,235.5 235.7,237.7 238.5,239.6 241.3,241.3 244.2,242.7 247.0,243.9 249.8,244.8 252.7,245.5 255.5,245.9 258.3,246.0 261.2,245.9 264.0,245.5 266.8,244.8 269.7,243.9 272.5,242.7 275.3,241.3 278.2,239.6 281.0,237.7 283.8,235.5 286.7,233.1 289.5,230.5 292.3,227.7 295.2,224.6 298.0,221.3 300.8,217.9 303.7,214.2 306.5,210.4 309.3,206.4 312.2,202.3 315.0,198.0 317.8,193.6 320.7,189.0 323.5,184.4 326.3,179.7 329.2,174.8 332.0,170.0 334.8,165.0 337.7,160.0 340.5,155.0 343.3,150.0 346.2,145.0 349.0,140.0 351.8,135.0 354.7,130.0 357.5,125.2 360.3,120.3 363.2,115.6 366.0,111.0 368.8,106.4 371.7,102.0 374.5,97.7 377.3,93.6 380.2,89.6 383.0,85.8 385.8,82.1 388.7,78.7 391.5,75.4 394.3,72.3 397.2,69.5 400.0,66.9" fill="none" stroke="#c0392b" stroke-width="3"/>
+  <!-- 極值點與標籤 -->
+  <circle cx="88.3" cy="54.0" r="4" fill="#c0392b"/>
+  <text x="98.3" y="46.0" font-size="12" font-weight="600" fill="#c0392b">最大 2（x = 30°）</text>
+  <circle cx="258.3" cy="246.0" r="4" fill="#c0392b"/>
+  <text x="198.3" y="266.0" font-size="12" font-weight="600" fill="#c0392b">最小 -2（x = 210°）</text>
+  <!-- 圖例（右側，不與曲線重疊） -->
+  <rect x="418" y="60" width="214" height="104" rx="6" fill="#fafbfd" stroke="#cfd8e3"/>
+  <line x1="430" y1="84" x2="458" y2="84" stroke="#2f5d8a" stroke-width="2"/>
+  <text x="466" y="88" font-size="12" fill="#1f2933">藍：sin x</text>
+  <line x1="430" y1="110" x2="458" y2="110" stroke="#3c8c74" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="466" y="114" font-size="12" fill="#1f2933">綠虛線：√3 cos x</text>
+  <line x1="430" y1="136" x2="458" y2="136" stroke="#c0392b" stroke-width="3"/>
+  <text x="466" y="140" font-size="12" fill="#1f2933">紅：2 sin(x+60°)</text>
+  <text x="425" y="156" font-size="11" fill="#5f6b7a">紅線 = 藍 + 綠 的疊合結果</text>
+</svg>
+<figcaption>圖：藍色 sin x 與綠色虛線 √3 cos x 相加，得到紅色的 2 sin(x+60°)。紅線最高點 2 出現在 x=30°，最低點 −2 出現在 x=210°，灰色虛線標出振幅的上下界；注意最大值 2 小於 1+√3，正是「不能把係數直接相加」的圖像證據。</figcaption>
+</figure>
+
+<div class="box ex">
+  <span class="label">例題 29（基本：標準疊合與非特殊輔助角）</span>
+  將下列各函數疊合成 $r\sin(x+\varphi)$（其中 $r\gt 0$，$-180^\circ\lt \varphi\le 180^\circ$）的形式，並求當 $x$ 為任意實數時的最大值與最小值：<br>
+  (1) $y=\sin x+\sqrt3\cos x$；　(2) $y=3\sin x-4\cos x$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>係數 $a,b$ 已知，先提出 $r=\sqrt{a^2+b^2}$，使括號內係數平方和為 $1$，再找輔助角。<br>
+    (1) 係數為 $a=1,\ b=\sqrt3$，提出 $r=\sqrt{1^2+(\sqrt3)^2}=2$：
+    $$y = 2\left(\dfrac12\sin x + \dfrac{\sqrt3}{2}\cos x\right).$$
+    找輔助角 $\varphi$ 滿足 $\cos\varphi=\dfrac12$、$\sin\varphi=\dfrac{\sqrt3}{2}$（點 $(1,\sqrt3)$ 在第一象限），故 $\varphi=60^\circ$。<br>
+    因此 <strong>$y = 2\sin(x+60^\circ)$</strong>；最大值為 <strong>$2$</strong>，最小值為 <strong>$-2$</strong>。<br>
+    <strong>想法：</strong>同 (1)，但 $b$ 為負，輔助角 $\varphi$ 會落在第四象限，判斷時要特別小心。<br>
+    (2) 係數為 $a=3,\ b=-4$，提出 $r=\sqrt{3^2+(-4)^2}=5$：
+    $$y = 5\left(\dfrac35\sin x - \dfrac45\cos x\right) = 5\sin(x+\varphi),$$
+    其中輔助角 $\varphi$ 滿足 $\cos\varphi=\dfrac35\gt 0$、$\sin\varphi=-\dfrac45\lt 0$（點 $(3,-4)$ 在第四象限，故 $-90^\circ\lt \varphi\lt 0^\circ$，約 $-53.1^\circ$）。<br>
+    即使 $\varphi$ 不是特殊角，只要寫明它的 $\cos\varphi,\sin\varphi$ 條件即可；而且因為 $-1\le\sin(x+\varphi)\le 1$，我們依然能精確求得：最大值為 <strong>$5$</strong>，最小值為 <strong>$-5$</strong>！
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 30（進階：有限制角度範圍的疊合極值）</span>
+  設 $0^\circ\le x\le 90^\circ$，求函數 $f(x)=\sin x+\sqrt3\cos x+2$ 的最大值與最小值，以及各自發生時的 $x$ 值。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到「$a\sin x+b\cos x$ 加上範圍限制」，步驟固定三步走：<strong>① 先疊合 → ② 算新角範圍 → ③ 畫單位圓找 $y$ 坐標（$\sin$）的最高點與最低點</strong>。<br>
+    ① 疊合（與例題 29(1) 相同）：
+    $$f(x) = 2\sin(x+60^\circ) + 2.$$
+    ② 計算新角 $x+60^\circ$ 的範圍：由 $0^\circ\le x\le 90^\circ$，兩邊加 $60^\circ$ 得
+    $$60^\circ \le x+60^\circ \le 150^\circ.$$
+    ③ 配合上方右圖的單位圓觀察 $60^\circ$ 到 $150^\circ$ 這段弧的 $y$ 坐標（$\sin$ 值）：
+    <ul>
+      <li>這段弧<strong>有經過最高點 $90^\circ$</strong>，所以 $\sin(x+60^\circ)$ 的最大值是 $\sin90^\circ=1$（此時 $x+60^\circ=90^\circ \implies x=30^\circ$）；</li>
+      <li>這段弧沒有經過最低點 $270^\circ$，所以最小值一定落在<strong>兩個端點之一</strong>！比較端點值：$\sin60^\circ=\dfrac{\sqrt3}{2}\approx 0.866$、$\sin150^\circ=\dfrac12=0.5$，較小的是 $\dfrac12$（此時 $x+60^\circ=150^\circ \implies x=90^\circ$）。</li>
+    </ul>
+    因此 $\dfrac12 \le \sin(x+60^\circ) \le 1$，代回 $f(x)=2\sin(x+60^\circ)+2$：
+    <ul>
+      <li><strong>最大值</strong> $= 2(1)+2 = 4$（發生於 $x=30^\circ$）；</li>
+      <li><strong>最小值</strong> $= 2\left(\dfrac12\right)+2 = 3$（發生於 $x=90^\circ$）。</li>
+    </ul>
+    （驗證：直接代端點與 $x=30^\circ$ 回原式，$f(30^\circ)=\frac12+\frac32+2=4$、$f(0^\circ)=0+\sqrt3+2\approx 3.732$、$f(90^\circ)=1+0+2=3$，完全正確！）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 31（進階：降次二倍角＋疊合，與幾何極值應用）</span>
+  (1) 求函數 $f(x)=\sin^2 x + 2\sqrt3\sin x\cos x + 3\cos^2 x$ 的最大值與最小值。<br>
+  (2) 已知半圓的直徑 $\overline{AB}=10$，點 $P$ 在半圓弧上移動（異於 $A,B$），求 $3\overline{PA}+4\overline{PB}$ 的最大值。
+  <details><summary>看詳解</summary><div>
+    (1) <strong>想法：</strong>看到「$\sin^2 x$、$\sin x\cos x$、$\cos^2 x$」這種<strong>二次齊次式</strong>，千萬別慌！立刻想到「<strong>先用降次與二倍角全部變成 $2x$ 的一次式，再做疊合</strong>」這組黃金連招！<br>
+    代入 $\sin^2 x=\dfrac{1-\cos2x}{2}$、$2\sin x\cos x=\sin2x$、$\cos^2 x=\dfrac{1+\cos2x}{2}$：
+    $$\begin{aligned}
+    f(x) &= \dfrac{1-\cos2x}{2} + \sqrt3\sin2x + 3\cdot\dfrac{1+\cos2x}{2} \\
+    &= \left(\dfrac12+\dfrac32\right) + \sqrt3\sin2x + \left(-\dfrac12+\dfrac32\right)\cos2x \\
+    &= 2 + \sqrt3\sin2x + \cos2x.
+    \end{aligned}$$
+    接著把 $\sqrt3\sin2x+\cos2x$ 疊合（提出 $r=\sqrt{(\sqrt3)^2+1^2}=2$）：
+    $$f(x) = 2 + 2\left(\dfrac{\sqrt3}{2}\sin2x + \dfrac12\cos2x\right) = 2 + 2\sin(2x+30^\circ).$$
+    因為 $x$ 無限制，$-1\le\sin(2x+30^\circ)\le 1$，故：
+    <ul>
+      <li><strong>最大值</strong> $= 2+2(1) = 4$；</li>
+      <li><strong>最小值</strong> $= 2+2(-1) = 0$。</li>
+    </ul>
+    （速算小訣竅：其實一開始把 $3\cos^2 x$ 拆成 $\cos^2 x + 2\cos^2 x$，利用 $\sin^2 x+\cos^2 x=1$ 和 $2\cos^2 x=1+\cos2x$ 也能瞬間得到 $2+\sqrt3\sin2x+\cos2x$！）<br>
+    (2) <strong>想法：</strong>直徑所對的圓周角必為直角！所以 $\triangle APB$ 是以 $\overline{AB}=10$ 為斜邊的直角三角形（$\angle APB=90^\circ$）。設 $\angle PAB=\theta$，其中 $0^\circ\lt \theta\lt 90^\circ$，則兩股長度可以立刻用三角函數寫出：
+    $$\overline{PA} = 10\cos\theta,\qquad \overline{PB} = 10\sin\theta.$$
+    代入目標式並疊合：
+    $$3\overline{PA} + 4\overline{PB} = 30\cos\theta + 40\sin\theta = 10(4\sin\theta + 3\cos\theta).$$
+    提出 $r=\sqrt{4^2+3^2}=5$：
+    $$3\overline{PA} + 4\overline{PB} = 50\left(\dfrac45\sin\theta + \dfrac35\cos\theta\right) = 50\sin(\theta+\varphi),$$
+    其中 $\cos\varphi=\dfrac45\gt 0$、$\sin\varphi=\dfrac35\gt 0$，故 $\varphi$ 是第一象限的銳角（$0^\circ\lt \varphi\lt 90^\circ$）。<br>
+    <strong>關鍵檢查（不可省略！）：</strong>因為 $0^\circ\lt \theta\lt 90^\circ$，所以 $\varphi \lt  \theta+\varphi \lt  90^\circ+\varphi$。又因為 $0^\circ\lt \varphi\lt 90^\circ$，顯然 $\varphi \lt  90^\circ \lt  90^\circ+\varphi$，也就是說 <strong>$90^\circ$ 確實落在 $\theta+\varphi$ 的可達範圍內</strong>！<br>
+    因此當 $\theta+\varphi=90^\circ$（即 $\sin\theta=\cos\varphi=\dfrac45,\ \cos\theta=\sin\varphi=\dfrac35$，此時 $\overline{PA}=6,\ \overline{PB}=8$）時，取得<strong>最大值 $50$</strong>！
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 32（解方程：先疊合，再整體換角）</span>
+  解方程 $\sin x+\sqrt3\cos x=1$，其中 $0^\circ\le x\lt 360^\circ$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>方程中同時有 $\sin x$ 與 $\cos x$，若將其中一項移到另一邊平方，會得到多餘解，還要逐一檢驗，非常麻煩。較好的做法是先<strong>疊合</strong>成單一正弦，把 $x+60^\circ$ 當成整體角來解方程。<br>
+    (1) <strong>疊合。</strong>$a=1$、$b=\sqrt3$，$r=\sqrt{1+3}=2$，且 $\cos60^\circ=\dfrac12$、$\sin60^\circ=\dfrac{\sqrt3}{2}$，故
+    $$\sin x+\sqrt3\cos x=2\sin(x+60^\circ).$$
+    原方程變為 $2\sin(x+60^\circ)=1$，即 $\sin(x+60^\circ)=\dfrac12$。<br>
+    (2) <strong>求整體角的範圍。</strong>由 $0^\circ\le x\lt 360^\circ$，兩邊加 $60^\circ$ 得 $60^\circ\le x+60^\circ\lt 420^\circ$。<br>
+    (3) <strong>解 $\sin u=\dfrac12$。</strong>令 $u=x+60^\circ$。在 $[60^\circ,420^\circ)$ 中，正弦等於 $\dfrac12$ 的角有 $u=150^\circ$ 與 $u=390^\circ$（$30^\circ$ 小於 $60^\circ$，不在範圍內；$510^\circ$ 超過 $420^\circ$，也不在範圍內）。<br>
+    (4) <strong>還原。</strong>$x=150^\circ-60^\circ=90^\circ$，或 $x=390^\circ-60^\circ=330^\circ$。<br>
+    (5) <strong>檢查。</strong>$x=90^\circ$：$\sin90^\circ+\sqrt3\cos90^\circ=1+0=1$ ✓。$x=330^\circ$：$\sin330^\circ+\sqrt3\cos330^\circ=-\dfrac12+\sqrt3\cdot\dfrac{\sqrt3}{2}=-\dfrac12+\dfrac32=1$ ✓。<br>
+    <strong>易錯：</strong>若只寫 $x+60^\circ=150^\circ$ 而忘了 $390^\circ$，就會漏掉 $x=330^\circ$。解題時先確定整體角的範圍，再列出所有解。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 33（易錯陷阱：輔助角 $\varphi$ 的象限）</span>
+  把 $y=-\sin x+\cos x$ 化為 $r\sin(x+\varphi)$ 的形式，其中 $r\gt 0$，$-180^\circ\lt \varphi\le180^\circ$。並求最大值與最小值。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>輔助角由 $\cos\varphi=\dfrac{a}{r}$、$\sin\varphi=\dfrac{b}{r}$ 決定，因此 $\varphi$ 的象限要看點 $(a,b)$ 在哪一個象限，<strong>必須保留 $a,b$ 的正負號</strong>。最常見的錯誤是只看 $|a|=|b|$ 就取 $45^\circ$。<br>
+    (1) <strong>求 $r$ 與係數。</strong>$a=-1$（$\sin x$ 的係數），$b=1$（$\cos x$ 的係數），$r=\sqrt{(-1)^2+1^2}=\sqrt2$。<br>
+    (2) <strong>求 $\varphi$。</strong>$\cos\varphi=\dfrac{-1}{\sqrt2}=-\dfrac{\sqrt2}{2}$，$\sin\varphi=\dfrac{1}{\sqrt2}=\dfrac{\sqrt2}{2}$。點 $(-1,1)$ 在第二象限，且 $\varphi$ 為標準角，所以 $\varphi=135^\circ$。<br>
+    (3) <strong>寫出結果。</strong>$y=\sqrt2\sin(x+135^\circ)$。<br>
+    (4) <strong>易錯檢驗。</strong>若誤取 $\varphi=45^\circ$，代入 $x=90^\circ$：$\sqrt2\sin135^\circ=1$，但原式 $-\sin90^\circ+\cos90^\circ=-1$，不相等，所以錯。<br>
+    (5) <strong>驗證正確式。</strong>取 $x=0^\circ$：原式 $=0+1=1$；$\sqrt2\sin135^\circ=\sqrt2\cdot\dfrac{\sqrt2}{2}=1$ ✓。<br>
+    (6) <strong>最值。</strong>$x$ 無限制時，最大值為 $\sqrt2$，最小值為 $-\sqrt2$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 34（應用：振幅與最大、最小值）</span>
+  某交流電的電壓（單位：伏特）為 $V(x)=3\sin x+4\cos x$，其中 $x$ 為相位角（單位：度）。求最大電壓、最小電壓，以及發生最大電壓時的 $x$（精確到 $0.01^\circ$）。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>形如 $a\sin x+b\cos x$ 的量，就是疊合的標準題型。它的最大值就是振幅 $\sqrt{a^2+b^2}$。把它化成單一正弦後，最大、最小值與發生時的相位都可以直接讀出。<br>
+    (1) <strong>疊合。</strong>$r=\sqrt{3^2+4^2}=5$，$\cos\varphi=\dfrac35$，$\sin\varphi=\dfrac45$（第一象限），故 $\varphi\approx53.13^\circ$，且
+    $$V(x)=5\sin(x+\varphi).$$
+    (2) <strong>最大電壓。</strong>$V$ 的最大值為 $5$ 伏特，發生於 $x+\varphi=90^\circ$，即 $x=90^\circ-53.13^\circ\approx36.87^\circ$。<br>
+    (3) <strong>最小電壓。</strong>最小值為 $-5$ 伏特，發生於 $x+\varphi=270^\circ$，即 $x\approx216.87^\circ$。<br>
+    (4) <strong>檢查。</strong>取 $x=36.87^\circ$：$\sin x\approx0.6$，$\cos x\approx0.8$，$3\cdot0.6+4\cdot0.8=1.8+3.2=5$ ✓。<br>
+    (5) <strong>觀念。</strong>振幅 $\sqrt{a^2+b^2}$ 與係數的正負號無關。例如 $3\sin x-4\cos x$ 的振幅也是 $5$，只是輔助角不同。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（第六節）</span>
+  <ul>
+    <li><strong>疊合後忘記乘上 $r$。</strong>例如 $\sin x+\sqrt3\cos x$ 寫成 $\sin(x+60^\circ)$（漏掉係數 $2$）。代入 $x=90^\circ$：左邊 $=1$，右邊 $=\sin150^\circ=\dfrac12$，不相等。避免方法：$r$ 乘回去之後要再代入檢驗。</li>
+    <li><strong>$r$ 算成 $a^2+b^2$。</strong>例如 $3\sin x+4\cos x$，$r$ 應為 $\sqrt{9+16}=5$，不是 $25$。避免方法：開根號不能省略，且 $r$ 永遠是正數。</li>
+    <li><strong>有範圍時直接套 $\pm r$。</strong>$0^\circ\le x\le90^\circ$ 時，$2\sin(x+60^\circ)$ 的最小值不是 $-2$。必須先算出 $x+60^\circ$ 的範圍，見例題 30。</li>
+    <li><strong>解方程時只找一個解，或只看 $|a|,|b|$ 定象限。</strong>分別對應例題 32 與例題 33 的錯誤。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 本節小結（正餘弦疊合）</span>
+  <ol>
+    <li>$a\sin x+b\cos x=\sqrt{a^2+b^2}\,\sin(x+\varphi)$，是正弦和角公式的逆用，$\cos\varphi=\dfrac{a}{r}$、$\sin\varphi=\dfrac{b}{r}$。</li>
+    <li>輔助角 $\varphi$ 的象限由點 $(a,b)$ 決定，務必保留正負號。</li>
+    <li>無範圍限制時，最大值為 $r$，最小值為 $-r$；有範圍限制時，先求 $x+\varphi$ 的範圍，再在單位圓上讀取 $\sin$ 的最大、最小值。</li>
+    <li>解方程時先疊合，再以「整體換角」找出所有解。</li>
+    <li>振幅、最大值、最大值發生的位置等應用題，都可以歸到疊合。</li>
+  </ol>
+</div>
+
+<h2>七、綜合解題策略與延伸公式</h2>
+<p>學到這裡，你已經掌握了和角公式家族的所有核心成員。實戰遇到綜合題時，很多人最大的困擾不是「背不出來」，而是「不知道該挑哪一條公式下手」。下面這套<strong>「看角、看名、看次」三步診斷法</strong>，能幫你迅速看破題意：</p>
+
+<div class="box tip">
+  <span class="label">💡 解題心法　「看角、看名、看次」三步診斷法</span>
+  <ol>
+    <li><strong>一看「角」的關係（最重要！）：</strong>
+      <ul>
+        <li>兩角呈現 <strong>$2$ 倍關係</strong>（如 $\theta$ 與 $2\theta$、$22.5^\circ$ 與 $45^\circ$）→ 優先想<strong>二倍角公式</strong>或<strong>半角公式</strong>。</li>
+        <li>兩角之和或差是<strong>特殊角或已知角</strong>（如 $\beta=\alpha-(\alpha-\beta)$、$18^\circ+27^\circ=45^\circ$、$C=180^\circ-(A+B)$）→ 優先用<strong>配角（拆角）＋和差角公式</strong>。</li>
+        <li>出現一組固定角度但有 $\sin$ 和 $\cos$ 一次項相加（如 $a\sin x+b\cos x$）→ 立刻想到<strong>疊合</strong>。</li>
+      </ul>
+    </li>
+    <li><strong>二看「函數名」：</strong>
+      <ul>
+        <li>出現 $\tan$ 與直線斜率、直角三角形高底邊比 → 直接用<strong>正切和差角公式</strong>。</li>
+        <li>同時有 $\sin$、$\cos$ 無法合併 → 利用餘角／補角、商數關係或二倍角<strong>統一函數名</strong>。</li>
+      </ul>
+    </li>
+    <li><strong>三看「次數」：</strong>
+      <ul>
+        <li>看到 $\sin^2 x,\ \cos^2 x,\ \sin x\cos x$ 混在一起求極值或週期 → 先用<strong>降次公式與二倍角</strong>降為 $2x$ 的一次式，再<strong>疊合</strong>！</li>
+        <li>看到 $\cos2x$ 配 $\sin x$（或 $\cos x$）→ 選對 $\cos2x$ 形式轉成<strong>一元二次函數</strong>配方法（別忘了 $[-1,1]$ 範圍限制）。</li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 35（綜合：美術館最佳賞畫距離——正切差角＋算幾不等式）</span>
+  美術館牆上掛著一幅高度為 $3$ 公尺的畫作，畫作下緣比觀賞者眼睛的水平線高出 $1$ 公尺。若觀賞者站在離牆面 $x$ 公尺處（$x\gt 0$）仰望畫作，記眼睛看畫作上緣與下緣所張開的視角為 $\theta$，問 $x$ 為多少公尺時視角 $\theta$ 最大？此時 $\tan\theta$ 的值為何？
+  <svg width="390" height="215" viewBox="0 0 390 215" role="img" aria-label="美術館賞畫示意圖：牆上畫作 AB 高 3 公尺，下緣 B 離視線水平線 H 高 1 公尺，人眼 P 離牆距離 x，視角 theta 等於仰角 alpha 減 beta">
+    <!-- 牆面 -->
+    <line x1="100" y1="15" x2="100" y2="195" stroke="#1f2933" stroke-width="2.5"/>
+    <!-- 畫作 AB: A(100,35) to B(100,140) -->
+    <line x1="100" y1="35" x2="100" y2="140" stroke="#c0392b" stroke-width="6"/>
+    <!-- 視線水平線 HP: H(100,175) to P(275,175) -->
+    <line x1="100" y1="175" x2="275" y2="175" stroke="#5f6b7a" stroke-width="1.6" stroke-dasharray="5,4"/>
+    <!-- 視線 PA, PB -->
+    <line x1="275" y1="175" x2="100" y2="35" stroke="#2f5d8a" stroke-width="2"/>
+    <line x1="275" y1="175" x2="100" y2="140" stroke="#3c8c74" stroke-width="2"/>
+    <!-- 直角記號於 H -->
+    <polyline points="100,163 112,163 112,175" fill="none" stroke="#5f6b7a" stroke-width="1.4"/>
+    <!-- 角度弧線: beta (r=58), theta (r=78), alpha (r=42) -->
+    <path d="M 217.00,175.00 A 58,58 0 0 1 218.13,163.63" fill="none" stroke="#3c8c74" stroke-width="1.8"/>
+    <path d="M 198.51,159.70 A 78,78 0 0 1 214.09,126.27" fill="none" stroke="#c0392b" stroke-width="2.4"/>
+    <path d="M 233.00,175.00 A 42,42 0 0 1 242.20,148.76" fill="none" stroke="#2f5d8a" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <!-- 標點與文字 -->
+    <circle cx="275" cy="175" r="4" fill="#1f2933"/>
+    <text x="83" y="38" font-size="14" font-weight="600" fill="#1f2933">A</text>
+    <text x="83" y="143" font-size="14" font-weight="600" fill="#1f2933">B</text>
+    <text x="82" y="180" font-size="14" font-weight="600" fill="#1f2933">H</text>
+    <text x="283" y="180" font-size="14" font-weight="600" fill="#1f2933">P（人眼）</text>
+    <text x="73" y="92" font-size="13.5" font-weight="600" text-anchor="end" fill="#c0392b">畫高 3m</text>
+    <text x="73" y="162" font-size="13" text-anchor="end" fill="#5f6b7a">1m</text>
+    <text x="187" y="196" font-size="14" text-anchor="middle" fill="#1f2933">距離 x 公尺</text>
+    <text x="205" y="172" font-size="13" fill="#3c8c74">β</text>
+    <text x="188" y="136" font-size="14.5" font-weight="700" fill="#c0392b">θ</text>
+    <text x="225" y="154" font-size="13" fill="#2f5d8a">α</text>
+  </svg>
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>視角 $\theta$ 夾在兩個直角三角形之間，不能直接算；但拆成「大仰角 $\alpha$ 減小仰角 $\beta$」，就能在兩個直角三角形裡直接寫出 $\tan\alpha$ 與 $\tan\beta$，再套正切差角公式！<br>
+    ① 設大仰角 $\angle APH=\alpha$、小仰角 $\angle BPH=\beta$，則視角 $\theta=\alpha-\beta$（且 $0^\circ\lt \theta\lt 90^\circ$）。<br>
+    在直角三角形 $\triangle APH$ 與 $\triangle BPH$ 中，$\overline{BH}=1$、$\overline{AH}=1+3=4$、$\overline{PH}=x$，故
+    $$\tan\alpha = \dfrac{4}{x},\qquad \tan\beta = \dfrac{1}{x}.$$
+    ② 套用正切差角公式：
+    $$\tan\theta = \tan(\alpha-\beta) = \dfrac{\tan\alpha-\tan\beta}{1+\tan\alpha\tan\beta} = \dfrac{\dfrac{4}{x}-\dfrac{1}{x}}{1+\dfrac{4}{x^2}} = \dfrac{\dfrac{3}{x}}{1+\dfrac{4}{x^2}}.$$
+    把分子與分母同乘 $x$（化簡成只剩分母含 $x$）：
+    $$\tan\theta = \dfrac{3}{x+\dfrac{4}{x}}.$$
+    ③ 因為 $0^\circ\lt \theta\lt 90^\circ$，$\tan\theta$ 是嚴格遞增函數，所以「$\theta$ 最大」等價於「$\tan\theta$ 最大」，也等價於「分母 $x+\dfrac{4}{x}$ 最小」！<br>
+    因為 $x\gt 0$，由<strong>算幾不等式</strong>：
+    $$x + \dfrac{4}{x} \ge 2\sqrt{x\cdot\dfrac{4}{x}} = 2\sqrt{4} = 4,$$
+    等號成立於 $x = \dfrac{4}{x}$，即 $x^2=4 \implies x=2$（負不合）。<br>
+    ④ 因此當觀賞者站在離牆 <strong>$x = 2$ 公尺</strong>處時，視角 $\theta$ 達到最大，此時 $\tan\theta$ 的最大值為 <strong>$\dfrac{3}{4}$</strong>（約 $36.9^\circ$）。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 36（綜合：三角形內角的正切恆等式）</span>
+  在非直角的 $\triangle ABC$ 中：<br>
+  (1) 證明 $\tan A + \tan B + \tan C = \tan A\tan B\tan C$。<br>
+  (2) 若已知 $\tan A = 2$、$\tan B = 3$，求 $\angle C$ 的度數。
+  <details><summary>看詳解</summary><div>
+    (1) <strong>想法：</strong>三角形三個內角永遠滿足 $A+B+C=180^\circ$，即 $A+B=180^\circ-C$！兩邊同取 $\tan$，右邊用補角公式、左邊用正切和角公式，恆等式就會自然出現。<br>
+    因為 $\triangle ABC$ 非直角三角形，故 $\tan A,\ \tan B,\ \tan C$ 皆有意義，且 $A+B\ne 90^\circ$（確保 $\tan(A+B)$ 有意義，即 $1-\tan A\tan B\ne 0$）。<br>
+    由 $A+B=180^\circ-C$ 兩邊取正切：
+    $$\tan(A+B) = \tan(180^\circ-C) = -\tan C.$$
+    左邊套用正切和角公式：
+    $$\dfrac{\tan A+\tan B}{1-\tan A\tan B} = -\tan C.$$
+    兩邊同乘 $1-\tan A\tan B$：
+    $$\tan A + \tan B = -\tan C + \tan A\tan B\tan C.$$
+    把 $-\tan C$ 移項到左邊，即得證：
+    $$\tan A + \tan B + \tan C = \tan A\tan B\tan C.$$
+    <strong>想法：</strong>第 (1) 小題已證明恆等式，因此只要把已知的兩個正切代入，就能直接解出 $\tan C$，不必再算角 $A$、$B$。<br>
+    (2) 把 $\tan A=2$、$\tan B=3$ 直接代入第 (1) 小題的恆等式：
+    $$2 + 3 + \tan C = 2\cdot 3\cdot\tan C \implies 5 + \tan C = 6\tan C \implies 5\tan C = 5 \implies \tan C = 1.$$
+    因為 $0^\circ\lt C\lt 180^\circ$，故 $\angle C = 45^\circ$。（驗算：$\tan A=2\gt 0,\ \tan B=3\gt 0$，故 $A,B$ 皆銳角且各自大於 $45^\circ$，三內角和恰為 $180^\circ$，完全合理！）
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🌟 延伸 3　舊課綱經典：積化和差與和差化積公式</span>
+  把四條正餘弦和差角公式直接「兩式相加、兩式相減」，竟然能把「乘積」換成「加減」（稱為<strong>積化和差</strong>），反之也能把「加減」換成「乘積」（稱為<strong>和差化積</strong>）！這兩組公式雖已移出 108 課綱必修，但在物理聲波拍頻（beats）、微積分與數學競賽中仍然超級好用：
+  <ul>
+    <li><strong>積化和差公式</strong>（直接由 $\sin(\alpha\pm\beta)$ 與 $\cos(\alpha\pm\beta)$ 相加減除以 $2$ 得到）：
+      $$\sin\alpha\cos\beta = \dfrac12\big[\sin(\alpha+\beta)+\sin(\alpha-\beta)\big],$$
+      $$\cos\alpha\sin\beta = \dfrac12\big[\sin(\alpha+\beta)-\sin(\alpha-\beta)\big],$$
+      $$\cos\alpha\cos\beta = \dfrac12\big[\cos(\alpha+\beta)+\cos(\alpha-\beta)\big],$$
+      $$\sin\alpha\sin\beta = -\dfrac12\big[\cos(\alpha+\beta)-\cos(\alpha-\beta)\big] = \dfrac12\big[\cos(\alpha-\beta)-\cos(\alpha+\beta)\big].$$
+    </li>
+    <li><strong>和差化積公式</strong>（令 $x=\alpha+\beta,\ y=\alpha-\beta$，則 $\alpha=\dfrac{x+y}{2},\ \beta=\dfrac{x-y}{2}$，代入上四式即得）：
+      $$\sin x + \sin y = 2\sin\dfrac{x+y}{2}\cos\dfrac{x-y}{2},\qquad \sin x - \sin y = 2\cos\dfrac{x+y}{2}\sin\dfrac{x-y}{2},$$
+      $$\cos x + \cos y = 2\cos\dfrac{x+y}{2}\cos\dfrac{x-y}{2},\qquad \cos x - \cos y = -2\sin\dfrac{x+y}{2}\sin\dfrac{x-y}{2}.$$
+    </li>
+  </ul>
+  <strong>延伸例題：</strong>(1) 求 $\sin75^\circ\cos15^\circ$ 與 $\sin15^\circ\sin75^\circ$ 的值；　(2) 求 $\cos20^\circ+\cos100^\circ+\cos140^\circ$ 的值。
+  <details><summary>看詳解</summary><div>
+    (1) 直接套用積化和差公式，因為 $75^\circ+15^\circ=90^\circ$、$75^\circ-15^\circ=60^\circ$ 都是特殊角，連根號都省下來了：
+    $$\sin75^\circ\cos15^\circ = \dfrac12\big[\sin(75^\circ+15^\circ)+\sin(75^\circ-15^\circ)\big] = \dfrac12(\sin90^\circ+\sin60^\circ) = \dfrac12\left(1+\dfrac{\sqrt3}{2}\right) = \dfrac{2+\sqrt3}{4}.$$
+    $$\sin15^\circ\sin75^\circ = \dfrac12\big[\cos(75^\circ-15^\circ)-\cos(75^\circ+15^\circ)\big] = \dfrac12(\cos60^\circ-\cos90^\circ) = \dfrac12\left(\dfrac12-0\right) = \dfrac14.$$
+    （驗算：$\sin15^\circ\sin75^\circ=\sin15^\circ\cos15^\circ=\dfrac12\sin30^\circ=\dfrac14$，完全吻合！）<br>
+    (2) 把 $\cos100^\circ+\cos140^\circ$ 湊成一組（因為平均角是 $120^\circ$、半差角是 $20^\circ$），套用和差化積：
+    $$\begin{aligned}
+    \cos20^\circ + (\cos140^\circ+\cos100^\circ)
+    &= \cos20^\circ + 2\cos\dfrac{140^\circ+100^\circ}{2}\cos\dfrac{140^\circ-100^\circ}{2} \\
+    &= \cos20^\circ + 2\cos120^\circ\cos20^\circ \\
+    &= \cos20^\circ + 2\left(-\dfrac12\right)\cos20^\circ = \cos20^\circ - \cos20^\circ = 0.
+    \end{aligned}$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 37（逆用：和差化積求值）</span>
+  求 $\sin75^\circ+\sin15^\circ$ 的精確值。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>題目是「兩個正弦相加」的形式，正好是和差化積公式的左邊。先令 $x=75^\circ$、$y=15^\circ$，算出 $\dfrac{x+y}{2}=45^\circ$、$\dfrac{x-y}{2}=30^\circ$，兩個都是特殊角，所以可以直接求值。<br>
+    (1) <strong>套用公式。</strong>由 $\sin x+\sin y=2\sin\dfrac{x+y}{2}\cos\dfrac{x-y}{2}$：
+    $$\sin75^\circ+\sin15^\circ=2\sin45^\circ\cos30^\circ=2\cdot\dfrac{\sqrt2}{2}\cdot\dfrac{\sqrt3}{2}=\dfrac{\sqrt6}{2}.$$
+    (2) <strong>數值檢驗。</strong>$\sin75^\circ+\sin15^\circ\approx0.9659+0.2588=1.2247$，而 $\dfrac{\sqrt6}{2}\approx1.2247$ ✓。<br>
+    (3) <strong>易錯。</strong>若漏掉 $\dfrac{x-y}{2}$ 中的 $\dfrac12$，誤寫成 $\cos(x-y)=\cos60^\circ$，會得到 $2\sin45^\circ\cos60^\circ=\dfrac{\sqrt2}{2}\approx0.707$，與數值不符。因此「和與差都要先除以 $2$」一定要寫出來。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 38（易錯陷阱：積化和差中 $\sin\alpha\sin\beta$ 的符號）</span>
+  寫出 $\sin\alpha\sin\beta$ 的積化和差公式，並以 $\alpha=\beta=30^\circ$ 檢驗。另求 $\sin^222.5^\circ$ 的值。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>$\sin\alpha\sin\beta$ 是把「兩式相減」得到的：$\cos(\alpha-\beta)-\cos(\alpha+\beta)=2\sin\alpha\sin\beta$。這裡的順序是「差角減和角」，與 $\cos\alpha\cos\beta$ 的「和角加差角」不同，最容易寫反。用 $\alpha=\beta=30^\circ$ 檢驗就能立刻分辨。<br>
+    (1) <strong>正確公式。</strong>
+    $$\sin\alpha\sin\beta=\dfrac12\big[\cos(\alpha-\beta)-\cos(\alpha+\beta)\big].$$
+    (2) <strong>檢驗。</strong>左邊 $\sin^230^\circ=\dfrac14$；右邊 $\dfrac12\left[\cos0^\circ-\cos60^\circ\right]=\dfrac12\left(1-\dfrac12\right)=\dfrac14$ ✓。<br>
+    (3) <strong>易錯寫法。</strong>若寫成 $\dfrac12[\cos(\alpha+\beta)-\cos(\alpha-\beta)]$，代入得 $\dfrac12\left(\dfrac12-1\right)=-\dfrac14$，而 $\sin^2$ 不可能是負數，所以錯誤。<br>
+    (4) <strong>應用。</strong>求 $\sin^222.5^\circ$：$\alpha=\beta=22.5^\circ$，$\sin^222.5^\circ=\dfrac12\left[\cos0^\circ-\cos45^\circ\right]=\dfrac12\left(1-\dfrac{\sqrt2}{2}\right)=\dfrac{2-\sqrt2}{4}$。與例題 24 的 $\sin^222.5^\circ=\dfrac{2-\sqrt2}{4}$ 一致 ✓。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 39（應用：兩個頻率相近的正弦波疊加與拍）</span>
+  設兩個波 $y_1=\sin(440t)$ 與 $y_2=\sin(444t)$（$t$ 為時間，角的單位為弧度），求 $y_1+y_2$ 的化簡形式，並說明其振幅的變化情況。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>兩個頻率很接近的波相加，聽起來會忽大忽小，稱為「拍」。數學上要把「兩個正弦的和」化為「一個快的正弦乘一個慢的餘弦」，快的部分代表音高，慢的部分代表音量的起伏。這正是和差化積的用途。<br>
+    (1) <strong>套用和差化積。</strong>令 $x=440t$，$y=444t$，則 $\dfrac{x+y}{2}=442t$，$\dfrac{x-y}{2}=-2t$：
+    $$y_1+y_2=2\sin442t\cos(-2t)=2\sin442t\cos2t.$$
+    (2) <strong>解讀。</strong>快的因子 $\sin442t$ 的角變化很快，對應音高；慢的因子 $2\cos2t$ 是「包絡線」，決定響度的起伏。響度的最大值（包絡）為 $2$，其週期為 $\dfrac{\pi}{2}$（因為 $|\cos2t|$ 的週期為 $\dfrac{\pi}{2}$）。<br>
+    (3) <strong>檢驗。</strong>取 $t=0$：左邊 $\sin0+\sin0=0$，右邊 $2\sin0\cos0=0$ ✓；取 $t=\dfrac{\pi}{4}$：左邊 $\sin110\pi+\sin111\pi=0+0=0$，右邊 $2\sin110.5\pi\cos\dfrac{\pi}{2}=0$ ✓。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 40（綜合：利用積化和差與和差化積化簡）</span>
+  化簡 $\cos20^\circ+\cos40^\circ+\cos80^\circ+\cos160^\circ$ 的值。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>四個餘弦相加，每一對的和都可以用和差化積。觀察 $20^\circ$ 與 $160^\circ$ 的平均角是 $90^\circ$，$40^\circ$ 與 $80^\circ$ 的平均角是 $60^\circ$，因此可以配成兩對。<br>
+    (1) <strong>第一對。</strong>$\cos20^\circ+\cos160^\circ=2\cos\dfrac{180^\circ}{2}\cos\dfrac{-140^\circ}{2}=2\cos90^\circ\cos(-70^\circ)=0$。<br>
+    (2) <strong>第二對。</strong>$\cos40^\circ+\cos80^\circ=2\cos60^\circ\cos(-20^\circ)=\cos20^\circ$。<br>
+    (3) <strong>合併。</strong>原式可以寫成 $(\cos20^\circ+\cos160^\circ)+(\cos40^\circ+\cos80^\circ)=0+\cos20^\circ$，因此原式的值為 $\cos20^\circ$（約 $0.9397$）。<br>
+    (4) <strong>檢查。</strong>數值：$\cos20^\circ\approx0.9397$，$\cos40^\circ\approx0.7660$，$\cos80^\circ\approx0.1736$，$\cos160^\circ\approx-0.9397$。相加得 $0.9397+0.7660+0.1736-0.9397=0.9396$，與 $\cos20^\circ\approx0.9397$ 相符 ✓。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>把三角函數當成線性分配律拆開。</strong>例如錯寫成 $\sin(\alpha+\beta)=\sin\alpha+\sin\beta$、$\cos2\theta=2\cos\theta$、$\tan\frac{\theta}{2}=\frac12\tan\theta$。正確：永遠只能使用和角、倍角、半角公式展開（例如 $\sin(30^\circ+60^\circ)=1\ne\sin30^\circ+\sin60^\circ$）。</li>
+    <li><strong>餘弦和差角的正負號寫反。</strong>最常犯的粗心錯就是把 $\cos(\alpha+\beta)$ 寫成 $\cos\alpha\cos\beta+\sin\alpha\sin\beta$。正確口訣：$\sin$ 同號（sc cs 同號），$\cos$ <strong>異號</strong>（cc ss 異號）。</li>
+    <li><strong>由 $\sin\alpha$ 求 $\cos\alpha$（或反之）時漏看象限正負號。</strong>例如已知 $\alpha$ 在第二象限、$\sin\alpha=\frac35$，卻直接寫 $\cos\alpha=\frac45$。正確：開平方根之前先寫出象限決定的正負號（第二象限 $\cos\alpha=-\frac45$）。</li>
+    <li><strong>半角公式拿 $\theta$ 的象限來判 $\dfrac{\theta}{2}$ 的正負號，或忘記沒給固定區間時的雙解。</strong>例如 $180^\circ\lt \theta\lt 270^\circ$ 在第三象限，有人誤以為 $\sin\frac{\theta}{2}\lt 0$。正確：先把不等式除以 $2$，得 $90^\circ\lt \frac{\theta}{2}\lt 135^\circ$（第二象限），所以 $\sin\frac{\theta}{2}\gt 0$、$\cos\frac{\theta}{2}\lt 0$！</li>
+    <li><strong>兩直線夾角漏加絕對值，或忘記檢查鉛直線。</strong>沒加絕對值算到 $\tan\phi=-\sqrt3$ 就誤答 $120^\circ$（題目問的是銳夾角 $60^\circ$）；反求過定點夾特定角度的直線時，若方程式只解出一個斜率 $m$，千萬要檢查另一條是不是鉛直線 $x=x_0$！</li>
+    <li><strong>求 $a\sin x+b\cos x$ 的最大值時直接把係數相加 $|a|+|b|$。</strong>錯在 $\sin x$ 與 $\cos x$ 無法同時取到 $1$（或 $-1$）。正確：先疊合成 $\sqrt{a^2+b^2}\,\sin(x+\varphi)$，無範圍限制時極值為 $\pm\sqrt{a^2+b^2}$。</li>
+    <li><strong>有角度範圍限制的疊合問題，直接答 $\pm\sqrt{a^2+b^2}$。</strong>例如 $0^\circ\le x\le 90^\circ$ 時 $2\sin(x+60^\circ)$ 的最小值並不是 $-2$（因為 $60^\circ\le x+60^\circ\le 150^\circ$ 根本沒經過 $270^\circ$！）。正確：務必算出 $x+\varphi$ 的區間並在單位圓上讀取最值。</li>
+    <li><strong>疊合找輔助角 $\varphi$ 時搞反 $\cos\varphi$ 與 $\sin\varphi$ 的位置。</strong>例如 $3\sin x+4\cos x$，誤寫成 $\sin\varphi=\frac35,\ \cos\varphi=\frac45$。正確：對照 $\sin(x+\varphi)=\sin x\cos\varphi+\cos x\sin\varphi$，$\sin x$ 前面的係數 $a$ 對應 <strong>$\cos\varphi$</strong>，$\cos x$ 前面的係數 $b$ 對應 <strong>$\sin\varphi$</strong>！</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 本節小結（七：綜合與積化和差）</span>
+  <ol>
+    <li>四個積化和差公式，都是把兩個和差角公式「相加或相減」，再除以 $2$ 得到。</li>
+    <li>和差化積令 $x=\alpha+\beta$、$y=\alpha-\beta$ 反推；注意 $\dfrac{x\pm y}{2}$ 一定要先算出來，再查特殊角。</li>
+    <li>$\sin\alpha\sin\beta=\dfrac12[\cos(\alpha-\beta)-\cos(\alpha+\beta)]$ 的符號最容易錯，用 $\alpha=\beta$ 驗算。</li>
+    <li>拍、疊加、包絡等物理問題，常用和差化積把兩個波拆成「快的波」乘「慢的包絡」。</li>
+    <li>多個餘弦相加時，先找平均角相同或互補的配對，再依序化簡。</li>
+  </ol>
+</div>
+
+<h2>八、隨堂練習</h2>
+<ol class="practice">
+  <li>利用和角與差角公式，求 $\sin105^\circ$ 與 $\cos165^\circ$ 的精確值。<div class="answer-space"></div></li>
+  <li>化簡並求下列各值：(1) $\sin68^\circ\cos23^\circ-\cos68^\circ\sin23^\circ$；　(2) $\cos42^\circ\cos18^\circ-\sin42^\circ\sin18^\circ$。<div class="answer-space"></div></li>
+  <li>已知 $\alpha,\beta$ 皆為銳角，且 $\sin\alpha=\dfrac{5}{13}$、$\cos\beta=\dfrac45$，求 $\sin(\alpha+\beta)$ 與 $\cos(\alpha-\beta)$。<div class="answer-space"></div></li>
+  <li>(1) 求 $\dfrac{\tan65^\circ-\tan20^\circ}{1+\tan65^\circ\tan20^\circ}$ 的值；　(2) 求兩直線 $L_1: x-2y+3=0$ 與 $L_2: 3x-y-1=0$ 的銳夾角。<div class="answer-space"></div></li>
+  <li>已知 $\cos\theta=-\dfrac{5}{13}$ 且 $180^\circ\lt \theta\lt 270^\circ$，求 $\sin2\theta$ 與 $\cos2\theta$。<div class="answer-space"></div></li>
+  <li>已知 $\cos\theta=\dfrac13$ 且 $270^\circ\lt \theta\lt 360^\circ$，求 $\sin\dfrac{\theta}{2}$、$\cos\dfrac{\theta}{2}$ 與 $\tan\dfrac{\theta}{2}$。<div class="answer-space"></div></li>
+  <li>將 $y=\sqrt3\sin x-\cos x$ 疊合成 $r\sin(x+\varphi)$（其中 $r\gt 0$，$-180^\circ\lt \varphi\le 180^\circ$）的形式，並求其最大值與最小值。<div class="answer-space"></div></li>
+  <li>設 $0^\circ\le x\le 60^\circ$，求函數 $f(x)=\sqrt3\sin x+\cos x$ 的最大值與最小值。<div class="answer-space"></div></li>
+  <li>已知 $\cos\alpha=\dfrac13$ 且 $\alpha$ 為銳角，求 $\cos(\alpha+60^\circ)$ 的精確值。<div class="answer-space"></div></li>
+  <li>已知 $\sin\alpha=\dfrac35$、$\cos\beta=\dfrac{5}{13}$，且 $\alpha,\beta$ 皆為銳角，求 $\sin(\alpha-\beta)$ 的值。<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案</summary><div>
+  1. $\sin105^\circ = \sin(60^\circ+45^\circ) = \dfrac{\sqrt3}{2}\cdot\dfrac{\sqrt2}{2}+\dfrac12\cdot\dfrac{\sqrt2}{2} = \dfrac{\sqrt6+\sqrt2}{4}$；<br>
+  　$\cos165^\circ = -\cos15^\circ = -\cos(45^\circ-30^\circ) = -\dfrac{\sqrt6+\sqrt2}{4}$（也可直接拆成 $\cos(120^\circ+45^\circ)$）。<br>
+  2. (1) 逆用正弦差角：$\sin(68^\circ-23^\circ) = \sin45^\circ = \dfrac{\sqrt2}{2}$；<br>
+  　(2) 逆用餘弦和角：$\cos(42^\circ+18^\circ) = \cos60^\circ = \dfrac12$。<br>
+  3. 皆為銳角，得 $\cos\alpha=\dfrac{12}{13}$、$\sin\beta=\dfrac35$。故 $\sin(\alpha+\beta)=\dfrac{5}{13}\cdot\dfrac45+\dfrac{12}{13}\cdot\dfrac35=\dfrac{56}{65}$；$\cos(\alpha-\beta)=\dfrac{12}{13}\cdot\dfrac45+\dfrac{5}{13}\cdot\dfrac35=\dfrac{63}{65}$。<br>
+  4. (1) 逆用正切差角：$\tan(65^\circ-20^\circ)=\tan45^\circ=1$；<br>
+  　(2) 斜率 $m_1=\dfrac12$、$m_2=3$，$\tan\phi=\left|\dfrac{\frac12-3}{1+\frac32}\right|=\left|\dfrac{-5/2}{5/2}\right|=1$，故銳夾角為 $45^\circ$。<br>
+  5. $\theta$ 在第三象限，故 $\sin\theta=-\sqrt{1-\left(-\frac{5}{13}\right)^2}=-\dfrac{12}{13}$。<br>
+  　$\sin2\theta = 2\left(-\dfrac{12}{13}\right)\left(-\dfrac{5}{13}\right) = \dfrac{120}{169}$；$\cos2\theta = 2\left(-\dfrac{5}{13}\right)^2-1 = \dfrac{50}{169}-1 = -\dfrac{119}{169}$。<br>
+  6. 由 $270^\circ\lt \theta\lt 360^\circ$ 得 $135^\circ\lt \dfrac{\theta}{2}\lt 180^\circ$（第二象限），故 $\sin\dfrac{\theta}{2}\gt 0$、$\cos\dfrac{\theta}{2}\lt 0$。<br>
+  　$\sin\dfrac{\theta}{2} = \sqrt{\dfrac{1-\frac13}{2}} = \sqrt{\dfrac13} = \dfrac{\sqrt3}{3}$；$\cos\dfrac{\theta}{2} = -\sqrt{\dfrac{1+\frac13}{2}} = -\sqrt{\dfrac23} = -\dfrac{\sqrt6}{3}$；$\tan\dfrac{\theta}{2} = \dfrac{\sqrt3/3}{-\sqrt6/3} = -\dfrac{\sqrt2}{2}$。<br>
+  7. 提出 $r=\sqrt{(\sqrt3)^2+(-1)^2}=2$：$y = 2\left(\dfrac{\sqrt3}{2}\sin x-\dfrac12\cos x\right) = 2\sin(x-30^\circ)$；最大值 $2$，最小值 $-2$。<br>
+  8. 疊合得 $f(x)=2\sin(x+30^\circ)$。因 $0^\circ\le x\le 60^\circ \Rightarrow 30^\circ\le x+30^\circ\le 90^\circ$，故 $\dfrac12\le\sin(x+30^\circ)\le 1$；最大值為 $2$（$x=60^\circ$），最小值為 $1$（$x=0^\circ$）。
+  9. $\alpha$ 為銳角，$\sin\alpha=\dfrac{2\sqrt2}{3}$。$\cos(\alpha+60^\circ)=\cos\alpha\cos60^\circ-\sin\alpha\sin60^\circ=\dfrac13\cdot\dfrac12-\dfrac{2\sqrt2}{3}\cdot\dfrac{\sqrt3}{2}=\dfrac16-\dfrac{\sqrt6}{3}=\dfrac{1-2\sqrt6}{6}\approx-0.650$。<br>
+  10. $\alpha,\beta$ 皆為銳角，得 $\cos\alpha=\dfrac45$、$\sin\beta=\dfrac{12}{13}$。$\sin(\alpha-\beta)=\sin\alpha\cos\beta-\cos\alpha\sin\beta=\dfrac35\cdot\dfrac{5}{13}-\dfrac45\cdot\dfrac{12}{13}=\dfrac{15}{65}-\dfrac{48}{65}=-\dfrac{33}{65}$。
+</div></details>
+
+<h2>九、課後習題</h2>
+<h3>基礎題</h3>
+<ol class="practice">
+  <li>求 $\sin15^\circ+\cos15^\circ$ 與 $\tan105^\circ$ 的精確值。</li>
+  <li>已知 $\alpha$ 為第一象限角且 $\cos\alpha=\dfrac{8}{17}$，$\beta$ 為第二象限角且 $\sin\beta=\dfrac45$，求 $\sin(\alpha-\beta)$ 與 $\cos(\alpha+\beta)$。</li>
+  <li>求兩直線 $L_1: \sqrt3 x - y + 1 = 0$ 與 $L_2: \sqrt3 x + y - 4 = 0$ 的銳夾角。</li>
+  <li>已知 $\tan\theta=\dfrac13$，求 $\sin2\theta$、$\cos2\theta$ 與 $\tan2\theta$。</li>
+  <li>已知 $\sin\theta=\dfrac{12}{13}$ 且 $90^\circ\lt \theta\lt 180^\circ$，求 $\sin\dfrac{\theta}{2}$ 與 $\cos\dfrac{\theta}{2}$。</li>
+</ol>
+<h3>進階題</h3>
+<ol class="practice" start="6">
+  <li>已知 $\sin\theta+\cos\theta=\dfrac15$，且 $0^\circ\lt \theta\lt 180^\circ$，求：(1) $\sin2\theta$；　(2) $\sin\theta-\cos\theta$；　(3) $\cos2\theta$。</li>
+  <li>已知 $\alpha,\beta$ 皆為銳角，且 $\tan\alpha=\dfrac12$、$\tan\beta=\dfrac13$，求 $\alpha+\beta$ 的度數；進而求 $(1+\tan10^\circ)(1+\tan35^\circ)$ 的值。</li>
+  <li>已知 $\cos\alpha=\dfrac35$、$\sin(\alpha+\beta)=\dfrac{12}{13}$，其中 $\alpha$ 為銳角、$\alpha+\beta$ 為第二象限角，求 $\sin\beta$。</li>
+  <li>求通過點 $A(2,-1)$ 且與直線 $L: x-2y+4=0$ 夾角為 $45^\circ$ 的所有直線方程式。</li>
+  <li>設 $0^\circ\le x\le 150^\circ$，求函數 $f(x)=\sin x-\cos x+3$ 的最大值與最小值，以及各自發生時的 $x$ 值。</li>
+  <li>化簡並求 $f(x)=2\sin^2 x + 2\sqrt3\sin x\cos x$ 的最大值與最小值。</li>
+</ol>
+<h3>挑戰題</h3>
+<ol class="practice" start="12">
+  <li>計算 $\sin10^\circ\sin30^\circ\sin50^\circ\sin70^\circ$ 的值。</li>
+  <li>在半徑為 $2$ 的半圓（直徑為 $\overline{AB}$，圓心為 $O$）中，作一內接等腰梯形 $ABCD$，其中下底為直徑 $\overline{AB}$、上底兩頂點 $C, D$ 在半圓弧上。設 $\angle BOC=\theta$（$0^\circ\lt \theta\lt 90^\circ$），求梯形 $ABCD$ 周長的最大值，以及此時 $\theta$ 的度數。</li>
+  <li>在 $\triangle ABC$ 中，自頂點 $A$ 作高 $\overline{AD}\perp\overline{BC}$ 交邊 $\overline{BC}$ 於點 $D$。已知 $\overline{BD}=2$、$\overline{DC}=3$、$\angle BAC=45^\circ$，求高 $\overline{AD}$ 的長度。</li>
+  <li>考慮關於 $x$ 的方程式 $\sin2x+\sqrt3\cos2x = k-1$（$k$ 為實數）：<br>
+    (1) 若此方程式有實數解，求 $k$ 的範圍；<br>
+    (2) 若限定在 $0^\circ\le x\le 60^\circ$ 內恰有<strong>兩個相異實數解</strong>，求 $k$ 的範圍。</li>
+</ol>
+<h3>補充題（第 16～20 題：基礎、進階與挑戰）</h3>
+<ol class="practice" start="16">
+  <li>（基礎）求 $\cos75^\circ\cos15^\circ-\sin75^\circ\sin15^\circ$ 的值。<div class="answer-space"></div></li>
+  <li>（基礎）已知 $\cos\theta=\dfrac35$ 且 $0^\circ\lt \theta\lt 90^\circ$，求 $\cos2\theta$、$\sin2\theta$ 與 $\cos\dfrac\theta2$。<div class="answer-space"></div></li>
+  <li>（進階）解方程 $\sin2x=\cos x$，其中 $0^\circ\le x\lt 360^\circ$。<div class="answer-space"></div></li>
+  <li>（進階）已知 $\alpha,\beta$ 皆為銳角，且 $\sin\alpha=\dfrac{1}{\sqrt{10}}$、$\sin\beta=\dfrac{1}{\sqrt5}$，求 $\alpha+\beta$ 的度數。<div class="answer-space"></div></li>
+  <li>（挑戰）證明：$\dfrac{\sin3\theta}{\sin\theta}-\dfrac{\cos3\theta}{\cos\theta}=2$（其中 $\sin\theta\cos\theta\ne0$）。<div class="answer-space"></div></li>
+</ol>
+<details><summary>課後習題答案</summary><div>
+  1. $\sin15^\circ+\cos15^\circ = \dfrac{\sqrt6-\sqrt2}{4}+\dfrac{\sqrt6+\sqrt2}{4} = \dfrac{\sqrt6}{2}$（也可用疊合 $\sqrt2\sin60^\circ=\dfrac{\sqrt6}{2}$）；<br>
+  　$\tan105^\circ = \tan(60^\circ+45^\circ) = \dfrac{\sqrt3+1}{1-\sqrt3} = -2-\sqrt3$。<br>
+  2. $\alpha$ 在 Q1 得 $\sin\alpha=\dfrac{15}{17}$；$\beta$ 在 Q2 得 $\cos\beta=-\dfrac35$。<br>
+  　$\sin(\alpha-\beta) = \dfrac{15}{17}\left(-\dfrac35\right) - \dfrac{8}{17}\left(\dfrac45\right) = \dfrac{-45-32}{85} = -\dfrac{77}{85}$；<br>
+  　$\cos(\alpha+\beta) = \dfrac{8}{17}\left(-\dfrac35\right) - \dfrac{15}{17}\left(\dfrac45\right) = \dfrac{-24-60}{85} = -\dfrac{84}{85}$。<br>
+  3. 兩直線斜率分別為 $m_1=\sqrt3$、$m_2=-\sqrt3$。代入銳夾角公式（注意絕對值！）：<br>
+  　$\tan\phi = \left|\dfrac{\sqrt3-(-\sqrt3)}{1+(\sqrt3)(-\sqrt3)}\right| = \left|\dfrac{2\sqrt3}{-2}\right| = \sqrt3$，故銳夾角為 $60^\circ$。<br>
+  4. 方法一（二倍角與萬能公式）：$\tan2\theta = \dfrac{2(\frac13)}{1-\frac19} = \dfrac{2/3}{8/9} = \dfrac34$；$\sin2\theta = \dfrac{2\tan\theta}{1+\tan^2\theta} = \dfrac{2/3}{10/9} = \dfrac35$；$\cos2\theta = \dfrac{1-\tan^2\theta}{1+\tan^2\theta} = \dfrac{8/9}{10/9} = \dfrac45$。（方法二：不論 $\theta$ 在 Q1 或 Q3，$\sin\theta$ 與 $\cos\theta$ 同號，故 $\sin\theta\cos\theta=\dfrac{3}{10},\ \cos^2\theta=\dfrac{9}{10},\ \sin^2\theta=\dfrac{1}{10}$，代入二倍角結果相同。）<br>
+  5. 由 $90^\circ\lt \theta\lt 180^\circ$ 得 $\cos\theta=-\sqrt{1-\left(\frac{12}{13}\right)^2}=-\dfrac{5}{13}$，且 $45^\circ\lt \dfrac{\theta}{2}\lt 90^\circ$（第一象限，全正）。<br>
+  　$\sin\dfrac{\theta}{2} = \sqrt{\dfrac{1-\left(-\frac{5}{13}\right)}{2}} = \sqrt{\dfrac{9}{13}} = \dfrac{3\sqrt{13}}{13}$；$\cos\dfrac{\theta}{2} = \sqrt{\dfrac{1+\left(-\frac{5}{13}\right)}{2}} = \sqrt{\dfrac{4}{13}} = \dfrac{2\sqrt{13}}{13}$。<br>
+  6. (1) 兩邊平方得 $1+\sin2\theta=\dfrac{1}{25} \implies \sin2\theta = -\dfrac{24}{25}$。<br>
+  　(2) 因 $0^\circ\lt \theta\lt 180^\circ$ 且 $\sin2\theta=2\sin\theta\cos\theta\lt 0$，故 $\sin\theta\gt 0,\ \cos\theta\lt 0$（$\theta$ 在 Q2），所以 $\sin\theta-\cos\theta\gt 0$。又 $(\sin\theta-\cos\theta)^2=1-\sin2\theta=\dfrac{49}{25}$，開方取正得 $\sin\theta-\cos\theta=\dfrac75$。<br>
+  　(3) $\cos2\theta = \cos^2\theta-\sin^2\theta = -(\sin\theta+\cos\theta)(\sin\theta-\cos\theta) = -\left(\dfrac15\right)\left(\dfrac75\right) = -\dfrac{7}{25}$。<br>
+  7. $\tan(\alpha+\beta) = \dfrac{\frac12+\frac13}{1-\frac16} = \dfrac{5/6}{5/6} = 1$。因 $\alpha,\beta$ 皆銳角，故 $0^\circ\lt \alpha+\beta\lt 180^\circ$，得 $\alpha+\beta=45^\circ$。<br>
+  　同理 $10^\circ+35^\circ=45^\circ \Rightarrow \tan10^\circ+\tan35^\circ+\tan10^\circ\tan35^\circ=1$，故 $(1+\tan10^\circ)(1+\tan35^\circ)=1+1=2$。<br>
+  8. 配角法：$\beta=(\alpha+\beta)-\alpha$。由象限得 $\sin\alpha=\dfrac45$、$\cos(\alpha+\beta)=-\dfrac{5}{13}$。<br>
+  　$\sin\beta = \sin\big((\alpha+\beta)-\alpha\big) = \sin(\alpha+\beta)\cos\alpha - \cos(\alpha+\beta)\sin\alpha = \dfrac{12}{13}\cdot\dfrac35 - \left(-\dfrac{5}{13}\right)\cdot\dfrac45 = \dfrac{36+20}{65} = \dfrac{56}{65}$。<br>
+  9. $L$ 的斜率為 $m_L=\dfrac12$。設所求斜率為 $m$，由 $\left|\dfrac{m-\frac12}{1+\frac12 m}\right|=1 \Rightarrow \left|\dfrac{2m-1}{m+2}\right|=1$：<br>
+  　・$2m-1=m+2 \Rightarrow m=3$，過 $A(2,-1)$ 得 $y+1=3(x-2) \Rightarrow 3x-y-7=0$；<br>
+  　・$2m-1=-m-2 \Rightarrow m=-\dfrac13$，過 $A(2,-1)$ 得 $y+1=-\dfrac13(x-2) \Rightarrow x+3y+1=0$。<br>
+  10. 疊合得 $f(x)=\sqrt2\sin(x-45^\circ)+3$。由 $0^\circ\le x\le 150^\circ$ 得 $-45^\circ\le x-45^\circ\le 105^\circ$。<br>
+  　在單位圓上此弧包含 $90^\circ$，故最大 $\sin$ 值為 $1$（$x-45^\circ=90^\circ\Rightarrow x=135^\circ$）；比較端點 $\sin(-45^\circ)=-\dfrac{\sqrt2}{2}$ 與 $\sin105^\circ\gt 0$，最小 $\sin$ 值為 $-\dfrac{\sqrt2}{2}$（$x=0^\circ$）。<br>
+  　故<strong>最大值 $3+\sqrt2$</strong>（$x=135^\circ$），<strong>最小值 $\sqrt2\left(-\dfrac{\sqrt2}{2}\right)+3 = 2$</strong>（$x=0^\circ$）。<br>
+  11. 降次＋二倍角：$f(x) = (1-\cos2x) + \sqrt3\sin2x = 1 + 2\left(\dfrac{\sqrt3}{2}\sin2x-\dfrac12\cos2x\right) = 1 + 2\sin(2x-30^\circ)$。<br>
+  　故最大值為 $1+2=3$，最小值為 $1-2=-1$。<br>
+  12. 先取 $\sin30^\circ=\dfrac12$，其餘用餘角關係改寫成餘弦：$\sin10^\circ\sin50^\circ\sin70^\circ = \cos80^\circ\cos40^\circ\cos20^\circ$。<br>
+  　由例題 17(2)（分子分母同乘 $2\sin20^\circ$ 連用二倍角）得 $\cos20^\circ\cos40^\circ\cos80^\circ=\dfrac18$，故原式 $= \dfrac12\times\dfrac18 = \dfrac{1}{16}$。<br>
+  13. 下底 $\overline{AB}=4$。自 $C$ 作高至 $\overline{AB}$ 得上底半長為 $2\cos\theta$，故上底 $\overline{CD}=4\cos\theta$。在等腰 $\triangle OBC$ 中（$\overline{OB}=\overline{OC}=2,\ \angle BOC=\theta$），腰長 $\overline{BC}=2\cdot 2\sin\dfrac{\theta}{2}=4\sin\dfrac{\theta}{2}$（也可由餘弦定理 $\overline{BC}^2=8-8\cos\theta=16\sin^2\frac{\theta}{2}$ 得）。<br>
+  　周長 $P = 4 + 4\cos\theta + 8\sin\dfrac{\theta}{2} = 4 + 4\left(1-2\sin^2\dfrac{\theta}{2}\right) + 8\sin\dfrac{\theta}{2} = -8\left(\sin\dfrac{\theta}{2}-\dfrac12\right)^2 + 10$。<br>
+  　因 $0^\circ\lt \dfrac{\theta}{2}\lt 45^\circ \Rightarrow 0\lt \sin\dfrac{\theta}{2}\lt \dfrac{\sqrt2}{2}$（包含 $\dfrac12$），當 $\sin\dfrac{\theta}{2}=\dfrac12$ 即 $\dfrac{\theta}{2}=30^\circ \Rightarrow \theta=60^\circ$ 時，周長取得<strong>最大值 $10$</strong>。<br>
+  14. 設高 $\overline{AD}=h\gt 0$，並令 $\angle BAD=\alpha,\ \angle CAD=\beta$。因 $D$ 在邊 $\overline{BC}$ 上，故 $\alpha+\beta=\angle BAC=45^\circ$，且 $\tan\alpha=\dfrac2h$、$\tan\beta=\dfrac3h$。<br>
+  　由 $\tan(\alpha+\beta)=\tan45^\circ=1$：$\dfrac{\frac2h+\frac3h}{1-\frac{6}{h^2}}=1 \implies \dfrac{5h}{h^2-6}=1 \implies h^2-5h-6=0 \implies (h-6)(h+1)=0$，因 $h\gt 0$，故 $\overline{AD}=6$。<br>
+  15. 先疊合左邊：$\sin2x+\sqrt3\cos2x = 2\sin(2x+60^\circ)$，原方程改寫為 $\sin(2x+60^\circ) = \dfrac{k-1}{2}$。<br>
+  　(1) 有實數解的充要條件為 $-1\le\dfrac{k-1}{2}\le 1 \implies -2\le k-1\le 2 \implies -1\le k\le 3$。<br>
+  　(2) 當 $0^\circ\le x\le 60^\circ$ 時，令 $u=2x+60^\circ$，則 $60^\circ\le u\le 180^\circ$。在單位圓上，$u$ 從 $60^\circ$（$y=\frac{\sqrt3}{2}$）升到 $90^\circ$（$y=1$），再降到 $180^\circ$（$y=0$）。水平線 $y=\dfrac{k-1}{2}$ 與這段弧恰交兩點的條件是 $\dfrac{\sqrt3}{2}\le\dfrac{k-1}{2}\lt 1$（注意 $y=1$ 時僅交 $u=90^\circ$ 一點，不含等號；$y=\frac{\sqrt3}{2}$ 時交 $u=60^\circ, 120^\circ$ 兩點，含等號！），解得 $1+\sqrt3\le k\lt 3$。
+  16. $\cos75^\circ\cos15^\circ-\sin75^\circ\sin15^\circ=\cos(75^\circ+15^\circ)=\cos90^\circ=0$。<br>
+  17. $\cos2\theta=2\left(\dfrac35\right)^2-1=-\dfrac{7}{25}$；$\sin2\theta=2\cdot\dfrac35\cdot\dfrac45=\dfrac{24}{25}$；因 $0^\circ\lt \dfrac\theta2\lt 45^\circ$，$\cos\dfrac\theta2\gt 0$，$\cos\dfrac\theta2=\sqrt{\dfrac{1+\frac35}{2}}=\sqrt{\dfrac45}=\dfrac{2\sqrt5}{5}$。<br>
+  18. 二倍角展開：$\sin2x=2\sin x\cos x$，原式 $\cos x(2\sin x-1)=0$。若 $\cos x=0$，得 $x=90^\circ,270^\circ$；若 $\sin x=\dfrac12$，得 $x=30^\circ,150^\circ$。共四解：$x=30^\circ,\ 90^\circ,\ 150^\circ,\ 270^\circ$。（代回檢驗：$x=30^\circ$ 時 $\sin60^\circ=\cos30^\circ$ ✓；$x=150^\circ$ 時 $\sin300^\circ=\cos150^\circ=-\dfrac{\sqrt3}{2}$ ✓。）<br>
+  19. 由 $\sin\alpha=\dfrac{1}{\sqrt{10}}$ 得 $\cos\alpha=\dfrac{3}{\sqrt{10}}$，$\tan\alpha=\dfrac13$；由 $\sin\beta=\dfrac{1}{\sqrt5}$ 得 $\cos\beta=\dfrac{2}{\sqrt5}$，$\tan\beta=\dfrac12$。$\tan(\alpha+\beta)=\dfrac{\frac13+\frac12}{1-\frac16}=\dfrac{5/6}{5/6}=1$。因 $0^\circ\lt \alpha+\beta\lt 180^\circ$，故 $\alpha+\beta=45^\circ$。<br>
+  20. 因為 $\sin3\theta=3\sin\theta-4\sin^3\theta$，所以 $\dfrac{\sin3\theta}{\sin\theta}=3-4\sin^2\theta$；因為 $\cos3\theta=4\cos^3\theta-3\cos\theta$，所以 $\dfrac{\cos3\theta}{\cos\theta}=4\cos^2\theta-3$。相減：$(3-4\sin^2\theta)-(4\cos^2\theta-3)=6-4(\sin^2\theta+\cos^2\theta)=6-4=2$，得證。（數字驗證：$\theta=30^\circ$ 時 $\dfrac{\sin90^\circ}{\sin30^\circ}-\dfrac{\cos90^\circ}{\cos30^\circ}=2-0=2$ ✓。）
+</div></details>
+
+<h2>十、題型整理</h2>
+<p>考試時最常見的問題是「看到題目不知道該用哪個公式」。下表把本課常考題型依序列出：每型都寫出<strong>判斷線索</strong>（題目長什麼樣子）、<strong>解題步驟</strong>，以及<strong>對應的例題編號</strong>。遇到新題目時，先對照線索，再依步驟操作。</p>
+<div class="box tip">
+  <span class="label">📌 常考題型一覽表</span>
+  <table>
+    <tr><th>題型</th><th>判斷線索</th><th>解題步驟</th><th>對應例題</th></tr>
+    <tr><td>1. 非特殊角的精確值</td><td>角為 $15^\circ,75^\circ,105^\circ,22.5^\circ,67.5^\circ$ 等，或題目要求精確值</td><td>拆成特殊角的和差（或半角）→ 套公式 → 化簡、有理化 → 用計算機粗驗</td><td>例題 1、例題 12、例題 24、例題 28</td></tr>
+    <tr><td>2. 已知一個值與象限，求其他值</td><td>給 $\sin,\cos,\tan$ 其中之一，並給象限</td><td>平方關係補出另一值 → 依象限判號 → 代入公式</td><td>例題 3、例題 16、例題 8、隨堂 3、課後 2</td></tr>
+    <tr><td>3. 逆用公式化簡求值</td><td>式子形如 $\sin\alpha\cos\beta\pm\cos\alpha\sin\beta$ 或 $\cos\alpha\cos\beta\pm\sin\alpha\sin\beta$</td><td>找出角的差或和 → 若角互餘或互補，先做餘角、補角代換 → 合併成單一三角函數</td><td>例題 4、例題 6、隨堂 2</td></tr>
+    <tr><td>4. 配角（拆角）求未知角</td><td>題目求 $\beta$，但已知 $\alpha$ 與 $\alpha-\beta$（或 $\alpha+\beta$）</td><td>寫出 $\beta=\alpha-(\alpha-\beta)$ → 套差角公式 → 判象限</td><td>例題 4</td></tr>
+    <tr><td>5. 平方配對法</td><td>兩式分別含 $\sin\alpha\cos\beta$ 與 $\cos\alpha\sin\beta$ 的組合</td><td>兩式分別平方後相加 → 平方關係消去 → 留下和角公式的展開</td><td>例題 7</td></tr>
+    <tr><td>6. $\alpha+\beta=45^\circ$ 的結構</td><td>兩角和為 $45^\circ$，式子含 $\tan$</td><td>由 $\tan(\alpha+\beta)=1$ 移項得 $\tan\alpha+\tan\beta+\tan\alpha\tan\beta=1$</td><td>例題 12、課後 7</td></tr>
+    <tr><td>7. 逆用正切公式求正切</td><td>已知 $\tan\alpha$ 與 $\tan(\alpha+\beta)$，求 $\tan\beta$</td><td>把 $\tan\beta$ 當未知數列方程 → 去分母 → 檢查分母不為 $0$</td><td>例題 14</td></tr>
+    <tr><td>8. 正切公式分母為 $0$</td><td>算出 $1\mp\tan\alpha\tan\beta=0$</td><td>改用正弦、餘弦判斷；此時 $\alpha\pm\beta=90^\circ$，正切不存在</td><td>例題 15</td></tr>
+    <tr><td>9. 兩直線夾角與反求直線</td><td>題目給直線與夾角，或要求過定點且夾定角的直線</td><td>斜率 → 夾角公式（加絕對值）→ 分情況解 → 檢查是否有鉛直線</td><td>例題 13、隨堂 4、課後 3、課後 9</td></tr>
+    <tr><td>10. 三角恆等式證明</td><td>題目要求「證明」或「試證」</td><td>挑較複雜的一邊展開 → 用平方關係或因式分解整理 → 化成另一邊</td><td>例題 11、例題 36</td></tr>
+    <tr><td>11. 三角形內角問題</td><td>出現 $\triangle ABC$，給 $\cos A$、$\tan A$ 等</td><td>由 $C=180^\circ-(A+B)$ 化為 $\sin(A+B)$ 或 $\tan(A+B)$ → 代入</td><td>例題 7、例題 36</td></tr>
+    <tr><td>12. 二倍角求值與 $2\theta$ 象限</td><td>給 $\sin\theta$ 或 $\cos\theta$ 與象限，求 $\sin2\theta$、$\cos2\theta$ 或 $2\theta$ 的象限</td><td>補出另一個值 → 二倍角公式 → 由 $\sin2\theta$、$\cos2\theta$ 的正負判斷象限</td><td>例題 16、隨堂 5、課後 4</td></tr>
+    <tr><td>13. 降次與二次型極值</td><td>式子含 $\sin^2x$、$\sin x\cos x$、$\cos^2x$</td><td>降次 → 二倍角 → 疊合；或換元 $t=\sin\theta+\cos\theta$，並注意 $t$ 的範圍</td><td>例題 31、例題 20、課後 11</td></tr>
+    <tr><td>14. 根號化簡的正負號</td><td>根號內為 $1\pm\cos$ 的形式</td><td>配成完全平方 → 開根號加絕對值 → 判斷所在象限的符號</td><td>例題 19</td></tr>
+    <tr><td>15. 半角求值</td><td>求 $\dfrac\theta2$ 的值，並給出 $\theta$ 的範圍</td><td>範圍除以 $2$ → 判號 → 代入半角公式</td><td>例題 24、例題 25、例題 27、隨堂 6、課後 5</td></tr>
+    <tr><td>16. 已知半角正切求整角</td><td>只給 $\tan\dfrac\theta2$，沒有給象限</td><td>萬能公式 $\sin\theta=\dfrac{2t}{1+t^2}$、$\cos\theta=\dfrac{1-t^2}{1+t^2}$ 直接代入</td><td>例題 26、延伸 2</td></tr>
+    <tr><td>17. 疊合求最值</td><td>形如 $a\sin x+b\cos x$</td><td>疊合成 $r\sin(x+\varphi)$ → 無範圍時取 $\pm r$；有範圍時先求 $x+\varphi$ 的範圍，再在單位圓上讀取</td><td>例題 29、例題 30、例題 31、隨堂 7、隨堂 8、課後 10</td></tr>
+    <tr><td>18. 疊合解方程</td><td>方程中同時有 $\sin x$ 與 $\cos x$</td><td>疊合 → 整體換角 $u=x+\varphi$ → 找出 $u$ 範圍內所有解 → 還原</td><td>例題 32、課後 15</td></tr>
+    <tr><td>19. 輔助角的象限</td><td>疊合的係數含負號</td><td>由點 $(a,b)$ 的象限決定 $\varphi$，不要只看絕對值</td><td>例題 33</td></tr>
+    <tr><td>20. 振幅與物理應用</td><td>題目提到振幅、最大位移、最大電壓等</td><td>疊合後振幅為 $r=\sqrt{a^2+b^2}$，最大值為 $r$，最大值發生於 $x+\varphi=90^\circ$</td><td>例題 34</td></tr>
+    <tr><td>21. 三倍角</td><td>出現 $\sin3\theta$、$\cos3\theta$；或給 $\cos\theta$ 求 $\cos3\theta$</td><td>代入三倍角公式；若是方程，先整體換角求 $3\theta$ 的範圍</td><td>延伸 1、例題 21、例題 23</td></tr>
+    <tr><td>22. 積化和差與和差化積</td><td>乘積或和差成對出現，且角的和差為特殊角</td><td>套公式 → 化為特殊角 → 用數值檢驗；$\sin\alpha\sin\beta$ 的符號要特別小心</td><td>延伸 3、例題 37、例題 38、例題 40、例題 39</td></tr>
+    <tr><td>23. 生活應用（距離、面積）</td><td>情境中有角度、距離或面積</td><td>先找出夾角（或兩角差）→ 套弦長或面積公式 → 必要時用降次或特殊角化簡</td><td>例題 5、例題 10、例題 35</td></tr>
+  </table>
+  <strong>使用提醒：</strong>一題常同時符合多個線索（例如三角形面積 + 75° 的正弦）。這時先處理「角」的線索，再處理「函數名」與「次數」，就能依序找到需要的公式。
+</div>
+
+
+<h2>十一、重點整理</h2>
+<div class="box tip">
+  <span class="label">📌 重點整理（公式家族總表）</span>
+  <table>
+    <tr><th>分類</th><th>核心公式</th><th>記憶／使用關鍵</th></tr>
+    <tr><td>餘弦和差角</td><td>$\cos(\alpha\pm\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta$</td><td><strong>cc ss 異號</strong>（全課源頭，由單位圓＋餘弦定理證明）</td></tr>
+    <tr><td>正弦和差角</td><td>$\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta$</td><td><strong>sc cs 同號</strong>；逆用時留意互餘／互補角轉換</td></tr>
+    <tr><td>正切和差角</td><td>$\tan(\alpha\pm\beta)=\dfrac{\tan\alpha\pm\tan\beta}{1\mp\tan\alpha\tan\beta}$</td><td><strong>分子同號、分母異號</strong>；$\alpha+\beta=45^\circ \Rightarrow (1+\tan\alpha)(1+\tan\beta)=2$</td></tr>
+    <tr><td>兩直線夾角</td><td>$\tan\phi=\left|\dfrac{m_1-m_2}{1+m_1m_2}\right|$（$m_1m_2\ne -1$）</td><td>務必加絕對值求銳夾角；遇鉛直線請直接畫圖</td></tr>
+    <tr><td>二倍角公式</td><td>$\sin2\theta=2\sin\theta\cos\theta$<br>$\cos2\theta=\cos^2\theta-\sin^2\theta=2\cos^2\theta-1=1-2\sin^2\theta$<br>$\tan2\theta=\dfrac{2\tan\theta}{1-\tan^2\theta}$</td><td>選對 $\cos2\theta$ 形式可消 $1$ 或化成單一函數二次式</td></tr>
+    <tr><td>降次公式</td><td>$\sin^2\theta=\dfrac{1-\cos2\theta}{2}$，$\cos^2\theta=\dfrac{1+\cos2\theta}{2}$</td><td>把二次式降成 $2\theta$ 的一次式，再搭配疊合求極值</td></tr>
+    <tr><td>半角公式</td><td>$\sin\dfrac{\theta}{2}=\pm\sqrt{\dfrac{1-\cos\theta}{2}}$，$\cos\dfrac{\theta}{2}=\pm\sqrt{\dfrac{1+\cos\theta}{2}}$<br>$\tan\dfrac{\theta}{2}=\pm\sqrt{\dfrac{1-\cos\theta}{1+\cos\theta}}=\dfrac{1-\cos\theta}{\sin\theta}=\dfrac{\sin\theta}{1+\cos\theta}$</td><td>先將 $\theta$ 的範圍<strong>除以 $2$</strong> 定象限判號；$\tan\frac{\theta}{2}$ 有理式免判號</td></tr>
+    <tr><td>正餘弦疊合</td><td>$a\sin x+b\cos x=\sqrt{a^2+b^2}\,\sin(x+\varphi)$<br>$\cos\varphi=\dfrac{a}{\sqrt{a^2+b^2}}$，$\sin\varphi=\dfrac{b}{\sqrt{a^2+b^2}}$</td><td>無限制極值 $\pm\sqrt{a^2+b^2}$；有限制時先求 $x+\varphi$ 範圍再看單位圓</td></tr>
+  </table>
+  <p>在習題 15 的最後一步，我們已經偷偷透過「水平線與圓弧的交點個數」解出含參數方程式的根的個數了——下一課<a href="lesson_4_三角函數的圖形.html">「三角函數的圖形」</a>，我們將把單位圓整個「展開」成波浪曲線，畫出 $y=\sin x$、$y=\cos x$、$y=\tan x$ 以及剛學會疊合的 $y=a\sin(bx+c)+d$ 的完整波形，徹底掌握振幅、週期、平移與解三角不等式的視覺威力！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_2_正弦定理與餘弦定理.html">← 上一課：正弦定理與餘弦定理</a>
+  <a href="lesson_4_三角函數的圖形.html">下一課：三角函數的圖形 →</a>
+</footer>
+</div>
+</body>
+</html>

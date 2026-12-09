@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中三年級（數甲）｜第 8 課 導數與微分</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">高中三年級（數甲）</a> › 第 8 課</nav>
+
+<header class="lesson">
+  <div class="tag">高中三年級（數甲）・第 8 課</div>
+  <h1>導數與微分</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>理解導數的極限定義，並能清楚連結它的幾何意義（切線斜率）與物理意義（瞬時變化率）。</li>
+    <li>區分「可微」與「連續」的關係，理解「可微必連續，但連續未必可微」，並能判斷分段函數在分界點的可微性。</li>
+    <li>熟練常數、冪次（含負整數與分數次冪）、常數倍與和差的微分公式，快速求多項式與常見代數函數的導函數。</li>
+    <li>理解並熟練運用乘積律、商律與連鎖律，能處理複合函數的微分與化簡。</li>
+    <li>認識高階導數的記號與意義（特別是二階導數對應加速度與斜率變化率），並能找出規律與應用於直線運動問題。</li>
+    <li>透過延伸單元認識多項式重根判別、隱函數微分與超越函數微分，建立銜接大學微積分的完整視野。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li><strong>第 7 課〈函數的極限〉</strong>：極限的定義、左極限與右極限、$\dfrac{0}{0}$ 不定型的處理（因式分解約分、分式通分、分子有理化），以及函數在 $x=a$ 處<strong>連續</strong>的定義：$\displaystyle\lim_{x\to a}f(x)=f(a)$。</li>
+    <li><strong>高一〈直線方程式〉</strong>：過 $(x_1,y_1)$ 與 $(x_2,y_2)$ 兩點的直線斜率 $m=\dfrac{y_2-y_1}{x_2-x_1}$；過點 $(x_0,y_0)$ 且斜率為 $m$ 的點斜式 $y-y_0=m(x-x_0)$；兩直線平行則斜率相等。</li>
+    <li><strong>高一〈多項式與二項式定理〉</strong>：乘法公式 $a^n-b^n=(a-b)(a^{n-1}+a^{n-2}b+\dots+b^{n-1})$，以及二項式展開 $(x+h)^n=\displaystyle\sum_{k=0}^{n}C^n_k x^{n-k}h^k$。</li>
+    <li><strong>高一〈絕對值〉</strong>：$|x-a|=\begin{cases}x-a,&x\ge a,\\ -(x-a),&x \lt  a,\end{cases}$ 處理絕對值函數時常要分段討論。</li>
+    <li><strong>高二〈指數與指數函數〉</strong>：負整數與分數指數的改寫，$\dfrac{1}{x^k}=x^{-k}$、$\sqrt[m]{x^k}=x^{k/m}$（$x\gt 0$）。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 這一課在學什麼、為什麼要學</span>
+  <p>在上一課〈函數的極限〉開頭，我們遇過一個懸而未決的核心問題：物體自由落下時，「某一瞬間」的速度到底怎麼算？從幾何角度來看，其實是同一個問題：對一條彎曲的曲線 $y=f(x)$，要怎麼求出圖形上某一點的<strong>切線斜率</strong>？</p>
+  <p>直線的斜率處處一樣，但曲線每一點的傾斜程度都在變。微積分之父牛頓（研究物體運動）與萊布尼茲（研究幾何切線）幾乎同時發現：只要把兩點之間的「平均變化率」（割線斜率）取極限，讓兩點無限靠近，就能精準抓出那一點的「瞬時變化率」（切線斜率）——這就是本課的主角：<strong>導數（Derivative）</strong>，而求導數的過程稱為<strong>微分（Differentiation）</strong>。</p>
+  <p>這一課是整個微分學的引擎室：我們會先從極限定義建立最紮實的概念，再一路推導出各種威力強大的微分公式（冪次法則、乘積律、商律、連鎖律）與高階導數。練熟這些工具之後，下一課〈微分的應用〉就能用導數畫出複雜函數的圖形、找極大極小值，並解決各種生活與科學中的最佳化問題！</p>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、從平均變化率到導數：切線斜率與瞬時變化率</h2>
+
+<p>我們從兩個看起來完全不同的問題出發，看看它們背後如何指向同一個數學概念。</p>
+
+<p><strong>問題 1（幾何：切線的斜率）</strong>：考慮拋物線 $y=f(x)=x^2$，我們想求圖形上點 $P(1,1)$ 處的切線斜率。切線只知道一個點 $P(1,1)$，沒有第二個點，無法直接套用斜率公式 $\dfrac{y_2-y_1}{x_2-x_1}$。怎麼辦？</p>
+<p>想法很自然：先在曲線上挑一個鄰近點 $Q(1+h,\,(1+h)^2)$（其中 $h\ne 0$），連出<strong>割線 $\overleftrightarrow{PQ}$</strong>。它的斜率是</p>
+$$m_{\text{割}}=\frac{f(1+h)-f(1)}{(1+h)-1}=\frac{(1+h)^2-1^2}{h}=\frac{2h+h^2}{h}=2+h\qquad(h\ne 0).$$
+<p>現在讓點 $Q$ 沿著曲線一路滑向點 $P$，也就是讓水平距離 $h$ 越來越趨近 $0$，觀察割線斜率的變化：</p>
+
+<table>
+  <tr><th>$h$</th><td>$-0.5$</td><td>$-0.1$</td><td>$-0.01$</td><td>$0.01$</td><td>$0.1$</td><td>$0.5$</td><td>$1$</td></tr>
+  <tr><th>點 $Q(1+h,(1+h)^2)$</th><td>$(0.5,0.25)$</td><td>$(0.9,0.81)$</td><td>$(0.99,0.9801)$</td><td>$(1.01,1.0201)$</td><td>$(1.1,1.21)$</td><td>$(1.5,2.25)$</td><td>$(2,4)$</td></tr>
+  <tr><th>割線斜率 $2+h$</th><td>$1.5$</td><td>$1.9$</td><td>$1.99$</td><td>$2.01$</td><td>$2.1$</td><td>$2.5$</td><td>$3$</td></tr>
+</table>
+
+<p>不論 $Q$ 從右邊（$h \gt  0$）或左邊（$h \lt  0$）靠近 $P$，割線都會貼向同一條極限直線——那就是在 $P(1,1)$ 處的<strong>切線</strong>，而它的斜率就是割線斜率的極限：</p>
+$$m_{\text{切}}=\lim_{h\to 0}\frac{f(1+h)-f(1)}{h}=\lim_{h\to 0}(2+h)=2.$$
+
+<svg width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="拋物線 y=x² 上點 P(1,1) 與鄰近點 Q₁(2,4)、Q₂(1.5,2.25) 所連成的割線，當 Q 沿曲線趨近 P 時，割線斜率由 3 降為 2.5，最後逼近斜率為 2 的切線 y=2x−1">
+  <defs>
+    <marker id="d1-arr" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8,4.5 L0,8 Z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <!-- 坐標軸：原點 (100,300)，x 比例 160px/單位，y 比例 56px/單位 -->
+  <line x1="15" y1="300" x2="545" y2="300" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#d1-arr)"/>
+  <line x1="100" y1="348" x2="100" y2="20" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#d1-arr)"/>
+  <text x="552" y="305" font-size="14" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="108" y="24" font-size="14" fill="#5f6b7a" font-style="italic">y</text>
+  <text x="84" y="317" font-size="13" fill="#5f6b7a">O</text>
+  <!-- 刻度 -->
+  <line x1="260" y1="295" x2="260" y2="305" stroke="#5f6b7a"/><text x="260" y="320" font-size="13" text-anchor="middle" fill="#1f2933">1</text>
+  <line x1="340" y1="295" x2="340" y2="305" stroke="#5f6b7a"/><text x="340" y="320" font-size="13" text-anchor="middle" fill="#1f2933">1.5</text>
+  <line x1="420" y1="295" x2="420" y2="305" stroke="#5f6b7a"/><text x="420" y="320" font-size="13" text-anchor="middle" fill="#1f2933">2</text>
+  <line x1="95" y1="244" x2="105" y2="244" stroke="#5f6b7a"/><text x="86" y="248" font-size="13" text-anchor="end" fill="#1f2933">1</text>
+  <line x1="95" y1="188" x2="105" y2="188" stroke="#5f6b7a"/><text x="86" y="192" font-size="13" text-anchor="end" fill="#1f2933">2</text>
+  <line x1="95" y1="132" x2="105" y2="132" stroke="#5f6b7a"/><text x="86" y="136" font-size="13" text-anchor="end" fill="#1f2933">3</text>
+  <line x1="95" y1="76" x2="105" y2="76" stroke="#5f6b7a"/><text x="86" y="80" font-size="13" text-anchor="end" fill="#1f2933">4</text>
+  <!-- 差分三角形 (P 到 Q1) -->
+  <line x1="260" y1="244" x2="420" y2="244" stroke="#9aa5b1" stroke-width="1.3" stroke-dasharray="5,4"/>
+  <line x1="420" y1="244" x2="420" y2="76" stroke="#9aa5b1" stroke-width="1.3" stroke-dasharray="5,4"/>
+  <text x="340" y="262" font-size="13" text-anchor="middle" fill="#5f6b7a">Δx = h</text>
+  <text x="428" y="198" font-size="13" fill="#5f6b7a">Δy = f(1+h) − f(1)</text>
+  <!-- 割線 PQ1 (斜率 3): (0.5,-0.5) 到 (2.2,4.6) -->
+  <line x1="180" y1="328" x2="452" y2="42.4" stroke="#d97706" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="456" y="38" font-size="13" fill="#b45309">割線 PQ₁（斜率 3）</text>
+  <!-- 割線 PQ2 (斜率 2.5): (0.4,-0.5) 到 (2.3,4.25) -->
+  <line x1="164" y1="328" x2="468" y2="62" stroke="#0d9488" stroke-width="1.7" stroke-dasharray="4,3"/>
+  <text x="472" y="64" font-size="13" fill="#0f766e">割線 PQ₂（斜率 2.5）</text>
+  <!-- 切線 (斜率 2): (0.2,-0.6) 到 (2.5,4.0) -->
+  <line x1="132" y1="333.6" x2="500" y2="76" stroke="#c0392b" stroke-width="2.4"/>
+  <text x="502" y="92" font-size="13" font-weight="700" fill="#c0392b">切線（斜率 2）</text>
+  <!-- 拋物線 y = x^2 -->
+  <polyline fill="none" stroke="#2f5d8a" stroke-width="2.6" points="20.0,286.0 36.0,291.0 52.0,295.0 68.0,297.8 84.0,299.4 100.0,300.0 116.0,299.4 132.0,297.8 148.0,295.0 164.0,291.0 180.0,286.0 196.0,279.8 212.0,272.6 228.0,264.2 244.0,254.6 260.0,244.0 276.0,232.2 292.0,219.4 308.0,205.4 324.0,190.2 340.0,174.0 356.0,156.6 372.0,138.2 388.0,118.6 404.0,97.8 420.0,76.0 436.0,53.0"/>
+  <text x="36" y="274" font-size="14" font-weight="700" fill="#2f5d8a">y = x²</text>
+  <!-- 關鍵點 -->
+  <circle cx="420" cy="76" r="4.5" fill="#d97706"/>
+  <text x="408" y="76" font-size="13" text-anchor="end" fill="#b45309">Q₁(2, 4)</text>
+  <circle cx="340" cy="174" r="4.5" fill="#0d9488"/>
+  <text x="328" y="170" font-size="13" text-anchor="end" fill="#0f766e">Q₂(1.5, 2.25)</text>
+  <circle cx="260" cy="244" r="5.5" fill="#c0392b"/>
+  <text x="248" y="236" font-size="13" font-weight="700" text-anchor="end" fill="#c0392b">P(1, 1)</text>
+</svg>
+
+<p><strong>問題 2（物理：瞬時速度）</strong>：一個自由落體在 $t$ 秒內下落的距離是 $s(t)=4.9t^2$（公尺）。在時間從 $t=2$ 到 $t=2+h$ 這段間隔內的<strong>平均速度</strong>為</p>
+$$v_{\text{平均}}=\frac{s(2+h)-s(2)}{h}=\frac{4.9(2+h)^2-4.9\cdot 2^2}{h}=\frac{4.9(4h+h^2)}{h}=19.6+4.9h\qquad(h\ne 0).$$
+<p>讓時間間隔 $h\to 0$，就得到 $t=2$ 秒那一瞬間的<strong>瞬時速度</strong>：</p>
+$$v(2)=\lim_{h\to 0}\frac{s(2+h)-s(2)}{h}=\lim_{h\to 0}(19.6+4.9h)=19.6\ \text{（公尺／秒）}.$$
+
+<p>看出來了嗎？無論是「割線斜率 $\to$ 切線斜率」還是「平均速度 $\to$ 瞬時速度」，甚至是「平均成長率 $\to$ 瞬時成長率」「平均成本變化 $\to$ 邊際成本」，它們寫出來的數學式子完全一模一樣！數學家把這個共同的極限抽出來，命名為<strong>導數</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義　函數在 $x=a$ 處的導數（Derivative）</span>
+  <p>設函數 $f$ 在 $a$ 的某個開區間內有定義。稱差商 $\dfrac{f(a+h)-f(a)}{h}$ 在 $h\to 0$ 時的極限為 $f$ 在 $x=a$ 處的<strong>導數</strong>，記作 $f'(a)$（讀作「$f$ prime of $a$」）：</p>
+  $$f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}=\lim_{x\to a}\frac{f(x)-f(a)}{x-a},$$
+  <p>只要此極限存在（為有限實數），我們就稱 $f$ 在 $x=a$ 處<strong>可微（differentiable）</strong>；若極限不存在，則稱 $f$ 在 $x=a$ 處<strong>不可微</strong>。</p>
+  <ul>
+    <li><strong>幾何意義</strong>：$f'(a)$ 是曲線 $y=f(x)$ 在點 $P(a,f(a))$ 處的<strong>切線斜率</strong>；因此過該點的切線方程式即為 $y-f(a)=f'(a)(x-a)$。</li>
+    <li><strong>變化率意義</strong>：$\dfrac{f(a+h)-f(a)}{h}$ 是 $f$ 在 $a$ 與 $a+h$ 之間的<strong>平均變化率</strong>；取極限後的 $f'(a)$ 是 $f$ 在 $x=a$ 處的<strong>瞬時變化率</strong>。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼兩種定義寫法完全等價？而且求導數時為什麼總會出現 $\dfrac{0}{0}$？</span>
+  <p><strong>1. 兩種寫法的轉換：</strong>在第一式 $\displaystyle\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}$ 中，令 $x=a+h$。那麼 $h=x-a$，而且「$h$ 趨近 $0$」與「$x$ 趨近 $a$」是完全同一件事。代入後就得到第二式 $\displaystyle\lim_{x\to a}\frac{f(x)-f(a)}{x-a}$。</p>
+  <ul>
+    <li>求<strong>一般點的導函數</strong> $f'(x)$ 或處理移位量時，用 $h\to 0$ 的形式比較方便（免得同時出現兩個變數名稱）。</li>
+    <li>求<strong>特定一點</strong>的導數，或分母有因式分解（如 $x^2-a^2$、$x^3-a^3$）時，用 $x\to a$ 的形式通常更順手。</li>
+  </ul>
+  <p><strong>2. 必然出現 $\dfrac{0}{0}$ 不定型：</strong>當 $h\to 0$ 時，分母 $h\to 0$；若極限要存在，分子 $f(a+h)-f(a)$ 也必須趨近 $0$。因此計算導數定義的極限時，<strong>永遠不能直接把 $h=0$ 代進去</strong>，關鍵永遠在於透過展開、因式分解、通分或有理化，把分子藏著的因式 $h$（或 $x-a$）抽出來和分母約掉，解除 $\dfrac{0}{0}$ 後才能代入！</p>
+</div>
+
+<p>如果一個函數 $f$ 在區間內每一點 $x$ 都可以算出導數 $f'(x)$，那麼「把每個 $x$ 對應到它的切線斜率 $f'(x)$」本身就形成了一個新的函數，稱為<strong>導函數</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義　導函數（Derivative Function）與常見記號</span>
+  <p>對定義域內使下列極限存在的所有 $x$，定義 $f$ 的<strong>導函數</strong>為</p>
+  $$f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}.$$
+  <p>若寫成 $y=f(x)$，導函數有以下幾種常用的等價記號：</p>
+  <ul>
+    <li><strong>拉格朗日記號</strong>：$f'(x)$ 或 $y'$（最簡潔，適合多項式與函數討論）。</li>
+    <li><strong>萊布尼茲記號</strong>：$\dfrac{dy}{dx}$ 或 $\dfrac{df}{dx}$ 或 $\dfrac{d}{dx}\bigl[f(x)\bigr]$（清楚標明「對哪個變數微分」，在連鎖律與物理公式中非常好用）。在 $x=a$ 的導數則寫成 $\left.\dfrac{dy}{dx}\right|_{x=a}$。</li>
+  </ul>
+  <p><strong>提醒：</strong>$\dfrac{dy}{dx}$ 的寫法來自 $\displaystyle\lim_{\Delta x\to 0}\frac{\Delta y}{\Delta x}$，但現階段要把它視為一個<strong>整體的符號</strong>，表示「$y$ 對 $x$ 微分」，不可當成普通分數隨意把 $d$ 約掉。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基本：用定義求多項式導函數與切線）</span>
+  用導數的定義求 $f(x)=x^2-3x+2$ 的導函數 $f'(x)$，並求 $f'(4)$ 以及曲線 $y=f(x)$ 在 $x=4$ 處的切線方程式。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>題目指定「用定義」，先寫出 $f(x+h)-f(x)$，展開後把不含 $h$ 的項全部消掉，再提出公因式 $h$ 與分母約分。<br>
+    <strong>步驟 1：求導函數 $f'(x)$</strong>
+    $$\begin{aligned}
+    f'(x)&=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}\\
+    &=\lim_{h\to 0}\frac{\bigl[(x+h)^2-3(x+h)+2\bigr]-(x^2-3x+2)}{h}\\
+    &=\lim_{h\to 0}\frac{(x^2+2xh+h^2-3x-3h+2)-(x^2-3x+2)}{h}\\
+    &=\lim_{h\to 0}\frac{2xh+h^2-3h}{h}\\
+    &=\lim_{h\to 0}(2x+h-3)=2x-3.
+    \end{aligned}$$
+    （檢查：凡是不含 $h$ 的項 $x^2, -3x, +2$ 都會剛好消光，若沒消光代表展開有算錯！）<br>
+    <strong>步驟 2：求 $f'(4)$ 與切線方程式</strong><br>
+    代入 $x=4$ 得斜率 $f'(4)=2(4)-3=5$。<br>
+    再算切點坐標：$f(4)=4^2-3(4)+2=16-12+2=6$，所以切點為 $(4,6)$。<br>
+    由點斜式得切線方程式：
+    $$y-6=5(x-4)\quad\Longrightarrow\quad y=5x-14.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（進階：用定義求根式與分式函數的導數）</span>
+  利用導數的定義，求：
+  <br>(1) $f(x)=\sqrt{x}$ 在 $x=4$ 處的導數 $f'(4)$。
+  <br>(2) $g(x)=\dfrac{1}{x}$ 的導函數 $g'(x)$（$x\ne 0$）。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>遇到根號減根號的 $\dfrac{0}{0}$，立刻想到上一課的「<strong>分子有理化</strong>」；遇到分式相減的 $\dfrac{0}{0}$，立刻想到「<strong>先通分</strong>」。<br>
+    <strong>(1)</strong> 用 $x\to a$ 的形式更簡潔：
+    $$\begin{aligned}
+    f'(4)&=\lim_{x\to 4}\frac{\sqrt{x}-\sqrt{4}}{x-4}=\lim_{x\to 4}\frac{\sqrt{x}-2}{(\sqrt{x}-2)(\sqrt{x}+2)}\\
+    &=\lim_{x\to 4}\frac{1}{\sqrt{x}+2}=\frac{1}{\sqrt{4}+2}=\frac{1}{4}.
+    \end{aligned}$$
+    （說明：把分母 $x-4$ 看成 $(\sqrt{x})^2-2^2$ 做平方差分解，跟上下同乘 $\sqrt{x}+2$ 做有理化效果完全一樣！）<br>
+    <strong>(2)</strong> 用 $h\to 0$ 的形式並將分子通分：
+    $$\begin{aligned}
+    g'(x)&=\lim_{h\to 0}\frac{\dfrac{1}{x+h}-\dfrac{1}{x}}{h}=\lim_{h\to 0}\frac{\dfrac{x-(x+h)}{x(x+h)}}{h}\\
+    &=\lim_{h\to 0}\frac{-h}{h\cdot x(x+h)}=\lim_{h\to 0}\frac{-1}{x(x+h)}=-\frac{1}{x^2}.
+    \end{aligned}$$
+    （觀察：不論 $x \gt  0$ 或 $x \lt  0$，都有 $g'(x)=-\dfrac{1}{x^2} \lt  0$，與雙曲線 $y=\dfrac{1}{x}$ 兩支都是向右下方傾斜完全吻合！）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（進階：利用導數定義的結構反求極限）</span>
+  已知函數 $f$ 在 $x=2$ 可微，且 $f'(2)=5$，求下列各極限：
+  <br>(1) $\displaystyle\lim_{h\to 0}\frac{f(2+3h)-f(2)}{h}$
+  <br>(2) $\displaystyle\lim_{x\to 2}\frac{f(x)-f(2)}{x^2-4}$
+  <br>(3) $\displaystyle\lim_{h\to 0}\frac{f(2+h)-f(2-2h)}{h}$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到未知函數 $f$ 的差商極限，馬上聯想標準定義 $\displaystyle\lim_{\Delta\to 0}\frac{f(a+\Delta)-f(a)}{\Delta}=f'(a)$。重點只有一個：<strong>括號裡的增量 $\Delta$ 要跟分母完全長得一樣</strong>，不夠的係數再乘回去補平！<br>
+    <strong>(1)</strong> 分子括號裡的增量是 $3h$，所以把分母湊成 $3h$，再乘以 $3$ 保持值不變：
+    $$\lim_{h\to 0}\frac{f(2+3h)-f(2)}{h}=\lim_{h\to 0}\frac{f(2+3h)-f(2)}{3h}\cdot 3=f'(2)\cdot 3=5\times 3=15.$$
+    （令 $u=3h$，當 $h\to 0$ 時 $u\to 0$，前面那塊極限就是 $f'(2)$。）<br>
+    <strong>(2)</strong> 分母 $x^2-4=(x-2)(x+2)$，把它拆成標準差商乘上剩餘部分：
+    $$\lim_{x\to 2}\frac{f(x)-f(2)}{x^2-4}=\lim_{x\to 2}\left(\frac{f(x)-f(2)}{x-2}\cdot\frac{1}{x+2}\right)=f'(2)\cdot\frac{1}{2+2}=\frac{5}{4}.$$
+    <strong>(3)</strong> 分子兩項都不見了 $f(2)$，這時使用經典手法「<strong>減一個 $f(2)$，再加一個 $f(2)$</strong>」，把它拆成兩個標準差商：
+    $$\begin{aligned}
+    \lim_{h\to 0}\frac{f(2+h)-f(2-2h)}{h}&=\lim_{h\to 0}\frac{\bigl[f(2+h)-f(2)\bigr]-\bigl[f(2-2h)-f(2)\bigr]}{h}\\
+    &=\lim_{h\to 0}\frac{f(2+h)-f(2)}{h}-\lim_{h\to 0}\frac{f(2+(-2h))-f(2)}{-2h}\cdot(-2)\\
+    &=f'(2)-f'(2)\cdot(-2)=3f'(2)=3\times 5=15.
+    \end{aligned}$$
+    <strong>口訣檢查：</strong>已知 $f$ 在 $a$ 可微時，$\displaystyle\lim_{h\to 0}\frac{f(a+ph)-f(a+qh)}{h}=(p-q)f'(a)$。這裡 $p=1,\ q=-2$，所以 $(1-(-2))\cdot 5=15$，完全正確！
+  </div></details>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、可微與連續的關係</h2>
+
+<p>是不是每一條連續不斷的曲線，在每一點都有唯一一條切線（也就是都可微）呢？我們來看最經典的測試對象：$f(x)=|x|$ 在原點 $x=0$。</p>
+<p>先看 $x=0$ 的左右兩側：</p>
+<ul>
+  <li>在 $x \gt  0$（原點右邊），$f(x)=x$，這是一條斜率為 $+1$ 的射線。</li>
+  <li>在 $x \lt  0$（原點左邊），$f(x)=-x$，這是一條斜率為 $-1$ 的射線。</li>
+</ul>
+<p>在原點 $(0,0)$ 處，圖形雖然連在一起（連續），卻出現了一個尖尖的折角！從右邊逼近的割線斜率永遠是 $+1$，從左邊逼近的割線斜率永遠是 $-1$，左右無法達成共識：</p>
+$$\lim_{h\to 0^+}\frac{|0+h|-|0|}{h}=\lim_{h\to 0^+}\frac{h}{h}=1,\qquad \lim_{h\to 0^-}\frac{|0+h|-|0|}{h}=\lim_{h\to 0^-}\frac{-h}{h}=-1.$$
+<p>因為左右極限不相等，極限 $\displaystyle\lim_{h\to 0}\frac{|0+h|-|0|}{h}$ 不存在，所以 $f(x)=|x|$ 在 $x=0$ <strong>不可微</strong>！</p>
+
+<p>除了尖點之外，函數在某點不可微還有另外兩種常見狀況：<strong>鉛直切線</strong>（切線變垂直，斜率趨向無窮大，例如 $y=\sqrt[3]{x}$ 在 $x=0$）與<strong>不連續</strong>（圖形直接斷掉或跳躍）。下圖一次呈現這三種經典的「不可微現場」：</p>
+
+<svg width="660" height="235" viewBox="0 0 660 235" role="img" aria-label="函數在 x=0 處不可微的三種常見圖形：左圖為尖點 y=|x|，左右斜率分別為 -1 與 +1；中圖為鉛直切線 y=x的三次方根，在原點切線垂直；右圖為跳躍不連續的分段函數，在 x=0 處斷裂">
+  <defs>
+    <marker id="d2-arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <!-- 圖一：尖點 y = |x|，中心 (110, 155) -->
+  <rect x="8" y="8" width="204" height="218" rx="8" fill="#ffffff" stroke="#e4e1d8"/>
+  <line x1="28" y1="155" x2="195" y2="155" stroke="#5f6b7a" stroke-width="1.3" marker-end="url(#d2-arr)"/>
+  <line x1="110" y1="192" x2="110" y2="48" stroke="#5f6b7a" stroke-width="1.3" marker-end="url(#d2-arr)"/>
+  <polyline fill="none" stroke="#2f5d8a" stroke-width="2.6" points="40,85 110,155 180,85"/>
+  <circle cx="110" cy="155" r="4.5" fill="#c0392b"/>
+  <text x="56" y="132" font-size="12" text-anchor="middle" fill="#5f6b7a">斜率 −1</text>
+  <text x="164" y="132" font-size="12" text-anchor="middle" fill="#5f6b7a">斜率 +1</text>
+  <text x="110" y="32" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2933">(a) 尖點：y = |x|</text>
+  <text x="110" y="212" font-size="12" text-anchor="middle" fill="#c0392b">連續，但左右導數不等</text>
+
+  <!-- 圖二：鉛直切線 y = cbrt(x)，中心 (330, 115) -->
+  <rect x="228" y="8" width="204" height="218" rx="8" fill="#ffffff" stroke="#e4e1d8"/>
+  <line x1="248" y1="115" x2="415" y2="115" stroke="#5f6b7a" stroke-width="1.3" marker-end="url(#d2-arr)"/>
+  <line x1="330" y1="192" x2="330" y2="48" stroke="#5f6b7a" stroke-width="1.3" marker-end="url(#d2-arr)"/>
+  <!-- 鉛直切線強調 -->
+  <line x1="330" y1="62" x2="330" y2="170" stroke="#c0392b" stroke-width="2" stroke-dasharray="5,3"/>
+  <polyline fill="none" stroke="#2f5d8a" stroke-width="2.6" points="258.0,167.9 272.4,164.1 286.8,159.6 301.2,154.0 312.0,148.3 319.2,143.1 324.6,137.3 328.2,130.5 329.6,124.0 330,115.0 330.4,106.0 331.8,99.5 335.4,92.7 340.8,86.9 348.0,81.7 358.8,76.0 373.2,70.4 387.6,65.9 402.0,62.1"/>
+  <circle cx="330" cy="115" r="4.5" fill="#c0392b"/>
+  <text x="338" y="162" font-size="12" fill="#c0392b">鉛直切線</text>
+  <text x="330" y="32" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2933">(b) 鉛直切線：y = ∛x</text>
+  <text x="330" y="212" font-size="12" text-anchor="middle" fill="#c0392b">連續，但斜率趨近 ∞</text>
+
+  <!-- 圖三：不連續（跳躍斷點），中心 (550, 150) -->
+  <rect x="448" y="8" width="204" height="218" rx="8" fill="#ffffff" stroke="#e4e1d8"/>
+  <line x1="468" y1="150" x2="635" y2="150" stroke="#5f6b7a" stroke-width="1.3" marker-end="url(#d2-arr)"/>
+  <line x1="550" y1="192" x2="550" y2="48" stroke="#5f6b7a" stroke-width="1.3" marker-end="url(#d2-arr)"/>
+  <line x1="480" y1="166" x2="550" y2="134" stroke="#2f5d8a" stroke-width="2.6"/>
+  <line x1="550" y1="102" x2="620" y2="70" stroke="#2f5d8a" stroke-width="2.6"/>
+  <circle cx="550" cy="134" r="4.5" fill="#ffffff" stroke="#c0392b" stroke-width="2"/>
+  <circle cx="550" cy="102" r="4.5" fill="#c0392b"/>
+  <text x="550" y="32" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2933">(c) 不連續（斷點）</text>
+  <text x="550" y="212" font-size="12" text-anchor="middle" fill="#c0392b">不連續，必然不可微</text>
+</svg>
+
+<p>為了精準處理分段函數或絕對值函數在交界點的可微性，我們仿照左右極限，定義<strong>左導數</strong>與<strong>右導數</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義　左導數、右導數與可微的充要條件</span>
+  <ul>
+    <li><strong>左導數</strong>：$f'_-(a)=\displaystyle\lim_{h\to 0^-}\frac{f(a+h)-f(a)}{h}=\lim_{x\to a^-}\frac{f(x)-f(a)}{x-a}$。</li>
+    <li><strong>右導數</strong>：$f'_+(a)=\displaystyle\lim_{h\to 0^+}\frac{f(a+h)-f(a)}{h}=\lim_{x\to a^+}\frac{f(x)-f(a)}{x-a}$。</li>
+  </ul>
+  <p>因為導數本質上是極限，所以：$f$ 在 $x=a$ <strong>可微 $\iff$ 左導數 $f'_-(a)$ 與右導數 $f'_+(a)$ 皆存在且相等</strong>。</p>
+</div>
+
+<div class="box thm">
+  <span class="label">定理　可微與連續的關係</span>
+  <p><strong>若函數 $f$ 在 $x=a$ 處可微，則 $f$ 在 $x=a$ 處必定連續。</strong></p>
+  <ul>
+    <li>等價的逆否命題：<strong>若 $f$ 在 $x=a$ 處不連續，則 $f$ 在 $x=a$ 處必不可微。</strong></li>
+    <li>逆命題不成立：<strong>連續未必可微</strong>（反例：$f(x)=|x|$ 或 $g(x)=\sqrt[3]{x}$ 在 $x=0$ 處皆連續，但不可微）。</li>
+  </ul>
+  <p>記憶圖景：「可微」比「連續」要求更嚴格——連續只要求曲線在該點<strong>不能斷掉</strong>；可微除了不能斷掉，還要<strong>平滑、不能折角、也不能垂直</strong>！</p>
+</div>
+
+<div class="box why">
+  <span class="label">證明　為什麼「可微必連續」？</span>
+  <p>已知 $f$ 在 $x=a$ 可微，也就是極限 $f'(a)=\displaystyle\lim_{x\to a}\frac{f(x)-f(a)}{x-a}$ 存在。我們要證明 $f$ 在 $x=a$ 連續，即證明 $\displaystyle\lim_{x\to a}f(x)=f(a)$，這等價於證明 $\displaystyle\lim_{x\to a}\bigl[f(x)-f(a)\bigr]=0$。</p>
+  <p>當 $x\ne a$ 時，把 $f(x)-f(a)$ 乘上又除以 $(x-a)$（這個代數小橋樑就是為了叫出導數！）：</p>
+  $$f(x)-f(a)=\frac{f(x)-f(a)}{x-a}\cdot(x-a).$$
+  <p>兩邊同時取 $x\to a$ 的極限。由於右邊兩個因子的極限分別存在（前者為 $f'(a)$，後者為 $0$），由上一課的極限乘法律可得：</p>
+  $$\lim_{x\to a}\bigl[f(x)-f(a)\bigr]=\left(\lim_{x\to a}\frac{f(x)-f(a)}{x-a}\right)\cdot\lim_{x\to a}(x-a)=f'(a)\cdot 0=0.$$
+  <p>移項即得 $\displaystyle\lim_{x\to a}f(x)=f(a)$，故 $f$ 在 $x=a$ 必連續！</p>
+  <p><strong>直觀理解：</strong>如果 $f$ 在 $x=a$ 不連續，當 $x\to a$ 時分子 $f(x)-f(a)$ 不會趨近 $0$，而分母 $x-a$ 卻趨近 $0$，商就會爆掉（不存在有限極限），所以當然不可能可微。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（基本：判斷絕對值函數的連續與可微）</span>
+  判斷函數 $f(x)=|x-2|$ 在 $x=2$ 處：(1) 是否連續？　(2) 是否可微？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>遇到絕對值，先以絕對值內部為 $0$ 的點（即 $x=2$）分段拆開：$x\ge 2$ 時 $f(x)=x-2$；$x \lt  2$ 時 $f(x)=-(x-2)$。<br>
+    <strong>(1) 檢查連續性：</strong><br>
+    $f(2)=|2-2|=0$。
+    $$\lim_{x\to 2^+}|x-2|=\lim_{x\to 2^+}(x-2)=0,\qquad \lim_{x\to 2^-}|x-2|=\lim_{x\to 2^-}(-(x-2))=0.$$
+    因此 $\displaystyle\lim_{x\to 2}f(x)=0=f(2)$，故 $f$ 在 $x=2$ <strong>連續</strong>。<br>
+    <strong>(2) 檢查可微性（算左右導數）：</strong>
+    $$f'_+(2)=\lim_{x\to 2^+}\frac{|x-2|-0}{x-2}=\lim_{x\to 2^+}\frac{x-2}{x-2}=1,$$
+    $$f'_-(2)=\lim_{x\to 2^-}\frac{|x-2|-0}{x-2}=\lim_{x\to 2^-}\frac{-(x-2)}{x-2}=-1.$$
+    因為 $f'_+(2)\ne f'_-(2)$，導數極限不存在，故 $f$ 在 $x=2$ <strong>不可微</strong>（圖形在 $(2,0)$ 有一個尖點）。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（進階：分段函數的可微性與參數反求）</span>
+  設函數
+  $$f(x)=\begin{cases}x^2+2x, & x \lt  1,\\ ax+b, & x\ge 1.\end{cases}$$
+  若 $f(x)$ 在 $x=1$ 處可微，求實數 $a, b$ 的值。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>題目有兩個未知數 $a, b$，需要兩個方程式。「在 $x=1$ 可微」正好藏著<strong>兩道關卡</strong>：① 可微必先<strong>連續</strong>（兩段在 $x=1$ 要接起來）；② <strong>左導數 $=$ 右導數</strong>（兩段在 $x=1$ 的斜率要平滑對齊）。<br>
+    <strong>步驟 1：利用「可微必連續」</strong><br>
+    在 $x=1$ 處，函數值與右極限為 $f(1)=\displaystyle\lim_{x\to 1^+}(ax+b)=a+b$；左極限為 $\displaystyle\lim_{x\to 1^-}(x^2+2x)=1^2+2(1)=3$。<br>
+    連續要求左極限 $=$ 右極限 $=f(1)$，故得第一式：
+    $$a+b=3.\qquad\text{…… (1)}$$
+    <strong>步驟 2：利用「左導數 $=$ 右導數」</strong><br>
+    由 (1) 知 $f(1)=a+b=3$，分別用定義計算左右導數：
+    $$f'_-(1)=\lim_{x\to 1^-}\frac{(x^2+2x)-3}{x-1}=\lim_{x\to 1^-}\frac{(x-1)(x+3)}{x-1}=\lim_{x\to 1^-}(x+3)=4,$$
+    $$f'_+(1)=\lim_{x\to 1^+}\frac{(ax+b)-(a+b)}{x-1}=\lim_{x\to 1^+}\frac{a(x-1)}{x-1}=a.$$
+    可微要求 $f'_-(1)=f'_+(1)$，故得 $a=4$。<br>
+    <strong>步驟 3：代回 (1) 求 $b$</strong><br>
+    $4+b=3\implies b=-1$。<br>
+    答：$a=4,\ b=-1$。<br>
+    <strong>幾何解讀：</strong>直線 $y=4x-1$ 剛好就是拋物線 $y=x^2+2x$ 在點 $(1,3)$ 處的切線！所以兩段拼起來既沒斷點、又沒折角，是完全平滑的曲線。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（定義與可微性篇）</span>
+  <ul>
+    <li><strong>以為「連續就一定可微」。</strong>連續只保證圖形不斷裂，像 $y=|x|$ 的尖點、$y=\sqrt[3]{x}$ 的鉛直切線都連續卻不可微。記住方向：<strong>可微 $\Longrightarrow$ 連續</strong>，反過來不成立。</li>
+    <li><strong>分段函數只檢查「兩邊微分後代入相等」，卻忘了先檢查連續！</strong>例如 $f(x)=\begin{cases}x^2,&x \lt  1,\\ 2x+5,&x\ge 1\end{cases}$，左右兩段的導數在 $x=1$ 看似都是 $2$，但 $f(1^-)=1\ne 7=f(1^+)$，在 $x=1$ 根本斷開，完全不可微！<strong>正確步驟：先檢連續，再檢左右導數。</strong></li>
+    <li><strong>誤把對稱差商存在當成可微。</strong>已知 $f$ 在 $a$ 可微時，$\displaystyle\lim_{h\to 0}\frac{f(a+h)-f(a-h)}{2h}=f'(a)$ 沒錯；但反過來若只知道這個對稱極限存在，<strong>不能</strong>推得 $f'(a)$ 存在！反例：$f(x)=|x|$ 在 $a=0$ 時，$\dfrac{|h|-|-h|}{2h}=\dfrac{0}{2h}=0\to 0$，但 $f'(0)$ 根本不存在。</li>
+  </ul>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、基本微分公式與多項式函數的微分</h2>
+
+<p>如果每次求導數都要寫 $\displaystyle\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}$ 並展開括號，那求 $f(x)=3x^{10}-5x^7+2x^3-9$ 的導函數簡直是一場災難！好消息是：導數遵守非常漂亮的運算規則。只要把最基本的「積木」——常數函數與冪函數 $x^n$——的導數找出來，再配合加減與係數倍的線性性質，所有多項式就能在幾秒內瞬間微分。</p>
+
+<div class="box thm">
+  <span class="label">定理　基本微分公式與線性性質</span>
+  <p>設 $c$ 為常數，函數 $f, g$ 皆可微：</p>
+  <ol>
+    <li><strong>常數法則</strong>：$\dfrac{d}{dx}(c)=0$。（水平線的斜率處處為 $0$。）</li>
+    <li><strong>冪次法則（Power Rule）</strong>：對任意正整數 $n$，
+      $$\frac{d}{dx}(x^n)=nx^{n-1}.$$
+      <strong>推廣冪次法則：</strong>事實上，對任意實數 $r$（包含負整數與有理分數，只要兩邊有定義），公式仍然成立：
+      $$\frac{d}{dx}(x^r)=rx^{r-1}.$$
+      特別常用的特例：$(x)'=1$、$\left(\dfrac{1}{x}\right)'=(x^{-1})'=-x^{-2}=-\dfrac{1}{x^2}$、$(\sqrt{x})'=(x^{1/2})'=\dfrac{1}{2}x^{-1/2}=\dfrac{1}{2\sqrt{x}}$。
+    </li>
+    <li><strong>常數倍法則</strong>：$\dfrac{d}{dx}\bigl[c\,f(x)\bigr]=c\,f'(x)$。（常數係數可以直接提出微分外。）</li>
+    <li><strong>和差法則</strong>：$\dfrac{d}{dx}\bigl[f(x)\pm g(x)\bigr]=f'(x)\pm g'(x)$。（逐項各自微分再加減。）</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">推導　為什麼 $(x^n)'=nx^{n-1}$？以及為什麼可以逐項微分？</span>
+  <p><strong>1. 常數法則：</strong>設 $f(x)=c$，則 $f'(x)=\displaystyle\lim_{h\to 0}\frac{c-c}{h}=\lim_{h\to 0}0=0$。</p>
+  <p><strong>2. 冪次法則（正整數 $n$，用二項式定理證明）：</strong></p>
+  <p>將 $(x+h)^n$ 依高一學過的二項式定理展開：</p>
+  $$(x+h)^n=x^n+C^n_1 x^{n-1}h+C^n_2 x^{n-2}h^2+\dots+C^n_n h^n.$$
+  <p>減去 $x^n$ 後，剩下的每一項至少都有一個 $h$；除以 $h$ 約分得：</p>
+  $$\frac{(x+h)^n-x^n}{h}=C^n_1 x^{n-1}+C^n_2 x^{n-2}h+\dots+h^{n-1}.$$
+  <p>取 $h\to 0$，從第二項起每一項都還乘著 $h$ 的正整數次方，極限全部變成 $0$！唯一存活下來的是第一項 $C^n_1 x^{n-1}=nx^{n-1}$。所以 $(x^n)'=nx^{n-1}$！</p>
+  <p>（另一種等價看法：用因式分解 $\dfrac{x^n-a^n}{x-a}=x^{n-1}+x^{n-2}a+\dots+a^{n-1}$，當 $x\to a$ 時共有 $n$ 個 $a^{n-1}$ 相加，同樣立刻得到 $na^{n-1}$！）</p>
+  <p><strong>3. 係數倍與和差法則：</strong>以加法為例，</p>
+  $$\begin{aligned}
+  \bigl[f(x)+g(x)\bigr]'&=\lim_{h\to 0}\frac{\bigl[f(x+h)+g(x+h)\bigr]-\bigl[f(x)+g(x)\bigr]}{h}\\
+  &=\lim_{h\to 0}\left[\frac{f(x+h)-f(x)}{h}+\frac{g(x+h)-g(x)}{h}\right]=f'(x)+g'(x).
+  \end{aligned}$$
+  <p>係數倍法則同理，因為常數 $c$ 可以直接提出極限外。至於負整數與分數次冪的證明，我們會在後面兩節用商律與連鎖律親自補齊！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（基本：多項式與冪次改寫微分）</span>
+  求下列各函數的導函數：
+  <br>(1) $f(x)=3x^5-4x^3+7x^2-9x+12$
+  <br>(2) $g(x)=2\sqrt{x}-\dfrac{3}{x^2}+\dfrac{5}{\sqrt[3]{x}}$（$x\gt 0$）
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>(1) 是標準多項式，直接逐項套用冪次法則「指數搬下來乘係數，指數減 $1$」；(2) 含有根號與分母裡的 $x$，先全部改寫成 $c\cdot x^r$ 的指數形式，就能直接套用推廣冪次法則！<br>
+    <strong>(1)</strong>
+    $$\begin{aligned}
+    f'(x)&=3(5x^4)-4(3x^2)+7(2x)-9(1)+0\\
+    &=15x^4-12x^2+14x-9.
+    \end{aligned}$$
+    <strong>(2)</strong> 先改寫為冪次形式：$g(x)=2x^{1/2}-3x^{-2}+5x^{-1/3}$。再逐項微分：
+    $$\begin{aligned}
+    g'(x)&=2\cdot\frac{1}{2}x^{\frac{1}{2}-1}-3\cdot(-2)x^{-2-1}+5\cdot\left(-\frac{1}{3}\right)x^{-\frac{1}{3}-1}\\
+    &=x^{-1/2}+6x^{-3}-\frac{5}{3}x^{-4/3}\\
+    &=\frac{1}{\sqrt{x}}+\frac{6}{x^3}-\frac{5}{3x\sqrt[3]{x}}.
+    \end{aligned}$$
+    <strong>提醒：</strong>負指數減 $1$ 時特別小心！$-2-1=-3$，不要誤算成 $-1$；$-\dfrac{1}{3}-1=-\dfrac{4}{3}$，不要誤算成 $-\dfrac{2}{3}$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（進階：先拆項化簡與切線斜率反求切點）</span>
+  <br>(1) 求函數 $f(x)=\dfrac{2x^3-5x^2+4x}{x^2}$（$x\ne 0$）的導函數。
+  <br>(2) 在曲線 $y=x^3-6x^2+9x+1$ 上，哪些點的切線為水平線？又有哪些點的切線與直線 $y=9x-5$ 平行？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>(1) 分母只有單項 $x^2$，不必急著用除法公式，先「分項除以 $x^2$」變成冪次和差最省力！(2) 「切線為水平線」代表切線斜率 $y'=0$；「與 $y=9x-5$ 平行」代表切線斜率 $y'=9$，解方程式求出 $x$ 後，記得代回原曲線算 $y$ 坐標。<br>
+    <strong>(1)</strong> 先化簡：
+    $$f(x)=\frac{2x^3}{x^2}-\frac{5x^2}{x^2}+\frac{4x}{x^2}=2x-5+4x^{-1}.$$
+    逐項微分：
+    $$f'(x)=2-0+4(-1)x^{-2}=2-\frac{4}{x^2}.$$
+    <strong>(2)</strong> 先求導函數：
+    $$y'=3x^2-12x+9=3(x^2-4x+3)=3(x-1)(x-3).$$
+    <ul>
+      <li><strong>水平切線（$y'=0$）</strong>：$3(x-1)(x-3)=0\implies x=1$ 或 $x=3$。<br>
+      當 $x=1$ 時，$y=1-6+9+1=5$；當 $x=3$ 時，$y=27-54+27+1=1$。<br>
+      故切線為水平線的點為 $(1,5)$ 與 $(3,1)$。</li>
+      <li><strong>與 $y=9x-5$ 平行（$y'=9$）</strong>：$3x^2-12x+9=9\implies 3x^2-12x=0\implies 3x(x-4)=0\implies x=0$ 或 $x=4$。<br>
+      當 $x=0$ 時，$y=1$；當 $x=4$ 時，$y=64-96+36+1=5$。<br>
+      故切線斜率為 $9$ 的點為 $(0,1)$ 與 $(4,5)$。</li>
+    </ul>
+    （順便檢查這兩點都不在直線 $y=9x-5$ 上，所以這兩條切線確實與 $y=9x-5$ 平行而非重合！）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（進階：由函數值與導數條件反求多項式）</span>
+  已知三次多項式 $f(x)=ax^3+bx^2+cx+d$ 滿足 $f(0)=1$、$f'(0)=-2$、$f(1)=3$、$f'(1)=4$，求 $f(x)$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>四個未知係數 $a,b,c,d$，題目剛好給了四個條件！先寫出 $f'(x)$ 的通式，而且先代 $x=0$ 的條件可以直接秒解 $c$ 和 $d$。<br>
+    由 $f(x)=ax^3+bx^2+cx+d$，逐項微分得：
+    $$f'(x)=3ax^2+2bx+c.$$
+    依序代入四個條件：<br>
+    ① $f(0)=d=1$。<br>
+    ② $f'(0)=c=-2$。<br>
+    ③ $f(1)=a+b+c+d=3 \implies a+b-2+1=3 \implies a+b=4$。<br>
+    ④ $f'(1)=3a+2b+c=4 \implies 3a+2b-2=4 \implies 3a+2b=6$。<br>
+    解聯立方程式 $\begin{cases}a+b=4,\\ 3a+2b=6\end{cases}$：將第一式乘以 $2$ 得 $2a+2b=8$，兩式相減得 $a=-2$，代回得 $b=6$。<br>
+    所以 $f(x)=-2x^3+6x^2-2x+1$。<br>
+    <strong>驗算：</strong>$f(1)=-2+6-2+1=3$；$f'(x)=-6x^2+12x-2$，$f'(1)=-6+12-2=4$，全部吻合！
+  </div></details>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、乘積律與商律（乘法與除法的微分）</h2>
+
+<p>上一節我們看到「加減的微分等於微分的加減」：$(f\pm g)'=f'\pm g'$。很多人會自然猜測：那乘法的微分是不是 $(f\cdot g)'=f'\cdot g'$ 呢？</p>
+<p>馬上用一個最簡單的例子做實驗！取 $f(x)=x^2$、$g(x)=x^3$。它們的乘積是 $h(x)=x^2\cdot x^3=x^5$，所以真正的導數是</p>
+$$h'(x)=5x^4.$$
+<p>但如果你直接把兩個導數相乘，會得到 $f'(x)g'(x)=(2x)(3x^2)=6x^3$——跟 $5x^4$ 差了十萬八千里！這告訴我們一個必須刻在腦海裡的鐵律：<strong>乘積的導數 $\ne$ 導數的乘積；商的導數 $\ne$ 導數的商！</strong></p>
+
+<p>那乘積的變化率到底該怎麼算？想像一個長方形，寬是 $f(x)$、高是 $g(x)$，面積就是乘積 $A(x)=f(x)g(x)$。當 $x$ 增加極小量 $\Delta x$ 時，寬變成 $f(x)+\Delta f$、高變成 $g(x)+\Delta g$。從下圖可以一眼看出，面積的總增加量 $\Delta A$ 分成三塊：</p>
+$$\Delta A = g(x)\Delta f + f(x)\Delta g + \Delta f\cdot\Delta g.$$
+<p>兩邊同除以 $\Delta x$ 再讓 $\Delta x\to 0$：前兩塊變成 $f'(x)g(x)+f(x)g'(x)$，而右上角那一小塊 $\dfrac{\Delta f}{\Delta x}\cdot\Delta g \to f'(x)\cdot 0=0$ 徹底消失！這就是<strong>乘積律</strong>的幾何真相。</p>
+
+<svg width="590" height="290" viewBox="0 0 590 290" role="img" aria-label="乘積律的面積幾何示意圖：原長方形寬 f(x)、高 g(x)，當寬增加 Δf、高增加 Δg 時，新增面積由上長條 f(x)·Δg、右長條 g(x)·Δf 與右上極小角 Δf·Δg 組成">
+  <!-- 頂部新增長條 f(x)·Δg -->
+  <rect x="75" y="40" width="250" height="52" fill="#fcf8e6" stroke="#b45309" stroke-width="1.5"/>
+  <text x="200" y="71" font-size="14" font-weight="700" text-anchor="middle" fill="#92400e">f(x) · Δg</text>
+  <!-- 右側新增長條 g(x)·Δf -->
+  <rect x="325" y="92" width="92" height="150" fill="#eef7f4" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="371" y="172" font-size="14" font-weight="700" text-anchor="middle" fill="#0f766e">g(x) · Δf</text>
+  <!-- 右上極小角 Δf·Δg -->
+  <rect x="325" y="40" width="92" height="52" fill="#fdf1ec" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="371" y="71" font-size="13" font-weight="700" text-anchor="middle" fill="#c0392b">Δf · Δg</text>
+  <!-- 原始長方形 f(x)·g(x) -->
+  <rect x="75" y="92" width="250" height="150" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="2"/>
+  <text x="200" y="164" font-size="15" font-weight="700" text-anchor="middle" fill="#2f5d8a">原面積</text>
+  <text x="200" y="186" font-size="15" font-weight="700" text-anchor="middle" fill="#2f5d8a">f(x) · g(x)</text>
+  <!-- 邊長標記 -->
+  <text x="200" y="266" font-size="14" text-anchor="middle" fill="#1f2933">f(x)</text>
+  <text x="371" y="266" font-size="14" text-anchor="middle" fill="#0f766e">Δf</text>
+  <text x="62" y="172" font-size="14" text-anchor="end" fill="#1f2933">g(x)</text>
+  <text x="62" y="71" font-size="14" text-anchor="end" fill="#92400e">Δg</text>
+  <!-- 右上角註解 -->
+  <line x1="422" y1="64" x2="444" y2="64" stroke="#c0392b" stroke-width="1.4"/>
+  <text x="450" y="59" font-size="13" font-weight="700" fill="#c0392b">極小角 Δf·Δg</text>
+  <text x="450" y="78" font-size="12" fill="#5f6b7a">除以 Δx 取極限 → 0</text>
+</svg>
+
+<div class="box thm">
+  <span class="label">定理　乘積律（Product Rule）與商律（Quotient Rule）</span>
+  <p>設函數 $f, g$ 皆可微：</p>
+  <ol>
+    <li><strong>乘積律</strong>：
+      $$\bigl[f(x)g(x)\bigr]'=f'(x)g(x)+f(x)g'(x).$$
+      <br>口訣：<strong>「前微後不微 $+$ 前不微後微」</strong>。
+      <br>推廣到三個函數相乘（每次輪流微分一個）：
+      $$\bigl[f(x)g(x)h(x)\bigr]'=f'(x)g(x)h(x)+f(x)g'(x)h(x)+f(x)g(x)h'(x).$$
+    </li>
+    <li><strong>商律</strong>（當 $g(x)\ne 0$）：
+      $$\left[\frac{f(x)}{g(x)}\right]'=\frac{f'(x)g(x)-f(x)g'(x)}{\bigl[g(x)\bigr]^2}.$$
+      <br>口訣：<strong>「分母平方放下面；分子是上微下不微，減去上不微下微」</strong>。
+    </li>
+  </ol>
+  <p><strong>立即推論（負整數的冪次法則）：</strong>對任意正整數 $n$，將 $x^{-n}$ 寫成 $\dfrac{1}{x^n}$ 並套用商律：</p>
+  $$(x^{-n})'=\left(\frac{1}{x^n}\right)'=\frac{0\cdot x^n-1\cdot nx^{n-1}}{(x^n)^2}=\frac{-nx^{n-1}}{x^{2n}}=-nx^{-n-1}.$$
+  <p>這就正式證明了上一節提過的負整數冪次公式！</p>
+</div>
+
+<div class="box why">
+  <span class="label">推導　乘積律與商律的嚴格證明</span>
+  <p><strong>1. 乘積律證明（關鍵技巧：在分子減一項、再加同一項）：</strong></p>
+  $$\begin{aligned}
+  \bigl[f(x)g(x)\bigr]'&=\lim_{h\to 0}\frac{f(x+h)g(x+h)-f(x)g(x)}{h}\\
+  &=\lim_{h\to 0}\frac{f(x+h)g(x+h)-f(x)g(x+h)+f(x)g(x+h)-f(x)g(x)}{h}\\
+  &=\lim_{h\to 0}\left[\frac{f(x+h)-f(x)}{h}\cdot g(x+h)+f(x)\cdot\frac{g(x+h)-g(x)}{h}\right].
+  \end{aligned}$$
+  <p>當 $h\to 0$ 時：兩個差商分別趨近 $f'(x)$ 與 $g'(x)$；而且<strong>因為 $g$ 可微必連續</strong>（第二節定理！），所以 $\displaystyle\lim_{h\to 0}g(x+h)=g(x)$！代入即得：</p>
+  $$\bigl[f(x)g(x)\bigr]'=f'(x)g(x)+f(x)g'(x).$$
+  <p><strong>2. 商律證明（先證倒數，再套乘積律）：</strong></p>
+  <p>先算 $\dfrac{1}{g(x)}$ 的導數（通分並再次使用 $g$ 的連續性 $\lim_{h\to 0}g(x+h)=g(x)$）：</p>
+  $$\left(\frac{1}{g(x)}\right)'=\lim_{h\to 0}\frac{\dfrac{1}{g(x+h)}-\dfrac{1}{g(x)}}{h}=\lim_{h\to 0}\frac{-\bigl[g(x+h)-g(x)\bigr]}{h\cdot g(x+h)g(x)}=\frac{-g'(x)}{\bigl[g(x)\bigr]^2}.$$
+  <p>再把 $\dfrac{f(x)}{g(x)}$ 看成 $f(x)\cdot\dfrac{1}{g(x)}$，直接套用乘積律：</p>
+  $$\left[\frac{f(x)}{g(x)}\right]'=f'(x)\cdot\frac{1}{g(x)}+f(x)\cdot\frac{-g'(x)}{\bigl[g(x)\bigr]^2}=\frac{f'(x)g(x)-f(x)g'(x)}{\bigl[g(x)\bigr]^2}.$$
+  <p>你看，商律其實不需要另外死背湊項技巧，它就是「倒數法則 $+$ 乘積律」的自然結果！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（基本：乘積律的運用與多項連乘秒算）</span>
+  <br>(1) 求 $f(x)=(2x^2-3x+1)(x^3+4)$ 的導函數 $f'(x)$。
+  <br>(2) 設 $g(x)=(x-1)(x-2)(x-3)$，不展開多項式，直接求 $g'(2)$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>(1) 直接套用「前微後不微 $+$ 前不微後微」再整理；(2) 若問的是三個因式連乘在某個<strong>零點</strong>的導數，用三項乘積律後，只要沒被微掉的那個 $(x-2)$ 還在，代入 $x=2$ 整項就會直接歸零，瞬間秒殺！<br>
+    <strong>(1)</strong>
+    $$\begin{aligned}
+    f'(x)&=(2x^2-3x+1)'(x^3+4)+(2x^2-3x+1)(x^3+4)'\\
+    &=(4x-3)(x^3+4)+(2x^2-3x+1)(3x^2)\\
+    &=(4x^4-3x^3+16x-12)+(6x^4-9x^3+3x^2)\\
+    &=10x^4-12x^3+3x^2+16x-12.
+    \end{aligned}$$
+    （你也可以先展開 $f(x)=2x^5-3x^4+x^3+8x^2-12x+4$ 再微分，答案完全一致！）<br>
+    <strong>(2)</strong> 由三項乘積律：
+    $$g'(x)=1\cdot(x-2)(x-3)+(x-1)\cdot 1\cdot(x-3)+(x-1)(x-2)\cdot 1.$$
+    代入 $x=2$，第一項與第三項都含因式 $(2-2)=0$，只剩中間那一項：
+    $$g'(2)=0+(2-1)(2-3)+0=1\cdot(-1)=-1.$$
+    <strong>技巧收穫：</strong>如果 $g(x)=(x-a)Q(x)$，由乘積律 $g'(x)=Q(x)+(x-a)Q'(x)$，代入 $x=a$ 立刻得 $g'(a)=Q(a)$——也就是「遮掉 $(x-a)$ 後把 $x=a$ 代入剩下的部分」！下次看到 $(x-1)(x-2)\cdots(x-10)$ 求 $g'(2)$ 也能一秒寫出答案！
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（基本：商律的標準計算）</span>
+  求下列各函數的導函數：
+  <br>(1) $f(x)=\dfrac{3x-2}{x^2+1}$
+  <br>(2) $g(x)=\dfrac{x^2+x}{2x-1}$（$x\ne\dfrac{1}{2}$）
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>分子分母都是多項式且無法直接約分拆項，標準套用商律 $\dfrac{\text{上微下不微}-\text{上不微下微}}{\text{下}^2}$。特別注意減號後面的乘積要加括號，免得漏變號！<br>
+    <strong>(1)</strong>
+    $$\begin{aligned}
+    f'(x)&=\frac{(3x-2)'(x^2+1)-(3x-2)(x^2+1)'}{(x^2+1)^2}\\
+    &=\frac{3(x^2+1)-(3x-2)(2x)}{(x^2+1)^2}\\
+    &=\frac{(3x^2+3)-(6x^2-4x)}{(x^2+1)^2}\\
+    &=\frac{-3x^2+4x+3}{(x^2+1)^2}.
+    \end{aligned}$$
+    <strong>(2)</strong>
+    $$\begin{aligned}
+    g'(x)&=\frac{(x^2+x)'(2x-1)-(x^2+x)(2x-1)'}{(2x-1)^2}\\
+    &=\frac{(2x+1)(2x-1)-(x^2+x)\cdot 2}{(2x-1)^2}\\
+    &=\frac{(4x^2-1)-(2x^2+2x)}{(2x-1)^2}\\
+    &=\frac{2x^2-2x-1}{(2x-1)^2}.
+    \end{aligned}$$
+    （習慣提醒：商律的分母保留平方形式 $(2x-1)^2$ 即可，通常<strong>不需要</strong>把分母展開，因為下一課判斷 $g'(x)$ 正負號時，分母平方恆正一目了然！）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（進階：抽象函數的乘積律與商律綜合應用）</span>
+  已知函數 $f, g$ 在 $x=2$ 皆可微，且 $f(2)=3$、$f'(2)=-1$、$g(2)=-4$、$g'(2)=5$，求：
+  <br>(1) $(fg)'(2)$
+  <br>(2) $\left(\dfrac{f}{g}\right)'(2)$
+  <br>(3) 設 $h(x)=\dfrac{x^2 f(x)}{g(x)+6}$，求 $h'(2)$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>題目不給 $f(x)$ 和 $g(x)$ 的具體公式，只給在 $x=2$ 的值與導數，這就是要考你是否真正掌握微分法則的結構。先把法則寫出來，再統一把 $x=2$ 的數值代入！<br>
+    <strong>(1)</strong> 由乘積律：
+    $$(fg)'(2)=f'(2)g(2)+f(2)g'(2)=(-1)(-4)+3(5)=4+15=19.$$
+    <strong>(2)</strong> 由商律：
+    $$\left(\frac{f}{g}\right)'(2)=\frac{f'(2)g(2)-f(2)g'(2)}{\bigl[g(2)\bigr]^2}=\frac{(-1)(-4)-3(5)}{(-4)^2}=\frac{4-15}{16}=-\frac{11}{16}.$$
+    <strong>(3)</strong> $h(x)$ 的分子是乘積 $u(x)=x^2 f(x)$，分母是 $v(x)=g(x)+6$。先分別算出 $u(2), u'(2)$ 與 $v(2), v'(2)$，拆成兩小步才不會亂：<br>
+    <ul>
+      <li>分子：$u(2)=2^2 f(2)=4\times 3=12$；由乘積律 $u'(x)=2x f(x)+x^2 f'(x)$，故
+        $$u'(2)=2(2)f(2)+2^2 f'(2)=4(3)+4(-1)=12-4=8.$$
+      </li>
+      <li>分母：$v(2)=g(2)+6=-4+6=2$；$v'(x)=g'(x)$，故 $v'(2)=g'(2)=5$。</li>
+    </ul>
+    再對 $h(x)=\dfrac{u(x)}{v(x)}$ 套用商律：
+    $$h'(2)=\frac{u'(2)v(2)-u(2)v'(2)}{\bigl[v(2)\bigr]^2}=\frac{8(2)-12(5)}{2^2}=\frac{16-60}{4}=\frac{-44}{4}=-11.$$
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　多項式的重根判別法與高次多項式餘式秒殺技</span>
+  <p>高一學過「餘式定理」與「因式定理」：多項式 $f(x)$ 能被 $(x-a)$ 整除 $\iff f(a)=0$。那如果要判斷 $f(x)$ 能不能被 $(x-a)^2$ 整除（即 $a$ 為至少二重根），或是求 $f(x)$ 除以 $(x-a)^2$ 的餘式，有了乘積律之後，威力立刻倍增！</p>
+  <p><strong>定理：</strong>多項式 $f(x)$ 能被 $(x-a)^2$ 整除 $\iff f(a)=0$ 且 $f'(a)=0$。</p>
+  <p><strong>證明想法：</strong>將 $f(x)$ 除以 $(x-a)^2$ 寫成除法原理 $f(x)=(x-a)^2 Q(x)+px+q$。兩邊微分（用乘積律，且 $((x-a)^2)'=(x^2-2ax+a^2)'=2(x-a)$）：</p>
+  $$f'(x)=2(x-a)Q(x)+(x-a)^2 Q'(x)+p.$$
+  <p>代入 $x=a$，含 $(x-a)$ 的項全部消失，立刻得到 $f'(a)=p$ 與 $f(a)=pa+q$！特別地，整除即餘式 $px+q\equiv 0$，這就等價於 $p=0$ 且 $pa+q=0$，也就是 $f'(a)=0$ 且 $f(a)=0$。</p>
+  <p><strong>實戰例題：</strong>求多項式 $P(x)=x^{10}+2x^3-1$ 除以 $(x-1)^2$ 的餘式。</p>
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>設餘式為一次式 $ax+b$（因除式是二次式），由除法原理寫出恆等式，代 $x=1$ 得一式，兩邊微分後再代 $x=1$ 得第二式！<br>
+    設 $P(x)=x^{10}+2x^3-1=(x-1)^2 Q(x)+ax+b$。<br>
+    ① 代入 $x=1$：
+    $$P(1)=1^{10}+2(1)^3-1=2=a+b.$$
+    ② 兩邊對 $x$ 微分：
+    $$P'(x)=10x^9+6x^2=2(x-1)Q(x)+(x-1)^2 Q'(x)+a.$$
+    代入 $x=1$：
+    $$P'(1)=10(1)^9+6(1)^2=16=a.$$
+    ③ 將 $a=16$ 代回 $a+b=2$，得 $b=2-16=-14$。<br>
+    故餘式為 $16x-14$。<br>
+    （比起高一要用二項式把 $x=(x-1)+1$ 展開十次方，微分解法只要三行就搞定！）
+  </div></details>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、合成函數與連鎖律（Chain Rule）</h2>
+
+<p>到目前為止，我們會微分 $x^5$、也會微分 $2x+1$，但碰到把它們「套在一起」的<strong>合成函數</strong></p>
+$$h(x)=(2x+1)^5\qquad\text{或}\qquad k(x)=\sqrt{x^2+4x+5}$$
+<p>該怎麼辦？$h(x)=(2x+1)^5$ 硬展開太累，$k(x)=\sqrt{x^2+4x+5}$ 更是根本展不開！</p>
+
+<p>先拿簡單一點的 $y=(3x+1)^2$ 找規律。展開得 $y=9x^2+6x+1$，微分得：</p>
+$$y'=18x+6=2(3x+1)\cdot 3.$$
+<p>仔細看右邊：$2(3x+1)$ 就像是把括號 $(3x+1)$ 當成一個大變數 $u$，對 $u^2$ 微分得到 $2u$；但最後<strong>還多乘了一個 $3$</strong>——那剛好是括號裡 $u=3x+1$ 的導數 $u'=3$！</p>
+
+<p>為什麼會多乘一個內層導數？想像一個兩段式的傳動齒輪（或匯率換算）：</p>
+<ul>
+  <li>第一關 $u=g(x)$：輸入 $x$ 每變動一點點 $\Delta x$，中繼變數 $u$ 的變動大約是它的 $g'(x)$ 倍，即 $\Delta u\approx g'(x)\,\Delta x$。</li>
+  <li>第二關 $y=f(u)$：中繼變數 $u$ 每變動一點點 $\Delta u$，輸出 $y$ 的變動大約是它的 $f'(u)$ 倍，即 $\Delta y\approx f'(u)\,\Delta u$。</li>
+</ul>
+<p>兩關串接起來，$\Delta y \approx f'(u)\cdot g'(x)\,\Delta x$，總放大倍率當然就是<strong>兩關變化率相乘</strong>！</p>
+
+<svg width="640" height="180" viewBox="0 0 640 180" role="img" aria-label="連鎖律變化率傳遞示意圖：輸入 x 經由 g 對應到中繼變數 u=g(x)，變化率放大 g′(x) 倍；再經由 f 對應到輸出 y=f(u)，變化率放大 f′(u) 倍；總變化率 dy/dx 等於 f′(g(x)) 乘以 g′(x)">
+  <defs>
+    <marker id="d4-arr" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8,4.5 L0,8 Z" fill="#2f5d8a"/>
+    </marker>
+    <marker id="d4-red" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8,4.5 L0,8 Z" fill="#c0392b"/>
+    </marker>
+  </defs>
+  <!-- 三個節點方框 -->
+  <rect x="16" y="34" width="110" height="58" rx="10" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="2"/>
+  <text x="71" y="59" font-size="14" font-weight="700" text-anchor="middle" fill="#2f5d8a">輸入變數</text>
+  <text x="71" y="79" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2933">x</text>
+
+  <rect x="256" y="34" width="128" height="58" rx="10" fill="#fcf8e6" stroke="#b45309" stroke-width="2"/>
+  <text x="320" y="59" font-size="14" font-weight="700" text-anchor="middle" fill="#92400e">內層（中繼）</text>
+  <text x="320" y="79" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2933">u = g(x)</text>
+
+  <rect x="514" y="34" width="110" height="58" rx="10" fill="#eef7f4" stroke="#0f766e" stroke-width="2"/>
+  <text x="569" y="59" font-size="14" font-weight="700" text-anchor="middle" fill="#0f766e">外層（輸出）</text>
+  <text x="569" y="79" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2933">y = f(u)</text>
+
+  <!-- 箭頭 1：x -> u -->
+  <line x1="128" y1="63" x2="250" y2="63" stroke="#2f5d8a" stroke-width="2" marker-end="url(#d4-arr)"/>
+  <text x="189" y="49" font-size="13" font-weight="700" text-anchor="middle" fill="#2f5d8a">函數 g</text>
+  <text x="189" y="84" font-size="12" text-anchor="middle" fill="#5f6b7a">du/dx = g′(x)</text>
+
+  <!-- 箭頭 2：u -> y -->
+  <line x1="386" y1="63" x2="508" y2="63" stroke="#2f5d8a" stroke-width="2" marker-end="url(#d4-arr)"/>
+  <text x="447" y="49" font-size="13" font-weight="700" text-anchor="middle" fill="#2f5d8a">函數 f</text>
+  <text x="447" y="84" font-size="12" text-anchor="middle" fill="#5f6b7a">dy/du = f′(u)</text>
+
+  <!-- 底部總傳遞箭頭 -->
+  <path d="M 71,96 L 71,134 L 569,134 L 569,100" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#d4-red)"/>
+  <text x="320" y="160" font-size="14" font-weight="700" text-anchor="middle" fill="#c0392b">總變化率：dy/dx = (dy/du) · (du/dx) = f′(g(x)) · g′(x)</text>
+</svg>
+
+<div class="box thm">
+  <span class="label">定理　連鎖律（Chain Rule）</span>
+  <p>若 $u=g(x)$ 在 $x$ 處可微，且 $y=f(u)$ 在 $u=g(x)$ 處可微，則合成函數 $y=f(g(x))$ 在 $x$ 處可微，且</p>
+  $$\bigl[f(g(x))\bigr]'=f'\bigl(g(x)\bigr)\cdot g'(x).$$
+  <p>用萊布尼茲記號寫起來特別好記：</p>
+  $$\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}.$$
+  <p>口訣：<strong>「由外往內剝洋蔥——先微外層（內層原封不動照抄），再乘上內層的導數！」</strong></p>
+  <p><strong>最常用的兩個特例（廣義冪次法則）：</strong></p>
+  <ul>
+    <li>$\Bigl(\bigl[g(x)\bigr]^r\Bigr)'=r\bigl[g(x)\bigr]^{r-1}\cdot g'(x)$（特別地，$\bigl((ax+b)^n\bigr)'=na(ax+b)^{n-1}$）。</li>
+    <li>$\Bigl(\sqrt{g(x)}\Bigr)'=\dfrac{g'(x)}{2\sqrt{g(x)}}$（$g(x)\gt 0$）。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼連鎖律是相乘？順便用它補證「分數次冪公式」！</span>
+  <p><strong>1. 連鎖律的推導直觀：</strong>當 $x$ 變動為 $x+h$ 時，令中繼變數的變化量為 $k=g(x+h)-g(x)$。因為 $g$ 可微必連續，當 $h\to 0$ 時必有 $k\to 0$。若在 $h$ 很小時 $k\ne 0$，就可以把差商拆成兩段相乘：</p>
+  $$\frac{f(g(x+h))-f(g(x))}{h}=\frac{f(g(x)+k)-f(g(x))}{k}\cdot\frac{g(x+h)-g(x)}{h}.$$
+  <p>取 $h\to 0$（同時 $k\to 0$），前者趨近 $f'(g(x))$、後者趨近 $g'(x)$，相乘即得 $f'(g(x))\cdot g'(x)$！（註：如果 $g$ 在 $x$ 附近不斷震盪使得 $k$ 偶爾等於 $0$，大學微積分會改定義輔助連續函數避開分母為 $0$，結論仍然完全成立。）</p>
+  <p><strong>2. 補證有理數冪次法則 $(x^{p/q})'=\dfrac{p}{q}x^{p/q-1}$：</strong></p>
+  <p>設 $y=x^{p/q}$（$p, q$ 為整數、$q\gt 0$，先假設 $y$ 可微且 $x\gt 0$），兩邊同取 $q$ 次方得 $y^q=x^p$。把左邊看成 $y(x)$ 的 $q$ 次方，兩邊同時對 $x$ 微分（左邊用連鎖律，右邊用整數冪次法則）：</p>
+  $$q\,y^{q-1}\cdot\frac{dy}{dx}=p\,x^{p-1}\quad\Longrightarrow\quad \frac{dy}{dx}=\frac{p\,x^{p-1}}{q\,y^{q-1}}=\frac{p\,x^{p-1}}{q\,(x^{p/q})^{q-1}}=\frac{p}{q}x^{(p-1)-(p-p/q)}=\frac{p}{q}x^{\frac{p}{q}-1}.$$
+  <p>這樣一來，正整數、負整數、分數（有理數）的冪次法則就全數打通了！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（基本：冪次與根號的連鎖律）</span>
+  求下列各函數的導函數：
+  <br>(1) $f(x)=(3x^2-5x+1)^4$
+  <br>(2) $g(x)=\sqrt{x^2+4x+5}$
+  <br>(3) $h(x)=\dfrac{1}{(2x-3)^3}$（$x\ne\dfrac{3}{2}$）
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先認清「外層是誰、內層是誰」。微外層時，把內層整個當成一個黑盒子照抄；最後別忘了乘上黑盒子裡面的導數！<br>
+    <strong>(1)</strong> 外層 $u^4$、內層 $u=3x^2-5x+1$：
+    $$f'(x)=4(3x^2-5x+1)^3\cdot(3x^2-5x+1)'=4(3x^2-5x+1)^3(6x-5).$$
+    <strong>(2)</strong> 改寫成 $g(x)=(x^2+4x+5)^{1/2}$（或直接套用 $(\sqrt{u})'=\dfrac{u'}{2\sqrt{u}}$）：
+    $$g'(x)=\frac{1}{2}(x^2+4x+5)^{-1/2}\cdot(2x+4)=\frac{2(x+2)}{2\sqrt{x^2+4x+5}}=\frac{x+2}{\sqrt{x^2+4x+5}}.$$
+    （注意 $x^2+4x+5=(x+2)^2+1\gt 0$ 恆正，對所有實數 $x$ 皆可微！）<br>
+    <strong>(3)</strong> 看到常數除以某個括號的次方，<strong>不要傻傻套商律</strong>！直接改寫成負指數 $h(x)=(2x-3)^{-3}$ 再用連鎖律，快三倍又不容易算錯：
+    $$h'(x)=-3(2x-3)^{-4}\cdot(2x-3)'=-3(2x-3)^{-4}\cdot 2=\frac{-6}{(2x-3)^4}.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（進階：連鎖律結合乘積律與商律，並因式分解化簡）</span>
+  求下列各函數的導函數，並化簡為因式分解形式：
+  <br>(1) $f(x)=x^2(2x-1)^4$
+  <br>(2) $g(x)=\left(\dfrac{x+1}{x-2}\right)^3$（$x\ne 2$）
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>遇到混合運算，先看「最外層的主結構」是乘積還是次方！
+    (1) 主結構是「$x^2$ 乘以 $(2x-1)^4$」，所以<strong>先用乘積律</strong>，微到 $(2x-1)^4$ 時再用連鎖律；最後記得提取公因式化簡（下一課求極值會天天用到這招！）。
+    (2) 主結構是「整個分式的三次方」，所以<strong>先用連鎖律</strong>微外層三次方，再對內層分式用商律！<br>
+    <strong>(1)</strong>
+    $$\begin{aligned}
+    f'(x)&=(x^2)'(2x-1)^4+x^2\bigl[(2x-1)^4\bigr]'\\
+    &=2x(2x-1)^4+x^2\cdot 4(2x-1)^3\cdot 2\\
+    &=2x(2x-1)^4+8x^2(2x-1)^3.
+    \end{aligned}$$
+    觀察兩項的公因式是 $2x(2x-1)^3$，提出來化簡：
+    $$f'(x)=2x(2x-1)^3\bigl[(2x-1)+4x\bigr]=2x(2x-1)^3(6x-1).$$
+    <strong>(2)</strong> 先微外層三次方，再乘內層商律：
+    $$\begin{aligned}
+    g'(x)&=3\left(\frac{x+1}{x-2}\right)^2\cdot\left(\frac{x+1}{x-2}\right)'\\
+    &=3\cdot\frac{(x+1)^2}{(x-2)^2}\cdot\frac{1\cdot(x-2)-(x+1)\cdot 1}{(x-2)^2}\\
+    &=3\cdot\frac{(x+1)^2}{(x-2)^2}\cdot\frac{-3}{(x-2)^2}=\frac{-9(x+1)^2}{(x-2)^4}.
+    \end{aligned}$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14（進階：多層剝洋蔥與抽象合成函數的連鎖律）</span>
+  <br>(1) 設 $f(x)=\sqrt{1+\sqrt{x^2+1}}$，求 $f'(\sqrt{3})$。
+  <br>(2) 設可微函數 $f, g$ 滿足 $g(1)=3$、$g'(1)=-2$、$f'(3)=4$，定義 $H(x)=f\bigl(g(x^2)\bigr)$，求 $H'(1)$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>兩題都是「三層洋蔥」！口訣不變：<strong>從最外層一路剝到最內層，每剝一層就乘上那一層的導數，未剝到的內層一律照抄</strong>。<br>
+    <strong>(1)</strong> 由外到內共三層：最外層 $\sqrt{\Box}$ $\to$ 中層 $1+\sqrt{\triangle}$ $\to$ 最內層 $x^2+1$。逐層微分：
+    $$\begin{aligned}
+    f'(x)&=\frac{1}{2\sqrt{1+\sqrt{x^2+1}}}\cdot\left(1+\sqrt{x^2+1}\right)'\\
+    &=\frac{1}{2\sqrt{1+\sqrt{x^2+1}}}\cdot\frac{1}{2\sqrt{x^2+1}}\cdot(x^2+1)'\\
+    &=\frac{1}{2\sqrt{1+\sqrt{x^2+1}}}\cdot\frac{2x}{2\sqrt{x^2+1}}=\frac{x}{2\sqrt{x^2+1}\sqrt{1+\sqrt{x^2+1}}}.
+    \end{aligned}$$
+    代入 $x=\sqrt{3}$（此時 $x^2+1=4$，$\sqrt{x^2+1}=2$，$\sqrt{1+2}=\sqrt{3}$）：
+    $$f'(\sqrt{3})=\frac{\sqrt{3}}{2\cdot 2\cdot\sqrt{3}}=\frac{1}{4}.$$
+    <strong>(2)</strong> 三層依序是 $f \to g \to x^2$：
+    $$H'(x)=f'\bigl(g(x^2)\bigr)\cdot g'(x^2)\cdot(x^2)'=f'\bigl(g(x^2)\bigr)\cdot g'(x^2)\cdot 2x.$$
+    代入 $x=1$（並注意要先查 $g(1)=3$，再代進 $f'$）：
+    $$H'(1)=f'\bigl(g(1)\bigr)\cdot g'(1)\cdot 2(1)=f'(3)\cdot(-2)\cdot 2=4\times(-2)\times 2=-16.$$
+    （小心不要把 $f'$ 裡面誤代成 $x=1$！外層 $f'$ 的代入值永遠是內層函數的輸出值 $g(1)=3$。）
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（微分法則篇）</span>
+  <ul>
+    <li><strong>把 $(fg)'$ 誤寫成 $f'g'$。</strong>前面用 $x^2\cdot x^3=x^5$ 驗證過這是錯的；乘法一定要用乘積律 $f'g+fg'$。</li>
+    <li><strong>商律分子順序寫反或漏掉分母平方。</strong>正確是 $\dfrac{f'g-fg'}{g^2}$，分子「先微上面」減「後微下面」；若是 $\dfrac{c}{g(x)}$（分子是常數），改寫成 $c\,[g(x)]^{-1}$ 用連鎖律更不易出錯。</li>
+    <li><strong>連鎖律最常犯的兩種錯：</strong>
+      ① <strong>漏乘內層導數</strong>：把 $\bigl((2x+1)^5\bigr)'$ 誤寫成 $5(2x+1)^4$（忘了 $\cdot 2$）。
+      ② <strong>把內外層同時在括號裡微分</strong>：把 $\bigl((2x+1)^5\bigr)'$ 誤寫成 $5(2)^4$！記住：微外層時，括號裡的 $(2x+1)$ 必須<strong>原封不動</strong>保留，內層導數是乘在最外面！</li>
+    <li><strong>混淆「常數倍」與「變數乘積」。</strong>求 $\bigl[5f(x)\bigr]'$ 時 $5$ 是常數可直接提出為 $5f'(x)$；但求 $\bigl[x\,f(x)\bigr]'$ 時 $x$ 是變數，絕不可直接寫成 $x\,f'(x)$，必須用乘積律得到 $f(x)+x\,f'(x)$！</li>
+  </ul>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、高階導數與直線運動</h2>
+
+<p>把函數 $y=f(x)$ 微分一次，會得到一個新的函數——導函數 $f'(x)$。既然 $f'(x)$ 本身也是函數，只要它還可微，我們當然可以把 $f'(x)$ <strong>再微分一次</strong>！這個動作有什麼實際意義呢？</p>
+<ul>
+  <li><strong>物理意義</strong>：質點的位置函數 $s(t)$ 微分一次是<strong>瞬時速度</strong> $v(t)=s'(t)$（位置變化有多快）；速度再微分一次就是<strong>瞬時加速度</strong> $a(t)=v'(t)=s''(t)$（速度變化有多快）。踩油門加速時 $a(t) \gt  0$，踩煞車減速時（向正方向行駛）$a(t) \lt  0$。</li>
+  <li><strong>幾何意義</strong>：一階導數 $f'(x)$ 是曲線每一點的切線斜率；二階導數 $f''(x)$ 就是「<strong>切線斜率的變化率</strong>」——當 $f''(x) \gt  0$，切線斜率越往右越大（曲線往上彎，即凹向上）；當 $f''(x) \lt  0$，切線斜率越往右越小（曲線往下彎，即凹向下）。這正是下一課〈微分的應用〉判斷凹向與反曲點的核心工具！</li>
+</ul>
+
+<div class="box def">
+  <span class="label">定義　高階導數（Higher-Order Derivatives）</span>
+  <p>對函數 $y=f(x)$ 連續反覆進行微分，依序得到各階導數：</p>
+  <ul>
+    <li><strong>一階導數</strong>：$f'(x)$、$y'$、$\dfrac{dy}{dx}$。</li>
+    <li><strong>二階導數</strong>：$f''(x)=\bigl(f'(x)\bigr)'$、$y''$、$\dfrac{d^2y}{dx^2}=\dfrac{d}{dx}\left(\dfrac{dy}{dx}\right)$。</li>
+    <li><strong>三階導數</strong>：$f'''(x)=\bigl(f''(x)\bigr)'$、$y'''$、$\dfrac{d^3y}{dx^3}$。</li>
+    <li><strong>$n$ 階導數</strong>（$n\ge 4$）：$f^{(n)}(x)$、$y^{(n)}$、$\dfrac{d^ny}{dx^n}$。</li>
+  </ul>
+  <p><strong>記號提醒：</strong>從四階開始必須加上小括號寫成 $f^{(4)}(x)$，才不會跟函數的四次方 $f^4(x)=\bigl[f(x)\bigr]^4$ 搞混；而萊布尼茲記號 $\dfrac{d^2y}{dx^2}$ 讀作「$d$ 平方 $y$ 除 $dx$ 平方」，注意分子的 $2$ 在 $d$ 上面、分母的 $2$ 在 $x$ 上面！</p>
+</div>
+
+<div class="box why">
+  <span class="label">觀察　多項式的高階導數為什麼終會「歸零」，而分式卻不會？</span>
+  <p>設 $f(x)=a_nx^n+a_{n-1}x^{n-1}+\dots+a_1x+a_0$ 為 $n$ 次多項式（$a_n\ne 0$）。每微分一次，每一項的次數都降 $1$，常數項直接消失：</p>
+  <ul>
+    <li>微分 $1$ 次：首項變成 $n\,a_n x^{n-1}$（$n-1$ 次多項式）。</li>
+    <li>微分 $2$ 次：首項變成 $n(n-1)\,a_n x^{n-2}$（$n-2$ 次多項式）。</li>
+    <li>微分 $n$ 次：次數一路降到 $0$，剩下一個常數
+      $$f^{(n)}(x)=n(n-1)(n-2)\cdots 2\cdot 1\cdot a_n = n!\,a_n.$$
+    </li>
+    <li>微分 $n+1$ 次以上：常數再微分變成 $0$，所以對所有 $k\gt n$，恆有 $f^{(k)}(x)=0$！</li>
+  </ul>
+  <p>相反地，像 $g(x)=x^{-1}=\dfrac{1}{x}$ 這種負次方函數，每次微分指數都減 $1$（$-1\to -2\to -3\to\cdots$），永遠不會碰到 $0$，所以它的高階導數會無窮無盡地延續下去，永遠不會歸零！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15（基本：高階導數計算與 $n$ 階導數規律）</span>
+  <br>(1) 設 $f(x)=2x^4-5x^3+3x^2-7x+1$，依序求 $f'(x)$、$f''(x)$、$f'''(x)$、$f^{(4)}(x)$ 與 $f^{(5)}(x)$。
+  <br>(2) 設 $g(x)=\dfrac{1}{1-x}$（$x\ne 1$），求 $g'(x)$、$g''(x)$、$g'''(x)$，並推測 $g^{(n)}(x)$ 的一般公式。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>(1) 是四次多項式，逐次套用冪次法則，預期到第 $4$ 階會變成常數 $4!\times 2=48$，第 $5$ 階歸零。(2) 把分式改寫成負指數 $(1-x)^{-1}$ 再反覆用連鎖律，觀察係數與指數的變化規律。<br>
+    <strong>(1)</strong>
+    $$\begin{aligned}
+    f'(x)&=8x^3-15x^2+6x-7,\\
+    f''(x)&=24x^2-30x+6,\\
+    f'''(x)&=48x-30,\\
+    f^{(4)}(x)&=48,\\
+    f^{(5)}(x)&=0.
+    \end{aligned}$$
+    （驗算：$4!\cdot a_4=24\times 2=48$，與上述觀察完全吻合！）<br>
+    <strong>(2)</strong> 寫成 $g(x)=(1-x)^{-1}$，每次微分會從指數搬下一個負號，同時內層 $(1-x)'=-1$ 又提供一個負號，<strong>兩個負號剛好負負得正</strong>！
+    $$\begin{aligned}
+    g'(x)&=(-1)(1-x)^{-2}\cdot(-1)=1\cdot(1-x)^{-2}=\frac{1!}{(1-x)^2},\\
+    g''(x)&=1\cdot(-2)(1-x)^{-3}\cdot(-1)=2\cdot(1-x)^{-3}=\frac{2!}{(1-x)^3},\\
+    g'''(x)&=2\cdot(-3)(1-x)^{-4}\cdot(-1)=6\cdot(1-x)^{-4}=\frac{3!}{(1-x)^4}.
+    \end{aligned}$$
+    規律非常清楚：分子是 $n!$，分母是 $(1-x)^{n+1}$，因此推測（亦可用數學歸納法嚴格證明）：
+    $$g^{(n)}(x)=\frac{n!}{(1-x)^{n+1}}\qquad(n=1,2,3,\dots).$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 16（進階：直線運動的位置、速度、加速度與總路程）</span>
+  一質點沿數線運動，在時間 $t$ 秒（$t\ge 0$）的位置坐標為 $s(t)=t^3-6t^2+9t+2$（單位：公尺）。
+  <br>(1) 求 $t$ 秒時的瞬時速度 $v(t)$ 與瞬時加速度 $a(t)$。
+  <br>(2) 質點在哪些時刻瞬間靜止（速度為 $0$）？此時質點的位置與加速度各是多少？
+  <br>(3) 求質點從 $t=0$ 到 $t=4$ 秒這段期間內的<strong>位移</strong>與<strong>總路程</strong>。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>$v(t)=s'(t)$、$a(t)=v'(t)=s''(t)$。求第 (3) 題時，千萬分清「位移」與「總路程」的差別：<strong>位移</strong>只看起點與終點 $s(4)-s(0)$；<strong>總路程</strong>必須先找出質點「折返」的時刻（即 $v(t)=0$ 且變號的點），分段取距離絕對值相加！<br>
+    <strong>(1)</strong>
+    $$v(t)=s'(t)=3t^2-12t+9=3(t-1)(t-3),$$
+    $$a(t)=v'(t)=6t-12.$$
+    <strong>(2)</strong> 令 $v(t)=0$，即 $3(t-1)(t-3)=0$，得 $t=1$ 秒與 $t=3$ 秒。<br>
+    <ul>
+      <li>$t=1$ 秒時：位置 $s(1)=1-6+9+2=6$（公尺）；加速度 $a(1)=6(1)-12=-6$（公尺／秒$^2$）。</li>
+      <li>$t=3$ 秒時：位置 $s(3)=27-54+27+2=2$（公尺）；加速度 $a(3)=6(3)-12=6$（公尺／秒$^2$）。</li>
+    </ul>
+    <strong>(3)</strong> 先算起點、折返點、終點的位置：
+    $$s(0)=2,\quad s(1)=6,\quad s(3)=2,\quad s(4)=64-96+36+2=6.$$
+    檢查速度正負號：$0\le t \lt  1$ 時 $v \gt  0$（向右走到 $6$）；$1 \lt  t \lt  3$ 時 $v \lt  0$（折返向左走到 $2$）；$3 \lt  t\le 4$ 時 $v \gt  0$（再折返向右走到 $6$）。<br>
+    <ul>
+      <li><strong>位移</strong>：$s(4)-s(0)=6-2=4$（公尺，向右 $4$ 公尺）。</li>
+      <li><strong>總路程</strong>：$|s(1)-s(0)|+|s(3)-s(1)|+|s(4)-s(3)|=|6-2|+|2-6|+|6-2|=4+4+4=12$（公尺）。</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　隱函數微分法（秒求圓與二次曲線的切線斜率）</span>
+  <p>在第 5 課〈二次曲線〉中，圓 $x^2+y^2=25$ 或橢圓 $\dfrac{x^2}{16}+\dfrac{y^2}{9}=1$ 的方程式把 $x$ 和 $y$ 混在一起，沒辦法寫成單一個函數 $y=f(x)$。這類由方程式 $F(x,y)=0$ 隱含定義的關係，如果要算切線斜率 $\dfrac{dy}{dx}$，完全不必費力把 $y$ 解出來——只要<strong>把 $y$ 想像成 $x$ 的函數 $y(x)$，方程式兩邊同時對 $x$ 微分</strong>，遇到 $y$ 的式子就套用連鎖律多乘一個 $\dfrac{dy}{dx}$！這種方法稱為<strong>隱函數微分法（Implicit Differentiation）</strong>。</p>
+  <p>例如對圓 $x^2+y^2=25$ 兩邊對 $x$ 微分：</p>
+  $$2x+2y\cdot\frac{dy}{dx}=0\quad\Longrightarrow\quad \frac{dy}{dx}=-\frac{x}{y}\qquad(y\ne 0).$$
+  <p>在點 $(3,4)$ 的切線斜率立刻就是 $-\dfrac{3}{4}$！（你看：半徑斜率是 $\dfrac{4}{3}$，兩斜率乘積為 $-1$，正好證明圓的切線垂直於半徑！）</p>
+  <p><strong>實戰例題：</strong>用隱函數微分法求橢圓 $\dfrac{x^2}{16}+\dfrac{y^2}{9}=1$ 在點 $P\left(2,\dfrac{3\sqrt{3}}{2}\right)$ 處的切線方程式，並與第 5 課的切線公式比較。</p>
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先驗證點 $P$ 在橢圓上：$\dfrac{4}{16}+\dfrac{27/4}{9}=\dfrac{1}{4}+\dfrac{3}{4}=1$ ✔。接著兩邊對 $x$ 微分，記得 $\dfrac{d}{dx}(y^2)=2y\dfrac{dy}{dx}$！<br>
+    ① 兩邊對 $x$ 微分：
+    $$\frac{2x}{16}+\frac{2y}{9}\cdot\frac{dy}{dx}=0\quad\Longrightarrow\quad \frac{x}{8}+\frac{2y}{9}\cdot\frac{dy}{dx}=0.$$
+    ② 解出 $\dfrac{dy}{dx}$：
+    $$\frac{dy}{dx}=-\frac{9x}{16y}.$$
+    ③ 代入切點 $x=2,\ y=\dfrac{3\sqrt{3}}{2}$ 得切線斜率：
+    $$m=\left.\frac{dy}{dx}\right|_{P}=-\frac{9\cdot 2}{16\cdot\dfrac{3\sqrt{3}}{2}}=-\frac{18}{24\sqrt{3}}=-\frac{3}{4\sqrt{3}}=-\frac{\sqrt{3}}{4}.$$
+    ④ 由點斜式寫出切線方程式：
+    $$y-\frac{3\sqrt{3}}{2}=-\frac{\sqrt{3}}{4}(x-2)\quad\Longrightarrow\quad y=-\frac{\sqrt{3}}{4}x+2\sqrt{3},$$
+    兩邊同乘 $4$ 移項整理得 $\sqrt{3}\,x+4y=8\sqrt{3}$。<br>
+    <strong>與第 5 課切線公式對照：</strong>把 $\left(2,\dfrac{3\sqrt{3}}{2}\right)$ 代入「代入一半」公式 $\dfrac{x_0 x}{16}+\dfrac{y_0 y}{9}=1$，得 $\dfrac{2x}{16}+\dfrac{\frac{3\sqrt{3}}{2}y}{9}=1 \implies \dfrac{x}{8}+\dfrac{\sqrt{3}}{6}y=1$，同乘 $8\sqrt{3}$ 得 $\sqrt{3}\,x+4y=8\sqrt{3}$，完全一致！以前要背的二次曲線切線公式，現在用隱函數微分都能自己推導出來了！
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　超越函數的導數速覽（三角、指數、對數函數）</span>
+  <p>108 課綱高中數甲在微積分單元以多項式、有理與根式函數為主；不過到了大學微積分、物理奧林匹亞或進階競賽，常會對三角函數、自然指數 $e^x$ 與自然對數 $\ln x$（以 $e\approx 2.71828$ 為底的對數）做微分。以下整理最核心的六條公式供超前視野參考（其中三角函數的角度一律採<strong>弳度制</strong>）：</p>
+  <table>
+    <tr><th>函數 $f(x)$</th><th>導函數 $f'(x)$</th><th>備註</th></tr>
+    <tr><td>$\sin x$</td><td>$\cos x$</td><td>可由 $\lim_{h\to 0}\dfrac{\sin h}{h}=1$ 與和角公式推導</td></tr>
+    <tr><td>$\cos x$</td><td>$-\sin x$</td><td>注意有負號</td></tr>
+    <tr><td>$\tan x$</td><td>$\sec^2 x=\dfrac{1}{\cos^2 x}$</td><td>由 $\dfrac{\sin x}{\cos x}$ 套用商律即得</td></tr>
+    <tr><td>$e^x$</td><td>$e^x$</td><td>自然指數的神奇性質：微分後還是自己！</td></tr>
+    <tr><td>$a^x$（$a\gt 0$）</td><td>$a^x\ln a$</td><td>寫成 $e^{x\ln a}$ 用連鎖律即得</td></tr>
+    <tr><td>$\ln x$（$x\gt 0$）</td><td>$\dfrac{1}{x}$</td><td>與 $e^x$ 互為反函數，斜率互為倒數</td></tr>
+  </table>
+  <p><strong>實戰例題：</strong>利用上表與本課學過的乘積律、連鎖律，求 $y=e^{2x}\sin(3x)$ 的導函數 $\dfrac{dy}{dx}$。</p>
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>主結構是兩函數相乘 $e^{2x}\cdot\sin(3x)$，先用乘積律；微分每一項時各用一次連鎖律！<br>
+    ① 先分別用連鎖律算出兩項的導數：
+    $$(e^{2x})'=e^{2x}\cdot(2x)'=2e^{2x},\qquad \bigl(\sin(3x)\bigr)'=\cos(3x)\cdot(3x)'=3\cos(3x).$$
+    ② 套用乘積律並提出公因式 $e^{2x}$：
+    $$\begin{aligned}
+    \frac{dy}{dx}&=(e^{2x})'\sin(3x)+e^{2x}\bigl(\sin(3x)\bigr)'\\
+    &=2e^{2x}\sin(3x)+3e^{2x}\cos(3x)\\
+    &=e^{2x}\bigl(2\sin(3x)+3\cos(3x)\bigr).
+    \end{aligned}$$
+    （你會發現：不管多陌生的函數，只要查到基本導數表，乘積律、商律與連鎖律的運算邏輯跟多項式完全一模一樣！）
+  </div></details>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、隨堂練習</h2>
+<ol class="practice">
+  <li>用導數的定義求 $f(x)=2x^2+5x$ 的導函數 $f'(x)$。<div class="answer-space"></div></li>
+  <li>已知函數 $f$ 在 $x=3$ 可微，且 $f'(3)=-4$，求 $\displaystyle\lim_{h\to 0}\frac{f(3+2h)-f(3)}{h}$。<div class="answer-space"></div></li>
+  <li>設 $f(x)=\begin{cases}x^2+1, & x \lt  2,\\ ax+b, & x\ge 2\end{cases}$ 在 $x=2$ 處可微，求實數 $a, b$ 的值。<div class="answer-space"></div></li>
+  <li>求函數 $f(x)=4x^3-6x^2+2\sqrt{x}-\dfrac{1}{x}$（$x\gt 0$）的導函數 $f'(x)$。<div class="answer-space"></div></li>
+  <li>求函數 $f(x)=(x^2+3)(2x^3-x)$ 的導函數 $f'(x)$。<div class="answer-space"></div></li>
+  <li>求函數 $f(x)=\dfrac{2x-1}{x+3}$（$x\ne -3$）的導函數 $f'(x)$。<div class="answer-space"></div></li>
+  <li>求函數 $f(x)=(5x^2-2x+1)^3$ 的導函數 $f'(x)$。<div class="answer-space"></div></li>
+  <li>設 $f(x)=x^4-4x^3+6x^2$，求二階導數 $f''(x)$ 與 $f''(2)$。<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案</summary><div>
+  1. $f'(x)=\displaystyle\lim_{h\to 0}\frac{2(x+h)^2+5(x+h)-(2x^2+5x)}{h}=\lim_{h\to 0}\frac{4xh+2h^2+5h}{h}=\lim_{h\to 0}(4x+2h+5)=4x+5$。<br>
+  2. 原式 $=\displaystyle\lim_{h\to 0}\frac{f(3+2h)-f(3)}{2h}\cdot 2=2f'(3)=2(-4)=-8$。<br>
+  3. 由連續性得 $2^2+1=2a+b \implies 2a+b=5$；由左右導數相等得 $f'_-(2)=\left.(2x)\right|_{x=2}=4=a=f'_+(2)$，故 $a=4$，代回得 $b=5-8=-3$。<br>
+  4. 改寫為 $f(x)=4x^3-6x^2+2x^{1/2}-x^{-1}$，微分得 $f'(x)=12x^2-12x+x^{-1/2}+x^{-2}=12x^2-12x+\dfrac{1}{\sqrt{x}}+\dfrac{1}{x^2}$。<br>
+  5. 由乘積律：$f'(x)=2x(2x^3-x)+(x^2+3)(6x^2-1)=(4x^4-2x^2)+(6x^4+17x^2-3)=10x^4+15x^2-3$。<br>
+  6. 由商律：$f'(x)=\dfrac{2(x+3)-(2x-1)\cdot 1}{(x+3)^2}=\dfrac{2x+6-2x+1}{(x+3)^2}=\dfrac{7}{(x+3)^2}$。<br>
+  7. 由連鎖律：$f'(x)=3(5x^2-2x+1)^2\cdot(10x-2)=6(5x-1)(5x^2-2x+1)^2$。<br>
+  8. $f'(x)=4x^3-12x^2+12x$，$f''(x)=12x^2-24x+12=12(x-1)^2$；$f''(2)=12(2-1)^2=12$。
+</div></details>
+
+<!-- ===================== 八 ===================== -->
+<h2>八、課後習題</h2>
+
+<p><strong>基礎題</strong></p>
+<ol class="practice">
+  <li>用導數的定義求 $f(x)=\dfrac{2}{x+1}$ 在 $x=1$ 處的導數 $f'(1)$。</li>
+  <li>求曲線 $y=x^3-3x^2+2$ 在點 $(3,2)$ 處的切線方程式。</li>
+  <li>求 $f(x)=(3x-1)(x^2+2x-4)$ 的導函數 $f'(x)$ 與 $f'(1)$。</li>
+  <li>求 $f(x)=\dfrac{x^2-1}{x^2+1}$ 的導函數 $f'(x)$。</li>
+  <li>求 $f(x)=\sqrt{3x^2+1}$ 的導函數 $f'(x)$。</li>
+</ol>
+
+<p><strong>進階題</strong></p>
+<ol class="practice" start="6">
+  <li>已知 $f$ 在 $x=1$ 可微且 $f'(1)=6$，求：
+    (1) $\displaystyle\lim_{x\to 1}\frac{f(x)-f(1)}{x^3-1}$；　(2) $\displaystyle\lim_{h\to 0}\frac{f(1+5h)-f(1-3h)}{2h}$。</li>
+  <li>判斷函數 $f(x)=x|x|$ 在 $x=0$ 處是否連續？是否可微？若可微，求 $f'(0)$。</li>
+  <li>設 $f(x)=x(x-1)^5$，求 $f'(x)$ 並因式分解，進而求出所有滿足 $f'(x)=0$ 的實數 $x$。</li>
+  <li>設函數 $f, g$ 皆可微，且 $f(1)=2$、$f'(1)=3$、$g(1)=-1$、$g'(1)=4$、$f'(-1)=5$。求：
+    (1) $\left.\left(\dfrac{f(x)}{g(x)}\right)'\right|_{x=1}$；　(2) $\left.\bigl[f(g(x))\bigr]'\right|_{x=1}$。</li>
+  <li>一物體沿數線運動，位置函數為 $s(t)=2t^3-9t^2+12t$（$t\ge 0$，單位：公尺）。求：(1) 瞬時速度為 $0$ 的時刻；(2) 瞬時加速度為 $0$ 的時刻，以及該時刻的瞬時速度。</li>
+</ol>
+
+<p><strong>挑戰題</strong></p>
+<ol class="practice" start="11">
+  <li>已知多項式 $f(x)=3x^5+ax^3+b$ 能被 $(x+1)^2$ 整除，求實數 $a, b$ 的值。</li>
+  <li>求多項式 $x^{20}-3x^4+5$ 除以 $(x-1)^2$ 的餘式。</li>
+  <li>求 $f(x)=(x^2+1)\sqrt{2x-1}$（$x\gt \dfrac{1}{2}$）的導函數 $f'(x)$，並通分化為單一分式。</li>
+  <li>（延伸應用）用隱函數微分法求雙曲線 $x^2-y^2=7$ 在點 $(4,3)$ 處的切線方程式。</li>
+</ol>
+
+<details><summary>課後習題答案</summary><div>
+  1. $f(1)=\dfrac{2}{2}=1$，$f'(1)=\displaystyle\lim_{x\to 1}\frac{\frac{2}{x+1}-1}{x-1}=\lim_{x\to 1}\frac{1-x}{(x+1)(x-1)}=\lim_{x\to 1}\frac{-1}{x+1}=-\frac{1}{2}$。<br>
+  2. 先驗 $(3,2)$ 在曲線上：$27-27+2=2$ ✔。$y'=3x^2-6x$，斜率 $y'(3)=27-18=9$；切線 $y-2=9(x-3)$，即 $y=9x-25$。<br>
+  3. $f'(x)=3(x^2+2x-4)+(3x-1)(2x+2)=(3x^2+6x-12)+(6x^2+4x-2)=9x^2+10x-14$；$f'(1)=9+10-14=5$。<br>
+  4. $f'(x)=\dfrac{2x(x^2+1)-(x^2-1)(2x)}{(x^2+1)^2}=\dfrac{2x^3+2x-2x^3+2x}{(x^2+1)^2}=\dfrac{4x}{(x^2+1)^2}$。<br>
+  5. 由連鎖律：$f'(x)=\dfrac{1}{2\sqrt{3x^2+1}}\cdot 6x=\dfrac{3x}{\sqrt{3x^2+1}}$。<br>
+  6. (1) $x^3-1=(x-1)(x^2+x+1)$，原式 $=f'(1)\cdot\dfrac{1}{1+1+1}=\dfrac{6}{3}=2$。<br>
+     (2) 分子減加 $f(1)$，原式 $=\dfrac{1}{2}\Bigl[5f'(1)-(-3)f'(1)\Bigr]=4f'(1)=4\times 6=24$。<br>
+  7. $f(0)=0$ 且 $\displaystyle\lim_{x\to 0}x|x|=0$，故在 $x=0$ <strong>連續</strong>。又 $\dfrac{f(x)-f(0)}{x-0}=\dfrac{x|x|}{x}=|x|$，無論 $x\to 0^+$ 或 $x\to 0^-$ 極限皆為 $0$，所以 $f'_+(0)=f'_-(0)=0$，故在 $x=0$ <strong>可微</strong>，且 $f'(0)=0$。（註：$|x|$ 在 $0$ 不可微，乘上 $x$ 後把尖點「壓平」了！）<br>
+  8. $f'(x)=1\cdot(x-1)^5+x\cdot 5(x-1)^4=(x-1)^4\bigl[(x-1)+5x\bigr]=(x-1)^4(6x-1)$；令 $f'(x)=0$ 得 $x=1$ 或 $x=\dfrac{1}{6}$。<br>
+  9. (1) $\dfrac{f'(1)g(1)-f(1)g'(1)}{\bigl[g(1)\bigr]^2}=\dfrac{3(-1)-2(4)}{(-1)^2}=\dfrac{-3-8}{1}=-11$。<br>
+     (2) $f'\bigl(g(1)\bigr)\cdot g'(1)=f'(-1)\cdot g'(1)=5\times 4=20$。<br>
+  10. $v(t)=s'(t)=6t^2-18t+12=6(t-1)(t-2)$，$a(t)=v'(t)=12t-18$。<br>
+      (1) $v(t)=0\implies t=1$ 秒或 $t=2$ 秒。<br>
+      (2) $a(t)=0\implies 12t-18=0\implies t=\dfrac{3}{2}$ 秒；此時速度 $v\left(\dfrac{3}{2}\right)=6\left(\dfrac{1}{2}\right)\left(-\dfrac{1}{2}\right)=-\dfrac{3}{2}$（公尺／秒）。<br>
+  11. 能被 $(x+1)^2$ 整除 $\iff f(-1)=0$ 且 $f'(-1)=0$。$f'(x)=15x^4+3ax^2$，代入 $x=-1$ 得 $15+3a=0\implies a=-5$；再由 $f(-1)=-3-a+b=0$ 得 $-3+5+b=0\implies b=-2$。<br>
+  12. 設 $P(x)=x^{20}-3x^4+5=(x-1)^2 Q(x)+px+q$。代 $x=1$ 得 $P(1)=1-3+5=3=p+q$；微分得 $P'(x)=20x^{19}-12x^3$，代 $x=1$ 得 $P'(1)=20-12=8=p$，故 $q=3-8=-5$，餘式為 $8x-5$。<br>
+  13. 由乘積律與連鎖律：$f'(x)=2x\sqrt{2x-1}+(x^2+1)\cdot\dfrac{2}{2\sqrt{2x-1}}=2x\sqrt{2x-1}+\dfrac{x^2+1}{\sqrt{2x-1}}=\dfrac{2x(2x-1)+(x^2+1)}{\sqrt{2x-1}}=\dfrac{5x^2-2x+1}{\sqrt{2x-1}}$。<br>
+  14. 兩邊對 $x$ 微分：$2x-2y\dfrac{dy}{dx}=0\implies \dfrac{dy}{dx}=\dfrac{x}{y}$。在 $(4,3)$ 處斜率為 $\dfrac{4}{3}$，切線為 $y-3=\dfrac{4}{3}(x-4)$，整理得 $4x-3y=7$（恰好與二次曲線切線公式 $4x-3y=7$ 吻合！）。
+</div></details>
+
+<!-- ===================== 九 ===================== -->
+<h2>九、重點整理</h2>
+<div class="box tip">
+  <table>
+    <tr><th>主題</th><th>核心公式／性質</th><th>關鍵提醒</th></tr>
+    <tr><td>導數定義</td><td>$f'(a)=\displaystyle\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}$</td><td>幾何＝切線斜率；物理＝瞬時變化率</td></tr>
+    <tr><td>可微與連續</td><td>可微 $\Longrightarrow$ 連續（逆不成立）</td><td>分段函數先檢連續，再檢 $f'_-(a)=f'_+(a)$</td></tr>
+    <tr><td>基本公式</td><td>$(c)'=0$、$(x^r)'=rx^{r-1}$、$(cf\pm g)'=cf'\pm g'$</td><td>根式、分式先改寫成冪次再微分</td></tr>
+    <tr><td>乘積律</td><td>$(fg)'=f'g+fg'$</td><td>切記 $(fg)'\ne f'g'$</td></tr>
+    <tr><td>商律</td><td>$\left(\dfrac{f}{g}\right)'=\dfrac{f'g-fg'}{g^2}$（$g\ne 0$）</td><td>分子先微上減後微下，分母平方別忘</td></tr>
+    <tr><td>連鎖律</td><td>$\bigl[f(g(x))\bigr]'=f'(g(x))\cdot g'(x)$</td><td>由外向內剝洋蔥，內層照抄、最後乘 $g'(x)$</td></tr>
+    <tr><td>高階導數</td><td>$f''(x)=(f'(x))'$、$f^{(n)}(x)$</td><td>物理 $v=s'$、$a=v'=s''$；$n$ 次多項式 $n+1$ 階起歸零</td></tr>
+  </table>
+  <p>這一課我們從極限定義出發，一步步建立起完整的微分工具箱：無論是多項式、分式、根式還是層層嵌套的合成函數，現在你都能俐落地算出它們的導函數 $f'(x)$ 與二階導數 $f''(x)$。但是「會算導數」只是第一步，導數真正強大的地方在於<strong>讀懂函數的形狀與變化</strong>——在下一課<strong>〈微分的應用〉</strong>中，我們將正式用 $f'(x)$ 判斷遞增遞減與相對極值、用 $f''(x)$ 判斷凹向與反曲點，進而精準描繪函數圖形，並解決方程式根的個數與各種最佳化問題！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_7_函數的極限.html">← 上一課：函數的極限</a>
+  <a href="lesson_9_微分的應用.html">下一課：微分的應用 →</a>
+</footer>
+</div>
+</body>
+</html>

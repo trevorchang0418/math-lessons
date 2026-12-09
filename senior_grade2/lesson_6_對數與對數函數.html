@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中二年級（數A）｜第 6 課 對數與對數函數</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">高中二年級（數A）</a> › 第 6 課</nav>
+
+<header class="lesson">
+  <div class="tag">高中二年級（數A）・第 6 課</div>
+  <h1>對數與對數函數</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>理解一般底數對數 $\log_a b$ 的定義與存在條件（$a \gt  0, a \ne 1, b \gt  0$），能熟練進行指對數互化。</li>
+    <li>由指數律出發，親自推導並靈活運用對數的加、減、次方運算性質與換底公式。</li>
+    <li>掌握對數函數 $y = \log_a x$ 的圖形特徵、漸近線、單調性、凹凸性，並理解它與指數函數 $y = a^x$ 關於直線 $y = x$ 對稱的幾何意義。</li>
+    <li>能利用對數運算律與函數單調性解對數方程式與對數不等式，並養成「先定真數範圍、解後必驗根」的習慣。</li>
+    <li>能運用常用對數 $\log$ 解決複利、半衰期、分貝、酸鹼值（$\mathrm{pH}$）、芮氏規模等生活與科學問題，並認識首數與尾數、自然對數 $\ln x$ 等進階延伸。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li><strong>指數律與實數指數函數</strong>（第 5 課〈指數與指數函數〉）：對底數 $a \gt  0$ 及任意實數 $r, s$，恆有
+      $$a^r \cdot a^s = a^{r+s}, \qquad \dfrac{a^r}{a^s} = a^{r-s}, \qquad (a^r)^s = a^{rs}, \qquad a^0 = 1, \qquad a^{-r} = \dfrac{1}{a^r}$$
+      且指數函數 $y = a^x$（$a \gt  0, a \ne 1$）的值域為全體正實數 $(0, \infty)$、恆過 $(0, 1)$，當 $a \gt  1$ 時嚴格遞增，當 $0 \lt  a \lt  1$ 時嚴格遞減。
+    </li>
+    <li><strong>常用對數與科學記號</strong>（高一〈實數與數線〉、國中〈指數律與科學記號〉）：正實數皆可寫成 $a \times 10^n$（$1 \le a \lt  10,\ n \in \mathbb{Z}$），並認識過以 $10$ 為底的常用對數 $10^{\log b} = b$ 及近似值 $\log 2 \approx 0.3010$、$\log 3 \approx 0.4771$。</li>
+    <li><strong>一元二次不等式與算幾不等式</strong>（高一〈實數與數線〉、〈多項式不等式〉）：二次不等式解法，以及對正實數 $x, y$ 恆有 $\dfrac{x+y}{2} \ge \sqrt{xy}$（等號成立於 $x = y$）。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 這一課在學什麼、為什麼要學</span>
+  <p>在上一課〈指數與指數函數〉中，我們學會了如何由「指數」算出「結果」：給定 $2^3$ 算出 $8$，給定 $1.05^{10}$ 算出複利後的本利和。但現實世界裡，我們更常遇到反過來的問題：「年利率 $5\%$，存幾年才會翻倍（$1.05^x = 2$）？」「地震釋放的能量差了一千倍，在地震規模上差幾級？」「某放射性物質要過多久才會衰變到只剩 $10\%$？」這些問題問的都是——<strong>未知數跑到指數位置去了，該怎麼把它拉下來？</strong></p>
+  <p><strong>對數（Logarithm）</strong>正是為了解決這個問題而誕生的工具。17 世紀初，蘇格蘭數學家納皮爾（John Napier）與英國數學家布里格斯（Henry Briggs）在沒有計算機的年代發明對數表，讓天文學家原本要花好幾天才能算完的多位數乘除法，瞬間變成簡單的加減法——法國數學家後人常引用一句據說出自拉普拉斯（Laplace）的評語：對數省下的計算功夫，等於讓天文學家的壽命延長了一倍。到了現代，對數更是科學界壓縮巨大尺度的必備語言：從聲音分貝、溶液酸鹼值、地震規模、星等，到演算法複雜度 $O(n \log n)$ 與微積分裡的自然對數 $\ln x$，處處都是對數的舞台。</p>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、對數的定義與存在條件</h2>
+<p>先從上一課最熟悉的問題出發：考慮方程式 $2^x = b$。當 $b = 8$ 時，我們立刻看出 $x = 3$；當 $b = \dfrac{1}{4}$ 時，$x = -2$；當 $b = \sqrt{2}$ 時，$x = \dfrac{1}{2}$。那麼，如果題目問你：</p>
+$$2^x = 5$$
+<p>$x$ 是多少呢？從上一課〈指數與指數函數〉我們知道，$y = 2^x$ 的圖形是一條從左到右連續不斷且<strong>嚴格遞增</strong>的曲線，當 $x = 2$ 時 $2^2 = 4$，當 $x = 3$ 時 $2^3 = 8$。既然 $4 \lt  5 \lt  8$，水平線 $y = 5$ 必然與曲線 $y = 2^x$ 恰好交於<strong>唯一一點</strong>，也就是說，一定存在唯一一個介於 $2$ 與 $3$ 之間的實數 $x$ 滿足 $2^x = 5$。</p>
+<p>就像我們當初為 $x^2 = 2$ 的正實數解命名為 $\sqrt{2}$ 一樣，數學家也為 $2^x = 5$ 的唯一實數解發明了一個專屬記號，寫作 $\log_2 5$（讀作「以 $2$ 為底，$5$ 的對數」）。把底數 $2$ 推廣到任意合法底數 $a$，就是一般對數的定義！</p>
+
+<p>上圖把 $y = 2^x$ 與水平線 $y = 5$ 畫在同一張坐標平面上。兩曲線相交於一點 $P$，它的 $x$ 坐標就是方程式 $2^x = 5$ 的解。因為 $2^2 = 4 \lt 5 \lt 8 = 2^3$，交點一定落在 $2$ 與 $3$ 之間；但「夾在 $2$ 與 $3$ 之間」還不夠精確，我們需要一個能準確寫出來的記號，這就是對數。</p>
+<figure>
+<svg width="560" height="350" viewBox="0 0 560 350" role="img" aria-label="指數函數 y=2^x 與水平線 y=5 的交點 P(log_2 5, 5)，交點的 x 坐標約為 2.32">
+<line x1="70.0" y1="290" x2="480.0" y2="290" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="120.0" y1="300" x2="120.0" y2="33.5" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="220.0" y1="286" x2="220.0" y2="294" stroke="#1f2933" stroke-width="1.2"/>
+<text x="220.0" y="306.0" font-size="12" font-weight="400" text-anchor="middle" fill="#5f6b7a">1</text>
+<line x1="320.0" y1="286" x2="320.0" y2="294" stroke="#1f2933" stroke-width="1.2"/>
+<text x="320.0" y="306.0" font-size="12" font-weight="400" text-anchor="middle" fill="#5f6b7a">2</text>
+<line x1="420.0" y1="286" x2="420.0" y2="294" stroke="#1f2933" stroke-width="1.2"/>
+<text x="420.0" y="306.0" font-size="12" font-weight="400" text-anchor="middle" fill="#5f6b7a">3</text>
+<line x1="116.0" y1="236.0" x2="124.0" y2="236.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="111.0" y="240.0" font-size="12" font-weight="400" text-anchor="end" fill="#5f6b7a">2</text>
+<line x1="116.0" y1="182.0" x2="124.0" y2="182.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="111.0" y="186.0" font-size="12" font-weight="400" text-anchor="end" fill="#5f6b7a">4</text>
+<line x1="116.0" y1="128.0" x2="124.0" y2="128.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="111.0" y="132.0" font-size="12" font-weight="400" text-anchor="end" fill="#5f6b7a">6</text>
+<line x1="116.0" y1="74.0" x2="124.0" y2="74.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="111.0" y="78.0" font-size="12" font-weight="400" text-anchor="end" fill="#5f6b7a">8</text>
+<text x="111.0" y="306.0" font-size="12" font-weight="400" text-anchor="end" fill="#5f6b7a">O</text>
+<text x="478.0" y="312.0" font-size="15" font-weight="400" text-anchor="end" fill="#1f2933">x</text>
+<text x="128.0" y="39.5" font-size="15" font-weight="400" text-anchor="start" fill="#1f2933">y</text>
+<line x1="70.0" y1="155.0" x2="465.0" y2="155.0" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="6,4"/>
+<text x="471.0" y="159.0" font-size="13" font-weight="700" text-anchor="start" fill="#c0392b">y = 5</text>
+<path d="M 70.0,270.9 L 75.0,270.2 L 80.0,269.5 L 85.0,268.8 L 90.0,268.1 L 95.0,267.3 L 100.0,266.5 L 105.0,265.7 L 110.0,264.8 L 115.0,263.9 L 120.0,263.0 L 125.0,262.0 L 130.0,261.1 L 135.0,260.0 L 140.0,259.0 L 145.0,257.9 L 150.0,256.8 L 155.0,255.6 L 160.0,254.4 L 165.0,253.1 L 170.0,251.8 L 175.0,250.5 L 180.0,249.1 L 185.0,247.6 L 190.0,246.1 L 195.0,244.6 L 200.0,243.0 L 205.0,241.3 L 210.0,239.6 L 215.0,237.8 L 220.0,236.0 L 225.0,234.1 L 230.0,232.1 L 235.0,230.1 L 240.0,228.0 L 245.0,225.8 L 250.0,223.5 L 255.0,221.2 L 260.0,218.7 L 265.0,216.2 L 270.0,213.6 L 275.0,210.9 L 280.0,208.2 L 285.0,205.3 L 290.0,202.3 L 295.0,199.2 L 300.0,196.0 L 305.0,192.7 L 310.0,189.2 L 315.0,185.7 L 320.0,182.0 L 325.0,178.2 L 330.0,174.2 L 335.0,170.2 L 340.0,165.9 L 345.0,161.6 L 350.0,157.0 L 355.0,152.3 L 360.0,147.5 L 365.0,142.5 L 370.0,137.3 L 375.0,131.9 L 380.0,126.3 L 385.0,120.5 L 390.0,114.6 L 395.0,108.4 L 400.0,102.0 L 405.0,95.3 L 410.0,88.5 L 415.0,81.4 L 420.0,74.0 L 425.0,66.4 L 430.0,58.5" fill="none" stroke="#2f5d8a" stroke-width="2.6"/>
+<text x="375.0" y="117.9" font-size="14" font-weight="700" text-anchor="start" fill="#2f5d8a">y = 2ˣ</text>
+<circle cx="320.0" cy="182.0" r="4" fill="#2f5d8a"/>
+<text x="312.0" y="176.0" font-size="12" font-weight="400" text-anchor="end" fill="#2f5d8a">(2, 4)</text>
+<circle cx="420.0" cy="74.0" r="4" fill="#2f5d8a"/>
+<text x="412.0" y="68.0" font-size="12" font-weight="400" text-anchor="end" fill="#2f5d8a">(3, 8)</text>
+<line x1="352.2" y1="155.0" x2="352.2" y2="290" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="3,3"/>
+<circle cx="352.2" cy="155.0" r="4.5" fill="#c0392b"/>
+<text x="362.2" y="175.0" font-size="12" font-weight="600" text-anchor="start" fill="#c0392b">P(log₂ 5, 5)</text>
+<text x="352.2" y="326.0" font-size="12" font-weight="600" text-anchor="middle" fill="#c0392b">x = log₂ 5 ≈ 2.32</text>
+</svg>
+<figcaption>圖 1　$y = 2^x$ 與 $y = 5$ 的交點 $P$。交點的 $x$ 坐標就是 $2^x = 5$ 的解，我們記作 $\log_2 5$（讀作「以 $2$ 為底，$5$ 的對數」）。</figcaption>
+</figure>
+
+<div class="box def">
+  <span class="label">定義　對數（Logarithm）</span>
+  <p>設 $a \gt  0$ 且 $a \ne 1$，對任意正實數 $b \gt  0$，滿足 $a^x = b$ 的唯一實數 $x$，稱為「以 $a$ 為底數，$b$ 的對數」，記作 $\log_a b$。也就是說，在 $a \gt  0,\ a \ne 1,\ b \gt  0$ 的條件下：</p>
+  $$a^x = b \iff x = \log_a b$$
+  <ul>
+    <li>$a$ 稱為<strong>底數</strong>（base），$b$ 稱為<strong>真數</strong>（argument）。</li>
+    <li><strong>一句話口訣</strong>：「$\log_a b$ 就是問：$a$ 要取幾次方才會變成 $b$？」<strong>對數的本質就是指數！</strong></li>
+    <li>特別地，當底數 $a = 10$ 時，稱為<strong>常用對數</strong>，常省略底數 $10$，直接記作 $\log b$（即 $\log b = \log_{10} b$）。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 為什麼底數規定 $a \gt  0$ 且 $a \ne 1$，真數規定 $b \gt  0$？</span>
+  <p>這三個條件不是數學家隨便規定的，而是為了保證「每個對數都存在且唯一」，缺一不可：</p>
+  <ol>
+    <li><strong>為什麼真數必須 $b \gt  0$？</strong><br>
+      因為當底數 $a \gt  0$ 時，無論指數 $x$ 取任何實數，$a^x$ 的值永遠嚴格大於 $0$（值域為 $(0, \infty)$）。因此 $a^x = 0$ 或 $a^x = -4$ 根本沒有實數解，所以 $\log_a 0$ 與 $\log_a(-4)$ 都無意義。</li>
+    <li><strong>為什麼底數必須 $a \gt  0$？</strong><br>
+      如果 $a = 0$，當 $x \gt  0$ 時 $0^x = 0$（無法等於正數 $b$），當 $x \le 0$ 時 $0^x$ 無意義。如果 $a \lt  0$（例如 $a = -2$），像 $(-2)^{1/2} = \sqrt{-2}$ 在實數系中無定義，而且正負號隨指數亂跳，無法建立連續且對應唯一的函數關係。</li>
+    <li><strong>為什麼底數必須 $a \ne 1$？</strong><br>
+      如果 $a = 1$，則對所有實數 $x$ 都有 $1^x = 1$。那麼當 $b \ne 1$（如 $\log_1 5$）時 $1^x = 5$ 無解；而當 $b = 1$（如 $\log_1 1$）時 $1^x = 1$ 有無窮多組解（任意實數 $x$ 都成立），無法決定唯一的值！</li>
+  </ol>
+  <p>總結：唯有在 <strong>$a \gt  0$、$a \ne 1$、$b \gt  0$</strong> 下，方程式 $a^x = b$ 才對每一個 $b$ 都有<strong>存在且唯一</strong>的實數解 $x = \log_a b$。</p>
+</div>
+
+<p>把定義式 $a^x = b \iff x = \log_a b$ 左右互相代入，立刻得到四條最基本卻也最常用的「對數恆等式」：</p>
+
+<div class="box thm">
+  <span class="label">性質　對數的基本恆等式</span>
+  <p>設 $a \gt  0,\ a \ne 1$，則：</p>
+  <ol>
+    <li><strong>真數為 $1$ 得 $0$</strong>：$\log_a 1 = 0$（因為 $a^0 = 1$）。</li>
+    <li><strong>真數等於底數得 $1$</strong>：$\log_a a = 1$（因為 $a^1 = a$）。</li>
+    <li><strong>先取指數再取對數</strong>：對任意實數 $r$，$\log_a (a^r) = r$。</li>
+    <li><strong>先取對數再取指數（還原恆等式）</strong>：對任意正實數 $b \gt  0$，$a^{\log_a b} = b$。</li>
+  </ol>
+  <p>第 3、4 條共同說明了：同底的「指數運算 $x \mapsto a^x$」與「對數運算 $x \mapsto \log_a x$」就像加法與減法、平方與開根號一樣，彼此是<strong>完全互逆的操作</strong>，放在一起就會互相抵消！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基礎：指對數互化與基本求值）</span>
+  <p>(1) 將指數式 $3^{-4} = \dfrac{1}{81}$ 改寫成對數式；將對數式 $\log_5 125 = 3$ 改寫成指數式。<br>
+  (2) 求下列各式的值：$\log_2 32$、$\log_9 3$、$\log_{1/3} 27$、$5^{\log_5 7}$、$4^{\log_2 3}$。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：看到 $\log_a b$ 就心裡默念「$a$ 的幾次方會等於 $b$？」；看到指數上方有對數，就設法把底數配成相同，再用 $a^{\log_a b} = b$ 抵消。</p>
+    <p>(1) 由 $a^x = b \iff x = \log_a b$：</p>
+    <ul>
+      <li>$3^{-4} = \dfrac{1}{81}$ 的底數是 $3$、指數是 $-4$、結果是 $\dfrac{1}{81}$，故改寫為 $\log_3 \dfrac{1}{81} = -4$。</li>
+      <li>$\log_5 125 = 3$ 的底數是 $5$、對數（即指數）是 $3$、真數是 $125$，故改寫為 $5^3 = 125$。</li>
+    </ul>
+    <p>(2) 逐一將真數改寫為底數的次方：</p>
+    <ul>
+      <li>$\log_2 32 = \log_2 (2^5) = 5$。</li>
+      <li>$\log_9 3 = \log_9 (9^{1/2}) = \dfrac{1}{2}$（因為 $9^{1/2} = \sqrt{9} = 3$）。</li>
+      <li>$\log_{1/3} 27$：問 $\left(\dfrac{1}{3}\right)^x = 27 = 3^3 = \left(\dfrac{1}{3}\right)^{-3}$，所以 $\log_{1/3} 27 = -3$。</li>
+      <li>$5^{\log_5 7} = 7$（直接套用 $a^{\log_a b} = b$）。</li>
+      <li>$4^{\log_2 3}$：底數 $4$ 和對數底數 $2$ 不一樣，先把 $4$ 寫成 $2^2$：
+        $$4^{\log_2 3} = (2^2)^{\log_2 3} = \left(2^{\log_2 3}\right)^2 = 3^2 = 9$$
+      </li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（進階：對數有意義的條件）</span>
+  <p>求使 $\log_{x-2}(-x^2 + 6x - 5)$ 有意義的實數 $x$ 的範圍。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：看到「對數有意義」，立刻條件反射列出<strong>三個條件</strong>：底數大於 $0$、底數不等於 $1$、真數大於 $0$，三者取交集，一個都不能漏！</p>
+    <p>依對數定義，須同時滿足：
+      $$\begin{cases} x - 2 \gt  0 & \text{（底數大於 } 0\text{）} \\ x - 2 \ne 1 & \text{（底數不等於 } 1\text{）} \\ -x^2 + 6x - 5 \gt  0 & \text{（真數大於 } 0\text{）} \end{cases}$$
+    </p>
+    <p>分別求解：</p>
+    <ol>
+      <li>由 $x - 2 \gt  0$，得 $x \gt  2$。</li>
+      <li>由 $x - 2 \ne 1$，得 $x \ne 3$。</li>
+      <li>由 $-x^2 + 6x - 5 \gt  0$，兩邊同乘 $-1$（記得變號！）得 $x^2 - 6x + 5 \lt  0$，因式分解得 $(x - 1)(x - 5) \lt  0$，故 $1 \lt  x \lt  5$。</li>
+    </ol>
+    <p>將以上三個條件取交集：$x \gt  2$ 且 $1 \lt  x \lt  5$ 且 $x \ne 3$，得到
+      $$2 \lt  x \lt  5 \quad \text{且} \quad x \ne 3$$
+      （也可寫成 $2 \lt  x \lt  3$ 或 $3 \lt  x \lt  5$）。
+    </p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（逆向：已知對數值，反求底數或真數）</span>
+  <p>求下列各題中未知的數：<br>
+  (1) 已知 $\log_a 8 = \dfrac{3}{2}$（$a \gt  0,\ a \ne 1$），求 $a$。<br>
+  (2) 已知 $\log_2 x = -3$，求 $x$。<br>
+  (3) 已知 $\log_x 16 = 4$（$x \gt  0,\ x \ne 1$），求 $x$。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：對數問題的萬能翻譯法是「<strong>把對數式改寫成指數式</strong>」：$\log_a b = c$ 就是 $a^c = b$。未知數不管出現在底數還是真數的位置，都可以用這個翻譯把它解出來。</p>
+    <p>(1) <strong>第一步（翻譯）</strong>：把 $\log_a 8 = \dfrac{3}{2}$ 改寫成指數式，得 $a^{3/2} = 8$。<br>
+    <strong>第二步（脫去次方）</strong>：兩邊同時取 $\dfrac{2}{3}$ 次方。目的是讓指數 $\dfrac{3}{2} \times \dfrac{2}{3} = 1$，左邊只剩下 $a$：
+    $$a = 8^{2/3} = (2^3)^{2/3} = 2^2 = 4$$
+    <strong>第三步（檢查）</strong>：$\log_4 8 = \dfrac{\log 8}{\log 4} = \dfrac{3\log 2}{2\log 2} = \dfrac{3}{2}$，和題目相符，正確。</p>
+    <p>(2) <strong>翻譯</strong>：$\log_2 x = -3$ 就是 $x = 2^{-3}$。<br>
+    <strong>計算</strong>：$2^{-3} = \dfrac{1}{2^3} = \dfrac{1}{8}$。<br>
+    <strong>檢查</strong>：代回 $\log_2 \dfrac{1}{8} = \log_2 2^{-3} = -3$，正確。負的對數值代表真數小於 $1$，這一點也和「$0 \lt x \lt 1$ 時 $\log_2 x \lt 0$」相符。</p>
+    <p>(3) <strong>翻譯</strong>：$\log_x 16 = 4$ 就是 $x^4 = 16$。<br>
+    <strong>解方程</strong>：$x^4 = 16$ 在實數中有 $x = 2$ 與 $x = -2$ 兩個解。但底數必須大於 $0$，所以 $x = -2$ 必須<strong>捨去</strong>，只留 $x = 2$。<br>
+    <strong>檢查</strong>：$\log_2 16 = \log_2 2^4 = 4$，正確。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（應用：用計算機或常用對數估出 $2^x = 5$ 的解）</span>
+  <p>已知 $\log 2 \approx 0.3010$，且由 $\log 5 = \log \dfrac{10}{2} = 1 - \log 2$ 可知 $\log 5 \approx 0.6990$。試估計方程式 $2^x = 5$ 的解 $x$，並驗算。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：未知數在指數位置，直接心算很難。但只要對等號兩邊取「同一個底」的對數，指數就會被拉到前面變成係數，方程式就變成一次式！</p>
+    <p><strong>第一步（取常用對數）</strong>：兩邊同取 $\log$（底數 $10 \gt 1$，取對數不改變大小關係，所以等式仍然成立）：
+    $$\log\left(2^x\right) = \log 5$$
+    <strong>第二步（拉下指數）</strong>：左邊用次方性質 $\log(M^r) = r\log M$，得
+    $$x \log 2 = \log 5 \quad \Longrightarrow \quad x = \dfrac{\log 5}{\log 2}$$
+    <strong>第三步（代入近似值）</strong>：
+    $$x = \dfrac{\log 5}{\log 2} \approx \dfrac{0.6990}{0.3010} \approx 2.322$$
+    <strong>第四步（驗算）</strong>：$2^{2.322} \approx 5.00$。因為 $2^2 = 4$、$2^3 = 8$，答案落在 $2$ 與 $3$ 之間，也合於圖 1 的交點位置。</p>
+    <p>這個 $x = \dfrac{\log 5}{\log 2}$ 正是我們在第三節要證明的<strong>換底公式</strong>的一個特例：$\log_2 5 = \dfrac{\log 5}{\log 2}$。現在先記住它的用法就好。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（易錯陷阱：判斷對數是否有意義）</span>
+  <p>判斷下列各式是否有意義；若無意義，說明違反了哪一個條件：<br>
+  (1) $\log_2 (-8)$　　(2) $\log_{-2} 4$　　(3) $\log_1 3$　　(4) $\log_3 0$</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：每次看到 $\log_a b$，都要先檢查三個條件：<strong>底數 $a \gt 0$、底數 $a \ne 1$、真數 $b \gt 0$</strong>。這三條檢查是免費的，寫在題目旁邊就不會出錯。</p>
+    <p>(1) <strong>無意義</strong>。真數 $-8 \lt 0$，違反「真數必須大於 $0$」。<br>
+    <strong>為什麼會誤會？</strong>因為 $(-2)^3 = -8$，有人會以為 $\log_2(-8) = 3$ 或 $-3$。但 $2^x$ 恆為正數，永遠不可能等於 $-8$，所以方程式 $2^x = -8$ 沒有實數解。</p>
+    <p>(2) <strong>無意義</strong>。底數 $-2 \lt 0$，違反「底數必須大於 $0$」。例如 $(-2)^{1/2} = \sqrt{-2}$ 在實數中沒有定義，指數函數的單調性也無從談起。</p>
+    <p>(3) <strong>無意義</strong>。底數 $1$，違反「底數不能等於 $1$」。因為 $1^x = 1$ 對所有 $x$ 都成立，所以 $1^x = 3$ 無解，無法定義唯一的 $x$。</p>
+    <p>(4) <strong>無意義</strong>。真數 $0$，違反「真數必須大於 $0$」。因為 $a^x$（$a \gt 0$）永遠大於 $0$，不可能等於 $0$。</p>
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ol>
+    <li><strong>把對數當成除法</strong>：看到 $\log_2 8$ 就寫成 $8 \div 2 = 4$。<br>
+    <em>為什麼錯：</em>$\log_a b$ 問的是「$a$ 要取幾次方才會變成 $b$」，它是指數問題，不是除法。<br>
+    <em>正確寫法：</em>$2^? = 8$，所以 $\log_2 8 = 3$。</li>
+    <li><strong>把底數和真數搞反</strong>：把 $\log_2 8 = 3$ 寫成 $\log_8 2 = 3$。<br>
+    <em>為什麼錯：</em>$\log_8 2 = \dfrac{1}{3}$，兩者互為倒數，絕對不能互換。<br>
+    <em>避免方法：</em>口訣「底數在下，真數在上，指數在等號右邊」，寫完之後用指數式代回檢查一次。</li>
+    <li><strong>忘記真數必須為正</strong>：解出 $\log_3 x = 2$ 後寫成 $x = \pm 9$。<br>
+    <em>為什麼錯：</em>$\log_3 x$ 的真數 $x$ 只能是正數，所以 $x = -9$ 根本不在定義域內。<br>
+    <em>避免方法：</em>先寫 $x \gt 0$，再解。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>對數 $\log_a b$ 就是「$a$ 要取幾次方才會變成 $b$」，它與指數 $a^x = b$ 完全等價。</li>
+    <li>存在條件三選三：底數 $a \gt 0$、底數 $a \ne 1$、真數 $b \gt 0$。缺一不可，每題都要先寫出。</li>
+    <li>四個恆等式：$\log_a 1 = 0$、$\log_a a = 1$、$\log_a(a^r) = r$、$a^{\log_a b} = b$。</li>
+    <li>遇到未知數在指數位置時，兩邊取對數，就能把指數拉下來變成一次式。</li>
+  </ol>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、對數的運算性質</h2>
+<p>現在來體會對數最迷人的魔力。先觀察一個具體的例子：我們知道 $8 = 2^3$、$16 = 2^4$，而兩者相乘是 $8 \times 16 = 128 = 2^7$。把這件事翻譯成對數的語言：</p>
+$$\log_2 (8 \times 16) = \log_2 128 = 7 = 3 + 4 = \log_2 8 + \log_2 16$$
+<p>你有沒有發現？<strong>真數裡的「乘法」，到了對數外面竟然變成了「加法」！</strong>這絕非巧合，而是直接來自指數律「同底相乘，指數相加」（$a^x \cdot a^y = a^{x+y}$）。同樣地，除法變減法、次方變係數，正是下面這組貫穿整個單元的對數運算性質。</p>
+
+<div class="box thm">
+  <span class="label">定理　對數的運算性質</span>
+  <p>設 $a \gt  0,\ a \ne 1$，且 $M \gt  0,\ N \gt  0$，$r$ 為任意實數，則：</p>
+  <ol>
+    <li><strong>積的對數＝對數的和</strong>：$\log_a (M \cdot N) = \log_a M + \log_a N$</li>
+    <li><strong>商的對數＝對數的差</strong>：$\log_a \dfrac{M}{N} = \log_a M - \log_a N$（特例：$\log_a \dfrac{1}{N} = -\log_a N$）</li>
+    <li><strong>真數的次方可以提到前面當係數</strong>：$\log_a (M^r) = r \log_a M$</li>
+    <li><strong>底數與真數同時有次方（進階常用）</strong>：對任意 $m \ne 0$ 與實數 $n$，
+      $$\log_{a^m} (b^n) = \dfrac{n}{m} \log_a b \quad (b \gt  0)$$
+      口訣：「<strong>真數次方擺分子，底數次方擺分母</strong>」。</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 推導：為什麼對數能「化乘為加、化除為減、化次方為乘」？</span>
+  <p>證明對數公式只有一個萬能心法：<strong>設未知數，翻譯回指數，套用指數律，再翻譯回對數！</strong></p>
+  <p>令 $x = \log_a M$、$y = \log_a N$。依對數定義，這等價於 $M = a^x$ 與 $N = a^y$。</p>
+  <ol>
+    <li><strong>推導積的對數</strong>：由指數律，$M \cdot N = a^x \cdot a^y = a^{x+y}$。再依對數定義寫回對數式，得
+      $$\log_a (M \cdot N) = x + y = \log_a M + \log_a N$$
+    </li>
+    <li><strong>推導商的對數</strong>：由指數律，$\dfrac{M}{N} = \dfrac{a^x}{a^y} = a^{x-y}$。寫回對數式，得
+      $$\log_a \dfrac{M}{N} = x - y = \log_a M - \log_a N$$
+    </li>
+    <li><strong>推導次方的對數</strong>：由指數律，$M^r = (a^x)^r = a^{rx}$。寫回對數式，得
+      $$\log_a (M^r) = rx = r \log_a M$$
+    </li>
+    <li><strong>推導 $\log_{a^m} (b^n) = \dfrac{n}{m}\log_a b$</strong>：設 $k = \log_{a^m} (b^n)$，依定義 $(a^m)^k = b^n$，即 $a^{mk} = b^n$。又 $b = a^{\log_a b}$，故 $b^n = a^{n \log_a b}$。因為 $y = a^t$ 是一對一函數，比較指數得 $mk = n \log_a b$，因為 $m \ne 0$，同除以 $m$ 即得 $k = \dfrac{n}{m} \log_a b$。</li>
+  </ol>
+  <p>看懂了嗎？每一條對數運算性質，其實都是上一課指數律的「鏡像版本」——所以不需要死背，只要想到指數律就絕對不會記反！</p>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 常用對數的黃金配對：$\log 2 + \log 5 = 1$</span>
+  <p>在以 $10$ 為底的常用對數題目裡，看到 $\log 5$ 時幾乎永遠不要硬找它的值，而是利用 $5 = \dfrac{10}{2}$ 寫成：</p>
+  $$\log 5 = \log \dfrac{10}{2} = \log 10 - \log 2 = 1 - \log 2$$
+  <p>反過來，看到 $\log 2$ 和 $\log 5$ 一起出現時，記住 $\log 2 + \log 5 = \log 10 = 1$，常常能讓整條算式瞬間化簡！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（基礎：同底對數的合併與化簡）</span>
+  <p>求下列各式的值：<br>
+  (1) $\log_6 4 + \log_6 9$　　(2) $\log_2 48 - \log_2 3 - \dfrac{1}{2}\log_2 16$<br>
+  (3) $\log 25 + 2\log 2 + \log\sqrt{10}$　　(4) $2\log_3 6 - \log_3 4 - \log_3 \dfrac{1}{3}$</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：同底對數相加減時，先把對數前面的係數「收進真數當次方」，再用「加變乘、減變除」合併成單一對數，看真數能不能整理成底數的次方。</p>
+    <p>(1) 同底相加，真數相乘：
+      $$\log_6 4 + \log_6 9 = \log_6 (4 \times 9) = \log_6 36 = \log_6 (6^2) = 2$$
+    </p>
+    <p>(2) 先將 $\dfrac{1}{2}\log_2 16 = \log_2 (16^{1/2}) = \log_2 4$（或直接看出 $\log_2 16 = 4$，故 $\dfrac{1}{2}\cdot 4 = 2$）：
+      $$\log_2 48 - \log_2 3 - \dfrac{1}{2}\log_2 16 = \log_2 \dfrac{48}{3} - 2 = \log_2 16 - 2 = 4 - 2 = 2$$
+    </p>
+    <p>(3) 觀察到 $25 = 5^2$，搭配 $2\log 2$ 正好出現黃金配對：
+      $$\log 25 + 2\log 2 + \log\sqrt{10} = 2\log 5 + 2\log 2 + \log(10^{1/2}) = 2(\log 5 + \log 2) + \dfrac{1}{2} = 2 \cdot 1 + \dfrac{1}{2} = \dfrac{5}{2}$$
+      （也可以全部合併：$\log(25 \times 2^2 \times 10^{1/2}) = \log(100 \cdot 10^{1/2}) = \log(10^{5/2}) = \dfrac{5}{2}$。）
+    </p>
+    <p>(4) 先將係數 $2$ 收入真數，再合併乘除：
+      $$2\log_3 6 - \log_3 4 - \log_3 \dfrac{1}{3} = \log_3 (6^2) - \log_3 4 - \log_3 \dfrac{1}{3} = \log_3 \dfrac{36}{4 \times \frac{1}{3}} = \log_3 (9 \times 3) = \log_3 27 = 3$$
+    </p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（進階：以已知對數表出目標對數）</span>
+  <p>設 $\log 2 = a$、$\log 3 = b$，試以 $a, b$ 表示下列各式：<br>
+  (1) $\log 72$　　(2) $\log 45$　　(3) $\log \sqrt{0.6}$</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：看到「以 $\log 2 = a, \log 3 = b$ 表示某數的常用對數」，標準步驟是把真數做<strong>質因數分解</strong>，分解成 $2, 3, 5, 10$ 的次方組合；只要看到 $5$ 就改成 $\dfrac{10}{2}$，最後拆成 $\log 2$、$\log 3$ 與 $\log 10 = 1$！</p>
+    <p>(1) 將 $72$ 質因數分解：$72 = 8 \times 9 = 2^3 \times 3^2$，故
+      $$\log 72 = \log(2^3 \times 3^2) = 3\log 2 + 2\log 3 = 3a + 2b$$
+    </p>
+    <p>(2) $45 = 9 \times 5 = 3^2 \times \dfrac{10}{2}$，故
+      $$\log 45 = \log\left(3^2 \times \dfrac{10}{2}\right) = 2\log 3 + \log 10 - \log 2 = 2b + 1 - a = 1 - a + 2b$$
+    </p>
+    <p>(3) 先把根號變 $\dfrac{1}{2}$ 次方提到前面，再把小數 $0.6$ 化為分數 $\dfrac{6}{10} = \dfrac{2 \times 3}{10}$：
+      $$\log\sqrt{0.6} = \dfrac{1}{2}\log\dfrac{2 \times 3}{10} = \dfrac{1}{2}(\log 2 + \log 3 - \log 10) = \dfrac{a + b - 1}{2}$$
+    </p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（逆向：已知部分對數值，用運算性質求其他對數）</span>
+  <p>設 $a \gt 0,\ a \ne 1$，已知 $\log_a 2 = 2$、$\log_a 3 = 3$。求 (1) $\log_a 12$　(2) $\log_a \dfrac{27}{4}$。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：題目只給了 $2$ 與 $3$ 的對數，所以要把目標真數 $12$、$\dfrac{27}{4}$ 拆成只含 $2$ 與 $3$ 的乘除與次方（質因數分解），再套用運算性質。這是「逆向使用運算律」的標準思路。</p>
+    <p>(1) <strong>拆解</strong>：$12 = 2^2 \times 3$。<br>
+    <strong>套用積的對數</strong>：$\log_a 12 = \log_a (2^2 \times 3) = \log_a(2^2) + \log_a 3$。<br>
+    <strong>套用次方的對數</strong>：$\log_a(2^2) = 2\log_a 2 = 2 \times 2 = 4$。<br>
+    <strong>代入</strong>：$\log_a 12 = 4 + 3 = 7$。</p>
+    <p>(2) <strong>拆解</strong>：$\dfrac{27}{4} = \dfrac{3^3}{2^2}$。<br>
+    <strong>套用商的對數</strong>：$\log_a \dfrac{3^3}{2^2} = \log_a(3^3) - \log_a(2^2)$。<br>
+    <strong>套用次方的對數</strong>：$\log_a(3^3) = 3 \times 3 = 9$，$\log_a(2^2) = 2 \times 2 = 4$。<br>
+    <strong>代入</strong>：$\log_a \dfrac{27}{4} = 9 - 4 = 5$。</p>
+    <p><strong>檢查</strong>：由 $\log_a 12 = 7$ 可得 $a^7 = 12$；又由 $\log_a 2 = 2$ 得 $a^2 = 2$，$\log_a 3 = 3$ 得 $a^3 = 3$。因此 $a^7 = a^4 \cdot a^3 = (a^2)^2 \cdot a^3 = 2^2 \cdot 3 = 12$，與 $a^7 = 12$ 相符。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（易錯陷阱：化簡對數式時要先看定義域）</span>
+  <p>化簡 $\log_2 (x^2 - 1) - \log_2 (x - 1)$，並求出化簡前的定義域與化簡後的定義域。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：能用商的對數性質合併，但要先確認：<strong>化簡之前的式子</strong>有哪些限制。運算律只對「真數為正」的情況成立，所以定義域要先算。</p>
+    <p><strong>第一步（化簡前的定義域）</strong>：兩個對數都要有意義，所以同時需要
+    $$x^2 - 1 \gt 0 \qquad \text{且} \qquad x - 1 \gt 0$$
+    由 $x - 1 \gt 0$ 得 $x \gt 1$；此時 $x^2 - 1 = (x-1)(x+1)$，在 $x \gt 1$ 時必然為正，所以兩個條件合併後的定義域為 $x \gt 1$。</p>
+    <p><strong>第二步（合併）</strong>：
+    $$\log_2 (x^2 - 1) - \log_2 (x - 1) = \log_2 \dfrac{x^2 - 1}{x - 1} = \log_2 \dfrac{(x-1)(x+1)}{x - 1}$$
+    約去 $x - 1$（因為 $x \gt 1$，所以 $x - 1 \ne 0$，約分合法）得
+    $$= \log_2 (x + 1)$$
+    <strong>第三步（化簡後的定義域）</strong>：$\log_2(x+1)$ 只要求 $x + 1 \gt 0$，也就是 $x \gt -1$。這比原來的定義域 $x \gt 1$ 寬，所以化簡後的式子在 $x \le 1$ 的部分<strong>多出來的值不等於原式</strong>。</p>
+    <p><strong>結論</strong>：化簡後的結果 $\log_2(x+1)$ 只有在 $x \gt 1$ 時才與原式相等。如果題目沒有交代定義域，答案要寫成「$x \gt 1$ 時，原式 $= \log_2(x+1)$」。</p>
+    <p><strong>檢查</strong>：取 $x = 3$，左邊 $\log_2 8 - \log_2 2 = 3 - 1 = 2$，右邊 $\log_2 4 = 2$，相等。取 $x = -3$，左邊 $\log_2 8 - \log_2(-4)$ 中第二項無意義，所以不能代入。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（應用：用對數把乘方化為乘法，估算 $1.5^{10}$）</span>
+  <p>已知 $\log 2 \approx 0.3010$、$\log 3 \approx 0.4771$。估算 $1.5^{10}$ 的值（取 $1.5^{10}$ 的整數位與小數一位即可）。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：$1.5^{10}$ 手算很費力，但取對數後，次方會變成係數，乘法變成加減。最後只要把對數值還原成真數即可。</p>
+    <p><strong>第一步（把 $1.5$ 化為分數）</strong>：$1.5 = \dfrac{3}{2}$，所以 $\log 1.5 = \log 3 - \log 2 \approx 0.4771 - 0.3010 = 0.1761$。<br>
+    <strong>第二步（次方提到前面）</strong>：$\log\left(1.5^{10}\right) = 10 \log 1.5 \approx 1.761$。<br>
+    <strong>第三步（還原）</strong>：$1.5^{10} = 10^{1.761}$。把 $1.761$ 拆成首數 $1$ 與尾數 $0.761$，因為 $\log 5.7 \approx 0.7559$、$\log 5.8 \approx 0.7634$，而 $0.761$ 恰好落在這兩者之間，所以 $10^{0.761}$ 介於 $5.7$ 與 $5.8$ 之間，取約 $5.77$，於是 $1.5^{10} \approx 57.7$。<br>
+    <strong>檢查</strong>：直接計算 $1.5^{10} = 57.665\ldots$，誤差在 $0.1$ 以內，合理。</p>
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ol>
+    <li><strong>把真數的和拆開</strong>：寫成 $\log(M + N) = \log M + \log N$。<br>
+    <em>為什麼錯：</em>加法不能穿過對數。取 $M = N = 4$，左邊 $\log 8 \approx 0.903$，右邊 $2 \log 4 \approx 1.204$，不相等。<br>
+    <em>正確寫法：</em>只有「真數的積」才能拆成「對數的和」。</li>
+    <li><strong>把對數的積寫成積的對數的積</strong>：寫成 $\log(MN) = (\log M)(\log N)$。<br>
+    <em>為什麼錯：</em>取 $M = N = 10$，左邊 $\log 100 = 2$，右邊 $1 \times 1 = 1$。<br>
+    <em>正確寫法：</em>$\log(MN) = \log M + \log N$。</li>
+    <li><strong>漏掉次方的係數</strong>：寫成 $\log(M^3) = (\log M)^3$。<br>
+    <em>正確寫法：</em>$\log(M^3) = 3\log M$。次方要「提到前面當係數」，不是變成次方。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>三條基本運算律：積變和、商變差、次方變係數。它們都是指數律 $a^x \cdot a^y = a^{x+y}$ 的翻版。</li>
+    <li>逆向使用時，先把真數質因數分解，再套用運算律，目標是只剩下已知的對數值。</li>
+    <li>化簡前一定要先寫出定義域，化簡後的定義域可能變寬。</li>
+    <li>估算大數或小數的次方時，取常用對數後把次方變係數，最後再還原成真數。</li>
+  </ol>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、換底公式與連乘化簡</h2>
+<p>上一節的三條運算性質都有一個共同前提：<strong>必須同底數！</strong>那如果題目出現了不同底數的對數，例如要算 $\log_2 3 \cdot \log_3 5 \cdot \log_5 8$，或是你想用只有常用對數鍵（$\log$）的工程計算機算出 $\log_2 7$ 的近似值，該怎麼辦？這就需要本單元最萬用的「任意門」——<strong>換底公式</strong>。</p>
+
+<div class="box thm">
+  <span class="label">定理　換底公式與三大推論</span>
+  <p>設 $a, b, c$ 皆為正數，且 $a \ne 1,\ c \ne 1$，則：</p>
+  $$\log_a b = \dfrac{\log_c b}{\log_c a}$$
+  <p>（記憶法：<strong>「真數在上、底數在下」</strong>，想換成什麼合法的新底數 $c$ 都可以，最常換成常用對數 $c = 10$。）</p>
+  <p>由換底公式立即得到以下極好用的推論（以下各對數均假設有意義）：</p>
+  <ol>
+    <li><strong>倒數關係</strong>：$\log_a b \cdot \log_b a = 1$，也就是 $\log_b a = \dfrac{1}{\log_a b}$（底數與真數互換，值取倒數）。</li>
+    <li><strong>連鎖律（連乘約分）</strong>：$\log_a b \cdot \log_b c = \log_a c$；推廣到多項連乘：
+      $$\log_{a_1} a_2 \cdot \log_{a_2} a_3 \cdots \log_{a_{n-1}} a_n = \log_{a_1} a_n$$
+    </li>
+    <li><strong>指數中的換底互換律</strong>：對 $a, b, c \gt  0$ 且 $c \ne 1$，恆有
+      $$a^{\log_c b} = b^{\log_c a}$$
+      （底數 $a$ 與指數裡對數的真數 $b$ 可以直接對調！）</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 推導：換底公式與互換律的證明</span>
+  <p><strong>1. 換底公式的證明：</strong><br>
+  設 $x = \log_a b$，依對數定義有 $a^x = b$。因為等號兩邊都是正數，我們對兩邊<strong>同取以 $c$ 為底的對數</strong>：
+  $$\log_c (a^x) = \log_c b$$
+  把左邊的次方 $x$ 提到前面：
+  $$x \cdot \log_c a = \log_c b$$
+  因為 $a \ne 1$，所以 $\log_c a \ne 0$，兩邊同除以 $\log_c a$ 即得：
+  $$x = \dfrac{\log_c b}{\log_c a}, \qquad \text{即} \quad \log_a b = \dfrac{\log_c b}{\log_c a}$$
+  </p>
+  <p><strong>2. 倒數與連鎖律的證明：</strong><br>
+  全部換成常用對數（底數 $10$），分數直接約分就一目了然：
+  $$\log_a b \cdot \log_b c = \dfrac{\log b}{\log a} \cdot \dfrac{\log c}{\log b} = \dfrac{\log c}{\log a} = \log_a c$$
+  特別令 $c = a$，即得 $\log_a b \cdot \log_b a = \log_a a = 1$。
+  </p>
+  <p><strong>3. $a^{\log_c b} = b^{\log_c a}$ 的證明：</strong><br>
+  對左右兩邊同取以 $c$ 為底的對數：
+  $$\log_c\left(a^{\log_c b}\right) = (\log_c b)(\log_c a) = (\log_c a)(\log_c b) = \log_c\left(b^{\log_c a}\right)$$
+  因為以 $c$ 為底的對數函數是一對一的，兩邊對數相等即得真數相等：$a^{\log_c b} = b^{\log_c a}$！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（基礎：換底公式與連乘化簡）</span>
+  <p>求下列各式的值：<br>
+  (1) $\log_2 3 \cdot \log_3 5 \cdot \log_5 8$　　(2) $(\log_2 9 + \log_4 3)(\log_3 4 + \log_9 8)$　　(3) $\dfrac{2}{\log_2 12} + \dfrac{1}{\log_3 12}$</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：遇到不同底的對數相乘，立刻想到「換底約分」或「連鎖律」；遇到底數是某數的次方（如 $4 = 2^2,\ 9 = 3^2$），立刻用 $\log_{a^m} b^n = \dfrac{n}{m}\log_a b$ 統一底數；遇到對數在分母且真數相同，立刻用倒數公式 $\dfrac{1}{\log_a b} = \log_b a$ 翻上來變同底！</p>
+    <p>(1) 全部換成常用對數（或直接用連鎖律）：
+      $$\log_2 3 \cdot \log_3 5 \cdot \log_5 8 = \dfrac{\log 3}{\log 2} \cdot \dfrac{\log 5}{\log 3} \cdot \dfrac{\log 8}{\log 5} = \dfrac{\log 8}{\log 2} = \log_2 8 = 3$$
+    </p>
+    <p>(2) 先把第一個括號統一成底數 $2$，第二個括號統一成底數 $3$：</p>
+    <ul>
+      <li>$\log_2 9 + \log_4 3 = \log_2 (3^2) + \log_{2^2} 3 = 2\log_2 3 + \dfrac{1}{2}\log_2 3 = \dfrac{5}{2}\log_2 3$。</li>
+      <li>$\log_3 4 + \log_9 8 = \log_3 (2^2) + \log_{3^2} (2^3) = 2\log_3 2 + \dfrac{3}{2}\log_3 2 = \dfrac{7}{2}\log_3 2$。</li>
+    </ul>
+    <p>兩者相乘，再利用倒數關係 $\log_2 3 \cdot \log_3 2 = 1$：
+      $$\left(\dfrac{5}{2}\log_2 3\right)\left(\dfrac{7}{2}\log_3 2\right) = \dfrac{35}{4} \cdot (\log_2 3 \cdot \log_3 2) = \dfrac{35}{4}$$
+    </p>
+    <p>(3) 看到分母的真數都是 $12$，用倒數公式 $\dfrac{1}{\log_a 12} = \log_{12} a$ 翻上來，立刻變成同底數 $12$：
+      $$\dfrac{2}{\log_2 12} + \dfrac{1}{\log_3 12} = 2\log_{12} 2 + \log_{12} 3 = \log_{12}(2^2 \times 3) = \log_{12} 12 = 1$$
+    </p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（進階：不同底的換算與指數連等式）</span>
+  <p>(1) 已知 $\log_2 3 = a$、$\log_3 7 = b$，試以 $a, b$ 表示 $\log_{42} 56$。<br>
+  (2) 已知 $2^x = 3^y = 12$，求 $\dfrac{2}{x} + \dfrac{1}{y}$ 的值。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：(1) 觀察已知條件 $\log_2 3 = a$ 與 $\log_3 7 = b$，哪個數字在兩個式子都出現？是 <strong>$3$</strong>！所以最聰明的策略是把 $\log_{42} 56$ 統一換底成以 $3$ 為底（也可以換成底數 $2$，因為 $\log_2 7 = \log_2 3 \cdot \log_3 7 = ab$）。<br>
+    (2) 看到 $2^x = 3^y = 12$ 又要求 $\dfrac{2}{x} + \dfrac{1}{y}$，用對數把 $x, y$ 解出來後取倒數，正好變成以 $12$ 為底的對數！</p>
+    <p>(1) <strong>解法一（以共同出現的 $3$ 為新底）</strong>：<br>
+      由已知得 $\log_3 2 = \dfrac{1}{a}$、$\log_3 7 = b$。又 $56 = 2^3 \times 7$、$42 = 2 \times 3 \times 7$，故
+      $$\log_{42} 56 = \dfrac{\log_3 56}{\log_3 42} = \dfrac{\log_3 (2^3 \times 7)}{\log_3 (2 \times 3 \times 7)} = \dfrac{3\log_3 2 + \log_3 7}{\log_3 2 + \log_3 3 + \log_3 7} = \dfrac{\dfrac{3}{a} + b}{\dfrac{1}{a} + 1 + b}$$
+      分子、分母同乘 $a$ 消去繁分數，得：
+      $$\log_{42} 56 = \dfrac{3 + ab}{1 + a + ab}$$
+      （<strong>解法二（換底成 $2$）</strong>：先算 $\log_2 7 = \log_2 3 \cdot \log_3 7 = ab$，則 $\log_{42} 56 = \dfrac{\log_2(2^3 \cdot 7)}{\log_2(2 \cdot 3 \cdot 7)} = \dfrac{3 + ab}{1 + a + ab}$，一樣簡潔！）
+    </p>
+    <p>(2) <strong>對數法</strong>：由 $2^x = 12$ 得 $x = \log_2 12$，故 $\dfrac{1}{x} = \log_{12} 2$；由 $3^y = 12$ 得 $y = \log_3 12$，故 $\dfrac{1}{y} = \log_{12} 3$。因此
+      $$\dfrac{2}{x} + \dfrac{1}{y} = 2\log_{12} 2 + \log_{12} 3 = \log_{12} (2^2 \times 3) = \log_{12} 12 = 1$$
+      （<strong>指數法對照</strong>：由 $2 = 12^{1/x}$、$3 = 12^{1/y}$，得 $2^2 \cdot 3 = 12^{2/x} \cdot 12^{1/y} = 12^{2/x + 1/y}$；左邊是 $12^1$，比較指數得 $\dfrac{2}{x} + \dfrac{1}{y} = 1$。兩種方法殊途同歸！）
+    </p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（逆向：已知一個底數的對數值，用它表示另一個對數）</span>
+  <p>設 $\log_2 3 = a$，試以 $a$ 表示 $\log_{12} 18$。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：已知量全部是以 $2$ 為底的對數，而目標的底數是 $12$。要把兩者放在同一個底數下，最直接的做法是「換底」，把所有對數都換成以 $2$ 為底。換底的目的，是讓已知的 $a$ 能夠出現在答案裡。</p>
+    <p><strong>第一步（換底）</strong>：由換底公式，取新底數 $c = 2$，得
+    $$\log_{12} 18 = \dfrac{\log_2 18}{\log_2 12}$$
+    <strong>第二步（把真數拆成 $2$ 與 $3$ 的乘積）</strong>：
+    $$18 = 2 \times 3^2 \quad \Longrightarrow \quad \log_2 18 = \log_2 2 + 2\log_2 3 = 1 + 2a$$
+    $$12 = 2^2 \times 3 \quad \Longrightarrow \quad \log_2 12 = 2 + \log_2 3 = 2 + a$$
+    <strong>第三步（代入）</strong>：
+    $$\log_{12} 18 = \dfrac{1 + 2a}{2 + a}$$
+    <strong>檢查</strong>：取 $a = \log_2 3 \approx 1.585$，代入得 $\dfrac{1 + 3.170}{2 + 1.585} = \dfrac{4.170}{3.585} \approx 1.163$。另一方面直接算 $\dfrac{\log 18}{\log 12} = \dfrac{1.2553}{1.0792} \approx 1.163$，兩者相符。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14（應用：只有常用對數鍵的計算機，求 $\log_2 7$ 的近似值）</span>
+  <p>一台計算機只有 $\log$ 鍵（以 $10$ 為底）。已知 $\log 7 \approx 0.8451$、$\log 2 \approx 0.3010$，求 $\log_2 7$ 的近似值（取兩位小數），並說明為什麼這樣做是合理的。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：計算機沒有直接算「以 $2$ 為底」的按鍵，所以必須用換底公式，把問題轉成計算機會算的以 $10$ 為底的對數。這正是換底公式最實用的地方。</p>
+    <p><strong>第一步（換底）</strong>：取新底數 $c = 10$，得
+    $$\log_2 7 = \dfrac{\log 7}{\log 2}$$
+    <strong>第二步（代入）</strong>：
+    $$\log_2 7 \approx \dfrac{0.8451}{0.3010} \approx 2.8076$$
+    <strong>第三步（取兩位小數）</strong>：$\log_2 7 \approx 2.81$。<br>
+    <strong>檢查</strong>：$2^{2.81} = 2^2 \times 2^{0.81} \approx 4 \times 1.753 \approx 7.0$，與 $7$ 非常接近，所以答案合理。</p>
+    <p><strong>為什麼合理？</strong>換底公式是恆等式，不是近似；誤差只來自代入的四位小數。若使用更精確的常用對數表，誤差可以更小。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15（易錯陷阱：商的對數與換底公式的混淆）</span>
+  <p>求 $\dfrac{\log_2 8}{\log_2 4}$ 的值。有同學的解法是「$\dfrac{\log_2 8}{\log_2 4} = \log_2 8 - \log_2 4 = \log_2 2 = 1$」。請指出錯誤並給出正確答案。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：分子與分母都是對數，但「分數」與「兩個對數相減」是兩種不同的運算。看到「兩個對數相除」，就應該想到這是<strong>換底公式的逆用</strong>，而不是商的對數性質。</p>
+    <p><strong>錯誤在哪裡？</strong>商的對數性質是 $\log_a \dfrac{M}{N} = \log_a M - \log_a N$，它的左邊是「真數的商」。題目中的 $\dfrac{\log_2 8}{\log_2 4}$ 左邊是「對數的商」，兩者完全不同。把對數的商直接寫成對數的差，是最常見的錯誤。</p>
+    <p><strong>正確解法</strong>：由換底公式的逆用，$\dfrac{\log_2 8}{\log_2 4} = \log_4 8$（分子的真數 $8$ 放在上面，分母的真數 $4$ 當成新底數）。<br>
+    而 $\log_4 8 = \dfrac{\log_2 8}{\log_2 4} = \dfrac{3}{2}$，或用 $4 = 2^2$、$8 = 2^3$ 直接計算：$\log_{2^2} 2^3 = \dfrac{3}{2}\log_2 2 = \dfrac{3}{2}$。</p>
+    <p><strong>檢查</strong>：$\log_4 8 \approx \dfrac{0.9031}{0.6021} \approx 1.5$，與 $\dfrac{3}{2}$ 相符；而錯誤答案 $1$ 不符。</p>
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ol>
+    <li><strong>把不同底數的對數直接相乘合併</strong>：寫成 $\log_2 3 \cdot \log_4 5 = \log_2 15$。<br>
+    <em>為什麼錯：</em>取數值，左邊約為 $1.585 \times 1.161 \approx 1.840$，右邊 $\log_2 15 \approx 3.907$，不相等。乘法不能穿過對數。<br>
+    <em>正確做法：</em>先換底統一，或利用「連鎖」$\log_a b \cdot \log_b c = \log_a c$（中間的底數與真數必須接得上）。</li>
+    <li><strong>換底時分子分母位置顛倒</strong>：寫成 $\log_2 5 = \dfrac{\log 2}{\log 5}$。<br>
+    <em>為什麼錯：</em>換底公式的口訣是「<strong>真數在上、底數在下</strong>」。正確寫法是 $\log_2 5 = \dfrac{\log 5}{\log 2}$，數值約為 $2.32$（$\dfrac{\log 2}{\log 5}$ 約為 $0.43$，明顯不對）。</li>
+    <li><strong>把對數的商誤當成差</strong>：例題 15 的錯誤，$\dfrac{\log_2 8}{\log_2 4} \ne \log_2 8 - \log_2 4$。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>換底公式 $\log_a b = \dfrac{\log_c b}{\log_c a}$：新的真數 $b$ 在上，舊底數 $a$ 在下，新底數 $c$ 任意（$c \ne 1$）。</li>
+    <li>三個推論：倒數關係 $\log_a b \cdot \log_b a = 1$、連鎖律 $\log_a b \cdot \log_b c = \log_a c$、互換律 $a^{\log_c b} = b^{\log_c a}$。</li>
+    <li>計算機只有常用對數鍵時，任何底數的對數都可以用換底公式算出來。</li>
+    <li>分子分母都是對數的分數，常可以用換底公式逆用，化為單一對數。</li>
+  </ol>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、對數函數的圖形與性質</h2>
+<p>把底數 $a$（$a \gt  0,\ a \ne 1$）固定下來，讓真數 $x \gt  0$ 自由變動，每一個 $x$ 都唯一對應一個實數 $y = \log_a x$，這就定義了一個以 $a$ 為底的<strong>對數函數</strong> $f(x) = \log_a x$。</p>
+<p>為了看清它的長相，我們先挑選兩個最具代表性的底數：$a = 2$（大於 $1$）與 $a = \dfrac{1}{2}$（介於 $0$ 與 $1$ 之間），列出幾個容易心算的對應點：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>$x$</th>
+      <th>$\dfrac{1}{4}$</th>
+      <th>$\dfrac{1}{2}$</th>
+      <th>$1$</th>
+      <th>$2$</th>
+      <th>$4$</th>
+      <th>$8$</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>$y = \log_2 x$</th>
+      <td>$-2$</td>
+      <td>$-1$</td>
+      <td>$0$</td>
+      <td>$1$</td>
+      <td>$2$</td>
+      <td>$3$</td>
+    </tr>
+    <tr>
+      <th>$y = \log_{1/2} x$</th>
+      <td>$2$</td>
+      <td>$1$</td>
+      <td>$0$</td>
+      <td>$-1$</td>
+      <td>$-2$</td>
+      <td>$-3$</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>把這些點描到直角坐標平面上，並順手加上 $y = \log_4 x$ 與 $y = \log_{1/4} x$ 一起觀察，就得到對數函數家族的完整圖像：</p>
+
+<svg width="600" height="360" viewBox="0 0 600 360" role="img" aria-label="對數函數家族圖形：y=log_2 x、y=log_4 x、y=log_{1/2} x 與 y=log_{1/4} x 皆通過 (1,0) 且以 y 軸為鉛直漸近線">
+  <defs>
+    <marker id="log6arr" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8,4.5 L0,8 Z" fill="#1f2933"/>
+    </marker>
+  </defs>
+  <!-- 輔助網格 -->
+  <g stroke="#e8e5dc" stroke-width="1">
+    <line x1="162" y1="24" x2="162" y2="338"/>
+    <line x1="234" y1="24" x2="234" y2="338"/>
+    <line x1="306" y1="24" x2="306" y2="338"/>
+    <line x1="378" y1="24" x2="378" y2="338"/>
+    <line x1="450" y1="24" x2="450" y2="338"/>
+    <line x1="522" y1="24" x2="522" y2="338"/>
+    <line x1="22" y1="84" x2="565" y2="84"/>
+    <line x1="22" y1="132" x2="565" y2="132"/>
+    <line x1="22" y1="228" x2="565" y2="228"/>
+    <line x1="22" y1="276" x2="565" y2="276"/>
+  </g>
+  <!-- 坐標軸 -->
+  <line x1="22" y1="180" x2="572" y2="180" stroke="#1f2933" stroke-width="1.8" marker-end="url(#log6arr)"/>
+  <line x1="90" y1="342" x2="90" y2="18" stroke="#1f2933" stroke-width="1.8" marker-end="url(#log6arr)"/>
+  <!-- 鉛直漸近線強調 -->
+  <line x1="90" y1="340" x2="90" y2="26" stroke="#c0392b" stroke-width="2" stroke-dasharray="6,5"/>
+  <!-- 水平輔助線 y = 1 -->
+  <line x1="90" y1="132" x2="555" y2="132" stroke="#5f6b7a" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <text x="408" y="152" font-size="12" fill="#5f6b7a">y = 1（交點 x 坐標＝底數 a）</text>
+  <!-- 刻度與標籤 -->
+  <g font-size="13" fill="#5f6b7a" text-anchor="middle">
+    <text x="78" y="196">O</text>
+    <text x="162" y="199">1</text>
+    <text x="234" y="199">2</text>
+    <text x="306" y="199">3</text>
+    <text x="378" y="199">4</text>
+    <text x="450" y="199">5</text>
+    <text x="522" y="199">6</text>
+  </g>
+  <g font-size="13" fill="#5f6b7a" text-anchor="end">
+    <text x="82" y="88">2</text>
+    <text x="82" y="136">1</text>
+    <text x="82" y="232">−1</text>
+    <text x="82" y="280">−2</text>
+  </g>
+  <text x="576" y="185" font-size="15" font-style="italic" fill="#1f2933">x</text>
+  <text x="98" y="24" font-size="15" font-style="italic" fill="#1f2933">y</text>
+  <text x="52" y="42" font-size="12" fill="#c0392b" text-anchor="middle">漸近線</text>
+  <text x="52" y="57" font-size="12" fill="#c0392b" text-anchor="middle">x = 0</text>
+  <!-- 四條對數曲線 -->
+  <path d="M 99.0,324.0 L 99.6,319.5 L 100.3,315.0 L 100.9,310.5 L 101.7,306.0 L 102.5,301.5 L 103.3,297.0 L 104.2,292.5 L 105.1,288.0 L 106.2,283.4 L 107.3,278.9 L 108.4,274.4 L 109.6,269.9 L 111.0,265.4 L 112.4,260.9 L 113.9,256.4 L 115.5,251.9 L 117.2,247.4 L 119.0,242.9 L 121.0,238.4 L 123.1,233.9 L 125.3,229.4 L 127.7,224.9 L 130.2,220.4 L 132.9,215.9 L 135.8,211.4 L 138.9,206.8 L 142.1,202.3 L 145.7,197.8 L 149.4,193.3 L 153.4,188.8 L 157.6,184.3 L 162.2,179.8 L 167.0,175.3 L 172.2,170.8 L 177.8,166.3 L 183.7,161.8 L 190.0,157.3 L 196.7,152.8 L 203.8,148.3 L 211.5,143.8 L 219.7,139.3 L 228.4,134.8 L 237.7,130.2 L 247.6,125.7 L 258.2,121.2 L 269.5,116.7 L 281.6,112.2 L 294.5,107.7 L 308.2,103.2 L 322.9,98.7 L 338.5,94.2 L 355.3,89.7 L 373.1,85.2 L 392.1,80.7 L 412.4,76.2 L 434.1,71.7 L 457.2,67.2 L 481.9,62.7 L 508.3,58.2 L 536.4,53.7" fill="none" stroke="#2f5d8a" stroke-width="2.6"/>
+  <path d="M 91.4,315.5 L 91.6,312.1 L 91.7,308.8 L 91.9,305.5 L 92.1,302.2 L 92.3,298.9 L 92.6,295.6 L 92.8,292.3 L 93.1,289.0 L 93.4,285.7 L 93.7,282.3 L 94.1,279.0 L 94.5,275.7 L 95.0,272.4 L 95.5,269.1 L 96.0,265.8 L 96.6,262.5 L 97.3,259.2 L 98.0,255.9 L 98.9,252.6 L 99.7,249.2 L 100.7,245.9 L 101.8,242.6 L 103.0,239.3 L 104.3,236.0 L 105.7,232.7 L 107.3,229.4 L 109.0,226.1 L 110.9,222.8 L 113.0,219.4 L 115.4,216.1 L 117.9,212.8 L 120.7,209.5 L 123.8,206.2 L 127.2,202.9 L 130.9,199.6 L 135.0,196.3 L 139.5,193.0 L 144.5,189.7 L 149.9,186.3 L 156.0,183.0 L 162.6,179.7 L 169.9,176.4 L 177.9,173.1 L 186.7,169.8 L 196.4,166.5 L 207.1,163.2 L 218.8,159.9 L 231.7,156.6 L 245.9,153.2 L 261.6,149.9 L 278.8,146.6 L 297.8,143.3 L 318.6,140.0 L 341.5,136.7 L 366.8,133.4 L 394.5,130.1 L 425.1,126.8 L 458.7,123.4 L 495.7,120.1 L 536.4,116.8" fill="none" stroke="#3c8c74" stroke-width="2.4"/>
+  <path d="M 99.0,36.0 L 99.6,40.5 L 100.3,45.0 L 100.9,49.5 L 101.7,54.0 L 102.5,58.5 L 103.3,63.0 L 104.2,67.5 L 105.1,72.0 L 106.2,76.6 L 107.3,81.1 L 108.4,85.6 L 109.6,90.1 L 111.0,94.6 L 112.4,99.1 L 113.9,103.6 L 115.5,108.1 L 117.2,112.6 L 119.0,117.1 L 121.0,121.6 L 123.1,126.1 L 125.3,130.6 L 127.7,135.1 L 130.2,139.6 L 132.9,144.1 L 135.8,148.6 L 138.9,153.2 L 142.1,157.7 L 145.7,162.2 L 149.4,166.7 L 153.4,171.2 L 157.6,175.7 L 162.2,180.2 L 167.0,184.7 L 172.2,189.2 L 177.8,193.7 L 183.7,198.2 L 190.0,202.7 L 196.7,207.2 L 203.8,211.7 L 211.5,216.2 L 219.7,220.7 L 228.4,225.2 L 237.7,229.8 L 247.6,234.3 L 258.2,238.8 L 269.5,243.3 L 281.6,247.8 L 294.5,252.3 L 308.2,256.8 L 322.9,261.3 L 338.5,265.8 L 355.3,270.3 L 373.1,274.8 L 392.1,279.3 L 412.4,283.8 L 434.1,288.3 L 457.2,292.8 L 481.9,297.3 L 508.3,301.8 L 536.4,306.3" fill="none" stroke="#c05621" stroke-width="2.6"/>
+  <path d="M 91.4,44.5 L 91.6,47.9 L 91.7,51.2 L 91.9,54.5 L 92.1,57.8 L 92.3,61.1 L 92.6,64.4 L 92.8,67.7 L 93.1,71.0 L 93.4,74.3 L 93.7,77.7 L 94.1,81.0 L 94.5,84.3 L 95.0,87.6 L 95.5,90.9 L 96.0,94.2 L 96.6,97.5 L 97.3,100.8 L 98.0,104.1 L 98.9,107.4 L 99.7,110.8 L 100.7,114.1 L 101.8,117.4 L 103.0,120.7 L 104.3,124.0 L 105.7,127.3 L 107.3,130.6 L 109.0,133.9 L 110.9,137.2 L 113.0,140.6 L 115.4,143.9 L 117.9,147.2 L 120.7,150.5 L 123.8,153.8 L 127.2,157.1 L 130.9,160.4 L 135.0,163.7 L 139.5,167.0 L 144.5,170.3 L 149.9,173.7 L 156.0,177.0 L 162.6,180.3 L 169.9,183.6 L 177.9,186.9 L 186.7,190.2 L 196.4,193.5 L 207.1,196.8 L 218.8,200.1 L 231.7,203.4 L 245.9,206.8 L 261.6,210.1 L 278.8,213.4 L 297.8,216.7 L 318.6,220.0 L 341.5,223.3 L 366.8,226.6 L 394.5,229.9 L 425.1,233.2 L 458.7,236.6 L 495.7,239.9 L 536.4,243.2" fill="none" stroke="#8b5cf6" stroke-width="2.4"/>
+  <!-- 關鍵點 -->
+  <circle cx="162" cy="180" r="5" fill="#1f2933"/>
+  <text x="176" y="172" font-size="13" font-weight="600" fill="#1f2933">(1, 0)</text>
+  <circle cx="234" cy="132" r="4.5" fill="#2f5d8a"/>
+  <text x="234" y="121" font-size="12" text-anchor="middle" fill="#2f5d8a">(2, 1)</text>
+  <circle cx="378" cy="132" r="4.5" fill="#3c8c74"/>
+  <text x="378" y="119" font-size="12" text-anchor="middle" fill="#3c8c74">(4, 1)</text>
+  <!-- 曲線名稱 -->
+  <text x="536" y="45" font-size="13" font-weight="600" text-anchor="end" fill="#2f5d8a">y = log₂ x</text>
+  <text x="536" y="110" font-size="13" font-weight="600" text-anchor="end" fill="#3c8c74">y = log₄ x</text>
+  <text x="536" y="236" font-size="13" font-weight="600" text-anchor="end" fill="#8b5cf6">y = log₁/₄ x</text>
+  <text x="536" y="324" font-size="13" font-weight="600" text-anchor="end" fill="#c05621">y = log₁/₂ x</text>
+</svg>
+
+<p>仔細看上圖，你會發現四條曲線呈現極美的對稱與規律：例如 $y = \log_{1/2} x = -\log_2 x$，所以它與 $y = \log_2 x$ 恰好<strong>對稱於 $x$ 軸</strong>！而且只要畫一條水平線 $y = 1$，它與曲線 $y = \log_a x$ 的交點 $x$ 坐標就是 $a$（因為 $\log_a a = 1$）——這是看圖直接比較底數大小的超級絕招：<strong>在第一象限中，水平線 $y = 1$ 越靠右邊交到的曲線，底數 $a$ 越大！</strong>（或者說，在 $x \gt  1$ 時，底數越大，圖形越貼近 $x$ 軸。）</p>
+
+<div class="box thm">
+  <span class="label">性質　對數函數 $y = \log_a x$（$a \gt  0,\ a \ne 1$）的完整特性</span>
+  <table>
+    <thead>
+      <tr>
+        <th>性質</th>
+        <th>$a \gt  1$（例如 $y = \log_2 x$）</th>
+        <th>$0 \lt  a \lt  1$（例如 $y = \log_{1/2} x$）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th>定義域</th>
+        <td colspan="2">全體正實數 $\{x \mid x \gt  0\}$（圖形全在 $y$ 軸右側）</td>
+      </tr>
+      <tr>
+        <th>值域</th>
+        <td colspan="2">全體實數 $\mathbb{R}$</td>
+      </tr>
+      <tr>
+        <th>必過定點</th>
+        <td colspan="2">$(1, 0)$（因為 $\log_a 1 = 0$）</td>
+      </tr>
+      <tr>
+        <th>漸近線</th>
+        <td colspan="2">$y$ 軸（直線 $x = 0$）為鉛直漸近線</td>
+      </tr>
+      <tr>
+        <th>單調性</th>
+        <td><strong>嚴格遞增</strong>：$x_1 \lt  x_2 \iff \log_a x_1 \lt  \log_a x_2$</td>
+        <td><strong>嚴格遞減</strong>：$x_1 \lt  x_2 \iff \log_a x_1 \gt  \log_a x_2$</td>
+      </tr>
+      <tr>
+        <th>正負區間</th>
+        <td>$x \gt  1 \Rightarrow y \gt  0$；$0 \lt  x \lt  1 \Rightarrow y \lt  0$</td>
+        <td>$x \gt  1 \Rightarrow y \lt  0$；$0 \lt  x \lt  1 \Rightarrow y \gt  0$</td>
+      </tr>
+      <tr>
+        <th>凹凸性</th>
+        <td><strong>凹口向下</strong>（向上凸）：<br>$\dfrac{\log_a x_1 + \log_a x_2}{2} \le \log_a \dfrac{x_1 + x_2}{2}$</td>
+        <td><strong>凹口向上</strong>（向下凸）：<br>$\dfrac{\log_a x_1 + \log_a x_2}{2} \ge \log_a \dfrac{x_1 + x_2}{2}$</td>
+      </tr>
+      <tr>
+        <th>互相對稱</th>
+        <td colspan="2">$y = \log_a x$ 與 $y = \log_{1/a} x$ 的圖形<strong>對稱於 $x$ 軸</strong></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>對數函數與指數函數的鏡像關係</h3>
+<p>還記得上一課畫過的指數函數 $y = 2^x$ 嗎？把 $y = 2^x$ 和 $y = \log_2 x$ 畫在同一張坐標平面上，並畫出 $45^\circ$ 對角線 $y = x$，奇蹟就出現了：</p>
+
+<svg width="460" height="440" viewBox="0 0 460 440" role="img" aria-label="指數函數 y=2^x 與對數函數 y=log_2 x 的圖形關於直線 y=x 對稱，標示對稱點 (0,1)與(1,0)、(1,2)與(2,1)、(2,4)與(4,2) 以及 (-1,0.5)與(0.5,-1)">
+  <defs>
+    <marker id="sym6arr" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8,4.5 L0,8 Z" fill="#1f2933"/>
+    </marker>
+  </defs>
+  <!-- 輕量網格（每格 46px，原點在 (170, 270)） -->
+  <g stroke="#ece9e0" stroke-width="1">
+    <line x1="32" y1="40" x2="32" y2="412"/>
+    <line x1="78" y1="40" x2="78" y2="412"/>
+    <line x1="124" y1="40" x2="124" y2="412"/>
+    <line x1="216" y1="40" x2="216" y2="412"/>
+    <line x1="262" y1="40" x2="262" y2="412"/>
+    <line x1="308" y1="40" x2="308" y2="412"/>
+    <line x1="354" y1="40" x2="354" y2="412"/>
+    <line x1="400" y1="40" x2="400" y2="412"/>
+    <line x1="28" y1="40" x2="412" y2="40"/>
+    <line x1="28" y1="86" x2="412" y2="86"/>
+    <line x1="28" y1="132" x2="412" y2="132"/>
+    <line x1="28" y1="178" x2="412" y2="178"/>
+    <line x1="28" y1="224" x2="412" y2="224"/>
+    <line x1="28" y1="316" x2="412" y2="316"/>
+    <line x1="28" y1="362" x2="412" y2="362"/>
+    <line x1="28" y1="408" x2="412" y2="408"/>
+  </g>
+  <!-- 坐標軸 -->
+  <line x1="24" y1="270" x2="424" y2="270" stroke="#1f2933" stroke-width="1.8" marker-end="url(#sym6arr)"/>
+  <line x1="170" y1="418" x2="170" y2="22" stroke="#1f2933" stroke-width="1.8" marker-end="url(#sym6arr)"/>
+  <text x="430" y="275" font-size="15" font-style="italic" fill="#1f2933">x</text>
+  <text x="178" y="28" font-size="15" font-style="italic" fill="#1f2933">y</text>
+  <!-- 刻度 -->
+  <g font-size="12" fill="#5f6b7a" text-anchor="middle">
+    <text x="158" y="286">O</text>
+    <text x="124" y="286">−1</text>
+    <text x="78" y="286">−2</text>
+    <text x="216" y="286">1</text>
+    <text x="262" y="286">2</text>
+    <text x="308" y="286">3</text>
+    <text x="354" y="286">4</text>
+  </g>
+  <g font-size="12" fill="#5f6b7a" text-anchor="end">
+    <text x="162" y="228">1</text>
+    <text x="162" y="182">2</text>
+    <text x="162" y="136">3</text>
+    <text x="162" y="90">4</text>
+    <text x="162" y="320">−1</text>
+    <text x="162" y="366">−2</text>
+  </g>
+  <!-- 對稱軸 y = x -->
+  <line x1="32" y1="408" x2="400" y2="40" stroke="#7c8794" stroke-width="1.8" stroke-dasharray="7,5"/>
+  <text x="382" y="76" font-size="14" font-weight="600" fill="#5f6b7a">y = x</text>
+  <!-- 垂直對稱連線 -->
+  <g stroke="#c05621" stroke-width="1.4" stroke-dasharray="3,3">
+    <line x1="170" y1="224" x2="216" y2="270"/>
+    <line x1="216" y1="178" x2="262" y2="224"/>
+    <line x1="262" y1="86" x2="354" y2="178"/>
+    <line x1="124" y1="247" x2="193" y2="316"/>
+  </g>
+  <!-- 指數曲線 y = 2^x -->
+  <path d="M 32.0,264.2 L 36.5,263.8 L 41.1,263.4 L 45.6,262.9 L 50.1,262.4 L 54.7,261.9 L 59.2,261.3 L 63.7,260.7 L 68.3,260.1 L 72.8,259.4 L 77.3,258.6 L 81.9,257.8 L 86.4,256.9 L 90.9,256.0 L 95.5,255.0 L 100.0,254.0 L 104.5,252.8 L 109.1,251.6 L 113.6,250.3 L 118.1,248.9 L 122.7,247.5 L 127.2,245.9 L 131.7,244.2 L 136.3,242.3 L 140.8,240.4 L 145.3,238.3 L 149.9,236.0 L 154.4,233.6 L 158.9,231.1 L 163.5,228.3 L 168.0,225.4 L 172.5,222.2 L 177.1,218.8 L 181.6,215.2 L 186.1,211.3 L 190.7,207.2 L 195.2,202.7 L 199.7,198.0 L 204.3,192.9 L 208.8,187.4 L 213.3,181.6 L 217.9,175.4 L 222.4,168.7 L 226.9,161.5 L 231.5,153.8 L 236.0,145.6 L 240.5,136.8 L 245.1,127.4 L 249.6,117.3 L 254.1,106.5 L 258.7,95.0 L 263.2,82.6 L 267.7,69.4 L 272.3,55.2 L 276.8,40.0" fill="none" stroke="#2f5d8a" stroke-width="2.8"/>
+  <!-- 對數曲線 y = log_2 x -->
+  <path d="M 175.8,408.0 L 176.2,403.5 L 176.6,398.9 L 177.1,394.4 L 177.6,389.9 L 178.1,385.3 L 178.7,380.8 L 179.3,376.3 L 179.9,371.7 L 180.6,367.2 L 181.4,362.7 L 182.2,358.1 L 183.1,353.6 L 184.0,349.1 L 185.0,344.5 L 186.0,340.0 L 187.2,335.5 L 188.4,330.9 L 189.7,326.4 L 191.1,321.9 L 192.5,317.3 L 194.1,312.8 L 195.8,308.3 L 197.7,303.7 L 199.6,299.2 L 201.7,294.7 L 204.0,290.1 L 206.4,285.6 L 208.9,281.1 L 211.7,276.5 L 214.6,272.0 L 217.8,267.5 L 221.2,262.9 L 224.8,258.4 L 228.7,253.9 L 232.8,249.3 L 237.3,244.8 L 242.0,240.3 L 247.1,235.7 L 252.6,231.2 L 258.4,226.7 L 264.6,222.1 L 271.3,217.6 L 278.5,213.1 L 286.2,208.5 L 294.4,204.0 L 303.2,199.5 L 312.6,194.9 L 322.7,190.4 L 333.5,185.9 L 345.0,181.3 L 357.4,176.8 L 370.6,172.3 L 384.8,167.7 L 400.0,163.2" fill="none" stroke="#3c8c74" stroke-width="2.8"/>
+  <!-- 點與標籤 -->
+  <circle cx="170" cy="224" r="4.5" fill="#2f5d8a"/>
+  <text x="144" y="210" font-size="12" text-anchor="end" fill="#2f5d8a">(0, 1)</text>
+  <circle cx="216" cy="270" r="4.5" fill="#3c8c74"/>
+  <text x="225" y="264" font-size="12" fill="#3c8c74">(1, 0)</text>
+
+  <circle cx="216" cy="178" r="4.5" fill="#2f5d8a"/>
+  <text x="208" y="172" font-size="12" text-anchor="end" fill="#2f5d8a">(1, 2)</text>
+  <circle cx="262" cy="224" r="4.5" fill="#3c8c74"/>
+  <text x="270" y="236" font-size="12" fill="#3c8c74">(2, 1)</text>
+
+  <circle cx="262" cy="86" r="4.5" fill="#2f5d8a"/>
+  <text x="252" y="84" font-size="12" text-anchor="end" fill="#2f5d8a">(2, 4)</text>
+  <circle cx="354" cy="178" r="4.5" fill="#3c8c74"/>
+  <text x="358" y="196" font-size="12" fill="#3c8c74">(4, 2)</text>
+
+  <circle cx="124" cy="247" r="4" fill="#2f5d8a"/>
+  <text x="116" y="242" font-size="11.5" text-anchor="end" fill="#2f5d8a">(−1, 0.5)</text>
+  <circle cx="193" cy="316" r="4" fill="#3c8c74"/>
+  <text x="202" y="322" font-size="11.5" fill="#3c8c74">(0.5, −1)</text>
+
+  <!-- 曲線名 -->
+  <text x="284" y="54" font-size="14" font-weight="700" fill="#2f5d8a">y = 2ˣ</text>
+  <text x="348" y="154" font-size="14" font-weight="700" fill="#3c8c74">y = log₂ x</text>
+</svg>
+
+<div class="box why">
+  <span class="label">🔍 為什麼 $y = \log_a x$ 與 $y = a^x$ 對稱於直線 $y = x$？又為何 $a \gt  1$ 時圖形凹口向下？</span>
+  <p><strong>1. 對稱於 $y = x$（反函數的幾何意義）：</strong><br>
+  在直角坐標平面上，把點 $P(p, q)$ 的 $x, y$ 坐標互換得到 $P'(q, p)$，兩點的中點 $\left(\dfrac{p+q}{2}, \dfrac{p+q}{2}\right)$ 落在直線 $y = x$ 上，且連線斜率為 $\dfrac{p-q}{q-p} = -1$（與 $y = x$ 垂直），因此 $(p, q)$ 與 $(q, p)$ 必對稱於直線 $y = x$。<br>
+  現在對任何一點 $(p, q)$ 檢驗：
+  $$\text{點 } (p, q) \text{ 在 } y = \log_a x \text{ 上} \iff q = \log_a p \iff p = a^q \iff \text{點 } (q, p) \text{ 在 } y = a^x \text{ 上}$$
+  所以把 $y = a^x$ 的整條曲線沿著鏡子 $y = x$ 翻折，點點對應、分毫不差地重合到 $y = \log_a x$ 上！這也立刻解釋了所有「交換性質」：指數函數的定義域 $\mathbb{R}$、值域 $(0,\infty)$、定點 $(0,1)$、水平漸近線 $y=0$，一翻折就全部變成對數函數的值域 $\mathbb{R}$、定義域 $(0,\infty)$、定點 $(1,0)$、鉛直漸近線 $x=0$！</p>
+  <p><strong>2. 為什麼 $a \gt  1$ 時 $y = \log_a x$ 凹口向下？</strong><br>
+  任取曲線上兩點 $A(x_1, \log_a x_1)$ 與 $B(x_2, \log_a x_2)$（$x_1 \ne x_2$）。連線段（割線）$\overline{AB}$ 的中點 $y$ 坐標是 $\dfrac{\log_a x_1 + \log_a x_2}{2}$，而中點正上方曲線上的 $y$ 坐標是 $\log_a \dfrac{x_1 + x_2}{2}$。比較兩者：
+  $$\dfrac{\log_a x_1 + \log_a x_2}{2} = \dfrac{1}{2}\log_a(x_1 x_2) = \log_a \sqrt{x_1 x_2}$$
+  由高一學過的<strong>算幾不等式</strong>，$\sqrt{x_1 x_2} \lt  \dfrac{x_1 + x_2}{2}$（因為 $x_1 \ne x_2$）。當 $a \gt  1$ 時，$\log_a x$ 嚴格遞增，所以
+  $$\dfrac{\log_a x_1 + \log_a x_2}{2} = \log_a \sqrt{x_1 x_2} \lt  \log_a \dfrac{x_1 + x_2}{2}$$
+  這代表「<strong>曲線永遠拱在割線的上方</strong>」，即<strong>凹口向下</strong>！當 $0 \lt  a \lt  1$ 時，因為 $\log_a x$ 嚴格遞減，不等號方向反過來，曲線永遠沉在割線下方，即<strong>凹口向上</strong>。</p>
+</div>
+
+<svg width="540" height="310" viewBox="0 0 540 310" role="img" aria-label="y = log_2 x 的凹口向下圖解：弦 AB 的中點 M(2.5, 1) 嚴格位於曲線點 P(2.5, log_2 2.5) 的下方，且與幾何平均點 G(2, 1) 等高">
+  <defs>
+    <marker id="ccv6arr" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8,4.5 L0,8 Z" fill="#1f2933"/>
+    </marker>
+  </defs>
+  <!-- 坐標軸（原點 (70, 210), sx=80, sy=72） -->
+  <line x1="30" y1="210" x2="510" y2="210" stroke="#1f2933" stroke-width="1.8" marker-end="url(#ccv6arr)"/>
+  <line x1="70" y1="296" x2="70" y2="22" stroke="#1f2933" stroke-width="1.8" marker-end="url(#ccv6arr)"/>
+  <text x="516" y="215" font-size="15" font-style="italic" fill="#1f2933">x</text>
+  <text x="78" y="28" font-size="15" font-style="italic" fill="#1f2933">y</text>
+  <!-- 刻度 -->
+  <g font-size="12.5" fill="#5f6b7a" text-anchor="middle">
+    <text x="58" y="226">O</text>
+    <text x="150" y="228">1</text>
+    <text x="230" y="228">2</text>
+    <text x="270" y="228" fill="#c05621" font-weight="600">2.5</text>
+    <text x="390" y="228">4</text>
+    <text x="470" y="228">5</text>
+  </g>
+  <g font-size="12.5" fill="#5f6b7a" text-anchor="end">
+    <text x="62" y="142">1</text>
+    <text x="62" y="70">2</text>
+    <text x="62" y="286">−1</text>
+  </g>
+  <!-- 輔助虛線 -->
+  <line x1="70" y1="138" x2="270" y2="138" stroke="#5f6b7a" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <line x1="230" y1="138" x2="230" y2="210" stroke="#5f6b7a" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <line x1="270" y1="114.8" x2="270" y2="210" stroke="#c05621" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <line x1="390" y1="66" x2="390" y2="210" stroke="#5f6b7a" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <!-- 曲線 y = log_2 x -->
+  <path d="M 106.8,290.7 L 108.6,285.6 L 110.5,280.6 L 112.6,275.5 L 114.7,270.5 L 116.9,265.5 L 119.2,260.4 L 121.7,255.4 L 124.2,250.4 L 126.9,245.3 L 129.8,240.3 L 132.7,235.2 L 135.9,230.2 L 139.1,225.2 L 142.6,220.1 L 146.2,215.1 L 150.0,210.0 L 153.9,205.0 L 158.1,200.0 L 162.5,194.9 L 167.1,189.9 L 171.9,184.9 L 177.0,179.8 L 182.3,174.8 L 187.9,169.7 L 193.7,164.7 L 199.9,159.7 L 206.3,154.6 L 213.1,149.6 L 220.2,144.6 L 227.7,139.5 L 235.5,134.5 L 243.8,129.4 L 252.4,124.4 L 261.4,119.4 L 271.0,114.3 L 281.0,109.3 L 291.4,104.2 L 302.4,99.2 L 314.0,94.2 L 326.1,89.1 L 338.8,84.1 L 352.2,79.1 L 366.2,74.0 L 381.0,69.0 L 396.4,63.9 L 412.6,58.9 L 429.7,53.9 L 447.5,48.8 L 466.3,43.8 L 486.0,38.7" fill="none" stroke="#2f5d8a" stroke-width="2.8"/>
+  <!-- 割線 AB -->
+  <line x1="150" y1="210" x2="390" y2="66" stroke="#c05621" stroke-width="2" stroke-dasharray="6,4"/>
+  <!-- 垂直差距強調線 M -> P -->
+  <line x1="270" y1="138" x2="270" y2="114.8" stroke="#c0392b" stroke-width="2.8"/>
+  <!-- 點與標註 -->
+  <circle cx="150" cy="210" r="4.5" fill="#2f5d8a"/>
+  <text x="150" y="246" font-size="12.5" text-anchor="middle" fill="#2f5d8a">A(1, 0)</text>
+  <circle cx="390" cy="66" r="4.5" fill="#2f5d8a"/>
+  <text x="398" y="82" font-size="12.5" fill="#2f5d8a">B(4, 2)</text>
+  <circle cx="230" cy="138" r="4.5" fill="#3c8c74"/>
+  <text x="218" y="130" font-size="12" text-anchor="end" fill="#3c8c74">G(√(1·4), 1) = (2, 1)</text>
+  <circle cx="270" cy="138" r="4.5" fill="#c05621"/>
+  <text x="282" y="152" font-size="12" fill="#c05621">割線中點 M(2.5, 1)</text>
+  <circle cx="270" cy="114.8" r="4.5" fill="#c0392b"/>
+  <text x="266" y="102" font-size="12" text-anchor="end" fill="#c0392b">P(2.5, log₂ 2.5 ≈ 1.32)</text>
+  <text x="488" y="34" font-size="13.5" font-weight="700" text-anchor="end" fill="#2f5d8a">y = log₂ x</text>
+</svg>
+
+<h3>對數函數圖形的平移、對稱與「神奇伸縮」</h3>
+<p>把 $y = \log_a x$ 做幾何變換，除了常見的平移與對稱之外，對數函數還有一項獨門絕技：</p>
+
+<div class="box thm">
+  <span class="label">性質　對數函數圖形的平移、對稱與伸縮等價性</span>
+  <ul>
+    <li><strong>平移</strong>：$y = \log_a (x - h) + k$ 是將 $y = \log_a x$ <strong>向右平移 $h$ 單位、向上平移 $k$ 單位</strong>（若 $h \lt  0$ 則向左，若 $k \lt  0$ 則向下）。此時定義域變為 $x \gt  h$，鉛直漸近線移至 <strong>$x = h$</strong>，原來的定點 $(1, 0)$ 移至 $(1 + h, k)$。</li>
+    <li><strong>對稱</strong>：
+      <ul>
+        <li>$y = -\log_a x = \log_{1/a} x$ 與 $y = \log_a x$ <strong>對稱於 $x$ 軸</strong>。</li>
+        <li>$y = \log_a (-x)$（定義域 $x \lt  0$）與 $y = \log_a x$ <strong>對稱於 $y$ 軸</strong>。</li>
+        <li>$y = -\log_a (-x)$ 與 $y = \log_a x$ <strong>對稱於原點</strong>。</li>
+      </ul>
+    </li>
+    <li><strong>水平伸縮等價於垂直平移（高頻考點！）</strong>：對任意常數 $c \gt  0$，
+      $$y = \log_a (cx) = \log_a x + \log_a c$$
+      因此，將 $y = \log_a x$ 做水平伸縮（$x$ 換成 $cx$），得到的圖形竟然可以透過<strong>單純向上（或向下）垂直平移 $\log_a c$ 單位</strong>完全重合！</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 為什麼對數函數的「水平伸縮」居然等於「垂直平移」？</span>
+  <p>對多項式函數（例如 $y = x^2$ 與 $y = (2x)^2 = 4x^2$），水平壓縮會讓拋物線開口變窄，無論怎麼上下左右平移都絕對無法重合。但對數函數卻打破了這個直覺！原因就在於對數的積法則：$\log_a(cx) = \log_a c + \log_a x$——真數乘上倍數 $c$，在高度上只不過加上一個固定常數 $\log_a c$。</p>
+  <p>這與上一課指數函數的性質剛好「左右互換」：在指數函數中，<strong>垂直伸縮 $y = c \cdot a^x = a^{x + \log_a c}$ 等價於水平平移</strong>；經過直線 $y = x$ 的鏡像翻折，到了對數函數就變成<strong>水平伸縮 $y = \log_a(cx) = \log_a x + \log_a c$ 等價於垂直平移</strong>！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 16（基礎～中階：利用單調性與中介值比較對數大小）</span>
+  <p>比較下列各組數的大小：<br>
+  (1) $a = \log_2 5$、$b = \log_4 20$、$c = 2$<br>
+  (2) $x = \log_{1/3} 2$、$y = \log_{1/3} \dfrac{1}{2}$、$z = \left(\dfrac{1}{3}\right)^2$<br>
+  (3) $p = \log_2 3$、$q = \log_3 4$、$r = \log_4 5$</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：比較對數大小有三大戰術——<strong>① 盡量化成同底數</strong>再比真數；<strong>② 不同類型先用 $0, \frac{1}{2}, 1$ 當分界線</strong>分組；<strong>③ 底數與真數都不同時，尋找適當的有理數（如 $\frac{3}{2}, \frac{5}{4}$）當「中介值」夾擊</strong>！</p>
+    <p>(1) <strong>同底化</strong>：注意到 $4 = 2^2$，把三個數全化成底數 $4$：</p>
+    <ul>
+      <li>$a = \log_2 5 = \log_{2^2} (5^2) = \log_4 25$</li>
+      <li>$b = \log_4 20$</li>
+      <li>$c = 2 = \log_4 (4^2) = \log_4 16$</li>
+    </ul>
+    <p>因為底數 $4 \gt  1$，$\log_4 x$ 嚴格遞增，且 $25 \gt  20 \gt  16$，所以 $a \gt  b \gt  c$。</p>
+    <p>(2) <strong>用 $0$ 與 $\dfrac{1}{2}$ 分組</strong>：</p>
+    <ul>
+      <li>$x = \log_{1/3} 2 \lt  \log_{1/3} 1 = 0$（底數 $\dfrac{1}{3} \lt  1$ 嚴格遞減，真數 $2 \gt  1$ 故為負數）。</li>
+      <li>$z = \left(\dfrac{1}{3}\right)^2 = \dfrac{1}{9}$，滿足 $0 \lt  z \lt  \dfrac{1}{2}$。</li>
+      <li>$y = \log_{1/3} \dfrac{1}{2} = \log_3 2$。因為 $2^2 = 4 \gt  3 \implies 2 \gt  \sqrt{3} = 3^{1/2}$，所以 $y = \log_3 2 \gt  \log_3 (3^{1/2}) = \dfrac{1}{2}$。</li>
+    </ul>
+    <p>綜合得 $y \gt  \dfrac{1}{2} \gt  z \gt  0 \gt  x$，故 $y \gt  z \gt  x$。</p>
+    <p>(3) <strong>中介值夾擊</strong>：先觀察 $p, q, r$ 都介於 $1$ 與 $2$ 之間。</p>
+    <ul>
+      <li>先拿 $\dfrac{3}{2}$ 比較 $p$ 與 $q$：
+        $$\log_2 3 \text{ 與 } \dfrac{3}{2} = \log_2 (2^{3/2}) = \log_2 \sqrt{8} \implies \text{因 } 3 = \sqrt{9} \gt  \sqrt{8},\ \text{得 } p = \log_2 3 \gt  \dfrac{3}{2}$$
+        $$\log_3 4 \text{ 與 } \dfrac{3}{2} = \log_3 (3^{3/2}) = \log_3 \sqrt{27} \implies \text{因 } 4 = \sqrt{16} \lt  \sqrt{27},\ \text{得 } q = \log_3 4 \lt  \dfrac{3}{2}$$
+        因此 $p \gt  \dfrac{3}{2} \gt  q$。
+      </li>
+      <li>再拿 $\dfrac{5}{4}$ 比較 $q$ 與 $r$（比較次方只需兩邊四次方即可免去根號！）：
+        $$q = \log_3 4 \gt  \dfrac{5}{4} \iff 4^4 \gt  3^5 \iff 256 \gt  243 \quad (\text{成立！})$$
+        $$r = \log_4 5 \lt  \dfrac{5}{4} \iff 5^4 \lt  4^5 \iff 625 \lt  1024 \quad (\text{成立！})$$
+        因此 $q \gt  \dfrac{5}{4} \gt  r$。
+      </li>
+    </ul>
+    <p>串起來得 $p \gt  q \gt  r$！（一般規律：當 $x \gt  1$ 時，$\log_x (x+1)$ 隨 $x$ 增大而嚴格遞減。）</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 17（進階：圖形平移、伸縮等價性與實根個數）</span>
+  <p>(1) 函數 $y = \log_2(4x - 8)$ 的圖形可由 $y = \log_2 x$ 的圖形經過怎樣的平移得到？並求它的定義域、漸近線方程式與 $x$ 軸交點坐標。<br>
+  (2) 判斷方程式 $\log_2 x = 4 - x$ 有幾個實數解，並找出這個解落在哪兩個連續整數之間。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：(1) 看到 $\log_2(4x - 8)$ 裡 $x$ 的係數不是 $1$，先把係數 $4$ 提出來再用積法則拆開成常數，就會現出「標準平移式」的原形！<br>
+    (2) 超越方程式（對數混雜一次多項式）無法用純代數解出精確公式，看到這類題目要立刻轉化成「兩個函數圖形的交點個數」，再用單調性與端點代入勘根！</p>
+    <p>(1) 把真數的公因數 $4$ 提出並拆開：
+      $$y = \log_2 [4(x - 2)] = \log_2 4 + \log_2(x - 2) = \log_2(x - 2) + 2$$
+      由此一眼看出：</p>
+    <ul>
+      <li><strong>平移方式</strong>：將 $y = \log_2 x$ 的圖形<strong>向右平移 $2$ 單位，再向上平移 $2$ 單位</strong>即可完全重合。</li>
+      <li><strong>定義域</strong>：$4x - 8 \gt  0 \implies x \gt  2$。</li>
+      <li><strong>漸近線</strong>：鉛直漸近線為直線 $x = 2$。</li>
+      <li><strong>$x$ 軸交點</strong>：令 $y = 0 \implies \log_2(4x - 8) = 0 \implies 4x - 8 = 2^0 = 1 \implies x = \dfrac{9}{4}$，故交點為 $\left(\dfrac{9}{4}, 0\right)$。</li>
+    </ul>
+    <p>(2) 設 $f(x) = \log_2 x$、$g(x) = 4 - x$（定義域皆考慮 $x \gt  0$）：</p>
+    <ul>
+      <li>$f(x) = \log_2 x$ 在 $(0, \infty)$ 上<strong>嚴格遞增</strong>，值從 $-\infty$ 一路增至 $+\infty$。</li>
+      <li>$g(x) = 4 - x$ 在 $(0, \infty)$ 上<strong>嚴格遞減</strong>，值從 $4$ 一路減至 $-\infty$。</li>
+    </ul>
+    <p>一增一減且皆連續，兩圖形必有且<strong>僅有 $1$ 個交點</strong>，故原方程式恰有 <strong>$1$ 個實數解</strong>。代整數找區間（勘根）：</p>
+    <ul>
+      <li>當 $x = 2$：$f(2) = \log_2 2 = 1$，$g(2) = 4 - 2 = 2$，此時 $f(2) \lt  g(2)$。</li>
+      <li>當 $x = 3$：$f(3) = \log_2 3 \gt  \log_2 2 = 1$，$g(3) = 4 - 3 = 1$，此時 $f(3) \gt  g(3)$。</li>
+    </ul>
+    <p>因為在 $x = 2$ 到 $x = 3$ 之間兩曲線高低互換，所以唯一實數解落在區間 <strong>$(2, 3)$</strong> 之間。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 18（進階：反函數對稱性與凹凸性應用）</span>
+  <p>(1) 已知直線 $L : x + y = 6$ 與函數 $y = 2^x$ 的圖形交於點 $A(a, b)$，與函數 $y = \log_2 x$ 的圖形交於點 $B(c, d)$，求 $a + c$ 的值。<br>
+  (2) 設 $p, q$ 為不相等的正實數，比較 $\dfrac{\log_2 p + \log_2 q}{2}$ 與 $\log_2 \dfrac{p + q}{2}$ 的大小；若將底數改為 $\dfrac{1}{2}$，兩者大小關係又如何？</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：(1) $2^x = 6 - x$ 根本算不出精確的 $a$，出題老師卻要你求 $a + c$，這強烈暗示「不用個別算出 $a, c$，要用<strong>對稱性</strong>」！<br>
+    (2) 看到「函數值的平均」對決「平均的函數值」，就是標準的<strong>凹凸性</strong>（或配對數性質與算幾不等式）！</p>
+    <p>(1) 觀察三個圖形的對稱性：</p>
+    <ul>
+      <li>$y = 2^x$ 與 $y = \log_2 x$ 互為反函數，圖形關於直線 $y = x$ 對稱。</li>
+      <li>直線 $L : x + y = 6$ 把 $x, y$ 互換後方程式仍是 $y + x = 6$（且其斜率為 $-1$，垂直於 $y = x$），所以直線 $L$ 自身也關於直線 $y = x$ 對稱！</li>
+    </ul>
+    <p>因此，直線 $L$ 與兩曲線的交點 $A(a, b)$ 和 $B(c, d)$ 必定互為關於直線 $y = x$ 的對稱點，亦即
+      $$c = b, \qquad d = a$$
+      又因為 $A(a, b)$ 在直線 $x + y = 6$ 上，故 $a + b = 6$。於是
+      $$a + c = a + b = 6$$
+      （根本不需要解出 $a$ 與 $c$，一步秒殺！）
+    </p>
+    <p>(2) 先將左式合併：
+      $$\dfrac{\log_2 p + \log_2 q}{2} = \dfrac{1}{2}\log_2(pq) = \log_2 \sqrt{pq}$$
+      因為 $p, q \gt  0$ 且 $p \ne q$，由算幾不等式知 $\sqrt{pq} \lt  \dfrac{p + q}{2}$。</p>
+    <ul>
+      <li>當底數為 $2 \gt  1$ 時，$\log_2 x$ 嚴格遞增（圖形凹口向下），故
+        $$\dfrac{\log_2 p + \log_2 q}{2} = \log_2 \sqrt{pq} \lt  \log_2 \dfrac{p + q}{2}$$
+      </li>
+      <li>當底數改為 $\dfrac{1}{2} \in (0, 1)$ 時，$\log_{1/2} x$ 嚴格遞減（圖形凹口向上），不等號反轉，故
+        $$\dfrac{\log_{1/2} p + \log_{1/2} q}{2} = \log_{1/2} \sqrt{pq} \gt  \log_{1/2} \dfrac{p + q}{2}$$
+      </li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 19（逆向：由圖形上的點反求底數與函數式）</span>
+  <p>已知對數函數 $y = \log_a x$（$a \gt 0,\ a \ne 1$）的圖形經過點 $(8, -3)$。(1) 求 $a$；(2) 判斷此函數在 $(0, \infty)$ 上是遞增還是遞減。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：圖形上的點 $(x, y)$ 滿足 $y = \log_a x$，就是 $x = a^y$。把點的坐標代入「指數式」，就能反解出底數 $a$。</p>
+    <p>(1) <strong>代入指數式</strong>：點 $(8, -3)$ 代表 $\log_a 8 = -3$，翻譯成指數式為 $a^{-3} = 8$。<br>
+    <strong>解出 $a$</strong>：$a^{-3} = 8 \Rightarrow a^3 = \dfrac{1}{8} \Rightarrow a = \dfrac{1}{2}$（$a \gt 0$，實數立方根唯一）。<br>
+    <strong>檢查</strong>：$\log_{1/2} 8 = \dfrac{\log 8}{\log(1/2)} = \dfrac{0.9031}{-0.3010} \approx -3$，正確。</p>
+    <p>(2) 因為 $a = \dfrac{1}{2} \lt 1$，依據「$0 \lt a \lt 1$ 時嚴格遞減」，函數 $y = \log_{1/2} x$ 在 $(0, \infty)$ 上是<strong>嚴格遞減</strong>。<br>
+    <strong>直觀檢查</strong>：$x = 1$ 時 $y = 0$，$x = 8$ 時 $y = -3$，$x$ 變大 $y$ 變小，確實是遞減。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 20（應用：利用對數的單調性求函數的最大值）</span>
+  <p>求函數 $y = \log_2 x + \log_2 (8 - x)$ 在定義域內的最大值，並求此時 $x$ 的值。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：這題不是直接找 $\log$ 的最大值，而是因為 $\log_2$ 是遞增函數，「$\log_2 t$ 最大」等價於「$t$ 最大」。所以先把和合併成單一對數，把問題轉化為二次函數的最大值。</p>
+    <p><strong>第一步（定義域）</strong>：兩個真數必須為正，$x \gt 0$ 且 $8 - x \gt 0$，所以定義域為 $0 \lt x \lt 8$。<br>
+    <strong>第二步（合併）</strong>：由積的對數性質，
+    $$y = \log_2 \big[x(8 - x)\big]$$
+    <strong>第三步（化為二次函數）</strong>：令 $t = x(8 - x) = -x^2 + 8x = 16 - (x - 4)^2$。當 $x = 4$ 時 $t$ 最大，$t_{\max} = 16$；且 $0 \lt x \lt 8$ 時 $t \gt 0$，符合真數條件。<br>
+    <strong>第四步（利用遞增性）</strong>：因為 $\log_2$ 嚴格遞增，所以 $y = \log_2 t$ 的最大值發生在 $t$ 最大時：
+    $$y_{\max} = \log_2 16 = 4, \qquad \text{此時 } x = 4$$
+    <strong>檢查</strong>：$x = 4$ 代入原式得 $\log_2 4 + \log_2 4 = 2 + 2 = 4$，與結果相符。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 21（易錯陷阱：$\log_2 (x^2)$ 與 $2\log_2 x$ 的圖形不同）</span>
+  <p>比較函數 $f(x) = \log_2 (x^2)$ 與 $g(x) = 2\log_2 x$ 的定義域與圖形。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：有些人看到 $x^2$ 就想「次方提到前面」，把 $\log_2(x^2)$ 寫成 $2\log_2 x$。這個步驟對 $x \gt 0$ 才成立，所以必須先檢查定義域。</p>
+    <p><strong>定義域</strong>：$f(x)$ 需要 $x^2 \gt 0$，即 $x \ne 0$；$g(x)$ 需要 $x \gt 0$。兩者定義域不同，所以<strong>不是同一個函數</strong>。</p>
+    <p><strong>數值比較</strong>：</p>
+    <ul>
+      <li>$x = 2$：$f(2) = \log_2 4 = 2$，$g(2) = 2\log_2 2 = 2$，相同。</li>
+      <li>$x = -2$：$f(-2) = \log_2 4 = 2$，但 $g(-2) = 2\log_2(-2)$ 無意義。</li>
+    </ul>
+    <p><strong>圖形</strong>：由於 $f(x) = \log_2 (x^2) = 2\log_2 |x|$，$f$ 的圖形對稱於 $y$ 軸，左右兩支都有；而 $g(x) = 2\log_2 x$ 只有 $x \gt 0$ 的右半支，它是 $y = \log_2 x$ 的圖形把縱坐標全部乘以 $2$ 的結果。<br>
+    <strong>結論</strong>：只有在 $x \gt 0$ 時 $f(x) = g(x)$；寫化簡前後的式子時，一定要註明「$x \gt 0$」。</p>
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ol>
+    <li><strong>平移方向寫反</strong>：$y = \log_2(x + 3)$ 寫成「向右平移 $3$ 單位」。<br>
+    <em>為什麼錯：</em>$x + 3 = x - (-3)$，是 $x$ 被替換成 $x + 3$，圖形要「向左」平移 $3$ 單位。<br>
+    <em>避免方法：</em>用定義域判斷：$y = \log_2(x+3)$ 的定義域是 $x \gt -3$，漸近線是 $x = -3$，所以是向左平移。</li>
+    <li><strong>漸近線寫錯</strong>：$y = \log_2(x - 2) + 1$ 的漸近線寫成 $x = 0$。<br>
+    <em>正確寫法：</em>真數等於 $0$ 的地方就是漸近線，$x - 2 = 0$，所以漸近線為 $x = 2$。</li>
+    <li><strong>忘記底數小於 $1$ 會改變單調方向</strong>：誤把 $\log_{1/2} x$ 當成遞增。<br>
+    <em>正確寫法：</em>$0 \lt a \lt 1$ 時 $\log_a x$ 嚴格遞減，圖形「由左上到右下」。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>$y = \log_a x$ 與 $y = a^x$ 關於直線 $y = x$ 對稱，因為 $(p, q)$ 在前者上等價於 $(q, p)$ 在後者上。</li>
+    <li>$a \gt 1$ 時遞增、凹口向下；$0 \lt a \lt 1$ 時遞減、凹口向上。所有圖形都過 $(1, 0)$，以 $y$ 軸為漸近線。</li>
+    <li>$y = \log_a (x - h) + k$ 的定義域是 $x \gt h$，漸近線是 $x = h$，圖形是 $y = \log_a x$ 平移 $(h, k)$。</li>
+    <li>求對數函數的最大或最小值時，先化成單一對數，再利用單調性轉成真數的最大或最小值。</li>
+  </ol>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、對數方程式與對數不等式</h2>
+<p>掌握了「對數的運算性質（代數武器）」與「對數函數的單調性（函數武器）」後，我們就能正式解各種含對數的方程式與不等式。在動手之前，請先把這條<strong>保命鐵則</strong>刻在腦海裡：</p>
+
+<div class="box warn">
+  <span class="label">⚠️ 解對數方程式與不等式的第一鐵則</span>
+  <p>在合併對數（如把 $\log_a f(x) + \log_a g(x)$ 寫成 $\log_a[f(x)g(x)]$）時，<strong>定義域可能會偷偷擴大！</strong>例如當 $f(x)$ 與 $g(x)$ 同時為負數時，$f(x)g(x)$ 卻是正數，會跑出讓原本對數無意義的<strong>增根</strong>！</p>
+  <p>因此，解題永遠遵循兩步驟：<strong>① 一開頭先寫出所有真數 $\gt  0$（與底數 $\gt  0,\ \ne 1$）的範圍；② 解完後務必代回檢查（方程式驗根、不等式取交集）！</strong></p>
+</div>
+
+<div class="box thm">
+  <span class="label">策略　對數方程式與不等式的四大標準題型</span>
+  <ol>
+    <li><strong>同底對決型（方程式）</strong>：化為 $\log_a f(x) = \log_a g(x)$，因 $\log_a x$ 一對一，等價於
+      $$f(x) = g(x) \quad \text{且} \quad f(x) \gt  0,\ g(x) \gt  0$$
+    </li>
+    <li><strong>單調性去對數型（不等式）</strong>：化為 $\log_a f(x) \gt  \log_a g(x)$（若是常數 $k$ 則改寫成 $\log_a (a^k)$），務必先看底數 $a$：
+      <ul>
+        <li>若 <strong>$a \gt  1$</strong>（遞增，<strong>同向</strong>）：$f(x) \gt  g(x) \gt  0$。</li>
+        <li>若 <strong>$0 \lt  a \lt  1$</strong>（遞減，<strong>反向</strong>）：$0 \lt  f(x) \lt  g(x)$。</li>
+      </ul>
+    </li>
+    <li><strong>變數代換型（二次結構）</strong>：出現 $(\log_a x)^2$ 與 $\log_a x$ 時，令 $t = \log_a x$（注意：對數的值域是全體實數，所以 $t \in \mathbb{R}$ 沒有正負限制），解出 $t$ 後再由 $x = a^t$ 還原。</li>
+    <li><strong>兩邊取對數型（底數與指數皆含未知數）</strong>：遇到形如 $x^{\log_a x} = c \cdot x^k$ 時，先定 $x \gt  0$，再對兩邊同取以 $a$ 為底的對數，將指數拉下來變成 $t = \log_a x$ 的二次方程式！</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 22（基礎：對數方程式與增根檢驗）</span>
+  <p>解下列對數方程式：<br>
+  (1) $\log_2(x - 1) + \log_2(x - 3) = 3$　　(2) $\log_4(x + 6) = \log_2 x$</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：看到對數方程式，第一步不要急著合併，先寫「真數 $\gt  0$」；不同底就先換成同底，再脫去對數符號，最後一定要把答案跟第一步的條件核對！</p>
+    <p>(1) <strong>先定真數範圍</strong>：$x - 1 \gt  0$ 且 $x - 3 \gt  0 \implies x \gt  3$。<br>
+      同底相加合併，並將右邊改寫成指數形式（或 $\log_2 8$）：
+      $$\log_2[(x - 1)(x - 3)] = 3 \implies (x - 1)(x - 3) = 2^3 = 8$$
+      展開整理：
+      $$x^2 - 4x + 3 = 8 \implies x^2 - 4x - 5 = 0 \implies (x - 5)(x + 1) = 0$$
+      解得 $x = 5$ 或 $x = -1$。<br>
+      <strong>檢驗</strong>：因為必須滿足 $x \gt  3$，$x = -1$ 會使真數 $x - 1 = -2 \lt  0$（增根，捨去！）；$x = 5$ 合於條件。<br>
+      故方程式的解為 <strong>$x = 5$</strong>。
+    </p>
+    <p>(2) <strong>先定真數範圍</strong>：$x + 6 \gt  0$ 且 $x \gt  0 \implies x \gt  0$。<br>
+      左邊底數 $4 = 2^2$，統一換成底數 $2$：
+      $$\dfrac{1}{2}\log_2(x + 6) = \log_2 x \implies \log_2(x + 6) = 2\log_2 x = \log_2(x^2)$$
+      脫去同底對數得：
+      $$x + 6 = x^2 \implies x^2 - x - 6 = 0 \implies (x - 3)(x + 2) = 0$$
+      解得 $x = 3$ 或 $x = -2$。<br>
+      <strong>檢驗</strong>：因須滿足 $x \gt  0$，捨去 $x = -2$，故解為 <strong>$x = 3$</strong>。
+    </p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 23（中階：對數不等式與底數小於 $1$ 的變號）</span>
+  <p>解下列對數不等式：<br>
+  (1) $\log_3(2x - 1) \le \log_3(x + 4)$　　(2) $\log_{1/2}(x^2 - 3x + 2) \ge -1$</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：解對數不等式就是兩件事——「真數大於 $0$」與「看清底數大於 $1$ 還是小於 $1$」。把兩條不等式的解畫在數線上取<strong>交集</strong>，絕不會錯！</p>
+    <p>(1) <strong>條件一（真數大於 $0$）</strong>：$2x - 1 \gt  0$ 且 $x + 4 \gt  0 \implies x \gt  \dfrac{1}{2}$。<br>
+      <strong>條件二（去對數）</strong>：底數 $3 \gt  1$（嚴格遞增，不等號<strong>不變向</strong>）：
+      $$2x - 1 \le x + 4 \implies x \le 5$$
+      兩條件取交集，得解為 <strong>$\dfrac{1}{2} \lt  x \le 5$</strong>。
+    </p>
+    <p>(2) <strong>條件一（真數大於 $0$）</strong>：
+      $$x^2 - 3x + 2 \gt  0 \implies (x - 1)(x - 2) \gt  0 \implies x \lt  1 \text{ 或 } x \gt  2$$
+      <strong>條件二（去對數）</strong>：把右邊寫成同底對數 $-1 = \log_{1/2}\left(\dfrac{1}{2}\right)^{-1} = \log_{1/2} 2$：
+      $$\log_{1/2}(x^2 - 3x + 2) \ge \log_{1/2} 2$$
+      因為底數 $\dfrac{1}{2}$ 滿足 $0 \lt  \dfrac{1}{2} \lt  1$（嚴格遞減），脫去對數時不等號<strong>必須反向</strong>：
+      $$x^2 - 3x + 2 \le 2 \implies x^2 - 3x \le 0 \implies x(x - 3) \le 0 \implies 0 \le x \le 3$$
+      <strong>取交集</strong>：$(x \lt  1 \text{ 或 } x \gt  2)$ 與 $(0 \le x \le 3)$ 的共同區間為：
+      $$0 \le x \lt  1 \quad \text{或} \quad 2 \lt  x \le 3$$
+    </p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 24（進階：變數代換型與兩邊取對數型）</span>
+  <p>解下列方程式與不等式：<br>
+  (1) $(\log_2 x)^2 - \log_2(4x) - 4 = 0$　　(2) $x^{\log x} = 1000 x^2$　　(3) $(\log_{1/3} x)^2 - \log_{1/3} x - 2 \lt  0$</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：(1) 與 (3) 都帶有「對數的平方」，標準做法是先用積法則拆開常數項，再令 $t = \log_a x$ 變成一元二次式！<br>
+    (2) 底數是 $x$、指數又有 $\log x$，立刻對兩邊同取常用對數 $\log$，就能把指數上的 $\log x$ 搬到前面相乘！</p>
+    <p>(1) 真數條件 $x \gt  0$。先把 $\log_2(4x)$ 拆開：$\log_2(4x) = \log_2 4 + \log_2 x = 2 + \log_2 x$。<br>
+      令 $t = \log_2 x$，原方程式改寫為：
+      $$t^2 - (2 + t) - 4 = 0 \implies t^2 - t - 6 = 0 \implies (t - 3)(t + 2) = 0$$
+      解得 $t = 3$ 或 $t = -2$。還原回 $x$：</p>
+    <ul>
+      <li>$\log_2 x = 3 \implies x = 2^3 = 8$</li>
+      <li>$\log_2 x = -2 \implies x = 2^{-2} = \dfrac{1}{4}$</li>
+    </ul>
+    <p>兩者皆滿足 $x \gt  0$，故解為 <strong>$x = 8$ 或 $x = \dfrac{1}{4}$</strong>。</p>
+    <p>(2) 真數條件 $x \gt  0$。對等號兩邊同取常用對數 $\log$：
+      $$\log\left(x^{\log x}\right) = \log\left(1000 x^2\right)$$
+      左邊將次方 $\log x$ 提到前面，右邊用積法則拆開：
+      $$(\log x) \cdot (\log x) = \log 1000 + \log(x^2) \implies (\log x)^2 = 3 + 2\log x$$
+      移項並令 $t = \log x$：
+      $$t^2 - 2t - 3 = 0 \implies (t - 3)(t + 1) = 0 \implies t = 3 \text{ 或 } t = -1$$
+      還原得 $\log x = 3 \implies x = 10^3 = 1000$，或 $\log x = -1 \implies x = 10^{-1} = \dfrac{1}{10}$。<br>
+      兩者皆大於 $0$，故解為 <strong>$x = 1000$ 或 $x = \dfrac{1}{10}$</strong>。
+    </p>
+    <p>(3) 真數條件 $x \gt  0$。令 $t = \log_{1/3} x$，不等式化為：
+      $$t^2 - t - 2 \lt  0 \implies (t - 2)(t + 1) \lt  0 \implies -1 \lt  t \lt  2$$
+      即 $-1 \lt  \log_{1/3} x \lt  2$。把左右端點寫成底數 $\dfrac{1}{3}$ 的對數：
+      $$\log_{1/3}\left(\dfrac{1}{3}\right)^{-1} \lt  \log_{1/3} x \lt  \log_{1/3}\left(\dfrac{1}{3}\right)^2, \qquad \text{即} \quad \log_{1/3} 3 \lt  \log_{1/3} x \lt  \log_{1/3} \dfrac{1}{9}$$
+      注意底數 $\dfrac{1}{3} \lt  1$（嚴格遞減），脫去對數時<strong>不等號全部反向</strong>：
+      $$\dfrac{1}{9} \lt  x \lt  3$$
+      此區間自動滿足 $x \gt  0$，故解為 <strong>$\dfrac{1}{9} \lt  x \lt  3$</strong>。
+    </p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 25（逆向：已知方程的解，反求參數）</span>
+  <p>已知關於 $x$ 的方程式 $\log_2(x + a) = 3$ 的一個解為 $x = 2$。求實數 $a$ 的值，並說明為什麼這樣求出的 $a$ 合理。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：題目已經給出解 $x = 2$，所以把它代入方程式，就只剩下一個關於 $a$ 的方程。這就是「逆向」的核心：解已知，求未知。</p>
+    <p><strong>第一步（代入）</strong>：把 $x = 2$ 代入，得 $\log_2(2 + a) = 3$。<br>
+    <strong>第二步（翻譯成指數式）</strong>：$2 + a = 2^3 = 8$。<br>
+    <strong>第三步（解出 $a$）</strong>：$a = 8 - 2 = 6$。</p>
+    <p><strong>檢查</strong>：代回原方程，$\log_2(2 + 6) = \log_2 8 = 3$，等號成立。另外真數 $2 + 6 = 8 \gt 0$，符合對數存在條件，所以 $a = 6$ 合理。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 26（應用：用對數解指數不等式，求最少需要的時間）</span>
+  <p>某細菌每小時數量變為原來的 $2$ 倍，一開始有 $1$ 隻。問至少經過幾小時，數量會超過 $100$ 隻？（已知 $\log 2 \approx 0.3010$）</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：經過 $x$ 小時後數量為 $2^x$。題目要求 $2^x \gt 100$，未知數在指數位置，同樣用取對數的方法把指數拉下來。</p>
+    <p><strong>第一步（列不等式）</strong>：$2^x \gt 100$。<br>
+    <strong>第二步（取常用對數）</strong>：底數 $10 \gt 1$，取對數後不等號方向不變：
+    $$x \log 2 \gt \log 100 = 2$$
+    <strong>第三步（解出 $x$）</strong>：$x \gt \dfrac{2}{0.3010} \approx 6.64$。<br>
+    <strong>第四步（看題意取整數）</strong>：小時數 $x$ 要是整數，且 $x \gt 6.64$，所以最小的整數是 $7$。</p>
+    <p><strong>檢查</strong>：$2^6 = 64 \lt 100$，不夠；$2^7 = 128 \gt 100$，超過。答案 $7$ 小時正確。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 27（易錯陷阱：忽略底數的條件而留下增根）</span>
+  <p>解方程式 $\log_x (x + 2) = 2$。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：這題的未知數同時出現在底數與真數。底數的三個條件（$\gt 0$、$\ne 1$）和真數條件（$\gt 0$）都要寫在第一行，最後用它們檢驗答案。</p>
+    <p><strong>第一步（定義域）</strong>：底數 $x \gt 0$ 且 $x \ne 1$；真數 $x + 2 \gt 0$。綜合得 $x \gt 0$ 且 $x \ne 1$。<br>
+    <strong>第二步（翻譯成指數式）</strong>：$x^2 = x + 2$，即 $x^2 - x - 2 = 0$。<br>
+    <strong>第三步（因式分解）</strong>：$(x - 2)(x + 1) = 0$，得 $x = 2$ 或 $x = -1$。<br>
+    <strong>第四步（檢驗）</strong>：$x = -1$ 違反 $x \gt 0$（底數為負），捨去；$x = 2$ 滿足 $x \gt 0$ 且 $x \ne 1$。<br>
+    <strong>檢查</strong>：$\log_2 (2 + 2) = \log_2 4 = 2$，正確。</p>
+    <p><strong>為什麼容易錯？</strong>若只看真數 $x + 2$ 對 $x = -1$ 是 $1 \gt 0$，就會誤以為 $x = -1$ 也是解。但底數 $-1$ 不合法，所以必須把底數條件一起檢查。</p>
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ol>
+    <li><strong>底數小於 $1$ 時忘記變號</strong>：解 $\log_{1/2} f(x) \ge -2$ 時直接寫成 $f(x) \ge 4$。<br>
+    <em>正確寫法：</em>底數 $\dfrac{1}{2} \lt 1$，脫去對數時不等號反向，應為 $f(x) \le 4$。</li>
+    <li><strong>脫去對數時忘記真數為正</strong>：解出 $2x - 1 \le x + 4$ 後直接寫 $x \le 5$，漏掉 $x \gt \dfrac{1}{2}$。<br>
+    <em>正確寫法：</em>先列出所有真數 $\gt 0$，最後與解集取交集。</li>
+    <li><strong>把 $\log_a f = \log_a g$ 只寫成 $f = g$</strong>：<br>
+    <em>正確寫法：</em>同時要求 $f \gt 0$、$g \gt 0$，因為方程解出來的 $x$ 可能使真數為負。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>解對數方程與不等式的第一步永遠是寫出定義域（底數與真數皆合條件）。</li>
+    <li>同底對數方程：化為 $f(x) = g(x)$ 並同時要求 $f, g \gt 0$；解完要驗根。</li>
+    <li>對數不等式：底數 $\gt 1$ 不變向，底數在 $(0, 1)$ 要變向；再與定義域取交集。</li>
+    <li>對數的平方或「對數在指數上」時，用令 $t = \log_a x$ 的代換，化為一元二次問題。</li>
+  </ol>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、常用對數與生活應用</h2>
+<p>因為人類使用十進位，以 $10$ 為底的<strong>常用對數</strong> $\log x$ 是科學與日常生活最常使用的對數。在許多應用題裡，題目通常只給你兩三個基本近似值——最常給的是 $\log 2 \approx 0.3010$、$\log 3 \approx 0.4771$（偶爾加給 $\log 7 \approx 0.8451$）。神奇的是，光靠這三個數字與對數運算律，你就能瞬間推出 $1$ 到 $10$ 所有整數的對數值：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>真數</th>
+      <th>$1$</th>
+      <th>$2$</th>
+      <th>$3$</th>
+      <th>$4 = 2^2$</th>
+      <th>$5 = \frac{10}{2}$</th>
+      <th>$6 = 2 \cdot 3$</th>
+      <th>$7$</th>
+      <th>$8 = 2^3$</th>
+      <th>$9 = 3^2$</th>
+      <th>$10$</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>$\log x$</th>
+      <td>$0$</td>
+      <td>$0.3010$</td>
+      <td>$0.4771$</td>
+      <td>$0.6020$</td>
+      <td>$0.6990$</td>
+      <td>$0.7781$</td>
+      <td>$0.8451$</td>
+      <td>$0.9030$</td>
+      <td>$0.9542$</td>
+      <td>$1$</td>
+    </tr>
+  </tbody>
+</table>
+<p>（註：以上皆為取小數點後四位的常用近似值；精確值中 $\log 4 \approx 0.6021$、$\log 8 \approx 0.9031$、$\log 6 \approx 0.7782$，考試依題目給定之近似值直接運算即可。）</p>
+
+<div class="box thm">
+  <span class="label">整理　科學與生活中的四大對數模型</span>
+  <ol>
+    <li><strong>聲音分貝（Decibel）</strong>：設聽覺下限聲音強度為 $I_0$（$10^{-12}\ \mathrm{W/m^2}$），聲音強度 $I$ 對應的分貝數為
+      $$d = 10 \log \dfrac{I}{I_0}$$
+      <strong>直覺口訣</strong>：強度變 <strong>$10$ 倍</strong>，音量只增加 <strong>$10$ 分貝</strong>；強度變 <strong>$2$ 倍</strong>，音量約增加 $10\log 2 \approx 3.01$ 分貝。
+    </li>
+    <li><strong>溶液酸鹼值（$\mathrm{pH}$ 值）</strong>：設水溶液中氫離子體積莫耳濃度為 $[\mathrm{H}^+]$（單位 $\mathrm{M}$），則
+      $$\mathrm{pH} = -\log [\mathrm{H}^+]$$
+      <strong>直覺口訣</strong>：$\mathrm{pH}$ 值每<strong>下降 $1$</strong>，代表溶液變酸，氫離子濃度 $[\mathrm{H}^+]$ 變為原來的 <strong>$10$ 倍</strong>。
+    </li>
+    <li><strong>地震芮氏規模與釋放能量</strong>：地震規模 $M$ 與釋放能量 $E$（單位：爾格）的經驗公式為
+      $$\log E = 11.8 + 1.5 M$$
+      <strong>直覺口訣</strong>：規模每<strong>增加 $1$ 級</strong>，能量變為 $10^{1.5} = 10\sqrt{10} \approx 31.6$ 倍；規模每<strong>增加 $2$ 級</strong>，能量暴增為 $10^3 = 1000$ 倍！
+    </li>
+    <li><strong>指數成長／衰減的反推時間</strong>：由複利公式 $A = P(1 + r)^n$ 或半衰期公式 $M(t) = M_0\left(\dfrac{1}{2}\right)^{t/T}$，兩邊取常用對數就能直接解出時間 $n$ 或 $t$。</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 為什麼聲音、酸鹼、地震都要用對數來定義刻度？</span>
+  <p>試想一下：圖書館的聲音強度是聽覺下限的 $10,000$ 倍，繁忙馬路是 $100,000,000$ 倍，而噴射機起飛竟然高達 $1,000,000,000,000$（一兆）倍！如果直接用原始強度溝通，每天新聞都要唸十幾個零，而且在座標軸上根本畫不進同一張圖。</p>
+  <p>更有趣的是，根據生理心理學的<strong>韋伯–費希納定律（Weber–Fechner law）</strong>，人類的聽覺、視覺與觸覺對刺激的主觀感受，本來就大致與「刺激強度的<strong>對數</strong>」成正比——也就是說，我們大腦感知到的「大聲一點」其實對應到聲音強度的<strong>等倍增加</strong>！取了對數以後，把橫跨 $12$ 個數量級（$10^0$ 到 $10^{12}$ 倍）的龐大範圍，優雅地壓縮成 $0$ 到 $120$ 分貝的均勻刻度：</p>
+</div>
+
+<svg width="620" height="205" viewBox="0 0 620 205" role="img" aria-label="對數尺度壓縮示意圖：0 到 120 分貝的均勻線性刻度，對應聲音強度由 1 倍到 10 的 12 次方倍的指數成長">
+  <!-- 標題 -->
+  <text x="310" y="20" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1f2933">對數尺度的壓縮威力：分貝（上方線性增加）vs. 聲音強度倍數（下方等比暴增）</text>
+  <!-- 刻度主軸 -->
+  <line x1="40" y1="88" x2="582" y2="88" stroke="#2f5d8a" stroke-width="3"/>
+  <!-- 7 個均勻刻度：x = 55, 140, 225, 310, 395, 480, 565 -->
+  <g stroke="#2f5d8a" stroke-width="2">
+    <line x1="55" y1="80" x2="55" y2="96"/>
+    <line x1="140" y1="80" x2="140" y2="96"/>
+    <line x1="225" y1="80" x2="225" y2="96"/>
+    <line x1="310" y1="80" x2="310" y2="96"/>
+    <line x1="395" y1="80" x2="395" y2="96"/>
+    <line x1="480" y1="80" x2="480" y2="96"/>
+    <line x1="565" y1="80" x2="565" y2="96"/>
+  </g>
+  <!-- 上方：分貝數 -->
+  <g font-size="13" font-weight="600" text-anchor="middle" fill="#2f5d8a">
+    <text x="55" y="72">0 dB</text>
+    <text x="140" y="72">20 dB</text>
+    <text x="225" y="72">40 dB</text>
+    <text x="310" y="72">60 dB</text>
+    <text x="395" y="72">80 dB</text>
+    <text x="480" y="72">100 dB</text>
+    <text x="565" y="72">120 dB</text>
+  </g>
+  <!-- 下方：強度倍數 -->
+  <g font-size="13" font-weight="600" text-anchor="middle" fill="#c05621">
+    <text x="55" y="114">10⁰ (1)</text>
+    <text x="140" y="114">10²</text>
+    <text x="225" y="114">10⁴</text>
+    <text x="310" y="114">10⁶</text>
+    <text x="395" y="114">10⁸</text>
+    <text x="480" y="114">10¹⁰</text>
+    <text x="565" y="114">10¹²</text>
+  </g>
+  <!-- 生活情境 -->
+  <g font-size="11.5" text-anchor="middle" fill="#5f6b7a">
+    <text x="55" y="135">聽覺下限</text>
+    <text x="140" y="135">輕聲耳語</text>
+    <text x="225" y="135">圖書館</text>
+    <text x="310" y="135">一般交談</text>
+    <text x="395" y="135">繁忙馬路</text>
+    <text x="480" y="135">演唱會</text>
+    <text x="565" y="135">噴射機</text>
+  </g>
+  <!-- 弧線比較：+20 dB vs ×100 倍 -->
+  <defs>
+    <marker id="sc6b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#2f5d8a"/>
+    </marker>
+    <marker id="sc6o" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#c05621"/>
+    </marker>
+    <marker id="sc6g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#3c8c74"/>
+    </marker>
+  </defs>
+  <path d="M 229,56 Q 267.5,32 306,56" fill="none" stroke="#2f5d8a" stroke-width="1.8" marker-end="url(#sc6b)"/>
+  <text x="267.5" y="39" font-size="12" font-weight="600" text-anchor="middle" fill="#2f5d8a">對數尺度 ＋20 dB</text>
+  <path d="M 229,148 Q 267.5,178 306,148" fill="none" stroke="#c05621" stroke-width="1.8" marker-end="url(#sc6o)"/>
+  <text x="267.5" y="185" font-size="12" font-weight="600" text-anchor="middle" fill="#c05621">實際強度 × 100 倍</text>
+  <!-- 雙箭頭總結右側 -->
+  <path d="M 399,148 Q 480,180 561,148" fill="none" stroke="#3c8c74" stroke-width="1.8" marker-end="url(#sc6g)"/>
+  <text x="480" y="185" font-size="12" font-weight="600" text-anchor="middle" fill="#3c8c74">＋40 dB ⇔ × 10,000 倍</text>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 28（基礎：複利翻倍與放射性半衰期）</span>
+  <p>已知 $\log 2 \approx 0.3010$、$\log 1.05 \approx 0.0212$。<br>
+  (1) 小明將 $10$ 萬元存入銀行，年利率 $5\%$，每年複利計息一次。請問至少需存滿幾年（取整數），本利和才會超過 $20$ 萬元？<br>
+  (2) 某放射性元素的半衰期為 $30$ 年（每經 $30$ 年質量減半）。現有質量 $M_0$，經過多少年後質量會剩下原本的 $10\%$？（四捨五入至整數年）</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：看到「未知數在次方上」，先列指數方程式或不等式、把常數倍數先消掉，接著兩邊同取常用對數 $\log$，把未知數拉下來解一次式！</p>
+    <p>(1) 設存滿 $n$ 年，依複利公式，本利和為 $10(1 + 0.05)^n = 10(1.05)^n$ 萬元。依題意：
+      $$10(1.05)^n \gt  20 \implies (1.05)^n \gt  2$$
+      兩邊同取常用對數（底數 $10 \gt  1$，不等號不變向）：
+      $$n \log 1.05 \gt  \log 2 \implies n \gt  \dfrac{\log 2}{\log 1.05} \approx \dfrac{0.3010}{0.0212} \approx 14.198$$
+      因為 $n$ 為正整數，所以至少需存滿 <strong>$15$ 年</strong>。<br>
+      （小補充：投資界常說的「$72$ 法則」估計翻倍年數為 $72 \div 5 = 14.4$ 年，非常接近精確計算結果！）
+    </p>
+    <p>(2) 設經過 $t$ 年，剩下質量為 $M_0\left(\dfrac{1}{2}\right)^{t/30}$。令其等於 $0.1 M_0$：
+      $$M_0\left(\dfrac{1}{2}\right)^{t/30} = 0.1 M_0 \implies \left(\dfrac{1}{2}\right)^{t/30} = 10^{-1}$$
+      兩邊同取常用對數：
+      $$\dfrac{t}{30}\log\left(\dfrac{1}{2}\right) = -1 \implies -\dfrac{t}{30}\log 2 = -1 \implies t = \dfrac{30}{\log 2} \approx \dfrac{30}{0.3010} \approx 99.67$$
+      四捨五入至整數年，約需經過 <strong>$100$ 年</strong>。
+    </p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 29（進階：聲音分貝疊加與芮氏地震能量倍數）</span>
+  <p>已知 $\log 2 \approx 0.3010$、$\sqrt{10} \approx 3.16$。<br>
+  (1) 聲音分貝公式為 $d = 10\log\dfrac{I}{I_0}$。若一台冷氣運轉時的音量為 $50$ 分貝，當兩台完全相同的冷氣同時運轉（總聲音強度變為 $2$ 倍）時，音量約為多少分貝？又若要讓總音量提升至 $60$ 分貝，共需要幾台相同的冷氣？<br>
+  (2) 地震釋放能量 $E$ 與芮氏規模 $M$ 的關係為 $\log E = 11.8 + 1.5M$。試問規模 $7.2$ 的地震釋放的能量，分別是規模 $5.2$ 與規模 $6.2$ 地震的多少倍？</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：處理物理對數公式的絕招是<strong>「兩式相減」</strong>！因為常數項（例如 $I_0$ 與 $11.8$）一相減就會自動消掉，直接剩下 $\log\dfrac{I_2}{I_1}$ 或 $\log\dfrac{E_1}{E_2}$ 的比值！</p>
+    <p>(1) 設單台冷氣的聲音強度為 $I$，則 $50 = 10\log\dfrac{I}{I_0}$。<br>
+      兩台同時運轉時強度為 $2I$，故新分貝數為：
+      $$d_2 = 10\log\dfrac{2I}{I_0} = 10\left(\log 2 + \log\dfrac{I}{I_0}\right) = 10\log 2 + 10\log\dfrac{I}{I_0} \approx 10(0.3010) + 50 = 53.01 \text{ 分貝}$$
+      （注意：兩台 $50$ 分貝的冷氣疊加起來是 $53.01$ 分貝，<strong>絕不是 $100$ 分貝！</strong>）<br>
+      設需要 $k$ 台相同冷氣使音量達 $60$ 分貝，則強度為 $kI$：
+      $$60 = 10\log\dfrac{kI}{I_0} = 10\log k + 50 \implies 10\log k = 10 \implies \log k = 1 \implies k = 10$$
+      因此共需要 <strong>$10$ 台</strong>相同的冷氣！
+    </p>
+    <p>(2) 設規模 $7.2$、$5.2$、$6.2$ 釋放的能量分別為 $E_1, E_2, E_3$：</p>
+    <ul>
+      <li>規模 $7.2$ 與 $5.2$ 相減：
+        $$\log E_1 - \log E_2 = (11.8 + 1.5 \times 7.2) - (11.8 + 1.5 \times 5.2) = 1.5 \times (7.2 - 5.2) = 3$$
+        即 $\log\dfrac{E_1}{E_2} = 3 \implies \dfrac{E_1}{E_2} = 10^3 = 1000$ 倍。
+      </li>
+      <li>規模 $7.2$ 與 $6.2$ 相減：
+        $$\log\dfrac{E_1}{E_3} = 1.5 \times (7.2 - 6.2) = 1.5 = \dfrac{3}{2} \implies \dfrac{E_1}{E_3} = 10^{3/2} = 10\sqrt{10} \approx 31.6 \text{ 倍}$$
+      </li>
+    </ul>
+    <p>由此可見，地震規模看似只差 $1$ 級或 $2$ 級，背後釋放的破壞能量卻差了約 $31.6$ 倍與 $1000$ 倍！</p>
+  </div></details>
+</div>
+
+<h3>應用的逆向：從結果反推時間、利率與酸鹼值</h3>
+<p>前面的應用題多是「已知條件，求結果」。實際生活中，我們常要反過來：「我想達到某個結果，需要多少時間、多大利率、多少濃度？」這時的解題架構是固定的：<strong>先把目標寫成等式或不等式，再取對數把未知數拉下來</strong>。</p>
+
+<div class="box ex">
+  <span class="label">例題 30（應用：由氫離子濃度求酸鹼值 $\mathrm{pH}$）</span>
+  <p>某飲料中氫離子的體積莫耳濃度為 $[\mathrm{H}^+] = 2 \times 10^{-6}\ \mathrm{M}$。已知 $\mathrm{pH} = -\log[\mathrm{H}^+]$，且 $\log 2 \approx 0.3010$，求此飲料的 $\mathrm{pH}$ 值（取兩位小數）。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：$\mathrm{pH}$ 的定義本身就是一個對數式，所以只要代入，再用運算律化簡即可。關鍵是不要直接算 $\log(2 \times 10^{-6})$，而是先拆開成「$2$」與「$10^{-6}$」兩部分。</p>
+    <p><strong>第一步（代入）</strong>：
+    $$\mathrm{pH} = -\log\left(2 \times 10^{-6}\right)$$
+    <strong>第二步（用積的對數拆開）</strong>：$\log(2 \times 10^{-6}) = \log 2 + \log 10^{-6} = \log 2 - 6$，所以
+    $$\mathrm{pH} = -(\log 2 - 6) = 6 - \log 2$$
+    <strong>第三步（代入近似值）</strong>：$\mathrm{pH} \approx 6 - 0.3010 = 5.699 \approx 5.70$。<br>
+    <strong>第四步（解讀）</strong>：$\mathrm{pH} \lt 7$，所以是酸性溶液；它比 $\mathrm{pH} = 6$ 的溶液更酸一點。</p>
+    <p><strong>檢查</strong>：$[\mathrm{H}^+]$ 約為 $10^{-5.7}$，$10^{-5.7} = 10^{0.3} \times 10^{-6} \approx 2 \times 10^{-6}$，與題目相符。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 31（應用與逆向：複利要三倍，年利率至少多少？）</span>
+  <p>將一筆本金存入銀行，每年複利一次，希望 $10$ 年內本利和至少為本金的 $3$ 倍。求年利率 $r$ 至少為多少（取 $\log 3 \approx 0.4771$，答案取到小數點後一位，以百分比表示）。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：題目的未知數是利率，它是底數的一部分，不在指數上，但整個指數 $10$ 是已知的。所以先把本金約掉，留下一個「指數 $10$ 的不等式」，再用對數把次方 $10$ 拉下來。</p>
+    <p><strong>第一步（列不等式）</strong>：設本金為 $P$，$10$ 年後本利和為 $P(1 + r)^{10}$。要求 $P(1 + r)^{10} \ge 3P$，兩邊除以 $P \gt 0$：
+    $$(1 + r)^{10} \ge 3$$
+    <strong>第二步（取常用對數）</strong>：底數 $10 \gt 1$，不等號不變向：
+    $$10 \log(1 + r) \ge \log 3 \approx 0.4771$$
+    <strong>第三步（解出 $1 + r$）</strong>：$\log(1 + r) \ge 0.04771$，所以 $1 + r \ge 10^{0.04771} \approx 1.1161$，即 $r \ge 0.1161$，約為 $11.6\%$。<br>
+    <strong>第四步（驗算）</strong>：取 $r = 11.6\%$，$1.116^{10} \approx 2.997 \lt 3$，還差一點；取 $r = 11.7\%$，$1.117^{10} \approx 3.024 \ge 3$，符合。所以臨界值落在 $11.6\%$ 與 $11.7\%$ 之間，答案寫「至少約 $11.6\%$」（精確值約 $11.61\%$）。</p>
+    <p><strong>補充</strong>：這說明「$10$ 年翻三倍」需要的年利率約為 $11.6\%$。若只用 $72$ 法則的思路（$72 \div 10 = 7.2\%$ 翻倍），那是翻倍，不是翻三倍，兩者不能混用。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 32（逆向：由剩餘量反求半衰期）</span>
+  <p>某放射性物質經過 $60$ 年後，質量剩下原來的 $\dfrac{1}{8}$。求它的半衰期 $T$（每經過 $T$ 年質量減半）。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：半衰期模型為 $M(t) = M_0\left(\dfrac{1}{2}\right)^{t/T}$。題目給了 $t = 60$ 與 $M(60)/M_0 = \dfrac{1}{8}$，未知數 $T$ 在分母的指數上。可以先觀察 $\dfrac{1}{8}$ 是 $\dfrac{1}{2}$ 的幾次方，直接比較指數；也可以取對數做一般方法。</p>
+    <p><strong>第一步（列方程）</strong>：$\left(\dfrac{1}{2}\right)^{60/T} = \dfrac{1}{8}$。<br>
+    <strong>第二步（化為同底次方）</strong>：$\dfrac{1}{8} = \left(\dfrac{1}{2}\right)^3$，所以 $\dfrac{60}{T} = 3$。<br>
+    <strong>第三步（解出 $T$）</strong>：$T = 20$ 年。<br>
+    <strong>一般方法（取對數）</strong>：兩邊取常用對數，$\dfrac{60}{T}\log\dfrac{1}{2} = \log\dfrac{1}{8}$，即 $-\dfrac{60}{T}\log 2 = -3\log 2$，同樣得 $\dfrac{60}{T} = 3$。<br>
+    <strong>檢查</strong>：半衰期 $20$ 年，經過 $60$ 年共 $3$ 個半衰期，剩 $\left(\dfrac{1}{2}\right)^3 = \dfrac{1}{8}$，正確。</p>
+  </div></details>
+</div>
+
+<h3>查表與線性內插：估計表上沒有的對數值</h3>
+<p>在沒有計算機的年代，人們用<strong>對數表</strong>查值。對數表只列出部分真數的對數（例如整數 $1$ 到 $10$，甚至更細的小數），表上沒有的數，就用<strong>線性內插</strong>估計。所謂「內插」，白話說就是：把兩個已知點之間的曲線，用連接這兩點的直線來代替。</p>
+
+<div class="box why">
+  <span class="label">🔍 線性內插的公式與理由</span>
+  <p>設 $p \lt t \lt q$，已知 $\log p$ 與 $\log q$，要估計 $\log t$。直線內插的公式是：
+  $$\log t \approx \log p + \dfrac{t - p}{q - p} \left(\log q - \log p\right)$$
+  <strong>理由</strong>：$\dfrac{t - p}{q - p}$ 表示 $t$ 在區間 $[p, q]$ 中所佔的比例，例如 $t$ 是正中間，比例為 $\dfrac{1}{2}$。把這個比例乘上 $\log q - \log p$，再加上 $\log p$，就是直線上對應的高度。</p>
+  <p><strong>特例</strong>：若 $t$ 恰為 $p$ 與 $q$ 的中點，公式化為 $\log t \approx \dfrac{\log p + \log q}{2}$。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 33（應用：用查表與內插估計對數，並比較誤差）</span>
+  <p>已知 $\log 2 = 0.3010$、$\log 3 = 0.4771$、$\log 7 = 0.8451$、$\log 8 = 0.9030$。(1) 用線性內插估計 $\log 2.5$ 與 $\log 7.5$，並與精確值比較。(2) 說明估計值偏小的原因。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：$2.5$ 恰為 $2$ 與 $3$ 的中點，$7.5$ 恰為 $7$ 與 $8$ 的中點，所以直接用「中點公式」即可。估計後，再用計算機（或精確值）比較，才知道誤差多大。</p>
+    <p>(1) <strong>估計 $\log 2.5$</strong>：
+    $$\log 2.5 \approx \dfrac{\log 2 + \log 3}{2} = \dfrac{0.3010 + 0.4771}{2} = 0.3891$$
+    <strong>精確值</strong>：$\log 2.5 = \log\dfrac{5}{2} = \log 5 - \log 2 = (1 - \log 2) - \log 2 = 1 - 2\log 2 \approx 0.3980$。<br>
+    <strong>誤差</strong>：約 $0.009$。</p>
+    <p><strong>估計 $\log 7.5$</strong>：
+    $$\log 7.5 \approx \dfrac{\log 7 + \log 8}{2} = \dfrac{0.8451 + 0.9030}{2} = 0.8741$$
+    <strong>精確值</strong>：$\log 7.5 \approx 0.8751$。<br>
+    <strong>誤差</strong>：約 $0.001$，比 $2.5$ 的誤差小很多。</p>
+    <p>(2) <strong>為什麼偏小？</strong>在 $x \gt 0$ 上，$y = \log x$ 的圖形凹口向下（見第四節）。凹口向下的曲線，會整段拱在連接兩端點的割線上方，所以兩端點中點的直線高度，一定比曲線上的值小。區間越短，曲線越接近直線，誤差就越小，這就是 $7.5$ 誤差比 $2.5$ 小的原因。</p>
+    <p><strong>檢查</strong>：兩個誤差都是正的估計偏差（估計值 $\lt$ 精確值），與凹性的理論預測一致。</p>
+  </div></details>
+</div>
+
+<h3>首數與尾數：求位數與首位數字</h3>
+<p><strong>白話定義</strong>：任何正實數的常用對數，都可以拆成「整數部分」加上「小數部分」。整數部分稱為<strong>首數</strong>，小數部分稱為<strong>尾數</strong>。例如 $\log 250 \approx 2.3979$，首數是 $2$，尾數是 $0.3979$。這個拆法在大數的位數與首位數字問題中非常好用，因為計算機與人工都可以直接讀出這兩個資訊。</p>
+
+<div class="box why">
+  <span class="label">🔍 推導：為什麼首數管位數、尾數管首位數字？</span>
+  <p><strong>第一步（寫成科學記號）</strong>：任何正數 $x$ 都可以寫成 $x = a \times 10^n$，其中 $1 \le a \lt 10$，$n$ 為整數。例如 $250 = 2.5 \times 10^2$，$a = 2.5$，$n = 2$。<br>
+  <strong>第二步（取常用對數）</strong>：
+  $$\log x = \log(a \times 10^n) = \log a + n$$
+  <strong>第三步（分出首數與尾數）</strong>：因為 $1 \le a \lt 10$，所以 $0 \le \log a \lt 1$。因此 $n$ 是整數部分，也就是<strong>首數</strong>；$\log a$ 是小數部分，也就是<strong>尾數</strong>。<br>
+  <strong>第四步（首數管位數）</strong>：若 $n \ge 0$，則 $10^n \le x \lt 10^{n+1}$，所以 $x$ 是 $n + 1$ 位數。例如 $250$ 的首數是 $2$，它是 $3$ 位數，正確。<br>
+  <strong>第五步（尾數管首位數字）</strong>：首位數字就是 $\lfloor a \rfloor$，也就是滿足 $d \le a \lt d + 1$ 的整數 $d$。因為 $\log$ 是遞增的，這等價於 $\log d \le \log a \lt \log(d+1)$。所以只要看尾數落在哪一個區間，就知道首位數字。</p>
+</div>
+
+<figure>
+<svg width="640" height="210" viewBox="0 0 640 210" role="img" aria-label="對數值 log x 的數線：每個首位數字 d 對應區間 [log d, log(d+1))，區間長度不等">
+<rect x="60.0" y="92" width="162.6" height="16" fill="#2f5d8a" opacity="0.85"/>
+<rect x="222.6" y="92" width="95.1" height="16" fill="#3c8c74" opacity="0.85"/>
+<rect x="317.6" y="92" width="67.5" height="16" fill="#2f5d8a" opacity="0.85"/>
+<rect x="385.1" y="92" width="52.3" height="16" fill="#3c8c74" opacity="0.85"/>
+<rect x="437.4" y="92" width="42.8" height="16" fill="#2f5d8a" opacity="0.85"/>
+<rect x="480.2" y="92" width="36.2" height="16" fill="#3c8c74" opacity="0.85"/>
+<rect x="516.4" y="92" width="31.3" height="16" fill="#2f5d8a" opacity="0.85"/>
+<rect x="547.7" y="92" width="27.6" height="16" fill="#3c8c74" opacity="0.85"/>
+<rect x="575.3" y="92" width="24.7" height="16" fill="#2f5d8a" opacity="0.85"/>
+<text x="141.3" y="86.0" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2933">1</text>
+<text x="270.1" y="86.0" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2933">2</text>
+<text x="351.4" y="86.0" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2933">3</text>
+<text x="411.3" y="86.0" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2933">4</text>
+<text x="458.8" y="86.0" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2933">5</text>
+<text x="498.3" y="86.0" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2933">6</text>
+<text x="532.0" y="86.0" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2933">7</text>
+<text x="561.5" y="86.0" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2933">8</text>
+<text x="587.6" y="86.0" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2933">9</text>
+<text x="330.0" y="60.0" font-size="13" font-weight="700" text-anchor="middle" fill="#1f2933">首位數字 d 的區間：log d ≤ 尾數 < log(d+1)</text>
+<line x1="60.0" y1="108" x2="60.0" y2="118" stroke="#5f6b7a" stroke-width="1"/>
+<line x1="222.6" y1="108" x2="222.6" y2="146" stroke="#5f6b7a" stroke-width="1"/>
+<line x1="317.6" y1="108" x2="317.6" y2="118" stroke="#5f6b7a" stroke-width="1"/>
+<line x1="385.1" y1="108" x2="385.1" y2="146" stroke="#5f6b7a" stroke-width="1"/>
+<line x1="437.4" y1="108" x2="437.4" y2="118" stroke="#5f6b7a" stroke-width="1"/>
+<line x1="480.2" y1="108" x2="480.2" y2="146" stroke="#5f6b7a" stroke-width="1"/>
+<line x1="516.4" y1="108" x2="516.4" y2="118" stroke="#5f6b7a" stroke-width="1"/>
+<line x1="547.7" y1="108" x2="547.7" y2="146" stroke="#5f6b7a" stroke-width="1"/>
+<line x1="575.3" y1="108" x2="575.3" y2="118" stroke="#5f6b7a" stroke-width="1"/>
+<line x1="600.0" y1="108" x2="600.0" y2="146" stroke="#5f6b7a" stroke-width="1"/>
+<text x="60.0" y="134.0" font-size="12" font-weight="600" text-anchor="middle" fill="#5f6b7a">0</text>
+<text x="317.6" y="134.0" font-size="12" font-weight="600" text-anchor="middle" fill="#5f6b7a">0.4771</text>
+<text x="437.4" y="134.0" font-size="12" font-weight="600" text-anchor="middle" fill="#5f6b7a">0.6990</text>
+<text x="516.4" y="134.0" font-size="12" font-weight="600" text-anchor="middle" fill="#5f6b7a">0.8451</text>
+<text x="575.3" y="134.0" font-size="12" font-weight="600" text-anchor="middle" fill="#5f6b7a">0.9542</text>
+<text x="222.6" y="170.0" font-size="12" font-weight="600" text-anchor="middle" fill="#5f6b7a">0.3010</text>
+<text x="385.1" y="170.0" font-size="12" font-weight="600" text-anchor="middle" fill="#5f6b7a">0.6020</text>
+<text x="480.2" y="170.0" font-size="12" font-weight="600" text-anchor="middle" fill="#5f6b7a">0.7782</text>
+<text x="547.7" y="170.0" font-size="12" font-weight="600" text-anchor="middle" fill="#5f6b7a">0.9031</text>
+<text x="600.0" y="170.0" font-size="12" font-weight="600" text-anchor="middle" fill="#5f6b7a">1</text>
+<text x="58.0" y="196.0" font-size="12" font-weight="400" text-anchor="start" fill="#5f6b7a">尾數（log 的小數部分）由 0 到 1</text>
+</svg>
+<figcaption>圖 2　尾數的數線（$0$ 到 $1$）。首位數字為 $d$ 的數，尾數落在區間 $[\log d, \log(d+1))$ 中；例如首位是 $1$ 的數，尾數在 $[0, 0.3010)$。區間長度不等，首位是 $1$ 的範圍最寬。</figcaption>
+</figure>
+
+<div class="box ex">
+  <span class="label">例題 34（基本：求 $2^{100}$ 的位數與首位數字）</span>
+  <p>已知 $\log 2 \approx 0.3010$。求 $2^{100}$ 是幾位數？它的首位數字是多少？</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：$2^{100}$ 手算不出來，但取常用對數後，就可以用首數與尾數直接讀出位數與首位數字。</p>
+    <p><strong>第一步（取對數）</strong>：$\log(2^{100}) = 100\log 2 \approx 100 \times 0.3010 = 30.10$。<br>
+    <strong>第二步（拆出首數與尾數）</strong>：首數為 $30$，尾數為 $0.10$。<br>
+    <strong>第三步（位數）</strong>：首數 $30 \ge 0$，所以 $2^{100}$ 是 $30 + 1 = 31$ 位數。<br>
+    <strong>第四步（首位數字）</strong>：尾數 $0.10$ 落在 $[\log 1, \log 2) = [0, 0.3010)$ 之中，所以首位數字是 $1$。<br>
+    <strong>檢查</strong>：精確值 $2^{100} \approx 1.2677 \times 10^{30}$，正是 $31$ 位數，首位是 $1$，完全吻合。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 35（逆向：由位數與首位數字，反求對數的首數與尾數範圍）</span>
+  <p>正整數 $N$ 是 $20$ 位數，且首位數字是 $5$。求 $\log N$ 的首數，以及尾數的範圍（取 $\log 5 \approx 0.6990$，$\log 6 \approx 0.7781$）。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：題目給的是「結果的特徵」，要反過來寫出 $N$ 的範圍，再取對數看首數與尾數。</p>
+    <p><strong>第一步（位數）</strong>：$20$ 位數表示 $10^{19} \le N \lt 10^{20}$，取對數得 $19 \le \log N \lt 20$。所以首數是 $19$。<br>
+    <strong>第二步（首位是 $5$）</strong>：首位是 $5$ 表示 $5 \times 10^{19} \le N \lt 6 \times 10^{19}$。<br>
+    <strong>第三步（取對數）</strong>：$\log(5 \times 10^{19}) = 19 + \log 5 \approx 19.6990$，$\log(6 \times 10^{19}) = 19 + \log 6 \approx 19.7781$。<br>
+    <strong>第四步（讀尾數）</strong>：尾數範圍為 $[0.6990,\ 0.7781)$。<br>
+    <strong>檢查</strong>：在這個區間中的任何尾數，對應的 $a$ 都介於 $5$ 與 $6$ 之間，因此首位是 $5$，與假設相符。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 36（易錯陷阱：把首數直接當成位數）</span>
+  <p>已知 $\log N \approx 4.2$。小明說「首數是 $4$，所以 $N$ 是 $4$ 位數」。他的說法對嗎？若不對，正確答案是什麼？</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：位數與首數差了 $1$。首數 $n$ 對應的是「$10^n \le x \lt 10^{n+1}$」，所以位數是 $n + 1$，而不是 $n$。</p>
+    <p><strong>錯誤在哪裡？</strong>小明只看首數的數值，忘記了 $10^4$ 本身就是 $5$ 位數（$10000$ 有 $5$ 位）。</p>
+    <p><strong>正確解法</strong>：首數 $4 \ge 0$，所以 $N$ 是 $4 + 1 = 5$ 位數。精確地說，$N \approx 10^{4.2} \approx 15849$，確實是 $5$ 位數。<br>
+    <strong>檢查</strong>：最小的 $4$ 位數是 $1000$，$\log 1000 = 3$；最小的 $5$ 位數是 $10000$，$\log 10000 = 4$。$\log N = 4.2$ 落在 $[4, 5)$，對應 $5$ 位數。</p>
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ol>
+    <li><strong>把指數化到底數時忘記取對數的底</strong>：解 $\left(\dfrac{1}{2}\right)^{t/30} = 0.1$ 時寫成 $t = 30\log 0.1$。<br>
+    <em>正確寫法：</em>兩邊取對數得 $\dfrac{t}{30}\log\dfrac{1}{2} = \log 0.1$，要先把 $\log\dfrac{1}{2} = -\log 2$ 的負號算清楚。</li>
+    <li><strong>把內插當成精確值</strong>：用 $\log 2.5 \approx 0.3891$ 直接當成答案，忘記誤差。<br>
+    <em>正確寫法：</em>內插是估計，答案應寫成「約為」，並說明估計偏小的理由。</li>
+    <li><strong>負數的對數拆錯首數與尾數</strong>：$\log x = -2.3010$ 寫成首數 $-2$、尾數 $-0.3010$。<br>
+    <em>正確寫法：</em>尾數必須在 $[0, 1)$ 內，所以 $-2.3010 = -3 + 0.6990$，首數為 $-3$、尾數為 $0.6990$。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>應用題的逆向解法：先寫出「目標」的等式或不等式，再取對數拉下未知數，最後檢查是否符合實際條件。</li>
+    <li>線性內插是用直線估計對數值；因為對數圖形凹口向下，估計值通常偏小，區間越短誤差越小。</li>
+    <li>首數加 $1$ 就是位數（首數 $\ge 0$ 時）；尾數落在 $[\log d, \log(d+1))$ 就表示首位數字為 $d$。</li>
+    <li>分貝、pH、芮氏規模都是「先取對數，再用差值消去常數」的模型，計算兩個狀態的比值時特別方便。</li>
+  </ol>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、延伸專題：首數與尾數、自然對數與極值技巧</h2>
+<p>以下三個專題包含台灣舊課綱的核心工具（首數與尾數）、銜接高三數甲微積分的自然對數 $\ln x$，以及學測壓軸與競賽常見的對數極值技巧。掌握它們能讓你對對數的理解更上一層樓！</p>
+
+<div class="box ext">
+  <span class="label">🌟 延伸｜常用對數的首數與尾數（舊課綱精華）</span>
+  <p>任意正實數 $x \gt  0$ 皆可唯一寫成科學記號 $x = a \times 10^n$，其中 $1 \le a \lt  10$ 且 $n \in \mathbb{Z}$。兩邊取常用對數得：</p>
+  $$\log x = \log(a \times 10^n) = n + \log a$$
+  <p>因為 $1 \le a \lt  10$，故 $0 \le \log a \lt  1$。我們稱整數部分 $n$ 為 $\log x$ 的<strong>首數</strong>（characteristic），非負小數部分 $\log a \in [0, 1)$ 為 $\log x$ 的<strong>尾數</strong>（mantissa）。首數與尾數各司其職：</p>
+  <ul>
+    <li><strong>首數 $n$ 決定「位數」或「小數位次」</strong>：
+      <ul>
+        <li>若 $n \ge 0$，則 $10^n \le x \lt  10^{n+1}$，故 $x$ 的整數部分是 <strong>$(n + 1)$ 位數</strong>。</li>
+        <li>若 $n \lt  0$（設 $n = -k,\ k \in \mathbb{N}$），則 $10^{-k} \le x \lt  10^{-k+1}$，故 $x$ 在小數點後<strong>第 $k$ 位</strong>開始出現第一個不為 $0$ 的數字。</li>
+      </ul>
+    </li>
+    <li><strong>尾數 $\log a$ 決定「最高位數字（有效數字序列）」</strong>：只要找出滿足 $\log d \le \log a \lt  \log(d+1)$ 的整數 $d \in \{1, 2, \dots, 9\}$，則 $d \le a \lt  d + 1$，故 $x$ 的最高位（最左邊第一個非零）數字就是 <strong>$d$</strong>！</li>
+  </ul>
+  <p><strong>【延伸小試身手】</strong>若 $\log x = -2.3010$，請問 $\log x$ 的首數與尾數分別為何？$x$ 在小數點後第幾位開始不為 $0$？</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>關鍵陷阱</strong>：千萬不要直接寫首數 $-2$、尾數 $-0.3010$！因為尾數<strong>必須滿足 $0 \le \text{尾數} \lt  1$</strong>（不能是負數）。</p>
+    <p>正確拆法是「首數再減 $1$、尾數加 $1$」：
+      $$\log x = -2.3010 = -3 + (1 - 0.3010) = -3 + 0.6990$$
+      因此首數為 <strong>$-3$</strong>，尾數為 <strong>$0.6990$</strong>（恰好是 $\log 5$）。<br>
+      由首數 $-3$ 知 $x$ 在小數點後<strong>第 $3$ 位</strong>開始不為 $0$（事實上 $x \approx 5 \times 10^{-3} = 0.005$，驗算無誤！）。
+    </p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 37（延伸應用：首數與尾數求大數位數與最高位數字）</span>
+  <p>已知 $\log 2 \approx 0.3010$、$\log 3 \approx 0.4771$。<br>
+  (1) 求 $6^{50}$ 是幾位數？其最高位數字為何？<br>
+  (2) 求 $\left(\dfrac{3}{5}\right)^{20}$ 化成小數後，在小數點後第幾位開始出現不為 $0$ 的數字？該數字為何？</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：直接算 $6^{50}$ 根本算不完，立刻取常用對數 $\log$，拆出「整數首數 $+$ 非負尾數」，首數管位數、尾數比對 $\log 1 \sim \log 9$ 管最高位數字！</p>
+    <p>(1) 計算 $\log(6^{50})$：
+      $$\log(6^{50}) = 50 \log 6 = 50(\log 2 + \log 3) \approx 50(0.3010 + 0.4771) = 50 \times 0.7781 = 38.905$$
+      拆為首數 $38$ 與尾數 $0.905$：</p>
+    <ul>
+      <li>由首數 $38 \ge 0$，得知 $6^{50}$ 是 $38 + 1 = \mathbf{39}$ <strong>位數</strong>。</li>
+      <li>將尾數 $0.905$ 與已知對數比較：
+        $$\log 8 = 3\log 2 \approx 0.9030, \qquad \log 9 = 2\log 3 \approx 0.9542$$
+        因為 $\log 8 \lt  0.905 \lt  \log 9$，所以 $6^{50}$ 的最高位數字是 <strong>$8$</strong>！</li>
+    </ul>
+    <p>(2) 計算 $\log\left(\dfrac{3}{5}\right)^{20}$：先利用 $\log 5 = 1 - \log 2 \approx 0.6990$，
+      $$\log\left(\dfrac{3}{5}\right)^{20} = 20(\log 3 - \log 5) \approx 20(0.4771 - 0.6990) = 20 \times (-0.2219) = -4.438$$
+      <strong>務必改寫成「負整數 $+$ 正小數」</strong>：
+      $$-4.438 = -5 + (1 - 0.438) = -5 + 0.562$$
+      故首數為 $-5$、尾數為 $0.562$：</p>
+    <ul>
+      <li>由首數 $-5$，得知 $\left(\dfrac{3}{5}\right)^{20}$ 在小數點後<strong>第 $5$ 位</strong>開始出現不為 $0$ 的數字。</li>
+      <li>比較尾數 $0.562$：$\log 3 \approx 0.4771$，$\log 4 = 2\log 2 \approx 0.6020$。因 $\log 3 \lt  0.562 \lt  \log 4$，故小數點後第 $5$ 位數字為 <strong>$3$</strong>！</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🌟 延伸｜自然對數 $\ln x$、歐拉數 $e$ 與切線不等式（銜接高三微積分）</span>
+  <p>在科學與大學微積分中，比底數 $10$ 更「自然」的底數是無理數<strong>歐拉數（Euler's number）</strong> $e$：</p>
+  $$e = \lim_{n \to \infty}\left(1 + \dfrac{1}{n}\right)^n \approx 2.718281828\dots$$
+  <p>以 $e$ 為底的對數 $\log_e x$ 稱為<strong>自然對數</strong>，簡記作 <strong>$\ln x$</strong>（讀作 natural log）。它與常用對數的換底關係是 $\ln x = \dfrac{\log x}{\log e} \approx 2.3026 \log x$。</p>
+  <p>為什麼微積分獨鍾底數 $e$？因為在所有指數函數 $y = a^x$ 之中，唯有 $y = e^x$ 在點 $(0, 1)$ 的切線斜率<strong>恰好是 $1$</strong>（切線為 $y = x + 1$）。經由直線 $y = x$ 對稱翻折後，唯有對數函數 $y = \ln x$ 在點 $(1, 0)$ 的切線斜率<strong>恰好是 $1$</strong>（切線為 $y = x - 1$）！又因 $y = \ln x$ 全域凹口向下，曲線永遠落在切線下方，這就給出了微積分與競賽界極負盛名的<strong>對數切線不等式</strong>：</p>
+  $$\ln x \le x - 1 \qquad (\text{對所有 } x \gt  0,\ \text{等號僅成立於 } x = 1)$$
+  <p>此外，若本金 $P$ 以年利率 $r$ 做「每秒都在滾利息」的<strong>連續複利</strong>，經過 $t$ 年後的本利和公式即為 $A(t) = P e^{rt}$。</p>
+  <p><strong>【延伸思考】</strong>請說明為什麼「年利率 $r$、一年複利 $n$ 次，當 $n \to \infty$ 時」本利和會趨近於 $P e^{rt}$？</p>
+  <details><summary>看詳解</summary><div>
+    <p>一年計息 $n$ 次，每期利率為 $\dfrac{r}{n}$，經過 $t$ 年共計息 $nt$ 期，故本利和為：
+      $$A_n = P\left(1 + \dfrac{r}{n}\right)^{nt}$$
+      令 $k = \dfrac{n}{r}$（當 $n \to \infty$ 時，$k \to \infty$，且 $nt = krt$），則
+      $$A_n = P\left[\left(1 + \dfrac{1}{k}\right)^k\right]^{rt} \xrightarrow{k \to \infty} P e^{rt}$$
+      這也解釋了為什麼銀行就算改成每分每秒連續複利，利息也不會變成無窮大，而是穩定收斂到 $P e^{rt}$！
+    </p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 38（延伸應用：巧用 $\ln x \le x - 1$ 比較 $e^\pi$ 與 $\pi^e$，並算連續複利）</span>
+  <p>(1) 不使用計算機，利用對數切線不等式 $\ln x \le x - 1$（$x \gt  0$，僅在 $x = 1$ 取等號），比較 $e^\pi$ 與 $\pi^e$ 的大小（其中 $e \approx 2.718,\ \pi \approx 3.1416$）。<br>
+  (2) 若以年利率 $5\%$ 進行連續複利（$A = P e^{0.05t}$），本利和翻倍需要幾年？（已知 $\ln 2 \approx 0.693$）</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：(1) 比較 $e^\pi$ 與 $\pi^e$ 時，直接兩邊取自然對數 $\ln$，目標就變成比較 $\pi$ 與 $e\ln\pi$，同除以 $e$ 後正好對上 $\ln\dfrac{\pi}{e}$ 的形狀！</p>
+    <p>(1) 在不等式 $\ln x \lt  x - 1$（$x \gt  0,\ x \ne 1$）中，代入 $x = \dfrac{\pi}{e}$（顯然 $\dfrac{\pi}{e} \ne 1$）：
+      $$\ln\dfrac{\pi}{e} \lt  \dfrac{\pi}{e} - 1$$
+      左邊用商的對數性質拆開，並利用 $\ln e = 1$：
+      $$\ln\pi - 1 \lt  \dfrac{\pi}{e} - 1$$
+      兩邊同時消去 $-1$，再同乘正數 $e$：
+      $$e\ln\pi \lt  \pi \implies \ln(\pi^e) \lt  \pi \cdot \ln e = \ln(e^\pi)$$
+      因為 $\ln x$ 底數 $e \gt  1$（嚴格遞增），故得 <strong>$\pi^e \lt  e^\pi$</strong>！（數值參考：$e^\pi \approx 23.14 \gt  22.46 \approx \pi^e$，三行就漂亮證完！）
+    </p>
+    <p>(2) 令 $P e^{0.05t} = 2P \implies e^{0.05t} = 2$。兩邊同取自然對數 $\ln$：
+      $$0.05 t = \ln 2 \implies t = \dfrac{\ln 2}{0.05} \approx \dfrac{0.693}{0.05} = \mathbf{13.86} \text{ 年}$$
+      （比較例題 28 的每年複利需 $14.20$ 年，連續複利約快了 $0.34$ 年；而金融界著名的「$70$ 法則」翻倍年數 $\approx \dfrac{70}{r\%}$，正是來自 $\ln 2 \approx 0.693 \approx 0.70$！）
+    </p>
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🌟 延伸｜對數與算幾不等式、反函數交點個數探討（競賽與學測壓軸）</span>
+  <p><strong>1. 算幾不等式的黃金搭檔：</strong>當 $a \gt  1,\ b \gt  1$（或 $0 \lt  a \lt  1,\ 0 \lt  b \lt  1$）時，$\log_a b \gt  0$ 且 $\log_b a = \dfrac{1}{\log_a b} \gt  0$，由算幾不等式立刻有
+    $$\log_a b + \log_b a \ge 2\sqrt{\log_a b \cdot \log_b a} = 2 \quad (\text{等號成立於 } a = b)$$
+    更一般地，遇到連鎖乘積為 $1$ 的正對數和（如 $\log_a b,\ \log_b c,\ \log_c a$），用三元算幾不等式可瞬間消掉全部對數！
+  </p>
+  <p><strong>2. $y = a^x$ 與 $y = \log_a x$ 到底有幾個交點？（反直覺的經典題！）</strong><br>
+    許多人看了 $y = 2^x$ 與 $y = \log_2 x$ 的圖形後，會誤以為「當 $a \gt  1$ 時，$y = a^x$ 和 $y = \log_a x$ 永遠不相交」。事實上這只在 $a$ 足夠大時才對！當 $a \gt  1$ 且越靠近 $1$ 時，兩曲線會彼此靠近、相切，甚至交於兩點！</p>
+  <p><strong>【延伸推導】</strong>當 $a \gt  1$ 時，臨界底數 $a$ 為何值，會使 $y = a^x$ 與 $y = \log_a x$ 恰好相切於直線 $y = x$ 上？</p>
+  <details><summary>看詳解</summary><div>
+    <p>若兩曲線恰好相切於直線 $y = x$ 上的某點 $(t, t)$（$t \gt  0$），則該點必滿足：</p>
+    <ol>
+      <li>過點 $(t, t)$：$a^t = t \implies t\ln a = \ln t \implies \ln a = \dfrac{\ln t}{t}$。</li>
+      <li>切線就是 $y = x$（斜率為 $1$）：由微積分知 $y = a^x$ 的斜率為 $a^x \ln a$，在 $x = t$ 處等於 $1$，即 $a^t \ln a = 1 \implies t\ln a = 1$。</li>
+    </ol>
+    <p>結合兩式得 $\ln t = 1 \implies t = e$，回代得 $\ln a = \dfrac{1}{e} \implies a = e^{1/e} \approx 1.4447$！結論（當 $a \gt  1$）：</p>
+    <ul>
+      <li>若 $a \gt  e^{1/e}$（如 $a = 2$）：兩曲線<strong>沒有交點</strong>（$0$ 個）。</li>
+      <li>若 $a = e^{1/e}$：兩曲線在 $(e, e)$ <strong>相切</strong>（$1$ 個交點）。</li>
+      <li>若 $1 \lt  a \lt  e^{1/e}$（如 $a = 1.2$）：兩曲線在直線 $y = x$ 上共有 <strong>$2$ 個交點</strong>！</li>
+    </ul>
+    <p>（此外，當 $0 \lt  a \lt  1$ 時，$y = a^x$ 嚴格遞減而 $y = \log_a x$ 也嚴格遞減，必定在 $y = x$ 上交於至少 $1$ 點；有趣的是當 $0 \lt  a \lt  e^{-e} \approx 0.066$ 時，還會出現對稱於 $y = x$ 兩側的額外 $2$ 個交點，共 $3$ 個交點！）</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 39（延伸挑戰：對數結合算幾不等式求極值）</span>
+  <p>(1) 已知實數 $x \gt  1,\ y \gt  1$ 且滿足 $\log_2 x + \log_2 y = 4$，求 $\log_x 2 + \log_y 2$ 的最小值，以及此時 $x, y$ 的值。<br>
+  (2) 已知實數 $a, b, c$ 皆大於 $1$，求 $\log_a b + 2\log_b c + 4\log_c a$ 的最小值，並說明等號成立的條件。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：(1) 看到 $\log_2 x$ 與 $\log_x 2$ 互為倒數，立刻設 $u = \log_2 x \gt  0,\ v = \log_2 y \gt  0$，題目瞬間變成熟悉的「已知 $u + v = 4$，求 $\dfrac{1}{u} + \dfrac{1}{v}$ 的最小值」！<br>
+    (2) 三項對數恰好形成「$a \to b \to c \to a$」的循環連鎖，相乘會全部約掉變成 $1$，這就是<strong>三元算幾不等式</strong>的完美訊號！</p>
+    <p>(1) 因為 $x \gt  1,\ y \gt  1$，所以設 $u = \log_2 x \gt  0$、$v = \log_2 y \gt  0$，題目條件為 $u + v = 4$。<br>
+      由倒數公式，$\log_x 2 + \log_y 2 = \dfrac{1}{u} + \dfrac{1}{v}$。利用「乘以 $\dfrac{u+v}{4} = 1$」配合算幾不等式（或直接用柯西不等式）：
+      $$\dfrac{1}{u} + \dfrac{1}{v} = \dfrac{1}{4}(u + v)\left(\dfrac{1}{u} + \dfrac{1}{v}\right) = \dfrac{1}{4}\left(2 + \dfrac{v}{u} + \dfrac{u}{v}\right) \ge \dfrac{1}{4}\left(2 + 2\sqrt{\dfrac{v}{u} \cdot \dfrac{u}{v}}\right) = \dfrac{4}{4} = 1$$
+      等號成立於 $\dfrac{v}{u} = \dfrac{u}{v} \implies u = v = 2$，此時 $\log_2 x = \log_2 y = 2 \implies x = y = 4$。<br>
+      故最小值為 <strong>$1$</strong>，發生於 <strong>$x = 4,\ y = 4$</strong>。
+    </p>
+    <p>(2) 因為 $a, b, c \gt  1$，所以 $\log_a b \gt  0$、$2\log_b c \gt  0$、$4\log_c a \gt  0$。由三元算幾不等式：
+      $$\dfrac{\log_a b + 2\log_b c + 4\log_c a}{3} \ge \sqrt[3]{(\log_a b)(2\log_b c)(4\log_c a)} = \sqrt[3]{8 \cdot (\log_a b \cdot \log_b c \cdot \log_c a)}$$
+      由連鎖律知 $\log_a b \cdot \log_b c \cdot \log_c a = \log_a a = 1$，故
+      $$\log_a b + 2\log_b c + 4\log_c a \ge 3\sqrt[3]{8 \cdot 1} = 3 \times 2 = 6$$
+      檢驗等號成立條件：三項必須相等且和為 $6$，故每一項皆等於 $2$：
+      $$\log_a b = 2 \implies b = a^2; \qquad 2\log_b c = 2 \implies \log_b c = 1 \implies c = b = a^2$$
+      回代驗算第三項：$4\log_c a = 4\log_{a^2} a = 4 \cdot \dfrac{1}{2} = 2$，完全吻合！<br>
+      故最小值為 <strong>$6$</strong>，等號成立條件為 <strong>$b = c = a^2$（$a \gt  1$）</strong>。
+    </p>
+  </div></details>
+</div>
+
+<!-- ===================== 八 ===================== -->
+<h2>八、常見錯誤總整理</h2>
+<div class="box warn">
+  <span class="label">⚠️ 七大高頻失分陷阱（考前必看！）</span>
+  <ol>
+    <li><strong>誤把對數當成乘法分配律：以為 $\log_a(M + N) = \log_a M + \log_a N$ 或 $\log_a(MN) = (\log_a M)(\log_a N)$</strong><br>
+      <em>錯在哪：</em>反例一目了然：$\log_2(2 + 2) = \log_2 4 = 2$，而 $\log_2 2 + \log_2 2 = 2$ 只是巧合；換成 $\log_2(4 + 4) = 3 \ne 2 + 2 = 4$！<br>
+      <em>正確做法：</em>牢記<strong>真數乘除才對應對數加減</strong>：$\log_a(MN) = \log_a M + \log_a N$；真數本身相加減（如 $\log_a(M+N)$）沒有拆分公式！</li>
+    <li><strong>誤把 $\log_a \dfrac{M}{N}$ 寫成 $\dfrac{\log_a M}{\log_a N}$</strong><br>
+      <em>錯在哪：</em>混淆了「商的對數」與「換底公式」。$\dfrac{\log_a M}{\log_a N}$ 其實等於 $\log_N M$！<br>
+      <em>正確做法：</em>$\log_a \dfrac{M}{N} = \log_a M - \log_a N$；而 $\dfrac{\log_a M}{\log_a N} = \log_N M$（換底公式的逆用）。</li>
+    <li><strong>誤把 $\log_a (x^2)$ 直接寫成 $2\log_a x$（忽略 $x$ 可能為負！）</strong><br>
+      <em>錯在哪：</em>當 $x = -3$ 時，$\log_2((-3)^2) = \log_2 9$ 有意義，但 $2\log_2(-3)$ 根本無意義！<br>
+      <em>正確做法：</em>在不知道 $x$ 正負時，寫成 $\log_a(x^2) = 2\log_a |x|$；只有確認 $x \gt  0$ 時才能去掉絕對值。</li>
+    <li><strong>解對數方程式時忘記驗根，把增根當成正解</strong><br>
+      <em>錯在哪：</em>如 $\log_2(x-1) + \log_2(x-3) = 3$ 合併成 $\log_2[(x-1)(x-3)] = 3$ 後解出 $x = 5$ 與 $x = -1$，若不驗根會錯留 $x = -1$。<br>
+      <em>正確做法：</em>動筆第一行先寫原始真數 $\gt  0$（與底數 $\gt  0,\ \ne 1$），解完逐一檢驗。</li>
+    <li><strong>解對數不等式時忘記「底數 $0 \lt  a \lt  1$ 要變號」，或漏掉真數 $\gt  0$ 的下界</strong><br>
+      <em>錯在哪：</em>例如解 $\log_{1/2}(x - 1) \gt  -2$ 時，若忘記變號會錯寫成 $x - 1 \gt  4$；若變了號卻漏掉 $x - 1 \gt  0$，又會錯寫成 $x \lt  5$（包含一堆讓真數為負的數！）。<br>
+      <em>正確做法：</em>底數在 $(0, 1)$ 之間脫去對數時<strong>不等號反向</strong>，同時一定要與「真數 $\gt  0$」取交集，上例正解為 $1 \lt  x \lt  5$。</li>
+    <li><strong>忘記檢查「底數不能等於 $1$」</strong><br>
+      <em>錯在哪：</em>求 $\log_{x-2}(5-x)$ 的定義域時只寫 $x - 2 \gt  0$ 和 $5 - x \gt  0$，漏掉 $x - 2 \ne 1$（即 $x \ne 3$）。<br>
+      <em>正確做法：</em>底數永遠檢查兩件事：<strong>$\gt  0$ 且 $\ne 1$</strong>。</li>
+    <li><strong>（延伸）負對數的首數與尾數拆錯</strong><br>
+      <em>錯在哪：</em>看到 $\log x = -4.438$ 就寫首數 $-4$、尾數 $-0.438$。<br>
+      <em>正確做法：</em>尾數必須在 $[0, 1)$ 內，正確寫法是 $-4.438 = -5 + 0.562$（首數 $-5$、尾數 $0.562$）。</li>
+  </ol>
+</div>
+
+<!-- ===================== 九 ===================== -->
+<h2>九、隨堂練習</h2>
+<ol class="practice">
+  <li>求下列各式的值：<br>
+    (1) $\log_3 81$　　(2) $\log_8 4$　　(3) $\log_{0.5} 16$　　(4) $9^{\log_3 5}$
+    <div class="answer-space"></div>
+  </li>
+  <li>求使 $\log_{x-1}(7 - x)$ 有意義的實數 $x$ 的範圍。
+    <div class="answer-space"></div>
+  </li>
+  <li>化簡並求值：<br>
+    (1) $\log_2 12 - \log_2 3 + \log_2 8$　　(2) $\log 4 + 2\log 5 - \log\sqrt[3]{10}$
+    <div class="answer-space"></div>
+  </li>
+  <li>利用換底公式求 $\log_2 5 \cdot \log_5 9 \cdot \log_3 4$ 的值。
+    <div class="answer-space"></div>
+  </li>
+  <li>比較 $a = \log_3 5$、$b = \log_9 20$、$c = \log_{1/3} 2$ 的大小關係。
+    <div class="answer-space"></div>
+  </li>
+  <li>寫出函數 $y = \log_3(x + 2) - 1$ 的定義域、鉛直漸近線方程式與恆過的一組簡單整數點，並說明它是由 $y = \log_3 x$ 的圖形如何平移得到。
+    <div class="answer-space"></div>
+  </li>
+  <li>解對數方程式：$\log_3(x + 2) + \log_3(x - 4) = 3$。
+    <div class="answer-space"></div>
+  </li>
+  <li>解對數不等式：$\log_{1/2}(3x - 5) \ge -2$。
+    <div class="answer-space"></div>
+  </li>
+  <li>已知 $\log_a 5 = 2$（$a \gt  0,\ a \ne 1$），求 $a$ 的值，以及 $\log_a \dfrac{1}{5}$ 的值。
+    <div class="answer-space"></div>
+  </li>
+  <li>求 $\log_2 \sqrt{8} + \log_{1/2} 4$ 的值。
+    <div class="answer-space"></div>
+  </li>
+  <li>已知 $\log 2 \approx 0.3010$，判斷 $2^{20}$ 是幾位數。
+    <div class="answer-space"></div>
+  </li>
+  <li>解不等式 $\log_{1/3}(x + 1) \lt  2$。
+    <div class="answer-space"></div>
+  </li>
+</ol>
+<details><summary>隨堂練習答案</summary><div>
+  <p><strong>1.</strong> (1) $\log_3(3^4) = 4$；(2) $\log_{2^3}(2^2) = \dfrac{2}{3}$；(3) $\log_{2^{-1}}(2^4) = -4$；(4) $(3^2)^{\log_3 5} = (3^{\log_3 5})^2 = 25$。</p>
+  <p><strong>2.</strong> 須滿足 $x - 1 \gt  0$、$x - 1 \ne 1$、$7 - x \gt  0$，即 $1 \lt  x \lt  7$ 且 $x \ne 2$（或寫 $1 \lt  x \lt  2$ 或 $2 \lt  x \lt  7$）。</p>
+  <p><strong>3.</strong> (1) $\log_2\left(\dfrac{12}{3} \times 8\right) = \log_2 32 = 5$；(2) $\log(4 \times 5^2) - \dfrac{1}{3} = \log 100 - \dfrac{1}{3} = 2 - \dfrac{1}{3} = \dfrac{5}{3}$。</p>
+  <p><strong>4.</strong> $\dfrac{\log 5}{\log 2} \cdot \dfrac{2\log 3}{\log 5} \cdot \dfrac{2\log 2}{\log 3} = 4$。</p>
+  <p><strong>5.</strong> $a = \log_3 5 = \log_9 25 \gt  \log_9 20 = b \gt  0$，而 $c = \log_{1/3} 2 \lt  0$，故 $a \gt  b \gt  c$。</p>
+  <p><strong>6.</strong> 定義域 $x \gt  -2$；鉛直漸近線 $x = -2$；定點 $(1, 0)$ 移至 $(-1, -1)$（亦可代 $x = 1$ 得 $(1, 0)$）；由 $y = \log_3 x$ <strong>向左平移 $2$ 單位，再向下平移 $1$ 單位</strong>得到。</p>
+  <p><strong>7.</strong> 真數條件 $x \gt  4$。合併得 $(x + 2)(x - 4) = 3^3 = 27 \implies x^2 - 2x - 35 = 0 \implies (x - 7)(x + 5) = 0$。捨去不合的 $x = -5$，得 $x = 7$。</p>
+  <p><strong>8.</strong> 真數條件 $3x - 5 \gt  0 \implies x \gt  \dfrac{5}{3}$。底數 $\dfrac{1}{2} \lt  1$ 變號：$3x - 5 \le \left(\dfrac{1}{2}\right)^{-2} = 4 \implies 3x \le 9 \implies x \le 3$。取交集得 $\dfrac{5}{3} \lt  x \le 3$。</p>
+  <p><strong>9.</strong> 由 $a^2 = 5$ 且 $a \gt 0$，得 $a = \sqrt{5}$。又 $\log_a \dfrac{1}{5} = -\log_a 5 = -2$。</p>
+  <p><strong>10.</strong> $\log_2 \sqrt{8} = \log_2 8^{1/2} = \dfrac{1}{2} \times 3 = \dfrac{3}{2}$；$\log_{1/2} 4 = \log_{2^{-1}} 2^2 = \dfrac{2}{-1} = -2$。相加得 $\dfrac{3}{2} - 2 = -\dfrac{1}{2}$。</p>
+  <p><strong>11.</strong> $\log 2^{20} = 20 \times 0.3010 = 6.02$，首數為 $6$，所以 $2^{20}$ 是 $6 + 1 = 7$ 位數。驗算：$2^{20} = 1048576$，確實是 $7$ 位數。</p>
+  <p><strong>12.</strong> 真數條件 $x + 1 \gt 0$。因 $2 = \log_{1/3}\left(\dfrac{1}{3}\right)^2 = \log_{1/3}\dfrac{1}{9}$，不等式化為 $\log_{1/3}(x+1) \lt \log_{1/3}\dfrac{1}{9}$。底數 $\dfrac{1}{3} \lt 1$，脫去對數時要變號，得 $x + 1 \gt \dfrac{1}{9}$，即 $x \gt -\dfrac{8}{9}$。與 $x \gt -1$ 取交集，答案為 <strong>$x \gt -\dfrac{8}{9}$</strong>。</p>
+</div></details>
+
+<!-- ===================== 十 ===================== -->
+<h2>十、課後習題</h2>
+<h3>【基礎題】</h3>
+<ol class="practice">
+  <li>設 $\log 2 = a$、$\log 3 = b$，試以 $a, b$ 表示下列各式：<br>
+    (1) $\log 180$　　(2) $\log 0.15$</li>
+  <li>求 $(\log_3 2 + \log_9 4)(\log_4 9 + \log_2 27)$ 的值。</li>
+  <li>解對數方程式：$\log_2(x^2 - 4x) = \log_2(2x - 5)$。</li>
+  <li>解對數不等式：$\log_2(x - 1) + \log_2(x - 2) \le 1$。</li>
+  <li>已知溶液酸鹼值公式為 $\mathrm{pH} = -\log[\mathrm{H}^+]$。若某黑咖啡的 $\mathrm{pH}$ 值為 $5$，檸檬汁的 $\mathrm{pH}$ 值為 $2$，請問檸檬汁的氫離子濃度 $[\mathrm{H}^+]$ 是黑咖啡的多少倍？又若某柳橙汁的 $[\mathrm{H}^+]$ 是黑咖啡的 $4$ 倍，其 $\mathrm{pH}$ 值約為多少？（已知 $\log 2 \approx 0.3010$）</li>
+  <li>已知 $\log_2 3 = a$，試以 $a$ 表示 $\log_6 16$。</li>
+  <li>求 $\log_2 \dfrac{\sqrt[3]{4}}{8}$ 的值。</li>
+</ol>
+
+<h3>【進階題】</h3>
+<ol class="practice" start="8">
+  <li>已知 $3^x = 5^y = 225$，求 $\dfrac{1}{x} + \dfrac{1}{y}$ 的值。</li>
+  <li>不用計算機，比較 $a = \log_3 5$、$b = \log_4 8$、$c = \log_5 12$ 的大小關係。</li>
+  <li>解下列對數方程式：<br>
+    (1) $(\log_3 x)^2 - \log_3(9x^3) + 4 = 0$　　(2) $x^{\log_2 x} = 16 x^3$</li>
+  <li>解對數不等式：$(\log_2 x)^2 - 5\log_2 x + 6 \lt  0$。</li>
+  <li>某實驗室培養一種細菌，每 $4$ 小時數量會變為原來的 $3$ 倍。若一開始有 $1000$ 隻細菌，請問至少需要經過幾小時（取整數小時），細菌總數才會超過 $100$ 萬隻？（已知 $\log 3 \approx 0.4771$）</li>
+  <li>解對數方程式：$\log_2 (x + 1) + \log_2 (x - 1) = 3$。</li>
+  <li>已知正實數 $a, b$ 滿足 $\log_2 a + \log_2 b = 4$ 且 $a + b = 8$，求 $ab$ 的值，並說明 $a = b$。</li>
+</ol>
+
+<h3>【挑戰題】</h3>
+<ol class="practice" start="15">
+  <li>已知直線 $x + y = 10$ 分別與函數 $y = 3^x$ 及 $y = \log_3 x$ 的圖形交於 $P(x_1, y_1)$ 與 $Q(x_2, y_2)$ 兩點，求 $x_1 + x_2$ 的值及線段 $\overline{PQ}$ 的中點坐標。</li>
+  <li>判斷方程式 $\log_2 |x - 1| = x - 3$ 共有幾個實數解？（提示：分 $x \lt  1$ 與 $x \gt  1$ 兩段描繪 $y = \log_2 |x - 1|$ 與直線 $y = x - 3$ 的圖形，並善用單調性與凹凸性！）</li>
+  <li>（延伸：首數與尾數）已知 $\log 2 \approx 0.3010$、$\log 3 \approx 0.4771$，求 $12^{30}$ 是幾位數，以及它的最高位數字與個位數字分別為何？</li>
+  <li>（延伸：對數系統與極值）已知實數 $x \gt  1,\ y \gt  1$ 滿足 $\log_x y + \log_y x = \dfrac{5}{2}$ 且 $xy = 64$，求所有可能的數對 $(x, y)$。</li>
+  <li>不用計算機，比較 $p = \log_5 7$ 與 $q = \log_7 12$ 的大小。（提示：取中介值 $\dfrac{5}{4}$，比較四次方。）</li>
+  <li>解方程組：$\log_2 x + \log_4 y = 3$ 且 $\log_2 y + \log_4 x = 3$（$x \gt 0$，$y \gt 0$）。</li>
+</ol>
+
+<details><summary>課後習題答案</summary><div>
+  <p><strong>1.</strong> (1) $180 = 2 \times 3^2 \times 10 \implies \log 180 = \log 2 + 2\log 3 + 1 = 1 + a + 2b$。<br>
+    (2) $0.15 = \dfrac{15}{100} = \dfrac{3 \times 5}{100} = \dfrac{3}{20} = \dfrac{3}{2 \times 10} \implies \log 0.15 = \log 3 - \log 2 - 1 = b - a - 1$。</p>
+  <p><strong>2.</strong> 第一括號：$\log_3 2 + \log_{3^2}(2^2) = \log_3 2 + \log_3 2 = 2\log_3 2$。<br>
+    第二括號：$\log_{2^2}(3^2) + \log_2(3^3) = \log_2 3 + 3\log_2 3 = 4\log_2 3$。<br>
+    相乘得 $(2\log_3 2)(4\log_2 3) = 8$。</p>
+  <p><strong>3.</strong> 真數條件：$x^2 - 4x \gt  0$（$x \lt  0$ 或 $x \gt  4$）且 $2x - 5 \gt  0$（$x \gt  \dfrac{5}{2}$），取交集得 $x \gt  4$。<br>
+    解 $x^2 - 4x = 2x - 5 \implies x^2 - 6x + 5 = 0 \implies x = 1$ 或 $x = 5$。因 $x = 1$ 使真數為負（不合），故唯一解為 <strong>$x = 5$</strong>。</p>
+  <p><strong>4.</strong> 真數條件：$x - 1 \gt  0$ 且 $x - 2 \gt  0 \implies x \gt  2$。<br>
+    合併：$\log_2[(x - 1)(x - 2)] \le \log_2 2 \implies x^2 - 3x + 2 \le 2 \implies x(x - 3) \le 0 \implies 0 \le x \le 3$。<br>
+    與 $x \gt  2$ 取交集得 <strong>$2 \lt  x \le 3$</strong>。</p>
+  <p><strong>5.</strong> 由 $\mathrm{pH} = 5 \Rightarrow [\mathrm{H}^+]_1 = 10^{-5}$，$\mathrm{pH} = 2 \Rightarrow [\mathrm{H}^+]_2 = 10^{-2}$，故倍數為 $\dfrac{10^{-2}}{10^{-5}} = 10^3 = \mathbf{1000}$ <strong>倍</strong>。<br>
+    柳橙汁濃度為 $4 \times 10^{-5}$，故 $\mathrm{pH} = -\log(4 \times 10^{-5}) = 5 - 2\log 2 \approx 5 - 0.6020 = \mathbf{4.398}$。</p>
+    <p><strong>6.</strong> $\log_6 16 = \dfrac{\log_2 16}{\log_2 6} = \dfrac{4}{1 + a}$（因 $\log_2 6 = \log_2 2 + \log_2 3 = 1 + a$）。檢查：$a \approx 1.585$ 時 $\dfrac{4}{2.585} \approx 1.547$，與 $\dfrac{\log 16}{\log 6} = \dfrac{1.2041}{0.7782} \approx 1.547$ 相符。</p>
+  <p><strong>7.</strong> $\log_2 \dfrac{4^{1/3}}{8} = \log_2 4^{1/3} - \log_2 8 = \dfrac{1}{3} \times 2 - 3 = -\dfrac{7}{3}$。</p>
+  <p><strong>8.</strong> $x = \log_3 225 \Rightarrow \dfrac{1}{x} = \log_{225} 3$，$y = \log_5 225 \Rightarrow \dfrac{1}{y} = \log_{225} 5$。<br>
+    故 $\dfrac{1}{x} + \dfrac{1}{y} = \log_{225}(3 \times 5) = \log_{15^2} 15 = \mathbf{\dfrac{1}{2}}$。</p>
+  <p><strong>9.</strong> 先直接算出 $b = \log_4 8 = \log_{2^2}(2^3) = \dfrac{3}{2}$，拿 $\dfrac{3}{2}$ 當黃金中介值！<br>
+    比較 $a$ 與 $\dfrac{3}{2}$：$5^2 = 25 \lt  27 = 3^3 \implies 5 \lt  3^{3/2} \implies a = \log_3 5 \lt  \dfrac{3}{2}$。<br>
+    比較 $c$ 與 $\dfrac{3}{2}$：$12^2 = 144 \gt  125 = 5^3 \implies 12 \gt  5^{3/2} \implies c = \log_5 12 \gt  \dfrac{3}{2}$。<br>
+    因此 <strong>$c \gt  b \gt  a$</strong>。</p>
+  <p><strong>10.</strong> (1) 令 $t = \log_3 x$（$x \gt  0$），因 $\log_3(9x^3) = 2 + 3t$，原式化為 $t^2 - (2 + 3t) + 4 = 0 \implies t^2 - 3t + 2 = 0 \implies t = 1$ 或 $2$，還原得 <strong>$x = 3$ 或 $x = 9$</strong>。<br>
+    (2) $x \gt  0$，兩邊同取 $\log_2$ 得 $(\log_2 x)^2 = 4 + 3\log_2 x$。令 $t = \log_2 x$：$t^2 - 3t - 4 = 0 \implies (t - 4)(t + 1) = 0 \implies t = 4$ 或 $-1$，還原得 <strong>$x = 16$ 或 $x = \dfrac{1}{2}$</strong>。</p>
+  <p><strong>11.</strong> 令 $t = \log_2 x$（$x \gt  0$）：$(t - 2)(t - 3) \lt  0 \implies 2 \lt  \log_2 x \lt  3$。因底數 $2 \gt  1$，得 $2^2 \lt  x \lt  2^3$，即 <strong>$4 \lt  x \lt  8$</strong>。</p>
+  <p><strong>12.</strong> 經過 $t$ 小時數量為 $1000 \cdot 3^{t/4}$。依題意 $1000 \cdot 3^{t/4} \gt  10^6 \implies 3^{t/4} \gt  10^3$。兩邊取常用對數得 $\dfrac{t}{4}\log 3 \gt  3 \implies t \gt  \dfrac{12}{\log 3} \approx \dfrac{12}{0.4771} \approx 25.15$，故至少需經過 <strong>$26$ 小時</strong>。</p>
+    <p><strong>13.</strong> 真數條件：$x + 1 \gt 0$ 且 $x - 1 \gt 0$，得 $x \gt 1$。合併得 $(x+1)(x-1) = 2^3 = 8$，即 $x^2 = 9$，$x = 3$ 或 $x = -3$。$x = -3$ 不合 $x \gt 1$，捨去。故 $x = 3$。</p>
+  <p><strong>14.</strong> 由 $\log_2(ab) = 4$ 得 $ab = 2^4 = 16$。又 $(a - b)^2 = (a + b)^2 - 4ab = 64 - 64 = 0$，所以 $a = b$（進一步可得 $a = b = 4$，兩者和為 $8$、積為 $16$，相符）。</p>
+  <p><strong>15.</strong> $y = 3^x$ 與 $y = \log_3 x$ 關於直線 $y = x$ 對稱，且直線 $x + y = 10$ 亦關於 $y = x$ 對稱，故 $P(x_1, y_1)$ 與 $Q(x_2, y_2)$ 互為對稱點，得 $x_2 = y_1,\ y_2 = x_1$。<br>
+    因此 $x_1 + x_2 = x_1 + y_1 = \mathbf{10}$；線段 $\overline{PQ}$ 中點坐標為 $\left(\dfrac{x_1 + x_2}{2}, \dfrac{y_1 + y_2}{2}\right) = \mathbf{(5, 5)}$（恰好就是兩直線 $x + y = 10$ 與 $y = x$ 的交點！）。</p>
+  <p><strong>16.</strong> 共有 <strong>$3$ 個實數解</strong>。令 $f(x) = \log_2 |x - 1|$、$g(x) = x - 3$：</p>
+  <ul>
+    <li><strong>左側 $x \lt  1$</strong>：$f(x) = \log_2(1 - x)$ 隨 $x$ 增加從 $+\infty$ 嚴格遞減至 $-\infty$，而 $g(x) = x - 3$ 嚴格遞增，一減一增必恰有 <strong>$1$ 個交點</strong>（在 $(0, 1)$ 內，因 $f(0) = 0 \gt  -3 = g(0)$ 而 $x \to 1^-$ 時 $f(x) \to -\infty$）。</li>
+    <li><strong>右側 $x \gt  1$</strong>：$f(x) = \log_2(x - 1)$ 嚴格凹口向下，直線 $g(x) = x - 3$ 最多交其於 $2$ 點。檢驗數值：$x \to 1^+$ 時 $f(x) \to -\infty \lt  -2 = g(1)$；在 $x = 2$ 時 $f(2) = 0 \gt  -1 = g(2)$（故 $(1, 2)$ 內必有 $1$ 解）；在 $x = 5$ 時 $f(5) = \log_2 4 = 2 = g(5)$（精確解 $x = 5$！）；在 $x = 9$ 時 $f(9) = 3 \lt  6 = g(9)$。故右側恰有 <strong>$2$ 個交點</strong>。</li>
+  </ul>
+  <p>合計 $1 + 2 = \mathbf{3}$ 個實數解。</p>
+  <p><strong>17.</strong> $\log(12^{30}) = 30\log(2^2 \times 3) = 30(2\log 2 + \log 3) \approx 30(0.6020 + 0.4771) = 30 \times 1.0791 = 32.373$。</p>
+  <ul>
+    <li>首數為 $32 \implies 12^{30}$ 是 $32 + 1 = \mathbf{33}$ <strong>位數</strong>。</li>
+    <li>尾數為 $0.373$，因 $\log 2 \approx 0.3010 \lt  0.373 \lt  0.4771 \approx \log 3 \implies$ 最高位數字是 <strong>$2$</strong>。</li>
+    <li>個位數字只看底數個位 $2$ 的次方循環：$2^1 = 2,\ 2^2 = 4,\ 2^3 = 8,\ 2^4 = 16,\ 2^5 = 32$（每 $4$ 次一循環）。因 $30 = 4 \times 7 + 2$，餘數為 $2$，故個位數字與 $2^2$ 相同，為 <strong>$4$</strong>。</li>
+  </ul>
+  <p><strong>18.</strong> 令 $t = \log_x y \gt  0$（因 $x, y \gt  1$），則 $\log_y x = \dfrac{1}{t}$。方程式化為
+    $$t + \dfrac{1}{t} = \dfrac{5}{2} \implies 2t^2 - 5t + 2 = 0 \implies (2t - 1)(t - 2) = 0 \implies t = 2 \text{ 或 } t = \dfrac{1}{2}$$
+  </p>
+  <ul>
+    <li>若 $\log_x y = 2$，則 $y = x^2$，代入 $xy = 64$ 得 $x^3 = 64 \implies x = 4,\ y = 16$。</li>
+    <li>若 $\log_x y = \dfrac{1}{2}$，則 $x = y^2$，代入 $xy = 64$ 得 $y^3 = 64 \implies y = 4,\ x = 16$。</li>
+  </ul>
+  <p>故所有可能數對為 <strong>$(4, 16)$ 與 $(16, 4)$</strong>。</p>
+  <p><strong>19.</strong> 比較 $p$ 與 $\dfrac{5}{4}$：$p \gt \dfrac{5}{4} \iff 7 \gt 5^{5/4} \iff 7^4 \gt 5^5$。因 $7^4 = 2401 \lt 3125 = 5^5$，故 $p \lt \dfrac{5}{4}$。<br>
+  比較 $q$ 與 $\dfrac{5}{4}$：$q \gt \dfrac{5}{4} \iff 12 \gt 7^{5/4} \iff 12^4 \gt 7^5$。因 $12^4 = 20736 \gt 16807 = 7^5$，故 $q \gt \dfrac{5}{4}$。<br>
+  所以 $p \lt \dfrac{5}{4} \lt q$，即 <strong>$q \gt p$</strong>。</p>
+  <p><strong>20.</strong> 令 $u = \log_2 x$、$v = \log_2 y$。因 $\log_4 y = \dfrac{1}{2}\log_2 y = \dfrac{v}{2}$、$\log_4 x = \dfrac{u}{2}$，方程組化為 $u + \dfrac{v}{2} = 3$ 與 $\dfrac{u}{2} + v = 3$。第一式乘以 $2$ 得 $2u + v = 6$，與第二式相減得 $\dfrac{3}{2}u = 3$，故 $u = 2$，代回得 $v = 2$。所以 $x = 2^2 = 4$，$y = 2^2 = 4$。<br>
+  <strong>檢查</strong>：$\log_2 4 + \log_4 4 = 2 + 1 = 3$，兩式均成立。</p>
+</div></details>
+
+<!-- ===================== 十一 ===================== -->
+<h2>十一、題型整理</h2>
+<p>本課的題目看似很多，但大多可以歸到下面十二種題型。每一型都列出「判斷線索」（看到什麼就知道是這一型）、「解題步驟」與「對應例題」。遇到新題目時，先對照判斷線索，再套用步驟。</p>
+
+<div class="box tip">
+  <span class="label">📚 常考題型一覽</span>
+  <ol>
+    <li><strong>指對數互化、求對數值</strong>
+      <br><em>判斷線索：</em>題目出現 $\log_a b$ 的數值，或要求把指數式改寫成對數式。
+      <br><em>解題步驟：</em>① 把 $\log_a b = c$ 翻譯成 $a^c = b$；② 把 $b$ 寫成 $a$ 的次方，讀出指數；③ 代回檢查。
+      <br><em>對應例題：</em>例題 1、例題 3、隨堂練習第 1 題。</li>
+    <li><strong>求存在條件與定義域</strong>
+      <br><em>判斷線索：</em>題目出現 $\log_{f(x)} g(x)$，或要求「使對數有意義的 $x$ 範圍」。
+      <br><em>解題步驟：</em>列出三條件：底數 $\gt 0$、底數 $\ne 1$、真數 $\gt 0$；分別求解後取交集。
+      <br><em>對應例題：</em>例題 2、例題 5、隨堂練習第 2 題。</li>
+    <li><strong>同底的合併與化簡求值</strong>
+      <br><em>判斷線索：</em>多個同底對數相加減，或係數不為 $1$ 的對數。
+      <br><em>解題步驟：</em>把係數收入真數當次方，再用「加變乘、減變除」合併；最後看真數能否寫成底數的次方。
+      <br><em>對應例題：</em>例題 6、例題 8、隨堂練習第 3 題。</li>
+    <li><strong>以已知對數表出目標對數</strong>
+      <br><em>判斷線索：</em>題目給 $\log 2 = a$、$\log 3 = b$ 之類的數值，要求用 $a, b$ 表示其他對數。
+      <br><em>解題步驟：</em>把目標真數做質因數分解；遇到 $5$ 改寫成 $\dfrac{10}{2}$；最後拆成已知的對數與 $\log 10 = 1$。
+      <br><em>對應例題：</em>例題 7、課後基礎題第 1 題。</li>
+    <li><strong>換底、連乘與倒數</strong>
+      <br><em>判斷線索：</em>不同底數的對數相乘或相除；分母是對數；真數或底數是另一個數的次方。
+      <br><em>解題步驟：</em>統一換底（常用 $c = 10$ 或共同出現的底數）；若是連鎖相乘就直接約分；若分母真數相同就用倒數公式翻上來。
+      <br><em>對應例題：</em>例題 11、例題 12、例題 13、例題 14、例題 15。</li>
+    <li><strong>比較對數的大小</strong>
+      <br><em>判斷線索：</em>題目要求比較 $\log_a b$ 與 $\log_c d$，或題目給多個對數。
+      <br><em>解題步驟：</em>① 能化成同底就比真數；② 用 $0$、$\dfrac{1}{2}$、$1$ 或 $\dfrac{3}{2}$ 等中介值分組；③ 比較次方時兩邊同次方免去根號。
+      <br><em>對應例題：</em>例題 16、課後進階題第 9 題、課後挑戰題第 19 題。</li>
+    <li><strong>圖形的平移、對稱與反函數</strong>
+      <br><em>判斷線索：</em>題目給 $y = \log_a x$ 或 $y = a^x$ 的圖形，要求定義域、漸近線、平移後的式子，或與反函數的對稱關係。
+      <br><em>解題步驟：</em>寫出真數條件求定義域；真數為 $0$ 的位置是漸近線；$y = \log_a(x - h) + k$ 是 $y = \log_a x$ 平移 $(h, k)$；反函數的圖形對稱於 $y = x$。
+      <br><em>對應例題：</em>例題 17、例題 18、例題 19、例題 21。</li>
+    <li><strong>對數方程式</strong>
+      <br><em>判斷線索：</em>未知數出現在真數或底數中，或出現對數的平方。
+      <br><em>解題步驟：</em>① 寫出定義域；② 同底合併或換成指數式；③ 若出現 $(\log_a x)^2$，令 $t = \log_a x$；④ 解完後逐一檢驗。
+      <br><em>對應例題：</em>例題 22、例題 24、例題 25、例題 27。</li>
+    <li><strong>對數不等式</strong>
+      <br><em>判斷線索：</em>不等號出現在對數式之間，或對數式與常數之間。
+      <br><em>解題步驟：</em>① 寫出真數 $\gt 0$；② 看底數 $\gt 1$ 還是 $\lt 1$，決定是否變號；③ 去對數後與定義域取交集。
+      <br><em>對應例題：</em>例題 23、例題 26。</li>
+    <li><strong>求大數的位數與首位數字</strong>
+      <br><em>判斷線索：</em>題目問某個次方數是幾位數、首位數字是多少、小數點後第幾位開始不為 $0$。
+      <br><em>解題步驟：</em>① 取常用對數；② 拆成首數與尾數；③ 位數 $= $ 首數 $+ 1$（首數 $\ge 0$ 時）；④ 比對尾數與 $\log d$，找出首位數字。
+      <br><em>對應例題：</em>例題 37、例題 34、例題 35、例題 36。</li>
+    <li><strong>應用題：分貝、pH、地震、複利與半衰期</strong>
+      <br><em>判斷線索：</em>題目給一個「對數定義的量」，或給出指數增長、衰減的模型。
+      <br><em>解題步驟：</em>① 寫出模型公式；② 若是比較兩個狀態，兩式相減消去常數；③ 若是求時間或利率，列出指數式後取對數；④ 代入近似值並檢查單位與合理性。
+      <br><em>對應例題：</em>例題 28、例題 29、例題 30、例題 31、例題 32。</li>
+    <li><strong>查表與線性內插</strong>
+      <br><em>判斷線索：</em>題目給若干對數值，要求估計其他真數的對數，或說明估計是否偏大偏小。
+      <br><em>解題步驟：</em>① 找出真數所在的區間 $[p, q]$；② 用比例公式 $\log t \approx \log p + \dfrac{t - p}{q - p}(\log q - \log p)$ 估計；③ 利用凹凸性判斷偏大或偏小。
+      <br><em>對應例題：</em>例題 33。</li>
+    <li><strong>極值與算幾不等式的對數應用</strong>
+      <br><em>判斷線索：</em>題目要求對數和或對數積的最大、最小值，並給出限制條件。
+      <br><em>解題步驟：</em>① 設中間變數（如 $u = \log_2 x$）；② 利用算幾不等式或配方；③ 檢驗等號成立條件是否可以達到。
+      <br><em>對應例題：</em>例題 39、例題 20、延伸專題的「臨界底數」推導。</li>
+  </ol>
+</div>
+
+<!-- ===================== 十二 ===================== -->
+<h2>十二、重點整理</h2>
+<div class="box tip">
+  <span class="label">📋 第 6 課 核心公式與觀念總覽</span>
+  <table>
+    <thead>
+      <tr>
+        <th>主題</th>
+        <th>核心公式／性質</th>
+        <th>關鍵提醒</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th>定義與互化</th>
+        <td>$a^x = b \iff x = \log_a b$<br>$\log_a 1 = 0,\ \log_a a = 1,\ a^{\log_a b} = b$</td>
+        <td>存在條件缺一不可：<br>$a \gt  0,\ a \ne 1,\ b \gt  0$</td>
+      </tr>
+      <tr>
+        <th>運算性質</th>
+        <td>$\log_a(MN) = \log_a M + \log_a N$<br>$\log_a \dfrac{M}{N} = \log_a M - \log_a N$<br>$\log_a(M^r) = r\log_a M$<br>$\log_{a^m}(b^n) = \dfrac{n}{m}\log_a b$</td>
+        <td>化乘為加、化除為減、化次方為係數；<br>黃金配對 $\log 2 + \log 5 = 1$</td>
+      </tr>
+      <tr>
+        <th>換底公式</th>
+        <td>$\log_a b = \dfrac{\log_c b}{\log_c a}$<br>$\log_a b \cdot \log_b a = 1,\ \log_a b \cdot \log_b c = \log_a c$<br>$a^{\log_c b} = b^{\log_c a}$</td>
+        <td>真數在上、底數在下；<br>異底連乘或分母同真數時必用</td>
+      </tr>
+      <tr>
+        <th>函數圖形</th>
+        <td>定義域 $x \gt  0$、值域 $\mathbb{R}$、過 $(1,0)$、漸近線 $x = 0$<br>$y = \log_a x$ 與 $y = a^x$ 關於 $y = x$ 對稱<br>$y = \log_a(cx) = \log_a x + \log_a c$</td>
+        <td>$a \gt  1$：嚴格遞增、凹口向下；<br>$0 \lt  a \lt  1$：嚴格遞減、凹口向上；<br>水平伸縮等價於垂直平移</td>
+      </tr>
+      <tr>
+        <th>方程與不等式</th>
+        <td>同底對決、單調性脫對數、<br>令 $t = \log_a x$ 代換、兩邊取對數</td>
+        <td>先列真數 $\gt  0$；<br>$0 \lt  a \lt  1$ 脫對數要變號；<br>解完必驗根或取交集</td>
+      </tr>
+      <tr>
+        <th>生活與延伸</th>
+        <td>$d = 10\log(I/I_0)$、$\mathrm{pH} = -\log[\mathrm{H}^+]$、<br>$\log E = 11.8 + 1.5M$；<br>首數與尾數、自然對數 $\ln x \le x - 1$</td>
+        <td>負對數的尾數須在 $[0, 1)$ 內；<br>自然對數銜接高三微積分</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>到這一課為止，我們已經完整走完了高中代數與初等函數（三角函數、指數函數、對數函數）的核心旅程；接下來在<strong>第 7 課〈平面向量〉</strong>中，我們將把視野從「單一數值的大小變化」拓展到同時擁有「大小與方向」的幾何世界，用全新的代數語言重新駕馭平面幾何！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_5_指數與指數函數.html">← 上一課：指數與指數函數</a>
+  <a href="lesson_7_平面向量.html">下一課：平面向量 →</a>
+</footer>
+</div>
+</body>
+</html>

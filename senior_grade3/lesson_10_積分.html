@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中三年級（數甲）｜第 10 課 積分</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">高中三年級（數甲）</a> › 第 10 課</nav>
+
+<header class="lesson">
+  <div class="tag">高中三年級（數甲）・第 10 課</div>
+  <h1>積分</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>理解如何用「分割、近似、求和、取極限」的黎曼和（上和與下和）求曲邊圖形的面積，並認識定積分的嚴格定義與符號意義。</li>
+    <li>掌握定積分的幾何意義（有號面積）、基本運算性質，以及奇函數、偶函數在對稱區間上的積分技巧。</li>
+    <li>理解反導數與不定積分的意義，知道為何不定積分必須加上積分常數 $C$，並熟練多項式與有理數次冪的不定積分。</li>
+    <li>理解並熟練運用<strong>微積分基本定理</strong>（包含第一基本定理「變上限積分求導」與第二基本定理「牛頓－萊布尼茲公式」），把面積計算與反導數徹底接通。</li>
+    <li>能正確處理含絕對值、分段函數與含定積分常數的函數方程式，並清楚區分「定積分」與「面積」的差異。</li>
+    <li>掌握代換積分法（變數變換），並能在定積分的代換過程中同步轉換積分上下限。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li><strong>高一〈數列與級數〉</strong>：三個常用的自然數冪次求和公式（推導黎曼和極限必備）：
+      $$\sum_{k=1}^{n} k=\frac{n(n+1)}{2},\qquad \sum_{k=1}^{n} k^2=\frac{n(n+1)(2n+1)}{6},\qquad \sum_{k=1}^{n} k^3=\left[\frac{n(n+1)}{2}\right]^2.$$
+    </li>
+    <li><strong>第 6、7 課〈數列的極限〉〈函數的極限〉</strong>：無窮數列極限（特別是分子分母同次多項式之比）、夾擠定理與函數的連續性。</li>
+    <li><strong>第 8 課〈導數與微分〉</strong>：冪次法則 $(x^r)'=rx^{r-1}$（含負整數與分數指數）、線性性質與連鎖律 $\bigl[f(g(x))\bigr]'=f'(g(x))\cdot g'(x)$。</li>
+    <li><strong>第 9 課〈微分的應用〉</strong>：由導函數正負判斷遞增遞減與極值，以及「在區間上 $H'(x)\equiv 0\implies H(x)$ 為常數」。</li>
+    <li><strong>高一〈絕對值〉與高二〈指數律〉</strong>：絕對值的分段拆解，以及分數／負指數改寫 $\sqrt{x}=x^{1/2}$、$\dfrac{1}{x^k}=x^{-k}$。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 這一課在學什麼、為什麼要學</span>
+  <p>前面兩課〈導數與微分〉與〈微分的應用〉談的是<strong>微分</strong>：已知整體的位置函數 $s(t)$，我們把時間切到無限細，找出每一瞬間的速度 $v(t)=s'(t)$；已知整條曲線 $y=f(x)$，找出每一點的切線斜率。</p>
+  <p>現在把鏡頭整個倒轉過來：如果我們反過來只知道每一瞬間的速度 $v(t)$，能不能把每一小段時間移動的距離「通通累積起來」，還原出總位移？如果面對一塊邊界彎曲的圖形（例如拋物線 $y=x^2$ 下方的區域），不能套用長方形或三角形面積公式，又該怎麼算出它的<strong>精確面積</strong>？</p>
+  <p>這個「把無窮多個極微小的量累加起來」的思想，就是微積分的另一大支柱——<strong>積分（Integration）</strong>。這一課最震撼的高潮，是<strong>微積分基本定理</strong>：它揭示了看似八竿子打不著的兩件事——「切碎求面積（定積分）」與「把微分倒著做（反導數）」——竟然是同一件事的兩面！打通這一關後，算曲邊面積不再需要繁瑣的極限求和，短短幾行就能精準算出來。</p>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、從曲邊面積出發：上和、下和與黎曼和</h2>
+
+<p>國小到高二，我們會算矩形、三角形、梯形與圓的面積。但只要邊界變成一條彎曲的函數曲線，例如<strong>拋物線 $y=x^2$、$x$ 軸與直線 $x=1$ 所圍成的區域</strong>，既沒有直線邊、也不是圓弧，該怎麼定義並算出它的精確面積呢？</p>
+
+<p>古希臘數學家阿基米德與十九世紀的黎曼（Riemann）給了一個極具威力的想法——<strong>「化曲為直、由粗到細、夾擠逼近」</strong>：</p>
+<ol>
+  <li>先把底邊區間 $[0,1]$ <strong>分割</strong>成 $n$ 個寬度相等的小區間，每個小區間寬度都是 $\Delta x=\dfrac{1}{n}$。</li>
+  <li>在每一個小區間上，分別用「最矮的矩形」（完全落在曲線下方）和「最高的矩形」（完全蓋住曲線）去近似這一條細長區域。</li>
+  <li>把所有內接小矩形面積加起來，稱為<strong>下和 $L_n$</strong>；把所有外接小矩形面積加起來，稱為<strong>上和 $U_n$</strong>。顯然真實面積 $A$ 一定被夾在中間：$L_n \le A \le U_n$。</li>
+  <li>讓分割數 $n$ 越來越大（矩形越來越細），當 $L_n$ 與 $U_n$ 趨近於<strong>同一個極限值</strong>時，那個極限就是真實面積 $A$！</li>
+</ol>
+
+<p>我們先動手算一個具體的 $n=4$ 暖暖身。把 $[0,1]$ 平分為 $4$ 段：$\left[0,\dfrac14\right]$、$\left[\dfrac14,\dfrac24\right]$、$\left[\dfrac24,\dfrac34\right]$、$\left[\dfrac34,1\right]$，每段寬度都是 $\dfrac14$。因為 $f(x)=x^2$ 在 $[0,1]$ 上嚴格遞增，所以每一段的最小值都在<strong>左端點</strong>、最大值都在<strong>右端點</strong>：</p>
+<ul>
+  <li><strong>下和 $L_4$</strong>：
+    $$L_4=\frac14\left[0^2+\left(\frac14\right)^2+\left(\frac24\right)^2+\left(\frac34\right)^2\right]=\frac14\cdot\frac{0+1+4+9}{16}=\frac{14}{64}=\frac{7}{32}=0.21875.$$
+  </li>
+  <li><strong>上和 $U_4$</strong>：
+    $$U_4=\frac14\left[\left(\frac14\right)^2+\left(\frac24\right)^2+\left(\frac34\right)^2+1^2\right]=\frac14\cdot\frac{1+4+9+16}{16}=\frac{30}{64}=\frac{15}{32}=0.46875.$$
+  </li>
+</ul>
+<p>於是我們已經確定 $0.21875 \le A \le 0.46875$。仔細觀察下面這張對照圖，你會發現上和 $U_4$ 與下和 $L_4$ 中間那三塊矩形其實完全一模一樣，它們的差 $U_4-L_4$ 剛好等於最右邊那一塊最高矩形減去最左邊的高度（也就是 $\dfrac14\times 1=\dfrac14$）！</p>
+
+<svg width="640" height="275" viewBox="0 0 640 275" role="img" aria-label="拋物線 y=x² 在區間 [0,1] 上分成 4 等分的下和 L₄（藍色內接矩形，面積 7/32）與上和 U₄（橘色外接矩形，面積 15/32）對照圖">
+  <defs>
+    <marker id="s1-arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <!-- 左圖：下和 L4，原點 (55,220)，sx=220，sy=170 -->
+  <text x="165" y="24" font-size="15" font-weight="700" text-anchor="middle" fill="#2f5d8a">下和 L₄（取左端點）</text>
+  <!-- 矩形：k=0 高度 0；k=1,2,3 -->
+  <rect x="110.0" y="209.4" width="55.0" height="10.6" fill="#2f5d8a" fill-opacity="0.22" stroke="#2f5d8a" stroke-width="1.3"/>
+  <rect x="165.0" y="177.5" width="55.0" height="42.5" fill="#2f5d8a" fill-opacity="0.22" stroke="#2f5d8a" stroke-width="1.3"/>
+  <rect x="220.0" y="124.4" width="55.0" height="95.6" fill="#2f5d8a" fill-opacity="0.22" stroke="#2f5d8a" stroke-width="1.3"/>
+  <!-- 坐標軸 -->
+  <line x1="35" y1="220" x2="296" y2="220" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#s1-arr)"/>
+  <line x1="55" y1="236" x2="55" y2="34" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#s1-arr)"/>
+  <text x="301" y="224" font-size="13" fill="#5f6b7a">x</text>
+  <text x="61" y="39" font-size="13" fill="#5f6b7a">y</text>
+  <!-- 刻度 -->
+  <text x="46" y="234" font-size="12" fill="#5f6b7a">0</text>
+  <line x1="110" y1="216" x2="110" y2="224" stroke="#5f6b7a"/><text x="110" y="238" font-size="11" text-anchor="middle" fill="#1f2933">1/4</text>
+  <line x1="165" y1="216" x2="165" y2="224" stroke="#5f6b7a"/><text x="165" y="238" font-size="11" text-anchor="middle" fill="#1f2933">2/4</text>
+  <line x1="220" y1="216" x2="220" y2="224" stroke="#5f6b7a"/><text x="220" y="238" font-size="11" text-anchor="middle" fill="#1f2933">3/4</text>
+  <line x1="275" y1="216" x2="275" y2="224" stroke="#5f6b7a"/><text x="275" y="238" font-size="11" text-anchor="middle" fill="#1f2933">1</text>
+  <line x1="51" y1="50" x2="59" y2="50" stroke="#5f6b7a"/><text x="45" y="54" font-size="12" text-anchor="end" fill="#1f2933">1</text>
+  <!-- 拋物線 -->
+  <polyline fill="none" stroke="#1f2933" stroke-width="2.3" points="55.0,220.0 60.5,219.9 66.0,219.6 71.5,219.0 77.0,218.3 82.5,217.3 88.0,216.2 93.5,214.8 99.0,213.2 104.5,211.4 110.0,209.4 115.5,207.1 121.0,204.7 126.5,202.0 132.0,199.2 137.5,196.1 143.0,192.8 148.5,189.3 154.0,185.6 159.5,181.6 165.0,177.5 170.5,173.1 176.0,168.6 181.5,163.8 187.0,158.8 192.5,153.6 198.0,148.2 203.5,142.5 209.0,136.7 214.5,130.6 220.0,124.4 225.5,117.9 231.0,111.2 236.5,104.3 242.0,97.2 247.5,89.8 253.0,82.3 258.5,74.5 264.0,66.6 269.5,58.4 275.0,50.0"/>
+  <text x="204" y="88" font-size="13" font-weight="700" fill="#1f2933">y = x²</text>
+  <text x="165" y="262" font-size="13" font-weight="700" text-anchor="middle" fill="#2f5d8a">L₄ = 7/32 = 0.21875 ≤ 面積</text>
+
+  <!-- 右圖：上和 U4，原點 (365,220)，sx=220，sy=170 -->
+  <text x="475" y="24" font-size="15" font-weight="700" text-anchor="middle" fill="#b45309">上和 U₄（取右端點）</text>
+  <!-- 矩形：k=1,2,3,4 -->
+  <rect x="365.0" y="209.4" width="55.0" height="10.6" fill="#d97706" fill-opacity="0.22" stroke="#b45309" stroke-width="1.3"/>
+  <rect x="420.0" y="177.5" width="55.0" height="42.5" fill="#d97706" fill-opacity="0.22" stroke="#b45309" stroke-width="1.3"/>
+  <rect x="475.0" y="124.4" width="55.0" height="95.6" fill="#d97706" fill-opacity="0.22" stroke="#b45309" stroke-width="1.3"/>
+  <rect x="530.0" y="50.0" width="55.0" height="170.0" fill="#d97706" fill-opacity="0.22" stroke="#b45309" stroke-width="1.3"/>
+  <!-- 坐標軸 -->
+  <line x1="345" y1="220" x2="606" y2="220" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#s1-arr)"/>
+  <line x1="365" y1="236" x2="365" y2="34" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#s1-arr)"/>
+  <text x="611" y="224" font-size="13" fill="#5f6b7a">x</text>
+  <text x="371" y="39" font-size="13" fill="#5f6b7a">y</text>
+  <!-- 刻度 -->
+  <text x="356" y="234" font-size="12" fill="#5f6b7a">0</text>
+  <line x1="420" y1="216" x2="420" y2="224" stroke="#5f6b7a"/><text x="420" y="238" font-size="11" text-anchor="middle" fill="#1f2933">1/4</text>
+  <line x1="475" y1="216" x2="475" y2="224" stroke="#5f6b7a"/><text x="475" y="238" font-size="11" text-anchor="middle" fill="#1f2933">2/4</text>
+  <line x1="530" y1="216" x2="530" y2="224" stroke="#5f6b7a"/><text x="530" y="238" font-size="11" text-anchor="middle" fill="#1f2933">3/4</text>
+  <line x1="585" y1="216" x2="585" y2="224" stroke="#5f6b7a"/><text x="585" y="238" font-size="11" text-anchor="middle" fill="#1f2933">1</text>
+  <line x1="361" y1="50" x2="369" y2="50" stroke="#5f6b7a"/><text x="355" y="54" font-size="12" text-anchor="end" fill="#1f2933">1</text>
+  <!-- 拋物線 -->
+  <polyline fill="none" stroke="#1f2933" stroke-width="2.3" points="365.0,220.0 370.5,219.9 376.0,219.6 381.5,219.0 387.0,218.3 392.5,217.3 398.0,216.2 403.5,214.8 409.0,213.2 414.5,211.4 420.0,209.4 425.5,207.1 431.0,204.7 436.5,202.0 442.0,199.2 447.5,196.1 453.0,192.8 458.5,189.3 464.0,185.6 469.5,181.6 475.0,177.5 480.5,173.1 486.0,168.6 491.5,163.8 497.0,158.8 502.5,153.6 508.0,148.2 513.5,142.5 519.0,136.7 524.5,130.6 530.0,124.4 535.5,117.9 541.0,111.2 546.5,104.3 552.0,97.2 557.5,89.8 563.0,82.3 568.5,74.5 574.0,66.6 579.5,58.4 585.0,50.0"/>
+  <text x="488" y="88" font-size="13" font-weight="700" fill="#1f2933">y = x²</text>
+  <text x="475" y="262" font-size="13" font-weight="700" text-anchor="middle" fill="#b45309">面積 ≤ U₄ = 15/32 = 0.46875</text>
+</svg>
+
+<div class="box why">
+  <span class="label">推導　為什麼 $y=x^2$ 在 $[0,1]$ 下方的精確面積恰好是 $\dfrac{1}{3}$？</span>
+  <p>現在把 $[0,1]$ 平分成任意 $n$ 等分，分割點是 $x_k=\dfrac{k}{n}$（$k=0,1,2,\dots,n$），每個小區間 $\left[\dfrac{k-1}{n},\dfrac{k}{n}\right]$ 的寬度是 $\Delta x=\dfrac{1}{n}$。因為 $y=x^2$ 在 $[0,1]$ 上遞增，套用平方和公式 $\displaystyle\sum_{k=1}^{m}k^2=\frac{m(m+1)(2m+1)}{6}$：</p>
+  <ul>
+    <li><strong>上和 $U_n$</strong>（每段取右端點 $x_k=\dfrac{k}{n}$）：
+      $$U_n=\sum_{k=1}^{n}\left(\frac{k}{n}\right)^2\cdot\frac{1}{n}=\frac{1}{n^3}\sum_{k=1}^{n}k^2=\frac{1}{n^3}\cdot\frac{n(n+1)(2n+1)}{6}=\frac{(n+1)(2n+1)}{6n^2}=\frac{2n^2+3n+1}{6n^2}.$$
+    </li>
+    <li><strong>下和 $L_n$</strong>（每段取左端點 $x_{k-1}=\dfrac{k-1}{n}$）：
+      $$L_n=\sum_{k=1}^{n}\left(\frac{k-1}{n}\right)^2\cdot\frac{1}{n}=\frac{1}{n^3}\sum_{j=0}^{n-1}j^2=\frac{(n-1)n(2n-1)}{6n^3}=\frac{2n^2-3n+1}{6n^2}.$$
+    </li>
+  </ul>
+  <p>觀察上下和之差：$$U_n-L_n=\frac{6n}{6n^2}=\frac{1}{n}\xrightarrow{n\to\infty}0.$$ 這個誤差剛好等於最右邊那一條寬度 $\dfrac{1}{n}$、高度 $f(1)-f(0)=1$ 的細矩形！當 $n\to\infty$ 時：</p>
+  $$\lim_{n\to\infty}L_n=\lim_{n\to\infty}\frac{2-\frac{3}{n}+\frac{1}{n^2}}{6}=\frac{2}{6}=\frac{1}{3},\qquad \lim_{n\to\infty}U_n=\lim_{n\to\infty}\frac{2+\frac{3}{n}+\frac{1}{n^2}}{6}=\frac{2}{6}=\frac{1}{3}.$$
+  <p>因為真實面積 $A$ 對所有 $n$ 都滿足 $L_n\le A\le U_n$，由<strong>夾擠定理</strong>立刻確定 $A=\dfrac{1}{3}$！</p>
+</div>
+
+<p>進一步想：剛才上和取右端點、下和取左端點，那如果在每個小區間 $[x_{k-1},x_k]$ 裡<strong>隨便挑一個代表點 $c_k$</strong>（例如中點），算出矩形面積和 $\displaystyle\sum_{k=1}^{n}f(c_k)\Delta x_k$ 呢？它一定介於下和 $L_n$ 與上和 $U_n$ 之間！只要 $f$ 在 $[a,b]$ 上連續，當分割越切越細時，不管每段挑哪個代表點，總和都會收斂到同一個極限——這就是<strong>定積分</strong>的嚴格定義。</p>
+
+<div class="box def">
+  <span class="label">定義　黎曼和（Riemann Sum）與定積分（Definite Integral）</span>
+  <p>設函數 $f(x)$ 在閉區間 $[a,b]$ 上有定義。將 $[a,b]$ 分割為 $n$ 個小區間 $a=x_0 \lt  x_1 \lt  x_2 \lt  \dots \lt  x_n=b$，令第 $k$ 個小區間的寬度為 $\Delta x_k=x_k-x_{k-1}$，並在每個小區間 $[x_{k-1},x_k]$ 內任取一點 $c_k$，稱總和</p>
+  $$R_n=\sum_{k=1}^{n} f(c_k)\,\Delta x_k$$
+  <p>為 $f$ 在 $[a,b]$ 上的一個<strong>黎曼和</strong>。</p>
+  <p>當最大子區間寬度 $\max\Delta x_k\to 0$ 時，若不論分割方式與取點 $c_k$ 為何，黎曼和都趨近於同一個定值 $L$，則稱 $f$ 在 $[a,b]$ 上<strong>可積分</strong>，並將此極限記作<strong>定積分</strong>：</p>
+  $$\int_a^b f(x)\,dx=\lim_{\max\Delta x_k\to 0}\sum_{k=1}^{n} f(c_k)\,\Delta x_k.$$
+  <p>特別地，若 $f$ 在 $[a,b]$ 上<strong>連續</strong>，則 $f$ 必可積分；我們可直接採用等分割 $\Delta x=\dfrac{b-a}{n}$、取右端點 $x_k=a+k\Delta x$ 來計算：</p>
+  $$\int_a^b f(x)\,dx=\lim_{n\to\infty}\sum_{k=1}^{n} f\!\left(a+\frac{b-a}{n}k\right)\cdot\frac{b-a}{n}.$$
+  <ul>
+    <li><strong>符號解讀</strong>：積分號 $\displaystyle\int$ 是萊布尼茲把拉丁文 <em>Summa</em>（總和）字首 $S$ 拉長而來；$a$ 稱<strong>下限</strong>、$b$ 稱<strong>上限</strong>；$f(x)$ 稱<strong>被積函數</strong>；$dx$ 象徵極微小的寬度 $\Delta x$，同時指明積分變數是 $x$。</li>
+    <li><strong>啞變數性質</strong>：定積分算出來是一個<strong>實數</strong>，與積分變數用什麼字母無關，也就是 $\displaystyle\int_a^b f(x)\,dx=\int_a^b f(t)\,dt=\int_a^b f(u)\,du$。</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基本：計算具體分割的上和與下和）</span>
+  設 $f(x)=x^2+1$，將區間 $[0,2]$ 平分為 $4$ 等分，求此分割的下和 $L_4$ 與上和 $U_4$，並估計曲線 $y=x^2+1$、$x$ 軸、$x=0$、$x=2$ 所圍面積的範圍。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先確認分割寬度 $\Delta x$ 與五個分割點，再判斷 $f(x)$ 在 $[0,2]$ 上是遞增還是遞減，就能快速抓出每段的最小值（下和）與最大值（上和）！<br>
+    ① 分割區間 $[0,2]$ 為 $4$ 等分，每段寬度 $\Delta x=\dfrac{2-0}{4}=\dfrac{1}{2}$。<br>
+    分割點依序為 $x_0=0$、$x_1=\dfrac{1}{2}$、$x_2=1$、$x_3=\dfrac{3}{2}$、$x_4=2$。<br>
+    ② 計算各分割點的函數值（因 $f(x)=x^2+1$ 在 $[0,2]$ 上嚴格遞增）：
+    $$f(0)=1,\quad f\!\left(\frac12\right)=\frac54,\quad f(1)=2,\quad f\!\left(\frac32\right)=\frac{13}{4},\quad f(2)=5.$$
+    ③ 每段最小值在左端點，故<strong>下和 $L_4$</strong> 為：
+    $$L_4=\frac12\left[f(0)+f\!\left(\frac12\right)+f(1)+f\!\left(\frac32\right)\right]=\frac12\left(1+\frac54+2+\frac{13}{4}\right)=\frac12\cdot\frac{30}{4}=\frac{15}{4}=3.75.$$
+    ④ 每段最大值在右端點，故<strong>上和 $U_4$</strong> 為：
+    $$U_4=\frac12\left[f\!\left(\frac12\right)+f(1)+f\!\left(\frac32\right)+f(2)\right]=\frac12\left(\frac54+2+\frac{13}{4}+5\right)=\frac12\cdot\frac{46}{4}=\frac{23}{4}=5.75.$$
+    （速檢：$U_4-L_4=\Delta x\cdot\bigl[f(2)-f(0)\bigr]=\dfrac12(5-1)=2$，而 $5.75-3.75=2$ ✔）<br>
+    ⑤ 結論：所圍面積 $A$ 滿足 $\dfrac{15}{4}\le A\le\dfrac{23}{4}$（即 $3.75\le A\le 5.75$；學完第四節後可算出精確值為 $\dfrac{14}{3}\approx 4.67$，正好落在中間！）。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（進階：用黎曼和的極限直接求定積分）</span>
+  利用等分割的黎曼和極限，計算定積分 $\displaystyle\int_0^2 (3x^2+2x)\,dx$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>$f(x)=3x^2+2x$ 在 $[0,2]$ 上連續，可直接把 $[0,2]$ 分成 $n$ 等分，寫出 $\Delta x=\dfrac{2}{n}$ 與右端點 $x_k=\dfrac{2k}{n}$，整理成 $\sum k^2$ 與 $\sum k$ 後取 $n\to\infty$。<br>
+    ① 設定等分割：$\Delta x=\dfrac{2-0}{n}=\dfrac{2}{n}$，第 $k$ 個小區間的右端點 $x_k=0+k\cdot\dfrac{2}{n}=\dfrac{2k}{n}$（$k=1,2,\dots,n$）。<br>
+    ② 寫出黎曼和 $R_n$：
+    $$\begin{aligned}
+    R_n&=\sum_{k=1}^{n} f(x_k)\,\Delta x=\sum_{k=1}^{n}\left[3\left(\frac{2k}{n}\right)^2+2\left(\frac{2k}{n}\right)\right]\cdot\frac{2}{n}\\
+    &=\sum_{k=1}^{n}\left(\frac{24k^2}{n^3}+\frac{8k}{n^2}\right)=\frac{24}{n^3}\sum_{k=1}^{n}k^2+\frac{8}{n^2}\sum_{k=1}^{n}k.
+    \end{aligned}$$
+    ③ 代入級數求和公式：
+    $$R_n=\frac{24}{n^3}\cdot\frac{n(n+1)(2n+1)}{6}+\frac{8}{n^2}\cdot\frac{n(n+1)}{2}=4\cdot\frac{(n+1)(2n+1)}{n^2}+4\cdot\frac{n+1}{n}.$$
+    ④ 取極限 $n\to\infty$：
+    $$\int_0^2 (3x^2+2x)\,dx=\lim_{n\to\infty}\left[4\left(1+\frac{1}{n}\right)\left(2+\frac{1}{n}\right)+4\left(1+\frac{1}{n}\right)\right]=4(1)(2)+4(1)=8+4=12.$$
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　黎曼和與極限的雙向轉換（分科測驗高頻考題）</span>
+  <p>大考非常喜歡把一個看似嚇人的<strong>無窮級數極限</strong>考成定積分！關鍵是認出等分割黎曼和的標準長相：</p>
+  $$\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n} f\!\left(\frac{k}{n}\right)=\int_0^1 f(x)\,dx,\qquad \lim_{n\to\infty}\frac{b-a}{n}\sum_{k=1}^{n} f\!\left(a+\frac{b-a}{n}k\right)=\int_a^b f(x)\,dx.$$
+  <p><strong>判讀口訣：</strong>先把括號外湊出「$\dfrac{1}{n}$」（當作 $dx$），再把括號裡的所有「$\dfrac{k}{n}$」統一換成「$x$」，求和符號 $\sum_{k=1}^n$ 就會搖身一變成 $\displaystyle\int_0^1 \cdots\,dx$！</p>
+  <p><strong>實戰例題：</strong>利用黎曼和轉換（與級數或積分公式）求下列極限：<br>
+  (1) $\displaystyle\lim_{n\to\infty}\frac{1^3+2^3+3^3+\cdots+n^3}{n^4}$　　
+  (2) $\displaystyle\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}\left(1+\frac{2k}{n}\right)^2$</p>
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到分母是 $n$ 的次方、分子是 $k=1$ 到 $n$ 的和，立刻把 $\dfrac{1}{n}$ 拆到外面當 $\Delta x$，其餘湊成 $\dfrac{k}{n}$ 的函數！<br>
+    <strong>(1)</strong> 把 $n^4$ 拆成 $n\cdot n^3$：
+    $$\lim_{n\to\infty}\frac{1^3+2^3+\cdots+n^3}{n^4}=\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}\left(\frac{k}{n}\right)^3=\int_0^1 x^3\,dx.$$
+    （用級數公式直接算也可驗證：$\displaystyle\lim_{n\to\infty}\frac{1}{n^4}\left[\frac{n(n+1)}{2}\right]^2=\lim_{n\to\infty}\frac{(n+1)^2}{4n^2}=\frac{1}{4}$；等第四節學完微積分基本定理，算 $\displaystyle\int_0^1 x^3\,dx=\left[\frac{x^4}{4}\right]_0^1=\frac{1}{4}$ 只要一秒！）<br>
+    <strong>(2)</strong> 方法一（對應區間 $[0,1]$）：把 $\dfrac{1}{n}$ 視為 $dx$、$\dfrac{k}{n}$ 視為 $x$，極限即
+    $$\int_0^1 (1+2x)^2\,dx=\int_0^1 (1+4x+4x^2)\,dx.$$
+    用黎曼和展開計算（或套用第四節微積分基本定理）：
+    $$\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}\left(1+\frac{4k}{n}+\frac{4k^2}{n^2}\right)=\lim_{n\to\infty}\left[1+4\cdot\frac{n+1}{2n}+4\cdot\frac{(n+1)(2n+1)}{6n^2}\right]=1+2+\frac{4}{3}=\frac{13}{3}.$$
+    （方法二：若把 $1+\dfrac{2k}{n}$ 視為 $[1,3]$ 的等分割點，則寬度應為 $\dfrac{2}{n}$，故原式 $=\dfrac{1}{2}\displaystyle\lim_{n\to\infty}\frac{2}{n}\sum_{k=1}^{n}\left(1+\frac{2k}{n}\right)^2=\frac{1}{2}\int_1^3 u^2\,du=\frac{1}{2}\left(\frac{27}{3}-\frac{1}{3}\right)=\frac{13}{3}$，完全一致！）
+  </div></details>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、定積分的幾何意義與基本性質</h2>
+
+<p>上一節我們看的是 $f(x)\ge 0$（圖形完全在 $x$ 軸上方）的情形。但是一般函數 $f(x)$ 在區間 $[a,b]$ 上常常有正有負——當曲線掉到 $x$ 軸下方時，定積分 $\displaystyle\int_a^b f(x)\,dx$ 代表什麼呢？</p>
+
+<p>回到黎曼和 $\displaystyle\sum_{k=1}^{n} f(c_k)\,\Delta x_k$ 就能一眼看穿！假設 $a \lt  b$，則每段寬度 $\Delta x_k \gt  0$：</p>
+<ul>
+  <li>在曲線位於 $x$ 軸<strong>上方</strong>的區段，$f(c_k) \gt  0$，矩形項 $f(c_k)\Delta x_k$ 是<strong>正的面積</strong>。</li>
+  <li>在曲線位於 $x$ 軸<strong>下方</strong>的區段，$f(c_k) \lt  0$，矩形項 $f(c_k)\Delta x_k$ 算出來是<strong>負數</strong>（等於「$-(\text{該段面積})$」）。</li>
+</ul>
+<p>因此，定積分 $\displaystyle\int_a^b f(x)\,dx$ 的幾何意義是<strong>有號面積（Signed Area，或稱淨面積）</strong>：</p>
+$$\int_a^b f(x)\,dx = (\text{曲線在 }x\text{ 軸上方的總面積}) - (\text{曲線在 }x\text{ 軸下方的總面積}).$$
+
+<svg width="540" height="295" viewBox="0 0 540 295" role="img" aria-label="曲線 y=x²−1 在 [0,2] 上的有號面積示意圖：[0,1] 位於 x 軸下方，面積 A₁=2/3（積分貢獻 −2/3）；[1,2] 位於 x 軸上方，面積 A₂=4/3（積分貢獻 +4/3）；淨定積分為 2/3，總面積為 2">
+  <defs>
+    <marker id="s2-arr" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L8,4.5 L0,8 Z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <!-- 原點 (100,210)，sx=160，sy=55 -->
+  <!-- 下方區域 [0,1]：負貢獻 -->
+  <polygon fill="#c0392b" fill-opacity="0.20" points="100.0,210.0 100.0,265.0 108.0,264.9 116.0,264.4 124.0,263.8 132.0,262.8 140.0,261.6 148.0,260.1 156.0,258.3 164.0,256.2 172.0,253.9 180.0,251.2 188.0,248.4 196.0,245.2 204.0,241.8 212.0,238.1 220.0,234.1 228.0,229.8 236.0,225.3 244.0,220.4 252.0,215.4 260.0,210.0"/>
+  <!-- 上方區域 [1,2]：正貢獻 -->
+  <polygon fill="#2f5d8a" fill-opacity="0.22" points="260.0,210.0 268.0,204.4 276.0,198.4 284.0,192.3 292.0,185.8 300.0,179.1 308.0,172.0 316.0,164.8 324.0,157.2 332.0,149.4 340.0,141.2 348.0,132.9 356.0,124.2 364.0,115.3 372.0,106.1 380.0,96.6 388.0,86.8 396.0,76.8 404.0,66.5 412.0,55.9 420.0,45.0 420.0,210.0"/>
+  <!-- 坐標軸 -->
+  <line x1="35" y1="210" x2="490" y2="210" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#s2-arr)"/>
+  <line x1="100" y1="284" x2="100" y2="18" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#s2-arr)"/>
+  <text x="498" y="215" font-size="14" fill="#5f6b7a">x</text>
+  <text x="108" y="24" font-size="14" fill="#5f6b7a">y</text>
+  <text x="86" y="226" font-size="12" fill="#5f6b7a">O</text>
+  <!-- 刻度與右邊界虛線 -->
+  <line x1="260" y1="205" x2="260" y2="215" stroke="#5f6b7a"/><text x="260" y="232" font-size="13" text-anchor="middle" fill="#1f2933">1</text>
+  <line x1="420" y1="205" x2="420" y2="215" stroke="#5f6b7a"/><text x="420" y="232" font-size="13" text-anchor="middle" fill="#1f2933">2</text>
+  <line x1="420" y1="45" x2="420" y2="210" stroke="#2f5d8a" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <line x1="95" y1="265" x2="105" y2="265" stroke="#5f6b7a"/><text x="88" y="269" font-size="12" text-anchor="end" fill="#1f2933">−1</text>
+  <line x1="95" y1="155" x2="105" y2="155" stroke="#5f6b7a"/><text x="88" y="159" font-size="12" text-anchor="end" fill="#1f2933">1</text>
+  <line x1="95" y1="100" x2="105" y2="100" stroke="#5f6b7a"/><text x="88" y="104" font-size="12" text-anchor="end" fill="#1f2933">2</text>
+  <line x1="95" y1="45" x2="105" y2="45" stroke="#5f6b7a"/><text x="88" y="49" font-size="12" text-anchor="end" fill="#1f2933">3</text>
+  <!-- 曲線 y=x^2-1 -->
+  <polyline fill="none" stroke="#1f2933" stroke-width="2.5" points="44.0,258.3 52.0,260.1 60.0,261.6 68.0,262.8 76.0,263.8 84.0,264.4 92.0,264.9 100.0,265.0 108.0,264.9 116.0,264.4 124.0,263.8 132.0,262.8 140.0,261.6 148.0,260.1 156.0,258.3 164.0,256.2 172.0,253.9 180.0,251.2 188.0,248.4 196.0,245.2 204.0,241.8 212.0,238.0 220.0,234.1 228.0,229.8 236.0,225.3 244.0,220.4 252.0,215.4 260.0,210.0 268.0,204.4 276.0,198.4 284.0,192.3 292.0,185.8 300.0,179.1 308.0,172.0 316.0,164.8 324.0,157.2 332.0,149.4 340.0,141.2 348.0,132.9 356.0,124.2 364.0,115.3 372.0,106.0 380.0,96.6 388.0,86.8 396.0,76.8 404.0,66.5 412.0,55.9 420.0,45.0 428.0,33.9 436.0,22.4"/>
+  <text x="444" y="34" font-size="14" font-weight="700" fill="#1f2933">y = x² − 1</text>
+  <!-- 區域標籤 -->
+  <text x="155" y="236" font-size="13" font-weight="700" text-anchor="middle" fill="#c0392b">−A₁（A₁ = 2/3）</text>
+  <text x="366" y="168" font-size="13" font-weight="700" text-anchor="middle" fill="#2f5d8a">+A₂（A₂ = 4/3）</text>
+  <!-- 說明盒 -->
+  <rect x="118" y="24" width="252" height="62" rx="8" fill="#fdfcf8" stroke="#e4e1d8" stroke-width="1.3"/>
+  <text x="130" y="47" font-size="13" font-weight="700" fill="#1f2933">定積分 = A₂ − A₁ = 4/3 − 2/3 = 2/3</text>
+  <text x="130" y="71" font-size="13" font-weight="700" fill="#2f5d8a">總面積 = A₁ + A₂ = 2/3 + 4/3 = 2</text>
+</svg>
+
+<p>善用「有號面積」這個幾何觀點，很多原本看起來很棘手的定積分（特別是含根號的半圓，或一次線性函數），根本不必做複雜運算，畫圖就能一眼寫出答案！</p>
+
+<div class="box ex">
+  <span class="label">例題 3（基本：用幾何圖形的有號面積直接計算定積分）</span>
+  不靠代數積分公式，直接利用幾何圖形的有號面積計算下列各定積分：
+  <br>(1) $\displaystyle\int_{-1}^{4} (x-1)\,dx$　　
+  (2) $\displaystyle\int_{-3}^{3} \sqrt{9-x^2}\,dx$　　
+  (3) $\displaystyle\int_0^2 \bigl(1+\sqrt{4-x^2}\bigr)\,dx$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到一次函數先想到「三角形或梯形」；看到 $\sqrt{r^2-x^2}$ 立刻聯想到「圓心在原點、半徑 $r$ 的上半圓 $x^2+y^2=r^2$（$y\ge 0$）」！<br>
+    <strong>(1)</strong> 直線 $y=x-1$ 與 $x$ 軸交於 $x=1$：
+    <ul>
+      <li>在 $[-1,1]$ 上，$y\le 0$（位於 $x$ 軸下方），圍出底 $2$、高 $2$ 的直角三角形，面積 $A_1=\dfrac12\times 2\times 2=2$，積分貢獻 $-2$。</li>
+      <li>在 $[1,4]$ 上，$y\ge 0$（位於 $x$ 軸上方），圍出底 $3$、高 $3$ 的直角三角形，面積 $A_2=\dfrac12\times 3\times 3=\dfrac{9}{2}$，積分貢獻 $+\dfrac{9}{2}$。</li>
+    </ul>
+    因此 $\displaystyle\int_{-1}^{4} (x-1)\,dx = -2 + \frac{9}{2} = \frac{5}{2}$。<br>
+    <strong>(2)</strong> 令 $y=\sqrt{9-x^2}$，兩邊平方得 $x^2+y^2=9$ 且 $y\ge 0$，這正是圓心在原點、半徑為 $3$ 的<strong>上半圓</strong>。積分區間 $[-3,3]$ 涵蓋整個上半圓，故
+    $$\int_{-3}^{3}\sqrt{9-x^2}\,dx=\frac{1}{2}\pi\cdot 3^2=\frac{9\pi}{2}.$$
+    <strong>(3)</strong> 把圖形拆成「底邊高 $1$ 的矩形」疊上「半徑 $2$ 的四分之一圓（因區間是 $[0,2]$，只取第一象限）」：
+    $$\int_0^2 \bigl(1+\sqrt{4-x^2}\bigr)\,dx = (2\times 1) + \frac{1}{4}\pi\cdot 2^2 = 2+\pi.$$
+  </div></details>
+</div>
+
+<p>除了幾何直覺，定積分也繼承了總和 $\sum$ 的各種優良運算性質。下面整理出最核心的六條基本性質：</p>
+
+<div class="box thm">
+  <span class="label">性質　定積分的基本運算性質</span>
+  設 $f,g$ 在包含 $a,b,c$ 的區間上皆連續，$k$ 為實數常數，則：
+  <ol>
+    <li><strong>零寬度性質</strong>：$\displaystyle\int_a^a f(x)\,dx = 0$。</li>
+    <li><strong>上下限對調變號</strong>：$\displaystyle\int_b^a f(x)\,dx = -\int_a^b f(x)\,dx$。</li>
+    <li><strong>常數函數積分</strong>：$\displaystyle\int_a^b k\,dx = k(b-a)$。</li>
+    <li><strong>線性性質（常數倍與和差）</strong>：
+      $$\int_a^b k\,f(x)\,dx = k\int_a^b f(x)\,dx,\qquad \int_a^b \bigl[f(x)\pm g(x)\bigr]\,dx = \int_a^b f(x)\,dx \pm \int_a^b g(x)\,dx.$$
+    </li>
+    <li><strong>區間可加性</strong>（對任意 $a,b,c$ 皆成立，不要求 $c$ 介於 $a,b$ 之間）：
+      $$\int_a^b f(x)\,dx = \int_a^c f(x)\,dx + \int_c^b f(x)\,dx.$$
+    </li>
+    <li><strong>保序性與估值不等式</strong>（$a\le b$）：若在 $[a,b]$ 上恆有 $f(x)\le g(x)$，則 $\displaystyle\int_a^b f(x)\,dx \le \int_a^b g(x)\,dx$。特別地，若 $m\le f(x)\le M$，則
+      $$m(b-a)\le \int_a^b f(x)\,dx \le M(b-a).$$
+    </li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　上下限對調要變號？區間可加性在 $c$ 跑到區間外面為什麼還成立？</span>
+  <p><strong>1. 上下限對調：</strong>回到等分割的黎曼和定義，步長 $\Delta x=\dfrac{\text{上限}-\text{下限}}{n}$。原本從 $a$ 積到 $b$ 時 $\Delta x=\dfrac{b-a}{n}$；如果把上下限對調、變成從 $b$ 積到 $a$，每一步的步長就變成 $\dfrac{a-b}{n}=-\Delta x$，每一項都多了一個負號，整體自然變號！同理，當上限等於下限（$b=a$）時，$\Delta x=0$，總和自然是 $0$。</p>
+  <p><strong>2. 區間可加性的推廣：</strong>當 $a \lt  c \lt  b$ 時，從 $a$ 到 $b$ 的面積顯然等於「$[a,c]$ 的面積加上 $[c,b]$ 的面積」，即 $\displaystyle\int_a^b f = \int_a^c f + \int_c^b f$。那如果 $c$ 跑到 $b$ 的右邊（$a \lt  b \lt  c$）呢？由正常順序知道 $\displaystyle\int_a^b f + \int_b^c f = \int_a^c f$，把 $\displaystyle\int_b^c f$ 移項到右邊並利用「對調變號」：</p>
+  $$\int_a^b f(x)\,dx = \int_a^c f(x)\,dx - \int_b^c f(x)\,dx = \int_a^c f(x)\,dx + \int_c^b f(x)\,dx.$$
+  <p>公式形式完全一模一樣！這個漂亮的相容性正是我們規定「$\displaystyle\int_b^a = -\int_a^b$」的原因。</p>
+</div>
+
+<p>另外還有一條在計算中超級省力的「對稱性大招」。當積分區間是關於原點對稱的 $[-a,a]$ 時，只要先檢查被積函數是偶函數還是奇函數，往往就能把計算量直接砍半、甚至直接秒殺成 $0$！</p>
+
+<div class="box thm">
+  <span class="label">性質　偶函數與奇函數在對稱區間 $[-a,a]$ 上的定積分</span>
+  設 $f(x)$ 在 $[-a,a]$ 上連續（$a \gt  0$）：
+  <ul>
+    <li>若 $f$ 為<strong>偶函數</strong>（對稱於 $y$ 軸，滿足 $f(-x)=f(x)$，例如 $1, x^2, x^4, |x|, \sqrt{r^2-x^2}$），則
+      $$\int_{-a}^{a} f(x)\,dx = 2\int_0^a f(x)\,dx.$$
+    </li>
+    <li>若 $f$ 為<strong>奇函數</strong>（對稱於原點，滿足 $f(-x)=-f(x)$，例如 $x, x^3, x^5, x\sqrt{r^2-x^2}$），則
+      $$\int_{-a}^{a} f(x)\,dx = 0.$$
+    </li>
+  </ul>
+</div>
+
+<svg width="640" height="270" viewBox="0 0 640 270" role="img" aria-label="對稱區間 [-2,2] 上偶函數 y=x² 與奇函數 y=x³ 的積分對照圖：偶函數左右兩側面積皆為正且相等，總積分為 2A=16/3；奇函數左側為負 −B、右側為正 +B，互相抵銷得 0">
+  <defs>
+    <marker id="s3-arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <!-- 左圖：偶函數 y=x^2，原點 (160,210)，sx=55，sy=36 -->
+  <text x="160" y="24" font-size="15" font-weight="700" text-anchor="middle" fill="#2f5d8a">偶函數：y = x²（左右對稱於 y 軸）</text>
+  <polygon fill="#2f5d8a" fill-opacity="0.22" points="50.0,210.0 50.0,66.0 55.5,80.0 61.0,93.4 66.5,106.0 72.0,117.8 77.5,129.0 83.0,139.4 88.5,149.2 94.0,158.2 99.5,166.4 105.0,174.0 110.5,180.8 116.0,187.0 121.5,192.4 127.0,197.0 132.5,201.0 138.0,204.2 143.5,206.8 149.0,208.6 154.5,209.6 160.0,210.0"/>
+  <polygon fill="#2f5d8a" fill-opacity="0.22" points="160.0,210.0 165.5,209.6 171.0,208.6 176.5,206.8 182.0,204.2 187.5,201.0 193.0,197.0 198.5,192.4 204.0,187.0 209.5,180.8 215.0,174.0 220.5,166.4 226.0,158.2 231.5,149.2 237.0,139.4 242.5,129.0 248.0,117.8 253.5,106.0 259.0,93.4 264.5,80.0 270.0,66.0 270.0,210.0"/>
+  <line x1="25" y1="210" x2="298" y2="210" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#s3-arr)"/>
+  <line x1="160" y1="228" x2="160" y2="38" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#s3-arr)"/>
+  <text x="303" y="214" font-size="13" fill="#5f6b7a">x</text>
+  <text x="166" y="42" font-size="13" fill="#5f6b7a">y</text>
+  <line x1="50" y1="206" x2="50" y2="214" stroke="#5f6b7a"/><text x="50" y="228" font-size="12" text-anchor="middle" fill="#1f2933">−2</text>
+  <line x1="270" y1="206" x2="270" y2="214" stroke="#5f6b7a"/><text x="270" y="228" font-size="12" text-anchor="middle" fill="#1f2933">2</text>
+  <polyline fill="none" stroke="#1f2933" stroke-width="2.3" points="41.8,43.6 47.3,58.7 52.8,73.1 58.3,86.8 63.8,99.8 69.2,112.0 74.8,123.5 80.3,134.3 85.8,144.4 91.2,153.8 96.8,162.4 102.2,170.3 107.8,177.5 113.2,184.0 118.8,189.8 124.2,194.8 129.8,199.1 135.2,202.7 140.8,205.6 146.2,207.8 151.8,209.2 157.2,209.9 162.8,209.9 168.3,209.2 173.8,207.8 179.2,205.6 184.8,202.7 190.2,199.1 195.8,194.8 201.3,189.7 206.8,184.0 212.2,177.5 217.8,170.3 223.3,162.4 228.8,153.7 234.2,144.4 239.8,134.3 245.2,123.5 250.8,112.0 256.2,99.7 261.8,86.8 267.2,73.1 272.8,58.7 278.2,43.6"/>
+  <text x="86" y="185" font-size="14" font-weight="700" text-anchor="middle" fill="#2f5d8a">+A</text>
+  <text x="234" y="185" font-size="14" font-weight="700" text-anchor="middle" fill="#2f5d8a">+A</text>
+  <text x="160" y="256" font-size="13" font-weight="700" text-anchor="middle" fill="#2f5d8a">∫₋₂² x² dx = 2A = 16/3</text>
+
+  <!-- 右圖：奇函數 y=x^3，原點 (480,140)，sx=55，sy=11 -->
+  <text x="480" y="24" font-size="15" font-weight="700" text-anchor="middle" fill="#c0392b">奇函數：y = x³（對稱於原點）</text>
+  <polygon fill="#c0392b" fill-opacity="0.22" points="370.0,140.0 370.0,228.0 375.5,215.4 381.0,204.2 386.5,194.0 392.0,185.1 397.5,177.1 403.0,170.2 408.5,164.2 414.0,159.0 419.5,154.6 425.0,151.0 430.5,148.0 436.0,145.6 441.5,143.8 447.0,142.4 452.5,141.4 458.0,140.7 463.5,140.3 469.0,140.1 474.5,140.0 480.0,140.0"/>
+  <polygon fill="#2f5d8a" fill-opacity="0.22" points="480.0,140.0 485.5,140.0 491.0,139.9 496.5,139.7 502.0,139.3 507.5,138.6 513.0,137.6 518.5,136.2 524.0,134.4 529.5,132.0 535.0,129.0 540.5,125.4 546.0,121.0 551.5,115.8 557.0,109.8 562.5,102.9 568.0,94.9 573.5,86.0 579.0,75.8 584.5,64.6 590.0,52.0 590.0,140.0"/>
+  <line x1="345" y1="140" x2="618" y2="140" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#s3-arr)"/>
+  <line x1="480" y1="238" x2="480" y2="38" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#s3-arr)"/>
+  <text x="623" y="144" font-size="13" fill="#5f6b7a">x</text>
+  <text x="486" y="42" font-size="13" fill="#5f6b7a">y</text>
+  <line x1="370" y1="136" x2="370" y2="144" stroke="#5f6b7a"/><text x="370" y="130" font-size="12" text-anchor="middle" fill="#1f2933">−2</text>
+  <line x1="590" y1="136" x2="590" y2="144" stroke="#5f6b7a"/><text x="590" y="158" font-size="12" text-anchor="middle" fill="#1f2933">2</text>
+  <polyline fill="none" stroke="#1f2933" stroke-width="2.3" points="367.2,234.8 372.8,221.6 378.2,209.6 383.8,199.0 389.2,189.4 394.8,181.0 400.2,173.5 405.8,167.1 411.2,161.5 416.8,156.7 422.2,152.7 427.8,149.4 433.2,146.8 438.8,144.6 444.2,143.0 449.8,141.8 455.2,141.0 460.8,140.5 466.2,140.2 471.8,140.0 477.2,140.0 482.8,140.0 488.2,140.0 493.8,139.8 499.2,139.5 504.8,139.0 510.2,138.2 515.8,137.0 521.2,135.4 526.8,133.2 532.2,130.6 537.8,127.3 543.2,123.3 548.8,118.5 554.2,112.9 559.8,106.5 565.2,99.0 570.8,90.6 576.2,81.0 581.8,70.4 587.2,58.4 592.8,45.2"/>
+  <text x="398" y="168" font-size="14" font-weight="700" text-anchor="middle" fill="#c0392b">−B</text>
+  <text x="562" y="124" font-size="14" font-weight="700" text-anchor="middle" fill="#2f5d8a">+B</text>
+  <text x="480" y="256" font-size="13" font-weight="700" text-anchor="middle" fill="#c0392b">∫₋₂² x³ dx = (−B) + B = 0</text>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 4（基本：綜合運用定積分的線性性質與區間可加性）</span>
+  已知連續函數 $f,g$ 滿足 $\displaystyle\int_1^5 f(x)\,dx=7$、$\displaystyle\int_3^5 f(x)\,dx=2$、$\displaystyle\int_1^3 g(x)\,dx=-4$，求：
+  <br>(1) $\displaystyle\int_1^3 f(x)\,dx$　　
+  (2) $\displaystyle\int_3^1 \bigl[2f(x)-3g(x)\bigr]\,dx$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先畫出一條數線標出 $1,3,5$，用區間可加性湊出缺少的區段；看到第 (2) 小題下限比上限大（從 $3$ 到 $1$），立刻先對調上下限加負號，最不容易算錯！<br>
+    <strong>(1)</strong> 由區間可加性：
+    $$\int_1^5 f(x)\,dx = \int_1^3 f(x)\,dx + \int_3^5 f(x)\,dx \implies 7 = \int_1^3 f(x)\,dx + 2,$$
+    故 $\displaystyle\int_1^3 f(x)\,dx = 7-2 = 5$。<br>
+    <strong>(2)</strong> 先把上下限由 $3\to 1$ 對調為 $1\to 3$（外面加一個負號），再套用線性性質拆開：
+    $$\begin{aligned}
+    \int_3^1 \bigl[2f(x)-3g(x)\bigr]\,dx &= -\int_1^3 \bigl[2f(x)-3g(x)\bigr]\,dx\\
+    &= -\left(2\int_1^3 f(x)\,dx - 3\int_1^3 g(x)\,dx\right)\\
+    &= -\bigl(2(5) - 3(-4)\bigr) = -(10+12) = -22.
+    \end{aligned}$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（進階：利用奇偶對稱性與幾何意義「秒算」複雜定積分）</span>
+  計算定積分 $\displaystyle\int_{-2}^{2} \bigl(x^5 - 3x^3 + x\sqrt{4-x^2} + 2\sqrt{4-x^2}\bigr)\,dx$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到積分區間是<strong>對稱區間 $[-2,2]$</strong>，先別慌著算！把被積函數一項一項檢查奇偶性——凡是奇函數的項，在 $[-2,2]$ 上的定積分統統直接歸零！<br>
+    ① 逐項檢查 $h(-x)$：
+    <ul>
+      <li>$x^5$：$(-x)^5=-x^5$（奇函數）$\implies\displaystyle\int_{-2}^{2} x^5\,dx=0$。</li>
+      <li>$-3x^3$：$-3(-x)^3=3x^3=-(-3x^3)$（奇函數）$\implies\displaystyle\int_{-2}^{2}(-3x^3)\,dx=0$。</li>
+      <li>$x\sqrt{4-x^2}$：$(-x)\sqrt{4-(-x)^2}=-x\sqrt{4-x^2}$（奇函數 $\times$ 偶函數 $=$ 奇函數！）$\implies\displaystyle\int_{-2}^{2} x\sqrt{4-x^2}\,dx=0$。</li>
+    </ul>
+    ② 剩下的只有 $2\sqrt{4-x^2}$，其中 $\sqrt{4-x^2}$ 是半徑為 $2$ 的上半圓，其面積為 $\dfrac12\pi\cdot 2^2=2\pi$。<br>
+    ③ 故原式直接化簡為：
+    $$\int_{-2}^{2} 2\sqrt{4-x^2}\,dx = 2\int_{-2}^{2}\sqrt{4-x^2}\,dx = 2\cdot (2\pi) = 4\pi.$$
+  </div></details>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、反導數與不定積分</h2>
+
+<p>回頭看看第一節的例題 2：光是要算 $\displaystyle\int_0^2 (3x^2+2x)\,dx$，用黎曼和就得展開、套級數公式、取極限，寫了滿滿五行；如果碰到 $\displaystyle\int_1^4 \sqrt{x}\,dx$，根本沒有 $\sum \sqrt{k}$ 的求和公式可以套！</p>
+
+<p>這時候我們先暫時跳出面積，問一個看似完全獨立的代數問題：<strong>「已知導函數 $f(x)$，能不能把微分倒著做，找回原本的函數 $F(x)$？」</strong></p>
+<p>比如說，哪個函數微分之後會得到 $2x$？你立刻想到 $F(x)=x^2$，因為 $(x^2)'=2x$。但還有沒有別的答案？當然有！$x^2+1$、$x^2-5$、$x^2+\pi$ 微分之後全都是 $2x$，因為任何常數的微分都是 $0$！</p>
+
+<div class="box def">
+  <span class="label">定義　反導數（Antiderivative）與不定積分（Indefinite Integral）</span>
+  <ul>
+    <li>若在區間 $I$ 上恆有 $F'(x)=f(x)$，則稱 $F(x)$ 是 $f(x)$ 在 $I$ 上的一個<strong>反導數</strong>（又稱<strong>原函數</strong>）。</li>
+    <li>$f(x)$ 的<strong>所有</strong>反導數所成的函數族，稱為 $f(x)$ 的<strong>不定積分</strong>，記作
+      $$\int f(x)\,dx = F(x)+C,$$
+      其中 $C$ 為任意實數常數，稱為<strong>積分常數</strong>。
+    </li>
+  </ul>
+  <p><strong>區分重點：</strong>定積分 $\displaystyle\int_a^b f(x)\,dx$ 有上下限，算出來是一個<strong>實數</strong>；不定積分 $\displaystyle\int f(x)\,dx$ 沒有上下限，算出來是一個<strong>含常數 $C$ 的函數族</strong>。</p>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　一個函數的所有反導數「只差一個常數 $C$」？</span>
+  <p>有人可能會懷疑：$(x^2+C)'=2x$ 沒錯，但會不會藏著某個奇形怪狀的函數 $G(x)$，跟 $x^2$ 長得完全不像，微分之後竟然也等於 $2x$？</p>
+  <p>假設 $F(x)$ 與 $G(x)$ 都是 $f(x)$ 在同一個區間 $I$ 上的反導數，即 $F'(x)=f(x)$ 且 $G'(x)=f(x)$。我們構造它們的差函數 $H(x)=G(x)-F(x)$，對 $H(x)$ 微分：</p>
+  $$H'(x)=G'(x)-F'(x)=f(x)-f(x)=0\qquad (\text{對所有 }x\in I).$$
+  <p>回想第 9 課的結論（物理直觀：一台車在整段時間裡每一瞬間的速度都是 $0$，它就一步也沒動；嚴格上由均值定理證明）：<strong>在一個區間上導數恆為 $0$ 的函數，必為常數函數！</strong></p>
+  <p>因此必然存在某個常數 $C$，使得 $H(x)=C$，也就是 $G(x)=F(x)+C$。換句話說，只要找到<strong>任意一個</strong>反導數 $F(x)$，加上 $+C$ 就已經把所有反導數一網打盡，絕無漏網之魚！</p>
+  <p>（幾何上，$y=F(x)+C$ 是一族彼此「上下平移」的平行曲線——在同一個 $x$ 坐標上，每一條曲線的切線斜率都一模一樣，都是 $f(x)$！見下圖。）</p>
+</div>
+
+<svg width="560" height="300" viewBox="0 0 560 300" role="img" aria-label="反導數函數族 y=x²+C（C=−2, 0, 2）的圖形：三條上下平移的拋物線在 x=1 處的切線互相平行且斜率皆為 2，若給定條件 F(1)=3 則唯一決定紅色的曲線 y=x²+2">
+  <defs>
+    <marker id="s4-arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <!-- 原點 (220,195)，sx=75，sy=24 -->
+  <!-- 坐標軸 -->
+  <line x1="45" y1="195" x2="370" y2="195" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#s4-arr)"/>
+  <line x1="220" y1="278" x2="220" y2="18" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#s4-arr)"/>
+  <text x="375" y="199" font-size="14" fill="#5f6b7a">x</text>
+  <text x="226" y="24" font-size="14" fill="#5f6b7a">y</text>
+  <text x="206" y="210" font-size="12" fill="#5f6b7a">O</text>
+  <!-- x=1 輔助虛線 -->
+  <line x1="295" y1="32" x2="295" y2="255" stroke="#9aa5b1" stroke-width="1.3" stroke-dasharray="5,4"/>
+  <line x1="295" y1="190" x2="295" y2="200" stroke="#5f6b7a"/>
+  <text x="295" y="269" font-size="13" font-weight="700" text-anchor="middle" fill="#5f6b7a">x = 1（切線斜率皆為 2）</text>
+  <!-- y 軸刻度 -->
+  <line x1="215" y1="243" x2="225" y2="243" stroke="#5f6b7a"/><text x="210" y="247" font-size="12" text-anchor="end" fill="#1f2933">−2</text>
+  <line x1="215" y1="147" x2="225" y2="147" stroke="#5f6b7a"/><text x="210" y="151" font-size="12" text-anchor="end" fill="#1f2933">2</text>
+  <!-- 三條拋物線 -->
+  <polyline fill="none" stroke="#64748b" stroke-width="2" points="62.5,137.2 70.0,147.0 77.5,156.4 85.0,165.2 92.5,173.6 100.0,181.6 107.5,189.0 115.0,196.0 122.5,202.4 130.0,208.4 137.5,214.0 145.0,219.0 152.5,223.6 160.0,227.6 167.5,231.2 175.0,234.4 182.5,237.0 190.0,239.2 197.5,240.8 205.0,242.0 212.5,242.8 220.0,243.0 227.5,242.8 235.0,242.0 242.5,240.8 250.0,239.2 257.5,237.0 265.0,234.4 272.5,231.2 280.0,227.6 287.5,223.6 295.0,219.0 302.5,214.0 310.0,208.4 317.5,202.4 325.0,196.0 332.5,189.0 340.0,181.6 347.5,173.6 355.0,165.2 362.5,156.4 370.0,147.0 377.5,137.2"/>
+  <polyline fill="none" stroke="#2f5d8a" stroke-width="2.2" points="62.5,89.2 70.0,99.0 77.5,108.4 85.0,117.2 92.5,125.6 100.0,133.6 107.5,141.0 115.0,148.0 122.5,154.4 130.0,160.4 137.5,166.0 145.0,171.0 152.5,175.6 160.0,179.6 167.5,183.2 175.0,186.4 182.5,189.0 190.0,191.2 197.5,192.8 205.0,194.0 212.5,194.8 220.0,195.0 227.5,194.8 235.0,194.0 242.5,192.8 250.0,191.2 257.5,189.0 265.0,186.4 272.5,183.2 280.0,179.6 287.5,175.6 295.0,171.0 302.5,166.0 310.0,160.4 317.5,154.4 325.0,148.0 332.5,141.0 340.0,133.6 347.5,125.6 355.0,117.2 362.5,108.4 370.0,99.0 377.5,89.2"/>
+  <polyline fill="none" stroke="#c0392b" stroke-width="2.6" points="62.5,41.2 70.0,51.0 77.5,60.4 85.0,69.2 92.5,77.6 100.0,85.6 107.5,93.0 115.0,100.0 122.5,106.4 130.0,112.4 137.5,118.0 145.0,123.0 152.5,127.6 160.0,131.6 167.5,135.2 175.0,138.4 182.5,141.0 190.0,143.2 197.5,144.8 205.0,146.0 212.5,146.8 220.0,147.0 227.5,146.8 235.0,146.0 242.5,144.8 250.0,143.2 257.5,141.0 265.0,138.4 272.5,135.2 280.0,131.6 287.5,127.6 295.0,123.0 302.5,118.0 310.0,112.4 317.5,106.4 325.0,100.0 332.5,93.0 340.0,85.6 347.5,77.6 355.0,69.2 362.5,60.4 370.0,51.0 377.5,41.2"/>
+  <!-- x=1 處三條互相平行的切線段 -->
+  <line x1="253.8" y1="245.4" x2="336.2" y2="192.6" stroke="#d97706" stroke-width="1.8"/>
+  <line x1="253.8" y1="197.4" x2="336.2" y2="144.6" stroke="#d97706" stroke-width="1.8"/>
+  <line x1="253.8" y1="149.4" x2="336.2" y2="96.6" stroke="#d97706" stroke-width="1.8"/>
+  <!-- 切點 -->
+  <circle cx="295" cy="219" r="3.8" fill="#64748b"/>
+  <circle cx="295" cy="171" r="3.8" fill="#2f5d8a"/>
+  <circle cx="295" cy="123" r="5.2" fill="#c0392b"/>
+  <!-- 曲線與條件標籤 -->
+  <text x="384" y="45" font-size="13" font-weight="700" fill="#c0392b">y = x² + 2（C = 2）</text>
+  <text x="384" y="93" font-size="13" font-weight="700" fill="#2f5d8a">y = x²（C = 0）</text>
+  <text x="384" y="141" font-size="13" font-weight="700" fill="#64748b">y = x² − 2（C = −2）</text>
+  <rect x="392" y="164" width="156" height="58" rx="8" fill="#fdf1ec" stroke="#c0392b" stroke-width="1.2"/>
+  <text x="470" y="187" font-size="13" font-weight="700" text-anchor="middle" fill="#c0392b">初始條件 F(1) = 3</text>
+  <text x="470" y="209" font-size="12" text-anchor="middle" fill="#1f2933">唯一鎖定 C = 2</text>
+</svg>
+
+<p>把第 8 課的微分公式全部「倒著讀」，就能直接得到最常用的基本不定積分公式：</p>
+
+<div class="box thm">
+  <span class="label">公式　基本不定積分公式與線性性質</span>
+  <ul>
+    <li><strong>常數公式</strong>：$\displaystyle\int k\,dx = kx + C$（$k$ 為常數）。</li>
+    <li><strong>冪次積分法則</strong>：對任意有理數 $r\ne -1$，
+      $$\int x^r\,dx = \frac{x^{r+1}}{r+1} + C.$$
+      <br>（驗算：$\left(\dfrac{x^{r+1}}{r+1}+C\right)'=\dfrac{(r+1)x^r}{r+1}=x^r$ ✔。注意 $r=-1$ 時分母為 $0$，不適用此公式，這塊拼圖會在第六節延伸揭曉！）
+    </li>
+    <li><strong>常數倍性質</strong>：$\displaystyle\int k\,f(x)\,dx = k\int f(x)\,dx$（$k\ne 0$）。</li>
+    <li><strong>加減線性性質</strong>：$\displaystyle\int \bigl[f(x)\pm g(x)\bigr]\,dx = \int f(x)\,dx \pm \int g(x)\,dx$。</li>
+  </ul>
+  <p><strong>計算口訣：</strong>求 $\displaystyle\int x^r\,dx$ 就是<strong>「次方先加 $1$，再除以新的次方」</strong>；算完不定積分後，隨手<strong>微分一次</strong>，立刻就能確認自己有沒有算對！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（基本：多項式與改寫冪次的不定積分）</span>
+  求下列各不定積分（其中 (2)、(3) 假設 $x \gt  0$）：
+  <br>(1) $\displaystyle\int (4x^3-6x^2+2x-5)\,dx$　　
+  (2) $\displaystyle\int \left(3\sqrt{x}-\frac{2}{x^3}\right)\,dx$　　
+  (3) $\displaystyle\int \frac{x^4-2x^2+3}{x^2}\,dx$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>積分沒有「商律」，遇到根號、分母次方或分式，<strong>先全部改寫成 $x^r$ 的線性組合</strong>，再逐項套用冪次積分法則！<br>
+    <strong>(1)</strong> 逐項「次方加 $1$、除以新次方」：
+    $$\int(4x^3-6x^2+2x-5)\,dx = 4\cdot\frac{x^4}{4}-6\cdot\frac{x^3}{3}+2\cdot\frac{x^2}{2}-5x+C = x^4-2x^3+x^2-5x+C.$$
+    （微分驗算：$4x^3-6x^2+2x-5$ ✔）<br>
+    <strong>(2)</strong> 先改寫為分數與負指數：$3\sqrt{x}-\dfrac{2}{x^3}=3x^{1/2}-2x^{-3}$，再逐項積分：
+    $$\int\left(3x^{1/2}-2x^{-3}\right)\,dx = 3\cdot\frac{x^{3/2}}{3/2}-2\cdot\frac{x^{-2}}{-2}+C = 2x^{3/2}+x^{-2}+C = 2x\sqrt{x}+\frac{1}{x^2}+C.$$
+    （注意 $-2$ 除以 $-2$ 負負得正變成 $+1$！微分驗算：$2\cdot\dfrac32 x^{1/2}+(-2)x^{-3}=3\sqrt{x}-\dfrac{2}{x^3}$ ✔）<br>
+    <strong>(3)</strong> 先拆成三項相除：$\dfrac{x^4-2x^2+3}{x^2}=x^2-2+3x^{-2}$，再逐項積分：
+    $$\int\left(x^2-2+3x^{-2}\right)\,dx = \frac{x^3}{3}-2x+3\cdot\frac{x^{-1}}{-1}+C = \frac{x^3}{3}-2x-\frac{3}{x}+C.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（進階：先乘開再積分，以及用初始條件唯一決定原函數）</span>
+  <br>(1) 求 $\displaystyle\int (x-1)(2x+3)\,dx$。
+  <br>(2) 已知曲線 $y=f(x)$ 在任意點 $(x,f(x))$ 處的切線斜率為 $3x^2-4x+1$，且曲線通過點 $(2,5)$，求函數 $f(x)$。
+  <br>(3) 一質點沿直線運動，加速度為 $a(t)=6t-2$（公尺／秒$^2$）。若 $t=0$ 時初速度 $v(0)=4$（公尺／秒）、初位置 $s(0)=1$（公尺），求位置函數 $s(t)$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>(1) 積分沒有「乘積律」，遇到多項式相乘必須<strong>先乘開</strong>！(2)(3) 給了導數和「某一點的函數值（初始條件）」，就先不定積分求出含 $C$ 的通式，再代入初始條件解出 $C$。<br>
+    <strong>(1)</strong> 先展開 $(x-1)(2x+3)=2x^2+x-3$：
+    $$\int (x-1)(2x+3)\,dx = \int (2x^2+x-3)\,dx = \frac{2}{3}x^3+\frac{1}{2}x^2-3x+C.$$
+    <strong>(2)</strong> 切線斜率即導函數，故 $f'(x)=3x^2-4x+1$。兩邊不定積分：
+    $$f(x)=\int(3x^2-4x+1)\,dx = x^3-2x^2+x+C.$$
+    曲線過 $(2,5)$，即 $f(2)=5$：
+    $$2^3-2(2)^2+2+C=5 \implies 8-8+2+C=5 \implies C=3.$$
+    故 $f(x)=x^3-2x^2+x+3$。<br>
+    <strong>(3)</strong> 加速度是速度的導數 $v'(t)=a(t)=6t-2$，先積一次求速度：
+    $$v(t)=\int(6t-2)\,dt = 3t^2-2t+C_1.$$
+    由 $v(0)=4$ 得 $C_1=4$，故 $v(t)=3t^2-2t+4$。<br>
+    再由 $s'(t)=v(t)$，積第二次求位置：
+    $$s(t)=\int(3t^2-2t+4)\,dt = t^3-t^2+4t+C_2.$$
+    由 $s(0)=1$ 得 $C_2=1$，故位置函數為 $s(t)=t^3-t^2+4t+1$（公尺）。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（不定積分篇）</span>
+  <ul>
+    <li><strong>忘記加積分常數 $+C$。</strong>寫 $\displaystyle\int 2x\,dx = x^2$ 會漏掉所有上下平移的曲線（例如 $x^2+5$），不定積分務必寫上 $+C$。</li>
+    <li><strong>把「微分」和「積分」做反。</strong>把 $\displaystyle\int x^2\,dx$ 寫成 $2x$（那是微分！），或是求 $\displaystyle\int x^{-3}\,dx$ 時把次方減 $1$ 寫成 $x^{-4}$。記住：積分永遠是<strong>次方加 $1$</strong>（$-3+1=-2$），算完就微分驗算！</li>
+    <li><strong>誤以為積分可以「各自積再相乘／相除」。</strong>例如把 $\displaystyle\int x\cdot x^2\,dx$ 錯算成 $\dfrac{x^2}{2}\cdot\dfrac{x^3}{3}=\dfrac{x^5}{6}$（正確應先合併為 $\displaystyle\int x^3\,dx=\dfrac{x^4}{4}+C$）。乘除一定要先展開、約分拆項，或改用第六節的代換積分法！</li>
+    <li><strong>把 $\displaystyle\int\frac{1}{x}\,dx$ 硬套冪次公式。</strong>$x^{-1}$ 次方加 $1$ 後分母是 $0$，根本沒有意義；冪次公式只適用於 $r\ne -1$。</li>
+  </ul>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、微積分基本定理</h2>
+
+<p>到目前為止，我們手上握著兩件看似毫無關聯的數學工具：</p>
+<ul>
+  <li>第一、二節的<strong>定積分</strong> $\displaystyle\int_a^b f(x)\,dx$：用無窮多片細矩形切碎、加總取極限，代表幾何上的<strong>有號面積</strong>。</li>
+  <li>第三節的<strong>反導數</strong> $F(x)$：把微分倒著做，尋找滿足 $F'(x)=f(x)$ 的原函數，代表<strong>切線斜率的逆運算</strong>。</li>
+</ul>
+<p>歷史上，求面積和求切線原本分別獨立發展了兩千年，直到十七世紀牛頓與萊布尼茲各自發現了驚天動地的<strong>微積分基本定理（Fundamental Theorem of Calculus, FTC）</strong>，才把這兩座山頭徹底打通！</p>
+
+<p>要看見它們的連結，關鍵在於把定積分的「上限」變成一個<strong>會移動的變數 $x$</strong>。固定左端點 $a$，對區間 $[a,b]$ 內的每一個 $x$，定義<strong>面積累積函數</strong>：</p>
+$$A(x)=\int_a^x f(t)\,dt.$$
+<p>（注意：為了避免跟上限 $x$ 撞名，我們把積分號裡面的掃描啞變數改寫成 $t$。）想像你拿著一把垂直掃描尺，從左邊界 $a$ 一路向右滑動到位置 $x$，$A(x)$ 紀錄的就是「截至目前掃過的總面積」。現在問一個直擊靈魂的問題：<strong>當掃描尺向右多移動極微小的一步 $h$ 時，累積面積 $A(x)$ 的「瞬間增加率」$A'(x)$ 會是多少？</strong></p>
+
+<p>看看下面這張圖：多出來的那一薄片面積 $\Delta A=A(x+h)-A(x)$，寬度是 $h$，高度幾乎就是曲線此刻的高度 $f(x)$，所以 $\Delta A \approx f(x)\cdot h$，除以 $h$ 後得 $\dfrac{\Delta A}{h}\approx f(x)$！也就是說——<strong>面積累積函數的導數，正好就是曲線本身的高度 $f(x)$！</strong></p>
+
+<svg width="600" height="295" viewBox="0 0 600 295" role="img" aria-label="微積分基本定理第一部分的幾何證明圖：面積累積函數 A(x) 從 a 到 x 為藍色區域，從 x 到 x+h 的增量 ΔA 為橘色薄條，被高度 f(x) 的內接矩形與高度 f(x+h) 的外接矩形夾住">
+  <defs>
+    <marker id="s5-arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <!-- 原點 (60,240)，sx=95，sy=65；a=0.8(136), x=3.0(345), x+h=3.8(421) -->
+  <!-- f(x) y=134.7, f(x+h) y=106.4 -->
+  <!-- 區域 A(x) -->
+  <polygon fill="#2f5d8a" fill-opacity="0.20" points="136.0,240.0 136.0,178.2 145.5,177.3 155.0,176.3 164.5,175.2 174.0,174.0 183.5,172.7 193.0,171.3 202.5,169.8 212.0,168.2 221.5,166.5 231.0,164.7 240.5,162.7 250.0,160.7 259.5,158.6 269.0,156.3 278.5,154.0 288.0,151.5 297.5,149.0 307.0,146.3 316.5,143.6 326.0,140.7 335.5,137.8 345.0,134.7 345.0,240.0"/>
+  <!-- 區域 ΔA -->
+  <polygon fill="#d97706" fill-opacity="0.28" points="345.0,240.0 345.0,134.7 352.6,132.2 360.2,129.6 367.8,126.9 375.4,124.2 383.0,121.4 390.6,118.5 398.2,115.6 405.8,112.6 413.4,109.5 421.0,106.4 421.0,240.0"/>
+  <!-- 外接矩形（高 f(x+h)）與內接矩形頂邊（高 f(x)） -->
+  <rect x="345.0" y="106.4" width="76.0" height="133.6" fill="none" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <line x1="345.0" y1="134.7" x2="421.0" y2="134.7" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <!-- 連回 y 軸的高度水平虛線 -->
+  <line x1="60.0" y1="134.7" x2="345.0" y2="134.7" stroke="#0f766e" stroke-width="1.1" stroke-dasharray="3,4"/>
+  <line x1="60.0" y1="106.4" x2="345.0" y2="106.4" stroke="#c0392b" stroke-width="1.1" stroke-dasharray="3,4"/>
+  <!-- 左邊界 a 與右邊界 x, x+h -->
+  <line x1="136.0" y1="178.2" x2="136.0" y2="240.0" stroke="#2f5d8a" stroke-width="1.5"/>
+  <line x1="345.0" y1="134.7" x2="345.0" y2="240.0" stroke="#b45309" stroke-width="1.5"/>
+  <line x1="421.0" y1="106.4" x2="421.0" y2="240.0" stroke="#b45309" stroke-width="1.5"/>
+  <!-- 坐標軸 -->
+  <line x1="35" y1="240" x2="565" y2="240" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#s5-arr)"/>
+  <line x1="60" y1="262" x2="60" y2="22" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#s5-arr)"/>
+  <text x="572" y="244" font-size="14" fill="#5f6b7a">t</text>
+  <text x="68" y="28" font-size="14" fill="#5f6b7a">y</text>
+  <!-- 曲線 y = f(t) -->
+  <polyline fill="none" stroke="#1f2933" stroke-width="2.5" points="69.5,181.4 79.0,181.3 88.5,181.0 98.0,180.7 107.5,180.2 117.0,179.6 126.5,179.0 136.0,178.2 145.5,177.3 155.0,176.3 164.5,175.2 174.0,174.0 183.5,172.7 193.0,171.3 202.5,169.8 212.0,168.2 221.5,166.5 231.0,164.7 240.5,162.7 250.0,160.7 259.5,158.6 269.0,156.3 278.5,154.0 288.0,151.5 297.5,149.0 307.0,146.3 316.5,143.6 326.0,140.7 335.5,137.8 345.0,134.7 354.5,131.5 364.0,128.3 373.5,124.9 383.0,121.4 392.5,117.8 402.0,114.1 411.5,110.3 421.0,106.4 430.5,102.4 440.0,98.3 449.5,94.1 459.0,89.8 468.5,85.4 478.0,80.8 487.5,76.2 497.0,71.5 506.5,66.6 516.0,61.7 525.5,56.6 535.0,51.5 544.5,46.2"/>
+  <text x="530" y="38" font-size="14" font-weight="700" fill="#1f2933">y = f(t)</text>
+  <!-- 點與標籤 -->
+  <circle cx="345.0" cy="134.7" r="4" fill="#0f766e"/>
+  <circle cx="421.0" cy="106.4" r="4" fill="#c0392b"/>
+  <text x="52" y="139" font-size="12" font-weight="700" text-anchor="end" fill="#0f766e">f(x)</text>
+  <text x="52" y="110" font-size="12" font-weight="700" text-anchor="end" fill="#c0392b">f(x+h)</text>
+  <text x="136" y="258" font-size="13" font-weight="700" text-anchor="middle" fill="#1f2933">a</text>
+  <text x="345" y="258" font-size="13" font-weight="700" text-anchor="middle" fill="#1f2933">x</text>
+  <text x="421" y="258" font-size="13" font-weight="700" text-anchor="middle" fill="#1f2933">x + h</text>
+  <!-- 寬度 h 標記 -->
+  <line x1="345" y1="271" x2="421" y2="271" stroke="#b45309" stroke-width="1.5"/>
+  <line x1="345" y1="266" x2="345" y2="276" stroke="#b45309" stroke-width="1.5"/>
+  <line x1="421" y1="266" x2="421" y2="276" stroke="#b45309" stroke-width="1.5"/>
+  <text x="383" y="288" font-size="12" font-weight="700" text-anchor="middle" fill="#b45309">寬度 h</text>
+  <!-- 區域標示 -->
+  <text x="240" y="205" font-size="15" font-weight="700" text-anchor="middle" fill="#2f5d8a">A(x)</text>
+  <text x="383" y="198" font-size="14" font-weight="700" text-anchor="middle" fill="#b45309">ΔA</text>
+  <!-- 夾擠不等式盒 -->
+  <rect x="92" y="28" width="234" height="58" rx="8" fill="#fdfcf8" stroke="#e4e1d8" stroke-width="1.3"/>
+  <text x="209" y="51" font-size="13" font-weight="700" text-anchor="middle" fill="#1f2933">f(x)·h ≤ ΔA ≤ f(x+h)·h</text>
+  <text x="209" y="74" font-size="12" text-anchor="middle" fill="#2f5d8a">h → 0 時，ΔA / h → f(x)</text>
+</svg>
+
+<div class="box thm">
+  <span class="label">定理　微積分基本定理（第一部分：變上限積分求導）</span>
+  <p>若函數 $f$ 在閉區間 $[a,b]$ 上連續，且定義面積累積函數 $A(x)=\displaystyle\int_a^x f(t)\,dt$（$x\in[a,b]$），則 $A(x)$ 在 $(a,b)$ 上可微，且</p>
+  $$A'(x)=\frac{d}{dx}\int_a^x f(t)\,dt = f(x).$$
+  <p><strong>推論（結合連鎖律與區間拆分）：</strong>若 $g(x)$、$h(x)$ 皆可微，則</p>
+  <ul>
+    <li>$\displaystyle\frac{d}{dx}\int_a^{g(x)} f(t)\,dt = f\bigl(g(x)\bigr)\cdot g'(x)$。</li>
+    <li>$\displaystyle\frac{d}{dx}\int_{h(x)}^{g(x)} f(t)\,dt = f\bigl(g(x)\bigr)\cdot g'(x) - f\bigl(h(x)\bigr)\cdot h'(x)$。</li>
+  </ul>
+</div>
+
+<div class="box thm">
+  <span class="label">定理　微積分基本定理（第二部分：牛頓－萊布尼茲公式）</span>
+  <p>若函數 $f$ 在閉區間 $[a,b]$ 上連續，且 $F(x)$ 是 $f(x)$ 在 $[a,b]$ 上的<strong>任意一個</strong>反導數（即 $F'(x)=f(x)$），則</p>
+  $$\int_a^b f(x)\,dx = F(x)\Big|_a^b = \bigl[F(x)\bigr]_a^b = F(b) - F(a).$$
+  <p><strong>計算步驟：</strong>① 先找出 $f(x)$ 的最簡反導數 $F(x)$（取 $C=0$ 即可）；② 代入上限 $b$ 減去代入下限 $a$！</p>
+</div>
+
+<div class="box why">
+  <span class="label">推導　微積分基本定理的雙重證明（夾擠定理＋三行直達牛頓－萊布尼茲公式）</span>
+  <p><strong>第一部分證明：</strong>先考慮 $h \gt  0$（$h \lt  0$ 同理）。由區間可加性，增量為</p>
+  $$\Delta A = A(x+h)-A(x) = \int_a^{x+h} f(t)\,dt - \int_a^x f(t)\,dt = \int_x^{x+h} f(t)\,dt.$$
+  <p>因為 $f$ 在閉區間 $[x,x+h]$ 上連續，必有最小值 $m_h$ 與最大值 $M_h$（圖中 $f$ 遞增時剛好是 $f(x)$ 與 $f(x+h)$）。由定積分的估值不等式：</p>
+  $$m_h\cdot h \le \int_x^{x+h} f(t)\,dt \le M_h\cdot h \implies m_h \le \frac{A(x+h)-A(x)}{h} \le M_h.$$
+  <p>當 $h\to 0^+$ 時，區間 $[x,x+h]$ 縮向點 $x$，由於 $f$ 在 $x$ 處連續，最小值 $m_h$ 與最大值 $M_h$ 都同時趨近 $f(x)$！由<strong>夾擠定理</strong>立刻得證：</p>
+  $$A'(x)=\lim_{h\to 0}\frac{A(x+h)-A(x)}{h}=f(x).$$
+  <p><strong>第二部分證明（超精簡三行！）：</strong></p>
+  <ol>
+    <li>由第一部分，$A'(x)=f(x)$；又已知 $F'(x)=f(x)$，故 $A(x)$ 與 $F(x)$ 都是 $f(x)$ 的反導數，兩者必只差一個常數 $C$：$$A(x)=F(x)+C.$$</li>
+    <li>代入 $x=a$：因為 $A(a)=\displaystyle\int_a^a f(t)\,dt=0$，所以 $0=F(a)+C\implies C=-F(a)$，於是 $A(x)=F(x)-F(a)$。</li>
+    <li>最後代入 $x=b$，立刻得到：$$\int_a^b f(x)\,dx = A(b) = F(b)-F(a).$$</li>
+  </ol>
+  <p>（為什麼可以取最簡反導數、省略 $+C$？因為就算選了 $F(x)+C$，相減時 $\bigl[F(b)+C\bigr]-\bigl[F(a)+C\bigr]=F(b)-F(a)$，常數 $C$ 永遠自動消掉！）</p>
+</div>
+
+<p>現在回頭驗收第一節的大問題！剛才用黎曼和算了半頁紙的 $\displaystyle\int_0^1 x^2\,dx$，有了微積分基本定理之後，簡直像坐火箭一樣：</p>
+$$\int_0^1 x^2\,dx = \left[\frac{x^3}{3}\right]_0^1 = \frac{1^3}{3}-\frac{0^3}{3}=\frac{1}{3}.$$
+<p>再驗收例題 2：$\displaystyle\int_0^2 (3x^2+2x)\,dx = \bigl[x^3+x^2\bigr]_0^2 = (8+4)-0=12$，兩秒收工！</p>
+
+<div class="box ex">
+  <span class="label">例題 8（基本：用微積分基本定理計算定積分）</span>
+  計算下列各定積分：
+  <br>(1) $\displaystyle\int_1^3 (3x^2-4x+2)\,dx$　　
+  (2) $\displaystyle\int_1^4 \left(\sqrt{x}+\frac{1}{x^2}\right)\,dx$　　
+  (3) $\displaystyle\int_{-1}^{2} (x-1)(x+2)\,dx$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>一律先整理成 $x^r$ 的和差 $\to$ 寫出中括號內的反導數 $\to$ 仔細代入「上限減下限」，特別小心下限為負數時的括號與正負號！<br>
+    <strong>(1)</strong>
+    $$\int_1^3 (3x^2-4x+2)\,dx = \bigl[x^3-2x^2+2x\bigr]_1^3 = (27-18+6)-(1-2+2) = 15-1 = 14.$$
+    <strong>(2)</strong> 先改寫為 $x^{1/2}+x^{-2}$：
+    $$\begin{aligned}
+    \int_1^4 \left(x^{1/2}+x^{-2}\right)\,dx &= \left[\frac{2}{3}x^{3/2}-\frac{1}{x}\right]_1^4 = \left(\frac{2}{3}\cdot 4^{3/2}-\frac{1}{4}\right)-\left(\frac{2}{3}\cdot 1-\frac{1}{1}\right)\\
+    &= \left(\frac{16}{3}-\frac{1}{4}\right)-\left(-\frac{1}{3}\right) = \frac{17}{3}-\frac{1}{4} = \frac{68-3}{12} = \frac{65}{12}.
+    \end{aligned}$$
+    （計算小技巧：$4^{3/2}=(\sqrt{4})^3=2^3=8$；先合併同分母的 $\dfrac{16}{3}+\dfrac{1}{3}=\dfrac{17}{3}$ 再跟 $-\dfrac{1}{4}$ 通分，最快也不易錯！）<br>
+    <strong>(3)</strong> 先乘開 $(x-1)(x+2)=x^2+x-2$：
+    $$\begin{aligned}
+    \int_{-1}^{2} (x^2+x-2)\,dx &= \left[\frac{x^3}{3}+\frac{x^2}{2}-2x\right]_{-1}^{2}\\
+    &= \left(\frac{8}{3}+2-4\right)-\left(-\frac{1}{3}+\frac{1}{2}+2\right)\\
+    &= \left(\frac{8}{3}-2\right)-\left(\frac{1}{2}+\frac{5}{3}\right) = \frac{8}{3}-\frac{5}{3}-2-\frac{1}{2} = 1-2-\frac{1}{2} = -\frac{3}{2}.
+    \end{aligned}$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（進階：變上限積分求導、連鎖律與極限應用）</span>
+  <br>(1) 設 $F(x)=\displaystyle\int_2^x (t^3-4t+1)\,dt$，求 $F'(x)$ 與 $F'(3)$。
+  <br>(2) 求 $\displaystyle\frac{d}{dx}\int_1^{x^2} \sqrt{t^2+3}\,dt$。
+  <br>(3) 求 $\displaystyle\frac{d}{dx}\int_{2x}^{x^3} (t^2+1)\,dt$。
+  <br>(4) 求極限 $\displaystyle\lim_{x\to 2}\frac{1}{x-2}\int_2^x (t^3+t)\,dt$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>遇到「對變上限積分微分」，<strong>千萬不要傻傻先去算積分</strong>（特別是像 (2) 裡的 $\sqrt{t^2+3}$ 根本積不出來）！直接套用微積分基本定理第一部分，上限若不是單純的 $x$ 就補乘連鎖律！<br>
+    <strong>(1)</strong> 直接將被積函數中的 $t$ 換成上限 $x$：
+    $$F'(x)=x^3-4x+1,\qquad F'(3)=3^3-4(3)+1=27-12+1=16.$$
+    <strong>(2)</strong> 上限是 $g(x)=x^2$，把 $t$ 換成 $x^2$ 後，別忘了乘上 $(x^2)'=2x$：
+    $$\frac{d}{dx}\int_1^{x^2}\sqrt{t^2+3}\,dt = \sqrt{(x^2)^2+3}\cdot (x^2)' = 2x\sqrt{x^4+3}.$$
+    <strong>(3)</strong> 上下限都是 $x$ 的函數！可在中間任取常數 $0$ 拆成兩段 $\displaystyle\int_{2x}^{0}+\int_0^{x^3}=\int_0^{x^3}-\int_0^{2x}$，直接套公式「（代上限 $\times$ 上限微分）$-$（代下限 $\times$ 下限微分）」：
+    $$\begin{aligned}
+    \frac{d}{dx}\int_{2x}^{x^3}(t^2+1)\,dt &= \bigl((x^3)^2+1\bigr)\cdot(x^3)' - \bigl((2x)^2+1\bigr)\cdot(2x)'\\
+    &= (x^6+1)\cdot 3x^2 - (4x^2+1)\cdot 2\\
+    &= 3x^8+3x^2-8x^2-2 = 3x^8-5x^2-2.
+    \end{aligned}$$
+    <strong>(4)</strong> 看到 $\dfrac{1}{x-2}\displaystyle\int_2^x \cdots\,dt$ 在 $x\to 2$ 時是 $\dfrac{0}{0}$ 不定型，立刻想到<strong>導數定義</strong>！<br>
+    令 $H(x)=\displaystyle\int_2^x (t^3+t)\,dt$，則 $H(2)=0$，且由第一基本定理 $H'(x)=x^3+x$。因此
+    $$\lim_{x\to 2}\frac{1}{x-2}\int_2^x (t^3+t)\,dt = \lim_{x\to 2}\frac{H(x)-H(2)}{x-2} = H'(2) = 2^3+2 = 10.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（進階：結合第 9 課——分析積分函數的遞增遞減、極值與反曲點）</span>
+  設 $G(x)=\displaystyle\int_0^x (t^2-2t-3)\,dt$，求 $G(x)$ 的遞增遞減區間、相對極值與反曲點坐標。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>要看遞增遞減與極值，我們需要 $G'(x)$；要看凹向與反曲點，需要 $G''(x)$。由微積分基本定理第一部分，<strong>被積函數本身就是 $G'(x)$</strong>，連展開積分都不用先做！<br>
+    ① 求導函數：
+    $$G'(x)=x^2-2x-3=(x-3)(x+1),\qquad G''(x)=2x-2=2(x-1).$$
+    ② 遞增與遞減區間（看 $G'(x)$ 的正負）：
+    <ul>
+      <li>$x \lt  -1$ 或 $x \gt  3$ 時 $G'(x) \gt  0$，故 $G(x)$ 在 $(-\infty,-1]$ 與 $[3,\infty)$ 上遞增。</li>
+      <li>$-1 \lt  x \lt  3$ 時 $G'(x) \lt  0$，故 $G(x)$ 在 $[-1,3]$ 上遞減。</li>
+    </ul>
+    ③ 相對極值（$G'$ 在 $x=-1$ 由正變負為極大，在 $x=3$ 由負變正為極小）：<br>
+    此時才需要算積分 $G(x)=\left[\dfrac{t^3}{3}-t^2-3t\right]_0^x=\dfrac{x^3}{3}-x^2-3x$：
+    <ul>
+      <li>相對極大值：$G(-1)=-\dfrac{1}{3}-1+3=\dfrac{5}{3}$。</li>
+      <li>相對極小值：$G(3)=9-9-9=-9$。</li>
+    </ul>
+    ④ 反曲點：$G''(x)=2(x-1)$ 在 $x=1$ 處為 $0$ 且由負變正，且 $G(1)=\dfrac{1}{3}-1-3=-\dfrac{11}{3}$，故反曲點為 $\left(1,-\dfrac{11}{3}\right)$。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　積分均值定理與函數的平均值</span>
+  <p>班上 $n$ 位同學的成績平均值是 $\dfrac{y_1+y_2+\cdots+y_n}{n}$。那對於一個在閉區間 $[a,b]$ 上連續變化的函數 $f(x)$（例如一天 $24$ 小時連續變化的氣溫），該怎麼定義它在 $[a,b]$ 上的<strong>平均值</strong>？</p>
+  <p>把 $[a,b]$ 等分成 $n$ 段，抽樣點高度平均是 $\dfrac{1}{n}\displaystyle\sum_{k=1}^{n}f(c_k)=\frac{1}{b-a}\sum_{k=1}^{n}f(c_k)\frac{b-a}{n}$。讓抽樣點趨近無窮多（$n\to\infty$），就定義出<strong>函數在 $[a,b]$ 上的平均值</strong>：</p>
+  $$f_{\text{avg}}=\frac{1}{b-a}\int_a^b f(x)\,dx.$$
+  <p><strong>積分均值定理：</strong>若 $f$ 在 $[a,b]$ 上連續，則至少存在一點 $c\in(a,b)$，使得 $f(c)=f_{\text{avg}}$，也就是</p>
+  $$\int_a^b f(x)\,dx = f(c)(b-a).$$
+  <p>（幾何意義：一定找得到某個高度 $f(c)$，讓底寬 $(b-a)$、高 $f(c)$ 的矩形面積，正好等於曲線下的精確面積！證明只要對面積函數 $A(x)=\displaystyle\int_a^x f(t)\,dt$ 套用微分均值定理，立刻得到 $A(b)-A(a)=A'(c)(b-a)\implies\displaystyle\int_a^b f(x)\,dx=f(c)(b-a)$！）</p>
+  <p><strong>實戰例題：</strong>求函數 $f(x)=x^2$ 在區間 $[0,3]$ 上的平均值，並找出滿足積分均值定理的點 $c\in(0,3)$。</p>
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先套公式算定積分再除以區間長度 $3-0=3$，最後解方程式 $f(c)=f_{\text{avg}}$。<br>
+    ① 計算平均值：
+    $$f_{\text{avg}}=\frac{1}{3-0}\int_0^3 x^2\,dx = \frac{1}{3}\left[\frac{x^3}{3}\right]_0^3 = \frac{1}{3}\cdot\frac{27}{3} = 3.$$
+    ② 解 $f(c)=3$：$c^2=3\implies c=\pm\sqrt{3}$。因 $c$ 須落在 $(0,3)$ 內，故取 $c=\sqrt{3}$。<br>
+    （觀察：$f(0)=0$、$f(3)=9$，如果是直線平均會是 $4.5$，但 $x^2$ 凹向上、大部分值偏低，所以真正的平均值是 $3$，比 $4.5$ 小，完全符合直覺！）
+  </div></details>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、絕對值、分段函數與定積分的解題技巧</h2>
+
+<p>微積分基本定理雖然威力強大，但實戰考題常常不會直接給你一個光溜溜的多項式。這節專門整理三類最常見的定積分變形題型：</p>
+<ol>
+  <li><strong>含絕對值或分段定義的函數</strong>：遇到 $|g(x)|$，反導數不能直接套！要先解 $g(x)=0$ 找出變號點，利用<strong>區間可加性</strong>拆成幾個小區間，在每一段各自拆掉絕對值（正的照抄、負的加負號）再積分。</li>
+  <li><strong>求「曲線與 $x$ 軸所圍區域的總面積」</strong>：務必牢記<strong>面積永遠是非負的</strong>！所以面積公式是 $\displaystyle\int_a^b |f(x)|\,dx$，而不是直接算 $\displaystyle\int_a^b f(x)\,dx$。凡是 $f(x)$ 在區間內穿越 $x$ 軸，就一定要在零點切開分段處理！</li>
+  <li><strong>含定積分的函數方程式</strong>：例如 $f(x)=3x^2-2x+\displaystyle\int_0^2 f(t)\,dt$。第一眼看好像「自己定義自己」很可怕，但只要記住<strong>定積分（上下限都是常數）的值就是一個實數常數 $k$</strong>，設 $k=\displaystyle\int_0^2 f(t)\,dt$ 代回兩邊再積一次，就能立刻解出 $k$！</li>
+</ol>
+
+<div class="box ex">
+  <span class="label">例題 11（基本：含絕對值與分段函數的定積分）</span>
+  <br>(1) 計算 $\displaystyle\int_{-1}^{3} |x^2-2x|\,dx$。
+  <br>(2) 設分段函數 $f(x)=\begin{cases}2x+1, & x \lt  1,\\ 3x^2, & x\ge 1,\end{cases}$ 求 $\displaystyle\int_0^2 f(x)\,dx$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到絕對值先解「裡面等於 $0$」找切點，標出正負號再拆積分；看到分段函數，就在分界點 $x=1$ 切開！<br>
+    <strong>(1)</strong> 先分解 $x^2-2x=x(x-2)$，零點為 $x=0$ 與 $x=2$，兩者都在 $[-1,3]$ 內：
+    <ul>
+      <li>$x\in[-1,0]$：$x^2-2x\ge 0$，故 $|x^2-2x|=x^2-2x$。</li>
+      <li>$x\in[0,2]$：$x^2-2x\le 0$，故 $|x^2-2x|=-(x^2-2x)=2x-x^2$。</li>
+      <li>$x\in[2,3]$：$x^2-2x\ge 0$，故 $|x^2-2x|=x^2-2x$。</li>
+    </ul>
+    分段積分（令 $P(x)=\dfrac{x^3}{3}-x^2$，先算好四個端點值：$P(-1)=-\dfrac{4}{3}$、$P(0)=0$、$P(2)=-\dfrac{4}{3}$、$P(3)=0$，這樣計算超省事！）：
+    $$\begin{aligned}
+    \int_{-1}^{3}|x^2-2x|\,dx &= \int_{-1}^{0}(x^2-2x)\,dx + \int_0^2(2x-x^2)\,dx + \int_2^3(x^2-2x)\,dx\\
+    &= \bigl[P(0)-P(-1)\bigr] + \bigl[-P(2)+P(0)\bigr] + \bigl[P(3)-P(2)\bigr]\\
+    &= \left(0-\left(-\frac{4}{3}\right)\right) + \left(\frac{4}{3}+0\right) + \left(0-\left(-\frac{4}{3}\right)\right) = \frac{4}{3}+\frac{4}{3}+\frac{4}{3} = 4.
+    \end{aligned}$$
+    <strong>(2)</strong> 在分界點 $x=1$ 將區間 $[0,2]$ 拆成 $[0,1]$ 與 $[1,2]$：
+    $$\int_0^2 f(x)\,dx = \int_0^1 (2x+1)\,dx + \int_1^2 3x^2\,dx = \bigl[x^2+x\bigr]_0^1 + \bigl[x^3\bigr]_1^2 = (1+1-0) + (8-1) = 2+7 = 9.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（進階：清楚區分「定積分」與「曲線和 $x$ 軸所圍面積」）</span>
+  已知曲線 $y=f(x)=x^3-x$，考慮區間 $[-1,2]$：
+  <br>(1) 求定積分 $\displaystyle\int_{-1}^{2}(x^3-x)\,dx$。
+  <br>(2) 求曲線 $y=x^3-x$ 與 $x$ 軸、直線 $x=-1$、$x=2$ 所圍區域的總面積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>(1) 單純求定積分（有號面積），直接一套微積分基本定理到底即可；(2) 求「總面積」必須先找 $f(x)=0$ 的交點、畫正負號表，在 $f(x) \lt  0$ 的區間加負號！<br>
+    <strong>(1)</strong> 直接積分（令 $F(x)=\dfrac{x^4}{4}-\dfrac{x^2}{2}$）：
+    $$\int_{-1}^{2}(x^3-x)\,dx = \left[\frac{x^4}{4}-\frac{x^2}{2}\right]_{-1}^{2} = (4-2)-\left(\frac{1}{4}-\frac{1}{2}\right) = 2-\left(-\frac{1}{4}\right) = \frac{9}{4}.$$
+    <strong>(2)</strong> 因式分解 $x^3-x=x(x+1)(x-1)$，與 $x$ 軸交於 $x=-1, 0, 1$：
+    <ul>
+      <li>$[-1,0]$ 上 $f(x)\ge 0$（代 $x=-\dfrac12$ 得 $+\dfrac38 \gt  0$）：
+        $$A_1=\int_{-1}^{0}(x^3-x)\,dx = F(0)-F(-1) = 0-\left(-\frac{1}{4}\right) = \frac{1}{4}.$$
+      </li>
+      <li>$[0,1]$ 上 $f(x)\le 0$（曲線在 $x$ 軸下方，積分要加負號）：
+        $$A_2=-\int_0^1(x^3-x)\,dx = -\bigl[F(1)-F(0)\bigr] = -\left(-\frac{1}{4}-0\right) = \frac{1}{4}.$$
+      </li>
+      <li>$[1,2]$ 上 $f(x)\ge 0$：
+        $$A_3=\int_1^2(x^3-x)\,dx = F(2)-F(1) = 2-\left(-\frac{1}{4}\right) = \frac{9}{4}.$$
+      </li>
+    </ul>
+    因此總面積 $=A_1+A_2+A_3=\dfrac{1}{4}+\dfrac{1}{4}+\dfrac{9}{4}=\dfrac{11}{4}$。<br>
+    （對照一下！(1) 的定積分其實是 $A_1 - A_2 + A_3 = \dfrac14-\dfrac14+\dfrac94=\dfrac94$，因為 $A_1$ 與 $A_2$ 在 $[-1,1]$ 上是奇函數正好正負抵銷了，但算總面積時不能抵銷！）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（進階：含定積分常數的函數方程式，與奇偶拆項速算）</span>
+  <br>(1) 設函數 $f(x)$ 滿足 $f(x)=3x^2-2x+\displaystyle\int_0^2 f(t)\,dt$，求 $f(x)$。
+  <br>(2) 計算定積分 $\displaystyle\int_{-3}^{3}(x^5-4x^3+3x^2-2x+1)\,dx$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>(1) 看到上下限都是常數的 $\displaystyle\int_0^2 f(t)\,dt$，立刻把它設成一個待定常數 $k$！(2) 看到對稱區間 $[-3,3]$ 上的多項式，立刻把所有奇次項劃掉歸零，偶次項改成 $2\displaystyle\int_0^3$！<br>
+    <strong>(1)</strong> 令常數 $k=\displaystyle\int_0^2 f(t)\,dt$，則題目條件可改寫成
+    $$f(x)=3x^2-2x+k.$$
+    將此式（把 $x$ 換成 $t$）代回 $k$ 的定義中：
+    $$k = \int_0^2 (3t^2-2t+k)\,dt = \bigl[t^3-t^2+kt\bigr]_0^2 = (8-4+2k)-0 = 4+2k.$$
+    解一元一次方程式：$k=4+2k\implies k=-4$。故 $f(x)=3x^2-2x-4$。<br>
+    （驗算：$\displaystyle\int_0^2(3t^2-2t-4)\,dt=\bigl[t^3-t^2-4t\bigr]_0^2=8-4-8=-4=k$ ✔）<br>
+    <strong>(2)</strong> 在對稱區間 $[-3,3]$ 上，奇次項 $x^5$、$-4x^3$、$-2x$ 的積分全部為 $0$；只剩偶次項 $3x^2+1$，且等於從 $0$ 積到 $3$ 的兩倍：
+    $$\int_{-3}^{3}(x^5-4x^3+3x^2-2x+1)\,dx = 2\int_0^3 (3x^2+1)\,dx = 2\bigl[x^3+x\bigr]_0^3 = 2(27+3) = 60.$$
+    （不用代 $-3$ 算五次方，又快又零失誤！）
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（定積分與微積分基本定理篇）</span>
+  <ul>
+    <li><strong>上下限代反。</strong>公式永遠是「<strong>上限減下限</strong>」$F(b)-F(a)$，千萬別算成 $F(a)-F(b)$。</li>
+    <li><strong>把「定積分」直接當成「面積」。</strong>若題目問的是「曲線與 $x$ 軸所圍面積」，一定要先找零點判斷正負，把在 $x$ 軸下方的區段加上負號（或取絕對值）！</li>
+    <li><strong>以為下限是 $0$ 時，$F(0)$ 一定等於 $0$。</strong>多項式沒有常數項時 $F(0)=0$ 沒錯，但遇到例如 $F(x)=\dfrac{(x+1)^4}{4}$ 或延伸中的 $e^x, \cos x$ 時，$F(0)\ne 0$，一定要老老實實代入 $0$ 檢查！</li>
+    <li><strong>變上限積分求導漏乘連鎖律，或誤微定積分常數。</strong>
+      ① $\displaystyle\frac{d}{dx}\int_1^{x^2} f(t)\,dt = f(x^2)\cdot 2x$，不能漏掉 $\cdot 2x$。
+      ② $\displaystyle\frac{d}{dx}\int_1^2 (t^3+1)\,dt = 0$（上下限都是常數，整個積分是一個定數，常數的微分是 $0$，不是 $x^3+1$！）。</li>
+  </ul>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、代換積分法（變數變換）</h2>
+
+<p>來看看這道積分：$\displaystyle\int 2x(x^2+1)^4\,dx$，或是 $\displaystyle\int_0^4 x\sqrt{x^2+9}\,dx$。</p>
+<p>第一題如果硬把 $(x^2+1)^4$ 展開乘以 $2x$，勉強算得出來但已經很累；第二題因為有根號 $\sqrt{x^2+9}$，<strong>根本不可能展開</strong>！</p>
+<p>仔細盯著被積函數 $2x(x^2+1)^4$ 看三秒鐘：括號裡面的內層函數是 $u=x^2+1$，它的導數 $u'=2x$ 竟然剛好就站在外面等我們！這讓你想到第 8 課的哪條法則？沒錯——<strong>連鎖律</strong>！</p>
+$$\frac{d}{dx}\left[\frac{(x^2+1)^5}{5}\right] = (x^2+1)^4\cdot 2x.$$
+<p>把連鎖律倒過來用，就得到了微積分裡最常用、也最強大的積分技巧——<strong>代換積分法（Substitution Method，又稱 $u$-代換或變數變換法）</strong>！</p>
+
+<div class="box thm">
+  <span class="label">定理　代換積分法（變數變換）</span>
+  <p>設 $u=g(x)$ 為可微函數，記微分關係為 $du=g'(x)\,dx$：</p>
+  <ul>
+    <li><strong>不定積分的代換</strong>（算完務必把 $u=g(x)$ <strong>代回原變數 $x$</strong>）：
+      $$\int f\bigl(g(x)\bigr)\,g'(x)\,dx = \int f(u)\,du = F(u)+C = F\bigl(g(x)\bigr)+C.$$
+      <br><strong>最常用特例（一次線性代換）：</strong>對 $a\ne 0$、$r\ne -1$，
+      $$\int (ax+b)^r\,dx = \frac{(ax+b)^{r+1}}{a(r+1)} + C.$$
+    </li>
+    <li><strong>定積分的代換（換變數就順便換上下限！）</strong>：當 $x=a$ 時 $u=g(a)$，當 $x=b$ 時 $u=g(b)$，則
+      $$\int_a^b f\bigl(g(x)\bigr)\,g'(x)\,dx = \int_{g(a)}^{g(b)} f(u)\,du.$$
+      <br>（上下限換成 $u$ 的值之後，算出來的數就是最終答案，<strong>不必再換回 $x$</strong>！）
+    </li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">推導　為什麼可以把 $du=g'(x)\,dx$ 直接代換，而且定積分要同步換上下限？</span>
+  <p>這個看起來像「把分數 $du/dx=g'(x)$ 拆開乘過去」的操作，其實有百分百嚴格的理論靠山——它就是<strong>連鎖律＋微積分基本定理</strong>的直接推論！</p>
+  <p>設 $F$ 是 $f$ 的反導數（即 $F'(u)=f(u)$）。由連鎖律，把合成函數 $F\bigl(g(x)\bigr)$ 對 $x$ 微分：</p>
+  $$\frac{d}{dx}\Bigl[F\bigl(g(x)\bigr)\Bigr] = F'\bigl(g(x)\bigr)\cdot g'(x) = f\bigl(g(x)\bigr)\cdot g'(x).$$
+  <p>這句話翻譯成反導數語言，立刻說明 $F\bigl(g(x)\bigr)+C$ 就是 $f\bigl(g(x)\bigr)g'(x)$ 的不定積分！</p>
+  <p>至於定積分，再套一次微積分基本定理（第二部分）：</p>
+  $$\int_a^b f\bigl(g(x)\bigr)\,g'(x)\,dx = \Bigl[F\bigl(g(x)\bigr)\Bigr]_a^b = F\bigl(g(b)\bigr) - F\bigl(g(a)\bigr) = \bigl[F(u)\bigr]_{g(a)}^{g(b)} = \int_{g(a)}^{g(b)} f(u)\,du.$$
+  <p>萊布尼茲發明的 $du=g'(x)\,dx$ 記號實在太聰明了，只要照著寫，就能自動幫你把連鎖律多出來的那個倍數 $g'(x)$ 補對位置！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14（基本：一次線性代換與標準 $u$-代換）</span>
+  求下列各不定積分：
+  <br>(1) $\displaystyle\int (3x-2)^5\,dx$　　
+  (2) $\displaystyle\int x(x^2+1)^4\,dx$　　
+  (3) $\displaystyle\int \frac{x}{\sqrt{x^2+4}}\,dx$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>挑 $u$ 的黃金原則——<strong>「把括號裡、根號裡或分母裡最複雜的那一坨設成 $u$」</strong>，看看它的微分 $du$ 是不是剛好只跟外面剩下的部分差一個常數倍！<br>
+    <strong>(1)</strong> 令 $u=3x-2$，則 $du=3\,dx\implies dx=\dfrac{1}{3}du$：
+    $$\int (3x-2)^5\,dx = \int u^5\cdot\frac{1}{3}du = \frac{1}{3}\cdot\frac{u^6}{6}+C = \frac{(3x-2)^6}{18}+C.$$
+    （熟練後也可直接套一次線性代換公式，並微分驗算：$\dfrac{6(3x-2)^5\cdot 3}{18}=(3x-2)^5$ ✔）<br>
+    <strong>(2)</strong> 令 $u=x^2+1$，則 $du=2x\,dx\implies x\,dx=\dfrac{1}{2}du$（只差一個常數倍 $\dfrac12$，完美！）：
+    $$\int x(x^2+1)^4\,dx = \int u^4\cdot\frac{1}{2}du = \frac{1}{2}\cdot\frac{u^5}{5}+C = \frac{(x^2+1)^5}{10}+C.$$
+    <strong>(3)</strong> 看到根號裡有 $x^2+4$、分子有 $x$，令 $u=x^2+4$，則 $du=2x\,dx\implies x\,dx=\dfrac{1}{2}du$：
+    $$\int \frac{x}{\sqrt{x^2+4}}\,dx = \int u^{-1/2}\cdot\frac{1}{2}du = \frac{1}{2}\cdot\frac{u^{1/2}}{1/2}+C = u^{1/2}+C = \sqrt{x^2+4}+C.$$
+    （微分驗算：$\bigl(\sqrt{x^2+4}\bigr)'=\dfrac{2x}{2\sqrt{x^2+4}}=\dfrac{x}{\sqrt{x^2+4}}$ ✔）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15（進階：定積分的變數變換——換上下限與反解 $x$ 技巧）</span>
+  計算下列各定積分：
+  <br>(1) $\displaystyle\int_0^4 x\sqrt{x^2+9}\,dx$　　
+  (2) $\displaystyle\int_0^3 x\sqrt{x+1}\,dx$　　
+  (3) $\displaystyle\int_0^2 \frac{x+1}{(x^2+2x+2)^2}\,dx$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>做定積分的變數變換時，養成<strong>三步標準動作</strong>：① 設 $u$ 並寫 $du$；② 立刻列出「上下限轉換表」（$x=\text{下限}\Rightarrow u=?$，$x=\text{上限}\Rightarrow u=?$）；③ 全部換成 $u$ 後直接算答案！其中第 (2) 小題外面多了一個 $x$ 無法被 $du$ 吃掉，就把 $u=x+1$ 反解成 $x=u-1$ 一起換掉！<br>
+    <strong>(1)</strong> 令 $u=x^2+9$，則 $du=2x\,dx\implies x\,dx=\dfrac{1}{2}du$。<br>
+    轉換上下限：$x=0\Rightarrow u=9$；$x=4\Rightarrow u=16+9=25$。
+    $$\int_0^4 x\sqrt{x^2+9}\,dx = \int_9^{25}\frac{1}{2}u^{1/2}\,du = \frac{1}{2}\left[\frac{2}{3}u^{3/2}\right]_9^{25} = \frac{1}{3}\left(25^{3/2}-9^{3/2}\right) = \frac{1}{3}(125-27) = \frac{98}{3}.$$
+    <strong>(2)</strong> 令 $u=x+1$，則 $x=u-1$ 且 $du=dx$。<br>
+    轉換上下限：$x=0\Rightarrow u=1$；$x=3\Rightarrow u=4$。
+    $$\begin{aligned}
+    \int_0^3 x\sqrt{x+1}\,dx &= \int_1^4 (u-1)\sqrt{u}\,du = \int_1^4 \left(u^{3/2}-u^{1/2}\right)\,du\\
+    &= \left[\frac{2}{5}u^{5/2}-\frac{2}{3}u^{3/2}\right]_1^4 = \left(\frac{2}{5}\cdot 32-\frac{2}{3}\cdot 8\right)-\left(\frac{2}{5}-\frac{2}{3}\right)\\
+    &= \frac{64-2}{5}-\frac{16-2}{3} = \frac{62}{5}-\frac{14}{3} = \frac{186-70}{15} = \frac{116}{15}.
+    \end{aligned}$$
+    <strong>(3)</strong> 觀察分母裡面的 $u=x^2+2x+2$，微分得 $du=(2x+2)\,dx=2(x+1)\,dx$，剛好是分子的 $2$ 倍！故 $(x+1)\,dx=\dfrac{1}{2}du$。<br>
+    轉換上下限：$x=0\Rightarrow u=2$；$x=2\Rightarrow u=4+4+2=10$。
+    $$\int_0^2 \frac{x+1}{(x^2+2x+2)^2}\,dx = \int_2^{10}\frac{1}{2}u^{-2}\,du = \frac{1}{2}\left[-\frac{1}{u}\right]_2^{10} = \frac{1}{2}\left(-\frac{1}{10}+\frac{1}{2}\right) = \frac{1}{2}\cdot\frac{4}{10} = \frac{1}{5}.$$
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（代換積分法篇）</span>
+  <ul>
+    <li><strong>不定積分忘記把 $u$ 換回 $x$。</strong>題目變數是 $x$，最後答案若停在 $\dfrac{u^6}{18}+C$ 是未完成的！務必把 $u=3x-2$ 代回去。</li>
+    <li><strong>定積分換了變數 $u$，卻忘了換上下限！</strong>例如把 $\displaystyle\int_0^4 x\sqrt{x^2+9}\,dx$ 誤寫成 $\dfrac{1}{2}\displaystyle\int_0^4 u^{1/2}\,du$——大錯特錯！$0$ 和 $4$ 是 $x$ 的範圍，換成 $u$ 時上下限必須同步改成 $9$ 和 $25$！</li>
+    <li><strong>常數倍率乘除搞反。</strong>當 $u=3x-2$ 時，$du=3\,dx$，所以 $dx=\dfrac{1}{3}du$（是<strong>除以 $3$</strong>，不是乘以 $3$！）。不確定時，永遠把求出的反導數微分一次驗算！</li>
+  </ul>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　超越函數積分與分部積分法初探（銜接大學微積分）</span>
+  <p>前面我們曾留下一個懸念：冪次公式 $\displaystyle\int x^r\,dx=\dfrac{x^{r+1}}{r+1}+C$ 為什麼唯獨漏掉 $r=-1$（即 $\displaystyle\int\frac{1}{x}\,dx$）？</p>
+  <p>在大學微積分（與舊課綱數甲延伸）中，學到自然對數函數 $\ln x$（以 $e\approx 2.71828$ 為底的對數）、指數函數 $e^x$ 與三角函數 $\sin x, \cos x$ 的微分後，這塊最後的拼圖立刻補齊：</p>
+  <ul>
+    <li>$\displaystyle\int\frac{1}{x}\,dx = \ln|x| + C$（因 $(\ln|x|)'=\dfrac{1}{x}$，$x\ne 0$）。</li>
+    <li>$\displaystyle\int e^x\,dx = e^x + C$；　$\displaystyle\int \sin x\,dx = -\cos x + C$；　$\displaystyle\int \cos x\,dx = \sin x + C$。</li>
+  </ul>
+  <p>此外，代換積分法是「連鎖律」的逆運算；那「<strong>乘積律</strong>」的逆運算又是誰呢？把乘積律 $(uv)'=u'v+uv'$ 兩邊積分並移項，就得到著名的<strong>分部積分法（Integration by Parts）</strong>：</p>
+  $$\int u\,v'\,dx = u\,v - \int v\,u'\,dx\qquad\text{（簡記為 }\int u\,dv = uv - \int v\,du\text{）}.$$
+  <p><strong>實戰例題：</strong>(1) 計算 $\displaystyle\int_1^e \frac{1}{x}\,dx$ 與 $\displaystyle\int_0^{\pi/2}\cos x\,dx$；(2) 利用分部積分法求 $\displaystyle\int x e^x\,dx$。</p>
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>(1) 直接套用超越函數的反導數與微積分基本定理；(2) $x e^x$ 是「多項式 $\times$ 指數函數」，選 $u=x$（微分一次就變常數 $1$、次數降下來了！）與 $dv=e^x\,dx$（積分還是 $e^x$）。<br>
+    <strong>(1)</strong>
+    $$\int_1^e \frac{1}{x}\,dx = \bigl[\ln|x|\bigr]_1^e = \ln e - \ln 1 = 1 - 0 = 1.$$
+    $$\int_0^{\pi/2}\cos x\,dx = \bigl[\sin x\bigr]_0^{\pi/2} = \sin\frac{\pi}{2}-\sin 0 = 1-0 = 1.$$
+    <strong>(2)</strong> 令 $u=x$、$dv=e^x\,dx$，則 $du=dx$、$v=e^x$。套用分部積分公式：
+    $$\int x e^x\,dx = x e^x - \int e^x\,dx = x e^x - e^x + C = (x-1)e^x + C.$$
+    （微分驗算：$\bigl[(x-1)e^x\bigr]' = 1\cdot e^x + (x-1)e^x = x e^x$ ✔）
+  </div></details>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、隨堂練習</h2>
+<ol class="practice">
+  <li>設 $f(x)=2x+1$，將區間 $[0,3]$ 平分為 $3$ 等分，求此分割的下和 $L_3$ 與上和 $U_3$。<div class="answer-space"></div></li>
+  <li>不套用代數積分公式，利用幾何面積直接計算 $\displaystyle\int_{-2}^{2}\bigl(3+\sqrt{4-x^2}\bigr)\,dx$。<div class="answer-space"></div></li>
+  <li>已知 $\displaystyle\int_0^4 f(x)\,dx=10$、$\displaystyle\int_2^4 f(x)\,dx=3$，求 $\displaystyle\int_0^2 \bigl[3f(x)-2\bigr]\,dx$。<div class="answer-space"></div></li>
+  <li>求下列不定積分：<br>(1) $\displaystyle\int (5x^4-3x^2+4)\,dx$　　(2) $\displaystyle\int \frac{x^2+3}{\sqrt{x}}\,dx$（$x \gt  0$）<div class="answer-space"></div></li>
+  <li>已知 $f'(x)=4x^3-2x$ 且 $f(1)=5$，求函數 $f(x)$。<div class="answer-space"></div></li>
+  <li>計算下列定積分：<br>(1) $\displaystyle\int_0^2 (3x^2-2x+1)\,dx$　　(2) $\displaystyle\int_{-2}^{2}(x^7-5x^3+3x^2)\,dx$<div class="answer-space"></div></li>
+  <li>設 $F(x)=\displaystyle\int_1^{x^3}(t^2+1)\,dt$，求 $F'(x)$ 與 $F'(1)$。<div class="answer-space"></div></li>
+  <li>利用代換積分法計算 $\displaystyle\int_0^1 x(x^2+1)^3\,dx$。<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案</summary><div>
+  1. 寬度 $\Delta x=1$，分割點 $0,1,2,3$，$f$ 遞增，函數值為 $1,3,5,7$。<br>
+  　下和 $L_3=1\cdot(1+3+5)=9$；上和 $U_3=1\cdot(3+5+7)=15$。<br>
+  2. 拆成矩形（寬 $4$、高 $3$，面積 $12$）與半徑 $2$ 的上半圓（面積 $\dfrac12\pi\cdot 2^2=2\pi$），故為 $12+2\pi$。<br>
+  3. 由區間可加性 $\displaystyle\int_0^2 f(x)\,dx=10-3=7$；又 $\displaystyle\int_0^2 2\,dx=4$，故原式 $=3(7)-4=17$。<br>
+  4. (1) $x^5-x^3+4x+C$；<br>
+  　(2) 改寫為 $\displaystyle\int(x^{3/2}+3x^{-1/2})\,dx=\frac{2}{5}x^{5/2}+6x^{1/2}+C=\frac{2}{5}x^2\sqrt{x}+6\sqrt{x}+C$。<br>
+  5. $f(x)=x^4-x^2+C$；代入 $f(1)=1-1+C=5\implies C=5$，故 $f(x)=x^4-x^2+5$。<br>
+  6. (1) $\bigl[x^3-x^2+x\bigr]_0^2=(8-4+2)-0=6$；<br>
+  　(2) 對稱區間 $[-2,2]$ 上 $x^7$、$-5x^3$ 為奇函數積分得 $0$，原式 $=2\displaystyle\int_0^2 3x^2\,dx=2\bigl[x^3\bigr]_0^2=16$。<br>
+  7. 由第一基本定理與連鎖律：$F'(x)=\bigl((x^3)^2+1\bigr)\cdot(x^3)'=3x^2(x^6+1)=3x^8+3x^2$；$F'(1)=3+3=6$。<br>
+  8. 令 $u=x^2+1$，$du=2x\,dx\implies x\,dx=\dfrac12 du$；$x=0\Rightarrow u=1$，$x=1\Rightarrow u=2$。<br>
+  　原式 $=\dfrac12\displaystyle\int_1^2 u^3\,du=\frac12\left[\frac{u^4}{4}\right]_1^2=\frac{1}{8}(16-1)=\frac{15}{8}$。
+</div></details>
+
+<!-- ===================== 八 ===================== -->
+<h2>八、課後習題</h2>
+<p><strong>基礎題</strong></p>
+<ol class="practice">
+  <li>求不定積分 $\displaystyle\int (x+2)(3x-1)\,dx$。</li>
+  <li>計算定積分 $\displaystyle\int_1^4 \left(2\sqrt{x}-\frac{3}{x^2}\right)\,dx$。</li>
+  <li>計算定積分 $\displaystyle\int_{-1}^{2}(x^3-3x^2+2)\,dx$。</li>
+  <li>已知曲線 $y=f(x)$ 上任一點的切線斜率為 $6x^2-6x+2$，且曲線通過點 $(1,4)$，求函數 $f(x)$。</li>
+  <li>計算定積分 $\displaystyle\int_{-2}^{3}|x-1|\,dx$。</li>
+</ol>
+<p><strong>進階題</strong></p>
+<ol class="practice" start="6">
+  <li>求曲線 $y=x^2-2x-3$ 與 $x$ 軸、直線 $x=0$、$x=4$ 所圍區域的總面積。</li>
+  <li>設多項式 $f(x)$ 滿足 $f(x)=4x^3-2x+\displaystyle\int_0^2 f(t)\,dt$，求 $f(x)$。</li>
+  <li>利用代換積分法計算下列定積分：<br>(1) $\displaystyle\int_0^2 (2x-1)^4\,dx$　　(2) $\displaystyle\int_1^5 \frac{x}{\sqrt{2x-1}}\,dx$</li>
+  <li>設 $G(x)=\displaystyle\int_1^x (t^2-4t+3)\,dt$，求 $G(x)$ 的相對極大值與相對極小值。</li>
+</ol>
+<p><strong>挑戰題</strong></p>
+<ol class="practice" start="10">
+  <li>利用黎曼和與定積分的關係，求極限 $\displaystyle\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}\sqrt{1+\frac{3k}{n}}$。</li>
+  <li>求極限 $\displaystyle\lim_{x\to 1}\frac{1}{x^2-1}\int_1^{x^2}(t^3+2t)\,dt$。</li>
+  <li>設連續函數 $f(x)$ 對所有實數 $x$ 皆滿足 $f(x)+f(2-x)=6$，求定積分 $\displaystyle\int_0^2 f(x)\,dx$。（提示：做變數變換 $u=2-x$。）</li>
+</ol>
+<details><summary>課後習題答案</summary><div>
+  1. 先展開成 $3x^2+5x-2$，積分得 $x^3+\dfrac{5}{2}x^2-2x+C$。<br>
+  2. 改寫成 $2x^{1/2}-3x^{-2}$，反導數為 $\dfrac{4}{3}x^{3/2}+\dfrac{3}{x}$：<br>
+  　$\left(\dfrac{4}{3}\cdot 8+\dfrac{3}{4}\right)-\left(\dfrac{4}{3}+3\right)=\dfrac{28}{3}-\dfrac{9}{4}=\dfrac{112-27}{12}=\dfrac{85}{12}$。<br>
+  3. $\left[\dfrac{x^4}{4}-x^3+2x\right]_{-1}^{2}=(4-8+4)-\left(\dfrac{1}{4}+1-2\right)=0-\left(-\dfrac{3}{4}\right)=\dfrac{3}{4}$。<br>
+  4. $f(x)=\displaystyle\int(6x^2-6x+2)\,dx=2x^3-3x^2+2x+C$；由 $f(1)=2-3+2+C=4$ 得 $C=3$，故 $f(x)=2x^3-3x^2+2x+3$。<br>
+  5. 在 $x=1$ 拆開（亦可用兩個三角形面積相加）：<br>
+  　$\displaystyle\int_{-2}^{1}(1-x)\,dx+\int_1^3(x-1)\,dx=\frac{3\times 3}{2}+\frac{2\times 2}{2}=\frac{9}{2}+2=\frac{13}{2}$。<br>
+  6. 分解 $x^2-2x-3=(x-3)(x+1)$，在 $[0,4]$ 內與 $x$ 軸交於 $x=3$。<br>
+  　$[0,3]$ 上 $y\le 0$，面積 $A_1=-\displaystyle\int_0^3(x^2-2x-3)\,dx=-\left[\frac{x^3}{3}-x^2-3x\right]_0^3=-(9-9-9)=9$；<br>
+  　$[3,4]$ 上 $y\ge 0$，面積 $A_2=\displaystyle\int_3^4(x^2-2x-3)\,dx=\left(\frac{64}{3}-16-12\right)-(-9)=\frac{7}{3}$。<br>
+  　總面積 $=9+\dfrac{7}{3}=\dfrac{34}{3}$。<br>
+  7. 設常數 $k=\displaystyle\int_0^2 f(t)\,dt$，則 $f(x)=4x^3-2x+k$。代回得 $k=\displaystyle\int_0^2(4t^3-2t+k)\,dt=\bigl[t^4-t^2+kt\bigr]_0^2=12+2k\implies k=-12$。<br>
+  　故 $f(x)=4x^3-2x-12$。<br>
+  8. (1) 令 $u=2x-1$，$dx=\dfrac12 du$；$x=0\Rightarrow u=-1$，$x=2\Rightarrow u=3$。<br>
+  　原式 $=\dfrac12\displaystyle\int_{-1}^{3}u^4\,du=\frac{1}{10}\bigl(3^5-(-1)^5\bigr)=\frac{244}{10}=\frac{122}{5}$。<br>
+  　(2) 令 $u=2x-1$，則 $x=\dfrac{u+1}{2}$、$dx=\dfrac{1}{2}du$；$x=1\Rightarrow u=1$，$x=5\Rightarrow u=9$。<br>
+  　原式 $=\dfrac{1}{4}\displaystyle\int_1^9(u+1)u^{-1/2}\,du=\frac{1}{4}\int_1^9(u^{1/2}+u^{-1/2})\,du=\frac{1}{4}\left[\frac{2}{3}u^{3/2}+2u^{1/2}\right]_1^9=\frac{1}{4}\left[(18+6)-\left(\frac{2}{3}+2\right)\right]=\frac{1}{4}\cdot\frac{64}{3}=\frac{16}{3}$。<br>
+  9. $G'(x)=x^2-4x+3=(x-1)(x-3)$；$G'$ 在 $x=1$ 由正變負、在 $x=3$ 由負變正。<br>
+  　相對極大值 $G(1)=\displaystyle\int_1^1\cdots=0$；相對極小值 $G(3)=\left[\dfrac{t^3}{3}-2t^2+3t\right]_1^3=(9-18+9)-\left(\dfrac{1}{3}-2+3\right)=-\dfrac{4}{3}$。<br>
+  10. 轉為定積分 $\displaystyle\int_0^1\sqrt{1+3x}\,dx$。令 $u=1+3x$，$dx=\dfrac13 du$，$u$ 由 $1$ 變到 $4$：<br>
+  　原式 $=\dfrac{1}{3}\displaystyle\int_1^4 u^{1/2}\,du=\frac{1}{3}\left[\frac{2}{3}u^{3/2}\right]_1^4=\frac{2}{9}(8-1)=\frac{14}{9}$。<br>
+  11. 令 $H(u)=\displaystyle\int_1^u(t^3+2t)\,dt$，則 $H(1)=0$ 且 $H'(u)=u^3+2u$。令 $u=x^2$，當 $x\to 1$ 時 $u\to 1$：<br>
+  　原式 $=\displaystyle\lim_{u\to 1}\frac{H(u)-H(1)}{u-1}=H'(1)=1^3+2(1)=3$。<br>
+  12. 令 $I=\displaystyle\int_0^2 f(x)\,dx$。作變數變換 $u=2-x$，則 $du=-dx$，上下限由 $0\to 2$ 變為 $2\to 0$：<br>
+  　$I=\displaystyle\int_2^0 f(2-u)\,(-du)=\int_0^2 f(2-u)\,du=\int_0^2 f(2-x)\,dx$。<br>
+  　將兩式相加：$2I=\displaystyle\int_0^2\bigl[f(x)+f(2-x)\bigr]\,dx=\int_0^2 6\,dx=12\implies I=6$。
+</div></details>
+
+<!-- ===================== 九 ===================== -->
+<h2>九、重點整理</h2>
+<div class="box tip">
+  <table>
+    <tr><th>核心主題</th><th>關鍵公式／性質</th><th>提醒與口訣</th></tr>
+    <tr><td>黎曼和與定積分</td><td>$\displaystyle\int_a^b f(x)\,dx=\lim_{n\to\infty}\sum_{k=1}^{n}f(c_k)\Delta x_k$</td><td>化曲為直、上下和夾擠；$\dfrac{1}{n}\sum f\!\left(\dfrac{k}{n}\right)\to\displaystyle\int_0^1 f(x)\,dx$</td></tr>
+    <tr><td>幾何意義與對稱性</td><td>有號面積 $=(\text{上面積})-(\text{下面積})$<br>奇函數 $[-a,a]$ 積分為 $0$；偶函數為 $2\displaystyle\int_0^a$</td><td>求「總面積」時，$x$ 軸下方要分段加負號；看到對稱區間先查奇偶！</td></tr>
+    <tr><td>定積分性質</td><td>$\displaystyle\int_a^a=0$、$\displaystyle\int_b^a=-\int_a^b$、$\displaystyle\int_a^b=\int_a^c+\int_c^b$</td><td>線性可拆可提常數；上下限為常數時，定積分本身是一個實數</td></tr>
+    <tr><td>不定積分</td><td>$\displaystyle\int x^r\,dx=\frac{x^{r+1}}{r+1}+C$（$r\ne -1$）</td><td>次方加 $1$ 除以新次方；必加 $+C$；先展開拆項再積；算完微分驗算</td></tr>
+    <tr><td>微積分基本定理（一）</td><td>$\displaystyle\frac{d}{dx}\int_a^{g(x)} f(t)\,dt = f\bigl(g(x)\bigr)\cdot g'(x)$</td><td>面積累積函數的導數就是高度；上限非 $x$ 時別忘連鎖律</td></tr>
+    <tr><td>微積分基本定理（二）</td><td>$\displaystyle\int_a^b f(x)\,dx=\bigl[F(x)\bigr]_a^b=F(b)-F(a)$</td><td>找最簡反導數，代入「上限減下限」；$C$ 自動消去</td></tr>
+    <tr><td>代換積分法</td><td>$\displaystyle\int_a^b f(g(x))g'(x)\,dx=\int_{g(a)}^{g(b)} f(u)\,du$</td><td>連鎖律的逆運算；不定積分要換回 $x$，定積分要同步換上下限</td></tr>
+  </table>
+  <p>這一課我們從黎曼和出發，透過微積分基本定理將「累積面積」與「反導數」合而為一，並練熟了多項式、分段絕對值與代換積分等計算武器。下一課〈<strong>積分的應用</strong>〉將把這些工具真正帶進幾何與物理世界，用來計算<strong>兩曲線之間所圍的面積</strong>、<strong>立體旋轉體的體積</strong>，以及物體運動的<strong>位移與總路程</strong>！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_9_微分的應用.html">← 上一課：微分的應用</a>
+  <a href="lesson_11_積分的應用.html">下一課：積分的應用 →</a>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中二年級（數A）｜第 1 課 三角函數與單位圓</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">高中二年級（數A）</a> › 第 1 課</nav>
+
+<header class="lesson">
+  <div class="tag">高中二年級（數A）・第 1 課</div>
+  <h1>三角函數與單位圓</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>理解「廣義角」：角可以超過 $360^\circ$，也可以是負的；會找同界角並判斷角所在的象限。</li>
+    <li>會用「終邊上一點的坐標」定義任意角的六個三角函數，並熟悉單位圓上 $P(\cos\theta,\sin\theta)$ 的意義。</li>
+    <li>會判斷三角函數在各象限的正負，並運用平方關係、商數關係求值。</li>
+    <li>會把任意角的三角函數化成銳角的三角函數（負角、$180^\circ\pm\theta$、$90^\circ\pm\theta$ 的公式）。</li>
+    <li>認識弧度量，會做度與弧度的換算，並計算扇形的弧長與面積。</li>
+    <li>會畫 $y=\sin x$、$y=\cos x$、$y=\tan x$ 的圖形，說明定義域、值域、週期與漸近線；會分析 $y=a\sin(bx+c)+d$ 的振幅、週期、相位與上下平移，並用來描述週期現象。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li>高一第 17 課<a href="../senior_grade1/lesson_17_三角比.html">「三角比」</a>：直角三角形中，銳角 $\theta$ 的
+      $\sin\theta=\dfrac{\text{對邊}}{\text{斜邊}}$、$\cos\theta=\dfrac{\text{鄰邊}}{\text{斜邊}}$、$\tan\theta=\dfrac{\text{對邊}}{\text{鄰邊}}$。</li>
+    <li>特殊角的三角比：$\sin30^\circ=\tfrac12$、$\cos30^\circ=\tfrac{\sqrt3}{2}$、$\tan30^\circ=\tfrac{\sqrt3}{3}$；$\sin45^\circ=\cos45^\circ=\tfrac{\sqrt2}{2}$、$\tan45^\circ=1$；$\sin60^\circ=\tfrac{\sqrt3}{2}$、$\cos60^\circ=\tfrac12$、$\tan60^\circ=\sqrt3$。</li>
+    <li>平方關係 $\sin^2\theta+\cos^2\theta=1$、商數關係 $\tan\theta=\dfrac{\sin\theta}{\cos\theta}$、餘角關係 $\sin(90^\circ-\theta)=\cos\theta$。</li>
+    <li>高一第 4 課「直線方程式」與第 6 課「圓與直線的關係」：坐標平面、兩點距離公式 $\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$、圓 $x^2+y^2=1$。</li>
+    <li>圓周長 $2\pi r$、圓面積 $\pi r^2$。</li>
+  </ul>
+</div>
+
+<h2>引言：為什麼三角比要升級成三角函數？</h2>
+<p>高一學的三角比，是放在<strong>直角三角形</strong>裡定義的，所以角度只能介於 $0^\circ$ 到 $90^\circ$ 之間。可是生活中很多「轉動」的現象，角度根本不會停在 $90^\circ$：摩天輪轉一圈是 $360^\circ$、轉兩圈是 $720^\circ$；時鐘的指針是順時針轉的；引擎、齒輪、交流電、聲波都在一圈又一圈地週期變化。</p>
+<p>要描述這些現象，我們需要兩件事：</p>
+<ol>
+  <li>把「角」推廣成可以描述<strong>任意旋轉量</strong>的「廣義角」（可以大於 $360^\circ$、可以是負的）；</li>
+  <li>把 $\sin$、$\cos$、$\tan$ 的定義從直角三角形「搬到坐標平面上」，讓任何角都有三角函數值。</li>
+</ol>
+<p>搬到坐標平面之後，最好用的工具就是<strong>單位圓</strong>（半徑 1 的圓）：角 $\theta$ 的終邊與單位圓的交點正好是 $(\cos\theta,\sin\theta)$。這個想法是後面所有三角內容（正餘弦定理、和角公式、三角函數圖形、向量、複數）的基礎，所以這一課務必學紮實。</p>
+<p>這一課的路線是：先學「角可以怎麼轉」（一），再學「任意角的三角函數怎麼算」（二、三），接著學「任意角化成銳角」與「週期、對稱」（四），然後學「弧度」（五）與扇形（六），最後把三角函數畫成圖形、用來描述週期現象（七～九）。每一節都會從一個具體的問題出發，先講為什麼需要這個概念，再用推導與例題說明。</p>
+
+<h2>一、廣義角與同界角</h2>
+<p><strong>白話先講：</strong>角就是「一條線繞著一個點轉了多少、往哪個方向轉」。以前我們只考慮「0 度到 360 度」之間的角，但轉動不會在一圈停下來，所以要把角的範圍擴大。</p>
+<p>先想一個問題：摩天輪的車廂從最右邊出發，逆時針轉了一圈又四分之一圈，它轉了幾度？答案是 $360^\circ+90^\circ=450^\circ$。如果它反方向（順時針）轉了四分之一圈呢？為了區分方向，我們把它記為 $-90^\circ$。這就是「廣義角」的想法：角是<strong>一條射線繞著端點旋轉的量</strong>，同時記錄「轉多少」與「往哪轉」。</p>
+
+<div class="box def">
+  <span class="label">定義　有向角、標準位置角、廣義角</span>
+  <ul>
+    <li>一條射線從<strong>始邊</strong>繞端點旋轉到<strong>終邊</strong>所形成的角稱為<strong>有向角</strong>。<strong>逆時針</strong>旋轉為<strong>正角</strong>，<strong>順時針</strong>旋轉為<strong>負角</strong>。</li>
+    <li>在坐標平面上，若角的頂點在原點 $O$、始邊在 $x$ 軸正向，稱這個角在<strong>標準位置</strong>。</li>
+    <li>標準位置角的終邊落在第幾象限，就稱它為<strong>第幾象限角</strong>；終邊落在坐標軸上的角（如 $0^\circ,90^\circ,180^\circ,270^\circ$）稱為<strong>象限角</strong>，不屬於任何象限。</li>
+  </ul>
+</div>
+
+<div class="box def">
+  <span class="label">定義　同界角</span>
+  在標準位置時，終邊相同的角稱為<strong>同界角</strong>。因為多轉（或少轉）整數圈，終邊位置不變，所以
+  $$\theta \text{ 的同界角} = \theta + 360^\circ\times k,\quad k \text{ 為整數}.$$
+  例如 $30^\circ$、$390^\circ$、$750^\circ$、$-330^\circ$ 互為同界角。<strong>白話：同界角就是「轉了整數圈以後，回到同一個位置」的角。</strong>
+</div>
+
+<figure>
+<svg width="460" height="250" viewBox="0 0 460 250" role="img" aria-label="同一條終邊：30度、390度、750度、負330度都指向同一個方向">
+  <circle cx="150" cy="125" r="100" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+  <line x1="150" y1="125" x2="250" y2="125" stroke="#888888" stroke-dasharray="4,3"/>
+  <line x1="150" y1="125" x2="236.6" y2="75" stroke="#2f5d8a" stroke-width="2.5"/>
+  <circle cx="236.6" cy="75" r="4" fill="#2f5d8a"/>
+  <path d="M190,125 A40,40 0 0 0 184.64,105" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <text x="196" y="118" font-size="13" fill="#c0392b">30°</text>
+  <text x="244" y="68" font-size="13" fill="#2f5d8a">終邊</text>
+  <text x="136" y="142" font-size="13" fill="#1f2933">O</text>
+  <text x="262" y="50" font-size="14" fill="#1f2933">同界角（終邊相同）：</text>
+  <text x="272" y="88" font-size="13" fill="#1f2933">30°</text>
+  <text x="272" y="112" font-size="13" fill="#1f2933">390° = 30° + 360°×1</text>
+  <text x="272" y="136" font-size="13" fill="#1f2933">750° = 30° + 360°×2</text>
+  <text x="272" y="160" font-size="13" fill="#1f2933">−330° = 30° − 360°×1</text>
+  <text x="272" y="184" font-size="13" fill="#c0392b">210° 不在此列（差 180°）</text>
+</svg>
+<figcaption>圖一：$30^\circ$、$390^\circ$、$750^\circ$、$-330^\circ$ 的終邊都是同一條射線，所以它們互為同界角；$210^\circ$ 的終邊在相反方向，不是同界角。</figcaption>
+</figure>
+
+<div class="box why">
+  <span class="label">為什麼　怎麼快速找同界角？</span>
+  找「最小正同界角」就是把角加上或減去 $360^\circ$ 的整數倍，讓它落在 $0^\circ\le\theta\lt360^\circ$。做法和「除以 360 取餘數」一樣：
+  <ul>
+    <li>$1234^\circ$：$1234=360\times3+154$，所以最小正同界角是 $154^\circ$。</li>
+    <li>負角先加上夠多圈：$-1000^\circ+360^\circ\times3=80^\circ$。</li>
+  </ul>
+  因為同界角的終邊完全相同，所以之後定義的三角函數值也會完全相同——這就是三角函數「每 $360^\circ$ 重複一次」（週期性）的根源。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基本）</span>
+  求 $-1000^\circ$ 的最小正同界角，並判斷 $-1000^\circ$ 是第幾象限角。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到負角，先想到「加上 $360^\circ$ 的整數倍，讓它變成 $0^\circ\sim360^\circ$」。<br>
+    <strong>步驟 1：</strong>$-1000^\circ+360^\circ\times2=-280^\circ$，還是負的，所以再加一圈。<br>
+    <strong>步驟 2：</strong>$-1000^\circ+360^\circ\times3=80^\circ$，落在 $0^\circ\sim360^\circ$ 之間，所以最小正同界角是 $80^\circ$。<br>
+    <strong>步驟 3：</strong>因為 $0^\circ\lt80^\circ\lt90^\circ$，終邊在第一象限，所以 $-1000^\circ$ 是<strong>第一象限角</strong>。<br>
+    <strong>檢查：</strong>$-1000^\circ$ 與 $80^\circ$ 相差 $1080^\circ=3\times360^\circ$，確實是整數圈，終邊相同。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（基本）</span>
+  求 $1234^\circ$ 介於 $-360^\circ$ 與 $0^\circ$ 之間的同界角，並判斷其象限。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先求最小正同界角，再把它往負的方向平移一圈。<br>
+    <strong>步驟 1：</strong>$1234^\circ-360^\circ\times3=154^\circ$（$360\times3=1080$，$1234-1080=154$）。<br>
+    <strong>步驟 2：</strong>要落在 $-360^\circ\sim0^\circ$，再減一圈：$154^\circ-360^\circ=-206^\circ$。<br>
+    <strong>步驟 3：</strong>$154^\circ$ 在 $90^\circ$ 與 $180^\circ$ 之間，所以是<strong>第二象限角</strong>；答案 $-206^\circ$。<br>
+    <strong>檢查：</strong>$-206^\circ$ 順時針轉 $206^\circ$，超過 $180^\circ$ 又多 $26^\circ$，終邊確實在第二象限。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（逆向）</span>
+  已知 $\theta=60^\circ$。求所有與 $60^\circ$ 同界、且落在 $-720^\circ\le\alpha\le720^\circ$ 之間的角 $\alpha$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法（逆向）：</strong>題目反過來問：已知終邊，找出所有可能的角。同界角的通式是 $\alpha=60^\circ+360^\circ k$，所以只要找哪些整數 $k$ 讓 $\alpha$ 落在範圍內。<br>
+    <strong>步驟 1：</strong>$k=-2$：$60^\circ-720^\circ=-660^\circ$，在範圍內。<br>
+    <strong>步驟 2：</strong>$k=-1$：$60^\circ-360^\circ=-300^\circ$，在範圍內。<br>
+    <strong>步驟 3：</strong>$k=0$：$60^\circ$，在範圍內。<br>
+    <strong>步驟 4：</strong>$k=1$：$60^\circ+360^\circ=420^\circ$，在範圍內；$k=2$ 得 $780^\circ$，超出 $720^\circ$，停止；$k=-3$ 得 $-1020^\circ$，也超出。<br>
+    <strong>答：</strong>$-660^\circ,\ -300^\circ,\ 60^\circ,\ 420^\circ$。<br>
+    <strong>檢查：</strong>相鄰兩個答案都相差 $360^\circ$，符合同界角的定義。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（應用）</span>
+  一座摩天輪的車廂從最右邊（$0^\circ$ 的位置）出發，逆時針轉了 $1000^\circ$ 後停住。車廂停在第幾象限？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>轉的角度很大，但摩天輪每轉 $360^\circ$ 就回到原來的位置，所以只要看 $1000^\circ$ 相當於「多少圈加上剩下多少度」。<br>
+    <strong>步驟 1：</strong>$1000\div360$ 的商是 $2$，餘數是 $1000-720=280$。也就是說轉了 2 圈又 $280^\circ$。<br>
+    <strong>步驟 2：</strong>前 2 圈回到原位，所以停住的位置等同於轉了 $280^\circ$。<br>
+    <strong>步驟 3：</strong>$280^\circ$ 介於 $270^\circ$ 與 $360^\circ$ 之間，在第四象限。<br>
+    <strong>答：</strong>第四象限。<br>
+    <strong>檢查：</strong>$280^\circ$ 與 $1000^\circ$ 相差 $720^\circ$，正好是 2 圈，所以它們是同界角。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（易錯）</span>
+  有同學說「$30^\circ$ 與 $210^\circ$ 是同界角，因為它們的終邊在同一條直線上」。這個說法對嗎？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>同界角要求「終邊相同」，也就是差一定是 $360^\circ$ 的整數倍，不是 $180^\circ$ 的倍數。<br>
+    <strong>步驟 1：</strong>$210^\circ-30^\circ=180^\circ$，不是 $360^\circ$ 的整數倍（$180$ 不能寫成 $360k$，$k$ 為整數）。<br>
+    <strong>步驟 2：</strong>$30^\circ$ 在第一象限，$210^\circ$ 在第三象限，兩條射線方向正好相反。<br>
+    <strong>結論：</strong>這個說法<strong>錯誤</strong>。同一條「直線」會有兩個方向，所以終邊不同。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（進階）</span>
+  若 $\theta$ 是第二象限角，則 $\dfrac{\theta}{2}$ 可能是第幾象限角？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到「第二象限角」，不能只寫 $90^\circ\lt\theta\lt180^\circ$，因為還有它所有的同界角！正確寫法是
+    $$90^\circ+360^\circ k\lt\theta\lt180^\circ+360^\circ k\quad(k\text{ 為整數}).$$
+    <strong>步驟 1：</strong>全部除以 2：$45^\circ+180^\circ k\lt\dfrac{\theta}{2}\lt90^\circ+180^\circ k$。<br>
+    <strong>步驟 2：</strong>$k$ 為偶數（如 $k=0$）：$45^\circ\lt\dfrac\theta2\lt90^\circ$，第一象限；<br>
+    <strong>步驟 3：</strong>$k$ 為奇數（如 $k=1$）：$225^\circ\lt\dfrac\theta2\lt270^\circ$，第三象限。<br>
+    <strong>答：</strong>$\dfrac\theta2$ 是<strong>第一或第三象限角</strong>。
+  </div></details>
+</div>
+
+<div class="box tip">
+  <span class="label">📝 本節小結</span>
+  <ul>
+    <li>角可以是任意實數：逆時針為正、順時針為負，超過一圈也照算。</li>
+    <li>同界角是「差 $360^\circ$ 的整數倍」的角，終邊相同。找最小正同界角就是「除以 360 取餘數」。</li>
+    <li>寫象限時，要想到所有同界角：$90^\circ+360^\circ k\lt\theta\lt180^\circ+360^\circ k$ 才是完整的範圍。</li>
+  </ul>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ul>
+    <li><strong>把差 $180^\circ$ 的角當成同界角。</strong>例如 $30^\circ$ 與 $210^\circ$。錯在：同界角的差必須是 $360^\circ$ 的整數倍。</li>
+    <li><strong>負角只加一圈就停。</strong>例如 $-1000^\circ$ 加一圈得 $-640^\circ$，仍是負的。正確做法是一直加到落在 $0^\circ\sim360^\circ$ 之間。</li>
+    <li><strong>把同界角寫成 $\theta+180^\circ k$。</strong>正確的通式是 $\theta+360^\circ k$（或 $\theta+2k\pi$）。</li>
+  </ul>
+</div>
+
+<h2>二、任意角的三角函數（坐標定義）</h2>
+<p>銳角的三角比用「對邊、鄰邊、斜邊」定義。現在角可能是 $150^\circ$、$-200^\circ$，根本畫不出直角三角形。怎麼辦？我們觀察：把銳角 $\theta$ 放在標準位置，在終邊上取一點 $P(x,y)$，令 $r=\overline{OP}$，從 $P$ 作 $x$ 軸的垂線，就得到一個直角三角形，其中<strong>鄰邊 $=x$、對邊 $=y$、斜邊 $=r$</strong>。於是 $\sin\theta=\dfrac yr$、$\cos\theta=\dfrac xr$、$\tan\theta=\dfrac yx$。</p>
+<p>這個寫法只用到「終邊上一點的坐標」，完全不需要三角形！所以我們就用它來定義任意角的三角函數，而 $x$、$y$ 的正負號會自動告訴我們方向。</p>
+
+<figure>
+<svg width="420" height="260" viewBox="0 0 420 260" role="img" aria-label="標準位置角 θ 的終邊通過第二象限的點 P(−3,4)，OP 長為 5">
+  <line x1="20" y1="160" x2="400" y2="160" stroke="#1f2933" stroke-width="1.5"/>
+  <polygon points="400,160 390,155 390,165" fill="#1f2933"/>
+  <line x1="200" y1="250" x2="200" y2="15" stroke="#1f2933" stroke-width="1.5"/>
+  <polygon points="200,15 195,25 205,25" fill="#1f2933"/>
+  <text x="405" y="178" font-size="14" fill="#1f2933">x</text>
+  <text x="208" y="20" font-size="14" fill="#1f2933">y</text>
+  <text x="186" y="176" font-size="13" fill="#1f2933">O</text>
+  <!-- 單位 30px：P(-3,4) -> (110,40) -->
+  <line x1="200" y1="160" x2="110" y2="40" stroke="#2f5d8a" stroke-width="2.5"/>
+  <line x1="110" y1="40" x2="110" y2="160" stroke="#888" stroke-dasharray="5,4"/>
+  <circle cx="110" cy="40" r="5" fill="#2f5d8a"/>
+  <text x="62" y="36" font-size="14" fill="#2f5d8a">P(−3, 4)</text>
+  <text x="160" y="88" font-size="14" fill="#2f5d8a">r = 5</text>
+  <text x="96" y="178" font-size="13" fill="#1f2933">−3</text>
+  <text x="114" y="108" font-size="13" fill="#888">4</text>
+  <path d="M230,160 A30,30 0 0 0 182,136" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <polygon points="182,136 186,146 192,138" fill="#c0392b"/>
+  <text x="236" y="128" font-size="14" fill="#c0392b">θ</text>
+</svg>
+<figcaption>圖二：終邊過 $P(-3,4)$ 時，$x=-3$（鄰邊，在 $x$ 軸上往左）、$y=4$（對邊，往上）、$r=5$（斜邊，永遠是正的）。</figcaption>
+</figure>
+
+<div class="box def">
+  <span class="label">定義　廣義角的三角函數</span>
+  設 $\theta$ 為標準位置角，$P(x,y)$ 是其終邊上異於原點的任一點，$r=\overline{OP}=\sqrt{x^2+y^2}\gt0$，定義
+  $$\sin\theta=\frac yr,\quad \cos\theta=\frac xr,\quad \tan\theta=\frac yx\ (x\ne0),$$
+  $$\cot\theta=\frac xy\ (y\ne0),\quad \sec\theta=\frac rx\ (x\ne0),\quad \csc\theta=\frac ry\ (y\ne0).$$
+  分別稱為正弦、餘弦、正切、餘切、正割、餘割。<strong>白話：正弦看「高度」$y$，餘弦看「水平位置」$x$，都要除以距離 $r$。</strong>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　這個定義跟取哪一點無關？</span>
+  <strong>步驟 1：</strong>若在同一條終邊上取另一點 $Q(x',y')$，因為 $Q$ 與 $P$ 在同一條從原點出發的射線上，存在正數 $t$ 使 $x'=tx$、$y'=ty$。<br>
+  <strong>步驟 2：</strong>算出 $r'=\sqrt{t^2x^2+t^2y^2}=t\sqrt{x^2+y^2}=tr$（$t\gt0$ 所以可以把 $t$ 提出根號外）。<br>
+  <strong>步驟 3：</strong>代入定義：
+  $$\frac{y'}{r'}=\frac{ty}{tr}=\frac yr,$$
+  其他比值也一樣，$t$ 全部約掉。<br>
+  這和三角比「相似三角形的邊長比相同」是同一件事。另外，當 $\theta$ 是銳角時，這個定義和高一的三角比完全一致，所以它是三角比的「推廣」而不是另起爐灶。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（基本）</span>
+  標準位置角 $\theta$ 的終邊通過點 $P(-3,4)$（如上圖），求 $\theta$ 的六個三角函數值。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到「終邊過某點」，先算出 $r$，再直接套定義。<br>
+    <strong>步驟 1：</strong>$r=\sqrt{(-3)^2+4^2}=\sqrt{25}=5$。<br>
+    <strong>步驟 2：</strong>$\sin\theta=\dfrac yr=\dfrac45$，$\cos\theta=\dfrac xr=-\dfrac35$，$\tan\theta=\dfrac yx=-\dfrac43$。<br>
+    <strong>步驟 3：</strong>倒數的三個：$\cot\theta=\dfrac xy=-\dfrac34$，$\sec\theta=\dfrac rx=-\dfrac53$，$\csc\theta=\dfrac ry=\dfrac54$。<br>
+    <strong>檢查：</strong>$\sin^2\theta+\cos^2\theta=\dfrac{16}{25}+\dfrac9{25}=1$，正確。<br>
+    注意 $r$ 永遠取正，正負號完全由 $x,y$ 決定。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（基本）</span>
+  求 $0^\circ$、$90^\circ$、$180^\circ$、$270^\circ$ 的 $\sin$、$\cos$、$\tan$ 值。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>象限角的終邊在坐標軸上，取終邊上距離原點 1 的點最方便（$r=1$）：<br>
+    <strong>步驟 1：</strong>$0^\circ$：$P(1,0)$；$90^\circ$：$P(0,1)$；$180^\circ$：$P(-1,0)$；$270^\circ$：$P(0,-1)$。<br>
+    <strong>步驟 2：</strong>因為 $r=1$，$\sin\theta=y$、$\cos\theta=x$、$\tan\theta=\dfrac yx$，逐格代入：
+    <table>
+      <tr><th>$\theta$</th><th>$0^\circ$</th><th>$90^\circ$</th><th>$180^\circ$</th><th>$270^\circ$</th></tr>
+      <tr><td>$\sin\theta=y$</td><td>$0$</td><td>$1$</td><td>$0$</td><td>$-1$</td></tr>
+      <tr><td>$\cos\theta=x$</td><td>$1$</td><td>$0$</td><td>$-1$</td><td>$0$</td></tr>
+      <tr><td>$\tan\theta=\frac yx$</td><td>$0$</td><td>不存在</td><td>$0$</td><td>不存在</td></tr>
+    </table>
+    <strong>步驟 3：</strong>$90^\circ$ 與 $270^\circ$ 時 $x=0$，分母為 0，所以 $\tan$ 沒有定義。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（進階）</span>
+  已知 $\theta$ 為第四象限角，且終邊在直線 $y=-2x$ 上，求 $\sin\theta$、$\cos\theta$、$\tan\theta$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>直線 $y=-2x$ 通過第二、四象限，終邊是其中一半射線。題目說第四象限，所以要取 $x\gt0$、$y\lt0$ 的點。<br>
+    <strong>步驟 1：</strong>取 $x=1$ 時 $y=-2$，$P(1,-2)$ 在直線上且在第四象限。<br>
+    <strong>步驟 2：</strong>$r=\sqrt{1+4}=\sqrt5$。<br>
+    <strong>步驟 3：</strong>$\sin\theta=\dfrac{-2}{\sqrt5}=-\dfrac{2\sqrt5}{5}$，$\cos\theta=\dfrac1{\sqrt5}=\dfrac{\sqrt5}{5}$，$\tan\theta=\dfrac{-2}{1}=-2$。<br>
+    <strong>想一想：</strong>若改成第二象限，取 $P(-1,2)$，$\sin$、$\cos$ 都會變號，但 $\tan$ 仍是 $-2$（正切就是終邊的斜率，與取哪一點無關）。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（應用）</span>
+  一座雷達站設在原點。在某一時刻，偵測到目標在坐標 $(-6,8)$（單位：公里）。求雷達與目標的距離，以及目標方向（終邊）的 $\sin\theta$ 與 $\cos\theta$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>雷達站在原點，目標的坐標 $(x,y)$ 就是「相對位置」，而 $r=\sqrt{x^2+y^2}$ 正好是雷達與目標的距離。方向角的三角函數就是 $\dfrac yr$ 與 $\dfrac xr$。<br>
+    <strong>步驟 1：</strong>距離 $r=\sqrt{(-6)^2+8^2}=\sqrt{100}=10$ 公里。<br>
+    <strong>步驟 2：</strong>$\sin\theta=\dfrac{8}{10}=\dfrac45$，$\cos\theta=\dfrac{-6}{10}=-\dfrac35$。<br>
+    <strong>步驟 3：</strong>$\cos\theta\lt0$、$\sin\theta\gt0$，目標在第二象限（西北方向）。<br>
+    <strong>檢查：</strong>$\left(\dfrac45\right)^2+\left(-\dfrac35\right)^2=1$，符合平方關係。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（易錯）</span>
+  已知 $\tan\theta=2$，求 $\sin\theta+\cos\theta$ 的所有可能值。（有同學只寫一個答案。）
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>$\tan\theta=\dfrac yx=2$ 只限制了 $y$ 與 $x$ 的比例，沒有說象限，所以要分兩種情況。<br>
+    <strong>步驟 1：</strong>第一象限取 $P(1,2)$，$r=\sqrt5$，$\sin\theta+\cos\theta=\dfrac{2}{\sqrt5}+\dfrac{1}{\sqrt5}=\dfrac{3}{\sqrt5}=\dfrac{3\sqrt5}{5}$。<br>
+    <strong>步驟 2：</strong>第三象限取 $P(-1,-2)$，$r=\sqrt5$，$\sin\theta+\cos\theta=-\dfrac{3}{\sqrt5}=-\dfrac{3\sqrt5}{5}$。<br>
+    <strong>答：</strong>$\pm\dfrac{3\sqrt5}{5}$。兩種情況都要寫，這是易錯的地方。<br>
+    <strong>檢查：</strong>兩組點 $(1,2)$、$(-1,-2)$ 都在直線 $y=2x$ 上，所以 $\tan$ 都是 2。
+  </div></details>
+</div>
+
+<div class="box tip">
+  <span class="label">📝 本節小結</span>
+  <ul>
+    <li>任意角的三角函數用「終邊上任一點 $P(x,y)$」定義：$\sin=\dfrac yr$、$\cos=\dfrac xr$、$\tan=\dfrac yx$，$r=\sqrt{x^2+y^2}\gt0$。</li>
+    <li>取哪一點都一樣，因為 $t$ 會約掉；所以可以選最方便的點。</li>
+    <li>$\sin$ 看 $y$、$\cos$ 看 $x$，兩者都要除以 $r$；$\tan$ 是兩者的比，就是終邊的斜率。</li>
+    <li>資料不足（只給 $\tan$ 或只給一個點方向）時，要分情況討論。</li>
+  </ul>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ul>
+    <li><strong>把 $\sin$ 和 $\cos$ 的坐標對調。</strong>例如 $P(-3,4)$ 寫成 $\sin\theta=\dfrac{-3}{5}$。錯在：$\sin$ 看 $y$（高度），$\cos$ 看 $x$（水平）。</li>
+    <li><strong>把 $r$ 當成可正可負。</strong>終邊過 $(-3,4)$ 時有人寫 $\cos\theta=\dfrac{-3}{-5}$。錯在：$r=\sqrt{x^2+y^2}$ 是距離，一定為正；正負號只來自 $x,y$。</li>
+    <li><strong>忘記 $\tan$ 在 $x=0$ 時沒有定義。</strong>$90^\circ$ 的終邊上 $x=0$，$\tan90^\circ$ 不存在，不是 0 也不是「很大的數」。</li>
+  </ul>
+</div>
+
+<h2>三、單位圓、象限符號與基本關係</h2>
+<p>既然終邊上取哪一點都可以，那就取「離原點距離 1」的那一點，讓 $r=1$。這些點全部落在<strong>單位圓</strong> $x^2+y^2=1$ 上，而定義直接化簡成 $\sin\theta=y$、$\cos\theta=x$。這是最常用的寫法，之後看到「單位圓」就想到「$x$ 是 $\cos$、$y$ 是 $\sin$」。</p>
+
+<figure>
+<svg width="420" height="320" viewBox="0 0 420 320" role="img" aria-label="單位圓：角 θ=150° 的終邊與單位圓交於 P(cosθ, sinθ)，P 的 x 坐標為 cosθ、y 坐標為 sinθ">
+  <line x1="40" y1="170" x2="380" y2="170" stroke="#1f2933" stroke-width="1.5"/>
+  <polygon points="380,170 370,165 370,175" fill="#1f2933"/>
+  <line x1="200" y1="310" x2="200" y2="20" stroke="#1f2933" stroke-width="1.5"/>
+  <polygon points="200,20 195,30 205,30" fill="#1f2933"/>
+  <text x="385" y="188" font-size="14" fill="#1f2933">x</text>
+  <text x="208" y="26" font-size="14" fill="#1f2933">y</text>
+  <circle cx="200" cy="170" r="120" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+  <text x="325" y="188" font-size="13" fill="#1f2933">1</text>
+  <text x="56" y="188" font-size="13" fill="#1f2933">−1</text>
+  <text x="206" y="44" font-size="13" fill="#1f2933">1</text>
+  <text x="206" y="306" font-size="13" fill="#1f2933">−1</text>
+  <text x="186" y="186" font-size="13" fill="#1f2933">O</text>
+  <!-- θ = 150°: P = (200-103.92, 170-60) -->
+  <line x1="200" y1="170" x2="96.08" y2="110" stroke="#2f5d8a" stroke-width="2.5"/>
+  <line x1="96.08" y1="110" x2="96.08" y2="170" stroke="#888" stroke-dasharray="5,4"/>
+  <line x1="96.08" y1="110" x2="200" y2="110" stroke="#888" stroke-dasharray="5,4"/>
+  <circle cx="96.08" cy="110" r="5" fill="#2f5d8a"/>
+  <text x="14" y="76" font-size="14" fill="#2f5d8a">P(cos θ, sin θ)</text>
+  <text x="70" y="200" font-size="13" fill="#888">cos θ</text>
+  <text x="206" y="114" font-size="13" fill="#888">sin θ</text>
+  <path d="M230,170 A30,30 0 0 0 174.02,155" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <text x="238" y="146" font-size="14" fill="#c0392b">θ</text>
+</svg>
+<figcaption>圖三：$\theta=150^\circ$ 的終邊交單位圓於 $P$。$P$ 的橫坐標是 $\cos\theta$，縱坐標是 $\sin\theta$。</figcaption>
+</figure>
+
+<p>上圖中 $\theta=150^\circ$，交點 $P$ 在第二象限：$P$ 的 $x$ 坐標 $\cos150^\circ=-\tfrac{\sqrt3}{2}$（負），$y$ 坐標 $\sin150^\circ=\tfrac12$（正）。</p>
+
+<div class="box thm">
+  <span class="label">性質　單位圓上的三角函數</span>
+  標準位置角 $\theta$ 的終邊與單位圓的交點為
+  $$P(\cos\theta,\ \sin\theta),\qquad \tan\theta=\frac{\sin\theta}{\cos\theta}\ \text{（即直線 }OP\text{ 的斜率）}.$$
+  因為 $P$ 在單位圓上，$-1\le\cos\theta\le1$、$-1\le\sin\theta\le1$；$\tan\theta$ 則可以是任意實數。<br>
+  <strong>白話：</strong>任意實數角 $\theta$，都對應單位圓上唯一的一個點；這個點的坐標就是 $\cos\theta$ 與 $\sin\theta$。
+</div>
+
+<div class="box thm">
+  <span class="label">性質　各象限的正負號</span>
+  <table>
+    <tr><th></th><th>第一象限</th><th>第二象限</th><th>第三象限</th><th>第四象限</th></tr>
+    <tr><td>$\sin\theta$（看 $y$）</td><td>$+$</td><td>$+$</td><td>$-$</td><td>$-$</td></tr>
+    <tr><td>$\cos\theta$（看 $x$）</td><td>$+$</td><td>$-$</td><td>$-$</td><td>$+$</td></tr>
+    <tr><td>$\tan\theta$（看 $\frac yx$）</td><td>$+$</td><td>$-$</td><td>$+$</td><td>$-$</td></tr>
+  </table>
+  口訣：「<strong>一全、二正（弦）、三切、四餘（弦）</strong>」——各象限中為正的函數。$\csc,\sec,\cot$ 分別與 $\sin,\cos,\tan$ 同號（互為倒數）。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　正負號是怎麼來的？</span>
+  <strong>步驟 1：</strong>$r\gt0$ 永遠為正，所以 $\sin\theta=\dfrac yr$ 的正負只看 $y$，$\cos\theta=\dfrac xr$ 的正負只看 $x$。<br>
+  <strong>步驟 2：</strong>在第一象限 $x\gt0$、$y\gt0$，所以三個函數都是正。<br>
+  <strong>步驟 3：</strong>在第二象限 $x\lt0$（點在 $y$ 軸左邊）、$y\gt0$，所以 $\sin\gt0$、$\cos\lt0$、$\tan=\dfrac yx\lt0$。<br>
+  <strong>步驟 4：</strong>第三象限 $x,y$ 都是負，所以 $\sin\lt0$、$\cos\lt0$、$\tan=\dfrac{\text{負}}{\text{負}}\gt0$。第四象限 $x\gt0$、$y\lt0$，同理可得。
+</div>
+
+<div class="box thm">
+  <span class="label">性質　基本關係式（對所有有定義的 $\theta$ 成立）</span>
+  <ul>
+    <li>平方關係：$\sin^2\theta+\cos^2\theta=1$，$1+\tan^2\theta=\sec^2\theta$，$1+\cot^2\theta=\csc^2\theta$。</li>
+    <li>商數關係：$\tan\theta=\dfrac{\sin\theta}{\cos\theta}$，$\cot\theta=\dfrac{\cos\theta}{\sin\theta}$。</li>
+    <li>倒數關係：$\sin\theta\csc\theta=1$，$\cos\theta\sec\theta=1$，$\tan\theta\cot\theta=1$。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　平方關係在任何象限都成立？</span>
+  <strong>步驟 1：</strong>由定義 $\sin\theta=\dfrac yr$、$\cos\theta=\dfrac xr$，平方相加：
+  $$\sin^2\theta+\cos^2\theta=\frac{y^2}{r^2}+\frac{x^2}{r^2}=\frac{x^2+y^2}{r^2}.$$
+  <strong>步驟 2：</strong>由距離公式 $r^2=x^2+y^2$，所以分子等於分母，
+  $$\frac{x^2+y^2}{r^2}=\frac{r^2}{r^2}=1.$$
+  <strong>步驟 3：</strong>這只用到 $r^2=x^2+y^2$，跟 $x,y$ 的正負無關，所以每個象限都成立。<br>
+  <strong>步驟 4（推得另外兩式）：</strong>兩邊同除以 $\cos^2\theta$ 得 $\tan^2\theta+1=\sec^2\theta$；同除以 $\sin^2\theta$ 得 $1+\cot^2\theta=\csc^2\theta$。<br>
+  <strong>重點：</strong>平方關係只能決定「絕對值」，正負號一定要另外由象限決定。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（基本）</span>
+  不用計算機，判斷 $\sin3$、$\cos5$、$\tan(-2)$ 的正負（角的單位是弧度）。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>弧度數要換成「幾個 $\pi$」來定位。$\pi\approx3.14$，所以 $\dfrac\pi2\approx1.57$、$\pi\approx3.14$、$\dfrac{3\pi}2\approx4.71$、$2\pi\approx6.28$。<br>
+    <strong>步驟 1：</strong>$3$ 介於 $\dfrac\pi2$ 與 $\pi$ 之間（$1.57\lt3\lt3.14$），在第二象限，$\sin3\gt0$。<br>
+    <strong>步驟 2：</strong>$5$ 介於 $\dfrac{3\pi}2$（約 4.71）與 $2\pi$（約 6.28）之間，在第四象限，$\cos5\gt0$。<br>
+    <strong>步驟 3：</strong>$-2$ 加上 $\pi$ 得 $\pi-2\approx1.14$，而 $\tan$ 的週期是 $\pi$，所以 $\tan(-2)=\tan(\pi-2)=\tan1.14$，在第一象限附近，$\tan(-2)\gt0$。<br>
+    <strong>檢查：</strong>數值約為 $\sin3\approx0.141$、$\cos5\approx0.284$、$\tan(-2)\approx2.185$，三個正負都正確。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（逆向）</span>
+  已知 $\sin\theta=-\dfrac5{13}$，且 $\theta$ 為第三象限角，求 $\cos\theta$ 與 $\tan\theta$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法（逆向）：</strong>題目給的是 $\sin$，要反推其他值。用平方關係可以求出絕對值，再用象限決定正負。<br>
+    <strong>方法一（平方關係）：</strong>$\cos^2\theta=1-\dfrac{25}{169}=\dfrac{144}{169}$，所以 $\cos\theta=\pm\dfrac{12}{13}$。第三象限 $\cos\lt0$，取 $\cos\theta=-\dfrac{12}{13}$。$\tan\theta=\dfrac{-5/13}{-12/13}=\dfrac5{12}$。<br>
+    <strong>方法二（畫點）：</strong>$\sin\theta=\dfrac yr=\dfrac{-5}{13}$，取 $y=-5$、$r=13$；第三象限 $x\lt0$，$x=-\sqrt{169-25}=-12$。直接讀出 $\cos\theta=-\dfrac{12}{13}$、$\tan\theta=\dfrac{-5}{-12}=\dfrac5{12}$。<br>
+    <strong>檢查：</strong>$\left(-\dfrac5{13}\right)^2+\left(-\dfrac{12}{13}\right)^2=\dfrac{25+144}{169}=1$。<br>
+    方法二把「正負號」畫在圖上，不容易出錯，推薦使用。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14（逆向）</span>
+  已知 $\tan\theta=-2$ 且 $\sin\theta\gt0$，求 $\sin\theta$、$\cos\theta$。
+  <details><summary>看詳解</summary><div>
+    <strong>步驟 1（判斷象限）：</strong>$\tan\lt0$ 表示第二或第四象限；$\sin\gt0$ 表示第一或第二象限。兩者同時成立 → <strong>第二象限</strong>。<br>
+    <strong>步驟 2（取點）：</strong>$\tan\theta=\dfrac yx=-2$，第二象限 $x\lt0,\ y\gt0$，取 $P(-1,2)$，$r=\sqrt5$。<br>
+    <strong>步驟 3：</strong>$\sin\theta=\dfrac2{\sqrt5}=\dfrac{2\sqrt5}5$，$\cos\theta=\dfrac{-1}{\sqrt5}=-\dfrac{\sqrt5}5$。<br>
+    <strong>檢查：</strong>$\dfrac{\sin\theta}{\cos\theta}=\dfrac{2/\sqrt5}{-1/\sqrt5}=-2$，符合 $\tan\theta=-2$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15（綜合）</span>
+  已知 $\sin\theta+\cos\theta=\dfrac15$，且 $0^\circ\lt\theta\lt180^\circ$，求 (1) $\sin\theta\cos\theta$；(2) $\sin\theta-\cos\theta$；(3) $\tan\theta$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到 $\sin\theta+\cos\theta$，先想到「平方」，因為平方後會出現 $\sin^2+\cos^2=1$。<br>
+    <strong>步驟 1：</strong>$(\sin\theta+\cos\theta)^2=\sin^2\theta+\cos^2\theta+2\sin\theta\cos\theta=1+2\sin\theta\cos\theta$。<br>
+    <strong>(1)</strong>$\dfrac1{25}=1+2\sin\theta\cos\theta$，得 $\sin\theta\cos\theta=-\dfrac{12}{25}$。<br>
+    <strong>(2)</strong>$(\sin\theta-\cos\theta)^2=1-2\sin\theta\cos\theta=1+\dfrac{24}{25}=\dfrac{49}{25}$，所以 $\sin\theta-\cos\theta=\pm\dfrac75$。<br>
+    <strong>判斷正負：</strong>$0^\circ\lt\theta\lt180^\circ$ 時 $\sin\theta\gt0$；又 $\sin\theta\cos\theta\lt0$，故 $\cos\theta\lt0$。所以 $\sin\theta-\cos\theta\gt0$，取 $\dfrac75$。<br>
+    <strong>(3)</strong>聯立 $\sin\theta+\cos\theta=\dfrac15$、$\sin\theta-\cos\theta=\dfrac75$，相加得 $2\sin\theta=\dfrac85$，$\sin\theta=\dfrac45$；相減得 $\cos\theta=-\dfrac35$，所以 $\tan\theta=-\dfrac43$。<br>
+    <strong>檢查：</strong>$\left(\dfrac45\right)^2+\left(-\dfrac35\right)^2=1$，且 $\dfrac45-\dfrac35=\dfrac15$，符合原式。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 16（應用）</span>
+  一段斜坡的坡角為 $\theta$（銳角），斜坡長 10 公尺，已知 $\sin\theta=\dfrac35$。求斜坡的高度與水平距離，並求 $\cos\theta$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>坡角的 $\sin$ 是「高度 ÷ 斜邊」，$\cos$ 是「水平距離 ÷ 斜邊」，正是高中三角比的直角三角形定義。<br>
+    <strong>步驟 1：</strong>高度 $=10\times\sin\theta=10\times\dfrac35=6$ 公尺。<br>
+    <strong>步驟 2：</strong>$\cos\theta=\sqrt{1-\sin^2\theta}=\sqrt{1-\dfrac9{25}}=\dfrac45$（銳角，$\cos\gt0$）。<br>
+    <strong>步驟 3：</strong>水平距離 $=10\times\cos\theta=10\times\dfrac45=8$ 公尺。<br>
+    <strong>檢查：</strong>$6^2+8^2=36+64=100=10^2$，符合勾股定理。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 17（易錯）</span>
+  已知 $\sin\theta=\dfrac35$，求 $\cos\theta$ 與 $\tan\theta$ 的所有可能值。有同學只寫 $\cos\theta=\dfrac45$，哪裡錯了？
+  <details><summary>看詳解</summary><div>
+    <strong>錯在哪：</strong>平方關係 $\cos^2\theta=1-\dfrac9{25}=\dfrac{16}{25}$ 只告訴我們 $\cos\theta=\pm\dfrac45$。題目沒有說象限，所以不能只取正的。<br>
+    <strong>步驟 1（第一象限）：</strong>$\sin\gt0$，$\theta$ 在第一或第二象限。若在第一象限：$\cos\theta=\dfrac45$，$\tan\theta=\dfrac{3/5}{4/5}=\dfrac34$。<br>
+    <strong>步驟 2（第二象限）：</strong>若在第二象限：$\cos\theta=-\dfrac45$，$\tan\theta=\dfrac{3/5}{-4/5}=-\dfrac34$。<br>
+    <strong>答：</strong>$\cos\theta=\pm\dfrac45$，對應 $\tan\theta=\pm\dfrac34$（兩組都要寫）。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 18（綜合）</span>
+  （若題目告訴象限，就可以只留一個答案；若沒有，就要分情況。）請用上一題的條件，若再加上「$\theta$ 為第二象限角」，寫出 $\csc\theta$ 與 $\sec\theta$。
+  <details><summary>看詳解</summary><div>
+    <strong>步驟 1：</strong>第二象限 $\sin\theta=\dfrac35\gt0$，$\cos\theta=-\dfrac45$。<br>
+    <strong>步驟 2：</strong>倒數關係：$\csc\theta=\dfrac1{\sin\theta}=\dfrac53$，$\sec\theta=\dfrac1{\cos\theta}=-\dfrac54$。<br>
+    <strong>檢查：</strong>$\sin\theta\csc\theta=\dfrac35\cdot\dfrac53=1$，$\cos\theta\sec\theta=\left(-\dfrac45\right)\left(-\dfrac54\right)=1$，符合倒數關係。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 19（綜合）</span>
+  已知 $\sin\theta+\cos\theta=\dfrac15$，且 $0^\circ\lt\theta\lt180^\circ$，求 $\sin\theta\cos\theta$ 的值可以用哪個公式直接得到？（請用到前面的平方關係。）
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>這和上一題 (1) 一樣，只是要說明「為什麼可以這樣做」。<br>
+    <strong>步驟 1：</strong>把 $\sin\theta+\cos\theta$ 平方，展開中間項 $2\sin\theta\cos\theta$。<br>
+    <strong>步驟 2：</strong>平方關係 $\sin^2\theta+\cos^2\theta=1$ 把兩個平方項合併成 1，因此只剩下 $1+2\sin\theta\cos\theta$。<br>
+    <strong>步驟 3：</strong>解方程 $\dfrac1{25}=1+2\sin\theta\cos\theta$，得 $\sin\theta\cos\theta=-\dfrac{12}{25}$。<br>
+    <strong>結論：</strong>「平方」是這類題的關鍵：$(\sin\theta\pm\cos\theta)^2=1\pm2\sin\theta\cos\theta$。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　三角函數線（舊課綱內容）</span>
+  在單位圓上，三個函數都可以看成「線段長」：設終邊交單位圓於 $P$，$P$ 在 $x$ 軸上的垂足為 $M$，過 $A(1,0)$ 作切線 $x=1$ 交直線 $OP$ 於 $T$，則
+  <ul>
+    <li>正弦線 $\overline{MP}$ 的有向長度 $=\sin\theta$；餘弦線 $\overline{OM}$ 的有向長度 $=\cos\theta$；</li>
+    <li>正切線 $\overline{AT}$ 的有向長度 $=\tan\theta$（因為 $T$ 在直線 $y=x\tan\theta$ 上且 $x=1$）。</li>
+  </ul>
+  由面積比較「$\triangle OAP\subset$ 扇形 $OAP\subset\triangle OAT$」可得：當 $0\lt\theta\lt\dfrac\pi2$（弧度，見第五節）時
+  $$\sin\theta\lt\theta\lt\tan\theta.$$
+  <strong>例：</strong>比較 $\sin1$、$1$、$\tan1$（單位為弧度）的大小。<br>
+  <details><summary>看詳解</summary><div>
+    $1$ 弧度 $\approx57.3^\circ$ 介於 $0$ 與 $\dfrac\pi2$ 之間。三角形 $OAP$ 面積 $=\tfrac12\cdot1\cdot\sin\theta$，扇形面積 $=\tfrac12\cdot1^2\cdot\theta$，三角形 $OAT$ 面積 $=\tfrac12\cdot1\cdot\tan\theta$，三者由小而大，所以 $\sin1\lt1\lt\tan1$（實際約 $0.841\lt1\lt1.557$）。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ul>
+    <li><strong>由平方關係開根號後忘記判斷正負。</strong>例：「$\sin\theta=\tfrac35$，求 $\cos\theta$」直接寫 $\tfrac45$。錯在：$\cos^2\theta=\tfrac{16}{25}$ 只告訴你絕對值，$\theta$ 可能在第二象限。正確：先由條件判斷象限，資料不足時要寫 $\pm\tfrac45$ 並分別討論。</li>
+    <li><strong>用 $\tan$ 判斷象限時只看一半。</strong>$\tan\theta=-2$ 表示第二或第四象限，還要再用另一個條件（如 $\sin\gt0$）才能確定。</li>
+    <li><strong>平方時漏掉中間項。</strong>$(\sin\theta+\cos\theta)^2=1+2\sin\theta\cos\theta$，不是 $\sin^2\theta+\cos^2\theta$ 而忘了 $2\sin\theta\cos\theta$。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📝 本節小結</span>
+  <ul>
+    <li>單位圓上的點 $P(\cos\theta,\sin\theta)$ 是理解三角函數最重要的圖。</li>
+    <li>正負號口訣「一全、二正、三切、四餘」：第一象限全正；第二象限只有 $\sin$ 正；第三象限只有 $\tan$ 正；第四象限只有 $\cos$ 正。</li>
+    <li>平方關係 $\sin^2\theta+\cos^2\theta=1$ 只決定絕對值，正負要靠象限。</li>
+    <li>「$\sin\pm\cos$」的題目，先平方，再用 $\sin^2+\cos^2=1$ 化簡。</li>
+  </ul>
+</div>
+<h2>四、週期性、對稱性與化簡公式（任意角化成銳角）</h2>
+<p>計算機出現以前，人們只查得到 $0^\circ\sim90^\circ$ 的三角函數表。$\sin210^\circ$、$\cos(-240^\circ)$ 怎麼算？關鍵是：在單位圓上，這些角的終邊和某個銳角的終邊<strong>對稱</strong>，所以坐標只差正負號或 $x,y$ 對調。這一節的每一個公式，都可以從單位圓的對稱關係一步一步推出來，不需要死背。</p>
+
+<div class="box thm">
+  <span class="label">性質　週期性</span>
+  對任意實數角 $\theta$ 與整數 $k$，
+  $$\sin(\theta+2k\pi)=\sin\theta,\qquad \cos(\theta+2k\pi)=\cos\theta,\qquad \tan(\theta+k\pi)=\tan\theta.$$
+  <strong>推導（以 $\sin,\cos$ 為例）：</strong><br>
+  <strong>步驟 1：</strong>角 $\theta+2k\pi$ 與角 $\theta$ 的差是 $k$ 圈，所以它們在單位圓上的終邊相同。<br>
+  <strong>步驟 2：</strong>終邊相同，就是單位圓上的交點相同，都是 $P(\cos\theta,\sin\theta)$。<br>
+  <strong>步驟 3：</strong>點的坐標相同，所以 $\cos(\theta+2k\pi)=\cos\theta$、$\sin(\theta+2k\pi)=\sin\theta$。<br>
+  <strong>步驟 4（$\tan$）：</strong>$\tan(\theta+\pi)$：角 $\theta+\pi$ 的交點是 $(-x,-y)$（對原點對稱），所以 $\tan(\theta+\pi)=\dfrac{-y}{-x}=\dfrac yx=\tan\theta$。因此 $\tan$ 的週期是 $\pi$，比 $\sin$、$\cos$ 短。<br>
+  <strong>驗證：</strong>$\sin(390^\circ)=\sin(30^\circ)=\dfrac12$，$\tan(225^\circ)=\tan(45^\circ)=1$。
+</div>
+
+<div class="box thm">
+  <span class="label">公式　單位圓上的對稱關係（設 $P(\cos\theta,\sin\theta)=(x,y)$）</span>
+  <table>
+    <tr><th>角</th><th>對稱方式</th><th>交點坐標</th><th>結果</th></tr>
+    <tr><td>$-\theta$</td><td>對 $x$ 軸對稱</td><td>$(x,-y)$</td><td>$\sin(-\theta)=-\sin\theta,\ \cos(-\theta)=\cos\theta,\ \tan(-\theta)=-\tan\theta$</td></tr>
+    <tr><td>$180^\circ-\theta$</td><td>對 $y$ 軸對稱</td><td>$(-x,y)$</td><td>$\sin=\sin\theta,\ \cos=-\cos\theta,\ \tan=-\tan\theta$</td></tr>
+    <tr><td>$180^\circ+\theta$</td><td>對原點對稱</td><td>$(-x,-y)$</td><td>$\sin=-\sin\theta,\ \cos=-\cos\theta,\ \tan=\tan\theta$</td></tr>
+    <tr><td>$360^\circ-\theta$</td><td>與 $-\theta$ 同界</td><td>$(x,-y)$</td><td>$\sin=-\sin\theta,\ \cos=\cos\theta,\ \tan=-\tan\theta$</td></tr>
+    <tr><td>$90^\circ-\theta$</td><td>對直線 $y=x$ 對稱</td><td>$(y,x)$</td><td>$\sin=\cos\theta,\ \cos=\sin\theta,\ \tan=\cot\theta$</td></tr>
+    <tr><td>$90^\circ+\theta$</td><td>逆時針轉 $90^\circ$</td><td>$(-y,x)$</td><td>$\sin=\cos\theta,\ \cos=-\sin\theta,\ \tan=-\cot\theta$</td></tr>
+  </table>
+  <strong>弧度版本：</strong>把 $180^\circ$ 換成 $\pi$、$90^\circ$ 換成 $\dfrac\pi2$、$360^\circ$ 換成 $2\pi$，公式完全相同。例如 $\sin(\pi-\theta)=\sin\theta$，$\cos\left(\dfrac\pi2+\theta\right)=-\sin\theta$。
+</div>
+
+<figure>
+<svg width="420" height="320" viewBox="0 0 420 320" role="img" aria-label="单位圆上角θ與−θ、180°−θ、180°+θ、90°−θ的交點，以 x 軸、y 軸、原點、直線 y=x 對稱">
+  <line x1="20" y1="160" x2="400" y2="160" stroke="#1f2933" stroke-width="1.5"/>
+  <polygon points="400,160 390,155 390,165" fill="#1f2933"/>
+  <line x1="200" y1="300" x2="200" y2="20" stroke="#1f2933" stroke-width="1.5"/>
+  <polygon points="200,20 195,30 205,30" fill="#1f2933"/>
+  <text x="386" y="176" font-size="14" fill="#1f2933">x</text>
+  <text x="208" y="26" font-size="14" fill="#1f2933">y</text>
+  <circle cx="200" cy="160" r="120" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+  <text x="186" y="176" font-size="13" fill="#1f2933">O</text>
+  <line x1="200" y1="160" x2="303.9" y2="100" stroke="#2f5d8a" stroke-width="2.5"/>
+  <line x1="200" y1="160" x2="260" y2="56.1" stroke="#888888" stroke-dasharray="4,3"/>
+  <line x1="200" y1="160" x2="96.1" y2="100" stroke="#888888" stroke-dasharray="4,3"/>
+  <line x1="200" y1="160" x2="96.1" y2="220" stroke="#888888" stroke-dasharray="4,3"/>
+  <line x1="200" y1="160" x2="303.9" y2="220" stroke="#888888" stroke-dasharray="4,3"/>
+  <circle cx="303.9" cy="100" r="5" fill="#2f5d8a"/>
+  <circle cx="260" cy="56.1" r="4" fill="#1f2933"/>
+  <circle cx="96.1" cy="100" r="4" fill="#1f2933"/>
+  <circle cx="96.1" cy="220" r="4" fill="#1f2933"/>
+  <circle cx="303.9" cy="220" r="4" fill="#1f2933"/>
+  <text x="312" y="94" font-size="14" fill="#2f5d8a">θ（30°）</text>
+  <text x="266" y="46" font-size="13" fill="#1f2933">90°−θ</text>
+  <text x="86" y="94" font-size="13" fill="#1f2933" text-anchor="end">180°−θ</text>
+  <text x="86" y="236" font-size="13" fill="#1f2933" text-anchor="end">180°+θ</text>
+  <text x="312" y="236" font-size="13" fill="#1f2933">−θ</text>
+</svg>
+<figcaption>圖四：$\theta=30^\circ$ 時，其他四個角的終邊都和它成對稱。藍色點是 $\theta$，灰色點是其他角。每個點的坐標只差正負號或 $x,y$ 對調。</figcaption>
+</figure>
+
+<div class="box why">
+  <span class="label">為什麼　坐標為什麼會這樣變？（逐一推導）</span>
+  <ul>
+    <li><strong>$-\theta$：</strong>順時針轉 $\theta$ 和逆時針轉 $\theta$ 的終邊，剛好以 $x$ 軸為鏡子互相對稱，所以 $y$ 變號、$x$ 不變。</li>
+    <li><strong>$180^\circ+\theta$：</strong>先轉 $\theta$ 再多轉半圈，點跑到正對面，$(x,y)\to(-x,-y)$。</li>
+    <li><strong>$180^\circ-\theta$：</strong>等於 $180^\circ+(-\theta)$，先對 $x$ 軸對稱得 $(x,-y)$，再對原點對稱得 $(-x,y)$。</li>
+    <li><strong>$90^\circ+\theta$：</strong>把點 $(x,y)$ 逆時針轉 $90^\circ$。轉 $90^\circ$ 後，原本指向 $x$ 軸正向的 $(1,0)$ 變成 $(0,1)$，指向 $y$ 軸正向的 $(0,1)$ 變成 $(-1,0)$，所以 $(x,y)=x(1,0)+y(0,1)\to x(0,1)+y(-1,0)=(-y,x)$。</li>
+    <li><strong>$90^\circ-\theta$：</strong>等於 $90^\circ+(-\theta)$，把 $(x,-y)$ 轉 $90^\circ$ 得 $(y,x)$。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　$\sin\!\left(\theta+\dfrac\pi2\right)=\cos\theta$ 怎麼推？（一步一步）</span>
+  <strong>步驟 1：</strong>設 $P(x,y)=(\cos\theta,\sin\theta)$，它在單位圓上。<br>
+  <strong>步驟 2：</strong>角 $\theta+\dfrac\pi2$ 的終邊，是把 $P$ 逆時針轉 $\dfrac\pi2$ 得到的點，坐標是 $(-y,x)=(-\sin\theta,\cos\theta)$。<br>
+  <strong>步驟 3：</strong>點的縱坐標就是正弦，所以 $\sin\!\left(\theta+\dfrac\pi2\right)=\cos\theta$。<br>
+  <strong>步驟 4：</strong>點的橫坐標就是餘弦，所以 $\cos\!\left(\theta+\dfrac\pi2\right)=-\sin\theta$。<br>
+  <strong>驗算：</strong>取 $\theta=0$，$\sin\dfrac\pi2=1=\cos0$，且 $\cos\dfrac\pi2=0=-\sin0$，兩式都成立。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　$\sin(\pi-\theta)=\sin\theta$ 怎麼推？（一步一步）</span>
+  <strong>步驟 1：</strong>角 $\pi-\theta$ 的終邊，是 $P(\cos\theta,\sin\theta)$ 關於 $y$ 軸的對稱點，坐標為 $(-\cos\theta,\sin\theta)$。<br>
+  <strong>步驟 2：</strong>縱坐標沒變，所以 $\sin(\pi-\theta)=\sin\theta$。<br>
+  <strong>步驟 3：</strong>橫坐標變號，所以 $\cos(\pi-\theta)=-\cos\theta$。<br>
+  <strong>驗算：</strong>取 $\theta=\dfrac\pi6$：$\sin\dfrac{5\pi}6=\dfrac12=\sin\dfrac\pi6$，$\cos\dfrac{5\pi}6=-\dfrac{\sqrt3}2=-\cos\dfrac\pi6$，正確。
+</div>
+
+<div class="box tip">
+  <span class="label">💡 小技巧　「奇變偶不變，符號看象限」</span>
+  把角寫成 $90^\circ\times n\pm\theta$：
+  <ol>
+    <li><strong>函數名稱：</strong>$n$ 為奇數時 $\sin\leftrightarrow\cos$、$\tan\leftrightarrow\cot$ 互換；$n$ 為偶數時名稱不變。</li>
+    <li><strong>正負號：</strong>把 $\theta$ 暫時「當成銳角」，看 $90^\circ\times n\pm\theta$ 落在哪一象限，用<strong>原來的函數</strong>在該象限的正負號。</li>
+  </ol>
+  例：$\cos(270^\circ-\theta)$：$n=3$ 為奇數，$\cos$ 變 $\sin$；$\theta$ 當銳角時 $270^\circ-\theta$ 在第三象限，$\cos$ 在第三象限為負，所以 $\cos(270^\circ-\theta)=-\sin\theta$。<br>
+  <strong>驗算：</strong>展開 $\cos(270^\circ-\theta)=\cos270^\circ\cos\theta+\sin270^\circ\sin\theta=0+(-1)\sin\theta=-\sin\theta$，與口訣結果相同。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 20（基本）</span>
+  求下列各值：(1) $\sin750^\circ$　(2) $\cos(-240^\circ)$　(3) $\tan1125^\circ$　(4) $\sin210^\circ$　(5) $\cos315^\circ$　(6) $\tan120^\circ$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>步驟是：先用同界角化到 $0^\circ\sim360^\circ$，再找參考角（終邊與 $x$ 軸的銳夾角），最後依象限定正負。<br>
+    (1) $750^\circ-720^\circ=30^\circ$，$\sin750^\circ=\sin30^\circ=\dfrac12$。<br>
+    (2) 餘弦是偶函數：$\cos(-240^\circ)=\cos240^\circ=\cos(180^\circ+60^\circ)=-\cos60^\circ=-\dfrac12$。<br>
+    (3) $1125^\circ-1080^\circ=45^\circ$，$\tan1125^\circ=\tan45^\circ=1$。<br>
+    (4) $210^\circ=180^\circ+30^\circ$，第三象限 $\sin\lt0$：$\sin210^\circ=-\dfrac12$。<br>
+    (5) $315^\circ=360^\circ-45^\circ$，第四象限 $\cos\gt0$：$\cos315^\circ=\dfrac{\sqrt2}2$。<br>
+    (6) $120^\circ=180^\circ-60^\circ$，第二象限 $\tan\lt0$：$\tan120^\circ=-\sqrt3$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 21（逆向）</span>
+  已知 $\sin\theta=\dfrac35$，且 $\theta$ 為第二象限角。求 $\cos(\theta+\pi)$ 與 $\tan(\pi-\theta)$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法（逆向）：</strong>要求的是 $\theta$ 的「移位後」函數，所以先用化簡公式把它們換成 $\theta$ 本身的函數，再求 $\theta$ 的 $\cos$ 與 $\tan$。<br>
+    <strong>步驟 1：</strong>$\cos(\theta+\pi)=-\cos\theta$（角 $\theta+\pi$ 的終邊與 $\theta$ 對原點對稱，點的橫坐標 $x$ 變號）。<br>
+    <strong>步驟 2：</strong>$\tan(\pi-\theta)=-\tan\theta$。<br>
+    <strong>步驟 3：</strong>求 $\cos\theta$：$\cos^2\theta=1-\dfrac9{25}=\dfrac{16}{25}$，第二象限 $\cos\lt0$，所以 $\cos\theta=-\dfrac45$。<br>
+    <strong>步驟 4：</strong>$\tan\theta=\dfrac{3/5}{-4/5}=-\dfrac34$。<br>
+    <strong>答：</strong>$\cos(\theta+\pi)=-\left(-\dfrac45\right)=\dfrac45$；$\tan(\pi-\theta)=-\left(-\dfrac34\right)=\dfrac34$。<br>
+    <strong>檢查：</strong>$\tan(\pi-\theta)$ 與 $\tan\theta$ 只差正負號，符合「$180^\circ-\theta$ 的 $\tan$ 是 $-\tan\theta$」。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 22（綜合）</span>
+  求 $\sin^21^\circ+\sin^22^\circ+\sin^23^\circ+\cdots+\sin^289^\circ$。
+  <details><summary>看詳解</summary><div>
+    89 項硬算不可能，看到「角度從 $1^\circ$ 到 $89^\circ$」，先想到<strong>頭尾配對成互餘</strong>：$\sin(90^\circ-k)=\cos k$，所以
+    $$\sin^2k^\circ+\sin^2(90-k)^\circ=\sin^2k^\circ+\cos^2k^\circ=1.$$
+    <strong>步驟 1：</strong>$k=1,2,\dots,44$ 可配成 44 對，每對和為 1。<br>
+    <strong>步驟 2：</strong>剩下中間的 $\sin^245^\circ=\left(\dfrac{\sqrt2}2\right)^2=\dfrac12$。<br>
+    <strong>步驟 3：</strong>總和 $=44+\dfrac12=\dfrac{89}2$。<br>
+    <strong>檢查：</strong>項數是 89，每一項都在 $[0,1]$ 之間，總和約是項數的一半，符合 $\dfrac{89}2=44.5$ 的直覺。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 23（應用）</span>
+  一個旋轉平台每次轉 $\dfrac\pi2$ 弧度就停一下，第 $n$ 次停止時，指針的角為 $\dfrac{n\pi}2$。求第 1、2、3、4、5 次停止時 $\sin$ 的值，並說明為什麼第 5 次與第 1 次相同。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>角每次增加 $\dfrac\pi2$，當角增加 $2\pi$（即 4 次）時，終邊會回到原位，所以 $\sin$ 會重複。<br>
+    <strong>步驟 1：</strong>第 1 次：$\sin\dfrac\pi2=1$；第 2 次：$\sin\pi=0$；第 3 次：$\sin\dfrac{3\pi}2=-1$；第 4 次：$\sin2\pi=0$。<br>
+    <strong>步驟 2：</strong>第 5 次：$\sin\dfrac{5\pi}2=\sin\left(\dfrac\pi2+2\pi\right)=\sin\dfrac\pi2=1$。<br>
+    <strong>說明：</strong>第 5 次的角比第 1 次多一個 $2\pi$（一整圈），由週期性，兩者的 $\sin$ 相同。<br>
+    <strong>答：</strong>依序為 $1,0,-1,0,1$，每 4 次一循環。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 24（易錯）</span>
+  化簡 $\sin(180^\circ-\theta)+\sin(\theta-180^\circ)$。有同學寫成 $2\sin\theta$，哪裡錯了？
+  <details><summary>看詳解</summary><div>
+    <strong>錯在哪：</strong>他把 $\sin(\theta-180^\circ)$ 當成 $\sin\theta$，忘了角減了 $180^\circ$ 會讓縱坐標變號。<br>
+    <strong>步驟 1：</strong>$\sin(180^\circ-\theta)=\sin\theta$（對 $y$ 軸對稱，縱坐標不變）。<br>
+    <strong>步驟 2：</strong>$\sin(\theta-180^\circ)=-\sin(180^\circ-\theta)=-\sin\theta$（因為 $\theta-180^\circ=-(180^\circ-\theta)$，而 $\sin(-x)=-\sin x$）。<br>
+    <strong>步驟 3：</strong>相加：$\sin\theta+(-\sin\theta)=0$。<br>
+    <strong>驗算：</strong>取 $\theta=30^\circ$：$\sin150^\circ+\sin(-150^\circ)=\dfrac12+\left(-\dfrac12\right)=0$。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ul>
+    <li><strong>$90^\circ\pm\theta$ 的符號看錯。</strong>寫 $\cos(90^\circ+\theta)=\sin\theta$ 是錯的，因為角 $90^\circ+\theta$ 在第二象限，$\cos$ 為負。正確是 $\cos(90^\circ+\theta)=-\sin\theta$。</li>
+    <li><strong>把角的平移當成函數不變。</strong>$\sin(\theta-180^\circ)$ 不等於 $\sin\theta$，正確是 $-\sin\theta$。</li>
+    <li><strong>把 $\tan$ 的週期寫成 $2\pi$。</strong>$\tan$ 的週期是 $\pi$，所以 $\tan(\theta+\pi)=\tan\theta$。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📝 本節小結</span>
+  <ul>
+    <li>$\sin,\cos$ 的週期是 $2\pi$（$360^\circ$），$\tan$ 的週期是 $\pi$（$180^\circ$）。</li>
+    <li>任意角的函數都可以用「對稱」化成銳角：$-\theta$、$180^\circ\pm\theta$、$90^\circ\pm\theta$ 的坐標關係是核心。</li>
+    <li>化簡時用「奇變偶不變，符號看象限」：先看名稱是否互換，再看符號。</li>
+    <li>每個公式都能從單位圓的坐標推出，不確定時就畫單位圓驗算。</li>
+  </ul>
+</div>
+
+<h2>五、弧度量</h2>
+<p>「$360^\circ$ 一圈」是古巴比倫人的人為規定。數學上更自然的量角方式，是直接用「圓弧長」：在單位圓上，角 $\theta$ 所對的弧有多長，角就是多少。這就是<strong>弧度</strong>。之後學微積分時，只有用弧度，$\sin x$ 的導數才會恰好是 $\cos x$，所以高中之後的數學幾乎都用弧度。</p>
+
+<div class="box def">
+  <span class="label">定義　弧度（rad）</span>
+  在半徑為 $r$ 的圓中，<strong>弧長等於半徑</strong>的弧所對的圓心角，稱為 <strong>1 弧度</strong>。<br>
+  一般地，圓心角 $\theta$（弧度）$=\dfrac{\text{所對弧長 } s}{\text{半徑 } r}$。單位「弧度」通常省略不寫：寫 $\sin2$ 就是指 $\sin(2\text{ 弧度})$。<br>
+  <strong>白話：</strong>弧度就是「用半徑來量弧」。弧長是幾個半徑長，角就是幾弧度。
+</div>
+
+<figure>
+<svg width="600" height="270" viewBox="0 0 600 270" role="img" aria-label="兩個半徑不同的圓，弧長都等於半徑的弧所對的圓心角都是1弧度">
+  <circle cx="150" cy="140" r="100" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+  <line x1="150" y1="140" x2="250" y2="140" stroke="#2f5d8a" stroke-width="2"/>
+  <line x1="150" y1="140" x2="204.03" y2="55.85" stroke="#2f5d8a" stroke-width="2"/>
+  <path d="M250,140 A100,100 0 0 0 204.03,55.85" fill="none" stroke="#c0392b" stroke-width="3.5"/>
+  <path d="M180,140 A30,30 0 0 0 175.62,111.9" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <circle cx="150" cy="140" r="3" fill="#1f2933"/>
+  <text x="138" y="158" font-size="13" fill="#1f2933">O</text>
+  <text x="196" y="170" font-size="14" fill="#2f5d8a">r</text>
+  <text x="162" y="92" font-size="14" fill="#2f5d8a" text-anchor="end">r</text>
+  <text x="190" y="122" font-size="13" fill="#c0392b">1 弧度</text>
+  <text x="256" y="84" font-size="14" fill="#c0392b">弧長 s = r</text>
+  <text x="150" y="258" font-size="13" fill="#1f2933" text-anchor="middle">半徑 r = 100 的圓</text>
+  <circle cx="440" cy="140" r="60" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+  <line x1="440" y1="140" x2="500" y2="140" stroke="#2f5d8a" stroke-width="2"/>
+  <line x1="440" y1="140" x2="472.42" y2="89.51" stroke="#2f5d8a" stroke-width="2"/>
+  <path d="M500,140 A60,60 0 0 0 472.42,89.51" fill="none" stroke="#c0392b" stroke-width="3.5"/>
+  <circle cx="440" cy="140" r="3" fill="#1f2933"/>
+  <text x="470" y="160" font-size="14" fill="#2f5d8a">r</text>
+  <text x="400" y="118" font-size="13" fill="#c0392b">1 弧度</text>
+  <text x="440" y="258" font-size="13" fill="#1f2933" text-anchor="middle">半徑 r = 60 的圓</text>
+</svg>
+<figcaption>圖五：左右兩個圓的半徑不同（100 與 60），但各自弧長都等於半徑，所對的圓心角都是 1 弧度。所以 1 弧度與圓的大小無關。</figcaption>
+</figure>
+
+<div class="box thm">
+  <span class="label">公式　度與弧度的換算</span>
+  一圈的弧長是 $2\pi r$，所以一圈 $=\dfrac{2\pi r}{r}=2\pi$ 弧度，即
+  $$\pi\text{ 弧度}=180^\circ,\qquad 1\text{ 弧度}=\frac{180^\circ}{\pi}\approx57.3^\circ,\qquad 1^\circ=\frac{\pi}{180}\text{ 弧度}.$$
+  <table>
+    <tr><th>度</th><td>$0^\circ$</td><td>$30^\circ$</td><td>$45^\circ$</td><td>$60^\circ$</td><td>$90^\circ$</td><td>$120^\circ$</td><td>$135^\circ$</td><td>$150^\circ$</td><td>$180^\circ$</td><td>$270^\circ$</td><td>$360^\circ$</td></tr>
+    <tr><th>弧度</th><td>$0$</td><td>$\frac\pi6$</td><td>$\frac\pi4$</td><td>$\frac\pi3$</td><td>$\frac\pi2$</td><td>$\frac{2\pi}3$</td><td>$\frac{3\pi}4$</td><td>$\frac{5\pi}6$</td><td>$\pi$</td><td>$\frac{3\pi}2$</td><td>$2\pi$</td></tr>
+  </table>
+  <strong>換算步驟：</strong>度化弧度：乘 $\dfrac\pi{180}$；弧度化度：乘 $\dfrac{180}\pi$。同界角改寫為 $\theta+2k\pi$。<br>
+  <strong>例：</strong>$150^\circ\times\dfrac\pi{180}=\dfrac{150\pi}{180}=\dfrac{5\pi}6$（分子分母同除以 30）。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　為什麼要用弧度？</span>
+  <ul>
+    <li><strong>公式最乾淨：</strong>弧長 $s=r\theta$、扇形面積 $A=\dfrac12r^2\theta$ 都只有一個乘法，如果用度就要多一個 $\dfrac{\pi}{180}$。</li>
+    <li><strong>單位圓上角就是弧長：</strong>在單位圓（$r=1$）上，弧長 $s$ 正好等於角 $\theta$（弧度）。所以 $\sin\theta$ 的 $\theta$ 可以看成一個普通的實數，可以畫在數線上，也可以和 $x$ 一起運算。</li>
+    <li><strong>微積分的需要：</strong>之後學導數時，只有弧度會讓 $(\sin x)'=\cos x$ 成立，度數則會多出 $\dfrac\pi{180}$。</li>
+  </ul>
+  <strong>為什麼弧度跟半徑大小無關？</strong>同一個圓心角，放在大圓或小圓，所對的弧長與半徑成正比（扇形彼此相似），所以 $\dfrac sr$ 是固定值，只由角的「張開程度」決定。因此弧度是一個<strong>沒有單位的純數</strong>（長度除以長度），可以直接和其他實數一起運算，這正是它在數學上方便的原因。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 25（基本）</span>
+  (1) 將 $150^\circ$、$-225^\circ$ 化為弧度。(2) 將 $\dfrac{3\pi}4$、$\dfrac{7\pi}{6}$、$2$ 化為度。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>度化弧度乘 $\dfrac\pi{180}$；弧度化度乘 $\dfrac{180}\pi$。<br>
+    (1) $150\times\dfrac\pi{180}=\dfrac{5\pi}6$；$-225\times\dfrac\pi{180}=-\dfrac{5\pi}4$（$225\div45=5$，$180\div45=4$）。<br>
+    (2) $\dfrac{3\pi}4\times\dfrac{180^\circ}\pi=135^\circ$；$\dfrac{7\pi}6\times\dfrac{180^\circ}\pi=210^\circ$；$2\times\dfrac{180^\circ}\pi=\dfrac{360^\circ}\pi\approx114.6^\circ$。<br>
+    <strong>檢查：</strong>$\pi$ 弧度就是 $180^\circ$，所以 $\dfrac{3\pi}4$ 應該是 $180^\circ\times\dfrac34=135^\circ$，與計算相同。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 26（逆向）</span>
+  一段圓弧長 6 公分，所對的圓心角為 $1.5$ 弧度。求此圓弧所在圓的半徑。
+  <details><summary>看詳解</summary><div>
+    <strong>想法（逆向）：</strong>弧度的定義是 $\theta=\dfrac sr$，已知 $s$ 與 $\theta$，就可以反推 $r$。<br>
+    <strong>步驟 1：</strong>把 $\theta=\dfrac sr$ 改寫成 $r=\dfrac s\theta$。<br>
+    <strong>步驟 2：</strong>代入 $r=\dfrac{6}{1.5}=4$ 公分。<br>
+    <strong>檢查：</strong>半徑 4、圓心角 $1.5$ 弧度，弧長 $=4\times1.5=6$，與題目相符。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 27（應用）</span>
+  秒針長 10 公分，每分鐘轉一圈。(1) 1 分鐘內，針尖走過的弧長是多少？(2) 30 秒內呢？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>秒針是一個圓心在中心、半徑 10 的「轉動的半徑」，所以弧長可以直接用 $s=r\theta$，只要先算出轉了幾弧度。<br>
+    <strong>步驟 1（1 分鐘）：</strong>轉一圈是 $2\pi$ 弧度，$s=10\times2\pi=20\pi\approx62.8$ 公分。<br>
+    <strong>步驟 2（30 秒）：</strong>30 秒是半分鐘，轉半圈，角為 $\pi$ 弧度，$s=10\times\pi=10\pi\approx31.4$ 公分。<br>
+    <strong>檢查：</strong>30 秒的弧長恰好是 1 分鐘的一半，符合「轉的角與時間成正比」。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 28（易錯）</span>
+  下列兩個敘述是否正確？(1) $\sin2$ 等於 $\sin2^\circ$。(2) $2$ 弧度大約是 $114.6^\circ$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>寫 $\sin2$ 時沒有寫單位，預設是弧度。$2^\circ$ 與 $2$ 弧度差非常多。<br>
+    <strong>(1)</strong>錯。$\sin2\approx0.909$（$2$ 弧度約 $114.6^\circ$，在第二象限），$\sin2^\circ\approx0.035$（非常接近 $0$）。兩者差很多，不能相等。<br>
+    <strong>(2)</strong>對。$2\times\dfrac{180^\circ}\pi=\dfrac{360^\circ}\pi\approx114.6^\circ$。<br>
+    <strong>提醒：</strong>用計算機時，要先確認是 DEG（度）還是 RAD（弧度）模式，否則答案會完全不同。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ul>
+    <li><strong>度與弧度混用。</strong>$s=r\theta$ 中的 $\theta$ 必須是弧度，把 $120^\circ$ 直接代入會得到荒謬的答案。</li>
+    <li><strong>把 $\pi$ 換成 $3.14$ 後才化簡。</strong>弧度題目通常要保留 $\pi$（如 $4\pi$），用近似值會失去精確性。</li>
+    <li><strong>忘記寫單位，$\sin2$ 與 $\sin2^\circ$ 混為一談。</strong>沒有寫度數符號時，一律當成弧度。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📝 本節小結</span>
+  <ul>
+    <li>弧度是「用半徑量弧」：弧長是半徑幾倍，角就是幾弧度；與圓的大小無關。</li>
+    <li>$\pi$ 弧度 $=180^\circ$，所以換算只要乘 $\dfrac\pi{180}$ 或 $\dfrac{180}\pi$。</li>
+    <li>單位圓上角與弧長相等，所以 $\sin\theta$ 的 $\theta$ 是實數，可以和 $\pi$ 一起運算。</li>
+    <li>沒有寫單位時一律是弧度；計算機要切換到 RAD 模式。</li>
+  </ul>
+</div>
+
+<h2>六、扇形的弧長與面積</h2>
+<p>有了弧度，扇形的公式會變得非常乾淨。回想用「度」時，圓心角 $n^\circ$ 的扇形弧長是 $2\pi r\times\dfrac n{360}$，又長又難記；改用弧度後只要一個乘法。</p>
+
+<figure>
+<svg width="320" height="220" viewBox="0 0 320 220" role="img" aria-label="半徑 r、圓心角 θ（弧度）的扇形，弧長 s">
+  <path d="M100,170 L260,170 A160,160 0 0 0 180,31.44 Z" fill="#e8f0f8" stroke="#2f5d8a" stroke-width="2"/>
+  <path d="M140,170 A40,40 0 0 0 120,135.36" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <text x="122" y="160" font-size="14" fill="#c0392b">θ</text>
+  <text x="170" y="190" font-size="14" fill="#1f2933">r</text>
+  <text x="122" y="95" font-size="14" fill="#1f2933">r</text>
+  <text x="248" y="88" font-size="14" fill="#2f5d8a">s = rθ</text>
+  <circle cx="100" cy="170" r="3" fill="#1f2933"/>
+  <text x="84" y="188" font-size="13" fill="#1f2933">O</text>
+</svg>
+<figcaption>圖六：扇形的半徑為 $r$，圓心角為 $\theta$（弧度），弧長為 $s=r\theta$。</figcaption>
+</figure>
+
+<div class="box thm">
+  <span class="label">公式　扇形（圓心角 $\theta$ 用弧度）</span>
+  $$\text{弧長 } s=r\theta,\qquad \text{面積 } A=\frac12r^2\theta=\frac12rs,\qquad \text{周長}=2r+s.$$
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　扇形面積公式怎麼推？（一步一步）</span>
+  <strong>步驟 1：</strong>弧長、面積都和圓心角成正比（角越大，佔的份額越大）。<br>
+  <strong>步驟 2：</strong>整圓的圓心角是 $2\pi$，弧長 $2\pi r$、面積 $\pi r^2$。<br>
+  <strong>步驟 3：</strong>圓心角 $\theta$ 的扇形佔整圓的 $\dfrac\theta{2\pi}$，所以<br>
+  $$s=2\pi r\cdot\frac{\theta}{2\pi}=r\theta,\qquad A=\pi r^2\cdot\frac{\theta}{2\pi}=\frac12r^2\theta.$$
+  <strong>步驟 4：</strong>再把 $r\theta=s$ 代入得 $A=\dfrac12rs$，形式和三角形面積「$\dfrac12\times\text{底}\times\text{高}$」很像（把扇形看成底為 $s$、高為 $r$ 的「彎曲三角形」）。<br>
+  <strong>驗算：</strong>半圓 $\theta=\pi$，$A=\dfrac12r^2\pi=\dfrac{\pi r^2}2$，正好是整圓的一半。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 29（基本）</span>
+  半徑 6、圓心角 $120^\circ$ 的扇形，求弧長與面積。
+  <details><summary>看詳解</summary><div>
+    <strong>步驟 1：</strong>公式要用弧度，先換算：$120^\circ=\dfrac{2\pi}3$。<br>
+    <strong>步驟 2：</strong>弧長 $s=6\times\dfrac{2\pi}3=4\pi$。<br>
+    <strong>步驟 3：</strong>面積 $A=\dfrac12\times6^2\times\dfrac{2\pi}3=12\pi$（或 $\dfrac12\times6\times4\pi=12\pi$）。<br>
+    <strong>檢查：</strong>$120^\circ$ 是整圓的 $\dfrac13$，整圓面積 $36\pi$，$\dfrac13\times36\pi=12\pi$，一致。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 30（應用）</span>
+  一條長 20 公分的鐵絲圍成扇形（含兩條半徑與弧）。半徑為多少時扇形面積最大？最大面積與此時的圓心角各為何？
+  <details><summary>看詳解</summary><div>
+    <strong>步驟 1：</strong>設半徑 $r$、弧長 $s$，則 $2r+s=20$，$s=20-2r$。<br>
+    <strong>步驟 2：</strong>面積 $A=\dfrac12rs=\dfrac12r(20-2r)=r(10-r)=-(r-5)^2+25$。<br>
+    <strong>步驟 3：</strong>看到二次函數，配方求最大值：$r=5$ 時 $A$ 最大為 $25$ 平方公分。<br>
+    <strong>步驟 4：</strong>此時 $s=10$，圓心角 $\theta=\dfrac sr=2$ 弧度（約 $114.6^\circ$）。<br>
+    <strong>範圍檢查：</strong>需 $s\gt0$ 且 $\theta\lt2\pi$，$r=5$ 時都滿足。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 31（綜合）</span>
+  半徑 6、圓心角 $\dfrac\pi3$ 的扇形，求弦與弧所圍成的弓形面積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>弓形 $=$ 扇形 $-$ 三角形（三角形的兩邊是半徑，底是弦）。<br>
+    <strong>步驟 1：</strong>扇形面積 $=\dfrac12\times36\times\dfrac\pi3=6\pi$。<br>
+    <strong>步驟 2：</strong>兩半徑夾 $60^\circ$ 且等長，三角形是邊長 6 的正三角形，面積 $=\dfrac{\sqrt3}4\times36=9\sqrt3$。<br>
+    <strong>步驟 3：</strong>弓形面積 $=6\pi-9\sqrt3$（約 $3.26$）。<br>
+    <strong>檢查：</strong>弓形應比扇形小，$3.26\lt6\pi\approx18.85$，合理。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 32（逆向）</span>
+  一個扇形的弧長為 8、面積為 16。求它的半徑與圓心角（弧度）。
+  <details><summary>看詳解</summary><div>
+    <strong>想法（逆向）：</strong>有兩個未知數 $r,\theta$，可用兩個公式：弧長 $s=r\theta$、面積 $A=\dfrac12rs$。<br>
+    <strong>步驟 1：</strong>由 $A=\dfrac12rs$ 得 $r=\dfrac{2A}{s}=\dfrac{2\times16}{8}=4$。<br>
+    <strong>步驟 2：</strong>由 $s=r\theta$ 得 $\theta=\dfrac sr=\dfrac84=2$ 弧度。<br>
+    <strong>檢查：</strong>面積 $\dfrac12\times4\times8=16$，與題目相符。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 33（應用）</span>
+  一個半徑 20 公分的圓形披薩，平均切成 8 塊。每一塊的面積是多少？弧長（外皮長度）是多少？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>每一塊就是圓心角相同的扇形，圓心角 $=\dfrac{2\pi}8=\dfrac\pi4$ 弧度。<br>
+    <strong>步驟 1：</strong>面積 $A=\dfrac12\times20^2\times\dfrac\pi4=50\pi\approx157.1$ 平方公分。<br>
+    <strong>步驟 2：</strong>弧長 $s=20\times\dfrac\pi4=5\pi\approx15.7$ 公分。<br>
+    <strong>檢查：</strong>8 塊面積加起來 $=8\times50\pi=400\pi$，等於整張披薩的面積 $\pi\times20^2=400\pi$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 34（易錯）</span>
+  半徑 6、圓心角 $60^\circ$ 的扇形，有同學直接代入 $A=\dfrac12r^2\theta$ 得 $\dfrac12\times36\times60=1080$。哪裡錯了？
+  <details><summary>看詳解</summary><div>
+    <strong>錯在哪：</strong>公式中的 $\theta$ 必須是弧度，他直接代入了 $60$（度）。<br>
+    <strong>正確步驟：</strong>先換算 $60^\circ=\dfrac\pi3$ 弧度，再代入：$A=\dfrac12\times36\times\dfrac\pi3=6\pi\approx18.85$。<br>
+    <strong>檢查：</strong>$60^\circ$ 是整圓的 $\dfrac16$，整圓面積 $36\pi$，$\dfrac16\times36\pi=6\pi$，正確。$1080$ 大於整圓面積 $36\pi\approx113$，明顯不合理。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　極坐標</span>
+  平面上一點 $P$ 也可以用「到原點的距離 $r$」與「$\overrightarrow{OP}$ 的方向角 $\theta$」來描述，記為 $P[r,\theta]$，稱為<strong>極坐標</strong>。由單位圓的想法立刻得到換算公式：
+  $$x=r\cos\theta,\quad y=r\sin\theta;\qquad r=\sqrt{x^2+y^2},\quad \cos\theta=\frac xr,\ \sin\theta=\frac yr.$$
+  <strong>例：</strong>(1) 把極坐標 $\left[4,\dfrac{5\pi}6\right]$ 化為直角坐標。(2) 把直角坐標 $(-1,-\sqrt3)$ 化為極坐標（$0\le\theta\lt2\pi$）。
+  <details><summary>看詳解</summary><div>
+    (1) $x=4\cos\dfrac{5\pi}6=4\times\left(-\dfrac{\sqrt3}2\right)=-2\sqrt3$，$y=4\sin\dfrac{5\pi}6=4\times\dfrac12=2$，得 $(-2\sqrt3,2)$。<br>
+    (2) $r=\sqrt{1+3}=2$，$\cos\theta=-\dfrac12$、$\sin\theta=-\dfrac{\sqrt3}2$，第三象限，參考角 $\dfrac\pi3$，$\theta=\pi+\dfrac\pi3=\dfrac{4\pi}3$，得 $\left[2,\dfrac{4\pi}3\right]$。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（扇形與全課總整理）</span>
+  <ul>
+    <li><strong>由平方關係開根號後忘記判斷正負。</strong>見第三節的說明：資料不足時要寫 $\pm$ 並分別討論。</li>
+    <li><strong>把 $r$ 當成可正可負。</strong>$r=\sqrt{x^2+y^2}$ 是距離，一定為正；正負號只來自 $x,y$。</li>
+    <li><strong>同界角只考慮一圈。</strong>寫「第二象限角 $\Rightarrow 90^\circ\lt\theta\lt180^\circ$」再除以 2，會漏掉第三象限的答案。正確：寫成 $90^\circ+360^\circ k\lt\theta\lt180^\circ+360^\circ k$。</li>
+    <li><strong>化簡公式時正負號看錯。</strong>例如寫 $\cos(90^\circ+\theta)=\sin\theta$，正確應為 $-\sin\theta$。</li>
+    <li><strong>度與弧度混用。</strong>$s=r\theta$、$A=\tfrac12r^2\theta$ 中的 $\theta$ 一定要是弧度。</li>
+    <li><strong>以為 $\tan90^\circ$ 是很大的數或 0。</strong>$90^\circ$ 終邊上的點 $x=0$，$\tan90^\circ$ <strong>沒有定義</strong>。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📝 本節小結</span>
+  <ul>
+    <li>扇形弧長 $s=r\theta$，面積 $A=\dfrac12r^2\theta=\dfrac12rs$，$\theta$ 一定用弧度。</li>
+    <li>扇形的周長是 $2r+s$，不是弧長；題目問什麼要分清楚。</li>
+    <li>已知弧長與面積時，用 $A=\dfrac12rs$ 先求 $r$，再求 $\theta=\dfrac sr$。</li>
+    <li>檢查答案是否合理：扇形面積不能超過整圓面積 $\pi r^2$。</li>
+  </ul>
+</div>
+<h2>七、三角函數的圖形：$y=\sin x$、$y=\cos x$、$y=\tan x$</h2>
+<p>前面所有的 $\sin\theta$、$\cos\theta$ 都是「某個角的函數值」。如果我們把角 $x$ 當成橫坐標、函數值 $y$ 當成縱坐標，就會得到函數的圖形。圖形可以一眼看出最大值、最小值、週期與對稱，比一串數字更容易理解。這一節的重點是：<strong>圖形怎麼畫、定義域與值域是什麼、週期與對稱從哪裡來</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義　描點法</span>
+  <strong>白話：</strong>描點法就是「先算幾個點，再用平滑的線連起來」。三角函數的圖形以 $2\pi$ 為一段重複，所以只要畫出一個週期，其他部分就是複製。<br>
+  <strong>步驟 1（列表）：</strong>選取關鍵的角 $x$（如 $0,\dfrac\pi6,\dfrac\pi4,\dfrac\pi3,\dfrac\pi2,\dots$），算出對應的 $\sin x$ 或 $\cos x$。<br>
+  <strong>步驟 2（描點）：</strong>在坐標平面上把 $(x,\sin x)$ 或 $(x,\cos x)$ 標出來。<br>
+  <strong>步驟 3（連線）：</strong>用平滑的曲線連起來，注意曲線在最高點與最低點要轉彎。<br>
+  <strong>步驟 4（複製）：</strong>利用週期 $2\pi$，把一段複製到左右兩邊。
+</div>
+
+<div class="box thm">
+  <span class="label">表格　$\sin x$、$\cos x$ 的關鍵點（$0\le x\le\pi$）</span>
+  <table>
+    <tr><th>$x$</th><td>$0$</td><td>$\frac\pi6$</td><td>$\frac\pi4$</td><td>$\frac\pi3$</td><td>$\frac\pi2$</td><td>$\frac{2\pi}3$</td><td>$\frac{3\pi}4$</td><td>$\frac{5\pi}6$</td><td>$\pi$</td></tr>
+    <tr><th>$\sin x$</th><td>$0$</td><td>$\frac12$</td><td>$\frac{\sqrt2}2$</td><td>$\frac{\sqrt3}2$</td><td>$1$</td><td>$\frac{\sqrt3}2$</td><td>$\frac{\sqrt2}2$</td><td>$\frac12$</td><td>$0$</td></tr>
+    <tr><th>$\cos x$</th><td>$1$</td><td>$\frac{\sqrt3}2$</td><td>$\frac{\sqrt2}2$</td><td>$\frac12$</td><td>$0$</td><td>$-\frac12$</td><td>$-\frac{\sqrt2}2$</td><td>$-\frac{\sqrt3}2$</td><td>$-1$</td></tr>
+  </table>
+  <strong>觀察：</strong>$\sin x$ 從 0 慢慢增加，在 $\dfrac\pi2$ 到達最大值 1，之後減少到 $\pi$ 的 0。$\cos x$ 則從 1 開始減少，在 $\pi$ 到達最小值 $-1$。
+</div>
+
+<figure>
+<svg width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="y = sin x 與 y = cos x 在 0 到 4π 的圖形，各有兩個週期">
+  <line x1="20" y1="150" x2="620" y2="150" stroke="#1f2933" stroke-width="1.5"/>
+  <polygon points="620,150 612,146 612,154" fill="#1f2933"/>
+  <text x="616" y="142" font-size="14" fill="#1f2933" font-style="italic">x</text>
+  <line x1="30" y1="280" x2="30" y2="20" stroke="#1f2933" stroke-width="1.5"/>
+  <polygon points="30,20 26,28 34,28" fill="#1f2933"/>
+  <text x="38" y="30" font-size="14" fill="#1f2933" font-style="italic">y</text>
+  <line x1="26" y1="225" x2="34" y2="225" stroke="#1f2933"/>
+  <text x="23" y="229" font-size="12" text-anchor="end" fill="#1f2933">−1</text>
+  <line x1="26" y1="75" x2="34" y2="75" stroke="#1f2933"/>
+  <text x="23" y="79" font-size="12" text-anchor="end" fill="#1f2933">1</text>
+  <text x="24" y="166" font-size="12" text-anchor="end" fill="#1f2933">O</text>
+  <line x1="30" y1="75" x2="610" y2="75" stroke="#bbbbbb" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <line x1="30" y1="225" x2="610" y2="225" stroke="#bbbbbb" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <path d="M30,150 L32.9,145.3 L35.8,140.6 L38.7,135.9 L41.6,131.3 L44.5,126.8 L47.4,122.4 L50.3,118.1 L53.2,113.9 L56.1,109.8 L59,105.9 L61.9,102.2 L64.8,98.7 L67.7,95.3 L70.6,92.2 L73.5,89.3 L76.4,86.7 L79.3,84.3 L82.2,82.1 L85.1,80.3 L88,78.7 L90.9,77.4 L93.8,76.3 L96.7,75.6 L99.6,75.1 L102.5,75 L105.4,75.1 L108.3,75.6 L111.2,76.3 L114.1,77.4 L117,78.7 L119.9,80.3 L122.8,82.1 L125.7,84.3 L128.6,86.7 L131.5,89.3 L134.4,92.2 L137.3,95.3 L140.2,98.7 L143.1,102.2 L146,105.9 L148.9,109.8 L151.8,113.9 L154.7,118.1 L157.6,122.4 L160.5,126.8 L163.4,131.3 L166.3,135.9 L169.2,140.6 L172.1,145.3 L175,150 L177.9,154.7 L180.8,159.4 L183.7,164.1 L186.6,168.7 L189.5,173.2 L192.4,177.6 L195.3,181.9 L198.2,186.1 L201.1,190.2 L204,194.1 L206.9,197.8 L209.8,201.3 L212.7,204.7 L215.6,207.8 L218.5,210.7 L221.4,213.3 L224.3,215.7 L227.2,217.9 L230.1,219.7 L233,221.3 L235.9,222.6 L238.8,223.7 L241.7,224.4 L244.6,224.9 L247.5,225 L250.4,224.9 L253.3,224.4 L256.2,223.7 L259.1,222.6 L262,221.3 L264.9,219.7 L267.8,217.9 L270.7,215.7 L273.6,213.3 L276.5,210.7 L279.4,207.8 L282.3,204.7 L285.2,201.3 L288.1,197.8 L291,194.1 L293.9,190.2 L296.8,186.1 L299.7,181.9 L302.6,177.6 L305.5,173.2 L308.4,168.7 L311.3,164.1 L314.2,159.4 L317.1,154.7 L320,150 L322.9,145.3 L325.8,140.6 L328.7,135.9 L331.6,131.3 L334.5,126.8 L337.4,122.4 L340.3,118.1 L343.2,113.9 L346.1,109.8 L349,105.9 L351.9,102.2 L354.8,98.7 L357.7,95.3 L360.6,92.2 L363.5,89.3 L366.4,86.7 L369.3,84.3 L372.2,82.1 L375.1,80.3 L378,78.7 L380.9,77.4 L383.8,76.3 L386.7,75.6 L389.6,75.1 L392.5,75 L395.4,75.1 L398.3,75.6 L401.2,76.3 L404.1,77.4 L407,78.7 L409.9,80.3 L412.8,82.1 L415.7,84.3 L418.6,86.7 L421.5,89.3 L424.4,92.2 L427.3,95.3 L430.2,98.7 L433.1,102.2 L436,105.9 L438.9,109.8 L441.8,113.9 L444.7,118.1 L447.6,122.4 L450.5,126.8 L453.4,131.3 L456.3,135.9 L459.2,140.6 L462.1,145.3 L465,150 L467.9,154.7 L470.8,159.4 L473.7,164.1 L476.6,168.7 L479.5,173.2 L482.4,177.6 L485.3,181.9 L488.2,186.1 L491.1,190.2 L494,194.1 L496.9,197.8 L499.8,201.3 L502.7,204.7 L505.6,207.8 L508.5,210.7 L511.4,213.3 L514.3,215.7 L517.2,217.9 L520.1,219.7 L523,221.3 L525.9,222.6 L528.8,223.7 L531.7,224.4 L534.6,224.9 L537.5,225 L540.4,224.9 L543.3,224.4 L546.2,223.7 L549.1,222.6 L552,221.3 L554.9,219.7 L557.8,217.9 L560.7,215.7 L563.6,213.3 L566.5,210.7 L569.4,207.8 L572.3,204.7 L575.2,201.3 L578.1,197.8 L581,194.1 L583.9,190.2 L586.8,186.1 L589.7,181.9 L592.6,177.6 L595.5,173.2 L598.4,168.7 L601.3,164.1 L604.2,159.4 L607.1,154.7 L610,150" fill="none" stroke="#2f5d8a" stroke-width="2.4"/>
+  <path d="M30,75 L32.9,75.1 L35.8,75.6 L38.7,76.3 L41.6,77.4 L44.5,78.7 L47.4,80.3 L50.3,82.1 L53.2,84.3 L56.1,86.7 L59,89.3 L61.9,92.2 L64.8,95.3 L67.7,98.7 L70.6,102.2 L73.5,105.9 L76.4,109.8 L79.3,113.9 L82.2,118.1 L85.1,122.4 L88,126.8 L90.9,131.3 L93.8,135.9 L96.7,140.6 L99.6,145.3 L102.5,150 L105.4,154.7 L108.3,159.4 L111.2,164.1 L114.1,168.7 L117,173.2 L119.9,177.6 L122.8,181.9 L125.7,186.1 L128.6,190.2 L131.5,194.1 L134.4,197.8 L137.3,201.3 L140.2,204.7 L143.1,207.8 L146,210.7 L148.9,213.3 L151.8,215.7 L154.7,217.9 L157.6,219.7 L160.5,221.3 L163.4,222.6 L166.3,223.7 L169.2,224.4 L172.1,224.9 L175,225 L177.9,224.9 L180.8,224.4 L183.7,223.7 L186.6,222.6 L189.5,221.3 L192.4,219.7 L195.3,217.9 L198.2,215.7 L201.1,213.3 L204,210.7 L206.9,207.8 L209.8,204.7 L212.7,201.3 L215.6,197.8 L218.5,194.1 L221.4,190.2 L224.3,186.1 L227.2,181.9 L230.1,177.6 L233,173.2 L235.9,168.7 L238.8,164.1 L241.7,159.4 L244.6,154.7 L247.5,150 L250.4,145.3 L253.3,140.6 L256.2,135.9 L259.1,131.3 L262,126.8 L264.9,122.4 L267.8,118.1 L270.7,113.9 L273.6,109.8 L276.5,105.9 L279.4,102.2 L282.3,98.7 L285.2,95.3 L288.1,92.2 L291,89.3 L293.9,86.7 L296.8,84.3 L299.7,82.1 L302.6,80.3 L305.5,78.7 L308.4,77.4 L311.3,76.3 L314.2,75.6 L317.1,75.1 L320,75 L322.9,75.1 L325.8,75.6 L328.7,76.3 L331.6,77.4 L334.5,78.7 L337.4,80.3 L340.3,82.1 L343.2,84.3 L346.1,86.7 L349,89.3 L351.9,92.2 L354.8,95.3 L357.7,98.7 L360.6,102.2 L363.5,105.9 L366.4,109.8 L369.3,113.9 L372.2,118.1 L375.1,122.4 L378,126.8 L380.9,131.3 L383.8,135.9 L386.7,140.6 L389.6,145.3 L392.5,150 L395.4,154.7 L398.3,159.4 L401.2,164.1 L404.1,168.7 L407,173.2 L409.9,177.6 L412.8,181.9 L415.7,186.1 L418.6,190.2 L421.5,194.1 L424.4,197.8 L427.3,201.3 L430.2,204.7 L433.1,207.8 L436,210.7 L438.9,213.3 L441.8,215.7 L444.7,217.9 L447.6,219.7 L450.5,221.3 L453.4,222.6 L456.3,223.7 L459.2,224.4 L462.1,224.9 L465,225 L467.9,224.9 L470.8,224.4 L473.7,223.7 L476.6,222.6 L479.5,221.3 L482.4,219.7 L485.3,217.9 L488.2,215.7 L491.1,213.3 L494,210.7 L496.9,207.8 L499.8,204.7 L502.7,201.3 L505.6,197.8 L508.5,194.1 L511.4,190.2 L514.3,186.1 L517.2,181.9 L520.1,177.6 L523,173.2 L525.9,168.7 L528.8,164.1 L531.7,159.4 L534.6,154.7 L537.5,150 L540.4,145.3 L543.3,140.6 L546.2,135.9 L549.1,131.3 L552,126.8 L554.9,122.4 L557.8,118.1 L560.7,113.9 L563.6,109.8 L566.5,105.9 L569.4,102.2 L572.3,98.7 L575.2,95.3 L578.1,92.2 L581,89.3 L583.9,86.7 L586.8,84.3 L589.7,82.1 L592.6,80.3 L595.5,78.7 L598.4,77.4 L601.3,76.3 L604.2,75.6 L607.1,75.1 L610,75" fill="none" stroke="#c0392b" stroke-width="2.4"/>
+  <text x="30" y="166" font-size="12" text-anchor="middle" fill="#1f2933">0</text>
+  <text x="102.5" y="166" font-size="12" text-anchor="middle" fill="#1f2933">π/2</text>
+  <text x="175" y="166" font-size="12" text-anchor="middle" fill="#1f2933">π</text>
+  <text x="247.5" y="166" font-size="12" text-anchor="middle" fill="#1f2933">3π/2</text>
+  <text x="320" y="166" font-size="12" text-anchor="middle" fill="#1f2933">2π</text>
+  <text x="392.5" y="166" font-size="12" text-anchor="middle" fill="#1f2933">5π/2</text>
+  <text x="465" y="166" font-size="12" text-anchor="middle" fill="#1f2933">3π</text>
+  <text x="537.5" y="166" font-size="12" text-anchor="middle" fill="#1f2933">7π/2</text>
+  <text x="610" y="166" font-size="12" text-anchor="middle" fill="#1f2933">4π</text>
+  <text x="70" y="18" font-size="14" fill="#2f5d8a">藍色：y = sin x</text>
+  <text x="230" y="18" font-size="14" fill="#c0392b">紅色：y = cos x</text>
+</svg>
+<figcaption>圖七：$y=\sin x$（藍）與 $y=\cos x$（紅）在 $0$ 到 $4\pi$ 之間，各有兩個週期。兩條曲線形狀完全相同，只是左右相差 $\dfrac\pi2$。</figcaption>
+</figure>
+
+<div class="box why">
+  <span class="label">為什麼　為什麼週期是 $2\pi$？</span>
+  <strong>步驟 1：</strong>由第四節的週期性，$\sin(x+2\pi)=\sin x$，所以圖形每走 $2\pi$ 就完全重複。<br>
+  <strong>步驟 2：</strong>$2\pi$ 是最小正週期。若有更小的正數 $T$ 也滿足 $\sin(x+T)=\sin x$，那麼 $x=\dfrac\pi2$ 時 $\sin\!\left(\dfrac\pi2+T\right)=\cos T$ 必須等於 $1$，只有 $T=2\pi k$ 才能讓 $\cos T=1$，所以最小正週期是 $2\pi$。<br>
+  <strong>步驟 3：</strong>一個週期中有一個完整的「上升、下降、再上升」，所以 $\sin x$ 在一個週期內取到所有值 $[-1,1]$。
+</div>
+
+<div class="box thm">
+  <span class="label">性質　正弦與餘弦函數</span>
+  <table>
+    <tr><th></th><th>$y=\sin x$</th><th>$y=\cos x$</th></tr>
+    <tr><td>定義域</td><td>全體實數 $\mathbb R$</td><td>全體實數 $\mathbb R$</td></tr>
+    <tr><td>值域</td><td>$[-1,1]$</td><td>$[-1,1]$</td></tr>
+    <tr><td>週期</td><td>$2\pi$</td><td>$2\pi$</td></tr>
+    <tr><td>最大值 $1$ 的位置</td><td>$x=\dfrac\pi2+2k\pi$</td><td>$x=2k\pi$</td></tr>
+    <tr><td>最小值 $-1$ 的位置</td><td>$x=\dfrac{3\pi}2+2k\pi$</td><td>$x=\pi+2k\pi$</td></tr>
+    <tr><td>奇偶性</td><td>奇函數（$\sin(-x)=-\sin x$，圖形對原點對稱）</td><td>偶函數（$\cos(-x)=\cos x$，圖形對 $y$ 軸對稱）</td></tr>
+  </table>
+  $k$ 為整數。
+</div>
+
+<div class="box def">
+  <span class="label">定義　正切函數 $y=\tan x$</span>
+  $\tan x=\dfrac{\sin x}{\cos x}$，所以只要 $\cos x\ne0$ 就有定義，也就是 $x\ne\dfrac\pi2+k\pi$。圖形在 $x=\dfrac\pi2+k\pi$ 處有<strong>鉛直漸近線</strong>（曲線無限靠近但永遠不會碰到的直線）。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　正切的週期是 $\pi$？漸近線從哪裡來？</span>
+  <strong>步驟 1（週期）：</strong>角 $x+\pi$ 的終邊與 $x$ 對原點對稱，點的坐標 $(\cos x,\sin x)$ 變成 $(-\cos x,-\sin x)$。<br>
+  <strong>步驟 2：</strong>所以 $\tan(x+\pi)=\dfrac{-\sin x}{-\cos x}=\tan x$。週期是 $\pi$，不是 $2\pi$。<br>
+  <strong>步驟 3（漸近線）：</strong>$\tan x=\dfrac{\sin x}{\cos x}$，當 $\cos x\to0$ 時分母趨近 0，而分子 $\sin x$ 在 $x=\dfrac\pi2$ 時是 1（不為 0），所以 $\tan x$ 的絕對值趨近無限大。這就是漸近線。<br>
+  <strong>步驟 4（值域）：</strong>$\tan x$ 可以取到任何實數，所以值域是全體實數 $\mathbb R$。
+</div>
+
+<figure>
+<svg width="540" height="340" viewBox="0 0 540 340" role="img" aria-label="y = tan x 的圖形，在 x = ±π/2 處有鉛直漸近線">
+  <line x1="20" y1="170" x2="520" y2="170" stroke="#1f2933" stroke-width="1.5"/>
+  <polygon points="520,170 512,166 512,174" fill="#1f2933"/>
+  <text x="516" y="162" font-size="14" fill="#1f2933" font-style="italic">x</text>
+  <line x1="270" y1="320" x2="270" y2="20" stroke="#1f2933" stroke-width="1.5"/>
+  <polygon points="270,20 266,28 274,28" fill="#1f2933"/>
+  <text x="278" y="30" font-size="14" fill="#1f2933" font-style="italic">y</text>
+  <line x1="266" y1="263.3" x2="274" y2="263.3" stroke="#1f2933"/>
+  <text x="263" y="267.3" font-size="12" text-anchor="end" fill="#1f2933">−3</text>
+  <line x1="266" y1="232.2" x2="274" y2="232.2" stroke="#1f2933"/>
+  <text x="263" y="236.2" font-size="12" text-anchor="end" fill="#1f2933">−2</text>
+  <line x1="266" y1="201.1" x2="274" y2="201.1" stroke="#1f2933"/>
+  <text x="263" y="205.1" font-size="12" text-anchor="end" fill="#1f2933">−1</text>
+  <line x1="266" y1="138.9" x2="274" y2="138.9" stroke="#1f2933"/>
+  <text x="263" y="142.9" font-size="12" text-anchor="end" fill="#1f2933">1</text>
+  <line x1="266" y1="107.8" x2="274" y2="107.8" stroke="#1f2933"/>
+  <text x="263" y="111.8" font-size="12" text-anchor="end" fill="#1f2933">2</text>
+  <line x1="266" y1="76.7" x2="274" y2="76.7" stroke="#1f2933"/>
+  <text x="263" y="80.7" font-size="12" text-anchor="end" fill="#1f2933">3</text>
+  <text x="264" y="186" font-size="12" text-anchor="end" fill="#1f2933">O</text>
+  <line x1="165.3" y1="310" x2="165.3" y2="30" stroke="#888888" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="374.7" y1="310" x2="374.7" y2="30" stroke="#888888" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <path d="M60.6,170 L61,169.8 L61.5,169.6 L61.9,169.4 L62.4,169.2 L62.8,168.9 L63.3,168.7 L63.7,168.5 L64.2,168.3 L64.6,168.1 L65.1,167.9 L65.5,167.7 L66,167.5 L66.4,167.3 L66.9,167 L67.3,166.8 L67.8,166.6 L68.2,166.4 L68.7,166.2 L69.1,166 L69.6,165.8 L70,165.6 L70.5,165.3 L70.9,165.1 L71.4,164.9 L71.8,164.7 L72.3,164.5 L72.7,164.3 L73.2,164 L73.6,163.8 L74.1,163.6 L74.5,163.4 L75,163.2 L75.4,162.9 L75.9,162.7 L76.3,162.5 L76.8,162.3 L77.2,162.1 L77.7,161.8 L78.1,161.6 L78.6,161.4 L79,161.1 L79.5,160.9 L79.9,160.7 L80.4,160.5 L80.8,160.2 L81.3,160 L81.7,159.8 L82.2,159.5 L82.6,159.3 L83.1,159.1 L83.5,158.8 L84,158.6 L84.4,158.3 L84.9,158.1 L85.3,157.9 L85.8,157.6 L86.3,157.4 L86.7,157.1 L87.2,156.9 L87.6,156.6 L88.1,156.4 L88.5,156.1 L89,155.9 L89.4,155.6 L89.9,155.4 L90.3,155.1 L90.8,154.9 L91.2,154.6 L91.7,154.3 L92.1,154.1 L92.6,153.8 L93,153.5 L93.5,153.3 L93.9,153 L94.4,152.7 L94.8,152.4 L95.3,152.2 L95.7,151.9 L96.2,151.6 L96.6,151.3 L97.1,151 L97.5,150.7 L98,150.4 L98.4,150.2 L98.9,149.9 L99.3,149.6 L99.8,149.3 L100.2,148.9 L100.7,148.6 L101.1,148.3 L101.6,148 L102,147.7 L102.5,147.4 L102.9,147.1 L103.4,146.7 L103.8,146.4 L104.3,146.1 L104.7,145.7 L105.2,145.4 L105.6,145 L106.1,144.7 L106.5,144.3 L107,144 L107.4,143.6 L107.9,143.3 L108.3,142.9 L108.8,142.5 L109.2,142.1 L109.7,141.8 L110.1,141.4 L110.6,141 L111,140.6 L111.5,140.2 L111.9,139.8 L112.4,139.4 L112.8,139 L113.3,138.5 L113.7,138.1 L114.2,137.7 L114.6,137.2 L115.1,136.8 L115.5,136.3 L116,135.9 L116.4,135.4 L116.9,134.9 L117.3,134.5 L117.8,134 L118.3,133.5 L118.7,133 L119.2,132.5 L119.6,131.9 L120.1,131.4 L120.5,130.9 L121,130.3 L121.4,129.8 L121.9,129.2 L122.3,128.6 L122.8,128 L123.2,127.4 L123.7,126.8 L124.1,126.2 L124.6,125.6 L125,124.9 L125.5,124.3 L125.9,123.6 L126.4,122.9 L126.8,122.2 L127.3,121.5 L127.7,120.8 L128.2,120 L128.6,119.2 L129.1,118.5 L129.5,117.7 L130,116.9 L130.4,116 L130.9,115.2 L131.3,114.3 L131.8,113.4 L132.2,112.5 L132.7,111.5 L133.1,110.6 L133.6,109.6 L134,108.6 L134.5,107.5 L134.9,106.5 L135.4,105.4 L135.8,104.2 L136.3,103.1 L136.7,101.8 L137.2,100.6 L137.6,99.3 L138.1,98 L138.5,96.7 L139,95.3 L139.4,93.8 L139.9,92.3 L140.3,90.8 L140.8,89.2 L141.2,87.5 L141.7,85.8 L142.1,84 L142.6,82.2 L143,80.2 L143.5,78.2 L143.9,76.1 L144.4,74 L144.8,71.7 L145.3,69.4 L145.7,66.9 L146.2,64.3 L146.6,61.6 L147.1,58.8 L147.5,55.8 L148,52.7 L148.4,49.4 L148.9,45.9 L149.4,42.3 L149.8,38.4 L150.3,34.3 L150.7,30" fill="none" stroke="#2f5d8a" stroke-width="2.4"/>
+  <path d="M179.9,310 L180.8,301.6 L181.7,294.1 L182.6,287.3 L183.5,281.2 L184.4,275.7 L185.3,270.6 L186.2,266 L187.1,261.8 L188,257.8 L188.9,254.2 L189.8,250.8 L190.7,247.7 L191.6,244.7 L192.5,242 L193.4,239.4 L194.3,236.9 L195.2,234.6 L196.1,232.5 L197,230.4 L197.9,228.5 L198.8,226.6 L199.7,224.8 L200.6,223.1 L201.5,221.5 L202.4,220 L203.3,218.5 L204.2,217.1 L205.1,215.7 L206,214.4 L206.9,213.2 L207.8,212 L208.7,210.8 L209.6,209.7 L210.5,208.6 L211.4,207.5 L212.3,206.5 L213.2,205.5 L214.1,204.6 L215,203.7 L215.9,202.8 L216.8,201.9 L217.7,201 L218.6,200.2 L219.5,199.4 L220.4,198.6 L221.3,197.9 L222.2,197.1 L223.1,196.4 L224,195.7 L224.9,195 L225.8,194.3 L226.7,193.6 L227.6,192.9 L228.5,192.3 L229.4,191.7 L230.3,191.1 L231.2,190.4 L232.1,189.8 L233,189.3 L233.9,188.7 L234.8,188.1 L235.7,187.6 L236.6,187 L237.5,186.5 L238.5,185.9 L239.4,185.4 L240.3,184.9 L241.2,184.4 L242.1,183.9 L243,183.4 L243.9,182.9 L244.8,182.4 L245.7,181.9 L246.6,181.4 L247.5,180.9 L248.4,180.5 L249.3,180 L250.2,179.5 L251.1,179.1 L252,178.6 L252.9,178.2 L253.8,177.7 L254.7,177.3 L255.6,176.8 L256.5,176.4 L257.4,176 L258.3,175.5 L259.2,175.1 L260.1,174.7 L261,174.2 L261.9,173.8 L262.8,173.4 L263.7,173 L264.6,172.5 L265.5,172.1 L266.4,171.7 L267.3,171.3 L268.2,170.8 L269.1,170.4 L270,170 L270.9,169.6 L271.8,169.2 L272.7,168.7 L273.6,168.3 L274.5,167.9 L275.4,167.5 L276.3,167 L277.2,166.6 L278.1,166.2 L279,165.8 L279.9,165.3 L280.8,164.9 L281.7,164.5 L282.6,164 L283.5,163.6 L284.4,163.2 L285.3,162.7 L286.2,162.3 L287.1,161.8 L288,161.4 L288.9,160.9 L289.8,160.5 L290.7,160 L291.6,159.5 L292.5,159.1 L293.4,158.6 L294.3,158.1 L295.2,157.6 L296.1,157.1 L297,156.6 L297.9,156.1 L298.8,155.6 L299.7,155.1 L300.6,154.6 L301.5,154.1 L302.5,153.5 L303.4,153 L304.3,152.4 L305.2,151.9 L306.1,151.3 L307,150.7 L307.9,150.2 L308.8,149.6 L309.7,148.9 L310.6,148.3 L311.5,147.7 L312.4,147.1 L313.3,146.4 L314.2,145.7 L315.1,145 L316,144.3 L316.9,143.6 L317.8,142.9 L318.7,142.1 L319.6,141.4 L320.5,140.6 L321.4,139.8 L322.3,139 L323.2,138.1 L324.1,137.2 L325,136.3 L325.9,135.4 L326.8,134.5 L327.7,133.5 L328.6,132.5 L329.5,131.4 L330.4,130.3 L331.3,129.2 L332.2,128 L333.1,126.8 L334,125.6 L334.9,124.3 L335.8,122.9 L336.7,121.5 L337.6,120 L338.5,118.5 L339.4,116.9 L340.3,115.2 L341.2,113.4 L342.1,111.5 L343,109.6 L343.9,107.5 L344.8,105.4 L345.7,103.1 L346.6,100.6 L347.5,98 L348.4,95.3 L349.3,92.3 L350.2,89.2 L351.1,85.8 L352,82.2 L352.9,78.2 L353.8,74 L354.7,69.4 L355.6,64.3 L356.5,58.8 L357.4,52.7 L358.3,45.9 L359.2,38.4 L360.1,30" fill="none" stroke="#2f5d8a" stroke-width="2.4"/>
+  <path d="M389.3,310 L389.7,305.7 L390.2,301.6 L390.6,297.7 L391.1,294.1 L391.6,290.6 L392,287.3 L392.5,284.2 L392.9,281.2 L393.4,278.4 L393.8,275.7 L394.3,273.1 L394.7,270.6 L395.2,268.3 L395.6,266 L396.1,263.9 L396.5,261.8 L397,259.8 L397.4,257.8 L397.9,256 L398.3,254.2 L398.8,252.5 L399.2,250.8 L399.7,249.2 L400.1,247.7 L400.6,246.2 L401,244.7 L401.5,243.3 L401.9,242 L402.4,240.7 L402.8,239.4 L403.3,238.2 L403.7,236.9 L404.2,235.8 L404.6,234.6 L405.1,233.5 L405.5,232.5 L406,231.4 L406.4,230.4 L406.9,229.4 L407.3,228.5 L407.8,227.5 L408.2,226.6 L408.7,225.7 L409.1,224.8 L409.6,224 L410,223.1 L410.5,222.3 L410.9,221.5 L411.4,220.8 L411.8,220 L412.3,219.2 L412.7,218.5 L413.2,217.8 L413.6,217.1 L414.1,216.4 L414.5,215.7 L415,215.1 L415.4,214.4 L415.9,213.8 L416.3,213.2 L416.8,212.6 L417.2,212 L417.7,211.4 L418.1,210.8 L418.6,210.2 L419,209.7 L419.5,209.1 L419.9,208.6 L420.4,208.1 L420.8,207.5 L421.3,207 L421.7,206.5 L422.2,206 L422.7,205.5 L423.1,205.1 L423.6,204.6 L424,204.1 L424.5,203.7 L424.9,203.2 L425.4,202.8 L425.8,202.3 L426.3,201.9 L426.7,201.5 L427.2,201 L427.6,200.6 L428.1,200.2 L428.5,199.8 L429,199.4 L429.4,199 L429.9,198.6 L430.3,198.2 L430.8,197.9 L431.2,197.5 L431.7,197.1 L432.1,196.7 L432.6,196.4 L433,196 L433.5,195.7 L433.9,195.3 L434.4,195 L434.8,194.6 L435.3,194.3 L435.7,193.9 L436.2,193.6 L436.6,193.3 L437.1,192.9 L437.5,192.6 L438,192.3 L438.4,192 L438.9,191.7 L439.3,191.4 L439.8,191.1 L440.2,190.7 L440.7,190.4 L441.1,190.1 L441.6,189.8 L442,189.6 L442.5,189.3 L442.9,189 L443.4,188.7 L443.8,188.4 L444.3,188.1 L444.7,187.8 L445.2,187.6 L445.6,187.3 L446.1,187 L446.5,186.7 L447,186.5 L447.4,186.2 L447.9,185.9 L448.3,185.7 L448.8,185.4 L449.2,185.1 L449.7,184.9 L450.1,184.6 L450.6,184.4 L451,184.1 L451.5,183.9 L451.9,183.6 L452.4,183.4 L452.8,183.1 L453.3,182.9 L453.7,182.6 L454.2,182.4 L454.7,182.1 L455.1,181.9 L455.6,181.7 L456,181.4 L456.5,181.2 L456.9,180.9 L457.4,180.7 L457.8,180.5 L458.3,180.2 L458.7,180 L459.2,179.8 L459.6,179.5 L460.1,179.3 L460.5,179.1 L461,178.9 L461.4,178.6 L461.9,178.4 L462.3,178.2 L462.8,177.9 L463.2,177.7 L463.7,177.5 L464.1,177.3 L464.6,177.1 L465,176.8 L465.5,176.6 L465.9,176.4 L466.4,176.2 L466.8,176 L467.3,175.7 L467.7,175.5 L468.2,175.3 L468.6,175.1 L469.1,174.9 L469.5,174.7 L470,174.4 L470.4,174.2 L470.9,174 L471.3,173.8 L471.8,173.6 L472.2,173.4 L472.7,173.2 L473.1,173 L473.6,172.7 L474,172.5 L474.5,172.3 L474.9,172.1 L475.4,171.9 L475.8,171.7 L476.3,171.5 L476.7,171.3 L477.2,171.1 L477.6,170.8 L478.1,170.6 L478.5,170.4 L479,170.2 L479.4,170" fill="none" stroke="#2f5d8a" stroke-width="2.4"/>
+  <text x="60.6" y="186" font-size="12" text-anchor="middle" fill="#1f2933">−π</text>
+  <text x="165.3" y="186" font-size="12" text-anchor="middle" fill="#1f2933">−π/2</text>
+  <text x="374.7" y="186" font-size="12" text-anchor="middle" fill="#1f2933">π/2</text>
+  <text x="479.4" y="186" font-size="12" text-anchor="middle" fill="#1f2933">π</text>
+  <circle cx="322.4" cy="138.9" r="4" fill="#c0392b"/>
+  <circle cx="217.6" cy="201.1" r="4" fill="#c0392b"/>
+  <text x="380.1" y="42.4" font-size="12" fill="#888888" text-anchor="start">x = π/2</text>
+  <text x="159.9" y="297.6" font-size="12" fill="#888888" text-anchor="end">x = −π/2</text>
+  <text x="60" y="14" font-size="14" fill="#2f5d8a">藍色：y = tan x（漸近線為灰色虛線）</text>
+</svg>
+<figcaption>圖八：$y=\tan x$ 在 $-\pi$ 到 $\pi$ 之間的圖形。灰色虛線是漸近線 $x=\pm\dfrac\pi2$。特殊點：$(0,0)$、$\left(\dfrac\pi4,1\right)$、$\left(-\dfrac\pi4,-1\right)$。</figcaption>
+</figure>
+
+<div class="box thm">
+  <span class="label">性質　正切函數</span>
+  <table>
+    <tr><th></th><th>$y=\tan x$</th></tr>
+    <tr><td>定義域</td><td>$x\ne\dfrac\pi2+k\pi$（$k$ 為整數）</td></tr>
+    <tr><td>值域</td><td>全體實數 $\mathbb R$（沒有上下界）</td></tr>
+    <tr><td>週期</td><td>$\pi$</td></tr>
+    <tr><td>漸近線</td><td>$x=\dfrac\pi2+k\pi$</td></tr>
+    <tr><td>奇偶性</td><td>奇函數（$\tan(-x)=-\tan x$）</td></tr>
+  </table>
+  <strong>畫圖步驟：</strong>(1) 先畫漸近線 $x=\pm\dfrac\pi2$（虛線）；(2) 描出 $(0,0)$ 與 $\left(\pm\dfrac\pi4,\pm1\right)$；(3) 曲線在兩條漸近線之間從下往上穿過原點，靠近漸近線時向上或向下衝出去；(4) 利用週期 $\pi$ 複製。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 35（基本）</span>
+  求 $y=\sin x$ 在 $0\le x\le2\pi$ 的最大值與最小值，並說明它們在哪裡取得。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>正弦的值域是 $[-1,1]$，所以最大值最多是 1，最小值最少是 $-1$。只要找出取得這些值的位置。<br>
+    <strong>步驟 1：</strong>$\sin x=1$ 的位置：$x=\dfrac\pi2$（在 $[0,2\pi]$ 內，唯一一個）。<br>
+    <strong>步驟 2：</strong>$\sin x=-1$ 的位置：$x=\dfrac{3\pi}2$。<br>
+    <strong>答：</strong>最大值 $1$，在 $x=\dfrac\pi2$ 取得；最小值 $-1$，在 $x=\dfrac{3\pi}2$ 取得。<br>
+    <strong>檢查：</strong>查表 $\sin\dfrac\pi2=1$、$\sin\dfrac{3\pi}2=-1$，符合。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 36（逆向）</span>
+  在 $0\le x\lt2\pi$ 中，解 $\sin x=-\dfrac12$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法（逆向）：</strong>從函數值反推角。先找「參考角」，再依象限決定正負，最後看圖形在一個週期內有幾個交點。<br>
+    <strong>步驟 1：</strong>$\left|\sin x\right|=\dfrac12$ 的參考角是 $\dfrac\pi6$。<br>
+    <strong>步驟 2：</strong>$\sin\lt0$ 在第三、四象限，所以 $x=\pi+\dfrac\pi6=\dfrac{7\pi}6$，以及 $x=2\pi-\dfrac\pi6=\dfrac{11\pi}6$。<br>
+    <strong>檢查：</strong>代入 $\sin\dfrac{7\pi}6=-\dfrac12$、$\sin\dfrac{11\pi}6=-\dfrac12$，都對。圖形在一個週期內與直線 $y=-\dfrac12$ 恰好交兩次，符合。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 37（應用）</span>
+  甲、乙兩個週期現象分別用 $y=\sin x$ 與 $y=\cos x$ 描述（$x$ 為時間的某種單位換算）。求它們在 $0\le x\le2\pi$ 中相同的時刻。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>「相同」就是 $\sin x=\cos x$，也就是兩條曲線的交點。<br>
+    <strong>步驟 1：</strong>兩邊同除以 $\cos x$（先確認 $\cos x\ne0$：若 $\cos x=0$，則 $\sin x=\pm1\ne0$，矛盾，所以不必擔心除以 0），得 $\tan x=1$。<br>
+    <strong>步驟 2：</strong>$\tan x=1$ 的解為 $x=\dfrac\pi4+k\pi$，在 $[0,2\pi]$ 中有 $x=\dfrac\pi4$ 與 $x=\dfrac{5\pi}4$。<br>
+    <strong>檢查：</strong>$\sin\dfrac\pi4=\cos\dfrac\pi4=\dfrac{\sqrt2}2$；$\sin\dfrac{5\pi}4=\cos\dfrac{5\pi}4=-\dfrac{\sqrt2}2$，都成立。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 38（易錯）</span>
+  有同學說：「$\tan x$ 的值域是 $[-1,1]$，週期是 $2\pi$。」請指出錯誤並舉例。
+  <details><summary>看詳解</summary><div>
+    <strong>錯在哪：</strong>他把 $\sin x$ 的值域與週期錯用到 $\tan x$ 上。<br>
+    <strong>值域錯：</strong>$\tan x$ 在靠近 $\dfrac\pi2$ 時會趨近無限大，所以值域是全體實數。例如 $\tan\dfrac\pi3=\sqrt3\approx1.73\gt1$，就超出 $[-1,1]$。<br>
+    <strong>週期錯：</strong>$\tan\left(\dfrac{7\pi}4\right)=\tan\dfrac{3\pi}4=-1$，兩者相差 $\pi$ 而函數值相同。若週期是 $2\pi$，就不會想到這個規律，也就無法用 $\dfrac{3\pi}4$ 代替 $\dfrac{7\pi}4$ 來計算。正確的週期是 $\pi$。<br>
+    <strong>結論：</strong>$\tan$ 的週期是 $\pi$，值域是 $\mathbb R$。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ul>
+    <li><strong>把 $\tan$ 的圖形畫成連續曲線。</strong>遇到 $x=\dfrac\pi2$ 必須斷開，因為那裡沒有定義，而且是漸近線。</li>
+    <li><strong>週期寫錯。</strong>$\sin,\cos$ 週期是 $2\pi$；$\tan$ 週期是 $\pi$。</li>
+    <li><strong>解三角方程式只找一個解。</strong>在一個週期內，$\sin x=c$（$|c|\lt1$）通常有兩個解；忘了第二個解是常見錯誤。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📝 本節小結</span>
+  <ul>
+    <li>描點法：列表、描點、連線，再用週期複製。只要畫一個週期就夠。</li>
+    <li>$\sin,\cos$ 的值域 $[-1,1]$、週期 $2\pi$；$\tan$ 的值域 $\mathbb R$、週期 $\pi$、在 $x=\dfrac\pi2+k\pi$ 有漸近線。</li>
+    <li>奇偶性：$\sin,\tan$ 是奇函數（對原點對稱），$\cos$ 是偶函數（對 $y$ 軸對稱）。</li>
+    <li>解方程式時，在一個週期內可能有多個解，要用圖形檢查。</li>
+  </ul>
+</div>
+
+<h2>八、正弦型函數 $y=a\sin(bx+c)+d$</h2>
+<p>實際的週期現象（潮汐、溫度、摩天輪）很少剛好是 $\sin x$：它可能振幅比較大、週期比較短、開始的時間不同，或整體上下移動。這一節要學的是：<strong>每個參數 $a,b,c,d$ 分別控制圖形的哪一個特徵</strong>，並能從圖形反推式子。</p>
+
+<div class="box def">
+  <span class="label">定義　正弦型函數與四個參數</span>
+  形如 $y=a\sin(bx+c)+d$（$a,b\ne0$）的函數稱為<strong>正弦型函數</strong>。
+  <table>
+    <tr><th>參數</th><th>控制的特徵</th><th>公式</th></tr>
+    <tr><td>$a$</td><td>振幅（離中線多遠）</td><td>振幅 $=|a|$</td></tr>
+    <tr><td>$b$</td><td>週期（一圈多長）</td><td>週期 $=\dfrac{2\pi}{|b|}$</td></tr>
+    <tr><td>$c$</td><td>相位（水平平移）</td><td>向左平移 $\dfrac cb$（$c\gt0$ 時）</td></tr>
+    <tr><td>$d$</td><td>中線（上下平移）</td><td>中線 $y=d$；最大值 $d+|a|$，最小值 $d-|a|$</td></tr>
+  </table>
+  <strong>白話：</strong>$a$ 決定「幅度」、$b$ 決定「快慢」、$c$ 決定「起點在哪」、$d$ 決定「整體位置」。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　$c$ 為什麼是「向左平移 $\dfrac cb$」？（一步一步）</span>
+  <strong>步驟 1：</strong>提出 $b$：$bx+c=b\!\left(x+\dfrac cb\right)$，所以 $y=a\sin\!\left(b\!\left(x+\dfrac cb\right)\right)+d$。<br>
+  <strong>步驟 2：</strong>把 $x$ 換成 $x+\dfrac cb$ 的效果是：原本在 $x$ 位置的函數值，現在要在 $x-\dfrac cb$ 位置才會出現。也就是圖形整體往左移 $\dfrac cb$。<br>
+  <strong>步驟 3：</strong>所以 $\sin(bx+c)$ 的圖形 = $\sin(bx)$ 的圖形向左平移 $\dfrac cb$。若 $c\lt0$，則向右平移。<br>
+  <strong>驗算：</strong>由誘導公式 $\sin\!\left(x+\dfrac\pi2\right)=\cos x$。$\sin x$ 的最高點在 $x=\dfrac\pi2$，$\cos x$ 的最高點在 $x=0$。從 $\dfrac\pi2$ 向左移 $\dfrac\pi2$ 正好到 $0$，與平移量 $\dfrac cb=\dfrac\pi2$ 一致。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　週期為什麼是 $\dfrac{2\pi}{|b|}$？</span>
+  <strong>步驟 1：</strong>$\sin$ 的括號內（$bx+c$）每增加 $2\pi$，函數就完成一個週期。<br>
+  <strong>步驟 2：</strong>令 $bx$ 增加 $2\pi$：$b\,\Delta x=2\pi$，得 $\Delta x=\dfrac{2\pi}{b}$（取絕對值，因為週期為正）。<br>
+  <strong>步驟 3：</strong>所以週期是 $\dfrac{2\pi}{|b|}$。$|b|$ 越大，圖形越「壓縮」，越快完成一圈。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼　$a$ 與 $d$ 怎麼影響圖形？</span>
+  <strong>$a$：</strong>$\sin$ 的值域是 $[-1,1]$，乘上 $a$ 後變成 $[-|a|,|a|]$，所以振幅是 $|a|$。若 $a\lt0$，圖形上下翻轉，但振幅仍是 $|a|$。<br>
+  <strong>$d$：</strong>整個函數加上 $d$，等於把整張圖向上（$d\gt0$）或向下（$d\lt0$）移動 $|d|$，中線變成 $y=d$。<br>
+  <strong>驗算：</strong>$y=2\sin x+1$ 的值域是 $[-2+1,\,2+1]=[-1,3]$，最大值 $3=d+|a|$，最小值 $-1=d-|a|$。
+</div>
+
+<figure>
+<svg width="620" height="470" viewBox="0 0 620 470" role="img" aria-label="四個小圖：振幅、週期、相位、上下平移各自改變 sin x 的圖形">
+  <text x="6" y="14" font-size="14" fill="#1f2933" font-weight="bold">(一) 振幅：a sin x</text>
+  <g transform="translate(0,22)">
+    <line x1="18" y1="100" x2="282" y2="100" stroke="#1f2933" stroke-width="1.5"/>
+    <polygon points="282,100 274,96 274,104" fill="#1f2933"/>
+    <text x="278" y="92" font-size="14" fill="#1f2933" font-style="italic">x</text>
+    <line x1="28" y1="182" x2="28" y2="18" stroke="#1f2933" stroke-width="1.5"/>
+    <polygon points="28,18 24,26 32,26" fill="#1f2933"/>
+    <text x="36" y="28" font-size="14" fill="#1f2933" font-style="italic">y</text>
+    <line x1="24" y1="155.4" x2="32" y2="155.4" stroke="#1f2933"/>
+    <text x="21" y="159.4" font-size="12" text-anchor="end" fill="#1f2933">−2</text>
+    <line x1="24" y1="127.7" x2="32" y2="127.7" stroke="#1f2933"/>
+    <text x="21" y="131.7" font-size="12" text-anchor="end" fill="#1f2933">−1</text>
+    <line x1="24" y1="72.3" x2="32" y2="72.3" stroke="#1f2933"/>
+    <text x="21" y="76.3" font-size="12" text-anchor="end" fill="#1f2933">1</text>
+    <line x1="24" y1="44.6" x2="32" y2="44.6" stroke="#1f2933"/>
+    <text x="21" y="48.6" font-size="12" text-anchor="end" fill="#1f2933">2</text>
+    <text x="22" y="116" font-size="12" text-anchor="end" fill="#1f2933">O</text>
+    <path d="M28,100 L29.2,98.3 L30.4,96.5 L31.7,94.8 L32.9,93.1 L34.1,91.4 L35.3,89.8 L36.5,88.2 L37.8,86.7 L39,85.2 L40.2,83.7 L41.4,82.3 L42.6,81 L43.9,79.8 L45.1,78.7 L46.3,77.6 L47.5,76.6 L48.7,75.7 L50,74.9 L51.2,74.3 L52.4,73.7 L53.6,73.2 L54.8,72.8 L56.1,72.5 L57.3,72.4 L58.5,72.3 L59.7,72.4 L60.9,72.5 L62.2,72.8 L63.4,73.2 L64.6,73.7 L65.8,74.3 L67,74.9 L68.3,75.7 L69.5,76.6 L70.7,77.6 L71.9,78.7 L73.1,79.8 L74.4,81 L75.6,82.3 L76.8,83.7 L78,85.2 L79.2,86.7 L80.5,88.2 L81.7,89.8 L82.9,91.4 L84.1,93.1 L85.3,94.8 L86.6,96.5 L87.8,98.3 L89,100 L90.2,101.7 L91.4,103.5 L92.7,105.2 L93.9,106.9 L95.1,108.6 L96.3,110.2 L97.5,111.8 L98.8,113.3 L100,114.8 L101.2,116.3 L102.4,117.7 L103.6,119 L104.9,120.2 L106.1,121.3 L107.3,122.4 L108.5,123.4 L109.7,124.3 L111,125.1 L112.2,125.7 L113.4,126.3 L114.6,126.8 L115.8,127.2 L117.1,127.5 L118.3,127.6 L119.5,127.7 L120.7,127.6 L121.9,127.5 L123.2,127.2 L124.4,126.8 L125.6,126.3 L126.8,125.7 L128,125.1 L129.3,124.3 L130.5,123.4 L131.7,122.4 L132.9,121.3 L134.1,120.2 L135.4,119 L136.6,117.7 L137.8,116.3 L139,114.8 L140.2,113.3 L141.5,111.8 L142.7,110.2 L143.9,108.6 L145.1,106.9 L146.3,105.2 L147.6,103.5 L148.8,101.7 L150,100 L151.2,98.3 L152.4,96.5 L153.7,94.8 L154.9,93.1 L156.1,91.4 L157.3,89.8 L158.5,88.2 L159.8,86.7 L161,85.2 L162.2,83.7 L163.4,82.3 L164.6,81 L165.9,79.8 L167.1,78.7 L168.3,77.6 L169.5,76.6 L170.7,75.7 L172,74.9 L173.2,74.3 L174.4,73.7 L175.6,73.2 L176.8,72.8 L178.1,72.5 L179.3,72.4 L180.5,72.3 L181.7,72.4 L182.9,72.5 L184.2,72.8 L185.4,73.2 L186.6,73.7 L187.8,74.3 L189,74.9 L190.3,75.7 L191.5,76.6 L192.7,77.6 L193.9,78.7 L195.1,79.8 L196.4,81 L197.6,82.3 L198.8,83.7 L200,85.2 L201.2,86.7 L202.5,88.2 L203.7,89.8 L204.9,91.4 L206.1,93.1 L207.3,94.8 L208.6,96.5 L209.8,98.3 L211,100 L212.2,101.7 L213.4,103.5 L214.7,105.2 L215.9,106.9 L217.1,108.6 L218.3,110.2 L219.5,111.8 L220.8,113.3 L222,114.8 L223.2,116.3 L224.4,117.7 L225.6,119 L226.9,120.2 L228.1,121.3 L229.3,122.4 L230.5,123.4 L231.7,124.3 L233,125.1 L234.2,125.7 L235.4,126.3 L236.6,126.8 L237.8,127.2 L239.1,127.5 L240.3,127.6 L241.5,127.7 L242.7,127.6 L243.9,127.5 L245.2,127.2 L246.4,126.8 L247.6,126.3 L248.8,125.7 L250,125.1 L251.3,124.3 L252.5,123.4 L253.7,122.4 L254.9,121.3 L256.1,120.2 L257.4,119 L258.6,117.7 L259.8,116.3 L261,114.8 L262.2,113.3 L263.5,111.8 L264.7,110.2 L265.9,108.6 L267.1,106.9 L268.3,105.2 L269.6,103.5 L270.8,101.7 L272,100" fill="none" stroke="#2f5d8a" stroke-width="2.0"/>
+    <path d="M28,100 L29.2,96.5 L30.4,93.1 L31.7,89.6 L32.9,86.2 L34.1,82.9 L35.3,79.6 L36.5,76.4 L37.8,73.3 L39,70.3 L40.2,67.4 L41.4,64.7 L42.6,62.1 L43.9,59.6 L45.1,57.3 L46.3,55.2 L47.5,53.2 L48.7,51.5 L50,49.9 L51.2,48.5 L52.4,47.3 L53.6,46.4 L54.8,45.6 L56.1,45.1 L57.3,44.7 L58.5,44.6 L59.7,44.7 L60.9,45.1 L62.2,45.6 L63.4,46.4 L64.6,47.3 L65.8,48.5 L67,49.9 L68.3,51.5 L69.5,53.2 L70.7,55.2 L71.9,57.3 L73.1,59.6 L74.4,62.1 L75.6,64.7 L76.8,67.4 L78,70.3 L79.2,73.3 L80.5,76.4 L81.7,79.6 L82.9,82.9 L84.1,86.2 L85.3,89.6 L86.6,93.1 L87.8,96.5 L89,100 L90.2,103.5 L91.4,106.9 L92.7,110.4 L93.9,113.8 L95.1,117.1 L96.3,120.4 L97.5,123.6 L98.8,126.7 L100,129.7 L101.2,132.6 L102.4,135.3 L103.6,137.9 L104.9,140.4 L106.1,142.7 L107.3,144.8 L108.5,146.8 L109.7,148.5 L111,150.1 L112.2,151.5 L113.4,152.7 L114.6,153.6 L115.8,154.4 L117.1,154.9 L118.3,155.3 L119.5,155.4 L120.7,155.3 L121.9,154.9 L123.2,154.4 L124.4,153.6 L125.6,152.7 L126.8,151.5 L128,150.1 L129.3,148.5 L130.5,146.8 L131.7,144.8 L132.9,142.7 L134.1,140.4 L135.4,137.9 L136.6,135.3 L137.8,132.6 L139,129.7 L140.2,126.7 L141.5,123.6 L142.7,120.4 L143.9,117.1 L145.1,113.8 L146.3,110.4 L147.6,106.9 L148.8,103.5 L150,100 L151.2,96.5 L152.4,93.1 L153.7,89.6 L154.9,86.2 L156.1,82.9 L157.3,79.6 L158.5,76.4 L159.8,73.3 L161,70.3 L162.2,67.4 L163.4,64.7 L164.6,62.1 L165.9,59.6 L167.1,57.3 L168.3,55.2 L169.5,53.2 L170.7,51.5 L172,49.9 L173.2,48.5 L174.4,47.3 L175.6,46.4 L176.8,45.6 L178.1,45.1 L179.3,44.7 L180.5,44.6 L181.7,44.7 L182.9,45.1 L184.2,45.6 L185.4,46.4 L186.6,47.3 L187.8,48.5 L189,49.9 L190.3,51.5 L191.5,53.2 L192.7,55.2 L193.9,57.3 L195.1,59.6 L196.4,62.1 L197.6,64.7 L198.8,67.4 L200,70.3 L201.2,73.3 L202.5,76.4 L203.7,79.6 L204.9,82.9 L206.1,86.2 L207.3,89.6 L208.6,93.1 L209.8,96.5 L211,100 L212.2,103.5 L213.4,106.9 L214.7,110.4 L215.9,113.8 L217.1,117.1 L218.3,120.4 L219.5,123.6 L220.8,126.7 L222,129.7 L223.2,132.6 L224.4,135.3 L225.6,137.9 L226.9,140.4 L228.1,142.7 L229.3,144.8 L230.5,146.8 L231.7,148.5 L233,150.1 L234.2,151.5 L235.4,152.7 L236.6,153.6 L237.8,154.4 L239.1,154.9 L240.3,155.3 L241.5,155.4 L242.7,155.3 L243.9,154.9 L245.2,154.4 L246.4,153.6 L247.6,152.7 L248.8,151.5 L250,150.1 L251.3,148.5 L252.5,146.8 L253.7,144.8 L254.9,142.7 L256.1,140.4 L257.4,137.9 L258.6,135.3 L259.8,132.6 L261,129.7 L262.2,126.7 L263.5,123.6 L264.7,120.4 L265.9,117.1 L267.1,113.8 L268.3,110.4 L269.6,106.9 L270.8,103.5 L272,100" fill="none" stroke="#c0392b" stroke-width="2.0"/>
+    <path d="M28,100 L29.2,99.1 L30.4,98.3 L31.7,97.4 L32.9,96.6 L34.1,95.7 L35.3,94.9 L36.5,94.1 L37.8,93.3 L39,92.6 L40.2,91.9 L41.4,91.2 L42.6,90.5 L43.9,89.9 L45.1,89.3 L46.3,88.8 L47.5,88.3 L48.7,87.9 L50,87.5 L51.2,87.1 L52.4,86.8 L53.6,86.6 L54.8,86.4 L56.1,86.3 L57.3,86.2 L58.5,86.2 L59.7,86.2 L60.9,86.3 L62.2,86.4 L63.4,86.6 L64.6,86.8 L65.8,87.1 L67,87.5 L68.3,87.9 L69.5,88.3 L70.7,88.8 L71.9,89.3 L73.1,89.9 L74.4,90.5 L75.6,91.2 L76.8,91.9 L78,92.6 L79.2,93.3 L80.5,94.1 L81.7,94.9 L82.9,95.7 L84.1,96.6 L85.3,97.4 L86.6,98.3 L87.8,99.1 L89,100 L90.2,100.9 L91.4,101.7 L92.7,102.6 L93.9,103.4 L95.1,104.3 L96.3,105.1 L97.5,105.9 L98.8,106.7 L100,107.4 L101.2,108.1 L102.4,108.8 L103.6,109.5 L104.9,110.1 L106.1,110.7 L107.3,111.2 L108.5,111.7 L109.7,112.1 L111,112.5 L112.2,112.9 L113.4,113.2 L114.6,113.4 L115.8,113.6 L117.1,113.7 L118.3,113.8 L119.5,113.8 L120.7,113.8 L121.9,113.7 L123.2,113.6 L124.4,113.4 L125.6,113.2 L126.8,112.9 L128,112.5 L129.3,112.1 L130.5,111.7 L131.7,111.2 L132.9,110.7 L134.1,110.1 L135.4,109.5 L136.6,108.8 L137.8,108.1 L139,107.4 L140.2,106.7 L141.5,105.9 L142.7,105.1 L143.9,104.3 L145.1,103.4 L146.3,102.6 L147.6,101.7 L148.8,100.9 L150,100 L151.2,99.1 L152.4,98.3 L153.7,97.4 L154.9,96.6 L156.1,95.7 L157.3,94.9 L158.5,94.1 L159.8,93.3 L161,92.6 L162.2,91.9 L163.4,91.2 L164.6,90.5 L165.9,89.9 L167.1,89.3 L168.3,88.8 L169.5,88.3 L170.7,87.9 L172,87.5 L173.2,87.1 L174.4,86.8 L175.6,86.6 L176.8,86.4 L178.1,86.3 L179.3,86.2 L180.5,86.2 L181.7,86.2 L182.9,86.3 L184.2,86.4 L185.4,86.6 L186.6,86.8 L187.8,87.1 L189,87.5 L190.3,87.9 L191.5,88.3 L192.7,88.8 L193.9,89.3 L195.1,89.9 L196.4,90.5 L197.6,91.2 L198.8,91.9 L200,92.6 L201.2,93.3 L202.5,94.1 L203.7,94.9 L204.9,95.7 L206.1,96.6 L207.3,97.4 L208.6,98.3 L209.8,99.1 L211,100 L212.2,100.9 L213.4,101.7 L214.7,102.6 L215.9,103.4 L217.1,104.3 L218.3,105.1 L219.5,105.9 L220.8,106.7 L222,107.4 L223.2,108.1 L224.4,108.8 L225.6,109.5 L226.9,110.1 L228.1,110.7 L229.3,111.2 L230.5,111.7 L231.7,112.1 L233,112.5 L234.2,112.9 L235.4,113.2 L236.6,113.4 L237.8,113.6 L239.1,113.7 L240.3,113.8 L241.5,113.8 L242.7,113.8 L243.9,113.7 L245.2,113.6 L246.4,113.4 L247.6,113.2 L248.8,112.9 L250,112.5 L251.3,112.1 L252.5,111.7 L253.7,111.2 L254.9,110.7 L256.1,110.1 L257.4,109.5 L258.6,108.8 L259.8,108.1 L261,107.4 L262.2,106.7 L263.5,105.9 L264.7,105.1 L265.9,104.3 L267.1,103.4 L268.3,102.6 L269.6,101.7 L270.8,100.9 L272,100" fill="none" stroke="#2e7d32" stroke-width="2.0"/>
+  </g>
+  <text x="326" y="14" font-size="14" fill="#1f2933" font-weight="bold">(二) 週期：sin bx</text>
+  <g transform="translate(320,22)">
+    <line x1="18" y1="100" x2="282" y2="100" stroke="#1f2933" stroke-width="1.5"/>
+    <polygon points="282,100 274,96 274,104" fill="#1f2933"/>
+    <text x="278" y="92" font-size="14" fill="#1f2933" font-style="italic">x</text>
+    <line x1="28" y1="182" x2="28" y2="18" stroke="#1f2933" stroke-width="1.5"/>
+    <polygon points="28,18 24,26 32,26" fill="#1f2933"/>
+    <text x="36" y="28" font-size="14" fill="#1f2933" font-style="italic">y</text>
+    <line x1="24" y1="155.4" x2="32" y2="155.4" stroke="#1f2933"/>
+    <text x="21" y="159.4" font-size="12" text-anchor="end" fill="#1f2933">−2</text>
+    <line x1="24" y1="127.7" x2="32" y2="127.7" stroke="#1f2933"/>
+    <text x="21" y="131.7" font-size="12" text-anchor="end" fill="#1f2933">−1</text>
+    <line x1="24" y1="72.3" x2="32" y2="72.3" stroke="#1f2933"/>
+    <text x="21" y="76.3" font-size="12" text-anchor="end" fill="#1f2933">1</text>
+    <line x1="24" y1="44.6" x2="32" y2="44.6" stroke="#1f2933"/>
+    <text x="21" y="48.6" font-size="12" text-anchor="end" fill="#1f2933">2</text>
+    <text x="22" y="116" font-size="12" text-anchor="end" fill="#1f2933">O</text>
+    <path d="M28,100 L29.2,98.3 L30.4,96.5 L31.7,94.8 L32.9,93.1 L34.1,91.4 L35.3,89.8 L36.5,88.2 L37.8,86.7 L39,85.2 L40.2,83.7 L41.4,82.3 L42.6,81 L43.9,79.8 L45.1,78.7 L46.3,77.6 L47.5,76.6 L48.7,75.7 L50,74.9 L51.2,74.3 L52.4,73.7 L53.6,73.2 L54.8,72.8 L56.1,72.5 L57.3,72.4 L58.5,72.3 L59.7,72.4 L60.9,72.5 L62.2,72.8 L63.4,73.2 L64.6,73.7 L65.8,74.3 L67,74.9 L68.3,75.7 L69.5,76.6 L70.7,77.6 L71.9,78.7 L73.1,79.8 L74.4,81 L75.6,82.3 L76.8,83.7 L78,85.2 L79.2,86.7 L80.5,88.2 L81.7,89.8 L82.9,91.4 L84.1,93.1 L85.3,94.8 L86.6,96.5 L87.8,98.3 L89,100 L90.2,101.7 L91.4,103.5 L92.7,105.2 L93.9,106.9 L95.1,108.6 L96.3,110.2 L97.5,111.8 L98.8,113.3 L100,114.8 L101.2,116.3 L102.4,117.7 L103.6,119 L104.9,120.2 L106.1,121.3 L107.3,122.4 L108.5,123.4 L109.7,124.3 L111,125.1 L112.2,125.7 L113.4,126.3 L114.6,126.8 L115.8,127.2 L117.1,127.5 L118.3,127.6 L119.5,127.7 L120.7,127.6 L121.9,127.5 L123.2,127.2 L124.4,126.8 L125.6,126.3 L126.8,125.7 L128,125.1 L129.3,124.3 L130.5,123.4 L131.7,122.4 L132.9,121.3 L134.1,120.2 L135.4,119 L136.6,117.7 L137.8,116.3 L139,114.8 L140.2,113.3 L141.5,111.8 L142.7,110.2 L143.9,108.6 L145.1,106.9 L146.3,105.2 L147.6,103.5 L148.8,101.7 L150,100 L151.2,98.3 L152.4,96.5 L153.7,94.8 L154.9,93.1 L156.1,91.4 L157.3,89.8 L158.5,88.2 L159.8,86.7 L161,85.2 L162.2,83.7 L163.4,82.3 L164.6,81 L165.9,79.8 L167.1,78.7 L168.3,77.6 L169.5,76.6 L170.7,75.7 L172,74.9 L173.2,74.3 L174.4,73.7 L175.6,73.2 L176.8,72.8 L178.1,72.5 L179.3,72.4 L180.5,72.3 L181.7,72.4 L182.9,72.5 L184.2,72.8 L185.4,73.2 L186.6,73.7 L187.8,74.3 L189,74.9 L190.3,75.7 L191.5,76.6 L192.7,77.6 L193.9,78.7 L195.1,79.8 L196.4,81 L197.6,82.3 L198.8,83.7 L200,85.2 L201.2,86.7 L202.5,88.2 L203.7,89.8 L204.9,91.4 L206.1,93.1 L207.3,94.8 L208.6,96.5 L209.8,98.3 L211,100 L212.2,101.7 L213.4,103.5 L214.7,105.2 L215.9,106.9 L217.1,108.6 L218.3,110.2 L219.5,111.8 L220.8,113.3 L222,114.8 L223.2,116.3 L224.4,117.7 L225.6,119 L226.9,120.2 L228.1,121.3 L229.3,122.4 L230.5,123.4 L231.7,124.3 L233,125.1 L234.2,125.7 L235.4,126.3 L236.6,126.8 L237.8,127.2 L239.1,127.5 L240.3,127.6 L241.5,127.7 L242.7,127.6 L243.9,127.5 L245.2,127.2 L246.4,126.8 L247.6,126.3 L248.8,125.7 L250,125.1 L251.3,124.3 L252.5,123.4 L253.7,122.4 L254.9,121.3 L256.1,120.2 L257.4,119 L258.6,117.7 L259.8,116.3 L261,114.8 L262.2,113.3 L263.5,111.8 L264.7,110.2 L265.9,108.6 L267.1,106.9 L268.3,105.2 L269.6,103.5 L270.8,101.7 L272,100" fill="none" stroke="#2f5d8a" stroke-width="2.0"/>
+    <path d="M28,100 L29.2,96.5 L30.4,93.1 L31.7,89.8 L32.9,86.7 L34.1,83.7 L35.3,81 L36.5,78.7 L37.8,76.6 L39,74.9 L40.2,73.7 L41.4,72.8 L42.6,72.4 L43.9,72.4 L45.1,72.8 L46.3,73.7 L47.5,74.9 L48.7,76.6 L50,78.7 L51.2,81 L52.4,83.7 L53.6,86.7 L54.8,89.8 L56.1,93.1 L57.3,96.5 L58.5,100 L59.7,103.5 L60.9,106.9 L62.2,110.2 L63.4,113.3 L64.6,116.3 L65.8,119 L67,121.3 L68.3,123.4 L69.5,125.1 L70.7,126.3 L71.9,127.2 L73.1,127.6 L74.4,127.6 L75.6,127.2 L76.8,126.3 L78,125.1 L79.2,123.4 L80.5,121.3 L81.7,119 L82.9,116.3 L84.1,113.3 L85.3,110.2 L86.6,106.9 L87.8,103.5 L89,100 L90.2,96.5 L91.4,93.1 L92.7,89.8 L93.9,86.7 L95.1,83.7 L96.3,81 L97.5,78.7 L98.8,76.6 L100,74.9 L101.2,73.7 L102.4,72.8 L103.6,72.4 L104.9,72.4 L106.1,72.8 L107.3,73.7 L108.5,74.9 L109.7,76.6 L111,78.7 L112.2,81 L113.4,83.7 L114.6,86.7 L115.8,89.8 L117.1,93.1 L118.3,96.5 L119.5,100 L120.7,103.5 L121.9,106.9 L123.2,110.2 L124.4,113.3 L125.6,116.3 L126.8,119 L128,121.3 L129.3,123.4 L130.5,125.1 L131.7,126.3 L132.9,127.2 L134.1,127.6 L135.4,127.6 L136.6,127.2 L137.8,126.3 L139,125.1 L140.2,123.4 L141.5,121.3 L142.7,119 L143.9,116.3 L145.1,113.3 L146.3,110.2 L147.6,106.9 L148.8,103.5 L150,100 L151.2,96.5 L152.4,93.1 L153.7,89.8 L154.9,86.7 L156.1,83.7 L157.3,81 L158.5,78.7 L159.8,76.6 L161,74.9 L162.2,73.7 L163.4,72.8 L164.6,72.4 L165.9,72.4 L167.1,72.8 L168.3,73.7 L169.5,74.9 L170.7,76.6 L172,78.7 L173.2,81 L174.4,83.7 L175.6,86.7 L176.8,89.8 L178.1,93.1 L179.3,96.5 L180.5,100 L181.7,103.5 L182.9,106.9 L184.2,110.2 L185.4,113.3 L186.6,116.3 L187.8,119 L189,121.3 L190.3,123.4 L191.5,125.1 L192.7,126.3 L193.9,127.2 L195.1,127.6 L196.4,127.6 L197.6,127.2 L198.8,126.3 L200,125.1 L201.2,123.4 L202.5,121.3 L203.7,119 L204.9,116.3 L206.1,113.3 L207.3,110.2 L208.6,106.9 L209.8,103.5 L211,100 L212.2,96.5 L213.4,93.1 L214.7,89.8 L215.9,86.7 L217.1,83.7 L218.3,81 L219.5,78.7 L220.8,76.6 L222,74.9 L223.2,73.7 L224.4,72.8 L225.6,72.4 L226.9,72.4 L228.1,72.8 L229.3,73.7 L230.5,74.9 L231.7,76.6 L233,78.7 L234.2,81 L235.4,83.7 L236.6,86.7 L237.8,89.8 L239.1,93.1 L240.3,96.5 L241.5,100 L242.7,103.5 L243.9,106.9 L245.2,110.2 L246.4,113.3 L247.6,116.3 L248.8,119 L250,121.3 L251.3,123.4 L252.5,125.1 L253.7,126.3 L254.9,127.2 L256.1,127.6 L257.4,127.6 L258.6,127.2 L259.8,126.3 L261,125.1 L262.2,123.4 L263.5,121.3 L264.7,119 L265.9,116.3 L267.1,113.3 L268.3,110.2 L269.6,106.9 L270.8,103.5 L272,100" fill="none" stroke="#c0392b" stroke-width="2.0"/>
+    <path d="M28,100 L29.2,99.1 L30.4,98.3 L31.7,97.4 L32.9,96.5 L34.1,95.7 L35.3,94.8 L36.5,94 L37.8,93.1 L39,92.3 L40.2,91.4 L41.4,90.6 L42.6,89.8 L43.9,89 L45.1,88.2 L46.3,87.4 L47.5,86.7 L48.7,85.9 L50,85.2 L51.2,84.4 L52.4,83.7 L53.6,83 L54.8,82.3 L56.1,81.7 L57.3,81 L58.5,80.4 L59.7,79.8 L60.9,79.2 L62.2,78.7 L63.4,78.1 L64.6,77.6 L65.8,77.1 L67,76.6 L68.3,76.2 L69.5,75.7 L70.7,75.3 L71.9,74.9 L73.1,74.6 L74.4,74.3 L75.6,73.9 L76.8,73.7 L78,73.4 L79.2,73.2 L80.5,73 L81.7,72.8 L82.9,72.6 L84.1,72.5 L85.3,72.4 L86.6,72.4 L87.8,72.3 L89,72.3 L90.2,72.3 L91.4,72.4 L92.7,72.4 L93.9,72.5 L95.1,72.6 L96.3,72.8 L97.5,73 L98.8,73.2 L100,73.4 L101.2,73.7 L102.4,73.9 L103.6,74.3 L104.9,74.6 L106.1,74.9 L107.3,75.3 L108.5,75.7 L109.7,76.2 L111,76.6 L112.2,77.1 L113.4,77.6 L114.6,78.1 L115.8,78.7 L117.1,79.2 L118.3,79.8 L119.5,80.4 L120.7,81 L121.9,81.7 L123.2,82.3 L124.4,83 L125.6,83.7 L126.8,84.4 L128,85.2 L129.3,85.9 L130.5,86.7 L131.7,87.4 L132.9,88.2 L134.1,89 L135.4,89.8 L136.6,90.6 L137.8,91.4 L139,92.3 L140.2,93.1 L141.5,94 L142.7,94.8 L143.9,95.7 L145.1,96.5 L146.3,97.4 L147.6,98.3 L148.8,99.1 L150,100 L151.2,100.9 L152.4,101.7 L153.7,102.6 L154.9,103.5 L156.1,104.3 L157.3,105.2 L158.5,106 L159.8,106.9 L161,107.7 L162.2,108.6 L163.4,109.4 L164.6,110.2 L165.9,111 L167.1,111.8 L168.3,112.6 L169.5,113.3 L170.7,114.1 L172,114.8 L173.2,115.6 L174.4,116.3 L175.6,117 L176.8,117.7 L178.1,118.3 L179.3,119 L180.5,119.6 L181.7,120.2 L182.9,120.8 L184.2,121.3 L185.4,121.9 L186.6,122.4 L187.8,122.9 L189,123.4 L190.3,123.8 L191.5,124.3 L192.7,124.7 L193.9,125.1 L195.1,125.4 L196.4,125.7 L197.6,126.1 L198.8,126.3 L200,126.6 L201.2,126.8 L202.5,127 L203.7,127.2 L204.9,127.4 L206.1,127.5 L207.3,127.6 L208.6,127.6 L209.8,127.7 L211,127.7 L212.2,127.7 L213.4,127.6 L214.7,127.6 L215.9,127.5 L217.1,127.4 L218.3,127.2 L219.5,127 L220.8,126.8 L222,126.6 L223.2,126.3 L224.4,126.1 L225.6,125.7 L226.9,125.4 L228.1,125.1 L229.3,124.7 L230.5,124.3 L231.7,123.8 L233,123.4 L234.2,122.9 L235.4,122.4 L236.6,121.9 L237.8,121.3 L239.1,120.8 L240.3,120.2 L241.5,119.6 L242.7,119 L243.9,118.3 L245.2,117.7 L246.4,117 L247.6,116.3 L248.8,115.6 L250,114.8 L251.3,114.1 L252.5,113.3 L253.7,112.6 L254.9,111.8 L256.1,111 L257.4,110.2 L258.6,109.4 L259.8,108.6 L261,107.7 L262.2,106.9 L263.5,106 L264.7,105.2 L265.9,104.3 L267.1,103.5 L268.3,102.6 L269.6,101.7 L270.8,100.9 L272,100" fill="none" stroke="#2e7d32" stroke-width="2.0"/>
+  </g>
+  <text x="6" y="258" font-size="14" fill="#1f2933" font-weight="bold">(三) 相位：sin(x − c)</text>
+  <g transform="translate(0,266)">
+    <line x1="18" y1="100" x2="282" y2="100" stroke="#1f2933" stroke-width="1.5"/>
+    <polygon points="282,100 274,96 274,104" fill="#1f2933"/>
+    <text x="278" y="92" font-size="14" fill="#1f2933" font-style="italic">x</text>
+    <line x1="28" y1="182" x2="28" y2="18" stroke="#1f2933" stroke-width="1.5"/>
+    <polygon points="28,18 24,26 32,26" fill="#1f2933"/>
+    <text x="36" y="28" font-size="14" fill="#1f2933" font-style="italic">y</text>
+    <line x1="24" y1="155.4" x2="32" y2="155.4" stroke="#1f2933"/>
+    <text x="21" y="159.4" font-size="12" text-anchor="end" fill="#1f2933">−2</text>
+    <line x1="24" y1="127.7" x2="32" y2="127.7" stroke="#1f2933"/>
+    <text x="21" y="131.7" font-size="12" text-anchor="end" fill="#1f2933">−1</text>
+    <line x1="24" y1="72.3" x2="32" y2="72.3" stroke="#1f2933"/>
+    <text x="21" y="76.3" font-size="12" text-anchor="end" fill="#1f2933">1</text>
+    <line x1="24" y1="44.6" x2="32" y2="44.6" stroke="#1f2933"/>
+    <text x="21" y="48.6" font-size="12" text-anchor="end" fill="#1f2933">2</text>
+    <text x="22" y="116" font-size="12" text-anchor="end" fill="#1f2933">O</text>
+    <path d="M28,100 L29.2,98.3 L30.4,96.5 L31.7,94.8 L32.9,93.1 L34.1,91.4 L35.3,89.8 L36.5,88.2 L37.8,86.7 L39,85.2 L40.2,83.7 L41.4,82.3 L42.6,81 L43.9,79.8 L45.1,78.7 L46.3,77.6 L47.5,76.6 L48.7,75.7 L50,74.9 L51.2,74.3 L52.4,73.7 L53.6,73.2 L54.8,72.8 L56.1,72.5 L57.3,72.4 L58.5,72.3 L59.7,72.4 L60.9,72.5 L62.2,72.8 L63.4,73.2 L64.6,73.7 L65.8,74.3 L67,74.9 L68.3,75.7 L69.5,76.6 L70.7,77.6 L71.9,78.7 L73.1,79.8 L74.4,81 L75.6,82.3 L76.8,83.7 L78,85.2 L79.2,86.7 L80.5,88.2 L81.7,89.8 L82.9,91.4 L84.1,93.1 L85.3,94.8 L86.6,96.5 L87.8,98.3 L89,100 L90.2,101.7 L91.4,103.5 L92.7,105.2 L93.9,106.9 L95.1,108.6 L96.3,110.2 L97.5,111.8 L98.8,113.3 L100,114.8 L101.2,116.3 L102.4,117.7 L103.6,119 L104.9,120.2 L106.1,121.3 L107.3,122.4 L108.5,123.4 L109.7,124.3 L111,125.1 L112.2,125.7 L113.4,126.3 L114.6,126.8 L115.8,127.2 L117.1,127.5 L118.3,127.6 L119.5,127.7 L120.7,127.6 L121.9,127.5 L123.2,127.2 L124.4,126.8 L125.6,126.3 L126.8,125.7 L128,125.1 L129.3,124.3 L130.5,123.4 L131.7,122.4 L132.9,121.3 L134.1,120.2 L135.4,119 L136.6,117.7 L137.8,116.3 L139,114.8 L140.2,113.3 L141.5,111.8 L142.7,110.2 L143.9,108.6 L145.1,106.9 L146.3,105.2 L147.6,103.5 L148.8,101.7 L150,100 L151.2,98.3 L152.4,96.5 L153.7,94.8 L154.9,93.1 L156.1,91.4 L157.3,89.8 L158.5,88.2 L159.8,86.7 L161,85.2 L162.2,83.7 L163.4,82.3 L164.6,81 L165.9,79.8 L167.1,78.7 L168.3,77.6 L169.5,76.6 L170.7,75.7 L172,74.9 L173.2,74.3 L174.4,73.7 L175.6,73.2 L176.8,72.8 L178.1,72.5 L179.3,72.4 L180.5,72.3 L181.7,72.4 L182.9,72.5 L184.2,72.8 L185.4,73.2 L186.6,73.7 L187.8,74.3 L189,74.9 L190.3,75.7 L191.5,76.6 L192.7,77.6 L193.9,78.7 L195.1,79.8 L196.4,81 L197.6,82.3 L198.8,83.7 L200,85.2 L201.2,86.7 L202.5,88.2 L203.7,89.8 L204.9,91.4 L206.1,93.1 L207.3,94.8 L208.6,96.5 L209.8,98.3 L211,100 L212.2,101.7 L213.4,103.5 L214.7,105.2 L215.9,106.9 L217.1,108.6 L218.3,110.2 L219.5,111.8 L220.8,113.3 L222,114.8 L223.2,116.3 L224.4,117.7 L225.6,119 L226.9,120.2 L228.1,121.3 L229.3,122.4 L230.5,123.4 L231.7,124.3 L233,125.1 L234.2,125.7 L235.4,126.3 L236.6,126.8 L237.8,127.2 L239.1,127.5 L240.3,127.6 L241.5,127.7 L242.7,127.6 L243.9,127.5 L245.2,127.2 L246.4,126.8 L247.6,126.3 L248.8,125.7 L250,125.1 L251.3,124.3 L252.5,123.4 L253.7,122.4 L254.9,121.3 L256.1,120.2 L257.4,119 L258.6,117.7 L259.8,116.3 L261,114.8 L262.2,113.3 L263.5,111.8 L264.7,110.2 L265.9,108.6 L267.1,106.9 L268.3,105.2 L269.6,103.5 L270.8,101.7 L272,100" fill="none" stroke="#2f5d8a" stroke-width="2.0"/>
+    <path d="M28,127.7 L29.2,127.6 L30.4,127.5 L31.7,127.2 L32.9,126.8 L34.1,126.3 L35.3,125.7 L36.5,125.1 L37.8,124.3 L39,123.4 L40.2,122.4 L41.4,121.3 L42.6,120.2 L43.9,119 L45.1,117.7 L46.3,116.3 L47.5,114.8 L48.7,113.3 L50,111.8 L51.2,110.2 L52.4,108.6 L53.6,106.9 L54.8,105.2 L56.1,103.5 L57.3,101.7 L58.5,100 L59.7,98.3 L60.9,96.5 L62.2,94.8 L63.4,93.1 L64.6,91.4 L65.8,89.8 L67,88.2 L68.3,86.7 L69.5,85.2 L70.7,83.7 L71.9,82.3 L73.1,81 L74.4,79.8 L75.6,78.7 L76.8,77.6 L78,76.6 L79.2,75.7 L80.5,74.9 L81.7,74.3 L82.9,73.7 L84.1,73.2 L85.3,72.8 L86.6,72.5 L87.8,72.4 L89,72.3 L90.2,72.4 L91.4,72.5 L92.7,72.8 L93.9,73.2 L95.1,73.7 L96.3,74.3 L97.5,74.9 L98.8,75.7 L100,76.6 L101.2,77.6 L102.4,78.7 L103.6,79.8 L104.9,81 L106.1,82.3 L107.3,83.7 L108.5,85.2 L109.7,86.7 L111,88.2 L112.2,89.8 L113.4,91.4 L114.6,93.1 L115.8,94.8 L117.1,96.5 L118.3,98.3 L119.5,100 L120.7,101.7 L121.9,103.5 L123.2,105.2 L124.4,106.9 L125.6,108.6 L126.8,110.2 L128,111.8 L129.3,113.3 L130.5,114.8 L131.7,116.3 L132.9,117.7 L134.1,119 L135.4,120.2 L136.6,121.3 L137.8,122.4 L139,123.4 L140.2,124.3 L141.5,125.1 L142.7,125.7 L143.9,126.3 L145.1,126.8 L146.3,127.2 L147.6,127.5 L148.8,127.6 L150,127.7 L151.2,127.6 L152.4,127.5 L153.7,127.2 L154.9,126.8 L156.1,126.3 L157.3,125.7 L158.5,125.1 L159.8,124.3 L161,123.4 L162.2,122.4 L163.4,121.3 L164.6,120.2 L165.9,119 L167.1,117.7 L168.3,116.3 L169.5,114.8 L170.7,113.3 L172,111.8 L173.2,110.2 L174.4,108.6 L175.6,106.9 L176.8,105.2 L178.1,103.5 L179.3,101.7 L180.5,100 L181.7,98.3 L182.9,96.5 L184.2,94.8 L185.4,93.1 L186.6,91.4 L187.8,89.8 L189,88.2 L190.3,86.7 L191.5,85.2 L192.7,83.7 L193.9,82.3 L195.1,81 L196.4,79.8 L197.6,78.7 L198.8,77.6 L200,76.6 L201.2,75.7 L202.5,74.9 L203.7,74.3 L204.9,73.7 L206.1,73.2 L207.3,72.8 L208.6,72.5 L209.8,72.4 L211,72.3 L212.2,72.4 L213.4,72.5 L214.7,72.8 L215.9,73.2 L217.1,73.7 L218.3,74.3 L219.5,74.9 L220.8,75.7 L222,76.6 L223.2,77.6 L224.4,78.7 L225.6,79.8 L226.9,81 L228.1,82.3 L229.3,83.7 L230.5,85.2 L231.7,86.7 L233,88.2 L234.2,89.8 L235.4,91.4 L236.6,93.1 L237.8,94.8 L239.1,96.5 L240.3,98.3 L241.5,100 L242.7,101.7 L243.9,103.5 L245.2,105.2 L246.4,106.9 L247.6,108.6 L248.8,110.2 L250,111.8 L251.3,113.3 L252.5,114.8 L253.7,116.3 L254.9,117.7 L256.1,119 L257.4,120.2 L258.6,121.3 L259.8,122.4 L261,123.4 L262.2,124.3 L263.5,125.1 L264.7,125.7 L265.9,126.3 L267.1,126.8 L268.3,127.2 L269.6,127.5 L270.8,127.6 L272,127.7" fill="none" stroke="#c0392b" stroke-width="2.0" stroke-dasharray="6,3"/>
+  </g>
+  <text x="326" y="258" font-size="14" fill="#1f2933" font-weight="bold">(四) 上下平移：sin x + d</text>
+  <g transform="translate(320,266)">
+    <line x1="18" y1="100" x2="282" y2="100" stroke="#1f2933" stroke-width="1.5"/>
+    <polygon points="282,100 274,96 274,104" fill="#1f2933"/>
+    <text x="278" y="92" font-size="14" fill="#1f2933" font-style="italic">x</text>
+    <line x1="28" y1="182" x2="28" y2="18" stroke="#1f2933" stroke-width="1.5"/>
+    <polygon points="28,18 24,26 32,26" fill="#1f2933"/>
+    <text x="36" y="28" font-size="14" fill="#1f2933" font-style="italic">y</text>
+    <line x1="24" y1="155.4" x2="32" y2="155.4" stroke="#1f2933"/>
+    <text x="21" y="159.4" font-size="12" text-anchor="end" fill="#1f2933">−2</text>
+    <line x1="24" y1="127.7" x2="32" y2="127.7" stroke="#1f2933"/>
+    <text x="21" y="131.7" font-size="12" text-anchor="end" fill="#1f2933">−1</text>
+    <line x1="24" y1="72.3" x2="32" y2="72.3" stroke="#1f2933"/>
+    <text x="21" y="76.3" font-size="12" text-anchor="end" fill="#1f2933">1</text>
+    <line x1="24" y1="44.6" x2="32" y2="44.6" stroke="#1f2933"/>
+    <text x="21" y="48.6" font-size="12" text-anchor="end" fill="#1f2933">2</text>
+    <text x="22" y="116" font-size="12" text-anchor="end" fill="#1f2933">O</text>
+    <path d="M28,100 L29.2,98.3 L30.4,96.5 L31.7,94.8 L32.9,93.1 L34.1,91.4 L35.3,89.8 L36.5,88.2 L37.8,86.7 L39,85.2 L40.2,83.7 L41.4,82.3 L42.6,81 L43.9,79.8 L45.1,78.7 L46.3,77.6 L47.5,76.6 L48.7,75.7 L50,74.9 L51.2,74.3 L52.4,73.7 L53.6,73.2 L54.8,72.8 L56.1,72.5 L57.3,72.4 L58.5,72.3 L59.7,72.4 L60.9,72.5 L62.2,72.8 L63.4,73.2 L64.6,73.7 L65.8,74.3 L67,74.9 L68.3,75.7 L69.5,76.6 L70.7,77.6 L71.9,78.7 L73.1,79.8 L74.4,81 L75.6,82.3 L76.8,83.7 L78,85.2 L79.2,86.7 L80.5,88.2 L81.7,89.8 L82.9,91.4 L84.1,93.1 L85.3,94.8 L86.6,96.5 L87.8,98.3 L89,100 L90.2,101.7 L91.4,103.5 L92.7,105.2 L93.9,106.9 L95.1,108.6 L96.3,110.2 L97.5,111.8 L98.8,113.3 L100,114.8 L101.2,116.3 L102.4,117.7 L103.6,119 L104.9,120.2 L106.1,121.3 L107.3,122.4 L108.5,123.4 L109.7,124.3 L111,125.1 L112.2,125.7 L113.4,126.3 L114.6,126.8 L115.8,127.2 L117.1,127.5 L118.3,127.6 L119.5,127.7 L120.7,127.6 L121.9,127.5 L123.2,127.2 L124.4,126.8 L125.6,126.3 L126.8,125.7 L128,125.1 L129.3,124.3 L130.5,123.4 L131.7,122.4 L132.9,121.3 L134.1,120.2 L135.4,119 L136.6,117.7 L137.8,116.3 L139,114.8 L140.2,113.3 L141.5,111.8 L142.7,110.2 L143.9,108.6 L145.1,106.9 L146.3,105.2 L147.6,103.5 L148.8,101.7 L150,100 L151.2,98.3 L152.4,96.5 L153.7,94.8 L154.9,93.1 L156.1,91.4 L157.3,89.8 L158.5,88.2 L159.8,86.7 L161,85.2 L162.2,83.7 L163.4,82.3 L164.6,81 L165.9,79.8 L167.1,78.7 L168.3,77.6 L169.5,76.6 L170.7,75.7 L172,74.9 L173.2,74.3 L174.4,73.7 L175.6,73.2 L176.8,72.8 L178.1,72.5 L179.3,72.4 L180.5,72.3 L181.7,72.4 L182.9,72.5 L184.2,72.8 L185.4,73.2 L186.6,73.7 L187.8,74.3 L189,74.9 L190.3,75.7 L191.5,76.6 L192.7,77.6 L193.9,78.7 L195.1,79.8 L196.4,81 L197.6,82.3 L198.8,83.7 L200,85.2 L201.2,86.7 L202.5,88.2 L203.7,89.8 L204.9,91.4 L206.1,93.1 L207.3,94.8 L208.6,96.5 L209.8,98.3 L211,100 L212.2,101.7 L213.4,103.5 L214.7,105.2 L215.9,106.9 L217.1,108.6 L218.3,110.2 L219.5,111.8 L220.8,113.3 L222,114.8 L223.2,116.3 L224.4,117.7 L225.6,119 L226.9,120.2 L228.1,121.3 L229.3,122.4 L230.5,123.4 L231.7,124.3 L233,125.1 L234.2,125.7 L235.4,126.3 L236.6,126.8 L237.8,127.2 L239.1,127.5 L240.3,127.6 L241.5,127.7 L242.7,127.6 L243.9,127.5 L245.2,127.2 L246.4,126.8 L247.6,126.3 L248.8,125.7 L250,125.1 L251.3,124.3 L252.5,123.4 L253.7,122.4 L254.9,121.3 L256.1,120.2 L257.4,119 L258.6,117.7 L259.8,116.3 L261,114.8 L262.2,113.3 L263.5,111.8 L264.7,110.2 L265.9,108.6 L267.1,106.9 L268.3,105.2 L269.6,103.5 L270.8,101.7 L272,100" fill="none" stroke="#2f5d8a" stroke-width="2.0"/>
+    <path d="M28,72.3 L29.2,70.6 L30.4,68.8 L31.7,67.1 L32.9,65.4 L34.1,63.8 L35.3,62.1 L36.5,60.5 L37.8,59 L39,57.5 L40.2,56 L41.4,54.7 L42.6,53.4 L43.9,52.1 L45.1,51 L46.3,49.9 L47.5,48.9 L48.7,48 L50,47.3 L51.2,46.6 L52.4,46 L53.6,45.5 L54.8,45.1 L56.1,44.8 L57.3,44.7 L58.5,44.6 L59.7,44.7 L60.9,44.8 L62.2,45.1 L63.4,45.5 L64.6,46 L65.8,46.6 L67,47.3 L68.3,48 L69.5,48.9 L70.7,49.9 L71.9,51 L73.1,52.1 L74.4,53.4 L75.6,54.7 L76.8,56 L78,57.5 L79.2,59 L80.5,60.5 L81.7,62.1 L82.9,63.8 L84.1,65.4 L85.3,67.1 L86.6,68.8 L87.8,70.6 L89,72.3 L90.2,74 L91.4,75.8 L92.7,77.5 L93.9,79.2 L95.1,80.9 L96.3,82.5 L97.5,84.1 L98.8,85.6 L100,87.1 L101.2,88.6 L102.4,90 L103.6,91.3 L104.9,92.5 L106.1,93.6 L107.3,94.7 L108.5,95.7 L109.7,96.6 L111,97.4 L112.2,98.1 L113.4,98.6 L114.6,99.1 L115.8,99.5 L117.1,99.8 L118.3,99.9 L119.5,100 L120.7,99.9 L121.9,99.8 L123.2,99.5 L124.4,99.1 L125.6,98.6 L126.8,98.1 L128,97.4 L129.3,96.6 L130.5,95.7 L131.7,94.7 L132.9,93.6 L134.1,92.5 L135.4,91.3 L136.6,90 L137.8,88.6 L139,87.1 L140.2,85.6 L141.5,84.1 L142.7,82.5 L143.9,80.9 L145.1,79.2 L146.3,77.5 L147.6,75.8 L148.8,74 L150,72.3 L151.2,70.6 L152.4,68.8 L153.7,67.1 L154.9,65.4 L156.1,63.8 L157.3,62.1 L158.5,60.5 L159.8,59 L161,57.5 L162.2,56 L163.4,54.7 L164.6,53.4 L165.9,52.1 L167.1,51 L168.3,49.9 L169.5,48.9 L170.7,48 L172,47.3 L173.2,46.6 L174.4,46 L175.6,45.5 L176.8,45.1 L178.1,44.8 L179.3,44.7 L180.5,44.6 L181.7,44.7 L182.9,44.8 L184.2,45.1 L185.4,45.5 L186.6,46 L187.8,46.6 L189,47.3 L190.3,48 L191.5,48.9 L192.7,49.9 L193.9,51 L195.1,52.1 L196.4,53.4 L197.6,54.7 L198.8,56 L200,57.5 L201.2,59 L202.5,60.5 L203.7,62.1 L204.9,63.8 L206.1,65.4 L207.3,67.1 L208.6,68.8 L209.8,70.6 L211,72.3 L212.2,74 L213.4,75.8 L214.7,77.5 L215.9,79.2 L217.1,80.9 L218.3,82.5 L219.5,84.1 L220.8,85.6 L222,87.1 L223.2,88.6 L224.4,90 L225.6,91.3 L226.9,92.5 L228.1,93.6 L229.3,94.7 L230.5,95.7 L231.7,96.6 L233,97.4 L234.2,98.1 L235.4,98.6 L236.6,99.1 L237.8,99.5 L239.1,99.8 L240.3,99.9 L241.5,100 L242.7,99.9 L243.9,99.8 L245.2,99.5 L246.4,99.1 L247.6,98.6 L248.8,98.1 L250,97.4 L251.3,96.6 L252.5,95.7 L253.7,94.7 L254.9,93.6 L256.1,92.5 L257.4,91.3 L258.6,90 L259.8,88.6 L261,87.1 L262.2,85.6 L263.5,84.1 L264.7,82.5 L265.9,80.9 L267.1,79.2 L268.3,77.5 L269.6,75.8 L270.8,74 L272,72.3" fill="none" stroke="#c0392b" stroke-width="2.0"/>
+    <line x1="28" y1="72.3" x2="272" y2="72.3" stroke="#bbbbbb" stroke-width="1.5" stroke-dasharray="4,4"/>
+  </g>
+</svg>
+<figcaption>圖九：四小圖分別只改一個參數。(一)振幅：藍 $\sin x$、紅 $2\sin x$、綠 $\tfrac12\sin x$，週期相同，只有高低不同。(二)週期：藍 $\sin x$、紅 $\sin2x$（週期變為一半）、綠 $\sin\tfrac x2$（週期變為兩倍）。(三)相位：藍 $\sin x$、紅虛線 $\sin(x-\tfrac\pi2)$，向右平移 $\tfrac\pi2$。(四)上下平移：藍 $\sin x$、紅 $\sin x+1$，中線由 $y=0$ 移到 $y=1$（灰虛線）。</figcaption>
+</figure>
+
+<div class="box tip">
+  <span class="label">💡 小技巧　五點法畫正弦型函數</span>
+  <strong>步驟 1：</strong>令括號內 $bx+c$ 分別等於 $0,\dfrac\pi2,\pi,\dfrac{3\pi}2,2\pi$，解出 $x$（共 5 個 $x$ 值）。<br>
+  <strong>步驟 2：</strong>對應的 $y$ 值依序是 $d,\ d+a,\ d,\ d-a,\ d$（若 $a\gt0$）。<br>
+  <strong>步驟 3：</strong>描出這 5 點，用平滑的曲線連起來，就是一個完整週期。<br>
+  <strong>為什麼有效：</strong>$\sin$ 在 $0,\dfrac\pi2,\pi,\dfrac{3\pi}2,2\pi$ 這五個角的值分別是 $0,1,0,-1,0$，這就是「上中下中上」的基本形狀，經過 $a,d$ 與 $b,c$ 的變換後仍保持形狀。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 39（基本）</span>
+  求 $y=3\sin(2x+\pi)-1$ 的振幅、週期、相位（左右平移量）、中線、最大值與最小值。
+  <details><summary>看詳解</summary><div>
+    <strong>步驟 1（對照參數）：</strong>$a=3$，$b=2$，$c=\pi$，$d=-1$。<br>
+    <strong>步驟 2：</strong>振幅 $=|a|=3$。<br>
+    <strong>步驟 3：</strong>週期 $=\dfrac{2\pi}{|b|}=\dfrac{2\pi}2=\pi$。<br>
+    <strong>步驟 4（相位）：</strong>$2x+\pi=2\!\left(x+\dfrac\pi2\right)$，所以圖形向左平移 $\dfrac\pi2$。<br>
+    <strong>步驟 5：</strong>中線 $y=-1$；最大值 $d+|a|=-1+3=2$；最小值 $d-|a|=-1-3=-4$。<br>
+    <strong>檢查：</strong>代入 $x=-\dfrac\pi2$：$3\sin(-\pi+\pi)-1=3\cdot0-1=-1$，即中線上的點，符合 $d=-1$ 是中線。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 40（逆向）</span>
+  某正弦型函數的圖形最大值為 5、最小值為 $-1$，週期為 4，且經過點 $(1,5)$。求它的式子（取 $a\gt0$）。
+  <details><summary>看詳解</summary><div>
+    <strong>想法（逆向）：</strong>由圖形反推參數：最大最小定出 $a,d$，週期定出 $b$，經過的最高點定出 $c$。<br>
+    <strong>步驟 1（$a,d$）：</strong>$d=\dfrac{5+(-1)}2=2$，$a=\dfrac{5-(-1)}2=3$。<br>
+    <strong>步驟 2（$b$）：</strong>$\dfrac{2\pi}{b}=4$，所以 $b=\dfrac{\pi}2$。<br>
+    <strong>步驟 3（$c$）：</strong>在 $x=1$ 取得最大值，需要 $\sin\!\left(\dfrac\pi2\cdot1+c\right)=1$，所以 $\dfrac\pi2+c=\dfrac\pi2$，得 $c=0$。<br>
+    <strong>答：</strong>$y=3\sin\dfrac{\pi x}2+2$。<br>
+    <strong>檢查：</strong>$x=1$ 時 $3\sin\dfrac\pi2+2=5$ ✓；$x=3$ 時 $3\sin\dfrac{3\pi}2+2=-1$ ✓。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 41（應用）</span>
+  摩天輪車廂的高度（公尺）隨時間 $t$（分鐘）變化為 $h(t)=12-10\cos\dfrac{\pi t}3$。把它改寫成正弦型函數 $a\sin(bt+c)+d$ 的形式，並檢查 $t=0$ 與 $t=3$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>題目是餘弦，要先用「$-\cos\theta=\sin\!\left(\theta-\dfrac\pi2\right)$」把負號與函數名稱處理掉。<br>
+    <strong>步驟 1：</strong>驗證：$\sin\!\left(\theta-\dfrac\pi2\right)=\sin\theta\cos\dfrac\pi2-\cos\theta\sin\dfrac\pi2=-\cos\theta$。<br>
+    <strong>步驟 2：</strong>所以 $-10\cos\dfrac{\pi t}3=10\sin\!\left(\dfrac{\pi t}3-\dfrac\pi2\right)$，得<br>
+    $$h(t)=10\sin\!\left(\frac{\pi}3t-\frac\pi2\right)+12.$$
+    <strong>步驟 3（檢查）：</strong>$t=0$：$10\sin\!\left(-\dfrac\pi2\right)+12=-10+12=2$（最低點，與原式相同）；$t=3$：$10\sin\!\left(\pi-\dfrac\pi2\right)+12=10+12=22$（最高點）。<br>
+    <strong>參數：</strong>$a=10$、$b=\dfrac\pi3$、$c=-\dfrac\pi2$、$d=12$；週期 $\dfrac{2\pi}{\pi/3}=6$ 分鐘。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 42（綜合）</span>
+  畫出 $y=2\sin(3x-\dfrac\pi2)+1$ 在一個週期內的圖形（用五點法）。
+  <details><summary>看詳解</summary><div>
+    <strong>步驟 1（參數）：</strong>$a=2$，$b=3$，$c=-\dfrac\pi2$，$d=1$。週期 $=\dfrac{2\pi}3$，最大值 $3$，最小值 $-1$。<br>
+    <strong>步驟 2（五點）：</strong>令 $3x-\dfrac\pi2$ 等於 $0,\dfrac\pi2,\pi,\dfrac{3\pi}2,2\pi$，解出 $x$：
+    <table>
+      <tr><th>$3x-\frac\pi2$</th><td>$0$</td><td>$\frac\pi2$</td><td>$\pi$</td><td>$\frac{3\pi}2$</td><td>$2\pi$</td></tr>
+      <tr><th>$x$</th><td>$\frac\pi6$</td><td>$\frac\pi3$</td><td>$\frac\pi2$</td><td>$\frac{2\pi}3$</td><td>$\frac{5\pi}6$</td></tr>
+      <tr><th>$y$</th><td>$1$</td><td>$3$</td><td>$1$</td><td>$-1$</td><td>$1$</td></tr>
+    </table>
+    <strong>步驟 3（檢查）：</strong>$x=\dfrac\pi3$ 時 $2\sin\dfrac\pi2+1=3$ 最大值；$x=\dfrac{2\pi}3$ 時 $2\sin\dfrac{3\pi}2+1=-1$ 最小值；五點的 $y$ 值與參數 $d\pm a$ 完全一致。<br>
+    <strong>步驟 4：</strong>描點連線即得一個週期的圖形，週期 $\dfrac{2\pi}3$，中線 $y=1$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 43（易錯）</span>
+  有同學說：「$y=\sin(2x-\pi)$ 的圖形是把 $y=\sin2x$ 向右平移 $\pi$。」這個說法對嗎？
+  <details><summary>看詳解</summary><div>
+    <strong>錯在哪：</strong>他忘了括號內的係數 $b=2$ 會把平移量除以 $b$。<br>
+    <strong>正確寫法：</strong>$2x-\pi=2\!\left(x-\dfrac\pi2\right)$，所以是向右平移 $\dfrac\pi2$，不是 $\pi$。<br>
+    <strong>驗算：</strong>$\sin(2x-\pi)$ 在 $x=\dfrac\pi2$ 時 $=\sin0=0$；$\sin2x$ 在 $x=0$ 時 $=0$，兩者差 $\dfrac\pi2$，驗證了平移量是 $\dfrac\pi2$。<br>
+    <strong>結論：</strong>平移量是 $\dfrac cb$，不是 $c$。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ul>
+    <li><strong>平移量忘記除以 $b$。</strong>$\sin(2x+\pi)$ 是左移 $\dfrac\pi2$，不是 $\pi$。</li>
+    <li><strong>週期寫成 $2\pi$。</strong>正確是 $\dfrac{2\pi}{|b|}$，例如 $\sin3x$ 的週期是 $\dfrac{2\pi}3$。</li>
+    <li><strong>把 $a$ 當成週期、把 $d$ 當成振幅。</strong>$a$ 決定振幅，$d$ 決定中線位置。</li>
+    <li><strong>五點法的 $y$ 值用錯。</strong>$a\lt0$ 時，最大與最小值要對調，不能直接寫 $d+a$ 為最大。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📝 本節小結</span>
+  <ul>
+    <li>$a$：振幅 $|a|$；$b$：週期 $\dfrac{2\pi}{|b|}$；$c$：水平平移 $\dfrac cb$（左移為正）；$d$：中線 $y=d$。</li>
+    <li>最大值 $d+|a|$、最小值 $d-|a|$，中線在兩者中間。</li>
+    <li>五點法：令括號 $=0,\dfrac\pi2,\pi,\dfrac{3\pi}2,2\pi$，解出 $x$，描五點連線。</li>
+    <li>由圖反推式子：先定 $d,a$，再定 $b$（由週期），最後定 $c$（由某個最高或最低點）。</li>
+  </ul>
+</div>
+
+<h2>九、正弦型函數的應用：週期現象的建模</h2>
+<p>很多自然與生活現象會「一圈又一圈」重複：潮汐一天約兩次漲退、氣溫一天一個循環、摩天輪每幾分鐘回到起點。這些現象都可以用正弦型函數來描述。這一節學的是<strong>建模</strong>：從題目的文字找出 $a,b,c,d$，寫出函數，再用函數回答問題。</p>
+
+<div class="box thm">
+  <span class="label">建模三步驟</span>
+  <ol>
+    <li><strong>找中線與振幅：</strong>最大值 $M$、最小值 $m$，則 $d=\dfrac{M+m}2$（中線），$a=\dfrac{M-m}2$（振幅）。</li>
+    <li><strong>找 $b$：</strong>由週期 $T$，$b=\dfrac{2\pi}T$。</li>
+    <li><strong>找 $c$：</strong>由某個已知的最大值或最小值（或零點）出現的時間，代入方程式解出 $c$。</li>
+  </ol>
+  <strong>提醒：</strong>題目若用「小時」「分鐘」，要統一單位，$T$ 與 $t$ 的單位必須一致。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 44（基本）</span>
+  某座摩天輪的最高點為 22 公尺、最低點為 2 公尺，一圈需要 6 分鐘。若車廂從最低點出發，求建模所需的 $a,b,d$。
+  <details><summary>看詳解</summary><div>
+    <strong>步驟 1（$d,a$）：</strong>$d=\dfrac{22+2}2=12$，$a=\dfrac{22-2}2=10$。<br>
+    <strong>步驟 2（$b$）：</strong>$T=6$，$b=\dfrac{2\pi}6=\dfrac\pi3$。<br>
+    <strong>步驟 3（$c$）：</strong>從最低點出發，所以 $t=0$ 時 $h=2$，即 $10\sin c+12=2$，$\sin c=-1$，取 $c=-\dfrac\pi2$。<br>
+    <strong>答：</strong>$h(t)=10\sin\!\left(\dfrac\pi3t-\dfrac\pi2\right)+12$（與例題 41 相同）。<br>
+    <strong>檢查：</strong>$t=3$ 時 $h=22$，為最高點，與 6 分鐘一圈的時間一致。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 45（逆向）</span>
+  承上例，$h(t)=12-10\cos\dfrac{\pi t}3$。車廂第一次高度達到 17 公尺是在第幾分鐘？在一圈中有多長的時間高於或等於 17 公尺？
+  <details><summary>看詳解</summary><div>
+    <strong>想法（逆向）：</strong>已知高度，反推時間，就是解方程式。<br>
+    <strong>步驟 1：</strong>令 $12-10\cos\dfrac{\pi t}3=17$，得 $\cos\dfrac{\pi t}3=-\dfrac12$。<br>
+    <strong>步驟 2：</strong>$\dfrac{\pi t}3$ 在 $[0,2\pi)$ 中，$\cos\theta=-\dfrac12$ 的解是 $\dfrac{2\pi}3$ 與 $\dfrac{4\pi}3$。第一次達到 17 公尺對應 $\dfrac{\pi t}3=\dfrac{2\pi}3$，即 $t=2$ 分鐘。<br>
+    <strong>步驟 3（時間長）：</strong>$h\ge17$ 即 $\cos\dfrac{\pi t}3\le-\dfrac12$，對應 $\dfrac{\pi t}3\in\left[\dfrac{2\pi}3,\dfrac{4\pi}3\right]$，得 $t\in[2,4]$。<br>
+    <strong>答：</strong>第 2 分鐘首次到達；每圈中有 $4-2=2$ 分鐘高於或等於 17 公尺。<br>
+    <strong>檢查：</strong>$t=2$ 時 $h=12+5=17$，$t=3$ 時 $h=22$，中間確實高於 17。
+  </div></details>
+</div>
+
+<figure>
+<svg width="560" height="300" viewBox="0 0 560 300" role="img" aria-label="摩天輪車廂高度隨時間變化的圖形，週期 6 分鐘，最低 2 公尺、最高 22 公尺">
+  <line x1="30" y1="260" x2="530" y2="260" stroke="#1f2933" stroke-width="1.5"/>
+  <polygon points="530,260 522,256 522,264" fill="#1f2933"/>
+  <text x="526" y="252" font-size="14" fill="#1f2933" font-style="italic">t</text>
+  <line x1="40" y1="270" x2="40" y2="30" stroke="#1f2933" stroke-width="1.5"/>
+  <polygon points="40,30 36,38 44,38" fill="#1f2933"/>
+  <text x="48" y="40" font-size="14" fill="#1f2933" font-style="italic">h</text>
+  <line x1="40" y1="256" x2="40" y2="264" stroke="#1f2933"/>
+  <text x="40" y="278" font-size="12" text-anchor="middle" fill="#1f2933">0</text>
+  <line x1="160" y1="256" x2="160" y2="264" stroke="#1f2933"/>
+  <text x="160" y="278" font-size="12" text-anchor="middle" fill="#1f2933">3</text>
+  <line x1="280" y1="256" x2="280" y2="264" stroke="#1f2933"/>
+  <text x="280" y="278" font-size="12" text-anchor="middle" fill="#1f2933">6</text>
+  <line x1="400" y1="256" x2="400" y2="264" stroke="#1f2933"/>
+  <text x="400" y="278" font-size="12" text-anchor="middle" fill="#1f2933">9</text>
+  <line x1="520" y1="256" x2="520" y2="264" stroke="#1f2933"/>
+  <text x="520" y="278" font-size="12" text-anchor="middle" fill="#1f2933">12</text>
+  <line x1="36" y1="242.4" x2="44" y2="242.4" stroke="#1f2933"/>
+  <text x="33" y="246.4" font-size="12" text-anchor="end" fill="#1f2933">2</text>
+  <line x1="36" y1="154.4" x2="44" y2="154.4" stroke="#1f2933"/>
+  <text x="33" y="158.4" font-size="12" text-anchor="end" fill="#1f2933">12</text>
+  <line x1="36" y1="66.4" x2="44" y2="66.4" stroke="#1f2933"/>
+  <text x="33" y="70.4" font-size="12" text-anchor="end" fill="#1f2933">22</text>
+  <text x="34" y="276" font-size="12" text-anchor="end" fill="#1f2933">O</text>
+  <line x1="40" y1="242.4" x2="520" y2="242.4" stroke="#bbbbbb" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <line x1="40" y1="154.4" x2="520" y2="154.4" stroke="#bbbbbb" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <line x1="40" y1="66.4" x2="520" y2="66.4" stroke="#bbbbbb" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <path d="M40,242.4 L42.4,242.2 L44.8,241.7 L47.2,240.8 L49.6,239.6 L52,238.1 L54.4,236.2 L56.8,234 L59.2,231.5 L61.6,228.7 L64,225.6 L66.4,222.2 L68.8,218.5 L71.2,214.6 L73.6,210.5 L76,206.1 L78.4,201.6 L80.8,196.8 L83.2,191.9 L85.6,186.8 L88,181.6 L90.4,176.3 L92.8,170.9 L95.2,165.4 L97.6,159.9 L100,154.4 L102.4,148.9 L104.8,143.4 L107.2,137.9 L109.6,132.5 L112,127.2 L114.4,122 L116.8,116.9 L119.2,112 L121.6,107.2 L124,102.7 L126.4,98.3 L128.8,94.2 L131.2,90.3 L133.6,86.6 L136,83.2 L138.4,80.1 L140.8,77.3 L143.2,74.8 L145.6,72.6 L148,70.7 L150.4,69.2 L152.8,68 L155.2,67.1 L157.6,66.6 L160,66.4 L162.4,66.6 L164.8,67.1 L167.2,68 L169.6,69.2 L172,70.7 L174.4,72.6 L176.8,74.8 L179.2,77.3 L181.6,80.1 L184,83.2 L186.4,86.6 L188.8,90.3 L191.2,94.2 L193.6,98.3 L196,102.7 L198.4,107.2 L200.8,112 L203.2,116.9 L205.6,122 L208,127.2 L210.4,132.5 L212.8,137.9 L215.2,143.4 L217.6,148.9 L220,154.4 L222.4,159.9 L224.8,165.4 L227.2,170.9 L229.6,176.3 L232,181.6 L234.4,186.8 L236.8,191.9 L239.2,196.8 L241.6,201.6 L244,206.1 L246.4,210.5 L248.8,214.6 L251.2,218.5 L253.6,222.2 L256,225.6 L258.4,228.7 L260.8,231.5 L263.2,234 L265.6,236.2 L268,238.1 L270.4,239.6 L272.8,240.8 L275.2,241.7 L277.6,242.2 L280,242.4 L282.4,242.2 L284.8,241.7 L287.2,240.8 L289.6,239.6 L292,238.1 L294.4,236.2 L296.8,234 L299.2,231.5 L301.6,228.7 L304,225.6 L306.4,222.2 L308.8,218.5 L311.2,214.6 L313.6,210.5 L316,206.1 L318.4,201.6 L320.8,196.8 L323.2,191.9 L325.6,186.8 L328,181.6 L330.4,176.3 L332.8,170.9 L335.2,165.4 L337.6,159.9 L340,154.4 L342.4,148.9 L344.8,143.4 L347.2,137.9 L349.6,132.5 L352,127.2 L354.4,122 L356.8,116.9 L359.2,112 L361.6,107.2 L364,102.7 L366.4,98.3 L368.8,94.2 L371.2,90.3 L373.6,86.6 L376,83.2 L378.4,80.1 L380.8,77.3 L383.2,74.8 L385.6,72.6 L388,70.7 L390.4,69.2 L392.8,68 L395.2,67.1 L397.6,66.6 L400,66.4 L402.4,66.6 L404.8,67.1 L407.2,68 L409.6,69.2 L412,70.7 L414.4,72.6 L416.8,74.8 L419.2,77.3 L421.6,80.1 L424,83.2 L426.4,86.6 L428.8,90.3 L431.2,94.2 L433.6,98.3 L436,102.7 L438.4,107.2 L440.8,112 L443.2,116.9 L445.6,122 L448,127.2 L450.4,132.5 L452.8,137.9 L455.2,143.4 L457.6,148.9 L460,154.4 L462.4,159.9 L464.8,165.4 L467.2,170.9 L469.6,176.3 L472,181.6 L474.4,186.8 L476.8,191.9 L479.2,196.8 L481.6,201.6 L484,206.1 L486.4,210.5 L488.8,214.6 L491.2,218.5 L493.6,222.2 L496,225.6 L498.4,228.7 L500.8,231.5 L503.2,234 L505.6,236.2 L508,238.1 L510.4,239.6 L512.8,240.8 L515.2,241.7 L517.6,242.2 L520,242.4" fill="none" stroke="#2f5d8a" stroke-width="2.4"/>
+  <circle cx="40" cy="242.4" r="4" fill="#c0392b"/>
+  <circle cx="160" cy="66.4" r="4" fill="#c0392b"/>
+  <circle cx="280" cy="242.4" r="4" fill="#c0392b"/>
+  <circle cx="400" cy="66.4" r="4" fill="#c0392b"/>
+  <circle cx="520" cy="242.4" r="4" fill="#c0392b"/>
+</svg>
+<figcaption>圖十：摩天輪高度 $h(t)=12-10\cos\dfrac{\pi t}3$ 的圖形（一圈 6 分鐘）。虛線為最低點 2 公尺、中線 12 公尺、最高點 22 公尺。它從最低點出發，3 分鐘時到最高點，6 分鐘回到最低點。</figcaption>
+</figure>
+
+<div class="box ex">
+  <span class="label">例題 46（應用）</span>
+  某港口的水深 $h(t)$（公尺）隨時間 $t$（小時，$t=0$ 為午夜 0 時）變化。已知某日 3 時為低潮（水深 1 公尺），9 時為高潮（水深 5 公尺），且潮汐週期為 12 小時。(1) 求 $h(t)$。(2) 水深至少 4 公尺的時段有多長？
+  <details><summary>看詳解</summary><div>
+    <strong>步驟 1（中線與振幅）：</strong>$d=\dfrac{5+1}2=3$，$a=\dfrac{5-1}2=2$。<br>
+    <strong>步驟 2（$b$）：</strong>$T=12$，$b=\dfrac{2\pi}{12}=\dfrac\pi6$。<br>
+    <strong>步驟 3（$c$）：</strong>高潮在 $t=9$，需要 $\sin\!\left(\dfrac\pi6\cdot9+c\right)=1$，即 $\dfrac{3\pi}2+c=\dfrac\pi2$，得 $c=-\pi$。<br>
+    <strong>步驟 4（式子）：</strong>$h(t)=2\sin\!\left(\dfrac\pi6t-\pi\right)+3$。因為 $\sin(\theta-\pi)=-\sin\theta$，所以也可寫成 $h(t)=3-2\sin\dfrac{\pi t}6$。<br>
+    <strong>檢查：</strong>$t=3$：$3-2\sin\dfrac\pi2=1$（低潮，符合）；$t=9$：$3-2\sin\dfrac{3\pi}2=5$（高潮，符合）。<br>
+    <strong>(2)</strong>$h(t)\ge4$ 即 $-2\sin\dfrac{\pi t}6\ge1$，$\sin\dfrac{\pi t}6\le-\dfrac12$。在一個週期內，$\dfrac{\pi t}6\in\left[\dfrac{7\pi}6,\dfrac{11\pi}6\right]$，得 $t\in[7,11]$。<br>
+    <strong>答：</strong>水深至少 4 公尺的時段是 7 時到 11 時，共 4 小時。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 47（應用）</span>
+  某城市某日的氣溫 $T(t)$（°C，$t$ 為時刻，$t$ 以小時計，$0\le t\le24$）滿足：最高溫 28°C 出現在 15 時，最低溫 16°C 出現在 3 時。求 $T(t)$，並求氣溫至少 25°C 的時段長。
+  <details><summary>看詳解</summary><div>
+    <strong>步驟 1：</strong>$d=\dfrac{28+16}2=22$，$a=\dfrac{28-16}2=6$，週期 $T=24$，$b=\dfrac{2\pi}{24}=\dfrac\pi{12}$。<br>
+    <strong>步驟 2（$c$）：</strong>最高溫在 $t=15$，需要 $\dfrac\pi{12}\cdot15+c=\dfrac\pi2+2k\pi$。$\dfrac{15\pi}{12}=\dfrac{5\pi}4$，所以 $c=\dfrac\pi2-\dfrac{5\pi}4=-\dfrac{3\pi}4$（取 $k=0$）。<br>
+    <strong>步驟 3（式子）：</strong>$T(t)=6\sin\!\left(\dfrac\pi{12}t-\dfrac{3\pi}4\right)+22=6\sin\dfrac{\pi(t-9)}{12}+22$。<br>
+    <strong>檢查：</strong>$t=15$：$6\sin\dfrac\pi2+22=28$；$t=3$：$6\sin\!\left(-\dfrac\pi2\right)+22=16$，都符合。<br>
+    <strong>(2)</strong>$T(t)\ge25$ 即 $\sin\dfrac{\pi(t-9)}{12}\ge\dfrac12$，在一個週期內 $\dfrac{\pi(t-9)}{12}\in\left[\dfrac\pi6,\dfrac{5\pi}6\right]$，得 $t\in[11,19]$。<br>
+    <strong>答：</strong>氣溫至少 25°C 的時段是 11 時至 19 時，共 8 小時。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 48（易錯）</span>
+  承上例，有同學直接寫 $T(t)=6\sin\dfrac{\pi t}{12}+22$，說「最高溫在 $t=6$」。哪裡錯了？
+  <details><summary>看詳解</summary><div>
+    <strong>錯在哪：</strong>他忘記了相位 $c$。沒有平移時，$\sin\dfrac{\pi t}{12}$ 在 $t=6$ 才最大，但題目說最高溫在 15 時。<br>
+    <strong>驗算：</strong>代入 $t=6$：$6\sin\dfrac\pi2+22=28$，他的模型確實在 6 時最高，與題目（15 時最高）不符；代入 $t=15$：$6\sin\dfrac{15\pi}{12}+22=6\sin\dfrac{5\pi}4+22=22-\dfrac{6\sqrt2}2\approx17.8$，不是最高溫。<br>
+    <strong>正確：</strong>必須加入 $c=-\dfrac{3\pi}4$，或寫成 $\sin\dfrac{\pi(t-9)}{12}$，讓最大值落在 15 時。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ul>
+    <li><strong>忘記相位，直接用 $\sin(bt)$。</strong>這樣最大值會出現在錯誤的時間。必須用已知的最高點或最低點確定 $c$。</li>
+    <li><strong>週期與 $b$ 不一致。</strong>週期 12 小時對應 $b=\dfrac\pi6$，不能寫成 $\dfrac{2\pi}{12}$ 又再除以 2。</li>
+    <li><strong>時段長度算錯。</strong>解 $\sin\theta\ge c$ 的區間後，區間長度要換回時間單位（$t$ 的長度）。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📝 本節小結</span>
+  <ul>
+    <li>建模三步驟：中線與振幅 → 週期與 $b$ → 相位 $c$（用已知最高點或最低點）。</li>
+    <li>寫完式子後一定要代入已知點檢查，例如最高點、最低點與零點。</li>
+    <li>「至少」「至多」的問題，要解不等式，並注意在一個週期內的區間長度。</li>
+    <li>時間單位要統一：$T$ 與 $t$ 必須用同一個單位（小時或分鐘）。</li>
+  </ul>
+</div>
+
+<h2>十、題型整理</h2>
+<p>這一課的題目大致可以分成下面幾類。每一類都列出判斷線索、解題步驟與對應例題（例題編號即前面的例題，可以回頭對照）。</p>
+
+<div class="box tip">
+  <span class="label">📌 題型整理</span>
+  <table>
+    <tr><th>題型</th><th>判斷線索</th><th>解題步驟</th><th>對應例題</th></tr>
+    <tr><td>同界角與象限</td><td>角大於 $360^\circ$ 或為負角，問象限或最小正同界角</td><td>除以 $360^\circ$ 取餘數（或加減整圈），再看所在象限</td><td>1、2、4</td></tr>
+    <tr><td>同界角通式與範圍</td><td>給角與範圍，要求所有同界角</td><td>寫 $\theta+360^\circ k$，解 $k$ 的範圍</td><td>3</td></tr>
+    <tr><td>終邊過某點求六個函數</td><td>給點 $P(x,y)$ 或直線上的點</td><td>先算 $r=\sqrt{x^2+y^2}$，再代定義；注意正負由 $x,y$ 決定</td><td>7、9、10</td></tr>
+    <tr><td>已知一個函數值求其他</td><td>給 $\sin$、$\cos$ 或 $\tan$ 其中一個與象限</td><td>平方關係求絕對值，象限決定正負；或畫點</td><td>13、14、16、18</td></tr>
+    <tr><td>資料不足（無象限）</td><td>只給一個函數值，沒有象限</td><td>分情況討論，兩種象限都寫出</td><td>11、17</td></tr>
+    <tr><td>符號判斷</td><td>問某角的 $\sin,\cos,\tan$ 正負</td><td>先定位角所在象限（用 $\pi$ 估計弧度），再套口訣</td><td>12</td></tr>
+    <tr><td>$\sin\pm\cos$ 與積</td><td>給 $\sin\theta\pm\cos\theta$</td><td>平方，用 $\sin^2+\cos^2=1$ 展開，再由象限定正負</td><td>15、19</td></tr>
+    <tr><td>化簡與求值（任意角化銳角）</td><td>$90^\circ n\pm\theta$、$180^\circ\pm\theta$、負角</td><td>同界角化簡到 $0\sim360^\circ$，再用「奇變偶不變，符號看象限」</td><td>20、21、24</td></tr>
+    <tr><td>週期性應用</td><td>角很大（如 $1000^\circ$）或重複的旋轉</td><td>除以週期取餘數，只需看餘數</td><td>4、23</td></tr>
+    <tr><td>度與弧度換算</td><td>出現 $\pi$ 或題目寫「弧度」</td><td>度化弧度乘 $\dfrac\pi{180}$，弧度化度乘 $\dfrac{180}\pi$</td><td>25、28</td></tr>
+    <tr><td>弧長與扇形</td><td>給半徑、圓心角、弧長或面積</td><td>角先化成弧度；$s=r\theta$，$A=\tfrac12r^2\theta=\tfrac12rs$，已知兩個量可解出另外的量</td><td>26、27、29、30、32、33、34</td></tr>
+    <tr><td>扇形與三角形的組合</td><td>求弓形、陰影面積</td><td>大圖形減小圖形（扇形減三角形）</td><td>31</td></tr>
+    <tr><td>函數值域與週期</td><td>問 $\sin,\cos,\tan$ 的定義域、值域、週期</td><td>直接查性質表；$\tan$ 的週期是 $\pi$，值域為 $\mathbb R$</td><td>38</td></tr>
+    <tr><td>解三角方程式（一個週期內）</td><td>$\sin x=c$、$\cos x=c$、$\tan x=c$</td><td>找參考角，依象限取所有解；$\sin,\cos$ 通常有兩個解</td><td>36、37</td></tr>
+    <tr><td>由圖反推式子</td><td>給圖形的最大、最小、週期或一個點</td><td>$d=$中線、$a=$振幅、$b=\dfrac{2\pi}T$、再用一個點解出 $c$</td><td>40</td></tr>
+    <tr><td>由式子畫圖（五點法）</td><td>給 $y=a\sin(bx+c)+d$ 要求畫圖</td><td>令括號分別為 $0,\frac\pi2,\pi,\frac{3\pi}2,2\pi$，解 $x$，描點連線</td><td>42</td></tr>
+    <tr><td>平移與參數判斷</td><td>問某式是哪個圖形平移或伸縮的結果</td><td>平移量是 $\dfrac cb$；$d$ 是上下平移，$a$ 是伸縮振幅，$b$ 是水平伸縮</td><td>39、43</td></tr>
+    <tr><td>週期現象建模（應用）</td><td>題目描述潮汐、氣溫、摩天輪等重複現象</td><td>建模三步驟（中線振幅、週期 $b$、相位 $c$），代入檢查，再解不等式求時段</td><td>44、46、47</td></tr>
+    <tr><td>由數值反推時間</td><td>已知某高度或溫度，問何時發生</td><td>代入式子，解三角方程式，在一個週期內找所有解</td><td>45</td></tr>
+  </table>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（判斷題型時）</span>
+  <ul>
+    <li><strong>看到 $\sin 2$ 當成 $2^\circ$。</strong>沒有單位時一律是弧度，先確認題目是否寫「度」。</li>
+    <li><strong>題目問「第幾象限」卻只寫一圈。</strong>要考慮所有同界角的範圍。</li>
+    <li><strong>建模題寫了式子卻沒有代入檢查。</strong>每一題都應該用題目給的最高點、最低點或時間檢查一次。</li>
+  </ul>
+</div>
+<h2>十一、隨堂練習</h2>
+<p>每題寫完後再點開「看詳解」對照。詳解不只給答案，也說明每一步為什麼這樣做。</p>
+<ol class="practice">
+  <li>求 $-870^\circ$ 的最小正同界角，並判斷它是第幾象限角。<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>步驟：</strong>$-870^\circ+360^\circ\times3=-870^\circ+1080^\circ=210^\circ$，落在 $0^\circ\sim360^\circ$ 之間，所以最小正同界角是 $210^\circ$。<br>
+      <strong>象限：</strong>$180^\circ\lt210^\circ\lt270^\circ$，在第三象限。<br>
+      <strong>答：</strong>最小正同界角 $210^\circ$，第三象限角。
+    </div></details>
+  </li>
+  <li>標準位置角 $\theta$ 的終邊過 $P(5,-12)$，求 $\sin\theta$、$\cos\theta$、$\tan\theta$。<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>步驟 1：</strong>$r=\sqrt{5^2+(-12)^2}=\sqrt{169}=13$。<br>
+      <strong>步驟 2：</strong>$\sin\theta=\dfrac{-12}{13}$，$\cos\theta=\dfrac{5}{13}$，$\tan\theta=\dfrac{-12}{5}$。<br>
+      <strong>檢查：</strong>$\left(\dfrac{12}{13}\right)^2+\left(\dfrac5{13}\right)^2=1$，且 $P$ 在第四象限，$\sin\lt0$、$\cos\gt0$，符合。
+    </div></details>
+  </li>
+  <li>已知 $\cos\theta=-\dfrac35$ 且 $\tan\theta\gt0$，求 $\sin\theta$ 與 $\tan\theta$。<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>步驟 1（象限）：</strong>$\cos\lt0$ 在第二、三象限；$\tan\gt0$ 在第一、三象限。兩者同時成立 → 第三象限。<br>
+      <strong>步驟 2（取點）：</strong>第三象限取 $x=-3$，$r=5$，$y=-4$。<br>
+      <strong>步驟 3：</strong>$\sin\theta=\dfrac{-4}5$，$\tan\theta=\dfrac{-4}{-3}=\dfrac43$。<br>
+      <strong>檢查：</strong>$\dfrac{\sin\theta}{\cos\theta}=\dfrac{-4/5}{-3/5}=\dfrac43$，與 $\tan$ 相同。
+    </div></details>
+  </li>
+  <li>求 $\sin840^\circ+\cos(-300^\circ)+\tan495^\circ$。<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>(1)</strong>$840^\circ-720^\circ=120^\circ$，$\sin840^\circ=\sin120^\circ=\dfrac{\sqrt3}2$（第二象限，$\sin\gt0$）。<br>
+      <strong>(2)</strong>$\cos(-300^\circ)=\cos300^\circ$（偶函數），$300^\circ$ 在第四象限，$\cos\gt0$，且參考角 $60^\circ$，所以 $\cos300^\circ=\dfrac12$。<br>
+      <strong>(3)</strong>$495^\circ-360^\circ=135^\circ$，$\tan495^\circ=\tan135^\circ=-1$（第二象限 $\tan\lt0$，參考角 $45^\circ$）。<br>
+      <strong>答：</strong>$\dfrac{\sqrt3}2+\dfrac12-1=\dfrac{\sqrt3-1}2$。
+    </div></details>
+  </li>
+  <li>將 $210^\circ$ 化為弧度；將 $\dfrac{5\pi}{12}$ 化為度。<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>(1)</strong>$210\times\dfrac\pi{180}=\dfrac{7\pi}6$（分子分母同除以 30）。<br>
+      <strong>(2)</strong>$\dfrac{5\pi}{12}\times\dfrac{180^\circ}\pi=\dfrac{5\times180^\circ}{12}=75^\circ$。<br>
+      <strong>檢查：</strong>$\dfrac{\pi}{12}=15^\circ$，所以 $\dfrac{5\pi}{12}=5\times15^\circ=75^\circ$。
+    </div></details>
+  </li>
+  <li>扇形半徑 4、弧長 6，求圓心角（弧度）與面積。<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>步驟 1：</strong>$\theta=\dfrac sr=\dfrac64=\dfrac32$ 弧度。<br>
+      <strong>步驟 2：</strong>面積 $A=\dfrac12rs=\dfrac12\times4\times6=12$。<br>
+      <strong>檢查：</strong>$\dfrac12r^2\theta=\dfrac12\times16\times\dfrac32=12$，兩種公式結果相同。
+    </div></details>
+  </li>
+  <li>已知 $\tan\theta=3$，求 $\dfrac{\sin\theta+\cos\theta}{\sin\theta-\cos\theta}$。<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>想法：</strong>分子分母都是 $\sin,\cos$ 的一次式，同除以 $\cos\theta$（$\cos\theta\ne0$，因為若 $\cos\theta=0$ 則 $\tan$ 不存在）就能化成 $\tan$。<br>
+      <strong>步驟：</strong>$\dfrac{\tan\theta+1}{\tan\theta-1}=\dfrac{3+1}{3-1}=\dfrac42=2$。
+    </div></details>
+  </li>
+  <li>化簡 $\cos\!\left(\dfrac\pi2-\theta\right)+\sin(\pi-\theta)-\sin(\theta+\pi)$。<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>步驟 1：</strong>$\cos\!\left(\dfrac\pi2-\theta\right)=\sin\theta$（對直線 $y=x$ 對稱）。<br>
+      <strong>步驟 2：</strong>$\sin(\pi-\theta)=\sin\theta$（對 $y$ 軸對稱，縱坐標不變）。<br>
+      <strong>步驟 3：</strong>$\sin(\theta+\pi)=-\sin\theta$（對原點對稱，縱坐標變號），所以減去它等於加上 $\sin\theta$。<br>
+      <strong>答：</strong>$\sin\theta+\sin\theta+\sin\theta=3\sin\theta$。
+    </div></details>
+  </li>
+  <li>求函數 $y=2\sin\!\left(x-\dfrac\pi3\right)+1$ 的振幅、週期、最大值、最小值，並寫出中線。<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>步驟 1：</strong>$a=2$，$b=1$，$c=-\dfrac\pi3$，$d=1$。<br>
+      <strong>步驟 2：</strong>振幅 $2$；週期 $\dfrac{2\pi}1=2\pi$；中線 $y=1$。<br>
+      <strong>步驟 3：</strong>最大值 $d+|a|=3$，在 $x-\dfrac\pi3=\dfrac\pi2$，即 $x=\dfrac{5\pi}6$ 取得；最小值 $d-|a|=-1$。<br>
+      <strong>檢查：</strong>$x=\dfrac{5\pi}6$ 時 $2\sin\dfrac\pi2+1=3$，正確。
+    </div></details>
+  </li>
+  <li>求 $\tan\dfrac{7\pi}4+\sin\!\left(-\dfrac{5\pi}6\right)$。<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>(1)</strong>$\dfrac{7\pi}4$ 在第四象限，參考角 $\dfrac\pi4$，$\tan\dfrac{7\pi}4=-1$（或 $\tan\dfrac{7\pi}4=\tan\dfrac{3\pi}4=-1$，相差 $\pi$）。<br>
+      <strong>(2)</strong>$\sin\!\left(-\dfrac{5\pi}6\right)=-\sin\dfrac{5\pi}6=-\dfrac12$（奇函數，且 $\dfrac{5\pi}6$ 的參考角是 $\dfrac\pi6$）。<br>
+      <strong>答：</strong>$-1+\left(-\dfrac12\right)=-\dfrac32$。
+    </div></details>
+  </li>
+</ol>
+
+<h2>十二、課後習題</h2>
+<p>課後習題分成基礎、進階與挑戰三類。建議先做基礎題確認觀念，再做進階與挑戰題。每題都附有完整詳解。</p>
+
+<h3>基礎題</h3>
+<ol class="practice">
+  <li>若 $\theta$ 為第四象限角，判斷 $\sin\theta$、$\cos\theta$、$\tan\theta$、$\sin\theta\tan\theta$ 的正負。<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>步驟：</strong>第四象限 $x\gt0$、$y\lt0$。$\sin\theta\lt0$，$\cos\theta\gt0$，$\tan\theta=\dfrac yx\lt0$。<br>
+      <strong>最後一個：</strong>$\sin\theta\tan\theta$ 是負乘負，所以 $\gt0$。
+    </div></details>
+  </li>
+  <li>求 $\sin(-1290^\circ)$。<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>步驟 1：</strong>$-1290^\circ+360^\circ\times4=-1290^\circ+1440^\circ=150^\circ$。<br>
+      <strong>步驟 2：</strong>$\sin(-1290^\circ)=\sin150^\circ=\dfrac12$。<br>
+      <strong>檢查：</strong>$150^\circ=180^\circ-30^\circ$，$\sin150^\circ=\sin30^\circ=\dfrac12$。
+    </div></details>
+  </li>
+  <li>將 $300^\circ$ 化為弧度；將 $-\dfrac{3\pi}4$ 化為度。<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>(1)</strong>$300\times\dfrac\pi{180}=\dfrac{5\pi}3$。<br>
+      <strong>(2)</strong>$-\dfrac{3\pi}4\times\dfrac{180^\circ}\pi=-135^\circ$。
+    </div></details>
+  </li>
+  <li>標準位置角 $\theta$（$0^\circ\le\theta\lt360^\circ$）的終邊過 $(-\sqrt3,-1)$，求 $\sin\theta$、$\cos\theta$、$\tan\theta$ 與 $\theta$。<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>步驟 1：</strong>$r=\sqrt{3+1}=2$。<br>
+      <strong>步驟 2：</strong>$\sin\theta=-\dfrac12$，$\cos\theta=-\dfrac{\sqrt3}2$，$\tan\theta=\dfrac{-1}{-\sqrt3}=\dfrac{\sqrt3}3$。<br>
+      <strong>步驟 3：</strong>$x,y$ 都是負，第三象限；$\tan\dfrac\pi6=\dfrac{\sqrt3}3$，參考角是 $30^\circ$，所以 $\theta=180^\circ+30^\circ=210^\circ$。<br>
+      <strong>檢查：</strong>$\sin210^\circ=-\dfrac12$，$\cos210^\circ=-\dfrac{\sqrt3}2$，與計算相同。
+    </div></details>
+  </li>
+  <li>扇形半徑 8、圓心角 $45^\circ$，求弧長與面積。<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>步驟 1：</strong>$45^\circ=\dfrac\pi4$ 弧度。<br>
+      <strong>步驟 2：</strong>弧長 $s=8\times\dfrac\pi4=2\pi$。<br>
+      <strong>步驟 3：</strong>面積 $A=\dfrac12\times64\times\dfrac\pi4=8\pi$。<br>
+      <strong>檢查：</strong>$45^\circ$ 是整圓的 $\dfrac18$，整圓面積 $64\pi$，$\dfrac18\times64\pi=8\pi$。
+    </div></details>
+  </li>
+  <li>化簡 $\cos\!\left(\dfrac\pi2+\theta\right)$、$\cos(\pi-\theta)$、$\tan(\pi+\theta)$（用 $\theta$ 的三角函數表示）。<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>(1)</strong>$\cos\!\left(\dfrac\pi2+\theta\right)=-\sin\theta$（逆時針轉 $\dfrac\pi2$，橫坐標變為 $-y$）。<br>
+      <strong>(2)</strong>$\cos(\pi-\theta)=-\cos\theta$（對 $y$ 軸對稱，橫坐標變號）。<br>
+      <strong>(3)</strong>$\tan(\pi+\theta)=\tan\theta$（週期 $\pi$）。<br>
+      <strong>檢查：</strong>取 $\theta=\dfrac\pi6$：$\cos\dfrac{2\pi}3=-\dfrac12=-\sin\dfrac\pi6$ ✓；$\cos\dfrac{5\pi}6=-\dfrac{\sqrt3}2=-\cos\dfrac\pi6$ ✓。
+    </div></details>
+  </li>
+  <li>判斷 $\sin4$、$\cos4$、$\tan4$ 的正負（角的單位是弧度）。<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>步驟 1：</strong>$\pi\approx3.14\lt4\lt\dfrac{3\pi}2\approx4.71$，所以 $4$ 在第三象限。<br>
+      <strong>步驟 2：</strong>第三象限：$\sin4\lt0$，$\cos4\lt0$，$\tan4\gt0$。<br>
+      <strong>檢查：</strong>數值 $\sin4\approx-0.757$、$\cos4\approx-0.654$、$\tan4\approx1.158$，正負一致。
+    </div></details>
+  </li>
+  <li>求 $y=4\sin3x$ 的振幅、週期、最大值與最小值。<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>步驟 1：</strong>$a=4$，$b=3$，$c=0$，$d=0$。<br>
+      <strong>步驟 2：</strong>振幅 $|a|=4$；週期 $\dfrac{2\pi}{3}$；中線 $y=0$。<br>
+      <strong>步驟 3：</strong>最大值 $4$，最小值 $-4$。<br>
+      <strong>檢查：</strong>週期 $\dfrac{2\pi}3\approx2.09$，在一個週期內 $3x$ 走完 $2\pi$，符合。
+    </div></details>
+  </li>
+</ol>
+
+<h3>進階題</h3>
+<ol class="practice" start="9">
+  <li>已知 $\sin\theta-\cos\theta=\dfrac12$，求 $\sin\theta\cos\theta$ 與 $\sin^3\theta-\cos^3\theta$。<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>步驟 1（積）：</strong>平方：$(\sin\theta-\cos\theta)^2=1-2\sin\theta\cos\theta=\dfrac14$，得 $\sin\theta\cos\theta=\dfrac38$。<br>
+      <strong>步驟 2（立方差）：</strong>$\sin^3\theta-\cos^3\theta=(\sin\theta-\cos\theta)(\sin^2\theta+\sin\theta\cos\theta+\cos^2\theta)$。<br>
+      <strong>步驟 3：</strong>括號內 $=1+\dfrac38=\dfrac{11}8$，所以原式 $=\dfrac12\times\dfrac{11}8=\dfrac{11}{16}$。<br>
+      <strong>檢查：</strong>立方差公式 $a^3-b^3=(a-b)(a^2+ab+b^2)$，其中 $a^2+b^2=1$，$ab=\dfrac38$。
+    </div></details>
+  </li>
+  <li>化簡 $\dfrac{\cos(90^\circ+\theta)\sin(180^\circ-\theta)}{\sin(-\theta)\cos(270^\circ-\theta)}$。<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>分子：</strong>$\cos(90^\circ+\theta)=-\sin\theta$，$\sin(180^\circ-\theta)=\sin\theta$，相乘得 $-\sin^2\theta$。<br>
+      <strong>分母：</strong>$\sin(-\theta)=-\sin\theta$，$\cos(270^\circ-\theta)=-\sin\theta$（奇變偶不變：$\cos$ 變 $\sin$；銳角 $\theta$ 時 $270^\circ-\theta$ 在第三象限，$\cos$ 為負），相乘得 $(-\sin\theta)(-\sin\theta)=\sin^2\theta$。<br>
+      <strong>答：</strong>$\dfrac{-\sin^2\theta}{\sin^2\theta}=-1$。
+    </div></details>
+  </li>
+  <li>求 $\cos^21^\circ+\cos^22^\circ+\cdots+\cos^290^\circ$。<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>步驟 1：</strong>$\cos(90^\circ-k)=\sin k$，所以 $\cos^2k^\circ+\cos^2(90-k)^\circ=\cos^2k^\circ+\sin^2k^\circ=1$。<br>
+      <strong>步驟 2：</strong>$k=1,\dots,44$ 配成 44 對，和為 44。<br>
+      <strong>步驟 3：</strong>剩下 $\cos^245^\circ=\dfrac12$，以及 $\cos^290^\circ=0$。<br>
+      <strong>答：</strong>$44+\dfrac12+0=\dfrac{89}2$。
+    </div></details>
+  </li>
+  <li>若 $\theta$ 為第三象限角，則 $\dfrac\theta3$ 可能是第幾象限角？<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>步驟 1：</strong>$180^\circ+360^\circ k\lt\theta\lt270^\circ+360^\circ k$。<br>
+      <strong>步驟 2：</strong>除以 3：$60^\circ+120^\circ k\lt\dfrac\theta3\lt90^\circ+120^\circ k$。<br>
+      <strong>步驟 3：</strong>$k=0$：$60^\circ\sim90^\circ$（第一象限）；$k=1$：$180^\circ\sim210^\circ$（第三象限）；$k=2$：$300^\circ\sim330^\circ$（第四象限）。之後 $k=3$ 又回到第一象限，循環。<br>
+      <strong>答：</strong>第一、三、四象限。
+    </div></details>
+  </li>
+  <li>扇形周長 16、面積 15，求半徑與圓心角（弧度）。<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>步驟 1：</strong>$2r+s=16$，$\dfrac12rs=15$，得 $rs=30$。<br>
+      <strong>步驟 2：</strong>$s=16-2r$ 代入：$r(16-2r)=30$，整理得 $r^2-8r+15=0$，$r=3$ 或 $r=5$。<br>
+      <strong>步驟 3：</strong>$r=3$ 時 $s=10$，$\theta=\dfrac{10}3$；$r=5$ 時 $s=6$，$\theta=\dfrac65$。<br>
+      <strong>檢查：</strong>兩組的 $\theta$ 都小於 $2\pi\approx6.28$，都合理；答案有兩組。
+    </div></details>
+  </li>
+  <li>證明：$\dfrac{1-\sin\theta}{\cos\theta}=\dfrac{\cos\theta}{1+\sin\theta}$（$\cos\theta\ne0$）。<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>步驟 1（交叉相乘）：</strong>要證 $(1-\sin\theta)(1+\sin\theta)=\cos^2\theta$。<br>
+      <strong>步驟 2：</strong>左邊 $=1-\sin^2\theta=\cos^2\theta$（平方關係）。<br>
+      <strong>步驟 3（分母不為 0）：</strong>因為 $\cos\theta\ne0$，所以 $\sin\theta\ne\pm1$，故 $1+\sin\theta\ne0$，交叉相乘合法。<br>
+      <strong>結論：</strong>等式成立。
+    </div></details>
+  </li>
+  <li>求 $y=2\sin\dfrac x2-1$ 在 $0\le x\le4\pi$ 的最大值與最小值，並說明取得的位置。<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>步驟 1：</strong>$a=2$，$b=\dfrac12$，$d=-1$。週期 $\dfrac{2\pi}{1/2}=4\pi$。<br>
+      <strong>步驟 2：</strong>最大值 $d+|a|=1$，需 $\dfrac x2=\dfrac\pi2$，即 $x=\pi$（在 $[0,4\pi]$ 內）。<br>
+      <strong>步驟 3：</strong>最小值 $d-|a|=-3$，需 $\dfrac x2=\dfrac{3\pi}2$，即 $x=3\pi$（在範圍內）。<br>
+      <strong>檢查：</strong>$x=\pi$ 時 $2\sin\dfrac\pi2-1=1$；$x=3\pi$ 時 $2\sin\dfrac{3\pi}2-1=-3$。
+    </div></details>
+  </li>
+  <li>某摩天輪車廂高度 $h(t)=12-10\cos\dfrac{\pi t}3$（公尺，$t$ 為分鐘）。車廂第一次達到 7 公尺是第幾分鐘？<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>步驟 1：</strong>令 $12-10\cos\dfrac{\pi t}3=7$，得 $\cos\dfrac{\pi t}3=\dfrac12$。<br>
+      <strong>步驟 2：</strong>$\dfrac{\pi t}3$ 最小正解為 $\dfrac\pi3$，所以 $t=1$。<br>
+      <strong>檢查：</strong>$h(1)=12-10\cos\dfrac\pi3=12-5=7$，正確；$t\in[0,1)$ 時 $h\lt7$，所以是第一次。
+    </div></details>
+  </li>
+</ol>
+
+<h3>挑戰題</h3>
+<ol class="practice" start="17">
+  <li>已知 $\sin\theta$、$\cos\theta$ 是方程式 $2x^2-(\sqrt3+1)x+m=0$ 的兩根，且 $0\lt\theta\lt2\pi$，求 $m$ 與 $\theta$。<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>步驟 1（根與係數）：</strong>$\sin\theta+\cos\theta=\dfrac{\sqrt3+1}2$，$\sin\theta\cos\theta=\dfrac m2$。<br>
+      <strong>步驟 2（求 $m$）：</strong>$(\sin\theta+\cos\theta)^2=1+2\sin\theta\cos\theta$，即 $\dfrac{4+2\sqrt3}4=1+m$，得 $m=\dfrac{\sqrt3}2$。<br>
+      <strong>步驟 3（解根）：</strong>代回方程式，兩根為 $\dfrac12$ 與 $\dfrac{\sqrt3}2$（檢查：和為 $\dfrac{1+\sqrt3}2$，積為 $\dfrac{\sqrt3}4=\dfrac m2$）。<br>
+      <strong>步驟 4（定角）：</strong>若 $\sin\theta=\dfrac12,\cos\theta=\dfrac{\sqrt3}2$，$\theta=\dfrac\pi6$；若 $\sin\theta=\dfrac{\sqrt3}2,\cos\theta=\dfrac12$，$\theta=\dfrac\pi3$。兩者都在 $(0,2\pi)$ 內。
+    </div></details>
+  </li>
+  <li>時鐘從 3:00 走到 3:40，時針與分針各轉了多少弧度？（順時針為負）<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>分針：</strong>40 分鐘轉 $\dfrac{40}{60}=\dfrac23$ 圈，即 $\dfrac23\times2\pi=\dfrac{4\pi}3$，順時針記為 $-\dfrac{4\pi}3$。<br>
+      <strong>時針：</strong>12 小時轉一圈，每分鐘轉 $0.5^\circ$，40 分鐘轉 $20^\circ=\dfrac\pi9$ 弧度，順時針記為 $-\dfrac\pi9$。<br>
+      <strong>檢查：</strong>分針速度是時針的 12 倍，$\dfrac{4\pi/3}{\pi/9}=12$，符合。
+    </div></details>
+  </li>
+  <li>求 $y=\sin x+\cos x$ 的最大值與週期，並說明理由。<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>想法：</strong>兩個同週期的正弦、餘弦相加，可以化成一個正弦型函數（輔助角公式的一種特例）。<br>
+      <strong>步驟 1：</strong>$\sin x+\cos x=\sqrt2\left(\dfrac{\sqrt2}2\sin x+\dfrac{\sqrt2}2\cos x\right)=\sqrt2\sin\!\left(x+\dfrac\pi4\right)$，因為 $\cos\dfrac\pi4=\sin\dfrac\pi4=\dfrac{\sqrt2}2$。<br>
+      <strong>步驟 2：</strong>振幅 $\sqrt2$，所以最大值 $\sqrt2$，在 $x+\dfrac\pi4=\dfrac\pi2$，即 $x=\dfrac\pi4+2k\pi$ 時取得。<br>
+      <strong>步驟 3：</strong>週期 $2\pi$。<br>
+      <strong>檢查：</strong>$x=\dfrac\pi4$ 時 $\sin\dfrac\pi4+\cos\dfrac\pi4=\sqrt2$，符合。
+    </div></details>
+  </li>
+  <li>已知 $y=a\sin(bx+c)+d$（$a,b\gt0$）在 $0\le x\le2\pi$ 中，最大值 5 出現在 $x=\dfrac\pi3$，最小值 $-1$ 出現在 $x=\dfrac{4\pi}3$。求 $a,b,c,d$（$c$ 取 $-\pi$ 到 $\pi$ 之間的值）。<div class="answer-space"></div>
+    <details><summary>看詳解</summary><div>
+      <strong>步驟 1（$a,d$）：</strong>$d=\dfrac{5+(-1)}2=2$，$a=\dfrac{5-(-1)}2=3$。<br>
+      <strong>步驟 2（$b$）：</strong>最大到最小相隔半個週期，$\dfrac{4\pi}3-\dfrac\pi3=\pi$，所以 $\dfrac T2=\pi$，$T=2\pi$，$b=1$。<br>
+      <strong>步驟 3（$c$）：</strong>在 $x=\dfrac\pi3$ 取得最大值，$\dfrac\pi3+c=\dfrac\pi2$，得 $c=\dfrac\pi6$（在 $-\pi$ 到 $\pi$ 之間）。<br>
+      <strong>答：</strong>$a=3$，$b=1$，$c=\dfrac\pi6$，$d=2$。即 $y=3\sin\!\left(x+\dfrac\pi6\right)+2$。<br>
+      <strong>檢查：</strong>$x=\dfrac{4\pi}3$：$3\sin\dfrac{3\pi}2+2=-1$，正確。
+    </div></details>
+  </li>
+</ol>
+
+<h2>十三、重點整理</h2>
+<div class="box tip">
+  <span class="label">📌 重點整理</span>
+  <table>
+    <tr><th>主題</th><th>重點</th></tr>
+    <tr><td>廣義角</td><td>逆時針為正、順時針為負；同界角 $\theta+360^\circ k=\theta+2k\pi$</td></tr>
+    <tr><td>定義</td><td>終邊過 $P(x,y)$，$r=\sqrt{x^2+y^2}$：$\sin\theta=\frac yr,\ \cos\theta=\frac xr,\ \tan\theta=\frac yx$</td></tr>
+    <tr><td>單位圓</td><td>終邊交單位圓於 $(\cos\theta,\sin\theta)$；$-1\le\sin\theta,\cos\theta\le1$</td></tr>
+    <tr><td>正負號</td><td>一全、二正、三切、四餘</td></tr>
+    <tr><td>基本關係</td><td>$\sin^2\theta+\cos^2\theta=1$，$1+\tan^2\theta=\sec^2\theta$，$\tan\theta=\frac{\sin\theta}{\cos\theta}$（正負號由象限決定）</td></tr>
+    <tr><td>週期與對稱</td><td>$\sin,\cos$ 週期 $2\pi$；$\tan$ 週期 $\pi$；$\sin(-\theta)=-\sin\theta$、$\cos(-\theta)=\cos\theta$</td></tr>
+    <tr><td>化簡</td><td>$90^\circ n\pm\theta$：奇變偶不變，符號看象限</td></tr>
+    <tr><td>弧度</td><td>$\pi=180^\circ$；$1$ 弧度 $\approx57.3^\circ$；單位圓上弧長等於角（弧度）</td></tr>
+    <tr><td>扇形</td><td>$s=r\theta$，$A=\frac12r^2\theta=\frac12rs$（$\theta$ 用弧度）</td></tr>
+    <tr><td>三角函數圖形</td><td>$\sin,\cos$：定義域 $\mathbb R$、值域 $[-1,1]$、週期 $2\pi$；$\tan$：值域 $\mathbb R$、週期 $\pi$、漸近線 $x=\frac\pi2+k\pi$</td></tr>
+    <tr><td>正弦型函數</td><td>$y=a\sin(bx+c)+d$：振幅 $|a|$、週期 $\frac{2\pi}{|b|}$、水平平移 $\frac cb$（左移為正）、中線 $y=d$</td></tr>
+    <tr><td>五點法</td><td>令括號分別為 $0,\frac\pi2,\pi,\frac{3\pi}2,2\pi$，解出 $x$，描五點連線</td></tr>
+    <tr><td>週期現象建模</td><td>$d=\frac{M+m}2$、$a=\frac{M-m}2$、$b=\frac{2\pi}T$，再用一個已知最高點或最低點解出 $c$，最後代入檢查</td></tr>
+  </table>
+  下一課，我們把這些「任意角」的三角函數用到任意三角形上：利用 $\sin(180^\circ-\theta)=\sin\theta$ 與單位圓坐標，推出解三角形最重要的兩個工具——<strong>正弦定理與餘弦定理</strong>。
+</div>
+<footer class="lesson">
+  <span></span>
+  <a href="lesson_2_正弦定理與餘弦定理.html">下一課：正弦定理與餘弦定理 →</a>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中二年級（數A）｜第 14 課 條件機率與貝氏定理</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">高中二年級（數A）</a> › 第 14 課</nav>
+
+<header class="lesson">
+  <div class="tag">高中二年級（數A）・第 14 課</div>
+  <h1>條件機率與貝氏定理</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>理解「已知某事件發生」會把樣本空間縮小，能用 $P(A\mid B)=\dfrac{n(A\cap B)}{n(B)}$ 計算條件機率。</li>
+    <li>掌握條件機率的定義 $P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$，並會使用它的各種性質（補集、聯集、乘法公式）。</li>
+    <li>會用乘法公式 $P(A\cap B)=P(B)P(A\mid B)$ 處理「依序發生」的問題，並用樹狀圖整理。</li>
+    <li>理解獨立事件的意義，能判斷兩事件是否獨立，並分辨「獨立」與「互斥」的不同。</li>
+    <li>會用全機率公式，把一個事件的機率依「原因」拆成幾個部分相加。</li>
+    <li>理解貝氏定理，能在「已知結果、反推原因」的情境中更新機率，並解釋為什麼直覺常常出錯。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li><strong>古典機率</strong>（國中、高一）：若樣本空間 $S$ 中的每個結果等可能，則 $P(A)=\dfrac{n(A)}{n(S)}$。並有 $0\le P(A)\le 1$、$P(A^c)=1-P(A)$、$P(A\cup B)=P(A)+P(B)-P(A\cap B)$。</li>
+    <li><strong>集合的概念</strong>（高一）：宇集 $S$、子集、交集 $A\cap B$、聯集 $A\cup B$、補集 $A^c$、空集 $\varnothing$、兩集合不相交（互斥）。</li>
+    <li><strong>排列組合</strong>（高一〈排列組合〉）：加法原理、乘法原理、$C^n_k=\dfrac{n!}{k!\,(n-k)!}$。這一課大多只需數個數，不必用到複雜的排列。</li>
+    <li><strong>樹狀圖</strong>（國中）：把「先發生什麼、再發生什麼」畫成分支，各分支的機率相乘、同一層的分支機率相加。</li>
+    <li><strong>矩陣</strong>（第 13 課〈矩陣〉）：矩陣的乘法與列運算。這一課的重點整理會提到「轉移矩陣」，那是把條件機率排成表格的延伸。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 這一課在學什麼、為什麼要學</span>
+  <p>前面學的機率，問的都是「在全部可能的情況中，某件事占多少」。但現實中我們很少從零開始：醫生已經知道病人篩檢結果是陽性、法官已經知道被告的血液特徵相符、你已經知道第一張牌不是黑桃。這些<strong>「已知的資訊」</strong>會改變我們對機率的判斷。把「已知某件事」納入計算，就是<strong>條件機率</strong>。</p>
+  <p>條件機率最反直覺、也最有用的地方，是它可以「反過來問」：已知篩檢陽性，病人真的生病的機率是多少？這就是<strong>貝氏定理</strong>。它告訴我們：同一個檢驗，在「盛行率低」的族群裡，陽性結果可能大部分是誤報。這個結論救了無數人免於不必要的恐慌，也是垃圾郵件過濾、Google 搜尋、機器學習的基礎。</p>
+  <p>這一課是高中機率的最後一塊拼圖：先學會「已知 B，A 的機率怎麼算」，再用乘法公式處理連續事件，用全機率公式把情況拆開，最後用貝氏定理把因果倒過來。學完之後，你手上的機率工具就足以處理真實世界裡「資訊不完整」的問題了。</p>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、從「已知」出發：條件機率的概念</h2>
+<p>先看一個具體的班級。某班 40 位學生，依性別與是否戴眼鏡整理成下表：</p>
+
+<svg width="560" height="200" viewBox="0 0 560 200" role="img" aria-label="40 位學生依性別與戴眼鏡與否的列聯表：男生 22 人其中 9 人戴眼鏡，女生 18 人其中 6 人戴眼鏡">
+  <rect x="40" y="30" width="480" height="140" fill="#ffffff" stroke="#2f5d8a" stroke-width="1.5"/>
+  <line x1="40" y1="65" x2="520" y2="65" stroke="#2f5d8a" stroke-width="1.5"/>
+  <line x1="40" y1="100" x2="520" y2="100" stroke="#e4e1d8" stroke-width="1"/>
+  <line x1="40" y1="135" x2="520" y2="135" stroke="#e4e1d8" stroke-width="1"/>
+  <line x1="160" y1="30" x2="160" y2="170" stroke="#e4e1d8" stroke-width="1"/>
+  <line x1="280" y1="30" x2="280" y2="170" stroke="#e4e1d8" stroke-width="1"/>
+  <line x1="400" y1="30" x2="400" y2="170" stroke="#e4e1d8" stroke-width="1"/>
+  <text x="100" y="52" font-size="14" text-anchor="middle" fill="#5f6b7a">性別＼眼鏡</text>
+  <text x="220" y="52" font-size="15" text-anchor="middle" fill="#1f2933">戴眼鏡</text>
+  <text x="340" y="52" font-size="15" text-anchor="middle" fill="#1f2933">不戴眼鏡</text>
+  <text x="460" y="52" font-size="15" text-anchor="middle" fill="#1f2933">合計</text>
+  <text x="100" y="87" font-size="15" text-anchor="middle" fill="#1f2933">男生</text>
+  <text x="220" y="87" font-size="15" text-anchor="middle" fill="#1f2933">9</text>
+  <text x="340" y="87" font-size="15" text-anchor="middle" fill="#1f2933">13</text>
+  <text x="460" y="87" font-size="15" text-anchor="middle" fill="#1f2933">22</text>
+  <text x="100" y="122" font-size="15" text-anchor="middle" fill="#1f2933">女生</text>
+  <text x="220" y="122" font-size="15" text-anchor="middle" fill="#1f2933">6</text>
+  <text x="340" y="122" font-size="15" text-anchor="middle" fill="#1f2933">12</text>
+  <text x="460" y="122" font-size="15" text-anchor="middle" fill="#1f2933">18</text>
+  <text x="100" y="157" font-size="15" text-anchor="middle" fill="#1f2933">合計</text>
+  <text x="220" y="157" font-size="15" text-anchor="middle" fill="#1f2933">15</text>
+  <text x="340" y="157" font-size="15" text-anchor="middle" fill="#1f2933">25</text>
+  <text x="460" y="157" font-size="15" text-anchor="middle" fill="#1f2933">40</text>
+</svg>
+
+<p>從全班隨機抽一位學生，抽到戴眼鏡的機率是</p>
+$$P(\text{戴眼鏡})=\frac{15}{40}=\frac38.$$
+<p>但如果我<strong>已經告訴你</strong>「抽到的是男生」，情況就變了：可能的對象只剩 22 位男生，其中戴眼鏡的有 9 位，所以</p>
+$$P(\text{戴眼鏡}\mid\text{男生})=\frac{9}{22}.$$
+<p>注意分母從 40 變成 22。這不是隨便換一個數字，而是<strong>樣本空間被縮小了</strong>：既然已知是男生，女生那 18 個人就不可能被抽到，必須從樣本空間中刪去。這就是條件機率的核心。</p>
+
+<div class="box def">
+  <span class="label">定義　條件機率（古典機率的版本）</span>
+  設 $S$ 為樣本空間，$A,B$ 為事件且 $B\ne\varnothing$。在「已知 $B$ 發生」的條件下，$A$ 發生的機率記作 $P(A\mid B)$，定義為
+  $$P(A\mid B)=\frac{n(A\cap B)}{n(B)}.$$
+  讀作「在 $B$ 的條件下 $A$ 的機率」。其中 $n(A\cap B)$ 是「<strong>既在 $A$ 又在 $B$</strong>」的結果個數，$n(B)$ 是 $B$ 的結果個數。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼分母是 $n(B)$，而不是 $n(S)$？</span>
+  「已知 $B$ 發生」的意思是：所有不在 $B$ 裡的結果都已經被排除，我們只在 $B$ 裡面挑。此時 $B$ 就扮演了新的「全集」角色，所以分母要用 $B$ 的個數 $n(B)$。<br>
+  分子為什麼是 $n(A\cap B)$ 而不是 $n(A)$？因為在 $B$ 裡面要「$A$ 也發生」，就必須同時落在 $A$ 和 $B$ 的重疊處，也就是 $A\cap B$。<br>
+  還可以用「重新歸一化」的角度看：原本 $B$ 的機率是 $\dfrac{n(B)}{n(S)}$，小於 1；把樣本空間縮成 $B$ 之後，我們把 $B$ 的機率「放大」成 1，其他事件也按同樣比例放大。放大倍率是 $\dfrac{n(S)}{n(B)}$，所以
+  $$P(A\mid B)=\frac{n(A\cap B)}{n(S)}\cdot\frac{n(S)}{n(B)}=\frac{P(A\cap B)}{P(B)}.$$
+  這個式子就是下一節要正式定義的條件機率公式。它告訴我們：<strong>條件機率＝把「同時發生」的機率，除以「條件」的機率</strong>。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基本）</span>
+  擲一顆公正的骰子。已知出現的點數是偶數，求點數大於 $3$ 的機率。
+  <details><summary>看詳解</summary><div>
+    <strong>看到</strong>「已知……」，<strong>先想到</strong>把樣本空間換成那個條件。<br>
+    設 $B$ 為「點數是偶數」$=\{2,4,6\}$，$A$ 為「點數大於 $3$」$=\{4,5,6\}$。<br>
+    兩者同時發生：$A\cap B=\{4,6\}$，有 $2$ 個。<br>
+    所以
+    $$P(A\mid B)=\frac{n(A\cap B)}{n(B)}=\frac{2}{3}.$$
+    <strong>檢查：</strong>在 $\{2,4,6\}$ 三個等可能的結果中，大於 $3$ 的是 $4,6$ 兩個，占 $\dfrac23$，合理。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（表格題）</span>
+  沿用上面的班級表格（男生 22 人、女生 18 人；戴眼鏡共 15 人，其中男生 9 人、女生 6 人）。從全班隨機抽一位學生，求：
+  (1) 已知抽到男生，他戴眼鏡的機率。
+  (2) 已知抽到女生，她戴眼鏡的機率。
+  (3) 已知抽到戴眼鏡的學生，他是男生的機率。
+  <details><summary>看詳解</summary><div>
+    (1) 條件是「男生」，樣本空間縮成 22 人，其中戴眼鏡 9 人：
+    $$P(\text{戴眼鏡}\mid\text{男生})=\frac{9}{22}.$$
+    (2) 條件是「女生」，樣本空間縮成 18 人，其中戴眼鏡 6 人：
+    $$P(\text{戴眼鏡}\mid\text{女生})=\frac{6}{18}=\frac13.$$
+    (3) 這次條件是「戴眼鏡」，樣本空間縮成 15 人，其中男生 9 人：
+    $$P(\text{男生}\mid\text{戴眼鏡})=\frac{9}{15}=\frac35.$$
+    <strong>注意：</strong>(1) 的答案是 $\dfrac{9}{22}$，(3) 的答案是 $\dfrac35$，兩者<strong>不相等</strong>。條件機率是有方向的，「$A$ 在 $B$ 之下」與「$B$ 在 $A$ 之下」是兩件不同的事。這一點在第二節會再強調。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（撲克牌）</span>
+  從一副 52 張的撲克牌中隨機抽一張。已知抽到的是紅色牌（紅心或方塊，共 26 張），求：
+  (1) 抽到紅心的機率。
+  (2) 抽到 $K$ 的機率。
+  (3) 抽到紅心 $K$ 的機率。
+  <details><summary>看詳解</summary><div>
+    條件是「紅色牌」，新的樣本空間有 26 張。<br>
+    (1) 紅色牌中的紅心有 13 張：
+    $$P(\text{紅心}\mid\text{紅色})=\frac{13}{26}=\frac12.$$
+    (2) 紅色牌中的 $K$ 有紅心 $K$、方塊 $K$ 共 2 張：
+    $$P(K\mid\text{紅色})=\frac{2}{26}=\frac{1}{13}.$$
+    (3) 紅色牌中的紅心 $K$ 只有 1 張：
+    $$P(\text{紅心}K\mid\text{紅色})=\frac{1}{26}.$$
+    <strong>觀察：</strong>(3) 的答案恰好等於 (1)×(2) 嗎？$\dfrac12\times\dfrac1{13}=\dfrac1{26}$，是的。這不是巧合，而是「紅心」與「$K$」這兩個事件<strong>獨立</strong>的表現，第四節會說明。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（進階：數的倍數）</span>
+  從 $1$ 到 $100$ 的正整數中隨機取一個。已知取到的數是 $3$ 的倍數，求它是 $5$ 的倍數的機率。
+  <details><summary>看詳解</summary><div>
+    <strong>看到</strong>「已知是 $3$ 的倍數」，<strong>先想到</strong>數一數 $1\sim100$ 中有幾個 $3$ 的倍數。<br>
+    $3,6,9,\ldots,99$，共 $\dfrac{99}{3}=33$ 個，所以 $n(B)=33$。<br>
+    同時是 $3$ 的倍數又是 $5$ 的倍數，就是 $15$ 的倍數：$15,30,45,60,75,90$，共 $6$ 個，所以 $n(A\cap B)=6$。<br>
+    因此
+    $$P(5\text{ 的倍數}\mid 3\text{ 的倍數})=\frac{6}{33}=\frac{2}{11}.$$
+    <strong>另一種想法：</strong>在 $1\sim99$ 中，每 $15$ 個數會出現一個 $15$ 的倍數，而 $3$ 的倍數每 $3$ 個出現一次，所以比例是 $\dfrac{1/15}{1/3}=\dfrac{3}{15}=\dfrac15$？<br>
+    等等，這樣算出來是 $\dfrac15$，和 $\dfrac{2}{11}$ 不同，哪裡錯了？<strong>錯在「$1\sim100$」不是 $15$ 的整數倍個週期</strong>：$100$ 不是 $15$ 的倍數，邊界會造成誤差。用「數個數」最安全。$\dfrac{2}{11}\approx0.1818$，而 $\dfrac15=0.2$，差距來自 $91\sim100$ 這段沒有完整的週期。這種「用比例快速估算」只在範圍很大且整除時才可靠。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>把條件機率寫成 $\dfrac{n(A)}{n(B)}$：</strong>分子必須是「同時發生」的 $n(A\cap B)$。例如例題 2(1)，若寫成 $\dfrac{22}{22}=1$ 就完全錯了。</li>
+    <li><strong>分母忘了換：</strong>已知是男生，分母就是 22，不能再除以 40。條件機率的分母是「條件的個數」，不是全班的個數。</li>
+    <li><strong>以為 $P(A\mid B)=P(B\mid A)$：</strong>例題 2 的 (1) 與 (3) 就是反例。方向不同，答案通常不同。</li>
+    <li><strong>「已知」與「同時」混淆：</strong>$P(A\mid B)$ 是「在 $B$ 的世界裡 $A$ 占多少」，$P(A\cap B)$ 是「在全部世界裡 $A$ 和 $B$ 一起占多少」。前者通常比較大。</li>
+  </ul>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、條件機率的定義與性質</h2>
+<p>第一節用「數個數」定義了條件機率，但很多機率問題不是等可能的（例如下雨的機率、機器故障的機率），不能只靠數個數。我們需要一個用「機率」本身寫成的定義。</p>
+
+<div class="box def">
+  <span class="label">定義　條件機率（一般版本）</span>
+  設 $A,B$ 為樣本空間 $S$ 中的事件，且 $P(B)\gt 0$。在 $B$ 已發生的條件下，$A$ 發生的條件機率定義為
+  $$P(A\mid B)=\frac{P(A\cap B)}{P(B)}.$$
+  等價地，
+  $$P(A\cap B)=P(B)\,P(A\mid B).$$
+  這個等式稱為<strong>乘法公式</strong>，第三節會專門討論。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼這個定義適用於「不等可能」的情況？</span>
+  把樣本空間想成一個面積為 1 的區域，事件就是區域中的一塊，機率就是面積。$P(B)$ 是 $B$ 這塊的面積。<br>
+  「已知 $B$ 發生」等於把視線限制在 $B$ 這塊區域裡，並且把 $B$ 重新縮放成面積 1（除以 $P(B)$）。在這塊區域裡，$A$ 佔的部分是 $A\cap B$，面積是 $P(A\cap B)$；除以 $P(B)$ 之後，就變成「在 $B$ 裡面 $A$ 所占的比例」。<br>
+  這個推論完全沒有用到「每個結果等可能」，只用到「機率可以相加、可以按比例縮放」，所以對一般的機率都成立。當每個結果等可能時，$P(A\cap B)=\dfrac{n(A\cap B)}{n(S)}$、$P(B)=\dfrac{n(B)}{n(S)}$，代入就回到第一節的 $\dfrac{n(A\cap B)}{n(B)}$。
+</div>
+
+<svg width="520" height="230" viewBox="0 0 520 230" role="img" aria-label="Venn 圖：樣本空間 S 中的事件 A 與 B，重疊部分為 A 交集 B；條件機率只看 B 內部">
+  <rect x="20" y="20" width="480" height="190" rx="10" fill="#fdfcf8" stroke="#5f6b7a" stroke-width="1.5"/>
+  <text x="36" y="42" font-size="15" fill="#5f6b7a">S</text>
+  <ellipse cx="200" cy="115" rx="120" ry="70" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="2"/>
+  <ellipse cx="320" cy="115" rx="120" ry="70" fill="#f3eefb" fill-opacity="0.75" stroke="#6b4fa0" stroke-width="2"/>
+  <text x="120" y="120" font-size="17" fill="#2f5d8a">A</text>
+  <text x="400" y="120" font-size="17" fill="#6b4fa0">B</text>
+  <text x="260" y="120" font-size="14" text-anchor="middle" fill="#1f2933">A∩B</text>
+  <text x="260" y="196" font-size="14" text-anchor="middle" fill="#5f6b7a">已知 B 發生 → 只看紫色橢圓內部，並把它放大成 1</text>
+</svg>
+
+<div class="box thm">
+  <span class="label">性質　條件機率的運算規則</span>
+  固定條件 $B$（$P(B)\gt 0$），則對任意事件 $A,C$：
+  <ul>
+    <li>$0\le P(A\mid B)\le 1$。</li>
+    <li>$P(B\mid B)=1$，$P(\varnothing\mid B)=0$。</li>
+    <li><strong>補集：</strong>$P(A^c\mid B)=1-P(A\mid B)$。</li>
+    <li><strong>聯集：</strong>$P(A\cup C\mid B)=P(A\mid B)+P(C\mid B)-P(A\cap C\mid B)$。</li>
+    <li><strong>互斥：</strong>若 $A\cap C=\varnothing$，則 $P(A\cup C\mid B)=P(A\mid B)+P(C\mid B)$。</li>
+  </ul>
+  也就是說：<strong>固定條件之後，條件機率仍然是一個合法的機率</strong>，所有機率的規則照樣可用，只是把樣本空間換成 $B$。
+</div>
+
+<div class="box why">
+  <span class="label">證明補集與聯集公式</span>
+  <strong>補集：</strong>在 $B$ 裡面，$A$ 與 $A^c$ 剛好把 $B$ 分成兩塊不相交的部分，所以
+  $$P(A\mid B)+P(A^c\mid B)=\frac{P(A\cap B)+P(A^c\cap B)}{P(B)}=\frac{P(B)}{P(B)}=1.$$
+  這裡用了 $A\cap B$ 與 $A^c\cap B$ 不相交、聯集為 $B$。<br>
+  <strong>聯集：</strong>把 $A\cup C$ 拆成「$A$ 的部分」加「$C$ 的部分」再扣掉重複算的 $A\cap C$：
+  $$P(A\cup C\mid B)=\frac{P\big((A\cup C)\cap B\big)}{P(B)}=\frac{P(A\cap B)+P(C\cap B)-P(A\cap C\cap B)}{P(B)},$$
+  分子三項分別除以 $P(B)$，就得到 $P(A\mid B)+P(C\mid B)-P(A\cap C\mid B)$。<br>
+  <strong>重點：</strong>這些公式不是新東西，只是把「機率」換成「條件機率」、把「$S$」換成「$B$」而已。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（基本：兩顆骰子）</span>
+  同時擲兩顆公正的骰子。已知兩顆點數和為 $8$，求至少有一顆出現 $3$ 點的機率。
+  <details><summary>看詳解</summary><div>
+    <strong>看到</strong>「已知和為 $8$」，<strong>先想到</strong>把所有和為 $8$ 的情形列出來。<br>
+    和為 $8$ 的有 $(2,6),(3,5),(4,4),(5,3),(6,2)$，共 $5$ 種，所以 $n(B)=5$。<br>
+    其中至少有一顆是 $3$ 的，是 $(3,5)$ 與 $(5,3)$，共 $2$ 種。<br>
+    因此
+    $$P(\text{至少一顆 3}\mid\text{和為 }8)=\frac{2}{5}.$$
+    <strong>提醒：</strong>$(3,5)$ 與 $(5,3)$ 要算<strong>兩種</strong>，因為兩顆骰子是可分辨的（第一顆、第二顆）。若把 $(3,5)$ 與 $(5,3)$ 當成同一種，分母會變成 3 種、分子變成 1 種，答案就錯了。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（用公式反推）</span>
+  設 $P(A)=0.5$、$P(B)=0.4$、$P(A\cap B)=0.2$。求 $P(A\mid B)$ 與 $P(B\mid A)$，並說明兩者為什麼不同。
+  <details><summary>看詳解</summary><div>
+    直接套定義：
+    $$P(A\mid B)=\frac{P(A\cap B)}{P(B)}=\frac{0.2}{0.4}=0.5,$$
+    $$P(B\mid A)=\frac{P(A\cap B)}{P(A)}=\frac{0.2}{0.5}=0.4.$$
+    兩者不同，因為<strong>分母不同</strong>：$P(A\mid B)$ 是把 $B$ 當成全體（分母 $0.4$），$P(B\mid A)$ 是把 $A$ 當成全體（分母 $0.5$）。分子雖然一樣（都是同時發生的機率），但「全體」不一樣，比例自然不一樣。<br>
+    <strong>生活版：</strong>「抽到男生中戴眼鏡的比例」與「戴眼鏡中男生的比例」是兩回事，前者分母是男生數，後者分母是戴眼鏡人數。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（性質的應用）</span>
+  設 $P(B)=0.6$、$P(A\mid B)=0.3$、$P(C\mid B)=0.5$、$P(A\cap C\mid B)=0.1$。求：
+  (1) $P(A^c\mid B)$。
+  (2) $P(A\cup C\mid B)$。
+  (3) $P(A\cap B)$。
+  <details><summary>看詳解</summary><div>
+    (1) 用補集公式：
+    $$P(A^c\mid B)=1-P(A\mid B)=1-0.3=0.7.$$
+    (2) 用聯集公式：
+    $$P(A\cup C\mid B)=0.3+0.5-0.1=0.7.$$
+    (3) 用乘法公式：
+    $$P(A\cap B)=P(B)\,P(A\mid B)=0.6\times0.3=0.18.$$
+    <strong>檢查：</strong>$P(A\cap B)=0.18\le P(B)=0.6$；$P(A)$ 未知，無法再與 $P(A)$ 比較，但至少不矛盾。✔
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>把 $P(A\mid B)$ 與 $P(A\cap B)$ 搞混：</strong>$P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$，通常比 $P(A\cap B)$ 大。例如 $P(A\cap B)=0.2$、$P(B)=0.4$，則 $P(A\mid B)=0.5$，是 $0.2$ 的 2.5 倍。</li>
+    <li><strong>用聯集公式時忘了減交集：</strong>$P(A\cup C\mid B)=P(A\mid B)+P(C\mid B)-P(A\cap C\mid B)$，少減一項會高估。</li>
+    <li><strong>條件寫反：</strong>「已知是男生，戴眼鏡的機率」是 $P(\text{眼鏡}\mid\text{男})$，不是 $P(\text{男}\mid\text{眼鏡})$。寫式子前先把「已知」放在直線後面。</li>
+    <li><strong>分母為 0：</strong>若 $P(B)=0$，$P(A\mid B)$ 沒有定義。題目若給 $P(B)=0$，不能套公式。</li>
+  </ul>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、乘法公式與樹狀圖</h2>
+<p>很多問題是「<strong>依序</strong>發生」的：先抽一張牌、再抽第二張；先下雨、再決定帶不帶傘；先通過第一關、再挑戰第二關。這種「且」的問題，就要用乘法公式。</p>
+
+<div class="box thm">
+  <span class="label">定理　乘法公式</span>
+  設 $P(A)\gt 0$、$P(B)\gt 0$，則
+  $$P(A\cap B)=P(B)\,P(A\mid B)=P(A)\,P(B\mid A).$$
+  兩個版本都對，差別在「先考慮哪一個事件」。<br>
+  <strong>三個事件的推廣：</strong>
+  $$P(A\cap B\cap C)=P(A)\,P(B\mid A)\,P(C\mid A\cap B).$$
+  意思是：先算 $A$，再在「$A$ 已發生」下算 $B$，再在「$A,B$ 都已發生」下算 $C$，一路相乘。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼「依序發生」的機率要相乘？</span>
+  用樹狀圖看最清楚。假設先發生 $B$、再發生 $A$：<br>
+  第一步走到 $B$ 的機率是 $P(B)$；第二步在 $B$ 的分支下走到 $A$ 的機率是 $P(A\mid B)$。樹狀圖的規則是「<strong>沿著同一條路徑的機率相乘</strong>」，所以走到「$B$ 且 $A$」這條路徑的機率是 $P(B)\times P(A\mid B)$。<br>
+  為什麼相乘？因為 $P(A\mid B)$ 是「在 $B$ 的世界裡 $A$ 占的比例」，而 $B$ 的世界只占全部的 $P(B)$，所以 $A$ 且 $B$ 占全部的比例就是「$P(B)$ 的 $P(A\mid B)$ 倍」。<br>
+  這個想法和「全班 40 人，男生占 $\dfrac{22}{40}$，男生中戴眼鏡占 $\dfrac{9}{22}$，則戴眼鏡男生占全班 $\dfrac{22}{40}\times\dfrac{9}{22}=\dfrac{9}{40}$」完全一樣：<strong>比例的乘法就是機率的乘法</strong>。
+</div>
+
+<svg width="560" height="250" viewBox="0 0 560 250" role="img" aria-label="樹狀圖：第一步事件 B 與 B 的補集，第二步在每個分支下事件 A 與 A 的補集">
+  <circle cx="40" cy="125" r="4" fill="#1f2933"/>
+  <text x="16" y="112" font-size="14" fill="#5f6b7a">開始</text>
+  <line x1="44" y1="125" x2="200" y2="60" stroke="#2f5d8a" stroke-width="2"/>
+  <line x1="44" y1="125" x2="200" y2="190" stroke="#2f5d8a" stroke-width="2"/>
+  <text x="105" y="80" font-size="14" fill="#2f5d8a">P(B)</text>
+  <text x="100" y="180" font-size="14" fill="#2f5d8a">P(Bᶜ)</text>
+  <circle cx="204" cy="60" r="4" fill="#1f2933"/>
+  <circle cx="204" cy="190" r="4" fill="#1f2933"/>
+  <text x="212" y="55" font-size="14" fill="#1f2933">B</text>
+  <text x="212" y="205" font-size="14" fill="#1f2933">Bᶜ</text>
+  <line x1="208" y1="60" x2="380" y2="25" stroke="#6b4fa0" stroke-width="2"/>
+  <line x1="208" y1="60" x2="380" y2="95" stroke="#6b4fa0" stroke-width="2"/>
+  <line x1="208" y1="190" x2="380" y2="155" stroke="#6b4fa0" stroke-width="2"/>
+  <line x1="208" y1="190" x2="380" y2="225" stroke="#6b4fa0" stroke-width="2"/>
+  <text x="290" y="30" font-size="13" fill="#6b4fa0">P(A|B)</text>
+  <text x="290" y="92" font-size="13" fill="#6b4fa0">P(Aᶜ|B)</text>
+  <text x="290" y="160" font-size="13" fill="#6b4fa0">P(A|Bᶜ)</text>
+  <text x="290" y="232" font-size="13" fill="#6b4fa0">P(Aᶜ|Bᶜ)</text>
+  <text x="392" y="30" font-size="13" fill="#1f2933">A∩B</text>
+  <text x="392" y="100" font-size="13" fill="#1f2933">Aᶜ∩B</text>
+  <text x="392" y="160" font-size="13" fill="#1f2933">A∩Bᶜ</text>
+  <text x="392" y="230" font-size="13" fill="#1f2933">Aᶜ∩Bᶜ</text>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 8（基本：不放回抽球）</span>
+  袋中有 $3$ 顆紅球、$2$ 顆白球，共 $5$ 顆。從袋中<strong>不放回</strong>依序抽出兩球。求：
+  (1) 兩球都是紅球的機率。
+  (2) 兩球一紅一白的機率。
+  <details><summary>看詳解</summary><div>
+    <strong>看到</strong>「不放回、依序」，<strong>先想到</strong>用乘法公式，第二球的機率要依第一球的結果調整。<br>
+    (1) 第一球紅的機率 $\dfrac35$；抽出紅球後剩 $2$ 紅 $2$ 白，第二球紅的機率 $\dfrac24$。所以
+    $$P(\text{兩紅})=\frac35\times\frac24=\frac{6}{20}=\frac{3}{10}.$$
+    (2) 一紅一白有兩種順序：<br>
+    先紅後白：$\dfrac35\times\dfrac24=\dfrac{6}{20}$；<br>
+    先白後紅：$\dfrac25\times\dfrac34=\dfrac{6}{20}$。<br>
+    兩種互斥，相加：
+    $$P(\text{一紅一白})=\frac{6}{20}+\frac{6}{20}=\frac{12}{20}=\frac35.$$
+    <strong>檢查：</strong>兩紅 $\dfrac{3}{10}$、兩白 $\dfrac25\times\dfrac14=\dfrac{1}{10}$、一紅一白 $\dfrac35$，總和 $\dfrac{3}{10}+\dfrac{1}{10}+\dfrac35=1$。✔
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（抽籤的公平性）</span>
+  籤筒中有 $10$ 支籤，其中 $3$ 支有獎。甲先抽一支（不放回），乙再抽一支。求：
+  (1) 甲、乙都中獎的機率。
+  (2) 乙中獎的機率。
+  (3) 比較甲、乙中獎的機率，說明抽籤順序公不公平。
+  <details><summary>看詳解</summary><div>
+    (1) 甲中獎 $\dfrac{3}{10}$；甲抽走一支有獎籤後，剩 $9$ 支中 $2$ 支有獎，乙中獎 $\dfrac29$。所以
+    $$P(\text{甲乙都中})=\frac{3}{10}\times\frac29=\frac{6}{90}=\frac{1}{15}.$$
+    (2) 乙中獎有兩種情況：甲中且乙中，或甲不中且乙中。<br>
+    甲中且乙中：$\dfrac{3}{10}\times\dfrac29=\dfrac{1}{15}$。<br>
+    甲不中且乙中：$\dfrac{7}{10}\times\dfrac39=\dfrac{21}{90}=\dfrac{7}{30}$。<br>
+    相加：
+    $$P(\text{乙中})=\frac{1}{15}+\frac{7}{30}=\frac{2}{30}+\frac{7}{30}=\frac{9}{30}=\frac{3}{10}.$$
+    (3) 甲中獎的機率是 $\dfrac{3}{10}$，乙中獎的機率也是 $\dfrac{3}{10}$，<strong>兩人一樣</strong>。所以先抽後抽是公平的。<br>
+    <strong>直觀解釋：</strong>乙雖然不知道甲抽到什麼，但「甲可能抽走有獎籤」與「甲可能抽走無獎籤」這兩種情況的加權平均，剛好把乙的機率拉回 $\dfrac{3}{10}$。這就是下一節「全機率公式」的雛形。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（三個事件）</span>
+  某考試分三關，通過第一關的機率是 $0.8$，通過第一關後通過第二關的機率是 $0.7$，通過前兩關後通過第三關的機率是 $0.5$。求三關全通過的機率。
+  <details><summary>看詳解</summary><div>
+    設 $A_1,A_2,A_3$ 分別為通過第一、二、三關。用三事件乘法公式：
+    $$P(A_1\cap A_2\cap A_3)=P(A_1)\,P(A_2\mid A_1)\,P(A_3\mid A_1\cap A_2).$$
+    代入：
+    $$0.8\times0.7\times0.5=0.28.$$
+    所以三關全通過的機率是 $0.28$，也就是 $28\%$。<br>
+    <strong>想法：</strong>「通過第二關」的機率只有在「已通過第一關」的前提下才是 $0.7$；若沒通過第一關，根本不會進入第二關。所以每個條件機率都要接在前一個結果之後。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>不放回卻用同一個分母：</strong>例題 8 第二球若還用 $\dfrac35$，就變成「有放回」。不放回時分母要減 1、分子要看第一球拿走什麼。</li>
+    <li><strong>漏掉順序：</strong>「一紅一白」有「先紅後白」與「先白後紅」兩種，只算一種會少一半。</li>
+    <li><strong>把「且」寫成「或」：</strong>$P(A\cap B)$ 用乘法，$P(A\cup B)$ 用加法再減交集，兩者不能混。</li>
+    <li><strong>乘法公式用錯前提：</strong>$P(A\cap B)=P(A)P(B)$ 只在 $A,B$ <strong>獨立</strong>時成立；一般情況要用 $P(A)P(B\mid A)$。</li>
+  </ul>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、獨立事件</h2>
+<p>有些事件之間「互不影響」：擲一顆骰子出現 $6$，不會改變另一顆骰子出現 $6$ 的機率。這種「知道 $B$ 發生與否，對 $A$ 的機率沒有影響」的關係，就是獨立。</p>
+
+<div class="box def">
+  <span class="label">定義　獨立事件</span>
+  設 $P(A)\gt 0$、$P(B)\gt 0$。若
+  $$P(A\mid B)=P(A),$$
+  則稱 $A$ 與 $B$ <strong>獨立</strong>（independent）。由乘法公式，這等價於
+  $$P(A\cap B)=P(A)\,P(B).$$
+  這個等式<strong>對稱</strong>，所以「$A$ 與 $B$ 獨立」也可以寫成 $P(B\mid A)=P(B)$，兩個方向都成立。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼「$P(A\mid B)=P(A)$」就代表「不影響」？</span>
+  $P(A)$ 是「什麼都不知道時，$A$ 的機率」；$P(A\mid B)$ 是「知道 $B$ 發生後，$A$ 的機率」。如果這兩個數字一樣，就表示「知道 $B$」這件事對 $A$ 的判斷<strong>沒有任何改變</strong>，也就是 $B$ 沒有提供關於 $A$ 的資訊。<br>
+  把定義改寫成 $P(A\cap B)=P(A)P(B)$ 後，可以看出獨立是一個<strong>乘法</strong>關係：兩個事件「同時發生」的機率，剛好等於各自機率的乘積。這和「兩個不相干的比例相乘」是同一個道理。<br>
+  <strong>但要小心：</strong>獨立是「機率上的不影響」，不是「邏輯上不可能同時發生」。恰恰相反，獨立的事件通常<strong>可以</strong>同時發生；「不能同時發生」的叫<strong>互斥</strong>，那是完全不同的概念（見下面的警告框）。
+</div>
+
+<div class="box thm">
+  <span class="label">性質　獨立事件的運算</span>
+  若 $A$ 與 $B$ 獨立，則：
+  <ul>
+    <li>$A$ 與 $B^c$ 獨立；$A^c$ 與 $B$ 獨立；$A^c$ 與 $B^c$ 獨立。</li>
+    <li>$P(A\cup B)=1-P(A^c)P(B^c)$（因為「$A$ 或 $B$」的補集是「$A^c$ 且 $B^c$」）。</li>
+    <li>若 $A_1,A_2,\ldots,A_n$ <strong>相互獨立</strong>（僅兩兩獨立並不足夠），則
+    $$P(A_1\cap A_2\cap\cdots\cap A_n)=P(A_1)P(A_2)\cdots P(A_n).$$</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">證明「$A$ 與 $B$ 獨立 ⇒ $A$ 與 $B^c$ 獨立」</span>
+  把 $A$ 分成「$A$ 且 $B$」與「$A$ 且 $B^c$」兩塊不相交的部分：
+  $$P(A)=P(A\cap B)+P(A\cap B^c).$$
+  因為 $A,B$ 獨立，$P(A\cap B)=P(A)P(B)$，所以
+  $$P(A\cap B^c)=P(A)-P(A)P(B)=P(A)\big(1-P(B)\big)=P(A)P(B^c).$$
+  這正是 $A$ 與 $B^c$ 獨立的定義式。其餘兩條可以用同樣的方法，或把 $A$ 換成 $A^c$ 再做一次。<br>
+  <strong>直觀：</strong>如果「知道 $B$」對 $A$ 沒影響，那麼「知道 $B$ 不發生」當然也沒影響。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（基本：擲骰子）</span>
+  同時擲兩顆公正的骰子。設 $A$ 為「第一顆是 $6$」，$B$ 為「第二顆是 $6$」，$C$ 為「兩顆點數和為 $7$」。判斷：
+  (1) $A$ 與 $B$ 是否獨立？
+  (2) $A$ 與 $C$ 是否獨立？
+  <details><summary>看詳解</summary><div>
+    樣本空間有 $36$ 個等可能的結果。<br>
+    (1) $P(A)=\dfrac16$、$P(B)=\dfrac16$、$P(A\cap B)=\dfrac{1}{36}$。因為
+    $$\frac16\times\frac16=\frac{1}{36}=P(A\cap B),$$
+    所以 $A$ 與 $B$ <strong>獨立</strong>。這符合直覺：兩顆骰子互不影響。<br>
+    (2) $P(A)=\dfrac16$。和為 $7$ 的情形有 $(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)$ 共 $6$ 種，所以 $P(C)=\dfrac{6}{36}=\dfrac16$。<br>
+    $A\cap C$ 是「第一顆 $6$ 且和為 $7$」，只有 $(6,1)$ 一種，$P(A\cap C)=\dfrac{1}{36}$。<br>
+    而 $P(A)P(C)=\dfrac16\times\dfrac16=\dfrac{1}{36}=P(A\cap C)$，所以 $A$ 與 $C$ <strong>也獨立</strong>！<br>
+    <strong>這很反直覺：</strong>知道第一顆是 $6$，和為 $7$ 的機率從 $\dfrac16$ 變成「第二顆必須是 $1$」，還是 $\dfrac16$。原因是「和為 $7$」對第一顆的每個點數都剛好配一個第二顆的點數，所以第一顆是什麼都不影響。<br>
+    <strong>但若把 $C$ 改成「和為 $8$」：</strong>$P(C)=\dfrac{5}{36}$，$P(A\cap C)=P\big((6,2)\big)=\dfrac{1}{36}$，而 $P(A)P(C)=\dfrac16\times\dfrac{5}{36}=\dfrac{5}{216}\ne\dfrac{1}{36}$，此時就<strong>不獨立</strong>。可見「獨立」要看具體的事件，不能憑感覺。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（進階：三個事件）</span>
+  某射手每次射擊命中的機率是 $0.8$，且各次射擊互相獨立。他獨立射擊 $3$ 次。求：
+  (1) 三次都命中的機率。
+  (2) 至少命中一次的機率。
+  (3) 恰好命中兩次的機率。
+  <details><summary>看詳解</summary><div>
+    設 $A_i$ 為「第 $i$ 次命中」，$P(A_i)=0.8$，且相互獨立。<br>
+    (1) 三次都命中：
+    $$P(A_1\cap A_2\cap A_3)=0.8^3=0.512.$$
+    (2) 「至少命中一次」的補集是「三次都沒中」，每次沒中的機率是 $0.2$：
+    $$P(\text{至少一次})=1-P(\text{三次都沒中})=1-0.2^3=1-0.008=0.992.$$
+    <strong>看到「至少」，先想到「用補集」</strong>，比直接加三種情況快得多。<br>
+    (3) 恰好命中兩次，有 $\binom{3}{2}=3$ 種位置（哪一次沒中），每種的機率都是 $0.8^2\times0.2=0.128$：
+    $$P(\text{恰好兩次})=3\times0.128=0.384.$$
+    <strong>檢查：</strong>$0.512+0.384+3\times0.8\times0.2^2+0.008=0.512+0.384+0.096+0.008=1$。✔
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（獨立 vs 互斥）</span>
+  擲一顆公正的骰子。設 $A$ 為「點數是偶數」，$B$ 為「點數是 $3$ 的倍數」。求 $P(A)$、$P(B)$、$P(A\cap B)$、$P(A\cup B)$，並判斷 $A,B$ 是否獨立、是否互斥。
+  <details><summary>看詳解</summary><div>
+    $A=\{2,4,6\}$，$P(A)=\dfrac36=\dfrac12$。<br>
+    $B=\{3,6\}$，$P(B)=\dfrac26=\dfrac13$。<br>
+    $A\cap B=\{6\}$，$P(A\cap B)=\dfrac16$。<br>
+    $P(A\cup B)=P(A)+P(B)-P(A\cap B)=\dfrac12+\dfrac13-\dfrac16=\dfrac{3+2-1}{6}=\dfrac46=\dfrac23$。<br>
+    <strong>獨立？</strong>$P(A)P(B)=\dfrac12\times\dfrac13=\dfrac16=P(A\cap B)$，所以<strong>獨立</strong>。<br>
+    <strong>互斥？</strong>$A\cap B=\{6\}\ne\varnothing$，所以<strong>不互斥</strong>。<br>
+    <strong>結論：</strong>這兩個事件既獨立又可以同時發生。這說明「獨立」與「互斥」是兩件完全不同的事。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠ 常見錯誤：獨立 ≠ 互斥</span>
+  <ul>
+    <li><strong>互斥</strong>：$A\cap B=\varnothing$，$P(A\cap B)=0$。兩件事<strong>不能同時發生</strong>。</li>
+    <li><strong>獨立</strong>：$P(A\cap B)=P(A)P(B)$。兩件事<strong>互不影響</strong>，通常可以同時發生。</li>
+    <li>若 $P(A)\gt 0$、$P(B)\gt 0$ 且 $A,B$ 互斥，則 $P(A\cap B)=0\ne P(A)P(B)\gt 0$，所以<strong>互斥的事件一定不獨立</strong>（除非其中一個機率為 0）。</li>
+    <li><strong>判斷獨立不能只看「感覺」：</strong>一定要驗算 $P(A\cap B)$ 是否等於 $P(A)P(B)$。例題 11 的「和為 $7$」就是反直覺的例子。</li>
+    <li><strong>兩兩獨立不等於相互獨立：</strong>三個事件兩兩獨立，不代表 $P(A\cap B\cap C)=P(A)P(B)P(C)$。高中題目通常會直接說「相互獨立」，看到「兩兩獨立」要小心。</li>
+  </ul>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、全機率公式：把「結果」依「原因」拆開</h2>
+<p>例題 9 裡，乙中獎的機率是把「甲中獎」與「甲不中獎」兩種情況分別算完再相加。這種「先按某個分類把情況拆開，再各自算機率、最後加起來」的做法，就是<strong>全機率公式</strong>。它處理的是：<strong>我不知道是哪一種原因造成的，但我知道每種原因發生的機率，以及每種原因下結果發生的機率。</strong></p>
+<p>要把樣本空間「拆乾淨」，需要一個正式的名字：</p>
+
+<div class="box def">
+  <span class="label">定義　分割（partition）</span>
+  設 $B_1,B_2,\ldots,B_n$ 是樣本空間 $S$ 中的事件。若
+  <ul>
+    <li><strong>兩兩互斥</strong>：$i\ne j$ 時 $B_i\cap B_j=\varnothing$；</li>
+    <li><strong>窮盡</strong>：$B_1\cup B_2\cup\cdots\cup B_n=S$；</li>
+    <li>每個 $P(B_i)\gt 0$，</li>
+  </ul>
+  則稱 $B_1,\ldots,B_n$ 是 $S$ 的一個<strong>分割</strong>。最常見的分割是「某事件 $B$ 與它的補集 $B^c$」，也就是把世界分成「$B$ 發生」與「$B$ 不發生」兩塊。
+</div>
+
+<div class="box thm">
+  <span class="label">定理　全機率公式</span>
+  若 $B_1,B_2,\ldots,B_n$ 是樣本空間的分割，則對任意事件 $A$：
+  $$P(A)=\sum_{i=1}^{n}P(B_i)\,P(A\mid B_i)=P(B_1)P(A\mid B_1)+P(B_2)P(A\mid B_2)+\cdots+P(B_n)P(A\mid B_n).$$
+  最常用的兩塊版本（$B$ 與 $B^c$）：
+  $$P(A)=P(B)\,P(A\mid B)+P(B^c)\,P(A\mid B^c).$$
+</div>
+
+<div class="box why">
+  <span class="label">為什麼把各塊加起來就是 $P(A)$？</span>
+  因為「$A$ 發生」可以依照「是哪一種原因造成的」切成好幾塊：
+  $$A=(A\cap B_1)\cup(A\cap B_2)\cup\cdots\cup(A\cap B_n).$$
+  這些 $A\cap B_i$ 兩兩不相交（因為 $B_i$ 兩兩不相交），所以機率可以直接相加：
+  $$P(A)=P(A\cap B_1)+P(A\cap B_2)+\cdots+P(A\cap B_n).$$
+  再用乘法公式把每一項改寫成 $P(B_i)P(A\mid B_i)$，就得到全機率公式。<br>
+  <strong>用樹狀圖看：</strong>第一層是「原因」$B_1,\ldots,B_n$，第二層是「在該原因下結果 $A$ 是否發生」。走到「$B_i$ 且 $A$」這條路徑的機率是 $P(B_i)\times P(A\mid B_i)$；把所有能走到 $A$ 的路徑加起來，就是 $P(A)$。口訣：<strong>路徑相乘、情況相加</strong>。
+</div>
+
+<svg width="620" height="270" viewBox="0 0 620 270" role="img" aria-label="三原因的全機率樹狀圖：第一層 B1、B2、B3，第二層各自分支到 A 與 A 的補集；走到 A 的三條路徑機率相加等於 P(A)">
+  <circle cx="40" cy="135" r="4" fill="#1f2933"/>
+  <text x="14" y="122" font-size="14" fill="#5f6b7a">開始</text>
+  <line x1="44" y1="135" x2="190" y2="55" stroke="#2f5d8a" stroke-width="2"/>
+  <line x1="44" y1="135" x2="190" y2="135" stroke="#2f5d8a" stroke-width="2"/>
+  <line x1="44" y1="135" x2="190" y2="215" stroke="#2f5d8a" stroke-width="2"/>
+  <text x="100" y="80" font-size="13" fill="#2f5d8a">P(B₁)</text>
+  <text x="100" y="128" font-size="13" fill="#2f5d8a">P(B₂)</text>
+  <text x="100" y="200" font-size="13" fill="#2f5d8a">P(B₃)</text>
+  <circle cx="194" cy="55" r="4" fill="#1f2933"/>
+  <circle cx="194" cy="135" r="4" fill="#1f2933"/>
+  <circle cx="194" cy="215" r="4" fill="#1f2933"/>
+  <text x="202" y="50" font-size="14" fill="#1f2933">B₁</text>
+  <text x="202" y="130" font-size="14" fill="#1f2933">B₂</text>
+  <text x="202" y="210" font-size="14" fill="#1f2933">B₃</text>
+  <line x1="198" y1="55" x2="360" y2="30" stroke="#6b4fa0" stroke-width="2"/>
+  <line x1="198" y1="55" x2="360" y2="80" stroke="#6b4fa0" stroke-width="2"/>
+  <line x1="198" y1="135" x2="360" y2="110" stroke="#6b4fa0" stroke-width="2"/>
+  <line x1="198" y1="135" x2="360" y2="160" stroke="#6b4fa0" stroke-width="2"/>
+  <line x1="198" y1="215" x2="360" y2="190" stroke="#6b4fa0" stroke-width="2"/>
+  <line x1="198" y1="215" x2="360" y2="240" stroke="#6b4fa0" stroke-width="2"/>
+  <text x="270" y="34" font-size="12" fill="#6b4fa0">P(A|B₁)</text>
+  <text x="270" y="84" font-size="12" fill="#6b4fa0">P(Aᶜ|B₁)</text>
+  <text x="270" y="114" font-size="12" fill="#6b4fa0">P(A|B₂)</text>
+  <text x="270" y="164" font-size="12" fill="#6b4fa0">P(Aᶜ|B₂)</text>
+  <text x="270" y="194" font-size="12" fill="#6b4fa0">P(A|B₃)</text>
+  <text x="270" y="244" font-size="12" fill="#6b4fa0">P(Aᶜ|B₃)</text>
+  <text x="372" y="34" font-size="13" fill="#1f2933">A∩B₁</text>
+  <text x="372" y="84" font-size="13" fill="#5f6b7a">Aᶜ∩B₁</text>
+  <text x="372" y="114" font-size="13" fill="#1f2933">A∩B₂</text>
+  <text x="372" y="164" font-size="13" fill="#5f6b7a">Aᶜ∩B₂</text>
+  <text x="372" y="194" font-size="13" fill="#1f2933">A∩B₃</text>
+  <text x="372" y="244" font-size="13" fill="#5f6b7a">Aᶜ∩B₃</text>
+  <text x="450" y="120" font-size="13" fill="#b5523b">P(A) = 三條藍色路徑相加</text>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 14（基本：兩條生產線）</span>
+  某工廠有甲、乙兩條生產線。甲線生產全部產品的 $60\%$，乙線生產 $40\%$。甲線的不良率是 $2\%$，乙線的不良率是 $5\%$。從全部產品中隨機取一件，求它是不良品的機率。
+  <details><summary>看詳解</summary><div>
+    <strong>看到</strong>「產品可能來自甲線或乙線」，<strong>先想到</strong>用全機率公式，把「不良」依「來源」拆成兩塊。<br>
+    設 $B_1$＝「來自甲線」、$B_2$＝「來自乙線」、$A$＝「不良品」。已知
+    $$P(B_1)=0.6,\quad P(B_2)=0.4,\quad P(A\mid B_1)=0.02,\quad P(A\mid B_2)=0.05.$$
+    代入全機率公式：
+    $$P(A)=0.6\times0.02+0.4\times0.05=0.012+0.020=0.032.$$
+    所以任取一件是不良品的機率是 $0.032$，也就是 $3.2\%$。<br>
+    <strong>檢查：</strong>不良率一定介於兩條線的不良率 $2\%$ 與 $5\%$ 之間；$3.2\%$ 比較靠近 $2\%$，因為甲線的產量比較多。✔
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15（三個原因：抽球）</span>
+  有三個箱子：甲箱有 $2$ 紅 $3$ 白，乙箱有 $3$ 紅 $1$ 白，丙箱有 $1$ 紅 $4$ 白。隨機選一個箱子（三箱被選中的機率相同），再從該箱隨機抽一球。求抽到紅球的機率。
+  <details><summary>看詳解</summary><div>
+    <strong>看到</strong>「先選箱、再抽球」，<strong>先想到</strong>樹狀圖：第一層選箱，第二層抽球。<br>
+    三箱被選中的機率都是 $\dfrac13$。各箱抽到紅球的條件機率：
+    $$P(\text{紅}\mid\text{甲})=\frac25,\qquad P(\text{紅}\mid\text{乙})=\frac34,\qquad P(\text{紅}\mid\text{丙})=\frac15.$$
+    用全機率公式：
+    $$P(\text{紅})=\frac13\times\frac25+\frac13\times\frac34+\frac13\times\frac15
+    =\frac{2}{15}+\frac{3}{12}+\frac{1}{15}.$$
+    通分（分母 $60$）：$\dfrac{8}{60}+\dfrac{15}{60}+\dfrac{4}{60}=\dfrac{27}{60}=\dfrac{9}{20}$。<br>
+    所以抽到紅球的機率是 $\dfrac{9}{20}=0.45$。<br>
+    <strong>另一種算法：</strong>三個箱子共有 $5+4+5=14$ 顆球，其中紅球 $2+3+1=6$ 顆。若「先選箱」是等機率，每個箱子被選中後每顆球被抽到的機會也一樣，所以整體抽到紅球的機率就是 $\dfrac{6}{14}=\dfrac37$？<br>
+    <strong>等等，$\dfrac37\approx0.4286$，和 $\dfrac{9}{20}=0.45$ 不同！</strong>哪裡錯了？錯在「每顆球被抽到的機會一樣」這個假設：三個箱子的球數不同（$5,4,5$），先等機率選箱會讓<strong>球數少的箱子裡的球被抽到的機會比較大</strong>。乙箱只有 $4$ 顆球，卻和 $5$ 顆球的甲、丙有同樣的被選機率，所以乙箱的紅球（$3$ 顆）被抽到的機會被放大了。全機率公式自動處理了這個加權，不能直接把所有球混在一起數。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 16（生活情境：天氣與遲到）</span>
+  某地明天的天氣預報：晴天的機率 $0.5$、陰天的機率 $0.3$、下雨的機率 $0.2$。小明在晴天遲到的機率是 $0.05$，陰天遲到 $0.10$，下雨天遲到 $0.30$。求小明明天遲到的機率。
+  <details><summary>看詳解</summary><div>
+    三種天氣正好構成一個分割（晴天、陰天、雨天互斥且窮盡）。設 $A$＝「遲到」：
+    $$P(A)=0.5\times0.05+0.3\times0.10+0.2\times0.30
+    =0.025+0.030+0.060=0.115.$$
+    所以遲到的機率是 $0.115$，也就是 $11.5\%$。<br>
+    <strong>想法：</strong>下雨天遲到的機率最高（$0.30$），但下雨的機率只有 $0.2$，所以它對總遲到機率的貢獻 $0.060$ 並不是最大的；晴天雖然遲到率低，但晴天機率高，貢獻 $0.025$。全機率公式把「發生機率」與「條件機率」<strong>兩者相乘</strong>，才不會只看其中一個。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>把條件機率直接相加：</strong>$P(A)=P(A\mid B_1)+P(A\mid B_2)$ 是錯的。每個條件機率都要先乘上該原因的機率 $P(B_i)$，再加起來。</li>
+    <li><strong>分割沒有窮盡：</strong>只寫「甲線、乙線」卻忘了可能還有第三條線，或只寫「$B$」忘了「$B^c$」。分割必須把所有可能都包含進去，否則會漏算。</li>
+    <li><strong>分割有重疊：</strong>若 $B_1,B_2$ 可以同時發生，$A\cap B_1$ 與 $A\cap B_2$ 也會重疊，直接相加會重複計算。分割必須兩兩互斥。</li>
+    <li><strong>把「全機率」與「貝氏」混用：</strong>全機率是「由原因算結果」$P(A)$；貝氏是「由結果反推原因」$P(B_i\mid A)$。方向不同，公式也不同。</li>
+  </ul>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、貝氏定理：從結果反推原因</h2>
+<p>全機率公式回答「結果的機率是多少」；但現實中更常問的是反過來的問題：<strong>已經看到結果了，它是哪一個原因造成的？</strong></p>
+<p>例如：某疾病在人群中的盛行率只有 $1\%$，檢驗的準確率很高。小明檢驗結果是陽性，他真正生病的機率是多少？多數人的直覺是「大概 $99\%$ 吧」，但正確答案往往低得多。要算這個問題，就要把條件機率的方向倒過來，這就是<strong>貝氏定理</strong>。</p>
+
+<div class="box thm">
+  <span class="label">定理　貝氏定理（Bayes' theorem）</span>
+  若 $B_1,B_2,\ldots,B_n$ 是樣本空間的分割，且 $P(A)\gt 0$，則對每個 $i$：
+  $$P(B_i\mid A)=\frac{P(B_i)\,P(A\mid B_i)}{P(A)}
+  =\frac{P(B_i)\,P(A\mid B_i)}{\displaystyle\sum_{j=1}^{n}P(B_j)\,P(A\mid B_j)}.$$
+  兩塊版本（$B$ 與 $B^c$）：
+  $$P(B\mid A)=\frac{P(B)\,P(A\mid B)}{P(B)\,P(A\mid B)+P(B^c)\,P(A\mid B^c)}.$$
+  分子是「這條原因走到結果」的路徑機率；分母是所有能走到結果的路徑機率總和。
+</div>
+
+<div class="box why">
+  <span class="label">貝氏定理是怎麼來的？</span>
+  由條件機率的定義，
+  $$P(B_i\mid A)=\frac{P(B_i\cap A)}{P(A)}.$$
+  分子用乘法公式換一個方向：$P(B_i\cap A)=P(B_i)\,P(A\mid B_i)$；分母用全機率公式展開。兩步合起來就是貝氏定理。<br>
+  <strong>所以貝氏定理不是新公式</strong>，它只是「條件機率的定義」加上「全機率公式」的組合。真正重要的是它的<strong>解讀</strong>：
+  <ul>
+    <li>$P(B_i)$ 稱為<strong>先驗機率</strong>（prior）：在看到結果之前，我們對原因的相信程度。</li>
+    <li>$P(A\mid B_i)$ 稱為<strong>似然</strong>（likelihood）：如果原因是 $B_i$，看到這個結果的可能性有多大。</li>
+    <li>$P(B_i\mid A)$ 稱為<strong>後驗機率</strong>（posterior）：看到結果之後，更新過的相信程度。</li>
+  </ul>
+  貝氏定理就是一句話：<strong>後驗 ∝ 先驗 × 似然</strong>。分母 $P(A)$ 只是把各條路徑的乘積「歸一化」，讓所有後驗機率加起來等於 1。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼直覺會出錯？「基底比率」的威力</span>
+  以盛行率 $1\%$、敏感度 $99\%$、偽陽性 $5\%$ 的檢驗為例。想像 $10000$ 個人：
+  <ul>
+    <li>真正生病的有 $10000\times1\%=100$ 人，其中檢驗陽性的有 $100\times99\%=99$ 人。</li>
+    <li>沒生病的有 $9900$ 人，其中檢驗卻陽性（偽陽性）的有 $9900\times5\%=495$ 人。</li>
+  </ul>
+  所以全部陽性的人有 $99+495=594$ 人，其中真正生病的只有 $99$ 人：
+  $$P(\text{生病}\mid\text{陽性})=\frac{99}{594}=\frac16\approx16.7\%.$$
+  直覺會抓住「敏感度 $99\%$」這個顯眼的數字，卻忽略了<strong>健康的人本來就多得多</strong>。$9900$ 個健康的人即使只有 $5\%$ 誤判，也製造出 $495$ 個偽陽性，遠多於 $99$ 個真陽性。這就是<strong>基底比率謬誤</strong>（base rate fallacy）：判斷後驗機率時，不能只看檢驗多準，還要看原因原本多常見。
+</div>
+
+<svg width="620" height="300" viewBox="0 0 620 300" role="img" aria-label="以 10000 人為例的貝氏計算：生病 100 人其中 99 人陽性；健康 9900 人其中 495 人偽陽性；陽性共 594 人，其中真病 99 人">
+  <text x="20" y="24" font-size="15" fill="#1f2933">以 10000 人為例（盛行率 1%、敏感度 99%、偽陽性 5%）</text>
+  <rect x="20" y="45" width="580" height="70" rx="6" fill="#fdf6f4" stroke="#b5523b" stroke-width="1.5"/>
+  <text x="34" y="70" font-size="14" fill="#b5523b">生病：100 人</text>
+  <rect x="34" y="80" width="99" height="24" fill="#b5523b" fill-opacity="0.75"/>
+  <rect x="133" y="80" width="1" height="24" fill="#b5523b"/>
+  <text x="140" y="97" font-size="13" fill="#1f2933">陽性 99 人（真陽性）</text>
+  <text x="300" y="97" font-size="13" fill="#5f6b7a">陰性 1 人</text>
+  <rect x="20" y="130" width="580" height="70" rx="6" fill="#eef5ee" stroke="#3f7a4f" stroke-width="1.5"/>
+  <text x="34" y="155" font-size="14" fill="#3f7a4f">健康：9900 人</text>
+  <rect x="34" y="165" width="495" height="24" fill="#3f7a4f" fill-opacity="0.55"/>
+  <text x="520" y="182" font-size="13" text-anchor="end" fill="#1f2933">陽性 495 人（偽陽性）</text>
+  <text x="34" y="205" font-size="13" fill="#5f6b7a">陰性 9405 人</text>
+  <rect x="20" y="225" width="580" height="55" rx="6" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.5"/>
+  <text x="34" y="248" font-size="14" fill="#2f5d8a">所有陽性：99 + 495 = 594 人</text>
+  <text x="34" y="270" font-size="14" fill="#1f2933">P(生病 | 陽性) = 99 / 594 = 1/6 ≈ 16.7%</text>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 17（基本：由不良品反推產線）</span>
+  沿用例題 14：甲線產量占 $60\%$、不良率 $2\%$；乙線產量占 $40\%$、不良率 $5\%$。現在隨機取一件，發現它是不良品。求它來自甲線的機率。
+  <details><summary>看詳解</summary><div>
+    <strong>看到</strong>「已知是不良品，反推來源」，<strong>先想到</strong>貝氏定理。<br>
+    分子（甲線且不良）：$P(B_1)P(A\mid B_1)=0.6\times0.02=0.012$。<br>
+    分母（所有不良）：例題 14 已算出 $P(A)=0.032$。<br>
+    所以
+    $$P(\text{甲}\mid\text{不良})=\frac{0.012}{0.032}=\frac{12}{32}=\frac38=0.375.$$
+    也就是 $37.5\%$。<br>
+    <strong>檢查：</strong>甲線產量比較多（$60\%$），但不良率比較低（$2\%$）；乙線產量少（$40\%$）但不良率高（$5\%$）。兩者對不良品的貢獻分別是 $0.012$ 與 $0.020$，所以不良品其實<strong>比較可能來自乙線</strong>（$62.5\%$）。這個結論和「甲線產量比較多」的直覺相反，正是貝氏定理有趣的地方。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 18（醫學篩檢：最經典的貝氏問題）</span>
+  某疾病在人群中的盛行率是 $1\%$。某檢驗的敏感度（生病者檢驗陽性的機率）是 $99\%$，偽陽性率（健康者檢驗陽性的機率）是 $5\%$。小明檢驗結果為陽性，求他真正生病的機率。
+  <details><summary>看詳解</summary><div>
+    設 $D$＝「生病」、$T$＝「檢驗陽性」。已知
+    $$P(D)=0.01,\quad P(D^c)=0.99,\quad P(T\mid D)=0.99,\quad P(T\mid D^c)=0.05.$$
+    先用全機率公式算分母：
+    $$P(T)=0.01\times0.99+0.99\times0.05=0.0099+0.0495=0.0594.$$
+    再用貝氏定理：
+    $$P(D\mid T)=\frac{0.0099}{0.0594}=\frac{99}{594}=\frac16\approx16.7\%.$$
+    <strong>結果很反直覺：</strong>檢驗的敏感度高達 $99\%$，但陽性的人裡只有約 $16.7\%$ 真的生病。<br>
+    <strong>為什麼？</strong>用「$10000$ 人」想最清楚：生病 $100$ 人，其中 $99$ 人陽性；健康 $9900$ 人，其中 $495$ 人偽陽性。陽性共 $594$ 人，真病只有 $99$ 人。健康的人太多，即使偽陽性率只有 $5\%$，也製造出大量偽陽性。<br>
+    <strong>臨床意義：</strong>盛行率低的疾病，第一次篩檢陽性通常只能說「需要進一步檢查」，不能直接說「你生病了」。若再做一次<strong>獨立</strong>的檢驗，兩次都陽性，機率就會大幅上升（見延伸一）。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 19（進階：三個箱子反推）</span>
+  沿用例題 15：甲箱 $2$ 紅 $3$ 白、乙箱 $3$ 紅 $1$ 白、丙箱 $1$ 紅 $4$ 白，三箱被選中的機率相同。現在抽到一顆紅球，求它來自乙箱的機率。
+  <details><summary>看詳解</summary><div>
+    分子（乙箱且紅）：$P(\text{乙})P(\text{紅}\mid\text{乙})=\dfrac13\times\dfrac34=\dfrac14$。<br>
+    分母（所有紅球）：例題 15 已算出 $P(\text{紅})=\dfrac{9}{20}$。<br>
+    所以
+    $$P(\text{乙}\mid\text{紅})=\frac{\frac14}{\frac{9}{20}}=\frac14\times\frac{20}{9}=\frac59.$$
+    也就是約 $55.6\%$。<br>
+    <strong>檢查：</strong>乙箱的紅球比例最高（$\dfrac34$），所以抽到紅球時，來自乙箱的機率應該最大。把另外兩箱也算出來：
+    $$P(\text{甲}\mid\text{紅})=\frac{\frac13\times\frac25}{\frac{9}{20}}=\frac{2/15}{9/20}=\frac{8}{27},\qquad
+    P(\text{丙}\mid\text{紅})=\frac{\frac13\times\frac15}{\frac{9}{20}}=\frac{1/15}{9/20}=\frac{4}{27}.$$
+    三者相加 $\dfrac{8}{27}+\dfrac59+\dfrac{4}{27}=\dfrac{8}{27}+\dfrac{15}{27}+\dfrac{4}{27}=\dfrac{27}{27}=1$。✔ 而且 $\dfrac59\approx0.556$ 最大，符合「乙箱紅球比例最高」的直覺。<br>
+    <strong>提醒：</strong>貝氏定理的分子一定要用「該原因的機率 × 該原因下結果的機率」，兩個數字都要抄對；算完後把各原因的後驗機率相加，檢查是否等於 1，是最有效的驗算。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>分母只放「結果」的機率卻忘了展開：</strong>$P(B\mid A)=\dfrac{P(B)P(A\mid B)}{P(A)}$ 中的 $P(A)$ 要用全機率公式算，不能只寫 $P(A\mid B)$。最常見的錯誤是分母只放分子那一項，答案變成 1。</li>
+    <li><strong>把 $P(A\mid B)$ 當成 $P(B\mid A)$：</strong>「生病者檢驗陽性的機率 $99\%$」不等於「陽性者生病的機率 $99\%$」。前者是敏感度，後者才是貝氏定理要算的後驗機率，兩者可能相差很大。</li>
+    <li><strong>忽略先驗機率：</strong>只比較「哪個原因的似然大」就下結論。例題 17 中乙線的不良率較高，但甲線產量較多，兩者都要考慮。</li>
+    <li><strong>把不同原因的路徑直接相加卻沒有加權：</strong>每個原因的路徑機率是 $P(B_i)\times P(A\mid B_i)$，不是 $P(A\mid B_i)$。</li>
+    <li><strong>算完沒有檢查總和：</strong>所有 $P(B_i\mid A)$ 應該相加等於 1。若不等於 1，通常是分子或分母抄錯（如例題 19 的示範）。</li>
+  </ul>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、延伸：貝氏定理的更多面貌</h2>
+<p>貝氏定理在高中課綱裡是「選修」的應用，但它的想法遠超出課本。以下三個延伸，分別從「計算工具」、「經典悖論」與「獨立的陷阱」三個角度，把這一課的概念再推遠一點。</p>
+
+<div class="box ext">
+  <span class="label">🔭 延伸一：勝算形式（odds）與重複檢驗</span>
+  <p>把貝氏定理的分子、分母同除以 $P(B^c)P(A\mid B^c)$，可以得到一個很好用的形式：
+  $$\frac{P(B\mid A)}{P(B^c\mid A)}=\frac{P(B)}{P(B^c)}\times\frac{P(A\mid B)}{P(A\mid B^c)}.$$
+  左邊是「後驗勝算」，右邊第一項是「先驗勝算」，第二項是「似然比」。用文字說：<strong>後驗勝算 = 先驗勝算 × 似然比</strong>。勝算 $O$ 與機率 $p$ 的換算是 $O=\dfrac{p}{1-p}$、$p=\dfrac{O}{1+O}$。</p>
+  <p><strong>例：</strong>盛行率 $1\%$、敏感度 $99\%$、偽陽性 $5\%$。先驗勝算 $=\dfrac{0.01}{0.99}=\dfrac1{99}$，似然比 $=\dfrac{0.99}{0.05}=19.8$。一次陽性後的後驗勝算 $=\dfrac{19.8}{99}=0.2$，換算成機率 $\dfrac{0.2}{1.2}=\dfrac16$，和例題 18 一致。若再做一次<strong>獨立</strong>的檢驗也陽性，就把同一個似然比再乘一次：後驗勝算 $=0.2\times19.8=3.96$，機率 $=\dfrac{3.96}{4.96}=\dfrac{99}{124}\approx79.8\%$。</p>
+  <details><summary>看詳解（為什麼兩次檢驗差這麼多）</summary><div>
+    用全機率直接算也一樣。設兩次檢驗獨立：
+    $$P(\text{兩次陽}\mid D)=0.99^2=0.9801,\qquad P(\text{兩次陽}\mid D^c)=0.05^2=0.0025.$$
+    $$P(D\mid\text{兩次陽})=\frac{0.01\times0.9801}{0.01\times0.9801+0.99\times0.0025}
+    =\frac{0.009801}{0.009801+0.002475}=\frac{0.009801}{0.012276}=\frac{99}{124}\approx0.798.$$
+    關鍵在於：<strong>偽陽性率被平方了</strong>（$5\%\to0.25\%$），而真陽性率只從 $99\%$ 降到 $98.01\%$。健康的人雖然多，但要連續兩次被誤判的機率很小，所以後驗機率大幅上升。<br>
+    <strong>注意：</strong>「兩次檢驗獨立」是關鍵前提。若兩次檢驗用同一台機器、同一個試劑，誤差可能相關，就不能直接把似然比平方。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🔭 延伸二：蒙提霍爾問題（Monty Hall problem）</span>
+  <p>遊戲節目有三扇門，其中一扇後面是汽車，另外兩扇是山羊。你選了第 1 扇門。主持人知道車在哪裡，他<strong>一定會</strong>打開一扇你沒選、且後面是山羊的門——他打開了第 3 扇門。此時主持人問你要不要換到第 2 扇門。換，會比較有利嗎？</p>
+  <p>多數人覺得「剩下兩扇門，機率各一半，換不換都一樣」。但用貝氏定理算，答案是<strong>換比較好，換了贏車的機率是 $\dfrac23$</strong>。</p>
+  <details><summary>看詳解</summary><div>
+    設 $C_i$＝「車在第 $i$ 扇門」，先驗機率都是 $\dfrac13$。設 $H_3$＝「主持人打開第 3 扇門」。主持人的行為規則是：<strong>一定開山羊門，且在你沒選的門中開</strong>。因此
+    <ul>
+      <li>若車在第 1 扇（你選的門）：第 2、3 扇都是山羊，主持人可以在兩者中任選，開第 3 扇的機率是 $\dfrac12$。所以 $P(H_3\mid C_1)=\dfrac12$。</li>
+      <li>若車在第 2 扇：你選了第 1 扇，主持人不能開第 2 扇（有車），只能開第 3 扇。所以 $P(H_3\mid C_2)=1$。</li>
+      <li>若車在第 3 扇：主持人不能開第 3 扇（有車），所以 $P(H_3\mid C_3)=0$。</li>
+    </ul>
+    用貝氏定理：
+    $$P(C_1\mid H_3)=\frac{\frac13\times\frac12}{\frac13\times\frac12+\frac13\times1+\frac13\times0}
+    =\frac{\frac16}{\frac16+\frac13}=\frac{\frac16}{\frac12}=\frac13.$$
+    所以車在你原本選的第 1 扇門的機率只有 $\dfrac13$；剩下的機率 $\dfrac23$ 全部落在第 2 扇門：
+    $$P(C_2\mid H_3)=\frac{\frac13\times1}{\frac12}=\frac23.$$
+    <strong>直觀解釋：</strong>你一開始選對的機率是 $\dfrac13$，選錯的機率是 $\dfrac23$。主持人的動作<strong>不會改變</strong>你一開始選對或選錯的事實，他只是把「你選錯」的那 $\dfrac23$ 集中到唯一還沒開的那扇門上。所以換門等於把 $\dfrac23$ 的勝率接過來。<br>
+    <strong>關鍵：</strong>主持人的行為不是隨機的，他知道車在哪裡，而且一定會避開車。若主持人<strong>不知道</strong>車在哪裡、只是隨機打開一扇你沒選的門，且剛好開到山羊，情況就不同了：此時 $P(H_3\mid C_1)=\dfrac12$（車在 1 時，開 2 或 3 都是山羊）、$P(H_3\mid C_2)=\dfrac12$（車在 2 時，開 3 才是山羊）、$P(H_3\mid C_3)=0$（車在 3 時不可能開到山羊）。用貝氏定理：
+    $$P(C_1\mid H_3)=\frac{\frac13\times\frac12}{\frac13\times\frac12+\frac13\times\frac12+\frac13\times0}=\frac{\frac16}{\frac13}=\frac12.$$
+    此時換到第 2 扇門的機率也是 $\dfrac12$，<strong>換不換都一樣</strong>。<br>
+    <strong>結論：</strong>同樣是「主持人開到山羊」這個觀察，因為主持人的<strong>行為規則</strong>不同（「一定避開車」還是「隨機開」），後驗機率就不同。貝氏定理的似然 $P(\text{觀察}\mid\text{原因})$ 必須把「產生觀察的機制」寫對，不能只看到觀察結果就套公式。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🔭 延伸三：兩兩獨立 ≠ 相互獨立</span>
+  <p>第四節提到「兩兩獨立不等於相互獨立」。這裡給一個具體的反例。</p>
+  <p>擲兩枚公正的硬幣。設 $A$＝「第一枚是正面」、$B$＝「第二枚是正面」、$C$＝「恰好一枚是正面」。則 $P(A)=P(B)=P(C)=\dfrac12$，且
+  $$P(A\cap B)=\frac14=P(A)P(B),\quad P(A\cap C)=\frac14=P(A)P(C),\quad P(B\cap C)=\frac14=P(B)P(C).$$
+  所以 $A,B,C$ <strong>兩兩獨立</strong>。但是
+  $$P(A\cap B\cap C)=0\ne\frac18=P(A)P(B)P(C),$$
+  所以三者<strong>不是相互獨立</strong>。</p>
+  <details><summary>看詳解（為什麼會這樣）</summary><div>
+    把 $4$ 種等可能的結果列出來（H 表正面、T 表反面）：
+    $$\text{HH, HT, TH, TT}.$$
+    <ul>
+      <li>$A$＝第一枚 H：HH、HT，共 $2$ 種。</li>
+      <li>$B$＝第二枚 H：HH、TH，共 $2$ 種。</li>
+      <li>$C$＝恰好一枚 H：HT、TH，共 $2$ 種。</li>
+    </ul>
+    $A\cap B$＝HH，$1$ 種，機率 $\dfrac14=\dfrac12\times\dfrac12$；$A\cap C$＝HT，$1$ 種；$B\cap C$＝TH，$1$ 種。所以任兩者都獨立。<br>
+    但 $A\cap B\cap C$＝「第一枚 H、第二枚 H、且恰好一枚 H」，這是不可能的，機率 $0$。而 $P(A)P(B)P(C)=\dfrac18$。差別在哪裡？<strong>兩兩獨立只檢查「一對」之間的關係，沒有檢查「三者一起」的關係。</strong>知道 $A$ 與 $B$ 都發生（HH），就完全確定了 $C$ 不發生；這種「三個一起」的依賴，兩兩檢查抓不到。<br>
+    <strong>什麼時候可以三者相乘？</strong>題目若說「<strong>相互獨立</strong>」（mutually independent），才可以直接用 $P(A\cap B\cap C)=P(A)P(B)P(C)$。只說「兩兩獨立」時，這個等式<strong>不一定</strong>成立。高中題目通常會直接寫「相互獨立」或「各次互相獨立」，看到「兩兩獨立」要特別小心。
+  </div></details>
+</div>
+
+<!-- ===================== 練習 ===================== -->
+<h2>八、隨堂練習</h2>
+<ol class="practice">
+  <li>甲袋有 $4$ 紅 $6$ 白，乙袋有 $3$ 紅 $7$ 白。隨機選一袋（機率各半），再從該袋抽一球，求抽到紅球的機率。<div class="answer-space"></div></li>
+  <li>某校學生有 $60\%$ 搭捷運、$40\%$ 搭公車上學。搭捷運遲到的機率是 $5\%$，搭公車遲到的機率是 $15\%$。求任選一位學生他遲到的機率。<div class="answer-space"></div></li>
+  <li>承上題，已知某學生遲到，求他是搭捷運的機率。<div class="answer-space"></div></li>
+  <li>某疾病盛行率 $2\%$，檢驗敏感度 $90\%$、偽陽性率 $10\%$。求檢驗陽性者真正生病的機率。<div class="answer-space"></div></li>
+  <li>甲箱 $2$ 紅 $1$ 白、乙箱 $1$ 紅 $2$ 白、丙箱 $3$ 紅 $0$ 白，三箱被選中的機率相同。抽到一顆紅球，求它來自丙箱的機率。<div class="answer-space"></div></li>
+  <li>某產品由三條產線生產：甲占 $50\%$、乙占 $30\%$、丙占 $20\%$，不良率分別為 $1\%$、$2\%$、$4\%$。求任取一件為不良品的機率；又已知是不良品，求它來自丙線的機率。<div class="answer-space"></div></li>
+  <li>明天下雨的機率是 $0.3$。下雨時小明帶傘的機率是 $0.9$，不下雨時帶傘的機率是 $0.2$。已知小明帶傘，求明天下雨的機率。<div class="answer-space"></div></li>
+  <li>判斷「$P(A\mid B)+P(A\mid B^c)=1$」是否恆成立；若不成立，舉一個反例。<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案</summary><div>
+  1. $\dfrac12\times\dfrac4{10}+\dfrac12\times\dfrac3{10}=\dfrac{7}{20}$。<br>
+  2. $0.6\times0.05+0.4\times0.15=0.03+0.06=0.09$。<br>
+  3. $\dfrac{0.03}{0.09}=\dfrac13$。<br>
+  4. $\dfrac{0.02\times0.9}{0.02\times0.9+0.98\times0.1}=\dfrac{0.018}{0.116}=\dfrac{9}{58}\approx0.155$。<br>
+  5. $P(\text{紅})=\dfrac13\left(\dfrac23+\dfrac13+1\right)=\dfrac13\times2=\dfrac23$；$P(\text{丙}\mid\text{紅})=\dfrac{1/3}{2/3}=\dfrac12$。<br>
+  6. $P(\text{不良})=0.5\times0.01+0.3\times0.02+0.2\times0.04=0.005+0.006+0.008=0.019$；$P(\text{丙}\mid\text{不良})=\dfrac{0.008}{0.019}=\dfrac{8}{19}$。<br>
+  7. $P(\text{傘})=0.3\times0.9+0.7\times0.2=0.27+0.14=0.41$；$P(\text{雨}\mid\text{傘})=\dfrac{0.27}{0.41}=\dfrac{27}{41}\approx0.659$。<br>
+  8. <strong>不成立。</strong>反例：擲一顆骰子，$A$＝「點數是 $6$」、$B$＝「點數是偶數」。$P(A\mid B)=\dfrac13$；$B^c$ 是奇數 $\{1,3,5\}$，其中沒有 $6$，所以 $P(A\mid B^c)=0$。兩者相加 $\dfrac13+0=\dfrac13\ne1$。正確的關係是全機率公式：$P(A)=P(B)P(A\mid B)+P(B^c)P(A\mid B^c)$，不是兩個條件機率直接相加等於 1。
+</div></details>
+
+<h2>九、課後習題</h2>
+<h3>基礎題</h3>
+<ol class="practice">
+  <li>甲工廠產量占 $70\%$、不良率 $1\%$；乙工廠產量占 $30\%$、不良率 $3\%$。求任取一件為不良品的機率。</li>
+  <li>承上題，已知取到不良品，求它來自甲工廠的機率。</li>
+  <li>某地天氣：晴 $50\%$、陰 $30\%$、雨 $20\%$。小明遲到的機率分別是 $2\%$、$5\%$、$12\%$。求他遲到的機率；又已知他遲到，求當天下雨的機率。</li>
+  <li>某疾病盛行率 $0.5\%$，檢驗敏感度 $95\%$、偽陽性率 $5\%$。求檢驗陽性者真正生病的機率。</li>
+  <li>袋中有 $3$ 紅 $2$ 白。先抽一球<strong>不放回</strong>，再抽第二球。求第二球是紅球的機率（用全機率公式，依第一球的顏色分類）。</li>
+</ol>
+<h3>進階題</h3>
+<ol class="practice" start="6">
+  <li>甲袋有 $3$ 紅 $2$ 白，乙袋有 $1$ 紅 $4$ 白。先從甲袋抽一球放入乙袋，再從乙袋抽一球。求從乙袋抽到紅球的機率；又已知從乙袋抽到紅球，求從甲袋放入的是紅球的機率。</li>
+  <li>某城市計程車：綠車占 $85\%$、藍車占 $15\%$。某目擊者指認肇事車是藍色，但他辨識顏色正確的機率只有 $80\%$（有 $20\%$ 會說錯）。求肇事車真的是藍色的機率。</li>
+  <li>某疾病盛行率 $1\%$，檢驗敏感度 $90\%$、偽陽性率 $10\%$。某人做了兩次<strong>獨立</strong>的檢驗，兩次都陽性。求他真正生病的機率。</li>
+  <li>選甲、乙、丙三袋的機率分別是 $\dfrac12,\dfrac13,\dfrac16$。甲袋 $2$ 紅 $1$ 白、乙袋 $1$ 紅 $1$ 白、丙袋 $3$ 紅 $1$ 白。抽到紅球，求它來自甲袋的機率。</li>
+</ol>
+<h3>挑戰題</h3>
+<ol class="practice" start="10">
+  <li>某家庭有兩個小孩（生男生女機率各半且獨立）。(1) 已知至少有一個是男孩，求兩個都是男孩的機率。(2) 已知老大是男孩，求兩個都是男孩的機率。比較兩者，說明為什麼不同。</li>
+  <li>某工廠三條產線：甲占 $50\%$、乙占 $30\%$、丙占 $20\%$，不良率分別為 $1\%$、$2\%$、$4\%$。已知抽到一件不良品，求它來自乙線的機率；並驗算三個後驗機率之和為 $1$。</li>
+  <li>蒙提霍爾問題：三扇門只有一扇有車，你選第 1 扇。主持人知道車在哪裡，一定打開一扇你沒選且後面是山羊的門，他打開了第 2 扇。求車在第 1 扇的機率，並說明換到第 3 扇是否有利。</li>
+</ol>
+<details><summary>課後習題答案</summary><div>
+  1. $0.7\times0.01+0.3\times0.03=0.007+0.009=0.016$（即 $\dfrac{2}{125}$）。<br>
+  2. $\dfrac{0.007}{0.016}=\dfrac{7}{16}$。<br>
+  3. $P(\text{遲到})=0.5\times0.02+0.3\times0.05+0.2\times0.12=0.01+0.015+0.024=0.049$；$P(\text{雨}\mid\text{遲到})=\dfrac{0.024}{0.049}=\dfrac{24}{49}$。<br>
+  4. $\dfrac{0.005\times0.95}{0.005\times0.95+0.995\times0.05}=\dfrac{0.00475}{0.00475+0.04975}=\dfrac{0.00475}{0.0545}=\dfrac{19}{218}\approx0.087$。<br>
+  5. 第一球紅（$\dfrac35$）後第二球紅 $\dfrac24$；第一球白（$\dfrac25$）後第二球紅 $\dfrac34$。$P(\text{第二紅})=\dfrac35\times\dfrac24+\dfrac25\times\dfrac34=\dfrac{6}{20}+\dfrac{6}{20}=\dfrac35$。和第一球紅的機率相同，這就是抽籤公平性。<br>
+  6. 甲抽紅（$\dfrac35$）→ 乙袋變 $2$ 紅 $4$ 白，抽紅 $\dfrac26=\dfrac13$；甲抽白（$\dfrac25$）→ 乙袋變 $1$ 紅 $5$ 白，抽紅 $\dfrac16$。$P(\text{乙紅})=\dfrac35\times\dfrac13+\dfrac25\times\dfrac16=\dfrac15+\dfrac1{15}=\dfrac4{15}$。$P(\text{甲紅}\mid\text{乙紅})=\dfrac{1/5}{4/15}=\dfrac34$。<br>
+  7. $P(\text{說藍})=0.15\times0.8+0.85\times0.2=0.12+0.17=0.29$；$P(\text{藍}\mid\text{說藍})=\dfrac{0.12}{0.29}=\dfrac{12}{29}\approx0.414$。<br>
+  8. $P(\text{兩次陽}\mid D)=0.9^2=0.81$，$P(\text{兩次陽}\mid D^c)=0.1^2=0.01$。$P(D\mid\text{兩次陽})=\dfrac{0.01\times0.81}{0.01\times0.81+0.99\times0.01}=\dfrac{0.0081}{0.0081+0.0099}=\dfrac{0.0081}{0.018}=\dfrac{9}{20}=0.45$。<br>
+  9. $P(\text{紅})=\dfrac12\times\dfrac23+\dfrac13\times\dfrac12+\dfrac16\times\dfrac34=\dfrac13+\dfrac16+\dfrac18=\dfrac{8+4+3}{24}=\dfrac{15}{24}=\dfrac58$；$P(\text{甲}\mid\text{紅})=\dfrac{1/3}{5/8}=\dfrac{8}{15}$。<br>
+  10. (1) 樣本空間 $\{\text{BB,BG,GB,GG}\}$，已知至少一男 → $\{\text{BB,BG,GB}\}$，$P=\dfrac13$。(2) 已知老大是男 → $\{\text{BB,BG}\}$，$P=\dfrac12$。差別在「已知的資訊」不同：(1) 只知道「不是兩個女生」，排除的只有 GG；(2) 指定了老大的性別，排除「老大是女」的 GB 與 GG，剩下的比例不同。<br>
+  11. $P(\text{不良})=0.019$（見隨堂練習 6）；$P(\text{乙}\mid\text{不良})=\dfrac{0.3\times0.02}{0.019}=\dfrac{0.006}{0.019}=\dfrac{6}{19}$。驗算：甲 $\dfrac{0.005}{0.019}=\dfrac{5}{19}$、丙 $\dfrac{0.008}{0.019}=\dfrac{8}{19}$，$\dfrac{5}{19}+\dfrac{6}{19}+\dfrac{8}{19}=\dfrac{19}{19}=1$。✔<br>
+  12. 設 $C_i$＝車在第 $i$ 扇，$H_2$＝主持人開第 2 扇。$P(H_2\mid C_1)=\dfrac12$、$P(H_2\mid C_2)=0$、$P(H_2\mid C_3)=1$。$P(C_1\mid H_2)=\dfrac{\frac13\times\frac12}{\frac13\times\frac12+\frac13\times0+\frac13\times1}=\dfrac{\frac16}{\frac12}=\dfrac13$。所以車在第 1 扇的機率是 $\dfrac13$，換到第 3 扇贏車的機率是 $\dfrac23$，<strong>換比較有利</strong>。
+</div></details>
+
+<h2>十、重點整理</h2>
+<div class="box tip">
+  <span class="label">📌 重點整理</span>
+  <table>
+    <tr><th>主題</th><th>公式／重點</th></tr>
+    <tr><td>條件機率</td><td>$P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$；古典情形 $=\dfrac{n(A\cap B)}{n(B)}$</td></tr>
+    <tr><td>乘法公式</td><td>$P(A\cap B)=P(B)P(A\mid B)=P(A)P(B\mid A)$；三事件 $P(A\cap B\cap C)=P(A)P(B\mid A)P(C\mid A\cap B)$</td></tr>
+    <tr><td>獨立</td><td>$P(A\cap B)=P(A)P(B)$；等價於 $P(A\mid B)=P(A)$。獨立 ≠ 互斥</td></tr>
+    <tr><td>全機率</td><td>分割 $B_1,\ldots,B_n$：$P(A)=\sum_i P(B_i)P(A\mid B_i)$</td></tr>
+    <tr><td>貝氏定理</td><td>$P(B_i\mid A)=\dfrac{P(B_i)P(A\mid B_i)}{\sum_j P(B_j)P(A\mid B_j)}$</td></tr>
+    <tr><td>貝氏的解讀</td><td>後驗 ∝ 先驗 × 似然；分母是所有路徑機率的總和</td></tr>
+    <tr><td>勝算形式</td><td>$\dfrac{P(B\mid A)}{P(B^c\mid A)}=\dfrac{P(B)}{P(B^c)}\times\dfrac{P(A\mid B)}{P(A\mid B^c)}$</td></tr>
+    <tr><td>解題流程</td><td>先畫樹狀圖 → 標出先驗與條件機率 → 路徑相乘 → 依問題選「相加（全機率）」或「除以總和（貝氏）」</td></tr>
+  </table>
+  <ul>
+    <li><strong>方向感：</strong>「由原因算結果」用全機率；「由結果反推原因」用貝氏。看到「已知……，求……」先判斷是哪一個方向。</li>
+    <li><strong>驗算習慣：</strong>貝氏定理算完後，把所有原因的後驗機率相加，檢查是否等於 1；全機率算完後，檢查答案是否落在各條件機率的範圍內。</li>
+    <li><strong>直覺的陷阱：</strong>盛行率低的時候，即使檢驗很準，陽性也可能是偽陽性居多。判斷機率不能只看「檢驗多準」，要看「原因多常見」。</li>
+    <li>這一課是高中機率的最後一塊拼圖。把條件機率、獨立、全機率、貝氏定理串起來，你就能處理「資訊不完整」的真實問題。往後在大學的統計、機器學習、資訊理論裡，貝氏定理會以「貝氏推論」的身分再次出現：它不只是算機率，更是一種<strong>用證據更新信念</strong>的方法。</li>
+  </ul>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_13_矩陣.html">← 上一課：矩陣</a>
+  <span></span>
+</footer>
+</div>
+</body>
+</html>

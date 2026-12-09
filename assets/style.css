@@ -1,0 +1,77 @@
+/* 數學講義共用樣式 */
+:root {
+  --ink: #1f2933;
+  --muted: #5f6b7a;
+  --paper: #fdfcf8;
+  --line: #e4e1d8;
+  --accent: #2f5d8a;
+  --def: #eaf2fb;
+  --thm: #f3eefb;
+  --ex: #f6f8f3;
+  --warn: #fdf1ec;
+  --tip: #fcf8e6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  font-size: 17px;
+  line-height: 1.85;
+}
+.page { max-width: 860px; margin: 0 auto; padding: 32px 24px 80px; }
+nav.crumb { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+nav.crumb a { color: var(--accent); text-decoration: none; }
+header.lesson { border-bottom: 3px solid var(--accent); padding-bottom: 12px; margin-bottom: 28px; }
+header.lesson .tag { font-size: 14px; color: var(--muted); letter-spacing: .08em; }
+header.lesson h1 { margin: 4px 0 0; font-size: 32px; }
+h2 { font-size: 23px; margin: 40px 0 12px; padding-left: 12px; border-left: 6px solid var(--accent); }
+h3 { font-size: 19px; margin: 24px 0 8px; }
+.box { border-radius: 8px; padding: 14px 18px; margin: 16px 0; border: 1px solid var(--line); }
+.box > .label { font-weight: 700; display: block; margin-bottom: 4px; }
+.goal  { background: #fff; }
+.def   { background: var(--def); }
+.thm   { background: var(--thm); }
+.ex    { background: var(--ex); }
+.warn  { background: var(--warn); }
+.tip   { background: var(--tip); }
+.ext   { background: #eef7f4; border-left: 5px solid #3c8c74; }
+.why   { background: #fff; border-left: 5px solid var(--accent); }
+.box ul, .box ol { margin: 4px 0; padding-left: 1.4em; }
+details { margin-top: 8px; }
+details > summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+details > div { padding: 8px 0 0 4px; }
+table { border-collapse: collapse; margin: 12px 0; }
+/* 窄螢幕：寬表格與獨立數學式各自橫向捲動，不把整頁撐寬 */
+/* position: relative 讓 KaTeX 隱藏的無障礙 MathML（絕對定位）留在捲動框內，不會撐寬整頁 */
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; position: relative; }
+@media (max-width: 700px) {
+  table { display: block; max-width: 100%; overflow-x: auto; position: relative; }
+  .page { padding: 20px 16px 64px; }
+}
+th, td { border: 1px solid var(--line); padding: 6px 12px; text-align: center; }
+th { background: #f1efe8; }
+svg { display: block; margin: 12px auto; max-width: 100%; }
+.katex svg { margin: 0; max-width: none; }  /* 數學式內部的圖形（根號、箭頭）不套用插圖的邊距 */
+ol.practice > li { margin-bottom: 14px; }
+.answer-space { height: 72px; border-bottom: 1px dashed var(--line); margin-bottom: 8px; }
+footer.lesson { margin-top: 48px; font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; }
+footer.lesson a { color: var(--accent); text-decoration: none; }
+.unit-list { list-style: none; padding: 0; }
+.unit-list li { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.unit-list a { color: var(--ink); text-decoration: none; }
+.unit-list a:hover { color: var(--accent); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; text-decoration: none; color: var(--ink); }
+.card strong { font-size: 19px; display: block; }
+@media print {
+  body { background: #fff; font-size: 13pt; }
+  nav.crumb, footer.lesson { display: none; }
+  details { display: block; }
+  details > summary { display: none; }
+  details[open] > div, details > div { display: block; }
+  .box, h2 { break-inside: avoid; }
+}
+figure { margin: 1em 0; text-align: center; }
+figcaption { font-size: .9em; color: #5a6472; }

@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中三年級（數甲）｜第 11 課 積分的應用</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">高中三年級（數甲）</a> › 第 11 課</nav>
+
+<header class="lesson">
+  <div class="tag">高中三年級（數甲）・第 11 課</div>
+  <h1>積分的應用</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>掌握用定積分求<strong>兩曲線所圍區域面積</strong>的方法，包含垂直切片（「上減下」）、多次相交分段處理、拋物線 $1/6$ 快速公式，以及水平切片（對 $y$ 積分「右減左」）。</li>
+    <li>理解<strong>已知截面面積求立體體積（切片法）</strong>的核心思想，並能推導角錐、圓錐與球體等經典立體的體積公式。</li>
+    <li>熟練運用<strong>圓盤法</strong>與<strong>墊圈法</strong>計算繞 $x$ 軸、繞 $y$ 軸以及繞平行於坐標軸的直線所得的<strong>旋轉體體積</strong>。</li>
+    <li>能利用定積分處理直線運動問題，清楚區分<strong>位移</strong>、<strong>位置</strong>與<strong>總路程</strong>，並由加速度反推速度與位置。</li>
+    <li>理解<strong>淨變化量定理</strong>與<strong>連續函數的平均值</strong>（及積分均值定理），能將積分靈活應用於水量、成本、溫度與物理情境。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li><strong>第 10 課〈積分〉</strong>：
+      <ul>
+        <li>微積分基本定理（第二部分）：若 $F'(x)=f(x)$，則 $\displaystyle\int_a^b f(x)\,dx = \bigl[F(x)\bigr]_a^b = F(b)-F(a)$。</li>
+        <li>冪次積分與線性性質：$\displaystyle\int x^r\,dx = \frac{x^{r+1}}{r+1}+C$（$r\ne -1$）；偶函數在 $[-a,a]$ 上積分為 $2\displaystyle\int_0^a$，奇函數在 $[-a,a]$ 上積分為 $0$。</li>
+        <li>代換積分法：$\displaystyle\int_a^b f\bigl(g(x)\bigr)\,g'(x)\,dx = \int_{g(a)}^{g(b)} f(u)\,du$；半圓幾何積分 $\displaystyle\int_{-r}^{r}\sqrt{r^2-x^2}\,dx=\frac{1}{2}\pi r^2$。</li>
+      </ul>
+    </li>
+    <li><strong>第 8、9 課〈導數與微分〉〈微分的應用〉</strong>：求曲線切線方程式、由導數正負判斷極值與遞增遞減，以及位置 $s(t)$、速度 $v(t)=s'(t)$、加速度 $a(t)=v'(t)$ 的微分關係。</li>
+    <li><strong>高一〈多項式函數與方程式〉與第 5 課〈二次曲線〉</strong>：解聯立方程式找兩曲線交點、多項式因式分解、描繪拋物線與圓的圖形。</li>
+    <li><strong>國三〈立體圖形〉</strong>：圓面積 $\pi r^2$、正三角形面積 $\dfrac{\sqrt{3}}{4}s^2$、圓柱體積 $\pi r^2 h$，以及當年尚未證明的圓錐體積 $\dfrac{1}{3}\pi r^2 h$ 與球體體積 $\dfrac{4}{3}\pi r^3$（這一課將親手證明它們！）。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 這一課在學什麼、為什麼要學</span>
+  <p>在上一課〈積分〉中，我們打造好了強大的運算工具：微積分基本定理、對稱性質與代換積分法。現在，終於到了把這套武器帶進真實幾何與物理世界大展身手的時候！</p>
+  <p>回想國中時，老師告訴你「角錐體積是 $\dfrac{1}{3}\times\text{底面積}\times\text{高}$」、「球體體積是 $\dfrac{4}{3}\pi r^3$」，當時我們只能靠倒沙子實驗或硬背公式；在物理課裡，物體如果速度忽快忽慢、甚至中途折返，光靠「距離＝速度$\times$時間」也束手無策。這些看似毫無關聯的難題，其實全都藏著同一個靈魂——<strong>「切細（分割）$\to$ 近似（局部視為均勻）$\to$ 累加（積分）」</strong>！</p>
+  <p>只要抓穩這個核心思維，無論是要把兩條曲線之間的區域切成細長紙條算<strong>面積</strong>、把立體圖形像吐司一樣切成薄片算<strong>體積</strong>，或是把瞬息萬變的速度、進水率、氣溫切成一秒一秒累加出<strong>總量與平均值</strong>，所有公式都不需要死背，每一個都能從圖形與直覺自然長出來！這也是高中三年數學最華麗的壓軸篇章。</p>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、兩曲線所圍區域的面積（垂直切片法）</h2>
+
+<p>在上一課我們已經知道：若 $f(x)\ge 0$，則曲線 $y=f(x)$ 與 $x$ 軸在 $[a,b]$ 間所圍成的面積就是 $\displaystyle\int_a^b f(x)\,dx$。但如果現在要算的不是「曲線與 $x$ 軸」，而是<strong>兩條曲線 $y=f(x)$ 與 $y=g(x)$ 之間</strong>所圍成的封閉區域，甚至這塊區域有一部分掉到了 $x$ 軸下方，該怎麼辦呢？</p>
+
+<p>我們先看一個具體的例子：求直線 $y=x$ 與拋物線 $y=x^2-2x$ 所圍成的面積。畫出圖形會發現，兩曲線交於 $(0,0)$ 與 $(3,3)$，在 $[0,3]$ 上直線永遠在拋物線上方，但拋物線在 $(0,2)$ 這一段竟然跑到 $x$ 軸下方去了！我們需要把它在 $x=2$ 處切開嗎？</p>
+
+<p>試著拿一把美工刀，把這塊封閉區域沿著垂直方向切成許多寬度為 $\Delta x$ 的細長紙條。看看在 $x=1.5$ 那一條垂直紙條：它的上端停在直線 $y=1.5$，下端停在拋物線 $y=-0.75$，這條紙條的長度是多少？正好是</p>
+$$\text{上端縱坐標} - \text{下端縱坐標} = 1.5 - (-0.75) = 2.25 = f(1.5) - g(1.5).$$
+<p>完全不需要管 $x$ 軸有沒有穿過紙條中間！只要上端是 $f(x)$、下端是 $g(x)$，每一張紙條的高度永遠是 $f(x)-g(x)$，面積約為 $\bigl[f(x)-g(x)\bigr]\Delta x$。</p>
+
+<svg width="560" height="290" viewBox="0 0 560 290" role="img" aria-label="直線 y=x 與拋物線 y=x²-2x 在區間 [0,3] 所圍區域與垂直切片示意圖，顯示即使拋物線部分落在 x 軸下方，切片高度仍恆為上函數減下函數 f(x)-g(x)">
+  <defs>
+    <marker id="s1-arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <!-- 陰影區域 -->
+  <polygon points="115.0,205.0 122.9,201.6 130.8,198.1 138.6,194.7 146.5,191.2 154.4,187.8 162.2,184.3 170.1,180.8 178.0,177.4 185.9,173.9 193.8,170.5 201.6,167.1 209.5,163.6 217.4,160.2 225.2,156.7 233.1,153.2 241.0,149.8 248.9,146.3 256.8,142.9 264.6,139.4 272.5,136.0 280.4,132.6 288.2,129.1 296.1,125.6 304.0,122.2 311.9,118.8 319.8,115.3 327.6,111.9 335.5,108.4 343.4,105.0 351.2,101.5 359.1,98.0 367.0,94.6 374.9,91.1 382.8,87.7 390.6,84.2 398.5,80.8 406.4,77.4 414.2,73.9 422.1,70.5 430.0,67.0 430.0,67.0 422.1,80.5 414.2,93.6 406.4,106.1 398.5,118.1 390.6,129.5 382.8,140.5 374.9,150.9 367.0,160.8 359.1,170.2 351.2,179.1 343.4,187.5 335.5,195.3 327.6,202.7 319.8,209.5 311.9,215.8 304.0,221.6 296.1,226.8 288.2,231.6 280.4,235.8 272.5,239.5 264.6,242.7 256.8,245.4 248.9,247.5 241.0,249.2 233.1,250.3 225.2,250.9 217.4,251.0 209.5,250.5 201.6,249.6 193.8,248.1 185.9,246.1 178.0,243.6 170.1,240.6 162.2,237.1 154.4,233.0 146.5,228.5 138.6,223.4 130.8,217.8 122.9,211.6 115.0,205.0" fill="#2f5d8a" fill-opacity="0.16"/>
+  <!-- 垂直切片（在 x=1.5 處，跨過 x 軸） -->
+  <rect x="264.1" y="136.0" width="16.8" height="103.5" fill="#d97706" fill-opacity="0.35" stroke="#b45309" stroke-width="1.5"/>
+  <!-- 坐標軸 -->
+  <line x1="45" y1="205" x2="515" y2="205" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#s1-arr)"/>
+  <line x1="115" y1="272" x2="115" y2="22" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#s1-arr)"/>
+  <text x="522" y="209" font-size="14" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="122" y="28" font-size="14" fill="#5f6b7a" font-style="italic">y</text>
+  <!-- 刻度 -->
+  <text x="103" y="220" font-size="12" fill="#5f6b7a">O</text>
+  <line x1="220" y1="201" x2="220" y2="209" stroke="#5f6b7a"/><text x="220" y="220" font-size="12" text-anchor="middle" fill="#1f2933">1</text>
+  <line x1="325" y1="201" x2="325" y2="209" stroke="#5f6b7a"/><text x="331" y="220" font-size="12" fill="#1f2933">2</text>
+  <line x1="430" y1="201" x2="430" y2="209" stroke="#5f6b7a"/><text x="430" y="221" font-size="12" text-anchor="middle" fill="#1f2933">3</text>
+  <line x1="111" y1="67" x2="119" y2="67" stroke="#5f6b7a"/><text x="105" y="71" font-size="12" text-anchor="end" fill="#1f2933">3</text>
+  <line x1="111" y1="251" x2="119" y2="251" stroke="#5f6b7a"/><text x="105" y="255" font-size="12" text-anchor="end" fill="#1f2933">−1</text>
+  <!-- 輔助虛線 -->
+  <line x1="430" y1="67" x2="430" y2="205" stroke="#5f6b7a" stroke-dasharray="4,3"/>
+  <line x1="115" y1="67" x2="430" y2="67" stroke="#5f6b7a" stroke-dasharray="4,3"/>
+  <!-- 曲線與直線 -->
+  <line x1="62.5" y1="228.0" x2="466.8" y2="50.9" stroke="#2f5d8a" stroke-width="2.4"/>
+  <polyline fill="none" stroke="#c2410c" stroke-width="2.4" points="67.8,154.3 75.4,163.8 83.1,172.8 90.7,181.3 98.4,189.3 106.1,196.8 113.7,203.9 121.4,210.4 129.1,216.5 136.7,222.1 144.4,227.2 152.1,231.7 159.7,235.8 167.4,239.5 175.1,242.6 182.7,245.2 190.4,247.3 198.1,249.0 205.7,250.1 213.4,250.8 221.1,251.0 228.7,250.7 236.4,249.9 244.0,248.6 251.7,246.8 259.4,244.5 267.0,241.8 274.7,238.5 282.4,234.8 290.0,230.5 297.7,225.8 305.4,220.6 313.0,214.9 320.7,208.7 328.4,202.0 336.0,194.8 343.7,187.2 351.4,179.0 359.0,170.4 366.7,161.2 374.3,151.6 382.0,141.5 389.7,130.9 397.3,119.8 405.0,108.2 412.7,96.1 420.3,83.5 428.0,70.5 435.7,56.9 443.3,42.9 451.0,28.4"/>
+  <!-- 交點與頂點 -->
+  <circle cx="115" cy="205" r="4" fill="#1f2933"/>
+  <circle cx="430" cy="67" r="4" fill="#1f2933"/>
+  <circle cx="220" cy="251" r="3.5" fill="#c2410c"/>
+  <text x="441" y="75" font-size="13" font-weight="700" fill="#1f2933">(3, 3)</text>
+  <text x="220" y="270" font-size="12" text-anchor="middle" fill="#c2410c">頂點 (1, −1)</text>
+  <!-- 標註文字 -->
+  <text x="295" y="84" font-size="13" font-weight="700" fill="#2f5d8a">上：f(x) = x</text>
+  <text x="355" y="246" font-size="13" font-weight="700" fill="#c2410c">下：g(x) = x² − 2x</text>
+  <text x="272.5" y="127" font-size="12" font-weight="700" text-anchor="middle" fill="#b45309">寬 Δx</text>
+  <text x="257" y="188" font-size="12" font-weight="700" text-anchor="end" fill="#b45309">高 = f(x) − g(x)</text>
+</svg>
+
+<div class="box thm">
+  <span class="label">公式　兩曲線間的面積（垂直切片法）</span>
+  <p>設 $f(x)$ 與 $g(x)$ 皆在閉區間 $[a,b]$ 上連續：</p>
+  <ol>
+    <li>若在 $[a,b]$ 上恆有 $f(x)\ge g(x)$（即 $y=f(x)$ 永遠在 $y=g(x)$ 上方），則兩曲線與直線 $x=a$、$x=b$ 所圍區域的面積為：
+      $$A = \int_a^b \bigl[f(x)-g(x)\bigr]\,dx = \int_a^b (\text{上函數}-\text{下函數})\,dx.$$
+    </li>
+    <li>一般情況下，若 $f(x)$ 與 $g(x)$ 在 $[a,b]$ 內有交叉（上下位置互換），則總面積為：
+      $$A = \int_a^b \bigl|f(x)-g(x)\bigr|\,dx.$$
+      <strong>實作步驟：</strong>先解 $f(x)=g(x)$ 找出 $[a,b]$ 內所有交點，將區間依交點分段，在每一小段判斷「誰在上、誰在下」，分段「上減下」積分再相加。
+    </li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">推導　為什麼「上函數減下函數」即使穿過 $x$ 軸也完全正確？</span>
+  <p>這個問題有兩個相輔相成的嚴格解釋：</p>
+  <ol>
+    <li><strong>平移不變性（幾何觀點）</strong>：假設 $g(x)$ 在 $[a,b]$ 上有一部分掉到 $x$ 軸下方。因為連續函數在閉區間上有最小值，我們一定找得到一個夠大的正數 $M$，把兩條曲線<strong>同時向上平移 $M$ 單位</strong>，變成 $\tilde{f}(x)=f(x)+M$ 與 $\tilde{g}(x)=g(x)+M$，讓整塊區域完全浮在 $x$ 軸上方（$\tilde{f}(x)\ge \tilde{g}(x)\ge 0$）。平移不改變圖形面積，此時面積等於「大曲邊面積減小曲邊面積」：
+      $$A = \int_a^b \tilde{f}(x)\,dx - \int_a^b \tilde{g}(x)\,dx = \int_a^b \Bigl[\bigl(f(x)+M\bigr)-\bigl(g(x)+M\bigr)\Bigr]\,dx = \int_a^b \bigl[f(x)-g(x)\bigr]\,dx.$$
+      神奇的是，常數 $M$ 竟然完美消掉了！</li>
+    <li><strong>黎曼和切片（微元觀點）</strong>：把 $[a,b]$ 分割成 $n$ 小段，第 $k$ 條垂直矩形的寬度是 $\Delta x_k$，頂端在 $y=f(c_k)$、底端在 $y=g(c_k)$。在數線上，上點與下點的距離永遠是 $f(c_k)-g(c_k)$（不管它們是正正、一正一負還是負負！）。故黎曼和為 $\displaystyle\sum_{k=1}^{n}\bigl[f(c_k)-g(c_k)\bigr]\Delta x_k$，當 $\max\Delta x_k\to 0$ 時極限正是 $\displaystyle\int_a^b\bigl[f(x)-g(x)\bigr]\,dx$。</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基本：拋物線與直線所圍面積——跨 $x$ 軸也不必分段）</span>
+  求直線 $y=x$ 與拋物線 $y=x^2-2x$ 所圍成封閉區域的面積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>求兩曲線所圍面積的標準三部曲——<strong>① 聯立找交點（決定上下限）；② 畫簡圖或代入中間點判斷誰在上、誰在下；③ 套用「上減下」定積分</strong>。<br>
+    ① <strong>找交點</strong>：聯立 $x^2-2x=x$，整理得
+    $$x^2-3x=0 \implies x(x-3)=0 \implies x=0\ \text{或}\ x=3.$$
+    交點為 $(0,0)$ 與 $(3,3)$，故積分區間為 $[0,3]$。<br>
+    ② <strong>判斷上下</strong>：在 $(0,3)$ 中任取測試點 $x=1$，直線高度為 $1$，拋物線高度為 $1^2-2(1)=-1$。因為 $1 \gt  -1$（且在 $(0,3)$ 內沒有其他交點，上下不會互換），所以在整個 $[0,3]$ 上恆有 $x \ge x^2-2x$。<br>
+    （注意：雖然拋物線在 $(0,2)$ 落在 $x$ 軸下方，但因為上下函數從頭到尾沒互換，完全不必在 $x=2$ 拆開！）<br>
+    ③ <strong>計算定積分</strong>：
+    $$\begin{aligned}
+    A &= \int_0^3 \bigl[x - (x^2-2x)\bigr]\,dx = \int_0^3 (3x-x^2)\,dx \\
+    &= \left[\frac{3}{2}x^2 - \frac{1}{3}x^3\right]_0^3 = \left(\frac{27}{2} - 9\right) - 0 = \frac{9}{2}.
+    \end{aligned}$$
+    故所圍區域的面積為 $\dfrac{9}{2}$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（進階：兩曲線多次相交——依交點分段與對稱性簡化）</span>
+  求三次曲線 $y=x^3-3x$ 與直線 $y=x$ 所圍成封閉區域的總面積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到三次曲線與直線，立刻警覺它們可能<strong>相交三次</strong>、圍出左右兩塊區域！千萬不能直接從最左交點積到最右交點，否則正負抵銷會算錯！<br>
+    ① <strong>找所有交點</strong>：解 $x^3-3x=x$：
+    $$x^3-4x=0 \implies x(x-2)(x+2)=0 \implies x=-2,\ 0,\ 2.$$
+    三個交點把封閉區域分成 $[-2,0]$ 與 $[0,2]$ 兩段。<br>
+    ② <strong>逐段判斷上下</strong>（令差函數 $h(x)=(x^3-3x)-x=x^3-4x$）：
+    <ul>
+      <li>在 $(-2,0)$ 取 $x=-1$：$h(-1)=(-1)^3-4(-1)=3 \gt  0$，表示<strong>三次曲線在上方</strong>。</li>
+      <li>在 $(0,2)$ 取 $x=1$：$h(1)=1^3-4(1)=-3 \lt  0$，表示<strong>直線在上方</strong>。</li>
+    </ul>
+    ③ <strong>分段積分</strong>：
+    $$\begin{aligned}
+    A &= \int_{-2}^{0} \bigl[(x^3-3x)-x\bigr]\,dx + \int_0^2 \bigl[x-(x^3-3x)\bigr]\,dx \\
+    &= \int_{-2}^{0}(x^3-4x)\,dx + \int_0^2(4x-x^3)\,dx \\
+    &= \left[\frac{x^4}{4}-2x^2\right]_{-2}^{0} + \left[2x^2-\frac{x^4}{4}\right]_0^2 \\
+    &= \bigl[0 - (4-8)\bigr] + \bigl[(8-4) - 0\bigr] = 4 + 4 = 8.
+    \end{aligned}$$
+    <strong>小技巧（奇函數對稱）：</strong>觀察差函數 $h(x)=x^3-4x$ 是奇函數（$h(-x)=-h(x)$），因此兩塊區域對稱於原點、面積必然相等！只要算出右半邊 $\displaystyle\int_0^2(4x-x^3)\,dx=4$ 再乘以 $2$，立刻得到 $8$！（反之，若忘記拆開直接算 $\displaystyle\int_{-2}^2 (x^3-4x)\,dx$，就會因為奇函數抵銷而誤算出 $0$！）
+  </div></details>
+</div>
+
+<p>解完例題 1，你可能會注意到一件事：在考試裡，「<strong>一條拋物線和一條直線</strong>（或兩條拋物線）所圍成的面積」出現頻率高得驚人！事實上，只要被積函數是二次多項式，而且積分上下限恰好就是它的兩個實根 $\alpha, \beta$，面積竟然有一個極度精簡、只看首項係數與兩根距離的「<strong>$\dfrac{1}{6}$ 公式</strong>」！</p>
+
+<div class="box thm">
+  <span class="label">公式　拋物線與直線（或兩拋物線）的 $\dfrac{1}{6}$ 面積公式</span>
+  <p>若二次函數 $a(x-\alpha)(x-\beta)$（$a\ne 0$，且 $\alpha \lt  \beta$）以 $\alpha, \beta$ 為兩實根，則它在 $[\alpha,\beta]$ 上與 $x$ 軸所圍成的面積為：</p>
+  $$\int_{\alpha}^{\beta} \bigl|a(x-\alpha)(x-\beta)\bigr|\,dx = \frac{|a|}{6}(\beta-\alpha)^3.$$
+  <ul>
+    <li><strong>適用場景 1（拋物線與直線）</strong>：$y=ax^2+bx+c$ 與 $y=mx+k$ 交於 $x=\alpha,\beta$，兩者相減後首項係數仍是 $a$，故所圍面積為 $\dfrac{|a|}{6}(\beta-\alpha)^3$。</li>
+    <li><strong>適用場景 2（兩拋物線）</strong>：$y=a_1x^2+b_1x+c_1$ 與 $y=a_2x^2+b_2x+c_2$ 交於 $x=\alpha,\beta$，兩者相減後首項係數為 $a_1-a_2$，故所圍面積為 $\dfrac{|a_1-a_2|}{6}(\beta-\alpha)^3$。</li>
+  </ul>
+  <p>（提醒：本公式<strong>只限於上下限恰好就是兩個交點 $\alpha, \beta$ 時</strong>才能使用；若題目另行截斷區間，仍須乖乖做定積分！）</p>
+</div>
+
+<div class="box why">
+  <span class="label">推導　為什麼 $\displaystyle\int_{\alpha}^{\beta}(x-\alpha)(\beta-x)\,dx = \frac{1}{6}(\beta-\alpha)^3$？</span>
+  <p>硬展開 $(x-\alpha)(\beta-x)$ 當然也能算，但代數式會非常凌亂。只要用一個漂亮的<strong>平移代換</strong>，三行就能收工！</p>
+  <p>令 $u = x-\alpha$，則 $du = dx$，而且 $\beta - x = (\beta - \alpha) - (x - \alpha) = (\beta - \alpha) - u$。記區間長度 $L = \beta - \alpha \gt  0$，轉換上下限：當 $x=\alpha$ 時 $u=0$；當 $x=\beta$ 時 $u=L$。</p>
+  $$\begin{aligned}
+  \int_{\alpha}^{\beta} (x-\alpha)(\beta-x)\,dx &= \int_0^L u(L-u)\,du = \int_0^L (Lu - u^2)\,du \\
+  &= \left[\frac{L}{2}u^2 - \frac{1}{3}u^3\right]_0^L = \frac{L^3}{2} - \frac{L^3}{3} = \frac{1}{6}L^3 = \frac{1}{6}(\beta-\alpha)^3.
+  \end{aligned}$$
+  <p>由於對 $x\in[\alpha,\beta]$ 恆有 $(x-\alpha)(\beta-x)\ge 0$，外面再乘上 $|a|$，便立刻證明了 $\dfrac{|a|}{6}(\beta-\alpha)^3$！順便驗算例題 1：$|a|=1$、$\alpha=0$、$\beta=3$，代入得 $\dfrac{1}{6}(3-0)^3=\dfrac{27}{6}=\dfrac{9}{2}$，完全吻合！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（進階：面積平分與反推參數）</span>
+  設區域 $R$ 由拋物線 $y=4-x^2$ 與 $x$ 軸所圍成。
+  <br>(1) 求區域 $R$ 的面積；
+  <br>(2) 若水平直線 $y=k$（$0 \lt  k \lt  4$）將區域 $R$ 分成上下兩塊面積相等的區域，求實數 $k$ 的值。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>處理「平分面積」問題時，優先挑<strong>邊界比較單純的那一塊</strong>（這裡是上半塊，由 $y=4-x^2$ 與直線 $y=k$ 直接圍出一個小拋物線弓形！）列方程式「上半塊面積 $=\dfrac{1}{2}\times$ 總面積」，再善用 $\dfrac{1}{6}$ 公式或直接積分求解！<br>
+    <strong>(1)</strong> 先求拋物線與 $x$ 軸的交點：$4-x^2=0\implies x=\pm 2$。因 $4-x^2$ 為偶函數：
+    $$A = \int_{-2}^{2}(4-x^2)\,dx = 2\int_0^2(4-x^2)\,dx = 2\left[4x-\frac{x^3}{3}\right]_0^2 = 2\left(8-\frac{8}{3}\right) = \frac{32}{3}.$$
+    （用 $\dfrac{1}{6}$ 公式驗算：$\dfrac{|-1|}{6}\bigl(2-(-2)\bigr)^3=\dfrac{64}{6}=\dfrac{32}{3}$ ✔）<br>
+    <strong>(2)</strong> 考慮水平線 $y=k$ 上方的區域 $R_{\text{上}}$。先找 $y=4-x^2$ 與 $y=k$ 的交點：
+    $$4-x^2=k \implies x^2=4-k \implies x=\pm\sqrt{4-k}.$$
+    計算 $R_{\text{上}}$ 的面積（直接套用偶函數積分，或套 $\dfrac{1}{6}$ 公式皆可）：
+    $$\begin{aligned}
+    A_{\text{上}} &= \int_{-\sqrt{4-k}}^{\sqrt{4-k}}\bigl[(4-x^2)-k\bigr]\,dx = 2\int_0^{\sqrt{4-k}}\bigl[(4-k)-x^2\bigr]\,dx \\
+    &= 2\left[(4-k)x - \frac{x^3}{3}\right]_0^{\sqrt{4-k}} = 2\left[(4-k)^{3/2}-\frac{1}{3}(4-k)^{3/2}\right] = \frac{4}{3}(4-k)^{3/2}.
+    \end{aligned}$$
+    （用 $\dfrac{1}{6}$ 公式驗算：$\dfrac{1}{6}\bigl(2\sqrt{4-k}\bigr)^3 = \dfrac{8}{6}(4-k)^{3/2} = \dfrac{4}{3}(4-k)^{3/2}$ ✔）<br>
+    依題意 $A_{\text{上}} = \dfrac{1}{2}A = \dfrac{16}{3}$，因此：
+    $$\frac{4}{3}(4-k)^{3/2} = \frac{16}{3} \implies (4-k)^{3/2} = 4 \implies 4-k = 4^{2/3} = 2^{4/3} = 2\sqrt[3]{2}.$$
+    解得 $k = 4 - 2\sqrt[3]{2}$（約 $1.48$）。<br>
+    <strong>直覺檢驗：</strong>區域總高度是 $4$，為什麼平分線不在一半高度 $y=2$，反而壓低到 $y\approx 1.48$？因為拋物線「底下寬、上面尖」，下半部面積分布較廣，所以水平切線必須往下移，才能讓上下兩塊一樣大！
+  </div></details>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、水平切片法：改對 $y$ 積分求面積</h2>
+
+<p>到目前為止，我們都是拿刀「<strong>垂直</strong>」切紙條（寬度 $\Delta x$、高度＝上減下）。但有時候，如果硬要垂直切，會遇到非常彆扭的狀況！</p>
+
+<p>看看這個問題：求開口向右的拋物線 $y^2=2x$ 與直線 $y=x-4$ 所圍成的面積。兩圖形交於 $(2,-2)$ 與 $(8,4)$。如果堅持對 $x$ 積分（垂直切），你會立刻撞到兩道牆：</p>
+<ol>
+  <li>必須先把 $y^2=2x$ 拆成上半支 $y=+\sqrt{2x}$ 與下半支 $y=-\sqrt{2x}$ 兩個帶根號的函數；</li>
+  <li>更糟的是，在 $x=2$ 左邊（$0\le x\le 2$），下邊界是拋物線下半支 $y=-\sqrt{2x}$；過了 $x=2$ 之後（$2\le x\le 8$），下邊界突然換成直線 $y=x-4$！你必須在 $x=2$ 處強行把面積拆成兩塊分開算！</li>
+</ol>
+
+<p>這時候只要換個角度——<strong>把頭歪九十度，改用「水平切片」（寬度 $\Delta y$）</strong>：從最低點 $y=-2$ 一路切到最高點 $y=4$，每一張水平紙條的<strong>右端</strong>永遠是直線 $x=y+4$、<strong>左端</strong>永遠是拋物線 $x=\dfrac{1}{2}y^2$！不只完全沒有根號，而且一刀切到底、一次積分就收工！</p>
+
+<svg width="640" height="285" viewBox="0 0 640 285" role="img" aria-label="比較垂直切片與水平切片求 x=y²/2 與 x=y+4 所圍面積：左圖垂直切須於 x=2 拆成兩區且含根號，右圖水平切從 y=-2 到 y=4 皆為右減左一次完成">
+  <defs>
+    <marker id="s2-arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <!-- 中央分隔線 -->
+  <line x1="320" y1="16" x2="320" y2="270" stroke="#e4e1d8" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+  <!-- 左圖：垂直切片（拆兩區）原點 (50,180), sx=25, sy=26 -->
+  <text x="165" y="24" font-size="14" font-weight="700" text-anchor="middle" fill="#b45309">做法 A：垂直切（對 x 積分，須拆兩區）</text>
+  <polygon points="100.0,232.0 92.8,228.1 86.1,224.2 80.0,220.3 74.5,216.4 69.5,212.5 65.1,208.6 61.3,204.7 58.0,200.8 55.3,196.9 53.1,193.0 51.5,189.1 50.5,185.2 50.0,181.3 50.1,177.4 50.8,173.5 52.0,169.6 53.8,165.7 56.1,161.8 59.0,157.9 62.5,154.0 66.5,150.1 71.1,146.2 76.3,142.3 82.0,138.4 88.3,134.5 95.1,130.6 102.5,126.7 110.5,122.8 119.0,118.9 128.1,115.0 137.8,111.1 148.0,107.2 158.8,103.3 170.1,99.4 182.0,95.5 194.5,91.6 207.5,87.7 221.1,83.8 235.3,79.9 250.0,76.0 250.0,76.0 100.0,232.0" fill="#d97706" fill-opacity="0.14"/>
+  <!-- 分界虛線 x=2 -->
+  <line x1="100" y1="126" x2="100" y2="238" stroke="#b45309" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <!-- 兩條不同下邊界的垂直切片 -->
+  <rect x="70" y="143.2" width="10" height="73.6" fill="#d97706" fill-opacity="0.45" stroke="#b45309" stroke-width="1.2"/>
+  <rect x="170" y="97.8" width="10" height="56.2" fill="#dc2626" fill-opacity="0.35" stroke="#b91c1c" stroke-width="1.2"/>
+  <!-- 坐標軸 -->
+  <line x1="25" y1="180" x2="296" y2="180" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#s2-arr)"/>
+  <line x1="50" y1="252" x2="50" y2="42" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#s2-arr)"/>
+  <text x="301" y="184" font-size="12" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="56" y="48" font-size="12" fill="#5f6b7a" font-style="italic">y</text>
+  <text x="39" y="193" font-size="11" fill="#5f6b7a">O</text>
+  <!-- 曲線與直線 -->
+  <polyline fill="none" stroke="#1f2933" stroke-width="2" points="128.1,245.0 119.8,241.4 111.9,237.9 104.5,234.3 97.6,230.8 91.2,227.2 85.2,223.6 79.7,220.1 74.6,216.5 70.1,212.9 66.0,209.4 62.3,205.8 59.2,202.3 56.5,198.7 54.2,195.1 52.5,191.6 51.2,188.0 50.4,184.4 50.0,180.9 50.1,177.3 50.7,173.8 51.8,170.2 53.3,166.6 55.3,163.1 57.8,159.5 60.7,155.9 64.1,152.4 68.0,148.8 72.3,145.3 77.1,141.7 82.4,138.1 88.2,134.6 94.4,131.0 101.1,127.5 108.2,123.9 115.8,120.3 123.9,116.8 132.5,113.2 141.5,109.6 151.0,106.1 161.0,102.5 171.4,99.0 182.4,95.4 193.7,91.8 205.6,88.3 217.9,84.7 230.7,81.1 243.9,77.6 257.7,74.0 271.9,70.5 286.5,66.9"/>
+  <line x1="85.0" y1="247.6" x2="265.0" y2="60.4" stroke="#2f5d8a" stroke-width="2"/>
+  <circle cx="100" cy="232" r="3.5" fill="#1f2933"/><text x="108" y="242" font-size="11" fill="#1f2933">(2,−2)</text>
+  <circle cx="250" cy="76" r="3.5" fill="#1f2933"/><text x="255" y="92" font-size="11" fill="#1f2933">(8,4)</text>
+  <text x="100" y="256" font-size="11" text-anchor="middle" fill="#b45309">x=2 換下邊界!</text>
+  <text x="165" y="274" font-size="12" text-anchor="middle" fill="#5f6b7a">區 I 與區 II 下界不同，繁瑣</text>
+
+  <!-- 右圖：水平切片（一次搞定）原點 (370,180), sx=25, sy=26 -->
+  <text x="485" y="24" font-size="14" font-weight="700" text-anchor="middle" fill="#2f5d8a">做法 B：水平切（對 y 積分，一次完成！）</text>
+  <polygon points="420.0,232.0 412.8,228.1 406.1,224.2 400.0,220.3 394.5,216.4 389.5,212.5 385.1,208.6 381.3,204.7 378.0,200.8 375.3,196.9 373.1,193.0 371.5,189.1 370.5,185.2 370.0,181.3 370.1,177.4 370.8,173.5 372.0,169.6 373.8,165.7 376.1,161.8 379.0,157.9 382.5,154.0 386.5,150.1 391.1,146.2 396.3,142.3 402.0,138.4 408.3,134.5 415.1,130.6 422.5,126.7 430.5,122.8 439.0,118.9 448.1,115.0 457.8,111.1 468.0,107.2 478.8,103.3 490.1,99.4 502.0,95.5 514.5,91.6 527.5,87.7 541.1,83.8 555.3,79.9 570.0,76.0 570.0,76.0 420.0,232.0" fill="#2f5d8a" fill-opacity="0.16"/>
+  <!-- 水平切片在 y=1.5：從 x=1.125 (398.1) 到 x=5.5 (507.5) -->
+  <rect x="398.1" y="135.5" width="109.4" height="11" fill="#3c8c74" fill-opacity="0.45" stroke="#2c6b58" stroke-width="1.3"/>
+  <!-- 坐標軸 -->
+  <line x1="345" y1="180" x2="616" y2="180" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#s2-arr)"/>
+  <line x1="370" y1="252" x2="370" y2="42" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#s2-arr)"/>
+  <text x="621" y="184" font-size="12" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="376" y="48" font-size="12" fill="#5f6b7a" font-style="italic">y</text>
+  <text x="359" y="193" font-size="11" fill="#5f6b7a">O</text>
+  <!-- y 刻度 -->
+  <line x1="366" y1="76" x2="374" y2="76" stroke="#5f6b7a"/><text x="361" y="80" font-size="11" text-anchor="end" fill="#1f2933">4</text>
+  <line x1="366" y1="232" x2="374" y2="232" stroke="#5f6b7a"/><text x="361" y="236" font-size="11" text-anchor="end" fill="#1f2933">−2</text>
+  <line x1="370" y1="76" x2="570" y2="76" stroke="#5f6b7a" stroke-dasharray="3,3"/>
+  <line x1="370" y1="232" x2="420" y2="232" stroke="#5f6b7a" stroke-dasharray="3,3"/>
+  <!-- 曲線與直線 -->
+  <polyline fill="none" stroke="#1f2933" stroke-width="2" points="448.1,245.0 439.8,241.4 431.9,237.9 424.5,234.3 417.6,230.8 411.2,227.2 405.2,223.6 399.7,220.1 394.6,216.5 390.1,212.9 386.0,209.4 382.3,205.8 379.2,202.3 376.5,198.7 374.2,195.1 372.5,191.6 371.2,188.0 370.4,184.4 370.0,180.9 370.1,177.3 370.7,173.8 371.8,170.2 373.3,166.6 375.3,163.1 377.8,159.5 380.7,155.9 384.1,152.4 388.0,148.8 392.3,145.3 397.1,141.7 402.4,138.1 408.2,134.6 414.4,131.0 421.1,127.5 428.2,123.9 435.8,120.3 443.9,116.8 452.5,113.2 461.5,109.6 471.0,106.1 481.0,102.5 491.4,99.0 502.4,95.4 513.7,91.8 525.6,88.3 537.9,84.7 550.7,81.1 563.9,77.6 577.7,74.0 591.9,70.5 606.5,66.9"/>
+  <line x1="405.0" y1="247.6" x2="585.0" y2="60.4" stroke="#2f5d8a" stroke-width="2"/>
+  <circle cx="420" cy="232" r="3.5" fill="#1f2933"/><text x="428" y="242" font-size="11" fill="#1f2933">(2,−2)</text>
+  <circle cx="570" cy="76" r="3.5" fill="#1f2933"/><text x="575" y="92" font-size="11" fill="#1f2933">(8,4)</text>
+  <!-- 標註 -->
+  <text x="453" y="128" font-size="11" font-weight="700" text-anchor="middle" fill="#2c6b58">寬 = (y+4) − y²/2</text>
+  <text x="513" y="145" font-size="11" font-weight="700" fill="#2c6b58">高 Δy</text>
+  <text x="485" y="274" font-size="12" text-anchor="middle" fill="#2f5d8a">左界 x=y²/2、右界 x=y+4，全程不換邊！</text>
+</svg>
+
+<div class="box thm">
+  <span class="label">公式　水平切片法（對 $y$ 積分）與選軸心法</span>
+  <p>若曲線改寫成 $x$ 為 $y$ 的函數 $x=p(y)$ 與 $x=q(y)$，且在 $y\in[c,d]$ 上恆有 $p(y)\ge q(y)$（即 $x=p(y)$ 恆在右側、$x=q(y)$ 恆在左側），則兩曲線與水平線 $y=c$、$y=d$ 所圍面積為：</p>
+  $$A = \int_c^d \bigl[p(y)-q(y)\bigr]\,dy = \int_c^d (\text{右函數}-\text{左函數})\,dy.$$
+  <p><strong>該對 $x$ 積分還是對 $y$ 積分？</strong>先畫草圖，心裡用鉛筆「直直掃過去」再「橫橫掃過去」：哪一個方向能讓<strong>兩端碰到的邊界函數從頭到尾不換人、且不需要開根號</strong>，就選那個方向！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（基本：開口向右的拋物線與直線——右減左）</span>
+  求拋物線 $y^2=2x$ 與直線 $y=x-4$ 所圍成區域的面積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>看到 $y^2=2x$ 這種「$x$ 是一次、$y$ 是二次」的方程式，立刻把兩條線都整理成「$x=$（$y$ 的多項式）」，走水平切片（對 $y$ 積分）！<br>
+    ① <strong>改寫為 $x$ 關於 $y$ 的函數</strong>：拋物線為 $x=\dfrac{1}{2}y^2$；直線為 $x=y+4$。<br>
+    ② <strong>找交點的 $y$ 坐標</strong>（作為積分上下限）：
+    $$\frac{1}{2}y^2 = y+4 \implies y^2-2y-8=0 \implies (y-4)(y+2)=0 \implies y=-2\ \text{或}\ y=4.$$
+    （對應交點為 $(2,-2)$ 與 $(8,4)$。）<br>
+    ③ <strong>判斷左右</strong>：在 $(-2,4)$ 中取 $y=0$，直線得 $x=4$，拋物線得 $x=0$，故直線在右、拋物線在左。<br>
+    ④ <strong>對 $y$ 積分（「右函數減左函數」）</strong>：
+    $$\begin{aligned}
+    A &= \int_{-2}^{4}\left[(y+4)-\frac{1}{2}y^2\right]\,dy = \left[\frac{y^2}{2}+4y-\frac{y^3}{6}\right]_{-2}^{4} \\
+    &= \left(8+16-\frac{32}{3}\right) - \left(2-8+\frac{4}{3}\right) = \frac{40}{3} - \left(-\frac{14}{3}\right) = \frac{54}{3} = 18.
+    \end{aligned}$$
+    （以 $\dfrac{1}{6}$ 公式驗算：變數換成 $y$ 一樣適用！$x$ 差函數的首項係數為 $-\dfrac{1}{2}$，故 $A=\dfrac{1/2}{6}\bigl(4-(-2)\bigr)^3=\dfrac{1}{12}\cdot 216=18$ ✔）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（進階：三邊界區域——比較「對 $y$ 一氣呵成」與「對 $x$ 拆兩段」）</span>
+  求曲線 $y=\sqrt{x}$、直線 $y=6-x$ 與 $x$ 軸在第一象限所圍成區域的面積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>這塊區域有三條邊界（下方是 $x$ 軸，左上曲線 $y=\sqrt{x}$，右上直線 $y=6-x$）。先求出三個頂點，再比較兩種切片法的優劣！<br>
+    ① <strong>求三個頂點</strong>：
+    <ul>
+      <li>$y=\sqrt{x}$ 與 $x$ 軸交於 $(0,0)$；</li>
+      <li>$y=6-x$ 與 $x$ 軸交於 $(6,0)$；</li>
+      <li>$y=\sqrt{x}$ 與 $y=6-x$ 聯立：$\sqrt{x}=6-x$（須滿足 $6-x\ge 0$），兩邊平方得
+        $$x = 36-12x+x^2 \implies x^2-13x+36=0 \implies (x-4)(x-9)=0.$$
+        檢查：$x=9$ 時 $6-9=-3\ne\sqrt{9}$（增根捨去）；$x=4$ 時 $y=2$，故交點為 $(4,2)$。</li>
+    </ul>
+    ② <strong>方法一（水平切片，對 $y$ 積分——推薦！）</strong><br>
+    觀察 $y$ 從 $0$ 變到 $2$：每條水平切片的右端都是直線 $x=6-y$，左端都是拋物線 $x=y^2$，全程不換邊界！
+    $$A = \int_0^2 \bigl[(6-y)-y^2\bigr]\,dy = \left[6y-\frac{y^2}{2}-\frac{y^3}{3}\right]_0^2 = 12 - 2 - \frac{8}{3} = \frac{22}{3}.$$
+    ③ <strong>方法二（垂直切片，對 $x$ 積分——驗算！）</strong><br>
+    若對 $x$ 積分，須在頂點 $x=4$ 處拆成「$[0,4]$ 曲線下方」與「$[4,6]$ 直角三角形」兩塊：
+    $$A = \int_0^4 \sqrt{x}\,dx + \int_4^6 (6-x)\,dx = \left[\frac{2}{3}x^{3/2}\right]_0^4 + \frac{1}{2}(2)(2) = \frac{16}{3} + 2 = \frac{22}{3}.$$
+    兩種方法得出完全相同的答案 $\dfrac{22}{3}$，而且水平切片法直接把兩塊合成一個清爽的多項式積分！
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（面積計算篇）</span>
+  <ul>
+    <li><strong>兩曲線在區間內交叉卻忘記分段。</strong>例如例題 2 若直接算 $\displaystyle\int_{-2}^{2}(x^3-4x)\,dx$ 會得到 $0$！<strong>正確做法：</strong>一定要先解 $f(x)=g(x)$ 找出區間內全部交點，再逐段判斷上下，確保每一段都算成正值。</li>
+    <li><strong>誤把「對 $y$ 積分」的上下限填成 $x$ 坐標！</strong>在例題 4 中交點是 $(2,-2)$ 與 $(8,4)$，對 $y$ 積分時，上下限必須看交點的 <strong>$y$ 坐標</strong>（$-2$ 到 $4$），絕對不是 $2$ 到 $8$！</li>
+    <li><strong>盲目套用 $\dfrac{|a|}{6}(\beta-\alpha)^3$ 公式。</strong>此公式只在「被積函數是二次式，且積分上下限剛好就是它的兩實根」時才成立。像例題 5 中區間只到 $y=0$ 與 $y=2$（並非 $6-y-y^2=0$ 的兩根 $-3$ 與 $2$），就<strong>不能</strong>套用 $\dfrac{1}{6}$ 公式！</li>
+    <li><strong>解根號方程式忘記驗根。</strong>像例題 5 解 $\sqrt{x}=6-x$ 平方後跑出 $x=9$，若沒代回原式檢查 $6-x\ge 0$，就會抓錯交點。</li>
+  </ul>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、由截面面積求立體體積（切片法）</h2>
+
+<p>學會了把平面區域切成無窮多條「細長紙條」求面積之後，我們把同樣的魔法直接升級到三維空間！</p>
+
+<p>想像桌上有一條形狀不規則的吐司麵包（或者一疊上下大小漸變的硬幣堆）。我們沿著 $x$ 軸從 $x=a$ 到 $x=b$，用垂直於 $x$ 軸的切面把這個立體切成 $n$ 片極薄的切片，每片厚度都是 $\Delta x_k$。只要切片夠薄，第 $k$ 片近似於一個底面積為 $A(c_k)$、高（厚度）為 $\Delta x_k$ 的柱體，它的體積約為</p>
+$$\Delta V_k \approx A(c_k)\,\Delta x_k.$$
+<p>把全部 $n$ 片的體積加總得到黎曼和 $\displaystyle\sum_{k=1}^{n} A(c_k)\,\Delta x_k$，當切片越切越薄（$\max\Delta x_k\to 0$）時，這個總和的極限就是立體的精確體積！這在幾何上也呼應了著名的<strong>卡瓦列里原理（祖暅原理）</strong>：只要兩個立體在每個高度上的截面面積 $A(x)$ 都完全相等，它們的體積就必然相等。</p>
+
+<div class="box def">
+  <span class="label">公式　切片法求立體體積（截面面積積分）</span>
+  <p>設一個立體介於垂直於 $x$ 軸的兩平面 $x=a$ 與 $x=b$（$a \lt  b$）之間。若通過坐標 $x$ 且垂直於 $x$ 軸的平面截此立體所得的<strong>截面面積</strong>為連續函數 $A(x)$，則此立體的體積為：</p>
+  $$V = \int_a^b A(x)\,dx.$$
+  <p>同理，若以垂直於 $y$ 軸的平面在 $y\in[c,d]$ 處切割，截面面積為 $A(y)$，則體積為 $V = \displaystyle\int_c^d A(y)\,dy$。</p>
+</div>
+
+<p>這個公式威力有多大？我們立刻用它來解開國中時期留下的一個千古懸念：<strong>為什麼所有角錐與圓錐的體積，都剛剛好是同底同高柱體的 $\dfrac{1}{3}$？</strong></p>
+
+<svg width="620" height="265" viewBox="0 0 620 265" role="img" aria-label="正四角錐切片法推導 V=Bh/3 示意圖：左圖顯示距頂點距離 x 處厚 Δx 的相似水平截面，右圖側視相似三角形說明邊長比為 x/h、面積比為 (x/h)²">
+  <defs>
+    <marker id="s3-arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <!-- 左圖：立體四角錐與薄片 -->
+  <text x="180" y="20" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2933">立體切片（距頂點深 x 處）</text>
+  <!-- 底面 -->
+  <polygon points="88.0,242.0 232.0,242.0 272.0,206.0 128.0,206.0" fill="#2f5d8a" fill-opacity="0.12" stroke="#1f2933" stroke-width="1.6"/>
+  <!-- 背面隱蔽稜線 -->
+  <line x1="180" y1="32" x2="128" y2="206" stroke="#5f6b7a" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="128" y1="206" x2="272" y2="206" stroke="#5f6b7a" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <!-- 中心高度軸 -->
+  <line x1="180" y1="32" x2="180" y2="224" stroke="#5f6b7a" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <!-- 薄片立體側面（前與右） -->
+  <polygon points="134.0,137.0 206.0,137.0 209.6,151.7 127.6,151.7" fill="#d97706" fill-opacity="0.42" stroke="#b45309" stroke-width="1.2"/>
+  <polygon points="206.0,137.0 226.0,119.0 232.4,131.2 209.6,151.7" fill="#d97706" fill-opacity="0.58" stroke="#b45309" stroke-width="1.2"/>
+  <!-- 薄片頂面 A(x) -->
+  <polygon points="134.0,137.0 206.0,137.0 226.0,119.0 154.0,119.0" fill="#f59e0b" fill-opacity="0.35" stroke="#b45309" stroke-width="1.6"/>
+  <!-- 可見稜線 -->
+  <line x1="180" y1="32" x2="88" y2="242" stroke="#1f2933" stroke-width="1.8"/>
+  <line x1="180" y1="32" x2="232" y2="242" stroke="#1f2933" stroke-width="1.8"/>
+  <line x1="180" y1="32" x2="272" y2="206" stroke="#1f2933" stroke-width="1.8"/>
+  <circle cx="180" cy="32" r="3.5" fill="#1f2933"/>
+  <!-- 左側高度標尺 x 與 h -->
+  <line x1="56" y1="32" x2="56" y2="240" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#s3-arr)"/>
+  <line x1="50" y1="32" x2="62" y2="32" stroke="#5f6b7a"/>
+  <line x1="50" y1="137" x2="62" y2="137" stroke="#b45309"/>
+  <line x1="50" y1="224" x2="62" y2="224" stroke="#5f6b7a"/>
+  <text x="45" y="36" font-size="12" text-anchor="end" fill="#1f2933">0</text>
+  <text x="45" y="141" font-size="12" font-weight="700" text-anchor="end" fill="#b45309">x</text>
+  <text x="45" y="228" font-size="12" text-anchor="end" fill="#1f2933">h</text>
+  <text x="56" y="256" font-size="12" text-anchor="middle" fill="#5f6b7a" font-style="italic">x 軸</text>
+  <!-- 標註 -->
+  <text x="242" y="138" font-size="12" font-weight="700" fill="#b45309">厚 Δx</text>
+  <text x="176" y="132" font-size="12" font-weight="700" text-anchor="middle" fill="#92400e">A(x)</text>
+  <text x="180" y="228" font-size="13" font-weight="700" text-anchor="middle" fill="#2f5d8a">底面積 B</text>
+
+  <!-- 右圖：側視相似三角形 -->
+  <text x="470" y="20" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2933">側視相似三角形</text>
+  <polygon points="470,42 395,234 545,234" fill="#2f5d8a" fill-opacity="0.09" stroke="#1f2933" stroke-width="1.8"/>
+  <line x1="470" y1="42" x2="470" y2="234" stroke="#5f6b7a" stroke-dasharray="4,3"/>
+  <line x1="432.5" y1="138" x2="507.5" y2="138" stroke="#b45309" stroke-width="2.6"/>
+  <circle cx="470" cy="42" r="3" fill="#1f2933"/>
+  <text x="480" y="96" font-size="12" font-weight="700" fill="#b45309">高 x</text>
+  <text x="568" y="142" font-size="12" fill="#5f6b7a">總高 h</text>
+  <line x1="560" y1="42" x2="560" y2="234" stroke="#5f6b7a" stroke-width="1"/>
+  <line x1="555" y1="42" x2="565" y2="42" stroke="#5f6b7a"/>
+  <line x1="555" y1="234" x2="565" y2="234" stroke="#5f6b7a"/>
+  <text x="470" y="156" font-size="12" font-weight="700" text-anchor="middle" fill="#b45309">截面寬 ∝ x/h</text>
+  <text x="470" y="253" font-size="12" font-weight="700" text-anchor="middle" fill="#2f5d8a">面積比 A(x)/B = (x/h)²</text>
+</svg>
+
+<div class="box why">
+  <span class="label">推導　為什麼任何角錐與圓錐的體積都恰好是 $\dfrac{1}{3}Bh$？</span>
+  <p>設有一個高為 $h$、底面積為 $B$ 的錐體（不論底面是三角形、正方形、任意多邊形還是圓形，甚至歪斜的斜錐都一樣！）。</p>
+  <p>建立垂直於底面的高度坐標 $x$，令頂點在 $x=0$、底面在 $x=h$。在距頂點距離為 $x$ 處平行於底面切一刀，由空間中的<strong>相似形性質</strong>可知：</p>
+  <ul>
+    <li>截面與底面相似，且線性邊長比例恰好等於高度比 $\dfrac{x}{h}$；</li>
+    <li>相似圖形的「<strong>面積比＝對應邊長比的平方</strong>」，因此截面面積為
+      $$A(x) = B\left(\frac{x}{h}\right)^2 = \frac{B}{h^2}x^2.$$
+    </li>
+  </ul>
+  <p>現在套用切片法體積公式，把 $x=0$ 到 $x=h$ 的所有薄片累加起來：</p>
+  $$V = \int_0^h A(x)\,dx = \int_0^h \frac{B}{h^2}x^2\,dx = \frac{B}{h^2}\left[\frac{x^3}{3}\right]_0^h = \frac{B}{h^2}\cdot\frac{h^3}{3} = \frac{1}{3}Bh.$$
+  <p>那個神秘的 $\dfrac{1}{3}$，竟然就是 $\displaystyle\int x^2\,dx = \frac{x^3}{3}$ 帶來的！而且這套證明完全不依賴底面形狀——只要底面積是 $B$、高是 $h$，無論正三角錐、四角錐還是圓錐（$B=\pi r^2 \implies V=\dfrac{1}{3}\pi r^2 h$），體積永遠是 $\dfrac{1}{3}Bh$！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（基本：已知底面與截面形狀求立體體積）</span>
+  有一立體，其底面為坐標平面上由圓 $x^2+y^2=9$ 所圍成的圓盤。若以垂直於 $x$ 軸的平面去截此立體，試分別在下列兩種截面形狀下求此立體的體積（每一截面的底邊皆為圓盤上垂直於 $x$ 軸的弦）：
+  <br>(1) 每一個截面都是<strong>正方形</strong>；
+  <br>(2) 每一個截面都是<strong>正三角形</strong>。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>這類題目最關鍵的兩步是——<strong>① 在位置 $x$ 處寫出底面弦長 $s(x)$；② 把 $s(x)$ 代入該幾何圖形的面積公式寫出 $A(x)$</strong>，接著直接積分！<br>
+    ① <strong>寫出位置 $x$ 處的弦長 $s(x)$</strong>：<br>
+    圓 $x^2+y^2=9$ 的半徑為 $3$，故 $x$ 的範圍為 $[-3,3]$。對任意 $x\in[-3,3]$，圓的上半圓為 $y=\sqrt{9-x^2}$、下半圓為 $y=-\sqrt{9-x^2}$，因此垂直於 $x$ 軸的弦長為：
+    $$s(x) = \sqrt{9-x^2} - \left(-\sqrt{9-x^2}\right) = 2\sqrt{9-x^2}.$$
+    ② <strong>(1) 截面為正方形</strong>：邊長 $s(x)$ 的正方形面積為
+    $$A(x) = \bigl[s(x)\bigr]^2 = \left(2\sqrt{9-x^2}\right)^2 = 4(9-x^2).$$
+    （注意 $A(x)$ 是偶函數，利用 $[-3,3]$ 的對稱性可少算一半！）
+    $$V_1 = \int_{-3}^{3} 4(9-x^2)\,dx = 8\int_0^3 (9-x^2)\,dx = 8\left[9x-\frac{x^3}{3}\right]_0^3 = 8(27-9) = 144.$$
+    ③ <strong>(2) 截面為正三角形</strong>：邊長 $s(x)$ 的正三角形面積為 $\dfrac{\sqrt{3}}{4}\bigl[s(x)\bigr]^2$：
+    $$A(x) = \frac{\sqrt{3}}{4}\cdot 4(9-x^2) = \sqrt{3}(9-x^2).$$
+    因此體積為：
+    $$V_2 = \int_{-3}^{3}\sqrt{3}(9-x^2)\,dx = 2\sqrt{3}\int_0^3(9-x^2)\,dx = 2\sqrt{3}(27-9) = 36\sqrt{3}.$$
+    （速檢：$V_2/V_1 = \dfrac{36\sqrt{3}}{144} = \dfrac{\sqrt{3}}{4}$，剛好就是同邊長正三角形與正方形的面積比 ✔）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（進階：正四角錐台的截面函數與體積計算）</span>
+  一個正四角錐台（把金字塔的頂部平行底面切平後留下的立體），上底為邊長 $2$ 的正方形，下底為邊長 $6$ 的正方形，錐台的高為 $6$。試以距上底的深度 $x$（$0\le x\le 6$）為變數，寫出截面面積 $A(x)$，並用定積分求此錐台的體積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>因為錐台的側面都是平直的斜平面，隨著深度 $x$ 從 $0$ 均勻增加到 $6$，正方形截面的<strong>邊長 $s(x)$ 是 $x$ 的一次函數</strong>（線性變化）！先寫出一次函數 $s(x)$，平方就是面積 $A(x)$！<br>
+    ① <strong>建立邊長函數 $s(x)$</strong>：當 $x=0$ 時 $s(0)=2$；當 $x=6$ 時 $s(6)=6$。每下降 $1$ 單位高度，邊長均勻增加 $\dfrac{6-2}{6}=\dfrac{2}{3}$，故
+    $$s(x) = 2 + \frac{2}{3}x\qquad (0\le x\le 6).$$
+    ② <strong>寫出截面面積 $A(x)$</strong>：
+    $$A(x) = \bigl[s(x)\bigr]^2 = \left(2+\frac{2}{3}x\right)^2.$$
+    ③ <strong>計算定積分</strong>（套用上一課學過的一次線性代換，令 $u=2+\dfrac{2}{3}x$，則 $du=\dfrac{2}{3}\,dx\implies dx=\dfrac{3}{2}\,du$；$x=0\Rightarrow u=2$，$x=6\Rightarrow u=6$）：
+    $$V = \int_0^6 \left(2+\frac{2}{3}x\right)^2\,dx = \frac{3}{2}\int_2^6 u^2\,du = \frac{3}{2}\left[\frac{u^3}{3}\right]_2^6 = \frac{1}{2}(216-8) = \frac{208}{2} = 104.$$
+    <strong>補充（錐台萬用公式）：</strong>用同樣方法可推出，凡上底面積 $B_1$、下底面積 $B_2$、高 $h$ 的任何錐台（角錐台或圓錐台），體積皆為 $V = \dfrac{h}{3}\bigl(B_1+\sqrt{B_1B_2}+B_2\bigr)$。代入本題 $B_1=4$、$B_2=36$、$h=6$ 得 $\dfrac{6}{3}(4+12+36)=2\times 52=104$ ✔！
+  </div></details>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、旋轉體的體積：圓盤法與墊圈法</h2>
+
+<p>在上一節我們學到：只要寫得出截面面積 $A(x)$，立體體積就是 $V=\displaystyle\int_a^b A(x)\,dx$。現在來看工程、建築與數學中最常見的一類立體——<strong>旋轉體（Solid of Revolution）</strong>：將平面上一塊區域繞著一條直線（稱為<strong>旋轉軸</strong>）旋轉 $360^\circ$ 所掃出來的立體，例如花瓶、碗、圓錐、球體與輪胎。</p>
+
+<p>為什麼旋轉體特別好算？因為只要垂直於旋轉軸切一刀，截面永遠是我們最熟悉的兩種圖形之一：</p>
+<ul>
+  <li><strong>實心圓盤（Disk）</strong>：當區域緊貼旋轉軸時，每一片薄片都是一個半徑為 $R(x)$ 的小圓盤，截面面積就是 $A(x)=\pi\bigl[R(x)\bigr]^2$。</li>
+  <li><strong>中空墊圈（Washer）</strong>：當區域由兩條曲線圍成、與旋轉軸之間留有空隙時，切出來的薄片中間有一個洞，形狀像五金行買的金屬墊圈（大圓挖掉小圓），截面面積為 $A(x)=\pi\bigl[R(x)\bigr]^2-\pi\bigl[r(x)\bigr]^2=\pi\Bigl(\bigl[R(x)\bigr]^2-\bigl[r(x)\bigr]^2\Bigr)$。</li>
+</ul>
+
+<svg width="640" height="285" viewBox="0 0 640 285" role="img" aria-label="旋轉體體積圓盤法與墊圈法對照圖：左圖為 y=√x 繞 x 軸旋轉形成實心拋物面與圓盤切片，右圖為 y=x 與 y=x² 繞 x 軸旋轉形成中空旋轉體與墊圈切片">
+  <defs>
+    <marker id="s4-arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <!-- 中央分隔線 -->
+  <line x1="320" y1="16" x2="320" y2="270" stroke="#e4e1d8" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+  <!-- 左圖：圓盤法 y=sqrt(x) on [0,4], origin (45,145), sx=55, sy=45 -->
+  <text x="160" y="24" font-size="14" font-weight="700" text-anchor="middle" fill="#2f5d8a">圓盤法（實心截面：A = πR²）</text>
+  <!-- 拋物面輪廓 -->
+  <polyline fill="none" stroke="#2f5d8a" stroke-width="2.2" points="45.0,145.0 50.5,130.8 56.0,124.9 61.5,120.4 67.0,116.5 72.5,113.2 78.0,110.1 83.5,107.4 89.0,104.8 94.5,102.3 100.0,100.0 105.5,97.8 111.0,95.7 116.5,93.7 122.0,91.8 127.5,89.9 133.0,88.1 138.5,86.3 144.0,84.6 149.5,83.0 155.0,81.4 160.5,79.8 166.0,78.3 171.5,76.8 177.0,75.3 182.5,73.8 188.0,72.4 193.5,71.1 199.0,69.7 204.5,68.4 210.0,67.1 215.5,65.8 221.0,64.5 226.5,63.3 232.0,62.0 237.5,60.8 243.0,59.6 248.5,58.4 254.0,57.3 259.5,56.1 265.0,55.0"/>
+  <polyline fill="none" stroke="#2f5d8a" stroke-width="1.6" stroke-dasharray="4,3" points="45.0,145.0 50.5,159.2 56.0,165.1 61.5,169.6 67.0,173.5 72.5,176.8 78.0,179.9 83.5,182.6 89.0,185.2 94.5,187.7 100.0,190.0 105.5,192.2 111.0,194.3 116.5,196.3 122.0,198.2 127.5,200.1 133.0,201.9 138.5,203.7 144.0,205.4 149.5,207.0 155.0,208.6 160.5,210.2 166.0,211.7 171.5,213.2 177.0,214.7 182.5,216.2 188.0,217.6 193.5,218.9 199.0,220.3 204.5,221.6 210.0,222.9 215.5,224.2 221.0,225.5 226.5,226.7 232.0,228.0 237.5,229.2 243.0,230.4 248.5,231.6 254.0,232.7 259.5,233.9 265.0,235.0"/>
+  <!-- 右端封口橢圓 -->
+  <ellipse cx="265" cy="145" rx="18" ry="90" fill="#2f5d8a" fill-opacity="0.08" stroke="#2f5d8a" stroke-width="1.6"/>
+  <!-- x=2 處的薄圓盤（cx=155, ry=63.6） -->
+  <ellipse cx="163" cy="145" rx="14" ry="63.6" fill="#d97706" fill-opacity="0.28" stroke="#b45309" stroke-width="1.4"/>
+  <ellipse cx="155" cy="145" rx="14" ry="63.6" fill="#f59e0b" fill-opacity="0.34" stroke="#b45309" stroke-width="1.6"/>
+  <!-- 坐標軸 -->
+  <line x1="20" y1="145" x2="302" y2="145" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#s4-arr)"/>
+  <line x1="45" y1="246" x2="45" y2="42" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#s4-arr)"/>
+  <text x="307" y="149" font-size="12" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="51" y="48" font-size="12" fill="#5f6b7a" font-style="italic">y</text>
+  <!-- 半徑線與標註 -->
+  <line x1="155" y1="145" x2="155" y2="81.4" stroke="#b45309" stroke-width="2.2"/>
+  <circle cx="155" cy="145" r="2.8" fill="#b45309"/>
+  <text x="159" y="114" font-size="12" font-weight="700" fill="#92400e">R = f(x)</text>
+  <text x="159" y="226" font-size="11" font-weight="700" text-anchor="middle" fill="#b45309">厚 Δx</text>
+  <text x="205" y="61" font-size="12" font-weight="700" fill="#2f5d8a">y = √x</text>
+  <text x="265" y="254" font-size="11" text-anchor="middle" fill="#5f6b7a">x = 4</text>
+  <text x="160" y="274" font-size="12" text-anchor="middle" fill="#1f2933">體積微元 dV = π[f(x)]² dx</text>
+
+  <!-- 右圖：墊圈法 y=x 與 y=x² on [0,1], origin (370,145), sx=210, sy=90 -->
+  <text x="485" y="24" font-size="14" font-weight="700" text-anchor="middle" fill="#3c8c74">墊圈法（中空截面：A = π(R² − r²)）</text>
+  <!-- 外錐輪廓 y = ±x -->
+  <line x1="370" y1="145" x2="580" y2="55" stroke="#2f5d8a" stroke-width="2.1"/>
+  <line x1="370" y1="145" x2="580" y2="235" stroke="#2f5d8a" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <!-- 內凹拋物面輪廓 y = ±x² -->
+  <polyline fill="none" stroke="#c2410c" stroke-width="2.1" points="370.0,145.0 377.0,144.9 384.0,144.6 391.0,144.1 398.0,143.4 405.0,142.5 412.0,141.4 419.0,140.1 426.0,138.6 433.0,136.9 440.0,135.0 447.0,132.9 454.0,130.6 461.0,128.1 468.0,125.4 475.0,122.5 482.0,119.4 489.0,116.1 496.0,112.6 503.0,108.9 510.0,105.0 517.0,100.9 524.0,96.6 531.0,92.1 538.0,87.4 545.0,82.5 552.0,77.4 559.0,72.1 566.0,66.6 573.0,60.9 580.0,55.0"/>
+  <polyline fill="none" stroke="#c2410c" stroke-width="1.4" stroke-dasharray="4,3" points="370.0,145.0 377.0,145.1 384.0,145.4 391.0,145.9 398.0,146.6 405.0,147.5 412.0,148.6 419.0,149.9 426.0,151.4 433.0,153.1 440.0,155.0 447.0,157.1 454.0,159.4 461.0,161.9 468.0,164.6 475.0,167.5 482.0,170.6 489.0,173.9 496.0,177.4 503.0,181.1 510.0,185.0 517.0,189.1 524.0,193.4 531.0,197.9 538.0,202.6 545.0,207.5 552.0,212.6 559.0,217.9 566.0,223.4 573.0,229.1 580.0,235.0"/>
+  <!-- 右端封口橢圓 -->
+  <ellipse cx="580" cy="145" rx="18" ry="90" fill="none" stroke="#2f5d8a" stroke-width="1.5"/>
+  <!-- x=0.6 處的墊圈（cx=496, 外 ry=54, 內 ry=32.4） -->
+  <ellipse cx="496" cy="145" rx="13" ry="54" fill="#3c8c74" fill-opacity="0.38" stroke="#2c6b58" stroke-width="1.6"/>
+  <ellipse cx="496" cy="145" rx="8" ry="32.4" fill="#fdfcf8" stroke="#c2410c" stroke-width="1.5"/>
+  <!-- 坐標軸 -->
+  <line x1="345" y1="145" x2="622" y2="145" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#s4-arr)"/>
+  <line x1="370" y1="246" x2="370" y2="42" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#s4-arr)"/>
+  <text x="627" y="149" font-size="12" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="376" y="48" font-size="12" fill="#5f6b7a" font-style="italic">y</text>
+  <!-- 外半徑 R 與內半徑 r 標註 -->
+  <line x1="496" y1="145" x2="496" y2="91" stroke="#2f5d8a" stroke-width="2.2"/>
+  <line x1="493" y1="145" x2="493" y2="112.6" stroke="#c2410c" stroke-width="2.2"/>
+  <text x="486" y="131" font-size="11" font-weight="700" text-anchor="end" fill="#c2410c">r</text>
+  <text x="502" y="102" font-size="11" font-weight="700" fill="#2f5d8a">R</text>
+  <text x="456" y="88" font-size="12" font-weight="700" fill="#2f5d8a">y = x</text>
+  <text x="530" y="114" font-size="12" font-weight="700" fill="#c2410c">y = x²</text>
+  <text x="580" y="254" font-size="11" text-anchor="middle" fill="#5f6b7a">x = 1</text>
+  <text x="485" y="274" font-size="12" text-anchor="middle" fill="#1f2933">體積微元 dV = π(R² − r²) dx</text>
+</svg>
+
+<div class="box thm">
+  <span class="label">公式　旋轉體體積（圓盤法與墊圈法）</span>
+  <ol>
+    <li><strong>繞 $x$ 軸旋轉（對 $x$ 積分）</strong>：
+      <ul>
+        <li><strong>圓盤法</strong>：曲線 $y=f(x)$、$x$ 軸與 $x=a, b$ 所圍區域繞 $x$ 軸旋轉，體積為
+          $$V = \pi\int_a^b \bigl[f(x)\bigr]^2\,dx.$$
+        </li>
+        <li><strong>墊圈法</strong>：在 $[a,b]$ 上滿足 $f(x)\ge g(x)\ge 0$ 的兩曲線所圍區域繞 $x$ 軸旋轉，外半徑 $R(x)=f(x)$、內半徑 $r(x)=g(x)$，體積為
+          $$V = \pi\int_a^b \Bigl(\bigl[R(x)\bigr]^2 - \bigl[r(x)\bigr]^2\Bigr)\,dx.$$
+        </li>
+      </ul>
+    </li>
+    <li><strong>繞 $y$ 軸旋轉（對 $y$ 積分）</strong>：將曲線改寫為 $x$ 關於 $y$ 的函數，在 $y\in[c,d]$ 上找出外半徑 $R(y)$ 與內半徑 $r(y)$，體積為
+      $$V = \pi\int_c^d \Bigl(\bigl[R(y)\bigr]^2 - \bigl[r(y)\bigr]^2\Bigr)\,dy.$$
+    </li>
+    <li><strong>繞水平線 $y=k$ 或鉛直線 $x=k$ 旋轉（萬用口訣）</strong>：不要死背符號加減！永遠先畫出旋轉軸與區域，從旋轉軸往區域畫一條垂直線段，量出<strong>「離軸較遠的距離＝外半徑 $R$」</strong>與<strong>「離軸較近的距離＝內半徑 $r$」</strong>，再直接代進 $\pi\displaystyle\int (R^2-r^2)$！</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">推導　球體體積公式 $V=\dfrac{4}{3}\pi r^3$，以及為何墊圈面積不是 $\pi(R-r)^2$？</span>
+  <p><strong>1. 親手證明球體體積公式：</strong>將圓心在原點、半徑為 $r$ 的上半圓 $y=\sqrt{r^2-x^2}$（$x\in[-r,r]$）繞 $x$ 軸旋轉一圈，就得到半徑為 $r$ 的實心球體！套用圓盤法與偶函數對稱性：</p>
+  $$\begin{aligned}
+  V &= \pi\int_{-r}^{r}\left(\sqrt{r^2-x^2}\right)^2\,dx = \pi\int_{-r}^{r}(r^2-x^2)\,dx \\
+  &= 2\pi\int_0^r (r^2-x^2)\,dx = 2\pi\left[r^2 x - \frac{x^3}{3}\right]_0^r = 2\pi\left(r^3 - \frac{r^3}{3}\right) = \frac{4}{3}\pi r^3.
+  \end{aligned}$$
+  <p>從前只能死背的 $\dfrac{4}{3}\pi r^3$，短短兩行就水落石出！</p>
+  <p><strong>2. 為什麼墊圈法是 $\pi(R^2-r^2)$，千萬不能寫成 $\pi(R-r)^2$？</strong><br>
+  幾何上，中空圓環是「半徑 $R$ 的大圓面積 $\pi R^2$」減掉「半徑 $r$ 的小圓面積 $\pi r^2$」，也就是 $\pi(R^2-r^2)$；反觀 $\pi(R-r)^2$ 只是把線段厚度 $R-r$ 當成半徑去繞出來的一個小圓盤，完全丟掉了「離旋轉軸越遠、繞一圈走過的圓周越長」的效應！舉例來說，$R=5, r=4$ 時，真墊圈面積是 $\pi(25-16)=9\pi$，而誤寫的 $\pi(5-4)^2$ 只剩 $1\pi$，整整差了 $9$ 倍！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（基本：圓盤法——繞 $x$ 軸與繞 $y$ 軸實戰）</span>
+  求下列各旋轉體的體積：
+  <br>(1) 將曲線 $y=\sqrt{x}$、$x$ 軸與直線 $x=4$ 所圍區域繞 $x$ 軸旋轉一圈；
+  <br>(2) 將拋物線 $y=x^2$（$x\ge 0$）、$y$ 軸與直線 $y=4$ 所圍區域繞 $y$ 軸旋轉一圈。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>圓盤法的關鍵是<strong>「繞哪一條軸旋轉，就對哪一個變數積分」</strong>！繞 $x$ 軸 $\to$ 寫成 $y=f(x)$ 對 $x$ 積分；繞 $y$ 軸 $\to$ 改寫成 $x=g(y)$ 對 $y$ 積分！<br>
+    <strong>(1) 繞 $x$ 軸</strong>：區域緊貼 $x$ 軸，$x\in[0,4]$，圓盤半徑 $R(x)=\sqrt{x}$。
+    $$V_1 = \pi\int_0^4 \bigl(\sqrt{x}\bigr)^2\,dx = \pi\int_0^4 x\,dx = \pi\left[\frac{x^2}{2}\right]_0^4 = \pi\cdot 8 = 8\pi.$$
+    <strong>(2) 繞 $y$ 軸</strong>：因為要繞 $y$ 軸旋轉，把 $y=x^2$（$x\ge 0$）改寫為 $x=\sqrt{y}$。區域緊貼 $y$ 軸，$y$ 的範圍從 $0$ 到 $4$，水平圓盤半徑 $R(y)=\sqrt{y}$。
+    $$V_2 = \pi\int_0^4 \bigl(\sqrt{y}\bigr)^2\,dy = \pi\int_0^4 y\,dy = \pi\left[\frac{y^2}{2}\right]_0^4 = 8\pi.$$
+    <strong>幾何呼應：</strong>為什麼兩題體積竟然一模一樣？因為 $y=x^2$（$x\ge 0$）與 $y=\sqrt{x}$ 剛好互為反函數（關於直線 $y=x$ 對稱），一個橫躺、一個直立，轉出來的其實是兩個完全全等的拋物面碗！
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（進階：墊圈法——同一區域分別繞 $x$ 軸與繞 $y$ 軸旋轉）</span>
+  設區域 $R$ 由曲線 $y=x^2$ 與直線 $y=x$ 所圍成。試求：
+  <br>(1) 將 $R$ 繞 $x$ 軸旋轉一圈所得旋轉體的體積；
+  <br>(2) 將 $R$ 繞 $y$ 軸旋轉一圈所得旋轉體的體積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先找兩曲線交點確定區域範圍。繞 $x$ 軸時垂直切片形成垂直墊圈（對 $x$ 積分）；繞 $y$ 軸時水平切片形成水平墊圈（改對 $y$ 積分），並特別注意「誰離旋轉軸比較遠」會因為換了軸而顛倒！<br>
+    先解交點：$x^2=x \implies x(x-1)=0 \implies x=0, 1$，交點為 $(0,0)$ 與 $(1,1)$。<br>
+    <strong>(1) 繞 $x$ 軸旋轉（對 $x$ 積分，$x\in[0,1]$）</strong>：<br>
+    在 $[0,1]$ 上 $x\ge x^2\ge 0$，所以直線 $y=x$ 離 $x$ 軸較遠（外半徑 $R(x)=x$），拋物線 $y=x^2$ 離 $x$ 軸較近（內半徑 $r(x)=x^2$）：
+    $$\begin{aligned}
+    V_x &= \pi\int_0^1 \Bigl(x^2 - (x^2)^2\Bigr)\,dx = \pi\int_0^1 (x^2-x^4)\,dx \\
+    &= \pi\left[\frac{x^3}{3}-\frac{x^5}{5}\right]_0^1 = \pi\left(\frac{1}{3}-\frac{1}{5}\right) = \frac{2\pi}{15}.
+    \end{aligned}$$
+    <strong>(2) 繞 $y$ 軸旋轉（對 $y$ 積分，$y\in[0,1]$）</strong>：<br>
+    把兩曲線改寫為 $x$ 關於 $y$ 的函數：拋物線為 $x=\sqrt{y}$，直線為 $x=y$。在 $[0,1]$ 上 $\sqrt{y}\ge y\ge 0$，所以此時反而是<strong>拋物線 $x=\sqrt{y}$ 離 $y$ 軸較遠</strong>（外半徑 $R(y)=\sqrt{y}$），直線 $x=y$ 較近（內半徑 $r(y)=y$）：
+    $$\begin{aligned}
+    V_y &= \pi\int_0^1 \Bigl(\bigl(\sqrt{y}\bigr)^2 - y^2\Bigr)\,dy = \pi\int_0^1 (y-y^2)\,dy \\
+    &= \pi\left[\frac{y^2}{2}-\frac{y^3}{3}\right]_0^1 = \pi\left(\frac{1}{2}-\frac{1}{3}\right) = \frac{\pi}{6}.
+    \end{aligned}$$
+    （比較結果：$V_y=\dfrac{\pi}{6}=\dfrac{5\pi}{30} \gt  \dfrac{4\pi}{30}=\dfrac{2\pi}{15}=V_x$！同一塊面積繞不同軸旋轉，體積通常不相等，因為區域整體的重心距離 $y$ 軸比距離 $x$ 軸更遠！）
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（進階：繞平行於坐標軸的直線旋轉）</span>
+  設區域 $R$ 由拋物線 $y=x^2$ 與水平直線 $y=1$ 所圍成。試求：
+  <br>(1) 將 $R$ 繞水平線 $y=2$ 旋轉一圈所得旋轉體的體積；
+  <br>(2) 將 $R$ 繞水平線 $y=-1$ 旋轉一圈所得旋轉體的體積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>遇到繞 $y=k$ 旋轉，千萬不要套背誦公式！畫出區域 $R$（在 $x\in[-1,1]$ 上，$0\le x^2\le 1$），分別看旋轉軸在區域「上方」還是「下方」，用「<strong>大坐標減小坐標</strong>」寫出外半徑 $R(x)$ 與內半徑 $r(x)$！<br>
+    先找交點：$x^2=1\implies x=\pm 1$，積分區間為 $[-1,1]$。<br>
+    <strong>(1) 繞水平線 $y=2$ 旋轉</strong>：<br>
+    旋轉軸 $y=2$ 在整個區域 $R$ 的<strong>上方</strong>！觀察從 $y=2$ 往下量到兩條邊界的距離：
+    <ul>
+      <li>較遠的是下方的拋物線 $y=x^2$，故外半徑 $R(x) = 2 - x^2$；</li>
+      <li>較近的是上方的直線 $y=1$，故內半徑 $r(x) = 2 - 1 = 1$。</li>
+    </ul>
+    利用被積函數為偶函數的對稱性：
+    $$\begin{aligned}
+    V_1 &= \pi\int_{-1}^{1}\Bigl[(2-x^2)^2 - 1^2\Bigr]\,dx = 2\pi\int_0^1 (4-4x^2+x^4-1)\,dx \\
+    &= 2\pi\int_0^1 (3-4x^2+x^4)\,dx = 2\pi\left[3x-\frac{4}{3}x^3+\frac{1}{5}x^5\right]_0^1 \\
+    &= 2\pi\left(3-\frac{4}{3}+\frac{1}{5}\right) = 2\pi\cdot\frac{45-20+3}{15} = \frac{56\pi}{15}.
+    \end{aligned}$$
+    <strong>(2) 繞水平線 $y=-1$ 旋轉</strong>：<br>
+    旋轉軸 $y=-1$ 在整個區域 $R$ 的<strong>下方</strong>！觀察從 $y=-1$ 往上量到兩條邊界的距離：
+    <ul>
+      <li>較遠的是上方的直線 $y=1$，故外半徑 $R(x) = 1 - (-1) = 2$；</li>
+      <li>較近的是下方的拋物線 $y=x^2$，故內半徑 $r(x) = x^2 - (-1) = x^2+1$。</li>
+    </ul>
+    再次利用偶函數對稱性：
+    $$\begin{aligned}
+    V_2 &= \pi\int_{-1}^{1}\Bigl[2^2 - (x^2+1)^2\Bigr]\,dx = 2\pi\int_0^1 \bigl(4-(x^4+2x^2+1)\bigr)\,dx \\
+    &= 2\pi\int_0^1 (3-2x^2-x^4)\,dx = 2\pi\left[3x-\frac{2}{3}x^3-\frac{1}{5}x^5\right]_0^1 \\
+    &= 2\pi\left(3-\frac{2}{3}-\frac{1}{5}\right) = 2\pi\cdot\frac{45-10-3}{15} = \frac{64\pi}{15}.
+    \end{aligned}$$
+    （思考：為什麼繞 $y=-1$ 的體積比繞 $y=2$ 大？因為拋物線「上方寬、底部尖」，區域的質心比較靠近 $y=1$ 而非 $y=0$，因此質心離 $y=-1$ 比較遠，掃出來的體積自然比較大！）
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（體積計算篇）</span>
+  <ul>
+    <li><strong>忘記乘 $\pi$ 或忘記把半徑平方！</strong>算出旋轉體體積卻沒有 $\pi$（或把 $\sqrt{x}$ 直接積分而沒先平方），是最常見的粗心扣分。</li>
+    <li><strong>墊圈法把 $\pi(R^2-r^2)$ 誤寫成 $\pi(R-r)^2$。</strong>再次強調：必須「<strong>先各自平方，再相減</strong>」，絕不是「先相減再平方」！</li>
+    <li><strong>繞 $y$ 軸旋轉卻還是用 $y=f(x)$ 對 $x$ 套圓盤法！</strong>圓盤／墊圈法的切片永遠<strong>垂直於旋轉軸</strong>，所以繞 $y$ 軸（或 $x=k$）時，必須寫成 $x=g(y)$ 對 $y$ 積分（除非改用下面的「圓柱殼法」）。</li>
+    <li><strong>繞 $y=k$ 旋轉時弄反外半徑與內半徑。</strong>如例題 10(1)，當旋轉軸在區域「上方」時，圖形上方的曲線反而<strong>離軸較近</strong>（是內半徑 $r$），下方的曲線才是外半徑 $R$！一定要畫簡圖確認距離。</li>
+  </ul>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　圓柱殼法（Shell Method）：當繞 $y$ 軸旋轉卻不好反解 $x(y)$ 時的絕招！</span>
+  <p>試想把拋物線 $y=x-x^2$ 與 $x$ 軸在 $[0,1]$ 上所圍成的拱形區域繞 $y$ 軸旋轉一圈。如果堅持用墊圈法（對 $y$ 積分），必須解二次方程式 $x^2-x+y=0$ 得到 $x=\dfrac{1\pm\sqrt{1-4y}}{2}$，根號非常麻煩！</p>
+  <p>在大學微積分與競賽中，我們換一種切法——不再水平切成墊圈，而是<strong>垂直切成一條條細紙條，繞 $y$ 軸轉一圈變成一層層同心「空心圓柱薄殼」</strong>（就像把一捲衛生紙一層一層剝下來！）。</p>
+  <p>在位置 $x$ 處，這層薄殼的<strong>圓柱半徑是 $x$</strong>、<strong>高度是 $f(x)$</strong>、<strong>殼壁厚度是 $dx$</strong>。沿著高度剪開攤平後，它就是一塊長為圓周長 $2\pi x$、寬為高度 $f(x)$、厚度為 $dx$ 的長方形薄片，體積微元為 $dV = 2\pi x\,f(x)\,dx$！因此（對 $0\le a \lt  b$ 且 $f(x)\ge 0$）：</p>
+  $$V = \int_a^b 2\pi x\,f(x)\,dx \qquad \text{（口訣：}2\pi\times\text{半徑}\times\text{高}\times\text{厚）}.$$
+  <p><strong>實戰例題：</strong>利用圓柱殼法，求曲線 $y=x-x^2$ 與 $x$ 軸所圍區域繞 $y$ 軸旋轉一圈的體積。</p>
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>區域落在 $x\in[0,1]$ 上（完全在 $y$ 軸右側），且 $y=x-x^2\ge 0$。對每個 $x\in[0,1]$，圓柱殼半徑為 $x$、高度為 $f(x)=x-x^2$，不必反解 $x(y)$，直接對 $x$ 積分！<br>
+    $$\begin{aligned}
+    V &= \int_0^1 2\pi x(x-x^2)\,dx = 2\pi\int_0^1 (x^2-x^3)\,dx \\
+    &= 2\pi\left[\frac{x^3}{3}-\frac{x^4}{4}\right]_0^1 = 2\pi\left(\frac{1}{3}-\frac{1}{4}\right) = 2\pi\cdot\frac{1}{12} = \frac{\pi}{6}.
+    \end{aligned}$$
+    （驗算：若硬用墊圈法，$y\in[0,\frac{1}{4}]$，外半徑 $R=\frac{1+\sqrt{1-4y}}{2}$、內半徑 $r=\frac{1-\sqrt{1-4y}}{2}$，則 $R^2-r^2=\sqrt{1-4y}$，$\pi\int_0^{1/4}\sqrt{1-4y}\,dy = \pi\left[-\frac{1}{6}(1-4y)^{3/2}\right]_0^{1/4}=\frac{\pi}{6}$，兩法完全吻合，而圓柱殼法只需兩行多項式積分！）
+  </div></details>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、直線運動：速度、位移、位置與總路程</h2>
+
+<p>在〈導數與微分〉裡，我們學過直線運動的微分鏈條：</p>
+$$\text{位置 } s(t) \xrightarrow{\ \text{對 }t\text{ 微分}\ } \text{速度 } v(t)=s'(t) \xrightarrow{\ \text{對 }t\text{ 微分}\ } \text{加速度 } a(t)=v'(t).$$
+<p>現在把箭頭整個反過來！如果我們知道一輛車在每一瞬間的速度 $v(t)$（甚至加速度 $a(t)$），透過微積分基本定理，把每一極短時間 $dt$ 內移動的微小位移 $v(t)\,dt$ 累加起來，就能精準還原這段時間的<strong>位移</strong>、<strong>確切位置</strong>與<strong>總路程</strong>！</p>
+
+<div class="box thm">
+  <span class="label">公式　直線運動的積分關係（位移、位置、總路程、速度）</span>
+  <p>設質點沿數線運動，在時間區間 $[a,b]$ 上的速度函數為 $v(t)$、加速度函數為 $a(t)$，則：</p>
+  <ol>
+    <li><strong>位移（Displacement，淨位置變化量）</strong>：具有方向性（正負可抵銷），等於 $v$-$t$ 圖的有號面積：
+      $$\Delta s = s(b) - s(a) = \int_a^b v(t)\,dt.$$
+    </li>
+    <li><strong>位置（Position）</strong>：若已知某時刻 $t_0$ 的初始位置 $s(t_0)$，則時刻 $t$ 的位置為「初位置＋位移」：
+      $$s(t) = s(t_0) + \int_{t_0}^{t} v(u)\,du.$$
+    </li>
+    <li><strong>總路程（Total Distance，實際走過的總距離）</strong>：無論前進或折返都算正距離，等於對<strong>速率 $|v(t)|$</strong> 積分：
+      $$D = \int_a^b |v(t)|\,dt.$$
+      <strong>實作步驟：</strong>先解 $v(t)=0$ 找出 $[a,b]$ 內所有「速度變號的折返時刻」，將區間分段，負速度段加上負號再相加！
+    </li>
+    <li><strong>由加速度求速度</strong>：若已知初速 $v(t_0)$，則
+      $$v(t) = v(t_0) + \int_{t_0}^{t} a(u)\,du.$$
+    </li>
+  </ol>
+</div>
+
+<p>下面的 $v$-$t$ 圖（對應例題 11 的 $v(t)=t^2-4t+3$）把「位移」和「總路程」的差別畫得一清二楚：質點先向右走 $\dfrac{4}{3}$ 公尺，在 $t=1$ 秒煞停折返向左倒退 $\dfrac{4}{3}$ 公尺，在 $t=3$ 秒再次折返向右走 $\dfrac{4}{3}$ 公尺。來回抵銷後，<strong>淨位移</strong>只剩 $\dfrac{4}{3}$ 公尺，但雙腳實際走過的<strong>總路程</strong>卻是滿滿的 $4$ 公尺！</p>
+
+<svg width="600" height="285" viewBox="0 0 600 285" role="img" aria-label="速度函數 v(t)=t²-4t+3 在 [0,4] 上的函數圖形：[0,1] 與 [3,4] 在 t 軸上方各圍出正面積 4/3，[1,3] 在 t 軸下方圍出負面積 -4/3，直觀對照位移 4/3 與總路程 4">
+  <defs>
+    <marker id="s5-arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <!-- 正負面積陰影，原點 (75,195), sx=115, sy=46 -->
+  <polygon points="75.0,195.0 75.0,57.0 80.8,66.1 86.5,74.9 92.2,83.6 98.0,92.0 103.8,100.1 109.5,108.1 115.2,115.8 121.0,123.2 126.8,130.5 132.5,137.5 138.2,144.3 144.0,150.8 149.8,157.2 155.5,163.3 161.2,169.1 167.0,174.8 172.8,180.2 178.5,185.3 184.2,190.3 190.0,195.0" fill="#2f5d8a" fill-opacity="0.22"/>
+  <polygon points="190.0,195.0 197.7,200.9 205.3,206.4 213.0,211.6 220.7,216.3 228.3,220.6 236.0,224.4 243.7,227.9 251.3,231.0 259.0,233.6 266.7,235.9 274.3,237.7 282.0,239.2 289.7,240.2 297.3,240.8 305.0,241.0 312.7,240.8 320.3,240.2 328.0,239.2 335.7,237.7 343.3,235.9 351.0,233.6 358.7,231.0 366.3,227.9 374.0,224.4 381.7,220.6 389.3,216.3 397.0,211.6 404.7,206.4 412.3,200.9 420.0,195.0" fill="#dc2626" fill-opacity="0.22"/>
+  <polygon points="420.0,195.0 425.8,190.3 431.5,185.3 437.2,180.2 443.0,174.8 448.8,169.1 454.5,163.3 460.2,157.2 466.0,150.8 471.8,144.3 477.5,137.5 483.2,130.5 489.0,123.2 494.8,115.8 500.5,108.1 506.2,100.1 512.0,92.0 517.8,83.6 523.5,74.9 529.2,66.1 535.0,57.0 535.0,195.0" fill="#2f5d8a" fill-opacity="0.22"/>
+  <!-- 坐標軸 -->
+  <line x1="45" y1="195" x2="565" y2="195" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#s5-arr)"/>
+  <line x1="75" y1="256" x2="75" y2="28" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#s5-arr)"/>
+  <text x="572" y="199" font-size="14" fill="#5f6b7a" font-style="italic">t</text>
+  <text x="82" y="34" font-size="14" fill="#5f6b7a" font-style="italic">v(t)</text>
+  <!-- 刻度 -->
+  <text x="64" y="210" font-size="12" fill="#5f6b7a">0</text>
+  <line x1="190" y1="191" x2="190" y2="199" stroke="#5f6b7a"/><text x="190" y="185" font-size="12" font-weight="700" text-anchor="middle" fill="#1f2933">1</text>
+  <line x1="305" y1="191" x2="305" y2="199" stroke="#5f6b7a"/><text x="305" y="185" font-size="12" text-anchor="middle" fill="#5f6b7a">2</text>
+  <line x1="420" y1="191" x2="420" y2="199" stroke="#5f6b7a"/><text x="420" y="185" font-size="12" font-weight="700" text-anchor="middle" fill="#1f2933">3</text>
+  <line x1="535" y1="191" x2="535" y2="199" stroke="#5f6b7a"/><text x="535" y="212" font-size="12" text-anchor="middle" fill="#1f2933">4</text>
+  <line x1="71" y1="57" x2="79" y2="57" stroke="#5f6b7a"/><text x="65" y="61" font-size="12" text-anchor="end" fill="#1f2933">3</text>
+  <line x1="71" y1="241" x2="79" y2="241" stroke="#5f6b7a"/><text x="65" y="245" font-size="12" text-anchor="end" fill="#1f2933">−1</text>
+  <line x1="535" y1="57" x2="535" y2="195" stroke="#5f6b7a" stroke-dasharray="4,3"/>
+  <!-- 速度曲線 -->
+  <polyline fill="none" stroke="#1f2933" stroke-width="2.4" points="75.0,57.0 82.7,69.1 90.3,80.7 98.0,92.0 105.7,102.8 113.3,113.2 121.0,123.2 128.7,132.8 136.3,142.0 144.0,150.8 151.7,159.2 159.3,167.2 167.0,174.8 174.7,181.9 182.3,188.7 190.0,195.0 197.7,200.9 205.3,206.4 213.0,211.6 220.7,216.3 228.3,220.6 236.0,224.4 243.7,227.9 251.3,231.0 259.0,233.6 266.7,235.9 274.3,237.7 282.0,239.2 289.7,240.2 297.3,240.8 305.0,241.0 312.7,240.8 320.3,240.2 328.0,239.2 335.7,237.7 343.3,235.9 351.0,233.6 358.7,231.0 366.3,227.9 374.0,224.4 381.7,220.6 389.3,216.3 397.0,211.6 404.7,206.4 412.3,200.9 420.0,195.0 427.7,188.7 435.3,181.9 443.0,174.8 450.7,167.2 458.3,159.2 466.0,150.8 473.7,142.0 481.3,132.8 489.0,123.2 496.7,113.2 504.3,102.8 512.0,92.0 519.7,80.7 527.3,69.1 535.0,57.0"/>
+  <!-- 折返點 -->
+  <circle cx="190" cy="195" r="4" fill="#dc2626"/>
+  <circle cx="420" cy="195" r="4" fill="#dc2626"/>
+  <text x="190" y="168" font-size="11" font-weight="700" text-anchor="middle" fill="#dc2626">折返</text>
+  <text x="420" y="168" font-size="11" font-weight="700" text-anchor="middle" fill="#dc2626">折返</text>
+  <!-- 面積標籤 -->
+  <text x="112" y="162" font-size="13" font-weight="700" text-anchor="middle" fill="#2f5d8a">向右 +4/3</text>
+  <text x="305" y="224" font-size="13" font-weight="700" text-anchor="middle" fill="#b91c1c">向左 −4/3</text>
+  <text x="498" y="162" font-size="13" font-weight="700" text-anchor="middle" fill="#2f5d8a">向右 +4/3</text>
+  <text x="305" y="48" font-size="13" font-weight="700" text-anchor="middle" fill="#1f2933">v(t) = t² − 4t + 3 = (t − 1)(t − 3)</text>
+  <text x="305" y="274" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1f2933">位移 = +4/3 − 4/3 + 4/3 = 4/3 公尺　｜　總路程 = 4/3 + 4/3 + 4/3 = 4 公尺</text>
+</svg>
+
+<div class="box why">
+  <span class="label">推導　從定積分一秒推出高一物理「等加速度運動公式」</span>
+  <p>在物理課裡，如果物體加速度是固定常數 $a(t)=a$，且初始時刻 $t=0$ 的初速為 $v(0)=v_0$、初位置為 $s(0)=s_0$，當時必須靠 $v$-$t$ 圖梯形面積去推導運動公式。用積分只需兩步，而且對<strong>變加速度</strong>也一體適用：</p>
+  <ol>
+    <li><strong>對加速度積分得速度</strong>：
+      $$v(t) = v(0) + \int_0^t a\,du = v_0 + \bigl[au\bigr]_0^t = v_0 + at.$$
+    </li>
+    <li><strong>再對速度積分得位置</strong>：
+      $$s(t) = s(0) + \int_0^t (v_0 + au)\,du = s_0 + \left[v_0 u + \frac{1}{2}au^2\right]_0^t = s_0 + v_0 t + \frac{1}{2}at^2.$$
+    </li>
+  </ol>
+  <p>這就是牛頓當年發明微積分的最初動機——用同一套積分法則，把物理中所有「等速、等加速、甚至任意變加速」的運動徹底統一！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（基本：由速度函數求位移、位置與總路程）</span>
+  一質點沿數線運動，在時刻 $t$（秒）的速度為 $v(t)=t^2-4t+3$（公尺/秒），已知初始位置 $s(0)=2$（公尺）。試求：
+  <br>(1) 在 $t=0$ 到 $t=4$ 秒內的<strong>位移</strong>；
+  <br>(2) 在 $t=4$ 秒時的<strong>位置</strong>；
+  <br>(3) 在 $t=0$ 到 $t=4$ 秒內的<strong>總路程</strong>。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>算「位移」直接積分 $v(t)$；算「位置」記得加上初位置 $s(0)$；算「總路程」一定要先因式分解 $v(t)=0$ 找出折返時刻，分段取正值相加！<br>
+    先寫出 $v(t)$ 的一個反導數 $F(t)=\dfrac{t^3}{3}-2t^2+3t$，備用各點數值：
+    $$F(0)=0,\quad F(1)=\frac{1}{3}-2+3=\frac{4}{3},\quad F(3)=9-18+9=0,\quad F(4)=\frac{64}{3}-32+12=\frac{4}{3}.$$
+    <strong>(1) 位移</strong>：
+    $$\Delta s = \int_0^4 (t^2-4t+3)\,dt = F(4)-F(0) = \frac{4}{3}-0 = \frac{4}{3}\ \text{公尺}.$$
+    <strong>(2) $t=4$ 秒時的位置</strong>：
+    $$s(4) = s(0) + \Delta s = 2 + \frac{4}{3} = \frac{10}{3}\ \text{公尺}.$$
+    <strong>(3) 總路程</strong>：<br>
+    先找速度為 $0$ 的時刻：$v(t)=t^2-4t+3=(t-1)(t-3)=0 \implies t=1,\ 3$（皆落在 $[0,4]$ 內）。<br>
+    檢查各段速度正負：在 $[0,1]$ 上 $v(t)\ge 0$；在 $[1,3]$ 上 $v(t)\le 0$（折返向左）；在 $[3,4]$ 上 $v(t)\ge 0$（再向右）。故分段積分：
+    $$\begin{aligned}
+    D &= \int_0^4 |v(t)|\,dt = \int_0^1 v(t)\,dt - \int_1^3 v(t)\,dt + \int_3^4 v(t)\,dt \\
+    &= \bigl[F(1)-F(0)\bigr] - \bigl[F(3)-F(1)\bigr] + \bigl[F(4)-F(3)\bigr] \\
+    &= \left(\frac{4}{3}-0\right) - \left(0-\frac{4}{3}\right) + \left(\frac{4}{3}-0\right) = \frac{4}{3}+\frac{4}{3}+\frac{4}{3} = 4\ \text{公尺}.
+    \end{aligned}$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（進階：由加速度函數出發的完整運動分析）</span>
+  一輛車沿直線行駛，在時刻 $t$（秒）的加速度為 $a(t)=6t-6$（公尺/秒$^2$）。已知 $t=0$ 時的速度為 $v(0)=-9$（公尺/秒）、位置為 $s(0)=5$（公尺）。試求：
+  <br>(1) 速度函數 $v(t)$，並找出車輛停止並改變行進方向的時刻（$t\ge 0$）；
+  <br>(2) 在 $t=0$ 到 $t=4$ 秒內的位移、$t=4$ 秒時的位置，以及這 $4$ 秒內的總路程。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先從 $a(t)$ 積分並代入 $v(0)=-9$ 定出 $v(t)$；接著解 $v(t)=0$ 找折返時刻，再用同樣三招一次算出位移、位置與總路程。<br>
+    <strong>(1) 求 $v(t)$ 與折返時刻</strong>：
+    $$v(t) = v(0) + \int_0^t (6u-6)\,du = -9 + \bigl[3u^2-6u\bigr]_0^t = 3t^2-6t-9.$$
+    因式分解 $v(t)=3(t^2-2t-3)=3(t-3)(t+1)$。因為時間 $t\ge 0$，唯一使 $v(t)=0$ 的時刻為 $t=3$ 秒。<br>
+    檢查正負：在 $0\le t \lt  3$ 時 $v(t) \lt  0$（向左倒車）；在 $t \gt  3$ 時 $v(t) \gt  0$（改向右前進）。因此車輛在 <strong>$t=3$ 秒</strong>停止折返。<br>
+    <strong>(2) 位移、位置與總路程</strong>：<br>
+    取 $v(t)=3t^2-6t-9$ 的反導數 $G(t)=t^3-3t^2-9t$，先算關鍵點數值：
+    $$G(0)=0,\qquad G(3)=27-27-27=-27,\qquad G(4)=64-48-36=-20.$$
+    <ul>
+      <li><strong>位移</strong>：$\Delta s = \displaystyle\int_0^4 v(t)\,dt = G(4)-G(0) = -20$ 公尺（淨向左移動 $20$ 公尺）。</li>
+      <li><strong>$t=4$ 秒時的位置</strong>：$s(4) = s(0) + \Delta s = 5 + (-20) = -15$ 公尺。</li>
+      <li><strong>總路程</strong>：在 $t=3$ 處拆開（$[0,3]$ 取負號，$[3,4]$ 取正號）：
+        $$\begin{aligned}
+        D &= -\int_0^3 v(t)\,dt + \int_3^4 v(t)\,dt = -\bigl[G(3)-G(0)\bigr] + \bigl[G(4)-G(3)\bigr] \\
+        &= -(-27-0) + \bigl(-20-(-27)\bigr) = 27 + 7 = 34\ \text{公尺}.
+        \end{aligned}$$
+      </li>
+    </ul>
+    （物理畫面驗算：車子前 $3$ 秒向左走了 $27$ 公尺到 $s=-22$，第 $3$ 到 $4$ 秒折返向右走 $7$ 公尺停在 $s=-15$，總共開了 $27+7=34$ 公尺，淨位移 $-27+7=-20$ 公尺，完全合情合理 ✔）
+  </div></details>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、淨變化量定理、函數平均值與跨領域應用</h2>
+
+<p>回頭看看「位移 $=\displaystyle\int_a^b v(t)\,dt = \int_a^b s'(t)\,dt = s(b)-s(a)$」，這其實只是微積分基本定理在物理中的一個特例！只要我們把「位置 $s(t)$」換成<strong>任何會隨時間或變數改變的量 $F(t)$</strong>（例如水庫水量、工廠成本、人口數、消耗電量），它的導數 $F'(t)$ 就是「<strong>瞬時變化率</strong>」，因此定積分自然給出該量的<strong>總淨變化量</strong>！</p>
+
+<div class="box thm">
+  <span class="label">定理　淨變化量定理（Net Change Theorem）</span>
+  <p>若量 $F(t)$ 的瞬時變化率 $F'(t)$ 在 $[a,b]$ 上連續，則在區間 $[a,b]$ 內，$F$ 的<strong>淨變化量</strong>等於變化率的定積分：</p>
+  $$F(b) - F(a) = \int_a^b F'(t)\,dt,\qquad \text{亦即}\quad F(b) = F(a) + \int_a^b F'(t)\,dt.$$
+  <ul>
+    <li>若 $r(t)$ 為水庫淨進水速率（立方公尺/時），則 $\displaystyle\int_a^b r(t)\,dt$ 為 $[a,b]$ 時段內水庫蓄水量的淨增減。</li>
+    <li>若 $C'(x)$ 為經濟學中的<strong>邊際成本</strong>（生產第 $x$ 件附近的單位成本變化率），則 $\displaystyle\int_{x_1}^{x_2} C'(x)\,dx = C(x_2)-C(x_1)$ 為產量由 $x_1$ 增至 $x_2$ 所增加的總成本。</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（基本：淨變化量應用——水庫蓄水量與工廠邊際成本）</span>
+  (1) 某水庫原本蓄水量為 $500$ 立方公尺。一場暴雨開始後，前 $6$ 小時內水庫的淨進水速率為 $r(t)=60t-10t^2$（立方公尺/小時，$0\le t\le 6$）。問 $6$ 小時結束時水庫的蓄水量是多少？
+  <br>(2) 某工廠生產 $x$ 件商品的邊際成本為 $C'(x)=0.06x^2-0.6x+20$（元/件）。若產量從 $10$ 件提高到 $20$ 件，總成本會增加多少元？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>兩題都是「已知變化率，求總累積變化量」！直接把變化率做定積分，其中第 (1) 題問的是「最終蓄水量」，別忘了加上原本的 $500$ 立方公尺！<br>
+    <strong>(1) 水庫蓄水量</strong>：<br>
+    前 $6$ 小時的淨進水量（蓄水量的淨變化量）為：
+    $$\Delta W = \int_0^6 (60t-10t^2)\,dt = \left[30t^2 - \frac{10}{3}t^3\right]_0^6 = 30(36) - \frac{10}{3}(216) = 1080 - 720 = 360\ \text{立方公尺}.$$
+    因此 $6$ 小時結束時的蓄水量為 $500 + 360 = 860$ 立方公尺。<br>
+    <strong>(2) 總成本增量</strong>：<br>
+    由淨變化量定理，$C(20)-C(10)=\displaystyle\int_{10}^{20} C'(x)\,dx$：
+    $$\begin{aligned}
+    C(20)-C(10) &= \int_{10}^{20}(0.06x^2-0.6x+20)\,dx = \bigl[0.02x^3-0.3x^2+20x\bigr]_{10}^{20} \\
+    &= \bigl[0.02(8000)-0.3(400)+20(20)\bigr] - \bigl[0.02(1000)-0.3(100)+20(10)\bigr] \\
+    &= (160 - 120 + 400) - (20 - 30 + 200) = 440 - 190 = 250\ \text{元}.
+    \end{aligned}$$
+  </div></details>
+</div>
+
+<p>接著思考一個生活中常聽到的問題：氣象局說「今天早上 $6$ 點到中午 $12$ 點的<strong>平均氣溫</strong>是 $26^\circ\mathrm{C}$」。可是這 $6$ 小時裡每分每秒的溫度都在連續變化，有無窮多個溫度值，到底怎麼算出「無窮多個數的平均值」呢？</p>
+
+<div class="box def">
+  <span class="label">定義與定理　連續函數的平均值與積分均值定理</span>
+  <ol>
+    <li><strong>函數的平均值（Average Value）</strong>：設函數 $f(x)$ 在閉區間 $[a,b]$ 上連續，定義 $f$ 在 $[a,b]$ 上的平均值為：
+      $$f_{\text{avg}} = \frac{1}{b-a}\int_a^b f(x)\,dx.$$
+    </li>
+    <li><strong>積分均值定理（Mean Value Theorem for Integrals）</strong>：若 $f(x)$ 在閉區間 $[a,b]$ 上連續，則在 $[a,b]$ 中<strong>至少存在一點 $c$</strong>，使得
+      $$f(c) = f_{\text{avg}} = \frac{1}{b-a}\int_a^b f(x)\,dx,\qquad \text{亦即}\quad \int_a^b f(x)\,dx = f(c)\,(b-a).$$
+    </li>
+  </ol>
+</div>
+
+<svg width="580" height="285" viewBox="0 0 580 285" role="img" aria-label="函數 f(x)=3x²-6x+5 在 [0,3] 上的平均值 f_avg=5 幾何示意圖：曲線在 [0,2] 低於平均線的低谷面積 4 恰好等於 [2,3] 高於平均線的山峰面積 4，並標出滿足積分均值定理的點 c=2">
+  <defs>
+    <marker id="s6-arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <!-- 平均矩形底色 [0,3] x [0,5]，原點 (75,240), sx=145, sy=13.5 -->
+  <rect x="75" y="172.5" width="435" height="67.5" fill="#2f5d8a" fill-opacity="0.11" stroke="none"/>
+  <!-- 低谷 [0,2]（低於 y=5，缺口面積 = 4） -->
+  <polygon points="75.0,172.5 365.0,172.5 355.3,177.7 345.7,182.6 336.0,187.1 326.3,191.2 316.7,195.0 307.0,198.4 297.3,201.5 287.7,204.2 278.0,206.5 268.3,208.5 258.7,210.1 249.0,211.4 239.3,212.3 229.7,212.8 220.0,213.0 210.3,212.8 200.7,212.3 191.0,211.4 181.3,210.1 171.7,208.5 162.0,206.5 152.3,204.2 142.7,201.5 133.0,198.4 123.3,195.0 113.7,191.2 104.0,187.1 94.3,182.6 84.7,177.7 75.0,172.5" fill="#3c8c74" fill-opacity="0.30"/>
+  <!-- 山峰 [2,3]（高於 y=5，凸出面積 = 4） -->
+  <polygon points="365.0,172.5 370.8,169.2 376.6,165.8 382.4,162.2 388.2,158.5 394.0,154.7 399.8,150.7 405.6,146.6 411.4,142.4 417.2,138.1 423.0,133.6 428.8,129.0 434.6,124.3 440.4,119.4 446.2,114.4 452.0,109.3 457.8,104.1 463.6,98.7 469.4,93.2 475.2,87.5 481.0,81.8 486.8,75.9 492.6,69.9 498.4,63.7 504.2,57.4 510.0,51.0 510.0,172.5" fill="#d97706" fill-opacity="0.30"/>
+  <!-- 坐標軸 -->
+  <line x1="45" y1="240" x2="548" y2="240" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#s6-arr)"/>
+  <line x1="75" y1="258" x2="75" y2="26" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#s6-arr)"/>
+  <text x="554" y="244" font-size="14" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="82" y="32" font-size="14" fill="#5f6b7a" font-style="italic">y</text>
+  <!-- 刻度 -->
+  <text x="64" y="255" font-size="12" fill="#5f6b7a">0</text>
+  <line x1="220" y1="236" x2="220" y2="244" stroke="#5f6b7a"/><text x="220" y="258" font-size="12" text-anchor="middle" fill="#1f2933">1</text>
+  <line x1="365" y1="236" x2="365" y2="244" stroke="#5f6b7a"/><text x="365" y="258" font-size="12" font-weight="700" text-anchor="middle" fill="#2f5d8a">c = 2</text>
+  <line x1="510" y1="236" x2="510" y2="244" stroke="#5f6b7a"/><text x="510" y="258" font-size="12" text-anchor="middle" fill="#1f2933">3</text>
+  <line x1="71" y1="213" x2="79" y2="213" stroke="#5f6b7a"/><text x="65" y="217" font-size="12" text-anchor="end" fill="#1f2933">2</text>
+  <line x1="71" y1="172.5" x2="79" y2="172.5" stroke="#2f5d8a"/><text x="65" y="176.5" font-size="12" font-weight="700" text-anchor="end" fill="#2f5d8a">5</text>
+  <line x1="71" y1="51" x2="79" y2="51" stroke="#5f6b7a"/><text x="65" y="55" font-size="12" text-anchor="end" fill="#1f2933">14</text>
+  <!-- 輔助虛線與平均水平線 -->
+  <line x1="510" y1="51" x2="510" y2="240" stroke="#5f6b7a" stroke-dasharray="4,3"/>
+  <line x1="365" y1="172.5" x2="365" y2="240" stroke="#2f5d8a" stroke-dasharray="4,3"/>
+  <line x1="75" y1="172.5" x2="518" y2="172.5" stroke="#2f5d8a" stroke-width="2" stroke-dasharray="6,4"/>
+  <!-- 曲線 -->
+  <polyline fill="none" stroke="#1f2933" stroke-width="2.4" points="75.0,172.5 82.2,176.4 89.5,180.2 96.8,183.7 104.0,187.1 111.2,190.2 118.5,193.2 125.8,195.9 133.0,198.4 140.2,200.7 147.5,202.9 154.8,204.8 162.0,206.5 169.2,208.0 176.5,209.4 183.8,210.5 191.0,211.4 198.2,212.1 205.5,212.6 212.8,212.9 220.0,213.0 227.2,212.9 234.5,212.6 241.8,212.1 249.0,211.4 256.2,210.5 263.5,209.4 270.8,208.0 278.0,206.5 285.2,204.8 292.5,202.9 299.8,200.7 307.0,198.4 314.2,195.9 321.5,193.2 328.8,190.2 336.0,187.1 343.2,183.7 350.5,180.2 357.8,176.4 365.0,172.5 372.2,168.3 379.5,164.0 386.8,159.4 394.0,154.7 401.2,149.7 408.5,144.6 415.8,139.2 423.0,133.6 430.2,127.8 437.5,121.9 444.8,115.7 452.0,109.3 459.2,102.7 466.5,96.0 473.8,89.0 481.0,81.8 488.2,74.4 495.5,66.8 502.8,59.0 510.0,51.0"/>
+  <!-- 關鍵點 -->
+  <circle cx="75" cy="172.5" r="3.8" fill="#2f5d8a"/>
+  <circle cx="365" cy="172.5" r="4.5" fill="#2f5d8a"/>
+  <circle cx="510" cy="51" r="3.8" fill="#1f2933"/>
+  <!-- 標註 -->
+  <text x="220" y="196" font-size="12" font-weight="700" text-anchor="middle" fill="#2c6b58">低谷缺口面積 = 4</text>
+  <text x="462" y="142" font-size="12" font-weight="700" text-anchor="middle" fill="#92400e">山峰凸出</text>
+  <text x="462" y="158" font-size="12" font-weight="700" text-anchor="middle" fill="#92400e">面積 = 4</text>
+  <text x="155" y="162" font-size="12.5" font-weight="700" fill="#2f5d8a">平均線 y = f<tspan font-size="9" dy="3">avg</tspan><tspan dy="-3"> = 5</tspan></text>
+  <text x="355" y="82" font-size="13" font-weight="700" fill="#1f2933">y = 3x² − 6x + 5</text>
+  <text x="295" y="276" font-size="12" text-anchor="middle" fill="#5f6b7a">「削峰填谷」：矩形面積 5 × 3 = 15，正好等於曲線下方總面積！</text>
+</svg>
+
+<div class="box why">
+  <span class="label">推導　為什麼 $\dfrac{1}{b-a}\displaystyle\int_a^b f(x)\,dx$ 就是連續函數的「平均值」？</span>
+  <p>把區間 $[a,b]$ 等分成 $n$ 小段，每段寬度 $\Delta x = \dfrac{b-a}{n}$，在每小段各抽樣一個函數值 $f(x_1), f(x_2), \dots, f(x_n)$。這 $n$ 個離散樣本的算術平均數是：</p>
+  $$\bar{y}_n = \frac{f(x_1)+f(x_2)+\dots+f(x_n)}{n}.$$
+  <p>現在把分母的 $n$ 換成 $n = \dfrac{b-a}{\Delta x}$，就會出現一個驚喜的變身：</p>
+  $$\bar{y}_n = \frac{1}{b-a}\sum_{k=1}^{n} f(x_k)\,\Delta x.$$
+  <p>當抽樣點越來越密（$n\to\infty$），後面的黎曼和收斂成定積分 $\displaystyle\int_a^b f(x)\,dx$，因此連續函數的平均值自然就是 $\dfrac{1}{b-a}\displaystyle\int_a^b f(x)\,dx$！</p>
+  <p><strong>幾何直覺（「削峰填谷」）：</strong>把 $\displaystyle\int_a^b f(x)\,dx = f_{\text{avg}}\cdot (b-a)$ 看成面積相等——想像曲線下方是一座沙堆，拿推土機把高於平均線的山峰全部鏟下來，剛剛好完美填平低於平均線的低谷，壓成一塊高度均勻為 $f_{\text{avg}}$、寬度為 $b-a$ 的平頂矩形！而這條平均水平線必然至少穿過連續曲線一次，那交點的橫坐標 $c$ 就是積分均值定理保證存在的點！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14（進階：函數平均值、積分均值定理與平均氣溫）</span>
+  (1) 求函數 $f(x)=3x^2-6x+5$ 在區間 $[0,3]$ 上的平均值 $f_{\text{avg}}$；
+  <br>(2) 承 (1)，求滿足積分均值定理 $f(c)=f_{\text{avg}}$ 且 $c\in[0,3]$ 的所有實數 $c$；
+  <br>(3) 某實驗室在 $t\in[0,6]$ 小時內的氣溫變化為 $T(t)=20+6t-t^2$（單位：$^\circ\mathrm{C}$），求這 $6$ 小時的平均氣溫。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>套用平均值公式「<strong>定積分除以區間長度 $b-a$</strong>」即可！千萬不要偷懶只算「頭尾兩點平均 $\dfrac{f(a)+f(b)}{2}$」（只有一次直線函數才會剛好相等！）。<br>
+    <strong>(1) 求 $f_{\text{avg}}$</strong>：區間長度為 $3-0=3$，
+    $$f_{\text{avg}} = \frac{1}{3-0}\int_0^3 (3x^2-6x+5)\,dx = \frac{1}{3}\bigl[x^3-3x^2+5x\bigr]_0^3 = \frac{1}{3}(27-27+15) = \frac{15}{3} = 5.$$
+    <strong>(2) 求滿足 $f(c)=5$ 的 $c\in[0,3]$</strong>：
+    $$3c^2-6c+5 = 5 \implies 3c^2-6c = 0 \implies 3c(c-2)=0 \implies c=0\ \text{或}\ c=2.$$
+    兩者皆落在 $[0,3]$ 內（其中 $c=2$ 嚴格落在開區間 $(0,3)$ 內，正是上圖中平均線穿過曲線的位置！）。<br>
+    <strong>(3) 求平均氣溫</strong>：區間長度為 $6-0=6$，
+    $$T_{\text{avg}} = \frac{1}{6-0}\int_0^6 (20+6t-t^2)\,dt = \frac{1}{6}\left[20t+3t^2-\frac{t^3}{3}\right]_0^6 = \frac{1}{6}(120+108-72) = \frac{156}{6} = 26^\circ\mathrm{C}.$$
+    <strong>破除迷思：</strong>這 $6$ 小時內最低溫是 $T(0)=T(6)=20^\circ\mathrm{C}$、最高溫是 $T(3)=29^\circ\mathrm{C}$。若隨手算「最低與最高溫的平均」會得到 $\dfrac{20+29}{2}=24.5^\circ\mathrm{C}$，但真實平均氣溫高達 $26^\circ\mathrm{C}$！因為開口向下的拋物線在山頂附近停留的時間較長，把整體平均往上拉高了！
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（運動與應用篇）</span>
+  <ul>
+    <li><strong>求「位置 $s(b)$」卻忘記加上初始位置 $s(a)$！</strong>定積分 $\displaystyle\int_a^b v(t)\,dt$ 算出來的是「<strong>位移（變化量）</strong>」，不是最終位置！例如例題 11 若忘記加 $s(0)=2$，就會把位置誤答成 $\dfrac{4}{3}$ 而非 $\dfrac{10}{3}$。同樣地，水庫蓄水量也要記得加上初始水量！</li>
+    <li><strong>把「總路程」算成「位移的絕對值 $\left|\displaystyle\int_a^b v(t)\,dt\right|$」！</strong>大錯特錯！絕對值是在積分號<strong>裡面</strong>（$\displaystyle\int_a^b |v(t)|\,dt$），必須先把速度變號的折返時刻全找出來分段取正，不能先抵銷再取絕對值！</li>
+    <li><strong>算連續函數平均值忘記除以區間長度 $b-a$，或誤算成端點平均 $\dfrac{f(a)+f(b)}{2}$。</strong>永遠記住「平均＝總積分 $\div$ 區間寬度」，單位檢查也會幫你抓錯（例如速度對時間積分得公尺，再除以秒才回到公尺/秒！）。</li>
+  </ul>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　曲線弧長公式與物理「變力作功」初探（銜接大學微積分與物理）</span>
+  <p>「切細 $\to$ 近似 $\to$ 積分」的思想遠不止面積、體積與位移！在大學微積分與物理中，另外兩個經典應用同樣一脈相承：</p>
+  <ol>
+    <li><strong>曲線弧長（Arc Length）</strong>：把平滑曲線 $y=f(x)$ 在 $[a,b]$ 上切成無窮多段極短折線，每小段的水平位移是 $dx$、垂直位移是 $dy = f'(x)\,dx$。由畢氏定理，這一小段弧長約為
+      $$ds = \sqrt{(dx)^2+(dy)^2} = \sqrt{1+\bigl[f'(x)\bigr]^2}\,dx \implies L = \int_a^b \sqrt{1+\bigl[f'(x)\bigr]^2}\,dx.$$
+    </li>
+    <li><strong>變力作功（Work）</strong>：國中物理說「功＝力$\times$位移（$W=Fs$）」，但那只適用於<strong>定力</strong>！如果拉力 $F(x)$ 隨位置 $x$ 改變（例如拉彈簧，越拉越費力，虎克定律 $F(x)=kx$），就把路徑切成微小位移 $dx$，每段微功 $dW=F(x)\,dx$，累加得
+      $$W = \int_a^b F(x)\,dx.$$
+      對彈簧從 $0$ 拉長到 $d$，立刻推得高中物理的<strong>彈性位能公式</strong>：$W = \displaystyle\int_0^d kx\,dx = \frac{1}{2}kd^2$！
+    </li>
+  </ol>
+  <p><strong>實戰例題：</strong>(1) 求曲線 $y=\dfrac{2}{3}x^{3/2}$ 從 $x=0$ 到 $x=3$ 的弧長；(2) 一條彈性常數 $k=200$（牛頓/公尺）的彈簧，從自然長度（$x=0$）拉長到伸長量 $0.1$ 公尺需作功多少焦耳？再從 $0.1$ 公尺繼續拉長到 $0.2$ 公尺又需額外作功多少焦耳？</p>
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>(1) 先求導數 $f'(x)$，代入弧長公式並配合代換法積分；(2) 直接對彈力 $F(x)=200x$ 在對應區間積分！<br>
+    <strong>(1) 曲線弧長</strong>：微分得 $f'(x)=\dfrac{2}{3}\cdot\dfrac{3}{2}x^{1/2}=\sqrt{x}$，故 $1+\bigl[f'(x)\bigr]^2 = 1+x$。代入弧長公式（令 $u=1+x$，$du=dx$，$u$ 由 $1$ 變到 $4$）：
+    $$L = \int_0^3 \sqrt{1+x}\,dx = \int_1^4 u^{1/2}\,du = \left[\frac{2}{3}u^{3/2}\right]_1^4 = \frac{2}{3}(8-1) = \frac{14}{3}.$$
+    <strong>(2) 彈簧變力作功</strong>：由虎克定律 $F(x)=200x$（牛頓）：
+    <ul>
+      <li>從 $0$ 拉至 $0.1$ 公尺：$W_1 = \displaystyle\int_0^{0.1} 200x\,dx = \bigl[100x^2\bigr]_0^{0.1} = 100(0.01) = 1$ 焦耳。</li>
+      <li>從 $0.1$ 拉至 $0.2$ 公尺：$W_2 = \displaystyle\int_{0.1}^{0.2} 200x\,dx = \bigl[100x^2\bigr]_{0.1}^{0.2} = 100(0.04-0.01) = 3$ 焦耳。</li>
+    </ul>
+    （物理洞察：同樣拉長 $0.1$ 公尺，第二段作功竟然是第一段的 $3$ 倍，因為後段承受的彈力大得多！）
+  </div></details>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、隨堂練習</h2>
+<ol class="practice">
+  <li>求拋物線 $y=x^2-4x+3$ 與直線 $y=x-1$ 所圍成區域的面積。<div class="answer-space"></div></li>
+  <li>求曲線 $y=x^3$ 與直線 $y=x$ 所圍成封閉區域的總面積。<div class="answer-space"></div></li>
+  <li>利用水平切片法（對 $y$ 積分），求兩拋物線 $x=y^2$ 與 $x=2-y^2$ 所圍成區域的面積。<div class="answer-space"></div></li>
+  <li>有一立體，其底面為坐標平面上由 $x$ 軸、$y$ 軸與直線 $x+y=2$ 所圍成的直角三角形。若以垂直於 $x$ 軸的平面去截此立體，每一個截面都是正方形（底邊在底面上），求此立體的體積。<div class="answer-space"></div></li>
+  <li>將直線 $y=x+1$、$x$ 軸與直線 $x=0$、$x=3$ 所圍區域繞 $x$ 軸旋轉一圈，求旋轉體體積。<div class="answer-space"></div></li>
+  <li>將兩曲線 $y=x^2$ 與 $y=2x$ 所圍成的區域繞 $x$ 軸旋轉一圈，求旋轉體體積。<div class="answer-space"></div></li>
+  <li>某物體沿直線運動，速度為 $v(t)=3t^2-12$（公尺/秒）。求在 $t=0$ 到 $t=3$ 秒內的：<br>(1) 位移；　　(2) 總路程。<div class="answer-space"></div></li>
+  <li>求函數 $f(x)=x^2+2x$ 在區間 $[0,3]$ 上的平均值。<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案</summary><div>
+  1. 解交點：$x^2-4x+3=x-1 \implies x^2-5x+4=(x-1)(x-4)=0 \implies x=1, 4$。在 $[1,4]$ 上直線在上方：<br>
+  　$A=\displaystyle\int_1^4 \bigl[(x-1)-(x^2-4x+3)\bigr]\,dx = \int_1^4 (-x^2+5x-4)\,dx = \left[-\frac{x^3}{3}+\frac{5}{2}x^2-4x\right]_1^4 = \frac{9}{2}$。（或由 $\dfrac{1}{6}$ 公式：$\dfrac{1}{6}(4-1)^3=\dfrac{9}{2}$。）<br>
+  2. 解交點：$x^3=x \implies x(x-1)(x+1)=0 \implies x=-1, 0, 1$。因 $x^3-x$ 為奇函數，左右兩塊面積相等，在 $[0,1]$ 上 $x\ge x^3$：<br>
+  　$A=2\displaystyle\int_0^1 (x-x^3)\,dx = 2\left[\frac{x^2}{2}-\frac{x^4}{4}\right]_0^1 = 2\left(\frac{1}{2}-\frac{1}{4}\right) = \frac{1}{2}$。<br>
+  3. 解交點：$y^2=2-y^2 \implies y^2=1 \implies y=\pm 1$。在 $[-1,1]$ 上右側為 $x=2-y^2$、左側為 $x=y^2$：<br>
+  　$A=\displaystyle\int_{-1}^{1}\bigl[(2-y^2)-y^2\bigr]\,dy = 2\int_0^1 (2-2y^2)\,dy = 2\left[2y-\frac{2}{3}y^3\right]_0^1 = \frac{8}{3}$。<br>
+  4. 對 $x\in[0,2]$，底面上垂直於 $x$ 軸的弦長為 $s(x)=2-x$，故正方形截面面積 $A(x)=(2-x)^2$：<br>
+  　$V=\displaystyle\int_0^2 (2-x)^2\,dx = \left[-\frac{(2-x)^3}{3}\right]_0^2 = 0-\left(-\frac{8}{3}\right) = \frac{8}{3}$。<br>
+  5. 圓盤法：$V=\pi\displaystyle\int_0^3 (x+1)^2\,dx = \pi\left[\frac{(x+1)^3}{3}\right]_0^3 = \pi\left(\frac{64}{3}-\frac{1}{3}\right) = 21\pi$。<br>
+  6. 解交點：$x^2=2x \implies x=0, 2$。在 $[0,2]$ 上 $2x\ge x^2\ge 0$，套墊圈法（外半徑 $R=2x$、內半徑 $r=x^2$）：<br>
+  　$V=\pi\displaystyle\int_0^2 \bigl[(2x)^2-(x^2)^2\bigr]\,dx = \pi\left[\frac{4}{3}x^3-\frac{1}{5}x^5\right]_0^2 = \pi\left(\frac{32}{3}-\frac{32}{5}\right) = \frac{64\pi}{15}$。<br>
+  7. 取 $F(t)=t^3-12t$，得 $F(0)=0$、$F(2)=-16$、$F(3)=-9$。解 $v(t)=3(t-2)(t+2)=0$ 得折返點 $t=2\in[0,3]$。<br>
+  　(1) 位移 $=F(3)-F(0)=-9$ 公尺；<br>
+  　(2) 總路程 $=-\displaystyle\int_0^2 v(t)\,dt + \int_2^3 v(t)\,dt = -(-16) + \bigl(-9-(-16)\bigr) = 16 + 7 = 23$ 公尺。<br>
+  8. $f_{\text{avg}} = \dfrac{1}{3-0}\displaystyle\int_0^3 (x^2+2x)\,dx = \frac{1}{3}\left[\frac{x^3}{3}+x^2\right]_0^3 = \frac{1}{3}(9+9) = 6$。
+</div></details>
+
+<!-- ===================== 八 ===================== -->
+<h2>八、課後習題</h2>
+<p><strong>基礎題</strong></p>
+<ol class="practice">
+  <li>求拋物線 $y=6-x^2$ 與直線 $y=x$ 所圍成區域的面積。</li>
+  <li>求兩拋物線 $y=x^2-2x$ 與 $y=4-x^2$ 所圍成區域的面積。</li>
+  <li>將曲線 $y=2\sqrt{x}$、$x$ 軸與直線 $x=3$ 所圍區域繞 $x$ 軸旋轉一圈，求旋轉體體積。</li>
+  <li>將曲線 $y=x^3$（$0\le x\le 2$）、$y$ 軸與直線 $y=8$ 所圍區域繞 $y$ 軸旋轉一圈，求旋轉體體積。</li>
+  <li>某質點沿數線運動，速度為 $v(t)=6t-2t^2$（公尺/秒），已知初始位置 $s(0)=1$（公尺）。求在 $t=0$ 到 $t=4$ 秒內的：<br>(1) 位移與 $t=4$ 秒時的位置；　　(2) 總路程。</li>
+</ol>
+<p><strong>進階題</strong></p>
+<ol class="practice" start="6">
+  <li>求拋物線 $y=x^2$、過點 $(2,4)$ 的切線以及 $x$ 軸所圍成區域的面積。</li>
+  <li>設區域 $R$ 由曲線 $y=\sqrt{x}$ 與直線 $y=\dfrac{1}{2}x$ 所圍成，試求：<br>(1) 將 $R$ 繞 $x$ 軸旋轉一圈的體積；　　(2) 將 $R$ 繞水平直線 $y=-1$ 旋轉一圈的體積。</li>
+  <li>有一立體，其底面為坐標平面上由拋物線 $y=x^2$ 與直線 $y=4$ 所圍成的區域。若垂直於 $y$ 軸的每一個截面都是半圓（直徑為底面上平行於 $x$ 軸的弦），求此立體的體積。</li>
+  <li>某水槽原本裝有 $100$ 公升的水，在 $t\in[0,6]$ 分鐘內，進水速率為 $f(t)=36+3t$（公升/分），同時底部排水速率為 $g(t)=3t^2$（公升/分）。<br>(1) 求前 $6$ 分鐘內水槽水量的淨變化量及 $t=6$ 分鐘時的水量；<br>(2) 在 $t\in[0,6]$ 之間，水槽水量在第幾分鐘達到最大值？最大水量是多少公升？</li>
+</ol>
+<p><strong>挑戰題</strong></p>
+<ol class="practice" start="10">
+  <li><strong>球冠體積公式</strong>：一個半徑為 $R$ 的實心球體，被一個距離球心 $R-h$ 的平面截去頂部，形成高度為 $h$（$0\le h\le 2R$）的<strong>球冠</strong>。利用旋轉體定積分證明此球冠的體積為
+    $$V = \pi h^2\left(R-\frac{h}{3}\right),$$
+    並分別代入 $h=R$（半球）與 $h=2R$（整球）驗證是否吻合已知公式。</li>
+  <li>設過原點的直線 $y=mx$（$0 \lt  m \lt  4$）將拋物線 $y=4x-x^2$ 與 $x$ 軸所圍成的區域平分為面積相等的兩塊，求實數 $m$ 的值。</li>
+  <li><strong>甜甜圈（圓環體，Torus）的體積</strong>：將坐標平面上的圓 $(x-3)^2+y^2=1$ 所圍成的圓盤繞 $y$ 軸旋轉一圈，形成一個形似甜甜圈的圓環體。試利用墊圈法（對 $y$ 積分），並結合半圓幾何積分 $\displaystyle\int_{-1}^{1}\sqrt{1-y^2}\,dy=\frac{\pi}{2}$，求此圓環體的體積。</li>
+</ol>
+<details><summary>課後習題答案</summary><div>
+  1. 解交點：$6-x^2=x \implies (x+3)(x-2)=0 \implies x=-3, 2$。在 $[-3,2]$ 上 $6-x^2\ge x$：<br>
+  　$A=\displaystyle\int_{-3}^{2}(6-x-x^2)\,dx = \left[6x-\frac{x^2}{2}-\frac{x^3}{3}\right]_{-3}^{2} = \frac{125}{6}$。（或由 $\dfrac{1}{6}$ 公式：$\dfrac{1}{6}(2-(-3))^3=\dfrac{125}{6}$。）<br>
+  2. 解交點：$x^2-2x=4-x^2 \implies 2(x-2)(x+1)=0 \implies x=-1, 2$。在 $[-1,2]$ 上 $4-x^2\ge x^2-2x$：<br>
+  　$A=\displaystyle\int_{-1}^{2}(4+2x-2x^2)\,dx = \left[4x+x^2-\frac{2}{3}x^3\right]_{-1}^{2} = \frac{20}{3}-\left(-\frac{7}{3}\right) = 9$。（或 $\dfrac{|-2|}{6}(3)^3=9$。）<br>
+  3. 圓盤法：$V=\pi\displaystyle\int_0^3 \bigl(2\sqrt{x}\bigr)^2\,dx = \pi\int_0^3 4x\,dx = \pi\bigl[2x^2\bigr]_0^3 = 18\pi$。<br>
+  4. 改寫為 $x=y^{1/3}$（$y\in[0,8]$），繞 $y$ 軸用圓盤法：<br>
+  　$V=\pi\displaystyle\int_0^8 \bigl(y^{1/3}\bigr)^2\,dy = \pi\int_0^8 y^{2/3}\,dy = \pi\left[\frac{3}{5}y^{5/3}\right]_0^8 = \pi\cdot\frac{3}{5}\cdot 32 = \frac{96\pi}{5}$。<br>
+  5. 取反導數 $F(t)=3t^2-\dfrac{2}{3}t^3$，得 $F(0)=0$、$F(3)=9$、$F(4)=\dfrac{16}{3}$。解 $v(t)=2t(3-t)=0$ 得折返時刻 $t=3\in(0,4)$。<br>
+  　(1) 位移 $=F(4)-F(0)=\dfrac{16}{3}$ 公尺；位置 $s(4)=1+\dfrac{16}{3}=\dfrac{19}{3}$ 公尺；<br>
+  　(2) 總路程 $=\bigl[F(3)-F(0)\bigr]-\bigl[F(4)-F(3)\bigr] = 9 - \left(\dfrac{16}{3}-9\right) = 9 + \dfrac{11}{3} = \dfrac{38}{3}$ 公尺。<br>
+  6. 導數 $y'=2x$，在 $(2,4)$ 處切線斜率為 $4$，切線為 $y=4x-4$（與 $x$ 軸交於 $(1,0)$）。<br>
+  　方法一（對 $y$ 積分，$y\in[0,4]$，右界 $x=\dfrac{y}{4}+1$、左界 $x=\sqrt{y}$）：<br>
+  　$A=\displaystyle\int_0^4\left(\frac{y}{4}+1-\sqrt{y}\right)\,dy = \left[\frac{y^2}{8}+y-\frac{2}{3}y^{3/2}\right]_0^4 = 2+4-\frac{16}{3} = \frac{2}{3}$。<br>
+  　（方法二：拋物線在 $[0,2]$ 下方面積 $\dfrac{8}{3}$ 減去切線與 $x$ 軸圍成的直角三角形面積 $\dfrac{1}{2}(1)(4)=2$，同樣得 $\dfrac{2}{3}$！）<br>
+  7. 解交點：$\sqrt{x}=\dfrac{1}{2}x \implies x=0, 4$。在 $[0,4]$ 上 $\sqrt{x}\ge\dfrac{1}{2}x$。<br>
+  　(1) 繞 $x$ 軸：$V_1=\pi\displaystyle\int_0^4\left(x-\frac{x^2}{4}\right)\,dx = \pi\left[\frac{x^2}{2}-\frac{x^3}{12}\right]_0^4 = \pi\left(8-\frac{16}{3}\right) = \frac{8\pi}{3}$；<br>
+  　(2) 繞 $y=-1$：外半徑 $R=\sqrt{x}+1$、內半徑 $r=\dfrac{1}{2}x+1$，故 $R^2-r^2=(x+2\sqrt{x}+1)-\left(\dfrac{x^2}{4}+x+1\right)=2\sqrt{x}-\dfrac{x^2}{4}$：<br>
+  　$V_2=\pi\displaystyle\int_0^4\left(2x^{1/2}-\frac{1}{4}x^2\right)\,dx = \pi\left[\frac{4}{3}x^{3/2}-\frac{1}{12}x^3\right]_0^4 = \pi\left(\frac{32}{3}-\frac{16}{3}\right) = \frac{16\pi}{3}$。<br>
+  8. 沿 $y$ 軸切片（$y\in[0,4]$）：弦兩端為 $x=\pm\sqrt{y}$，故半圓直徑 $d=2\sqrt{y}$、半徑 $r=\sqrt{y}$，截面面積 $A(y)=\dfrac{1}{2}\pi r^2=\dfrac{1}{2}\pi y$：<br>
+  　$V=\displaystyle\int_0^4 \frac{1}{2}\pi y\,dy = \frac{\pi}{2}\left[\frac{y^2}{2}\right]_0^4 = 4\pi$。<br>
+  9. 淨進水速率 $W'(t)=f(t)-g(t)=36+3t-3t^2 = -3(t-4)(t+3)$。<br>
+  　(1) 淨變化量 $=\displaystyle\int_0^6(36+3t-3t^2)\,dt = \left[36t+\frac{3}{2}t^2-t^3\right]_0^6 = 216+54-216 = 54$ 公升；$t=6$ 分鐘時水量 $=100+54=154$ 公升。<br>
+  　(2) 在 $[0,6]$ 上，$W'(t)$ 在 $t=4$ 由正轉負（先增後減），故在第 <strong>$4$ 分鐘</strong>水量達最大值：<br>
+  　$W(4) = 100 + \left[36t+\dfrac{3}{2}t^2-t^3\right]_0^4 = 100 + (144+24-64) = 204$ 公升。<br>
+  10. 將半圓 $y=\sqrt{R^2-x^2}$ 在 $[R-h, R]$ 上繞 $x$ 軸旋轉：<br>
+  　$V = \pi\displaystyle\int_{R-h}^{R}(R^2-x^2)\,dx = \pi\left[R^2 x - \frac{x^3}{3}\right]_{R-h}^{R} = \pi\left[\frac{2}{3}R^3 - R^2(R-h) + \frac{(R-h)^3}{3}\right]$。<br>
+  　展開 $(R-h)^3=R^3-3R^2h+3Rh^2-h^3$ 代入化簡，得 $V=\pi\left(Rh^2-\dfrac{h^3}{3}\right)=\pi h^2\left(R-\dfrac{h}{3}\right)$。<br>
+  　驗證：$h=R$ 時 $V=\pi R^2\left(\dfrac{2}{3}R\right)=\dfrac{2}{3}\pi R^3$（半球 ✔）；$h=2R$ 時 $V=\pi(4R^2)\left(\dfrac{R}{3}\right)=\dfrac{4}{3}\pi R^3$（整球 ✔）。<br>
+  11. 原拋物線與 $x$ 軸交於 $x=0, 4$，總面積 $A=\dfrac{1}{6}(4-0)^3=\dfrac{32}{3}$。<br>
+  　拋物線與 $y=mx$ 交於 $4x-x^2=mx \implies x=0$ 與 $x=4-m$，上方區域面積 $A_{\text{上}}=\displaystyle\int_0^{4-m}\bigl[(4-m)x-x^2\bigr]\,dx = \frac{1}{6}(4-m)^3$。<br>
+  　令 $\dfrac{1}{6}(4-m)^3 = \dfrac{1}{2}\cdot\dfrac{1}{6}(4)^3 \implies (4-m)^3=32 \implies 4-m=\sqrt[3]{32}=2\sqrt[3]{4} \implies m=4-2\sqrt[3]{4}$。<br>
+  12. 由 $(x-3)^2=1-y^2$（$y\in[-1,1]$），解得右半圓 $x_R=3+\sqrt{1-y^2}$（外半徑 $R$）與左半圓 $x_L=3-\sqrt{1-y^2}$（內半徑 $r$）。<br>
+  　利用平方差展開：$R^2-r^2 = \left(3+\sqrt{1-y^2}\right)^2 - \left(3-\sqrt{1-y^2}\right)^2 = 4\cdot 3\cdot\sqrt{1-y^2} = 12\sqrt{1-y^2}$！<br>
+  　套墊圈法（對 $y$ 積分）：$V = \pi\displaystyle\int_{-1}^{1} 12\sqrt{1-y^2}\,dy = 12\pi\cdot\frac{\pi}{2} = 6\pi^2$。
+</div></details>
+
+<!-- ===================== 九 ===================== -->
+<h2>九、重點整理</h2>
+<div class="box tip">
+  <table>
+    <tr><th>應用主題</th><th>核心公式</th><th>關鍵口訣與防呆提醒</th></tr>
+    <tr><td>兩曲線間面積（對 $x$）</td><td>$A=\displaystyle\int_a^b \bigl|f(x)-g(x)\bigr|\,dx$</td><td>先解交點定上下限；交叉就分段，逐段「上減下」；拋物線兩根弓形速算 $\dfrac{|a|}{6}(\beta-\alpha)^3$</td></tr>
+    <tr><td>兩曲線間面積（對 $y$）</td><td>$A=\displaystyle\int_c^d \bigl[p(y)-q(y)\bigr]\,dy$</td><td>垂直切會換邊界或帶根號時，改水平切「右減左」；上下限務必填 $y$ 坐標！</td></tr>
+    <tr><td>截面切片法體積</td><td>$V=\displaystyle\int_a^b A(x)\,dx$</td><td>畫底面找弦長 $s(x)\to$ 套幾何公式寫 $A(x)\to$ 積分；推出所有錐體 $V=\dfrac{1}{3}Bh$</td></tr>
+    <tr><td>旋轉體（圓盤／墊圈）</td><td>$V=\pi\displaystyle\int \bigl(R^2-r^2\bigr)\,dx$（或 $dy$）</td><td>繞哪軸就對該變數積分；永遠畫圖量「外半徑 $R$、內半徑 $r$」；先平方再相減，別漏 $\pi$！</td></tr>
+    <tr><td>直線運動</td><td>位移 $\displaystyle\int_a^b v(t)\,dt$；總路程 $\displaystyle\int_a^b |v(t)|\,dt$</td><td>位置要加初值 $s(t_0)$；總路程先找 $v(t)=0$ 折返點分段取正；$a(t)\to v(t)\to s(t)$</td></tr>
+    <tr><td>淨變化量與平均值</td><td>$\Delta F=\displaystyle\int_a^b F'(t)\,dt$；$f_{\text{avg}}=\dfrac{1}{b-a}\displaystyle\int_a^b f(x)\,dx$</td><td>變化率積分得淨增減（求總量別忘加初值）；平均值＝總積分 $\div$ 區間寬（削峰填谷）</td></tr>
+  </table>
+  <p>恭喜你完成了高中三年級（數甲）的壓軸單元〈<strong>積分的應用</strong>〉，也為整個高中數學旅程畫下圓滿句點！這一課所有看似不同的面積、體積、運動與平均值公式，背後都源自同一個微積分靈魂——「<strong>分割、近似、累加、取極限</strong>」。帶著這套思維邁向下一階段的<strong>大學微積分</strong>，你將進一步探索超越函數與多變數的<strong>重積分、曲線弧長、曲面面積、微分方程</strong>，親眼見證數學如何成為物理、工程與資料科學最強大的語言！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_10_積分.html">← 上一課：積分</a>
+  <span></span>
+</footer>
+</div>
+</body>
+</html>

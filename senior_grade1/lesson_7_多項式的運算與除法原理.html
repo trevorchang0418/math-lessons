@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中一年級｜第 7 課 多項式的運算與除法原理</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">高中一年級</a> › 第 7 課</nav>
+
+<header class="lesson">
+  <div class="tag">高中一年級・第 7 課</div>
+  <h1>多項式的運算與除法原理</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>能辨認多項式，說出它的次數、首項係數、常數項，並判斷兩個多項式是否相等。</li>
+    <li>熟練多項式的加法、減法、乘法，理解「乘積的次數等於次數相加」以及係數如何決定次數。</li>
+    <li>會用乘法公式與展開技巧處理常見的乘積，並能反過來由對稱式求值。</li>
+    <li>理解多項式除法的意義，會用長除法與綜合除法求商式與餘式。</li>
+    <li>理解並運用餘式定理、因式定理，快速求餘式與判斷因式。</li>
+    <li>能把「除法原理」用在求未知係數、因式分解與後續的多項式函數圖形上。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li><strong>國中的多項式運算</strong>：合併同類項、分配律、直式乘法；例如 $(2x+3)(x-4)=2x^2-5x-12$。</li>
+    <li><strong>乘法公式</strong>：$(a+b)^2=a^2+2ab+b^2$、$(a-b)^2=a^2-2ab+b^2$、$(a+b)(a-b)=a^2-b^2$。</li>
+    <li><strong>指數律</strong>：$x^m\cdot x^n=x^{m+n}$、$(x^m)^n=x^{mn}$；這一課的次數計算全靠它。</li>
+    <li><strong>函數的概念</strong>（國二〈線型函數及其圖形〉、國三〈二次函數〉）：把 $x$ 代入 $f(x)$ 得到一個值；多項式就是一種最常見的函數。</li>
+    <li><strong>直線與圓的關係</strong>（第 6 課）：用「代入消去一個變數」把幾何問題化成方程式；同樣的精神會用在多項式除法。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 這一課在學什麼、為什麼要學</span>
+  <p>國中我們已經算過 $3x^2-2x+1$ 這種式子，也學過把它們相加、相乘。這一課要把「多項式」當成一個正式的數學物件來研究：它由哪些零件組成？兩個多項式相乘之後次數會怎麼變？把一個多項式除以另一個多項式，會剩下什麼？</p>
+  <p>這些問題看起來只是「算得更複雜」，其實背後有一個非常強的工具——<strong>除法原理</strong>。它告訴我們：任何多項式 $f(x)$ 除以 $g(x)$，都可以寫成
+  $$f(x)=g(x)q(x)+r(x),$$
+  其中餘式 $r(x)$ 的次數比 $g(x)$ 小。這個式子有兩個重要的用途：第一，當除式是一次式 $x-c$ 時，餘式只是一個常數，而且剛好等於 $f(c)$（餘式定理）；第二，當餘式為 $0$ 時，$g(x)$ 就是 $f(x)$ 的因式（因式定理）。於是「求函數值」「判斷因式」「解高次方程式」「畫多項式圖形」全部可以用除法串起來。</p>
+  <p>第 9 課〈多項式函數的圖形〉會用這一課的除法與因式分解，找出圖形與 $x$ 軸的交點、討論圖形的形狀；第 10 課〈多項式不等式〉則靠因式分解決定正負區間。所以這一課是整個多項式章節的地基，務必把長除法與綜合除法練到不用想就能算。</p>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、多項式的定義與次數</h2>
+<p>先看幾個式子：$5x^3-2x+7$、$\sqrt2\,x^2-\dfrac13$、$4$、$x^5$。它們的共同點是「由 $x$ 的非負整數次方乘上實數係數，再相加而成」。這種式子就是<strong>多項式</strong>。相對地，$\dfrac{1}{x}$、$\sqrt{x}$、$|x|$ 都不屬於多項式，因為它們不是「$x$ 的非負整數次方」的組合。</p>
+
+<div class="box def">
+  <span class="label">定義　多項式、次數、係數</span>
+  <p>設 $n$ 為非負整數，$a_n,a_{n-1},\ldots,a_1,a_0$ 為實數且 $a_n\ne0$。形如</p>
+  $$f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0$$
+  <p>的式子稱為<strong>$x$ 的多項式</strong>（或<strong>多項式函數</strong>）。其中：</p>
+  <ul>
+    <li>$n$ 稱為 $f(x)$ 的<strong>次數</strong>，記作 $\deg f=n$。</li>
+    <li>$a_n$ 稱為<strong>首項係數</strong>（最高次項的係數），$a_nx^n$ 稱為<strong>首項</strong>。</li>
+    <li>$a_k$ 稱為<strong>$k$ 次項係數</strong>；$a_0$ 稱為<strong>常數項</strong>。</li>
+    <li>只有一項的多項式稱為<strong>單項式</strong>，例如 $3x^4$、$-7$。</li>
+    <li>所有係數都是 $0$ 的多項式稱為<strong>零多項式</strong>，記作 $0$。零多項式<strong>不規定次數</strong>（有些書寫成 $-\infty$）。</li>
+    <li>次數為 $0$ 的非零多項式就是非零常數，例如 $f(x)=5$。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">白話說明　看懂多項式的四個名詞</span>
+  <p>拿 $f(x)=5x^3-2x+7$ 當例子，把它拆開來看：</p>
+  <ul>
+    <li><strong>次數</strong>：所有項中 $x$ 的<strong>最大指數</strong>。$5x^3$ 的指數是 $3$，其他項的指數更小，所以次數是 $3$。</li>
+    <li><strong>首項係數</strong>：次數最大那一項前面的數字。$5x^3$ 前面是 $5$，所以首項係數是 $5$。</li>
+    <li><strong>常數項</strong>：不含 $x$ 的那一項。這裡是 $+7$，所以常數項是 $7$。</li>
+    <li><strong>各次項係數</strong>：$x$ 的某個次方前面的數。$x^1$ 項的係數是 $-2$；$x^2$ 項沒有出現，可以看成 $0\cdot x^2$，係數是 $0$。</li>
+  </ul>
+  <p>小技巧：讀次數時，先找「指數最大的那一項」，它前面的符號要帶著。例如 $-4x^6$ 的次數是 $6$，首項係數是 $-4$，不是 $4$。</p>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼多項式只允許「非負整數次方」？</span>
+  <p>這不是隨便規定的，而是為了讓這個家族具備三個好性質：</p>
+  <ul>
+    <li><strong>加減乘不會跑出家族之外。</strong>兩個多項式相加、相減、相乘，結果仍然是非負整數次方的組合（次數只會相加或取大），所以我們可以放心地一直算下去。若允許 $x^{-1}$，相乘時次方可能變成負的；若允許 $\sqrt{x}=x^{1/2}$，相乘會出現 $x^{3/2}$，家族就被破壞了。</li>
+    <li><strong>每個實數 $x$ 都能代入。</strong>$x^{-1}$ 在 $x=0$ 沒有意義，$\sqrt{x}$ 在 $x\lt 0$ 沒有意義；多項式則對所有實數都有定義，這讓「函數值 $f(c)$」永遠可以談。</li>
+    <li><strong>遠方的行為很單純。</strong>當 $|x|$ 很大時，最高次項 $a_nx^n$ 會壓過其他所有項，所以多項式的圖形在左右兩端只有「往上」或「往下」兩種趨勢。這個性質是下一課畫圖的基礎。</li>
+  </ul>
+  <p>至於 $|x|$，它在 $x=0$ 附近有一個尖角，不能用單一個多項式公式描述；它其實是「分段」的，不屬於多項式。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基本）</span>
+  判斷下列各式是否為 $x$ 的多項式；若是，寫出次數、首項係數與常數項。<br>
+  (1) $3x^4-2x^2+5$　(2) $x^3-\dfrac{2}{x}+1$　(3) $\sqrt2\,x^2-x+\dfrac13$<br>
+  (4) $(x^2+1)(x-3)-x^3$　(5) $|x|+1$　(6) $0$　(7) $(x+1)^2-(x^2+2x)$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先看有沒有出現「$x$ 在分母」「$x$ 在根號裡」「$x$ 在絕對值裡」；若有就不是多項式。若是，就先化簡再讀次數。<br>
+    (1) 是。次數 $4$，首項係數 $3$，常數項 $5$。<br>
+    (2) 否。$x^3-\dfrac{2}{x}+1=x^3-2x^{-1}+1$ 出現負次方，不是多項式。<br>
+    (3) 是。次數 $2$，首項係數 $\sqrt2$，常數項 $\dfrac13$。係數可以是無理數，只要它是實數即可。<br>
+    (4) 先展開：$(x^2+1)(x-3)=x^3-3x^2+x-3$，再減 $x^3$ 得 $-3x^2+x-3$。是二次多項式，首項係數 $-3$，常數項 $-3$。<strong>注意：</strong>不能看到 $x^3$ 就說三次，要先化簡，最高次項可能抵消。<br>
+    (5) 否。$|x|$ 不是多項式（在 $x=0$ 有尖角，且無法寫成非負整數次方的組合）。<br>
+    (6) 是零多項式，但<strong>次數未定義</strong>；首項係數與常數項都是 $0$。<br>
+    (7) 展開：$(x+1)^2=x^2+2x+1$，減去 $x^2+2x$ 得 $1$。是零次多項式（非零常數），次數 $0$，首項係數 $1$，常數項 $1$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（次數的條件）</span>
+  設 $f(x)=(a-2)x^3+(b+1)x^2+(c-3)x+7$，其中 $a,b,c$ 為實數。<br>
+  (1) 若 $f(x)$ 是二次多項式，求 $a$ 與 $b$ 的條件。<br>
+  (2) 若 $f(x)$ 是一次多項式，求 $a,b,c$ 的條件。<br>
+  (3) 若 $f(x)$ 是零次多項式，求 $a,b,c$ 的值。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>「次數是 $n$」的意思是：$n$ 次項係數<strong>不為 $0$</strong>，而所有比 $n$ 高的次方係數<strong>都為 $0$</strong>。<br>
+    (1) 二次：$x^3$ 項必須消失，$x^2$ 項必須留下。
+    $$a-2=0\ \Rightarrow\ a=2,\qquad b+1\ne0\ \Rightarrow\ b\ne-1.$$
+    （$c$ 沒有限制。）<br>
+    (2) 一次：$x^3$、$x^2$ 項都要消失，$x$ 項要留下。
+    $$a=2,\qquad b=-1,\qquad c-3\ne0\ \Rightarrow\ c\ne3.$$
+    (3) 零次：$x^3$、$x^2$、$x$ 項都消失，只剩常數 $7\ne0$。
+    $$a=2,\qquad b=-1,\qquad c=3.$$
+    此時 $f(x)=7$，確實是零次多項式。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（多項式相等）</span>
+  若對所有實數 $x$，$(a-1)x^2+(b+2)x+c=3x^2-x+4$ 都成立，求 $a,b,c$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>兩個多項式要「對所有 $x$ 都相等」，唯一的辦法是<strong>同次項的係數全部相同</strong>。這是因為把右邊移到左邊後，得到一個「有無限多個根」的多項式；一個非零多項式不可能有無限多個根，所以它只能是零多項式，係數全為 $0$。<br>
+    比較係數：
+    $$a-1=3\ \Rightarrow\ a=4,\qquad b+2=-1\ \Rightarrow\ b=-3,\qquad c=4.$$
+    驗算：$3x^2-x+4$，與右邊一致。✔<br>
+    <strong>提醒：</strong>「比較係數」的前提是等式對<strong>所有</strong> $x$ 成立（恆等式）。如果只對某一個 $x$ 成立，就不能比較係數，只能代入那個 $x$ 得到一個方程式。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（應用：盒子的體積是幾次多項式）</span>
+  一張邊長 $20$ 公分的正方形硬紙板，在四個角各剪掉邊長 $x$ 公分的小正方形，再把四邊折起來，做成一個無蓋的長方體盒子（$0\lt x\lt 10$）。<br>
+  (1) 寫出盒子的體積 $V(x)$。<br>
+  (2) 說明 $V(x)$ 是幾次多項式，並求首項係數。<br>
+  (3) 求 $x=2$ 時的體積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>剪完之後，盒子的<strong>高</strong>就是剪掉的正方形邊長 $x$。盒子的<strong>底</strong>是原本邊長扣掉左右各一個 $x$，也就是 $20-2x$，所以底是邊長 $20-2x$ 的正方形。<br>
+    <strong>(1)</strong> 底面積為 $(20-2x)^2$，高為 $x$，所以
+    $$V(x)=x(20-2x)^2=x(400-80x+4x^2)=4x^3-80x^2+400x.$$
+    展開時用到乘法公式 $(a-b)^2=a^2-2ab+b^2$，其中 $a=20$、$b=2x$。<br>
+    <strong>(2)</strong> 由次數的性質，$\deg x=1$，$\deg (20-2x)^2=2$，相乘後次數為 $1+2=3$。首項係數為 $1\cdot(-2)^2=4$，與展開式的 $4x^3$ 一致。所以 $V(x)$ 是<strong>三次多項式</strong>，首項係數是 $4$。<br>
+    <strong>(3)</strong> 代入 $x=2$：$V(2)=4\cdot8-80\cdot4+400\cdot2=32-320+800=512$（立方公分）。<br>
+    <strong>檢查：</strong>直接算：底邊 $20-4=16$，底面積 $256$，高 $2$，體積 $256\times2=512$。✔<br>
+    <strong>意義：</strong>次數是 $3$，來自「長 $\times$ 寬 $\times$ 高」三個因子相乘，正是次數相加的性質。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（多項式的定義與次數）</span>
+  <ul>
+    <li><strong>把「看起來的最高次」當成次數：</strong>例如 $x^3-x^3+2x$ 看起來有三次，但三次項抵消了，正確次數是 $1$。要先化簡再判斷。</li>
+    <li><strong>把分母或根號裡的 $x$ 當成多項式的一部分：</strong>$\dfrac{1}{x}+x$ 不是多項式，因為含有 $x^{-1}$。</li>
+    <li><strong>把零多項式的次數說成 $0$：</strong>零多項式沒有次數；次數是 $0$ 的是「非零常數」，例如 $5$。</li>
+    <li><strong>漏掉係數的負號或分數：</strong>$-\dfrac34x^2$ 的首項係數是 $-\dfrac34$，不要寫成 $\dfrac34$。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 本節小結（一）</span>
+  <ul>
+    <li>多項式是「$x$ 的非負整數次方乘實數係數，再相加」的式子，$x$ 不能出現在分母、根號或絕對值裡。</li>
+    <li>次數是最大指數；首項係數是最高次項前的數；常數項是不含 $x$ 的項。</li>
+    <li>判斷次數前必須先合併同類項，因為最高次項可能抵消。</li>
+    <li>「次數是 $n$」等於：$n$ 次項係數不為 $0$，且比 $n$ 高的次項係數都為 $0$（例題 2）。</li>
+    <li>兩多項式對所有實數 $x$ 都相等時，同次項係數必定相等（例題 3）。</li>
+  </ul>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、多項式的加法、減法與乘法</h2>
+<p>多項式的加減法就是「合併同類項」：把相同次方的項係數相加減。乘法則是分配律的反覆使用：每一項都要乘遍另一個多項式的每一項。這些國中都做過，這一節要把「次數會怎麼變」講清楚，因為次數是判斷多項式行為的第一把鑰匙。</p>
+
+<div class="box thm">
+  <span class="label">性質　加減與乘積的次數</span>
+  設 $f(x),g(x)$ 為非零多項式，$\deg f=m$、$\deg g=n$。
+  <ul>
+    <li>$\deg(f\pm g)\le\max(m,n)$。最高次項<strong>可能抵消</strong>，所以次數可能變小。</li>
+    <li>$\deg(fg)=m+n$。乘積的次數<strong>剛好等於</strong>兩個次數相加。</li>
+    <li>若 $f$ 的首項係數為 $a_m$、$g$ 的首項係數為 $b_n$，則 $fg$ 的首項係數為 $a_mb_n$。</li>
+    <li>特別地，$\deg(f^k)=k\deg f$（$k$ 為正整數）。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼乘積的次數一定相加，不會抵消？</span>
+  <p>把兩個多項式寫成「由高次到低次」：</p>
+  $$f(x)=a_mx^m+\cdots,\qquad g(x)=b_nx^n+\cdots$$
+  <p>其中 $\cdots$ 代表次數比 $m$、$n$ 低的項。相乘時，要得到 $x^{m+n}$，唯一的方法是「$f$ 的最高次項乘 $g$ 的最高次項」：</p>
+  $$a_mx^m\cdot b_nx^n=a_mb_n\,x^{m+n}.$$
+  <p>其他任何配對（例如 $a_mx^m$ 乘 $g$ 的較低次項，或 $f$ 的較低次項乘 $b_nx^n$）次數都小於 $m+n$，不可能再產生 $x^{m+n}$ 項。因此 $x^{m+n}$ 項的係數就是 $a_mb_n$。又因為 $a_m\ne0$、$b_n\ne0$，所以 $a_mb_n\ne0$，這一項不會消失，次數就是 $m+n$。</p>
+  <p>加法則不同：$f(x)=x^2+x$ 與 $g(x)=-x^2+x$ 的最高次項係數 $1$ 與 $-1$ 相加為 $0$，$f+g=2x$ 的次數只剩 $1$。所以加減的次數只能說「不超過較大的那個」，不能保證相等。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（基本運算）</span>
+  設 $f(x)=2x^3-3x+1$、$g(x)=x^2+2x-5$。求 $f(x)+g(x)$、$f(x)-g(x)$、$f(x)g(x)$，並寫出乘積的次數與首項係數。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>加減時把同次項對齊；乘法時把 $f$ 的每一項分別乘 $g$，再合併。<br>
+    <strong>(1) 加法：</strong>缺的項補 $0$。
+    $$(2x^3-3x+1)+(x^2+2x-5)=2x^3+x^2+(-3+2)x+(1-5)=2x^3+x^2-x-4.$$
+    <strong>(2) 減法：</strong>注意減號要分配到 $g$ 的每一項。
+    $$(2x^3-3x+1)-(x^2+2x-5)=2x^3-x^2+(-3-2)x+(1+5)=2x^3-x^2-5x+6.$$
+    <strong>(3) 乘法：</strong>
+    $$\begin{aligned}
+    f(x)g(x)&=2x^3(x^2+2x-5)-3x(x^2+2x-5)+1(x^2+2x-5)\\
+    &=2x^5+4x^4-10x^3-3x^3-6x^2+15x+x^2+2x-5\\
+    &=2x^5+4x^4-13x^3-5x^2+17x-5.
+    \end{aligned}$$
+    次數 $3+2=5$，首項係數 $2\cdot1=2$，與結果一致。✔
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（次數與首項係數的推理）</span>
+  設 $f(x)$ 與 $g(x)$ 都是三次多項式，首項係數分別為 $2$ 與 $k$（$k$ 為實數）。<br>
+  (1) 求 $f(x)g(x)$ 的次數與首項係數。<br>
+  (2) 若 $f(x)+g(x)$ 是二次多項式，求 $k$。<br>
+  (3) 若 $f(x)+g(x)$ 仍是三次多項式，求 $k$ 的條件。
+  <details><summary>看詳解</summary><div>
+    (1) 次數 $3+3=6$；首項係數 $2\cdot k=2k$。<br>
+    (2) 兩個三次項相加：$2x^3+kx^3=(2+k)x^3$。要讓三次項消失、次數降為 $2$，必須 $2+k=0$，所以 $k=-2$。<br>
+    (3) 三次項要留下，必須 $2+k\ne0$，即 $k\ne-2$。<br>
+    <strong>注意：</strong>本題只知道「三次」與首項係數，並不知道其他項係數，所以只能判斷最高次項；這正是次數性質的用途——不必展開全部，就能掌握最高次的行為。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（只求某一項係數）</span>
+  求 $(2x^2-3x+1)(x^2+4x-2)$ 展開後 $x^2$ 項的係數。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>不必整式展開，只要找出「相乘後次數為 $2$」的所有配對。<br>
+    第一個多項式的次數為 $2,1,0$，第二個也是 $2,1,0$。兩邊次數相加要等於 $2$，可能的配對有：
+    <ul>
+      <li>$2+0$：$2x^2\cdot(-2)=-4x^2$；</li>
+      <li>$1+1$：$(-3x)\cdot(4x)=-12x^2$；</li>
+      <li>$0+2$：$1\cdot x^2=x^2$。</li>
+    </ul>
+    係數相加：$-4-12+1=-15$。所以 $x^2$ 項係數是 $-15$。<br>
+    驗算（完整展開）：$2x^4+8x^3-4x^2-3x^3-12x^2+6x+x^2+4x-2=2x^4+5x^3-15x^2+10x-2$。✔
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（應用：草地面積與擴大後增加多少）</span>
+  一塊長方形草地，長為 $x+3$ 公尺，寬為 $2x-1$ 公尺。<br>
+  (1) 求草地面積 $A(x)$。<br>
+  (2) 若長與寬各增加 $1$ 公尺，求面積增加多少？用多項式表示，並用 $x=2$ 檢查。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>長方形面積 $=$ 長 $\times$ 寬，所以面積是兩個一次式相乘，要用分配律展開。擴大之後用同樣的方法算新面積，再把「新面積 $-$ 舊面積」算出來。<br>
+    <strong>(1)</strong>
+    $$A(x)=(x+3)(2x-1)=2x^2-x+6x-3=2x^2+5x-3.$$
+    <strong>(2)</strong> 新長為 $x+4$，新寬為 $2x$，新面積為
+    $$(x+4)(2x)=2x^2+8x.$$
+    增加的面積為
+    $$(2x^2+8x)-(2x^2+5x-3)=3x+3.$$
+    減法時要把 $-(2x^2+5x-3)$ 的每一項變號，所以常數項 $-3$ 變成 $+3$。<br>
+    <strong>檢查：</strong>$x=2$ 時，舊面積 $5\times3=15$，新面積 $6\times4=24$，增加 $9$；代入 $3x+3$ 得 $9$。✔
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（易錯陷阱：減法時的符號）</span>
+  已知 $f(x)=3x^2-x+5$，$g(x)=x^2-4x-2$，求 $f(x)-g(x)$。<br>
+  有同學的答案寫成 $2x^2+3x+3$。請找出錯誤並寫出正確答案。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>減去一個多項式，等於加上它的「相反數」。也就是 $g(x)$ 的<strong>每一項</strong>都要變號，然後再與 $f(x)$ 合併。<br>
+    $$f(x)-g(x)=f(x)+(-x^2+4x+2).$$
+    逐項相加：
+    <ul>
+      <li>$x^2$ 項：$3-1=2$；</li>
+      <li>$x$ 項：$-1+4=3$；</li>
+      <li>常數項：$5+2=7$。</li>
+    </ul>
+    正確答案是 $2x^2+3x+7$。<br>
+    <strong>錯誤來源：</strong>答案 $2x^2+3x+3$ 的常數項錯了。這位同學的 $x^2$ 與 $x$ 項都正確，卻把 $g$ 的常數項 $-2$ 直接拿來相減（$5-2=3$），忘記要變號成 $+2$。<br>
+    <strong>檢查：</strong>代入 $x=0$：$f(0)=5$，$g(0)=-2$，$f(0)-g(0)=5+2=7$，與 $2x^2+3x+7$ 在 $x=0$ 的值一致。✔
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（加減乘）</span>
+  <ul>
+    <li><strong>減法只變號第一項：</strong>$f-g$ 時要把 $g$ 的<strong>每一項</strong>都變號（例題 9）。</li>
+    <li><strong>同類項沒有對齊：</strong>$x^2$ 只能和 $x^2$ 合併，不能和 $x$ 合併；缺項時先補 $0$ 再對齊。</li>
+    <li><strong>乘積次數算成相乘：</strong>$\deg(fg)=\deg f+\deg g$，不是 $\deg f\cdot\deg g$。例如 $x^2\cdot x^3=x^5$，次數是 $5$，不是 $6$。</li>
+    <li><strong>以為加減後次數一定會相加或取大：</strong>最高次項可能抵消，例題 6 的 (2) 就是這種情形。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 本節小結（二）</span>
+  <ul>
+    <li>加減法：把同次項的係數相加減；減去多項式時，每一項都要變號。</li>
+    <li>乘法：每一項乘遍另一個多項式的每一項，再合併同類項。</li>
+    <li>$\deg(fg)=\deg f+\deg g$，首項係數相乘；加減的次數「不超過較大者」，可能更低。</li>
+    <li>求特定項係數時，只要找出「次數相加等於目標次數」的配對，不必完整展開（例題 7）。</li>
+  </ul>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、乘法公式與展開技巧</h2>
+<p>多項式乘法最常遇到的不是「隨便兩個多項式」，而是有固定形狀的乘積。把這些形狀記成公式，不但算得快，還能反向使用：看到 $a^2+2ab+b^2$ 就想到 $(a+b)^2$，這是後面因式分解與配方法的基礎。</p>
+
+<div class="box thm">
+  <span class="label">公式　常用乘法公式</span>
+  <ul>
+    <li>和的平方：$(a+b)^2=a^2+2ab+b^2$</li>
+    <li>差的平方：$(a-b)^2=a^2-2ab+b^2$</li>
+    <li>平方差：$(a+b)(a-b)=a^2-b^2$</li>
+    <li>完全立方：$(a+b)^3=a^3+3a^2b+3ab^2+b^3$，$(a-b)^3=a^3-3a^2b+3ab^2-b^3$</li>
+    <li>立方和：$(a+b)(a^2-ab+b^2)=a^3+b^3$</li>
+    <li>立方差：$(a-b)(a^2+ab+b^2)=a^3-b^3$</li>
+    <li>三數和的平方：$(a+b+c)^2=a^2+b^2+c^2+2ab+2bc+2ca$</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼 $(a+b)^2=a^2+2ab+b^2$？</span>
+  <p><strong>代數看法：</strong>把 $(a+b)^2$ 看成 $(a+b)(a+b)$，用分配律：</p>
+  $$(a+b)(a+b)=a(a+b)+b(a+b)=a^2+ab+ba+b^2=a^2+2ab+b^2.$$
+  <p><strong>幾何看法：</strong>邊長為 $a+b$ 的正方形，可以切成四塊：邊長 $a$ 的正方形（面積 $a^2$）、邊長 $b$ 的正方形（面積 $b^2$），以及兩塊 $a\times b$ 的長方形（各面積 $ab$）。四塊面積相加就是 $a^2+2ab+b^2$。下圖把這個切割畫出來：</p>
+  <svg width="300" height="250" viewBox="0 0 300 250" role="img" aria-label="邊長 a 加 b 的正方形切成 a 平方、b 平方與兩塊 ab 的長方形">
+    <rect x="40" y="30" width="200" height="200" fill="none" stroke="#1f2933" stroke-width="2"/>
+    <line x1="160" y1="30" x2="160" y2="230" stroke="#1f2933" stroke-width="1.5"/>
+    <line x1="40" y1="150" x2="240" y2="150" stroke="#1f2933" stroke-width="1.5"/>
+    <rect x="40" y="30" width="120" height="120" fill="#e8eef5"/>
+    <rect x="160" y="30" width="80" height="120" fill="#f6ece4"/>
+    <rect x="40" y="150" width="120" height="80" fill="#f6ece4"/>
+    <rect x="160" y="150" width="80" height="80" fill="#eef3e8"/>
+    <text x="88" y="96" font-size="18" fill="#2f5d8a">a²</text>
+    <text x="192" y="96" font-size="18" fill="#b5523b">ab</text>
+    <text x="88" y="196" font-size="18" fill="#b5523b">ab</text>
+    <text x="192" y="196" font-size="18" fill="#4a7c59">b²</text>
+    <text x="96" y="22" font-size="15">a</text>
+    <text x="196" y="22" font-size="15">b</text>
+    <text x="22" y="96" font-size="15">a</text>
+    <text x="22" y="196" font-size="15">b</text>
+  </svg>
+  <p>同理，$(a-b)^2$ 是把邊長 $a$ 的正方形減掉兩塊 $a\times b$、再加回被多減一次的小正方形 $b^2$，所以是 $a^2-2ab+b^2$。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（套公式展開）</span>
+  展開下列各式：<br>
+  (1) $(2x-3)^2$　(2) $(x+2)(x-2)$　(3) $(x-1)^3$　(4) $(2x+3y)^3$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先確認「誰是 $a$、誰是 $b$」，再套公式；係數也要一起平方或立方。<br>
+    (1) $a=2x$、$b=3$：$(2x)^2-2\cdot(2x)\cdot3+3^2=4x^2-12x+9$。<br>
+    (2) 平方差：$x^2-2^2=x^2-4$。<br>
+    (3) 完全立方公式（$a=x$、$b=1$）：$x^3-3x^2\cdot1+3x\cdot1^2-1^3=x^3-3x^2+3x-1$。<br>
+    (4) $a=2x$、$b=3y$：
+    $$(2x)^3+3(2x)^2(3y)+3(2x)(3y)^2+(3y)^3=8x^3+36x^2y+54xy^2+27y^3.$$
+    <strong>檢查：</strong>每一項的總次數都是 $3$（例如 $36x^2y$ 是 $2+1=3$），這是齊次展開的特徵。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（三數和的平方與求值）</span>
+  (1) 展開 $(x+y+z)^2$。<br>
+  (2) 設 $a+b+c=5$、$ab+bc+ca=4$，求 $a^2+b^2+c^2$。<br>
+  (3) 設 $x+y+z=3$、$x^2+y^2+z^2=5$，求 $xy+yz+zx$。
+  <details><summary>看詳解</summary><div>
+    (1) 把 $y+z$ 看成一個整體：
+    $$(x+(y+z))^2=x^2+2x(y+z)+(y+z)^2=x^2+2xy+2xz+y^2+2yz+z^2.$$
+    所以 $(x+y+z)^2=x^2+y^2+z^2+2(xy+yz+zx)$。<br>
+    (2) 由 (1) 的公式：$a^2+b^2+c^2=(a+b+c)^2-2(ab+bc+ca)=5^2-2\cdot4=25-8=17$。<br>
+    (3) 同樣的公式移項：$xy+yz+zx=\dfrac{(x+y+z)^2-(x^2+y^2+z^2)}{2}=\dfrac{9-5}{2}=2$。<br>
+    <strong>想法：</strong>看到「平方和」與「和的平方」同時出現，就想到三數和平方公式；它把「平方和」與「兩兩乘積和」連在一起。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（對稱式求值）</span>
+  設 $x+\dfrac1x=3$，求 (1) $x^2+\dfrac1{x^2}$；(2) $x^3+\dfrac1{x^3}$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>把 $x$ 與 $\dfrac1x$ 看成 $a,b$，已知 $a+b$，要求 $a^2+b^2$ 與 $a^3+b^3$，就用乘法公式把它們連到 $a+b$ 與 $ab$。這裡 $ab=x\cdot\dfrac1x=1$。<br>
+    (1) $(a+b)^2=a^2+2ab+b^2$，所以
+    $$x^2+\frac1{x^2}=(x+\frac1x)^2-2x\cdot\frac1x=3^2-2=7.$$
+    (2) $(a+b)^3=a^3+3a^2b+3ab^2+b^3=a^3+b^3+3ab(a+b)$，所以
+    $$x^3+\frac1{x^3}=(x+\frac1x)^3-3\cdot1\cdot(x+\frac1x)=27-9=18.$$
+    <strong>驗算：</strong>由 $x+\dfrac1x=3$ 得 $x^2-3x+1=0$，$x=\dfrac{3\pm\sqrt5}{2}$；代入可檢查 $x^2+\dfrac1{x^2}=7$、$x^3+\dfrac1{x^3}=18$。✔
+  </div></details>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼 $(a+b)(a^2-ab+b^2)=a^3+b^3$？</span>
+  <p>把左邊的括號一步一步乘開，每一步都寫理由：</p>
+  $$\begin{aligned}
+  (a+b)(a^2-ab+b^2)&=a(a^2-ab+b^2)+b(a^2-ab+b^2)&&\text{（分配律：} a \text{ 乘括號，} b \text{ 乘括號）}\\
+  &=a^3-a^2b+ab^2+a^2b-ab^2+b^3&&\text{（分配律再用一次）}\\
+  &=a^3+(-a^2b+a^2b)+(ab^2-ab^2)+b^3&&\text{（交換與結合，把同類項放在一起）}\\
+  &=a^3+b^3&&\text{（} -a^2b+a^2b=0\text{，} ab^2-ab^2=0\text{）}
+  \end{aligned}$$
+  <p><strong>數字驗算：</strong>取 $a=2$、$b=1$：左邊 $(2+1)(4-2+1)=3\times3=9$；右邊 $8+1=9$。✔</p>
+  <p>把 $b$ 換成 $-b$，就得到立方差 $(a-b)(a^2+ab+b^2)=a^3-b^3$。兩個公式只差一個符號：立方和的中間項是「$-ab$」，立方差的中間項是「$+ab$」。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（應用：用乘法公式心算）</span>
+  不用筆算，求 (1) $98^2$；(2) $103\times97$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>$98$ 很接近 $100$，可以寫成 $100-2$；$103$ 與 $97$ 關於 $100$ 對稱，可以寫成 $100+3$ 與 $100-3$。這樣就能套乘法公式，把運算變成「整百數」的運算。<br>
+    <strong>(1)</strong> $98^2=(100-2)^2=100^2-2\cdot100\cdot2+2^2=10000-400+4=9604$。<br>
+    <strong>(2)</strong> $103\times97=(100+3)(100-3)=100^2-3^2=10000-9=9991$。<br>
+    <strong>檢查：</strong>(1) $(100-2)^2$ 中，兩個 $2\times100$ 的長條共 $400$ 被減掉，而重疊的 $2\times2$ 小角被減了兩次，所以要補回 $4$。結果 $9604$ 接近 $10000$，合理。(2) 兩數的平均是 $100$，乘積應略小於 $10000$，$9991$ 合理。✔
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14（易錯陷阱：判斷等式是否成立）</span>
+  判斷下列等式是否對所有實數都成立；若不成立，寫出正確的展開式。<br>
+  (1) $(x+3)^2=x^2+9$　(2) $(2a-b)^2=4a^2-b^2$　(3) $(x-2)^3=x^3-8$　(4) $(x+y)(x-y)=x^2-y^2$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>乘法公式只能照形狀套用。判斷的方法是：把左邊依公式完整展開，再與右邊比較。最快的檢查是代入數字，但只代一個數可能「碰巧」相等，所以最好再代入第二個數。<br>
+    (1) <strong>不成立。</strong>$(x+3)^2=x^2+6x+9$，漏掉中間項 $6x$。代入 $x=0$ 兩邊都是 $9$，看起來相同，但 $x=1$ 時左邊 $16$、右邊 $10$，不相等。<br>
+    (2) <strong>不成立。</strong>$(2a-b)^2=(2a)^2-2(2a)b+b^2=4a^2-4ab+b^2$。中間項 $-4ab$ 被漏掉，最後一項也應該是 $+b^2$。<br>
+    (3) <strong>不成立。</strong>$(x-2)^3=x^3-3x^2\cdot2+3x\cdot2^2-2^3=x^3-6x^2+12x-8$。右邊的 $x^3-8$ 漏掉了中間三項。<br>
+    (4) <strong>成立。</strong>這是平方差公式，$a=x$、$b=y$。<br>
+    <strong>檢查：</strong>(1) 代入 $x=1$：左邊 $(1+3)^2=16$，右邊 $1+9=10$，$16\ne10$，可見不相等。✔<br>
+    <strong>重點：</strong>代入的數如果碰巧讓兩邊相等（如 (1) 的 $x=0$），不能據此判定等式成立。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🔭 延伸：二項式定理與係數的規律</span>
+  <p>把 $(a+b)^2$、$(a+b)^3$ 再往上乘，會發現係數排成一個規律的三角形：</p>
+  $$(a+b)^0:\ 1$$
+  $$(a+b)^1:\ 1\quad1$$
+  $$(a+b)^2:\ 1\quad2\quad1$$
+  $$(a+b)^3:\ 1\quad3\quad3\quad1$$
+  $$(a+b)^4:\ 1\quad4\quad6\quad4\quad1$$
+  <p>每一列的兩端都是 $1$，中間每個數是「左上與右上兩個數的和」。這個三角形叫<strong>巴斯卡三角形</strong>。一般地，</p>
+  $$(a+b)^n=\sum_{k=0}^{n}C^n_k\,a^{n-k}b^k,$$
+  <p>其中 $C^n_k=\dfrac{n!}{k!(n-k)!}$ 是從 $n$ 個東西中選 $k$ 個的方法數。這個公式就是第 15 課〈二項式定理〉的主題，現在先把它當成「展開 $(a+b)^n$ 時係數的規律」來用。</p>
+  <details><summary>看詳解：求 $(2x-1)^5$ 中 $x^3$ 項的係數</summary><div>
+    在 $(a+b)^5$ 中，$a^{5-k}b^k$ 的係數是 $C^5_k$。取 $a=2x$、$b=-1$，要得到 $x^3$，需要 $a$ 的次數 $5-k=3$，所以 $k=2$。<br>
+    該項為 $C^5_2(2x)^3(-1)^2=10\cdot8x^3\cdot1=80x^3$。<br>
+    所以 $x^3$ 項係數是 $80$。<br>
+    <strong>檢查：</strong>$C^5_2=\dfrac{5\cdot4}{2}=10$；$(2x)^3=8x^3$；$(-1)^2=1$。三個因數相乘 $10\cdot8=80$。✔
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>把 $(a+b)^2$ 寫成 $a^2+b^2$：</strong>漏掉中間項 $2ab$。正確是 $a^2+2ab+b^2$；可以用 $a=3,b=4$ 檢查：$(3+4)^2=49$，而 $3^2+4^2=25$，明顯不同。</li>
+    <li><strong>係數沒有一起平方：</strong>$(2x)^2$ 是 $4x^2$，不是 $2x^2$；$(3y)^3$ 是 $27y^3$，不是 $3y^3$。</li>
+    <li><strong>減法只變第一項：</strong>$(a-b)^2$ 的中間項是 $-2ab$，但 $b^2$ 仍是正的；$(a-b)^3$ 則是「正、負、正、負」交替。</li>
+    <li><strong>減號沒有分配到每一項：</strong>$f-g$ 時只把 $g$ 的第一項變號。正確做法是把 $g$ 的<strong>每一項</strong>都變號再相加。</li>
+    <li><strong>看到 $x^3$ 就認定是三次：</strong>要先化簡、合併同類項，最高次項可能抵消（如例題 1 的第 (4) 題）。</li>
+    <li><strong>比較係數用在「只有一個 $x$ 成立」的方程式：</strong>比較係數只適用於恆等式；若只是解方程式，代入求值即可，不能拿係數一一對應。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 本節小結（三）</span>
+  <ul>
+    <li>乘法公式的「形狀」要記牢：和平方、差平方、平方差、立方和、立方差。</li>
+    <li>套公式前先找出 $a$ 與 $b$；係數與次方要一起平方、立方。</li>
+    <li>三數和平方 $(a+b+c)^2=a^2+b^2+c^2+2(ab+bc+ca)$，可以在「平方和」與「兩兩乘積和」之間互相轉換。</li>
+    <li>對稱式求值（如 $x+\dfrac1x$）時，用 $(a+b)^2$、$(a+b)^3$ 把高次式連到 $a+b$ 與 $ab$。</li>
+  </ul>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、多項式的除法原理與長除法</h2>
+<p>整數除法中，把 $17$ 除以 $5$，會得到商 $3$、餘數 $2$，寫成 $17=5\times3+2$，而且餘數必須滿足 $0\le 2\lt 5$。多項式也有完全相同的結構：給定被除式 $f(x)$ 與非零除式 $g(x)$，我們可以把 $f(x)$ 寫成「除式 $\times$ 商式 $+$ 餘式」，只是比大小的標準從「數值大小」換成「<strong>次數高低</strong>」。</p>
+
+<div class="box thm">
+  <span class="label">定理　多項式的除法原理</span>
+  <p>設 $f(x)$ 與 $g(x)$ 為實係數多項式，且 $g(x)$ 不是零多項式，則<strong>恰存在唯一一組</strong>實係數多項式 $q(x)$（商式）與 $r(x)$（餘式），使得</p>
+  $$f(x)=g(x)q(x)+r(x),$$
+  <p>其中 $r(x)=0$ 或 $\deg r(x)\lt \deg g(x)$。</p>
+  <ul>
+    <li>當 $r(x)=0$ 時，稱 $g(x)$ <strong>整除</strong> $f(x)$（記作 $g(x)\mid f(x)$），此時 $g(x)$ 是 $f(x)$ 的<strong>因式</strong>，$f(x)$ 是 $g(x)$ 的<strong>倍式</strong>。</li>
+    <li>若 $\deg f\lt \deg g$，則商式 $q(x)=0$，餘式 $r(x)=f(x)$。</li>
+    <li>若 $\deg f\ge\deg g$，則 $\deg q=\deg f-\deg g$。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼商式與餘式一定是「唯一」的？</span>
+  <p>假設除了 $f(x)=g(x)q_1(x)+r_1(x)$ 之外，還有另一組寫法 $f(x)=g(x)q_2(x)+r_2(x)$，其中 $r_1,r_2$ 的次數都嚴格小於 $\deg g$（或是零多項式）。把兩式相減：</p>
+  $$g(x)\bigl(q_1(x)-q_2(x)\bigr)=r_2(x)-r_1(x).$$
+  <p>如果 $q_1(x)\ne q_2(x)$，那麼左邊 $g(x)(q_1(x)-q_2(x))$ 不是零多項式，且它的次數 $\ge \deg g$。但是右邊 $r_2(x)-r_1(x)$ 最多只有 $\max(\deg r_1,\deg r_2)\lt \deg g$ 次，兩邊次數互相矛盾！</p>
+  <p>因此只能是 $q_1(x)-q_2(x)=0$，也就是 $q_1(x)=q_2(x)$；代回原式立刻得到 $r_1(x)=r_2(x)$。這個證明也說明了為什麼「$\deg r\lt \deg g$」這個條件不可或缺——一旦沒有次數限制，餘式就不再唯一。</p>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼一定能算出商式與餘式？（存在性）</span>
+  <p>用「次數一步一步降低」的想法來證明。設被除式 $f$ 的次數為 $m$，除式 $g$ 的次數為 $n$，分兩種情形：</p>
+  <ul>
+    <li><strong>情形 1：</strong>若 $m\lt n$，取 $q=0$、$r=f$，已經滿足「$r=0$ 或 $\deg r\lt \deg g$」，結束。</li>
+    <li><strong>情形 2：</strong>若 $m\ge n$，設 $f$ 的首項為 $a_mx^m$、$g$ 的首項為 $b_nx^n$，令
+    $$h(x)=f(x)-\frac{a_m}{b_n}\,x^{m-n}\,g(x).$$</li>
+  </ul>
+  <p>這一步的用意是「故意造一個與 $f$ 首項相同的項，再把它消掉」。因為 $\dfrac{a_m}{b_n}x^{m-n}\cdot b_nx^n=a_mx^m$，正好與 $f$ 的首項相同，相減後 $x^m$ 項消失，所以 $\deg h\lt m$。對 $h$ 重複同樣的步驟（次數比 $m$ 小，可以歸納），最後得到 $h=g\,q_1+r$。代回去就是 $f=g\,\bigl(q_1+\tfrac{a_m}{b_n}x^{m-n}\bigr)+r$，商式與餘式都找到了。</p>
+  <p><strong>數字例子：</strong>$f(x)=x^3+2$，$g(x)=x-1$。<br>
+  第一步消掉 $x^3$：$x^2\cdot g(x)=x^3-x^2$，$f-x^2g=x^2+2$；<br>
+  第二步消掉 $x^2$：$x\cdot g(x)=x^2-x$，$(x^2+2)-(x^2-x)=x+2$；<br>
+  第三步消掉 $x$：$1\cdot g(x)=x-1$，$(x+2)-(x-1)=3$。<br>
+  所以 $q=x^2+x+1$，$r=3$。驗算：$(x-1)(x^2+x+1)+3=x^3-1+3=x^3+2$。✔</p>
+</div>
+
+<p>實際計算商式與餘式時，最通用的方法是<strong>長除法</strong>（直式除法）。操作時只要牢記三個原則：(1) 被除式與除式都要按<strong>降冪排列</strong>；(2) <strong>缺項一定要補 $0$</strong>，避免位數錯位；(3) 做到餘式的次數小於除式次數就停止。為了寫得更快，通常會把變數 $x$ 省掉，只寫係數，稱為<strong>分離係數法</strong>。</p>
+
+<svg width="560" height="205" viewBox="0 0 560 205" role="img" aria-label="多項式除法原理結構圖：被除式 f(x) 等於除式 g(x) 乘商式 q(x) 加餘式 r(x)，並標示各部分次數關係">
+  <rect x="16" y="18" width="110" height="58" rx="8" fill="#e8eef5" stroke="#2f5d8a" stroke-width="1.8"/>
+  <text x="71" y="42" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f2933">被除式 f(x)</text>
+  <text x="71" y="63" font-size="13" text-anchor="middle" fill="#2f5d8a">次數 = m</text>
+
+  <text x="144" y="53" font-size="22" font-weight="bold" text-anchor="middle" fill="#1f2933">=</text>
+
+  <rect x="162" y="18" width="110" height="58" rx="8" fill="#eef3e8" stroke="#4a7c59" stroke-width="1.8"/>
+  <text x="217" y="42" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f2933">除式 g(x)</text>
+  <text x="217" y="63" font-size="13" text-anchor="middle" fill="#4a7c59">次數 = n</text>
+
+  <text x="290" y="53" font-size="22" font-weight="bold" text-anchor="middle" fill="#1f2933">×</text>
+
+  <rect x="308" y="18" width="110" height="58" rx="8" fill="#eef3e8" stroke="#4a7c59" stroke-width="1.8"/>
+  <text x="363" y="42" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f2933">商式 q(x)</text>
+  <text x="363" y="63" font-size="13" text-anchor="middle" fill="#4a7c59">次數 = m − n</text>
+
+  <text x="436" y="53" font-size="22" font-weight="bold" text-anchor="middle" fill="#1f2933">+</text>
+
+  <rect x="454" y="18" width="90" height="58" rx="8" fill="#f6ece4" stroke="#b5523b" stroke-width="1.8"/>
+  <text x="499" y="42" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f2933">餘式 r(x)</text>
+  <text x="499" y="63" font-size="13" text-anchor="middle" fill="#b5523b">次數 &lt; n</text>
+
+  <line x1="217" y1="84" x2="217" y2="112" stroke="#4a7c59" stroke-width="1.5"/>
+  <line x1="363" y1="84" x2="363" y2="112" stroke="#4a7c59" stroke-width="1.5"/>
+  <line x1="217" y1="112" x2="363" y2="112" stroke="#4a7c59" stroke-width="1.5"/>
+  <text x="290" y="132" font-size="13" text-anchor="middle" fill="#4a7c59">乘積次數剛好回到 m（當 m ≥ n）</text>
+
+  <line x1="499" y1="84" x2="499" y2="148" stroke="#b5523b" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="332" y="150" width="212" height="40" rx="6" fill="#fdf6f2" stroke="#b5523b" stroke-width="1.2"/>
+  <text x="438" y="175" font-size="13" text-anchor="middle" fill="#b5523b">或 r(x) = 0（整除，g(x) 為因式）</text>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 15（長除法與分離係數法）</span>
+  求多項式 $f(x)=2x^4-3x^2+x-5$ 除以 $g(x)=x^2-x+2$ 的商式與餘式，並寫出除法原理的等式。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先檢查有沒有缺項。$f(x)=2x^4+0x^3-3x^2+1x-5$ 缺了 $x^3$ 項，必須補 $0$！除式 $x^2-x+2$ 係數為 $1,-1,2$。<br>
+    用分離係數法逐次消去最高次項：
+    <ol>
+      <li>首項 $2\div1=2$（對應 $2x^2$）。把 $2\times(1,-1,2)=(2,-2,4)$ 減去：
+      $$(2,0,-3)-(2,-2,4)=(0,2,-7).$$
+      放下下一項係數 $1$，得 $(2,-7,1)$。</li>
+      <li>首項 $2\div1=2$（對應 $2x$）。把 $2\times(1,-1,2)=(2,-2,4)$ 減去：
+      $$(2,-7,1)-(2,-2,4)=(0,-5,-3).$$
+      放下常數項 $-5$，得 $(-5,-3,-5)$。</li>
+      <li>首項 $(-5)\div1=-5$（對應 $-5$）。把 $-5\times(1,-1,2)=(-5,5,-10)$ 減去：
+      $$(-5,-3,-5)-(-5,5,-10)=(0,-8,5).$$</li>
+    </ol>
+    剩下的 $(-8,5)$ 代表 $-8x+5$，次數為 $1$，小於除式次數 $2$，計算結束。<br>
+    所以商式 $q(x)=2x^2+2x-5$，餘式 $r(x)=-8x+5$。<br>
+    除法原理等式：
+    $$2x^4-3x^2+x-5=(x^2-x+2)(2x^2+2x-5)+(-8x+5).$$
+    <strong>驗算：</strong>展開右邊：$(x^2-x+2)(2x^2+2x-5)=2x^4+2x^3-5x^2-2x^3-2x^2+5x+4x^2+4x-10=2x^4-3x^2+9x-10$，再加上 $-8x+5$ 得 $2x^4-3x^2+x-5$。✔
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 16（除法原理的變形與除式倍率）</span>
+  (1) 已知多項式 $f(x)=x^3+2x^2-10x+14$ 除以某多項式 $g(x)$ 得商式 $x+4$、餘式 $-5x+2$，求 $g(x)$。<br>
+  (2) 設多項式 $f(x)$ 除以 $2x-1$ 的商式為 $q(x)$、餘式為 $r$。求 $f(x)$ 除以 $x-\dfrac12$ 的商式與餘式。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>遇到「已知商式餘式反求除式」或「除式乘除一個常數」，一律先寫出除法原理等式 $f(x)=g(x)q(x)+r(x)$，再做移項或配係數。<br>
+    <strong>(1)</strong> 由除法原理：
+    $$x^3+2x^2-10x+14=g(x)(x+4)+(-5x+2).$$
+    把餘式移到左邊：
+    $$g(x)(x+4)=(x^3+2x^2-10x+14)-(-5x+2)=x^3+2x^2-5x+12.$$
+    因此 $g(x)$ 就是 $(x^3+2x^2-5x+12)\div(x+4)$ 的商式。用長除法（係數 $1,2,-5,12$ 除以 $1,4$）：
+    <ul>
+      <li>首項 $1\div1=1$：$(1,2)-(1,4)=(0,-2)$，放下 $-5$ 得 $(-2,-5)$；</li>
+      <li>次項 $(-2)\div1=-2$：$(-2,-5)-(-2,-8)=(0,3)$，放下 $12$ 得 $(3,12)$；</li>
+      <li>常數項 $3\div1=3$：$(3,12)-(3,12)=(0,0)$，剛好整除！</li>
+    </ul>
+    所以 $g(x)=x^2-2x+3$。檢查次數：$\deg r=1\lt \deg g=2$，符合除法原理。✔<br><br>
+    <strong>(2)</strong> 由題意：$f(x)=(2x-1)q(x)+r$。把 $2x-1$ 提出 $2$：
+    $$f(x)=2\!\left(x-\frac12\right)q(x)+r=\left(x-\frac12\right)\bigl(2q(x)\bigr)+r.$$
+    因為 $r$ 是常數（次數小於 $1$），由商式與餘式的唯一性，除以 $x-\dfrac12$ 的商式為 $2q(x)$，餘式仍為 $r$。<br>
+    <strong>口訣：</strong>「除式縮成 $\dfrac1a$ 倍，商式就要放大 $a$ 倍，餘式不變！」這個技巧在下一節的綜合除法非常常用。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 17（應用：布料裁切與剩餘面積）</span>
+  一塊長方形布料，面積為 $x^3+2x^2+3x+4$ 平方公尺。現在要沿著長的方向裁成寬為 $x+1$ 公尺的整條長布，裁完後剩下一小塊。<br>
+  (1) 求整條長布的長 $q(x)$（公尺）。<br>
+  (2) 求剩下那一小塊的面積 $r$（平方公尺）。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>總面積 $=$ 寬 $\times$ 長 $+$ 剩餘面積。這正是除法原理 $f=g\cdot q+r$ 的面積版本：$f$ 是總面積、$g=x+1$ 是寬、$q$ 是長、$r$ 是剩餘面積。除式是一次式，所以可以用綜合除法（$x+1$ 對應 $c=-1$）。<br>
+    <strong>(1)、(2)</strong> 係數為 $1,2,3,4$，$c=-1$：
+    <ul>
+      <li>抄下首項 $1$；</li>
+      <li>$2+1\times(-1)=1$；</li>
+      <li>$3+1\times(-1)=2$；</li>
+      <li>$4+2\times(-1)=2$。</li>
+    </ul>
+    所以 $q(x)=x^2+x+2$，$r=2$。<br>
+    <strong>檢查：</strong>$(x+1)(x^2+x+2)+2=x^3+x^2+2x+x^2+x+2+2=x^3+2x^2+3x+4$。✔<br>
+    <strong>數字意義：</strong>取 $x=2$，總面積 $26$，寬 $3$，長 $8$，$3\times8=24$，剩下 $26-24=2$，恰為 $r=2$。✔
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 18（易錯陷阱：缺項沒有補 0）</span>
+  求 $(x^4+3)\div(x^2+1)$ 的商式與餘式。<br>
+  有同學直接把被除式寫成只有兩項的樣子來做，結果得到不合理的商式。請說明原因並算出正確答案。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>被除式 $x^4+3$ 中，$x^3$、$x^2$、$x$ 三項都缺，但它們的係數是 $0$，要一項一項補上，寫成 $x^4+0x^3+0x^2+0x+3$。不補 $0$ 就會讓次數對不齊。<br>
+    <strong>正確的長除法：</strong>
+    <ul>
+      <li>首項：$x^4\div x^2=x^2$，$x^2(x^2+1)=x^4+x^2$；$(x^4+3)-(x^4+x^2)=-x^2+3$。</li>
+      <li>次項：$-x^2\div x^2=-1$，$-1\cdot(x^2+1)=-x^2-1$；$(-x^2+3)-(-x^2-1)=4$。</li>
+      <li>餘式 $4$ 的次數是 $0\lt 2$，停止。</li>
+    </ul>
+    所以商式 $q(x)=x^2-1$，餘式 $r=4$。<br>
+    <strong>檢查：</strong>$(x^2+1)(x^2-1)+4=x^4-1+4=x^4+3$。✔<br>
+    <strong>易錯原因：</strong>如果漏掉中間的 $0$，後面每一步的「首項對首項」都會對錯位置，很容易得到像 $x^2+3$ 這種不合理的商式。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（除法原理與長除法）</span>
+  <ul>
+    <li><strong>缺項沒有補 $0$：</strong>$x^4+3$ 不補 $0$ 會讓位置錯亂（例題 18）。</li>
+    <li><strong>餘式次數還不夠小就停：</strong>餘式次數必須嚴格小於除式次數。除以 $x^2-1$ 時，餘式 $x+3$ 的次數是 $1$，合格；但若餘式還是 $2x^2+1$，就要繼續除。</li>
+    <li><strong>減法忘記變號：</strong>長除法的每一步都是「被除式 $-$ 乘積」，乘積的每一項都要變號後再相加。</li>
+    <li><strong>商式與餘式互換：</strong>$f=g\cdot q+r$ 中 $q$ 是商、$r$ 是餘，不要把商式寫成餘式。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 本節小結（四）</span>
+  <ul>
+    <li>除法原理：$f=g\cdot q+r$，且 $r=0$ 或 $\deg r\lt \deg g$；商式與餘式都唯一。</li>
+    <li>長除法每一步都用「首項除首項」消去最高次，直到餘式次數小於除式次數。</li>
+    <li>分離係數法寫係數時，缺項一定補 $0$。</li>
+    <li>驗算永遠可以用「除式 $\times$ 商式 $+$ 餘式 $=$ 被除式」代回去檢查。</li>
+  </ul>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、綜合除法與連續綜合除法</h2>
+<p>在高中數學裡，最常碰到的除式是一次式 $x-c$（例如 $x-2$ 或 $x+3$）。如果每次都畫長除法，會寫出一大堆重複的數字與減法，很容易算錯正負號。於是數學家把除式為 $x-c$ 的長除法濃縮成一套只需「<strong>乘法＋加法</strong>」的快捷算法——<strong>綜合除法</strong>。</p>
+
+<div class="box def">
+  <span class="label">方法　綜合除法（除式為 $x-c$）</span>
+  <p>求 $f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0$ 除以 $x-c$ 的商式與餘式：</p>
+  <ol>
+    <li>第一列寫出 $f(x)$ 的各項係數 $a_n, a_{n-1}, \dots, a_1, a_0$（<strong>缺項補 $0$</strong>），右邊（或左邊）寫上 $c$（注意是 $x-c=0$ 的根 $c$，不是 $-c$）。</li>
+    <li>把首項係數 $a_n$ 直接抄下來，寫在第三列最左邊，記為 $b_{n-1}=a_n$。</li>
+    <li>將剛剛抄下來的數乘以 $c$，寫到下一行的第二列，再與第一列對應係數<strong>相加</strong>，得到第三列的下一個數。</li>
+    <li>重複步驟 3 直到最後一欄。第三列<strong>最後一個數就是餘式 $r$</strong>，前面所有的數由左到右就是商式 $q(x)$ 的各項係數。</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼綜合除法「乘 $c$ 再相加」就等於長除法？</span>
+  <p>設 $f(x)=a_3x^3+a_2x^2+a_1x+a_0$ 除以 $x-c$ 得商式 $b_2x^2+b_1x+b_0$ 與餘式 $r$，寫成恆等式：</p>
+  $$a_3x^3+a_2x^2+a_1x+a_0=(x-c)(b_2x^2+b_1x+b_0)+r.$$
+  <p>把右邊展開並合併同次項：</p>
+  $$=b_2x^3+(b_1-cb_2)x^2+(b_0-cb_1)x+(r-cb_0).$$
+  <p>比較兩邊係數，立刻得到：</p>
+  $$b_2=a_3,\qquad b_1=a_2+cb_2,\qquad b_0=a_1+cb_1,\qquad r=a_0+cb_0.$$
+  <p>你看，每一個新係數正好都是「原係數 $+$ 前一個商係數 $\times c$」！長除法中「減去 $(-c)$ 倍」的兩次負號，在綜合除法裡被直接合併成「加上 $+c$ 倍」，既省空間又大幅減少正負號錯誤。</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 440 170" width="440" role="img" aria-label="綜合除法排列圖：第一列為係數 2、-5、4、-7 與 c 等於 2，第二列為乘積，第三列為結果 2、-1、2 與餘式 -3">
+  <text x="10" y="40" font-size="15" fill="#1f2933">c = 2</text>
+  <text x="130" y="40" font-size="16" text-anchor="middle" fill="#1f2933">2</text>
+  <text x="200" y="40" font-size="16" text-anchor="middle" fill="#1f2933">-5</text>
+  <text x="270" y="40" font-size="16" text-anchor="middle" fill="#1f2933">4</text>
+  <text x="340" y="40" font-size="16" text-anchor="middle" fill="#1f2933">-7</text>
+  <line x1="100" y1="50" x2="370" y2="50" stroke="#1f2933" stroke-width="1.5"/>
+  <text x="10" y="80" font-size="13" fill="#2f5d8a">上一格 × c</text>
+  <text x="200" y="80" font-size="15" text-anchor="middle" fill="#2f5d8a">4</text>
+  <text x="270" y="80" font-size="15" text-anchor="middle" fill="#2f5d8a">-2</text>
+  <text x="340" y="80" font-size="15" text-anchor="middle" fill="#2f5d8a">4</text>
+  <line x1="100" y1="92" x2="370" y2="92" stroke="#1f2933" stroke-width="1.5"/>
+  <text x="130" y="122" font-size="16" text-anchor="middle" fill="#4a7c59">2</text>
+  <text x="200" y="122" font-size="16" text-anchor="middle" fill="#4a7c59">-1</text>
+  <text x="270" y="122" font-size="16" text-anchor="middle" fill="#4a7c59">2</text>
+  <text x="340" y="122" font-size="16" text-anchor="middle" fill="#b5523b">-3</text>
+  <text x="130" y="150" font-size="13" text-anchor="middle" fill="#4a7c59">商式係數</text>
+  <text x="340" y="150" font-size="13" text-anchor="middle" fill="#b5523b">餘式</text>
+</svg>
+<figcaption>綜合除法的排列：第一列抄係數，第二列放「上一格的結果 $\times c$」，第三列是兩者相加的結果；最右邊那一格是餘式。</figcaption>
+</figure>
+
+<p>如果除式是 $ax-b$（$a\ne 1$）怎麼辦？利用上一節的技巧：先除以 $x-\dfrac{b}{a}$ 得到商式 $Q(x)$ 與餘式 $r$，也就是</p>
+$$f(x)=\left(x-\frac{b}{a}\right)Q(x)+r=(ax-b)\cdot\frac{Q(x)}{a}+r.$$
+<p>所以<strong>商式要除以 $a$，餘式完全不變</strong>！</p>
+
+<div class="box ex">
+  <span class="label">例題 19（綜合除法：一次除式 $x-c$ 與 $ax-b$）</span>
+  用綜合除法求下列各題的商式與餘式：<br>
+  (1) $(2x^3-5x^2+4x-7)\div(x-2)$<br>
+  (2) $(4x^3+2x-3)\div(2x+1)$
+  <details><summary>看詳解</summary><div>
+    <strong>(1)</strong> 除式 $x-2$ 對應 $c=2$，被除式係數為 $2,-5,4,-7$（無缺項）。逐步計算：
+    <ul>
+      <li>首項抄下：$b_2=2$。</li>
+      <li>$b_1=-5+2\times2=-1$。</li>
+      <li>$b_0=4+(-1)\times2=2$。</li>
+      <li>$r=-7+2\times2=-3$。</li>
+    </ul>
+    因此商式為 $2x^2-x+2$，餘式為 $-3$。<br>
+    <strong>驗算：</strong>$(x-2)(2x^2-x+2)-3=2x^3-5x^2+4x-4-3=2x^3-5x^2+4x-7$。✔<br><br>
+    <strong>(2)</strong> 除式 $2x+1=2\!\left(x+\dfrac12\right)$，先用 $c=-\dfrac12$ 做綜合除法。注意被除式 $4x^3+0x^2+2x-3$ <strong>缺 $x^2$ 項，必須補 $0$</strong>！係數為 $4,0,2,-3$：
+    <ul>
+      <li>首項抄下：$4$。</li>
+      <li>$0+4\times\!\left(-\dfrac12\right)=-2$。</li>
+      <li>$2+(-2)\times\!\left(-\dfrac12\right)=3$。</li>
+      <li>$r=-3+3\times\!\left(-\dfrac12\right)=-\dfrac92$。</li>
+    </ul>
+    這是除以 $x+\dfrac12$ 的結果：商式 $4x^2-2x+3$、餘式 $-\dfrac92$。題目要除以 $2x+1$，所以<strong>商式除以 $2$，餘式不變</strong>：<br>
+    商式為 $2x^2-x+\dfrac32$，餘式為 $-\dfrac92$。<br>
+    <strong>驗算：</strong>$(2x+1)\!\left(2x^2-x+\dfrac32\right)-\dfrac92=4x^3-2x^2+3x+2x^2-x+\dfrac32-\dfrac92=4x^3+2x-3$。✔
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 20（連續綜合除法與近似值）</span>
+  設 $f(x)=x^3-2x^2+3x-1$。<br>
+  (1) 將 $f(x)$ 表成 $a(x-1)^3+b(x-1)^2+c(x-1)+d$ 的形式，求 $a,b,c,d$。<br>
+  (2) 利用 (1) 的結果，求 $f(1.01)$ 的近似值（四捨五入至小數點後第三位）。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>觀察 $f(x)=a(x-1)^3+b(x-1)^2+c(x-1)+d$。如果把 $f(x)$ 除以 $(x-1)$，餘式剛好是 $d$，商式是 $a(x-1)^2+b(x-1)+c$；再把這個商式除以 $(x-1)$，餘式就是 $c$；再除一次，餘式是 $b$，最後剩下的商就是 $a$！所以只要對 $c=1$ <strong>連續做綜合除法</strong>，從最後一次到第一次的餘式（與最後的商）就是 $a,b,c,d$。<br>
+    <strong>(1)</strong> 被除式係數為 $1,-2,3,-1$，用 $1$ 連續做綜合除法：
+    <ul>
+      <li>第 1 次：係數 $1,-2,3,-1$ $\to$ 抄 $1$；$-2+1=-1$；$3+(-1)=2$；$-1+2=\mathbf{1}$。故 $d=1$，商係數 $(1,-1,2)$。</li>
+      <li>第 2 次：係數 $1,-1,2$ $\to$ 抄 $1$；$-1+1=0$；$2+0=\mathbf{2}$。故 $c=2$，商係數 $(1,0)$。</li>
+      <li>第 3 次：係數 $1,0$ $\to$ 抄 $\mathbf{1}$；$0+1=\mathbf{1}$。故 $b=1$，最後商 $a=1$。</li>
+    </ul>
+    因此 $a=1,\ b=1,\ c=2,\ d=1$，即
+    $$f(x)=(x-1)^3+(x-1)^2+2(x-1)+1.$$
+    <strong>驗算：</strong>展開 $(x^3-3x^2+3x-1)+(x^2-2x+1)+(2x-2)+1=x^3-2x^2+3x-1$。✔<br><br>
+    <strong>(2)</strong> 代入 $x=1.01$，此時 $x-1=0.01$：
+    $$f(1.01)=(0.01)^3+(0.01)^2+2(0.01)+1=0.000001+0.0001+0.02+1=1.020101.$$
+    四捨五入至小數點後第三位得 $1.020$。<br>
+    <strong>體會：</strong>原本直接算 $(1.01)^3-2(1.01)^2+3(1.01)-1$ 非常繁瑣，但改寫成 $(x-1)$ 的多項式後，只要處理 $0.01$ 的次方，高次項極小，一眼就能看出近似值！這就是微積分裡「泰勒展開」的起點，也是第 9 課觀察多項式圖形在 $x=1$ 附近局部行為的關鍵工具。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 21（逆向：已知商式與餘式，求原多項式）</span>
+  已知多項式 $f(x)$ 除以 $x-2$ 的商式為 $2x^2+x-1$，餘式為 $4$。求 $f(x)$，並用綜合除法驗證。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>除法原理說「被除式 $=$ 除式 $\times$ 商式 $+$ 餘式」。已知商式與餘式時，直接把等式乘出來即可，不需要做除法。<br>
+    $$f(x)=(x-2)(2x^2+x-1)+4.$$
+    展開：$(x-2)(2x^2+x-1)=2x^3+x^2-x-4x^2-2x+2=2x^3-3x^2-3x+2$，再加上 $4$：
+    $$f(x)=2x^3-3x^2-3x+6.$$
+    <strong>驗證（綜合除法）：</strong>係數 $2,-3,-3,6$，$c=2$：抄 $2$；$-3+4=1$；$-3+2=-1$；$6-2=4$。商式係數為 $2,1,-1$，即 $2x^2+x-1$，餘式 $4$，與題目一致。✔<br>
+    <strong>檢查：</strong>代入 $x=2$：$f(2)=16-12-6+6=4$，恰為餘式（餘式定理）。✔
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 22（應用：已知長方體體積與一邊，求另外兩邊）</span>
+  一個長方體的體積（立方公分）為 $V(x)=x^3+6x^2+11x+6$，已知它的一邊長為 $x+1$ 公分。求另外兩邊的長（用 $x$ 表示）。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>體積 $=$ 長 $\times$ 寬 $\times$ 高。已知一邊是 $x+1$，所以 $V(x)$ 必能被 $x+1$ 整除，商式就是另外兩邊的乘積。因為 $x+1=x-(-1)$，用綜合除法，$c=-1$。<br>
+    係數 $1,6,11,6$：抄 $1$；$6+1\times(-1)=5$；$11+5\times(-1)=6$；$6+6\times(-1)=0$。<br>
+    餘式為 $0$，表示整除；商式係數為 $1,5,6$，即 $x^2+5x+6$。<br>
+    再分解：兩數和為 $5$、積為 $6$，就是 $2$ 與 $3$，所以 $x^2+5x+6=(x+2)(x+3)$。<br>
+    因此另外兩邊分別是 $x+2$ 與 $x+3$。<br>
+    <strong>檢查：</strong>$(x+1)(x+2)(x+3)=x^3+6x^2+11x+6$。✔ 取 $x=1$：體積 $24$，三邊為 $2,3,4$，$2\times3\times4=24$。✔
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 23（易錯陷阱：除式的係數不是 1）</span>
+  求 $(4x^3-x+5)\div(2x+3)$ 的商式與餘式。<br>
+  有同學直接令 $c=3$ 做綜合除法。請指出錯誤並算出正確答案。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先令除式等於 $0$：$2x+3=0$，得 $x=-\dfrac32$，所以綜合除法要用 $c=-\dfrac32$，不是 $3$。除式可寫成 $2x+3=2\left(x+\dfrac32\right)$，之後還要把商式除以 $2$。<br>
+    <strong>錯誤來源：</strong>把 $+3$ 直接當成 $c$，忘記先解出 $x$；而且忘記最後要把商式除以 $2$。<br>
+    <strong>正確做法：</strong>被除式係數為 $4,0,-1,5$（缺 $x^2$ 項補 $0$）。$c=-\dfrac32$：
+    <ul>
+      <li>抄下 $4$；</li>
+      <li>$0+4\times\left(-\dfrac32\right)=-6$；</li>
+      <li>$-1+(-6)\times\left(-\dfrac32\right)=-1+9=8$；</li>
+      <li>$5+8\times\left(-\dfrac32\right)=5-12=-7$。</li>
+    </ul>
+    除以 $x+\dfrac32$ 的商式係數為 $4,-6,8$，即 $4x^2-6x+8$，餘式 $-7$。再把商式除以 $2$：$2x^2-3x+4$；餘式不變，仍為 $-7$。<br>
+    <strong>檢查：</strong>$(2x+3)(2x^2-3x+4)-7=4x^3-6x^2+8x+6x^2-9x+12-7=4x^3-x+5$。✔
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（綜合除法）</span>
+  <ul>
+    <li><strong>把「乘 $c$ 再加」寫成減：</strong>綜合除法每一步是「乘 $c$ 再加」。例如 $c=2$ 時，第二步是 $-5+2\times2=-1$，寫成 $-5-4=-9$ 就錯了。</li>
+    <li><strong>$c$ 的符號抄錯：</strong>除以 $x+3$ 時 $c=-3$，除以 $x-3$ 時 $c=3$。</li>
+    <li><strong>商式的項數數錯：</strong>被除式是 $n$ 次，商式是 $n-1$ 次。第三列中，最後一個數是餘式，前面的 $n$ 個數才是商式係數。</li>
+    <li><strong>連續綜合除法用錯商式：</strong>第二次要用第一次的商式係數（不含餘式）當作新的被除式係數。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 本節小結（五）</span>
+  <ul>
+    <li>綜合除法只用於除式為一次式（$x-c$ 或 $ax-b$）的情形，缺項一定補 $0$。</li>
+    <li>每一步：新係數 $=$ 原係數 $+$ 前一個商係數 $\times c$；最後一個數就是餘式。</li>
+    <li>除式為 $ax-b$ 時，先用 $c=\dfrac ba$，最後把商式除以 $a$，餘式不變。</li>
+    <li>連續綜合除法可把 $f(x)$ 寫成 $(x-c)$ 的冪次形式（例題 20）。</li>
+  </ul>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、餘式定理與因式定理</h2>
+<p>有時候題目並不要求我們算出商式，只想知道「餘式是多少」，甚至只想知道「能不能整除」。這時候連綜合除法都不用做，直接把一個數字代進 $f(x)$ 就能秒殺！</p>
+
+<div class="box thm">
+  <span class="label">定理　餘式定理與因式定理</span>
+  <ul>
+    <li><strong>餘式定理：</strong>多項式 $f(x)$ 除以 $x-c$ 的餘式為 $f(c)$；更一般地，除以 $ax-b$（$a\ne0$）的餘式為 $f\!\left(\dfrac{b}{a}\right)$。</li>
+    <li><strong>因式定理：</strong>$x-c$ 是 $f(x)$ 的因式 $\iff f(c)=0$；更一般地，$ax-b$ 是 $f(x)$ 的因式 $\iff f\!\left(\dfrac{b}{a}\right)=0$。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼代入 $x=c$ 就剛好得到餘式？</span>
+  <p>把 $f(x)$ 除以 $ax-b$ 寫成除法原理：</p>
+  $$f(x)=(ax-b)q(x)+r,$$
+  <p>因為除式是一次式，餘式 $r$ 一定是常數（次數小於 $1$）。這個等式對<strong>所有實數 $x$</strong> 都成立，所以我們可以故意挑一個讓除式變成 $0$ 的值——也就是 $x=\dfrac{b}{a}$——代進去：</p>
+  $$f\!\left(\frac{b}{a}\right)=\underbrace{\left(a\cdot\frac{b}{a}-b\right)}_{=\,0}q\!\left(\frac{b}{a}\right)+r=0+r=r.$$
+  <p>不管商式 $q(x)$ 長得多醜，乘上 $0$ 之後全都消失，只留下我們要的餘式 $r$！這就是「代入消去未知商式」的威力。而因式定理只是餘式定理的特例：整除就是餘式 $r=0$，也就是 $f\!\left(\dfrac{b}{a}\right)=0$。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 24（餘式定理與因式定理的基本應用）</span>
+  (1) 求 $f(x)=x^{20}-3x^5+2x-4$ 除以 $x+1$ 的餘式。<br>
+  (2) 設 $g(x)=2x^3+ax^2-5x+b$ 能被 $x-1$ 整除，且除以 $2x+1$ 餘 $3$，求實數 $a,b$。
+  <details><summary>看詳解</summary><div>
+    <strong>(1)</strong> 除式是 $x+1=x-(-1)$，所以令 $x+1=0\Rightarrow x=-1$ 代入 $f(x)$：
+    $$r=f(-1)=(-1)^{20}-3(-1)^5+2(-1)-4=1-3(-1)-2-4=1+3-2-4=-2.$$
+    如果用長除法要做 20 步，餘式定理一行就算完！<br><br>
+    <strong>(2)</strong> 看到「整除」想到因式定理，看到「除以一次式餘多少」想到餘式定理：
+    <ul>
+      <li>被 $x-1$ 整除 $\Rightarrow g(1)=0$：$2+a-5+b=0\Rightarrow a+b=3$。</li>
+      <li>除以 $2x+1$ 餘 $3\Rightarrow g\!\left(-\dfrac12\right)=3$：
+      $$2\!\left(-\frac18\right)+a\!\left(\frac14\right)-5\!\left(-\frac12\right)+b=3\ \Rightarrow\ -\frac14+\frac{a}{4}+\frac52+b=3.$$
+      同乘 $4$：$-1+a+10+4b=12\Rightarrow a+4b=3$。</li>
+    </ul>
+    聯立 $a+b=3$ 與 $a+4b=3$，相減得 $3b=0\Rightarrow b=0$，代回得 $a=3$。<br>
+    <strong>驗算：</strong>$g(x)=2x^3+3x^2-5x$，$g(1)=2+3-5=0$；$g(-\frac12)=-\frac14+\frac34+\frac52=3$。✔
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 25（逆向：由餘數條件求未知係數）</span>
+  已知 $f(x)=x^3+kx^2-4x+6$ 除以 $x+1$ 的餘式為 $5$，求實數 $k$。並求 $f(x)$ 除以 $x-2$ 的餘式。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>餘式定理說：除以 $x+1$ 的餘式就是 $f(-1)$。已知餘式是 $5$，所以 $f(-1)=5$，這是一個只含 $k$ 的一元一次方程式。<br>
+    $$f(-1)=(-1)^3+k(-1)^2-4(-1)+6=-1+k+4+6=k+9.$$
+    令 $k+9=5$，得 $k=-4$。<br>
+    此時 $f(x)=x^3-4x^2-4x+6$。除以 $x-2$ 的餘式為 $f(2)=8-16-8+6=-10$。<br>
+    <strong>檢查：</strong>用綜合除法（係數 $1,-4,-4,6$，$c=-1$）：抄 $1$；$-4-1=-5$；$-4+5=1$；$6-1=5$，餘式 $5$。✔
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 26（應用：餘式定理的實際意義）</span>
+  某機器在 $t$ 小時後的產量（單位：百件）為 $f(t)=t^3-4t^2+2t+7$。<br>
+  (1) 求 $f(t)$ 除以 $t-3$ 的餘式。<br>
+  (2) 說明這個餘式的實際意義。
+  <details><summary>看詳解</summary><div>
+    <strong>(1)</strong> 除式 $t-3$，令 $t-3=0$ 得 $t=3$，餘式為 $f(3)$：
+    $$f(3)=27-36+6+7=4.$$
+    <strong>(2)</strong> 由除法原理，$f(t)=(t-3)q(t)+f(3)$。代入 $t=3$ 時，前面的 $(t-3)q(t)$ 變成 $0$，所以 $f(3)=4$ 恰好就是 $t=3$ 小時時的產量，也就是 $4$ 百件。<br>
+    <strong>直觀：</strong>除式是 $t-c$ 時，餘式就是「代入 $c$ 的函數值」。把 $f(t)$ 寫成含 $(t-3)$ 的形式後，$f(3)$ 是不會被 $t-3$ 消掉的部分。<br>
+    <strong>檢查：</strong>用綜合除法（係數 $1,-4,2,7$，$c=3$）：抄 $1$；$-4+3=-1$；$2-3=-1$；$7-3=4$，餘式 $4$。✔
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 27（易錯陷阱：因式的正負號）</span>
+  判斷 $x-3$、$x+2$、$x+3$ 中，哪些是 $g(x)=x^2-x-6$ 的因式？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>因式定理：$x-c$ 是因式 $\iff g(c)=0$。要找的是 $c$，所以先把除式寫成 $x-c$ 的形式。<br>
+    (1) $x-3$：$c=3$，$g(3)=9-3-6=0$，是因式。<br>
+    (2) $x+2=x-(-2)$：$c=-2$，$g(-2)=4+2-6=0$，是因式。<br>
+    (3) $x+3=x-(-3)$：$c=-3$，$g(-3)=9+3-6=6\ne0$，不是因式。<br>
+    <strong>易錯原因：</strong>許多學生把 $x+3$ 誤當成 $c=3$，於是算出 $g(3)=0$，錯誤地認為 $x+3$ 也是因式。正確做法是令除式等於 $0$，解出的 $x$ 才是要代入的數（$x+3=0\Rightarrow x=-3$）。<br>
+    <strong>檢查：</strong>由 (1)、(2) 可以分解 $g(x)=(x-3)(x+2)$，沒有 $x+3$ 這個因子，與 (3) 一致。✔
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 28（二次除式的餘式問題）</span>
+  設多項式 $f(x)$ 除以 $x-1$ 餘 $4$，除以 $x+2$ 餘 $-5$。求 $f(x)$ 除以 $(x-1)(x+2)$ 的餘式。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>除式 $(x-1)(x+2)$ 是<strong>二次式</strong>，所以餘式次數最多是一次，必須假設成 $r(x)=ax+b$（千萬不能只設成常數 $r$！）。接著寫出除法原理，再把讓除式為 $0$ 的兩個數 $x=1$ 與 $x=-2$ 代入，就能把未知的商式 $q(x)$ 消掉。<br>
+    設 $f(x)=(x-1)(x+2)q(x)+ax+b$。<br>
+    由餘式定理知 $f(1)=4$ 且 $f(-2)=-5$，分別代入上式：
+    <ul>
+      <li>$x=1$：$f(1)=0+a(1)+b=a+b=4$。</li>
+      <li>$x=-2$：$f(-2)=0+a(-2)+b=-2a+b=-5$。</li>
+    </ul>
+    兩式相減：$3a=9\Rightarrow a=3$，代回得 $b=1$。<br>
+    所以餘式為 $3x+1$。<br>
+    <strong>驗算：</strong>把 $x=1$ 代入 $3x+1$ 得 $4$；把 $x=-2$ 代入 $3x+1$ 得 $-5$，完全符合條件。✔
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 29（含重因式的餘式問題：層次假設法）</span>
+  設多項式 $f(x)$ 除以 $(x-1)^2$ 的餘式為 $2x+3$，除以 $x-2$ 的餘式為 $10$。求 $f(x)$ 除以 $(x-1)^2(x-2)$ 的餘式。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>除式 $(x-1)^2(x-2)$ 是三次式，如果直接假設餘式為 $ax^2+bx+c$，有三個未知數 $a,b,c$，但能代入的值只有 $x=1$ 和 $x=2$ 兩個，方程式不夠！<br>
+    關鍵在於善用「除以 $(x-1)^2$ 餘 $2x+3$」這個條件。寫出：
+    $$f(x)=(x-1)^2(x-2)q(x)+r(x),\qquad \deg r(x)\le 2.$$
+    觀察等號右邊：第一項 $(x-1)^2(x-2)q(x)$ 已經能被 $(x-1)^2$ 整除，所以 $f(x)$ 除以 $(x-1)^2$ 的餘式，<strong>完全等於 $r(x)$ 除以 $(x-1)^2$ 的餘式</strong>！<br>
+    因為 $r(x)$ 最多二次，它除以 $(x-1)^2$ 的商是一個常數 $a$，餘式就是 $2x+3$，因此可以直接假設：
+    $$r(x)=a(x-1)^2+(2x+3).$$
+    只剩一個未知數 $a$！把條件 $f(2)=10$ 代入：
+    $$f(2)=0+r(2)=a(2-1)^2+(2\cdot2+3)=a+7=10\ \Rightarrow\ a=3.$$
+    展開 $r(x)$：
+    $$r(x)=3(x-1)^2+2x+3=3(x^2-2x+1)+2x+3=3x^2-4x+6.$$
+    <strong>驗算：</strong>
+    (1) $3x^2-4x+6=3(x^2-2x+1)+(2x+3)=3(x-1)^2+(2x+3)$，除以 $(x-1)^2$ 確餘 $2x+3$；<br>
+    (2) $r(2)=3(4)-4(2)+6=12-8+6=10$，除以 $x-2$ 確餘 $10$。✔
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🔭 延伸：整係數一次因式檢驗法（牛頓定理）</span>
+  <p>要分解一個高次整係數多項式（例如 $f(x)=2x^3-3x^2-8x-3$），如果靠瞎猜 $f(c)=0$ 的根，實數有無窮多個，怎麼找？<strong>整係數一次因式檢驗法</strong>把候選名單縮到只剩有限幾個：</p>
+  <p>設 $f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0$ 為整係數多項式（$a_n\ne0,a_0\ne0$）。若整係數一次式 $px-q$（$p,q$ 互質，$p\gt 0$）是 $f(x)$ 的因式，則必定滿足：</p>
+  $$p\mid a_n\quad\text{且}\quad q\mid a_0.$$
+  <p><strong>為什麼？</strong>若 $f(x)=(px-q)(c_{n-1}x^{n-1}+\cdots+c_0)$（整係數），展開比較首項與常數項立刻得到 $a_n=pc_{n-1}$、$a_0=-qc_0$，所以 $p$ 必整除首項係數 $a_n$，$q$ 必整除常數項 $a_0$！搭配綜合除法，就能快速找出所有有理根並完成因式分解。</p>
+  <details><summary>看詳解：將 $f(x)=2x^3-3x^2-8x-3$ 完全因式分解</summary><div>
+    首項係數 $a_3=2$，正因數 $p\in\{1,2\}$；常數項 $a_0=-3$，因數 $q\in\{\pm1,\pm3\}$。<br>
+    可能的有理根 $\dfrac{q}{p}$ 只有 $\pm1,\ \pm3,\ \pm\dfrac12,\ \pm\dfrac32$ 共 $8$ 個。逐一試代：<br>
+    <ul>
+      <li>$f(1)=2-3-8-3=-12\ne0$；</li>
+      <li>$f(-1)=-2-3+8-3=0$！找到因式 $x+1$。</li>
+    </ul>
+    用綜合除法把 $f(x)$ 除以 $x+1$（$c=-1$，係數 $2,-3,-8,-3$）：<br>
+    抄 $2$；$-3+2(-1)=-5$；$-8+(-5)(-1)=-3$；$-3+(-3)(-1)=0$。<br>
+    得商式 $2x^2-5x-3$，再十字交乘分解：$2x^2-5x-3=(2x+1)(x-3)$。<br>
+    所以 $f(x)=(x+1)(2x+1)(x-3)$。<br>
+    <strong>檢查：</strong>展開 $(x+1)(2x^2-5x-3)=2x^3-3x^2-8x-3$。✔
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤（除法、綜合除法與餘式定理）</span>
+  <ul>
+    <li><strong>長除法與綜合除法忘記「缺項補 $0$」：</strong>例如 $4x^3+2x-3$ 的係數寫成 $4,2,-3$ 而漏掉 $x^2$ 項的 $0$，導致後面全部錯位。寫係數前務必默念次數「$3,2,1,0$」逐一確認。</li>
+    <li><strong>綜合除法正負號看反：</strong>除以 $x+3$ 時，$x+3=x-(-3)$，右側應寫 $-3$ 而不是 $+3$。口訣：<strong>令除式等於 $0$ 解出來的 $x$</strong>，才是要放進綜合除法與餘式定理的數。</li>
+    <li><strong>用綜合除法除以 $ax-b$ 後忘記把商式除以 $a$：</strong>算完只代表除以 $x-\dfrac{b}{a}$ 的商式，還必須把商式每項係數都除以 $a$（但餘式不用除！）。</li>
+    <li><strong>除式是二次或三次，卻只假設餘式為常數：</strong>餘式的次數只保證「小於除式次數」。除式二次時，餘式要設 $ax+b$；除式三次時，餘式要設 $ax^2+bx+c$（或依條件用層次假設法）。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 本節小結（六）</span>
+  <ul>
+    <li>餘式定理：除以 $x-c$ 的餘式是 $f(c)$；除以 $ax-b$ 的餘式是 $f\!\left(\dfrac ba\right)$。</li>
+    <li>因式定理：$x-c$ 是因式 $\iff f(c)=0$；因此代入就能判斷整除，不必做除法。</li>
+    <li>除式為二次時，餘式設 $ax+b$；除式含重因式時，用層次假設法。</li>
+    <li>所有「餘數或整除」的問題，都可以先列出除法原理 $f=g\cdot q+r$，再代入除式的根消去商式。</li>
+  </ul>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、隨堂練習</h2>
+<ol class="practice">
+  <li>設 $f(x)=(a-3)x^3+(b+2)x^2-4x+5$ 為二次多項式，且首項係數為 $6$，求 $a,b$ 的值。<div class="answer-space"></div></li>
+  <li>求 $(3x^2-x+4)(2x^2+5x-1)$ 展開後 $x^2$ 項的係數。<div class="answer-space"></div></li>
+  <li>設 $x-\dfrac1x=4$，求 $x^2+\dfrac1{x^2}$ 與 $x^3-\dfrac1{x^3}$。<div class="answer-space"></div></li>
+  <li>用長除法求 $(3x^4-2x^2+x+1)\div(x^2+x-1)$ 的商式與餘式。<div class="answer-space"></div></li>
+  <li>用綜合除法求 $(x^3-4x^2+7)\div(x-3)$ 的商式與餘式。<div class="answer-space"></div></li>
+  <li>用綜合除法求 $(6x^3-5x^2+4x-1)\div(3x-1)$ 的商式與餘式。<div class="answer-space"></div></li>
+  <li>求 $f(x)=2x^{15}-x^4+3x-5$ 除以 $x+1$ 的餘式。<div class="answer-space"></div></li>
+  <li>若 $f(x)=x^3+kx^2-4x+6$ 有因式 $x-2$，求實數 $k$。<div class="answer-space"></div></li>
+  <li>某長方形的長為 $x+5$、寬為 $x-2$，求它的面積，並寫出面積的次數與首項係數。<div class="answer-space"></div></li>
+  <li>已知 $f(x)=x^3-4x+k$ 有因式 $x+2$，求實數 $k$。<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案與關鍵步驟</summary><div>
+  1. $a=3,\ b=4$。（三次項係數 $a-3=0\Rightarrow a=3$；二次項係數 $b+2=6\Rightarrow b=4$。）<br>
+  2. $0$。（$x^2$ 項來自 $3\cdot(-1)+(-1)\cdot5+4\cdot2=-3-5+8=0$。）<br>
+  3. $x^2+\dfrac1{x^2}=18$；$x^3-\dfrac1{x^3}=76$。（$x^2+\frac1{x^2}=(x-\frac1x)^2+2=16+2=18$；$x^3-\frac1{x^3}=(x-\frac1x)^3+3(x-\frac1x)=64+12=76$。）<br>
+  4. 商式 $3x^2-3x+4$，餘式 $-6x+5$。（補 $0x^3$ 後做長除法：$(x^2+x-1)(3x^2-3x+4)+(-6x+5)=3x^4-2x^2+x+1$。）<br>
+  5. 商式 $x^2-x-3$，餘式 $-2$。（補 $0x$，係數 $1,-4,0,7$ 對 $c=3$ 做綜合除法：抄 $1$；$-4+3=-1$；$0-3=-3$；$7-9=-2$。）<br>
+  6. 商式 $2x^2-x+1$，餘式 $0$。（對 $c=\frac13$ 做綜合除法得商 $6x^2-3x+3$、餘 $0$，再將商除以 $3$ 得 $2x^2-x+1$。）<br>
+  7. $-11$。（由餘式定理，$f(-1)=2(-1)^{15}-(-1)^4+3(-1)-5=-2-1-3-5=-11$。）<br>
+  8. $k=-\dfrac32$。（由因式定理，$f(2)=8+4k-8+6=0\Rightarrow 4k=-6\Rightarrow k=-\dfrac32$。）
+
+  9. $x^2+3x-10$；次數 $2$，首項係數 $1$。（$(x+5)(x-2)=x^2-2x+5x-10$。）<br>
+  10. $k=0$。（因式定理：$f(-2)=-8+8+k=k=0$。驗算：$x^3-4x=x(x-2)(x+2)$，確實有因式 $x+2$。）
+</div></details>
+
+<!-- ===================== 八 ===================== -->
+<h2>八、課後習題</h2>
+<h3>【基礎題】</h3>
+<ol class="practice">
+  <li>設 $f(x)=x^3-2x^2+5$、$g(x)=2x^3+3x-1$，求 $2f(x)-g(x)$ 的次數、首項係數與常數項。<div class="answer-space"></div></li>
+  <li>展開並化簡 $(2x-1)^3-(x+2)(x^2-2x+4)$。<div class="answer-space"></div></li>
+  <li>設 $a+b+c=6$、$a^2+b^2+c^2=14$，求 $ab+bc+ca$。<div class="answer-space"></div></li>
+  <li>用綜合除法求 $(2x^4-3x^3+x-5)\div(x+2)$ 的商式與餘式。<div class="answer-space"></div></li>
+  <li>展開 $(3x-2)(x^2+x-4)$，並指出它的次數與首項係數。<div class="answer-space"></div></li>
+  <li>用長除法求 $(x^3+2x^2-3x+5)\div(x^2+x+1)$ 的商式與餘式，並寫出除法原理的等式。<div class="answer-space"></div></li>
+</ol>
+
+<h3>【進階題】</h3>
+<ol class="practice" start="7">
+  <li>已知 $f(x)=2x^3+ax^2+bx-6$ 除以 $x-1$ 餘 $-3$，且能被 $x+2$ 整除，求實數 $a,b$。<div class="answer-space"></div></li>
+  <li>將 $f(x)=2x^3-5x^2+4x-3$ 表成 $a(x-2)^3+b(x-2)^2+c(x-2)+d$ 的形式，並求 $f(2.01)$ 的近似值（四捨五入至小數點後第三位）。<div class="answer-space"></div></li>
+  <li>設多項式 $f(x)$ 除以 $x-2$ 餘 $5$，除以 $x+3$ 餘 $-10$，求 $f(x)$ 除以 $x^2+x-6$ 的餘式。<div class="answer-space"></div></li>
+  <li>設 $f(x)$ 除以 $3x-2$ 的商式為 $q(x)$、餘式為 $5$，求 $x\cdot f(x)$ 除以 $3x-2$ 的商式與餘式。<div class="answer-space"></div></li>
+  <li>利用整係數一次因式檢驗法，將 $f(x)=x^3-2x^2-5x+6$ 完全因式分解。<div class="answer-space"></div></li>
+  <li>求 $f(x)=x^4-3x^2+2x+5$ 除以 $x+1$ 的餘式，並用餘式定理驗算。<div class="answer-space"></div></li>
+  <li>求 $x^{50}$ 除以 $x^2-1$ 的餘式。<div class="answer-space"></div></li>
+  <li>利用整係數一次因式檢驗法，將 $f(x)=2x^3+5x^2-x-6$ 完全因式分解。<div class="answer-space"></div></li>
+</ol>
+
+<h3>【挑戰題】</h3>
+<ol class="practice" start="15">
+  <li>設多項式 $f(x)$ 除以 $(x+1)^2$ 餘 $3x+2$，除以 $x-1$ 餘 $9$，求 $f(x)$ 除以 $(x+1)^2(x-1)$ 的餘式。<div class="answer-space"></div></li>
+  <li>求 $f(x)=x^{10}+2x^5-3x+1$ 除以 $x^2-1$ 的餘式。<div class="answer-space"></div></li>
+  <li>設三次多項式 $f(x)$ 滿足 $f(1)=f(2)=f(3)=5$ 且 $f(4)=17$，求 $f(x)$ 並計算 $f(0)$。<div class="answer-space"></div></li>
+  <li>設多項式 $f(x)$ 除以 $x^2+x$ 的餘式為 $2x+1$，求 $f(x)$ 除以 $x$ 的餘式與除以 $x+1$ 的餘式。<div class="answer-space"></div></li>
+  <li>設 $n$ 為正整數，證明 $x-a$ 整除 $x^n-a^n$，並求 $x^5-32$ 除以 $x-2$ 的商式。<div class="answer-space"></div></li>
+  <li>設三次多項式 $f(x)$ 滿足 $f(1)=1$、$f(2)=2$、$f(3)=3$ 且 $f(0)=2$，求 $f(x)$。<div class="answer-space"></div></li>
+</ol>
+
+<details><summary>課後習題答案與關鍵步驟</summary><div>
+  <strong>【基礎題】</strong><br>
+  1. 次數 $2$，首項係數 $-4$，常數項 $11$。（$2f(x)-g(x)=(2x^3-4x^2+10)-(2x^3+3x-1)=-4x^2-3x+11$，三次項抵消。）<br>
+  2. $7x^3-12x^2+6x-9$。（$(2x-1)^3=8x^3-12x^2+6x-1$；$(x+2)(x^2-2x+4)=x^3+8$；相減得 $7x^3-12x^2+6x-9$。）<br>
+  3. $11$。（$ab+bc+ca=\dfrac{(a+b+c)^2-(a^2+b^2+c^2)}{2}=\dfrac{36-14}{2}=11$。）<br>
+  4. 商式 $2x^3-7x^2+14x-27$，餘式 $49$。（係數 $2,-3,0,1,-5$，$c=-2$：抄 $2$；$-3-4=-7$；$0+14=14$；$1-28=-27$；$-5+54=49$。）<br>
+  5. $3x^3+x^2-14x+8$；次數 $3$，首項係數 $3$。（$3x\cdot(x^2+x-4)=3x^3+3x^2-12x$，$-2\cdot(x^2+x-4)=-2x^2-2x+8$，合併得 $3x^3+x^2-14x+8$。）<br>
+  6. 商式 $x+1$，餘式 $-5x+4$。（$(x^2+x+1)(x+1)=x^3+2x^2+2x+1$，再加 $-5x+4$ 得 $x^3+2x^2-3x+5$。）<br><br>
+  <strong>【進階題】</strong><br>
+  7. $a=4,\ b=-3$。（$f(1)=2+a+b-6=-3\Rightarrow a+b=1$；$f(-2)=-16+4a-2b-6=0\Rightarrow 2a-b=11$。相加得 $3a=12$，$a=4$，代回得 $b=-3$。）<br>
+  8. $f(x)=2(x-2)^3+7(x-2)^2+8(x-2)+1$；$f(2.01)\approx 1.081$。（對 $c=2$ 連續綜合除法：第 1 次餘 $d=1$，商係數 $2,-1,2$；第 2 次餘 $c=8$，商係數 $2,3$；第 3 次餘 $b=7$，商 $a=2$。$f(2.01)=2(0.01)^3+7(0.01)^2+8(0.01)+1=1.080702\approx1.081$。）<br>
+  9. $3x-1$。（$x^2+x-6=(x-2)(x+3)$，設餘式 $ax+b$，代入 $f(2)=2a+b=5$、$f(-3)=-3a+b=-10$，相減得 $5a=15$，$a=3$，$b=-1$。）<br>
+  10. 商式 $xq(x)+\dfrac53$，餘式 $\dfrac{10}{3}$。（$f(x)=(3x-2)q(x)+5$，乘以 $x$：$xf(x)=(3x-2)xq(x)+5x$；又 $5x=\dfrac53(3x-2)+\dfrac{10}{3}$，所以 $xf(x)=(3x-2)\!\left(xq(x)+\dfrac53\right)+\dfrac{10}{3}$。）<br>
+  11. $(x-1)(x+2)(x-3)$。（$f(1)=1-2-5+6=0$；綜合除法除以 $x-1$ 得商 $x^2-x-6=(x+2)(x-3)$。）<br>
+  12. 商式 $x^3-x^2-2x+4$，餘式 $1$。（$c=-1$，係數 $1,0,-3,2,5$：抄 $1$；$0-1=-1$；$-3+1=-2$；$2+2=4$；$5-4=1$。驗算 $f(-1)=1-3-2+5=1$。）<br>
+  13. 餘式 $1$。（設餘式為 $ax+b$。$x^{50}$ 在 $x=1$ 與 $x=-1$ 時都是 $1$，所以 $a+b=1$、$-a+b=1$，得 $a=0$、$b=1$。）<br>
+  14. $f(x)=(x-1)(2x+3)(x+2)$。（$f(1)=0$；綜合除法除以 $x-1$ 得商 $2x^2+7x+6$；再分解 $2x^2+7x+6=(2x+3)(x+2)$。）<br><br>
+  <strong>【挑戰題】</strong><br>
+  15. $x^2+5x+3$。（層次假設餘式 $r(x)=a(x+1)^2+(3x+2)$，代入 $x=1$ 得 $4a+5=9$，$a=1$；展開得 $(x^2+2x+1)+(3x+2)=x^2+5x+3$。）<br>
+  16. $-x+2$。（$x^2-1=(x-1)(x+1)$，設餘式 $ax+b$。$f(1)=1\Rightarrow a+b=1$；$f(-1)=3\Rightarrow -a+b=3$。解得 $a=-1$、$b=2$。）<br>
+  17. $f(x)=2(x-1)(x-2)(x-3)+5$；$f(0)=-7$。（$f(x)-5$ 在 $x=1,2,3$ 皆為 $0$，所以 $f(x)-5=a(x-1)(x-2)(x-3)$。代入 $x=4$：$17-5=6a$，$a=2$。故 $f(0)=2(-1)(-2)(-3)+5=-7$。）<br>
+  18. 除以 $x$ 餘 $1$；除以 $x+1$ 餘 $-1$。（$f(x)=(x^2+x)q(x)+2x+1$。代入 $x=0$ 得 $f(0)=1$；代入 $x=-1$ 得 $f(-1)=-2+1=-1$。）<br>
+  19. 證明：令 $f(x)=x^n-a^n$，則 $f(a)=a^n-a^n=0$，由因式定理 $x-a$ 整除 $f(x)$。實際上 $x^n-a^n=(x-a)(x^{n-1}+ax^{n-2}+\cdots+a^{n-1})$。商式為 $x^4+2x^3+4x^2+8x+16$。（綜合除法 $c=2$，係數 $1,0,0,0,0,-32$：得 $1,2,4,8,16$，餘 $0$。）<br>
+  20. $f(x)=-\dfrac13x^3+2x^2-\dfrac83x+2$。（令 $g(x)=f(x)-x$，$g(1)=g(2)=g(3)=0$，所以 $g(x)=a(x-1)(x-2)(x-3)$。由 $f(0)=2$ 得 $g(0)=2$，即 $-6a=2$，$a=-\dfrac13$。因此 $f(x)=x-\dfrac13(x^3-6x^2+11x-6)=-\dfrac13x^3+2x^2-\dfrac83x+2$。）
+</div></details>
+
+<!-- ===================== 九 ===================== -->
+<h2>九、題型整理</h2>
+<p>這一課的題目看起來很多，其實大多可以歸成下面幾型。每一型都寫出「判斷線索」（看到什麼就想到它）、「解題步驟」，以及「對應例題」（編號對應前面各節的例題）。遇到新題目時，先對照判斷線索，再套用步驟。</p>
+<table>
+  <thead>
+    <tr><th>題型</th><th>判斷線索</th><th>解題步驟</th><th>對應例題</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1. 判斷多項式、求次數與係數</td><td>題目有 $x$ 在分母、根號或絕對值裡；或要求次數、首項係數</td><td>先化簡、合併同類項；確認只剩非負整數次方；再讀最高次項與它的係數</td><td>1、4</td></tr>
+    <tr><td>2. 由次數條件求參數</td><td>題目說「二次多項式」「零次多項式」等</td><td>比目標次數高的項係數都為 $0$；目標次數的係數不為 $0$；解出參數</td><td>2</td></tr>
+    <tr><td>3. 恆等式比較係數</td><td>題目說「對所有實數 $x$ 都成立」</td><td>把同次項係數配對，列出聯立方程式求解</td><td>3</td></tr>
+    <tr><td>4. 多項式乘法與特定項係數</td><td>問展開式中某次項的係數</td><td>找出「次數相加等於目標次數」的配對，把係數相乘後加總，不必整個展開</td><td>7</td></tr>
+    <tr><td>5. 乘法公式展開與心算</td><td>形狀像 $(a\pm b)^2$、$a^2-b^2$；數字接近整百</td><td>先找 $a$、$b$，再套公式；心算時把數字拆成 $100\pm k$</td><td>10、13、14</td></tr>
+    <tr><td>6. 對稱式求值</td><td>給 $x+\dfrac1x$，或 $a+b+c$ 與 $ab+bc+ca$ 等</td><td>用 $(a+b)^2$、$(a+b+c)^2$、$(a+b)^3$ 把所求式連到已知量</td><td>11、12</td></tr>
+    <tr><td>7. 長除法求商式與餘式</td><td>給定 $f$ 與 $g$，要求商式與餘式</td><td>補 $0$ 排好；首項除首項；乘回後相減；餘式次數小於除式次數就停</td><td>15、18</td></tr>
+    <tr><td>8. 已知商式與餘式反求原式或除式</td><td>題目直接給商式、餘式</td><td>用 $f=g\cdot q+r$ 乘回去；或移項後再做一次除法求 $g$</td><td>16、21</td></tr>
+    <tr><td>9. 綜合除法（除式為 $x-c$ 或 $ax-b$）</td><td>除式是一次式</td><td>令除式為 $0$ 解出 $c$；缺項補 $0$；做綜合除法；若 $a\ne1$，商式再除以 $a$</td><td>19、22、23</td></tr>
+    <tr><td>10. 連續綜合除法</td><td>要求把 $f(x)$ 寫成 $(x-c)$ 的各次冪形式</td><td>對 $c$ 連續做綜合除法，每次的餘式依序就是 $d,c,b,a$</td><td>20</td></tr>
+    <tr><td>11. 餘式定理求餘數</td><td>問「除以一次式的餘式是多少」</td><td>令除式為 $0$，代入求 $f(c)$，不必做除法</td><td>24、26</td></tr>
+    <tr><td>12. 由餘數條件求未知數</td><td>題目給某除式的餘數，要求係數</td><td>把餘數條件寫成 $f(c)=$ 餘數，解方程式</td><td>25</td></tr>
+    <tr><td>13. 因式定理與整除判斷</td><td>問「是不是因式」「能不能整除」</td><td>把除式寫成 $x-c$，代入檢驗是否為 $0$；注意正負號</td><td>27</td></tr>
+    <tr><td>14. 二次或重因式的餘式</td><td>除式為 $(x-a)(x-b)$ 或 $(x-c)^2(x-d)$</td><td>依除式次數設餘式（二次設 $ax+b$）；代入各根，或用層次假設法</td><td>28、29</td></tr>
+    <tr><td>15. 整係數多項式的有理根與分解（延伸）</td><td>整係數多項式要完全分解</td><td>列出 $\pm\dfrac qp$ 候選值，逐一試代；找到根後用綜合除法降次</td><td>延伸：整係數一次因式檢驗法</td></tr>
+  </tbody>
+</table>
+
+<div class="box tip">
+  <span class="label">📌 解題總原則</span>
+  <ul>
+    <li>先看題目要什麼：次數、商與餘、整除、還是係數。目標不同，方法不同。</li>
+    <li>除式是一次式，就優先用代入（餘式定理或因式定理）；除式是二次以上，就用除法原理列式。</li>
+    <li>做完一定要驗算：代回「除式 $\times$ 商式 $+$ 餘式 $=$ 被除式」，或代入一個簡單的數字比對。</li>
+  </ul>
+</div>
+
+<!-- ===================== 十 ===================== -->
+<h2>十、重點整理</h2>
+
+<div class="box tip">
+  <span class="label">📌 核心概念與公式總覽</span>
+  <ul>
+    <li><strong>多項式與次數：</strong>$f(x)=a_nx^n+\cdots+a_0$（$a_n\ne0$）為 $n$ 次多項式；零多項式無次數。$\deg(f\pm g)\le\max(\deg f,\deg g)$，$\deg(fg)=\deg f+\deg g$。</li>
+    <li><strong>恆等式與比較係數：</strong>兩多項式對所有實數 $x$ 相等 $\iff$ 同次項係數完全相等。</li>
+    <li><strong>除法原理：</strong>$f(x)=g(x)q(x)+r(x)$，其中 $r(x)=0$ 或 $\deg r\lt \deg g$，且 $q(x),r(x)$ 唯一。長除法與綜合除法務必<strong>降冪排列、缺項補 $0$</strong>。</li>
+    <li><strong>綜合除法：</strong>除以 $x-c$ 時放 $c$，乘法與加法交替進行；除以 $ax-b$ 時先放 $\dfrac{b}{a}$，最後把<strong>商式除以 $a$、餘式不變</strong>。連續綜合除法可將 $f(x)$ 寫成 $(x-c)$ 的冪次表示。</li>
+    <li><strong>餘式定理與因式定理：</strong>$f(x)$ 除以 $ax-b$ 的餘式為 $f\!\left(\dfrac{b}{a}\right)$；$ax-b\mid f(x)\iff f\!\left(\dfrac{b}{a}\right)=0$。</li>
+    <li><strong>高次除式求餘式：</strong>依除式次數假設餘式 $r(x)$（二次設 $ax+b$，含重因式 $(x-c)^2$ 用層次假設法 $a(x-c)^2+\text{原餘式}$），再代入除式的根消去商式。</li>
+  </ul>
+  <p>第 9 課〈多項式函數的圖形〉，我們就要把這一課的<strong>連續綜合除法（局部展開）</strong>與<strong>因式分解（找與 $x$ 軸的交點）</strong>拿來畫出一次、二次、三次多項式的函數圖形，看懂多項式在坐標平面上的長相！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_6_圓與直線的關係.html">← 上一課：圓與直線的關係</a>
+  <a href="lesson_8_插值多項式.html">下一課：插值多項式 →</a>
+</footer>
+</div>
+</body>
+</html>

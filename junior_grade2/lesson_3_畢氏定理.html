@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>國中二年級｜第 3 課 畢氏定理</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">國中二年級</a> › 第 3 課</nav>
+
+<header class="lesson">
+  <div class="tag">國中二年級・第 3 課</div>
+  <h1>畢氏定理</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>認識直角三角形的「股與斜邊」，說出畢氏定理的條件與結論。</li>
+    <li>能用面積拼圖證明畢氏定理，理解「為什麼是三邊平方」。</li>
+    <li>能由任意兩邊求第三邊，熟練常見勾股數（3-4-5、5-12-13、8-15-17、7-24-25）。</li>
+    <li>能用逆定理，由三邊長判斷是否為直角三角形。</li>
+    <li>能把畢氏定理應用到生活情境與坐標平面上的兩點距離。</li>
+    <li>認識 45°-45°-90° 與 30°-60°-90° 兩種特殊直角三角形的邊長比。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li><strong>平方根</strong>（第 2 課）：若 $x^2=a$ 且 $x&gt;0$，則 $x=\sqrt{a}$；$\sqrt{ab}=\sqrt a\cdot\sqrt b$，但 $\sqrt{a+b}\ne\sqrt a+\sqrt b$。</li>
+    <li><strong>乘法公式</strong>（第 1 課）：$(a+b)^2=a^2+2ab+b^2$。證明畢氏定理時會用到。</li>
+    <li><strong>面積公式</strong>：正方形面積＝邊長$^2$；三角形面積$=\dfrac12\times$底$\times$高。</li>
+    <li><strong>全等性質 SSS</strong>：三邊分別相等的兩個三角形全等。逆定理的證明會用到。</li>
+  </ul>
+</div>
+
+<h2>引言：這一課在學什麼？為什麼要學？</h2>
+<p>相傳四千多年前，埃及的測量員用一條打了 12 個等距結的繩子圍出直角：把繩子拉成邊長 $3$、$4$、$5$ 的三角形，$3$ 與 $4$ 夾的那個角恰好是直角。（這個故事流傳很廣，但沒有古埃及文獻或考古證據證實他們真的這樣做；它最早是數學史家 Moritz Cantor 在 1882 年提出的推測。）直到古希臘的畢達哥拉斯學派給出了證明，人們才明白：<strong>直角三角形兩股平方的和，等於斜邊的平方</strong>。</p>
+<p>這個定理為什麼重要？因為它是整個幾何裡「把長度變成計算」的橋梁。建築師算屋頂斜梁、工程師算螢幕對角線、導航系統算兩點距離，全部都要用到它。到了高中，三角函數、向量、解析幾何更是以它為地基。這一課我們不只要會「套公式」，還要親手用面積拼圖把它證出來——看懂證明，你才會知道公式什麼時候能用、什麼時候不能用。</p>
+<p>本課的學習路線是：先認識直角三角形的三個邊，再證明畢氏定理，接著練習求邊長與辨認勾股數，然後學它的逆定理（由三邊判斷直角），最後把定理用到生活與坐標平面上，並認識兩種特殊的直角三角形。</p>
+
+<!-- ============ 一 ============ -->
+<h2>一、直角三角形的三個邊：股與斜邊</h2>
+<p>先從一個具體的問題開始：一個直角三角形，兩條比較短的邊分別是 $3$ 公分和 $4$ 公分，那麼最長的那條邊是多少公分？</p>
+<p>我們可以把這個三角形畫在方格紙上：如圖，兩股分別佔 $3$ 格與 $4$ 格，沿著斜邊數一數，恰好是 $5$ 格。而且在三條邊上各畫一個正方形，三個正方形的面積分別是 $9$、$16$、$25$，竟然有 $9+16=25$。這不是巧合，而是所有直角三角形都成立的規律。</p>
+
+<svg width="560" height="540" viewBox="0 0 560 540" role="img" aria-label="直角三角形 ABC，直角在 C，兩股分別為 3 與 4，斜邊為 5；三邊外側各畫一個正方形，面積分別為 9、16、25">
+  <polygon points="150,360 300,360 300,510 150,510" fill="#fdf3e3" stroke="#b7791f" stroke-width="1.6"/>
+  <polygon points="150,360 150,160 0,160 0,360" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.6"/>
+  <polygon points="150,160 300,360 500,210 350,10" fill="#e8f5ec" stroke="#2f7d4f" stroke-width="1.6"/>
+  <polygon points="150,160 300,360 150,360" fill="#ffffff" stroke="#1f2933" stroke-width="2.4"/>
+  <polyline points="150,342 168,342 168,360" fill="none" stroke="#c0392b" stroke-width="1.6"/>
+  <g font-size="15" font-weight="600" fill="#1f2933">
+    <text x="140" y="152">A</text>
+    <text x="308" y="374">B</text>
+    <text x="132" y="378">C</text>
+  </g>
+  <g font-size="15" fill="#1f2933">
+    <text x="218" y="352">3</text>
+    <text x="132" y="266">4</text>
+    <text x="238" y="248">5</text>
+  </g>
+  <g font-size="20" font-weight="700">
+    <text x="212" y="440" fill="#b7791f">9</text>
+    <text x="62" y="266" fill="#2f5d8a">16</text>
+    <text x="312" y="196" fill="#2f7d4f">25</text>
+  </g>
+</svg>
+
+<div class="box def">
+  <span class="label">定義 直角三角形的邊</span>
+  <ul>
+    <li><strong>直角三角形</strong>：有一個內角是直角的三角形。直角所對的那條邊叫<strong>斜邊</strong>（最長邊），夾住直角的兩條邊叫<strong>直角邊</strong>，也叫<strong>股</strong>。</li>
+    <li>如圖，$\angle C=90^\circ$，則 $\overline{AB}$ 是斜邊，$\overline{BC}$ 與 $\overline{CA}$ 是兩股。習慣上把兩股記為 $a$、$b$，斜邊記為 $c$。</li>
+    <li>直角三角形的斜邊一定比任一股長（因為「大角對大邊」，直角是最大的角）。</li>
+  </ul>
+</div>
+
+<div class="box thm">
+  <span class="label">定理 畢氏定理（Pythagorean theorem）</span>
+  在直角三角形中，若兩股長為 $a$、$b$，斜邊長為 $c$，則
+  $$a^2+b^2=c^2$$
+  也就是說：<strong>兩股平方和等於斜邊平方</strong>。等價的寫法是 $c=\sqrt{a^2+b^2}$。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼是「平方」而不是「邊長相加」？</span>
+  很多人第一次聽到會想：斜邊是不是 $a+b$？用 $3$、$4$ 的例子馬上可以否決：$3+4=7$，但斜邊是 $5$，不是 $7$。原因在於<strong>正方形的面積是邊長的平方</strong>，而畢氏定理講的其實是「面積的相加」：以兩股為邊的正方形面積和，等於以斜邊為邊的正方形面積。<br>
+  用圖看：股 $3$ 的正方形有 $9$ 格、股 $4$ 的正方形有 $16$ 格，合起來 $25$ 格，正好鋪滿斜邊 $5$ 的正方形。<br>
+  <strong>關鍵直覺：</strong>邊長是一次方的量，面積是二次方的量；畢氏定理是「面積守恆」，所以出現的是平方。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1（基本：由兩股求斜邊）</span>
+  直角三角形的兩股長為 $3$ 與 $4$，求斜邊長。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>已知兩股、要求斜邊，直接代入 $c^2=a^2+b^2$，再開根號（取正數，因為長度不能是負的）。<br>
+    $c^2=3^2+4^2=9+16=25$，所以 $c=\sqrt{25}=5$。<br>
+    答：斜邊長 $5$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（倍數也成立）</span>
+  直角三角形的兩股長為 $6$ 與 $8$，求斜邊長；若兩股為 $15$ 與 $20$，斜邊又是多少？
+  <details><summary>看詳解</summary><div>
+    (1) $c^2=6^2+8^2=36+64=100$，$c=10$。<br>
+    (2) $c^2=15^2+20^2=225+400=625$，$c=25$。<br>
+    <strong>觀察：</strong>$6,8,10$ 是 $3,4,5$ 各乘 $2$；$15,20,25$ 是各乘 $5$。這是因為
+    $$(3k)^2+(4k)^2=9k^2+16k^2=25k^2=(5k)^2$$
+    所以<strong>一組勾股數同乘一個正數，仍然是勾股數</strong>。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（由斜邊與一股求另一股）</span>
+  直角三角形的斜邊長為 $13$，一股長為 $5$，求另一股。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>這次未知的是股，要把公式移項：$b^2=c^2-a^2$。<br>
+    $b^2=13^2-5^2=169-25=144$，$b=\sqrt{144}=12$。<br>
+    答：另一股長 $12$。<br>
+    <strong>檢查：</strong>$5^2+12^2=25+144=169=13^2$ ✔。
+  </div></details>
+</div>
+
+<!-- ============ 二 ============ -->
+<h2>二、畢氏定理的證明：用面積拼圖</h2>
+<p>上一節我們直接用了 $a^2+b^2=c^2$，但為什麼一定成立？下面用兩種經典的面積證法，讓你親手看出這個關係。</p>
+
+<div class="box why">
+  <span class="label">證明方法一：大正方形「算兩次」</span>
+  <strong>① 先畫一個邊長 $(a+b)$ 的大正方形。</strong>它的總面積是 $(a+b)^2$。<br>
+  <strong>② 在大正方形內部，把四個全等的直角三角形（兩股為 $a$、$b$）分別放在四角。</strong>每個三角形的面積是 $\dfrac12 ab$，四個合起來是 $4\times\dfrac12 ab=2ab$。<br>
+  <strong>③ 剩下的中間部分是一個內正方形。</strong>它的每一邊都是一個直角三角形的斜邊，長度 $c$，所以面積是 $c^2$。<br>
+  <strong>④ 同一塊面積算兩次，一定相等：</strong>
+  $$(a+b)^2=2ab+c^2$$
+  左邊用乘法公式展開：
+  $$a^2+2ab+b^2=2ab+c^2$$
+  兩邊同時減掉 $2ab$，得到
+  $$a^2+b^2=c^2$$
+  這就證明了畢氏定理。<br>
+  <strong>這個證明的想法：</strong>不去直接算斜邊，而是把同一個大正方形用兩種方式算面積，讓 $2ab$ 自然消掉。這是幾何證明裡常用的「算兩次」技巧。
+</div>
+
+<p>還有一個更簡短的證明，傳說出自美國第 20 任總統加菲爾德（James Garfield），所以常被叫做<strong>總統證法</strong>。它把兩個全等的直角三角形和一個等腰直角三角形拼成一個梯形。</p>
+
+<svg width="560" height="380" viewBox="0 0 560 380" role="img" aria-label="加菲爾德總統證法：梯形由兩個全等直角三角形和一個等腰直角三角形拼成">
+  <polygon points="70,320 70,160 190,70 350,70 350,320" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="2.2"/>
+  <line x1="70" y1="160" x2="350" y2="320" stroke="#2f5d8a" stroke-width="1.6"/>
+  <line x1="190" y1="70" x2="350" y2="320" stroke="#2f5d8a" stroke-width="1.6"/>
+  <g font-size="15" font-weight="600" fill="#1f2933">
+    <text x="58" y="332">P</text>
+    <text x="58" y="152">Q</text>
+    <text x="192" y="62">R</text>
+    <text x="352" y="62">S</text>
+  </g>
+  <g font-size="14" fill="#1f2933">
+    <text x="120" y="200">a</text>
+    <text x="260" y="200">b</text>
+    <text x="120" y="120">c</text>
+  </g>
+</svg>
+
+<div class="box why">
+  <span class="label">證明方法二：加菲爾德總統證法（梯形面積）</span>
+  <strong>① 構造梯形。</strong>取兩個全等的直角三角形（股 $a$、$b$，斜邊 $c$）與一個等腰直角三角形（腰 $c$），拼成一個梯形。梯形的上底 $=a$、下底 $=b$、高 $=a+b$。<br>
+  <strong>② 梯形面積公式：</strong>
+  $$\text{梯形面積}=\dfrac{(a+b)(a+b)}{2}=\dfrac{(a+b)^2}{2}$$
+  <strong>③ 另一方面，梯形面積等於三個三角形面積和：</strong>
+  $$\text{三個三角形}=\dfrac12 ab+\dfrac12 ab+\dfrac12 c^2=ab+\dfrac12 c^2$$
+  <strong>④ 兩者相等：</strong>
+  $$\dfrac{(a+b)^2}{2}=ab+\dfrac12 c^2$$
+  兩邊乘 $2$：$(a+b)^2=2ab+c^2$，展開後消掉 $2ab$，得到 $a^2+b^2=c^2$。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（面積拼圖計算）</span>
+  一個直角三角形的兩股長為 $5$ 與 $12$，求斜邊長；若以此三角形為基本單位，在坐標平面上畫出頂點為 $(0,0)$、$(5,0)$、$(0,12)$ 的三角形，其面積為何？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先用畢氏定理求斜邊，再用面積公式。<br>
+    $c^2=5^2+12^2=25+144=169$，$c=13$。<br>
+    面積 $=\dfrac12\times 5\times 12=30$。<br>
+    <strong>驗證：</strong>用行列式（高中會學）：$\dfrac12|0(0-12)+5(12-0)+0(0-0)|=\dfrac12|0+60+0|=30$ ✔。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（進階：梯形中的畢氏定理）</span>
+  梯形 $ABCD$ 中，$\overline{AD}\parallel\overline{BC}$，$\overline{AB}\perp\overline{BC}$，$\overline{AD}=6$，$\overline{BC}=8$，$\overline{AB}=14$。求對角線 $\overline{AC}$ 長。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>建立坐標，設 $B=(0,0)$，$C=(8,0)$，$A=(0,14)$（因為 $\overline{AB}\perp\overline{BC}$）。<br>
+    $\overline{AC}=\sqrt{(8-0)^2+(0-14)^2}=\sqrt{64+196}=\sqrt{260}=2\sqrt{65}$。
+  </div></details>
+</div>
+
+<!-- ============ 三 ============ -->
+<h2>三、求邊長：斜邊與股的公式</h2>
+<p>上一節我們已經會用畢氏定理由兩股求斜邊，這一段系統整理「知二求一」的三種情況，並補充常見勾股數。</p>
+
+<div class="box thm">
+  <span class="label">公式整理</span>
+  <ul>
+    <li><strong>已知兩股 $a$、$b$，求斜邊：</strong>$c=\sqrt{a^2+b^2}$。</li>
+    <li><strong>已知斜邊 $c$ 與一股 $a$，求另一股：</strong>$b=\sqrt{c^2-a^2}$（同理 $a=\sqrt{c^2-b^2}$）。</li>
+    <li><strong>等價條件：</strong>三邊長 $a$、$b$、$c$（$c$ 最大）滿足 $a^2+b^2=c^2$ 則為直角三角形。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 小技巧：判斷直角的三步驟</span>
+  <ol>
+    <li><strong>排序：</strong>把三邊由小到大排好，最大邊記為 $c$。</li>
+    <li><strong>算平方：</strong>算 $a^2+b^2$ 與 $c^2$，不要先開根號（開根號會有誤差）。</li>
+    <li><strong>比較：</strong>相等 ⇒ 直角；$c^2&gt;a^2+b^2$ ⇒ 鈍角；$c^2&lt;a^2+b^2$ ⇒ 銳角。</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（基本：勾股數辨認）</span>
+  下列哪組線段不能構成直角三角形？(A) $3,4,5$ (B) $6,8,10$ (C) $5,12,13$ (D) $7,24,26$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>逐一驗證 $a^2+b^2=c^2$（$c$ 為最大邊）。<br>
+    (A) $3^2+4^2=9+16=25=5^2$ ✔<br>
+    (B) $6^2+8^2=36+64=100=10^2$ ✔<br>
+    (C) $5^2+12^2=25+144=169=13^2$ ✔<br>
+    (D) $7^2+24^2=49+576=625$，但 $26^2=676$，$625\ne 676$ ✘<br>
+    答：(D)。正確應為 $7,24,25$（因為 $25^2=625$）。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（進階：生活應用）</span>
+  一支手機螢幕對角線長 $6.5$ 吋，長 $5$ 吋，求寬是多少吋？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>螢幕是長方形，對角線把它分成兩個直角三角形。設寬為 $x$，則 $x^2+5^2=6.5^2$。<br>
+    $x^2=42.25-25=17.25$，$x=\sqrt{17.25}\approx 4.15$ 吋。<br>
+    答：約 $4.15$ 吋。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（挑戰：等腰直角三角形）</span>
+  一個等腰直角三角形的腰長為 $5$，求斜邊長；若腰長為 $a$，斜邊為何？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>等腰直角三角形兩股相等，都是 $a$，斜邊 $c=\sqrt{a^2+a^2}=\sqrt{2a^2}=a\sqrt{2}$。<br>
+    代入 $a=5$：$c=5\sqrt{2}\approx 7.07$。<br>
+    <strong>結論：</strong>等腰直角三角形的三邊比為 $1:1:\sqrt{2}$。
+  </div></details>
+</div>
+
+<!-- ============ 四 ============ -->
+<h2>四、逆定理：由三邊判斷是不是直角三角形</h2>
+<p>畢氏定理說「直角三角形 ⇒ $a^2+b^2=c^2$」。反過來，如果一個三角形的三邊恰好滿足 $a^2+b^2=c^2$，它一定是直角三角形嗎？答案是肯定的，這就是<strong>畢氏定理的逆定理</strong>。它的用處很大：當我們只知道三邊長、不知道任何角度時，也能判斷有沒有直角。</p>
+
+<div class="box thm">
+  <span class="label">定理 畢氏定理的逆定理</span>
+  若三角形的三邊長 $a$、$b$、$c$（$c$ 為最大邊）滿足
+  $$a^2+b^2=c^2$$
+  則這個三角形是直角三角形，且最大邊 $c$ 所對的角是直角。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼可以反過來？</span>
+  <strong>想法：</strong>先造一個符合條件的直角三角形，再證明原三角形與它全等。<br>
+  ① 造一個直角三角形 $A'B'C'$，使 $\angle C'=90^\circ$，兩股 $A'C'=a$、$B'C'=b$。<br>
+  ② 由畢氏定理，$\overline{A'B'}=\sqrt{a^2+b^2}=c$。<br>
+  ③ 原三角形三邊也是 $a$、$b$、$c$，所以由 SSS 全等性質，兩個三角形全等，對應角相等，故原三角形也有直角。<br>
+  <strong>關鍵：</strong>最大邊所對的角一定是直角（因為大角對大邊）。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（基本：逆定理判斷）</span>
+  下列哪組線段構成直角三角形？(A) $2,3,4$ (B) $5,12,13$ (C) $8,15,26$ (D) $9,12,16$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>逐一驗證 $a^2+b^2=c^2$（$c$ 最大）。<br>
+    (A) $2^2+3^2=4+9=13$，$4^2=16$，$13\ne 16$ ✘<br>
+    (B) $5^2+12^2=25+144=169=13^2$ ✔<br>
+    (C) $8^2+15^2=64+225=289$，$26^2=676$，✘（正確應為 $8,15,17$）<br>
+    (D) $9^2+12^2=81+144=225$，$16^2=256$，✘<br>
+    答：(B)。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（進階：坐標平面上的直角判斷）</span>
+  坐標平面上有三點 $A(0,0)$、$B(3,4)$、$C(7,1)$，判斷 $\triangle ABC$ 是否為直角三角形。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先用距離公式求三邊長，再用逆定理判斷。<br>
+    $\overline{AB}=\sqrt{(3-0)^2+(4-0)^2}=\sqrt{9+16}=5$<br>
+    $\overline{BC}=\sqrt{(7-3)^2+(1-4)^2}=\sqrt{16+9}=5$<br>
+    $\overline{CA}=\sqrt{(0-7)^2+(0-1)^2}=\sqrt{49+1}=5\sqrt{2}$<br>
+    檢查：$5^2+5^2=25+25=50=(5\sqrt{2})^2$ ✔，所以 $\angle B=90^\circ$，是直角三角形。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（挑戰：等邊三角形的高）</span>
+  一個等邊三角形的邊長為 $6$，求它的高。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>等邊三角形的高把它分成兩個 30°-60°-90° 的直角三角形。高把底邊平分，所以半底 $=3$。<br>
+    設高為 $h$，則 $h^2+3^2=6^2$，$h^2=36-9=27$，$h=\sqrt{27}=3\sqrt{3}$。<br>
+    答：高為 $3\sqrt{3}$。
+  </div></details>
+</div>
+
+<!-- ============ 五 ============ -->
+<h2>五、特殊直角三角形：30°-60°-90° 與 45°-45°-90°</h2>
+<p>有兩種直角三角形的邊長比特別整齊，幾乎每次考試都會出現，值得背起來。</p>
+
+<div class="box thm">
+  <span class="label">定理 第一種：等腰直角三角形（45°-45°-90°）</span>
+  兩股相等，設股長為 $a$，則斜邊 $=a\sqrt{2}$。<br>
+  三邊比為 $1:1:\sqrt{2}$。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼？</span>
+  直接用畢氏定理：$c^2=a^2+a^2=2a^2$，所以 $c=a\sqrt{2}$。
+</div>
+
+<div class="box thm">
+  <span class="label">定理 第二種：30°-60°-90° 三角形</span>
+  若短股（對 30° 角）為 $a$，則長股（對 60° 角）$=a\sqrt{3}$，斜邊（對 90° 角）$=2a$。<br>
+  三邊比為 $1:\sqrt{3}:2$。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼？</span>
+  <strong>想法：</strong>取一個邊長為 $2a$ 的等邊三角形，作一條高。高把頂角平分（$60^\circ\to 30^\circ+30^\circ$），也把底邊平分（$2a\to a+a$）。<br>
+  現在得到一個直角三角形，三邊分別為 $a$（半底）、$h$（高）、$2a$（斜邊）。<br>
+  用畢氏定理：$h^2+(a)^2=(2a)^2$，$h^2=4a^2-a^2=3a^2$，$h=a\sqrt{3}$。<br>
+  所以三邊比為 $a:a\sqrt{3}:2a=1:\sqrt{3}:2$。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（基本：30°-60°-90° 求邊）</span>
+  一個 30°-60°-90° 三角形，短股長 $4$，求長股與斜邊。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>短股對 30° 角，長股對 60° 角，斜邊對 90° 角。三邊比 $1:\sqrt{3}:2$。<br>
+    短股 $=4$，所以長股 $=4\sqrt{3}$，斜邊 $=2\times 4=8$。<br>
+    答：長股 $4\sqrt{3}$，斜邊 $8$。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（進階：45°-45°-90° 求邊）</span>
+  一個等腰直角三角形的斜邊長 $10$，求股長。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>三邊比 $1:1:\sqrt{2}$，斜邊是股的 $\sqrt{2}$ 倍。<br>
+    設股長為 $a$，則 $a\sqrt{2}=10$，$a=\dfrac{10}{\sqrt{2}}=\dfrac{10\sqrt{2}}{2}=5\sqrt{2}$。<br>
+    答：股長 $5\sqrt{2}$。
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">📖 延伸：勾股數的生成公式</span>
+  所有「本原勾股數」（三邊互質的勾股數）都可以用兩個互質、且一奇一偶的正整數 $m&gt;n$ 生成（$a$、$b$ 的順序可對調）：
+  $$a=m^2-n^2,\quad b=2mn,\quad c=m^2+n^2$$
+  例如 $m=2,n=1$：$a=3,b=4,c=5$；$m=3,n=2$：$a=5,b=12,c=13$；$m=4,n=1$：$a=15,b=8,c=17$。<br>
+  <strong>驗證：</strong>$a^2+b^2=(m^2-n^2)^2+(2mn)^2=m^4-2m^2n^2+n^4+4m^2n^2=m^4+2m^2n^2+n^4=(m^2+n^2)^2=c^2$ ✔。
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>錯誤一：</strong>把「兩股和」誤認為「斜邊」。例如 $3,4$ 的直角三角形，斜邊是 $5$，不是 $7$。正確做法：用 $c=\sqrt{a^2+b^2}$。</li>
+    <li><strong>錯誤二：</strong>開根號時只取負值。長度必須是正數，所以 $\sqrt{25}=5$，不寫 $-5$。</li>
+    <li><strong>錯誤三：</strong>判斷直角三角形時，沒有先排序找最大邊。正確做法：先把三邊由小到大排好，最大邊記為 $c$，再驗證 $a^2+b^2=c^2$。</li>
+    <li><strong>錯誤四：</strong>混淆「畢氏定理」與「逆定理」。畢氏定理是「已知直角 ⇒ 求邊」；逆定理是「已知三邊 ⇒ 判斷直角」。</li>
+  </ul>
+</div>
+
+<!-- ============ 六 ============ -->
+<h2>六、生活應用：畢氏定理在真實世界</h2>
+<p>畢氏定理不只是考試公式，它隨處可見。下面三個例子分別來自建築、電子產品與導航。</p>
+
+<div class="box ex">
+  <span class="label">例題 14（生活：梯子問題）</span>
+  一架梯子長 $13$ 呎，斜靠在牆上，梯腳離牆 $5$ 呎。求梯子頂端離地多高？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>梯子、牆、地面形成直角三角形。梯子長 $13$ 是斜邊，梯腳離牆 $5$ 是股。<br>
+    設頂端離地 $h$，則 $h^2+5^2=13^2$，$h^2=169-25=144$，$h=12$。<br>
+    答：頂端離地 $12$ 呎。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15（生活：螢幕對角線）</span>
+  一個螢幕的長寬比為 $16:9$，對角線長 $20$ 吋，求長與寬。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>設長 $=16k$，寬 $=9k$，則 $(16k)^2+(9k)^2=20^2$。<br>
+    $256k^2+81k^2=400$，$337k^2=400$，$k^2=\dfrac{400}{337}$，$k=\sqrt{\dfrac{400}{337}}\approx 1.09$。<br>
+    長 $\approx 16\times 1.09\approx 17.4$ 吋，寬 $\approx 9\times 1.09\approx 9.8$ 吋。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 16（生活：坐標平面上的距離）</span>
+  求坐標平面上兩點 $A(1,2)$ 與 $B(4,6)$ 的距離。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>構造直角三角形，水平距離 $=|4-1|=3$，垂直距離 $=|6-2|=4$。<br>
+    $\overline{AB}=\sqrt{3^2+4^2}=\sqrt{9+16}=5$。<br>
+    <strong>一般公式：</strong>$\overline{AB}=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$。
+  </div></details>
+</div>
+
+<!-- ============ 七 ============ -->
+<h2>七、隨堂練習</h2>
+<p>以下題目請先自己算，再展開答案核對。</p>
+
+<ol class="practice">
+  <li>直角三角形兩股長 $6$ 與 $8$，求斜邊長。<div class="answer-space"></div></li>
+  <li>直角三角形斜邊長 $25$，一股長 $7$，求另一股。<div class="answer-space"></div></li>
+  <li>等腰直角三角形腰長 $3\sqrt{2}$，求斜邊長。<div class="answer-space"></div></li>
+  <li>30°-60°-90° 三角形短股長 $5$，求長股與斜邊。<div class="answer-space"></div></li>
+  <li>坐標平面上 $A(0,0)$、$B(5,12)$，求 $\overline{AB}$ 長。<div class="answer-space"></div></li>
+  <li>判斷三邊 $9,12,15$ 是否構成直角三角形。<div class="answer-space"></div></li>
+</ol>
+
+<details><summary>隨堂練習答案</summary><div>
+  1. $c=\sqrt{6^2+8^2}=\sqrt{36+64}=\sqrt{100}=10$<br>
+  2. $b=\sqrt{25^2-7^2}=\sqrt{625-49}=\sqrt{576}=24$<br>
+  3. 斜邊 $=3\sqrt{2}\times\sqrt{2}=3\times 2=6$<br>
+  4. 長股 $=5\sqrt{3}$，斜邊 $=2\times 5=10$<br>
+  5. $\overline{AB}=\sqrt{(5-0)^2+(12-0)^2}=\sqrt{25+144}=\sqrt{169}=13$<br>
+  6. $9^2+12^2=81+144=225=15^2$ ✔，是直角三角形
+</div></details>
+
+<!-- ============ 八 ============ -->
+<h2>八、課後習題</h2>
+<h3>基礎題</h3>
+<ol class="practice">
+  <li>直角三角形兩股長 $5$ 與 $12$，求斜邊。</li>
+  <li>直角三角形斜邊 $13$，一股 $5$，求另一股。</li>
+  <li>等腰直角三角形腰長 $4$，求斜邊。</li>
+  <li>30°-60°-90° 三角形短股 $3$，求長股與斜邊。</li>
+</ol>
+
+<h3>進階題</h3>
+<ol class="practice" start="5">
+  <li>坐標平面上 $A(1,2)$、$B(4,6)$、$C(7,2)$，判斷 $\triangle ABC$ 是否為直角三角形。</li>
+  <li>一個長方形對角線長 $10$，長比寬多 $2$，求長與寬。</li>
+  <li>等邊三角形邊長 $8$，求高。</li>
+  <li>一支梯子長 $25$ 呎，斜靠牆，梯腳離牆 $7$ 呎，求頂端離地高度。</li>
+</ol>
+
+<h3>挑戰題</h3>
+<ol class="practice" start="9">
+  <li>用勾股數生成公式，取 $m=5,n=2$，求 $(a,b,c)$ 並驗證。</li>
+  <li>一個直角三角形周長 $60$，斜邊 $25$，求兩股。</li>
+  <li>坐標平面上有三點 $A(0,0)$、$B(3,4)$、$C(6,0)$，求 $\triangle ABC$ 面積。</li>
+</ol>
+
+<details><summary>課後習題答案</summary><div>
+  1. $c=\sqrt{5^2+12^2}=\sqrt{25+144}=\sqrt{169}=13$<br>
+  2. $b=\sqrt{13^2-5^2}=\sqrt{169-25}=\sqrt{144}=12$<br>
+  3. 斜邊 $=4\sqrt{2}$<br>
+  4. 長股 $=3\sqrt{3}$，斜邊 $=2\times 3=6$<br>
+  5. $\overline{AB}=\sqrt{(4-1)^2+(6-2)^2}=\sqrt{9+16}=5$；$\overline{BC}=\sqrt{(7-4)^2+(2-6)^2}=\sqrt{9+16}=5$；$\overline{CA}=\sqrt{(7-1)^2+(2-2)^2}=\sqrt{36+0}=6$。檢查：$5^2+5^2=50$，$6^2=36$，$50\ne 36$，所以不是直角三角形（但它是等腰三角形）。<br>
+  6. 設寬 $=x$，長 $=x+2$，則 $x^2+(x+2)^2=100$，$2x^2+4x+4=100$，$x^2+2x-48=0$，$(x+8)(x-6)=0$，$x=6$（取正），長 $=8$。<br>
+  7. 高等於 $\sqrt{8^2-4^2}=\sqrt{64-16}=\sqrt{48}=4\sqrt{3}$（高把底邊平分，半底 $=4$）。<br>
+  8. $h=\sqrt{25^2-7^2}=\sqrt{625-49}=\sqrt{576}=24$ 呎。<br>
+  9. $a=m^2-n^2=25-4=21$，$b=2mn=20$，$c=m^2+n^2=29$。驗證：$21^2+20^2=441+400=841=29^2$ ✔。<br>
+  10. 設兩股為 $a,b$，則 $a+b+25=60$，$a+b=35$，且 $a^2+b^2=625$。由 $(a+b)^2=a^2+2ab+b^2$，$35^2=625+2ab$，$1225=625+2ab$，$ab=300$。解 $a+b=35,ab=300$：$a=20,b=15$（或相反）。<br>
+  11. 用行列式或分割法：$\triangle ABC$ 底 $\overline{AC}=6$，高 $=4$（$B$ 的 $y$ 座標），面積 $=\dfrac12\times 6\times 4=12$。
+</div></details>
+
+<!-- ============ 九 ============ -->
+<h2>九、重點整理</h2>
+<div class="box tip">
+  <span class="label">📋 重點整理</span>
+  <table>
+    <thead><tr><th>概念</th><th>公式／條件</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>畢氏定理</td><td>$a^2+b^2=c^2$（$c$ 為斜邊）</td><td>直角三角形兩股平方和等於斜邊平方</td></tr>
+      <tr><td>逆定理</td><td>$a^2+b^2=c^2$ ⇒ 直角三角形</td><td>最大邊所對的角是直角</td></tr>
+      <tr><td>等腰直角三角形</td><td>三邊比 $1:1:\sqrt{2}$</td><td>45°-45°-90°</td></tr>
+      <tr><td>30°-60°-90° 三角形</td><td>三邊比 $1:\sqrt{3}:2$</td><td>短股對 30°，長股對 60°</td></tr>
+      <tr><td>兩點距離</td><td>$\overline{AB}=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$</td><td>構造直角三角形</td></tr>
+      <tr><td>勾股數生成</td><td>$a=m^2-n^2,b=2mn,c=m^2+n^2$</td><td>$m&gt;n$、互質且一奇一偶</td></tr>
+    </tbody>
+  </table>
+  <p>解題口訣：<strong>先找直角、再定斜邊；知二求一代公式；判斷直角排好序，最大邊記為 $c$。</strong></p>
+  <p><strong>常用勾股數先背起來：</strong>$3,4,5$；$5,12,13$；$8,15,17$；$7,24,25$；$9,40,41$；$12,35,37$。這些都是「本原」或它們的倍數，看到題目出現這些數字，可以立刻想到直角三角形，省下計算時間。</p>
+  <p><strong>化簡根號的步驟：</strong>把根號內的數拆出「完全平方 × 其餘」，例如 $\sqrt{72}=\sqrt{36\times 2}=6\sqrt{2}$。若答案出現 $\sqrt{2}$、$\sqrt{3}$、$\sqrt{5}$，幾乎都是把邊長算到最簡形式，記得檢查有沒有可以再提出來的平方因子。</p>
+  <p>下一課「因式分解」會把乘法公式倒過來用：$(a+b)^2=a^2+2ab+b^2$ 展開後，因式分解就是把它收回 $(a+b)^2$。畢氏定理裡的 $a^2+b^2=c^2$ 也可以看成一種「平方和」，與因式分解密切相關。</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_2_平方根與近似值.html">← 上一課：平方根與近似值</a>
+  <a href="lesson_4_因式分解.html">下一課：因式分解 →</a>
+</footer>
+</div>
+</body>
+</html>
