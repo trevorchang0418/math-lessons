@@ -22,42 +22,63 @@
 <div class="box goal">
   <span class="label">🎯 學習目標</span>
   <ul>
-    <li>認識<strong>白努利試驗</strong>，會求白努利隨機變數的期望值與變異數。</li>
+    <li>認識<strong>白努利試驗</strong>（Bernoulli trial，常寫作伯努利試驗），會求白努利隨機變數的期望值與變異數。</li>
     <li>理解「$n$ 次獨立重複試驗中成功次數」的分布，並能推導二項分布的機率公式 $P(X=k)=C^n_kp^k(1-p)^{n-k}$。</li>
-    <li>能判斷一個情境是否可用二項分布描述。</li>
-    <li>能找出二項分布的<strong>最可能值</strong>（眾數）。</li>
+    <li>能判斷一個情境是否可用二項分布描述，並知道哪些情境<strong>不能</strong>用。</li>
+    <li>能找出二項分布的<strong>最可能值</strong>（眾數），並說明它為什麼通常不等於期望值。</li>
     <li>能推導並使用 $E(X)=np$、$\operatorname{Var}(X)=np(1-p)$，解決猜題、品管、比賽等應用問題。</li>
   </ul>
 </div>
 
 <div class="box tip">
-  <span class="label">📌 先備知識</span>
+  <span class="label">📌 先備知識（不會也沒關係，下面會逐一補充）</span>
   <ul>
-    <li><strong>第 1 課「隨機變數與期望值」</strong>：$E(X)=\sum x_ip_i$，$\operatorname{Var}(X)=E(X^2)-\mu^2$，$E(aX+b)=aE(X)+b$，$\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)$；延伸框中的 $E(X+Y)=E(X)+E(Y)$，以及獨立時 $\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)$。</li>
-    <li><strong>高一「二項式定理」</strong>：$(a+b)^n=\sum_{k=0}^nC^n_ka^kb^{n-k}$；組合恆等式 $kC^n_k=nC^{n-1}_{k-1}$。</li>
-    <li><strong>高二「條件機率與貝氏定理」</strong>：獨立事件 $P(A\cap B)=P(A)P(B)$，多個獨立事件同時發生的機率是各自機率相乘。</li>
-    <li><strong>高二「對數」</strong>：解 $a^n\lt c$ 這類不等式時取對數，$\log2\approx0.3010$、$\log3\approx0.4771$。</li>
+    <li><strong>第 1 課「隨機變數與期望值」</strong>（<a href="lesson_1_隨機變數與期望值.html">回到第 1 課</a>）：隨機變數 $X$ 是把試驗結果換成一個數字的規則；期望值 $E(X)=\sum x_ip_i$ 是「每個可能值乘上它的機率，再全部加起來」，可以理解為長期平均；變異數 $\operatorname{Var}(X)=E(X^2)-\mu^2$（$\mu=E(X)$）衡量數值離開平均的程度。線性性質為 $E(aX+b)=aE(X)+b$、$\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)$。延伸框中的 $E(X+Y)=E(X)+E(Y)$ 不需要獨立；獨立時 $\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)$。</li>
+    <li><strong>高一「二項式定理」</strong>（高一第 15 課）：$(a+b)^n=\sum_{k=0}^nC^n_ka^kb^{n-k}$，其中 $C^n_k$ 是「從 $n$ 個不同的東西中選出 $k$ 個」的方法數。組合恆等式 $kC^n_k=nC^{n-1}_{k-1}$ 會在第四節用到。</li>
+    <li><strong>高二「條件機率與貝氏定理」</strong>（高二第 14 課）：若 $A$、$B$ 獨立，則 $P(A\cap B)=P(A)P(B)$；多個獨立事件同時發生的機率，就是各自機率相乘。</li>
+    <li><strong>高二「對數」</strong>（高二第 6 課）：解 $a^n\lt c$ 這類不等式時要取對數，課內常用近似值 $\log 2\approx0.3010$、$\log 3\approx0.4771$。</li>
   </ul>
 </div>
 
 <h2>引言：這一課在學什麼、為什麼要學</h2>
-<p>很多隨機現象都長得一樣：同一件事<strong>重複做很多次</strong>，每次只有「成功」或「失敗」兩種結果，每次成功的機率都相同，而且彼此互不影響。例如：投籃 10 次命中幾球、亂猜 20 題單選題猜對幾題、抽檢 50 個產品有幾個不良品、新藥對 100 位病人有效幾位。</p>
-<p>這些問題的「成功次數」都服從同一種分布——<strong>二項分布</strong>。它名字裡的「二項」來自二項式定理：它的機率剛好是 $(p+q)^n$ 展開式的每一項。學會二項分布，你就能回答「恰好幾次的機率」「至少幾次的機率」「平均幾次、會差多少」這三類問題，也是將來學統計推論（信賴區間、假設檢定）的基礎。</p>
+<p>很多隨機現象長得一樣：同一件事<strong>重複做很多次</strong>，每一次只有「成功」或「失敗」兩種結果，每次成功的機率都一樣，而且各次之間互不影響。例如：投籃 10 次，命中幾球？亂猜 20 題單選題，猜對幾題？抽檢 50 個產品，有幾個不良品？新藥給 100 位病人吃，有效的有幾位？</p>
+<p>這些問題的「成功次數」都是一個<strong>隨機變數</strong>，而且它們服從同一種分布，叫做<strong>二項分布</strong>（binomial distribution）。「二項」二字來自二項式定理：後面會看到，二項分布的每一個機率，剛好就是 $(p+q)^n$ 展開式裡的一項。</p>
+<p>先看一個最小的例子來體會這件事。取 $n=2$ 次，每次成功機率為 $p$、失敗機率為 $q=1-p$，展開 $(p+q)^2=p^2+2pq+q^2$：</p>
+<ul>
+  <li>$p^2$ 是「兩次都成功」的機率；</li>
+  <li>$2pq$ 是「恰成功一次」的機率（一次成功、一次失敗，成功發生在哪一次有兩種可能，所以是兩項相加）；</li>
+  <li>$q^2$ 是「兩次都失敗」的機率。</li>
+</ul>
+<p>三個數加起來是 $1$，正好涵蓋所有可能性。這就是二項分布的核心想法：<strong>把「$n$ 次裡成功幾次」的每一種可能，寫成機率的一項，再加總</strong>。</p>
+<p>學完本課，你應該能做到三件事：</p>
+<ol>
+  <li><strong>判斷</strong>：看到一個情境，能分辨它是不是「$n$ 次獨立重複試驗」。</li>
+  <li><strong>計算</strong>：寫出 $P(X=k)=C^n_kp^kq^{n-k}$，並能算出「恰好」「至少」等機率。</li>
+  <li><strong>快速描述</strong>：不用列出完整的表格，就能用 $np$ 說出平均、用 $\sqrt{npq}$ 說出典型的波動範圍，並找出最可能發生的次數。</li>
+</ol>
 
 <!-- ============ 一 ============ -->
 <h2>一、白努利試驗與獨立重複試驗</h2>
-<p>先看最簡單的情形：一個試驗只關心「某件事有沒有發生」。擲一次骰子，看是不是 6 點；投一次籃，看進不進。</p>
+<h3>1-1　從「一次試驗」開始</h3>
+<p><strong>試驗</strong>（trial）指的是「做一件結果不能事先確定的事」，例如擲一次骰子、投一次籃、抽一張卡。我們通常不在乎結果的每一個細節，只關心「某件事有沒有發生」：骰子是不是 6 點？球有沒有進？</p>
+<p>只關心「成功或失敗」的試驗，是機率裡最基本的單位。它叫做<strong>白努利試驗</strong>（Bernoulli trial，常寫作伯努利試驗）。下面用一個正式的定義把它講清楚。</p>
 
 <div class="box def">
   <span class="label">定義　白努利試驗、白努利分布</span>
-  只有兩種結果（「成功」與「失敗」）的隨機試驗，稱為<strong>白努利試驗</strong>（Bernoulli trial）。設成功的機率為 $p$，失敗的機率為 $q=1-p$。<br>
-  令 $X=1$ 表示成功、$X=0$ 表示失敗，則 $X$ 的分布
+  <p>只有兩種結果（「成功」與「失敗」）的隨機試驗，稱為<strong>白努利試驗</strong>。設成功的機率為 $p$（$0\lt p\lt 1$），失敗的機率為 $q=1-p$。成功與失敗的機率加起來必為 $p+q=1$，這是計算時最常用的一句話。</p>
+  <p>令 $X=1$ 表示成功、$X=0$ 表示失敗，$X$ 稱為<strong>白努利變數</strong>。它的機率分布如下：</p>
   <table>
     <tr><th>$X$</th><td>$0$</td><td>$1$</td></tr>
     <tr><th>$P$</th><td>$q$</td><td>$p$</td></tr>
   </table>
-  稱為參數為 $p$ 的<strong>白努利分布</strong>。
+  <p>這個分布稱為參數為 $p$ 的<strong>白努利分布</strong>。（<strong>參數</strong>是決定分布長什麼樣子的那個數；這裡只有一個參數 $p$。）</p>
 </div>
+
+<p>舉幾個例子：擲一顆公正骰子一次，若以「出現 6 點」為成功，則 $p=\frac16$、$q=\frac56$；投籃一次，若命中率是 $0.7$，則 $p=0.7$、$q=0.3$；抽一張撲克牌，若以「抽到紅心」為成功，則 $p=\frac14$。</p>
+<p>注意：白努利試驗只要求「兩種結果」，不要求它們是數字或好壞。「及格與不及格」「準時與遲到」「晴天與下雨」都可以是白努利試驗；只要選定其中一種為「成功」即可。同一件事也可以選不同的成功定義，例如擲骰子時，「6 點」為成功（$p=\frac16$），或「不是 6 點」為成功（$p=\frac56$），兩者只是 $p$ 與 $q$ 對調，課後習題 22 會用到這個想法。</p>
+
+<h3>1-2　白努利分布的期望值與變異數</h3>
+<p>知道了分布，下一步就是問：平均會是多少？分散程度有多大？這兩個數字是之後所有計算的基礎。</p>
 
 <div class="box thm">
   <span class="label">性質　白努利分布的期望值與變異數</span>
@@ -65,46 +86,159 @@
 </div>
 
 <div class="box why">
-  <span class="label">推導</span>
-  $E(X)=0\cdot q+1\cdot p=p$。因為 $X$ 只取 0、1，所以 $X^2=X$，$E(X^2)=p$。<br>
-  $\operatorname{Var}(X)=E(X^2)-\big(E(X)\big)^2=p-p^2=p(1-p)$。<br>
-  觀察：$p(1-p)=\frac14-\left(p-\frac12\right)^2$，在 $p=\frac12$ 時最大（最難預測），$p$ 接近 0 或 1 時接近 0（幾乎確定）。
+  <span class="label">推導：白努利分布的期望值與變異數</span>
+  <p><strong>第 1 步：期望值。</strong>依第 1 課的定義，$E(X)=\sum x_iP(X=x_i)$。$X$ 只取 $0$ 與 $1$，所以
+  $$E(X)=0\cdot P(X=0)+1\cdot P(X=1)=0\cdot q+1\cdot p=p.$$
+  <strong>理由</strong>：$0\cdot q=0$ 這一項對總和沒有貢獻，只剩下取值為 $1$ 的那一項。</p>
+  <p><strong>第 2 步：$E(X^2)$。</strong>因為 $0^2=0$、$1^2=1$，所以 $X^2$ 和 $X$ 在每一個取值上都相等，也就是 $X^2=X$。因此
+  $$E(X^2)=E(X)=p.$$
+  <strong>理由</strong>：兩個隨機變數在每一個可能結果上的值都相同，它們的期望值當然相同。</p>
+  <p><strong>第 3 步：變異數的快捷公式。</strong>令 $\mu=E(X)$。變異數的定義是 $\operatorname{Var}(X)=E\big((X-\mu)^2\big)$，展開：
+  $$E\big((X-\mu)^2\big)=E\big(X^2-2\mu X+\mu^2\big)=E(X^2)-2\mu E(X)+\mu^2=E(X^2)-\mu^2.$$
+  <strong>理由</strong>：期望值對「和」與「常數倍」是線性的（第 1 課性質），常數 $\mu^2$ 的期望值就是它自己；最後一步用到 $E(X)=\mu$，所以 $-2\mu E(X)+\mu^2=-2\mu^2+\mu^2=-\mu^2$。</p>
+  <p><strong>第 4 步：代入。</strong>$\operatorname{Var}(X)=E(X^2)-\mu^2=p-p^2=p(1-p)=pq$。</p>
+  <p><strong>檢查</strong>：擲公正骰子一次（$p=\frac16$）時，$X$ 取 $1$ 的機率是 $\frac16$，取 $0$ 的機率是 $\frac56$。直接用定義算：
+  $$\left(0-\frac16\right)^2\cdot\frac56+\left(1-\frac16\right)^2\cdot\frac16=\frac{1}{36}\cdot\frac56+\frac{25}{36}\cdot\frac16=\frac{5}{216}+\frac{25}{216}=\frac{30}{216}=\frac{5}{36},$$
+  與 $pq=\frac16\cdot\frac56=\frac5{36}$ 相同。</p>
 </div>
 
+<p>把 $p(1-p)$ 改寫成 $\frac14-\left(p-\frac12\right)^2$ 很有幫助：展開右邊得 $\frac14-p^2+p-\frac14=p-p^2$，確實等於 $p(1-p)$。由這個形式立刻看出：當 $p=\frac12$ 時變異數最大（為 $\frac14$），$p$ 離 $\frac12$ 越遠變異數越小，$p$ 接近 $0$ 或 $1$ 時趨近於 $0$。</p>
+
+<table>
+  <tr><th>$p$</th><td>$0.1$</td><td>$0.3$</td><td>$0.5$</td><td>$0.7$</td><td>$0.9$</td></tr>
+  <tr><th>$pq=p(1-p)$</th><td>$0.09$</td><td>$0.21$</td><td>$0.25$</td><td>$0.21$</td><td>$0.09$</td></tr>
+</table>
+
+<p>這代表的直觀是：<strong>變異數越大，結果越不容易預測</strong>。當 $p=\frac12$ 時，猜硬幣正反面幾乎等於亂猜，最難預測；當 $p=0.9$ 時，你幾乎每次都會成功，變異數很小，結果很穩定。下圖把這個關係畫出來。</p>
+
+<figure>
+<svg width="560" height="330" viewBox="0 0 560 330" role="img" aria-label="白努利分布變異數 p(1-p) 對 p 的圖形，p 從 0 到 1，在 p 等於 0.5 時達到最大值 0.25，兩端趨近 0">
+  <line x1="60" y1="260" x2="520" y2="260" stroke="#1f2933" stroke-width="1.8"/>
+  <line x1="80" y1="260" x2="80" y2="80" stroke="#1f2933" stroke-width="1.8"/>
+  <g font-size="12" fill="#5f6b7a" text-anchor="middle">
+    <text x="80" y="280">0</text><text x="290" y="280">0.5</text><text x="500" y="280">1</text>
+  </g>
+  <g font-size="12" fill="#5f6b7a" text-anchor="end">
+    <text x="70" y="264">0</text><text x="70" y="200">0.1</text><text x="70" y="136">0.2</text><text x="70" y="104">0.25</text>
+  </g>
+  <polyline points="80,260 122,202.4 164,157.6 206,125.6 248,106.4 290,100 332,106.4 374,125.6 416,157.6 458,202.4 500,260" fill="none" stroke="#2f5d8a" stroke-width="2.6"/>
+  <circle cx="290" cy="100" r="4.5" fill="#b03a2e"/>
+  <text x="290" y="84" font-size="13" font-weight="600" fill="#b03a2e" text-anchor="middle">p=0.5 時 pq=0.25（最大）</text>
+  <circle cx="122" cy="202.4" r="4" fill="#2f5d8a"/>
+  <text x="132" y="236" font-size="12" fill="#2f5d8a" text-anchor="start">p=0.1，pq=0.09</text>
+  <circle cx="458" cy="202.4" r="4" fill="#2f5d8a"/>
+  <text x="448" y="236" font-size="12" fill="#2f5d8a" text-anchor="end">p=0.9，pq=0.09</text>
+  <text x="290" y="308" font-size="13" fill="#1f2933" text-anchor="middle">p（成功機率）</text>
+  <text x="80" y="66" font-size="13" fill="#1f2933" text-anchor="start">pq（變異數）</text>
+</svg>
+<figcaption>圖 1　$pq=p(1-p)$ 的圖形。曲線在 $p=\frac12$ 達到最高點，兩端接近 $0$，對應「最難預測」與「幾乎確定」。</figcaption>
+</figure>
+
+<h3>1-3　獨立：為什麼「互不影響」是關鍵</h3>
+<p>要說「重複做很多次，而且每次的成功機率都是 $p$」，前提是<strong>各次之間獨立</strong>。兩件事<strong>獨立</strong>（independent）的白話意思是：一件事發生與否，<strong>不改變</strong>另一件事發生的機率。</p>
+<p><strong>正例</strong>：擲兩次公正硬幣，第一次出現正面的機率是 $\frac12$。不論第一次結果如何，第二次出現正面的機率仍是 $\frac12$，所以兩次獨立。</p>
+<p><strong>反例</strong>：袋中有 5 紅 5 白共 10 球，不放回地取兩球。若第一球是紅的，袋中只剩 4 紅 5 白共 9 球，第二球是紅的機率變成 $\frac49$；若第一球是白的，袋中剩 5 紅 4 白，第二球是紅的機率變成 $\frac59$。第二次的機率隨第一次而改變，所以<strong>不獨立</strong>。</p>
+<p>注意：<strong>獨立</strong>和<strong>互斥</strong>（不能同時發生）是兩回事。擲一次骰子，「出現 1 點」和「出現 2 點」互斥（不可能同時發生），但它們<strong>不獨立</strong>：已知其中一個發生，另一個的機率就變成 $0$。</p>
+
+<h3>1-4　獨立重複試驗</h3>
 <div class="box def">
   <span class="label">定義　獨立重複試驗</span>
-  把同一個白努利試驗重複做 $n$ 次，若滿足：(1) 每次成功機率都是 $p$；(2) 各次結果<strong>互相獨立</strong>（前面的結果不影響後面），就稱為 $n$ 次<strong>獨立重複試驗</strong>（也叫白努利過程）。
+  <p>把同一個白努利試驗<strong>重複做 $n$ 次</strong>，若同時滿足下面三個條件：</p>
+  <ol>
+    <li><strong>次數固定</strong>：一共做 $n$ 次，$n$ 事先就知道；</li>
+    <li><strong>機率不變</strong>：每次成功的機率都是 $p$；</li>
+    <li><strong>各次獨立</strong>：各次的結果互不影響。</li>
+  </ol>
+  <p>就稱為 $n$ 次<strong>獨立重複試驗</strong>（也叫做白努利過程）。這三個條件是使用二項分布的「入場券」，之後每一題都要先檢查。</p>
 </div>
 
 <div class="box ex">
-  <span class="label">例題 1（基本）</span>
-  擲一顆公正骰子一次，出現 6 點算成功，$X$ 為成功次數（0 或 1）。求 $E(X)$、$\operatorname{Var}(X)$。
+  <span class="label">例題 1（基本：單次試驗的期望值與變異數）</span>
+  <p>擲一顆公正骰子一次，出現 6 點算成功，$X$ 為成功次數（$X=1$ 或 $0$）。求 $E(X)$、$\operatorname{Var}(X)$，並說明 $E(X)$ 的意義。</p>
   <details><summary>看詳解</summary><div>
-    這是 $p=\frac16$ 的白努利試驗。$E(X)=\dfrac16$，$\operatorname{Var}(X)=\dfrac16\cdot\dfrac56=\dfrac5{36}$。
+    <p><strong>想法</strong>：這是白努利試驗，$p=\frac16$，直接套用「期望值 $p$、變異數 $pq$」。</p>
+    <p>$E(X)=p=\dfrac16$，$\operatorname{Var}(X)=pq=\dfrac16\cdot\dfrac56=\dfrac5{36}$。</p>
+    <p><strong>意義</strong>：$E(X)=\frac16$ 表示：每擲一次，平均而言「6 點的比例」是 $\frac16$。如果擲很多很多次，6 點出現的比例會越來越接近 $\frac16$。</p>
+    <p><strong>檢查</strong>：用定義直接算 $0\cdot\frac56+1\cdot\frac16=\frac16$，與上面一致。變異數的直接計算已在上一節推導的第 4 步完成，結果同為 $\frac5{36}$。</p>
   </div></details>
 </div>
 
 <div class="box ex">
-  <span class="label">例題 2（進階：判斷是否為獨立重複試驗）</span>
-  下列各情形中，$X$ 是否為「$n$ 次獨立重複試驗的成功次數」？說明理由。<br>
+  <span class="label">例題 2（逆向：由變異數反求成功機率）</span>
+  <p>某白努利試驗的成功次數 $X$ 滿足 $\operatorname{Var}(X)=0.24$，且成功的機率比失敗大，求 $p$。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：變異數就是 $pq=p(1-p)$，已知它的值，反過來解方程式。「成功的機率比失敗大」等於 $p\gt \frac12$，用來挑出正確的根。</p>
+    <p><strong>第一步（列式）</strong>：$p(1-p)=0.24$，整理成 $p^2-p+0.24=0$。</p>
+    <p><strong>第二步（因式分解）</strong>：兩根之和為 $1$、兩根之積為 $0.24$，所以
+    $$p^2-p+0.24=(p-0.4)(p-0.6),$$
+    <strong>理由</strong>：展開右邊得 $p^2-(0.4+0.6)p+0.4\times0.6=p^2-p+0.24$，與左邊相同。</p>
+    <p><strong>第三步（取捨）</strong>：$p=0.4$ 或 $p=0.6$。題目要求 $p\gt \frac12$，因此取 $p=0.6$。</p>
+    <p><strong>檢查</strong>：$0.6\times0.4=0.24$ ✓，而且 $0.6\gt 0.5$ ✓。</p>
+    <p>順便注意：兩個解 $0.4$ 與 $0.6$ 對稱於 $\frac12$，這不是巧合，因為 $pq$ 把 $p$ 與 $q$ 放在對稱的位置，把成功與失敗對調，變異數不變。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（判斷：是否為獨立重複試驗）</span>
+  <p>下列各情形中，$X$ 是否為「$n$ 次獨立重複試驗的成功次數」？說明理由。<br>
   (1) 擲公正硬幣 10 次，$X$ 為正面次數。<br>
   (2) 袋中 5 紅 5 白，<strong>取後不放回</strong>連取 3 球，$X$ 為紅球數。<br>
   (3) 同上袋子，<strong>取後放回</strong>連取 3 球，$X$ 為紅球數。<br>
-  (4) 不斷擲骰子直到出現 6 點，$X$ 為所擲次數。
+  (4) 不斷擲骰子直到出現 6 點，$X$ 為所擲次數。</p>
   <details><summary>看詳解</summary><div>
-    <strong>想法：</strong>逐一檢查三件事——次數 $n$ 固定嗎？每次成功機率相同嗎？各次獨立嗎？<br>
-    (1) 是。$n=10$，$p=\frac12$，各次獨立。<br>
-    (2) 否。不放回時，第一球是紅的話，第二球是紅的機率變成 $\frac49$，不是紅的話變 $\frac59$——各次<strong>不獨立</strong>。（它服從「超幾何分布」，見延伸。）<br>
-    (3) 是。放回後袋子恢復原狀，每次都是 $p=\frac12$ 且獨立，$n=3$。<br>
-    (4) 否。試驗次數不是固定的 $n$，$X$ 本身就是「次數」而不是「成功次數」。（它服從「幾何分布」，見延伸。）
+    <p><strong>想法</strong>：逐一檢查三件事——次數 $n$ 固定嗎？每次成功機率相同嗎？各次獨立嗎？三件都是「是」才是獨立重複試驗。</p>
+    <p>(1) <strong>是</strong>。$n=10$ 固定，每次正面機率都是 $\frac12$，各次獨立，所以 $X\sim B\!\left(10,\frac12\right)$。</p>
+    <p>(2) <strong>否</strong>。不放回時，第一球是紅的，第二球是紅的機率變成 $\frac49$，不是紅的則變成 $\frac59$，各次<strong>不獨立</strong>。它服從的是「超幾何分布」（見第六節延伸）。</p>
+    <p>(3) <strong>是</strong>。放回後袋子每次都恢復原狀，每次紅球機率都是 $p=\frac12$ 且互相獨立，$n=3$ 固定。所以 $X\sim B\!\left(3,\frac12\right)$。</p>
+    <p>(4) <strong>否</strong>。試驗次數並不固定，$X$ 是「第幾次才成功」，不是「$n$ 次中成功幾次」。它服從「幾何分布」（見第六節延伸）。</p>
   </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（綜合易錯：常數與係數對變異數的影響）</span>
+  <p>一次抽獎，中獎機率為 $0.2$。中獎得 10 分，沒中得 2 分。令 $X=1$ 表示中獎、$X=0$ 表示沒中（白努利變數），得分 $Y=2+8X$。求 $E(Y)$ 與 $\operatorname{Var}(Y)$。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：得分是 $X$ 的一次式，用線性性質：$E(aX+b)=aE(X)+b$，$\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)$。要記住兩件事：<strong>常數 $b$ 不影響變異數</strong>，<strong>係數 $a$ 在變異數裡要平方</strong>。</p>
+    <p><strong>第一步</strong>：白努利變數 $X$ 的參數 $p=0.2$，所以 $E(X)=0.2$，$\operatorname{Var}(X)=0.2\times0.8=0.16$。</p>
+    <p><strong>第二步（期望值）</strong>：$E(Y)=2+8\times0.2=2+1.6=3.6$。</p>
+    <p><strong>第三步（變異數）</strong>：$\operatorname{Var}(Y)=8^2\times0.16=64\times0.16=10.24$。這裡的 $2$ 只是平移，不影響分散程度；係數 $8$ 要平方成 $64$。</p>
+    <p><strong>檢查</strong>：直接列出 $Y$ 的分布：$Y=10$ 的機率為 $0.2$，$Y=2$ 的機率為 $0.8$。
+    $$E(Y)=10\times0.2+2\times0.8=3.6\ \checkmark,$$
+    $$\operatorname{Var}(Y)=(10-3.6)^2\times0.2+(2-3.6)^2\times0.8=40.96\times0.2+2.56\times0.8=8.192+2.048=10.24\ \checkmark.$$</p>
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ol>
+    <li><strong>把成功機率當成變異數</strong>：寫成 $\operatorname{Var}(X)=p$。<br>
+    <em>為什麼錯：</em>$p$ 是期望值；變異數是 $pq=p(1-p)$。<br>
+    <em>正確寫法：</em>擲骰子一次的變異數是 $\frac16\cdot\frac56=\frac5{36}$，不是 $\frac16$。</li>
+    <li><strong>把「互斥」當成「獨立」</strong>：看到兩件事不能同時發生，就以為它們獨立。<br>
+    <em>為什麼錯：</em>互斥時一件發生，另一件的機率必為 $0$，這正是「不獨立」。<br>
+    <em>避免方法：</em>判斷獨立時問一句「知道一件事發生後，另一件的機率會不會改變？」</li>
+    <li><strong>線性變換寫錯</strong>：把 $\operatorname{Var}(aX+b)$ 寫成 $a\operatorname{Var}(X)+b$。<br>
+    <em>正確寫法：</em>$\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)$，常數 $b$ 完全不出現。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>白努利試驗只分「成功」與「失敗」兩種結果，成功機率 $p$，失敗機率 $q=1-p$，且 $p+q=1$。</li>
+    <li>白努利分布的期望值是 $p$，變異數是 $pq$；$pq$ 在 $p=\frac12$ 時最大，代表最難預測。</li>
+    <li>獨立是指「一件事發生與否不改變另一件事的機率」；它與「互斥」不同。</li>
+    <li>獨立重複試驗需同時滿足三件事：次數 $n$ 固定、每次機率 $p$ 不變、各次獨立。缺一不可。</li>
+  </ol>
 </div>
 
 <!-- ============ 二 ============ -->
 <h2>二、二項分布的機率公式</h2>
-<p>以 $n=3$ 為例，用 S 表示成功、F 表示失敗。三次的結果共有 $2^3=8$ 種，畫成樹狀圖：</p>
+<h3>2-1　從一次到 $n$ 次：要數的是「路徑」</h3>
+<p>現在把試驗做 $n$ 次，我們想知道「$n$ 次裡恰好成功 $k$ 次」的機率。先以 $n=3$ 為例，用 S 表示成功、F 表示失敗。三次的結果共有 $2^3=8$ 種，畫成樹狀圖如下：</p>
 
-<svg width="460" height="260" viewBox="0 0 460 260" role="img" aria-label="三次獨立重複試驗的樹狀圖，八個結果中恰成功兩次的 SSF、SFS、FSS 三條路徑以紅色標示，機率皆為 p 平方 q">
+<figure>
+<svg width="460" height="268" viewBox="0 -8 460 268" role="img" aria-label="三次獨立重複試驗的樹狀圖，八個結果中恰成功兩次的 SSF、SFS、FSS 三條路徑以紅色標示，機率皆為 p 平方 q">
   <g stroke="#1f2933" stroke-width="1.5">
     <line x1="20" y1="130" x2="120" y2="70"/><line x1="20" y1="130" x2="120" y2="190"/>
     <line x1="120" y1="70" x2="220" y2="40"/><line x1="120" y1="70" x2="220" y2="100"/>
@@ -130,310 +264,852 @@
     <text x="330" y="239">FFF　q³</text>
   </g>
 </svg>
-<p>恰好成功 2 次的結果有 SSF、SFS、FSS 三種（紅色），由獨立性，每一種的機率都是 $p\cdot p\cdot q=p^2q$，所以 $P(X=2)=3p^2q$。而「3」正是「從 3 個位置中選 2 個放 S」的方法數 $C^3_2$。</p>
+<figcaption>圖 2　三次獨立重複試驗的樹狀圖。每條從左到右的路徑是一種完整結果，沿途各步機率相乘即得該路徑的機率。</figcaption>
+</figure>
+
+<p>圖中每一條路徑都是一種完整結果，例如 SSF 表示「第 1、2 次成功，第 3 次失敗」。依獨立性，路徑的機率等於沿途各步機率相乘：SSF 的機率是 $p\cdot p\cdot q=p^2q$。</p>
+<p>恰好成功 2 次的結果有 SSF、SFS、FSS 三種（圖中紅色），每一種的機率都是 $p^2q$，所以 $P(X=2)=3p^2q$。</p>
+<p>這裡的 $3$ 是「從 3 個位置中選出 2 個位置放 S」的方法數，寫作 $C^3_2$。它叫做<strong>組合數</strong>，下面用定義把它說清楚。</p>
+
+<div class="box def">
+  <span class="label">定義　組合數 $C^n_k$</span>
+  <p>從 $n$ 個不同的物件中，<strong>不計順序</strong>取出 $k$ 個（$0\le k\le n$）的方法數，記作 $C^n_k$（讀作「$n$ 選 $k$」）。它的公式是
+  $$C^n_k=\frac{n!}{k!\,(n-k)!},$$
+  其中 $n!=n\times(n-1)\times\cdots\times2\times1$ 稱為 $n$ 的<strong>階乘</strong>，並約定 $0!=1$。</p>
+  <ul>
+    <li>例：$C^3_2=\dfrac{3!}{2!\,1!}=\dfrac{6}{2}=3$，正是 SSF、SFS、FSS 三種。</li>
+    <li>例：$C^5_2=\dfrac{5!}{2!\,3!}=\dfrac{120}{2\cdot6}=10$。</li>
+    <li>特例：$C^n_0=C^n_n=1$（全部不選、或全部都選，都只有一種方法）；$C^n_1=n$（從 $n$ 個裡選一個）。</li>
+  </ul>
+</div>
+
+<h3>2-2　二項分布的定理與機率質量函數</h3>
+<p>把 $n=3$ 的做法推廣到任意的 $n$ 與 $k$，就得到二項分布。為了描述「每個可能取值的機率」，數學上有一個專用名詞：</p>
+
+<div class="box def">
+  <span class="label">定義　離散型隨機變數、機率質量函數</span>
+  <p>若隨機變數 $X$ 只取一個一個分開的數值（例如次數、件數、得分），稱 $X$ 為<strong>離散型隨機變數</strong>。把每個可能值 $x$ 對應的機率 $f(x)=P(X=x)$ 列出來，這個函數稱為 $X$ 的<strong>機率質量函數</strong>（probability mass function，簡稱 PMF）。</p>
+  <p>例：擲一枚公正硬幣 3 次，正面次數 $X$ 的機率質量函數是 $P(X=0)=\frac18$、$P(X=1)=\frac38$、$P(X=2)=\frac38$、$P(X=3)=\frac18$。每個值都分到一份「質量」，全部加起來總和為 $1$。</p>
+</div>
 
 <div class="box thm">
-  <span class="label">定理　二項分布</span>
-  在 $n$ 次獨立重複試驗中，每次成功機率為 $p$（$q=1-p$），設 $X$ 為成功次數，則
+  <span class="label">定理　二項分布的機率質量函數</span>
+  <p>在 $n$ 次獨立重複試驗中，每次成功機率為 $p$（$q=1-p$），設 $X$ 為成功次數，則
   $$P(X=k)=C^n_k\,p^k\,q^{\,n-k},\qquad k=0,1,2,\dots,n.$$
-  稱 $X$ 服從參數為 $n,p$ 的<strong>二項分布</strong>，記作 $X\sim B(n,p)$。
+  稱 $X$ 服從參數為 $n,p$ 的<strong>二項分布</strong>，記作 $X\sim B(n,p)$（符號 $\sim$ 讀作「服從」）。</p>
 </div>
 
 <div class="box why">
-  <span class="label">推導，以及為什麼總和是 1</span>
-  <strong>(1) 每一條「恰成功 $k$ 次」的路徑機率都是 $p^kq^{n-k}$：</strong>某一個特定順序（例如前 $k$ 次成功、後 $n-k$ 次失敗）由獨立性，機率是 $k$ 個 $p$ 與 $n-k$ 個 $q$ 相乘；換順序只是換乘的次序，乘積不變。<br>
-  <strong>(2) 這樣的路徑有 $C^n_k$ 條：</strong>從 $n$ 次中選出哪 $k$ 次成功。<br>
-  <strong>(3) 不同路徑互斥</strong>，所以機率相加：$P(X=k)=C^n_kp^kq^{n-k}$。<br>
-  <strong>總和：</strong>由二項式定理，
+  <span class="label">推導：為什麼 $P(X=k)=C^n_kp^kq^{n-k}$，以及為什麼總和是 $1$</span>
+  <p><strong>第 1 步：單一條路徑的機率。</strong>考慮「前 $k$ 次成功、後 $n-k$ 次失敗」這一條具體路徑。依獨立性，它的機率是各步機率相乘：
+  $$\underbrace{p\cdot p\cdots p}_{k\text{ 個}}\cdot\underbrace{q\cdot q\cdots q}_{n-k\text{ 個}}=p^kq^{n-k}.$$
+  <strong>理由</strong>：獨立事件同時發生的機率，等於各自機率相乘。</p>
+  <p><strong>第 2 步：每一條恰成功 $k$ 次的路徑，機率都相同。</strong>任何一條恰有 $k$ 次成功的路徑，都包含 $k$ 個 $p$ 與 $n-k$ 個 $q$，只是乘的順序不同。乘法交換律說順序不影響乘積，所以每條的機率都是 $p^kq^{n-k}$。<br>
+  <strong>理由</strong>：實數乘法滿足交換律。</p>
+  <p><strong>第 3 步：路徑的條數。</strong>「恰成功 $k$ 次」的路徑，與「從 $n$ 次中選出哪 $k$ 次是成功」一一對應，所以共有 $C^n_k$ 條。<br>
+  <strong>理由</strong>：一條路徑完全由「成功發生在哪些位置」決定，反過來也一樣。</p>
+  <p><strong>第 4 步：不同路徑互斥，機率相加。</strong>每次試驗只會出現一個結果，所以不同的路徑不會同時發生，事件「恰成功 $k$ 次」的機率是這 $C^n_k$ 條路徑機率的總和：
+  $$P(X=k)=C^n_k\,p^kq^{n-k}.$$</p>
+  <p><strong>第 5 步：總和為 $1$。</strong>讓 $k$ 跑過 $0,1,\dots,n$ 全部加起來，應得 $1$。由二項式定理，
   $$\sum_{k=0}^nC^n_kp^kq^{n-k}=(p+q)^n=1^n=1.$$
-  每個機率恰好是 $(p+q)^n$ 展開式的一項——這就是「二項分布」名稱的由來。
+  <strong>理由</strong>：$p+q=1$；二項式定理把 $(p+q)^n$ 展開成的 $n+1$ 項，正好與 $k=0,1,\dots,n$ 一一對應。這就是「二項分布」名稱的由來。</p>
+  <p><strong>檢查（$n=3$）</strong>：展開 $(p+q)^3=p^3+3p^2q+3pq^2+q^3$。對照樹狀圖：$p^3$ 對應 SSS，$3p^2q$ 對應恰兩次成功的三條路徑，$3pq^2$ 對應恰一次成功的三條路徑，$q^3$ 對應 FFF。數字完全吻合。</p>
 </div>
 
+<p>把所有機率算出來排成一張表，是檢查計算是否正確的最好方法。以 $X\sim B\!\left(4,\frac13\right)$ 為例：</p>
+<table>
+  <tr><th>$k$</th><td>$0$</td><td>$1$</td><td>$2$</td><td>$3$</td><td>$4$</td></tr>
+  <tr><th>$P(X=k)$</th><td>$\dfrac{16}{81}$</td><td>$\dfrac{32}{81}$</td><td>$\dfrac{24}{81}$</td><td>$\dfrac{8}{81}$</td><td>$\dfrac{1}{81}$</td></tr>
+</table>
+<p>每一項怎麼來：$P(X=0)=\left(\frac23\right)^4=\frac{16}{81}$；$P(X=1)=C^4_1\cdot\frac13\cdot\left(\frac23\right)^3=\frac{32}{81}$；$P(X=2)=C^4_2\left(\frac13\right)^2\left(\frac23\right)^2=\frac{24}{81}$；$P(X=3)=C^4_3\left(\frac13\right)^3\cdot\frac23=\frac{8}{81}$；$P(X=4)=\left(\frac13\right)^4=\frac1{81}$。五個分數的分子相加 $16+32+24+8+1=81$，所以總和恰為 $1$ ✓。</p>
+
+<div class="box tip">
+  <span class="label">計算技巧　用計算機算 $C^n_k$ 與次方</span>
+  <p>多數工程計算機有 nCr 鍵（或寫作 $\binom{n}{k}$ 的函數），輸入 $n$、nCr、$k$ 即得 $C^n_k$，不必手動算階乘。次方（例如 $0.7^7$）用 $x^y$ 鍵。算完後先確認每個 $P(X=k)$ 在 $0$ 到 $1$ 之間，而且全部加起來是 $1$；這兩件事能抓出大部分的按鍵錯誤。</p>
+</div>
+
+<h3>2-3　例題：從直接套公式到易錯陷阱</h3>
+
 <div class="box ex">
-  <span class="label">例題 3（基本）</span>
-  擲一顆公正骰子 5 次，求恰好出現 2 次 6 點的機率。
+  <span class="label">例題 5（基本：直接套公式）</span>
+  <p>擲一顆公正骰子 5 次，求恰好出現 2 次 6 點的機率。</p>
   <details><summary>看詳解</summary><div>
-    <strong>想法：</strong>「6 點」為成功，$n=5$、$p=\frac16$，各次獨立，$X\sim B\!\left(5,\frac16\right)$。<br>
-    $$P(X=2)=C^5_2\left(\frac16\right)^2\left(\frac56\right)^3=10\cdot\frac1{36}\cdot\frac{125}{216}=\frac{1250}{7776}=\frac{625}{3888}\approx0.161.$$
+    <p><strong>想法</strong>：「6 點」為成功，$n=5$、$p=\frac16$，各次獨立，故 $X\sim B\!\left(5,\frac16\right)$。題目問「恰好 2 次」，直接取 $k=2$。</p>
+    <p><strong>第一步（代公式）</strong>：$P(X=2)=C^5_2\left(\frac16\right)^2\left(\frac56\right)^3$。<br>
+    <strong>第二步（算組合數）</strong>：$C^5_2=10$。<br>
+    <strong>第三步（算次方）</strong>：$\left(\frac16\right)^2=\frac1{36}$，$\left(\frac56\right)^3=\frac{125}{216}$。<br>
+    <strong>第四步（相乘）</strong>：
+    $$P(X=2)=10\cdot\frac1{36}\cdot\frac{125}{216}=\frac{1250}{7776}=\frac{625}{3888}\approx0.161.$$</p>
+    <p><strong>檢查</strong>：因為 $(n+1)p=6\times\frac16=1$ 是整數，$k=0$ 與 $k=1$ 的機率會並列最大（見第三節），都是 $\left(\frac56\right)^5\approx0.402$。$k=2$ 的機率 $0.161$ 比它們小，方向合理。</p>
   </div></details>
 </div>
 
 <div class="box ex">
-  <span class="label">例題 4（基本）</span>
-  某射手每次射擊命中率 $0.8$，各次獨立。射擊 4 次，求「至少命中 3 次」的機率。
+  <span class="label">例題 6（生活應用：抽獎與「至少一次」）</span>
+  <p>某抽獎機每次抽中獎品的機率為 $0.1$，每次抽獎互相獨立。小明抽 5 次。(1) 求恰好中獎 1 次的機率。(2) 求至少中獎 1 次的機率。</p>
   <details><summary>看詳解</summary><div>
-    $X\sim B(4,0.8)$。「至少 3 次」$=\{X=3\}\cup\{X=4\}$，兩者互斥：
-    $$P(X\ge3)=C^4_3(0.8)^3(0.2)+C^4_4(0.8)^4=4(0.512)(0.2)+0.4096=0.4096+0.4096=0.8192.$$
+    <p><strong>想法</strong>：每次抽獎就是一次白努利試驗，$X\sim B(5,0.1)$。(1) 是「恰好」，直接用公式。(2) 「至少一次」若要逐項加 $k=1,2,3,4,5$ 很麻煩，改用<strong>餘事件</strong>「一次都沒中」：$P(X\ge1)=1-P(X=0)$。</p>
+    <p>(1) $P(X=1)=C^5_1(0.1)^1(0.9)^4=5\times0.1\times0.6561=0.32805\approx0.328$。</p>
+    <p>(2) $P(X=0)=(0.9)^5=0.59049$，所以 $P(X\ge1)=1-0.59049=0.40951\approx0.410$。</p>
+    <p><strong>檢查</strong>：(2) 的 $0.410$ 大於 (1) 的 $0.328$，合理，因為「至少一次」包含「恰好一次」。再把所有可能值加起來驗證：$P(X=2)=C^5_2(0.1)^2(0.9)^3=0.0729$，$P(X=3)=0.0081$，$P(X=4)=0.00045$，$P(X=5)=0.00001$，五個值加上 $P(X=0)$、$P(X=1)$ 的總和為 $0.59049+0.32805+0.0729+0.0081+0.00045+0.00001=1.00000$ ✓。</p>
+    <p><strong>生活意義</strong>：中獎率只有 $10\%$，玩 5 次仍有約四成的機率至少中一次，但「恰中一次」只有約三成。</p>
   </div></details>
 </div>
 
 <div class="box ex">
-  <span class="label">例題 5（進階：「至少一次」與對數）</span>
-  擲一顆公正骰子 $n$ 次，要使「至少出現一次 6 點」的機率大於 $\frac12$，$n$ 最小是多少？
+  <span class="label">例題 7（進階：至少幾次）</span>
+  <p>某射手每次射擊命中率為 $0.8$，各次獨立。射擊 4 次，求至少命中 3 次的機率。</p>
   <details><summary>看詳解</summary><div>
-    <strong>想法：</strong>「至少一次」要加很多項，先想到<strong>餘事件</strong>「一次都沒有」。<br>
-    $P(X\ge1)=1-P(X=0)=1-\left(\dfrac56\right)^n\gt \dfrac12\iff\left(\dfrac56\right)^n\lt \dfrac12$。<br>
-    兩邊取 $\log$（$\log\frac56\lt 0$，除過去不等號要變向）：$n\log\dfrac65\gt \log2$，
-    $$\log\frac65=\log12-1=2\log2+\log3-1\approx0.0792,\qquad n>\frac{0.3010}{0.0792}\approx3.80.$$
-    所以 $n$ 最小為 $4$。驗算：$\left(\frac56\right)^3\approx0.579\gt \frac12$，$\left(\frac56\right)^4\approx0.482\lt \frac12$ ✓。<br>
-    （這就是 17 世紀賭徒梅雷問帕斯卡的著名問題之一：擲 4 次骰子賭「至少一個 6」是有利的。）
+    <p><strong>想法</strong>：令 $X\sim B(4,0.8)$。「至少 3 次」就是「$X=3$ 或 $X=4$」，兩者互斥，機率相加。</p>
+    <p>$$P(X\ge3)=P(X=3)+P(X=4)=C^4_3(0.8)^3(0.2)+C^4_4(0.8)^4.$$</p>
+    <p>代入：$C^4_3=4$，所以 $P(X=3)=4\times0.512\times0.2=0.4096$；$C^4_4=1$，所以 $P(X=4)=0.8^4=0.4096$。兩者相加：
+    $$P(X\ge3)=0.4096+0.4096=0.8192.$$</p>
+    <p><strong>檢查</strong>：另一種算法是用餘事件。$P(X\le2)=P(X=0)+P(X=1)+P(X=2)=0.0016+0.0256+0.1536=0.1808$，而 $1-0.1808=0.8192$，兩種算法一致 ✓。</p>
   </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（逆向：由機率反求成功機率）</span>
+  <p>$X\sim B(3,p)$，已知 $P(X=0)=\dfrac{8}{27}$，且 $0\lt p\lt 1$。求 $p$，並求 $P(X=3)$。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：$P(X=0)=C^3_0\,p^0\,q^3=q^3$（$C^3_0=1$，$p^0=1$）。所以只要解 $q^3=\dfrac{8}{27}$。</p>
+    <p><strong>第一步（列式）</strong>：$q^3=\dfrac{8}{27}=\left(\dfrac23\right)^3$。<br>
+    <strong>第二步（開立方）</strong>：因為 $q=1-p\gt 0$，而且 $x\mapsto x^3$ 是嚴格遞增的，所以 $q$ 只能等於 $\frac23$，不會有其他正根。<br>
+    <strong>第三步（求 $p$）</strong>：$p=1-q=\dfrac13$。<br>
+    <strong>第四步（求 $P(X=3)$）</strong>：$P(X=3)=C^3_3p^3q^0=p^3=\left(\dfrac13\right)^3=\dfrac1{27}$。</p>
+    <p><strong>檢查</strong>：$P(X=0)=\left(\frac23\right)^3=\frac8{27}$ ✓。另外，$P(X=1)=3\cdot\frac13\cdot\left(\frac23\right)^2=\frac{12}{27}$，$P(X=2)=3\cdot\left(\frac13\right)^2\cdot\frac23=\frac{6}{27}$，四個機率加起來 $\frac{8+12+6+1}{27}=1$ ✓。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（進階：「至少一次」與對數）</span>
+  <p>擲一顆公正骰子 $n$ 次，要使「至少出現一次 6 點」的機率大於 $\dfrac12$，$n$ 最小是多少？（$\log2\approx0.3010$，$\log3\approx0.4771$）</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：「至少一次」要加很多項，先想到<strong>餘事件</strong>「一次都沒有」。令 $X\sim B\!\left(n,\frac16\right)$。</p>
+    <p><strong>第一步（列不等式）</strong>：$P(X\ge1)=1-P(X=0)=1-\left(\dfrac56\right)^n\gt\dfrac12$，移項得 $\left(\dfrac56\right)^n\lt\dfrac12$。</p>
+    <p><strong>第二步（取對數）</strong>：兩邊取常用對數。因為 $\log\dfrac56\lt0$，除以它時不等號要變向，所以先把它寫成正數：$\log\dfrac56=-\log\dfrac65$。於是 $-n\log\dfrac65\lt-\log2$，兩邊乘 $-1$ 再變向：
+    $$n\log\frac65\gt\log2.$$</p>
+    <p><strong>第三步（化為已知值）</strong>：$\log\dfrac65=\log12-\log10=\log(2^2\cdot3)-1=2\log2+\log3-1\approx2(0.3010)+0.4771-1=0.0791$。（精確值約 $0.0792$，兩者只差在小數第四位的捨入。）</p>
+    <p><strong>第四步（解不等式）</strong>：$n\gt\dfrac{\log2}{\log(6/5)}\approx\dfrac{0.3010}{0.0792}\approx3.80$，所以 $n$ 最小為 $4$。</p>
+    <p><strong>第五步（檢查）</strong>：$n=3$：$1-\left(\frac56\right)^3\approx1-0.579=0.421\lt0.5$，不合；$n=4$：$1-\left(\frac56\right)^4\approx1-0.482=0.518\gt0.5$，合格 ✓。</p>
+    <p>這個題型與 17 世紀賭徒梅雷（Chevalier de Méré）請教數學家帕斯卡的骰子問題有關：擲 4 次骰子「至少一個 6」是有利的。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（易錯陷阱：指定順序與不指定順序）</span>
+  <p>一枚公正硬幣投擲 5 次。求 (1) 前 2 次都正面、後 3 次都反面的機率；(2) 恰好 2 次正面的機率。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：兩題只差在「有沒有指定位置」，是二項分布最常見的陷阱。(1) 指定了順序，等於只看<strong>一條特定路徑</strong>，不乘組合數。(2) 沒有指定順序，要把所有「恰有 2 次正面」的路徑全部加起來，必須乘 $C^5_2$。</p>
+    <p>(1) $\left(\frac12\right)^2\cdot\left(\frac12\right)^3=\left(\frac12\right)^5=\dfrac1{32}$。</p>
+    <p>(2) $C^5_2\left(\frac12\right)^2\left(\frac12\right)^3=10\times\dfrac1{32}=\dfrac{10}{32}=\dfrac5{16}$。</p>
+    <p><strong>檢查</strong>：(2) 有 10 條路徑，每條機率都是 $\frac1{32}$，而 (1) 指定的那條路徑正是其中之一，所以 (2) 的機率恰為 (1) 的 10 倍 ✓。</p>
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ol>
+    <li><strong>漏掉 $C^n_k$</strong>：只寫 $p^kq^{n-k}$，那是「某一條特定路徑」的機率。題目問「恰好 $k$ 次」而沒有指定順序時，要乘上 $C^n_k$；反之，若題目指定「前 2 次成功、後 3 次失敗」，就<strong>不</strong>乘。</li>
+    <li><strong>指數寫反</strong>：把 $P(X=k)$ 寫成 $C^n_kp^{n-k}q^k$。<br>
+    <em>為什麼錯：</em>$p$ 的指數必須是成功次數 $k$，$q$ 的指數是失敗次數 $n-k$。<br>
+    <em>避免方法：</em>念出口訣「成功幾次，$p$ 就幾次方」。</li>
+    <li><strong>組合數當成排列</strong>：把 $C^5_2$ 算成 $5\times4=20$。<br>
+    <em>為什麼錯：</em>$C^n_k$ 不計順序；$5\times4$ 把 (甲,乙) 與 (乙,甲) 算成兩種。<br>
+    <em>正確寫法：</em>$C^5_2=\frac{5\times4}{2\times1}=10$。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>一條路徑的機率是 $p^kq^{n-k}$（成功 $k$ 次、失敗 $n-k$ 次）；所有恰有 $k$ 次成功的路徑共有 $C^n_k$ 條，所以 $P(X=k)=C^n_kp^kq^{n-k}$。</li>
+    <li>$C^n_k$ 是不計順序的方法數，公式為 $\dfrac{n!}{k!(n-k)!}$；它的作用是「數有幾條路徑」。</li>
+    <li>$\sum_{k=0}^n P(X=k)=(p+q)^n=1$，這正是二項式定理的展開，可用來檢查你算出來的機率表是否正確。</li>
+    <li>「恰好」用公式直接算；「至少」用餘事件 $1-P(X=0)$ 通常最快。</li>
+  </ol>
 </div>
 
 <!-- ============ 三 ============ -->
 <h2>三、二項分布的圖形與最可能值</h2>
-<p>下圖是 $X\sim B(10,\,0.3)$ 的機率分布圖。可以看到機率先增後減，在 $k=3$ 時最大。</p>
+<h3>3-1　看圖：哪一個次數最可能？</h3>
+<p>下圖是 $X\sim B(10,0.3)$ 的機率質量函數長條圖：橫軸是成功次數 $k$，柱子上的數字是 $P(X=k)$（四捨五入到小數第三位）。可以看到機率先增後減，在 $k=3$ 時最大，約為 $0.267$。</p>
 
-<svg width="560" height="240" viewBox="0 0 560 240" role="img" aria-label="B(10, 0.3) 的機率分布長條圖，k=3 時機率最大約 0.267">
-  <line x1="40" y1="200" x2="545" y2="200" stroke="#1f2933" stroke-width="2"/>
-  <line x1="40" y1="200" x2="40" y2="20" stroke="#1f2933" stroke-width="2"/>
+<figure>
+<svg width="600" height="364" viewBox="0 0 600 364" role="img" aria-label="B(10, 0.3) 的機率質量函數長條圖，k 從 0 到 10，k=3 時機率最大約 0.267，紅色標示；k 大於 7 的機率已幾乎為 0">
+  <line x1="50" y1="270" x2="560" y2="270" stroke="#1f2933" stroke-width="2"/>
+  <line x1="50" y1="270" x2="50" y2="50" stroke="#1f2933" stroke-width="2"/>
   <g fill="#2f5d8a">
-    <rect x="50" y="183.1" width="30" height="16.9"/>
-    <rect x="95" y="127.4" width="30" height="72.6"/>
-    <rect x="140" y="59.9" width="30" height="140.1"/>
-    <rect x="185" y="39.9" width="30" height="160.1" fill="#b03a2e"/>
-    <rect x="230" y="79.9" width="30" height="120.1"/>
-    <rect x="275" y="138.2" width="30" height="61.8"/>
-    <rect x="320" y="177.9" width="30" height="22.1"/>
-    <rect x="365" y="194.6" width="30" height="5.4"/>
-    <rect x="410" y="199.1" width="30" height="0.9"/>
+    <rect x="58" y="249.1" width="28" height="20.9"/>
+    <rect x="104" y="180.4" width="28" height="89.6"/>
+    <rect x="150" y="97.2" width="28" height="172.8"/>
+    <rect x="196" y="72.6" width="28" height="197.4" fill="#b03a2e"/>
+    <rect x="242" y="121.9" width="28" height="148.1"/>
+    <rect x="288" y="193.8" width="28" height="76.2"/>
+    <rect x="334" y="242.8" width="28" height="27.2"/>
+    <rect x="380" y="263.3" width="28" height="6.7"/>
+    <rect x="426" y="268.9" width="28" height="1.1"/>
+    <rect x="472" y="269.9" width="28" height="0.1"/>
+    <rect x="518" y="269.9" width="28" height="0.1"/>
   </g>
   <g font-size="12" text-anchor="middle" fill="#1f2933">
-    <text x="65" y="218">0</text><text x="110" y="218">1</text><text x="155" y="218">2</text><text x="200" y="218">3</text>
-    <text x="245" y="218">4</text><text x="290" y="218">5</text><text x="335" y="218">6</text><text x="380" y="218">7</text>
-    <text x="425" y="218">8</text><text x="470" y="218">9</text><text x="515" y="218">10</text>
-    <text x="65" y="178">.028</text><text x="110" y="122">.121</text><text x="155" y="54">.234</text><text x="200" y="34">.267</text>
-    <text x="245" y="74">.200</text><text x="290" y="133">.103</text><text x="335" y="172">.037</text><text x="380" y="189">.009</text>
+    <text x="72" y="243.1">.028</text><text x="118" y="174.4">.121</text><text x="164" y="91.2">.233</text>
+    <text x="210" y="66.6" font-weight="700" fill="#b03a2e">.267</text><text x="256" y="115.9">.200</text>
+    <text x="302" y="187.8">.103</text><text x="348" y="236.8">.037</text><text x="394" y="257.3">.009</text>
+    <text x="440" y="262.9">.001</text><text x="486" y="263.9">&lt;.001</text><text x="532" y="263.9">&lt;.001</text>
   </g>
+  <g font-size="13" text-anchor="middle" fill="#1f2933">
+    <text x="72" y="290">0</text><text x="118" y="290">1</text><text x="164" y="290">2</text><text x="210" y="290">3</text>
+    <text x="256" y="290">4</text><text x="302" y="290">5</text><text x="348" y="290">6</text><text x="394" y="290">7</text>
+    <text x="440" y="290">8</text><text x="486" y="290">9</text><text x="532" y="290">10</text>
+  </g>
+  <text x="305" y="318" font-size="13" text-anchor="middle" fill="#1f2933">k（成功次數）</text>
 </svg>
+<figcaption>圖 3　$X\sim B(10,0.3)$ 的機率質量函數。$k=3$（紅色）的機率最大，約 $0.267$；$k\ge9$ 的機率小到無法在圖上看出高度。</figcaption>
+</figure>
 
-<p>怎麼不畫圖就知道哪個 $k$ 機率最大？看相鄰兩項的<strong>比值</strong>：比值大於 1 代表還在上升。</p>
+<p>數學上把「機率最大的那個 $k$」稱為<strong>最可能值</strong>，也叫<strong>眾數</strong>（mode）。它回答的問題是：「做這件事 $n$ 次，最常見的成功次數是多少？」</p>
 
+<div class="box def">
+  <span class="label">定義　最可能值（眾數）</span>
+  <p>設離散型隨機變數 $X$ 的機率質量函數為 $P(X=k)$。使 $P(X=k)$ 達到最大值的 $k$，稱為 $X$ 的<strong>最可能值</strong>（mode，眾數）。若有兩個（或以上）的 $k$ 同時達到最大值，它們都是最可能值，此時稱為「並列」。</p>
+</div>
+
+<p>注意：最可能值是「機率最大的次數」，它<strong>不一定</strong>是期望值 $np$。期望值是加權平均（第四節會證明），最可能值則是單一次數的比較。在圖 3 中，期望值恰好是 $3$，和最可能值相同，但這只是巧合，後面例題 16 會看到不同的情形。</p>
+
+<h3>3-2　用相鄰兩項的比值判斷升降</h3>
+<p>要知道 $P(X=0),P(X=1),\dots$ 哪一個最大，不必每個都算出來。只要看<strong>相鄰兩項的比值</strong>：若 $\dfrac{P(X=k)}{P(X=k-1)}\gt1$，代表從 $k-1$ 到 $k$ 還在上升；若小於 $1$，代表已經開始下降。下面先看數字，再證明。</p>
+
+<table>
+  <tr><th>$k$</th><td>$1$</td><td>$2$</td><td>$3$</td><td>$4$</td><td>$5$</td></tr>
+  <tr><th>比值 $\dfrac{P(X=k)}{P(X=k-1)}$</th><td>$4.286$</td><td>$1.929$</td><td>$1.143$</td><td>$0.750$</td><td>$0.514$</td></tr>
+  <tr><th>升降</th><td>升</td><td>升</td><td>升</td><td>降</td><td>降</td></tr>
+</table>
+
+<p>比值從大於 $1$ 變成小於 $1$ 恰好發生在 $k=3\to4$ 之間，所以 $k=3$ 是最高點。下面的定理把這個觀察一般化。</p>
+
+<div class="box why">
+  <span class="label">推導：相鄰兩項的比值</span>
+  <p><strong>第 1 步：寫出兩項。</strong>對 $1\le k\le n$，$P(X=k)=C^n_kp^kq^{n-k}$，$P(X=k-1)=C^n_{k-1}p^{k-1}q^{n-k+1}$。<br>
+  <strong>理由</strong>：直接代入定理，注意第二項的失敗次數是 $(k-1)$ 次成功之外的 $n-(k-1)=n-k+1$ 次。</p>
+  <p><strong>第 2 步：組合數的比。</strong>由階乘公式，
+  $$\frac{C^n_k}{C^n_{k-1}}=\frac{\dfrac{n!}{k!\,(n-k)!}}{\dfrac{n!}{(k-1)!\,(n-k+1)!}}=\frac{(k-1)!\,(n-k+1)!}{k!\,(n-k)!}=\frac{n-k+1}{k}.$$
+  <strong>理由</strong>：$\dfrac{(k-1)!}{k!}=\dfrac1k$，而 $\dfrac{(n-k+1)!}{(n-k)!}=n-k+1$。</p>
+  <p><strong>第 3 步：次方的比。</strong>$\dfrac{p^k}{p^{k-1}}=p$，$\dfrac{q^{n-k}}{q^{n-k+1}}=\dfrac1q$。<br>
+  <strong>理由</strong>：同底的次方相除，指數相減。</p>
+  <p><strong>第 4 步：合併。</strong>
+  $$\frac{P(X=k)}{P(X=k-1)}=\frac{n-k+1}{k}\cdot p\cdot\frac1q=\frac{(n-k+1)\,p}{k\,q}.$$</p>
+  <p><strong>第 5 步：與 $1$ 比較。</strong>分母 $kq\gt0$，所以比值 $\ge1$ 等價於分子 $\ge$ 分母：
+  $$(n-k+1)p\ge kq\iff(n+1)p-kp\ge kq\iff(n+1)p\ge kq+kp=k(p+q)=k.$$
+  <strong>理由</strong>：把 $(n-k+1)p$ 展開成 $(n+1)p-kp$，再把 $kp$ 移到右邊與 $kq$ 合併；最後用 $p+q=1$。</p>
+  <p><strong>結論</strong>：$k\le(n+1)p$ 時 $P(X=k)\ge P(X=k-1)$，機率不減；$k\gt(n+1)p$ 時機率遞減。所以機率<strong>先升後降</strong>，分界點由 $(n+1)p$ 決定。</p>
+</div>
+
+<h3>3-3　最可能值定理</h3>
 <div class="box thm">
   <span class="label">定理　二項分布的最可能值（眾數）</span>
-  設 $X\sim B(n,p)$，$0\lt p\lt 1$。
+  <p>設 $X\sim B(n,p)$，$0\lt p\lt 1$。</p>
   <ul>
-    <li>若 $(n+1)p$ 不是整數，則 $P(X=k)$ 在 $k=\big[(n+1)p\big]$（高斯符號，取整數部分）時最大，且唯一。</li>
-    <li>若 $(n+1)p=m$ 是整數，則 $P(X=m-1)=P(X=m)$ 同為最大（$1\le m\le n$ 時）。</li>
+    <li>若 $(n+1)p$ 不是整數，則 $P(X=k)$ 在 $k=\big[(n+1)p\big]$（高斯符號，取整數部分）時達到最大，且<strong>唯一</strong>。</li>
+    <li>若 $(n+1)p=m$ 是整數，則 $P(X=m-1)=P(X=m)$，兩者同為最大值，即最可能值為 $m-1$ 與 $m$ 並列。</li>
   </ul>
 </div>
 
 <div class="box why">
   <span class="label">證明</span>
-  對 $1\le k\le n$，
-  $$\frac{P(X=k)}{P(X=k-1)}=\frac{C^n_kp^kq^{n-k}}{C^n_{k-1}p^{k-1}q^{n-k+1}}=\frac{(n-k+1)\,p}{k\,q}.$$
-  （用 $\dfrac{C^n_k}{C^n_{k-1}}=\dfrac{n-k+1}{k}$。）於是
-  $$\frac{P(X=k)}{P(X=k-1)}\ge1\iff(n-k+1)p\ge kq\iff(n+1)p\ge k(p+q)=k.$$
-  所以當 $k\le(n+1)p$ 時機率不減，$k\gt (n+1)p$ 時機率遞減：<strong>先升後降</strong>，在不超過 $(n+1)p$ 的最大整數處達到最高；若 $(n+1)p=m$ 是整數，$k=m$ 時比值恰為 1，兩項相等。
+  <p>由 3-2 的第 5 步，對 $1\le k\le n$，比值 $\dfrac{P(X=k)}{P(X=k-1)}$ 與 $1$ 的大小只由 $k$ 與 $(n+1)p$ 的大小關係決定：$k\lt(n+1)p$ 時比值大於 $1$，$k\gt(n+1)p$ 時比值小於 $1$，$k=(n+1)p$ 時比值恰為 $1$。</p>
+  <p><strong>情形一：$(n+1)p$ 不是整數。</strong>令 $m=\big[(n+1)p\big]$，則 $m\lt(n+1)p\lt m+1$。對 $k\le m$，有 $k\le m\lt(n+1)p$，故每一步比值都嚴格大於 $1$，機率嚴格遞增，直到 $k=m$。對 $k\ge m+1$，有 $k\gt(n+1)p$，每一步比值都嚴格小於 $1$，機率嚴格遞減。因此唯一的最大值在 $k=m$。<br>
+  <strong>理由</strong>：嚴格不等式保證沒有並列；若 $m=0$，則從 $k=1$ 起就一路遞減，最大值在 $k=0$，結論仍成立。</p>
+  <p><strong>情形二：$(n+1)p=m$ 是整數。</strong>因為 $0\lt p\lt 1$，有 $1\le m\le n$。對 $k\lt m$ 比值嚴格大於 $1$，機率遞增到 $k=m-1$；$k=m$ 時比值恰為 $1$，故 $P(X=m)=P(X=m-1)$；對 $k\gt m$ 比值嚴格小於 $1$，機率遞減。因此最大值同時在 $k=m-1$ 與 $k=m$ 取得。<br>
+  <strong>理由</strong>：比值等於 $1$ 就表示相鄰兩項相等，這是唯一可能造成並列的情況。</p>
 </div>
 
+<p><strong>改變 $n$ 與 $p$ 時，最可能值怎麼移動？</strong>由 $(n+1)p$ 可以看出：</p>
+<ul>
+  <li>$p$ 越大，最可能值越大（圖形往右移）；$p$ 越小，最可能值越小（往左移）。</li>
+  <li>$n$ 越大，圖形越寬（因為 $\sqrt{npq}$ 變大），峰頂越矮、越平坦。</li>
+  <li>$p=\frac12$ 時分布左右對稱，最可能值約在 $\frac{n+1}{2}$ 的整數部分附近。</li>
+</ul>
+
 <div class="box ex">
-  <span class="label">例題 6（基本）</span>
-  (1) $X\sim B(10,0.3)$，求最可能的 $X$ 值及其機率（四捨五入到小數第 4 位）。<br>
-  (2) $X\sim B\!\left(7,\frac12\right)$，求最可能的 $X$ 值。
+  <span class="label">例題 11（基本：求最可能值）</span>
+  <p>(1) $X\sim B(10,0.3)$，求最可能的 $X$ 值及其機率（四捨五入到小數第四位）。<br>
+  (2) $X\sim B\!\left(7,\frac12\right)$，求最可能的 $X$ 值。</p>
   <details><summary>看詳解</summary><div>
-    (1) $(n+1)p=11\times0.3=3.3$，不是整數，最可能值為 $3$。<br>
-    　　$P(X=3)=C^{10}_3(0.3)^3(0.7)^7=120\times0.027\times0.0823543\approx0.2668$，與上圖一致。<br>
-    (2) $(n+1)p=8\times\frac12=4$ 是整數，最可能值為 $3$ 與 $4$，$P(X=3)=P(X=4)=\dfrac{C^7_3}{2^7}=\dfrac{35}{128}$。<br>
-    　　直觀：$p=\frac12$ 時分布左右對稱，$n=7$ 沒有正中間的整數，中間兩項並列最大。
+    <p><strong>想法</strong>：先算 $(n+1)p$ 判斷是不是整數，再套定理。若不確定，可以用比值再檢查一次。</p>
+    <p>(1) $(n+1)p=11\times0.3=3.3$，不是整數，所以最可能值為 $\big[3.3\big]=3$。<br>
+    $P(X=3)=C^{10}_3(0.3)^3(0.7)^7=120\times0.027\times0.0823543\approx0.2668$，與圖 3 一致。<br>
+    <strong>檢查</strong>：$\dfrac{P(X=3)}{P(X=2)}=\dfrac{8\times0.3}{3\times0.7}\approx1.143\gt1$，$\dfrac{P(X=4)}{P(X=3)}=\dfrac{7\times0.3}{4\times0.7}=0.75\lt1$，所以 $k=3$ 是高點 ✓。</p>
+    <p>(2) $(n+1)p=8\times\frac12=4$ 是整數，所以最可能值為 $3$ 與 $4$ 並列，$P(X=3)=P(X=4)=\dfrac{C^7_3}{2^7}=\dfrac{35}{128}\approx0.2734$。<br>
+    <strong>直觀</strong>：$p=\frac12$ 時分布左右對稱，對稱中心是 $3.5$，$n=7$ 沒有正中間的整數，所以中間兩項並列最大。<br>
+    <strong>檢查</strong>：$P(X=2)=\dfrac{C^7_2}{128}=\dfrac{21}{128}\lt\dfrac{35}{128}$ ✓。</p>
   </div></details>
 </div>
 
 <div class="box ex">
-  <span class="label">例題 7（進階）</span>
-  一枚不公正硬幣出現正面的機率為 $p$，投擲 20 次，正面次數為 $X$。若 $X=6$ 是唯一最可能的值，求 $p$ 的範圍。
+  <span class="label">例題 12（進階：唯一最可能值的 $p$ 範圍）</span>
+  <p>一枚不公正硬幣出現正面的機率為 $p$，投擲 20 次，正面次數為 $X$。若 $X=6$ 是<strong>唯一</strong>的最可能值，求 $p$ 的範圍。</p>
   <details><summary>看詳解</summary><div>
-    <strong>想法：</strong>由定理，唯一眾數為 6 $\iff$ $6\lt (n+1)p\lt 7$（若 $(n+1)p$ 恰為 6 或 7，會有兩個並列，就不唯一了）。<br>
-    $6\lt 21p\lt 7\iff\dfrac27\lt p\lt \dfrac13$。
+    <p><strong>想法</strong>：由定理，唯一眾數為 $6$ 的條件是 $(n+1)p$ 不是整數，且取整數部分為 $6$。</p>
+    <p><strong>第一步（列條件）</strong>：$n=20$，$(n+1)p=21p$。要 $\big[21p\big]=6$ 且 $21p$ 不是整數，等價於 $6\lt21p\lt7$。</p>
+    <p><strong>第二步（解）</strong>：$6\lt21p\lt7\iff\dfrac{6}{21}\lt p\lt\dfrac{7}{21}\iff\dfrac27\lt p\lt\dfrac13$。</p>
+    <p><strong>檢查</strong>：端點要排除。$p=\frac27$ 時 $21p=6$ 是整數，$5$ 與 $6$ 並列；$p=\frac13$ 時 $21p=7$，$6$ 與 $7$ 並列。數值上，$p=0.29$ 與 $p=0.3$ 都給出唯一最可能值 $6$，與範圍相符。</p>
   </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（進階：$P(X=1)=P(X=2)$ 與並列）</span>
+  <p>$X\sim B(4,p)$，$0\lt p\lt 1$，且 $P(X=1)=P(X=2)$。求 $p$ 與 $E(X)$。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：兩個機率相等，直接列方程式；也可以用比值 $\dfrac{P(X=2)}{P(X=1)}=1$。</p>
+    <p><strong>第一步（列式）</strong>：$C^4_1pq^3=C^4_2p^2q^2$，即 $4pq^3=6p^2q^2$。<br>
+    <strong>第二步（約去）</strong>：因為 $p\ne0$，$q\ne0$，兩邊除以 $2pq^2$ 得 $2q=3p$。<br>
+    <strong>第三步（解）</strong>：$2(1-p)=3p$，$p=\dfrac25$。<br>
+    <strong>第四步（期望值）</strong>：$E(X)=np=4\times\dfrac25=\dfrac85$。</p>
+    <p><strong>檢查</strong>：$P(X=1)=4\cdot\frac25\cdot\left(\frac35\right)^3=0.3456$，$P(X=2)=6\cdot\left(\frac25\right)^2\left(\frac35\right)^2=0.3456$，相等 ✓。另外 $(n+1)p=5\times\frac25=2$ 是整數，所以最可能值為 $1$ 與 $2$ 並列，與定理一致。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14（逆向：由唯一最可能值反推 $n$）</span>
+  <p>$X\sim B\!\left(n,\frac12\right)$，已知 $X=5$ 是<strong>唯一</strong>的最可能值。求正整數 $n$。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：$(n+1)p=\dfrac{n+1}{2}$。唯一的最可能值是 $5$，要求 $\dfrac{n+1}{2}$ 不是整數，且取整數部分為 $5$，也就是 $5\lt\dfrac{n+1}{2}\lt6$。</p>
+    <p><strong>解</strong>：$5\lt\dfrac{n+1}{2}\lt6\iff10\lt n+1\lt12\iff9\lt n\lt11$。$n$ 是整數，所以只能 $n=10$。</p>
+    <p><strong>檢查</strong>：$n=10$ 時 $\dfrac{11}{2}=5.5$ 不是整數，最可能值為 $5$。直接算 $P(X=4)=P(X=6)=\dfrac{210}{1024}$，$P(X=5)=\dfrac{252}{1024}$，$5$ 確實唯一最大 ✓。$n=9$ 時 $\frac{10}{2}=5$ 是整數，會並列 $4,5$；$n=11$ 時 $6$ 是整數，會並列 $5,6$，都不符合「唯一」。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15（應用：亂猜的最可能答對題數）</span>
+  <p>一份考卷有 10 題四選一單選題，某生每題都隨機作答，各題獨立，每題猜對的機率為 $\frac14$。求最可能答對的題數，以及恰好答對那個題數的機率。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：答對題數 $X\sim B\!\left(10,\frac14\right)$，直接用定理。</p>
+    <p><strong>第一步</strong>：$(n+1)p=11\times\dfrac14=\dfrac{11}{4}=2.75$，不是整數，最可能值為 $\big[2.75\big]=2$。</p>
+    <p><strong>第二步</strong>：$P(X=2)=C^{10}_2\left(\dfrac14\right)^2\left(\dfrac34\right)^8=45\times\dfrac1{16}\times\dfrac{6561}{65536}\approx0.2816$。</p>
+    <p><strong>檢查</strong>：比值 $\dfrac{P(X=2)}{P(X=1)}=\dfrac{9\times\frac14}{2\times\frac34}=1.5\gt1$，$\dfrac{P(X=3)}{P(X=2)}=\dfrac{8\times\frac14}{3\times\frac34}\approx0.889\lt1$，因此 $2$ 確實是最高點 ✓。</p>
+    <p><strong>生活意義</strong>：亂猜 10 題，「最常見的結果」是答對 $2$ 題，但平均答對題數是 $np=2.5$ 題。兩者不同，正是下一節要談的分別。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 16（易錯陷阱：最可能值不一定等於期望值）</span>
+  <p>$X\sim B(5,0.3)$。求 $E(X)$ 與最可能值，並比較兩者。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：期望值用 $np$；最可能值要用 $(n+1)p$，不能用 $np$ 代替。這個陷阱正是許多人會踩到的地方。</p>
+    <p><strong>第一步（期望值）</strong>：$E(X)=np=5\times0.3=1.5$。</p>
+    <p><strong>第二步（最可能值，用定理）</strong>：$(n+1)p=6\times0.3=1.8$，不是整數，最可能值為 $\big[1.8\big]=1$。</p>
+    <p><strong>第三步（逐一驗證）</strong>：
+    $P(X=0)=0.7^5=0.16807$，$P(X=1)=5\times0.3\times0.7^4=0.36015$，$P(X=2)=10\times0.09\times0.343=0.3087$，
+    $P(X=3)=10\times0.027\times0.49=0.1323$，$P(X=4)=5\times0.0081\times0.7=0.02835$，$P(X=5)=0.3^5=0.00243$。
+    最大的是 $P(X=1)=0.36015$，所以最可能值確為 $1$。</p>
+    <p><strong>第四步（比較）</strong>：期望值是 $1.5$，它落在 $1$ 與 $2$ 之間，而且不是整數，所以它本身不可能是任何一次實際的結果；它是「長期平均」。最可能值是 $1$，是「單次最常出現的結果」。兩者不同。</p>
+    <p><strong>檢查</strong>：六個機率相加 $0.16807+0.36015+0.3087+0.1323+0.02835+0.00243=1.00000$ ✓。</p>
+  </div></details>
+</div>
+
+<figure>
+<svg width="560" height="364" viewBox="0 0 560 364" role="img" aria-label="B(5, 0.3) 的機率長條圖，最可能值為 k 等於 1，紅色標示；期望值 E 等於 1.5 以虛線標示，位於 k=1 與 k=2 之間，兩者位置不同">
+  <line x1="60" y1="300" x2="520" y2="300" stroke="#1f2933" stroke-width="2"/>
+  <g fill="#2f5d8a">
+    <rect x="88" y="216" width="44" height="84"/>
+    <rect x="160" y="119.9" width="44" height="180.1" fill="#b03a2e"/>
+    <rect x="232" y="145.7" width="44" height="154.3"/>
+    <rect x="304" y="233.9" width="44" height="66.1"/>
+    <rect x="376" y="285.8" width="44" height="14.2"/>
+    <rect x="448" y="298.8" width="44" height="1.2"/>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#1f2933">
+    <text x="110" y="210">.168</text><text x="182" y="113.9" font-weight="700" fill="#b03a2e">.360</text>
+    <text x="254" y="139.7">.309</text><text x="326" y="227.9">.132</text>
+    <text x="398" y="279.8">.028</text><text x="470" y="292.8">.002</text>
+  </g>
+  <g font-size="13" text-anchor="middle" fill="#1f2933">
+    <text x="110" y="320">0</text><text x="182" y="320">1</text><text x="254" y="320">2</text>
+    <text x="326" y="320">3</text><text x="398" y="320">4</text><text x="470" y="320">5</text>
+  </g>
+  <line x1="218" y1="60" x2="218" y2="300" stroke="#5f6b7a" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="218" y="50" font-size="13" font-weight="700" fill="#5f6b7a" text-anchor="middle">期望值 E = 1.5</text>
+  <text x="170" y="96" font-size="13" font-weight="700" fill="#b03a2e" text-anchor="end">最可能值 k = 1</text>
+  <text x="305" y="342" font-size="13" text-anchor="middle" fill="#1f2933">k（成功次數）</text>
+</svg>
+<figcaption>圖 4　$X\sim B(5,0.3)$ 的機率。最可能值是 $k=1$（紅色柱），期望值 $1.5$（虛線）落在 $k=1$ 與 $k=2$ 之間，兩者不同。</figcaption>
+</figure>
+
+<p><strong>生活例子</strong>：某生產線的不良率為 $10\%$，一批抽 25 件，不良件數 $X\sim B(25,0.1)$。$(n+1)p=2.6$，最可能有 $2$ 件不良；期望值是 $np=2.5$ 件。兩個數字都在 2 到 3 之間，但「最可能」與「平均」的意義不同，驗收時兩者都要看。<br>
+<strong>檢查</strong>：$\dfrac{P(X=2)}{P(X=1)}=\dfrac{(25-2+1)\cdot0.1}{2\cdot0.9}\approx1.33\gt1$，$\dfrac{P(X=3)}{P(X=2)}=\dfrac{(25-3+1)\cdot0.1}{3\cdot0.9}\approx0.85\lt1$，因此最高點在 $2$ ✓。</p>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ol>
+    <li><strong>用 $np$ 代替 $(n+1)p$</strong>：把最可能值寫成 $\lfloor np\rfloor$。例如 $B\!\left(3,\frac12\right)$ 的 $np=1.5$，$\lfloor np\rfloor=1$，會漏掉並列的 $2$；正確用 $(n+1)p=2$，最可能值是 $1$ 與 $2$（兩者機率都是 $\frac38$）。<br>
+    <em>正確寫法：</em>一律用 $(n+1)p$ 判斷。</li>
+    <li><strong>把最可能值當成期望值</strong>：看到「最可能」就以為它等於 $np$。<br>
+    <em>為什麼錯：</em>例題 16 已示範，兩者可以不同。</li>
+    <li><strong>忘記並列</strong>：$(n+1)p$ 為整數時只寫一個答案。<br>
+    <em>避免方法：</em>先看 $(n+1)p$ 是不是整數；若是，最可能值是 $m-1$ 與 $m$ 兩個。</li>
+    <li><strong>比值寫反</strong>：把 $\frac{P(X=k)}{P(X=k-1)}$ 寫成 $\frac{P(X=k-1)}{P(X=k)}$，升降判斷會全部相反。<br>
+    <em>避免方法：</em>比值大於 $1$ 表示「後面比前面大」。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>最可能值是使 $P(X=k)$ 最大的 $k$，用 $\big[(n+1)p\big]$ 判斷（注意是 $(n+1)p$，不是 $np$）。</li>
+    <li>若 $(n+1)p$ 是整數 $m$，則 $m-1$ 與 $m$ 並列為最可能值；否則唯一。</li>
+    <li>相鄰兩項的比值為 $\dfrac{(n-k+1)p}{kq}$，大於 $1$ 表示上升，小於 $1$ 表示下降。</li>
+    <li>最可能值與期望值通常不同（例題 16），它們描述的是不同的東西：一個是「最常見」，一個是「平均」。</li>
+  </ol>
 </div>
 
 <!-- ============ 四 ============ -->
 <h2>四、二項分布的期望值與變異數</h2>
-<p>投籃命中率 $0.7$，投 10 球，平均會進幾球？直覺告訴我們是 $10\times0.7=7$ 球。下面證明這個直覺是對的，並求出分散程度。</p>
+<h3>4-1　直覺：平均會進幾球？</h3>
+<p>投籃命中率 $0.7$，投 10 球，平均會進幾球？直覺告訴我們是 $10\times0.7=7$ 球。下面要證明這個直覺是對的，並求出分散程度。</p>
+<p>回想第 1 課：期望值 $E(X)=\sum x_iP(X=x_i)$ 是「每個可能值乘上機率再加總」，可以理解為<strong>長期平均</strong>：重複做很多次，每次結果的平均會接近期望值。</p>
+<p>直觀上，期望值也像一個<strong>平衡點</strong>：把每個 $x_i$ 的位置放上重量為 $P(X=x_i)$ 的砝碼，整個分布要在 $E(X)$ 處才會平衡。圖 5 中的虛線正是這個平衡點。</p>
+<p>「長期平均」的直觀由大數法則支持：重複的次數越多，實際平均越接近期望值。本講義不證明大數法則，只用它來解釋期望值的意義；統計推論中用樣本平均估計期望值，也是以它為依據。</p>
 
+<h3>4-2　定理與標準差</h3>
 <div class="box thm">
   <span class="label">定理　二項分布的期望值與變異數</span>
-  若 $X\sim B(n,p)$，$q=1-p$，則
-  $$E(X)=np,\qquad \operatorname{Var}(X)=npq,\qquad \sigma_X=\sqrt{npq}.$$
+  <p>若 $X\sim B(n,p)$，$q=1-p$，則
+  $$E(X)=np,\qquad \operatorname{Var}(X)=npq,\qquad \sigma_X=\sqrt{npq}.$$</p>
 </div>
 
+<p>$\sigma$（讀作 sigma）是<strong>標準差</strong>，等於變異數的正平方根。變異數的單位是「次數的平方」，不容易解讀；標準差與次數同單位，所以更容易理解。例如投 100 球、命中率 $0.7$ 時，$E(X)=70$、$\operatorname{Var}(X)=100\times0.7\times0.3=21$、$\sigma_X=\sqrt{21}\approx4.58$：進球數的典型偏離大約是 4.6 球。</p>
+
+<figure>
+<svg width="560" height="350" viewBox="0 0 560 350" role="img" aria-label="B(4, 1/2) 的機率長條圖，k 從 0 到 4，期望值 2 以虛線標示為平衡點，陰影區域為期望值加減一個標準差，即 k 從 1 到 3">
+  <rect x="230" y="60" width="160" height="220" fill="#2f5d8a" fill-opacity="0.12"/>
+  <line x1="50" y1="280" x2="530" y2="280" stroke="#1f2933" stroke-width="2"/>
+  <g fill="#2f5d8a">
+    <rect x="122" y="246.7" width="56" height="33.3"/>
+    <rect x="202" y="146.7" width="56" height="133.3"/>
+    <rect x="282" y="80" width="56" height="200"/>
+    <rect x="362" y="146.7" width="56" height="133.3"/>
+    <rect x="442" y="246.7" width="56" height="33.3"/>
+  </g>
+  <g font-size="13" text-anchor="middle" fill="#1f2933">
+    <text x="150" y="238.7">1/16</text><text x="230" y="138.7">4/16</text>
+    <text x="300" y="72" text-anchor="end">6/16</text><text x="390" y="138.7">4/16</text><text x="470" y="238.7">1/16</text>
+  </g>
+  <g font-size="13" text-anchor="middle" fill="#1f2933">
+    <text x="150" y="300">0</text><text x="230" y="300">1</text><text x="310" y="300">2</text>
+    <text x="390" y="300">3</text><text x="470" y="300">4</text>
+  </g>
+  <line x1="310" y1="48" x2="310" y2="280" stroke="#b03a2e" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="310" y="40" font-size="13" font-weight="700" fill="#b03a2e" text-anchor="middle">期望值 E = np = 2（平衡點）</text>
+  <text x="310" y="326" font-size="13" fill="#1f2933" text-anchor="middle">陰影區：E 加減 σ，即 2 ± 1，對應 k 從 1 到 3</text>
+</svg>
+<figcaption>圖 5　$X\sim B\!\left(4,\frac12\right)$ 的機率。虛線為期望值 $2$（平衡點，左右對稱），陰影為 $E\pm\sigma$ 的範圍（$\sigma=1$）。</figcaption>
+</figure>
+
+<h3>4-3　證明一：拆成白努利變數（最直觀）</h3>
 <div class="box why">
-  <span class="label">證明一（拆成白努利變數，最直觀）</span>
-  令 $X_i=1$ 表示第 $i$ 次成功、$X_i=0$ 表示失敗，則成功次數 $X=X_1+X_2+\cdots+X_n$。每個 $X_i$ 都是白努利變數：$E(X_i)=p$，$\operatorname{Var}(X_i)=pq$。
-  <ul>
-    <li>由和的期望值：$E(X)=p+p+\cdots+p=np$。</li>
-    <li>各次試驗獨立，所以 $X_1,\dots,X_n$ 獨立，變異數可以相加：$\operatorname{Var}(X)=npq$。</li>
-  </ul>
+  <span class="label">推導一：拆成白努利變數</span>
+  <p><strong>第 1 步：拆解。</strong>令 $X_i=1$ 表示第 $i$ 次成功、$X_i=0$ 表示第 $i$ 次失敗，$i=1,2,\dots,n$。則 $X=X_1+X_2+\cdots+X_n$。<br>
+  <strong>理由</strong>：$n$ 次試驗的成功次數，就是把每一次的「成功指示」（1 或 0）加總。</p>
+  <p><strong>第 2 步：每個 $X_i$ 是白努利變數。</strong>第 $i$ 次成功的機率為 $p$，故 $X_i$ 服從參數為 $p$ 的白努利分布，由 1-2 節，$E(X_i)=p$，$\operatorname{Var}(X_i)=pq$。</p>
+  <p><strong>第 3 步：期望值。</strong>由期望值的線性性（第 1 課：$E(X+Y)=E(X)+E(Y)$，不需要獨立）：
+  $$E(X)=E(X_1)+E(X_2)+\cdots+E(X_n)=p+p+\cdots+p=np.$$</p>
+  <p><strong>第 4 步：獨立和的變異數（引理）。</strong>若 $X$、$Y$ 獨立，則 $\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)$。證明如下：令 $\mu_X=E(X)$、$\mu_Y=E(Y)$。因為 $(X+Y)^2=X^2+2XY+Y^2$，
+  $$\operatorname{Var}(X+Y)=E\big[(X+Y)^2\big]-(\mu_X+\mu_Y)^2=\big[E(X^2)-\mu_X^2\big]+\big[E(Y^2)-\mu_Y^2\big]+2\big[E(XY)-\mu_X\mu_Y\big].$$
+  <strong>理由</strong>：期望值對和是線性的；把 $\mu_X^2+2\mu_X\mu_Y+\mu_Y^2$ 按 $X$、$Y$ 分組。<br>
+  獨立時，$P(X=a,Y=b)=P(X=a)P(Y=b)$，所以
+  $$E(XY)=\sum_a\sum_b ab\,P(X=a)P(Y=b)=\Big(\sum_a aP(X=a)\Big)\Big(\sum_b bP(Y=b)\Big)=\mu_X\mu_Y.$$
+  因此最後的中括號等於 $0$，得到 $\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)$。<br>
+  <strong>推廣</strong>：$X_1+\cdots+X_m$ 只由前 $m$ 次試驗決定，與第 $m+1$ 次獨立，所以可以逐次套用引理，得到多個獨立變數的和，變異數等於各自變異數之和。</p>
+  <p><strong>第 5 步：代入。</strong>$\operatorname{Var}(X)=\sum_{i=1}^n\operatorname{Var}(X_i)=n\cdot pq=npq$，因此 $\sigma_X=\sqrt{npq}$。</p>
+  <p><strong>檢查</strong>：$n=1$ 時退化為白努利分布，$np=p$、$npq=pq$，與 1-2 節相符。$n=3$、$p=\frac12$ 時，4-4 的直接計算得 $E=1.5$、$\operatorname{Var}=0.75$，與 $np=1.5$、$npq=3\cdot\frac14=0.75$ 一致。</p>
 </div>
 
+<h3>4-4　證明二：直接用定義與組合恆等式</h3>
 <div class="box why">
-  <span class="label">證明二（直接用定義與二項式定理）</span>
-  用 $kC^n_k=nC^{n-1}_{k-1}$（從 $n$ 人選 $k$ 人再選 1 位隊長 $=$ 先選隊長再從其餘 $n-1$ 人選 $k-1$ 人）：
-  $$E(X)=\sum_{k=1}^nkC^n_kp^kq^{n-k}=np\sum_{k=1}^nC^{n-1}_{k-1}p^{k-1}q^{(n-1)-(k-1)}=np(p+q)^{n-1}=np.$$
-  同理，$k(k-1)C^n_k=n(n-1)C^{n-2}_{k-2}$，得 $E\big(X(X-1)\big)=n(n-1)p^2(p+q)^{n-2}=n(n-1)p^2$。於是
-  $$E(X^2)=E\big(X(X-1)\big)+E(X)=n(n-1)p^2+np,$$
-  $$\operatorname{Var}(X)=n(n-1)p^2+np-n^2p^2=np-np^2=npq.$$
+  <span class="label">推導二：直接計算 $E(X)$ 與 $E\big(X(X-1)\big)$</span>
+  <p><strong>第 1 步：組合恆等式。</strong>對 $1\le k\le n$，$kC^n_k=nC^{n-1}_{k-1}$。<br>
+  證明：$kC^n_k=k\cdot\dfrac{n!}{k!\,(n-k)!}=\dfrac{n!}{(k-1)!\,(n-k)!}=n\cdot\dfrac{(n-1)!}{(k-1)!\,\big((n-1)-(k-1)\big)!}=nC^{n-1}_{k-1}$。<br>
+  <strong>理由</strong>：$k\cdot\dfrac1{k!}=\dfrac1{(k-1)!}$；$n!=n\cdot(n-1)!$；最後一步因為 $(n-k)!=\big((n-1)-(k-1)\big)!$。<br>
+  組合意義：從 $n$ 人中選 $k$ 人並選出 1 位隊長，等於先選隊長（$n$ 種方法），再從其餘 $n-1$ 人中選 $k-1$ 人。</p>
+  <p><strong>第 2 步：$E(X)$。</strong>
+  $$E(X)=\sum_{k=0}^nkC^n_kp^kq^{n-k}=\sum_{k=1}^nnC^{n-1}_{k-1}p^kq^{n-k}=np\sum_{k=1}^nC^{n-1}_{k-1}p^{k-1}q^{(n-1)-(k-1)}.$$
+  <strong>理由</strong>：第一個等號中 $k=0$ 的項為 $0$，可以省略；第二個等號用第 1 步；第三個等號提出一個 $p$，並把 $q^{n-k}$ 寫成 $q^{(n-1)-(k-1)}$。令 $j=k-1$，和式變成 $\sum_{j=0}^{n-1}C^{n-1}_jp^jq^{(n-1)-j}=(p+q)^{n-1}=1$。<br>
+  所以 $E(X)=np\cdot1=np$。</p>
+  <p><strong>第 3 步：$E\big(X(X-1)\big)$。</strong>把第 1 步用兩次：$k(k-1)C^n_k=(k-1)\cdot nC^{n-1}_{k-1}=n(n-1)C^{n-2}_{k-2}$。於是
+  $$E\big(X(X-1)\big)=\sum_{k=2}^nn(n-1)C^{n-2}_{k-2}p^kq^{n-k}=n(n-1)p^2\sum_{j=0}^{n-2}C^{n-2}_jp^jq^{(n-2)-j}=n(n-1)p^2.$$
+  <strong>理由</strong>：$k=0,1$ 的項因 $k(k-1)=0$ 而消失；之後的配方法與第 2 步相同，$j=k-2$，和式為 $(p+q)^{n-2}=1$。</p>
+  <p><strong>第 4 步：$E(X^2)$ 與變異數。</strong>因為 $X^2=X(X-1)+X$，所以 $E(X^2)=E\big(X(X-1)\big)+E(X)=n(n-1)p^2+np$。於是
+  $$\operatorname{Var}(X)=E(X^2)-(np)^2=n(n-1)p^2+np-n^2p^2=np-np^2=np(1-p)=npq.$$
+  <strong>理由</strong>：$n(n-1)p^2-n^2p^2=-np^2$，與 $np$ 相加得 $np-np^2$。</p>
+  <p><strong>檢查（$n=3$、$p=\frac12$）</strong>：$P(X=0)=\frac18$，$P(X=1)=\frac38$，$P(X=2)=\frac38$，$P(X=3)=\frac18$。$E(X)=0+\frac38+\frac68+\frac38=\frac{12}{8}=1.5=np$ ✓；$E(X^2)=0+\frac38+\frac{12}{8}+\frac98=\frac{24}{8}=3=n(n-1)p^2+np$ ✓，$\operatorname{Var}(X)=3-1.5^2=0.75=npq$ ✓。</p>
 </div>
+
+<h3>4-5　例題：期望值與變異數的應用</h3>
 
 <div class="box ex">
-  <span class="label">例題 8（基本）</span>
-  (1) $X\sim B(10,0.4)$，求 $E(X)$、$\operatorname{Var}(X)$。<br>
-  (2) $X\sim B(n,p)$，$E(X)=6$、$\operatorname{Var}(X)=4.2$，求 $n,p$。
+  <span class="label">例題 17（基本：求期望值、變異數與標準差）</span>
+  <p>(1) $X\sim B(10,0.4)$，求 $E(X)$、$\operatorname{Var}(X)$。(2) 求 $\sigma_X$（取到小數第二位）。</p>
   <details><summary>看詳解</summary><div>
-    (1) $E(X)=10\times0.4=4$，$\operatorname{Var}(X)=10\times0.4\times0.6=2.4$。<br>
-    (2) <strong>想法：</strong>兩式相除可以消去 $n$。$\dfrac{npq}{np}=q=\dfrac{4.2}6=0.7$，所以 $p=0.3$，$n=\dfrac6{0.3}=20$。
+    <p>(1) $E(X)=10\times0.4=4$，$\operatorname{Var}(X)=10\times0.4\times0.6=2.4$。</p>
+    <p>(2) $\sigma_X=\sqrt{2.4}\approx1.55$。<br>
+    <strong>檢查</strong>：$1.55^2=2.4025\approx2.4$ ✓。</p>
   </div></details>
 </div>
 
 <div class="box ex">
-  <span class="label">例題 9（進階：猜題的計分）</span>
-  某考試有 20 題五選一單選題，某生每題都亂猜，各題獨立。(1) 求答對題數 $X$ 的期望值與標準差。(2) 若每題答對得 5 分、答錯倒扣 1 分，求得分 $S$ 的期望值與標準差。
+  <span class="label">例題 18（逆向：由期望值與變異數反求 $n$、$p$）</span>
+  <p>$X\sim B(n,p)$，已知 $E(X)=6$、$\operatorname{Var}(X)=4.2$。求 $n$ 與 $p$。</p>
   <details><summary>看詳解</summary><div>
-    (1) $X\sim B(20,0.2)$。$E(X)=4$，$\operatorname{Var}(X)=20\times0.2\times0.8=3.2$，$\sigma_X=\sqrt{3.2}\approx1.79$。<br>
-    (2) <strong>想法：</strong>把得分寫成 $X$ 的一次式，就能用第 1 課的性質。<br>
-    　　答錯 $20-X$ 題，$S=5X-(20-X)=6X-20$。<br>
-    　　$E(S)=6\times4-20=4$ 分；$\sigma_S=6\sigma_X=6\sqrt{3.2}\approx10.73$ 分。<br>
-    　　（若倒扣改成每題 $\frac54$ 分，則每題猜的期望得分為 $5\times0.2-\frac54\times0.8=0$，亂猜就沒有好處。）
+    <p><strong>想法</strong>：兩式都含 $n$ 與 $p$，直接解會很亂。把兩式相除，可以消去 $n$。</p>
+    <p><strong>第一步（列式）</strong>：$np=6$，$npq=4.2$。<br>
+    <strong>第二步（相除）</strong>：$\dfrac{npq}{np}=q=\dfrac{4.2}{6}=0.7$，所以 $p=0.3$。<br>
+    <strong>第三步（求 $n$）</strong>：$n=\dfrac{6}{p}=\dfrac{6}{0.3}=20$。</p>
+    <p><strong>檢查</strong>：$E(X)=20\times0.3=6$ ✓，$\operatorname{Var}(X)=20\times0.3\times0.7=4.2$ ✓。</p>
   </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 19（應用：猜題計分，線性變換）</span>
+  <p>某考試有 20 題五選一單選題，某生每題都亂猜，各題獨立。(1) 求答對題數 $X$ 的期望值與標準差。(2) 若每題答對得 5 分、答錯扣 1 分，求得分 $S$ 的期望值與標準差。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：(1) 答對題數就是 $B(20,0.2)$。(2) 把得分寫成 $X$ 的一次式，再用第 1 課的線性性質：$E(aX+b)=aE(X)+b$，$\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)$。</p>
+    <p>(1) $X\sim B(20,0.2)$，$E(X)=4$，$\operatorname{Var}(X)=20\times0.2\times0.8=3.2$，$\sigma_X=\sqrt{3.2}\approx1.79$。</p>
+    <p>(2) <strong>列式</strong>：答對 $X$ 題得 $5X$ 分，答錯 $20-X$ 題扣 $(20-X)$ 分，所以
+    $$S=5X-(20-X)=6X-20.$$
+    <strong>期望值</strong>：$E(S)=6\times4-20=4$ 分。<br>
+    <strong>標準差</strong>：$\sigma_S=|6|\cdot\sigma_X=6\sqrt{3.2}\approx10.73$ 分。注意係數 $6$ 在變異數裡要平方，在標準差裡就是乘上 $6$（取絕對值）。</p>
+    <p><strong>檢查</strong>：用另一種方式算：平均答對 $4$ 題得 $5\times4=20$ 分，平均答錯 $16$ 題扣 $16$ 分，淨得分 $20-16=4$ 分，與 $E(S)=4$ 一致 ✓。</p>
+    <p><strong>延伸</strong>：若倒扣改成每題 $\frac54$ 分，則每題亂猜的期望得分為 $5\times0.2-\frac54\times0.8=1-1=0$，亂猜沒有任何好處。這正是計分設計的原理。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 20（易錯陷阱：標準差與變異數不可混淆）</span>
+  <p>$X\sim B(50,0.2)$。求 $E(X)$、$\operatorname{Var}(X)$ 與 $\sigma_X$，並說明為什麼標準差不是 $8$。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：$E(X)=np$，$\operatorname{Var}(X)=npq$，$\sigma_X=\sqrt{npq}$，三者要分清楚。</p>
+    <p>$E(X)=50\times0.2=10$；$\operatorname{Var}(X)=50\times0.2\times0.8=8$；$\sigma_X=\sqrt{8}=2\sqrt2\approx2.83$。</p>
+    <p><strong>為什麼不是 $8$</strong>：$8$ 是變異數，單位是「次數的平方」。標準差是它的正平方根。把 $\operatorname{Var}$ 當成 $\sigma$ 會把分散程度誇大許多。<br>
+    <strong>檢查</strong>：$2.83^2\approx8.01$ ✓。</p>
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ol>
+    <li><strong>變異數寫成 $np$ 或 $np^2$</strong>：正確是 $npq=np(1-p)$。<br>
+    <em>避免方法：</em>寫完後檢查：$p=0$ 或 $p=1$ 時結果應為 $0$（幾乎確定，沒有波動）；$np$ 與 $np^2$ 都不滿足這一點。</li>
+    <li><strong>標準差與變異數混淆</strong>：把 $\operatorname{Var}=8$ 直接當 $\sigma=8$（例題 20）。<br>
+    <em>避免方法：</em>最後一步一定要檢查是否開根號。</li>
+    <li><strong>係數沒有平方</strong>：寫 $\operatorname{Var}(2X)=2\operatorname{Var}(X)$。<br>
+    <em>正確寫法：</em>$\operatorname{Var}(2X)=4\operatorname{Var}(X)$，因為係數要在變異數裡平方。</li>
+    <li><strong>忘記獨立才能相加</strong>：在不獨立的情形（例如不放回抽樣）直接用 $npq$。<br>
+    <em>為什麼錯：</em>變異數可以相加，要靠各次獨立；不獨立時，還要加上共變異數的項。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>二項分布的期望值是 $np$（次數 × 每次成功機率），這就是「平均」。</li>
+    <li>變異數是 $npq$，標準差是 $\sqrt{npq}$；$n$ 越大、$p$ 越接近 $\frac12$，波動越大。</li>
+    <li>推導有兩條路：拆成 $n$ 個白努利變數（最直觀，需要獨立性）；或直接用組合恆等式 $kC^n_k=nC^{n-1}_{k-1}$（較機械）。</li>
+    <li>逆向問題時，把 $E$ 與 $\operatorname{Var}$ 相除可以消去 $n$，先求 $q$ 再求 $p$ 與 $n$。</li>
+  </ol>
 </div>
 
 <!-- ============ 五 ============ -->
-<h2>五、二項分布的應用</h2>
-<p>解應用題時，先確認三件事：<strong>(1) 次數 $n$ 固定；(2) 每次只有成功／失敗，機率 $p$ 固定；(3) 各次獨立</strong>。確認後寫出 $X\sim B(n,p)$，再依題意選用「恰好」「至少（考慮餘事件）」「期望值」。</p>
+<h2>五、應用：判斷情境與解題步驟</h2>
+<p>解應用題時，先確認三件事：<strong>(1) 次數 $n$ 固定；(2) 每次只有成功或失敗，且成功機率 $p$ 固定；(3) 各次獨立</strong>。確認後寫出 $X\sim B(n,p)$，再依題意選用「恰好」「至少（考慮餘事件）」「期望值」等工具。</p>
+
+<h3>5-1　情境判斷表</h3>
+<table>
+  <tr><th>情境</th><th>次數固定？</th><th>機率固定？</th><th>各次獨立？</th><th>結論</th></tr>
+  <tr><th>擲 10 枚硬幣，數正面次數</th><td>是</td><td>是</td><td>是</td><td>$B\!\left(10,\frac12\right)$</td></tr>
+  <tr><th>放回取 3 球（袋中 5 紅 5 白），數紅球數</th><td>是</td><td>是</td><td>是</td><td>$B\!\left(3,\frac12\right)$</td></tr>
+  <tr><th>不放回取 3 球（同上袋子），數紅球數</th><td>是</td><td>否</td><td>否</td><td>超幾何（見第六節）</td></tr>
+  <tr><th>擲骰子直到出現 6 點，數所擲次數</th><td>否</td><td>是</td><td>是</td><td>幾何（見第六節）</td></tr>
+  <tr><th>甲乙比賽先贏 3 局，數比賽局數</th><td>否</td><td>是</td><td>是</td><td>不能直接用；補成固定局數後可用（例題 22、23）</td></tr>
+  <tr><th>從很大的母體中不放回抽 10 人，數某特徵的人數</th><td>是</td><td>近似是</td><td>近似是</td><td>可近似 $B(10,p)$（母體遠大於樣本時）</td></tr>
+</table>
+
+<p>表中最後一列值得多想一下：不放回抽樣時，機率確實會改變，但當母體很大時，每抽一人對整體比例的影響很小，所以可以近似看成獨立。第六節會用數字說明「影響有多小」。</p>
+
+<h3>5-2　解題流程（五步法）</h3>
+<ol>
+  <li><strong>定義 $X$</strong>：題目問的是哪一個數量？（成功次數？得分？比賽局數？）</li>
+  <li><strong>檢查三條件</strong>：次數、機率、獨立。任何一條不成立，就停下來，改用別的分布。</li>
+  <li><strong>寫出 $X\sim B(n,p)$</strong>，並明確標出 $n$ 與 $p$。</li>
+  <li><strong>依題意選工具</strong>：恰好 $\to C^n_kp^kq^{n-k}$；至少或至多 $\to$ 分情形相加，或用餘事件；期望值與標準差 $\to np$、$\sqrt{npq}$；最可能值 $\to(n+1)p$。</li>
+  <li><strong>檢查</strong>：機率介於 $0$ 與 $1$ 之間；必要時驗證總和為 $1$；答案的單位與題目一致（例如標準差要開根號、得分要寫「分」）。</li>
+</ol>
+
+<h3>5-3　例題：應用</h3>
 
 <div class="box ex">
-  <span class="label">例題 10（基本：品管抽檢）</span>
-  某工廠產品不良率為 $5\%$。每批隨機抽 10 個檢驗（可視為獨立），若不良品不超過 1 個，該批就允收。求一批被允收的機率（四捨五入到小數第 3 位）。
+  <span class="label">例題 21（應用：品管抽檢）</span>
+  <p>某工廠產品不良率為 $5\%$。每批隨機抽 10 個檢驗（可視為獨立），若不良品不超過 1 個，該批就允收。求一批被允收的機率（四捨五入到小數第三位）。</p>
   <details><summary>看詳解</summary><div>
-    $X\sim B(10,0.05)$，允收 $\iff X\le1$。
-    $$P(X\le1)=(0.95)^{10}+C^{10}_1(0.05)(0.95)^9\approx0.5987+0.3151=0.9139\approx0.914.$$
+    <p><strong>想法</strong>：每個產品是否不良是一次白努利試驗；抽 10 個視為獨立，$X\sim B(10,0.05)$，其中 $X$ 為不良品數。允收條件是 $X\le1$。</p>
+    <p><strong>第一步（列式）</strong>：
+    $$P(X\le1)=P(X=0)+P(X=1)=(0.95)^{10}+C^{10}_1(0.05)(0.95)^9.$$</p>
+    <p><strong>第二步（計算）</strong>：$(0.95)^{10}\approx0.598737$，$10\times0.05\times(0.95)^9\approx0.315125$，相加得 $0.913862$。</p>
+    <p><strong>第三步（取位）</strong>：$0.913862\approx0.914$。</p>
+    <p><strong>檢查</strong>：不允收的機率 $P(X\ge2)=1-0.913862=0.086138$，它比 $P(X=1)\approx0.315$ 小得多，合理，因為 2 個以上不良的情形較少見。</p>
+    <p><strong>解讀</strong>：雖然不良率有 $5\%$，每批仍有約 $91\%$ 的機率被允收。這就是抽檢設計的取捨：允收條件放寬，風險就往買方身上移。</p>
   </div></details>
 </div>
 
 <div class="box ex">
-  <span class="label">例題 11（進階：三戰兩勝）</span>
-  甲、乙比賽，每局甲勝的機率為 $0.6$，各局獨立，沒有和局。採三戰兩勝制（先贏兩局者勝，比賽即停止）。求甲贏得比賽的機率。
+  <span class="label">例題 22（應用：三戰兩勝）</span>
+  <p>甲、乙比賽，每局甲勝的機率為 $0.6$，各局獨立，沒有和局。採三戰兩勝制（先贏兩局者勝，比賽即停止）。求甲贏得比賽的機率。</p>
   <details><summary>看詳解</summary><div>
-    <strong>方法一（直接分情形）：</strong>甲 2:0 勝，機率 $0.6^2=0.36$；甲 2:1 勝，第三局一定是甲勝，前兩局一勝一負有 $C^2_1=2$ 種，機率 $2\times0.6\times0.4\times0.6=0.288$。合計 $0.648$。<br>
-    <strong>方法二（補打成 3 局）：</strong>想像不管勝負都把 3 局打完。「甲先贏兩局」與「打完 3 局甲至少贏 2 局」是同一件事（已分出勝負後多打的局不影響誰先贏兩局）。所以用 $X\sim B(3,0.6)$：
-    $$P(X\ge2)=C^3_2(0.6)^2(0.4)+(0.6)^3=0.432+0.216=0.648.$$
-    兩法一致。注意：「實際打的局數」不是固定的，所以方法一的路徑不能直接套 $C^3_k$；方法二把它補成固定次數，才變成二項分布。
+    <p><strong>方法一（直接分情形）</strong>：甲 2:0 勝，機率 $0.6^2=0.36$；甲 2:1 勝，前兩局一勝一負（有 $C^2_1=2$ 種），且第三局一定是甲勝（若乙勝，乙就以 2:1 獲勝），機率 $2\times0.6\times0.4\times0.6=0.288$。合計 $0.648$。</p>
+    <p><strong>方法二（補打成 3 局）</strong>：想像不管勝負都把 3 局打完。「甲先贏兩局」與「打完 3 局甲至少贏 2 局」是同一件事：比賽在分出勝負後多打的局不影響誰先贏兩局。所以 $X\sim B(3,0.6)$：
+    $$P(X\ge2)=C^3_2(0.6)^2(0.4)+(0.6)^3=0.432+0.216=0.648.$$</p>
+    <p><strong>檢查</strong>：兩法結果一致。注意「實際打的局數」不是固定的，所以方法一的路徑不能直接套 $C^3_k$；方法二把它補成固定次數，才變成二項分布。</p>
   </div></details>
 </div>
 
 <div class="box ex">
-  <span class="label">例題 12（進階）</span>
-  $X\sim B(4,p)$，$0\lt p\lt 1$，且 $P(X=1)=P(X=2)$。求 $p$ 與 $E(X)$。
+  <span class="label">例題 23（應用：五戰三勝，補局後用餘事件檢查）</span>
+  <p>甲、乙比賽，每局甲勝的機率為 $0.6$，各局獨立，沒有和局。採五戰三勝制（先贏三局者勝）。求甲贏得比賽的機率（取到小數第三位）。</p>
   <details><summary>看詳解</summary><div>
-    $C^4_1pq^3=C^4_2p^2q^2\Rightarrow4pq^3=6p^2q^2$。因 $p,q\ne0$，兩邊除以 $2pq^2$：$2q=3p\Rightarrow2(1-p)=3p\Rightarrow p=\dfrac25$。<br>
-    $E(X)=4\times\dfrac25=\dfrac85$。<br>
-    （也可以用比值：$\frac{P(X=2)}{P(X=1)}=\frac{3p}{2q}=1$，同樣得 $p=\frac25$；此時 $(n+1)p=2$ 是整數，1 和 2 是並列的最可能值，與定理一致。）
+    <p><strong>想法</strong>：比賽可能在第 3、4 或 5 局結束。把它補成固定 5 局：「甲先贏三局」等價於「打完 5 局，甲至少贏 3 局」（若甲在 5 局中至少贏 3 局，乙最多贏 2 局，甲一定先達到 3 勝；反之亦然）。所以 $X\sim B(5,0.6)$，求 $P(X\ge3)$。</p>
+    <p><strong>第一步（列式）</strong>：$P(X\ge3)=C^5_3(0.6)^3(0.4)^2+C^5_4(0.6)^4(0.4)+(0.6)^5$。</p>
+    <p><strong>第二步（計算）</strong>：$10\times0.216\times0.16=0.3456$；$5\times0.1296\times0.4=0.2592$；$0.6^5=0.07776$。合計 $0.68256$。</p>
+    <p><strong>第三步（取位）</strong>：$0.68256\approx0.683$。</p>
+    <p><strong>檢查（餘事件）</strong>：甲輸的機率是 $P(X\le2)=0.4^5+5\times0.6\times0.4^4+10\times0.6^2\times0.4^3=0.01024+0.0768+0.2304=0.31744$，而 $1-0.31744=0.68256$，與上面一致 ✓。</p>
   </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ol>
+    <li><strong>沒有檢查三條件就套公式</strong>：不放回抽樣、比賽打到分出勝負、直到出現某結果，都不是固定次數的獨立試驗。<br>
+    <em>避免方法：</em>每題的第一個動作是寫下三條件的檢查結果。</li>
+    <li><strong>比賽局數不固定卻直接乘 $C^n_k$</strong>：例如三戰兩勝直接算 $C^3_2\cdot0.6^2\cdot0.4$ 再加上 $0.6^2$ 卻忘了「2:0」的情形。<br>
+    <em>避免方法：</em>補成固定局數，或分情形列出所有結局。</li>
+    <li><strong>把「允收」當成「不良率超過」</strong>：$X\le1$ 才允收，要的是小於等於 $1$，不是小於 $1$。</li>
+    <li><strong>只看「機率相同」就以為獨立</strong>：袋中 5 紅 5 白，取 3 球。放回時 $P(X=2)=C^3_2\left(\frac12\right)^2\cdot\frac12=\frac38=0.375$；不放回時 $P(X=2)=\dfrac{C^5_2\,C^5_1}{C^{10}_3}=\dfrac{50}{120}\approx0.417$。兩者不同，因為不放回後各次不獨立，不能套二項分布。<br>
+    <em>避免方法：</em>先問「取後放回還是不放回」，再決定能不能套用。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>二項分布的應用一律先檢查三條件：次數固定、機率固定、各次獨立。</li>
+    <li>比賽、抽樣等情境要先判斷是否「可以補成固定次數」；能補就補，不能補就改用其他分布。</li>
+    <li>應用題的答案要說明意義（例如被允收的機率約九成），而不只寫數字。</li>
+    <li>用餘事件檢查是最好的習慣：算完 $P(X\ge3)$ 後，再算 $P(X\le2)$，兩者相加應為 $1$。</li>
+  </ol>
 </div>
 
 <!-- ============ 六 ============ -->
-<h2>六、延伸：與其他分布的比較</h2>
+<h2>六、延伸：與其他分布的比較（超出課綱核心，可略讀）</h2>
+<p>前面的情境表中，「不放回抽樣」與「等到第一次成功」都不是二項分布。這一節簡單介紹它們，並說明二項分布在什麼情況下可以近似它們。標示為延伸的內容不屬於課綱核心，但推導與數字驗算都保留。</p>
 
 <div class="box ext">
   <span class="label">延伸　超幾何分布（取後不放回）</span>
-  袋中 $N$ 個球，其中 $M$ 個紅球。<strong>不放回</strong>取 $n$ 個，紅球數 $X$ 的分布為
+  <p>袋中 $N$ 個球，其中 $M$ 個紅球。<strong>不放回</strong>取 $n$ 個，紅球數 $X$ 的機率為
   $$P(X=k)=\frac{C^M_kC^{N-M}_{n-k}}{C^N_n}.$$
-  令 $p=\frac MN$，可證 $E(X)=np$（和二項分布相同！），但 $\operatorname{Var}(X)=npq\cdot\dfrac{N-n}{N-1}$，比二項分布小。直觀：不放回時，抽到的紅球越多，剩下的紅球越少，會「自動修正」，所以比較不分散。當 $N$ 遠大於 $n$ 時，$\frac{N-n}{N-1}\approx1$，兩者幾乎一樣——這就是民調「從大母體中不放回抽樣」仍可用二項分布近似的理由。
+  分子是「選出 $k$ 個紅球與 $n-k$ 個白球」的方法數，分母是「從 $N$ 個球中任取 $n$ 個」的方法數，因此這就是古典機率的算法。</p>
+  <p><strong>期望值的推導</strong>：利用 $kC^M_k=MC^{M-1}_{k-1}$（第四節的組合恆等式），
+  $$E(X)=\sum_kk\cdot\frac{C^M_kC^{N-M}_{n-k}}{C^N_n}=\frac{M}{C^N_n}\sum_kC^{M-1}_{k-1}C^{N-M}_{n-k}.$$
+  令 $j=k-1$，和式變成 $\sum_jC^{M-1}_jC^{N-M}_{(n-1)-j}$。由範德蒙恆等式（$\sum_jC^a_jC^b_{m-j}=C^{a+b}_m$，組合學的基本恆等式，本課不證）它等於 $C^{N-1}_{n-1}$。又 $\dfrac{C^{N-1}_{n-1}}{C^N_n}=\dfrac{n}{N}$（由階乘公式約分），所以
+  $$E(X)=M\cdot\frac{n}{N}=np,\qquad p=\frac MN.$$
+  <strong>結論</strong>：期望值與二項分布相同。</p>
+  <p><strong>變異數（只驗算，不推導）</strong>：$\operatorname{Var}(X)=npq\cdot\dfrac{N-n}{N-1}$，比二項分布小一個因子 $\frac{N-n}{N-1}$。直觀上，不放回時抽到的紅球越多，剩下的紅球就越少，結果會「自我修正」，因此比較不分散。當 $N$ 遠大於 $n$ 時，$\frac{N-n}{N-1}\approx1$，兩者幾乎一樣。這就是民調「從大母體中不放回抽樣」仍可用二項分布近似的理由。</p>
   <div class="box ex">
     <span class="label">延伸例題</span>
-    10 件產品中有 3 件不良品，抽 4 件檢驗。分別就「取後放回」與「取後不放回」求不良品數的期望值與變異數。
+    <p>10 件產品中有 3 件不良品，抽 4 件檢驗。分別就「取後放回」與「取後不放回」求不良品數的期望值與變異數。</p>
     <details><summary>看詳解</summary><div>
-      $p=0.3$，$n=4$。<br>
-      放回：$X\sim B(4,0.3)$，$E=1.2$，$\operatorname{Var}=4\times0.3\times0.7=0.84$。<br>
-      不放回：$E=1.2$，$\operatorname{Var}=0.84\times\dfrac{10-4}{10-1}=0.84\times\dfrac23=0.56$。<br>
-      驗證（直接算超幾何分布）：$P(X=k)=\frac{C^3_kC^7_{4-k}}{210}$，$k=0,1,2,3$ 依序 $\frac{35}{210},\frac{105}{210},\frac{63}{210},\frac7{210}$；$E(X)=\frac{105+126+21}{210}=1.2$，$E(X^2)=\frac{105+252+63}{210}=2$，$\operatorname{Var}=2-1.44=0.56$ ✓。
+      <p><strong>放回</strong>：$p=0.3$，$n=4$，$X\sim B(4,0.3)$。$E(X)=1.2$，$\operatorname{Var}(X)=4\times0.3\times0.7=0.84$。</p>
+      <p><strong>不放回</strong>：$E(X)=1.2$（與放回相同），$\operatorname{Var}(X)=0.84\times\dfrac{10-4}{10-1}=0.84\times\dfrac23=0.56$。</p>
+      <p><strong>驗證（直接算超幾何分布）</strong>：$P(X=k)=\dfrac{C^3_kC^7_{4-k}}{C^{10}_4}=\dfrac{C^3_kC^7_{4-k}}{210}$，$k=0,1,2,3$ 的分子依序為 $35,105,63,7$（總和 $210$ ✓）。$E(X)=\dfrac{105+2\cdot63+3\cdot7}{210}=\dfrac{252}{210}=1.2$ ✓；$E(X^2)=\dfrac{105+4\cdot63+9\cdot7}{210}=\dfrac{420}{210}=2$，$\operatorname{Var}(X)=2-1.2^2=0.56$ ✓。</p>
     </div></details>
   </div>
 </div>
 
 <div class="box ext">
   <span class="label">延伸　幾何分布（等到第一次成功）</span>
-  獨立重複白努利試驗（成功機率 $p$），設 $Y$ 為「第一次成功時所做的次數」，則
-  $$P(Y=k)=q^{k-1}p,\quad k=1,2,3,\dots;\qquad E(Y)=\frac1p.$$
-  （前 $k-1$ 次都失敗、第 $k$ 次成功。期望值可以用第 1 課課後挑戰題的「重新開始」技巧：$E(Y)=p\cdot1+q\big(1+E(Y)\big)$，解得 $E(Y)=\frac1p$。）例如擲骰等 6 點，平均要擲 6 次。
+  <p>獨立重複白努利試驗（每次成功機率 $p$），設 $Y$ 為「第一次成功時所做的次數」。要 $Y=k$，前 $k-1$ 次都失敗、第 $k$ 次成功，依獨立性
+  $$P(Y=k)=q^{k-1}p,\qquad k=1,2,3,\dots$$
+  這種分布稱為<strong>幾何分布</strong>。</p>
+  <p><strong>期望值 $E(Y)=\dfrac1p$ 的推導（第一步分析法）</strong>：</p>
+  <ol>
+    <li><strong>看第一次</strong>：若第一次成功（機率 $p$），則 $Y=1$。若第一次失敗（機率 $q$），已經用掉 1 次，之後的情形與從頭開始完全相同，所以 $Y=1+Y'$，其中 $Y'$ 與 $Y$ 同分布。<br>
+    <strong>理由</strong>：獨立性保證失敗之後的過程不記得以前的事。</li>
+    <li><strong>取期望值</strong>：$E(Y)=p\cdot1+q\big(1+E(Y)\big)$。<br>
+    <strong>理由</strong>：條件於第一次的結果，再對兩種情形加權平均。</li>
+    <li><strong>解方程</strong>：$E(Y)=p+q+qE(Y)=1+qE(Y)$，移項得 $(1-q)E(Y)=1$，因 $1-q=p$，所以 $E(Y)=\dfrac1p$。<br>
+    <strong>理由</strong>：$p+q=1$；$E(Y)$ 有限，因為 $\sum_k kq^{k-1}p$ 收斂（$0\lt q\lt1$）。</li>
+  </ol>
+  <p><strong>例</strong>：擲骰子等出現 6 點，平均要擲 $\dfrac{1}{1/6}=6$ 次。<br>
+  <strong>數值檢查</strong>：把 $\sum_k k\left(\frac56\right)^{k-1}\frac16$ 的前 20000 項加起來，結果約為 $6.000$ ✓。</p>
 </div>
 
 <div class="box ext">
-  <span class="label">延伸　二項分布與常態分布</span>
-  當 $n$ 很大時，$B(n,p)$ 的長條圖會越來越像一條對稱的鐘形曲線（常態分布），中心在 $np$、寬度與 $\sqrt{npq}$ 成正比。經驗法則：成功次數落在 $np\pm2\sqrt{npq}$ 之間的機率大約是 $95\%$。例如擲公正硬幣 400 次，$np=200$、$\sqrt{npq}=10$，正面次數大約有 $95\%$ 的機會在 180 到 220 之間。高中「信賴區間」就是用這個想法反推 $p$。
+  <span class="label">延伸　二項分布與常態分布（常態近似）</span>
+  <p>當 $n$ 很大時，$B(n,p)$ 的長條圖會越來越像一條對稱的鐘形曲線（常態分布），中心在 $np$，寬度與 $\sqrt{npq}$ 成正比。經驗法則：成功次數落在 $np\pm2\sqrt{npq}$ 之間的機率大約是 $95\%$。</p>
+  <p>例：擲公正硬幣 400 次，$np=200$，$\sqrt{npq}=10$，正面次數落在 $180$ 到 $220$ 之間的機率，經驗法則說大約 $95\%$；以程式逐項加總二項分布的機率，精確值約為 $0.960$（本次以 Python 驗算）。經驗法則是近似，數字會有些差距。</p>
+  <p>這種「用鐘形曲線估計機率」的想法，正是下一課〈常態分布與信賴區間〉的起點。</p>
 </div>
 
 <div class="box warn">
-  <span class="label">⚠️ 常見錯誤</span>
-  <ul>
-    <li><strong>漏掉 $C^n_k$。</strong>只寫 $p^kq^{n-k}$ 是「某一個特定順序」的機率。題目問「恰好 $k$ 次」不限順序，要乘上順序數 $C^n_k$。反之，題目若指定「前 2 次成功、後 3 次失敗」，就<strong>不</strong>乘 $C^n_k$。</li>
-    <li><strong>不獨立也硬套二項分布。</strong>「取後不放回」「比賽打到分出勝負為止」都不是固定 $n$ 次的獨立試驗。正確：先檢查三條件；不放回用超幾何分布；比賽可補成固定局數再用二項分布。</li>
-    <li><strong>「至少一次」逐項相加，或寫成 $1-P(X=1)$。</strong>「至少一次」的餘事件是「零次」，正確是 $1-q^n$。</li>
-    <li><strong>變異數寫成 $np$ 或 $np^2$。</strong>正確是 $npq=np(1-p)$；標準差要再開根號。</li>
-    <li><strong>以為最可能值一定等於期望值。</strong>$B(10,0.3)$ 的期望值是 $3$、眾數也是 $3$，但 $B(5,0.3)$ 的期望值是 $1.5$，最可能值卻是 $[6\times0.3]=1$。兩者只是「接近」。</li>
-    <li><strong>取對數解 $q^n\lt c$ 時忘了變號。</strong>$\log q\lt 0$，兩邊除以它時不等號要反向。</li>
-  </ul>
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ol>
+    <li><strong>把超幾何的期望值記成別的式子</strong>：不放回時期望值仍是 $np$，只有變異數需要修正因子 $\frac{N-n}{N-1}$。</li>
+    <li><strong>幾何分布的期望值寫成 $p$</strong>：是等待的次數，平均是 $\frac1p$，不是 $p$。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>不放回抽樣：期望值仍為 $np$，變異數多一個因子 $\frac{N-n}{N-1}$，母體很大時可以近似二項分布。</li>
+    <li>等待第一次成功：次數 $Y$ 的期望值為 $\frac1p$，推導用「第一步分析法」，只需一個方程式。</li>
+    <li>大量重複時，二項分布近似常態分布，經驗法則為 $np\pm2\sqrt{npq}$。</li>
+  </ol>
 </div>
 
 <h2>七、隨堂練習</h2>
 <ol class="practice">
   <li>$X\sim B\!\left(6,\frac12\right)$，求 $P(X=2)$。<div class="answer-space"></div></li>
   <li>$X\sim B\!\left(4,\frac13\right)$，求 $P(X\ge1)$。<div class="answer-space"></div></li>
-  <li>$X\sim B(10,0.4)$，求 $E(X)$、$\operatorname{Var}(X)$ 與 $\sigma_X$（取到小數第 2 位）。<div class="answer-space"></div></li>
-  <li>$X\sim B(n,p)$，$E(X)=12$、$\sigma_X=3$，求 $n,p$。<div class="answer-space"></div></li>
-  <li>$X\sim B(9,0.4)$，求最可能的 $X$ 值。<div class="answer-space"></div></li>
+  <li>$X\sim B(10,0.4)$，求 $E(X)$、$\operatorname{Var}(X)$ 與 $\sigma_X$（取到小數第二位）。<div class="answer-space"></div></li>
+  <li>$X\sim B(n,p)$，$E(X)=12$、$\sigma_X=3$，求 $n$ 與 $p$。<div class="answer-space"></div></li>
+  <li>$X\sim B(9,0.4)$，求最可能的 $X$ 值，並說明是否並列。<div class="answer-space"></div></li>
   <li>某人投籃命中率 $0.7$，各球獨立。投 5 球，求恰進 3 球的機率。<div class="answer-space"></div></li>
+  <li>白努利變數 $X$ 滿足 $P(X=1)=0.35$，求 $E(X)$ 與 $\operatorname{Var}(X)$。<div class="answer-space"></div></li>
+  <li>擲 3 枚公正硬幣，求恰好一枚正面的機率。<div class="answer-space"></div></li>
+  <li>$X\sim B(3,0.2)$，求 $P(X=0)$。<div class="answer-space"></div></li>
+  <li>$X\sim B(8,0.25)$，求最可能的 $X$ 值。<div class="answer-space"></div></li>
+  <li>$X\sim B(20,0.5)$，求 $E(X)$ 與 $\sigma_X$（取到小數第二位）。<div class="answer-space"></div></li>
+  <li>$X\sim B(5,0.4)$，求 $P(X\ge4)$（取到小數第三位）。<div class="answer-space"></div></li>
 </ol>
-<details><summary>隨堂練習答案</summary><div>
-  1. $C^6_2\cdot\frac1{64}=\frac{15}{64}$。<br>
-  2. $1-\left(\frac23\right)^4=1-\frac{16}{81}=\frac{65}{81}$。<br>
-  3. $E=4$；$\operatorname{Var}=10\times0.4\times0.6=2.4$；$\sigma=\sqrt{2.4}\approx1.55$。<br>
-  4. $npq=9$，$q=\frac9{12}=\frac34$，$p=\frac14$，$n=\frac{12}{1/4}=48$。<br>
-  5. $(n+1)p=10\times0.4=4$ 為整數，$X=3$ 與 $X=4$ 並列最可能（機率皆約 $0.2508$）。<br>
-  6. $C^5_3(0.7)^3(0.3)^2=10\times0.343\times0.09=0.3087$。
+<details><summary>隨堂練習答案與詳解</summary><div>
+  <p>1. $C^6_2\left(\frac12\right)^2\left(\frac12\right)^4=15\times\frac{1}{64}=\dfrac{15}{64}\approx0.234$。注意 $\left(\frac12\right)^{6}=\frac1{64}$，兩個次方合併後是 $\frac1{64}$。</p>
+  <p>2. $P(X\ge1)=1-P(X=0)=1-\left(\frac23\right)^4=1-\dfrac{16}{81}=\dfrac{65}{81}$。（用餘事件比逐項相加快。）</p>
+  <p>3. $E(X)=10\times0.4=4$；$\operatorname{Var}(X)=10\times0.4\times0.6=2.4$；$\sigma_X=\sqrt{2.4}\approx1.55$。</p>
+  <p>4. $np=12$，$npq=\sigma^2=9$，所以 $q=\dfrac{9}{12}=\dfrac34$，$p=\dfrac14$，$n=\dfrac{12}{1/4}=48$。<br>
+  <strong>檢查</strong>：$48\times\frac14\times\frac34=9$ ✓。</p>
+  <p>5. $(n+1)p=10\times0.4=4$ 是整數，所以最可能值為 $3$ 與 $4$ 並列。$P(X=3)=C^9_3(0.4)^3(0.6)^6=84\times0.064\times0.046656\approx0.2508$，$P(X=4)=P(X=3)$（同值）。</p>
+  <p>6. $C^5_3(0.7)^3(0.3)^2=10\times0.343\times0.09=0.3087$。</p>
+  <p>7. $E(X)=p=0.35$；$\operatorname{Var}(X)=pq=0.35\times0.65=0.2275$。</p>
+  <p>8. $C^3_1\left(\frac12\right)^3=\dfrac38$。</p>
+  <p>9. $C^3_0(0.2)^0(0.8)^3=0.512$。</p>
+  <p>10. $(n+1)p=9\times0.25=2.25$，不是整數，最可能值為 $\big[2.25\big]=2$。<br>
+  <strong>檢查</strong>：$\dfrac{P(X=2)}{P(X=1)}=\dfrac{7\times0.25}{2\times0.75}\approx1.17\gt1$，$\dfrac{P(X=3)}{P(X=2)}=\dfrac{6\times0.25}{3\times0.75}\approx0.67\lt1$ ✓。</p>
+  <p>11. $E(X)=20\times0.5=10$；$\operatorname{Var}(X)=20\times0.5\times0.5=5$；$\sigma_X=\sqrt5\approx2.24$。</p>
+  <p>12. $P(X\ge4)=P(X=4)+P(X=5)=C^5_4(0.4)^4(0.6)+(0.4)^5=0.0768+0.01024=0.08704\approx0.087$。</p>
 </div></details>
 
 <h2>八、課後習題</h2>
 <p><strong>基礎題</strong></p>
 <ol class="practice">
-  <li>$X\sim B(5,0.2)$，求 $P(X=0)$、$P(X=1)$、$P(X\le1)$。</li>
-  <li>擲公正硬幣 8 次，求恰好 4 次正面的機率。</li>
-  <li>$X\sim B(n,p)$，$E(X)=3$、$\operatorname{Var}(X)=2$，求 $n,p$。</li>
-  <li>$X\sim B(20,0.1)$，$Y=3X+2$，求 $E(Y)$ 與 $\operatorname{Var}(Y)$。</li>
+  <li>$X\sim B(5,0.2)$，求 $P(X=0)$、$P(X=1)$、$P(X\le1)$。<div class="answer-space"></div></li>
+  <li>擲公正硬幣 8 次，求恰好 4 次正面的機率。<div class="answer-space"></div></li>
+  <li>$X\sim B(n,p)$，$E(X)=3$、$\operatorname{Var}(X)=2$，求 $n$ 與 $p$。<div class="answer-space"></div></li>
+  <li>$X\sim B(20,0.1)$，$Y=3X+2$，求 $E(Y)$ 與 $\operatorname{Var}(Y)$。<div class="answer-space"></div></li>
+  <li>擲一顆公正骰子 4 次，求恰好 2 次出現偶數點的機率。<div class="answer-space"></div></li>
+  <li>$X\sim B(6,0.2)$，求 $E(X)$、$\operatorname{Var}(X)$，以及 $\sigma_X$（取到小數第二位）。<div class="answer-space"></div></li>
+  <li>白努利變數 $X$ 滿足 $P(X=1)=0.3$，求 $\operatorname{Var}(X)$。<div class="answer-space"></div></li>
+  <li>$X\sim B\!\left(4,\frac12\right)$，求 $P(X=k)$，$k=0,1,2,3,4$，並驗證總和為 $1$。<div class="answer-space"></div></li>
+  <li>射手每次命中率 $0.9$，各次獨立，射 3 次，求三次全中的機率。<div class="answer-space"></div></li>
+  <li>$X\sim B\!\left(8,\frac12\right)$，求最可能的 $X$ 值，並說明是否唯一。<div class="answer-space"></div></li>
 </ol>
 <p><strong>進階題</strong></p>
-<ol class="practice" start="5">
-  <li>是非題 10 題全部亂猜（各題獨立，猜對機率 $\frac12$），求至少答對 8 題的機率。</li>
-  <li>擲一顆公正骰子 $n$ 次，要使「至少出現一次 6 點」的機率至少 $0.9$，求 $n$ 的最小值。（$\log2\approx0.3010$，$\log3\approx0.4771$）</li>
-  <li>甲、乙比賽，每局甲勝的機率為 $\frac23$，各局獨立且無和局。採五戰三勝制，求甲贏得比賽的機率。</li>
-  <li>$X\sim B\!\left(n,\frac12\right)$，$P(X=1)=P(X=2)$，求 $n$。</li>
-  <li>投籃命中率 $0.7$，投 5 球，求進球數的期望值與標準差；最可能進幾球？</li>
-  <li>$X\sim B(n,p)$，$n\ge2$。若 $P(X=0)=\frac1{16}$ 且 $E(X)=2$，求 $n,p$。</li>
+<ol class="practice" start="11">
+  <li>是非題 10 題全部亂猜（各題獨立，猜對機率 $\frac12$），求至少答對 8 題的機率。<div class="answer-space"></div></li>
+  <li>擲一顆公正骰子 $n$ 次，要使「至少出現一次 6 點」的機率至少 $0.9$，求 $n$ 的最小值。（$\log2\approx0.3010$，$\log3\approx0.4771$）<div class="answer-space"></div></li>
+  <li>甲、乙比賽，每局甲勝的機率為 $\frac23$，各局獨立且無和局。採五戰三勝制，求甲贏得比賽的機率（以分數表示）。<div class="answer-space"></div></li>
+  <li>$X\sim B\!\left(n,\frac12\right)$，$P(X=1)=P(X=2)$，求 $n$。<div class="answer-space"></div></li>
+  <li>投籃命中率 $0.7$，投 5 球，求進球數的期望值與標準差；最可能進幾球？<div class="answer-space"></div></li>
+  <li>$X\sim B(n,p)$，$n\ge2$。若 $P(X=0)=\frac1{16}$ 且 $E(X)=2$，求 $n$ 與 $p$。<div class="answer-space"></div></li>
+  <li>甲、乙比賽，每局甲勝的機率為 $\frac12$，各局獨立且無和局。採七戰四勝制（先贏四局者勝），求甲贏得比賽的機率。<div class="answer-space"></div></li>
+  <li>某批產品不良率為 $2\%$，各件獨立，隨機抽 20 件，求至少 1 件不良的機率（取到小數第三位）。<div class="answer-space"></div></li>
+  <li>$X\sim B(12,p)$，$0\lt p\lt 1$，且 $P(X=2)=P(X=3)$，求 $p$（以分數表示）。<div class="answer-space"></div></li>
 </ol>
 <p><strong>挑戰題</strong></p>
-<ol class="practice" start="11">
-  <li>$X\sim B(n,p)$，證明 $P(X\text{ 為偶數})=\dfrac{1+(q-p)^n}{2}$，並求 $X\sim B\!\left(10,\frac13\right)$ 時的值。（提示：比較 $(q+p)^n$ 與 $(q-p)^n$ 的展開式）</li>
-  <li>四選一單選題，答對得 10 分、答錯倒扣 $a$ 分。要使「每題亂猜」的期望得分為 0，求 $a$；在此計分下亂猜 20 題，得分的標準差為何？</li>
-  <li>證明：若 $X\sim B(n,p)$，則 $Y=n-X\sim B(n,q)$，並用這個結果說明 $\operatorname{Var}(X)=\operatorname{Var}(Y)$ 是合理的。</li>
+<ol class="practice" start="20">
+  <li>$X\sim B(n,p)$，證明 $P(X\text{ 為偶數})=\dfrac{1+(q-p)^n}{2}$，並求 $X\sim B\!\left(10,\frac13\right)$ 時的值。（提示：比較 $(q+p)^n$ 與 $(q-p)^n$ 的展開式）<div class="answer-space"></div></li>
+  <li>四選一單選題，答對得 10 分、答錯倒扣 $a$ 分。(1) 要使「每題亂猜」的期望得分為 $0$，求 $a$。(2) 在此計分下亂猜 20 題，求得分的標準差。<div class="answer-space"></div></li>
+  <li>證明：若 $X\sim B(n,p)$，則 $Y=n-X\sim B(n,q)$，並用這個結果說明 $\operatorname{Var}(X)=\operatorname{Var}(Y)$ 是合理的。<div class="answer-space"></div></li>
+  <li>設 $X\sim B(n,p)$，證明 $E\!\left(\dfrac{1}{X+1}\right)=\dfrac{1-q^{n+1}}{(n+1)p}$，並用 $n=1$、$p=\frac12$ 驗證。（提示：$\dfrac{C^n_k}{k+1}=\dfrac{C^{n+1}_{k+1}}{n+1}$）<div class="answer-space"></div></li>
 </ol>
-<details><summary>課後習題答案</summary><div>
-  1. $P(X=0)=0.8^5=0.32768$；$P(X=1)=5(0.2)(0.8)^4=0.4096$；$P(X\le1)=0.73728$。<br>
-  2. $\frac{C^8_4}{2^8}=\frac{70}{256}=\frac{35}{128}$。<br>
-  3. $q=\frac23$，$p=\frac13$，$n=9$。<br>
-  4. $E(X)=2$，$\operatorname{Var}(X)=1.8$；$E(Y)=8$，$\operatorname{Var}(Y)=9\times1.8=16.2$。<br>
-  5. $\frac{C^{10}_8+C^{10}_9+C^{10}_{10}}{2^{10}}=\frac{45+10+1}{1024}=\frac{56}{1024}=\frac7{128}$。<br>
-  6. $\left(\frac56\right)^n\le0.1\iff n\log\frac65\ge1\iff n\ge\frac1{0.0791}\approx12.6$，最小 $n=13$。（$\left(\frac56\right)^{12}\approx0.112$，$\left(\frac56\right)^{13}\approx0.093$。）<br>
-  7. 補打成 5 局，$X\sim B\!\left(5,\frac23\right)$，$P(X\ge3)=\frac{C^5_3\cdot2^3+C^5_4\cdot2^4+2^5}{3^5}=\frac{80+80+32}{243}=\frac{192}{243}=\frac{64}{81}$。<br>
-  8. $n\left(\frac12\right)^n=C^n_2\left(\frac12\right)^n\Rightarrow n=\frac{n(n-1)}2\Rightarrow n=3$。<br>
-  9. $E=3.5$；$\sigma=\sqrt{5\times0.7\times0.3}=\sqrt{1.05}\approx1.02$；$(n+1)p=4.2$，最可能進 4 球。<br>
-  10. $q^n=\frac1{16}$、$np=2$。試 $n=4$：$p=\frac12$，$q^4=\frac1{16}$ ✓。（一般地，$n=2$ 得 $p=1$ 不合；$n=3$ 得 $q=\frac13$，$q^3=\frac1{27}$ 不合；$n\ge5$ 時 $q=1-\frac2n$ 使 $q^n$ 隨 $n$ 遞增、大於 $\frac1{16}$。）答：$n=4$，$p=\frac12$。<br>
-  11. $(q+p)^n=\sum C^n_kp^kq^{n-k}$，$(q-p)^n=\sum(-1)^kC^n_kp^kq^{n-k}$。相加後奇數項抵消、偶數項加倍：$1+(q-p)^n=2P(X\text{ 為偶數})$。$B\!\left(10,\frac13\right)$：$\frac{1+(1/3)^{10}}2=\frac{29525}{59049}\approx0.5000085$。<br>
-  12. $10\cdot\frac14-a\cdot\frac34=0\Rightarrow a=\frac{10}3$。答對 $X\sim B\!\left(20,\frac14\right)$ 題，得分 $S=10X-\frac{10}3(20-X)=\frac{40}3X-\frac{200}3$。$\operatorname{Var}(X)=20\cdot\frac14\cdot\frac34=\frac{15}4$，$\sigma_S=\frac{40}3\sqrt{\frac{15}4}=\frac{20\sqrt{15}}3\approx25.8$ 分。<br>
-  13. $Y=n-X$ 是失敗次數；把「失敗」當成功，成功機率為 $q$，故 $Y\sim B(n,q)$。$\operatorname{Var}(Y)=nqp=\operatorname{Var}(X)$，也與 $\operatorname{Var}(n-X)=(-1)^2\operatorname{Var}(X)$ 一致：把成功與失敗對調，分散程度不變。
+<details><summary>課後習題答案與完整詳解</summary><div>
+  <p>1. $P(X=0)=0.8^5=0.32768$；$P(X=1)=5(0.2)(0.8)^4=0.4096$；$P(X\le1)=0.32768+0.4096=0.73728$。</p>
+  <p>2. $\dfrac{C^8_4}{2^8}=\dfrac{70}{256}=\dfrac{35}{128}$。</p>
+  <p>3. 由 $npq=2$ 與 $np=3$，相除得 $q=\dfrac23$，所以 $p=\dfrac13$，$n=\dfrac{3}{1/3}=9$。<br>
+  <strong>檢查</strong>：$npq=9\times\frac13\times\frac23=2$ ✓。</p>
+  <p>4. $E(X)=20\times0.1=2$，$\operatorname{Var}(X)=20\times0.1\times0.9=1.8$。由線性性質：$E(Y)=3\times2+2=8$，$\operatorname{Var}(Y)=3^2\times1.8=16.2$。</p>
+  <p>5. 每次出現偶數點（2、4、6）的機率 $p=\frac12$，$n=4$。$P(X=2)=C^4_2\left(\frac12\right)^4=\dfrac{6}{16}=\dfrac38$。</p>
+  <p>6. $E(X)=6\times0.2=1.2$；$\operatorname{Var}(X)=6\times0.2\times0.8=0.96$；$\sigma_X=\sqrt{0.96}\approx0.98$。</p>
+  <p>7. $\operatorname{Var}(X)=pq=0.3\times0.7=0.21$。</p>
+  <p>8. $P(X=k)=\dfrac{C^4_k}{16}$：$P(0)=\dfrac1{16}$，$P(1)=\dfrac4{16}$，$P(2)=\dfrac6{16}$，$P(3)=\dfrac4{16}$，$P(4)=\dfrac1{16}$。總和為 $\dfrac{1+4+6+4+1}{16}=\dfrac{16}{16}=1$ ✓（與 $(1+1)^4=16$ 的展開一致）。</p>
+  <p>9. $0.9^3=0.729$。</p>
+  <p>10. $(n+1)p=9\times\frac12=4.5$，不是整數，最可能值為 $4$，唯一。<br>
+  <strong>檢查</strong>：$\dfrac{P(X=4)}{P(X=3)}=\dfrac{(8-4+1)\cdot\frac12}{4\cdot\frac12}=1.25\gt1$，$\dfrac{P(X=5)}{P(X=4)}=\dfrac{4\cdot\frac12}{5\cdot\frac12}=0.8\lt1$ ✓。</p>
+  <p>11. 至少 8 題 $\iff X\in\{8,9,10\}$，$P=\dfrac{C^{10}_8+C^{10}_9+C^{10}_{10}}{2^{10}}=\dfrac{45+10+1}{1024}=\dfrac{56}{1024}=\dfrac{7}{128}\approx0.055$。</p>
+  <p>12. 條件是 $1-\left(\frac56\right)^n\ge0.9$，即 $\left(\frac56\right)^n\le0.1$。兩邊取對數，因 $\log\frac56\lt0$ 要變號：$n\log\frac65\ge1$。而 $\log\frac65=2\log2+\log3-1\approx0.0791$，所以 $n\ge\dfrac{1}{0.0791}\approx12.6$，最小 $n=13$。<br>
+  <strong>檢查</strong>：$\left(\frac56\right)^{12}\approx0.112\gt0.1$，$\left(\frac56\right)^{13}\approx0.093\le0.1$ ✓。</p>
+  <p>13. 五戰三勝等價於補打 5 局後甲至少贏 3 局，$X\sim B\!\left(5,\frac23\right)$：
+  $$P(X\ge3)=C^5_3\left(\tfrac23\right)^3\left(\tfrac13\right)^2+C^5_4\left(\tfrac23\right)^4\tfrac13+\left(\tfrac23\right)^5=\frac{80+80+32}{243}=\frac{192}{243}=\frac{64}{81}.$$</p>
+  <p>14. $P(X=1)=n\left(\frac12\right)^n$，$P(X=2)=C^n_2\left(\frac12\right)^n$。相等得 $n=\dfrac{n(n-1)}{2}$，當 $n\ge1$ 時兩邊同除以 $n$，得 $1=\dfrac{n-1}{2}$，所以 $n=3$。</p>
+  <p>15. $E(X)=3.5$；$\sigma_X=\sqrt{5\times0.7\times0.3}=\sqrt{1.05}\approx1.02$。$(n+1)p=6\times0.7=4.2$，不是整數，最可能進 $4$ 球（$P(4)\approx0.360$，比 $P(3)\approx0.309$、$P(5)\approx0.168$ 都大）。</p>
+  <p>16. 由 $q^n=\frac1{16}$ 與 $np=2$。逐一檢查：$n=2$ 時 $p=1$，$q=0$，$q^2=0\ne\frac1{16}$，不合；$n=3$ 時 $p=\frac23$，$q^3=\frac1{27}\ne\frac1{16}$，不合；$n=4$ 時 $p=\frac12$，$q^4=\frac1{16}$ ✓。$n\ge5$ 時 $q=1-\frac2n$，$q^n=\left(1-\frac2n\right)^n$ 數值上為 $0.0778$（$n=5$）、$0.0878$（$n=6$）、$0.1001$（$n=8$），都大於 $\frac1{16}$，且隨 $n$ 增加，所以沒有其他解。答：$n=4$，$p=\frac12$。</p>
+  <p>17. 七戰四勝等價於補打 7 局後甲至少贏 4 局，$X\sim B\!\left(7,\frac12\right)$：$P(X\ge4)=\dfrac{C^7_4+C^7_5+C^7_6+C^7_7}{2^7}=\dfrac{35+21+7+1}{128}=\dfrac{64}{128}=\dfrac12$。<br>
+  <strong>檢查（對稱性）</strong>：每局機會均等，甲贏與乙贏的機率應相等，二者相加為 $1$，各為 $\frac12$ ✓。</p>
+  <p>18. $P(\text{至少 1 件不良})=1-0.98^{20}\approx1-0.66761=0.33239\approx0.332$。</p>
+  <p>19. $P(X=2)=C^{12}_2p^2q^{10}$，$P(X=3)=C^{12}_3p^3q^9$。相等並約去 $C^{12}_2p^2q^9$：$q^{1}=\dfrac{C^{12}_3}{C^{12}_2}\,p$。因 $\dfrac{C^{12}_3}{C^{12}_2}=\dfrac{220}{66}=\dfrac{10}{3}$，所以 $1-p=\dfrac{10}{3}p$，$13p=3$，$p=\dfrac{3}{13}$。<br>
+  <strong>檢查</strong>：$\dfrac{P(X=3)}{P(X=2)}=\dfrac{10p}{3q}=\dfrac{10\cdot\frac{3}{13}}{3\cdot\frac{10}{13}}=1$ ✓。</p>
+  <p>20. 由二項式定理，$(q+p)^n=\sum_{k=0}^nC^n_kp^kq^{n-k}=1$，$(q-p)^n=\sum_{k=0}^nC^n_k(-p)^kq^{n-k}=\sum_{k=0}^n(-1)^kC^n_kp^kq^{n-k}$。相加時奇數 $k$ 的項抵消、偶數 $k$ 的項加倍：$1+(q-p)^n=2\sum_{k\text{ 偶}}C^n_kp^kq^{n-k}=2P(X\text{ 為偶數})$。所以 $P(X\text{ 為偶數})=\dfrac{1+(q-p)^n}{2}$。<br>
+  代入 $p=\frac13$、$q=\frac23$，$q-p=\frac13$：$\dfrac{1+(1/3)^{10}}{2}=\dfrac{29525}{59049}\approx0.50001$。</p>
+  <p>21. (1) 期望得分 $10\cdot\frac14-a\cdot\frac34=0$，得 $a=\dfrac{10}{3}$。<br>
+  (2) 答對題數 $X\sim B\!\left(20,\frac14\right)$，得分 $S=10X-\dfrac{10}{3}(20-X)=\dfrac{40}{3}X-\dfrac{200}{3}$。$\operatorname{Var}(X)=20\cdot\frac14\cdot\frac34=\frac{15}{4}$，所以 $\sigma_S=\dfrac{40}{3}\sqrt{\dfrac{15}{4}}=\dfrac{20\sqrt{15}}{3}\approx25.8$ 分。</p>
+  <p>22. <strong>證明</strong>：$P(Y=k)=P(X=n-k)=C^n_{n-k}p^{n-k}q^{k}=C^n_kq^kp^{n-k}$（因 $C^n_{n-k}=C^n_k$），恰是 $B(n,q)$ 的機率質量函數（成功機率 $q$，成功次數 $k$）。<br>
+  <strong>說明變異數相等</strong>：$\operatorname{Var}(Y)=nq(1-q)=nqp=\operatorname{Var}(X)$。直觀上，把「成功」與「失敗」對調只是換個名稱，波動程度不變；代數上，$\operatorname{Var}(n-X)=(-1)^2\operatorname{Var}(X)=\operatorname{Var}(X)$，兩種說法一致。</p>
+  <p>23. <strong>證明</strong>：由 $\dfrac{C^n_k}{k+1}=\dfrac{C^{n+1}_{k+1}}{n+1}$（直接由階乘公式），
+  $$E\!\left(\frac1{X+1}\right)=\sum_{k=0}^n\frac{C^n_kp^kq^{n-k}}{k+1}=\frac{1}{(n+1)p}\sum_{k=0}^nC^{n+1}_{k+1}p^{k+1}q^{n-k}.$$
+  令 $j=k+1$，因 $n-k=(n+1)-j$，和式變成 $\sum_{j=1}^{n+1}C^{n+1}_jp^jq^{(n+1)-j}=(p+q)^{n+1}-q^{n+1}=1-q^{n+1}$。所以 $E\!\left(\dfrac{1}{X+1}\right)=\dfrac{1-q^{n+1}}{(n+1)p}$。<br>
+  <strong>驗證</strong>：$n=1$、$p=\frac12$ 時，$X$ 取 $0,1$ 的機率各為 $\frac12$，直接算 $\frac12\cdot1+\frac12\cdot\frac12=\frac34$；公式給 $\dfrac{1-(1/2)^2}{2\cdot\frac12}=\dfrac34$ ✓。</p>
 </div></details>
 
-<h2>九、重點整理</h2>
+<h2>九、題型整理</h2>
+<p>遇到題目時，先找出「題目的問法」與「判斷線索」，再對照下表選用步驟。表中的例題編號對應本講義正文。</p>
+<table>
+  <tr><th>題型</th><td>判斷線索（題目怎麼說）</td><td>步驟</td><td>對應例題</td></tr>
+  <tr><th>判斷能否用二項分布</th><td>「重複做 $n$ 次」「每次只有兩種結果」「機率固定」「互不影響」</td><td>逐一檢查三條件；有一條不成立就改用超幾何或幾何</td><td>例題 3；表 5-1</td></tr>
+  <tr><th>恰好 $k$ 次</th><td>「恰好」「剛好」「正好」「恰有」</td><td>套 $C^n_kp^kq^{n-k}$</td><td>例題 5、6(1)、8、15</td></tr>
+  <tr><th>至少或至多</th><td>「至少」「不少於」「至多」「不超過」</td><td>分情形相加，或用餘事件（如 $1-P(X=0)$）</td><td>例題 7、21、23</td></tr>
+  <tr><th>至少一次</th><td>「至少出現一次」「只要有一次就」</td><td>用 $1-q^n$（餘事件：一次都沒有）；解 $n$ 時取對數，注意變號</td><td>例題 6(2)、9</td></tr>
+  <tr><th>指定順序或位置</th><td>「前 2 次」「依序」「第幾次」</td><td>只看一條路徑，不乘 $C^n_k$</td><td>例題 10</td></tr>
+  <tr><th>由機率反求 $p$ 或 $n$</th><td>給出 $P(X=k)$、$E(X)$、$\operatorname{Var}(X)$ 或兩機率相等</td><td>列方程；$E$ 與 $\operatorname{Var}$ 相除可消去 $n$；兩機率相等用比值</td><td>例題 2、8、13、14、18</td></tr>
+  <tr><th>最可能值</th><td>「最可能」「眾數」「機率最大」「最常見」</td><td>算 $(n+1)p$：非整數取整數部分；整數 $m$ 則 $m-1$ 與 $m$ 並列；必要時用比值檢查</td><td>例題 11、12、13、14、15、16</td></tr>
+  <tr><th>期望值與標準差</th><td>「平均」「期望」「典型誤差」「標準差」</td><td>$np$ 與 $\sqrt{npq}$；注意最後是否要開根號</td><td>例題 17、20</td></tr>
+  <tr><th>得分或獎金是線性式</th><td>「答對得…分，答錯扣…分」「每次獎金…」</td><td>寫成 $aX+b$；用 $E(aX+b)$，$\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)$</td><td>例題 4、19</td></tr>
+  <tr><th>多局制比賽</th><td>「先贏 $m$ 局」「三戰兩勝」「五戰三勝」</td><td>補成固定局數 $N$，再用 $P(X\ge m)$；注意「補打」不影響誰先贏</td><td>例題 22、23</td></tr>
+  <tr><th>不放回或等待第一次成功</th><td>「取後不放回」「直到出現」</td><td>不是二項分布；分別用超幾何（延伸）或幾何（延伸）</td><td>第六節</td></tr>
+</table>
+
+<div class="box def">
+  <span class="label">🙋 常見疑問</span>
+  <p><strong>Q1：$C^n_k$ 和 $p^kq^{n-k}$ 為什麼要相乘？</strong><br>
+  A：$C^n_k$ 只數「有幾條路徑」，$p^kq^{n-k}$ 是「每一條路徑的機率」。總機率是「路徑數 × 每條路徑的機率」。例如一件事有 3 條路徑，每條路徑的機率都是 $0.1$，總機率就是 $3\times0.1=0.3$。</p>
+  <p><strong>Q2：期望值 $np$ 是不是代表「一定會成功 $np$ 次」？</strong><br>
+  A：不是。$np$ 是長期平均，不是保證的結果。例如 $n=5$、$p=0.5$ 時 $np=2.5$，但 $X$ 只能取整數 $0,1,\dots,5$，不可能恰好等於 $2.5$。</p>
+  <p><strong>Q3：二項分布的圖形為什麼是一根一根的柱子，不是平滑曲線？</strong><br>
+  A：因為 $X$ 只取 $0,1,\dots,n$ 這些整數，屬於離散型隨機變數。只有 $n$ 很大時，柱子的頂端連起來才近似平滑的鐘形曲線（見第六節）。</p>
+  <p><strong>Q4：$p$ 與 $q$ 可以對調嗎？</strong><br>
+  A：可以，但次數也要跟著對調。把「成功」與「失敗」互換後，$X\sim B(n,p)$ 的失敗次數 $n-X$ 服從 $B(n,q)$（課後習題 22）。</p>
+  <p><strong>Q5：變異數為什麼是 $npq$，而不是只看 $np$？</strong><br>
+  A：變異數衡量結果的波動。$p$ 很小或很大時，結果幾乎固定（例如幾乎每次都失敗），波動就小；$p=\frac12$ 時最不確定，波動最大。$npq$ 同時反映這兩件事，比 $np$ 更能描述分散程度。</p>
+</div>
+
+<h2>十、重點整理</h2>
 <div class="box tip">
   <span class="label">📋 公式表</span>
   <table>
@@ -441,15 +1117,15 @@
     <tr><td>白努利（$p$）</td><td>$P(1)=p,\ P(0)=q$</td><td>$p$</td><td>$pq$</td></tr>
     <tr><td>二項 $B(n,p)$</td><td>$C^n_kp^kq^{n-k}$</td><td>$np$</td><td>$npq$</td></tr>
     <tr><td>超幾何（延伸）</td><td>$\frac{C^M_kC^{N-M}_{n-k}}{C^N_n}$</td><td>$n\frac MN$</td><td>$npq\frac{N-n}{N-1}$</td></tr>
-    <tr><td>幾何（延伸）</td><td>$q^{k-1}p$</td><td>$\frac1p$</td><td>—</td></tr>
+    <tr><td>幾何（延伸）</td><td>$q^{k-1}p$</td><td>$\frac1p$</td><td>—（本課只推導期望值）</td></tr>
   </table>
   <ul>
     <li>使用二項分布前先檢查：<strong>$n$ 固定、$p$ 固定、各次獨立</strong>。</li>
-    <li>「至少一次」用餘事件 $1-q^n$；解 $n$ 時取對數，注意變號。</li>
-    <li>最可能值：看 $(n+1)p$——非整數取整數部分；是整數 $m$ 則 $m-1$、$m$ 並列。</li>
-    <li>得分、獎金是 $X$ 的一次式時，用 $E(aX+b)$、$\operatorname{Var}(aX+b)$ 處理。</li>
+    <li>「恰好 $k$ 次」乘上 $C^n_k$；指定順序時不乘。「至少一次」用餘事件 $1-q^n$；解 $n$ 時取對數，注意變號。</li>
+    <li>最可能值：看 $(n+1)p$——非整數取整數部分；是整數 $m$ 則 $m-1$、$m$ 並列。它通常不等於期望值 $np$。</li>
+    <li>得分、獎金是 $X$ 的一次式時，用 $E(aX+b)$ 與 $\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)$ 處理。</li>
   </ul>
-  <p>機率與統計的部分到這裡告一段落。下一課換到代數與幾何的交會：把複數 $a+bi$ 畫成平面上的點，用「長度與角度」（極式）來看乘法，你會發現<strong>乘上一個複數就是旋轉加伸縮</strong>——這就是<strong>複數與複數平面</strong>。</p>
+  <p>本課之後，機率與統計的下一站是第 3 課〈常態分布與信賴區間〉：它會把本課圖 5 的「鐘形」推廣成連續的常態分布，並用它估計比例的誤差範圍（信賴區間）。第 4 課〈複數與複數平面〉則換到代數與幾何的交會：把複數 $a+bi$ 畫成平面上的點，用長度與角度來看乘法，你會發現<strong>乘上一個複數就是旋轉加伸縮</strong>。</p>
 </div>
 
 <footer class="lesson">
@@ -459,3 +1135,4 @@
 </div>
 </body>
 </html>
+
