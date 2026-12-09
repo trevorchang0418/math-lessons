@@ -21,6 +21,22 @@
         ],
         throwOnError: false
       });
+      markWideInlineMath();
     }
+  });
+  // 窄螢幕上，比欄寬還寬的行內數學式改在自己的框裡橫向捲動，不把整頁撐寬
+  function markWideInlineMath() {
+    var cw = document.documentElement.clientWidth;
+    document.querySelectorAll('.katex').forEach(function (k) {
+      if (k.closest('.katex-display')) return;
+      k.classList.remove('katex-wide');
+      var r = k.getBoundingClientRect();
+      if (r.right > cw && r.width > cw * 0.5) k.classList.add('katex-wide');
+    });
+  }
+  var resizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(markWideInlineMath, 150);
   });
 })();
