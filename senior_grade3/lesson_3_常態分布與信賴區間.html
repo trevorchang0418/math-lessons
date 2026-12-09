@@ -1,8 +1,1255 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>高中三年級（數甲）｜第 3 課 常態分布與信賴區間</title><link rel="stylesheet" href="../assets/style.css"></head>
-<body><div class="page">
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中三年級（數甲）｜第 3 課 常態分布與信賴區間</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
 <nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">高中三年級（數甲）</a> › 第 3 課</nav>
-<header class="lesson"><div class="tag">高中三年級（數甲）・第 3 課</div><h1>常態分布與信賴區間</h1></header>
-<div class="box tip"><span class="label">✏️ 撰寫中</span>這一課還在撰寫中，完成後會直接更新在這裡。<a href="index.html">回到高中三年級（數甲）目錄</a></div>
-</div></body></html>
+
+<header class="lesson">
+  <div class="tag">高中三年級（數甲）・第 3 課</div>
+  <h1>常態分布與信賴區間</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>理解<strong>連續型隨機變數</strong>與<strong>機率密度函數</strong>的意義：機率是曲線下方的面積，單一點的機率為 $0$。</li>
+    <li>認識<strong>常態分布</strong> $N(\mu,\sigma^2)$ 的圖形與性質，知道 $\mu$ 決定中心位置、$\sigma$ 決定寬窄。</li>
+    <li>會做<strong>標準化</strong> $Z=\dfrac{X-\mu}{\sigma}$，並能查標準常態分布表求機率，也能由機率反查分界點。</li>
+    <li>記住 <strong>68-95-99.7 經驗法則</strong>，能用它快速估計機率，並知道它只適用於對稱的 $\mu\pm k\sigma$ 區間。</li>
+    <li>理解<strong>二項分布的常態近似</strong>（含連續修正）與<strong>樣本平均數的分布</strong>（$E(\bar X)=\mu$、$\sigma_{\bar X}=\sigma/\sqrt n$）。</li>
+    <li>能計算母體標準差已知時的 <strong>95%、99% 信賴區間</strong>，說明它的正確意義（不是「母體平均有 $95\%$ 機率落在區間裡」），並分析樣本數與誤差的關係。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <ul>
+    <li><strong>第 1 課「隨機變數與期望值」</strong>：$E(aX+b)=aE(X)+b$、$\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)$；標準差 $\sigma=\sqrt{\operatorname{Var}(X)}$；獨立隨機變數的和，變異數可以相加。</li>
+    <li><strong>第 2 課「二項分布」</strong>：$X\sim B(n,p)$ 時 $E(X)=np$、$\operatorname{Var}(X)=npq$（$q=1-p$），並會畫 $B(n,p)$ 的長條圖。本課第五節會把它的長條圖變成鐘形曲線。</li>
+    <li><strong>高二「指數與指數函數」</strong>與<strong>高一「數據分析」</strong>：指數律；平均數與標準差的計算。常態分布公式中的 $e$ 與 $\pi$ 只需要認得，代入即可。</li>
+    <li><strong>本課不用積分</strong>：面積的精確計算要到第 10 課〈積分〉才會學。本課所有機率都靠「標準化」與「查表」，以及曲線的對稱性得到。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 這一課在學什麼、為什麼要學</span>
+  <p>假設一份民調報導說：「某候選人支持率 $52\%$，誤差範圍 $\pm 3\%$。」這句話是什麼意思？如果另一家用 $4000$ 人做民調，誤差範圍為什麼會縮成 $\pm 1.5\%$？報導裡的「誤差範圍」其實就是本課的主角——<strong>信賴區間</strong>（confidence interval）。它告訴我們：用樣本估計母體時，估計值大約有多準。</p>
+  <p>要理解信賴區間，我們需要先認識它的地基：<strong>常態分布</strong>（normal distribution）。第 2 課我們畫過 $B(10,0.3)$ 的長條圖；當試驗次數增加時，長條的輪廓會變成一個對稱的鐘形。身高、考試成績、工廠螺絲的長度、測量誤差，大多也呈現這種形狀。這一課我們要學會：如何用鐘形曲線算機率、如何從一個樣本平均數推論母體平均數，以及如何正確解讀「95%」這個數字。</p>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、連續型隨機變數與機率密度函數</h2>
+<p>第 1、2 課的隨機變數只取「一個一個」的值：骰子的點數是 $1,2,\dots,6$，二項分布是 $0,1,\dots,n$。但很多量可以取任何實數值，例如<strong>身高</strong>、<strong>等車的時間</strong>、<strong>燈泡的壽命</strong>。這類變數叫做<strong>連續型隨機變數</strong>（continuous random variable）。</p>
+<p>連續型變數會遇到一個新問題：「身高恰好是 $170$ 公分」的機率是多少？如果要求精確到 $170.000\cdots\text{ cm}$，這樣的人幾乎找不到，單一點的機率趨近於 $0$。因此我們不問「恰好等於某值」的機率，而問「落在某個區間」的機率。做法是用一條曲線來描述機率的分布：<strong>機率等於曲線在該區間上方與 $x$ 軸之間的面積</strong>。</p>
+
+<div class="box tip">
+  <span class="label">💡 直觀：像一堆沙子</span>
+  <p>想像在水平的地面上堆沙子。曲線 $y=f(x)$ 的高度就是「沙子在這裡堆得有多厚」，全部沙子的總量代表機率 $1$。想知道 $X$ 落在某個區間的機率，就是看這段區間上的沙子有多少，也就是曲線與 $x$ 軸之間的面積。</p>
+</div>
+
+<div class="box def">
+  <span class="label">定義　連續型隨機變數與機率密度函數</span>
+  <p>若存在函數 $f(x)$，使得對任意 $a \le b$，
+  $$P(a \le X \le b)=\text{曲線 } y=f(x) \text{ 在 } x=a \text{ 到 } x=b \text{ 之間與 } x \text{ 軸所圍的面積},$$
+  則稱 $X$ 為<strong>連續型隨機變數</strong>，$f(x)$ 稱為 $X$ 的<strong>機率密度函數</strong>（probability density function，簡稱 PDF）。</p>
+  <ul>
+    <li>$f(x) \ge 0$，曲線不會在 $x$ 軸下方。</li>
+    <li>整條曲線與 $x$ 軸所圍的總面積為 $1$，因為 $X$ 一定會落在某個實數上。</li>
+    <li><strong>$f(x)$ 不是機率！</strong>$f(x)$ 可以大於 $1$，真正代表機率的是面積。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 為什麼 $P(X=a)=0$？</span>
+  <p>考慮 $P(a \le X \le a+h)$，它是曲線在寬度 $h$ 的一小段下方的面積。若 $f$ 在這一小段附近都不超過某個有限的值 $M$，則面積不超過 $M\cdot h$。令 $h$ 愈來愈小，面積就趨近於 $0$，所以 $P(X=a)=0$。</p>
+  <p>這個結論有一個很實用的推論：$P(a \lt X \lt b)=P(a \le X \le b)=P(a \le X \lt b)$。對連續型變數，<strong>端點是否包含都不影響機率</strong>。</p>
+</div>
+
+<figure>
+<svg width="560" height="320" viewBox="0 0 560 320" role="img" aria-label="密度函數 f(x)=x/2，定義域 0 到 2，曲線與 x 軸圍成直角三角形面積為 1；x 從 0 到 1 的部分陰影，面積為四分之一">
+  <polygon points="60,270 260,270 260,170" fill="#cfe3f5" stroke="none"/>
+  <line x1="40" y1="270" x2="520" y2="270" stroke="#1f2933" stroke-width="1.8"/>
+  <line x1="60" y1="300" x2="60" y2="40" stroke="#1f2933" stroke-width="1.8"/>
+  <polyline points="60,270 460,70" fill="none" stroke="#2f5d8a" stroke-width="2.6"/>
+  <line x1="260" y1="270" x2="260" y2="170" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <line x1="460" y1="270" x2="460" y2="70" stroke="#9aa5b1" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <line x1="56" y1="170" x2="64" y2="170" stroke="#1f2933" stroke-width="1.2"/>
+  <line x1="56" y1="70" x2="64" y2="70" stroke="#1f2933" stroke-width="1.2"/>
+  <line x1="260" y1="266" x2="260" y2="274" stroke="#1f2933" stroke-width="1.2"/>
+  <line x1="460" y1="266" x2="460" y2="274" stroke="#1f2933" stroke-width="1.2"/>
+  <text x="50" y="274" font-size="12" text-anchor="end" fill="#5f6b7a">0</text>
+  <text x="50" y="174" font-size="12" text-anchor="end" fill="#5f6b7a">0.5</text>
+  <text x="50" y="74" font-size="12" text-anchor="end" fill="#5f6b7a">1</text>
+  <text x="260" y="288" font-size="12" text-anchor="middle" fill="#5f6b7a">1</text>
+  <text x="460" y="288" font-size="12" text-anchor="middle" fill="#5f6b7a">2</text>
+  <text x="524" y="274" font-size="15" text-anchor="start" fill="#1f2933">x</text>
+  <text x="66" y="50" font-size="15" text-anchor="start" fill="#1f2933">f(x)</text>
+  <text x="330" y="120" font-size="13" font-weight="700" text-anchor="start" fill="#2f5d8a">f(x)=x/2</text>
+  <text x="150" y="312" font-size="13" font-weight="600" text-anchor="start" fill="#1f2933">陰影面積 P(X≤1)=1/4</text>
+</svg>
+<figcaption>圖 1　密度函數 $f(x)=\dfrac{x}{2}$（$0 \le x \le 2$）。曲線與 $x$ 軸圍成的三角形面積為 $1$；$0 \le x \le 1$ 的陰影部分面積為 $\dfrac14$，就是 $P(X \le 1)$。</figcaption>
+</figure>
+
+<p>圖 1 的曲線 $y=\dfrac{x}{2}$ 從 $(0,0)$ 上升到 $(2,1)$。它與 $x$ 軸、直線 $x=2$ 圍成一個直角三角形，底是 $2$、高是 $1$，所以總面積是 $\dfrac12\cdot 2\cdot 1=1$。機率的計算就是在這個三角形裡切出一塊面積。</p>
+
+<table>
+  <tr><th>比較項目</th><th>離散型（第 1、2 課）</th><th>連續型（本課）</th></tr>
+  <tr><td>取值</td><td>一個一個的值（如 $0,1,\dots,n$）</td><td>某個區間內的任意實數</td></tr>
+  <tr><td>描述工具</td><td>機率 $P(X=x_i)$ 的長條</td><td>機率密度函數 $f(x)$ 的曲線</td></tr>
+  <tr><td>單點機率</td><td>可以大於 $0$</td><td>一律為 $0$</td></tr>
+  <tr><td>區間機率的算法</td><td>把區間內長條的高度加起來</td><td>算曲線下方的面積</td></tr>
+  <tr><td>總和</td><td>所有機率相加為 $1$</td><td>曲線下總面積為 $1$</td></tr>
+</table>
+
+<div class="box ex">
+  <span class="label">例題 1（基本：由面積求機率）</span>
+  <p>設連續型隨機變數 $X$ 的密度函數為 $f(x)=\dfrac{x}{2}$（$0 \le x \le 2$），在區間外 $f(x)=0$。(1) 驗證總面積為 $1$。(2) 求 $P(X \le 1)$。(3) 求 $P(1 \le X \le 2)$。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：先畫出圖形。曲線是一條過原點的直線，在 $x=2$ 時高度為 $1$，所以三角形面積容易算。</p>
+    <p>(1) 三角形的底為 $2$、高為 $1$，面積 $\dfrac12\cdot 2\cdot 1=1$，合法。</p>
+    <p>(2) $P(X \le 1)$ 對應 $0 \le x \le 1$ 的部分，是一個底為 $1$、高為 $f(1)=\dfrac12$ 的三角形，面積 $\dfrac12\cdot 1\cdot \dfrac12=\dfrac14$。</p>
+    <p>(3) 方法一：用總面積減去：$P(1 \le X \le 2)=1-\dfrac14=\dfrac34$。方法二：這一塊是梯形，上底 $f(1)=\dfrac12$、下底 $f(2)=1$、寬 $1$，面積 $\dfrac{\frac12+1}{2}\cdot 1=\dfrac34$。</p>
+    <p><strong>檢查</strong>：$\dfrac14+\dfrac34=1$，與總面積相符。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（逆向：由機率反求分界點）</span>
+  <p>承例題 1，求常數 $k$（$0 \le k \le 2$），使 $P(X \le k)=\dfrac12$。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：機率 $\dfrac12$ 表示從 $0$ 到 $k$ 的面積恰為總面積的一半。把 $k$ 當作未知數，寫出面積的式子，再解方程式。</p>
+    <p>當 $0 \le k \le 2$ 時，$P(X \le k)$ 是底為 $k$、高為 $f(k)=\dfrac k2$ 的三角形面積：
+    $$P(X \le k)=\frac12\cdot k\cdot\frac{k}{2}=\frac{k^2}{4}.$$
+    令 $\dfrac{k^2}{4}=\dfrac12$，得 $k^2=2$，因為 $k \ge 0$，所以 $k=\sqrt2$。</p>
+    <p><strong>檢查</strong>：$\sqrt2\approx1.414$ 落在 $[0,2]$ 內，且 $\dfrac{(\sqrt2)^2}{4}=\dfrac12$。因此 $\sqrt2$ 是這個分布的<strong>中位數</strong>（median）：$X$ 有一半的機率小於它。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（應用：等車時間）</span>
+  <p>某公車站每 $10$ 分鐘來一班車。假設乘客到站後，還要等待的時間 $X$（分鐘）在 $0$ 到 $10$ 之間每一段等長的區間都同樣可能，其機率密度為 $f(x)=\dfrac{1}{10}$（$0 \le x \le 10$）。求 (1) 等待超過 $6$ 分鐘的機率；(2) 等待不超過 $3$ 分鐘的機率。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：$f(x)$ 是一條水平線，與 $x$ 軸在 $[0,10]$ 之間圍成一個矩形，寬 $10$、高 $\dfrac1{10}$，面積 $1$，合法。矩形的一段面積 $=$ 段寬 $\times \dfrac1{10}$。</p>
+    <p>(1) $P(X \gt 6)$ 對應 $[6,10]$，寬 $4$，面積 $4\times\dfrac1{10}=0.4$。</p>
+    <p>(2) $P(X \le 3)$ 對應 $[0,3]$，寬 $3$，面積 $3\times\dfrac1{10}=0.3$。</p>
+    <p><strong>檢查</strong>：$[0,3]$、$[3,6]$、$[6,10]$ 三段的機率分別是 $0.3$、$0.3$、$0.4$，加起來正好是 $1$。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（易錯：密度大於 1 與單一點的機率）</span>
+  <p>設 $X$ 的密度為 $f(x)=2$（$0 \le x \le \dfrac12$），其他地方 $f(x)=0$。(1) 檢查 $f$ 是否合法。(2) 有人說：「$f(0.25)=2$，所以 $P(X=0.25)=2$。」對嗎？(3) 求 $P(X=0.25)$ 與 $P(0.2 \le X \le 0.3)$。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：區分「密度的高度」與「機率（面積）」。密度可以超過 $1$，但面積一定不超過 $1$。</p>
+    <p>(1) 曲線是寬 $\dfrac12$、高 $2$ 的矩形，面積 $\dfrac12\cdot 2=1$，合法。$f(x)=2 \gt 1$ 完全沒有問題。</p>
+    <p>(2) 錯誤。$f(0.25)=2$ 只是密度在該點的高度；單點的機率是寬度為 $0$ 的面積，因此為 $0$。</p>
+    <p>(3) $P(X=0.25)=0$。$P(0.2 \le X \le 0.3)$ 的區間寬 $0.1$，面積 $2\times0.1=0.2$。</p>
+    <p><strong>檢查</strong>：$P(0 \le X \le \dfrac12)=2\times\dfrac12=1$，與總面積一致。</p>
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ol>
+    <li><strong>把密度當成機率</strong>：看到 $f(x)=2$ 就寫成機率是 $2$。<br>
+    <em>為什麼錯：</em>機率一定在 $0$ 到 $1$ 之間，真正的機率是面積。<br>
+    <em>正確做法：</em>先畫圖，再算區間下的面積。</li>
+    <li><strong>以為單點的機率不是 $0$</strong>：寫成 $P(X=a)=f(a)$。<br>
+    <em>為什麼錯：</em>單點的寬度為 $0$，面積為 $0$。<br>
+    <em>正確寫法：</em>因為 $P(X=a)=0$，所以 $P(X \lt a)=P(X \le a)$。</li>
+    <li><strong>忘記密度在區間外為 $0$</strong>：算面積時把區間外的部分也算進去。<br>
+    <em>避免方法：</em>先寫出定義域，再畫圖。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>連續型隨機變數的機率由<strong>面積</strong>決定：$P(a \le X \le b)$ 是曲線下方從 $a$ 到 $b$ 的面積。</li>
+    <li>機率密度函數須滿足 $f(x) \ge 0$，且總面積為 $1$；$f(x)$ 本身不是機率，可以大於 $1$。</li>
+    <li>單點的機率為 $0$，所以區間的端點是否包含無關緊要。</li>
+    <li>均勻分布的機率就是「區間長度 $\times$ 密度」，常用來檢驗你對面積的直觀。</li>
+  </ol>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、常態分布 $N(\mu,\sigma^2)$ 的圖形與性質</h2>
+<p>為什麼自然界與人類的測量常常呈現鐘形？想像一個班級的身高：遺傳、飲食、睡眠、運動等許多因素共同影響每個人，而且每個因素只會稍微加減一點。把許多小的隨機因素加在一起，結果大多集中在平均值附近，偏離越遠的人越少，而且左右大致對稱。這種「許多小隨機因素合成」的現象，正是常態分布最常見的來源。第 2 課延伸中已經看到，$B(n,p)$ 的長條圖在 $n$ 增大時會變成鐘形，這就是它的預告。</p>
+
+<div class="box def">
+  <span class="label">定義　常態分布（normal distribution）</span>
+  <p>設 $\mu$ 為實數、$\sigma \gt 0$。若連續型隨機變數 $X$ 的機率密度函數為
+  $$f(x)=\frac{1}{\sigma\sqrt{2\pi}}\,e^{-\frac{(x-\mu)^2}{2\sigma^2}},\qquad -\infty \lt x \lt \infty,$$
+  則稱 $X$ 服從參數為 $\mu,\sigma$ 的<strong>常態分布</strong>，記作 $X\sim N(\mu,\sigma^2)$。</p>
+  <ul>
+    <li>$\mu$ 稱為<strong>平均數</strong>，決定曲線的中心位置。</li>
+    <li>$\sigma$ 稱為<strong>標準差</strong>，決定曲線的寬窄；$\sigma^2$ 是變異數。注意記號 $N(\mu,\sigma^2)$ 第二個位置放的是 $\sigma^2$，不是 $\sigma$。</li>
+    <li>本課不需要用公式算面積，所有機率都靠標準化與查表得到。</li>
+  </ul>
+</div>
+
+<figure>
+<svg width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="常態分布 N(50, 10 平方) 的鐘形曲線。中心在 50，深色為 μ 加減 σ 之間，中色為 μ 加減 2σ 之間，淺色為 μ 加減 3σ 之間。橫軸刻度 20 到 80">
+  <polygon points="115,260 115,258 125,257 134,255 144,252 154,249 164,244 174,238 183,230 193,221 203,209 212,195 222,180 232,163 242,145 252,127 261,109 271,93 281,80 290,69 300,63 310,61 320,63 330,69 339,80 349,93 359,109 368,127 378,145 388,163 398,180 408,195 417,209 427,221 437,230 446,238 456,244 466,249 476,252 486,255 495,257 505,258 505,260" fill="#dce9f5" stroke="none"/>
+  <polygon points="180,260 180,233 186,227 193,221 200,213 206,205 212,195 219,185 226,174 232,163 238,151 245,139 252,127 258,115 264,104 271,93 278,84 284,76 290,69 297,64 304,62 310,61 316,62 323,64 330,69 336,76 342,84 349,93 356,104 362,115 368,127 375,139 382,151 388,163 394,174 401,185 408,195 414,205 420,213 427,221 434,227 440,233 440,260" fill="#a9c8e8" stroke="none"/>
+  <polygon points="245,260 245,139 248,133 252,127 255,121 258,115 261,109 264,104 268,99 271,93 274,89 278,84 281,80 284,76 287,72 290,69 294,67 297,64 300,63 304,62 307,61 310,61 313,61 316,62 320,63 323,64 326,67 330,69 333,72 336,76 339,80 342,84 346,89 349,93 352,99 356,104 359,109 362,115 365,121 368,127 372,133 375,139 375,260" fill="#5f8fbf" stroke="none"/>
+  <path d="M 50,260 L 56,260 L 63,260 L 70,260 L 76,260 L 82,260 L 89,259 L 96,259 L 102,259 L 108,258 L 115,258 L 122,257 L 128,256 L 134,255 L 141,253 L 148,251 L 154,249 L 160,246 L 167,242 L 174,238 L 180,233 L 186,227 L 193,221 L 200,213 L 206,205 L 212,195 L 219,185 L 226,174 L 232,163 L 238,151 L 245,139 L 252,127 L 258,115 L 264,104 L 271,93 L 278,84 L 284,76 L 290,69 L 297,64 L 304,62 L 310,61 L 316,62 L 323,64 L 330,69 L 336,76 L 342,84 L 349,93 L 356,104 L 362,115 L 368,127 L 375,139 L 382,151 L 388,163 L 394,174 L 401,185 L 408,195 L 414,205 L 420,213 L 427,221 L 434,227 L 440,233 L 446,238 L 453,242 L 460,246 L 466,249 L 472,251 L 479,253 L 486,255 L 492,256 L 498,257 L 505,258 L 512,258 L 518,259 L 524,259 L 531,259 L 538,260 L 544,260 L 550,260 L 557,260 L 564,260 L 570,260" fill="none" stroke="#1f2933" stroke-width="2"/>
+  <line x1="40" y1="260" x2="580" y2="260" stroke="#1f2933" stroke-width="1.6"/>
+  <line x1="310" y1="60" x2="310" y2="262" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <g stroke="#1f2933" stroke-width="1.2">
+    <line x1="115" y1="260" x2="115" y2="266"/><line x1="180" y1="260" x2="180" y2="266"/>
+    <line x1="245" y1="260" x2="245" y2="266"/><line x1="310" y1="260" x2="310" y2="266"/>
+    <line x1="375" y1="260" x2="375" y2="266"/><line x1="440" y1="260" x2="440" y2="266"/>
+    <line x1="505" y1="260" x2="505" y2="266"/>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#5f6b7a">
+    <text x="115" y="280">20</text><text x="180" y="280">30</text><text x="245" y="280">40</text>
+    <text x="310" y="280">50</text><text x="375" y="280">60</text><text x="440" y="280">70</text>
+    <text x="505" y="280">80</text>
+  </g>
+  <text x="318" y="54" font-size="13" font-weight="700" text-anchor="start" fill="#c0392b">μ=50</text>
+  <rect x="60" y="28" width="14" height="10" fill="#5f8fbf"/>
+  <text x="82" y="37" font-size="12" text-anchor="start" fill="#1f2933">深色：μ 加減 σ 之間，約 68%</text>
+  <rect x="60" y="46" width="14" height="10" fill="#a9c8e8"/>
+  <text x="82" y="55" font-size="12" text-anchor="start" fill="#1f2933">中色：μ 加減 2σ 之間，約 95%</text>
+  <rect x="60" y="64" width="14" height="10" fill="#dce9f5"/>
+  <text x="82" y="73" font-size="12" text-anchor="start" fill="#1f2933">淺色：μ 加減 3σ 之間，約 99.7%</text>
+  <text x="60" y="110" font-size="13" text-anchor="start" fill="#1f2933">N(50, 10²)：μ = 50，σ = 10</text>
+</svg>
+<figcaption>圖 2　$N(50,10^2)$ 的圖形。曲線以中心 $\mu=50$ 左右對稱，三層陰影分別對應 $\mu\pm\sigma$、$\mu\pm2\sigma$、$\mu\pm3\sigma$ 之間的區域。</figcaption>
+</figure>
+
+<div class="box thm">
+  <span class="label">性質　常態分布的基本性質</span>
+  <ol>
+    <li><strong>對稱</strong>：曲線關於直線 $x=\mu$ 對稱，因為公式只含 $(x-\mu)^2$。</li>
+    <li><strong>單峰</strong>：最高點在 $x=\mu$，峰頂高度為 $f(\mu)=\dfrac{1}{\sigma\sqrt{2\pi}}$。</li>
+    <li><strong>中心</strong>：平均數、中位數與眾數都是 $\mu$。</li>
+    <li><strong>寬窄</strong>：$\sigma$ 越大，曲線越扁平、越分散；$\sigma$ 越小，曲線越尖瘦。</li>
+    <li><strong>拐點</strong>：曲線在 $x=\mu\pm\sigma$ 處由凹轉凸（第 8 課學導數後可以證明）。</li>
+    <li><strong>線性變換</strong>：若 $X\sim N(\mu,\sigma^2)$，$a \ne 0$，則 $aX+b\sim N\!\left(a\mu+b,\ a^2\sigma^2\right)$。</li>
+  </ol>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　獨立常態變數的和仍是常態</span>
+  <p>若 $X\sim N(\mu_1,\sigma_1^2)$、$Y\sim N(\mu_2,\sigma_2^2)$ 且彼此獨立，則
+  $$X+Y\sim N\!\left(\mu_1+\mu_2,\ \sigma_1^2+\sigma_2^2\right).$$
+  平均數相加、變異數相加（第 1 課的性質），而和的形狀仍是常態。注意是<strong>變異數</strong>相加，標準差不能直接相加。例如 $X\sim N(60,9)$（$\sigma=3$）與 $Y\sim N(40,16)$（$\sigma=4$）獨立，則 $X+Y\sim N(100,25)$，標準差為 $\sqrt{9+16}=5$，而不是 $3+4=7$。於是 $P(X+Y \ge 110)=1-\Phi\!\left(\dfrac{110-100}{5}\right)=1-\Phi(2)=0.0228$。</p>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 推導：為什麼 $\sigma$ 決定寬窄？線性變換的平均與標準差從哪來？</span>
+  <p><strong>(1) 寬窄</strong>：若把 $\mu$ 固定，$\sigma$ 越大，公式中的 $\dfrac{(x-\mu)^2}{2\sigma^2}$ 越小，指數衰減越慢，曲線就越扁、越寬；同時前面的係數 $\dfrac{1}{\sigma\sqrt{2\pi}}$ 變小，峰頂變低。曲線下方總面積仍是 $1$，所以寬度增加、高度下降是必然的。</p>
+  <p><strong>(2) 線性變換</strong>：由第 1 課的性質，$E(aX+b)=aE(X)+b=a\mu+b$，$\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)=a^2\sigma^2$，所以標準差為 $|a|\sigma$。至於形狀仍是常態，可以用密度的變數變換直接驗證；本課先接受這個結果，並用它做標準化。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（基本：讀出參數並用對稱求機率）</span>
+  <p>設 $X\sim N(50,10^2)$。(1) 指出 $\mu$、$\sigma$ 與 $\operatorname{Var}(X)$。(2) 求 $P(X \le 50)$。(3) 求峰頂高度 $f(50)$，並說明它是不是機率。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：記號 $N(\mu,\sigma^2)$ 的第一個數是 $\mu$，第二個數是 $\sigma^2$；對稱性告訴我們 $\mu$ 兩側的機率各占一半。</p>
+    <p>(1) $\mu=50$，$\sigma^2=100$，所以 $\sigma=10$，$\operatorname{Var}(X)=100$。</p>
+    <p>(2) 曲線關於 $x=50$ 對稱，左半邊的面積為 $\dfrac12$，因此 $P(X \le 50)=\dfrac12$。</p>
+    <p>(3) $f(50)=\dfrac{1}{10\sqrt{2\pi}}\approx0.0399$。它是曲線的最高點高度，<strong>不是機率</strong>。$X$ 恰好等於 $50$ 的機率是 $0$。</p>
+    <p><strong>檢查</strong>：離中心 $10$ 的地方，密度應為 $f(60)=f(50)\cdot e^{-1/2}\approx0.0399\times0.6065\approx0.0242$，比峰頂低，符合圖形。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（逆向：由對稱關係反求 $\mu$）</span>
+  <p>設 $X\sim N(\mu,\,9)$（即 $\sigma=3$），已知 $P(X \ge 70)=P(X \le 50)$。求 $\mu$。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：$P(X \ge 70)$ 是右尾，$P(X \le 50)$ 是左尾。兩尾面積相等，表示 $70$ 與 $50$ 到中心的距離相同，因此中心在它們的中點。</p>
+    <p>由對稱性，$\mu$ 是 $50$ 與 $70$ 的中點：
+    $$\mu=\frac{50+70}{2}=60.$$</p>
+    <p><strong>檢查</strong>：$70-60=10$，$60-50=10$，兩者距離相等，符合對稱。注意本題不需要 $\sigma$ 的數值，$\sigma=3$ 只是讓分布完整。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（應用：比較寬窄不同的兩班成績）</span>
+  <p>甲班數學成績 $X\sim N(60,10^2)$，乙班 $Y\sim N(60,20^2)$。兩班平均都是 $60$ 分。(1) 哪一班的分數分散程度較大？(2) 兩班中，超過 $80$ 分的比例哪一班較高？（提示：下一節會學標準化，此處可先用查表結果 $\Phi(2)=0.9772$、$\Phi(1)=0.8413$。）</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：中心相同時，$\sigma$ 大的曲線較寬，高分端與低分端都會有較多人。要算「超過 $80$ 分」的比例，先把 $80$ 標準化，離平均的距離用 $\sigma$ 的倍數來表示。</p>
+    <p>(1) 乙班的 $\sigma=20$ 較大，分數較分散。</p>
+    <p>(2) 甲班：$\dfrac{80-60}{10}=2$，故 $P(X \gt 80)=P(Z \gt 2)=1-\Phi(2)=1-0.9772=0.0228$。乙班：$\dfrac{80-60}{20}=1$，故 $P(Y \gt 80)=P(Z \gt 1)=1-\Phi(1)=1-0.8413=0.1587$。</p>
+    <p><strong>結論</strong>：乙班超過 $80$ 分的比例約為 $15.87\%$，甲班約為 $2.28\%$，乙班明顯較高。</p>
+    <p><strong>檢查</strong>：兩班平均相同，但乙班分布較寬，高分端自然較厚，與直觀一致。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（易錯：參數是 $\sigma^2$，峰頂高度不是機率）</span>
+  <p>設 $X\sim N(50,25)$。(1) 有人說 $\sigma=25$，對嗎？(2) 有人說峰頂的高度 $f(50)$ 就是 $P(X=50)$，對嗎？</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：記號 $N(\mu,\sigma^2)$ 的第二個數字是<strong>變異數</strong>。另外，密度的高度與機率是兩回事。</p>
+    <p>(1) 錯。$N(50,25)$ 表示 $\sigma^2=25$，所以 $\sigma=5$。把 $25$ 當成 $\sigma$ 會讓曲線寬度算錯 $5$ 倍。</p>
+    <p>(2) 錯。$f(50)\approx\dfrac{1}{5\sqrt{2\pi}}\approx0.0798$ 是密度，不是機率。連續型變數取單一點的機率一律為 $0$，$P(X=50)=0$。</p>
+    <p><strong>檢查</strong>：機率的合理範圍是 $0$ 到 $1$，而 $f(50)\approx0.08$ 在這裡只是曲線的高度，兩者不應混為一談。</p>
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　$\sigma$ 如何改變機率</span>
+  <p>下表固定 $\mu=0$，比較三個標準差下 $P(-1 \le X \le 1)$ 的值。</p>
+  <table>
+    <tr><th>$\sigma$</th><th>標準化後的 $z$ 範圍</th><th>$P(-1 \le X \le 1)$</th></tr>
+    <tr><td>$0.5$</td><td>$-2 \le z \le 2$</td><td>$0.9545$</td></tr>
+    <tr><td>$1$</td><td>$-1 \le z \le 1$</td><td>$0.6827$</td></tr>
+    <tr><td>$2$</td><td>$-0.5 \le z \le 0.5$</td><td>$0.3829$</td></tr>
+  </table>
+  <p>$\sigma$ 越小，同樣寬度的區間在標準化後覆蓋的 $z$ 範圍越大，機率越高。$\mu$ 只改變中心的位置：只要 $\sigma$ 不變，$P(\mu-1 \le X \le \mu+1)$ 對任何 $\mu$ 都與上表相同。</p>
+  <p>高斯（Gauss）在研究測量誤差時大量使用這種鐘形曲線，因此常態分布也常被稱為高斯分布。</p>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ol>
+    <li><strong>把 $N(\mu,\sigma^2)$ 的 $\sigma^2$ 當成 $\sigma$</strong>：$N(50,25)$ 的標準差是 $5$，不是 $25$。<br>
+    <em>避免方法：</em>寫完參數後立刻寫出 $\sigma=\sqrt{\operatorname{Var}}$。</li>
+    <li><strong>把峰頂高度當成機率</strong>：$f(\mu)$ 是密度，可以大於 $1$（當 $\sigma$ 很小時）。</li>
+    <li><strong>誤以為 $\sigma$ 增加會讓曲線變高</strong>：$\sigma$ 增加使曲線變寬、變矮，總面積不變。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>常態分布 $N(\mu,\sigma^2)$ 的曲線是對稱的鐘形，中心在 $\mu$，寬窄由 $\sigma$ 決定。</li>
+    <li>平均數、中位數、眾數都是 $\mu$；由對稱性可以直接得到 $P(X \le \mu)=\dfrac12$。</li>
+    <li>線性變換 $aX+b$ 仍是常態，平均變為 $a\mu+b$，標準差變為 $|a|\sigma$。</li>
+    <li>密度的高度不是機率；常態分布的機率要靠面積，下一節起用標準化處理。</li>
+  </ol>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、標準化與標準常態分布表</h2>
+<p>假設數學平均 $60$ 分、標準差 $10$ 分，英文平均 $70$ 分、標準差 $5$ 分。數學考 $65$ 分，英文考 $75$ 分，哪一科相對較好？只看分數本身無法比較，因為兩科的尺度不同。我們需要一把共同的尺：<strong>離平均有幾個標準差</strong>。數學 $65$ 分離平均 $\dfrac{65-60}{10}=0.5$ 個標準差，英文 $75$ 分離平均 $\dfrac{75-70}{5}=1$ 個標準差，所以英文相對較好。這種把任何常態變數換成「離平均幾個標準差」的做法，就是<strong>標準化</strong>（standardization）。</p>
+
+<div class="box def">
+  <span class="label">定義　標準化與標準常態分布</span>
+  <p>若 $X\sim N(\mu,\sigma^2)$，令
+  $$Z=\frac{X-\mu}{\sigma}$$
+  稱為 $X$ 的<strong>標準化</strong>。$Z$ 服從 $N(0,1)$，稱為<strong>標準常態分布</strong>（standard normal distribution）。
+  記號 $\Phi(z)=P(Z \le z)$，稱為<strong>標準常態分布函數</strong>。</p>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 推導：為什麼標準化後是 $N(0,1)$？為什麼機率不會改變？</span>
+  <p><strong>(1) 平均與變異數</strong>：由第 1 課的線性性質，
+  $$E(Z)=\frac{E(X)-\mu}{\sigma}=\frac{\mu-\mu}{\sigma}=0,\qquad \operatorname{Var}(Z)=\frac{\operatorname{Var}(X)}{\sigma^2}=\frac{\sigma^2}{\sigma^2}=1.$$</p>
+  <p><strong>(2) 形狀</strong>：$Z=\dfrac{1}{\sigma}X-\dfrac{\mu}{\sigma}$ 是 $X$ 的線性變換，由上一節的性質 6，$Z$ 仍是常態，因此 $Z\sim N(0,1)$。</p>
+  <p><strong>(3) 機率不變</strong>：因為 $\sigma \gt 0$，同時減去 $\mu$ 再除以正數 $\sigma$ 不會改變不等號方向，所以事件 $\{a \le X \le b\}$ 與事件 $\left\{\dfrac{a-\mu}{\sigma} \le Z \le \dfrac{b-\mu}{\sigma}\right\}$ 完全相同：
+  $$P(a \le X \le b)=P\!\left(\frac{a-\mu}{\sigma} \le Z \le \frac{b-\mu}{\sigma}\right).$$
+  </p>
+</div>
+
+<p>標準常態分布的機率不必用積分算，而是由<strong>標準常態分布表</strong>查出。表 1 列出 $\Phi(z)$ 的數值，$z$ 取到小數第一位放在左欄，第二位放在上列。</p>
+
+<table>
+<tr><th>z</th><th>0.00</th><th>0.01</th><th>0.02</th><th>0.03</th><th>0.04</th><th>0.05</th><th>0.06</th><th>0.07</th><th>0.08</th><th>0.09</th></tr>
+<tr><th>0.0</th><td>0.5000</td><td>0.5040</td><td>0.5080</td><td>0.5120</td><td>0.5160</td><td>0.5199</td><td>0.5239</td><td>0.5279</td><td>0.5319</td><td>0.5359</td></tr>
+<tr><th>0.1</th><td>0.5398</td><td>0.5438</td><td>0.5478</td><td>0.5517</td><td>0.5557</td><td>0.5596</td><td>0.5636</td><td>0.5675</td><td>0.5714</td><td>0.5753</td></tr>
+<tr><th>0.2</th><td>0.5793</td><td>0.5832</td><td>0.5871</td><td>0.5910</td><td>0.5948</td><td>0.5987</td><td>0.6026</td><td>0.6064</td><td>0.6103</td><td>0.6141</td></tr>
+<tr><th>0.3</th><td>0.6179</td><td>0.6217</td><td>0.6255</td><td>0.6293</td><td>0.6331</td><td>0.6368</td><td>0.6406</td><td>0.6443</td><td>0.6480</td><td>0.6517</td></tr>
+<tr><th>0.4</th><td>0.6554</td><td>0.6591</td><td>0.6628</td><td>0.6664</td><td>0.6700</td><td>0.6736</td><td>0.6772</td><td>0.6808</td><td>0.6844</td><td>0.6879</td></tr>
+<tr><th>0.5</th><td>0.6915</td><td>0.6950</td><td>0.6985</td><td>0.7019</td><td>0.7054</td><td>0.7088</td><td>0.7123</td><td>0.7157</td><td>0.7190</td><td>0.7224</td></tr>
+<tr><th>0.6</th><td>0.7257</td><td>0.7291</td><td>0.7324</td><td>0.7357</td><td>0.7389</td><td>0.7422</td><td>0.7454</td><td>0.7486</td><td>0.7517</td><td>0.7549</td></tr>
+<tr><th>0.7</th><td>0.7580</td><td>0.7611</td><td>0.7642</td><td>0.7673</td><td>0.7704</td><td>0.7734</td><td>0.7764</td><td>0.7794</td><td>0.7823</td><td>0.7852</td></tr>
+<tr><th>0.8</th><td>0.7881</td><td>0.7910</td><td>0.7939</td><td>0.7967</td><td>0.7995</td><td>0.8023</td><td>0.8051</td><td>0.8078</td><td>0.8106</td><td>0.8133</td></tr>
+<tr><th>0.9</th><td>0.8159</td><td>0.8186</td><td>0.8212</td><td>0.8238</td><td>0.8264</td><td>0.8289</td><td>0.8315</td><td>0.8340</td><td>0.8365</td><td>0.8389</td></tr>
+<tr><th>1.0</th><td>0.8413</td><td>0.8438</td><td>0.8461</td><td>0.8485</td><td>0.8508</td><td>0.8531</td><td>0.8554</td><td>0.8577</td><td>0.8599</td><td>0.8621</td></tr>
+<tr><th>1.1</th><td>0.8643</td><td>0.8665</td><td>0.8686</td><td>0.8708</td><td>0.8729</td><td>0.8749</td><td>0.8770</td><td>0.8790</td><td>0.8810</td><td>0.8830</td></tr>
+<tr><th>1.2</th><td>0.8849</td><td>0.8869</td><td>0.8888</td><td>0.8907</td><td>0.8925</td><td>0.8944</td><td>0.8962</td><td>0.8980</td><td>0.8997</td><td>0.9015</td></tr>
+<tr><th>1.3</th><td>0.9032</td><td>0.9049</td><td>0.9066</td><td>0.9082</td><td>0.9099</td><td>0.9115</td><td>0.9131</td><td>0.9147</td><td>0.9162</td><td>0.9177</td></tr>
+<tr><th>1.4</th><td>0.9192</td><td>0.9207</td><td>0.9222</td><td>0.9236</td><td>0.9251</td><td>0.9265</td><td>0.9279</td><td>0.9292</td><td>0.9306</td><td>0.9319</td></tr>
+<tr><th>1.5</th><td>0.9332</td><td>0.9345</td><td>0.9357</td><td>0.9370</td><td>0.9382</td><td>0.9394</td><td>0.9406</td><td>0.9418</td><td>0.9429</td><td>0.9441</td></tr>
+<tr><th>1.6</th><td>0.9452</td><td>0.9463</td><td>0.9474</td><td>0.9484</td><td>0.9495</td><td>0.9505</td><td>0.9515</td><td>0.9525</td><td>0.9535</td><td>0.9545</td></tr>
+<tr><th>1.7</th><td>0.9554</td><td>0.9564</td><td>0.9573</td><td>0.9582</td><td>0.9591</td><td>0.9599</td><td>0.9608</td><td>0.9616</td><td>0.9625</td><td>0.9633</td></tr>
+<tr><th>1.8</th><td>0.9641</td><td>0.9649</td><td>0.9656</td><td>0.9664</td><td>0.9671</td><td>0.9678</td><td>0.9686</td><td>0.9693</td><td>0.9699</td><td>0.9706</td></tr>
+<tr><th>1.9</th><td>0.9713</td><td>0.9719</td><td>0.9726</td><td>0.9732</td><td>0.9738</td><td>0.9744</td><td>0.9750</td><td>0.9756</td><td>0.9761</td><td>0.9767</td></tr>
+<tr><th>2.0</th><td>0.9772</td><td>0.9778</td><td>0.9783</td><td>0.9788</td><td>0.9793</td><td>0.9798</td><td>0.9803</td><td>0.9808</td><td>0.9812</td><td>0.9817</td></tr>
+<tr><th>2.1</th><td>0.9821</td><td>0.9826</td><td>0.9830</td><td>0.9834</td><td>0.9838</td><td>0.9842</td><td>0.9846</td><td>0.9850</td><td>0.9854</td><td>0.9857</td></tr>
+<tr><th>2.2</th><td>0.9861</td><td>0.9864</td><td>0.9868</td><td>0.9871</td><td>0.9875</td><td>0.9878</td><td>0.9881</td><td>0.9884</td><td>0.9887</td><td>0.9890</td></tr>
+<tr><th>2.3</th><td>0.9893</td><td>0.9896</td><td>0.9898</td><td>0.9901</td><td>0.9904</td><td>0.9906</td><td>0.9909</td><td>0.9911</td><td>0.9913</td><td>0.9916</td></tr>
+<tr><th>2.4</th><td>0.9918</td><td>0.9920</td><td>0.9922</td><td>0.9925</td><td>0.9927</td><td>0.9929</td><td>0.9931</td><td>0.9932</td><td>0.9934</td><td>0.9936</td></tr>
+<tr><th>2.5</th><td>0.9938</td><td>0.9940</td><td>0.9941</td><td>0.9943</td><td>0.9945</td><td>0.9946</td><td>0.9948</td><td>0.9949</td><td>0.9951</td><td>0.9952</td></tr>
+<tr><th>2.6</th><td>0.9953</td><td>0.9955</td><td>0.9956</td><td>0.9957</td><td>0.9959</td><td>0.9960</td><td>0.9961</td><td>0.9962</td><td>0.9963</td><td>0.9964</td></tr>
+<tr><th>2.7</th><td>0.9965</td><td>0.9966</td><td>0.9967</td><td>0.9968</td><td>0.9969</td><td>0.9970</td><td>0.9971</td><td>0.9972</td><td>0.9973</td><td>0.9974</td></tr>
+<tr><th>2.8</th><td>0.9974</td><td>0.9975</td><td>0.9976</td><td>0.9977</td><td>0.9977</td><td>0.9978</td><td>0.9979</td><td>0.9979</td><td>0.9980</td><td>0.9981</td></tr>
+<tr><th>2.9</th><td>0.9981</td><td>0.9982</td><td>0.9982</td><td>0.9983</td><td>0.9984</td><td>0.9984</td><td>0.9985</td><td>0.9985</td><td>0.9986</td><td>0.9986</td></tr>
+<tr><th>3.0</th><td>0.9987</td><td>0.9987</td><td>0.9987</td><td>0.9988</td><td>0.9988</td><td>0.9989</td><td>0.9989</td><td>0.9989</td><td>0.9990</td><td>0.9990</td></tr>
+</table>
+<p>表 1 的查法：要找 $\Phi(1.25)$，先找左欄 $1.2$，再找上列 $0.05$，交叉處是 $0.8944$。<strong>表只給 $z \ge 0$ 的值</strong>；$z \lt 0$ 的機率要用對稱性處理，見下面的定理。</p>
+
+<div class="box ext">
+  <span class="label">延伸　表中沒有的 $z$ 值：線性內插</span>
+  <p>若 $z=1.345$，表中沒有這一列，可以用相鄰兩值做線性內插：
+  $$\Phi(1.345)\approx\frac{\Phi(1.34)+\Phi(1.35)}{2}=\frac{0.9099+0.9115}{2}=0.9107.$$
+  精確值 $\Phi(1.345)\approx0.91069$，與內插結果只差約 $0.00001$。內插適用於相鄰兩列的值變化平緩的範圍，這正是標準常態分布曲線在此區段的情形。</p>
+</div>
+
+<figure>
+<svg width="600" height="300" viewBox="0 0 600 300" role="img" aria-label="標準常態分布 N(0,1) 的鐘形曲線，z 小於等於 1 的部分陰影，面積為 0.8413；z 大於 1 的部分未陰影，面積為 0.1587">
+  <polygon points="50,260 57,260 63,260 69,260 76,260 82,260 89,259 96,259 102,259 108,258 115,258 122,257 128,256 134,255 141,253 148,251 154,249 160,246 167,242 174,238 180,233 186,227 193,221 200,213 206,205 212,195 219,185 226,174 232,163 238,151 245,139 252,127 258,115 264,104 271,93 278,84 284,76 290,69 297,64 304,62 310,61 316,62 323,64 330,69 336,76 342,84 349,93 356,104 362,115 368,127 375,139 375,260" fill="#9cc3e6" stroke="none"/>
+  <path d="M 50,260 L 57,260 L 63,260 L 69,260 L 76,260 L 82,260 L 89,259 L 96,259 L 102,259 L 108,258 L 115,258 L 122,257 L 128,256 L 134,255 L 141,253 L 148,251 L 154,249 L 160,246 L 167,242 L 174,238 L 180,233 L 186,227 L 193,221 L 200,213 L 206,205 L 212,195 L 219,185 L 226,174 L 232,163 L 238,151 L 245,139 L 252,127 L 258,115 L 264,104 L 271,93 L 278,84 L 284,76 L 290,69 L 297,64 L 304,62 L 310,61 L 316,62 L 323,64 L 330,69 L 336,76 L 342,84 L 349,93 L 356,104 L 362,115 L 368,127 L 375,139 L 382,151 L 388,163 L 394,174 L 401,185 L 408,195 L 414,205 L 420,213 L 427,221 L 434,227 L 440,233 L 446,238 L 453,242 L 460,246 L 466,249 L 472,251 L 479,253 L 486,255 L 492,256 L 498,257 L 505,258 L 512,258 L 518,259 L 524,259 L 531,259 L 538,260 L 544,260 L 550,260 L 557,260 L 564,260 L 570,260" fill="none" stroke="#1f2933" stroke-width="2"/>
+  <line x1="40" y1="260" x2="580" y2="260" stroke="#1f2933" stroke-width="1.6"/>
+  <line x1="375" y1="100" x2="375" y2="262" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <g stroke="#1f2933" stroke-width="1.2">
+    <line x1="115" y1="260" x2="115" y2="266"/><line x1="180" y1="260" x2="180" y2="266"/>
+    <line x1="245" y1="260" x2="245" y2="266"/><line x1="310" y1="260" x2="310" y2="266"/>
+    <line x1="375" y1="260" x2="375" y2="266"/><line x1="440" y1="260" x2="440" y2="266"/>
+    <line x1="505" y1="260" x2="505" y2="266"/>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#5f6b7a">
+    <text x="115" y="280">−3</text><text x="180" y="280">−2</text><text x="245" y="280">−1</text>
+    <text x="310" y="280">0</text><text x="375" y="280">1</text><text x="440" y="280">2</text>
+    <text x="505" y="280">3</text>
+  </g>
+  <text x="378" y="92" font-size="13" font-weight="700" text-anchor="start" fill="#c0392b">z=1</text>
+  <text x="186" y="245" font-size="14" font-weight="700" text-anchor="start" fill="#1f2933">P(Z≤1)=0.8413</text>
+  <text x="420" y="190" font-size="14" font-weight="700" text-anchor="start" fill="#1f2933">P(Z&gt;1)=0.1587</text>
+  <text x="310" y="54" font-size="13" text-anchor="middle" fill="#1f2933">N(0, 1)：標準常態分布</text>
+</svg>
+<figcaption>圖 3　標準常態分布 $N(0,1)$。陰影部分的面積為 $\Phi(1)=P(Z \le 1)\approx0.8413$；未陰影部分為 $P(Z \gt 1)=1-\Phi(1)\approx0.1587$。</figcaption>
+</figure>
+
+<div class="box thm">
+  <span class="label">定理　標準常態分布與一般常態分布的機率計算</span>
+  <ol>
+    <li>$P(Z \le z)=\Phi(z)$。</li>
+    <li>$P(Z \ge z)=1-\Phi(z)$。</li>
+    <li>$P(a \le Z \le b)=\Phi(b)-\Phi(a)$。</li>
+    <li><strong>對稱性</strong>：$\Phi(-z)=1-\Phi(z)$（因為 $N(0,1)$ 的曲線關於 $0$ 對稱，$P(Z \le -z)=P(Z \ge z)$）。</li>
+    <li>一般常態：$P(a \le X \le b)=\Phi\!\left(\dfrac{b-\mu}{\sigma}\right)-\Phi\!\left(\dfrac{a-\mu}{\sigma}\right)$。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 常態機率問題的解題流程</span>
+  <ol>
+    <li><strong>辨認參數</strong>：寫出 $X\sim N(\mu,\sigma^2)$，確認 $\sigma$（不是 $\sigma^2$）。</li>
+    <li><strong>畫圖</strong>：在曲線上標出 $\mu$ 與題目的數值，陰影出所求的區域。陰影是左尾、右尾或中間區間，決定要用哪種 $\Phi$ 的組合。</li>
+    <li><strong>標準化</strong>：把每個端點換成 $z=\dfrac{x-\mu}{\sigma}$。</li>
+    <li><strong>查表與組合</strong>：左尾直接查 $\Phi$；右尾用 $1-\Phi$；中間區間用 $\Phi(\text{右端})-\Phi(\text{左端})$；負的 $z$ 用對稱性。</li>
+    <li><strong>檢查</strong>：機率介於 $0$ 與 $1$ 之間；比平均小的數值，其左尾機率應小於 $0.5$；用經驗法則粗估一次。</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9（基本：查表求機率）</span>
+  <p>設 $Z\sim N(0,1)$，求 (1) $P(Z \le 1.25)$；(2) $P(Z \ge 1.25)$；(3) $P(-0.5 \le Z \le 1.5)$。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：(1) 直接查表。(2) 用定理 2 的 $1-\Phi$。(3) 用定理 3，但左端是負數，所以要先用對稱性把 $\Phi(-0.5)$ 換成 $1-\Phi(0.5)$。</p>
+    <p>(1) 查表：$\Phi(1.25)=0.8944$。</p>
+    <p>(2) $P(Z \ge 1.25)=1-\Phi(1.25)=1-0.8944=0.1056$。</p>
+    <p>(3) $\Phi(-0.5)=1-\Phi(0.5)=1-0.6915=0.3085$，所以
+    $$P(-0.5 \le Z \le 1.5)=\Phi(1.5)-\Phi(-0.5)=0.9332-0.3085=0.6247.$$</p>
+    <p><strong>檢查</strong>：$P(Z \le -0.5)=0.3085$ 小於 $0.5$，符合「左側 $z$ 為負時機率小於 $0.5$」；$P(-0.5 \le Z \le 1.5)$ 介於 $0$ 與 $1$ 之間，合理。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（逆向：由機率反查分界點）</span>
+  <p>(1) 求 $z$，使 $P(Z \le z)=0.9$。(2) 設 $X\sim N(50,5^2)$，求 $c$，使 $P(X \le c)=0.9$。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：查表是「由 $z$ 找機率」的反方向。要「由機率找 $z$」，就在表的內部找最接近的數值；得到 $z$ 後，再用 $c=\mu+z\sigma$ 還原到原來的變數。</p>
+    <p>(1) 表中 $\Phi(1.28)=0.8997$，$\Phi(1.29)=0.9015$，最接近 $0.9$ 的是 $z=1.28$。（精確值約 $1.2816$，可用計算工具反算。）</p>
+    <p>(2) 標準化後 $P(X \le c)=P\!\left(Z \le \dfrac{c-50}{5}\right)=0.9$，所以 $\dfrac{c-50}{5}=1.28$，得
+    $$c=50+5\times1.28=56.4.$$
+    （精確值約為 $56.41$。）</p>
+    <p><strong>檢查</strong>：$P(X \le 56.4)=\Phi\!\left(\dfrac{56.4-50}{5}\right)=\Phi(1.28)=0.8997\approx0.9$。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（應用：考試排名與人數估計）</span>
+  <p>某次數學考試成績近似 $N(65,10^2)$。(1) 小華得 $85$ 分，求比他高分的人的比例。(2) 全班 $1000$ 人，約有多少人得 $85$ 分以上？(3) 約有多少人得 $50$ 分以下？</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：先標準化，再查表。人數 $=$ 人數總和 $\times$ 機率。</p>
+    <p>(1) $Z=\dfrac{85-65}{10}=2$，所以 $P(X \gt 85)=P(Z \gt 2)=1-\Phi(2)=1-0.9772=0.0228$，約為 $2.28\%$。</p>
+    <p>(2) 約 $1000\times0.0228=22.8$，大約 $23$ 人。</p>
+    <p>(3) $Z=\dfrac{50-65}{10}=-1.5$，$P(X \le 50)=\Phi(-1.5)=1-\Phi(1.5)=1-0.9332=0.0668$，約 $6.68\%$，全班約有 $1000\times0.0668\approx67$ 人。</p>
+    <p><strong>檢查</strong>：$85$ 分離平均 $2$ 個標準差，$50$ 分離平均 $1.5$ 個標準差，後者的尾部面積 $0.0668$ 大於前者的 $0.0228$，與 $50$ 分較靠近平均的直觀不矛盾，且兩者都在 $0$ 到 $1$ 之間。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（易錯：負的 $z$ 與查表方向）</span>
+  <p>設 $X\sim N(70,8^2)$，求 $P(X \le 60)$。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：先標準化，$z=\dfrac{60-70}{8}=-1.25$。查表只給正的 $z$，因此要用對稱性。</p>
+    <p><strong>常見的錯誤解法</strong>：直接查 $\Phi(1.25)=0.8944$ 並寫成 $P(X \le 60)=0.8944$。這是把 $P(Z \le 1.25)$ 當成 $P(Z \le -1.25)$，方向相反，答案完全錯誤。</p>
+    <p><strong>正確做法</strong>：
+    $$P(X \le 60)=\Phi(-1.25)=1-\Phi(1.25)=1-0.8944=0.1056.$$</p>
+    <p><strong>檢查</strong>：$60$ 在平均 $70$ 的左側，機率應該小於 $0.5$；$0.1056$ 符合，$0.8944$ 則明顯不合理。</p>
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　分位數與百分位數：反過來問「多少分」</span>
+  <p>考試常問「多少分以上屬於前 $10\%$」。這要反過來用分位數：求 $c$ 使 $P(X \ge c)=0.1$，等價於 $P(X \le c)=0.9$。標準化後 $\Phi(z)=0.9$，查表得 $z\approx1.2816$。</p>
+  <p>設 $X\sim N(65,10^2)$，則 $c=65+10\times1.2816\approx77.8$。也就是說，約 $77.8$ 分以上屬於前 $10\%$。若取表中的 $z=1.28$，得到的 $c$ 也是 $77.8$（到小數第一位相同）。這個 $c$ 稱為 $X$ 的<strong>第 90 百分位數</strong>。</p>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ol>
+    <li><strong>忘記標準化</strong>：直接拿 $X$ 的值去查 $\Phi$。<br>
+    <em>避免方法：</em>先寫出 $z=\dfrac{x-\mu}{\sigma}$，再查表。</li>
+    <li><strong>分子寫反</strong>：寫成 $z=\dfrac{\mu-x}{\sigma}$。<br>
+    <em>避免方法：</em>分子永遠是「觀測值減平均」；寫反會讓正負號全部相反。</li>
+    <li><strong>負的 $z$ 直接查表</strong>：查表只有 $z \ge 0$，$\Phi(-z)$ 要用 $1-\Phi(z)$。</li>
+    <li><strong>反查時搞錯範圍</strong>：機率小於 $0.5$ 時，對應的 $z$ 一定是負的。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>標準化 $Z=\dfrac{X-\mu}{\sigma}$ 把任何常態變數換成「離平均幾個標準差」，機率不變。</li>
+    <li>標準常態表只給 $z\ge0$；$P(Z \ge z)=1-\Phi(z)$，$\Phi(-z)=1-\Phi(z)$。</li>
+    <li>區間機率一律寫成 $\Phi(\text{右端})-\Phi(\text{左端})$，左右端都要先標準化。</li>
+    <li>反查 $z$ 時在表內找最接近的數值；得到 $z$ 後以 $c=\mu+z\sigma$ 還原。</li>
+  </ol>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、68-95-99.7 經驗法則</h2>
+<p>不查表也能快速估計常態機率嗎？有一組很好記的數字：幾乎所有資料都在離平均 $3$ 個標準差之內，而且大多數資料集中在離平均 $1$ 或 $2$ 個標準差的範圍裡。這就是<strong>68-95-99.7 經驗法則</strong>，也稱為三個標準差法則。</p>
+
+<div class="box thm">
+  <span class="label">性質　68-95-99.7 經驗法則</span>
+  <p>若 $X\sim N(\mu,\sigma^2)$，則
+  $$P(\mu-\sigma \le X \le \mu+\sigma)\approx0.6827,\qquad P(\mu-2\sigma \le X \le \mu+2\sigma)\approx0.9545,\qquad P(\mu-3\sigma \le X \le \mu+3\sigma)\approx0.9973.$$
+  口語版：約 $68\%$ 落在 $\mu\pm\sigma$ 之內，約 $95\%$ 落在 $\mu\pm2\sigma$ 之內，約 $99.7\%$ 落在 $\mu\pm3\sigma$ 之內。</p>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 推導：經驗法則從哪裡來？</span>
+  <p>對 $k=1,2,3$，標準化後
+  $$P(\mu-k\sigma \le X \le \mu+k\sigma)=P(-k \le Z \le k)=\Phi(k)-\Phi(-k)=2\Phi(k)-1.$$
+  使用精確的 $\Phi$ 值：$\Phi(1)\approx0.84134$，$\Phi(2)\approx0.97725$，$\Phi(3)\approx0.99865$，因此
+  $$2\Phi(1)-1\approx0.6827,\qquad 2\Phi(2)-1\approx0.9545,\qquad 2\Phi(3)-1\approx0.9973.$$
+  表 1 的查表結果與此一致（$\Phi(1)=0.8413$、$\Phi(2)=0.9772$），只是查表時多了捨入。</p>
+</div>
+
+<table>
+  <tr><th>$k$</th><th>$P(\mu-k\sigma \le X \le \mu+k\sigma)$</th><th>兩側尾部合計</th></tr>
+  <tr><td>$1$</td><td>$0.6827$</td><td>$0.3173$</td></tr>
+  <tr><td>$2$</td><td>$0.9545$</td><td>$0.0455$</td></tr>
+  <tr><td>$3$</td><td>$0.9973$</td><td>$0.0027$</td></tr>
+</table>
+
+<div class="box ext">
+  <span class="label">延伸　不必是常態的保守估計：切比雪夫不等式</span>
+  <p>若只知道 $X$ 的平均為 $\mu$、標準差為 $\sigma$，卻不知道分布的形狀，則對任意 $k \gt 0$ 都有
+  $$P(|X-\mu| \ge k\sigma) \le \frac{1}{k^2}.$$
+  這稱為<strong>切比雪夫不等式</strong>（Chebyshev 不等式），它給的是對所有分布都成立的「最壞情形」上界。</p>
+  <p>與常態分布比較：$k=2$ 時，切比雪夫的上界是 $\dfrac14=0.25$，常態分布的實際值是 $1-0.9545=0.0455$；$k=3$ 時，上界是 $\dfrac19\approx0.111$，常態分布的實際值是 $1-0.9973=0.0027$。上界很保守，因為它不假設形狀；一旦知道是常態，經驗法則與查表就精確得多。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（基本：直接套用經驗法則）</span>
+  <p>設 $X\sim N(60,6^2)$。用經驗法則估計 $P(48 \le X \le 72)$，並用查表驗算。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：先看區間端點與 $\mu$ 的距離，用 $\sigma$ 的倍數來表示。</p>
+    <p>$\sigma=6$，$\mu-2\sigma=60-12=48$，$\mu+2\sigma=60+12=72$，剛好是 $\mu\pm2\sigma$，所以
+    $$P(48 \le X \le 72)\approx0.9545.$$</p>
+    <p><strong>查表驗算</strong>：$z=\dfrac{48-60}{6}=-2$，$z=\dfrac{72-60}{6}=2$，$P=\Phi(2)-\Phi(-2)=2\Phi(2)-1=2(0.9772)-1=0.9544$，與經驗法則的 $0.9545$ 只差捨入誤差。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14（逆向：由區間反推 $\sigma$）</span>
+  <p>某機器生產的螺絲長度近似 $N(20,\sigma^2)$（單位：公釐）。已知約 $95\%$ 的螺絲長度落在 $19.2$ 到 $20.8$ 之間。求 $\sigma$ 的近似值。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：$95\%$ 對應 $\mu\pm2\sigma$。先找 $\mu$ 與區間端點的距離。</p>
+    <p>區間 $[19.2,\,20.8]$ 的中心是 $20=\mu$，半寬是 $0.8$。因為 $95\%$ 對應 $\mu\pm2\sigma$，所以 $2\sigma=0.8$，得 $\sigma\approx0.4$。</p>
+    <p>若用精確值 $1.96$（$\Phi(1.96)=0.975$），則 $1.96\sigma=0.8$，$\sigma=\dfrac{0.8}{1.96}\approx0.408$。兩者非常接近，所以經驗法則的答案 $0.4$ 可以接受。</p>
+    <p><strong>檢查</strong>：$\sigma\approx0.4$ 時，$\mu\pm2\sigma=[19.2,20.8]$，正好與題目相符。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15（應用：包裝品管）</span>
+  <p>某食品包裝的重量近似 $N(500,4^2)$（克）。(1) 重量落在 $492$ 到 $508$ 克之間的比例約為多少？(2) 若生產 $10000$ 包，約有多少包的重量落在 $488$ 克以下或 $512$ 克以上？</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：$\sigma=4$，$492=500-2\cdot4$，$508=500+2\cdot4$，$488=500-3\cdot4$，$512=500+3\cdot4$。</p>
+    <p>(1) 區間正好是 $\mu\pm2\sigma$，約 $95\%$。</p>
+    <p>(2) 落在 $\mu\pm3\sigma$ 之外的比例約為 $1-0.9973=0.0027$，約 $10000\times0.0027=27$ 包。</p>
+    <p><strong>檢查</strong>：$\mu\pm3\sigma$ 之外的比例很小，兩側各約 $0.135\%$，符合「極少數超出三個標準差」的直觀。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 16（易錯：經驗法則只對稱區間成立，單側要除以 2）</span>
+  <p>設 $X\sim N(\mu,\sigma^2)$。有人用經驗法則說：「$P(X \ge \mu+\sigma)=1-0.6827=0.3173$」。對嗎？正確的值是多少？</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：$1-0.6827$ 是「偏離平均超過 $\sigma$」的機率，包括左右兩側。題目問的只有右側。</p>
+    <p>錯誤。$P(|X-\mu| \ge \sigma)=1-0.6827=0.3173$ 包括兩側，因為曲線對稱，每側各占一半：
+    $$P(X \ge \mu+\sigma)=\frac{1-0.6827}{2}=\frac{0.3173}{2}\approx0.1587.$$</p>
+    <p><strong>檢查</strong>：$P(X \ge \mu+\sigma)=1-\Phi(1)=1-0.8413=0.1587$，與上式一致。</p>
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ol>
+    <li><strong>單側與雙側混淆</strong>：經驗法則給的是 $\mu\pm k\sigma$ 的雙側機率；單側要除以 $2$（例題 16）。</li>
+    <li><strong>把近似值當精確值</strong>：$0.6827$、$0.9545$、$0.9973$ 是近似，要精確計算時還是要標準化並查表。</li>
+    <li><strong>套用在不對稱的資料上</strong>：經驗法則依賴常態的對稱性。資料明顯偏斜時不能使用。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>常態分布的資料約 $68\%$ 在 $\mu\pm\sigma$ 內，約 $95\%$ 在 $\mu\pm2\sigma$ 內，約 $99.7\%$ 在 $\mu\pm3\sigma$ 內。</li>
+    <li>用經驗法則時，先把端點表示成 $\mu\pm k\sigma$，確認是雙側區間。</li>
+    <li>由經驗法則的區間可以反推 $\sigma$：半寬 $=k\sigma$。</li>
+    <li>要精確到小數第二位以下時，改用標準化與查表。</li>
+  </ol>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、二項分布的常態近似</h2>
+<p>第 2 課的 $B(10,0.3)$ 長條圖已經顯示，機率先增後減，形成有中心的形狀。試驗次數增加時，這個形狀會怎樣？圖 4 畫出 $B(20,0.5)$ 的長條圖，並疊上常態曲線 $N(10,5)$，其中 $\mu=np=10$、$\sigma^2=npq=5$。長條的頂端幾乎都落在曲線上。也就是說，當 $n$ 夠大時，我們可以用常態分布來近似二項分布，計算起來比逐項加總容易得多。</p>
+
+<figure>
+<svg width="600" height="320" viewBox="0 0 600 320" role="img" aria-label="B(20, 0.5) 的長條圖，k 等於 10 時最高約 0.176，左右對稱遞減；紅色曲線為 N(10, 5) 的常態密度，與長條頂端幾乎貼合">
+  <line x1="40" y1="280" x2="580" y2="280" stroke="#1f2933" stroke-width="1.6"/>
+  <g fill="#2f5d8a">
+    <rect x="101" y="279.8" width="18" height="0.2"/>
+    <rect x="126" y="278.9" width="18" height="1.1"/>
+    <rect x="151" y="275.4" width="18" height="4.6"/>
+    <rect x="176" y="265.2" width="18" height="14.8"/>
+    <rect x="201" y="243.0" width="18" height="37.0"/>
+    <rect x="226" y="206.1" width="18" height="73.9"/>
+    <rect x="251" y="159.9" width="18" height="120.1"/>
+    <rect x="276" y="119.8" width="18" height="160.2"/>
+    <rect x="301" y="103.8" width="18" height="176.2" fill="#b03a2e"/>
+    <rect x="326" y="119.8" width="18" height="160.2"/>
+    <rect x="351" y="159.9" width="18" height="120.1"/>
+    <rect x="376" y="206.1" width="18" height="73.9"/>
+    <rect x="401" y="243.0" width="18" height="37.0"/>
+    <rect x="426" y="265.2" width="18" height="14.8"/>
+    <rect x="451" y="275.4" width="18" height="4.6"/>
+    <rect x="476" y="278.9" width="18" height="1.1"/>
+    <rect x="501" y="279.8" width="18" height="0.2"/>
+  </g>
+  <path d="M 60,280 L 66,280 L 72,280 L 79,280 L 85,280 L 91,280 L 98,280 L 104,280 L 110,280 L 116,280 L 122,279 L 129,279 L 135,279 L 141,278 L 148,277 L 154,276 L 160,275 L 166,273 L 172,271 L 179,269 L 185,265 L 191,261 L 198,256 L 204,251 L 210,244 L 216,236 L 222,228 L 229,218 L 235,207 L 241,196 L 248,185 L 254,172 L 260,160 L 266,149 L 272,138 L 279,127 L 285,119 L 291,111 L 298,106 L 304,103 L 310,102 L 316,103 L 322,106 L 329,111 L 335,119 L 341,127 L 348,138 L 354,149 L 360,160 L 366,172 L 372,185 L 379,196 L 385,207 L 391,218 L 398,228 L 404,236 L 410,244 L 416,251 L 422,256 L 429,261 L 435,265 L 441,269 L 448,271 L 454,273 L 460,275 L 466,276 L 472,277 L 479,278 L 485,279 L 491,279 L 498,279 L 504,280 L 510,280 L 516,280 L 522,280 L 529,280 L 535,280 L 541,280 L 548,280 L 554,280 L 560,280" fill="none" stroke="#c0392b" stroke-width="2.2"/>
+  <g font-size="12" text-anchor="middle" fill="#5f6b7a">
+    <text x="60" y="298">0</text><text x="185" y="298">5</text><text x="310" y="298">10</text>
+    <text x="435" y="298">15</text><text x="560" y="298">20</text>
+  </g>
+  <text x="310" y="94" font-size="13" font-weight="700" text-anchor="middle" fill="#b03a2e">0.1762</text>
+  <rect x="60" y="28" width="14" height="10" fill="#2f5d8a"/>
+  <text x="82" y="37" font-size="12" text-anchor="start" fill="#1f2933">長條：B(20, 0.5) 的機率 P(X = k)</text>
+  <line x1="60" y1="60" x2="74" y2="60" stroke="#c0392b" stroke-width="2.2"/>
+  <text x="82" y="64" font-size="12" text-anchor="start" fill="#1f2933">紅色曲線：常態近似 N(10, 5)，即 μ = 10，σ² = 5</text>
+</svg>
+<figcaption>圖 4　$B(20,0.5)$ 的長條圖（藍，最高的長條為紅色）與常態曲線 $N(10,5)$（紅線）。其中 $\mu=np=10$、$\sigma^2=npq=5$。長條的頂端幾乎都落在曲線上。</figcaption>
+</figure>
+
+<div class="box thm">
+  <span class="label">定理　二項分布的常態近似（棣莫弗–拉普拉斯近似）</span>
+  <p>若 $X\sim B(n,p)$，且 $np$ 與 $nq$ 都夠大，則 $X$ 近似服從 $N(np,\,npq)$。</p>
+  <p>（「$np$、$nq$ 都至少約為 $5$」是教科書常用的<strong>經驗規則</strong>，不是定理；$n$ 越大、$p$ 越接近 $\dfrac12$，近似越好。）</p>
+  <p>計算時對整數值的機率使用<strong>連續修正</strong>（continuity correction）。若 $Y\sim N(np,\,npq)$，則
+  $$P(X \le k)\approx P\!\left(Y \le k+\tfrac12\right),\qquad P(X \ge k)\approx P\!\left(Y \ge k-\tfrac12\right),\qquad P(a \le X \le b)\approx P\!\left(a-\tfrac12 \le Y \le b+\tfrac12\right).$$</p>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 為什麼要連續修正？</span>
+  <p>在直方圖中，$P(X=k)$ 是一個中心在 $k$、寬度為 $1$ 的長條，它的範圍是 $\left[k-\tfrac12,\,k+\tfrac12\right]$。換成連續曲線時，這個長條的面積應該由 $\left[k-\tfrac12,\,k+\tfrac12\right]$ 之間的曲線面積來代表。因此 $P(X \le k)$ 包含到 $k$ 的整個長條，對應的連續端點是 $k+\tfrac12$。</p>
+  <p>實際數字更能說明問題。設 $X\sim B(50,0.2)$，$np=10$，$npq=8$，比較 $P(X \le 12)$：</p>
+  <ul>
+    <li>精確值（逐項加總）：$0.8139$。</li>
+    <li>常態近似，含連續修正 $\Phi\!\left(\dfrac{12.5-10}{\sqrt8}\right)$：約 $0.8116$，誤差很小。</li>
+    <li>常態近似，不含連續修正 $\Phi\!\left(\dfrac{12-10}{\sqrt8}\right)$：約 $0.7603$，誤差明顯。</li>
+  </ul>
+  <p>由此可見，連續修正不是多餘的步驟，而是讓近似變準確的關鍵。</p>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　什麼時候近似不可靠？</span>
+  <p>考慮 $X\sim B(10,0.1)$。此時 $np=1$，遠小於經驗規則的 $5$，平均 $\mu=1$，標準差 $\sigma=\sqrt{0.9}\approx0.949$。比較 $P(X \le 1)$：</p>
+  <ul>
+    <li>精確值：$P(X \le 1)=0.9^{10}+10(0.1)(0.9)^9\approx0.3487+0.3874=0.7361$。</li>
+    <li>常態近似，含連續修正：$\Phi\!\left(\dfrac{1.5-1}{0.949}\right)\approx0.7009$，誤差約 $0.035$。</li>
+    <li>常態近似，不含連續修正：$\Phi\!\left(\dfrac{1-1}{0.949}\right)=0.5000$，誤差約 $0.24$。</li>
+  </ul>
+  <p>$p$ 很小時，二項分布的長條圖高度偏斜（右邊拖出一條長尾），對稱的鐘形曲線無法貼合。此時應改用二項分布的精確計算。這也提醒我們：檢查 $np$、$nq$ 不是形式上的步驟，而是決定近似能否使用的條件。</p>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　比例的常態近似：民調的誤差從哪裡來</span>
+  <p>設 $X\sim B(n,p)$，樣本支持率為 $\hat p=\dfrac{X}{n}$。由 $E(X)=np$、$\operatorname{Var}(X)=npq$，可得
+  $$E(\hat p)=p,\qquad \sigma_{\hat p}=\sqrt{\frac{pq}{n}}.$$
+  當 $n$ 夠大時，$\hat p$ 近似常態。例如真實支持率 $p=0.5$、抽 $n=1000$ 人時，$\sigma_{\hat p}=\sqrt{\dfrac{0.25}{1000}}\approx0.0158$，$95\%$ 的誤差限約為 $1.96\times0.0158\approx0.031$，就是例題 27 中的 $\pm3.1\%$。例題 27 取 $\sigma=0.5$，等於把 $pq=p(1-p)$ 的最大值 $0.25$ 開根號，因此是保守的估計。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 17（基本：大樣本的機率）</span>
+  <p>設 $X\sim B(100,0.5)$。用常態近似（含連續修正）估計 $P(X \ge 60)$，並與精確值 $0.0284$ 比較。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：先檢查條件。$np=50$、$nq=50$ 都夠大，可以近似。近似的平均數為 $\mu=50$，標準差為 $\sigma=\sqrt{npq}=\sqrt{25}=5$。</p>
+    <p><strong>連續修正</strong>：$P(X \ge 60)\approx P(Y \ge 59.5)$，其中 $Y\sim N(50,25)$。</p>
+    <p>標準化：$z=\dfrac{59.5-50}{5}=1.9$，所以
+    $$P(X \ge 60)\approx P(Z \ge 1.9)=1-\Phi(1.9)=1-0.9713=0.0287.$$</p>
+    <p><strong>檢查</strong>：精確值 $0.0284$，近似值 $0.0287$，相差 $0.0003$，近似很好。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 18（逆向：由機率反求樣本數）</span>
+  <p>擲一枚公正硬幣 $n$ 次，$X$ 為正面次數。求最小的正整數 $n$，使得
+  $$P\!\left(\left|\frac{X}{n}-\frac12\right| \le 0.05\right) \ge 0.95.$$</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：事件 $\left|\dfrac{X}{n}-\dfrac12\right| \le 0.05$ 等價於 $\left|X-\dfrac n2\right| \le 0.05n$。先把它標準化，再讓機率 $\ge 0.95$。</p>
+    <p>$X\sim B\!\left(n,\tfrac12\right)$，近似 $N\!\left(\dfrac n2,\dfrac n4\right)$，標準差 $\sigma=\dfrac{\sqrt n}{2}$。於是
+    $$P\!\left(\left|Z\right| \le \frac{0.05n}{\sqrt n/2}\right)=P\!\left(\left|Z\right| \le 0.1\sqrt n\right)=2\Phi(0.1\sqrt n)-1.$$
+    （此處樣本數大，省略連續修正。）</p>
+    <p>要求 $2\Phi(0.1\sqrt n)-1 \ge 0.95$，即 $\Phi(0.1\sqrt n) \ge 0.975$，故 $0.1\sqrt n \ge 1.96$，$\sqrt n \ge 19.6$，$n \ge 384.16$。</p>
+    <p>所以最小的 $n$ 是 $385$。</p>
+    <p><strong>檢查</strong>（以 python 計算 $2\Phi(0.1\sqrt n)-1$）：$n=384$ 時約為 $0.94996$，不足 $0.95$；$n=385$ 時約為 $0.95025$，達到要求。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 19（應用：工廠抽檢）</span>
+  <p>某產品的不良率為 $10\%$。每批抽 $200$ 件檢驗，設不良品數為 $X$。求 $P(X \le 15)$ 的近似值，並說明它在品管上的意義。（精確值約 $0.1431$。）</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：$X\sim B(200,0.1)$，$np=20$、$nq=180$ 都夠大。$\mu=20$，$\sigma=\sqrt{18}\approx4.243$。</p>
+    <p>連續修正：$P(X \le 15)\approx P(Y \le 15.5)$，標準化得
+    $$z=\frac{15.5-20}{4.243}\approx-1.061,\qquad P(X \le 15)\approx\Phi(-1.061)=1-\Phi(1.061)\approx0.144.$$</p>
+    <p><strong>意義</strong>：即使製程的不良率真的是 $10\%$，只有約 $14\%$ 的抽檢會在 $15$ 件以下通過這個標準。若希望通過率高一些，就要放寬允收的不良數。</p>
+    <p><strong>檢查</strong>：近似值 $0.144$ 與精確值 $0.1431$ 只差約 $0.001$。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 20（易錯：單點機率與連續修正）</span>
+  <p>設 $X\sim B(20,0.5)$，求 $P(X=10)$ 的近似值。有同學直接寫「$P(Y=10)=0$，所以近似為 $0$」，對嗎？</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：$Y$ 是連續型變數，$P(Y=10)=0$ 是事實，但我們要近似的是離散的 $P(X=10)$，它不是 $0$（$P(X=10)\approx0.176$）。</p>
+    <p>錯誤。直接用 $P(Y=10)=0$ 會得到錯誤的結論。正確做法是用連續修正：$P(X=10)\approx P(9.5 \le Y \le 10.5)$，其中 $\mu=10$，$\sigma=\sqrt5\approx2.236$。
+    $$P(9.5 \le Y \le 10.5)=\Phi\!\left(\frac{0.5}{\sqrt5}\right)-\Phi\!\left(-\frac{0.5}{\sqrt5}\right)=2\Phi(0.2236)-1\approx0.177.$$</p>
+    <p><strong>檢查</strong>：精確值 $P(X=10)=\dbinom{20}{10}\left(\tfrac12\right)^{20}\approx0.1762$，與 $0.177$ 相差很小。</p>
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ol>
+    <li><strong>忘記檢查條件</strong>：$n$ 小或 $p$ 很偏（例如 $np=1$）時，常態近似不可靠，要改用二項分布的精確計算。</li>
+    <li><strong>忘記連續修正</strong>：$P(X \le k)$ 要算到 $k+\tfrac12$，$P(X \ge k)$ 要從 $k-\tfrac12$ 開始算（例題 17、20）。</li>
+    <li><strong>把 $P(X=k)$ 用連續的 $P(Y=k)$ 來算</strong>：結果一律為 $0$，必須用 $\left[k-\tfrac12,k+\tfrac12\right]$ 的區間（例題 20）。</li>
+    <li><strong>把 $\sigma$ 寫成 $np$ 或 $np^2$</strong>：$\sigma=\sqrt{npq}$，要開根號且包含 $q$。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>當 $np$、$nq$ 都夠大時，$B(n,p)$ 可以近似為 $N(np,\,npq)$。</li>
+    <li>對整數值的機率要使用連續修正：$P(X \le k)\approx P(Y \le k+\tfrac12)$。</li>
+    <li>計算 $P(X=k)$ 時，用 $P(k-\tfrac12 \le Y \le k+\tfrac12)$，而不是 $P(Y=k)$。</li>
+    <li>有了這個近似，就能處理第 2 課中 $n$ 很大、逐項加總太累的情形。</li>
+  </ol>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、抽樣分布與樣本平均數的分布</h2>
+<p>統計推論的基本想法是：我們無法調查整個母體，只能抽出一部分<strong>樣本</strong>來推論母體。樣本的平均數 $\bar x$ 會隨著抽到的人而變，所以它本身也是隨機變數。它的機率分布叫做<strong>抽樣分布</strong>（sampling distribution）。抽樣分布告訴我們：樣本平均數通常離母體平均多遠。</p>
+
+<div class="box def">
+  <span class="label">定義　樣本、樣本平均數與抽樣分布</span>
+  <p>從母體中以<strong>獨立</strong>且<strong>同分布</strong>的方式抽出 $n$ 個個體，得到樣本 $X_1,X_2,\dots,X_n$（每個 $X_i$ 與母體同分布，彼此獨立）。樣本平均數
+  $$\bar X=\frac{X_1+X_2+\cdots+X_n}{n}$$
+  也是隨機變數，它的機率分布稱為<strong>抽樣分布</strong>。</p>
+</div>
+
+<div class="box thm">
+  <span class="label">性質　樣本平均數的平均與標準差</span>
+  <p>設母體平均為 $\mu$、標準差為 $\sigma$，樣本 $X_1,\dots,X_n$ 獨立同分布，則
+  $$E(\bar X)=\mu,\qquad \operatorname{Var}(\bar X)=\frac{\sigma^2}{n},\qquad \sigma_{\bar X}=\frac{\sigma}{\sqrt n}.$$
+  $\sigma_{\bar X}$ 也稱為<strong>標準誤差</strong>（standard error）。</p>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 推導</span>
+  <p><strong>平均</strong>：由第 1 課的線性性質，
+  $$E(\bar X)=\frac{1}{n}\left(E(X_1)+\cdots+E(X_n)\right)=\frac{1}{n}\cdot n\mu=\mu.$$
+  這表示樣本平均數「平均來說」不偏離母體平均。</p>
+  <p><strong>變異數</strong>：由於 $X_1,\dots,X_n$ 獨立，變異數可以相加，所以
+  $$\operatorname{Var}(\bar X)=\frac{1}{n^2}\left(\operatorname{Var}(X_1)+\cdots+\operatorname{Var}(X_n)\right)=\frac{1}{n^2}\cdot n\sigma^2=\frac{\sigma^2}{n}.$$
+  樣本越大，平均數越集中。</p>
+  <p><strong>檢查</strong>：當 $n=1$ 時 $\bar X=X$，公式變成 $\sigma_{\bar X}=\sigma$，與單一個體的標準差一致。</p>
+</div>
+
+<div class="box thm">
+  <span class="label">性質　樣本平均數的分布形狀</span>
+  <ol>
+    <li><strong>常態母體</strong>：若 $X\sim N(\mu,\sigma^2)$，則對任何 $n$ 都精確地有 $\bar X\sim N\!\left(\mu,\dfrac{\sigma^2}{n}\right)$（常態的和仍是常態）。</li>
+    <li><strong>中央極限定理</strong>（Central Limit Theorem，簡稱 CLT）：若母體的平均 $\mu$ 與標準差 $\sigma$ 有限，且 $n$ 夠大，則 $\bar X$ 近似 $N\!\left(\mu,\dfrac{\sigma^2}{n}\right)$，不論母體原來是什麼形狀。（「$n$ 夠大」在教學上常以 $n\ge30$ 作粗略估計，這是經驗規則，不是定理。）</li>
+  </ol>
+</div>
+
+<figure>
+<svg width="600" height="320" viewBox="0 0 600 320" role="img" aria-label="母體 N(50, 4 平方) 的鐘形曲線較寬較矮（藍），樣本平均數 X̄ 的分布（n 等於 25，紅）較窄較高，兩者中心都在 50">
+  <line x1="40" y1="280" x2="580" y2="280" stroke="#1f2933" stroke-width="1.6"/>
+  <line x1="310" y1="60" x2="310" y2="280" stroke="#9aa5b1" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <path d="M 50,280 L 56,279 L 63,279 L 69,279 L 76,279 L 82,279 L 89,278 L 96,278 L 102,278 L 109,277 L 115,277 L 121,276 L 128,276 L 134,275 L 141,274 L 148,273 L 154,272 L 161,271 L 167,270 L 174,268 L 180,267 L 186,266 L 193,264 L 199,262 L 206,261 L 212,259 L 219,257 L 226,255 L 232,253 L 239,252 L 245,250 L 251,248 L 258,247 L 264,245 L 271,244 L 278,243 L 284,242 L 290,241 L 297,241 L 304,240 L 310,240 L 316,240 L 323,241 L 330,241 L 336,242 L 342,243 L 349,244 L 356,245 L 362,247 L 369,248 L 375,250 L 381,252 L 388,253 L 394,255 L 401,257 L 408,259 L 414,261 L 420,262 L 427,264 L 434,266 L 440,267 L 446,268 L 453,270 L 460,271 L 466,272 L 472,273 L 479,274 L 486,275 L 492,276 L 499,276 L 505,277 L 511,277 L 518,278 L 524,278 L 531,278 L 538,279 L 544,279 L 550,279 L 557,279 L 564,279 L 570,280" fill="none" stroke="#2f5d8a" stroke-width="2.4"/>
+  <path d="M 50,280 L 53,280 L 56,280 L 60,280 L 63,280 L 66,280 L 69,280 L 73,280 L 76,280 L 79,280 L 82,280 L 86,280 L 89,280 L 92,280 L 96,280 L 99,280 L 102,280 L 105,280 L 109,280 L 112,280 L 115,280 L 118,280 L 121,280 L 125,280 L 128,280 L 131,280 L 134,280 L 138,280 L 141,280 L 144,280 L 148,280 L 151,280 L 154,280 L 157,280 L 161,280 L 164,280 L 167,280 L 170,280 L 174,280 L 177,280 L 180,280 L 183,280 L 186,280 L 190,280 L 193,280 L 196,280 L 199,280 L 203,280 L 206,280 L 209,280 L 212,280 L 216,280 L 219,280 L 222,280 L 226,280 L 229,280 L 232,280 L 235,280 L 239,280 L 242,280 L 245,280 L 248,280 L 251,279 L 255,279 L 258,278 L 261,276 L 264,274 L 268,270 L 271,264 L 274,256 L 278,246 L 281,232 L 284,215 L 287,196 L 290,174 L 294,151 L 297,129 L 300,110 L 304,94 L 307,84 L 310,81 L 313,84 L 316,94 L 320,110 L 323,129 L 326,151 L 330,174 L 333,196 L 336,215 L 339,232 L 342,246 L 346,256 L 349,264 L 352,270 L 356,274 L 359,276 L 362,278 L 365,279 L 369,279 L 372,280 L 375,280 L 378,280 L 381,280 L 385,280 L 388,280 L 391,280 L 394,280 L 398,280 L 401,280 L 404,280 L 408,280 L 411,280 L 414,280 L 417,280 L 420,280 L 424,280 L 427,280 L 430,280 L 434,280 L 437,280 L 440,280 L 443,280 L 446,280 L 450,280 L 453,280 L 456,280 L 460,280 L 463,280 L 466,280 L 469,280 L 472,280 L 476,280 L 479,280 L 482,280 L 486,280 L 489,280 L 492,280 L 495,280 L 499,280 L 502,280 L 505,280 L 508,280 L 511,280 L 515,280 L 518,280 L 521,280 L 524,280 L 528,280 L 531,280 L 534,280 L 538,280 L 541,280 L 544,280 L 547,280 L 550,280 L 554,280 L 557,280 L 560,280 L 564,280 L 567,280 L 570,280" fill="none" stroke="#c0392b" stroke-width="2.4"/>
+  <g font-size="12" text-anchor="middle" fill="#5f6b7a">
+    <text x="180" y="298">44</text><text x="245" y="298">47</text><text x="310" y="298">50</text>
+    <text x="375" y="298">53</text><text x="440" y="298">56</text>
+  </g>
+  <text x="318" y="268" font-size="12" text-anchor="start" fill="#5f6b7a">μ = 50</text>
+  <text x="60" y="40" font-size="13" font-weight="700" text-anchor="start" fill="#2f5d8a">藍色：母體 N(50, 4²)，σ = 4</text>
+  <text x="60" y="60" font-size="13" font-weight="700" text-anchor="start" fill="#c0392b">紅色：樣本平均數 X̄ 的分布（n = 25），σ_X̄ = 0.8</text>
+</svg>
+<figcaption>圖 5　母體 $N(50,4^2)$（藍）與樣本平均數 $\bar X$ 的分布（紅，$n=25$）。兩者的中心都在 $50$，但 $\bar X$ 集中得多：標準差從 $4$ 降為 $\dfrac{4}{\sqrt{25}}=0.8$。</figcaption>
+</figure>
+
+<div class="box ext">
+  <span class="label">延伸　中央極限定理的直觀：擲骰子取平均</span>
+  <p>擲一顆公正骰子，點數 $1$ 到 $6$ 各有 $\dfrac16$ 的機率，分布是平的，完全不像鐘形。但若擲 $30$ 顆骰子並取平均點數，$E=3.5$，標準誤差為 $\dfrac{\sqrt{35/12}}{\sqrt{30}}\approx0.312$。用 python 模擬 $100000$ 次（亂數種子 $11$），平均點數落在 $3.5\pm0.312$ 之內的比例約為 $0.6859$，落在 $3.5\pm2\times0.312$ 之內的比例約為 $0.9518$，與常態分布的 $0.6827$、$0.9545$ 很接近。這就是中央極限定理在做的事：許多獨立小量的平均，會自然地變成鐘形。</p>
+</div>
+
+<p>下表取 $\sigma=4$，列出不同樣本數下標準誤差 $\sigma_{\bar X}=\dfrac{4}{\sqrt n}$ 的值。</p>
+<table>
+  <tr><th>樣本數 $n$</th><th>4</th><th>9</th><th>16</th><th>25</th><th>100</th></tr>
+  <tr><th>$\sigma_{\bar X}$</th><td>$2$</td><td>$1.33$</td><td>$1$</td><td>$0.8$</td><td>$0.4$</td></tr>
+</table>
+<p>樣本數從 $25$ 增為 $100$（$4$ 倍）時，標準誤差只減為一半。這是 $\sqrt n$ 的效果：要把誤差再減半，樣本數必須增為 $4$ 倍，而不是 $2$ 倍。</p>
+
+<div class="box ex">
+  <span class="label">例題 21（基本：求樣本平均數的分布）</span>
+  <p>母體為 $N(50,4^2)$，抽取 $n=25$ 個樣本。求 $\bar X$ 的平均與標準差，並求 $P(48.4 \le \bar X \le 51.6)$。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：母體是常態，所以 $\bar X$ 精確地服從 $N\!\left(\mu,\dfrac{\sigma^2}{n}\right)$。標準差要用 $\dfrac{\sigma}{\sqrt n}$，不是 $\sigma$。</p>
+    <p>$E(\bar X)=50$，$\sigma_{\bar X}=\dfrac{4}{\sqrt{25}}=0.8$，所以 $\bar X\sim N(50,\,0.8^2)$。</p>
+    <p>標準化：$z=\dfrac{48.4-50}{0.8}=-2$，$z=\dfrac{51.6-50}{0.8}=2$，因此
+    $$P(48.4 \le \bar X \le 51.6)=\Phi(2)-\Phi(-2)=2\Phi(2)-1=2(0.9772)-1=0.9544\approx0.9545.$$</p>
+    <p><strong>檢查</strong>：區間正好是 $\mu\pm2\sigma_{\bar X}$，與經驗法則的 $0.9545$ 相符。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 22（逆向：要多大的樣本）</span>
+  <p>母體標準差 $\sigma=6$。要使樣本平均數的標準差 $\sigma_{\bar X}$ 不超過 $1$，求樣本數 $n$ 的最小值。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：把 $\sigma_{\bar X}=\dfrac{\sigma}{\sqrt n}$ 寫出來，解不等式。</p>
+    <p>$\dfrac{6}{\sqrt n}\le1$，即 $\sqrt n\ge6$，所以 $n\ge36$。最小的 $n$ 是 $36$。</p>
+    <p><strong>檢查</strong>：$n=36$ 時 $\sigma_{\bar X}=\dfrac{6}{6}=1$，正好符合。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 23（應用：袋裝餅乾的平均重量）</span>
+  <p>袋裝餅乾的重量近似 $N(100,10^2)$（克）。(1) 隨機抽 $1$ 包，求重量超過 $104$ 克的機率。(2) 隨機抽 $25$ 包，求平均重量超過 $104$ 克的機率。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：(1) 是單一個體，用 $\sigma=10$。(2) 是樣本平均數，用 $\sigma_{\bar X}=\dfrac{10}{\sqrt{25}}=2$。兩題的標準差不同，不能混用。</p>
+    <p>(1) $z=\dfrac{104-100}{10}=0.4$，$P(X \gt 104)=1-\Phi(0.4)=1-0.6554=0.3446$。</p>
+    <p>(2) $z=\dfrac{104-100}{2}=2$，$P(\bar X \gt 104)=1-\Phi(2)=1-0.9772=0.0228$。</p>
+    <p><strong>結論</strong>：單包超過 $104$ 克的機率約 $34\%$，但 $25$ 包平均超過的機率只有約 $2.3\%$。平均會把偶然的偏差抵消，這正是抽樣分布的意義。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 24（易錯：用 $\sigma$ 代替 $\sigma/\sqrt n$）</span>
+  <p>母體 $N(50,4^2)$，抽 $n=25$ 個樣本。有人算 $P(48.4 \le \bar X \le 51.6)$ 時，直接標準化成 $z=\dfrac{48.4-50}{4}=-0.4$ 與 $z=0.4$，得到 $2\Phi(0.4)-1\approx0.3108$。這樣對嗎？另有人說：「樣本越大，平均數越分散。」對嗎？</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：樣本平均數的標準差是 $\dfrac{\sigma}{\sqrt n}$，不是 $\sigma$。</p>
+    <p>第一個解法錯誤。$z=\pm0.4$ 是把 $\bar X$ 當成單一個體，用了錯誤的標準差 $\sigma=4$。正確的 $z=\pm2$，答案是 $0.9545$，而不是 $0.3108$。</p>
+    <p>第二個說法也錯誤。$\sigma_{\bar X}=\dfrac{\sigma}{\sqrt n}$ 隨 $n$ 增大而變小。$n$ 從 $25$ 增為 $100$ 時，$\sigma_{\bar X}$ 由 $0.8$ 降為 $0.4$，樣本平均數反而更集中。</p>
+    <p><strong>檢查</strong>：$P(48.4 \le \bar X \le 51.6)$ 是一個接近 $1$ 的高機率，若答案只有 $0.31$，就表示標準差用錯了。</p>
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ol>
+    <li><strong>用 $\sigma$ 標準化樣本平均數</strong>：$\bar X$ 的標準化要用 $\dfrac{\bar X-\mu}{\sigma/\sqrt n}$（例題 24）。</li>
+    <li><strong>以為樣本平均數比單一個體更分散</strong>：恰好相反，$\sigma_{\bar X}$ 隨 $n$ 增大而縮小。</li>
+    <li><strong>忘記獨立性</strong>：$\operatorname{Var}(\bar X)=\dfrac{\sigma^2}{n}$ 需要樣本彼此獨立；例如同一人重複量測，就不能直接套用。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>樣本平均數 $\bar X$ 的平均是 $\mu$，標準誤差是 $\sigma/\sqrt n$。</li>
+    <li>母體為常態時，$\bar X\sim N(\mu,\sigma^2/n)$；一般母體在 $n$ 夠大時，由中央極限定理近似得到同樣結論。</li>
+    <li>標準化樣本平均數時，分母要用 $\sigma/\sqrt n$。</li>
+    <li>樣本越大，樣本平均數越集中，這是信賴區間能夠變窄的原因。</li>
+  </ol>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、信賴區間（母體標準差已知）</h2>
+<p>我們想知道一批產品的平均重量 $\mu$，但不可能秤遍全部產品，只能抽樣。用樣本平均數 $\bar x$ 估計 $\mu$，叫做<strong>點估計</strong>。不過 $\bar x$ 幾乎不可能剛好等於 $\mu$，而且換一組樣本，$\bar x$ 就會不同。因此更實用的做法是給出一個<strong>區間</strong>，並說明它的可靠程度，這就是<strong>區間估計</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義　信賴區間與信賴水準（$\sigma$ 已知）</span>
+  <p>設母體為 $N(\mu,\sigma^2)$（或樣本數夠大，使 $\bar X$ 近似常態），$\sigma$ 已知，由樣本算出平均數 $\bar x$。取 $z$ 使 $P(-z \le Z \le z)$ 等於所要的信賴水準：信賴水準 $95\%$ 時 $z=1.96$，信賴水準 $99\%$ 時 $z=2.576$。則
+  $$\left(\bar x-z\cdot\frac{\sigma}{\sqrt n},\ \bar x+z\cdot\frac{\sigma}{\sqrt n}\right)$$
+  稱為 $\mu$ 的<strong>信賴區間</strong>。$E=z\cdot\dfrac{\sigma}{\sqrt n}$ 稱為<strong>誤差限</strong>（margin of error），區間可寫成 $\bar x\pm E$。</p>
+  <ul>
+    <li>$\Phi(1.96)=0.9750$，所以 $P(-1.96 \le Z \le 1.96)=0.95$；$\Phi(2.576)\approx0.9950$，所以 $P(-2.576 \le Z \le 2.576)\approx0.99$。</li>
+    <li>「$95\%$」是信賴水準，指的是這個方法的可靠程度，見下面的推導與例題 28。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 為什麼 $95\%$ 對應 $z=1.96$，$99\%$ 對應 $z=2.576$？</span>
+  <p>信心 $95\%$ 表示中間的機率是 $0.95$，剩下的 $0.05$ 分在兩側尾部，每側各 $0.025$。因此要找的 $z$ 滿足 $P(Z \le z)=1-0.025=0.975$，即 $\Phi(z)=0.975$。查表得 $\Phi(1.96)=0.9750$，所以 $z=1.96$。同理，$99\%$ 的信心要求每側尾部為 $0.005$，故 $\Phi(z)=0.995$，得 $z\approx2.576$（查表 $\Phi(2.57)=0.9949$、$\Phi(2.58)=0.9951$）。</p>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 推導：為什麼區間會蓋到 $\mu$ 的機率是 $0.95$？</span>
+  <p>由上一節，$Z=\dfrac{\bar X-\mu}{\sigma/\sqrt n}\sim N(0,1)$。取 $z=1.96$，使 $P(-z \le Z \le z)=0.95$。把不等式整理：
+  $$-z \le \frac{\bar X-\mu}{\sigma/\sqrt n} \le z \iff \bar X-z\cdot\frac{\sigma}{\sqrt n} \le \mu \le \bar X+z\cdot\frac{\sigma}{\sqrt n}.$$
+  （乘以正數 $\dfrac{\sigma}{\sqrt n}$ 與移項都不改變不等號方向。）因此
+  $$P\!\left(\bar X-E \le \mu \le \bar X+E\right)=0.95.$$</p>
+  <p><strong>要注意的是</strong>：隨機的是區間的端點 $\bar X$，而 $\mu$ 是固定但未知的數。所以「$95\%$」描述的是<strong>重複抽樣、每次都用同一公式算區間</strong>時，大約有 $95\%$ 的區間會蓋到真正的 $\mu$。某一次算出的區間要嘛蓋到 $\mu$，要嘛沒有，不存在「$\mu$ 有 $95\%$ 機率落在其中」這回事（見例題 28）。</p>
+</div>
+
+<figure>
+<svg width="600" height="320" viewBox="0 0 600 320" role="img" aria-label="20 組模擬樣本各畫出的 95% 信賴區間，藍色為蓋到母體平均 μ 等於 50 的區間，紅色為第 17 組未蓋到 μ 的區間">
+  <text x="60" y="24" font-size="12" text-anchor="start" fill="#2f5d8a">藍色：蓋到 μ 的區間（19 組）</text>
+  <text x="330" y="24" font-size="12" text-anchor="start" fill="#c0392b">紅色：未蓋到 μ 的區間（第 17 組）</text>
+  <line x1="300" y1="44" x2="300" y2="290" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <line x1="50" y1="292" x2="550" y2="292" stroke="#1f2933" stroke-width="1.4"/>
+  <line x1="180.2" y1="60" x2="376.2" y2="60" stroke="#2f5d8a" stroke-width="3"/><circle cx="278.2" cy="60" r="2.5" fill="#1f2933"/>
+  <line x1="182.4" y1="71" x2="378.4" y2="71" stroke="#2f5d8a" stroke-width="3"/><circle cx="280.4" cy="71" r="2.5" fill="#1f2933"/>
+  <line x1="150.2" y1="82" x2="346.3" y2="82" stroke="#2f5d8a" stroke-width="3"/><circle cx="248.2" cy="82" r="2.5" fill="#1f2933"/>
+  <line x1="237.0" y1="93" x2="433.0" y2="93" stroke="#2f5d8a" stroke-width="3"/><circle cx="335.0" cy="93" r="2.5" fill="#1f2933"/>
+  <line x1="241.1" y1="104" x2="437.1" y2="104" stroke="#2f5d8a" stroke-width="3"/><circle cx="339.1" cy="104" r="2.5" fill="#1f2933"/>
+  <line x1="248.2" y1="115" x2="444.2" y2="115" stroke="#2f5d8a" stroke-width="3"/><circle cx="346.3" cy="115" r="2.5" fill="#1f2933"/>
+  <line x1="186.2" y1="126" x2="382.3" y2="126" stroke="#2f5d8a" stroke-width="3"/><circle cx="284.2" cy="126" r="2.5" fill="#1f2933"/>
+  <line x1="213.2" y1="137" x2="409.2" y2="137" stroke="#2f5d8a" stroke-width="3"/><circle cx="311.2" cy="137" r="2.5" fill="#1f2933"/>
+  <line x1="286.2" y1="148" x2="482.2" y2="148" stroke="#2f5d8a" stroke-width="3"/><circle cx="384.2" cy="148" r="2.5" fill="#1f2933"/>
+  <line x1="212.7" y1="159" x2="408.7" y2="159" stroke="#2f5d8a" stroke-width="3"/><circle cx="310.7" cy="159" r="2.5" fill="#1f2933"/>
+  <line x1="188.8" y1="170" x2="384.8" y2="170" stroke="#2f5d8a" stroke-width="3"/><circle cx="286.8" cy="170" r="2.5" fill="#1f2933"/>
+  <line x1="109.4" y1="181" x2="305.4" y2="181" stroke="#2f5d8a" stroke-width="3"/><circle cx="207.4" cy="181" r="2.5" fill="#1f2933"/>
+  <line x1="263.6" y1="192" x2="459.6" y2="192" stroke="#2f5d8a" stroke-width="3"/><circle cx="361.6" cy="192" r="2.5" fill="#1f2933"/>
+  <line x1="269.2" y1="203" x2="465.2" y2="203" stroke="#2f5d8a" stroke-width="3"/><circle cx="367.2" cy="203" r="2.5" fill="#1f2933"/>
+  <line x1="197.1" y1="214" x2="393.1" y2="214" stroke="#2f5d8a" stroke-width="3"/><circle cx="295.1" cy="214" r="2.5" fill="#1f2933"/>
+  <line x1="138.2" y1="225" x2="334.2" y2="225" stroke="#2f5d8a" stroke-width="3"/><circle cx="236.2" cy="225" r="2.5" fill="#1f2933"/>
+  <line x1="347.9" y1="236" x2="543.9" y2="236" stroke="#c0392b" stroke-width="3"/><circle cx="445.9" cy="236" r="2.5" fill="#1f2933"/>
+  <line x1="202.9" y1="247" x2="398.9" y2="247" stroke="#2f5d8a" stroke-width="3"/><circle cx="300.9" cy="247" r="2.5" fill="#1f2933"/>
+  <line x1="123.7" y1="258" x2="319.7" y2="258" stroke="#2f5d8a" stroke-width="3"/><circle cx="221.7" cy="258" r="2.5" fill="#1f2933"/>
+  <line x1="109.4" y1="269" x2="305.4" y2="269" stroke="#2f5d8a" stroke-width="3"/><circle cx="207.4" cy="269" r="2.5" fill="#1f2933"/>
+  <g font-size="12" text-anchor="middle" fill="#5f6b7a">
+    <text x="50" y="308">46</text><text x="175" y="308">48</text>
+    <text x="425" y="308">52</text><text x="550" y="308">54</text>
+  </g>
+  <text x="300" y="308" font-size="13" font-weight="700" text-anchor="middle" fill="#c0392b">μ = 50</text>
+</svg>
+<figcaption>圖 6　用 python 模擬 $20$ 組樣本（每組 $n=25$，母體 $N(50,4^2)$，亂數種子 $7$），各畫出 $95\%$ 信賴區間（圓點為 $\bar x$）。第 17 組的區間未蓋到 $\mu=50$，其餘 $19$ 組都蓋到。</figcaption>
+</figure>
+
+<p>讀圖 6 時要注意兩件事。第一，每一條線段都是<strong>一個區間</strong>，圓點是它的中心 $\bar x$，左右各伸出誤差限 $E=1.96\cdot\dfrac{4}{5}=1.568$。第二，$\mu=50$ 是固定的虛線，每條線段是否穿過虛線，取決於這一組樣本的平均數偏離 $50$ 多遠。圖中大多數區間都穿過虛線，但並不是每一條都會；這正是「$95\%$」的意思：長期來看，大約有 $5\%$ 的區間會錯過真正的平均數。</p>
+
+<div class="box why">
+  <span class="label">🔍 樣本數為什麼要無條件進位？</span>
+  <p>由 $n\ge\left(\dfrac{z\sigma}{E_0}\right)^2$ 算出的數字通常不是整數，例如 $216.09$。若四捨五入得 $216$，代回去誤差限是 $\dfrac{1.96\times1.5}{\sqrt{216}}\approx0.20004$，略大於 $0.2$，不符合要求。因此要<strong>無條件進位</strong>到 $217$，才能保證誤差限真的不超過 $E_0$。</p>
+</div>
+
+<div class="box thm">
+  <span class="label">性質　信賴區間的寬度與樣本數</span>
+  <ol>
+    <li>區間寬度為 $2E=2z\cdot\dfrac{\sigma}{\sqrt n}$。</li>
+    <li><strong>信心越高，區間越寬</strong>：$99\%$ 的區間比 $95\%$ 的寬，倍數為 $\dfrac{2.576}{1.96}\approx1.31$。</li>
+    <li><strong>樣本數越多，區間越窄</strong>：$n$ 變為 $4$ 倍時，誤差限變為原來的 $\dfrac12$。</li>
+    <li><strong>所需樣本數</strong>：要使誤差限不超過 $E_0$，須 $n\ge\left(\dfrac{z\sigma}{E_0}\right)^2$。</li>
+  </ol>
+</div>
+
+<p>下表取 $\sigma=4$，列出 $95\%$ 誤差限 $E=1.96\cdot\dfrac{4}{\sqrt n}$ 隨樣本數的變化。</p>
+<table>
+  <tr><th>樣本數 $n$</th><th>25</th><th>100</th><th>400</th><th>1600</th></tr>
+  <tr><th>誤差限 $E$</th><td>$1.568$</td><td>$0.784$</td><td>$0.392$</td><td>$0.196$</td></tr>
+</table>
+<p>每次樣本數變為 $4$ 倍，誤差限減半。要把誤差限從 $1.568$ 降到 $0.196$（縮為 $\dfrac18$），樣本數要增加到 $64$ 倍。</p>
+
+<div class="box ex">
+  <span class="label">例題 25（基本：算 95% 與 99% 信賴區間）</span>
+  <p>已知 $\bar x=52.3$、$\sigma=4$、$n=25$。求 $\mu$ 的 $95\%$ 與 $99\%$ 信賴區間。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：先算標準誤差 $\dfrac{\sigma}{\sqrt n}$，再乘上 $z$，得到誤差限，最後以 $\bar x$ 為中心左右加減。</p>
+    <p>標準誤差：$\dfrac{\sigma}{\sqrt n}=\dfrac{4}{\sqrt{25}}=0.8$。</p>
+    <p>$95\%$：$E=1.96\times0.8=1.568$，區間為 $(52.3-1.568,\ 52.3+1.568)=(50.732,\ 53.868)\approx(50.73,\ 53.87)$。</p>
+    <p>$99\%$：$E=2.576\times0.8=2.0608$，區間為 $(50.2392,\ 54.3608)\approx(50.24,\ 54.36)$。</p>
+    <p><strong>檢查</strong>：$99\%$ 的區間較寬（寬度 $4.12$ 對比 $3.14$），符合「信心越高，區間越寬」的性質；兩個區間都以 $52.3$ 為中心。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 26（逆向：由區間反推 $\bar x$ 與 $n$）</span>
+  <p>已知某 $95\%$ 信賴區間為 $(48.54,\ 52.46)$，且母體標準差 $\sigma=4$。求 $\bar x$ 與 $n$。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：信賴區間是 $\bar x\pm E$，所以中心是 $\bar x$，半寬是 $E$。</p>
+    <p>中心：$\bar x=\dfrac{48.54+52.46}{2}=50.5$。</p>
+    <p>半寬：$E=\dfrac{52.46-48.54}{2}=1.96$。又 $E=1.96\cdot\dfrac{\sigma}{\sqrt n}$，所以 $\dfrac{\sigma}{\sqrt n}=1$，即 $\sqrt n=\dfrac{4}{1}=4$，$n=16$。</p>
+    <p><strong>檢查</strong>：$n=16$ 時 $E=1.96\cdot\dfrac{4}{4}=1.96$，正好是題目的半寬。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 27（應用：民調的誤差與樣本數）</span>
+  <p>民調中，支持率的估計可用信賴區間來描述。這裡為了示範，取最保守的標準差 $\sigma=0.5$（支持率的真實標準差 $\sqrt{p(1-p)}$ 至多為 $0.5$），並假設 $\sigma$ 已知。(1) 抽 $n=1000$ 人時，$95\%$ 的誤差限約為多少？(2) 抽 $n=4000$ 人時呢？(3) 若希望 $95\%$ 的誤差限不超過 $1\%$，至少要抽多少人？</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：誤差限 $E=z\cdot\dfrac{\sigma}{\sqrt n}$。$n$ 增加時 $E$ 以 $\sqrt n$ 的倒數縮小。</p>
+    <p>(1) $E=1.96\cdot\dfrac{0.5}{\sqrt{1000}}\approx\dfrac{0.98}{31.62}\approx0.031$，約為 $\pm3.1\%$。</p>
+    <p>(2) $E=\dfrac{0.98}{\sqrt{4000}}\approx\dfrac{0.98}{63.25}\approx0.0155$，約為 $\pm1.5\%$。與 (1) 相比，樣本數變為 $4$ 倍，誤差限變為一半。</p>
+    <p>(3) 要 $E\le0.01$：$n\ge\left(\dfrac{1.96\cdot0.5}{0.01}\right)^2=98^2=9604$，所以至少要抽 $9604$ 人。</p>
+    <p><strong>檢查</strong>：(1)(2) 的 $\pm3.1\%$、$\pm1.5\%$ 與報導中常見的「樣本數愈大，誤差愈小」相符。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 28（易錯：$95\%$ 不是「母體平均有 $95\%$ 機率落在區間裡」）</span>
+  <p>某人算出 $\mu$ 的 $95\%$ 信賴區間為 $(50.73,\ 53.87)$。他說：「$\mu$ 有 $95\%$ 的機率落在這個區間裡。」對嗎？</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：區分「區間是隨機的、$\mu$ 是固定的」這一點。</p>
+    <p>這個說法錯誤。$\mu$ 是固定的未知數，它要嘛在 $(50.73,\ 53.87)$ 之內，要嘛不在，機率只能是 $0$ 或 $1$，不會是 $0.95$。$95\%$ 描述的是<strong>方法</strong>：若重複抽樣，每次都用同一公式算出區間，約有 $95\%$ 的區間會蓋到真正的 $\mu$。</p>
+    <p>用 python 模擬可以驗證這一點：取 $\mu=50$、$\sigma=4$、$n=25$，重複抽樣並算 $95\%$ 區間 $10000$ 次（亂數種子 $20241$），蓋到 $\mu$ 的有 $9499$ 次，比例 $0.9499$，接近 $0.95$。這是方法的覆蓋率，不是某一個區間的機率。</p>
+    <p><strong>正確的說法</strong>：「這個方法算出的區間，大約有 $95\%$ 的機會蓋到真正的平均數。」</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 29（綜合：區間、解讀與樣本數）</span>
+  <p>某工廠零件長度服從常態分布，已知標準差 $\sigma=2$ 公厘，平均數 $\mu$ 未知。隨機抽 $16$ 個零件，平均為 $\bar x=101.2$ 公厘。(1) 求 $\mu$ 的 $95\%$ 信賴區間。(2) 區間是否包含 $100$？這表示什麼？(3) 若真正的 $\mu=100$，抽到的樣本平均至少為 $101.2$ 的機率是多少？(4) 若希望 $95\%$ 誤差限不超過 $0.25$，至少要抽多少個零件？</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：(1)(4) 用信賴區間公式；(2)(3) 把區間與「$\mu=100$」的假設放在一起比較。</p>
+    <p>(1) 標準誤差 $\dfrac{\sigma}{\sqrt n}=\dfrac{2}{4}=0.5$，$E=1.96\times0.5=0.98$，區間為 $(101.2-0.98,\ 101.2+0.98)=(100.22,\ 102.18)$。</p>
+    <p>(2) $100$ 不在 $(100.22,\ 102.18)$ 之內。這表示以 $95\%$ 的信賴水準來看，$\mu=100$ 並不是合理的值。注意：這是對「方法」的解讀，區間本身不是 $\mu$ 的機率。</p>
+    <p>(3) 若 $\mu=100$，則 $\bar X\sim N\!\left(100,\,0.5^2\right)$，所以
+    $$P(\bar X \ge 101.2)=1-\Phi\!\left(\frac{101.2-100}{0.5}\right)=1-\Phi(2.4)=1-0.9918=0.0082.$$
+    機率很小，與 (2) 的結論一致。</p>
+    <p>(4) $n\ge\left(\dfrac{1.96\times2}{0.25}\right)^2=15.68^2\approx245.86$，所以至少要抽 $246$ 個。</p>
+    <p><strong>檢查</strong>：(2) 與 (3) 互相呼應。區間不蓋到 $100$，同時 $\bar x=101.2$ 在 $\mu=100$ 的假設下本來就很不尋常，機率只有約 $0.8\%$。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 30（綜合：二項近似與樣本數）</span>
+  <p>某市居民中，真正支持某政策的比例為 $p=0.4$。隨機抽 $2000$ 人，$X$ 為支持者人數。(1) 求 $X$ 的平均數與標準差。(2) 用常態近似（含連續修正）求 $P(X \ge 830)$。(3) 若要用支持率 $\hat p=\dfrac{X}{n}$ 估計 $p$，希望 $95\%$ 誤差限不超過 $0.02$，並取 $\sigma=0.5$ 作保守計算，至少要抽多少人？</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：$X\sim B(2000,0.4)$，$np=800$、$nq=1200$ 都夠大，可以用常態近似。第 (3) 題的思路與例題 27 相同。</p>
+    <p>(1) $E(X)=np=800$，$\sigma=\sqrt{npq}=\sqrt{480}\approx21.91$。</p>
+    <p>(2) 連續修正：$P(X \ge 830)\approx P(Y \ge 829.5)$。標準化得 $z=\dfrac{829.5-800}{21.91}\approx1.3465$。查表 $\Phi(1.34)=0.9099$、$\Phi(1.35)=0.9115$，內插得 $\Phi(1.3465)\approx0.9109$，所以 $P(X \ge 830)\approx1-0.9109=0.0891$。</p>
+    <p>(3) 誤差限 $E=1.96\cdot\dfrac{0.5}{\sqrt n}\le0.02$，得 $\sqrt n\ge49$，$n\ge2401$，所以至少要抽 $2401$ 人。</p>
+    <p><strong>檢查</strong>：(2) 的 $0.0891$ 表示若真實比例是 $0.4$，抽到 $830$ 人以上支持者的機率不大。(3) 的 $2401$ 人遠多於例題 27 的 $1000$ 人，因為誤差限要求從約 $0.031$ 縮小到 $0.02$，樣本數要增加約 $2.4$ 倍。</p>
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ol>
+    <li><strong>把 $95\%$ 說成「$\mu$ 有 $95\%$ 機率在區間內」</strong>：見例題 28；區間是隨機的，$\mu$ 是固定的。</li>
+    <li><strong>把誤差限寫成 $z\sigma$</strong>：正確是 $E=z\cdot\dfrac{\sigma}{\sqrt n}$，多了 $\sqrt n$。</li>
+    <li><strong>以為樣本數越多，區間越寬</strong>：恰好相反，$n$ 增大時區間變窄。</li>
+    <li><strong>信心越高越窄</strong>：信心從 $95\%$ 提到 $99\%$ 時，$z$ 變大，區間變寬。</li>
+    <li><strong>σ 未知時仍用 $\sigma$</strong>：本課假設 $\sigma$ 已知。</li>
+  </ol>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　σ 未知時怎麼辦？</span>
+  <p>實務上母體標準差 $\sigma$ 通常也不知道，只能用樣本標準差 $s$ 來代替。此時標準化後的分布不再是標準常態，而要改用 <strong>$t$ 分布</strong>。這屬於統計推論的進階內容，本課不展開；但請記住：本課所有公式都以 $\sigma$ 已知為前提。</p>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>$\sigma$ 已知時，$\mu$ 的 $95\%$ 信賴區間為 $\bar x\pm1.96\cdot\dfrac{\sigma}{\sqrt n}$；$99\%$ 則以 $2.576$ 取代 $1.96$。</li>
+    <li>區間的正確意義：這個方法重複使用時，約有 $95\%$ 的區間蓋到真正的 $\mu$；$\mu$ 本身不是隨機的。</li>
+    <li>信心越高區間越寬；樣本數越多區間越窄；誤差限 $E=z\dfrac{\sigma}{\sqrt n}$，要求 $n\ge\left(\dfrac{z\sigma}{E_0}\right)^2$。</li>
+    <li>由區間反推時，中心是 $\bar x$，半寬是 $E$。</li>
+  </ol>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸　信賴區間與假設檢定：同一個式子，兩種問法</span>
+  <p>信賴區間回答的是「$\mu$ 可能落在哪一段」。另一類統計推論問的是「某個假設的 $\mu$ 值是否合理」，例如檢驗「$\mu=100$」是否可以接受。兩者用的是同一個標準化式子 $\dfrac{\bar X-\mu}{\sigma/\sqrt n}$：若假設的 $\mu_0$ 落在 $95\%$ 信賴區間之外，就表示在 $5\%$ 的顯著水準下，不太能接受這個假設（例題 29 的第 (2) 小題即是此例）。完整的假設檢定流程（虛無假設、對立假設、顯著水準、棄卻域）屬於統計推論的進階內容，本課不展開。</p>
+</div>
+
+<!-- ===================== 隨堂練習 ===================== -->
+<h2>八、隨堂練習</h2>
+<ol class="practice">
+  <li>設 $X$ 的密度為 $f(x)=\dfrac{x}{2}$（$0 \le x \le 2$），求 $P(X \le 0.5)$。<div class="answer-space"></div></li>
+  <li>承第 1 題，求 $P(1.5 \le X \le 2)$。<div class="answer-space"></div></li>
+  <li>公車等待時間 $X$ 在 $[0,10]$ 上均勻分布，求 $P(X \ge 6)$。<div class="answer-space"></div></li>
+  <li>$X\sim N(20,4^2)$，求 $P(X \ge 24)$。<div class="answer-space"></div></li>
+  <li>$X\sim N(70,8^2)$，求 $P(62 \le X \le 78)$。<div class="answer-space"></div></li>
+  <li>查表求 $P(Z \le 1.5)$ 與 $P(Z \ge -0.5)$。<div class="answer-space"></div></li>
+  <li>已知 $P(Z \le z)=0.975$，求 $z$。<div class="answer-space"></div></li>
+  <li>$X\sim N(60,6^2)$，用經驗法則估計 $P(48 \le X \le 72)$。<div class="answer-space"></div></li>
+  <li>$X\sim N(50,5^2)$，求 $P(45 \le X \le 58)$。<div class="answer-space"></div></li>
+  <li>$X\sim B(100,0.5)$，用常態近似（含連續修正）求 $P(X \ge 55)$。<div class="answer-space"></div></li>
+  <li>母體 $N(50,16)$，抽 $n=16$ 個樣本，求 $P(\bar X \ge 52)$。<div class="answer-space"></div></li>
+  <li>已知 $\bar x=80$、$\sigma=10$、$n=100$，求 $\mu$ 的 $95\%$ 信賴區間。<div class="answer-space"></div></li>
+  <li>$\sigma=5$，要使 $99\%$ 信賴區間的誤差限不超過 $1$，求 $n$ 的最小值。<div class="answer-space"></div></li>
+  <li>母體 $N(\mu,9^2)$，抽 $n=36$ 個樣本，求 $\sigma_{\bar X}$ 與 $P(\bar X \le \mu-1.5)$。<div class="answer-space"></div></li>
+  <li>已知 $\bar x=20.3$、$\sigma=3$、$n=36$，求 $\mu$ 的 $99\%$ 信賴區間（取到小數第二位）。<div class="answer-space"></div></li>
+  <li>設 $X\sim N(70,8^2)$，求 $P(X \ge 78)$。<div class="answer-space"></div></li>
+  <li>某常態變數 $X\sim N(\mu,\sigma^2)$ 中，$\mu=50$，且 $P(X \le 40)=0.1587$，求 $\sigma$。<div class="answer-space"></div></li>
+</ol>
+<details><summary>隨堂練習答案</summary><div>
+  1. $\dfrac1{16}=0.0625$（三角形底 $0.5$、高 $f(0.5)=0.25$，面積 $\tfrac12\cdot0.5\cdot0.25$）。<br>
+  2. $\dfrac7{16}=0.4375$。$P(X \le 1.5)=\tfrac12\cdot1.5\cdot0.75=0.5625$，所以 $1-0.5625=0.4375$。<br>
+  3. $\dfrac{4}{10}=0.4$（區間 $[6,10]$ 的長度 $4$ 乘以密度 $\tfrac1{10}$）。<br>
+  4. $1-\Phi(1)=1-0.8413=0.1587$。<br>
+  5. $\Phi(1)-\Phi(-1)=2\Phi(1)-1=0.6827$（$62=\mu-\sigma$，$78=\mu+\sigma$）。<br>
+  6. $\Phi(1.5)=0.9332$；$P(Z \ge -0.5)=\Phi(0.5)=0.6915$。<br>
+  7. 查表 $\Phi(1.96)=0.9750$，故 $z=1.96$。<br>
+  8. $48=\mu-2\sigma$，$72=\mu+2\sigma$，約 $0.9545$。<br>
+  9. $z_1=\dfrac{45-50}{5}=-1$，$z_2=\dfrac{58-50}{5}=1.6$，$P=\Phi(1.6)-\Phi(-1)=0.9452-0.1587=0.7865$。<br>
+  10. $\mu=50$，$\sigma=5$；$P(X \ge 55)\approx P(Y \ge 54.5)=1-\Phi(0.9)=1-0.8159=0.1841$。<br>
+  11. $\sigma_{\bar X}=\dfrac{4}{4}=1$，$P(\bar X \ge 52)=1-\Phi(2)=0.0228$。<br>
+  12. $E=1.96\cdot\dfrac{10}{10}=1.96$，區間為 $(78.04,\ 81.96)$。<br>
+  13. $n\ge\left(\dfrac{2.576\cdot5}{1}\right)^2\approx165.9$，所以 $n=166$。<br>
+  14. $\sigma_{\bar X}=\dfrac{9}{\sqrt{36}}=1.5$，$P(\bar X \le \mu-1.5)=\Phi(-1)=1-\Phi(1)=0.1587$。<br>
+  15. $E=2.576\cdot\dfrac{3}{6}=1.288$，區間為 $(20.3-1.288,\ 20.3+1.288)=(19.012,\ 21.588)\approx(19.01,\ 21.59)$。<br>
+  16. $z=\dfrac{78-70}{8}=1$，$P(X \ge 78)=1-\Phi(1)=0.1587$。<br>
+  17. $\Phi\!\left(\dfrac{40-50}{\sigma}\right)=0.1587=\Phi(-1)$，故 $\dfrac{-10}{\sigma}=-1$，得 $\sigma=10$。
+</div></details>
+
+<!-- ===================== 課後習題 ===================== -->
+<h2>九、課後習題</h2>
+<p><strong>基礎題</strong></p>
+<ol class="practice">
+  <li>設 $f(x)=1-\dfrac{x}{2}$（$0 \le x \le 2$）為某連續型隨機變數的密度函數。求 $P(X \le 1)$ 與 $P(X \ge 1.5)$。</li>
+  <li>$X\sim N(50,10^2)$，求 $P(X \ge 60)$ 與 $P(40 \le X \le 60)$。</li>
+  <li>求 $P(Z \le -1.2)$ 與 $P(|Z| \le 1.5)$。</li>
+  <li>$X\sim N(12,3^2)$，求 $P(9 \le X \le 15)$。</li>
+  <li>$X\sim N(100,5^2)$，用經驗法則估計 $P(X \ge 110)$，再用查表驗算。</li>
+  <li>$X\sim B(60,0.25)$，用常態近似（含連續修正）估計 $P(X \le 10)$，並與精確值 $0.0859$ 比較。</li>
+  <li>母體為 $N(\mu,12^2)$，抽 $n=36$ 個樣本，求 $\sigma_{\bar X}$ 與 $P(\bar X \ge \mu+3)$。</li>
+  <li>已知 $\bar x=65$、$\sigma=12$、$n=36$，求 $\mu$ 的 $95\%$ 信賴區間。</li>
+</ol>
+<p><strong>進階題</strong></p>
+<ol class="practice" start="9">
+  <li>甲班 $N(60,8^2)$，甲生得 $76$ 分；乙班 $N(70,12^2)$，乙生得 $88$ 分。用標準化分數比較誰相對表現較好。</li>
+  <li>某螺絲長度近似 $N(20,\,0.04^2)$（公厘），規格為 $19.9 \le X \le 20.1$。求合格率。</li>
+  <li>$X\sim N(50,5^2)$，求常數 $c$，使 $P(X \ge c)=0.05$。</li>
+  <li>擲公正骰子 $600$ 次，$6$ 點出現次數為 $X$。用常態近似（含連續修正）估計 $P(90 \le X \le 110)$。</li>
+  <li>母體為 $N(\mu,6^2)$，抽 $n=9$ 個樣本，求 $P(\bar X \ge \mu+2)$。</li>
+  <li>已知 $\bar x=12.4$、$\sigma=2.5$、$n=25$，求 $\mu$ 的 $99\%$ 信賴區間。</li>
+  <li>要使 $95\%$ 誤差限不超過 $0.2$，且 $\sigma=1.5$，求 $n$ 的最小值。</li>
+  <li>若樣本數 $n$ 變為原來的 $4$ 倍，信心水準不變，誤差限變為原來的幾倍？</li>
+</ol>
+<p><strong>挑戰題</strong></p>
+<ol class="practice" start="17">
+  <li>設 $X\sim N(\mu,\sigma^2)$，$a \gt 0$，$b$ 為常數。證明 $Y=aX+b$ 的分布函數 $P(Y \le y)=\Phi\!\left(\dfrac{y-(a\mu+b)}{a\sigma}\right)$，因而 $Y\sim N(a\mu+b,\,a^2\sigma^2)$。</li>
+  <li>證明 $\Phi(-z)=1-\Phi(z)$。</li>
+  <li>某常態變數 $X$ 滿足 $P(X \ge 70)=0.025$、$P(X \le 50)=0.025$。求 $\mu$ 與 $\sigma$（用 $1.96$ 近似，精確到 $0.01$）。</li>
+  <li>若要使信賴區間寬度不變，但信心水準由 $95\%$ 提高到 $99\%$，樣本數 $n$ 應變為原來的幾倍？</li>
+  <li>若要使樣本平均數的標準差降為原來的 $\dfrac1{10}$，樣本數 $n$ 應變為原來的幾倍？</li>
+  <li>母體平均 $\mu=50$、標準差 $\sigma=4$，但分布形狀未知。用切比雪夫不等式估計 $P(|X-50| \ge 8)$ 的上界；若已知是常態分布，精確值是多少？</li>
+  <li>$X\sim B(400,0.5)$，求 $P(190 \le X \le 210)$。分別用 (a) 含連續修正的常態近似與 (b) 不含連續修正的常態近似計算，並與精確值 $0.7063$ 比較。</li>
+  <li>設 $X\sim N(60,9)$、$Y\sim N(40,16)$ 且彼此獨立，求 $P(X+Y \ge 110)$。</li>
+  <li>母體標準差 $\sigma=5$。要使 $95\%$ 信賴區間的誤差限不超過 $1$，求 $n$ 的最小值。</li>
+</ol>
+<details><summary>課後習題答案</summary><div>
+  1. $P(X \le 1)$ 是 $[0,1]$ 上的梯形，兩底分別為 $f(0)=1$ 與 $f(1)=\tfrac12$，寬 $1$，面積 $\dfrac{1+\frac12}{2}\cdot1=\tfrac34$；$P(X \ge 1.5)$ 是 $[1.5,2]$ 上的三角形，底 $0.5$、高 $f(1.5)=0.25$，面積 $\tfrac12\cdot0.5\cdot0.25=\tfrac1{16}$。<br>
+  2. $z=1$：$P(X \ge 60)=1-\Phi(1)=0.1587$；$P(40 \le X \le 60)=2\Phi(1)-1=0.6827$。<br>
+  3. $P(Z \le -1.2)=1-\Phi(1.2)=1-0.8849=0.1151$；$P(|Z| \le 1.5)=2\Phi(1.5)-1=2(0.9332)-1=0.8664$。<br>
+  4. $z_1=\dfrac{9-12}{3}=-1$，$z_2=\dfrac{15-12}{3}=1$，$P=0.6827$。<br>
+  5. $110=\mu+2\sigma$，經驗法則單側約 $\dfrac{1-0.9545}{2}\approx0.0228$；查表 $1-\Phi(2)=0.0228$。<br>
+  6. $\mu=15$，$\sigma=\sqrt{60\cdot0.25\cdot0.75}=\sqrt{11.25}\approx3.354$；$P(X \le 10)\approx\Phi\!\left(\dfrac{10.5-15}{3.354}\right)=\Phi(-1.341)=1-\Phi(1.341)\approx0.090$，與精確值 $0.0859$ 相差約 $0.004$。<br>
+  7. $\sigma_{\bar X}=\dfrac{12}{\sqrt{36}}=2$；$z=\dfrac{3}{2}=1.5$，$P(\bar X \ge \mu+3)=1-\Phi(1.5)=0.0668$。<br>
+  8. $E=1.96\cdot\dfrac{12}{6}=3.92$，區間為 $(61.08,\ 68.92)$。<br>
+  9. 甲：$z=\dfrac{76-60}{8}=2$；乙：$z=\dfrac{88-70}{12}=1.5$。甲的標準化分數較高，相對表現較好。<br>
+  10. $\sigma=0.04$，$z=\dfrac{\pm0.1}{0.04}=\pm2.5$，合格率 $=2\Phi(2.5)-1=2(0.9938)-1=0.9876$。<br>
+  11. $P(X \ge c)=0.05$ 等於 $\Phi\!\left(\dfrac{c-50}{5}\right)=0.95$，故 $\dfrac{c-50}{5}=1.645$，$c=50+5\cdot1.645\approx58.22$。<br>
+  12. $\mu=100$，$\sigma=\sqrt{600\cdot\tfrac16\cdot\tfrac56}\approx9.13$；$P(90 \le X \le 110)\approx\Phi\!\left(\dfrac{110.5-100}{9.13}\right)-\Phi\!\left(\dfrac{89.5-100}{9.13}\right)\approx2\Phi(1.15)-1\approx0.750$（精確值約 $0.7501$）。<br>
+  13. $\sigma_{\bar X}=\dfrac{6}{3}=2$，$z=\dfrac22=1$，$P=1-\Phi(1)=0.1587$。<br>
+  14. 標準誤差 $\dfrac{2.5}{5}=0.5$，$E=2.576\cdot0.5=1.288$，區間為 $(11.11,\ 13.69)$。<br>
+  15. $n\ge\left(\dfrac{1.96\cdot1.5}{0.2}\right)^2=216.09$，所以 $n=217$。<br>
+  16. 誤差限 $\propto\dfrac1{\sqrt n}$，$n$ 變為 $4$ 倍時，誤差限變為 $\dfrac1{\sqrt4}=\dfrac12$ 倍。<br>
+  17. $P(Y \le y)=P\!\left(X \le \dfrac{y-b}{a}\right)=\Phi\!\left(\dfrac{\frac{y-b}{a}-\mu}{\sigma}\right)=\Phi\!\left(\dfrac{y-(a\mu+b)}{a\sigma}\right)$。這是 $N(a\mu+b,\,a^2\sigma^2)$ 的分布函數形式，因此 $Y\sim N(a\mu+b,\,a^2\sigma^2)$。<br>
+  18. 密度函數關於 $0$ 對稱，所以 $P(Z \le -z)=P(Z \ge z)=1-P(Z \le z)=1-\Phi(z)$，即 $\Phi(-z)=1-\Phi(z)$。<br>
+  19. 兩尾面積相等，故 $\mu$ 是 $50$ 與 $70$ 的中點，$\mu=60$。$70-60=10=1.96\sigma$，$\sigma=\dfrac{10}{1.96}\approx5.10$。<br>
+  20. 寬度 $2z\dfrac{\sigma}{\sqrt n}$ 固定，故 $\dfrac{z}{\sqrt n}$ 固定，$n\propto z^2$。$n$ 變為 $\left(\dfrac{2.576}{1.96}\right)^2\approx1.73$ 倍。<br>
+  21. $\dfrac{\sigma}{\sqrt{n'}}=\dfrac1{10}\cdot\dfrac{\sigma}{\sqrt n}$，得 $\sqrt{n'}=10\sqrt n$，$n'=100n$，即 $100$ 倍。<br>
+  22. 切比雪夫：$k=\dfrac{8}{4}=2$，上界為 $\dfrac1{k^2}=\dfrac14=0.25$。若為常態分布，精確值為 $1-(2\Phi(2)-1)=0.0455$。切比雪夫給的上界遠大於常態的實際值，因為它對所有分布都要成立。<br>
+  23. (a) 含連續修正：$np=200$，$\sigma=\sqrt{100}=10$，$P(189.5 \le Y \le 210.5)=2\Phi(1.05)-1\approx0.7063$，與精確值一致。(b) 不含連續修正：$P(190 \le Y \le 210)=\Phi(1)-\Phi(-1)=0.6827$，比精確值少約 $0.024$。可見即使 $n=400$，連續修正仍然影響結果。<br>
+  24. $X+Y\sim N(100,\,9+16)=N(100,25)$，$P(X+Y \ge 110)=1-\Phi(2)=0.0228$。<br>
+  25. $1.96\cdot\dfrac{5}{\sqrt n}\le1$，即 $\sqrt n\ge9.8$，$n\ge96.04$，所以 $n=97$。
+</div></details>
+
+<!-- ===================== 重點整理 ===================== -->
+<h2>十、重點整理</h2>
+<div class="box tip">
+  <span class="label">📋 公式表</span>
+  <table>
+    <tr><th>內容</th><th>公式</th><th>備註</th></tr>
+    <tr><td>標準化</td><td>$Z=\dfrac{X-\mu}{\sigma}$</td><td>$Z\sim N(0,1)$，機率不變</td></tr>
+    <tr><td>區間機率</td><td>$P(a \le X \le b)=\Phi\!\left(\dfrac{b-\mu}{\sigma}\right)-\Phi\!\left(\dfrac{a-\mu}{\sigma}\right)$</td><td>負的 $z$ 用 $\Phi(-z)=1-\Phi(z)$</td></tr>
+    <tr><td>經驗法則</td><td>$\mu\pm\sigma,\ \mu\pm2\sigma,\ \mu\pm3\sigma$</td><td>約 $0.6827,\ 0.9545,\ 0.9973$</td></tr>
+    <tr><td>二項近似</td><td>$B(n,p)\approx N(np,\,npq)$</td><td>$np$、$nq$ 夠大；用 $\pm\tfrac12$ 連續修正</td></tr>
+    <tr><td>樣本平均</td><td>$E(\bar X)=\mu$，$\sigma_{\bar X}=\dfrac{\sigma}{\sqrt n}$</td><td>獨立同分布；常態母體精確成立</td></tr>
+    <tr><td>信賴區間</td><td>$\bar x\pm z\cdot\dfrac{\sigma}{\sqrt n}$</td><td>$z=1.96$（$95\%$），$2.576$（$99\%$）</td></tr>
+    <tr><td>所需樣本數</td><td>$n\ge\left(\dfrac{z\sigma}{E_0}\right)^2$</td><td>結果無條件進位</td></tr>
+  </table>
+  <p><strong>題型整理</strong></p>
+  <ul>
+    <li><strong>查表求機率</strong>：先標準化，寫成 $\Phi$ 的差；$z \lt 0$ 用對稱性。</li>
+    <li><strong>由機率反查分界點</strong>：在表內找最接近的值，得到 $z$ 後以 $c=\mu+z\sigma$ 還原。</li>
+    <li><strong>二項近似</strong>：先檢查 $np$、$nq$，再加上連續修正。</li>
+    <li><strong>樣本平均的機率</strong>：標準化時分母用 $\sigma/\sqrt n$，不是 $\sigma$。</li>
+    <li><strong>信賴區間</strong>：中心是 $\bar x$，半寬是 $z\sigma/\sqrt n$；解釋時說「方法」的覆蓋率，不說「$\mu$ 的機率」。</li>
+  </ul>
+  <p><strong>常見錯誤速查</strong></p>
+  <table>
+    <tr><th>錯誤</th><th>正確做法</th></tr>
+    <tr><td>把 $f(x)$ 當成機率</td><td>機率是面積；$f(x)$ 可以大於 $1$</td></tr>
+    <tr><td>認為 $P(X=a)\ne0$</td><td>連續型單點機率為 $0$，端點含或不含都一樣</td></tr>
+    <tr><td>把 $N(\mu,\sigma^2)$ 的 $\sigma^2$ 當成 $\sigma$</td><td>先開根號得到 $\sigma$</td></tr>
+    <tr><td>負的 $z$ 直接查表</td><td>用 $\Phi(-z)=1-\Phi(z)$</td></tr>
+    <tr><td>經驗法則直接用在單側機率</td><td>單側機率要除以 $2$</td></tr>
+    <tr><td>二項近似忘記連續修正</td><td>$P(X\le k)\approx P(Y\le k+\tfrac12)$</td></tr>
+    <tr><td>樣本平均數用 $\sigma$ 標準化</td><td>用 $\sigma/\sqrt n$</td></tr>
+    <tr><td>把 $95\%$ 說成「$\mu$ 有 $95\%$ 機率在區間內」</td><td>區間是隨機的，$95\%$ 指這個方法的覆蓋率</td></tr>
+  </table>
+
+  <p><strong>學習檢核</strong>：完成本課後，請確認自己能不看課本做到下列各項。</p>
+  <ul>
+    <li>用面積描述連續型隨機變數的機率，並說明為什麼 $P(X=a)=0$。</li>
+    <li>說出 $N(\mu,\sigma^2)$ 中 $\mu$、$\sigma$ 各控制什麼，並畫出大致的鐘形曲線。</li>
+    <li>寫出標準化公式，能查表求機率，也能由機率反查分界點。</li>
+    <li>不查表，用經驗法則估計 $\mu\pm k\sigma$ 之間的機率。</li>
+    <li>判斷二項分布能否用常態近似，並正確使用連續修正。</li>
+    <li>寫出 $\bar X$ 的平均與標準差，並用 $\sigma/\sqrt n$ 標準化。</li>
+    <li>計算 $95\%$ 與 $99\%$ 信賴區間，並說明它的正確意義。</li>
+  </ul>
+
+  <p>機率與統計的部分到這裡告一段落。本課把隨機性放進了「連續的曲線」，又從樣本推論到母體。下一課〈複數與複數平面〉換到另一個方向：把形如 $a+bi$ 的數畫成平面上的點，從代數走進幾何。</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_2_二項分布.html">← 上一課：二項分布</a>
+  <a href="lesson_4_複數與複數平面.html">下一課：複數與複數平面 →</a>
+</footer>
+</div>
+</body>
+</html>
