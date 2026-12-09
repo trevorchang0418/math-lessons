@@ -37,25 +37,30 @@
     <li><strong>三角比與廣義角</strong>（第 1 課〈三角函數與單位圓〉）：與 $x$ 軸正向夾角 $\theta$、距原點 $r$ 的點坐標是 $(r\cos\theta,\ r\sin\theta)$。</li>
     <li><strong>平行四邊形性質</strong>（國中）：兩組對邊平行且相等；對角線互相平分。</li>
     <li><strong>比例線段</strong>（國中）：平行線截比例線段、三角形中點連線定理。</li>
+    <li><strong>勾股定理</strong>（國中）：直角三角形兩股平方和等於斜邊平方。</li>
   </ul>
 </div>
 
 <div class="box tip">
   <span class="label">💡 這一課在學什麼、為什麼要學</span>
-  <p>到目前為止我們處理的量大多只有「多少」：長度、面積、溫度……這種只有大小的量叫做<strong>純量</strong>。但生活中有很多量，光說大小是不夠的：「向東北走 5 公里」與「向西走 5 公里」終點完全不同；「用 10 牛頓的力往右推」與「往上提」效果也不同。這種同時需要<strong>大小與方向</strong>才能說清楚的量，就是<strong>向量</strong>。</p>
+  <p>到目前為止我們處理的量大多只有「多少」：長度、面積、溫度……這種只有大小的量叫做<strong>純量</strong>（scalar）。例如「室內溫度 $25$ 度」「一根繩子長 $3$ 公尺」「一袋米重 $5$ 公斤」，說出數字就說清楚了。但生活中有很多量，光說大小是不夠的：「向東北走 $5$ 公里」與「向西走 $5$ 公里」終點完全不同；「用 $10$ 牛頓的力往右推」與「往上提」效果也不同。這種同時需要<strong>大小與方向</strong>才能說清楚的量，就是<strong>向量</strong>（vector）。</p>
   <p>向量的威力在於：它把幾何（線段、平行、分點、共線）變成代數（加減、乘以數字、解方程式）。很多國中要畫輔助線、找相似形的幾何題，用向量只要「設兩個基底向量，然後算」就能解決。這一課打好平面向量的基礎；下一課的內積處理角度與長度，之後的空間向量、空間中的平面與直線，全都建立在這一課之上。</p>
+  <p><strong>這一課怎麼讀？</strong>每一節都先說明「為什麼需要它」，再給定義、性質與推導，最後用例題示範「想法 → 逐步計算 → 檢查」。看不懂時，先回頭看該節的「為什麼？」方框與數字例子，大多數困惑都能靠它們解開。</p>
 </div>
 
 <!-- ===================== 一 ===================== -->
 <h2>一、向量的概念</h2>
 <p>先從一個問題開始：小明從 $A$ 點出發走到 $B$ 點，小華從 $C$ 點出發走到 $D$ 點。如果兩人走的路線<strong>長度一樣、方向也一樣</strong>，我們會說他們做了「同樣的位移」，即使出發點不同。這就是向量的核心想法：<strong>向量只在乎大小和方向，不在乎放在哪裡。</strong></p>
+<p>這裡的「位移」（displacement）是指：從出發點直接指向終點，移動了多遠、往哪個方向。它只看起點與終點，不看中間走了什麼路。例如一個直徑 $100$ 公尺的圓形跑道，小明繞一圈回到原點，他走的<strong>路程</strong>約為 $\pi\times100\approx314$ 公尺，但他的<strong>位移是 $\vec 0$</strong>，因為起點與終點重合。</p>
+<p>為什麼光有「大小」不夠？想像氣象報告說「風速每秒 $10$ 公尺」。這句話只說了大小。風從北方吹來或從南方吹來，對帆船的影響天差地遠。所以我們還需要記錄「往哪裡」，這就是向量需要同時具備大小與方向的原因。</p>
 
 <div class="box def">
   <span class="label">定義　向量、有向線段</span>
   <ul>
-    <li>同時具有<strong>大小</strong>與<strong>方向</strong>的量稱為<strong>向量</strong>。</li>
+    <li>同時具有<strong>大小</strong>與<strong>方向</strong>的量稱為<strong>向量</strong>。只有大小、沒有方向的量叫做<strong>純量</strong>，例如溫度、重量、長度。</li>
     <li>用帶箭頭的線段表示向量：從<strong>始點</strong> $A$ 指向<strong>終點</strong> $B$ 的有向線段記作 $\overrightarrow{AB}$。也常用單一字母 $\vec a$、$\vec b$ 表示向量。</li>
-    <li>向量的<strong>大小（長度）</strong>記作 $|\overrightarrow{AB}|$ 或 $|\vec a|$，就是線段 $\overline{AB}$ 的長，$|\overrightarrow{AB}|=\overline{AB}$。</li>
+    <li>向量的<strong>大小（長度）</strong>記作 $|\overrightarrow{AB}|$ 或 $|\vec a|$，就是線段 $\overline{AB}$ 的長，$|\overrightarrow{AB}|=\overline{AB}$。<br>
+    <strong>數字例子</strong>：$A(1,1)$ 指向 $B(4,5)$，水平差 $3$、鉛直差 $4$，由距離公式得 $|\overrightarrow{AB}|=\sqrt{3^2+4^2}=5$。（座標與長度的完整說明在第四節。）</li>
   </ul>
 </div>
 
@@ -73,18 +78,36 @@
 </svg>
 
 <div class="box def">
-  <span class="label">定義　相等向量、零向量、反向量</span>
+  <span class="label">定義　相等向量、零向量、反向量、單位向量</span>
   <ul>
-    <li><strong>相等向量</strong>：兩向量大小相同且方向相同，就稱相等，記作 $\vec a=\vec b$。<strong>位置可以不同</strong>，平移後能完全重合即相等。</li>
+    <li><strong>相等向量</strong>：兩向量大小相同且方向相同，就稱相等，記作 $\vec a=\vec b$。<strong>位置可以不同</strong>，平移後能完全重合即相等。例如從某地出發「向右 $3$ 格、向上 $4$ 格」，不論從哪裡出發，得到的都是同一個向量。</li>
     <li><strong>零向量</strong>：始點與終點重合的向量，例如 $\overrightarrow{AA}$，記作 $\vec 0$，長度為 $0$，方向不定（可視為任意方向）。</li>
     <li><strong>反向量</strong>：與 $\vec a$ 大小相同、方向相反的向量，記作 $-\vec a$。顯然 $\overrightarrow{BA}=-\overrightarrow{AB}$。</li>
-    <li><strong>單位向量</strong>：長度為 $1$ 的向量。</li>
+    <li><strong>單位向量</strong>：長度為 $1$ 的向量。例如向東 $1$ 公尺、向北 $1$ 公尺、東北方向長 $1$ 的向量，都是單位向量；方向不同，它們就是不同的向量。</li>
   </ul>
 </div>
 
+<figure>
+<svg width="600" height="200" viewBox="0 0 600 200" role="img" aria-label="四個位置不同的箭頭，大小與方向都相同，代表同一個向量 a">
+  <defs>
+    <marker id="v7c1" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1 L9,5 L0,9 Z" fill="#2f5d8a"/></marker>
+  </defs>
+  <line x1="30" y1="150" x2="130" y2="110" stroke="#2f5d8a" stroke-width="2.5" marker-end="url(#v7c1)"/>
+  <line x1="180" y1="150" x2="280" y2="110" stroke="#2f5d8a" stroke-width="2.5" marker-end="url(#v7c1)"/>
+  <line x1="330" y1="150" x2="430" y2="110" stroke="#2f5d8a" stroke-width="2.5" marker-end="url(#v7c1)"/>
+  <line x1="480" y1="150" x2="580" y2="110" stroke="#2f5d8a" stroke-width="2.5" marker-end="url(#v7c1)"/>
+  <circle cx="30" cy="150" r="3.5" fill="#1f2933"/><circle cx="180" cy="150" r="3.5" fill="#1f2933"/><circle cx="330" cy="150" r="3.5" fill="#1f2933"/><circle cx="480" cy="150" r="3.5" fill="#1f2933"/>
+  <text x="66" y="112" font-size="16" fill="#2f5d8a">a</text>
+  <text x="216" y="112" font-size="16" fill="#2f5d8a">a</text>
+  <text x="366" y="112" font-size="16" fill="#2f5d8a">a</text>
+  <text x="516" y="112" font-size="16" fill="#2f5d8a">a</text>
+</svg>
+<figcaption>圖 1　四個箭頭的位置不同（黑點是各自的始點），但長度與方向都相同，所以它們都代表同一個向量 $\vec a$。</figcaption>
+</figure>
+
 <div class="box why">
   <span class="label">為什麼「相等向量」可以不在同一個位置？</span>
-  向量描述的是「位移」這個動作：往哪個方向、移動多遠。「向東走 3 公尺」不論從教室還是從操場出發，都是同一個動作。所以只要大小與方向相同就是同一個向量。這個「可以自由平移」的特性非常重要：做向量加法時，我們會把一個向量平移，讓它的始點接到另一個向量的終點。<br>
+  向量描述的是「位移」這個動作：往哪個方向、移動多遠。「向東走 $3$ 公尺」不論從教室還是從操場出發，都是同一個動作。所以只要大小與方向相同就是同一個向量。這個「可以自由平移」的特性非常重要：做向量加法時，我們會把一個向量平移，讓它的始點接到另一個向量的終點。<br>
   由此還可以得到一個好用的判斷：若 $\overrightarrow{AB}=\overrightarrow{DC}$ 且 $A,B,C,D$ <strong>不共線</strong>，則 $\overline{AB}$ 與 $\overline{DC}$ 平行且等長，所以 $ABCD$ 是平行四邊形。
 </div>
 
@@ -92,10 +115,11 @@
   <span class="label">例題 1（基本）</span>
   正六邊形 $ABCDEF$ 的中心為 $O$。(1) 在圖中以這七個點為始點、終點的向量裡，找出所有與 $\overrightarrow{OA}$ 相等的向量。(2) 找出所有 $\overrightarrow{OA}$ 的反向量。
   <details><summary>看詳解</summary><div>
-    <strong>想法：</strong>正六邊形由 6 個正三角形組成，每條邊都和某條「中心到頂點」的線段平行且等長。要找相等向量，就找「長度等於邊長、方向與 $O\to A$ 相同」的有向線段。<br>
+    <strong>想法：</strong>正六邊形由 $6$ 個正三角形組成，每條邊都和某條「中心到頂點」的線段平行且等長。要找相等向量，就找「長度等於邊長、方向與 $O\to A$ 相同」的有向線段。<br>
     把頂點依逆時針排列，$\overrightarrow{OA}$ 方向朝右（設 $A$ 在 $O$ 的正右方）。<br>
     (1) 與 $\overline{OA}$ 平行的線段有 $\overline{CB}$、$\overline{DO}$、$\overline{EF}$（它們都與 $\overline{AD}$ 平行）。再看方向：$C\to B$、$D\to O$、$E\to F$ 都是朝右，所以
     $$\overrightarrow{OA}=\overrightarrow{CB}=\overrightarrow{DO}=\overrightarrow{EF}.$$
+    <strong>檢查</strong>：若取 $O=(0,0)$、$A=(1,0)$，則 $B=\left(\tfrac12,\tfrac{\sqrt3}{2}\right)$、$C=\left(-\tfrac12,\tfrac{\sqrt3}{2}\right)$、$D=(-1,0)$、$E=\left(-\tfrac12,-\tfrac{\sqrt3}{2}\right)$、$F=\left(\tfrac12,-\tfrac{\sqrt3}{2}\right)$。$\overrightarrow{CB}=\left(1,0\right)$、$\overrightarrow{DO}=(1,0)$、$\overrightarrow{EF}=(1,0)$，都等於 $\overrightarrow{OA}=(1,0)$，數字上也對得上。<br>
     (2) 反向量就是把上面每一個反過來：$\overrightarrow{AO}$、$\overrightarrow{BC}$、$\overrightarrow{OD}$、$\overrightarrow{FE}$。
   </div></details>
 </div>
@@ -108,16 +132,71 @@
   (3) 單位向量都相等。<br>
   (4) 若 $\vec a=\vec b$ 且 $\vec b=\vec c$，則 $\vec a=\vec c$。
   <details><summary>看詳解</summary><div>
-    (1) <strong>錯</strong>。只有大小相等，方向可能不同，例如向東 1 公尺與向北 1 公尺。<br>
+    (1) <strong>錯</strong>。只有大小相等，方向可能不同，例如向東 $1$ 公尺與向北 $1$ 公尺。兩者長度都是 $1$，卻不相等。<br>
     (2) <strong>錯</strong>。若 $A,B,C,D$ 四點在同一直線上（例如 $A(0),B(1),D(2),C(3)$ 在數線上），$\overrightarrow{AB}=\overrightarrow{DC}$ 仍成立，但圍不成平行四邊形。要加上「四點不共線」。<br>
-    (3) <strong>錯</strong>。單位向量只規定長度為 1，方向可以任意，所以有無限多個不同的單位向量。<br>
-    (4) <strong>對</strong>。大小、方向都相同的關係可以傳遞。
+    (3) <strong>錯</strong>。單位向量只規定長度為 $1$，方向可以任意，所以有無限多個不同的單位向量。<br>
+    (4) <strong>對</strong>。大小、方向都相同的關係可以傳遞：兩者大小都等於 $\vec a$ 的大小，方向也都與 $\vec a$ 相同，所以 $\vec a=\vec c$。
   </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（逆向：由相等條件找終點）</span>
+  在數線上，向右的向量記為正數、向左的記為負數；$\overrightarrow{AB}$ 的值是「終點位置減始點位置」。數線上有三點 $A(2)$、$B(7)$、$C(-1)$（括號內是點的位置）。若 $\overrightarrow{AB}=\overrightarrow{CD}$，求點 $D$ 的位置。
+  <details><summary>看詳解</summary><div>
+    <strong>想法</strong>：數線上的向量只有兩種方向，所以兩向量相等，只要「數值相同」，也就是「方向相同」與「長度相同」兩件事同時成立。先算出 $\overrightarrow{AB}$ 的值，再把它從 $C$ 出發接過去。<br>
+    <strong>第一步（算出向量的值）</strong>：$\overrightarrow{AB}=7-2=5$，表示「向右 $5$ 格」。<br>
+    <strong>第二步（從 $C$ 出發）</strong>：$\overrightarrow{CD}$ 也要等於 $5$，所以 $D-C=5$，即 $D=C+5=-1+5=4$。<br>
+    <strong>檢查</strong>：$\overrightarrow{CD}=4-(-1)=5$，與 $\overrightarrow{AB}=5$ 相同，都是向右 $5$ 格。正確。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4（應用：生活中的位移）</span>
+  小明與小華在學校操場上。小明從旗桿出發往北走 $20$ 公尺到講台，小華從教室出發往北走 $20$ 公尺到圖書館。(1) 兩人的位移是否相等？(2) 兩人走的路程是否相等？
+  <details><summary>看詳解</summary><div>
+    <strong>想法</strong>：位移只看「起點到終點」，路程則看「實際走過的路線」。兩個問題要分開看。<br>
+    (1) <strong>相等</strong>。兩人的位移大小都是 $20$ 公尺、方向都是向北，這兩個向量相等。出發點不同沒有關係，就像前面說的，位置可以不同。<br>
+    (2) 若兩人都是直線走，路程都是 $20$ 公尺，相等。但如果小明為了繞過花圃，多走了 $10$ 公尺，路程就是 $30$ 公尺，不相等；位移卻仍然相等。<br>
+    <strong>結論</strong>：位移相等不代表路程相等，這正是向量與「路程」的差別。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5（易錯陷阱：$\overrightarrow{AB}+\overrightarrow{BA}$ 與 $\overrightarrow{AB}-\overrightarrow{BA}$）</span>
+  化簡：(1) $\overrightarrow{AB}+\overrightarrow{BA}$；(2) $\overrightarrow{AB}-\overrightarrow{BA}$；(3) 若 $|\overrightarrow{AB}|=4$，求 $|\overrightarrow{AB}-\overrightarrow{BA}|$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法</strong>：$\overrightarrow{BA}$ 是 $\overrightarrow{AB}$ 的反向量，兩者「方向相反、長度相同」。加上反向量會抵消，減去反向量則等於再加一次同向的量。<br>
+    (1) $\overrightarrow{BA}=-\overrightarrow{AB}$，所以 $\overrightarrow{AB}+\overrightarrow{BA}=\overrightarrow{AB}-\overrightarrow{AB}=\vec 0$。<br>
+    (2) 減去反向量等於加上它的反向量的反向：$\overrightarrow{AB}-\overrightarrow{BA}=\overrightarrow{AB}+\overrightarrow{AB}=2\overrightarrow{AB}$。（「兩倍向量」的正式定義在第三節。）<br>
+    (3) $2\overrightarrow{AB}$ 與 $\overrightarrow{AB}$ 同向、長度是兩倍，所以 $|2\overrightarrow{AB}|=2\times4=8$。<br>
+    <strong>檢查</strong>：在數線上取 $A(0)$、$B(4)$，則 $\overrightarrow{AB}=4$、$\overrightarrow{BA}=-4$，$\overrightarrow{AB}-\overrightarrow{BA}=4-(-4)=8$，長度為 $8$，與 (3) 相符。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ol>
+    <li><strong>把「相等」只看成「長度相等」</strong>：$|\vec a|=|\vec b|$ 只能說明長度一樣，方向不同時兩者並不相等（例題 2 (1)）。</li>
+    <li><strong>把零向量當成「沒有東西」而忽略它</strong>：$\overrightarrow{AA}=\vec 0$ 在加法中很重要，例如 $\vec a+\vec 0=\vec a$，寫完之後不能隨便省略。</li>
+    <li><strong>把反向量寫成「長度為負」</strong>：$-\vec a$ 的長度仍是 $|\vec a|$（正數），只是方向相反。長度永遠不會是負數。</li>
+    <li><strong>把 $\overrightarrow{AB}-\overrightarrow{BA}$ 算成 $\vec 0$</strong>：減的是反向量，所以要變成加法，結果是 $2\overrightarrow{AB}$（例題 5）。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>向量 = 大小 + 方向；位置無關，可以自由平移。</li>
+    <li>相等 ⇔ 長度相同且方向相同；位置不影響相等。</li>
+    <li>零向量 $\vec 0$ 長度為 $0$；反向量 $-\vec a$ 長度不變、方向相反，且 $\overrightarrow{BA}=-\overrightarrow{AB}$。</li>
+    <li>單位向量長度為 $1$、方向可以任意，因此有無限多個。</li>
+  </ol>
 </div>
 
 <!-- ===================== 二 ===================== -->
 <h2>二、向量的加法與減法</h2>
 <p>先走 $\overrightarrow{AB}$，再走 $\overrightarrow{BC}$，總位移是什麼？顯然是從 $A$ 直接到 $C$，也就是 $\overrightarrow{AC}$。這就是向量加法的由來：<strong>兩次位移的合成</strong>。</p>
+<p>注意，這裡的「合成」不是把長度直接相加。向東走 $3$ 公尺、再向北走 $4$ 公尺，總位移的長度是 $5$ 公尺（直角三角形的斜邊），而不是 $7$ 公尺。加法必須同時考慮方向，這正是向量加法和一般數字加法最大的不同。</p>
 
 <div class="box def">
   <span class="label">定義　向量的加法</span>
@@ -173,16 +252,75 @@
   </ul>
 </div>
 
+<div class="box why">
+  <span class="label">🔍 推導：結合律為什麼成立？</span>
+  <p>取一點 $O$，依序作 $\overrightarrow{OA}=\vec a$、$\overrightarrow{AB}=\vec b$、$\overrightarrow{BC}=\vec c$（每一段都從上一段的終點接著畫，這是合法的平移）。</p>
+  <ol>
+    <li><strong>左邊</strong>：$\vec a+\vec b=\overrightarrow{OA}+\overrightarrow{AB}=\overrightarrow{OB}$（頭尾相接）。再加 $\vec c$：$(\vec a+\vec b)+\vec c=\overrightarrow{OB}+\overrightarrow{BC}=\overrightarrow{OC}$。</li>
+    <li><strong>右邊</strong>：$\vec b+\vec c=\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$（頭尾相接）。再把 $\vec a$ 加在前面：$\vec a+(\vec b+\vec c)=\overrightarrow{OA}+\overrightarrow{AC}=\overrightarrow{OC}$。</li>
+    <li>兩邊都得到 $\overrightarrow{OC}$，所以兩邊相等。</li>
+  </ol>
+  <p><strong>數字驗證</strong>：在數線上取 $\vec a=2$、$\vec b=3$、$\vec c=-4$（數線上的向量用帶正負號的數表示）。左邊 $(2+3)+(-4)=1$；右邊 $2+(3-4)=2+(-1)=1$，兩邊相等。</p>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 推導：$\vec a+(-\vec a)=\vec 0$ 與 $\vec a+\vec 0=\vec a$</span>
+  <ol>
+    <li>設 $\vec a=\overrightarrow{AB}$，則它的反向量是 $-\vec a=\overrightarrow{BA}$（從 $B$ 回到 $A$，大小相同、方向相反）。</li>
+    <li>由頭尾相接，$\vec a+(-\vec a)=\overrightarrow{AB}+\overrightarrow{BA}=\overrightarrow{AA}$。</li>
+    <li>$\overrightarrow{AA}$ 的始點與終點重合，長度為 $0$，就是零向量 $\vec 0$。所以 $\vec a+(-\vec a)=\vec 0$。</li>
+    <li>同理，$\vec a+\vec 0=\overrightarrow{AB}+\overrightarrow{BB}=\overrightarrow{AB}=\vec a$，因為 $\overrightarrow{BB}$ 不改變任何位移。</li>
+  </ol>
+  <p><strong>數字驗證</strong>：數線上 $\vec a=5$，則 $-\vec a=-5$，$5+(-5)=0$。</p>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 推導：多段頭尾相接為什麼等於「起點到終點」？</span>
+  <p>以四段為例：$\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CD}+\overrightarrow{DE}$。</p>
+  <ol>
+    <li>先合併前兩段：$\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$（頭尾相接）。</li>
+    <li>把它與第三段合併：$\overrightarrow{AC}+\overrightarrow{CD}=\overrightarrow{AD}$。</li>
+    <li>再與最後一段合併：$\overrightarrow{AD}+\overrightarrow{DE}=\overrightarrow{AE}$。</li>
+    <li>每合併一次，段數就少一段，因此 $n$ 段頭尾相接，一定可以一路合併成「第一段的始點到最後一段的終點」。若終點與起點重合，結果就是 $\vec 0$。</li>
+  </ol>
+  <p><strong>數字驗證</strong>：數線上依序走 $+2$、$-5$、$+3$、$+1$（每一段的值），總和 $2-5+3+1=1$。起點 $A(0)$ 走完後的位置是 $0+1=1$，與總和相同。</p>
+</div>
+
 <div class="box def">
   <span class="label">定義　向量的減法</span>
   $\vec a-\vec b=\vec a+(-\vec b)$。若 $\vec a=\overrightarrow{OA}$、$\vec b=\overrightarrow{OB}$ 共始點，則
   $$\overrightarrow{OA}-\overrightarrow{OB}=\overrightarrow{BA}\qquad(\text{終點減始點：指向「被減的」})$$
 </div>
 
+<figure>
+<svg width="460" height="240" viewBox="0 0 460 240" role="img" aria-label="向量減法：OA 減 OB 等於 BA，BA 從 B 指向 A">
+  <defs>
+    <marker id="v7b1" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1 L9,5 L0,9 Z" fill="#2f5d8a"/></marker>
+    <marker id="v7b2" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1 L9,5 L0,9 Z" fill="#b5523b"/></marker>
+  </defs>
+  <line x1="70" y1="200" x2="330" y2="120" stroke="#2f5d8a" stroke-width="2.5" marker-end="url(#v7b1)"/>
+  <line x1="70" y1="200" x2="270" y2="50" stroke="#2f5d8a" stroke-width="2.5" marker-end="url(#v7b1)"/>
+  <line x1="270" y1="50" x2="330" y2="120" stroke="#b5523b" stroke-width="2.5" marker-end="url(#v7b2)"/>
+  <circle cx="70" cy="200" r="4" fill="#1f2933"/><circle cx="330" cy="120" r="4" fill="#1f2933"/><circle cx="270" cy="50" r="4" fill="#1f2933"/>
+  <text x="44" y="194" font-size="16" fill="#1f2933">O</text>
+  <text x="340" y="126" font-size="16" fill="#1f2933">A</text>
+  <text x="280" y="42" font-size="16" fill="#1f2933">B</text>
+  <text x="212" y="184" font-size="15" fill="#2f5d8a">OA</text>
+  <text x="128" y="112" font-size="15" fill="#2f5d8a">OB</text>
+  <text x="284" y="100" font-size="15" fill="#b5523b">BA</text>
+</svg>
+<figcaption>圖 2　$\overrightarrow{OA}-\overrightarrow{OB}=\overrightarrow{BA}$。藍色為 $\overrightarrow{OA}$、$\overrightarrow{OB}$，紅色為結果 $\overrightarrow{BA}$。</figcaption>
+</figure>
+
 <div class="box why">
   <span class="label">為什麼 $\overrightarrow{OA}-\overrightarrow{OB}=\overrightarrow{BA}$？</span>
-  要找一個向量 $\vec x$ 使 $\vec b+\vec x=\vec a$。由三角形法，$\overrightarrow{OB}+\overrightarrow{BA}=\overrightarrow{OA}$，所以 $\vec x=\overrightarrow{BA}$。<br>
-  記法：「<strong>任何向量都可以寫成「終點的位置」減「始點的位置」</strong>」：$\overrightarrow{AB}=\overrightarrow{OB}-\overrightarrow{OA}$。這個式子是後面坐標化與分點公式的關鍵。
+  <ol>
+    <li>減去 $\overrightarrow{OB}$ 就是加上它的反向量：$\overrightarrow{OA}-\overrightarrow{OB}=\overrightarrow{OA}+(-\overrightarrow{OB})$。</li>
+    <li>$\overrightarrow{OB}$ 的反向量是 $\overrightarrow{BO}$，所以 $\overrightarrow{OA}+\overrightarrow{BO}$。</li>
+    <li>交換加數（交換律）：$\overrightarrow{BO}+\overrightarrow{OA}$。這是「先從 $B$ 到 $O$，再從 $O$ 到 $A$」，由頭尾相接等於 $\overrightarrow{BA}$。</li>
+  </ol>
+  <p>另一個更簡單的記法是：<strong>任何向量都可以寫成「終點的位置」減「始點的位置」</strong>：$\overrightarrow{AB}=\overrightarrow{OB}-\overrightarrow{OA}$。這個式子是後面坐標化與分點公式的關鍵。</p>
+  <p><strong>數字驗證</strong>：數線上 $O=0$、$A=5$、$B=2$。$\overrightarrow{OA}-\overrightarrow{OB}=5-2=3$；$\overrightarrow{BA}=A-B=5-2=3$，兩者相等。</p>
 </div>
 
 <div class="box thm">
@@ -192,70 +330,167 @@
 </div>
 
 <div class="box why">
-  <span class="label">為什麼？</span>
-  $\vec a$、$\vec b$、$\vec a+\vec b$ 用三角形法會圍成一個三角形的三邊，而三角形「兩邊之和大於第三邊，兩邊之差小於第三邊」。三角形「壓扁」成一直線時才會取到等號：同向時長度直接相加，反向時長度相減。
+  <span class="label">🔍 推導：三角不等式的兩側各從哪裡來？</span>
+  <ol>
+    <li><strong>右邊</strong>：把 $\vec a,\ \vec b,\ \vec a+\vec b$ 用三角形法畫出來，它們恰好圍成一個三角形的三邊（$\vec a$、$\vec b$ 的兩邊接在一起，第三邊就是 $\vec a+\vec b$）。三角形任兩邊之和大於或等於第三邊，所以 $|\vec a+\vec b|\le|\vec a|+|\vec b|$。</li>
+    <li><strong>左邊</strong>：把右邊的結果套用到 $\vec a+\vec b$ 與 $-\vec b$ 上。因為 $(\vec a+\vec b)+(-\vec b)=\vec a$，所以 $|\vec a|\le|\vec a+\vec b|+|-\vec b|=|\vec a+\vec b|+|\vec b|$，移項得 $|\vec a|-|\vec b|\le|\vec a+\vec b|$。</li>
+    <li>交換 $\vec a$ 與 $\vec b$ 的角色，同理得 $|\vec b|-|\vec a|\le|\vec a+\vec b|$。這兩個不等式合起來，就是 $\big||\vec a|-|\vec b|\big|\le|\vec a+\vec b|$。</li>
+    <li><strong>等號</strong>：右式等號要求三角形「壓扁」成一直線，且兩邊同向（長度直接相加）；左式等號則是反向（長度相減）。</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">為什麼？（直觀記憶）</span>
+  三角形「兩邊之和大於第三邊，兩邊之差小於第三邊」。三角形「壓扁」成一直線時才會取到等號：同向時長度直接相加，反向時長度相減。
 </div>
 
 <div class="box ex">
-  <span class="label">例題 3（基本）</span>
+  <span class="label">例題 6（基本）</span>
   化簡：(1) $\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CD}$；(2) $\overrightarrow{AB}-\overrightarrow{AC}+\overrightarrow{BD}-\overrightarrow{CD}$。
   <details><summary>看詳解</summary><div>
     (1) 頭尾相接：$A\to B\to C\to D$，所以結果是 $\overrightarrow{AD}$。<br>
-    (2) <strong>想法：</strong>減法先換成加反向量，再找可以頭尾相接的組合。<br>
-    $\overrightarrow{AB}-\overrightarrow{AC}$：共始點 $A$ 相減，指向被減的 $B$，得 $\overrightarrow{CB}$。<br>
+    (2) <strong>想法：</strong>減法先換成加反向量，再找可以頭尾相接的組合；或直接用「共始點相減，指向被減的」規則。<br>
+    $\overrightarrow{AB}-\overrightarrow{AC}$：共始點 $A$ 相減，指向被減的 $C$，得 $\overrightarrow{CB}$。<br>
     $\overrightarrow{CB}+\overrightarrow{BD}=\overrightarrow{CD}$（頭尾相接）。<br>
-    $\overrightarrow{CD}-\overrightarrow{CD}=\vec 0$。所以原式 $=\vec 0$。
+    $\overrightarrow{CD}-\overrightarrow{CD}=\vec 0$。所以原式 $=\vec 0$。<br>
+    <strong>檢查</strong>：在數線上取 $A(0)$、$B(1)$、$C(3)$、$D(2)$，則 $\overrightarrow{AB}=1$、$\overrightarrow{AC}=3$、$\overrightarrow{BD}=1$、$\overrightarrow{CD}=-1$。原式 $=1-3+1-(-1)=0$。
   </div></details>
 </div>
 
 <div class="box ex">
-  <span class="label">例題 4（應用）</span>
+  <span class="label">例題 7（應用：平行四邊形中的表示）</span>
   平行四邊形 $ABCD$ 中，設 $\overrightarrow{AB}=\vec a$、$\overrightarrow{AD}=\vec b$，$M$ 為 $\overline{CD}$ 中點。用 $\vec a,\vec b$ 表示 $\overrightarrow{AC}$、$\overrightarrow{BD}$、$\overrightarrow{AM}$、$\overrightarrow{BM}$。
   <details><summary>看詳解</summary><div>
     <strong>想法：</strong>任何向量都想辦法「沿著已知向量走過去」。<br>
     $\overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{BC}$，而 $\overrightarrow{BC}=\overrightarrow{AD}=\vec b$（平行四邊形對邊），所以 $\overrightarrow{AC}=\vec a+\vec b$。<br>
     $\overrightarrow{BD}=\overrightarrow{AD}-\overrightarrow{AB}=\vec b-\vec a$（共始點 $A$ 相減，指向 $D$）。<br>
-    $\overrightarrow{AM}=\overrightarrow{AD}+\overrightarrow{DM}$，$\overrightarrow{DM}=\tfrac12\overrightarrow{DC}=\tfrac12\vec a$，所以 $\overrightarrow{AM}=\vec b+\tfrac12\vec a$。<br>
-    $\overrightarrow{BM}=\overrightarrow{AM}-\overrightarrow{AB}=\tfrac12\vec a+\vec b-\vec a=-\tfrac12\vec a+\vec b$。
+    $\overrightarrow{AM}=\overrightarrow{AD}+\overrightarrow{DM}$，$\overrightarrow{DM}=\tfrac12\overrightarrow{DC}=\tfrac12\vec a$（因為 $\overrightarrow{DC}=\overrightarrow{AB}=\vec a$），所以 $\overrightarrow{AM}=\vec b+\tfrac12\vec a$。<br>
+    $\overrightarrow{BM}=\overrightarrow{AM}-\overrightarrow{AB}=\tfrac12\vec a+\vec b-\vec a=-\tfrac12\vec a+\vec b$。<br>
+    <strong>檢查</strong>：取 $A=(0,0)$、$B=(4,0)$、$D=(1,3)$，則 $C=B+D-A=(5,3)$，$M$ 為 $\overline{CD}$ 中點 $=(3,3)$。$\overrightarrow{AM}=(3,3)$，而 $\vec b+\tfrac12\vec a=(1,3)+\tfrac12(4,0)=(3,3)$，相符。
   </div></details>
 </div>
 
 <div class="box ex">
-  <span class="label">例題 5（三角不等式）</span>
-  已知 $|\vec a|=3$、$|\vec b|=5$，求 $|\vec a+\vec b|$ 的範圍；又何時取得最大值與最小值？
+  <span class="label">例題 8（逆向：由向量式求點）</span>
+  數線上有兩點 $A(1)$、$B(7)$。求一點 $P(p)$，使得 $\overrightarrow{PA}+\overrightarrow{PB}=\vec 0$。
   <details><summary>看詳解</summary><div>
-    由三角不等式 $|5-3|\le|\vec a+\vec b|\le 3+5$，得 $2\le|\vec a+\vec b|\le 8$。<br>
-    同向時最大為 $8$；反向時最小為 $2$。兩者之間的每個值都取得到（夾角從 $0^\circ$ 連續變到 $180^\circ$ 時，長度連續變化）。
+    <strong>想法</strong>：未知點 $P$ 的位置 $p$ 就是未知數。先把兩個向量寫成「終點位置減始點位置」，就能列出方程式。<br>
+    <strong>第一步（寫成位置差）</strong>：$\overrightarrow{PA}=1-p$，$\overrightarrow{PB}=7-p$。<br>
+    <strong>第二步（列方程式）</strong>：$(1-p)+(7-p)=0$，即 $8-2p=0$，得 $p=4$。<br>
+    <strong>第三步（檢查）</strong>：$\overrightarrow{PA}=1-4=-3$，$\overrightarrow{PB}=7-4=3$，和為 $0$，正確。<br>
+    <strong>觀察</strong>：$P=4$ 恰是 $A$、$B$ 的中點，這正是「$\overrightarrow{PA}+\overrightarrow{PB}=\vec 0$ 代表 $P$ 是 $\overline{AB}$ 的中點」的一維版本，第五節會再用到。
   </div></details>
 </div>
 
+<div class="box ex">
+  <span class="label">例題 9（應用：船速與水流的合成）</span>
+  一艘船在靜水中以每小時 $3$ 公里的速度向東航行，水流以每小時 $4$ 公里的速度向北流。船實際的速度（<strong>合速度</strong>）是多少？方向如何？
+  <details><summary>看詳解</summary><div>
+    <strong>想法</strong>：船的實際速度是「船自己的速度」與「水流速度」兩個向量的和。它們互相垂直，所以用三角形法得到的是直角三角形，直接用勾股定理。<br>
+    <strong>第一步（列出向量）</strong>：船速 $\vec u$ 向東、長 $3$；水流 $\vec w$ 向北、長 $4$。合速度 $\vec u+\vec w$。<br>
+    <strong>第二步（三角形法）</strong>：把 $\vec w$ 接在 $\vec u$ 的終點後面，從起點到終點的向量就是合速度，兩段互相垂直。<br>
+    <strong>第三步（長度）</strong>：$|\vec u+\vec w|=\sqrt{3^2+4^2}=\sqrt{25}=5$ 公里／小時。<br>
+    <strong>第四步（方向）</strong>：與正東的夾角 $\theta$ 滿足 $\tan\theta=\dfrac{4}{3}$，$\theta\approx53.13^\circ$，所以合速度是「東偏北約 $53.13^\circ$」。<br>
+    <strong>檢查</strong>：合速度長度 $5$ 落在三角不等式的範圍 $|3-4|\le5\le3+4$，即 $1\le5\le7$ 之間，合理。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（三角不等式：長度的範圍）</span>
+  已知 $|\vec a|=3$、$|\vec b|=5$，求 $|\vec a+\vec b|$ 的範圍；又何時取得最大值與最小值？
+  <details><summary>看詳解</summary><div>
+    由三角不等式 $|5-3|\le|\vec a+\vec b|\le 3+5$，得 $2\le|\vec a+\vec b|\le 8$。<br>
+    同向時最大為 $8$；反向時最小為 $2$。兩者之間的每個值都取得到（夾角從 $0^\circ$ 連續變到 $180^\circ$ 時，長度連續變化）。<br>
+    <strong>檢查</strong>：若兩向量垂直，由勾股定理，$|\vec a+\vec b|=\sqrt{3^2+5^2}=\sqrt{34}\approx5.83$，確實落在 $[2,8]$ 之間。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ol>
+    <li><strong>把向量加法當成長度相加</strong>：寫 $|\vec a+\vec b|=|\vec a|+|\vec b|$。只有同向時才成立；一般只有 $|\vec a+\vec b|\le|\vec a|+|\vec b|$（例題 9 的 $3+4\ne5$）。</li>
+    <li><strong>減法起點寫錯</strong>：把 $\overrightarrow{OA}-\overrightarrow{OB}$ 寫成 $\overrightarrow{AB}$。正確是 $\overrightarrow{BA}$（指向被減的 $A$）。</li>
+    <li><strong>三角不等式的等號條件寫反</strong>：右式等號是同向，左式等號是反向。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>加法有兩種畫法：三角形法（頭尾相接）與平行四邊形法（共始點，對角線）；結果相同。</li>
+    <li>運算律：交換律、結合律、零向量與反向量都能用頭尾相接證明。</li>
+    <li>減法：$\overrightarrow{OA}-\overrightarrow{OB}=\overrightarrow{BA}$，任何向量都可以寫成「終點位置減始點位置」。</li>
+    <li>$\big||\vec a|-|\vec b|\big|\le|\vec a+\vec b|\le|\vec a|+|\vec b|$，同向取最大、反向取最小。</li>
+  </ol>
+</div>
 <!-- ===================== 三 ===================== -->
 <h2>三、係數積與向量平行</h2>
-<p>$\vec a+\vec a$ 是什麼？同一方向走兩次，方向不變、長度變兩倍，很自然記作 $2\vec a$。推廣到任意實數倍，就是係數積。</p>
+<p>$\vec a+\vec a$ 是什麼？同一方向走兩次，方向不變、長度變兩倍，很自然記作 $2\vec a$。推廣到任意實數倍，就是係數積。這裡所說的「係數」，指的是<strong>實數</strong>，例如 $2$、$-\tfrac12$、$\sqrt2$ 都可以。</p>
+<p>生活中的例子：若一艘船的速度向量 $\vec v$ 是「向東 $3$ 公里／小時」，那麼 $3$ 小時後的位移就是 $3\vec v$，表示向東 $9$ 公里。係數 $3$ 不改變方向，只改變「多少」；若係數是負數，例如 $-1$，就表示方向反過來。</p>
 
 <div class="box def">
   <span class="label">定義　係數積（實數乘向量）</span>
-  設 $r$ 為實數，$r\vec a$ 是一個向量：
+  <p>設 $r$ 為實數，$r\vec a$ 是一個向量：</p>
   <ul>
     <li>長度：$|r\vec a|=|r|\,|\vec a|$。</li>
     <li>方向：$r\gt 0$ 時與 $\vec a$ 同向；$r\lt 0$ 時與 $\vec a$ 反向；$r=0$ 時 $r\vec a=\vec 0$。</li>
   </ul>
+  <p><strong>數字例子</strong>：若 $|\vec a|=3$，則 $2\vec a$ 與 $\vec a$ 同向、長 $6$；$-\tfrac32\vec a$ 與 $\vec a$ 反向、長 $\tfrac32\times3=4.5$。</p>
+</div>
+
+<figure>
+<svg width="460" height="190" viewBox="0 0 460 190" role="img" aria-label="三列箭頭：a 向右長 3，2a 向右長 6，負的 1.5 倍 a 向左長 4.5；三者始點都在 x 等於 200 的位置">
+  <defs>
+    <marker id="v7d1" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1 L9,5 L0,9 Z" fill="#2f5d8a"/></marker>
+    <marker id="v7d2" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1 L9,5 L0,9 Z" fill="#b5523b"/></marker>
+  </defs>
+  <line x1="200" y1="50" x2="300" y2="50" stroke="#2f5d8a" stroke-width="2.5" marker-end="url(#v7d1)"/>
+  <line x1="200" y1="95" x2="400" y2="95" stroke="#2f5d8a" stroke-width="2.5" marker-end="url(#v7d1)"/>
+  <line x1="200" y1="140" x2="50" y2="140" stroke="#b5523b" stroke-width="2.5" marker-end="url(#v7d2)"/>
+  <circle cx="200" cy="50" r="3.5" fill="#1f2933"/><circle cx="200" cy="95" r="3.5" fill="#1f2933"/><circle cx="200" cy="140" r="3.5" fill="#1f2933"/>
+  <text x="308" y="55" font-size="15" fill="#2f5d8a">a（長 3）</text>
+  <text x="300" y="86" font-size="15" fill="#2f5d8a">2a（長 6，同向）</text>
+  <text x="60" y="162" font-size="15" fill="#b5523b">−1.5a（長 4.5，反向）</text>
+</svg>
+<figcaption>圖 3　三列的始點都對齊在同一位置，只是為了比較而錯開高度。$2\vec a$ 與 $\vec a$ 同向、變兩倍長；$-1.5\vec a$ 向左、長 $4.5$。</figcaption>
+</figure>
+
+<div class="box why">
+  <span class="label">🔍 推導：為什麼 $|r\vec a|=|r|\,|\vec a|$？</span>
+  <ol>
+    <li><strong>整數情形</strong>（$r=2,3,\dots$）：$2\vec a=\vec a+\vec a$。兩段同方向，首尾接起來，長度直接相加，所以 $|2\vec a|=|\vec a|+|\vec a|=2|\vec a|$。同理 $|n\vec a|=n|\vec a|$。</li>
+    <li><strong>分數情形</strong>（如 $\tfrac12\vec a$）：$\tfrac12\vec a$ 與 $\vec a$ 同向，而 $\vec a=2\cdot\left(\tfrac12\vec a\right)$，由上一點 $|\vec a|=2\left|\tfrac12\vec a\right|$，故 $\left|\tfrac12\vec a\right|=\tfrac12|\vec a|$。一般分數 $\tfrac mn$ 同理。</li>
+    <li><strong>負係數</strong>：$r\lt 0$ 時，$r\vec a$ 與 $-r\vec a$ 方向相反，但長度都是 $|r|\,|\vec a|$，因為長度本身不會是負數。</li>
+  </ol>
+  <p><strong>數字驗證</strong>：$|\vec a|=3$，$\left|-\tfrac32\vec a\right|=\tfrac32\times3=4.5$，與 $\left|-\tfrac32\right|\cdot|\vec a|$ 相同。</p>
 </div>
 
 <div class="box thm">
   <span class="label">性質　係數積的運算律</span>
-  對實數 $r,s$ 與向量 $\vec a,\vec b$：
+  <p>對實數 $r,s$ 與向量 $\vec a,\vec b$：</p>
   <ul>
     <li>$r(s\vec a)=(rs)\vec a$</li>
     <li>$(r+s)\vec a=r\vec a+s\vec a$</li>
     <li>$r(\vec a+\vec b)=r\vec a+r\vec b$</li>
   </ul>
-  所以向量式可以像多項式一樣「合併同類項、移項」，例如 $3\vec x-\vec a=\vec x+\vec b\Rightarrow\vec x=\tfrac12(\vec a+\vec b)$。
+  <p>所以向量式可以像多項式一樣「合併同類項、移項」，例如 $3\vec x-\vec a=\vec x+\vec b\Rightarrow\vec x=\tfrac12(\vec a+\vec b)$。</p>
 </div>
 
 <div class="box why">
-  <span class="label">為什麼 $r(\vec a+\vec b)=r\vec a+r\vec b$？</span>
-  以 $r\gt 0$ 為例：$\vec a,\vec b,\vec a+\vec b$ 圍成三角形；$r\vec a,r\vec b$ 圍出的三角形是原三角形放大 $r$ 倍的相似形（夾角相同、兩邊成比例），所以第三邊也是原來的 $r$ 倍且方向相同，即 $r\vec a+r\vec b=r(\vec a+\vec b)$。$r\lt 0$ 時再整個轉 $180^\circ$ 即可。
+  <span class="label">🔍 推導：$r(s\vec a)=(rs)\vec a$ 與 $(r+s)\vec a=r\vec a+s\vec a$</span>
+  <p><strong>(1) 先看 $r(s\vec a)=(rs)\vec a$。</strong></p>
+  <ol>
+    <li><strong>長度</strong>：$|r(s\vec a)|=|r|\,|s\vec a|=|r|\,|s|\,|\vec a|=|rs|\,|\vec a|=|(rs)\vec a|$。</li>
+    <li><strong>方向</strong>：$s\vec a$ 的方向由 $s$ 的正負決定（正同向、負反向）；再乘上 $r$，方向再由 $r$ 的正負決定。兩次「正負」合起來，就是 $rs$ 的正負。所以 $r(s\vec a)$ 與 $(rs)\vec a$ 方向相同。</li>
+  </ol>
+  <p><strong>(2) 再看 $(r+s)\vec a=r\vec a+s\vec a$。</strong>分三種情形：</p>
+  <ul>
+    <li>若 $r,s$ 同號：$r\vec a$ 與 $s\vec a$ 同向，首尾接起來長度相加，$|r\vec a+s\vec a|=(|r|+|s|)|\vec a|=|r+s|\,|\vec a|$，方向由 $r+s$ 的正負決定，與 $(r+s)\vec a$ 相同。</li>
+    <li>若 $r,s$ 異號：$r\vec a$ 與 $s\vec a$ 反向，長度相減，$|r\vec a+s\vec a|=\big||r|-|s|\big|\,|\vec a|=|r+s|\,|\vec a|$，方向由「絕對值較大的那一個」決定，這正好就是 $r+s$ 的正負號所指的方向。</li>
+    <li>若 $r$ 或 $s$ 為 $0$：等式顯然成立。</li>
+  </ul>
+  <p>三種情形都得到「長度 $|r+s|\,|\vec a|$、方向由 $r+s$ 的正負決定」，正是 $(r+s)\vec a$，所以等式成立。</p>
+  <p><strong>數字驗證</strong>：取數線上 $\vec a=3$。$(2+(-5))\cdot 3=-9$；$2\cdot3+(-5)\cdot3=6-15=-9$，相等。再驗 (1)：$r=2$、$s=-4$，$r(s\vec a)=2\cdot(-12)=-24$，$(rs)\vec a=(-8)\cdot3=-24$，相等。</p>
 </div>
 
 <div class="box thm">
@@ -268,32 +503,102 @@
 </div>
 
 <div class="box why">
-  <span class="label">證明最後一條：不平行時係數只能是 0</span>
-  假設 $x\ne0$，則 $\vec a=-\dfrac{y}{x}\vec b$，這表示 $\vec a$ 是 $\vec b$ 的實數倍，與「$\vec a,\vec b$ 不平行」矛盾。所以 $x=0$，代回得 $y\vec b=\vec 0$，又 $\vec b\ne\vec 0$，所以 $y=0$。<br>
-  這條性質讓我們可以「<strong>比較係數</strong>」：若 $x_1\vec a+y_1\vec b=x_2\vec a+y_2\vec b$，移項得 $(x_1-x_2)\vec a+(y_1-y_2)\vec b=\vec 0$，所以 $x_1=x_2$、$y_1=y_2$。
+  <span class="label">🔍 推導：平行判定的兩個方向</span>
+  <ol>
+    <li><strong>（⇐）</strong>若 $\vec a=t\vec b$，則 $\vec a$ 是 $\vec b$ 的實數倍。由係數積的方向規則：$t\gt 0$ 時同向，$t\lt 0$ 時反向，$t=0$ 時 $\vec a=\vec 0$（零向量視為與任何向量平行）。無論哪種情形，$\vec a$ 與 $\vec b$ 都落在同一條直線的方向上，所以平行。</li>
+    <li><strong>（⇒）</strong>若 $\vec a\parallel\vec b$ 且 $\vec b\ne\vec 0$。令 $k=\dfrac{|\vec a|}{|\vec b|}\ge 0$。若 $\vec a$ 與 $\vec b$ 同向，取 $t=k$；若反向，取 $t=-k$。兩種情形都有 $|t\vec b|=|\vec a|$ 且方向一致，所以 $\vec a=t\vec b$。</li>
+  </ol>
+  <p><strong>數字驗證</strong>：取數線上 $\vec b=2$（向右 $2$）、$\vec a=-6$（向左 $6$）。$k=\dfrac{6}{2}=3$，因為反向，取 $t=-3$，$\vec a=-3\vec b$：$-3\times2=-6$ ✓。</p>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 推導：為什麼 $\dfrac{\vec a}{|\vec a|}$ 是同向的單位向量？</span>
+  <ol>
+    <li>它是 $\vec a$ 乘上實數 $\dfrac{1}{|\vec a|}$，這個係數是正數，所以方向與 $\vec a$ 相同。</li>
+    <li>長度為 $\left|\dfrac{1}{|\vec a|}\vec a\right|=\dfrac{1}{|\vec a|}\cdot|\vec a|=1$。</li>
+    <li>因此它與 $\vec a$ 同向、長度為 $1$，是單位向量。反向的單位向量則乘上負係數 $-\dfrac{1}{|\vec a|}$。</li>
+  </ol>
+  <p><strong>數字驗證</strong>：$|\vec a|=5$，則 $\dfrac{\vec a}{5}$ 的長度為 $\dfrac15\cdot5=1$ ✓。</p>
 </div>
 
 <div class="box ex">
-  <span class="label">例題 6（基本）</span>
+  <span class="label">例題 11（基本：係數積的長度與方向）</span>
   $|\vec a|=4$。(1) 與 $\vec a$ 同向的單位向量是什麼？(2) 與 $\vec a$ 反向、長度為 $10$ 的向量是什麼？
   <details><summary>看詳解</summary><div>
-    (1) 把長度除掉就剩下方向：$\dfrac{\vec a}{|\vec a|}=\dfrac14\vec a$。<br>
-    (2) 先做出反向的單位向量 $-\dfrac14\vec a$，再放大 $10$ 倍：$10\cdot\left(-\dfrac14\vec a\right)=-\dfrac52\vec a$。檢查長度：$\dfrac52\times4=10$。✔
+    (1) 把長度除掉就剩下方向：$\dfrac{\vec a}{|\vec a|}=\dfrac14\vec a$。檢查：$\left|\dfrac14\vec a\right|=\dfrac14\cdot4=1$ ✓。<br>
+    (2) 先做出反向的單位向量 $-\dfrac14\vec a$，再放大 $10$ 倍：$10\cdot\left(-\dfrac14\vec a\right)=-\dfrac52\vec a$。檢查長度：$\left|-\dfrac52\vec a\right|=\dfrac52\times4=10$ ✓。
   </div></details>
 </div>
 
 <div class="box ex">
-  <span class="label">例題 7（比較係數）</span>
+  <span class="label">例題 12（比較係數）</span>
   $\vec a,\vec b$ 為不平行的非零向量，且 $(2x-y)\vec a+(x+y-3)\vec b=\vec 0$，求 $x,y$。
   <details><summary>看詳解</summary><div>
-    <strong>看到</strong>「不平行的兩向量組合等於 $\vec 0$」，<strong>先想到</strong>兩個係數都必須是 $0$。<br>
-    $\begin{cases}2x-y=0\\x+y-3=0\end{cases}$，兩式相加 $3x=3$，所以 $x=1$，$y=2$。
+    <strong>看到</strong>「不平行的兩向量組合等於 $\vec 0$」，<strong>先想到</strong>兩個係數都必須是 $0$（由「不平行 ⇒ $x=y=0$」）。<br>
+    <strong>第一步（列方程組）</strong>：$\begin{cases}2x-y=0\\x+y-3=0\end{cases}$。<br>
+    <strong>第二步（消去 $y$）</strong>：兩式相加，$3x-3=0$，所以 $x=1$。代入第二式得 $y=2$。<br>
+    <strong>檢查</strong>：$2x-y=2-2=0$ ✓，$x+y-3=1+2-3=0$ ✓。代回原式，係數都為 $0$，組合確實是 $\vec 0$。
   </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（逆向：由長度與平行反求係數）</span>
+  已知 $|\vec a|=6$，$\vec b$ 與 $\vec a$ 平行且 $|\vec b|=2$。求所有可能的 $\vec b$，並用 $\vec a$ 表示。
+  <details><summary>看詳解</summary><div>
+    <strong>想法</strong>：平行就表示 $\vec b$ 是 $\vec a$ 的實數倍，未知數只有係數 $t$；長度條件給出 $|t|$，再決定正負號。<br>
+    <strong>第一步（寫成係數形式）</strong>：$\vec b=t\vec a$（$\vec a\ne\vec 0$，所以可以這樣寫）。<br>
+    <strong>第二步（長度）</strong>：$|\vec b|=|t|\cdot|\vec a|$，即 $2=|t|\cdot 6$，得 $|t|=\dfrac13$。<br>
+    <strong>第三步（正負號）</strong>：$t=\dfrac13$ 或 $t=-\dfrac13$。所以 $\vec b=\dfrac13\vec a$（同向）或 $\vec b=-\dfrac13\vec a$（反向）。<br>
+    <strong>檢查</strong>：$\left|\dfrac13\vec a\right|=\dfrac13\cdot6=2$ ✓，$\left|-\dfrac13\vec a\right|=2$ ✓。兩解都符合。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14（應用：速度與位移）</span>
+  一艘快艇的速度向量為 $\vec v$，是「向東 $4$ 公里／小時」。(1) $2.5$ 小時後的位移是 $2.5\vec v$，求它的長度與方向；(2) 若快艇改為速度 $-\vec v$（向西），求同樣時間的位移。
+  <details><summary>看詳解</summary><div>
+    <strong>想法</strong>：位移 = 速度 × 時間。時間是正數（純量），它只改變「多少」；速度的係數的正負號，決定方向。<br>
+    (1) 長度 $=2.5\times4=10$ 公里，係數 $2.5\gt 0$，所以方向仍是向東。位移是「向東 $10$ 公里」。<br>
+    (2) 速度 $-\vec v$ 的係數是 $-2.5$，長度仍是 $10$ 公里，方向向西。位移是「向西 $10$ 公里」。<br>
+    <strong>檢查</strong>：(1) 與 (2) 的位移相加是 $2.5\vec v+(-2.5\vec v)=\vec 0$，正好回到原點，與「往返一趟、位移為零」的直覺相符。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15（易錯陷阱：負號只影響方向）</span>
+  已知 $|\vec a|=3$，$\vec b=-\tfrac23\vec a$。求 $|\vec b|$，並判斷 $\vec b$ 與 $\vec a$ 同向或反向。
+  <details><summary>看詳解</summary><div>
+    <strong>想法</strong>：長度永遠非負，負號只影響方向。<br>
+    $|\vec b|=\left|-\tfrac23\right|\cdot|\vec a|=\tfrac23\cdot3=2$。<br>
+    方向：係數 $-\tfrac23\lt 0$，所以 $\vec b$ 與 $\vec a$ 反向。<br>
+    <strong>錯誤示範</strong>：若寫成 $|\vec b|=-\tfrac23\cdot3=-2$，長度變成負數，這是不可能的。<br>
+    <strong>檢查</strong>：$\vec b$ 與 $\vec a$ 反向，長度 $2$，與 $-\tfrac23\vec a$ 的意義一致。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ol>
+    <li><strong>長度寫成帶負號</strong>：$|r\vec a|=r|\vec a|$ 忘記取絕對值。當 $r\lt 0$ 時結果是負數，不可能是長度（例題 15）。</li>
+    <li><strong>看到平行就認為同向</strong>：$\vec a\parallel\vec b$ 包含 $t\lt 0$ 的反向情形。題目若要同向，記得檢查係數 $t\gt 0$（例題 13）。</li>
+    <li><strong>比較係數忘了前提</strong>：$x\vec a+y\vec b=\vec 0\Rightarrow x=y=0$ 只在 $\vec a,\vec b$ 不平行時成立。若 $\vec b=2\vec a$，則 $2\vec a-\vec b=\vec 0$，但係數 $2\ne0$。</li>
+    <li><strong>把向量相除</strong>：寫 $t=\vec a/\vec b$ 是錯的，向量不能相除。要用分量或長度與方向來求 $t$。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>$r\vec a$ 的長度是 $|r|\,|\vec a|$，方向由 $r$ 的正負決定（$r=0$ 得零向量）。</li>
+    <li>係數積有三條運算律，可以像多項式一樣合併與移項。</li>
+    <li>$\vec a\parallel\vec b\iff\vec a=t\vec b$（$\vec b\ne\vec 0$）；$t\gt 0$ 同向、$t\lt 0$ 反向。</li>
+    <li>單位向量是 $\dfrac{\vec a}{|\vec a|}$，反向則加負號；不平行時 $x\vec a+y\vec b=\vec 0$ 只有零解。</li>
+  </ol>
 </div>
 
 <!-- ===================== 四 ===================== -->
 <h2>四、向量的坐標表示</h2>
-<p>畫圖做向量運算直觀，但不容易算出精確答案。放進坐標平面後，每個向量都可以用兩個數字描述，運算就變成數字的加減乘。</p>
+<p>畫圖做向量運算直觀，但不容易算出精確答案。畫得稍微歪一點，結果就差一點；要在紙上畫好幾次才知道和是什麼。放進坐標平面後，每個向量都可以用兩個數字描述，運算就變成數字的加減乘除，而且結果精確。</p>
 
 <div class="box def">
   <span class="label">定義　向量的坐標</span>
@@ -326,7 +631,35 @@
   <text x="130" y="218" font-size="14" fill="#b5523b">3</text><text x="208" y="125" font-size="14" fill="#b5523b">4</text>
   <text x="105" y="115" font-size="14" fill="#2f5d8a">長 5</text>
 </svg>
-<p>上圖中 $\overrightarrow{AB}=(4-1,\ 6-2)=(3,4)$：往右 3、往上 4，長度 $\sqrt{3^2+4^2}=5$。</p>
+<p>上圖中 $\overrightarrow{AB}=(4-1,\ 6-2)=(3,4)$：往右 $3$、往上 $4$，長度 $\sqrt{3^2+4^2}=5$。注意：$(3,4)$ 是「位移」，不是點 $B$ 本身；$B$ 的坐標是 $(4,6)$。</p>
+
+<div class="box why">
+  <span class="label">🔍 推導：$|(a_1,a_2)|=\sqrt{a_1^2+a_2^2}$ 從哪裡來？</span>
+  <ol>
+    <li>在 $A$ 與 $B$ 之間拐一個直角：從 $A$ 水平走到 $C$（$C$ 的坐標是 $(x_2,\ y_1)$），再鉛直走到 $B$。</li>
+    <li>水平邊長 $|x_2-x_1|$，鉛直邊長 $|y_2-y_1|$（取絕對值只是表示長度）。</li>
+    <li>$\triangle ABC$ 是直角三角形（直角在 $C$）。由勾股定理，$\overline{AB}^2=\overline{AC}^2+\overline{BC}^2=(x_2-x_1)^2+(y_2-y_1)^2$（平方後正負號不影響，所以絕對值可以省略）。</li>
+    <li>開平方得 $|\overrightarrow{AB}|=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$。取 $A$ 為原點，就是 $|(a_1,a_2)|=\sqrt{a_1^2+a_2^2}$。</li>
+  </ol>
+  <p><strong>數字驗證</strong>：$A(1,2)$、$B(4,6)$，水平邊 $3$、鉛直邊 $4$，$|\overrightarrow{AB}|=\sqrt{9+16}=5$，與上圖一致。</p>
+</div>
+
+<figure>
+<svg width="320" height="250" viewBox="0 0 320 250" role="img" aria-label="直角三角形 ABC，直角在 C：水平邊 AC 長 3，鉛直邊 BC 長 4，斜邊 AB 長 5">
+  <line x1="60" y1="200" x2="180" y2="200" stroke="#2f5d8a" stroke-width="2"/>
+  <line x1="180" y1="200" x2="180" y2="40" stroke="#2f5d8a" stroke-width="2"/>
+  <line x1="60" y1="200" x2="180" y2="40" stroke="#b5523b" stroke-width="2.5"/>
+  <path d="M168,200 L168,188 L180,188" fill="none" stroke="#1f2933" stroke-width="1.2"/>
+  <circle cx="60" cy="200" r="4" fill="#1f2933"/><circle cx="180" cy="200" r="4" fill="#1f2933"/><circle cx="180" cy="40" r="4" fill="#1f2933"/>
+  <text x="40" y="218" font-size="16" fill="#1f2933">A</text>
+  <text x="186" y="218" font-size="16" fill="#1f2933">C</text>
+  <text x="188" y="44" font-size="16" fill="#1f2933">B</text>
+  <text x="110" y="222" font-size="15" fill="#2f5d8a">3</text>
+  <text x="192" y="125" font-size="15" fill="#2f5d8a">4</text>
+  <text x="72" y="112" font-size="15" fill="#b5523b">長 5</text>
+</svg>
+<figcaption>圖 4　把 $\overrightarrow{AB}$ 拆成水平 $3$、鉛直 $4$ 的兩段，兩段與 $\overline{AB}$ 構成直角三角形，所以 $|\overrightarrow{AB}|=5$。</figcaption>
+</figure>
 
 <div class="box thm">
   <span class="label">性質　坐標運算</span>
@@ -338,65 +671,177 @@
 </div>
 
 <div class="box why">
-  <span class="label">為什麼加法就是分量相加？平行條件從哪裡來？</span>
+  <span class="label">🔍 推導：為什麼加法就是分量相加？平行條件從哪裡來？</span>
   設 $\vec i=(1,0)$、$\vec j=(0,1)$ 是 $x$、$y$ 方向的單位向量。向量 $(a_1,a_2)$ 就是「往右 $a_1$、往上 $a_2$」，即 $\vec a=a_1\vec i+a_2\vec j$。於是
   $$\vec a+\vec b=(a_1\vec i+a_2\vec j)+(b_1\vec i+b_2\vec j)=(a_1+b_1)\vec i+(a_2+b_2)\vec j,$$
-  用到的只是上一節的運算律。係數積同理。<br>
+  用到的只是交換律、結合律與第三節的運算律。係數積同理：$r\vec a=r(a_1\vec i+a_2\vec j)=(ra_1)\vec i+(ra_2)\vec j$。<br>
+  <strong>數字驗證</strong>：$\vec a=(1,-3)$、$\vec b=(2,5)$，$\vec a+\vec b=(3,2)$；$2\vec a=(2,-6)$，長度 $|2\vec a|=\sqrt{40}=2\sqrt{10}$，與 $2|\vec a|=2\sqrt{1+9}=2\sqrt{10}$ 相同。<br>
+  <br>
   平行條件：若 $\vec b\ne\vec 0$ 且 $\vec a=t\vec b$，則 $a_1=tb_1$、$a_2=tb_2$，所以 $a_1b_2-a_2b_1=tb_1b_2-tb_2b_1=0$。反過來，若 $a_1b_2=a_2b_1$，取 $t=\dfrac{a_1}{b_1}$（$b_1\ne0$ 時）即可驗證 $\vec a=t\vec b$。這個 $a_1b_2-a_2b_1$ 之後在第 12 課〈行列式與克拉瑪公式〉會以「二階行列式」的身分再出現，它還代表面積！
 </div>
 
+<div class="box why">
+  <span class="label">🔍 推導：為什麼「$\vec a=\vec b\iff$ 分量分別相等」？</span>
+  <ol>
+    <li>$\vec a=\vec b\iff\vec a-\vec b=\vec 0$（兩邊同減 $\vec b$）。</li>
+    <li>$\vec a-\vec b=(a_1-b_1,\ a_2-b_2)$（由上一個推導）。</li>
+    <li>零向量的長度為 $0$，即 $\sqrt{(a_1-b_1)^2+(a_2-b_2)^2}=0$，等價於 $(a_1-b_1)^2+(a_2-b_2)^2=0$。兩個非負數的和為 $0$，必須兩個都為 $0$，所以 $a_1=b_1$、$a_2=b_2$。</li>
+  </ol>
+  <p><strong>數字驗證</strong>：$(3,-1)=(3,-1)$ 成立；$(3,-1)\ne(-3,1)$，因為第一個分量不同。</p>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 推導：方向角 $\theta$ 的坐標 $(r\cos\theta,\ r\sin\theta)$</span>
+  <ol>
+    <li>取始點在原點 $O$、長度為 $r$、方向角為 $\theta$ 的向量，終點為 $P$。因為 $|\overrightarrow{OP}|=r$，$P$ 在以 $O$ 為圓心、半徑為 $r$ 的圓上。</li>
+    <li>由第 1 課的定義：單位圓（半徑 $1$）上，由 $x$ 軸正向逆時針旋轉 $\theta$ 的終邊與單位圓的交點為 $(\cos\theta,\sin\theta)$。</li>
+    <li>圓放大 $r$ 倍（相似）後，交點的坐標變成 $(r\cos\theta,\ r\sin\theta)$，所以 $\overrightarrow{OP}=(r\cos\theta,\ r\sin\theta)$。</li>
+  </ol>
+  <p><strong>數字驗證</strong>：$r=2$、$\theta=60^\circ$，$(2\cos60^\circ,\,2\sin60^\circ)=\left(1,\sqrt3\right)$，長度 $\sqrt{1+3}=2=r$ ✓。</p>
+</div>
+
+<figure>
+<svg width="400" height="260" viewBox="0 0 400 260" role="img" aria-label="方向角 120 度、長度 6 的向量 a，從原點出發，終點在第二象限，水平分量約 -3，鉛直分量約 5.2">
+  <defs>
+    <marker id="v7e1" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1 L9,5 L0,9 Z" fill="#2f5d8a"/></marker>
+  </defs>
+  <line x1="40" y1="220" x2="360" y2="220" stroke="#1f2933" stroke-width="1.5"/>
+  <line x1="100" y1="240" x2="100" y2="36" stroke="#1f2933" stroke-width="1.5"/>
+  <text x="352" y="214" font-size="14">x</text>
+  <text x="106" y="40" font-size="14">y</text>
+  <text x="82" y="234" font-size="14">O</text>
+  <path d="M140,220 A40,40 0 0 0 80,185.4" fill="none" stroke="#b5523b" stroke-width="1.8"/>
+  <line x1="100" y1="220" x2="46" y2="126.5" stroke="#2f5d8a" stroke-width="2.5" marker-end="url(#v7e1)"/>
+  <circle cx="46" cy="126.5" r="3.5" fill="#1f2933"/>
+  <text x="30" y="112" font-size="14" fill="#1f2933">P</text>
+  <text x="132" y="168" font-size="14" fill="#b5523b">120°</text>
+  <text x="74" y="146" font-size="14" fill="#2f5d8a">a（長 6）</text>
+</svg>
+<figcaption>圖 5　方向角 $120^\circ$、長 $6$ 的向量 $\vec a$。終點 $P$ 的坐標是 $(6\cos120^\circ,\ 6\sin120^\circ)=(-3,\ 3\sqrt3)$，水平分量為負（往左），鉛直分量為正（往上）。</figcaption>
+</figure>
+
 <div class="box ex">
-  <span class="label">例題 8（基本）</span>
+  <span class="label">例題 16（基本：由坐標求長度與單位向量）</span>
   $A(1,2)$、$B(4,6)$。求 $\overrightarrow{AB}$、$|\overrightarrow{AB}|$、與 $\overrightarrow{AB}$ 同向的單位向量，以及與 $\overrightarrow{AB}$ 反向且長度為 $10$ 的向量。
   <details><summary>看詳解</summary><div>
-    $\overrightarrow{AB}=(4-1,6-2)=(3,4)$，$|\overrightarrow{AB}|=\sqrt{9+16}=5$。<br>
-    同向單位向量：$\dfrac{(3,4)}{5}=\left(\dfrac35,\dfrac45\right)$。<br>
-    反向、長 $10$：$-10\left(\dfrac35,\dfrac45\right)=(-6,-8)$。
+    <strong>想法</strong>：先用「終點坐標減始點坐標」得到分量，再用長度公式與係數積的方法處理後面的問題。<br>
+    $\overrightarrow{AB}=(4-1,\ 6-2)=(3,4)$，$|\overrightarrow{AB}|=\sqrt{9+16}=5$。<br>
+    同向單位向量：$\dfrac{(3,4)}{5}=\left(\dfrac35,\dfrac45\right)$。檢查：$\sqrt{\left(\tfrac35\right)^2+\left(\tfrac45\right)^2}=\sqrt{\tfrac{9+16}{25}}=1$ ✓。<br>
+    反向、長 $10$：$-10\left(\dfrac35,\dfrac45\right)=(-6,-8)$。檢查：$\sqrt{36+64}=10$ ✓。
   </div></details>
 </div>
 
 <div class="box ex">
-  <span class="label">例題 9（坐標運算與分解）</span>
+  <span class="label">例題 17（逆向：由長度反求未知數）</span>
+  已知 $\vec a=(3,k)$ 的長度為 $5$，求 $k$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法</strong>：長度條件就是一條方程式，把長度公式寫出來即可。<br>
+    <strong>第一步</strong>：$\sqrt{3^2+k^2}=5$。<br>
+    <strong>第二步</strong>：兩邊平方，$9+k^2=25$，所以 $k^2=16$，得 $k=\pm4$。<br>
+    <strong>檢查</strong>：$(3,4)$ 的長度 $\sqrt{9+16}=5$ ✓；$(3,-4)$ 的長度也是 $5$ ✓。兩解都成立，因為 $k$ 的正負只影響上下方向。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 18（逆向：由起點與位移求終點）</span>
+  已知 $A(2,-1)$，$\overrightarrow{AB}=(5,3)$，求 $B$ 的坐標，並求 $\overrightarrow{BA}$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法</strong>：$\overrightarrow{AB}=B-A$ 的逆運算是 $B=A+\overrightarrow{AB}$，也就是把位移加到起點上。<br>
+    <strong>第一步</strong>：$B=(2+5,\ -1+3)=(7,2)$。<br>
+    <strong>第二步</strong>：$\overrightarrow{BA}=A-B=(2-7,\ -1-2)=(-5,-3)$。<br>
+    <strong>檢查</strong>：$\overrightarrow{BA}=-\overrightarrow{AB}$，正好是 $-(5,3)=(-5,-3)$ ✓；兩者長度都是 $\sqrt{34}$ ✓。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 19（應用：校園地圖上的位移）</span>
+  在校園地圖上，以校門口為原點 $O$，向東為 $x$ 軸正向、向北為 $y$ 軸正向，單位是 $100$ 公尺。教室在 $C(-1,2)$，圖書館在 $L(3,4)$。(1) 從教室到圖書館的位移 $\overrightarrow{CL}$ 是多少？(2) 直線距離是幾公尺？
+  <details><summary>看詳解</summary><div>
+    <strong>想法</strong>：位移 = 終點坐標 − 起點坐標；直線距離 = 位移的長度。<br>
+    (1) $\overrightarrow{CL}=L-C=\big(3-(-1),\ 4-2\big)=(4,2)$，即向東 $400$ 公尺、向北 $200$ 公尺。<br>
+    (2) $|\overrightarrow{CL}|=\sqrt{4^2+2^2}=\sqrt{20}=2\sqrt5\approx4.47$，乘上單位 $100$ 公尺，約 $447$ 公尺。<br>
+    <strong>檢查</strong>：直線距離 $447$ 公尺，比沿著「先向東 $400$、再向北 $200$」走的 $600$ 公尺短，符合「兩邊之和大於第三邊」的直觀。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 20（坐標運算與分解）</span>
   $\vec a=(2,-1)$、$\vec b=(1,3)$。(1) 求 $2\vec a-3\vec b$ 及其長度。(2) 將 $\vec c=(7,0)$ 寫成 $x\vec a+y\vec b$ 的形式。
   <details><summary>看詳解</summary><div>
     (1) $2\vec a=(4,-2)$，$3\vec b=(3,9)$，$2\vec a-3\vec b=(1,-11)$，長度 $\sqrt{1+121}=\sqrt{122}$。<br>
     (2) <strong>想法：</strong>向量相等 ⇔ 分量分別相等，於是得到聯立方程式。<br>
     $x(2,-1)+y(1,3)=(2x+y,\ -x+3y)=(7,0)$，<br>
     $\begin{cases}2x+y=7\\-x+3y=0\end{cases}$，由第二式 $x=3y$，代入第一式 $7y=7$，$y=1$、$x=3$。<br>
-    驗算：$3(2,-1)+(1,3)=(7,0)$。✔ 所以 $\vec c=3\vec a+\vec b$。
+    <strong>檢查</strong>：$3(2,-1)+(1,3)=(7,0)$ ✓。所以 $\vec c=3\vec a+\vec b$。
   </div></details>
 </div>
 
 <div class="box ex">
-  <span class="label">例題 10（平行條件）</span>
+  <span class="label">例題 21（平行條件）</span>
   $\vec a=(k,4)$、$\vec b=(1,k)$。(1) 若 $\vec a\parallel\vec b$，求 $k$。(2) 其中哪一個 $k$ 使兩向量同向？
   <details><summary>看詳解</summary><div>
     (1) 平行 ⇔ $a_1b_2-a_2b_1=0$：$k\cdot k-4\cdot1=0$，$k=\pm2$。<br>
     (2) $k=2$：$\vec a=(2,4)=2(1,2)=2\vec b$，係數 $2\gt 0$，同向。<br>
-    $k=-2$：$\vec a=(-2,4)=-2(1,-2)=-2\vec b$，係數為負，反向。所以 $k=2$ 時同向。
+    $k=-2$：$\vec a=(-2,4)=-2(1,-2)=-2\vec b$，係數為負，反向。所以 $k=2$ 時同向。<br>
+    <strong>檢查</strong>：$k=2$ 時 $\vec a=2\vec b$ 直接驗證（$(2,4)=2\cdot(1,2)$，而 $\vec b=(1,2)$ 正是 $k=2$ 時的 $\vec b$）✓。
   </div></details>
 </div>
 
 <div class="box ex">
-  <span class="label">例題 11（方向角、平行四邊形頂點）</span>
+  <span class="label">例題 22（方向角與平行四邊形頂點）</span>
   (1) 求長度為 $6$、方向角為 $120^\circ$ 的向量。<br>
   (2) $A(1,1)$、$B(4,2)$、$C(5,5)$ 是平行四邊形 $ABCD$ 的三個頂點（依序），求 $D$。若只說「以 $A,B,C$ 為三個頂點的平行四邊形」，第四頂點有幾種可能？
   <details><summary>看詳解</summary><div>
-    (1) $(6\cos120^\circ,\ 6\sin120^\circ)=\left(6\cdot(-\tfrac12),\ 6\cdot\tfrac{\sqrt3}{2}\right)=(-3,\ 3\sqrt3)$。<br>
+    (1) $(6\cos120^\circ,\ 6\sin120^\circ)=\left(6\cdot(-\tfrac12),\ 6\cdot\tfrac{\sqrt3}{2}\right)=(-3,\ 3\sqrt3)$。檢查：長度 $\sqrt{9+27}=6$ ✓。<br>
     (2) <strong>想法：</strong>平行四邊形 $ABCD$ 中 $\overrightarrow{AD}=\overrightarrow{BC}$。設 $D(x,y)$：$(x-1,y-1)=(5-4,5-2)=(1,3)$，得 $D(2,4)$。<br>
     （等價寫法：$D=A+C-B$，因為對角線中點相同。）<br>
     若頂點順序不定，$A,B,C$ 中任一點都可能是「與第四點相對」的頂點：<br>
-    $D_1=A+C-B=(2,4)$、$D_2=A+B-C=(0,-2)$、$D_3=B+C-A=(8,6)$，共 <strong>3 種</strong>。
+    $D_1=A+C-B=(2,4)$、$D_2=A+B-C=(0,-2)$、$D_3=B+C-A=(8,6)$，共 <strong>3 種</strong>。<br>
+    <strong>檢查</strong>：以 $D_1=(2,4)$ 為例，依序 $A,B,C,D_1$ 排成平行四邊形，對邊 $\overrightarrow{AB}=(3,1)$ 與 $\overrightarrow{D_1C}=(5-2,\ 5-4)=(3,1)$ 相等 ✓。另外兩個點用同樣方法檢查，也都成立。
   </div></details>
 </div>
 
+<div class="box ex">
+  <span class="label">例題 23（易錯陷阱：始點與終點寫反）</span>
+  有同學計算 $A(1,2)$、$B(4,6)$ 的向量，寫成 $\overrightarrow{AB}=(1-4,\ 2-6)=(-3,-4)$。請指出錯誤並更正，再求 $\overrightarrow{BA}$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法</strong>：向量坐標 = 終點坐標 − 始點坐標。順序不能反。<br>
+    <strong>錯誤</strong>：同學把 $A$（始點）減在前面，等於算成了 $\overrightarrow{BA}$ 的坐標，而不是 $\overrightarrow{AB}$。<br>
+    <strong>更正</strong>：$\overrightarrow{AB}=(4-1,\ 6-2)=(3,4)$。<br>
+    <strong>正確的 $\overrightarrow{BA}$</strong>：$(1-4,\ 2-6)=(-3,-4)$，正好是同學寫出的結果。<br>
+    <strong>檢查</strong>：$\overrightarrow{BA}=-\overrightarrow{AB}$，$(-3,-4)=-(3,4)$ ✓；兩者長度都是 $5$。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ol>
+    <li><strong>始點與終點順序寫反</strong>：$\overrightarrow{AB}$ 要用「$B$ 減 $A$」（例題 23）。</li>
+    <li><strong>把長度寫成分量相加</strong>：$|(3,4)|=\sqrt{3^2+4^2}=5$，不是 $3+4=7$。</li>
+    <li><strong>平行條件記混</strong>：平行是 $a_1b_2-a_2b_1=0$（交叉相乘相減），不是 $a_1b_1=a_2b_2$。例題 21 的 $k$ 要用前者代入。</li>
+    <li><strong>把點的坐標與向量的坐標混為一談</strong>：$A(1,2)$ 是點；以原點 $O$ 為始點的向量 $\overrightarrow{OA}=(1,2)$ 則是位移。兩者的數字相同，但意義不同；$\overrightarrow{AB}$ 的坐標一般不等於 $B$ 的坐標（例如 $\overrightarrow{AB}=(3,4)$，而 $B=(4,6)$）。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>向量坐標 = 終點坐標 − 始點坐標；長度 $=\sqrt{a_1^2+a_2^2}$（由勾股定理得到）。</li>
+    <li>加減乘：分量分別加減、乘係數；相等 ⇔ 分量分別相等。</li>
+    <li>平行：$a_1b_2-a_2b_1=0$；不要與 $a_1b_1=a_2b_2$ 混淆。</li>
+    <li>方向角 $\theta$ 的向量為 $(r\cos\theta,\ r\sin\theta)$，由單位圓放大得到。</li>
+  </ol>
+</div>
 <!-- ===================== 五 ===================== -->
 <h2>五、線性組合與分點公式</h2>
-<p>例題 9 中，$\vec c=(7,0)$ 能寫成 $3\vec a+\vec b$。這不是巧合：在平面上，只要手上有兩個不平行的向量，就能組合出<strong>任何</strong>向量。這讓我們能用「兩個基底向量」描述整張圖。</p>
+<p>例題 20 中，$\vec c=(7,0)$ 能寫成 $3\vec a+\vec b$。這不是巧合：在平面上，只要手上有兩個不平行的向量，就能組合出<strong>任何</strong>向量。這讓我們能用「兩個基底向量」描述整張圖。</p>
 
 <div class="box def">
-  <span class="label">定義　線性組合</span>
-  形如 $x\vec a+y\vec b$（$x,y$ 為實數）的向量，稱為 $\vec a,\vec b$ 的<strong>線性組合</strong>。
+  <span class="label">定義　線性組合與基底</span>
+  <ul>
+    <li>形如 $x\vec a+y\vec b$（$x,y$ 為實數）的向量，稱為 $\vec a,\vec b$ 的<strong>線性組合</strong>（linear combination）。白話地說：「$\vec a$ 取 $x$ 份、$\vec b$ 取 $y$ 份，加在一起」。<strong>數字例子</strong>：$3\vec a+2\vec b$ 就是「$\vec a$ 取 $3$ 份、$\vec b$ 取 $2$ 份」。若 $\vec a=(1,0)$、$\vec b=(0,1)$，則 $3\vec a+2\vec b=(3,2)$。</li>
+    <li>兩個<strong>不平行</strong>的非零向量 $\vec a,\vec b$ 稱為一組<strong>基底</strong>（basis）。它們好比平面上兩把方向不同的尺，用來量出其他所有向量。</li>
+  </ul>
 </div>
 
 <div class="box thm">
@@ -407,8 +852,35 @@
 <div class="box why">
   <span class="label">為什麼一定能寫、而且只有一種寫法？</span>
   <strong>存在：</strong>把 $\vec a,\vec b,\vec c$ 移到同一始點 $O$，$\vec c=\overrightarrow{OC}$。過 $C$ 作平行於 $\vec b$ 的直線，交 $\vec a$ 所在直線於 $P$；因為 $\vec a,\vec b$ 不平行，這個交點一定存在。則 $\overrightarrow{OP}\parallel\vec a$，$\overrightarrow{PC}\parallel\vec b$，所以 $\overrightarrow{OP}=x\vec a$、$\overrightarrow{PC}=y\vec b$，$\vec c=\overrightarrow{OP}+\overrightarrow{PC}=x\vec a+y\vec b$。<br>
-  <strong>唯一：</strong>若又有 $\vec c=x'\vec a+y'\vec b$，相減得 $(x-x')\vec a+(y-y')\vec b=\vec 0$，由第三節的性質 $x=x'$、$y=y'$。
+  <strong>唯一：</strong>若又有 $\vec c=x'\vec a+y'\vec b$，相減得 $(x-x')\vec a+(y-y')\vec b=\vec 0$，由第三節的性質 $x=x'$、$y=y'$。<br>
+  <strong>數字驗證</strong>：$\vec a=(1,0)$、$\vec b=(1,1)$ 不平行（$1\cdot1-0\cdot1=1\ne0$）。要表示 $\vec c=(3,2)$，解 $x(1,0)+y(1,1)=(x+y,\ y)=(3,2)$，得 $y=2$、$x=1$，即 $\vec c=\vec a+2\vec b$。解只有一組，與唯一性一致。
 </div>
+
+<figure>
+<svg width="340" height="250" viewBox="0 0 340 250" role="img" aria-label="以 a、b 為基底分解向量 c：c 等於 2a 加 b；沿 a 走兩段再沿 b 走一段，與先沿 b 再沿 2a 的虛線路徑到達同一點 C">
+  <defs>
+    <marker id="v7f1" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1 L9,5 L0,9 Z" fill="#2f5d8a"/></marker>
+    <marker id="v7f2" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1 L9,5 L0,9 Z" fill="#b5523b"/></marker>
+  </defs>
+  <line x1="70" y1="200" x2="100" y2="140" stroke="#5f6b7a" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="100" y1="140" x2="280" y2="80" stroke="#5f6b7a" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="70" y1="200" x2="160" y2="170" stroke="#2f5d8a" stroke-width="2.5" marker-end="url(#v7f1)"/>
+  <line x1="160" y1="170" x2="250" y2="140" stroke="#2f5d8a" stroke-width="2.5" marker-end="url(#v7f1)"/>
+  <line x1="250" y1="140" x2="280" y2="80" stroke="#2f5d8a" stroke-width="2.5" marker-end="url(#v7f1)"/>
+  <line x1="70" y1="200" x2="280" y2="80" stroke="#b5523b" stroke-width="3" marker-end="url(#v7f2)"/>
+  <circle cx="70" cy="200" r="3.5" fill="#1f2933"/><circle cx="100" cy="140" r="3.5" fill="#1f2933"/><circle cx="250" cy="140" r="3.5" fill="#1f2933"/><circle cx="280" cy="80" r="3.5" fill="#1f2933"/>
+  <text x="44" y="222" font-size="15" fill="#1f2933">O</text>
+  <text x="84" y="130" font-size="15" fill="#1f2933">B</text>
+  <text x="252" y="158" font-size="15" fill="#1f2933">P</text>
+  <text x="292" y="76" font-size="15" fill="#b5523b">c</text>
+  <text x="112" y="204" font-size="15" fill="#2f5d8a">a</text>
+  <text x="196" y="150" font-size="15" fill="#2f5d8a">a</text>
+  <text x="274" y="112" font-size="15" fill="#2f5d8a">b</text>
+  <text x="58" y="176" font-size="15" fill="#5f6b7a">b</text>
+  <text x="182" y="100" font-size="15" fill="#5f6b7a">2a</text>
+</svg>
+<figcaption>圖 6　以 $\vec a=(3,1)$、$\vec b=(1,2)$ 為基底（圖中以 $30$ 像素為一單位）。$\vec c=2\vec a+\vec b=(7,4)$：沿 $\vec a$ 走兩段、再沿 $\vec b$ 走一段（實線），與先沿 $\vec b$ 再沿 $2\vec a$（虛線）到達同一點 $C$。</figcaption>
+</figure>
 
 <p>接著看最常用的線性組合：線段上的分點。</p>
 
@@ -440,7 +912,8 @@
   再把每個向量都改寫成「從 $O$ 出發」：$\overrightarrow{AP}=\overrightarrow{OP}-\overrightarrow{OA}$、$\overrightarrow{AB}=\overrightarrow{OB}-\overrightarrow{OA}$。
   $$\overrightarrow{OP}=\overrightarrow{OA}+\frac{m}{m+n}(\overrightarrow{OB}-\overrightarrow{OA})=\frac{n}{m+n}\overrightarrow{OA}+\frac{m}{m+n}\overrightarrow{OB}.$$
   取 $O$ 為原點，向量 $\overrightarrow{OA}$ 就是 $A$ 的坐標，於是得到坐標形式。<br>
-  直觀檢查：$P$ 越靠近 $A$（$m$ 越小），$\overrightarrow{OA}$ 的係數 $\dfrac{n}{m+n}$ 越大，合理。
+  直觀檢查：$P$ 越靠近 $A$（$m$ 越小），$\overrightarrow{OA}$ 的係數 $\dfrac{n}{m+n}$ 越大，合理。<br>
+  <strong>數字驗證</strong>：$A(0,0)$、$B(6,0)$，$\overline{AP}:\overline{PB}=1:2$，即 $m=1$、$n=2$。公式得 $P=\tfrac23\cdot0+\tfrac13\cdot6=2$，即 $P(2,0)$。檢查：$\overline{AP}=2$、$\overline{PB}=4$，比例 $1:2$ ✓。
 </div>
 
 <div class="box thm">
@@ -456,7 +929,8 @@
   <span class="label">為什麼係數和是 1？</span>
   $P$ 在直線 $AB$ 上 ⇔ $\overrightarrow{AP}=t\overrightarrow{AB}$（$t$ 為實數）⇔ $\overrightarrow{OP}-\overrightarrow{OA}=t(\overrightarrow{OB}-\overrightarrow{OA})$ ⇔ $\overrightarrow{OP}=(1-t)\overrightarrow{OA}+t\overrightarrow{OB}$。<br>
   係數 $(1-t)+t=1$。又因為 $\overrightarrow{OA},\overrightarrow{OB}$ 不平行，寫法唯一，所以 $\alpha=1-t$、$\beta=t$，$\alpha+\beta=1$。<br>
-  $0\le t\le1$ 時 $P$ 介於 $A,B$ 之間，此時 $\alpha=1-t\ge0$、$\beta=t\ge0$；$t\gt 1$ 時 $P$ 在 $B$ 的外側（$\alpha\lt 0$）；$t\lt 0$ 時 $P$ 在 $A$ 的外側（$\beta\lt 0$）。
+  $0\le t\le1$ 時 $P$ 介於 $A,B$ 之間，此時 $\alpha=1-t\ge0$、$\beta=t\ge0$；$t\gt 1$ 時 $P$ 在 $B$ 的外側（$\alpha\lt 0$）；$t\lt 0$ 時 $P$ 在 $A$ 的外側（$\beta\lt 0$）。<br>
+  <strong>數字驗證</strong>：取 $O=(0,0)$、$A=(1,0)$、$B=(0,1)$。$\overrightarrow{OP}=\tfrac12\overrightarrow{OA}+\tfrac12\overrightarrow{OB}=\left(\tfrac12,\tfrac12\right)$，係數和 $1$，且它正是 $\overline{AB}$ 的中點 ✓。$\overrightarrow{OQ}=2\overrightarrow{OA}-\overrightarrow{OB}=(2,-1)$，係數和 $2-1=1$，所以 $Q$ 在直線 $AB$ 上（代入 $x+y=1$：$2+(-1)=1$ ✓）；$\beta=-1\lt 0$，$Q$ 在 $A$ 的外側。
 </div>
 
 <div class="box thm">
@@ -470,33 +944,70 @@
   <span class="label">推導</span>
   設 $M$ 為 $\overline{BC}$ 中點，$\overrightarrow{OM}=\tfrac12(\overrightarrow{OB}+\overrightarrow{OC})$。重心在中線 $\overline{AM}$ 上且 $\overline{AG}:\overline{GM}=2:1$，用分點公式：
   $$\overrightarrow{OG}=\frac13\overrightarrow{OA}+\frac23\overrightarrow{OM}=\frac13\overrightarrow{OA}+\frac13\overrightarrow{OB}+\frac13\overrightarrow{OC}.$$
-  取 $O=G$，左邊為 $\vec 0$，就得到 $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\vec 0$。
+  取 $O=G$，左邊為 $\vec 0$，就得到 $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\vec 0$。<br>
+  <strong>數字驗證</strong>：$A(1,2)$、$B(5,0)$、$C(3,7)$，重心 $G=\left(\dfrac{1+5+3}{3},\dfrac{2+0+7}{3}\right)=(3,3)$。$\overrightarrow{GA}=(-2,-1)$、$\overrightarrow{GB}=(2,-3)$、$\overrightarrow{GC}=(0,4)$，和為 $(0,0)$ ✓。
 </div>
 
 <div class="box ex">
-  <span class="label">例題 12（內分點與外分點）</span>
+  <span class="label">例題 24（基本：由分點比例求坐標）</span>
+  $A(-1,3)$、$B(5,-3)$。$P$ 在 $\overline{AB}$ 上，且 $\overline{AP}:\overline{PB}=1:2$，求 $P$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法</strong>：直接套用分點公式的坐標形式，先確定 $m,n$。<br>
+    <strong>第一步（確定 $m,n$）</strong>：$\overline{AP}:\overline{PB}=m:n=1:2$，所以 $m=1$、$n=2$。<br>
+    <strong>第二步（套公式）</strong>：$P=\left(\dfrac{nx_1+mx_2}{m+n},\ \dfrac{ny_1+my_2}{m+n}\right)=\left(\dfrac{2(-1)+1\cdot5}{3},\ \dfrac{2\cdot3+1\cdot(-3)}{3}\right)=\left(\dfrac{3}{3},\ \dfrac{3}{3}\right)=(1,1)$。<br>
+    <strong>第三步（檢查）</strong>：$\overrightarrow{AP}=(1-(-1),\,1-3)=(2,-2)$，$\overrightarrow{PB}=(5-1,\,-3-1)=(4,-4)$，$\overrightarrow{PB}=2\overrightarrow{AP}$，比例 $1:2$ ✓。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 25（逆向：由分點坐標反求比例）</span>
+  $A(1,2)$、$B(7,8)$，點 $P(3,t)$ 在 $\overline{AB}$ 上。求 $\overline{AP}:\overline{PB}$ 與 $t$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法</strong>：未知的是比例 $m:n$ 與 $t$。先由 $x$ 坐標列方程，求出比例，再代入 $y$ 坐標求 $t$。<br>
+    <strong>第一步（$x$ 坐標）</strong>：$3=\dfrac{n\cdot1+m\cdot7}{m+n}$，去分母得 $3m+3n=n+7m$，即 $2n=4m$，所以 $n=2m$，即 $m:n=1:2$。<br>
+    <strong>第二步（$y$ 坐標）</strong>：取 $m=1$、$n=2$，$t=\dfrac{n\cdot2+m\cdot8}{m+n}=\dfrac{4+8}{3}=4$。<br>
+    <strong>第三步（檢查）</strong>：$P(3,4)$，$\overrightarrow{AP}=(2,2)$，$\overrightarrow{PB}=(4,4)$，比例 $1:2$ ✓，且 $P$ 確實在直線 $AB$ 上（$AB$ 的斜率 $1$，$A$ 到 $P$ 斜率也是 $1$）。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 26（應用：路線上的補給站）</span>
+  一條直線道路從出發點 $A(0,0)$ 通到營地 $B(8,4)$（單位：公里）。救護站 $P$ 設在 $\overline{AB}$ 上，且 $\overline{AP}:\overline{PB}=3:1$。求救護站的位置，並說明它距出發點的路程占全程的幾分之幾。
+  <details><summary>看詳解</summary><div>
+    <strong>想法</strong>：$\overline{AP}:\overline{PB}=3:1$ 表示 $P$ 靠近 $B$，所以靠近 $B$ 的係數要大。<br>
+    <strong>第一步（確定係數）</strong>：$m=3$、$n=1$。$\overrightarrow{OP}=\dfrac{n}{m+n}\overrightarrow{OA}+\dfrac{m}{m+n}\overrightarrow{OB}=\dfrac14\overrightarrow{OA}+\dfrac34\overrightarrow{OB}$。<br>
+    <strong>第二步（坐標）</strong>：$P=\dfrac14(0,0)+\dfrac34(8,4)=(6,3)$。<br>
+    <strong>第三步（占全程的比例）</strong>：$\overline{AP}:\overline{AB}=3:(3+1)=\tfrac34$，所以救護站距出發點的路程是全程的 $\tfrac34$。<br>
+    <strong>檢查</strong>：$\overrightarrow{AP}=(6,3)$，$\overrightarrow{PB}=(2,1)$，$\overrightarrow{AP}=3\overrightarrow{PB}$，比例 $3:1$ ✓。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 27（內分點與外分點）</span>
   $A(-2,5)$、$B(6,1)$。(1) $P$ 在 $\overline{AB}$ 上且 $\overline{AP}:\overline{PB}=3:1$，求 $P$。(2) $Q$ 在直線 $AB$ 上、在 $\overline{AB}$ 之外，且 $\overline{AQ}:\overline{QB}=3:1$，求 $Q$。
   <details><summary>看詳解</summary><div>
     (1) 分點公式，係數交叉：$P=\dfrac{1\cdot A+3\cdot B}{4}=\left(\dfrac{-2+18}{4},\dfrac{5+3}{4}\right)=(4,2)$。<br>
     (2) <strong>想法：</strong>$\overline{AQ}\gt \overline{QB}$，所以 $Q$ 比較靠近 $B$，在 $B$ 的外側。此時 $B$ 反而在 $\overline{AQ}$ 上，且 $\overline{AB}:\overline{BQ}=(3-1):1=2:1$。<br>
     把 $B$ 看成 $A,Q$ 的分點：$B=\dfrac{1\cdot A+2\cdot Q}{3}$，所以 $Q=\dfrac{3B-A}{2}=\left(\dfrac{18+2}{2},\dfrac{3-5}{2}\right)=(10,-1)$。<br>
-    驗算：$\overrightarrow{AQ}=(12,-6)$、$\overrightarrow{QB}=(-4,2)$，$\overrightarrow{AQ}=-3\overrightarrow{QB}$，長度比 $3:1$。✔
+    驗算：$\overrightarrow{AQ}=(12,-6)$、$\overrightarrow{QB}=(-4,2)$，$\overrightarrow{AQ}=-3\overrightarrow{QB}$，長度比 $3:1$ ✓。
   </div></details>
 </div>
 
 <div class="box ex">
-  <span class="label">例題 13（用兩邊表示三角形內的向量）</span>
+  <span class="label">例題 28（用兩邊表示三角形內的向量）</span>
   $\triangle ABC$ 中，$D$ 在 $\overline{BC}$ 上且 $\overline{BD}:\overline{DC}=2:1$，$E$ 為 $\overline{AD}$ 中點。以 $\overrightarrow{AB},\overrightarrow{AC}$ 表示 $\overrightarrow{AD}$ 與 $\overrightarrow{BE}$。
   <details><summary>看詳解</summary><div>
     以 $A$ 為「$O$」，$D$ 是 $\overline{BC}$ 的 $2:1$ 分點：$\overrightarrow{AD}=\dfrac13\overrightarrow{AB}+\dfrac23\overrightarrow{AC}$（係數交叉：靠近 $B$ 的比 $2$ 乘在 $C$ 上）。<br>
     $\overrightarrow{AE}=\dfrac12\overrightarrow{AD}=\dfrac16\overrightarrow{AB}+\dfrac13\overrightarrow{AC}$。<br>
-    $\overrightarrow{BE}=\overrightarrow{AE}-\overrightarrow{AB}=-\dfrac56\overrightarrow{AB}+\dfrac13\overrightarrow{AC}$。
+    $\overrightarrow{BE}=\overrightarrow{AE}-\overrightarrow{AB}=-\dfrac56\overrightarrow{AB}+\dfrac13\overrightarrow{AC}$。<br>
+    <strong>檢查</strong>：取 $A(0,0)$、$B(6,0)$、$C(0,6)$。$\overrightarrow{AD}=\tfrac13(6,0)+\tfrac23(0,6)=(2,4)$，驗證 $D$ 在 $\overline{BC}$ 上：$\overrightarrow{BD}=(-4,4)=2\,\overrightarrow{DC}$，$\overrightarrow{DC}=(-2,2)$，比例 $2:1$ ✓。$E=\tfrac12(2,4)=(1,2)$，$\overrightarrow{BE}=(1-6,\,2-0)=(-5,2)$，而 $-\tfrac56\overrightarrow{AB}+\tfrac13\overrightarrow{AC}=-\tfrac56(6,0)+\tfrac13(0,6)=(-5,2)$ ✓。
   </div></details>
 </div>
 
 <div class="box ex">
-  <span class="label">例題 14（進階：求兩線段交點）</span>
+  <span class="label">例題 29（進階：求兩線段交點）</span>
   $\triangle OAB$ 中，$C$ 在 $\overline{OA}$ 上且 $\overline{OC}:\overline{CA}=2:1$，$D$ 為 $\overline{OB}$ 中點，$\overline{AD}$ 與 $\overline{BC}$ 交於 $P$。設 $\overrightarrow{OA}=\vec a$、$\overrightarrow{OB}=\vec b$，求 $\overrightarrow{OP}$，以及 $\overline{AP}:\overline{PD}$、$\overline{BP}:\overline{PC}$。
+
   <svg width="380" height="250" viewBox="0 0 380 250" role="img" aria-label="三角形 OAB，C 在 OA 上 OC 比 CA 為 2 比 1，D 為 OB 中點，AD 與 BC 交於 P">
     <polygon points="40,220 340,220 140,40" fill="none" stroke="#1f2933" stroke-width="2"/>
     <line x1="340" y1="220" x2="90" y2="130" stroke="#2f5d8a" stroke-width="1.8"/>
@@ -505,8 +1016,9 @@
     <text x="24" y="236" font-size="15">O</text><text x="344" y="236" font-size="15">A</text><text x="134" y="32" font-size="15">B</text>
     <text x="234" y="240" font-size="15">C</text><text x="70" y="128" font-size="15">D</text><text x="222" y="170" font-size="15" fill="#b5523b">P</text>
   </svg>
+
   <details><summary>看詳解</summary><div>
-    <strong>想法：</strong>交點同時在兩條線上，各用一個參數寫出 $\overrightarrow{OP}$，再利用「$\vec a,\vec b$ 不平行 ⇒ 寫法唯一」比較係數。<br>
+    <strong>想法</strong>：交點同時在兩條線上，各用一個參數寫出 $\overrightarrow{OP}$，再利用「$\vec a,\vec b$ 不平行 ⇒ 寫法唯一」比較係數。<br>
     已知 $\overrightarrow{OC}=\tfrac23\vec a$、$\overrightarrow{OD}=\tfrac12\vec b$。<br>
     $P$ 在 $\overline{AD}$ 上：$\overrightarrow{OP}=(1-s)\vec a+s\cdot\tfrac12\vec b=(1-s)\vec a+\tfrac s2\vec b$（$\overrightarrow{AP}=s\overrightarrow{AD}$）。<br>
     $P$ 在 $\overline{BC}$ 上：$\overrightarrow{OP}=(1-t)\vec b+t\cdot\tfrac23\vec a=\tfrac{2t}{3}\vec a+(1-t)\vec b$（$\overrightarrow{BP}=t\overrightarrow{BC}$）。<br>
@@ -519,37 +1031,106 @@
 </div>
 
 <div class="box ex">
-  <span class="label">例題 15（三點共線與重心）</span>
+  <span class="label">例題 30（三點共線與重心）</span>
   (1) $O,A,B$ 不共線，若 $\overrightarrow{OP}=\tfrac25\overrightarrow{OA}+k\overrightarrow{OB}$ 且 $P$ 在直線 $AB$ 上，求 $k$，並說明 $P$ 是否在 $\overline{AB}$ 上。<br>
   (2) $\triangle ABC$ 中 $A(1,2)$、$B(5,0)$，重心 $G(3,3)$，求 $C$。
   <details><summary>看詳解</summary><div>
-    (1) 共線 ⇔ 係數和為 1：$\tfrac25+k=1$，$k=\tfrac35$。兩係數皆正，所以 $P$ 在 $\overline{AB}$ 上，且 $\overline{AP}:\overline{PB}=3:2$（係數交叉回去）。<br>
-    (2) $\dfrac{1+5+x}{3}=3\Rightarrow x=3$；$\dfrac{2+0+y}{3}=3\Rightarrow y=7$。所以 $C(3,7)$。
+    (1) 共線 ⇔ 係數和為 $1$：$\tfrac25+k=1$，$k=\tfrac35$。兩係數皆正，所以 $P$ 在 $\overline{AB}$ 上，且 $\overline{AP}:\overline{PB}=3:2$（係數交叉回去）。<br>
+    (2) <strong>想法</strong>：重心是三點坐標的平均，所以把重心公式反過來用。<br>
+    $\dfrac{1+5+x}{3}=3\Rightarrow x=3$；$\dfrac{2+0+y}{3}=3\Rightarrow y=7$。所以 $C(3,7)$。<br>
+    <strong>檢查</strong>：$\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=(-2,-1)+(2,-3)+(0,4)=\vec 0$ ✓。
   </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 31（易錯陷阱：係數有負數不代表不在直線上）</span>
+  取 $O=(0,0)$、$A=(2,0)$、$B=(0,4)$。點 $P$ 滿足 $\overrightarrow{OP}=\tfrac32\overrightarrow{OA}-\tfrac12\overrightarrow{OB}$。(1) $P$ 是否在直線 $AB$ 上？(2) 若在直線上，$P$ 在線段 $\overline{AB}$ 上，還是在外側？
+  <details><summary>看詳解</summary><div>
+    <strong>想法</strong>：判斷直線只看係數和；判斷在線段上還要再看每個係數是否都不小於 $0$。<br>
+    (1) 係數和 $\tfrac32-\tfrac12=1$，所以 $P$ 在直線 $AB$ 上。有人看到係數 $-\tfrac12$ 是負的就認為 $P$ 不在直線上，這是錯的。<br>
+    (2) 係數 $-\tfrac12\lt 0$（對 $B$），所以 $P$ 不在線段 $\overline{AB}$ 上，而在 $A$ 的外側。具體計算：$\overrightarrow{OP}=\tfrac32(2,0)-\tfrac12(0,4)=(3,0)-(0,2)=(3,-2)$。<br>
+    <strong>檢查</strong>：直線 $AB$ 上點的坐標滿足 $2x+y=4$（$A$：$4$；$B$：$4$），代入 $P(3,-2)$ 得 $6-2=4$ ✓。$\overrightarrow{AP}=(1,-2)$、$\overrightarrow{AB}=(-2,4)=-2\overrightarrow{AP}$，所以 $P$ 在 $A$ 的另一側，且 $\overline{AP}:\overline{AB}=1:2$。
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ol>
+    <li><strong>分點公式係數放反</strong>：$\overline{AP}:\overline{PB}=m:n$ 卻寫 $\tfrac{m}{m+n}\overrightarrow{OA}+\tfrac{n}{m+n}\overrightarrow{OB}$。檢查法：$P$ 靠近誰，誰的係數就大。例如靠近 $A$ 時，$\overrightarrow{OA}$ 的係數應該較大。</li>
+    <li><strong>係數有負數就認為不在直線上</strong>：判斷是否在直線上只看係數和是否為 $1$；負係數只表示在外側（例題 31）。</li>
+    <li><strong>把外分點當成內分點</strong>：$Q$ 在 $\overline{AB}$ 之外時，直接套用內分點公式會得到錯的點（例題 27）。要先判斷 $Q$ 在哪一側。</li>
+    <li><strong>三點共線的前提</strong>：$\alpha+\beta=1$ 的判斷只在 $O,A,B$ 不共線時成立；若 $O,A,B$ 共線，就失去「寫法唯一」的依據。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>線性組合 $x\vec a+y\vec b$；不平行的 $\vec a,\vec b$ 是基底，任一向量的表示唯一。</li>
+    <li>分點公式：$\overrightarrow{OP}=\dfrac{n}{m+n}\overrightarrow{OA}+\dfrac{m}{m+n}\overrightarrow{OB}$（$AP:PB=m:n$），係數交叉。</li>
+    <li>三點共線：$\overrightarrow{OP}=\alpha\overrightarrow{OA}+\beta\overrightarrow{OB}$ 且 $\alpha+\beta=1$；$\alpha,\beta\ge0$ 才在線段上。</li>
+    <li>重心：$\overrightarrow{OG}=\tfrac13(\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC})$，即三點坐標的平均。</li>
+  </ol>
 </div>
 
 <!-- ===================== 六 ===================== -->
 <h2>六、用向量證明幾何性質</h2>
 <p>向量把「平行」變成「是實數倍」、把「等長」變成「長度相等」、把「中點、分點」變成係數。於是許多幾何證明都可以照一個固定流程：<strong>選兩個不平行的基底向量 → 把要談的向量都用基底表示 → 比較係數。</strong></p>
 
+<div class="box tip">
+  <span class="label">📐 證明的四步流程</span>
+  <ol>
+    <li><strong>設定</strong>：選定起點與兩個不平行的基底向量（例如 $\vec a=\overrightarrow{AB}$、$\vec b=\overrightarrow{AC}$）。</li>
+    <li><strong>翻譯</strong>：把題目中的點、中點、平行、等長，全部寫成基底的式子（中點 ⇒ 係數 $\tfrac12$；平行 ⇒ 係數倍；分點 ⇒ 係數交叉）。</li>
+    <li><strong>化簡</strong>：用向量運算律整理，把要證明的向量寫成基底的線性組合。</li>
+    <li><strong>結論</strong>：要證明兩向量相等，化成相同式子即可；要證明三點共線，化成係數和為 $1$；要證明平行，化成係數倍的形式。</li>
+  </ol>
+</div>
+
 <div class="box ex">
-  <span class="label">例題 16（中點連線定理）</span>
+  <span class="label">例題 32（中點連線定理）</span>
   $\triangle ABC$ 中，$D,E$ 分別是 $\overline{AB},\overline{AC}$ 中點。用向量證明 $\overline{DE}\parallel\overline{BC}$ 且 $\overline{DE}=\tfrac12\overline{BC}$。
   <details><summary>看詳解</summary><div>
     $\overrightarrow{DE}=\overrightarrow{AE}-\overrightarrow{AD}=\tfrac12\overrightarrow{AC}-\tfrac12\overrightarrow{AB}=\tfrac12(\overrightarrow{AC}-\overrightarrow{AB})=\tfrac12\overrightarrow{BC}$。<br>
-    $\overrightarrow{DE}$ 是 $\overrightarrow{BC}$ 的實數倍，所以平行（$D$ 不在直線 $BC$ 上，故不重合）；長度 $|\overrightarrow{DE}|=\tfrac12|\overrightarrow{BC}|$。證畢。
+    $\overrightarrow{DE}$ 是 $\overrightarrow{BC}$ 的實數倍，所以平行（$D$ 不在直線 $BC$ 上，故不重合）；長度 $|\overrightarrow{DE}|=\tfrac12|\overrightarrow{BC}|$。證畢。<br>
+    <strong>數字檢查</strong>：$A(0,0)$、$B(4,0)$、$C(0,6)$，則 $D=(2,0)$、$E=(0,3)$，$\overrightarrow{DE}=(-2,3)$；$\tfrac12\overrightarrow{BC}=\tfrac12(-4,6)=(-2,3)$ ✓。
   </div></details>
 </div>
 
 <div class="box ex">
-  <span class="label">例題 17（平行四邊形對角線互相平分）</span>
+  <span class="label">例題 33（平行四邊形對角線互相平分）</span>
   用向量證明：平行四邊形 $ABCD$ 的兩條對角線互相平分。
   <details><summary>看詳解</summary><div>
-    <strong>想法：</strong>證明「$\overline{AC}$ 的中點」與「$\overline{BD}$ 的中點」是同一點即可。<br>
+    <strong>想法</strong>：證明「$\overline{AC}$ 的中點」與「$\overline{BD}$ 的中點」是同一點即可。<br>
     設 $\overrightarrow{AB}=\vec a$、$\overrightarrow{AD}=\vec b$，則 $\overrightarrow{AC}=\vec a+\vec b$。<br>
     $\overline{AC}$ 中點 $M$：$\overrightarrow{AM}=\tfrac12(\vec a+\vec b)$。<br>
     $\overline{BD}$ 中點 $N$：$\overrightarrow{AN}=\tfrac12(\overrightarrow{AB}+\overrightarrow{AD})=\tfrac12(\vec a+\vec b)$。<br>
-    $\overrightarrow{AM}=\overrightarrow{AN}$，所以 $M=N$，兩對角線交於彼此的中點。證畢。
+    $\overrightarrow{AM}=\overrightarrow{AN}$，所以 $M=N$，兩對角線交於彼此的中點。證畢。<br>
+    <strong>數字檢查</strong>：$A(0,0)$、$B(4,0)$、$D(1,3)$、$C=(5,3)$。$AC$ 中點 $(2.5,1.5)$，$BD$ 中點 $\left(\tfrac{4+1}{2},\tfrac{0+3}{2}\right)=(2.5,1.5)$ ✓。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 34（證明：重心把中線分成 2:1）</span>
+  $\triangle ABC$ 中，$M$ 為 $\overline{BC}$ 中點，$G$ 為重心。證明 $\overline{AG}:\overline{GM}=2:1$。
+  <figure>
+  <svg width="400" height="260" viewBox="0 0 400 260" role="img" aria-label="三角形 ABC，中線 AM 為虛線，重心 G 在 AM 上，AG 與 GM 的比為 2 比 1">
+    <polygon points="200,45 60,215 340,215" fill="none" stroke="#1f2933" stroke-width="2"/>
+    <line x1="200" y1="45" x2="200" y2="215" stroke="#b5523b" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <circle cx="200" cy="45" r="3.5"/><circle cx="60" cy="215" r="3.5"/><circle cx="340" cy="215" r="3.5"/><circle cx="200" cy="215" r="3.5"/>
+    <circle cx="200" cy="158.3" r="4" fill="#b5523b"/>
+    <text x="210" y="41" font-size="15">A</text><text x="40" y="236" font-size="15">B</text><text x="346" y="236" font-size="15">C</text><text x="204" y="236" font-size="15">M</text>
+    <text x="208" y="152" font-size="15" fill="#b5523b">G</text>
+    <text x="180" y="100" font-size="15" fill="#2f5d8a">2</text><text x="210" y="190" font-size="15" fill="#2f5d8a">1</text>
+  </svg>
+  <figcaption>圖 7　$\triangle ABC$ 的中線 $\overline{AM}$（虛線）上，重心 $G$ 把它分成 $\overline{AG}:\overline{GM}=2:1$。</figcaption>
+  </figure>
+  <details><summary>看詳解</summary><div>
+    <strong>想法</strong>：用 $\overrightarrow{AB},\overrightarrow{AC}$ 當基底，把 $\overrightarrow{AM}$、$\overrightarrow{AG}$ 都表示出來後比較係數。<br>
+    <strong>第一步（中點）</strong>：$M$ 為中點，$\overrightarrow{AM}=\tfrac12\overrightarrow{AB}+\tfrac12\overrightarrow{AC}=\tfrac12(\overrightarrow{AB}+\overrightarrow{AC})$。<br>
+    <strong>第二步（重心）</strong>：由第五節的重心定理，取 $O=A$：$\overrightarrow{AG}=\tfrac13(\overrightarrow{AA}+\overrightarrow{AB}+\overrightarrow{AC})=\tfrac13(\overrightarrow{AB}+\overrightarrow{AC})$（因為 $\overrightarrow{AA}=\vec 0$）。<br>
+    <strong>第三步（比較）</strong>：$\tfrac23\overrightarrow{AM}=\tfrac23\cdot\tfrac12(\overrightarrow{AB}+\overrightarrow{AC})=\tfrac13(\overrightarrow{AB}+\overrightarrow{AC})=\overrightarrow{AG}$。所以 $\overrightarrow{AG}=\tfrac23\overrightarrow{AM}$，$G$ 在 $\overline{AM}$ 上，且 $\overline{AG}=\tfrac23\overline{AM}$，因此 $\overline{GM}=\tfrac13\overline{AM}$，比值 $\overline{AG}:\overline{GM}=2:1$。證畢。<br>
+    <strong>數字檢查</strong>：$A(1,2)$、$B(5,0)$、$C(3,7)$，$M=(4,3.5)$，$\overrightarrow{AM}=(3,1.5)$，$\tfrac23\overrightarrow{AM}=(2,1)$，所以 $G=A+(2,1)=(3,3)$，與例題 30 的重心一致 ✓。
   </div></details>
 </div>
 
@@ -585,18 +1166,24 @@
 </div>
 
 <div class="box warn">
-  <span class="label">⚠️ 常見錯誤</span>
-  <ul>
-    <li><strong>把向量當成數字加長度：</strong>寫 $|\vec a+\vec b|=|\vec a|+|\vec b|$。錯在長度只有在同向時才能直接相加；一般只有 $|\vec a+\vec b|\le|\vec a|+|\vec b|$。正確做法：用坐標算出 $\vec a+\vec b$ 再求長度（或下一課用內積）。</li>
-    <li><strong>始點終點弄反：</strong>$A(1,2)$、$B(4,6)$ 寫成 $\overrightarrow{AB}=(1-4,2-6)$。$\overrightarrow{AB}$ 是「終點減始點」$=(3,4)$；$\overrightarrow{OA}-\overrightarrow{OB}$ 指向被減的 $A$，等於 $\overrightarrow{BA}$。</li>
-    <li><strong>分點公式係數放反：</strong>$\overline{AP}:\overline{PB}=m:n$ 卻寫 $\tfrac{m}{m+n}\overrightarrow{OA}+\tfrac{n}{m+n}\overrightarrow{OB}$。檢查法：$P$ 靠近誰，誰的係數就大。</li>
-    <li><strong>寫出向量除法：</strong>「$\vec a=t\vec b\Rightarrow t=\vec a/\vec b$」是錯的，向量不能相除。要用分量算 $t$，或比較長度與方向。</li>
-    <li><strong>以為平行只有同向：</strong>$\vec a\parallel\vec b$ 包含 $t\lt 0$ 的反向情形；題目若要同向，記得檢查 $t\gt 0$。</li>
-    <li><strong>比較係數忘了前提：</strong>$x\vec a+y\vec b=\vec 0\Rightarrow x=y=0$ 只在 $\vec a,\vec b$ 不平行時成立；若 $\vec b=2\vec a$，則 $2\vec a-\vec b=\vec 0$ 但係數不為 0。</li>
-    <li><strong>平行四邊形頂點順序：</strong>$ABCD$ 依序時 $\overrightarrow{AB}=\overrightarrow{DC}$（不是 $\overrightarrow{CD}$），$D=A+C-B$。</li>
-  </ul>
+  <span class="label">⚠️ 本節常見錯誤</span>
+  <ol>
+    <li><strong>只憑圖形下結論</strong>：看起來平行就寫平行。證明要用向量式推理，圖形只能幫忙猜測。</li>
+    <li><strong>比較係數前忘了說明基底不平行</strong>：比較係數的依據是「不平行 ⇒ 寫法唯一」，證明中必須寫出這個前提。</li>
+    <li><strong>平行四邊形頂點順序</strong>：$ABCD$ 依序時 $\overrightarrow{AB}=\overrightarrow{DC}$（不是 $\overrightarrow{CD}$），因此 $D=A+C-B$。順序不同，答案也不同（例題 22）。</li>
+    <li><strong>忘記排除重合</strong>：證明兩直線平行時，要說明兩線不重合（例題 32 中「$D$ 不在直線 $BC$ 上」）。</li>
+  </ol>
 </div>
 
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li>證明的標準流程：設基底 → 翻譯 → 化簡 → 比較係數或化成已知形式。</li>
+    <li>中點、分點、重心都可以寫成基底的係數形式；重心 $G$ 把中線分成 $2:1$。</li>
+    <li>平行 ⇔ 係數倍；共線 ⇔ 係數和為 $1$；證明時都要寫出前提。</li>
+    <li>競賽延伸：係數比決定三角形內部三塊面積的比。</li>
+  </ol>
+</div>
 <!-- ===================== 練習 ===================== -->
 <h2>七、隨堂練習</h2>
 <ol class="practice">
@@ -608,16 +1195,24 @@
   <li>$\triangle ABC$ 的頂點 $A(1,2)$、$B(5,0)$、$C(3,7)$，求重心坐標。<div class="answer-space"></div></li>
   <li>$O,A,B$ 不共線，$\overrightarrow{OP}=\tfrac13\overrightarrow{OA}+k\overrightarrow{OB}$ 且 $P$ 在直線 $AB$ 上，求 $k$。<div class="answer-space"></div></li>
   <li>平行四邊形 $ABCD$ 中 $A(-1,2)$、$B(3,1)$、$D(0,5)$，求 $C$。<div class="answer-space"></div></li>
+  <li>數線上 $A(-3)$、$B(2)$、$C(5)$，若 $\overrightarrow{CD}=\overrightarrow{AB}$，求點 $D$ 的位置。<div class="answer-space"></div></li>
+  <li>$|\vec a|=4$，$\vec b=-\tfrac32\vec a$，求 $|\vec b|$，並判斷 $\vec b$ 與 $\vec a$ 同向或反向。<div class="answer-space"></div></li>
+  <li>$A(1,1)$、$B(4,5)$，求 $|\overrightarrow{AB}|$ 與同向的單位向量。<div class="answer-space"></div></li>
+  <li>$\vec a=(1,2)$、$\vec b=(3,-1)$，求 $x,y$ 使 $x\vec a+y\vec b=(1,0)$。<div class="answer-space"></div></li>
 </ol>
-<details><summary>隨堂練習答案</summary><div>
-  1. $\vec 0$（$\overrightarrow{CA}+\overrightarrow{AB}=\overrightarrow{CB}$，再減 $\overrightarrow{CB}$）<br>
-  2. $|\vec a|=5$；反向單位向量 $\left(-\tfrac35,\tfrac45\right)$<br>
-  3. $(3-4,\ 6+6)=(-1,12)$<br>
-  4. $2\cdot8-k\cdot k=0$，$k=\pm4$<br>
-  5. $P=\dfrac{2A+1\cdot B}{3}=\left(\dfrac{4+8}{3},\dfrac{-2+5}{3}\right)=(4,1)$<br>
-  6. $\left(\dfrac{9}{3},\dfrac{9}{3}\right)=(3,3)$<br>
-  7. $\tfrac13+k=1$，$k=\tfrac23$<br>
-  8. $C=B+D-A=(4,4)$
+<details><summary>隨堂練習答案（含詳解）</summary><div>
+  1. $\overrightarrow{CA}+\overrightarrow{AB}=\overrightarrow{CB}$（頭尾相接），所以原式 $=\overrightarrow{CB}-\overrightarrow{CB}=\vec 0$。<br>
+  2. $|\vec a|=\sqrt{9+16}=5$；反向單位向量是 $-\dfrac{\vec a}{5}=\left(-\tfrac35,\ \tfrac45\right)$。檢查長度：$\sqrt{\tfrac{9}{25}+\tfrac{16}{25}}=1$ ✓。<br>
+  3. $3\vec a=(3,6)$，$2\vec b=(-4,6)$，和為 $(-1,12)$。<br>
+  4. 平行 ⇔ $2\cdot8-k\cdot k=0$，$k^2=16$，$k=\pm4$。<br>
+  5. $m=1$、$n=2$：$P=\dfrac{2A+1\cdot B}{3}=\left(\dfrac{2\cdot2+8}{3},\ \dfrac{2\cdot(-1)+5}{3}\right)=\dfrac{(12,\,3)}{3}=(4,1)$。檢查：$\overrightarrow{AP}=(2,2)$，$\overrightarrow{PB}=(4,4)$，比例 $1:2$ ✓。<br>
+  6. $G=\left(\dfrac{1+5+3}{3},\ \dfrac{2+0+7}{3}\right)=(3,3)$。<br>
+  7. 共線 ⇔ 係數和為 $1$：$\tfrac13+k=1$，$k=\tfrac23$。<br>
+  8. $C=B+D-A=(3+0+1,\ 1+5-2)=(4,4)$。檢查：$\overrightarrow{AB}=(4,-1)$，$\overrightarrow{DC}=(4-0,\ 4-5)=(4,-1)$ ✓。<br>
+  9. $\overrightarrow{AB}=2-(-3)=5$，所以 $D-C=5$，$D=C+5=10$。<br>
+  10. $|\vec b|=\left|-\tfrac32\right|\cdot|\vec a|=\tfrac32\cdot4=6$；係數 $-\tfrac32\lt 0$，所以 $\vec b$ 與 $\vec a$ 反向。<br>
+  11. $\overrightarrow{AB}=(3,4)$，$|\overrightarrow{AB}|=5$；同向單位向量 $\dfrac{(3,4)}{5}=\left(\tfrac35,\tfrac45\right)$。<br>
+  12. $x\vec a+y\vec b=(x+3y,\ 2x-y)=(1,0)$，得 $\begin{cases}x+3y=1\\2x-y=0\end{cases}$，由第二式 $y=2x$，代入第一式 $7x=1$，$x=\tfrac17$、$y=\tfrac27$。檢查：$2\cdot\tfrac17-\tfrac27=0$ ✓，$\tfrac17+3\cdot\tfrac27=1$ ✓。
 </div></details>
 
 <h2>八、課後習題</h2>
@@ -628,53 +1223,133 @@
   <li>$A(-3,4)$、$B(5,-2)$，求 $|\overrightarrow{AB}|$、$\overline{AB}$ 中點、與 $\overrightarrow{AB}$ 同向的單位向量。</li>
   <li>求長度為 $4$、方向角為 $150^\circ$ 的向量。</li>
   <li>$\vec a,\vec b$ 不平行且非零，$(x+y)\vec a+(x-2y-3)\vec b=\vec 0$，求 $x,y$。</li>
+  <li>$A(2,1)$、$B(5,5)$，求 $|\overrightarrow{AB}|$，並求與 $\overrightarrow{AB}$ 反向、長度為 $10$ 的向量。</li>
+  <li>$\vec a=(1,-2)$、$\vec b=(2,k)$ 平行，求 $k$。</li>
+  <li>$\triangle ABC$ 中，$\overrightarrow{AB}=\vec a$、$\overrightarrow{AC}=\vec b$，$D$ 為 $\overline{BC}$ 中點，$E$ 為 $\overline{AD}$ 中點。以 $\vec a,\vec b$ 表示 $\overrightarrow{AE}$。</li>
 </ol>
 <h3>進階題</h3>
-<ol class="practice" start="6">
+<ol class="practice" start="9">
   <li>$\vec a=(2,1)$、$\vec b=(-1,3)$，將 $\vec c=(0,7)$ 表示成 $\vec a,\vec b$ 的線性組合。</li>
   <li>$A(1,3)$、$B(7,-3)$，$P$ 在直線 $AB$ 上、$\overline{AB}$ 之外，且 $\overline{AP}:\overline{PB}=2:1$，求 $P$。</li>
   <li>$A(1,2)$、$B(3,k)$、$C(7,8)$ 三點共線，求 $k$。</li>
   <li>$\triangle ABC$ 中，$D$ 在 $\overline{BC}$ 上且 $\overline{BD}:\overline{DC}=1:3$，$E$ 為 $\overline{AD}$ 中點。以 $\overrightarrow{AB},\overrightarrow{AC}$ 表示 $\overrightarrow{BE}$。</li>
   <li>以 $A(1,0)$、$B(4,1)$、$C(6,5)$ 為三個頂點的平行四邊形，求第四個頂點的所有可能。</li>
+  <li>求與 $\vec a=(2,1)$ 同向、長度為 $3\sqrt5$ 的向量。</li>
+  <li>$O$ 為平面上任一點，$\overrightarrow{OP}=\tfrac12\overrightarrow{OA}+\tfrac14\overrightarrow{OB}$，判斷 $P$ 是否在直線 $AB$ 上，並說明理由。</li>
+  <li>$\triangle ABC$ 中，$\overrightarrow{AD}=\tfrac25\overrightarrow{AB}+\tfrac35\overrightarrow{AC}$，且 $D$ 在 $\overline{BC}$ 上。求 $\overline{BD}:\overline{DC}$。</li>
 </ol>
 <h3>挑戰題</h3>
-<ol class="practice" start="11">
+<ol class="practice" start="17">
   <li>$\triangle OAB$ 中，$C$ 為 $\overline{OA}$ 中點，$D$ 在 $\overline{OB}$ 上且 $\overline{OD}:\overline{DB}=2:1$，$\overline{AD}$ 與 $\overline{BC}$ 交於 $P$。以 $\vec a=\overrightarrow{OA}$、$\vec b=\overrightarrow{OB}$ 表示 $\overrightarrow{OP}$，並求 $\overline{AP}:\overline{PD}$。</li>
   <li>$P$ 在 $\triangle ABC$ 內部，$2\overrightarrow{PA}+3\overrightarrow{PB}+5\overrightarrow{PC}=\vec 0$。若 $\triangle ABC$ 面積為 $20$，求 $\triangle PAB$ 的面積。</li>
   <li>$O(0,0)$、$A(2,0)$、$B(1,3)$，$\overrightarrow{OP}=x\overrightarrow{OA}+y\overrightarrow{OB}$，其中 $x\ge0$、$y\ge0$、$x+y\le2$。求 $P$ 所成區域的面積。</li>
+  <li>證明：若 $\overrightarrow{PA}+\overrightarrow{PB}+\overrightarrow{PC}=\vec 0$，則 $P$ 為 $\triangle ABC$ 的重心。</li>
+  <li>$\vec a,\vec b$ 不平行，且 $(2x-1)\vec a+(y+3)\vec b=(x+4)\vec a-(y-1)\vec b$，求 $x,y$。</li>
+  <li>$A(1,2)$、$B(3,0)$，在 $x$ 軸上求一點 $P$，使 $|\overrightarrow{PA}|=|\overrightarrow{PB}|$。</li>
 </ol>
-<details><summary>課後習題答案</summary><div>
+<details><summary>課後習題答案（含詳解）</summary><div>
   1. 中心 $O$ 滿足 $\overrightarrow{AO}=\vec a+\vec b$（$ABOF$ 為菱形）。$\overrightarrow{AD}=2\overrightarrow{AO}=2\vec a+2\vec b$；$\overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{BC}=\vec a+(\vec a+\vec b)=2\vec a+\vec b$；$\overrightarrow{AE}=\overrightarrow{AF}+\overrightarrow{FE}=\vec b+(\vec a+\vec b)=\vec a+2\vec b$。<br>
-  2. $\vec a-2\vec b=(4,-5)$，長度 $\sqrt{41}$。<br>
-  3. $\overrightarrow{AB}=(8,-6)$，長 $10$；中點 $(1,1)$；單位向量 $\left(\tfrac45,-\tfrac35\right)$。<br>
-  4. $(4\cos150^\circ,4\sin150^\circ)=(-2\sqrt3,\ 2)$。<br>
-  5. $x+y=0$、$x-2y=3$，相減 $3y=-3$，$y=-1$、$x=1$。<br>
-  6. $2x-y=0$、$x+3y=7$，得 $x=1$、$y=2$，$\vec c=\vec a+2\vec b$。<br>
-  7. $P$ 在 $B$ 外側，$B$ 為 $\overline{AP}$ 中點（$\overline{AB}:\overline{BP}=1:1$），$P=2B-A=(13,-9)$。<br>
-  8. $\overrightarrow{AB}=(2,k-2)$、$\overrightarrow{AC}=(6,6)$ 平行：$2\cdot6-6(k-2)=0$，$k=4$。<br>
-  9. $\overrightarrow{AD}=\tfrac34\overrightarrow{AB}+\tfrac14\overrightarrow{AC}$，$\overrightarrow{AE}=\tfrac38\overrightarrow{AB}+\tfrac18\overrightarrow{AC}$，$\overrightarrow{BE}=-\tfrac58\overrightarrow{AB}+\tfrac18\overrightarrow{AC}$。<br>
-  10. $A+C-B=(3,4)$、$A+B-C=(-1,-4)$、$B+C-A=(9,6)$。<br>
-  11. 在 $\overline{AD}$ 上：$\overrightarrow{OP}=(1-s)\vec a+\tfrac{2s}{3}\vec b$；在 $\overline{BC}$ 上：$\overrightarrow{OP}=\tfrac t2\vec a+(1-t)\vec b$。比較係數 $1-s=\tfrac t2$、$\tfrac{2s}{3}=1-t$，解得 $s=\tfrac34$、$t=\tfrac12$。$\overrightarrow{OP}=\tfrac14\vec a+\tfrac12\vec b$，$\overline{AP}:\overline{PD}=3:1$。<br>
-  12. 面積比 $\triangle PBC:\triangle PCA:\triangle PAB=2:3:5$，$\triangle PAB=20\times\tfrac{5}{10}=10$。<br>
-  13. 區域是以 $O$、$(4,0)$、$(2,6)$ 為頂點的三角形，面積 $\tfrac12\times4\times6=12$（是 $\triangle OAB$ 面積 $3$ 的 $4$ 倍）。
+  2. $\vec a-2\vec b=(2+2,\ 1-6)=(4,-5)$，長度 $\sqrt{16+25}=\sqrt{41}$。<br>
+  3. $\overrightarrow{AB}=(8,-6)$，長 $\sqrt{64+36}=10$；中點 $\left(\tfrac{-3+5}{2},\tfrac{4-2}{2}\right)=(1,1)$；單位向量 $\left(\tfrac{8}{10},-\tfrac{6}{10}\right)=\left(\tfrac45,-\tfrac35\right)$。<br>
+  4. $(4\cos150^\circ,\ 4\sin150^\circ)=\left(-2\sqrt3,\ 2\right)$。檢查：長度 $\sqrt{12+4}=4$ ✓。<br>
+  5. 不平行 ⇒ $x+y=0$、$x-2y-3=0$。由第一式 $x=-y$，代入第二式 $-y-2y-3=0$，$y=-1$，$x=1$。<br>
+  6. $\overrightarrow{AB}=(3,4)$，長 $5$；反向、長 $10$：$-2\cdot(3,4)=(-6,-8)$，長 $10$ ✓。<br>
+  7. 平行 ⇔ $1\cdot k-(-2)\cdot2=0$，$k+4=0$，$k=-4$。檢查：$\vec b=(2,-4)=2\vec a$ ✓。<br>
+  8. $\overrightarrow{AD}=\tfrac12(\vec a+\vec b)$，$\overrightarrow{AE}=\tfrac12\overrightarrow{AD}=\tfrac14(\vec a+\vec b)$。<br>
+  9. $x\vec a+y\vec b=(2x-y,\ x+3y)=(0,7)$，得 $2x-y=0$、$x+3y=7$，即 $y=2x$，代入 $x+6x=7$，$x=1$、$y=2$。檢查：$\vec a+2\vec b=(2-2,\ 1+6)=(0,7)$ ✓。<br>
+  10. 因為 $\overline{AP}:\overline{PB}=2:1$ 且 $P$ 在 $B$ 外側，$B$ 為 $\overline{AP}$ 中點（$\overline{AB}:\overline{BP}=1:1$），故 $P=2B-A=(14-1,\ -6-3)=(13,-9)$。檢查：$\overrightarrow{AP}=(12,-12)$、$\overrightarrow{PB}=(-6,6)$，$\overrightarrow{AP}=-2\overrightarrow{PB}$，長度比 $2:1$ ✓。<br>
+  11. $\overrightarrow{AB}=(2,k-2)$、$\overrightarrow{AC}=(6,6)$ 平行：$2\cdot6-6(k-2)=0$，$k=4$。檢查：$B=(3,4)$ 在直線 $y=x+1$ 上，$C=(7,8)$ 也在，且 $A=(1,2)$ 也在 ✓。<br>
+  12. $\overrightarrow{AD}=\tfrac34\overrightarrow{AB}+\tfrac14\overrightarrow{AC}$，$\overrightarrow{AE}=\tfrac38\overrightarrow{AB}+\tfrac18\overrightarrow{AC}$，$\overrightarrow{BE}=\overrightarrow{AE}-\overrightarrow{AB}=-\tfrac58\overrightarrow{AB}+\tfrac18\overrightarrow{AC}$。<br>
+  13. 三個可能：$A+C-B=(3,4)$、$A+B-C=(-1,-4)$、$B+C-A=(9,6)$。<br>
+  14. 單位向量 $\dfrac{(2,1)}{\sqrt5}$，乘上 $3\sqrt5$，得 $(6,3)$。檢查：長度 $\sqrt{36+9}=\sqrt{45}=3\sqrt5$ ✓。<br>
+  15. 係數和 $\tfrac12+\tfrac14=\tfrac34\ne1$，所以 $P$ 不在直線 $AB$ 上。<br>
+  16. 係數 $\tfrac25$（對 $B$）與 $\tfrac35$（對 $C$）。由分點公式，$D$ 的 $B$ 係數為 $\dfrac{n}{m+n}=\tfrac25$、$C$ 係數為 $\dfrac{m}{m+n}=\tfrac35$（$BD:DC=m:n$），所以 $m=3$、$n=2$，$\overline{BD}:\overline{DC}=3:2$。檢查：$\overrightarrow{BD}=\tfrac35\overrightarrow{BC}$，$\overrightarrow{DC}=\tfrac25\overrightarrow{BC}$，比例 $3:2$ ✓。<br>
+  17. 由 $\overrightarrow{OD}=\tfrac23\vec b$、$\overrightarrow{OC}=\tfrac12\vec a$。$P$ 在 $\overline{AD}$ 上：$\overrightarrow{OP}=(1-s)\overrightarrow{OA}+s\overrightarrow{OD}=(1-s)\vec a+\tfrac{2s}{3}\vec b$。$P$ 在 $\overline{BC}$ 上：$\overrightarrow{OP}=(1-t)\overrightarrow{OB}+t\overrightarrow{OC}=\tfrac t2\vec a+(1-t)\vec b$。比較係數 $1-s=\tfrac t2$、$\tfrac{2s}{3}=1-t$，解得 $s=\tfrac34$、$t=\tfrac12$。所以 $\overrightarrow{OP}=\tfrac14\vec a+\tfrac12\vec b$，$\overline{AP}:\overline{PD}=s:(1-s)=3:1$。<br>
+  18. 面積比 $\triangle PBC:\triangle PCA:\triangle PAB=2:3:5$（係數比，$PA$ 的係數對應 $\triangle PBC$）。$\triangle PAB=20\times\tfrac{5}{10}=10$。<br>
+  19. 區域是以 $O$、$(4,0)$、$(2,6)$ 為頂點的三角形（即 $O$、$2A$、$2B$），面積 $\tfrac12\times\big|4\cdot6-0\cdot2\big|=12$。檢查：$\triangle OAB$ 面積為 $\tfrac12|2\cdot3-0\cdot1|=3$，$12=4\times3$ ✓。<br>
+  20. 設 $O$ 為任一點。由 $\overrightarrow{PA}+\overrightarrow{PB}+\overrightarrow{PC}=\vec 0$ 得 $\overrightarrow{OP}=\tfrac13(\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC})$（把 $\overrightarrow{PX}=\overrightarrow{OX}-\overrightarrow{OP}$ 代入後移項）。這與重心公式完全相同，而重心是唯一滿足此式的點，所以 $P$ 為重心。<br>
+  21. 比較係數（$\vec a,\vec b$ 不平行）：$2x-1=x+4$，得 $x=5$；$y+3=-(y-1)$，得 $2y=-2$，$y=-1$。檢查：$x=5$ 時兩邊 $\vec a$ 係數都是 $9$ ✓；$y=-1$ 時兩邊 $\vec b$ 係數都是 $2$ ✓。<br>
+  22. 設 $P(p,0)$：$|\overrightarrow{PA}|^2=(p-1)^2+4$，$|\overrightarrow{PB}|^2=(p-3)^2$。令相等：$p^2-2p+5=p^2-6p+9$，$4p=4$，$p=1$，$P(1,0)$。檢查：$\overrightarrow{PA}=(0,2)$、$\overrightarrow{PB}=(2,0)$，長度都是 $2$ ✓。
 </div></details>
 
-<h2>九、重點整理</h2>
+<!-- ===================== 題型 ===================== -->
+<h2>九、題型整理</h2>
+<p>本課的題目大多可以歸到下面十二種題型。每一型都列出「判斷線索」（看到什麼就知道是這一型）、「解題步驟」與「對應例題」。遇到新題目時，先對照判斷線索，再套用步驟。</p>
+
+<div class="box tip">
+  <span class="label">📚 常考題型一覽</span>
+  <ol>
+    <li><strong>判斷相等、零向量與反向量</strong>
+      <br><em>判斷線索：</em>題目問兩個向量是否相等，或要求找相等、反向的向量。
+      <br><em>解題步驟：</em>① 先比長度；② 再比方向；③ 位置不同沒有關係。
+      <br><em>對應例題：</em>例題 1、例題 2、例題 4。</li>
+    <li><strong>向量加減與化簡（頭尾相接）</strong>
+      <br><em>判斷線索：</em>出現 $\overrightarrow{AB}+\overrightarrow{BC}$ 之類的式子，或向量減法要求化簡。
+      <br><em>解題步驟：</em>① 減法改寫成「共始點、指向被減的」或加反向量；② 找頭尾相接的組合；③ 消去中間點。
+      <br><em>對應例題：</em>例題 5、例題 6、隨堂練習第 1 題。</li>
+    <li><strong>由向量式求點的位置</strong>
+      <br><em>判斷線索：</em>題目給出向量等式，要求某個點的坐標或位置。
+      <br><em>解題步驟：</em>① 把每個向量寫成「終點位置減始點位置」；② 列方程式；③ 代回檢查。
+      <br><em>對應例題：</em>例題 3、例題 8、例題 18、隨堂練習第 9 題。</li>
+    <li><strong>合成與長度範圍</strong>
+      <br><em>判斷線索：</em>給兩向量的長度，問和的長度範圍；或船速、風速、水流等合成問題。
+      <br><em>解題步驟：</em>① 用三角不等式求範圍；② 同向取最大、反向取最小；③ 若兩向量垂直，用勾股定理直接算。
+      <br><em>對應例題：</em>例題 9、例題 10。</li>
+    <li><strong>係數積、單位向量與平行</strong>
+      <br><em>判斷線索：</em>求同向或反向的單位向量、已知長度求倍數、判斷兩向量平行。
+      <br><em>解題步驟：</em>① 同向單位向量是 $\dfrac{\vec a}{|\vec a|}$，反向再加負號；② 平行寫成 $\vec a=t\vec b$；③ 由 $|t|$ 求長度、由 $t$ 的正負判斷同向或反向。
+      <br><em>對應例題：</em>例題 11、例題 13、例題 15、例題 21。</li>
+    <li><strong>比較係數（不平行向量的組合）</strong>
+      <br><em>判斷線索：</em>$x\vec a+y\vec b=\vec 0$，或等式兩邊都是 $\vec a,\vec b$ 的組合。
+      <br><em>解題步驟：</em>① 確認 $\vec a,\vec b$ 不平行；② 比較兩邊係數，各自相等；③ 解聯立方程組。
+      <br><em>對應例題：</em>例題 12、課後挑戰題第 21 題。</li>
+    <li><strong>坐標運算、長度與單位向量</strong>
+      <br><em>判斷線索：</em>題目給出坐標，要求分量、長度、單位向量或分解。
+      <br><em>解題步驟：</em>① 向量坐標 = 終點坐標減始點坐標；② 長度用 $\sqrt{a_1^2+a_2^2}$；③ 分解時列聯立方程式。
+      <br><em>對應例題：</em>例題 16、例題 17、例題 20、例題 23、隨堂練習第 2、3、11、12 題。</li>
+    <li><strong>平行條件與坐標</strong>
+      <br><em>判斷線索：</em>題目給坐標，要求平行、同向或反向。
+      <br><em>解題步驟：</em>① 用 $a_1b_2-a_2b_1=0$ 求參數；② 再用係數的正負判斷同向或反向。
+      <br><em>對應例題：</em>例題 21、隨堂練習第 4 題。</li>
+    <li><strong>分點與共線</strong>
+      <br><em>判斷線索：</em>給出 $\overline{AP}:\overline{PB}$，或說某點在直線上；要求分點坐標或比例。
+      <br><em>解題步驟：</em>① 確定 $m,n$；② 係數交叉寫出分點公式；③ 判斷共線看係數和是否為 $1$，判斷是否在線段上看係數是否都不小於 $0$。
+      <br><em>對應例題：</em>例題 24、例題 25、例題 26、例題 27、例題 31、隨堂練習第 5、7 題。</li>
+    <li><strong>以基底表示向量</strong>
+      <br><em>判斷線索：</em>題目要求用 $\vec a,\vec b$ 表示某個向量，常與中點或分點一起出現。
+      <br><em>解題步驟：</em>① 找出頭尾相接的路徑或分點關係；② 把每段都寫成基底的係數形式；③ 合併同類項。
+      <br><em>對應例題：</em>例題 7、例題 28、例題 29、課後基礎題第 1、8 題、課後挑戰題第 17 題。</li>
+    <li><strong>重心與面積比</strong>
+      <br><em>判斷線索：</em>題目給重心，或三點坐標要求中心；或給出 $P$ 滿足向量係數式，要求面積比。
+      <br><em>解題步驟：</em>① 重心 $=$ 三點坐標的平均；② 係數比 $\Rightarrow$ 面積比（競賽延伸）。
+      <br><em>對應例題：</em>例題 30、例題 34、隨堂練習第 6 題、課後挑戰題第 18、20 題。</li>
+    <li><strong>用向量證明幾何</strong>
+      <br><em>判斷線索：</em>要求證明平行、等長、中點、對角線平分、中線分比例。
+      <br><em>解題步驟：</em>照「設定 → 翻譯 → 化簡 → 結論」四步；證明平行要寫出不重合，證明共線要寫出係數和為 $1$。
+      <br><em>對應例題：</em>例題 32、例題 33、例題 34。</li>
+  </ol>
+</div>
+
+<!-- ===================== 重點 ===================== -->
+<h2>十、重點整理</h2>
 <div class="box tip">
   <table>
     <tr><th>主題</th><th>公式／重點</th></tr>
     <tr><td>向量相等</td><td>大小、方向都相同；位置可不同</td></tr>
     <tr><td>加法</td><td>$\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$（頭尾相接）；平行四邊形對角線</td></tr>
-    <tr><td>減法</td><td>$\overrightarrow{OB}-\overrightarrow{OA}=\overrightarrow{AB}$（終點減始點）</td></tr>
+    <tr><td>減法</td><td>$\overrightarrow{OB}-\overrightarrow{OA}=\overrightarrow{AB}$（終點減始點）；$\overrightarrow{OA}-\overrightarrow{OB}=\overrightarrow{BA}$</td></tr>
     <tr><td>三角不等式</td><td>$\big||\vec a|-|\vec b|\big|\le|\vec a+\vec b|\le|\vec a|+|\vec b|$</td></tr>
-    <tr><td>平行</td><td>$\vec a=t\vec b$；坐標 $a_1b_2-a_2b_1=0$</td></tr>
-    <tr><td>坐標</td><td>$\overrightarrow{AB}=(x_2-x_1,y_2-y_1)$，$|(a_1,a_2)|=\sqrt{a_1^2+a_2^2}$，單位向量 $\vec a/|\vec a|$</td></tr>
+    <tr><td>係數積</td><td>$|r\vec a|=|r|\,|\vec a|$；$r\gt 0$ 同向、$r\lt 0$ 反向</td></tr>
+    <tr><td>平行</td><td>$\vec a=t\vec b$（$\vec b\ne\vec 0$）；坐標 $a_1b_2-a_2b_1=0$</td></tr>
+    <tr><td>單位向量</td><td>同向 $\dfrac{\vec a}{|\vec a|}$；反向 $-\dfrac{\vec a}{|\vec a|}$</td></tr>
+    <tr><td>坐標</td><td>$\overrightarrow{AB}=(x_2-x_1,y_2-y_1)$，$|(a_1,a_2)|=\sqrt{a_1^2+a_2^2}$，$(r\cos\theta,\ r\sin\theta)$</td></tr>
+    <tr><td>基底分解</td><td>$\vec a,\vec b$ 不平行時，$\vec c=x\vec a+y\vec b$ 的 $x,y$ 唯一</td></tr>
     <tr><td>分點</td><td>$\overline{AP}:\overline{PB}=m:n\Rightarrow\overrightarrow{OP}=\tfrac{n}{m+n}\overrightarrow{OA}+\tfrac{m}{m+n}\overrightarrow{OB}$</td></tr>
-    <tr><td>共線</td><td>$\overrightarrow{OP}=\alpha\overrightarrow{OA}+\beta\overrightarrow{OB}$，$P\in AB\iff\alpha+\beta=1$</td></tr>
-    <tr><td>重心</td><td>$\overrightarrow{OG}=\tfrac13(\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC})$，$\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\vec 0$</td></tr>
+    <tr><td>共線</td><td>$\overrightarrow{OP}=\alpha\overrightarrow{OA}+\beta\overrightarrow{OB}$，$P\in AB\iff\alpha+\beta=1$；在線段上還需 $\alpha,\beta\ge0$</td></tr>
+    <tr><td>重心</td><td>$\overrightarrow{OG}=\tfrac13(\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC})$，$\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\vec 0$；中線 $2:1$</td></tr>
   </table>
   <ul>
-    <li>解題流程：選兩個不平行的基底 → 所有向量用基底表示 → 比較係數。</li>
+    <li>解題流程：選兩個不平行的基底 → 所有向量用基底表示 → 比較係數。坐標題則直接用分量計算。</li>
     <li>這一課只處理了向量的「長度」與「平行」；兩個向量之間的<strong>夾角</strong>、垂直、投影要怎麼算？下一課〈向量的內積〉會引進一個新的乘法來回答。</li>
   </ul>
 </div>
