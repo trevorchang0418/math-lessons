@@ -51,6 +51,48 @@
 <!-- ===================== 一 ===================== -->
 <h2>一、從解聯立方程式到二階行列式</h2>
 <p>國中解二元一次聯立方程式時，最常用的方法是<strong>加減消去法</strong>。現在我們把這個方法用在一般形式的方程組上，看看會出現什麼。</p>
+<div class="box tip">
+  <span class="label">📖 先認識幾個名詞</span>
+  <ul>
+    <li><strong>係數</strong>：變數前面的那個數。在 $2x+3y=8$ 中，$x$ 的係數是 $2$，$y$ 的係數是 $3$。</li>
+    <li><strong>常數項</strong>：等號右邊不含變數的數。$2x+3y=8$ 的常數項是 $8$。</li>
+    <li><strong>解</strong>：能讓方程式成立的一組 $(x,y)$。$(1,2)$ 代入 $2x+3y=8$ 得 $2+6=8$，成立，所以 $(1,2)$ 是這一條方程式的一個解。</li>
+    <li><strong>聯立方程式</strong>：同時要成立的幾條方程式。我們要找的是「同時滿足每一個式子」的 $(x,y)$。</li>
+  </ul>
+</div>
+
+<p>先看一個具體的例子，感受一下消去法在做什麼：</p>
+$$\begin{cases}2x+3y=8\\x-y=-1\end{cases}$$
+<p>第二式可以改寫成 $x=y-1$。把它代入第一式：$2(y-1)+3y=8$，展開得 $2y-2+3y=8$，合併得 $5y=10$，所以 $y=2$。再代回 $x=y-1$，得 $x=1$。檢查：$2\times1+3\times2=8$ ✔，$1-2=-1$ ✔，所以解是 $(x,y)=(1,2)$。</p>
+<p>從圖形看，每一條方程式都是平面上的一條直線，方程組的解就是兩條直線的交點。兩條直線的位置只有三種可能，對應三種結果：</p>
+<figure>
+<svg width="640" height="245" viewBox="0 0 640 245" role="img" aria-label="三個小圖：兩條直線相交於一點 (1, 2) 時有唯一解；平行時無解；重合時有無限多解">
+  <text x="110" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2933">相交：唯一解</text>
+  <line x1="20" y1="120" x2="180" y2="120" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="50" y1="30" x2="50" y2="190" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="32" y1="60" x2="140" y2="132" stroke="#2f5d8a" stroke-width="2.2"/>
+  <line x1="32" y1="120" x2="104" y2="48" stroke="#b5523b" stroke-width="2.2"/>
+  <circle cx="68" cy="84" r="4" fill="#1f2933"/>
+  <text x="86" y="86" font-size="12" fill="#1f2933">(1, 2)</text>
+  <text x="110" y="210" text-anchor="middle" font-size="12" fill="#5f6b7a">2x+3y=8 與 x−y=−1</text>
+
+  <text x="325" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2933">平行：無解</text>
+  <line x1="235" y1="120" x2="395" y2="120" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="265" y1="30" x2="265" y2="190" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="247" y1="60" x2="355" y2="132" stroke="#2f5d8a" stroke-width="2.2"/>
+  <line x1="247" y1="114" x2="355" y2="186" stroke="#b5523b" stroke-width="2.2"/>
+  <text x="325" y="210" text-anchor="middle" font-size="12" fill="#5f6b7a">2x+3y=8 與 2x+3y=−1</text>
+
+  <text x="540" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2933">重合：無限多解</text>
+  <line x1="450" y1="120" x2="610" y2="120" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="480" y1="30" x2="480" y2="190" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="462" y1="60" x2="570" y2="132" stroke="#2f5d8a" stroke-width="2.2"/>
+  <line x1="462" y1="60" x2="570" y2="132" stroke="#3f7d5a" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <text x="540" y="210" text-anchor="middle" font-size="12" fill="#5f6b7a">2x+3y=8 與 4x+6y=16</text>
+</svg>
+<figcaption>圖：兩條直線的位置與方程組解的個數（左：相交，唯一解；中：平行，無解；右：重合，無限多解）</figcaption>
+</figure>
+<p>相交時只有一個交點，所以唯一解；平行時沒有交點，所以無解；重合時每一點都是交點，所以有無限多組解。下面的消去法會告訴我們，這三種情形可以由一個數字來判斷。</p>
 <p>考慮一般的二元一次聯立方程式</p>
 $$\begin{cases}
 a_1x+b_1y=c_1\\
@@ -99,7 +141,18 @@ $$(a_1b_2-a_2b_1)y=a_1c_2-a_2c_1.$$
 </div>
 
 <div class="box ex">
-  <span class="label">例題 2（行列式與向量平行）</span>
+  <span class="label">例題 2（逆向：由行列式的值反求未知數）</span>
+  已知 $\begin{vmatrix}x&3\\2&x+1\end{vmatrix}=-4$，求實數 $x$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>未知數藏在行列式裡，直接依定義展開成一個二次方程式，再解它。<br>
+    (1) 依定義展開：$x(x+1)-3\times2=x^2+x-6$。<br>
+    (2) 令它等於 $-4$：$x^2+x-6=-4$，移項得 $x^2+x-2=0$。<br>
+    (3) 因式分解：$(x+2)(x-1)=0$，所以 $x=-2$ 或 $x=1$。<br>
+    <strong>檢查：</strong>$x=1$ 時，$\begin{vmatrix}1&3\\2&2\end{vmatrix}=2-6=-4$ ✔；$x=-2$ 時，$\begin{vmatrix}-2&3\\2&-1\end{vmatrix}=2-6=-4$ ✔。兩個答案都成立。
+  </div></details>
+</div>
+<div class="box ex">
+  <span class="label">例題 3（行列式與向量平行）</span>
   設 $\vec u=(3,4)$、$\vec v=(1,2)$，求以 $\vec u,\vec v$ 為兩列的行列式。再設 $\vec p=(2,-1)$、$\vec q=(-4,2)$，求以 $\vec p,\vec q$ 為兩列的行列式，並判斷兩向量是否平行。
   <details><summary>看詳解</summary><div>
     <strong>想法：</strong>把向量當成列，直接算行列式；行列式為 $0$ 就是平行。<br>
@@ -110,7 +163,7 @@ $$(a_1b_2-a_2b_1)y=a_1c_2-a_2c_1.$$
 </div>
 
 <div class="box ex">
-  <span class="label">例題 3（用行列式判斷方程組）</span>
+  <span class="label">例題 4（用行列式判斷方程組）</span>
   判斷下列方程組是否有唯一解；若有，求出解。<br>
   (1) $\begin{cases}2x+3y=1\\4x+6y=5\end{cases}$　(2) $\begin{cases}x+2y=3\\3x+4y=5\end{cases}$
   <details><summary>看詳解</summary><div>
@@ -122,6 +175,45 @@ $$(a_1b_2-a_2b_1)y=a_1c_2-a_2c_1.$$
   </div></details>
 </div>
 
+<div class="box ex">
+  <span class="label">例題 5（生活情境：兩架無人機的飛行方向）</span>
+  操場上有兩架無人機同時起飛。甲機每秒的位移向量是 $\vec p=(2,3)$（每秒向東 $2$ 公尺、向北 $3$ 公尺），乙機每秒的位移向量是 $\vec q=(-4,-6)$。兩機會沿同一條直線飛行嗎？也就是說，$\vec p$ 與 $\vec q$ 平行嗎？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>兩個向量平行，等價於以它們為兩列的行列式為 $0$（第二節性質 7）。所以直接算行列式。<br>
+    $\begin{vmatrix}2&3\\-4&-6\end{vmatrix}=2\times(-6)-3\times(-4)=-12+12=0$。<br>
+    行列式為 $0$，所以兩向量平行。<br>
+    <strong>檢查：</strong>$\vec q=(-4,-6)=-2\times(2,3)=-2\vec p$，乙機的速度恰好是甲機的 $-2$ 倍：兩機沿同一條直線飛，但方向相反。<br>
+    <strong>生活解讀：</strong>如果行列式不為 $0$，兩機的飛行方向就不同，它們不會永遠沿同一條直線前進。
+  </div></details>
+</div>
+<div class="box ex">
+  <span class="label">例題 6（易錯陷阱：負號要一起算）</span>
+  判斷下列向量是否平行，並求行列式的值：<br>
+  (1) $\begin{vmatrix}-2&5\\-4&-1\end{vmatrix}$　(2) 以 $\vec p=(-3,-4)$ 與 $\vec q=(6,8)$ 為兩列的行列式。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>每一項都帶著自己的負號，相乘時「負負得正」，相減時也要小心。<br>
+    (1) $(-2)\times(-1)-5\times(-4)=2-(-20)=2+20=22$。常見錯誤是寫成 $2-20=-18$，漏掉 $5\times(-4)=-20$ 的負號。<br>
+    (2) $(-3)\times8-(-4)\times6=-24-(-24)=-24+24=0$，所以 $\vec p\parallel\vec q$。<br>
+    <strong>檢查：</strong>$\vec q=(6,8)=-2\times(-3,-4)=-2\vec p$，確實平行（方向相反）✔。
+  </div></details>
+</div>
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>交叉相乘配錯對角線：</strong>行列式是「左上乘右下，減去右上乘左下」。把 $a_1b_2-a_2b_1$ 寫成 $a_1b_1-a_2b_2$，是最常見的錯誤。</li>
+    <li><strong>負數的符號：</strong>$\begin{vmatrix}2&-3\\1&-5\end{vmatrix}=2\times(-5)-(-3)\times1=-10+3=-7$。減去負數等於加上正數，這一步最容易漏掉。</li>
+    <li><strong>把「行列式為 $0$」誤當成「方程組無解」：</strong>行列式為 $0$ 時可能無解，也可能無限多解，要回到方程式本身檢查（例題 4）。</li>
+  </ul>
+</div>
+<div class="box tip">
+  <span class="label">📌 本節小結</span>
+  <ul>
+    <li>二元一次聯立方程式用加減消去時，會自然出現 $a_1b_2-a_2b_1$；把它記成 $\begin{vmatrix}a_1&b_1\\a_2&b_2\end{vmatrix}$，就是二階行列式。</li>
+    <li>二階行列式的算法是「主對角線乘積減副對角線乘積」：$\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc$。結果可以是正、負或 $0$。</li>
+    <li>若 $D\ne0$，方程組有唯一解；$D=0$ 時要再檢查兩式是否矛盾（例題 4）。</li>
+    <li>兩個向量 $(a,b)$、$(c,d)$ 平行 $\iff ad-bc=0$，這是行列式的第一個幾何用途。</li>
+  </ul>
+</div>
 <!-- ===================== 二 ===================== -->
 <h2>二、二階行列式的性質</h2>
 <p>如果每次算行列式都要把四個數相乘再相減，遇到大數字或含未知數的式子會很麻煩。行列式有一組非常漂亮的性質，讓我們可以「先化簡、再計算」。這些性質都只涉及<strong>列</strong>（或<strong>行</strong>）的操作，而且都可以用定義 $ad-bc$ 直接驗證。</p>
@@ -162,8 +254,21 @@ $$(a_1b_2-a_2b_1)y=a_1c_2-a_2c_1.$$
   <p>這些性質合起來的意思是：<strong>行列式對每一列都是「線性」的，而且對列的交換與倍加有很規律的反應</strong>。這正是它後來能成為線性代數核心工具的原因。</p>
 </div>
 
+<div class="box why">
+  <span class="label">🔢 用一組數字檢驗上面的性質</span>
+  <p>取 $a=2,\ b=5,\ c=1,\ d=3$，則 $\begin{vmatrix}a&b\\c&d\end{vmatrix}=2\times3-5\times1=1$。下面逐條檢查，每一條都應該得到預期的結果。</p>
+  <ul>
+    <li><strong>性質 1（轉置）：</strong>$\begin{vmatrix}2&1\\5&3\end{vmatrix}=6-5=1$，與原值相同 ✔。</li>
+    <li><strong>性質 2（交換兩列）：</strong>交換兩列得 $\begin{vmatrix}1&3\\2&5\end{vmatrix}=5-6=-1$，正好變號 ✔。</li>
+    <li><strong>性質 3（某列乘 $k$）：</strong>取 $k=4$，第一列乘 $4$ 得 $\begin{vmatrix}8&20\\1&3\end{vmatrix}=24-20=4=4\times1$ ✔。</li>
+    <li><strong>性質 4（兩列成比例）：</strong>$\begin{vmatrix}2&5\\4&10\end{vmatrix}=20-20=0$，第二列是第一列的 $2$ 倍 ✔。</li>
+    <li><strong>性質 5（單列可加）：</strong>把第一列 $(2,5)$ 拆成 $(1,1)+(1,4)$，則 $\begin{vmatrix}1&1\\1&3\end{vmatrix}+\begin{vmatrix}1&4\\1&3\end{vmatrix}=2+(-1)=1$，與原值相同 ✔。</li>
+    <li><strong>性質 6（列運算不變）：</strong>把第二列的 $2$ 倍加到第一列，得 $\begin{vmatrix}2+2\times1&5+2\times3\\1&3\end{vmatrix}=\begin{vmatrix}4&11\\1&3\end{vmatrix}=12-11=1$，與原值相同 ✔。</li>
+    <li><strong>性質 7（平行）：</strong>$(2,5)$ 與 $(1,3)$ 的行列式是 $1\ne0$，所以這兩個向量不平行 ✔。</li>
+  </ul>
+</div>
 <div class="box ex">
-  <span class="label">例題 4（用性質快速計算）</span>
+  <span class="label">例題 7（用性質快速計算）</span>
   利用性質計算下列行列式，並說明用了哪一條性質：<br>
   (1) $\begin{vmatrix}2&3\\4&6\end{vmatrix}$　(2) $\begin{vmatrix}5&7\\3&4\end{vmatrix}$ 與 $\begin{vmatrix}3&4\\5&7\end{vmatrix}$<br>
   (3) $\begin{vmatrix}1&2\\3&4\end{vmatrix}+\begin{vmatrix}1&5\\3&6\end{vmatrix}$　(4) $\begin{vmatrix}2&4\\3&6\end{vmatrix}$
@@ -178,7 +283,7 @@ $$(a_1b_2-a_2b_1)y=a_1c_2-a_2c_1.$$
 </div>
 
 <div class="box ex">
-  <span class="label">例題 5（含未知數：求 $k$）</span>
+  <span class="label">例題 8（含未知數：求 $k$）</span>
   設 $\begin{vmatrix}k&2\\3&k+1\end{vmatrix}=0$，求 $k$。
   <details><summary>看詳解</summary><div>
     <strong>想法：</strong>行列式為 $0$ 就是「兩列成比例」，但含未知數時直接展開成方程式最穩。<br>
@@ -189,7 +294,7 @@ $$(a_1b_2-a_2b_1)y=a_1c_2-a_2c_1.$$
 </div>
 
 <div class="box ex">
-  <span class="label">例題 6（行列式的操作）</span>
+  <span class="label">例題 9（行列式的操作）</span>
   已知 $\begin{vmatrix}a&b\\c&d\end{vmatrix}=5$，求下列行列式的值：<br>
   (1) $\begin{vmatrix}2a&2b\\c&d\end{vmatrix}$　(2) $\begin{vmatrix}a+3c&b+3d\\c&d\end{vmatrix}$　(3) $\begin{vmatrix}c&d\\a&b\end{vmatrix}$　(4) $\begin{vmatrix}a&b\\c-a&d-b\end{vmatrix}$
   <details><summary>看詳解</summary><div>
@@ -202,6 +307,26 @@ $$(a_1b_2-a_2b_1)y=a_1c_2-a_2c_1.$$
   </div></details>
 </div>
 
+<div class="box ex">
+  <span class="label">例題 10（生活情境：兩杯飲料的配方是否相同）</span>
+  每份配方可以用「(牛奶份數, 糖份數)」表示。甲配方是 $(2,1)$，乙配方是 $(4,2)$，丙配方是 $(3,2)$。哪一對配方的比例完全相同？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>比例相同，等於兩組數字成比例，也就是以它們為兩列的行列式為 $0$（性質 4、7）。<br>
+    甲與乙：$\begin{vmatrix}2&1\\4&2\end{vmatrix}=2\times2-1\times4=0$，所以比例相同。乙的每一份都是甲的 $2$ 倍，等於把甲配方放大兩倍做成的。<br>
+    甲與丙：$\begin{vmatrix}2&1\\3&2\end{vmatrix}=4-3=1\ne0$，比例不同。<br>
+    <strong>生活解讀：</strong>甲、乙兩杯的奶與糖比例一樣，只是份量不同；丙的糖比例偏多（甲的糖對奶是 $\dfrac12$，丙是 $\dfrac23$），味道會不一樣。行列式不為 $0$，就表示兩組配方的比例不同。
+  </div></details>
+</div>
+<div class="box ex">
+  <span class="label">例題 11（綜合：先化簡，再計算）</span>
+  利用性質計算：(1) $\begin{vmatrix}6&9\\4&10\end{vmatrix}$　(2) $\begin{vmatrix}7&12\\3&5\end{vmatrix}$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>(1) 第一列三個數都是 $3$ 的倍數，可以先提出 $3$；(2) 第一列減去第二列的 $2$ 倍，讓數字變小。<br>
+    (1) 由性質 3，第一列提出 $3$：$\begin{vmatrix}6&9\\4&10\end{vmatrix}=3\begin{vmatrix}2&3\\4&10\end{vmatrix}=3(20-12)=3\times8=24$。直接算：$60-36=24$ ✔。<br>
+    (2) 第一列減去第二列的 $2$ 倍，$(7,12)-2(3,5)=(1,2)$，由性質 6 行列式不變：$\begin{vmatrix}7&12\\3&5\end{vmatrix}=\begin{vmatrix}1&2\\3&5\end{vmatrix}=5-6=-1$。直接算：$35-36=-1$ ✔。<br>
+    <strong>想一想：</strong>列運算一定要把「整列的倍數」加到另一列，不能只改其中一個數字。
+  </div></details>
+</div>
 <div class="box warn">
   <span class="label">⚠️ 常見錯誤</span>
   <ul>
@@ -214,10 +339,20 @@ $$(a_1b_2-a_2b_1)y=a_1c_2-a_2c_1.$$
   </ul>
 </div>
 
+<div class="box tip">
+  <span class="label">📌 本節小結</span>
+  <ul>
+    <li>二階行列式的性質都可以用定義 $ad-bc$ 直接驗證：轉置不變、交換兩列變號、某列乘 $k$ 則值乘 $k$、兩列成比例為 $0$、列運算不變。</li>
+    <li>「列運算」是化簡的主力：把某列的倍數加到另一列，值不變；只有「交換」會變號。</li>
+    <li>行列式對單一列是可加的，但對整個行列式不可加（見上方常見錯誤）。</li>
+    <li>遇到帶未知數的式子，先用性質化簡，或直接展開成方程式再解（例題 8）。</li>
+  </ul>
+</div>
 <!-- ===================== 三 ===================== -->
 <h2>三、行列式與面積</h2>
 <p>行列式不只是一個代數符號，它有一個非常具體的幾何意義。把兩個平面向量 $\vec u=(a,b)$、$\vec v=(c,d)$ 的始點都移到原點 $O$，以 $\overline{OA}$、$\overline{OB}$ 為鄰邊作平行四邊形 $OACB$（其中 $\overrightarrow{OA}=\vec u$、$\overrightarrow{OB}=\vec v$）。這個平行四邊形的面積，恰好等於 $|ad-bc|$。</p>
 
+<figure>
 <svg width="360" height="300" viewBox="0 0 360 300" role="img" aria-label="平行四邊形 OACB，O 為原點，OA 向量 (4,1)，OB 向量 (1,3)，面積等於行列式絕對值 11">
   <defs>
     <marker id="v12arr" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
@@ -248,6 +383,8 @@ $$(a_1b_2-a_2b_1)y=a_1c_2-a_2c_1.$$
   <text x="52" y="190" font-size="14" fill="#b5523b">v = (1,3)</text>
   <text x="150" y="150" font-size="14" fill="#5f6b7a">面積 = |ad − bc| = 11</text>
 </svg>
+<figcaption>圖：以 $\vec u=(4,1)$、$\vec v=(1,3)$ 為鄰邊的平行四邊形，面積為 $11$（行列式的絕對值）。</figcaption>
+</figure>
 
 <div class="box thm">
   <span class="label">定理　行列式與面積</span>
@@ -260,6 +397,26 @@ $$(a_1b_2-a_2b_1)y=a_1c_2-a_2c_1.$$
   </ul>
 </div>
 
+<figure>
+<svg width="340" height="300" viewBox="0 0 340 300" role="img" aria-label="三角形 ABC 與平行四邊形 ABDC，A(1,1)、B(4,2)、C(2,5)、D(5,6)，平行四邊形面積為 11，三角形面積為其一半">
+  <polygon points="100,250 220,210 260,50 140,90" fill="#2f5d8a" fill-opacity="0.07" stroke="none"/>
+  <polygon points="100,250 220,210 140,90" fill="#3c8c74" fill-opacity="0.28" stroke="#3c8c74" stroke-width="2"/>
+  <line x1="220" y1="210" x2="260" y2="50" stroke="#5f6b7a" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <line x1="140" y1="90" x2="260" y2="50" stroke="#5f6b7a" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <circle cx="100" cy="250" r="4" fill="#1f2933"/>
+  <circle cx="220" cy="210" r="4" fill="#1f2933"/>
+  <circle cx="140" cy="90" r="4" fill="#1f2933"/>
+  <circle cx="260" cy="50" r="4" fill="#1f2933"/>
+  <text x="62" y="272" font-size="14" fill="#1f2933">A(1, 1)</text>
+  <text x="226" y="234" font-size="14" fill="#1f2933">B(4, 2)</text>
+  <text x="82" y="82" font-size="14" fill="#1f2933">C(2, 5)</text>
+  <text x="268" y="56" font-size="14" fill="#1f2933">D(5, 6)</text>
+  <text x="140" y="196" font-size="14" fill="#3c8c74">△ABC</text>
+  <text x="20" y="30" font-size="14" fill="#1f2933">平行四邊形 ABDC 面積 = 11</text>
+  <text x="20" y="52" font-size="14" fill="#1f2933">△ABC 面積 = 11 ÷ 2 = 5.5</text>
+</svg>
+<figcaption>圖：△ABC 恰好是平行四邊形 ABDC 的一半。其中 $D$ 的坐標是 $\vec D=\vec B+\vec C-\vec A$。</figcaption>
+</figure>
 <div class="box why">
   <span class="label">為什麼面積等於 $|ad-bc|$？</span>
   <p>設 $\vec u=(a,b)$、$\vec v=(c,d)$，兩向量夾角為 $\theta$。由平行四邊形面積公式（底乘高），</p>
@@ -275,7 +432,7 @@ $$(a_1b_2-a_2b_1)y=a_1c_2-a_2c_1.$$
 </div>
 
 <div class="box ex">
-  <span class="label">例題 7（平行四邊形面積）</span>
+  <span class="label">例題 12（平行四邊形面積）</span>
   設 $\vec u=(4,1)$、$\vec v=(1,3)$。(1) 求以 $\vec u,\vec v$ 為鄰邊的平行四邊形面積。(2) 若把 $\vec v$ 改成 $\vec v'=(2,6)$，面積變成多少？說明了什麼？
   <details><summary>看詳解</summary><div>
     (1) $\begin{vmatrix}4&1\\1&3\end{vmatrix}=4\times3-1\times1=12-1=11$，面積 $=|11|=11$。<br>
@@ -285,7 +442,7 @@ $$(a_1b_2-a_2b_1)y=a_1c_2-a_2c_1.$$
 </div>
 
 <div class="box ex">
-  <span class="label">例題 8（三角形面積）</span>
+  <span class="label">例題 13（三角形面積）</span>
   設 $A(1,1)$、$B(4,2)$、$C(2,5)$，求 $\triangle ABC$ 的面積。
   <details><summary>看詳解</summary><div>
     <strong>想法：</strong>把三角形看成平行四邊形的一半。先算 $\overrightarrow{AB}$、$\overrightarrow{AC}$，再算行列式。<br>
@@ -299,7 +456,7 @@ $$(a_1b_2-a_2b_1)y=a_1c_2-a_2c_1.$$
 </div>
 
 <div class="box ex">
-  <span class="label">例題 9（三點共線）</span>
+  <span class="label">例題 14（三點共線）</span>
   設 $A(1,2)$、$B(3,6)$、$C(k,10)$ 三點共線，求 $k$。
   <details><summary>看詳解</summary><div>
     <strong>想法：</strong>三點共線 ⇔ 三角形面積為 $0$ ⇔ 行列式為 $0$。<br>
@@ -310,11 +467,73 @@ $$(a_1b_2-a_2b_1)y=a_1c_2-a_2c_1.$$
   </div></details>
 </div>
 
+<div class="box ex">
+  <span class="label">例題 15（逆向：由面積反求點的位置）</span>
+  已知 $A(0,0)$、$B(4,1)$、$C(k,3)$，且 $\triangle ABC$ 的面積為 $6$，求 $k$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>三角形面積 $=\dfrac12\times$（以 $\overrightarrow{AB}$、$\overrightarrow{AC}$ 為兩列的行列式的絕對值）。先把兩個向量寫出來：$\overrightarrow{AB}=(4,1)$，$\overrightarrow{AC}=(k,3)$。<br>
+    $\dfrac12\left|\begin{vmatrix}4&1\\k&3\end{vmatrix}\right|=\dfrac12|12-k|=6$，所以 $|12-k|=12$。<br>
+    由 $12-k=12$ 得 $k=0$；由 $12-k=-12$ 得 $k=24$。<br>
+    <strong>檢查：</strong>$k=0$ 時，$\begin{vmatrix}4&1\\0&3\end{vmatrix}=12$，面積 $6$ ✔；$k=24$ 時，$\begin{vmatrix}4&1\\24&3\end{vmatrix}=12-24=-12$，取絕對值後面積 $6$ ✔。<br>
+    <strong>注意：</strong>面積題要取絕對值，所以會出現兩個答案，兩個都要保留（它們對應 $C$ 在直線 $AB$ 的兩側）。
+  </div></details>
+</div>
+<div class="box ex">
+  <span class="label">例題 16（生活情境：平行四邊形的農地面積）</span>
+  一塊平行四邊形農地的一個角在原點 $O$，另外兩個相鄰的角分別在 $P(30,10)$、$Q(12,25)$（單位：公尺）。這塊地的面積是多少平方公尺？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>平行四邊形由相鄰的兩條邊 $\overrightarrow{OP}$、$\overrightarrow{OQ}$ 決定，面積直接用行列式的絕對值（定理 行列式與面積）。<br>
+    $\begin{vmatrix}30&10\\12&25\end{vmatrix}=30\times25-10\times12=750-120=630$。<br>
+    面積 $=|630|=630$ 平方公尺。<br>
+    <strong>檢查：</strong>第四個角是 $P+Q=(42,35)$。把農地沿對角線切成兩個三角形，每個三角形面積是 $315$ 平方公尺，合起來仍是 $630$ ✔。<br>
+    <strong>生活解讀：</strong>測量時只要量出一個角與相鄰兩邊的坐標，就能直接算出面積，不必量角度。
+  </div></details>
+</div>
+<div class="box ex">
+  <span class="label">例題 17（易錯陷阱：面積不能是負的）</span>
+  設 $A(1,1)$、$B(2,5)$、$C(4,2)$，求 $\triangle ABC$ 的面積。有同學算出 $-5.5$，他錯在哪裡？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先算 $\overrightarrow{AB}=(1,4)$、$\overrightarrow{AC}=(3,1)$ 的行列式，再取絕對值，最後乘 $\dfrac12$。<br>
+    $\begin{vmatrix}1&4\\3&1\end{vmatrix}=1\times1-4\times3=1-12=-11$。<br>
+    面積 $=\dfrac12\times|-11|=\dfrac{11}{2}=5.5$。<br>
+    <strong>錯誤原因：</strong>行列式的正負號表示三點的繞行方向（有向面積），它本身可以是負數；面積一定是正的，所以必須取絕對值。直接寫 $-5.5$ 就是忘記取絕對值。<br>
+    <strong>檢查：</strong>用坐標公式 $\dfrac12\left|x_A(y_B-y_C)+x_B(y_C-y_A)+x_C(y_A-y_B)\right|=\dfrac12|1\times3+2\times1+4\times(-4)|=\dfrac12|3+2-16|=\dfrac12\times11=5.5$ ✔。
+  </div></details>
+</div>
+<div class="box why">
+  <span class="label">為什麼「三點共線」等價於行列式為 $0$？</span>
+  <p>設三點 $A(x_1,y_1)$、$B(x_2,y_2)$、$C(x_3,y_3)$，且 $A\ne B$，則：</p>
+  <ol>
+    <li>三點共線 $\iff$ 向量 $\overrightarrow{AC}$ 是 $\overrightarrow{AB}$ 的實數倍（兩者在同一條直線上）。</li>
+    <li>兩個向量平行（其中 $\overrightarrow{AB}\ne\vec0$）$\iff$ 以它們為兩列的行列式為 $0$（第二節性質 7）。</li>
+    <li>把坐標代入：$\overrightarrow{AB}=(x_2-x_1,\,y_2-y_1)$、$\overrightarrow{AC}=(x_3-x_1,\,y_3-y_1)$，所以三點共線 $\iff$ $\begin{vmatrix}x_2-x_1&y_2-y_1\\x_3-x_1&y_3-y_1\end{vmatrix}=0$。</li>
+  </ol>
+  <p>數字例子：$A(1,2)$、$B(3,6)$、$C(5,10)$。$\overrightarrow{AB}=(2,4)$，$\overrightarrow{AC}=(4,8)=2\overrightarrow{AB}$，行列式 $\begin{vmatrix}2&4\\4&8\end{vmatrix}=16-16=0$，三點共線 ✔。若把 $C$ 改成 $(5,9)$，則 $\overrightarrow{AC}=(4,7)$，行列式 $=2\times7-4\times4=-2\ne0$，三點不共線 ✔。</p>
+</div>
 <div class="box ext">
   <span class="label">🔭 延伸：行列式與線性變換的面積伸縮率</span>
   <p>考慮一個把平面上的點 $(x,y)$ 送到 $(ax+by,\ cx+dy)$ 的<strong>線性變換</strong> $T$。單位正方形（頂點 $(0,0),(1,0),(0,1),(1,1)$）經過 $T$ 之後，變成以 $(a,c)$、$(b,d)$ 為鄰邊的平行四邊形，面積是 $|ad-bc|$。也就是說：</p>
   $$\text{行列式 } \begin{vmatrix}a&b\\c&d\end{vmatrix} \text{ 就是線性變換 }T\text{ 把面積放大的倍率（有向）。}$$
   <p>因此任何圖形經過 $T$ 之後，面積都變成原來的 $|ad-bc|$ 倍；若行列式為 $0$，整個平面被「壓扁」成一條直線，面積全部變成 $0$，這也是為什麼行列式為 $0$ 時反矩陣不存在（下一課會說明）。</p>
+<figure>
+<svg width="300" height="300" viewBox="0 0 300 300" role="img" aria-label="單位正方形經線性變換 T 後變成平行四邊形：頂點 (0,0)、(1,0)、(1,1)、(0,1) 變為 (0,0)、(2,1)、(3,4)、(1,3)，面積由 1 變為 5">
+  <text x="20" y="40" font-size="13" fill="#b5523b">紅：單位正方形（面積 1）</text>
+  <text x="20" y="58" font-size="13" fill="#2f5d8a">藍：變換後（面積 5）</text>
+  <line x1="40" y1="260" x2="270" y2="260" stroke="#1f2933" stroke-width="1.2"/>
+  <line x1="60" y1="82" x2="60" y2="280" stroke="#1f2933" stroke-width="1.2"/>
+  <polygon points="60,260 160,210 210,60 110,110" fill="#2f5d8a" fill-opacity="0.18" stroke="#2f5d8a" stroke-width="2"/>
+  <polygon points="60,260 110,260 110,210 60,210" fill="#b5523b" fill-opacity="0.25" stroke="#b5523b" stroke-width="2"/>
+  <circle cx="60" cy="260" r="3.5" fill="#1f2933"/>
+  <text x="44" y="276" font-size="13" fill="#5f6b7a">O</text>
+  <circle cx="160" cy="210" r="4" fill="#2f5d8a"/>
+  <text x="168" y="216" font-size="13" fill="#2f5d8a">(2, 1)</text>
+  <circle cx="210" cy="60" r="4" fill="#2f5d8a"/>
+  <text x="216" y="64" font-size="13" fill="#2f5d8a">(3, 4)</text>
+  <circle cx="110" cy="110" r="4" fill="#2f5d8a"/>
+  <text x="70" y="100" font-size="13" fill="#2f5d8a">(1, 3)</text>
+</svg>
+<figcaption>圖：單位正方形（紅）經線性變換 $T$ 後變成平行四邊形（藍）。面積從 $1$ 變成 $5$，倍率正是行列式 $\begin{vmatrix}2&1\\1&3\end{vmatrix}=5$。</figcaption>
+</figure>
   <details><summary>看詳解：以 $T(x,y)=(2x+y,\ x+3y)$ 為例</summary><div>
     係數行列式 $\begin{vmatrix}2&1\\1&3\end{vmatrix}=6-1=5$，所以面積放大 $5$ 倍。<br>
     單位正方形經 $T$ 後的四個頂點：$(0,0)\to(0,0)$、$(1,0)\to(2,1)$、$(0,1)\to(1,3)$、$(1,1)\to(3,4)$。這是一個平行四邊形，以 $(2,1)$、$(1,3)$ 為鄰邊，面積 $|2\times3-1\times1|=5$ ✔。<br>
@@ -322,6 +541,23 @@ $$(a_1b_2-a_2b_1)y=a_1c_2-a_2c_1.$$
   </div></details>
 </div>
 
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>面積忘記取絕對值：</strong>$\begin{vmatrix}1&4\\3&1\end{vmatrix}=-11$ 是行列式，面積是 $11$ 或 $5.5$（例題 17）。</li>
+    <li><strong>三角形忘記乘 $\dfrac12$：</strong>平行四邊形面積是 $|ad-bc|$，三角形只有它的一半。</li>
+    <li><strong>向量寫反：</strong>$\overrightarrow{AB}=B-A$（終點減起點）。若把 $A-B$ 當成 $\overrightarrow{AB}$，行列式會變號；面積取絕對值後仍對，但若要判斷有向面積的正負，結論就會反過來。</li>
+  </ul>
+</div>
+<div class="box tip">
+  <span class="label">📌 本節小結</span>
+  <ul>
+    <li>以兩個向量為鄰邊的平行四邊形面積是 $\left|\begin{vmatrix}a&b\\c&d\end{vmatrix}\right|$，三角形面積是它的一半。</li>
+    <li>三點共線 $\iff$ 以 $\overrightarrow{AB}$、$\overrightarrow{AC}$ 為兩列的行列式為 $0$（例題 14）。</li>
+    <li>行列式的正負號代表有向面積：若 $\vec v$ 在 $\vec u$ 的逆時針方向，值為正；取絕對值才是面積。</li>
+    <li>線性變換會把面積乘上 $|\det|$，行列式就是面積的伸縮倍率（延伸）。</li>
+  </ul>
+</div>
 <!-- ===================== 四 ===================== -->
 <h2>四、三階行列式</h2>
 <p>在前面幾節，我們用一個數 $ad-bc$ 判斷兩向量是否平行、方程組是否有唯一解。現在把問題提高到三維：三個未知數的聯立方程式，也需要一個「決定命運的數」。把九個係數排成三列三行，就是<strong>三階行列式</strong>。</p>
@@ -364,8 +600,54 @@ $$\begin{cases}x+2y+3z=14\\2x+y+z=7\\x-y+z=2\end{cases}$$
   <p>還有一個角度：行列式是「有向體積」，展開式其實是把整個平行六面體沿著第一列的方向「切成三塊」，每一塊的體積都是一個數乘上一個二階行列式（底面積），三塊的有向體積相加就是總體積。第五節會把這個幾何意義講清楚。</p>
 </div>
 
+<div class="box why">
+  <span class="label">🔢 用斜線法檢查例題 18（3）</span>
+  <p>例題 18（3）的行列式是 $\begin{vmatrix}1&0&2\\3&1&0\\0&4&1\end{vmatrix}$。右下方向三條斜線的乘積相加：$a_1b_2c_3=1\times1\times1=1$，$b_1c_2a_3=0\times0\times0=0$，$c_1a_2b_3=2\times3\times4=24$，和為 $25$。左下方向三條斜線的乘積：$c_1b_2a_3=2\times1\times0=0$，$b_1a_2c_3=0\times3\times1=0$，$a_1c_2b_3=1\times0\times4=0$，和為 $0$。兩者相減得 $25-0=25$，與降階展開的結果一致 ✔。</p>
+</div>
+<div class="box def">
+  <span class="label">定義　餘子式與代數餘子式</span>
+  <p>在三階行列式中，刪掉元素 $a_{ij}$ 所在的第 $i$ 列與第 $j$ 行，剩下的二階行列式叫做 $a_{ij}$ 的<strong>餘子式</strong>（minor），記作 $M_{ij}$；再乘上符號 $(-1)^{i+j}$，得到<strong>代數餘子式</strong> $C_{ij}=(-1)^{i+j}M_{ij}$。</p>
+  <p>例如在 $\begin{vmatrix}1&2&3\\4&5&6\\7&8&9\end{vmatrix}$ 中：</p>
+  <ul>
+    <li>$M_{11}=\begin{vmatrix}5&6\\8&9\end{vmatrix}=45-48=-3$，$C_{11}=(-1)^{2}\times(-3)=-3$。</li>
+    <li>$M_{12}=\begin{vmatrix}4&6\\7&9\end{vmatrix}=36-42=-6$，$C_{12}=(-1)^{3}\times(-6)=6$。</li>
+    <li>$M_{13}=\begin{vmatrix}4&5\\7&8\end{vmatrix}=32-35=-3$，$C_{13}=(-1)^{4}\times(-3)=-3$。</li>
+  </ul>
+  <p>沿第一列展開就是 $a_{11}C_{11}+a_{12}C_{12}+a_{13}C_{13}$。代入得 $1\times(-3)+2\times6+3\times(-3)=-3+12-9=0$，與例題 18（1）的結果一致 ✔。</p>
+</div>
+<figure>
+<svg width="340" height="280" viewBox="0 0 340 280" role="img" aria-label="三階行列式的棋盤格符號：第一列為 +、−、+；第二列為 −、+、−；第三列為 +、−、+">
+  <rect x="110" y="60" width="180" height="60" fill="#2f5d8a" fill-opacity="0.12"/>
+  <g stroke="#1f2933" stroke-width="1.4" fill="none">
+    <rect x="110" y="60" width="180" height="180"/>
+    <line x1="170" y1="60" x2="170" y2="240"/>
+    <line x1="230" y1="60" x2="230" y2="240"/>
+    <line x1="110" y1="120" x2="290" y2="120"/>
+    <line x1="110" y1="180" x2="290" y2="180"/>
+  </g>
+  <g font-size="22" text-anchor="middle" fill="#1f2933">
+    <text x="140" y="98">+</text>
+    <text x="200" y="98">−</text>
+    <text x="260" y="98">+</text>
+    <text x="140" y="158">−</text>
+    <text x="200" y="158">+</text>
+    <text x="260" y="158">−</text>
+    <text x="140" y="218">+</text>
+    <text x="200" y="218">−</text>
+    <text x="260" y="218">+</text>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#5f6b7a">
+    <text x="140" y="50">第 1 行</text>
+    <text x="200" y="50">第 2 行</text>
+    <text x="260" y="50">第 3 行</text>
+  </g>
+  <text x="20" y="98" font-size="13" fill="#2f5d8a">第 1 列</text>
+  <text x="110" y="260" font-size="13" fill="#5f6b7a">位置 (i, j) 的符號是 (−1)^(i+j)</text>
+</svg>
+<figcaption>圖：三階行列式的棋盤格符號。沿第一列展開時，符號依 +、−、+ 交替；位置 $(i,j)$ 的符號是 $(-1)^{i+j}$。</figcaption>
+</figure>
 <div class="box ex">
-  <span class="label">例題 10（基本計算）</span>
+  <span class="label">例題 18（基本計算）</span>
   計算下列三階行列式：<br>
   (1) $\begin{vmatrix}1&2&3\\4&5&6\\7&8&9\end{vmatrix}$　(2) $\begin{vmatrix}2&-1&3\\0&4&1\\5&2&-2\end{vmatrix}$　(3) $\begin{vmatrix}1&0&2\\3&1&0\\0&4&1\end{vmatrix}$
   <details><summary>看詳解</summary><div>
@@ -384,7 +666,7 @@ $$\begin{cases}x+2y+3z=14\\2x+y+z=7\\x-y+z=2\end{cases}$$
 </div>
 
 <div class="box ex">
-  <span class="label">例題 11（挑零最多的列或行展開）</span>
+  <span class="label">例題 19（挑零最多的列或行展開）</span>
   計算下列行列式，並說明你選擇哪一列（行）展開：<br>
   (1) $\begin{vmatrix}0&2&0\\3&0&0\\0&0&5\end{vmatrix}$　(2) $\begin{vmatrix}1&2&0\\3&-1&0\\0&0&1\end{vmatrix}$
   <details><summary>看詳解</summary><div>
@@ -399,7 +681,7 @@ $$\begin{cases}x+2y+3z=14\\2x+y+z=7\\x-y+z=2\end{cases}$$
 </div>
 
 <div class="box ex">
-  <span class="label">例題 12（含未知數：求 $k$）</span>
+  <span class="label">例題 20（含未知數：求 $k$）</span>
   設 $\begin{vmatrix}k&1&0\\1&k&1\\0&1&k\end{vmatrix}=0$，求 $k$。
   <details><summary>看詳解</summary><div>
     <strong>想法：</strong>先沿第一列展開，得到一個多項式，再解方程式。<br>
@@ -411,6 +693,43 @@ $$\begin{cases}x+2y+3z=14\\2x+y+z=7\\x-y+z=2\end{cases}$$
   </div></details>
 </div>
 
+<div class="box ex">
+  <span class="label">例題 21（逆向：由行列式為 0 反求未知數）</span>
+  求實數 $k$，使得 $\begin{vmatrix}1&k&0\\0&1&k\\k&0&1\end{vmatrix}=0$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>沿第一列展開，得到一個關於 $k$ 的式子，令它為 $0$。<br>
+    $1\cdot\begin{vmatrix}1&k\\0&1\end{vmatrix}-k\cdot\begin{vmatrix}0&k\\k&1\end{vmatrix}+0=1\cdot(1-0)-k\,(0\cdot1-k\cdot k)=1+k^3$。<br>
+    令 $1+k^3=0$，得 $k^3=-1$。在實數範圍內只有 $k=-1$（另外兩個根是複數，不在題目的範圍內）。<br>
+    <strong>檢查：</strong>$k=-1$ 時三列為 $(1,-1,0)$、$(0,1,-1)$、$(-1,0,1)$，三列相加恰為零向量：$(1,-1,0)+(0,1,-1)+(-1,0,1)=(0,0,0)$。三列相依，行列式為 $0$ ✔。
+  </div></details>
+</div>
+<div class="box ex">
+  <span class="label">例題 22（易錯陷阱：三角形狀的行列式）</span>
+  計算 $\begin{vmatrix}2&0&0\\1&3&0\\4&5&6\end{vmatrix}$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>第一列有兩個 $0$，挑它展開最省事。<br>
+    沿第一列展開：$2\begin{vmatrix}3&0\\5&6\end{vmatrix}-0+0=2\times(3\times6-0\times5)=2\times18=36$。<br>
+    <strong>另一個觀察：</strong>右上角全為 $0$ 的三階行列式叫做下三角行列式，它的值就是主對角線乘積 $2\times3\times6=36$ ✔。<br>
+    <strong>易錯點：</strong>主對角線是左上到右下的三個數 $2,3,6$，不要誤把 $1$、$4$、$5$ 混進乘積。另外，三階行列式不是把所有數相加，而是按展開的規則只取有效的項。
+  </div></details>
+</div>
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>餘子式的符號漏掉：</strong>$C_{ij}=(-1)^{i+j}M_{ij}$，符號由位置決定，不是由 $M_{ij}$ 的值決定。</li>
+    <li><strong>展開式的減號：</strong>沿第一列展開是 $a_1M_{11}-b_1M_{12}+c_1M_{13}$，中間那一項是減號，很容易寫成加號。</li>
+    <li><strong>刪錯列或行：</strong>求 $M_{ij}$ 時要刪掉的是 $a_{ij}$ 所在的那一列與那一行。刪錯了，得到的會是另一個二階行列式。</li>
+  </ul>
+</div>
+<div class="box tip">
+  <span class="label">📌 本節小結</span>
+  <ul>
+    <li>三階行列式沿任一列（行）展開：每一項是「元素乘上它的代數餘子式」，符號棋盤格為 $+,-,+$。</li>
+    <li>挑零最多的那一列（行）展開，可以少算很多項；必要時先用列運算製造零。</li>
+    <li>斜線法只是三階的速算，結果與降階展開一致，但不能推廣到四階。</li>
+    <li>含未知數的三階行列式，先展開成多項式，再解方程式（例題 20、21）。</li>
+  </ul>
+</div>
 <!-- ===================== 五 ===================== -->
 <h2>五、三階行列式的性質與體積</h2>
 <p>三階行列式也有和二階完全平行的性質。原因很簡單：展開後每一項都是三個數的乘積，而「交換兩列變號」「某列乘 $k$ 提出 $k$」這些操作，在展開式的每一項裡都只是把因數重新排列或提出，所以性質自動成立。</p>
@@ -441,8 +760,30 @@ $$\begin{cases}x+2y+3z=14\\2x+y+z=7\\x-y+z=2\end{cases}$$
   <p><strong>實用價值：</strong>有了性質 6，我們可以像解聯立方程式一樣做「高斯消去」，把行列式化成有很多 $0$ 的形式，再挑零展開。這比硬算六項快得多，也不容易算錯。</p>
 </div>
 
+<div class="box why">
+  <span class="label">為什麼三階交換兩列也會變號？（完整推導）</span>
+  <p>令三階行列式為 $D=\begin{vmatrix}a_1&b_1&c_1\\a_2&b_2&c_2\\a_3&b_3&c_3\end{vmatrix}$。沿第一列展開：</p>
+  $$D=a_1(b_2c_3-b_3c_2)-b_1(a_2c_3-a_3c_2)+c_1(a_2b_3-a_3b_2).$$
+  <p>把括號乘開，得到六項，每一項都取自不同列、不同行的三個數：</p>
+  $$D=a_1b_2c_3-a_1b_3c_2-a_2b_1c_3+a_3b_1c_2+a_2b_3c_1-a_3b_2c_1.$$
+  <p>現在交換第一列與第二列，得到 $D'=\begin{vmatrix}a_2&b_2&c_2\\a_1&b_1&c_1\\a_3&b_3&c_3\end{vmatrix}$。用同樣的方法沿新的第一列展開：</p>
+  $$D'=a_2(b_1c_3-b_3c_1)-b_2(a_1c_3-a_3c_1)+c_2(a_1b_3-a_3b_1).$$
+  <p>完全展開得 $D'=a_2b_1c_3-a_2b_3c_1-a_1b_2c_3+a_3b_2c_1+a_1b_3c_2-a_3b_1c_2$。</p>
+  <p>逐項比較：$D'$ 的六項與 $D$ 的六項一一對應，而且每一對都只差一個負號。例如 $D$ 中的 $a_1b_2c_3$，在 $D'$ 中以 $-a_1b_2c_3$ 出現；$D$ 中的 $-a_1b_3c_2$，在 $D'$ 中以 $+a_1b_3c_2$ 出現。六對都檢查完，就得到 $D'=-D$。</p>
+  <p><strong>理由：</strong>每一項裡三個因數取自三列，交換兩列後，這些因數所在的「列的順序」由偶排列變成奇排列，所以每一項都變號，整體也就變號。</p>
+</div>
+<div class="box tip">
+  <span class="label">🔢 用數字檢驗三階性質</span>
+  <p>取 $A=\begin{vmatrix}1&2&0\\3&1&4\\2&0&1\end{vmatrix}$，沿第一列展開：$1\times(1\times1-4\times0)-2\times(3\times1-4\times2)+0=1-2\times(-5)=11$。</p>
+  <ul>
+    <li><strong>轉置：</strong>$\begin{vmatrix}1&3&2\\2&1&0\\0&4&1\end{vmatrix}$，展開得 $1\times1-3\times2+2\times8=1-6+16=11$，與原值相同 ✔。</li>
+    <li><strong>交換兩列：</strong>交換第一、二列得 $\begin{vmatrix}3&1&4\\1&2&0\\2&0&1\end{vmatrix}$，值為 $3\times2-1\times1+4\times(-4)=6-1-16=-11$，正好變號 ✔。</li>
+    <li><strong>某列乘 $k$：</strong>第一列乘 $2$，值變成 $22=2\times11$ ✔。</li>
+    <li><strong>列運算：</strong>把第一列的 $3$ 倍加到第二列，第二列變成 $(3,1,4)+3(1,2,0)=(6,7,4)$，得 $\begin{vmatrix}1&2&0\\6&7&4\\2&0&1\end{vmatrix}$。展開得 $1\times(7-0)-2\times(6-8)+0=7+4=11$，與原值相同 ✔。</li>
+  </ul>
+</div>
 <div class="box ex">
-  <span class="label">例題 13（用性質求值）</span>
+  <span class="label">例題 23（用性質求值）</span>
   已知 $\begin{vmatrix}a&b&c\\d&e&f\\g&h&i\end{vmatrix}=4$，求下列行列式的值：<br>
   (1) $\begin{vmatrix}g&h&i\\d&e&f\\a&b&c\end{vmatrix}$　(2) $\begin{vmatrix}2a&2b&2c\\d&e&f\\g&h&i\end{vmatrix}$　(3) $\begin{vmatrix}a&b&c\\d+3a&e+3b&f+3c\\g&h&i\end{vmatrix}$　(4) $\begin{vmatrix}a&b&c\\d&e&f\\a+d&b+e&c+f\end{vmatrix}$
   <details><summary>看詳解</summary><div>
@@ -457,7 +798,7 @@ $$\begin{cases}x+2y+3z=14\\2x+y+z=7\\x-y+z=2\end{cases}$$
 </div>
 
 <div class="box ex">
-  <span class="label">例題 14（列運算化簡後再展開）</span>
+  <span class="label">例題 24（列運算化簡後再展開）</span>
   計算 $\begin{vmatrix}2&1&3\\4&3&7\\2&2&5\end{vmatrix}$。
   <details><summary>看詳解</summary><div>
     <strong>想法：</strong>先用列運算製造 $0$，再挑零展開。觀察第一行有 $2,4,2$，可以用第一列消去第二、三列的第一個數。<br>
@@ -473,7 +814,7 @@ $$\begin{cases}x+2y+3z=14\\2x+y+z=7\\x-y+z=2\end{cases}$$
 </div>
 
 <div class="box ex">
-  <span class="label">例題 15（看出列之間的關係）</span>
+  <span class="label">例題 25（看出列之間的關係）</span>
   計算 $\begin{vmatrix}1&2&3\\2&5&7\\3&7&10\end{vmatrix}$，並說明為什麼可以很快看出答案。
   <details><summary>看詳解</summary><div>
     <strong>想法：</strong>先觀察三列之間的關係。第三列 $(3,7,10)$ 恰好是第一列 $(1,2,3)$ 與第二列 $(2,5,7)$ 的和：$1+2=3$、$2+5=7$、$3+7=10$。<br>
@@ -499,14 +840,15 @@ $$\begin{cases}x+2y+3z=14\\2x+y+z=7\\x-y+z=2\end{cases}$$
   <span class="label">為什麼體積等於 $|\det|$？</span>
   <p>用「剪切不改變體積」的想法可以說清楚：</p>
   <ol>
-    <li><strong>長方體的情形：</strong>若 $\vec u,\vec v,\vec w$ 兩兩垂直，平行六面體就是長方體，體積 $=|\vec u||\vec v||\vec w|$。此時把三個向量當成列，行列式（經轉置）是對角行列式，值正好也是三個長度的乘積。</li>
+    <li><strong>長方體的情形：</strong>若 $\vec u,\vec v,\vec w$ 兩兩垂直，平行六面體就是長方體，體積 $=|\vec u||\vec v||\vec w|$。此時三列兩兩垂直，所以 $MM^{\mathsf T}$ 是對角矩陣 $\operatorname{diag}(|\vec u|^2,|\vec v|^2,|\vec w|^2)$（$M$ 以三個向量為列）。取行列式得 $(\det M)^2=|\vec u|^2|\vec v|^2|\vec w|^2$，因此 $|\det M|=|\vec u||\vec v||\vec w|$。注意 $M$ 本身不一定是對角矩陣：$\vec u=(1,1,0)$、$\vec v=(1,-1,0)$、$\vec w=(0,0,1)$ 兩兩垂直，但 $\det M=-2$，而 $|\vec u||\vec v||\vec w|=2$。</li>
     <li><strong>剪切：</strong>把某一列的 $k$ 倍加到另一列，行列式不變（性質 6）。幾何上，這相當於把平行六面體的一個面沿著另一條稜的方向「推斜」：底面積不變、高也不變，所以體積不變（祖暅原理）。</li>
     <li><strong>伸縮：</strong>把某一列乘 $k$，行列式乘 $k$，體積也乘 $|k|$（一條稜伸長為 $|k|$ 倍）。</li>
     <li><strong>化為長方體：</strong>反覆使用剪切與伸縮，可以把任意三個向量化成兩兩垂直的長方體（這就是高斯消去法的幾何版本）。整個過程行列式與體積同步變化，所以一般情形也有 $V=|\det|$。</li>
   </ol>
-  <p>四面體是平行六面體的一部分：以同一個頂點出發的三條稜，可以圍出一個四面體，它的體積正好是平行六面體的 $\dfrac16$（可以把平行六面體切成六個全等的四面體）。所以四面體體積 $=\dfrac16|\det|$。</p>
+  <p>四面體是平行六面體的一部分：以同一個頂點出發的三條稜，可以圍出一個四面體，它的體積正好是平行六面體的 $\dfrac16$（可以把平行六面體切成六個體積相等的四面體（形狀一般並不全等））。所以四面體體積 $=\dfrac16|\det|$。</p>
 </div>
 
+<figure>
 <svg width="420" height="300" viewBox="0 0 420 300" role="img" aria-label="平行六面體示意圖：以 O 為頂點，三條稜分別是向量 u、v、w，體積等於三階行列式的絕對值">
   <defs>
     <marker id="v12b1" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
@@ -545,9 +887,11 @@ $$\begin{cases}x+2y+3z=14\\2x+y+z=7\\x-y+z=2\end{cases}$$
   <text x="48" y="200" font-size="14" fill="#3f7d5a">w</text>
   <text x="300" y="270" font-size="13" fill="#5f6b7a">體積 = |det|</text>
 </svg>
+<figcaption>圖：以 $\vec u,\vec v,\vec w$ 為三條稜的平行六面體（示意）。體積為 $|\det|$。</figcaption>
+</figure>
 
 <div class="box ex">
-  <span class="label">例題 16（平行六面體體積）</span>
+  <span class="label">例題 26（平行六面體體積）</span>
   設 $\vec u=(1,2,0)$、$\vec v=(0,1,3)$、$\vec w=(2,0,1)$，求以三向量為稜的平行六面體體積。
   <details><summary>看詳解</summary><div>
     <strong>想法：</strong>把三個向量當成三列，算三階行列式，再取絕對值。<br>
@@ -560,19 +904,19 @@ $$\begin{cases}x+2y+3z=14\\2x+y+z=7\\x-y+z=2\end{cases}$$
 </div>
 
 <div class="box ex">
-  <span class="label">例題 17（四面體體積）</span>
+  <span class="label">例題 27（四面體體積）</span>
   設 $A(0,0,0)$、$B(1,2,0)$、$C(0,1,3)$、$D(2,0,1)$，求四面體 $ABCD$ 的體積。
   <details><summary>看詳解</summary><div>
     <strong>想法：</strong>以 $A$ 為共同頂點，取 $\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD}$ 為三條稜，算行列式再除以 $6$。<br>
     $\overrightarrow{AB}=(1,2,0)$、$\overrightarrow{AC}=(0,1,3)$、$\overrightarrow{AD}=(2,0,1)$。<br>
-    這三個向量正好是例題 16 的三個向量，行列式為 $13$。<br>
+    這三個向量正好是例題 26 的三個向量，行列式為 $13$。<br>
     所以四面體體積 $=\dfrac16\times|13|=\dfrac{13}{6}$。<br>
-    <strong>注意：</strong>若改用 $B$ 為共同頂點，取 $\overrightarrow{BA},\overrightarrow{BC},\overrightarrow{BD}$，算出的行列式絕對值仍然是 $13$（因為只是把三列同時變號或交換），除以 $6$ 的答案不變。
+    <strong>注意：</strong>若改用 $B$ 為共同頂點，取 $\overrightarrow{BA},\overrightarrow{BC},\overrightarrow{BD}$。先把第二、三列各減去第一列，得到 $-\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD}$（列運算不改變行列式的值），因此算得 $-13$，絕對值仍是 $13$，除以 $6$ 的答案不變。
   </div></details>
 </div>
 
 <div class="box ex">
-  <span class="label">例題 18（四點共面）</span>
+  <span class="label">例題 28（四點共面）</span>
   設 $A(1,0,0)$、$B(0,1,0)$、$C(0,0,1)$、$D(k,k,k)$ 四點共面，求 $k$。
   <details><summary>看詳解</summary><div>
     <strong>想法：</strong>四點共面 $\iff$ 以 $\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD}$ 為三列的行列式為 $0$。<br>
@@ -586,23 +930,59 @@ $$\begin{cases}x+2y+3z=14\\2x+y+z=7\\x-y+z=2\end{cases}$$
   </div></details>
 </div>
 
+<div class="box ex">
+  <span class="label">例題 29（生活情境：斜放的積木盒）</span>
+  一個積木盒的一個角放在原點 $O$，從這個角出發的三條相鄰邊向量分別是 $\vec u=(2,1,0)$、$\vec v=(0,2,1)$、$\vec w=(1,0,2)$（單位：公分）。這個盒子的側面是歪的，不是長方體，體積是多少立方公分？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>平行六面體的體積是三個稜向量組成的三階行列式的絕對值（定理 三階行列式與體積）。<br>
+    $\begin{vmatrix}2&1&0\\0&2&1\\1&0&2\end{vmatrix}=2\,(2\times2-1\times0)-1\,(0\times2-1\times1)+0=2\times4-1\times(-1)=8+1=9$。<br>
+    體積 $=|9|=9$ 立方公分。<br>
+    <strong>生活解讀：</strong>盒子看起來歪歪的，但只要量出從同一角出發的三條邊的分量，就能直接算出體積，不必量斜面的角度。
+  </div></details>
+</div>
+<div class="box ex">
+  <span class="label">例題 30（易錯陷阱：四面體要除以 6）</span>
+  承例題 29，以 $O(0,0,0)$、$A(2,1,0)$、$B(0,2,1)$、$C(1,0,2)$ 為頂點的四面體，體積是多少立方公分？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>四面體的三條稜是 $\overrightarrow{OA}=(2,1,0)$、$\overrightarrow{OB}=(0,2,1)$、$\overrightarrow{OC}=(1,0,2)$，正是例題 29 的三個向量。四面體的體積是平行六面體的 $\dfrac16$。<br>
+    體積 $=\dfrac16\times|9|=\dfrac96=\dfrac32$ 立方公分。<br>
+    <strong>易錯點：</strong>如果忘記除以 $6$，會得到 $9$，那是平行六面體的體積，不是四面體的體積，兩者相差六倍。
+  </div></details>
+</div>
 <div class="box ext">
   <span class="label">🔭 延伸：純量三重積與外積</span>
   <p>第 10 課的延伸介紹過<strong>外積</strong> $\vec v\times\vec w$：它垂直於 $\vec v,\vec w$，且 $|\vec v\times\vec w|$ 等於以 $\vec v,\vec w$ 為鄰邊的平行四邊形面積。把外積與內積合起來，可以得到一個漂亮的公式：</p>
   $$\vec u\cdot(\vec v\times\vec w)=\begin{vmatrix}u_1&u_2&u_3\\v_1&v_2&v_3\\w_1&w_2&w_3\end{vmatrix}.$$
   <p>這個數稱為<strong>純量三重積</strong>。它的幾何意義是：$\vec v\times\vec w$ 是底面的法向量，長度是底面積；$\vec u$ 與它的內積等於「底面積 × 高」，也就是平行六面體的有向體積。所以三重積的正負號告訴我們三向量是右手系還是左手系。</p>
-  <details><summary>看詳解：用外積重算例題 16</summary><div>
+  <details><summary>看詳解：用外積重算例題 26</summary><div>
     取 $\vec u=(1,2,0)$、$\vec v=(0,1,3)$、$\vec w=(2,0,1)$。<br>
     先算外積：
     $$\vec v\times\vec w=(1\cdot1-3\cdot0,\ 3\cdot2-0\cdot1,\ 0\cdot0-1\cdot2)=(1,6,-2).$$
     再與 $\vec u$ 內積：
     $$\vec u\cdot(\vec v\times\vec w)=1\cdot1+2\cdot6+0\cdot(-2)=1+12=13.$$
-    與例題 16 的行列式 $13$ 一致 ✔。<br>
+    與例題 26 的行列式 $13$ 一致 ✔。<br>
     底面積 $=|\vec v\times\vec w|=\sqrt{1^2+6^2+(-2)^2}=\sqrt{41}$，高 $=\dfrac{13}{\sqrt{41}}$，體積 $=\sqrt{41}\times\dfrac{13}{\sqrt{41}}=13$ ✔。<br>
     <strong>補充：</strong>三重積還有一個好用的性質：$\vec u\cdot(\vec v\times\vec w)=\vec v\cdot(\vec w\times\vec u)=\vec w\cdot(\vec u\times\vec v)$，也就是「輪換不變號，交換任兩個變號」。這正好對應行列式「交換兩列變號」的性質。
   </div></details>
 </div>
 
+<div class="box warn">
+  <span class="label">⚠️ 常見錯誤</span>
+  <ul>
+    <li><strong>以為「兩兩垂直」就一定是對角行列式：</strong>三個向量兩兩垂直，只保證 $MM^{\mathsf T}$ 是對角矩陣（$M$ 以三個向量為列），不保證 $M$ 本身是對角矩陣。</li>
+    <li><strong>四面體忘記除以 $6$：</strong>平行六面體的體積是 $|\det|$，四面體是 $\dfrac16|\det|$（例題 30）。</li>
+    <li><strong>混淆共線與共面：</strong>平面上三點共線要看二階行列式；空間中四點共面才用三階行列式為 $0$。</li>
+  </ul>
+</div>
+<div class="box tip">
+  <span class="label">📌 本節小結</span>
+  <ul>
+    <li>三階行列式的性質與二階相同：轉置不變、交換兩列變號、某列乘 $k$ 則值乘 $k$、兩列成比例為 $0$、列運算不變。</li>
+    <li>平行六面體體積 $=|\det|$；四面體體積 $=\dfrac16|\det|$（三條稜由同一頂點出發）。</li>
+    <li>三向量共面 $\iff$ 行列式為 $0$；空間四點 $A,B,C,D$ 共面 $\iff$ 以 $\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD}$ 為列的行列式為 $0$。</li>
+    <li>行列式的正負號表示三向量的繞行方向（有向體積）；取絕對值才是體積。</li>
+  </ul>
+</div>
 <!-- ===================== 六 ===================== -->
 <h2>六、克拉瑪公式</h2>
 <p>回到第一節的推導。對二元一次聯立方程式</p>
@@ -635,11 +1015,17 @@ $$\begin{cases}a_1x+b_1y=c_1\\a_2x+b_2y=c_2\end{cases}$$
   <p><strong>三元：</strong>用同樣的消去法（把三式兩兩乘上係數再相減），可以得到</p>
   $$D\,x=D_x,\qquad D\,y=D_y,\qquad D\,z=D_z.$$
   <p>推導的細節比較長，但結構和二元完全一樣：每次消去其他未知數時，剩下的係數就是 $D$；而右邊的常數組合，正好是把對應的行換成常數行後展開的結果。所以只要 $D\ne0$，就可以除以 $D$ 得到解。</p>
+  <p><strong>完整推導（用「行」的線性性，一步一步看）：</strong></p>
+  <p>(1) 係數矩陣的三行分別是 $\vec p_1=(a_1,a_2,a_3)^T$、$\vec p_2=(b_1,b_2,b_3)^T$、$\vec p_3=(c_1,c_2,c_3)^T$，常數行是 $\vec d=(d_1,d_2,d_3)^T$，所以 $D=\det(\vec p_1,\vec p_2,\vec p_3)$。第 $i$ 式的左邊正好是 $x$、$y$、$z$ 各乘上它的係數再相加，因此整個方程組可以寫成 $x\vec p_1+y\vec p_2+z\vec p_3=\vec d$。</p>
+  <p>(2) 考慮 $D_x=\det(\vec d,\vec p_2,\vec p_3)$（第一行換成 $\vec d$）。把 $\vec d=x\vec p_1+y\vec p_2+z\vec p_3$ 代入第一行。</p>
+  <p>(3) 行列式對第一行是線性的（性質 5 與性質 3 的「行」版本），所以 $D_x=x\det(\vec p_1,\vec p_2,\vec p_3)+y\det(\vec p_2,\vec p_2,\vec p_3)+z\det(\vec p_3,\vec p_2,\vec p_3)$。</p>
+  <p>(4) 第二、三項各有兩行相同，由性質 4 都等於 $0$；第一項就是 $x\cdot D$。因此 $D_x=xD$。同理可得 $D_y=yD$、$D_z=zD$。</p>
+  <p>(5) 若 $D\ne0$，兩邊除以 $D$ 即得 $x=\dfrac{D_x}{D}$、$y=\dfrac{D_y}{D}$、$z=\dfrac{D_z}{D}$。這就是三元的克拉瑪公式，而且推導完全不需要跳步。</p>
   <p><strong>另一種看法：</strong>把方程組寫成「係數矩陣乘上未知數向量等於常數向量」。克拉瑪公式說的是：把係數矩陣的第 $j$ 行換成常數向量後，行列式會等於「$D$ 乘上第 $j$ 個未知數」。這個觀點在下一課〈矩陣〉會用反矩陣再解釋一次。</p>
 </div>
 
 <div class="box ex">
-  <span class="label">例題 19（用克拉瑪公式解二元方程組）</span>
+  <span class="label">例題 31（用克拉瑪公式解二元方程組）</span>
   用克拉瑪公式解下列方程組：<br>
   (1) $\begin{cases}x+2y=4\\3x-y=5\end{cases}$　(2) $\begin{cases}3x-2y=5\\x+4y=-3\end{cases}$
   <details><summary>看詳解</summary><div>
@@ -654,7 +1040,7 @@ $$\begin{cases}a_1x+b_1y=c_1\\a_2x+b_2y=c_2\end{cases}$$
 </div>
 
 <div class="box ex">
-  <span class="label">例題 20（用克拉瑪公式解三元方程組）</span>
+  <span class="label">例題 32（用克拉瑪公式解三元方程組）</span>
   解方程組
   $$\begin{cases}x+2y+3z=14\\2x+y+z=7\\x-y+z=2\end{cases}$$
   <details><summary>看詳解</summary><div>
@@ -674,7 +1060,7 @@ $$\begin{cases}a_1x+b_1y=c_1\\a_2x+b_2y=c_2\end{cases}$$
 </div>
 
 <div class="box ex">
-  <span class="label">例題 21（含參數的方程組）</span>
+  <span class="label">例題 33（含參數的方程組）</span>
   討論 $k$ 為實數時，方程組
   $$\begin{cases}x+y+z=1\\x+ky+z=2\\x+y+kz=3\end{cases}$$
   的解的情形；並在 $k\ne1$ 時求出解。
@@ -700,7 +1086,7 @@ $$\begin{cases}a_1x+b_1y=c_1\\a_2x+b_2y=c_2\end{cases}$$
 </div>
 
 <div class="box ex">
-  <span class="label">例題 22（$D=0$ 時要另外判斷）</span>
+  <span class="label">例題 34（$D=0$ 時要另外判斷）</span>
   判斷下列方程組的解的情形：<br>
   (1) $\begin{cases}x+y+z=1\\2x+2y+2z=2\\x-y+z=0\end{cases}$　(2) $\begin{cases}x+y+z=1\\2x+2y+2z=3\\x-y+z=0\end{cases}$
   <details><summary>看詳解</summary><div>
@@ -713,10 +1099,63 @@ $$\begin{cases}a_1x+b_1y=c_1\\a_2x+b_2y=c_2\end{cases}$$
   </div></details>
 </div>
 
+<div class="box ex">
+  <span class="label">例題 35（生活情境：兩組買票的花費）</span>
+  某次活動的票價分為大人票與小孩票。第一組買 $2$ 張大人票與 $3$ 張小孩票，共花 $1050$ 元；第二組買 $3$ 張大人票與 $2$ 張小孩票，共花 $1200$ 元。兩種票各是多少元？
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>設大人票 $x$ 元、小孩票 $y$ 元，列出方程組，再用克拉瑪公式。<br>
+    $$\begin{cases}2x+3y=1050\\3x+2y=1200\end{cases}$$
+    $D=\begin{vmatrix}2&3\\3&2\end{vmatrix}=4-9=-5\ne0$，可以用克拉瑪公式。<br>
+    $D_x=\begin{vmatrix}1050&3\\1200&2\end{vmatrix}=2100-3600=-1500$，$x=\dfrac{-1500}{-5}=300$。<br>
+    $D_y=\begin{vmatrix}2&1050\\3&1200\end{vmatrix}=2400-3150=-750$，$y=\dfrac{-750}{-5}=150$。<br>
+    <strong>檢查：</strong>$2\times300+3\times150=600+450=1050$ ✔；$3\times300+2\times150=900+300=1200$ ✔。所以大人票 $300$ 元、小孩票 $150$ 元。
+  </div></details>
+</div>
+<div class="box ex">
+  <span class="label">例題 36（易錯陷阱：分子換錯行）</span>
+  用克拉瑪公式解 $\begin{cases}3x+5y=7\\2x+4y=6\end{cases}$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>求 $x$ 時，要把「$x$ 係數所在的第一行」換成常數行 $(7,6)^T$；求 $y$ 時，換第二行。<br>
+    $D=\begin{vmatrix}3&5\\2&4\end{vmatrix}=12-10=2$。<br>
+    $D_x=\begin{vmatrix}7&5\\6&4\end{vmatrix}=28-30=-2$，$x=\dfrac{-2}{2}=-1$。<br>
+    $D_y=\begin{vmatrix}3&7\\2&6\end{vmatrix}=18-14=4$，$y=\dfrac{4}{2}=2$。<br>
+    <strong>檢查：</strong>$3\times(-1)+5\times2=7$ ✔；$2\times(-1)+4\times2=6$ ✔。<br>
+    <strong>易錯點：</strong>若求 $x$ 時誤把第二行換掉，會算成 $\begin{vmatrix}3&7\\2&6\end{vmatrix}=4$，得到 $x=2$；代回去 $3\times2+5\times2=16\ne7$，檢查就能抓出錯誤。
+  </div></details>
+</div>
+<div class="box ex">
+  <span class="label">例題 37（生活情境：三種品項的價格）</span>
+  某店有便當、湯、飲料三種品項，價格分別是 $x$ 元、$y$ 元、$z$ 元（都是整數）。三次消費的紀錄如下：<br>
+  第一次：1 個便當、1 碗湯、1 杯飲料，共 120 元；<br>
+  第二次：2 個便當、1 碗湯、1 杯飲料，共 180 元；<br>
+  第三次：1 個便當、2 碗湯、3 杯飲料，共 220 元。<br>
+  求三種品項的價格。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>列出三元一次方程組，先算係數行列式 $D$；若 $D\ne0$，再用克拉瑪公式逐一求 $x,y,z$。<br>
+    $$\begin{cases}x+y+z=120\\2x+y+z=180\\x+2y+3z=220\end{cases}$$
+    $D=\begin{vmatrix}1&1&1\\2&1&1\\1&2&3\end{vmatrix}=1(3-2)-1(6-1)+1(4-1)=1-5+3=-1\ne0$。<br>
+    $D_x=\begin{vmatrix}120&1&1\\180&1&1\\220&2&3\end{vmatrix}=120(3-2)-1(540-220)+1(360-220)=120-320+140=-60$，所以 $x=\dfrac{-60}{-1}=60$。<br>
+    $D_y=\begin{vmatrix}1&120&1\\2&180&1\\1&220&3\end{vmatrix}=1(540-220)-120(6-1)+1(440-180)=320-600+260=-20$，所以 $y=\dfrac{-20}{-1}=20$。<br>
+    $D_z=\begin{vmatrix}1&1&120\\2&1&180\\1&2&220\end{vmatrix}=1(220-360)-1(440-180)+120(4-1)=-140-260+360=-40$，所以 $z=\dfrac{-40}{-1}=40$。<br>
+    <strong>檢查：</strong>$60+20+40=120$ ✔；$2\times60+20+40=180$ ✔；$60+2\times20+3\times40=60+40+120=220$ ✔。所以便當 $60$ 元、湯 $20$ 元、飲料 $40$ 元。
+  </div></details>
+</div>
+<div class="box ext">
+  <span class="label">🔭 延伸：未知數變多時，克拉瑪公式的計算量</span>
+  <p>三元時，克拉瑪公式要算 $4$ 個三階行列式（$D$ 與 $D_x,D_y,D_z$）。推廣到 $n$ 元方程組，要算 $n+1$ 個 $n$ 階行列式；而用定義展開一個 $n$ 階行列式，項數是 $n!$。所以未知數一多，手算克拉瑪公式會非常耗時。</p>
+  <p>實際計算大型方程組時，通常改用消去法或矩陣的方法。課本只用二元與三元，目的是讓你看懂原理，並不是建議手算大型方程組。</p>
+</div>
+<div class="box why">
+  <span class="label">為什麼 $D=0$ 時不能直接用克拉瑪公式？</span>
+  <p>克拉瑪公式寫成 $x=\dfrac{D_x}{D}$，分母是 $D$。$D=0$ 時分母為零，公式失去意義，必須改用別的方法判斷解的情形。</p>
+  <p>例子一（無限多解）：$\begin{cases}2x+4y=6\\x+2y=3\end{cases}$。第一式是第二式的 $2$ 倍，兩式其實相同。$D=\begin{vmatrix}2&4\\1&2\end{vmatrix}=0$，且 $D_x=\begin{vmatrix}6&4\\3&2\end{vmatrix}=0$，$D_y=\begin{vmatrix}2&6\\1&3\end{vmatrix}=0$，解就是直線 $x+2y=3$ 上的所有點。</p>
+  <p>例子二（無解）：$\begin{cases}2x+4y=6\\x+2y=4\end{cases}$。$D=0$，但 $D_x=\begin{vmatrix}6&4\\4&2\end{vmatrix}=12-16=-4\ne0$。直觀上，$x+2y$ 同時要等於 $3$ 與 $4$，不可能，兩式互相矛盾。</p>
+  <p>所以 $D=0$ 時：若某個 $D_i\ne0$，方程組無解；若全部 $D_i$ 都是 $0$，就要回到方程式，把兩式化簡後比較，看它們是否同一條直線。</p>
+</div>
 <div class="box warn">
   <span class="label">⚠️ 常見錯誤</span>
   <ul>
-    <li><strong>把 $D=0$ 直接當成無限多解：</strong>錯。$D=0$ 時可能無解，也可能無限多解（例題 22）。要進一步檢查方程組是否矛盾。</li>
+    <li><strong>把 $D=0$ 直接當成無限多解：</strong>錯。$D=0$ 時可能無解，也可能無限多解（例題 34）。要進一步檢查方程組是否矛盾。</li>
     <li><strong>在 $D=0$ 時硬用克拉瑪公式：</strong>公式的分母是 $D$，$D=0$ 時除法沒有意義。克拉瑪公式的前提是 $D\ne0$。</li>
     <li><strong>分子換錯行：</strong>求 $x$ 時要換「$x$ 係數所在的那一行」，不是換第一列。二元時第一行是 $(a_1,a_2)$，三元時第一行是 $(a_1,a_2,a_3)$。</li>
     <li><strong>三階展開符號全用加：</strong>展開的符號是 $+,-,+$（或棋盤格），不是全部相加。例如 $\begin{vmatrix}1&2&3\\4&5&6\\7&8&9\end{vmatrix}$ 若全加會得到 $1(45-48)+2(36-42)+3(32-35)=-3-12-9=-24$，正確答案是 $0$。</li>
@@ -726,6 +1165,15 @@ $$\begin{cases}a_1x+b_1y=c_1\\a_2x+b_2y=c_2\end{cases}$$
   </ul>
 </div>
 
+<div class="box tip">
+  <span class="label">📌 本節小結</span>
+  <ul>
+    <li>二元與三元的克拉瑪公式：$x=\dfrac{D_x}{D}$，分母都是係數行列式 $D$，分子是把該未知數所在的行換成常數行。</li>
+    <li>只有 $D\ne0$ 才能用公式；$D=0$ 時要回到方程組判斷無解或無限多解（例題 34）。</li>
+    <li>解完一定要代回原方程組檢查（例題 31 與 36 示範了檢查的作用）。</li>
+    <li>行列式不只給答案，還決定答案是否存在，這正是下一課〈矩陣〉中反矩陣的起點。</li>
+  </ul>
+</div>
 <!-- ===================== 練習 ===================== -->
 <h2>七、隨堂練習</h2>
 <ol class="practice">
@@ -737,16 +1185,46 @@ $$\begin{cases}a_1x+b_1y=c_1\\a_2x+b_2y=c_2\end{cases}$$
   <li>求四面體 $ABCD$ 的體積，其中 $A(1,0,0)$、$B(0,2,0)$、$C(0,0,3)$、$D(1,1,1)$。<div class="answer-space"></div></li>
   <li>用克拉瑪公式解 $\begin{cases}2x-y=3\\x+3y=5\end{cases}$。<div class="answer-space"></div></li>
   <li>用克拉瑪公式解 $\begin{cases}x+y+z=6\\2x-y+z=3\\x+2y-z=2\end{cases}$。<div class="answer-space"></div></li>
+  <li>求 $\begin{vmatrix}2&-3&1\\1&0&4\\-1&2&1\end{vmatrix}$。<div class="answer-space"></div></li>
+  <li>求 $k$ 使 $\begin{vmatrix}k&2\\4&k+2\end{vmatrix}=0$。<div class="answer-space"></div></li>
+  <li>求以 $\vec a=(3,1)$、$\vec b=(-1,2)$ 為鄰邊的平行四邊形面積。<div class="answer-space"></div></li>
+  <li>用克拉瑪公式解 $\begin{cases}x+2y=3\\2x-y=1\end{cases}$。<div class="answer-space"></div></li>
 </ol>
 <details><summary>隨堂練習答案</summary><div>
-  1. $3( -12-2)-(-1)(0-5)+2(0-20)=3(-14)+1(-5)+2(-20)=-42-5-40=-87$。<br>
-  2. $1(0-24)-2(0-20)+3(0-5)=-24+40-15=1$。<br>
-  3. (1) 交換第一、三列，變號：$-3$；(2) 第三列 $=$ 第一列 $+$ 第二列，行列式為 $0$；(3) 第一列乘 $2$，值為 $6$。<br>
-  4. 展開得 $k^3-3k+2=(k-1)^2(k+2)$，所以 $k=1$ 或 $k=-2$。<br>
-  5. $\begin{vmatrix}2&1&0\\1&2&1\\0&1&3\end{vmatrix}=2(6-1)-1(3-0)+0=10-3=7$，體積為 $7$。<br>
-  6. $\overrightarrow{AB}=(-1,2,0)$、$\overrightarrow{AC}=(-1,0,3)$、$\overrightarrow{AD}=(0,1,1)$，行列式 $=5$，體積 $=\dfrac56$。<br>
-  7. $D=\begin{vmatrix}2&-1\\1&3\end{vmatrix}=7$，$D_x=\begin{vmatrix}3&-1\\5&3\end{vmatrix}=14$，$D_y=\begin{vmatrix}2&3\\1&5\end{vmatrix}=7$，所以 $(x,y)=(2,1)$。<br>
-  8. $D=7$，$D_x=7$，$D_y=14$，$D_z=21$，所以 $(x,y,z)=(1,2,3)$。
+  1. 想法：沿第一列展開，三項分別是 $3$、$-1$、$2$ 乘上各自的餘子式。<br>
+  $3\,(4\times(-3)-1\times2)-(-1)(0\times(-3)-1\times5)+2\,(0\times2-4\times5)=3(-14)+1(-5)+2(-20)=-42-5-40=-87$。<br>
+  檢查：改沿第二列展開，$0$ 那一項消失，得 $4\begin{vmatrix}3&2\\5&-3\end{vmatrix}-1\begin{vmatrix}3&-1\\5&2\end{vmatrix}=4(-19)-11=-87$ ✔。<br>
+  2. 想法：沿第一列展開，每一項都是「元素乘上二階行列式」，符號依 $+,-,+$。<br>
+  $1\,(0-24)-2\,(0-20)+3\,(0-5)=-24+40-15=1$。<br>
+  檢查（斜線法）：$1\cdot1\cdot0+2\cdot4\cdot5+3\cdot0\cdot6-3\cdot1\cdot5-2\cdot0\cdot0-1\cdot4\cdot6=0+40+0-15-0-24=1$ ✔。<br>
+  3. (1) 交換第一、三列，行列式變號，值為 $-3$。(2) 第三列 $=$ 第一列 $+$ 第二列，把第一、二列加到第三列後，第三列變成零列，由性質 4 值為 $0$。(3) 第一列乘 $2$，由性質 3 值為 $2\times3=6$。<br>
+  4. 想法：展開後得到關於 $k$ 的三次式，令它為 $0$。<br>
+  $\begin{vmatrix}k&1&1\\1&k&1\\1&1&k\end{vmatrix}=k(k^2-1)-1(k-1)+1(1-k)=k^3-3k+2=(k-1)^2(k+2)$。<br>
+  檢查：$k=1$ 時三列完全相同；$k=-2$ 時三列之和為 $(0,0,0)$。兩種情形行列式都是 $0$ ✔。<br>
+  5. 想法：平行六面體的體積是三個稜向量組成的行列式的絕對值。<br>
+  $\begin{vmatrix}2&1&0\\1&2&1\\0&1&3\end{vmatrix}=2(6-1)-1(3-0)+0=10-3=7$，體積為 $7$。<br>
+  檢查（斜線法）：$2\cdot2\cdot3+1\cdot1\cdot0+0\cdot1\cdot1-0\cdot2\cdot0-1\cdot1\cdot3-2\cdot1\cdot1=12-3-2=7$ ✔。<br>
+  6. 想法：先求三條稜，再算行列式，最後除以 $6$。<br>
+  $\overrightarrow{AB}=(-1,2,0)$、$\overrightarrow{AC}=(-1,0,3)$、$\overrightarrow{AD}=(0,1,1)$，行列式 $=5$，體積 $=\dfrac56$。<br>
+  檢查：改以 $B$ 為頂點，$\overrightarrow{BA}=(1,-2,0)$、$\overrightarrow{BC}=(0,-2,3)$、$\overrightarrow{BD}=(1,-1,1)$，行列式 $=1\cdot(-2+3)+2\cdot(0-3)=-5$，絕對值 $5$，體積仍是 $\dfrac56$ ✔。<br>
+  7. 想法：$D\ne0$，直接用克拉瑪公式。<br>
+  $D=\begin{vmatrix}2&-1\\1&3\end{vmatrix}=7$，$D_x=\begin{vmatrix}3&-1\\5&3\end{vmatrix}=14$，$D_y=\begin{vmatrix}2&3\\1&5\end{vmatrix}=7$，所以 $x=2$，$y=1$。<br>
+  檢查：$2\times2-1=3$ ✔；$2+3\times1=5$ ✔。<br>
+  8. 想法：$D\ne0$，先算四個行列式，再相除。<br>
+  $D=7$，$D_x=7$，$D_y=14$，$D_z=21$，所以 $(x,y,z)=(1,2,3)$。<br>
+  檢查：$1+2+3=6$ ✔；$2\times1-2+3=3$ ✔；$1+2\times2-3=2$ ✔。<br>
+  9. 想法：沿第一列展開，三項分別是元素乘上餘子式。<br>
+  $2(0\times1-4\times2)-(-3)(1\times1-4\times(-1))+1(1\times2-0\times(-1))=2(-8)+3(5)+2=-16+15+2=1$。<br>
+  檢查：沿第三列展開，$(-1)\begin{vmatrix}-3&1\\0&4\end{vmatrix}-2\begin{vmatrix}2&1\\1&4\end{vmatrix}+1\cdot\begin{vmatrix}2&-3\\1&0\end{vmatrix}\cdot(+1)$ 的符號依棋盤格為 $+,-,+$，得 $(-1)(-12)-2(7)+3=12-14+3=1$ ✔。<br>
+  10. 想法：行列式為 $0$ 就是兩列成比例；這裡直接展開成二次式。<br>
+  $k(k+2)-2\times4=k^2+2k-8=(k+4)(k-2)=0$，所以 $k=2$ 或 $k=-4$。<br>
+  檢查：$k=2$ 時兩列為 $(2,2)$、$(4,4)$，成比例 ✔；$k=-4$ 時兩列為 $(-4,2)$、$(4,-2)$，成比例 ✔。<br>
+  11. 想法：兩向量為鄰邊的平行四邊形面積 $=|\text{行列式}|$。<br>
+  $\begin{vmatrix}3&1\\-1&2\end{vmatrix}=3\times2-1\times(-1)=7$，面積為 $7$。<br>
+  檢查：$\vec a$ 與 $\vec b$ 的行列式不為 $0$，所以兩向量不平行，平行四邊形有正的面積 ✔。<br>
+  12. 想法：$D\ne0$ 時用克拉瑪公式。<br>
+  $D=\begin{vmatrix}1&2\\2&-1\end{vmatrix}=-5$，$D_x=\begin{vmatrix}3&2\\1&-1\end{vmatrix}=-5$，$D_y=\begin{vmatrix}1&3\\2&1\end{vmatrix}=-5$，所以 $x=1$，$y=1$。<br>
+  檢查：$1+2\times1=3$ ✔；$2\times1-1=1$ ✔。
 </div></details>
 
 <h2>八、課後習題</h2>
@@ -757,39 +1235,74 @@ $$\begin{cases}a_1x+b_1y=c_1\\a_2x+b_2y=c_2\end{cases}$$
   <li>已知 $\begin{vmatrix}a&b&c\\d&e&f\\g&h&i\end{vmatrix}=2$，求 (1) $\begin{vmatrix}g&h&i\\d&e&f\\a&b&c\end{vmatrix}$；(2) $\begin{vmatrix}5a&5b&5c\\d&e&f\\g&h&i\end{vmatrix}$；(3) $\begin{vmatrix}a&b&c\\d&e&f\\a+g&b+h&c+i\end{vmatrix}$。</li>
   <li>判斷三向量 $(1,2,3)$、$(2,4,6)$、$(1,0,2)$ 是否共面。</li>
   <li>求以 $\vec u=(2,1,0)$、$\vec v=(1,2,1)$、$\vec w=(0,1,3)$ 為稜的平行六面體體積。</li>
+  <li>計算 $\begin{vmatrix}4&-2\\3&-5\end{vmatrix}$。</li>
+  <li>沿第二列展開計算 $\begin{vmatrix}1&0&2\\0&3&0\\4&0&5\end{vmatrix}$。</li>
+  <li>不展開，判斷 $\begin{vmatrix}2&4\\-3&-6\end{vmatrix}$ 是否為 $0$，並說明理由。</li>
 </ol>
 <h3>進階題</h3>
-<ol class="practice" start="6">
+<ol class="practice" start="9">
   <li>求四面體 $ABCD$ 的體積，其中 $A(1,0,0)$、$B(0,2,0)$、$C(0,0,3)$、$D(1,1,1)$。</li>
   <li>用克拉瑪公式解 $\begin{cases}3x+2y=8\\x-y=1\end{cases}$。</li>
   <li>用克拉瑪公式解 $\begin{cases}x+y+z=6\\2x-y+z=3\\x+2y-z=2\end{cases}$。</li>
   <li>設 $A(1,0,0)$、$B(0,1,0)$、$C(0,0,1)$、$D(k,k,k)$ 四點共面，求 $k$。</li>
+  <li>已知 $\begin{vmatrix}a&b\\c&d\end{vmatrix}=-2$，求 $\begin{vmatrix}3a&b\\3c&d\end{vmatrix}$ 與 $\begin{vmatrix}a+2c&b+2d\\c&d\end{vmatrix}$。</li>
+  <li>求 $k$，使三點 $A(1,2)$、$B(2,k)$、$C(4,8)$ 共線。</li>
+  <li>求以 $\vec u=(1,0,2)$、$\vec v=(0,1,1)$、$\vec w=(2,1,0)$ 為稜的平行六面體體積。</li>
+  <li>用克拉瑪公式解 $\begin{cases}2x+y-z=1\\x-y+2z=5\\3x+2y+z=10\end{cases}$。</li>
 </ol>
 <h3>挑戰題</h3>
-<ol class="practice" start="10">
+<ol class="practice" start="17">
   <li>討論 $k$ 為實數時，方程組 $\begin{cases}kx+y=1\\x+ky=1\end{cases}$ 的解的情形。</li>
   <li>討論 $k$ 為實數時，方程組 $\begin{cases}x+y+z=1\\x+ky+z=2\\x+y+kz=3\end{cases}$ 的解的情形。</li>
   <li>設 $A(1,1,1)$、$B(2,3,4)$、$C(1,2,3)$、$D(3,5,k)$ 四點共面，求 $k$。</li>
+  <li>設 $A(1,0,0)$、$B(0,1,0)$、$C(0,0,1)$、$D(p,q,r)$ 四點共面，求 $p,q,r$ 必須滿足的關係式。</li>
+  <li>設 $A(0,0,0)$、$B(1,2,3)$、$C(2,k,1)$、$D(0,1,1)$ 四點共面，求 $k$。</li>
+  <li>若 $\begin{vmatrix}a&b&c\\d&e&f\\g&h&i\end{vmatrix}=m$，求 $\begin{vmatrix}2a+b&b&c\\2d+e&e&f\\2g+h&h&i\end{vmatrix}$。</li>
 </ol>
 <details><summary>課後習題答案</summary><div>
-  1. $2(4+2)-(-1)(1+6)+3(1-12)=12+7-33=-14$。<br>
-  2. $0-1(0-1)+2(6-0)=1+12=13$。<br>
-  3. (1) 交換第一、三列：$-2$；(2) 第一列乘 $5$：$10$；(3) 第三列 $=$ 第一列 $+$ 原第三列；把第一列從第三列減掉後，第三列變成原第三列，由性質 6 值不變，仍為 $2$。<br>
-  4. 行列式 $\begin{vmatrix}1&2&3\\2&4&6\\1&0&2\end{vmatrix}=0$（第一、二列成比例），所以三向量共面。<br>
-  5. 行列式為 $7$，體積為 $7$。<br>
-  6. 行列式為 $5$，體積為 $\dfrac56$。<br>
-  7. $D=\begin{vmatrix}3&2\\1&-1\end{vmatrix}=-5$，$D_x=\begin{vmatrix}8&2\\1&-1\end{vmatrix}=-10$，$D_y=\begin{vmatrix}3&8\\1&1\end{vmatrix}=-5$，所以 $(x,y)=(2,1)$。<br>
-  8. $D=7$，$D_x=7$，$D_y=14$，$D_z=21$，所以 $(x,y,z)=(1,2,3)$。<br>
-  9. $\overrightarrow{AB}=(-1,1,0)$、$\overrightarrow{AC}=(-1,0,1)$、$\overrightarrow{AD}=(k-1,k,k)$，行列式 $=3k-1$，所以 $k=\dfrac13$。<br>
-  10. $D=k^2-1=(k-1)(k+1)$，$D_x=D_y=k-1$。<br>
-  　$k\ne\pm1$ 時，$x=y=\dfrac{k-1}{(k-1)(k+1)}=\dfrac{1}{k+1}$，唯一解。<br>
-  　$k=1$ 時，兩式都是 $x+y=1$，無限多解 $(x,y)=(t,1-t)$。<br>
-  　$k=-1$ 時，兩式為 $-x+y=1$ 與 $x-y=1$，相加得 $0=2$，無解。<br>
-  11. $D=(k-1)^2$。$k\ne1$ 時，$x=\dfrac{k-4}{k-1}$、$y=\dfrac{1}{k-1}$、$z=\dfrac{2}{k-1}$，唯一解；$k=1$ 時三式互相矛盾，無解。<br>
-  12. $\overrightarrow{AB}=(1,2,3)$、$\overrightarrow{AC}=(0,1,2)$、$\overrightarrow{AD}=(2,4,k-1)$，行列式 $=k-7$，所以 $k=7$。
+  1. $2\begin{vmatrix}4&-2\\1&1\end{vmatrix}-(-1)\begin{vmatrix}1&-2\\3&1\end{vmatrix}+3\begin{vmatrix}1&4\\3&1\end{vmatrix}=2(6)+1(7)+3(-11)=-14$。<br>
+  2. 第一列的 $0$ 不必展開，只要算兩項：$-1\begin{vmatrix}3&1\\1&0\end{vmatrix}+2\begin{vmatrix}3&0\\1&2\end{vmatrix}=-1(-1)+2(6)=13$。<br>
+  3. (1) 交換第一、三列，變號：$-2$。(2) 第一列乘 $5$，值為 $5\times2=10$。(3) 第三列 $=$ 第一列 $+$ 原第三列；把第一列從第三列減掉後，第三列回到原來的樣子，由性質 6 值不變，仍為 $2$。<br>
+  4. 第二列是第一列的 $2$ 倍，兩列成比例，行列式為 $0$。因此三個向量共面（三向量的行列式為 $0$ 就是共面）。<br>
+  5. 行列式為 $7$，平行六面體的體積為 $7$。<br>
+  6. $4\times(-5)-(-2)\times3=-20+6=-14$。<br>
+  7. 沿第二列展開，只有 $3$ 不為零，位置 $(2,2)$ 的符號為 $+$：$3\begin{vmatrix}1&2\\4&5\end{vmatrix}=3\times(5-8)=-9$。<br>
+  8. 第二列 $=-\dfrac32\times$ 第一列，所以行列式為 $0$。直接算：$2\times(-6)-4\times(-3)=-12+12=0$ ✔。<br>
+  9. 想法：先求三條稜，再算行列式，最後除以 $6$。$\overrightarrow{AB}=(-1,2,0)$、$\overrightarrow{AC}=(-1,0,3)$、$\overrightarrow{AD}=(0,1,1)$，行列式 $=5$，體積為 $\dfrac56$。<br>
+  10. $D=-5$，$D_x=-10$，$D_y=-5$，所以 $(x,y)=(2,1)$。檢查：$3\times2+2\times1=8$ ✔；$2-1=1$ ✔。<br>
+  11. $D=7$，$D_x=7$，$D_y=14$，$D_z=21$，所以 $(x,y,z)=(1,2,3)$。<br>
+  12. $\overrightarrow{AB}=(-1,1,0)$、$\overrightarrow{AC}=(-1,0,1)$、$\overrightarrow{AD}=(k-1,k,k)$，行列式 $=3k-1$，所以 $k=\dfrac13$。<br>
+  13. 第一個：第一列乘 $3$，值為 $3\times(-2)=-6$。第二個：把第二列的 $2$ 倍加到第一列（列運算），值不變，仍為 $-2$。<br>
+  14. $\overrightarrow{AB}=(1,k-2)$、$\overrightarrow{AC}=(3,6)$，行列式為 $6-3(k-2)=12-3k=0$，所以 $k=4$。檢查：$C(4,8)$ 與 $A(1,2)$ 的連線斜率為 $\dfrac{6}{3}=2$，$B(2,4)$ 與 $A$ 的斜率也是 $\dfrac{2}{1}=2$，三點共線 ✔。<br>
+  15. $\begin{vmatrix}1&0&2\\0&1&1\\2&1&0\end{vmatrix}=1(0-1)-0+2(0-2)=-1-4=-5$，體積為 $5$。<br>
+  16. $D=-10$，$D_x=-10$，$D_y=-20$，$D_z=-30$，所以 $(x,y,z)=(1,2,3)$。檢查：$2+2-3=1$ ✔；$1-2+6=5$ ✔；$3+4+3=10$ ✔。<br>
+  17. $D=k^2-1=(k-1)(k+1)$，$D_x=D_y=k-1$。$k\ne\pm1$ 時唯一解 $x=y=\dfrac{1}{k+1}$；$k=1$ 時兩式同為 $x+y=1$，無限多解 $(t,1-t)$；$k=-1$ 時兩式為 $x-y=1$ 與 $-x+y=1$，互相矛盾，無解。<br>
+  18. $D=(k-1)^2$。$k\ne1$ 時 $x=\dfrac{k-4}{k-1}$、$y=\dfrac{1}{k-1}$、$z=\dfrac{2}{k-1}$，唯一解；$k=1$ 時三式互相矛盾，無解。<br>
+  19. $\overrightarrow{AB}=(1,2,3)$、$\overrightarrow{AC}=(0,1,2)$、$\overrightarrow{AD}=(2,4,k-1)$，行列式 $=k-7$，所以 $k=7$。<br>
+  20. $\begin{vmatrix}-1&1&0\\-1&0&1\\p-1&q&r\end{vmatrix}=p+q+r-1$，所以共面 $\iff p+q+r=1$（即 $D$ 落在平面 $x+y+z=1$ 上）。<br>
+  21. $\overrightarrow{AB}=(1,2,3)$、$\overrightarrow{AC}=(2,k,1)$、$\overrightarrow{AD}=(0,1,1)$，行列式 $\begin{vmatrix}1&2&3\\2&k&1\\0&1&1\end{vmatrix}=k+1$，所以 $k=-1$。檢查：$k=-1$ 時行列式為 $0$ ✔。<br>
+  22. 把第一行換成「原第一行的 $2$ 倍加上原第二行」。第一行可以拆成兩部分相加，而「某行乘 $2$」會使行列式乘 $2$，所以值為 $2m+\begin{vmatrix}b&b&c\\e&e&f\\h&h&i\end{vmatrix}=2m+0=2m$（後一個行列式的第一行與第二行相同，值為 $0$）。
 </div></details>
 
-<h2>九、重點整理</h2>
+<h2>九、題型整理</h2>
+<div class="box tip">
+  <span class="label">🧭 看到題目，先判斷是哪一型</span>
+  <table>
+    <tr><th>題型</th><th>判斷線索</th><th>步驟</th><th>對應例題</th></tr>
+    <tr><td>算二階行列式</td><td>題目給一個 $2\times2$ 表格</td><td>主對角線乘積減副對角線乘積，負號一項一項算</td><td>1、6</td></tr>
+    <tr><td>平行、共線、比例相同</td><td>兩個向量、三點、兩組比例</td><td>算行列式，為 $0$ 即平行、共線或比例相同</td><td>3、5、6、10、14</td></tr>
+    <tr><td>方程組解的個數</td><td>二元或三元一次方程組，含參數</td><td>先算 $D$：$D\ne0$ 唯一解；$D=0$ 再看兩式是否矛盾</td><td>4、33、34</td></tr>
+    <tr><td>含未知數的行列式</td><td>行列式等於某個值或等於 $0$</td><td>展開成方程式再解，最後把解代回檢查</td><td>2、8、20、21</td></tr>
+    <tr><td>用性質化簡</td><td>有列成比例、有公倍數、需要交換</td><td>先用列運算製造零或提出公因數，再展開</td><td>7、9、11、23、24</td></tr>
+    <tr><td>平面面積</td><td>平行四邊形、三角形、農地</td><td>平行四邊形取 $|\det|$；三角形再乘 $\dfrac12$</td><td>12、13、16</td></tr>
+    <tr><td>面積的負號與順序</td><td>算出負數，或題目問面積</td><td>面積一律取絕對值；計算過程保留正負</td><td>15、17</td></tr>
+    <tr><td>三階展開</td><td>三階行列式，特別是有很多零</td><td>挑零最多的列或行展開，符號棋盤格 $+,-,+$</td><td>18、19、22</td></tr>
+    <tr><td>體積與共面</td><td>三條稜、四個點</td><td>平行六面體取 $|\det|$；四面體再除以 $6$；共面看 $\det=0$</td><td>26、27、28、29、30</td></tr>
+    <tr><td>克拉瑪公式</td><td>二元或三元方程組，且 $D\ne0$</td><td>分母是 $D$，分子把該未知數的行換成常數行，最後代回檢查</td><td>31、32、33、35、36、37</td></tr>
+  </table>
+</div>
+
+<h2>十、重點整理</h2>
 <div class="box tip">
   <table>
     <tr><th>主題</th><th>公式／重點</th></tr>
