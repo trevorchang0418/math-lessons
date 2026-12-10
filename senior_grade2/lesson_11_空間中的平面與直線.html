@@ -456,7 +456,7 @@
   <span class="label">例題 8（進階：兩面式化為參數式與比例式）</span>
   將直線的兩面式 $L:\begin{cases} x+y-z=2 \\ 2x-y+3z=1 \end{cases}$ 化為參數式與比例式。
   <details><summary>看詳解</summary><div>
-    把「兩面式轉參數式」是空間直線的必考基本功，提供兩種最順手的做法：<br><br>
+    把「兩面式轉參數式」是空間直線的基本功，提供兩種最順手的做法：<br><br>
     <strong>方法一（找一個特點＋法向量外積求方向向量，最直觀）：</strong><br>
     ① 找直線上任一個點：隨便令某個坐標為 $0$（這裡令 $z=0$），代入兩平面解二元一次聯立：
     $$\begin{cases} x+y=2 \\ 2x-y=1 \end{cases}$$
@@ -631,6 +631,22 @@
   </div></details>
 </div>
 
+<div class="box ex">
+  <span class="label">例題 12-1（基本：以直線的方向向量當平面的法向量）</span>
+  (1) 求過點 $P(1,2,-1)$ 且垂直於直線 $L:(x,y,z)=(2,-1,3)+t(1,-2,2)$ 的平面方程式。<br>
+  (2) 求過原點且垂直於直線 $\dfrac{x-1}{2}=\dfrac{y+2}{-1}=\dfrac{z-3}{4}$ 的平面方程式。
+  <details><summary>看詳解</summary><div>
+    看到「平面垂直於直線」，先想到：直線的方向向量沿著直線；平面與直線垂直，就表示方向向量垂直於平面上的每一個向量，因此<strong>方向向量本身就是平面的法向量</strong>，不需要再做外積。<br><br>
+    (1) 方向向量 $\vec v=(1,-2,2)$ 即為所求法向量 $\vec n$。代入點 $P(1,2,-1)$，用點法式：
+    $$1(x-1)-2(y-2)+2(z+1)=0 \implies x-2y+2z=-5$$
+    （驗算：$P(1,2,-1)\to 1-4-2=-5$，成立。）<br><br>
+    (2) 比例式的分母就是方向向量，故 $\vec v=(2,-1,4)$，所求平面法向量取 $\vec n=(2,-1,4)$。平面過原點，所以常數項 $d=0$：
+    $$2x-y+4z=0$$
+    （驗算：原點 $(0,0,0)$ 代入得 $0=0$，成立；且法向量與方向向量完全相同。）<br>
+    注意：平面不必通過直線，本題只要求過原點。
+  </div></details>
+</div>
+
 <div class="box warn">
   <span class="label">⚠️ 常見錯誤</span>
   <ul>
@@ -778,6 +794,24 @@
   </div></details>
 </div>
 
+<div class="box ex">
+  <span class="label">例題 15-1（進階：判別兩直線的位置關係並求夾角）</span>
+  已知兩直線 $L_1:(x,y,z)=(1,0,2)+t(1,1,0)$ 與 $L_2:(x,y,z)=(0,2,1)+s(0,1,1)$。<br>
+  (1) 判別 $L_1$ 與 $L_2$ 的位置關係（相交、平行、重合或歪斜）；<br>
+  (2) 求兩直線的銳夾角 $\theta$。
+  <details><summary>看詳解</summary><div>
+    (1) 先比較方向向量 $\vec v_1=(1,1,0)$ 與 $\vec v_2=(0,1,1)$。若兩者平行，需存在 $k$ 使 $(0,1,1)=k(1,1,0)$；由第一分量得 $k=0$，但第三分量要求 $1=0$，矛盾，所以<strong>不平行</strong>，兩線不可能平行或重合。<br>
+    接著用不同參數 $t$ 與 $s$ 聯立：$(1+t,\ t,\ 2)=(0,\ 2+s,\ 1+s)$，得三個方程式：
+    $$1+t=0,\qquad t=2+s,\qquad 2=1+s$$
+    由第一式得 $t=-1$，由第二式得 $s=-3$；由第三式得 $s=1$。$s$ 的兩個值互相矛盾，代表方程組<strong>無解</strong>，兩線<strong>不相交</strong>。<br>
+    因為不平行也不相交，所以 $L_1$ 與 $L_2$ 是<strong>歪斜線</strong>。<br><br>
+    (2) 歪斜線的夾角由方向向量決定（把兩線平移到共點即可，方向不變）。取絕對值得銳夾角：
+    $$\cos\theta=\frac{|\vec v_1\cdot\vec v_2|}{|\vec v_1||\vec v_2|}=\frac{|1\cdot 0+1\cdot 1+0\cdot 1|}{\sqrt{2}\cdot\sqrt{2}}=\frac{1}{2}$$
+    故 $\theta=60^\circ$。<br>
+    （若改用 $-\vec v_2$ 當方向向量，內積變號，但取絕對值後結果相同，夾角仍為 $60^\circ$。）
+  </div></details>
+</div>
+
 <div class="box warn">
   <span class="label">⚠️ 常見錯誤</span>
   <ul>
@@ -791,7 +825,7 @@
 <p>空間幾何裡還有兩個非常經典且實用的工具：一是算出兩條「互不相交的歪斜線」之間的最短距離（以及架設最短橋樑的公垂線段端點），二是「平面族」技巧，能大幅簡化包含兩面式直線的求平面題。</p>
 
 <div class="box ext">
-  <span class="label">延伸　兩歪斜線的距離與公垂線段（進階／舊課綱重點）</span>
+  <span class="label">延伸　兩歪斜線的距離與公垂線段</span>
   <p>對任意兩條歪斜線 $L_1$（過 $A$、方向 $\vec v_1$）與 $L_2$（過 $B$、方向 $\vec v_2$），空間中存在<strong>唯一一對互相平行的平面</strong> $E_1,E_2$，使 $L_1\subset E_1$ 且 $L_2\subset E_2$；也存在<strong>唯一一條公垂線</strong>同時垂直且相交於 $L_1$ 與 $L_2$（交點記為 $P\in L_1,\ Q\in L_2$）。</p>
   <ul>
     <li><strong>公垂方向（共同法向量）</strong>：$\vec n=\vec v_1\times\vec v_2$（同時垂直於 $\vec v_1$ 與 $\vec v_2$）。</li>
@@ -869,6 +903,8 @@
 <p>我們已經知道：一個三元一次方程式是一張平面，兩個不平行方程式聯立是一條交線。現在把三個三元一次方程式聯立在一起：</p>
 $$\begin{cases} a_1x+b_1y+c_1z=d_1 & (E_1) \\ a_2x+b_2y+c_2z=d_2 & (E_2) \\ a_3x+b_3y+c_3z=d_3 & (E_3) \end{cases}$$
 <p>解這個方程組，幾何上就是在找<strong>空間中三張平面 $E_1,E_2,E_3$ 的所有共同交點</strong>！根據解的個數，空間中三張平面總共會出現 <strong>8 種</strong>不同的幾何相交情形：</p>
+
+<p>記號說明：本節用 $\Delta$ 表示三個法向量 $\vec n_1=(a_1,b_1,c_1)$、$\vec n_2=(a_2,b_2,c_2)$、$\vec n_3=(a_3,b_3,c_3)$ 依列排成的<strong>係數行列式</strong>（其值等於 $\vec n_1\cdot(\vec n_2\times\vec n_3)$）。三階行列式的計算方法與克拉瑪公式，會在第 12 課〈行列式與克拉瑪公式〉詳細說明，這裡只把 $\Delta$ 當作記號使用；本節末的延伸處有完整式子。</p>
 
 <div class="box thm">
   <span class="label">整理　空間中三平面的 8 種幾何相交情形</span>
@@ -997,6 +1033,21 @@ $$\begin{cases} a_1x+b_1y+c_1z=d_1 & (E_1) \\ a_2x+b_2y+c_2z=d_2 & (E_2) \\ a_3x
   </div></details>
 </div>
 
+<div class="box ex">
+  <span class="label">例題 17-1（基本：法向量平行的三平面）</span>
+  判斷下列三個聯立方程組的解，並說明三平面的幾何相交情形。<br>
+  (1) $\begin{cases} x+y+z=1 \\ 2x+2y+2z=2 \\ x+y+z=3 \end{cases}$<br>
+  (2) $\begin{cases} x+y+z=1 \\ 2x+2y+2z=2 \\ 3x+3y+3z=3 \end{cases}$<br>
+  (3) $\begin{cases} x+y+z=1 \\ 2x+2y+2z=4 \\ 3x+3y+3z=9 \end{cases}$
+  <details><summary>看詳解</summary><div>
+    看到三式的 $x,y,z$ 係數全部成比例，先想到：三個法向量<strong>全部平行</strong>，此時不需要消元。把每式的係數與常數同除以 $x$ 的係數（或同除以公因數）化成「$x+y+z=\text{常數}$」，只比較常數項即可。<br><br>
+    (1) 化簡後為 $x+y+z=1$、$x+y+z=1$、$x+y+z=3$。第一、二式其實是同一張平面（重合），第三式與它平行但常數不同。代數上，取 $(1)$ 減去 $(3)$ 得 $0=-2$，矛盾，所以<strong>無解</strong>。幾何上，這是「兩平面重合、與第三平面平行」的情形（⑥）。<br><br>
+    (2) 化簡後三式都是 $x+y+z=1$，三張平面完全重合。解集合即為平面 $x+y+z=1$ 上的所有點，有<strong>無限多解</strong>（例如 $x=1-y-z$，$y,z$ 任意）。幾何上是情形 ②。<br><br>
+    (3) 化簡後為 $x+y+z=1$、$x+y+z=2$、$x+y+z=3$。三張平面兩兩平行且互不重合，像三層樓的地板，所以<strong>無解</strong>。幾何上是情形 ⑤。<br><br>
+    （檢查：三題的法向量都是 $(1,1,1)$ 的倍數，所以只要看常數項就能分辨，不必再做消去法。）
+  </div></details>
+</div>
+
 <div class="box ext">
   <span class="label">延伸　三元克拉瑪公式與空間球面、切平面簡介</span>
   <p><strong>1. 三階行列式與克拉瑪公式（銜接第 10 課外積延伸；完整內容見第 12 課）：</strong></p>
@@ -1005,7 +1056,7 @@ $$\begin{cases} a_1x+b_1y+c_1z=d_1 & (E_1) \\ a_2x+b_2y+c_2z=d_2 & (E_2) \\ a_3x
     <li>$\Delta\ne 0$（幾何上即三法向量張成的平行六面體體積不為 $0$，三法向量不共平面）$\iff$ <strong>恰有一解</strong>（三平面交於一點），且 $x=\dfrac{\Delta_x}{\Delta},\ y=\dfrac{\Delta_y}{\Delta},\ z=\dfrac{\Delta_z}{\Delta}$。</li>
     <li>$\Delta=0$ 時，三法向量共平面；若 $\Delta_x,\Delta_y,\Delta_z$ 至少有一個不為 $0$，則必<strong>無解</strong>；若全為 $0$，則可能無限多解，但也可能無解（例如三平行平面時全部行列式皆為 $0$！），必須回到消去法確認。</li>
   </ul>
-  <p><strong>2. 空間球面方程式與切平面（舊課綱經典內容）：</strong></p>
+  <p><strong>2. 空間球面方程式與切平面：</strong></p>
   <p>到定點（球心）$O(a,b,c)$ 距離恆為定值 $r \gt 0$ 的所有點所成曲面，稱為<strong>球面</strong>，標準式為</p>
   $$(x-a)^2+(y-b)^2+(z-c)^2=r^2$$
   <ul>

@@ -37,6 +37,7 @@
     <li><strong>高一「機率」</strong>：古典機率 $P(A)=\dfrac{n(A)}{n(S)}$（每個樣本點出現機會相等時）；餘事件 $P(A')=1-P(A)$；互斥事件 $P(A\cup B)=P(A)+P(B)$。</li>
     <li><strong>高一「數據分析」</strong>：一組資料 $x_1,\dots,x_n$ 的算術平均數 $\bar x=\dfrac1n\sum x_i$、標準差 $\sigma=\sqrt{\dfrac1n\sum (x_i-\bar x)^2}=\sqrt{\dfrac1n\sum x_i^2-\bar x^2}$。本課的期望值、標準差正是它們的「機率版本」。</li>
     <li><strong>高二「條件機率與貝氏定理」</strong>：獨立事件 $P(A\cap B)=P(A)P(B)$。本課第五節會用到「獨立」這個詞，到時會再說明。</li>
+    <li><strong>求和公式</strong>（挑戰題 22 會用到）：$\sum_{k=1}^n k=\dfrac{n(n+1)}{2}$，$\sum_{k=1}^n k^2=\dfrac{n(n+1)(2n+1)}{6}$。例如 $n=3$：$1+2+3=6=\dfrac{3\cdot4}{2}$，$1^2+2^2+3^2=14=\dfrac{3\cdot4\cdot7}{6}$。</li>
   </ul>
 </div>
 
@@ -101,7 +102,7 @@
   設 $S$ 為某隨機試驗的樣本空間。若 $X$ 是一個規則，把 $S$ 中的<strong>每一個</strong>樣本點對應到<strong>恰好一個</strong>實數，則稱 $X$ 為一個<strong>隨機變數</strong>（random variable），通常用大寫英文字母 $X,Y,Z$ 表示。
   <ul>
     <li>「$X=k$」表示「所有對應到 $k$ 的樣本點所成的事件」。例如上例中 $\{X=1\}=\{\text{正反},\text{反正}\}$，讀作「$X$ 等於 $1$ 的事件」。</li>
-    <li>若 $X$ 的可能值只有有限個（或可以一個一個列出來），稱為<strong>離散型隨機變數</strong>。例如骰子點數、正面個數、抽到的草莓糖顆數都是離散型。身高、時間這種可以取一整段區間內任何實數的，屬於連續型；高中課綱只處理離散型。</li>
+    <li>若 $X$ 的可能值只有有限個（或可以一個一個列出來），稱為<strong>離散型隨機變數</strong>。例如骰子點數、正面個數、抽到的草莓糖顆數都是離散型。身高、時間這種可以取一整段區間內任何實數的，屬於連續型；本課只處理離散型。</li>
     <li>一個 $X$ 的「值」不是固定的，它會隨試驗結果而改變；但它的<strong>規則</strong>是固定的。這正是「隨機變數」名稱的由來：變數的值是隨機的。</li>
   </ul>
 </div>
@@ -275,6 +276,24 @@
       <tr><th>$P$</th><td>$\frac1{10}$</td><td>$\frac6{10}$</td><td>$\frac3{10}$</td></tr>
     </table>
     <p><strong>檢查：</strong>$\dfrac{1+6+3}{10}=1$ ✓。另外用直觀檢查：$5$ 顆球中紅球佔 $\dfrac35$，取 $2$ 顆時「紅球比例」大約是 $\dfrac35$，所以紅球數 $1$ 最可能，與表中最大機率 $\dfrac6{10}$ 吻合。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6-1（對照：有放回抽樣）</span>
+  袋中同樣有 $3$ 顆紅球、$2$ 顆白球，但這次是<strong>有放回</strong>：每次抽出一顆、記下顏色後放回袋中，再抽下一顆，共抽 $2$ 次。設 $X$ 為紅球數，求 $X$ 的機率分布與 $E(X)$，並與例題 6（不放回）比較。
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法：</strong>有放回時，每次抽取前袋中的組成都是 $3$ 紅、$2$ 白，所以每次抽到紅球的機率都是 $\dfrac35$。樣本點寫成有序的兩次結果，第一次與第二次各有 $5$ 種（每顆球一種）。</p>
+    <p><strong>第一步（樣本空間）</strong>：$n(S)=5\times5=25$，每個樣本點機會相等。</p>
+    <p><strong>第二步（數各值的樣本點）</strong>：用乘法原理。兩次都是白球：$2\times2=4$ 個，$X=0$；一紅一白或一白一紅：$3\times2+2\times3=12$ 個，$X=1$；兩次都是紅球：$3\times3=9$ 個，$X=2$。</p>
+    <p><strong>第三步（機率）</strong>：$P(X=0)=\dfrac4{25}$、$P(X=1)=\dfrac{12}{25}$、$P(X=2)=\dfrac9{25}$。</p>
+    <table>
+      <tr><th>$X$</th><td>0</td><td>1</td><td>2</td></tr>
+      <tr><th>$P$</th><td>$\frac4{25}$</td><td>$\frac{12}{25}$</td><td>$\frac9{25}$</td></tr>
+    </table>
+    <p><strong>第四步（期望值）</strong>：$E(X)=0\cdot\dfrac4{25}+1\cdot\dfrac{12}{25}+2\cdot\dfrac9{25}=\dfrac{30}{25}=\dfrac65=1.2$。</p>
+    <p><strong>與例題 6（不放回）比較</strong>：不放回的分布是 $\dfrac1{10},\dfrac6{10},\dfrac3{10}$，有放回是 $\dfrac4{25}=0.16$、$\dfrac{12}{25}=0.48$、$\dfrac9{25}=0.36$。兩者的期望值相同，都是 $1.2$；但有放回時「兩次都是白球」與「兩次都是紅球」的機率都比較大。原因是不放回時，第一次抽走一顆紅球，第二次的紅球就少一顆，兩次結果比較集中在 $1$ 附近。</p>
+    <p><strong>檢查：</strong>$\dfrac{4+12+9}{25}=1$ ✓。另外，有放回時每次抽到紅球的機率都是 $\dfrac35$，所以紅球數的期望值為 $2\times\dfrac35=1.2$，與上面的結果一致。</p>
   </div></details>
 </div>
 
@@ -670,10 +689,10 @@ $$\frac{100}{600}\times 80+\frac{500}{600}\times(-20)=\frac16\times80+\frac56\ti
 </div>
 
 <div class="box ext">
-  <span class="label">延伸　和的期望值與指標變數（超出課綱）</span>
+  <span class="label">延伸　和的期望值與指標變數</span>
   對任意兩個隨機變數（同一個試驗上定義），總有
   $$E(X+Y)=E(X)+E(Y),$$
-  <strong>不需要獨立</strong>。（證明：樣本點 $s$ 的機率為 $P(s)$，則 $E(X+Y)=\sum_{s}\big(X(s)+Y(s)\big)P(s)=\sum_s X(s)P(s)+\sum_s Y(s)P(s)=E(X)+E(Y)$。）<br>
+  <strong>不需要獨立</strong>。（這裡的「獨立」是指兩個隨機變數的取值彼此不影響：對任意 $a,b$，$P(X=a,\,Y=b)=P(X=a)\,P(Y=b)$，例如兩顆骰子分別擲。）（證明：樣本點 $s$ 的機率為 $P(s)$，則 $E(X+Y)=\sum_{s}\big(X(s)+Y(s)\big)P(s)=\sum_s X(s)P(s)+\sum_s Y(s)P(s)=E(X)+E(Y)$。）<br>
   這讓我們可以把複雜的「計數」拆成很多個 $0$／$1$ 的<strong>指標變數</strong>（indicator）：若事件 $A$ 發生令 $I=1$，否則 $I=0$，則 $E(I)=1\cdot P(A)+0\cdot P(A')=P(A)$。
   <div class="box ex">
     <span class="label">延伸例題</span>
@@ -882,9 +901,19 @@ $$\frac{100}{600}\times 80+\frac{500}{600}\times(-20)=\frac16\times80+\frac56\ti
   <span class="label">延伸　獨立隨機變數和的變異數（下一課會用到）</span>
   <p>兩個隨機變數 $X,Y$ <strong>獨立</strong>，是指「一個的結果不影響另一個」，嚴格地說是對任意 $x,y$ 都有 $P(X=x,\ Y=y)=P(X=x)\,P(Y=y)$。例如兩顆骰子分別擲，第一顆的點數不會影響第二顆。在獨立的前提下，
   $$\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y).$$</p>
-  <p><strong>證明概要（逐步）</strong>：令 $\mu_X,\mu_Y$ 為平均。把 $(X+Y)-(\mu_X+\mu_Y)=(X-\mu_X)+(Y-\mu_Y)$ 平方後取期望值：
-  $$\operatorname{Var}(X+Y)=E\big[(X-\mu_X)^2\big]+E\big[(Y-\mu_Y)^2\big]+2E\big[(X-\mu_X)(Y-\mu_Y)\big]=\operatorname{Var}X+\operatorname{Var}Y+2\,\mathrm{Cov}.$$
-  其中 $\mathrm{Cov}=E\big[(X-\mu_X)(Y-\mu_Y)\big]$ 稱為共變數（covariance）。獨立時，乘積的期望值等於期望值的乘積：$E\big[(X-\mu_X)(Y-\mu_Y)\big]=E(X-\mu_X)\cdot E(Y-\mu_Y)=0\cdot0=0$。因此 $\mathrm{Cov}=0$，得證。</p>
+  <p><strong>證明（逐步）</strong>：令 $\mu_X,\mu_Y$ 為平均，$A=X-\mu_X$、$B=Y-\mu_Y$ 為偏差。</p>
+  <p><strong>步驟 1（和的平均）</strong>：由上一段的和的期望值，$E(X+Y)=\mu_X+\mu_Y$，所以 $(X+Y)-E(X+Y)=A+B$。</p>
+  <p><strong>步驟 2（寫成變異數）</strong>：$\operatorname{Var}(X+Y)=E\big[(A+B)^2\big]$。</p>
+  <p><strong>步驟 3（展開平方）</strong>：$(A+B)^2=A^2+2AB+B^2$，再用和的期望值公式逐項取期望值：</p>
+  <p>
+  $$E(A^2)+2E(AB)+E(B^2)=\operatorname{Var}(X)+2E(AB)+\operatorname{Var}(Y).$$
+  <strong>理由</strong>：$E(A^2)=\operatorname{Var}(X)$、$E(B^2)=\operatorname{Var}(Y)$ 正是變異數的定義。</p>
+  <p><strong>步驟 4（證明 $E(AB)=0$）</strong>：$E(AB)=E\big[(X-\mu_X)(Y-\mu_Y)\big]$ 就是共變數 $\mathrm{Cov}(X,Y)$。設 $X$ 取值 $a_i$、$Y$ 取值 $b_j$，由獨立，$P(X=a_i,\,Y=b_j)=P(X=a_i)\,P(Y=b_j)$。因此
+  $$E(AB)=\sum_i\sum_j (a_i-\mu_X)(b_j-\mu_Y)\,P(X=a_i)\,P(Y=b_j)=\Big[\sum_i (a_i-\mu_X)P(X=a_i)\Big]\Big[\sum_j (b_j-\mu_Y)P(Y=b_j)\Big].$$
+  <strong>理由</strong>：$i$ 與 $j$ 的每一組配對都恰好出現一次，所以雙重和可以拆成兩個單一和的乘積；$(a_i-\mu_X)$ 只跟 $i$ 有關，$(b_j-\mu_Y)$ 只跟 $j$ 有關。</p>
+  <p><strong>步驟 5（兩個方括號都是 $0$）</strong>：第一個方括號是 $\sum_i (a_i-\mu_X)P(X=a_i)=E(X)-\mu_X=0$，第二個同理等於 $E(Y)-\mu_Y=0$。所以 $E(AB)=0\cdot0=0$。</p>
+  <p><strong>結論</strong>：代入步驟 3，$\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)$，得證。</p>
+  <p><strong>數字驗證</strong>：擲兩顆公正骰子，每顆 $\operatorname{Var}=\dfrac{35}{12}$（例題 21），$S$ 的變異數為 $\dfrac{35}{6}$（見下方延伸例題），正是 $\dfrac{35}{12}+\dfrac{35}{12}$ ✓。</p>
   <div class="box ex">
     <span class="label">延伸例題</span>
     擲兩顆公正骰子，求點數和 $S$ 的期望值與變異數。
@@ -1032,7 +1061,7 @@ $$\frac{100}{600}\times 80+\frac{500}{600}\times(-20)=\frac16\times80+\frac56\ti
 
 <!-- ============ 七 ============ -->
 <h2>七、遊戲公平與決策應用</h2>
-<p>前面的工具最後要回到生活問題：一個遊戲是否公平？兩個方案哪一個比較好？這一節把期望值（平均有多少）與變異數、標準差（波動有多大）放在一起判斷。它也是課綱「遊戲公平性與決策應用」的核心。</p>
+<p>前面的工具最後要回到生活問題：一個遊戲是否公平？兩個方案哪一個比較好？這一節把期望值（平均有多少）與變異數、標準差（波動有多大）放在一起判斷。它也是「遊戲公平性與決策應用」的核心。</p>
 
 <div class="box def">
   <span class="label">定義　淨收入、公平遊戲</span>
@@ -1263,7 +1292,7 @@ $$\frac{100}{600}\times 80+\frac{500}{600}\times(-20)=\frac16\times80+\frac56\ti
   15. 點數和不小於 $10$ 即和為 $10,11,12$，共 $3+2+1=6$ 種，機率 $\dfrac6{36}=\dfrac16$。淨收入期望 $=\dfrac w6-12=0$，所以 $w=72$ 元。<br>
   16. 總共 $C^{10}_2=45$ 種。$X=0$：兩張都沒獎，$C^7_2=21$ 種；$X=100$：一張有獎、一張沒獎，$C^3_1C^7_1=21$ 種；$X=200$：兩張都有獎，$C^3_2=3$ 種。驗算 $21+21+3=45$ ✓。$P(X=0)=\dfrac7{15}$、$P(X=100)=\dfrac7{15}$、$P(X=200)=\dfrac1{15}$。$E(X)=100\cdot\dfrac7{15}+200\cdot\dfrac1{15}=\dfrac{900}{15}=60$ 元。<br>
   <strong>檢查</strong>：每張籤被抽到的機率相同，有獎的籤佔 $\dfrac3{10}$，兩次抽取的期望有獎張數為 $2\times\dfrac3{10}=0.6$，獎金期望 $100\times0.6=60$ 元 ✓。<br>
-  17. $1$ 到 $100$ 中 $3$ 的倍數有 $\lfloor100/3\rfloor=33$ 個。$E(I)=P(N\text{ 是 }3\text{ 的倍數})=\dfrac{33}{100}=0.33$。<br>
+  17. 先說明符號：$\lfloor x\rfloor$ 表示「不大於 $x$ 的最大整數」（取整符號），例如 $\lfloor3.7\rfloor=3$，$\lfloor-1.2\rfloor=-2$（因為 $-2\le-1.2$，而比 $-1.2$ 大的最接近整數 $-1$ 已經大於它）。$1$ 到 $100$ 中 $3$ 的倍數為 $3,6,\dots,99$，共有 $\lfloor100/3\rfloor=33$ 個（$3\times33=99$ ✓）。$E(I)=P(N\text{ 是 }3\text{ 的倍數})=\dfrac{33}{100}=0.33$。<br>
   18. 第 $k$ 個人拿回自己帽子的機率為 $\dfrac15$，令指標 $I_k$，則 $E(I_k)=\dfrac15$。總人數 $X=I_1+\cdots+I_5$，$E(X)=5\cdot\dfrac15=1$。（與延伸例題的信封問題結構相同。）<br>
   19. 令 $m$ 為期望次數。第一次擲出 $6$（機率 $\dfrac16$）只用 $1$ 次；否則（機率 $\dfrac56$）用了 $1$ 次後，又回到相同的情況，期望還需 $m$ 次。所以 $m=\dfrac16\cdot1+\dfrac56(1+m)$，化簡得 $m=1+\dfrac56m$，$\dfrac16m=1$，$m=6$。<br>
   20. 把 $X-t=(X-\mu)+(\mu-t)$ 平方：$(X-t)^2=(X-\mu)^2+2(\mu-t)(X-\mu)+(\mu-t)^2$。取期望值，因為 $E(X-\mu)=0$，中間項為 $0$，所以 $E\big((X-t)^2\big)=\operatorname{Var}(X)+(\mu-t)^2$。由於 $(\mu-t)^2\ge0$，當 $t=\mu$ 時最小，最小值為 $\operatorname{Var}(X)$。因此期望值是使「平方誤差的期望」最小的中心。<br>
@@ -1277,7 +1306,7 @@ $$\frac{100}{600}\times 80+\frac{500}{600}\times(-20)=\frac16\times80+\frac56\ti
 <p>遇到題目時，先判斷它屬於哪一類，再照對應的步驟做。下表列出常見題型、判斷線索與對應的例題編號。</p>
 <table>
   <tr><th>題型</th><th>判斷線索</th><th>步驟</th><th>對應例題</th></tr>
-  <tr><td>列機率分布、驗算</td><td>「寫出分布」「$X$ 為……的個數、和、金額」</td><td>定義 $X$ → 列可能值 → 數樣本點 → 除以樣本空間 → 驗算總和為 $1$</td><td>例題 1、2、4、6、7、9、10</td></tr>
+  <tr><td>列機率分布、驗算</td><td>「寫出分布」「$X$ 為……的個數、和、金額」</td><td>定義 $X$ → 列可能值 → 數樣本點 → 除以樣本空間 → 驗算總和為 $1$</td><td>例題 1、2、4、6、6-1、7、9、10</td></tr>
   <tr><td>逆向數樣本點</td><td>「已知 $X=k$，找樣本點」</td><td>列出符合條件的樣本點 → 數個數 → 除以 $n(S)$</td><td>例題 3、5</td></tr>
   <tr><td>由總和求未知常數</td><td>「$P(X=k)=ck$」「求 $c$」</td><td>機率總和為 $1$ 列方程式 → 解 $c$ → 代入求所要機率</td><td>例題 8</td></tr>
   <tr><td>求期望值</td><td>「平均」「長期」「期望值」</td><td>列 $x_i$ 與 $p_i$ → 求 $\sum x_ip_i$</td><td>例題 11、13、16</td></tr>

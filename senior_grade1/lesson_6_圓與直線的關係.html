@@ -318,6 +318,7 @@
   <span class="label">例題 10（進階：參數範圍）</span>
   若方程式 $x^2+y^2+4x-2ky+k+6=0$ 的圖形是一個圓，求實數 $k$ 的範圍。
   <details><summary>看詳解</summary><div>
+    <strong>白話</strong>：「參數」就是題目裡除了 $x,y$ 以外的字母（這裡是 $k$），它不是固定的數；「參數範圍」是要找出哪些 $k$ 的值能讓題目的條件成立，答案寫成 $k$ 的不等式或區間。<br>
     <strong>想法</strong>：圖形是圓，就是 $d^2+e^2-4f\gt 0$。這裡 $k$ 同時出現在 $e$ 與 $f$ 裡，所以要把 $k$ 代入後整理成關於 $k$ 的不等式。<br>
     <strong>逐步計算</strong>：$d=4$，$e=-2k$，$f=k+6$：
     $$16+4k^2-4(k+6)\gt 0\ \Rightarrow\ 4k^2-4k-8\gt 0\ \Rightarrow\ k^2-k-2\gt 0\ \Rightarrow\ (k-2)(k+1)\gt 0 .$$
@@ -564,7 +565,8 @@
   承上題，求 $L_1$ 與圓的切點。
   <details><summary>看詳解</summary><div>
     <strong>想法</strong>：切點就是<strong>圓心到切線的垂足</strong>。垂足可以這樣找：過圓心作一條與 $L_1$ 垂直的直線，再和 $L_1$ 相交。<br>
-    <strong>逐步計算</strong>：$L_1:x+2y-9=0$ 的法向量是 $(1,2)$，過圓心且垂直 $L_1$ 的直線可寫成 $(x,y)=(2+t,\ 1+2t)$（$t$ 為參數）。代入 $L_1$：
+    <strong>白話</strong>：<strong>法向量</strong>是「與直線垂直的方向」。直線 $ax+by+c=0$ 的法向量可以直接讀出為 $(a,b)$，所以 $L_1:x+2y-9=0$ 的法向量是 $(1,2)$。<br>
+    <strong>逐步計算</strong>：過圓心且垂直 $L_1$ 的直線，就是從圓心 $(2,1)$ 沿法向量 $(1,2)$ 方向走，可寫成 $(x,y)=(2+t,\ 1+2t)$（$t$ 為參數，$t$ 每增加 $1$，就沿 $(1,2)$ 走一步）。代入 $L_1$：
     $$(2+t)+2(1+2t)-9=0\Rightarrow 5t-5=0\Rightarrow t=1 .$$
     所以切點 $T(3,3)$。<br>
     <strong>檢查</strong>：在 $L_1$ 上：$3+6-9=0$ ✓；在圓上：$(3-2)^2+(3-1)^2=1+4=5$ ✓。<br>
@@ -652,7 +654,8 @@
   <span class="label">推導　圓上一點的切線</span>
   <ol>
     <li><strong>設圓 $(x-h)^2+(y-k)^2=r^2$，切點 $P(x_0,y_0)$ 在圓上。</strong>所以 $(x_0-h)^2+(y_0-k)^2=r^2$。</li>
-    <li><strong>切線上任一點 $Q(x,y)$ 滿足 $\overrightarrow{O'P}\perp\overrightarrow{PQ}$</strong>，理由：切線垂直過切點的半徑。</li>
+    <li><strong>切線上任一點 $Q(x,y)$ 滿足「半徑 $\overrightarrow{O'P}$ 與 $\overrightarrow{PQ}$ 垂直」</strong>，理由：切線垂直過切點的半徑，而 $\overrightarrow{PQ}$ 就是切線上從切點 $P$ 走到 $Q$ 的方向。<br>
+      <strong>白話：兩個向量「垂直」</strong>，就是兩者成直角。判斷方法見下一步：兩向量 $(a,b)$ 與 $(c,d)$ 垂直 $\iff ac+bd=0$（對應坐標乘積相加為 $0$）。例如 $(1,2)$ 與 $(2,-1)$：$1\cdot 2+2\cdot(-1)=0$，所以垂直。</li>
     <li><strong>垂直的條件</strong>：兩向量垂直時，對應坐標乘積和為 $0$，所以
     $$(x_0-h)(x-x_0)+(y_0-k)(y-y_0)=0 .$$</li>
     <li><strong>把 $x-x_0$ 寫成 $(x-h)-(x_0-h)$、$y-y_0$ 寫成 $(y-k)-(y_0-k)$，展開</strong>：
@@ -671,6 +674,24 @@
     <li>一般式 $x^2+y^2+dx+ey+f=0$：切線 $x_0x+y_0y+d\cdot\dfrac{x+x_0}{2}+e\cdot\dfrac{y+y_0}{2}+f=0$。</li>
   </ul>
   <strong>記法（「代一半」）</strong>：$x^2\to x_0x$、$y^2\to y_0y$、$x\to\tfrac{x+x_0}{2}$、$y\to\tfrac{y+y_0}{2}$。<strong>前提是 $(x_0,y_0)$ 在圓上</strong>。
+</div>
+
+<div class="box why">
+  <span class="label">推導　一般式的切線（「代一半」從哪裡來）</span>
+  <ol>
+    <li><strong>先化成標準式。</strong>由配方結果，一般式 $x^2+y^2+dx+ey+f=0$ 的圓心是 $\left(-\tfrac d2,-\tfrac e2\right)$，$r^2=\dfrac{d^2+e^2-4f}{4}$。所以 $h=-\tfrac d2$，$k=-\tfrac e2$。</li>
+    <li><strong>套用「圓上一點的切線」公式</strong>：$(x_0-h)(x-h)+(y_0-k)(y-k)=r^2$。把 $h,k$ 代入，$x_0-h=x_0+\tfrac d2$，$x-h=x+\tfrac d2$，$y$ 同理，得
+    $$\left(x_0+\tfrac d2\right)\left(x+\tfrac d2\right)+\left(y_0+\tfrac e2\right)\left(y+\tfrac e2\right)=r^2 .$$</li>
+    <li><strong>展開左邊</strong>（每一項都乘開，不漏項）：
+    $$x_0x+\tfrac d2x_0+\tfrac d2x+\tfrac{d^2}{4}+y_0y+\tfrac e2y_0+\tfrac e2y+\tfrac{e^2}{4}.$$</li>
+    <li><strong>右邊的 $r^2$ 用步驟 1 的結果替換</strong>：$r^2=\tfrac{d^2+e^2}{4}-f$。理由：這就是 $\dfrac{d^2+e^2-4f}{4}$ 拆開的寫法。</li>
+    <li><strong>消去相同的 $\tfrac{d^2}{4}+\tfrac{e^2}{4}$</strong>：左邊的常數項 $\tfrac{d^2}{4}+\tfrac{e^2}{4}$ 與右邊的 $\tfrac{d^2+e^2}{4}$ 相同，兩邊各減去它，剩下
+    $$x_0x+y_0y+\tfrac d2(x+x_0)+\tfrac e2(y+y_0)=-f .$$
+    移項後即得 $x_0x+y_0y+d\cdot\dfrac{x+x_0}{2}+e\cdot\dfrac{y+y_0}{2}+f=0$，也就是公式中的切線式。</li>
+  </ol>
+  <strong>數字驗算</strong>：圓 $x^2+y^2-4x+6y-12=0$（圓心 $(2,-3)$，$r=5$）上的點 $(6,0)$，代入檢查：$36+0-24+0-12=0$ ✓。
+  用「代一半」：$d=-4$，$e=6$，$f=-12$，$x_0=6$，$y_0=0$，得 $6x+0\cdot y-4\cdot\dfrac{x+6}{2}+6\cdot\dfrac{y+0}{2}-12=0$，化簡為 $6x-2x-12+3y-12=0$，即 $4x+3y-24=0$。<br>
+  另一種算法（半徑垂直切線）：半徑方向 $(6,0)-(2,-3)=(4,3)$，切線 $4(x-6)+3(y-0)=0$，即 $4x+3y-24=0$，與上面相同 ✓。
 </div>
 
 <figure>
@@ -735,6 +756,20 @@
 </div>
 
 <div class="box ex">
+  <span class="label">例題 25-1（進階：圓心不在原點，已知斜率）</span>
+  求圓 $(x-2)^2+(y+1)^2=5$ 斜率為 $2$ 的切線方程式，並求切點。
+  <details><summary>看詳解</summary><div>
+    <strong>想法</strong>：斜率 $y=mx\pm r\sqrt{1+m^2}$ 這個公式只適用於圓心在原點。圓心 $(2,-1)$ 不在原點，所以改用原來的方法：設切線 $y=2x+c$，令圓心到它的距離等於半徑 $\sqrt5$。<br>
+    <strong>逐步計算</strong>：$y=2x+c$ 即 $2x-y+c=0$。圓心 $(2,-1)$ 到它的距離為 $\dfrac{|2\cdot 2-(-1)+c|}{\sqrt{2^2+(-1)^2}}=\dfrac{|5+c|}{\sqrt5}$。令它等於 $\sqrt5$，得 $|5+c|=5$，所以 $5+c=5$ 或 $5+c=-5$，即 $c=0$ 或 $c=-10$。<br>
+    答：$y=2x$ 與 $y=2x-10$。<br>
+    <strong>切點</strong>：把切線代入圓，只會剩下一個重根（判別式 $=0$）。<br>
+    $y=2x$ 代入：$(x-2)^2+(2x+1)^2=5\Rightarrow 5x^2+5=5\Rightarrow 5x^2=0$，重根 $x=0$，切點 $(0,0)$。<br>
+    $y=2x-10$ 代入：$(x-2)^2+(2x-9)^2=5\Rightarrow 5x^2-40x+80=0\Rightarrow (x-4)^2=0$，重根 $x=4$，$y=-2$，切點 $(4,-2)$。<br>
+    <strong>檢查</strong>：兩切點都在圓上（$(0-2)^2+(0+1)^2=5$ ✓，$(4-2)^2+(-2+1)^2=5$ ✓）。兩切點的中點是 $\left(\tfrac{0+4}{2},\tfrac{0-2}{2}\right)=(2,-1)$，正是圓心，與「兩條平行切線的切點，連線是直徑」一致。
+  </div></details>
+</div>
+
+<div class="box ex">
   <span class="label">例題 26（進階：平行線與切線）</span>
   求與直線 $3x+4y=0$ 平行，且與圓 $(x-1)^2+(y-2)^2=4$ 相切的直線。
   <details><summary>看詳解</summary><div>
@@ -748,7 +783,7 @@
 
 <div class="box ex">
   <span class="label">例題 27（綜合：斜率不明時）</span>
-  圓 $x^2+y^2=25$ 的切線中，哪一條與直線 $x-2y+1=0$ 垂直？求這條切線。
+  求圓 $x^2+y^2=25$ 的切線中，與直線 $x-2y+1=0$ 垂直的切線方程式。
   <details><summary>看詳解</summary><div>
     <strong>想法</strong>：垂直直線的斜率乘積為 $-1$。先算 $x-2y+1=0$ 的斜率：$y=\tfrac12x+\tfrac12$，斜率 $\tfrac12$，所以垂直線的斜率 $m=-2$。<br>
     <strong>逐步計算</strong>：斜率 $-2$ 的切線 $y=-2x\pm 5\sqrt{1+4}$ ，即 $y=-2x\pm5\sqrt5$。<br>
@@ -878,7 +913,7 @@
   <span class="label">推導　為什麼是這個公式？</span>
   <ol>
     <li>設圓心 $C$ 到弦 $\overline{AB}$ 的垂足為 $M$，則 $\overline{CM}=d$。</li>
-    <li>$\overline{CA}=\overline{CB}=r$（都是半徑），所以 $\triangle CMA$ 與 $\triangle CMB$ 是全等的直角三角形（斜邊相等、一股 $\overline{CM}$ 共用，即 RHS）。理由：全等得到 $\overline{AM}=\overline{BM}$。</li>
+    <li>$\overline{CA}=\overline{CB}=r$（都是半徑），所以 $\triangle CMA$ 與 $\triangle CMB$ 是全等的直角三角形（「斜邊與一股分別相等」的全等條件，簡稱 RHS；這裡斜邊 $\overline{CA}=\overline{CB}=r$，一股 $\overline{CM}$ 兩個三角形共用）。理由：全等得到 $\overline{AM}=\overline{BM}$。</li>
     <li>因此 $M$ 是 $\overline{AB}$ 的中點，$\overline{AB}=2\overline{AM}$。</li>
     <li>在直角三角形 $CMA$ 中，由畢氏定理 $\overline{AM}^2=r^2-d^2$，所以 $\overline{AM}=\sqrt{r^2-d^2}$，弦長是它的兩倍。</li>
   </ol>
@@ -952,7 +987,7 @@
 </div>
 
 <div class="box ext">
-  <span class="label">🔭 延伸（舊課綱內容）　圓與圓的位置關係、公共弦</span>
+  <span class="label">🔭 延伸　圓與圓的位置關係、公共弦</span>
   兩圓半徑 $r_1\ge r_2$，圓心距 $d$：
   <table>
     <tr><th>$d$ 的範圍</th><th>位置關係</th><th>交點數</th></tr>
@@ -977,7 +1012,7 @@
 </div>
 
 <div class="box ext">
-  <span class="label">🔭 延伸（競賽入門）　圓上點的一次式最值</span>
+  <span class="label">🔭 延伸　圓上點的一次式最值</span>
   點 $(x,y)$ 在圓 $x^2+y^2=4$ 上，求 $3x+4y$ 的最大值與最小值。
   <details><summary>看詳解</summary><div>
     <strong>想法</strong>：令 $3x+4y=k$，這是一族平行線。$(x,y)$ 要在圓上，代表直線 $3x+4y=k$ 與圓有交點：
@@ -1012,7 +1047,7 @@
   <tr><td>7. 求交點或切點</td><td>問交點、切點坐標</td><td>聯立，消去一個變數，解一元二次方程式，代回直線求另一坐標。切點用重根或垂足</td><td>例 18、20</td></tr>
   <tr><td>8. 圓上點到直線的最值</td><td>給圓與直線，求圓上點到直線的最近、最遠距離</td><td>先算圓心到直線的 $d$；$d\gt r$ 時，最小 $d-r$、最大 $d+r$</td><td>例 21、延伸一次式最值</td></tr>
   <tr><td>9. 圓上一點的切線</td><td>切點在圓上</td><td>代一半公式；或用「切線垂直半徑」寫出垂直條件</td><td>例 23、24</td></tr>
-  <tr><td>10. 已知斜率的切線</td><td>給切線斜率 $m$</td><td>設 $y=mx+c$，令圓心到直線的距離等於 $r$，解 $c$（兩條）</td><td>例 25</td></tr>
+  <tr><td>10. 已知斜率的切線</td><td>給切線斜率 $m$</td><td>設 $y=mx+c$，令圓心到直線的距離等於 $r$，解 $c$（兩條）；圓心不在原點時同樣作法</td><td>例 25、25-1</td></tr>
   <tr><td>11. 平行或垂直的切線</td><td>給一條直線，求與它平行或垂直的切線</td><td>平行：設同係數、只改常數項。垂直：斜率取負倒數，再套斜率法</td><td>例 26、27</td></tr>
   <tr><td>12. 過圓外一點的切線</td><td>給圓外一點，求切線方程式或切點</td><td>設點斜式，令距離等於 $r$；注意鉛直線 $x=x_0$；切點由 $x_0x+y_0y=r^2$ 求</td><td>例 28、29</td></tr>
   <tr><td>13. 弦長與弦心距</td><td>給弦長求參數；或給直線與圓求弦長</td><td>先求弦心距 $d$，再用 $2\sqrt{r^2-d^2}$；反過來由弦長求 $d$ 再列式</td><td>例 30、31、33</td></tr>
@@ -1022,7 +1057,7 @@
 <div class="box warn">
   <span class="label">⚠️ 題型判斷的常見錯誤</span>
   <ul>
-    <li><strong>題型 6 與題型 13 混淆</strong>：要求「相交於兩點」或「截得的弦長」時，用弦長公式比較直接；只問位置，用距離法就夠了。</li>
+    <li><strong>題型 6 與題型 13 混淆</strong>：只問「相交於相異兩點」的參數範圍時，用距離法 $d\lt r$ 或判別式 $D\gt 0$ 都可以（見例 19）；題目問「截得的弦長」時，才用弦長公式 $2\sqrt{r^2-d^2}$（見例 30、31）。只問位置，用距離法就夠了。</li>
     <li><strong>題型 10 與題型 12 混淆</strong>：給斜率，設 $y=mx+c$；給圓外一點，設點斜式 $y-y_0=m(x-x_0)$，而且要檢查鉛直線。</li>
     <li><strong>題型 9 的條件</strong>：「代一半」只適用於切點在圓上。若點不在圓上，要改用題型 12。</li>
   </ul>

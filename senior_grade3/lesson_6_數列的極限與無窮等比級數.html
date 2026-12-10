@@ -124,7 +124,7 @@
 
 
 <div class="box ext">
-  <span class="label">延伸：把「任意接近」寫成 $\varepsilon$-$N$ 定義（大學微積分的精確語言）</span>
+  <span class="label">延伸：把「任意接近」寫成 $\varepsilon$-$N$ 定義（更精確的語言）</span>
   <p>「任意地接近」必須量化才能用來證明。正式定義是：</p>
   $$\lim_{n\to\infty}a_n=L\iff \text{對任意 }\varepsilon\gt 0\text{，存在正整數 }N\text{，使得當 }n\gt N\text{ 時，}|a_n-L|\lt \varepsilon.$$
   <p>逐詞翻譯：<strong>$\varepsilon$</strong> 是「你指定的誤差」，可以是任何正數；<strong>$N$</strong> 是「門檻」，代表第 $N$ 項之後；<strong>$|a_n-L|\lt \varepsilon$</strong> 是「第 $n$ 項與 $L$ 的距離小於誤差」。整句話的意思是：<strong>不管你規定多小的誤差 $\varepsilon$</strong>（例如 $0.01$、$0.000001$），我都能找到一個門檻 $N$，讓第 $N$ 項之後的每一項都落在 $L$ 的 $\varepsilon$ 範圍內。</p>
@@ -279,7 +279,8 @@
   右邊兩項都可以隨 $n$ 變大而小於任意給定的 $\dfrac\varepsilon2$，所以左邊可以小於 $\varepsilon$。<br>
   <strong>乘法：</strong>關鍵技巧是「補一項」，也就是加上再減去同一個量，使式子能被拆開：
   $$|a_nb_n-AB|=|a_n(b_n-B)+B(a_n-A)|\le|a_n|\,|b_n-B|+|B|\,|a_n-A|.$$
-  收斂數列一定有界（「有界」是指存在某個 $M$，使所有項的絕對值都不超過 $M$），所以右邊 $\le M|b_n-B|+|B|\,|a_n-A|$，同樣可以壓到任意小。<br>
+  收斂數列一定有界（「有界」是指存在某個 $M$，使所有項的絕對值都不超過 $M$）。理由如下：若 $a_n\to L$，取 $\varepsilon=1$，則存在 $N$，使 $n\gt N$ 時 $|a_n-L|\lt1$，故 $|a_n|\lt|L|+1$；前面有限多項 $|a_1|,\dots,|a_N|$ 各自有限，取 $M$ 為 $|L|+1$ 與這有限多個數中的最大者，則所有項都有 $|a_n|\le M$。<br>
+  所以右邊 $\le M|b_n-B|+|B|\,|a_n-A|$，同樣可以壓到任意小。<br>
   <strong>除法：</strong>先處理倒數。因為 $b_n\to B\ne0$，$n$ 夠大時 $|b_n|\gt\dfrac{|B|}2$，於是
   $$\left|\frac1{b_n}-\frac1B\right|=\frac{|b_n-B|}{|b_n|\,|B|}\lt \frac{2|b_n-B|}{B^2},$$
   可以任意小；再用乘法性質得到 $\dfrac{a_n}{b_n}=a_n\cdot\dfrac1{b_n}\to\dfrac AB$。<br>
@@ -288,7 +289,7 @@
 </div>
 
 <div class="box thm">
-  <span class="label">定理　幾個必須記住的極限</span>
+  <span class="label">常用極限（其中後兩條為採用的事實，不在此證明）</span>
   <table>
     <tr><th>數列</th><th>極限</th><th>條件</th></tr>
     <tr><td>$\dfrac1{n^k}$（$k\gt 0$）</td><td>$0$</td><td>—</td></tr>
@@ -296,8 +297,8 @@
     <tr><td>$r^n$</td><td>$0$</td><td>$|r|\lt 1$</td></tr>
     <tr><td>$r^n$</td><td>$1$</td><td>$r=1$</td></tr>
     <tr><td>$r^n$</td><td>發散</td><td>$r\gt 1$ 或 $r\le-1$</td></tr>
-    <tr><td>$\left(1+\dfrac1n\right)^n$</td><td>$e\approx2.71828$</td><td>（延伸）</td></tr>
-    <tr><td>$\sqrt[n]{n}=n^{1/n}$</td><td>$1$</td><td>（延伸）</td></tr>
+    <tr><td>$\left(1+\dfrac1n\right)^n$</td><td>$e\approx2.71828$</td><td>採用的事實，不證明</td></tr>
+    <tr><td>$\sqrt[n]{n}=n^{1/n}$</td><td>$1$</td><td>採用的事實，不證明</td></tr>
   </table>
   其中 $|r|\lt 1$ 包含 $-1\lt r\lt 0$ 的情形：此時 $r^n$ 正負交替，但絕對值趨近 $0$，所以整體仍趨近 $0$。
 </div>
@@ -463,6 +464,29 @@
     <strong>第 2 步（同除以 $n$）</strong>：分子分母同除以 $n$，得 $\dfrac{\dfrac1n-1}{1+\dfrac1n}$。<br>
     <strong>第 3 步（取極限）</strong>：分子趨近 $-1$，分母趨近 $1$，所以極限為 $-1$。<br>
     <strong>檢查</strong>：$n=100$ 時 $\dfrac{1-100}{101}\approx-0.9802$，接近 $-1$ ✓。
+  </div></details>
+</div>
+
+<div class="box thm">
+  <span class="label">本課採用的事實（不在此證明）：單調有界數列必收斂</span>
+  若數列 $\langle a_n\rangle$ 遞增（$a_{n+1}\ge a_n$）且有上界（存在 $M$，使所有 $a_n\le M$），則 $\langle a_n\rangle$ 收斂。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14-1（遞推數列：先假設極限存在，再解方程）</span>
+  <p>數列 $a_1=1$，$a_{n+1}=\sqrt{2+a_n}$（$n\ge1$）。求 $\lim\limits_{n\to\infty}a_n$。</p>
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>遞推數列沒有直接的通項公式，但若極限存在，遞推式會給出極限必須滿足的方程。先假設極限存在，解出候選值，再說明假設成立。<br>
+    <strong>第 1 步（看前幾項）</strong>：$a_1=1$，$a_2=\sqrt3\approx1.7321$，$a_3=\sqrt{2+\sqrt3}\approx1.9319$，$a_4\approx1.9829$，數值越來越靠近 $2$。<br>
+    <strong>第 2 步（假設極限存在）</strong>：設 $\lim\limits_{n\to\infty}a_n=L$。當 $n\to\infty$ 時，$a_n$ 與 $a_{n+1}$ 都趨近 $L$。遞推式 $a_{n+1}=\sqrt{2+a_n}$ 兩邊取極限，並使用「根號在非負數上連續，可以把極限移進根號」，得
+    $$L=\sqrt{2+L}.$$
+    <strong>第 3 步（解方程）</strong>：兩邊平方，得 $L^2=2+L$，即 $L^2-L-2=0$，因式分解 $(L-2)(L+1)=0$，所以 $L=2$ 或 $L=-1$。每一項 $a_n$ 都是非負數（$a_1=1$，之後都是根號的值），因此極限 $L\ge0$，$L=-1$ 不合。候選值為 $L=2$。<br>
+    <strong>第 4 步（說明極限確實存在）</strong>：用本課採用的事實，只要說明數列「遞增且有上界」。<br>
+    ・上界：$a_n\lt2$。$a_1=1\lt2$；若 $a_n\lt2$，則 $a_{n+1}=\sqrt{2+a_n}\lt\sqrt4=2$。由數學歸納法，所有 $a_n\lt2$。<br>
+    ・遞增：$a_2=\sqrt3\gt1=a_1$；若 $a_n\gt a_{n-1}$，則 $2+a_n\gt2+a_{n-1}$，開根號得 $a_{n+1}\gt a_n$。由數學歸納法，數列遞增。<br>
+    所以數列遞增且有上界 $2$，極限存在，而第 3 步得到的候選值就是它：$\lim\limits_{n\to\infty}a_n=2$。<br>
+    <strong>檢查</strong>：$a_{10}\approx1.999996$，$2-a_{20}\approx4\times10^{-12}$。<br>
+    <strong>另一個理由（不靠採用的事實）</strong>：由 $2-\sqrt{2+a}=\dfrac{2-a}{2+\sqrt{2+a}}$ 可得 $0\lt2-a_{n+1}=\dfrac{2-a_n}{2+a_{n+1}}\le\dfrac{2-a_n}{2}$，於是 $0\lt2-a_n\le\left(\dfrac12\right)^{n-1}\to0$，直接得到 $a_n\to2$。
   </div></details>
 </div>
 
@@ -880,6 +904,7 @@ $$S_1=0.9,\quad S_2=0.99,\quad S_3=0.999,\quad\dots$$
     <li><strong>沒檢查 $|r|\lt 1$ 就代公式：</strong>$2+4+8+\cdots$ 代 $\dfrac{2}{1-2}=-2$，得到負數，明顯荒謬。發散的級數沒有和，公式不適用。</li>
     <li><strong>首項抓錯：</strong>$\displaystyle\sum_{n=1}^{\infty}3\left(\dfrac14\right)^n$ 的首項是 $3\cdot\dfrac14=\dfrac34$（$n=1$），不是 $3$。若從 $n=0$ 開始，首項才是 $3$。求和前先確認「第一項是哪一項」。</li>
     <li><strong>公比的正負：</strong>$3-\dfrac34+\dfrac3{16}-\cdots$ 的公比是 $-\dfrac14$，不是 $\dfrac14$；代入 $1-r$ 時要保留負號。</li>
+    <li><strong>以為「通項趨近 $0$ 就收斂」：</strong>$\lim a_n=0$ 只是級數收斂的必要條件，不是充分條件。調和級數 $1+\dfrac12+\dfrac13+\cdots$ 的通項 $\dfrac1n\to0$，卻是發散的。分組：$1+\dfrac12+\left(\dfrac13+\dfrac14\right)+\left(\dfrac15+\cdots+\dfrac18\right)+\cdots$，第 $j$ 組（$j\ge2$）有 $2^{j-2}$ 項，每一項都不小於 $\dfrac1{2^{j-1}}$，所以每組和至少 $\dfrac12$。因此前 $2^m$ 項的部分和 $S_{2^m}\ge1+\dfrac m2\to\infty$，發散。</li>
     <li><strong>把「部分和」當成「和」：</strong>$S_{100}$ 只是近似值，真正的和是 $\lim S_n$。$0.999\cdots$ 的第 $100$ 個部分和是 $0.\underbrace{99\cdots9}_{100\text{ 個}}$，還不是 $1$，但極限是 $1$。</li>
     <li><strong>循環小數位數算錯：</strong>$0.\overline{27}$ 的循環節是兩位，分母是 $99$；$0.\overline{027}$ 的循環節是三位，分母是 $999$。位數不同，分母的 $9$ 的個數也不同。</li>
     <li><strong>循環節前面有不循環的數字：</strong>$0.2\overline{3}$ 不能直接用速算法，要先拆開（例題 18）。</li>
@@ -1162,17 +1187,18 @@ $$S_1=0.9,\quad S_2=0.99,\quad S_3=0.999,\quad\dots$$
 </div></details>
 
 <h2>七、題型整理</h2>
-<p>考題常常換了包裝，但底下的判斷線索大致相同。遇到題目時，先對照下表找出題型，再依「做法」一步一步寫；括號中是本課對應的例題編號，建議回頭重看那一題的詳解。</p>
+<p>題目常常換了包裝，但底下的判斷線索大致相同。遇到題目時，先對照下表找出題型，再依「做法」一步一步寫；括號中是本課對應的例題編號，建議回頭重看那一題的詳解。</p>
 <div class="box tip">
   <span class="label">題型對照表</span>
   <table>
     <tr><th>題型</th><th>判斷線索</th><th>做法</th><th>對應例題</th></tr>
-    <tr><td>收斂或發散的判斷</td><td>題目問「是否收斂」；要看 $n$ 很大時的走向</td><td>化成「常數 $+$ 趨近 $0$ 的量」；若在兩個值之間來回跳動，則發散</td><td>例 1、5</td></tr>
+    <tr><td>收斂或發散的判斷</td><td>題目問「是否收斂」；要看 $n$ 很大時的走向</td><td>化成「常數 $+$ 趨近 $0$ 的量」；若在兩個值之間來回跳動，則發散</td><td>例 1、4、5</td></tr>
     <tr><td>$\varepsilon$-$N$ 證明</td><td>題目給了誤差 $\varepsilon$，或要求「對任意 $\varepsilon$」成立</td><td>算誤差 $\to$ 解「誤差 $\lt\varepsilon$」$\to$ 取 $N$ $\to$ 代回檢查</td><td>例 2、3</td></tr>
     <tr><td>多項式比值</td><td>分子、分母都是 $n$ 的多項式</td><td>比較最高次數；同除以分母的最高次 $n^m$</td><td>例 6、8、14</td></tr>
     <tr><td>根式相減</td><td>出現「$\sqrt{\ }-\sqrt{\ }$」或「$\sqrt{\ }-n$」</td><td>乘共軛式有理化，再同除以 $n$</td><td>例 9、10</td></tr>
     <tr><td>指數型</td><td>出現 $2^n$、$3^n$ 這類式子，或 $r^n$</td><td>同除以底數最大的那一項；$|r|\lt1$ 時 $r^n\to0$</td><td>例 11、12</td></tr>
-    <tr><td>實際情境的極限</td><td>題目說「當產量或次數越來越大時，平均……會趨近多少」</td><td>先列式，拆開分式，看常數項與 $\dfrac{c}{n}$ 那一項</td><td>例 4、13</td></tr>
+    <tr><td>實際情境的極限</td><td>題目說「當產量或次數越來越大時，平均……會趨近多少」</td><td>先列式，拆開分式，看常數項與 $\dfrac{c}{n}$ 那一項</td><td>例 13</td></tr>
+    <tr><td>遞推數列的極限</td><td>給出首項與 $a_{n+1}=f(a_n)$，問極限</td><td>假設極限為 $L$，解 $L=f(L)$；再說明極限存在（單調有界）</td><td>例 14-1</td></tr>
     <tr><td>無窮等比級數求和</td><td>每一項都是前一項乘上同一個數</td><td>找首項 $a$ 與公比 $r$；檢查 $|r|\lt1$；代 $\dfrac a{1-r}$</td><td>例 15、16、23、24</td></tr>
     <tr><td>循環小數</td><td>小數位數有重複出現的一段</td><td>循環節 $\div$（$k$ 個 $9$）；若前面有不循環的數字，先拆開</td><td>例 17、18、19</td></tr>
     <tr><td>反彈、服藥等遞推</td><td>每一次都乘上同一個比例</td><td>列出每一趟；總和 $=$ 第一次的量 $+$ 等比級數的和</td><td>例 20、21、22</td></tr>

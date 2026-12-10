@@ -137,6 +137,18 @@
   </div></details>
 </div>
 
+<div class="box ex">
+  <span class="label">例題 2-1　弓形面積</span>
+  圓 $O$ 半徑為 $6$，弦 $\overline{AB}$ 所對的圓心角 $\angle AOB=60^\circ$。求弓形（由弦 $\overline{AB}$ 與劣弧 $\overset{\frown}{AB}$ 所圍成的區域）的面積。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>弓形不是扇形。扇形 $OAB$ 比弓形多出一塊三角形 $OAB$，所以弓形面積 $=$ 扇形面積 $-$ 三角形面積。<br>
+    (1) 扇形：$S_{\text{扇}}=\pi\times6^2\times\dfrac{60}{360}=6\pi$。<br>
+    (2) 三角形 $OAB$：$\overline{OA}=\overline{OB}=6$ 且頂角 $60^\circ$，兩底角 $=\dfrac{180^\circ-60^\circ}{2}=60^\circ$，三角都是 $60^\circ$，所以是正三角形，$\overline{AB}=6$。作高 $\overline{OH}\perp\overline{AB}$，$H$ 為中點，$\overline{AH}=3$，$\overline{OH}=\sqrt{6^2-3^2}=3\sqrt3$。面積 $=\dfrac12\times6\times3\sqrt3=9\sqrt3$。<br>
+    (3) 弓形：$S_{\text{弓}}=6\pi-9\sqrt3\approx18.850-15.588=3.261$。<br>
+    <strong>檢查：</strong>弓形比扇形小（$3.26\lt18.85$），且比三角形 $OAB$ 大（$3.26\gt0$），符合圖形的位置。用 sympy 驗算：$6\pi-9\sqrt3\approx3.2611$ ✓。
+  </div></details>
+</div>
+
 <div class="box warn">
   <span class="label">⚠️ 常見錯誤（弧長）</span>
   <ul>
@@ -308,7 +320,7 @@
   <ul>
     <li>(1) <strong>圓周角 = 所對弧度數的一半 = 同弧所對圓心角的一半。</strong>即 $\angle ACB=\tfrac12\angle AOB=\tfrac12\overset{\frown}{AB}$。</li>
     <li>(2) <strong>同弧（或等弧）所對的圓周角相等。</strong></li>
-    <li>(3) <strong>半圓所對的圓周角是直角</strong>（$90^\circ$）；反之，直角三角形斜邊的中點是外心，斜邊是外接圓的直徑。</li>
+    <li>(3) <strong>半圓所對的圓周角是直角</strong>（$90^\circ$）；反之，直角三角形斜邊的中點是外心，斜邊是外接圓的直徑。<br><strong>白話定義：</strong>通過三角形三個頂點的圓，叫做這個三角形的<strong>外接圓</strong>；外接圓的圓心叫做<strong>外心</strong>，它到三個頂點的距離都等於外接圓半徑。所以直角三角形的外心就是斜邊中點，外接圓半徑是斜邊的一半。</li>
     <li>(4) 圓周角與它所對的弧：弧越大，圓周角越大；等弧對等圓周角，反之亦然。</li>
   </ul>
 </div>
@@ -431,7 +443,7 @@
   $\angle A$ 是圓周角，所對的弧是 $\overset{\frown}{BCD}$，所以 $\angle A=\tfrac12\overset{\frown}{BCD}$。$\angle C$ 所對的弧是 $\overset{\frown}{DAB}$，所以 $\angle C=\tfrac12\overset{\frown}{DAB}$。這兩段弧<strong>剛好合成整個圓</strong>（$\overset{\frown}{BCD}$ 與 $\overset{\frown}{DAB}$ 都以 $B,D$ 為端點，一段走 $C$ 那邊，一段走 $A$ 那邊）：<br>
   $$\angle A+\angle C=\tfrac12(\overset{\frown}{BCD}+\overset{\frown}{DAB})=\tfrac12\times360^\circ=180^\circ.$$
   <strong>外角：</strong>$\angle DCE=180^\circ-\angle BCD=180^\circ-\angle C$，而 $\angle A=180^\circ-\angle C$，所以 $\angle DCE=\angle A$。<br>
-  <strong>逆定理的直覺：</strong>過 $A,B,D$ 三點作圓（三點必共圓）。若 $C$ 在圓內或圓外，$\angle C$ 都會比 $180^\circ-\angle A$ 大或小，只有 $C$ 剛好在圓上時才互補。
+  <strong>逆定理的證明（反證法）：</strong>設凸四邊形 $ABCD$ 滿足 $\angle A+\angle C=180^\circ$。過 $A,B,D$ 三點作圓 $\omega$。若 $C$ 不在 $\omega$ 上，只有兩種情形：<br>(1) $C$ 在 $\omega$ 內部：延長 $\overline{DC}$ 交 $\omega$ 於 $E$（$E$ 與 $A$ 在 $\overline{BD}$ 的異側）。$ABED$ 內接於 $\omega$，所以 $\angle BED=180^\circ-\angle A=\angle C$（已知）。但 $\angle BCD$ 是 $\triangle BCE$ 在 $C$ 的外角，等於 $\angle CBE+\angle BEC$，必大於 $\angle BEC=\angle BED$，即 $\angle C\gt\angle C$，矛盾。<br>(2) $C$ 在 $\omega$ 外部：線段 $\overline{DC}$ 交 $\omega$ 於 $E$。同理 $\angle BED=180^\circ-\angle A=\angle C$。但 $\angle BED$ 是 $\triangle BEC$ 在 $E$ 的外角，等於 $\angle EBC+\angle BCE$，必大於 $\angle BCE=\angle C$，即 $\angle C\gt\angle C$，矛盾。<br>兩種情形都矛盾，所以 $C$ 在 $\omega$ 上，$A,B,C,D$ 四點共圓。
 </div>
 
 <div class="box ex">
@@ -513,6 +525,17 @@
   <strong>(2) 切線長相等：</strong>連 $\overline{OA},\overline{OB},\overline{OP}$。由 (1)，$\angle OAP=\angle OBP=90^\circ$；$\overline{OA}=\overline{OB}=r$，$\overline{OP}$ 是公共邊。依 <strong>RHS 全等</strong>，$\triangle OAP\cong\triangle OBP$，所以 $\overline{PA}=\overline{PB}$，$\angle APO=\angle BPO$，$\angle AOP=\angle BOP$。<br>
   <strong>(4) 外切四邊形：</strong>四邊形四邊分別切圓於 $E,F,G,H$。同一頂點出發的兩條切線段相等，記頂點 $A$ 的切線段為 $a$、$B$ 為 $b$、$C$ 為 $c$、$D$ 為 $d$，則 $AB=a+b$，$CD=c+d$，$BC=b+c$，$DA=d+a$。於是 $AB+CD=a+b+c+d=BC+DA$。<br>
   <strong>(5) 直角三角形內切圓：</strong>設 $\angle C=90^\circ$，內切圓 $I$ 與 $\overline{BC},\overline{CA}$ 切於 $E,D$。$\overline{IE}\perp\overline{BC}$，$\overline{ID}\perp\overline{CA}$，$\angle C=90^\circ$，$\overline{ID}=\overline{IE}=r$，所以 $CDIE$ 是正方形，$\overline{CD}=\overline{CE}=r$。由切線長相等：$\overline{AC}-r$ 與 $\overline{BC}-r$ 是頂點 $A$、$B$ 的切線段，兩者相加等於斜邊：$(b-r)+(a-r)=c$，所以 $r=\dfrac{a+b-c}2$。
+</div>
+
+<div class="box why">
+  <span class="label">🔍 為什麼一般三角形的內切圓半徑是 $r=\dfrac{2S}{\text{周長}}$？</span>
+  設 $\triangle ABC$ 的三邊為 $a=\overline{BC}$、$b=\overline{CA}$、$c=\overline{AB}$，面積為 $S$，內切圓半徑為 $r$，內心為 $I$。<br>
+  <strong>第一步：</strong>內切圓與三邊都相切，而切線與半徑垂直，所以 $I$ 到三邊的距離都等於 $r$。<br>
+  <strong>第二步：</strong>連 $\overline{IA}$、$\overline{IB}$、$\overline{IC}$，把 $\triangle ABC$ 分成三個三角形 $\triangle IBC$、$\triangle ICA$、$\triangle IAB$。它們的底分別是 $a$、$b$、$c$，高都是 $r$（第一步）。<br>
+  <strong>第三步：</strong>三個小三角形的面積相加等於原三角形的面積：
+  $$S=\tfrac12ar+\tfrac12br+\tfrac12cr=\tfrac12(a+b+c)\,r=\tfrac12\times\text{周長}\times r.$$
+  <strong>第四步：</strong>解出 $r=\dfrac{2S}{\text{周長}}$。<br>
+  <strong>驗算：</strong>3-4-5 直角三角形，$S=\tfrac12\times3\times4=6$，周長 $=3+4+5=12$，$r=\dfrac{2\times6}{12}=1$。另一方面，直角三角形公式 $r=\dfrac{a+b-c}{2}=\dfrac{3+4-5}{2}=1$，兩者一致 ✓。
 </div>
 
 <div class="box ex">
@@ -733,7 +756,7 @@
 
 <div class="box ext">
   <span class="label">延伸　圓冪定理（相交弦、割線、切割線）</span>
-  圓冪定理把「長度」也納入圓的性質（超出 108 課綱，常出現在競賽與高中）：
+  圓冪定理把「長度」也納入圓的性質（這是延伸內容）：
   <ul>
     <li><strong>相交弦定理</strong>：弦 $\overline{AB}$、$\overline{CD}$ 交於圓內 $P$，則 $\overline{PA}\cdot\overline{PB}=\overline{PC}\cdot\overline{PD}$。</li>
     <li><strong>割線定理</strong>：從圓外 $P$ 作兩割線，分別交圓於 $A,B$ 與 $C,D$，則 $\overline{PA}\cdot\overline{PB}=\overline{PC}\cdot\overline{PD}$（各取「全長 $\times$ 外段」）。</li>
@@ -836,7 +859,7 @@
   <strong>挑戰</strong><br>
   12. $\angle AOB=180^\circ-50^\circ=130^\circ$。$C$ 在優弧上：$\angle ACB=65^\circ$；在劣弧上：所對的是優弧 $230^\circ$，$\angle ACB=115^\circ$（$65^\circ+115^\circ=180^\circ$）<br>
   13. $10^2=5\times\overline{PB}$，$\overline{PB}=20$，$\overline{AB}=15$<br>
-  14. 斜邊 $10$ 是外接圓直徑，$R=5$；$r=\tfrac{6+8-10}{2}=2$。設 $C(0,0)$、$B(6,0)$、$A(0,8)$：外心是斜邊中點 $(3,4)$；內心 $(2,2)$；距離 $\sqrt{(3-2)^2+(4-2)^2}=\sqrt5$。（驗算歐拉公式 $\overline{OI}^2=R^2-2Rr=25-20=5$ ✓）
+  14. 斜邊 $10$ 是外接圓直徑，$R=5$；$r=\tfrac{6+8-10}{2}=2$。設 $C(0,0)$、$B(6,0)$、$A(0,8)$：外心是斜邊中點 $(3,4)$；內心 $(2,2)$；距離 $\sqrt{(3-2)^2+(4-2)^2}=\sqrt5$。（驗算：外心 $(3,4)$ 到 $A(0,8)$ 的距離 $\sqrt{3^2+4^2}=5=R$ ✓，到 $C(0,0)$ 也是 $5$ ✓；內心 $(2,2)$ 到兩股的距離都是 $2=r$ ✓）
 </div></details>
 
 <h2>十、重點整理</h2>

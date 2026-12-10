@@ -45,7 +45,7 @@
 <div class="box tip">
   <span class="label">💡 這一課在學什麼、為什麼要學</span>
   <p>在上一課〈指數與指數函數〉中，我們學會了如何由「指數」算出「結果」：給定 $2^3$ 算出 $8$，給定 $1.05^{10}$ 算出複利後的本利和。但現實世界裡，我們更常遇到反過來的問題：「年利率 $5\%$，存幾年才會翻倍（$1.05^x = 2$）？」「地震釋放的能量差了一千倍，在地震規模上差幾級？」「某放射性物質要過多久才會衰變到只剩 $10\%$？」這些問題問的都是——<strong>未知數跑到指數位置去了，該怎麼把它拉下來？</strong></p>
-  <p><strong>對數（Logarithm）</strong>正是為了解決這個問題而誕生的工具。17 世紀初，蘇格蘭數學家納皮爾（John Napier）與英國數學家布里格斯（Henry Briggs）在沒有計算機的年代發明對數表，讓天文學家原本要花好幾天才能算完的多位數乘除法，瞬間變成簡單的加減法——法國數學家後人常引用一句據說出自拉普拉斯（Laplace）的評語：對數省下的計算功夫，等於讓天文學家的壽命延長了一倍。到了現代，對數更是科學界壓縮巨大尺度的必備語言：從聲音分貝、溶液酸鹼值、地震規模、星等，到演算法複雜度 $O(n \log n)$ 與微積分裡的自然對數 $\ln x$，處處都是對數的舞台。</p>
+  <p><strong>對數（Logarithm）</strong>正是為了解決這個問題而誕生的工具。在沒有計算機的年代，人們用對數表把多位數的乘除法變成簡單的加減法。到了現代，對數更是科學界壓縮巨大尺度的必備語言：從聲音分貝、溶液酸鹼值、地震規模、星等，到演算法複雜度 $O(n \log n)$ 與微積分裡的自然對數 $\ln x$，處處都是對數的舞台。</p>
 </div>
 
 <!-- ===================== 一 ===================== -->
@@ -670,6 +670,7 @@ $$\log_2 (8 \times 16) = \log_2 128 = 7 = 3 + 4 = \log_2 8 + \log_2 16$$
 
 <p>仔細看上圖，你會發現四條曲線呈現極美的對稱與規律：例如 $y = \log_{1/2} x = -\log_2 x$，所以它與 $y = \log_2 x$ 恰好<strong>對稱於 $x$ 軸</strong>！而且只要畫一條水平線 $y = 1$，它與曲線 $y = \log_a x$ 的交點 $x$ 坐標就是 $a$（因為 $\log_a a = 1$）——這是看圖直接比較底數大小的超級絕招：<strong>在第一象限中，水平線 $y = 1$ 越靠右邊交到的曲線，底數 $a$ 越大！</strong>（或者說，在 $x \gt  1$ 時，底數越大，圖形越貼近 $x$ 軸。）</p>
 
+<p><strong>凹凸性的白話說法</strong>：「凹口向上」就像一只<strong>碗</strong>，中間低、兩邊高；「凹口向下」就像一座<strong>小山丘</strong>，中間高、往下彎。下表的「凹凸性」，就是在描述圖形是哪一種彎法。</p>
 <div class="box thm">
   <span class="label">性質　對數函數 $y = \log_a x$（$a \gt  0,\ a \ne 1$）的完整特性</span>
   <table>
@@ -811,6 +812,16 @@ $$\log_2 (8 \times 16) = \log_2 128 = 7 = 3 + 4 = \log_2 8 + \log_2 16$$
   <text x="348" y="154" font-size="14" font-weight="700" fill="#3c8c74">y = log₂ x</text>
 </svg>
 
+<div class="box def">
+  <span class="label">定義　反函數（Inverse function）</span>
+  <p>設函數 $y = f(x)$ 的定義域為 $D$、值域為 $R$。若對每一個 $y \in R$，都<strong>只有一個</strong> $x \in D$ 使得 $f(x) = y$，那麼就能把輸出 $y$ 對應回唯一的輸入 $x$，得到一個新的函數，稱為 $f$ 的<strong>反函數</strong>，記作 $f^{-1}$。</p>
+  <p><strong>求法</strong>：由 $y = f(x)$ 解出 $x$，再把 $x$ 與 $y$ 對調，寫成 $y = f^{-1}(x)$。<strong>一句話</strong>：反函數就是把「輸入」與「輸出」對調。</p>
+  <ul>
+    <li>$y = a^x$（$a \gt  0,\ a \ne 1$）：由 $y = a^x$ 解出 $x = \log_a y$，對調得 $y = \log_a x$。所以 $y = a^x$ 與 $y = \log_a x$ <strong>互為反函數</strong>。</li>
+    <li>因為對調 $x, y$ 會把點 $(p, q)$ 變成 $(q, p)$，互為反函數的兩圖形必<strong>對稱於直線 $y = x$</strong>（下方方框有證明）。</li>
+  </ul>
+</div>
+
 <div class="box why">
   <span class="label">🔍 為什麼 $y = \log_a x$ 與 $y = a^x$ 對稱於直線 $y = x$？又為何 $a \gt  1$ 時圖形凹口向下？</span>
   <p><strong>1. 對稱於 $y = x$（反函數的幾何意義）：</strong><br>
@@ -890,7 +901,7 @@ $$\log_2 (8 \times 16) = \log_2 128 = 7 = 3 + 4 = \log_2 8 + \log_2 16$$
         <li>$y = -\log_a (-x)$ 與 $y = \log_a x$ <strong>對稱於原點</strong>。</li>
       </ul>
     </li>
-    <li><strong>水平伸縮等價於垂直平移（高頻考點！）</strong>：對任意常數 $c \gt  0$，
+    <li><strong>水平伸縮等價於垂直平移（重要觀念！）</strong>：對任意常數 $c \gt  0$，
       $$y = \log_a (cx) = \log_a x + \log_a c$$
       因此，將 $y = \log_a x$ 做水平伸縮（$x$ 換成 $cx$），得到的圖形竟然可以透過<strong>單純向上（或向下）垂直平移 $\log_a c$ 單位</strong>完全重合！</li>
   </ul>
@@ -937,7 +948,13 @@ $$\log_2 (8 \times 16) = \log_2 128 = 7 = 3 + 4 = \log_2 8 + \log_2 16$$
         因此 $q \gt  \dfrac{5}{4} \gt  r$。
       </li>
     </ul>
-    <p>串起來得 $p \gt  q \gt  r$！（一般規律：當 $x \gt  1$ 時，$\log_x (x+1)$ 隨 $x$ 增大而嚴格遞減。）</p>
+    <p>串起來得 $p \gt  q \gt  r$！</p>
+    <p><strong>為什麼 $\log_x(x+1)$ 會一直變小？</strong>這裡的 $p$、$q$、$r$ 正是 $x = 2$ 與 $x = 3$ 時的 $\log_x(x+1)$。對任意 $x \gt  1$，我們證明 $\log_x(x+1) \gt  \log_{x+1}(x+2)$：<br>
+    由換底公式，$\log_x(x+1) = \dfrac{\log(x+1)}{\log x}$，$\log_{x+1}(x+2) = \dfrac{\log(x+2)}{\log(x+1)}$。因 $x \gt  1$，$\log x \gt  0$、$\log(x+1) \gt  0$，兩邊乘上正數 $\log x \cdot \log(x+1)$，只需證 $\log^2(x+1) \gt  \log x \cdot \log(x+2)$。
+    由二元算幾不等式，
+    $$\log x \cdot \log(x+2) \lt  \left(\dfrac{\log x + \log(x+2)}{2}\right)^2 = \left(\dfrac{\log(x^2+2x)}{2}\right)^2$$
+    （$\log x \ne \log(x+2)$，故不等號嚴格成立）。又 $x^2 + 2x \gt  1$，故 $\log(x^2+2x) \gt  0$；且 $x^2 + 2x \lt  (x+1)^2$，故 $\log(x^2+2x) \lt  2\log(x+1)$，即 $0 \lt  \dfrac{\log(x^2+2x)}{2} \lt  \log(x+1)$。平方後得 $\left(\dfrac{\log(x^2+2x)}{2}\right)^2 \lt  \log^2(x+1)$。合併得證。<br>
+    取 $x = 2$ 得 $p \gt  q$，取 $x = 3$ 得 $q \gt  r$。</p>
   </div></details>
 </div>
 
@@ -1280,7 +1297,7 @@ $$\log_2 (8 \times 16) = \log_2 128 = 7 = 3 + 4 = \log_2 8 + \log_2 16$$
     </tr>
   </tbody>
 </table>
-<p>（註：以上皆為取小數點後四位的常用近似值；精確值中 $\log 4 \approx 0.6021$、$\log 8 \approx 0.9031$、$\log 6 \approx 0.7782$，考試依題目給定之近似值直接運算即可。）</p>
+<p>（註：$\log 2=0.3010$、$\log 3=0.4771$、$\log 5=0.6990$、$\log 7=0.8451$ 是常用的四位近似值；表中 $\log 4$、$\log 6$、$\log 8$ 是由 $\log 2$、$\log 3$ 的近似值推得（$0.3010\times2$、$0.3010+0.4771$、$0.3010\times3$）。若直接四捨五入到小數點後第四位，它們分別是 $0.6021$、$0.7782$、$0.9031$，所以最後一位會差 $1$。依題目給定之近似值直接運算即可。）</p>
 
 <div class="box thm">
   <span class="label">整理　科學與生活中的四大對數模型</span>
@@ -1489,7 +1506,7 @@ $$\log_2 (8 \times 16) = \log_2 128 = 7 = 3 + 4 = \log_2 8 + \log_2 16$$
     <p><strong>想法</strong>：$2.5$ 恰為 $2$ 與 $3$ 的中點，$7.5$ 恰為 $7$ 與 $8$ 的中點，所以直接用「中點公式」即可。估計後，再用計算機（或精確值）比較，才知道誤差多大。</p>
     <p>(1) <strong>估計 $\log 2.5$</strong>：
     $$\log 2.5 \approx \dfrac{\log 2 + \log 3}{2} = \dfrac{0.3010 + 0.4771}{2} = 0.3891$$
-    <strong>精確值</strong>：$\log 2.5 = \log\dfrac{5}{2} = \log 5 - \log 2 = (1 - \log 2) - \log 2 = 1 - 2\log 2 \approx 0.3980$。<br>
+    <strong>精確值</strong>：$\log 2.5 = \log\dfrac{5}{2} = \log 5 - \log 2 = (1 - \log 2) - \log 2 = 1 - 2\log 2 \approx 0.3979$（若代入 $\log 2=0.3010$ 會得 $0.3980$，只差最後一位）。<br>
     <strong>誤差</strong>：約 $0.009$。</p>
     <p><strong>估計 $\log 7.5$</strong>：
     $$\log 7.5 \approx \dfrac{\log 7 + \log 8}{2} = \dfrac{0.8451 + 0.9030}{2} = 0.8741$$
@@ -1620,10 +1637,10 @@ $$\log_2 (8 \times 16) = \log_2 128 = 7 = 3 + 4 = \log_2 8 + \log_2 16$$
 
 <!-- ===================== 七 ===================== -->
 <h2>七、延伸專題：首數與尾數、自然對數與極值技巧</h2>
-<p>以下三個專題包含台灣舊課綱的核心工具（首數與尾數）、銜接高三數甲微積分的自然對數 $\ln x$，以及學測壓軸與競賽常見的對數極值技巧。掌握它們能讓你對對數的理解更上一層樓！</p>
+<p>以下三個是延伸專題：常用對數的首數與尾數、自然對數 $\ln x$，以及對數的極值技巧。它們不是本課的主線，可以學完前面再回來讀。</p>
 
 <div class="box ext">
-  <span class="label">🌟 延伸｜常用對數的首數與尾數（舊課綱精華）</span>
+  <span class="label">🌟 延伸｜常用對數的首數與尾數</span>
   <p>任意正實數 $x \gt  0$ 皆可唯一寫成科學記號 $x = a \times 10^n$，其中 $1 \le a \lt  10$ 且 $n \in \mathbb{Z}$。兩邊取常用對數得：</p>
   $$\log x = \log(a \times 10^n) = n + \log a$$
   <p>因為 $1 \le a \lt  10$，故 $0 \le \log a \lt  1$。我們稱整數部分 $n$ 為 $\log x$ 的<strong>首數</strong>（characteristic），非負小數部分 $\log a \in [0, 1)$ 為 $\log x$ 的<strong>尾數</strong>（mantissa）。首數與尾數各司其職：</p>
@@ -1677,10 +1694,11 @@ $$\log_2 (8 \times 16) = \log_2 128 = 7 = 3 + 4 = \log_2 8 + \log_2 16$$
 
 <div class="box ext">
   <span class="label">🌟 延伸｜自然對數 $\ln x$、歐拉數 $e$ 與切線不等式（銜接高三微積分）</span>
-  <p>在科學與大學微積分中，比底數 $10$ 更「自然」的底數是無理數<strong>歐拉數（Euler's number）</strong> $e$：</p>
+  <p>在科學與微積分中，比底數 $10$ 更「自然」的底數是無理數<strong>歐拉數（Euler's number）</strong> $e$：</p>
   $$e = \lim_{n \to \infty}\left(1 + \dfrac{1}{n}\right)^n \approx 2.718281828\dots$$
   <p>以 $e$ 為底的對數 $\log_e x$ 稱為<strong>自然對數</strong>，簡記作 <strong>$\ln x$</strong>（讀作 natural log）。它與常用對數的換底關係是 $\ln x = \dfrac{\log x}{\log e} \approx 2.3026 \log x$。</p>
-  <p>為什麼微積分獨鍾底數 $e$？因為在所有指數函數 $y = a^x$ 之中，唯有 $y = e^x$ 在點 $(0, 1)$ 的切線斜率<strong>恰好是 $1$</strong>（切線為 $y = x + 1$）。經由直線 $y = x$ 對稱翻折後，唯有對數函數 $y = \ln x$ 在點 $(1, 0)$ 的切線斜率<strong>恰好是 $1$</strong>（切線為 $y = x - 1$）！又因 $y = \ln x$ 全域凹口向下，曲線永遠落在切線下方，這就給出了微積分與競賽界極負盛名的<strong>對數切線不等式</strong>：</p>
+  <p>為什麼微積分獨鍾底數 $e$？因為在所有指數函數 $y = a^x$ 之中，唯有 $y = e^x$ 在點 $(0, 1)$ 的切線斜率<strong>恰好是 $1$</strong>（切線為 $y = x + 1$）。經由直線 $y = x$ 對稱翻折後，唯有對數函數 $y = \ln x$ 在點 $(1, 0)$ 的切線斜率<strong>恰好是 $1$</strong>（切線為 $y = x - 1$）！本段用到高三微積分的概念，只作延伸說明，主線不依賴它。<strong>本課採用的事實</strong>：對所有實數 $t$，恆有 $e^t \ge 1 + t$，且等號只在 $t = 0$ 成立。（圖形意義：$y = e^t$ 是凹口向上的曲線，它在點 $(0, 1)$ 的切線 $y = t + 1$ 不會穿過曲線上方。）</p>
+  <p>把 $t = \ln x$ 代入（$x \gt  0$ 時 $e^{\ln x} = x$），得 $x \ge 1 + \ln x$，移項即得這個很有名的<strong>對數切線不等式</strong>：</p>
   $$\ln x \le x - 1 \qquad (\text{對所有 } x \gt  0,\ \text{等號僅成立於 } x = 1)$$
   <p>此外，若本金 $P$ 以年利率 $r$ 做「每秒都在滾利息」的<strong>連續複利</strong>，經過 $t$ 年後的本利和公式即為 $A(t) = P e^{rt}$。</p>
   <p><strong>【延伸思考】</strong>請說明為什麼「年利率 $r$、一年複利 $n$ 次，當 $n \to \infty$ 時」本利和會趨近於 $P e^{rt}$？</p>
@@ -1710,20 +1728,19 @@ $$\log_2 (8 \times 16) = \log_2 128 = 7 = 3 + 4 = \log_2 8 + \log_2 16$$
     </p>
     <p>(2) 令 $P e^{0.05t} = 2P \implies e^{0.05t} = 2$。兩邊同取自然對數 $\ln$：
       $$0.05 t = \ln 2 \implies t = \dfrac{\ln 2}{0.05} \approx \dfrac{0.693}{0.05} = \mathbf{13.86} \text{ 年}$$
-      （比較例題 28 的每年複利需 $14.20$ 年，連續複利約快了 $0.34$ 年；而金融界著名的「$70$ 法則」翻倍年數 $\approx \dfrac{70}{r\%}$，正是來自 $\ln 2 \approx 0.693 \approx 0.70$！）
+      （比較例題 28 的每年複利需 $14.21$ 年，連續複利約快了 $0.34$ 年；而金融界著名的「$70$ 法則」翻倍年數 $\approx \dfrac{70}{r\%}$，正是來自 $\ln 2 \approx 0.693 \approx 0.70$！）
     </p>
   </div></details>
 </div>
 
 <div class="box ext">
-  <span class="label">🌟 延伸｜對數與算幾不等式、反函數交點個數探討（競賽與學測壓軸）</span>
+  <span class="label">🌟 延伸｜對數與算幾不等式、反函數交點個數探討</span>
   <p><strong>1. 算幾不等式的黃金搭檔：</strong>當 $a \gt  1,\ b \gt  1$（或 $0 \lt  a \lt  1,\ 0 \lt  b \lt  1$）時，$\log_a b \gt  0$ 且 $\log_b a = \dfrac{1}{\log_a b} \gt  0$，由算幾不等式立刻有
     $$\log_a b + \log_b a \ge 2\sqrt{\log_a b \cdot \log_b a} = 2 \quad (\text{等號成立於 } a = b)$$
-    更一般地，遇到連鎖乘積為 $1$ 的正對數和（如 $\log_a b,\ \log_b c,\ \log_c a$），用三元算幾不等式可瞬間消掉全部對數！
   </p>
   <p><strong>2. $y = a^x$ 與 $y = \log_a x$ 到底有幾個交點？（反直覺的經典題！）</strong><br>
     許多人看了 $y = 2^x$ 與 $y = \log_2 x$ 的圖形後，會誤以為「當 $a \gt  1$ 時，$y = a^x$ 和 $y = \log_a x$ 永遠不相交」。事實上這只在 $a$ 足夠大時才對！當 $a \gt  1$ 且越靠近 $1$ 時，兩曲線會彼此靠近、相切，甚至交於兩點！</p>
-  <p><strong>【延伸推導】</strong>當 $a \gt  1$ 時，臨界底數 $a$ 為何值，會使 $y = a^x$ 與 $y = \log_a x$ 恰好相切於直線 $y = x$ 上？</p>
+  <p><strong>【延伸推導】</strong>（以下用到導數，屬高三微積分，僅作延伸，不影響主線）當 $a \gt  1$ 時，臨界底數 $a$ 為何值，會使 $y = a^x$ 與 $y = \log_a x$ 恰好相切於直線 $y = x$ 上？</p>
   <details><summary>看詳解</summary><div>
     <p>若兩曲線恰好相切於直線 $y = x$ 上的某點 $(t, t)$（$t \gt  0$），則該點必滿足：</p>
     <ol>
@@ -1743,32 +1760,27 @@ $$\log_2 (8 \times 16) = \log_2 128 = 7 = 3 + 4 = \log_2 8 + \log_2 16$$
 <div class="box ex">
   <span class="label">例題 39（延伸挑戰：對數結合算幾不等式求極值）</span>
   <p>(1) 已知實數 $x \gt  1,\ y \gt  1$ 且滿足 $\log_2 x + \log_2 y = 4$，求 $\log_x 2 + \log_y 2$ 的最小值，以及此時 $x, y$ 的值。<br>
-  (2) 已知實數 $a, b, c$ 皆大於 $1$，求 $\log_a b + 2\log_b c + 4\log_c a$ 的最小值，並說明等號成立的條件。</p>
+  (2) 已知實數 $a, b$ 皆大於 $1$，求 $\log_a b + 4\log_b a$ 的最小值，並說明等號成立的條件。</p>
   <details><summary>看詳解</summary><div>
     <p><strong>想法</strong>：(1) 看到 $\log_2 x$ 與 $\log_x 2$ 互為倒數，立刻設 $u = \log_2 x \gt  0,\ v = \log_2 y \gt  0$，題目瞬間變成熟悉的「已知 $u + v = 4$，求 $\dfrac{1}{u} + \dfrac{1}{v}$ 的最小值」！<br>
-    (2) 三項對數恰好形成「$a \to b \to c \to a$」的循環連鎖，相乘會全部約掉變成 $1$，這就是<strong>三元算幾不等式</strong>的完美訊號！</p>
+    (2) 兩個對數 $\log_a b$ 與 $\log_b a$ 互為倒數，設 $p = \log_a b$ 後，式子就只剩一個變數，用二元算幾不等式即可。</p>
     <p>(1) 因為 $x \gt  1,\ y \gt  1$，所以設 $u = \log_2 x \gt  0$、$v = \log_2 y \gt  0$，題目條件為 $u + v = 4$。<br>
-      由倒數公式，$\log_x 2 + \log_y 2 = \dfrac{1}{u} + \dfrac{1}{v}$。利用「乘以 $\dfrac{u+v}{4} = 1$」配合算幾不等式（或直接用柯西不等式）：
+      由倒數公式，$\log_x 2 + \log_y 2 = \dfrac{1}{u} + \dfrac{1}{v}$。利用「乘以 $\dfrac{u+v}{4} = 1$」配合二元算幾不等式：
       $$\dfrac{1}{u} + \dfrac{1}{v} = \dfrac{1}{4}(u + v)\left(\dfrac{1}{u} + \dfrac{1}{v}\right) = \dfrac{1}{4}\left(2 + \dfrac{v}{u} + \dfrac{u}{v}\right) \ge \dfrac{1}{4}\left(2 + 2\sqrt{\dfrac{v}{u} \cdot \dfrac{u}{v}}\right) = \dfrac{4}{4} = 1$$
       等號成立於 $\dfrac{v}{u} = \dfrac{u}{v} \implies u = v = 2$，此時 $\log_2 x = \log_2 y = 2 \implies x = y = 4$。<br>
       故最小值為 <strong>$1$</strong>，發生於 <strong>$x = 4,\ y = 4$</strong>。
     </p>
-    <p>(2) 因為 $a, b, c \gt  1$，所以 $\log_a b \gt  0$、$2\log_b c \gt  0$、$4\log_c a \gt  0$。由三元算幾不等式：
-      $$\dfrac{\log_a b + 2\log_b c + 4\log_c a}{3} \ge \sqrt[3]{(\log_a b)(2\log_b c)(4\log_c a)} = \sqrt[3]{8 \cdot (\log_a b \cdot \log_b c \cdot \log_c a)}$$
-      由連鎖律知 $\log_a b \cdot \log_b c \cdot \log_c a = \log_a a = 1$，故
-      $$\log_a b + 2\log_b c + 4\log_c a \ge 3\sqrt[3]{8 \cdot 1} = 3 \times 2 = 6$$
-      檢驗等號成立條件：三項必須相等且和為 $6$，故每一項皆等於 $2$：
-      $$\log_a b = 2 \implies b = a^2; \qquad 2\log_b c = 2 \implies \log_b c = 1 \implies c = b = a^2$$
-      回代驗算第三項：$4\log_c a = 4\log_{a^2} a = 4 \cdot \dfrac{1}{2} = 2$，完全吻合！<br>
-      故最小值為 <strong>$6$</strong>，等號成立條件為 <strong>$b = c = a^2$（$a \gt  1$）</strong>。
-    </p>
+    <p>(2) 因為 $a, b \gt  1$，所以 $p = \log_a b \gt  0$，且由倒數關係 $\log_b a = \dfrac{1}{p}$。於是
+      $$\log_a b + 4\log_b a = p + \dfrac{4}{p} \ge 2\sqrt{p \cdot \dfrac{4}{p}} = 4$$
+      等號成立於 $p = \dfrac{4}{p}$，即 $p = 2$，也就是 $\log_a b = 2$，$b = a^2$。驗算：$b = a^2$ 時 $\log_a b + 4\log_b a = 2 + 4 \cdot \dfrac{1}{2} = 4$，符合。<br>
+      故最小值為 <strong>$4$</strong>，等號成立條件為 <strong>$b = a^2$</strong>。</p>
   </div></details>
 </div>
 
 <!-- ===================== 八 ===================== -->
 <h2>八、常見錯誤總整理</h2>
 <div class="box warn">
-  <span class="label">⚠️ 七大高頻失分陷阱（考前必看！）</span>
+  <span class="label">⚠️ 七個容易失分的陷阱（務必檢查！）</span>
   <ol>
     <li><strong>誤把對數當成乘法分配律：以為 $\log_a(M + N) = \log_a M + \log_a N$ 或 $\log_a(MN) = (\log_a M)(\log_a N)$</strong><br>
       <em>錯在哪：</em>反例一目了然：$\log_2(2 + 2) = \log_2 4 = 2$，而 $\log_2 2 + \log_2 2 = 2$ 只是巧合；換成 $\log_2(4 + 4) = 3 \ne 2 + 2 = 4$！<br>
@@ -1948,7 +1960,7 @@ $$\log_2 (8 \times 16) = \log_2 128 = 7 = 3 + 4 = \log_2 8 + \log_2 16$$
 <p>本課的題目看似很多，但大多可以歸到下面十二種題型。每一型都列出「判斷線索」（看到什麼就知道是這一型）、「解題步驟」與「對應例題」。遇到新題目時，先對照判斷線索，再套用步驟。</p>
 
 <div class="box tip">
-  <span class="label">📚 常考題型一覽</span>
+  <span class="label">📚 常見題型一覽</span>
   <ol>
     <li><strong>指對數互化、求對數值</strong>
       <br><em>判斷線索：</em>題目出現 $\log_a b$ 的數值，或要求把指數式改寫成對數式。

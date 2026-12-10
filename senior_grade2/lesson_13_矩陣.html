@@ -39,6 +39,7 @@
     <li><strong>指數律</strong>（第 5 課〈指數與指數函數〉）：$a^m\cdot a^n=a^{m+n}$、$(a^m)^n=a^{mn}$，用來化簡矩陣的冪。</li>
     <li><strong>向量的坐標表示與內積</strong>（第 7、8 課）：$\vec a=(a_1,a_2)$、$\vec a\cdot\vec b=a_1b_1+a_2b_2$；兩向量張成的平行四邊形面積為 $|a_1b_2-a_2b_1|$。矩陣乘法的「一列乘一行」本質上就是一次內積。</li>
     <li><strong>空間中的平面與直線</strong>（第 11 課〈空間中的平面與直線〉）：三元一次聯立方程組對應三個平面的相交情形（唯一點、交線、重合或無共同交點）。</li>
+    <li><strong>機率</strong>：一個事件的機率是介於 $0$ 與 $1$ 之間的數（$0$ 表示不可能，$1$ 表示必然發生）；一組彼此互斥且涵蓋所有可能結果的機率，總和為 $1$。第八節的轉移矩陣會用到這個概念。</li>
   </ul>
 </div>
 
@@ -52,7 +53,7 @@
     <li><strong>幾何變換的規則</strong>：把平面上的點 $(x,y)$ 旋轉、伸縮、推移、鏡射成新點 $(x',y')$，都可以用一個 $2\times2$ 矩陣表示；矩陣乘法就代表「先做一個變換、再做另一個變換」。</li>
     <li><strong>狀態演變的引擎</strong>：城市人口遷移、品牌市占率變化、天氣轉變，都能寫成「轉移矩陣」，連乘幾次就能預測未來趨勢與長期穩定狀態。</li>
   </ul>
-  <p>這一課會循序漸進完成整個矩陣的核心體系：從表示法與加減乘法出發，進到高斯消去法、二階行列式與反矩陣、平面線性變換，最後以轉移矩陣壓軸。矩陣是高中代數、幾何與機率的「交會點」：它把方程式、向量、圖形變換與機率轉移全部用同一套語言串起來。</p>
+  <p>這一課會循序漸進完成整個矩陣的核心體系：從表示法與加減乘法出發，進到高斯消去法、二階行列式與反矩陣、平面線性變換，最後是轉移矩陣。矩陣是高中代數、幾何與機率的「交會點」：它把方程式、向量、圖形變換與機率轉移全部用同一套語言串起來。</p>
 </div>
 
 <!-- ===================== 一 ===================== -->
@@ -657,7 +658,7 @@ $$p=\begin{pmatrix}100\\50\\80\end{pmatrix}.$$
 
 <!-- ===================== 五 ===================== -->
 <h2>五、高斯消去法與矩陣的列運算</h2>
-<p>在第一節例題 3，我們把三元一次聯立方程組抄成<strong>增廣矩陣</strong>，拿掉了重複書寫的 $x,y,z$。而在第 11 課〈空間中的平面與直線〉中，我們看過三個平面的交集情形（唯一交點、交於一直線、重合或無共同交點）正好對應方程組的「唯一解、無限多組解、無解」。當未知數一多，國中隨興使用的加減消去法很容易繞圈子、甚至漏掉條件。德國數學家高斯整理出一套有步驟、絕不繞路的標準流程——<strong>高斯消去法</strong>，核心工具就是對增廣矩陣做<strong>基本列運算</strong>。</p>
+<p>在第一節例題 3，我們把三元一次聯立方程組抄成<strong>增廣矩陣</strong>，拿掉了重複書寫的 $x,y,z$。而在第 11 課〈空間中的平面與直線〉中，我們看過三個平面的交集情形（唯一交點、交於一直線、重合或無共同交點）正好對應方程組的「唯一解、無限多組解、無解」。當未知數一多，國中隨興使用的加減消去法很容易繞圈子、甚至漏掉條件。有一套有步驟、絕不繞路的標準流程——<strong>高斯消去法</strong>，核心工具就是對增廣矩陣做<strong>基本列運算</strong>。</p>
 
 <div class="box def">
   <span class="label">定義　矩陣的三種基本列運算與簡化列梯形矩陣</span>
@@ -712,6 +713,25 @@ $$p=\begin{pmatrix}100\\50\\80\end{pmatrix}.$$
     \longrightarrow\left(\begin{array}{ccc|c}1&0&0&2\\0&1&0&1\\0&0&1&1\end{array}\right).$$
     故方程組有唯一解 $(x,y,z)=(2,1,1)$。<br>
     <strong>驗算：</strong>代入原三式：$2+2-1=3$、$4+3+1=8$、$-2+1+2=1$，三式皆成立。✔
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 16-1（首項為 $0$：先換列，再消去）</span>
+  解聯立方程組 $\begin{cases}0x+2y+z=7\\ x+y+2z=9\\ 3x+y-z=2.\end{cases}$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>增廣矩陣的左上角 $a_{11}=0$，不能當主元。若直接用它來消去第 $1$ 行下方的 $3$，需要乘上 $\dfrac{3}{0}$，無意義。所以先從下面找一列「第 $1$ 行不是 $0$」的列，與第 $1$ 列互換（基本列運算的第一種），再照常消去。
+    $$\left(\begin{array}{ccc|c}0&2&1&7\\1&1&2&9\\3&1&-1&2\end{array}\right)$$
+    <strong>步驟 1（換列）：</strong>作 $R_1\leftrightarrow R_2$，左上角變成 $1$：
+    $$\longrightarrow\left(\begin{array}{ccc|c}1&1&2&9\\0&2&1&7\\3&1&-1&2\end{array}\right).$$
+    <strong>步驟 2（消第 $1$ 行）：</strong>作 $R_3-3R_1\to R_3$，第 $3$ 列變成 $(0,\,-2,\,-7\mid -25)$：
+    $$\longrightarrow\left(\begin{array}{ccc|c}1&1&2&9\\0&2&1&7\\0&-2&-7&-25\end{array}\right).$$
+    <strong>步驟 3（消第 $2$ 行）：</strong>第 $2$ 列的主元是 $2$，作 $R_3+R_2\to R_3$，第 $3$ 列變成 $(0,\,0,\,-6\mid -18)$：
+    $$\longrightarrow\left(\begin{array}{ccc|c}1&1&2&9\\0&2&1&7\\0&0&-6&-18\end{array}\right).$$
+    <strong>步驟 4（化主元為 $1$）：</strong>作 $-\dfrac16R_3\to R_3$，得第 $3$ 列為 $(0,0,1\mid 3)$。
+    回代：$z=3$；由 $2y+z=7$ 得 $y=2$；由 $x+y+2z=9$ 得 $x=1$。故唯一解為 $(x,y,z)=(1,2,3)$。<br>
+    <strong>驗算：</strong>$0(1)+2(2)+3=7$ ✔、$1+2+2(3)=9$ ✔、$3(1)+2-3=2$ ✔。<br>
+    <strong>注意：</strong>若某一行在目前所有未處理的列中全部為 $0$，就跳過這一行，改對下一行做同樣的處理。
   </div></details>
 </div>
 
@@ -856,6 +876,23 @@ $$AX=B,\qquad\text{例如}\quad\begin{pmatrix}2&3\\1&2\end{pmatrix}\begin{pmatri
 </div>
 
 <div class="box ex">
+  <span class="label">例題 19-1（係數行列式為 $0$：無解或無限多組解）</span>
+  下列兩組二元一次方程組的係數行列式都是 $0$，請用高斯消去法判斷其解的情形：<br>
+  (1) $\begin{cases}x+2y=1\\ 2x+4y=5\end{cases}$　　(2) $\begin{cases}x+2y=4\\ 2x+4y=8\end{cases}$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>係數矩陣 $A=\begin{pmatrix}1&2\\2&4\end{pmatrix}$ 的行列式 $\det(A)=4-4=0$，所以 $A$ 沒有反矩陣，不能用「$X=A^{-1}B$」求解。此時方程組不會有唯一解，只可能無解或無限多組解，必須用消去法看增廣矩陣的結果。<br>
+    (1) 增廣矩陣為 $\left(\begin{array}{cc|c}1&2&1\\2&4&5\end{array}\right)$，作 $R_2-2R_1\to R_2$：
+    $$\longrightarrow\left(\begin{array}{cc|c}1&2&1\\0&0&3\end{array}\right).$$
+    第 $2$ 列代表 $0x+0y=3$，這是矛盾式，故方程組<strong>無解</strong>。（幾何上，兩直線平行但不重合。）<br>
+    (2) 增廣矩陣為 $\left(\begin{array}{cc|c}1&2&4\\2&4&8\end{array}\right)$，作 $R_2-2R_1\to R_2$：
+    $$\longrightarrow\left(\begin{array}{cc|c}1&2&4\\0&0&0\end{array}\right).$$
+    沒有矛盾列，且第 $2$ 列全為 $0$，$y$ 沒有主元，是自由變數。令 $y=t$（$t\in\mathbb{R}$），由第 $1$ 列得 $x=4-2t$，故解為 $(x,y)=(4-2t,\ t)$，有<strong>無限多組解</strong>。（幾何上，兩方程式代表同一條直線。）<br>
+    <strong>驗算：</strong>(2) 取 $t=1$，得 $(x,y)=(2,1)$：$2+2(1)=4$ ✔、$2(2)+4(1)=8$ ✔。<br>
+    <strong>結論：</strong>係數行列式為 $0$ 時，方程組只可能無解或無限多組解，兩種情形都要靠消去法判斷，不能只看行列式就下結論。
+  </div></details>
+</div>
+
+<div class="box ex">
   <span class="label">例題 20（用反矩陣解聯立方程組與區分左右乘）</span>
   設 $A=\begin{pmatrix}2&3\\1&2\end{pmatrix}$。<br>
   (1) 利用反矩陣解聯立方程組 $\begin{cases}2x+3y=7\\ x+2y=4.\end{cases}$<br>
@@ -915,7 +952,7 @@ $$AX=B,\qquad\text{例如}\quad\begin{pmatrix}2&3\\1&2\end{pmatrix}\begin{pmatri
 
 <div class="box ext">
   <span class="label">🔭 延伸二：克拉瑪公式與高斯–若當消去法求三階反矩陣</span>
-  <p><strong>一、克拉瑪公式（Cramer's Rule，舊課綱核心公式）：</strong>由二階反矩陣解方程組 $\begin{cases}ax+by=e\\ cx+dy=f\end{cases}$，若 $\Delta=\begin{vmatrix}a&b\\c&d\end{vmatrix}\ne 0$，則
+  <p><strong>一、克拉瑪公式（Cramer's Rule）：</strong>由二階反矩陣解方程組 $\begin{cases}ax+by=e\\ cx+dy=f\end{cases}$，若 $\Delta=\begin{vmatrix}a&b\\c&d\end{vmatrix}\ne 0$，則
   $$\begin{pmatrix}x\\y\end{pmatrix}=\frac{1}{\Delta}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\begin{pmatrix}e\\f\end{pmatrix}
   =\frac{1}{\Delta}\begin{pmatrix}ed-bf\\ af-ec\end{pmatrix}
   \Longrightarrow x=\frac{\Delta_x}{\Delta},\quad y=\frac{\Delta_y}{\Delta},$$
@@ -954,6 +991,7 @@ $$AX=B,\qquad\text{例如}\quad\begin{pmatrix}2&3\\1&2\end{pmatrix}\begin{pmatri
   $$\begin{pmatrix}x'\\y'\end{pmatrix}=\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}ax+by\\ cx+dy\end{pmatrix}.$$
   我們稱 $T$ 為由 $A$ 所決定的<strong>線性變換</strong>（又稱一次變換），$A$ 稱為 $T$ 的<strong>變換矩陣</strong>。
   <ul>
+    <li><strong>用語：推移與平移</strong>：本講義的「推移」（又稱剪切）是指固定某一條座標軸上的點不動，其他點則沿該軸方向移動，移動距離與它離開該軸的距離成正比。例如水平推移 $x'=x+ky,\ y'=y$ 固定 $x$ 軸上的點。「平移」則是整個平面整體搬移（$P\mapsto P+\vec v$，$\vec v\ne\vec 0$），它不過原點，因此不是線性變換。</li>
     <li><strong>基本幾何特性</strong>：線性變換一定把原點 $(0,0)$ 映到原點 $(0,0)$（因此平移不屬於線性變換）；且滿足保持線性組合 $A(\vec u+\vec v)=A\vec u+A\vec v$、$A(k\vec u)=k(A\vec u)$。</li>
     <li><strong>抓出矩陣的萬用秘訣（基底法）</strong>：代入標準單位向量 $\vec e_1=\begin{pmatrix}1\\0\end{pmatrix}$ 與 $\vec e_2=\begin{pmatrix}0\\1\end{pmatrix}$，得
     $$A\begin{pmatrix}1\\0\end{pmatrix}=\begin{pmatrix}a\\c\end{pmatrix},\qquad A\begin{pmatrix}0\\1\end{pmatrix}=\begin{pmatrix}b\\d\end{pmatrix}.$$
@@ -1272,6 +1310,17 @@ $$AX=B,\qquad\text{例如}\quad\begin{pmatrix}2&3\\1&2\end{pmatrix}\begin{pmatri
   </ul>
 </div>
 
+<div class="box warn">
+  <span class="label">注意　參數 $p,q$ 取到邊界值（$0\le p,q\le 1$）時</span>
+  上面的收斂與穩定狀態公式假設 $0\lt p\lt 1$、$0\lt q\lt 1$。若允許邊界值，轉移矩陣 $A=\begin{pmatrix}1-p&q\\p&1-q\end{pmatrix}$ 的每一行和仍為 $1$，仍是轉移矩陣，但情形會不同：
+  <ul>
+    <li><strong>$p=q=0$</strong>：$A=I_2$，沒有任何人轉換平台，$X_n=X_0$ 對所有 $n$ 都成立。此時 $p+q=0$，公式 $\dfrac{q}{p+q}$ 的分母為 $0$，無意義；而且每一個狀態分布都是穩定狀態，穩定狀態不唯一。</li>
+    <li><strong>$p=q=1$</strong>：$A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$，每期全部互換。取 $X_0=\begin{pmatrix}1\\0\end{pmatrix}$ 時，$X_1=\begin{pmatrix}0\\1\end{pmatrix}$、$X_2=\begin{pmatrix}1\\0\end{pmatrix}$，兩期一循環，不會收斂。此時 $1-p-q=-1$，不滿足 $|1-p-q|\lt 1$，所以前面「$(1-p-q)^n\to 0$」的論證失效。穩定狀態 $\left(\tfrac12,\tfrac12\right)$ 仍滿足 $AX=X$，但只有從這個分布出發才會一直停在那裡。</li>
+    <li><strong>恰有一個邊界值</strong>（例如 $p=0$、$0\lt q\le 1$）：$|1-p-q|=|1-q|\lt 1$ 仍成立，仍收斂，且 $x^*=\dfrac{q}{q}=1$，穩定狀態為 $\begin{pmatrix}1\\0\end{pmatrix}$。例如 $p=0$、$q=1$：$A=\begin{pmatrix}1&1\\0&0\end{pmatrix}$，任何 $X_0$ 只要一次轉移就變成 $\begin{pmatrix}1\\0\end{pmatrix}$。對稱地，$p=1$、$q=0$ 時一次轉移就到達 $\begin{pmatrix}0\\1\end{pmatrix}$。</li>
+  </ul>
+  <p><strong>結論：</strong>使用公式前要檢查 $0\lt p+q\lt 2$。（因為 $|1-p-q|\lt 1$ 等價於 $0\lt p+q\lt 2$；$p+q=0$ 時分母為 $0$，$p+q=2$ 時即 $p=q=1$，不收斂。）</p>
+</div>
+
 <div class="box why">
   <span class="label">為什麼「每行總和是 $1$」才能守恆總比例？為什麼最後一定收斂、且跟一開始無關？</span>
   <p><strong>一、為什麼是「行和 $=1$」而不是「列和 $=1$」？</strong>因為我們把狀態寫成行向量 $X_0=\begin{pmatrix}x_0\\y_0\end{pmatrix}$（$x_0+y_0=1$），乘上 $A=\begin{pmatrix}1-p&q\\p&1-q\end{pmatrix}$ 得到
@@ -1363,7 +1412,7 @@ $$AX=B,\qquad\text{例如}\quad\begin{pmatrix}2&3\\1&2\end{pmatrix}\begin{pmatri
     $$A^{10}=pA+qI=29524\begin{pmatrix}2&1\\1&2\end{pmatrix}-29523\begin{pmatrix}1&0\\0&1\end{pmatrix}
     =\begin{pmatrix}59048-29523 & 29524\\ 29524 & 59048-29523\end{pmatrix}
     =\begin{pmatrix}29525&29524\\29524&29525\end{pmatrix}.$$
-    原本要乘十次的矩陣乘法，三行就秒殺！這也是競賽與大學線性代數裡「特徵值與多項式降次」的入門絕技。
+    原本要乘十次的矩陣乘法，三行就解決了！這個想法可以進一步發展成「特徵值」。
   </div></details>
 </div>
 

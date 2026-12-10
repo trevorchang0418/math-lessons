@@ -36,7 +36,7 @@
   <ul>
     <li><strong>整數與因數、倍數</strong>（國中）：$a$ 是 $b$ 的倍數，表示 $a$ 可以被 $b$ 整除；例如 $12$ 是 $3$ 的倍數，也是 $4$ 的倍數。本課的排容範例會大量用到「是幾的倍數的個數」。</li>
     <li><strong>分數與乘方</strong>（國中）：$2^3=8$，$2^0=1$。本課會用 $2^n$ 計算子集個數。</li>
-    <li><strong>數線與區間的概念</strong>（國中到本課第 2 課）：能讀懂「$x\gt 3$」代表數線上 $3$ 右邊的所有數。</li>
+    <li><strong>數線與區間的概念</strong>（國中到本課第 2 課）：能讀懂「$x\gt 3$」代表數線上 $3$ 右邊的所有數。區間是數線上連續的一段數，例如 $[1,3)$ 表示滿足 $1\le x\lt 3$ 的所有實數 $x$：包含 $1$，不包含 $3$。</li>
     <li><strong>數學式的寫法</strong>：會看懂 $=$、$\lt$、$\gt$、$\le$、$\ge$ 的意思。</li>
   </ul>
 </div>
@@ -730,6 +730,29 @@
   表中原命題與逆否命題那兩欄完全相同。同理，逆命題 $q\Rightarrow p$ 與否命題 $\sim p\Rightarrow\sim q$ 也是互為逆否，因此等價。這一點非常實用：<strong>要證明「若 $p$ 則 $q$」，有時證明它的逆否命題比較容易。</strong>
 </div>
 
+<div class="box why">
+  <span class="label">為什麼「若 $p$ 則 $q$」的否定是「$p$ 且非 $q$」？</span>
+  由上面的真值表可知，「若 $p$ 則 $q$」只在 $p$ 為真而 $q$ 為假時不成立。所以它的否定就是「$p$ 為真<strong>且</strong> $q$ 為假」。用符號寫成 $\sim(p\Rightarrow q)\equiv p\land\sim q$。
+  <table>
+    <tr><th>$p$</th><th>$q$</th><th>$p\Rightarrow q$</th><th>$\sim(p\Rightarrow q)$</th><th>$p\land\sim q$</th></tr>
+    <tr><td>$T$</td><td>$T$</td><td>$T$</td><td>$F$</td><td>$F$</td></tr>
+    <tr><td>$T$</td><td>$F$</td><td>$F$</td><td>$T$</td><td>$T$</td></tr>
+    <tr><td>$F$</td><td>$T$</td><td>$T$</td><td>$F$</td><td>$F$</td></tr>
+    <tr><td>$F$</td><td>$F$</td><td>$T$</td><td>$F$</td><td>$F$</td></tr>
+  </table>
+  表中第 4、5 欄完全相同，所以 $\sim(p\Rightarrow q)\equiv p\land\sim q$。<br>
+  <strong>例：</strong>原命題「若 $x$ 是 6 的倍數，則 $x$ 是 4 的倍數」為假（取 $x=6$：$6$ 是 6 的倍數，但不是 4 的倍數）。它的否定是「$x$ 是 6 的倍數，<strong>且</strong> $x$ 不是 4 的倍數」，取 $x=6$ 即符合，所以此否定為<strong>真</strong>。<br>
+  <strong>注意：</strong>否定不是「若 $\sim p$ 則 $\sim q$」，那是否命題，兩者不同。
+</div>
+
+<div class="box why">
+  <span class="label">為什麼前提為假時，整句「若 $p$ 則 $q$」為真？</span>
+  「若 $p$ 則 $q$」可以看成一個承諾：「如果 $p$ 發生，$q$ 就要跟著發生」。只有當 $p$ 發生而 $q$ 沒有發生時，承諾才被打破，句子才為假。若 $p$ 根本沒有發生，承諾就沒有被違反，所以句子為真。<br>
+  白話例子：「若我中樂透，我就請全班吃飯」。如果我沒有中樂透，就沒有違背這句話，不能因此說它是假的。<br>
+  數學例：「若 $x^2\lt 0$，則 $x=5$」。對任意實數 $x$，$x^2\ge 0$ 都成立，所以前提 $x^2\lt 0$ 永遠不成立，整句為<strong>真</strong>（與前面「空真」是同一個道理）。<br>
+  <strong>注意：</strong>這只表示這句承諾沒有被打破，並不表示結論 $x=5$ 是真的。
+</div>
+
 <div class="box ex">
   <span class="label">例題 27（基本：寫出四種命題）</span>
   以「若 $x$ 是 4 的倍數，則 $x$ 是偶數」為原命題，寫出它的逆命題、否命題、逆否命題，並判斷各自的真假。
@@ -790,7 +813,7 @@
     <strong>理由：</strong>若 $x=6k$，則 $x=3(2k)$，一定是 3 的倍數，所以 $p\Rightarrow q$ 成立。<br>
     反過來，$q\Rightarrow p$ 不成立。例如 $x=3$ 是 3 的倍數，但不是 6 的倍數。<br>
     <strong>結論：</strong>$p$ 是 $q$ 的充分條件（「是 6 的倍數」足以保證「是 3 的倍數」）；$q$ 是 $p$ 的必要條件（「是 6 的倍數」必須先是 3 的倍數）。$p$ 不是 $q$ 的必要條件，$q$ 也不是 $p$ 的充分條件。<br>
-    <strong>檢查：</strong>$P$ 有 $\{6,12,\dots\}$ 這種子集的性質，$Q$ 比 $P$ 大，符合「小充分、大必要」。
+    <strong>檢查：</strong>取 $x=9$：$9$ 是 3 的倍數（$q$ 成立），但 $9$ 不是 6 的倍數（$p$ 不成立），正好說明 $q\Rightarrow p$ 不成立。$Q$ 比 $P$ 大，符合「小充分、大必要」。
   </div></details>
 </div>
 
@@ -907,7 +930,7 @@
   <details><summary>看詳解</summary><div>
     <strong>想法：</strong>原命題是「$\forall x$（$x$ 是偶數 $\Rightarrow$ $x$ 是 2 的倍數）」。它的否定是「$\exists x$，$x$ 是偶數且 $x$ 不是 2 的倍數」。<br>
     (甲) <strong>錯</strong>。只把「是」改成「不是」，全稱量詞沒有改，變成另一個全稱命題，它其實是假的（$2$ 是偶數，也是 2 的倍數）。<br>
-    (乙) <strong>對</strong>。全稱改存在，性質否定，符合定理。實際上此命題為假，因為偶數都是 2 的倍數。<br>
+    (乙) <strong>這個否定命題的寫法正確</strong>：全稱改存在，性質否定，符合定理。但要分開看：(乙) 這句話<strong>本身是假的</strong>，因為所有偶數都是 2 的倍數，找不到不是 2 的倍數的偶數。<br>
     (丙) <strong>錯</strong>。這是另一個命題（它說的是奇數），與原命題的否定無關。<br>
     <strong>檢查：</strong>用直覺驗證：要推翻「所有偶數都是 2 的倍數」，只需找一個偶數不是 2 的倍數，這正是 (乙) 的意思。
   </div></details>
@@ -919,7 +942,7 @@
     <li><strong>否定只改了性質，沒改量詞：</strong>把「所有偶數都是 2 的倍數」改成「所有偶數都不是 2 的倍數」，量詞仍是「所有」，這不是否定。</li>
     <li><strong>用「一個例子成立」來證明「所有」：</strong>例如看到 $4$ 是偶數就宣稱「所有數都是偶數」，這是錯的。證明「所有」要對每個元素都成立，推翻它則只需一個反例。</li>
     <li><strong>忘了「存在」的否定要檢查每一個：</strong>要證明「不存在 $x$ 使 $p(x)$」，就要說明對所有 $x$，$p(x)$ 都不成立。</li>
-    <li><strong>空集合的陷阱：</strong>「對所有 $x\in\varnothing$，$p(x)$ 成立」是真的，但它沒有實際意義，考試時不要因此誤判其他題目。</li>
+    <li><strong>空集合的陷阱：</strong>「對所有 $x\in\varnothing$，$p(x)$ 成立」是真的，但它沒有實際意義，不要因此誤判其他題目。</li>
   </ul>
 </div>
 

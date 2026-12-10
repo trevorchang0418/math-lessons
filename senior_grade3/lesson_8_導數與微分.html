@@ -27,7 +27,7 @@
     <li>熟練常數、冪次（含負整數與分數次冪）、常數倍與和差的微分公式，快速求多項式與常見代數函數的導函數。</li>
     <li>理解並熟練運用乘積律、商律與連鎖律，能處理複合函數的微分與化簡。</li>
     <li>認識高階導數的記號與意義（特別是二階導數對應加速度與斜率變化率），並能找出規律與應用於直線運動問題。</li>
-    <li>透過延伸單元認識多項式重根判別、隱函數微分與超越函數微分，建立銜接大學微積分的完整視野。</li>
+    <li>透過延伸單元認識多項式重根判別、隱函數微分與超越函數微分，建立更完整的視野。</li>
   </ul>
 </div>
 
@@ -45,7 +45,7 @@
 <div class="box tip">
   <span class="label">💡 這一課在學什麼、為什麼要學</span>
   <p>在上一課〈函數的極限〉開頭，我們遇過一個懸而未決的核心問題：物體自由落下時，「某一瞬間」的速度到底怎麼算？從幾何角度來看，其實是同一個問題：對一條彎曲的曲線 $y=f(x)$，要怎麼求出圖形上某一點的<strong>切線斜率</strong>？</p>
-  <p>直線的斜率處處一樣，但曲線每一點的傾斜程度都在變。微積分之父牛頓（研究物體運動）與萊布尼茲（研究幾何切線）幾乎同時發現：只要把兩點之間的「平均變化率」（割線斜率）取極限，讓兩點無限靠近，就能精準抓出那一點的「瞬時變化率」（切線斜率）——這就是本課的主角：<strong>導數（Derivative）</strong>，而求導數的過程稱為<strong>微分（Differentiation）</strong>。</p>
+  <p>直線的斜率處處一樣，但曲線每一點的傾斜程度都在變。只要把兩點之間的「平均變化率」（割線斜率）取極限，讓兩點無限靠近，就能精準抓出那一點的「瞬時變化率」（切線斜率）——這就是本課的主角：<strong>導數（Derivative）</strong>，而求導數的過程稱為<strong>微分（Differentiation）</strong>。</p>
   <p>這一課是整個微分學的引擎室：我們會先從極限定義建立最紮實的概念，再一路推導出各種威力強大的微分公式（冪次法則、乘積律、商律、連鎖律）與高階導數。練熟這些工具之後，下一課〈微分的應用〉就能用導數畫出複雜函數的圖形、找極大極小值，並解決各種生活與科學中的最佳化問題！</p>
 </div>
 
@@ -123,7 +123,7 @@ $$v(2)=\lim_{h\to 0}\frac{s(2+h)-s(2)}{h}=\lim_{h\to 0}(19.6+4.9h)=19.6\ \text{�
 
 <div class="box def">
   <span class="label">定義　函數在 $x=a$ 處的導數（Derivative）</span>
-  <p>設函數 $f$ 在 $a$ 的某個開區間內有定義。稱差商 $\dfrac{f(a+h)-f(a)}{h}$ 在 $h\to 0$ 時的極限為 $f$ 在 $x=a$ 處的<strong>導數</strong>，記作 $f'(a)$（讀作「$f$ prime of $a$」）：</p>
+  <p>設函數 $f$ 在 $a$ 的某個開區間內有定義。我們把 $\dfrac{f(a+h)-f(a)}{h}$ 稱為<strong>差商</strong>：分子是函數值的改變量 $f(a+h)-f(a)$，分母是自變數的改變量 $h$，所以差商就是「平均變化率」，幾何上正是割線斜率。稱差商在 $h\to 0$ 時的極限為 $f$ 在 $x=a$ 處的<strong>導數</strong>，記作 $f'(a)$（讀作「$f$ prime of $a$」）：</p>
   $$f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}=\lim_{x\to a}\frac{f(x)-f(a)}{x-a},$$
   <p>只要此極限存在（為有限實數），我們就稱 $f$ 在 $x=a$ 處<strong>可微（differentiable）</strong>；若極限不存在，則稱 $f$ 在 $x=a$ 處<strong>不可微</strong>。</p>
   <ul>
@@ -220,6 +220,25 @@ $$v(2)=\lim_{h\to 0}\frac{s(2+h)-s(2)}{h}=\lim_{h\to 0}(19.6+4.9h)=19.6\ \text{�
     &=f'(2)-f'(2)\cdot(-2)=3f'(2)=3\times 5=15.
     \end{aligned}$$
     <strong>口訣檢查：</strong>已知 $f$ 在 $a$ 可微時，$\displaystyle\lim_{h\to 0}\frac{f(a+ph)-f(a+qh)}{h}=(p-q)f'(a)$。這裡 $p=1,\ q=-2$，所以 $(1-(-2))\cdot 5=15$，完全正確！
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3-1（進階：過曲線外一點的切線）</span>
+  求過點 $P(1,-3)$ 且與拋物線 $y=x^2$ 相切的直線方程式。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>點 $P(1,-3)$ 不在拋物線上（因為 $1^2=1\ne -3$），所以 $P$ 不是切點，而是拋物線外的一點。切線要同時滿足「過 $P$」與「在切點處斜率等於導數」，兩個條件都含未知的切點，因此先設切點為 $(t,t^2)$，用 $t$ 把切線寫出來，再讓切線過 $P$ 解出 $t$。<br>
+    <strong>步驟 1：設切點，寫出切線</strong><br>
+    設切點為 $(t,\,t^2)$。由導數定義，
+    $$\frac{(t+h)^2-t^2}{h}=\frac{2th+h^2}{h}=2t+h\ \xrightarrow{h\to 0}\ 2t,$$
+    所以切線斜率為 $m=2t$。由點斜式 $y-t^2=2t(x-t)$，整理得切線方程式
+    $$y=2tx-t^2.$$
+    <strong>步驟 2：令切線過 $P(1,-3)$</strong><br>
+    把 $x=1,\ y=-3$ 代入：$-3=2t-t^2$，移項得 $t^2-2t-3=0$，即 $(t-3)(t+1)=0$，所以 $t=3$ 或 $t=-1$。<br>
+    <strong>步驟 3：寫出兩條切線</strong><br>
+    ① $t=3$：切點 $(3,9)$，斜率 $m=6$，切線 $y=6x-9$。<br>
+    ② $t=-1$：切點 $(-1,1)$，斜率 $m=-2$，切線 $y=-2x-1$。<br>
+    <strong>檢查：</strong>兩條直線都過 $P$：$6(1)-9=-3$ ✔，$-2(1)-1=-3$ ✔；切點也在各自直線上：$6(3)-9=9$ ✔，$-2(-1)-1=1$ ✔。
   </div></details>
 </div>
 
@@ -371,9 +390,9 @@ $$\lim_{h\to 0^+}\frac{|0+h|-|0|}{h}=\lim_{h\to 0^+}\frac{h}{h}=1,\qquad \lim_{h
     <li><strong>常數法則</strong>：$\dfrac{d}{dx}(c)=0$。（水平線的斜率處處為 $0$。）</li>
     <li><strong>冪次法則（Power Rule）</strong>：對任意正整數 $n$，
       $$\frac{d}{dx}(x^n)=nx^{n-1}.$$
-      <strong>推廣冪次法則：</strong>事實上，對任意實數 $r$（包含負整數與有理分數，只要兩邊有定義），公式仍然成立：
-      $$\frac{d}{dx}(x^r)=rx^{r-1}.$$
-      特別常用的特例：$(x)'=1$、$\left(\dfrac{1}{x}\right)'=(x^{-1})'=-x^{-2}=-\dfrac{1}{x^2}$、$(\sqrt{x})'=(x^{1/2})'=\dfrac{1}{2}x^{-1/2}=\dfrac{1}{2\sqrt{x}}$。
+      <strong>推廣冪次法則：</strong>本課嚴格證明的是正整數 $n$；負整數的情形於第四節由商律證得；對有理數 $r$（取 $x\gt 0$，使 $x^r$ 有定義），本課直接採用同一公式，其補證見第五節連鎖律之後的說明：
+      $$\frac{d}{dx}(x^r)=rx^{r-1}\qquad(x\gt 0 \text{ 時，對有理數 } r).$$
+      特別常用的特例：$(x)'=1$、$\left(\dfrac{1}{x}\right)'=(x^{-1})'=-x^{-2}=-\dfrac{1}{x^2}$、$(\sqrt{x})'=(x^{1/2})'=\dfrac{1}{2}x^{-1/2}=\dfrac{1}{2\sqrt{x}}\ (x\gt 0)$。
     </li>
     <li><strong>常數倍法則</strong>：$\dfrac{d}{dx}\bigl[c\,f(x)\bigr]=c\,f'(x)$。（常數係數可以直接提出微分外。）</li>
     <li><strong>和差法則</strong>：$\dfrac{d}{dx}\bigl[f(x)\pm g(x)\bigr]=f'(x)\pm g'(x)$。（逐項各自微分再加減。）</li>
@@ -459,6 +478,21 @@ $$\lim_{h\to 0^+}\frac{|0+h|-|0|}{h}=\lim_{h\to 0^+}\frac{h}{h}=1,\qquad \lim_{h
     解聯立方程式 $\begin{cases}a+b=4,\\ 3a+2b=6\end{cases}$：將第一式乘以 $2$ 得 $2a+2b=8$，兩式相減得 $a=-2$，代回得 $b=6$。<br>
     所以 $f(x)=-2x^3+6x^2-2x+1$。<br>
     <strong>驗算：</strong>$f(1)=-2+6-2+1=3$；$f'(x)=-6x^2+12x-2$，$f'(1)=-6+12-2=4$，全部吻合！
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8-1（進階：兩曲線相切求參數）</span>
+  已知拋物線 $y=x^2+a$ 與直線 $y=2x$ 相切，求實數 $a$ 的值，並求切點。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>兩條曲線「相切」，代表它們在某一點 $x=t$ 有<strong>同一個交點</strong>，而且在該點的<strong>切線斜率相同</strong>。因此必須同時滿足兩個條件：① 函數值相等 $f(t)=g(t)$；② 導數相等 $f'(t)=g'(t)$。<br>
+    記 $f(x)=x^2+a$、$g(x)=2x$，設切點橫坐標為 $t$。<br>
+    <strong>步驟 1：導數相等</strong><br>
+    $f'(x)=2x$，$g'(x)=2$。令 $f'(t)=g'(t)$：$2t=2\implies t=1$。<br>
+    <strong>步驟 2：函數值相等</strong><br>
+    令 $f(1)=g(1)$：$1+a=2\implies a=1$。切點為 $(1,2)$。<br>
+    <strong>檢查：</strong>代入 $a=1$，聯立 $x^2+1=2x$ 得 $x^2-2x+1=(x-1)^2=0$，只有重根 $x=1$，表示兩曲線只碰在 $(1,2)$ 一點而不穿過，符合相切。<br>
+    <strong>注意：</strong>一般曲線不能只看交點個數來判斷相切。例如 $y=x^3$ 與 $y=1$ 在實數範圍內只交於 $(1,1)$，但兩者斜率分別為 $3$ 與 $0$，並不相切（曲線是穿過直線，不是貼著它），所以仍要檢查導數條件。
   </div></details>
 </div>
 
@@ -692,6 +726,7 @@ $$y'=18x+6=2(3x+1)\cdot 3.$$
   $$\bigl[f(g(x))\bigr]'=f'\bigl(g(x)\bigr)\cdot g'(x).$$
   <p>用萊布尼茲記號寫起來特別好記：</p>
   $$\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}.$$
+  <p><strong>注意：</strong>上式<strong>形似約分</strong>（$du$ 上下「消掉」），但 $\dfrac{dy}{dx}$、$\dfrac{dy}{du}$、$\dfrac{du}{dx}$ 都是<strong>整體記號</strong>，不是可以拆開約分的普通分數。這個等式成立的理由是連鎖律這個定理（上面已證），不是 $du$ 約掉的結果。</p>
   <p>口訣：<strong>「由外往內剝洋蔥——先微外層（內層原封不動照抄），再乘上內層的導數！」</strong></p>
   <p><strong>最常用的兩個特例（廣義冪次法則）：</strong></p>
   <ul>
@@ -701,14 +736,19 @@ $$y'=18x+6=2(3x+1)\cdot 3.$$
 </div>
 
 <div class="box why">
-  <span class="label">為什麼連鎖律是相乘？順便用它補證「分數次冪公式」！</span>
+  <span class="label">直觀說明　為什麼連鎖律是相乘？（附完整證明，並順便補證有理數冪次）</span>
   <p><strong>1. 連鎖律的推導直觀：</strong>當 $x$ 變動為 $x+h$ 時，令中繼變數的變化量為 $k=g(x+h)-g(x)$。因為 $g$ 可微必連續，當 $h\to 0$ 時必有 $k\to 0$。若在 $h$ 很小時 $k\ne 0$，就可以把差商拆成兩段相乘：</p>
   $$\frac{f(g(x+h))-f(g(x))}{h}=\frac{f(g(x)+k)-f(g(x))}{k}\cdot\frac{g(x+h)-g(x)}{h}.$$
-  <p>取 $h\to 0$（同時 $k\to 0$），前者趨近 $f'(g(x))$、後者趨近 $g'(x)$，相乘即得 $f'(g(x))\cdot g'(x)$！（註：如果 $g$ 在 $x$ 附近不斷震盪使得 $k$ 偶爾等於 $0$，大學微積分會改定義輔助連續函數避開分母為 $0$，結論仍然完全成立。）</p>
+  <p>取 $h\to 0$（同時 $k\to 0$），前者趨近 $f'(g(x))$、後者趨近 $g'(x)$，相乘即得 $f'(g(x))\cdot g'(x)$！</p>
+  <p><strong>注意 $k=0$ 的情形（上面只是直觀說明）：</strong>若 $g(x+h)=g(x)$，也就是 $k=0$，上面第一個差商的分母為 $0$，必須另外處理。完整的做法是：令 $u=g(x)$，定義</p>
+  $$\varphi(k)=\begin{cases}\dfrac{f(u+k)-f(u)}{k}, & k\ne 0,\\[2mm] f'(u), & k=0.\end{cases}$$
+  <p>因為 $f$ 在 $u$ 可微，$\varphi$ 在 $k=0$ 連續；而且對<strong>所有</strong> $k$（含 $k=0$）都有 $f(u+k)-f(u)=\varphi(k)\cdot k$（$k=0$ 時兩邊都是 $0$）。取 $k=g(x+h)-g(x)$，就得到對任意 $h\ne 0$ 皆成立的等式</p>
+  $$\frac{f\bigl(g(x+h)\bigr)-f\bigl(g(x)\bigr)}{h}=\varphi(k)\cdot\frac{g(x+h)-g(x)}{h}.$$
+  <p>$h\to 0$ 時 $k\to 0$（因 $g$ 連續），故 $\varphi(k)\to\varphi(0)=f'(u)$，右邊趨近 $f'(g(x))\cdot g'(x)$，結論不受 $k=0$ 影響。</p>
   <p><strong>2. 補證有理數冪次法則 $(x^{p/q})'=\dfrac{p}{q}x^{p/q-1}$：</strong></p>
   <p>設 $y=x^{p/q}$（$p, q$ 為整數、$q\gt 0$，先假設 $y$ 可微且 $x\gt 0$），兩邊同取 $q$ 次方得 $y^q=x^p$。把左邊看成 $y(x)$ 的 $q$ 次方，兩邊同時對 $x$ 微分（左邊用連鎖律，右邊用整數冪次法則）：</p>
   $$q\,y^{q-1}\cdot\frac{dy}{dx}=p\,x^{p-1}\quad\Longrightarrow\quad \frac{dy}{dx}=\frac{p\,x^{p-1}}{q\,y^{q-1}}=\frac{p\,x^{p-1}}{q\,(x^{p/q})^{q-1}}=\frac{p}{q}x^{(p-1)-(p-p/q)}=\frac{p}{q}x^{\frac{p}{q}-1}.$$
-  <p>這樣一來，正整數、負整數、分數（有理數）的冪次法則就全數打通了！</p>
+  <p>在「$y=x^{p/q}$ 在 $x\gt 0$ 可微」這個假設下，正整數、負整數與有理數的冪次法則就都成立了（可微性本課直接採用，不另證）。</p>
 </div>
 
 <div class="box ex">
@@ -900,7 +940,7 @@ $$y'=18x+6=2(3x+1)\cdot 3.$$
 
 <div class="box ext">
   <span class="label">延伸　超越函數的導數速覽（三角、指數、對數函數）</span>
-  <p>108 課綱高中數甲在微積分單元以多項式、有理與根式函數為主；不過到了大學微積分、物理奧林匹亞或進階競賽，常會對三角函數、自然指數 $e^x$ 與自然對數 $\ln x$（以 $e\approx 2.71828$ 為底的對數）做微分。以下整理最核心的六條公式供超前視野參考（其中三角函數的角度一律採<strong>弳度制</strong>）：</p>
+  <p>本課主要處理多項式、有理與根式函數的微分；三角函數、自然指數 $e^x$ 與自然對數 $\ln x$（以 $e\approx 2.71828$ 為底的對數）的微分在這裡只當延伸。以下整理最核心的六條公式供參考（其中三角函數的角度一律採<strong>弳度制</strong>）：</p>
   <table>
     <tr><th>函數 $f(x)$</th><th>導函數 $f'(x)$</th><th>備註</th></tr>
     <tr><td>$\sin x$</td><td>$\cos x$</td><td>可由 $\lim_{h\to 0}\dfrac{\sin h}{h}=1$ 與和角公式推導</td></tr>
