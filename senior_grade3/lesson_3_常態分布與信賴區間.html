@@ -242,7 +242,7 @@
     <li><strong>中心</strong>：平均數、中位數與眾數都是 $\mu$。</li>
     <li><strong>寬窄</strong>：$\sigma$ 越大，曲線越扁平、越分散；$\sigma$ 越小，曲線越尖瘦。</li>
     <li><strong>拐點</strong>：曲線在 $x=\mu\pm\sigma$ 處由凹轉凸（第 8 課學導數後可以證明）。</li>
-    <li><strong>線性變換</strong>：若 $X\sim N(\mu,\sigma^2)$，$a \ne 0$，則 $aX+b\sim N\!\left(a\mu+b,\ a^2\sigma^2\right)$。此結論的證明見挑戰 17（該題處理 $a\gt0$ 的情形）。</li>
+    <li><strong>線性變換</strong>：若 $X\sim N(\mu,\sigma^2)$，$a \ne 0$，則 $aX+b\sim N\!\left(a\mu+b,\ a^2\sigma^2\right)$。此結論的證明見挑戰 17（含 $a\gt0$ 與 $a\lt0$ 兩種情形）。</li>
   </ol>
 </div>
 
@@ -307,7 +307,7 @@
 
 <div class="box ext">
   <span class="label">延伸　$\sigma$ 如何改變機率</span>
-  <p>下表固定 $\mu=0$，比較三個標準差下 $P(-1 \le X \le 1)$ 的值。</p>
+  <p>下表固定 $\mu=0$，比較三個標準差下 $P(-1 \le X \le 1)$ 的值。（標準化與查表的方法在後面幾節才教，這裡先看結果。）</p>
   <table>
     <tr><th>$\sigma$</th><th>標準化後的 $z$ 範圍</th><th>$P(-1 \le X \le 1)$</th></tr>
     <tr><td>$0.5$</td><td>$-2 \le z \le 2$</td><td>$0.9545$</td></tr>
@@ -315,7 +315,7 @@
     <tr><td>$2$</td><td>$-0.5 \le z \le 0.5$</td><td>$0.3829$</td></tr>
   </table>
   <p>$\sigma$ 越小，同樣寬度的區間在標準化後覆蓋的 $z$ 範圍越大，機率越高。$\mu$ 只改變中心的位置：只要 $\sigma$ 不變，$P(\mu-1 \le X \le \mu+1)$ 對任何 $\mu$ 都與上表相同。</p>
-  <p>高斯（Gauss）在研究測量誤差時大量使用這種鐘形曲線，因此常態分布也常被稱為高斯分布。</p>
+  <p>常態分布也常被稱為高斯分布。</p>
 </div>
 
 <div class="box warn">
@@ -703,7 +703,7 @@
   <span class="label">延伸　比例的常態近似：民調的誤差從哪裡來</span>
   <p>設 $X\sim B(n,p)$，樣本支持率為 $\hat p=\dfrac{X}{n}$。由 $E(X)=np$、$\operatorname{Var}(X)=npq$，可得
   $$E(\hat p)=p,\qquad \sigma_{\hat p}=\sqrt{\frac{pq}{n}}.$$
-  當 $n$ 夠大時，$\hat p$ 近似常態。例如真實支持率 $p=0.5$、抽 $n=1000$ 人時，$\sigma_{\hat p}=\sqrt{\dfrac{0.25}{1000}}\approx0.0158$，$95\%$ 的誤差限約為 $1.96\times0.0158\approx0.031$，就是例題 27 中的 $\pm3.1\%$。例題 27 取 $\sigma=0.5$，等於把 $pq=p(1-p)$ 的最大值 $0.25$ 開根號，因此是保守的估計。</p>
+  當 $n$ 夠大時，$\hat p$ 近似常態。例如真實支持率 $p=0.5$、抽 $n=1000$ 人時，$\sigma_{\hat p}=\sqrt{\dfrac{0.25}{1000}}\approx0.0158$，$95\%$ 的誤差限約為 $1.96\times0.0158\approx0.031$，約為 $\pm3.1\%$（第七節的例題 27 會用到這個數字）。例題 27 取 $\sigma=0.5$，等於把 $pq=p(1-p)$ 的最大值 $0.25$ 開根號，因此是保守的估計。</p>
 </div>
 
 <div class="box ex">
@@ -1178,7 +1178,7 @@
 </ol>
 <p><strong>挑戰題</strong></p>
 <ol class="practice" start="17">
-  <li>設 $X\sim N(\mu,\sigma^2)$，$a \gt 0$，$b$ 為常數。證明 $Y=aX+b$ 的分布函數 $P(Y \le y)=\Phi\!\left(\dfrac{y-(a\mu+b)}{a\sigma}\right)$，因而 $Y\sim N(a\mu+b,\,a^2\sigma^2)$。</li>
+  <li>設 $X\sim N(\mu,\sigma^2)$，$a \ne 0$，$b$ 為常數。證明 $Y=aX+b$ 的分布函數 $P(Y \le y)=\Phi\!\left(\dfrac{y-(a\mu+b)}{|a|\sigma}\right)$，因而 $Y\sim N(a\mu+b,\,a^2\sigma^2)$。（先證 $a\gt0$，再證 $a\lt0$；證 $a\lt0$ 要用到第 18 題的 $\Phi(-z)=1-\Phi(z)$。）</li>
   <li>證明 $\Phi(-z)=1-\Phi(z)$。</li>
   <li>某常態變數 $X$ 滿足 $P(X \ge 70)=0.025$、$P(X \le 50)=0.025$。求 $\mu$ 與 $\sigma$（用 $1.96$ 近似，精確到 $0.01$）。</li>
   <li>若要使信賴區間寬度不變，但信心水準由 $95\%$ 提高到 $99\%$，樣本數 $n$ 應變為原來的幾倍？</li>
@@ -1205,7 +1205,7 @@
   14. 標準誤差 $\dfrac{2.5}{5}=0.5$，$E=2.576\cdot0.5=1.288$，區間為 $(11.11,\ 13.69)$。<br>
   15. $n\ge\left(\dfrac{1.96\cdot1.5}{0.2}\right)^2=216.09$，所以 $n=217$。<br>
   16. 誤差限 $\propto\dfrac1{\sqrt n}$，$n$ 變為 $4$ 倍時，誤差限變為 $\dfrac1{\sqrt4}=\dfrac12$ 倍。<br>
-  17. $P(Y \le y)=P\!\left(X \le \dfrac{y-b}{a}\right)=\Phi\!\left(\dfrac{\frac{y-b}{a}-\mu}{\sigma}\right)=\Phi\!\left(\dfrac{y-(a\mu+b)}{a\sigma}\right)$。這是 $N(a\mu+b,\,a^2\sigma^2)$ 的分布函數形式，因此 $Y\sim N(a\mu+b,\,a^2\sigma^2)$。<br>
+  17. <strong>$a\gt0$：</strong>$P(Y \le y)=P\!\left(X \le \dfrac{y-b}{a}\right)=\Phi\!\left(\dfrac{\frac{y-b}{a}-\mu}{\sigma}\right)=\Phi\!\left(\dfrac{y-(a\mu+b)}{a\sigma}\right)$。<strong>$a\lt0$：</strong>不等號反向，$P(Y \le y)=P\!\left(X \ge \dfrac{y-b}{a}\right)=1-\Phi\!\left(\dfrac{\frac{y-b}{a}-\mu}{\sigma}\right)=1-\Phi\!\left(\dfrac{y-(a\mu+b)}{a\sigma}\right)=\Phi\!\left(-\dfrac{y-(a\mu+b)}{a\sigma}\right)=\Phi\!\left(\dfrac{y-(a\mu+b)}{|a|\sigma}\right)$（因為 $a\lt0$ 時 $-a=|a|$）。兩種情形都是 $N(a\mu+b,\,a^2\sigma^2)$ 的分布函數，因此 $Y\sim N(a\mu+b,\,a^2\sigma^2)$。<br>
   18. 密度函數關於 $0$ 對稱，所以 $P(Z \le -z)=P(Z \ge z)=1-P(Z \le z)=1-\Phi(z)$，即 $\Phi(-z)=1-\Phi(z)$。<br>
   19. 兩尾面積相等，故 $\mu$ 是 $50$ 與 $70$ 的中點，$\mu=60$。$70-60=10=1.96\sigma$，$\sigma=\dfrac{10}{1.96}\approx5.10$。<br>
   20. 寬度 $2z\dfrac{\sigma}{\sqrt n}$ 固定，故 $\dfrac{z}{\sqrt n}$ 固定，$n\propto z^2$。$n$ 變為 $\left(\dfrac{2.576}{1.96}\right)^2\approx1.73$ 倍。<br>

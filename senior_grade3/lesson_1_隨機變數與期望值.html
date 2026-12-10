@@ -36,7 +36,7 @@
     <li><strong>高一「排列與組合」</strong>：$C^n_k=\dfrac{n!}{k!\,(n-k)!}$，用來數樣本點。例如從 $5$ 個人選 $2$ 人，有 $C^5_2=\dfrac{5\cdot4}{2\cdot1}=10$ 種選法。</li>
     <li><strong>高一「機率」</strong>：古典機率 $P(A)=\dfrac{n(A)}{n(S)}$（每個樣本點出現機會相等時）；餘事件 $P(A')=1-P(A)$；互斥事件 $P(A\cup B)=P(A)+P(B)$。</li>
     <li><strong>高一「數據分析」</strong>：一組資料 $x_1,\dots,x_n$ 的算術平均數 $\bar x=\dfrac1n\sum x_i$、標準差 $\sigma=\sqrt{\dfrac1n\sum (x_i-\bar x)^2}=\sqrt{\dfrac1n\sum x_i^2-\bar x^2}$。本課的期望值、標準差正是它們的「機率版本」。</li>
-    <li><strong>高二「條件機率與貝氏定理」</strong>：獨立事件 $P(A\cap B)=P(A)P(B)$。本課第五節會用到「獨立」這個詞，到時會再說明。</li>
+    <li><strong>高二「條件機率與貝氏定理」</strong>：獨立事件 $P(A\cap B)=P(A)P(B)$。本課第四節的延伸與第五節會用到「獨立」；兩個隨機變數獨立的意思，是它們各種取值組合的機率都等於各自機率的乘積，到用的地方會再說明。</li>
     <li><strong>求和公式</strong>（挑戰題 22 會用到）：$\sum_{k=1}^n k=\dfrac{n(n+1)}{2}$，$\sum_{k=1}^n k^2=\dfrac{n(n+1)(2n+1)}{6}$。例如 $n=3$：$1+2+3=6=\dfrac{3\cdot4}{2}$，$1^2+2^2+3^2=14=\dfrac{3\cdot4\cdot7}{6}$。</li>
   </ul>
 </div>
@@ -689,16 +689,16 @@ $$\frac{100}{600}\times 80+\frac{500}{600}\times(-20)=\frac16\times80+\frac56\ti
 </div>
 
 <div class="box ext">
-  <span class="label">延伸　和的期望值與指標變數</span>
+  <span class="label">延伸　和的期望值與指示變數</span>
   對任意兩個隨機變數（同一個試驗上定義），總有
   $$E(X+Y)=E(X)+E(Y),$$
   <strong>不需要獨立</strong>。（這裡的「獨立」是指兩個隨機變數的取值彼此不影響：對任意 $a,b$，$P(X=a,\,Y=b)=P(X=a)\,P(Y=b)$，例如兩顆骰子分別擲。）（證明：樣本點 $s$ 的機率為 $P(s)$，則 $E(X+Y)=\sum_{s}\big(X(s)+Y(s)\big)P(s)=\sum_s X(s)P(s)+\sum_s Y(s)P(s)=E(X)+E(Y)$。）<br>
-  這讓我們可以把複雜的「計數」拆成很多個 $0$／$1$ 的<strong>指標變數</strong>（indicator）：若事件 $A$ 發生令 $I=1$，否則 $I=0$，則 $E(I)=1\cdot P(A)+0\cdot P(A')=P(A)$。
+  這讓我們可以把複雜的「計數」拆成很多個 $0$／$1$ 的<strong>指示變數</strong>（indicator）：若事件 $A$ 發生令 $I=1$，否則 $I=0$，則 $E(I)=1\cdot P(A)+0\cdot P(A')=P(A)$。
   <div class="box ex">
     <span class="label">延伸例題</span>
     $4$ 封信隨機放入 $4$ 個寫好地址的信封（每封一個）。求「放對信封的信數」的期望值。
     <details><summary>看詳解</summary><div>
-      <p><strong>想法：</strong>直接寫分布很麻煩（要算錯排），改用指標變數。</p>
+      <p><strong>想法：</strong>直接寫分布很麻煩（要算錯排），改用指示變數。</p>
       <p>令 $I_k=1$ 表示第 $k$ 封信放對，否則為 $0$（$k=1,2,3,4$）。第 $k$ 封信放進它自己的信封，機率是 $\dfrac14$（$4$ 個信封中選到正確的那一個），所以 $E(I_k)=1\cdot\dfrac14+0=\dfrac14$。</p>
       <p>放對的信數是 $X=I_1+I_2+I_3+I_4$，由和的期望值公式，
       $$E(X)=4\times\frac14=1.$$
@@ -731,7 +731,7 @@ $$\frac{100}{600}\times 80+\frac{500}{600}\times(-20)=\frac16\times80+\frac56\ti
 <!-- ============ 五 ============ -->
 <h2>五、變異數與標準差</h2>
 <p>比較兩個遊戲：遊戲甲的淨收入 $X$ 為 $+1$ 元或 $-1$ 元，各有 $\dfrac12$ 的機率；遊戲乙的淨收入 $Y$ 為 $+1000$ 元或 $-1000$ 元，各有 $\dfrac12$ 的機率。兩者期望值都是 $0$，但乙的風險顯然大得多：每一次的結果都可能與平均差很遠。期望值只告訴我們「中心」在哪裡，還需要一個量描述「離中心有多遠」，這就是<strong>變異數</strong>與<strong>標準差</strong>。</p>
-<p>要描述「離中心多遠」，先要有一個「離開平均的量」。這在統計裡叫做<strong>偏差</strong>（deviation）：某個值 $x$ 與平均數 $\mu$ 的差 $x-\mu$。例如遊戲甲的平均是 $\mu=0$，所以淨收入為 $+1$ 元時偏差是 $+1$，淨收入為 $-1$ 元時偏差是 $-1$。</p>
+<p>要描述「離中心多遠」，先要有一個「離開平均的量」。這在統計裡叫做<strong>偏差</strong>（deviation）：某個值 $x$ 與平均數 $\mu$ 的差 $x-\mu$（高一第 13 課稱為「離均差」，是同一個東西）。例如遊戲甲的平均是 $\mu=0$，所以淨收入為 $+1$ 元時偏差是 $+1$，淨收入為 $-1$ 元時偏差是 $-1$。</p>
 <p>直接把偏差平均起來會失敗。因為 $E(X-\mu)=E(X)-\mu=0$，正偏差與負偏差會互相抵消，平均偏差永遠是 $0$，完全看不出分散程度。所以我們必須先處理掉正負號，最自然的做法就是取<strong>平方</strong>。</p>
 
 <div class="box def">
@@ -908,7 +908,7 @@ $$\frac{100}{600}\times 80+\frac{500}{600}\times(-20)=\frac16\times80+\frac56\ti
   <p>
   $$E(A^2)+2E(AB)+E(B^2)=\operatorname{Var}(X)+2E(AB)+\operatorname{Var}(Y).$$
   <strong>理由</strong>：$E(A^2)=\operatorname{Var}(X)$、$E(B^2)=\operatorname{Var}(Y)$ 正是變異數的定義。</p>
-  <p><strong>步驟 4（證明 $E(AB)=0$）</strong>：$E(AB)=E\big[(X-\mu_X)(Y-\mu_Y)\big]$ 就是共變數 $\mathrm{Cov}(X,Y)$。設 $X$ 取值 $a_i$、$Y$ 取值 $b_j$，由獨立，$P(X=a_i,\,Y=b_j)=P(X=a_i)\,P(Y=b_j)$。因此
+  <p><strong>步驟 4（證明 $E(AB)=0$）</strong>：$E(AB)=E\big[(X-\mu_X)(Y-\mu_Y)\big]$ 就是 $X$ 與 $Y$ 的<strong>共變數</strong>（記為 $\mathrm{Cov}(X,Y)=E\big[(X-\mu_X)(Y-\mu_Y)\big]$；本課只需要知道「獨立時它等於 $0$」，下面就來證明）。設 $X$ 取值 $a_i$、$Y$ 取值 $b_j$，由獨立，$P(X=a_i,\,Y=b_j)=P(X=a_i)\,P(Y=b_j)$。因此
   $$E(AB)=\sum_i\sum_j (a_i-\mu_X)(b_j-\mu_Y)\,P(X=a_i)\,P(Y=b_j)=\Big[\sum_i (a_i-\mu_X)P(X=a_i)\Big]\Big[\sum_j (b_j-\mu_Y)P(Y=b_j)\Big].$$
   <strong>理由</strong>：$i$ 與 $j$ 的每一組配對都恰好出現一次，所以雙重和可以拆成兩個單一和的乘積；$(a_i-\mu_X)$ 只跟 $i$ 有關，$(b_j-\mu_Y)$ 只跟 $j$ 有關。</p>
   <p><strong>步驟 5（兩個方括號都是 $0$）</strong>：第一個方括號是 $\sum_i (a_i-\mu_X)P(X=a_i)=E(X)-\mu_X=0$，第二個同理等於 $E(Y)-\mu_Y=0$。所以 $E(AB)=0\cdot0=0$。</p>
@@ -1267,7 +1267,7 @@ $$\frac{100}{600}\times 80+\frac{500}{600}\times(-20)=\frac16\times80+\frac56\ti
 </ol>
 <p><strong>挑戰題</strong></p>
 <ol class="practice" start="18">
-  <li>（延伸）$5$ 個人把帽子交出後隨機各拿回一頂。求拿回自己帽子的人數之期望值。（提示：用指標變數。）</li>
+  <li>（延伸）$5$ 個人把帽子交出後隨機各拿回一頂。求拿回自己帽子的人數之期望值。（提示：用指示變數。）</li>
   <li>（延伸）不斷擲一顆公正骰子，直到出現 $6$ 點為止，求所擲次數的期望值。（提示：考慮第一次的結果。）</li>
   <li>設 $E(X)=\mu$。證明對任意實數 $t$，$E\big((X-t)^2\big)=\operatorname{Var}(X)+(\mu-t)^2$，並說明 $t$ 為何值時 $E\big((X-t)^2\big)$ 最小。</li>
   <li>設 $X$ 為離散型隨機變數，$P(X=x_i)=p_i\gt0$。若 $\operatorname{Var}(X)=0$，證明每個 $x_i$ 都等於 $\mu$。</li>
@@ -1317,7 +1317,7 @@ $$\frac{100}{600}\times 80+\frac{500}{600}\times(-20)=\frac16\times80+\frac56\ti
   <tr><td>變異數與標準差</td><td>「分散」「穩定」「風險」「波動」「標準差」</td><td>求 $\mu$ → 算 $E(X^2)$ → $\operatorname{Var}=E(X^2)-\mu^2$ → 開根號</td><td>例題 21、22、23、24、25</td></tr>
   <tr><td>變異數的線性變換、調分</td><td>「調分」「換單位」「$\operatorname{Var}(aX+b)$」</td><td>$\operatorname{Var}\to a^2\operatorname{Var}$，$\sigma\to|a|\sigma$；平均另由 $b$ 決定</td><td>例題 26、27、29</td></tr>
   <tr><td>標準化、跨資料比較</td><td>「比較不同考試」「比平均高幾個標準差」</td><td>$Z=\dfrac{X-\mu}{\sigma}$ → 比較 $z$ 分數</td><td>例題 28</td></tr>
-  <tr><td>指標變數、計數</td><td>「放對的個數」「被選中的數量」</td><td>把計數拆成 $0/1$ 指標相加 → 用 $E(\sum I)=\sum E(I)$</td><td>延伸例題（信封）、課後 11、17、18</td></tr>
+  <tr><td>指示變數、計數</td><td>「放對的個數」「被選中的數量」</td><td>把計數拆成 $0/1$ 指標相加 → 用 $E(\sum I)=\sum E(I)$</td><td>延伸例題（信封）、課後 17、18</td></tr>
 </table>
 
 <h2>十一、重點整理</h2>

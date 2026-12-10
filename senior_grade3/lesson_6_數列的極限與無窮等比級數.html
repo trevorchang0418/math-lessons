@@ -239,7 +239,7 @@
     <li><strong>把「接近」當成「等於」：</strong>寫「因為 $a_n$ 越來越接近 $1$，所以某一項等於 $1$」。錯。極限不需要被達到，$a_n=1+\dfrac1n$ 永遠大於 $1$。</li>
     <li><strong>用前幾項判斷極限：</strong>只看 $a_1,a_2,a_3$ 就下結論。前幾項可以任意設計，真正決定極限的是 $n$ 很大時的行為；一定要把通項化簡或估計。</li>
     <li><strong>以為發散就是趨向 $\infty$：</strong>發散包含「趨向 $\pm\infty$」與「來回跳動」兩種情形，$(-1)^n$ 就是後者。</li>
-    <li><strong>把 $\infty$ 當成數：</strong>寫 $\lim a_n=\infty$ 只是描述「無上界」，不能對 $\infty$ 做加減乘除，也不能說「$\infty-\infty=0$」。</li>
+    <li><strong>把 $\infty$ 當成數：</strong>寫 $\lim a_n=\infty$ 只是描述「$a_n$ 最後會超過任何給定的數，而且一直維持在上面」，不能對 $\infty$ 做加減乘除，也不能說「$\infty-\infty=0$」。</li>
     <li><strong>ε 不能被寫成固定的數：</strong>證明時 $\varepsilon$ 是「任意給定」的，要對所有 $\varepsilon$ 成立；只對 $\varepsilon=0.01$ 驗證一次，不能算證明。</li>
   </ul>
 </div>
@@ -309,7 +309,7 @@
   <strong>第 2 步（伯努利不等式）</strong>：伯努利不等式說，對 $h\gt-1$ 與正整數 $n$，有 $(1+h)^n\ge1+nh$。它可以用數學歸納法證明：若對 $n$ 成立，乘以 $1+h$（正數）得 $(1+h)^{n+1}\ge(1+nh)(1+h)=1+(n+1)h+nh^2\ge1+(n+1)h$。<br>
   <strong>第 3 步（估計 $r^n$）</strong>：由第 2 步，$(1+h)^n\ge1+nh\gt nh$，所以
   $$0\lt r^n=\frac1{(1+h)^n}\le\frac1{nh}\to0.$$
-  <strong>第 4 步（夾擠）</strong>：$0$ 與 $\dfrac1{nh}$ 都趨近 $0$，中間的 $r^n$ 被夾住，由夾擠定理（第四節會正式介紹），$r^n\to0$。<br>
+  <strong>第 4 步（下結論）</strong>：任意給一個很小的正數 $\varepsilon$，只要 $n\gt\dfrac1{h\varepsilon}$，就有 $r^n\le\dfrac1{nh}\lt\varepsilon$。也就是說，$n$ 夠大時 $r^n$ 可以比任何正數都小，而 $r^n\gt0$，所以 $r^n\to0$。（這裡直接用「可以任意小」說明，不需要夾擠定理；夾擠定理在第四節才教。）<br>
   <strong>第 5 步（其他情形）</strong>：若 $-1\lt r\lt 0$，則 $|r^n|=|r|^n\to0$，所以 $r^n\to0$。若 $r\gt 1$，寫 $r=1+h$，則 $r^n\ge1+nh\to\infty$，發散；$r=-1$ 時在 $-1,1$ 間跳動，也發散；$r\lt -1$ 時絕對值越來越大，發散。<br>
   <strong>數字驗證</strong>：$r=\dfrac12$ 時 $h=1$，伯努利給出 $r^{10}\le\dfrac1{10}$，實際 $\left(\dfrac12\right)^{10}=\dfrac1{1024}\approx0.001$，確實更小。✔<br>
   <strong>直觀</strong>：每次乘一個小於 $1$ 的正數，就像每次把一張紙對摺，厚度（或長度）越來越小，最後趨近 $0$。
@@ -478,7 +478,7 @@
   <details><summary>看詳解</summary><div>
     <strong>想法：</strong>遞推數列沒有直接的通項公式，但若極限存在，遞推式會給出極限必須滿足的方程。先假設極限存在，解出候選值，再說明假設成立。<br>
     <strong>第 1 步（看前幾項）</strong>：$a_1=1$，$a_2=\sqrt3\approx1.7321$，$a_3=\sqrt{2+\sqrt3}\approx1.9319$，$a_4\approx1.9829$，數值越來越靠近 $2$。<br>
-    <strong>第 2 步（假設極限存在）</strong>：設 $\lim\limits_{n\to\infty}a_n=L$。當 $n\to\infty$ 時，$a_n$ 與 $a_{n+1}$ 都趨近 $L$。遞推式 $a_{n+1}=\sqrt{2+a_n}$ 兩邊取極限，並使用「根號在非負數上連續，可以把極限移進根號」，得
+    <strong>第 2 步（假設極限存在）</strong>：設 $\lim\limits_{n\to\infty}a_n=L$。當 $n\to\infty$ 時，$a_n$ 與 $a_{n+1}$ 都趨近 $L$。遞推式 $a_{n+1}=\sqrt{2+a_n}$ 兩邊取極限，並使用第二節的極限運算性質（$\lim\sqrt{b_n}=\sqrt{\lim b_n}$，當 $b_n\ge0$ 且極限存在），把極限移進根號，得
     $$L=\sqrt{2+L}.$$
     <strong>第 3 步（解方程）</strong>：兩邊平方，得 $L^2=2+L$，即 $L^2-L-2=0$，因式分解 $(L-2)(L+1)=0$，所以 $L=2$ 或 $L=-1$。每一項 $a_n$ 都是非負數（$a_1=1$，之後都是根號的值），因此極限 $L\ge0$，$L=-1$ 不合。候選值為 $L=2$。<br>
     <strong>第 4 步（說明極限確實存在）</strong>：用本課採用的事實，只要說明數列「遞增且有上界」。<br>

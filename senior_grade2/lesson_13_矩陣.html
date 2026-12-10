@@ -38,6 +38,7 @@
     <li><strong>和角公式</strong>（第 3 課〈和角公式〉）：$\cos(\alpha\pm\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta$、$\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta$，用來推導旋轉與鏡射矩陣。</li>
     <li><strong>指數律</strong>（第 5 課〈指數與指數函數〉）：$a^m\cdot a^n=a^{m+n}$、$(a^m)^n=a^{mn}$，用來化簡矩陣的冪。</li>
     <li><strong>向量的坐標表示與內積</strong>（第 7、8 課）：$\vec a=(a_1,a_2)$、$\vec a\cdot\vec b=a_1b_1+a_2b_2$；兩向量張成的平行四邊形面積為 $|a_1b_2-a_2b_1|$。矩陣乘法的「一列乘一行」本質上就是一次內積。</li>
+    <li><strong>行列式</strong>（第 12 課〈行列式與克拉瑪公式〉）：二階行列式 $\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc$、克拉瑪公式。本課第六節把二階行列式放進矩陣的語言（$\det A$）並用來判斷反矩陣，延伸二用反矩陣重新推一次克拉瑪公式；不重新證明行列式的性質。</li>
     <li><strong>空間中的平面與直線</strong>（第 11 課〈空間中的平面與直線〉）：三元一次聯立方程組對應三個平面的相交情形（唯一點、交線、重合或無共同交點）。</li>
     <li><strong>機率</strong>：一個事件的機率是介於 $0$ 與 $1$ 之間的數（$0$ 表示不可能，$1$ 表示必然發生）；一組彼此互斥且涵蓋所有可能結果的機率，總和為 $1$。第八節的轉移矩陣會用到這個概念。</li>
   </ul>
@@ -210,7 +211,7 @@ $$A=\begin{pmatrix}85&92&78\\70&88&95\\60&75&82\end{pmatrix}.$$
   <span class="label">為什麼這些運算律都成立？</span>
   <p>關鍵在於：矩陣的加法與係數積是<strong>逐位</strong>定義的，而每一個位置上的元素都只是普通的實數。實數的加法有交換律、結合律、分配律，所以把這些規律「套用到每一個格子」之後，整個矩陣自然也有同樣的規律。</p>
   <p>以交換律為例：$(A+B)_{ij}=a_{ij}+b_{ij}=b_{ij}+a_{ij}=(B+A)_{ij}$。因為對<strong>所有</strong> $i,j$ 都相等，所以 $A+B=B+A$。其餘每一條都可以這樣逐位驗證。</p>
-  <p>這也解釋了為什麼「不同型不能相加」：如果 $A$ 是 $2\times3$、$B$ 是 $3\times2$，那麼 $a_{11}$ 有對應的 $b_{11}$，但 $a_{12}$ 對應的 $b_{12}$ 根本不存在（$B$ 只有兩行），加法無從逐位進行。矩陣的「型別」就像兩張表格的欄位數，欄位對不上就不能合併。</p>
+  <p>這也解釋了為什麼「不同型不能相加」：如果 $A$ 是 $2\times3$、$B$ 是 $3\times2$，那麼 $a_{11}$、$a_{12}$ 分別有對應的 $b_{11}$、$b_{12}$，但 $a_{13}$ 對應的 $b_{13}$ 根本不存在（$B$ 只有兩行），加法無從逐位進行。矩陣的「型別」就像兩張表格的欄位數，欄位對不上就不能合併。</p>
   <p>從另一個角度看，一個 $m\times n$ 矩陣其實就是「$mn$ 個數字排成一列」的向量，加法與係數積就是向量加法與係數積。矩陣只是把這 $mn$ 個數字重新排成矩形，方便我們看出列與行的結構。</p>
 </div>
 
@@ -786,6 +787,7 @@ $$p=\begin{pmatrix}100\\50\\80\end{pmatrix}.$$
 
 <!-- ===================== 六 ===================== -->
 <h2>六、二階方陣的行列式與反矩陣</h2>
+<p><em>（二階行列式在第 12 課已經詳細學過；這裡只回顧定義，重點放在它和反矩陣的關係。）</em></p>
 <p>解實數的一元一次方程式 $ax=b$ 時，只要 $a\ne 0$，兩邊同乘倒數 $a^{-1}$ 就直接得到 $x=a^{-1}b$。來到矩陣的世界，二元一次聯立方程組可以寫成矩陣方程式
 $$AX=B,\qquad\text{例如}\quad\begin{pmatrix}2&3\\1&2\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}7\\4\end{pmatrix}.$$
 如果我們能找到一個「矩陣的倒數」$A^{-1}$ 使 $A^{-1}A=I$，只要在等號兩邊同時左乘 $A^{-1}$，就能立刻解出 $X=A^{-1}B$！第三節曾預告過：不是每個非零矩陣都有倒數。那麼，到底什麼條件決定一個二階方陣能不能「還原」呢？關鍵就是<strong>行列式</strong>。</p>
@@ -1316,7 +1318,7 @@ $$AX=B,\qquad\text{例如}\quad\begin{pmatrix}2&3\\1&2\end{pmatrix}\begin{pmatri
   <ul>
     <li><strong>$p=q=0$</strong>：$A=I_2$，沒有任何人轉換平台，$X_n=X_0$ 對所有 $n$ 都成立。此時 $p+q=0$，公式 $\dfrac{q}{p+q}$ 的分母為 $0$，無意義；而且每一個狀態分布都是穩定狀態，穩定狀態不唯一。</li>
     <li><strong>$p=q=1$</strong>：$A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$，每期全部互換。取 $X_0=\begin{pmatrix}1\\0\end{pmatrix}$ 時，$X_1=\begin{pmatrix}0\\1\end{pmatrix}$、$X_2=\begin{pmatrix}1\\0\end{pmatrix}$，兩期一循環，不會收斂。此時 $1-p-q=-1$，不滿足 $|1-p-q|\lt 1$，所以前面「$(1-p-q)^n\to 0$」的論證失效。穩定狀態 $\left(\tfrac12,\tfrac12\right)$ 仍滿足 $AX=X$，但只有從這個分布出發才會一直停在那裡。</li>
-    <li><strong>恰有一個邊界值</strong>（例如 $p=0$、$0\lt q\le 1$）：$|1-p-q|=|1-q|\lt 1$ 仍成立，仍收斂，且 $x^*=\dfrac{q}{q}=1$，穩定狀態為 $\begin{pmatrix}1\\0\end{pmatrix}$。例如 $p=0$、$q=1$：$A=\begin{pmatrix}1&1\\0&0\end{pmatrix}$，任何 $X_0$ 只要一次轉移就變成 $\begin{pmatrix}1\\0\end{pmatrix}$。對稱地，$p=1$、$q=0$ 時一次轉移就到達 $\begin{pmatrix}0\\1\end{pmatrix}$。</li>
+    <li><strong>取到邊界值，但 $0\lt p+q\lt 2$</strong>（例如 $p=0$、$0\lt q\le 1$，其中 $q=1$ 時 $p,q$ 兩個都是邊界值）：$|1-p-q|=|1-q|\lt 1$ 仍成立，仍收斂，且 $x^*=\dfrac{q}{q}=1$，穩定狀態為 $\begin{pmatrix}1\\0\end{pmatrix}$。例如 $p=0$、$q=1$：$A=\begin{pmatrix}1&1\\0&0\end{pmatrix}$，任何 $X_0$ 只要一次轉移就變成 $\begin{pmatrix}1\\0\end{pmatrix}$。對稱地，$p=1$、$q=0$ 時一次轉移就到達 $\begin{pmatrix}0\\1\end{pmatrix}$。</li>
   </ul>
   <p><strong>結論：</strong>使用公式前要檢查 $0\lt p+q\lt 2$。（因為 $|1-p-q|\lt 1$ 等價於 $0\lt p+q\lt 2$；$p+q=0$ 時分母為 $0$，$p+q=2$ 時即 $p=q=1$，不收斂。）</p>
 </div>
