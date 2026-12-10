@@ -173,7 +173,7 @@
   <span class="label">🔍 為什麼兩邊和大於第三邊？</span>
   從 $B$ 走到 $C$，最短的路是直接走線段 $\overline{BC}$；若改成先到 $A$ 再到 $C$（走 $\overline{BA}+\overline{AC}$），就是繞路，必定比較長，所以 $\overline{AB}+\overline{AC}\gt\overline{BC}$。「兩點之間以直線段最短」是最基本的幾何事實。<br>
   又，若 $\overline{AB}+\overline{AC}=\overline{BC}$，則 $A$ 落在線段 $\overline{BC}$ 上，三點共線，只是一條線段而不是三角形；所以等號也不行，必須是<strong>嚴格大於</strong>。<br>
-  <strong>由此得「差小於第三邊」：</strong>由 $b+c\gt a$ 移項得 $a-b\lt c$，同理 $a-c\lt b$。因此若第三邊為 $x$，已知兩邊為 $a,b$，則 $|a-b|\lt x\lt a+b$。
+  <strong>由此得「差小於第三邊」：</strong>由 $b+c\gt a$ 移項得 $a-b\lt c$，同理由 $a+c\gt b$ 得 $b-a\lt c$。因此若第三邊為 $x$，已知兩邊為 $a,b$，則 $|a-b|\lt x\lt a+b$。
 </div>
 
 <div class="box ex">
@@ -281,6 +281,16 @@
   <strong>SAS</strong>：兩邊與夾角確定，則夾角兩邊的端點位置固定，第三邊也就固定。<br>
   <strong>ASA</strong>：一邊兩端的兩個角確定，兩條射線的交點只有一個，第三個頂點固定。<br>
   <strong>SSA 為何不行？</strong>固定 $\overline{AB}=5$、$\angle A=30^\circ$，另一邊 $\overline{BC}=3.5$。從 $B$ 以半徑 $3.5$ 畫圓，可能與從 $A$ 出發的射線相交於<strong>兩個不同的點</strong> $C$ 與 $C'$，得到兩個形狀不同的三角形，卻滿足同樣的 SSA。所以 SSA 不能保證全等；只有當那個角是直角（RHS）或對邊不短於另一已知邊時，交點才唯一。
+</div>
+
+<div class="box thm">
+  <span class="label">推導　全等性質之間的邏輯關係（以 SAS 為基礎）</span>
+  <p>在平面幾何中，我們以「圖形經平移、旋轉、翻轉後能完全重合」來定義全等，並<strong>採用</strong> <strong>SAS</strong>（邊角邊疊合）與圓弧交點的基本性質；其餘全等性質都可以由它們推導出來：</p>
+  <ol>
+    <li><strong>AAS 由 ASA 推導：</strong>設 $\angle A=\angle D$、$\angle B=\angle E$、$\overline{BC}=\overline{EF}$。由三角形內角和 $180^\circ$（第一節），第三角 $\angle C = 180^\circ - \angle A - \angle B = 180^\circ - \angle D - \angle E = \angle F$。於是 $\overline{BC}$ 與 $\overline{EF}$ 變成 $\angle B,\angle C$ 與 $\angle E,\angle F$ 的夾邊，故由 <strong>ASA</strong> 得 $\triangle ABC\cong\triangle DEF$。</li>
+    <li><strong>ASA 由 SAS 推導：</strong>設 $\angle B=\angle E$、$\overline{BC}=\overline{EF}$、$\angle C=\angle F$。在射線 $\overrightarrow{BA}$ 上取一點 $A'$，使 $\overline{BA'}=\overline{ED}$。在 $\triangle A'BC$ 與 $\triangle DEF$ 中，$\overline{BA'}=\overline{ED}$、$\angle B=\angle E$、$\overline{BC}=\overline{EF}$，由 <strong>SAS</strong> 得 $\triangle A'BC\cong\triangle DEF$，從而 $\angle A'CB=\angle F=\angle ACB$。因為 $A$ 與 $A'$ 在直線 $BC$ 的同側，射線 $\overrightarrow{CA'}$ 與 $\overrightarrow{CA}$ 重合，它與射線 $\overrightarrow{BA}$ 的交點只能是一個點，因此 $A'=A$，即 $\triangle ABC\cong\triangle DEF$。</li>
+    <li><strong>SSS 與 RHS 的推導思路：</strong>第四節將用 SAS 證明「等腰三角形兩底角相等」；利用這個性質，把兩個三邊對應相等的三角形拼合在一起，就能推得 <strong>SSS</strong>（先證對應角相等，再化為 SAS）。同理，把兩個滿足 <strong>RHS</strong> 的直角三角形沿相等的股拼成一個等腰三角形，即可由等腰三角形底角相等與 AAS 推得全等（或在下一課學完畢氏定理後，直接求出第三邊相等而化為 SSS）。</li>
+  </ol>
 </div>
 
 <div class="box ex">
@@ -443,12 +453,13 @@
   <circle cx="150" cy="150" r="4" fill="#c0392b"/>
   <g font-size="15" fill="#1f2933" text-anchor="middle">
     <text x="20" y="208">A(0,0)</text><text x="272" y="208">B(6,0)</text><text x="110" y="22">C(2,4)</text>
-    <text x="168" y="146" fill="#c0392b">O(3,1)</text>
+    <text x="158" y="145" text-anchor="start" fill="#c0392b">O(3,1)</text>
   </g>
 </svg>
 
 <div class="box ex">
   <span class="label">例題 12　垂直平分線上的點</span>
+  <em>★ 求 $\overline{PM}$ 距離需用到畢氏定理（下一課才教）。</em>
   點 $P$ 在 $\overline{AB}$ 的垂直平分線上，且 $\overline{PA}=2x+3$，$\overline{PB}=5x-6$。求 $x$ 與 $\overline{PA}$。若再知 $\overline{AB}=10$，$P$ 到 $\overline{AB}$ 的距離為何？
   <details><summary>看詳解</summary><div>
     <strong>想法：</strong>看到「在垂直平分線上」就想到 $\overline{PA}=\overline{PB}$，列一元一次方程式。<br>
@@ -498,7 +509,7 @@
 <div class="box ext">
   <span class="label">延伸　鈍角三角形的外心與「直角三角形斜邊中線」</span>
   由 $O$ 在斜邊中點可得<strong>直角三角形斜邊上的中線等於斜邊的一半</strong>：若 $\angle A=90^\circ$，$M$ 為 $\overline{BC}$ 中點，則 $\overline{AM}=\tfrac12\overline{BC}$。例：兩股 $5,12$，斜邊 $13$，斜邊中線長 $=6.5$。<br>
-  <strong>鈍角三角形外心在外部：</strong>例如 $A(0,0)$、$B(8,0)$、$C(3,1)$，$\overline{AB}$ 中垂線 $x=4$，設 $O(4,y)$，令 $\overline{OA}^2=\overline{OC}^2$：$16+y^2=1+(y-1)^2=y^2-2y+2$，得 $16=2-2y$，$y=-7$。$O(4,-7)$ 在 $x$ 軸下方，而三角形在 $x$ 軸上方，所以外心在三角形外（此時 $\angle C$ 是鈍角），此時 $R=\sqrt{16+49}=\sqrt{65}$。
+  <strong>鈍角三角形外心在外部（★ 用到第 4 課畢氏定理）：</strong>例如 $A(0,0)$、$B(8,0)$、$C(3,1)$，$\overline{AB}$ 中垂線 $x=4$，設 $O(4,y)$，令 $\overline{OA}^2=\overline{OC}^2$：$16+y^2=1+(y-1)^2=y^2-2y+2$，得 $16=2-2y$，$y=-7$。$O(4,-7)$ 在 $x$ 軸下方，而三角形在 $x$ 軸上方，所以外心在三角形外（此時 $\angle C$ 是鈍角），此時 $R=\sqrt{16+49}=\sqrt{65}$。
 </div>
 
 <h2>六、角平分線與內心</h2>
@@ -581,8 +592,8 @@
   </div></details>
 </div>
 
-<h3>補充：尺規作圖——作中垂線與作角平分線</h3>
-<p>前面的「垂直平分線」與「角平分線」，都可以只用圓規與無刻度直尺畫出來。下面兩種作法每一步都是畫圖動作，最後用全等說明它為何正確。</p>
+<h3>補充：尺規作圖——五大基本作圖</h3>
+<p>只使用無刻度直尺（用來畫直線或射線）與圓規（用來畫圓弧或量取等長線段）的作圖方式，稱為<strong>尺規作圖</strong>。下面列出最核心的五種基本作圖，並用全等性質說明每一步為何正確。</p>
 
 <div class="box thm">
   <span class="label">作法一　作線段 $\overline{AB}$ 的垂直平分線</span>
@@ -618,6 +629,67 @@
   因為 $\overrightarrow{OC}$ 在 $\angle AOB$ 的內部，$\angle AOB$ 就是 $\angle XOY$，所以 $\overrightarrow{OC}$ 把 $\angle XOY$ 平分成兩個相等的角，正是角平分線。
 </div>
 
+<div class="box thm">
+  <span class="label">作法三　作等線段（複製線段 $\overline{AB}$ 到射線 $\overrightarrow{OX}$ 上）</span>
+  <ol>
+    <li>用圓規兩腳分別對準 $A$、$B$ 兩點，固定圓規張開的半徑為 $\overline{AB}$。</li>
+    <li>以 $O$ 為圓心，用這個半徑畫弧，交射線 $\overrightarrow{OX}$ 於一點 $C$，則 $\overline{OC}=\overline{AB}$。</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 作法三為什麼正確？</span>
+  同圓（或等半徑圓弧）的半徑處處相等，因此以 $O$ 為圓心、$\overline{AB}$ 為半徑畫弧所得的交點 $C$ 必滿足 $\overline{OC}=\overline{AB}$。
+</div>
+
+<div class="box thm">
+  <span class="label">作法四　作等角（複製 $\angle XOY$ 到射線 $\overrightarrow{O'X'}$ 上）</span>
+  <ol>
+    <li>以 $O$ 為圓心，任取適當半徑 $r$ 畫弧，交 $\overrightarrow{OX}$、$\overrightarrow{OY}$ 於 $A$、$B$ 兩點。</li>
+    <li>以 $O'$ 為圓心，用<strong>同一個半徑</strong> $r$ 畫弧，交 $\overrightarrow{O'X'}$ 於 $A'$。</li>
+    <li>用圓規量取 $\overline{AB}$ 的長度，再以 $A'$ 為圓心、$\overline{AB}$ 為半徑畫弧，與前一步的弧交於 $B'$。</li>
+    <li>畫射線 $\overrightarrow{O'B'}$，則 $\angle A'O'B'=\angle XOY$。</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 作法四為什麼正確？（用 SSS）</span>
+  由作圖過程，$\overline{OA}=\overline{OB}=\overline{O'A'}=\overline{O'B'}=r$，且 $\overline{AB}=\overline{A'B'}$。在 $\triangle OAB$ 與 $\triangle O'A'B'$ 中，三邊對應相等，由 <strong>SSS</strong> 得 $\triangle OAB\cong\triangle O'A'B'$，因此對應角 $\angle A'O'B'=\angle AOB=\angle XOY$。
+</div>
+
+<div class="box thm">
+  <span class="label">作法五　過一點 $P$ 作已知直線 $L$ 的垂線</span>
+  <strong>情形 1（$P$ 在直線 $L$ 上）：</strong>
+  <ol>
+    <li>以 $P$ 為圓心，任取半徑畫弧，交直線 $L$ 於 $A$、$B$ 兩點（使 $P$ 成為 $\overline{AB}$ 的中點）。</li>
+    <li>依作法一作 $\overline{AB}$ 的垂直平分線，這條直線必過 $P$ 且與 $L$ 垂直。</li>
+  </ol>
+  <strong>情形 2（$P$ 在直線 $L$ 外）：</strong>
+  <ol>
+    <li>以 $P$ 為圓心，取大於 $P$ 到 $L$ 距離的半徑畫弧，交直線 $L$ 於相異兩點 $A$、$B$。</li>
+    <li>分別以 $A$、$B$ 為圓心，取大於 $\tfrac12\overline{AB}$ 的<strong>同一半徑</strong>在 $L$ 的另一側畫弧，交於一點 $Q$。</li>
+    <li>過 $P$、$Q$ 畫直線，即為過 $P$ 且垂直於 $L$ 的直線。</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 作法五為什麼正確？</span>
+  不論 $P$ 在線上或線外，作圖都保證 $\overline{PA}=\overline{PB}$ 與 $\overline{QA}=\overline{QB}$，因此 $P$ 與 $Q$ 都到 $A$、$B$ 等距離，直線 $PQ$ 就是 $\overline{AB}$ 的垂直平分線（證明同作法一：先用 SSS 得 $\triangle PAQ\cong\triangle PBQ$，再用 SAS 證交角為 $90^\circ$）。
+</div>
+
+<div class="box ex">
+  <span class="label">例題 17-1　尺規作圖的綜合應用</span>
+  已知兩線段長為 $a$、$b$ 與一銳角 $\angle\alpha$，請寫出只用尺規作圖作出一個三角形 $ABC$，使其滿足 $\overline{AB}=a$、$\overline{AC}=b$、$\angle A=\angle\alpha$ 的作法，並說明為何正確。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>這是已知「兩邊及其夾角（SAS）」，只需依序作等角與兩條等線段即可。<br>
+    <strong>作法：</strong><br>
+    ① 先畫一條射線 $\overrightarrow{AX}$，利用作法四在 $\overrightarrow{AX}$ 上作出 $\angle YAX=\angle\alpha$。<br>
+    ② 利用作法三在射線 $\overrightarrow{AX}$ 上截取 $\overline{AB}=a$；在射線 $\overrightarrow{AY}$ 上截取 $\overline{AC}=b$。<br>
+    ③ 連接 $\overline{BC}$，則 $\triangle ABC$ 即為所求。<br>
+    <strong>檢查：</strong>依作法，$\overline{AB}=a$、$\overline{AC}=b$ 且夾角 $\angle BAC=\angle\alpha$；由 SAS 全等性質，凡滿足這三個條件的三角形都彼此全等，因此作出的三角形唯一確定（不計位置與翻轉）。
+  </div></details>
+</div>
+
 <h2>七、中線與重心</h2>
 <p>連接頂點與對邊中點的線段稱為<strong>中線</strong>，三角形有三條中線。若用一根針頂在三角形薄板的某一點，板子剛好保持平衡，這一點就是<strong>重心</strong>。</p>
 
@@ -647,7 +719,7 @@
   <circle cx="136.7" cy="136.7" r="4" fill="#1f2933"/>
   <g font-size="15" fill="#1f2933" text-anchor="middle">
     <text x="20" y="208">A</text><text x="282" y="208">B</text><text x="110" y="22">C</text>
-    <text x="205" y="108">D</text><text x="56" y="108">E</text><text x="150" y="210">F</text><text x="124" y="130">G</text>
+    <text x="205" y="108">D</text><text x="56" y="108">E</text><text x="150" y="210">F</text><text x="153" y="160">G</text>
   </g>
 </svg>
 
@@ -727,7 +799,7 @@
 <ol class="practice" start="13">
   <li>$\triangle ABC$ 中 $\overline{AB}=\overline{AC}$，$\angle A=36^\circ$，$\overline{BD}$ 平分 $\angle B$ 交 $\overline{AC}$ 於 $D$。求 $\angle BDC$，並說明 $\overline{BD}=\overline{BC}$。</li>
   <li>周長為 $12$ 的三角形，三邊長均為正整數，共有幾種（不計順序）？</li>
-  <li>$A(0,0)$、$B(8,0)$、$C(3,1)$，求外心坐標，並說明外心在三角形的哪裡。</li>
+  <li>★（需用到第 4 課畢氏定理）$A(0,0)$、$B(8,0)$、$C(3,1)$，求外心坐標，並說明外心在三角形的哪裡。</li>
 </ol>
 <details><summary>課後習題答案</summary><div>
   <strong>基礎</strong><br>
@@ -747,7 +819,7 @@
   <strong>挑戰</strong><br>
   13. $\angle B=\angle C=\dfrac{180^\circ-36^\circ}{2}=72^\circ$；$\overline{BD}$ 平分 $\angle B$，$\angle DBC=36^\circ$；$\triangle BDC$ 中 $\angle BDC=180^\circ-36^\circ-72^\circ=72^\circ=\angle C$，所以 $\overline{BD}=\overline{BC}$（等角對等邊）。答：$\angle BDC=72^\circ$<br>
   14. 設 $a\le b\le c$，$a+b+c=12$，要 $c\lt6$（因 $a+b\gt c$ 且 $a+b=12-c$），$c\ge4$。$c=4$：$(4,4,4)$；$c=5$：$a+b=7$，$(2,5,5)$、$(3,4,5)$。共 $3$ 種<br>
-  15. $\overline{AB}$ 中垂線 $x=4$，設 $O(4,y)$；$\overline{OA}^2=16+y^2$，$\overline{OC}^2=1+(y-1)^2$，相等得 $16=2-2y$，$y=-7$，$O(4,-7)$。驗：$\overline{OB}^2=16+49=65=\overline{OC}^2=1+64$ ✓。因為 $\angle C$ 是鈍角（$(-3,-1)\cdot(5,-1)=-14\lt0$），外心在三角形<strong>外部</strong>
+  15. $\overline{AB}$ 中垂線 $x=4$，設 $O(4,y)$；$\overline{OA}^2=16+y^2$，$\overline{OC}^2=1+(y-1)^2$，相等得 $16=2-2y$，$y=-7$，$O(4,-7)$。驗：$\overline{OB}^2=16+49=65=\overline{OC}^2=1+64$ ✓。在 $\triangle ABC$ 中，$\overline{AB}^2=64$，而 $\overline{AC}^2+\overline{BC}^2=(3^2+1^2)+(5^2+1^2)=10+26=36\lt 64$，因此 $\angle C$ 是鈍角，外心在三角形<strong>外部</strong>
 </div></details>
 
 <h2>十、重點整理</h2>

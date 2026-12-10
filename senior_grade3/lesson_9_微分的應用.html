@@ -1334,7 +1334,82 @@
     <li>逆向題（已知最值求參數）要把各候選點的值用參數表示，再依題意比較列式。</li>
   </ol>
 </div>
-<h2>七、題型整理</h2>
+<h2>七、柯西均值定理與羅必達法則</h2>
+<p>在求極限時，常會遇到分子與分母同時趨近於 $0$（$\frac{0}{0}$ 型）或同時趨近於無窮大（$\frac{\infty}{\infty}$ 型）的不定型極限。將第二節學過的均值定理推廣為<strong>柯西均值定理</strong>後，就能嚴謹地推導出處理不定型極限的利器——<strong>羅必達法則（L'Hôpital's Rule）</strong>。</p>
+
+<div class="box thm">
+  <span class="label">定理　柯西均值定理（Cauchy's Mean Value Theorem）</span>
+  <p>設函數 $f(x)$ 與 $g(x)$ 滿足：</p>
+  <ol>
+    <li>在閉區間 $[a,b]$ 上連續；</li>
+    <li>在開區間 $(a,b)$ 上可微，且對所有 $x\in(a,b)$ 都有 $g'(x)\ne 0$。</li>
+  </ol>
+  <p>則 $g(b)\ne g(a)$，且至少存在一點 $c\in(a,b)$，使得
+  $$\frac{f(b)-f(a)}{g(b)-g(a)} = \frac{f'(c)}{g'(c)}.$$
+  </p>
+  <p><strong>推導：</strong><br>
+  ① 先證 $g(b)\ne g(a)$：若 $g(b)=g(a)$，由羅爾定理（第二節），存在 $c_0\in(a,b)$ 使得 $g'(c_0)=0$，與條件 $g'(x)\ne 0$ 矛盾。<br>
+  ② 構造輔助函數
+  $$h(x) = \big(f(b)-f(a)\big)\,g(x) - \big(g(b)-g(a)\big)\,f(x).$$
+  因為 $f,g$ 在 $[a,b]$ 連續、在 $(a,b)$ 可微，所以 $h$ 也在 $[a,b]$ 連續、在 $(a,b)$ 可微。計算端點值：
+  $$h(a) = f(b)g(a) - g(b)f(a),\qquad h(b) = f(b)g(b) - f(a)g(b) - g(b)f(b) + g(a)f(b) = f(b)g(a) - g(b)f(a),$$
+  故 $h(a)=h(b)$。由羅爾定理，必存在 $c\in(a,b)$ 使 $h'(c)=0$，即
+  $$\big(f(b)-f(a)\big)\,g'(c) - \big(g(b)-g(a)\big)\,f'(c) = 0.$$
+  因為 $g(b)-g(a)\ne 0$ 且 $g'(c)\ne 0$，移項整理即得 $\dfrac{f(b)-f(a)}{g(b)-g(a)}=\dfrac{f'(c)}{g'(c)}$。∎</p>
+</div>
+
+<div class="box thm">
+  <span class="label">定理　羅必達法則（L'Hôpital's Rule）</span>
+  <p>設 $f(x)$ 與 $g(x)$ 在點 $a$ 的某個去心鄰域內皆可微，且 $g'(x)\ne 0$。若極限 $\lim\limits_{x\to a}\dfrac{f(x)}{g(x)}$ 屬於下列兩種<strong>不定型</strong>之一：</p>
+  <ul>
+    <li><strong>$\frac{0}{0}$ 型：</strong>$\lim\limits_{x\to a}f(x)=0$ 且 $\lim\limits_{x\to a}g(x)=0$；</li>
+    <li><strong>$\frac{\infty}{\infty}$ 型：</strong>$\lim\limits_{x\to a}|f(x)|=\infty$ 且 $\lim\limits_{x\to a}|g(x)|=\infty$；</li>
+  </ul>
+  <p>且極限 $\lim\limits_{x\to a}\dfrac{f'(x)}{g'(x)}=L$（$L$ 為實數或 $\pm\infty$）存在，則
+  $$\lim_{x\to a}\frac{f(x)}{g(x)} = \lim_{x\to a}\frac{f'(x)}{g'(x)} = L.$$
+  （本法則對單側極限 $x\to a^+$、$x\to a^-$ 以及 $x\to\pm\infty$ 亦同樣成立。）</p>
+  <p><strong>$\frac{0}{0}$ 型在連續可微下的推導：</strong>補充定義 $f(a)=g(a)=0$，則 $f,g$ 在包含 $a$ 的區間上連續。對任意 $x\ne a$（在該鄰域內），在 $a$ 與 $x$ 之間套用柯西均值定理，必存在介於 $a$ 與 $x$ 之間的點 $c_x$，使得
+  $$\frac{f(x)}{g(x)} = \frac{f(x)-f(a)}{g(x)-g(a)} = \frac{f'(c_x)}{g'(c_x)}.$$
+  當 $x\to a$ 時，由於 $c_x$ 被夾在 $a$ 與 $x$ 之間，必有 $c_x\to a$。若 $\lim\limits_{t\to a}\dfrac{f'(t)}{g'(t)}=L$，則 $\lim\limits_{x\to a}\dfrac{f(x)}{g(x)} = \lim\limits_{x\to a}\dfrac{f'(c_x)}{g'(c_x)} = L$。∎</p>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 使用羅必達法則的三個常見陷阱</span>
+  <ul>
+    <li><strong>不是不定型不能用：</strong>例如 $\lim\limits_{x\to 1}\dfrac{x^2+1}{x+1}=\dfrac{2}{2}=1$，直接代入即可；若誤用羅必達會得到 $\lim\limits_{x\to 1}\dfrac{2x}{1}=2$（錯誤！因為它不是 $\frac{0}{0}$ 型）。</li>
+    <li><strong>分子與分母「各自微分」，不是商的微分法則：</strong>是 $\dfrac{f'(x)}{g'(x)}$，不是 $\left(\dfrac{f(x)}{g(x)}\right)'$。</li>
+    <li><strong>$\lim\dfrac{f'}{g'}$ 不存在時，原極限仍可能存在：</strong>羅必達法則是充分條件。例如 $\lim\limits_{x\to\infty}\dfrac{x+\sin x}{x} = \lim\limits_{x\to\infty}\left(1+\dfrac{\sin x}{x}\right)=1$，但 $\dfrac{(x+\sin x)'}{x'} = 1+\cos x$ 在 $x\to\infty$ 時震盪不存在極限；此時不可說原極限不存在，而應改用其他方法（如夾擠定理）。</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 29（基本：$\frac{0}{0}$ 型與連續使用羅必達法則）</span>
+  求下列極限：(1) $\lim\limits_{x\to 0}\dfrac{e^x - 1 - x}{x^2}$　　(2) $\lim\limits_{x\to 0}\dfrac{\sin x - x}{x^3}$
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先代入檢查是否為 $\frac{0}{0}$ 型；若一次微分後仍是 $\frac{0}{0}$ 型，就繼續檢查條件並再次套用羅必達法則。<br>
+    <strong>計算：</strong><br>
+    (1) 當 $x\to 0$ 時，分子 $e^0-1-0=0$，分母 $0^2=0$，為 $\frac{0}{0}$ 型。<br>
+    $$\lim_{x\to 0}\frac{e^x-1-x}{x^2} \stackrel{\text{L'H}}{=} \lim_{x\to 0}\frac{e^x-1}{2x}$$
+    仍是 $\frac{0}{0}$ 型，再用一次：
+    $$\stackrel{\text{L'H}}{=} \lim_{x\to 0}\frac{e^x}{2} = \frac{1}{2}.$$
+    (2) 當 $x\to 0$ 時，分子 $\sin 0-0=0$，分母 $0^3=0$，為 $\frac{0}{0}$ 型。連續檢查並使用羅必達法則三次：
+    $$\lim_{x\to 0}\frac{\sin x - x}{x^3} \stackrel{\text{L'H}}{=} \lim_{x\to 0}\frac{\cos x - 1}{3x^2} \stackrel{\text{L'H}}{=} \lim_{x\to 0}\frac{-\sin x}{6x} \stackrel{\text{L'H}}{=} \lim_{x\to 0}\frac{-\cos x}{6} = -\frac{1}{6}.$$
+    <strong>檢查：</strong>對 (1)，取 $x=0.1$：$\dfrac{e^{0.1}-1.1}{0.01}\approx\dfrac{1.10517-1.1}{0.01}=0.517\approx 0.5$ ✓；對 (2)，取 $x=0.1$：$\dfrac{\sin 0.1-0.1}{0.001}\approx\dfrac{0.0998334-0.1}{0.001}=-0.1666\approx -\frac16$ ✓。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 30（進階：$0\cdot\infty$ 型化為不定型）</span>
+  求單側極限 $\lim\limits_{x\to 0^+} x\ln x$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>$x\to 0^+$ 時，$x\to 0$ 而 $\ln x\to -\infty$，屬於 $0\cdot(-\infty)$ 型；羅必達法則不能直接用在乘積上，必須先把其中一個因式放到分母，改寫成 $\frac{\infty}{\infty}$ 型或 $\frac{0}{0}$ 型。<br>
+    <strong>計算：</strong>將 $x$ 改寫成 $\dfrac{1}{1/x}$，化為 $\frac{\infty}{\infty}$ 型：
+    $$\lim_{x\to 0^+} x\ln x = \lim_{x\to 0^+}\frac{\ln x}{1/x} \stackrel{\text{L'H}}{=} \lim_{x\to 0^+}\frac{1/x}{-1/x^2} = \lim_{x\to 0^+}(-x) = 0.$$
+    <strong>檢查：</strong>取 $x=10^{-4}$，則 $10^{-4}\ln(10^{-4}) = -4\ln(10)\times 10^{-4} \approx -0.000921$；當 $x$ 越靠近 $0^+$，數值確實趨近於 $0$ ✓。
+  </div></details>
+</div>
+
+<h2>八、題型整理</h2>
 <p>做題時先判斷題目屬於哪一類，再套用對應的步驟。下表把本課的題型、判斷線索、做法與對應例題整理在一起，遇到題目時可以對照查找。</p>
 <div class="box tip">
   <span class="label">📌 題型整理表</span>
@@ -1357,6 +1432,7 @@
     <tr><td>最佳化應用題</td><td>題目文字描述「怎麼做最省」「面積最大」</td><td>畫圖、設變數、寫出函數與定義域、微分、比較</td><td>24、25、28</td></tr>
     <tr><td>由最值求參數</td><td>已知最大或最小值，求未知數</td><td>把候選點的值用參數表示，依題意列式</td><td>26</td></tr>
     <tr><td>最近點與距離</td><td>求曲線上到某點最近的點</td><td>改求距離平方的最小值，最後再開根號</td><td>27</td></tr>
+    <tr><td>羅必達法則求不定型極限</td><td>極限為 $\frac{0}{0}$ 或 $\frac{\infty}{\infty}$（或可改寫為這兩型）</td><td>先確認不定型與可微條件，再對分子分母各自微分；若仍為不定型可重複使用</td><td>29、30</td></tr>
   </table>
 </div>
 <div class="box ext">
@@ -1386,7 +1462,7 @@
     <li>最後把答案代回原式或用二階導數驗證一次。</li>
   </ol>
 </div>
-<h2>八、常見問題與解答</h2>
+<h2>九、常見問題與解答</h2>
 <p>整理學生常問的幾個問題，每題都附上理由，方便自己對照。</p>
 <div class="box tip">
   <span class="label">Q1　$f'(c)=0$ 一定是極值嗎？</span>
@@ -1477,7 +1553,7 @@
     <li><strong>用另一種方法檢查</strong>：例如一階與二階判別法互相驗證，或把最後的答案代回原式。兩種方法的結論必須一致。</li>
   </ul>
 </div>
-<h2>九、重點整理</h2>
+<h2>十、重點整理</h2>
 <div class="box tip">
   <span class="label">📌 重點一覽表</span>
   <table>
@@ -1494,7 +1570,7 @@
   </table>
   <p>微分讓我們從「整體函數」得到「每一點的變化率」。下一課要學的<strong>積分</strong>正好反過來：從每一點的變化率（或高度）累加回整體的量，例如面積；而連接兩者的「微積分基本定理」會告訴我們，積分其實就是微分的逆運算。</p>
 </div>
-<h2>十、隨堂練習</h2>
+<h2>十一、隨堂練習</h2>
 <ol class="practice">
   <li>求曲線 $y=x^3-x$ 在 $x=2$ 處的切線方程式。<div class="answer-space"></div></li>
   <li>求 $f(x)=2x^3-3x^2-12x+1$ 的遞增、遞減區間。<div class="answer-space"></div></li>
@@ -1525,7 +1601,7 @@
   12. $f'(x)=3x^2-6x+a$，由 $f'(1)=0$ 得 $a=3$；但此時 $f'(x)=3(x-1)^2\ge0$，$f'$ 在 $x=1$ 不變號，$x=1$ 不是極值點。所以不存在這樣的 $a$。<br>
   13. 方程式等價於 $f(x)=-k$，其中 $f(x)=x^3-6x^2+9x$ 的極大值為 $f(1)=4$、極小值為 $f(3)=0$。恰有兩個相異實根 ⇔ $-k=4$ 或 $-k=0$ ⇔ $k=-4$ 或 $k=0$。檢查：$k=0$ 時 $x(x-3)^2=0$，根為 $0,3$；$k=-4$ 時 $(x-1)^2(x-4)=0$，根為 $1,4$ ✓。
 </div></details>
-<h2>十一、課後習題</h2>
+<h2>十二、課後習題</h2>
 <p><strong>基礎題</strong></p>
 <ol class="practice">
   <li>求曲線 $y=x^2-4x+1$ 在點 $(3,-2)$ 的切線與法線方程式。</li>

@@ -500,7 +500,7 @@
   $$\sqrt{(a+b)-2\sqrt{ab}}=|\sqrt a-\sqrt b|.$$
   若 $a\gt b$，結果是 $\sqrt a-\sqrt b$；若 $a\lt b$，結果是 $\sqrt b-\sqrt a$，<strong>不是</strong> $\sqrt a-\sqrt b$（那是負數）。所以減號的情形一定要先比較兩數大小。
   <div class="box ex">
-    <span class="label">延伸例題</span>
+    <span class="label">延伸例題 17-1</span>
     化簡：(1) $\sqrt{5+2\sqrt6}$　(2) $\sqrt{4-2\sqrt3}$　(3) $\sqrt{7-\sqrt{40}}$　(4) $\sqrt{5-2\sqrt6}$
     <details><summary>看詳解</summary><div>
       (1) 找和為 $5$、積為 $6$ 的兩數：$3$ 與 $2$。$\sqrt{5+2\sqrt6}=\sqrt3+\sqrt2$。<br>
@@ -733,8 +733,85 @@
   </ul>
 </div>
 
+<!-- ===================== 七 ===================== -->
+<h2>七、整數的輾轉相除法、貝祖定理與一次不定方程式</h2>
+<p>在討論實數與數線時，整數的整除結構也是不可或缺的基礎工具。這一節我們從整數的帶餘除法出發，推導<strong>輾轉相除法</strong>、<strong>貝祖定理</strong>，並用來解二元一次不定方程式。</p>
+
+<div class="box def">
+  <span class="label">定義與性質　帶餘除法與最大公因數</span>
+  <p>設 $a,b$ 為整數且 $b\gt 0$，則存在唯一的整數 $q$（商數）與 $r$（餘數），使得
+  $$a = bq + r,\qquad 0 \le r \lt b.$$
+  若 $a,b$ 為不全為 $0$ 的整數，它們所有正公因數中最大的一個稱為<strong>最大公因數</strong>，記作 $\gcd(a,b)$。若 $\gcd(a,b)=1$，稱 $a$ 與 $b$ <strong>互質</strong>。</p>
+</div>
+
+<div class="box thm">
+  <span class="label">定理　輾轉相除法原理</span>
+  <p>設 $a,b$ 為不全為 $0$ 的整數，$b\ne 0$，且 $a = bq + r$（$q,r\in\mathbb{Z}$），則
+  $$\gcd(a,b) = \gcd(b,r).$$
+  </p>
+  <p><strong>證明：</strong><br>
+  ① 設 $d$ 是 $a$ 與 $b$ 的任一公因數，即 $d\mid a$ 且 $d\mid b$。因為 $r = a - bq$，所以 $d\mid (a-bq)=r$，故 $d$ 也是 $b$ 與 $r$ 的公因數。<br>
+  ② 反過來，設 $d'$ 是 $b$ 與 $r$ 的任一公因數，即 $d'\mid b$ 且 $d'\mid r$。因為 $a = bq + r$，所以 $d'\mid (bq+r)=a$，故 $d'$ 也是 $a$ 與 $b$ 的公因數。<br>
+  兩組數的公因數集合完全相同，因此它們的最大公因數也必然相等：$\gcd(a,b)=\gcd(b,r)$。∎</p>
+</div>
+
+<div class="box thm">
+  <span class="label">定理　貝祖定理（Bézout's Identity）與一次不定方程式</span>
+  <p><strong>(1) 貝祖定理：</strong>設 $a,b$ 為不全為 $0$ 的整數，令 $d=\gcd(a,b)$。則必存在整數 $x,y$，使得
+  $$ax + by = d.$$
+  </p>
+  <p><strong>(2) 一次不定方程式的可解性與通解：</strong>設 $a,b,c$ 為整數（$a,b$ 不全為 $0$），$d=\gcd(a,b)$。方程式 $ax+by=c$ 有整數解 $(x,y)$ 的充要條件是 $d\mid c$。當 $d\mid c$ 且 $(x_0,y_0)$ 是一組整數特解時，所有整數解為
+  $$x = x_0 + \frac{b}{d}t,\qquad y = y_0 - \frac{a}{d}t\qquad (t\in\mathbb{Z}).$$
+  </p>
+  <p><strong>推導：</strong><br>
+  <strong>(1) 回代證明：</strong>不妨設 $a\ge b\gt 0$。連續施行帶餘除法：
+  $r_0=a,\ r_1=b$，$r_0 = r_1 q_1 + r_2$，$r_1 = r_2 q_2 + r_3$，……，直到餘數為 $0$ 為止。因為餘數嚴格遞減（$r_1\gt r_2\gt\cdots\ge 0$），步驟必在有限步內停止，最後一個非零餘數 $r_k$ 就是 $d=\gcd(a,b)$。注意到每一步的餘數 $r_{i+1}=r_{i-1}-r_i q_i$ 都是前兩個數的整數線性組合；從 $r_k$ 開始一路往回代入，最終就能把 $d$ 表成 $a$ 與 $b$ 的整數線性組合 $ax+by=d$。<br>
+  <strong>(2) 通解推導：</strong>若 $ax+by=c$ 有整數解，因 $d\mid a$ 且 $d\mid b$，故 $d\mid (ax+by)=c$；反之若 $c=dk$，把 $ax_1+by_1=d$ 兩邊同乘 $k$，即得特解 $(x_0,y_0)=(kx_1,ky_1)$。再將 $ax+by=c$ 與 $ax_0+by_0=c$ 相減，得 $a(x-x_0)=-b(y-y_0)$，兩邊同除以 $d$：
+  $$\frac{a}{d}(x-x_0) = -\frac{b}{d}(y-y_0).$$
+  因為 $\gcd\!\left(\frac{a}{d},\frac{b}{d}\right)=1$，所以 $\frac{b}{d}$ 必整除 $x-x_0$，即 $x-x_0=\frac{b}{d}t$（$t\in\mathbb{Z}$），代回即得 $y-y_0=-\frac{a}{d}t$。∎</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 25（基本）輾轉相除法與貝祖線性組合</span>
+  求 $\gcd(252, 105)$，並找出一組整數 $(x,y)$ 使得 $252x + 105y = \gcd(252, 105)$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先用輾轉相除法算出最大公因數，再把每一步的餘數寫成「被除數 $-$ 除數 $\times$ 商」的樣子，從最後一個非零餘數往回代換。<br>
+    <strong>計算：</strong><br>
+    ① 輾轉相除：<br>
+    $252 = 105 \times 2 + 42 \implies 42 = 252 - 2\times 105$<br>
+    $105 = 42 \times 2 + 21 \implies 21 = 105 - 2\times 42$<br>
+    $42 = 21 \times 2 + 0$<br>
+    所以 $\gcd(252, 105) = 21$。<br>
+    ② 往回代換：<br>
+    $21 = 105 - 2\times 42 = 105 - 2(252 - 2\times 105) = (-2)\times 252 + 5\times 105$。<br>
+    因此可取 $(x,y)=(-2, 5)$（解不唯一）。<br>
+    <strong>檢查：</strong>$252\times(-2) + 105\times 5 = -504 + 525 = 21$ ✓。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 26（應用）二元一次不定方程式的正整數解</span>
+  求一次不定方程式 $12x + 17y = 200$ 的所有整數解，並找出其中滿足 $x\gt 0$、$y\gt 0$ 的正整數解。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先確認 $\gcd(12,17)$ 是否整除 $200$；若可解，用輾轉相除法求 $12x_1+17y_1=1$ 的特解，再乘以 $200$ 得原式特解，寫出通解後再解不等式篩出正整數解。<br>
+    <strong>計算：</strong><br>
+    ① $\gcd(12,17)=1$，$1\mid 200$，故有整數解。輾轉相除：<br>
+    $17 = 12\times 1 + 5 \implies 5 = 17 - 12$<br>
+    $12 = 5\times 2 + 2 \implies 2 = 12 - 2\times 5$<br>
+    $5 = 2\times 2 + 1 \implies 1 = 5 - 2\times 2$<br>
+    回代：$1 = 5 - 2(12 - 2\times 5) = 5\times 5 - 2\times 12 = 5(17 - 12) - 2\times 12 = 5\times 17 - 7\times 12$。<br>
+    故 $12(-7) + 17(5) = 1$。兩邊同乘 $200$，得一組特解 $(x_0, y_0) = (-1400, 1000)$。<br>
+    ② 通解為 $x = -1400 + 17t$，$y = 1000 - 12t$（$t\in\mathbb{Z}$）。<br>
+    ③ 若要 $x\gt 0$ 且 $y\gt 0$：<br>
+    $-1400 + 17t \gt 0 \implies t \gt \dfrac{1400}{17} = 82\dfrac{6}{17} \implies t \ge 83$；<br>
+    $1000 - 12t \gt 0 \implies t \lt \dfrac{1000}{12} = 83\dfrac{1}{3} \implies t \le 83$。<br>
+    唯一的整數 $t=83$，代入得 $x = -1400 + 17\times 83 = 11$，$y = 1000 - 12\times 83 = 4$。<br>
+    <strong>檢查：</strong>$12\times 11 + 17\times 4 = 132 + 68 = 200$，且 $11\gt 0$、$4\gt 0$ ✓。
+  </div></details>
+</div>
+
 <!-- ===================== 練習 ===================== -->
-<h2>七、隨堂練習</h2>
+<h2>八、隨堂練習</h2>
 <p>下面 10 題涵蓋本課各節，建議先自己做完再看答案。做題時，每一題先想「它屬於哪一節的題型」，再決定用哪個方法。</p>
 <ol class="practice">
   <li>將 $0.\overline{27}$ 化成最簡分數。<div class="answer-space"></div></li>
@@ -761,7 +838,7 @@
   10. $\sqrt{5}\gt2$，所以 $2-\sqrt5\lt0$，$\sqrt{(2-\sqrt5)^2}=|2-\sqrt5|=\sqrt5-2$。
 </div></details>
 
-<h2>八、課後習題</h2>
+<h2>九、課後習題</h2>
 <p>課後習題分為基礎、進階、挑戰三級。基礎題練熟定義與公式；進階題需要組合兩、三個技巧；挑戰題需要自己想出證明或比較的策略。</p>
 <p><strong>基礎題</strong></p>
 <ol class="practice">
@@ -810,7 +887,7 @@
 </div></details>
 
 <!-- ===================== 九 ===================== -->
-<h2>九、題型整理</h2>
+<h2>十、題型整理</h2>
 <p>本課的題目大多可以歸類為以下幾種題型。每種題型都列出判斷的線索與解題步驟，建議對照例題複習。</p>
 
 <div class="box thm">
@@ -887,7 +964,7 @@
   </ol>
 </div>
 
-<h2>十、重點整理</h2>
+<h2>十一、重點整理</h2>
 <div class="box tip">
   <span class="label">📌 重點整理</span>
   <ul>
