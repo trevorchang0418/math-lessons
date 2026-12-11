@@ -26,6 +26,7 @@
     <li>掌握條件機率的定義 $P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$，並會使用它的各種性質（補集、聯集、乘法公式）。</li>
     <li>會用乘法公式 $P(A\cap B)=P(B)P(A\mid B)$ 處理「依序發生」的問題，並用樹狀圖與列表整理。</li>
     <li>理解獨立事件的意義，能判斷兩事件是否獨立，並分辨「獨立」與「互斥」的不同。</li>
+    <li>能將 $2\times 2$ 列聯表的四個內格與文氏圖的四個互斥區域一一對應，並用條件百分比（列百分比）進行交叉分析判讀兩變數是否獨立。</li>
     <li>會用全機率公式，把一個事件的機率依「原因」拆成幾個部分相加。</li>
     <li>理解貝氏定理，能在「已知結果、反推原因」的情境中更新機率，並解釋為什麼直覺常常出錯。</li>
   </ul>
@@ -794,6 +795,146 @@ $$P(\text{戴眼鏡}\mid\text{男生})=\frac{9}{22}.$$
   </div></details>
 </div>
 
+
+<h3>列聯表與文氏圖的對應、條件百分比交叉分析</h3>
+<p>第一節我們已見過列聯表的讀法，前面例題 23-1 與 23-2 也用列聯表判斷了獨立性。其實，$2\times 2$ 列聯表與高一學過的<strong>文氏圖</strong>（Venn diagram）只是同一份資料的兩種畫法：若事件 $A$ 與 $B$ 的補集記為 $A'$（即 $A^c$）與 $B'$（即 $B^c$），整個樣本空間 $S$ 恰好被切割成四個兩兩互斥的區域——$A\cap B$、$A\cap B'$、$A'\cap B$、$A'\cap B'$——它們與 $2\times 2$ 列聯表的四個內格<strong>一一對應</strong>，而列聯表最右欄與最下列的「合計」正是 $n(A),n(A'),n(B),n(B')$ 與總數 $n(S)$。</p>
+
+<figure>
+<svg viewBox="0 0 640 245" style="width:100%;max-width:640px;height:auto;" role="img" aria-label="左為文氏圖四個互斥區域、右為 2x2 列聯表四個內格之一一對應圖">
+  <!-- Left: Venn diagram -->
+  <text x="145" y="22" font-size="14" font-weight="bold" text-anchor="middle" fill="#1f2933">文氏圖（樣本空間 S 分成四區）</text>
+  <rect x="20" y="34" width="250" height="175" rx="6" fill="#f7f6f1" stroke="#5f6b7a" stroke-width="1.5"/>
+  <text x="32" y="54" font-size="13" fill="#5f6b7a">S</text>
+  <!-- Circle A -->
+  <circle cx="115" cy="118" r="58" fill="#dbeafe" fill-opacity="0.7" stroke="#2f5d8a" stroke-width="2"/>
+  <!-- Circle B -->
+  <circle cx="175" cy="118" r="58" fill="#fde68a" fill-opacity="0.6" stroke="#b45309" stroke-width="2"/>
+  <text x="86" y="76" font-size="13" font-weight="bold" fill="#1e3a8a">A</text>
+  <text x="204" y="76" font-size="13" font-weight="bold" fill="#92400e">B</text>
+  <text x="84" y="116" font-size="12" text-anchor="middle" fill="#1e3a8a">②</text>
+  <text x="84" y="132" font-size="12" text-anchor="middle" fill="#1e3a8a">A∩B'</text>
+  <text x="145" y="116" font-size="12" font-weight="bold" text-anchor="middle" fill="#14532d">①</text>
+  <text x="145" y="132" font-size="12" font-weight="bold" text-anchor="middle" fill="#14532d">A∩B</text>
+  <text x="206" y="116" font-size="12" text-anchor="middle" fill="#92400e">③</text>
+  <text x="206" y="132" font-size="12" text-anchor="middle" fill="#92400e">A'∩B</text>
+  <text x="145" y="196" font-size="12" text-anchor="middle" fill="#475569">④ A'∩B'（兩圓之外）</text>
+
+  <!-- Middle arrow -->
+  <line x1="282" y1="120" x2="328" y2="120" stroke="#2f5d8a" stroke-width="2"/>
+  <polygon points="328,115 338,120 328,125" fill="#2f5d8a"/>
+  <polygon points="282,115 272,120 282,125" fill="#2f5d8a"/>
+  <text x="305" y="106" font-size="12" text-anchor="middle" fill="#2f5d8a">一一對應</text>
+
+  <!-- Right: 2x2 Contingency Table -->
+  <text x="485" y="22" font-size="14" font-weight="bold" text-anchor="middle" fill="#1f2933">2×2 列聯表（四內格＋邊際合計）</text>
+  <rect x="348" y="34" width="274" height="175" fill="#ffffff" stroke="#2f5d8a" stroke-width="1.5"/>
+  <rect x="410" y="74" width="76" height="45" fill="#dcfce7"/>
+  <rect x="486" y="74" width="76" height="45" fill="#dbeafe"/>
+  <rect x="410" y="119" width="76" height="45" fill="#fef3c7"/>
+  <rect x="486" y="119" width="76" height="45" fill="#f1f5f9"/>
+  <line x1="348" y1="74" x2="622" y2="74" stroke="#2f5d8a" stroke-width="1.5"/>
+  <line x1="348" y1="119" x2="622" y2="119" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="348" y1="164" x2="622" y2="164" stroke="#2f5d8a" stroke-width="1.2"/>
+  <line x1="410" y1="34" x2="410" y2="209" stroke="#2f5d8a" stroke-width="1.2"/>
+  <line x1="486" y1="34" x2="486" y2="209" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="562" y1="34" x2="562" y2="209" stroke="#2f5d8a" stroke-width="1.2"/>
+  <text x="379" y="59" font-size="12" text-anchor="middle" fill="#5f6b7a">分類</text>
+  <text x="448" y="59" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2933">B</text>
+  <text x="524" y="59" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2933">B'</text>
+  <text x="592" y="59" font-size="13" text-anchor="middle" fill="#1f2933">合計</text>
+  <text x="379" y="101" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2933">A</text>
+  <text x="448" y="95" font-size="12" font-weight="bold" text-anchor="middle" fill="#14532d">①</text>
+  <text x="448" y="111" font-size="12" text-anchor="middle" fill="#14532d">A∩B</text>
+  <text x="524" y="95" font-size="12" text-anchor="middle" fill="#1e3a8a">②</text>
+  <text x="524" y="111" font-size="12" text-anchor="middle" fill="#1e3a8a">A∩B'</text>
+  <text x="592" y="101" font-size="12" text-anchor="middle" fill="#1f2933">n(A)</text>
+  <text x="379" y="146" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2933">A'</text>
+  <text x="448" y="140" font-size="12" text-anchor="middle" fill="#92400e">③</text>
+  <text x="448" y="156" font-size="12" text-anchor="middle" fill="#92400e">A'∩B</text>
+  <text x="524" y="140" font-size="12" text-anchor="middle" fill="#475569">④</text>
+  <text x="524" y="156" font-size="12" text-anchor="middle" fill="#475569">A'∩B'</text>
+  <text x="592" y="146" font-size="12" text-anchor="middle" fill="#1f2933">n(A')</text>
+  <text x="379" y="191" font-size="13" text-anchor="middle" fill="#1f2933">合計</text>
+  <text x="448" y="191" font-size="12" text-anchor="middle" fill="#1f2933">n(B)</text>
+  <text x="524" y="191" font-size="12" text-anchor="middle" fill="#1f2933">n(B')</text>
+  <text x="592" y="191" font-size="12" font-weight="bold" text-anchor="middle" fill="#1f2933">n(S)</text>
+  <text x="320" y="232" font-size="12" text-anchor="middle" fill="#5f6b7a">四個互斥區人數加總為 n(S)；橫列加總為 n(A)、n(A')，直欄加總為 n(B)、n(B')</text>
+</svg>
+<figcaption>文氏圖的四個互斥區域與 $2\times 2$ 列聯表四個內格的一一對應關係。</figcaption>
+</figure>
+
+<div class="box def">
+  <span class="label">定義　條件百分比與交叉分析判讀</span>
+  在資料分析中（對應 108 課綱 <strong>D-11B-2</strong> <a href="../sources.html#src-1">〔來源 1〕</a> 與 95 暫綱之交叉分析 <a href="../sources.html#src-5">〔來源 5〕</a>），常把 $2\times 2$ 列聯表的<strong>每一橫列除以該列合計</strong>，化成百分比，稱為<strong>列百分比</strong>（或<strong>條件百分比</strong>）：
+  <ul>
+    <li>第一列（已知 $A$ 發生）：$P(B\mid A)=\dfrac{n(A\cap B)}{n(A)}$ 與 $P(B'\mid A)=\dfrac{n(A\cap B')}{n(A)}$（兩者相加為 $100\%$）；</li>
+    <li>第二列（已知 $A'$ 發生）：$P(B\mid A')=\dfrac{n(A'\cap B)}{n(A')}$ 與 $P(B'\mid A')=\dfrac{n(A'\cap B')}{n(A')}$（兩者相加為 $100\%$）。</li>
+  </ul>
+  <strong>判讀準則（與獨立性連結）：</strong>若 $P(B\mid A)=P(B\mid A')$，則必同時等於整體比例 $P(B)$，代表兩分類變數<strong>獨立（無關聯）</strong>；若兩列的條件百分比有明顯差異，則代表兩變數<strong>不獨立（存在關聯）</strong>。
+</div>
+
+<div class="box why">
+  <span class="label">🔍 推導：為什麼比較 $P(B\mid A)$ 與 $P(B\mid A')$ 等價於判斷獨立？</span>
+  設 $P(A)\gt 0$ 且 $P(A')\gt 0$。因為 $A\cap B$ 與 $A'\cap B$ 互斥且聯集為 $B$，有 $n(B)=n(A\cap B)+n(A'\cap B)$。
+  <ul>
+    <li>若 $P(B\mid A)=P(B\mid A')=k$，則 $n(A\cap B)=k\,n(A)$ 且 $n(A'\cap B)=k\,n(A')$，相加得
+    $$n(B)=k\big(n(A)+n(A')\big)=k\,n(S)\implies P(B)=\frac{n(B)}{n(S)}=k=P(B\mid A),$$
+    故 $A$ 與 $B$ 獨立。</li>
+    <li>反之，若 $A$ 與 $B$ 獨立，則 $P(B\mid A)=P(B)$；由 $n(A'\cap B)=n(B)-n(A\cap B)=P(B)\,n(S)-P(B)\,n(A)=P(B)\,n(A')$，立刻得 $P(B\mid A')=P(B)=P(B\mid A)$。</li>
+  </ul>
+  因此，只要把列聯表轉成「列百分比」，直接比較上下兩列的百分比是否相等，就能一眼看出獨立與否，以及關聯的方向！
+</div>
+
+<div class="box ex">
+  <span class="label">例題 36（列聯表與文氏圖四區對應求條件機率）</span>
+  某校高二 $200$ 位學生參加社團調查，設 $A$＝「參加運動社團」、$B$＝「參加音樂社團」。已知 $n(A)=110$、$n(B)=80$，且兩者皆參加者有 $30$ 人。<br>
+  (1) 完成 $2\times 2$ 列聯表，並指出文氏圖四個互斥區域各有多少人；<br>
+  (2) 求條件機率 $P(B\mid A)$ 與 $P(B\mid A')$；<br>
+  (3) 判斷「參加運動社團」與「參加音樂社團」是否獨立。
+  <details><summary>看詳解</summary><div>
+    <strong>(1) 由合計反推四個互斥區域：</strong><br>
+    ① 兩者皆參加：$n(A\cap B)=30$；<br>
+    ② 只參加運動社團：$n(A\cap B')=n(A)-n(A\cap B)=110-30=80$；<br>
+    ③ 只參加音樂社團：$n(A'\cap B)=n(B)-n(A\cap B)=80-30=50$；<br>
+    ④ 兩者皆未參加：$n(A'\cap B')=200-(30+80+50)=40$（亦可由 $n(A')=200-110=90$，$90-50=40$ 驗算）。
+    <table>
+      <tr><th></th><th>音樂社（$B$）</th><th>非音樂社（$B'$）</th><th>合計</th></tr>
+      <tr><td>運動社（$A$）</td><td>$30$</td><td>$80$</td><td>$110$</td></tr>
+      <tr><td>非運動社（$A'$）</td><td>$50$</td><td>$40$</td><td>$90$</td></tr>
+      <tr><td>合計</td><td>$80$</td><td>$120$</td><td>$200$</td></tr>
+    </table>
+    <strong>(2) 計算條件機率：</strong>
+    $$P(B\mid A)=\frac{30}{110}=\frac{3}{11}\approx 27.3\%,\qquad P(B\mid A')=\frac{50}{90}=\frac{5}{9}\approx 55.6\%.$$
+    <strong>(3) 判斷獨立性：</strong>因為 $P(B\mid A)=\dfrac{3}{11}\ne\dfrac{5}{9}=P(B\mid A')$（亦不等於整體 $P(B)=\dfrac{80}{200}=40\%$），故 $A$ 與 $B$ <strong>不獨立</strong>；參加運動社團的學生同時參加音樂社團的比例明顯較低。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 37（條件百分比交叉分析判讀關聯性）</span>
+  某研究調查 $250$ 位高二學生的「每日睡眠是否滿 $7$ 小時」（事件 $A$）與「數學段考是否及格」（事件 $B$），整理得人數如下表：
+  <table>
+    <tr><th></th><th>數學及格（$B$）</th><th>數學不及格（$B'$）</th><th>合計</th></tr>
+    <tr><td>睡眠滿 $7$ 小時（$A$）</td><td>$120$</td><td>$30$</td><td>$150$</td></tr>
+    <tr><td>睡眠未滿 $7$ 小時（$A'$）</td><td>$60$</td><td>$40$</td><td>$100$</td></tr>
+    <tr><td>合計</td><td>$180$</td><td>$70$</td><td>$250$</td></tr>
+  </table>
+  (1) 將上表改寫為「列百分比」交叉分析表（算出 $P(B\mid A)$、$P(B'\mid A)$、$P(B\mid A')$、$P(B'\mid A')$ 及整體比例）；<br>
+  (2) 比較列百分比，判斷睡眠時數與段考及格是否有關聯，並說明是否能直接推論「只要多睡覺就一定會及格」。
+  <details><summary>看詳解</summary><div>
+    <strong>(1) 逐列除以該列合計：</strong><br>
+    ・睡眠滿 $7$ 小時列：$P(B\mid A)=\dfrac{120}{150}=80\%$，$P(B'\mid A)=\dfrac{30}{150}=20\%$；<br>
+    ・睡眠未滿 $7$ 小時列：$P(B\mid A')=\dfrac{60}{100}=60\%$，$P(B'\mid A')=\dfrac{40}{100}=40\%$；<br>
+    ・整體合計列：$P(B)=\dfrac{180}{250}=72\%$，$P(B')=\dfrac{70}{250}=28\%$。
+    <table>
+      <tr><th>條件百分比（列百分比）</th><th>數學及格（$B$）</th><th>數學不及格（$B'$）</th><th>列合計</th></tr>
+      <tr><td>睡眠滿 $7$ 小時（$A$）</td><td>$80\%$</td><td>$20\%$</td><td>$100\%$</td></tr>
+      <tr><td>睡眠未滿 $7$ 小時（$A'$）</td><td>$60\%$</td><td>$40\%$</td><td>$100\%$</td></tr>
+      <tr><td>全體合計</td><td>$72\%$</td><td>$28\%$</td><td>$100\%$</td></tr>
+    </table>
+    <strong>(2) 判讀：</strong>睡眠滿 $7$ 小時者的及格率為 $80\%$，比未滿 $7$ 小時者的 $60\%$ 高出 $20$ 個百分點（$P(B\mid A)\ne P(B\mid A')$），故兩變數<strong>不獨立（呈正相關）</strong>。但要注意：交叉分析呈現的是統計上的<strong>關聯</strong>，不等於直接的<strong>因果關係</strong>（例如作息規律的學生可能原本讀書習慣也較佳），不可直接推論「只要多睡就一定會及格」。
+  </div></details>
+</div>
+
 <div class="box warn">
   <span class="label">⚠️ 常見錯誤：獨立 ≠ 互斥</span>
   <ul>
@@ -813,6 +954,7 @@ $$P(\text{戴眼鏡}\mid\text{男生})=\frac{9}{22}.$$
     <li>獨立 ≠ 互斥：獨立的事件通常可以同時發生，互斥的事件則不能。</li>
     <li>獨立的事件可以用「補集 + 相乘」計算「至少一個」（例題 19、例題 22）。</li>
     <li>三個以上事件要「相互獨立」才能整個相乘；只說「兩兩獨立」不夠（延伸三）。</li>
+    <li>$2\times 2$ 列聯表四個內格與文氏圖四個互斥區域一一對應；將各列化成條件百分比後，比較 $P(B\mid A)$ 與 $P(B\mid A')$ 是否相等即可判讀獨立性與關聯性。</li>
   </ul>
 </div>
 
@@ -1314,6 +1456,7 @@ $$P(\text{戴眼鏡}\mid\text{男生})=\frac{9}{22}.$$
   <li>擲一顆公正的骰子。設 $A$＝「點數大於 $4$」、$B$＝「點數是偶數」。判斷 $A,B$ 是否獨立。<div class="answer-space"></div></li>
   <li>從一副撲克牌中抽一張，已知它是人頭牌（$J,Q,K$，共 $12$ 張），求它是紅心的機率。<div class="answer-space"></div></li>
   <li>某疾病盛行率 $10\%$，檢驗敏感度 $80\%$、偽陽性率 $10\%$。求檢驗陽性者真正生病的機率（可用「想像 $100$ 人」的方法）。<div class="answer-space"></div></li>
+  <li>某飲料店統計 $160$ 位顧客「點冰飲」（$A$）與「加珍珠」（$B$）的交叉人數：$n(A\cap B)=45$、$n(A\cap B')=75$、$n(A'\cap B)=15$、$n(A'\cap B')=25$。(1) 計算列百分比 $P(B\mid A)$ 與 $P(B\mid A')$；(2) 判斷點冰飲與加珍珠是否獨立。<div class="answer-space"></div></li>
 </ol>
 <details><summary>隨堂練習答案（完整詳解）</summary><div>
   <strong>1.</strong> 設 $E_1$＝選甲袋、$E_2$＝選乙袋，各 $\dfrac12$。甲袋紅球率 $\dfrac{4}{10}$，乙袋紅球率 $\dfrac{3}{10}$。全機率：
@@ -1331,7 +1474,8 @@ $$P(\text{戴眼鏡}\mid\text{男生})=\frac{9}{22}.$$
   <strong>10.</strong> $A=\{5,6\}$，$B=\{2,4,6\}$，$A\cap B=\{6\}$。$P(A)=\dfrac13$，$P(B)=\dfrac12$，$P(A\cap B)=\dfrac16=\dfrac13\times\dfrac12$，所以<strong>獨立</strong>。<br>
   <strong>11.</strong> 人頭牌 $12$ 張，其中紅心的人頭牌有紅心 $J$、$Q$、$K$ 共 $3$ 張。$P(\text{紅心}\mid\text{人頭牌})=\dfrac{3}{12}=\dfrac14$。<br>
   <strong>12.</strong> 想像 $100$ 人：生病 $10$ 人，陽性 $8$ 人；健康 $90$ 人，偽陽 $9$ 人。陽性共 $17$ 人，真病 $8$ 人。$P(\text{病}\mid\text{陽})=\dfrac{8}{17}\approx0.471$。<br>
-  <strong>檢查：</strong>用公式：$\dfrac{0.1\times0.8}{0.1\times0.8+0.9\times0.1}=\dfrac{0.08}{0.17}=\dfrac{8}{17}$ ✔。
+  <strong>檢查：</strong>用公式：$\dfrac{0.1\times0.8}{0.1\times0.8+0.9\times0.1}=\dfrac{0.08}{0.17}=\dfrac{8}{17}$ ✔。<br>
+  <strong>13.</strong> $n(A)=45+75=120$，$n(A')=15+25=40$。(1) $P(B\mid A)=\dfrac{45}{120}=\dfrac{3}{8}=37.5\%$，$P(B\mid A')=\dfrac{15}{40}=\dfrac{3}{8}=37.5\%$。(2) 因 $P(B\mid A)=P(B\mid A')=37.5\%=P(B)$（$P(B)=\dfrac{60}{160}=\dfrac{3}{8}$），故兩事件<strong>獨立</strong>。
 </div></details>
 
 <!-- ===================== 課後習題 ===================== -->
@@ -1398,7 +1542,7 @@ $$P(\text{戴眼鏡}\mid\text{男生})=\frac{9}{22}.$$
     <tr><th>題型</th><th>判斷線索</th><th>解法步驟</th><th>對應例題</th></tr>
     <tr><td>直接求條件機率</td><td>「已知……，求……」，條件可以直接數出來</td><td>把樣本空間縮成條件 $B$，數 $n(A\cap B)$ 與 $n(B)$</td><td>例題 1–4、8</td></tr>
     <tr><td>由條件反推數量</td><td>給了條件機率，但有一個數量未知</td><td>設未知數，列出 $\dfrac{x}{\text{條件人數}}=\text{已知比}$</td><td>例題 5、11</td></tr>
-    <tr><td>表格、列聯表</td><td>題目給兩種分類交叉的人數</td><td>先找出「已知」那一行或那一列，在那裡相除</td><td>例題 2、6</td></tr>
+    <tr><td>表格、列聯表與文氏圖對應</td><td>題目給兩種分類交叉的人數，或要求用條件百分比判讀關聯</td><td>四內格對應文氏圖四互斥區；算出列百分比 $P(B\mid A)$ 與 $P(B\mid A')$ 比較是否相等</td><td>例題 2、6、36、37</td></tr>
     <tr><td>依序發生（而且）</td><td>「先……再……」、「連續」</td><td>畫樹狀圖，每一步的分母依前面結果調整，沿路徑相乘</td><td>例題 12–14、17</td></tr>
     <tr><td>由路徑反推分支</td><td>給了路徑機率與其中一步</td><td>用乘法公式列方程，解未知的條件機率</td><td>例題 15</td></tr>
     <tr><td>放回與不放回</td><td>題目有「放回」或「不放回」字樣</td><td>放回：每步分母不變；不放回：分母減 $1$，分子看拿走什麼</td><td>例題 12、16</td></tr>
@@ -1427,6 +1571,7 @@ $$P(\text{戴眼鏡}\mid\text{男生})=\frac{9}{22}.$$
     <tr><td>條件機率</td><td>$P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$；古典情形 $=\dfrac{n(A\cap B)}{n(B)}$</td></tr>
     <tr><td>乘法公式</td><td>$P(A\cap B)=P(B)P(A\mid B)=P(A)P(B\mid A)$；三事件 $P(A\cap B\cap C)=P(A)P(B\mid A)P(C\mid A\cap B)$</td></tr>
     <tr><td>獨立</td><td>$P(A\cap B)=P(A)P(B)$；等價於 $P(A\mid B)=P(A)$。獨立 ≠ 互斥</td></tr>
+    <tr><td>列聯表與條件百分比</td><td>四內格 $(A\cap B, A\cap B', A'\cap B, A'\cap B')$ 一一對應文氏圖四互斥區；比較 $P(B\mid A)$ 與 $P(B\mid A')$ 判讀關聯性（相等 $\iff$ 獨立）</td></tr>
     <tr><td>全機率</td><td>分割 $B_1,\ldots,B_n$：$P(A)=\sum_i P(B_i)P(A\mid B_i)$</td></tr>
     <tr><td>貝氏定理</td><td>$P(B_i\mid A)=\dfrac{P(B_i)P(A\mid B_i)}{\sum_j P(B_j)P(A\mid B_j)}$</td></tr>
     <tr><td>貝氏的解讀</td><td>後驗 ∝ 先驗 × 似然；分母是所有路徑機率的總和</td></tr>

@@ -28,6 +28,7 @@
     <li>理解左極限、右極限，能用「左極限 $=$ 右極限」判斷極限是否存在。</li>
     <li>能處理分段函數在分界點的極限，並由「極限存在」反求未知參數。</li>
     <li>知道 $\dfrac00$ 是不定型，會用因式分解、約分、有理化等方法化簡後再求極限。</li>
+    <li>理解函數的<strong>連續性</strong>與<strong>介值定理</strong>（含勘根定理），能判斷方程式在指定區間是否有實根，並用<strong>二分法</strong>縮小解的範圍。</li>
   </ul>
 </div>
 
@@ -1128,7 +1129,7 @@ $$1-\cos x=2\sin^2\frac x2.$$
   <p>更重要的是，下一課要定義<strong>導數</strong>：</p>
   $$f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}.$$
   <p>這個極限要存在，分子 $f(a+h)-f(a)$ 必須隨著 $h\to0$ 趨近 $0$，也就是 $f$ 在 $a$ 必須連續。所以「<strong>可微必連續</strong>」：圖形若在 $a$ 有洞或跳躍，根本不可能有切線。反過來，連續不一定可微（例如 $y=|x|$ 在 $0$ 連續，但圖形有一個尖角，沒有唯一的切線）。這個主題會在下一課詳細討論。</p>
-  <p>此外，連續函數有「<strong>介值性質</strong>」：圖形從負跑到正，中間一定會經過 $0$。這是求方程式近似解（二分法）的理論基礎，見下面的延伸框。</p>
+  <p>此外，連續函數有「<strong>介值性質</strong>」：圖形從負跑到正，中間一定會經過 $0$。這是求方程式實根存在性與近似解（二分法）的理論基礎，見下面的介值定理。</p>
 </div>
 
 <div class="box ex">
@@ -1184,17 +1185,56 @@ $$1-\cos x=2\sin^2\frac x2.$$
   </div></details>
 </div>
 
-<div class="box ext">
-  <span class="label">🔭 延伸：介值定理與二分法</span>
-  <p><strong>介值定理（Intermediate Value Theorem）：</strong>若 $f$ 在閉區間 $[a,b]$ 上連續，且 $f(a)$ 與 $f(b)$ 異號（一個正、一個負），則存在至少一個 $c\in(a,b)$ 使得 $f(c)=0$。</p>
-  <p>白話說：<strong>連續的圖形從 $x$ 軸下方跑到上方，途中一定要穿過 $x$ 軸。</strong>（「連續」是關鍵；若圖形有跳躍，就可以從 $-1$ 直接跳到 $1$ 而不經過 $0$。）</p>
-  <p><strong>例：</strong>證明方程式 $x^3+x-1=0$ 在 $0$ 與 $1$ 之間有解。</p>
+<div class="box thm">
+  <span class="label">定理　介值定理與勘根定理（108 課綱 F-12甲-2、F-12乙-2 <a href="../sources.html#src-1">〔來源 1〕</a>）</span>
+  <p><strong>介值定理（Intermediate Value Theorem，簡稱 IVT）：</strong>設函數 $f$ 在閉區間 $[a,b]$ 上<strong>連續</strong>。若實數 $k$ 介於 $f(a)$ 與 $f(b)$ 之間（即 $f(a)\lt k\lt f(b)$ 或 $f(b)\lt k\lt f(a)$），則至少存在一點 $c\in(a,b)$，使得
+  $$f(c)=k.$$</p>
+  <p><strong>推論（勘根定理，Bolzano 定理）：</strong>在上式中取 $k=0$，即得：若 $f$ 在閉區間 $[a,b]$ 上連續，且端點函數值異號（即 $f(a)f(b)\lt 0$），則至少存在一點 $c\in(a,b)$，使得
+  $$f(c)=0.$$</p>
+  <p><strong>先備限制：</strong>介值定理的嚴格證明依賴實數完備性（上確界性質），超出高中範圍，本課直接採用（先備限制），不另作形式證明。</p>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 直觀理解：用二分法不斷對半縮小區間</span>
+  <p>想找 $c\in(a,b)$ 使 $f(c)=k$，可先令 $g(x)=f(x)-k$，把問題等價轉換為「找 $g(c)=0$」（此時 $g(a)$ 與 $g(b)$ 異號）。</p>
+  <p>取區間 $[a,b]$ 的中點 $m_1=\dfrac{a+b}{2}$：若 $g(m_1)=0$ 就已經找到了；若 $g(m_1)\ne 0$，則 $g(m_1)$ 必與 $g(a)$、$g(b)$ 其中之一異號。我們保留端點仍異號的那一半區間，記為 $[a_1,b_1]$，它的長度縮小為原來的一半 $\dfrac{b-a}{2}$。</p>
+  <p>反覆取中點、保留異號半段，便得到一連串不斷縮小的閉區間 $[a_n,b_n]$，區間長度為 $\dfrac{b-a}{2^n}\to 0$。由於圖形在 $[a,b]$ 上<strong>連續沒有斷裂</strong>，這個越夾越緊的套區間最終會鎖定一點 $c\in(a,b)$，且左右端點函數值持續異號迫使 $g(c)=0$，亦即 $f(c)=k$。這套操作稱為<strong>二分法（Bisection Method）</strong>：它不只說明了介值定理為何合理，也是電腦求方程式近似解最穩健的演算法之一。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 32（基本：一般值 $k$ 的介值定理）</span>
+  設 $f(x)=x^3+2x-1$，證明至少存在一個實數 $c\in(1,2)$，使得 $f(c)=5$。
   <details><summary>看詳解</summary><div>
-    令 $f(x)=x^3+x-1$。多項式處處連續，所以 $f$ 在 $[0,1]$ 上連續。<br>
-    計算端點值：
-    $$f(0)=0+0-1=-1\lt 0,\qquad f(1)=1+1-1=1\gt 0.$$
-    因為 $f(0)$ 與 $f(1)$ 異號，由介值定理，存在 $c\in(0,1)$ 使 $f(c)=0$。也就是說 $x^3+x-1=0$ 在 $(0,1)$ 內有解。<br>
-    <strong>二分法：</strong>取中點 $0.5$，$f(0.5)=0.125+0.5-1=-0.375\lt 0$，所以解在 $(0.5,1)$。再取 $0.75$，$f(0.75)=0.421875+0.75-1=0.171875\gt 0$，解在 $(0.5,0.75)$。反覆取中點，可以把解夾到任意精度。這個方法只用到「連續」與「異號」，不需要解方程式的公式。
+    <strong>想法：</strong>檢驗介值定理的兩個前提：(1) $f$ 在閉區間 $[1,2]$ 上連續；(2) $k=5$ 嚴格介於 $f(1)$ 與 $f(2)$ 之間。<br>
+    ① <strong>連續性：</strong>$f(x)=x^3+2x-1$ 是多項式函數，在所有實數上皆連續，特別地在閉區間 $[1,2]$ 上連續。<br>
+    ② <strong>端點值比較：</strong>
+    $$f(1)=1^3+2(1)-1=2,\qquad f(2)=2^3+2(2)-1=11.$$
+    因為 $f(1)=2\lt 5\lt 11=f(2)$，$k=5$ 介於 $f(1)$ 與 $f(2)$ 之間。<br>
+    ③ <strong>結論：</strong>由介值定理，至少存在一點 $c\in(1,2)$，使得 $f(c)=5$。∎<br>
+    <strong>補充檢驗：</strong>若改令 $g(x)=f(x)-5=x^3+2x-6$，則 $g(1)=-3\lt 0$、$g(2)=6\gt 0$，由勘根定理同樣得證。進一步代入可見 $f(1.4)=4.544\lt 5$、$f(1.5)=5.375\gt 5$，故 $c\in(1.4,1.5)$（實根約 $1.456$）。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 33（進階：非多項式方程式 $\cos x=x$ 與二分法估計）</span>
+  (1) 證明方程式 $\cos x = x$（$x$ 為弧度）在開區間 $(0,1)$ 內至少有一實根；<br>
+  (2) 利用二分法將區間對半縮小兩次，找出一個長度為 $0.25$ 的開區間包含此實根。（參考值：$\cos 0.5\approx 0.8776$、$\cos 0.75\approx 0.7317$、$\cos 1\approx 0.5403$。）
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>將方程式移項整理成 $g(x)=0$ 的形式，先驗證 $g$ 在 $[0,1]$ 上連續且端點異號，再用二分法依序檢驗中點 $0.5$ 與 $0.75$ 的正負號。<br>
+    <strong>(1) 證明實根存在：</strong>令 $g(x)=\cos x - x$。因為 $\cos x$ 與 $x$ 在所有實數上皆連續，故兩者之差 $g(x)$ 在閉區間 $[0,1]$ 上連續。<br>
+    計算端點函數值：
+    $$g(0)=\cos 0 - 0 = 1\gt 0,$$
+    $$g(1)=\cos 1 - 1\approx 0.5403 - 1 = -0.4597\lt 0.$$
+    （註：不查表也可直接判斷 $g(1)\lt 0$，因為 $0\lt 1\lt\dfrac{\pi}{2}$ 時 $\cos 1\lt 1$。）<br>
+    因為 $g(0)g(1)\lt 0$，由介值定理（勘根定理），至少存在一點 $c\in(0,1)$ 使 $g(c)=0$，即 $\cos c = c$。∎<br>
+    <strong>(2) 二分法縮小區間兩次：</strong><br>
+    ① 第一次取中點 $x=0.5$：
+    $$g(0.5)=\cos 0.5 - 0.5\approx 0.8776 - 0.5 = 0.3776\gt 0.$$
+    因 $g(0.5)\gt 0$ 且 $g(1)\lt 0$，實根必落在 $(0.5, 1)$（長度 $0.5$）。<br>
+    ② 第二次取 $(0.5,1)$ 的中點 $x=0.75$：
+    $$g(0.75)=\cos 0.75 - 0.75\approx 0.7317 - 0.75 = -0.0183\lt 0.$$
+    因 $g(0.5)\gt 0$ 且 $g(0.75)\lt 0$，由勘根定理，實根必落在 <strong>$(0.5, 0.75)$</strong>（區間長度 $0.75-0.5=0.25$）。<br>
+    <strong>檢查：</strong>方程式 $\cos x=x$ 的真實數值解約為 $0.7391$，確實落在 $(0.5,0.75)$ 內且非常接近右端點 $0.75$ ✔。
   </div></details>
 </div>
 
@@ -1209,6 +1249,15 @@ $$1-\cos x=2\sin^2\frac x2.$$
   </ul>
 </div>
 
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li><strong>連續三條件：</strong>$f(a)$ 有定義、$\displaystyle\lim_{x\to a}f(x)$ 存在、且兩者相等；分段函數在分界點須檢查左極限、右極限與函數值。</li>
+    <li><strong>介值定理與勘根定理：</strong>$f$ 在 $[a,b]$ 連續且 $k$ 介於 $f(a),f(b)$ 之間，必存在 $c\in(a,b)$ 使 $f(c)=k$；特例 $k=0$ 時，$f(a)f(b)\lt 0$ 保證 $(a,b)$ 內至少有一實根。</li>
+    <li><strong>二分法：</strong>每次取中點並保留端點異號的半區間，可將實根範圍不斷對半夾緊，適用於多項式與非多項式連續函數。</li>
+  </ol>
+</div>
+
 <!-- ===================== 練習 ===================== -->
 <h2>九、隨堂練習</h2>
 <ol class="practice">
@@ -1220,6 +1269,7 @@ $$1-\cos x=2\sin^2\frac x2.$$
   <li>求 $\displaystyle\lim_{x\to0}\frac{\sin 5x}{2x}$。<div class="answer-space"></div></li>
   <li>求 $\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}$。<div class="answer-space"></div></li>
   <li>設 $f(x)=\begin{cases}x+1,&x\lt 2,\\3x-3,&x\ge2.\end{cases}$ 判斷 $f$ 在 $x=2$ 是否連續。<div class="answer-space"></div></li>
+  <li>設 $f(x)=x^3+x-1$。(1) 利用介值定理說明方程式 $f(x)=0$ 在 $(0,1)$ 內至少有一實根；(2) 利用二分法縮小區間兩次，找出一個長度為 $0.25$ 的開區間包含此實根。<div class="answer-space"></div></li>
 </ol>
 <details><summary>隨堂練習答案</summary><div>
   1. 分子分母同除以 $x^2$：$\dfrac{5-\frac3x+\frac2{x^2}}{2+\frac1x-\frac1{x^2}}\to\dfrac52$。<br>
@@ -1229,7 +1279,8 @@ $$1-\cos x=2\sin^2\frac x2.$$
   5. $-x^2\le x^2\cos\frac1x\le x^2$，兩界都趨近 $0$，由夾擠得 $0$。<br>
   6. $\dfrac{\sin 5x}{2x}=\dfrac52\cdot\dfrac{\sin 5x}{5x}\to\dfrac52$。<br>
   7. $1-\cos x=2\sin^2\frac x2$，原式 $=2\left(\dfrac{\sin\frac x2}{x}\right)^2\to2\cdot\left(\dfrac12\right)^2=\dfrac12$。<br>
-  8. 左極限 $2+1=3$；右極限 $3(2)-3=3$；$f(2)=3(2)-3=3$。三者相等，所以<strong>連續</strong>。
+  8. 左極限 $2+1=3$；右極限 $3(2)-3=3$；$f(2)=3(2)-3=3$。三者相等，所以<strong>連續</strong>。<br>
+  9. (1) $f$ 為多項式，在 $[0,1]$ 上連續，且 $f(0)=-1\lt 0$、$f(1)=1\gt 0$，由介值定理（勘根定理）知 $(0,1)$ 內至少有一實根；(2) $f(0.5)=-0.375\lt 0\implies$ 實根在 $(0.5,1)$；$f(0.75)=0.171875\gt 0\implies$ 實根在 $(0.5,0.75)$。
 </div></details>
 
 <h2>十、課後習題</h2>
@@ -1254,6 +1305,7 @@ $$1-\cos x=2\sin^2\frac x2.$$
   <li>求 $\displaystyle\lim_{x\to\infty}\left(\sqrt{x^2+x+1}-\sqrt{x^2-x+1}\right)$。</li>
   <li>求 $\displaystyle\lim_{x\to0}\frac{1-\cos x}{x\sin x}$。</li>
   <li>求 $\displaystyle\lim_{x\to0^+}x\left\lfloor\frac1x\right\rfloor$，並說明所用的定理。</li>
+  <li>設 $f(x)=x^4+2x-3$，利用介值定理證明至少存在一實數 $c\in(1,2)$ 使得 $f(c)=10$。</li>
 </ol>
 <details><summary>課後習題答案</summary><div>
   1. 次數相同，係數比 $\dfrac42=2$。<br>
@@ -1268,7 +1320,8 @@ $$1-\cos x=2\sin^2\frac x2.$$
   10. $\displaystyle\lim_{x\to1}\frac{x^2-1}{x-1}=\lim_{x\to1}(x+1)=2$，連續要求 $a=2$。<br>
   11. 有理化：$\dfrac{(x^2+x+1)-(x^2-x+1)}{\sqrt{x^2+x+1}+\sqrt{x^2-x+1}}=\dfrac{2x}{\sqrt{x^2+x+1}+\sqrt{x^2-x+1}}$。分子分母同除以 $x$：$\dfrac{2}{\sqrt{1+\frac1x+\frac1{x^2}}+\sqrt{1-\frac1x+\frac1{x^2}}}\to\dfrac{2}{1+1}=1$。<br>
   12. 由例題 27，答案是 $\dfrac12$。<br>
-  13. 由 $t-1&lt;\lfloor t\rfloor\le t$（$t=\frac1x$）得 $1-x\lt x\lfloor\frac1x\rfloor\le1$，兩界都趨近 $1$，由<strong>夾擠定理</strong>得 $1$。
+  13. 由 $t-1&lt;\lfloor t\rfloor\le t$（$t=\frac1x$）得 $1-x\lt x\lfloor\frac1x\rfloor\le1$，兩界都趨近 $1$，由<strong>夾擠定理</strong>得 $1$。<br>
+  14. $f$ 為多項式，在 $[1,2]$ 上連續，且 $f(1)=1+2-3=0$、$f(2)=16+4-3=17$。因 $f(1)=0\lt 10\lt 17=f(2)$，由介值定理知至少存在 $c\in(1,2)$ 使得 $f(c)=10$。
 </div></details>
 
 <h2>十一、重點整理</h2>
@@ -1284,9 +1337,10 @@ $$1-\cos x=2\sin^2\frac x2.$$
     <tr><td>夾擠定理</td><td>$g\le f\le h$ 且 $\lim g=\lim h=L$ $\Rightarrow$ $\lim f=L$</td></tr>
     <tr><td>三角極限</td><td>$\displaystyle\lim_{x\to0}\frac{\sin x}{x}=1$、$\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12$（弧度制）</td></tr>
     <tr><td>連續</td><td>$\displaystyle\lim_{x\to a}f(x)=f(a)$：有定義、極限存在、兩者相等</td></tr>
+    <tr><td>介值定理與勘根定理</td><td>$f$ 在 $[a,b]$ 連續且 $k$ 介於 $f(a),f(b)$ 之間 $\Rightarrow$ 存在 $c\in(a,b)$ 使 $f(c)=k$（$k=0$ 即勘根定理 $f(a)f(b)\lt 0$）；配合二分法縮小區間</td></tr>
   </table>
   <ul>
-    <li><strong>解題流程：</strong>先直接代入 → 遇到 $\dfrac00$ 就化簡（因式分解／有理化／半角公式）→ 遇到分段或絕對值就分左右 → 遇到無窮大就比較次數或找漸近線 → 遇到震盪就找上下界夾擠。</li>
+    <li><strong>題型與解題流程：</strong>先直接代入 → 遇到 $\dfrac00$ 就化簡（因式分解／有理化／半角公式）→ 遇到分段或絕對值就分左右 → 遇到無窮大就比較次數或找漸近線 → 遇到震盪就找上下界夾擠 → 證明方程式在區間內有解就先檢驗連續性與端點值（介值／勘根定理），並可用二分法估計區間（例題 32、33）。</li>
     <li>這一課建立了「極限」這套語言；下一課〈導數與微分〉會把極限用在<strong>割線斜率的極限</strong>上，定義出切線斜率與瞬時變化率，正式進入微分學。</li>
   </ul>
 </div>

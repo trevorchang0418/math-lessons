@@ -27,6 +27,7 @@
     <li>熟練運用<strong>圓盤法</strong>與<strong>墊圈法</strong>計算繞 $x$ 軸、繞 $y$ 軸以及繞平行於坐標軸的直線所得的<strong>旋轉體體積</strong>。</li>
     <li>能利用定積分處理直線運動問題，清楚區分<strong>位移</strong>、<strong>位置</strong>與<strong>總路程</strong>，並由加速度反推速度與位置。</li>
     <li>理解<strong>淨變化量定理</strong>與<strong>連續函數的平均值</strong>（及積分均值定理），能將積分靈活應用於水量、成本、溫度與物理情境。</li>
+    <li>理解經濟學中<strong>需求函數</strong>、<strong>供給函數</strong>與<strong>市場均衡</strong>，能用定積分計算<strong>消費者剩餘（$CS$）</strong>與<strong>生產者剩餘（$PS$）</strong>並說明其幾何意義。</li>
   </ul>
 </div>
 
@@ -993,6 +994,101 @@ $$\text{位置 } s(t) \xrightarrow{\ \text{對 }t\text{ 微分}\ } \text{速度 
   </ul>
 </div>
 
+<h3>6.2　經濟學應用：消費者剩餘與生產者剩餘</h3>
+<p>定積分「兩曲線之間面積」的思想，在經濟學中也有極具代表性的應用：衡量市場交易為買賣雙方帶來的整體福利——<strong>消費者剩餘</strong>與<strong>生產者剩餘</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義與公式　市場均衡、消費者剩餘與生產者剩餘（108 課綱 F-12乙-6 <a href="../sources.html#src-1">〔來源 1〕</a>）</span>
+  <p>設商品交易量為 $q\ge 0$、單價為 $p\ge 0$：</p>
+  <ul>
+    <li><strong>需求函數</strong> $p=D(q)$（通常為遞減函數）：表示市場總購買量為 $q$ 單位時，消費者願意支付的最高單價。</li>
+    <li><strong>供給函數</strong> $p=S(q)$（通常為遞增函數）：表示市場總供應量為 $q$ 單位時，生產者願意出售的最低單價。</li>
+    <li><strong>市場均衡點</strong> $(q^*, p^*)$：需求曲線與供給曲線的交點，滿足 $D(q^*)=S(q^*)=p^*$（$q^*\gt 0$），其中 $q^*$ 為均衡數量、$p^*$ 為均衡價格。</li>
+    <li><strong>消費者剩餘（Consumer Surplus，$CS$）</strong>：消費者願意支付的總金額減去實際支付的總金額 $p^*q^*$：
+      $$CS = \int_0^{q^*} D(q)\,dq - p^*q^* = \int_0^{q^*} \bigl[D(q) - p^*\bigr]\,dq.$$</li>
+    <li><strong>生產者剩餘（Producer Surplus，$PS$）</strong>：生產者實際收到的總金額 $p^*q^*$ 減去願意出售的最低總金額：
+      $$PS = p^*q^* - \int_0^{q^*} S(q)\,dq = \int_0^{q^*} \bigl[p^* - S(q)\bigr]\,dq.$$</li>
+  </ul>
+</div>
+
+<svg width="560" height="300" viewBox="0 0 560 300" role="img" aria-label="需求曲線 p=D(q)=100-q² 與供給曲線 p=S(q)=28+6q 在市場均衡點 (6,64) 相交，上方藍色區域為消費者剩餘 CS，下方綠色區域為生產者剩餘 PS">
+  <defs>
+    <marker id="s6-cs-arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <!-- CS 與 PS 著色區域 -->
+  <polygon points="70.0,122.0 346.0,122.0 346.0,122.0 336.8,117.3 327.6,112.7 318.4,108.3 309.2,104.1 300.0,100.0 290.8,96.1 281.6,92.3 272.4,88.7 263.2,85.3 254.0,82.0 244.8,78.9 235.6,75.9 226.4,73.1 217.2,70.5 208.0,68.0 198.8,65.7 189.6,63.5 180.4,61.5 171.2,59.7 162.0,58.0 152.8,56.5 143.6,55.1 134.4,53.9 125.2,52.9 116.0,52.0 106.8,51.3 97.6,50.7 88.4,50.3 79.2,50.1 70.0,50.0" fill="#2f5d8a" fill-opacity="0.22" stroke="none"/>
+  <polygon points="70.0,194.0 346.0,122.0 70.0,122.0" fill="#3c8c74" fill-opacity="0.24" stroke="none"/>
+  <!-- 坐標軸 -->
+  <line x1="48" y1="250" x2="536" y2="250" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#s6-cs-arr)"/>
+  <line x1="70" y1="268" x2="70" y2="22" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#s6-cs-arr)"/>
+  <text x="542" y="254" font-size="14" fill="#5f6b7a" font-style="italic">q</text>
+  <text x="78" y="28" font-size="14" fill="#5f6b7a" font-style="italic">p</text>
+  <!-- 輔助虛線 -->
+  <line x1="70" y1="122" x2="346" y2="122" stroke="#1f2933" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <line x1="346" y1="122" x2="346" y2="250" stroke="#5f6b7a" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <!-- 刻度與數值 -->
+  <text x="60" y="266" font-size="12" fill="#5f6b7a">0</text>
+  <line x1="346" y1="246" x2="346" y2="254" stroke="#1f2933"/>
+  <text x="346" y="268" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1f2933">q* = 6</text>
+  <line x1="66" y1="194" x2="74" y2="194" stroke="#5f6b7a"/>
+  <text x="62" y="198" font-size="12" text-anchor="end" fill="#1f2933">28</text>
+  <line x1="66" y1="122" x2="74" y2="122" stroke="#1f2933"/>
+  <text x="62" y="126" font-size="12.5" font-weight="700" text-anchor="end" fill="#1f2933">p* = 64</text>
+  <line x1="66" y1="50" x2="74" y2="50" stroke="#5f6b7a"/>
+  <text x="62" y="54" font-size="12" text-anchor="end" fill="#1f2933">100</text>
+  <!-- 需求曲線 D(q) 與供給曲線 S(q) -->
+  <polyline fill="none" stroke="#2f5d8a" stroke-width="2.5" points="70.0,50.0 79.2,50.1 88.4,50.3 97.6,50.7 106.8,51.3 116.0,52.0 125.2,52.9 134.4,53.9 143.6,55.1 152.8,56.5 162.0,58.0 171.2,59.7 180.4,61.5 189.6,63.5 198.8,65.7 208.0,68.0 217.2,70.5 226.4,73.1 235.6,75.9 244.8,78.9 254.0,82.0 263.2,85.3 272.4,88.7 281.6,92.3 290.8,96.1 300.0,100.0 309.2,104.1 318.4,108.3 327.6,112.7 336.8,117.3 346.0,122.0 355.2,126.9 364.4,131.9 373.6,137.1 382.8,142.5 392.0,148.0 401.2,153.7 410.4,159.5 419.6,165.5 428.8,171.7 438.0,178.0 447.2,184.5 456.4,191.1 465.6,197.9 474.8,204.9 484.0,212.0 493.2,219.3"/>
+  <polyline fill="none" stroke="#3c8c74" stroke-width="2.5" points="70.0,194.0 493.2,83.6"/>
+  <!-- 市場均衡點 -->
+  <circle cx="346" cy="122" r="4.8" fill="#c0392b"/>
+  <!-- 標註（互不重疊） -->
+  <text x="165" y="96" font-size="13" font-weight="700" text-anchor="middle" fill="#2f5d8a">消費者剩餘 CS</text>
+  <text x="165" y="150" font-size="13" font-weight="700" text-anchor="middle" fill="#2c6b58">生產者剩餘 PS</text>
+  <text x="360" y="114" font-size="12.5" font-weight="700" fill="#c0392b">均衡點 (6, 64)</text>
+  <text x="412" y="72" font-size="12.5" font-weight="700" fill="#3c8c74">供給 S(q) = 28 + 6q</text>
+  <text x="415" y="220" font-size="12.5" font-weight="700" fill="#2f5d8a">需求 D(q) = 100 − q²</text>
+  <text x="290" y="290" font-size="12" text-anchor="middle" fill="#5f6b7a">CS = ∫₀⁶ [D(q) − p*] dq = 144；PS = ∫₀⁶ [p* − S(q)] dq = 108</text>
+</svg>
+
+<div class="box why">
+  <span class="label">🔍 推導與幾何意義：為什麼是兩塊曲邊面積？</span>
+  <p>把均衡交易量 $[0, q^*]$ 切成許多極小份額 $\Delta q$。對第 $k$ 小份商品而言，原本願意出高價的買家最高願付 $D(q_k)\Delta q$，但在統一的市場均衡價格下實際只需支付 $p^*\Delta q$，因此「少付而賺到」的額外福利約為 $\bigl[D(q_k)-p^*\bigr]\Delta q$。把 $[0, q^*]$ 上每一小份的差額累加並取極限，便得到定積分
+  $$CS = \int_0^{q^*} \bigl[D(q) - p^*\bigr]\,dq.$$
+  從上圖可一眼看出：<strong>消費者剩餘 $CS$</strong> 正是需求曲線 $p=D(q)$ 與水平線 $p=p^*$ 在 $[0,q^*]$ 上所圍成的面積；同理，對生產者而言，第 $k$ 小份商品原本最低只要求 $S(q_k)\Delta q$，卻能以較高的市價 $p^*\Delta q$ 賣出，額外獲得 $\bigl[p^*-S(q_k)\bigr]\Delta q$，累加取極限即得<strong>生產者剩餘 $PS$</strong>，也就是水平線 $p=p^*$ 與供給曲線 $p=S(q)$ 在 $[0,q^*]$ 上所圍成的面積。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15（應用：市場均衡、消費者剩餘與生產者剩餘）</span>
+  設某商品的需求函數為 $p=D(q)=100-q^2$，供給函數為 $p=S(q)=28+6q$（$q\ge 0$）。<br>
+  (1) 求市場均衡點 $(q^*, p^*)$；<br>
+  (2) 計算此市場在均衡狀態下的消費者剩餘 $CS$ 與生產者剩餘 $PS$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先解 $D(q)=S(q)$（記得取正根 $q^*\gt 0$）求出均衡點 $(q^*, p^*)$，再分別套用 $CS$ 與 $PS$ 的定積分公式計算（見上方示意圖）。<br>
+    <strong>(1) 求市場均衡點：</strong>令 $D(q)=S(q)$：
+    $$100-q^2 = 28+6q \implies q^2+6q-72=0 \implies (q+12)(q-6)=0.$$
+    因交易量 $q\ge 0$，捨去負根，得均衡數量 $q^*=6$。代入得均衡價格
+    $$p^* = D(6) = 100 - 6^2 = 64.$$
+    故市場均衡點為 <strong>$(6, 64)$</strong>。<br>
+    <strong>(2) 計算 $CS$ 與 $PS$：</strong><br>
+    消費者剩餘：
+    $$CS = \int_0^6 \bigl[(100-q^2) - 64\bigr]\,dq = \int_0^6 (36 - q^2)\,dq = \left[36q - \frac{q^3}{3}\right]_0^6 = 216 - 72 = 144.$$
+    生產者剩餘：
+    $$PS = \int_0^6 \bigl[64 - (28+6q)\bigr]\,dq = \int_0^6 (36 - 6q)\,dq = \left[36q - 3q^2\right]_0^6 = 216 - 108 = 108.$$
+    <strong>幾何檢查：</strong>本題供給函數 $S(q)=28+6q$ 是直線，所以 $PS$ 區域正好是底為 $6$、高為 $64-28=36$ 的直角三角形，面積 $\dfrac{1}{2}\times 6\times 36 = 108$，與定積分完全一致 ✔。
+  </div></details>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 本節小結</span>
+  <ol>
+    <li><strong>淨變化量定理：</strong>對變化率 $F'(t)$ 積分得總淨變化量 $F(b)-F(a)$；要求最終總量別忘加上初值 $F(a)$。</li>
+    <li><strong>函數平均值：</strong>$f_{\text{avg}}=\dfrac{1}{b-a}\displaystyle\int_a^b f(x)\,dx$，幾何意義為「削峰填谷」成等面積矩形。</li>
+    <li><strong>消費者與生產者剩餘：</strong>先解 $D(q^*)=S(q^*)=p^*$ 得均衡點，再分別以 $CS=\displaystyle\int_0^{q^*}[D(q)-p^*]\,dq$ 與 $PS=\displaystyle\int_0^{q^*}[p^*-S(q)]\,dq$ 求兩塊曲邊面積。</li>
+  </ol>
+</div>
+
 <div class="box ext">
   <span class="label">延伸　曲線弧長公式與物理「變力作功」初探</span>
   <p>「切細 $\to$ 近似 $\to$ 積分」的思想遠不止面積、體積與位移！另外兩個應用同樣一脈相承：</p>
@@ -1030,6 +1126,7 @@ $$\text{位置 } s(t) \xrightarrow{\ \text{對 }t\text{ 微分}\ } \text{速度 
   <li>將兩曲線 $y=x^2$ 與 $y=2x$ 所圍成的區域繞 $x$ 軸旋轉一圈，求旋轉體體積。<div class="answer-space"></div></li>
   <li>某物體沿直線運動，速度為 $v(t)=3t^2-12$（公尺/秒）。求在 $t=0$ 到 $t=3$ 秒內的：<br>(1) 位移；　　(2) 總路程。<div class="answer-space"></div></li>
   <li>求函數 $f(x)=x^2+2x$ 在區間 $[0,3]$ 上的平均值。<div class="answer-space"></div></li>
+  <li>設某商品的需求函數為 $p=D(q)=39-6q$，供給函數為 $p=S(q)=12+q^2$（$q\ge 0$）。求市場均衡點 $(q^*, p^*)$，並計算消費者剩餘 $CS$ 與生產者剩餘 $PS$。<div class="answer-space"></div></li>
 </ol>
 <details><summary>隨堂練習答案</summary><div>
   1. 解交點：$x^2-4x+3=x-1 \implies x^2-5x+4=(x-1)(x-4)=0 \implies x=1, 4$。在 $[1,4]$ 上直線在上方：<br>
@@ -1046,7 +1143,10 @@ $$\text{位置 } s(t) \xrightarrow{\ \text{對 }t\text{ 微分}\ } \text{速度 
   7. 取 $F(t)=t^3-12t$，得 $F(0)=0$、$F(2)=-16$、$F(3)=-9$。解 $v(t)=3(t-2)(t+2)=0$ 得折返點 $t=2\in[0,3]$。<br>
   　(1) 位移 $=F(3)-F(0)=-9$ 公尺；<br>
   　(2) 總路程 $=-\displaystyle\int_0^2 v(t)\,dt + \int_2^3 v(t)\,dt = -(-16) + \bigl(-9-(-16)\bigr) = 16 + 7 = 23$ 公尺。<br>
-  8. $f_{\text{avg}} = \dfrac{1}{3-0}\displaystyle\int_0^3 (x^2+2x)\,dx = \frac{1}{3}\left[\frac{x^3}{3}+x^2\right]_0^3 = \frac{1}{3}(9+9) = 6$。
+  8. $f_{\text{avg}} = \dfrac{1}{3-0}\displaystyle\int_0^3 (x^2+2x)\,dx = \frac{1}{3}\left[\frac{x^3}{3}+x^2\right]_0^3 = \frac{1}{3}(9+9) = 6$。<br>
+  9. 解均衡點：$39-6q=12+q^2\implies q^2+6q-27=(q+9)(q-3)=0$，取正根得 $q^*=3$，$p^*=39-18=21$，均衡點為 $(3,21)$。<br>
+  　$CS=\displaystyle\int_0^3 [(39-6q)-21]\,dq = \int_0^3 (18-6q)\,dq = \bigl[18q-3q^2\bigr]_0^3 = 54-27 = 27$；<br>
+  　$PS=\displaystyle\int_0^3 [21-(12+q^2)]\,dq = \int_0^3 (9-q^2)\,dq = \left[9q-\frac{q^3}{3}\right]_0^3 = 27-9 = 18$。
 </div></details>
 
 <!-- ===================== 八 ===================== -->
@@ -1123,6 +1223,7 @@ $$\text{位置 } s(t) \xrightarrow{\ \text{對 }t\text{ 微分}\ } \text{速度 
     <tr><td>旋轉體（圓盤／墊圈）</td><td>$V=\pi\displaystyle\int \bigl(R^2-r^2\bigr)\,dx$（或 $dy$）</td><td>繞哪軸就對該變數積分；永遠畫圖量「外半徑 $R$、內半徑 $r$」；先平方再相減，別漏 $\pi$！</td></tr>
     <tr><td>直線運動</td><td>位移 $\displaystyle\int_a^b v(t)\,dt$；總路程 $\displaystyle\int_a^b |v(t)|\,dt$</td><td>位置要加初值 $s(t_0)$；總路程先找 $v(t)=0$ 折返點分段取正；$a(t)\to v(t)\to s(t)$</td></tr>
     <tr><td>淨變化量與平均值</td><td>$\Delta F=\displaystyle\int_a^b F'(t)\,dt$；$f_{\text{avg}}=\dfrac{1}{b-a}\displaystyle\int_a^b f(x)\,dx$</td><td>變化率積分得淨增減（求總量別忘加初值）；平均值＝總積分 $\div$ 區間寬（削峰填谷）</td></tr>
+    <tr><td>消費者與生產者剩餘</td><td>$CS=\displaystyle\int_0^{q^*}[D(q)-p^*]\,dq$；$PS=\displaystyle\int_0^{q^*}[p^*-S(q)]\,dq$</td><td>先解 $D(q^*)=S(q^*)=p^*$ 得均衡點（取 $q^*\gt 0$），再算均衡線上、下兩塊面積</td></tr>
   </table>
   <p>恭喜你完成了高中三年級的最後一個單元〈<strong>積分的應用</strong>〉，也為整個高中數學畫下句點！這一課所有看似不同的面積、體積、運動與平均值公式，背後都源自同一個微積分靈魂——「<strong>分割、近似、累加、取極限</strong>」。帶著這套思維，之後還可以繼續探索更多主題，例如<strong>曲線弧長、曲面面積、重積分、微分方程</strong>。</p>
 </div>

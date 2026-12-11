@@ -27,6 +27,7 @@
     <li>能判斷一點在圓內、圓上或圓外，並求圓外一點到圓的最近、最遠距離與切線長。</li>
     <li>能用「圓心到直線的距離」與「判別式」兩種方法判斷直線與圓的位置關係。</li>
     <li>能求圓的切線方程式（給切點、給斜率、過圓外一點），並求弦長、弦心距、弦的中點與交點。</li>
+    <li>（延伸）認識圓的參數式並能與圓的標準式互換，利用參數式表示圓上動點坐標。</li>
   </ul>
 </div>
 
@@ -1024,6 +1025,44 @@
   </div></details>
 </div>
 
+
+<div class="box ext">
+  <span class="label">🔭 延伸　圓的參數式</span>
+  <p><em>★ 先備提醒：本段先借用高一第 17 課的三角比 $\cos\theta,\ \sin\theta$（滿足 $-1\le\cos\theta\le 1$、$-1\le\sin\theta\le 1$）與畢氏恆等式 $\cos^2\theta+\sin^2\theta=1$，第 17 課會正式學習廣義角三角比。</em></p>
+  <p>對圓心在 $(h,k)$、半徑為 $r$（$r\gt 0$）的圓 $(x-h)^2+(y-k)^2=r^2$，圓上任意一點 $P(x,y)$ 都可以用單一角度參數 $\theta$ 寫成<strong>圓的參數式</strong>：</p>
+  $$\begin{cases} x = h + r\cos\theta \\ y = k + r\sin\theta \end{cases} \qquad (0^\circ \le \theta \lt 360^\circ)$$
+  <p><strong>推導（消去參數回到標準式）：</strong>由參數式移項得 $x - h = r\cos\theta$、$y - k = r\sin\theta$，將兩式各自平方後相加：</p>
+  $$(x-h)^2 + (y-k)^2 = r^2\cos^2\theta + r^2\sin^2\theta = r^2(\cos^2\theta + \sin^2\theta) = r^2$$
+  <p>這證明參數式給出的每一點都在圓上；反過來，當 $\theta$ 從 $0^\circ$ 連續轉到 $360^\circ$（不含 $360^\circ$）時，$(x,y)$ 恰好繞圓周完整走一圈。參數式的最大優勢，是把圓上動點的兩個變數 $(x,y)$ 簡化成<strong>單一變數 $\theta$</strong>。</p>
+  <div class="box ex">
+    <span class="label">例題 34（延伸：圓的參數式與距離平方最值）</span>
+    已知圓 $C:\ x^2+y^2-4x+6y-3=0$。<br>
+    (1) 將圓 $C$ 寫成參數式，並求當 $\theta = 60^\circ$ 時圓上點 $P$ 的坐標（已知 $\cos 60^\circ=\dfrac{1}{2}$、$\sin 60^\circ=\dfrac{\sqrt{3}}{2}$）。<br>
+    (2) 若動點 $P(x,y)$ 在圓 $C$ 上移動，利用參數式求 $P$ 到點 $A(2,1)$ 的距離平方 $\overline{PA}^2$ 之最大值與最小值，並用幾何法檢查。
+    <details><summary>看詳解</summary><div>
+      <strong>想法</strong>：先配方找出圓心與半徑寫出參數式；求 $\overline{PA}^2$ 時直接代入參數式，利用 $\cos^2\theta+\sin^2\theta=1$ 與 $-1\le\sin\theta\le 1$ 即可求最值。<br>
+      <strong>逐步計算</strong>：<br>
+      (1) 配方：$(x^2-4x+4)+(y^2+6y+9) = 3+4+9 = 16 \implies (x-2)^2+(y+3)^2 = 4^2$。<br>
+      　故圓心 $O'(2,-3)$、半徑 $r=4$，圓 $C$ 的參數式為
+      $$\begin{cases} x = 2 + 4\cos\theta \\ y = -3 + 4\sin\theta \end{cases} \quad (0^\circ \le \theta \lt 360^\circ)$$
+      　當 $\theta = 60^\circ$ 時，$x = 2 + 4\cdot\dfrac{1}{2} = 4$，$y = -3 + 4\cdot\dfrac{\sqrt{3}}{2} = -3 + 2\sqrt{3}$，故 $P\left(4,\ -3+2\sqrt{3}\right)$。<br>
+      (2) 將 $P(2+4\cos\theta,\ -3+4\sin\theta)$ 代入距離平方公式：
+      $$\begin{aligned}
+      \overline{PA}^2 &= \big[(2+4\cos\theta)-2\big]^2 + \big[(-3+4\sin\theta)-1\big]^2 \\
+      &= 16\cos^2\theta + (4\sin\theta - 4)^2 \\
+      &= 16\cos^2\theta + 16\sin^2\theta - 32\sin\theta + 16 \\
+      &= 16(\cos^2\theta+\sin^2\theta) + 16 - 32\sin\theta = 32 - 32\sin\theta
+      \end{aligned}$$
+      　因為 $-1 \le \sin\theta \le 1$，所以：
+      <ul>
+        <li>當 $\sin\theta = -1$（$\theta=270^\circ$）時，$\overline{PA}^2$ 有最大值 $32 - 32(-1) = 64$（此時 $P(2,-7)$）。</li>
+        <li>當 $\sin\theta = 1$（$\theta=90^\circ$）時，$\overline{PA}^2$ 有最小值 $32 - 32(1) = 0$（此時 $P(2,1)$ 與 $A$ 重合）。</li>
+      </ul>
+      <strong>檢查</strong>：(1) 代回標準式 $(4-2)^2+(-3+2\sqrt{3}+3)^2 = 4+12 = 16$ ✓；(2) 圓心 $O'(2,-3)$ 到 $A(2,1)$ 的距離 $\overline{O'A} = 4 = r$，可見 $A$ 就在圓上，因此最近距離 $4-4=0$（平方 $0$）、最遠距離 $4+4=8$（平方 $64$），與參數式完全一致 ✓。
+    </div></details>
+  </div>
+</div>
+
 <!-- ============ 題型 ============ -->
 <h2>七、題型整理</h2>
 <p>這一課的題目看起來變化很多，但大部分都可以歸到下面的題型。每一型都寫出<strong>判斷線索</strong>（題目出現什麼字眼時想到它）、<strong>解題步驟</strong>，以及<strong>對應例題</strong>。先找題型，再套步驟，最後用檢查確認。</p>
@@ -1054,6 +1093,7 @@
   <tr><td>12. 過圓外一點的切線</td><td>給圓外一點，求切線方程式或切點</td><td>設點斜式，令距離等於 $r$；注意鉛直線 $x=x_0$；切點由 $x_0x+y_0y=r^2$ 求</td><td>例 28、29</td></tr>
   <tr><td>13. 弦長與弦心距</td><td>給弦長求參數；或給直線與圓求弦長</td><td>先求弦心距 $d$，再用 $2\sqrt{r^2-d^2}$；反過來由弦長求 $d$ 再列式</td><td>例 30、31、33</td></tr>
   <tr><td>14. 弦的中點</td><td>給弦的中點坐標，求弦所在直線</td><td>圓心與中點連線 $\perp$ 弦，用點斜式；再求弦長</td><td>例 32</td></tr>
+  <tr><td>15. 圓的參數式（延伸）</td><td>用角度 $\theta$ 表示圓上動點或求參數式坐標與最值</td><td>先配方找圓心 $(h,k)$ 與半徑 $r$，寫成 $(h+r\cos\theta,\ k+r\sin\theta)$，搭配 $\cos^2\theta+\sin^2\theta=1$ 化簡</td><td>例 34；隨堂 11</td></tr>
 </table>
 
 <div class="box warn">
@@ -1079,6 +1119,7 @@
   <li>求直線 $3x-y+c=0$ 與圓 $x^2+y^2=10$ 相切時 $c$ 的值，並寫出對應的兩條直線方程式 $y=3x+c$。<div class="answer-space"></div></li>
   <li>點 $(a,2)$ 在圓 $(x-1)^2+(y-2)^2=9$ 的內部，求 $a$ 的範圍。<div class="answer-space"></div></li>
   <li>求通過 $(0,0)$、$(4,0)$、$(0,2)$ 三點的圓方程式，並寫出圓心與半徑。<div class="answer-space"></div></li>
+  <li>（延伸）將圓 $(x+1)^2+(y-2)^2=9$ 寫成參數式（$0^\circ\le\theta\lt 360^\circ$），求當 $\theta=30^\circ$ 時圓上點的坐標（已知 $\cos 30^\circ=\dfrac{\sqrt{3}}{2}$、$\sin 30^\circ=\dfrac{1}{2}$），並求此圓上點 $P(x,y)$ 的 $y$ 坐標最大值與最小值。<div class="answer-space"></div></li>
 </ol>
 <details><summary>隨堂練習答案與詳解</summary><div>
   1. 半徑平方 $r^2=(2+1)^2+(0-4)^2=9+16=25$，方程式 $(x+1)^2+(y-4)^2=25$。<br>
@@ -1091,7 +1132,8 @@
   7. 代入圓：$x^2+(x+1)^2=13\Rightarrow 2x^2+2x-12=0\Rightarrow x^2+x-6=0\Rightarrow (x+3)(x-2)=0$，$x=2$ 或 $x=-3$。代回直線：$(2,3)$、$(-3,-2)$。檢查：$(2,3)$ 在圓上 $4+9=13$ ✓。<br>
   8. 圓心 $(0,0)$，半徑 $\sqrt{10}$。$\dfrac{|c|}{\sqrt{9+1}}=\sqrt{10}\Rightarrow |c|=10\Rightarrow c=\pm10$。對應直線 $y=3x+10$ 與 $y=3x-10$。<br>
   9. 代入 $(a,2)$：$(a-1)^2+(2-2)^2\lt 9\Rightarrow |a-1|\lt 3\Rightarrow -2\lt a\lt 4$。<br>
-  10. 設 $x^2+y^2+dx+ey+f=0$。代 $(0,0)$：$f=0$；代 $(4,0)$：$16+4d=0$，$d=-4$；代 $(0,2)$：$4+2e=0$，$e=-2$。得 $x^2+y^2-4x-2y=0$，配方 $(x-2)^2+(y-1)^2=5$。圓心 $(2,1)$，半徑 $\sqrt5$。檢查：$(0,2)$ 代入 $0+4-0-4=0$ ✓。
+  10. 設 $x^2+y^2+dx+ey+f=0$。代 $(0,0)$：$f=0$；代 $(4,0)$：$16+4d=0$，$d=-4$；代 $(0,2)$：$4+2e=0$，$e=-2$。得 $x^2+y^2-4x-2y=0$，配方 $(x-2)^2+(y-1)^2=5$。圓心 $(2,1)$，半徑 $\sqrt5$。檢查：$(0,2)$ 代入 $0+4-0-4=0$ ✓。<br>
+  11. 圓心 $(-1,2)$、半徑 $r=3$，參數式為 $x=-1+3\cos\theta,\ y=2+3\sin\theta$（$0^\circ\le\theta\lt 360^\circ$）。當 $\theta=30^\circ$ 時，坐標為 $\left(-1+\dfrac{3\sqrt{3}}{2},\ \dfrac{7}{2}\right)$。因 $-1\le\sin\theta\le 1$，故 $y=2+3\sin\theta$ 的最大值為 $2+3=5$，最小值為 $2-3=-1$。
 </div></details>
 
 <!-- ============ 課後 ============ -->
@@ -1180,6 +1222,7 @@
     <tr><td>切線</td><td>給切點：「代一半」；給斜率或過圓外一點：設直線、令 $d=r$（注意鉛直線）</td></tr>
     <tr><td>弦</td><td>弦長 $2\sqrt{r^2-d^2}$；弦中點 $=$ 圓心到弦的垂足</td></tr>
     <tr><td>圓上點到直線</td><td>最近 $d-r$、最遠 $d+r$（$d\gt r$ 時）</td></tr>
+    <tr><td>參數式（延伸）</td><td>$(x,y)=(h+r\cos\theta,\ k+r\sin\theta)$（$0^\circ\le\theta\lt 360^\circ$）；消去 $\theta$ 用 $\cos^2\theta+\sin^2\theta=1$（先借用第 17 課三角比）</td></tr>
   </table>
   <ul>
     <li>一切問題的核心：<strong>把幾何關係翻譯成「距離與半徑的比較」</strong>。</li>

@@ -28,6 +28,7 @@
     <li>記住 <strong>68-95-99.7 經驗法則</strong>，能用它快速估計機率，並知道它只適用於對稱的 $\mu\pm k\sigma$ 區間。</li>
     <li>理解<strong>二項分布的常態近似</strong>（含連續修正）與<strong>樣本平均數的分布</strong>（$E(\bar X)=\mu$、$\sigma_{\bar X}=\sigma/\sqrt n$）。</li>
     <li>能計算母體標準差已知時的 <strong>95%、99% 信賴區間</strong>，說明它的正確意義（不是「母體平均有 $95\%$ 機率落在區間裡」），並分析樣本數與誤差的關係。</li>
+    <li>理解<strong>簡單隨機抽樣</strong>與亂數抽樣概念，能推導並計算大樣本下<strong>母體比例 $p$ 的信賴區間</strong>及所需樣本數。</li>
   </ul>
 </div>
 
@@ -787,6 +788,15 @@
   也是隨機變數，它的機率分布稱為<strong>抽樣分布</strong>。</p>
 </div>
 
+<div class="box def">
+  <span class="label">定義　簡單隨機抽樣與亂數抽樣（99 課綱 <a href="../sources.html#src-3">〔來源 3〕</a><a href="../sources.html#src-4">〔來源 4〕</a>）</span>
+  <p>實務上該怎麼抽出「沒有偏見」的樣本？最基礎的方法是<strong>簡單隨機抽樣（Simple Random Sampling）</strong>：從母體中抽出 $n$ 個個體，使得<strong>母體中每個個體被抽中的機率相等</strong>（且任一組大小為 $n$ 的樣本被選中的機會相同）。當母體規模遠大於樣本數（或採抽出放回）時，各次抽取結果可視為<strong>彼此獨立</strong>且同分布。</p>
+  <ul>
+    <li><strong>實作方式（亂數表與電腦亂數）：</strong>先將母體所有個體依序編號（例如 $001, 002, \dots, 500$），再從<strong>亂數表</strong>隨機選取起點，按固定位數逐一讀取編號，遇到超過範圍或重複的編號便略過，直到抽滿 $n$ 個為止；現代調查則多以<strong>電腦亂數產生器</strong>直接抽出隨機編號。</li>
+    <li><strong>為何重要：</strong>若改用便利抽樣（例如只在某校門口攔訪路人），會導致部分族群被抽中機率偏高而產生抽樣偏誤，後續的常態近似與信賴區間公式都將失效。</li>
+  </ul>
+</div>
+
 <div class="box thm">
   <span class="label">性質　樣本平均數的平均與標準差</span>
   <p>設母體平均為 $\mu$、標準差為 $\sigma$，樣本 $X_1,\dots,X_n$ 獨立同分布，則
@@ -916,6 +926,7 @@
     <li>母體為常態時，$\bar X\sim N(\mu,\sigma^2/n)$；一般母體在 $n$ 夠大時，由中央極限定理近似得到同樣結論。</li>
     <li>標準化樣本平均數時，分母要用 $\sigma/\sqrt n$。</li>
     <li>樣本越大，樣本平均數越集中，這是信賴區間能夠變窄的原因。</li>
+    <li><strong>簡單隨機抽樣</strong>確保每個個體被抽中機率相等且樣本近似獨立，通常透過亂數表或電腦亂數實作，是所有統計推論的前提。</li>
   </ol>
 </div>
 
@@ -1080,6 +1091,63 @@
   </div></details>
 </div>
 
+<h3>7.2　母體比例 $p$ 的信賴區間</h3>
+<p>在民意調查、產品不良率檢驗或醫學有效率統計中，我們關心的往往不是平均身高，而是<strong>母體中具有某特徵的比例 $p$</strong>。結合第五節「二項分布的常態近似」與簡單隨機抽樣，就能正式推導母體比例 $p$ 的信賴區間。</p>
+
+<div class="box thm">
+  <span class="label">定理　母體比例 $p$ 的信賴區間（99 課綱 <a href="../sources.html#src-3">〔來源 3〕</a><a href="../sources.html#src-4">〔來源 4〕</a>）</span>
+  <p>設母體中具某特徵的真實比例為 $p$。以簡單隨機抽樣抽出 $n$ 個樣本，其中具該特徵的個數為 $X$，定義<strong>樣本比例</strong> $\hat p = \dfrac{X}{n}$。當滿足大樣本條件 <strong>$n\hat p\ge 5$ 且 $n(1-\hat p)\ge 5$</strong> 時，母體比例 $p$ 在信心水準 $1-\alpha$ 下的信賴區間為：</p>
+  $$\hat p \pm z_{\alpha/2}\sqrt{\frac{\hat p(1-\hat p)}{n}}.$$
+  <ul>
+    <li><strong>$95\%$ 信賴區間：</strong>取 $z_{0.025}=1.96$（簡化估計亦常用 $z\approx 2$），即
+      $$\hat p \pm 1.96\sqrt{\frac{\hat p(1-\hat p)}{n}} \qquad\left(\text{簡化估計：}\hat p \pm 2\sqrt{\frac{\hat p(1-\hat p)}{n}}\right).$$</li>
+    <li><strong>保守所需樣本數：</strong>因對任意 $p\in[0,1]$ 恆有 $p(1-p)=\dfrac{1}{4}-\left(p-\dfrac{1}{2}\right)^2\le\dfrac{1}{4}$（即 $\sqrt{p(1-p)}\le 0.5$），故若事先不知 $p$ 且希望誤差限不超過 $E_0$，保守所需樣本數為 $n\ge\left(\dfrac{z_{\alpha/2}}{2E_0}\right)^2$（無條件進位）。</li>
+  </ul>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 推導：從二項分布常態近似到母體比例信賴區間</span>
+  <p>在簡單隨機抽樣（大母體近似獨立）下，每個體是否具該特徵可視為一次白努利試驗，成功個數 $X\sim B(n,p)$，具有 $E(X)=np$ 與 $\operatorname{Var}(X)=np(1-p)$。將 $X$ 除以樣本數 $n$ 得樣本比例 $\hat p = \dfrac{X}{n}$：</p>
+  $$E(\hat p)=\frac{E(X)}{n}=p,\qquad \operatorname{Var}(\hat p)=\frac{\operatorname{Var}(X)}{n^2}=\frac{p(1-p)}{n},\qquad \sigma_{\hat p}=\sqrt{\frac{p(1-p)}{n}}.$$
+  <p>由第五節二項分布的常態近似，當 $n$ 足夠大時，$\hat p$ 近似服從常態分布 $N\!\left(p,\,\dfrac{p(1-p)}{n}\right)$，故標準化統計量 $Z=\dfrac{\hat p - p}{\sqrt{p(1-p)/n}}$ 近似標準常態 $N(0,1)$。因此有</p>
+  $$P\!\left(\left|\hat p - p\right|\le z_{\alpha/2}\sqrt{\frac{p(1-p)}{n}}\right)\approx 1-\alpha.$$
+  <p><strong>為什麼把根號裡的 $p$ 換成 $\hat p$？</strong>因為真實母體比例 $p$ 正是我們不知道的目標值！在大樣本條件（$n\hat p\ge 5$ 且 $n(1-\hat p)\ge 5$）下，樣本比例 $\hat p$ 會高度集中在 $p$ 附近，因此直接以 $\hat p$ 代入估計標準誤差 $\sqrt{\dfrac{\hat p(1-\hat p)}{n}}$，誤差極小且可直接計算出區間端點。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 31（應用：民調支持度的 95% 信賴區間）</span>
+  <p>某研究機構以簡單隨機抽樣訪問 $n=1000$ 位選民，其中有 $600$ 人支持某項政策。<br>
+  (1) 檢驗大樣本條件並求樣本比例 $\hat p$；<br>
+  (2) 取 $z=1.96$ 求該政策真實支持率 $p$ 的 $95\%$ 信賴區間（取至小數第四位），並與簡化估計 $z=2$ 的結果比較。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法：</strong>先算 $\hat p = X/n$ 並檢驗 $n\hat p\ge 5$ 與 $n(1-\hat p)\ge 5$，再算標準誤差 $\sqrt{\dfrac{\hat p(1-\hat p)}{n}}$ 與誤差限 $E$。</p>
+    <p><strong>(1)</strong> $\hat p = \dfrac{600}{1000}=0.6$。檢驗大樣本條件：$n\hat p=600\ge 5$、$n(1-\hat p)=400\ge 5$，符合常態近似條件。</p>
+    <p><strong>(2)</strong> 標準誤差為
+    $$\sqrt{\frac{\hat p(1-\hat p)}{n}} = \sqrt{\frac{0.6\times 0.4}{1000}} = \sqrt{0.00024} \approx 0.015492.$$
+    取 $z=1.96$ 時，誤差限 $E = 1.96\times 0.015492 \approx 0.030364$（約 $3.04\%$），故 $95\%$ 信賴區間為
+    $$(0.6 - 0.030364,\ 0.6 + 0.030364) \approx (0.5696,\ 0.6304)\quad\text{（約 }56.96\%\text{ 至 }63.04\%\text{）}.$$
+    若改採簡化估計 $z=2$，則 $E \approx 2\times 0.015492 \approx 0.030984$（約 $3.10\%$），信賴區間約為 $(0.5690,\ 0.6310)$，略寬一點，常用於快速估算。</p>
+    <p><strong>檢查：</strong>區間以 $\hat p=0.6$ 為中心，且整個區間都在 $0.5$ 之上；同時本題誤差限約 $\pm 3.04\%$，略小於例題 27 用最保守 $p=0.5$ 算出的 $\pm 3.10\%$ ✔。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 32（逆向：估計民調所需樣本數）</span>
+  <p>某機構欲調查市民對新公車路線的滿意度比例 $p$，希望在 $95\%$ 信心水準（取 $z=1.96$）下，抽樣誤差限不超過 $2.5\%$（即 $E_0=0.025$）。<br>
+  (1) 若事前對 $p$ 毫無資訊，採保守估計至少應抽多少人？<br>
+  (2) 若先前調查顯示滿意度約為 $0.8$，改以 $\hat p=0.8$ 估算，至少應抽多少人？</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法：</strong>由誤差限不等式 $z\sqrt{\dfrac{\hat p(1-\hat p)}{n}}\le E_0$ 反解 $n\ge \left(\dfrac{z}{E_0}\right)^2\hat p(1-\hat p)$，無先驗資訊時取最大值 $\hat p(1-\hat p)=0.25$，結果務必無條件進位。</p>
+    <p><strong>(1) 保守估計（取 $\hat p=0.5$）：</strong>
+    $$n \ge \left(\frac{1.96}{2\times 0.025}\right)^2 = (39.2)^2 = 1536.64.$$
+    無條件進位，至少應抽 <strong>$1537$ 人</strong>。</p>
+    <p><strong>(2) 利用先驗資訊（$\hat p=0.8$）：</strong>此時 $\hat p(1-\hat p)=0.8\times 0.2=0.16$，
+    $$n \ge \left(\frac{1.96}{0.025}\right)^2\times 0.16 = (78.4)^2\times 0.16 = 6146.56\times 0.16 = 983.4496.$$
+    無條件進位，至少應抽 <strong>$984$ 人</strong>。</p>
+    <p><strong>檢查：</strong>當比例越靠近 $0$ 或 $1$ 時，$p(1-p)$ 越小，所需樣本數明顯比保守估計少（$984\lt 1537$）；代回 $n=984$ 檢驗，$1.96\sqrt{0.16/984}\approx 0.02499\le 0.025$ ✔。</p>
+  </div></details>
+</div>
+
 <div class="box warn">
   <span class="label">⚠️ 本節常見錯誤</span>
   <ol>
@@ -1103,6 +1171,7 @@
     <li>區間的正確意義：這個方法重複使用時，約有 $95\%$ 的區間蓋到真正的 $\mu$；$\mu$ 本身不是隨機的。</li>
     <li>信心越高區間越寬；樣本數越多區間越窄；誤差限 $E=z\dfrac{\sigma}{\sqrt n}$，要求 $n\ge\left(\dfrac{z\sigma}{E_0}\right)^2$。</li>
     <li>由區間反推時，中心是 $\bar x$，半寬是 $E$。</li>
+    <li><strong>母體比例 $p$ 的信賴區間：</strong>大樣本（$n\hat p\ge 5$ 且 $n(1-\hat p)\ge 5$）下為 $\hat p\pm z_{\alpha/2}\sqrt{\dfrac{\hat p(1-\hat p)}{n}}$；事前不知 $p$ 時可取 $\hat p=0.5$ 保守估計樣本數。</li>
   </ol>
 </div>
 
@@ -1131,6 +1200,7 @@
   <li>已知 $\bar x=20.3$、$\sigma=3$、$n=36$，求 $\mu$ 的 $99\%$ 信賴區間（取到小數第二位）。<div class="answer-space"></div></li>
   <li>設 $X\sim N(70,8^2)$，求 $P(X \ge 78)$。<div class="answer-space"></div></li>
   <li>某常態變數 $X\sim N(\mu,\sigma^2)$ 中，$\mu=50$，且 $P(X \le 40)=0.1587$，求 $\sigma$。<div class="answer-space"></div></li>
+  <li>以簡單隨機抽樣訪問 $n=400$ 位高中生，有 $256$ 人表示每天喝水達 $1500$ 毫升。檢驗大樣本條件並取 $z=1.96$，求全體高中生達標比例 $p$ 的 $95\%$ 信賴區間（取至小數第四位）。<div class="answer-space"></div></li>
 </ol>
 <details><summary>隨堂練習答案</summary><div>
   1. $\dfrac1{16}=0.0625$（三角形底 $0.5$、高 $f(0.5)=0.25$，面積 $\tfrac12\cdot0.5\cdot0.25$）。<br>
@@ -1149,7 +1219,8 @@
   14. $\sigma_{\bar X}=\dfrac{9}{\sqrt{36}}=1.5$，$P(\bar X \le \mu-1.5)=\Phi(-1)=1-\Phi(1)=0.1587$。<br>
   15. $E=2.576\cdot\dfrac{3}{6}=1.288$，區間為 $(20.3-1.288,\ 20.3+1.288)=(19.012,\ 21.588)\approx(19.01,\ 21.59)$。<br>
   16. $z=\dfrac{78-70}{8}=1$，$P(X \ge 78)=1-\Phi(1)=0.1587$。<br>
-  17. $\Phi\!\left(\dfrac{40-50}{\sigma}\right)=0.1587=\Phi(-1)$，故 $\dfrac{-10}{\sigma}=-1$，得 $\sigma=10$。
+  17. $\Phi\!\left(\dfrac{40-50}{\sigma}\right)=0.1587=\Phi(-1)$，故 $\dfrac{-10}{\sigma}=-1$，得 $\sigma=10$。<br>
+  18. $\hat p=\dfrac{256}{400}=0.64$，$n\hat p=256\ge 5$、$n(1-\hat p)=144\ge 5$（符合大樣本條件）。標準誤差 $\sqrt{\dfrac{0.64\times 0.36}{400}}=\dfrac{0.8\times 0.6}{20}=0.024$，誤差限 $E=1.96\times 0.024=0.04704$。信賴區間為 $(0.64-0.04704,\ 0.64+0.04704)=(0.59296,\ 0.68704)\approx(0.5930,\ 0.6870)$。
 </div></details>
 
 <!-- ===================== 課後習題 ===================== -->
@@ -1229,6 +1300,7 @@
     <tr><td>樣本平均</td><td>$E(\bar X)=\mu$，$\sigma_{\bar X}=\dfrac{\sigma}{\sqrt n}$</td><td>獨立同分布；常態母體精確成立</td></tr>
     <tr><td>信賴區間</td><td>$\bar x\pm z\cdot\dfrac{\sigma}{\sqrt n}$</td><td>$z=1.96$（$95\%$），$2.576$（$99\%$）</td></tr>
     <tr><td>所需樣本數</td><td>$n\ge\left(\dfrac{z\sigma}{E_0}\right)^2$</td><td>結果無條件進位</td></tr>
+    <tr><td>母體比例信賴區間</td><td>$\hat p\pm z_{\alpha/2}\sqrt{\dfrac{\hat p(1-\hat p)}{n}}$</td><td>簡單隨機抽樣；$n\hat p, n(1-\hat p)\ge 5$；保守樣本數 $n\ge\left(\dfrac{z}{2E_0}\right)^2$</td></tr>
   </table>
   <p><strong>題型整理</strong></p>
   <ul>
@@ -1237,6 +1309,7 @@
     <li><strong>二項近似</strong>：先檢查 $np$、$nq$，再加上連續修正。</li>
     <li><strong>樣本平均的機率</strong>：標準化時分母用 $\sigma/\sqrt n$，不是 $\sigma$。</li>
     <li><strong>信賴區間</strong>：中心是 $\bar x$，半寬是 $z\sigma/\sqrt n$；解釋時說「方法」的覆蓋率，不說「$\mu$ 的機率」。</li>
+    <li><strong>母體比例信賴區間與抽樣</strong>：先確保簡單隨機抽樣與 $n\hat p, n(1-\hat p)\ge 5$，再套 $\hat p\pm z\sqrt{\hat p(1-\hat p)/n}$；估計樣本數不知 $p$ 時取 $0.5$。</li>
   </ul>
   <p><strong>常見錯誤速查</strong></p>
   <table>
@@ -1260,6 +1333,7 @@
     <li>判斷二項分布能否用常態近似，並正確使用連續修正。</li>
     <li>寫出 $\bar X$ 的平均與標準差，並用 $\sigma/\sqrt n$ 標準化。</li>
     <li>計算 $95\%$ 與 $99\%$ 信賴區間，並說明它的正確意義。</li>
+    <li>說明簡單隨機抽樣的概念，並計算大樣本下母體比例 $p$ 的信賴區間與所需樣本數。</li>
   </ul>
 
   <p>機率與統計的部分到這裡告一段落。本課把隨機性放進了「連續的曲線」，又從樣本推論到母體。下一課〈複數與複數平面〉換到另一個方向：把形如 $a+bi$ 的數畫成平面上的點，從代數走進幾何。</p>

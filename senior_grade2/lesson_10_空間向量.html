@@ -22,7 +22,7 @@
 <div class="box goal">
   <span class="label">🎯 學習目標</span>
   <ul>
-    <li>熟悉空間坐標系，能求空間中兩點距離、點在坐標軸與坐標平面上的投影與對稱點。</li>
+    <li>熟悉空間坐標系，能求空間中兩點距離、點在坐標軸與坐標平面上的投影與對稱點，並能由經緯度寫出球面點的空間坐標。</li>
     <li>能用坐標表示空間向量，並做加減、係數積、長度、單位向量與平行的判斷。</li>
     <li>能用分點公式求內分點、重心，並判斷三點共線。</li>
     <li>能用坐標計算空間向量的內積，求夾角、判斷垂直、求正射影與三角形面積。</li>
@@ -364,6 +364,55 @@
   </div></details>
 </div>
 
+
+<h3>（四）延伸應用：由經緯度求空間坐標</h3>
+<div class="box ext">
+  <span class="label">延伸　球面經緯度與空間直角坐標（108 課綱 G-11B-4）</span>
+  <p>在 <strong>高二第 9 課〈空間概念〉</strong> 中，我們已學過地球球面上的經線、緯線，以及緯度 $\phi$ 的緯線圓半徑為 $r_\phi = R\cos\phi$。現在把地球放進空間直角坐標系（對應 108 課綱 <strong>G-11B-4</strong> <a href="../sources.html#src-1">〔來源 1〕</a><a href="../sources.html#src-2">〔來源 2〕</a>），就能把地球表面任一點的經緯度直接換算成空間坐標 $(x,y,z)$：</p>
+  <ul>
+    <li>設地球為半徑 $R$ 的球體，<strong>球心在原點 $O(0,0,0)$</strong>；</li>
+    <li><strong>北極</strong>在正向 $z$ 軸上，坐標為 $(0,0,R)$；赤道落在 $xy$ 平面（$z=0$）；</li>
+    <li><strong>本初子午線（經度 $0^\circ$）</strong>與赤道交點在正向 $x$ 軸上，坐標為 $(R,0,0)$；</li>
+    <li><strong>東經 $90^\circ$</strong> 與赤道交點在正向 $y$ 軸上，坐標為 $(0,R,0)$（符合右手坐標系）。</li>
+  </ul>
+  <p>約定<strong>北緯取正、南緯取負</strong>（$-90^\circ \le \phi \le 90^\circ$），<strong>東經取正、西經取負</strong>（$-180^\circ \lt \lambda \le 180^\circ$）。則位於緯度 $\phi$、經度 $\lambda$ 的點 $P$，其空間直角坐標為：</p>
+  $$P\big(R\cos\phi\cos\lambda,\ R\cos\phi\sin\lambda,\ R\sin\phi\big)$$
+</div>
+
+<div class="box why">
+  <span class="label">🔍 推導與驗算</span>
+  <p><strong>第一步（求 $z$ 坐標）</strong>：點 $P$ 與赤道平面的仰角即緯度 $\phi$，且 $\overline{OP}=R$，故 $P$ 在 $z$ 軸方向的高度為 $z = R\sin\phi$。</p>
+  <p><strong>第二步（投影到赤道面，連結第 9 課緯線圓半徑）</strong>：設 $P$ 在 $xy$ 平面（赤道面）上的投影點為 $H(x,y,0)$，則 $H$ 到原點 $O$ 的距離恰等於高二第 9 課所學的緯線圓半徑 $r_\phi = R\cos\phi$。</p>
+  <p><strong>第三步（在 $xy$ 平面用極坐標求 $x,y$）</strong>：從正向 $x$ 軸（本初子午線）逆時針轉過經度角 $\lambda$ 即到達射線 $\overrightarrow{OH}$，由高一第 17 課的極坐標公式得：
+  $$x = r_\phi\cos\lambda = R\cos\phi\cos\lambda,\qquad y = r_\phi\sin\lambda = R\cos\phi\sin\lambda.$$</p>
+  <p><strong>驗算（點 $P$ 確在半徑 $R$ 的球面上）</strong>：
+  $$x^2+y^2+z^2 = R^2\cos^2\phi(\cos^2\lambda+\sin^2\lambda)+R^2\sin^2\phi = R^2(\cos^2\phi+\sin^2\phi)=R^2 \quad \checkmark.$$</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 78（應用：由經緯度求空間坐標、直線距離與球心夾角）</span>
+  <p>設地球半徑為 $R$，依上述空間坐標系：點 $A$ 位於北緯 $30^\circ$、東經 $0^\circ$；點 $B$ 位於北緯 $30^\circ$、東經 $60^\circ$。<br>
+  (1) 求 $A,B$ 兩點的空間直角坐標（以 $R$ 表示）；<br>
+  (2) 求 $A,B$ 兩點的空間直線距離 $\overline{AB}$；<br>
+  (3) 求球心夾角 $\angle AOB$ 的餘弦值 $\cos\angle AOB$。</p>
+  <details><summary>看詳解</summary><div>
+    <p><strong>想法</strong>：先套用經緯度轉空間坐標公式求出 $A,B$，再用空間兩點距離公式求 $\overline{AB}$，最後在 $\triangle AOB$ 中用餘弦定理（或第四節的空間向量內積）求 $\cos\angle AOB$。</p>
+    <p><strong>(1) 求空間坐標：</strong><br>
+    ・點 $A$（$\phi=30^\circ,\ \lambda=0^\circ$）：$\cos 30^\circ=\dfrac{\sqrt3}{2},\ \sin 30^\circ=\dfrac12,\ \cos 0^\circ=1,\ \sin 0^\circ=0$，得
+    $$A\left(\frac{\sqrt3}{2}R,\ 0,\ \frac12 R\right).$$
+    ・點 $B$（$\phi=30^\circ,\ \lambda=60^\circ$）：$\cos 60^\circ=\dfrac12,\ \sin 60^\circ=\dfrac{\sqrt3}{2}$，得
+    $$B\left(\frac{\sqrt3}{2}R\cdot\frac12,\ \frac{\sqrt3}{2}R\cdot\frac{\sqrt3}{2},\ \frac12 R\right)=\left(\frac{\sqrt3}{4}R,\ \frac34 R,\ \frac12 R\right).$$
+    （驗算：$B$ 到原點距離平方為 $\left(\frac{3}{16}+\frac{9}{16}+\frac{1}{4}\right)R^2=R^2$ ✓。）</p>
+    <p><strong>(2) 求空間直線距離 $\overline{AB}$：</strong>
+    $$\overline{AB}^2=\left(\frac{\sqrt3}{4}R-\frac{\sqrt3}{2}R\right)^2+\left(\frac34 R-0\right)^2+\left(\frac12 R-\frac12 R\right)^2=\left(\frac{3}{16}+\frac{9}{16}+0\right)R^2=\frac34 R^2,$$
+    故 $\overline{AB}=\dfrac{\sqrt3}{2}R$。（幾何檢查：$A,B$ 同在北緯 $30^\circ$ 緯線圓上，圓半徑為 $r_{30^\circ}=\dfrac{\sqrt3}{2}R$，經度差 $60^\circ$ 構成正三角形，弦長恰等於緯線圓半徑 $\dfrac{\sqrt3}{2}R$ ✓。）</p>
+    <p><strong>(3) 求球心夾角 $\cos\angle AOB$：</strong><br>
+    在 $\triangle AOB$ 中，兩腰 $\overline{OA}=\overline{OB}=R$，由餘弦定理得
+    $$\cos\angle AOB=\frac{R^2+R^2-\overline{AB}^2}{2R^2}=\frac{2R^2-\frac34 R^2}{2R^2}=\frac{5}{8}.$$
+    （學完第四節內積後，亦可直接計算 $\cos\angle AOB=\dfrac{\overrightarrow{OA}\cdot\overrightarrow{OB}}{R^2}=\dfrac{\sqrt3}{2}\cdot\dfrac{\sqrt3}{4}+0+\dfrac12\cdot\dfrac12=\dfrac38+\dfrac14=\dfrac58$，結果完全一致！）</p>
+  </div></details>
+</div>
+
 <div class="box warn">
   <span class="label">⚠️ 本節常見錯誤</span>
   <ol>
@@ -380,6 +429,7 @@
     <li>投影：不在目標上的坐標變 $0$；對平面對稱：垂直於平面的坐標變號；對原點對稱：三個坐標都變號。</li>
     <li>兩點距離 $=\sqrt{\Delta x^2+\Delta y^2+\Delta z^2}$，本質是兩次畢氏定理。</li>
     <li>求「等距點」時，先設出只剩一個未知數的點（例如 $(x,0,0)$），再用平方比較。</li>
+    <li>（延伸）半徑 $R$ 的球面上，緯度 $\phi$、經度 $\lambda$ 的空間坐標為 $(R\cos\phi\cos\lambda,\ R\cos\phi\sin\lambda,\ R\sin\phi)$（北緯、東經為正，南緯、西經為負）。</li>
   </ol>
 </div>
 
@@ -1705,6 +1755,7 @@
   <li>判斷 $A(1,0,2)$、$B(3,2,0)$、$C(5,4,-2)$ 是否共線。<div class="answer-space"></div></li>
   <li>求以 $A(1,0,0)$、$B(0,2,0)$、$C(0,0,2)$ 為頂點的三角形面積。<div class="answer-space"></div></li>
   <li>（延伸）求 $\begin{vmatrix}1&2&3\\0&1&4\\5&6&0\end{vmatrix}$。<div class="answer-space"></div></li>
+  <li>（延伸）設地球半徑為 $R$，點 $P$ 位於北緯 $60^\circ$、東經 $90^\circ$，點 $Q$ 位於赤道（緯度 $0^\circ$）、西經 $90^\circ$。(1) 求 $P,Q$ 的空間坐標；(2) 求直線距離 $\overline{PQ}$ 與球心夾角 $\angle POQ$。<div class="answer-space"></div></li>
 </ol>
 
 <details><summary>看隨堂練習的答案與詳解</summary><div>
@@ -1720,6 +1771,7 @@
     <li>$\overrightarrow{AB}=(2,2,-2)$，$\overrightarrow{AC}=(4,4,-4)=2\overrightarrow{AB}$，所以三點共線。</li>
     <li>$\overrightarrow{AB}=(-1,2,0)$，$\overrightarrow{AC}=(-1,0,2)$，$|\overrightarrow{AB}|^2=5$，$|\overrightarrow{AC}|^2=5$，$\overrightarrow{AB}\cdot\overrightarrow{AC}=1$。面積 $=\dfrac12\sqrt{25-1}=\dfrac12\sqrt{24}=\sqrt6$。</li>
     <li>沿第一列展開：$1\cdot(1\cdot0-4\cdot6)-2\cdot(0\cdot0-4\cdot5)+3\cdot(0\cdot6-1\cdot5)=-24+40-15=1$。</li>
+    <li>(1) $P$（$\phi=60^\circ,\ \lambda=90^\circ$）坐標為 $\left(0,\ \dfrac12 R,\ \dfrac{\sqrt3}{2}R\right)$；$Q$（$\phi=0^\circ,\ \lambda=-90^\circ$）坐標為 $(0,\ -R,\ 0)$。(2) $\overline{PQ}^2=0+\left(\dfrac32 R\right)^2+\left(\dfrac{\sqrt3}{2}R\right)^2=\left(\dfrac94+\dfrac34\right)R^2=3R^2$，故 $\overline{PQ}=\sqrt3 R$；又 $\cos\angle POQ=\dfrac{\overrightarrow{OP}\cdot\overrightarrow{OQ}}{R^2}=-\dfrac12$，得 $\angle POQ=120^\circ$。</li>
   </ol>
 </div></details>
 
@@ -1804,6 +1856,7 @@
   <tr><td>問「幾單位」「距離」「長度」</td><td>坐標差平方和，再開根號；向量長度同理</td><td>9–11、13–15</td></tr>
   <tr><td>問「在哪個卦限」「投影」「對稱」</td><td>先數坐標的正負與零的個數；投影：不在目標上的坐標變 $0$；對稱：垂直或不在軸上的坐標變號</td><td>1–8</td></tr>
   <tr><td>問「到兩點距離相等的點」</td><td>設只剩一個未知數的點，兩邊平方比較</td><td>12</td></tr>
+  <tr><td>（延伸）由經緯度求空間坐標、直線距離或球心角</td><td>代入 $(R\cos\phi\cos\lambda, R\cos\phi\sin\lambda, R\sin\phi)$，再用兩點距離或內積</td><td>78</td></tr>
   <tr><td>已知「用 $\vec u,\vec v,\vec w$ 表示」或「線性組合」</td><td>比較分量，解三元一次聯立方程組，再用第三式檢查</td><td>19、20</td></tr>
   <tr><td>出現「平行」「成比例」</td><td>找 $t$ 使 $\vec a=t\vec b$；分量有 $0$ 時不用比例式</td><td>21–24</td></tr>
   <tr><td>出現「分線段成 $m:n$」「中點」「重心」</td><td>分點 $P=\dfrac{nA+mB}{m+n}$（權重交叉）；三角形重心為三點平均，四面體除以 $4$</td><td>25–32</td></tr>
@@ -1826,6 +1879,7 @@
     <tr><td>空間坐標</td><td>$(x,y,z)$；三坐標都不為 $0$ 的點在某個卦限；有 $0$ 時在坐標平面或坐標軸上</td></tr>
     <tr><td>投影與對稱</td><td>投影：不在目標上的坐標變 $0$；對平面對稱：垂直於平面的坐標變號；對原點：三個坐標都變號</td></tr>
     <tr><td>兩點距離</td><td>$\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}$</td></tr>
+    <tr><td>（延伸）經緯度坐標</td><td>北緯 $\phi$、東經 $\lambda$：$P(R\cos\phi\cos\lambda,\ R\cos\phi\sin\lambda,\ R\sin\phi)$（南緯、西經取負）</td></tr>
     <tr><td>向量坐標與長度</td><td>$\overrightarrow{AB}=B-A$；$|\vec a|=\sqrt{a_1^2+a_2^2+a_3^2}$；單位向量 $\dfrac{\vec a}{|\vec a|}$</td></tr>
     <tr><td>平行與共線</td><td>$\vec a\parallel\vec b\iff\vec a=t\vec b$；$A,B,C$ 共線 $\iff\overrightarrow{AB}\parallel\overrightarrow{AC}$</td></tr>
     <tr><td>分點與重心</td><td>$P=\dfrac{nA+mB}{m+n}$（$\overline{AP}:\overline{PB}=m:n$）；三角形重心 $\dfrac{A+B+C}{3}$；四面體重心 $\dfrac{A+B+C+D}{4}$</td></tr>
