@@ -450,10 +450,10 @@
   <span class="label">例題 16（化簡：用笛摩根定律化簡集合式）</span>
   設 $U=\{1,2,\dots,8\}$，$A=\{1,2,3,4,5\}$，$B=\{4,5,6\}$。求 $(A^c\cup B)^c$，並用笛摩根定律化簡成不含補集的形式，再驗證。
   <details><summary>看詳解</summary><div>
-    <strong>想法：</strong>最外層的 $(\cdots)^c$ 是補集，套用笛摩根定律：$(A^c\cup B)^c=(A^c)^c\cap B^c=A\cap B^c$。其中 $(A^c)^c=A$（對補集再取一次補集，就回到原集合）。<br>
+    <strong>想法：</strong>最外層的 $(\cdots)^c$ 是補集，套用笛摩根定律：$(A^c\cup B)^c=(A^c)^c\cap B^c=A\cap B^c=A-B$。其中 $(A^c)^c=A$（對補集再取一次補集，就回到原集合）。<br>
     <strong>直接計算：</strong>$A^c=\{6,7,8\}$，$A^c\cup B=\{4,5,6,7,8\}$，全集中不在其中的：$(A^c\cup B)^c=\{1,2,3\}$。<br>
     <strong>化簡驗證：</strong>$B^c=\{1,2,3,7,8\}$，$A\cap B^c=\{1,2,3,4,5\}\cap\{1,2,3,7,8\}=\{1,2,3\}$。兩種方法結果相同。<br>
-    <strong>檢查：</strong>$\{1,2,3\}$ 的元素都在 $A$ 中而不在 $B$ 中，與 $A\cap B^c$ 的定義一致。
+    <strong>檢查：</strong>$\{1,2,3\}$ 的元素都在 $A$ 中而不在 $B$ 中，與 $A\cap B^c=A-B$ 的定義一致。
   </div></details>
 </div>
 
@@ -587,7 +587,7 @@
 <div class="box def">
   <span class="label">定義　命題與真假值</span>
   <ul>
-    <li><strong>命題</strong>：可以<strong>明確判斷真假</strong>的陳述句。它要麼是真的，要麼是假的，不能兩者都是，也不能判斷不出來。</li>
+    <li><strong>命題</strong>：可以<strong>明確判斷真假</strong>的陳述句。它不是真的，就是假的，不能兩者都是，也不能判斷不出來。</li>
     <li><strong>真假值</strong>：命題為真記作 $T$（真），為假記作 $F$（假）。</li>
   </ul>
 </div>
@@ -696,6 +696,8 @@
 <h2>七、若 $p$ 則 $q$：四種命題與充分、必要條件</h2>
 <p>數學中最常見的句型是「若 $p$ 則 $q$」，例如「若 $x$ 是 4 的倍數，則 $x$ 是偶數」。它表示：只要 $p$ 成立，$q$ 就跟著成立。這一節要學會從同一句話衍生出三個相關的句子，並理解它們之間的真假關係。</p>
 
+<h3>（一）四種命題</h3>
+
 <div class="box def">
   <span class="label">定義　四種命題</span>
   設原命題為「若 $p$ 則 $q$」，記作 $p\Rightarrow q$。則：
@@ -769,7 +771,7 @@
 
 <div class="box ex">
   <span class="label">例題 28（應用：用逆否命題證明）</span>
-  證明：若整數 $n^2$ 是偶數，則 $n$ 是偶數。
+  證明：設 $n$ 為整數，若 $n^2$ 是偶數，則 $n$ 是偶數。
   <details><summary>看詳解</summary><div>
     <strong>想法：</strong>直接證明時，要從「$n^2$ 是偶數」推出「$n$ 是偶數」，不太容易下手。改用逆否命題：「若 $n$ 不是偶數，則 $n^2$ 不是偶數」，也就是「若 $n$ 是奇數，則 $n^2$ 是奇數」，比較好證。<br>
     <strong>證明：</strong>設 $n$ 為奇數，則可寫成 $n=2k+1$（$k$ 為整數）。於是 $n^2=(2k+1)^2=4k^2+4k+1=2(2k^2+2k)+1$。括號內 $2k^2+2k$ 是整數，所以 $n^2$ 比偶數多 1，是奇數。<br>
@@ -810,7 +812,7 @@
   <span class="label">例題 29（基本：用集合判斷充分必要）</span>
   設 $p$：$x$ 是 6 的倍數，$q$：$x$ 是 3 的倍數（$x$ 為整數）。判斷 $p$ 與 $q$ 的充分必要關係。
   <details><summary>看詳解</summary><div>
-    <strong>想法：</strong>先把兩個條件對應到集合：$P=\{6,12,18,\dots\}$，$Q=\{3,6,9,\dots\}$。$P$ 的每個元素都在 $Q$ 中，所以 $P\subset Q$。<br>
+    <strong>想法：</strong>先把兩個條件對應到集合：$P=\{\dots,-6,0,6,12,18,\dots\}$，$Q=\{\dots,-3,0,3,6,9,\dots\}$。$P$ 的每個元素都在 $Q$ 中，所以 $P\subset Q$。<br>
     <strong>理由：</strong>若 $x=6k$，則 $x=3(2k)$，一定是 3 的倍數，所以 $p\Rightarrow q$ 成立。<br>
     反過來，$q\Rightarrow p$ 不成立。例如 $x=3$ 是 3 的倍數，但不是 6 的倍數。<br>
     <strong>結論：</strong>$p$ 是 $q$ 的充分條件（「是 6 的倍數」足以保證「是 3 的倍數」）；$q$ 是 $p$ 的必要條件（「是 6 的倍數」必須先是 3 的倍數）。$p$ 不是 $q$ 的必要條件，$q$ 也不是 $p$ 的充分條件。<br>
@@ -889,7 +891,7 @@
 <div class="box why">
   <span class="label">為什麼「所有」的否定是「存在一個反例」？</span>
   要說「所有天鵝都是白的」是假的，只要找到<strong>一隻不是白色的天鵝</strong>即可。也就是說，「所有」要能被推翻，只需要一個反例。因此「所有……都……」的否定，就是「存在一個……不……」。同理，要否定「存在一個……」，必須證明<strong>每一個都不滿足</strong>。<br>
-  <strong>集合論嚴格推導：</strong>設宇集 $U$ 中使性質 $p(x)$ 成立的真值集合為 $T=\{x\in U\mid p(x)\}$。則「$\forall x\in U, p(x)$」為真 $\iff T=U$，其否定即 $T\neq U \iff U\setminus T\neq\varnothing \iff \exists x\in U, \sim p(x)$；同理「$\exists x\in U, p(x)$」為真 $\iff T\neq\varnothing$，其否定即 $T=\varnothing \iff \forall x\in U, \sim p(x)$。
+  <strong>集合論嚴格推導：</strong>設全集 $U$ 中使性質 $p(x)$ 成立的真值集合為 $T=\{x\in U\mid p(x)\}$。則「$\forall x\in U, p(x)$」為真 $\iff T=U$，其否定即 $T\neq U \iff U-T\neq\varnothing \iff \exists x\in U, \sim p(x)$；同理「$\exists x\in U, p(x)$」為真 $\iff T\neq\varnothing$，其否定即 $T=\varnothing \iff \forall x\in U, \sim p(x)$。
 </div>
 
 <div class="box ex">
@@ -956,7 +958,7 @@
   <details><summary>看詳解</summary><div>
     設 $A_p$ 為 $1$ 到 $100$ 中 $p$ 的倍數所成的集合（$p=2,3,5,7$）。用排容計算 $n(A_2\cup A_3\cup A_5\cup A_7)$ 的部分，需要計算所有單一、兩兩、三個、四個交集。由於兩兩交集等於乘積的倍數（例如 $n(A_2\cap A_3)=\lfloor100/6\rfloor=16$），所以計算量較大，但每一項都可以用「$\lfloor 100/m\rfloor$」快速求得，其中 $m$ 為相乘後的數。<br>
     結果：$n(A_2\cup A_3\cup A_5\cup A_7)=78$，因此不是 $2,3,5,7$ 任一數倍數的有 $100-78=22$ 個。<br>
-    <strong>驗證：</strong>另一種算法是數質數。$1$ 到 $100$ 中的質數有 $25$ 個，扣掉 $2,3,5,7$ 這 4 個，剩 $21$ 個；它們都不是 $2,3,5,7$ 的倍數。再加上 $1$（它也不是任何數的倍數），共 $22$ 個，與排容結果一致。
+    <strong>驗證：</strong>另一種算法是數質數。$1$ 到 $100$ 中的質數有 $25$ 個，扣掉 $2,3,5,7$ 這 4 個，剩 $21$ 個；它們都不是 $2,3,5,7$ 的倍數。再加上 $1$（它也不是 $2,3,5,7$ 的倍數），共 $22$ 個，與排容結果一致。
   </div></details>
 </div>
 
@@ -1020,7 +1022,7 @@
   <li>某班 50 人，參加數學課程（$A$）的有 25 人，物理課程（$B$）的有 20 人，化學課程（$C$）的有 18 人。已知 $n(A\cap B)=8$、$n(B\cap C)=7$、$n(A\cap C)=9$，三科都參加的有 4 人。求：(1) 至少參加一科的人數；(2) 三科都沒參加的人數。</li>
   <li>承第 16 題，求恰好參加一科的人數。</li>
   <li>證明笛摩根定律的第二式：$(A\cap B)^c=A^c\cup B^c$（在全集 $U$ 中）。</li>
-  <li>用逆否命題證明：若 $n^2$ 是奇數，則 $n$ 是奇數。</li>
+  <li>用逆否命題證明：設 $n$ 為整數，若 $n^2$ 是奇數，則 $n$ 是奇數。</li>
   <li>證明：若 $A\subset B$ 且 $B\subset C$，則 $A\subset C$。</li>
   <li>判斷命題「對所有正整數 $n$，$n^2-n+41$ 都是質數」的真假。若為假，寫出它的否定並找出反例。</li>
 </ol>
