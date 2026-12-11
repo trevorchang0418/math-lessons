@@ -28,6 +28,7 @@
     <li>理解「實數與數線上的點一一對應」，能在數線上作出 $\sqrt2$、$\sqrt5$ 等點，並用夾擠法估計無理數的近似值。</li>
     <li>熟練根式的化簡、分母有理化，以及雙重根號的化簡。</li>
     <li>能用數線上的距離公式與分點公式解題，並比較實數的大小。</li>
+    <li>能用輾轉相除法求最大公因數，並利用貝祖定理求一次不定方程式的特解與整數通解。</li>
   </ul>
 </div>
 
@@ -764,11 +765,11 @@
   $$x = x_0 + \frac{b}{d}t,\qquad y = y_0 - \frac{a}{d}t\qquad (t\in\mathbb{Z}).$$
   </p>
   <p><strong>推導：</strong><br>
-  <strong>(1) 回代證明：</strong>不妨設 $a\ge b\gt 0$。連續施行帶餘除法：
-  $r_0=a,\ r_1=b$，$r_0 = r_1 q_1 + r_2$，$r_1 = r_2 q_2 + r_3$，……，直到餘數為 $0$ 為止。因為餘數嚴格遞減（$r_1\gt r_2\gt\cdots\ge 0$），步驟必在有限步內停止，最後一個非零餘數 $r_k$ 就是 $d=\gcd(a,b)$。注意到每一步的餘數 $r_{i+1}=r_{i-1}-r_i q_i$ 都是前兩個數的整數線性組合；從 $r_k$ 開始一路往回代入，最終就能把 $d$ 表成 $a$ 與 $b$ 的整數線性組合 $ax+by=d$。<br>
+  <strong>(1) 回代證明：</strong>先將問題化約到正整數：若其中一數為 $0$（例如 $b=0$、$a\ne 0$），取 $x=\operatorname{sgn}(a)=\pm 1$、$y=0$ 即得 $ax+by=|a|=\gcd(a,0)$；若 $a$ 或 $b$ 為負，先對 $|a|,|b|$ 求出整數解後，再把對應的 $x$ 或 $y$ 變號即可。故以下不妨設 $a\ge b\gt 0$。連續施行帶餘除法：
+  $r_0=a,\ r_1=b$，$r_0 = r_1 q_1 + r_2$，$r_1 = r_2 q_2 + r_3$，……，直到餘數為 $0$ 為止。因為餘數嚴格遞減（$r_1\gt r_2\gt\cdots\ge 0$），步驟必在有限步內停止，最後一個非零餘數 $r_k$ 就是 $d=\gcd(a,b)$（因為 $r_{k+1}=0$ 表示 $r_k\mid r_{k-1}$，一路往上推可得 $r_k$ 同時整除 $a,b$；反之 $a,b$ 的任何公因數也必整除每一步的餘數 $r_i$）。所謂「$a,b$ 的整數線性組合」，就是形如 $ax+by$（$x,y\in\mathbb{Z}$）的數；每一步的餘數 $r_{i+1}=r_{i-1}-r_i q_i$ 都能寫成前兩個數的整數係數加減，從 $r_k$ 開始一路往回代入，每步只涉及整數加減與乘法，最終就能把 $d$ 表成 $ax+by=d$（$x,y\in\mathbb{Z}$）。<br>
   <strong>(2) 通解推導：</strong>若 $ax+by=c$ 有整數解，因 $d\mid a$ 且 $d\mid b$，故 $d\mid (ax+by)=c$；反之若 $c=dk$，把 $ax_1+by_1=d$ 兩邊同乘 $k$，即得特解 $(x_0,y_0)=(kx_1,ky_1)$。再將 $ax+by=c$ 與 $ax_0+by_0=c$ 相減，得 $a(x-x_0)=-b(y-y_0)$，兩邊同除以 $d$：
   $$\frac{a}{d}(x-x_0) = -\frac{b}{d}(y-y_0).$$
-  因為 $\gcd\!\left(\frac{a}{d},\frac{b}{d}\right)=1$，所以 $\frac{b}{d}$ 必整除 $x-x_0$，即 $x-x_0=\frac{b}{d}t$（$t\in\mathbb{Z}$），代回即得 $y-y_0=-\frac{a}{d}t$。∎</p>
+  因為 $d=\gcd(a,b)$，把最大公因數約掉後 $\gcd\!\left(\frac{a}{d},\frac{b}{d}\right)=1$（互質）；再由 $\frac{b}{d}$ 整除 $\frac{a}{d}(x-x_0)$ 且與 $\frac{a}{d}$ 互質（沒有共同質因數），所以 $\frac{b}{d}$ 必整除 $x-x_0$，即 $x-x_0=\frac{b}{d}t$（$t\in\mathbb{Z}$），代回即得 $y-y_0=-\frac{a}{d}t$。∎</p>
 </div>
 
 <div class="box ex">
@@ -812,7 +813,7 @@
 
 <!-- ===================== 練習 ===================== -->
 <h2>八、隨堂練習</h2>
-<p>下面 10 題涵蓋本課各節，建議先自己做完再看答案。做題時，每一題先想「它屬於哪一節的題型」，再決定用哪個方法。</p>
+<p>下面 11 題涵蓋本課各節，建議先自己做完再看答案。做題時，每一題先想「它屬於哪一節的題型」，再決定用哪個方法。</p>
 <ol class="practice">
   <li>將 $0.\overline{27}$ 化成最簡分數。<div class="answer-space"></div></li>
   <li>判斷 $\dfrac{3}{64}$、$\dfrac{7}{150}$ 能否化成有限小數。<div class="answer-space"></div></li>
@@ -824,6 +825,7 @@
   <li>化簡 $\sqrt{7+4\sqrt3}$。<div class="answer-space"></div></li>
   <li>若 $a,b$ 為有理數，且 $a+b\sqrt5=\sqrt{20}-\dfrac{1}{\sqrt5}$，求 $a,b$。<div class="answer-space"></div></li>
   <li>化簡 $\sqrt{(2-\sqrt5)^2}$。<div class="answer-space"></div></li>
+  <li>用輾轉相除法求 $17x+11y=1$ 的一組整數特解與所有整數解。<div class="answer-space"></div></li>
 </ol>
 <details><summary>隨堂練習答案</summary><div>
   1. $\dfrac{27}{99}=\dfrac{3}{11}$。<br>
@@ -835,7 +837,8 @@
   7. $\sqrt{11}-\sqrt{10}=\dfrac1{\sqrt{11}+\sqrt{10}}$，$\sqrt{10}-3=\dfrac{1}{\sqrt{10}+3}$；因為 $\sqrt{11}+\sqrt{10}\gt \sqrt{10}+3$（$\sqrt{11}\gt3$），所以 $\sqrt{11}-\sqrt{10}\lt\sqrt{10}-3$。<br>
   8. $4+3=7$，$4\cdot3=12$，$\sqrt{7+4\sqrt3}=\sqrt{7+2\sqrt{12}}$，找和為 $7$、積為 $12$ 的兩數 $4$ 與 $3$：$\sqrt{7+4\sqrt3}=2+\sqrt3$。驗算：$(2+\sqrt3)^2=7+4\sqrt3$ ✔。<br>
   9. $\sqrt{20}=2\sqrt5$，$\dfrac1{\sqrt5}=\dfrac{\sqrt5}{5}$，所以右邊 $=2\sqrt5-\dfrac{\sqrt5}5=\dfrac{9}{5}\sqrt5$。比較係數：$a=0$，$b=\dfrac95$。<br>
-  10. $\sqrt{5}\gt2$，所以 $2-\sqrt5\lt0$，$\sqrt{(2-\sqrt5)^2}=|2-\sqrt5|=\sqrt5-2$。
+  10. $\sqrt{5}\gt2$，所以 $2-\sqrt5\lt0$，$\sqrt{(2-\sqrt5)^2}=|2-\sqrt5|=\sqrt5-2$。<br>
+  11. $17=11\cdot1+6$，$11=6\cdot1+5$，$6=5\cdot1+1$，回代得 $1=2\cdot17-3\cdot11$，故特解 $(2,-3)$，通解 $x=2+11t,\ y=-3-17t\ (t\in\mathbb{Z})$。
 </div></details>
 
 <h2>九、課後習題</h2>
@@ -964,6 +967,15 @@
   </ol>
 </div>
 
+<div class="box thm">
+  <span class="label">題型九　輾轉相除法、貝祖定理與一次不定方程式</span>
+  <ol>
+    <li><strong>線索：</strong>求 $\gcd(a,b)$、把 $\gcd(a,b)$ 寫成 $ax+by$，或求 $ax+by=c$ 的整數解／正整數解。</li>
+    <li><strong>步驟：</strong>(a) 先算 $d=\gcd(a,b)$，檢查 $d\mid c$；(b) 將輾轉相除的每一步餘數改寫成「被除數 $-$ 除數 $\times$ 商」，由下往上回代得 $ax_1+by_1=d$；(c) 同乘 $c/d$ 得特解 $(x_0,y_0)$，再寫出通解 $x=x_0+\frac{b}{d}t,\ y=y_0-\frac{a}{d}t$，若有正整數條件則解 $t$ 的不等式。</li>
+    <li><strong>對應例題：</strong>例題 25、26；練習題第 11 題。</li>
+  </ol>
+</div>
+
 <h2>十一、重點整理</h2>
 <div class="box tip">
   <span class="label">📌 重點整理</span>
@@ -976,6 +988,7 @@
     <li><strong>根式：</strong>$\sqrt a\sqrt b=\sqrt{ab}$，$\sqrt{x^2}=|x|$；有理化用共軛根式；$\sqrt{(a+b)\pm2\sqrt{ab}}=\sqrt a\pm\sqrt b\ (a\gt b)$。</li>
     <li><strong>數線：</strong>實數與數線上的點一一對應；距離 $|b-a|$，中點 $\dfrac{a+b}2$，內分點 $\dfrac{na+mb}{m+n}$。</li>
     <li><strong>比大小：</strong>相減、平方（限非負）、移入根號、有理化。</li>
+    <li><strong>輾轉相除法與貝祖定理：</strong>$\gcd(a,b)=\gcd(b,r)$；$ax+by=c$ 有整數解 $\iff d\mid c$，通解為 $x=x_0+\frac{b}{d}t,\ y=y_0-\frac{a}{d}t$（$t\in\mathbb{Z}$）。</li>
   </ul>
   下一課〈絕對值與不等式〉，我們要把「數線上的距離 $|b-a|$」發揮到極致：用距離的觀點解絕對值方程式與不等式，並學習算幾不等式。
 </div>

@@ -1312,17 +1312,6 @@ $$AX=B,\qquad\text{例如}\quad\begin{pmatrix}2&3\\1&2\end{pmatrix}\begin{pmatri
   </ul>
 </div>
 
-<div class="box warn">
-  <span class="label">注意　參數 $p,q$ 取到邊界值（$0\le p,q\le 1$）時</span>
-  上面的收斂與穩定狀態公式假設 $0\lt p\lt 1$、$0\lt q\lt 1$。若允許邊界值，轉移矩陣 $A=\begin{pmatrix}1-p&q\\p&1-q\end{pmatrix}$ 的每一行和仍為 $1$，仍是轉移矩陣，但情形會不同：
-  <ul>
-    <li><strong>$p=q=0$</strong>：$A=I_2$，沒有任何人轉換平台，$X_n=X_0$ 對所有 $n$ 都成立。此時 $p+q=0$，公式 $\dfrac{q}{p+q}$ 的分母為 $0$，無意義；而且每一個狀態分布都是穩定狀態，穩定狀態不唯一。</li>
-    <li><strong>$p=q=1$</strong>：$A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$，每期全部互換。取 $X_0=\begin{pmatrix}1\\0\end{pmatrix}$ 時，$X_1=\begin{pmatrix}0\\1\end{pmatrix}$、$X_2=\begin{pmatrix}1\\0\end{pmatrix}$，兩期一循環，不會收斂。此時 $1-p-q=-1$，不滿足 $|1-p-q|\lt 1$，所以前面「$(1-p-q)^n\to 0$」的論證失效。穩定狀態 $\left(\tfrac12,\tfrac12\right)$ 仍滿足 $AX=X$，但只有從這個分布出發才會一直停在那裡。</li>
-    <li><strong>取到邊界值，但 $0\lt p+q\lt 2$</strong>（例如 $p=0$、$0\lt q\le 1$，其中 $q=1$ 時 $p,q$ 兩個都是邊界值）：$|1-p-q|=|1-q|\lt 1$ 仍成立，仍收斂，且 $x^*=\dfrac{q}{q}=1$，穩定狀態為 $\begin{pmatrix}1\\0\end{pmatrix}$。例如 $p=0$、$q=1$：$A=\begin{pmatrix}1&1\\0&0\end{pmatrix}$，任何 $X_0$ 只要一次轉移就變成 $\begin{pmatrix}1\\0\end{pmatrix}$。對稱地，$p=1$、$q=0$ 時一次轉移就到達 $\begin{pmatrix}0\\1\end{pmatrix}$。</li>
-  </ul>
-  <p><strong>結論：</strong>使用公式前要檢查 $0\lt p+q\lt 2$。（因為 $|1-p-q|\lt 1$ 等價於 $0\lt p+q\lt 2$；$p+q=0$ 時分母為 $0$，$p+q=2$ 時即 $p=q=1$，不收斂。）</p>
-</div>
-
 <div class="box why">
   <span class="label">為什麼「每行總和是 $1$」才能守恆總比例？為什麼最後一定收斂、且跟一開始無關？</span>
   <p><strong>一、為什麼是「行和 $=1$」而不是「列和 $=1$」？</strong>因為我們把狀態寫成行向量 $X_0=\begin{pmatrix}x_0\\y_0\end{pmatrix}$（$x_0+y_0=1$），乘上 $A=\begin{pmatrix}1-p&q\\p&1-q\end{pmatrix}$ 得到
@@ -1337,6 +1326,17 @@ $$AX=B,\qquad\text{例如}\quad\begin{pmatrix}2&3\\1&2\end{pmatrix}\begin{pmatri
   這是一個公比為 $r=1-p-q$ 的<strong>等比數列</strong>！因此
   $$x_n-x^*=(1-p-q)^n(x_0-x^*).$$
   因為 $0\lt p\lt 1$ 且 $0\lt q\lt 1$，所以 $-1\lt 1-p-q\lt 1$，即 $|1-p-q|\lt 1$。當 $n\to\infty$ 時，$(1-p-q)^n\to 0$，初始差距 $(x_0-x^*)$ 被完全抹平！所以無論 1 月的初始市占率是 $(0.5,0.5)$ 還是 $(1,0)$，長期下來都會穩定在 $x^*=\dfrac{q}{p+q}$。</p>
+</div>
+
+<div class="box warn">
+  <span class="label">注意　參數 $p,q$ 取到邊界值（$0\le p,q\le 1$）時</span>
+  上面的收斂與穩定狀態公式假設 $0\lt p\lt 1$、$0\lt q\lt 1$。若允許邊界值，轉移矩陣 $A=\begin{pmatrix}1-p&q\\p&1-q\end{pmatrix}$ 的每一行和仍為 $1$，仍是轉移矩陣，但情形會不同：
+  <ul>
+    <li><strong>$p=q=0$</strong>：$A=I_2$，沒有任何人轉換平台，$X_n=X_0$ 對所有 $n$ 都成立。此時 $p+q=0$，公式 $\dfrac{q}{p+q}$ 的分母為 $0$，無意義；而且每一個狀態分布都是穩定狀態，穩定狀態不唯一。</li>
+    <li><strong>$p=q=1$</strong>：$A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$，每期全部互換。取 $X_0=\begin{pmatrix}1\\0\end{pmatrix}$ 時，$X_1=\begin{pmatrix}0\\1\end{pmatrix}$、$X_2=\begin{pmatrix}1\\0\end{pmatrix}$，兩期一循環，不會收斂。此時 $1-p-q=-1$，不滿足 $|1-p-q|\lt 1$，所以前面「$(1-p-q)^n\to 0$」的論證失效。穩定狀態 $\left(\tfrac12,\tfrac12\right)$ 仍滿足 $AX=X$，但只有從這個分布出發才會一直停在那裡。</li>
+    <li><strong>取到邊界值，但 $0\lt p+q\lt 2$</strong>（例如 $p=0$、$0\lt q\le 1$，其中 $q=1$ 時 $p,q$ 兩個都是邊界值）：$|1-p-q|=|1-q|\lt 1$ 仍成立，仍收斂，且 $x^*=\dfrac{q}{q}=1$，穩定狀態為 $\begin{pmatrix}1\\0\end{pmatrix}$。例如 $p=0$、$q=1$：$A=\begin{pmatrix}1&1\\0&0\end{pmatrix}$，任何 $X_0$ 只要一次轉移就變成 $\begin{pmatrix}1\\0\end{pmatrix}$。對稱地，$p=1$、$q=0$ 時一次轉移就到達 $\begin{pmatrix}0\\1\end{pmatrix}$。</li>
+  </ul>
+  <p><strong>結論：</strong>使用公式前要檢查 $0\lt p+q\lt 2$。（因為 $|1-p-q|\lt 1$ 等價於 $0\lt p+q\lt 2$；$p+q=0$ 時分母為 $0$，$p+q=2$ 時即 $p=q=1$，不收斂。）</p>
 </div>
 
 <div class="box ex">

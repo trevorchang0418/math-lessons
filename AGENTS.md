@@ -32,4 +32,4 @@ One finding per item: file:line · what is wrong · why (the correct statement o
 
 ## Reading order for a reviewing agent
 
-1. This file. 2. `assets/units.json`. 3. One grade at a time, lessons in order; a whole grade fits one pass, all 75 lessons do not, so split by grade. 4. Run the two checks above before reading for math.
+1. This file. 2. `assets/units.json`. 3. One grade at a time, lessons in order; a whole grade fits one pass, all 74 lessons do not, so split by grade. 4. Run the two checks above before reading for math.
