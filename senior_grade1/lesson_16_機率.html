@@ -195,6 +195,7 @@
     <li><strong>第一式 $(A\cup B)' = A'\cap B'$</strong>：$A\cup B$ 是「$A$ 或 $B$ 至少發生一個」。如果這件事<strong>沒有發生</strong>，代表「一個都沒發生」，也就是「$A$ 沒發生 <strong>且</strong> $B$ 也沒發生」，正好就是 $A'\cap B'$！（看上面第 6 格文氏圖，在兩個圓外面的區域，同時不在 $A$ 也不在 $B$。）</li>
     <li><strong>第二式 $(A\cap B)' = A'\cup B'$</strong>：$A\cap B$ 是「$A$ 與 $B$ 同時發生」。要打破「同時發生」，不需要兩個都失敗，只要<strong>至少有一個沒發生</strong>就夠了，也就是「$A$ 沒發生 <strong>或</strong> $B$ 沒發生」，正好就是 $A'\cup B'$！</li>
   </ul>
+  <p><strong>樣本點集合嚴格推導（對照第 1 課）：</strong>對任一樣本點 $\omega\in S$，$\omega\in(A\cup B)' \iff \omega\notin A\cup B \iff (\omega\notin A\text{ 且 }\omega\notin B) \iff \omega\in A'\cap B'$；同理 $\omega\in(A\cap B)' \iff \omega\notin A\cap B \iff (\omega\notin A\text{ 或 }\omega\notin B) \iff \omega\in A'\cup B'$。</p>
   在後面計算「都不發生」或「不全發生」的機率時，笛摩根定律是把複雜交集轉成反面計算的神兵利器。
 </div>
 
@@ -695,12 +696,39 @@
   </ul>
 </div>
 
+<div class="box def">
+  <span class="label">定義與辨析（108 課綱新增）　客觀機率與主觀機率</span>
+  <p>在現代機率論與資料決策（108 課綱 D-10-2）中，依機率數值的來源可分為兩類：</p>
+  <ul>
+    <li><strong>客觀機率（Objective Probability）</strong>：由可重複驗證的對稱結構或大量試驗資料得出，不隨個人主觀好惡改變。包含：(1) <strong>古典機率</strong>（如擲公正骰子各點機率皆為 $\dfrac{1}{6}$）；(2) <strong>頻率／統計機率</strong>（如大量檢驗零件得出不良率約 $2\%$，或保險精算死亡率）。</li>
+    <li><strong>主觀機率（Subjective Probability）</strong>：當事件無法在相同條件下重複試驗（或缺乏足夠重複統計數據）時，依據個人或專家的既有知識、經驗與現有資訊所給出的信念強度量化值（例如氣象專家綜合氣壓圖與經驗評估「明天降雨機率 $70\%$」、分析師評估「下季央行升息機率 $30\%$」）。當新證據出現時，主觀機率會依條件機率與貝氏定理（見高二第 14 課）更新。</li>
+  </ul>
+  <p><strong>例題（觀念辨析）：</strong>判斷下列敘述屬於「古典客觀機率」、「統計客觀機率」或「主觀機率」：<br>
+  (1) 從一副洗勻的 $52$ 張撲克牌中任抽一張，抽到紅心 $A$ 的機率是 $\dfrac{1}{52}$；<br>
+  (2) 根據過去 $10$ 萬筆健檢紀錄，某年齡層患病比例約為 $0.8\%$；<br>
+  (3) 球隊總教練考量球員傷勢與天候，評估今晚贏球機率約有 $65\%$。</p>
+  <details><summary>看詳解</summary><div>
+    (1) 基於撲克牌對稱且等可能的樣本空間，屬<strong>古典客觀機率</strong>。<br>
+    (2) 基於大量重複觀測的相對次數，屬<strong>統計（頻率）客觀機率</strong>。<br>
+    (3) 單場比賽無法在完全相同條件下重複試驗，數值反映教練依資訊所作的專業判斷，屬<strong>主觀機率</strong>。
+  </div></details>
+</div>
+
 <!-- ==================== 第三節 ==================== -->
 <h2>三、機率的公理化性質與排容原理</h2>
 <p>在古典機率裡，我們靠數樣本點個數來算機率；但在真實世界（例如不同球隊的勝率、不同社團的選修比例、不均勻的骰子），我們往往直接拿到各事件的機率值，而沒有一個「等可能樣本空間」可數。我們可以用<strong>公理</strong>來定義機率：只要對每個事件 $A$ 指派一個實數 $P(A)$ 滿足以下三條公理——① 非負性 $P(A)\ge 0$；② 規範性 $P(S)=1$；③ 互斥可加性（若 $A\cap B=\varnothing$，則 $P(A\cup B)=P(A)+P(B)$）——那麼底下所有的機率運算性質就全部自動成立，<strong>不論樣本點是不是等可能，統統適用！</strong></p>
 
 <div class="box thm">
-  <span class="label">性質　機率的基本運算公式與排容原理</span>
+  <span class="label">公設（Kolmogorov 機率三公設）</span>
+  <ol>
+    <li><strong>非負性</strong>：對任意事件 $A$，$P(A) \ge 0$。</li>
+    <li><strong>規範性</strong>：必然事件（全體樣本空間 $S$）的機率 $P(S) = 1$。</li>
+    <li><strong>互斥可加性</strong>：若 $A\cap B = \varnothing$，則 $P(A\cup B) = P(A) + P(B)$。</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="label">性質　機率的基本運算公式與排容原理（由三公設推導）</span>
   設 $A, B, C$ 為樣本空間 $S$ 中的任意事件，則：
   <ol>
     <li><strong>界限與極端值</strong>：$0 \le P(A) \le 1$，且 $P(\varnothing)=0$、$P(S)=1$。</li>

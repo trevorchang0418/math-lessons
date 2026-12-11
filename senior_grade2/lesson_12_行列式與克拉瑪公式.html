@@ -859,10 +859,13 @@ $$\begin{cases}x+2y+3z=14\\2x+y+z=7\\x-y+z=2\end{cases}$$
 </div>
 
 <div class="box why">
-  <span class="label">為什麼體積等於 $|\det|$？（直觀說明）</span>
-  <p>用「剪切不改變體積」的想法可以說清楚：</p>
+  <span class="label">為什麼體積等於 $|\det|$？（銜接第 10 課外積三重積證明 + 剪切直觀）</span>
+  <p><strong>嚴格證明（銜接第 10 課外積與正射影）：</strong>以 $\vec v, \vec w$ 張成的平行四邊形為底，其面積為外積長度 $|\vec v\times\vec w|$；而第三條稜 $\vec u$ 在法向量 $(\vec v\times\vec w)$ 方向上的正射影長，即為平行六面體的高 $h = \dfrac{|\vec u\cdot(\vec v\times\vec w)|}{|\vec v\times\vec w|}$。兩者相乘，分母消去，立即得到體積：
+  $$V = |\vec v\times\vec w|\cdot\frac{|\vec u\cdot(\vec v\times\vec w)|}{|\vec v\times\vec w|} = |\vec u\cdot(\vec v\times\vec w)| = |\det(\vec u,\vec v,\vec w)|!$$
+  （此證明完全使用第 10 課的成果，不需等待下一課的旋轉矩陣！）</p>
+  <p><strong>輔助幾何直觀（剪切與伸縮）：</strong></p>
   <ol>
-    <li><strong>長方體的情形：</strong>若 $\vec u,\vec v,\vec w$ 兩兩垂直，平行六面體就是長方體，體積 $=|\vec u||\vec v||\vec w|$。先看三條稜剛好沿坐標軸的情形：$\vec u=(p,0,0)$、$\vec v=(0,q,0)$、$\vec w=(0,0,r)$，行列式 $=pqr$，絕對值正好是長 $\times$ 寬 $\times$ 高。稜不沿坐標軸時，把整個長方體轉到沿坐標軸的位置，體積不變；「旋轉不改變行列式的絕對值」要等到下一課學了矩陣乘法才能完整說明，這裡先接受。例如 $\vec u=(1,1,0)$、$\vec v=(1,-1,0)$、$\vec w=(0,0,1)$ 兩兩垂直，$\det=-2$，而 $|\vec u||\vec v||\vec w|=\sqrt2\cdot\sqrt2\cdot1=2$，兩者的絕對值相符 ✔。</li>
+    <li><strong>長方體的情形：</strong>若 $\vec u,\vec v,\vec w$ 兩兩垂直，平行六面體就是長方體，體積 $=|\vec u||\vec v||\vec w|$。例如 $\vec u=(1,1,0)$、$\vec v=(1,-1,0)$、$\vec w=(0,0,1)$ 兩兩垂直，$\det=-2$，而 $|\vec u||\vec v||\vec w|=\sqrt2\cdot\sqrt2\cdot1=2$，兩者的絕對值相符 ✔。</li>
     <li><strong>剪切（直觀說明，不是證明）：</strong>把某一列的 $k$ 倍加到另一列，行列式不變（性質 6）。幾何上，這相當於把平行六面體的一個面沿著另一條稜的方向「推斜」：底面積不變、高也不變，所以直觀上體積不變。數字例（平面版本）：以 $(4,0)$、$(t,3)$ 為鄰邊的平行四邊形，底為 $4$、高為 $3$；把上緣水平平移 $t$，行列式 $\begin{vmatrix}4&0\\t&3\end{vmatrix}=12$ 與 $t$ 無關。$t=-2,\ 0,\ 1,\ 5$ 時面積都是 $12$ ✔。</li>
     <li><strong>伸縮：</strong>把某一列乘 $k$，行列式乘 $k$，體積也乘 $|k|$（一條稜伸長為 $|k|$ 倍）。</li>
     <li><strong>化為長方體：</strong>反覆使用剪切與伸縮，可以把任意三個向量化成兩兩垂直的長方體（這和代數上用列運算做消去，是同一件事的幾何版本）。整個過程行列式與體積同步變化，所以一般情形也有 $V=|\det|$。</li>

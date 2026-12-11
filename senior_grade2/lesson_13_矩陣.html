@@ -384,6 +384,7 @@ $$p=\begin{pmatrix}100\\50\\80\end{pmatrix}.$$
   <p><strong>不交換的例子。</strong>取 $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$、$B=\begin{pmatrix}2&-1\\0&5\end{pmatrix}$，直接算：
   $$AB=\begin{pmatrix}2&9\\6&17\end{pmatrix},\qquad BA=\begin{pmatrix}-1&0\\15&20\end{pmatrix}.$$
   兩者明顯不同。從「合成」的角度看也很清楚：先旋轉再伸縮，和先伸縮再旋轉，結果通常不一樣。矩陣乘法記錄的是「動作的先後次序」，次序一換，結果就變。</p>
+  <p><strong>結合律與分配律的一般項證明：</strong>設 $A=[a_{ij}]_{m\times p}$、$B=[b_{jk}]_{p\times q}$、$C=[c_{kl}]_{q\times n}$，則 $((AB)C)_{il} = \sum_{k=1}^q \left(\sum_{j=1}^p a_{ij}b_{jk}\right)c_{kl} = \sum_{j=1}^p a_{ij}\left(\sum_{k=1}^q b_{jk}c_{kl}\right) = (A(BC))_{il}$，故 $(AB)C=A(BC)$；同理 $(A(B+C))_{ik} = \sum_j a_{ij}(b_{jk}+c_{jk}) = \sum_j a_{ij}b_{jk}+\sum_j a_{ij}c_{jk} = (AB+AC)_{ik}$，係數積 $(r(AB))_{ik} = r\sum_j a_{ij}b_{jk} = \sum_j (ra_{ij})b_{jk} = ((rA)B)_{ik}$。</p>
   <p><strong>沒有消去律的例子。</strong>取
   $$A=\begin{pmatrix}1&0\\0&0\end{pmatrix},\quad B=\begin{pmatrix}0&0\\1&1\end{pmatrix},\quad C=\begin{pmatrix}0&0\\2&3\end{pmatrix}.$$
   則
@@ -1318,6 +1319,7 @@ $$AX=B,\qquad\text{例如}\quad\begin{pmatrix}2&3\\1&2\end{pmatrix}\begin{pmatri
   $$X_1=AX_0=\begin{pmatrix}(1-p)x_0+qy_0\\ px_0+(1-q)y_0\end{pmatrix}.$$
   把 $X_1$ 的兩個分量加起來：
   $$\big[(1-p)+p\big]x_0+\big[q+(1-q)\big]y_0 = 1\cdot x_0+1\cdot y_0 = x_0+y_0 = 1.$$
+  此外，兩個轉移矩陣 $A, B$ 的乘積仍為轉移矩陣：因 $a_{ik}, b_{kj}\ge 0$ 故 $(AB)_{ij}\ge 0$，且第 $j$ 行總和 $\sum_i (AB)_{ij} = \sum_i\sum_k a_{ik}b_{kj} = \sum_k b_{kj}\left(\sum_i a_{ik}\right) = \sum_k b_{kj}\cdot 1 = 1$。<br>
   看到了嗎？$x_0$ 的係數正好是<strong>第 $1$ 行的總和</strong>，$y_0$ 的係數正好是<strong>第 $2$ 行的總和</strong>！只有當每一行總和都等於 $1$ 時，原本總和為 $1$ 的狀態矩陣，轉移之後總和才會保證仍然是 $1$（代表人口或總機率不憑空增加也不會消失）。</p>
   <p><strong>二、為什麼長期一定收斂到同一個穩定狀態？</strong>利用 $y_n=1-x_n$，寫出甲平台第 $n+1$ 期的市占率遞迴式：
   $$x_{n+1}=(1-p)x_n+q(1-x_n)=(1-p-q)x_n+q.$$
