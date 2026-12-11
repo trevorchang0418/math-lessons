@@ -189,7 +189,7 @@
   <span class="label">性質　加減與乘積的次數</span>
   設 $f(x),g(x)$ 為非零多項式，$\deg f=m$、$\deg g=n$。
   <ul>
-    <li>$\deg(f\pm g)\le\max(m,n)$。最高次項<strong>可能抵消</strong>，所以次數可能變小。</li>
+    <li>若 $f\pm g\ne 0$，則 $\deg(f\pm g)\le\max(m,n)$。最高次項<strong>可能抵消</strong>，所以次數可能變小（甚至整個抵消成零多項式 $0$）。</li>
     <li>$\deg(fg)=m+n$。乘積的次數<strong>剛好等於</strong>兩個次數相加。</li>
     <li>若 $f$ 的首項係數為 $a_m$、$g$ 的首項係數為 $b_n$，則 $fg$ 的首項係數為 $a_mb_n$。</li>
     <li>特別地，$\deg(f^k)=k\deg f$（$k$ 為正整數）。</li>
@@ -557,13 +557,13 @@
 
 <div class="box why">
   <span class="label">為什麼一定能算出商式與餘式？（存在性）</span>
-  <p>用「次數一步一步降低」的想法來證明。設被除式 $f$ 的次數為 $m$，除式 $g$ 的次數為 $n$，分兩種情形：</p>
+  <p>用「次數一步一步降低」的想法來證明。若 $f=0$，直接取 $q=0$、$r=0$ 即可；以下設 $f\ne 0$，被除式 $f$ 的次數為 $m$，除式 $g$ 的次數為 $n$，分兩種情形：</p>
   <ul>
     <li><strong>情形 1：</strong>若 $m\lt n$，取 $q=0$、$r=f$，已經滿足「$r=0$ 或 $\deg r\lt \deg g$」，結束。</li>
     <li><strong>情形 2：</strong>若 $m\ge n$，設 $f$ 的首項為 $a_mx^m$、$g$ 的首項為 $b_nx^n$，令
     $$h(x)=f(x)-\frac{a_m}{b_n}\,x^{m-n}\,g(x).$$</li>
   </ul>
-  <p>這一步的用意是「故意造一個與 $f$ 首項相同的項，再把它消掉」。因為 $\dfrac{a_m}{b_n}x^{m-n}\cdot b_nx^n=a_mx^m$，正好與 $f$ 的首項相同，相減後 $x^m$ 項消失，所以 $\deg h\lt m$。對 $h$ 重複同樣的步驟（次數比 $m$ 小，可以歸納），最後得到 $h=g\,q_1+r$。代回去就是 $f=g\,\bigl(q_1+\tfrac{a_m}{b_n}x^{m-n}\bigr)+r$，商式與餘式都找到了。</p>
+  <p>這一步的用意是「故意造一個與 $f$ 首項相同的項，再把它消掉」。因為 $\dfrac{a_m}{b_n}x^{m-n}\cdot b_nx^n=a_mx^m$，正好與 $f$ 的首項相同，相減後 $x^m$ 項消失，故 $h=0$（此時已整除得 $r=0$ 結束）或 $\deg h\lt m$。對 $h$ 重複同樣的步驟（次數比 $m$ 小，可以歸納），最後得到 $h=g\,q_1+r$。代回去就是 $f=g\,\bigl(q_1+\tfrac{a_m}{b_n}x^{m-n}\bigr)+r$，商式與餘式都找到了。</p>
   <p><strong>數字例子：</strong>$f(x)=x^3+2$，$g(x)=x-1$。<br>
   第一步消掉 $x^3$：$x^2\cdot g(x)=x^3-x^2$，$f-x^2g=x^2+2$；<br>
   第二步消掉 $x^2$：$x\cdot g(x)=x^2-x$，$(x^2+2)-(x^2-x)=x+2$；<br>
@@ -1247,7 +1247,7 @@ $$f(x)=\left(x-\frac{b}{a}\right)Q(x)+r=(ax-b)\cdot\frac{Q(x)}{a}+r.$$
 <div class="box tip">
   <span class="label">📌 核心概念與公式總覽</span>
   <ul>
-    <li><strong>多項式與次數：</strong>$f(x)=a_nx^n+\cdots+a_0$（$a_n\ne0$）為 $n$ 次多項式；零多項式無次數。$\deg(f\pm g)\le\max(\deg f,\deg g)$，$\deg(fg)=\deg f+\deg g$。</li>
+    <li><strong>多項式與次數：</strong>$f(x)=a_nx^n+\cdots+a_0$（$a_n\ne0$）為 $n$ 次多項式；零多項式無次數。若 $f\pm g\ne 0$，則 $\deg(f\pm g)\le\max(\deg f,\deg g)$；$\deg(fg)=\deg f+\deg g$。</li>
     <li><strong>恆等式與比較係數：</strong>兩多項式對所有實數 $x$ 相等 $\iff$ 同次項係數完全相等。</li>
     <li><strong>除法原理：</strong>$f(x)=g(x)q(x)+r(x)$，其中 $r(x)=0$ 或 $\deg r\lt \deg g$，且 $q(x),r(x)$ 唯一。長除法與綜合除法務必<strong>降冪排列、缺項補 $0$</strong>。</li>
     <li><strong>綜合除法：</strong>除以 $x-c$ 時放 $c$，乘法與加法交替進行；除以 $ax-b$ 時先放 $\dfrac{b}{a}$，最後把<strong>商式除以 $a$、餘式不變</strong>。連續綜合除法可將 $f(x)$ 寫成 $(x-c)$ 的冪次表示。</li>
