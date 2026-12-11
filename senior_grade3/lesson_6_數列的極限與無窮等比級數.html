@@ -45,7 +45,7 @@
 
 <div class="box tip">
   <span class="label">💡 這一課在學什麼、為什麼要學</span>
-  <p>先看一個古老的謎題：阿基里斯與烏龜賽跑，烏龜先跑 $100$ 公尺，阿基里斯的速度是烏龜的 $10$ 倍。當阿基里斯跑到烏龜的起點時，烏龜又前進了 $10$ 公尺；當他跑到那裡，烏龜又前進了 $1$ 公尺……照這樣下去，好像永遠追不上。但我們都知道他一定追得上。問題出在哪裡？出在「把無限多段時間加起來」這件事：這些時間段是 $10,1,0.1,0.01,\dots$ 秒，雖然有無限多段，總和卻是有限的
+  <p>先看一個古老的謎題：阿基里斯與烏龜賽跑，烏龜先跑 $100$ 公尺，阿基里斯的速度是烏龜的 $10$ 倍（設阿基里斯每秒跑 $10$ 公尺、烏龜每秒跑 $1$ 公尺）。當阿基里斯跑到烏龜的起點時，烏龜又前進了 $10$ 公尺；當他跑到那裡，烏龜又前進了 $1$ 公尺……照這樣下去，好像永遠追不上。但我們都知道他一定追得上。問題出在哪裡？出在「把無限多段時間加起來」這件事：這些時間段是 $10,1,0.1,0.01,\dots$ 秒，雖然有無限多段，總和卻是有限的
   $$10+1+0.1+0.01+\cdots=\frac{10}{1-0.1}=\frac{100}{9}\ \text{秒}.$$
   也就是說，<strong>無限多項相加，不一定會變成無限大</strong>。要講清楚這件事，就需要「數列的極限」與「無窮級數」。</p>
   <p>這一課有兩條主線。第一條是<strong>數列的極限</strong>：當 $n$ 越來越大，$a_n$ 會不會穩定地靠近某個數？第二條是<strong>無窮等比級數</strong>：把一個等比數列的所有項加起來，什麼時候會得到一個有限的數？這兩條線其實是同一件事的兩面——無窮級數的和，就是「部分和數列」的極限。</p>
@@ -132,7 +132,7 @@
   <details><summary>看例子：驗證 $\lim\limits_{n\to\infty}\dfrac1n=0$</summary><div>
     <strong>第 1 步（算誤差）</strong>：$\left|\dfrac1n-0\right|=\dfrac1n$。這一步是把「$\dfrac1n$ 與 $0$ 的距離」寫成式子。<br>
     <strong>第 2 步（解不等式）</strong>：要 $\dfrac1n\lt\varepsilon$。兩邊同乘正數 $\dfrac{n}{\varepsilon}$，不等號方向不變，得 $\dfrac1\varepsilon\lt n$，也就是 $n\gt\dfrac1\varepsilon$。<br>
-    <strong>第 3 步（取 $N$）</strong>：取 $N$ 為大於 $\dfrac1\varepsilon$ 的正整數。那麼 $n\gt N$ 時，$n\gt\dfrac1\varepsilon$，於是 $\dfrac1n\lt\varepsilon$，定義成立。<br>
+    <strong>第 3 步（取 $N$）</strong>：取 $N$ 為不小於 $\dfrac1\varepsilon$ 的正整數。那麼 $n\gt N$ 時，$n\gt\dfrac1\varepsilon$，於是 $\dfrac1n\lt\varepsilon$，定義成立。<br>
     <strong>數字驗證</strong>：$\varepsilon=0.01$ 時，$\dfrac1\varepsilon=100$，取 $N=100$；第 $101$ 項 $\dfrac1{101}\approx0.0099\lt0.01$ ✓。$\varepsilon=0.001$ 時取 $N=1000$，第 $1001$ 項 $\dfrac1{1001}\approx0.000999\lt0.001$ ✓。<br>
     <strong>注意：</strong>定義只要求「$n\gt N$ 之後」都成立，前面有限多項長什麼樣子完全不影響極限。
   </div></details>
@@ -310,7 +310,7 @@
   <strong>第 3 步（估計 $r^n$）</strong>：由第 2 步，$(1+h)^n\ge1+nh\gt nh$，所以
   $$0\lt r^n=\frac1{(1+h)^n}\le\frac1{nh}\to0.$$
   <strong>第 4 步（下結論）</strong>：任意給一個很小的正數 $\varepsilon$，只要 $n\gt\dfrac1{h\varepsilon}$，就有 $r^n\le\dfrac1{nh}\lt\varepsilon$。也就是說，$n$ 夠大時 $r^n$ 可以比任何正數都小，而 $r^n\gt0$，所以 $r^n\to0$。（這裡直接用「可以任意小」說明，不需要夾擠定理；夾擠定理在第四節才教。）<br>
-  <strong>第 5 步（其他情形）</strong>：若 $-1\lt r\lt 0$，則 $|r^n|=|r|^n\to0$，所以 $r^n\to0$。若 $r\gt 1$，寫 $r=1+h$，則 $r^n\ge1+nh\to\infty$，發散；$r=-1$ 時在 $-1,1$ 間跳動，也發散；$r\lt -1$ 時絕對值越來越大，發散。<br>
+  <strong>第 5 步（其他情形）</strong>：若 $r=0$，則對所有正整數 $n$ 有 $r^n=0\to 0$；若 $-1\lt r\lt 0$，則 $|r^n|=|r|^n\to0$，所以 $r^n\to0$。若 $r\gt 1$，寫 $r=1+h$，則 $r^n\ge1+nh\to\infty$，發散；$r=-1$ 時在 $-1,1$ 間跳動，也發散；$r\lt -1$ 時絕對值越來越大，發散。<br>
   <strong>數字驗證</strong>：$r=\dfrac12$ 時 $h=1$，白努利給出 $r^{10}\le\dfrac1{10}$，實際 $\left(\dfrac12\right)^{10}=\dfrac1{1024}\approx0.001$，確實更小。✓<br>
   <strong>直觀</strong>：每次乘一個小於 $1$ 的正數，就像每次把一張紙對摺，厚度（或長度）越來越小，最後趨近 $0$。<br>
   <strong>補充證明（$\sqrt[n]{n}\to 1$）：</strong>對 $n\ge 2$，令 $\sqrt[n]{n}=1+h_n$（因 $n\ge 2$ 故 $h_n\gt 0$）。由二項式定理展開 $n=(1+h_n)^n \ge \binom{n}{2}h_n^2 = \dfrac{n(n-1)}{2}h_n^2$，整理得 $0\lt h_n \le \sqrt{\dfrac{2}{n-1}}$。同第 4 步，對任意給定的 $\varepsilon\gt 0$，只要取 $n\gt 1+\dfrac{2}{\varepsilon^2}$，就有 $0\lt \sqrt[n]{n}-1 = h_n \le \sqrt{\dfrac{2}{n-1}}\lt\varepsilon$，因此 $\lim\limits_{n\to\infty}\sqrt[n]{n}=1$（同樣不需要提早使用第四節的夾擠定理）。
@@ -1238,7 +1238,7 @@ $$S_1=0.9,\quad S_2=0.99,\quad S_3=0.999,\quad\dots$$
     <tr><td>收斂與發散</td><td>$a_n\to L$：$n$ 很大時 $a_n$ 任意接近 $L$；沒有極限就是發散</td></tr>
     <tr><td>$\varepsilon$-$N$ 定義</td><td>對任意 $\varepsilon\gt 0$，存在 $N$，使 $n\gt N$ 時 $|a_n-L|\lt \varepsilon$</td></tr>
     <tr><td>四則運算</td><td>兩個極限都存在時，才能拆開加減乘除；除法要求分母極限 $\ne0$</td></tr>
-    <tr><td>基本極限</td><td>$\dfrac1{n^k}\to0$；$|r|\lt 1$ 時 $r^n\to0$；$r=1$ 時 $r^n\to1$；$|r|\ge1$ 且 $r\ne1$ 時發散</td></tr>
+    <tr><td>基本極限</td><td>$\dfrac1{n^k}\to0$（$k\gt 0$）；$|r|\lt 1$ 時 $r^n\to0$；$r=1$ 時 $r^n\to1$；$|r|\ge1$ 且 $r\ne1$ 時發散</td></tr>
     <tr><td>多項式比值</td><td>分母次數大 $\to0$；次數相同 $\to$ 最高次係數比；分子次數大 $\to$ 發散</td></tr>
     <tr><td>根式</td><td>$\sqrt{\ }-\sqrt{\ }$ 先有理化，乘以共軛式</td></tr>
     <tr><td>指數型</td><td>分子分母同除以底數最大的那一項</td></tr>
