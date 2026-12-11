@@ -945,6 +945,22 @@ $$\frac{d}{dx}\left[\frac{(x^2+1)^5}{5}\right] = (x^2+1)^4\cdot 2x.$$
   </div></details>
 </div>
 
+<div class="box ex">
+  <span class="label">例題 16（應用：常態分布經線性變換仍是常態分布——補證高三第 3 課採用的結果）</span>
+  <p>設 $X\sim N(\mu,\sigma^2)$，密度函數為 $f(x)=\dfrac1{\sigma\sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}$。令 $Y=aX+b$（$a\ne0$），證明 $Y\sim N(a\mu+b,\ a^2\sigma^2)$。</p>
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>先寫出 $Y$ 的累積分布 $F_Y(y)=P(Y\le y)$，再用代換積分法把變數換成 $t=ax+b$，讀出新的密度函數。（積分範圍含 $-\infty$ 或 $+\infty$ 時，把它看成 $\mp M$ 再讓 $M\to\infty$；代換在有限區間成立，所以取極限後仍成立。）<br>
+    <strong>情形 $a\gt0$：</strong>$F_Y(y)=P\!\left(X\le\dfrac{y-b}{a}\right)=\displaystyle\int_{-\infty}^{\frac{y-b}{a}}f(x)\,dx$。令 $x=\dfrac{t-b}{a}$，則 $dx=\dfrac1a\,dt$；$x=\dfrac{y-b}{a}$ 對應 $t=y$，$x\to-\infty$ 對應 $t\to-\infty$。所以
+    $$F_Y(y)=\int_{-\infty}^{y}\frac1a\,f\!\left(\frac{t-b}{a}\right)dt.$$
+    <strong>情形 $a\lt0$：</strong>$F_Y(y)=P\!\left(X\ge\dfrac{y-b}{a}\right)=\displaystyle\int_{\frac{y-b}{a}}^{\infty}f(x)\,dx$（不等號因除以負數而反向）。同樣令 $x=\dfrac{t-b}{a}$，$dx=\dfrac1a\,dt$；但這時 $x\to+\infty$ 對應 $t\to-\infty$，所以
+    $$F_Y(y)=\int_{y}^{-\infty}\frac1a\,f\!\left(\frac{t-b}{a}\right)dt=\int_{-\infty}^{y}\frac1{-a}\,f\!\left(\frac{t-b}{a}\right)dt.$$
+    <strong>合併：</strong>兩種情形都得到 $F_Y(y)=\displaystyle\int_{-\infty}^{y}g(t)\,dt$，其中 $g(t)=\dfrac1{|a|}f\!\left(\dfrac{t-b}{a}\right)$。代入 $f$：
+    $$g(t)=\frac1{|a|\sigma\sqrt{2\pi}}\exp\!\left(-\frac{\left(\frac{t-b}{a}-\mu\right)^2}{2\sigma^2}\right)=\frac1{|a|\sigma\sqrt{2\pi}}\exp\!\left(-\frac{\bigl(t-(a\mu+b)\bigr)^2}{2a^2\sigma^2}\right).$$
+    這正是平均數 $a\mu+b$、標準差 $|a|\sigma$ 的常態密度，所以 $Y\sim N(a\mu+b,\ a^2\sigma^2)$。∎<br>
+    <strong>檢查：</strong>取 $a=\dfrac1\sigma$、$b=-\dfrac\mu\sigma$，得 $Z=\dfrac{X-\mu}{\sigma}\sim N(0,1)$，這就是高三第 3 課標準化所用的結果。
+  </div></details>
+</div>
+
 <!-- ===================== 七 ===================== -->
 <h2>七、隨堂練習</h2>
 <ol class="practice">

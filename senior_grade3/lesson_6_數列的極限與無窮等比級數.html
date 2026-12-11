@@ -289,7 +289,7 @@
 </div>
 
 <div class="box thm">
-  <span class="label">常用極限（其中後兩條為採用的事實，不在此證明）</span>
+  <span class="label">常用極限（$\left(1+\frac1n\right)^n$ 與 $\sqrt[n]{n}$ 的證明見下方）</span>
   <table>
     <tr><th>數列</th><th>極限</th><th>條件</th></tr>
     <tr><td>$\dfrac1{n^k}$（$k\gt 0$）</td><td>$0$</td><td>—</td></tr>
@@ -297,7 +297,7 @@
     <tr><td>$r^n$</td><td>$0$</td><td>$|r|\lt 1$</td></tr>
     <tr><td>$r^n$</td><td>$1$</td><td>$r=1$</td></tr>
     <tr><td>$r^n$</td><td>發散</td><td>$r\gt 1$ 或 $r\le-1$</td></tr>
-    <tr><td>$\left(1+\dfrac1n\right)^n$</td><td>$e\approx2.71828$</td><td>採用的事實，不證明</td></tr>
+    <tr><td>$\left(1+\dfrac1n\right)^n$</td><td>$e\approx2.71828$</td><td>收斂性見本節「單調有界」之後的證明；其極限定義為 $e$</td></tr>
     <tr><td>$\sqrt[n]{n}=n^{1/n}$</td><td>$1$</td><td>可由二項式定理＋夾擠證明（見下方）</td></tr>
   </table>
   其中 $|r|\lt 1$ 包含 $-1\lt r\lt 0$ 的情形：此時 $r^n$ 正負交替，但絕對值趨近 $0$，所以整體仍趨近 $0$。
@@ -471,6 +471,17 @@
 <div class="box thm">
   <span class="label">公設（等價於實數完備性公設，本課直接採用）：單調有界數列必收斂</span>
   若數列 $\langle a_n\rangle$ 遞增（$a_{n+1}\ge a_n$）且有上界（存在 $M$，使所有 $a_n\le M$），則 $\langle a_n\rangle$ 收斂。
+</div>
+
+<div class="box thm">
+  <span class="label">定理與推導　$a_n=\left(1+\dfrac1n\right)^n$ 收斂（其極限定義為 $e$）</span>
+  <p>用上面的「單調有界數列必收斂」，只要證明這個數列<strong>遞增</strong>且<strong>有上界</strong>。</p>
+  <p><strong>第 1 步（二項式展開）</strong>：
+  $$a_n=\sum_{k=0}^{n}\binom nk\frac1{n^k}=\sum_{k=0}^{n}\frac1{k!}\cdot\frac{n(n-1)\cdots(n-k+1)}{n^k}=\sum_{k=0}^{n}\frac1{k!}\prod_{j=0}^{k-1}\left(1-\frac jn\right).$$</p>
+  <p><strong>第 2 步（遞增）</strong>：把 $n$ 換成 $n+1$ 時，每一項的因子 $1-\dfrac j{n+1}$ 都比 $1-\dfrac jn$ 大（$j\ge1$ 時 $\dfrac j{n+1}\lt\dfrac jn$），所以前 $n+1$ 項各自變大或不變；而 $a_{n+1}$ 還多了第 $k=n+1$ 項，它是正數。因此 $a_{n+1}\gt a_n$。</p>
+  <p><strong>第 3 步（有上界）</strong>：每個乘積 $\prod\left(1-\dfrac jn\right)\le1$，所以 $a_n\le\sum\limits_{k=0}^{n}\dfrac1{k!}$。當 $k\ge1$ 時 $k!\ge2^{k-1}$（$k!=1\cdot2\cdot3\cdots k$，除了第一個因子外每個因子都至少是 $2$），故
+  $$a_n\le1+\sum_{k=1}^{n}\frac1{2^{k-1}}=1+\left(2-\frac1{2^{n-1}}\right)\lt3.$$</p>
+  <p><strong>結論</strong>：$a_1=2\le a_n\lt3$ 且遞增，所以數列收斂，極限介於 $2$ 與 $3$ 之間。這個極限就<strong>定義</strong>為 $e$；至於 $e\approx2.71828$，可以用 $n$ 取很大的值（例如 $a_{1000}\approx2.7169$）逼近，更精確的值會在後面學到。</p>
 </div>
 
 <div class="box ex">
