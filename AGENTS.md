@@ -3,13 +3,13 @@
 
 ## Facts about this repo
 
-- What it is: a static site of Taiwanese junior-high and senior-high math lecture notes (國一–高三), written in Traditional Chinese, served by GitHub Pages at https://trevorchang0418.github.io/math-lessons/ . No build step, no server code, no user input, no secrets.
-- Layout: `index.html` (site home) · `assets/units.json` (the lesson catalogue: for each grade folder, its display name and the ordered list of lesson titles; lesson N is the N-th title) · `assets/style.css` (all styling) · `assets/lesson.js` (KaTeX auto-render with `$...$` inline and `$$...$$` display, `throwOnError: false`; expands every `<details>` while printing) · six grade folders `junior_grade1..3`, `senior_grade1..3`, each with an `index.html` and `lesson_<N>_<title>.html`.
+- What it is: a static site of Taiwanese junior-high and senior-high math lecture notes (國一–高三, plus university calculus in `college_calculus/`), written in Traditional Chinese, served by GitHub Pages at https://trevorchang0418.github.io/math-lessons/ . No build step, no server code, no user input, no secrets.
+- Layout: `index.html` (site home) · `assets/units.json` (the lesson catalogue: for each grade folder, its display name and the ordered list of lesson titles; lesson N is the N-th title) · `assets/style.css` (all styling) · `assets/lesson.js` (KaTeX auto-render with `$...$` inline and `$$...$$` display, `throwOnError: false`; expands every `<details>` while printing) · six grade folders `junior_grade1..3`, `senior_grade1..3` and `college_calculus/`, each with an `index.html` and `lesson_<N>_<title>.html`.
 - Single source of truth: `assets/units.json` decides lesson numbers and titles. In-text references such as 「第 N 課〈title〉」 and every grade `index.html` are hand-written and must agree with it. When a lesson is inserted, every later 「第 N 課」 in that grade (and cross-grade references to it) shifts.
 - Math rendering: KaTeX 0.16.11 from the jsdelivr CDN. Commands KaTeX does not define (e.g. `\cline`, `\parallelogram`) render as red source text, not as an error box. A bare `<` followed by a letter inside `$...$` is parsed as an HTML tag by the browser and swallows the text after it; write `\lt` or put a space after `<`.
 - Lesson page structure: boxes `div.box` with a kind class: `def` 定義, `thm` 定理, `ex` 例題, `why` 為什麼, `tip`, `warn`, `ext` 延伸, `goal` 學習目標; worked solutions sit in `<details>`; `.practice` and `.answer-space` are exercises.
 - Placeholder pages marked 「撰寫中」 exist; they are not finished lessons.
-- Target reader: students in Taiwan under the 108 curriculum. Statements such as 「舊課綱」「超出 108 課綱」「數甲才有」 are claims about the curriculum and need a source.
+- Target reader: students in Taiwan under the 108 curriculum; `college_calculus/` is for university freshmen (rigorous proofs expected, curriculum claims do not apply). Statements such as 「舊課綱」「超出 108 課綱」「數甲才有」 are claims about the curriculum and need a source.
 
 ## What counts as an error here
 

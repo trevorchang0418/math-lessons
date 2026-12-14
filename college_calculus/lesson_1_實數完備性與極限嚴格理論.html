@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大學微積分｜第 1 課 實數完備性與極限嚴格理論</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">大學微積分</a> › 第 1 課</nav>
+
+<header class="lesson">
+  <div class="tag">大學微積分・第 1 課</div>
+  <h1>實數完備性與極限嚴格理論</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>看懂大學數學常用的邏輯記號（$\forall, \exists, \varepsilon, \delta, \sup, \inf$），能把任何抽象定義逐字翻譯成日常中文，並學會如何寫出一個命題的「邏輯否定」。</li>
+    <li>從具體的「誤差控制數值表」出發，徹底理解函數極限的 <strong>$\varepsilon$-$\delta$ 嚴格定義</strong>，能獨立完成常數、一次、二次、分式、根號與無窮遠極限的證明，掌握「草稿倒推、正式順寫」與「綁安全繩 $\delta\le 1$」的標準手法。</li>
+    <li>理解極限的唯一性、局部有界性與局部保號性，並會用 <strong>Heine 歸結定理</strong>（找兩條趨近同點卻得到不同結果的數列）快速證明極限不存在。</li>
+    <li>徹底分清<strong>上界、最大值與上確界（$\sup$）</strong>，理解為什麼有理數線上充滿「隱形針孔」、而實數系因為滿足<strong>實數完備性公理</strong>才完全沒有洞。</li>
+    <li>在「還不知道極限值 $L$ 是誰」的情況下，能運用<strong>單調有界收斂定理</strong>、<strong>Bolzano-Weierstrass 定理</strong>與<strong>柯西收斂準則</strong>判定數列收斂或發散（含遞迴數列、牛頓法、自然常數 $e$、調和級數與收縮數列）。</li>
+    <li>揭開高中跳過的底層證明：用實數完備性推導閉區間連續函數的三大定理——<strong>介值定理（IVT）</strong>、<strong>極值定理（EVT）</strong>與 <strong>Cantor 均勻連續定理</strong>，並與開頭的 $\varepsilon$-$\delta$ 首尾呼應。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識與「數學符號白話翻譯機」</span>
+  <p>本課直接銜接高中數學的計算能力，不會重複講解高中的基礎運算；如果你對下面幾個高中單元有點模糊，隨時可以點連結回去複習：</p>
+  <ul>
+    <li><strong>實數、無理數與絕對值距離</strong>（<a href="../senior_grade1/lesson_2_實數與數線.html">高一第 2 課：實數與數線</a>）：$|x-a|$ 就是數線上 $x$ 到 $a$ 的距離；不等式 $|x-a|\lt r$ 等價於 $a-r\lt x\lt a+r$；三角不等式 $|A+B|\le |A|+|B|$。</li>
+    <li><strong>數列極限、無窮等比級數與夾擠定理</strong>（<a href="../senior_grade3/lesson_6_數列的極限與無窮等比級數.html">高三第 6 課：數列的極限與無窮等比級數</a>）：知道如何求一般數列的極限，以及 $\sum_{k=1}^n r^{k-1}=\dfrac{1-r^n}{1-r}$（$r\ne 1$）。</li>
+    <li><strong>函數極限的直觀計算與連續性</strong>（<a href="../senior_grade3/lesson_7_函數的極限.html">高三第 7 課：函數的極限</a>）：左右極限、$\frac{0}{0}$ 約分有理化、連續性直觀定義與高三勘根定理。</li>
+  </ul>
+  <p>此外，許多剛升大一（或自學大學微積分的高中生）看到滿頁希臘字母和邏輯符號就先投降，其實它們都只是<strong>為了省去重複寫長中文而發明的速記符號</strong>。先把下面這張翻譯表當成字典放在手邊，每次在內文看到它們就回來對照一次：</p>
+  <table>
+    <tr><th>數學符號</th><th>怎麼唸</th><th>白話中文翻譯</th><th>日常例子</th></tr>
+    <tr><td>$\mathbb{N},\ \mathbb{Q},\ \mathbb{R}$</td><td>自然數、有理數、實數</td><td>正整數 $\{1,2,3,\dots\}$、分數（$\frac{p}{q}$）、整條數線上所有數</td><td>人數用 $\mathbb{N}$、切披薩用 $\mathbb{Q}$、量身高用 $\mathbb{R}$</td></tr>
+    <tr><td>$x\in S$ / $x\notin S$</td><td>屬於 / 不屬於</td><td>$x$ 是集合 $S$ 裡的成員 / 不是成員</td><td>珍珠奶茶 $\in$ 飲料菜單</td></tr>
+    <tr><td>$\forall$</td><td>for all（對所有）</td><td>把 A 倒過來寫，代表「<strong>每一個都必須滿足，沒有例外</strong>」</td><td>$\forall$ 乘客都要繫安全帶</td></tr>
+    <tr><td>$\exists$</td><td>there exists（存在）</td><td>把 E 翻轉過來，代表「<strong>至少找得到一個</strong>」</td><td>$\exists$ 一班車能在 10 點前到站</td></tr>
+    <tr><td>$\implies$ / $\iff$</td><td>推得 / 若且唯若</td><td>「左邊對 $\to$ 右邊必對」／「兩邊意思完全等價」</td><td>下雨 $\implies$ 地板會濕</td></tr>
+    <tr><td>$\varepsilon$</td><td>epsilon（艾普西龍）</td><td>代表任意一個<strong>很小的正數</strong>，常用作「輸出容許誤差」</td><td>零件成品誤差必須小於 $\varepsilon = 0.01\text{ mm}$</td></tr>
+    <tr><td>$\delta$</td><td>delta（德爾塔）</td><td>代表一個<strong>很小的正數</strong>，常用作「輸入控制範圍」</td><td>原料切割誤差要控制在 $\delta = 0.002\text{ mm}$ 內</td></tr>
+    <tr><td>$\sup S,\ \inf S$</td><td>supremum / infimum</td><td><strong>上確界</strong>（最低的天花板）／<strong>下確界</strong>（最高的地板）</td><td>第三節會用具體集合徹底講透</td></tr>
+  </table>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 這一課在學什麼、為什麼要學（全課邏輯地圖）</span>
+  <p>你可能會疑惑：「我高三不是已經學過極限、也算過微分跟積分了嗎？為什麼大學微積分第一課又要從頭講極限，還講得這麼嚴格？」</p>
+  <p>高三學極限時，我們用的是直觀說法——「讓 $h$ 越來越接近 $0$」。這個直觀在計算簡單的多項式時非常靈光，但進入大學微積分、開始處理無窮三角級數、處處跳動的函數或電腦數值逼近時，只靠「感覺越來越接近」卻可能推出互相矛盾的結論！因此，大學微積分第一步就是用嚴謹的邏輯把極限與實數的地基重新打穩。我們這一課，將建立一條<strong>環環相扣、完全連貫的推理鏈</strong>：</p>
+  <ol>
+    <li><strong>第一節（精確量化「越來越接近」）</strong>：把「越來越接近」升級成可以計算、可以檢驗的<strong>誤差控制語言（$\varepsilon$-$\delta$）</strong>。</li>
+    <li><strong>第二節（反面問題：怎麼證明極限不存在？）</strong>：如果函數瘋狂震盪，怎麼一招證明它沒極限？我們把函數極限接上數列極限，得到 <strong>Heine 歸結定理</strong>。</li>
+    <li><strong>第三節（更深的問題：連目標值 $L$ 都不知道，怎麼確定極限真的存在？）</strong>：算 $\sqrt{2}$ 或銀行複利 $(1+1/n)^n$ 時，我們根本還沒算出答案 $L$。要保證數列不會掉進「洞」裡，就必須引出<strong>上確界與實數完備性公理</strong>。</li>
+    <li><strong>第四節（實數沒洞的立即回報：數列收斂準則）</strong>：靠著完備性公理，立刻推導出<strong>單調有界收斂定理</strong>、<strong>Bolzano-Weierstrass 定理</strong>與<strong>柯西收斂準則</strong>，就算不知道 $L$ 是誰，也能鐵口直斷數列收斂或發散！</li>
+    <li><strong>第五節（實數沒洞的終極回報：閉區間連續三大定理）</strong>：回到連續函數，親手證明高中當成常識來用的<strong>介值定理（IVT）</strong>與<strong>極值定理（EVT）</strong>，最後再把開頭的 $\varepsilon$-$\delta$ 升級成<strong>均勻連續（又稱一致連續；Cantor 定理）</strong>，完成首尾呼應！</li>
+  </ol>
+  <p>讀這堂課時，請隨時記得自己正走在這條五步推理鏈的哪一步——你會發現每一個定理都不是憑空冒出來的，而是為了解決上一節留下的那個問題而誕生的。</p>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、從「越來越接近」到精確誤差：為什麼需要 $\varepsilon$-$\delta$？</h2>
+
+<h3>1.1 先別看公式，從工廠品管的具體數字表開始</h3>
+<p>在<a href="../senior_grade3/lesson_7_函數的極限.html">高三第 7 課</a>裡，我們說 $\lim_{x\to 3}(2x+1)=7$，是因為「當 $x$ 越來越接近 $3$ 時，$2x+1$ 越來越接近 $7$」。聽起來很合理，但這句話有個致命弱點：<strong>它太模糊了，沒辦法拿來當作檢驗標準。</strong></p>
+<p>想像你在一家精密加工廠工作。廠裡有一台機器，你輸入原料的長度設定值 $x$（單位：公分），機器加工出來的成品長度是</p>
+$$f(x) = 2x + 1.$$
+<p>理論上，輸入 $x=3$ 會切出 $f(3)=7$ 公分的標準成品。但在現實世界裡，機器的設定值不可能百分之百精準等於 $3$，總會有微小的誤差。現在客戶拿著品管規格書走進來，要求你回答三個具體問題：</p>
+<ul>
+  <li><strong>挑戰 1</strong>：客戶說：「成品 $f(x)$ 與標準值 $7$ 的差距必須<strong>小於 $0.1$ 公分</strong>，請問你的原料設定值 $x$ 離 $3$ 不能超過多少？」</li>
+  <li><strong>挑戰 2</strong>：客戶升級規格：「成品誤差必須<strong>小於 $0.01$ 公分</strong>，你的 $x$ 離 $3$ 又不能超過多少？」</li>
+  <li><strong>挑戰 3</strong>：客戶變成航太級要求：「成品誤差必須<strong>小於 $0.0001$ 公分</strong>，你還辦得到嗎？」</li>
+</ul>
+<p>我們直接把「成品與標準值 $7$ 的距離」寫出來化簡：</p>
+$$|f(x) - 7| = |(2x+1) - 7| = |2x - 6| = 2|x - 3|.$$
+<p>這條等式太直白了：<strong>成品的誤差，永遠剛好是輸入誤差的 $2$ 倍！</strong>所以不管客戶喊出多嚴格的成品誤差上限，你只要把輸入誤差壓在「客戶要求的一半」以內，成品就保證百分之百過關：</p>
+
+<table>
+  <tr><th>客戶規定的成品誤差上限</th><th>需要滿足的條件</th><th>輸入 $x$ 離 $3$ 的控制寬度</th><th>實際輸入範圍</th></tr>
+  <tr><td>$0.1$ 公分</td><td>$2|x-3|\lt 0.1$</td><td>$|x-3|\lt 0.05$</td><td>$2.95 \lt x \lt 3.05$</td></tr>
+  <tr><td>$0.01$ 公分</td><td>$2|x-3|\lt 0.01$</td><td>$|x-3|\lt 0.005$</td><td>$2.995 \lt x \lt 3.005$</td></tr>
+  <tr><td>$0.0001$ 公分</td><td>$2|x-3|\lt 0.0001$</td><td>$|x-3|\lt 0.00005$</td><td>$2.99995 \lt x \lt 3.00005$</td></tr>
+  <tr><td><strong>任意正數 $\varepsilon$</strong></td><td>$2|x-3|\lt \varepsilon$</td><td>$|x-3|\lt \dfrac{\varepsilon}{2}$（記作 $\delta$）</td><td>$3-\delta \lt x \lt 3+\delta$</td></tr>
+</table>
+
+<p>停下來看上面這張表的最後一列！<strong>所謂的 $\varepsilon$-$\delta$，根本不是什麼外星語，它只是把剛剛那個「客戶喊誤差、技師算控制寬度」的表格，用兩個希臘字母寫成通式而已！</strong></p>
+<ul>
+  <li>$\varepsilon$（epsilon）＝ 客戶開出的<strong>輸出容許誤差</strong>；</li>
+  <li>$\delta$（delta）＝ 技師算出的<strong>輸入控制寬度</strong>。</li>
+</ul>
+<p>那麼，「$\lim_{x\to a}f(x)=L$」這句話的真正精確含義就是：<strong>在這場「客戶先出招、技師後接招」的品管挑戰裡，技師永遠接得住招！</strong>不管客戶多龜毛，把 $\varepsilon$ 縮小到 $0.001$、$10^{-6}$ 還是 $10^{-100}$，技師永遠都算得出一個對應的正數 $\delta\gt 0$，只要原料 $x$ 控制在 $a$ 左右寬度 $\delta$ 以內（且不看 $x=a$ 本身），成品就保證全部落進標準值 $L$ 的誤差 $\varepsilon$ 以內！</p>
+
+<div class="box def">
+  <span class="label">定義 1　函數極限的 $\varepsilon$-$\delta$ 嚴格定義（柯西–魏爾斯特拉斯定義）</span>
+  <p>設函數 $f$ 在包含 $a$ 的某個開區間內有定義（在 $a$ 點本身可以沒有定義）。如果對<strong>任意</strong>給定的正數 $\varepsilon\gt 0$，都<strong>存在</strong>一個正數 $\delta\gt 0$，使得所有落在 $f$ 定義域內且滿足 $0\lt |x-a|\lt \delta$ 的 $x$（可取 $\delta$ 足夠小，使 $(a-\delta,a+\delta)\setminus\{a\}$ 落在該開區間內）都滿足 $|f(x)-L|\lt \varepsilon$，用符號寫成：</p>
+  $$\forall\,\varepsilon\gt 0,\quad \exists\,\delta\gt 0,\quad \text{使得}\quad 0\lt |x-a|\lt \delta \implies |f(x)-L|\lt \varepsilon,$$
+  <p>則稱當 $x$ 趨近於 $a$ 時 $f(x)$ 的極限為 $L$，記作 $\displaystyle\lim_{x\to a}f(x)=L$。</p>
+</div>
+
+<div class="box why">
+  <span class="label">💡 逐字拆解定義 1：新手最常問的 4 個為什麼</span>
+  <ol>
+    <li><strong>為什麼順序一定要「先 $\forall\varepsilon$、再 $\exists\delta$」？反過來寫行不行？</strong><br>
+    絕對不行！先 $\varepsilon$ 後 $\delta$ 代表「客戶先講要求，技師再針對這個要求算出 $\delta$」，所以 $\delta$ <strong>可以而且通常會依賴 $\varepsilon$</strong>（例如 $\delta=\frac{\varepsilon}{2}$）。如果反過來寫成「$\exists\delta\gt 0,\ \forall\varepsilon\gt 0$」，意思是技師只給<strong>一個</strong>固定的 $\delta$，卻要同時滿足全天下所有小到無窮小的 $\varepsilon$，那除了在 $a$ 附近某段區間內恆為常數的函數以外，沒有任何函數辦得到！</li>
+    <li><strong>為什麼要寫 $0\lt |x-a|$，多加一個「大於 $0$」？</strong><br>
+    $|x-a|\gt 0$ 的意思就是「<strong>$x\ne a$</strong>」。正如高三第 7 課學過的，極限只看「$a$ 周圍的趨勢」，與 $x=a$ 這一點的值完全無關！哪怕 $f(x)=\frac{x^2-4}{x-2}$ 在 $x=2$ 處是一個沒定義的「洞」，或者我們故意規定 $g(2)=999$ 把那一點抬高到天上，只要 $x\ne 2$ 時都靠近 $4$，極限依然是 $4$。把 $0\lt |x-a|$ 寫進定義，正是為了把 $x=a$ 那一點安全排除掉。</li>
+    <li><strong>$\delta$ 必須是「最大」的那個數嗎？</strong><br>
+    完全不必！只要找到<strong>任何一個</strong>夠小的 $\delta\gt 0$ 能保證過關就成功了。例如在前面 $f(x)=2x+1$、$\varepsilon=0.1$ 的例子裡，最大可用寬度是 $\delta=0.05$，但如果你取更保守的 $\delta=0.04$ 或 $\delta=0.001$，輸入控制得更嚴格，成品當然更不會超標，證明照樣 100% 正確！</li>
+    <li><strong>如果極限根本不是 $L$，這場遊戲會怎麼輸？</strong><br>
+    假設有人硬說 $\lim_{x\to 3}(2x+1)=8$（錯的，真正極限是 $7$）。那客戶只要聰明地喊出 $\varepsilon = 0.5$（要求成品落在 $7.5\sim 8.5$ 之間），不管技師把 $\delta$ 縮得多小，只要 $x$ 靠 $3$ 夠近，$2x+1$ 就會跑去 $7$ 附近，徹底跌出 $7.5\sim 8.5$ 之外！技師接不住這招，遊戲就輸了，證明極限不是 $8$。</li>
+  </ol>
+</div>
+
+<p>把這場遊戲畫在坐標平面上，你就能一眼看見 $\varepsilon$ 和 $\delta$ 的幾何意義。下圖以彎曲的拋物線 $y=x^2$ 在 $a=2, L=4$ 為例：客戶先在 $y$ 軸畫出一條寬度為 $2\varepsilon$ 的<strong>紅色水平安全帶</strong>（$4-\varepsilon$ 到 $4+\varepsilon$）；技師要在 $x$ 軸找出一條寬度為 $2\delta$ 的<strong>綠色垂直安全帶</strong>（$2-\delta$ 到 $2+\delta$），使得綠色豎帶所切出來的那一段藍色曲線（除了正中間 $x=2$ 可以挖空以外），全部乖乖落在紅色橫帶裡面！</p>
+
+<figure>
+  <svg viewBox="0 0 540 300" width="540" height="300" role="img" aria-label="y=x^2 在 x=2 處的 epsilon-delta 幾何意義示意圖">
+    <defs>
+      <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+      </marker>
+    </defs>
+    <rect x="60" y="65" width="440" height="60" fill="#fee2e2" opacity="0.55"/>
+    <rect x="324.7" y="22" width="50.6" height="238" fill="#dcfce7" opacity="0.65"/>
+    <rect x="324.7" y="65" width="50.6" height="60" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.2"/>
+    <line x1="50" y1="260" x2="510" y2="260" stroke="#5f6b7a" stroke-width="1.8" marker-end="url(#arr1)"/>
+    <line x1="60" y1="275" x2="60" y2="22" stroke="#5f6b7a" stroke-width="1.8" marker-end="url(#arr1)"/>
+    <text x="515" y="264" font-size="13" fill="#5f6b7a" font-style="italic">x</text>
+    <text x="56" y="16" font-size="13" fill="#5f6b7a" font-style="italic">y</text>
+    <path d="M 60 260 Q 234.9 260, 409.8 20" fill="none" stroke="#2f5d8a" stroke-width="2.6"/>
+    <line x1="60" y1="65" x2="500" y2="65" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="5 3"/>
+    <line x1="60" y1="95" x2="350" y2="95" stroke="#5f6b7a" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <line x1="60" y1="125" x2="500" y2="125" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="5 3"/>
+    <line x1="324.7" y1="65" x2="324.7" y2="260" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <line x1="350" y1="95" x2="350" y2="260" stroke="#5f6b7a" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <line x1="375.3" y1="65" x2="375.3" y2="260" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <circle cx="350" cy="95" r="4.5" fill="#ffffff" stroke="#2f5d8a" stroke-width="2.2"/>
+    <text x="53" y="69" text-anchor="end" font-size="12" fill="#dc2626">L+ε</text>
+    <text x="53" y="99" text-anchor="end" font-size="12" fill="#1f2933" font-weight="700">L=4</text>
+    <text x="53" y="129" text-anchor="end" font-size="12" fill="#dc2626">L−ε</text>
+    <text x="321" y="276" text-anchor="end" font-size="11.5" fill="#15803d">a−δ</text>
+    <text x="350" y="276" text-anchor="middle" font-size="12" fill="#1f2933" font-weight="700">a=2</text>
+    <text x="379" y="276" text-anchor="start" font-size="11.5" fill="#15803d">a+δ</text>
+    <text x="422" y="42" font-size="13" fill="#2f5d8a" font-weight="600">y = x²</text>
+    <text x="155" y="84" font-size="12" fill="#b91c1c">客戶要求的輸出帶 (2ε)</text>
+    <text x="350" y="294" text-anchor="middle" font-size="11.5" fill="#15803d">技師鎖定的輸入帶 (2δ)</text>
+  </svg>
+  <figcaption>圖 1：$y=x^2$ 在 $a=2, L=4$ 處的 $\varepsilon$-$\delta$ 幾何意義。只要綠色豎帶夠窄，裡面的藍色曲線就會完全被包在紅色橫帶與綠色豎帶交集的方框內。</figcaption>
+</figure>
+
+<h3>1.2 從暖身到精通：8 道漸進例題學會寫 $\varepsilon$-$\delta$ 證明</h3>
+<p>很多人第一次看大學課本的 $\varepsilon$-$\delta$ 證明時，都會滿臉問號：「課本開頭第一句就直接寫『取 $\delta=\min(1, \frac{\varepsilon}{5})$』，它是怎麼通靈猜出 $5$ 這個數字的？」</p>
+<p>答案其實超級簡單：<strong>沒有人在通靈！所有 $\varepsilon$-$\delta$ 證明都是「先在草稿紙上倒推算出 $\delta$，再把順序反過來順著寫成正式證明」</strong>！就像偵探破案時是從現場線索倒推兇手，但寫結案報告時是從動機順著寫到犯案過程。下面我們從最簡單的具體數字一路練到根號函數，每一題都把「草稿紙上的倒推過程」完整亮給你看！</p>
+
+<div class="box ex">
+  <span class="label">例題 1（暖身：給定具體 $\varepsilon$ 找 $\delta$）</span>
+  已知 $\displaystyle\lim_{x\to 2}(3x-2)=4$。若客戶要求輸出誤差 $\varepsilon = 0.06$，請找出一個 $\delta\gt 0$，使得只要 $0\lt |x-2|\lt \delta$，就能保證 $|(3x-2)-4|\lt 0.06$。
+  <details><summary>看詳解</summary><div>
+    <strong>想法：</strong>我們想知道 $|(3x-2)-4|\lt 0.06$ 對 $|x-2|$ 提出什麼要求，直接把絕對值裡面整理並提出係數 $3$：
+    $$|(3x-2)-4| = |3x-6| = 3|x-2|.$$
+    要使 $3|x-2|\lt 0.06$，兩邊同除以 $3$，得到
+    $$|x-2| \lt \frac{0.06}{3} = 0.02.$$
+    因此只要取 $\delta = 0.02$（或任何更小的正數，如 $\delta=0.01$），當 $0\lt |x-2|\lt 0.02$ 時，就有
+    $$|(3x-2)-4| = 3|x-2| \lt 3 \times 0.02 = 0.06.$$
+    <strong>答：</strong>$\delta = 0.02$（任何 $0\lt \delta \le 0.02$ 皆正確）。
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2（基本：一次函數的一般 $\varepsilon$-$\delta$ 證明）</span>
+  用 $\varepsilon$-$\delta$ 定義證明 $\displaystyle\lim_{x\to 3}(4x-5)=7$。
+  <details><summary>看詳解</summary><div>
+    <strong>【草稿紙（倒推找 $\delta$）】</strong><br>
+    目標是讓 $|(4x-5)-7|\lt \varepsilon$。先展開並把 $|x-3|$ 提出來：
+    $$|(4x-5)-7| = |4x-12| = 4|x-3|.$$
+    要讓 $4|x-3|\lt \varepsilon$，兩邊除以 $4$ 得 $|x-3|\lt \dfrac{\varepsilon}{4}$。因為前面係數 $4$ 是常數（直線斜率處處一樣），直接決定取 $\delta = \dfrac{\varepsilon}{4}$！<br><br>
+    <strong>【正式證明（順著寫交卷）】</strong><br>
+    任給 $\varepsilon\gt 0$，取 $\delta = \dfrac{\varepsilon}{4}\gt 0$。當 $0\lt |x-3|\lt \delta$ 時，有
+    $$|(4x-5)-7| = |4x-12| = 4|x-3| \lt 4\delta = 4\cdot\frac{\varepsilon}{4} = \varepsilon.$$
+    依定義 1，得證 $\displaystyle\lim_{x\to 3}(4x-5)=7$。$\blacksquare$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3（基本：檢驗觀念最棒的兩題——常數函數與恆等函數）</span>
+  對任意實數 $a, c$，用 $\varepsilon$-$\delta$ 定義證明：(1) $\displaystyle\lim_{x\to a} c = c$；(2) $\displaystyle\lim_{x\to a} x = a$。
+  <details><summary>看詳解</summary><div>
+    <strong>(1) 常數函數 $f(x)=c$：</strong>輸出永遠等於 $c$，誤差 $|f(x)-c|=|c-c|=0$，不管 $x$ 在哪裡誤差都是 $0$，永遠小於任何正數 $\varepsilon$！<br>
+    <em>正式證明：</em>任給 $\varepsilon\gt 0$，取任意正數 $\delta = 1$（其實取 $100$ 或 $\varepsilon$ 都行）。當 $0\lt |x-a|\lt \delta$ 時，$|c-c| = 0 \lt \varepsilon$，故 $\lim_{x\to a}c = c$。<br><br>
+    <strong>(2) 恆等函數 $f(x)=x$：</strong>輸出誤差 $|x-a|$ 剛好就等於輸入誤差 $|x-a|$！<br>
+    <em>正式證明：</em>任給 $\varepsilon\gt 0$，取 $\delta = \varepsilon\gt 0$。當 $0\lt |x-a|\lt \delta$ 時，$|x-a|\lt \delta = \varepsilon$，故 $\lim_{x\to a}x = a$。$\blacksquare$
+  </div></details>
+</div>
+
+<p>一次函數之所以那麼輕鬆，是因為直線的斜率處處相同。<strong>但如果換成彎曲的拋物線 $f(x)=x^2$，曲線越往右邊越陡，斜率會隨著 $x$ 變大而變大</strong>，這時候會發生什麼事？我們一樣先算一題具體數字，親眼看看拋物線的「左右不對稱」：</p>
+
+<div class="box ex">
+  <span class="label">例題 4（銜接：用具體數字感受 $y=x^2$ 的左右不對稱）</span>
+  考慮 $\displaystyle\lim_{x\to 2}x^2 = 4$。如果客戶給定 $\varepsilon = 0.5$（要求 $3.5 \lt x^2 \lt 4.5$），請找出 $x$ 的精確範圍，並決定一個左右對稱的安全寬度 $\delta$。
+  <details><summary>看詳解</summary><div>
+    解不等式 $3.5 \lt x^2 \lt 4.5$（在 $2$ 附近 $x\gt 0$），三邊同時開根號：
+    $$\sqrt{3.5} \lt x \lt \sqrt{4.5} \implies 1.8708\dots \lt x \lt 2.1213\dots$$
+    計算左右邊界離中心 $a=2$ 的距離：
+    <ul>
+      <li>左邊容許寬度：$2 - \sqrt{3.5} \approx 0.1292$；</li>
+      <li>右邊容許寬度：$\sqrt{4.5} - 2 \approx 0.1213$。</li>
+    </ul>
+    看看這個有趣的現象：左邊可以偏 $0.1292$，右邊卻只能偏 $0.1213$！因為 $y=x^2$ 在 $x=2$ 右邊比左邊更陡，同樣往右走一點點，高度就飆升得更快。而定義裡的 $|x-2|\lt \delta$ 是左右對稱的區間 $(2-\delta, 2+\delta)$，要讓<strong>兩邊同時都安全</strong>，就只能遷就比較窄的那一邊，取 $0\lt \delta \le 0.1213$（例如取 $\delta = 0.12$ 或 $\delta = 0.1$ 皆可）。
+  </div></details>
+</div>
+
+<p>剛才 $\varepsilon=0.5$ 是具體數字，我們可以開根號反解。但如果要對「所有 $\varepsilon\gt 0$」做一般證明，或者遇到無法直接反解的多項式（例如 $x^3+2x$），該怎麼辦？現在請全神貫注學好下面這招<strong>「綁安全繩 $\delta\le 1$」</strong>——這是大一微積分 $\varepsilon$-$\delta$ 證明最常用的手法之一。</p>
+
+<div class="box ex">
+  <span class="label">例題 5（核心必懂：二次函數的一般證明——徹底搞懂「綁安全繩 $\delta\le 1$」）</span>
+  用 $\varepsilon$-$\delta$ 定義證明 $\displaystyle\lim_{x\to 2}x^2 = 4$。
+  <details><summary>看詳解</summary><div>
+    <strong>【草稿紙（一步一步拆解卡關點）】</strong><br>
+    <strong>第 1 步（因式分解，把 $|x-2|$ 提出來）：</strong>
+    $$|x^2 - 4| = |x+2|\cdot |x-2|.$$
+    <strong>第 2 步（發現卡關點！）：</strong>這次 $|x-2|$ 前面乘的不是常數，而是會隨著 $x$ 變動的 <strong>$|x+2|$</strong>！<br>
+    新手最容易犯的錯，就是兩邊除以 $|x+2|$，寫成「取 $\delta=\dfrac{\varepsilon}{|x+2|}$」。<strong>這是完全不合法的！</strong>因為在品管遊戲裡，技師必須先公布一個固定的寬度 $\delta$（只能跟 $\varepsilon$ 有關），不能等原料 $x$ 進來才臨時改規格——$\delta$ 裡絕對不能出現 $x$！<br><br>
+    <strong>第 3 步（絕妙解法：先綁一條安全繩 $\delta\le 1$！）：</strong>既然我們只關心「靠近 $2$」的 $x$，而且 $\delta$ 取小一點永遠更安全，那我們就<strong>先強制要求 $\delta\le 1$</strong>！一旦 $\delta\le 1$，所有滿足 $|x-2|\lt \delta$ 的 $x$ 就自動被鎖在安全繩 $|x-2|\lt 1$ 裡面。把這個絕對值不等式展開：
+    $$|x-2|\lt 1 \iff -1 \lt x-2 \lt 1 \xrightarrow{\text{三邊加 }2} 1 \lt x \lt 3 \xrightarrow{\text{三邊加 }2} 3 \lt x+2 \lt 5.$$
+    太棒了！在安全繩之內，那個討厭的動因子 $|x+2|$ <strong>保證永遠小於常數 $5$</strong>！於是整個誤差就被壓成：
+    $$|x^2 - 4| = |x+2|\cdot |x-2| \lt 5|x-2|.$$
+    <strong>第 4 步（同時滿足兩個條件，取 $\min$）：</strong>要讓 $5|x-2|\lt \varepsilon$，只要再讓 $|x-2|\lt \dfrac{\varepsilon}{5}$ 即可。現在我們同時需要兩個條件：
+    <ul>
+      <li>條件 A：$|x-2|\lt 1$（讓安全繩生效，保證 $|x+2|\lt 5$）；</li>
+      <li>條件 B：$|x-2|\lt \dfrac{\varepsilon}{5}$（保證 $5|x-2|\lt \varepsilon$）。</li>
+    </ul>
+    怎麼讓這兩個條件一次同時成立？很簡單，<strong>取兩者中比較小的那個</strong>當作 $\delta$：
+    $$\delta = \min\!\left(1,\ \frac{\varepsilon}{5}\right).$$
+    （多問一句：安全繩一定要綁 $\delta\le 1$ 嗎？<strong>不一定！</strong>你也可以綁 $\delta\le 0.5$，那 $1.5\lt x\lt 2.5\implies |x+2|\lt 4.5$，取 $\delta=\min(0.5, \varepsilon/4.5)$ 照樣 100% 正確！只是 $1$ 最好算而已。）<br><br>
+    <strong>【正式證明（順著寫交卷）】</strong><br>
+    任給 $\varepsilon\gt 0$，取 $\delta = \min\!\left(1,\ \dfrac{\varepsilon}{5}\right)\gt 0$。當 $0\lt |x-2|\lt \delta$ 時：
+    <ol>
+      <li>因為 $\delta\le 1$，故 $|x-2|\lt 1 \implies 1\lt x\lt 3 \implies 3\lt x+2\lt 5 \implies |x+2|\lt 5$；</li>
+      <li>因為 $\delta\le \dfrac{\varepsilon}{5}$，故 $|x-2|\lt \dfrac{\varepsilon}{5}$。</li>
+    </ol>
+    將兩式相乘，即得
+    $$|x^2 - 4| = |x+2|\,|x-2| \lt 5\cdot\frac{\varepsilon}{5} = \varepsilon.$$
+    由定義 1，得證 $\displaystyle\lim_{x\to 2}x^2 = 4$。$\blacksquare$<br>
+    <em>回頭核對例題 4：</em>當 $\varepsilon=0.5$ 時，此公式給出 $\delta=\min(1, 0.1)=0.1$，確實嚴格小於例題 4 算出的最大安全寬度 $0.1213$，完全過關！
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6（強化練習：一般二次多項式）</span>
+  用 $\varepsilon$-$\delta$ 定義證明 $\displaystyle\lim_{x\to 2}(x^2-3x+5) = 3$。
+  <details><summary>看詳解</summary><div>
+    <strong>【草稿】</strong>化簡目標並因式分解出 $(x-2)$：
+    $$|(x^2-3x+5) - 3| = |x^2-3x+2| = |x-1|\,|x-2|.$$
+    綁安全繩 $\delta\le 1$：當 $|x-2|\lt 1$ 時，$1\lt x\lt 3$，三邊減 $1$ 得 $0\lt x-1\lt 2$，故 $|x-1|\lt 2$。於是目標 $\lt 2|x-2|$，只需 $|x-2|\lt \dfrac{\varepsilon}{2}$。<br><br>
+    <strong>【正式證明】</strong><br>
+    任給 $\varepsilon\gt 0$，取 $\delta = \min\!\left(1,\ \dfrac{\varepsilon}{2}\right)\gt 0$。當 $0\lt |x-2|\lt \delta$ 時，由 $\delta\le 1$ 得 $1\lt x\lt 3\implies |x-1|\lt 2$；又 $|x-2|\lt \dfrac{\varepsilon}{2}$，故
+    $$|(x^2-3x+5)-3| = |x-1|\,|x-2| \lt 2\cdot\frac{\varepsilon}{2} = \varepsilon.$$
+    因此 $\displaystyle\lim_{x\to 2}(x^2-3x+5) = 3$。$\blacksquare$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7（進階：分式函數——用安全繩避開「分母為 $0$」）</span>
+  用 $\varepsilon$-$\delta$ 定義證明 $\displaystyle\lim_{x\to 2}\frac{1}{x} = \frac{1}{2}$。
+  <details><summary>看詳解</summary><div>
+    <strong>【草稿】</strong>先通分，把 $|x-2|$ 提出來：
+    $$\left|\frac{1}{x} - \frac{1}{2}\right| = \left|\frac{2-x}{2x}\right| = \frac{1}{2|x|}\cdot |x-2|.$$
+    注意這次會變動的 $|x|$ 躲在<strong>分母</strong>！多項式怕分子變太大，分式最怕<strong>分母跑到 $0$ 附近讓整個分數爆炸</strong>！因此我們綁安全繩的目的是：把 $x$ 擋在離 $0$ 夠遠的地方，幫分母找到一個<strong>正的下界</strong>。<br>
+    這裡中心 $a=2$，我們把安全繩取成「到原點距離的一半」，即 $\delta\le 1$：當 $|x-2|\lt 1$ 時，$1\lt x\lt 3$，因此 $2|x|\gt 2$。<strong>分母越大、整個分數越小</strong>，取倒數得到 $\dfrac{1}{2|x|}\lt \dfrac{1}{2}$，所以
+    $$\left|\frac{1}{x} - \frac{1}{2}\right| \lt \frac{1}{2}|x-2|.$$
+    要讓右邊小於 $\varepsilon$，只需 $|x-2|\lt 2\varepsilon$！<br><br>
+    <strong>【正式證明】</strong><br>
+    任給 $\varepsilon\gt 0$，取 $\delta = \min(1,\ 2\varepsilon)\gt 0$。當 $0\lt |x-2|\lt \delta$ 時，由 $\delta\le 1$ 得 $1\lt x\lt 3 \implies 2|x|\gt 2$；又 $|x-2|\lt 2\varepsilon$，故
+    $$\left|\frac{1}{x} - \frac{1}{2}\right| = \frac{|x-2|}{2|x|} \lt \frac{|x-2|}{2} \lt \frac{2\varepsilon}{2} = \varepsilon.$$
+    故 $\displaystyle\lim_{x\to 2}\frac{1}{x} = \frac{1}{2}$。$\blacksquare$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8（進階：根號函數——有理化技巧與定義域保護）</span>
+  用 $\varepsilon$-$\delta$ 定義證明 $\displaystyle\lim_{x\to 4}\sqrt{x} = 2$。
+  <details><summary>看詳解</summary><div>
+    <strong>【草稿】</strong>目標是 $|\sqrt{x}-2|$，看不出 $|x-4|$ 在哪裡？用高一的有理化技巧，分子分母同乘 $\sqrt{x}+2$：
+    $$|\sqrt{x}-2| = \frac{|(\sqrt{x}-2)(\sqrt{x}+2)|}{\sqrt{x}+2} = \frac{|x-4|}{\sqrt{x}+2}.$$
+    先綁安全繩 $\delta\le 4$，確保 $0\lt x\lt 8$（讓根號裡永遠有意義且為正）。這時 $\sqrt{x}\gt 0$，所以分母 $\sqrt{x}+2\gt 2$，取倒數得 $\dfrac{1}{\sqrt{x}+2}\lt \dfrac{1}{2}$！於是 $|\sqrt{x}-2|\lt \dfrac{1}{2}|x-4|$，只需 $|x-4|\lt 2\varepsilon$。<br><br>
+    <strong>【正式證明】</strong><br>
+    任給 $\varepsilon\gt 0$，取 $\delta = \min(4,\ 2\varepsilon)\gt 0$。當 $0\lt |x-4|\lt \delta$ 時，由 $\delta\le 4$ 得 $x\gt 0$，故 $\sqrt{x}+2\gt 2$；又 $|x-4|\lt 2\varepsilon$，因此
+    $$|\sqrt{x}-2| = \frac{|x-4|}{\sqrt{x}+2} \lt \frac{|x-4|}{2} \lt \frac{2\varepsilon}{2} = \varepsilon.$$
+    故 $\displaystyle\lim_{x\to 4}\sqrt{x} = 2$。$\blacksquare$
+  </div></details>
+</div>
+
+<h3>1.3 舉一反三：單側極限、無窮遠極限（$\varepsilon$-$M$）與三個必用性質</h3>
+<p>只要稍微修改定義 1 的條件，高中學過的所有極限變形都能立刻嚴格化：</p>
+<ul>
+  <li><strong>右極限 $\displaystyle\lim_{x\to a^+}f(x)=L$</strong>：把 $0\lt |x-a|\lt \delta$ 改成 $0\lt x-a\lt \delta$（只看右邊）。左極限則改成 $0\lt a-x\lt \delta$。</li>
+  <li><strong>無窮遠極限 $\displaystyle\lim_{x\to +\infty}f(x)=L$（$\varepsilon$-$M$ 定義）</strong>：想像一杯熱咖啡放久了溫度逼近室溫 $L$。意思是：對任意誤差 $\varepsilon\gt 0$，都存在一個夠晚的時間門檻 $M\gt 0$，使得只要 $x\gt M$，就有 $|f(x)-L|\lt \varepsilon$。</li>
+  <li><strong>無窮大極限 $\displaystyle\lim_{x\to a}f(x)=+\infty$（$M$-$\delta$ 定義）</strong>：對任意高度門檻 $M\gt 0$，都存在 $\delta\gt 0$，使 $0\lt |x-a|\lt \delta \implies f(x)\gt M$。</li>
+  <li><strong>數列極限 $\displaystyle\lim_{n\to\infty}a_n=L$（$\varepsilon$-$N$ 定義）</strong>：把無窮遠極限的實數 $x\gt M$ 換成正整數下標 $n\gt N$——對任意 $\varepsilon\gt 0$，都存在正整數 $N$，使得只要 $n\gt N$ 就有 $|a_n-L|\lt \varepsilon$。（這正是後面第二、四節所有數列證明的統一標準！）</li>
+</ul>
+
+<div class="box ex">
+  <span class="label">例題 9（基本：用 $\varepsilon$-$M$ 定義證明無窮遠極限）</span>
+  用 $\varepsilon$-$M$ 定義證明 $\displaystyle\lim_{x\to+\infty}\frac{2x+1}{x-1} = 2$。
+  <details><summary>看詳解</summary><div>
+    <strong>【草稿】</strong>計算誤差：
+    $$\left|\frac{2x+1}{x-1} - 2\right| = \left|\frac{(2x+1)-2(x-1)}{x-1}\right| = \frac{3}{|x-1|}.$$
+    因為 $x\to+\infty$，只要保證 $x\gt 1$，就有 $|x-1|=x-1\gt 0$。解不等式 $\dfrac{3}{x-1}\lt \varepsilon$：兩邊乘 $(x-1)$ 再除以 $\varepsilon$，得 $x-1\gt \dfrac{3}{\varepsilon} \implies x\gt 1+\dfrac{3}{\varepsilon}$！<br><br>
+    <strong>【正式證明】</strong><br>
+    任給 $\varepsilon\gt 0$，取 $M = 1+\dfrac{3}{\varepsilon}\gt 1$。當 $x\gt M$ 時，有 $x-1\gt \dfrac{3}{\varepsilon}\gt 0$，於是
+    $$\left|\frac{2x+1}{x-1} - 2\right| = \frac{3}{x-1} \lt \frac{3}{3/\varepsilon} = \varepsilon.$$
+    故 $\displaystyle\lim_{x\to+\infty}\frac{2x+1}{x-1} = 2$。$\blacksquare$
+  </div></details>
+</div>
+
+<p>另外，從定義 1 直接出發，我們還可以立刻推出極限的三個基本性質——請特別留意第三條<strong>局部保號性</strong>，我們在第五節證明介值定理時會直接拿它來當核心積木！</p>
+
+<div class="box thm">
+  <span class="label">性質 1　函數極限的三個基本性質（唯一性、局部有界性、局部保號性）</span>
+  <p>假設 $\displaystyle\lim_{x\to a}f(x)=L$ 存在，則：</p>
+  <ol>
+    <li><strong>唯一性</strong>：極限值 $L$ 是唯一的，不可能同時趨近兩個不相等的數 $L_1\ne L_2$。</li>
+    <li><strong>局部有界性</strong>：存在 $\delta\gt 0$ 與常數 $M\gt 0$，使得當 $0\lt |x-a|\lt \delta$ 時恆有 $|f(x)|\le M$（在 $a$ 附近不會衝向無窮大）。</li>
+    <li><strong>局部保號性</strong>：若 $L\gt 0$，則存在 $\delta\gt 0$，使得當 $0\lt |x-a|\lt \delta$ 時恆有 $f(x)\gt \dfrac{L}{2}\gt 0$。（白話：如果極限是正的，那靠 $a$ 夠近時函數值一定也都保持正的！若 $L\lt 0$ 則同理恆負。）</li>
+  </ol>
+  <details><summary>看簡潔證明（感受定義 1 的威力！）</summary><div>
+    <strong>(1) 唯一性（反證）：</strong>若極限同時是 $L_1$ 與 $L_2$（$L_1\ne L_2$），取 $\varepsilon = \dfrac{|L_1-L_2|}{2}\gt 0$（兩者距離的一半）。分別得到 $\delta_1, \delta_2$，取 $\delta=\min(\delta_1,\delta_2)$。任選一點 $x$ 滿足 $0\lt |x-a|\lt \delta$，由三角不等式：
+    $$|L_1-L_2| \le |L_1-f(x)| + |f(x)-L_2| \lt \varepsilon + \varepsilon = |L_1-L_2|,$$
+    推出 $|L_1-L_2|\lt |L_1-L_2|$，矛盾！<br><br>
+    <strong>(2) 局部有界性：</strong>取 $\varepsilon = 1$，存在 $\delta\gt 0$ 使 $0\lt |x-a|\lt \delta \implies |f(x)-L|\lt 1$，由三角不等式得 $|f(x)| = |L + (f(x)-L)| \le |L| + |f(x)-L| \lt |L|+1$，取 $M=|L|+1$ 即證。<br><br>
+    <strong>(3) 局部保號性：</strong>因 $L\gt 0$，取 $\varepsilon = \dfrac{L}{2}\gt 0$，存在 $\delta\gt 0$ 使 $0\lt |x-a|\lt \delta \implies |f(x)-L|\lt \dfrac{L}{2}$，即 $L-\dfrac{L}{2}\lt f(x)\lt L+\dfrac{L}{2}$，故 $f(x)\gt \dfrac{L}{2}\gt 0$。$\blacksquare$
+  </div></details>
+</div>
+
+<p>到這裡，我們已經完全掌握了「當極限<strong>存在</strong>且我們知道答案 $L$ 時」的證明武器。順著這條路走下去，下一個最自然的問題立刻浮現：<strong>如果一個函數在某點根本沒有極限，要怎麼證明它「不存在」？</strong>總不可能對全世界無窮多個實數 $L$ 一個一個去否定吧？下一節，我們就來解決這個反面問題！</p>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、怎麼證明「極限不存在」？——從邏輯否定到 Heine 歸結定理</h2>
+
+<h3>2.1 先看懂「極限不存在」的邏輯長相</h3>
+<p>還記得第一節的「客戶 vs. 技師」品管遊戲嗎？「極限等於 $L$」意思是「<strong>對所有 $\varepsilon\gt 0$，技師都存在 $\delta\gt 0$ 能讓所有合格原料 $0\lt |x-a|\lt \delta$ 都產出合格成品 $|f(x)-L|\lt \varepsilon$</strong>」。</p>
+<p>那麼「極限<strong>不等於</strong> $L$」是什麼意思？把每一個量詞翻面就行了（$\forall$ 變 $\exists$，$\exists$ 變 $\forall$，結論取反）：</p>
+$$\exists\,\varepsilon_0\gt 0,\quad \forall\,\delta\gt 0,\quad \exists\,x\text{ 滿足 }0\lt |x-a|\lt \delta\text{ 但 }|f(x)-L|\ge \varepsilon_0.$$
+<p>翻成白話就是：<strong>客戶找到了一個特別刁難的標準 $\varepsilon_0\gt 0$，不管技師把輸入寬度 $\delta$ 縮得多小，裡面永遠抓得到至少一個違規品 $x$，它的誤差大於或等於 $\varepsilon_0$！</strong></p>
+
+<p>現在把這個想法往前推一步：如果「不管 $\delta$ 多小，都抓得到違規品」，那我們可以依次把 $\delta$ 設成 $1,\ \frac{1}{2},\ \frac{1}{3},\ \dots,\ \frac{1}{n}$，每次抓一個違規品記作 $x_n$，不就造出了一條<strong>趨近於 $a$、但函數值 $f(x_n)$ 根本不趨近 $L$ 的數列</strong>嗎？</p>
+
+<p>看看具體例子 $f(x) = \sin\!\left(\dfrac{1}{x}\right)$ 在 $x\to 0$ 時的行為：當 $x$ 越來越靠近 $0$，$\dfrac{1}{x}$ 衝向無窮大，所以 $\sin(1/x)$ 會在 $-1$ 與 $1$ 之間越震越密。我們直接挑兩組都趨近於 $0$ 的數列代入看看：</p>
+
+<table>
+  <tr><th>$n$</th><th>路徑 A：$x_n = \dfrac{1}{2n\pi}$</th><th>$f(x_n)=\sin(2n\pi)$</th><th>路徑 B：$y_n = \dfrac{1}{2n\pi+\frac{\pi}{2}}$</th><th>$f(y_n)=\sin\!\left(2n\pi+\frac{\pi}{2}\right)$</th></tr>
+  <tr><td>$1$</td><td>$\approx 0.1592$</td><td>$0$</td><td>$\approx 0.1273$</td><td>$1$</td></tr>
+  <tr><td>$10$</td><td>$\approx 0.0159$</td><td>$0$</td><td>$\approx 0.0155$</td><td>$1$</td></tr>
+  <tr><td>$100$</td><td>$\approx 0.001592$</td><td>$0$</td><td>$\approx 0.001588$</td><td>$1$</td></tr>
+  <tr><td>$n\to\infty$</td><td>$x_n \to 0$</td><td>永遠停在 $0$</td><td>$y_n \to 0$</td><td>永遠停在 $1$</td></tr>
+</table>
+
+<p>兩條路徑都往同一個點 $0$ 靠近，一條看到的風景永遠是 $0$，另一條永遠是 $1$！如果極限 $L$ 真的存在，它怎麼可能同時等於 $0$ 又等於 $1$ 呢？這就是連結「函數極限」與「數列極限」的超級橋樑——<strong>Heine 歸結定理</strong>：</p>
+
+<div class="box thm">
+  <span class="label">定理 1　Heine 歸結定理（函數極限的數列刻畫）</span>
+  <p>$\displaystyle\lim_{x\to a}f(x)=L$ 成立，<strong>若且唯若</strong>：對<strong>每一條</strong>落在 $f$ 定義域內、滿足 $x_n\to a$ 且 $x_n\ne a$ 的數列 $\{x_n\}$，其對應的函數值數列都滿足 $\displaystyle\lim_{n\to\infty}f(x_n)=L$。</p>
+  <p><strong>反證極限不存在的必殺技：</strong>不需要去測試所有實數 $L$！只要找到兩條趨近於 $a$ 的非 $a$ 數列 $\{x_n\}, \{y_n\}$，使得 $\lim f(x_n) \ne \lim f(y_n)$（或者找到一條使 $\{f(x_n)\}$ 發散的數列），就能立刻斷定 $\lim_{x\to a}f(x)$ 不存在！</p>
+  <details><summary>看嚴格證明</summary><div>
+    <strong>（$\Rightarrow$ 方向）：</strong>假設 $\lim_{x\to a}f(x)=L$，且任給一條數列 $x_n\to a$（$x_n\ne a$）。任給 $\varepsilon\gt 0$，由定義 1 存在 $\delta\gt 0$ 使 $0\lt |x-a|\lt \delta \implies |f(x)-L|\lt \varepsilon$。把這個 $\delta$ 當成數列極限的誤差門檻：因 $x_n\to a$，存在正整數 $N$ 使當 $n\gt N$ 時 $|x_n-a|\lt \delta$（又 $x_n\ne a$，故 $0\lt |x_n-a|\lt \delta$）。立刻得到 $|f(x_n)-L|\lt \varepsilon$，即 $\lim_{n\to\infty}f(x_n)=L$。<br><br>
+    <strong>（$\Leftarrow$ 方向，用逆否命題）：</strong>假設 $\lim_{x\to a}f(x)\ne L$。依剛剛寫出的邏輯否定，存在某個 $\varepsilon_0\gt 0$，對任意 $\delta\gt 0$ 都找得到 $x$ 滿足 $0\lt |x-a|\lt \delta$ 卻 $|f(x)-L|\ge \varepsilon_0$。對每個正整數 $n=1,2,3,\dots$，令 $\delta = \dfrac{1}{n}$，把抓到的違規點記作 $x_n$。於是 $0\lt |x_n-a|\lt \dfrac{1}{n}$（由夾擠定理知 $x_n\to a$ 且 $x_n\ne a$），但所有項都滿足 $|f(x_n)-L|\ge \varepsilon_0$，故 $\{f(x_n)\}$ 不可能收斂到 $L$！$\blacksquare$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10（基本：階梯跳躍函數）</span>
+  用 Heine 定理證明 $\displaystyle\lim_{x\to 0}\frac{|x|}{x}$ 不存在。
+  <details><summary>看詳解</summary><div>
+    取一條從右邊逼近 $0$ 的數列 $x_n = \dfrac{1}{n}\to 0$，與一條從左邊逼近 $0$ 的數列 $y_n = -\dfrac{1}{n}\to 0$（皆不為 $0$）。代入函數得：
+    $$f(x_n) = \frac{|1/n|}{1/n} = 1 \to 1,\qquad f(y_n) = \frac{|-1/n|}{-1/n} = -1 \to -1.$$
+    兩條路徑極限不相等（$1\ne -1$），由 Heine 定理知 $\displaystyle\lim_{x\to 0}\frac{|x|}{x}$ 不存在。$\blacksquare$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11（經典：瘋狂震盪的 $\sin(1/x)$）</span>
+  證明 $\displaystyle\lim_{x\to 0}\sin\!\left(\frac{1}{x}\right)$ 不存在。
+  <details><summary>看詳解</summary><div>
+    依剛才數值表的靈感，挑兩條專門踩在 $\sin$ 的零點與波峰上的數列：
+    $$x_n = \frac{1}{2n\pi} \to 0,\qquad y_n = \frac{1}{2n\pi + \frac{\pi}{2}} \to 0.$$
+    顯然 $x_n, y_n\ne 0$ 且皆趨近於 $0$，但
+    $$\sin\!\left(\frac{1}{x_n}\right) = \sin(2n\pi) = 0 \to 0,\qquad \sin\!\left(\frac{1}{y_n}\right) = \sin\!\left(2n\pi+\frac{\pi}{2}\right) = 1 \to 1.$$
+    因 $0\ne 1$，由 Heine 定理得證極限不存在。$\blacksquare$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12（重要對比：為什麼乘上一個 $x$ 就把震盪壓死了？）</span>
+  證明 $\displaystyle\lim_{x\to 0} x\sin\!\left(\frac{1}{x}\right) = 0$。（請分別用夾擠定理與 $\varepsilon$-$\delta$ 定義感受其原理！）
+  <details><summary>看詳解</summary><div>
+    <strong>直覺：</strong>雖然 $\sin(1/x)$ 瘋狂震盪，但它的振幅永遠被關在 $[-1, 1]$ 裡面（也就是 $|\sin(1/x)|\le 1$）。前面乘上的 $x$ 就像一個「縮小的喇叭」：越靠近 $0$，振幅被壓縮得越小，最後全部被壓扁到 $0$！<br><br>
+    <strong>方法一（夾擠定理）：</strong>對所有 $x\ne 0$ 皆有 $-1\le \sin\!\left(\dfrac{1}{x}\right)\le 1$，同乘 $|x|\gt 0$ 得 $-|x|\le x\sin\!\left(\dfrac{1}{x}\right)\le |x|$；又 $\lim_{x\to 0}(-|x|)=\lim_{x\to 0}|x|=0$，由夾擠定理得極限為 $0$。<br><br><strong>方法二（$\varepsilon$-$\delta$ 正式證明，居然比二次函數還簡單！）：</strong><br>
+    任給 $\varepsilon\gt 0$，取 $\delta = \varepsilon\gt 0$。當 $0\lt |x-0|\lt \delta$ 時，因 $\left|\sin\!\left(\dfrac{1}{x}\right)\right|\le 1$，有
+    $$\left|x\sin\!\left(\frac{1}{x}\right) - 0\right| = |x|\cdot\left|\sin\!\left(\frac{1}{x}\right)\right| \le |x|\cdot 1 = |x| \lt \delta = \varepsilon.$$
+    因此 $\displaystyle\lim_{x\to 0} x\sin\!\left(\frac{1}{x}\right) = 0$。$\blacksquare$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13（進階：著名的「處處斷裂」怪獸——Dirichlet 函數）</span>
+  定義 <strong>Dirichlet 函數</strong>：$D(x)=\begin{cases}1, & x\in\mathbb{Q}\text{（有理數）},\\ 0, & x\notin\mathbb{Q}\text{（無理數）}.\end{cases}$ 證明對實數線上的<strong>每一個點</strong> $a\in\mathbb{R}$，$\displaystyle\lim_{x\to a}D(x)$ 都不存在（因此 $D(x)$ 處處不連續）。
+  <details><summary>看詳解</summary><div>
+    任取 $a\in\mathbb{R}$。我們在下一節定理 2 會嚴格證明：任何一小段開區間內都同時藏著有理數和無理數（稠密性）。對每個正整數 $n$，在開區間 $\left(a+\frac{1}{2n},\ a+\frac{1}{n}\right)$ 內各抓一個有理數 $q_n$ 與一個無理數 $r_n$。顯然 $q_n\to a$、$r_n\to a$ 且兩者都不等於 $a$，但代入函數後：
+    $$D(q_n) = 1 \to 1,\qquad D(r_n) = 0 \to 0.$$
+    兩條數列結果不同（$1\ne 0$），由 Heine 定理，無論 $a$ 選在哪裡，$\lim_{x\to a}D(x)$ 都不存在。$\blacksquare$
+  </div></details>
+</div>
+
+<p>停下來回顧一下前兩節的戰果：我們現在既能證明「極限等於 $L$」（第一節 $\varepsilon$-$\delta$），也能證明「極限不存在」（第二節 Heine 定理）。但是你有沒有發現一個還沒解決的大漏洞？</p>
+<p><strong>剛才所有的工具，都要求你「先猜出目標值 $L$ 是誰」！</strong>如果今天你在做數值計算——例如求 $\sqrt{2}$、算銀行連續複利 $\lim_{n\to\infty}\left(1+\frac{1}{n}\right)^n$、或是解一個遞迴數列 $a_{n+1}=\sqrt{2+a_n}$——你根本還不知道 $L$ 是多少，怎麼確定它真的收斂到某個真實存在的實數，而不是跑去一個「不存在的洞」裡？要徹底解決這個問題，我們必須往實數線最底層看一眼——進入第三節！</p>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、連目標值 $L$ 都不知道，怎麼確定極限存在？——上確界與實數完備性公理</h2>
+
+<h3>3.1 為什麼「有理數」會漏水？從逼近 $\sqrt{2}$ 的數字表看懂「洞」</h3>
+<p>先看一個每個人國中都做過的簡單實驗：假設你的世界裡只有<strong>有理數（分數與有限／循環小數）</strong>，你想找一個平方等於 $2$ 的正數。於是你把平方小於 $2$ 的正有理數一路越挑越大：</p>
+
+<table>
+  <tr><th>逼近步數</th><th>有理數 $x$</th><th>平方值 $x^2$</th><th>距離 $2$ 還差多少？</th></tr>
+  <tr><td>第 1 步</td><td>$1$</td><td>$1$</td><td>$1$</td></tr>
+  <tr><td>第 2 步</td><td>$1.4$</td><td>$1.96$</td><td>$0.04$</td></tr>
+  <tr><td>第 3 步</td><td>$1.41$</td><td>$1.9881$</td><td>$0.0119$</td></tr>
+  <tr><td>第 4 步</td><td>$1.414$</td><td>$1.999396$</td><td>$0.000604$</td></tr>
+  <tr><td>第 5 步</td><td>$1.4142$</td><td>$1.99996164$</td><td>$0.00003836$</td></tr>
+  <tr><td>第 6 步</td><td>$1.41421$</td><td>$1.9999899241$</td><td>$0.0000100759$</td></tr>
+</table>
+
+<p>這串數字越走越穩、越爬越高，卻永遠不會超過 $2$。你用肉眼都能看出它正瞄準某個確定的邊界點（也就是正方形邊長 $1$ 的對角線長度 $\sqrt{2}$）。<strong>可是 $\sqrt{2}$ 根本不是有理數！</strong>（<a href="../senior_grade1/lesson_2_實數與數線.html">高一第 2 課</a>已證明 $\sqrt{2}\notin\mathbb{Q}$。）</p>
+<p>換句話說，如果把所有有理數點在數線上，它看起來雖然密密麻麻（任何兩個分數中間都還能取平均數切出新分數），卻其實佈滿了無窮多個「<strong>隱形針孔</strong>」——$\sqrt{2}, \sqrt{3}, \pi, e$ 的位置在有理數線上全都是空的！如果微積分建在「有洞」的數線上，災難就會發生：一條數列越跑越穩，最後竟然沒有極限；一條連續曲線從負畫到正，竟然會「從針孔穿過 $x$ 軸」而沒有交點！</p>
+<p>數學家要給實數 $\mathbb{R}$ 下一個最核心的保證：<strong>實數線把所有針孔全部填滿了，完全不漏水！</strong>為了把「沒有洞」寫成精確的數學公理，我們必須先分清三個極容易搞混的概念：<strong>上界、最大值與上確界（$\sup$）</strong>。</p>
+
+<h3>3.2 分清「天花板（上界）」、「冠軍（最大值）」與「最低天花板（上確界）」</h3>
+<p>比較下面兩個非常簡單的區間集合：</p>
+<ul>
+  <li>$S_1 = [0, 100]$（包含端點 $100$，像「跑道終點在 $100$ 公尺，<strong>可以</strong>踩到終點線」）；</li>
+  <li>$S_2 = [0, 100)$（<strong>不包含</strong>端點 $100$，像「可以無限靠近 $100$ 公尺紅線，但腳<strong>不能</strong>踩到紅線」）。</li>
+</ul>
+<p>現在針對這兩個集合，問三個問題：</p>
+<ol>
+  <li><strong>誰是上界（天花板）？</strong>凡是「比集合裡所有數都大或相等」的數字都是上界。對 $S_1$ 和 $S_2$ 而言，$100$、$101$、$500$、$99999$ 全部都是上界！可見<strong>上界有無窮多個</strong>。</li>
+  <li><strong>誰是最大值（集合裡的冠軍）？</strong>最大值必須「<strong>本身就在集合裡面</strong>，而且贏過集合裡其他人」。$S_1$ 的最大值是 $100$（因為 $100\in S_1$）；但 $S_2$ <strong>沒有最大值</strong>！因為不管你喊 $99.9$ 還是 $99.9999$，我只要在後面再多補一個 $9$，就立刻比你更大且依然落在 $[0, 100)$ 裡！</li>
+  <li><strong>誰是上確界（最低、最緊的天花板，記作 $\sup$）？</strong>把 $S_2$ 的所有天花板（$100, 100.1, 150, \dots$）排在一起，哪一塊壓得最低、最貼緊 $S_2$？答案是 <strong>$100$</strong>！只要把 $100$ 往下壓一丁點（例如 $99.999$），就會立刻有 $S_2$ 裡的數（例如 $99.9995$）衝超過它，屋頂就漏水了！因此 $\sup S_1 = 100$，而且雖然 $S_2$ 沒有最大值，它依然有上確界 $\sup S_2 = 100$！</li>
+</ol>
+
+<div class="box def">
+  <span class="label">定義 2　上界、下界、上確界（$\sup$）與下確界（$\inf$）</span>
+  <p>設 $S\subseteq\mathbb{R}$ 為非空實數集合：</p>
+  <ul>
+    <li>若存在實數 $M$ 使對所有 $x\in S$ 皆有 $x\le M$，則稱 $M$ 為 $S$ 的一個<strong>上界（upper bound）</strong>，並稱 $S$ <strong>有上界</strong>。對稱地，若所有 $x\ge m$，稱 $m$ 為<strong>下界</strong>。同時有上界與下界則稱 $S$ <strong>有界（bounded）</strong>。</li>
+    <li>若實數 $u$ 同時滿足：
+      <ol>
+        <li><strong>上界性</strong>：對所有 $x\in S$，皆有 $x\le u$；</li>
+        <li><strong>最小性</strong>：對 $S$ 的任何上界 $M$，皆有 $u\le M$（沒有任何上界比 $u$ 更小），</li>
+      </ol>
+      則稱 $u$ 為 $S$ 的<strong>最小上界</strong>或<strong>上確界（supremum）</strong>，記作 $u = \sup S$。對稱地，所有下界之中最大的那個稱為<strong>下確界（infimum）</strong>，記作 $\inf S$。
+    </li>
+  </ul>
+</div>
+
+<p>解題時怎麼證明某個上界 $u$ 真的是「最小」上界？你不可能去把無窮多個上界一一比較！只要用下面這個超實用的「<strong>退一步漏水檢驗法</strong>」：把 $u$ 往左退任意一小步 $\varepsilon$ 變成 $u-\varepsilon$，如果一定能抓到一個 $x\in S$ 跑在 $u-\varepsilon$ 的右邊，就證明 $u$ 已經退無可退，必是 $\sup S$！</p>
+
+<div class="box thm">
+  <span class="label">命題 1　上確界的 $\varepsilon$-刻畫（最實用的驗證工具）</span>
+  <p>設 $u$ 是非空集合 $S$ 的一個上界。則 $u = \sup S$ <strong>若且唯若</strong>：</p>
+  $$\forall\,\varepsilon\gt 0,\quad \exists\,x\in S\quad\text{使得}\quad u-\varepsilon\lt x\le u.$$
+  <p>（對稱地，設 $l$ 是 $S$ 的一個下界，則 $l = \inf S \iff \forall\,\varepsilon\gt 0,\ \exists\,x\in S$ 使得 $l\le x\lt l+\varepsilon$。）</p>
+  <details><summary>看嚴格證明（反證法）</summary><div>
+    <strong>（$\Rightarrow$ 方向）：</strong>已知 $u=\sup S$，任給 $\varepsilon\gt 0$。因為 $u-\varepsilon\lt u$，而 $u$ 已經是「最小」上界，所以 $u-\varepsilon$ 絕不可能是 $S$ 的上界。「不是上界」的意思就是擋不住所有元素，因此必存在至少一個 $x\in S$ 使 $x\gt u-\varepsilon$；又因為 $u$ 是上界，必有 $x\le u$。<br><br>
+    <strong>（$\Leftarrow$ 方向，反證法）：</strong>假設存在比 $u$ 更小的上界 $M\lt u$。令 $\varepsilon = u - M \gt 0$，依題設應存在 $x\in S$ 滿足 $x\gt u-\varepsilon = M$。但這與「$M$ 是 $S$ 的上界（所有元素皆 $\le M$）」矛盾！故不可能有比 $u$ 更小的上界，即 $u=\sup S$。$\blacksquare$
+  </div></details>
+</div>
+
+<figure>
+  <svg viewBox="0 0 560 152" width="560" height="152" role="img" aria-label="上確界的 epsilon 刻畫示意圖">
+    <defs>
+      <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+      </marker>
+      <marker id="arr2b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+      </marker>
+    </defs>
+    <line x1="30" y1="80" x2="530" y2="80" stroke="#5f6b7a" stroke-width="2" marker-end="url(#arr2)"/>
+    <rect x="310" y="64" width="120" height="32" fill="#dbeafe" opacity="0.85"/>
+    <line x1="75" y1="80" x2="425" y2="80" stroke="#2f5d8a" stroke-width="5"/>
+    <circle cx="75" cy="80" r="4.5" fill="#2f5d8a"/>
+    <circle cx="430" cy="80" r="5" fill="#ffffff" stroke="#dc2626" stroke-width="2.5"/>
+    <line x1="310" y1="56" x2="310" y2="100" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <circle cx="372" cy="80" r="4.5" fill="#16a34a"/>
+    <line x1="314" y1="44" x2="426" y2="44" stroke="#0284c7" stroke-width="1.5" marker-start="url(#arr2b)" marker-end="url(#arr2b)"/>
+    <text x="370" y="36" text-anchor="middle" font-size="13" fill="#0284c7" font-style="italic">退一小步 ε</text>
+    <text x="190" y="64" text-anchor="middle" font-size="13" fill="#2f5d8a" font-weight="600">集合 S（空心代表 u 不必在 S 內）</text>
+    <text x="310" y="116" text-anchor="middle" font-size="13" fill="#0284c7">u − ε</text>
+    <text x="430" y="116" text-anchor="middle" font-size="13" fill="#dc2626" font-weight="700">u = sup S</text>
+    <line x1="372" y1="87" x2="372" y2="126" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="2 2"/>
+    <text x="372" y="143" text-anchor="middle" font-size="13" fill="#15803d" font-weight="600">抓到 x ∈ S</text>
+    <text x="495" y="64" text-anchor="middle" font-size="12" fill="#5f6b7a">其他上界 M</text>
+    <circle cx="495" cy="80" r="3.5" fill="#5f6b7a"/>
+  </svg>
+  <figcaption>圖 2：上確界 $u=\sup S$ 是緊貼集合頭頂的最低天花板——只要往左退任意正數 $\varepsilon$，就一定能抓到至少一個元素 $x\in S$。</figcaption>
+</figure>
+
+<p>現在回頭看 3.1 節那個「所有平方小於 $2$ 的正分數」集合 $A=\{x\in\mathbb{Q}: x\gt 0, x^2\lt 2\}$：它非空且有上界 $2$，但在有理數 $\mathbb{Q}$ 裡<strong>沒有最小上界</strong>（因為 $\sqrt{2}$ 是洞！）。而實數 $\mathbb{R}$ 之所以「完全沒有洞」，就精準地凝練在下面這條公理裡：</p>
+
+<div class="box def">
+  <span class="label">公理　實數完備性公理（最小上界公理，Completeness Axiom）</span>
+  <p>每一個<strong>非空</strong>且<strong>有上界</strong>的實數集合 $S\subseteq\mathbb{R}$，在 $\mathbb{R}$ 中<strong>必定存在</strong>上確界 $\sup S\in\mathbb{R}$。</p>
+  <p>（對稱地，每個非空且有下界的實數集合，在 $\mathbb{R}$ 中必存在下確界 $\inf S\in\mathbb{R}$。我們只需對集合 $-S=\{-x:x\in S\}$ 套用最小上界公理，令 $\inf S = -\sup(-S)$ 即可推得，例如 $S=[2,5]$ 時 $-S=[-5,-2]$，$\sup(-S)=-2$，取負號即得 $\inf S=2$！）</p>
+</div>
+
+<p>別小看這一句話！它像一張萬能地契，立刻就能推出兩個看似理所當然、卻是整本微積分推導工具箱的基礎定理（包括剛剛例題 13 用到的有理數稠密性）：</p>
+
+<div class="box thm">
+  <span class="label">定理 2　阿基米德性質與有理數稠密性</span>
+  <ol>
+    <li><strong>阿基米德性質（Archimedean Property）</strong>：對任意實數 $x\in\mathbb{R}$，都存在正整數 $n\in\mathbb{N}$ 使 $n\gt x$。等價地，對任意正數 $\varepsilon\gt 0$，都存在正整數 $n$ 使 $\dfrac{1}{n}\lt \varepsilon$。<br>
+    <em>（直覺：就算每次只走極小一步 $\varepsilon\gt 0$，只要步數 $n$ 夠多，總能超過任何給定的距離——實數裡沒有「無限大到連加法都追不上的巨無霸」，也沒有「小到乘幾億倍都大不過 $1$ 的幽靈正數」。）</em></li>
+    <li><strong>有理數的稠密性（Density of $\mathbb{Q}$）</strong>：對任意兩個不相等的實數 $a\lt b$，中間必存在有理數 $q\in\mathbb{Q}$ 滿足 $a\lt q\lt b$（且同樣存在無理數 $r\notin\mathbb{Q}$ 滿足 $a\lt r\lt b$）。</li>
+  </ol>
+  <details><summary>看嚴格證明（看看完備性公理如何一步步發威）</summary><div>
+    <strong>(1) 反證法證 $\mathbb{N}$ 無上界：</strong>假設正整數集 $\mathbb{N}=\{1,2,3,\dots\}$ 有上界。因 $\mathbb{N}$ 非空且有上界，依完備性公理必存在 $u=\sup\mathbb{N}$。取 $\varepsilon=1$，依命題 1 存在正整數 $n_0\in\mathbb{N}$ 使 $n_0\gt u-1$，兩邊加 $1$ 得 $n_0+1\gt u$。但 $n_0+1$ 也是正整數，竟然超過了天花板 $u$，矛盾！故 $\mathbb{N}$ 無上界。<br>
+    至於後半句：任給 $\varepsilon\gt 0$，對實數 $x=\dfrac{1}{\varepsilon}$ 套用剛證的結果，存在正整數 $n\gt \dfrac{1}{\varepsilon}$，兩邊取倒數即得 $\dfrac{1}{n}\lt \varepsilon$。<br><br>
+    <strong>(2) 構造夾在 $a\lt b$ 中間的分數：</strong>因 $b-a\gt 0$，由 (1) 取正整數 $n$ 使 $\dfrac{1}{n}\lt b-a$，兩邊同乘 $n$ 得 $nb - na \gt 1$。數線上任何一段長度<strong>大於 $1$</strong> 的開區間 $(na, nb)$ 內，一定包含至少一個整數（取 $m = \lfloor na\rfloor + 1$，比 $na$ 大的最小整數，則 $na\lt m\le na+1\lt nb$）。三邊同除以 $n$，即得有理數 $q=\dfrac{m}{n}$ 滿足 $a\lt q\lt b$！<br>
+    <em>（想找無理數？只需對 $a-\sqrt{2} \lt b-\sqrt{2}$ 找一個有理數 $q$，再加回 $\sqrt{2}$，即得無理數 $r=q+\sqrt{2}\in(a,b)$，完全無須擔心 $0$ 的問題！）</em>$\blacksquare$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14（基本：一次練熟 4 個集合的最大值、最小值、$\sup$ 與 $\inf$）</span>
+  填寫下表，判斷四個集合的上確界、最大值、下確界與最小值（若不存在請寫「無」）：
+  (1) $[0, 3)$；(2) $(-2, 5]$；(3) $\left\{\dfrac{1}{n} : n\in\mathbb{N}\right\}$；(4) $\left\{(-1)^n\left(1-\dfrac{1}{n}\right) : n\in\mathbb{N}\right\}$。
+  <details><summary>看詳解與完整對照表</summary><div>
+    <table>
+      <tr><th>集合 $S$</th><th>$\sup S$</th><th>$\max S$</th><th>$\inf S$</th><th>$\min S$</th><th>關鍵說明</th></tr>
+      <tr><td>$[0, 3)$</td><td>$3$</td><td>無</td><td>$0$</td><td>$0$</td><td>左閉（$0\in S$）右開（$3\notin S$）</td></tr>
+      <tr><td>$(-2, 5]$</td><td>$5$</td><td>$5$</td><td>$-2$</td><td>無</td><td>左開（$-2\notin S$）右閉（$5\in S$）</td></tr>
+      <tr><td>$\{1,\frac{1}{2},\frac{1}{3},\dots\}$</td><td>$1$</td><td>$1$</td><td>$0$</td><td>無</td><td>$n=1$ 取到最大 $1$；越來越靠近 $0$ 卻永遠大於 $0$</td></tr>
+      <tr><td>$\{0,\frac{1}{2},-\frac{2}{3},\frac{3}{4},-\frac{4}{5},\dots\}$</td><td>$1$</td><td>無</td><td>$-1$</td><td>無</td><td>偶數項逼近 $1$、奇數項逼近 $-1$，兩端都取不到</td></tr>
+    </table>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15（基本：用命題 1 寫出嚴格的 $\sup$ 證明）</span>
+  設 $S=\left\{1-\dfrac{1}{n} : n\in\mathbb{N}\right\}=\left\{0,\ \dfrac{1}{2},\ \dfrac{2}{3},\ \dfrac{3}{4},\ \dots\right\}$。嚴格證明 $\sup S = 1$，且 $S$ 沒有最大值。
+  <details><summary>看詳解</summary><div>
+    <strong>第一步（上界性）：</strong>對任意正整數 $n\in\mathbb{N}$，因 $\dfrac{1}{n}\gt 0$，故 $1-\dfrac{1}{n}\lt 1$，因此 $1$ 是 $S$ 的上界。<br><br>
+    <strong>第二步（最小性，用命題 1）：</strong>任給 $\varepsilon\gt 0$。我們想找 $n\in\mathbb{N}$ 使 $1-\dfrac{1}{n}\gt 1-\varepsilon$，整理得 $\dfrac{1}{n}\lt \varepsilon$。由阿基米德性質（定理 2），必定存在正整數 $n$ 滿足 $\dfrac{1}{n}\lt \varepsilon$，於是
+    $$1-\varepsilon \lt 1-\frac{1}{n} \lt 1.$$
+    因為 $x=1-\dfrac{1}{n}\in S$，由命題 1 得證 $\sup S = 1$。<br><br>
+    <strong>第三步（無最大值）：</strong>若 $S$ 有最大值 $M$，必有 $M=\sup S=1$；但解 $1-\dfrac{1}{n}=1$ 得 $\dfrac{1}{n}=0$ 無解，故 $1\notin S$，$S$ 沒有最大值。$\blacksquare$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 16（進階：嚴格證明「有理數 $\mathbb{Q}$ 在 $\sqrt{2}$ 處有洞」）</span>
+  考慮集合 $A=\{x\in\mathbb{Q} : x\gt 0\text{ 且 }x^2\lt 2\}$。證明 $A$ 在 $\mathbb{Q}$ 中非空且有上界，但<strong>在 $\mathbb{Q}$ 中不存在最小上界</strong>。
+  <details><summary>看詳解（每一步代數放縮全展開）</summary><div>
+    <strong>核心想法：</strong>因為沒有任何有理數滿足 $u^2=2$（高一第 2 課已證 $\sqrt{2}\notin\mathbb{Q}$），因 $1\in A$，任何上界必滿足 $u\ge 1\gt 0$，故只需檢驗正有理數 $u$；它只有兩種可能：$u^2\lt 2$ 或 $u^2\gt 2$。只要把這兩種都各往前／往後微調一點點，就會發現前者不是上界、後者不是最小上界！<br><br>
+    <strong>第一步（非空且有上界）：</strong>$1\in\mathbb{Q}$ 且 $1^2=1\lt 2$，故 $1\in A$（非空）。又若 $x\ge 2$ 則 $x^2\ge 4\gt 2$，故 $2\in\mathbb{Q}$ 是 $A$ 的上界。<br><br>
+    <strong>第二步（若 $u\in\mathbb{Q},\ u\gt 0$ 且 $u^2\lt 2$，則 $u$ 不是上界）：</strong>構造比 $u$ 略大的有理數 $q=u+\dfrac{1}{n}$（$n\in\mathbb{N}$）。展開平方，並利用「因 $n\ge 1$ 故 $n^2\ge n\implies \dfrac{1}{n^2}\le \dfrac{1}{n}$」消掉 $n^2$：
+    $$q^2 = \left(u+\frac{1}{n}\right)^2 = u^2 + \frac{2u}{n} + \frac{1}{n^2} \le u^2 + \frac{2u}{n} + \frac{1}{n} = u^2 + \frac{2u+1}{n}.$$
+    要使右邊小於 $2$，只需 $\dfrac{2u+1}{n}\lt 2-u^2 \iff n\gt \dfrac{2u+1}{2-u^2}$（因 $2-u^2\gt 0$ 合法）。由阿基米德性質挑一個夠大的正整數 $n$，即得 $q\in\mathbb{Q},\ q^2\lt 2$（故 $q\in A$）且 $q\gt u$，所以 $u$ 不是上界！<br><br>
+    <strong>第三步（若 $u\in\mathbb{Q},\ u\gt 0$ 且 $u^2\gt 2$，則 $u$ 不是最小上界）：</strong>構造比 $u$ 略小的正有理數 $w=u-\dfrac{1}{n}$（同時取 $n\gt \dfrac{1}{u}$ 保證 $w\gt 0$）。展開平方並丟掉正項 $+\dfrac{1}{n^2}$：
+    $$w^2 = \left(u-\frac{1}{n}\right)^2 = u^2 - \frac{2u}{n} + \frac{1}{n^2} \gt u^2 - \frac{2u}{n}.$$
+    取正整數 $n\gt \max\!\left(\dfrac{1}{u},\ \dfrac{2u}{u^2-2}\right)$（事實上因 $u^2-2\lt u^2$，後者已自動大於前者），即得 $w\gt 0$ 且 $w^2\gt 2$。於是對所有 $x\in A$ 都有 $x^2\lt 2\lt w^2\implies x\lt w\lt u$，即 $w$ 是比 $u$ 更小的有理數上界，所以 $u$ 不是最小上界！<br><br>
+    <strong>結論：</strong>$A$ 在 $\mathbb{Q}$ 中完全沒有最小上界，這正是 $\mathbb{Q}$ 不完備（有洞）的鐵證。$\blacksquare$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 17（進階：上確界的加法性質）</span>
+  設 $A, B$ 為非空有上界實數集，定義和集 $A+B = \{a+b : a\in A,\ b\in B\}$（把 $A$ 裡每個數和 $B$ 裡每個數兩兩相加）。證明 $\sup(A+B) = \sup A + \sup B$。
+  <details><summary>看詳解</summary><div>
+    <strong>先代具體例子找直覺：</strong>設 $A=[0, 2)$、$B=[1, 3)$，則 $\sup A=2,\ \sup B=3$，而 $A+B=[1, 5)$，確實 $\sup(A+B)=5=2+3$！<br><br>
+    <strong>正式證明（兩步：先證上界，再用命題 1 證最小性）：</strong><br>
+    <strong>第一步（$\sup A+\sup B$ 是 $A+B$ 的上界）：</strong>對任意 $a\in A$ 與 $b\in B$，都有 $a\le \sup A$ 且 $b\le \sup B$，兩式相加得 $a+b\le \sup A+\sup B$。因此 $\sup A+\sup B$ 是 $A+B$ 的上界。<br><br>
+    <strong>第二步（最小性）：</strong>任給 $\varepsilon\gt 0$。我們把 $\varepsilon$ 平分成兩份 $\dfrac{\varepsilon}{2}$：
+    <ul>
+      <li>對 $A$ 用命題 1：存在 $a\in A$ 使 $a\gt \sup A - \dfrac{\varepsilon}{2}$；</li>
+      <li>對 $B$ 用命題 1：存在 $b\in B$ 使 $b\gt \sup B - \dfrac{\varepsilon}{2}$。</li>
+    </ul>
+    兩式相加得 $a+b \gt (\sup A + \sup B) - \varepsilon$，且 $a+b\in A+B$。由命題 1 得證 $\sup(A+B) = \sup A + \sup B$。$\blacksquare$
+  </div></details>
+</div>
+
+<p>太好了！我們現在手上握著「實數沒有洞（完備性公理）」這張王牌。回到剛才的懸案：<strong>當我們還不知道極限值 $L$ 是多少時，怎麼靠這張王牌判定一個數列一定會收斂？</strong>下一節我們立刻把完備性公理鍛造成三把超實用的數列收斂武器！</p>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、不知道極限值也能判別收斂：單調有界、Bolzano-Weierstrass 與柯西準則</h2>
+
+<h3>4.1 第一把武器：單調有界收斂定理（只往前走又撞到天花板，必然穩定）</h3>
+<p>想像手機插上充電器，電量每秒鐘<strong>只會增加、絕不倒退</strong>（數列滿足 $a_1\le a_2\le a_3\le \cdots$，稱為<strong>單調遞增</strong>），但電池容量再怎麼充也<strong>不可能超過 100%</strong>（<strong>有上界</strong>）。既然它只能一路向右走、右邊又被一道牆擋死，它絕不可能衝向無窮大，也不可能忽左忽右震盪——它唯一的結局，就是穩穩收斂到所有項的「最低天花板」$\sup\{a_n\}$！</p>
+
+<div class="box thm">
+  <span class="label">定理 3　單調有界收斂定理（Monotone Convergence Theorem）</span>
+  <ul>
+    <li>若數列 $\{a_n\}$ <strong>單調遞增</strong>（$a_1\le a_2\le a_3\le \cdots$）且<strong>有上界</strong>，則 $\{a_n\}$ 必定收斂，且 $\displaystyle\lim_{n\to\infty}a_n = \sup\{a_n\}$。</li>
+    <li>若數列 $\{a_n\}$ <strong>單調遞減</strong>（$a_1\ge a_2\ge a_3\ge \cdots$）且<strong>有下界</strong>，則 $\{a_n\}$ 必定收斂，且 $\displaystyle\lim_{n\to\infty}a_n = \inf\{a_n\}$。</li>
+  </ul>
+  <details><summary>看嚴格證明（短短 5 行，完美展現完備性公理的威力）</summary><div>
+    設 $\{a_n\}$ 單調遞增且有上界。令集合 $S=\{a_n : n\in\mathbb{N}\}$。因 $S$ 非空且有上界，由<strong>實數完備性公理</strong>必存在 $L=\sup S$。<br>
+    任給 $\varepsilon\gt 0$，依命題 1（天花板退一步必抓得到人），存在某一項 $a_N\in S$ 滿足 $L-\varepsilon \lt a_N \le L$。因為數列<strong>單調遞增</strong>，從第 $N$ 項往後的所有項 $a_n$（$n\ge N$）都會大於等於 $a_N$，同時又衝不破天花板 $L$：
+    $$L-\varepsilon \lt a_N \le a_n \le L \lt L+\varepsilon \implies |a_n - L| \lt \varepsilon.$$
+    這完全滿足數列極限的 $\varepsilon$-$N$ 定義，故 $\lim_{n\to\infty}a_n = L$！至於遞減有下界的情形，只需把整個數列乘以 $-1$ 變成遞增有上界數列 $\{-a_n\}$，立刻得證。$\blacksquare$
+  </div></details>
+</div>
+
+<p>這條定理在大學微積分裡有三個最經典的應用：<strong>遞迴數列</strong>、<strong>牛頓法開根號</strong>，以及證明<strong>銀行連續複利的極限——自然常數 $e$——真的存在</strong>！</p>
+
+<div class="box ex">
+  <span class="label">例題 18（核心：遞迴數列標準 SOP——先證收斂，再求極限！）</span>
+  定義遞迴數列 $a_1=\sqrt{2}$，且對所有 $n\ge 1$ 定義 $a_{n+1}=\sqrt{2+a_n}$（即 $\sqrt{2},\ \sqrt{2+\sqrt{2}},\ \sqrt{2+\sqrt{2+\sqrt{2}}},\ \dots$）。證明 $\{a_n\}$ 收斂並求 $\displaystyle\lim_{n\to\infty}a_n$。
+  <details><summary>看詳解（含「偷懶直接設 $L$」的反例警告）</summary><div>
+    <strong>先算前 5 項觀察趨勢：</strong>
+    <table>
+      <tr><th>$n$</th><td>$1$</td><td>$2$</td><td>$3$</td><td>$4$</td><td>$5$</td></tr>
+      <tr><th>$a_n$</th><td>$1.4142$</td><td>$1.8478$</td><td>$1.9616$</td><td>$1.9904$</td><td>$1.9976$</td></tr>
+    </table>
+    一眼就能看出它在嚴格遞增，而且似乎被 $2$ 擋住！<br>
+    <strong>⚠️ 為什麼不能還沒證收斂就直接令兩邊取極限寫 $L=\sqrt{2+L}$？</strong><br>
+    看個反例就懂：若 $b_1=2,\ b_{n+1}=2b_n-1$，前幾項是 $2, 3, 5, 9, 17, 33\dots$ 明明衝向 $+\infty$（發散！）。但如果你沒證收斂就偷懶寫 $L=2L-1$，居然會解出假答案 $L=1$！所以正確流程永遠是：<strong>① 證有界 $\to$ ② 證單調 $\to$ ③ 確認極限 $L$ 存在後才解方程式</strong>。<br><br>
+    <strong>第一步（用數學歸納法證有上界 $a_n\lt 2$）：</strong>
+    <ul>
+      <li>$n=1$：$a_1=\sqrt{2}\approx 1.414\lt 2$，成立。</li>
+      <li>假設 $a_k\lt 2$，則兩邊加 $2$ 得 $2+a_k\lt 4$，開根號得 $a_{k+1}=\sqrt{2+a_k}\lt \sqrt{4}=2$。</li>
+    </ul>
+    由數學歸納法，對所有 $n\ge 1$ 皆有 $0\lt a_n\lt 2$。<br><br>
+    <strong>第二步（證單調遞增 $a_{n+1}\gt a_n$）：</strong>因兩邊皆正且帶根號，比較平方差最乾淨：
+    $$a_{n+1}^2 - a_n^2 = (2+a_n) - a_n^2 = -(a_n^2 - a_n - 2) = (2-a_n)(1+a_n).$$
+    由第一步知 $0\lt a_n\lt 2$，所以 $(2-a_n)\gt 0$ 且 $(1+a_n)\gt 0$，乘積大於 $0$！故 $a_{n+1}^2\gt a_n^2 \implies a_{n+1}\gt a_n$（嚴格遞增）。<br><br>
+    <strong>第三步（現在可以合法解 $L$ 了！）：</strong>由定理 3，極限 $L=\lim_{n\to\infty}a_n$ 確定存在，且因 $\sqrt{2}\le a_n\lt 2$，必有 $\sqrt{2}\le L\le 2$（特別是 $L\gt 0$）。將 $a_{n+1}^2=2+a_n$ 兩邊取 $n\to\infty$（因 $\{a_{n+1}\}$ 只是 $\{a_n\}$ 往後移一項，極限同樣是 $L$）：
+    $$L^2 = 2+L \implies (L-2)(L+1)=0 \implies L=2\quad(\text{捨去 }-1).$$
+    故 $\displaystyle\lim_{n\to\infty}a_n = 2$。$\blacksquare$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 19（核心：計算機開根號的秘密——牛頓法遞迴數列）</span>
+  設 $a_1=1$，且對 $n\ge 1$ 定義 $a_{n+1}=\dfrac{1}{2}\left(a_n+\dfrac{3}{a_n}\right)$。這是一個收斂很快的 $\sqrt{3}$ 逼近法（牛頓法）！證明 $\{a_n\}_{n\ge 2}$ 單調遞減且有下界，並求其極限。
+  <details><summary>看詳解（順便欣賞它驚人的收斂速度！）</summary><div>
+    <strong>先算前 4 項看看有多神速（實際 $\sqrt{3}\approx 1.7320508\dots$）：</strong>
+    <table>
+      <tr><th>$n$</th><td>$1$</td><td>$2$</td><td>$3$</td><td>$4$</td></tr>
+      <tr><th>$a_n$</th><td>$1$</td><td>$2$</td><td>$1.75$</td><td>$1.7321428\dots$</td></tr>
+    </table>
+    才算 3 步就已經精準到小數點後第 3 位！注意第 1 項 $a_1=1$ 比較小，從第 2 項 $a_2=2$ 開始才一路遞減逼近 $\sqrt{3}$。<br><br>
+    <strong>第一步（用高一算幾不等式證對所有 $n\ge 2$ 有下界 $a_n\ge \sqrt{3}$）：</strong><br>
+    明顯所有 $a_n\gt 0$。對任意 $k\ge 1$，由算幾不等式：
+    $$a_{k+1} = \frac{1}{2}\left(a_k + \frac{3}{a_k}\right) \ge \sqrt{a_k\cdot\frac{3}{a_k}} = \sqrt{3}.$$
+    因此對所有 $n\ge 2$ 皆有 $a_n\ge \sqrt{3}$（下界抓到了！）。<br><br>
+    <strong>第二步（證從 $n\ge 2$ 起單調遞減 $a_{n+1}\le a_n$）：</strong>直接相減並通分：
+    $$a_{n+1} - a_n = \frac{1}{2}\left(a_n + \frac{3}{a_n}\right) - a_n = \frac{3 - a_n^2}{2a_n}.$$
+    因為 $n\ge 2$ 時 $a_n\ge \sqrt{3} \implies a_n^2\ge 3$，分子 $3-a_n^2\le 0$ 而分母 $2a_n\gt 0$，故 $a_{n+1}-a_n\le 0$，即 $a_{n+1}\le a_n$！<br><br>
+    <strong>第三步（求極限）：</strong>由定理 3，極限 $L=\lim_{n\to\infty}a_n$ 存在且 $L\ge \sqrt{3}\gt 0$。將遞迴式兩邊取極限得
+    $$L = \frac{1}{2}\left(L + \frac{3}{L}\right) \implies 2L = L + \frac{3}{L} \implies L^2 = 3 \implies L = \sqrt{3}.$$
+    故 $\displaystyle\lim_{n\to\infty}a_n = \sqrt{3}$。$\blacksquare$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 20（核心：銀行連續複利會變億萬富翁嗎？——自然常數 $e$ 的嚴格存在性）</span>
+  假設有一家銀行給出驚人的年利率 $100\%$。你存進 $1$ 元，若銀行把一年均分成 $n$ 期複利結息，年底你會拿到 $e_n=\left(1+\dfrac{1}{n}\right)^n$ 元：
+  <table>
+    <tr><th>結息方式</th><td>每年 ($n=1$)</td><td>每半年 ($n=2$)</td><td>每月 ($n=12$)</td><td>每天 ($n=365$)</td><td>每秒 ($n=31536000$)</td></tr>
+    <tr><th>年底金額 $e_n$</th><td>$2.0000$</td><td>$2.2500$</td><td>$2.6130$</td><td>$2.7146$</td><td>$2.71828178\dots$</td></tr>
+  </table>
+  證明數列 $\{e_n\}$ 嚴格單調遞增且<strong>永遠小於 $3$</strong>，因此自然常數 $e=\displaystyle\lim_{n\to\infty}\left(1+\dfrac{1}{n}\right)^n$ 必定存在（且 $2\lt e\le 3$）。
+  <details><summary>看詳解（二項式定理＋等比級數，每步展開！）</summary><div>
+    <strong>第一步（用高一二項式定理展開 $e_n$）：</strong>
+    $$e_n = \sum_{k=0}^n \binom{n}{k}\frac{1}{n^k} = 1 + n\cdot\frac{1}{n} + \sum_{k=2}^n \frac{n(n-1)(n-2)\cdots(n-k+1)}{k!\cdot n^k}.$$
+    分子的連乘剛好有 $k$ 個括號，分母剛好有 $n^k$（$k$ 個 $n$），把它們一對一配對相除：
+    $$e_n = 2 + \sum_{k=2}^n \frac{1}{k!}\left(1-\frac{1}{n}\right)\left(1-\frac{2}{n}\right)\cdots\left(1-\frac{k-1}{n}\right).$$
+    <strong>第二步（證單調遞增 $e_n\lt e_{n+1}$）：</strong>把 $e_n$ 和 $e_{n+1}$ 的展開式並排比較，有兩個原因讓 $e_{n+1}$ 嚴格更大：
+    <ol>
+      <li>對於每一個固定的 $k\in\{2,\dots,n\}$，每個因子 $1-\dfrac{j}{n}\lt 1-\dfrac{j}{n+1}$（因為分母變大、減掉的數變小），所以<strong>每一項都嚴格變大</strong>；</li>
+      <li>$e_{n+1}$ 的總和比 $e_n$ 還<strong>多出一整個正的尾巴項</strong>（$k=n+1$ 那一項）。</li>
+    </ol>
+    故 $e_n\lt e_{n+1}$（嚴格遞增）。<br><br>
+    <strong>第三步（證有上界 $3$）：</strong>每個因子 $\left(1-\frac{j}{n}\right)$ 都小於 $1$，全部放大成 $1$；接著觀察階乘 $k!$ 與 $2^{k-1}$ 的大小關係：
+    <ul>
+      <li>$k=2$：$2! = 2 = 2^1$；</li>
+      <li>$k=3$：$3! = 1\cdot 2\cdot 3 = 6 \ge 2\cdot 2 = 2^2$；</li>
+      <li>$k=4$：$4! = 1\cdot 2\cdot 3\cdot 4 = 24 \ge 2\cdot 2\cdot 2 = 2^3$；</li>
+      <li>一般地，對所有 $k\ge 2$，把 $k!=1\cdot 2\cdot 3\cdots k$ 中的 $3,4,\dots,k$ 全縮小換成 $2$，得 $k!\ge 2^{k-1} \implies \dfrac{1}{k!}\le \dfrac{1}{2^{k-1}}$！</li>
+    </ul>
+    代回展開式，立刻變成高三第 6 課最熟的等比級數：
+    $$e_n \le 2 + \sum_{k=2}^n \frac{1}{k!} \le 2 + \sum_{k=2}^n \frac{1}{2^{k-1}} = 2 + \left(\frac{1}{2}+\frac{1}{4}+\cdots+\frac{1}{2^{n-1}}\right) = 2 + \left(1-\frac{1}{2^{n-1}}\right) \lt 3.$$
+    由定理 3，極限 $e=\lim_{n\to\infty}e_n$ 必存在，且因 $e_1=2$ 與 $e_n\lt 3$，有 $2\lt e\le 3$（實際 $e\approx 2.718281828\dots$）。$\blacksquare$
+  </div></details>
+</div>
+
+<h3>4.2 第二把武器：Bolzano-Weierstrass 定理（不單調、但有界怎麼辦？）</h3>
+<p>如果數列<strong>不是單調</strong>的——例如 $a_n = (-1)^n = -1, 1, -1, 1, \dots$ 或 $a_n = \sin n$ 忽高忽低亂跳——那它本身可能不收斂。但是只要它<strong>有界</strong>（所有無窮多項全被關在某個有限閉區間 $I_0=[\alpha_0, \beta_0]$ 裡），想想看：<strong>把無窮多個點塞進有限寬度的箱子裡，一定至少有一個地方會「大塞車」（越聚越密）！</strong></p>
+<p>怎麼精準鎖定這個塞車點？用最樸素的<strong>二分法（切一半）</strong>：把區間 $I_0$ 對半切，既然總共有無窮多個下標 $n$，那左半或右半至少有一邊裝著無窮多項（<strong>即使數值重複也算</strong>，例如 $(-1)^n$ 有無窮多個偶數項都落在 $1$ 上）！我們挑那一半記作 $I_1$，再對半切、再挑裝有無窮多項的那一半記作 $I_2$……區間越切越窄（長度除以 $2^k\to 0$），每次從中抓一個下標越來越大的點 $a_{n_k}$，這支「挑出來的小分隊（<strong>子數列</strong>）」就會被左右端點死死夾向同一個極限點 $c$！</p>
+
+<figure>
+  <svg viewBox="0 0 560 174" width="560" height="174" role="img" aria-label="Bolzano-Weierstrass 巢狀閉區間二分法示意圖">
+    <line x1="40" y1="35" x2="520" y2="35" stroke="#2f5d8a" stroke-width="4"/>
+    <circle cx="40" cy="35" r="4" fill="#2f5d8a"/><circle cx="520" cy="35" r="4" fill="#2f5d8a"/>
+    <line x1="280" y1="26" x2="280" y2="44" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <text x="40" y="22" text-anchor="middle" font-size="12" fill="#1f2933">α₀</text>
+    <text x="520" y="22" text-anchor="middle" font-size="12" fill="#1f2933">β₀</text>
+    <text x="160" y="23" text-anchor="middle" font-size="12" fill="#5f6b7a">I₀（含無窮多項）</text>
+
+    <line x1="280" y1="76" x2="520" y2="76" stroke="#0284c7" stroke-width="4"/>
+    <circle cx="280" cy="76" r="4" fill="#0284c7"/><circle cx="520" cy="76" r="4" fill="#0284c7"/>
+    <line x1="400" y1="67" x2="400" y2="85" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <text x="280" y="63" text-anchor="middle" font-size="12" fill="#0284c7">α₁</text>
+    <text x="520" y="63" text-anchor="middle" font-size="12" fill="#0284c7">β₁</text>
+    <text x="400" y="59" text-anchor="middle" font-size="11.5" fill="#0284c7">I₁（選右半，寬度減半）</text>
+
+    <line x1="280" y1="118" x2="400" y2="118" stroke="#16a34a" stroke-width="4"/>
+    <circle cx="280" cy="118" r="4" fill="#16a34a"/><circle cx="400" cy="118" r="4" fill="#16a34a"/>
+    <line x1="340" y1="109" x2="340" y2="127" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <text x="280" y="105" text-anchor="middle" font-size="12" fill="#15803d">α₂</text>
+    <text x="400" y="105" text-anchor="middle" font-size="12" fill="#15803d">β₂</text>
+    <text x="310" y="105" text-anchor="middle" font-size="11.5" fill="#15803d">I₂</text>
+
+    <line x1="340" y1="156" x2="400" y2="156" stroke="#dc2626" stroke-width="4"/>
+    <circle cx="370" cy="156" r="4.5" fill="#dc2626"/>
+    <text x="370" y="144" text-anchor="middle" font-size="12" fill="#dc2626" font-weight="700">越縮越緊 → 極限點 c</text>
+  </svg>
+  <figcaption>圖 3：Bolzano-Weierstrass 定理的二分法思路——每切一半都挑包含無窮多項的那半邊，左右端點 $\alpha_k, \beta_k$ 單調逼近同一個極限點 $c$。</figcaption>
+</figure>
+
+<div class="box thm">
+  <span class="label">定理 4　Bolzano-Weierstrass 定理</span>
+  <p>每一個<strong>有界</strong>實數數列 $\{a_n\}$，都必定包含至少一個<strong>收斂的子數列</strong> $\{a_{n_k}\}$（其中下標嚴格遞增 $n_1\lt n_2\lt n_3\lt \cdots$）。</p>
+  <details><summary>看嚴格證明（二分法＋單調有界收斂定理）</summary><div>
+    因 $\{a_n\}$ 有界，存在閉區間 $I_0=[\alpha_0, \beta_0]$ 包含所有項。將 $I_0$ 平分為兩半，必至少有一半包含無窮多項，選那一半記為 $I_1=[\alpha_1,\beta_1]$，並從中挑一項 $a_{n_1}$。重複二分法得到一串巢狀閉區間 $I_0\supseteq I_1\supseteq I_2\supseteq \cdots$，每步長度減半：$\beta_k-\alpha_k=\dfrac{\beta_0-\alpha_0}{2^k}\to 0$，且因為每個 $I_k$ 內皆有無窮多個下標，總能挑出大於前一個下標 $n_{k-1}$ 的 $n_k$，使 $a_{n_k}\in I_k$ 且 $n_1\lt n_2\lt \cdots$。<br>
+    觀察左端點數列 $\{\alpha_k\}$：它單調遞增（$\alpha_0\le \alpha_1\le \alpha_2\le \cdots$）且以 $\beta_0$ 為上界，由<strong>定理 3（單調有界收斂定理）</strong>必收斂到某數 $c=\lim_{k\to\infty}\alpha_k$！又右端點 $\beta_k=\alpha_k+\dfrac{\beta_0-\alpha_0}{2^k}\to c+0=c$。因為 $\alpha_k\le a_{n_k}\le \beta_k$，由夾擠定理得 $\displaystyle\lim_{k\to\infty}a_{n_k}=c$。$\blacksquare$
+  </div></details>
+</div>
+
+<h3>4.3 第三把武器：柯西收斂準則（看不到靶心，改看後面任意兩項越聚越緊！）</h3>
+<p>現在把「單調有界」和「Bolzano-Weierstrass」合體，就能解鎖本節最萬能的收斂判別法！想像你在濃霧中射箭，<strong>你根本不知道靶心 $L$ 的坐標</strong>。要怎麼確定你的箭群正穩定收斂到某一點？柯西（Cauchy）提出的關鍵想法是：<strong>別去量「箭跟靶心的距離」，改去量「箭跟箭之間的距離」</strong>——只要越到後面，<strong>任意兩支箭 $a_m, a_n$</strong> 的距離都小於任意給定的 $\varepsilon$，就保證箭群一定正瞄準某個真實存在的實數！</p>
+
+<div class="box def">
+  <span class="label">定義 3　柯西數列（Cauchy Sequence）</span>
+  <p>若數列 $\{a_n\}$ 滿足：對任意 $\varepsilon\gt 0$，都存在正整數 $N$，使得只要 $m\gt N$ 且 $n\gt N$，就有</p>
+  $$|a_m - a_n| \lt \varepsilon,$$
+  <p>則稱 $\{a_n\}$ 為<strong>柯西數列</strong>。</p>
+</div>
+
+<div class="box thm">
+  <span class="label">定理 5　柯西收斂準則（Cauchy Criterion）</span>
+  <p>在實數 $\mathbb{R}$ 中，一個數列 $\{a_n\}$ <strong>收斂</strong>，<strong>若且唯若</strong>它是<strong>柯西數列</strong>。</p>
+  <details><summary>看嚴格證明（三大工具大合體）</summary><div>
+    <strong>（$\Rightarrow$ 收斂必為柯西）：</strong>設 $a_n\to L$。任給 $\varepsilon\gt 0$，存在 $N$ 使 $n\gt N\implies |a_n-L|\lt \dfrac{\varepsilon}{2}$。則當 $m,n\gt N$ 時，由三角不等式：
+    $$|a_m - a_n| \le |a_m - L| + |a_n - L| \lt \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.$$
+    <strong>（$\Leftarrow$ 柯西必收斂）：</strong>設 $\{a_n\}$ 為柯西數列，分三步完成：
+    <ol>
+      <li><strong>先證有界</strong>：取 $\varepsilon=1$，存在 $N_1$ 使所有 $n\gt N_1$ 都滿足 $|a_n - a_{N_1+1}|\lt 1$，故 $|a_n|\le \max\{|a_1|,\dots,|a_{N_1}|,\ |a_{N_1+1}|+1\}$，數列有界！</li>
+      <li><strong>用 Bolzano-Weierstrass 抓出候選極限 $L$</strong>：因數列有界，由定理 4 存在收斂子數列 $a_{n_k}\to L$。</li>
+      <li><strong>證明整條數列收斂到 $L$</strong>：任給 $\varepsilon\gt 0$，由柯西性取 $N$ 使 $m,n\gt N\implies |a_m-a_n|\lt \dfrac{\varepsilon}{2}$；再挑一個夠大的 $k$ 使 $n_k\gt N$ 且 $|a_{n_k}-L|\lt \dfrac{\varepsilon}{2}$。則對所有 $n\gt N$：
+      $$|a_n - L| \le |a_n - a_{n_k}| + |a_{n_k} - L| \lt \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.$$
+      故 $\lim_{n\to\infty}a_n = L$！$\blacksquare$</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 21（經典反直覺：每天倒的水趨近於 $0$，總水量竟然爆向無窮大！）</span>
+  定義調和級數的前 $n$ 項部分和 $H_n = 1 + \dfrac{1}{2} + \dfrac{1}{3} + \cdots + \dfrac{1}{n}$。雖然相鄰兩項之差 $H_{n+1}-H_n=\dfrac{1}{n+1}\to 0$，用柯西收斂準則證明 $\{H_n\}$ <strong>發散</strong>。
+  <details><summary>看詳解（數值表＋整塊打包法）</summary><div>
+    <strong>先看成長速度表（它漲得非常慢，極具欺騙性！）：</strong>
+    <table>
+      <tr><th>$n$</th><td>$1$</td><td>$2$</td><td>$4$</td><td>$8$</td><td>$16$</td><td>$100$</td><td>$1000$</td></tr>
+      <tr><th>$H_n$</th><td>$1.0000$</td><td>$1.5000$</td><td>$2.0833$</td><td>$2.7179$</td><td>$3.3807$</td><td>$5.1874$</td><td>$7.4855$</td></tr>
+    </table>
+    加了 $1000$ 項才約 $7.49$，難怪很多人誤以為它會收斂！但看看「項數翻倍」時的差值：$H_2-H_1=0.5$、$H_4-H_2\approx 0.5833$、$H_8-H_4\approx 0.6345$、$H_{16}-H_8\approx 0.6629$——<strong>每一次把項數翻倍，增加量竟然永遠不小於 $0.5$！</strong><br><br>
+    <strong>正式證明（取 $m=2n$ 整塊打包）：</strong><br>
+    對任意正整數 $n$，$H_{2n}-H_n$ 共有 $n$ 項，且最小的一項是最後一項 $\dfrac{1}{2n}$：
+    $$H_{2n} - H_n = \frac{1}{n+1} + \frac{1}{n+2} + \cdots + \frac{1}{2n} \ge \underbrace{\frac{1}{2n}+\frac{1}{2n}+\cdots+\frac{1}{2n}}_{n\text{ 項}} = n\cdot\frac{1}{2n} = \frac{1}{2}.$$
+    因此取 $\varepsilon=\dfrac{1}{2}$ 時，無論 $N$ 取多大，只要選 $n=N+1$、$m=2n\gt N$，就有 $|H_m-H_n|\ge \dfrac{1}{2}=\varepsilon$。這違反了柯西數列的定義，由定理 5 知 $\{H_n\}$ <strong>發散</strong>（又因單調遞增，實則 $H_n\to+\infty$）！$\blacksquare$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 22（進階：收縮數列必收斂——數值分析與微分方程式的核心原型）</span>
+  設數列 $\{a_n\}$ 滿足「每一步的前進距離至少縮水為上一步的 $r$ 倍」：存在常數 $0\lt r\lt 1$，使對所有 $n\ge 1$ 皆有
+  $$|a_{n+2} - a_{n+1}| \le r|a_{n+1} - a_n|.$$
+  用柯西收斂準則證明 $\{a_n\}$ 必定收斂。
+  <details><summary>看詳解</summary><div>
+    <strong>第一步（把相鄰步距往回推到第一步）：</strong>不斷重複套用條件：
+    $$|a_{k+1}-a_k| \le r|a_k-a_{k-1}| \le r^2|a_{k-1}-a_{k-2}| \le \cdots \le r^{k-1}|a_2-a_1|.$$
+    <strong>第二步（用三角不等式估計任意 $m\gt n$ 的距離 $|a_m-a_n|$）：</strong>把從 $a_n$ 走到 $a_m$ 的每一步串起來，再用等比級數求和公式：
+    $$|a_m - a_n| \le \sum_{k=n}^{m-1} |a_{k+1} - a_k| \le |a_2 - a_1|\sum_{k=n}^{m-1} r^{k-1} = |a_2 - a_1|\cdot\frac{r^{n-1}(1-r^{m-n})}{1-r} \le |a_2 - a_1|\cdot\frac{r^{n-1}}{1-r}.$$
+    <strong>第三步（驗證柯西條件）：</strong>因為 $0\lt r\lt 1$，當 $n\to\infty$ 時 $r^{n-1}\to 0$，所以整個右邊趨近於 $0$！故對任意 $\varepsilon\gt 0$，必存在正整數 $N$ 使當 $m\gt n\gt N$ 時 $|a_m-a_n|\lt \varepsilon$（若 $m=n$ 則 $|a_m-a_n|=0\lt\varepsilon$ 自動成立；若 $n\gt m$ 則將 $m, n$ 對調同理）。由定理 5，$\{a_n\}$ 必收斂！$\blacksquare$
+  </div></details>
+</div>
+
+<p>回頭看看剛剛這段旅程有多漂亮：一條「實數沒有洞」的完備性公理，一口氣推倒了單調有界、Bolzano-Weierstrass 與柯西準則三張骨牌！現在，我們要把這股威力帶回高中最熟悉的<strong>連續函數</strong>，揭曉高中課本跳過的三大定理證明，並且把最後一塊拼圖接回第一節的 $\varepsilon$-$\delta$！</p>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、實數沒洞的終極回報：閉區間連續函數的三大定理</h2>
+
+<p>先用第一節的 $\varepsilon$-$\delta$ 語言，把<a href="../senior_grade3/lesson_7_函數的極限.html">高三第 7 課</a>的「連續」精確改寫出來：$f$ 在 $a$ 點<strong>連續</strong>，意思是 $\displaystyle\lim_{x\to a}f(x)=f(a)$，也就是：</p>
+$$\forall\,\varepsilon\gt 0,\quad \exists\,\delta\gt 0,\quad \text{使得}\quad |x-a|\lt \delta \implies |f(x)-f(a)|\lt \varepsilon.$$
+<p>（留意跟極限定義只差一個小地方：不再需要寫 $0\lt |x-a|$，因為 $x=a$ 時 $|f(a)-f(a)|=0\lt \varepsilon$ 自動成立！此外，若定義域是閉區間 $[a,b]$，則左端點 $a$ 只要求右連續 $x\to a^+$、右端點 $b$ 只要求左連續 $x\to b^-$，且第一節的局部保號性對單側極限同樣成立。）</p>
+<p>當一個函數在<strong>閉區間 $[a, b]$</strong>（長度有限且包含兩個端點）上處處連續時，第三、四節的<strong>實數完備性</strong>與 <strong>Bolzano-Weierstrass 定理</strong>會賦予它三個極其強大的性質——前兩個你在高中就用過，但只有學到大學微積分才能真正證明它們為什麼成立；第三個則是把開頭的 $\varepsilon$-$\delta$ 推向更高層次的「均勻連續」！</p>
+
+<h3>5.1 介值定理（IVT）：實數沒洞，連續曲線就不會「穿牆跳過」</h3>
+<p>生活中隨處可見介值定理的直覺：你出生時身高 $50$ 公分、現在 $170$ 公分，身高是連續成長的，所以人生中必有某一刻剛好是 $123.45$ 公分；你在咖啡廳坐到一張四腳一樣長、但因地板凹凸而搖晃的正方形桌子，在地面起伏連續且不太陡的理想情況下，只要原地把桌子慢慢旋轉 $90^\circ$，對角線 A 的高度差從正變負，中間一定有一個角度高度差剛好等於 $0$——四隻腳穩穩同時著地！</p>
+<p>但別忘了第三節的警告：如果數線是有理數 $\mathbb{Q}$（有洞！），函數 $f(x)=x^2-2$ 在 $[1,2]$ 上明明 $f(1)=-1\lt 0$、$f(2)=2\gt 0$，它卻會剛好「從 $\sqrt{2}$ 的針孔穿過 $x$ 軸」，在 $\mathbb{Q}$ 裡根本沒有零點！<strong>介值定理之所以成立，全靠實數完備性把所有針孔補滿了！</strong></p>
+
+<div class="box thm">
+  <span class="label">定理 6　介值定理（Intermediate Value Theorem / Bolzano 零點定理）</span>
+  <p>設 $f$ 在閉區間 $[a, b]$ 上連續：</p>
+  <ul>
+    <li><strong>零點版（高三勘根定理的嚴格版）</strong>：若 $f(a)$ 與 $f(b)$ 異號（如 $f(a)\lt 0\lt f(b)$），則必存在 $c\in(a, b)$ 使 $f(c)=0$。</li>
+    <li><strong>一般版</strong>：對任意嚴格介於 $f(a)$ 與 $f(b)$ 之間的數 $k$，必存在 $c\in(a, b)$ 使 $f(c)=k$（對輔助函數 $g(x)=f(x)-k$ 套用零點版即得）。</li>
+  </ul>
+  <details><summary>看嚴格證明（完備性公理＋第一節局部保號性的完美配合！）</summary><div>
+    設 $f(a)\lt 0\lt f(b)$（若 $f(a)\gt 0\gt f(b)$，只需對 $-f(x)$ 套用以下證明即可）。把所有讓函數值小於 $0$ 的點收成集合 $S=\{x\in[a,b] : f(x)\lt 0\}$。因 $a\in S$（非空）且 $S\subseteq[a,b]$（有上界 $b$），由<strong>實數完備性公理</strong>必存在 $c=\sup S\in[a,b]$。我們用第一節的<strong>局部保號性</strong>排除 $f(c)\lt 0$ 與 $f(c)\gt 0$：
+    <ul>
+      <li><strong>若 $f(c)\lt 0$</strong>：因 $f(b)\gt 0$ 故 $c\lt b$。由 $f$ 在 $c$ 連續與局部保號性，存在 $\delta\gt 0$ 使區間 $[c, c+\delta)\subseteq[a,b]$ 上恆有 $f(x)\lt 0$，於是點 $c+\dfrac{\delta}{2}\in S$ 且大於 $c$，與 $c=\sup S$ 矛盾！</li>
+      <li><strong>若 $f(c)\gt 0$</strong>：因 $f(a)\lt 0$ 故 $c\gt a$。由局部保號性，存在 $\delta\gt 0$ 使 $(c-\delta, c]\subseteq[a,b]$ 上恆有 $f(x)\gt 0$。這代表 $S$ 裡所有元素都只能躲在 $c-\delta$ 左邊，即 $c-\delta$ 是比 $c$ 更小的上界，與 $c=\sup S$ 矛盾！</li>
+    </ul>
+    因此唯一可能是 $f(c)=0$，且因 $f(a), f(b)\ne 0$，必有 $c\in(a,b)$。$\blacksquare$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 23（基本：奇次多項式必有實根與二分法逼近實根）</span>
+  (1) 證明任何奇次實係數多項式 $P(x)=a_n x^n+\cdots+a_1 x+a_0$（$n$ 為奇數，$a_n\ne 0$）至少有一個實根。<br>
+  (2) 證明 $x^3+x-1=0$ 在 $(0,1)$ 內<strong>恰有一個</strong>實根，並用二分法把它鎖定到寬度 $0.125$ 以內。
+  <details><summary>看詳解</summary><div>
+    <strong>(1)</strong> 不妨設 $a_n\gt 0$（否則看 $-P(x)$）。把最高次項提出來：
+    $$P(x) = a_n x^n\left(1 + \frac{a_{n-1}}{a_n x} + \cdots + \frac{a_0}{a_n x^n}\right).$$
+    當 $x\to+\infty$ 時括號趨近 $1$ 且 $x^n\to+\infty$，故存在 $b\gt 0$ 使 $P(b)\gt 0$；當 $x\to-\infty$ 時因 $n$ 為奇數，負數的奇次方為負，故 $x^n\to-\infty$，存在 $a\lt 0$ 使 $P(a)\lt 0$。多項式在 $[a,b]$ 上連續，由介值定理必存在 $c\in(a,b)$ 使 $P(c)=0$。<br><br>
+    <strong>(2)</strong> 令 $f(x)=x^3+x-1$，連續且 $f(0)=-1\lt 0$、$f(1)=1\gt 0$，由介值定理在 $(0,1)$ 內至少有一實根。又若 $x_1\lt x_2$ 則 $x_1^3\lt x_2^3$ 且 $x_1\lt x_2$，相加得 $f(x_1)\lt f(x_2)$（嚴格遞增），故根唯一。<br>
+    用二分法鎖定根：
+    <table>
+      <tr><th>區間</th><th>中點 $m$</th><th>$f(m)$ 正負</th><th>新區間</th></tr>
+      <tr><td>$(0,\ 1)$</td><td>$0.5$</td><td>$f(0.5)=-0.375\lt 0$</td><td>$(0.5,\ 1)$</td></tr>
+      <tr><td>$(0.5,\ 1)$</td><td>$0.75$</td><td>$f(0.75)\approx +0.1719\gt 0$</td><td>$(0.5,\ 0.75)$</td></tr>
+      <tr><td>$(0.5,\ 0.75)$</td><td>$0.625$</td><td>$f(0.625)\approx -0.1309\lt 0$</td><td>$(0.625,\ 0.75)$</td></tr>
+    </table>
+    僅三步就把實根鎖定在 $(0.625,\ 0.75)$ 之間（實際根約 $0.6823$）！$\blacksquare$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 24（進階：一維 Brouwer 不動點定理與地球赤道同溫問題）</span>
+  (1) 設 $f:[0,1]\to[0,1]$ 為連續函數。證明必存在 $c\in[0,1]$ 使 $f(c)=c$（稱為 $f$ 的<strong>不動點</strong>）。<br>
+  (2) <strong>Borsuk-Ulam 一維版</strong>：設地球赤道上的溫度分布 $T(\theta)$（$\theta\in[0,2\pi]$，$T(0)=T(2\pi)$）是連續函數。證明赤道上必存在一對正對面的點（$\theta$ 與 $\theta+\pi$），兩地溫度完全相同！
+  <details><summary>看詳解（兩題都是構造「差值函數」！）</summary><div>
+    <strong>(1)</strong> 構造輔助函數 $g(x)=f(x)-x$，它在 $[0,1]$ 上連續。檢查兩端點：$g(0)=f(0)-0=f(0)\ge 0$，$g(1)=f(1)-1\le 0$。若 $g(0)=0$ 或 $g(1)=0$，直接取 $c=0$ 或 $c=1$；否則 $g(0)\gt 0\gt g(1)$，由介值定理存在 $c\in(0,1)$ 使 $g(c)=0$，即 $f(c)=c$。<br><br>
+    <strong>(2)</strong> 構造「正對面溫差函數」$h(\theta)=T(\theta+\pi)-T(\theta)$（$\theta\in[0,\pi]$），它連續。比較兩端點：
+    $$h(\pi) = T(2\pi) - T(\pi) = T(0) - T(\pi) = -h(0).$$
+    若 $h(0)=0$，取 $\theta=0$ 即得 $T(\pi)=T(0)$；否則 $h(0)$ 與 $h(\pi)=-h(0)$ 一正一負，由介值定理必存在 $\theta_0\in(0,\pi)$ 使 $h(\theta_0)=0$，即 $T(\theta_0+\pi)=T(\theta_0)$！$\blacksquare$
+  </div></details>
+</div>
+
+<h3>5.2 極值定理（EVT）：閉區間連續必有最高點與最低點</h3>
+<p>從早上 8 點到下午 5 點（閉區間 $[8, 17]$）連續爬山，行程紀錄裡一定有最高海拔與最低海拔。特別留意「<strong>閉</strong>」、「<strong>有界</strong>」、「<strong>連續</strong>」三個前提缺一不可：</p>
+
+<table>
+  <tr><th>缺少的前提</th><th>最簡反例</th><th>為什麼沒有最大值？</th></tr>
+  <tr><td>少了「閉」（開區間）</td><td>$f(x)=x$ 在 $(0,1)$</td><td>值域無限逼近 $1$ 卻永遠取不到 $1$</td></tr>
+  <tr><td>少了「有界」（無窮區間）</td><td>$f(x)=x$ 在 $[0,\infty)$</td><td>函數值一路飆向 $+\infty$，根本無上界</td></tr>
+  <tr><td>少了「連續」（有斷點）</td><td>$f(x)=x\ (0\le x\lt 1),\ f(1)=0$</td><td>山頂點被挖掉改放到 $0$，取不到上確界 $1$</td></tr>
+</table>
+
+<div class="box thm">
+  <span class="label">定理 7　極值定理（Extreme Value Theorem / Weierstrass 定理）</span>
+  <p>若函數 $f$ 在<strong>閉區間 $[a, b]$</strong> 上連續，則：</p>
+  <ol>
+    <li>$f$ 在 $[a, b]$ 上必<strong>有界</strong>；</li>
+    <li>$f$ 在 $[a, b]$ 上必能<strong>取到最大值與最小值</strong>：存在 $x_{\min}, x_{\max}\in[a, b]$ 使對所有 $x\in[a, b]$ 皆有 $f(x_{\min})\le f(x)\le f(x_{\max})$。</li>
+  </ol>
+  <details><summary>看嚴格證明（Bolzano-Weierstrass 的神級應用）</summary><div>
+    <strong>(1) 反證有界性：</strong>假設 $f$ 在 $[a,b]$ 無界，則對每個 $n\in\mathbb{N}$ 皆存在 $x_n\in[a,b]$ 使 $|f(x_n)|\gt n$。因 $\{x_n\}\subseteq[a,b]$ 有界，由定理 4（Bolzano-Weierstrass）抽出收斂子數列 $x_{n_k}\to c$；因 $[a,b]$ 包含端點（閉區間），極限點 $c\in[a,b]$。由 $f$ 在 $c$ 點連續（套用定理 1 的連續版本：即使部分項等於 $c$，仍有 $x_{n_k}\to c\implies f(x_{n_k})\to f(c)$），得 $f(x_{n_k})\to f(c)$（有限實數），這與 $|f(x_{n_k})|\gt n_k\to\infty$ 矛盾！故 $f$ 必有界。<br><br>
+    <strong>(2) 證最大值到達（最小值同理）：</strong>由 (1) 與完備性公理，存在 $M=\sup_{x\in[a,b]}f(x)$。依命題 1，對每個 $n\in\mathbb{N}$ 存在 $x_n\in[a,b]$ 使 $M-\dfrac{1}{n}\lt f(x_n)\le M$。再由定理 4 抽收斂子數列 $x_{n_k}\to c\in[a,b]$。因 $f$ 在 $c$ 連續，由夾擠定理得 $f(c)=\lim_{k\to\infty}f(x_{n_k})=M$，即 $x_{\max}=c$ 真正取到最大值！$\blacksquare$
+  </div></details>
+</div>
+
+<h3>5.3 首尾呼應第一節：從「點連續」升級到「均勻連續」</h3>
+<p>現在把整堂課的頭和尾接起來！回頭看第一節的例題 7（$f(x)=\dfrac{1}{x}$）：當我們固定在 $a=2$ 時，取 $\delta=\min(1, 2\varepsilon)$ 就過關；但如果把地點移到靠近 $0$ 的陡峭懸崖（例如 $a=0.01$），你會發現要維持同樣的輸出公差 $\varepsilon$，輸入控制寬度 $\delta$ 必須越縮越小、逼近 $0$！</p>
+<p>這暴露出普通「點連續」的一個侷限：它允許技師<strong>因地制宜</strong>（在平緩區給寬鬆的 $\delta$，在陡峭區給極窄的 $\delta$，$\delta$ 可以同時依賴 $\varepsilon$ 和地點 $a$）。但以後我們證明「連續函數一定可積分」（把整條區間切成均勻小格子算黎曼和）時，我們需要一個<strong>「全區通用、完全不管你在哪個位置」的統一寬度 $\delta$</strong>——這就是<strong>均勻連續</strong>！</p>
+
+<div class="box def">
+  <span class="label">定義 4　均勻連續（Uniform Continuity）</span>
+  <p>設函數 $f$ 定義在區間 $I$ 上。若對任意 $\varepsilon\gt 0$，存在一個<strong>只依賴 $\varepsilon$、與點 $x, y$ 無關的統一 $\delta\gt 0$</strong>，使得對<strong>所有</strong> $x, y\in I$：</p>
+  $$|x-y|\lt \delta \implies |f(x)-f(y)|\lt \varepsilon,$$
+  <p>則稱 $f$ 在區間 $I$ 上<strong>均勻連續</strong>。</p>
+</div>
+
+<figure>
+  <svg viewBox="0 0 560 250" width="560" height="250" role="img" aria-label="f(x)=1/x 在 (0,1] 上非均勻連續示意圖">
+    <defs>
+      <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+      </marker>
+    </defs>
+    <line x1="50" y1="215" x2="520" y2="215" stroke="#5f6b7a" stroke-width="1.8" marker-end="url(#arr3)"/>
+    <line x1="65" y1="230" x2="65" y2="22" stroke="#5f6b7a" stroke-width="1.8" marker-end="url(#arr3)"/>
+    <text x="524" y="219" font-size="13" fill="#5f6b7a" font-style="italic">x</text>
+    <text x="61" y="16" font-size="13" fill="#5f6b7a" font-style="italic">y</text>
+    <rect x="65" y="177" width="445" height="19" fill="#fee2e2" opacity="0.5"/>
+    <rect x="65" y="63" width="445" height="19" fill="#fee2e2" opacity="0.5"/>
+    <rect x="225" y="177" width="160" height="38" fill="#dcfce7" opacity="0.8"/>
+    <rect x="105.0" y="63" width="5.7" height="152" fill="#fde68a" opacity="0.9"/>
+    <polyline fill="none" stroke="#2f5d8a" stroke-width="2.6" stroke-linejoin="round" points="97.0,25.0 98.9,35.8 100.8,45.4 102.8,54.0 105.0,63.0 106.6,68.8 108.5,75.3 110.7,82.0 112.4,86.6 114.3,91.6 116.2,96.2 118.1,100.5 120.0,104.5 122.0,108.3 123.9,111.7 125.8,115.0 127.7,118.1 129.6,120.9 131.6,123.7 133.5,126.2 135.4,128.6 137.3,130.9 139.2,133.1 141.2,135.2 143.1,137.1 145.0,139.0 155.1,147.5 165.1,154.3 175.2,159.8 185.2,164.4 195.3,168.3 205.3,171.7 215.4,174.6 225.0,177.0 235.5,179.3 245.6,181.3 255.6,183.1 265.7,184.7 275.7,186.1 285.8,187.5 295.9,188.7 305.9,189.8 316.0,190.8 326.0,191.7 336.1,192.6 346.1,193.4 356.2,194.1 366.3,194.8 376.3,195.5 385.0,196.0 396.4,196.7 406.5,197.2 416.5,197.7 426.6,198.2 436.7,198.6 446.7,199.1 456.8,199.5 466.8,199.9 476.9,200.2 486.9,200.6 497.0,200.9"/>
+    <line x1="225" y1="177" x2="225" y2="215" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="3 2"/>
+    <line x1="385" y1="177" x2="385" y2="215" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="3 2"/>
+    <line x1="105.0" y1="63" x2="105.0" y2="215" stroke="#d97706" stroke-width="1.2"/>
+    <line x1="110.7" y1="63" x2="110.7" y2="215" stroke="#d97706" stroke-width="1.2"/>
+    <text x="230" y="138" font-size="13" fill="#2f5d8a" font-weight="600">y = 1/x</text>
+    <text x="305" y="234" text-anchor="middle" font-size="11.5" fill="#15803d">平緩區：寬 δ₁ 即可過關</text>
+    <text x="122" y="234" text-anchor="middle" font-size="11.5" fill="#b45309">陡峭區：δ₂ 極窄</text>
+    <text x="502" y="76" text-anchor="end" font-size="11.5" fill="#b91c1c">相同高度差 2ε</text>
+    <text x="502" y="190" text-anchor="end" font-size="11.5" fill="#b91c1c">相同高度差 2ε</text>
+  </svg>
+  <figcaption>圖 4：同樣的輸出高度差 $2\varepsilon$，在平緩區可用寬鬆的 $\delta_1$，但在靠近 $0$ 的懸崖區所需 $\delta_2$ 被擠壓趨近於 $0$，因此 $f(x)=1/x$ 在 $(0,1]$ 上無法均勻連續。</figcaption>
+</figure>
+
+<div class="box thm">
+  <span class="label">定理 8　Cantor 定理（閉區間連續 $\implies$ 自動均勻連續）</span>
+  <p>若函數 $f$ 在<strong>閉區間 $[a, b]$</strong> 上連續，則 $f$ 在 $[a, b]$ 上必定<strong>均勻連續</strong>。</p>
+  <details><summary>看嚴格證明（反證法＋Bolzano-Weierstrass 再次建功）</summary><div>
+    假設 $f$ 在 $[a,b]$ 上非均勻連續。依定義 4 的否定，存在某個 $\varepsilon_0\gt 0$，使得對每個 $n\in\mathbb{N}$（取 $\delta=\frac{1}{n}$），都存在 $x_n, y_n\in[a,b]$ 滿足
+    $$|x_n-y_n|\lt \frac{1}{n}\quad\text{但}\quad |f(x_n)-f(y_n)|\ge \varepsilon_0.$$
+    因 $\{x_n\}\subseteq[a,b]$ 有界，由定理 4 抽出收斂子數列 $x_{n_k}\to c\in[a,b]$。又 $|y_{n_k}-c|\le |y_{n_k}-x_{n_k}|+|x_{n_k}-c|\lt \dfrac{1}{n_k}+|x_{n_k}-c|\to 0$，故 $y_{n_k}\to c$ 也收斂到同一點 $c$！因 $f$ 在 $c$ 連續，$f(x_{n_k})\to f(c)$ 且 $f(y_{n_k})\to f(c)$，於是 $|f(x_{n_k})-f(y_{n_k})|\to 0$，與 $\ge \varepsilon_0\gt 0$ 矛盾！$\blacksquare$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 25（核心：$f(x)=\dfrac{1}{x}$ 換個區間就大不同）</span>
+  (1) 證明 $f(x)=\dfrac{1}{x}$ 在 $(0,1]$ 上<strong>非均勻連續</strong>。<br>
+  (2) 證明對任意固定的 $c\gt 0$，$f(x)=\dfrac{1}{x}$ 在 $[c,\infty)$ 上<strong>均勻連續</strong>。
+  <details><summary>看詳解</summary><div>
+    <strong>(1) 反證：</strong>取 $x_n=\dfrac{1}{n}$、$y_n=\dfrac{1}{n+1}$（皆在 $(0,1]$ 內）。兩點水平距離 $|x_n-y_n|=\dfrac{1}{n(n+1)}\to 0$，但函數值差 $|f(x_n)-f(y_n)|=|n-(n+1)|=1$ 恆不小於 $\varepsilon_0=1$。故無論 $\delta\gt 0$ 多小，只要取夠大的 $n$ 使 $\frac{1}{n(n+1)}\lt \delta$，就會出現違反定義的點對，非均勻連續。<br><br>
+    <strong>(2) 直接驗證：</strong>把靠近 $0$ 的懸崖切掉後，對任意 $x,y\in[c,\infty)$ 皆有 $xy\ge c^2$，故
+    $$\left|\frac{1}{x}-\frac{1}{y}\right| = \frac{|x-y|}{xy} \le \frac{1}{c^2}|x-y|.$$
+    任給 $\varepsilon\gt 0$，取全區統一的 $\delta = c^2\varepsilon\gt 0$（不含 $x,y$），則 $|x-y|\lt \delta \implies |f(x)-f(y)|\lt \varepsilon$，故均勻連續！$\blacksquare$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 26（核心：多項式在無窮區間也未必均勻連續——$f(x)=x^2$）</span>
+  證明 $f(x)=x^2$ 在閉區間 $[0, 10]$ 上<strong>均勻連續</strong>，但在無窮區間 $[0,\infty)$ 上<strong>非均勻連續</strong>。
+  <details><summary>看詳解</summary><div>
+    <strong>(1) 在 $[0, 10]$ 上：</strong>對任意 $x,y\in[0,10]$，有 $|x+y|\le 20$，故 $|x^2-y^2|=|x+y|\,|x-y|\le 20|x-y|$。取統一的 $\delta=\dfrac{\varepsilon}{20}$ 即證均勻連續（亦可直接引用 Cantor 定理！）。<br><br>
+    <strong>(2) 在 $[0,\infty)$ 上（越往右邊越陡！）：</strong>取 $x_n = n+\dfrac{1}{n}$、$y_n = n$（皆在 $[0,\infty)$ 內）。兩點距離 $|x_n-y_n|=\dfrac{1}{n}\to 0$，但函數值差：
+    $$|x_n^2 - y_n^2| = \left(n^2 + 2 + \frac{1}{n^2}\right) - n^2 = 2 + \frac{1}{n^2} \gt 2.$$
+    取 $\varepsilon_0 = 2$，對任何 $\delta\gt 0$ 皆可找到夠大的 $n$ 使 $\frac{1}{n}\lt \delta$ 卻高度差大於 $2$，故在 $[0,\infty)$ 上非均勻連續！$\blacksquare$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 27（進階辨析：斜率在 $0$ 處變垂直的 $f(x)=\sqrt{x}$，仍然均勻連續！）</span>
+  若存在常數 $K\gt 0$ 使所有 $x,y\in I$ 滿足 $|f(x)-f(y)|\le K|x-y|$（稱為 <strong>Lipschitz 條件</strong>），顯然取 $\delta=\varepsilon/K$ 即均勻連續。反過來成立嗎？證明 $f(x)=\sqrt{x}$ 在 $[0,\infty)$ 上<strong>均勻連續</strong>，卻<strong>不滿足 Lipschitz 條件</strong>。
+  <details><summary>看詳解</summary><div>
+    <strong>第一步（證均勻連續）：</strong>不妨設 $x\ge y\ge 0$。因 $(\sqrt{y}+\sqrt{x-y})^2 = y+(x-y)+2\sqrt{y}\sqrt{x-y}\ge x$，兩邊開根號移項得 $\sqrt{x}-\sqrt{y}\le \sqrt{x-y}$。故對所有 $x,y\ge 0$ 有 $|\sqrt{x}-\sqrt{y}|\le \sqrt{|x-y|}$。任給 $\varepsilon\gt 0$，取統一的 $\delta=\varepsilon^2$，則 $|x-y|\lt \varepsilon^2 \implies |\sqrt{x}-\sqrt{y}|\lt \varepsilon$，均勻連續！<br><br>
+    <strong>第二步（不滿足 Lipschitz）：</strong>取 $y=0,\ x\gt 0$，比值 $\dfrac{|\sqrt{x}-\sqrt{0}|}{|x-0|}=\dfrac{1}{\sqrt{x}}$ 在 $x\to 0^+$ 時衝向 $+\infty$，找不到任何有限常數 $K$ 擋住它。$\blacksquare$
+  </div></details>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、常見錯誤與迷思</h2>
+
+<div class="box warn">
+  <span class="label">⚠️ 迷思 1：把「極限存在」與「$f(a)$ 有定義或可直接代入」混為一談</span>
+  <p>極限只看 $0\lt |x-a|\lt \delta$（排除 $a$ 本身），所以 $f(a)$ 可以不存在或等於別的數。只有<strong>連續</strong>才要求 $\lim_{x\to a}f(x)=f(a)$。</p>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 迷思 2：寫 $\varepsilon$-$\delta$ 證明時，讓 $\delta$ 裡偷藏了變數 $x$</span>
+  <p>例如證 $\lim_{x\to 2}x^2=4$ 時寫「取 $\delta=\frac{\varepsilon}{|x+2|}$」是邏輯錯誤！$\delta$ 只能依賴 $\varepsilon$ 與定點 $a$，必須先綁安全繩 $\delta\le 1$ 換成常數上限 $5$。</p>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 迷思 3：還沒證明遞迴數列收斂，就直接令兩邊取極限解 $L$</span>
+  <p>反例：$b_1=2,\ b_{n+1}=2b_n-1$ 明明衝向 $+\infty$，亂寫 $L=2L-1$ 卻算出假答案 $L=1$。正確步驟永遠是「先證有界＋單調 $\to$ 確認極限存在 $\to$ 最後才解 $L$」。</p>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 迷思 4：以為「相鄰兩項差趨近 $0$」就是柯西數列</span>
+  <p>調和級數 $H_{n+1}-H_n=\frac{1}{n+1}\to 0$，但 $H_{2n}-H_n\ge\frac{1}{2}$，依然發散！柯西條件要求的是<strong>任意</strong> $m,n\gt N$ 之差皆趨近 $0$。</p>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 迷思 5：以為 $\sup S$ 一定在 $S$ 裡面</span>
+  <p>最大值 $\max S$ 必須屬於 $S$，但上確界 $\sup S$ 只是最低天花板，可以不在 $S$ 裡（如 $\sup(0,1)=1\notin(0,1)$）。</p>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 迷思 6：在開區間或無窮區間隨便亂套極值定理或 Cantor 定理</span>
+  <p>極值定理（EVT）與 Cantor 均勻連續定理都嚴格要求<strong>閉區間 $[a,b]$</strong>！開區間 $(0,1)$ 上 $1/x$ 既無界又不均勻連續；無窮區間 $[0,\infty)$ 上 $x^2$ 也不均勻連續。</p>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、題型整理（全課 6 大標準解題套路）</h2>
+<table>
+  <tr><th>題型</th><th>代表例題</th><th>標準起手式與關鍵技巧</th></tr>
+  <tr><td>1. $\varepsilon$-$\delta$ 證明極限存在</td><td>例題 1–8</td><td>展開 $|f(x)-L|$ 提出 $|x-a|$ $\to$ 綁安全繩 $\delta\le r$（多項式常取 $r=1$；分式取「$a$ 到分母零點距離的一半」，如 $1/x$ 取 $|a|/2$）幫動因子找常數上界 $M$ $\to$ 取 $\delta=\min(r,\varepsilon/M)$ 順寫。</td></tr>
+  <tr><td>2. 證明函數極限不存在</td><td>例題 10, 11, 13</td><td>套用 <strong>Heine 歸結定理</strong>：構造兩條都趨近於 $a$ 的非 $a$ 數列 $x_n, y_n$，使 $\lim f(x_n)\ne \lim f(y_n)$。</td></tr>
+  <tr><td>3. 證明 $\sup S = u$</td><td>例題 14–17</td><td>兩步檢驗（命題 1）：(1) 證所有 $x\le u$；(2) 任給 $\varepsilon\gt 0$，用阿基米德性質構造 $x\in S$ 使 $x\gt u-\varepsilon$。</td></tr>
+  <tr><td>4. 單調有界定理（遞迴數列、$e$）</td><td>例題 18–20</td><td>三步 SOP：① 歸納法或算幾證有界 $\to$ ② 做差／平方差證單調 $\to$ ③ 由單調有界知極限存在後才解 $L$。</td></tr>
+  <tr><td>5. 柯西準則判別收斂／發散</td><td>例題 21, 22</td><td>證發散：找特定配對（如 $m=2n$）使 $|a_m-a_n|\ge c\gt 0$；證收斂：用三角不等式把 $|a_m-a_n|$ 放縮成等比級數尾巴。</td></tr>
+  <tr><td>6. 介值定理與均勻連續</td><td>例題 23–27</td><td>根／不動點：構造差值函數 $g(x)$ 找異號端點套 IVT；證非均勻連續：構造兩數列 $|x_n-y_n|\to 0$ 卻 $|f(x_n)-f(y_n)|\ge \varepsilon_0$。</td></tr>
+</table>
+
+<!-- ===================== 八 ===================== -->
+<h2>八、隨堂練習</h2>
+<ol class="practice">
+  <li>已知 $\displaystyle\lim_{x\to -1}(5x+2)=-3$：(a) 若 $\varepsilon=0.05$，找一個保證過關的 $\delta$；(b) 對一般 $\varepsilon\gt 0$ 用 $\varepsilon$-$\delta$ 定義完整證明。<div class="answer-space"></div></li>
+  <li>用 $\varepsilon$-$\delta$ 定義證明 $\displaystyle\lim_{x\to 3}(x^2-2x)=3$。<div class="answer-space"></div></li>
+  <li>用 $\varepsilon$-$\delta$ 定義證明 $\displaystyle\lim_{x\to 1}\frac{1}{x+2}=\frac{1}{3}$。<div class="answer-space"></div></li>
+  <li>用 Heine 定理證明 $\displaystyle\lim_{x\to 0}\cos\!\left(\frac{1}{x}\right)$ 不存在。<div class="answer-space"></div></li>
+  <li>求集合 $S=\left\{2-\dfrac{3}{n} : n\in\mathbb{N}\right\}$ 的 $\sup S$、$\inf S$，並判斷是否各有最大值與最小值。<div class="answer-space"></div></li>
+  <li>設 $a_1=0$，$a_{n+1}=\dfrac{1}{3}(a_n+4)$。證明 $\{a_n\}$ 單調遞增且有上界 $2$，並求極限。<div class="answer-space"></div></li>
+  <li>用介值定理證明方程式 $\cos x = x$ 在區間 $\left(0,\ \dfrac{\pi}{2}\right)$ 內至少有一個實根。<div class="answer-space"></div></li>
+  <li>證明 $f(x)=\dfrac{1}{x^2+1}$ 在整個實數線 $\mathbb{R}$ 上均勻連續。（提示：證明 $\left|\dfrac{1}{x^2+1}-\dfrac{1}{y^2+1}\right|\le |x-y|$。）<div class="answer-space"></div></li>
+</ol>
+
+<details><summary>看隨堂練習完整詳解</summary><div>
+  <ol>
+    <li>(a) $|(5x+2)-(-3)|=5|x+1|\lt 0.05\implies |x+1|\lt 0.01$，取 $\delta=0.01$。(b) 任給 $\varepsilon\gt 0$，取 $\delta=\dfrac{\varepsilon}{5}$，當 $0\lt |x+1|\lt \delta$ 時 $5|x+1|\lt \varepsilon$。</li>
+    <li>$|(x^2-2x)-3|=|x+1|\,|x-3|$。綁 $\delta\le 1$ 得 $2\lt x\lt 4\implies |x+1|\lt 5$。取 $\delta=\min\!\left(1,\ \dfrac{\varepsilon}{5}\right)$，乘積 $\lt 5\cdot\dfrac{\varepsilon}{5}=\varepsilon$。</li>
+    <li>$\left|\dfrac{1}{x+2}-\dfrac{1}{3}\right|=\dfrac{|x-1|}{3|x+2|}$。取 $\delta=\min(1,\ 6\varepsilon)$：$|x-1|\lt 1\implies 0\lt x\lt 2\implies 3|x+2|\gt 6$，故 $\lt\dfrac{6\varepsilon}{6}=\varepsilon$。</li>
+    <li>取 $x_n=\dfrac{1}{2n\pi}\to 0$ 得 $\cos(1/x_n)=1$；取 $y_n=\dfrac{1}{(2n+1)\pi}\to 0$ 得 $\cos(1/y_n)=-1\ne 1$。由 Heine 定理，極限不存在。</li>
+    <li>前幾項為 $-1,\ \frac{1}{2},\ 1,\ \frac{5}{4},\dots$ 遞增逼近 $2$。故 $\sup S=2$（無最大值，因 $2\notin S$）；$\inf S=\min S=-1$（$n=1$ 取到）。</li>
+    <li>歸納法：$a_1=0\lt 2$，若 $a_k\lt 2$ 則 $a_{k+1}=\frac{1}{3}(a_k+4)\lt 2$。又 $a_{n+1}-a_n=\frac{2}{3}(2-a_n)\gt 0$ 遞增，由定理 3 收斂到 $L$，解 $L=\frac{1}{3}(L+4)$ 得 $L=2$。</li>
+    <li>令 $g(x)=\cos x - x$，在 $\left[0,\frac{\pi}{2}\right]$ 連續。$g(0)=1\gt 0$、$g(\frac{\pi}{2})=-\frac{\pi}{2}\lt 0$，由介值定理必存在 $c\in(0,\frac{\pi}{2})$ 使 $\cos c=c$。</li>
+    <li>$\left|\dfrac{1}{x^2+1}-\dfrac{1}{y^2+1}\right|=\dfrac{|y^2-x^2|}{(x^2+1)(y^2+1)}=\dfrac{|x+y|}{(x^2+1)(y^2+1)}|x-y|$。利用 $|x|\le \frac{x^2+1}{2}$ 與 $|y|\le \frac{y^2+1}{2}$（由 $(|x|-1)^2\ge 0$ 展開即得），得 $\dfrac{|x|+|y|}{(x^2+1)(y^2+1)}\le \dfrac{1}{2(y^2+1)}+\dfrac{1}{2(x^2+1)}\le \dfrac{1}{2}+\dfrac{1}{2}=1$，故取統一的 $\delta=\varepsilon$ 即可！</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 九 ===================== -->
+<h2>九、課後習題</h2>
+
+<h3>基礎題</h3>
+<ol class="practice">
+  <li>用 $\varepsilon$-$\delta$ 定義證明 $\displaystyle\lim_{x\to 2}x^3 = 8$。（提示：$x^3-8=(x-2)(x^2+2x+4)$，再綁 $\delta\le 1$。）</li>
+  <li>用無窮遠極限的 $\varepsilon$-$M$ 定義證明 $\displaystyle\lim_{x\to+\infty}\frac{3x-1}{x+2} = 3$。</li>
+  <li>設 $A,B$ 為非空有上界實數集，且 $A\subseteq B$。證明 $\sup A\le \sup B$。</li>
+  <li>設 $a_1=3$，$a_{n+1}=\dfrac{1}{2}\left(a_n+\dfrac{5}{a_n}\right)$。證明 $\{a_n\}$ 單調遞減且有下界 $\sqrt{5}$，並求極限。</li>
+</ol>
+
+<h3>進階題</h3>
+<ol class="practice" start="5">
+  <li>證明 $\displaystyle\lim_{x\to 0} x^2\cos\!\left(\frac{1}{x}\right) = 0$（用 $\varepsilon$-$\delta$ 定義）。</li>
+  <li>設 $S$ 為非空有界實數集，且對所有 $x\in S$ 乘以常數 $c\lt 0$ 構成集合 $cS=\{cx:x\in S\}$。證明 $\sup(cS) = c\inf S$。</li>
+  <li>證明 $f(x)=\sin(x^2)$ 在 $[0,\infty)$ 上連續但<strong>非均勻連續</strong>。</li>
+  <li>設數列 $\{a_n\}$ 定義為 $a_1=1$，$a_{n+1}=1+\dfrac{1}{1+a_n}$。證明 $\{a_n\}$ 是柯西數列（提示：先證 $|a_{n+2}-a_{n+1}|\le \frac{1}{4}|a_{n+1}-a_n|$，再套例題 22）並求極限！</li>
+</ol>
+
+<h3>挑戰題</h3>
+<ol class="practice" start="9">
+  <li><strong>均勻連續的保柯西性</strong>：證明若 $f:I\to\mathbb{R}$ 均勻連續且 $\{x_n\}\subseteq I$ 為柯西數列，則 $\{f(x_n)\}$ 必為柯西數列（故收斂）；並舉反例說明「僅點連續」時不成立。</li>
+  <li><strong>黎曼函數（Thomae 函數，「爆米花函數」）</strong>：對 $x\in(0,1)$，若 $x=\dfrac{p}{q}$ 為最簡分數（$q\gt 0$）則 $T(x)=\dfrac{1}{q}$，若 $x$ 為無理數則 $T(x)=0$。用 $\varepsilon$-$\delta$ 證明 $T$ 在每個無理數處連續，在每個有理數處不連續。</li>
+  <li>設 $f:\mathbb{R}\to\mathbb{R}$ 為連續的週期函數（存在 $P\gt 0$ 使 $f(x+P)=f(x)$）。證明 $f$ 在整個 $\mathbb{R}$ 上必有界且<strong>均勻連續</strong>。</li>
+  <li>設 $f:[0,1]\to\mathbb{R}$ 連續且 $f(0)=f(1)$。證明必存在 $c\in\left[0,\ \dfrac{1}{2}\right]$ 使 $f\!\left(c+\dfrac{1}{2}\right)=f(c)$（水平弦定理）。</li>
+</ol>
+
+<details><summary>看課後習題解答與提示</summary><div>
+  <ol>
+    <li>$|x^3-8|=|x^2+2x+4|\,|x-2|$。綁 $\delta\le 1$ 得 $1\lt x\lt 3\implies x^2+2x+4\lt 9+6+4=19$。取 $\delta=\min\!\left(1,\ \dfrac{\varepsilon}{19}\right)$ 即證。</li>
+    <li>$\left|\dfrac{3x-1}{x+2}-3\right|=\dfrac{7}{|x+2|}$。任給 $\varepsilon\gt 0$，取 $M=\dfrac{7}{\varepsilon}$；當 $x\gt M$ 時 $x+2\gt x\gt \dfrac{7}{\varepsilon}\implies \dfrac{7}{x+2}\lt \varepsilon$。</li>
+    <li>對所有 $a\in A$，因 $A\subseteq B$ 故 $a\in B\implies a\le \sup B$，故 $\sup B$ 是 $A$ 的上界，得 $\sup A\le \sup B$。</li>
+    <li>由算幾不等式 $a_{n+1}\ge \sqrt{a_n\cdot\frac{5}{a_n}}=\sqrt{5}$（且 $a_1=3\gt \sqrt{5}$）。又 $a_{n+1}-a_n=\dfrac{5-a_n^2}{2a_n}\le 0$ 遞減，故收斂到 $L=\sqrt{5}$。</li>
+    <li>取 $\delta=\min(1,\ \varepsilon)$（或直接 $\delta=\sqrt{\varepsilon}$）：當 $0\lt |x|\lt \sqrt{\varepsilon}$ 時，$|x^2\cos(1/x)|\le x^2\lt \varepsilon$。</li>
+    <li>對所有 $x\in S$，因 $x\ge \inf S$ 且 $c\lt 0$，兩邊乘 $c$ 不等號變向得 $cx\le c\inf S$（上界性）。任給 $\varepsilon\gt 0$，由下確界刻畫存在 $x\in S$ 使 $x\lt \inf S + \dfrac{\varepsilon}{|c|}=\inf S - \dfrac{\varepsilon}{c}$，兩邊乘負數 $c$ 得 $cx\gt c\inf S - \varepsilon$，由命題 1 得證。</li>
+    <li>取 $x_n=\sqrt{2n\pi}$、$y_n=\sqrt{2n\pi+\frac{\pi}{2}}$，有 $|x_n-y_n|=\dfrac{\pi/2}{\sqrt{2n\pi+\pi/2}+\sqrt{2n\pi}}\to 0$，但 $|\sin(x_n^2)-\sin(y_n^2)|=1$，非均勻連續。</li>
+    <li>顯然對所有 $n\ge 1$ 有 $a_n\ge 1$，故 $1+a_n\ge 2$。計算 $|a_{n+2}-a_{n+1}|=\left|\dfrac{1}{1+a_{n+1}}-\dfrac{1}{1+a_n}\right|=\dfrac{|a_{n+1}-a_n|}{(1+a_{n+1})(1+a_n)}\le \dfrac{1}{4}|a_{n+1}-a_n|$。由例題 22 收斂到 $L\ge 1$；解 $L=1+\dfrac{1}{1+L}\implies L^2=2\implies L=\sqrt{2}$！</li>
+    <li>由均勻連續對 $\varepsilon$ 取統一 $\delta$，再由柯西性取 $N$ 使 $m,n\gt N\implies |x_m-x_n|\lt \delta\implies |f(x_m)-f(x_n)|\lt \varepsilon$。反例：$f(x)=\frac{1}{x}$ 在 $(0,1]$ 上，柯西數列 $x_n=\frac{1}{n}$ 映成發散數列 $n$。</li>
+    <li>有理點 $a=\frac{p}{q}$：取無理數列 $r_n\to a$，$T(r_n)=0\ne\frac{1}{q}$，不連續。無理點 $a$：滿足 $\frac{1}{q}\ge\varepsilon$ 的分母 $q\le\frac{1}{\varepsilon}$ 只有有限多個，故 $(0,1)$ 中滿足 $T(x)\ge\varepsilon$ 的點僅有限多個（當 $\varepsilon\gt\frac{1}{2}$ 時甚至為空集合）。若為空集合，取 $\delta=\min(a, 1-a)$ 即可；否則令 $d\gt 0$ 為 $a$ 到這有限個有理點的最短距離，取 $\delta=\min(d, a, 1-a)$ 即可。</li>
+    <li>週期性使值域等於 $[0,P]$ 的值域，由 EVT 有界。在 $[0,2P]$ 上由 Cantor 定理均勻連續得 $\delta_0$，令 $\delta=\min(\delta_0, P)$；對任意 $|x-y|\lt\delta\le P$，平移 $k=\lfloor\min(x,y)/P\rfloor$ 個週期即同時落入 $[0,2P]$ 內。</li>
+    <li>令 $g(x)=f\!\left(x+\dfrac{1}{2}\right)-f(x)$（$x\in\left[0,\frac{1}{2}\right]$），連續。檢查兩端點：$g(0)=f(\frac{1}{2})-f(0)$、$g(\frac{1}{2})=f(1)-f(\frac{1}{2})=f(0)-f(\frac{1}{2})=-g(0)$。若 $g(0)=0$ 取 $c=0$；否則兩端異號，由介值定理存在 $c\in(0,\frac{1}{2})$ 使 $g(c)=0$。</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 十 ===================== -->
+<h2>十、重點整理與下課預告</h2>
+<table>
+  <tr><th>核心概念</th><th>精髓一句話</th><th>在本課五步推理鏈的位置</th></tr>
+  <tr><td>$\varepsilon$-$\delta$ 定義</td><td>先給輸出誤差 $\varepsilon$，再找輸入寬度 $\delta$</td><td>第 1 步：把「越來越接近」精確量化</td></tr>
+  <tr><td>Heine 歸結定理</td><td>函數極限 $\iff$ 所有趨近數列的極限相同</td><td>第 2 步：反證函數極限不存在的必殺技</td></tr>
+  <tr><td>實數完備性公理</td><td>非空有上界實數集必有 $\sup S\in\mathbb{R}$</td><td>第 3 步：確保數線「沒有洞」的底層地基</td></tr>
+  <tr><td>單調有界 / BW / 柯西</td><td>連 $L$ 都不知道，照樣能判別收斂或發散</td><td>第 4 步：完備性公理的數列戰力回報</td></tr>
+  <tr><td>IVT / EVT / Cantor</td><td>閉區間連續 $\implies$ 不穿牆、有最值、統一 $\delta$</td><td>第 5 步：回饋連續函數並首尾呼應 $\varepsilon$-$\delta$</td></tr>
+</table>
+
+<div class="box ext">
+  <span class="label">🚀 後續延伸預告：中值定理體系、隱微分與牛頓法</span>
+  <p>有了本課剛證完的<strong>極值定理（EVT）</strong>作為地基，下一課我們就能親手證明整個微分學的靈魂三兄弟——<strong>Rolle 定理、Lagrange 中值定理與 Cauchy 中值定理</strong>（你會發現高三學的遞增遞減判別法與羅必達法則，底層全靠這三兄弟撐腰！），同時進入大學必學的<strong>隱函數微分</strong>、<strong>相關變率</strong>與計算機解方程式的神器<strong>牛頓法</strong>。</p>
+</div>
+
+<footer class="lesson">
+  <a href="../senior_grade3/lesson_11_積分的應用.html">&larr; 複習：高三第 11 課 積分的應用</a>
+  <a href="../index.html">回講義首頁</a>
+  <a href="index.html">大學微積分目錄</a>
+</footer>
+
+</div>
+</body>
+</html>
