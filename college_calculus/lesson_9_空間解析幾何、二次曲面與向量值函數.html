@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大學微積分｜第 9 課 空間解析幾何、二次曲面與向量值函數</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">大學微積分</a> › 第 9 課</nav>
+
+<header class="lesson">
+  <div class="tag">大學微積分・第 9 課</div>
+  <h1>空間解析幾何、二次曲面與向量值函數</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>以向量代數完整銜接三維空間幾何，嚴格證明<strong>外積雙重積恆等式（BAC–CAB 公式）</strong>、<strong>Lagrange 恆等式</strong>與<strong>純量三重積（混合積）</strong>的平行六面體體積及共面判定。</li>
+    <li>透過向量正射影與外積，統一推導三維空間中<strong>點到平面</strong>、<strong>點到直線</strong>與<strong>兩歪斜線距離</strong>公式，並能求出兩歪斜線公垂線段的精確端點。</li>
+    <li>掌握<strong>柱面</strong>與<strong>六大標準二次曲面</strong>（橢球面、單葉雙曲面、雙葉雙曲面、橢圓錐面、橢圓拋物面、雙曲拋物面（馬鞍面）），能以<strong>配方法</strong>化為標準式並用<strong>截痕法（trace method）</strong>辨識其幾何外型。</li>
+    <li>建立<strong>向量值函數 $\mathbf{r}(t)$</strong> 的極限、連續、導向量與積分運算法則，嚴格證明內積／外積乘法微分法則及「定長向量與其導數正交」定理。</li>
+    <li>嚴格證明 $C^1$ 平滑空間曲線的<strong>弧長公式</strong> $L=\int_a^b |\mathbf{r}'(t)|\,dt$，掌握<strong>弧長參數化</strong>與單位切向量 $\mathbf{T}$。</li>
+    <li>完整建構 <strong>Frenet–Serret 活動標架 $(\mathbf{T},\mathbf{N},\mathbf{B})$</strong>，嚴格證明一般參數下的<strong>曲率公式 $\kappa=\dfrac{|\mathbf{r}'\times\mathbf{r}''|}{|\mathbf{r}'|^3}$</strong>、<strong>撓率公式 $\tau=\dfrac{(\mathbf{r}'\times\mathbf{r}'')\cdot\mathbf{r}'''}{|\mathbf{r}'\times\mathbf{r}''|^2}$</strong>、<strong>Frenet–Serret 公式</strong>與加速度的<strong>切向／法向分解 $\mathbf{a}=a_T\mathbf{T}+a_N\mathbf{N}$</strong>。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識與銜接地圖</span>
+  <p>本課正式開啟多變數與空間微積分的篇章，將單變數微積分從一維實數線與二維平面推進到三維歐氏空間 $\mathbb{R}^3$。若需複習前置概念，可對照下列先修單元：</p>
+  <ul>
+    <li><strong>均勻連續性與中值定理</strong>（<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課〈實數完備性與極限嚴格理論〉</a>、<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">本冊第 2 課〈中值定理體系、隱微分與牛頓法〉</a>）：閉區間連續函數均勻連續性與 Lagrange 中值定理（用於證明空間弧長公式）。</li>
+    <li><strong>黎曼積分與平面參數曲線</strong>（<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課〈黎曼積分嚴格理論與系統積分技巧〉</a>、<a href="lesson_6_參數方程式與極坐標微積分.html">本冊第 6 課〈參數方程式與極坐標微積分〉</a>）：微積分基本定理、變數代換、平面曲線弧長與定向思維。</li>
+    <li><strong>高中空間向量與解析幾何基礎</strong>（<a href="../senior_grade2/lesson_8_向量的內積.html">高二第 8 課〈向量的內積〉</a>、<a href="../senior_grade2/lesson_9_空間概念.html">高二第 9 課〈空間概念〉</a>、<a href="../senior_grade2/lesson_10_空間向量.html">高二第 10 課〈空間向量〉</a>、<a href="../senior_grade2/lesson_11_空間中的平面與直線.html">高二第 11 課〈空間中的平面與直線〉</a>、<a href="../senior_grade2/lesson_12_行列式與克拉瑪公式.html">高二第 12 課〈行列式與克拉瑪公式〉</a>）：內積、外積行列式計算、空間直線與平面方程式、三階行列式性質。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 全課故事線：搭建三維舞台，再讓微積分在空間中起舞</span>
+  <p>要在三維空間裡做微積分，我們必須先認識舞台本身，再研究在舞台上運動的軌跡：</p>
+  <ol>
+    <li><strong>空間幾何的向量語言（第一至三節）</strong>：先用外積雙重積與純量三重積補齊三維向量代數，再以向量投影統一三種空間距離公式，最後用「截痕法」系統辨識柱面與六大二次曲面——這些曲面正是後續多變數函數圖形與等位面的基本原型。</li>
+    <li><strong>空間曲線的微積分（第四、五節）</strong>：把單一實數參數 $t$ 映到三維位置向量 $\mathbf{r}(t)=\langle f(t),g(t),h(t)\rangle$，將極限、導數與積分逐分量推廣到 $\mathbb{R}^3$，並引入不依賴快慢的幾何固有參數——<strong>弧長 $s$</strong>。</li>
+    <li><strong>曲線的內在幾何與運動學（第六節）</strong>：一條空間曲線到底「彎得多急（曲率 $\kappa$）」以及「扭出平面的程度有多大（撓率 $\tau$）」？我們建立隨動正交標架 $(\mathbf{T},\mathbf{N},\mathbf{B})$ 與 Frenet–Serret 公式，並將物理加速度精準分解為改變速率的切向分量 $a_T$ 與改變方向的法向分量 $a_N$。</li>
+  </ol>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、$\mathbb{R}^3$ 空間向量、外積與混合積</h2>
+
+<h3>1.1 內積、外積與右手定則快速銜接</h3>
+<p>在<a href="../senior_grade2/lesson_10_空間向量.html">高二第 10 課〈空間向量〉</a>中，我們已建立三維直角坐標系中的向量表示法。為與點坐標 $(x,y,z)$ 區分，大學微積分常以角括號 $\mathbf{a}=\langle a_1,a_2,a_3\rangle = a_1\mathbf{i}+a_2\mathbf{j}+a_3\mathbf{k}$ 表示空間向量，其中 $\mathbf{i}=\langle 1,0,0\rangle$、$\mathbf{j}=\langle 0,1,0\rangle$、$\mathbf{k}=\langle 0,0,1\rangle$ 為標準單位基底向量。</p>
+<p>對任意兩空間向量 $\mathbf{a}=\langle a_1,a_2,a_3\rangle$ 與 $\mathbf{b}=\langle b_1,b_2,b_3\rangle$，回顧兩種核心乘法：</p>
+<ul>
+  <li><strong>內積（dot product）</strong>：$\mathbf{a}\cdot\mathbf{b} = a_1b_1+a_2b_2+a_3b_3 = |\mathbf{a}||\mathbf{b}|\cos\theta$（其中 $\theta\in[0,\pi]$ 為兩非零向量之夾角），輸出為純量。</li>
+  <li><strong>外積（cross product）</strong>：
+  $$\mathbf{a}\times\mathbf{b} = \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\ a_1&a_2&a_3\\ b_1&b_2&b_3\end{vmatrix} = \langle a_2b_3-a_3b_2,\ a_3b_1-a_1b_3,\ a_1b_2-a_2b_1\rangle,$$
+  輸出為向量，其方向同時垂直於 $\mathbf{a}$ 與 $\mathbf{b}$ 並符合<strong>右手定則</strong>（右手四指由 $\mathbf{a}$ 彎向 $\mathbf{b}$，拇指所指即為 $\mathbf{a}\times\mathbf{b}$ 方向），長度滿足 $|\mathbf{a}\times\mathbf{b}|=|\mathbf{a}||\mathbf{b}|\sin\theta$，等於兩向量所張平行四邊形的面積。外積滿足反交換律 $\mathbf{a}\times\mathbf{b}=-(\mathbf{b}\times\mathbf{a})$ 與對加法的分配律，但<strong>不滿足結合律</strong>（見下方定理 1）。</li>
+</ul>
+
+<svg viewBox="0 0 500 300" width="500" height="300" role="img" aria-label="外積右手定則與平行六面體體積示意圖">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2f5d8a"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#b84233"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2e7d5b"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#6b469c"/>
+    </marker>
+  </defs>
+  <!-- 背景底面平行四邊形 (O, A, A+B, B) -->
+  <!-- O=(150,240), A=(320,240), B=(225,180), A+B=(395,180) -->
+  <!-- C=(195,105), A+C=(365,105), B+C=(270,45), A+B+C=(440,45) -->
+  <!-- 背面隱線 -->
+  <line x1="225" y1="180" x2="270" y2="45" stroke="#9aa5b1" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <line x1="225" y1="180" x2="395" y2="180" stroke="#9aa5b1" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <!-- 底面填色 -->
+  <polygon points="150,240 320,240 395,180 225,180" fill="#eaf2fb" fill-opacity="0.7" stroke="#2f5d8a" stroke-width="1.2"/>
+  <!-- 側面與頂面半透明 -->
+  <polygon points="150,240 320,240 365,105 195,105" fill="#eef7f4" fill-opacity="0.45" stroke="#64748b" stroke-width="1.2"/>
+  <polygon points="320,240 395,180 440,45 365,105" fill="#f3eefb" fill-opacity="0.45" stroke="#64748b" stroke-width="1.2"/>
+  <polygon points="195,105 365,105 440,45 270,45" fill="#fcf8e6" fill-opacity="0.55" stroke="#64748b" stroke-width="1.2"/>
+  <!-- 高度投影虛線 -->
+  <line x1="195" y1="105" x2="150" y2="105" stroke="#6b469c" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <rect x="150" y="105" width="10" height="10" fill="none" stroke="#6b469c" stroke-width="1.2"/>
+  <!-- 向量 a, b, c, a x b -->
+  <line x1="150" y1="240" x2="320" y2="240" stroke="#2f5d8a" stroke-width="2.8" marker-end="url(#arr-blue)"/>
+  <line x1="150" y1="240" x2="225" y2="180" stroke="#2f5d8a" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+  <line x1="150" y1="240" x2="195" y2="105" stroke="#2e7d5b" stroke-width="2.8" marker-end="url(#arr-green)"/>
+  <line x1="150" y1="240" x2="150" y2="55" stroke="#b84233" stroke-width="2.8" marker-end="url(#arr-red)"/>
+  <!-- 夾角弧線 phi (c 與 a x b) -->
+  <path d="M150,175 A65,65 0 0,1 171,178" fill="none" stroke="#6b469c" stroke-width="1.8"/>
+  <!-- 夾角弧線 theta (a 與 b) -->
+  <path d="M198,240 A48,48 0 0,0 186,211" fill="none" stroke="#2f5d8a" stroke-width="1.6"/>
+  <!-- 原點 -->
+  <circle cx="150" cy="240" r="3.5" fill="#1f2933"/>
+  <!-- 標籤（加白框或白色描邊避免壓線） -->
+  <text x="136" y="256" font-size="14" font-weight="700" fill="#1f2933" paint-order="stroke" stroke="#fff" stroke-width="4">O</text>
+  <text x="242" y="264" font-size="15" font-weight="700" fill="#2f5d8a" paint-order="stroke" stroke="#fff" stroke-width="4">a</text>
+  <text x="234" y="198" font-size="15" font-weight="700" fill="#2f5d8a" paint-order="stroke" stroke="#fff" stroke-width="4">b</text>
+  <text x="196" y="229" font-size="14" fill="#2f5d8a" paint-order="stroke" stroke="#fff" stroke-width="4">θ</text>
+  <text x="188" y="156" font-size="15" font-weight="700" fill="#2e7d5b" paint-order="stroke" stroke="#fff" stroke-width="4">c</text>
+  <text x="160" y="168" font-size="14" fill="#6b469c" paint-order="stroke" stroke="#fff" stroke-width="4">φ</text>
+  <text x="88" y="60" font-size="15" font-weight="700" fill="#b84233" paint-order="stroke" stroke="#fff" stroke-width="4">a × b</text>
+  <text x="140" y="138" text-anchor="end" font-size="13" fill="#6b469c" paint-order="stroke" stroke="#fff" stroke-width="4">高 h =</text>
+  <text x="140" y="155" text-anchor="end" font-size="13" fill="#6b469c" paint-order="stroke" stroke="#fff" stroke-width="4">|c| |cos φ|</text>
+  <rect x="260" y="205" width="122" height="22" rx="4" fill="#fff" fill-opacity="0.9"/>
+  <text x="266" y="220" font-size="13" fill="#2f5d8a">底面積 = |a × b|</text>
+  <rect x="12" y="268" width="476" height="24" rx="4" fill="#fcf8e6" stroke="#e4e1d8"/>
+  <text x="250" y="285" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2933">體積 V = 底面積 × 高 = |a × b| · |c| |cos φ| = |(a × b) · c|</text>
+</svg>
+
+<h3>1.2 外積雙重積恆等式與純量三重積</h3>
+<p>在力學、電磁學與空間曲線微分幾何中，常會遇到三個向量的複合乘積。以下兩條核心恆等式將反覆用於後續的曲率與撓率推導。</p>
+
+<div class="box thm">
+  <span class="label">定理 1　外積雙重積恆等式（BAC–CAB 公式）與 Lagrange 恆等式</span>
+  <p>對任意三空間向量 $\mathbf{a},\mathbf{b},\mathbf{c}\in\mathbb{R}^3$，恆有以下兩式成立：</p>
+  <ol>
+    <li><strong>向量三重積（BAC–CAB 公式）</strong>：
+    $$\mathbf{a}\times(\mathbf{b}\times\mathbf{c}) = (\mathbf{a}\cdot\mathbf{c})\mathbf{b} - (\mathbf{a}\cdot\mathbf{b})\mathbf{c}.$$</li>
+    <li><strong>Lagrange 恆等式</strong>：
+    $$|\mathbf{a}\times\mathbf{b}|^2 = |\mathbf{a}|^2|\mathbf{b}|^2 - (\mathbf{a}\cdot\mathbf{b})^2.$$</li>
+  </ol>
+  <p><strong>證明：</strong></p>
+  <p><strong>(1)</strong> 設 $\mathbf{a}=\langle a_1,a_2,a_3\rangle$、$\mathbf{b}=\langle b_1,b_2,b_3\rangle$、$\mathbf{c}=\langle c_1,c_2,c_3\rangle$。先計算 $\mathbf{b}\times\mathbf{c} = \langle b_2c_3-b_3c_2,\ b_3c_1-b_1c_3,\ b_1c_2-b_2c_1\rangle$，則左式 $\mathbf{a}\times(\mathbf{b}\times\mathbf{c})$ 的第一分量為：</p>
+  $$\begin{aligned}
+  \bigl[\mathbf{a}\times(\mathbf{b}\times\mathbf{c})\bigr]_1
+  &= a_2(b_1c_2-b_2c_1) - a_3(b_3c_1-b_1c_3) \\
+  &= (a_2c_2 + a_3c_3)b_1 - (a_2b_2 + a_3b_3)c_1.
+  \end{aligned}$$
+  <p>在此式同時加上並減去 $a_1b_1c_1$，立即得到：</p>
+  $$\begin{aligned}
+  \bigl[\mathbf{a}\times(\mathbf{b}\times\mathbf{c})\bigr]_1
+  &= (a_1c_1 + a_2c_2 + a_3c_3)b_1 - (a_1b_1 + a_2b_2 + a_3b_3)c_1 \\
+  &= (\mathbf{a}\cdot\mathbf{c})b_1 - (\mathbf{a}\cdot\mathbf{b})c_1.
+  \end{aligned}$$
+  <p>同理逐項展開第二與第三分量：</p>
+  $$\begin{aligned}
+  \bigl[\mathbf{a}\times(\mathbf{b}\times\mathbf{c})\bigr]_2
+  &= a_3(b_2c_3-b_3c_2) - a_1(b_1c_2-b_2c_1) + (a_2b_2c_2 - a_2b_2c_2) \\
+  &= (a_1c_1+a_2c_2+a_3c_3)b_2 - (a_1b_1+a_2b_2+a_3b_3)c_2 = (\mathbf{a}\cdot\mathbf{c})b_2 - (\mathbf{a}\cdot\mathbf{b})c_2, \\
+  \bigl[\mathbf{a}\times(\mathbf{b}\times\mathbf{c})\bigr]_3
+  &= a_1(b_3c_1-b_1c_3) - a_2(b_2c_3-b_3c_2) + (a_3b_3c_3 - a_3b_3c_3) \\
+  &= (a_1c_1+a_2c_2+a_3c_3)b_3 - (a_1b_1+a_2b_2+a_3b_3)c_3 = (\mathbf{a}\cdot\mathbf{c})b_3 - (\mathbf{a}\cdot\mathbf{b})c_3.
+  \end{aligned}$$
+  <p>三個分量完全一致，故 $\mathbf{a}\times(\mathbf{b}\times\mathbf{c}) = (\mathbf{a}\cdot\mathbf{c})\mathbf{b} - (\mathbf{a}\cdot\mathbf{b})\mathbf{c}$。</p>
+  <p><strong>(2)</strong> 若 $\mathbf{a}=\mathbf{0}$ 或 $\mathbf{b}=\mathbf{0}$，兩邊顯然同為 $0$。若皆為非零向量且夾角為 $\theta\in[0,\pi]$，由 $|\mathbf{a}\times\mathbf{b}|=|\mathbf{a}||\mathbf{b}|\sin\theta$ 與 $\mathbf{a}\cdot\mathbf{b}=|\mathbf{a}||\mathbf{b}|\cos\theta$ 得：</p>
+  $$|\mathbf{a}\times\mathbf{b}|^2 = |\mathbf{a}|^2|\mathbf{b}|^2\sin^2\theta = |\mathbf{a}|^2|\mathbf{b}|^2(1-\cos^2\theta) = |\mathbf{a}|^2|\mathbf{b}|^2 - (\mathbf{a}\cdot\mathbf{b})^2. \qquad\blacksquare$$
+</div>
+
+<p>由定理 1(1) 立即可見外積一般不具結合律：例如 $\mathbf{i}\times(\mathbf{i}\times\mathbf{j}) = \mathbf{i}\times\mathbf{k} = -\mathbf{j}$，但 $(\mathbf{i}\times\mathbf{i})\times\mathbf{j} = \mathbf{0}\times\mathbf{j} = \mathbf{0}$。同時，將 BAC–CAB 公式用於循環置換三項並相加，還能直接得到李代數中的 <strong>Jacobi 恆等式</strong>：$\mathbf{a}\times(\mathbf{b}\times\mathbf{c}) + \mathbf{b}\times(\mathbf{c}\times\mathbf{a}) + \mathbf{c}\times(\mathbf{a}\times\mathbf{b}) = \mathbf{0}$。</p>
+
+<div class="box thm">
+  <span class="label">定理 2　純量三重積（混合積）之幾何意義與共面判定</span>
+  <p>對任意三空間向量 $\mathbf{a},\mathbf{b},\mathbf{c}\in\mathbb{R}^3$，定義其<strong>純量三重積（scalar triple product）</strong>為 $(\mathbf{a}\times\mathbf{b})\cdot\mathbf{c}$，則：</p>
+  <ol>
+    <li><strong>行列式表示與循環不變性</strong>：
+    $$(\mathbf{a}\times\mathbf{b})\cdot\mathbf{c} = \begin{vmatrix}a_1&a_2&a_3\\ b_1&b_2&b_3\\ c_1&c_2&c_3\end{vmatrix} = (\mathbf{b}\times\mathbf{c})\cdot\mathbf{a} = (\mathbf{c}\times\mathbf{a})\cdot\mathbf{b} = \mathbf{a}\cdot(\mathbf{b}\times\mathbf{c}).$$</li>
+    <li><strong>體積意義</strong>：由 $\mathbf{a},\mathbf{b},\mathbf{c}$ 為三條相鄰邊所張成的<strong>平行六面體體積</strong>為 $V = |(\mathbf{a}\times\mathbf{b})\cdot\mathbf{c}|$，對應的<strong>四面體體積</strong>為 $V_{\text{四面體}}=\dfrac{1}{6}|(\mathbf{a}\times\mathbf{b})\cdot\mathbf{c}|$。</li>
+    <li><strong>共面充要條件</strong>：$\mathbf{a},\mathbf{b},\mathbf{c}$ 共面（線性相依），若且唯若 $(\mathbf{a}\times\mathbf{b})\cdot\mathbf{c}=0$。</li>
+  </ol>
+  <p><strong>證明：</strong></p>
+  <p><strong>(1)</strong> 將 $\mathbf{a}\times\mathbf{b}$ 的分量直接與 $\mathbf{c}=\langle c_1,c_2,c_3\rangle$ 作內積：</p>
+  $$(\mathbf{a}\times\mathbf{b})\cdot\mathbf{c} = c_1(a_2b_3-a_3b_2) - c_2(a_1b_3-a_3b_1) + c_3(a_1b_2-a_2b_1),$$
+  <p>這正是三階行列式 $\det[\mathbf{a};\mathbf{b};\mathbf{c}]$ 依第三列展開的結果（見<a href="../senior_grade2/lesson_12_行列式與克拉瑪公式.html">高二第 12 課〈行列式與克拉瑪公式〉</a>）。將三階行列式的列作兩次對調（偶置換）不改變行列式值，因此 $(\mathbf{a}\times\mathbf{b})\cdot\mathbf{c} = (\mathbf{b}\times\mathbf{c})\cdot\mathbf{a} = (\mathbf{c}\times\mathbf{a})\cdot\mathbf{b}$；又內積滿足交換律，故 $(\mathbf{b}\times\mathbf{c})\cdot\mathbf{a}=\mathbf{a}\cdot(\mathbf{b}\times\mathbf{c})$。</p>
+  <p><strong>(2)</strong> 若 $\mathbf{a}\times\mathbf{b}=\mathbf{0}$，則 $\mathbf{a},\mathbf{b}$ 平行（共線），所張平行六面體退化，體積為 $0$，而 $|(\mathbf{a}\times\mathbf{b})\cdot\mathbf{c}|=0$ 成立。若 $\mathbf{a}\times\mathbf{b}\ne\mathbf{0}$，則以 $\mathbf{a},\mathbf{b}$ 為底之平行四邊形面積為 $A=|\mathbf{a}\times\mathbf{b}|$，且法向量 $\mathbf{a}\times\mathbf{b}$ 垂直於底面。設 $\mathbf{c}$ 與 $\mathbf{a}\times\mathbf{b}$ 的夾角為 $\varphi\in[0,\pi]$，則平行六面體的高為 $h = |\mathbf{c}||\cos\varphi|$，故體積為</p>
+  $$V = A\cdot h = |\mathbf{a}\times\mathbf{b}|\,|\mathbf{c}|\,|\cos\varphi| = |(\mathbf{a}\times\mathbf{b})\cdot\mathbf{c}|.$$
+  <p>四面體底面三角形面積為底面平行四邊形的 $\frac{1}{2}$，錐體體積為 $\frac{1}{3}\times\text{底面積}\times\text{高}$，故 $V_{\text{四面體}}=\frac{1}{3}\cdot\frac{1}{2}V=\frac{1}{6}|(\mathbf{a}\times\mathbf{b})\cdot\mathbf{c}|$。</p>
+  <p><strong>(3)</strong> 三向量共面若且唯若所張平行六面體體積為 $0$（退化至同一平面或直線或原點），由 (2) 立得此條件等價於 $(\mathbf{a}\times\mathbf{b})\cdot\mathbf{c}=0$。 $\blacksquare$</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1　純量三重積體積與外積雙重積計算</span>
+  <p>設空間三向量為 $\mathbf{a}=\langle 1,2,-1\rangle$、$\mathbf{b}=\langle 2,0,3\rangle$、$\mathbf{c}=\langle -1,1,2\rangle$。</p>
+  <ol>
+    <li>求純量三重積 $(\mathbf{a}\times\mathbf{b})\cdot\mathbf{c}$，以及這三個向量所張成的平行六面體體積與四面體體積。</li>
+    <li>分別以直接計算與 BAC–CAB 公式求 $\mathbf{a}\times(\mathbf{b}\times\mathbf{c})$，驗證兩者一致。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 先求 $\mathbf{a}\times\mathbf{b}$：</p>
+    $$\mathbf{a}\times\mathbf{b} = \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\ 1&2&-1\\ 2&0&3\end{vmatrix} = \langle 2(3)-(-1)(0),\ (-1)(2)-1(3),\ 1(0)-2(2)\rangle = \langle 6,-5,-4\rangle.$$
+    <p>與 $\mathbf{c}=\langle -1,1,2\rangle$ 作內積：</p>
+    $$(\mathbf{a}\times\mathbf{b})\cdot\mathbf{c} = 6(-1) + (-5)(1) + (-4)(2) = -6 - 5 - 8 = -19.$$
+    <p>因此平行六面體體積為 $V = |-19| = 19$，四面體體積為 $V_{\text{四面體}} = \dfrac{19}{6}$。</p>
+    <p><strong>(2) 直接計算：</strong>先算 $\mathbf{b}\times\mathbf{c} = \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\ 2&0&3\\ -1&1&2\end{vmatrix} = \langle -3,-7,2\rangle$，再算：</p>
+    $$\mathbf{a}\times(\mathbf{b}\times\mathbf{c}) = \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\ 1&2&-1\\ -3&-7&2\end{vmatrix} = \langle 4-7,\ 3-2,\ -7-(-6)\rangle = \langle -3,1,-1\rangle.$$
+    <p><strong>BAC–CAB 公式：</strong>算出 $\mathbf{a}\cdot\mathbf{c} = 1(-1)+2(1)+(-1)(2) = -1$ 與 $\mathbf{a}\cdot\mathbf{b} = 1(2)+2(0)+(-1)(3) = -1$，代入定理 1(1)：</p>
+    $$\mathbf{a}\times(\mathbf{b}\times\mathbf{c}) = (-1)\langle 2,0,3\rangle - (-1)\langle -1,1,2\rangle = \langle -2,0,-3\rangle + \langle -1,1,2\rangle = \langle -3,1,-1\rangle.$$
+    <p>兩法結果完全一致，且 BAC–CAB 公式省去兩次三階行列式展開。</p>
+  </div></details>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、空間直線、平面與距離公式</h2>
+
+<h3>2.1 空間直線與平面的向量表示</h3>
+<p>銜接<a href="../senior_grade2/lesson_11_空間中的平面與直線.html">高二第 11 課〈空間中的平面與直線〉</a>，在三維空間中，直線由「一點 $P_0(x_0,y_0,z_0)$ 與非零方向向量 $\mathbf{v}=\langle a,b,c\rangle$」唯一決定，平面由「一點 $P_0(x_0,y_0,z_0)$ 與非零法向量 $\mathbf{n}=\langle A,B,C\rangle$」唯一決定：</p>
+<ul>
+  <li><strong>空間直線</strong>：向量式 $\mathbf{r}(t) = \mathbf{r}_0 + t\mathbf{v}$（$t\in\mathbb{R}$）；參數式 $x=x_0+at,\ y=y_0+bt,\ z=z_0+ct$；當 $a,b,c$ 皆非零時可寫成對稱式 $\dfrac{x-x_0}{a}=\dfrac{y-y_0}{b}=\dfrac{z-z_0}{c}$。</li>
+  <li><strong>空間平面</strong>：法向量式 $\mathbf{n}\cdot(\mathbf{r}-\mathbf{r}_0)=0$，展開即為一般式 $Ax+By+Cz=D$（其中 $D=Ax_0+By_0+Cz_0$）。</li>
+</ul>
+
+<h3>2.2 三大空間距離的統一向量推導</h3>
+<p>空間中三種最核心的距離——點到平面、點到直線、兩歪斜線——表面上公式不同，本質上全都來自「<strong>將兩點連線向量投影到法線方向</strong>」或「<strong>利用外積計算平行四邊形的高</strong>」。</p>
+
+<div class="box thm">
+  <span class="label">定理 3　三維空間距離之統一向量公式</span>
+  <ol>
+    <li><strong>點到平面距離</strong>：點 $Q(x_1,y_1,z_1)$ 到平面 $E: Ax+By+Cz=D$（法向量 $\mathbf{n}=\langle A,B,C\rangle\ne\mathbf{0}$，任取其上一點 $P_0$）的距離為
+    $$d(Q,E) = \frac{|\overrightarrow{P_0Q}\cdot\mathbf{n}|}{|\mathbf{n}|} = \frac{|Ax_1+By_1+Cz_1-D|}{\sqrt{A^2+B^2+C^2}}.$$</li>
+    <li><strong>點到直線距離</strong>：點 $Q$ 到過點 $P_0$ 且方向向量為 $\mathbf{v}\ne\mathbf{0}$ 的直線 $L$ 之距離為
+    $$d(Q,L) = \frac{|\overrightarrow{P_0Q}\times\mathbf{v}|}{|\mathbf{v}|}.$$</li>
+    <li><strong>兩歪斜線距離</strong>：設兩歪斜線 $L_1:\mathbf{r}_1(t)=P_1+t\mathbf{v}_1$ 與 $L_2:\mathbf{r}_2(s)=P_2+s\mathbf{v}_2$（因兩線不平行，故公垂向量 $\mathbf{n}=\mathbf{v}_1\times\mathbf{v}_2\ne\mathbf{0}$），則兩線間的最短距離為
+    $$d(L_1,L_2) = \frac{|\overrightarrow{P_1P_2}\cdot(\mathbf{v}_1\times\mathbf{v}_2)|}{|\mathbf{v}_1\times\mathbf{v}_2|}.$$</li>
+  </ol>
+  <p><strong>證明：</strong></p>
+  <p><strong>(1)</strong> 設 $H$ 為 $Q$ 在平面 $E$ 上的正射影點，則 $\overrightarrow{HQ}$ 平行於法向量 $\mathbf{n}$，且 $\overrightarrow{P_0H}\cdot\mathbf{n}=0$。因為 $\overrightarrow{P_0Q}=\overrightarrow{P_0H}+\overrightarrow{HQ}$，兩邊與單位法向量 $\dfrac{\mathbf{n}}{|\mathbf{n}|}$ 作內積並取絕對值，得</p>
+  $$d(Q,E) = |\overrightarrow{HQ}| = \left|\overrightarrow{HQ}\cdot\frac{\mathbf{n}}{|\mathbf{n}|}\right| = \frac{|\overrightarrow{P_0Q}\cdot\mathbf{n}|}{|\mathbf{n}|} = \frac{|A(x_1-x_0)+B(y_1-y_0)+C(z_1-z_0)|}{\sqrt{A^2+B^2+C^2}} = \frac{|Ax_1+By_1+Cz_1-D|}{\sqrt{A^2+B^2+C^2}}.$$
+  <p><strong>(2)</strong> 設 $\theta\in[0,\pi]$ 為 $\overrightarrow{P_0Q}$ 與 $\mathbf{v}$ 的夾角。若 $\overrightarrow{P_0Q}=\mathbf{0}$，則 $Q=P_0\in L$，距離為 $0$，右式亦為 $0$。否則 $Q$ 到直線 $L$ 的垂直距離即直角三角形的對邊長 $d = |\overrightarrow{P_0Q}|\sin\theta$。將分子分母同乘 $|\mathbf{v}|\gt 0$：</p>
+  $$d(Q,L) = \frac{|\overrightarrow{P_0Q}||\mathbf{v}|\sin\theta}{|\mathbf{v}|} = \frac{|\overrightarrow{P_0Q}\times\mathbf{v}|}{|\mathbf{v}|}.$$
+  <p><strong>(3)</strong> 因 $L_1,L_2$ 為歪斜線，兩方向向量 $\mathbf{v}_1,\mathbf{v}_2$ 不平行，故 $\mathbf{n}=\mathbf{v}_1\times\mathbf{v}_2\ne\mathbf{0}$。構造過 $P_1$ 且法向量為 $\mathbf{n}$ 的平面 $E_1$，以及過 $P_2$ 且法向量為 $\mathbf{n}$ 的平面 $E_2$。由於 $\mathbf{v}_1\cdot\mathbf{n}=0$ 且 $\mathbf{v}_2\cdot\mathbf{n}=0$，知 $L_1\subset E_1$、$L_2\subset E_2$，且 $E_1\parallel E_2$。於是任取 $A\in L_1,\ B\in L_2$，皆有 $|AB|\ge d(E_1,E_2)$；另一方面，線性聯立方程組 $\overrightarrow{AB}\cdot\mathbf{v}_1=0$ 與 $\overrightarrow{AB}\cdot\mathbf{v}_2=0$（即 $(P_2+s\mathbf{v}_2-P_1-t\mathbf{v}_1)\cdot\mathbf{v}_i=0,\ i=1,2$）的係數矩陣行列式的絕對值為 $|\mathbf{v}_1|^2|\mathbf{v}_2|^2-(\mathbf{v}_1\cdot\mathbf{v}_2)^2=|\mathbf{v}_1\times\mathbf{v}_2|^2\gt 0$（由定理 1(2)），故必有唯一解 $(t^*,s^*)$ 給出公垂線段 $A^*B^*$，其長度恰好等於兩平行平面間距 $d(E_1,E_2)$。最後由 (1) 算點 $P_2$ 到平面 $E_1$ 的距離即得</p>
+  $$d(L_1,L_2) = d(P_2,E_1) = \frac{|\overrightarrow{P_1P_2}\cdot\mathbf{n}|}{|\mathbf{n}|} = \frac{|\overrightarrow{P_1P_2}\cdot(\mathbf{v}_1\times\mathbf{v}_2)|}{|\mathbf{v}_1\times\mathbf{v}_2|}. \qquad\blacksquare$$
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2　點到直線距離與兩歪斜線之公垂線段</span>
+  <ol>
+    <li>求點 $Q(3,-1,4)$ 到直線 $L:\ \mathbf{r}(t)=\langle 1+2t,\ 2-t,\ 2t\rangle$ 的距離。</li>
+    <li>給定兩直線 $L_1:\ \mathbf{r}_1(t)=\langle 1+t,\ t,\ 2\rangle$ 與 $L_2:\ \mathbf{r}_2(s)=\langle 0,\ 1+s,\ -2+s\rangle$。驗證兩線為歪斜線、求其距離，並找出兩線上距離最近的公垂線段端點 $A\in L_1$ 與 $B\in L_2$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 取 $L$ 上一點 $P_0(1,2,0)$，方向向量 $\mathbf{v}=\langle 2,-1,2\rangle$（長度 $|\mathbf{v}|=\sqrt{4+1+4}=3$）。計算 $\overrightarrow{P_0Q}=\langle 3-1,\ -1-2,\ 4-0\rangle=\langle 2,-3,4\rangle$，並求外積：</p>
+    $$\overrightarrow{P_0Q}\times\mathbf{v} = \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\ 2&-3&4\\ 2&-1&2\end{vmatrix} = \langle -6-(-4),\ 8-4,\ -2-(-6)\rangle = \langle -2,4,4\rangle.$$
+    <p>由定理 3(2) 得距離：</p>
+    $$d(Q,L) = \frac{|\langle -2,4,4\rangle|}{3} = \frac{\sqrt{4+16+16}}{3} = \frac{6}{3} = 2.$$
+    <p><strong>(2)</strong> 讀出 $P_1(1,0,2)$、$\mathbf{v}_1=\langle 1,1,0\rangle$ 與 $P_2(0,1,-2)$、$\mathbf{v}_2=\langle 0,1,1\rangle$。先算公垂方向：</p>
+    $$\mathbf{n} = \mathbf{v}_1\times\mathbf{v}_2 = \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\ 1&1&0\\ 0&1&1\end{vmatrix} = \langle 1,-1,1\rangle \ne \mathbf{0},$$
+    <p>可知兩線不平行，且 $|\mathbf{n}|=\sqrt{3}$。又 $\overrightarrow{P_1P_2}=\langle -1,1,-4\rangle$，算純量三重積：</p>
+    $$\overrightarrow{P_1P_2}\cdot\mathbf{n} = (-1)(1) + (1)(-1) + (-4)(1) = -6 \ne 0.$$
+    <p>因為純量三重積非零（兩線不共面），故 $L_1,L_2$ 確為歪斜線，其距離為</p>
+    $$d(L_1,L_2) = \frac{|-6|}{\sqrt{3}} = 2\sqrt{3}.$$
+    <p>接著求公垂線段端點 $A=(1+t,t,2)\in L_1$ 與 $B=(0,1+s,-2+s)\in L_2$。令 $\overrightarrow{AB}=\langle -1-t,\ 1+s-t,\ -4+s\rangle$ 同時垂直於 $\mathbf{v}_1$ 與 $\mathbf{v}_2$：</p>
+    $$\begin{cases} \overrightarrow{AB}\cdot\mathbf{v}_1 = (-1-t) + (1+s-t) = s - 2t = 0, \\ \overrightarrow{AB}\cdot\mathbf{v}_2 = (1+s-t) + (-4+s) = 2s - t - 3 = 0. \end{cases}$$
+    <p>將 $s=2t$ 代入第二式得 $3t=3\implies t=1,\ s=2$。故公垂線段端點為 <strong>$A(2,1,2)$</strong> 與 <strong>$B(0,3,0)$</strong>。檢驗：$\overrightarrow{AB}=\langle -2,2,-2\rangle=-2\mathbf{n}$，長度 $|\overrightarrow{AB}|=\sqrt{4+4+4}=2\sqrt{3}$，與距離公式完全吻合。</p>
+  </div></details>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、柱面與六大標準二次曲面</h2>
+
+<h3>3.1 柱面（Cylinder）的辨識原則</h3>
+<p>在三維空間中，若一個關於 $x,y,z$ 的方程式<strong>缺少某一個變數</strong>，它就定義了一張<strong>柱面（cylinder）</strong>：先在剩餘兩個變數所張的坐標平面上畫出該方程式對應的平面曲線（稱為<strong>準線</strong>），再讓無數條平行於「缺失變數坐標軸」的直線（稱為<strong>母線</strong>）沿著這條曲線掃過整個空間。</p>
+<ul>
+  <li>$x^2+y^2=R^2$（缺 $z$）：母線平行於 $z$ 軸的<strong>圓柱面</strong>。</li>
+  <li>$z=x^2$（缺 $y$）：母線平行於 $y$ 軸的<strong>拋物柱面</strong>（像一條沿 $y$ 軸延伸的 U 形拋物槽）。</li>
+  <li>$\dfrac{y^2}{4}-\dfrac{z^2}{9}=1$（缺 $x$）：母線平行於 $x$ 軸的<strong>雙曲柱面</strong>。</li>
+</ul>
+
+<h3>3.2 六大標準二次曲面與截痕法（Trace Method）</h3>
+<p>一般三元二次方程式 $Ax^2+By^2+Cz^2+Dxy+Eyz+Fzx+Gx+Hy+Iz+J=0$ 的圖形稱為<strong>二次曲面（quadric surface）</strong>。經由適當旋轉與平移（無交叉項時只需配方法），除了柱面與退化情形（如空集合、單一點、兩個平面）以外，都可化為以下六種標準類型之一。辨識二次曲面最可靠的工具是<strong>截痕法（trace method）</strong>：用平行於坐標平面的切片（$z=k$、$x=k$、$y=k$）去切曲面，觀察切出來的二維<strong>截痕（trace）</strong>是橢圓、雙曲線還是拋物線。</p>
+
+<table>
+  <tr><th>二次曲面名稱</th><th>標準方程式（以 $z$ 軸為主對稱軸）</th><th>水平截痕 $z=k$</th><th>鉛直截痕 $x=k$ 或 $y=k$</th><th>辨識特徵</th></tr>
+  <tr><td><strong>橢球面</strong><br>(Ellipsoid)</td><td>$\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}=1$</td><td>$|k|\lt c$ 為橢圓；$|k|=c$ 為點</td><td>皆為橢圓（有界區域內）</td><td>三個平方項全正，右側為 $1$；有界閉曲面</td></tr>
+  <tr><td><strong>單葉雙曲面</strong><br>(Hyperboloid of One Sheet)</td><td>$\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}-\dfrac{z^2}{c^2}=1$</td><td>對任意 $k\in\mathbb{R}$ 皆為橢圓（$k=0$ 最小）</td><td>雙曲線（或退化為兩相交直線）</td><td>平方項「兩正一負」，右側為 $+1$；單一連通腰身</td></tr>
+  <tr><td><strong>雙葉雙曲面</strong><br>(Hyperboloid of Two Sheets)</td><td>$-\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}=1$</td><td>$|k|\gt c$ 為橢圓；$|k|=c$ 為兩頂點；$|k|\lt c$ 無交點</td><td>雙曲線</td><td>平方項「一正兩負」，右側為 $+1$；上下分離兩葉</td></tr>
+  <tr><td><strong>橢圓錐面</strong><br>(Elliptic Cone)</td><td>$\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=\dfrac{z^2}{c^2}$</td><td>$k\ne 0$ 為橢圓；$k=0$ 為原點</td><td>$x=0$ 或 $y=0$ 為兩條相交直線；其餘為雙曲線</td><td>兩正一負且右側為 $0$；齊次二次式</td></tr>
+  <tr><td><strong>橢圓拋物面</strong><br>(Elliptic Paraboloid)</td><td>$\dfrac{z}{c}=\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}$</td><td>$k$ 與 $c$ 同號時為橢圓；異號無交點</td><td>開口同向之拋物線</td><td>一變數一次、兩變數平方且同號；碗狀</td></tr>
+  <tr><td><strong>雙曲拋物面（馬鞍面）</strong><br>(Hyperbolic Paraboloid)</td><td>$\dfrac{z}{c}=\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}$</td><td>$k\ne 0$ 為雙曲線；$k=0$ 為兩相交直線</td><td>一方向開口向上、另一方向開口向下之拋物線</td><td>一變數一次、兩變數平方且異號；原點為鞍點</td></tr>
+</table>
+
+<div class="box tip">
+  <span class="label">💡 截痕法三步驟實戰檢核</span>
+  <ol>
+    <li><strong>先看有無缺變數與一次項</strong>：若三變數中缺一變數，直接判定為母線平行該軸的<strong>柱面</strong>；若三個變數都出現，其中一個只有一次項、另外兩個有平方項，則為<strong>拋物面</strong>（兩平方項同號為橢圓拋物面，異號為雙曲拋物面（馬鞍面））。</li>
+    <li><strong>全為平方項時，配方法化右側為 $+1$ 或 $0$</strong>：右側為 $0$ 且兩正一負即為<strong>橢圓錐面</strong>；右側為 $+1$ 時，數左側負號個數——$0$ 個負號為<strong>橢球面</strong>、$1$ 個負號為<strong>單葉雙曲面</strong>、$2$ 個負號為<strong>雙葉雙曲面</strong>。</li>
+    <li><strong>以截痕確認對稱軸方向</strong>：單葉雙曲面的「唯一負號變數」決定腰身對稱軸；雙葉雙曲面的「唯一正號變數」決定兩葉分離的對稱軸；拋物面的「唯一一次項變數」決定碗口或鞍面的主軸方向。</li>
+  </ol>
+</div>
+
+<p>下面的兩組示意圖將六大曲面中最容易混淆的四類曲面分成兩張獨立小圖呈現，清楚對照它們的水平與鉛直截痕結構。</p>
+
+<svg viewBox="0 0 500 265" width="500" height="265" role="img" aria-label="橢球面與單葉雙曲面截痕示意圖">
+  <!-- 左半：橢球面 -->
+  <rect x="8" y="8" width="236" height="248" rx="8" fill="#fff" stroke="#e4e1d8"/>
+  <text x="126" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2933">橢球面</text>
+  <text x="126" y="42" text-anchor="middle" font-size="11.5" fill="#475569">x²/a² + y²/b² + z²/c² = 1</text>
+  <!-- 坐標軸 -->
+  <line x1="126" y1="142" x2="126" y2="52" stroke="#9aa5b1" stroke-width="1.3"/>
+  <line x1="126" y1="142" x2="215" y2="142" stroke="#9aa5b1" stroke-width="1.3"/>
+  <line x1="126" y1="142" x2="72" y2="190" stroke="#9aa5b1" stroke-width="1.3"/>
+  <!-- 橢球外輪廓 -->
+  <ellipse cx="126" cy="142" rx="74" ry="52" fill="#eaf2fb" fill-opacity="0.55" stroke="#2f5d8a" stroke-width="2.2"/>
+  <!-- 水平赤道截痕 z=0 -->
+  <path d="M52,142 A74,20 0 0,0 200,142" fill="none" stroke="#b84233" stroke-width="2"/>
+  <path d="M52,142 A74,20 0 0,1 200,142" fill="none" stroke="#b84233" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <!-- 鉛直經線截痕 y=0 -->
+  <path d="M126,90 A26,52 0 0,1 126,194" fill="none" stroke="#2e7d5b" stroke-width="1.8"/>
+  <path d="M126,90 A26,52 0 0,0 126,194" fill="none" stroke="#2e7d5b" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <!-- 軸與截痕標籤 -->
+  <text x="132" y="59" font-size="13" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">z</text>
+  <text x="214" y="137" font-size="13" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">y</text>
+  <text x="61" y="197" font-size="13" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">x</text>
+  <text x="126" y="218" text-anchor="middle" font-size="13" fill="#b84233" paint-order="stroke" stroke="#fff" stroke-width="3">水平截痕 z=k：橢圓</text>
+  <text x="126" y="238" text-anchor="middle" font-size="13" fill="#2e7d5b" paint-order="stroke" stroke="#fff" stroke-width="3">鉛直截痕：皆為橢圓</text>
+
+  <!-- 右半：單葉雙曲面 -->
+  <rect x="256" y="8" width="236" height="248" rx="8" fill="#fff" stroke="#e4e1d8"/>
+  <text x="374" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2933">單葉雙曲面</text>
+  <text x="374" y="42" text-anchor="middle" font-size="11.5" fill="#475569">x²/a² + y²/b² − z²/c² = 1</text>
+  <!-- 坐標軸 -->
+  <line x1="374" y1="142" x2="374" y2="48" stroke="#9aa5b1" stroke-width="1.3"/>
+  <line x1="374" y1="142" x2="462" y2="142" stroke="#9aa5b1" stroke-width="1.3"/>
+  <line x1="374" y1="142" x2="322" y2="192" stroke="#9aa5b1" stroke-width="1.3"/>
+  <!-- 左右雙曲線外輪廓 -->
+  <path d="M312,68 Q348,142 312,202" fill="none" stroke="#2f5d8a" stroke-width="2.3"/>
+  <path d="M436,68 Q400,142 436,202" fill="none" stroke="#2f5d8a" stroke-width="2.3"/>
+  <!-- 頂部橢圓 z=k -->
+  <ellipse cx="374" cy="68" rx="62" ry="15" fill="#eaf2fb" fill-opacity="0.5" stroke="#2f5d8a" stroke-width="1.8"/>
+  <!-- 腰部最小橢圓 z=0 -->
+  <path d="M330,135 A44,12 0 0,0 418,135" fill="none" stroke="#b84233" stroke-width="2.2"/>
+  <path d="M330,135 A44,12 0 0,1 418,135" fill="none" stroke="#b84233" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <!-- 底部橢圓 z=-k -->
+  <path d="M312,202 A62,15 0 0,0 436,202" fill="none" stroke="#2f5d8a" stroke-width="1.8"/>
+  <path d="M312,202 A62,15 0 0,1 436,202" fill="none" stroke="#2f5d8a" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <!-- 標籤 -->
+  <text x="380" y="55" font-size="13" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">z</text>
+  <text x="460" y="137" font-size="13" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">y</text>
+  <text x="311" y="198" font-size="13" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">x</text>
+  <text x="374" y="232" text-anchor="middle" font-size="13" fill="#b84233" paint-order="stroke" stroke="#fff" stroke-width="3">腰部 z=0 最小橢圓；側面為雙曲線</text>
+</svg>
+
+<svg viewBox="0 0 500 265" width="500" height="265" role="img" aria-label="橢圓拋物面與雙曲拋物面馬鞍面截痕示意圖">
+  <!-- 左半：橢圓拋物面 -->
+  <rect x="8" y="8" width="236" height="248" rx="8" fill="#fff" stroke="#e4e1d8"/>
+  <text x="126" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">橢圓拋物面 z = x²/a² + y²/b²</text>
+  <!-- 坐標軸 -->
+  <line x1="126" y1="195" x2="126" y2="50" stroke="#9aa5b1" stroke-width="1.3"/>
+  <line x1="126" y1="195" x2="215" y2="195" stroke="#9aa5b1" stroke-width="1.3"/>
+  <line x1="126" y1="195" x2="72" y2="232" stroke="#9aa5b1" stroke-width="1.3"/>
+  <!-- 拋物碗輪廓 -->
+  <path d="M58,82 Q126,308 194,82" fill="#eaf2fb" fill-opacity="0.45" stroke="#2f5d8a" stroke-width="2.3"/>
+  <!-- 頂部橢圓截痕 z=k2 -->
+  <ellipse cx="126" cy="82" rx="68" ry="17" fill="#eaf2fb" fill-opacity="0.55" stroke="#2f5d8a" stroke-width="1.8"/>
+  <!-- 中段橢圓截痕 z=k1 -->
+  <path d="M80,142 A46,12 0 0,0 172,142" fill="none" stroke="#b84233" stroke-width="2.1"/>
+  <path d="M80,142 A46,12 0 0,1 172,142" fill="none" stroke="#b84233" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <!-- 頂點 -->
+  <circle cx="126" cy="195" r="3.5" fill="#1f2933"/>
+  <text x="132" y="58" font-size="13" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">z</text>
+  <text x="215" y="190" font-size="13" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">y</text>
+  <text x="46" y="206" font-size="13" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">x</text>
+  <text x="126" y="230" text-anchor="middle" font-size="12.5" fill="#b84233" paint-order="stroke" stroke="#fff" stroke-width="3">z &gt; 0 水平截痕為橢圓</text>
+  <text x="126" y="247" text-anchor="middle" font-size="12.5" fill="#2f5d8a" paint-order="stroke" stroke="#fff" stroke-width="3">鉛直截痕皆開口向上拋物線</text>
+
+  <!-- 右半：雙曲拋物面（馬鞍面） -->
+  <rect x="256" y="8" width="236" height="248" rx="8" fill="#fff" stroke="#e4e1d8"/>
+  <text x="374" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2933">雙曲拋物面（馬鞍面）</text>
+  <text x="374" y="42" text-anchor="middle" font-size="11.5" fill="#475569">z = y² − x²</text>
+  <!-- 坐標軸 -->
+  <line x1="374" y1="195" x2="374" y2="52" stroke="#9aa5b1" stroke-width="1.3"/>
+  <line x1="305" y1="142" x2="450" y2="142" stroke="#9aa5b1" stroke-width="1.3"/>
+  <!-- 馬鞍面網格線 -->
+  <!-- 沿 y 方向開口向上拋物線 (x=0 主截痕) -->
+  <path d="M300,82 Q374,202 448,82" fill="none" stroke="#2f5d8a" stroke-width="2.5"/>
+  <!-- 沿 x 方向開口向下拋物線 (y=0 主截痕) -->
+  <path d="M318,194 Q374,90 430,194" fill="none" stroke="#b84233" stroke-width="2.5"/>
+  <!-- 輔助曲面邊緣曲線 -->
+  <path d="M300,82 Q308,142 318,194" fill="none" stroke="#64748b" stroke-width="1.5"/>
+  <path d="M448,82 Q440,142 430,194" fill="none" stroke="#64748b" stroke-width="1.5"/>
+  <path d="M314,118 Q374,212 434,118" fill="none" stroke="#9aa5b1" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <!-- 鞍點 -->
+  <circle cx="374" cy="142" r="4" fill="#6b469c"/>
+  <text x="380" y="59" font-size="13" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">z</text>
+  <text x="451" y="137" font-size="13" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">y</text>
+  <text x="374" y="170" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6b469c" paint-order="stroke" stroke="#fff" stroke-width="4">鞍點 (0,0,0)</text>
+  <text x="374" y="226" text-anchor="middle" font-size="13" fill="#2f5d8a" paint-order="stroke" stroke="#fff" stroke-width="3">藍線 (x=0)：z = y² 開口向上</text>
+  <text x="374" y="245" text-anchor="middle" font-size="13" fill="#b84233" paint-order="stroke" stroke="#fff" stroke-width="3">紅線 (y=0)：z = −x² 開口向下</text>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 3　配方法化標準式並以截痕法辨識二次曲面</span>
+  <p>將下列兩方程式化為標準式，並指出曲面類型、中心（或頂點／鞍點）與主要截痕特徵：</p>
+  <ol>
+    <li>$4x^2 + 9y^2 + z^2 - 8x + 36y - 6z + 13 = 0$。</li>
+    <li>$z = x^2 - 4y^2 + 2x + 8y - 3$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 按 $x,y,z$ 分組配方：</p>
+    $$4(x^2-2x) + 9(y^2+4y) + (z^2-6z) = -13$$
+    $$4(x-1)^2 + 9(y+2)^2 + (z-3)^2 = -13 + 4(1) + 9(4) + 9 = 36.$$
+    <p>兩邊同除以 $36$，得標準式：</p>
+    $$\frac{(x-1)^2}{9} + \frac{(y+2)^2}{4} + \frac{(z-3)^2}{36} = 1.$$
+    <p>三個平方項皆為正且右側為 $1$，故此為<strong>橢球面</strong>，中心在 <strong>$(1,-2,3)$</strong>，平行於 $x,y,z$ 軸的三個半軸長分別為 $3,2,6$。任意與三個坐標平面平行且穿過橢球內部的截痕皆為橢圓。</p>
+    <p><strong>(2)</strong> 對右側的 $x$ 與 $y$ 分別配方：</p>
+    $$z = (x^2+2x+1) - 4(y^2-2y+1) - 3 - 1 + 4 = (x+1)^2 - 4(y-1)^2.$$
+    <p>變數 $z$ 為一次、$x$ 與 $y$ 為平方項且係數異號，故此為<strong>雙曲拋物面（馬鞍面）</strong>，鞍點位於 <strong>$(-1,1,0)$</strong>。檢驗截痕：</p>
+    <ul>
+      <li>令 $y=1$（鉛直切片）：$z=(x+1)^2$，開口向上的拋物線；</li>
+      <li>令 $x=-1$（鉛直切片）：$z=-4(y-1)^2$，開口向下的拋物線；</li>
+      <li>令 $z=k$（水平切片）：$k\ne 0$ 時為雙曲線，$k=0$ 時退化為兩條相交直線 $x+1=\pm 2(y-1)$。</li>
+    </ul>
+  </div></details>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、向量值函數的極限、連續與微積分</h2>
+
+<h3>4.1 向量值函數的極限、連續與導向量</h3>
+<p>在<a href="lesson_6_參數方程式與極坐標微積分.html">本冊第 6 課〈參數方程式與極坐標微積分〉</a>中，我們用 $x=f(t),\ y=g(t)$ 描述平面曲線。現在把這個想法直接升級到三維空間，並打包成一個向量函數。</p>
+
+<div class="box def">
+  <span class="label">定義 1　向量值函數之極限、連續與導向量</span>
+  <p>設 $I\subseteq\mathbb{R}$ 為實數子集，函數 $\mathbf{r}:I\to\mathbb{R}^3$ 寫為 $\mathbf{r}(t)=\langle f(t),g(t),h(t)\rangle$，其中 $f,g,h$ 稱為其<strong>分量函數（component functions）</strong>。</p>
+  <ol>
+    <li><strong>極限</strong>：若 $\mathbf{L}=\langle L_1,L_2,L_3\rangle\in\mathbb{R}^3$ 滿足 $\lim_{t\to a}|\mathbf{r}(t)-\mathbf{L}|=0$，則記為 $\lim_{t\to a}\mathbf{r}(t)=\mathbf{L}$。因對每個分量皆有 $|f(t)-L_1|\le |\mathbf{r}(t)-\mathbf{L}| \le |f(t)-L_1|+|g(t)-L_2|+|h(t)-L_3|$，由夾擠定理知<strong>向量極限存在若且唯若三個分量極限同時存在</strong>，且
+    $$\lim_{t\to a}\mathbf{r}(t) = \left\langle \lim_{t\to a}f(t),\ \lim_{t\to a}g(t),\ \lim_{t\to a}h(t)\right\rangle.$$</li>
+    <li><strong>連續性</strong>：$\mathbf{r}$ 在 $t=a$ 連續，若且唯若 $\lim_{t\to a}\mathbf{r}(t)=\mathbf{r}(a)$（等價於 $f,g,h$ 皆在 $a$ 連續）。</li>
+    <li><strong>導向量（derivative vector）</strong>：定義
+    $$\mathbf{r}'(t) = \frac{d\mathbf{r}}{dt} = \lim_{\Delta t\to 0}\frac{\mathbf{r}(t+\Delta t)-\mathbf{r}(t)}{\Delta t} = \langle f'(t),g'(t),h'(t)\rangle,$$
+    存在若且唯若三個分量函數皆在 $t$ 可微。當 $\mathbf{r}'(t)\ne\mathbf{0}$ 時，$\mathbf{r}'(t)$ 指向曲線在 $\mathbf{r}(t)$ 處的切線前進方向，稱為<strong>切向量</strong>（若 $t$ 為時間，即為<strong>速度向量 $\mathbf{v}(t)$</strong>，其大小 $|\mathbf{v}(t)|$ 稱為<strong>速率</strong>；二階導數 $\mathbf{a}(t)=\mathbf{r}''(t)$ 為<strong>加速度向量</strong>）。</li>
+  </ol>
+</div>
+
+<h3>4.2 向量值函數的微分運算法則與定長向量正交定理</h3>
+
+<div class="box thm">
+  <span class="label">定理 4　向量值函數的微分運算法則</span>
+  <p>設 $\mathbf{u}(t),\mathbf{v}(t)$ 為可微向量值函數，$c$ 為常數，$f(t)$ 為可微純量函數，則：</p>
+  <ol>
+    <li><strong>線性性</strong>：$\dfrac{d}{dt}[\mathbf{u}(t)+\mathbf{v}(t)]=\mathbf{u}'(t)+\mathbf{v}'(t)$，$\dfrac{d}{dt}[c\,\mathbf{u}(t)]=c\,\mathbf{u}'(t)$。</li>
+    <li><strong>純量乘積法則</strong>：$\dfrac{d}{dt}[f(t)\mathbf{u}(t)] = f'(t)\mathbf{u}(t) + f(t)\mathbf{u}'(t)$。</li>
+    <li><strong>內積乘法法則</strong>：$\dfrac{d}{dt}[\mathbf{u}(t)\cdot\mathbf{v}(t)] = \mathbf{u}'(t)\cdot\mathbf{v}(t) + \mathbf{u}(t)\cdot\mathbf{v}'(t)$。</li>
+    <li><strong>外積乘法法則（順序不可互換！）</strong>：$\dfrac{d}{dt}[\mathbf{u}(t)\times\mathbf{v}(t)] = \mathbf{u}'(t)\times\mathbf{v}(t) + \mathbf{u}(t)\times\mathbf{v}'(t)$。</li>
+    <li><strong>連鎖律</strong>：若 $g(t)$ 可微且 $\mathbf{u}$ 在 $g(t)$ 可微，則 $\dfrac{d}{dt}[\mathbf{u}(g(t))] = g'(t)\,\mathbf{u}'(g(t))$。</li>
+  </ol>
+  <p><strong>證明：</strong>(1)、(2) 與 (5) 直接將公式寫成分量並套用單變數微分的線性性、乘積律與連鎖律即得。以下給出 (3) 與 (4) 的無坐標差商證明：</p>
+  <p><strong>(3)</strong> 對 $\Delta t\ne 0$，利用內積雙線性性加入並減去 $\mathbf{u}(t)\cdot\mathbf{v}(t+\Delta t)$：</p>
+  $$\frac{\mathbf{u}(t+\Delta t)\cdot\mathbf{v}(t+\Delta t)-\mathbf{u}(t)\cdot\mathbf{v}(t)}{\Delta t} = \frac{\mathbf{u}(t+\Delta t)-\mathbf{u}(t)}{\Delta t}\cdot\mathbf{v}(t+\Delta t) + \mathbf{u}(t)\cdot\frac{\mathbf{v}(t+\Delta t)-\mathbf{v}(t)}{\Delta t}.$$
+  <p>因 $\mathbf{v}$ 在 $t$ 可微故必連續，當 $\Delta t\to 0$ 時 $\mathbf{v}(t+\Delta t)\to\mathbf{v}(t)$，內積為連續運算，故右式趨近 $\mathbf{u}'(t)\cdot\mathbf{v}(t)+\mathbf{u}(t)\cdot\mathbf{v}'(t)$。</p>
+  <p><strong>(4)</strong> 同理利用外積的雙線性性（注意保持左右次序不變）：</p>
+  $$\frac{\mathbf{u}(t+\Delta t)\times\mathbf{v}(t+\Delta t)-\mathbf{u}(t)\times\mathbf{v}(t)}{\Delta t} = \frac{\mathbf{u}(t+\Delta t)-\mathbf{u}(t)}{\Delta t}\times\mathbf{v}(t+\Delta t) + \mathbf{u}(t)\times\frac{\mathbf{v}(t+\Delta t)-\mathbf{v}(t)}{\Delta t}.$$
+  <p>令 $\Delta t\to 0$，由 $\mathbf{v}(t+\Delta t)\to\mathbf{v}(t)$ 及外積之連續性，立得 $\mathbf{u}'(t)\times\mathbf{v}(t) + \mathbf{u}(t)\times\mathbf{v}'(t)$。 $\blacksquare$</p>
+</div>
+
+<div class="box thm">
+  <span class="label">定理 5　定長向量與其導數正交</span>
+  <p>設向量值函數 $\mathbf{r}(t)$ 在開區間 $I$ 上處處可微。若 $|\mathbf{r}(t)|=c$ 為常數（對所有 $t\in I$），則 $\mathbf{r}(t)\cdot\mathbf{r}'(t)=0$ 對所有 $t\in I$ 成立。反之，若 $\mathbf{r}(t)\cdot\mathbf{r}'(t)=0$ 對所有 $t\in I$ 成立，則 $|\mathbf{r}(t)|$ 在 $I$ 上為常數。</p>
+  <p><strong>證明：</strong>考慮純量函數 $\varphi(t)=|\mathbf{r}(t)|^2=\mathbf{r}(t)\cdot\mathbf{r}(t)$。由定理 4(3) 內積乘法法則與內積交換律，對任意 $t\in I$ 有：</p>
+  $$\varphi'(t) = \frac{d}{dt}\bigl(\mathbf{r}(t)\cdot\mathbf{r}(t)\bigr) = \mathbf{r}'(t)\cdot\mathbf{r}(t) + \mathbf{r}(t)\cdot\mathbf{r}'(t) = 2\,\mathbf{r}(t)\cdot\mathbf{r}'(t).$$
+  <p>若 $|\mathbf{r}(t)|=c$ 為常數，則 $\varphi(t)=c^2$，故 $\varphi'(t)=0\implies \mathbf{r}(t)\cdot\mathbf{r}'(t)=0$。反之，若 $\mathbf{r}(t)\cdot\mathbf{r}'(t)=0$ 恆成立，則 $\varphi'(t)=0$ 於區間 $I$ 上恆成立；由<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">本冊第 2 課〈中值定理體系、隱微分與牛頓法〉</a>的常數函數判別法（零導數常數定理），知 $\varphi(t)=|\mathbf{r}(t)|^2$ 為常數，取非負平方根即得 $|\mathbf{r}(t)|$ 為常數。 $\blacksquare$</p>
+</div>
+
+<p>定理 5 具有極高的幾何價值：當質點在球面 $|\mathbf{r}(t)|=R$ 上運動時，速度向量 $\mathbf{r}'(t)$ 必垂直於半徑向量 $\mathbf{r}(t)$；更關鍵的是，在第六節中單位切向量 $\mathbf{T}(t)$ 恆有長度 $|\mathbf{T}(t)|=1$，因此其導數 $\mathbf{T}'(t)$ 必然垂直於 $\mathbf{T}(t)$——這正是主法向量 $\mathbf{N}$ 誕生的原因！</p>
+
+<h3>4.3 向量值函數的積分</h3>
+<p>與微分相同，若 $\mathbf{r}(t)=\langle f(t),g(t),h(t)\rangle$ 的三個分量在 $[a,b]$ 上皆黎曼可積，則定義定積分為逐分量積分：</p>
+$$\int_a^b \mathbf{r}(t)\,dt = \left\langle \int_a^b f(t)\,dt,\ \int_a^b g(t)\,dt,\ \int_a^b h(t)\,dt\right\rangle.$$
+<p>若 $\mathbf{R}'(t)=\mathbf{r}(t)$ 且分量連續，由<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課〈黎曼積分嚴格理論與系統積分技巧〉</a>之微積分基本定理逐分量套用，立得 $\displaystyle\int_a^b \mathbf{r}(t)\,dt = \mathbf{R}(b)-\mathbf{R}(a)$；不定積分則須加上一個<strong>常數向量 $\mathbf{C}=\langle C_1,C_2,C_3\rangle$</strong>。</p>
+
+<div class="box ex">
+  <span class="label">例題 4　空間曲線切線與向量初值問題</span>
+  <ol>
+    <li>求空間曲線 $\mathbf{r}(t)=\left\langle t^2-1,\ e^{t-1},\ 2\sin\dfrac{\pi t}{2}\right\rangle$ 在 $t=1$ 處的切線參數方程式。</li>
+    <li>一質點在空間中運動的加速度為 $\mathbf{a}(t)=\langle 2,\ 6t,\ -\cos t\rangle$，已知初始速度 $\mathbf{v}(0)=\langle 1,0,0\rangle$、初始位置 $\mathbf{r}(0)=\langle 0,1,2\rangle$，求質點在時刻 $t$ 的位置向量 $\mathbf{r}(t)$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 先求切點與切向量：代入 $t=1$ 得切點 $\mathbf{r}(1)=\langle 0,\ e^0,\ 2\sin(\pi/2)\rangle = \langle 0,1,2\rangle$。逐分量微分：</p>
+    $$\mathbf{r}'(t) = \left\langle 2t,\ e^{t-1},\ \pi\cos\frac{\pi t}{2}\right\rangle \implies \mathbf{r}'(1) = \langle 2,\ 1,\ 0\rangle.$$
+    <p>因此切線參數方程式（以 $u$ 為參數）為：</p>
+    $$x = 2u, \qquad y = 1 + u, \qquad z = 2 \qquad (u\in\mathbb{R}).$$
+    <p><strong>(2)</strong> 先將加速度逐分量積分求速度：</p>
+    $$\mathbf{v}(t) = \int \langle 2,\ 6t,\ -\cos t\rangle\,dt = \langle 2t,\ 3t^2,\ -\sin t\rangle + \mathbf{C}_1.$$
+    <p>代入 $\mathbf{v}(0)=\langle 0,0,0\rangle+\mathbf{C}_1=\langle 1,0,0\rangle$，得 $\mathbf{C}_1=\langle 1,0,0\rangle$，故 $\mathbf{v}(t)=\langle 2t+1,\ 3t^2,\ -\sin t\rangle$。再積分求位置：</p>
+    $$\mathbf{r}(t) = \int \langle 2t+1,\ 3t^2,\ -\sin t\rangle\,dt = \langle t^2+t,\ t^3,\ \cos t\rangle + \mathbf{C}_2.$$
+    <p>代入 $\mathbf{r}(0)=\langle 0,0,1\rangle+\mathbf{C}_2=\langle 0,1,2\rangle$，得 $\mathbf{C}_2=\langle 0,1,1\rangle$，故位置向量為</p>
+    $$\mathbf{r}(t) = \langle t^2+t,\ t^3+1,\ \cos t+1\rangle.$$
+  </div></details>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、空間曲線弧長與弧長參數化</h2>
+
+<h3>5.1 平滑空間曲線的弧長公式</h3>
+<p>與<a href="lesson_6_參數方程式與極坐標微積分.html">本冊第 6 課〈參數方程式與極坐標微積分〉</a>的平面曲線相同，空間曲線 $\mathbf{r}(t)=\langle f(t),g(t),h(t)\rangle$（$t\in[a,b]$）的弧長定義為所有內接折線長度的上確界 $L=\sup_P \sum_{k=1}^n |\mathbf{r}(t_k)-\mathbf{r}(t_{k-1})|$。當曲線為 $C^1$（三個分量皆具連續導數）且不重複掃描時，弧長可精確表為速率的定積分。</p>
+
+<div class="box thm">
+  <span class="label">定理 6　$C^1$ 空間曲線弧長公式</span>
+  <p>設 $\mathbf{r}(t)=\langle f(t),g(t),h(t)\rangle$ 在閉區間 $[a,b]$ 上滿足 $f,g,h\in C^1([a,b])$，且曲線在 $[a,b]$ 上無重複描繪（除可能起終點重合外為單射），則曲線弧長為</p>
+  $$L = \int_a^b |\mathbf{r}'(t)|\,dt = \int_a^b \sqrt{(f'(t))^2 + (g'(t))^2 + (h'(t))^2}\,dt.$$
+  <p><strong>證明：</strong>對 $[a,b]$ 任取分割 $P=\{a=t_0\lt t_1\lt\cdots\lt t_n=b\}$，記 $\Delta t_k=t_k-t_{k-1}$ 與網格寬度 $\|P\|=\max_k \Delta t_k$。在每個子區間 $[t_{k-1},t_k]$ 上分別對 $f,g,h$ 套用 Lagrange 中值定理，存在 $c_k,d_k,e_k\in(t_{k-1},t_k)$ 使得折線總長為</p>
+  $$L(P) = \sum_{k=1}^n \sqrt{(f'(c_k))^2+(g'(d_k))^2+(h'(e_k))^2}\,\Delta t_k.$$
+  <p>考慮以相同 $c_k$ 取樣的黎曼和 $R(P)=\sum_{k=1}^n \sqrt{(f'(c_k))^2+(g'(c_k))^2+(h'(c_k))^2}\,\Delta t_k$。對實向量 $\mathbf{u},\mathbf{v}\in\mathbb{R}^3$，由反三角不等式 $||\mathbf{u}|-|\mathbf{v}||\le |\mathbf{u}-\mathbf{v}|$ 與 $|\langle x,y,z\rangle|\le |x|+|y|+|z|$，有</p>
+  $$\left|\sqrt{f'(c_k)^2+g'(d_k)^2+h'(e_k)^2} - \sqrt{f'(c_k)^2+g'(c_k)^2+h'(c_k)^2}\right| \le |g'(d_k)-g'(c_k)| + |h'(e_k)-h'(c_k)|.$$
+  <p>給定任意 $\varepsilon\gt 0$。因 $g',h'$ 在閉區間 $[a,b]$ 連續，由<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課〈實數完備性與極限嚴格理論〉</a>的 Cantor 均勻連續定理，存在 $\delta\gt 0$ 使得只要 $|u-v|\lt\delta$ 就有 $|g'(u)-g'(v)|\lt\dfrac{\varepsilon}{2(b-a)}$ 且 $|h'(u)-h'(v)|\lt\dfrac{\varepsilon}{2(b-a)}$。於是只要 $\|P\|\lt\delta$，因 $|d_k-c_k|\lt\Delta t_k\lt\delta$ 且 $|e_k-c_k|\lt\delta$，即得</p>
+  $$|L(P)-R(P)| \le \sum_{k=1}^n \left(\frac{\varepsilon}{2(b-a)}+\frac{\varepsilon}{2(b-a)}\right)\Delta t_k = \varepsilon.$$
+  <p>另一方面，因 $|\mathbf{r}'(t)|$ 在 $[a,b]$ 連續故黎曼可積，當 $\|P\|\to 0$ 時 $R(P)\to\int_a^b |\mathbf{r}'(t)|\,dt$，故折線總長極限 $\lim_{\|P\|\to 0}L(P)=\int_a^b |\mathbf{r}'(t)|\,dt$。再由三角不等式知加細分割不會減少折線總長，因此上確界必等於該極限，即 $L=\int_a^b |\mathbf{r}'(t)|\,dt$。 $\blacksquare$</p>
+</div>
+
+<h3>5.2 弧長函數、弧長參數化與單位切向量</h3>
+<p>同一條空間曲線可以快跑也可以慢跑（改變參數 $t$ 的走法）。為了排除「快慢」的人為干擾、只研究曲線本身的純粹形狀，最自然的做法就是改用「走過的距離 $s$」當作參數。</p>
+
+<div class="box def">
+  <span class="label">定義 2　弧長函數、弧長參數化與單位切向量</span>
+  <p>設 $\mathbf{r}(t)$（$t\in I$）為一條<strong>平滑曲線（smooth curve）</strong>，即 $\mathbf{r}'(t)$ 連續且對所有 $t\in I$ 滿足 $\mathbf{r}'(t)\ne\mathbf{0}$。固定參考起點 $a\in I$：</p>
+  <ol>
+    <li><strong>弧長函數（arc length function）</strong>定義為
+    $$s(t) = \int_a^t |\mathbf{r}'(u)|\,du.$$
+    由微積分基本定理（FTC I）知 $\dfrac{ds}{dt} = |\mathbf{r}'(t)| \gt 0$，故 $s(t)$ 嚴格遞增且具可微反函數 $t=t(s)$。</li>
+    <li>將 $t=t(s)$ 代回原曲線所得的 $\tilde{\mathbf{r}}(s)=\mathbf{r}(t(s))$ 稱為<strong>弧長參數化（arc-length parameterization）</strong>。由連鎖律，其導數滿足
+    $$\left|\frac{d\tilde{\mathbf{r}}}{ds}\right| = \left|\mathbf{r}'(t)\frac{dt}{ds}\right| = \frac{|\mathbf{r}'(t)|}{ds/dt} = 1,$$
+    即質點以<strong>單位速率 $1$</strong> 沿曲線前進。</li>
+    <li><strong>單位切向量（unit tangent vector）</strong>定義為
+    $$\mathbf{T}(t) = \frac{\mathbf{r}'(t)}{|\mathbf{r}'(t)|} = \frac{d\tilde{\mathbf{r}}}{ds}.$$</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5　圓柱螺旋線的弧長與弧長參數化</span>
+  <p>考慮半徑 $a\gt 0$、螺距參數 $b\gt 0$ 的圓柱螺旋線 $\mathbf{r}(t)=\langle a\cos t,\ a\sin t,\ bt\rangle$（$t\ge 0$）。</p>
+  <ol>
+    <li>計算從 $t=0$ 到 $t=2\pi$（旋轉一整圈）的弧長。</li>
+    <li>以 $t=0$ 為起點求出此螺旋線的弧長參數化 $\tilde{\mathbf{r}}(s)$，並直接驗證 $\left|\dfrac{d\tilde{\mathbf{r}}}{ds}\right|=1$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 先微分向量與速率：</p>
+    $$\mathbf{r}'(t) = \langle -a\sin t,\ a\cos t,\ b\rangle \implies |\mathbf{r}'(t)| = \sqrt{a^2\sin^2 t + a^2\cos^2 t + b^2} = \sqrt{a^2+b^2}.$$
+    <p>速率為常數，故繞行一圈的弧長為</p>
+    $$L = \int_0^{2\pi}\sqrt{a^2+b^2}\,dt = 2\pi\sqrt{a^2+b^2}.$$
+    <p>（幾何直覺：將半徑 $a$ 的圓柱面沿母線剪開攤平，一圈螺旋線正好是底為 $2\pi a$、高為 $2\pi b$ 的直角三角形斜邊！）</p>
+    <p><strong>(2)</strong> 弧長函數為 $s(t) = \int_0^t \sqrt{a^2+b^2}\,du = t\sqrt{a^2+b^2}$，反解得 $t = \dfrac{s}{\sqrt{a^2+b^2}}$。代回即得弧長參數化：</p>
+    $$\tilde{\mathbf{r}}(s) = \left\langle a\cos\frac{s}{\sqrt{a^2+b^2}},\ a\sin\frac{s}{\sqrt{a^2+b^2}},\ \frac{bs}{\sqrt{a^2+b^2}}\right\rangle.$$
+    <p>驗證導向量長度：</p>
+    $$\frac{d\tilde{\mathbf{r}}}{ds} = \frac{1}{\sqrt{a^2+b^2}}\left\langle -a\sin\frac{s}{\sqrt{a^2+b^2}},\ a\cos\frac{s}{\sqrt{a^2+b^2}},\ b\right\rangle \implies \left|\frac{d\tilde{\mathbf{r}}}{ds}\right| = \frac{\sqrt{a^2+b^2}}{\sqrt{a^2+b^2}} = 1.$$
+  </div></details>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、Frenet–Serret 標架、曲率 $\kappa$ 與撓率 $\tau$</h2>
+
+<h3>6.1 曲率、主法向量、副法向量與 Frenet–Serret 活動標架</h3>
+<p>單位切向量 $\mathbf{T}$ 記錄了曲線的前進方向。曲線有多「彎」？就是看單位切向量 $\mathbf{T}$ 隨<strong>弧長 $s$</strong> 轉動得有多快——注意必須對弧長 $s$ 微分（而非對任意參數 $t$ 微分），曲率才會是曲線內在的幾何量，不因車速快慢而改變。</p>
+
+<div class="box def">
+  <span class="label">定義 3　曲率 $\kappa$ 與 Frenet–Serret 活動標架 $(\mathbf{T},\mathbf{N},\mathbf{B})$</span>
+  <p>設 $\mathbf{r}(t)$ 為 $C^2$ 平滑空間曲線（$\mathbf{r}'(t)\ne\mathbf{0}$），$\mathbf{T}(t)=\dfrac{\mathbf{r}'(t)}{|\mathbf{r}'(t)|}$ 為單位切向量。</p>
+  <ol>
+    <li><strong>曲率（curvature）</strong>定義為單位切向量對弧長 $s$ 的變化率大小：
+    $$\kappa = \left|\frac{d\mathbf{T}}{ds}\right| = \frac{|\mathbf{T}'(t)|}{ds/dt} = \frac{|\mathbf{T}'(t)|}{|\mathbf{r}'(t)|}.$$
+    若 $\kappa\gt 0$，定義<strong>曲率半徑（radius of curvature）</strong>為 $\rho = \dfrac{1}{\kappa}$。</li>
+    <li><strong>主法向量（principal unit normal vector）</strong>：在 $\kappa\gt 0$（即 $\mathbf{T}'(t)\ne\mathbf{0}$）處，由定理 5 知 $\mathbf{T}\cdot\mathbf{T}'=0$，定義
+    $$\mathbf{N}(t) = \frac{\mathbf{T}'(t)}{|\mathbf{T}'(t)|} = \frac{1}{\kappa}\frac{d\mathbf{T}}{ds},$$
+    它與 $\mathbf{T}$ 正交，且恆指向曲線彎曲的內側（凹側）。</li>
+    <li><strong>副法向量（binormal vector）</strong>：定義為
+    $$\mathbf{B}(t) = \mathbf{T}(t)\times\mathbf{N}(t).$$
+    因 $\mathbf{T},\mathbf{N}$ 為互相垂直的單位向量，故 $|\mathbf{B}|=1$，且 $(\mathbf{T},\mathbf{N},\mathbf{B})$ 構成一個隨動點移動的<strong>右手單位正交標架</strong>，稱為 <strong>Frenet–Serret 標架（TNB 標架）</strong>。其中由 $\mathbf{T},\mathbf{N}$ 所張的平面稱為<strong>密切平面（osculating plane）</strong>，由 $\mathbf{N},\mathbf{B}$ 所張的平面稱為<strong>法平面（normal plane）</strong>。</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">🤔 為什麼曲率必須定義為 $|d\mathbf{T}/ds|$，而不是 $|d\mathbf{T}/dt|$？</span>
+  <p>想像兩輛車沿著完全相同的山路彎道行駛：甲車時速 $30$ 公里、乙車時速 $90$ 公里。每秒鐘乙車車頭方向 $\mathbf{T}$ 轉動的角度是甲車的 $3$ 倍，因此 $|d\mathbf{T}/dt|$ 會隨車速放大，反映的是「駕駛開多快」而非「彎道本身有多急」。一旦將 $|d\mathbf{T}/dt|$ 除以速率 $ds/dt=|\mathbf{r}'(t)|$，換算成「每前進單位距離 $ds$ 時方向轉過多少弧度」，車速因子便完全消去，留下的 $\kappa=|d\mathbf{T}/ds|$ 才是只取決於道路幾何形狀的內在量。</p>
+</div>
+
+<svg viewBox="0 0 500 300" width="500" height="300" role="img" aria-label="圓柱螺旋線與 Frenet-Serret 活動標架 T N B 示意圖">
+  <defs>
+    <marker id="f-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2f5d8a"/>
+    </marker>
+    <marker id="f-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#b84233"/>
+    </marker>
+    <marker id="f-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2e7d5b"/>
+    </marker>
+  </defs>
+  <!-- 圓柱體背景參考線 -->
+  <line x1="150" y1="45" x2="150" y2="255" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4,4"/>
+  <line x1="330" y1="45" x2="330" y2="255" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4,4"/>
+  <line x1="240" y1="265" x2="240" y2="30" stroke="#9aa5b1" stroke-width="1.4"/>
+  <ellipse cx="240" cy="255" rx="90" ry="22" fill="none" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4,4"/>
+  <!-- 螺旋線（背面虛線、前面實線） -->
+  <!-- 下圈背面 -->
+  <path d="M330,248 C330,224 150,214 150,195" fill="none" stroke="#9aa5b1" stroke-width="2" stroke-dasharray="5,4"/>
+  <!-- 中圈前面 -->
+  <path d="M150,195 C150,175 330,172 330,145" fill="none" stroke="#1f2933" stroke-width="2.6"/>
+  <!-- 上圈背面 -->
+  <path d="M330,145 C330,118 150,112 150,92" fill="none" stroke="#9aa5b1" stroke-width="2" stroke-dasharray="5,4"/>
+  <!-- 頂段前面 -->
+  <path d="M150,92 C150,74 285,68 320,50" fill="none" stroke="#1f2933" stroke-width="2.6"/>
+  <!-- 標架立足點 P=(330,145) -->
+  <!-- 密切平面小示意平行四邊形 (由 T 和 N 張成) -->
+  <polygon points="330,145 385,105 315,105 260,145" fill="#eaf2fb" fill-opacity="0.55" stroke="#93c5fd" stroke-width="1"/>
+  <!-- 向量 T, N, B -->
+  <line x1="330" y1="145" x2="395" y2="95" stroke="#2f5d8a" stroke-width="2.8" marker-end="url(#f-t)"/>
+  <line x1="330" y1="145" x2="252" y2="145" stroke="#b84233" stroke-width="2.8" marker-end="url(#f-n)"/>
+  <line x1="330" y1="145" x2="330" y2="62" stroke="#2e7d5b" stroke-width="2.8" marker-end="url(#f-b)"/>
+  <!-- 垂直記號 -->
+  <rect x="319" y="134" width="11" height="11" fill="none" stroke="#5f6b7a" stroke-width="1.1"/>
+  <circle cx="330" cy="145" r="4.5" fill="#1f2933"/>
+  <!-- 標籤 -->
+  <text x="246" y="34" font-size="13" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="3">z 軸</text>
+  <text x="342" y="156" font-size="13" font-weight="700" fill="#1f2933" paint-order="stroke" stroke="#fff" stroke-width="4">P = r(t)</text>
+  <text x="402" y="90" font-size="15" font-weight="700" fill="#2f5d8a" paint-order="stroke" stroke="#fff" stroke-width="4">T</text>
+  <text x="402" y="107" font-size="12" font-weight="600" fill="#2f5d8a" paint-order="stroke" stroke="#fff" stroke-width="4">（單位切向量）</text>
+  <text x="218" y="164" font-size="14" font-weight="700" fill="#b84233" paint-order="stroke" stroke="#fff" stroke-width="4">N（指向軸心）</text>
+  <text x="340" y="66" font-size="14" font-weight="700" fill="#2e7d5b" paint-order="stroke" stroke="#fff" stroke-width="4">B = T × N</text>
+  <rect x="16" y="14" width="155" height="58" rx="6" fill="#fcf8e6" stroke="#e4e1d8"/>
+  <text x="24" y="34" font-size="13" font-weight="700" fill="#1f2933">右手正交標架：</text>
+  <text x="24" y="52" font-size="13" fill="#1f2933">T ⊥ N ⊥ B，皆單位長</text>
+  <text x="24" y="66" font-size="12" fill="#5f6b7a">密切平面由 T, N 張成</text>
+</svg>
+
+<h3>6.2 一般參數下的曲率公式與密切圓</h3>
+<p>在實際計算時，先求 $\mathbf{T}(t)=\mathbf{r}'(t)/|\mathbf{r}'(t)|$ 再微分求 $|\mathbf{T}'(t)|$ 往往會遇到複雜的根號分母。下面的定理將曲率直接寫成 $\mathbf{r}'$ 與 $\mathbf{r}''$ 的外積形式，大幅簡化運算。</p>
+
+<div class="box thm">
+  <span class="label">定理 7　一般參數之曲率公式與平面曲線特例</span>
+  <p>設 $\mathbf{r}(t)$ 為 $C^2$ 平滑空間曲線（$\mathbf{r}'(t)\ne\mathbf{0}$），則其曲率為</p>
+  $$\kappa(t) = \frac{|\mathbf{r}'(t)\times\mathbf{r}''(t)|}{|\mathbf{r}'(t)|^3}.$$
+  <p>特別地，對平面顯函數曲線 $y=f(x)$（$f$ 二階可微），取 $\mathbf{r}(x)=\langle x,f(x),0\rangle$，則曲率公式簡化為</p>
+  $$\kappa(x) = \frac{|f''(x)|}{\bigl(1 + (f'(x))^2\bigr)^{3/2}}.$$
+  <p><strong>證明：</strong>記速率 $v(t)=\dfrac{ds}{dt}=|\mathbf{r}'(t)|\gt 0$，則由 $\mathbf{T}=\mathbf{r}'/v$ 得 $\mathbf{r}'(t) = v(t)\mathbf{T}(t)$。對 $t$ 微分一次（套用定理 4(2) 純量乘積法則）：</p>
+  $$\mathbf{r}''(t) = v'(t)\mathbf{T}(t) + v(t)\mathbf{T}'(t).$$
+  <p>將 $\mathbf{r}'(t)$ 與 $\mathbf{r}''(t)$ 取外積，利用 $\mathbf{T}\times\mathbf{T}=\mathbf{0}$：</p>
+  $$\mathbf{r}'(t)\times\mathbf{r}''(t) = (v\mathbf{T})\times(v'\mathbf{T}+v\mathbf{T}') = v^2(\mathbf{T}\times\mathbf{T}').$$
+  <p>取長度：由定理 5 知 $\mathbf{T}\cdot\mathbf{T}'=0$（即 $\mathbf{T}\perp\mathbf{T}'$），又 $|\mathbf{T}|=1$，故 $|\mathbf{T}\times\mathbf{T}'|=|\mathbf{T}||\mathbf{T}'|\sin\frac{\pi}{2}=|\mathbf{T}'|$（當 $\mathbf{T}'=\mathbf{0}$ 時兩側亦同為 $0$）。於是</p>
+  $$|\mathbf{r}'(t)\times\mathbf{r}''(t)| = v^2|\mathbf{T}'(t)| \implies |\mathbf{T}'(t)| = \frac{|\mathbf{r}'(t)\times\mathbf{r}''(t)|}{v^2}.$$
+  <p>最後代入定義 3 的曲率公式 $\kappa=\dfrac{|\mathbf{T}'(t)|}{v}$，立得</p>
+  $$\kappa(t) = \frac{|\mathbf{r}'(t)\times\mathbf{r}''(t)|}{v^3} = \frac{|\mathbf{r}'(t)\times\mathbf{r}''(t)|}{|\mathbf{r}'(t)|^3}.$$
+  <p>對平面曲線 $\mathbf{r}(x)=\langle x,f(x),0\rangle$，有 $\mathbf{r}'=\langle 1,f'(x),0\rangle$、$\mathbf{r}''=\langle 0,f''(x),0\rangle$，故 $|\mathbf{r}'|=\sqrt{1+(f'(x))^2}$ 且 $\mathbf{r}'\times\mathbf{r}''=\langle 0,0,f''(x)\rangle$，代入上式即得 $\kappa(x)=\dfrac{|f''(x)|}{(1+(f'(x))^2)^{3/2}}$。 $\blacksquare$</p>
+</div>
+
+<p>檢驗半徑為 $R\gt 0$ 的圓 $\mathbf{r}(t)=\langle R\cos t,R\sin t,0\rangle$：$\mathbf{r}'=\langle -R\sin t,R\cos t,0\rangle$、$\mathbf{r}''=\langle -R\cos t,-R\sin t,0\rangle$，得 $|\mathbf{r}'|=R$、$|\mathbf{r}'\times\mathbf{r}''|=R^2$，故 $\kappa=\dfrac{R^2}{R^3}=\dfrac{1}{R}$！圓越急（半徑越小），曲率越大；直線則恆有 $\mathbf{r}'\times\mathbf{r}''=\mathbf{0}$，故處處曲率為 $0$。在曲線任一點 $P$（$\kappa\gt 0$），位於密切平面內、與曲線相切於 $P$、圓心在 $\mathbf{r}_C = \mathbf{r}(t) + \rho\mathbf{N}(t)$ 且半徑為 $\rho=1/\kappa$ 的圓，稱為<strong>密切圓（osculating circle）</strong>，它是與曲線在該點擬合至二階的最佳圓弧。</p>
+
+<svg viewBox="0 0 500 270" width="500" height="270" role="img" aria-label="密切圓、曲率中心與曲率半徑示意圖">
+  <defs>
+    <marker id="o-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2f5d8a"/>
+    </marker>
+    <marker id="o-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#b84233"/>
+    </marker>
+  </defs>
+  <!-- 拋物線曲線 (向下微彎，頂點在 P=(240, 200)) -->
+  <path d="M60,85 Q240,315 420,85" fill="none" stroke="#1f2933" stroke-width="2.8"/>
+  <!-- 密切圓：圓心 C=(240, 120), 半徑 R=80，切於 P=(240,200) -->
+  <circle cx="240" cy="120" r="80" fill="#eaf2fb" fill-opacity="0.45" stroke="#2f5d8a" stroke-width="2" stroke-dasharray="6,4"/>
+  <!-- 半徑線段 PC -->
+  <line x1="240" y1="200" x2="240" y2="120" stroke="#b84233" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <!-- 單位切向量 T 與主法向量 N -->
+  <line x1="240" y1="200" x2="322" y2="200" stroke="#2f5d8a" stroke-width="2.8" marker-end="url(#o-t)"/>
+  <line x1="240" y1="200" x2="240" y2="148" stroke="#b84233" stroke-width="2.8" marker-end="url(#o-n)"/>
+  <!-- 直角符號 -->
+  <rect x="240" y="189" width="11" height="11" fill="none" stroke="#5f6b7a" stroke-width="1.2"/>
+  <!-- 點 P 與圓心 C -->
+  <circle cx="240" cy="200" r="4.5" fill="#1f2933"/>
+  <circle cx="240" cy="120" r="4" fill="#b84233"/>
+  <!-- 標籤 -->
+  <text x="240" y="224" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933" paint-order="stroke" stroke="#fff" stroke-width="4">切點 P = r(t)</text>
+  <text x="330" y="205" font-size="15" font-weight="700" fill="#2f5d8a" paint-order="stroke" stroke="#fff" stroke-width="4">T</text>
+  <text x="218" y="168" font-size="15" font-weight="700" fill="#b84233" paint-order="stroke" stroke="#fff" stroke-width="4">N</text>
+  <text x="252" y="114" font-size="13" font-weight="700" fill="#b84233" paint-order="stroke" stroke="#fff" stroke-width="4">曲率中心 C = r(t) + ρN</text>
+  <text x="252" y="142" font-size="13" fill="#b84233" paint-order="stroke" stroke="#fff" stroke-width="4">半徑 ρ = 1/κ</text>
+  <text x="95" y="112" font-size="13" font-weight="600" fill="#1f2933" paint-order="stroke" stroke="#fff" stroke-width="4">原曲線 Γ</text>
+  <text x="334" y="64" font-size="13" font-weight="600" fill="#2f5d8a" paint-order="stroke" stroke="#fff" stroke-width="4">密切圓（曲率 = κ）</text>
+</svg>
+
+<h3>6.3 撓率 $\tau$、Frenet–Serret 公式與空間曲線基本定理</h3>
+<p>曲率 $\kappa$ 量測曲線在密切平面內的彎曲程度；但一條空間曲線還會「扭出」它當下的密切平面——例如螺旋線不斷往上爬升。量測密切平面（亦即副法向量 $\mathbf{B}$）隨弧長轉動速率的純量，稱為<strong>撓率（torsion）</strong>，記為 $\tau$。</p>
+
+<div class="box thm">
+  <span class="label">定理 8　Frenet–Serret 公式與撓率計算公式</span>
+  <p>設 $\mathbf{r}(t)$ 為 $C^3$ 平滑空間曲線，且處處滿足 $\kappa(t)\gt 0$（即 $\mathbf{r}'\times\mathbf{r}''\ne\mathbf{0}$）。則：</p>
+  <ol>
+    <li><strong>Frenet–Serret 公式</strong>：存在唯一的純量函數 $\tau$（稱為<strong>撓率</strong>），使得隨動標架對弧長 $s$ 的導數滿足
+    $$\frac{d\mathbf{T}}{ds} = \kappa\mathbf{N}, \qquad \frac{d\mathbf{N}}{ds} = -\kappa\mathbf{T} + \tau\mathbf{B}, \qquad \frac{d\mathbf{B}}{ds} = -\tau\mathbf{N}.$$</li>
+    <li><strong>一般參數下之撓率計算公式</strong>：
+    $$\tau(t) = \frac{(\mathbf{r}'(t)\times\mathbf{r}''(t))\cdot\mathbf{r}'''(t)}{|\mathbf{r}'(t)\times\mathbf{r}''(t)|^2}.$$</li>
+  </ol>
+  <p><strong>證明：</strong></p>
+  <p><strong>(1)</strong> 第一式 $\dfrac{d\mathbf{T}}{ds}=\kappa\mathbf{N}$ 直接來自定義 3。以下推導第三式：因 $|\mathbf{B}|=1$，由定理 5 知 $\dfrac{d\mathbf{B}}{ds}\perp\mathbf{B}$。又由 $\mathbf{B}=\mathbf{T}\times\mathbf{N}$ 對 $s$ 微分（定理 4(4)）：</p>
+  $$\frac{d\mathbf{B}}{ds} = \frac{d\mathbf{T}}{ds}\times\mathbf{N} + \mathbf{T}\times\frac{d\mathbf{N}}{ds} = (\kappa\mathbf{N})\times\mathbf{N} + \mathbf{T}\times\frac{d\mathbf{N}}{ds} = \mathbf{T}\times\frac{d\mathbf{N}}{ds}.$$
+  <p>由外積與兩輸入向量正交的性質，上式右端垂直於 $\mathbf{T}$！既然 $\dfrac{d\mathbf{B}}{ds}$ 同時垂直於 $\mathbf{B}$ 與 $\mathbf{T}$，它必平行於單位向量 $\mathbf{N}$。故存在唯一純量函數 $\tau$（依慣例帶負號定義，使右手螺旋線之撓率為正）滿足 $\dfrac{d\mathbf{B}}{ds} = -\tau\mathbf{N}$。</p>
+  <p>再證第二式：由於 $(\mathbf{T},\mathbf{N},\mathbf{B})$ 為右手單位正交標架，有 $\mathbf{N}=\mathbf{B}\times\mathbf{T}$。對 $s$ 微分並代入剛證得的第一、三式：</p>
+  $$\frac{d\mathbf{N}}{ds} = \frac{d\mathbf{B}}{ds}\times\mathbf{T} + \mathbf{B}\times\frac{d\mathbf{T}}{ds} = (-\tau\mathbf{N})\times\mathbf{T} + \mathbf{B}\times(\kappa\mathbf{N}) = \tau(\mathbf{T}\times\mathbf{N}) - \kappa(\mathbf{N}\times\mathbf{B}) = \tau\mathbf{B} - \kappa\mathbf{T}.$$
+  <p><strong>(2)</strong> 記速率 $v=\dfrac{ds}{dt}\gt 0$。由定理 7 證明已知 $\mathbf{r}'=v\mathbf{T}$，且</p>
+  $$\mathbf{r}'' = v'\mathbf{T} + v\frac{d\mathbf{T}}{ds}\frac{ds}{dt} = v'\mathbf{T} + \kappa v^2\mathbf{N}, \qquad \mathbf{r}'\times\mathbf{r}'' = \kappa v^3(\mathbf{T}\times\mathbf{N}) = \kappa v^3\mathbf{B}.$$
+  <p>由此立得 $|\mathbf{r}'\times\mathbf{r}''|^2 = \kappa^2 v^6$。接著將 $\mathbf{r}'' = v'\mathbf{T} + \kappa v^2\mathbf{N}$ 再對 $t$ 微分一次（套用連鎖律 $\dfrac{d}{dt}=v\dfrac{d}{ds}$ 與剛證得的 Frenet–Serret 公式）：</p>
+  $$\begin{aligned}
+  \mathbf{r}''' &= v''\mathbf{T} + v'(v\kappa\mathbf{N}) + (\kappa v^2)'\mathbf{N} + \kappa v^2\bigl(v(-\kappa\mathbf{T}+\tau\mathbf{B})\bigr) \\
+  &= \bigl(v''-\kappa^2 v^3\bigr)\mathbf{T} + \bigl(\kappa v v' + (\kappa v^2)'\bigr)\mathbf{N} + \kappa\tau v^3\mathbf{B}.
+  \end{aligned}$$
+  <p>將 $\mathbf{r}'\times\mathbf{r}'' = \kappa v^3\mathbf{B}$ 與 $\mathbf{r}'''$ 作內積，因 $\mathbf{B}\cdot\mathbf{T}=\mathbf{B}\cdot\mathbf{N}=0$ 且 $\mathbf{B}\cdot\mathbf{B}=1$，立得</p>
+  $$(\mathbf{r}'\times\mathbf{r}'')\cdot\mathbf{r}''' = \kappa^2 v^6 \tau = |\mathbf{r}'\times\mathbf{r}''|^2\tau \implies \tau(t) = \frac{(\mathbf{r}'\times\mathbf{r}'')\cdot\mathbf{r}'''}{|\mathbf{r}'\times\mathbf{r}''|^2}. \qquad\blacksquare$$
+</div>
+
+<p>Frenet–Serret 公式可以記成一個優雅的反對稱矩陣結構：</p>
+$$\frac{d}{ds}\begin{pmatrix}\mathbf{T}\\ \mathbf{N}\\ \mathbf{B}\end{pmatrix} = \begin{pmatrix}0 & \kappa & 0\\ -\kappa & 0 & \tau\\ 0 & -\tau & 0\end{pmatrix}\begin{pmatrix}\mathbf{T}\\ \mathbf{N}\\ \mathbf{B}\end{pmatrix}.$$
+<p>令人讚嘆的是，曲率 $\kappa(s)$ 與撓率 $\tau(s)$ 這兩個純量函數，就已經完全鎖定了三維空間曲線的形狀！</p>
+
+<div class="box thm">
+  <span class="label">定理 9　空間曲線基本定理（Fundamental Theorem of Space Curves）</span>
+  <p>設 $\kappa(s)\gt 0$ 為區間 $I$ 上的 $C^1$ 函數，$\tau(s)$ 為 $I$ 上的連續函數。則存在一條以 $s$ 為弧長參數的空間曲線，其曲率與撓率恰為 $\kappa(s)$ 與 $\tau(s)$；而且任何兩條具有相同 $\kappa(s)$ 與 $\tau(s)$ 的空間曲線，彼此只差一個三維剛體運動（平移與旋轉）。</p>
+  <p><strong>（本課不證：</strong>嚴格證明需使用常微分方程組解的存在與唯一性定理，於微分幾何與常微分方程課程中詳述。）</p>
+</div>
+
+<h3>6.4 加速度的切向與法向分解</h3>
+<p>在物理學的曲線運動中，無論質點在空間裡多麼劇烈地轉彎加速，它的加速度向量 $\mathbf{a}(t)$ 永遠完全落在「密切平面」內（不含 $\mathbf{B}$ 分量！），且自然拆成「改變速率快慢」的切向加速度與「改變行進方向」的向心（法向）加速度。</p>
+
+<div class="box thm">
+  <span class="label">定理 10　加速度的切向與法向分解</span>
+  <p>設質點位置為 $C^2$ 平滑曲線 $\mathbf{r}(t)$，速度 $\mathbf{v}=\mathbf{r}'$，速率 $v=|\mathbf{v}|\gt 0$，加速度 $\mathbf{a}=\mathbf{r}''$。則加速度恆可分解為</p>
+  $$\mathbf{a}(t) = a_T\mathbf{T} + a_N\mathbf{N},$$
+  <p>其中<strong>切向加速度分量 $a_T$</strong> 與<strong>法向加速度分量 $a_N$</strong> 分別為：</p>
+  $$a_T = \frac{dv}{dt} = \frac{\mathbf{r}'(t)\cdot\mathbf{r}''(t)}{|\mathbf{r}'(t)|}, \qquad a_N = \kappa v^2 = \frac{|\mathbf{r}'(t)\times\mathbf{r}''(t)|}{|\mathbf{r}'(t)|} = \sqrt{|\mathbf{a}(t)|^2 - a_T^2}.$$
+  <p><strong>證明：</strong>由 $\mathbf{r}'=v\mathbf{T}$ 對 $t$ 微分，並用定理 7 證明中的 $\mathbf{T}'=\kappa v\mathbf{N}$，得 $\mathbf{a}=\mathbf{r}'' = v'\mathbf{T} + \kappa v^2\mathbf{N}$（當 $\kappa=0$ 時 $\mathbf{r}''=v'\mathbf{T}$，此時 $a_N=0$ 仍成立）。對 $a_T=v'$，將 $v^2=\mathbf{r}'\cdot\mathbf{r}'$ 兩邊對 $t$ 微分得 $2vv'=2\mathbf{r}'\cdot\mathbf{r}''$，除以 $2v\gt 0$ 立得 $a_T=\dfrac{\mathbf{r}'\cdot\mathbf{r}''}{|\mathbf{r}'|}$。對 $a_N=\kappa v^2$，代入定理 7 的 $\kappa=\dfrac{|\mathbf{r}'\times\mathbf{r}''|}{v^3}$ 即得 $a_N=\dfrac{|\mathbf{r}'\times\mathbf{r}''|}{v}=\dfrac{|\mathbf{r}'\times\mathbf{r}''|}{|\mathbf{r}'|}$。最後因 $\mathbf{T}\perp\mathbf{N}$ 且皆為單位向量，由畢氏定理 $|\mathbf{a}|^2=a_T^2+a_N^2$，又 $a_N=\kappa v^2\ge 0$，故 $a_N=\sqrt{|\mathbf{a}|^2-a_T^2}$。 $\blacksquare$</p>
+</div>
+
+<svg viewBox="0 0 500 270" width="500" height="270" role="img" aria-label="加速度向量切向分量與法向分量分解示意圖">
+  <defs>
+    <marker id="a-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2f5d8a"/>
+    </marker>
+    <marker id="a-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#b84233"/>
+    </marker>
+    <marker id="a-tot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#6b469c"/>
+    </marker>
+  </defs>
+  <!-- 彎曲軌道：二次貝茲弧線 -->
+  <path d="M55,215 Q225,18 435,200" fill="none" stroke="#1f2933" stroke-width="2.8"/>
+  <!-- 計算二次貝茲 Q(t)=(1-t)^2(55,215)+2t(1-t)(225,18)+t^2(435,200)，在 t=0.45:
+       x = 0.3025*55 + 0.495*225 + 0.2025*435 = 16.6 + 111.4 + 88.1 = 216
+       y = 0.3025*215 + 0.495*18 + 0.2025*200 = 65.0 + 8.9 + 40.5 = 114.4
+       切線斜率 dy/dx = [2(1-t)(18-215)+2t(200-18)] / [2(1-t)(225-55)+2t(435-225)]
+       = [1.1(-197)+0.9(182)] / [1.1(170)+0.9(210)] = [-216.7+163.8] / [187+189] = -52.9 / 376 = -0.141 -->
+  <!-- 單位切方向 (0.990, -0.140), 單位法方向 (0.140, 0.990) -->
+  <!-- P=(216,114), aT*T 終點 (216+139, 114-20)=(355,94), aN*N 終點 (216+15, 114+109)=(231,223), a 終點 (370, 203) -->
+  <!-- 分解矩形虛線 -->
+  <line x1="355" y1="94" x2="370" y2="203" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="231" y1="223" x2="370" y2="203" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <!-- 切向分量 aT T -->
+  <line x1="216" y1="114" x2="355" y2="94" stroke="#2f5d8a" stroke-width="2.8" marker-end="url(#a-v)"/>
+  <!-- 法向分量 aN N -->
+  <line x1="216" y1="114" x2="231" y2="223" stroke="#b84233" stroke-width="2.8" marker-end="url(#a-n)"/>
+  <!-- 總加速度 a -->
+  <line x1="216" y1="114" x2="370" y2="203" stroke="#6b469c" stroke-width="3.2" marker-end="url(#a-tot)"/>
+  <!-- 直角符號 -->
+  <path d="M230,112 L232,126 L218,128" fill="none" stroke="#5f6b7a" stroke-width="1.2"/>
+  <circle cx="216" cy="114" r="4.5" fill="#1f2933"/>
+  <!-- 標籤 -->
+  <text x="196" y="101" font-size="14" font-weight="700" fill="#1f2933" paint-order="stroke" stroke="#fff" stroke-width="4">P</text>
+  <text x="315" y="76" font-size="14" font-weight="700" fill="#2f5d8a" paint-order="stroke" stroke="#fff" stroke-width="4">切向分量 a_T T = v' T</text>
+  <text x="86" y="230" font-size="14" font-weight="700" fill="#b84233" paint-order="stroke" stroke="#fff" stroke-width="4">法向分量 a_N N = κv² N</text>
+  <text x="490" y="226" text-anchor="end" font-size="14" font-weight="700" fill="#6b469c" paint-order="stroke" stroke="#fff" stroke-width="4">a = a_T T + a_N N</text>
+  <rect x="18" y="14" width="188" height="44" rx="6" fill="#fcf8e6" stroke="#e4e1d8"/>
+  <text x="28" y="33" font-size="13" font-weight="700" fill="#1f2933">a 永遠落在密切平面內</text>
+  <text x="28" y="50" font-size="12" fill="#5f6b7a">滿足 |a|² = a_T² + a_N²</text>
+</svg>
+
+<div class="box ex">
+  <span class="label">例題 6　圓柱螺旋線的 Frenet–Serret 標架、常數曲率與常數撓率</span>
+  <p>對圓柱螺旋線 $\mathbf{r}(t)=\langle a\cos t,\ a\sin t,\ bt\rangle$（$a\gt 0,\ b\gt 0$），求其 $\mathbf{T}(t)$、$\mathbf{N}(t)$、$\mathbf{B}(t)$、曲率 $\kappa$ 與撓率 $\tau$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>記 $c=\sqrt{a^2+b^2}\gt 0$。先求前三階導數：</p>
+    $$\mathbf{r}'(t)=\langle -a\sin t,\ a\cos t,\ b\rangle,\quad \mathbf{r}''(t)=\langle -a\cos t,\ -a\sin t,\ 0\rangle,\quad \mathbf{r}'''(t)=\langle a\sin t,\ -a\cos t,\ 0\rangle.$$
+    <p>因 $|\mathbf{r}'(t)|=c$ 為常數，立得單位切向量：</p>
+    $$\mathbf{T}(t) = \frac{1}{c}\langle -a\sin t,\ a\cos t,\ b\rangle.$$
+    <p>微分得 $\mathbf{T}'(t)=\dfrac{a}{c}\langle -\cos t,\ -\sin t,\ 0\rangle$，其長度為 $|\mathbf{T}'(t)|=\dfrac{a}{c}$，故主法向量與曲率分別為：</p>
+    $$\mathbf{N}(t) = \langle -\cos t,\ -\sin t,\ 0\rangle, \qquad \kappa = \frac{|\mathbf{T}'(t)|}{|\mathbf{r}'(t)|} = \frac{a/c}{c} = \frac{a}{a^2+b^2}.$$
+    <p>（幾何意義：$\mathbf{N}(t)$ 永遠水平指向 $z$ 軸軸心！）再求副法向量：</p>
+    $$\mathbf{B}(t) = \mathbf{T}(t)\times\mathbf{N}(t) = \frac{1}{c}\begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\ -a\sin t&a\cos t&b\\ -\cos t&-\sin t&0\end{vmatrix} = \frac{1}{c}\langle b\sin t,\ -b\cos t,\ a\rangle.$$
+    <p>最後求撓率 $\tau$（直接由定理 8(2) 或由 $\mathbf{B}'(t) = \frac{b}{c}\langle\cos t,\sin t,0\rangle = -\frac{b}{c}\mathbf{N}(t)$）：</p>
+    $$\frac{d\mathbf{B}}{ds} = \frac{\mathbf{B}'(t)}{c} = -\frac{b}{c^2}\mathbf{N}(t) \implies \tau = \frac{b}{a^2+b^2}.$$
+    <p>圓柱螺旋線的 $\kappa$ 與 $\tau$ 皆為常數！檢驗極端特例：當 $b\to 0$ 時退化為半徑 $a$ 的平面圓，得 $\kappa=1/a$、$\tau=0$。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7　扭曲三次曲線的曲率、撓率與加速度分解</span>
+  <p>考慮空間曲線 $\mathbf{r}(t)=\left\langle t,\ t^2,\ \dfrac{2}{3}t^3\right\rangle$，求曲線在 $t=1$ 處的：(1) 曲率 $\kappa(1)$ 與撓率 $\tau(1)$；(2) 切向加速度 $a_T(1)$ 與法向加速度 $a_N(1)$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>先計算前三階導數並代入 $t=1$：</p>
+    $$\mathbf{r}'(t)=\langle 1,\ 2t,\ 2t^2\rangle,\qquad \mathbf{r}''(t)=\langle 0,\ 2,\ 4t\rangle,\qquad \mathbf{r}'''(t)=\langle 0,\ 0,\ 4\rangle.$$
+    <p>在 $t=1$ 處有 $\mathbf{r}'(1)=\langle 1,2,2\rangle$、$\mathbf{r}''(1)=\langle 0,2,4\rangle$、$\mathbf{r}'''(1)=\langle 0,0,4\rangle$。計算速率與外積：</p>
+    $$|\mathbf{r}'(1)| = \sqrt{1^2+2^2+2^2} = 3,$$
+    $$\mathbf{r}'(1)\times\mathbf{r}''(1) = \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\ 1&2&2\\ 0&2&4\end{vmatrix} = \langle 4,\ -4,\ 2\rangle \implies |\mathbf{r}'(1)\times\mathbf{r}''(1)| = \sqrt{16+16+4} = 6.$$
+    <p><strong>(1)</strong> 由定理 7 與定理 8(2)：</p>
+    $$\kappa(1) = \frac{|\mathbf{r}'(1)\times\mathbf{r}''(1)|}{|\mathbf{r}'(1)|^3} = \frac{6}{3^3} = \frac{2}{9}, \qquad \tau(1) = \frac{(\mathbf{r}'(1)\times\mathbf{r}''(1))\cdot\mathbf{r}'''(1)}{|\mathbf{r}'(1)\times\mathbf{r}''(1)|^2} = \frac{2\cdot 4}{6^2} = \frac{8}{36} = \frac{2}{9}.$$
+    <p><strong>(2)</strong> 由定理 10：</p>
+    $$a_T(1) = \frac{\mathbf{r}'(1)\cdot\mathbf{r}''(1)}{|\mathbf{r}'(1)|} = \frac{1(0)+2(2)+2(4)}{3} = \frac{12}{3} = 4, \qquad a_N(1) = \frac{|\mathbf{r}'(1)\times\mathbf{r}''(1)|}{|\mathbf{r}'(1)|} = \frac{6}{3} = 2.$$
+    <p>驗算畢氏定理：$a_T^2+a_N^2 = 4^2+2^2 = 20 = 0^2+2^2+4^2 = |\mathbf{r}''(1)|^2$，完全吻合！</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8　拋物線頂點處的曲率與密切圓</span>
+  <p>求平面拋物線 $y=x^2$ 在頂點 $(0,0)$ 處的曲率 $\kappa(0)$、曲率半徑 $\rho$ 與密切圓方程式。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>對 $f(x)=x^2$，有 $f'(x)=2x$、$f''(x)=2$。由定理 7 平面曲線特例：</p>
+    $$\kappa(x) = \frac{|2|}{\bigl(1+4x^2\bigr)^{3/2}} \implies \kappa(0) = 2, \qquad \rho = \frac{1}{\kappa(0)} = \frac{1}{2}.$$
+    <p>在頂點 $(0,0)$ 處，拋物線切線為 $x$ 軸（$\mathbf{T}=\langle 1,0\rangle$）且開口向上，故主法向量指向凹側上方 $\mathbf{N}=\langle 0,1\rangle$。曲率中心為 $(0,0)+\frac{1}{2}\langle 0,1\rangle = \left(0,\dfrac{1}{2}\right)$，因此密切圓方程式為：</p>
+    $$x^2 + \left(y - \frac{1}{2}\right)^2 = \frac{1}{4}.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9　兩曲面交線的參數化、切線、曲率與零撓率驗證</span>
+  <p>設空間曲線 $C$ 為圓柱面 $x^2+y^2=4$ 與平面 $y+z=5$ 的交線。</p>
+  <ol>
+    <li>寫出交線 $C$ 的向量值參數式 $\mathbf{r}(t)$（$0\le t\le 2\pi$），並求其在點 $P(2,0,5)$ 處的切線參數方程式。</li>
+    <li>計算曲線 $C$ 在點 $P(2,0,5)$ 處的曲率 $\kappa$，並直接以撓率公式驗證 $\tau(t)\equiv 0$（說明其為平面曲線）。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 在 $xy$ 平面投影上滿足圓柱方程式 $x^2+y^2=4$，自然參數化為 $x=2\cos t$、$y=2\sin t$（$0\le t\le 2\pi$）。再代入平面方程式 $y+z=5$ 解出 $z=5-y=5-2\sin t$，即得交線向量函數：</p>
+    $$\mathbf{r}(t) = \langle 2\cos t,\ 2\sin t,\ 5-2\sin t\rangle \qquad (0\le t\le 2\pi).$$
+    <p>（幾何上，斜平面截圓柱面所得的交線為空間中的一個<strong>橢圓</strong>。）點 $P(2,0,5)$ 對應 $t=0$。微分向量：</p>
+    $$\mathbf{r}'(t) = \langle -2\sin t,\ 2\cos t,\ -2\cos t\rangle \implies \mathbf{r}'(0) = \langle 0,\ 2,\ -2\rangle.$$
+    <p>故在 $P(2,0,5)$ 處的切線參數方程式為 $x=2,\ y=2u,\ z=5-2u$（$u\in\mathbb{R}$）。</p>
+    <p><strong>(2)</strong> 繼續求二階與三階導向量：</p>
+    $$\mathbf{r}''(t) = \langle -2\cos t,\ -2\sin t,\ 2\sin t\rangle,\qquad \mathbf{r}'''(t) = \langle 2\sin t,\ -2\cos t,\ 2\cos t\rangle = -\mathbf{r}'(t).$$
+    <p>在 $t=0$ 處，$|\mathbf{r}'(0)|=\sqrt{0+4+4}=2\sqrt{2}$，且 $\mathbf{r}''(0)=\langle -2,0,0\rangle$。計算外積：</p>
+    $$\mathbf{r}'(0)\times\mathbf{r}''(0) = \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\ 0&2&-2\\ -2&0&0\end{vmatrix} = \langle 0,\ 4,\ 4\rangle \implies |\mathbf{r}'(0)\times\mathbf{r}''(0)| = 4\sqrt{2}.$$
+    <p>代入定理 7 得曲率：</p>
+    $$\kappa(0) = \frac{4\sqrt{2}}{(2\sqrt{2})^3} = \frac{4\sqrt{2}}{16\sqrt{2}} = \frac{1}{4}.$$
+    <p>最後檢驗撓率：對任意 $t$，因為 $\mathbf{r}'''(t)=-\mathbf{r}'(t)$ 與 $\mathbf{r}'(t)$ 平行，故 $\mathbf{r}'(t)\times\mathbf{r}''(t)$ 垂直於 $\mathbf{r}'''(t)$，亦即</p>
+    $$(\mathbf{r}'(t)\times\mathbf{r}''(t))\cdot\mathbf{r}'''(t) = -(\mathbf{r}'(t)\times\mathbf{r}''(t))\cdot\mathbf{r}'(t) = 0 \implies \tau(t) \equiv 0,$$
+    <p>與整條曲線完全落在固定平面 $y+z=5$ 上之幾何事實完全吻合。</p>
+  </div></details>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、常見錯誤與解題策略</h2>
+
+<div class="box warn">
+  <span class="label">⚠️ 五大易犯錯誤與避坑檢查清單</span>
+  <ol>
+    <li><strong>誤把外積當作滿足結合律或交換律</strong>：寫 $\dfrac{d}{dt}(\mathbf{u}\times\mathbf{v})$ 時，若把第二項寫成 $\mathbf{v}'\times\mathbf{u}$ 會差一個負號；計算三重外積 $\mathbf{a}\times(\mathbf{b}\times\mathbf{c})$ 務必看清括號位置再套用 BAC–CAB 公式。</li>
+    <li><strong>兩平行線誤套用歪斜線距離公式</strong>：若兩直線平行，則 $\mathbf{v}_1\times\mathbf{v}_2=\mathbf{0}$，定理 3(3) 分母為 $0$ 失效！遇到兩直線求距時，<strong>第一步必先算 $\mathbf{v}_1\times\mathbf{v}_2$</strong>：若為 $\mathbf{0}$，改取 $L_2$ 上一點套用「點到直線距離」公式即可。</li>
+    <li><strong>二次曲面配方漏平衡常數項，或混淆單葉與雙葉雙曲面</strong>：把平方項全移到左邊、右邊化為 $+1$ 後，只需數左邊負號個數——<strong>零個負號是橢球面、一個負號是單葉雙曲面、兩個負號是雙葉雙曲面</strong>（若右邊為 $0$ 則是橢圓錐面）。</li>
+    <li><strong>計算曲率時忘了除以速率 $|\mathbf{r}'(t)|$</strong>：定義 $\kappa = \left|\dfrac{d\mathbf{T}}{ds}\right| = \dfrac{|\mathbf{T}'(t)|}{|\mathbf{r}'(t)|}$！只有當 $t$ 本身就是弧長參數（$|\mathbf{r}'|\equiv 1$）時才等於 $|\mathbf{T}'(t)|$。實戰中直接用 $\kappa=\dfrac{|\mathbf{r}'\times\mathbf{r}''|}{|\mathbf{r}'|^3}$ 既省力又不易漏除。</li>
+    <li><strong>混淆速度變化率的大小 $|d\mathbf{v}/dt|$ 與速率變化率 $d|\mathbf{v}|/dt$</strong>：$|\mathbf{a}|=\left|\dfrac{d\mathbf{v}}{dt}\right|=\sqrt{a_T^2+a_N^2}$ 是總加速度大小，而 $a_T=\dfrac{d|\mathbf{v}|}{dt}$ 只是切向分量。例如等速率圓周運動中 $a_T=0$，但總加速度 $|\mathbf{a}|=a_N=v^2/R\ne 0$！</li>
+  </ol>
+</div>
+
+<!-- ===================== 八 ===================== -->
+<h2>八、空間幾何與曲線公式決策速查表</h2>
+
+<table>
+  <tr><th>題型與目標</th><th>優先選用公式／工具</th><th>前置檢核條件</th></tr>
+  <tr><td>三向量共面或平行六面體體積</td><td>$V=|(\mathbf{a}\times\mathbf{b})\cdot\mathbf{c}|=\left|\det[\mathbf{a};\mathbf{b};\mathbf{c}]\right|$</td><td>四面體體積記得乘 $\dfrac{1}{6}$</td></tr>
+  <tr><td>點到平面／點到直線距離</td><td>$d(Q,E)=\dfrac{|\overrightarrow{P_0Q}\cdot\mathbf{n}|}{|\mathbf{n}|}$；$d(Q,L)=\dfrac{|\overrightarrow{P_0Q}\times\mathbf{v}|}{|\mathbf{v}|}$</td><td>平面取法向量 $\mathbf{n}$；直線取方向向量 $\mathbf{v}$</td></tr>
+  <tr><td>兩直線距離</td><td>$\mathbf{v}_1\times\mathbf{v}_2\ne\mathbf{0}$ 用 $\dfrac{|\overrightarrow{P_1P_2}\cdot(\mathbf{v}_1\times\mathbf{v}_2)|}{|\mathbf{v}_1\times\mathbf{v}_2|}$</td><td>若 $\mathbf{v}_1\times\mathbf{v}_2=\mathbf{0}$（平行），改算點到直線距</td></tr>
+  <tr><td>辨識一般二次曲面</td><td>先配方消去一次項，再看截痕（$x,y,z=k$）</td><td>缺一變數即為柱面；平方項右側化為 $+1$ 或 $0$</td></tr>
+  <tr><td>求空間曲線弧長／弧長參數化</td><td>$L=\int_a^b|\mathbf{r}'(t)|\,dt$；$s(t)=\int_a^t|\mathbf{r}'(u)|\,du$</td><td>確認曲線在區間內無重複掃描且 $|\mathbf{r}'|$ 連續</td></tr>
+  <tr><td>求曲率 $\kappa$ 與撓率 $\tau$</td><td>$\kappa=\dfrac{|\mathbf{r}'\times\mathbf{r}''|}{|\mathbf{r}'|^3}$；$\tau=\dfrac{(\mathbf{r}'\times\mathbf{r}'')\cdot\mathbf{r}'''}{|\mathbf{r}'\times\mathbf{r}''|^2}$</td><td>若題目問單一點 $t=t_0$，先代入 $t_0$ 再算外積最省力</td></tr>
+  <tr><td>求切向與法向加速度 $a_T,a_N$</td><td>$a_T=\dfrac{\mathbf{r}'\cdot\mathbf{r}''}{|\mathbf{r}'|}$；$a_N=\dfrac{|\mathbf{r}'\times\mathbf{r}''|}{|\mathbf{r}'|}=\sqrt{|\mathbf{a}|^2-a_T^2}$</td><td>永遠滿足 $a_N\ge 0$ 與 $|\mathbf{a}|^2=a_T^2+a_N^2$</td></tr>
+</table>
+
+<!-- ===================== 九 ===================== -->
+<h2>九、隨堂練習</h2>
+<p>以下 8 題對應本課各節核心觀念，建議先在作答區完成推導，再展開完整解答核對。</p>
+
+<ol class="practice">
+  <li>已知三空間向量 $\mathbf{u}=\langle 1,2,-1\rangle$、$\mathbf{v}=\langle 2,-1,3\rangle$、$\mathbf{w}=\langle k,1,2\rangle$ 共面，求實數 $k$ 之值。
+    <div class="answer-space"></div>
+  </li>
+  <li>給定空間點 $Q(3,1,3)$，求：(a) $Q$ 到平面 $E:2x-y+2z=5$ 的距離；(b) $Q$ 到直線 $L:\mathbf{r}(t)=\langle 1+t,\ 1-2t,\ 1+2t\rangle$ 的距離。
+    <div class="answer-space"></div>
+  </li>
+  <li>將下列兩二次曲面化為標準式並辨識其類型與中心（或頂點）：<br>
+  (a) $x^2+4y^2-z^2-2x+8y+4=0$；　(b) $z=4x^2+y^2-8x+2y+5$。
+    <div class="answer-space"></div>
+  </li>
+  <li>求向量值函數 $\mathbf{r}(t)=\left\langle \dfrac{\sin(2t)}{t},\ \dfrac{e^t-1}{t},\ \cos t\right\rangle$ 當 $t\to 0$ 時的極限。
+    <div class="answer-space"></div>
+  </li>
+  <li>求圓柱螺旋線 $\mathbf{r}(t)=\langle 3\cos t,\ 3\sin t,\ 4t\rangle$ 在 $0\le t\le 2\pi$ 上的弧長，並以 $t=0$ 為起點寫出其弧長參數化 $\tilde{\mathbf{r}}(s)$。
+    <div class="answer-space"></div>
+  </li>
+  <li>求空間螺線 $\mathbf{r}(t)=\langle e^t\cos t,\ e^t\sin t,\ e^t\rangle$ 在 $0\le t\le \ln 2$ 上的弧長。
+    <div class="answer-space"></div>
+  </li>
+  <li>對螺旋線 $\mathbf{r}(t)=\langle 4\cos t,\ 4\sin t,\ 3t\rangle$，求其在 $t=0$ 處的 Frenet–Serret 標架 $(\mathbf{T},\mathbf{N},\mathbf{B})$、曲率 $\kappa$ 與撓率 $\tau$。
+    <div class="answer-space"></div>
+  </li>
+  <li>一質點沿曲線 $\mathbf{r}(t)=\langle 2t,\ t^2,\ \ln t\rangle$（$t\gt 0$）運動，求在 $t=1$ 處的切向加速度 $a_T$ 與法向加速度 $a_N$。
+    <div class="answer-space"></div>
+  </li>
+</ol>
+
+<details><summary>看隨堂練習完整解答</summary><div>
+  <ol>
+    <li>由定理 2(3)，三向量共面若且唯若 $(\mathbf{u}\times\mathbf{v})\cdot\mathbf{w}=0$。先算 $\mathbf{u}\times\mathbf{v}=\langle 6-1,\ -2-3,\ -1-4\rangle = \langle 5,-5,-5\rangle$，再作內積：
+    $$5k - 5(1) - 5(2) = 5k - 15 = 0 \implies k = 3.$$</li>
+    <li><strong>(a)</strong> 由定理 3(1)：$d(Q,E)=\dfrac{|2(3)-1+2(3)-5|}{\sqrt{2^2+(-1)^2+2^2}} = \dfrac{|6|}{3} = 2$。<br>
+    <strong>(b)</strong> 取 $P_0(1,1,1)\in L$、$\mathbf{v}=\langle 1,-2,2\rangle$（$|\mathbf{v}|=3$），則 $\overrightarrow{P_0Q}=\langle 2,0,2\rangle$。計算外積 $\overrightarrow{P_0Q}\times\mathbf{v} = \langle 4,-2,-4\rangle$，長度為 $\sqrt{16+4+16}=6$，故 $d(Q,L)=\dfrac{6}{3}=2$。</li>
+    <li><strong>(a)</strong> 配方得 $(x-1)^2 + 4(y+1)^2 - z^2 = -4+1+4 = 1$，即 $(x-1)^2+\dfrac{(y+1)^2}{1/4}-z^2=1$，為以 <strong>$(1,-1,0)$</strong> 為中心、軸平行 $z$ 軸之<strong>單葉雙曲面</strong>。<br>
+    <strong>(b)</strong> 配方得 $z = 4(x-1)^2 + (y+1)^2$，為以 <strong>$(1,-1,0)$</strong> 為頂點、開口向 $+z$ 方向之<strong>橢圓拋物面</strong>。</li>
+    <li>逐分量取極限：$\lim_{t\to 0}\dfrac{\sin(2t)}{t}=2$，$\lim_{t\to 0}\dfrac{e^t-1}{t}=1$，$\lim_{t\to 0}\cos t=1$，故極限為 <strong>$\langle 2,1,1\rangle$</strong>。</li>
+    <li>$\mathbf{r}'(t)=\langle -3\sin t,\ 3\cos t,\ 4\rangle$，速率 $|\mathbf{r}'(t)|=\sqrt{9+16}=5$。故 $L=\int_0^{2\pi}5\,dt=10\pi$。弧長函數 $s=5t\implies t=s/5$，弧長參數化為 $\tilde{\mathbf{r}}(s)=\left\langle 3\cos\dfrac{s}{5},\ 3\sin\dfrac{s}{5},\ \dfrac{4s}{5}\right\rangle$。</li>
+    <li>$\mathbf{r}'(t)=\langle e^t(\cos t-\sin t),\ e^t(\sin t+\cos t),\ e^t\rangle$，平方相加得 $|\mathbf{r}'(t)|^2 = e^{2t}(2+1)=3e^{2t}$，故 $|\mathbf{r}'(t)|=\sqrt{3}\,e^t$。弧長為
+    $$L = \int_0^{\ln 2}\sqrt{3}\,e^t\,dt = \sqrt{3}\bigl(e^{\ln 2}-e^0\bigr) = \sqrt{3}(2-1) = \sqrt{3}.$$</li>
+    <li>代入例題 6（$a=4,\ b=3,\ c=\sqrt{4^2+3^2}=5$）：曲率 $\kappa=\dfrac{4}{25}$，撓率 $\tau=\dfrac{3}{25}$。在 $t=0$ 處直接代入得
+    $$\mathbf{T}(0) = \left\langle 0,\ \frac{4}{5},\ \frac{3}{5}\right\rangle,\qquad \mathbf{N}(0) = \langle -1,\ 0,\ 0\rangle,\qquad \mathbf{B}(0) = \left\langle 0,\ -\frac{3}{5},\ \frac{4}{5}\right\rangle.$$</li>
+    <li>微分得 $\mathbf{r}'(t)=\langle 2,\ 2t,\ 1/t\rangle$、$\mathbf{r}''(t)=\langle 0,\ 2,\ -1/t^2\rangle$。在 $t=1$ 處：$\mathbf{r}'(1)=\langle 2,2,1\rangle$（$|\mathbf{r}'(1)|=3$），$\mathbf{r}''(1)=\langle 0,2,-1\rangle$。計算內積 $\mathbf{r}'(1)\cdot\mathbf{r}''(1)=0+4-1=3$，外積 $\mathbf{r}'(1)\times\mathbf{r}''(1)=\langle -4,2,4\rangle$（長度 $6$）。由定理 10 得：
+    $$a_T(1) = \frac{3}{3} = 1, \qquad a_N(1) = \frac{6}{3} = 2.$$</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 十 ===================== -->
+<h2>十、課後習題</h2>
+<p>第 1–7 題為綜合計算與應用題，第 8–10 題為進階理論與向量證明題。</p>
+
+<ol class="practice">
+  <li><strong>兩歪斜線距離</strong>：已知直線 $L_1:\mathbf{r}_1(t)=\langle 2+t,\ -1+2t,\ -t\rangle$ 與 $L_2:\mathbf{r}_2(s)=\langle 1+2s,\ 1+s,\ 3+s\rangle$。驗證兩線為歪斜線並求其最短距離。</li>
+  <li><strong>二次曲面辨識</strong>：將下列兩方程式配方化為標準式，寫出曲面名稱、中心（或鞍點）與主要截痕：<br>
+  (a) $4x^2-y^2-z^2-8x-2y+4z-5=0$；　(b) $z = -4x^2+y^2+8x+2y-3$。</li>
+  <li><strong>兩空間曲線之交角</strong>：空間曲線 $\mathbf{r}_1(t)=\langle e^t,\ \sin t,\ t^2\rangle$ 與 $\mathbf{r}_2(u)=\langle 1+2u,\ u,\ u^2-u\rangle$ 相交於點 $(1,0,0)$。求兩曲線在該交點處的夾角（取銳角）。</li>
+  <li><strong>三維側風拋體運動</strong>：一物體自原點 $\mathbf{r}(0)=\langle 0,0,0\rangle$ 以初速 $\mathbf{v}(0)=\langle 10,0,20\rangle$ 拋出，受重力與水平側風影響而具定加速度 $\mathbf{a}(t)=\langle 0,2,-10\rangle$（單位皆採公制）。求物體再次落回地面 $z=0$（$t\gt 0$）的時刻、落地點坐標與著地瞬間速率。</li>
+  <li><strong>對數空間曲線弧長</strong>：求曲線 $\mathbf{r}(t)=\langle 2t,\ \ln t,\ t^2\rangle$ 在 $1\le t\le e$ 上的精確弧長。</li>
+  <li><strong>平面曲線密切圓與最大曲率</strong>：<br>
+  (a) 求曲線 $y=\ln(\cos x)$（$-\frac{\pi}{2}\lt x\lt\frac{\pi}{2}$）在 $x=0$ 處的曲率與密切圓方程式；<br>
+  (b) 求指數曲線 $y=e^x$ 上曲率達到最大值時的 $x$ 坐標及最大曲率值。</li>
+  <li><strong>指數雙曲型空間曲線之曲率與撓率</strong>：求曲線 $\mathbf{r}(t)=\langle e^t,\ e^{-t},\ \sqrt{2}\,t\rangle$ 在 $t=0$ 處的曲率 $\kappa(0)$ 與撓率 $\tau(0)$。</li>
+  <li><strong>【進階證明】球面運動之徑向加速度恆等式</strong>：設 $C^2$ 空間曲線 $\mathbf{r}(t)$ 完全落在以原點為球心、半徑為 $R\gt 0$ 的球面上（即 $|\mathbf{r}(t)|=R$ 恆成立）。證明其加速度 $\mathbf{a}(t)=\mathbf{r}''(t)$ 與速度 $\mathbf{v}(t)=\mathbf{r}'(t)$ 恆滿足
+  $$\mathbf{r}(t)\cdot\mathbf{a}(t) = -|\mathbf{v}(t)|^2.$$</li>
+  <li><strong>【進階證明】平面曲線之撓率充要條件</strong>：設 $\mathbf{r}(s)$ 為定義在區間 $I$ 上、以弧長為參數的 $C^3$ 空間曲線，且處處滿足 $\kappa(s)\gt 0$。證明：此曲線完全落在某一固定平面上，若且唯若其撓率恆為零（$\tau(s)\equiv 0$）。</li>
+  <li><strong>【進階證明】有心力場與軌道共面性（克卜勒平面運動定理）</strong>：設質點在有心力場中運動，即其加速度永遠平行於位置向量（$\mathbf{r}(t)\times\mathbf{a}(t)=\mathbf{0}$ 恆成立）。定義比角動量向量 $\mathbf{L}(t)=\mathbf{r}(t)\times\mathbf{v}(t)$，證明：<br>
+  (a) $\mathbf{L}(t)$ 為常數向量；<br>
+  (b) 若 $\mathbf{L}\ne\mathbf{0}$，則質點的整個運動軌道必完全落在過原點且以 $\mathbf{L}$ 為法向量的固定平面上。</li>
+</ol>
+
+<details><summary>看課後習題完整解答</summary><div>
+  <ol>
+    <li>讀出 $P_1(2,-1,0)$、$\mathbf{v}_1=\langle 1,2,-1\rangle$ 與 $P_2(1,1,3)$、$\mathbf{v}_2=\langle 2,1,1\rangle$。計算公垂方向 $\mathbf{n}=\mathbf{v}_1\times\mathbf{v}_2=\langle 3,-3,-3\rangle\ne\mathbf{0}$（$|\mathbf{n}|=3\sqrt{3}$），可知兩線不平行。又 $\overrightarrow{P_1P_2}=\langle -1,2,3\rangle$，內積 $\overrightarrow{P_1P_2}\cdot\mathbf{n}=-3-6-9=-18\ne 0$，故為歪斜線。距離為 $d=\dfrac{|-18|}{3\sqrt{3}}=2\sqrt{3}$。</li>
+    <li><strong>(a)</strong> 配方得 $4(x-1)^2-(y+1)^2-(z-2)^2 = 5+4-1-4 = 4$，兩邊除以 $4$ 得 $(x-1)^2-\dfrac{(y+1)^2}{4}-\dfrac{(z-2)^2}{4}=1$。平方項一正兩負、右側為 $1$，故為中心在 <strong>$(1,-1,2)$</strong>、軸平行 $x$ 軸的<strong>雙葉雙曲面</strong>（$|x-1|\gt 1$ 處截痕為圓，$|x-1|\lt 1$ 無交點）。<br>
+    <strong>(b)</strong> 配方得 $z = (y+1)^2 - 4(x-1)^2$，為鞍點在 <strong>$(1,-1,0)$</strong> 的<strong>雙曲拋物面（馬鞍面）</strong>（$x=1$ 截痕開口向上，$y=-1$ 截痕開口向下，$z=k\ne 0$ 為雙曲線）。</li>
+    <li>在點 $(1,0,0)$ 處對應 $t=0$ 與 $u=0$。求切向量：$\mathbf{r}_1'(t)=\langle e^t,\cos t,2t\rangle\implies \mathbf{r}_1'(0)=\langle 1,1,0\rangle$；$\mathbf{r}_2'(u)=\langle 2,1,2u-1\rangle\implies \mathbf{r}_2'(0)=\langle 2,1,-1\rangle$。計算夾角餘弦：
+    $$\cos\theta = \frac{\mathbf{r}_1'(0)\cdot\mathbf{r}_2'(0)}{|\mathbf{r}_1'(0)||\mathbf{r}_2'(0)|} = \frac{2+1+0}{\sqrt{2}\cdot\sqrt{6}} = \frac{3}{2\sqrt{3}} = \frac{\sqrt{3}}{2} \implies \theta = \frac{\pi}{6}.$$</li>
+    <li>逐分量積分：$\mathbf{v}(t)=\langle 10,\ 2t,\ 20-10t\rangle$，$\mathbf{r}(t)=\langle 10t,\ t^2,\ 20t-5t^2\rangle$。令 $z(t)=5t(4-t)=0$（$t\gt 0$）得落地時刻 <strong>$t=4$ 秒</strong>。代入得落地點 <strong>$(40,16,0)$</strong>，著地速度 $\mathbf{v}(4)=\langle 10,8,-20\rangle$，著地速率為 $|\mathbf{v}(4)|=\sqrt{100+64+400}=\sqrt{564}=2\sqrt{141}$。</li>
+    <li>微分得 $\mathbf{r}'(t)=\langle 2,\ 1/t,\ 2t\rangle$，平方和恰為完全平方：
+    $$|\mathbf{r}'(t)|^2 = 4 + \frac{1}{t^2} + 4t^2 = \left(2t + \frac{1}{t}\right)^2.$$
+    因 $t\in[1,e]$ 為正，故 $|\mathbf{r}'(t)|=2t+\frac{1}{t}$，弧長為
+    $$L = \int_1^e \left(2t+\frac{1}{t}\right)dt = \Bigl[t^2 + \ln t\Bigr]_1^e = (e^2+1)-(1+0) = e^2.$$</li>
+    <li><strong>(a)</strong> $y'=-\tan x$，$y''=-\sec^2 x$。在 $x=0$ 處 $y(0)=0$、$y'(0)=0$、$y''(0)=-1$，故 $\kappa(0)=\dfrac{|-1|}{(1+0)^{3/2}}=1$，曲率半徑 $\rho=1$。因 $y''(0)\lt 0$ 曲線在原點向下凹，曲率中心在 $(0,-1)$，密切圓方程式為 <strong>$x^2+(y+1)^2=1$</strong>。<br>
+    <strong>(b)</strong> 對 $y=e^x$，曲率為 $\kappa(x)=\dfrac{e^x}{(1+e^{2x})^{3/2}}$。對 $x$ 微分求臨界點：
+    $$\kappa'(x) = \frac{e^x(1+e^{2x})^{3/2} - e^x\cdot\frac{3}{2}(1+e^{2x})^{1/2}\cdot 2e^{2x}}{(1+e^{2x})^3} = \frac{e^x(1-2e^{2x})}{(1+e^{2x})^{5/2}}.$$
+    令 $\kappa'(x)=0$ 得 $e^{2x}=\dfrac{1}{2}\implies x=-\dfrac{1}{2}\ln 2$。當 $x\lt -\frac{1}{2}\ln 2$ 時 $\kappa'\gt 0$，當 $x\gt -\frac{1}{2}\ln 2$ 時 $\kappa'\lt 0$，故此點為全域最大值點，最大曲率為
+    $$\kappa_{\max} = \frac{1/\sqrt{2}}{(1+1/2)^{3/2}} = \frac{1/\sqrt{2}}{(3/2)^{3/2}} = \frac{2}{3\sqrt{3}} = \frac{2\sqrt{3}}{9}.$$</li>
+    <li>計算前三階導數：$\mathbf{r}'(t)=\langle e^t,-e^{-t},\sqrt{2}\rangle$、$\mathbf{r}''(t)=\langle e^t,e^{-t},0\rangle$、$\mathbf{r}'''(t)=\langle e^t,-e^{-t},0\rangle$。代入 $t=0$：$\mathbf{r}'(0)=\langle 1,-1,\sqrt{2}\rangle$（$|\mathbf{r}'(0)|=2$），$\mathbf{r}''(0)=\langle 1,1,0\rangle$，$\mathbf{r}'''(0)=\langle 1,-1,0\rangle$。求外積：
+    $$\mathbf{r}'(0)\times\mathbf{r}''(0) = \langle -\sqrt{2},\ \sqrt{2},\ 2\rangle \implies |\mathbf{r}'(0)\times\mathbf{r}''(0)| = \sqrt{2+2+4} = 2\sqrt{2}.$$
+    由定理 7 與定理 8(2)：
+    $$\kappa(0) = \frac{2\sqrt{2}}{2^3} = \frac{\sqrt{2}}{4}, \qquad \tau(0) = \frac{(-\sqrt{2})(1)+(\sqrt{2})(-1)+2(0)}{(2\sqrt{2})^2} = \frac{-2\sqrt{2}}{8} = -\frac{\sqrt{2}}{4}.$$</li>
+    <li>因 $|\mathbf{r}(t)|=R$ 為常數，由定理 5 知 $\mathbf{r}(t)\cdot\mathbf{r}'(t)=0$ 恆成立。對等式兩邊再就 $t$ 微分一次（套用定理 4(3) 內積乘法法則）：
+    $$\mathbf{r}'(t)\cdot\mathbf{r}'(t) + \mathbf{r}(t)\cdot\mathbf{r}''(t) = 0 \implies |\mathbf{v}(t)|^2 + \mathbf{r}(t)\cdot\mathbf{a}(t) = 0 \implies \mathbf{r}(t)\cdot\mathbf{a}(t) = -|\mathbf{v}(t)|^2. \qquad\blacksquare$$</li>
+    <li><strong>($\Rightarrow$)</strong> 設曲線完全落在固定平面 $(\mathbf{r}(s)-\mathbf{r}_0)\cdot\mathbf{n}_0=0$ 上（其中 $\mathbf{n}_0$ 為單位常法向量）。對 $s$ 連續微分兩次得 $\mathbf{T}(s)\cdot\mathbf{n}_0=0$ 與 $\kappa(s)\mathbf{N}(s)\cdot\mathbf{n}_0=0$。因 $\kappa(s)\gt 0$，故 $\mathbf{N}(s)\cdot\mathbf{n}_0=0$。既然單位向量 $\mathbf{n}_0$ 同時垂直於 $\mathbf{T}(s)$ 與 $\mathbf{N}(s)$，它必平行於副法向量 $\mathbf{B}(s)=\mathbf{T}(s)\times\mathbf{N}(s)$，即 $\mathbf{B}(s)=\pm\mathbf{n}_0$；又因 $\mathbf{B}(s)$ 在區間上連續，符號不可能跳變，故 $\mathbf{B}(s)$ 為常數向量。微分得 $-\tau(s)\mathbf{N}(s)=\dfrac{d\mathbf{B}}{ds}=\mathbf{0}$，因 $|\mathbf{N}|=1$，故 $\tau(s)\equiv 0$。<br>
+    <strong>($\Leftarrow$)</strong> 若 $\tau(s)\equiv 0$，由 Frenet–Serret 公式 $\dfrac{d\mathbf{B}}{ds}=-\tau(s)\mathbf{N}(s)=\mathbf{0}$，故 $\mathbf{B}(s)\equiv\mathbf{B}_0$ 為固定常數單位向量。任取一點 $s_0$，定義純量函數 $g(s)=(\mathbf{r}(s)-\mathbf{r}(s_0))\cdot\mathbf{B}_0$。對 $s$ 微分得 $g'(s)=\mathbf{T}(s)\cdot\mathbf{B}_0=\mathbf{T}(s)\cdot\mathbf{B}(s)=0$ 恆成立，又 $g(s_0)=0$，故 $g(s)\equiv 0$，即整條曲線完全落在過 $\mathbf{r}(s_0)$ 且以 $\mathbf{B}_0$ 為法向量的固定平面上。 $\blacksquare$</li>
+    <li><strong>(a)</strong> 對 $\mathbf{L}(t)=\mathbf{r}(t)\times\mathbf{v}(t)$ 依定理 4(4) 外積乘法法則微分：
+    $$\mathbf{L}'(t) = \mathbf{r}'(t)\times\mathbf{v}(t) + \mathbf{r}(t)\times\mathbf{v}'(t) = \mathbf{v}(t)\times\mathbf{v}(t) + \mathbf{r}(t)\times\mathbf{a}(t) = \mathbf{0} + \mathbf{0} = \mathbf{0}.$$
+    導向量恆為零，故 $\mathbf{L}(t)\equiv\mathbf{L}_0$ 為常數向量。<br>
+    <strong>(b)</strong> 由外積定義，對所有時刻 $t$ 皆有 $\mathbf{r}(t)\cdot\mathbf{L}_0 = \mathbf{r}(t)\cdot(\mathbf{r}(t)\times\mathbf{v}(t)) = 0$。當 $\mathbf{L}_0\ne\mathbf{0}$ 時，這正是過原點且以 $\mathbf{L}_0$ 為法向量的平面方程式，故質點軌道始終停留在該固定平面內。 $\blacksquare$</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 十一 ===================== -->
+<h2>十一、重點整理</h2>
+<table>
+  <tr><th>單元主軸</th><th>核心定理／公式</th><th>關鍵一句話</th></tr>
+  <tr><td>一、外積與混合積</td><td>$\mathbf{a}\times(\mathbf{b}\times\mathbf{c})=(\mathbf{a}\cdot\mathbf{c})\mathbf{b}-(\mathbf{a}\cdot\mathbf{b})\mathbf{c}$；$V=|(\mathbf{a}\times\mathbf{b})\cdot\mathbf{c}|$</td><td>外積不具結合律；純量三重積為 $0$ 等價於三向量共面</td></tr>
+  <tr><td>二、空間距離公式</td><td>點面 $\frac{|\overrightarrow{P_0Q}\cdot\mathbf{n}|}{|\mathbf{n}|}$；點線 $\frac{|\overrightarrow{P_0Q}\times\mathbf{v}|}{|\mathbf{v}|}$；歪斜線 $\frac{|\overrightarrow{P_1P_2}\cdot(\mathbf{v}_1\times\mathbf{v}_2)|}{|\mathbf{v}_1\times\mathbf{v}_2|}$</td><td>兩直線求距前先檢驗 $\mathbf{v}_1\times\mathbf{v}_2$ 是否為零</td></tr>
+  <tr><td>三、柱面與二次曲面</td><td>橢球面、單／雙葉雙曲面、橢圓錐面、橢圓／雙曲拋物面</td><td>先配方法消去一次項，再以坐標平面截痕辨識形狀</td></tr>
+  <tr><td>四、向量函數微積分</td><td>$(\mathbf{u}\times\mathbf{v})'=\mathbf{u}'\times\mathbf{v}+\mathbf{u}\times\mathbf{v}'$；$|\mathbf{r}|=c\iff \mathbf{r}\cdot\mathbf{r}'=0$</td><td>極限、導數與積分皆逐分量運算；定長向量垂直其導數</td></tr>
+  <tr><td>五、弧長與弧長參數</td><td>$L=\int_a^b|\mathbf{r}'(t)|\,dt$；$s(t)=\int_a^t|\mathbf{r}'(u)|\,du$；$\mathbf{T}=\frac{\mathbf{r}'}{|\mathbf{r}'|}$</td><td>弧長參數化消除速率影響，使曲線具單位切速 $|d\mathbf{r}/ds|=1$</td></tr>
+  <tr><td>六、Frenet–Serret 與加速度</td><td>$\kappa=\frac{|\mathbf{r}'\times\mathbf{r}''|}{|\mathbf{r}'|^3}$；$\tau=\frac{(\mathbf{r}'\times\mathbf{r}'')\cdot\mathbf{r}'''}{|\mathbf{r}'\times\mathbf{r}''|^2}$；$\mathbf{a}=a_T\mathbf{T}+a_N\mathbf{N}$</td><td>$\kappa$ 與 $\tau$ 決定曲線形狀；加速度恆落在密切平面內</td></tr>
+</table>
+
+<div class="box ext">
+  <span class="label">🚀 下一課預告：從單變數空間曲線邁向多變數純量場</span>
+  <p>在本課中，我們把單一實數參數 $t$ 映到三維空間 $\mathbb{R}^3$，完整掌握了二次曲面的幾何結構與空間曲線的曲率、撓率與運動學。在下一課——<strong>第 10 課〈多變數函數的拓撲基礎、極限、連續與偏導數〉</strong>中，我們將反過來研究「多輸入、單輸出」的函數 $z=f(x,y)$ 與 $w=f(x,y,z)$：認識歐氏空間 $\mathbb{R}^n$ 的開集、閉集與連通性，拆解多變數極限「沿不同路徑趨近」的全新陷阱，並從幾何切面出發定義偏導數與高階偏導數，為後續重積分單元與向量微積分單元打下堅實的微分基礎！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_8_冪級數、泰勒級數與收斂半徑.html">&larr; 第 8 課 冪級數、泰勒級數與收斂半徑</a>
+  <a href="index.html">大學微積分目錄</a>
+  <a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">第 10 課 多變數函數的拓撲基礎、極限、連續與偏導數 &rarr;</a>
+</footer>
+
+</div>
+</body>
+</html>

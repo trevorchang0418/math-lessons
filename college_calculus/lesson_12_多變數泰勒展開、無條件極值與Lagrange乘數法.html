@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大學微積分｜第 12 課 多變數泰勒展開、無條件極值與Lagrange乘數法</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">大學微積分</a> › 第 12 課</nav>
+
+<header class="lesson">
+  <div class="tag">大學微積分・第 12 課</div>
+  <h1>多變數泰勒展開、無條件極值與Lagrange乘數法</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>運用沿線段參數化 $\phi(t)=f(a+th,b+tk)$ 與單變數泰勒定理，完整推導二元函數的<strong>一階與二階泰勒展開（含 Lagrange 餘項）</strong>，引入梯度 $\nabla f$ 與 <strong>Hessian 矩陣</strong> $H_f(a,b)$ 的二次式表示 $\frac{1}{2}\mathbf{h}^T H_f\mathbf{h}$，並能嚴謹建立餘項誤差上界與「能保證」達標的範圍估計。</li>
+    <li>完整證明多變數<strong>內部極值必要條件（Fermat 定理）</strong>$\nabla f=\mathbf{0}$，辨識包含「偏導數不存在點」在內的完整臨界點定義，並由二階泰勒展開與二次式配方法嚴格證明<strong>二元二階偏導數判別法</strong>（$D=f_{xx}f_{yy}-f_{xy}^2$），同時透過反例掌握 $D=0$ 失效時的直接分析技巧與 $n$ 維 Hessian 特徵值判別法。</li>
+    <li>結合高維極值定理，建立<strong>閉有界區域上絕對極值</strong>的標準搜尋流程：內部臨界點、邊界降維／三角參數化與多邊形頂點（角點）三路並進比較。</li>
+    <li>理解<strong>Lagrange 乘數法</strong>的等高線相切幾何直觀，並利用隱函數定理完整證明二維正規點（$\nabla g\ne\mathbf{0}$）下 $\nabla f=\lambda\nabla g$ 之必要性；同時警惕不可遺漏 $\nabla g=\mathbf{0}$ 奇異點（並能以尖點反例說明），且能熟練處理三維雙約束 $\nabla f=\lambda\nabla g+\mu\nabla h$ 問題。</li>
+    <li>將多變數最佳化應用於<strong>最小平方法線性迴歸</strong>（並以 Hessian 判別法證明唯一全域極小）、幾何容器最佳化與經濟學效用最大化模型。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識與銜接地圖</span>
+  <p>本課是多變數微分學的集大成單元，將前面建立的單變數分析、線性代數基礎與多變數微分工具整合成一套系統化的逼近與最佳化理論：</p>
+  <ul>
+    <li><strong>實數完備性與連續函數極值</strong>（<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課〈實數完備性與極限嚴格理論〉</a>）：實數完備性與單變數閉區間極值定理。</li>
+    <li><strong>單變數 Fermat 定理與中值定理</strong>（<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">本冊第 2 課〈中值定理體系、隱微分與牛頓法〉</a>）：開區間局部極值點導數為零之必要條件。</li>
+    <li><strong>單變數泰勒定理與 Lagrange 餘項</strong>（<a href="lesson_8_冪級數、泰勒級數與收斂半徑.html">本冊第 8 課〈冪級數、泰勒級數與收斂半徑〉</a>）：將多變數線段切片展開的核心引擎，以及誤差界「能保證」表述原則。</li>
+    <li><strong>多變數拓撲、Clairaut 定理與高維極值定理</strong>（<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課〈多變數函數的拓撲基礎、極限、連續與偏導數〉</a>）：開集、緊緻（閉有界）集合上的連續函數必達極值，以及 $C^2$ 函數混合偏導數相等 $f_{xy}=f_{yx}$。</li>
+    <li><strong>多變數連鎖律、梯度與隱函數定理</strong>（<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課〈多變數連鎖律、梯度、方向導數與隱函數、反函數定理〉</a>）：計算線段切片高階導數、梯度垂直等高線（等位線），以及證明 Lagrange 乘數定理的關鍵推手。</li>
+    <li><strong>行列式與矩陣運算</strong>（<a href="../senior_grade2/lesson_12_行列式與克拉瑪公式.html">高二第 12 課〈行列式與克拉瑪公式〉</a>、<a href="../senior_grade2/lesson_13_矩陣.html">高二第 13 課〈矩陣〉</a>）：$2\times 2$ 行列式運算與矩陣乘法、轉置表示法。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 全課故事線：從「二階曲面逼近」到「有約束與無約束的最佳化」</span>
+  <p>在單變數微積分裡，一階導數 $f'(a)=0$ 幫我們鎖定水平切線，二階導數 $f''(a)$ 的正負號決定開口向上（極小）或向下（極大）。進入二維以上的曲面世界，地形遠比一維曲線豐富——除了山谷（局部極小）與山頂（局部極大），還出現了「一個方向往上、另一個方向往下」的<strong>鞍點</strong>！</p>
+  <ol>
+    <li><strong>二階泰勒與 Hessian 矩陣（第一節）</strong>：沿著直線切片把二元函數降回單變數，我們把一階線性逼近升級為二階拋物面逼近，並以對稱矩陣 $H_f(a,b)$ 濃縮所有二階曲率資訊。</li>
+    <li><strong>無條件極值與二階判別法（第二節）</strong>：在 $\nabla f=\mathbf{0}$ 的駐點附近，函數的局部起伏由 Hessian 二次式主宰；透過嚴格配方法，我們證明判別式 $D=\det H_f = f_{xx}f_{yy}-f_{xy}^2$ 如何精準區分山谷、山頂與馬鞍，同時認清 $D=0$ 時的盲區。</li>
+    <li><strong>閉區域與等式約束最佳化（第三、四節）</strong>：當搜尋範圍受限於閉有界區域時，我們必須同時檢查內部、光滑邊界與角點；若變數進一步受限於等式曲面 $g(\mathbf{x})=0$，則由隱函數定理誕生優雅的 <strong>Lagrange 乘數法</strong> $\nabla f=\lambda\nabla g$（並嚴防奇異點 $\nabla g=\mathbf{0}$ 的陷阱）。</li>
+    <li><strong>真實世界建模與防錯指南（第五至七節）</strong>：從資料科學的最小平方法線性迴歸，到立體幾何與經濟效用模型，最後整理四大經典誤區與決策速查表，讓你面對任何極值題型都能胸有成竹。</li>
+  </ol>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、二元函數的泰勒公式與 Hessian 矩陣</h2>
+
+<h3>1.1 沿線段切片：從單變數到二元泰勒展開</h3>
+<p>在<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課〈多變數連鎖律、梯度、方向導數與隱函數、反函數定理〉</a>中，我們已經用切平面 $L(x,y)=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)$ 對二元可微函數作了一階線性逼近。然而，切平面無法描述曲面的彎曲程度（凹向），因此不足以判定極大、極小或鞍點。為了捕捉二階以上的局部形狀，最自然且嚴格的作法，是沿著連結基準點 $\mathbf{a}=(a,b)$ 與目標點 $\mathbf{a}+\mathbf{h}=(a+h,b+k)$ 的線段，定義單變數切片函數：</p>
+$$\phi(t) = f(a+th,\ b+tk), \qquad t\in[0,1].$$
+<p>如此一來，$\phi(0)=f(a,b)$ 而 $\phi(1)=f(a+h,b+k)$，我們就可以直接把<a href="lesson_8_冪級數、泰勒級數與收斂半徑.html">本冊第 8 課〈冪級數、泰勒級數與收斂半徑〉</a>的單變數泰勒定理套用在 $\phi(t)$ 上！</p>
+
+<figure>
+<svg viewBox="0 0 500 220" width="500" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二元泰勒展開沿線段參數化示意圖">
+  <defs>
+    <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f5d8a"/>
+    </marker>
+    <marker id="arrAxis1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <!-- 坐標軸 -->
+  <line x1="40" y1="190" x2="465" y2="190" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#arrAxis1)"/>
+  <line x1="55" y1="205" x2="55" y2="18" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#arrAxis1)"/>
+  <text x="472" y="195" font-size="14" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="50" y="14" font-size="14" fill="#5f6b7a" font-style="italic">y</text>
+
+  <!-- 開集 U -->
+  <path d="M 105 145 C 88 95, 130 34, 235 28 C 335 22, 430 48, 425 110 C 420 165, 330 180, 225 178 C 155 177, 118 175, 105 145 Z" fill="#eaf2fb" fill-opacity="0.72" stroke="#2f5d8a" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="118" y="64" font-size="14" font-weight="700" fill="#2f5d8a" paint-order="stroke" stroke="#fff" stroke-width="4">開集 U</text>
+
+  <!-- 位移直角輔助線 h, k -->
+  <line x1="155" y1="145" x2="365" y2="145" stroke="#8a96a3" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <line x1="365" y1="145" x2="365" y2="65" stroke="#8a96a3" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <text x="260" y="164" font-size="14" fill="#5f6b7a" text-anchor="middle" font-style="italic" paint-order="stroke" stroke="#fff" stroke-width="4">h</text>
+  <text x="380" y="110" font-size="14" fill="#5f6b7a" font-style="italic" paint-order="stroke" stroke="#fff" stroke-width="4">k</text>
+
+  <!-- 線段 (a,b) -> (a+h, b+k) -->
+  <line x1="155" y1="145" x2="360" y2="67" stroke="#2f5d8a" stroke-width="2.6" marker-end="url(#arr1)"/>
+
+  <!-- 三點：起點、中值點、終點 -->
+  <circle cx="155" cy="145" r="5" fill="#2f5d8a"/>
+  <text x="148" y="166" font-size="13.5" font-weight="600" fill="#1f2933" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">a = (a, b), t = 0</text>
+
+  <circle cx="272" cy="100" r="5" fill="#c44d34"/>
+  <text x="232" y="74" font-size="13.5" font-weight="600" fill="#c44d34" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">(ξ, η) = (a+θh, b+θk)</text>
+
+  <circle cx="365" cy="65" r="5" fill="#2c7a5b"/>
+  <text x="366" y="48" font-size="13.5" font-weight="600" fill="#2c7a5b" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">(a+h, b+k), t = 1</text>
+</svg>
+<figcaption>圖 1：將開集 $U$ 內的線段參數化為 $\phi(t)=f(a+th,b+tk)$（$t\in[0,1]$），Lagrange 餘項中的中值點 $(\xi,\eta)$ 必落於開線段上（$0\lt\theta\lt 1$）。</figcaption>
+</figure>
+
+<p>在寫出定理之前，先引入一個將所有二階偏導數整齊收納的對稱矩陣工具（運用<a href="../senior_grade2/lesson_13_矩陣.html">高二第 13 課〈矩陣〉</a>的矩陣乘法與轉置）。</p>
+
+<div class="box def">
+  <span class="label">📘 定義 1（Hessian 矩陣與二階二次式）</span>
+  <p>設開集 $U\subseteq\mathbb{R}^2$ 上的函數 $f\in C^2(U)$，點 $\mathbf{a}=(a,b)\in U$。定義 $f$ 在 $(a,b)$ 處的 <strong>Hessian 矩陣（Hessian matrix）</strong>為 $2\times 2$ 矩陣：</p>
+  $$H_f(a,b) = \begin{pmatrix} f_{xx}(a,b) & f_{xy}(a,b) \\ f_{yx}(a,b) & f_{yy}(a,b) \end{pmatrix}.$$
+  <p>由<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課〈多變數函數的拓撲基礎、極限、連續與偏導數〉</a>的 Clairaut 定理，因 $f\in C^2(U)$ 故 $f_{xy}(a,b)=f_{yx}(a,b)$，$H_f(a,b)$ 必為<strong>對稱矩陣</strong>。對任意位移行向量 $\mathbf{h}=\begin{pmatrix} h \\ k \end{pmatrix}$，其對應的<strong>二階二次式（quadratic form）</strong>為</p>
+  $$\mathbf{h}^T H_f(a,b)\mathbf{h} = \begin{pmatrix} h & k \end{pmatrix}\begin{pmatrix} f_{xx}(a,b) & f_{xy}(a,b) \\ f_{xy}(a,b) & f_{yy}(a,b) \end{pmatrix}\begin{pmatrix} h \\ k \end{pmatrix} = f_{xx}(a,b)h^2 + 2f_{xy}(a,b)hk + f_{yy}(a,b)k^2.$$
+  <p>一般地，對 $n$ 元函數 $f\in C^2(U)$（$U\subseteq\mathbb{R}^n$），其 Hessian 矩陣定義為 $n\times n$ 對稱矩陣 $\bigl[H_f(\mathbf{a})\bigr]_{ij} = \dfrac{\partial^2 f}{\partial x_i\partial x_j}(\mathbf{a})$。</p>
+</div>
+
+<div class="box thm">
+  <span class="label">📐 定理 1（二元函數的一階與二階泰勒定理，含 Lagrange 餘項）</span>
+  <p>設開集 $U\subseteq\mathbb{R}^2$ 包含連結 $\mathbf{a}=(a,b)$ 與 $\mathbf{a}+\mathbf{h}=(a+h,b+k)$ 的整條閉線段 $L=\{(a+th,b+tk)\mid 0\le t\le 1\}$。</p>
+  <ol>
+    <li><strong>一階泰勒公式（含二階 Lagrange 餘項）</strong>：若 $f\in C^2(U)$，則存在 $\theta_1\in(0,1)$，令 $(\xi_1,\eta_1)=(a+\theta_1 h, b+\theta_1 k)$，使得
+    $$f(a+h,b+k) = f(a,b) + f_x(a,b)h + f_y(a,b)k + R_1(h,k),$$
+    其中
+    $$R_1(h,k) = \frac{1}{2}\Bigl[f_{xx}(\xi_1,\eta_1)h^2 + 2f_{xy}(\xi_1,\eta_1)hk + f_{yy}(\xi_1,\eta_1)k^2\Bigr] = \frac{1}{2}\mathbf{h}^T H_f(\xi_1,\eta_1)\mathbf{h}.$$</li>
+    <li><strong>二階泰勒公式（含三階 Lagrange 餘項）</strong>：若 $f\in C^3(U)$，則存在 $\theta_2\in(0,1)$，令 $(\xi_2,\eta_2)=(a+\theta_2 h, b+\theta_2 k)$，使得
+    $$f(a+h,b+k) = \underbrace{f(a,b) + \nabla f(a,b)\cdot\mathbf{h} + \frac{1}{2}\mathbf{h}^T H_f(a,b)\mathbf{h}}_{P_2(a+h,b+k)} + R_2(h,k),$$
+    其中二階泰勒多項式 $P_2(x,y)$（以 $h=x-a,\,k=y-b$ 代入）與三階 Lagrange 餘項 $R_2(h,k)$ 分別為
+    $$P_2(x,y) = f(a,b) + f_x(a,b)(x-a) + f_y(a,b)(y-b) + \frac{1}{2}\Bigl[f_{xx}(a,b)(x-a)^2 + 2f_{xy}(a,b)(x-a)(y-b) + f_{yy}(a,b)(y-b)^2\Bigr],$$
+    $$R_2(h,k) = \frac{1}{6}\Bigl[f_{xxx}(\xi_2,\eta_2)h^3 + 3f_{xxy}(\xi_2,\eta_2)h^2k + 3f_{xyy}(\xi_2,\eta_2)hk^2 + f_{yyy}(\xi_2,\eta_2)k^3\Bigr].$$</li>
+  </ol>
+  <p><strong>證明</strong>：定義 $\phi(t) = f(a+th, b+tk)$，$t\in[0,1]$。因線段 $L\subseteq U$ 且 $U$ 為開集，故存在 $\delta\gt 0$ 使得對所有 $t\in(-\delta, 1+\delta)$ 皆有 $(a+th, b+tk)\in U$。以下簡記 $(x(t),y(t))=(a+th, b+tk)$，其導數為 $x'(t)=h,\,y'(t)=k$。</p>
+  <p>當 $f\in C^2(U)$ 時，由<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課〈多變數連鎖律、梯度、方向導數與隱函數、反函數定理〉</a>之多變數連鎖律，對 $t\in[0,1]$ 連續微分兩次（並利用 $C^2$ 函數 $f_{xy}=f_{yx}$）：</p>
+  $$\phi'(t) = f_x(x(t),y(t))h + f_y(x(t),y(t))k,$$
+  $$\begin{aligned}
+  \phi''(t) &= \bigl(f_{xx}h + f_{xy}k\bigr)h + \bigl(f_{yx}h + f_{yy}k\bigr)k \\
+  &= f_{xx}(x(t),y(t))h^2 + 2f_{xy}(x(t),y(t))hk + f_{yy}(x(t),y(t))k^2.
+  \end{aligned}$$
+  <p>因此 $\phi\in C^2[0,1]$。對 $\phi$ 在 $t=0$ 處套用<a href="lesson_8_冪級數、泰勒級數與收斂半徑.html">本冊第 8 課〈冪級數、泰勒級數與收斂半徑〉</a>的單變數一階泰勒定理（含 Lagrange 餘項），存在 $\theta_1\in(0,1)$ 使得</p>
+  $$\phi(1) = \phi(0) + \phi'(0)\cdot 1 + \frac{1}{2!}\phi''(\theta_1)\cdot 1^2.$$
+  <p>將 $\phi(1)=f(a+h,b+k)$、$\phi(0)=f(a,b)$、$\phi'(0)=f_x(a,b)h+f_y(a,b)k$ 與 $\phi''(\theta_1)$ 代回，即證 (1)。</p>
+  <p>進一步，當 $f\in C^3(U)$ 時，由 Clairaut 定理推廣至三階連續偏導數，所有同階混合偏導數與偏微分順序無關（$f_{xxy}=f_{xyx}=f_{yxx}$ 且 $f_{xyy}=f_{yxy}=f_{yyx}$）。再對 $\phi''(t)$ 套用連鎖律得</p>
+  $$\begin{aligned}
+  \phi'''(t) &= \bigl(f_{xxx}h + f_{xxy}k\bigr)h^2 + 2\bigl(f_{xyx}h + f_{xyy}k\bigr)hk + \bigl(f_{yyx}h + f_{yyy}k\bigr)k^2 \\
+  &= f_{xxx}h^3 + 3f_{xxy}h^2k + 3f_{xyy}hk^2 + f_{yyy}k^3,
+  \end{aligned}$$
+  <p>其中各三階偏導數皆於 $(x(t),y(t))$ 取值。因 $\phi\in C^3[0,1]$，套用單變數二階泰勒定理，存在 $\theta_2\in(0,1)$ 使得</p>
+  $$\phi(1) = \phi(0) + \phi'(0) + \frac{1}{2!}\phi''(0) + \frac{1}{3!}\phi'''(\theta_2).$$
+  <p>代回各項並以 $\nabla f(a,b)\cdot\mathbf{h}=f_x(a,b)h+f_y(a,b)k$ 與 $\mathbf{h}^T H_f(a,b)\mathbf{h}=\phi''(0)$ 改寫，即證 (2)。$\blacksquare$</p>
+</div>
+
+<h3>1.2 誤差界估計與「能保證」的嚴謹表述</h3>
+<p>在數值近似時，我們不知道中值點 $(\xi,\eta)$ 的精確位置，但只要知道各高階偏導數在線段所屬區域上的共同上界，就能利用三角不等式與二項式展開輕鬆夾出誤差界：</p>
+
+<div class="box thm">
+  <span class="label">📐 推論 1（二元一階與二階泰勒餘項誤差界）</span>
+  <p>設開集 $U\subseteq\mathbb{R}^2$ 包含以 $(a,b)$ 為中心的閉區域 $B$（如閉矩形或閉圓盤），且 $(a+h,b+k)\in B$ 連同整條線段 $L$ 皆落在 $B$ 內。</p>
+  <ol>
+    <li>若 $f\in C^2(U)$ 且在 $B$ 上所有二階偏導數滿足 $|f_{xx}|,|f_{xy}|,|f_{yy}|\le M_2$，則
+    $$|R_1(h,k)| \le \frac{M_2}{2}\bigl(|h|+|k|\bigr)^2.$$</li>
+    <li>若 $f\in C^3(U)$ 且在 $B$ 上所有三階偏導數滿足 $|f_{xxx}|,|f_{xxy}|,|f_{xyy}|,|f_{yyy}|\le M_3$，則
+    $$|R_2(h,k)| \le \frac{M_3}{6}\bigl(|h|+|k|\bigr)^3.$$</li>
+  </ol>
+  <p><strong>證明</strong>：由定理 1 與三角不等式，因中值點 $(\xi_1,\eta_1),\,(\xi_2,\eta_2)\in L\subseteq B$，故</p>
+  $$|R_1(h,k)| \le \frac{1}{2}\Bigl(|f_{xx}||h|^2 + 2|f_{xy}||h||k| + |f_{yy}||k|^2\Bigr) \le \frac{M_2}{2}\bigl(|h|^2 + 2|h||k| + |k|^2\bigr) = \frac{M_2}{2}\bigl(|h|+|k|\bigr)^2,$$
+  $$|R_2(h,k)| \le \frac{1}{6}\Bigl(|f_{xxx}||h|^3 + 3|f_{xxy}||h|^2|k| + 3|f_{xyy}||h||k|^2 + |f_{yyy}||k|^3\Bigr) \le \frac{M_3}{6}\bigl(|h|+|k|\bigr)^3.\quad\blacksquare$$
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 嚴謹用語提醒：「能保證」而非「至少需要」</span>
+  <p>推論 1 給出的是餘項的<strong>充分上界</strong>（往往比真實誤差寬鬆）。因此，若我們解不等式 $\dfrac{M_3}{6}\delta^3 \le \varepsilon$ 得到某個 $\delta_0$，正確的結論應寫成：「當 $|h|+|k|\le \delta_0$ 時，<strong>能保證</strong>誤差 $|R_2(h,k)|\le \varepsilon$」——切勿寫成「必須滿足 $|h|+|k|\le \delta_0$」或「最大允許範圍為 $\delta_0$」，因為超過 $\delta_0$ 時真實誤差仍可能小於 $\varepsilon$。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 1　求二階泰勒多項式、Hessian 矩陣與誤差界反推</span>
+  <p>考慮 $f(x,y) = e^x\cos y$。</p>
+  <ol>
+    <li>求 $f(x,y)$ 在原點 $(0,0)$ 處的二階泰勒多項式 $P_2(x,y)$ 與 Hessian 矩陣 $H_f(0,0)$。</li>
+    <li>在區域 $B=\{(x,y)\mid |x|\le 0.5,\ |y|\le 0.5\}$ 上，利用 $e^{0.5}\lt 2$ 建立所有三階偏導數的共同上界 $M_3$，並求出一個 $\delta\gt 0$，使得當 $|x|+|y|\le \delta$ 時<strong>能保證</strong> $|f(x,y)-P_2(x,y)|\le 10^{-3}$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 依序計算一階與二階偏導數，並代入 $(0,0)$：</p>
+    $$\begin{aligned}
+    f(x,y) &= e^x\cos y &\implies f(0,0) &= 1,\\
+    f_x(x,y) &= e^x\cos y &\implies f_x(0,0) &= 1,\\
+    f_y(x,y) &= -e^x\sin y &\implies f_y(0,0) &= 0,\\
+    f_{xx}(x,y) &= e^x\cos y &\implies f_{xx}(0,0) &= 1,\\
+    f_{xy}(x,y) &= -e^x\sin y &\implies f_{xy}(0,0) &= 0,\\
+    f_{yy}(x,y) &= -e^x\cos y &\implies f_{yy}(0,0) &= -1.
+    \end{aligned}$$
+    <p>因此 Hessian 矩陣為</p>
+    $$H_f(0,0) = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix},$$
+    <p>二階泰勒多項式為</p>
+    $$P_2(x,y) = 1 + 1\cdot x + 0\cdot y + \frac{1}{2}\bigl(1\cdot x^2 + 2\cdot 0\cdot xy + (-1)\cdot y^2\bigr) = 1 + x + \frac{x^2}{2} - \frac{y^2}{2}.$$
+    <p><strong>(2)</strong> 計算全部四個三階偏導數：</p>
+    $$f_{xxx} = e^x\cos y,\quad f_{xxy} = -e^x\sin y,\quad f_{xyy} = -e^x\cos y,\quad f_{yyy} = e^x\sin y.$$
+    <p>在區域 $B=\{(x,y)\mid |x|\le 0.5,\ |y|\le 0.5\}$ 上，因 $|\cos y|\le 1$、$|\sin y|\le 1$ 且 $e^x \le e^{0.5} \approx 1.649 \lt 2$，故所有三階偏導數的絕對值皆不超過 $M_3 = 2$。當 $|x|+|y|\le \delta$（且取 $\delta\le 0.5$ 以確保整條線段落在 $B$ 內）時，由推論 1 得</p>
+    $$|R_2(x,y)| \le \frac{2}{6}(|x|+|y|)^3 \le \frac{\delta^3}{3}.$$
+    <p>欲使上界 $\dfrac{\delta^3}{3}\le 10^{-3}$，即 $\delta^3 \le 0.003$。因 $(0.14)^3 = 0.002744 \le 0.003$（且 $0.14\le 0.5$），故取 <strong>$\delta = 0.14$</strong> 時，<strong>能保證</strong>對所有滿足 $|x|+|y|\le 0.14$ 的點，誤差 $|f(x,y)-P_2(x,y)|\le 10^{-3}$。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 2　二元複合函數的二階泰勒展開與單變數代換比對</span>
+  <p>求 $f(x,y) = \ln(1 + x + 2y)$ 在 $(0,0)$ 處的二階泰勒多項式 $P_2(x,y)$，並驗證其與將單變數 Maclaurin 展開 $\ln(1+u)=u-\dfrac{u^2}{2}+O(u^3)$ 代入 $u=x+2y$ 的結果完全一致。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>方法一（直接依定義計算偏導數）</strong>：令 $w = 1+x+2y$，於 $(0,0)$ 處 $w=1$：</p>
+    $$f(0,0) = \ln 1 = 0, \qquad f_x = \frac{1}{w}\implies f_x(0,0)=1, \qquad f_y = \frac{2}{w}\implies f_y(0,0)=2,$$
+    $$f_{xx} = -\frac{1}{w^2}\implies f_{xx}(0,0)=-1, \quad f_{xy} = -\frac{2}{w^2}\implies f_{xy}(0,0)=-2, \quad f_{yy} = -\frac{4}{w^2}\implies f_{yy}(0,0)=-4.$$
+    <p>代入定理 1 的二階泰勒多項式公式：</p>
+    $$P_2(x,y) = 0 + x + 2y + \frac{1}{2}\bigl(-x^2 - 4xy - 4y^2\bigr) = x + 2y - \frac{1}{2}x^2 - 2xy - 2y^2.$$
+    <p><strong>方法二（單變數展開代換）</strong>：取 $u = x+2y$，當 $|x+2y|\lt 1$ 時由<a href="lesson_8_冪級數、泰勒級數與收斂半徑.html">本冊第 8 課〈冪級數、泰勒級數與收斂半徑〉</a>知</p>
+    $$\ln(1+u) = u - \frac{u^2}{2} + \frac{u^3}{3} - \cdots = (x+2y) - \frac{1}{2}(x+2y)^2 + \text{（三次以上項）}.$$
+    <p>將二次項展開：$(x+2y) - \frac{1}{2}(x^2+4xy+4y^2) = x + 2y - \frac{1}{2}x^2 - 2xy - 2y^2$，與方法一完全相同！（事實上，對任意二元函數若已知 $f(a+h,b+k)=Q(h,k)+o(\|\mathbf{h}\|^2)$ 且 $Q$ 為不超過二次的多項式，則由泰勒多項式的唯一性，$Q$ 必為 $P_2$。）</p>
+  </div></details>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、無條件局部極值、臨界點與二階偏導數判別法</h2>
+
+<h3>2.1 局部極值、臨界點與 Fermat 必要條件</h3>
+<p>先嚴格定義多變數函數的局部與全域極值，以及候選點——臨界點與鞍點。</p>
+
+<div class="box def">
+  <span class="label">📘 定義 2（局部極值、全域極值、臨界點與鞍點）</span>
+  <p>設函數 $f:D\to\mathbb{R}$ 定義於 $D\subseteq\mathbb{R}^2$，$\mathbf{a}=(a,b)\in D$。</p>
+  <ol>
+    <li><strong>局部極大／局部極小值</strong>：若存在 $\delta\gt 0$，使得對所有 $\mathbf{x}\in D\cap B_\delta(\mathbf{a})$ 皆有 $f(\mathbf{x})\le f(\mathbf{a})$（分別為 $f(\mathbf{x})\ge f(\mathbf{a})$），則稱 $f$ 在 $\mathbf{a}$ 處有<strong>局部極大值</strong>（分別為<strong>局部極小值</strong>）。若對 $\mathbf{x}\ne\mathbf{a}$ 嚴格不等號成立，則冠以「<strong>嚴格</strong>」二字。</li>
+    <li><strong>全域（絕對）極大／極小值</strong>：若對所有 $\mathbf{x}\in D$ 皆有 $f(\mathbf{x})\le f(\mathbf{a})$（分別為 $f(\mathbf{x})\ge f(\mathbf{a})$），則稱 $f(\mathbf{a})$ 為 $f$ 在 $D$ 上的<strong>絕對最大值</strong>（分別為<strong>絕對最小值</strong>）。</li>
+    <li><strong>臨界點（critical point）</strong>：設 $\mathbf{a}=(a,b)$ 為 $D$ 的<strong>內點</strong>。若下列兩條件至少成立其一，則稱 $(a,b)$ 為 $f$ 的<strong>臨界點</strong>：
+      <ul>
+        <li>$\nabla f(a,b) = (f_x(a,b),\,f_y(a,b)) = (0,0)$（又稱<strong>駐點</strong>，stationary point）；或</li>
+        <li>$f_x(a,b)$ 與 $f_y(a,b)$ 至少有一個不存在（非光滑點，例如圓錐 $f(x,y)=\sqrt{x^2+y^2}$ 的頂點 $(0,0)$）。</li>
+      </ul>
+    </li>
+    <li><strong>鞍點（saddle point）</strong>：若 $(a,b)$ 為駐點（$\nabla f(a,b)=\mathbf{0}$），但對任意 $\delta\gt 0$，開球 $B_\delta(a,b)$ 內皆同時存在點 $\mathbf{x}_1$ 使 $f(\mathbf{x}_1)\gt f(a,b)$ 與點 $\mathbf{x}_2$ 使 $f(\mathbf{x}_2)\lt f(a,b)$，則稱 $(a,b)$ 為 $f$ 的<strong>鞍點</strong>。</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="label">📐 定理 2（多變數 Fermat 必要條件）</span>
+  <p>設 $(a,b)$ 為 $f:D\to\mathbb{R}$ 定義域 $D$ 的內點。若 $f$ 在 $(a,b)$ 處取得局部極大值或局部極小值，且 $f_x(a,b)$ 與 $f_y(a,b)$ 皆存在，則必有</p>
+  $$\nabla f(a,b) = \bigl(f_x(a,b),\ f_y(a,b)\bigr) = (0,0).$$
+  <p><strong>證明</strong>：因 $(a,b)$ 為內點且 $f$ 在 $(a,b)$ 取局部極值，故存在 $\delta\gt 0$ 使得開圓盤 $B_\delta(a,b)\subseteq D$，且對所有 $(x,y)\in B_\delta(a,b)$ 皆有 $f(x,y)\le f(a,b)$（局部極大）或皆有 $f(x,y)\ge f(a,b)$（局部極小）。</p>
+  <p>固定 $y=b$，定義單變數函數 $g(x)=f(x,b)$ 於開區間 $(a-\delta, a+\delta)$。則 $g$ 在 $x=a$ 處取得局部極值，且由前提知 $g'(a)=f_x(a,b)$ 存在。由<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">本冊第 2 課〈中值定理體系、隱微分與牛頓法〉</a>的單變數 Fermat 定理，必得 $f_x(a,b)=g'(a)=0$。</p>
+  <p>同樣地，固定 $x=a$，定義單變數函數 $h(y)=f(a,y)$ 於開區間 $(b-\delta, b+\delta)$。則 $h$ 在 $y=b$ 處取得局部極值，且 $h'(b)=f_y(a,b)$ 存在，再由單變數 Fermat 定理得 $f_y(a,b)=h'(b)=0$。故 $\nabla f(a,b)=(0,0)$。$\blacksquare$</p>
+</div>
+
+<p>定理 2 的逆否命題告訴我們：<strong>內部局部極值點必然是臨界點</strong>（不是 $\nabla f=\mathbf{0}$，就是偏導數不存在）。不過反過來不成立——就像單變數的 $y=x^3$ 在 $x=0$ 處導數為 $0$ 卻無極值，二元函數的駐點還可能是鞍點！為了分辨駐點的真實身分，我們必須動用二階泰勒公式。</p>
+
+<h3>2.2 二元二階偏導數判別法（完整嚴格證明）</h3>
+
+<div class="box thm">
+  <span class="label">📐 定理 3（二元二階偏導數判別法）</span>
+  <p>設開集 $U\subseteq\mathbb{R}^2$ 上的函數 $f\in C^2(U)$，且 $(a,b)\in U$ 為駐點（$\nabla f(a,b)=\mathbf{0}$）。記</p>
+  $$A = f_{xx}(a,b), \qquad B = f_{xy}(a,b), \qquad C = f_{yy}(a,b),$$
+  <p>並定義 Hessian 判別式（即 $2\times 2$ 行列式，參見<a href="../senior_grade2/lesson_12_行列式與克拉瑪公式.html">高二第 12 課〈行列式與克拉瑪公式〉</a>）：</p>
+  $$D = \det H_f(a,b) = f_{xx}(a,b)f_{yy}(a,b) - \bigl(f_{xy}(a,b)\bigr)^2 = AC - B^2.$$
+  <p>則：</p>
+  <ol>
+    <li>若 $D\gt 0$ 且 $A\gt 0$，則 $f$ 在 $(a,b)$ 處取得<strong>嚴格局部極小值</strong>；</li>
+    <li>若 $D\gt 0$ 且 $A\lt 0$，則 $f$ 在 $(a,b)$ 處取得<strong>嚴格局部極大值</strong>；</li>
+    <li>若 $D\lt 0$，則 $(a,b)$ 為 $f$ 的<strong>鞍點</strong>（非局部極值點）；</li>
+    <li>若 $D=0$，則本判別法<strong>失效</strong>（$(a,b)$ 可能是局部極小、局部極大或鞍點，須另行分析）。</li>
+  </ol>
+  <p><strong>證明</strong>：因 $f\in C^2(U)$ 且 $\nabla f(a,b)=\mathbf{0}$，對足夠小的 $(h,k)$（使連結 $(a,b)$ 與 $(a+h,b+k)$ 的線段落在 $U$ 內），由定理 1(1)（一階泰勒公式含二階 Lagrange 餘項），存在 $\theta\in(0,1)$ 令 $(\xi,\eta)=(a+\theta h, b+\theta k)$，使得</p>
+  $$f(a+h,b+k) - f(a,b) = \frac{1}{2}\Bigl[A(\xi,\eta)h^2 + 2B(\xi,\eta)hk + C(\xi,\eta)k^2\Bigr],$$
+  <p>其中 $A(x,y)=f_{xx}(x,y)$、$B(x,y)=f_{xy}(x,y)$、$C(x,y)=f_{yy}(x,y)$ 與 $D(x,y)=A(x,y)C(x,y)-B(x,y)^2$ 皆為 $U$ 上的連續函數。當 $A(\xi,\eta)\ne 0$ 時，對括號內二次式配方得核心恆等式：</p>
+  $$A(\xi,\eta)h^2 + 2B(\xi,\eta)hk + C(\xi,\eta)k^2 = \frac{1}{A(\xi,\eta)}\Bigl[\bigl(A(\xi,\eta)h + B(\xi,\eta)k\bigr)^2 + D(\xi,\eta)k^2\Bigr]. \tag{$\ast$}$$
+  <ul>
+    <li><strong>情形 1（$D\gt 0$ 且 $A\gt 0$）</strong>：因 $A(x,y)$ 與 $D(x,y)$ 在 $(a,b)$ 連續且皆嚴格大於 $0$，故存在 $\delta\gt 0$ 使得 $B_\delta(a,b)\subseteq U$ 且對所有 $(\xi,\eta)\in B_\delta(a,b)$ 皆有 $A(\xi,\eta)\gt 0$ 與 $D(\xi,\eta)\gt 0$。對任意滿足 $0\lt\sqrt{h^2+k^2}\lt\delta$ 的位移 $(h,k)$，中值點 $(\xi,\eta)$ 亦在 $B_\delta(a,b)$ 內。觀察 $(\ast)$ 式分子：若 $k\ne 0$，則 $D(\xi,\eta)k^2\gt 0$；若 $k=0$，則 $h\ne 0$ 且 $(A(\xi,\eta)h)^2\gt 0$。故分子恆嚴格大於 $0$，除以 $A(\xi,\eta)\gt 0$ 後即得 $f(a+h,b+k)\gt f(a,b)$，證畢 $(a,b)$ 為嚴格局部極小值點。</li>
+    <li><strong>情形 2（$D\gt 0$ 且 $A\lt 0$）</strong>：考慮函數 $g(x,y)=-f(x,y)$。則 $\nabla g(a,b)=\mathbf{0}$，且 $\tilde{A}=g_{xx}(a,b)=-A\gt 0$，判別式 $\tilde{D}=(-A)(-C)-(-B)^2=AC-B^2=D\gt 0$。直接對 $g$ 套用情形 1，知 $g$ 在 $(a,b)$ 取得嚴格局部極小值，亦即存在 $\delta\gt 0$ 使 $B_\delta(a,b)\setminus\{(a,b)\}$ 上恆有 $-f(x,y)\gt -f(a,b)$，即 $f(x,y)\lt f(a,b)$，故 $f$ 在 $(a,b)$ 取得嚴格局部極大值。</li>
+    <li><strong>情形 3（$D\lt 0$）</strong>：記點 $(a,b)$ 處之常係數二次式 $Q(h,k)=Ah^2+2Bhk+Ck^2$。我們先證明必存在兩個非零向量 $(h_1,k_1)$ 與 $(h_2,k_2)$ 使 $Q(h_1,k_1)\gt 0$ 且 $Q(h_2,k_2)\lt 0$，分三子類完整窮舉：
+      <ol>
+        <li>若 $A\ne 0$：取 $(h,k)=(1,0)$ 得 $Q(1,0)=A$；取 $(h,k)=(-B,A)$ 得 $Q(-B,A)=AB^2-2AB^2+CA^2=A(AC-B^2)=AD$。因 $D\lt 0$，故 $A$ 與 $AD$ 嚴格異號！</li>
+        <li>若 $A=0$ 且 $C\ne 0$：取 $(0,1)$ 得 $Q(0,1)=C$；取 $(C,-B)$ 得 $Q(C,-B)=2BC(-B)+CB^2=-CB^2=CD$（因 $A=0$ 故 $D=-B^2$）。因 $D\lt 0$，故 $C$ 與 $CD$ 嚴格異號！</li>
+        <li>若 $A=0$ 且 $C=0$：此時 $D=-B^2\lt 0$ 蘊含 $B\ne 0$。取 $(1,1)$ 得 $Q(1,1)=2B$，取 $(1,-1)$ 得 $Q(1,-1)=-2B$，兩者嚴格異號！</li>
+      </ol>
+      因此必有非零向量 $(h_1,k_1)$ 與 $(h_2,k_2)$ 滿足 $Q(h_1,k_1)\gt 0$ 與 $Q(h_2,k_2)\lt 0$。沿第一方向取 $(h,k)=(th_1, tk_1)$（$t\ne 0$ 充分小），由定理 1(1) 得
+      $$f(a+th_1,b+tk_1) - f(a,b) = \frac{t^2}{2}\Bigl[A(\xi_t,\eta_t)h_1^2 + 2B(\xi_t,\eta_t)h_1k_1 + C(\xi_t,\eta_t)k_1^2\Bigr].$$
+      當 $t\to 0$ 時，$(\xi_t,\eta_t)\to(a,b)$，故中括號內連續趨近於 $Q(h_1,k_1)\gt 0$；因此存在 $\delta_1\gt 0$ 使對所有 $0\lt|t|\lt\delta_1$ 皆有 $f(a+th_1,b+tk_1)\gt f(a,b)$。完全相同地，沿第二方向 $(th_2,tk_2)$ 存在 $\delta_2\gt 0$ 使對所有 $0\lt|t|\lt\delta_2$ 皆有 $f(a+th_2,b+tk_2)\lt f(a,b)$。因此 $(a,b)$ 的任意小鄰域內皆同時存在函數值嚴格大於與嚴格小於 $f(a,b)$ 的點，證畢 $(a,b)$ 為鞍點。</li>
+    <li><strong>情形 4（$D=0$ 失效之三種實例）</strong>：在原點 $(0,0)$ 處，下列三個函數皆滿足 $\nabla f(0,0)=\mathbf{0}$ 且 $H_f(0,0)=\mathbf{0}$（故 $D=0$），卻呈現三種截然不同的極值行為：
+      <ul>
+        <li>$f_1(x,y) = x^4 + y^4 \ge 0$，僅在 $(0,0)$ 取等號 $\implies$ <strong>嚴格局部極小值</strong>；</li>
+        <li>$f_2(x,y) = -x^4 - y^4 \le 0$，僅在 $(0,0)$ 取等號 $\implies$ <strong>嚴格局部極大值</strong>；</li>
+        <li>$f_3(x,y) = x^4 - y^4$，在 $x$ 軸上（原點除外）恆正、在 $y$ 軸上（原點除外）恆負 $\implies$ <strong>鞍點</strong>。</li>
+      </ul>
+      由此證明 $D=0$ 時無法由二階偏導數單獨判定極值性質。$\blacksquare$</li>
+  </ul>
+</div>
+
+<figure>
+<svg viewBox="0 0 510 215" width="510" height="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二元局部極小、局部極大與鞍點等高線三態對照圖">
+  <defs>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2c7a5b"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c44d34"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f5d8a"/>
+    </marker>
+  </defs>
+
+  <!-- 面板 1：局部極小 -->
+  <rect x="6" y="8" width="156" height="198" rx="8" fill="#ffffff" stroke="#e4e1d8" stroke-width="1.3"/>
+  <text x="84" y="29" font-size="13.5" font-weight="700" fill="#2c7a5b" text-anchor="middle">局部極小（山谷）</text>
+  <text x="84" y="47" font-size="12.5" fill="#5f6b7a" text-anchor="middle">D &gt; 0, f_xx &gt; 0</text>
+  <ellipse cx="84" cy="116" rx="56" ry="38" fill="none" stroke="#2c7a5b" stroke-width="1.4" opacity="0.55"/>
+  <ellipse cx="84" cy="116" rx="38" ry="25" fill="none" stroke="#2c7a5b" stroke-width="1.6" opacity="0.8"/>
+  <ellipse cx="84" cy="116" rx="20" ry="13" fill="none" stroke="#2c7a5b" stroke-width="1.8"/>
+  <circle cx="84" cy="116" r="4" fill="#2c7a5b"/>
+  <!-- 梯度向外箭頭（往外升高） -->
+  <line x1="112" y1="116" x2="146" y2="116" stroke="#2c7a5b" stroke-width="2" marker-end="url(#arrG)"/>
+  <line x1="56" y1="116" x2="22" y2="116" stroke="#2c7a5b" stroke-width="2" marker-end="url(#arrG)"/>
+  <line x1="84" y1="96" x2="84" y2="70" stroke="#2c7a5b" stroke-width="2" marker-end="url(#arrG)"/>
+  <line x1="84" y1="136" x2="84" y2="162" stroke="#2c7a5b" stroke-width="2" marker-end="url(#arrG)"/>
+  <text x="84" y="192" font-size="12.5" fill="#1f2933" text-anchor="middle">各方向離心皆上升</text>
+
+  <!-- 面板 2：局部極大 -->
+  <rect x="177" y="8" width="156" height="198" rx="8" fill="#ffffff" stroke="#e4e1d8" stroke-width="1.3"/>
+  <text x="255" y="29" font-size="13.5" font-weight="700" fill="#c44d34" text-anchor="middle">局部極大（山頂）</text>
+  <text x="255" y="47" font-size="12.5" fill="#5f6b7a" text-anchor="middle">D &gt; 0, f_xx &lt; 0</text>
+  <ellipse cx="255" cy="116" rx="56" ry="38" fill="none" stroke="#c44d34" stroke-width="1.4" opacity="0.55"/>
+  <ellipse cx="255" cy="116" rx="38" ry="25" fill="none" stroke="#c44d34" stroke-width="1.6" opacity="0.8"/>
+  <ellipse cx="255" cy="116" rx="20" ry="13" fill="none" stroke="#c44d34" stroke-width="1.8"/>
+  <circle cx="255" cy="116" r="4" fill="#c44d34"/>
+  <!-- 梯度向內箭頭（往中心升高） -->
+  <line x1="316" y1="116" x2="285" y2="116" stroke="#c44d34" stroke-width="2" marker-end="url(#arrR)"/>
+  <line x1="194" y1="116" x2="225" y2="116" stroke="#c44d34" stroke-width="2" marker-end="url(#arrR)"/>
+  <line x1="255" y1="70" x2="255" y2="96" stroke="#c44d34" stroke-width="2" marker-end="url(#arrR)"/>
+  <line x1="255" y1="162" x2="255" y2="136" stroke="#c44d34" stroke-width="2" marker-end="url(#arrR)"/>
+  <text x="255" y="192" font-size="12.5" fill="#1f2933" text-anchor="middle">各方向離心皆下降</text>
+
+  <!-- 面板 3：鞍點 -->
+  <rect x="348" y="8" width="156" height="198" rx="8" fill="#ffffff" stroke="#e4e1d8" stroke-width="1.3"/>
+  <text x="426" y="29" font-size="13.5" font-weight="700" fill="#2f5d8a" text-anchor="middle">鞍點（馬鞍）</text>
+  <text x="426" y="47" font-size="12.5" fill="#5f6b7a" text-anchor="middle">D &lt; 0</text>
+  <!-- 漸近線（等高線 f=f(a,b)） -->
+  <line x1="376" y1="70" x2="476" y2="162" stroke="#8a96a3" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="376" y1="162" x2="476" y2="70" stroke="#8a96a3" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <!-- 雙曲線：左右（上升，藍實線） -->
+  <path d="M 444 82 Q 434 116 444 150" fill="none" stroke="#2f5d8a" stroke-width="1.7"/>
+  <path d="M 462 74 Q 450 116 462 158" fill="none" stroke="#2f5d8a" stroke-width="1.4" opacity="0.7"/>
+  <path d="M 408 82 Q 418 116 408 150" fill="none" stroke="#2f5d8a" stroke-width="1.7"/>
+  <path d="M 390 74 Q 402 116 390 158" fill="none" stroke="#2f5d8a" stroke-width="1.4" opacity="0.7"/>
+  <!-- 雙曲線：上下（下降，紅虛線） -->
+  <path d="M 392 94 Q 426 105 460 94" fill="none" stroke="#c44d34" stroke-width="1.7" stroke-dasharray="5 3"/>
+  <path d="M 384 78 Q 426 91 468 78" fill="none" stroke="#c44d34" stroke-width="1.4" stroke-dasharray="5 3" opacity="0.7"/>
+  <path d="M 392 138 Q 426 127 460 138" fill="none" stroke="#c44d34" stroke-width="1.7" stroke-dasharray="5 3"/>
+  <path d="M 384 154 Q 426 141 468 154" fill="none" stroke="#c44d34" stroke-width="1.4" stroke-dasharray="5 3" opacity="0.7"/>
+  <circle cx="426" cy="116" r="4" fill="#1f2933"/>
+  <!-- 標註上升/下降符號 -->
+  <text x="480" y="121" font-size="13.5" font-weight="700" fill="#2f5d8a" paint-order="stroke" stroke="#fff" stroke-width="4">+</text>
+  <text x="366" y="121" font-size="13.5" font-weight="700" fill="#2f5d8a" paint-order="stroke" stroke="#fff" stroke-width="4">+</text>
+  <text x="426" y="71" font-size="14" font-weight="700" fill="#c44d34" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">−</text>
+  <text x="426" y="170" font-size="14" font-weight="700" fill="#c44d34" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">−</text>
+  <text x="426" y="192" font-size="12.5" fill="#1f2933" text-anchor="middle">左右上升、上下下降</text>
+</svg>
+<figcaption>圖 2：二元駐點附近的三種典型等高線形態。局部極小與極大皆為封閉橢圓族（箭頭指函數值升高方向）；鞍點則形成雙曲線等高線，沿不同軸向有升有降。</figcaption>
+</figure>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 3　無條件局部極值的標準分類流程</span>
+  <p>找出函數 $f(x,y) = x^3 + y^3 - 3xy$ 在 $\mathbb{R}^2$ 上的所有臨界點，並用二階偏導數判別法分類何者為局部極大、局部極小或鞍點。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>步驟 1（求臨界點）</strong>：$f$ 為多項式，在 $\mathbb{R}^2$ 上處處光滑，故只需解 $\nabla f=\mathbf{0}$：</p>
+    $$\begin{cases} f_x = 3x^2 - 3y = 0 \implies y = x^2, \\ f_y = 3y^2 - 3x = 0 \implies x = y^2. \end{cases}$$
+    <p>將 $y=x^2$ 代入第二式得 $x^4 - x = x(x-1)(x^2+x+1) = 0$，實數解為 $x=0$ 或 $x=1$。對應得兩個臨界點：<strong>$(0,0)$</strong> 與 <strong>$(1,1)$</strong>。</p>
+    <p><strong>步驟 2（計算 Hessian 矩陣與判別式 $D$）</strong>：</p>
+    $$f_{xx} = 6x, \qquad f_{xy} = -3, \qquad f_{yy} = 6y \implies D(x,y) = 36xy - 9.$$
+    <p><strong>步驟 3（逐點判別）</strong>：</p>
+    <ul>
+      <li>在 $(0,0)$：$D(0,0) = -9 \lt 0$，由定理 3 知 $(0,0)$ 為<strong>鞍點</strong>（$f(0,0)=0$）。</li>
+      <li>在 $(1,1)$：$D(1,1) = 36 - 9 = 27 \gt 0$，且 $f_{xx}(1,1) = 6 \gt 0$，由定理 3 知 $(1,1)$ 為<strong>嚴格局部極小值點</strong>，局部極小值為 $f(1,1) = 1 + 1 - 3 = -1$。</li>
+    </ul>
+    <p>（註：當 $x=y\to-\infty$ 時，$f(x,x)=2x^3-3x^2\to -\infty$，故 $-1$ 僅為局部極小值，而非全域最小值！）</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 4　當 $D=0$ 判別法失效時的直接分析</span>
+  <p>考慮以下兩個函數在原點 $(0,0)$ 處的極值性質：</p>
+  <ol>
+    <li>$f(x,y) = x^2 - 2xy + y^2 + y^4$；</li>
+    <li>$g(x,y) = x^2 - 2xy + y^2 - y^3$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p>兩個函數在 $(0,0)$ 處皆滿足一階偏導數為 $0$，且具有完全相同的 Hessian 矩陣：</p>
+    $$H_f(0,0) = H_g(0,0) = \begin{pmatrix} 2 & -2 \\ -2 & 2 \end{pmatrix} \implies D = 2\cdot 2 - (-2)^2 = 0,$$
+    <p>故二階偏導數判別法在兩題中皆<strong>失效</strong>，必須直接檢驗函數增量：</p>
+    <ol>
+      <li>將 $f$ 配方改寫為
+      $$f(x,y) = (x-y)^2 + y^4.$$
+      顯然對所有 $(x,y)\in\mathbb{R}^2$ 皆有 $f(x,y)\ge 0 = f(0,0)$，且等號成立若且唯若 $x-y=0$ 與 $y=0$ 同時成立，即 $(x,y)=(0,0)$。故 $(0,0)$ 為 $f$ 的<strong>嚴格局部極小值點</strong>（同時也是全域最小值點）。</li>
+      <li>將 $g$ 配方改寫為
+      $$g(x,y) = (x-y)^2 - y^3.$$
+      觀察使平方項歸零的「脆弱路徑」$x=y$：沿此直線有 $g(y,y) = -y^3$。當 $y\gt 0$ 時 $g(y,y)\lt 0$，當 $y\lt 0$ 時 $g(y,y)\gt 0$。因此在 $(0,0)$ 的任意小鄰域內皆同時存在函數值大於 $0$ 與小於 $0$ 的點，故 $(0,0)$ 為 $g$ 的<strong>鞍點</strong>。</li>
+    </ol>
+  </div></details>
+</div>
+
+<h3>2.3 延伸：$n$ 維 Hessian 特徵值判別法</h3>
+<p>當自變數增加到 $n\ge 3$ 個時，單靠行列式已不足以描述二次式的正負定性。我們先借用線性代數中「實對稱矩陣必可正交對角化、且特徵值全為實數」之結果，列出 $n$ 維二階偏導數判別法：</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 4（$n$ 維 Hessian 特徵值判別法，本課不證）</span>
+  <p>設 $f\in C^2(U)$（$U\subseteq\mathbb{R}^n$ 為開集），$\mathbf{a}\in U$ 為駐點（$\nabla f(\mathbf{a})=\mathbf{0}$）。設實對稱矩陣 $H_f(\mathbf{a})$ 的 $n$ 個實特徵值為 $\lambda_1,\lambda_2,\dots,\lambda_n$（先借用線性代數對稱矩陣正交對角化之理論，<strong>本課不證</strong>）：</p>
+  <ol>
+    <li>若所有 $\lambda_i \gt 0$（稱 $H_f(\mathbf{a})$ <strong>正定</strong>），則 $\mathbf{a}$ 為嚴格局部極小值點；</li>
+    <li>若所有 $\lambda_i \lt 0$（稱 $H_f(\mathbf{a})$ <strong>負定</strong>），則 $\mathbf{a}$ 為嚴格局部極大值點；</li>
+    <li>若同時存在 $\lambda_i \gt 0$ 與 $\lambda_j \lt 0$（稱 $H_f(\mathbf{a})$ <strong>不定</strong>），則 $\mathbf{a}$ 為鞍點；</li>
+    <li>若至少有一個特徵值為 $0$，且不存在正負異號的特徵值（半正定或半負定，含零矩陣），則二階判別法失效。</li>
+  </ol>
+</div>
+
+<p>在 $n=2$ 的特例下，兩特徵值滿足 $\lambda_1\lambda_2 = \det H_f = D$ 且 $\lambda_1+\lambda_2 = \operatorname{tr} H_f = f_{xx}+f_{yy}$：因此 $D\gt 0$ 等價於兩特徵值同號（再由 $f_{xx}$ 的正負決定皆正或皆負），$D\lt 0$ 等價於兩特徵值異號（鞍點），$D=0$ 則表示至少有一個特徵值為 $0$——定理 3 正是定理 4 在二維的具體化身！</p>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、閉有界區域上的絕對極值</h2>
+
+<p>在單變數微積分中，閉區間 $[a,b]$ 上的連續函數必有最大值與最小值，求法是比較「內部臨界點」與「左右端點 $a,b$」。推廣到二維以上，我們有<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課〈多變數函數的拓撲基礎、極限、連續與偏導數〉</a>的<strong>高維極值定理（Weierstrass 極值定理）</strong>：若 $K\subseteq\mathbb{R}^n$ 為<strong>閉有界區域</strong>（緊緻集合），且 $f:K\to\mathbb{R}$ 連續，則 $f$ 在 $K$ 上必能達到絕對最大值與絕對最小值。</p>
+
+<p>不同於一維區間只有兩個孤立端點，二維區域 $K$ 的邊界 $\partial K$ 是一條或多條曲線／線段！因此搜尋閉有界區域 $K$ 上絕對極值的標準三步驟為：</p>
+<ol>
+  <li><strong>搜尋內部</strong>：求出開內部 $\operatorname{int}(K)$ 內所有的臨界點（$\nabla f=\mathbf{0}$ 或偏導數不存在點），篩除落在 $K$ 外部的點。</li>
+  <li><strong>掃描光滑邊界</strong>：將邊界 $\partial K$ 拆解成若干段光滑曲線或線段，透過<strong>變數消去降維</strong>（如 $y=2$）或<strong>參數化</strong>（如圓周 $x=r\cos t,\,y=r\sin t$）化為單變數函數，求各段內部的單變數臨界點。</li>
+  <li><strong>納入所有角點／端點並比大小</strong>：把多邊形頂點、分段邊界的銜接角點與參數端點全部列入候選清單，直接比較 $f$ 在所有候選點的值，最大者即絕對最大值，最小者即絕對最小值！（註：此流程不需要對內部臨界點做二階判別，因為全域比大小會自動篩出真正的最大與最小值。）</li>
+</ol>
+
+<figure>
+<svg viewBox="0 0 500 245" width="500" height="245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="閉有界矩形區域上絕對極值三類候選點示意圖">
+  <defs>
+    <marker id="arrAx3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <!-- 坐標軸：原點 (80, 195)，x 比例 105px/單位，y 比例 72px/單位 -->
+  <line x1="55" y1="195" x2="455" y2="195" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#arrAx3)"/>
+  <line x1="80" y1="215" x2="80" y2="20" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#arrAx3)"/>
+  <text x="462" y="200" font-size="14" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="74" y="15" font-size="14" fill="#5f6b7a" font-style="italic">y</text>
+
+  <!-- 閉矩形 R = [0,3] x [0,2]: x in [80, 395], y in [51, 195] -->
+  <rect x="80" y="51" width="315" height="144" fill="#eaf2fb" fill-opacity="0.72" stroke="#2f5d8a" stroke-width="2.4"/>
+  <text x="342" y="112" font-size="13.5" font-weight="700" fill="#2f5d8a" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">閉區域 R</text>
+  <text x="342" y="130" font-size="12.5" fill="#2f5d8a" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">[0, 3] × [0, 2]</text>
+
+  <!-- 內部臨界點 (1,1) -> (185, 123) -->
+  <circle cx="185" cy="123" r="6" fill="#7c4d9b" stroke="#fff" stroke-width="1.5"/>
+  <text x="185" y="145" font-size="13" font-weight="600" fill="#7c4d9b" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">內部臨界點 (1,1), f=1</text>
+
+  <!-- 上邊界極值點 (2,2) -> (290, 51) -->
+  <circle cx="290" cy="51" r="6" fill="#2c7a5b" stroke="#fff" stroke-width="1.5"/>
+  <text x="290" y="34" font-size="13" font-weight="600" fill="#2c7a5b" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">邊界極值 (2,2), f=0 (最小)</text>
+
+  <!-- 四個頂點（角點） -->
+  <!-- (0,0) -> (80, 195) -->
+  <circle cx="80" cy="195" r="6" fill="#2c7a5b" stroke="#fff" stroke-width="1.5"/>
+  <text x="95" y="218" font-size="13" font-weight="600" fill="#2c7a5b" paint-order="stroke" stroke="#fff" stroke-width="4">頂點 (0,0), f=0 (最小)</text>
+
+  <!-- (3,0) -> (395, 195) -->
+  <circle cx="395" cy="195" r="6.5" fill="#c44d34" stroke="#fff" stroke-width="1.5"/>
+  <text x="395" y="218" font-size="13" font-weight="700" fill="#c44d34" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">頂點 (3,0), f=9 (最大)</text>
+
+  <!-- (0,2) -> (80, 51) -->
+  <circle cx="80" cy="51" r="5.5" fill="#2f5d8a" stroke="#fff" stroke-width="1.5"/>
+  <text x="90" y="34" font-size="13" fill="#2f5d8a" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="4">(0,2), f=4</text>
+
+  <!-- (3,2) -> (395, 51) -->
+  <circle cx="395" cy="51" r="5.5" fill="#2f5d8a" stroke="#fff" stroke-width="1.5"/>
+  <text x="425" y="45" font-size="13" fill="#2f5d8a" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">(3,2), f=1</text>
+</svg>
+<figcaption>圖 3：閉有界區域 $R=[0,3]\times[0,2]$ 上 $f(x,y)=x^2-2xy+2y$（例題 5）的三類候選點：內部臨界點、邊界極值點與多邊形頂點缺一不可。</figcaption>
+</figure>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 5　閉矩形區域上的絕對極值（含頂點檢查）</span>
+  <p>求連續函數 $f(x,y) = x^2 - 2xy + 2y$ 在閉矩形區域 $R = [0,3]\times[0,2]$ 上的絕對最大值與絕對最小值。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>因 $R$ 為閉有界集合且 $f$ 連續，由高維極值定理知絕對最大與最小值必存在。</p>
+    <p><strong>步驟 1（開內部 $(0,3)\times(0,2)$ 的臨界點）</strong>：解 $\nabla f=\mathbf{0}$：</p>
+    $$\begin{cases} f_x = 2x - 2y = 0 \implies x = y, \\ f_y = -2x + 2 = 0 \implies x = 1. \end{cases}$$
+    <p>得唯一內部臨界點 $(1,1)\in(0,3)\times(0,2)$，其函數值為 $f(1,1) = 1 - 2 + 2 = 1$。</p>
+    <p><strong>步驟 2（四條邊界線段降維分析）</strong>：</p>
+    <ul>
+      <li>下邊 $y=0$（$0\le x\le 3$）：$f(x,0) = x^2$，導數 $2x=0$ 在開區間 $(0,3)$ 內無臨界點；</li>
+      <li>上邊 $y=2$（$0\le x\le 3$）：$f(x,2) = x^2 - 4x + 4 = (x-2)^2$，導數 $2(x-2)=0 \implies x=2\in(0,3)$，得邊界臨界點 <strong>$(2,2)$</strong>，函數值 $f(2,2)=0$；</li>
+      <li>左邊 $x=0$（$0\le y\le 2$）：$f(0,y) = 2y$，導數為 $2\ne 0$，無內部臨界點；</li>
+      <li>右邊 $x=3$（$0\le y\le 2$）：$f(3,y) = 9 - 4y$，導數為 $-4\ne 0$，無內部臨界點。</li>
+    </ul>
+    <p><strong>步驟 3（納入四個頂點並比較所有候選點）</strong>：</p>
+    $$f(1,1)=1,\quad f(2,2)=0,\quad f(0,0)=0,\quad f(3,0)=9,\quad f(0,2)=4,\quad f(3,2)=1.$$
+    <p><strong>結論</strong>：在 $R$ 上，<strong>絕對最大值為 $9$</strong>（發生於頂點 $(3,0)$），<strong>絕對最小值為 $0$</strong>（同時發生於頂點 $(0,0)$ 與上邊界點 $(2,2)$）。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 6　閉圓盤上的絕對極值（邊界三角參數化）</span>
+  <p>求 $f(x,y) = 2x^2 + y^2 - 2x$ 在閉圓盤 $D = \{(x,y)\mid x^2 + y^2 \le 1\}$ 上的絕對最大值與絕對最小值。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>步驟 1（開圓盤 $x^2+y^2\lt 1$ 內部臨界點）</strong>：</p>
+    $$\begin{cases} f_x = 4x - 2 = 0 \implies x = \dfrac{1}{2}, \\ f_y = 2y = 0 \implies y = 0. \end{cases}$$
+    <p>檢查 $\left(\frac{1}{2}\right)^2 + 0^2 = \frac{1}{4}\lt 1$，故 $\left(\frac{1}{2}, 0\right)$ 位於內部，函數值為</p>
+    $$f\!\left(\frac{1}{2},0\right) = 2\cdot\frac{1}{4} + 0 - 1 = -\frac{1}{2}.$$
+    <p><strong>步驟 2（單位圓邊界 $x^2+y^2=1$ 參數化）</strong>：令 $x=\cos\theta,\,y=\sin\theta$（$\theta\in[0,2\pi]$），代入 $f$ 得單變數函數：</p>
+    $$g(\theta) = 2\cos^2\theta + \sin^2\theta - 2\cos\theta = \cos^2\theta + 1 - 2\cos\theta = (\cos\theta - 1)^2.$$
+    <p>（或者直接以 $y^2=1-x^2$ 代入得 $f=x^2-2x+1=(x-1)^2$，其中 $x\in[-1,1]$。）微分得 $g'(\theta) = -2(\cos\theta-1)\sin\theta = 0$，得 $\sin\theta=0$ 或 $\cos\theta=1$，即 $\theta=0$（點 $(1,0)$）與 $\theta=\pi$（點 $(-1,0)$）：</p>
+    <ul>
+      <li>在 $(1,0)$：$f(1,0) = (1-1)^2 = 0$；</li>
+      <li>在 $(-1,0)$：$f(-1,0) = (-1-1)^2 = 4$。</li>
+    </ul>
+    <p><strong>步驟 3（彙整比較）</strong>：比較 $-\dfrac{1}{2},\,0,\,4$，得 $f$ 在 $D$ 上的<strong>絕對最大值為 $4$</strong>（於 $(-1,0)$ 達到），<strong>絕對最小值為 $-\dfrac{1}{2}$</strong>（於內部點 $\left(\dfrac{1}{2},0\right)$ 達到）。</p>
+  </div></details>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、等式約束最佳化：Lagrange 乘數法</h2>
+
+<h3>4.1 幾何直觀：等高線與約束曲線相切</h3>
+<p>在許多工程與經濟問題中，我們要尋找目標函數 $f(x,y)$ 在一條<strong>等式約束曲線</strong> $g(x,y)=0$ 上的極值。從幾何上看，想像你正沿著山坡上一條固定步道 $g(x,y)=0$ 行走，同時不斷查看地形圖上的等高線 $f(x,y)=c$：</p>
+<ul>
+  <li>只要步道 $g(x,y)=0$ <strong>橫切</strong>過某一條等高線 $f(x,y)=c$，代表你往前走一步海拔會升高、往後退一步海拔會降低，該點絕不可能是步道上的極值點；</li>
+  <li>只有在步道與等高線<strong>相切</strong>的點 $P_0=(x_0,y_0)$ 處，沿步道方向的瞬時高度變化率才歸零！</li>
+</ul>
+<p>由<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課〈多變數連鎖律、梯度、方向導數與隱函數、反函數定理〉</a>已知，梯度向量恆垂直於該點的等位線（等高線）。既然兩條曲線在 $P_0$ 處有共同切線，它們的法向量 $\nabla f(P_0)$ 與 $\nabla g(P_0)$ 必然<strong>共線（平行）</strong>，也就是存在一個純量 $\lambda\in\mathbb{R}$（稱為 <strong>Lagrange 乘數</strong>）使得</p>
+$$\nabla f(x_0,y_0) = \lambda\,\nabla g(x_0,y_0).$$
+
+<figure>
+<svg viewBox="0 0 500 265" width="500" height="265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lagrange乘數法等高線與約束曲線相切幾何示意圖">
+  <defs>
+    <marker id="arrLagF" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c44d34"/>
+    </marker>
+    <marker id="arrLagG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f5d8a"/>
+    </marker>
+  </defs>
+
+  <!-- 目標函數等高線族（以右下角為中心之同心橢圓弧） -->
+  <ellipse cx="365" cy="220" rx="235" ry="165" fill="none" stroke="#c44d34" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.55"/>
+  <ellipse cx="365" cy="220" rx="175" ry="122" fill="none" stroke="#c44d34" stroke-width="2.1"/>
+  <ellipse cx="365" cy="220" rx="115" ry="80" fill="none" stroke="#c44d34" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.7"/>
+  <!-- 遮罩多餘下半部，讓畫面乾淨在 [20, 480] x [12, 250] -->
+  <rect x="0" y="252" width="500" height="20" fill="#fdfcf8"/>
+  <rect x="488" y="0" width="20" height="265" fill="#fdfcf8"/>
+
+  <!-- 約束曲線 g(x,y)=0：與中層橢圓在 P0=(248, 129) 相切 -->
+  <!-- 在 P0=(248,129)：對橢圓 ((x-365)/175)^2 + ((y-220)/122)^2 = 1，驗證 ((-117)/175)^2 + ((-91)/122)^2 = 0.447 + 0.556 = 1.003 -->
+  <!-- 法線方向：((-117)/175^2, (-91)/122^2) ~ (-0.00382, -0.00611) -> 單位法向量 (-0.530, -0.848) -->
+  <!-- 切線方向：(0.848, -0.530) -->
+  <path d="M 62 214 Q 152 190 248 129 Q 332 76 384 18" fill="none" stroke="#2f5d8a" stroke-width="2.8"/>
+  <text x="66" y="238" font-size="14" font-weight="700" fill="#2f5d8a" paint-order="stroke" stroke="#fff" stroke-width="4">約束曲線 g(x,y) = 0</text>
+
+  <!-- 公切線（灰色虛線）通過 P0=(248,129)，方向 (0.848, -0.530) -->
+  <line x1="163" y1="182" x2="333" y2="76" stroke="#5f6b7a" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="348" y="72" font-size="13" fill="#5f6b7a" paint-order="stroke" stroke="#fff" stroke-width="4">公切線</text>
+
+  <!-- 梯度箭頭：沿單位法向量 (-0.530, -0.848) -->
+  <!-- grad f（較長，紅） -->
+  <line x1="248" y1="129" x2="195" y2="44" stroke="#c44d34" stroke-width="2.6" marker-end="url(#arrLagF)"/>
+  <!-- grad g（稍短，藍，略微平行偏移或同線不同長） -->
+  <line x1="248" y1="129" x2="215" y2="76" stroke="#2f5d8a" stroke-width="2.6" marker-end="url(#arrLagG)"/>
+
+  <!-- 切點 P0 -->
+  <circle cx="248" cy="129" r="5.5" fill="#1f2933" stroke="#fff" stroke-width="1.5"/>
+  <text x="275" y="143" font-size="13.5" font-weight="700" fill="#1f2933" paint-order="stroke" stroke="#fff" stroke-width="4">切點 P₀</text>
+
+  <!-- 梯度標籤 -->
+  <text x="172" y="42" font-size="14" font-weight="700" fill="#c44d34" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="4">∇f(P₀) = λ∇g(P₀)</text>
+  <text x="195" y="92" font-size="13.5" font-weight="700" fill="#2f5d8a" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="4">∇g(P₀)</text>
+
+  <!-- 等高線標籤 -->
+  <text x="486" y="156" font-size="13" fill="#c44d34" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="4">f = c₂（相切）</text>
+  <text x="405" y="205" font-size="13" fill="#c44d34" paint-order="stroke" stroke="#fff" stroke-width="4">f = c₁</text>
+  <text x="165" y="128" font-size="13" fill="#c44d34" paint-order="stroke" stroke="#fff" stroke-width="4">f = c₃</text>
+</svg>
+<figcaption>圖 4：在約束曲線 $g(x,y)=0$ 上的極值點 $P_0$，目標函數等高線 $f(x,y)=c_2$ 必與約束曲線相切，使兩法向量 $\nabla f(P_0)$ 與 $\nabla g(P_0)$ 共線。</figcaption>
+</figure>
+
+<h3>4.2 二維 Lagrange 乘數定理（以隱函數定理嚴格證明）</h3>
+<p>上面的相切直觀非常動人，但微積分需要嚴格的邏輯證明。我們直接請出<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課〈多變數連鎖律、梯度、方向導數與隱函數、反函數定理〉</a>的<strong>隱函數定理</strong>來完成這段精采證明！</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 5（二維單約束 Lagrange 乘數定理）</span>
+  <p>設 $U\subseteq\mathbb{R}^2$ 為開集，$f,g\in C^1(U)$。設 $(x_0,y_0)\in U$ 滿足約束條件 $g(x_0,y_0)=0$，且 $f$ 在約束集合 $C=\{(x,y)\in U\mid g(x,y)=0\}$ 上於 $(x_0,y_0)$ 處取得局部極大值或局部極小值。若 $(x_0,y_0)$ 為約束曲線的<strong>正規點</strong>（即 $\nabla g(x_0,y_0)\ne (0,0)$），則必存在實數 $\lambda\in\mathbb{R}$ 使得</p>
+  $$\nabla f(x_0,y_0) = \lambda\,\nabla g(x_0,y_0), \qquad \text{即}\quad \begin{cases} f_x(x_0,y_0) = \lambda g_x(x_0,y_0), \\ f_y(x_0,y_0) = \lambda g_y(x_0,y_0). \end{cases}$$
+  <p><strong>證明</strong>：因 $\nabla g(x_0,y_0) = (g_x(x_0,y_0),\,g_y(x_0,y_0))\ne(0,0)$，故 $g_y(x_0,y_0)\ne 0$ 與 $g_x(x_0,y_0)\ne 0$ 至少成立其一。</p>
+  <ul>
+    <li><strong>情形 1（$g_y(x_0,y_0)\ne 0$）</strong>：由<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課〈多變數連鎖律、梯度、方向導數與隱函數、反函數定理〉</a>的隱函數定理，存在包含 $x_0$ 的開區間 $I$ 與 $C^1$ 函數 $y=\varphi(x)$（$x\in I$），使得 $\varphi(x_0)=y_0$，對一切 $x\in I$ 皆有 $(x,\varphi(x))\in U$ 且 $g(x,\varphi(x))=0$，並且
+    $$\varphi'(x_0) = -\frac{g_x(x_0,y_0)}{g_y(x_0,y_0)}.$$
+    在開區間 $I$ 上定義單變數函數 $h(x)=f(x,\varphi(x))$。因 $(x,\varphi(x))$ 恆落於約束集合 $C$ 上，且 $(x_0,y_0)$ 是 $f$ 在 $C$ 上的局部極值點，故 $x_0$ 必為 $h(x)$ 在開區間 $I$ 上的局部極值點。由單變數 Fermat 定理（<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">本冊第 2 課〈中值定理體系、隱微分與牛頓法〉</a>）與多變數連鎖律，得
+    $$0 = h'(x_0) = f_x(x_0,y_0) + f_y(x_0,y_0)\varphi'(x_0) = f_x(x_0,y_0) - f_y(x_0,y_0)\frac{g_x(x_0,y_0)}{g_y(x_0,y_0)}.$$
+    令 $\lambda = \dfrac{f_y(x_0,y_0)}{g_y(x_0,y_0)}$（因分母 $g_y(x_0,y_0)\ne 0$ 而良定義），則立刻同時有 $f_y(x_0,y_0)=\lambda g_y(x_0,y_0)$ 與 $f_x(x_0,y_0)=\lambda g_x(x_0,y_0)$。</li>
+    <li><strong>情形 2（$g_x(x_0,y_0)\ne 0$）</strong>：交換 $x$ 與 $y$ 的角色，由隱函數定理存在包含 $y_0$ 的開區間 $J$ 與 $C^1$ 函數 $x=\psi(y)$（$y\in J$），滿足 $\psi(y_0)=x_0$、$g(\psi(y),y)=0$，且 $\psi'(y_0) = -\dfrac{g_y(x_0,y_0)}{g_x(x_0,y_0)}$。定義 $k(y)=f(\psi(y),y)$ 於 $J$，因 $y_0$ 為 $k$ 之局部極值點，故
+    $$0 = k'(y_0) = f_x(x_0,y_0)\psi'(y_0) + f_y(x_0,y_0) = -f_x(x_0,y_0)\frac{g_y(x_0,y_0)}{g_x(x_0,y_0)} + f_y(x_0,y_0).$$
+    令 $\lambda = \dfrac{f_x(x_0,y_0)}{g_x(x_0,y_0)}$，即同時得 $f_x(x_0,y_0)=\lambda g_x(x_0,y_0)$ 與 $f_y(x_0,y_0)=\lambda g_y(x_0,y_0)$。</li>
+  </ul>
+  <p>綜合兩情形，恆存在 $\lambda\in\mathbb{R}$ 使 $\nabla f(x_0,y_0)=\lambda\nabla g(x_0,y_0)$。$\blacksquare$</p>
+</div>
+
+<h3>4.3 不可遺漏的奇異點：$\nabla g=\mathbf{0}$ 的真實反例</h3>
+<p>仔細看定理 5 的關鍵前提：<strong>$\nabla g(x_0,y_0)\ne\mathbf{0}$</strong>（正規點條件）。如果約束曲線在某點出現尖點或自交點，導致 $\nabla g(x_0,y_0)=\mathbf{0}$，隱函數定理無法適用，該點極可能是真正的極值點，卻<strong>完全不會出現在 $\nabla f=\lambda\nabla g$ 的解集合裡</strong>！</p>
+
+<div class="box warn">
+  <span class="label">⚠️ 經典反例：尖點約束 $y^2 - x^3 = 0$ 上的最小化問題</span>
+  <p>欲在約束 $g(x,y) = y^2 - x^3 = 0$ 上求目標函數 $f(x,y) = x$ 的最小值。</p>
+  <ul>
+    <li><strong>真實極值</strong>：約束條件即 $x^3 = y^2 \ge 0 \implies x \ge 0$，且僅當 $(x,y)=(0,0)$ 時取得 $x=0$。故 <strong>$(0,0)$ 是唯一的全域最小值點</strong>，最小值為 $0$！</li>
+    <li><strong>若盲目只解 $\nabla f=\lambda\nabla g$</strong>：計算梯度得 $\nabla f(x,y) = (1,0)$ 與 $\nabla g(x,y) = (-3x^2, 2y)$。聯立 $1 = -3\lambda x^2$ 與 $0 = 2\lambda y$：在 $(0,0)$ 處得到 $1 = 0$（矛盾！無任何 $\lambda$ 滿足）；甚至在整條曲線上，由 $2\lambda y=0$ 且 $\lambda\ne 0$ 得 $y=0 \implies x=0 \implies 1=0$，方程組竟然<strong>完全無解</strong>！</li>
+  </ul>
+  <p><strong>教訓</strong>：使用 Lagrange 乘數法時，完整的候選點清單永遠包含兩大類：（一）滿足 $\nabla f=\lambda\nabla g$ 與 $g=0$ 的正規點；（二）滿足 <strong>$\nabla g=\mathbf{0}$ 且 $g=0$ 的奇異點</strong>！</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 500 245" width="500" height="245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="約束曲線尖點奇異極值反例 y^2=x^3 示意圖">
+  <defs>
+    <marker id="arrAx4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+    </marker>
+    <marker id="arrRed4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c44d34"/>
+    </marker>
+  </defs>
+  <!-- 坐標軸：原點 (150, 125) -->
+  <line x1="45" y1="125" x2="465" y2="125" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#arrAx4)"/>
+  <line x1="150" y1="230" x2="150" y2="18" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#arrAx4)"/>
+  <text x="472" y="130" font-size="14" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="144" y="14" font-size="14" fill="#5f6b7a" font-style="italic">y</text>
+
+  <!-- 目標函數等高線 x = c（橘紅鉛直虛線） -->
+  <line x1="100" y1="50" x2="100" y2="224" stroke="#c44d34" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.5"/>
+  <line x1="150" y1="50" x2="150" y2="224" stroke="#c44d34" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <line x1="250" y1="50" x2="250" y2="224" stroke="#c44d34" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.65"/>
+  <line x1="350" y1="50" x2="350" y2="224" stroke="#c44d34" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.65"/>
+
+  <text x="100" y="42" font-size="12.5" fill="#c44d34" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">x = −0.5</text>
+  <text x="250" y="42" font-size="12.5" fill="#c44d34" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">x = 1</text>
+  <text x="350" y="42" font-size="12.5" fill="#c44d34" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">x = 2</text>
+
+  <!-- 半立方拋物線 y^2 = x^3（縮放：x 每單位 100px，y 每單位 42px）
+       t=0 -> (150,125); t=0.5 -> (175,118); t=1 -> (250,83); t=1.4 -> (346,55); t=1.7 -> (439,32) -->
+  <path d="M 150 125 C 185 125, 225 106, 250 83 C 292 48, 340 34, 415 24" fill="none" stroke="#2f5d8a" stroke-width="2.8"/>
+  <path d="M 150 125 C 185 125, 225 144, 250 167 C 292 202, 340 216, 415 226" fill="none" stroke="#2f5d8a" stroke-width="2.8"/>
+  <text x="488" y="84" font-size="14" font-weight="700" fill="#2f5d8a" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="4">g(x,y) = y² − x³ = 0</text>
+
+  <!-- 梯度箭頭 grad f(0,0) = (1,0) -->
+  <line x1="150" y1="125" x2="225" y2="125" stroke="#c44d34" stroke-width="2.8" marker-end="url(#arrRed4)"/>
+  <text x="228" y="146" font-size="13.5" font-weight="700" fill="#c44d34" paint-order="stroke" stroke="#fff" stroke-width="4">∇f(0,0) = (1, 0)</text>
+
+  <!-- 奇異尖點 (0,0) -->
+  <circle cx="150" cy="125" r="6" fill="#1f2933" stroke="#fff" stroke-width="1.5"/>
+  <text x="140" y="106" font-size="13" font-weight="700" fill="#1f2933" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="4">尖點 (0,0)：真最小值</text>
+  <text x="140" y="152" font-size="13" font-weight="700" fill="#2f5d8a" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="4">∇g(0,0) = (0, 0)</text>
+</svg>
+<figcaption>圖 5：半立方拋物線 $y^2=x^3$ 在原點 $(0,0)$ 處形成尖點（$\nabla g=\mathbf{0}$）。$(0,0)$ 是 $f(x,y)=x$ 的真實全域最小值，但 $\nabla f=(1,0)$ 無法寫成 $\lambda(0,0)$。</figcaption>
+</figure>
+
+<h3>4.4 推廣至三維雙約束與一般 $n$ 維多約束</h3>
+<p>當變數維度為 $n$ 且存在 $m$ 個等式約束（$m\lt n$）時，Lagrange 乘數法自然推廣如下（其嚴格存在性證明需用到高維隱函數定理與線性代數正交補空間定理）：</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 6（$n$ 維多約束 Lagrange 乘數定理，本課不證）</span>
+  <p>設開集 $U\subseteq\mathbb{R}^n$ 上的函數 $f,g_1,\dots,g_m\in C^1(U)$（$1\le m\lt n$）。設 $\mathbf{x}_0\in U$ 為 $f$ 在約束集合 $S=\{\mathbf{x}\in U\mid g_1(\mathbf{x})=\cdots=g_m(\mathbf{x})=0\}$ 上的局部極值點。若梯度向量組 $\nabla g_1(\mathbf{x}_0),\dots,\nabla g_m(\mathbf{x}_0)$ <strong>線性獨立</strong>（滿秩正規條件），則必存在實數 $\lambda_1,\dots,\lambda_m\in\mathbb{R}$ 使得（一般 $n$ 維多約束之存在性證明<strong>本課不證</strong>）：</p>
+  $$\nabla f(\mathbf{x}_0) = \lambda_1\nabla g_1(\mathbf{x}_0) + \lambda_2\nabla g_2(\mathbf{x}_0) + \cdots + \lambda_m\nabla g_m(\mathbf{x}_0).$$
+</div>
+
+<p>在三維空間中最常見的兩種情形為：</p>
+<ul>
+  <li><strong>三維單約束</strong>（$g(x,y,z)=0$）：正規條件為 $\nabla g\ne\mathbf{0}$，方程組為 $\nabla f = \lambda\nabla g$ 加上 $g=0$（共 4 條方程式解 $x,y,z,\lambda$）。</li>
+  <li><strong>三維雙約束</strong>（$g(x,y,z)=0$ 且 $h(x,y,z)=0$，兩曲面之交線）：正規條件為 $\nabla g$ 與 $\nabla h$ 不平行（即 $\nabla g\times\nabla h\ne\mathbf{0}$），方程組為
+  $$\nabla f = \lambda\nabla g + \mu\nabla h, \qquad g(x,y,z)=0, \qquad h(x,y,z)=0$$
+  （共 5 條方程式解 $x,y,z,\lambda,\mu$）。</li>
+</ul>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 7　三維單約束：橢球內接長方體的最大體積</span>
+  <p>一個各面均平行於坐標平面的長方體內接於橢球 $\dfrac{x^2}{4} + \dfrac{y^2}{9} + z^2 = 1$（八個頂點皆在橢球面上）。求此長方體的最大體積。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>設長方體位於第一卦限的頂點為 $(x,y,z)$（$x,y,z\ge 0$），則其長、寬、高分別為 $2x, 2y, 2z$，目標體積函數為 $V(x,y,z) = 8xyz$，約束為</p>
+    $$g(x,y,z) = \frac{x^2}{4} + \frac{y^2}{9} + z^2 - 1 = 0.$$
+    <p>由於橢球的第一卦限閉片為緊緻（閉有界）集合且 $V$ 連續，故必存在最大值；又當 $x,y,z$ 任一為 $0$ 時 $V=0$，而內部存在正體積點，故最大值必發生於開內部 $x,y,z\gt 0$。檢查正規條件：$\nabla g = \left(\frac{x}{2}, \frac{2y}{9}, 2z\right)$，因在橢球面上 $(x,y,z)\ne(0,0,0)$，故處處 $\nabla g\ne\mathbf{0}$。列 Lagrange 方程組 $\nabla V = \lambda\nabla g$：</p>
+    $$\begin{cases} 8yz = \lambda\dfrac{x}{2}, \\ 8xz = \lambda\dfrac{2y}{9}, \\ 8xy = 2\lambda z. \end{cases}$$
+    <p>因 $x,y,z\gt 0$，將三式分別乘以 $x, y, z$（不會引入或遺漏解）：</p>
+    $$8xyz = 2\lambda\left(\frac{x^2}{4}\right) = 2\lambda\left(\frac{y^2}{9}\right) = 2\lambda z^2.$$
+    <p>因 $8xyz\gt 0$ 故 $\lambda\ne 0$，同除以 $2\lambda$ 得 $\dfrac{x^2}{4} = \dfrac{y^2}{9} = z^2$。代回約束方程式得三項各為 $\dfrac{1}{3}$：</p>
+    $$x = \frac{2}{\sqrt{3}}, \qquad y = \frac{3}{\sqrt{3}} = \sqrt{3}, \qquad z = \frac{1}{\sqrt{3}}.$$
+    <p>因此唯一候選點給出最大體積為</p>
+    $$V_{\max} = 8\cdot\frac{2}{\sqrt{3}}\cdot\sqrt{3}\cdot\frac{1}{\sqrt{3}} = \frac{16}{\sqrt{3}} = \frac{16\sqrt{3}}{3}.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 8　三維雙約束：空間交線到原點的最近與最遠點</span>
+  <p>平面 $x + y + z = 1$ 與圓柱面 $x^2 + y^2 = 1$ 相交成一條封閉空間橢圓 $C$。利用雙約束 Lagrange 乘數法，求 $C$ 上距離原點 $(0,0,0)$ 最近與最遠的點。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>最小化／最大化距離等價於最小化／最大化距離平方 $f(x,y,z) = x^2 + y^2 + z^2$，受雙約束 $g(x,y,z) = x^2 + y^2 - 1 = 0$ 與 $h(x,y,z) = x + y + z - 1 = 0$。因 $C$ 為閉有界集合（$x^2+y^2=1$ 推出 $|x|,|y|\le 1$ 且 $|z|=|1-x-y|\le 3$），極值必存在。</p>
+    <p><strong>檢查正規條件</strong>：$\nabla g = (2x, 2y, 0)$、$\nabla h = (1, 1, 1)$。因 $\nabla g$ 的第三分量為 $0$ 而 $\nabla h$ 為 $1$，且在圓柱面上 $(2x,2y)\ne(0,0)$，故 $\nabla g$ 與 $\nabla h$ 處處線性獨立，無奇異點。</p>
+    <p><strong>列方程組 $\nabla f = \lambda\nabla g + \mu\nabla h$</strong>：</p>
+    $$\begin{cases} 2x = 2\lambda x + \mu \implies 2(1-\lambda)x = \mu, & (1) \\ 2y = 2\lambda y + \mu \implies 2(1-\lambda)y = \mu, & (2) \\ 2z = \mu. & (3) \end{cases}$$
+    <p>由 (1) 減 (2) 得 $2(1-\lambda)(x-y) = 0$，<strong>務必分兩支討論，不可隨意約掉 $(1-\lambda)$</strong>：</p>
+    <ul>
+      <li><strong>分支一（$\lambda = 1$）</strong>：代入 (1) 得 $\mu = 0$，再由 (3) 得 $z = 0$。代回兩約束得 $x+y=1$ 與 $x^2+y^2=1$，解得 $(x,y)=(1,0)$ 或 $(0,1)$。得兩候選點 <strong>$(1,0,0)$</strong> 與 <strong>$(0,1,0)$</strong>，皆滿足 $f = 1$（距離為 $1$）。</li>
+      <li><strong>分支二（$x = y$）</strong>：代入 $x^2+y^2=1$ 得 $2x^2=1 \implies x=y=\pm\dfrac{\sqrt{2}}{2}$。再由 $z=1-x-y$ 得兩候選點：
+        <ul>
+          <li>$P_1 = \left(\dfrac{\sqrt{2}}{2},\ \dfrac{\sqrt{2}}{2},\ 1-\sqrt{2}\right)$：$f(P_1) = 1 + (1-\sqrt{2})^2 = 4 - 2\sqrt{2} \approx 1.172$；</li>
+          <li>$P_2 = \left(-\dfrac{\sqrt{2}}{2},\ -\dfrac{\sqrt{2}}{2},\ 1+\sqrt{2}\right)$：$f(P_2) = 1 + (1+\sqrt{2})^2 = 4 + 2\sqrt{2} \approx 6.828$。</li>
+        </ul>
+      </li>
+    </ul>
+    <p><strong>比較結論</strong>：距離原點<strong>最近</strong>的點為 <strong>$(1,0,0)$ 與 $(0,1,0)$</strong>（最近距離 $1$）；距離原點<strong>最遠</strong>的點為 <strong>$\left(-\dfrac{\sqrt{2}}{2},\ -\dfrac{\sqrt{2}}{2},\ 1+\sqrt{2}\right)$</strong>（最遠距離 $\sqrt{4+2\sqrt{2}}$）。（若忽略分支一 $\lambda=1$，就會把真正的最近點完全漏掉！）</p>
+  </div></details>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、實戰應用專題：最小平方法線性迴歸與幾何／經濟最佳化模型</h2>
+
+<h3>5.1 最小平方法線性迴歸（Ordinary Least Squares）</h3>
+<p>在物理實驗與資料科學中，我們常收集到 $n$ 組觀測數據 $(x_1,y_1),(x_2,y_2),\dots,(x_n,y_n)$（假設 $x_i$ 不全相等），想找一條直線 $\hat{y} = mx + b$ 來最貼近這群散點。所謂<strong>最小平方法</strong>，就是選取斜率 $m$ 與截距 $b$，使各點鉛直殘差 $e_i = y_i - (mx_i + b)$ 的平方和最小化：</p>
+$$S(m,b) = \sum_{i=1}^n \bigl(y_i - m x_i - b\bigr)^2.$$
+<p>注意這裡 $(x_i,y_i)$ 是已知常數，真正的自變數是 $(m,b)\in\mathbb{R}^2$！</p>
+
+<figure>
+<svg viewBox="0 0 500 255" width="500" height="255" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="最小平方法線性迴歸與鉛直殘差示意圖">
+  <defs>
+    <marker id="arrAx5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <!-- 坐標系：原點 (75, 215)，x 比例 105px/單位，y 比例 34px/單位 -->
+  <!-- 資料點：(0,1)->(75,181), (1,2)->(180,147), (2,4)->(285,79), (3,5)->(390,45) -->
+  <!-- 最佳直線 y = 1.4x + 0.9:
+       x=0 -> y=0.9 -> (75, 184.4)
+       x=1 -> y=2.3 -> (180, 136.8)
+       x=2 -> y=3.7 -> (285, 89.2)
+       x=3 -> y=5.1 -> (390, 41.6)
+       x=3.3 -> y=5.52 -> (421.5, 27.3) -->
+  <line x1="50" y1="215" x2="460" y2="215" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#arrAx5)"/>
+  <line x1="75" y1="230" x2="75" y2="16" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#arrAx5)"/>
+  <text x="466" y="220" font-size="14" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="69" y="13" font-size="14" fill="#5f6b7a" font-style="italic">y</text>
+
+  <!-- 刻度 -->
+  <text x="75" y="233" font-size="12.5" fill="#5f6b7a" text-anchor="middle">0</text>
+  <text x="180" y="233" font-size="12.5" fill="#5f6b7a" text-anchor="middle">1</text>
+  <text x="285" y="233" font-size="12.5" fill="#5f6b7a" text-anchor="middle">2</text>
+  <text x="390" y="233" font-size="12.5" fill="#5f6b7a" text-anchor="middle">3</text>
+
+  <!-- 鉛直殘差線段（明顯誇張一點點或在旁標出 e_i） -->
+  <!-- 為視覺清楚，用真實坐標加上強調紅線 -->
+  <line x1="75" y1="181" x2="75" y2="184.4" stroke="#c44d34" stroke-width="3"/>
+  <line x1="180" y1="147" x2="180" y2="136.8" stroke="#c44d34" stroke-width="2.6"/>
+  <line x1="285" y1="79" x2="285" y2="89.2" stroke="#c44d34" stroke-width="2.6"/>
+  <line x1="390" y1="45" x2="390" y2="41.6" stroke="#c44d34" stroke-width="3"/>
+
+  <!-- 最佳迴歸直線 -->
+  <line x1="58" y1="192" x2="432" y2="23" stroke="#2f5d8a" stroke-width="2.6"/>
+  <text x="348" y="114" font-size="14" font-weight="700" fill="#2f5d8a" paint-order="stroke" stroke="#fff" stroke-width="4">最佳直線 ŷ = mx + b</text>
+
+  <!-- 資料散點 -->
+  <circle cx="75" cy="181" r="5" fill="#1f2933"/>
+  <circle cx="180" cy="147" r="5" fill="#1f2933"/>
+  <circle cx="285" cy="79" r="5" fill="#1f2933"/>
+  <circle cx="390" cy="45" r="5" fill="#1f2933"/>
+
+  <!-- 殘差標註 -->
+  <text x="192" y="156" font-size="13" font-weight="700" fill="#c44d34" paint-order="stroke" stroke="#fff" stroke-width="4">e₂ = y₂ − ŷ₂</text>
+  <text x="296" y="88" font-size="13" font-weight="700" fill="#c44d34" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="4">e₃ = y₃ − ŷ₃</text>
+
+  <!-- 目標函數提示框 -->
+  <rect x="92" y="24" width="186" height="44" rx="6" fill="#fcf8e6" stroke="#e4e1d8" stroke-width="1.2"/>
+  <text x="185" y="43" font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">最小化殘差平方和</text>
+  <text x="185" y="61" font-size="12.5" fill="#2f5d8a" text-anchor="middle">S(m, b) = Σ (yᵢ − mxᵢ − b)²</text>
+</svg>
+<figcaption>圖 6：最小平方法線性迴歸幾何示意圖（對應隨堂練習 8 之四筆資料）。選取 $(m,b)$ 使所有鉛直殘差 $e_i$ 的平方和 $S(m,b)$ 達到全域最小。</figcaption>
+</figure>
+
+<p><strong>步驟 1（正規方程組）</strong>：令 $\dfrac{\partial S}{\partial m}=0$ 與 $\dfrac{\partial S}{\partial b}=0$：</p>
+$$\begin{cases}
+S_m = -2\displaystyle\sum_{i=1}^n x_i(y_i - mx_i - b) = 0 \implies m\sum_{i=1}^n x_i^2 + b\sum_{i=1}^n x_i = \sum_{i=1}^n x_i y_i, \\
+S_b = -2\displaystyle\sum_{i=1}^n (y_i - mx_i - b) = 0 \implies m\sum_{i=1}^n x_i + nb = \sum_{i=1}^n y_i.
+\end{cases}$$
+<p>記樣本平均 $\bar{x}=\dfrac{1}{n}\sum x_i$、$\bar{y}=\dfrac{1}{n}\sum y_i$。由第二式立得 $b = \bar{y} - m\bar{x}$（表示最佳迴歸直線必通過資料重心 $(\bar{x},\bar{y})$）；代入第一式並整理即得唯一駐點 $(m^*, b^*)$：</p>
+$$m^* = \frac{\sum_{i=1}^n (x_i-\bar{x})(y_i-\bar{y})}{\sum_{i=1}^n (x_i-\bar{x})^2}, \qquad b^* = \bar{y} - m^*\bar{x}.$$
+
+<p><strong>步驟 2（以 Hessian 判別法證明唯一全域極小）</strong>：計算 $S(m,b)$ 的二階偏導數，發現它們全為常數：</p>
+$$H_S(m,b) = \begin{pmatrix} S_{mm} & S_{mb} \\ S_{bm} & S_{bb} \end{pmatrix} = \begin{pmatrix} 2\sum_{i=1}^n x_i^2 & 2\sum_{i=1}^n x_i \\ 2\sum_{i=1}^n x_i & 2n \end{pmatrix}.$$
+<p>檢驗 $S_{bb} = 2n \gt 0$（且 $S_{mm}=2\sum x_i^2 \ge 0$），再算判別式 $D$：</p>
+$$D = 4n\sum_{i=1}^n x_i^2 - 4\left(\sum_{i=1}^n x_i\right)^2 = 4n\left(\sum_{i=1}^n x_i^2 - n\bar{x}^2\right) = 4n\sum_{i=1}^n (x_i - \bar{x})^2.$$
+<p>因資料點 $x_i$ 不全相等，故 $\sum_{i=1}^n (x_i-\bar{x})^2 \gt 0 \implies D \gt 0$（同時 $S_{mm}\gt 0$，因為若 $\sum x_i^2=0$ 則全體 $x_i=0$，矛盾）。更強的是，由於 $S(m,b)$ 是二次多項式，三階以上偏導數恆為 $0$，將 $S$ 在 $(m^*,b^*)$ 處作二階泰勒展開（定理 1(2) 且 $R_2\equiv 0$）：</p>
+$$S(m^*+h, b^*+k) - S(m^*,b^*) = \frac{1}{2}\begin{pmatrix} h & k \end{pmatrix} H_S \begin{pmatrix} h \\ k \end{pmatrix} \gt 0 \qquad \forall (h,k)\ne(0,0).$$
+<p>這直接嚴格證明了 $(m^*,b^*)$ 不僅是局部極小值點，更是 $\mathbb{R}^2$ 上<strong>唯一的全域最小值點</strong>！</p>
+
+<h3>5.2 幾何最佳化實例</h3>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 9　固定表面積之無蓋長方體最大體積</span>
+  <p>現有 $48\text{ cm}^2$ 的薄鐵皮，欲焊接成一個長、寬、高分別為 $x,y,z$（單位：$\text{cm}$）的<strong>無蓋</strong>長方體水箱（不計接縫損耗）。求使水箱容積 $V=xyz$ 最大時的尺寸 $(x,y,z)$ 與最大容積。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>目標為最大化 $V(x,y,z)=xyz$（$x,y,z\gt 0$），約束條件為底面加上四個側面總面積等於 $48$：</p>
+    $$g(x,y,z) = xy + 2xz + 2yz - 48 = 0.$$
+    <p>在第一卦限內，顯然 $\nabla g = (y+2z,\ x+2z,\ 2x+2y)$ 三分量皆大於 $0$，無奇異點。列 Lagrange 方程組 $\nabla V = \lambda\nabla g$：</p>
+    $$\begin{cases} yz = \lambda(y + 2z), & (1) \\ xz = \lambda(x + 2z), & (2) \\ xy = \lambda(2x + 2y). & (3) \end{cases}$$
+    <p>將 (1)、(2)、(3) 分別乘以 $x,y,z$：</p>
+    $$xyz = \lambda(xy + 2xz) = \lambda(xy + 2yz) = \lambda(2xz + 2yz).$$
+    <p>因 $xyz\gt 0$ 故 $\lambda\ne 0$，同除以 $\lambda$：</p>
+    <ul>
+      <li>由 $xy+2xz = xy+2yz$ 得 $2xz=2yz \implies x=y$（因 $z\gt 0$）；</li>
+      <li>由 $xy+2xz = 2xz+2yz$ 得 $xy=2yz \implies x=2z$（因 $y\gt 0$）。</li>
+    </ul>
+    <p>故 $x=y=2z$。代回約束方程式 $g=0$：</p>
+    $$(2z)(2z) + 2(2z)z + 2(2z)z = 12z^2 = 48 \implies z^2 = 4 \implies z = 2\ (\text{cm}),$$
+    <p>於是 $x=4\text{ cm}$、$y=4\text{ cm}$、$z=2\text{ cm}$，對應容積 $V = 4\times 4\times 2 = 32\text{ cm}^3$。</p>
+    <p><strong>全域最大值驗證</strong>：由約束知 $z = \dfrac{48-xy}{2(x+y)}$，將目標改寫為 $V(x,y) = \dfrac{xy(48-xy)}{2(x+y)}$（定義域 $x\gt 0,\,y\gt 0,\,xy\lt 48$）。當 $(x,y)$ 趨近邊界 $x\to 0^+$、$y\to 0^+$、$xy\to 48^-$，或當 $x\to\infty$ 或 $y\to\infty$（此時 $x+y\ge\max(x,y)\to\infty$，且 $xy(48-xy)\le 24^2$，故 $V \le \frac{24^2}{2(x+y)}\to 0$）時，皆有 $V\to 0^+$。因此最大值必在區域內部達到，而內部唯一駐點為 $(4,4,2)$，故 <strong>$32\text{ cm}^3$ 確為全域最大容積</strong>！</p>
+  </div></details>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、常見錯誤與解題策略</h2>
+
+<div class="box warn">
+  <span class="label">⚠️ 四大經典高頻陷阱與破解心法</span>
+  <ol>
+    <li><strong>誤以為 $D=0$ 就是鞍點</strong>：
+      <p>$D=0$ 僅代表二階項在某個方向退化為零，函數的起伏改由三階、四階項決定。正如例題 4 所示，$(x-y)^2+y^4$ 是嚴格極小、$(x-y)^2-y^3$ 才是鞍點。遇到 $D=0$，務必「配方找退化方向」或沿多條路徑（$y=kx$、$y=kx^2$）檢驗增量正負號。</p>
+    </li>
+    <li><strong>閉區域極值漏掉多邊形頂點（角點）</strong>：
+      <p>沿著四條邊降維微分，只能抓出各邊「內部」的極值點；頂點處邊界不可微，單變數導數根本不會檢查到它！因此務必在清單最後把所有頂點與端點單獨補上（見例題 5 的 $(3,0)$ 與 $(0,0)$）。</p>
+    </li>
+    <li><strong>解 Lagrange 方程組時漏掉 $\nabla g=\mathbf{0}$，或隨意除以可能為 $0$ 的未知數</strong>：
+      <p>例如面對 $2x = 2\lambda x$ 時，若直接兩邊同除以 $x$ 得到 $\lambda=1$，就會永久丟失 $x=0$ 的整個解分支！正確寫法永遠是移項因式分解：$2x(1-\lambda)=0 \implies x=0\text{ 或 }\lambda=1$。此外，解完後務必確認約束曲面上是否存在 $\nabla g=\mathbf{0}$ 的奇異點（見 4.3 節反例）。</p>
+    </li>
+    <li><strong>在無界區域上，把「唯一臨界點且局部極小」直接當成全域極小</strong>：
+      <p>在單變數微積分裡，開區間上若連續可微函數只有唯一駐點且為局部極小，那它必是全域極小；但在<strong>二維以上的無界區域，這個結論是錯的</strong>！看經典反例：</p>
+      $$f(x,y) = x^2 + y^2(1+x)^3 \qquad ((x,y)\in\mathbb{R}^2).$$
+      <p>解 $\nabla f = \bigl(2x + 3y^2(1+x)^2,\ 2y(1+x)^3\bigr) = (0,0)$：若 $1+x=0$（即 $x=-1$），代入第一式得 $-2=0$（無解）；故必 $y=0$，代回第一式得 $x=0$。因此 <strong>$(0,0)$ 是全平面唯一的臨界點</strong>，且 $H_f(0,0)=\begin{pmatrix}2&0\\0&2\end{pmatrix}$（$D=4\gt 0, f_{xx}=2\gt 0$），$(0,0)$ 為嚴格局部極小值點（$f(0,0)=0$）。然而取 $x=-2$、令 $y\to\infty$，卻有 $f(-2,y) = 4 - y^2 \to -\infty$，故 $f$ 根本<strong>沒有全域最小值</strong>！在無界區域宣稱全域極值前，必須額外檢查無窮遠處行為（如強制性 $\lim_{\|\mathbf{x}\|\to\infty} f(\mathbf{x})=+\infty$）或證明凸性。</p>
+    </li>
+  </ol>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、多變數極值問題決策速查表</h2>
+
+<table>
+  <tr>
+    <th>問題類型</th>
+    <th>核心工具</th>
+    <th>完整候選點清單</th>
+    <th>充分性／全域性驗證</th>
+  </tr>
+  <tr>
+    <td>開區域無條件局部極值</td>
+    <td>Fermat 定理＋二階判別法</td>
+    <td>$\nabla f=\mathbf{0}$ 與偏導數不存在之內點</td>
+    <td>二維算 $D=f_{xx}f_{yy}-f_{xy}^2$；$D=0$ 改用高階／路徑分析；$n$ 維看 $H_f$ 特徵值</td>
+  </tr>
+  <tr>
+    <td>閉有界區域絕對極值</td>
+    <td>高維極值定理＋邊界降維／參數化</td>
+    <td>內部臨界點＋光滑邊界臨界點＋所有頂點／角點</td>
+    <td>不必做二階判別，直接比較全部候選點之函數值</td>
+  </tr>
+  <tr>
+    <td>單等式約束 $g(\mathbf{x})=0$</td>
+    <td>Lagrange 乘數法</td>
+    <td>$\nabla f=\lambda\nabla g,\ g=0$ 之正規點＋$\nabla g=\mathbf{0},\ g=0$ 之奇異點</td>
+    <td>若約束集緊緻則直接比大小；否則須分析邊界／無窮遠行為</td>
+  </tr>
+  <tr>
+    <td>三維雙約束 $g=h=0$</td>
+    <td>雙乘數 Lagrange 法</td>
+    <td>$\nabla f=\lambda\nabla g+\mu\nabla h$ 之正規點＋$\nabla g\times\nabla h=\mathbf{0}$ 之奇異點</td>
+    <td>交線若閉合有界則直接比大小；解方程式務必因式分解防漏支</td>
+  </tr>
+  <tr>
+    <td>無界區域全域極值</td>
+    <td>臨界點分析＋無窮遠估計／凸性</td>
+    <td>所有臨界點（含非光滑點）</td>
+    <td>驗證 $\lim_{\|\mathbf{x}\|\to\infty}f=\pm\infty$ 或證明常係數正定 Hessian（如最小平方法）</td>
+  </tr>
+</table>
+
+<!-- ===================== 八 ===================== -->
+<h2>八、隨堂練習</h2>
+<p>請先獨立完成下列 8 題，再展開下方完整解答核對步驟與細節：</p>
+
+<ol class="practice">
+  <li>求 $f(x,y) = \sin(x+y) + e^{xy}$ 在原點 $(0,0)$ 處的二階泰勒多項式 $P_2(x,y)$ 與 Hessian 矩陣 $H_f(0,0)$。<div class="answer-space"></div></li>
+  <li>以例題 1 的二階泰勒多項式 $P_2(x,y) = 1 + x + \dfrac{x^2}{2} - \dfrac{y^2}{2}$ 近似 $f(x,y) = e^x\cos y$。已知在 $|x|\le 0.1,\ |y|\le 0.1$ 上所有三階偏導數絕對值皆不超過 $M_3 = 2$，利用推論 1 求出一個<strong>能保證</strong>成立的絕對誤差上界 $|R_2(x,y)|$。<div class="answer-space"></div></li>
+  <li>找出 $f(x,y) = x^3 - 3x + y^2 - 4y$ 在 $\mathbb{R}^2$ 上的所有臨界點，並用二階偏導數判別法分類。<div class="answer-space"></div></li>
+  <li>找出 $f(x,y) = x^2 + y^3$ 的所有臨界點，檢驗二階判別式 $D$ 的值，並直接判定該臨界點的極值性質。<div class="answer-space"></div></li>
+  <li>求 $f(x,y) = x^2 + y^2 - 2x - 2y + 3$ 在閉三角形區域 $T = \{(x,y)\mid x\ge 0,\ y\ge 0,\ x+y\le 3\}$ 上的絕對最大值與絕對最小值。<div class="answer-space"></div></li>
+  <li>利用 Lagrange 乘數法，求 $f(x,y) = 3x + 4y$ 在圓周 $x^2 + y^2 = 25$ 上的最大值與最小值。<div class="answer-space"></div></li>
+  <li>在第一卦限（$x,y,z\gt 0$）內，利用 Lagrange 乘數法求曲面 $xyz = 8$ 上使 $f(x,y,z) = x + 2y + 4z$ 最小的點與最小值。<div class="answer-space"></div></li>
+  <li>給定四筆資料點 $(0,1),\ (1,2),\ (2,4),\ (3,5)$，利用最小平方法求最佳擬合直線 $\hat{y} = mx + b$，並寫出殘差平方和 $S(m,b)$ 的 Hessian 矩陣與判別式 $D$ 以驗證其為全域最小值。<div class="answer-space"></div></li>
+</ol>
+
+<details><summary>看隨堂練習完整解答</summary><div>
+  <ol>
+    <li>計算在 $(0,0)$ 處的函數值與偏導數：$f(0,0)=0+1=1$；$f_x = \cos(x+y)+ye^{xy}\implies f_x(0,0)=1$；$f_y = \cos(x+y)+xe^{xy}\implies f_y(0,0)=1$；$f_{xx} = -\sin(x+y)+y^2e^{xy}\implies f_{xx}(0,0)=0$；$f_{xy} = -\sin(x+y)+(1+xy)e^{xy}\implies f_{xy}(0,0)=1$；$f_{yy} = -\sin(x+y)+x^2e^{xy}\implies f_{yy}(0,0)=0$。故
+    $$H_f(0,0) = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad P_2(x,y) = 1 + x + y + xy.$$</li>
+    <li>當 $|x|\le 0.1$ 且 $|y|\le 0.1$ 時，$|x|+|y|\le 0.2$。由推論 1，
+    $$|R_2(x,y)| \le \frac{M_3}{6}(|x|+|y|)^3 \le \frac{2}{6}(0.2)^3 = \frac{0.008}{3} = \frac{1}{375} \approx 2.67\times 10^{-3}.$$
+    故<strong>能保證</strong>誤差不超過 $\dfrac{1}{375}$（約 $2.67\times 10^{-3}$）。</li>
+    <li>解 $f_x = 3x^2-3 = 0 \implies x=\pm 1$ 與 $f_y = 2y-4 = 0 \implies y=2$，得兩臨界點 $(-1,2)$ 與 $(1,2)$。算得 $f_{xx}=6x,\,f_{xy}=0,\,f_{yy}=2$，故 $D(x,y)=12x$：
+      <ul>
+        <li>在 $(-1,2)$：$D=-12\lt 0 \implies$ <strong>鞍點</strong>（$f(-1,2)=-2$）；</li>
+        <li>在 $(1,2)$：$D=12\gt 0$ 且 $f_{xx}=6\gt 0 \implies$ <strong>嚴格局部極小值點</strong>，局部極小值 $f(1,2)=-6$。</li>
+      </ul>
+    </li>
+    <li>解 $f_x=2x=0$ 與 $f_y=3y^2=0$，得唯一臨界點 $(0,0)$。因 $f_{xx}(0,0)=2,\,f_{xy}(0,0)=0,\,f_{yy}(0,0)=0$，故 $D=0$（二階判別法失效）。直接檢驗沿 $y$ 軸（$x=0$）：$f(0,y)=y^3$，當 $y\gt 0$ 時為正、$y\lt 0$ 時為負，故 $(0,0)$ 為<strong>鞍點</strong>。</li>
+    <li><strong>內部</strong>：$f_x=2x-2=0,\,f_y=2y-2=0 \implies (1,1)$，檢查 $1+1=2\lt 3$ 確在內部，$f(1,1)=1$。<br>
+    <strong>三條邊界</strong>：
+      <ul>
+        <li>$y=0$（$0\le x\le 3$）：$f(x,0)=x^2-2x+3=(x-1)^2+2$，邊界臨界點 $(1,0)$，$f(1,0)=2$；</li>
+        <li>$x=0$（$0\le y\le 3$）：$f(0,y)=y^2-2y+3=(y-1)^2+2$，邊界臨界點 $(0,1)$，$f(0,1)=2$；</li>
+        <li>$x+y=3$（即 $y=3-x,\,0\le x\le 3$）：$f(x,3-x) = x^2+(3-x)^2-6+3 = 2x^2-6x+6 = 2(x-\frac{3}{2})^2 + \frac{3}{2}$，邊界臨界點 $\left(\frac{3}{2},\frac{3}{2}\right)$，函數值 $\frac{3}{2}$。</li>
+      </ul>
+    <strong>三個頂點</strong>：$f(0,0)=3$、$f(3,0)=6$、$f(0,3)=6$。<br>
+    比較全部候選值，得<strong>絕對最大值 $6$</strong>（於 $(3,0)$ 與 $(0,3)$），<strong>絕對最小值 $1$</strong>（於內部點 $(1,1)$）。</li>
+    <li>令 $g(x,y)=x^2+y^2-25=0$，處處 $\nabla g=(2x,2y)\ne\mathbf{0}$。由 $\nabla f=\lambda\nabla g$ 得 $3=2\lambda x$、$4=2\lambda y$。因 $\lambda\ne 0$，得 $x=\frac{3}{2\lambda},\,y=\frac{2}{\lambda}$，代入圓方程式得 $\frac{9+16}{4\lambda^2}=25 \implies \lambda^2=\frac{1}{4} \implies \lambda=\pm\frac{1}{2}$。得兩點 $(3,4)$ 與 $(-3,-4)$。圓周為緊緻集，比較得<strong>最大值 $25$</strong>（於 $(3,4)$）與<strong>最小值 $-25$</strong>（於 $(-3,-4)$）。</li>
+    <li>令 $g(x,y,z)=xyz-8=0$，在第一卦限 $\nabla g=(yz,xz,xy)\ne\mathbf{0}$。由 $\nabla f=\lambda\nabla g$ 得 $1=\lambda yz$、$2=\lambda xz$、$4=\lambda xy$。三式分別乘以 $x,y,z$ 得 $x = 2y = 4z = \lambda xyz = 8\lambda$。令 $z=t\gt 0$，則 $y=2t,\,x=4t$，代回 $xyz=8$ 得 $8t^3=8 \implies t=1$，故唯一候選點為 <strong>$(4,2,1)$</strong>，$f(4,2,1)=12$。（當 $(x,y,z)$ 趨近第一卦限邊界或無窮遠時，必至少有一坐標趨於 $+\infty$，故 $f\to+\infty$，確為全域最小值 $12$。）</li>
+    <li>計算各項總和：$n=4$，$\sum x_i = 6$，$\sum y_i = 12$，$\sum x_i^2 = 0+1+4+9 = 14$，$\sum x_i y_i = 0+2+8+15 = 25$。正規方程組為
+    $$\begin{cases} 14m + 6b = 25, \\ 6m + 4b = 12. \end{cases}$$
+    解得 $m = \dfrac{7}{5} = 1.4$、$b = \dfrac{9}{10} = 0.9$，故最佳擬合直線為 <strong>$\hat{y} = 1.4x + 0.9$</strong>（最小殘差平方和 $S_{\min}=\frac{1}{5}$）。Hessian 矩陣為
+    $$H_S = \begin{pmatrix} 2\sum x_i^2 & 2\sum x_i \\ 2\sum x_i & 2n \end{pmatrix} = \begin{pmatrix} 28 & 12 \\ 12 & 8 \end{pmatrix},$$
+    因 $S_{mm}=28\gt 0$ 且 $D = 28\cdot 8 - 12^2 = 224 - 144 = 80 \gt 0$，且 $H_S$ 為常數矩陣，故確為唯一全域最小值。</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 九 ===================== -->
+<h2>九、課後習題</h2>
+<p>第 1–8 題為綜合計算與應用題，第 9–10 題為進階理論證明題：</p>
+
+<ol class="practice">
+  <li><strong>二元泰勒展開與近似</strong>：求 $f(x,y) = \sqrt{1 + 2x + 4y}$ 在 $(0,0)$ 處的二階泰勒多項式 $P_2(x,y)$，並代入 $(x,y)=(0.01, 0.01)$ 估算 $\sqrt{1.06}$ 的二階近似值。</li>
+  <li><strong>四臨界點無條件極值分類</strong>：找出 $f(x,y) = x^3 + 3xy^2 - 15x - 12y$ 的所有臨界點，並用二階偏導數判別法逐一分類。</li>
+  <li><strong>含非光滑點的臨界點與全域極值</strong>：找出 $f(x,y) = 2x^2 + y^2 - 4x + \sqrt{(x-1)^2 + y^2}$ 在 $\mathbb{R}^2$ 上的所有臨界點（切記檢查偏導數不存在點），並求出其全域最小值。</li>
+  <li><strong>閉圓盤絕對極值</strong>：求 $f(x,y) = x^2 - y^2 + 2y$ 在閉圓盤 $x^2 + y^2 \le 4$ 上的絕對最大值與絕對最小值。</li>
+  <li><strong>防漏解的約束最佳化</strong>：利用 Lagrange 乘數法求 $f(x,y) = x^2 + 3y^2 - 2x$ 在單位圓 $x^2 + y^2 = 1$ 上的最大值與最小值（解方程式時務必以因式分解處理，避免漏解）。</li>
+  <li><strong>三維雙約束 Lagrange 乘數法</strong>：求目標函數 $f(x,y,z) = x + 2y + 3z$ 在平面 $x - y + z = 1$ 與圓柱面 $x^2 + y^2 = 1$ 之交線上的最大值與最小值。</li>
+  <li><strong>經濟學應用（Cobb-Douglas 效用最大化）</strong>：某消費者的效用函數為 $U(x,y) = x^{1/3} y^{2/3}$（$x,y\gt 0$），兩商品單價分別為 $p_x = 2$、$p_y = 4$，總預算為 $B = 96$（預算限制式 $2x + 4y = 96$）。以 Lagrange 乘數法求使效用最大化的最適購買量 $(x^*, y^*)$、最大效用值與乘數 $\lambda$。</li>
+  <li><strong>奇異約束反例分析</strong>：考慮在約束 $g(x,y) = (y-1)^2 - x^3 = 0$ 下最小化 $f(x,y) = 2x + (y-1)^2$。先直接證明全域最小值發生於 $(0,1)$，再檢驗 Lagrange 方程式 $\nabla f = \lambda\nabla g$ 在 $(0,1)$ 處是否成立並說明原因。</li>
+  <li><strong>【進階證明】以 Lagrange 乘數法證明三元算幾不等式</strong>：固定 $S\gt 0$，考慮在緊緻區域 $K = \{(x,y,z)\mid x,y,z\ge 0,\ x+y+z=S\}$ 上最大化 $f(x,y,z)=xyz$。先說明為何最大值必在開內部 $x,y,z\gt 0$ 達到，再以 Lagrange 乘數法證明對所有非負實數 $x,y,z$ 皆有
+  $$xyz \le \left(\frac{x+y+z}{3}\right)^3,$$
+  且等號成立若且唯若 $x=y=z$。</li>
+  <li><strong>【進階證明】二元局部極小的二階必要條件</strong>：設 $f\in C^2(\mathbb{R}^2)$ 在 $(a,b)$ 處取得局部極小值。對任意非零向量 $\mathbf{h}=(h,k)$ 定義單變數函數 $\phi(t)=f(a+th, b+tk)$，利用單變數二階必要條件 $\phi''(0)\ge 0$ 證明必然滿足
+  $$f_{xx}(a,b)\ge 0, \qquad f_{yy}(a,b)\ge 0, \qquad D = f_{xx}(a,b)f_{yy}(a,b) - \bigl(f_{xy}(a,b)\bigr)^2 \ge 0.$$</li>
+</ol>
+
+<details><summary>看課後習題完整解答</summary><div>
+  <ol>
+    <li>令 $u=2x+4y$，套用二項展開 $(1+u)^{1/2} = 1 + \frac{1}{2}u - \frac{1}{8}u^2 + O(u^3)$（或直接求偏導數 $f(0,0)=1,\,f_x(0,0)=1,\,f_y(0,0)=2,\,f_{xx}(0,0)=-1,\,f_{xy}(0,0)=-2,\,f_{yy}(0,0)=-4$）得
+    $$P_2(x,y) = 1 + x + 2y - \frac{1}{2}x^2 - 2xy - 2y^2.$$
+    代入 $(x,y)=(0.01,0.01)$（此時 $1+2x+4y=1.06$）：
+    $$P_2(0.01,0.01) = 1 + 0.01 + 0.02 - \frac{1}{2}(0.0001) - 2(0.0001) - 2(0.0001) = 1.03 - 0.00045 = 1.02955.$$
+    （精確值 $\sqrt{1.06}\approx 1.029563$，誤差僅約 $1.3\times 10^{-5}$。）</li>
+    <li>解 $\nabla f=\mathbf{0}$：
+    $$\begin{cases} f_x = 3x^2 + 3y^2 - 15 = 0 \implies x^2 + y^2 = 5, \\ f_y = 6xy - 12 = 0 \implies xy = 2. \end{cases}$$
+    由 $(x+y)^2 = 5+4=9$ 與 $(x-y)^2 = 5-4=1$，組合四種正負號得四個臨界點：$(2,1),\,(-2,-1),\,(1,2),\,(-1,-2)$。計算二階偏導數：$f_{xx}=6x,\,f_{xy}=6y,\,f_{yy}=6x$，故 $D(x,y)=36(x^2-y^2)$：
+      <ul>
+        <li>$(2,1)$：$D=108\gt 0,\,f_{xx}=12\gt 0 \implies$ <strong>嚴格局部極小值</strong> $f(2,1)=-28$；</li>
+        <li>$(-2,-1)$：$D=108\gt 0,\,f_{xx}=-12\lt 0 \implies$ <strong>嚴格局部極大值</strong> $f(-2,-1)=28$；</li>
+        <li>$(1,2)$ 與 $(-1,-2)$：$D=-108\lt 0 \implies$ 兩點皆為<strong>鞍點</strong>（函數值分別為 $-26$ 與 $26$）。</li>
+      </ul>
+    </li>
+    <li>將原式配方改寫為 $f(x,y) = 2(x-1)^2 + y^2 + \sqrt{(x-1)^2+y^2} - 2$。
+      <ul>
+        <li>在 $(x,y)=(1,0)$ 處，根號內為 $0$，偏導數 $f_x(1,0)$ 與 $f_y(1,0)$ 皆不存在（沿 $x$ 軸切面含 $|x-1|$ 尖點），故 <strong>$(1,0)$ 為臨界點</strong>；</li>
+        <li>當 $(x,y)\ne(1,0)$ 時，記 $r=\sqrt{(x-1)^2+y^2}\gt 0$，求偏導數：
+        $$f_x = (x-1)\left(4 + \frac{1}{r}\right) = 0, \qquad f_y = y\left(2 + \frac{1}{r}\right) = 0.$$
+        因括號內皆嚴格大於 $0$，僅能得 $x=1,y=0$，與 $(x,y)\ne(1,0)$ 矛盾！故 $(1,0)$ 是全平面唯一的臨界點。</li>
+      </ul>
+    由配方形式立見 $f(x,y) \ge -2 = f(1,0)$，故<strong>全域最小值為 $-2$</strong>（於 $(1,0)$ 達到）。</li>
+    <li><strong>內部</strong>：$f_x=2x=0,\,f_y=-2y+2=0 \implies (0,1)$，因 $0^2+1^2=1\lt 4$ 在圓盤內部，且 $f(0,1)=1$。<br>
+    <strong>邊界 $x^2+y^2=4$</strong>：以 $x^2=4-y^2$（$y\in[-2,2]$）代入得
+    $$h(y) = (4-y^2) - y^2 + 2y = -2y^2 + 2y + 4 = -2\left(y-\frac{1}{2}\right)^2 + \frac{9}{2}.$$
+    微分得 $h'(y)=-4y+2=0 \implies y=\frac{1}{2}\in(-2,2)$，對應 $x=\pm\sqrt{4-\frac{1}{4}}=\pm\frac{\sqrt{15}}{2}$，函數值為 $\frac{9}{2}$。再檢驗端點 $y=2$（點 $(0,2)$，$f=0$）與 $y=-2$（點 $(0,-2)$，$f=-8$）。<br>
+    <strong>比較結果</strong>：<strong>絕對最大值為 $\dfrac{9}{2}$</strong>（於 $\left(\pm\dfrac{\sqrt{15}}{2},\,\dfrac{1}{2}\right)$），<strong>絕對最小值為 $-8$</strong>（於 $(0,-2)$）。</li>
+    <li>令 $g(x,y)=x^2+y^2-1=0$（處處 $\nabla g\ne\mathbf{0}$）。由 $\nabla f=\lambda\nabla g$ 得
+    $$\begin{cases} 2x - 2 = 2\lambda x, \\ 6y = 2\lambda y \implies 2y(3-\lambda) = 0. \end{cases}$$
+    分兩支討論：
+      <ul>
+        <li>若 $y=0$：代入圓方程式得 $x=\pm 1$，得候選點 $(1,0)$（$f=-1$）與 $(-1,0)$（$f=3$）；</li>
+        <li>若 $\lambda=3$：代入第一式得 $2x-2=6x \implies x=-\dfrac{1}{2}$，再由 $x^2+y^2=1$ 得 $y=\pm\dfrac{\sqrt{3}}{2}$，兩點函數值皆為 $f = \frac{1}{4} + \frac{9}{4} + 1 = \dfrac{7}{2}$。</li>
+      </ul>
+    比較四點得<strong>最大值為 $\dfrac{7}{2}$</strong>（於 $\left(-\dfrac{1}{2},\,\pm\dfrac{\sqrt{3}}{2}\right)$），<strong>最小值為 $-1$</strong>（於 $(1,0)$）。</li>
+    <li>令 $g(x,y,z)=x-y+z-1=0$、$h(x,y,z)=x^2+y^2-1=0$。因 $\nabla g=(1,-1,1)$ 第三分量非零而 $\nabla h=(2x,2y,0)$ 第三分量為零且 $(x,y)\ne(0,0)$，兩梯度處處線性獨立。列 $\nabla f = \lambda\nabla g + \mu\nabla h$：
+    $$1 = \lambda + 2\mu x, \qquad 2 = -\lambda + 2\mu y, \qquad 3 = \lambda.$$
+    由第三式立得 $\lambda=3$，代回前兩式得 $2\mu x = -2$ 與 $2\mu y = 5$。顯然 $\mu\ne 0$，故 $x=-\dfrac{1}{\mu},\,y=\dfrac{5}{2\mu}$。代入 $x^2+y^2=1$ 得
+    $$\frac{1}{\mu^2} + \frac{25}{4\mu^2} = 1 \implies \frac{29}{4\mu^2} = 1 \implies \mu = \pm\frac{\sqrt{29}}{2}.$$
+    <ul>
+      <li>$\mu = \dfrac{\sqrt{29}}{2}$：$x=-\dfrac{2}{\sqrt{29}},\,y=\dfrac{5}{\sqrt{29}},\,z=1-x+y=1+\dfrac{7}{\sqrt{29}}$，得 $f = 3+\sqrt{29}$；</li>
+      <li>$\mu = -\dfrac{\sqrt{29}}{2}$：$x=\dfrac{2}{\sqrt{29}},\,y=-\dfrac{5}{\sqrt{29}},\,z=1-\dfrac{7}{\sqrt{29}}$，得 $f = 3-\sqrt{29}$。</li>
+    </ul>
+    交線為封閉橢圓（緊緻），故<strong>最大值為 $3+\sqrt{29}$</strong>，<strong>最小值為 $3-\sqrt{29}$</strong>。</li>
+    <li>令 $g(x,y)=2x+4y-96=0$（$\nabla g=(2,4)\ne\mathbf{0}$）。由 $\nabla U=\lambda\nabla g$：
+    $$\begin{cases} \dfrac{1}{3}x^{-2/3}y^{2/3} = 2\lambda, \\ \dfrac{2}{3}x^{1/3}y^{-1/3} = 4\lambda. \end{cases}$$
+    兩式相除（因 $x,y,\lambda\gt 0$）：$\dfrac{y}{2x} = \dfrac{1}{2} \implies y = x$。代回預算限制 $2x+4x=96 \implies x^*=16,\,y^*=16$。此時最大效用值為 $U(16,16) = 16^{1/3}\cdot 16^{2/3} = \mathbf{16}$，乘數 $\lambda = \dfrac{1}{6}(16/16)^{2/3} = \mathbf{\dfrac{1}{6}}$（經濟意義：預算每增加 $1$ 元，最大效用約增加 $\frac{1}{6}$ 單位）。又在預算線兩端點 $(48,0)$ 與 $(0,24)$ 處 $U=0$，故 $(16,16)$ 確為全域最大值點。</li>
+    <li>由約束 $(y-1)^2 = x^3 \ge 0$ 得 $x\ge 0$，且在約束曲線上目標函數簡化為 $f(x,y) = 2x + x^3 \ge 0$，等號成立若且唯若 $x=0$ 且 $y=1$，故 <strong>$(0,1)$ 為唯一全域最小值點</strong>（最小值 $0$）。計算梯度：$\nabla f(0,1)=(2,0)$，而 $\nabla g(x,y)=(-3x^2,\,2(y-1))$ 故 $\nabla g(0,1)=(0,0)$。顯然不存在任何 $\lambda\in\mathbb{R}$ 使 $(2,0)=\lambda(0,0)$！原因在於 $(0,1)$ 是約束曲線的尖點（<strong>奇異點</strong> $\nabla g=\mathbf{0}$），違反定理 5 的正規條件，因此 Lagrange 條件不必成立。</li>
+    <li><strong>證明</strong>：若 $S=0$ 則 $x=y=z=0$，不等式顯然成立。設 $S\gt 0$，則 $K$ 為 $\mathbb{R}^3$ 中的閉有界三角形（緊緻集合），且 $f(x,y,z)=xyz$ 連續，由高維極值定理知 $f$ 在 $K$ 上必達絕對最大值。在 $K$ 的邊界（$x,y,z$ 至少一個為 $0$）上恆有 $f=0$，而在內點 $(S/3, S/3, S/3)$ 處 $f=(S/3)^3\gt 0$，故最大值必發生於開內部 $x,y,z\gt 0$。約束 $g(x,y,z)=x+y+z-S=0$ 之梯度 $\nabla g=(1,1,1)\ne\mathbf{0}$，由 Lagrange 乘數定理存在 $\lambda$ 使
+    $$yz = \lambda,\qquad xz = \lambda,\qquad xy = \lambda.$$
+    因 $x,y,z\gt 0$ 故 $\lambda\gt 0$；由 $yz=xz$ 得 $x=y$，由 $xz=xy$ 得 $y=z$，故 $x=y=z=\dfrac{S}{3}$ 是唯一候選點。由此證得對所有 $(x,y,z)\in K$ 皆有 $xyz \le \left(\dfrac{S}{3}\right)^3 = \left(\dfrac{x+y+z}{3}\right)^3$，且等號僅在唯一最大值點 $x=y=z$ 處成立。$\blacksquare$</li>
+    <li><strong>證明</strong>：對任意 $(h,k)\in\mathbb{R}^2$，定義 $\phi(t)=f(a+th,b+tk)$。因 $(a,b)$ 為 $f$ 的局部極小值點，故 $t=0$ 是 $\phi(t)$ 的局部極小值點，且由 $f\in C^2(\mathbb{R}^2)$ 知 $\phi\in C^2(\mathbb{R})$。由單變數泰勒公式 $\phi(t)-\phi(0)=\frac{1}{2}\phi''(\theta t)t^2\ge 0$（已用 $\phi'(0)=0$），除以 $t^2\gt 0$ 並令 $t\to 0$，由 $\phi''$ 連續性得 $\phi''(0)\ge 0$。依連鎖律展開 $\phi''(0)$，即得對所有 $(h,k)\in\mathbb{R}^2$ 恆有
+    $$A h^2 + 2B hk + C k^2 \ge 0, \qquad (A=f_{xx}(a,b),\ B=f_{xy}(a,b),\ C=f_{yy}(a,b)).$$
+    取 $(h,k)=(1,0)$ 得 $A = f_{xx}(a,b)\ge 0$；取 $(h,k)=(0,1)$ 得 $C = f_{yy}(a,b)\ge 0$。最後證明 $D=AC-B^2\ge 0$：
+      <ul>
+        <li>若 $A\gt 0$，取 $(h,k)=(-B,A)$ 代入上式得 $AB^2 - 2AB^2 + CA^2 = A(AC-B^2) \ge 0$，同除以 $A\gt 0$ 即得 $AC-B^2\ge 0$；</li>
+        <li>若 $A=0$，則對任意 $h\in\mathbb{R}$ 取 $k=1$ 得 $2Bh + C \ge 0$；此線性函數對一切 $h\in\mathbb{R}$ 恆非負，故斜率必為 $2B=0 \implies B=0$，於是 $AC-B^2 = 0 - 0 = 0 \ge 0$。</li>
+      </ul>
+    兩情形合併即證 $D = f_{xx}(a,b)f_{yy}(a,b) - f_{xy}(a,b)^2 \ge 0$。$\blacksquare$</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 十 ===================== -->
+<h2>十、重點整理</h2>
+
+<table>
+  <tr><th>單元主軸</th><th>核心定理／公式</th><th>關鍵提醒</th></tr>
+  <tr><td>一、二元泰勒與 Hessian</td><td>$P_2(\mathbf{a}+\mathbf{h}) = f(\mathbf{a}) + \nabla f(\mathbf{a})\cdot\mathbf{h} + \frac{1}{2}\mathbf{h}^T H_f(\mathbf{a})\mathbf{h}$；$|R_2|\le\frac{M_3}{6}(|h|+|k|)^3$</td><td>沿線段切片降為單變數推導；由誤差界反推之範圍只寫「能保證」</td></tr>
+  <tr><td>二、無條件極值判別</td><td>Fermat：$\nabla f=\mathbf{0}$；判別式 $D=f_{xx}f_{yy}-f_{xy}^2$</td><td>臨界點含偏導數不存在點；$D=0$ 失效（非必然鞍點），須高階／路徑檢驗</td></tr>
+  <tr><td>三、閉有界區域極值</td><td>高維極值定理：連續函數在緊緻集必達絕對極值</td><td>內部臨界點＋光滑邊界降維／參數化＋多邊形頂點三類全部比較</td></tr>
+  <tr><td>四、Lagrange 乘數法</td><td>單約束 $\nabla f=\lambda\nabla g$；雙約束 $\nabla f=\lambda\nabla g+\mu\nabla h$</td><td>由隱函數定理證明正規點必要性；必防 $\nabla g=\mathbf{0}$ 奇異點與約分漏解</td></tr>
+  <tr><td>五、應用與防錯</td><td>最小平方法 $S(m,b)=\sum(y_i-mx_i-b)^2$（常數正定 $H_S$）</td><td>無界區域上「唯一局部極小」未必是全域極小，須額外驗證凸性或無窮遠行為</td></tr>
+</table>
+
+<div class="box ext">
+  <span class="label">🚀 多變數微分階段總結與後續延伸預告</span>
+  <p>恭喜你完成了大學微積分中<strong>多變數微分學</strong>的完整主線！從空間幾何與向量值函數出發，經過多變數拓撲、極限、偏導數、可微性、梯度、方向導數與隱函數定理，直到本課集大成地將二階泰勒展開、Hessian 矩陣與 Lagrange 乘數法融會貫通，你已經具備分析任意高維光滑曲面局部形狀與最佳化問題的完整工具箱。在<strong>後續重積分與向量微積分單元</strong>中，我們將把單變數定積分全面推進到平面二重積分、空間三重積分、極／柱／球坐標變數變換，並最終以 Green 定理、Stokes 定理與高斯散度定理，為整個微積分大廈譜寫最高潮的統一終章！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">&larr; 第 11 課 多變數連鎖律、梯度、方向導數與隱函數、反函數定理</a>
+  <a href="index.html">大學微積分目錄</a>
+  <a href="../index.html">回講義首頁</a>
+</footer>
+
+</div>
+</body>
+</html>

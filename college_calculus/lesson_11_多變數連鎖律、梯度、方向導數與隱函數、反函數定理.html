@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大學微積分｜第 11 課 多變數連鎖律、梯度、方向導數與隱函數、反函數定理</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">大學微積分</a> › 第 11 課</nav>
+
+<header class="lesson">
+  <div class="tag">大學微積分・第 11 課</div>
+  <h1>多變數連鎖律、梯度、方向導數與隱函數、反函數定理</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>掌握<strong>多變數連鎖律</strong>的四個層次：單參數路徑型、多自變數樹狀圖型、高階偏導數變換（如極坐標 Laplacian 運算子 $\Delta u$），以及高維向量值函數的 <strong>Jacobian 矩陣乘法形式</strong> $D(\mathbf{g}\circ\mathbf{f})(\mathbf{a})=D\mathbf{g}(\mathbf{f}(\mathbf{a}))\,D\mathbf{f}(\mathbf{a})$，並理解其完整嚴格證明。</li>
+    <li>建立<strong>方向導數 $D_{\mathbf{u}}f(\mathbf{a})$</strong> 的極限定義（強調 $\mathbf{u}$ 必為單位向量 $\|\mathbf{u}\|=1$），證明可微時成立內積公式 $D_{\mathbf{u}}f(\mathbf{a})=\nabla f(\mathbf{a})\cdot\mathbf{u}$，並能以反例 $f(x,y)=\dfrac{x^2 y}{x^4+y^2}$ 辨析「所有方向導數皆存在」並不足以保證連續或可微。</li>
+    <li>運用 Cauchy–Schwarz 不等式與連鎖律，嚴格證明<strong>梯度向量 $\nabla f$</strong> 的兩大幾何核心：指向最陡上升方向（長度即最大變化率），且恆垂直於等高線與等位面，進而推導隱式曲面的切平面、法線與兩曲面交線之切線方程式。</li>
+    <li>理解<strong>隱函數微分法</strong>與<strong>隱函數定理</strong>（單一方程式與聯立系統），能以 Jacobian 行列式檢驗局部可解條件並熟練推導偏導數公式，避免遺漏負號與誤判固定變數。</li>
+    <li>掌握<strong>反函數定理</strong>的局部可逆條件 $\det D\mathbf{F}(\mathbf{a})\ne 0$ 與反函數導數公式 $D(\mathbf{F}^{-1})(\mathbf{b})=(D\mathbf{F}(\mathbf{a}))^{-1}$，並透過極坐標變換理解「處處局部可逆不等於全域一對一」的幾何本質。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識與銜接地圖</span>
+  <p>本課以第 10 課建立的可微性與全微分概念為基礎，把微分運算從坐標軸方向推廣到任意曲線、任意方向、等位面幾何與隱式／反函數系統。若對下列工具需要複習，可對照先修單元：</p>
+  <ul>
+    <li><strong>單變數連鎖律與隱微分</strong>（<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">本冊第 2 課〈中值定理體系、隱微分與牛頓法〉</a>）：單變數複合函數微分與平面曲線隱微分概念。</li>
+    <li><strong>多變數極限、連續、偏導數與可微性</strong>（<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課〈多變數函數的拓撲基礎、極限、連續與偏導數〉</a>）：開球鄰域、偏導數、Clairaut 混合偏導數相等定理、全可微性的線性逼近定義。</li>
+    <li><strong>向量內積與 Cauchy–Schwarz 不等式</strong>（<a href="../senior_grade2/lesson_8_向量的內積.html">高二第 8 課〈向量的內積〉</a>）：內積定義、夾角餘弦、正交條件與 Cauchy–Schwarz 不等式的等號成立條件。</li>
+    <li><strong>行列式、克拉瑪公式與矩陣運算</strong>（<a href="../senior_grade2/lesson_12_行列式與克拉瑪公式.html">高二第 12 課〈行列式與克拉瑪公式〉</a>、<a href="../senior_grade2/lesson_13_矩陣.html">高二第 13 課〈矩陣〉</a>）：矩陣乘法、二階與三階行列式、克拉瑪公式與二階反矩陣求法。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 全課故事線：用「線性逼近」解開多變數微分的五道關鍵問題</span>
+  <p>在<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課〈多變數函數的拓撲基礎、極限、連續與偏導數〉</a>裡，我們發現「可微」的本質就是「局部可以用線性函數精準逼近」。這個核心思想一旦啟動，五個看似獨立的主題就會環環相扣地展開：</p>
+  <ol>
+    <li><strong>複合怎麼微？（第一節）</strong>：兩層線性逼近串在一起就是矩陣相乘——這正是多變數連鎖律與 Jacobian 矩陣乘法的靈魂。</li>
+    <li><strong>任意方向怎麼微？（第二節）</strong>：偏導數只看坐標軸方向；讓測試路徑沿任意單位向量 $\mathbf{u}$ 前進，立刻由連鎖律得到方向導數公式 $D_{\mathbf{u}}f=\nabla f\cdot\mathbf{u}$。</li>
+    <li><strong>往哪裡爬最陡？切平面怎麼寫？（第三節）</strong>：把 $D_{\mathbf{u}}f=\nabla f\cdot\mathbf{u}$ 交給 Cauchy–Schwarz 不等式，立刻看出梯度指向最陡上升方向；把等位面上的曲線放進連鎖律，立刻證明梯度正交於等位面並寫出切平面。</li>
+    <li><strong>解不出顯函數怎麼微？（第四節）</strong>：面對 $F(x,y,z)=0$ 或聯立方程組，只要局部線性近似的係數矩陣（Jacobian）可逆，就能保證局部存在唯一 $C^1$ 隱函數並直接算出偏導數。</li>
+    <li><strong>坐標變換什麼時候可逆？（第五節）</strong>：線性變換可逆的條件是行列式非零；把這個判準套在局部線性逼近 $D\mathbf{F}(\mathbf{a})$ 上，便得到反函數定理與反函數導數矩陣公式。</li>
+  </ol>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、多變數連鎖律（Chain Rule）</h2>
+
+<h3>1.1 單參數路徑型連鎖律</h3>
+<p>想像一隻無人機在三維空間中沿著參數曲線 $\mathbf{r}(t)=(x(t),y(t),z(t))$ 飛行，而空間中每一點都有對應的溫度 $T=f(x,y,z)$。在時刻 $t_0$，無人機所測得的溫度隨時間的瞬時變化率 $\dfrac{dT}{dt}$，顯然同時取決於兩件事：溫度場在各坐標軸方向有多陡（偏導數 $f_x, f_y, f_z$），以及無人機在各軸方向飛得多快（速度分量 $x'(t_0), y'(t_0), z'(t_0)$）。將兩者逐分量相乘再相加，就得到單參數路徑型連鎖律。</p>
+
+<p>在證明定理之前，我們先約定記號：對函數 $f:U\subseteq\mathbb{R}^n\to\mathbb{R}$，若其在點 $\mathbf{a}\in U$ 的一階偏導數皆存在，則將其排成向量，稱為 $f$ 在 $\mathbf{a}$ 的<strong>梯度向量（gradient vector）</strong>，記為</p>
+$$\nabla f(\mathbf{a}) = \left(\frac{\partial f}{\partial x_1}(\mathbf{a}),\, \frac{\partial f}{\partial x_2}(\mathbf{a}),\, \dots,\, \frac{\partial f}{\partial x_n}(\mathbf{a})\right).$$
+<p>回顧第 10 課的可微性定義：$f$ 在開集 $U$ 中的內點 $\mathbf{a}$ 可微，若且唯若</p>
+$$\lim_{\mathbf{h}\to\mathbf{0}} \frac{f(\mathbf{a}+\mathbf{h}) - f(\mathbf{a}) - \nabla f(\mathbf{a})\cdot\mathbf{h}}{\|\mathbf{h}\|} = 0.$$
+<p>接下來我們用這個定義給出完全嚴格、不遺漏 $\mathbf{h}(t)=\mathbf{0}$ 情況的證明。</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 1（單參數路徑型多變數連鎖律）</span>
+  <p>設開集 $U\subseteq\mathbb{R}^n$，$f:U\to\mathbb{R}$ 在點 $\mathbf{a}\in U$ 可微；又設參數曲線 $\mathbf{r}:I\to U$，寫作 $\mathbf{r}(t)=(x_1(t),\dots,x_n(t))$，在內點 $t_0\in I$ 可微（即每個分量 $x_i'(t_0)$ 皆存在）且 $\mathbf{r}(t_0)=\mathbf{a}$。則複合函數 $g(t)=f(\mathbf{r}(t))$ 在 $t_0$ 可微，且</p>
+  $$g'(t_0) = \left.\frac{d}{dt}f(\mathbf{r}(t))\right|_{t=t_0} = \sum_{i=1}^n \frac{\partial f}{\partial x_i}(\mathbf{a})\,x_i'(t_0) = \nabla f(\mathbf{a})\cdot\mathbf{r}'(t_0).$$
+  <details><summary>展開完整證明</summary><div>
+    <p><strong>證明：</strong>為了避免後續代入 $\mathbf{h}(t)=\mathbf{r}(t)-\mathbf{r}(t_0)$ 時可能出現 $\mathbf{h}(t)=\mathbf{0}$ 而導致除以零，我們先定義輔助誤差函數 $\varepsilon(\mathbf{h})$（於 $\mathbf{0}$ 的某開球鄰域內）：</p>
+    $$\varepsilon(\mathbf{h}) = \begin{cases} \dfrac{f(\mathbf{a}+\mathbf{h}) - f(\mathbf{a}) - \nabla f(\mathbf{a})\cdot\mathbf{h}}{\|\mathbf{h}\|}, & \mathbf{h}\ne \mathbf{0}, \\[8pt] 0, & \mathbf{h}=\mathbf{0}. \end{cases}$$
+    <p>因為 $f$ 在 $\mathbf{a}$ 可微，所以 $\lim_{\mathbf{h}\to\mathbf{0}}\varepsilon(\mathbf{h}) = 0 = \varepsilon(\mathbf{0})$，亦即 $\varepsilon$ 在 $\mathbf{h}=\mathbf{0}$ 處連續；而且無論 $\mathbf{h}=\mathbf{0}$ 或 $\mathbf{h}\ne\mathbf{0}$，恆有精確等式</p>
+    $$f(\mathbf{a}+\mathbf{h}) - f(\mathbf{a}) = \nabla f(\mathbf{a})\cdot\mathbf{h} + \varepsilon(\mathbf{h})\|\mathbf{h}\|.$$
+    <p>現在對充分接近 $t_0$ 的 $t\ne t_0$，令 $\mathbf{h}(t) = \mathbf{r}(t) - \mathbf{r}(t_0) = \mathbf{r}(t) - \mathbf{a}$。代入上式並兩邊同除以 $t-t_0$：</p>
+    $$\frac{g(t) - g(t_0)}{t - t_0} = \frac{f(\mathbf{a}+\mathbf{h}(t)) - f(\mathbf{a})}{t - t_0} = \nabla f(\mathbf{a})\cdot\frac{\mathbf{r}(t)-\mathbf{r}(t_0)}{t-t_0} + \varepsilon(\mathbf{h}(t))\,\frac{\|\mathbf{h}(t)\|}{t-t_0}.$$
+    <p>當 $t\to t_0$ 時逐項分析：</p>
+    <ol>
+      <li>第一項：因每個分量 $x_i$ 在 $t_0$ 可微，故 $\lim_{t\to t_0}\dfrac{\mathbf{r}(t)-\mathbf{r}(t_0)}{t-t_0} = \mathbf{r}'(t_0)$，從而第一項極限為 $\nabla f(\mathbf{a})\cdot\mathbf{r}'(t_0)$。</li>
+      <li>第二項：因 $\mathbf{r}$ 在 $t_0$ 可微必連續，故 $t\to t_0$ 時 $\mathbf{h}(t)\to\mathbf{0}$。由 $\varepsilon$ 在 $\mathbf{0}$ 連續得 $\lim_{t\to t_0}\varepsilon(\mathbf{h}(t)) = 0$。另一方面，
+      $$\left|\frac{\|\mathbf{h}(t)\|}{t-t_0}\right| = \frac{\|\mathbf{r}(t)-\mathbf{r}(t_0)\|}{|t-t_0|} = \left\|\frac{\mathbf{r}(t)-\mathbf{r}(t_0)}{t-t_0}\right\| \xrightarrow{t\to t_0} \|\mathbf{r}'(t_0)\| \lt \infty.$$
+      因此第二項滿足 $\left|\varepsilon(\mathbf{h}(t))\dfrac{\|\mathbf{h}(t)\|}{t-t_0}\right| = |\varepsilon(\mathbf{h}(t))|\,\left\|\dfrac{\mathbf{r}(t)-\mathbf{r}(t_0)}{t-t_0}\right\| \to 0\cdot\|\mathbf{r}'(t_0)\| = 0$，由夾擠定理知第二項極限為 $0$。</li>
+    </ol>
+    <p>綜合兩項即得 $g'(t_0) = \lim_{t\to t_0}\dfrac{g(t)-g(t_0)}{t-t_0} = \nabla f(\mathbf{a})\cdot\mathbf{r}'(t_0)$。證畢。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 1（單參數路徑型連鎖律：沿空間曲線的溫度變化率）</span>
+  <p>設空間中某區域的溫度分布為 $T(x,y,z) = x^2 y + e^{yz}$，一感測器沿參數曲線 $\mathbf{r}(t) = (t^2,\, \cos t,\, \sin t)$ 移動。求 $t=0$ 時溫度的瞬時變化率 $\left.\dfrac{dT}{dt}\right|_{t=0}$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>解：</strong>因 $T(x,y,z)$ 為多項式與指數函數之組合，一階偏導數處處連續，故 $T$ 在 $\mathbb{R}^3$ 上處處可微；曲線 $\mathbf{r}(t)$ 亦處處可微，滿足定理 1 條件。</p>
+    <p>先求 $t=0$ 時的位置與速度向量：</p>
+    $$\mathbf{r}(0) = (0,\, 1,\, 0), \qquad \mathbf{r}'(t) = (2t,\, -\sin t,\, \cos t) \implies \mathbf{r}'(0) = (0,\, 0,\, 1).$$
+    <p>再求溫度場的偏導數並在 $(0,1,0)$ 處求值：</p>
+    $$T_x = 2xy,\qquad T_y = x^2 + z e^{yz},\qquad T_z = y e^{yz}.$$
+    <p>代入 $(x,y,z)=(0,1,0)$ 得 $\nabla T(0,1,0) = (0,\, 0,\, 1\cdot e^0) = (0,\, 0,\, 1)$。</p>
+    <p>由定理 1 得</p>
+    $$\left.\frac{dT}{dt}\right|_{t=0} = \nabla T(0,1,0)\cdot\mathbf{r}'(0) = (0,0,1)\cdot(0,0,1) = 1.$$
+  </div></details>
+</div>
+
+<h3>1.2 多自變數樹狀圖型連鎖律</h3>
+<p>若中間變數 $x_1,\dots,x_n$ 本身同時依賴多個底層自變數 $t_1,\dots,t_m$，我們只要把其餘底層自變數全部暫時固定，問題便瞬間退回定理 1 的單參數情形。視覺上，將變數之間的依賴關係畫成一棵<strong>依賴樹狀圖（dependency tree）</strong>，便能一眼看清所有路徑。</p>
+
+<figure>
+  <svg viewBox="0 0 500 280" width="500" height="280" style="max-width:500px;width:100%;height:auto;" role="img" aria-label="多變數連鎖律依賴樹狀圖：頂層 w 依賴中間變數 x、y、z，各中間變數再依賴底層自變數 s、t">
+    <!-- Highlight legend -->
+    <rect x="14" y="10" width="185" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <line x1="24" y1="24" x2="50" y2="24" stroke="#2563eb" stroke-width="2.5"/>
+    <text x="58" y="29" font-size="13" fill="#1e40af" font-weight="bold">藍色路徑：求 ∂w/∂s</text>
+    <line x1="24" y1="43" x2="50" y2="43" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3"/>
+    <text x="58" y="48" font-size="13" fill="#b45309">橘線路徑：求 ∂w/∂t</text>
+
+    <!-- Edges: Level 0 (w at 250,42) -> Level 1 (x at 95,140; y at 250,140; z at 405,140) -->
+    <line x1="250" y1="42" x2="95" y2="140" stroke="#2563eb" stroke-width="2.4"/>
+    <line x1="250" y1="42" x2="250" y2="140" stroke="#2563eb" stroke-width="2.4"/>
+    <line x1="250" y1="42" x2="405" y2="140" stroke="#2563eb" stroke-width="2.4"/>
+
+    <!-- Edges: Level 1 -> Level 2 (s at 55,235; t at 135,235; s at 210,235; t at 290,235; s at 365,235; t at 445,235) -->
+    <line x1="95" y1="140" x2="55" y2="235" stroke="#2563eb" stroke-width="2.4"/>
+    <line x1="95" y1="140" x2="135" y2="235" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3"/>
+    <line x1="250" y1="140" x2="210" y2="235" stroke="#2563eb" stroke-width="2.4"/>
+    <line x1="250" y1="140" x2="290" y2="235" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3"/>
+    <line x1="405" y1="140" x2="365" y2="235" stroke="#2563eb" stroke-width="2.4"/>
+    <line x1="405" y1="140" x2="445" y2="235" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3"/>
+
+    <!-- Edge Labels Level 0->1 with white halo -->
+    <text x="152" y="88" font-size="14" fill="#1e3a8a" font-weight="bold" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">∂w/∂x</text>
+    <text x="275" y="96" font-size="14" fill="#1e3a8a" font-weight="bold" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">∂w/∂y</text>
+    <text x="350" y="88" font-size="14" fill="#1e3a8a" font-weight="bold" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">∂w/∂z</text>
+
+    <!-- Edge Labels Level 1->2 with white halo -->
+    <text x="58" y="192" font-size="13" fill="#1e40af" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">∂x/∂s</text>
+    <text x="132" y="192" font-size="13" fill="#b45309" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">∂x/∂t</text>
+    <text x="213" y="192" font-size="13" fill="#1e40af" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">∂y/∂s</text>
+    <text x="287" y="192" font-size="13" fill="#b45309" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">∂y/∂t</text>
+    <text x="368" y="192" font-size="13" fill="#1e40af" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">∂z/∂s</text>
+    <text x="442" y="192" font-size="13" fill="#b45309" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">∂z/∂t</text>
+
+    <!-- Nodes -->
+    <circle cx="250" cy="42" r="20" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2"/>
+    <text x="250" y="47" font-size="15" fill="#ffffff" font-weight="bold" font-style="italic" text-anchor="middle">w</text>
+
+    <circle cx="95" cy="140" r="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="95" y="145" font-size="15" fill="#1e3a8a" font-weight="bold" font-style="italic" text-anchor="middle">x</text>
+
+    <circle cx="250" cy="140" r="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="250" y="145" font-size="15" fill="#1e3a8a" font-weight="bold" font-style="italic" text-anchor="middle">y</text>
+
+    <circle cx="405" cy="140" r="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="405" y="145" font-size="15" fill="#1e3a8a" font-weight="bold" font-style="italic" text-anchor="middle">z</text>
+
+    <!-- Leaf nodes s, t -->
+    <circle cx="55" cy="235" r="16" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="55" y="240" font-size="14" fill="#1e40af" font-weight="bold" font-style="italic" text-anchor="middle">s</text>
+    <circle cx="135" cy="235" r="16" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+    <text x="135" y="240" font-size="14" fill="#b45309" font-weight="bold" font-style="italic" text-anchor="middle">t</text>
+
+    <circle cx="210" cy="235" r="16" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="210" y="240" font-size="14" fill="#1e40af" font-weight="bold" font-style="italic" text-anchor="middle">s</text>
+    <circle cx="290" cy="235" r="16" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+    <text x="290" y="240" font-size="14" fill="#b45309" font-weight="bold" font-style="italic" text-anchor="middle">t</text>
+
+    <circle cx="365" cy="235" r="16" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="365" y="240" font-size="14" fill="#1e40af" font-weight="bold" font-style="italic" text-anchor="middle">s</text>
+    <circle cx="445" cy="235" r="16" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+    <text x="445" y="240" font-size="14" fill="#b45309" font-weight="bold" font-style="italic" text-anchor="middle">t</text>
+
+    <!-- Bottom summary formula -->
+    <text x="250" y="272" font-size="13" fill="#334155" text-anchor="middle">沿每條由 w 抵達 s 的路徑相乘，再將三條路徑加總即得 ∂w/∂s</text>
+  </svg>
+  <figcaption>圖 1：多變數連鎖律依賴樹狀圖（$w = f(x,y,z)$，其中 $x,y,z$ 皆為 $s,t$ 之函數）。</figcaption>
+</figure>
+
+<div class="box thm">
+  <span class="label">📐 定理 2（多自變數樹狀圖型連鎖律）</span>
+  <p>設開集 $U\subseteq\mathbb{R}^n$，$w = f(x_1,\dots,x_n)$ 在點 $\mathbf{a}\in U$ 可微；且每個中間變數 $x_i = x_i(t_1,\dots,t_m)$（$i=1,\dots,n$）在開集 $V\subseteq\mathbb{R}^m$ 中的點 $\mathbf{t}_0$ 處皆存在對 $t_j$ 的一階偏導數，並滿足 $(x_1(\mathbf{t}_0),\dots,x_n(\mathbf{t}_0))=\mathbf{a}$。則複合函數 $w(\mathbf{t}) = f(x_1(\mathbf{t}),\dots,x_n(\mathbf{t}))$ 在 $\mathbf{t}_0$ 處對 $t_j$ 的偏導數存在，且</p>
+  $$\frac{\partial w}{\partial t_j}(\mathbf{t}_0) = \sum_{i=1}^n \frac{\partial f}{\partial x_i}(\mathbf{a})\,\frac{\partial x_i}{\partial t_j}(\mathbf{t}_0) \qquad (j=1,\dots,m).$$
+  <details><summary>展開完整證明</summary><div>
+    <p><strong>證明：</strong>固定指標 $j\in\{1,\dots,m\}$，將 $\mathbf{t}_0=(t_{1,0},\dots,t_{m,0})$ 中除了第 $j$ 個分量以外的所有分量全部鎖定為常數，構造單參數路徑 $\mathbf{r}:I\to U$：</p>
+    $$\mathbf{r}(s) = \bigl(x_1(t_{1,0},\dots,s,\dots,t_{m,0}),\ \dots,\ x_n(t_{1,0},\dots,s,\dots,t_{m,0})\bigr),$$
+    <p>其中 $s$ 位於第 $j$ 個位置，且 $I$ 為包含 $t_{j,0}$ 的充分小開區間（因 $x_i$ 對 $t_j$ 可偏微，單變數函數 $s\mapsto x_i(t_{1,0},\dots,s,\dots,t_{m,0})$ 在 $t_{j,0}$ 連續，故當 $s$ 充分接近 $t_{j,0}$ 時 $\mathbf{r}(s)\in U$）。</p>
+    <p>於是 $\mathbf{r}(t_{j,0})=\mathbf{a}$，且 $\mathbf{r}'(t_{j,0}) = \left(\dfrac{\partial x_1}{\partial t_j}(\mathbf{t}_0),\dots,\dfrac{\partial x_n}{\partial t_j}(\mathbf{t}_0)\right)$。依偏導數定義，</p>
+    $$\frac{\partial w}{\partial t_j}(\mathbf{t}_0) = \left.\frac{d}{ds}f(\mathbf{r}(s))\right|_{s=t_{j,0}}.$$
+    <p>直接對 $f$ 與 $\mathbf{r}(s)$ 套用定理 1，立得</p>
+    $$\frac{\partial w}{\partial t_j}(\mathbf{t}_0) = \nabla f(\mathbf{a})\cdot\mathbf{r}'(t_{j,0}) = \sum_{i=1}^n \frac{\partial f}{\partial x_i}(\mathbf{a})\,\frac{\partial x_i}{\partial t_j}(\mathbf{t}_0).$$
+    <p>因上述推導對每一個 $j\in\{1,\dots,m\}$ 均成立，證畢。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 2（樹狀圖型連鎖律計算）</span>
+  <p>設 $w = x^2 y - y z^2$，其中 $x = s e^t$，$y = s^2 - t$，$z = st + 1$。求 $(s,t)=(1,0)$ 時之 $\dfrac{\partial w}{\partial s}$ 與 $\dfrac{\partial w}{\partial t}$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>解：</strong>先求 $(s,t)=(1,0)$ 對應的中間變數值：</p>
+    $$x = 1\cdot e^0 = 1, \qquad y = 1^2 - 0 = 1, \qquad z = 1\cdot 0 + 1 = 1.$$
+    <p>計算外層偏導數於 $(x,y,z)=(1,1,1)$ 之值：</p>
+    $$\frac{\partial w}{\partial x} = 2xy = 2, \qquad \frac{\partial w}{\partial y} = x^2 - z^2 = 0, \qquad \frac{\partial w}{\partial z} = -2yz = -2.$$
+    <p>計算內層偏導數於 $(s,t)=(1,0)$ 之值：</p>
+    $$\frac{\partial x}{\partial s} = e^t = 1,\quad \frac{\partial y}{\partial s} = 2s = 2,\quad \frac{\partial z}{\partial s} = t = 0;$$
+    $$\frac{\partial x}{\partial t} = s e^t = 1,\quad \frac{\partial y}{\partial t} = -1,\quad \frac{\partial z}{\partial t} = s = 1.$$
+    <p>套用定理 2（樹狀圖三條路徑加總）：</p>
+    $$\left.\frac{\partial w}{\partial s}\right|_{(1,0)} = (2)(1) + (0)(2) + (-2)(0) = 2,$$
+    $$\left.\frac{\partial w}{\partial t}\right|_{(1,0)} = (2)(1) + (0)(-1) + (-2)(1) = 0.$$
+  </div></details>
+</div>
+
+<h3>1.3 高階偏導數連鎖律與極坐標 Laplacian 變換</h3>
+<p>在偏微分方程與物理場論中，經常需要把二階偏導數從直角坐標 $(x,y)$ 轉換到極坐標 $(r,\theta)$ 或其他特徵坐標。執行二階連鎖律時，務必牢記一個原則：<strong>一階偏導數 $u_x(x,y)$ 與 $u_y(x,y)$ 本身仍然是中間變數 $(x,y)$ 的函數</strong>，因此對它們再次對 $r$ 或 $\theta$ 偏微時，必須重新套用樹狀圖連鎖律，並且不能漏掉乘積律！</p>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 3（極坐標下的二維 Laplacian 運算子）</span>
+  <p>設 $u(x,y)$ 為 $C^2$ 函數，在極坐標變換 $x = r\cos\theta,\, y = r\sin\theta$（$r\gt 0$）下，證明二維 Laplacian 運算子 $\Delta u = u_{xx} + u_{yy}$ 滿足</p>
+  $$u_{xx} + u_{yy} = u_{rr} + \frac{1}{r}u_r + \frac{1}{r^2}u_{\theta\theta}.$$
+  <details><summary>看完整證明</summary><div>
+    <p><strong>證明：</strong>第一步，由定理 2 求出對 $r$ 與 $\theta$ 的一階偏導數：</p>
+    $$u_r = u_x\frac{\partial x}{\partial r} + u_y\frac{\partial y}{\partial r} = u_x\cos\theta + u_y\sin\theta,$$
+    $$u_\theta = u_x\frac{\partial x}{\partial \theta} + u_y\frac{\partial y}{\partial \theta} = -r\sin\theta\,u_x + r\cos\theta\,u_y.$$
+    <p>第二步，對 $u_r$ 再對 $r$ 偏微（注意 $\cos\theta,\sin\theta$ 與 $r$ 無關，而 $u_x,u_y$ 透過 $x,y$ 依賴 $r$，且因 $u\in C^2$ 由 Clairaut 定理有 $u_{xy}=u_{yx}$）：</p>
+    $$\begin{aligned}
+    u_{rr} &= \frac{\partial}{\partial r}(u_x)\cos\theta + \frac{\partial}{\partial r}(u_y)\sin\theta \\
+           &= (u_{xx}\cos\theta + u_{xy}\sin\theta)\cos\theta + (u_{yx}\cos\theta + u_{yy}\sin\theta)\sin\theta \\
+           &= u_{xx}\cos^2\theta + 2u_{xy}\sin\theta\cos\theta + u_{yy}\sin^2\theta.
+    \end{aligned}$$
+    <p>第三步，對 $u_\theta$ 再對 $\theta$ 偏微（<strong>此處必須同時使用乘積律與連鎖律</strong>，因為前面的 $-r\sin\theta$ 與 $r\cos\theta$ 也含 $\theta$！）：</p>
+    $$\begin{aligned}
+    u_{\theta\theta} &= (-r\cos\theta)u_x + (-r\sin\theta)\frac{\partial}{\partial\theta}(u_x) + (-r\sin\theta)u_y + (r\cos\theta)\frac{\partial}{\partial\theta}(u_y) \\
+                     &= -r(u_x\cos\theta + u_y\sin\theta) \\
+                     &\quad - r\sin\theta(-r\sin\theta\,u_{xx} + r\cos\theta\,u_{xy}) + r\cos\theta(-r\sin\theta\,u_{yx} + r\cos\theta\,u_{yy}) \\
+                     &= -r\,u_r + r^2\bigl(u_{xx}\sin^2\theta - 2u_{xy}\sin\theta\cos\theta + u_{yy}\cos^2\theta\bigr).
+    \end{aligned}$$
+    <p>第四步，因 $r\gt 0$，將上式兩邊同除以 $r^2$ 並移項得</p>
+    $$\frac{1}{r}u_r + \frac{1}{r^2}u_{\theta\theta} = u_{xx}\sin^2\theta - 2u_{xy}\sin\theta\cos\theta + u_{yy}\cos^2\theta.$$
+    <p>將此式與第二步的 $u_{rr}$ 相加，交叉項 $\pm 2u_{xy}\sin\theta\cos\theta$ 恰好完全消去，且 $\cos^2\theta+\sin^2\theta=1$，立得</p>
+    $$u_{rr} + \frac{1}{r}u_r + \frac{1}{r^2}u_{\theta\theta} = u_{xx}(\cos^2\theta+\sin^2\theta) + u_{yy}(\sin^2\theta+\cos^2\theta) = u_{xx} + u_{yy}. \quad \blacksquare$$
+  </div></details>
+</div>
+
+<h3>1.4 一般高維連鎖律：Jacobian 矩陣乘法形式</h3>
+<p>若輸入有 $n$ 個變數、輸出有 $m$ 個分量，我們就需要把「導數」升級為一個 $m\times n$ 矩陣。這個矩陣不僅把前面所有連鎖律統一成一句話，也是第四、五節隱函數定理與反函數定理的共同語言。</p>
+
+<div class="box def">
+  <span class="label">📘 定義 1（向量值函數之可微性與 Jacobian 矩陣）</span>
+  <p>設 $U\subseteq\mathbb{R}^n$ 為開集，$\mathbf{f}:U\to\mathbb{R}^m$ 為向量值函數，記作 $\mathbf{f}(\mathbf{x})=(f_1(\mathbf{x}),\dots,f_m(\mathbf{x}))$。若存在一個 $m\times n$ 實矩陣 $A$ 使得</p>
+  $$\lim_{\mathbf{h}\to\mathbf{0}} \frac{\|\mathbf{f}(\mathbf{a}+\mathbf{h}) - \mathbf{f}(\mathbf{a}) - A\mathbf{h}\|}{\|\mathbf{h}\|} = 0,$$
+  <p>則稱 $\mathbf{f}$ 在 $\mathbf{a}$ <strong>可微（differentiable）</strong>，且可證明該矩陣 $A$ 唯一，就是由各分量一階偏導數排成的 <strong>Jacobian 矩陣（全導數矩陣）</strong>，記作 $D\mathbf{f}(\mathbf{a})$ 或 $J_{\mathbf{f}}(\mathbf{a})$：</p>
+  $$D\mathbf{f}(\mathbf{a}) = \begin{pmatrix} \dfrac{\partial f_1}{\partial x_1}(\mathbf{a}) & \cdots & \dfrac{\partial f_1}{\partial x_n}(\mathbf{a}) \\ \vdots & \ddots & \vdots \\ \dfrac{\partial f_m}{\partial x_1}(\mathbf{a}) & \cdots & \dfrac{\partial f_m}{\partial x_n}(\mathbf{a}) \end{pmatrix}_{m\times n}.$$
+  <p>等價地，$\mathbf{f}$ 在 $\mathbf{a}$ 可微若且唯若每一個分量函數 $f_1,\dots,f_m$ 皆在 $\mathbf{a}$ 可微；特別當 $m=1$ 時，$D f(\mathbf{a})$ 即為列向量形式的梯度 $(\nabla f(\mathbf{a}))^T$。</p>
+</div>
+
+<div class="box thm">
+  <span class="label">📐 定理 3（高維連鎖律的 Jacobian 矩陣乘法形式）</span>
+  <p>設開集 $U\subseteq\mathbb{R}^n$、$V\subseteq\mathbb{R}^m$，向量值函數 $\mathbf{f}:U\to V$ 在 $\mathbf{a}\in U$ 可微，且 $\mathbf{g}:V\to\mathbb{R}^p$ 在 $\mathbf{b}=\mathbf{f}(\mathbf{a})\in V$ 可微。則複合映射 $\mathbf{g}\circ\mathbf{f}:U\to\mathbb{R}^p$ 在 $\mathbf{a}$ 可微，且其 Jacobian 矩陣等於兩矩陣之乘積：</p>
+  $$D(\mathbf{g}\circ\mathbf{f})(\mathbf{a}) = D\mathbf{g}(\mathbf{f}(\mathbf{a}))\,D\mathbf{f}(\mathbf{a}).$$
+  <details><summary>展開完整證明</summary><div>
+    <p><strong>證明：</strong>記 $A = D\mathbf{f}(\mathbf{a})\in\mathbb{R}^{m\times n}$ 與 $B = D\mathbf{g}(\mathbf{b})\in\mathbb{R}^{p\times m}$。對任何 $r\times c$ 矩陣 $M=[m_{ij}]$，定義其 Frobenius 範數 $\|M\|_F = \left(\sum_{i,j} m_{ij}^2\right)^{1/2}$；由<a href="../senior_grade2/lesson_8_向量的內積.html">高二第 8 課〈向量的內積〉</a>之 Cauchy–Schwarz 不等式，對任意 $\mathbf{v}\in\mathbb{R}^c$ 皆有</p>
+    $$\|M\mathbf{v}\|^2 = \sum_{i=1}^r \left(\sum_{j=1}^c m_{ij}v_j\right)^2 \le \sum_{i=1}^r \left(\sum_{j=1}^c m_{ij}^2\right)\|\mathbf{v}\|^2 = \|M\|_F^2\|\mathbf{v}\|^2 \implies \|M\mathbf{v}\| \le \|M\|_F\|\mathbf{v}\|.$$
+    <p>依可微性定義，將 $\mathbf{f}$ 與 $\mathbf{g}$ 的誤差寫成（並在 $\mathbf{0}$ 處補充定義 $\boldsymbol{\varepsilon}_1(\mathbf{0})=\mathbf{0},\,\boldsymbol{\varepsilon}_2(\mathbf{0})=\mathbf{0}$ 使其在原點連續）：</p>
+    $$\mathbf{f}(\mathbf{a}+\mathbf{h}) - \mathbf{f}(\mathbf{a}) = A\mathbf{h} + \|\mathbf{h}\|\,\boldsymbol{\varepsilon}_1(\mathbf{h}), \qquad \lim_{\mathbf{h}\to\mathbf{0}}\boldsymbol{\varepsilon}_1(\mathbf{h}) = \mathbf{0},$$
+    $$\mathbf{g}(\mathbf{b}+\mathbf{k}) - \mathbf{g}(\mathbf{b}) = B\mathbf{k} + \|\mathbf{k}\|\,\boldsymbol{\varepsilon}_2(\mathbf{k}), \qquad \lim_{\mathbf{k}\to\mathbf{0}}\boldsymbol{\varepsilon}_2(\mathbf{k}) = \mathbf{0}.$$
+    <p>令 $\mathbf{k}(\mathbf{h}) = \mathbf{f}(\mathbf{a}+\mathbf{h}) - \mathbf{f}(\mathbf{a}) = A\mathbf{h} + \|\mathbf{h}\|\,\boldsymbol{\varepsilon}_1(\mathbf{h})$。代入 $\mathbf{g}$ 的展開式：</p>
+    $$\begin{aligned}
+    (\mathbf{g}\circ\mathbf{f})(\mathbf{a}+\mathbf{h}) - (\mathbf{g}\circ\mathbf{f})(\mathbf{a}) &= \mathbf{g}(\mathbf{b}+\mathbf{k}(\mathbf{h})) - \mathbf{g}(\mathbf{b}) \\
+    &= B\bigl(A\mathbf{h} + \|\mathbf{h}\|\,\boldsymbol{\varepsilon}_1(\mathbf{h})\bigr) + \|\mathbf{k}(\mathbf{h})\|\,\boldsymbol{\varepsilon}_2(\mathbf{k}(\mathbf{h})) \\
+    &= (BA)\mathbf{h} + \|\mathbf{h}\|\,B\boldsymbol{\varepsilon}_1(\mathbf{h}) + \|\mathbf{k}(\mathbf{h})\|\,\boldsymbol{\varepsilon}_2(\mathbf{k}(\mathbf{h})).
+    \end{aligned}$$
+    <p>因為 $\boldsymbol{\varepsilon}_1(\mathbf{h})\to\mathbf{0}$，存在 $\delta\gt 0$ 使得當 $0\lt\|\mathbf{h}\|\lt\delta$ 時 $\|\boldsymbol{\varepsilon}_1(\mathbf{h})\|\le 1$，此時由三角不等式得</p>
+    $$\|\mathbf{k}(\mathbf{h})\| \le \|A\mathbf{h}\| + \|\mathbf{h}\|\,\|\boldsymbol{\varepsilon}_1(\mathbf{h})\| \le (\|A\|_F + 1)\|\mathbf{h}\|.$$
+    <p>這同時蘊含 $\mathbf{h}\to\mathbf{0}$ 時 $\mathbf{k}(\mathbf{h})\to\mathbf{0}$，從而 $\boldsymbol{\varepsilon}_2(\mathbf{k}(\mathbf{h}))\to\mathbf{0}$。於是對 $0\lt\|\mathbf{h}\|\lt\delta$，</p>
+    $$\frac{\|(\mathbf{g}\circ\mathbf{f})(\mathbf{a}+\mathbf{h}) - (\mathbf{g}\circ\mathbf{f})(\mathbf{a}) - (BA)\mathbf{h}\|}{\|\mathbf{h}\|} \le \|B\|_F\,\|\boldsymbol{\varepsilon}_1(\mathbf{h})\| + (\|A\|_F + 1)\,\|\boldsymbol{\varepsilon}_2(\mathbf{k}(\mathbf{h}))\| \xrightarrow{\mathbf{h}\to\mathbf{0}} 0.$$
+    <p>故 $\mathbf{g}\circ\mathbf{f}$ 在 $\mathbf{a}$ 可微，且 $D(\mathbf{g}\circ\mathbf{f})(\mathbf{a}) = BA = D\mathbf{g}(\mathbf{f}(\mathbf{a}))\,D\mathbf{f}(\mathbf{a})$。證畢。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 4（以 Jacobian 矩陣乘法求複合映射導數）</span>
+  <p>設 $\mathbf{f}(u,v) = (u^2 - v^2,\, 2uv)$ 且 $\mathbf{g}(x,y) = (x+y,\, xy,\, x^2)$。利用定理 3 的 Jacobian 矩陣乘法，求 $D(\mathbf{g}\circ\mathbf{f})(1,2)$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>解：</strong>先計算中間點 $\mathbf{b} = \mathbf{f}(1,2) = (1^2-2^2,\, 2\cdot 1\cdot 2) = (-3,\, 4)$。</p>
+    <p>寫出兩個 Jacobian 矩陣並代入對應點（注意 $\mathbf{g}$ 要代入 $\mathbf{b}=(-3,4)$，不是 $(1,2)$！）：</p>
+    $$D\mathbf{f}(u,v) = \begin{pmatrix} 2u & -2v \\ 2v & 2u \end{pmatrix} \implies D\mathbf{f}(1,2) = \begin{pmatrix} 2 & -4 \\ 4 & 2 \end{pmatrix},$$
+    $$D\mathbf{g}(x,y) = \begin{pmatrix} 1 & 1 \\ y & x \\ 2x & 0 \end{pmatrix} \implies D\mathbf{g}(-3,4) = \begin{pmatrix} 1 & 1 \\ 4 & -3 \\ -6 & 0 \end{pmatrix}.$$
+    <p>由定理 3 與<a href="../senior_grade2/lesson_13_矩陣.html">高二第 13 課〈矩陣〉</a>之矩陣乘法得</p>
+    $$D(\mathbf{g}\circ\mathbf{f})(1,2) = D\mathbf{g}(-3,4)\,D\mathbf{f}(1,2) = \begin{pmatrix} 1 & 1 \\ 4 & -3 \\ -6 & 0 \end{pmatrix}\begin{pmatrix} 2 & -4 \\ 4 & 2 \end{pmatrix} = \begin{pmatrix} 6 & -2 \\ -4 & -22 \\ -12 & 24 \end{pmatrix}.$$
+  </div></details>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、方向導數與梯度向量 $\nabla f$</h2>
+
+<h3>2.1 方向導數的極限定義</h3>
+<p>偏導數 $\dfrac{\partial f}{\partial x}$ 與 $\dfrac{\partial f}{\partial y}$ 只量測函數沿著坐標軸正向 $\mathbf{e}_1=(1,0)$ 與 $\mathbf{e}_2=(0,1)$ 的瞬時變化率。如果我們站在山坡上一點 $\mathbf{a}$，想改朝任意指定方向前進，該如何定義該方向上的坡度？關鍵在於：<strong>必須把方向向量正規化為單位向量 $\|\mathbf{u}\|=1$</strong>，這樣參數 $h$ 才代表真實移動距離，斜率才不會因為向量被任意拉長兩倍而跟著變大兩倍。</p>
+
+<div class="box def">
+  <span class="label">📘 定義 2（方向導數 Directional Derivative）</span>
+  <p>設開集 $U\subseteq\mathbb{R}^n$，$f:U\to\mathbb{R}$，$\mathbf{a}\in U$，且 $\mathbf{u}\in\mathbb{R}^n$ 為一<strong>單位向量（$\|\mathbf{u}\|=1$）</strong>。若下列極限存在，則稱之為 $f$ 在點 $\mathbf{a}$ 沿方向 $\mathbf{u}$ 的<strong>方向導數（directional derivative）</strong>，記為 $D_{\mathbf{u}}f(\mathbf{a})$：</p>
+  $$D_{\mathbf{u}}f(\mathbf{a}) = \lim_{h\to 0}\frac{f(\mathbf{a}+h\mathbf{u}) - f(\mathbf{a})}{h}.$$
+  <p>特別地，當 $\mathbf{u}=\mathbf{e}_i$（第 $i$ 個標準單位向量）時，$D_{\mathbf{e}_i}f(\mathbf{a}) = \dfrac{\partial f}{\partial x_i}(\mathbf{a})$，故偏導數正是方向導數的特例。</p>
+</div>
+
+<figure>
+  <svg viewBox="0 0 500 310" width="500" height="310" style="max-width:500px;width:100%;height:auto;" role="img" aria-label="方向導數幾何剖面示意圖：過點 a 沿單位向量 u 的鉛直平面切割曲面 z=f(x,y) 形成剖面曲線，其切線斜率即為方向導數">
+    <defs>
+      <marker id="arr-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+      </marker>
+      <marker id="arr-u" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+      </marker>
+      <marker id="arr-tan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+      </marker>
+    </defs>
+
+    <!-- 3D axes origin at (95, 225) -->
+    <line x1="95" y1="225" x2="95" y2="30" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr-axis)"/>
+    <line x1="95" y1="225" x2="455" y2="225" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr-axis)"/>
+    <line x1="95" y1="225" x2="25" y2="285" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr-axis)"/>
+    <text x="95" y="20" font-size="14" fill="#475569" font-style="italic" text-anchor="middle">z</text>
+    <text x="466" y="230" font-size="14" fill="#475569" font-style="italic">y</text>
+    <text x="16" y="296" font-size="14" fill="#475569" font-style="italic">x</text>
+
+    <!-- Surface patch z=f(x,y) -->
+    <path d="M 115,155 Q 230,90 365,75 Q 415,95 445,125 Q 325,145 205,195 Q 155,175 115,155 Z" fill="#e0f2fe" fill-opacity="0.55" stroke="#38bdf8" stroke-width="1.6"/>
+    <text x="412" y="84" font-size="14" fill="#0369a1" font-style="italic" paint-order="stroke" stroke="#fff" stroke-width="4">z = f(x, y)</text>
+
+    <!-- Vertical cutting plane along u in xy-plane -->
+    <polygon points="155,260 365,205 365,86 155,168" fill="#dbeafe" fill-opacity="0.45" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+    <!-- Profile curve C on surface: z = f(a + h u) -->
+    <path d="M 155,168 Q 255,112 365,86" fill="none" stroke="#dc2626" stroke-width="2.8"/>
+
+    <!-- Base line in xy-plane, point a=(225,242), a+hu=(305,221) -->
+    <line x1="155" y1="260" x2="365" y2="205" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <!-- Vertical projection lines -->
+    <line x1="225" y1="242" x2="225" y2="132" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <line x1="305" y1="221" x2="305" y2="102" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+    <!-- Unit vector u from a -->
+    <line x1="225" y1="242" x2="282" y2="227" stroke="#2563eb" stroke-width="2.8" marker-end="url(#arr-u)"/>
+    <text x="262" y="253" font-size="14" fill="#1d4ed8" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="4">u (‖u‖ = 1)</text>
+
+    <!-- Points a and a+hu -->
+    <circle cx="225" cy="242" r="4" fill="#1e293b"/>
+    <text x="210" y="262" font-size="14" fill="#1e293b" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="4">a</text>
+    <circle cx="305" cy="221" r="3.5" fill="#475569"/>
+    <text x="336" y="236" font-size="13" fill="#475569" paint-order="stroke" stroke="#fff" stroke-width="4">a + hu</text>
+
+    <!-- Tangent line at P(225, 132) -->
+    <line x1="168" y1="158" x2="312" y2="91" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-tan)"/>
+    <circle cx="225" cy="132" r="4.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+    <text x="154" y="128" font-size="14" fill="#b91c1c" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="4">P(a, f(a))</text>
+
+    <!-- Slope annotation -->
+    <rect x="262" y="34" width="186" height="30" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+    <text x="355" y="54" font-size="13" fill="#047857" font-weight="bold" text-anchor="middle">剖面切線斜率 = Dᵤ f(a)</text>
+    <line x1="312" y1="64" x2="286" y2="100" stroke="#10b981" stroke-width="1.2" stroke-dasharray="3 2"/>
+  </svg>
+  <figcaption>圖 2：方向導數 $D_{\mathbf{u}}f(\mathbf{a})$ 的幾何意義——過 $\mathbf{a}$ 且沿單位向量 $\mathbf{u}$ 的鉛直剖面切出曲線 $g(h)=f(\mathbf{a}+h\mathbf{u})$，於 $h=0$ 處的切線斜率。</figcaption>
+</figure>
+
+<h3>2.2 可微性與梯度內積公式</h3>
+<p>每逢求方向導數都回去硬算極限會非常繁瑣。幸好，只要函數在 $\mathbf{a}$ <strong>可微</strong>，所有方向的方向導數全都可以透過一個梯度向量與內積一次解決！</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 4（可微函數之方向導數公式）</span>
+  <p>若 $f:U\subseteq\mathbb{R}^n\to\mathbb{R}$ 在點 $\mathbf{a}\in U$ 可微，則對任意單位向量 $\mathbf{u}=(u_1,\dots,u_n)\in\mathbb{R}^n$（$\|\mathbf{u}\|=1$），方向導數 $D_{\mathbf{u}}f(\mathbf{a})$ 皆存在，且</p>
+  $$D_{\mathbf{u}}f(\mathbf{a}) = \nabla f(\mathbf{a})\cdot\mathbf{u} = \sum_{i=1}^n \frac{\partial f}{\partial x_i}(\mathbf{a})\,u_i.$$
+  <details><summary>展開完整證明</summary><div>
+    <p><strong>證明：</strong>因 $\mathbf{a}$ 為開集 $U$ 的內點，存在 $\delta\gt 0$ 使得當 $|h|\lt\delta$ 時，點 $\mathbf{r}(h)=\mathbf{a}+h\mathbf{u}$ 皆落在 $U$ 內。定義單變數複合函數 $g(h) = f(\mathbf{r}(h)) = f(\mathbf{a}+h\mathbf{u})$（$h\in(-\delta,\delta)$）。</p>
+    <p>顯然 $\mathbf{r}(h)$ 在 $h=0$ 可微，且 $\mathbf{r}(0)=\mathbf{a}$、$\mathbf{r}'(0)=\mathbf{u}$。因 $f$ 在 $\mathbf{a}$ 可微，對 $f$ 與 $\mathbf{r}$ 套用定理 1（單參數連鎖律），知 $g'(0)$ 存在且等於 $\nabla f(\mathbf{a})\cdot\mathbf{r}'(0)$。另一方面，依方向導數定義 2，</p>
+    $$D_{\mathbf{u}}f(\mathbf{a}) = \lim_{h\to 0}\frac{f(\mathbf{a}+h\mathbf{u}) - f(\mathbf{a})}{h} = g'(0) = \nabla f(\mathbf{a})\cdot\mathbf{u}.$$
+    <p>證畢。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 5（單位化方向向量與梯度計算方向導數）</span>
+  <p>設 $f(x,y,z) = x^2 y - 3yz + z^3$，求 $f$ 在點 $P(1,2,-1)$ 處沿向量 $\mathbf{v}=(2,-1,2)$ 方向的方向導數。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>解：</strong>$f$ 為多項式函數，在 $\mathbb{R}^3$ 處處可微。先將方向向量 $\mathbf{v}$ 單位化：</p>
+    $$\|\mathbf{v}\| = \sqrt{2^2 + (-1)^2 + 2^2} = \sqrt{9} = 3 \implies \mathbf{u} = \frac{\mathbf{v}}{\|\mathbf{v}\|} = \left(\frac{2}{3},\, -\frac{1}{3},\, \frac{2}{3}\right).$$
+    <p>再求梯度向量並代入點 $P(1,2,-1)$：</p>
+    $$\nabla f(x,y,z) = (2xy,\, x^2 - 3z,\, -3y + 3z^2) \implies \nabla f(1,2,-1) = (4,\, 1 - (-3),\, -6 + 3) = (4,\, 4,\, -3).$$
+    <p>由定理 4 得</p>
+    $$D_{\mathbf{u}}f(1,2,-1) = \nabla f(1,2,-1)\cdot\mathbf{u} = 4\cdot\frac{2}{3} + 4\cdot\left(-\frac{1}{3}\right) + (-3)\cdot\frac{2}{3} = \frac{8 - 4 - 6}{3} = -\frac{2}{3}.$$
+  </div></details>
+</div>
+
+<h3>2.3 重要反例：所有方向導數存在，函數卻不連續也不可微</h3>
+<p>在<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課〈多變數函數的拓撲基礎、極限、連續與偏導數〉</a>中，我們見過「兩個偏導數存在但函數不連續」的反例。有人可能會想：如果加強條件，要求函數在某點沿<strong>每一個直線方向</strong>的方向導數全部都存在，那它總該連續或可微了吧？答案仍然是<strong>否定的</strong>！下方的反例清楚揭示：沿所有直線逼近原點都表現良好，仍可能沿一條拋物線路徑出現斷崖。</p>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 6（所有方向導數存在但不連續、不可微的反例）</span>
+  <p>考慮二變數函數</p>
+  $$f(x,y) = \begin{cases} \dfrac{x^2 y}{x^4 + y^2}, & (x,y)\ne (0,0), \\[8pt] 0, & (x,y) = (0,0). \end{cases}$$
+  <ol>
+    <li>證明對每一個單位向量 $\mathbf{u}=(a,b)$（$a^2+b^2=1$），方向導數 $D_{\mathbf{u}}f(0,0)$ 皆存在，並求出其值；</li>
+    <li>證明 $f$ 在 $(0,0)$ 不連續，從而不可微，並檢驗內積公式 $D_{\mathbf{u}}f(0,0)=\nabla f(0,0)\cdot\mathbf{u}$ 在此處是否成立。</li>
+  </ol>
+  <details><summary>看完整證明</summary><div>
+    <p><strong>證明：</strong></p>
+    <ol>
+      <li>任取單位向量 $\mathbf{u}=(a,b)$，由方向導數極限定義 2 計算：
+      $$D_{\mathbf{u}}f(0,0) = \lim_{h\to 0}\frac{f(ha, hb) - f(0,0)}{h} = \lim_{h\to 0}\frac{1}{h}\cdot\frac{(ha)^2(hb)}{(ha)^4 + (hb)^2} = \lim_{h\to 0}\frac{a^2 b}{h^2 a^4 + b^2}.$$
+      分兩種情形討論：
+      <ul>
+        <li>若 $b = 0$（即沿 $x$ 軸方向 $\mathbf{u}=(\pm 1,0)$）：對任意 $h\ne 0$ 分子恆為 $0$，故 $D_{(\pm 1,0)}f(0,0) = 0$。</li>
+        <li>若 $b \ne 0$：當 $h\to 0$ 時分母 $h^2 a^4 + b^2 \to b^2 \ne 0$，故極限存在且 $D_{(a,b)}f(0,0) = \dfrac{a^2 b}{b^2} = \dfrac{a^2}{b}$。</li>
+      </ul>
+      由此可知，對每一個方向 $\mathbf{u}$，方向導數 $D_{\mathbf{u}}f(0,0)$ 皆存在！</li>
+      <li>現在沿拋物線路徑 $y = x^2$（$x\ne 0$）趨近原點 $(0,0)$：
+      $$\lim_{x\to 0} f(x, x^2) = \lim_{x\to 0}\frac{x^2\cdot x^2}{x^4 + (x^2)^2} = \lim_{x\to 0}\frac{x^4}{2x^4} = \frac{1}{2} \ne 0 = f(0,0).$$
+      故 $f$ 在 $(0,0)$ <strong>不連續</strong>，由本冊第 10 課所證之可微必連續性質立知 $f$ 在 $(0,0)$ <strong>不可微</strong>。<br>
+      進一步檢查梯度：取 $(a,b)=(1,0)$ 得 $f_x(0,0)=0$，取 $(a,b)=(0,1)$ 得 $f_y(0,0)=\frac{0}{1}=0$，故 $\nabla f(0,0)=(0,0)$。若誤套公式 $\nabla f(0,0)\cdot\mathbf{u}$ 會算出 $0$，但對 $a\ne 0,\,b\ne 0$ 真實的方向導數卻是 $\dfrac{a^2}{b}\ne 0$！這徹底說明：<strong>定理 4 中的「可微」條件絕不可省略</strong>。$\blacksquare$</li>
+    </ol>
+  </div></details>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、梯度的幾何與物理意義：最陡上升方向與正交等位面</h2>
+
+<h3>3.1 最陡上升、最陡下降與零變化方向</h3>
+<p>當函數 $f$ 在點 $\mathbf{a}$ 可微且 $\nabla f(\mathbf{a})\ne \mathbf{0}$ 時，內積公式 $D_{\mathbf{u}}f(\mathbf{a})=\nabla f(\mathbf{a})\cdot\mathbf{u}$ 賦予了梯度向量極為鮮明的幾何意義：它像一支指南針，精準指出函數值成長最快的方向。</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 5（梯度的極值方向與零變化性質）</span>
+  <p>設 $f:U\subseteq\mathbb{R}^n\to\mathbb{R}$ 在點 $\mathbf{a}\in U$ 可微且 $\nabla f(\mathbf{a})\ne \mathbf{0}$。則在所有單位向量 $\mathbf{u}\in\mathbb{R}^n$（$\|\mathbf{u}\|=1$）之中：</p>
+  <ol>
+    <li>方向導數恆滿足 $-\|\nabla f(\mathbf{a})\| \le D_{\mathbf{u}}f(\mathbf{a}) \le \|\nabla f(\mathbf{a})\|$；</li>
+    <li>最大變化率為 $\|\nabla f(\mathbf{a})\|$，且唯一在<strong>梯度單位方向</strong> $\mathbf{u} = \dfrac{\nabla f(\mathbf{a})}{\|\nabla f(\mathbf{a})\|}$（最陡上升方向）取到；</li>
+    <li>最小變化率為 $-\|\nabla f(\mathbf{a})\|$，且唯一在<strong>負梯度單位方向</strong> $\mathbf{u} = -\dfrac{\nabla f(\mathbf{a})}{\|\nabla f(\mathbf{a})\|}$（最陡下降方向）取到；</li>
+    <li>$D_{\mathbf{u}}f(\mathbf{a}) = 0$ 若且唯若 $\mathbf{u}\perp \nabla f(\mathbf{a})$（零變化方向）。</li>
+  </ol>
+  <details><summary>展開完整證明</summary><div>
+    <p><strong>證明：</strong>由定理 4 與<a href="../senior_grade2/lesson_8_向量的內積.html">高二第 8 課〈向量的內積〉</a>之 Cauchy–Schwarz 不等式，對任意單位向量 $\mathbf{u}$（$\|\mathbf{u}\|=1$）有</p>
+    $$|D_{\mathbf{u}}f(\mathbf{a})| = |\nabla f(\mathbf{a})\cdot\mathbf{u}| \le \|\nabla f(\mathbf{a})\|\,\|\mathbf{u}\| = \|\nabla f(\mathbf{a})\|,$$
+    <p>故 $-\|\nabla f(\mathbf{a})\| \le D_{\mathbf{u}}f(\mathbf{a}) \le \|\nabla f(\mathbf{a})\|$，此證第 (1) 點。</p>
+    <p>由 Cauchy–Schwarz 不等式的等號成立條件（因 $\nabla f(\mathbf{a})\ne\mathbf{0}$ 且 $\mathbf{u}\ne\mathbf{0}$）：$|\nabla f(\mathbf{a})\cdot\mathbf{u}| = \|\nabla f(\mathbf{a})\|\,\|\mathbf{u}\|$ 若且唯若存在實數 $\lambda\ne 0$ 使得 $\mathbf{u}=\lambda\,\nabla f(\mathbf{a})$。取長度得 $1 = \|\mathbf{u}\| = |\lambda|\,\|\nabla f(\mathbf{a})\|$，故 $\lambda = \pm\dfrac{1}{\|\nabla f(\mathbf{a})\|}$：</p>
+    <ul>
+      <li>當 $\lambda = +\dfrac{1}{\|\nabla f(\mathbf{a})\|}$ 時，$\mathbf{u} = \dfrac{\nabla f(\mathbf{a})}{\|\nabla f(\mathbf{a})\|}$，代入得 $D_{\mathbf{u}}f(\mathbf{a}) = \dfrac{\|\nabla f(\mathbf{a})\|^2}{\|\nabla f(\mathbf{a})\|} = +\|\nabla f(\mathbf{a})\|$（唯一最大值點，證第 (2) 點）。</li>
+      <li>當 $\lambda = -\dfrac{1}{\|\nabla f(\mathbf{a})\|}$ 時，$\mathbf{u} = -\dfrac{\nabla f(\mathbf{a})}{\|\nabla f(\mathbf{a})\|}$，代入得 $D_{\mathbf{u}}f(\mathbf{a}) = -\|\nabla f(\mathbf{a})\|$（唯一最小值點，證第 (3) 點）。</li>
+    </ul>
+    <p>最後，由 $D_{\mathbf{u}}f(\mathbf{a})=\nabla f(\mathbf{a})\cdot\mathbf{u}$，知 $D_{\mathbf{u}}f(\mathbf{a})=0 \iff \nabla f(\mathbf{a})\cdot\mathbf{u}=0 \iff \mathbf{u}\perp\nabla f(\mathbf{a})$，證第 (4) 點。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<p>這在物理與地形圖上有非常直觀的對應：在二維等高線地圖 $f(x,y)=c$ 上，<strong>等高線越密集的地方，代表函數值在短距離內變化越大，對應的 $\|\nabla f\|$ 也就越長</strong>；反之，等高線稀疏平緩的地方，$\|\nabla f\|$ 較短。而且每一支梯度箭頭都垂直於所通過的等高線，直指「海拔升高」的方向！下圖以 $f(x,y)=x^2+4y^2$ 為例精準呈現此現象。</p>
+
+<figure>
+  <svg viewBox="0 0 500 310" width="500" height="310" style="max-width:500px;width:100%;height:auto;" role="img" aria-label="等高線群與梯度向量場示意圖：以 f(x,y)=x^2+4y^2 的橢圓等高線展示梯度向量處處正交於等高線，且等高線密集處梯度較長、稀疏處較短">
+    <defs>
+      <marker id="arr-ax3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+      </marker>
+      <marker id="arr-grad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+      </marker>
+    </defs>
+
+    <!-- Coordinate axes centered at (240, 160) -->
+    <line x1="35" y1="160" x2="465" y2="160" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr-ax3)"/>
+    <line x1="240" y1="285" x2="240" y2="22" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr-ax3)"/>
+    <text x="474" y="165" font-size="14" fill="#475569" font-style="italic">x</text>
+    <text x="240" y="15" font-size="14" fill="#475569" font-style="italic" text-anchor="middle">y</text>
+
+    <!-- Ellipses f(x,y) = x^2 + 4y^2 = c for c = 1, 4, 9, 16 -->
+    <ellipse cx="240" cy="160" rx="42" ry="21" fill="none" stroke="#93c5fd" stroke-width="1.6"/>
+    <ellipse cx="240" cy="160" rx="84" ry="42" fill="none" stroke="#3b82f6" stroke-width="2.1"/>
+    <ellipse cx="240" cy="160" rx="126" ry="63" fill="none" stroke="#2563eb" stroke-width="1.7"/>
+    <ellipse cx="240" cy="160" rx="168" ry="84" fill="none" stroke="#1d4ed8" stroke-width="1.6"/>
+
+    <!-- Level curve labels -->
+    <text x="240" y="180" font-size="12" fill="#3b82f6" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">c=1</text>
+    <text x="240" y="216" font-size="12" fill="#2563eb" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">c=4</text>
+    <text x="240" y="238" font-size="12" fill="#1e40af" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">c=9</text>
+    <text x="240" y="259" font-size="12" fill="#1e3a8a" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">c=16</text>
+
+    <!-- Tangent line & right angle mark at Q1 (299.4, 130.3) -->
+    <line x1="259.1" y1="110.2" x2="339.6" y2="150.4" stroke="#059669" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <path d="M 303.4,122.3 L 311.5,126.3 L 307.4,134.3" fill="none" stroke="#059669" stroke-width="1.6"/>
+
+    <!-- Gradient vectors on c=4 -->
+    <line x1="324.0" y1="160.0" x2="354.0" y2="160.0" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-grad)"/>
+    <line x1="240.0" y1="118.0" x2="240.0" y2="58.0" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-grad)"/>
+    <line x1="299.4" y1="130.3" x2="320.6" y2="87.9" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-grad)"/>
+    <line x1="180.6" y1="130.3" x2="159.4" y2="87.9" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-grad)"/>
+    <line x1="180.6" y1="189.7" x2="159.4" y2="232.1" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-grad)"/>
+    <line x1="299.4" y1="189.7" x2="320.6" y2="232.1" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-grad)"/>
+
+    <!-- Anchor dots on c=4 -->
+    <circle cx="324.0" cy="160.0" r="3.5" fill="#dc2626"/>
+    <circle cx="240.0" cy="118.0" r="3.5" fill="#dc2626"/>
+    <circle cx="299.4" cy="130.3" r="3.8" fill="#dc2626"/>
+
+    <!-- Annotations -->
+    <text x="18" y="34" font-size="14" fill="#1e3a8a" font-weight="bold">f(x, y) = x² + 4y²</text>
+    <text x="18" y="54" font-size="13" fill="#475569">∇f = (2x, 8y)</text>
+
+    <text x="252" y="52" font-size="13" fill="#b91c1c" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="4">等高線較密：‖∇f‖ = 8 較長</text>
+    <text x="380" y="184" font-size="13" fill="#b91c1c" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="4">較疏：‖∇f‖ = 4</text>
+    <text x="330" y="88" font-size="13" fill="#047857" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="4">∇f ⊥ 等高線切線</text>
+
+    <text x="250" y="302" font-size="13" fill="#334155" text-anchor="middle">梯度處處垂直於等高線並指向函數值增加方向</text>
+  </svg>
+  <figcaption>圖 3：$f(x,y)=x^2+4y^2$ 的等高線群與 $c=4$ 上的梯度向量場 $\nabla f=(2x,8y)$，清晰展示正交性與密疏對應長度之關係。</figcaption>
+</figure>
+
+<div class="box tip">
+  <span class="label">💡 物理直覺：為什麼自然界偏愛「負梯度」？</span>
+  <p>在物理與工程領域中，許多驅動現象都指向<strong>最陡下降方向（$-\nabla f$）</strong>：</p>
+  <ul>
+    <li><strong>熱傳導（傅立葉定律）</strong>：熱流密度向量 $\mathbf{q} = -k\nabla T$（$k\gt 0$ 為導熱係數），熱能總是垂直於等溫面，從高溫區沿溫度下降最快的方向流向低溫區。</li>
+    <li><strong>保守力場與位能</strong>：重力場或靜電場中，保守力等於位能的負梯度 $\mathbf{F} = -\nabla U$，物體自然受力往位能下降最陡峭的方向加速；而等位能面則處處垂直於力線方向。</li>
+    <li><strong>數值最佳化（梯度下降法）</strong>：當我們想尋找多變數損失函數 $L(\mathbf{w})$ 的最小值時，從當前點 $\mathbf{w}_k$ 沿負梯度方向跨出一步 $\mathbf{w}_{k+1} = \mathbf{w}_k - \eta\,\nabla L(\mathbf{w}_k)$，正是定理 5 第 (3) 點「局部最陡下降方向」的直接應用。</li>
+  </ul>
+</div>
+
+<h3>3.2 梯度正交於等位面與隱式曲面切平面、法線</h3>
+<p>在三維空間中，固定常數 $c$ 所定義的點集 $S=\{(x,y,z)\in U\mid F(x,y,z)=c\}$ 稱為三變數函數 $F$ 的<strong>等位面（level surface）</strong>。把多變數連鎖律套用到任意一條畫在等位面 $S$ 上的光滑曲線，就能立刻證明 $\nabla F(\mathbf{a})$ 垂直於曲面上過 $\mathbf{a}$ 的所有切向量！</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 6（梯度正交於等位面）</span>
+  <p>設開集 $U\subseteq\mathbb{R}^3$，$F:U\to\mathbb{R}$ 在點 $\mathbf{a}=(x_0,y_0,z_0)\in U$ 可微且 $\nabla F(\mathbf{a})\ne\mathbf{0}$。令 $S=\{(x,y,z)\in U\mid F(x,y,z)=c\}$ 為過 $\mathbf{a}$ 的等位面（其中 $c=F(\mathbf{a})$）。若 $\mathbf{r}:I\to S$ 為完全落在等位面 $S$ 上的任一條曲線，且 $\mathbf{r}$ 在內點 $t_0\in I$ 可微並滿足 $\mathbf{r}(t_0)=\mathbf{a}$，則</p>
+  $$\nabla F(\mathbf{a})\cdot\mathbf{r}'(t_0) = 0.$$
+  <p>亦即，$\nabla F(\mathbf{a})$ 與等位面 $S$ 上所有通過 $\mathbf{a}$ 之可微曲線的切向量 $\mathbf{r}'(t_0)$ 皆互相垂直。</p>
+  <details><summary>展開完整證明</summary><div>
+    <p><strong>證明：</strong>因為曲線 $\mathbf{r}(t)$ 對所有 $t\in I$ 皆落在等位面 $S$ 上，故複合函數 $g(t) = F(\mathbf{r}(t))$ 在整個區間 $I$ 上恆等於常數 $c$：</p>
+    $$g(t) = F(\mathbf{r}(t)) \equiv c \qquad (\forall t\in I).$$
+    <p>常數函數的導數恆為 $0$，故 $g'(t_0)=0$。另一方面，由於 $F$ 在 $\mathbf{a}=\mathbf{r}(t_0)$ 可微且 $\mathbf{r}$ 在 $t_0$ 可微，由定理 1（單參數路徑型連鎖律）得</p>
+    $$0 = g'(t_0) = \left.\frac{d}{dt}F(\mathbf{r}(t))\right|_{t=t_0} = \nabla F(\mathbf{r}(t_0))\cdot\mathbf{r}'(t_0) = \nabla F(\mathbf{a})\cdot\mathbf{r}'(t_0).$$
+    <p>故 $\nabla F(\mathbf{a})\perp\mathbf{r}'(t_0)$。證畢。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<figure>
+  <svg viewBox="0 0 500 310" width="500" height="310" style="max-width:500px;width:100%;height:auto;" role="img" aria-label="等位面切平面與梯度法向量正交示意圖：等位面 F(x,y,z)=c 上過點 a 的光滑曲線 r(t) 切向量 r'(t0) 落在切平面上，並與梯度向量 ∇F(a) 互相垂直">
+    <defs>
+      <marker id="arr-nf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+      </marker>
+      <marker id="arr-rv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+      </marker>
+    </defs>
+
+    <!-- Smooth dome representing level surface F(x,y,z)=c -->
+    <path d="M 75,245 C 95,120 200,95 290,115 C 375,135 425,185 435,255 C 345,275 180,275 75,245 Z" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+    <!-- Subtle surface grid curves for 3D feel -->
+    <path d="M 118,253 C 155,155 245,130 330,150" fill="none" stroke="#bfdbfe" stroke-width="1.3"/>
+    <path d="M 195,263 C 235,175 315,155 395,190" fill="none" stroke="#bfdbfe" stroke-width="1.3"/>
+
+    <!-- Tangent plane parallelogram at a=(245, 145) -->
+    <polygon points="118,162 292,100 388,136 214,198" fill="#fef3c7" fill-opacity="0.58" stroke="#d97706" stroke-width="1.6"/>
+    <text x="355" y="114" font-size="14" fill="#b45309" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="4">切平面</text>
+
+    <!-- Smooth curve r(t) lying on surface passing through a=(245,145) -->
+    <path d="M 135,232 Q 195,168 245,145 Q 312,118 372,182" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+    <text x="122" y="218" font-size="14" fill="#1d4ed8" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="4">曲線 r(t) ⊂ S</text>
+
+    <!-- Tangent vector r'(t0) along tangent plane from (245,145) to (325,116) -->
+    <line x1="245" y1="145" x2="328" y2="115" stroke="#059669" stroke-width="2.8" marker-end="url(#arr-rv)"/>
+    <text x="336" y="148" font-size="14" fill="#047857" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="4">r′(t₀)</text>
+
+    <!-- Normal vector grad F(a) perpendicular to tangent vector: from (245,145) to (215,52) -->
+    <line x1="245" y1="145" x2="213" y2="50" stroke="#dc2626" stroke-width="3" marker-end="url(#arr-nf)"/>
+    <text x="225" y="48" font-size="15" fill="#b91c1c" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="4">∇F(a)</text>
+
+    <!-- Right-angle mark between grad F(a) direction (-0.32, -0.95) and r'(t0) direction (0.94, -0.34) -->
+    <path d="M 241.2,133.6 L 252.4,129.5 L 256.3,140.9" fill="none" stroke="#334155" stroke-width="1.6"/>
+
+    <!-- Point a -->
+    <circle cx="245" cy="145" r="4.8" fill="#1e293b" stroke="#fff" stroke-width="1.5"/>
+    <text x="232" y="166" font-size="14" fill="#1e293b" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="4">a</text>
+
+    <!-- Surface label -->
+    <text x="285" y="246" font-size="14" fill="#1e40af" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="4">等位面 S : F(x, y, z) = c</text>
+    <text x="250" y="298" font-size="13" fill="#334155" text-anchor="middle">∇F(a) · r′(t₀) = 0，故 ∇F(a) 為等位面在點 a 處的法向量</text>
+  </svg>
+  <figcaption>圖 4：等位面 $F(x,y,z)=c$ 上過點 $\mathbf{a}$ 的曲線切向量 $\mathbf{r}'(t_0)$ 恆與梯度 $\nabla F(\mathbf{a})$ 正交，所有切向量共同張出該處的切平面。</figcaption>
+</figure>
+
+<p>由定理 6 立刻得到隱式曲面 $F(x,y,z)=c$ 在正則點 $\mathbf{a}=(x_0,y_0,z_0)$（即 $\nabla F(\mathbf{a})\ne\mathbf{0}$）的兩條基本幾何方程式：</p>
+<ul>
+  <li><strong>切平面方程式</strong>（法向量為 $\nabla F(\mathbf{a})$）：
+  $$F_x(\mathbf{a})(x-x_0) + F_y(\mathbf{a})(y-y_0) + F_z(\mathbf{a})(z-z_0) = 0.$$</li>
+  <li><strong>法線參數方程式</strong>（方向向量為 $\nabla F(\mathbf{a})$）：
+  $$x = x_0 + F_x(\mathbf{a})\,t, \qquad y = y_0 + F_y(\mathbf{a})\,t, \qquad z = z_0 + F_z(\mathbf{a})\,t \qquad (t\in\mathbb{R}).$$</li>
+</ul>
+<p>若曲面原本以顯函數 $z=f(x,y)$ 給出，只需令 $F(x,y,z)=f(x,y)-z=0$，則 $\nabla F=(f_x, f_y, -1)$，代入上式便立刻還原為第 10 課的顯式切平面方程式 $z - z_0 = f_x(x_0,y_0)(x-x_0) + f_y(x_0,y_0)(y-y_0)$！</p>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 7（隱式曲面的切平面、法線與兩曲面交線之切線）</span>
+  <p>考慮橢球面 $S_1: x^2 + 2y^2 + 3z^2 = 6$ 與圓柱面 $S_2: x^2 + y^2 = 2$，兩曲面皆通過點 $P(1,1,1)$。</p>
+  <ol>
+    <li>求橢球面 $S_1$ 在點 $P(1,1,1)$ 處的切平面方程式與法線參數方程式；</li>
+    <li>求兩曲面交線 $C = S_1\cap S_2$ 在點 $P(1,1,1)$ 處的切線參數方程式。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>解：</strong></p>
+    <ol>
+      <li>令 $F_1(x,y,z) = x^2 + 2y^2 + 3z^2$，則 $\nabla F_1(x,y,z) = (2x, 4y, 6z)$，代入 $P(1,1,1)$ 得法向量 $\mathbf{n}_1 = \nabla F_1(1,1,1) = (2, 4, 6)$（與 $(1,2,3)$ 平行）。<br>
+      故 $S_1$ 在 $P(1,1,1)$ 處的<strong>切平面方程式</strong>為
+      $$2(x-1) + 4(y-1) + 6(z-1) = 0 \iff x + 2y + 3z = 6.$$
+      <strong>法線參數方程式</strong>為（取方向向量 $(1,2,3)$）：
+      $$x = 1 + t, \qquad y = 1 + 2t, \qquad z = 1 + 3t \qquad (t\in\mathbb{R}).$$</li>
+      <li>令 $F_2(x,y,z) = x^2 + y^2$，得 $S_2$ 在 $P(1,1,1)$ 處的法向量 $\mathbf{n}_2 = \nabla F_2(1,1,1) = (2, 2, 0)$。因交線 $C$ 同時落在 $S_1$ 與 $S_2$ 上，由定理 6 知交線在 $P$ 處的切向量 $\mathbf{v}$ 同時垂直於 $\mathbf{n}_1$ 與 $\mathbf{n}_2$，故平行於兩法向量的外積：
+      $$\mathbf{n}_1 \times \mathbf{n}_2 = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ 2 & 4 & 6 \\ 2 & 2 & 0 \end{vmatrix} = (-12,\, 12,\, -4) = -4(3,\, -3,\, 1).$$
+      取較簡潔的方向向量 $\mathbf{v} = (3,-3,1)$，得交線 $C$ 在 $P(1,1,1)$ 處的<strong>切線參數方程式</strong>為
+      $$x = 1 + 3t, \qquad y = 1 - 3t, \qquad z = 1 + t \qquad (t\in\mathbb{R}).$$</li>
+    </ol>
+  </div></details>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、隱函數微分法與隱函數定理</h2>
+
+<h3>4.1 單一方程式的隱函數微分公式</h3>
+<p>在<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">本冊第 2 課〈中值定理體系、隱微分與牛頓法〉</a>中，我們曾在假設「$y$ 是 $x$ 的可微函數」的前提下對 $F(x,y)=0$ 兩邊微分求 $\frac{dy}{dx}$。現在有了多變數連鎖律，這個過程不但更簡潔，還能自然推廣到三元甚至聯立方程組：</p>
+<ul>
+  <li><strong>二元情形 $F(x,y)=0$</strong>：若在 $(x_0,y_0)$ 附近存在可微函數 $y=\phi(x)$ 滿足 $F(x,\phi(x))\equiv 0$，對 $x$ 套用連鎖律得
+  $$F_x(x,y)\cdot 1 + F_y(x,y)\frac{dy}{dx} = 0 \implies \frac{dy}{dx} = -\frac{F_x(x,y)}{F_y(x,y)} \quad (\text{當 } F_y\ne 0).$$</li>
+  <li><strong>三元情形 $F(x,y,z)=0$</strong>：若在 $(x_0,y_0,z_0)$ 附近存在可微函數 $z=\phi(x,y)$ 滿足 $F(x,y,\phi(x,y))\equiv 0$，分別對 $x$ 與 $y$ 偏微（套用定理 2）得
+  $$F_x + F_z\frac{\partial z}{\partial x} = 0,\quad F_y + F_z\frac{\partial z}{\partial y} = 0 \implies \frac{\partial z}{\partial x} = -\frac{F_x}{F_z},\quad \frac{\partial z}{\partial y} = -\frac{F_y}{F_z} \quad (\text{當 } F_z\ne 0).$$</li>
+</ul>
+<div class="box tip">
+  <span class="label">💡 隱函數的二階導數怎麼算最不容易出錯？</span>
+  <p>若題目由 $F(x,y)=0$ 進一步要求二階導數 $\dfrac{d^2y}{dx^2}$，不需要背誦冗長的二階公式，只需把握兩個步驟：</p>
+  <ol>
+    <li>先由 $F_x + F_y y' = 0$ 求出 $y' = -\dfrac{F_x}{F_y}$（在 $F_y\ne 0$ 處）；</li>
+    <li>對等式 $F_x(x,y) + F_y(x,y)\,y' = 0$ 再對 $x$ 微分一次（務必對 $F_x, F_y$ 使用連鎖律，對 $F_y\cdot y'$ 使用乘積律），得到
+    $$(F_{xx} + F_{xy}y') + (F_{yx} + F_{yy}y')y' + F_y y'' = 0 \implies y'' = -\frac{F_{xx} + 2F_{xy}y' + F_{yy}(y')^2}{F_y}.$$
+    實戰計算時，直接對具體的一階結果再微一次並把 $y'$ 代回，往往比套一般式更簡潔且不易出錯。</li>
+  </ol>
+</div>
+
+<p>然而，上述推導都先「假設了隱函數 $y=\phi(x)$ 存在且可微」。究竟什麼時候方程式 $F(x,y)=0$ 真的能在點 $(x_0,y_0)$ 附近唯一解出一個單值可微函數 $y=\phi(x)$？觀察單位圓 $F(x,y)=x^2+y^2-1=0$ 便一目了然：</p>
+
+<figure>
+  <svg viewBox="0 0 500 300" width="500" height="300" style="max-width:500px;width:100%;height:auto;" role="img" aria-label="隱函數定理幾何示意圖：單位圓上 Fy 非零的點 P 在小矩形鄰域內可唯一解出單值函數 y=phi(x)；而在 Fy=0 的右端點 Q 處出現鉛直切線，任意鄰域內皆無法寫成單值函數">
+    <defs>
+      <marker id="arr-ax5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+      </marker>
+    </defs>
+
+    <!-- Coordinate axes centered at (220, 155) -->
+    <line x1="75" y1="155" x2="395" y2="155" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr-ax5)"/>
+    <line x1="220" y1="278" x2="220" y2="20" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr-ax5)"/>
+    <text x="404" y="160" font-size="14" fill="#475569" font-style="italic">x</text>
+    <text x="220" y="14" font-size="14" fill="#475569" font-style="italic" text-anchor="middle">y</text>
+
+    <!-- Unit circle R=95 centered at (220, 155) -->
+    <circle cx="220" cy="155" r="95" fill="none" stroke="#64748b" stroke-width="2"/>
+    <text x="58" y="246" font-size="13" fill="#475569" font-style="italic">x² + y² - 1 = 0</text>
+
+    <!-- Local neighborhood box around P(249.4, 64.6) where Fy != 0 -->
+    <rect x="216.7" y="45" width="61.8" height="44" fill="#dcfce7" fill-opacity="0.55" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <!-- Highlighted single-valued arc inside green box: from (278.5,80.1) to (216.7,60.1) -->
+    <path d="M 278.5,80.1 A 95 95 0 0 0 216.7,60.1" fill="none" stroke="#15803d" stroke-width="3.6"/>
+    <circle cx="249.4" cy="64.6" r="4.5" fill="#15803d" stroke="#fff" stroke-width="1.5"/>
+
+    <!-- Annotation for P -->
+    <text x="278" y="44" font-size="13.5" fill="#15803d" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="4">P(x₀, y₀)：Fᵧ = 2y₀ ≠ 0</text>
+    <text x="292" y="64" font-size="13" fill="#166534" paint-order="stroke" stroke="#fff" stroke-width="4">鄰域內唯一單值解 y = φ(x)</text>
+
+    <!-- Local neighborhood box around Q(315, 155) where Fy = 0 -->
+    <rect x="295" y="122" width="40" height="66" fill="#fee2e2" fill-opacity="0.55" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <!-- Vertical tangent line at x=1 -->
+    <line x1="315" y1="100" x2="315" y2="215" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 3"/>
+    <circle cx="315" cy="155" r="4.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+
+    <!-- Annotation for Q -->
+    <text x="342" y="136" font-size="14" fill="#b91c1c" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="4">Q(1, 0)：Fᵧ = 0</text>
+    <text x="342" y="182" font-size="13" fill="#991b1b" paint-order="stroke" stroke="#fff" stroke-width="4">鉛直切線：左側雙值、</text>
+    <text x="342" y="200" font-size="13" fill="#991b1b" paint-order="stroke" stroke="#fff" stroke-width="4">右側無解，無法局部反解</text>
+
+    <text x="250" y="292" font-size="13" fill="#334155" text-anchor="middle">非零偏導數 Fᵧ ≠ 0 排除鉛直切線，保證局部可唯一寫成 y = φ(x)</text>
+  </svg>
+  <figcaption>圖 5：隱函數定理在單位圓 $F(x,y)=x^2+y^2-1=0$ 上的幾何對照——$F_y\ne 0$ 處局部為單值曲線，$F_y=0$ 處則出現鉛直切線而無法寫成 $y=\phi(x)$。</figcaption>
+</figure>
+
+<h3>4.2 一般隱函數定理與聯立隱函數系統</h3>
+<p>將上述幾何直覺推廣到 $m$ 條聯立方程式決定 $m$ 個應變數 $\mathbf{y}=(y_1,\dots,y_m)$ 作為 $n$ 個自變數 $\mathbf{x}=(x_1,\dots,x_n)$ 的函數，核心判準就從單一偏導數 $F_y\ne 0$ 升級為「對欲解出之變數的 Jacobian 行列式非零」。對兩條方程式 $F(x,y,u,v)=0,\,G(x,y,u,v)=0$，通常以記號</p>
+$$\frac{\partial(F,G)}{\partial(u,v)} = \det\begin{pmatrix} F_u & F_v \\ G_u & G_v \end{pmatrix} = F_u G_v - F_v G_u$$
+<p>表示對應的 <strong>Jacobian 行列式</strong>。</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 7（隱函數定理 Implicit Function Theorem）</span>
+  <p>設開集 $\Omega\subseteq\mathbb{R}^{n+m}$，向量值函數 $\mathbf{F}:\Omega\to\mathbb{R}^m$ 屬於 $C^1(\Omega)$，記其變數為 $(\mathbf{x},\mathbf{y})\in\mathbb{R}^n\times\mathbb{R}^m$，且點 $(\mathbf{a},\mathbf{b})\in\Omega$ 滿足 $\mathbf{F}(\mathbf{a},\mathbf{b})=\mathbf{0}$。若 $\mathbf{F}$ 對 $\mathbf{y}$ 的 $m\times m$ Jacobian 矩陣 $D_{\mathbf{y}}\mathbf{F}(\mathbf{a},\mathbf{b})$ 滿足行列式非零條件：</p>
+  $$\det D_{\mathbf{y}}\mathbf{F}(\mathbf{a},\mathbf{b}) \ne 0,$$
+  <p>則存在 $\mathbf{a}$ 的開鄰域 $U\subseteq\mathbb{R}^n$、$\mathbf{b}$ 的開鄰域 $V\subseteq\mathbb{R}^m$，以及唯一的 $C^1$ 函數 $\boldsymbol{\phi}:U\to V$，使得 $\boldsymbol{\phi}(\mathbf{a})=\mathbf{b}$ 且對所有 $(\mathbf{x},\mathbf{y})\in U\times V$：</p>
+  $$\mathbf{F}(\mathbf{x},\mathbf{y}) = \mathbf{0} \iff \mathbf{y} = \boldsymbol{\phi}(\mathbf{x}).$$
+  <p>此外，隱函數 $\boldsymbol{\phi}$ 的 Jacobian 矩陣由下式給出：</p>
+  $$D\boldsymbol{\phi}(\mathbf{x}) = -\bigl(D_{\mathbf{y}}\mathbf{F}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}))\bigr)^{-1} D_{\mathbf{x}}\mathbf{F}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x})).$$
+  <p><strong>（註：存在性與 $C^1$ 唯一性證明留給高等微積分，本課不證；下方提供微分公式的完整推導。）</strong></p>
+  <details><summary>展開微分公式完整推導</summary><div>
+    <p><strong>推導（矩陣一般式）：</strong>在鄰域 $U$ 上構造複合函數 $\mathbf{H}(\mathbf{x}) = \mathbf{F}(\mathbf{x}, \boldsymbol{\phi}(\mathbf{x})) \equiv \mathbf{0}$。對等式兩邊套用定理 3（高維連鎖律），注意映射 $\mathbf{x}\mapsto(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}))$ 的 Jacobian 矩陣為分塊矩陣 $\begin{pmatrix} I_n \\ D\boldsymbol{\phi}(\mathbf{x}) \end{pmatrix}$，而 $D\mathbf{F} = \begin{pmatrix} D_{\mathbf{x}}\mathbf{F} & D_{\mathbf{y}}\mathbf{F} \end{pmatrix}$，故</p>
+    $$\mathbf{0} = D\mathbf{H}(\mathbf{x}) = \begin{pmatrix} D_{\mathbf{x}}\mathbf{F} & D_{\mathbf{y}}\mathbf{F} \end{pmatrix}\begin{pmatrix} I_n \\ D\boldsymbol{\phi}(\mathbf{x}) \end{pmatrix} = D_{\mathbf{x}}\mathbf{F} + D_{\mathbf{y}}\mathbf{F}\,D\boldsymbol{\phi}(\mathbf{x}).$$
+    <p>因為 $\det D_{\mathbf{y}}\mathbf{F}(\mathbf{a},\mathbf{b})\ne 0$ 且 $\mathbf{F}\in C^1$，在縮小後的鄰域上 $D_{\mathbf{y}}\mathbf{F}$ 皆可逆，左乘其反矩陣立得</p>
+    $$D\boldsymbol{\phi}(\mathbf{x}) = -\bigl(D_{\mathbf{y}}\mathbf{F}\bigr)^{-1} D_{\mathbf{x}}\mathbf{F}.$$
+    <p><strong>特例推導（$2\times 2$ 聯立系統 $F(x,y,u,v)=0,\ G(x,y,u,v)=0$）：</strong>假設 $\dfrac{\partial(F,G)}{\partial(u,v)}\ne 0$，將 $u=u(x,y),\,v=v(x,y)$ 代入兩式並同時對 $x$ 偏微（固定 $y$），得關於未知數 $\dfrac{\partial u}{\partial x},\,\dfrac{\partial v}{\partial x}$ 的二元一次聯立方程組：</p>
+    $$\begin{cases} F_u \dfrac{\partial u}{\partial x} + F_v \dfrac{\partial v}{\partial x} = -F_x, \\[8pt] G_u \dfrac{\partial u}{\partial x} + G_v \dfrac{\partial v}{\partial x} = -G_x. \end{cases}$$
+    <p>由<a href="../senior_grade2/lesson_12_行列式與克拉瑪公式.html">高二第 12 課〈行列式與克拉瑪公式〉</a>直接解出：</p>
+    $$\frac{\partial u}{\partial x} = -\frac{\begin{vmatrix} F_x & F_v \\ G_x & G_v \end{vmatrix}}{\begin{vmatrix} F_u & F_v \\ G_u & G_v \end{vmatrix}} = -\frac{\dfrac{\partial(F,G)}{\partial(x,v)}}{\dfrac{\partial(F,G)}{\partial(u,v)}}, \qquad \frac{\partial v}{\partial x} = -\frac{\begin{vmatrix} F_u & F_x \\ G_u & G_x \end{vmatrix}}{\begin{vmatrix} F_u & F_v \\ G_u & G_v \end{vmatrix}} = -\frac{\dfrac{\partial(F,G)}{\partial(u,x)}}{\dfrac{\partial(F,G)}{\partial(u,v)}}.$$
+    <p>對 $y$ 偏微時，將上述分子中的 $x$ 全部換成 $y$ 即可。推導完畢。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 8（聯立隱函數系統之局部可解性與偏導數）</span>
+  <p>考慮聯立方程式組</p>
+  $$F(x,y,u,v) = x u + y v - 2 = 0, \qquad G(x,y,u,v) = u^2 - v^2 - x + y = 0.$$
+  <ol>
+    <li>驗證點 $(x,y,u,v)=(1,1,1,1)$ 滿足方程組，並由隱函數定理檢驗在該點附近可將 $(u,v)$ 局部唯一解為 $(x,y)$ 的 $C^1$ 函數；</li>
+    <li>求在 $(x,y)=(1,1)$ 處之 $\dfrac{\partial u}{\partial x}$ 與 $\dfrac{\partial v}{\partial x}$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>解：</strong></p>
+    <ol>
+      <li>代入 $(1,1,1,1)$：$F(1,1,1,1) = 1\cdot 1 + 1\cdot 1 - 2 = 0$，$G(1,1,1,1) = 1^2 - 1^2 - 1 + 1 = 0$，點確實滿足方程組。又 $F,G$ 為多項式，顯然為 $C^1$ 函數。<br>
+      計算對 $(u,v)$ 的 Jacobian 行列式於 $(1,1,1,1)$：
+      $$D_{(u,v)}(F,G) = \begin{pmatrix} F_u & F_v \\ G_u & G_v \end{pmatrix} = \begin{pmatrix} x & y \\ 2u & -2v \end{pmatrix} \implies \left.D_{(u,v)}(F,G)\right|_{(1,1,1,1)} = \begin{pmatrix} 1 & 1 \\ 2 & -2 \end{pmatrix}.$$
+      其行列式為 $\dfrac{\partial(F,G)}{\partial(u,v)} = (1)(-2) - (1)(2) = -4 \ne 0$。由定理 7（隱函數定理）知在 $(1,1)$ 附近存在唯一的 $C^1$ 隱函數 $(u(x,y), v(x,y))$ 且滿足 $(u(1,1),v(1,1))=(1,1)$。</li>
+      <li>將兩式對 $x$ 偏微（固定 $y$），並直接代入 $(x,y,u,v)=(1,1,1,1)$（此法比背公式更快且不易出錯！）：
+      <ul>
+        <li>對 $xu + yv - 2 = 0$ 偏微：$u + x u_x + y v_x = 0 \implies 1 + u_x + v_x = 0 \implies u_x + v_x = -1$；</li>
+        <li>對 $u^2 - v^2 - x + y = 0$ 偏微：$2u u_x - 2v v_x - 1 = 0 \implies 2u_x - 2v_x = 1 \implies u_x - v_x = \dfrac{1}{2}$。</li>
+      </ul>
+      兩式相加得 $2u_x = -\dfrac{1}{2} \implies \dfrac{\partial u}{\partial x}(1,1) = -\dfrac{1}{4}$；相減得 $2v_x = -\dfrac{3}{2} \implies \dfrac{\partial v}{\partial x}(1,1) = -\dfrac{3}{4}$。</li>
+    </ol>
+  </div></details>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、反函數定理簡介（Inverse Function Theorem）</h2>
+
+<h3>5.1 局部可逆條件與反函數導數矩陣</h3>
+<p>在單變數微積分中，若 $C^1$ 函數 $y=f(x)$ 在 $a$ 點滿足 $f'(a)\ne 0$，則 $f$ 在 $a$ 的小鄰域內嚴格單調而具有局部反函數 $f^{-1}$，且 $(f^{-1})'(f(a)) = \dfrac{1}{f'(a)}$。推廣到高維映射 $\mathbf{y}=\mathbf{F}(\mathbf{x})$（輸入與輸出維度相同，皆為 $\mathbb{R}^n$），「導數非零」就自然推廣成「<strong>Jacobian 矩陣可逆，即 $\det D\mathbf{F}(\mathbf{a})\ne 0$</strong>」。事實上，令 $\mathbf{G}(\mathbf{y},\mathbf{x})=\mathbf{F}(\mathbf{x})-\mathbf{y}=\mathbf{0}$，反函數定理可視為隱函數定理的特例（反之亦然，兩者在高等微積分中等價）。</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 8（反函數定理 Inverse Function Theorem）</span>
+  <p>設 $U\subseteq\mathbb{R}^n$ 為開集，$\mathbf{F}:U\to\mathbb{R}^n$ 為 $C^1$ 映射。若在點 $\mathbf{a}\in U$ 處 Jacobian 行列式非零：</p>
+  $$\det D\mathbf{F}(\mathbf{a}) \ne 0,$$
+  <p>則存在 $\mathbf{a}$ 的開鄰域 $V\subseteq U$ 與 $\mathbf{b}=\mathbf{F}(\mathbf{a})$ 的開鄰域 $W\subseteq\mathbb{R}^n$，使得限制映射 $\mathbf{F}:V\to W$ 為一對一且映成（雙射），其反函數 $\mathbf{F}^{-1}:W\to V$ 亦為 $C^1$ 映射，且對所有 $\mathbf{y}=\mathbf{F}(\mathbf{x})\in W$ 滿足</p>
+  $$D(\mathbf{F}^{-1})(\mathbf{y}) = \bigl(D\mathbf{F}(\mathbf{x})\bigr)^{-1}.$$
+  <p><strong>（註：存在性與開映射證明留給高等微積分，本課不證；下方給出反函數導數矩陣公式的完整推導。）</strong></p>
+  <details><summary>展開反函數導數矩陣公式推導</summary><div>
+    <p><strong>推導：</strong>在開鄰域 $V$ 上，恆有複合關係 $(\mathbf{F}^{-1}\circ\mathbf{F})(\mathbf{x}) = \mathbf{x} = \mathrm{id}_V(\mathbf{x})$。已知 $\mathbf{F}$ 在 $\mathbf{x}\in V$ 可微且 $\mathbf{F}^{-1}$ 在 $\mathbf{y}=\mathbf{F}(\mathbf{x})\in W$ 可微，對等式兩邊套用定理 3（高維連鎖律）：</p>
+    $$D(\mathbf{F}^{-1})(\mathbf{y})\,D\mathbf{F}(\mathbf{x}) = D(\mathrm{id}_V)(\mathbf{x}) = I_n,$$
+    <p>其中 $I_n$ 為 $n\times n$ 單位矩陣。因 $D\mathbf{F}(\mathbf{x})$ 為可逆方陣，兩邊右乘 $\bigl(D\mathbf{F}(\mathbf{x})\bigr)^{-1}$ 即得</p>
+    $$D(\mathbf{F}^{-1})(\mathbf{y}) = \bigl(D\mathbf{F}(\mathbf{x})\bigr)^{-1}. \quad \blacksquare$$
+  </div></details>
+</div>
+
+<h3>5.2 局部可逆不等於全域可逆：極坐標變換實例</h3>
+<p>反函數定理有一個極為關鍵的幾何警示：它保證的是<strong>「在 $\mathbf{a}$ 的某個小鄰域 $V$ 內局部可逆」</strong>，而<strong>不保證</strong>映射在整個定義域上全域一對一！極坐標變換正是最具啟發性的例子。</p>
+
+<figure>
+  <svg viewBox="0 0 500 285" width="500" height="285" style="max-width:500px;width:100%;height:auto;" role="img" aria-label="反函數定理局部可逆不等於全域可逆示意圖：左方 (r,θ) 半平面上兩個相隔 2π 的小矩形鄰域 V1 與 V2，經極坐標變換 F 各自雙射映至右方 (x,y) 平面上同一個曲線扇形鄰域 W">
+    <defs>
+      <marker id="arr-ax6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+      </marker>
+      <marker id="arr-map" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+      </marker>
+    </defs>
+
+    <!-- Left panel: (r, theta) plane -->
+    <rect x="12" y="14" width="204" height="232" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="114" y="34" font-size="14" fill="#1e3a8a" font-weight="bold" text-anchor="middle">(r, θ) 半平面（r &gt; 0）</text>
+
+    <!-- Axes in left panel: origin at (48, 220) -->
+    <line x1="36" y1="220" x2="198" y2="220" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-ax6)"/>
+    <line x1="48" y1="232" x2="48" y2="58" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-ax6)"/>
+    <text x="204" y="224" font-size="13" fill="#475569" font-style="italic">r</text>
+    <text x="48" y="53" font-size="13" fill="#475569" font-style="italic" text-anchor="middle">θ</text>
+    <text x="54" y="138" font-size="12" fill="#dc2626" font-weight="bold" paint-order="stroke" stroke="#f8fafc" stroke-width="3">r = 0</text>
+    <text x="54" y="153" font-size="12" fill="#b91c1c" paint-order="stroke" stroke="#f8fafc" stroke-width="3">det = 0</text>
+
+    <!-- Neighborhood V1 around (2, pi/6) -->
+    <rect x="116" y="164" width="44" height="32" fill="#dcfce7" fill-opacity="0.75" stroke="#16a34a" stroke-width="1.8"/>
+    <circle cx="138" cy="180" r="3.8" fill="#15803d"/>
+    <text x="138" y="210" font-size="13" fill="#15803d" font-weight="bold" text-anchor="middle">V₁ (r, θ)</text>
+
+    <!-- Neighborhood V2 around (2, pi/6 + 2pi) -->
+    <rect x="116" y="68" width="44" height="32" fill="#fef3c7" fill-opacity="0.8" stroke="#d97706" stroke-width="1.8"/>
+    <circle cx="138" cy="84" r="3.8" fill="#b45309"/>
+    <text x="138" y="62" font-size="13" fill="#b45309" font-weight="bold" text-anchor="middle">V₂ (r, θ+2π)</text>
+
+    <!-- Vertical 2pi gap arrow -->
+    <line x1="176" y1="180" x2="176" y2="86" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3 2"/>
+    <text x="190" y="136" font-size="12" fill="#475569" text-anchor="middle">+2π</text>
+
+    <!-- Center mapping arrows -->
+    <path d="M 164,174 Q 246,162 322,126" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-map)"/>
+    <path d="M 164,86 Q 246,84 322,114" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-map)"/>
+    <text x="250" y="106" font-size="14" fill="#1d4ed8" font-weight="bold" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">F(r, θ)</text>
+    <text x="250" y="124" font-size="12" fill="#334155" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4">局部雙射</text>
+
+    <!-- Right panel: (x, y) plane -->
+    <rect x="284" y="14" width="204" height="232" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="386" y="34" font-size="14" fill="#1e3a8a" font-weight="bold" text-anchor="middle">(x, y) 平面</text>
+
+    <!-- Axes in right panel: origin at (332, 188) -->
+    <line x1="296" y1="188" x2="472" y2="188" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-ax6)"/>
+    <line x1="332" y1="234" x2="332" y2="50" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-ax6)"/>
+    <text x="478" y="192" font-size="13" fill="#475569" font-style="italic">x</text>
+    <text x="332" y="45" font-size="13" fill="#475569" font-style="italic" text-anchor="middle">y</text>
+
+    <!-- Origin singularity dot -->
+    <circle cx="332" cy="188" r="4.2" fill="#dc2626"/>
+    <text x="314" y="206" font-size="12" fill="#b91c1c" font-weight="bold">(0, 0)</text>
+
+    <!-- Curved sector neighborhood W around (sqrt(3), 1) in first quadrant -->
+    <path d="M 382,168 A 54 54 0 0 0 364,144 L 404,116 A 98 98 0 0 1 428,154 Z" fill="#dbeafe" fill-opacity="0.75" stroke="#2563eb" stroke-width="2"/>
+    <!-- Radial ray -->
+    <line x1="332" y1="188" x2="396" y2="145" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <circle cx="396" cy="145" r="4" fill="#1d4ed8" stroke="#fff" stroke-width="1.2"/>
+    <text x="412" y="96" font-size="13" fill="#1e40af" font-weight="bold" text-anchor="middle" paint-order="stroke" stroke="#f8fafc" stroke-width="4">共同像鄰域 W</text>
+    <text x="432" y="170" font-size="12" fill="#334155" paint-order="stroke" stroke="#f8fafc" stroke-width="4">(√3, 1)</text>
+
+    <text x="250" y="272" font-size="13" fill="#334155" text-anchor="middle">V₁ 與 V₂ 各自局部雙射至 W，但整塊 r &gt; 0 半平面並非全域一對一</text>
+  </svg>
+  <figcaption>圖 6：極坐標變換 $\mathbf{F}(r,\theta)=(r\cos\theta,r\sin\theta)$ 揭示反函數定理的「局部性」——每個 $r\gt 0$ 點的鄰域皆局部可逆，但週期性使 $V_1$ 與 $V_2$ 重疊映至同一區域 $W$。</figcaption>
+</figure>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 9（極坐標變換的局部可逆性與反函數 Jacobian）</span>
+  <p>考慮極坐標變換 $\mathbf{F}(r,\theta) = (r\cos\theta,\, r\sin\theta)$（將 $(r,\theta)$ 映至直角坐標 $(x,y)$）。</p>
+  <ol>
+    <li>計算 $D\mathbf{F}(r,\theta)$ 與 $\det D\mathbf{F}(r,\theta)$，指出哪些點滿足反函數定理的局部可逆條件；</li>
+    <li>在點 $(r_0,\theta_0)=\left(2,\dfrac{\pi}{6}\right)$（對應 $(x_0,y_0)=(\sqrt{3},1)$）處，利用定理 8 求出局部反函數 $\mathbf{F}^{-1}(x,y)=(r(x,y),\theta(x,y))$ 的 Jacobian 矩陣 $D(\mathbf{F}^{-1})(\sqrt{3},1)$，並寫出四個偏導數 $\dfrac{\partial r}{\partial x},\,\dfrac{\partial r}{\partial y},\,\dfrac{\partial\theta}{\partial x},\,\dfrac{\partial\theta}{\partial y}$ 之值；</li>
+    <li>說明為何 $\mathbf{F}$ 在開半平面 $\{(r,\theta)\mid r\gt 0\}$ 上處處局部可逆，卻不是全域一對一。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>解：</strong></p>
+    <ol>
+      <li>計算 Jacobian 矩陣與行列式：
+      $$D\mathbf{F}(r,\theta) = \begin{pmatrix} \dfrac{\partial x}{\partial r} & \dfrac{\partial x}{\partial \theta} \\[6pt] \dfrac{\partial y}{\partial r} & \dfrac{\partial y}{\partial \theta} \end{pmatrix} = \begin{pmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta \end{pmatrix},$$
+      $$\det D\mathbf{F}(r,\theta) = r\cos^2\theta + r\sin^2\theta = r.$$
+      因此，在所有滿足 $r\ne 0$（特別是所有 $r\gt 0$）的點處 $\det D\mathbf{F}\ne 0$，由定理 8 知 $\mathbf{F}$ 在這些點皆<strong>局部可逆</strong>；而在極點 $r=0$ 處 $\det D\mathbf{F}=0$，反函數定理不適用（事實上所有 $(0,\theta)$ 都被壓扁成單一原點 $(0,0)$，確實不可逆）。</li>
+      <li>代入 $(r_0,\theta_0)=\left(2,\dfrac{\pi}{6}\right)$：
+      $$D\mathbf{F}\!\left(2,\frac{\pi}{6}\right) = \begin{pmatrix} \frac{\sqrt{3}}{2} & -1 \\ \frac{1}{2} & \sqrt{3} \end{pmatrix}, \qquad \det D\mathbf{F}\!\left(2,\frac{\pi}{6}\right) = 2.$$
+      由定理 8 與二階反矩陣公式得
+      $$D(\mathbf{F}^{-1})(\sqrt{3},1) = \left(D\mathbf{F}\!\left(2,\frac{\pi}{6}\right)\right)^{-1} = \frac{1}{2}\begin{pmatrix} \sqrt{3} & 1 \\ -\frac{1}{2} & \frac{\sqrt{3}}{2} \end{pmatrix} = \begin{pmatrix} \dfrac{\sqrt{3}}{2} & \dfrac{1}{2} \\[8pt] -\dfrac{1}{4} & \dfrac{\sqrt{3}}{4} \end{pmatrix}.$$
+      對照各分量偏導數，即得在 $(\sqrt{3},1)$ 處：
+      $$\frac{\partial r}{\partial x} = \frac{\sqrt{3}}{2},\qquad \frac{\partial r}{\partial y} = \frac{1}{2},\qquad \frac{\partial\theta}{\partial x} = -\frac{1}{4},\qquad \frac{\partial\theta}{\partial y} = \frac{\sqrt{3}}{4}.$$
+      （我們也可由 $r=\sqrt{x^2+y^2}$ 得 $\frac{\partial r}{\partial x}=\frac{x}{r}=\frac{\sqrt{3}}{2}$ 交叉驗算，完全吻合！）</li>
+      <li>雖然在開半平面 $H=\{(r,\theta)\mid r\gt 0\}$ 的每一點上都有 $\det D\mathbf{F}=r\gt 0$（處處局部可逆），但因為三角函數具 $2\pi$ 週期性，對任意 $r\gt 0$ 皆有 $\mathbf{F}(r,\theta+2\pi)=\mathbf{F}(r,\theta)$，不同點映至同一點，故 $\mathbf{F}$ 在整個 $H$ 上<strong>並非全域一對一</strong>。只有把 $\theta$ 限制在長度不超過 $2\pi$ 的開區間（例如 $(-\pi,\pi)$）內，才能得到全域可逆的單值反函數。</li>
+    </ol>
+  </div></details>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、常見錯誤與解題策略</h2>
+
+<div class="box warn">
+  <span class="label">⚠️ 四大常見錯誤辨析</span>
+  <ol>
+    <li><strong>忘記將方向向量單位化</strong>：<br>
+    <em>錯誤做法</em>：題目要求沿 $\mathbf{v}=(3,-4)$ 方向的方向導數，卻直接算 $\nabla f\cdot (3,-4)$。<br>
+    <em>正確策略</em>：方向導數定義要求 $\|\mathbf{u}\|=1$，務必先除以長度 $\|\mathbf{v}\|=\sqrt{3^2+(-4)^2}=5$，計算 $\nabla f\cdot\dfrac{\mathbf{v}}{\|\mathbf{v}\|}$。只有當題目已明確給出「單位向量」時才不需再除。</li>
+    <li><strong>混淆偏導數中「固定哪個變數」</strong>：<br>
+    <em>錯誤做法</em>：設 $w = x^2 + y^2 + z^2$ 且變數受關係式 $z = x + y$ 約束，以為「$\dfrac{\partial w}{\partial x}$」只有一個意思。<br>
+    <em>正確策略</em>：三個變數受一條約束後只剩兩個獨立變數，必須標明固定誰！
+    <ul>
+      <li>固定 $y$（將 $z=x+y$ 消去）：$w = x^2 + y^2 + (x+y)^2 \implies \left(\dfrac{\partial w}{\partial x}\right)_y = 2x + 2(x+y) = 4x+2y$，在 $(1,2,3)$ 為 $8$；</li>
+      <li>固定 $z$（將 $y=z-x$ 消去）：$w = x^2 + (z-x)^2 + z^2 \implies \left(\dfrac{\partial w}{\partial x}\right)_z = 2x - 2(z-x) = 4x-2z$，在 $(1,2,3)$ 為 $-2$。</li>
+    </ul>
+    兩者數值截然不同！遇到帶約束的偏微分問題，先問清楚「哪些是獨立變數、誰被固定」。</li>
+    <li><strong>隱函數微分遺漏負號，或未檢查 $F_y\ne 0$／Jacobian 非零條件</strong>：<br>
+    <em>錯誤做法</em>：把 $\dfrac{dy}{dx}=-\dfrac{F_x}{F_y}$ 漏寫負號記成 $+\dfrac{F_x}{F_y}$，或沒檢查分母是否為零就直接套公式。<br>
+    <em>正確策略</em>：與其死背公式，不如養成「先驗證條件 $F_y\ne 0$（或 $\det D_{\mathbf{y}}\mathbf{F}\ne 0$），再對原方程直接微分移項」的習慣，負號自然從移項中產生，絕不會記反。</li>
+    <li><strong>二階連鎖律漏掉乘積律或忘記內層偏導數仍為複合函數</strong>：<br>
+    <em>錯誤做法</em>：對 $u_\theta = -r\sin\theta\,u_x + r\cos\theta\,u_y$ 再對 $\theta$ 偏微時，把 $u_x, u_y$ 當常數、或把 $-r\sin\theta$ 當常數。<br>
+    <em>正確策略</em>：每一項都是「外層係數 $\times$ 內層偏導數」的乘積，兩者皆依賴 $\theta$，必須完整套用乘積律；而且對 $u_x, u_y$ 偏微時要重新畫出 $u_x\to (x,y)\to (r,\theta)$ 的樹狀圖！</li>
+  </ol>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、多變數微分工具決策速查表</h2>
+<table>
+  <tr><th>遇到什麼題型／目標？</th><th>首選工具與公式</th><th>必須檢查的前提／注意事項</th></tr>
+  <tr><td>沿曲線 $\mathbf{r}(t)$ 的瞬時變化率 $\dfrac{df}{dt}$</td><td>定理 1：$\dfrac{df}{dt} = \nabla f(\mathbf{r}(t))\cdot\mathbf{r}'(t)$</td><td>$f$ 在 $\mathbf{r}(t_0)$ 可微、$\mathbf{r}$ 在 $t_0$ 可微</td></tr>
+  <tr><td>多層變數替換的一階偏導數</td><td>定理 2：畫依賴樹狀圖，沿路徑相乘再加總</td><td>寫清楚誰是中間變數、誰是底層獨立變數</td></tr>
+  <tr><td>二階偏導數坐標變換（如極坐標 $\Delta u$）</td><td>逐階套用連鎖律 $+$ 乘積律 $+$ Clairaut 定理</td><td>一階偏導數 $u_x, u_y$ 仍為 $(x,y)$ 的複合函數</td></tr>
+  <tr><td>向量值複合映射導數 $D(\mathbf{g}\circ\mathbf{f})(\mathbf{a})$</td><td>定理 3：$D\mathbf{g}(\mathbf{f}(\mathbf{a}))\,D\mathbf{f}(\mathbf{a})$</td><td>外層 $D\mathbf{g}$ 必代入中間點 $\mathbf{b}=\mathbf{f}(\mathbf{a})$</td></tr>
+  <tr><td>求沿指定方向 $\mathbf{v}$ 的方向導數</td><td>定理 4：$D_{\mathbf{u}}f(\mathbf{a}) = \nabla f(\mathbf{a})\cdot\dfrac{\mathbf{v}}{\|\mathbf{v}\|}$</td><td>先確認可微性（不可微須回定義 2 算極限）；務必單位化</td></tr>
+  <tr><td>最陡上升／下降方向與最大變化率</td><td>定理 5：方向 $\pm\dfrac{\nabla f}{\|\nabla f\|}$，極值 $\pm\|\nabla f\|$</td><td>須確認 $\nabla f(\mathbf{a})\ne\mathbf{0}$</td></tr>
+  <tr><td>隱式曲面切平面、法線與交線切線</td><td>定理 6：法向量 $\nabla F(\mathbf{a})$；交線切向量 $\nabla F_1\times\nabla F_2$</td><td>確認點在曲面上且 $\nabla F(\mathbf{a})\ne\mathbf{0}$</td></tr>
+  <tr><td>隱式方程或聯立系統求偏導數</td><td>定理 7：檢驗 $F_z\ne 0$ 或 $\det D_{\mathbf{y}}\mathbf{F}\ne 0$ 後微分求解</td><td>注意移項負號，並標明固定哪個自變數</td></tr>
+  <tr><td>坐標變換局部可逆性與反函數導數</td><td>定理 8：檢驗 $\det D\mathbf{F}(\mathbf{a})\ne 0$，$D(\mathbf{F}^{-1})=(D\mathbf{F})^{-1}$</td><td>處處局部可逆不等於全域一對一</td></tr>
+</table>
+
+<!-- ===================== 八 ===================== -->
+<h2>八、隨堂練習</h2>
+<p>請先獨立作答以下 8 題，再展開完整解答核對步驟與數值：</p>
+
+<ol class="practice">
+  <li>設 $w = x^2 y - z^2$，其中 $x = e^t$，$y = t^2 + 1$，$z = \sin t$。利用多變數連鎖律求 $\left.\dfrac{dw}{dt}\right|_{t=0}$。<div class="answer-space"></div></li>
+  <li>設 $z = e^{xy}$，其中 $x = s + 2t$，$y = s - t$。求在 $(s,t)=(1,0)$ 處之 $\dfrac{\partial z}{\partial s}$ 與 $\dfrac{\partial z}{\partial t}$。<div class="answer-space"></div></li>
+  <li>設 $\mathbf{f}(s,t) = (s+t,\, st)$ 且 $\mathbf{g}(x,y) = (x^2,\, y-x,\, xy)$。利用 Jacobian 矩陣乘法求 $D(\mathbf{g}\circ\mathbf{f})(1,2)$。<div class="answer-space"></div></li>
+  <li>設 $f(x,y) = x^3 - 3xy + 2y^2$，求 $f$ 在點 $(2,1)$ 處沿向量 $\mathbf{v}=(3,-4)$ 方向的方向導數。<div class="answer-space"></div></li>
+  <li>設空間純量場 $f(x,y,z) = \ln(x^2 + y^2 + z^2)$，求在點 $P(1,-2,2)$ 處函數值增加最快的單位方向向量，以及該處的最大方向導數值。<div class="answer-space"></div></li>
+  <li>求曲面 $x^2 y + y^2 z + z^2 x = 3$ 在點 $(1,1,1)$ 處的切平面方程式與法線參數方程式。<div class="answer-space"></div></li>
+  <li>設方程式 $x^3 + y^3 + z^3 - 3xyz = 2$ 在點 $(1,0,1)$ 附近決定隱函數 $z = z(x,y)$。驗證隱函數定理條件成立，並求 $\dfrac{\partial z}{\partial x}(1,0)$ 與 $\dfrac{\partial z}{\partial y}(1,0)$。<div class="answer-space"></div></li>
+  <li>考慮映射 $\mathbf{F}(u,v) = (u^2 - v^2,\, 2uv)$。驗證 $\mathbf{F}$ 在點 $(u,v)=(2,1)$ 處局部可逆，並利用反函數定理求 $D(\mathbf{F}^{-1})(3,4)$。<div class="answer-space"></div></li>
+</ol>
+
+<details><summary>看隨堂練習完整解答</summary><div>
+  <ol>
+    <li>在 $t=0$ 時，$(x,y,z)=(1,1,0)$，速度 $(x'(0),y'(0),z'(0)) = (e^0, 2\cdot 0, \cos 0) = (1,0,1)$。外層梯度 $\nabla w = (2xy,\, x^2,\, -2z)$ 於 $(1,1,0)$ 得 $(2,1,0)$。由定理 1：
+    $$\left.\frac{dw}{dt}\right|_{t=0} = (2,1,0)\cdot(1,0,1) = 2.$$</li>
+    <li>在 $(s,t)=(1,0)$ 時，$x=1,\,y=1$。外層偏導數 $z_x = y e^{xy} = e$，$z_y = x e^{xy} = e$。內層偏導數 $x_s=1,\,y_s=1$，$x_t=2,\,y_t=-1$。由定理 2：
+    $$\left.\frac{\partial z}{\partial s}\right|_{(1,0)} = e\cdot 1 + e\cdot 1 = 2e, \qquad \left.\frac{\partial z}{\partial t}\right|_{(1,0)} = e\cdot 2 + e\cdot(-1) = e.$$</li>
+    <li>先求中間點 $\mathbf{f}(1,2) = (3,2)$。計算兩矩陣：
+    $$D\mathbf{f}(1,2) = \begin{pmatrix} 1 & 1 \\ 2 & 1 \end{pmatrix}, \qquad D\mathbf{g}(3,2) = \begin{pmatrix} 2x & 0 \\ -1 & 1 \\ y & x \end{pmatrix}_{(3,2)} = \begin{pmatrix} 6 & 0 \\ -1 & 1 \\ 2 & 3 \end{pmatrix}.$$
+    由定理 3 相乘得
+    $$D(\mathbf{g}\circ\mathbf{f})(1,2) = \begin{pmatrix} 6 & 0 \\ -1 & 1 \\ 2 & 3 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 2 & 1 \end{pmatrix} = \begin{pmatrix} 6 & 6 \\ 1 & 0 \\ 8 & 5 \end{pmatrix}.$$</li>
+    <li>將 $\mathbf{v}=(3,-4)$ 單位化得 $\mathbf{u} = \left(\dfrac{3}{5}, -\dfrac{4}{5}\right)$。計算梯度 $\nabla f(x,y) = (3x^2 - 3y,\, -3x + 4y)$，代入 $(2,1)$ 得 $\nabla f(2,1) = (9, -2)$。由定理 4：
+    $$D_{\mathbf{u}}f(2,1) = (9,-2)\cdot\left(\frac{3}{5},-\frac{4}{5}\right) = \frac{27 + 8}{5} = 7.$$</li>
+    <li>計算梯度：$\nabla f(x,y,z) = \dfrac{2}{x^2+y^2+z^2}(x,y,z)$。代入 $P(1,-2,2)$（注意 $1^2+(-2)^2+2^2=9$）得 $\nabla f(1,-2,2) = \left(\dfrac{2}{9}, -\dfrac{4}{9}, \dfrac{4}{9}\right)$。其長度為
+    $$\|\nabla f(1,-2,2)\| = \frac{2}{9}\sqrt{1^2+(-2)^2+2^2} = \frac{2}{9}\cdot 3 = \frac{2}{3}.$$
+    由定理 5，最大方向導數值為 $\dfrac{2}{3}$，最陡上升單位方向為 $\mathbf{u} = \dfrac{\nabla f}{\|\nabla f\|} = \left(\dfrac{1}{3},\, -\dfrac{2}{3},\, \dfrac{2}{3}\right)$。</li>
+    <li>令 $F(x,y,z) = x^2 y + y^2 z + z^2 x$，則 $\nabla F = (2xy+z^2,\, x^2+2yz,\, y^2+2zx)$，代入 $(1,1,1)$ 得法向量 $\nabla F(1,1,1) = (3,3,3) \parallel (1,1,1)$。故<strong>切平面方程式</strong>為 $3(x-1)+3(y-1)+3(z-1)=0 \iff x+y+z=3$；<strong>法線參數方程式</strong>為 $x=1+t,\, y=1+t,\, z=1+t$（$t\in\mathbb{R}$）。</li>
+    <li>令 $F(x,y,z) = x^3 + y^3 + z^3 - 3xyz - 2$。驗證 $F(1,0,1) = 1 + 0 + 1 - 0 - 2 = 0$，且偏導數為 $F_x = 3x^2 - 3yz$、$F_y = 3y^2 - 3xz$、$F_z = 3z^2 - 3xy$。於 $(1,0,1)$ 處得 $F_x=3$、$F_y=-3$、$F_z=3\ne 0$，滿足定理 7 條件。故
+    $$\frac{\partial z}{\partial x}(1,0) = -\frac{F_x}{F_z} = -\frac{3}{3} = -1, \qquad \frac{\partial z}{\partial y}(1,0) = -\frac{F_y}{F_z} = -\frac{-3}{3} = 1.$$</li>
+    <li>$\mathbf{F}(2,1) = (4-1, 4) = (3,4)$。計算 Jacobian 矩陣：
+    $$D\mathbf{F}(u,v) = \begin{pmatrix} 2u & -2v \\ 2v & 2u \end{pmatrix} \implies D\mathbf{F}(2,1) = \begin{pmatrix} 4 & -2 \\ 2 & 4 \end{pmatrix},$$
+    行列式 $\det D\mathbf{F}(2,1) = 16 - (-4) = 20 \ne 0$，由定理 8 知在 $(2,1)$ 附近局部可逆，且
+    $$D(\mathbf{F}^{-1})(3,4) = \bigl(D\mathbf{F}(2,1)\bigr)^{-1} = \frac{1}{20}\begin{pmatrix} 4 & 2 \\ -2 & 4 \end{pmatrix} = \begin{pmatrix} \dfrac{1}{5} & \dfrac{1}{10} \\[8pt] -\dfrac{1}{10} & \dfrac{1}{5} \end{pmatrix}.$$</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 九 ===================== -->
+<h2>九、課後習題</h2>
+<p>第 1–7 題為綜合計算與應用題，第 8–10 題為進階理論證明題：</p>
+
+<ol class="practice">
+  <li><strong>一維波動方程式的特徵坐標化簡</strong>：設 $u(x,t)$ 為 $C^2$ 函數，$c\gt 0$ 為波速常數，引進特徵變數 $\xi = x - ct$ 與 $\eta = x + ct$。利用二階連鎖律證明一維波動方程式 $u_{tt} = c^2 u_{xx}$ 等價於 $u_{\xi\eta} = 0$。</li>
+  <li><strong>固定變數下標辨析</strong>：設 $w = x^2 + y^2 + z^2$，且變數 $(x,y,z)$ 受曲面約束 $z = x^2 - y$。分別計算在點 $(x,y,z)=(1,0,1)$ 處之 $\left(\dfrac{\partial w}{\partial x}\right)_y$ 與 $\left(\dfrac{\partial w}{\partial x}\right)_z$。</li>
+  <li><strong>由方向導數反求梯度</strong>：已知二變數函數 $f(x,y)$ 在點 $P(1,2)$ 可微，且沿向量 $\mathbf{v}_1=(3,4)$ 方向的方向導數為 $2$，沿向量 $\mathbf{v}_2=(4,-3)$ 方向的方向導數為 $1$。求梯度 $\nabla f(1,2)$，以及 $f$ 在 $P(1,2)$ 處沿向量 $\mathbf{v}_3=(1,1)$ 方向的方向導數。</li>
+  <li><strong>正交曲線族</strong>：利用梯度向量證明平面上的兩族等高線 $x^2 - y^2 = c_1$ 與 $xy = c_2$ 在任意非原點交點 $(x_0,y_0)\ne(0,0)$ 處皆互相正交（切線互相垂直）。</li>
+  <li><strong>兩曲面交線之切線</strong>：求拋物面 $z = x^2 + y^2$ 與平面 $x + 2y + z = 5$ 之交線在點 $(1,1,2)$ 處的切線參數方程式。</li>
+  <li><strong>聯立隱函數系統</strong>：設方程組 $x^2 + y^2 + u^2 - v^2 = 5$ 與 $xu - yv = 1$ 通過點 $(x,y,u,v)=(1,1,2,1)$。驗證在 $(1,1)$ 附近可將 $(u,v)$ 局部唯一解為 $(x,y)$ 的 $C^1$ 函數，並求在 $(1,1)$ 處之四個偏導數 $\dfrac{\partial u}{\partial x},\,\dfrac{\partial v}{\partial x},\,\dfrac{\partial u}{\partial y},\,\dfrac{\partial v}{\partial y}$。</li>
+  <li><strong>拋物坐標變換與反函數定理</strong>：考慮變換 $\mathbf{F}(u,v) = \left(\dfrac{u^2 - v^2}{2},\, uv\right)$。求 $\det D\mathbf{F}(u,v)$、指出反函數定理適用的點集合，並計算在點 $(u,v)=(1,2)$ 對應像點 $\left(-\dfrac{3}{2},\, 2\right)$ 處的反函數 Jacobian 矩陣 $D(\mathbf{F}^{-1})\!\left(-\dfrac{3}{2}, 2\right)$。</li>
+  <li><strong>【進階證明】Euler 齊次函數定理</strong>：設 $f:\mathbb{R}^n\to\mathbb{R}$ 處處可微，且為 $k$ 次齊次函數，即對所有 $t\gt 0$ 與所有 $\mathbf{x}\in\mathbb{R}^n$ 恆有 $f(t\mathbf{x}) = t^k f(\mathbf{x})$。利用多變數連鎖律證明
+  $$\mathbf{x}\cdot\nabla f(\mathbf{x}) = \sum_{i=1}^n x_i\frac{\partial f}{\partial x_i}(\mathbf{x}) = k\,f(\mathbf{x}).$$</li>
+  <li><strong>【進階證明】三元隱函數循環乘積恆等式</strong>：設 $C^1$ 函數 $F(x,y,z)=0$ 在點 $(x_0,y_0,z_0)$ 處滿足 $F_x, F_y, F_z$ 皆非零，由隱函數定理局部定義了三個 $C^1$ 函數 $x=x(y,z)$、$y=y(z,x)$、$z=z(x,y)$。證明在點 $(x_0,y_0,z_0)$ 處恆成立
+  $$\left(\frac{\partial x}{\partial y}\right)_z \left(\frac{\partial y}{\partial z}\right)_x \left(\frac{\partial z}{\partial x}\right)_y = -1.$$</li>
+  <li><strong>【進階證明】連續且所有方向導數皆存在，仍未必可微</strong>：考慮二變數函數
+  $$g(x,y) = \begin{cases} \dfrac{x^3}{x^2 + y^2}, & (x,y)\ne (0,0), \\[8pt] 0, & (x,y)=(0,0). \end{cases}$$
+  證明：(a) $g$ 在 $(0,0)$ 處連續；(b) 對每一個單位向量 $\mathbf{u}=(a,b)$，方向導數 $D_{\mathbf{u}}g(0,0)$ 皆存在且等於 $a^3$；(c) 儘管如此，$g$ 在 $(0,0)$ 處仍<strong>不可微</strong>！</li>
+</ol>
+
+<details><summary>看課後習題完整解答</summary><div>
+  <ol>
+    <li>由定理 2 得一階偏導數（注意 $\xi_x=1,\,\eta_x=1$ 與 $\xi_t=-c,\,\eta_t=c$）：
+    $$u_x = u_\xi + u_\eta, \qquad u_t = -c u_\xi + c u_\eta.$$
+    再分別對 $x$ 與 $t$ 偏微（因 $u\in C^2$ 有 $u_{\xi\eta}=u_{\eta\xi}$）：
+    $$u_{xx} = (u_{\xi\xi} + u_{\xi\eta}) + (u_{\eta\xi} + u_{\eta\eta}) = u_{\xi\xi} + 2u_{\xi\eta} + u_{\eta\eta},$$
+    $$u_{tt} = -c(-c u_{\xi\xi} + c u_{\xi\eta}) + c(-c u_{\eta\xi} + c u_{\eta\eta}) = c^2(u_{\xi\xi} - 2u_{\xi\eta} + u_{\eta\eta}).$$
+    因此 $u_{tt} - c^2 u_{xx} = -4c^2 u_{\xi\eta}$。因 $c\gt 0$，故 $u_{tt}=c^2 u_{xx} \iff u_{\xi\eta}=0$。$\blacksquare$</li>
+    <li><strong>(1) 固定 $y$</strong>：代入 $z = x^2 - y$ 得 $w = x^2 + y^2 + (x^2 - y)^2$，對 $x$ 偏微得
+    $$\left(\frac{\partial w}{\partial x}\right)_y = 2x + 2(x^2-y)(2x) = 2x + 4x(x^2-y).$$
+    代入 $(x,y)=(1,0)$ 得 $2 + 4(1) = 6$。<br>
+    <strong>(2) 固定 $z$</strong>：由約束解出 $y = x^2 - z$，代入得 $w = x^2 + (x^2 - z)^2 + z^2$，對 $x$ 偏微得
+    $$\left(\frac{\partial w}{\partial x}\right)_z = 2x + 2(x^2-z)(2x) = 2x + 4x(x^2-z).$$
+    代入 $(x,z)=(1,1)$ 得 $2 + 4(0) = 2$。</li>
+    <li>設 $\nabla f(1,2)=(a,b)$。先將兩個方向向量單位化：$\mathbf{u}_1=\left(\frac{3}{5},\frac{4}{5}\right)$、$\mathbf{u}_2=\left(\frac{4}{5},-\frac{3}{5}\right)$。由定理 4 列聯立方程組：
+    $$\begin{cases} \dfrac{3}{5}a + \dfrac{4}{5}b = 2 \iff 3a + 4b = 10, \\[6pt] \dfrac{4}{5}a - \dfrac{3}{5}b = 1 \iff 4a - 3b = 5. \end{cases}$$
+    解得 $a = 2,\, b = 1$，故 $\nabla f(1,2) = (2,1)$。沿 $\mathbf{v}_3=(1,1)$ 的單位向量為 $\mathbf{u}_3 = \left(\dfrac{1}{\sqrt{2}}, \dfrac{1}{\sqrt{2}}\right)$，所求方向導數為
+    $$D_{\mathbf{u}_3}f(1,2) = (2,1)\cdot\left(\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}\right) = \frac{3}{\sqrt{2}} = \frac{3\sqrt{2}}{2}.$$</li>
+    <li>令 $F(x,y) = x^2 - y^2$ 與 $G(x,y) = xy$。在任意非原點交點 $(x_0,y_0)\ne (0,0)$ 處，兩梯度向量分別為
+    $$\nabla F(x_0,y_0) = (2x_0,\, -2y_0) \ne \mathbf{0}, \qquad \nabla G(x_0,y_0) = (y_0,\, x_0) \ne \mathbf{0}.$$
+    計算兩者內積：
+    $$\nabla F(x_0,y_0)\cdot\nabla G(x_0,y_0) = (2x_0)(y_0) + (-2y_0)(x_0) = 0.$$
+    由定理 6（二維等高線版本），$\nabla F$ 與 $\nabla G$ 分別垂直於兩條等高線在 $(x_0,y_0)$ 的切線；既知兩法向量互相垂直，兩條切線亦必互相垂直。$\blacksquare$</li>
+    <li>先驗證 $(1,1,2)$ 同時滿足兩曲面（$1^2+1^2=2$ 且 $1+2(1)+2=5$）。將兩曲面寫為等位面 $F_1(x,y,z)=x^2+y^2-z=0$ 與 $F_2(x,y,z)=x+2y+z-5=0$。在 $(1,1,2)$ 處法向量分別為 $\mathbf{n}_1 = \nabla F_1(1,1,2) = (2,2,-1)$ 與 $\mathbf{n}_2 = \nabla F_2(1,1,2) = (1,2,1)$。交線切向量平行於外積：
+    $$\mathbf{n}_1\times\mathbf{n}_2 = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ 2 & 2 & -1 \\ 1 & 2 & 1 \end{vmatrix} = (4,\, -3,\, 2).$$
+    故切線參數方程式為 $x = 1 + 4t,\ y = 1 - 3t,\ z = 2 + 2t$（$t\in\mathbb{R}$）。</li>
+    <li>令 $F=x^2+y^2+u^2-v^2-5$、$G=xu-yv-1$。驗證 $F(1,1,2,1)=1+1+4-1-5=0$、$G(1,1,2,1)=2-1-1=0$。計算對 $(u,v)$ 的 Jacobian：
+    $$D_{(u,v)}(F,G) = \begin{pmatrix} 2u & -2v \\ x & -y \end{pmatrix}_{(1,1,2,1)} = \begin{pmatrix} 4 & -2 \\ 1 & -1 \end{pmatrix}, \qquad \det = -4 - (-2) = -2 \ne 0.$$
+    由定理 7 知在 $(1,1)$ 附近可局部唯一解出 $C^1$ 函數 $(u(x,y),v(x,y))$。計算 $D_{(x,y)}(F,G)$ 於 $(1,1,2,1)$：
+    $$D_{(x,y)}(F,G) = \begin{pmatrix} 2x & 2y \\ u & -v \end{pmatrix}_{(1,1,2,1)} = \begin{pmatrix} 2 & 2 \\ 2 & -1 \end{pmatrix}.$$
+    套用定理 7 矩陣公式（反矩陣為 $-\frac{1}{2}\begin{pmatrix} -1 & 2 \\ -1 & 4 \end{pmatrix}$）：
+    $$\begin{pmatrix} u_x & u_y \\ v_x & v_y \end{pmatrix} = -\begin{pmatrix} 4 & -2 \\ 1 & -1 \end{pmatrix}^{-1}\begin{pmatrix} 2 & 2 \\ 2 & -1 \end{pmatrix} = \frac{1}{2}\begin{pmatrix} -1 & 2 \\ -1 & 4 \end{pmatrix}\begin{pmatrix} 2 & 2 \\ 2 & -1 \end{pmatrix} = \begin{pmatrix} 1 & -2 \\ 3 & -3 \end{pmatrix}.$$
+    故 $\dfrac{\partial u}{\partial x}=1,\,\dfrac{\partial v}{\partial x}=3,\,\dfrac{\partial u}{\partial y}=-2,\,\dfrac{\partial v}{\partial y}=-3$。</li>
+    <li>計算 Jacobian 矩陣與行列式：
+    $$D\mathbf{F}(u,v) = \begin{pmatrix} u & -v \\ v & u \end{pmatrix}, \qquad \det D\mathbf{F}(u,v) = u^2 + v^2.$$
+    因此，在除去原點的所有點集 $\mathbb{R}^2\setminus\{(0,0)\}$ 上皆有 $\det D\mathbf{F}\ne 0$，滿足反函數定理的局部可逆條件。在 $(u,v)=(1,2)$ 處，$D\mathbf{F}(1,2)=\begin{pmatrix} 1 & -2 \\ 2 & 1 \end{pmatrix}$ 且 $\det = 5$，由定理 8 得
+    $$D(\mathbf{F}^{-1})\!\left(-\frac{3}{2}, 2\right) = \bigl(D\mathbf{F}(1,2)\bigr)^{-1} = \frac{1}{5}\begin{pmatrix} 1 & 2 \\ -2 & 1 \end{pmatrix} = \begin{pmatrix} \dfrac{1}{5} & \dfrac{2}{5} \\[8pt] -\dfrac{2}{5} & \dfrac{1}{5} \end{pmatrix}.$$</li>
+    <li>固定任意 $\mathbf{x}\in\mathbb{R}^n$，定義單變數函數 $h(t) = f(t\mathbf{x})$（$t\gt 0$）。由齊次條件 $h(t) = t^k f(\mathbf{x})$，對 $t$ 微分得右端為 $h'(t) = k t^{k-1} f(\mathbf{x})$。另一方面，令 $\mathbf{r}(t) = t\mathbf{x}$，則 $\mathbf{r}'(t)=\mathbf{x}$，由定理 1（單參數路徑型連鎖律）得左端為
+    $$h'(t) = \nabla f(t\mathbf{x})\cdot\mathbf{r}'(t) = \nabla f(t\mathbf{x})\cdot\mathbf{x}.$$
+    兩式相等並令 $t=1$，立得 $\mathbf{x}\cdot\nabla f(\mathbf{x}) = k\,f(\mathbf{x})$。$\blacksquare$</li>
+    <li>依隱函數定理（定理 7 單一方程式特例），在 $(x_0,y_0,z_0)$ 處因 $F_x, F_y, F_z$ 皆非零，三個偏導數分別為
+    $$\left(\frac{\partial x}{\partial y}\right)_z = -\frac{F_y}{F_x}, \qquad \left(\frac{\partial y}{\partial z}\right)_x = -\frac{F_z}{F_y}, \qquad \left(\frac{\partial z}{\partial x}\right)_y = -\frac{F_x}{F_z}.$$
+    將三式相乘，三個負號相乘得 $-1$，分子分母的 $F_x, F_y, F_z$ 恰好兩兩消去，即得
+    $$\left(\frac{\partial x}{\partial y}\right)_z \left(\frac{\partial y}{\partial z}\right)_x \left(\frac{\partial z}{\partial x}\right)_y = \left(-\frac{F_y}{F_x}\right)\left(-\frac{F_z}{F_y}\right)\left(-\frac{F_x}{F_z}\right) = -1. \quad \blacksquare$$</li>
+    <li><strong>(a) 連續性</strong>：對所有 $(x,y)\ne (0,0)$，因 $|x|\le\sqrt{x^2+y^2}$ 且 $x^2\le x^2+y^2$，有
+    $$0 \le |g(x,y) - 0| = \frac{|x|\cdot x^2}{x^2+y^2} \le |x| \le \sqrt{x^2+y^2} \xrightarrow{(x,y)\to(0,0)} 0.$$
+    由夾擠定理知 $\lim_{(x,y)\to(0,0)} g(x,y) = 0 = g(0,0)$，故 $g$ 在 $(0,0)$ 連續。<br>
+    <strong>(b) 所有方向導數存在</strong>：對任一單位向量 $\mathbf{u}=(a,b)$（$a^2+b^2=1$），
+    $$D_{\mathbf{u}}g(0,0) = \lim_{h\to 0}\frac{g(ha, hb)-g(0,0)}{h} = \lim_{h\to 0}\frac{1}{h}\cdot\frac{h^3 a^3}{h^2(a^2+b^2)} = \lim_{h\to 0} a^3 = a^3.$$
+    <strong>(c) 不可微性</strong>：取 $\mathbf{u}=(1,0)$ 與 $(0,1)$ 分別得 $g_x(0,0)=1^3=1$ 與 $g_y(0,0)=0^3=0$，故 $\nabla g(0,0)=(1,0)$。若 $g$ 在 $(0,0)$ 可微，則由定理 4，對任意單位向量 $\mathbf{u}=(a,b)$ 必有 $D_{\mathbf{u}}g(0,0) = \nabla g(0,0)\cdot(a,b) = a$。然而取 $\mathbf{u}=\left(\frac{1}{\sqrt{2}},\frac{1}{\sqrt{2}}\right)$，實際方向導數為 $a^3 = \frac{1}{2\sqrt{2}}$，但 $\nabla g(0,0)\cdot\mathbf{u} = a = \frac{1}{\sqrt{2}}\ne \frac{1}{2\sqrt{2}}$，矛盾！故 $g$ 在 $(0,0)$ <strong>不可微</strong>。$\blacksquare$</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 十 ===================== -->
+<h2>十、重點整理</h2>
+<table>
+  <tr><th>單元主軸</th><th>核心定理／公式</th><th>關鍵提醒</th></tr>
+  <tr><td>一、多變數連鎖律</td><td>$\dfrac{df}{dt}=\nabla f\cdot\mathbf{r}'$；$D(\mathbf{g}\circ\mathbf{f})(\mathbf{a})=D\mathbf{g}(\mathbf{f}(\mathbf{a}))\,D\mathbf{f}(\mathbf{a})$</td><td>二階變換須兼用乘積律與連鎖律；外層 Jacobian 代入中間點 $\mathbf{f}(\mathbf{a})$</td></tr>
+  <tr><td>二、方向導數與梯度</td><td>$D_{\mathbf{u}}f(\mathbf{a})=\lim_{h\to 0}\dfrac{f(\mathbf{a}+h\mathbf{u})-f(\mathbf{a})}{h}=\nabla f(\mathbf{a})\cdot\mathbf{u}$</td><td>$\mathbf{u}$ 必為單位向量；所有方向導數存在不保證連續或可微</td></tr>
+  <tr><td>三、梯度幾何意義</td><td>最大變化率 $\|\nabla f\|$ 沿 $\dfrac{\nabla f}{\|\nabla f\|}$；$\nabla F(\mathbf{a})\perp$ 等位面</td><td>隱式曲面切平面法向量即 $\nabla F(\mathbf{a})$；交線切向量為 $\nabla F_1\times\nabla F_2$</td></tr>
+  <tr><td>四、隱函數定理</td><td>$\det D_{\mathbf{y}}\mathbf{F}\ne 0 \implies D\boldsymbol{\phi}=-(D_{\mathbf{y}}\mathbf{F})^{-1}D_{\mathbf{x}}\mathbf{F}$</td><td>單一方程式 $\frac{dy}{dx}=-\frac{F_x}{F_y}$ 勿漏負號；存在性與 $C^1$ 唯一性本課不證</td></tr>
+  <tr><td>五、反函數定理</td><td>$\det D\mathbf{F}(\mathbf{a})\ne 0 \implies D(\mathbf{F}^{-1})(\mathbf{b})=(D\mathbf{F}(\mathbf{a}))^{-1}$</td><td>保證局部雙射與 $C^1$ 反函數，不等於全域一對一（如極坐標變換）</td></tr>
+</table>
+
+<div class="box ext">
+  <span class="label">🚀 下一課預告：從一階導數邁向多變數泰勒展開與極值分析</span>
+  <p>本課我們用一階微分工具（梯度、方向導數與 Jacobian 矩陣）徹底掌握了多變數函數的變化方向、切平面與局部可逆性。而在接下來的<a href="lesson_12_多變數泰勒展開、無條件極值與Lagrange乘數法.html">本冊第 12 課〈多變數泰勒展開、無條件極值與Lagrange乘數法〉</a>中，我們將把單變數的泰勒多項式與二階導數極值判別全面升級至多變數：引進二階偏導數組成的 <strong>Hessian 矩陣</strong>來辨別局部極大、極小與鞍點；並且把本課「梯度正交於等位面」的幾何洞察發揮到極致，推導出在約束條件下求極值的強大工具——<strong>Lagrange 乘數法（$\nabla f = \lambda\nabla g$）</strong>！同時，本課建立的 Jacobian 行列式，也將在後續重積分單元中化身為高維變數代換的體積伸縮因子。</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">&larr; 第 10 課 多變數函數的拓撲基礎、極限、連續與偏導數</a>
+  <a href="index.html">大學微積分目錄</a>
+  <a href="lesson_12_多變數泰勒展開、無條件極值與Lagrange乘數法.html">第 12 課 多變數泰勒展開、無條件極值與Lagrange乘數法 &rarr;</a>
+</footer>
+
+</div>
+</body>
+</html>

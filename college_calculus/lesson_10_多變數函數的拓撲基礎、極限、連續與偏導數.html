@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大學微積分｜第 10 課 多變數函數的拓撲基礎、極限、連續與偏導數</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">大學微積分</a> › 第 10 課</nav>
+
+<header class="lesson">
+  <div class="tag">大學微積分・第 10 課</div>
+  <h1>多變數函數的拓撲基礎、極限、連續與偏導數</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>理解<strong>多變數實值函數</strong> $f:D\subseteq\mathbb{R}^n\to\mathbb{R}$ 的定義域與值域，能藉由空間曲面 $z=f(x,y)$、平面<strong>等高線（level curves）</strong>與空間<strong>等位面（level surfaces）</strong>掌握高維函數的幾何樣貌。</li>
+    <li>建立 $\mathbb{R}^n$ 的基本<strong>點集拓撲語言</strong>：歐氏距離、開球、內點、外點、邊界點、聚點、開集、閉集、有界集與緊緻集，並認識 <strong>Heine–Borel 定理</strong>與<strong>高維極值定理</strong>。</li>
+    <li>掌握多變數極限的 $\varepsilon$-$\delta$ 嚴格定義，能以<strong>路徑檢驗法</strong>（含沿所有直線極限相同、沿拋物線不同的反例）證明極限不存在，並能運用<strong>夾擠定理、$\varepsilon$-$\delta$ 與極坐標一致上界</strong>嚴格證明極限存在。</li>
+    <li>理解多變數連續性與可去／本質間斷點，熟練計算<strong>偏導數與高階偏導數</strong>，完整證明 <strong>Clairaut／Schwarz 混合偏導數對稱定理</strong>，並透過反例認清偏導數存在既不保證連續，也不保證混合偏導數相等。</li>
+    <li>從切平面與高階無窮小餘項 $o\bigl(\sqrt{\Delta x^2+\Delta y^2}\bigr)$ 嚴格定義<strong>可微性</strong>與<strong>全微分</strong>，完整證明「可微 $\Rightarrow$ 連續且偏導數存在」以及「$C^1 \Rightarrow$ 可微」，並應用於線性近似與量測誤差估計。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識與銜接地圖</span>
+  <p>本課正式從單變數實函數跨越到多變數實值函數的微分學。以下先修單元將在本課的定義、證明與反例中直接派上用場：</p>
+  <ul>
+    <li><strong>實數完備性、$\varepsilon$-$\delta$ 極限與連續性</strong>（<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課〈實數完備性與極限嚴格理論〉</a>）：$\varepsilon$-$\delta$ 極限定義、唯一性、局部有界性、夾擠定理與單變數閉區間極值定理，將全面推廣至 $\mathbb{R}^n$。</li>
+    <li><strong>中值定理體系</strong>（<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">本冊第 2 課〈中值定理體系、隱微分與牛頓法〉</a>）：單變數 Lagrange 中值定理（MVT）是證明 Clairaut 定理與「$C^1\Rightarrow$ 可微」的核心工具。</li>
+    <li><strong>極坐標變換</strong>（<a href="lesson_6_參數方程式與極坐標微積分.html">本冊第 6 課〈參數方程式與極坐標微積分〉</a>）：$x=r\cos\theta,\,y=r\sin\theta$ 是分析原點附近二元極限的重要利器。</li>
+    <li><strong>空間解析幾何與二次曲面</strong>（<a href="lesson_9_空間解析幾何、二次曲面與向量值函數.html">本冊第 9 課〈空間解析幾何、二次曲面與向量值函數〉</a>）：平面方程式、法向量、橢圓拋物面與雙曲面等空間圖形，正是理解二元曲面、等位面與切平面的幾何基礎。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 全課故事線：當自變數從一條線變成整個平面</span>
+  <p>在單變數微積分裡，動點 $x$ 逼近 $a$ 只有「從左邊」與「從右邊」兩個方向；只要左右極限相等，極限就存在，而且「導數存在」與「可微」是一體兩面。一旦進入二元函數 $z=f(x,y)$ 或 $n$ 元函數，自變數的舞台變成平面 $\mathbb{R}^2$ 甚至空間 $\mathbb{R}^n$，一切瞬間豐富起來：</p>
+  <ol>
+    <li><strong>幾何與拓撲地基（第一、二節）</strong>：先學會用等高線與等位面「看懂」高維函數，再以開球、內點、邊界點、聚點與緊緻集為 $\mathbb{R}^n$ 建立精準的鄰域語言。</li>
+    <li><strong>無窮多條路徑的考驗（第三、四節）</strong>：平面上逼近一點有無窮多條路徑——直線、拋物線、螺線都算！唯有所有方向一致收斂，多變數極限與連續性才能成立。</li>
+    <li><strong>切片導數與真正的切平面（第五、六節）</strong>：只沿坐標軸方向觀察變化率，得到的是<strong>偏導數</strong>；它太弱了，甚至無法保證函數連續！唯有當曲面能被一張<strong>切平面</strong>以高階無窮小誤差緊密貼合時，函數才算真正<strong>可微</strong>。</li>
+  </ol>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、多變數函數、圖形、等高線與等位面</h2>
+
+<h3>1.1 多變數實值函數的定義域與值域</h3>
+<p>在物理、經濟與工程問題中，一個輸出量往往同時取決於多個獨立變數：例如理想氣體壓力 $P(T,V)=\dfrac{nRT}{V}$ 取決於溫度與體積，房間內各點的溫度 $T(x,y,z)$ 取決於三個空間坐標。我們將這類對應關係統一抽象為 $n$ 變數實值函數。</p>
+
+<div class="box def">
+  <span class="label">📘 定義 1（$n$ 變數實值函數、定義域與值域）</span>
+  <p>設 $D$ 為 $\mathbb{R}^n$ 的非空子集。若一個對應規則 $f$ 將 $D$ 中的每一個有序 $n$ 元組 $\mathbf{x}=(x_1,x_2,\dots,x_n)$ 唯一對應到一個實數 $f(\mathbf{x})\in\mathbb{R}$，則稱 $f:D\to\mathbb{R}$ 為一個<strong>$n$ 變數實值函數（real-valued function of $n$ variables）</strong>。</p>
+  <ul>
+    <li>集合 $D$ 稱為 $f$ 的<strong>定義域（domain）</strong>。若題目僅給出代數運算式而未指定 $D$，則約定取使運算式有意義的最大實數子集，稱為<strong>自然定義域</strong>。</li>
+    <li>集合 $R_f = \{f(\mathbf{x}) \mid \mathbf{x}\in D\}\subseteq\mathbb{R}$ 稱為 $f$ 的<strong>值域（range）</strong>。</li>
+  </ul>
+</div>
+
+<h3>1.2 曲面圖形、等高線與等位面</h3>
+<p>對於二元函數 $z=f(x,y)$，我們可以把點 $(x,y,f(x,y))$ 畫在三維空間 $\mathbb{R}^3$ 中形成一張曲面；然而當曲面起伏複雜，或函數提升到三元 $w=f(x,y,z)$（圖形落在四維空間 $\mathbb{R}^4$，人眼無法直接繪製）時，我們改用「固定輸出值為常數 $k$」的方式降維觀察，這就引出了等高線與等位面。</p>
+
+<div class="box def">
+  <span class="label">📘 定義 2（圖形、等高線與等位面）</span>
+  <ol>
+    <li><strong>二元函數的圖形（graph）</strong>：設 $f:D\subseteq\mathbb{R}^2\to\mathbb{R}$，其圖形為 $\mathbb{R}^3$ 中的曲面
+    $$\Gamma_f = \bigl\{(x,y,z)\in\mathbb{R}^3 \;\big|\; (x,y)\in D,\ z = f(x,y)\bigr\}.$$</li>
+    <li><strong>等高線（level curves）</strong>：對常數 $k\in\mathbb{R}$，平面集合
+    $$C_k = \bigl\{(x,y)\in D \;\big|\; f(x,y) = k\bigr\}$$
+    稱為 $f$ 在高度 $k$ 的<strong>等高線</strong>。幾何上，$C_k$ 就是水平面 $z=k$ 截切曲面 $z=f(x,y)$ 所得交線垂直投影回 $xy$ 平面的圖形。將多個等距高度 $k$ 的等高線繪於同一張 $xy$ 平面上，即得<strong>等高線圖（contour map）</strong>。</li>
+    <li><strong>等位面（level surfaces）</strong>：對三元函數 $f:D\subseteq\mathbb{R}^3\to\mathbb{R}$ 與常數 $k\in\mathbb{R}$，空間集合
+    $$S_k = \bigl\{(x,y,z)\in D \;\big|\; f(x,y,z) = k\bigr\}$$
+    稱為 $f$ 的<strong>等位面</strong>（在物理中分別對應等溫面、等壓面或等位能面）。</li>
+  </ol>
+</div>
+
+<figure>
+  <svg viewBox="0 0 520 265" width="520" height="265" style="max-width:520px;width:100%;height:auto;" role="img" aria-label="二元函數拋物面 z = 4 - x平方 - y平方 與其平面等高線對照圖">
+    <defs>
+      <marker id="arr-m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+      </marker>
+    </defs>
+    <!-- 左半部：3D 拋物面示意 -->
+    <rect x="8" y="8" width="248" height="248" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="132" y="29" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">曲面 z = 4 − x² − y²</text>
+    <!-- 坐標軸 (原點 132, 198) -->
+    <line x1="132" y1="212" x2="132" y2="46" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-m1)"/>
+    <line x1="132" y1="198" x2="236" y2="198" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-m1)"/>
+    <line x1="132" y1="198" x2="54" y2="238" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-m1)"/>
+    <text x="145" y="54" font-size="14" font-weight="bold" fill="#334155">z</text>
+    <text x="234" y="188" font-size="14" font-weight="bold" fill="#334155">y</text>
+    <text x="42" y="242" font-size="14" font-weight="bold" fill="#334155">x</text>
+    <!-- 拋物面外輪廓與水平切片 -->
+    <path d="M 52 198 Q 132 -10 212 198" fill="#dbeafe" fill-opacity="0.45" stroke="#2563eb" stroke-width="2"/>
+    <!-- k=0 底部橢圓 r=80 -->
+    <ellipse cx="132" cy="198" rx="80" ry="22" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>
+    <!-- k=1 橢圓 y=172, rx=69.3 -->
+    <ellipse cx="132" cy="172" rx="69.3" ry="18" fill="none" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="4,3"/>
+    <!-- k=2 橢圓 y=146, rx=56.6 -->
+    <ellipse cx="132" cy="146" rx="56.6" ry="15" fill="none" stroke="#0d9488" stroke-width="1.6"/>
+    <!-- k=3 橢圓 y=120, rx=40 -->
+    <ellipse cx="132" cy="120" rx="40" ry="11" fill="none" stroke="#d97706" stroke-width="1.6"/>
+    <!-- 頂點 k=4 -->
+    <circle cx="132" cy="94" r="3.8" fill="#dc2626"/>
+    <text x="178" y="82" font-size="13" fill="#dc2626" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="4">(0,0,4)</text>
+    <text x="202" y="146" font-size="13" fill="#0d9488" paint-order="stroke" stroke="#fff" stroke-width="4">z=2</text>
+    <text x="214" y="176" font-size="13" fill="#0284c7" paint-order="stroke" stroke="#fff" stroke-width="4">z=1</text>
+
+    <!-- 右半部：等高線圖 -->
+    <rect x="264" y="8" width="248" height="248" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="388" y="29" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">等高線圖 x² + y² = 4 − k</text>
+    <!-- 平面坐標軸 (中心 388, 146) -->
+    <line x1="286" y1="146" x2="492" y2="146" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-m1)"/>
+    <line x1="388" y1="244" x2="388" y2="48" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-m1)"/>
+    <text x="494" y="142" font-size="14" font-weight="bold" fill="#334155">x</text>
+    <text x="398" y="56" font-size="14" font-weight="bold" fill="#334155">y</text>
+    <!-- 同心圓半徑依 sqrt(4-k) * 40 -->
+    <circle cx="388" cy="146" r="80" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+    <circle cx="388" cy="146" r="69.3" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <circle cx="388" cy="146" r="56.6" fill="none" stroke="#0d9488" stroke-width="1.8"/>
+    <circle cx="388" cy="146" r="40" fill="none" stroke="#d97706" stroke-width="1.8"/>
+    <circle cx="388" cy="146" r="3.8" fill="#dc2626"/>
+    <!-- 標籤錯開放置 -->
+    <text x="444" y="86" font-size="13" fill="#1d4ed8" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="4">k=0</text>
+    <text x="300" y="96" font-size="13" fill="#0284c7" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="4">k=1</text>
+    <text x="430" y="196" font-size="13" fill="#0d9488" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="4">k=2</text>
+    <text x="316" y="182" font-size="13" fill="#d97706" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="4">k=3</text>
+    <text x="396" y="138" font-size="13" fill="#dc2626" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="4">k=4</text>
+  </svg>
+  <figcaption>圖 1　拋物面 $z=4-x^2-y^2$（左）與投影至 $xy$ 平面的等高線圖（右）。等高線越密集，代表曲面在該處越陡峭。</figcaption>
+</figure>
+
+<p>觀察圖 1 可以發現一個實用的幾何直覺：當相鄰等高線的高度差 $\Delta k$ 相同時，等高線在平面上的間距越密，表示水平移動一小段距離高度就急劇變化，曲面越陡峭；越稀疏則越平緩。</p>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 1　自然定義域、等高線與等位面辨識</span>
+  <ol>
+    <li>求二元函數 $f(x,y) = \sqrt{9 - x^2 - 4y^2} + \ln(x+1)$ 的自然定義域 $D$，並說明其邊界中哪些部分屬於 $D$、哪些不屬於 $D$。</li>
+    <li>分別描述 $g(x,y) = y - x^2$ 的等高線族（$k=-2,0,2$）與三元函數 $w(x,y,z) = x^2 + y^2 - z^2$ 的等位面族（依 $k\gt 0,\ k=0,\ k\lt 0$ 分類）。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <ol>
+      <li>使平方根與自然對數同時有意義的條件為
+      $$9 - x^2 - 4y^2 \ge 0 \qquad \text{且} \qquad x + 1 \gt 0.$$
+      改寫後即
+      $$\frac{x^2}{9} + \frac{y^2}{9/4} \le 1 \qquad \text{且} \qquad x \gt -1.$$
+      幾何上，前者是以原點為中心、長半軸 $3$、短半軸 $\frac{3}{2}$ 的實心橢圓（含邊界），後者是鉛直線 $x=-1$ 右側的開半平面。兩者交集為 $D$：橢圓邊界上滿足 $x\gt -1$ 的曲線弧屬於 $D$，但直線段 $\{(x,y)\mid x=-1,\ |y|\le \sqrt{2}\}$（含端點 $(-1,\pm\sqrt{2})$）均<strong>不屬於</strong> $D$。</li>
+      <li>對 $g(x,y)=y-x^2$，令 $g(x,y)=k$ 得 $y = x^2 + k$。這是一族開口向上的拋物線，分別在 $k=-2,0,2$ 時頂點位於 $(0,-2),\ (0,0),\ (0,2)$。<br>
+      對三元函數 $w(x,y,z) = x^2 + y^2 - z^2$，對應<a href="lesson_9_空間解析幾何、二次曲面與向量值函數.html">本冊第 9 課〈空間解析幾何、二次曲面與向量值函數〉</a>的二次曲面分類：
+      <ul>
+        <li>當 $k\gt 0$ 時，$x^2+y^2-z^2 = k$ 為以 $z$ 軸為對稱軸的<strong>單葉雙曲面</strong>；</li>
+        <li>當 $k=0$ 時，$z^2 = x^2+y^2$ 為頂點在原點的<strong>正圓錐面</strong>；</li>
+        <li>當 $k\lt 0$ 時，改寫為 $z^2 - x^2 - y^2 = -k \gt 0$，為以 $z$ 軸為對稱軸的<strong>雙葉雙曲面</strong>。</li>
+      </ul></li>
+    </ol>
+  </div></details>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、$\mathbb{R}^n$ 的拓撲基礎：歐氏距離、開球、開集、閉集、邊界點、內點、聚點與緊緻集</h2>
+
+<p>在單變數微積分中，我們用開區間 $(a-\delta, a+\delta)$ 描述「點 $a$ 附近」，用閉區間 $[a,b]$ 保證連續函數必有最大最小值。到了 $\mathbb{R}^n$，區間的概念必須推廣為「開球」與「緊緻集」。以下建立一套完整、嚴格的 $\mathbb{R}^n$ 點集拓撲語彙。</p>
+
+<h3>2.1 歐氏距離與開球</h3>
+
+<div class="box def">
+  <span class="label">📘 定義 3（歐氏範數、歐氏距離與開球）</span>
+  <p>對任意兩點 $\mathbf{x}=(x_1,\dots,x_n)$ 與 $\mathbf{y}=(y_1,\dots,y_n)\in\mathbb{R}^n$：</p>
+  <ol>
+    <li><strong>歐氏範數（Euclidean norm）</strong>：$\|\mathbf{x}\| = \sqrt{x_1^2 + x_2^2 + \cdots + x_n^2}$。</li>
+    <li><strong>歐氏距離（Euclidean distance）</strong>：$d(\mathbf{x},\mathbf{y}) = \|\mathbf{x}-\mathbf{y}\| = \sqrt{\sum_{i=1}^n (x_i - y_i)^2}$。由 Cauchy–Schwarz 不等式，歐氏距離滿足非負性、對稱性與<strong>三角不等式</strong> $\|\mathbf{x}-\mathbf{z}\|\le \|\mathbf{x}-\mathbf{y}\|+\|\mathbf{y}-\mathbf{z}\|$。</li>
+    <li><strong>開球（open ball）</strong>與<strong>去心開球（punctured open ball）</strong>：對中心 $\mathbf{p}\in\mathbb{R}^n$ 與半徑 $r\gt 0$，定義
+    $$B_r(\mathbf{p}) = \{\mathbf{x}\in\mathbb{R}^n \mid \|\mathbf{x}-\mathbf{p}\|\lt r\}, \qquad B_r^*(\mathbf{p}) = \{\mathbf{x}\in\mathbb{R}^n \mid 0\lt \|\mathbf{x}-\mathbf{p}\|\lt r\}.$$
+    在 $\mathbb{R}^1$ 中 $B_r(p)$ 是開區間 $(p-r,p+r)$；在 $\mathbb{R}^2$ 中是不含邊界的開圓盤；在 $\mathbb{R}^3$ 中是不含球面的開球體。</li>
+  </ol>
+</div>
+
+<h3>2.2 內點、外點、邊界點與聚點</h3>
+
+<div class="box def">
+  <span class="label">📘 定義 4（內點、外點、邊界點、聚點與孤立點）</span>
+  <p>設 $S\subseteq\mathbb{R}^n$ 且 $\mathbf{p}\in\mathbb{R}^n$（注意 $\mathbf{p}$ 未必屬於 $S$）：</p>
+  <ol>
+    <li><strong>內點（interior point）</strong>：若存在 $r\gt 0$ 使得 $B_r(\mathbf{p})\subseteq S$，則稱 $\mathbf{p}$ 為 $S$ 的內點。所有內點構成的集合稱為 $S$ 的<strong>內部（interior）</strong>，記為 $S^\circ$。</li>
+    <li><strong>外點（exterior point）</strong>：若存在 $r\gt 0$ 使得 $B_r(\mathbf{p})\subseteq \mathbb{R}^n\setminus S$（即 $B_r(\mathbf{p})\cap S=\emptyset$），則稱 $\mathbf{p}$ 為 $S$ 的外點。</li>
+    <li><strong>邊界點（boundary point）</strong>：若對任意 $r\gt 0$，開球 $B_r(\mathbf{p})$ 同時包含 $S$ 的點與 $\mathbb{R}^n\setminus S$ 的點（即 $B_r(\mathbf{p})\cap S\ne\emptyset$ 且 $B_r(\mathbf{p})\cap(\mathbb{R}^n\setminus S)\ne\emptyset$），則稱 $\mathbf{p}$ 為 $S$ 的邊界點。所有邊界點構成的集合稱為 $S$ 的<strong>邊界（boundary）</strong>，記為 $\partial S$。</li>
+    <li><strong>聚點（accumulation point / limit point）</strong>：若對任意 $r\gt 0$，去心開球 $B_r^*(\mathbf{p})$ 均與 $S$ 有交集（即 $B_r^*(\mathbf{p})\cap S\ne\emptyset$），則稱 $\mathbf{p}$ 為 $S$ 的聚點。</li>
+    <li><strong>孤立點（isolated point）</strong>：若 $\mathbf{p}\in S$ 但 $\mathbf{p}$ 不是 $S$ 的聚點（亦即存在 $r\gt 0$ 使 $B_r(\mathbf{p})\cap S = \{\mathbf{p}\}$），則稱 $\mathbf{p}$ 為 $S$ 的孤立點。</li>
+  </ol>
+</div>
+
+<h3>2.3 開集、閉集、有界集與緊緻集</h3>
+
+<div class="box def">
+  <span class="label">📘 定義 5（開集、閉集、有界集與緊緻集）</span>
+  <p>設 $S\subseteq\mathbb{R}^n$：</p>
+  <ol>
+    <li><strong>開集（open set）</strong>：若 $S$ 中的每一點皆為內點（即 $S = S^\circ$，等價於 $S\cap \partial S = \emptyset$），則稱 $S$ 為開集。</li>
+    <li><strong>閉集（closed set）</strong>：若補集 $\mathbb{R}^n\setminus S$ 為開集，則稱 $S$ 為閉集。等價地，$S$ 為閉集若且唯若 $S$ 包含其所有邊界點（$\partial S\subseteq S$），亦等價於 $S$ 包含其所有聚點。</li>
+    <li><strong>有界集（bounded set）</strong>：若存在常數 $M\gt 0$ 使得 $S\subseteq B_M(\mathbf{0})$（即對所有 $\mathbf{x}\in S$ 皆有 $\|\mathbf{x}\|\lt M$），則稱 $S$ 為有界集；否則稱無界集。</li>
+    <li><strong>緊緻集（compact set）</strong>：若對 $S$ 的任意一族開覆蓋 $\{U_\alpha\}_{\alpha\in I}$（每個 $U_\alpha$ 皆為開集且 $S\subseteq\bigcup_{\alpha\in I} U_\alpha$），皆存在有限多個指標 $\alpha_1,\dots,\alpha_m\in I$ 使得 $S\subseteq\bigcup_{j=1}^m U_{\alpha_j}$，則稱 $S$ 為緊緻集。</li>
+  </ol>
+</div>
+
+<p>請特別留意：在拓撲學中，「開集」與「閉集」<strong>不是</strong>非此即彼的反義詞！一方面，半開區間 $(0,1]$ 或半開圓環 $1\lt x^2+y^2\le 4$ <strong>既非開集也非閉集</strong>；另一方面，空集合 $\emptyset$ 與全空間 $\mathbb{R}^n$ <strong>同時是開集也是閉集</strong>。</p>
+
+<figure>
+  <svg viewBox="0 0 500 245" width="500" height="245" style="max-width:500px;width:100%;height:auto;" role="img" aria-label="二維平面開集、閉集、內點、邊界點與外點拓撲示意圖">
+    <!-- 左半：開集示意 -->
+    <rect x="8" y="8" width="238" height="229" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="127" y="30" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">開集 U（不含虛線邊界）</text>
+    <!-- 開區域 U -->
+    <path d="M 48 135 C 46 76, 108 56, 164 68 C 214 78, 224 134, 198 176 C 172 214, 72 210, 48 135 Z" fill="#dbeafe" fill-opacity="0.7" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6,4"/>
+    <!-- 內點 p 及完全落於 U 內的開球 -->
+    <circle cx="118" cy="126" r="24" fill="#93c5fd" fill-opacity="0.45" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <circle cx="118" cy="126" r="3.5" fill="#1d4ed8"/>
+    <text x="118" y="95" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d4ed8" paint-order="stroke" stroke="#fff" stroke-width="4">內點 p（B_r(p)⊂U）</text>
+    <!-- 邊界點 q -->
+    <circle cx="206" cy="159" r="18" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <circle cx="206" cy="159" r="3.5" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+    <text x="186" y="200" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626" paint-order="stroke" stroke="#fff" stroke-width="4">邊界點 q ∉ U</text>
+
+    <!-- 右半：閉集示意 -->
+    <rect x="254" y="8" width="238" height="229" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="373" y="30" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">閉集 K（包含實線邊界）</text>
+    <!-- 閉區域 K -->
+    <path d="M 294 135 C 292 78, 352 62, 404 74 C 446 84, 456 136, 430 176 C 406 212, 314 208, 294 135 Z" fill="#dcfce7" fill-opacity="0.75" stroke="#15803d" stroke-width="2.4"/>
+    <!-- 內點 -->
+    <circle cx="358" cy="126" r="3.5" fill="#15803d"/>
+    <text x="358" y="114" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d" paint-order="stroke" stroke="#fff" stroke-width="4">K°（內部）</text>
+    <!-- 邊界點屬於 K -->
+    <circle cx="440" cy="155" r="3.8" fill="#15803d"/>
+    <text x="412" y="198" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534" paint-order="stroke" stroke="#fff" stroke-width="4">∂K ⊆ K</text>
+    <!-- 外點 w -->
+    <circle cx="464" cy="82" r="14" fill="#fee2e2" fill-opacity="0.55" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="3,2"/>
+    <circle cx="464" cy="82" r="3.2" fill="#b91c1c"/>
+    <text x="458" y="60" text-anchor="middle" font-size="13" font-weight="bold" fill="#b91c1c" paint-order="stroke" stroke="#fff" stroke-width="4">外點 w</text>
+  </svg>
+  <figcaption>圖 2　開集 $U$ 的每點都有完全落於其內的開球且不含邊界；閉集 $K$ 則完整包含其邊界 $\partial K$，外點則有完全落於補集中的開球。</figcaption>
+</figure>
+
+<p>在一般拓撲空間裡驗證「任意開覆蓋都有有限子覆蓋」相當繁瑣，但歐氏空間 $\mathbb{R}^n$ 具有極為優美的結構：緊緻性完全等價於「閉且有界」。這就是分析學中著名的 Heine–Borel 定理，也是高維極值定理的基石。</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 1（$\mathbb{R}^n$ 中的 Heine–Borel 緊緻性等價定理）</span>
+  <p>子集 $K\subseteq\mathbb{R}^n$ 為緊緻集，<strong>若且唯若</strong> $K$ 為<strong>閉集且有界集</strong>。</p>
+  <p>（註：此定理的完整證明須運用高維巢狀閉方體與實數完備性，<strong>本課不證</strong>，讀者可於高等微積分課程中修習完整證明。）</p>
+</div>
+
+<div class="box thm">
+  <span class="label">📐 定理 2（高維極值定理，Extreme Value Theorem）</span>
+  <p>設 $K\subseteq\mathbb{R}^n$ 為非空緊緻集（即非空、閉且有界），且函數 $f:K\to\mathbb{R}$ 在 $K$ 上處處連續。則 $f$ 在 $K$ 上必達到全域最大值與全域最小值，亦即存在 $\mathbf{p}_{\min},\,\mathbf{p}_{\max}\in K$ 使得對所有 $\mathbf{x}\in K$ 皆有</p>
+  $$f(\mathbf{p}_{\min}) \le f(\mathbf{x}) \le f(\mathbf{p}_{\max}).$$
+  <p>（註：此定理為<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課〈實數完備性與極限嚴格理論〉</a>中單變數閉區間極值定理的高維推廣，其嚴格證明須搭配 Bolzano–Weierstrass 緊緻列性質，<strong>本課不證</strong>，後續將於多變數極值章節直接應用。）</p>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 2　$\mathbb{R}^2$ 子集的拓撲性質判定</span>
+  <p>求下列兩個 $\mathbb{R}^2$ 子集的內部 $S^\circ$、邊界 $\partial S$ 與聚點集合，並判定它們是否為開集、閉集、有界集與緊緻集：</p>
+  <ol>
+    <li>$A = \{(x,y)\in\mathbb{R}^2 \mid 1 \lt x^2 + y^2 \le 4\}$。</li>
+    <li>$B = \{(x,y)\in\mathbb{R}^2 \mid x^2 + 2y^2 \le 6,\ y \ge 0\}$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <ol>
+      <li>集合 $A$ 是以原點為中心、內半徑 $1$（不含）、外半徑 $2$（含）的半開圓環。
+      <ul>
+        <li>內部：$A^\circ = \{(x,y)\mid 1\lt x^2+y^2\lt 4\}$。</li>
+        <li>邊界：$\partial A = \{(x,y)\mid x^2+y^2=1\}\cup\{(x,y)\mid x^2+y^2=4\}$。</li>
+        <li>聚點集合：$\{(x,y)\mid 1\le x^2+y^2\le 4\}$（包含內外兩個圓周）。</li>
+        <li>性質判定：因 $A\ne A^\circ$（外圓周在 $A$ 內但非內點），故<strong>非開集</strong>；因內圓周屬於 $\partial A$ 卻不在 $A$ 中，故<strong>非閉集</strong>；對所有 $(x,y)\in A$ 有 $\|(x,y)\|\le 2\lt 3$，故為<strong>有界集</strong>；因非閉集，由定理 1 知<strong>非緊緻集</strong>。</li>
+      </ul></li>
+      <li>集合 $B$ 是上半實心橢圓（含橢圓弧與 $x$ 軸上的底邊線段 $[-\sqrt{6},\sqrt{6}]\times\{0\}$）。
+      <ul>
+        <li>內部：$B^\circ = \{(x,y)\mid x^2+2y^2\lt 6,\ y\gt 0\}$。</li>
+        <li>邊界：$\partial B = \{(x,y)\mid x^2+2y^2=6,\ y\ge 0\}\cup\{(x,0)\mid -\sqrt{6}\le x\le\sqrt{6}\}$。</li>
+        <li>聚點集合：即 $B$ 本身。</li>
+        <li>性質判定：因 $B\ne B^\circ$，故<strong>非開集</strong>；因 $\partial B\subseteq B$，故為<strong>閉集</strong>；對 $(x,y)\in B$ 有 $x^2+y^2\le x^2+2y^2\le 6$，故 $\|(x,y)\|\le\sqrt{6}\lt 3$，為<strong>有界集</strong>；因 $B$ 閉且有界，由定理 1（Heine–Borel 定理）知 $B$ 為<strong>緊緻集</strong>。</li>
+      </ul></li>
+    </ol>
+  </div></details>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、多變數函數的極限</h2>
+
+<h3>3.1 多變數極限的 $\varepsilon$-$\delta$ 嚴格定義</h3>
+<p>有了開球與聚點的語言，我們就能把單變數極限中的絕對值 $|x-a|$ 無縫升級成歐氏距離 $\|\mathbf{x}-\mathbf{p}\|$。</p>
+
+<div class="box def">
+  <span class="label">📘 定義 6（多變數函數的極限）</span>
+  <p>設 $f:D\subseteq\mathbb{R}^n\to\mathbb{R}$，且 $\mathbf{p}\in\mathbb{R}^n$ 為 $D$ 的一個<strong>聚點</strong>。若存在實數 $L$ 使得</p>
+  $$\forall \varepsilon\gt 0,\ \exists \delta\gt 0\ \text{使得}\ \forall \mathbf{x}\in D,\quad 0\lt \|\mathbf{x}-\mathbf{p}\|\lt \delta \implies |f(\mathbf{x}) - L|\lt \varepsilon,$$
+  <p>則稱 $f(\mathbf{x})$ 當 $\mathbf{x}$ 趨近於 $\mathbf{p}$ 時的極限為 $L$，記為</p>
+  $$\lim_{\mathbf{x}\to\mathbf{p}} f(\mathbf{x}) = L \qquad \text{（二元時記為 } \lim_{(x,y)\to(a,b)} f(x,y) = L\text{）}.$$
+  <p>（註：要求 $\mathbf{p}$ 為 $D$ 的聚點，是為了保證對任意 $\delta\gt 0$，去心開球 $B_\delta^*(\mathbf{p})\cap D$ 皆非空，避免條件「空洞成立」而破壞極限的唯一性。）</p>
+</div>
+
+<div class="box thm">
+  <span class="label">📐 定理 3（多變數極限的唯一性與夾擠定理）</span>
+  <p>設 $\mathbf{p}$ 為 $D\subseteq\mathbb{R}^n$ 的聚點，$f,g,h:D\to\mathbb{R}$。</p>
+  <ol>
+    <li><strong>唯一性</strong>：若 $\lim_{\mathbf{x}\to\mathbf{p}} f(\mathbf{x})=L_1$ 且 $\lim_{\mathbf{x}\to\mathbf{p}} f(\mathbf{x})=L_2$，則 $L_1=L_2$。</li>
+    <li><strong>夾擠定理（Squeeze Theorem）</strong>：若存在 $r\gt 0$ 使對所有 $\mathbf{x}\in B_r^*(\mathbf{p})\cap D$ 皆有 $g(\mathbf{x})\le f(\mathbf{x})\le h(\mathbf{x})$，且 $\lim_{\mathbf{x}\to\mathbf{p}} g(\mathbf{x}) = \lim_{\mathbf{x}\to\mathbf{p}} h(\mathbf{x}) = L$，則 $\lim_{\mathbf{x}\to\mathbf{p}} f(\mathbf{x}) = L$。</li>
+  </ol>
+  <details><summary>看完整證明</summary><div>
+    <p><strong>證明 (1)</strong>：反設 $L_1\ne L_2$，令 $\varepsilon = \dfrac{|L_1-L_2|}{2}\gt 0$。由極限定義，存在 $\delta_1,\delta_2\gt 0$ 使 $0\lt\|\mathbf{x}-\mathbf{p}\|\lt\delta_1$ 時 $|f(\mathbf{x})-L_1|\lt\varepsilon$，且 $0\lt\|\mathbf{x}-\mathbf{p}\|\lt\delta_2$ 時 $|f(\mathbf{x})-L_2|\lt\varepsilon$。取 $\delta=\min(\delta_1,\delta_2)\gt 0$。因 $\mathbf{p}$ 為 $D$ 的聚點，必存在 $\mathbf{x}_0\in B_\delta^*(\mathbf{p})\cap D$。對此點套用三角不等式：</p>
+    $$|L_1-L_2| \le |L_1 - f(\mathbf{x}_0)| + |f(\mathbf{x}_0) - L_2| \lt \varepsilon + \varepsilon = |L_1-L_2|,$$
+    <p>矛盾！故 $L_1=L_2$。</p>
+    <p><strong>證明 (2)</strong>：任給 $\varepsilon\gt 0$。由 $g$ 與 $h$ 的極限皆為 $L$，存在 $\delta_1,\delta_2\gt 0$ 使得對所有 $\mathbf{x}\in D$：</p>
+    <ul>
+      <li>$0\lt\|\mathbf{x}-\mathbf{p}\|\lt\delta_1 \implies L-\varepsilon\lt g(\mathbf{x})\lt L+\varepsilon$；</li>
+      <li>$0\lt\|\mathbf{x}-\mathbf{p}\|\lt\delta_2 \implies L-\varepsilon\lt h(\mathbf{x})\lt L+\varepsilon$。</li>
+    </ul>
+    <p>取 $\delta = \min(r,\delta_1,\delta_2)\gt 0$。對任何滿足 $0\lt\|\mathbf{x}-\mathbf{p}\|\lt\delta$ 的 $\mathbf{x}\in D$，同時滿足不等式與夾擠條件，故</p>
+    $$L-\varepsilon \lt g(\mathbf{x}) \le f(\mathbf{x}) \le h(\mathbf{x}) \lt L+\varepsilon \implies |f(\mathbf{x})-L|\lt\varepsilon.$$
+    <p>故 $\lim_{\mathbf{x}\to\mathbf{p}} f(\mathbf{x}) = L$。 $\blacksquare$</p>
+  </div></details>
+</div>
+
+<p>同樣地，若 $\lim_{\mathbf{x}\to\mathbf{p}} f(\mathbf{x})=L$ 且 $\lim_{\mathbf{x}\to\mathbf{p}} g(\mathbf{x})=M$，則其和、差、積的極限分別為 $L\pm M$、$LM$，且當 $M\ne 0$ 時商的極限為 $L/M$（證明架構與單變數 $\varepsilon$-$\delta$ 四則極限法完全平行，僅需將 $|x-a|$ 換成 $\|\mathbf{x}-\mathbf{p}\|$，<strong>本課不證</strong>）。</p>
+
+<h3>3.2 路徑檢驗法（證明極限不存在的利器）</h3>
+<p>多變數極限要求「只要點落入去心開球 $B_\delta^*(\mathbf{p})$，不論它是怎麼靠近 $\mathbf{p}$ 的，函數值都要落進 $(L-\varepsilon,L+\varepsilon)$」。這帶來一個極具威力的推論：如果我們沿著兩條不同路徑逼近 $\mathbf{p}$，卻得到兩個不同的極限值，那麼多變數極限必定不存在！</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 4（路徑檢驗法，Two-Path Test）</span>
+  <p>設 $\lim_{\mathbf{x}\to\mathbf{p}} f(\mathbf{x}) = L$ 存在。若 $\mathbf{r}:I\to D\subseteq\mathbb{R}^n$ 為一條滿足 $\lim_{t\to t_0}\mathbf{r}(t)=\mathbf{p}$ 且在 $t_0$ 的某去心鄰域內恆有 $\mathbf{r}(t)\ne\mathbf{p}$ 的路徑，則單變數極限亦必存在且等於同一數值：</p>
+  $$\lim_{t\to t_0} f\bigl(\mathbf{r}(t)\bigr) = L.$$
+  <p><strong>逆否命題（判別不存在）</strong>：若存在兩條趨近 $\mathbf{p}$ 的路徑 $\mathbf{r}_1(t),\,\mathbf{r}_2(t)$ 使得 $\lim_{t\to t_0} f(\mathbf{r}_1(t)) \ne \lim_{t\to t_0} f(\mathbf{r}_2(t))$，或者沿某一條路徑極限根本不存在，則 $\lim_{\mathbf{x}\to\mathbf{p}} f(\mathbf{x})$ <strong>不存在</strong>。</p>
+  <details><summary>看完整證明</summary><div>
+    <p>任給 $\varepsilon\gt 0$。因 $\lim_{\mathbf{x}\to\mathbf{p}} f(\mathbf{x})=L$，存在 $\delta\gt 0$ 使得對所有 $\mathbf{x}\in D$，只要 $0\lt\|\mathbf{x}-\mathbf{p}\|\lt\delta$ 就有 $|f(\mathbf{x})-L|\lt\varepsilon$。</p>
+    <p>另一方面，因 $\lim_{t\to t_0}\mathbf{r}(t)=\mathbf{p}$ 且在 $t_0$ 的某去心鄰域 $0\lt|t-t_0|\lt\eta_1$ 內 $\mathbf{r}(t)\in D\setminus\{\mathbf{p}\}$，由向量極限定義存在 $\eta_2\gt 0$ 使得 $0\lt|t-t_0|\lt\eta_2 \implies \|\mathbf{r}(t)-\mathbf{p}\|\lt\delta$。</p>
+    <p>取 $\eta = \min(\eta_1,\eta_2)\gt 0$。對所有滿足 $0\lt|t-t_0|\lt\eta$ 的 $t$，皆有 $\mathbf{r}(t)\in D$ 且 $0\lt\|\mathbf{r}(t)-\mathbf{p}\|\lt\delta$，於是 $|f(\mathbf{r}(t))-L|\lt\varepsilon$。此即證明 $\lim_{t\to t_0} f(\mathbf{r}(t))=L$。逆否命題由邏輯等價性直接成立。 $\blacksquare$</p>
+  </div></details>
+</div>
+
+<figure>
+  <svg viewBox="0 0 500 265" width="500" height="265" style="max-width:500px;width:100%;height:auto;" role="img" aria-label="多條路徑逼近原點：直線族 y = mx 與拋物線 y = x平方 示意圖">
+    <defs>
+      <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+      </marker>
+    </defs>
+    <rect x="8" y="8" width="484" height="249" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <!-- 坐標軸 (原點 245, 165) -->
+    <line x1="40" y1="165" x2="462" y2="165" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-p)"/>
+    <line x1="245" y1="242" x2="245" y2="26" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-p)"/>
+    <text x="468" y="169" font-size="14" font-weight="bold" fill="#334155">x</text>
+    <text x="255" y="34" font-size="14" font-weight="bold" fill="#334155">y</text>
+    <!-- 去心開球 B_delta(0,0) -->
+    <circle cx="245" cy="165" r="56" fill="#fef3c7" fill-opacity="0.45" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5,4"/>
+    <text x="122" y="196" font-size="13" fill="#b45309" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="4">B_δ*(0,0)</text>
+    <!-- 路徑 1：y = x -->
+    <line x1="120" y1="240" x2="385" y2="81" stroke="#2563eb" stroke-width="2.2"/>
+    <text x="394" y="80" font-size="13" font-weight="bold" fill="#2563eb" paint-order="stroke" stroke="#fff" stroke-width="4">直線 y = mx</text>
+    <!-- 路徑 2：y = 2x -->
+    <line x1="196" y1="242" x2="314" y2="56" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <text x="272" y="46" font-size="13" fill="#0284c7" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="4">直線 y = 2x</text>
+    <!-- 路徑 3：拋物線 y = x^2 -->
+    <path d="M 105 42 Q 245 288 385 42" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+    <text x="108" y="64" font-size="13" font-weight="bold" fill="#dc2626" paint-order="stroke" stroke="#fff" stroke-width="4">拋物線 y = kx²</text>
+    <!-- 路徑 4：y = 0 (高亮一段) -->
+    <line x1="315" y1="165" x2="430" y2="165" stroke="#15803d" stroke-width="2.6"/>
+    <text x="382" y="190" font-size="13" font-weight="bold" fill="#15803d" paint-order="stroke" stroke="#fff" stroke-width="4">沿 x 軸 (y=0)</text>
+    <!-- 原點標記 -->
+    <circle cx="245" cy="165" r="4.5" fill="#fff" stroke="#0f172a" stroke-width="2.2"/>
+    <text x="256" y="182" font-size="13" font-weight="bold" fill="#0f172a" paint-order="stroke" stroke="#fff" stroke-width="4">(0,0)</text>
+  </svg>
+  <figcaption>圖 3　在 $\mathbb{R}^2$ 中逼近原點有無窮多條路徑；即使沿所有直線 $y=mx$ 極限都相同，沿拋物線 $y=kx^2$ 仍可能得到不同數值。</figcaption>
+</figure>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 3　路徑檢驗法（含沿所有直線相同、沿拋物線不同之反例）</span>
+  <p>證明下列兩個二元函數極限皆不存在：</p>
+  <ol>
+    <li>$\displaystyle\lim_{(x,y)\to(0,0)} \frac{2x^2 - y^2}{x^2 + y^2}$。</li>
+    <li>$\displaystyle\lim_{(x,y)\to(0,0)} \frac{x^2 y}{x^4 + y^2}$。</li>
+  </ol>
+  <details><summary>看完整證明</summary><div>
+    <ol>
+      <li>沿 $x$ 軸（$y=0,\ x\ne 0$）逼近原點：
+      $$\lim_{x\to 0} \frac{2x^2 - 0}{x^2 + 0} = \lim_{x\to 0} 2 = 2.$$
+      沿 $y$ 軸（$x=0,\ y\ne 0$）逼近原點：
+      $$\lim_{y\to 0} \frac{0 - y^2}{0 + y^2} = \lim_{y\to 0} (-1) = -1.$$
+      因 $2\ne -1$，由定理 4 知原極限不存在。</li>
+      <li>先檢查所有通過原點的直線路徑：
+      <ul>
+        <li>沿 $y$ 軸（$x=0,\ y\ne 0$）：函數值恆為 $\dfrac{0}{y^2} = 0$，極限為 $0$。</li>
+        <li>沿直線 $y=mx$（$x\ne 0$）：若 $m=0$ 則函數值恆為 $0$；若 $m\ne 0$ 則
+        $$\lim_{x\to 0} \frac{x^2(mx)}{x^4 + m^2 x^2} = \lim_{x\to 0} \frac{mx}{x^2 + m^2} = \frac{0}{m^2} = 0.$$</li>
+      </ul>
+      可見沿<strong>所有通過原點的直線</strong>逼近，極限都是 $0$！然而這仍不足以保證極限存在。觀察分母 $x^4+y^2$，我們改取使 $y^2$ 與 $x^4$ 同階的拋物線路徑 $y = kx^2$（$x\ne 0$）：
+      $$\lim_{x\to 0} \frac{x^2(kx^2)}{x^4 + (kx^2)^2} = \lim_{x\to 0} \frac{k x^4}{(1+k^2)x^4} = \frac{k}{1+k^2}.$$
+      取 $k=1$（沿拋物線 $y=x^2$）得極限 $\dfrac{1}{2}$，與沿直線 $y=0$ 所得的 $0$ 不相等！由定理 4 知 $\displaystyle\lim_{(x,y)\to(0,0)} \frac{x^2 y}{x^4 + y^2}$ <strong>不存在</strong>。 $\blacksquare$</li>
+    </ol>
+  </div></details>
+</div>
+
+<h3>3.3 證明極限存在：$\varepsilon$-$\delta$、夾擠定理與極坐標一致上界</h3>
+<p>路徑檢驗法只能用來否定極限存在。要正面證明 $\lim_{(x,y)\to(0,0)} f(x,y) = L$ 存在，必須對所有方向同時給出控制——亦即利用不等式把 $|f(x,y)-L|$ 上界成只依賴距離 $r=\sqrt{x^2+y^2}$ 且當 $r\to 0^+$ 趨近於 $0$ 的函數 $g(r)$。實戰上常用以下三個基本不等式：</p>
+<ul>
+  <li>$|x| \le \sqrt{x^2+y^2}$，$|y| \le \sqrt{x^2+y^2}$；</li>
+  <li>算幾不等式（AM–GM）：$|xy| \le \dfrac{x^2+y^2}{2}$；</li>
+  <li>極坐標代換（<a href="lesson_6_參數方程式與極坐標微積分.html">本冊第 6 課〈參數方程式與極坐標微積分〉</a>）：令 $x=r\cos\theta,\,y=r\sin\theta$（$r\gt 0$），並用 $|\cos\theta|\le 1,\,|\sin\theta|\le 1$ 徹底消去 $\theta$。</li>
+</ul>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 4　嚴格證明二元極限存在（極坐標一致上界與 $\varepsilon$-$\delta$ 雙法）</span>
+  <p>求下列極限並給出嚴格證明：</p>
+  <ol>
+    <li>$\displaystyle\lim_{(x,y)\to(0,0)} \frac{3x^2 y}{x^2 + y^2}$。</li>
+    <li>$\displaystyle\lim_{(x,y)\to(0,0)} \frac{x^3 - y^3}{x^2 + y^2}$。</li>
+  </ol>
+  <details><summary>看完整證明</summary><div>
+    <ol>
+      <li><strong>答案為 $0$</strong>。<br>
+      <strong>方法一（極坐標一致上界＋夾擠定理）</strong>：令 $x=r\cos\theta,\ y=r\sin\theta$（$r=\sqrt{x^2+y^2}\gt 0$），對所有 $\theta\in\mathbb{R}$ 有
+      $$0 \le \left|\frac{3x^2 y}{x^2 + y^2} - 0\right| = \left|\frac{3r^3\cos^2\theta\sin\theta}{r^2}\right| = 3r\,|\cos^2\theta\sin\theta| \le 3r.$$
+      由於上界 $g(r)=3r$ 完全與 $\theta$ 無關，且 $\lim_{r\to 0^+} 3r = 0$，由夾擠定理（定理 3）知原極限為 $0$。<br>
+      <strong>方法二（直接 $\varepsilon$-$\delta$）</strong>：任給 $\varepsilon\gt 0$，取 $\delta = \dfrac{\varepsilon}{3}\gt 0$。對所有滿足 $0\lt\sqrt{x^2+y^2}\lt\delta$ 的 $(x,y)$，因 $\dfrac{x^2}{x^2+y^2}\le 1$ 且 $|y|\le\sqrt{x^2+y^2}$，有
+      $$\left|\frac{3x^2 y}{x^2 + y^2} - 0\right| = 3\cdot\frac{x^2}{x^2+y^2}\cdot|y| \le 3\sqrt{x^2+y^2} \lt 3\delta = \varepsilon.$$
+      依定義 6 得證。</li>
+      <li><strong>答案為 $0$</strong>。令 $x=r\cos\theta,\ y=r\sin\theta$（$r\gt 0$），對所有 $\theta\in\mathbb{R}$ 皆有
+      $$0 \le \left|\frac{x^3 - y^3}{x^2 + y^2} - 0\right| = r\,|\cos^3\theta - \sin^3\theta| \le r(|\cos^3\theta| + |\sin^3\theta|) \le 2r.$$
+      （或者不用極坐標：$|x^3-y^3|\le |x|^3+|y|^3 \le x^2\sqrt{x^2+y^2}+y^2\sqrt{x^2+y^2} = (x^2+y^2)^{3/2}$，故比值絕對值 $\le \sqrt{x^2+y^2}$——甚至比 $2r$ 更緊！）任給 $\varepsilon\gt 0$，取 $\delta=\varepsilon$（用極坐標界則取 $\delta=\varepsilon/2$），當 $0\lt\sqrt{x^2+y^2}\lt\delta$ 時即有 $|f(x,y)-0|\lt\varepsilon$。故原極限為 $0$。 $\blacksquare$</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 警訊：極坐標代換的致命陷阱——「對每個固定 $\theta$ 收斂」$\ne$「極限存在」！</span>
+  <p>許多同學在計算極限時，代入 $x=r\cos\theta,\,y=r\sin\theta$ 後直接把 $\theta$ 當常數令 $r\to 0^+$，誤以為只要算出同一個數 $L$ 就代表極限存在。請看例題 3(2) 的反例 $f(x,y)=\dfrac{x^2 y}{x^4+y^2}$：</p>
+  $$f(r\cos\theta, r\sin\theta) = \frac{r^3\cos^2\theta\sin\theta}{r^4\cos^4\theta + r^2\sin^2\theta} = \frac{r\cos^2\theta\sin\theta}{r^2\cos^4\theta + \sin^2\theta}.$$
+  <ul>
+    <li>若<strong>固定 $\theta$</strong> 令 $r\to 0^+$：當 $\sin\theta=0$ 時分子為 $0$，比值恆為 $0$；當 $\sin\theta\ne 0$ 時分母趨近於 $\sin^2\theta\ne 0$ 而分子趨近於 $0$，極限仍為 $0$！</li>
+    <li>但<strong>這只等價於檢查了所有通過原點的射線</strong>！當 $\theta$ 隨 $r$ 一起變小、滿足 $\sin\theta = r\cos^2\theta$（對應拋物線 $y\approx x^2$）時，分母的 $\sin^2\theta$ 也會跟著變小至與 $r^2\cos^4\theta$ 同階，使函數值衝到 $\dfrac{1}{2}$！</li>
+  </ul>
+  <p><strong>正確準則</strong>：利用極坐標證明 $\lim_{(x,y)\to(0,0)} f(x,y)=L$ 時，必須找到一個<strong>完全不含 $\theta$</strong> 的上界函數 $g(r)$，使得對所有 $\theta\in[0,2\pi)$ 皆成立
+  $$\bigl|f(r\cos\theta, r\sin\theta) - L\bigr| \le g(r) \qquad \text{且} \qquad \lim_{r\to 0^+} g(r) = 0.$$
+  少了「與 $\theta$ 無關的一致上界」，極坐標推論便無效！</p>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、多變數函數的連續性</h2>
+
+<h3>4.1 嚴格定義與連續函數的運算性質</h3>
+
+<div class="box def">
+  <span class="label">📘 定義 7（多變數函數的連續性）</span>
+  <p>設 $f:D\subseteq\mathbb{R}^n\to\mathbb{R}$，且 $\mathbf{p}\in D$。若</p>
+  $$\forall \varepsilon\gt 0,\ \exists \delta\gt 0\ \text{使得}\ \forall \mathbf{x}\in D,\quad \|\mathbf{x}-\mathbf{p}\|\lt \delta \implies |f(\mathbf{x})-f(\mathbf{p})|\lt \varepsilon,$$
+  <p>則稱 $f$ 在點 $\mathbf{p}$ <strong>連續（continuous）</strong>。若 $\mathbf{p}$ 是 $D$ 的聚點，此條件等價於三件事同時成立：(1) $f(\mathbf{p})$ 有定義；(2) $\lim_{\mathbf{x}\to\mathbf{p}} f(\mathbf{x})$ 存在；(3) $\lim_{\mathbf{x}\to\mathbf{p}} f(\mathbf{x}) = f(\mathbf{p})$。（若 $\mathbf{p}$ 為 $D$ 的孤立點，則取足夠小的 $\delta$ 使 $B_\delta(\mathbf{p})\cap D=\{\mathbf{p}\}$，故自動連續。）若 $f$ 在 $D$ 的每一點皆連續，則稱 $f$ 在 $D$ 上連續。</p>
+</div>
+
+<div class="box thm">
+  <span class="label">📐 定理 5（連續函數的合成性質）</span>
+  <p>設 $f:D\subseteq\mathbb{R}^n\to\mathbb{R}$ 在點 $\mathbf{p}\in D$ 處連續，且單變數函數 $h:I\subseteq\mathbb{R}\to\mathbb{R}$ 滿足 $f(D)\subseteq I$ 並在 $y_0 = f(\mathbf{p})$ 處連續。則合成函數 $(h\circ f)(\mathbf{x}) = h\bigl(f(\mathbf{x})\bigr)$ 在點 $\mathbf{p}$ 處連續。</p>
+  <details><summary>看完整證明</summary><div>
+    <p>任給 $\varepsilon\gt 0$。因 $h$ 在 $y_0=f(\mathbf{p})$ 處連續，存在 $\eta\gt 0$ 使得對所有 $y\in I$，</p>
+    $$|y - f(\mathbf{p})|\lt \eta \implies |h(y) - h(f(\mathbf{p}))|\lt \varepsilon.$$
+    <p>又因 $f$ 在 $\mathbf{p}$ 處連續，對應上述 $\eta\gt 0$，存在 $\delta\gt 0$ 使得對所有 $\mathbf{x}\in D$，</p>
+    $$\|\mathbf{x}-\mathbf{p}\|\lt \delta \implies |f(\mathbf{x}) - f(\mathbf{p})|\lt \eta.$$
+    <p>由於 $f(\mathbf{x})\in I$，將兩個蘊含銜接即得：對所有 $\mathbf{x}\in D$，只要 $\|\mathbf{x}-\mathbf{p}\|\lt\delta$，便有 $|h(f(\mathbf{x})) - h(f(\mathbf{p}))|\lt\varepsilon$。故 $h\circ f$ 在 $\mathbf{p}$ 處連續。 $\blacksquare$</p>
+  </div></details>
+</div>
+
+<p>由坐標投影函數 $\pi_i(x_1,\dots,x_n)=x_i$ 的連續性（因 $|x_i-p_i|\le \|\mathbf{x}-\mathbf{p}\|$，取 $\delta=\varepsilon$ 即可）結合四則極限法則與定理 5，立得以下日常運算基礎：</p>
+<ul>
+  <li>任何<strong>多變數多項式函數</strong>（如 $P(x,y)=3x^2y - 5y^4 + 7$）在全空間 $\mathbb{R}^n$ 上處處連續；</li>
+  <li>任何<strong>有理函數</strong> $P(\mathbf{x})/Q(\mathbf{x})$ 在所有滿足 $Q(\mathbf{x})\ne 0$ 的點上皆連續；</li>
+  <li>與單變數初等連續函數（如 $\sin u,\,e^u,\,\ln u,\,\sqrt{u}$）合成後，只要內外層定義域配合，亦在對應點連續。</li>
+</ul>
+
+<h3>4.2 可去間斷點與本質間斷點</h3>
+<p>若 $\mathbf{p}$ 為定義域的聚點而 $f$ 在 $\mathbf{p}$ 不連續，依極限是否存在可分為兩類：</p>
+<ul>
+  <li><strong>可去間斷點（removable discontinuity）</strong>：$\lim_{\mathbf{x}\to\mathbf{p}} f(\mathbf{x}) = L$ 存在且有限，只是 $f(\mathbf{p})$ 未定義或 $f(\mathbf{p})\ne L$。此時只要重新定義 $f(\mathbf{p})=L$ 就能「修補」成連續函數。</li>
+  <li><strong>本質間斷點（essential discontinuity）</strong>：$\lim_{\mathbf{x}\to\mathbf{p}} f(\mathbf{x})$ 不存在（例如不同路徑極限相異，或趨近無窮大），無論怎麼修改 $f(\mathbf{p})$ 的數值都無法使其連續。</li>
+</ul>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 5　連續性判定與可去間斷點修補</span>
+  <ol>
+    <li>設 $f(x,y) = \dfrac{\sin(x^2+y^2)}{x^2+y^2}$（$(x,y)\ne(0,0)$）。問 $(0,0)$ 是可去間斷點還是本質間斷點？若可修補，應如何定義 $f(0,0)$ 使 $f$ 在 $\mathbb{R}^2$ 上處處連續？</li>
+    <li>判定下列兩個定義於 $\mathbb{R}^2$ 的函數在原點 $(0,0)$ 是否連續：
+    $$g(x,y)=\begin{cases}\dfrac{x^2 y^2}{x^2+y^2}, & (x,y)\ne(0,0),\\[4pt] 0, & (x,y)=(0,0),\end{cases} \qquad h(x,y)=\begin{cases}\dfrac{xy}{x^2+y^2}, & (x,y)\ne(0,0),\\[4pt] 0, & (x,y)=(0,0).\end{cases}$$</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <ol>
+      <li>當 $(x,y)\ne(0,0)$ 時，分子分母皆為連續函數且分母非零，故 $f$ 在 $\mathbb{R}^2\setminus\{(0,0)\}$ 上處處連續。考察原點極限：令 $u = x^2+y^2$，當 $(x,y)\to(0,0)$ 時有 $u\to 0^+$，由單變數基本極限 $\lim_{u\to 0}\dfrac{\sin u}{u} = 1$（配合定理 5 的合成論證，對任意 $\varepsilon\gt 0$ 存在 $\eta\gt 0$ 使 $0\lt u\lt\eta \implies \left|\frac{\sin u}{u}-1\right|\lt\varepsilon$，取 $\delta=\sqrt{\eta}$ 即得）知
+      $$\lim_{(x,y)\to(0,0)} \frac{\sin(x^2+y^2)}{x^2+y^2} = 1.$$
+      故 $(0,0)$ 為<strong>可去間斷點</strong>，只要定義 <strong>$f(0,0)=1$</strong>，即可使 $f$ 在 $\mathbb{R}^2$ 處處連續。</li>
+      <li>對 $g(x,y)$：當 $(x,y)\ne(0,0)$ 時，由算幾不等式 $x^2 y^2 \le \left(\dfrac{x^2+y^2}{2}\right)^2 = \dfrac{(x^2+y^2)^2}{4}$，得
+      $$0 \le \left|\frac{x^2 y^2}{x^2+y^2}\right| \le \frac{x^2+y^2}{4}.$$
+      當 $(x,y)\to(0,0)$ 時右端趨近於 $0$，由夾擠定理知 $\lim_{(x,y)\to(0,0)} g(x,y) = 0 = g(0,0)$，故 $g$ 在 $(0,0)$ <strong>連續</strong>。<br>
+      對 $h(x,y)$：沿 $y=0$（$x\ne 0$）極限為 $0$，但沿 $y=x$（$x\ne 0$）有 $h(x,x) = \dfrac{x^2}{2x^2} = \dfrac{1}{2}$。兩路徑極限不同，故 $\lim_{(x,y)\to(0,0)} h(x,y)$ 不存在，$h$ 在 $(0,0)$ 為<strong>本質間斷點（不連續）</strong>。</li>
+    </ol>
+  </div></details>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、偏導數與高階偏導數</h2>
+
+<h3>5.1 偏導數的嚴格定義與幾何意義</h3>
+<p>若想知道曲面 $z=f(x,y)$ 在點 $(a,b)$ 處的變化率，最直覺的做法是「先把其中一個變數鎖死為常數，只讓另一個變數微調」，這樣就退化成單變數函數的導數。</p>
+
+<div class="box def">
+  <span class="label">📘 定義 8（二元函數的一階偏導數）</span>
+  <p>設 $f(x,y)$ 定義於包含 $(a,b)$ 的某開球內。$f$ 在 $(a,b)$ 處對 $x$ 與對 $y$ 的<strong>偏導數（partial derivatives）</strong>分別定義為以下單變數極限（若極限存在）：</p>
+  $$f_x(a,b) = \frac{\partial f}{\partial x}(a,b) = \lim_{h\to 0} \frac{f(a+h,\,b) - f(a,b)}{h},$$
+  $$f_y(a,b) = \frac{\partial f}{\partial y}(a,b) = \lim_{k\to 0} \frac{f(a,\,b+k) - f(a,b)}{k}.$$
+  <p>對 $n$ 元函數 $f(x_1,\dots,x_n)$，第 $i$ 個偏導數 $\dfrac{\partial f}{\partial x_i}(\mathbf{p})$ 即將其餘 $n-1$ 個變數固定為常數，僅對 $x_i$ 取單變數導數。</p>
+</div>
+
+<p><strong>幾何意義</strong>：用鉛直平面 $y=b$ 去切曲面 $z=f(x,y)$，會切出一條位於該平面上的空間曲線（截痕）$C_1: z=f(x,b)$；偏導數 $f_x(a,b)$ 正是曲線 $C_1$ 在點 $P(a,b,f(a,b))$ 處的切線斜率（切向量為 $(1,0,f_x(a,b))$）。同理，用平面 $x=a$ 切出的截痕 $C_2: z=f(a,y)$，其在 $P$ 點的切線斜率即為 $f_y(a,b)$（切向量為 $(0,1,f_y(a,b))$）。</p>
+
+<figure>
+  <svg viewBox="0 0 500 270" width="500" height="270" style="max-width:500px;width:100%;height:auto;" role="img" aria-label="偏導數 fx 與 fy 固定平面截痕與切線斜率幾何圖">
+    <defs>
+      <marker id="arr-pd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+      </marker>
+    </defs>
+    <rect x="8" y="8" width="484" height="254" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <!-- 三維軸線 (原點 165, 206) -->
+    <line x1="165" y1="224" x2="165" y2="28" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-pd)"/>
+    <line x1="165" y1="206" x2="450" y2="206" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-pd)"/>
+    <line x1="165" y1="206" x2="46" y2="252" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-pd)"/>
+    <text x="175" y="36" font-size="14" font-weight="bold" fill="#334155">z</text>
+    <text x="454" y="211" font-size="14" font-weight="bold" fill="#334155">y</text>
+    <text x="34" y="255" font-size="14" font-weight="bold" fill="#334155">x</text>
+
+    <!-- 曲面片 z = f(x,y) -->
+    <path d="M 105 142 Q 210 60 352 72 Q 395 110 385 156 Q 260 158 145 186 Q 112 168 105 142 Z" fill="#dbeafe" fill-opacity="0.52" stroke="#60a5fa" stroke-width="1.5"/>
+
+    <!-- 平面 y = b 截痕 C1 (紅) -->
+    <path d="M 185 168 Q 256 109 316 82" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+    <!-- 平面 x = a 截痕 C2 (綠) -->
+    <path d="M 145 128 Q 256 104 374 134" fill="none" stroke="#15803d" stroke-width="2.5"/>
+
+    <!-- 點 P(a,b,f(a,b)) 約在 (258, 114) -->
+    <!-- fx 切線 (紅虛線) -->
+    <line x1="196" y1="150" x2="328" y2="74" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5,3"/>
+    <!-- fy 切線 (綠虛線) -->
+    <line x1="184" y1="108" x2="348" y2="122" stroke="#166534" stroke-width="2" stroke-dasharray="5,3"/>
+
+    <!-- 垂直投影線至 xy 平面上的 (a,b,0) -->
+    <line x1="258" y1="114" x2="258" y2="226" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3"/>
+    <circle cx="258" cy="226" r="3.5" fill="#475569"/>
+    <text x="272" y="236" font-size="13" fill="#334155" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="4">(a, b, 0)</text>
+
+    <!-- 交點 P -->
+    <circle cx="258" cy="114" r="4.8" fill="#0f172a"/>
+    <text x="264" y="96" font-size="13" font-weight="bold" fill="#0f172a" paint-order="stroke" stroke="#fff" stroke-width="4">P(a, b, f(a,b))</text>
+
+    <!-- 清晰標籤 -->
+    <text x="352" y="54" font-size="13" font-weight="bold" fill="#b91c1c" paint-order="stroke" stroke="#fff" stroke-width="4">y=b 截痕，</text>
+    <text x="352" y="71" font-size="13" font-weight="bold" fill="#b91c1c" paint-order="stroke" stroke="#fff" stroke-width="4">斜率 f_x(a,b)</text>
+    <text x="366" y="152" font-size="13" font-weight="bold" fill="#166534" paint-order="stroke" stroke="#fff" stroke-width="4">x=a 截痕，</text>
+    <text x="366" y="169" font-size="13" font-weight="bold" fill="#166534" paint-order="stroke" stroke="#fff" stroke-width="4">斜率 f_y(a,b)</text>
+  </svg>
+  <figcaption>圖 4　偏導數 $f_x(a,b)$ 與 $f_y(a,b)$ 分別是固定 $y=b$ 與 $x=a$ 切出之空間截痕曲線在 $P$ 點的切線斜率。</figcaption>
+</figure>
+
+<h3>5.2 高階偏導數與「偏導數存在 $\not\Rightarrow$ 連續」</h3>
+<p>若 $f_x$ 與 $f_y$ 仍是 $(x,y)$ 的函數，可繼續對 $x$ 或 $y$ 求偏導數，得到四個<strong>二階偏導數</strong>：</p>
+$$f_{xx} = \frac{\partial^2 f}{\partial x^2} = \frac{\partial}{\partial x}\!\left(\frac{\partial f}{\partial x}\right),\qquad f_{xy} = \frac{\partial^2 f}{\partial y\,\partial x} = \frac{\partial}{\partial y}\!\left(\frac{\partial f}{\partial x}\right),$$
+$$f_{yx} = \frac{\partial^2 f}{\partial x\,\partial y} = \frac{\partial}{\partial x}\!\left(\frac{\partial f}{\partial y}\right),\qquad f_{yy} = \frac{\partial^2 f}{\partial y^2} = \frac{\partial}{\partial y}\!\left(\frac{\partial f}{\partial y}\right).$$
+<p>請注意記號順序的約定：下標記法 $f_{xy}$ 是<strong>由左而右</strong>先對 $x$ 偏微、再對 $y$ 偏微；而 Leibniz 記法 $\dfrac{\partial^2 f}{\partial y\,\partial x} = \dfrac{\partial}{\partial y}\left(\dfrac{\partial f}{\partial x}\right)$ 是<strong>由右而左</strong>先對 $x$ 偏微、再對 $y$ 偏微。</p>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 6　高階偏導數計算，與「偏導數存在卻不連續」反例</span>
+  <ol>
+    <li>設 $f(x,y) = x^2 e^{xy} + \ln(x^2 + y^2 + 1)$，求 $f_x,\,f_y$ 與四個二階偏導數在點 $(1,0)$ 的值。</li>
+    <li>回顧例題 5 的函數 $h(x,y)=\begin{cases}\dfrac{xy}{x^2+y^2}, & (x,y)\ne(0,0),\\ 0, & (x,y)=(0,0).\end{cases}$ 證明 $h_x(0,0)$ 與 $h_y(0,0)$ 皆存在且等於 $0$，但 $h$ 在 $(0,0)$ 處<strong>不連續</strong>。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <ol>
+      <li>先求一階偏導數（將另一變數視為常數，套用乘積律與連鎖律）：
+      $$f_x(x,y) = 2x e^{xy} + x^2 y e^{xy} + \frac{2x}{x^2+y^2+1} = (2x+x^2 y)e^{xy} + \frac{2x}{x^2+y^2+1},$$
+      $$f_y(x,y) = x^3 e^{xy} + \frac{2y}{x^2+y^2+1}.$$
+      代入 $(1,0)$ 得 $f_x(1,0) = 2\cdot 1 + \dfrac{2}{2} = 3$，$f_y(1,0) = 1\cdot 1 + 0 = 1$。<br>
+      再求四個二階偏導數：
+      $$f_{xx}(x,y) = (2 + 2xy)e^{xy} + (2x+x^2y)y e^{xy} + \frac{2(x^2+y^2+1)-4x^2}{(x^2+y^2+1)^2},$$
+      $$f_{xy}(x,y) = x^2 e^{xy} + (2x+x^2y)x e^{xy} - \frac{4xy}{(x^2+y^2+1)^2} = (3x^2 + x^3 y)e^{xy} - \frac{4xy}{(x^2+y^2+1)^2},$$
+      $$f_{yx}(x,y) = 3x^2 e^{xy} + x^3 y e^{xy} - \frac{4xy}{(x^2+y^2+1)^2},$$
+      $$f_{yy}(x,y) = x^4 e^{xy} + \frac{2(x^2+y^2+1)-4y^2}{(x^2+y^2+1)^2}.$$
+      代入 $(1,0)$ 得：
+      $$f_{xx}(1,0) = 2 + 0 + \frac{4-4}{4} = 2,\qquad f_{xy}(1,0) = f_{yx}(1,0) = 3,\qquad f_{yy}(1,0) = 1 + \frac{4}{4} = 2.$$</li>
+      <li>對分段函數在分界點 $(0,0)$ 處，必須直接回到<strong>定義 8</strong> 計算偏導數：
+      $$h_x(0,0) = \lim_{t\to 0} \frac{h(t,0) - h(0,0)}{t} = \lim_{t\to 0} \frac{0 - 0}{t} = 0,$$
+      $$h_y(0,0) = \lim_{t\to 0} \frac{h(0,t) - h(0,0)}{t} = \lim_{t\to 0} \frac{0 - 0}{t} = 0.$$
+      可見兩個偏導數在 $(0,0)$ 皆存在且為 $0$。然而在例題 5 中我們已證沿 $y=x$ 逼近時 $h(x,x)=\dfrac{1}{2}\ne 0$，故 $h$ 在 $(0,0)$ <strong>不連續</strong>！<br>
+      幾何直覺：偏導數只看「沿 $x$ 軸與 $y$ 軸」兩條截痕，對 $h$ 而言這兩條軸線上的高度恆為 $0$（完全平坦），卻對斜線 $y=x$ 上高達 $\frac{1}{2}$ 的山脊視而不見！</li>
+    </ol>
+  </div></details>
+</div>
+
+<h3>5.3 Clairaut／Schwarz 混合偏導數對稱定理與 Peano 反例</h3>
+<p>在例題 6(1) 中，我們看到 $f_{xy}$ 與 $f_{yx}$ 完全相等。這是巧合，還是普遍規律？下面我們利用單變數 Lagrange 中值定理（<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">本冊第 2 課〈中值定理體系、隱微分與牛頓法〉</a>）給出混合偏導數對稱定理的完整嚴格證明。</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 6（Clairaut／Schwarz 混合偏導數對稱定理）</span>
+  <p>設函數 $f(x,y)$ 定義在包含 $(a,b)$ 的開球 $B_r(a,b)$ 上。若一階偏導數 $f_x,\,f_y$ 與二階混合偏導數 $f_{xy},\,f_{yx}$ 在 $B_r(a,b)$ 內皆存在，且 $f_{xy}$ 與 $f_{yx}$ 在點 $(a,b)$ 處<strong>連續</strong>，則</p>
+  $$f_{xy}(a,b) = f_{yx}(a,b).$$
+  <details><summary>看完整證明</summary><div>
+    <p>取足夠小的正數 $\delta\gt 0$ 使得正方形 $[a-\delta,a+\delta]\times[b-\delta,b+\delta]\subseteq B_r(a,b)$（例如取 $\delta = r/2$）。對任意滿足 $0\lt |h|\lt \delta$ 與 $0\lt |k|\lt \delta$ 的實數 $h,k$，定義<strong>二階差分</strong>：</p>
+    $$\Delta(h,k) = f(a+h,\,b+k) - f(a+h,\,b) - f(a,\,b+k) + f(a,b).$$
+    <p>我們用兩種不同順序配對 $\Delta(h,k)$，並各套用兩次單變數 Lagrange 中值定理：</p>
+    <ol>
+      <li><strong>先對 $x$、再對 $y$</strong>：固定 $k$，定義單變數函數 $\phi(x) = f(x,b+k) - f(x,b)$，則 $\Delta(h,k) = \phi(a+h) - \phi(a)$。因 $f_x$ 在正方形內處處存在，故 $\phi$ 在以 $a$ 與 $a+h$ 為端點的閉區間上可微（因而連續）。由 Lagrange 中值定理，存在 $c_1$ 嚴格介於 $a$ 與 $a+h$ 之間，使得
+      $$\Delta(h,k) = h\,\phi'(c_1) = h\bigl(f_x(c_1,\,b+k) - f_x(c_1,\,b)\bigr).$$
+      接著固定 $c_1$，考察單變數函數 $y \mapsto f_x(c_1,y)$。因 $f_{xy}$ 在正方形內處處存在，此函數在以 $b$ 與 $b+k$ 為端點的閉區間上可微，再套用一次 Lagrange 中值定理，存在 $d_1$ 嚴格介於 $b$ 與 $b+k$ 之間，使得
+      $$\Delta(h,k) = hk\,f_{xy}(c_1,\,d_1).$$</li>
+      <li><strong>先對 $y$、再對 $x$</strong>：固定 $h$，定義單變數函數 $\psi(y) = f(a+h,y) - f(a,y)$，則 $\Delta(h,k) = \psi(b+k) - \psi(b)$。因 $f_y$ 在正方形內存在，由 Lagrange 中值定理存在 $d_2$ 嚴格介於 $b$ 與 $b+k$ 之間，使得
+      $$\Delta(h,k) = k\,\psi'(d_2) = k\bigl(f_y(a+h,\,d_2) - f_y(a,\,d_2)\bigr).$$
+      再固定 $d_2$，對 $x\mapsto f_y(x,d_2)$ 套用 Lagrange 中值定理（因 $f_{yx}$ 在正方形內存在），存在 $c_2$ 嚴格介於 $a$ 與 $a+h$ 之間，使得
+      $$\Delta(h,k) = hk\,f_{yx}(c_2,\,d_2).$$</li>
+    </ol>
+    <p>由於 $h\ne 0$ 且 $k\ne 0$，比較兩種表達式並同除以 $hk$，得</p>
+    $$f_{xy}(c_1,\,d_1) = f_{yx}(c_2,\,d_2).$$
+    <p>現在特別取 $h = k = t \ne 0$（$|t|\lt\delta$）並令 $t\to 0$。因 $|c_1-a|\lt |t|$、$|d_1-b|\lt |t|$，故 $(c_1,d_1)\to(a,b)$；同理 $(c_2,d_2)\to(a,b)$。由假設 $f_{xy}$ 與 $f_{yx}$ 在 $(a,b)$ 處連續，對等式兩端取 $t\to 0$ 的極限即得</p>
+    $$f_{xy}(a,b) = \lim_{t\to 0} f_{xy}(c_1,d_1) = \lim_{t\to 0} f_{yx}(c_2,d_2) = f_{yx}(a,b). \qquad \blacksquare$$
+  </div></details>
+</div>
+
+<p>如果去掉定理 6 中的「混合偏導數連續」條件，結論還成立嗎？答案是否定的！下面這個由 Giuseppe Peano 提出的反例展示了 $f_{xy}(0,0) \ne f_{yx}(0,0)$ 的確可能發生。</p>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 7　Peano 反例：當混合偏導數不連續時 $f_{xy}(0,0) \ne f_{yx}(0,0)$</span>
+  <p>考慮定義在 $\mathbb{R}^2$ 上的函數</p>
+  $$f(x,y) = \begin{cases} xy\,\dfrac{x^2 - y^2}{x^2 + y^2}, & (x,y)\ne(0,0), \\[6pt] 0, & (x,y)=(0,0). \end{cases}$$
+  <p>計算 $f_{xy}(0,0)$ 與 $f_{yx}(0,0)$，驗證兩者不相等，並說明這為何不違背定理 6。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>步驟一：計算在原點與兩坐標軸上的一階偏導數。</strong><br>
+    在 $(0,0)$ 處，直接由定義 8 得：</p>
+    $$f_x(0,0) = \lim_{h\to 0}\frac{f(h,0)-f(0,0)}{h} = 0, \qquad f_y(0,0) = \lim_{k\to 0}\frac{f(0,k)-f(0,0)}{k} = 0.$$
+    <p>當 $(x,y)\ne(0,0)$ 時，以商律直接微分：</p>
+    $$f_x(x,y) = y\cdot\frac{(3x^2-y^2)(x^2+y^2) - (x^3-xy^2)(2x)}{(x^2+y^2)^2} = \frac{y(x^4 + 4x^2y^2 - y^4)}{(x^2+y^2)^2},$$
+    $$f_y(x,y) = x\cdot\frac{(x^2-3y^2)(x^2+y^2) - (x^2y-y^3)(2y)}{(x^2+y^2)^2} = \frac{x(x^4 - 4x^2y^2 - y^4)}{(x^2+y^2)^2}.$$
+    <p>特別地，對任意 $y\ne 0$ 代入 $x=0$ 得 $f_x(0,y) = \dfrac{-y^5}{y^4} = -y$（且 $y=0$ 時 $f_x(0,0)=0=-0$，故對所有 $y\in\mathbb{R}$ 皆有 $f_x(0,y)=-y$）；對任意 $x\ne 0$ 代入 $y=0$ 得 $f_y(x,0) = \dfrac{x^5}{x^4} = x$（且 $x=0$ 時亦成立，故對所有 $x\in\mathbb{R}$ 皆有 $f_y(x,0)=x$）。</p>
+    <p><strong>步驟二：依定義計算 $(0,0)$ 處的混合偏導數。</strong></p>
+    $$f_{xy}(0,0) = \lim_{k\to 0}\frac{f_x(0,k) - f_x(0,0)}{k} = \lim_{k\to 0}\frac{-k - 0}{k} = -1,$$
+    $$f_{yx}(0,0) = \lim_{h\to 0}\frac{f_y(h,0) - f_y(0,0)}{h} = \lim_{h\to 0}\frac{h - 0}{h} = 1.$$
+    <p>因此 $f_{xy}(0,0) = -1 \ne 1 = f_{yx}(0,0)$！</p>
+    <p><strong>步驟三：為何不違背定理 6？</strong><br>
+    當 $(x,y)\ne(0,0)$ 時，將 $f_x(x,y)$ 對 $y$ 偏微並化簡可得</p>
+    $$f_{xy}(x,y) = \frac{x^6 + 9x^4y^2 - 9x^2y^4 - y^6}{(x^2+y^2)^3}.$$
+    <p>沿 $x$ 軸（$y=0,\ x\ne 0$）逼近原點得 $f_{xy}(x,0) = 1$；沿 $y$ 軸（$x=0,\ y\ne 0$）逼近原點得 $f_{xy}(0,y) = -1$。兩路徑極限不同，故 $f_{xy}$ 在 $(0,0)$ 處<strong>不連續</strong>，不滿足定理 6 的前提！</p>
+  </div></details>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、全微分、切平面與可微性的嚴格定義</h2>
+
+<h3>6.1 為什麼不能用「偏導數存在」定義可微？</h3>
+<p>在單變數微積分裡，$f$ 在 $a$ 可微意味著「曲線在 $a$ 附近可以被切線 $L(x)=f(a)+f'(a)(x-a)$ 緊密貼合」，嚴格寫成</p>
+$$\lim_{\Delta x\to 0}\frac{f(a+\Delta x) - f(a) - f'(a)\Delta x}{\Delta x} = 0.$$
+<p>到了二元函數，我們剛才在例題 6(2) 看見：僅有偏導數存在甚至連「連續」都無法保證，更別提在 $(a,b)$ 處存在一張貼合曲面的切平面！因此，高維微積分把「存在線性近似且誤差為距離的高階無窮小」直接提升為<strong>可微性</strong>的嚴格定義。</p>
+
+<div class="box def">
+  <span class="label">📘 定義 9（二元函數的可微性、全微分與切平面）</span>
+  <p>設 $f(x,y)$ 定義於包含 $(a,b)$ 的某開球內。記 $\Delta x = x-a$、$\Delta y = y-b$ 與函數增量 $\Delta z = f(a+\Delta x,\,b+\Delta y) - f(a,b)$。</p>
+  <ol>
+    <li><strong>可微（differentiable）</strong>：若存在實數 $A, B$（下述定理 7 將證明必有 $A=f_x(a,b),\ B=f_y(a,b)$）使得
+    $$\lim_{(\Delta x,\Delta y)\to(0,0)} \frac{\Delta z - (A\,\Delta x + B\,\Delta y)}{\sqrt{(\Delta x)^2 + (\Delta y)^2}} = 0,$$
+    亦即 $\Delta z = A\,\Delta x + B\,\Delta y + o\bigl(\sqrt{(\Delta x)^2+(\Delta y)^2}\bigr)$，則稱 $f$ 在點 $(a,b)$ 處<strong>可微</strong>。</li>
+    <li><strong>切平面（tangent plane）與線性化（linearization）</strong>：當 $f$ 在 $(a,b)$ 可微時，平面
+    $$z = L(x,y) = f(a,b) + f_x(a,b)(x-a) + f_y(a,b)(y-b)$$
+    稱為曲面 $z=f(x,y)$ 在點 $(a,b,f(a,b))$ 處的<strong>切平面</strong>（法向量為 $\bigl(f_x(a,b),\,f_y(a,b),\,-1\bigr)$），函數 $L(x,y)$ 稱為 $f$ 在 $(a,b)$ 處的線性近似。</li>
+    <li><strong>全微分（total differential）</strong>：令 $dx=\Delta x,\ dy=\Delta y$，定義線性主部
+    $$dz = f_x(a,b)\,dx + f_y(a,b)\,dy$$
+    為 $f$ 在 $(a,b)$ 處的<strong>全微分</strong>，代表切平面上對應的高度變化量。</li>
+  </ol>
+</div>
+
+<figure>
+  <svg viewBox="0 0 500 275" width="500" height="275" style="max-width:500px;width:100%;height:auto;" role="img" aria-label="曲面與切平面線性近似誤差 dz 與 delta z 幾何對照圖">
+    <defs>
+      <marker id="arr-tp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+      </marker>
+    </defs>
+    <rect x="8" y="8" width="484" height="259" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <!-- 基準底面投影區 -->
+    <polygon points="72,226 356,246 446,204 170,188" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.3"/>
+    <!-- 切平面 (橘色半透明平行四邊形) -->
+    <polygon points="88,164 334,118 418,74 176,118" fill="#fed7aa" fill-opacity="0.52" stroke="#ea580c" stroke-width="1.8"/>
+    <!-- 曲面曲線 (藍色向下微彎，切於 P 點 212, 134) -->
+    <path d="M 96 184 Q 212 114 388 124" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+    <path d="M 134 114 Q 212 134 328 176" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+    <!-- 點 P(a,b,f(a,b)) 與其底面投影 (a,b) -->
+    <line x1="212" y1="134" x2="212" y2="212" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3"/>
+    <circle cx="212" cy="134" r="4.5" fill="#0f172a"/>
+    <circle cx="212" cy="212" r="3.5" fill="#475569"/>
+    <text x="152" y="218" font-size="13" font-weight="bold" fill="#334155" paint-order="stroke" stroke="#fff" stroke-width="4">(a, b)</text>
+    <text x="122" y="138" font-size="13" font-weight="bold" fill="#0f172a" paint-order="stroke" stroke="#fff" stroke-width="4">P(a,b,f(a,b))</text>
+
+    <!-- 鄰近點 (a+Δx, b+Δy) 位於 x=344 -->
+    <!-- 底面投影 (344, 212) -->
+    <line x1="212" y1="212" x2="344" y2="212" stroke="#475569" stroke-width="1.6"/>
+    <circle cx="344" cy="212" r="3.5" fill="#475569"/>
+    <text x="348" y="232" font-size="13" font-weight="bold" fill="#334155" paint-order="stroke" stroke="#fff" stroke-width="4">(a+Δx, b+Δy)</text>
+
+    <!-- 水平基準線 y=134 (高度 f(a,b)) -->
+    <line x1="212" y1="134" x2="352" y2="134" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+    <!-- 鉛直線於 x=344：切平面高度約 104，曲面高度約 120 -->
+    <line x1="344" y1="104" x2="344" y2="212" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3"/>
+    <!-- dz 線段：134 到 104 (橘) -->
+    <line x1="344" y1="134" x2="344" y2="104" stroke="#ea580c" stroke-width="3.2"/>
+    <!-- Δz 線段：134 到 120 (藍，稍微左移一點清楚呈現) -->
+    <line x1="336" y1="134" x2="336" y2="120" stroke="#2563eb" stroke-width="3.2"/>
+    <!-- 誤差 Δz - dz (紅) -->
+    <line x1="352" y1="120" x2="352" y2="104" stroke="#dc2626" stroke-width="2.6"/>
+    <circle cx="344" cy="104" r="3.8" fill="#ea580c"/>
+    <circle cx="344" cy="120" r="3.8" fill="#2563eb"/>
+
+    <!-- 標籤全錯開 -->
+    <text x="274" y="204" text-anchor="middle" font-size="13" fill="#475569" paint-order="stroke" stroke="#fff" stroke-width="4">r = √(Δx²+Δy²)</text>
+    <text x="292" y="130" font-size="13" font-weight="bold" fill="#2563eb" paint-order="stroke" stroke="#fff" stroke-width="4">Δz</text>
+    <text x="366" y="102" font-size="13" font-weight="bold" fill="#dc2626" paint-order="stroke" stroke="#fff" stroke-width="4">誤差 Δz−dz = o(r)</text>
+    <text x="366" y="150" font-size="13" font-weight="bold" fill="#ea580c" paint-order="stroke" stroke="#fff" stroke-width="4">dz（切平面增量）</text>
+    <text x="292" y="64" font-size="13" font-weight="bold" fill="#c2410c" paint-order="stroke" stroke="#fff" stroke-width="4">切平面 z = L(x,y)</text>
+    <text x="86" y="198" font-size="13" font-weight="bold" fill="#1d4ed8" paint-order="stroke" stroke="#fff" stroke-width="4">曲面 z = f(x,y)</text>
+  </svg>
+  <figcaption>圖 5　可微性的幾何意義：切平面增量 $dz$ 逼近真實高度變化 $\Delta z$，且兩者誤差 $\Delta z - dz$ 比底面距離 $\sqrt{\Delta x^2+\Delta y^2}$ 更快趨近於 $0$。</figcaption>
+</figure>
+
+<h3>6.2 可微性的兩大核心定理（完整嚴格證明）</h3>
+
+<div class="box thm">
+  <span class="label">📐 定理 7（可微 $\Rightarrow$ 連續且偏導數存在）</span>
+  <p>若 $f(x,y)$ 在點 $(a,b)$ 處依定義 9 可微（即存在常數 $A,B$ 使 $\Delta z = A\,\Delta x + B\,\Delta y + o\bigl(\sqrt{\Delta x^2+\Delta y^2}\bigr)$），則：</p>
+  <ol>
+    <li>偏導數 $f_x(a,b)$ 與 $f_y(a,b)$ 皆存在，且必有 $A = f_x(a,b)$、$B = f_y(a,b)$；</li>
+    <li>$f$ 在點 $(a,b)$ 處<strong>連續</strong>。</li>
+  </ol>
+  <details><summary>看完整證明</summary><div>
+    <p>依可微定義，當 $(\Delta x,\Delta y)\ne(0,0)$ 時定義餘項係數函數</p>
+    $$\eta(\Delta x,\Delta y) = \frac{f(a+\Delta x,\,b+\Delta y) - f(a,b) - A\,\Delta x - B\,\Delta y}{\sqrt{(\Delta x)^2+(\Delta y)^2}},$$
+    <p>則 $\lim_{(\Delta x,\Delta y)\to(0,0)} \eta(\Delta x,\Delta y) = 0$，且對非零增量有</p>
+    $$f(a+\Delta x,\,b+\Delta y) - f(a,b) = A\,\Delta x + B\,\Delta y + \eta(\Delta x,\Delta y)\sqrt{(\Delta x)^2+(\Delta y)^2}. \tag{$\star$}$$
+    <p><strong>證明 (1)</strong>：在 $(\star)$ 中取 $\Delta y = 0$、$\Delta x = h\ne 0$，此時 $\sqrt{h^2+0}=|h|$，兩邊同除以 $h$ 得</p>
+    $$\frac{f(a+h,\,b) - f(a,b)}{h} = A + \eta(h,0)\cdot\frac{|h|}{h}.$$
+    <p>因 $\left|\eta(h,0)\cdot\frac{|h|}{h}\right| = |\eta(h,0)|$，而沿路徑 $(h,0)\to(0,0)$ 由定理 4 知 $\lim_{h\to 0}\eta(h,0) = 0$，故由夾擠定理得</p>
+    $$f_x(a,b) = \lim_{h\to 0}\frac{f(a+h,\,b)-f(a,b)}{h} = A.$$
+    <p>同理，在 $(\star)$ 中取 $\Delta x = 0$、$\Delta y = k\ne 0$，同除以 $k$ 得</p>
+    $$\frac{f(a,\,b+k) - f(a,b)}{k} = B + \eta(0,k)\cdot\frac{|k|}{k} \xrightarrow{k\to 0} B,$$
+    <p>故 $f_y(a,b) = B$ 存在且唯一確定。</p>
+    <p><strong>證明 (2)</strong>：對 $(\star)$ 式兩端取 $(\Delta x,\Delta y)\to(0,0)$ 的極限。因 $\lim \Delta x = 0$、$\lim \Delta y = 0$、$\lim \sqrt{\Delta x^2+\Delta y^2} = 0$ 且 $\lim \eta(\Delta x,\Delta y)=0$，由極限四則運算得</p>
+    $$\lim_{(\Delta x,\Delta y)\to(0,0)} \bigl[f(a+\Delta x,\,b+\Delta y) - f(a,b)\bigr] = A\cdot 0 + B\cdot 0 + 0\cdot 0 = 0,$$
+    <p>即 $\lim_{(x,y)\to(a,b)} f(x,y) = f(a,b)$，故 $f$ 在 $(a,b)$ 處連續。 $\blacksquare$</p>
+  </div></details>
+</div>
+
+<p>實戰中若每次都要直接用定義 9 的極限檢驗可微性會非常費時。幸運的是，只要偏導數在該點附近存在且在該點連續，函數就自動保證可微！</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 8（可微性的充分條件：$C^1 \Rightarrow$ 可微）</span>
+  <p><em>（記號約定：若 $f$ 在開集 $U$ 內所有一階偏導數皆存在且連續，則稱 $f$ 在 $U$ 上為<strong>連續可微函數</strong>，記為 $f\in C^1(U)$。）</em></p>
+  <p>設函數 $f(x,y)$ 在包含 $(a,b)$ 的某開球 $B_r(a,b)$ 內具有偏導數 $f_x$ 與 $f_y$，且 $f_x$ 與 $f_y$ 在點 $(a,b)$ 處皆<strong>連續</strong>。則 $f$ 在點 $(a,b)$ 處<strong>可微</strong>。</p>
+  <details><summary>看完整證明</summary><div>
+    <p>對任意滿足 $0\lt \sqrt{(\Delta x)^2+(\Delta y)^2}\lt r$ 的增量 $(\Delta x,\Delta y)$，點 $(a,b)$、$(a,\,b+\Delta y)$ 與 $(a+\Delta x,\,b+\Delta y)$ 以及連接它們的水平與鉛直線段皆完全落於開球 $B_r(a,b)$ 內。將函數增量拆成「先固定 $x$ 變動 $y$、再固定 $y$ 變動 $x$」兩段：</p>
+    $$\Delta z = \bigl[f(a+\Delta x,\,b+\Delta y) - f(a,\,b+\Delta y)\bigr] + \bigl[f(a,\,b+\Delta y) - f(a,b)\bigr].$$
+    <p>分別對兩段套用單變數 Lagrange 中值定理（並完整涵蓋分量為 $0$ 的特例）：</p>
+    <ul>
+      <li>對第一段：若 $\Delta x\ne 0$，由 $f_x$ 在線段上處處存在，存在 $c$ 嚴格介於 $a$ 與 $a+\Delta x$ 之間使得
+      $$f(a+\Delta x,\,b+\Delta y) - f(a,\,b+\Delta y) = f_x(c,\,b+\Delta y)\,\Delta x.$$
+      若 $\Delta x = 0$，則等式左端為 $0$，取 $c=a$ 上式依然精確成立。故不論 $\Delta x$ 是否為 $0$，皆存在滿足 $|c-a|\le |\Delta x|$ 的 $c$ 使上式成立。</li>
+      <li>對第二段：若 $\Delta y\ne 0$，由 $f_y$ 在線段上處處存在，存在 $d$ 嚴格介於 $b$ 與 $b+\Delta y$ 之間使得
+      $$f(a,\,b+\Delta y) - f(a,b) = f_y(a,d)\,\Delta y.$$
+      若 $\Delta y = 0$，取 $d=b$ 上式依然成立。故不論 $\Delta y$ 是否為 $0$，皆存在滿足 $|d-b|\le |\Delta y|$ 的 $d$ 使上式成立。</li>
+    </ul>
+    <p>將兩式相加並減去全微分 $f_x(a,b)\Delta x + f_y(a,b)\Delta y$，再除以距離 $\sqrt{\Delta x^2+\Delta y^2}$ 取絕對值：</p>
+    $$\frac{\bigl|\Delta z - f_x(a,b)\Delta x - f_y(a,b)\Delta y\bigr|}{\sqrt{\Delta x^2+\Delta y^2}}$$
+    $$= \frac{\bigl|\bigl(f_x(c,\,b+\Delta y)-f_x(a,b)\bigr)\Delta x + \bigl(f_y(a,d)-f_y(a,b)\bigr)\Delta y\bigr|}{\sqrt{\Delta x^2+\Delta y^2}}$$
+    $$\le \bigl|f_x(c,\,b+\Delta y) - f_x(a,b)\bigr|\cdot\frac{|\Delta x|}{\sqrt{\Delta x^2+\Delta y^2}} + \bigl|f_y(a,d) - f_y(a,b)\bigr|\cdot\frac{|\Delta y|}{\sqrt{\Delta x^2+\Delta y^2}}$$
+    $$\le \bigl|f_x(c,\,b+\Delta y) - f_x(a,b)\bigr| + \bigl|f_y(a,d) - f_y(a,b)\bigr|.$$
+    <p>（最後一步利用了 $\dfrac{|\Delta x|}{\sqrt{\Delta x^2+\Delta y^2}}\le 1$ 與 $\dfrac{|\Delta y|}{\sqrt{\Delta x^2+\Delta y^2}}\le 1$。）</p>
+    <p>當 $(\Delta x,\Delta y)\to(0,0)$ 時，因 $\|(c,b+\Delta y)-(a,b)\| = \sqrt{(c-a)^2+(\Delta y)^2}\le\sqrt{\Delta x^2+\Delta y^2}\to 0$ 且 $\|(a,d)-(a,b)\|=|d-b|\le|\Delta y|\to 0$，由 $f_x$ 與 $f_y$ 在 $(a,b)$ 處的連續性知右端兩項皆趨近於 $0$。由夾擠定理（定理 3），左端極限為 $0$，即證 $f$ 在 $(a,b)$ 可微。 $\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 8　切平面方程式、線性近似與誤差比較</span>
+  <p>設 $f(x,y) = \sqrt{20 - x^2 - 7y^2}$。</p>
+  <ol>
+    <li>利用定理 8 說明 $f$ 在點 $(2,1)$ 可微，並求曲面 $z=f(x,y)$ 在 $(2,1,f(2,1))$ 處的切平面方程式。</li>
+    <li>利用此切平面（線性近似）估計 $f(1.94,\,1.03)$ 的值，並與實際值比較誤差。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <ol>
+      <li>先算函數值：$f(2,1) = \sqrt{20 - 4 - 7} = \sqrt{9} = 3$。在點 $(2,1)$ 附近滿足 $20-x^2-7y^2\gt 0$，偏導數為
+      $$f_x(x,y) = \frac{-x}{\sqrt{20 - x^2 - 7y^2}}, \qquad f_y(x,y) = \frac{-7y}{\sqrt{20 - x^2 - 7y^2}}.$$
+      兩者皆為初等連續函數的商且在 $(2,1)$ 處分母為 $3\ne 0$，故在 $(2,1)$ 附近存在且於 $(2,1)$ 連續。由定理 8 知 $f$ 在 $(2,1)$ <strong>可微</strong>。代入 $(2,1)$ 得
+      $$f_x(2,1) = -\frac{2}{3}, \qquad f_y(2,1) = -\frac{7}{3}.$$
+      切平面方程式為
+      $$z = 3 - \frac{2}{3}(x-2) - \frac{7}{3}(y-1),$$
+      化簡即 $2x + 7y + 3z = 20$。</li>
+      <li>取 $\Delta x = 1.94 - 2 = -0.06$、$\Delta y = 1.03 - 1 = 0.03$，線性近似為
+      $$f(1.94,\,1.03) \approx L(1.94,\,1.03) = 3 - \frac{2}{3}(-0.06) - \frac{7}{3}(0.03) = 3 + 0.04 - 0.07 = 2.97.$$
+      實際值為 $\sqrt{20 - 1.94^2 - 7(1.03)^2} = \sqrt{8.8101} \approx 2.968181$，誤差僅約 $0.001819$（不到 $0.07\%$）。</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 9　連續且偏導數存在卻不可微之反例，與全微分誤差估計</span>
+  <ol>
+    <li>證明 $f(x,y) = \sqrt{|xy|}$ 在原點 $(0,0)$ 處連續且 $f_x(0,0)=f_y(0,0)=0$ 皆存在，但在 $(0,0)$ 處<strong>不可微</strong>。</li>
+    <li>某圓柱體底面半徑量測值為 $r = 10\text{ cm}$（最大量測誤差 $|\Delta r|\le 0.05\text{ cm}$），高為 $h = 20\text{ cm}$（最大量測誤差 $|\Delta h|\le 0.1\text{ cm}$）。利用體積公式 $V = \pi r^2 h$ 的全微分，估計體積的最大近似絕對誤差與相對誤差百分比。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <ol>
+      <li><strong>連續性</strong>：由算幾不等式 $|xy|\le\dfrac{x^2+y^2}{2}$，故 $0\le \sqrt{|xy|}\le \sqrt{\dfrac{x^2+y^2}{2}}\to 0 = f(0,0)$，由夾擠定理知 $f$ 在 $(0,0)$ 連續。<br>
+      <strong>偏導數</strong>：因 $f(h,0)=0$ 且 $f(0,k)=0$，由定義 8 得
+      $$f_x(0,0) = \lim_{h\to 0}\frac{0-0}{h} = 0, \qquad f_y(0,0) = \lim_{k\to 0}\frac{0-0}{k} = 0.$$
+      <strong>不可微性</strong>：若 $f$ 在 $(0,0)$ 可微，依定義 9 與定理 7 必滿足
+      $$\lim_{(\Delta x,\Delta y)\to(0,0)} \frac{\sqrt{|\Delta x\,\Delta y|} - 0}{\sqrt{(\Delta x)^2+(\Delta y)^2}} = 0.$$
+      但沿路徑 $\Delta y = \Delta x$（$\Delta x\ne 0$）逼近原點時，
+      $$\frac{\sqrt{|\Delta x|^2}}{\sqrt{2(\Delta x)^2}} = \frac{|\Delta x|}{\sqrt{2}\,|\Delta x|} = \frac{1}{\sqrt{2}} \ne 0.$$
+      由定理 4 知上述極限不為 $0$（實則不存在），故 $f$ 在 $(0,0)$ <strong>不可微</strong>！（幾何上，曲面在 $(0,0)$ 沿斜線方向形成尖銳的折痕，不存在單一水平切平面。）</li>
+      <li>體積基準值為 $V(10,20) = \pi(10^2)(20) = 2000\pi\text{ cm}^3$。對 $V=\pi r^2 h$ 取全微分：
+      $$dV = \frac{\partial V}{\partial r}\,dr + \frac{\partial V}{\partial h}\,dh = 2\pi rh\,dr + \pi r^2\,dh.$$
+      將 $r=10,\,h=20$ 與誤差上界 $|\Delta r|\le 0.05,\,|\Delta h|\le 0.1$ 代入三角不等式：
+      $$|\Delta V| \approx |dV| \le 2\pi(10)(20)(0.05) + \pi(10^2)(0.1) = 20\pi + 10\pi = 30\pi \approx 94.25\text{ cm}^3.$$
+      最大近似相對誤差為
+      $$\frac{|dV|}{V} \le 2\frac{|\Delta r|}{r} + \frac{|\Delta h|}{h} = 2\cdot\frac{0.05}{10} + \frac{0.1}{20} = 0.01 + 0.005 = 0.015 = 1.5\%.$$
+      （由此亦可見：半徑的相對誤差在體積計算中會被放大為 $2$ 倍！）</li>
+    </ol>
+  </div></details>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、常見錯誤與解題策略</h2>
+
+<div class="box warn">
+  <span class="label">⚠️ 本課四大常見誤區</span>
+  <ol>
+    <li><strong>誤把「沿多條直線極限相同」當成「極限存在」</strong>：路徑檢驗法只能<strong>否定</strong>極限存在。即使沿所有直線 $y=mx$ 算出相同數值，仍須提防拋物線 $y=kx^2$ 或高次曲線 $y=kx^m$（如例題 3(2)）。</li>
+    <li><strong>極坐標代換時固定 $\theta$ 直接令 $r\to 0^+$</strong>：忘記給出「與 $\theta$ 無關的一致上界 $g(r)\to 0$」，會把不存在的極限誤判為存在。</li>
+    <li><strong>以為「偏導數存在」就等價於「可微」或「連續」</strong>：這只在單變數成立！在多變數中，偏導數存在甚至不保證連續（例題 6(2)）；就算同時連續且偏導數存在，仍可能不可微（例題 9(1)）。</li>
+    <li><strong>未檢查連續性就套用 $f_{xy}=f_{yx}$，或對分段點直接用微分公式</strong>：分段函數在分界點（如 $(0,0)$）的偏導數必須回到定義 8 的極限計算，切忌直接把非零處的公式硬代入 $(0,0)$；而交換混合偏導數順序前，須確認符合定理 6 的連續性前提。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">🧭 實戰解題流程清單</span>
+  <ul>
+    <li><strong>判定多變數極限 $\lim_{(x,y)\to(0,0)} f(x,y)$</strong>：先看分子與分母的次數（齊次度）。若分子次數 $\le$ 分母次數（或可令 $y=kx^m$ 使分母各項同階並與分子抵消），優先嘗試<strong>路徑檢驗法</strong>證明不存在；若分母各項次數相同、且分子次數嚴格高於它，優先用<strong>極坐標一致上界</strong>或<strong>不等式夾擠</strong>證明極限為 $0$。</li>
+    <li><strong>判定分段函數在分界點的可微性</strong>：
+      (1) 先查是否連續（若不連續，由定理 7 立刻判定不可微）；
+      (2) 用定義 8 算出 $f_x(a,b),\,f_y(a,b)$；
+      (3) 若 $f_x,f_y$ 在該點連續，由定理 8 立刻判定可微；否則直接檢驗定義 9 的極限 $\lim_{(\Delta x,\Delta y)\to(0,0)}\dfrac{\Delta z - f_x\Delta x - f_y\Delta y}{\sqrt{\Delta x^2+\Delta y^2}}$ 是否為 $0$。</li>
+  </ul>
+</div>
+
+<!-- ===================== 八 ===================== -->
+<h2>八、極限、連續、偏導數與可微性邏輯關係速查表</h2>
+
+<p>初學多變數微分學，最容易混淆的就是「$C^1$、可微、連續、偏導數存在」四者之間的強弱關係。請熟記下方的邏輯蘊含圖與反例對照表：</p>
+
+<figure>
+  <svg viewBox="0 0 520 265" width="520" height="265" style="max-width:520px;width:100%;height:auto;" role="img" aria-label="多變數函數 C1、可微、連續與偏導數存在之邏輯蘊含關係圖">
+    <defs>
+      <marker id="arr-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+      </marker>
+    </defs>
+    <rect x="8" y="8" width="504" height="249" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+
+    <!-- 節點 1：C^1 (上) -->
+    <rect x="130" y="22" width="260" height="44" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="260" y="42" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">f_x, f_y 附近存在且於該點連續</text>
+    <text x="260" y="59" text-anchor="middle" font-size="13" fill="#166534">（C¹ 充分條件，定理 8）</text>
+
+    <!-- 箭頭 1→2 -->
+    <line x1="260" y1="66" x2="260" y2="104" stroke="#15803d" stroke-width="2.4" marker-end="url(#arr-ok)"/>
+    <text x="344" y="90" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d" paint-order="stroke" stroke="#fff" stroke-width="4">必成立（逆不成立）</text>
+
+    <!-- 節點 2：可微 (中) -->
+    <rect x="160" y="108" width="200" height="42" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>
+    <text x="260" y="128" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">f 在 (a,b) 可微</text>
+    <text x="260" y="144" text-anchor="middle" font-size="13" fill="#1d4ed8">（存在切平面與全微分）</text>
+
+    <!-- 箭頭 2→3 左 (連續) -->
+    <line x1="206" y1="150" x2="146" y2="192" stroke="#15803d" stroke-width="2.2" marker-end="url(#arr-ok)"/>
+    <!-- 箭頭 2→4 右 (偏導數存在) -->
+    <line x1="314" y1="150" x2="374" y2="192" stroke="#15803d" stroke-width="2.2" marker-end="url(#arr-ok)"/>
+    <text x="128" y="176" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d" paint-order="stroke" stroke="#fff" stroke-width="4">定理 7</text>
+    <text x="392" y="176" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d" paint-order="stroke" stroke="#fff" stroke-width="4">定理 7</text>
+
+    <!-- 節點 3：連續 (左下) -->
+    <rect x="34" y="196" width="176" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="122" y="216" text-anchor="middle" font-size="14" font-weight="bold" fill="#78350f">f 在 (a,b) 連續</text>
+    <text x="122" y="233" text-anchor="middle" font-size="13" fill="#92400e">（極限存在且等於函數值）</text>
+
+    <!-- 節點 4：偏導數存在 (右下) -->
+    <rect x="310" y="196" width="176" height="44" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+    <text x="398" y="216" text-anchor="middle" font-size="14" font-weight="bold" fill="#7f1d1d">f_x, f_y 在 (a,b) 存在</text>
+    <text x="398" y="233" text-anchor="middle" font-size="13" fill="#991b1b">（僅看坐標軸兩方向）</text>
+
+    <!-- 左右互不蘊含標示 -->
+    <line x1="216" y1="218" x2="304" y2="218" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/>
+    <text x="260" y="212" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626" paint-order="stroke" stroke="#fff" stroke-width="4">互不蘊含</text>
+    <text x="260" y="235" text-anchor="middle" font-size="13" fill="#b91c1c" paint-order="stroke" stroke="#fff" stroke-width="4">✗</text>
+  </svg>
+  <figcaption>圖 6　多變數微分學四大性質的邏輯蘊含圖：由上而下皆成立，逆向均不成立，且「連續」與「偏導數存在」彼此互不蘊含。</figcaption>
+</figure>
+
+<table>
+  <tr><th>邏輯命題</th><th>是否成立</th><th>依據或代表性反例（均以原點 $(0,0)$ 為考察點）</th></tr>
+  <tr><td>$f_x,f_y$ 附近存在且在該點連續 $\Rightarrow$ 可微</td><td><strong>成立</strong></td><td>定理 8（$C^1\Rightarrow$ 可微）</td></tr>
+  <tr><td>可微 $\Rightarrow$ $f_x,f_y$ 在該點連續</td><td><strong>不成立</strong></td><td>$f(x,y)=(x^2+y^2)\sin\!\bigl((x^2+y^2)^{-1/2}\bigr),\ f(0,0)=0$（見課後習題 9）</td></tr>
+  <tr><td>可微 $\Rightarrow$ 連續且偏導數存在</td><td><strong>成立</strong></td><td>定理 7</td></tr>
+  <tr><td>連續且偏導數存在 $\Rightarrow$ 可微</td><td><strong>不成立</strong></td><td>$f(x,y)=\sqrt{|xy|}$（例題 9）或 $f(x,y)=\dfrac{x^3}{x^2+y^2},\ f(0,0)=0$（習題 10）</td></tr>
+  <tr><td>偏導數存在 $\Rightarrow$ 連續</td><td><strong>不成立</strong></td><td>$h(x,y)=\dfrac{xy}{x^2+y^2},\ h(0,0)=0$（例題 6）</td></tr>
+  <tr><td>連續 $\Rightarrow$ 偏導數存在</td><td><strong>不成立</strong></td><td>$f(x,y)=\sqrt{x^2+y^2}$（原點為尖錐頂點，$f_x(0,0)$ 不存在）</td></tr>
+  <tr><td>$f_{xy},f_{yx}$ 存在 $\Rightarrow$ $f_{xy}=f_{yx}$</td><td><strong>不成立</strong></td><td>Peano 反例 $f(x,y)=xy\dfrac{x^2-y^2}{x^2+y^2},\ f(0,0)=0$（例題 7）</td></tr>
+</table>
+
+<!-- ===================== 九 ===================== -->
+<h2>九、隨堂練習</h2>
+<p>請先獨立完成以下 8 題，再展開解答核對推理細節：</p>
+
+<ol class="practice">
+  <li>求函數 $f(x,y) = \ln(4 - x^2 - y^2) + \dfrac{1}{\sqrt{x - y}}$ 的自然定義域，並以幾何語言描述此區域。
+    <div class="answer-space"></div>
+  </li>
+  <li>判定集合 $S = \{(x,y)\in\mathbb{R}^2 \mid y \gt x^2,\ x^2+y^2 \lt 4\}$ 是否為開集、閉集、有界集與緊緻集，並寫出其邊界 $\partial S$。
+    <div class="answer-space"></div>
+  </li>
+  <li>利用路徑檢驗法證明極限 $\displaystyle\lim_{(x,y)\to(0,0)} \frac{x^3 y}{x^6 + y^2}$ 不存在（請同時說明沿直線 $y=mx$ 的極限結果與反例曲線）。
+    <div class="answer-space"></div>
+  </li>
+  <li>計算並嚴格證明 $\displaystyle\lim_{(x,y)\to(0,0)} \frac{x^3 y^2}{x^4 + y^4}$。
+    <div class="answer-space"></div>
+  </li>
+  <li>設 $f(x,y) = \dfrac{1 - \cos(x^2+y^2)}{x^2+y^2}$（$(x,y)\ne(0,0)$）。應如何定義 $f(0,0)$，使 $f$ 在 $\mathbb{R}^2$ 上處處連續？
+    <div class="answer-space"></div>
+  </li>
+  <li>求 $f(x,y) = x^3 y^2 - \sin(2x+y)$ 的所有一階與二階偏導數，並驗證 $f_{xy} = f_{yx}$。
+    <div class="answer-space"></div>
+  </li>
+  <li>求曲面 $z = x e^{xy} + y^2$ 在點 $(1,0,1)$ 處的切平面方程式。
+    <div class="answer-space"></div>
+  </li>
+  <li>利用函數 $f(x,y) = x^2\sqrt{y}$ 在基準點 $(2,9)$ 處的全微分（線性近似），估計 $(2.03)^2\sqrt{8.94}$ 的近似值。
+    <div class="answer-space"></div>
+  </li>
+</ol>
+
+<details><summary>看隨堂練習完整解答</summary><div>
+  <ol>
+    <li>需同時滿足 $4 - x^2 - y^2 \gt 0$（即 $x^2+y^2\lt 4$）與 $x - y \gt 0$（即 $y \lt x$）。幾何上為以原點為圓心、半徑 $2$ 的開圓盤內部，且嚴格位於直線 $y=x$ 下方的開區域（不含圓周與直線段邊界）。</li>
+    <li>$S$ 是兩開集 $\{(x,y)\mid y\gt x^2\}$ 與 $\{(x,y)\mid x^2+y^2\lt 4\}$ 的交集（有限個開集之交集仍為開集；亦可直接驗證對任一點 $(x_0,y_0)\in S$ 皆存在足夠小的開球同時滿足兩嚴格不等式），故 $S$ 為<strong>開集</strong>；因不含邊界點（如 $(0,0)\in\partial S\setminus S$），故<strong>非閉集</strong>；因 $S\subseteq B_2(\mathbf{0})$，故為<strong>有界集</strong>；因非閉集，由定理 1 知<strong>非緊緻集</strong>。聯立 $y=x^2$ 與 $x^2+y^2=4$ 得 $y^2+y-4=0$，正根 $y_0=\dfrac{\sqrt{17}-1}{2}$、$x_0=\sqrt{y_0}$。邊界 $\partial S$ 由拋物線弧 $\{(x,x^2)\mid |x|\le x_0\}$ 與圓弧 $\{(x,y)\mid x^2+y^2=4,\ y\ge y_0\}$ 拼接而成。</li>
+    <li>沿 $x=0$ 得 $0$；沿直線 $y=mx$（$x\ne 0$）得 $\dfrac{mx^4}{x^6+m^2x^2} = \dfrac{mx^2}{x^4+m^2}\to 0$（$m=0$ 時恆為 $0$）。改取曲線 $y=x^3$（$x\ne 0$），代入得
+    $$\frac{x^3(x^3)}{x^6 + (x^3)^2} = \frac{x^6}{2x^6} = \frac{1}{2} \ne 0.$$
+    由定理 4 知原極限不存在。</li>
+    <li><strong>極限為 $0$</strong>。用不等式夾擠：由 $2x^2y^2\le x^4+y^4$，對 $(x,y)\ne(0,0)$ 有
+    $$0 \le \left|\frac{x^3 y^2}{x^4+y^4}\right| = |x|\cdot\frac{x^2y^2}{x^4+y^4} \le \frac{|x|}{2}.$$
+    因 $\lim_{(x,y)\to(0,0)}\dfrac{|x|}{2}=0$，由夾擠定理（定理 3）知極限為 $0$。</li>
+    <li>令 $u=x^2+y^2\to 0^+$，由單變數基本極限 $\lim_{u\to 0}\dfrac{1-\cos u}{u} = \lim_{u\to 0}\dfrac{2\sin^2(u/2)}{u} = 0$，得 $\lim_{(x,y)\to(0,0)} f(x,y) = 0$。故應定義 <strong>$f(0,0) = 0$</strong>。</li>
+    <li>一階偏導數：$f_x = 3x^2y^2 - 2\cos(2x+y)$，$f_y = 2x^3y - \cos(2x+y)$。<br>
+    二階偏導數：
+    $$f_{xx} = 6xy^2 + 4\sin(2x+y), \qquad f_{yy} = 2x^3 + \sin(2x+y),$$
+    $$f_{xy} = 6x^2y + 2\sin(2x+y), \qquad f_{yx} = 6x^2y + 2\sin(2x+y).$$
+    顯然 $f_{xy}=f_{yx}$。</li>
+    <li>令 $f(x,y) = x e^{xy} + y^2$，偏導數為 $f_x(x,y) = (1+xy)e^{xy}$、$f_y(x,y) = x^2 e^{xy} + 2y$，兩者在 $\mathbb{R}^2$ 處處連續故 $f$ 可微。代入 $(1,0)$ 得 $f_x(1,0) = 1$、$f_y(1,0) = 1$。切平面方程式為
+    $$z = 1 + 1(x-1) + 1(y-0) \implies x + y - z = 0.$$</li>
+    <li>在 $(2,9)$ 處有 $f(2,9) = 4\cdot 3 = 12$，偏導數 $f_x(x,y)=2x\sqrt{y}$、$f_y(x,y)=\dfrac{x^2}{2\sqrt{y}}$，代入得 $f_x(2,9)=12$、$f_y(2,9)=\dfrac{4}{6}=\dfrac{2}{3}$。取 $\Delta x=0.03$、$\Delta y=-0.06$：
+    $$(2.03)^2\sqrt{8.94} \approx 12 + 12(0.03) + \frac{2}{3}(-0.06) = 12 + 0.36 - 0.04 = 12.32.$$
+    （精確值約 $12.321422$。）</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 十 ===================== -->
+<h2>十、課後習題</h2>
+<p>第 1–8 題為綜合計算與概念題，第 9–10 題為進階理論證明題：</p>
+
+<ol class="practice">
+  <li>描繪 $f(x,y) = \sqrt{x^2+y^2} - 1$ 的等高線 $k=-1,0,1,2$，並說明三元函數 $g(x,y,z) = x^2 + 4y^2 + 9z^2$ 在 $k\gt 0$、$k=0$、$k\lt 0$ 時的等位面幾何形狀。</li>
+  <li>設無窮點列集合 $S = \left\{\left(\dfrac{1}{n},\,0\right) \;\middle|\; n\in\mathbb{Z}^+\right\}\subseteq\mathbb{R}^2$。求 $S$ 的內部 $S^\circ$、聚點集合與邊界 $\partial S$，並判定 $S$ 是否為閉集與緊緻集。</li>
+  <li>證明 $\displaystyle\lim_{(x,y)\to(0,0)} \frac{x y^2}{x^2 + y^4}$ 不存在，並驗證它沿所有通過原點的直線 $y=mx$（含 $x=0$）的極限皆為 $0$。</li>
+  <li>計算並嚴格證明 $\displaystyle\lim_{(x,y)\to(0,0)} \frac{x^4 + y^4}{(x^2 + y^2)^{3/2}}$。</li>
+  <li>判定分段函數
+  $$f(x,y) = \begin{cases}\dfrac{x^3 y}{x^2 + y^2}, & (x,y)\ne(0,0),\\[4pt] 0, & (x,y)=(0,0)\end{cases}$$
+  在原點 $(0,0)$ 處：(a) 是否連續？(b) 偏導數 $f_x(0,0),\,f_y(0,0)$ 是否存在？(c) 是否可微？</li>
+  <li>驗證二元函數 $u(x,y) = \ln(x^2+y^2)$（$(x,y)\ne(0,0)$）滿足二維<strong>拉普拉斯方程式（Laplace equation）</strong>$u_{xx} + u_{yy} = 0$。</li>
+  <li>已知可微曲面 $z = f(x,y)$ 在 $(1,2)$ 處滿足 $f(1,2)=5$、$f_x(1,2)=-3$、$f_y(1,2)=4$。寫出該點處的切平面方程式，並據以估計 $f(1.02,\,1.97)$。</li>
+  <li>一個正圓錐的體積為 $V = \dfrac{1}{3}\pi r^2 h$。量測得底面半徑 $r = 6\text{ cm}$（最大誤差 $0.06\text{ cm}$）、高 $h = 10\text{ cm}$（最大誤差 $0.05\text{ cm}$），利用全微分估計體積的最大近似絕對誤差與相對誤差百分比。</li>
+  <li><strong>【進階證明】可微但偏導數不連續之反例</strong>：設
+  $$f(x,y) = \begin{cases} (x^2+y^2)\sin\!\left(\dfrac{1}{\sqrt{x^2+y^2}}\right), & (x,y)\ne(0,0),\\[6pt] 0, & (x,y)=(0,0).\end{cases}$$
+  證明：(a) $f_x(0,0)=f_y(0,0)=0$ 且 $f$ 在 $(0,0)$ 處<strong>可微</strong>；(b) $f_x(x,y)$ 在 $(0,0)$ 處<strong>不連續</strong>（說明定理 8 中的 $C^1$ 條件僅為充分而非必要條件）。</li>
+  <li><strong>【進階證明】連續且偏導數存在但不可微之有理函數反例</strong>：設
+  $$f(x,y) = \begin{cases} \dfrac{x^3}{x^2 + y^2}, & (x,y)\ne(0,0),\\[4pt] 0, & (x,y)=(0,0).\end{cases}$$
+  證明：(a) $f$ 在 $(0,0)$ 連續；(b) $f_x(0,0)=1$ 與 $f_y(0,0)=0$ 皆存在；(c) $f$ 在 $(0,0)$ 處<strong>不可微</strong>。</li>
+</ol>
+
+<details><summary>看課後習題完整解答</summary><div>
+  <ol>
+    <li>令 $\sqrt{x^2+y^2}-1=k \implies \sqrt{x^2+y^2}=k+1$：$k=-1$ 為單點原點 $(0,0)$；$k=0,1,2$ 分別為以原點為圓心、半徑 $1,2,3$ 的同心圓。<br>
+    對 $g(x,y,z)=x^2+4y^2+9z^2=k$：$k\gt 0$ 時為以原點為中心的<strong>橢球面</strong>（半軸分別為 $\sqrt{k},\,\frac{\sqrt{k}}{2},\,\frac{\sqrt{k}}{3}$）；$k=0$ 時退化為單點 $(0,0,0)$；$k\lt 0$ 時為空集合。</li>
+    <li>$S$ 中每一點都是孤立點（無任何開球能完全落於 $S$ 內），故內部 $S^\circ = \emptyset$。當 $n\to\infty$ 時 $(\frac{1}{n},0)\to(0,0)$，且對任何其他點皆可找到去心開球不含 $S$ 的點，故<strong>聚點集合為 $\{(0,0)\}$</strong>。所有 $S$ 中的點與原點 $(0,0)$ 皆為邊界點，故 $\partial S = S\cup\{(0,0)\}$。因聚點 $(0,0)\notin S$，故 $S$ <strong>非閉集</strong>，由定理 1 知亦<strong>非緊緻集</strong>（雖然 $S$ 有界）。</li>
+    <li>沿 $x=0$（$y\ne 0$）函數值恆為 $0$；沿直線 $y=mx$（$x\ne 0$）得 $\dfrac{m^2 x^3}{x^2+m^4 x^4} = \dfrac{m^2 x}{1+m^4 x^2}\to 0$。故沿所有通過原點的直線極限皆為 $0$。改取拋物線 $x = y^2$（$y\ne 0$），代入得
+    $$\frac{y^2\cdot y^2}{y^4 + y^4} = \frac{1}{2} \ne 0.$$
+    由定理 4 知原極限不存在。</li>
+    <li><strong>極限為 $0$</strong>。令 $x=r\cos\theta,\,y=r\sin\theta$（$r\gt 0$），對所有 $\theta\in\mathbb{R}$ 有
+    $$0 \le \frac{x^4 + y^4}{(x^2+y^2)^{3/2}} = \frac{r^4(\cos^4\theta+\sin^4\theta)}{r^3} = r(\cos^4\theta+\sin^4\theta) \le 2r.$$
+    （事實上 $\cos^4\theta+\sin^4\theta \le \cos^2\theta+\sin^2\theta = 1$，故上界可緊至 $r$。）因上界與 $\theta$ 無關且 $\lim_{r\to 0^+} r = 0$，由夾擠定理知極限為 $0$。</li>
+    <li><strong>(a) 連續</strong>：令 $x=r\cos\theta,\,y=r\sin\theta$，有 $|f(x,y)| = r^2|\cos^3\theta\sin\theta|\le r^2\to 0 = f(0,0)$，故在 $(0,0)$ 連續。<br>
+    <strong>(b) 偏導數存在</strong>：因 $f(h,0)=0$ 與 $f(0,k)=0$，由定義 8 得 $f_x(0,0)=0$、$f_y(0,0)=0$。<br>
+    <strong>(c) 可微</strong>：依定義 9 檢驗餘項極限，當 $(x,y)\ne(0,0)$ 時
+    $$0 \le \frac{|f(x,y) - f(0,0) - 0\cdot x - 0\cdot y|}{\sqrt{x^2+y^2}} = \frac{|x^3 y|}{(x^2+y^2)^{3/2}} = r|\cos^3\theta\sin\theta| \le r \xrightarrow{r\to 0^+} 0.$$
+    由夾擠定理知極限為 $0$，故 $f$ 在 $(0,0)$ <strong>可微</strong>。</li>
+    <li>計算偏導數：
+    $$u_x = \frac{2x}{x^2+y^2} \implies u_{xx} = \frac{2(x^2+y^2) - 2x(2x)}{(x^2+y^2)^2} = \frac{2(y^2 - x^2)}{(x^2+y^2)^2},$$
+    $$u_y = \frac{2y}{x^2+y^2} \implies u_{yy} = \frac{2(x^2+y^2) - 2y(2y)}{(x^2+y^2)^2} = \frac{2(x^2 - y^2)}{(x^2+y^2)^2}.$$
+    兩式相加得 $u_{xx}+u_{yy} = 0$。</li>
+    <li>切平面方程式為 $z = 5 - 3(x-1) + 4(y-2) = -3x + 4y$。取 $\Delta x = 0.02$、$\Delta y = -0.03$：
+    $$f(1.02,\,1.97) \approx 5 - 3(0.02) + 4(-0.03) = 5 - 0.06 - 0.12 = 4.82.$$</li>
+    <li>基準體積 $V(6,10) = \dfrac{1}{3}\pi(36)(10) = 120\pi\text{ cm}^3$。全微分為
+    $$dV = \frac{2}{3}\pi rh\,dr + \frac{1}{3}\pi r^2\,dh.$$
+    代入 $r=6,\,h=10,\,|\Delta r|\le 0.06,\,|\Delta h|\le 0.05$：
+    $$|\Delta V| \approx |dV| \le \frac{2}{3}\pi(6)(10)(0.06) + \frac{1}{3}\pi(36)(0.05) = 2.4\pi + 0.6\pi = 3\pi \approx 9.42\text{ cm}^3.$$
+    最大近似相對誤差為 $\dfrac{3\pi}{120\pi} = \dfrac{1}{40} = 2.5\%$（亦可直接由 $2\frac{0.06}{6}+\frac{0.05}{10}=2\%+0.5\%=2.5\%$ 驗證）。</li>
+    <li><strong>(a)</strong> 由定義 8，
+    $$f_x(0,0) = \lim_{h\to 0}\frac{h^2\sin(1/|h|) - 0}{h} = \lim_{h\to 0} h\sin\!\left(\frac{1}{|h|}\right) = 0$$
+    （因 $|h\sin(1/|h|)|\le |h|\to 0$）；同理 $f_y(0,0) = 0$。再檢驗定義 9 的可微餘項：對 $(\Delta x,\Delta y)\ne(0,0)$，記 $r=\sqrt{\Delta x^2+\Delta y^2}\gt 0$，有
+    $$0 \le \frac{|f(\Delta x,\Delta y) - 0 - 0|}{\sqrt{\Delta x^2+\Delta y^2}} = \frac{r^2\left|\sin(1/r)\right|}{r} = r\left|\sin\!\left(\frac{1}{r}\right)\right| \le r \xrightarrow{r\to 0^+} 0.$$
+    故 $f$ 在 $(0,0)$ 處<strong>可微</strong>。<br>
+    <strong>(b)</strong> 當 $(x,y)\ne(0,0)$ 時，直接對 $x$ 偏微得
+    $$f_x(x,y) = 2x\sin\!\left(\frac{1}{\sqrt{x^2+y^2}}\right) - \frac{x}{\sqrt{x^2+y^2}}\cos\!\left(\frac{1}{\sqrt{x^2+y^2}}\right).$$
+    沿正 $x$ 軸（$y=0,\,x\gt 0$）逼近原點：$f_x(x,0) = 2x\sin(1/x) - \cos(1/x)$。當 $x\to 0^+$ 時，$2x\sin(1/x)\to 0$ 但 $-\cos(1/x)$ 在 $-1$ 與 $1$ 之間劇烈振盪、極限不存在。因此 $f_x$ 在 $(0,0)$ 處<strong>不連續</strong>。 $\blacksquare$</li>
+    <li><strong>(a) 連續</strong>：令 $x=r\cos\theta,\,y=r\sin\theta$，有 $|f(x,y)| = r|\cos^3\theta|\le r\to 0 = f(0,0)$，由夾擠定理知 $f$ 在 $(0,0)$ 連續。<br>
+    <strong>(b) 偏導數</strong>：由定義 8，
+    $$f_x(0,0) = \lim_{h\to 0}\frac{h^3/h^2 - 0}{h} = \lim_{h\to 0} 1 = 1, \qquad f_y(0,0) = \lim_{k\to 0}\frac{0 - 0}{k} = 0.$$
+    <strong>(c) 不可微</strong>：檢驗定義 9 的餘項比值：
+    $$\frac{f(x,y) - f(0,0) - 1\cdot x - 0\cdot y}{\sqrt{x^2+y^2}} = \frac{\dfrac{x^3}{x^2+y^2} - x}{\sqrt{x^2+y^2}} = \frac{-x y^2}{(x^2+y^2)^{3/2}}.$$
+    沿直線 $y=x$（$x\gt 0$）逼近原點，此比值恆等於 $\dfrac{-x^3}{(2x^2)^{3/2}} = -\dfrac{1}{2\sqrt{2}} \ne 0$。由定理 4 知餘項極限不為 $0$，故 $f$ 在 $(0,0)$ 處<strong>不可微</strong>。 $\blacksquare$</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 十一 ===================== -->
+<h2>十一、重點整理</h2>
+<table>
+  <tr><th>單元主軸</th><th>核心定義／定理</th><th>關鍵提醒</th></tr>
+  <tr><td>一、多變數函數與等高線</td><td>曲面 $z=f(x,y)$；等高線 $f(x,y)=k$；等位面 $f(x,y,z)=k$</td><td>等高線越密代表曲面越陡峭；自然定義域須同時檢驗所有邊界是否包含</td></tr>
+  <tr><td>二、$\mathbb{R}^n$ 拓撲基礎</td><td>開球 $B_r(\mathbf{p})$、內點、邊界點、聚點；Heine–Borel（閉且有界 $\iff$ 緊緻）</td><td>開集與閉集非反義詞；緊緻集上連續函數必達全域最大／最小值</td></tr>
+  <tr><td>三、多變數極限</td><td>$\varepsilon$-$\delta$ 定義；路徑檢驗法（定理 4）；夾擠定理（定理 3）</td><td>路徑法只能證不存在；極坐標證明存在必須給出與 $\theta$ 無關的一致上界 $g(r)\to 0$</td></tr>
+  <tr><td>四、連續性</td><td>$\lim_{\mathbf{x}\to\mathbf{p}} f(\mathbf{x})=f(\mathbf{p})$；四則與合成保持連續（定理 5）</td><td>分清可去間斷點（極限存在可修補）與本質間斷點（極限不存在）</td></tr>
+  <tr><td>五、偏導數與 Clairaut</td><td>$f_x,f_y$ 為固定另一變數的截痕切線斜率；混合偏導數連續則 $f_{xy}=f_{yx}$（定理 6）</td><td>偏導數存在不保證連續；分段點須回定義求偏導；Peano 反例顯示連續性不可省略</td></tr>
+  <tr><td>六、可微性與切平面</td><td>$\Delta z = f_x\Delta x + f_y\Delta y + o(\sqrt{\Delta x^2+\Delta y^2})$；$C^1\Rightarrow$ 可微 $\Rightarrow$ 連續且偏導存在</td><td>切平面 $z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)$ 與全微分 $dz$ 用於線性近似與誤差估計</td></tr>
+</table>
+
+<div class="box ext">
+  <span class="label">🚀 下一課預告：多變數連鎖律、梯度、方向導數與隱函數、反函數定理</span>
+  <p>本課我們已經打通了多變數函數的拓撲地基、極限、連續性、偏導數與可微性（切平面）。在接下來的<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課〈多變數連鎖律、梯度、方向導數與隱函數、反函數定理〉</a>中，我們將把偏導數組合成極具幾何威力的<strong>梯度向量 $\nabla f$</strong>：不只看坐標軸方向，而是計算沿平面上<strong>任意單位方向 $\mathbf{u}$</strong> 的方向導數，發現梯度永遠指向函數上升最快的方向且垂直於等高線；並進一步推導多變數連鎖律、高維隱函數微分與反函數定理！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_9_空間解析幾何、二次曲面與向量值函數.html">&larr; 第 9 課 空間解析幾何、二次曲面與向量值函數</a>
+  <a href="index.html">大學微積分目錄</a>
+  <a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">第 11 課 多變數連鎖律、梯度、方向導數與隱函數、反函數定理 &rarr;</a>
+</footer>
+
+</div>
+</body>
+</html>
