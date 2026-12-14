@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大學微積分｜第 2 課 中值定理體系、隱微分與牛頓法</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">大學微積分</a> › 第 2 課</nav>
+
+<header class="lesson">
+  <div class="tag">大學微積分・第 2 課</div>
+  <h1>中值定理體系、隱微分與牛頓法</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>掌握導數的嚴格極限定義與左右導數，能從「<strong>局部線性近似</strong>」的角度理解可微性，完整證明「<strong>可微必連續</strong>」，並看懂 $|x|$、$x\sin(1/x)$ 與 $x^2\sin(1/x)$ 等經典反例的細微差別。</li>
+    <li>看懂<strong>連鎖律（Chain Rule）</strong>的嚴格證明（用輔助函數法避開 $g(x)-g(a)=0$ 除以零的陷阱），熟練操作<strong>隱函數微分</strong>（含高階隱微分），並完整證明<strong>反函數微分定理</strong> $(f^{-1})'(y_0)=\dfrac{1}{f'(x_0)}$，為第 3 課超越函數的導數鋪路。</li>
+    <li>沿著「<strong>EVT $\to$ Fermat 內部極值定理 $\to$ Rolle 定理 $\to$ Lagrange 中值定理（MVT）</strong>」的完整推理鏈，一次補證高三直觀用過的常數判別、單調性判別與經典不等式，並透過有界導數推出 <strong>Lipschitz 條件與均勻連續</strong>。</li>
+    <li>完整證明 <strong>Cauchy 中值定理</strong>與 <strong>L'Hôpital 法則</strong>（$0/0$ 型嚴格證明與 $\infty/\infty$、$x\to\infty$ 變體精要），系統整理全部 <strong>7 種不定型</strong>的標準化歸手法，並能精準識破 L'Hôpital 法則失效與循環的三大陷阱。</li>
+    <li>從切線近似自然推導出<strong>牛頓切線法（Newton's Method）</strong>，能手算與製表逼近無理數根與高次多項式實根，理解<strong>局部二次收斂</strong>（每步有效位數約略倍增）的原理，並能識別水平切線、循環震盪與初值過遠等失效情境。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識連結</span>
+  <p>本課直接建立在前一課的嚴格極限地基之上，同時把高三直觀學過的微分規則全面升級為大學層級的定理體系。如果對以下單元需要快速回顧，可以隨時點擊複習：</p>
+  <ul>
+    <li><strong>本冊第 1 課〈<a href="lesson_1_實數完備性與極限嚴格理論.html">實數完備性與極限嚴格理論</a>〉</strong>：$\varepsilon$-$\delta$ 嚴格極限、局部保號性、<strong>介值定理（IVT）</strong>、<strong>極值定理（EVT）</strong>與<strong>均勻連續</strong>。本課整個中值定理體系的源頭就是第 1 課剛證完的 EVT！</li>
+    <li><strong>高三第 8 課〈<a href="../senior_grade3/lesson_8_導數與微分.html">導數與微分</a>〉</strong>：基本多項式與三角函數的微分公式、四則微分規則與切線斜率的直觀概念。</li>
+    <li><strong>高三第 9 課〈<a href="../senior_grade3/lesson_9_微分的應用.html">微分的應用</a>〉</strong>：一階導數判斷遞增遞減、極值與圖形描繪的實戰經驗——本課將逐一補上當時跳過的嚴格證明。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 全課故事主線：從「局部變化率」推回「全域行為」</span>
+  <p>導數 $f'(a)$ 天生是一個極度<strong>局部（local）</strong>的資訊：它只盯著 $x=a$ 旁邊無窮小的一點點鄰域，告訴你曲線在那一瞬間的傾斜程度。然而，微分學最迷人的威力在於——<strong>只要我們知道每一點的局部斜率，竟然就能反過來掌控整段區間的全域走勢！</strong>本課五個章節就是這條「從局部到全域」的完整探索旅程：</p>
+  <ol>
+    <li><strong>第一節（精確定義局部變化率）</strong>：把導數寫成嚴格極限與局部線性近似，弄清「連續、可微、導數連續」三者的層級關係。</li>
+    <li><strong>第二節（擴充局部計算工具箱）</strong>：嚴格證明連鎖律與反函數微分定理，並學會用隱微分直接從隱式方程式 $F(x,y)=0$ 挖出切線斜率與凹凸性（二階導數 $y''$）資訊。</li>
+    <li><strong>第三節（跨出關鍵一步：從局部推回全域）</strong>：借重第 1 課的 EVT，依序推導 <strong>Fermat $\to$ Rolle $\to$ Lagrange 中值定理</strong>，正式打通「單點導數 $f'(c)$」與「區間平均變化率 $\frac{f(b)-f(a)}{b-a}$」之間的橋梁！</li>
+    <li><strong>第四節（兩條曲線的同步比較）</strong>：把 Lagrange 中值定理升級為 <strong>Cauchy 中值定理</strong>，藉此嚴格證明處理不定型極限的利器 <strong>L'Hôpital 法則</strong>，並拆解它的盲點。</li>
+    <li><strong>第五節（把局部線性近似變成數值演算法）</strong>：回到第一節「可微函數在局部像直線」的洞見，反覆用切線取代曲線，催生出高速逼近方程式實根的<strong>牛頓切線法</strong>，完成首尾呼應！</li>
+  </ol>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、導數的嚴格定義、左右導數與「可微必連續」</h2>
+
+<h3>1.1 導數的嚴格極限定義與左右導數</h3>
+<p>在<a href="../senior_grade3/lesson_8_導數與微分.html">高三第 8 課</a>裡，我們把曲線 $y=f(x)$ 在 $x=a$ 處的切線斜率定義為割線斜率的極限。有了第 1 課建立的嚴格極限工具後，我們現在可以給出導數最精準的定義。</p>
+
+<div class="box def">
+  <span class="label">定義 1　導數與可微性（Derivative &amp; Differentiability）</span>
+  <p>設函數 $f$ 在包含點 $a$ 的某個開區間內有定義。如果下列極限存在且為有限實數：</p>
+  $$f'(a) = \lim_{x\to a}\frac{f(x)-f(a)}{x-a} = \lim_{h\to 0}\frac{f(a+h)-f(a)}{h},$$
+  <p>則稱 $f$ 在 $x=a$ 處<strong>可微（differentiable）</strong>，該極限值 $f'(a)$ 稱為 $f$ 在 $a$ 處的<strong>導數（derivative）</strong>，也常記作 $\left.\dfrac{df}{dx}\right|_{x=a}$ 或 $Df(a)$。</p>
+  <p>若 $f$ 在開區間 $(a,b)$ 內每一點都可微，則稱 $f$ 在 $(a,b)$ 上可微。為了處理閉區間 $[a,b]$ 的端點或分段函數的接合點，我們進一步定義<strong>右導數</strong>與<strong>左導數</strong>：</p>
+  $$f'_+(a) = \lim_{h\to 0^+}\frac{f(a+h)-f(a)}{h},\qquad f'_-(a) = \lim_{h\to 0^-}\frac{f(a+h)-f(a)}{h}.$$
+  <p>由極限的基本性質可知：$f$ 在內點 $a$ 處可微，<strong>若且唯若</strong> $f'_+(a)$ 與 $f'_-(a)$ 均存在（為有限實數）且 $f'_+(a)=f'_-(a)$。若 $f$ 在開區間 $(a,b)$ 可微，且右導數 $f'_+(a)$ 與左導數 $f'_-(b)$ 均存在，則稱 $f$ 在閉區間 $[a,b]$ 上可微。</p>
+</div>
+
+<div class="box why">
+  <span class="label">💡 兩種寫法怎麼選？局部線性近似的深層觀點</span>
+  <p>寫成 $\dfrac{f(x)-f(a)}{x-a}$ 時，變數 $x$ 與定點 $a$ 的對稱感強，在證明中值定理與反函數微分時特別順手；寫成 $\dfrac{f(a+h)-f(a)}{h}$ 時，位移量 $h=x-a$ 獨立出來，展開多項式或套用三角和角公式時往往更快。</p>
+  <p>更重要的是，把定義式稍微移項，令誤差函數 $E(h) = f(a+h) - f(a) - f'(a)h$，則「$f$ 在 $a$ 處可微且導數為 $m=f'(a)$」完全等價於：</p>
+  $$f(a+h) = f(a) + m\,h + E(h),\qquad \text{其中}\ \lim_{h\to 0}\frac{E(h)}{h} = 0.$$
+  <p>這條式子常簡記成 $f(a+h) = f(a) + f'(a)h + o(h)$（其中 $o(h)$ 代表「當 $h\to 0$ 時滿足 $\frac{o(h)}{h}\to 0$ 的高階無窮小誤差」），揭示了微分學最核心的幾何直覺：<strong>一個函數在 $a$ 點可微，意思就是只要把顯微鏡放得夠大，這條彎曲的曲線在 $a$ 附近幾乎與直線 $L(x) = f(a) + f'(a)(x-a)$ 無法分辨</strong>，而且直線與曲線的誤差 $E(h)$ 縮小得比 $h$ 本身還要快！這個觀點馬上就會在第二節的連鎖律與第五節的牛頓法裡大顯神威。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1　用嚴格定義求根式函數導數與驗證局部線性近似</span>
+  <p>設 $f(x)=\sqrt{2x+3}$。(a) 直接利用導數的嚴格定義計算 $f'(3)$，並寫出曲線 $y=f(x)$ 在 $x=3$ 處的切線方程式 $L(x)$；(b) 比較 $L(3.06)$ 與真值 $f(3.06)$ 的差距。</p>
+  <details><summary>看詳細解答</summary><div>
+    <p><strong>(a)</strong> 因為 $f(3)=\sqrt{2(3)+3}=\sqrt{9}=3$，套用 $h\to 0$ 的定義並做分子有理化：</p>
+    $$\begin{aligned}
+    f'(3) &= \lim_{h\to 0}\frac{\sqrt{2(3+h)+3} - 3}{h}
+           = \lim_{h\to 0}\frac{\sqrt{9+2h} - 3}{h} \\
+          &= \lim_{h\to 0}\frac{(\sqrt{9+2h}-3)(\sqrt{9+2h}+3)}{h(\sqrt{9+2h}+3)}
+           = \lim_{h\to 0}\frac{(9+2h)-9}{h(\sqrt{9+2h}+3)} \\
+          &= \lim_{h\to 0}\frac{2}{\sqrt{9+2h}+3} = \frac{2}{3+3} = \frac{1}{3}.
+    \end{aligned}$$
+    <p>因此切線方程式（即在 $x=3$ 處的局部線性近似）為</p>
+    $$L(x) = f(3) + f'(3)(x-3) = 3 + \frac{1}{3}(x-3).$$
+    <p><strong>(b)</strong> 當 $x=3.06$（即 $h=0.06$）時，切線近似值為</p>
+    $$L(3.06) = 3 + \frac{1}{3}(0.06) = 3.02.$$
+    <p>而真值為 $f(3.06)=\sqrt{9.12}\approx 3.01993377$，兩者誤差僅約 $6.62\times 10^{-5}$，確實遠小於位移 $h=0.06$！</p>
+  </div></details>
+</div>
+
+<h3>1.2 定理：可微必連續，但連續未必可微</h3>
+<p>如果一條曲線在某點能畫出唯一一條非鉛直切線，它顯然不能在該點突然斷開或跳躍。下面我們把這個直觀寫成一行乾淨俐落的嚴格證明。</p>
+
+<div class="box thm">
+  <span class="label">定理 1　可微必連續（Differentiability Implies Continuity）</span>
+  <p>若函數 $f$ 在點 $a$ 處可微，則 $f$ 在點 $a$ 處必連續。</p>
+  <details><summary>看完整證明</summary><div>
+    <p>欲證 $f$ 在 $a$ 處連續，即證 $\displaystyle\lim_{x\to a}f(x)=f(a)$，等價於證明 $\displaystyle\lim_{x\to a}\bigl(f(x)-f(a)\bigr)=0$。</p>
+    <p>當 $x\ne a$ 時，將 $f(x)-f(a)$ 改寫為差商乘以 $(x-a)$：</p>
+    $$f(x)-f(a) = \frac{f(x)-f(a)}{x-a}\cdot (x-a).$$
+    <p>因為 $f$ 在 $a$ 處可微，極限 $\displaystyle\lim_{x\to a}\frac{f(x)-f(a)}{x-a} = f'(a)$ 存在（為有限實數）；又 $\displaystyle\lim_{x\to a}(x-a)=0$。由極限的乘法規則得</p>
+    $$\lim_{x\to a}\bigl(f(x)-f(a)\bigr) = \left(\lim_{x\to a}\frac{f(x)-f(a)}{x-a}\right)\cdot\left(\lim_{x\to a}(x-a)\right) = f'(a)\cdot 0 = 0.$$
+    <p>故 $\displaystyle\lim_{x\to a}f(x)=f(a)$，即 $f$ 在 $a$ 處連續。$\square$</p>
+  </div></details>
+</div>
+
+<p>這條定理在實戰上有一個極好用的<strong>逆否命題</strong>：<strong>如果在 $a$ 點根本不連續，那就不必白費力氣算差商了，它在 $a$ 點必定不可微！</strong>因此在檢驗分段函數接合點的可微性時，永遠先檢查連續性，再檢查左右導數。</p>
+
+<div class="box ex">
+  <span class="label">例題 2　分段函數在接合點的可微性與待定係數</span>
+  <p>設分段函數定義為</p>
+  $$f(x) = \begin{cases} a x^2 + b x, & x \le 1, \\ x^3 - 2x + 4, & x \gt 1. \end{cases}$$
+  <p>若 $f$ 在 $x=1$ 處可微，求實數 $a, b$ 的值。</p>
+  <details><summary>看詳細解答</summary><div>
+    <p><strong>第一步（利用「可微必連續」建立第一條聯立方程式）：</strong></p>
+    <p>因 $f$ 在 $x=1$ 可微，由定理 1 知 $f$ 在 $x=1$ 必連續，故左右極限均須等於 $f(1)$：</p>
+    $$\lim_{x\to 1^-}f(x) = f(1) = a + b,\qquad \lim_{x\to 1^+}f(x) = 1^3 - 2(1) + 4 = 3.$$
+    <p>因此 $a + b = 3$。</p>
+    <p><strong>第二步（利用「左右導數相等」建立第二條聯立方程式）：</strong></p>
+    <p>計算左導數（此時 $x\lt 1$，且 $f(1)=a+b$）：</p>
+    $$f'_-(1) = \lim_{x\to 1^-}\frac{(ax^2+bx)-(a+b)}{x-1} = \lim_{x\to 1^-}\frac{a(x-1)(x+1)+b(x-1)}{x-1} = 2a + b.$$
+    <p>計算右導數（此時 $x\gt 1$，且由連續性 $f(1)=3$）：</p>
+    $$f'_+(1) = \lim_{x\to 1^+}\frac{(x^3-2x+4)-3}{x-1} = \lim_{x\to 1^+}\frac{(x-1)(x^2+x-1)}{x-1} = 1^2 + 1 - 1 = 1.$$
+    <p>令 $f'_-(1)=f'_+(1)$，得 $2a + b = 1$。</p>
+    <p><strong>第三步（解聯立方程式）：</strong></p>
+    <p>由 $\begin{cases} a+b=3 \\ 2a+b=1 \end{cases}$ 兩式相減得 $a = -2$，代回得 $b = 5$。</p>
+    <p><strong>驗算</strong>：當 $a=-2, b=5$ 時，左段 $-2x^2+5x$ 在 $x=1$ 的函數值為 $3$、斜率為 $-4+5=1$；右段 $x^3-2x+4$ 在 $x=1$ 的函數值為 $3$、斜率為 $3-2=1$，兩段不僅接上，連切線方向也平滑銜接！✓</p>
+  </div></details>
+</div>
+
+<h3>1.3 經典反例光譜：連續、可微與「導數連續」的三層階梯</h3>
+<p>定理 1 說「可微 $\implies$ 連續」，但反過來完全不成立；甚至更微妙的是，一個函數即使「處處可微」，它的導函數 $f'(x)$ 也未必連續！下面這道例題把三個最重要的經典反例排在一起比較，幫你把微積分裡的光滑度層級一次看透。</p>
+
+<div class="box ex">
+  <span class="label">例題 3　三大反例光譜：尖點、震盪不可微、可微但導數不連續</span>
+  <p>討論以下三個函數在指定點 $x_0$ 的「連續性」、「可微性」與「導函數在 $x_0$ 的連續性」：</p>
+  <ol>
+    <li>$g_1(x) = |x-2|$，在 $x_0 = 2$；</li>
+    <li>$g_2(x) = \begin{cases} x\sin\!\left(\dfrac{1}{x}\right), & x\ne 0, \\ 0, & x=0, \end{cases}$ 在 $x_0 = 0$；</li>
+    <li>$g_3(x) = \begin{cases} x^2\sin\!\left(\dfrac{1}{x}\right), & x\ne 0, \\ 0, & x=0, \end{cases}$ 在 $x_0 = 0$。</li>
+  </ol>
+  <details><summary>看詳細解答</summary><div>
+    <p><strong>1. $g_1(x)=|x-2|$ 在 $x_0=2$（連續，但尖點不可微）：</strong></p>
+    <p>顯然 $\displaystyle\lim_{x\to 2}|x-2|=0=g_1(2)$，故連續。但計算左右導數：</p>
+    $$(g_1)'_+(2) = \lim_{h\to 0^+}\frac{|h|-0}{h} = 1,\qquad (g_1)'_-(2) = \lim_{h\to 0^-}\frac{|h|-0}{h} = -1.$$
+    <p>左右導數不等，故 $g_1$ 在 $x=2$ <strong>不可微</strong>（圖形在此有一個 V 字尖角）。</p>
+
+    <p><strong>2. $g_2(x)=x\sin(1/x)$ 在 $x_0=0$（連續，但無限震盪不可微）：</strong></p>
+    <p>因為 $|x\sin(1/x)|\le |x|\to 0$，由夾擠定理得 $\displaystyle\lim_{x\to 0}g_2(x)=0=g_2(0)$，故 $g_2$ 在 $x=0$ 連續。然而檢查差商：</p>
+    $$\frac{g_2(h)-g_2(0)}{h} = \frac{h\sin(1/h)-0}{h} = \sin\!\left(\frac{1}{h}\right).$$
+    <p>當 $h\to 0$ 時，$\sin(1/h)$ 在 $-1$ 與 $1$ 之間劇烈震盪，極限不存在（參考第 1 課 Heine 歸結定理）。因此 $g_2$ 在 $x=0$ <strong>不可微</strong>——它甚至沒有尖角，而是割線斜率在 $-1$ 到 $1$ 間永不收斂。</p>
+
+    <p><strong>3. $g_3(x)=x^2\sin(1/x)$ 在 $x_0=0$（處處可微，但導函數在 $0$ 處不連續！）：</strong></p>
+    <p>先用定義求 $g_3'(0)$：</p>
+    $$g_3'(0) = \lim_{h\to 0}\frac{h^2\sin(1/h)-0}{h} = \lim_{h\to 0} h\sin\!\left(\frac{1}{h}\right) = 0.$$
+    <p>這裡 $|h\sin(1/h)|\le |h|\to 0$，所以 $g_3$ 在 $x=0$ <strong>確實可微</strong>（故由定理 1 亦連續），且 $g_3'(0)=0$！</p>
+    <p>但是當 $x\ne 0$ 時，用乘法規則與連鎖律（下一節將嚴格證明）微分得：</p>
+    $$g_3'(x) = 2x\sin\!\left(\frac{1}{x}\right) + x^2\cos\!\left(\frac{1}{x}\right)\cdot\left(-\frac{1}{x^2}\right) = 2x\sin\!\left(\frac{1}{x}\right) - \cos\!\left(\frac{1}{x}\right).$$
+    <p>當 $x\to 0$ 時，$2x\sin(1/x)\to 0$，但 $-\cos(1/x)$ 在 $-1$ 與 $1$ 之間震盪而沒有極限！因此 $\displaystyle\lim_{x\to 0}g_3'(x)$ 不存在，也就是 <strong>$g_3'$ 在 $x=0$ 處不連續</strong>！</p>
+    <p><strong>總結光譜</strong>：「導數連續（記作 $C^1$）」$\implies$「可微」$\implies$「連續」，而且這兩個箭頭的逆命題全都不成立！</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4　用導數定義化簡變形差商與「對稱差商」陷阱</span>
+  <p>(a) 設函數 $f$ 在 $x=a$ 處可微，求極限 $\displaystyle\lim_{h\to 0}\frac{f(a+3h)-f(a-2h)}{h}$。<br>
+  (b) 反過來問：如果極限 $\displaystyle\lim_{h\to 0}\frac{f(a+h)-f(a-h)}{2h}$（稱為<strong>對稱差商</strong>）存在，是否一定保證 $f$ 在 $a$ 處可微？請證明或舉反例。</p>
+  <details><summary>看詳細解答</summary><div>
+    <p><strong>(a)</strong> 因為已知 $f$ 在 $a$ 處可微，在分子中間「減掉 $f(a)$ 再加回 $f(a)$」，把原式拆成兩個標準差商：</p>
+    $$\begin{aligned}
+    \lim_{h\to 0}\frac{f(a+3h)-f(a-2h)}{h}
+    &= \lim_{h\to 0}\left[\frac{f(a+3h)-f(a)}{h} - \frac{f(a-2h)-f(a)}{h}\right] = \lim_{h\to 0}\left[3\cdot\frac{f(a+3h)-f(a)}{3h} + 2\cdot\frac{f(a-2h)-f(a)}{-2h}\right] \\
+    &= 3f'(a) + 2f'(a) = 5f'(a).
+    \end{aligned}$$
+    <p><strong>(b) 不一定！</strong>取 $f(x)=|x|$、$a=0$。對任意 $h\ne 0$，因 $|h|=|-h|$，有</p>
+    $$\lim_{h\to 0}\frac{|0+h|-|0-h|}{2h} = \lim_{h\to 0}\frac{|h|-|h|}{2h} = \lim_{h\to 0} 0 = 0.$$
+    <p>對稱差商極限漂亮地等於 $0$，但 $|x|$ 在 $x=0$ 根本不可微！</p>
+    <p><strong>警訊</strong>：把差商拆成兩項套用極限加法規則，<strong>前提是已知 $f'(a)$ 存在</strong>。當題目還沒確認 $f$ 在 $a$ 可微時，千萬別看到對稱差商存在就誤以為導數存在！</p>
+  </div></details>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、連鎖律、隱函數微分與反函數微分定理</h2>
+
+<h3>2.1 連鎖律的嚴格證明：為什麼「同乘除 $g(x)-g(a)$」是經典陷阱？</h3>
+<p>你在高中一定背過合成函數的微分規則——<strong>連鎖律（Chain Rule）</strong>：如果 $h(x)=f(g(x))$，那麼 $h'(a)=f'(g(a))\cdot g'(a)$。許多初學者看到萊布尼茲記法 $\dfrac{dy}{dx}=\dfrac{dy}{du}\cdot\dfrac{du}{dx}$，會忍不住直接寫出下面這個「看起來很像證明」的算式：</p>
+$$\frac{f(g(x))-f(g(a))}{x-a} \stackrel{?}{=} \frac{f(g(x))-f(g(a))}{g(x)-g(a)}\cdot\frac{g(x)-g(a)}{x-a}.$$
+<div class="box warn">
+  <span class="label">⚠️ 經典證明陷阱：分母 $g(x)-g(a)$ 可能會一直等於 $0$！</span>
+  <p>上面那一步有個致命漏洞：<strong>即使 $x\ne a$，誰說 $g(x)$ 就不能等於 $g(a)$？</strong></p>
+  <p>如果 $g(x)$ 是常數函數 $g(x)\equiv c$，分母 $g(x)-g(a)$ 永遠是 $0$！更狡猾的是我們剛在例題 3 見過的朋友 $g(x)=x^2\sin(1/x)$（$g(0)=0$）：它在 $a=0$ 處可微且 $g'(0)=0$，但不管你把 $x=0$ 周圍的區間縮得多小，裡面都藏著無窮多個點 $x_n=\dfrac{1}{n\pi}$ 使得 $g(x_n)=0=g(0)$！因此在 $a=0$ 的任何鄰域內，都不能放心把 $g(x)-g(a)$ 放到分母。</p>
+</div>
+
+<p>怎麼補上這個漏洞呢？解法非常優雅：我們把「差商在 $u=g(a)$ 那一點的洞」用 $f'(g(a))$ 親自填起來，定義一個<strong>連續的輔助函數 $\phi(u)$</strong>，這樣就永遠不必除以 $0$！</p>
+
+<div class="box thm">
+  <span class="label">定理 2　連鎖律（Chain Rule）</span>
+  <p>設函數 $g$ 在點 $a$ 處可微，且函數 $f$ 在點 $b = g(a)$ 處可微。則合成函數 $h(x) = (f\circ g)(x) = f(g(x))$ 在點 $a$ 處必可微，且</p>
+  $$(f\circ g)'(a) = f'(g(a))\cdot g'(a).$$
+  <details><summary>看嚴格證明（輔助函數法，徹底避開除以零）</summary><div>
+    <p>令 $b = g(a)$。在 $f$ 的定義域內定義輔助函數 $\phi(u)$：</p>
+    $$\phi(u) = \begin{cases} \dfrac{f(u)-f(b)}{u-b}, & u \ne b, \\[6pt] f'(b), & u = b. \end{cases}$$
+    <p><strong>第一步（驗證兩個關鍵性質）：</strong></p>
+    <ol>
+      <li>因為 $f$ 在 $b$ 處可微，有 $\displaystyle\lim_{u\to b}\phi(u) = \lim_{u\to b}\frac{f(u)-f(b)}{u-b} = f'(b) = \phi(b)$，所以 <strong>$\phi$ 在 $u=b$ 處連續</strong>。</li>
+      <li>對 $f$ 定義域內的<strong>所有</strong> $u$（包含 $u=b$ 在內！），移項後恆成立：
+      $$f(u) - f(b) = \phi(u)\cdot (u - b).$$
+      （當 $u\ne b$ 時直接由定義移項得證；當 $u=b$ 時左右兩邊都是 $0$，照樣成立！）</li>
+    </ol>
+    <p><strong>第二步（代入 $u=g(x)$ 並取極限）：</strong></p>
+    <p>在 $a$ 的一個夠小鄰域內（由定理 1，$g$ 在 $a$ 連續，故當 $x$ 靠近 $a$ 時 $g(x)$ 會落進 $f$ 在 $b$ 附近的定義域），把 $u=g(x)$ 代入上式，再兩邊同除以 $x-a$（此時只要求 $x\ne a$，完全不怕 $g(x)=b$！）：</p>
+    $$\frac{f(g(x))-f(g(a))}{x-a} = \phi\bigl(g(x)\bigr)\cdot\frac{g(x)-g(a)}{x-a}.$$
+    <p>當 $x\to a$ 時：</p>
+    <ul>
+      <li>因 $g$ 在 $a$ 連續，有 $g(x)\to g(a)=b$；又 $\phi$ 在 $b$ 連續，由合成函數的連續性得 $\displaystyle\lim_{x\to a}\phi(g(x)) = \phi(b) = f'(g(a))$。</li>
+      <li>同時因 $g$ 在 $a$ 可微，有 $\displaystyle\lim_{x\to a}\frac{g(x)-g(a)}{x-a} = g'(a)$。</li>
+    </ul>
+    <p>兩項極限均存在，相乘即得</p>
+    $$(f\circ g)'(a) = \lim_{x\to a}\frac{f(g(x))-f(g(a))}{x-a} = f'(g(a))\cdot g'(a). \qquad\square$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5　多層合成函數與抽象函數的連鎖律實戰</span>
+  <p>(a) 求 $h(x) = (x^3 + 2x)^4$ 在 $x=1$ 處的導數 $h'(1)$。<br>
+  (b) 設可微函數 $f, g$ 滿足 $g(1)=2,\ g'(1)=-3,\ f'(2)=5$。令 $F(x) = f\bigl(g(x^2)\bigr)$，求 $F'(1)$。</p>
+  <details><summary>看詳細解答</summary><div>
+    <p><strong>(a)</strong> 令外層為 $u^4$、內層為 $u = x^3+2x$，套用連鎖律：</p>
+    $$h'(x) = 4(x^3+2x)^3\cdot (3x^2+2) = (12x^2+8)(x^3+2x)^3.$$
+    <p>代入 $x=1$ 得 $h'(1) = (12+8)\cdot (1+2)^3 = 20\cdot 27 = 540$。</p>
+    <p><strong>(b)</strong> 這是三層合成：$x \mapsto x^2 \mapsto g(x^2) \mapsto f(g(x^2))$。由外向內逐層微分：</p>
+    $$F'(x) = f'\bigl(g(x^2)\bigr)\cdot g'(x^2)\cdot (2x).$$
+    <p>代入 $x=1$：</p>
+    $$F'(1) = f'\bigl(g(1)\bigr)\cdot g'(1)\cdot 2 = f'(2)\cdot (-3)\cdot 2 = 5\cdot (-3)\cdot 2 = -30.$$
+  </div></details>
+</div>
+
+<h3>2.2 隱函數微分與高階隱微分</h3>
+<p>我們平常遇到的曲線大多寫成<strong>顯式（explicit）</strong>形式 $y=f(x)$。但在幾何與物理裡，許多曲線天然是用一條混合著 $x$ 與 $y$ 的方程式 $F(x,y)=0$ 來描述的，例如圓 $x^2+y^2=25$ 或葉形線 $x^3+y^3=6xy$。這些曲線往往無法（或不方便）解成單一的 $y=f(x)$——光是圓就得拆成上半圓 $y=\sqrt{25-x^2}$ 與下半圓 $y=-\sqrt{25-x^2}$ 兩支，而 $x^3+y^3=6xy$ 要硬解出 $y$ 更是苦不堪言。</p>
+<p><strong>隱函數微分（Implicit Differentiation）</strong>的想法非常直接：在曲線上某一點 $(x_0, y_0)$ 附近，假設方程式局部確定了一條可微函數 $y=y(x)$，我們就直接對方程式兩邊同時對 $x$ 微分，只要碰到含 $y$ 的項就套用<strong>連鎖律</strong>乘上 $\dfrac{dy}{dx}$（簡記作 $y'$），最後解出 $y'$ 即可！</p>
+
+<div class="box tip">
+  <span class="label">📌 理論邊界說明：什麼時候真的存在局部隱函數 $y=y(x)$？</span>
+  <p>隱函數微分操作前我們先確認 $(x_0,y_0)$ 確實落在平滑曲線 $F(x,y)=0$ 上，並「假設在 $(x_0,y_0)$ 附近 $y$ 可以寫成 $x$ 的可微函數」。嚴格保證這個假設何時成立的定理稱為<strong>隱函數存在定理（Implicit Function Theorem）</strong>——它的單變數直觀與二元條件（偏導數 $F_y(x_0,y_0)\ne 0$）將留待後續多變數微積分課程簡介，而一般高維版本的嚴格證明超出本課程範圍，本課不予證明。在實戰解題時，只要解出來的分母在該點不為 $0$，隱微分給出的切線斜率就是完全精確的！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6　隱微分小試身手：圓上的切線與法線</span>
+  <p>求圓 $x^2 + y^2 = 25$ 在點 $(3, -4)$ 處的切線方程式與法線方程式，並與「顯式解出 $y$ 再微分」的做法對照。</p>
+  <details><summary>看詳細解答</summary><div>
+    <p><strong>方法一（隱函數微分）：</strong>將 $y$ 視為 $x$ 的函數，方程式兩邊對 $x$ 微分：</p>
+    $$2x + 2y\,y' = 0 \implies y' = -\frac{x}{y}\quad (y\ne 0).$$
+    <p>代入點 $(3, -4)$ 得切線斜率 $m = -\dfrac{3}{-4} = \dfrac{3}{4}$。故：</p>
+    <ul>
+      <li><strong>切線方程式</strong>：$y - (-4) = \dfrac{3}{4}(x - 3)$，整理得 $3x - 4y = 25$。</li>
+      <li><strong>法線方程式</strong>（斜率為 $-\dfrac{4}{3}$）：$y + 4 = -\dfrac{4}{3}(x - 3)$，整理得 $4x + 3y = 0$（果然通過圓心 $(0,0)$！）。</li>
+    </ul>
+    <p><strong>方法二（對照顯式做法）：</strong>因為點 $(3,-4)$ 位於下半圓，必須先寫出 $y = -\sqrt{25-x^2}$，再用連鎖律算 $y' = -\dfrac{-2x}{2\sqrt{25-x^2}} = \dfrac{x}{\sqrt{25-x^2}}$，代入 $x=3$ 得 $\dfrac{3}{4}$。顯然隱微分快得多，也不必費心判斷正負號！</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7　笛卡兒葉形線（Folium of Descartes）的切線與水平切線</span>
+  <p>考慮經典的隱式曲線 $x^3 + y^3 = 6xy$。</p>
+  <ol>
+    <li>求曲線在點 $(3, 3)$ 處的切線方程式；</li>
+    <li>求曲線上所有具有<strong>水平切線</strong>（$y'=0$，且非原點）的點坐標。</li>
+  </ol>
+  <details><summary>看詳細解答</summary><div>
+    <p><strong>1.</strong> 確認 $(3,3)$ 在曲線上：$3^3 + 3^3 = 54 = 6(3)(3)$，成立 ✓。兩邊對 $x$ 微分（注意右邊 $6xy$ 要用乘法規則！）：</p>
+    $$3x^2 + 3y^2 y' = 6y + 6x y'.$$
+    <p>兩邊同除以 $3$ 並把含 $y'$ 的項移到左邊：</p>
+    $$(y^2 - 2x)\,y' = 2y - x^2 \implies y' = \frac{2y - x^2}{y^2 - 2x}\quad (y^2 \ne 2x).$$
+    <p>代入 $(3, 3)$ 得 $y' = \dfrac{6 - 9}{9 - 6} = -1$。因此 $(3,3)$ 處切線方程式為</p>
+    $$y - 3 = -(x - 3),\quad \text{即}\quad x + y = 6.$$
+    <p><strong>2.</strong> 水平切線要求 $y'=0$，即分子 $2y - x^2 = 0$ 且分母 $y^2 - 2x \ne 0$。由 $2y=x^2$ 得 $y = \dfrac{x^2}{2}$，代回原曲線方程式 $x^3+y^3=6xy$：</p>
+    $$x^3 + \left(\frac{x^2}{2}\right)^3 = 6x\left(\frac{x^2}{2}\right) \implies x^3 + \frac{x^6}{8} = 3x^3 \implies \frac{x^6}{8} = 2x^3 \implies x^3(x^3 - 16) = 0.$$
+    <p>排除原點 $x=0$（在原點處分子分母皆為 $0$，曲線自交形成雙切線），得 $x^3 = 16 = 2^4$，即</p>
+    $$x = 2^{4/3} = 2\sqrt[3]{2} \approx 2.5198,\qquad y = \frac{x^2}{2} = \frac{2^{8/3}}{2} = 2^{5/3} = 2\sqrt[3]{4} \approx 3.1748.$$
+    <p>檢驗分母：$y^2 - 2x = 2^{10/3} - 2^{7/3} = 2^{7/3}\ne 0$，確定存在水平切線！故唯一非原點水平切線點為 $\bigl(2\sqrt[3]{2},\ 2\sqrt[3]{4}\bigr)$。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8　高階隱微分：求曲線上的二階導數 $y''$</span>
+  <p>設曲線方程式為 $x^2 - xy + y^2 = 7$。求點 $(2, 3)$ 處的 $y'$ 與 $y''$。</p>
+  <details><summary>看詳細解答</summary><div>
+    <p>先確認 $(2,3)$ 在曲線上：$2^2 - 2(3) + 3^2 = 4 - 6 + 9 = 7$ ✓。</p>
+    <p><strong>第一步（一階隱微分求 $y'$）：</strong>兩邊對 $x$ 微分：</p>
+    $$2x - (y + x y') + 2y y' = 0 \implies (2y - x)y' = y - 2x.$$
+    <p>代入 $(x, y) = (2, 3)$：</p>
+    $$(6 - 2)y' = 3 - 4 \implies 4y' = -1 \implies y' = -\frac{1}{4}.$$
+    <p><strong>第二步（對一階隱微分式再微一次求 $y''$）：</strong></p>
+    <p>有個超省力的技巧：<strong>如果題目只要求「某一點」的 $y''$，不必先寫成 $y'=\frac{y-2x}{2y-x}$ 再硬套除法規則，直接對剛剛還沒除過去的整式 $2x - y - xy' + 2yy' = 0$ 再微一次，然後直接把 $x, y, y'$ 的數字代進去！</strong></p>
+    <p>對 $2x - y - xy' + 2yy' = 0$ 兩邊再對 $x$ 微分：</p>
+    $$2 - y' - (y' + x y'') + 2(y')^2 + 2y y'' = 0,$$
+    <p>整理得 $(2y - x)y'' = 2y' - 2 - 2(y')^2$。直接代入 $x=2,\ y=3,\ y'=-\dfrac{1}{4}$：</p>
+    $$4y'' = 2\left(-\frac{1}{4}\right) - 2 - 2\left(-\frac{1}{4}\right)^2 = -\frac{1}{2} - 2 - \frac{1}{8} = -\frac{21}{8}.$$
+    <p>兩邊同除以 $4$，乾淨俐落地得到</p>
+    $$y'' = -\frac{21}{32}.$$
+  </div></details>
+</div>
+
+<h3>2.3 反函數微分定理：斜率互為倒數的嚴格證明</h3>
+<p>如果函數 $f$ 是一對一的，它的反函數 $f^{-1}$ 的圖形就是把 $y=f(x)$ 沿著直線 $y=x$ 鏡射過去。鏡射時，水平變化量 $\Delta x$ 和鉛直變化量 $\Delta y$ 剛好互換角色——原本的斜率 $\dfrac{\Delta y}{\Delta x}$，翻過去之後自然變成 $\dfrac{\Delta x}{\Delta y}$，也就是原本斜率的<strong>倒數</strong>！下圖把這個幾何對稱一目了然地畫出來。</p>
+
+<figure>
+  <svg viewBox="0 0 540 330" width="540" height="330" style="height:auto;" role="img" aria-label="反函數與原函數沿 y=x 對稱且切線斜率互為倒數示意圖">
+    <defs>
+      <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+      </marker>
+    </defs>
+    <!-- Axes -->
+    <line x1="40" y1="290" x2="320" y2="290" stroke="#5f6b7a" stroke-width="1.8" marker-end="url(#arr2)"/>
+    <line x1="55" y1="305" x2="55" y2="28" stroke="#5f6b7a" stroke-width="1.8" marker-end="url(#arr2)"/>
+    <text x="326" y="294" font-size="13" fill="#5f6b7a" font-style="italic">x</text>
+    <text x="51" y="22" font-size="13" fill="#5f6b7a" font-style="italic">y</text>
+    <!-- Mirror line y = x -->
+    <line x1="55.0" y1="290.0" x2="301.0" y2="44.0" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="295" y="38" font-size="12" fill="#64748b" font-style="italic">y = x</text>
+    <!-- Curves y = f(x) and y = f^{-1}(x) -->
+    <path d="M 55.0 230.0 L 58.8 229.9 L 62.5 229.5 L 66.2 228.9 L 70.0 228.1 L 73.8 227.1 L 77.5 225.8 L 81.2 224.3 L 85.0 222.5 L 88.8 220.5 L 92.5 218.3 L 96.2 215.8 L 100.0 213.1 L 103.8 210.2 L 107.5 207.0 L 111.2 203.6 L 115.0 200.0 L 118.8 196.1 L 122.5 192.0 L 126.2 187.7 L 130.0 183.1 L 133.8 178.3 L 137.5 173.3 L 141.2 168.0 L 145.0 162.5 L 148.8 156.8 L 152.5 150.8 L 156.2 144.6 L 160.0 138.1 L 163.8 131.4 L 167.5 124.5 L 171.2 117.4 L 175.0 110.0 L 178.8 102.4 L 182.5 94.5 L 186.2 86.4 L 190.0 78.1 L 193.8 69.6 L 197.5 60.8 L 201.2 51.8 L 205.0 42.5" fill="none" stroke="#2f5d8a" stroke-width="2.6"/>
+    <path d="M 115.0 290.0 L 115.1 286.2 L 115.5 282.5 L 116.1 278.8 L 116.9 275.0 L 117.9 271.2 L 119.2 267.5 L 120.7 263.8 L 122.5 260.0 L 124.5 256.2 L 126.7 252.5 L 129.2 248.8 L 131.9 245.0 L 134.8 241.2 L 138.0 237.5 L 141.4 233.8 L 145.0 230.0 L 148.9 226.2 L 153.0 222.5 L 157.3 218.8 L 161.9 215.0 L 166.7 211.2 L 171.7 207.5 L 177.0 203.8 L 182.5 200.0 L 188.2 196.2 L 194.2 192.5 L 200.4 188.8 L 206.9 185.0 L 213.6 181.2 L 220.5 177.5 L 227.6 173.8 L 235.0 170.0 L 242.6 166.2 L 250.5 162.5 L 258.6 158.8 L 266.9 155.0 L 275.4 151.2 L 284.2 147.5 L 293.2 143.8 L 302.5 140.0" fill="none" stroke="#0f766e" stroke-width="2.6"/>
+    <!-- Reflection dashed line between P(2,3) and Q(3,2) -->
+    <line x1="175.0" y1="110.0" x2="235.0" y2="170.0" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <!-- Tangent at P(2,3), slope 2 -->
+    <line x1="142.0" y1="176.0" x2="208.0" y2="44.0" stroke="#dc2626" stroke-width="2"/>
+    <!-- Tangent at Q(3,2), slope 1/2 -->
+    <line x1="169.0" y1="203.0" x2="301.0" y2="137.0" stroke="#d97706" stroke-width="2"/>
+    <!-- Points P and Q -->
+    <circle cx="175.0" cy="110.0" r="4.8" fill="#dc2626"/>
+    <circle cx="235.0" cy="170.0" r="4.8" fill="#d97706"/>
+    <!-- Labels on plot -->
+    <text x="163" y="102" text-anchor="end" font-size="12.5" font-weight="700" fill="#dc2626">P(x₀, y₀)</text>
+    <text x="163" y="118" text-anchor="end" font-size="11.5" fill="#dc2626">斜率 m = 2</text>
+    <text x="245" y="182" font-size="12.5" font-weight="700" fill="#b45309">Q(y₀, x₀)</text>
+    <text x="245" y="198" font-size="11.5" fill="#b45309">斜率 1/m = 1/2</text>
+    <text x="115" y="72" font-size="12.5" font-weight="700" fill="#2f5d8a">y = f(x)</text>
+    <text x="275" y="255" font-size="12.5" font-weight="700" fill="#0f766e">y = f⁻¹(x)</text>
+    <!-- Right side summary card -->
+    <rect x="348" y="65" width="180" height="190" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.3"/>
+    <text x="438" y="92" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2933">幾何對稱與倒數公式</text>
+    <line x1="364" y1="104" x2="512" y2="104" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="358" y="128" font-size="11" fill="#2f5d8a">原函數：f(x)=½x²+1 (x≥0)</text>
+    <text x="358" y="148" font-size="11" fill="#0f766e">反函數：f⁻¹(y)=√(2y−2) (y≥1)</text>
+    <text x="364" y="176" font-size="12" fill="#1f2933">對稱點：(2, 3) ↔ (3, 2)</text>
+    <text x="364" y="200" font-size="12" fill="#dc2626">f'(2) = 2</text>
+    <text x="364" y="222" font-size="12" fill="#b45309">(f⁻¹)'(3) = 1 / f'(2) = ½</text>
+    <text x="364" y="244" font-size="11" fill="#5f6b7a">條件：f'(x₀) ≠ 0</text>
+  </svg>
+  <figcaption>圖 1：函數 $y=f(x)$ 與反函數 $y=f^{-1}(x)$ 關於 $y=x$ 對稱，對應點切線斜率互為倒數。</figcaption>
+</figure>
+
+<p>幾何直覺很美，但大學微積分不能只畫圖。我們如果已經知道 $f^{-1}$ 可微，用連鎖律對 $f(f^{-1}(y))=y$ 兩邊微分就能立刻推出 $(f^{-1})'(y_0)=\frac{1}{f'(x_0)}$；<strong>但真正困難也真正重要的地方在於：你怎麼先保證 $f^{-1}$ 在 $y_0$ 處「真的可微」？</strong>下面的定理完整回答了這個問題。</p>
+
+<div class="box thm">
+  <span class="label">定理 3　反函數微分定理（Inverse Function Theorem, 單變數版）</span>
+  <p>設函數 $f$ 在開區間 $I$ 上連續且嚴格單調（故存在反函數 $f^{-1}$ 定義在開區間 $J = f(I)$ 上，且 $f^{-1}$ 在 $J$ 上連續）。若 $f$ 在點 $x_0\in I$ 處可微且 $f'(x_0)\ne 0$，令 $y_0 = f(x_0)$，則 $f^{-1}$ 在點 $y_0$ 處必可微，且</p>
+  $$(f^{-1})'(y_0) = \frac{1}{f'(x_0)} = \frac{1}{f'\bigl(f^{-1}(y_0)\bigr)}.$$
+  <details><summary>看完整嚴格證明</summary><div>
+    <p><strong>先說明為什麼 $f^{-1}$ 在 $y_0$ 連續（反函數連續性要點）：</strong>任給 $\varepsilon\gt 0$，取足夠小的 $\varepsilon'\in(0,\varepsilon]$ 使閉區間 $[x_0-\varepsilon', x_0+\varepsilon']\subseteq I$。不妨設 $f$ 嚴格遞增，令 $y_1=f(x_0-\varepsilon')\lt y_0\lt f(x_0+\varepsilon')=y_2$，取 $\delta=\min(y_0-y_1, y_2-y_0)\gt 0$。對任意滿足 $|y-y_0|\lt\delta$ 的 $y\in J$，皆有 $y_1\lt y\lt y_2$，由 $f^{-1}$ 也嚴格遞增立刻推得 $x_0-\varepsilon'\lt f^{-1}(y)\lt x_0+\varepsilon'$，即 $|f^{-1}(y)-x_0|\lt\varepsilon'\le\varepsilon$。故 $f^{-1}$ 在 $y_0$ 處連續！（嚴格遞減時同理。）</p>
+    <p><strong>再直接由導數定義證明 $f^{-1}$ 在 $y_0$ 可微：</strong></p>
+    <p>對任意 $y\in J$ 且 $y\ne y_0$，記 $x = f^{-1}(y)$。因為 $f^{-1}$ 是一對一函數，由 $y\ne y_0$ 必得 $x\ne x_0$，且 $y=f(x),\ y_0=f(x_0)$。於是差商可以改寫為</p>
+    $$\frac{f^{-1}(y) - f^{-1}(y_0)}{y - y_0} = \frac{x - x_0}{f(x) - f(x_0)} = \frac{1}{\dfrac{f(x)-f(x_0)}{x-x_0}}.$$
+    <p>當 $y\to y_0$ 時，因剛剛已證明 $f^{-1}$ 在 $y_0$ 連續，必有 $x = f^{-1}(y) \to f^{-1}(y_0) = x_0$（且 $x\ne x_0$）。又已知 $f$ 在 $x_0$ 可微且 $f'(x_0)\ne 0$，故分母的極限存在且非零：</p>
+    $$\lim_{y\to y_0}\frac{f(x)-f(x_0)}{x-x_0} = \lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0} = f'(x_0) \ne 0.$$
+    <p>由極限的商法則得</p>
+    $$(f^{-1})'(y_0) = \lim_{y\to y_0}\frac{f^{-1}(y) - f^{-1}(y_0)}{y - y_0} = \frac{1}{f'(x_0)}. \qquad\square$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9　不必解出反函數，直接求 $(f^{-1})'(4)$ 與 $(f^{-1})''(4)$</span>
+  <p>設 $f(x) = x^3 + 2x + 1$。</p>
+  <ol>
+    <li>說明為什麼 $f$ 在整個 $\mathbb{R}$ 上存在反函數 $f^{-1}$；</li>
+    <li>求 $(f^{-1})'(4)$；</li>
+    <li>進一步求二階導數 $(f^{-1})''(4)$。</li>
+  </ol>
+  <details><summary>看詳細解答</summary><div>
+    <p><strong>1.</strong> 計算導數 $f'(x) = 3x^2 + 2 \ge 2 \gt 0$ 對所有 $x\in\mathbb{R}$ 恆成立。因此 $f$ 在 $\mathbb{R}$ 上嚴格遞增（下一節將用中值定理嚴格證明這一點），故為一對一函數；又因 $\lim_{x\to\pm\infty}f(x)=\pm\infty$ 且 $f$ 連續，由中間值定理（IVT）知其值域為整個 $\mathbb{R}$，故反函數 $f^{-1}$ 在整個 $\mathbb{R}$ 上存在且處處可微。</p>
+    <p><strong>2.</strong> 尋找對應的 $x_0$ 使 $f(x_0)=4$：觀察（或試代整數）得 $f(1) = 1^3 + 2(1) + 1 = 4$，因 $f$ 嚴格遞增，$x_0=1$ 是唯一解！套用定理 3：</p>
+    $$(f^{-1})'(4) = \frac{1}{f'(1)} = \frac{1}{3(1)^2 + 2} = \frac{1}{5}.$$
+    <p><strong>3.</strong> 對恆等式 $(f^{-1})'(y) = \dfrac{1}{f'\bigl(f^{-1}(y)\bigr)}$ 兩邊再對 $y$ 微分（套用連鎖律！）：</p>
+    $$(f^{-1})''(y) = -\frac{f''\bigl(f^{-1}(y)\bigr)}{\Bigl[f'\bigl(f^{-1}(y)\bigr)\Bigr]^2}\cdot (f^{-1})'(y) = -\frac{f''\bigl(f^{-1}(y)\bigr)}{\Bigl[f'\bigl(f^{-1}(y)\bigr)\Bigr]^3}.$$
+    <p>因為 $f''(x) = 6x$，代入 $y=4,\ x_0=f^{-1}(4)=1$，得 $f'(1)=5,\ f''(1)=6$，因此</p>
+    $$(f^{-1})''(4) = -\frac{6}{5^3} = -\frac{6}{125}.$$
+    <p><strong>下一課伏筆</strong>：這條定理將在下一課（第 3 課〈超越函數的微積分〉）派上超級大用場——只要先算出 $(e^x)'=e^x$ 與 $(\sin x)'=\cos x,\ (\tan x)'=\sec^2 x$，套用定理 3 就能立刻推導出 $(\ln x)'=\dfrac{1}{x}$、$(\arcsin x)'=\dfrac{1}{\sqrt{1-x^2}}$ 與 $(\arctan x)'=\dfrac{1}{1+x^2}$！</p>
+  </div></details>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、微分學靈魂三兄弟：Fermat、Rolle 與 Lagrange 中值定理</h2>
+
+<h3>3.1 從第 1 課的 EVT 出發：Fermat 內部極值定理與 Rolle 定理</h3>
+<p>現在我們正式跨出本課最核心的一步：<strong>怎麼從每一點的局部導數 $f'(x)$，推回函數在整段區間 $[a,b]$ 上的全域行為？</strong></p>
+<p>請把視線拉回一條平滑的山丘曲線：如果你站在一座山峰的最高點（局部極大值），或是山谷的最低點（局部極小值），而且那個頂點是光滑的（可微，不是尖角），那你腳下踩著的切線一定是<strong>水平的（斜率等於 $0$）</strong>！這個直觀事實稱為 <strong>Fermat 內部極值定理</strong>。</p>
+
+<div class="box thm">
+  <span class="label">定理 4　Fermat 內部極值定理（Fermat's Theorem on Stationary Points）</span>
+  <p>設函數 $f$ 在包含 $c$ 的開區間 $(a,b)$ 內有定義。如果 $f$ 在 $c$ 處取得<strong>局部極大值或局部極小值</strong>，且 $f$ 在 $c$ 處<strong>可微</strong>，則必有</p>
+  $$f'(c) = 0.$$
+  <details><summary>看完整證明</summary><div>
+    <p>不妨假設 $f$ 在 $c$ 處取得局部極大值（局部極小值完全同理）。這表示存在 $\delta\gt 0$，使 $(c-\delta, c+\delta)\subseteq (a,b)$，且對所有 $|h|\lt\delta$ 皆有 $f(c+h) \le f(c)$，即 $f(c+h)-f(c)\le 0$。</p>
+    <ul>
+      <li>當 $0\lt h\lt\delta$ 時，分母 $h\gt 0$，故差商 $\dfrac{f(c+h)-f(c)}{h}\le 0$。令 $h\to 0^+$，由極限保號性得 $f'_+(c) \le 0$。</li>
+      <li>當 $-\delta\lt h\lt 0$ 時，分母 $h\lt 0$，負負得正，故差商 $\dfrac{f(c+h)-f(c)}{h}\ge 0$。令 $h\to 0^-$，由極限保號性得 $f'_-(c) \ge 0$。</li>
+    </ul>
+    <p>但已知 $f$ 在 $c$ 處可微，故 $f'(c) = f'_+(c) = f'_-(c)$。綜合 $f'(c)\le 0$ 與 $f'(c)\ge 0$，迫使 $f'(c)=0$。$\square$</p>
+  </div></details>
+</div>
+
+<p>把 Fermat 內部極值定理和第 1 課千辛萬苦證出來的<strong>極值定理（EVT）</strong>合體，立刻誕生微分學的第一座里程碑——<strong>Rolle 定理</strong>！想像你爬山從海拔 $1000$ 公尺出發，最後又回到海拔 $1000$ 公尺，途中路徑完全平滑，那麼一路上必定至少有一個瞬間你的坡度是水平的！</p>
+
+<div class="box thm">
+  <span class="label">定理 5　Rolle 定理（Rolle's Theorem）</span>
+  <p>設 $a\lt b$，且函數 $f$ 滿足以下三個條件：</p>
+  <ol>
+    <li>$f$ 在閉區間 $[a,b]$ 上<strong>連續</strong>；</li>
+    <li>$f$ 在開區間 $(a,b)$ 上<strong>可微</strong>；</li>
+    <li>兩端點函數值相等：$f(a) = f(b)$。</li>
+  </ol>
+  <p>則在開區間 $(a,b)$ 內<strong>至少存在一點 $c$</strong>，使得 $f'(c) = 0$。</p>
+  <details><summary>看完整證明（第 1 課 EVT 正式登場！）</summary><div>
+    <p>由條件 1（$f$ 在閉區間 $[a,b]$ 上連續）與<strong>第 1 課極值定理（EVT）</strong>可知，$f$ 在 $[a,b]$ 上必取得全域最大值 $M$ 與全域最小值 $m$。</p>
+    <ul>
+      <li><strong>情況一：$M = m$</strong>。這表示 $f$ 在 $[a,b]$ 上恆為常數函數，於是對所有 $c\in(a,b)$ 皆有 $f'(c)=0$，任取一點即得證。</li>
+      <li><strong>情況二：$M \gt m$</strong>。因為 $f(a)=f(b)$，這兩個端點的值不可能同時既等於 $M$ 又等於 $m$，所以最大值 $M$ 與最小值 $m$ 之中<strong>至少有一個是在內部開區間 $(a,b)$ 的某一點 $c$ 取到的</strong>！</li>
+    </ul>
+    <p>在該內部點 $c\in(a,b)$ 處，$f$ 取得極值（全域極值當然也是局部極值），且由條件 2 知 $f$ 在 $c$ 處可微。套用<strong>定理 4（Fermat 內部極值定理）</strong>，立刻得到 $f'(c)=0$。$\square$</p>
+  </div></details>
+</div>
+
+<h3>3.2 Lagrange 中值定理（MVT）：把 Rolle 定理「斜著擺」</h3>
+<p>Rolle 定理要求兩端點一樣高（$f(a)=f(b)$），如果兩端點不一樣高怎麼辦？只要把整張圖「斜著看」就行了！把連接兩端點 $A(a,f(a))$ 與 $B(b,f(b))$ 的割線當成新的水平軸，曲線減掉割線後的「鉛直高度差」在兩端點剛好都是 $0$——對這個差值函數套一次 Rolle 定理，就立刻得到整個微積分最重要的定理之一：<strong>Lagrange 中值定理（Mean Value Theorem，簡稱 MVT）</strong>！</p>
+
+<div class="box thm">
+  <span class="label">定理 6　Lagrange 中值定理（Mean Value Theorem, MVT）</span>
+  <p>設 $a\lt b$，且函數 $f$ 滿足：</p>
+  <ol>
+    <li>$f$ 在閉區間 $[a,b]$ 上<strong>連續</strong>；</li>
+    <li>$f$ 在開區間 $(a,b)$ 上<strong>可微</strong>。</li>
+  </ol>
+  <p>則在開區間 $(a,b)$ 內<strong>至少存在一點 $c$</strong>，使得</p>
+  $$f'(c) = \frac{f(b)-f(a)}{b-a},\qquad \text{（等價寫法：}f(b)-f(a) = f'(c)(b-a)\text{）}.$$
+  <details><summary>看完整證明（構造「曲線減割線」輔助函數）</summary><div>
+    <p>連接端點 $A(a,f(a))$ 與 $B(b,f(b))$ 的割線方程式為</p>
+    $$S(x) = f(a) + \frac{f(b)-f(a)}{b-a}(x - a).$$
+    <p>定義輔助函數 $h(x)$ 為曲線與割線的鉛直差：</p>
+    $$h(x) = f(x) - S(x) = f(x) - f(a) - \frac{f(b)-f(a)}{b-a}(x - a).$$
+    <p>檢查 $h(x)$ 是否滿足 Rolle 定理的三個條件：</p>
+    <ol>
+      <li>$f$ 與一次多項式 $S$ 皆在 $[a,b]$ 連續，故 $h$ 在 $[a,b]$ 連續；</li>
+      <li>$f$ 與 $S$ 皆在 $(a,b)$ 可微，故 $h$ 在 $(a,b)$ 可微，且 $h'(x) = f'(x) - \dfrac{f(b)-f(a)}{b-a}$；</li>
+      <li>代入兩端點：$h(a) = f(a)-f(a)-0 = 0$，$h(b) = f(b)-f(a)-[f(b)-f(a)] = 0$，故 $h(a)=h(b)=0$！</li>
+    </ol>
+    <p>由<strong>定理 5（Rolle 定理）</strong>，必存在 $c\in(a,b)$ 使 $h'(c)=0$，即</p>
+    $$f'(c) - \frac{f(b)-f(a)}{b-a} = 0 \implies f'(c) = \frac{f(b)-f(a)}{b-a}. \qquad\square$$
+  </div></details>
+</div>
+
+<figure>
+  <svg viewBox="0 0 640 275" width="640" height="275" style="height:auto;" role="img" aria-label="Rolle 定理與 Lagrange 中值定理的幾何意義比較圖">
+    <defs>
+      <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+      </marker>
+    </defs>
+    <!-- Panel backgrounds -->
+    <rect x="10" y="10" width="300" height="255" rx="8" fill="#fafaf8" stroke="#e4e1d8"/>
+    <rect x="330" y="10" width="300" height="255" rx="8" fill="#fafaf8" stroke="#e4e1d8"/>
+    <text x="160" y="32" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2933">(a) Rolle 定理：f(a) = f(b)</text>
+    <text x="480" y="32" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2933">(b) Lagrange 中值定理（MVT）</text>
+
+    <!-- Left Panel: Rolle -->
+    <line x1="35" y1="230" x2="295" y2="230" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr3)"/>
+    <line x1="45" y1="242" x2="45" y2="48" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr3)"/>
+    <path d="M 75.0 163.5 L 79.5 155.2 L 84.0 147.3 L 88.5 139.8 L 93.0 132.7 L 97.5 126.1 L 102.0 119.9 L 106.5 114.1 L 111.0 108.8 L 115.5 103.9 L 120.0 99.4 L 124.5 95.3 L 129.0 91.7 L 133.5 88.5 L 138.0 85.7 L 142.5 83.3 L 147.0 81.4 L 151.5 79.9 L 156.0 78.9 L 160.5 78.2 L 165.0 78.0 L 169.5 78.2 L 174.0 78.9 L 178.5 79.9 L 183.0 81.4 L 187.5 83.3 L 192.0 85.7 L 196.5 88.5 L 201.0 91.7 L 205.5 95.3 L 210.0 99.4 L 214.5 103.9 L 219.0 108.8 L 223.5 114.1 L 228.0 119.9 L 232.5 126.1 L 237.0 132.7 L 241.5 139.8 L 246.0 147.3 L 250.5 155.2 L 255.0 163.5" fill="none" stroke="#2f5d8a" stroke-width="2.6"/>
+    <!-- Horizontal chord f(a)=f(b) -->
+    <line x1="75.0" y1="163.5" x2="255.0" y2="163.5" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <!-- Horizontal tangent at c -->
+    <line x1="108" y1="78.0" x2="222" y2="78.0" stroke="#dc2626" stroke-width="2.2"/>
+    <!-- Drop lines -->
+    <line x1="75.0" y1="163.5" x2="75.0" y2="230" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 3"/>
+    <line x1="165.0" y1="78.0" x2="165.0" y2="230" stroke="#dc2626" stroke-width="1.1" stroke-dasharray="3 3"/>
+    <line x1="255.0" y1="163.5" x2="255.0" y2="230" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 3"/>
+    <circle cx="75.0" cy="163.5" r="4" fill="#2f5d8a"/>
+    <circle cx="255.0" cy="163.5" r="4" fill="#2f5d8a"/>
+    <circle cx="165.0" cy="78.0" r="4.5" fill="#dc2626"/>
+    <text x="75" y="248" text-anchor="middle" font-size="12" fill="#1f2933" font-style="italic">a</text>
+    <text x="165" y="248" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626" font-style="italic">c</text>
+    <text x="255" y="248" text-anchor="middle" font-size="12" fill="#1f2933" font-style="italic">b</text>
+    <text x="165" y="67" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">水平切線 f'(c) = 0</text>
+
+    <!-- Right Panel: Lagrange MVT -->
+    <line x1="355" y1="230" x2="615" y2="230" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr3)"/>
+    <line x1="365" y1="242" x2="365" y2="48" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr3)"/>
+    <path d="M 389.0 190.8 L 393.8 183.1 L 398.6 175.7 L 403.4 168.6 L 408.2 161.7 L 413.0 155.2 L 417.8 148.9 L 422.6 142.9 L 427.4 137.2 L 432.2 131.8 L 437.0 126.7 L 441.8 121.8 L 446.6 117.3 L 451.4 113.0 L 456.2 109.0 L 461.0 105.3 L 465.8 101.9 L 470.6 98.8 L 475.4 95.9 L 480.2 93.3 L 485.0 91.1 L 489.8 89.1 L 494.6 87.4 L 499.4 85.9 L 504.2 84.8 L 509.0 83.9 L 513.8 83.4 L 518.6 83.1 L 523.4 83.1 L 528.2 83.4 L 533.0 83.9 L 537.8 84.8 L 542.6 85.9 L 547.4 87.4 L 552.2 89.1 L 557.0 91.1 L 561.8 93.3 L 566.6 95.9 L 571.4 98.8 L 576.2 101.9 L 581.0 105.3" fill="none" stroke="#2f5d8a" stroke-width="2.6"/>
+    <!-- Secant AB -->
+    <line x1="389.0" y1="190.8" x2="581.0" y2="105.3" stroke="#0f766e" stroke-width="2" stroke-dasharray="6 3"/>
+    <!-- Parallel tangent at c -->
+    <line x1="422.6" y1="118.9" x2="547.4" y2="63.3" stroke="#dc2626" stroke-width="2.2"/>
+    <!-- Drop lines -->
+    <line x1="389.0" y1="190.8" x2="389.0" y2="230" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 3"/>
+    <line x1="485.0" y1="91.1" x2="485.0" y2="230" stroke="#dc2626" stroke-width="1.1" stroke-dasharray="3 3"/>
+    <line x1="581.0" y1="105.3" x2="581.0" y2="230" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 3"/>
+    <circle cx="389.0" cy="190.8" r="4" fill="#0f766e"/>
+    <circle cx="581.0" cy="105.3" r="4" fill="#0f766e"/>
+    <circle cx="485.0" cy="91.1" r="4.5" fill="#dc2626"/>
+    <text x="389" y="248" text-anchor="middle" font-size="12" fill="#1f2933" font-style="italic">a</text>
+    <text x="485" y="248" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626" font-style="italic">c</text>
+    <text x="581" y="248" text-anchor="middle" font-size="12" fill="#1f2933" font-style="italic">b</text>
+    <text x="485" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">切線 ∥ 割線 AB</text>
+    <text x="522" y="160" font-size="11.5" fill="#0f766e">割線斜率</text>
+    <text x="380" y="182" text-anchor="end" font-size="11.5" font-weight="700" fill="#0f766e">A</text>
+    <text x="590" y="102" font-size="11.5" font-weight="700" fill="#0f766e">B</text>
+  </svg>
+  <figcaption>圖 2：(a) Rolle 定理保證存在水平切線；(b) Lagrange 中值定理保證至少有一點 $c$ 的切線平行於端點割線 $AB$。</figcaption>
+</figure>
+
+<div class="box why">
+  <span class="label">💡 物理直覺：高速公路上的區間測速為什麼絕對躲不掉？</span>
+  <p>把 $f(t)$ 想成你在時間 $t$ 時的里程數，那麼平均速率就是 $\dfrac{f(b)-f(a)}{b-a}$，而 $f'(c)$ 就是某一瞬間 $c$ 時儀表板上的瞬時車速。Lagrange 中值定理用數學鐵律保證：<strong>如果這段長 $10$ 公里、速限 $90\text{ km/h}$ 的隧道你只花 $5$ 分鐘就開完（平均時速 $120\text{ km/h}$），那麼途中必定至少有某一瞬間你的時速表精準指在 $120\text{ km/h}$</strong>——就算你進隧道前跟出隧道前都刻意踩煞車，也改變不了這件事！</p>
+</div>
+
+<h3>3.3 MVT 四大推論：一次補證高三直觀用過的所有性質</h3>
+<p>在<a href="../senior_grade3/lesson_9_微分的應用.html">高三第 9 課</a>裡，我們直接相信「$f'(x)\gt 0$ 代表函數遞增」「$f'(x)=0$ 代表常數函數」。現在手握 Lagrange 中值定理，這四條重要推論全都能在三行以內嚴格證完，而且最後一條還會直接串聯回第 1 課的<strong>均勻連續</strong>！</p>
+
+<div class="box thm">
+  <span class="label">推論 1　MVT 的四大核心應用（設 $f$ 在區間 $I$ 上可微）</span>
+  <ol>
+    <li><strong>常數函數判別法</strong>：若對所有 $x\in I$ 皆有 $f'(x)=0$，則 $f$ 在 $I$ 上為常數函數。（推論：若 $f'(x)=g'(x)$ 對所有 $x\in I$ 成立，則存在常數 $C$ 使 $f(x)=g(x)+C$，這正是未來不定積分常數 $+C$ 的唯一性依據！）</li>
+    <li><strong>單調性判別法</strong>：若 $f'(x)\ge 0$（或 $f'(x)\gt 0$）對所有 $x\in I$ 成立，則 $f$ 在 $I$ 上遞增（或嚴格遞增）；反之若 $f'(x)\le 0$（或 $f'(x)\lt 0$），則遞減（或嚴格遞減）。</li>
+    <li><strong>不等式放縮法</strong>：若對區間 $I$ 內所有 $t$ 皆有 $m \le f'(t) \le M$，則對任意 $a,b\in I$（$a\lt b$）必有
+    $$m(b-a) \le f(b) - f(a) \le M(b-a).$$</li>
+    <li><strong>有界導數 $\implies$ Lipschitz 連續 $\implies$ 均勻連續</strong>：若存在常數 $M\gt 0$ 使 $|f'(t)|\le M$ 對所有 $t\in I$ 成立，則對任意 $x, y\in I$ 皆滿足 <strong>Lipschitz 條件</strong>：
+    $$|f(x) - f(y)| \le M\,|x - y|,$$
+    進而對任給 $\varepsilon\gt 0$，只要取統一的 $\delta = \dfrac{\varepsilon}{M}$ 即可保證 $|f(x)-f(y)|\lt\varepsilon$，故 $f$ 在 $I$ 上<strong>均勻連續</strong>！</li>
+  </ol>
+  <details><summary>看四條推論的統一證明</summary><div>
+    <p>任取區間 $I$ 上相異兩點 $x_1 \lt x_2$。因為 $I$ 是區間，整個閉區間 $[x_1, x_2]$ 都落在 $I$ 內，故 $f$ 在 $[x_1, x_2]$ 連續且在 $(x_1, x_2)$ 可微。套用 Lagrange 中值定理，存在 $c\in(x_1, x_2)$ 使得</p>
+    $$f(x_2) - f(x_1) = f'(c)(x_2 - x_1).$$
+    <ul>
+      <li><strong>證 1</strong>：若 $f'\equiv 0$，則 $f'(c)=0 \implies f(x_2)=f(x_1)$，故 $f$ 在 $I$ 上取同一個常數值。</li>
+      <li><strong>證 2</strong>：因 $x_2 - x_1 \gt 0$，若 $f'(c)\gt 0$ 則 $f(x_2)-f(x_1)\gt 0$（嚴格遞增）；其餘不等號同理。</li>
+      <li><strong>證 3</strong>：將 $m\le f'(c)\le M$ 兩邊同乘正數 $(x_2-x_1)$ 即得 $m(x_2-x_1)\le f(x_2)-f(x_1)\le M(x_2-x_1)$。</li>
+      <li><strong>證 4</strong>：兩邊取絕對值得 $|f(x_2)-f(x_1)| = |f'(c)|\,|x_2-x_1| \le M|x_2-x_1|$；當 $x_1=x_2$ 時亦顯然成立。取 $\delta=\dfrac{\varepsilon}{M}$ 即可依第 1 課定義驗證均勻連續。$\square$</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10　IVT + Rolle 黃金組合：證明方程式恰好有一個實根</span>
+  <p>證明五次方程式 $x^5 + 3x + 1 = 0$ 在實數線上<strong>恰好有一個</strong>實根。</p>
+  <details><summary>看詳細解答</summary><div>
+    <p>令 $f(x) = x^5 + 3x + 1$，此為多項式，在整個 $\mathbb{R}$ 上處處連續且可微。</p>
+    <p><strong>第一步（用第 1 課 IVT 證「至少一個實根」）：</strong></p>
+    <p>計算兩個端點值：$f(-1) = (-1)^5 + 3(-1) + 1 = -3 \lt 0$，$f(0) = 1 \gt 0$。由介值定理（IVT），在開區間 $(-1, 0)$ 內至少存在一個實數 $r$ 使 $f(r)=0$。</p>
+    <p><strong>第二步（用 Rolle 定理反證「至多一個實根」）：</strong></p>
+    <p>假設 $f(x)=0$ 至少有兩個相異實根 $r_1 \lt r_2$，則 $f(r_1) = f(r_2) = 0$。對 $f$ 在 $[r_1, r_2]$ 上套用 <strong>Rolle 定理</strong>，必存在 $c\in(r_1, r_2)$ 使得 $f'(c)=0$。</p>
+    <p>但實際計算導數得</p>
+    $$f'(x) = 5x^4 + 3 \ge 3 \gt 0 \quad \text{對所有 } x\in\mathbb{R}\text{ 恆成立！}$$
+    <p>這與 $f'(c)=0$ 矛盾！故假設錯誤，原方程式至多只有一個實根。綜合兩步，原方程式恰好有一個實根（且位於 $(-1,0)$ 內）。$\square$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11　用 MVT 證明經典不等式並精準夾擠 $\sqrt{101}$</span>
+  <p>(a) 證明對所有 $x\gt 0$，恆有 $\sin x \lt x$。<br>
+  (b) 證明對所有 $0\lt a\lt b$，恆有 $\dfrac{b-a}{2\sqrt{b}} \lt \sqrt{b} - \sqrt{a} \lt \dfrac{b-a}{2\sqrt{a}}$，並藉此估計 $\sqrt{101}$ 的上下界至小數點後第四位。</p>
+  <details><summary>看詳細解答</summary><div>
+    <p><strong>(a)</strong> 令 $f(t)=\sin t$。對任意 $x\gt 0$，$f$ 在 $[0, x]$ 連續且在 $(0,x)$ 可微。由 MVT 存在 $c\in(0,x)$ 使得</p>
+    $$\frac{\sin x - \sin 0}{x - 0} = \cos c \implies \frac{\sin x}{x} = \cos c.$$
+    <p>若 $0\lt x\le 2\pi$，則 $c\in(0, 2\pi)$，故 $\cos c \lt 1$（因為 $\cos c = 1$ 只發生在 $2k\pi$，不在 $(0,2\pi)$ 內！），於是 $\sin x \lt x$；若 $x\gt 2\pi$，則 $\sin x \le 1 \lt 2\pi \lt x$，更顯然成立！故對所有 $x\gt 0$ 皆有 $\sin x \lt x$。$\square$</p>
+    <p><strong>(b)</strong> 令 $g(t)=\sqrt{t}$，在 $[a,b]$ 上連續且在 $(a,b)$ 上可微，$g'(t)=\dfrac{1}{2\sqrt{t}}$。由 MVT 存在 $c\in(a,b)$ 使</p>
+    $$\sqrt{b} - \sqrt{a} = \frac{1}{2\sqrt{c}}(b - a).$$
+    <p>因為 $0\lt a\lt c\lt b$，取倒數並乘以 $\dfrac{b-a}{2}\gt 0$ 得</p>
+    $$\frac{b-a}{2\sqrt{b}} \lt \frac{b-a}{2\sqrt{c}} \lt \frac{b-a}{2\sqrt{a}} \implies \frac{b-a}{2\sqrt{b}} \lt \sqrt{b} - \sqrt{a} \lt \frac{b-a}{2\sqrt{a}}.$$
+    <p>代入 $a=100,\ b=101$（此時 $\sqrt{a}=10$）：先由右半部得 $\sqrt{101} \lt 10 + \dfrac{1}{20} = 10.05$；再把這個剛得到的上界 $\sqrt{101}\lt 10.05$ 代入左半部的分母！得</p>
+    $$\sqrt{101} \gt 10 + \frac{1}{2\sqrt{101}} \gt 10 + \frac{1}{2(10.05)} = 10 + \frac{1}{20.1} \approx 10.04975.$$
+    <p>因此僅憑手算兩行，我們就把 $\sqrt{101}$ 牢牢鎖定在 $10.04975 \lt \sqrt{101} \lt 10.05000$ 之間（實際真值為 $10.0498756\dots$）！</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12　構造輔助函數與兩段 MVT 的進階證明</span>
+  <p>設函數 $f$ 在 $[0,1]$ 上連續、在 $(0,1)$ 上可微，且滿足 $f(0)=0,\ f(1)=1$。</p>
+  <ol>
+    <li>證明必存在 $c\in(0,1)$ 使得 $f'(c) = 2c$；</li>
+    <li>證明必存在<strong>相異兩點</strong> $c_1, c_2\in(0,1)$ 使得 $f'(c_1)\cdot f'(c_2) = 1$。</li>
+  </ol>
+  <details><summary>看詳細解答</summary><div>
+    <p><strong>1.</strong> 觀察目標式 $f'(c) - 2c = 0$，它長得完全像「某個函數微分等於 $0$」！把 $f'(x)-2x$ 反微回去，立刻構造輔助函數：</p>
+    $$g(x) = f(x) - x^2.$$
+    <p>顯然 $g$ 在 $[0,1]$ 連續、$(0,1)$ 可微，且檢查端點：$g(0) = f(0)-0 = 0$，$g(1) = f(1)-1 = 0$。對 $g$ 套用 Rolle 定理，必存在 $c\in(0,1)$ 使 $g'(c)=0$，即 $f'(c)-2c=0 \implies f'(c)=2c$。$\square$</p>
+    <p><strong>2.</strong> 要找兩個<strong>相異</strong>的點 $c_1, c_2$，標準策略是把 $[0,1]$ 在某個中間點 $x_0\in(0,1)$ 切成兩段 $[0, x_0]$ 與 $[x_0, 1]$，分別套用 MVT！</p>
+    <p>為了讓兩段平均斜率的乘積剛好等於 $1$，我們想要 $\dfrac{f(x_0)-0}{x_0-0}\cdot\dfrac{1-f(x_0)}{1-x_0} = 1$，展開看看：</p>
+    $$f(x_0)\bigl(1-f(x_0)\bigr) = x_0(1-x_0) \iff \bigl(f(x_0)-x_0\bigr) - \bigl(f(x_0)^2-x_0^2\bigr) = 0 \iff \bigl(f(x_0) - x_0\bigr)\bigl(1 - f(x_0) - x_0\bigr) = 0.$$
+    <p>這給了我們絕妙靈感：<strong>找一點 $x_0\in(0,1)$ 讓 $f(x_0) + x_0 = 1$！</strong></p>
+    <p>令 $k(x) = f(x) + x - 1$，在 $[0,1]$ 連續。檢查端點：$k(0) = -1 \lt 0$，$k(1) = 1 \gt 0$。由第 1 課 IVT，存在 $x_0\in(0,1)$ 使 $k(x_0)=0$，即 $f(x_0) = 1 - x_0$。</p>
+    <p>現在在 $[0, x_0]$ 與 $[x_0, 1]$ 上分別對 $f$ 套用 MVT，存在 $c_1\in(0, x_0)$ 與 $c_2\in(x_0, 1)$（因為 $c_1\lt x_0\lt c_2$，保證兩點絕對相異！）使得：</p>
+    $$f'(c_1) = \frac{f(x_0)-f(0)}{x_0-0} = \frac{1-x_0}{x_0},\qquad f'(c_2) = \frac{f(1)-f(x_0)}{1-x_0} = \frac{1-(1-x_0)}{1-x_0} = \frac{x_0}{1-x_0}.$$
+    <p>兩式相乘即得 $f'(c_1)\cdot f'(c_2) = \dfrac{1-x_0}{x_0}\cdot\dfrac{x_0}{1-x_0} = 1$。$\square$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13　首尾呼應第 1 課：用 MVT 一招證明均勻連續</span>
+  <p>證明函數 $f(x) = \sqrt{x^2 + 4}$ 在整個實數線 $\mathbb{R}$ 上<strong>均勻連續</strong>。（注意：$\mathbb{R}$ 不是閉有界區間，不能直接套用第 1 課的 Cantor 定理！）</p>
+  <details><summary>看詳細解答</summary><div>
+    <p>$f$ 在整個 $\mathbb{R}$ 上可微，求導數：</p>
+    $$f'(x) = \frac{2x}{2\sqrt{x^2+4}} = \frac{x}{\sqrt{x^2+4}}.$$
+    <p>因為對所有 $x\in\mathbb{R}$ 皆有 $\sqrt{x^2+4} \gt \sqrt{x^2} = |x|$，所以導數被嚴格夾在 $1$ 以內：</p>
+    $$|f'(x)| = \frac{|x|}{\sqrt{x^2+4}} \lt 1.$$
+    <p>由推論 1（第 4 條），對任意 $x, y\in\mathbb{R}$，皆滿足 Lipschitz 條件 $|f(x)-f(y)| \le 1\cdot |x-y|$。因此任給 $\varepsilon\gt 0$，只要取與位置無關的統一 $\delta = \varepsilon$，當 $|x-y|\lt\delta$ 時必有 $|f(x)-f(y)|\le |x-y|\lt\varepsilon$，故 $f$ 在 $\mathbb{R}$ 上均勻連續！$\square$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14　「區間」條件為什麼絕不能少？</span>
+  <p>推論 1 說「若 $f'(x)=0$ 在<strong>區間 $I$</strong> 上恆成立，則 $f$ 是常數函數」。如果定義域 $D$ <strong>不是</strong>一個連通的區間，這個結論還成立嗎？請舉反例並說明證明在哪一步會卡住。</p>
+  <details><summary>看詳細解答</summary><div>
+    <p><strong>不成立！</strong>考慮定義域 $D = \mathbb{R}\setminus\{0\} = (-\infty, 0)\cup(0, +\infty)$ 上的符號函數：</p>
+    $$f(x) = \frac{x}{|x|} = \begin{cases} 1, & x \gt 0, \\ -1, & x \lt 0. \end{cases}$$
+    <p>在 $(0, +\infty)$ 上 $f(x)\equiv 1$，導數恆為 $0$；在 $(-\infty, 0)$ 上 $f(x)\equiv -1$，導數也恆為 $0$。所以對定義域 $D$ 裡的<strong>每一點</strong>，$f'(x)=0$ 全部成立，但 $f$ 並不是常數函數（在右半邊是 $1$，在左半邊是 $-1$）！</p>
+    <p><strong>證明卡在哪一步？</strong>我們在證明推論 1 時，任取兩點 $x_1\lt x_2$ 並在閉區間 $[x_1, x_2]$ 上套用 MVT——這要求 $[x_1, x_2]$ 整段都包含在定義域 $D$ 裡面。當你取 $x_1=-1,\ x_2=1$ 時，$[-1, 1]$ 跨過了沒定義的洞 $x=0$，MVT 的連續性條件破裂，所以兩邊的常數無法接在一起！</p>
+  </div></details>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、Cauchy 中值定理與 L'Hôpital 法則的嚴格證明</h2>
+
+<h3>4.1 Cauchy 中值定理：兩條曲線的同步中值比較</h3>
+<p>Lagrange 中值定理把單一函數 $f(x)$ 的變化量與自變數 $x$ 的變化量相比。現在想像平面上有一隻螞蟻沿著參數曲線 $\bigl(g(t),\, f(t)\bigr)$ 從起點 $(g(a), f(a))$ 爬到終點 $(g(b), f(b))$：整段路程的割線斜率是 $\dfrac{f(b)-f(a)}{g(b)-g(a)}$，而在時間 $t=c$ 時螞蟻的瞬時切線斜率是 $\dfrac{f'(c)}{g'(c)}$。直覺上，途中一定有某一瞬間，螞蟻的前進方向恰好平行於起終點連線！這就是 <strong>Cauchy 中值定理</strong>（當 $g(x)=x$ 時，它就退化回 Lagrange 中值定理）。</p>
+
+<div class="box thm">
+  <span class="label">定理 7　Cauchy 中值定理（Cauchy's Mean Value Theorem）</span>
+  <p>設函數 $f, g$ 皆在閉區間 $[a,b]$ 上連續、在開區間 $(a,b)$ 上可微，且對所有 $x\in(a,b)$ 皆有 $g'(x)\ne 0$（由 Rolle 定理可知這自動保證 $g(b)\ne g(a)$）。則在開區間 $(a,b)$ 內<strong>至少存在一點 $c$</strong>，使得</p>
+  $$\frac{f(b)-f(a)}{g(b)-g(a)} = \frac{f'(c)}{g'(c)}.$$
+  <details><summary>看完整證明（與 MVT 一樣，只需構造輔助函數套 Rolle）</summary><div>
+    <p>先確認 $g(b)\ne g(a)$：若 $g(b)=g(a)$，對 $g$ 套用 Rolle 定理會得到存在 $c_0\in(a,b)$ 使 $g'(c_0)=0$，與條件矛盾！</p>
+    <p>構造線性組合輔助函數：</p>
+    $$H(x) = \bigl[f(b)-f(a)\bigr]g(x) - \bigl[g(b)-g(a)\bigr]f(x).$$
+    <p>顯然 $H$ 在 $[a,b]$ 連續且在 $(a,b)$ 可微。檢驗兩端點的值：</p>
+    $$\begin{aligned}
+    H(a) &= f(b)g(a) - f(a)g(a) - g(b)f(a) + g(a)f(a) = f(b)g(a) - g(b)f(a), \\
+    H(b) &= f(b)g(b) - f(a)g(b) - g(b)f(b) + g(a)f(b) = f(b)g(a) - g(b)f(a).
+    \end{aligned}$$
+    <p>竟然精準相等，$H(a) = H(b)$！對 $H$ 套用 <strong>Rolle 定理</strong>，必存在 $c\in(a,b)$ 使 $H'(c)=0$，即</p>
+    $$\bigl[f(b)-f(a)\bigr]g'(c) - \bigl[g(b)-g(a)\bigr]f'(c) = 0.$$
+    <p>因為 $g(b)-g(a)\ne 0$ 且 $g'(c)\ne 0$，移項相除即得 $\dfrac{f(b)-f(a)}{g(b)-g(a)} = \dfrac{f'(c)}{g'(c)}$。$\square$</p>
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 為什麼不能對 $f$ 與 $g$ 分別套 Lagrange MVT 再相除？</span>
+  <p>對 $f$ 套 MVT 得 $f(b)-f(a)=f'(c_1)(b-a)$，對 $g$ 套 MVT 得 $g(b)-g(a)=g'(c_2)(b-a)$，相除後得到的是 $\dfrac{f'(c_1)}{g'(c_2)}$——<strong>沒有任何理由保證 $c_1 = c_2$！</strong>Cauchy 中值定理真正的威力，就在於用同一個輔助函數 $H(x)$ 強迫分子分母共享<strong>同一個中值點 $c$</strong>。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15　Cauchy 中值定理的典型證明</span>
+  <p>設函數 $f$ 在 $[a,b]$ 上連續、在 $(a,b)$ 上可微，其中 $0\lt a\lt b$。證明存在 $c\in(a,b)$ 使得</p>
+  $$\frac{f(b)-f(a)}{b^2 - a^2} = \frac{f'(c)}{2c}.$$
+  <details><summary>看詳細解答</summary><div>
+    <p>觀察左邊分母是 $b^2-a^2$、右邊分母是 $2c$，恰好是 $g(x)=x^2$ 的差值與導數！</p>
+    <p>取 $g(x)=x^2$。在 $[a,b]$（因 $a\gt 0$）上，$f$ 與 $g$ 皆在 $[a,b]$ 連續、$(a,b)$ 可微，且對所有 $x\in(a,b)$ 皆有 $g'(x)=2x\gt 0$（故不為 $0$）。</p>
+    <p>直接套用 <strong>定理 7（Cauchy 中值定理）</strong>，必存在 $c\in(a,b)$ 使得</p>
+    $$\frac{f(b)-f(a)}{g(b)-g(a)} = \frac{f'(c)}{g'(c)} \implies \frac{f(b)-f(a)}{b^2-a^2} = \frac{f'(c)}{2c}. \qquad\square$$
+  </div></details>
+</div>
+
+<h3>4.2 L'Hôpital 法則的嚴格證明與 7 種不定型總整理</h3>
+<p>面對 $\dfrac{0}{0}$ 或 $\dfrac{\infty}{\infty}$ 這類不定型極限時，<strong>L'Hôpital 法則（L'Hôpital's Rule）</strong>允許我們把「分子分母的比值極限」轉成「分子分母各自微分後的比值極限」。為什麼這件事在數學上站得住腳？背後撐腰的正是剛剛證完的 <strong>Cauchy 中值定理</strong>！</p>
+
+<div class="box thm">
+  <span class="label">定理 8　L'Hôpital 法則（$0/0$ 型與 $\infty/\infty$ 型）</span>
+  <p><strong>（一）$0/0$ 型（單側或雙側極限）：</strong>設函數 $f, g$ 在包含 $a$ 的某去心開區間 $U\setminus\{a\}$（即含 $a$ 的開區間挖掉 $a$ 本身，或在右側 $(a, a+r)$）內可微且 $g'(x)\ne 0$，並滿足</p>
+  $$\lim_{x\to a}f(x) = 0,\qquad \lim_{x\to a}g(x) = 0.$$
+  <p>如果導數比值的極限 $\displaystyle\lim_{x\to a}\frac{f'(x)}{g'(x)} = L$ 存在（$L$ 可為有限實數，或 $+\infty, -\infty$），則原比值的極限也必存在且等於同一個值：</p>
+  $$\lim_{x\to a}\frac{f(x)}{g(x)} = \lim_{x\to a}\frac{f'(x)}{g'(x)} = L.$$
+  <p><strong>（二）$\infty/\infty$ 型與 $x\to\pm\infty$ 變體：</strong>在對應去心開區間 $U\setminus\{a\}$（或射線 $(M,+\infty)$、$(-\infty,-M)$）內同樣要求 $f, g$ 可微且 $g'(x)\ne 0$；若將條件改為 $\displaystyle\lim_{x\to a}|g(x)|=\infty$（此時甚至只須分母趨近無窮大，常見情況為 $\lim f = \pm\infty, \lim g = \pm\infty$），或者把 $x\to a$ 換成 $x\to +\infty$ 或 $x\to -\infty$，只要導數比值的極限 $L$ 存在，結論依然完全成立。</p>
+  <details><summary>看完整嚴格證明（$0/0$ 型完整證明 + $x\to+\infty$ 與 $\infty/\infty$ 變體精要）</summary><div>
+    <p><strong>1. 完整證明 $0/0$ 型（以右極限 $x\to a^+$ 且 $L$ 為有限實數為例；左極限完全同理，兩側皆成立即得雙側極限）：</strong></p>
+    <p>因為原本 $f, g$ 在 $a$ 點未必有定義，我們先<strong>補充（或重新）定義</strong> $f(a)=0$ 與 $g(a)=0$。由於 $\lim_{x\to a^+}f(x)=0=f(a)$ 且 $\lim_{x\to a^+}g(x)=0=g(a)$，補充後的 $f, g$ 在右閉區間 $[a, x]$ 上皆<strong>連續</strong>，且在 $(a, x)$ 上可微、$g'\ne 0$。</p>
+    <p>對每個夠靠近 $a$ 的 $x\gt a$，在 $[a, x]$ 上套用 <strong>定理 7（Cauchy 中值定理）</strong>，必存在介於 $a$ 與 $x$ 之間的點 $c_x \in (a, x)$，使得</p>
+    $$\frac{f(x)}{g(x)} = \frac{f(x)-f(a)}{g(x)-g(a)} = \frac{f'(c_x)}{g'(c_x)}.$$
+    <p>（註：由 $g'\ne 0$ 已保證 $g(x)\ne g(a)=0$。）</p>
+    <p>現在驗證極限：任給 $\varepsilon\gt 0$，因為已知 $\displaystyle\lim_{t\to a^+}\frac{f'(t)}{g'(t)}=L$，存在 $\delta\in(0, r]$ 使得只要 $a\lt t\lt a+\delta$，就有 $\left|\dfrac{f'(t)}{g'(t)}-L\right|\lt\varepsilon$。當我們取 $a\lt x\lt a+\delta$ 時，因為 $a\lt c_x\lt x\lt a+\delta$，$c_x$ 自動落進這個範圍裡，故</p>
+    $$\left|\frac{f(x)}{g(x)} - L\right| = \left|\frac{f'(c_x)}{g'(c_x)} - L\right| \lt \varepsilon.$$
+    <p>這正是 $\displaystyle\lim_{x\to a^+}\frac{f(x)}{g(x)}=L$ 的 $\varepsilon$-$\delta$ 嚴格定義！（$L=\pm\infty$ 時把 $|{\cdot}-L|\lt\varepsilon$ 換成 $\gt M$ 或 $\lt -M$ 即可。）$\square$</p>
+
+    <p><strong>2. $x\to +\infty$ 變體精要（變數變換 $t=1/x$）：</strong></p>
+    <p>令 $t=\dfrac{1}{x}$，當 $x\to +\infty$ 時 $t\to 0^+$。定義 $F(t)=f(1/t),\ G(t)=g(1/t)$，由連鎖律得</p>
+    $$\frac{F'(t)}{G'(t)} = \frac{f'(1/t)\cdot(-1/t^2)}{g'(1/t)\cdot(-1/t^2)} = \frac{f'(1/t)}{g'(1/t)} = \frac{f'(x)}{g'(x)} \to L.$$
+    <p>於是 $0/0$ 型的 $x\to +\infty$ 情況便直接化歸回剛剛已經證完的 $t\to 0^+$ 型！（註：$\infty/\infty$ 型同樣可透過變數變換 $x=1/t$ 化歸，但其嚴格證明需使用較精細的截尾區間估計，本課暫不展開。）</p>
+
+    <p><strong>3. $\infty/\infty$ 型精要說明：</strong></p>
+    <p>當 $f, g\to\infty$ 時，沒辦法把端點補成 $0$，所以改為「先固定一個很靠近 $a$ 的輔助點 $x_0$，再讓 $x$ 比 $x_0$ 更靠近 $a$」，在 $[x, x_0]$ 上套用 Cauchy 中值定理得到 $\dfrac{f(x)-f(x_0)}{g(x)-g(x_0)} = \dfrac{f'(c)}{g'(c)}$。接著寫成恆等式</p>
+    $$\frac{f(x)}{g(x)} = \frac{f(x)-f(x_0)}{g(x)-g(x_0)}\cdot\left(1-\frac{g(x_0)}{g(x)}\right) + \frac{f(x_0)}{g(x)}.$$
+    <p>先選好 $x_0$ 讓 $\dfrac{f'(c)}{g'(c)}$ 已經離 $L$ 夠近，再讓 $x\to a$ 使 $|g(x)|\to\infty$，此時 $\dfrac{g(x_0)}{g(x)}\to 0$ 與 $\dfrac{f(x_0)}{g(x)}\to 0$，兩項尾巴全消失，就把 $\dfrac{f(x)}{g(x)}$ 牢牢拉近 $L$！</p>
+  </div></details>
+</div>
+
+<p>微積分裡常見的不定型共有 <strong>7 種</strong>，但 L'Hôpital 法則<strong>只直接接受前兩種</strong>（$\frac{0}{0}$ 與 $\frac{\infty}{\infty}$）；其餘 5 種都必須先透過代數改寫或取自然對數化歸成 $\frac{0}{0}$ 或 $\frac{\infty}{\infty}$！（註：指數與對數函數的嚴格定義與導數公式將在第 3 課正式建立，本節在展示指數型不定型化歸時，先沿用高中熟悉的 $(e^x)'=e^x$ 與 $(\ln x)'=\frac{1}{x}$。）</p>
+
+<table>
+  <tr><th>分類</th><th>不定型</th><th>標準化歸手法</th><th>代表範例</th></tr>
+  <tr><td>基本型（直接用）</td><td>$\dfrac{0}{0},\ \dfrac{\infty}{\infty}$</td><td>檢驗條件後直接上下各自微分（可連續使用，每次必重驗！）</td><td>$\dfrac{\tan x - x}{x^3}$</td></tr>
+  <tr><td>乘積型</td><td>$0\cdot\infty$</td><td>把其中一項翻到分母：$f\cdot g = \dfrac{f}{1/g}$ 或 $\dfrac{g}{1/f}$（通常把 $\ln x$ 留在分子！）</td><td>$x^2\ln x = \dfrac{\ln x}{x^{-2}}$</td></tr>
+  <tr><td>差值型</td><td>$\infty - \infty$</td><td>通分合併成單一分式，或有理化、提公因式</td><td>$\dfrac{1}{\sin x}-\dfrac{1}{x} = \dfrac{x-\sin x}{x\sin x}$</td></tr>
+  <tr><td>冪指型（三兄弟）</td><td>$1^\infty,\ 0^0,\ \infty^0$</td><td>取自然對數：$f(x)^{g(x)} = e^{g(x)\ln f(x)}$，先算指數 $g(x)\ln f(x)$（變成 $0\cdot\infty$ 型），最後再取 $e^{(\cdot)}$！</td><td>$(1+3x)^{2/x},\ x^x,\ x^{1/x}$</td></tr>
+</table>
+
+<div class="box ex">
+  <span class="label">例題 16　連續使用 L'Hôpital 法則與「先簡化再微分」的策略</span>
+  <p>計算下列極限：</p>
+  <ol>
+    <li>$\displaystyle\lim_{x\to 0}\frac{\tan x - x}{x^3}$；</li>
+    <li>$\displaystyle\lim_{x\to 0}\frac{1 - \cos x - \frac{1}{2}x^2}{x^4}$。</li>
+  </ol>
+  <details><summary>看詳細解答</summary><div>
+    <p><strong>1.</strong> 檢驗型態：當 $x\to 0$ 時分子 $\tan 0 - 0 = 0$、分母 $0^3 = 0$，為 $\frac{0}{0}$ 型。套用 L'Hôpital 法則（記作 $\stackrel{\text{L'H}}{=}$）：</p>
+    $$\lim_{x\to 0}\frac{\tan x - x}{x^3} \stackrel{\text{L'H}}{=} \lim_{x\to 0}\frac{\sec^2 x - 1}{3x^2} = \lim_{x\to 0}\frac{\tan^2 x}{3x^2}.$$
+    <p><strong>關鍵簡化！</strong>這裡別急著硬微 $\tan^2 x$——利用恆等式 $\sec^2 x - 1 = \tan^2 x$ 拆出已知極限 $\lim_{x\to 0}\frac{\tan x}{x}=1$，一步秒殺：</p>
+    $$\lim_{x\to 0}\frac{1}{3}\left(\frac{\tan x}{x}\right)^2 = \frac{1}{3}\cdot 1^2 = \frac{1}{3}.$$
+    <p>（如果對 $\frac{\tan^2 x}{3x^2}$ 再用一次 L'Hôpital（合計兩次）：$\frac{2\sec^2 x\tan x}{6x} = \frac{\sec^2 x}{3}\cdot\frac{\tan x}{x}\to \frac{1}{3}$，同樣得到 $\frac{1}{3}$！）</p>
+
+    <p><strong>2.</strong> 分子分母皆趨近 $0$（$\frac{0}{0}$ 型）。連續檢驗並套用 L'Hôpital 法則：</p>
+    $$\begin{aligned}
+    \lim_{x\to 0}\frac{1-\cos x-\frac{1}{2}x^2}{x^4}
+    &\stackrel{\text{L'H}}{=} \lim_{x\to 0}\frac{\sin x - x}{4x^3} \qquad\text{（仍為 }0/0\text{ 型）}\\
+    &\stackrel{\text{L'H}}{=} \lim_{x\to 0}\frac{\cos x - 1}{12x^2} \qquad\text{（仍為 }0/0\text{ 型）}\\
+    &\stackrel{\text{L'H}}{=} \lim_{x\to 0}\frac{-\sin x}{24x} = -\frac{1}{24}\cdot 1 = -\frac{1}{24}.
+    \end{aligned}$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 17　乘積、差值與冪指不定型化歸實戰（$\infty^0$ 型見課後習題第 4(b) 題）</span>
+  <p>計算以下四個極限：</p>
+  <ol>
+    <li>$\displaystyle\lim_{x\to 0^+} x^2\ln x$（$0\cdot(-\infty)$ 型）；</li>
+    <li>$\displaystyle\lim_{x\to 0}\left(\frac{1}{\sin x} - \frac{1}{x}\right)$（$\infty - \infty$ 型）；</li>
+    <li>$\displaystyle\lim_{x\to 0^+}(1 + 3x)^{2/x}$（$1^\infty$ 型）；</li>
+    <li>$\displaystyle\lim_{x\to 0^+} x^x$（$0^0$ 型）。</li>
+  </ol>
+  <details><summary>看詳細解答</summary><div>
+    <p><strong>1.</strong> 切記口訣「<strong>把 $\ln x$ 留在分子，把次方丟到分母</strong>」（如果把 $\ln x$ 丟到分母變成 $1/\ln x$，越微越醜！）：</p>
+    $$\lim_{x\to 0^+} x^2\ln x = \lim_{x\to 0^+}\frac{\ln x}{x^{-2}} \quad\left(\frac{-\infty}{+\infty}\text{ 型}\right) \stackrel{\text{L'H}}{=} \lim_{x\to 0^+}\frac{1/x}{-2x^{-3}} = \lim_{x\to 0^+}\left(-\frac{x^2}{2}\right) = 0.$$
+    <p><strong>2.</strong> 通分合併成單一分式（$\frac{0}{0}$ 型）：</p>
+    $$\begin{aligned}
+    \lim_{x\to 0}\left(\frac{1}{\sin x}-\frac{1}{x}\right)
+    &= \lim_{x\to 0}\frac{x - \sin x}{x\sin x} \stackrel{\text{L'H}}{=} \lim_{x\to 0}\frac{1 - \cos x}{\sin x + x\cos x} \quad\left(\text{仍為 }\frac{0}{0}\text{ 型}\right) \\
+    &\stackrel{\text{L'H}}{=} \lim_{x\to 0}\frac{\sin x}{\cos x + \cos x - x\sin x} = \frac{0}{1 + 1 - 0} = 0.
+    \end{aligned}$$
+    <p><strong>3.</strong> 令 $y = (1+3x)^{2/x}$，先取自然對數求指數極限：</p>
+    $$\lim_{x\to 0^+}\ln y = \lim_{x\to 0^+}\frac{2\ln(1+3x)}{x} \quad\left(\frac{0}{0}\text{ 型}\right) \stackrel{\text{L'H}}{=} \lim_{x\to 0^+}\frac{2\cdot\frac{3}{1+3x}}{1} = 6.$$
+    <p>由指數函數連續性，取 $e^{(\cdot)}$ 得原極限 $= e^6$。</p>
+    <p><strong>4.</strong> 令 $y = x^x$，取自然對數得 $\ln y = x\ln x$：</p>
+    $$\lim_{x\to 0^+} x\ln x = \lim_{x\to 0^+}\frac{\ln x}{x^{-1}} \stackrel{\text{L'H}}{=} \lim_{x\to 0^+}\frac{1/x}{-x^{-2}} = \lim_{x\to 0^+}(-x) = 0.$$
+    <p>取 $e^{(\cdot)}$ 得 $\displaystyle\lim_{x\to 0^+} x^x = e^0 = 1$！</p>
+  </div></details>
+</div>
+
+<h3>4.3 L'Hôpital 法則失效三大陷阱（與邏輯循環警告）</h3>
+<div class="box warn">
+  <span class="label">⚠️ 什麼時候絕對不能硬套 L'Hôpital 法則？</span>
+  <ol>
+    <li><strong>陷阱一：根本不是不定型，卻閉著眼睛上下微分！</strong><br>
+    例如 $\displaystyle\lim_{x\to 0}\frac{x+1}{x+2} = \frac{1}{2}$，這根本不是 $\frac{0}{0}$ 型！若盲目上下微分會算出 $\frac{1}{1}=1$，完全錯誤！<strong>連續使用 L'Hôpital 時，每一次微分前都必須重新確認還是 $\frac{0}{0}$ 或 $\frac{\infty}{\infty}$！</strong></li>
+    <li><strong>陷阱二：$\lim\dfrac{f'(x)}{g'(x)}$ 不存在，並不代表原極限不存在！</strong><br>
+    定理 8 是<strong>單向箭頭</strong>：「導數比值極限存在 $\implies$ 原極限存在」。當導數比值震盪不收斂時，L'Hôpital 法則只是「<strong>失效（無結論）</strong>」，原極限可能其實存在！</li>
+    <li><strong>陷阱三：無窮循環與「邏輯循環」！</strong><br>
+    某些含根式的極限上下微分兩次後會繞回原式；更要注意<strong>邏輯循環</strong>：例如用 L'Hôpital 算 $\displaystyle\lim_{x\to 0}\frac{\sin x}{x} = \lim_{x\to 0}\frac{\cos x}{1} = 1$ 在邏輯上是<strong>循環論證</strong>，因為求 $(\sin x)'=\cos x$ 本身就已經先用過 $\lim_{x\to 0}\frac{\sin x}{x}=1$ 了！</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 18　拆解 L'Hôpital 失效陷阱：震盪型與循環型</span>
+  <p>說明為什麼不能對下列兩個極限直接套用 L'Hôpital 法則，並用正確方法求值：</p>
+  <ol>
+    <li>$\displaystyle\lim_{x\to +\infty}\frac{x + \cos x}{x}$；</li>
+    <li>$\displaystyle\lim_{x\to +\infty}\frac{2x}{\sqrt{x^2 + 5}}$。</li>
+  </ol>
+  <details><summary>看詳細解答</summary><div>
+    <p><strong>1. 震盪失效型：</strong>雖然它確實是 $\frac{\infty}{\infty}$ 型，但如果強行上下微分，會得到</p>
+    $$\frac{(x+\cos x)'}{(x)'} = \frac{1 - \sin x}{1} = 1 - \sin x.$$
+    <p>當 $x\to +\infty$ 時，$1-\sin x$ 在 $0$ 與 $2$ 之間永無止盡地震盪，極限不存在——所以 L'Hôpital 法則<strong>失效</strong>！</p>
+    <p><strong>正確解法（直接拆開分式）：</strong></p>
+    $$\lim_{x\to +\infty}\frac{x+\cos x}{x} = \lim_{x\to +\infty}\left(1 + \frac{\cos x}{x}\right) = 1 + 0 = 1.$$
+    <p>（因 $\left|\frac{\cos x}{x}\right|\le\frac{1}{x}\to 0$，由夾擠定理得證！）</p>
+
+    <p><strong>2. 循環死結型：</strong>若是 $\frac{\infty}{\infty}$ 型硬套兩次 L'Hôpital 法則：</p>
+    $$\frac{2x}{\sqrt{x^2+5}} \xrightarrow{\text{微一次}} \frac{2}{\dfrac{x}{\sqrt{x^2+5}}} = \frac{2\sqrt{x^2+5}}{x} \xrightarrow{\text{再微一次}} \frac{\dfrac{2x}{\sqrt{x^2+5}}}{1} = \frac{2x}{\sqrt{x^2+5}},$$
+    <p>竟然完美繞回出發點，永遠算不完！</p>
+    <p><strong>正確解法（分子分母同除以最高次 $x$，因 $x\gt 0$ 有 $x=\sqrt{x^2}$）：</strong></p>
+    $$\lim_{x\to +\infty}\frac{2x}{\sqrt{x^2+5}} = \lim_{x\to +\infty}\frac{2}{\sqrt{1 + 5/x^2}} = \frac{2}{\sqrt{1+0}} = 2.$$
+  </div></details>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、局部線性化與牛頓切線法（Newton's Method）</h2>
+
+<h3>5.1 回到起點：局部線性化與微分 $dy = f'(x)\,dx$</h3>
+<p>還記得第一節我們說過「可微函數在放大鏡下看起來像直線」嗎？在第五節裡，我們把這個觀點徹底化為兩項極具實用價值的計算工具：<strong>局部線性近似（Linearization）</strong>與<strong>牛頓切線法（Newton's Method）</strong>。</p>
+
+<div class="box def">
+  <span class="label">定義 2　局部線性化與微分（Linearization &amp; Differential）</span>
+  <p>設函數 $f$ 在 $x_0$ 處可微。其在 $x_0$ 處的切線函數</p>
+  $$L(x) = f(x_0) + f'(x_0)(x - x_0)$$
+  <p>稱為 $f$ 在 $x_0$ 處的<strong>局部線性化（linearization）</strong>；當 $x$ 靠近 $x_0$ 時，$f(x)\approx L(x)$。若令自變數的微小變化為 $dx = \Delta x = x - x_0$，則切線上的高度變化記為<strong>微分（differential）</strong></p>
+  $$dy = f'(x_0)\,dx,$$
+  <p>用來近似函數真實的高度變化 $\Delta y = f(x_0+\Delta x) - f(x_0)$。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 19　用局部線性化手算估計 $\sqrt[3]{27.54}$</span>
+  <p>利用 $f(x)=\sqrt[3]{x}$ 在 $x_0=27$ 處的局部線性化估計 $\sqrt[3]{27.54}$ 的值，並與真值比較誤差。</p>
+  <details><summary>看詳細解答</summary><div>
+    <p>計算導數：$f(x)=x^{1/3} \implies f'(x) = \dfrac{1}{3}x^{-2/3} = \dfrac{1}{3(\sqrt[3]{x})^2}$。</p>
+    <p>在方便手算的點 $x_0=27$ 處：$f(27)=3$，$f'(27) = \dfrac{1}{3\cdot 3^2} = \dfrac{1}{27}$。</p>
+    <p>故局部線性化為 $L(x) = 3 + \dfrac{1}{27}(x - 27)$。代入 $x = 27.54$（即 $dx = 0.54$）：</p>
+    $$\sqrt[3]{27.54} \approx L(27.54) = 3 + \frac{0.54}{27} = 3 + 0.02 = 3.02.$$
+    <p>比對精確真值 $\sqrt[3]{27.54} \approx 3.01986813$，絕對誤差僅約 $0.000132$（不到萬分之二）！而且因為 $f''(x) = -\frac{2}{9}x^{-5/3} \lt 0$，曲線在 $x\gt 0$ 處向下凹，切線永遠位在曲線上方，所以線性近似值 $3.02$ 必然略微<strong>高估</strong>真值，完全吻合！</p>
+  </div></details>
+</div>
+
+<h3>5.2 牛頓切線法（Newton's Method）：用切線的根追逐曲線的根</h3>
+<p>現實世界裡，像 $x^3 - 3x - 1 = 0$ 或 $\cos x = x$ 這類方程式，根本沒有簡單的根式解。我們用第 1 課的 IVT 雖然能把實根鎖在某個區間裡，但二分法每切一刀只縮小一半，要算到小數點後 $10$ 位得切 $34$ 刀，太慢了！</p>
+<p><strong>牛頓切線法</strong>的想法天才又單純：既然我們在猜測點 $x_n$ 附近已經有了一條極貼近曲線的<strong>切線</strong> $y = f(x_n) + f'(x_n)(x - x_n)$，曲線的根不好找，但<strong>切線（直線）和 $x$ 軸的交點一秒就能解出來</strong>！我們就乾脆把「切線與 $x$ 軸的交點」當作下一個更準的猜測值 $x_{n+1}$！</p>
+<p>令切線方程式 $y=0$ 並解出 $x = x_{n+1}$：</p>
+$$0 = f(x_n) + f'(x_n)(x_{n+1} - x_n) \implies x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)} \qquad \bigl(f'(x_n)\ne 0\bigr).$$
+<p>把這個動作反覆執行，猜測值就像搭上火箭一樣衝向真實的根 $r$！下圖以求解 $f(x)=x^2-2=0$（即求 $\sqrt{2}$）為例，從 $x_0=2$ 出發，只需兩步切線交點就幾乎貼死在 $\sqrt{2}$ 上！</p>
+
+<figure>
+  <svg viewBox="0 0 560 305" width="560" height="305" style="height:auto;" role="img" aria-label="牛頓切線法逼近 x^2 - 2 = 0 實根 sqrt(2) 的幾何迭代圖">
+    <defs>
+      <marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+      </marker>
+    </defs>
+    <!-- Axes -->
+    <line x1="40" y1="201.1" x2="528" y2="201.1" stroke="#5f6b7a" stroke-width="1.8" marker-end="url(#arr4)"/>
+    <line x1="55" y1="278" x2="55" y2="25" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 4"/>
+    <text x="535" y="205" font-size="13" fill="#5f6b7a" font-style="italic">x</text>
+    <text x="80" y="18" text-anchor="middle" font-size="11.5" fill="#5f6b7a">x = 1（局部放大）</text>
+
+    <!-- Curve y = x^2 - 2 -->
+    <path d="M 72.5 258.5 L 81.4 255.0 L 90.4 251.4 L 99.3 247.8 L 108.3 244.1 L 117.2 240.3 L 126.2 236.4 L 135.1 232.4 L 144.1 228.4 L 153.0 224.2 L 161.9 220.0 L 170.9 215.7 L 179.8 211.3 L 188.8 206.8 L 197.7 202.3 L 206.7 197.6 L 215.6 192.9 L 224.6 188.1 L 233.5 183.2 L 242.4 178.2 L 251.4 173.2 L 260.3 168.0 L 269.3 162.8 L 278.2 157.5 L 287.2 152.1 L 296.1 146.7 L 305.1 141.1 L 314.0 135.5 L 322.9 129.7 L 331.9 123.9 L 340.8 118.0 L 349.8 112.1 L 358.7 106.0 L 367.7 99.9 L 376.6 93.6 L 385.6 87.3 L 394.5 80.9 L 403.4 74.5 L 412.4 67.9 L 421.3 61.3 L 430.3 54.5 L 439.2 47.7 L 448.2 40.8 L 457.1 33.9 L 466.1 26.8 L 475.0 19.7" fill="none" stroke="#2f5d8a" stroke-width="2.8"/>
+    <text x="455" y="55" font-size="13" font-weight="700" fill="#2f5d8a">y = x² − 2</text>
+
+    <!-- Vertical drop from P0(2, 2) to x0 -->
+    <line x1="405.0" y1="73.3" x2="405.0" y2="201.1" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <!-- Tangent 0 from P0(2,2) through x1(1.5, 0) -->
+    <line x1="202.0" y1="221.6" x2="447.0" y2="42.7" stroke="#dc2626" stroke-width="2.1"/>
+    <!-- Vertical up from x1(1.5, 0) to P1(1.5, 0.25) -->
+    <line x1="230.0" y1="185.1" x2="230.0" y2="201.1" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="3 2"/>
+    <!-- Tangent 1 from P1(1.5, 0.25) through x2(1.4167, 0) -->
+    <line x1="167.0" y1="219.6" x2="293.0" y2="150.6" stroke="#0f766e" stroke-width="2.1"/>
+
+    <!-- Key points -->
+    <circle cx="405.0" cy="201.1" r="4" fill="#1f2933"/>
+    <circle cx="405.0" cy="73.3" r="4.5" fill="#dc2626"/>
+    <circle cx="230.0" cy="201.1" r="4" fill="#dc2626"/>
+    <circle cx="230.0" cy="185.1" r="4" fill="#0f766e"/>
+    <circle cx="200.8" cy="201.1" r="4" fill="#0f766e"/>
+    <circle cx="200.0" cy="201.1" r="2.2" fill="#ffffff"/>
+
+    <!-- Clean non-overlapping labels -->
+    <text x="405" y="222" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f2933">x₀ = 2</text>
+    <text x="394" y="68" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626">(x₀, f(x₀)) = (2, 2)</text>
+    <text x="328" y="142" font-size="11.5" fill="#dc2626">第 1 條切線</text>
+    <text x="242" y="222" text-anchor="start" font-size="12.5" font-weight="700" fill="#dc2626">x₁ = 1.5</text>
+    <text x="220" y="152" font-size="11.5" fill="#0f766e">第 2 條切線</text>
+
+    <!-- Leader lines for x2 and root sqrt(2) so zero overlap -->
+    <line x1="200.8" y1="206" x2="200.8" y2="245" stroke="#0f766e" stroke-width="1.2"/>
+    <text x="205" y="258" text-anchor="start" font-size="12" font-weight="700" fill="#0f766e">x₂ = 17/12 ≈ 1.4167</text>
+
+    <line x1="196" y1="196" x2="156" y2="136" stroke="#2f5d8a" stroke-width="1.2"/>
+    <text x="72" y="112" text-anchor="start" font-size="12.5" font-weight="700" fill="#2f5d8a">真根 √2 ≈ 1.4142</text>
+    <text x="72" y="129" text-anchor="start" font-size="11" fill="#5f6b7a">僅兩步誤差已小於 0.0025！</text>
+  </svg>
+  <figcaption>圖 3：對 $f(x)=x^2-2$ 從 $x_0=2$ 出發執行牛頓切線法，切線與 $x$ 軸的交點 $x_1, x_2$ 飛快逼近真根 $\sqrt{2}$。</figcaption>
+</figure>
+
+<div class="box ex">
+  <span class="label">例題 20　牛頓法求 $\sqrt{2}$：驚人的「有效位數倍增」現象</span>
+  <p>對方程式 $f(x) = x^2 - 2 = 0$ 推導牛頓法遞迴公式，從初值 $x_0 = 2$ 出發計算 $x_1, x_2, x_3, x_4$，並列出與真值 $\sqrt{2}\approx 1.414213562373$ 的誤差比較表。</p>
+  <details><summary>看詳細解答與精確數值表</summary><div>
+    <p>因為 $f(x) = x^2 - 2$、$f'(x) = 2x$，代入牛頓法公式化簡得</p>
+    $$x_{n+1} = x_n - \frac{x_n^2 - 2}{2x_n} = \frac{2x_n^2 - x_n^2 + 2}{2x_n} = \frac{1}{2}\left(x_n + \frac{2}{x_n}\right).$$
+    <p>（你有沒有發現？這正是我們在第 1 課用單調有界收斂定理研究過的開平方根遞迴數列——原來它本質上就是牛頓切線法！）</p>
+    <p>從 $x_0=2$ 出發，前四步迭代結果如下：</p>
+    <table>
+      <tr><th>步數 $n$</th><th>分數精確值</th><th>小數近似值 $x_n$</th><th>絕對誤差 $|x_n - \sqrt{2}|$</th><th>精確有效位數</th></tr>
+      <tr><td>$0$</td><td>$2$</td><td>$2.000000000000$</td><td>$5.86\times 10^{-1}$</td><td>$1$ 位</td></tr>
+      <tr><td>$1$</td><td>$\dfrac{3}{2}$</td><td>$1.500000000000$</td><td>$8.58\times 10^{-2}$</td><td>$1$ 位</td></tr>
+      <tr><td>$2$</td><td>$\dfrac{17}{12}$</td><td>$1.416666666667$</td><td>$2.45\times 10^{-3}$</td><td>$3$ 位</td></tr>
+      <tr><td>$3$</td><td>$\dfrac{577}{408}$</td><td>$1.414215686275$</td><td>$2.12\times 10^{-6}$</td><td>$6$ 位</td></tr>
+      <tr><td>$4$</td><td>$\dfrac{665857}{470832}$</td><td>$1.414213562375$</td><td>$1.59\times 10^{-12}$</td><td>$12$ 位</td></tr>
+    </table>
+    <p>盯著最後兩欄看：誤差從 $10^{-3} \to 10^{-6} \to 10^{-12}$，<strong>每多算一步，精確的有效位數幾乎直接翻倍（$3 \to 6 \to 12$ 位）！</strong>如果只用二分法，要達到 $10^{-12}$ 的精度需要切 $40$ 刀，牛頓法居然只要 $4$ 步！</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 21　牛頓法實戰：逼近三次方程式 $x^3 - 3x - 1 = 0$ 的正實根</span>
+  <p>考慮三次方程式 $f(x) = x^3 - 3x - 1 = 0$。(a) 先用第 1 課 IVT 確認它在 $(1, 2)$ 內有實根；(b) 從 $x_0 = 2$ 出發執行牛頓法，列出 $x_0$ 至 $x_4$ 的數值表，求該實根至小數點後 $8$ 位。</p>
+  <details><summary>看詳細解答與數值表</summary><div>
+    <p><strong>(a)</strong> $f(1) = 1 - 3 - 1 = -3 \lt 0$，$f(2) = 8 - 6 - 1 = 1 \gt 0$，由 IVT 知 $(1,2)$ 內必有實根（且 $f$ 在 $[1,2]$ 連續、在 $(1,2)$ 上 $f'(x)=3x^2-3\gt 0$，由 MVT 知 $f$ 在 $[1,2]$ 上嚴格遞增，故此根唯一）。</p>
+    <p><strong>(b)</strong> 因為 $f'(x) = 3x^2 - 3$，牛頓法迭代公式為</p>
+    $$x_{n+1} = x_n - \frac{x_n^3 - 3x_n - 1}{3x_n^2 - 3} = \frac{2x_n^3 + 1}{3x_n^2 - 3}.$$
+    <p>從 $x_0 = 2$ 出發（例如 $x_1 = \dfrac{2(8)+1}{3(4)-3} = \dfrac{17}{9} \approx 1.88888889$），逐次計算整理成表（此根精確解析值為 $2\cos\frac{\pi}{9} \approx 1.8793852416$）：</p>
+    <table>
+      <tr><th>步數 $n$</th><th>迭代值 $x_n$</th><th>殘差 $f(x_n)$</th><th>與真根誤差 $|x_n - r|$</th></tr>
+      <tr><td>$0$</td><td>$2.0000000000$</td><td>$1.00\times 10^{0}$</td><td>$1.21\times 10^{-1}$</td></tr>
+      <tr><td>$1$</td><td>$1.8888888889$</td><td>$7.27\times 10^{-2}$</td><td>$9.50\times 10^{-3}$</td></tr>
+      <tr><td>$2$</td><td>$1.8794515670$</td><td>$5.04\times 10^{-4}$</td><td>$6.63\times 10^{-5}$</td></tr>
+      <tr><td>$3$</td><td>$1.8793852448$</td><td>$2.48\times 10^{-8}$</td><td>$3.26\times 10^{-9}$</td></tr>
+      <tr><td>$4$</td><td>$1.8793852416$</td><td>$\lt 10^{-15}$</td><td>$\lt 10^{-15}$</td></tr>
+    </table>
+    <p>因此精確至小數點後 $8$ 位的正實根為 $r \approx 1.87938524$！</p>
+  </div></details>
+</div>
+
+<h3>5.3 為什麼有效位數會倍增？局部二次收斂與三大失敗陷阱</h3>
+<p>為什麼牛頓法的誤差每一步都差不多「<strong>平方</strong>」縮小呢？這背後其實可以用中值定理與二階導數誤差估計看得清清楚楚！設 $r$ 為 $f(r)=0$ 的單根（即 $f'(r)\ne 0$），$f$ 在 $r$ 的某鄰域內二階連續可微，且 $x_n$ 足夠靠近 $r$ 使 $f'(x_n)\ne 0$；記第 $n$ 步誤差為 $e_n = x_n - r$。我們把 $f(r)=0$ 在 $x_n$ 附近做二階展開（即對 $g(t) = f(t) - f(x_n) - f'(x_n)(t-x_n)$ 配對 $h(t) = (t - x_n)^2$ 連續套兩次 Cauchy 中值定理，這正是未來泰勒定理的雛形）：存在介於 $r$ 與 $x_n$ 之間的 $\xi_n$，使得</p>
+$$0 = f(r) = f(x_n) + f'(x_n)(r - x_n) + \frac{1}{2}f''(\xi_n)(r - x_n)^2.$$
+<p>兩邊同除以 $f'(x_n)$ 並移項整理（注意到 $x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$ 與 $r - x_n = -e_n$）：</p>
+$$e_{n+1} = x_{n+1} - r = \frac{f''(\xi_n)}{2f'(x_n)}\,e_n^2 \implies |e_{n+1}| \approx \left|\frac{f''(r)}{2f'(r)}\right|\,e_n^2.$$
+<p>這條誤差關係式叫做<strong>局部二次收斂（local quadratic convergence）</strong>：只要 $x_n$ 已經足夠靠近單根 $r$，下一步誤差 $e_{n+1}$ 正比於 $e_n^2$——若 $|e_n|\approx 10^{-3}$，下一步 $|e_{n+1}|$ 就直接跳到約 $10^{-6}$，再下一步約 $10^{-12}$！</p>
+
+<div class="box tip">
+  <span class="label">📌 理論邊界說明：局部收斂 vs. 全域收斂</span>
+  <p>上面的分析證明了「<strong>只要初值 $x_0$ 已經夠靠近單根 $r$</strong>，牛頓法就會以二次速度收斂到 $r$」。至於「初值隨便選在多遠也能保證全域收斂的一般充分條件」（例如 Fourier 條件或 Kantorovich 定理），其完整論述與證明留待數值分析專書，本課不予證明。相反地，下面我們要直接看看初值選不好或函數形狀不配合時，牛頓法會怎麼翻車！</p>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 牛頓法失敗的三大經典陷阱</span>
+  <ol>
+    <li><strong>水平切線陷阱（$f'(x_n)=0$）</strong>：切線平行於 $x$ 軸，永遠碰不到 $x$ 軸，公式分母為 $0$ 直接當機！（即使 $f'(x_n)$ 很接近 $0$，切線也會把 $x_{n+1}$ 遠遠甩飛到天邊。）</li>
+    <li><strong>循環震盪陷阱</strong>：迭代點可能掉進週期循環（例如 $x_0 \to x_1 \to x_0 \to x_1 \dots$），一輩子在幾個點之間來回打轉，永遠到不了根。</li>
+    <li><strong>初值過遠或根處導數異常</strong>：若 $f'(r)=0$（重根），公式中的分母趨近 $0$，二次收斂退化為慢得多的線性收斂；若根處切線鉛直（例如 $f(x)=x^{1/3}$ 在 $r=0$），迭代點甚至會反過來<strong>越跑越遠</strong>！</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 22　親眼見證牛頓法翻車：二週期循環與發散逃逸</span>
+  <p>驗證以下兩個牛頓法失效的經典案例：</p>
+  <ol>
+    <li>對 $f(x) = x^3 - 2x + 2$，從 $x_0 = 0$ 出發計算 $x_1, x_2, x_3$；</li>
+    <li>對 $g(x) = x^{1/3}$（唯一實根為 $r=0$），從任意 $x_0 \ne 0$ 出發推導 $x_{n+1}$ 與 $x_n$ 的關係。</li>
+  </ol>
+  <details><summary>看詳細解答</summary><div>
+    <p><strong>1. 二週期無限循環：</strong>$f'(x) = 3x^2 - 2$，故 $x_{n+1} = x_n - \dfrac{x_n^3 - 2x_n + 2}{3x_n^2 - 2}$。</p>
+    <ul>
+      <li>$x_0 = 0 \implies x_1 = 0 - \dfrac{2}{-2} = 1$；</li>
+      <li>$x_1 = 1 \implies x_2 = 1 - \dfrac{1 - 2 + 2}{3 - 2} = 1 - 1 = 0$；</li>
+      <li>$x_2 = 0 \implies x_3 = 1 \implies x_4 = 0 \implies \cdots$</li>
+    </ul>
+    <p>數列永遠卡在 $0, 1, 0, 1, \dots$ 之間無限循環，完全碰不到真正的實根（$r\approx -1.7693$）！解法很簡單：換一個更靠近負根的初值（例如 $x_0 = -2$）即可瞬間收斂！</p>
+    <p><strong>2. 發散逃逸：</strong>當 $x_n\ne 0$ 時，$g'(x_n) = \dfrac{1}{3}x_n^{-2/3}$，代入牛頓法公式：</p>
+    $$x_{n+1} = x_n - \frac{x_n^{1/3}}{\frac{1}{3}x_n^{-2/3}} = x_n - 3x_n = -2x_n.$$
+    <p>於是 $|x_n| = 2^n |x_0| \to +\infty$！不管你的初值 $x_0$ 離真根 $0$ 有多近（哪怕是 $x_0 = 10^{-10}$），每迭代一步都會往反方向彈開成原本的 $2$ 倍遠，徹底發散！原因正是 $g(x)=x^{1/3}$ 在根 $r=0$ 處有鉛直切線（不可微）。</p>
+  </div></details>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、常見錯誤與迷思</h2>
+
+<div class="box warn">
+  <span class="label">⚠️ 本課 7 大高頻致命錯誤（寫作業與考試前必檢查）</span>
+  <ol>
+    <li><strong>以為「連續就一定可微」，或「可微就代表導數 $f'$ 連續」</strong>：<br>
+    反例光譜必記：$|x|$ 與 $x\sin(1/x)$ 連續但不可微；$x^2\sin(1/x)$ 處處可微但導函數在 $0$ 處不連續！</li>
+    <li><strong>把對稱差商存在誤當成可微</strong>：<br>
+    $\lim_{h\to 0}\frac{f(a+h)-f(a-h)}{2h}$ 存在不能推得 $f'(a)$ 存在（反例：$f(x)=|x|$ 在 $x=0$）。只有<strong>先確定 $f'(a)$ 存在</strong>，才能把變形差商拆開算。</li>
+    <li><strong>隱函數微分忘記對含 $y$ 的項乘上 $y'$，或對常數項忘記微成 $0$</strong>：<br>
+    例如對 $x^2 + y^2 = 25$ 微分時誤寫成 $2x + 2y = 25$（正確是 $2x + 2yy' = 0$）；遇到乘積 $xy$ 時別忘記乘法規則 $(xy)' = y + xy'$！</li>
+    <li><strong>反函數微分代入錯坐標</strong>：<br>
+    求 $(f^{-1})'(y_0)$ 時，公式是 $\dfrac{1}{f'(x_0)}$，其中 $x_0 = f^{-1}(y_0)$ 滿足 $f(x_0)=y_0$，<strong>千萬別把 $y_0$ 直接塞進 $f'(y_0)$ 裡！</strong></li>
+    <li><strong>忘記檢查 Rolle / MVT 的端點連續與開區間可微條件</strong>：<br>
+    例如 $f(x)=|x|$ 在 $[-1,1]$ 上滿足 $f(-1)=f(1)=1$，卻找不到任何 $c\in(-1,1)$ 使 $f'(c)=0$，因為它在內部 $x=0$ 不可微！同樣地，推論「$f'\equiv 0 \implies f$ 為常數」必須在<strong>單一區間</strong>上才成立。</li>
+    <li><strong>L'Hôpital 法則的三大誤用</strong>：<br>
+    ① 不是 $\frac{0}{0}$ 或 $\frac{\infty}{\infty}$ 型就硬微（特別是連續使用時忘記重新檢查）；② 把整個分式當成商法則來微（正確是<strong>分子分母各自微分</strong>，不是 $\left(\frac{f}{g}\right)'$！）；③ 導數比值極限不存在就草率宣稱「原極限不存在」（正確是法則失效，應改用代數化簡或夾擠定理）。</li>
+    <li><strong>冪指型不定型（$1^\infty, 0^0, \infty^0$）算完 $\ln y$ 的極限 $L$ 後忘記取回 $e^L$</strong>：<br>
+    取對數後算出 $\lim\ln y = L$，原極限答案是 $e^L$ 而不是 $L$！</li>
+  </ol>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、題型整理（全課 7 大標準解題套路）</h2>
+<table>
+  <tr><th>題型</th><th>代表例題</th><th>標準起手式與關鍵技巧</th></tr>
+  <tr><td>1. 導數嚴格定義與分段可微性</td><td>例題 1–4</td><td>先檢驗連續性（定理 1 逆否命題）$\to$ 再算左右導數 $f'_-(a), f'_+(a)$；根式用有理化、震盪型用夾擠或 Heine 定理。</td></tr>
+  <tr><td>2. 連鎖律與抽象合成微分</td><td>例題 5</td><td>由外而內剝洋蔥逐層微分；理論證明務必使用連續輔助函數 $\phi(u)$ 避開除以零。</td></tr>
+  <tr><td>3. 隱微分與高階隱微分</td><td>例題 6–8</td><td>兩邊對 $x$ 微分，凡含 $y$ 必乘 $y'$；求某點 $y''$ 時直接對一階未除開的整式再微一次並代入數字最省力。</td></tr>
+  <tr><td>4. 反函數的一階與二階導數</td><td>例題 9</td><td>先解 $f(x_0)=y_0$ 找回 $x_0$（多半用觀察法＋嚴格單調確認唯一）$\to$ 套 $(f^{-1})'(y_0)=\dfrac{1}{f'(x_0)}$ 與 $(f^{-1})''(y_0)=-\dfrac{f''(x_0)}{[f'(x_0)]^3}$。</td></tr>
+  <tr><td>5. 實根個數、不等式與中值證明</td><td>例題 10–15</td><td>唯一根：IVT（至少一個）＋Rolle（至多一個）；不等式：選定目標函數套 MVT 夾擠導數；等式證明：反微目標式構造輔助函數套 Rolle，或配對 $g(x)$ 套 Cauchy MVT。</td></tr>
+  <tr><td>6. 七種不定型與 L'Hôpital 法則</td><td>例題 16–18</td><td>先化簡再微分；$0\cdot\infty$ 把 $\ln x$ 留分子；$\infty-\infty$ 通分；$1^\infty,0^0,\infty^0$ 取 $\ln$ 最後還原 $e^L$；遇到震盪或根式循環立刻改用代數化簡。</td></tr>
+  <tr><td>7. 線性近似與牛頓法求根</td><td>例題 19–22</td><td>線性近似選近旁好算點 $x_0$；牛頓法先用 IVT 定位區間、避開 $f'=0$ 駐點，套 $x_{n+1}=x_n-\dfrac{f(x_n)}{f'(x_n)}$ 迭代並觀察有效位數倍增。</td></tr>
+</table>
+
+<!-- ===================== 八 ===================== -->
+<h2>八、隨堂練習</h2>
+<ol class="practice">
+  <li>直接利用導數的嚴格定義，求 $f(x) = \dfrac{1}{x+1}$ 在 $x=2$ 處的導數 $f'(2)$。<div class="answer-space"></div></li>
+  <li>設分段函數 $f(x)=\begin{cases} a x^2 + 2, & x\le 1, \\ b x - 1, & x\gt 1 \end{cases}$ 在 $x=1$ 處可微，求實數 $a, b$。<div class="answer-space"></div></li>
+  <li>利用隱函數微分，求曲線 $x^2 y + y^3 = 10$ 在點 $(1, 2)$ 處的切線斜率與切線方程式。<div class="answer-space"></div></li>
+  <li>設 $f(x) = x^5 + x^3 + 2x$。說明 $f$ 存在反函數 $f^{-1}$，並求 $(f^{-1})'(4)$。<div class="answer-space"></div></li>
+  <li>結合第 1 課介值定理（IVT）與本課 Rolle 定理，證明方程式 $x^3 + 6x - 2 = 0$ 在 $(0, 1)$ 內恰好有一個實根。<div class="answer-space"></div></li>
+  <li>利用 Lagrange 中值定理證明：對任意實數 $a, b$，皆有 $|\sin a - \sin b| \le |a - b|$，並說明 $\sin x$ 在 $\mathbb{R}$ 上均勻連續。<div class="answer-space"></div></li>
+  <li>利用 L'Hôpital 法則計算：(a) $\displaystyle\lim_{x\to 0}\frac{e^{2x} - 1 - 2x}{x^2}$；(b) $\displaystyle\lim_{x\to 0^+}(1 - 2x)^{3/x}$。<div class="answer-space"></div></li>
+  <li>用牛頓切線法解 $x^3 - 10 = 0$ 以逼近 $\sqrt[3]{10}$：寫出遞迴公式，並從 $x_0 = 2$ 出發計算 $x_1, x_2, x_3$（取至小數點後 $6$ 位）。<div class="answer-space"></div></li>
+</ol>
+
+<details><summary>看隨堂練習完整詳解</summary><div>
+  <ol>
+    <li>$f(2)=\dfrac{1}{3}$。由定義：
+    $$f'(2) = \lim_{x\to 2}\frac{\frac{1}{x+1}-\frac{1}{3}}{x-2} = \lim_{x\to 2}\frac{\frac{3-(x+1)}{3(x+1)}}{x-2} = \lim_{x\to 2}\frac{-(x-2)}{3(x+1)(x-2)} = \lim_{x\to 2}\frac{-1}{3(x+1)} = -\frac{1}{9}.$$</li>
+    <li>由連續性得 $\lim_{x\to 1^-}f(x) = a+2 = b-1 = \lim_{x\to 1^+}f(x)$；由左右導數相等得 $f'_-(1) = 2a = b = f'_+(1)$。將 $b=2a$ 代入 $a+2=b-1$ 得 $a+2=2a-1 \implies a=3,\ b=6$。</li>
+    <li>確認 $(1,2)$ 在曲線上：$1^2(2)+2^3=10$ ✓。兩邊對 $x$ 微分：$2xy + x^2 y' + 3y^2 y' = 0 \implies y' = \dfrac{-2xy}{x^2+3y^2}$。代入 $(1,2)$ 得 $y' = \dfrac{-4}{1+12} = -\dfrac{4}{13}$。切線方程式為 $y - 2 = -\dfrac{4}{13}(x-1)$，即 $4x + 13y = 30$。</li>
+    <li>$f'(x) = 5x^4 + 3x^2 + 2 \ge 2 \gt 0$，故 $f$ 在 $\mathbb{R}$ 上嚴格遞增，反函數 $f^{-1}$ 存在。觀察 $f(1) = 1 + 1 + 2 = 4$，故 $f^{-1}(4)=1$。由反函數微分定理得 $(f^{-1})'(4) = \dfrac{1}{f'(1)} = \dfrac{1}{5+3+2} = \dfrac{1}{10}$。</li>
+    <li>令 $f(x)=x^3+6x-2$。因為 $f(0)=-2\lt 0$、$f(1)=5\gt 0$，由 IVT 在 $(0,1)$ 內至少有一實根。若至少有兩實根 $r_1\lt r_2$，由 Rolle 定理必存在 $c\in(r_1,r_2)$ 使 $f'(c)=0$；但 $f'(x)=3x^2+6\ge 6\gt 0$ 矛盾！故實根唯一。</li>
+    <li>若 $a=b$ 顯然成立；若 $a\ne b$，對 $f(x)=\sin x$ 在 $a, b$ 構成的閉區間套用 MVT，存在介於 $a, b$ 之間的 $c$ 使 $\sin a - \sin b = \cos c\,(a-b)$。兩邊取絕對值得 $|\sin a - \sin b| = |\cos c|\,|a-b| \le |a-b|$。由推論 1（Lipschitz 常數 $M=1$），取統一 $\delta=\varepsilon$ 即知 $\sin x$ 在 $\mathbb{R}$ 上均勻連續。</li>
+    <li>(a) $\frac{0}{0}$ 型連用兩次 L'Hôpital：$\displaystyle\lim_{x\to 0}\frac{2e^{2x}-2}{2x} = \lim_{x\to 0}\frac{4e^{2x}}{2} = 2$。<br>
+    (b) $1^\infty$ 型：取對數 $\displaystyle\lim_{x\to 0^+}\frac{3\ln(1-2x)}{x} \stackrel{\text{L'H}}{=} \lim_{x\to 0^+}\frac{3\cdot\frac{-2}{1-2x}}{1} = -6$，取 $e^{(\cdot)}$ 得 $e^{-6}$。</li>
+    <li>$f(x)=x^3-10,\ f'(x)=3x^2$，故 $x_{n+1} = x_n - \dfrac{x_n^3-10}{3x_n^2} = \dfrac{2x_n^3 + 10}{3x_n^2}$。從 $x_0=2$ 出發：<br>
+    $x_1 = \dfrac{16+10}{12} = \dfrac{13}{6} \approx 2.166667$；<br>
+    $x_2 \approx 2.154504$；<br>
+    $x_3 \approx 2.154435$（真值 $\sqrt[3]{10}\approx 2.15443469$，已精確至小數點後 $6$ 位！）。</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 九 ===================== -->
+<h2>九、課後習題</h2>
+
+<h3>基礎題</h3>
+<ol class="practice">
+  <li>直接用導數定義求 $f(x)=\dfrac{x^2}{x-1}$ 在 $x=2$ 處的導數 $f'(2)$。</li>
+  <li>用隱微分求曲線 $x^3 + xy^2 + y^3 = 13$ 在點 $(1, 2)$ 處的切線斜率與法線方程式。</li>
+  <li>設 $f(x) = 2x + \sin x$。證明 $f$ 在 $\mathbb{R}$ 上存在可微反函數 $f^{-1}$，並求 $(f^{-1})'(0)$ 與 $(f^{-1})'(1+\pi)$。</li>
+  <li>利用 L'Hôpital 法則計算：(a) $\displaystyle\lim_{x\to 0}\frac{\sin x - x}{x^3}$；(b) $\displaystyle\lim_{x\to +\infty} x^{1/x}$。</li>
+</ol>
+
+<h3>進階題</h3>
+<ol class="practice" start="5">
+  <li>對橢圓 $x^2 + 4y^2 = 8$，用高階隱微分求點 $(2, 1)$ 處的 $y'$ 與 $y''$。</li>
+  <li>利用 Lagrange 中值定理（配合 $(\ln t)'=\dfrac{1}{t}$）證明：對所有 $x\gt 0$，恆有
+  $$\frac{x}{1+x} \lt \ln(1+x) \lt x.$$</li>
+  <li>計算 $\infty-\infty$ 型極限：$\displaystyle\lim_{x\to 1}\left(\frac{x}{x-1} - \frac{1}{\ln x}\right)$。</li>
+  <li>用牛頓切線法解超越方程式 $\cos x = x$（即 $f(x)=\cos x - x = 0$）：從 $x_0 = 1$ 出發計算 $x_1, x_2, x_3$（取至小數點後 $6$ 位，角度採弳度制）。</li>
+</ol>
+
+<h3>挑戰題</h3>
+<ol class="practice" start="9">
+  <li><strong>導函數的介值性質（Darboux 定理精簡版）</strong>：設 $f$ 在 $[a,b]$ 上處處可微（注意：不假設 $f'$ 連續！），且 $f'(a) \lt 0 \lt f'(b)$。證明必存在 $c\in(a,b)$ 使 $f'(c)=0$。（提示：考慮 $f$ 在閉區間 $[a,b]$ 上的最小值點，說明它不可能落在端點 $a$ 或 $b$！）</li>
+  <li><strong>兩段 MVT 構造題</strong>：設 $f$ 在 $[0,1]$ 連續、$(0,1)$ 可微，且 $f(0)=0,\ f(1)=1$。證明必存在相異兩點 $c_1, c_2\in(0,1)$ 使得
+  $$\frac{1}{f'(c_1)} + \frac{1}{f'(c_2)} = 2.$$
+  （提示：仿照例題 12，用 IVT 找一個點 $x_0\in(0,1)$ 使 $f(x_0)=\dfrac{1}{2}$！）</li>
+  <li><strong>Cauchy 中值定理與割線、切線的截距</strong>：設 $f$ 在 $[a,b]$ 連續、$(a,b)$ 可微（$0\lt a\lt b$）。證明存在 $c\in(a,b)$ 使得
+  $$\frac{a f(b) - b f(a)}{a - b} = f(c) - c f'(c).$$
+  （提示：把左邊分子分母同除以 $ab$，對 $F(x)=\dfrac{f(x)}{x}$ 與 $G(x)=\dfrac{1}{x}$ 套用 Cauchy 中值定理！）</li>
+  <li><strong>牛頓法在重根上的退化</strong>：設 $f(x) = (x - r)^2$（$r$ 為二重根），取初值 $x_0\ne r$。寫出其牛頓法遞迴式，計算誤差比 $\dfrac{e_{n+1}}{e_n}$，說明為什麼在重根處牛頓法從「二次收斂」退化成「線性收斂」（每步誤差只減半）。</li>
+</ol>
+
+<details><summary>看課後習題完整詳解</summary><div>
+  <ol>
+    <li>$f(2) = \dfrac{4}{1} = 4$。計算差商：
+    $$f'(2) = \lim_{x\to 2}\frac{\frac{x^2}{x-1} - 4}{x-2} = \lim_{x\to 2}\frac{x^2 - 4x + 4}{(x-1)(x-2)} = \lim_{x\to 2}\frac{(x-2)^2}{(x-1)(x-2)} = \lim_{x\to 2}\frac{x-2}{x-1} = 0.$$</li>
+    <li>驗證 $(1,2)$：$1 + 4 + 8 = 13$ ✓。兩邊對 $x$ 微分：$3x^2 + y^2 + 2xy y' + 3y^2 y' = 0 \implies y' = -\dfrac{3x^2+y^2}{2xy+3y^2}$。代入 $(1,2)$ 得切線斜率 $y' = -\dfrac{3+4}{4+12} = -\dfrac{7}{16}$。故法線斜率為 $\dfrac{16}{7}$，法線方程式為 $y - 2 = \dfrac{16}{7}(x-1)$，即 $16x - 7y = 2$。</li>
+    <li>$f'(x) = 2 + \cos x \ge 2 - 1 = 1 \gt 0$，故 $f$ 在 $\mathbb{R}$ 上嚴格遞增且導數處處非零，反函數 $f^{-1}$ 存在且處處可微。<br>
+    ① $f(0) = 0 \implies (f^{-1})'(0) = \dfrac{1}{f'(0)} = \dfrac{1}{2+1} = \dfrac{1}{3}$。<br>
+    ② $f\!\left(\dfrac{\pi}{2}\right) = \pi + 1 \implies (f^{-1})'(1+\pi) = \dfrac{1}{f'(\pi/2)} = \dfrac{1}{2+0} = \dfrac{1}{2}$。</li>
+    <li>(a) $\frac{0}{0}$ 型連用兩次 L'Hôpital：$\displaystyle\lim_{x\to 0}\frac{\cos x - 1}{3x^2} = \lim_{x\to 0}\frac{-\sin x}{6x} = -\frac{1}{6}$。<br>
+    (b) $\infty^0$ 型：取對數 $\displaystyle\lim_{x\to +\infty}\frac{\ln x}{x} \stackrel{\text{L'H}}{=} \lim_{x\to +\infty}\frac{1/x}{1} = 0$，取 $e^{(\cdot)}$ 得 $e^0 = 1$。</li>
+    <li>確認 $(2,1)$：$4 + 4 = 8$ ✓。一階微分：$2x + 8y y' = 0 \implies x + 4y y' = 0$，代入 $(2,1)$ 得 $2 + 4y' = 0 \implies y' = -\dfrac{1}{2}$。對 $x + 4y y' = 0$ 再微一次：$1 + 4(y')^2 + 4y y'' = 0$。代入 $y=1,\ y'=-\frac{1}{2}$ 得 $1 + 4\left(\frac{1}{4}\right) + 4y'' = 0 \implies 2 + 4y'' = 0 \implies y'' = -\dfrac{1}{2}$。</li>
+    <li>對 $f(t)=\ln(1+t)$ 在 $[0, x]$（$x\gt 0$）上套用 MVT，存在 $c\in(0, x)$ 使 $\dfrac{\ln(1+x)-\ln 1}{x-0} = \dfrac{1}{1+c}$。因 $0\lt c\lt x$，有 $\dfrac{1}{1+x}\lt\dfrac{1}{1+c}\lt 1$，兩邊同乘正數 $x$ 即得 $\dfrac{x}{1+x}\lt\ln(1+x)\lt x$。$\square$</li>
+    <li>通分並連用兩次 L'Hôpital（注意 $\frac{0}{0}$ 型）：
+    $$\begin{aligned}
+    \lim_{x\to 1}\frac{x\ln x - x + 1}{(x-1)\ln x}
+    &\stackrel{\text{L'H}}{=} \lim_{x\to 1}\frac{(\ln x + 1) - 1}{\ln x + \frac{x-1}{x}}
+     = \lim_{x\to 1}\frac{\ln x}{\ln x + 1 - x^{-1}} \quad\left(\text{仍為 }\frac{0}{0}\text{ 型}\right)\\
+    &\stackrel{\text{L'H}}{=} \lim_{x\to 1}\frac{x^{-1}}{x^{-1} + x^{-2}} = \frac{1}{1+1} = \frac{1}{2}.
+    \end{aligned}$$</li>
+    <li>$f(x)=\cos x - x,\ f'(x)=-\sin x - 1$，迭代式 $x_{n+1} = x_n + \dfrac{\cos x_n - x_n}{\sin x_n + 1}$。從 $x_0=1$ 出發：<br>
+    $x_1 = 1 + \dfrac{\cos 1 - 1}{\sin 1 + 1} \approx 0.750364$；<br>
+    $x_2 \approx 0.739113$；<br>
+    $x_3 \approx 0.739085$（真值約 $0.73908513$，三步就精準鎖定前 $6$ 位！）。</li>
+    <li>由可微必連續知 $f$ 在 $[a,b]$ 連續，由 EVT 知 $f$ 在 $[a,b]$ 上必於某點 $c\in[a,b]$ 取得最小值。因 $f'(a)\lt 0$，當 $x$ 略大於 $a$ 時差商 $\frac{f(x)-f(a)}{x-a}\lt 0 \implies f(x)\lt f(a)$，故最小值不在 $a$；同理因 $f'(b)\gt 0$，當 $x$ 略小於 $b$ 時 $\frac{f(x)-f(b)}{x-b}\gt 0 \implies f(x)\lt f(b)$，故最小值不在 $b$。因此 $c\in(a,b)$ 為內部極小值點，由 Fermat 定理必有 $f'(c)=0$！$\square$（這說明即使 $f'$ 不連續，也不可能出現「跳躍間斷點」！）</li>
+    <li>因 $f$ 在 $[0,1]$ 連續且 $f(0)=0\lt\frac{1}{2}\lt 1=f(1)$，由 IVT 存在 $x_0\in(0,1)$ 使 $f(x_0)=\dfrac{1}{2}$。在 $[0,x_0]$ 與 $[x_0,1]$ 上分別套用 MVT，存在 $c_1\in(0,x_0)$ 與 $c_2\in(x_0,1)$（故 $c_1\lt c_2$ 相異）使得：
+    $$f'(c_1) = \frac{1/2 - 0}{x_0 - 0} = \frac{1}{2x_0},\qquad f'(c_2) = \frac{1 - 1/2}{1 - x_0} = \frac{1}{2(1-x_0)}.$$
+    兩式取倒數相加：$\dfrac{1}{f'(c_1)} + \dfrac{1}{f'(c_2)} = 2x_0 + 2(1-x_0) = 2$。$\square$</li>
+    <li>令 $F(x)=\dfrac{f(x)}{x}$、$G(x)=\dfrac{1}{x}$，兩者在 $[a,b]$ 連續、$(a,b)$ 可微且 $G'(x)=-\dfrac{1}{x^2}\ne 0$。套用 Cauchy 中值定理，存在 $c\in(a,b)$ 使
+    $$\frac{\frac{f(b)}{b} - \frac{f(a)}{a}}{\frac{1}{b} - \frac{1}{a}} = \frac{\frac{c f'(c) - f(c)}{c^2}}{-\frac{1}{c^2}}.$$
+    左邊上下同乘 $ab$ 得 $\dfrac{a f(b) - b f(a)}{a - b}$，右邊上下消去 $-\frac{1}{c^2}$ 得 $f(c) - c f'(c)$，證畢！$\square$</li>
+    <li>$f(x)=(x-r)^2,\ f'(x)=2(x-r)$，牛頓法公式為
+    $$x_{n+1} = x_n - \frac{(x_n - r)^2}{2(x_n - r)} = x_n - \frac{1}{2}(x_n - r).$$
+    兩邊同時減去 $r$ 得 $e_{n+1} = x_{n+1} - r = \dfrac{1}{2}(x_n - r) = \dfrac{1}{2}e_n$。因此 $\dfrac{e_{n+1}}{e_n} = \dfrac{1}{2}$，誤差每步只縮小一半（線性收斂），失去了單根時「平方縮小」的二次收斂威力！</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 十 ===================== -->
+<h2>十、重點整理與下一課預告</h2>
+<table>
+  <tr><th>核心概念 / 定理</th><th>精髓一句話</th><th>在「局部 $\to$ 全域」主線的角色</th></tr>
+  <tr><td>導數嚴格定義與局部線性化</td><td>可微 $\iff$ 局部近似直線且誤差 $o(h)$；可微 $\implies$ 連續</td><td>起點：精確刻畫單點局部變化率</td></tr>
+  <tr><td>連鎖律、隱微分與反函數定理</td><td>輔助函數 $\phi(u)$ 避零除法；$(f^{-1})'(y_0)=\dfrac{1}{f'(x_0)}$</td><td>工具箱：擴充複雜函數與隱式曲線微分能力</td></tr>
+  <tr><td>Fermat $\to$ Rolle $\to$ Lagrange MVT</td><td>EVT 撐起 Rolle，曲線減割線得 $f'(c)=\dfrac{f(b)-f(a)}{b-a}$</td><td>核心橋梁：從局部斜率推回全域單調、不等式與均勻連續</td></tr>
+  <tr><td>Cauchy MVT 與 L'Hôpital 法則</td><td>雙函數共享中值 $c$；7 種不定型化歸為 $0/0$ 或 $\infty/\infty$</td><td>極限利器：將不定型比值轉為導數比值（留意失效陷阱）</td></tr>
+  <tr><td>牛頓切線法</td><td>$x_{n+1}=x_n-\dfrac{f(x_n)}{f'(x_n)}$；單根附近局部二次收斂</td><td>首尾呼應：把局部切線近似轉化為高速求根演算法</td></tr>
+</table>
+
+<div class="box ext">
+  <span class="label">🚀 下一課預告：第 3 課〈超越函數的微積分〉</span>
+  <p>在本課第二節，我們親手證明了強大的<strong>反函數微分定理</strong>；在第三節，我們補齊了單調性與常數判別的嚴格根基。下一課，我們將運用這兩把利器，正式為大學微積分的四大超越函數家族——<strong>自然對數與指數函數（$\ln x, e^x$）</strong>、<strong>反三角函數（$\arcsin x, \arctan x$）</strong>、以及<strong>雙曲函數（$\sinh x, \cosh x$）</strong>——建立嚴格定義、推導完整微積分公式，並看見它們如何優雅地描述複利成長、懸鏈線與自然衰變！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_1_實數完備性與極限嚴格理論.html">&larr; 第 1 課 實數完備性與極限嚴格理論</a>
+  <a href="index.html">大學微積分目錄</a>
+  <a href="lesson_3_超越函數的微積分.html">第 3 課 超越函數的微積分 &rarr;</a>
+</footer>
+
+</div>
+</body>
+</html>

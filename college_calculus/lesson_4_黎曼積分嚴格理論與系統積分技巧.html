@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大學微積分｜第 4 課 黎曼積分嚴格理論與系統積分技巧</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">大學微積分</a> › 第 4 課</nav>
+
+<header class="lesson">
+  <div class="tag">大學微積分・第 4 課</div>
+  <h1>黎曼積分嚴格理論與系統積分技巧</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>透過分割、加細分割與<strong>達布下和 $L(f,P)$／上和 $U(f,P)$</strong> 建立黎曼積分的嚴格定義，掌握<strong>達布可積準則（$U(f,P)-L(f,P)\lt\varepsilon$）</strong>，能用本冊第 1 課的 <strong>Cantor 均勻連續定理</strong>完整證明「閉區間連續函數必黎曼可積」，並以 Dirichlet 函數認識不可積函數的本質。</li>
+    <li>完整證明<strong>積分中值定理</strong>以及<strong>微積分基本定理第一與第二部分（FTC I &amp; II）</strong>，把看似毫無關聯的「切片求和」與「找反導函數」用嚴格邏輯接軌，並熟練運用 FTC I 搭配連鎖律處理變上下限積分的微分與極限問題。</li>
+    <li>系統化掌握五大積分計算工具：<strong>變數代換法</strong>（含定積分換界與奇偶對稱性）、<strong>分部積分法</strong>（LIATE 策略、表格法、循環型與遞迴降階公式）、<strong>三角積分與三大三角代換</strong>（搭配直角三角形還原與配方法）、<strong>有理函數部分分式分解</strong>與<strong>萬能代換 $t=\tan(x/2)$</strong>。</li>
+    <li>理解並非每個連續函數都有初等反導函數（如 $e^{-x^2}$），學會用<strong>中點法 $M_n$、梯形法 $T_n$ 與 Simpson 法 $S_n$</strong> 進行數值積分，並能運用誤差界公式反推能<strong>保證</strong>達到指定精準度的分割數 $n$。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識與銜接地圖</span>
+  <p>本課會把前幾課辛苦打好的分析地基全部派上用場，同時把高中學過的直觀積分全面升級。若對以下基礎概念有些生疏，隨時可以點回去翻閱：</p>
+  <ul>
+    <li><strong>上確界、極值定理、介值定理與均勻連續</strong>（<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課〈實數完備性與極限嚴格理論〉</a>）：$\sup/\inf$ 的定義與性質、閉區間連續函數的極值定理（EVT）、介值定理（IVT）與 <strong>Cantor 均勻連續定理</strong>。</li>
+    <li><strong>中值定理體系</strong>（<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">本冊第 2 課〈中值定理體系、隱微分與牛頓法〉</a>）：Lagrange 中值定理（MVT）與羅必達法則。</li>
+    <li><strong>超越函數的微積分</strong>（<a href="lesson_3_超越函數的微積分.html">本冊第 3 課〈超越函數的微積分〉</a>）：指數、對數、反三角函數與雙曲函數的導數與基本反導函數公式。</li>
+    <li><strong>高中積分直觀與基礎運算</strong>（<a href="../senior_grade3/lesson_10_積分.html">高三第 10 課〈積分〉</a>、<a href="../senior_grade3/lesson_11_積分的應用.html">高三第 11 課〈積分的應用〉</a>）：黎曼和的直觀面積概念、多項式定積分與面積計算。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 全課故事線：從「嚴格定義」到「系統計算」再到「數值逼近」</span>
+  <p>高中學積分時，老師告訴我們「把曲線下面積切成 $n$ 根細長條加起來取極限，算出來剛好等於反導函數相減 $F(b)-F(a)$」。但你有沒有想過三個關鍵問題：</p>
+  <ol>
+    <li><strong>理論地基（第一、二節）</strong>：是不是所有函數都「切得出來」一個確定的面積？如果切法不均勻、取點不固定，極限還會一樣嗎？憑什麼「求面積」竟然恰好是「求切線斜率」的逆運算？我們將用<strong>達布上下和</strong>嚴格定義黎曼積分，證出連續函數必可積，並親手證明<strong>微積分基本定理（FTC I &amp; II）</strong>。</li>
+    <li><strong>系統工具箱（第三、四、五節）</strong>：有了 FTC II，算定積分就變成「找反導函數」的戰鬥。微分有乘法與連鎖律可以一路順算，積分卻像拆解組裝好的機器——必須辨認結構、挑對工具！我們會依序打造<strong>變數代換、分部積分、三角積分與三角代換、部分分式與萬能代換</strong>五大武器庫。</li>
+    <li><strong>當初等反導函數不存在時（第六節）</strong>：像鐘形曲線 $e^{-x^2}$ 這樣在機率與統計中無處不在的函數，雖然連續（必可積！），卻<strong>無法用任何初等函數寫出反導函數</strong>！此時我們回到積分的本質，用<strong>中點法、梯形法與 Simpson 法</strong>搭配誤差界，把積分值精準鎖定到小數點後任意位數。</li>
+  </ol>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、達布上下和與黎曼可積準則</h2>
+
+<h3>1.1 為什麼需要「下和」與「上和」夾擠？</h3>
+<p>在<a href="../senior_grade3/lesson_10_積分.html">高三第 10 課〈積分〉</a>中，我們通常把閉區間 $[a,b]$ 等分成 $n$ 段，每段取右端點當矩形高度，再讓 $n\to\infty$。然而，對於一般函數而言，只看「等分且取右端點」有一個潛在風險：萬一換成不等距切割、或者在每小段改取左端點或中點，極限會不會跑出不同數字？</p>
+<p>為了徹底消除「怎麼取點」的爭議，分析學採取了一個極為聰明的夾擠策略：在每一個小區間 $[x_{i-1},x_i]$ 上，我們同時畫出<strong>最矮的內接矩形</strong>（高度取該小段的下確界 $m_i$）與<strong>最高的覆蓋矩形</strong>（高度取該小段的上確界 $M_i$）。無論你怎麼挑樣本點，任何黎曼和都必然被牢牢夾在這兩個極端總和之間。如果我們能把區間切得夠細，讓「最高總和」與「最矮總和」之間的縫隙小於任意正數 $\varepsilon$，那麼夾在中間的真實積分值就無處可逃，只能唯一確定！</p>
+
+<div class="box def">
+  <span class="label">定義 1　分割、加細分割與達布上下和</span>
+  <p>設 $a\lt b$，且 $f:[a,b]\to\mathbb{R}$ 為閉區間 $[a,b]$ 上的<strong>有界函數</strong>（即存在常數 $M\gt 0$ 使對所有 $x\in[a,b]$ 有 $|f(x)|\le M$）。</p>
+  <ol>
+    <li><strong>分割（Partition）</strong>：選取有限個分點滿足 $a=x_0\lt x_1\lt x_2\lt\cdots\lt x_n=b$，稱集合 $P=\{x_0,x_1,\dots,x_n\}$ 為 $[a,b]$ 的一個分割。記第 $i$ 個子區間為 $I_i=[x_{i-1},x_i]$，寬度為 $\Delta x_i = x_i - x_{i-1}$，而最大子區間寬度 $\|P\|=\max_{1\le i\le n}\Delta x_i$ 稱為分割 $P$ 的<strong>網格寬度（mesh）</strong>。</li>
+    <li><strong>加細分割（Refinement）</strong>：若另一分割 $Q$ 包含 $P$ 的所有分點（即 $P\subseteq Q$），則稱 $Q$ 為 $P$ 的加細分割。對任意兩個分割 $P_1, P_2$，其聯集 $P_1\cup P_2$ 稱為它們的<strong>共同加細分割</strong>。</li>
+    <li><strong>達布下和與達布上和（Darboux Lower and Upper Sums）</strong>：在每個子區間 $I_i$ 上，令
+    $$m_i = \inf_{x\in I_i} f(x), \qquad M_i = \sup_{x\in I_i} f(x).$$
+    定義 $f$ 對應分割 $P$ 的<strong>達布下和</strong>與<strong>達布上和</strong>分別為
+    $$L(f,P) = \sum_{i=1}^n m_i\,\Delta x_i, \qquad U(f,P) = \sum_{i=1}^n M_i\,\Delta x_i.$$</li>
+  </ol>
+</div>
+
+<figure>
+  <svg viewBox="0 0 560 310" width="560" height="310" style="height:auto;" role="img" aria-label="達布下和與上和矩形夾擠示意圖">
+    <defs>
+      <marker id="arr-d1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+      </marker>
+    </defs>
+    <!-- Lower sum rectangles (blue fill) -->
+    <rect x="65.0" y="214.2" width="81.0" height="40.8" fill="#dbeafe" stroke="#2f5d8a" stroke-width="1"/>
+    <rect x="146.0" y="208.1" width="81.0" height="46.9" fill="#dbeafe" stroke="#2f5d8a" stroke-width="1"/>
+    <rect x="227.0" y="189.7" width="81.0" height="65.3" fill="#dbeafe" stroke="#2f5d8a" stroke-width="1"/>
+    <rect x="308.0" y="159.1" width="81.0" height="95.9" fill="#dbeafe" stroke="#2f5d8a" stroke-width="1"/>
+    <rect x="389.0" y="116.3" width="81.0" height="138.7" fill="#dbeafe" stroke="#2f5d8a" stroke-width="1"/>
+    <!-- Difference U(f,P) - L(f,P) rectangles (red/orange fill) -->
+    <rect x="65.0" y="208.1" width="81.0" height="6.1" fill="#fed7aa" fill-opacity="0.78" stroke="#c2410c" stroke-width="1" stroke-dasharray="3 2"/>
+    <rect x="146.0" y="189.7" width="81.0" height="18.4" fill="#fed7aa" fill-opacity="0.78" stroke="#c2410c" stroke-width="1" stroke-dasharray="3 2"/>
+    <rect x="227.0" y="159.1" width="81.0" height="30.6" fill="#fed7aa" fill-opacity="0.78" stroke="#c2410c" stroke-width="1" stroke-dasharray="3 2"/>
+    <rect x="308.0" y="116.3" width="81.0" height="42.8" fill="#fed7aa" fill-opacity="0.78" stroke="#c2410c" stroke-width="1" stroke-dasharray="3 2"/>
+    <rect x="389.0" y="61.2" width="81.0" height="55.1" fill="#fed7aa" fill-opacity="0.78" stroke="#c2410c" stroke-width="1" stroke-dasharray="3 2"/>
+    <!-- Axes -->
+    <line x1="45" y1="255" x2="525" y2="255" stroke="#5f6b7a" stroke-width="1.8" marker-end="url(#arr-d1)"/>
+    <line x1="65" y1="275" x2="65" y2="25" stroke="#5f6b7a" stroke-width="1.8" marker-end="url(#arr-d1)"/>
+    <text x="532" y="259" font-size="13" fill="#5f6b7a" font-style="italic">x</text>
+    <text x="60" y="18" font-size="13" fill="#5f6b7a" font-style="italic">y</text>
+    <!-- Curve y = 0.25 x^2 + 0.6 -->
+    <path d="M 65.0,214.2 L 71.8,214.2 L 78.5,214.0 L 85.2,213.8 L 92.0,213.5 L 98.8,213.1 L 105.5,212.7 L 112.2,212.1 L 119.0,211.5 L 125.8,210.8 L 132.5,209.9 L 139.2,209.1 L 146.0,208.1 L 152.8,207.0 L 159.5,205.9 L 166.2,204.6 L 173.0,203.3 L 179.8,201.9 L 186.5,200.4 L 193.2,198.9 L 200.0,197.2 L 206.8,195.5 L 213.5,193.6 L 220.3,191.7 L 227.0,189.7 L 233.8,187.6 L 240.5,185.5 L 247.2,183.2 L 254.0,180.9 L 260.8,178.5 L 267.5,175.9 L 274.2,173.4 L 281.0,170.7 L 287.8,167.9 L 294.5,165.1 L 301.2,162.1 L 308.0,159.1 L 314.8,156.0 L 321.5,152.8 L 328.2,149.6 L 335.0,146.2 L 341.8,142.8 L 348.5,139.2 L 355.2,135.6 L 362.0,131.9 L 368.8,128.1 L 375.5,124.3 L 382.2,120.3 L 389.0,116.3 L 395.8,112.2 L 402.5,107.9 L 409.3,103.7 L 416.0,99.3 L 422.8,94.8 L 429.5,90.3 L 436.2,85.6 L 443.0,80.9 L 449.8,76.1 L 456.5,71.2 L 463.2,66.3 L 470.0,61.2" fill="none" stroke="#1e3a8a" stroke-width="2.6"/>
+    <!-- Partition ticks & labels -->
+    <text x="65" y="274" text-anchor="middle" font-size="12" fill="#1f2933">a=x₀</text>
+    <text x="146" y="274" text-anchor="middle" font-size="12" fill="#5f6b7a">x₁</text>
+    <text x="227" y="274" text-anchor="middle" font-size="12" fill="#5f6b7a">x₂</text>
+    <text x="308" y="274" text-anchor="middle" font-size="12" fill="#5f6b7a">x₃</text>
+    <text x="389" y="274" text-anchor="middle" font-size="12" fill="#5f6b7a">x₄</text>
+    <text x="470" y="274" text-anchor="middle" font-size="12" fill="#1f2933">b=x₅</text>
+    <!-- Curve label & legend -->
+    <text x="476" y="56" font-size="13" fill="#1e3a8a" font-weight="700">y = f(x)</text>
+    <rect x="85" y="34" width="16" height="12" fill="#dbeafe" stroke="#2f5d8a" stroke-width="1"/>
+    <text x="108" y="45" font-size="12.5" fill="#1f2933">達布下和 L(f, P)</text>
+    <rect x="85" y="56" width="16" height="12" fill="#fed7aa" stroke="#c2410c" stroke-width="1" stroke-dasharray="3 2"/>
+    <text x="108" y="67" font-size="12.5" fill="#c2410c">差額 U(f, P) − L(f, P)</text>
+    <text x="85" y="90" font-size="12" fill="#5f6b7a">總覆蓋（藍＋橘）即為達布上和 U(f, P)</text>
+  </svg>
+  <figcaption>圖 1：對單調遞增函數 $f(x)=\frac{1}{4}x^2+0.6$ 在 $[0,3]$ 取 $5$ 等分。藍色區域為下和 $L(f,P)$，橘色虛線方塊總面積即為上下和之差 $U(f,P)-L(f,P)$。</figcaption>
+</figure>
+
+<div class="box thm">
+  <span class="label">命題 1　加細分割的單調性與任意上下和的夾擠關係</span>
+  <p>設 $f:[a,b]\to\mathbb{R}$ 有界。則：</p>
+  <ol>
+    <li><strong>加細讓下和變大、上和變小</strong>：若 $Q$ 是 $P$ 的加細分割（$P\subseteq Q$），則
+    $$L(f,P) \le L(f,Q) \le U(f,Q) \le U(f,P).$$</li>
+    <li><strong>任何下和都不超過任何上和</strong>：對任意兩個分割 $P_1, P_2$（即使完全不重疊），恆有
+    $$L(f,P_1) \le U(f,P_2).$$</li>
+  </ol>
+  <details><summary>展開完整證明</summary><div>
+    <p><strong>(1)</strong> 先證只多加一個分點 $c\in(x_{k-1},x_k)$ 的情況：原本子區間 $[x_{k-1},x_k]$ 被拆成兩段 $I_k'=[x_{k-1},c]$ 與 $I_k''=[c,x_k]$。因為子集合越小、下確界越大而上確界越小，必有</p>
+    $$m_k \le m_k' = \inf_{I_k'} f, \qquad m_k \le m_k'' = \inf_{I_k''} f.$$
+    <p>於是該段在下和中的貢獻滿足</p>
+    $$m_k(x_k-x_{k-1}) = m_k(c-x_{k-1}) + m_k(x_k-c) \le m_k'(c-x_{k-1}) + m_k''(x_k-c),$$
+    <p>其餘子區間完全不變，故 $L(f,P)\le L(f,P\cup\{c\})$。同理 $M_k'\le M_k$ 與 $M_k''\le M_k$ 推得 $U(f,P\cup\{c\})\le U(f,P)$。由於 $Q\setminus P$ 僅含有限個新分點，重複加入有限次即得 $L(f,P)\le L(f,Q)\le U(f,Q)\le U(f,P)$。</p>
+    <p><strong>(2)</strong> 取共同加細分割 $Q=P_1\cup P_2$。由 (1) 立刻得到</p>
+    $$L(f,P_1) \le L(f,Q) \le U(f,Q) \le U(f,P_2). \qquad \blacksquare$$
+  </div></details>
+</div>
+
+<p>命題 1 的第 (2) 點非常關鍵！它告訴我們：把所有可能分割算出來的下和收成一個集合 $\{L(f,P)\}$，這個集合被「隨便一個上和 $U(f,P_2)$」擋在上面（有上界）；而所有上和構成的集合 $\{U(f,P)\}$ 則被「隨便一個下和 $L(f,P_1)$」托在下面（有下界）。由<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課〈實數完備性與極限嚴格理論〉</a>的<strong>實數完備性公理</strong>，它們的 $\sup$ 與 $\inf$ 必然存在！</p>
+
+<div class="box def">
+  <span class="label">定義 2　達布下積分、上積分與黎曼可積</span>
+  <p>設 $f:[a,b]\to\mathbb{R}$ 有界。定義 $f$ 在 $[a,b]$ 上的<strong>達布下積分</strong>與<strong>達布上積分</strong>分別為：</p>
+  $$\underline{\int_a^b} f(x)\,dx = \sup_P L(f,P), \qquad \overline{\int_a^b} f(x)\,dx = \inf_P U(f,P),$$
+  <p>其中 $\sup$ 與 $\inf$ 取遍 $[a,b]$ 上所有可能的分割 $P$。由命題 1(2) 恆有 $\underline{\int_a^b} f(x)\,dx \le \overline{\int_a^b} f(x)\,dx$。</p>
+  <p>若兩者相等，則稱 $f$ 在 $[a,b]$ 上<strong>黎曼可積（Riemann integrable）</strong>，並將這個共同值記作<strong>定積分</strong>：</p>
+  $$\int_a^b f(x)\,dx = \underline{\int_a^b} f(x)\,dx = \overline{\int_a^b} f(x)\,dx.$$<p><em>（註：此處以 Darboux 上下積分定義；它與古典「黎曼和 $\sum f(x_i^*)\Delta x_i$ 在分割網徑 $\|P\|\to 0$ 時的極限」完全等價，兩種定義可積函數族與積分值皆相同；此等價性本課不證。）</em></p>
+  <p>補充約定：$\int_a^a f(x)\,dx = 0$，且當 $a\lt b$ 時定義 $\int_b^a f(x)\,dx = -\int_a^b f(x)\,dx$。</p>
+</div>
+
+<div class="box thm">
+  <span class="label">定理 1　達布可積準則（Darboux Integrability Criterion）</span>
+  <p>有界函數 $f:[a,b]\to\mathbb{R}$ 在 $[a,b]$ 上黎曼可積，<strong>若且唯若</strong>對任意給定的 $\varepsilon\gt 0$，皆存在一個分割 $P$，使得</p>
+  $$U(f,P) - L(f,P) \lt \varepsilon.$$
+  <details><summary>展開完整證明</summary><div>
+    <p><strong>（$\Longleftarrow$ 充分性）</strong> 假設對任意 $\varepsilon\gt 0$ 皆存在分割 $P$ 使 $U(f,P)-L(f,P)\lt\varepsilon$。因為下積分是下和的上確界、上積分是上和的下確界，必有</p>
+    $$0 \le \overline{\int_a^b} f - \underline{\int_a^b} f \le U(f,P) - L(f,P) \lt \varepsilon.$$
+    <p>因 $\varepsilon\gt 0$ 為任意正數，故兩者之差只能等於 $0$，即 $\overline{\int_a^b} f = \underline{\int_a^b} f$，$f$ 黎曼可積。</p>
+    <p><strong>（$\Longrightarrow$ 必要性）</strong> 設 $f$ 黎曼可積，積分值為 $I$。任給 $\varepsilon\gt 0$，由上確界與下確界的逼近性質（本冊第 1 課），存在分割 $P_1$ 使 $L(f,P_1)\gt I - \dfrac{\varepsilon}{2}$，且存在分割 $P_2$ 使 $U(f,P_2)\lt I + \dfrac{\varepsilon}{2}$。取共同加細分割 $P = P_1\cup P_2$，由命題 1(1) 得</p>
+    $$I - \frac{\varepsilon}{2} \lt L(f,P_1) \le L(f,P) \le U(f,P) \le U(f,P_2) \lt I + \frac{\varepsilon}{2},$$
+    <p>相減即得 $U(f,P) - L(f,P) \lt \varepsilon$。 $\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1　手算達布上下和與加細分割的效果</span>
+  <p>設 $f(x)=x^2$ 定義在 $[0,2]$ 上。分別計算分割 $P_1=\{0,1,2\}$ 與其加細分割 $P_2=\{0,0.5,1,1.5,2\}$ 的達布下和、上和及兩者之差，驗證命題 1。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>因為 $f(x)=x^2$ 在 $[0,2]$ 上嚴格遞增，在每個子區間 $[x_{i-1},x_i]$ 上，下確界就是左端點值 $x_{i-1}^2$，上確界就是右端點值 $x_i^2$。</p>
+    <p><strong>分割 $P_1=\{0,1,2\}$</strong>（$\Delta x_1=\Delta x_2=1$）：</p>
+    $$L(f,P_1) = 0^2\cdot 1 + 1^2\cdot 1 = 1, \qquad U(f,P_1) = 1^2\cdot 1 + 2^2\cdot 1 = 5,$$
+    <p>上下和差距為 $U(f,P_1)-L(f,P_1) = 5 - 1 = 4$。</p>
+    <p><strong>加細分割 $P_2=\{0, 0.5, 1, 1.5, 2\}$</strong>（每段寬度皆為 $0.5$）：</p>
+    $$L(f,P_2) = 0.5\,(0^2 + 0.5^2 + 1^2 + 1.5^2) = 0.5\,(0 + 0.25 + 1 + 2.25) = 1.75,$$
+    $$U(f,P_2) = 0.5\,(0.5^2 + 1^2 + 1.5^2 + 2^2) = 0.5\,(0.25 + 1 + 2.25 + 4) = 3.75,$$
+    <p>上下和差距縮小為 $U(f,P_2)-L(f,P_2) = 3.75 - 1.75 = 2$。</p>
+    <p>對照可見 $$L(f,P_1)=1 \lt L(f,P_2)=1.75 \lt \frac{8}{3} \lt U(f,P_2)=3.75 \lt U(f,P_1)=5,$$ 完美印證了對單調函數 $x^2$ 將等分數加倍時，夾擠區間寬度直接砍半（精確值 $\frac{8}{3}$ 將於下方例題 2 嚴格推導）！</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2　用達布準則證明 $f(x)=x^2$ 可積並求 $\int_0^b x^2\,dx$</span>
+  <p>設 $b\gt 0$，利用達布準則證明 $f(x)=x^2$ 在 $[0,b]$ 上黎曼可積，並精確求出 $\int_0^b x^2\,dx$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>對任意正整數 $n$，取 $[0,b]$ 的 $n$ 等分分割 $P_n=\left\{0, \dfrac{b}{n}, \dfrac{2b}{n}, \dots, \dfrac{nb}{n}\right\}$，每段寬度 $\Delta x_i = \dfrac{b}{n}$。因 $x^2$ 在 $[0,b]$ 遞增，故在第 $i$ 段 $\left[\dfrac{(i-1)b}{n}, \dfrac{ib}{n}\right]$ 上 $m_i = \dfrac{(i-1)^2 b^2}{n^2}$、$M_i = \dfrac{i^2 b^2}{n^2}$。</p>
+    <p>計算下和與上和（使用平方和公式 $\sum_{k=1}^m k^2 = \dfrac{m(m+1)(2m+1)}{6}$）：</p>
+    $$L(f,P_n) = \sum_{i=1}^n \frac{(i-1)^2 b^2}{n^2}\cdot\frac{b}{n} = \frac{b^3}{n^3}\cdot\frac{(n-1)n(2n-1)}{6} = \frac{b^3}{6}\left(1-\frac{1}{n}\right)\left(2-\frac{1}{n}\right),$$
+    $$U(f,P_n) = \sum_{i=1}^n \frac{i^2 b^2}{n^2}\cdot\frac{b}{n} = \frac{b^3}{n^3}\cdot\frac{n(n+1)(2n+1)}{6} = \frac{b^3}{6}\left(1+\frac{1}{n}\right)\left(2+\frac{1}{n}\right).$$
+    <p>相減得（其實上下和相減直接對消，更省力！）：</p>
+    $$U(f,P_n) - L(f,P_n) = \frac{b}{n}\sum_{i=1}^n \left(\frac{i^2 b^2}{n^2} - \frac{(i-1)^2 b^2}{n^2}\right) = \frac{b}{n}\cdot b^2 = \frac{b^3}{n}.$$
+    <p>任給 $\varepsilon\gt 0$，只需取正整數 $n\gt \dfrac{b^3}{\varepsilon}$，便有 $U(f,P_n)-L(f,P_n)=\dfrac{b^3}{n}\lt\varepsilon$，由定理 1 得證 $f(x)=x^2$ 在 $[0,b]$ 上黎曼可積。又因 $L(f,P_n)\le \int_0^b x^2\,dx \le U(f,P_n)$，讓 $n\to\infty$，由夾擠定理得</p>
+    $$\int_0^b x^2\,dx = \lim_{n\to\infty} L(f,P_n) = \lim_{n\to\infty} U(f,P_n) = \frac{b^3}{3}.$$
+  </div></details>
+</div>
+
+<h3>1.2 哪些函數一定黎曼可積？——Cantor 均勻連續定理的華麗登場</h3>
+<p>例題 2 算一個 $x^2$ 就要用到平方和公式，如果換成 $\sin(e^x)$ 或 $\sqrt{1+x^4}$，根本不可能算出上下和的封閉式！我們需要一條強大的「保證條款」，一眼就確定哪些大類函數必定黎曼可積。現在，我們在<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課〈實數完備性與極限嚴格理論〉</a>辛苦證出來的 <strong>Cantor 均勻連續定理</strong>，終於要展現它的真正威力了！</p>
+
+<div class="box thm">
+  <span class="label">定理 2　閉區間上的連續函數必黎曼可積</span>
+  <p>若 $f:[a,b]\to\mathbb{R}$ 在閉區間 $[a,b]$ 上連續，則 $f$ 在 $[a,b]$ 上必黎曼可積。</p>
+  <details><summary>展開完整證明（Cantor 均勻連續定理）</summary><div>
+    <p>若 $a=b$ 則結論顯然成立，以下設 $a\lt b$。因 $f$ 在閉區間 $[a,b]$ 上連續，由極值定理（EVT）知 $f$ 有界，且由 <strong>Cantor 均勻連續定理</strong>（本冊第 1 課），$f$ 在 $[a,b]$ 上<strong>均勻連續</strong>。</p>
+    <p>任給 $\varepsilon\gt 0$，令 $\varepsilon' = \dfrac{\varepsilon}{2(b-a)}\gt 0$。由均勻連續性，存在一個對全區間統一有效的 $\delta\gt 0$，使得對所有 $x,y\in[a,b]$：</p>
+    $$|x-y|\lt\delta \implies |f(x)-f(y)| \lt \frac{\varepsilon}{2(b-a)}.$$
+    <p>現在任取一個分割 $P=\{x_0,x_1,\dots,x_n\}$，只要其網格寬度 $\|P\|\lt\delta$（例如將 $[a,b]$ 等分成 $n$ 段，取 $n\gt \dfrac{b-a}{\delta}$）。</p>
+    <p>在每一個閉子區間 $I_i=[x_{i-1},x_i]$ 上，$f$ 仍然連續，故由 EVT 必存在 $u_i, v_i\in I_i$ 分別取到最小值與最大值：$f(u_i)=m_i$、$f(v_i)=M_i$。由於 $u_i,v_i$ 同在寬度小於 $\delta$ 的 $I_i$ 內，必有 $|v_i-u_i|\le \Delta x_i \lt \delta$，於是</p>
+    $$M_i - m_i = f(v_i) - f(u_i) \lt \frac{\varepsilon}{2(b-a)}.$$
+    <p>把每個子區間的誤差乘上寬度加總起來：</p>
+    $$U(f,P) - L(f,P) = \sum_{i=1}^n (M_i - m_i)\,\Delta x_i \lt \sum_{i=1}^n \frac{\varepsilon}{2(b-a)}\,\Delta x_i = \frac{\varepsilon}{2(b-a)}\cdot(b-a) = \frac{\varepsilon}{2} \lt \varepsilon.$$
+    <p>由達布可積準則（定理 1），$f$ 在 $[a,b]$ 上必黎曼可積。 $\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼這裡非用「均勻連續」不可，只用「逐點連續」行不行？</span>
+  <p>在證明中，我們希望把<strong>所有</strong>子區間的高度差 $M_i-m_i$ 同時壓到 $\dfrac{\varepsilon}{2(b-a)}$ 以下。如果只有逐點連續，每一點對應的 $\delta_x$ 大小都不同，可能會在某處越縮越趨近 $0$，導致我們找不到一個有限分割 $P$ 能同時滿足每一段！正因為閉區間連續自動保證<strong>均勻連續</strong>，才給了我們一個「全區間通用的統一 $\delta$」，讓有限個小段一舉壓制全部誤差。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3　單調函數必黎曼可積（即使有跳躍不連續點！）</span>
+  <p>證明：若 $f:[a,b]\to\mathbb{R}$ 在 $[a,b]$ 上單調遞增（不要求連續！），則 $f$ 在 $[a,b]$ 上必黎曼可積。並說明為什麼像高斯符號 $f(x)=\lfloor x\rfloor$ 在 $[0,3]$ 上雖有跳躍點仍可積。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>因為 $f$ 單調遞增，對所有 $x\in[a,b]$ 皆有 $f(a)\le f(x)\le f(b)$，故 $f$ 有界。若 $f(b)=f(a)$，則 $f$ 為常數函數，顯然可積；以下設 $f(b)\gt f(a)$。</p>
+    <p>取 $[a,b]$ 的 $n$ 等分分割 $P_n$，每段寬度皆為 $\Delta x_i = \dfrac{b-a}{n}$。因 $f$ 單調遞增，在第 $i$ 段 $[x_{i-1},x_i]$ 上必有 $m_i = f(x_{i-1})$ 與 $M_i = f(x_i)$。計算上下和之差，出現精采的<strong>望遠鏡相消（分項對消）</strong>：</p>
+    $$U(f,P_n) - L(f,P_n) = \frac{b-a}{n}\sum_{i=1}^n \bigl(f(x_i) - f(x_{i-1})\bigr) = \frac{b-a}{n}\bigl(f(b) - f(a)\bigr).$$
+    <p>任給 $\varepsilon\gt 0$，只要取正整數 $n\gt \dfrac{(b-a)(f(b)-f(a))}{\varepsilon}$，即得 $U(f,P_n)-L(f,P_n)\lt\varepsilon$，由達布可積準則得證 $f$ 黎曼可積！（單調遞減函數只需對 $-f$ 套用同理即證。）</p>
+    <p>高斯符號 $f(x)=\lfloor x\rfloor$ 在 $[0,3]$ 上雖然在 $x=1,2,3$ 發生跳躍不連續，但它是單調遞增函數，因此必定黎曼可積，且其積分值就是三個矩形面積之和 $0\cdot 1 + 1\cdot 1 + 2\cdot 1 = 3$。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4　反面教材：不可積的 Dirichlet 函數</span>
+  <p>考慮定義在 $[0,1]$ 上的 <strong>Dirichlet 函數</strong>：</p>
+  $$D(x) = \begin{cases} 1, & x\in\mathbb{Q}, \\ 0, & x\notin\mathbb{Q}. \end{cases}$$
+  <p>證明 $D(x)$ 在 $[0,1]$ 上有界，但<strong>不是</strong>黎曼可積函數。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>顯然 $0\le D(x)\le 1$，故 $D$ 有界。現任取 $[0,1]$ 的任意一個分割 $P=\{x_0,x_1,\dots,x_n\}$。在每一個非退化子區間 $I_i=[x_{i-1},x_i]$（$x_{i-1}\lt x_i$）內，因為有理數與無理數在實數線上都是<strong>稠密</strong>的，每段 $I_i$ 裡面必然同時包含至少一個有理數與至少一個無理數。</p>
+    <p>因此，在每一段上恆有 $m_i = \inf_{I_i} D = 0$ 與 $M_i = \sup_{I_i} D = 1$！於是對<strong>任何</strong>分割 $P$ 都有：</p>
+    $$L(D,P) = \sum_{i=1}^n 0\cdot\Delta x_i = 0, \qquad U(D,P) = \sum_{i=1}^n 1\cdot\Delta x_i = \sum_{i=1}^n \Delta x_i = 1.$$
+    <p>取上確界與下確界得 $\underline{\int_0^1} D(x)\,dx = 0 \ne 1 = \overline{\int_0^1} D(x)\,dx$，故 $D(x)$ 在 $[0,1]$ 上<strong>不可黎曼積分</strong>。</p>
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🔍 視野延伸：不連續點「多到什麼程度」才會不可積？</span>
+  <p>透過例題 3 與例題 4，我們看到：有有限個（甚至可數個）跳躍不連續點的單調函數仍然黎曼可積，而「處處不連續」的 Dirichlet 函數則不可積。高等實分析中的 <strong>Lebesgue 準則</strong>給出了終極充要條件：閉區間 $[a,b]$ 上的有界函數黎曼可積，若且唯若其所有不連續點所成的集合具有「勒貝格測度為零（measure zero）」（直覺上，能用總長度任意小的開區間蓋住；此定理由於需要測度論工具，<strong>本課不證</strong>）。特別地，所有<strong>有限個不連續點</strong>的有界函數（即分段連續函數）皆黎曼可積。</p>
+</div>
+
+<div class="box thm">
+  <span class="label">定理 3　定積分的基本運算性質</span>
+  <p>設 $f,g$ 在 $[a,b]$ 上皆黎曼可積，$c, c_1, c_2\in\mathbb{R}$ 為常數，則：</p>
+  <ol>
+    <li><strong>線性性</strong>：$cf$ 與 $f\pm g$ 皆可積，且 $\int_a^b \bigl(c_1 f(x) + c_2 g(x)\bigr)\,dx = c_1\int_a^b f(x)\,dx + c_2\int_a^b g(x)\,dx$。</li>
+    <li><strong>區間可加性</strong>：對任意 $p\in(a,b)$，$f$ 在 $[a,b]$ 可積若且唯若 $f$ 在 $[a,p]$ 與 $[p,b]$ 皆可積（配合約定 $\int_b^a=-\int_a^b$ 後，只要三段皆可積，對任意次序的 $a,b,p$ 均成立），且
+    $$\int_a^b f(x)\,dx = \int_a^p f(x)\,dx + \int_p^b f(x)\,dx.$$</li>
+    <li><strong>保序性（比較定理）</strong>：若在 $[a,b]$ 上恆有 $f(x)\le g(x)$，則 $\int_a^b f(x)\,dx \le \int_a^b g(x)\,dx$。特別地，若 $m\le f(x)\le M$，則 $m(b-a)\le \int_a^b f(x)\,dx \le M(b-a)$。</li>
+    <li><strong>絕對值不等式</strong>：$|f|$ 亦在 $[a,b]$ 上可積（見課後習題第 9 題證明），且
+    $$\left|\int_a^b f(x)\,dx\right| \le \int_a^b |f(x)|\,dx.$$</li>
+  </ol>
+  <details><summary>第 1～3 項的證明</summary><div>
+    <p><strong>線性性：</strong>在每個子區間上 $\sup(f+g)\le\sup f+\sup g$、$\inf(f+g)\ge\inf f+\inf g$，故 $L(f,P)+L(g,P)\le L(f+g,P)\le U(f+g,P)\le U(f,P)+U(g,P)$。由定理 1 取分割使 $f$、$g$ 的上下和之差都小於 $\varepsilon/2$（取共同加細），即知 $f+g$ 可積，且其積分與 $\int f+\int g$ 相差小於 $\varepsilon$。常數倍：$c\ge 0$ 時上下和都乘 $c$；$c\lt 0$ 時 $L(cf,P)=cU(f,P)$、$U(cf,P)=cL(f,P)$。</p>
+    <p><strong>區間可加性：</strong>只需考慮含分點 $p$ 的分割（加入 $p$ 是加細）。這樣的 $P$ 恰為 $[a,p]$ 的分割 $P_1$ 與 $[p,b]$ 的分割 $P_2$ 合併而成，且 $U(f,P)-L(f,P)$ 等於兩段各自的上下和之差相加；兩段之差皆非負，故整段可任意小若且唯若兩段都可任意小，積分值也隨之相加。</p>
+    <p><strong>保序性：</strong>$f\le g$ 時每個子區間上 $\inf f\le\inf g$，故 $L(f,P)\le L(g,P)$，取上確界即得。</p>
+  </div></details>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、微積分基本定理（FTC I &amp; II）與積分中值定理</h2>
+
+<h3>2.1 積分中值定理：曲線下面積必等於某個「平均高度」矩形</h3>
+<p>有了黎曼積分的嚴格定義與保序性，我們立刻可以證明連結「積分」與「連續函數某一點取值」的橋梁——<strong>積分中值定理</strong>，它正是證明微積分基本定理的第一塊拼圖！</p>
+
+<div class="box thm">
+  <span class="label">定理 4　積分中值定理（Mean Value Theorem for Integrals）</span>
+  <p>若 $f:[a,b]\to\mathbb{R}$ 在閉區間 $[a,b]$（$a\lt b$）上連續，則至少存在一點 $c\in[a,b]$，使得</p>
+  $$\int_a^b f(x)\,dx = f(c)(b-a), \qquad \text{也就是}\quad f(c) = \frac{1}{b-a}\int_a^b f(x)\,dx.$$
+  <p>右式 $\dfrac{1}{b-a}\int_a^b f(x)\,dx$ 稱為 $f$ 在 $[a,b]$ 上的<strong>平均值（average value）</strong>。</p>
+  <details><summary>展開完整證明（EVT + IVT）</summary><div>
+    <p>因 $f$ 在閉區間 $[a,b]$ 上連續，由本冊第 1 課的<strong>極值定理（EVT）</strong>，$f$ 在 $[a,b]$ 上必取到最小值 $m=f(x_{\min})$ 與最大值 $M=f(x_{\max})$，即對所有 $x\in[a,b]$ 有 $m\le f(x)\le M$。</p>
+    <p>由定理 3 的保序性，兩邊在 $[a,b]$ 上積分得：</p>
+    $$m(b-a) \le \int_a^b f(x)\,dx \le M(b-a).$$
+    <p>兩邊同除以正數 $(b-a)$，得</p>
+    $$f(x_{\min}) = m \le \frac{1}{b-a}\int_a^b f(x)\,dx \le M = f(x_{\max}).$$
+    <p>這表示數值 $\mu = \dfrac{1}{b-a}\int_a^b f(x)\,dx$ 落在 $f(x_{\min})$ 與 $f(x_{\max})$ 之間。再由本冊第 1 課的<strong>介值定理（IVT）</strong>，在 $x_{\min}$ 與 $x_{\max}$ 之間（故必在 $[a,b]$ 內）至少存在一點 $c$，滿足 $f(c)=\mu=\dfrac{1}{b-a}\int_a^b f(x)\,dx$。 $\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5　求函數的平均值並驗證積分中值定理</span>
+  <p>求函數 $f(x)=3x^2-2x+1$ 在閉區間 $[0,2]$ 上的平均值，並找出所有滿足 $f(c)=f_{\text{avg}}$ 的點 $c\in[0,2]$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>先算定積分（用下一小節即將證明的 FTC II 或直接由高三多項式積分知識）：</p>
+    $$\int_0^2 (3x^2-2x+1)\,dx = \Bigl[x^3 - x^2 + x\Bigr]_0^2 = (8 - 4 + 2) - 0 = 6.$$
+    <p>因此 $f$ 在 $[0,2]$ 上的平均值為</p>
+    $$f_{\text{avg}} = \frac{1}{2-0}\int_0^2 (3x^2-2x+1)\,dx = \frac{6}{2} = 3.$$
+    <p>解方程式 $f(c)=3$，即 $3c^2-2c+1=3 \implies 3c^2-2c-2=0$。套用公式解得</p>
+    $$c = \frac{2 \pm \sqrt{4 + 24}}{6} = \frac{1 \pm \sqrt{7}}{3}.$$
+    <p>檢查範圍：$\dfrac{1-\sqrt{7}}{3}\approx -0.549\notin[0,2]$（不合），而 $\dfrac{1+\sqrt{7}}{3}\approx 1.215\in[0,2]$。故唯一滿足條件的點為 $c=\dfrac{1+\sqrt{7}}{3}$。</p>
+  </div></details>
+</div>
+
+<h3>2.2 微積分基本定理第一部分（FTC I）：積分的導數就是原被積函數</h3>
+<p>現在把定積分的「上限」變成變數 $x$，定義一個新的<strong>面積累積函數</strong>：</p>
+$$A(x) = \int_a^x f(t)\,dt.$$
+<p>當右邊界從 $x$ 微微向右移動一小段 $h$ 來到 $x+h$ 時，累積面積增加了薄薄一條窄帶 $A(x+h)-A(x)=\int_x^{x+h} f(t)\,dt$。這條窄帶的寬度是 $h$，高度幾乎就是 $f(x)$，所以「面積增加量除以寬度 $h$」理應趨近於高度 $f(x)$！下圖清楚呈現了這個幾何直覺，而我們將用剛剛證出的積分中值定理，把這個直覺化為滴水不漏的嚴格證明。</p>
+
+<figure>
+  <svg viewBox="0 0 560 300" width="560" height="300" style="height:auto;" role="img" aria-label="微積分基本定理第一部分面積增量幾何示意圖">
+    <defs>
+      <marker id="arr-f1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+      </marker>
+    </defs>
+    <!-- Accumulated area A(x) -->
+    <path d="M 112.5,250.0 L 112.5,125.4 L 117.8,122.7 L 123.0,120.1 L 128.2,117.5 L 133.5,115.0 L 138.8,112.6 L 144.0,110.2 L 149.2,107.9 L 154.5,105.6 L 159.8,103.5 L 165.0,101.5 L 170.2,99.5 L 175.5,97.6 L 180.8,95.9 L 186.0,94.3 L 191.2,92.7 L 196.5,91.3 L 201.8,90.0 L 207.0,88.9 L 212.3,87.8 L 217.5,86.9 L 222.8,86.1 L 228.0,85.5 L 233.2,84.9 L 238.5,84.5 L 243.8,84.3 L 249.0,84.1 L 254.2,84.1 L 259.5,84.2 L 264.8,84.4 L 270.0,84.8 L 275.2,85.3 L 280.5,85.8 L 285.8,86.5 L 291.0,87.3 L 296.2,88.2 L 301.5,89.2 L 306.8,90.3 L 312.0,91.5 L 317.2,92.7 L 322.5,94.1 L 327.8,95.5 L 333.0,96.9 L 333.0,250.0 Z" fill="#e0f2fe" stroke="none"/>
+    <!-- Increment strip A(x+h)-A(x) -->
+    <path d="M 333.0,250.0 L 333.0,96.9 L 338.2,98.5 L 343.5,100.0 L 348.8,101.6 L 354.0,103.3 L 359.2,105.0 L 364.5,106.7 L 369.8,108.4 L 375.0,110.1 L 380.2,111.8 L 385.5,113.5 L 390.8,115.2 L 396.0,116.9 L 396.0,250.0 Z" fill="#fef08a" stroke="none"/>
+    <!-- Bounding rectangles for strip: M_h and m_h -->
+    <rect x="333.0" y="96.9" width="63.0" height="153.1" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <line x1="333.0" y1="116.9" x2="396.0" y2="116.9" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <!-- Vertical boundary lines -->
+    <line x1="112.5" y1="125.4" x2="112.5" y2="250" stroke="#2f5d8a" stroke-width="1.4"/>
+    <line x1="333.0" y1="96.9" x2="333.0" y2="250" stroke="#2f5d8a" stroke-width="1.6"/>
+    <line x1="396.0" y1="116.9" x2="396.0" y2="250" stroke="#b45309" stroke-width="1.4"/>
+    <!-- Axes -->
+    <line x1="42" y1="250" x2="525" y2="250" stroke="#5f6b7a" stroke-width="1.8" marker-end="url(#arr-f1)"/>
+    <line x1="60" y1="270" x2="60" y2="25" stroke="#5f6b7a" stroke-width="1.8" marker-end="url(#arr-f1)"/>
+    <text x="532" y="254" font-size="13" fill="#5f6b7a" font-style="italic">t</text>
+    <text x="56" y="18" font-size="13" fill="#5f6b7a" font-style="italic">y</text>
+    <!-- Curve -->
+    <path d="M 60.0,152.8 L 65.2,150.1 L 70.5,147.4 L 75.8,144.6 L 81.0,141.9 L 86.2,139.1 L 91.5,136.3 L 96.8,133.6 L 102.0,130.8 L 107.2,128.1 L 112.5,125.4 L 117.8,122.7 L 123.0,120.1 L 128.2,117.5 L 133.5,115.0 L 138.8,112.6 L 144.0,110.2 L 149.2,107.9 L 154.5,105.6 L 159.8,103.5 L 165.0,101.5 L 170.2,99.5 L 175.5,97.6 L 180.8,95.9 L 186.0,94.3 L 191.2,92.7 L 196.5,91.3 L 201.8,90.0 L 207.0,88.9 L 212.3,87.8 L 217.5,86.9 L 222.8,86.1 L 228.0,85.5 L 233.2,84.9 L 238.5,84.5 L 243.8,84.3 L 249.0,84.1 L 254.2,84.1 L 259.5,84.2 L 264.8,84.4 L 270.0,84.8 L 275.2,85.3 L 280.5,85.8 L 285.8,86.5 L 291.0,87.3 L 296.2,88.2 L 301.5,89.2 L 306.8,90.3 L 312.0,91.5 L 317.2,92.7 L 322.5,94.1 L 327.8,95.5 L 333.0,96.9 L 338.3,98.5 L 343.5,100.0 L 348.8,101.6 L 354.0,103.3 L 359.2,105.0 L 364.5,106.7 L 369.8,108.4 L 375.0,110.1 L 380.2,111.8 L 385.5,113.5 L 390.8,115.2 L 396.0,116.9 L 401.2,118.5 L 406.5,120.1 L 411.8,121.7 L 417.0,123.2 L 422.2,124.6 L 427.5,126.0 L 432.8,127.3 L 438.0,128.5 L 443.3,129.7 L 448.5,130.7 L 453.8,131.7 L 459.0,132.6 L 464.2,133.3 L 469.5,134.0 L 474.8,134.5 L 480.0,135.0 L 485.2,135.3 L 490.5,135.5 L 495.8,135.6 L 501.0,135.5" fill="none" stroke="#1e3a8a" stroke-width="2.6"/>
+    <!-- Labels -->
+    <text x="112.5" y="269" text-anchor="middle" font-size="13" fill="#1f2933" font-weight="700">a</text>
+    <text x="333.0" y="269" text-anchor="middle" font-size="13" fill="#1f2933" font-weight="700">x</text>
+    <text x="396.0" y="269" text-anchor="middle" font-size="13" fill="#b45309" font-weight="700">x+h</text>
+    <text x="220" y="182" text-anchor="middle" font-size="14" fill="#1e3a8a" font-weight="700">A(x)</text>
+    <text x="364" y="190" text-anchor="middle" font-size="12" fill="#92400e" font-weight="700">ΔA</text>
+    <text x="406" y="92" font-size="12" fill="#dc2626">高 M<tspan dy="3" font-size="9">h</tspan></text>
+    <text x="406" y="113" font-size="12" fill="#15803d">高 m<tspan dy="3" font-size="9">h</tspan></text>
+    <text x="462" y="156" font-size="13" fill="#1e3a8a" font-weight="700">y = f(t)</text>
+    <text x="364" y="288" text-anchor="middle" font-size="12" fill="#5f6b7a">寬度 h → 0 時，ΔA / h → f(x)</text>
+  </svg>
+  <figcaption>圖 2：FTC I 的幾何精髓。面積增量 $\Delta A = A(x+h)-A(x)$ 恆被夾在 $m_h\cdot h$ 與 $M_h\cdot h$ 之間（$m_h,M_h$ 為 $f$ 在 $[x,x+h]$ 上的最小與最大值），除以 $h$ 後當 $h\to 0$ 夾擠到 $f(x)$。</figcaption>
+</figure>
+
+<div class="box thm">
+  <span class="label">定理 5　微積分基本定理第一部分（FTC I）</span>
+  <p>設 $f:[a,b]\to\mathbb{R}$ 在 $[a,b]$ 上連續，定義面積函數</p>
+  $$F(x) = \int_a^x f(t)\,dt, \qquad x\in[a,b] \quad (\text{即圖 2 中的面積函數 } A(x)).$$
+  <p>則 $F$ 在 $[a,b]$ 上連續、在 $(a,b)$ 內可微（在端點具有單側導數），且對所有 $x\in[a,b]$ 皆有</p>
+  $$F'(x) = \frac{d}{dx}\int_a^x f(t)\,dt = f(x).$$
+  <p>換句話說，<strong>每一個閉區間上的連續函數，都必定存在反導函數！</strong></p>
+  <details><summary>展開完整證明</summary><div>
+    <p>固定 $x\in(a,b)$，取足夠小的 $h\ne 0$ 使 $x+h\in[a,b]$。由定積分的區間可加性（定理 3），差商為</p>
+    $$\frac{F(x+h)-F(x)}{h} = \frac{1}{h}\left(\int_a^{x+h} f(t)\,dt - \int_a^x f(t)\,dt\right) = \frac{1}{h}\int_x^{x+h} f(t)\,dt.$$
+    <p>在以 $x$ 與 $x+h$ 為端點的閉區間上，$f$ 連續，故由<strong>積分中值定理（定理 4）</strong>，必存在一點 $c_h$ 介於 $x$ 與 $x+h$ 之間，使得</p>
+    $$\frac{1}{h}\int_x^{x+h} f(t)\,dt = f(c_h).$$
+    <p>（無論 $h\gt 0$ 或 $h\lt 0$，因為 $\int_x^{x+h} = -\int_{x+h}^x$，負號與分母 $h$ 的負號抵銷，上式同樣成立！）</p>
+    <p>當 $h\to 0$ 時，因 $c_h$ 被夾在 $x$ 與 $x+h$ 之間，由夾擠定理知 $c_h\to x$。再由 $f$ 在 $x$ 點的連續性，立即得到</p>
+    $$F'(x) = \lim_{h\to 0}\frac{F(x+h)-F(x)}{h} = \lim_{h\to 0} f(c_h) = f(x).$$
+    <p>若 $x=a$ 或 $x=b$，僅取單側極限 $h\to 0^+$ 或 $h\to 0^-$，同理即得 $F'(a^+)=f(a)$ 與 $F'(b^-)=f(b)$；由此 $F$ 在整個 $[a,b]$ 上連續（可微必連續）。 $\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 FTC I 進階變形：變上下限與連鎖律</span>
+  <p>當積分的上下限不再是單純的常數 $a$ 與變數 $x$，而是兩個可微函數 $g(x)$ 與 $h(x)$（且 $f$ 在包含 $g(x),h(x)$ 與某常數 $c$ 的區間上連續）時，只要先在中間插入 $c$ 拆成兩段：</p>
+  $$\int_{g(x)}^{h(x)} f(t)\,dt = \int_c^{h(x)} f(t)\,dt - \int_c^{g(x)} f(t)\,dt,$$
+  <p>再對兩項分別套用 FTC I 與<strong>連鎖律</strong>，立刻得到實戰必背公式（Leibniz 規則特例）：</p>
+  $$\frac{d}{dx}\int_{g(x)}^{h(x)} f(t)\,dt = f\bigl(h(x)\bigr)\cdot h'(x) - f\bigl(g(x)\bigr)\cdot g'(x).$$
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6　FTC I 基本與變上下限微分</span>
+  <p>求下列各函數的導數：</p>
+  <ol>
+    <li>(a) $\displaystyle\frac{d}{dx}\int_2^x \sqrt{t^3+1}\,dt$（$x\gt -1$）</li>
+    <li>(b) $\displaystyle\frac{d}{dx}\int_x^5 \cos(t^2)\,dt$</li>
+    <li>(c) $\displaystyle\frac{d}{dx}\int_{x^2}^{x^3} \frac{\ln t}{t+1}\,dt$（$x\gt 0$）</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(a)</strong> 被積函數 $\sqrt{t^3+1}$ 在 $t\gt -1$ 上連續，直接套用 FTC I，把變數 $t$ 換成上限 $x$ 即可：</p>
+    $$\frac{d}{dx}\int_2^x \sqrt{t^3+1}\,dt = \sqrt{x^3+1}.$$
+    <p><strong>(b)</strong> 變數 $x$ 在下限！先交換上下限補一個負號，再套 FTC I：</p>
+    $$\frac{d}{dx}\int_x^5 \cos(t^2)\,dt = \frac{d}{dx}\left(-\int_5^x \cos(t^2)\,dt\right) = -\cos(x^2).$$
+    <p><strong>(c)</strong> 上下限皆為 $x$ 的函數，直接套用變上下限公式（注意 $x\gt 0$ 保證 $x^2,x^3\gt 0$ 落在 $\ln t$ 定義域內）：</p>
+    $$\frac{d}{dx}\int_{x^2}^{x^3} \frac{\ln t}{t+1}\,dt = \frac{\ln(x^3)}{x^3+1}\cdot(3x^2) - \frac{\ln(x^2)}{x^2+1}\cdot(2x) = \frac{9x^2\ln x}{x^3+1} - \frac{4x\ln x}{x^2+1}.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7　FTC I 的兩大經典應用：極限與極值</span>
+  <ol>
+    <li>(a) 求極限 $\displaystyle\lim_{x\to 0}\frac{\int_0^x \sin(t^2)\,dt}{x^3}$。</li>
+    <li>(b) 設 $F(x)=\displaystyle\int_0^x \frac{t^2-4}{t^2+1}\,dt$，求 $F(x)$ 的遞增區間、遞減區間與所有局部極值位置。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(a)</strong> 當 $x\to 0$ 時，分子 $\int_0^x \sin(t^2)\,dt \to 0$，分母 $x^3\to 0$，屬於 $\dfrac{0}{0}$ 不定型！由羅必達法則（本冊第 2 課）搭配 FTC I 對分子微分：</p>
+    $$\lim_{x\to 0}\frac{\int_0^x \sin(t^2)\,dt}{x^3} \stackrel{\text{L'H}}{=} \lim_{x\to 0}\frac{\sin(x^2)}{3x^2} = \frac{1}{3}\lim_{u\to 0}\frac{\sin u}{u} = \frac{1}{3}.$$
+    <p>（完全不需要、也不可能先算出 $\int \sin(t^2)\,dt$ 的初等反導函數！）</p>
+    <p><strong>(b)</strong> 由 FTC I 立刻讀出導函數：</p>
+    $$F'(x) = \frac{x^2-4}{x^2+1} = \frac{(x-2)(x+2)}{x^2+1}.$$
+    <p>因為分母 $x^2+1\gt 0$ 恆正，$F'(x)$ 的正負號完全由 $(x-2)(x+2)$ 決定：</p>
+    <ul>
+      <li>在 $(-\infty,-2)$ 與 $(2,\infty)$ 上 $F'(x)\gt 0$，故 $F$ 嚴格遞增；</li>
+      <li>在 $(-2,2)$ 上 $F'(x)\lt 0$，故 $F$ 嚴格遞減。</li>
+    </ul>
+    <p>因此 $F$ 在 $x=-2$ 處有<strong>局部極大值</strong>，在 $x=2$ 處有<strong>局部極小值</strong>。</p>
+  </div></details>
+</div>
+
+<h3>2.3 微積分基本定理第二部分（FTC II）：用 MVT 串接達布上下和</h3>
+<p>有了 FTC I，如果假設 $f$ 連續，用第 2 課「導數相同的函數只差常數」兩行就能推出 FTC II。但事實上，<strong>即使 $f$ 不必處處連續、只要 $f$ 黎曼可積且擁有反導函數 $F$</strong>，FTC II 依然成立！下面這個更強版本的證明，將把<strong>第 2 課的 Lagrange 中值定理（MVT）</strong>與<strong>第一節的達布上下和</strong>漂亮地縫合在一起。</p>
+
+<div class="box thm">
+  <span class="label">定理 6　微積分基本定理第二部分（FTC II，牛頓–萊布尼茲公式）</span>
+  <p>設 $f:[a,b]\to\mathbb{R}$ 在 $[a,b]$ 上黎曼可積。若存在函數 $F:[a,b]\to\mathbb{R}$ 在 $[a,b]$ 上連續、在 $(a,b)$ 上可微，且對所有 $x\in(a,b)$ 滿足 $F'(x)=f(x)$（即 $F$ 為 $f$ 的一個反導函數），則</p>
+  $$\int_a^b f(x)\,dx = F(b) - F(a) \quad \Bigl(\text{常記作 } F(x)\Big|_a^b\Bigr).$$
+  <details><summary>展開完整證明（MVT + 達布上下和）</summary><div>
+    <p>任取 $[a,b]$ 的一個分割 $P=\{x_0,x_1,\dots,x_n\}$。把總差值 $F(b)-F(a)$ 寫成望遠鏡和：</p>
+    $$F(b) - F(a) = \sum_{i=1}^n \bigl(F(x_i) - F(x_{i-1})\bigr).$$
+    <p>在每個子區間 $[x_{i-1},x_i]$ 上，$F$ 連續且在開區間 $(x_{i-1},x_i)$ 內可微，由本冊第 2 課的 <strong>Lagrange 中值定理（MVT）</strong>，必存在一點 $c_i\in(x_{i-1},x_i)$ 使得</p>
+    $$F(x_i) - F(x_{i-1}) = F'(c_i)(x_i - x_{i-1}) = f(c_i)\,\Delta x_i.$$
+    <p>由於 $c_i\in I_i$，必有 $m_i \le f(c_i) \le M_i$，乘以 $\Delta x_i\gt 0$ 後對 $i=1,\dots,n$ 求和，立刻得到</p>
+    $$L(f,P) = \sum_{i=1}^n m_i\,\Delta x_i \le \sum_{i=1}^n f(c_i)\,\Delta x_i = F(b)-F(a) \le \sum_{i=1}^n M_i\,\Delta x_i = U(f,P).$$
+    <p>因為這個不等式對<strong>任意</strong>分割 $P$ 皆成立，對最左邊取 $\sup_P$、對最右邊取 $\inf_P$，得</p>
+    $$\underline{\int_a^b} f(x)\,dx \le F(b)-F(a) \le \overline{\int_a^b} f(x)\,dx.$$
+    <p>最後因 $f$ 黎曼可積，下積分與上積分皆等於 $\int_a^b f(x)\,dx$，夾在中間的 $F(b)-F(a)$ 必然等於 $\int_a^b f(x)\,dx$！ $\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8　FTC II 實戰與「斷點陷阱」警示</span>
+  <p>計算下列定積分（若不能直接套用 FTC II，請說明原因）：</p>
+  <ol>
+    <li>(a) $\displaystyle\int_0^{\pi/2} (2\sin x + e^x)\,dx$</li>
+    <li>(b) $\displaystyle\int_1^e \frac{3x^2+1}{x}\,dx$</li>
+    <li>(c) 有同學計算 $\displaystyle\int_{-1}^1 \frac{1}{x^2}\,dx = \left[-\frac{1}{x}\right]_{-1}^1 = (-1) - (1) = -2$，請問哪裡出錯了？</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(a)</strong> 被積函數在 $[0,\frac{\pi}{2}]$ 上處處連續，反導函數為 $-2\cos x + e^x$：</p>
+    $$\int_0^{\pi/2} (2\sin x + e^x)\,dx = \Bigl[-2\cos x + e^x\Bigr]_0^{\pi/2} = \left(0 + e^{\pi/2}\right) - (-2 + 1) = e^{\pi/2} + 1.$$
+    <p><strong>(b)</strong> 在 $[1,e]$ 上 $x\gt 0$，先拆成兩項再積分：</p>
+    $$\int_1^e \left(3x + \frac{1}{x}\right)dx = \left[\frac{3}{2}x^2 + \ln|x|\right]_1^e = \left(\frac{3}{2}e^2 + 1\right) - \left(\frac{3}{2} + 0\right) = \frac{3e^2-1}{2}.$$
+    <p><strong>(c)</strong> <strong>嚴重錯誤！</strong>被積函數 $\dfrac{1}{x^2}\gt 0$ 恆正，曲線下面積怎麼可能算出負數 $-2$？問題出在 $x=0\in[-1,1]$ 處函數<strong>無定義且無界</strong>，根本不滿足黎曼可積的前提（有界性），更不滿足 FTC II 要求「反導函數 $F(x)=-\frac{1}{x}$ 在整個 $[-1,1]$ 上連續」的條件！這類含有無窮斷點的積分屬於「瑕積分」，絕不能直接套用 FTC II。</p>
+  </div></details>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、變數代換法與分部積分法</h2>
+<p>靠著 FTC II，計算定積分的重頭戲就轉化為「找出被積函數的反導函數（不定積分）」。每條微分法則反過來讀，就誕生一條系統積分技巧：<strong>連鎖律</strong>反過來就是<strong>變數代換法</strong>，<strong>乘法法則</strong>反過來就是<strong>分部積分法</strong>！</p>
+
+<h3>3.1 變數代換法（$u$-Substitution）與對稱性捷徑</h3>
+<p>回顧連鎖律：$\dfrac{d}{dx}F\bigl(g(x)\bigr) = F'\bigl(g(x)\bigr)g'(x)$。兩邊積分並令 $u=g(x)$、$du=g'(x)\,dx$，就得到最強大的基本積分法：</p>
+
+<div class="box thm">
+  <span class="label">定理 7　變數代換法則（不定積分與定積分版本）</span>
+  <ol>
+    <li><strong>不定積分</strong>：若 $u=g(x)$ 可微且 $f$ 在包含 $g$ 值域的區間上連續，則
+    $$\int f\bigl(g(x)\bigr)\,g'(x)\,dx = \int f(u)\,du \quad \bigl(\text{算完務必把 } u \text{ 換回 } g(x)\bigr).$$</li>
+    <li><strong>定積分換界法則</strong>：若 $g'$ 在 $[a,b]$ 上連續且 $f$ 在 $g([a,b])$ 上連續，則
+    $$\int_a^b f\bigl(g(x)\bigr)\,g'(x)\,dx = \int_{g(a)}^{g(b)} f(u)\,du.$$
+    <strong>優點</strong>：直接把上下限從 $x=a,b$ 換算成 $u=g(a),g(b)$，算完直接代入，<strong>不必再換回 $x$</strong>！</li>
+    <li><strong>對稱區間 $[-a,a]$ 的奇偶函數捷徑</strong>：設 $f$ 在 $[-a,a]$ 連續，則
+    $$\int_{-a}^a f(x)\,dx = \begin{cases} 0, & \text{若 } f \text{ 為奇函數}\;\bigl(f(-x)=-f(x)\bigr), \\[6pt] 2\displaystyle\int_0^a f(x)\,dx, & \text{若 } f \text{ 為偶函數}\;\bigl(f(-x)=f(x)\bigr). \end{cases}$$</li>
+  </ol>
+  <details><summary>證明</summary><div>
+    <p>取 $f$ 的一個反導函數 $F$（FTC I 保證存在）。由連鎖律 $\frac{d}{dx}F(g(x))=f(g(x))\,g'(x)$，即得第 1 項；第 2 項由 FTC II，兩邊都等於 $F(g(b))-F(g(a))$。第 3 項把 $\int_{-a}^0 f(x)\,dx$ 用 $x=-t$ 代換成 $\int_0^a f(-t)\,dt$，再依奇偶性與 $\int_0^a f$ 相消或相加。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9　變數代換三連發：反解 $x$、定積分換界與奇偶對稱</span>
+  <p>計算下列各積分：</p>
+  <ol>
+    <li>(a) $\displaystyle\int \frac{x}{\sqrt{2x+3}}\,dx$</li>
+    <li>(b) $\displaystyle\int_0^1 x^2 e^{x^3}\,dx$</li>
+    <li>(c) $\displaystyle\int_{-1}^1 \frac{x^3\cos x + x^2}{1+x^2}\,dx$</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(a)</strong> 根號裡面 $2x+3$ 很礙眼，令 $u=2x+3$，則 $du=2\,dx \implies dx=\dfrac{1}{2}\,du$，而且分子多出來的 $x$ 可以反解成 $x=\dfrac{u-3}{2}$：</p>
+    $$\int \frac{x}{\sqrt{2x+3}}\,dx = \int \frac{\frac{u-3}{2}}{u^{1/2}}\cdot\frac{1}{2}\,du = \frac{1}{4}\int \left(u^{1/2} - 3u^{-1/2}\right)du$$
+    $$= \frac{1}{4}\left(\frac{2}{3}u^{3/2} - 6u^{1/2}\right) + C = \frac{1}{6}(2x+3)^{3/2} - \frac{3}{2}(2x+3)^{1/2} + C.$$
+    <p><strong>(b)</strong> 指數上方的 $x^3$ 微分剛好跑出 $3x^2$！令 $u=x^3$，則 $du=3x^2\,dx \implies x^2\,dx=\dfrac{1}{3}\,du$。同步更換上下限：當 $x=0$ 時 $u=0$；當 $x=1$ 時 $u=1$：</p>
+    $$\int_0^1 x^2 e^{x^3}\,dx = \frac{1}{3}\int_0^1 e^u\,du = \frac{1}{3}\Bigl[e^u\Bigr]_0^1 = \frac{e-1}{3}.$$
+    <p><strong>(c)</strong> 看到對稱區間 $[-1,1]$，先拆開檢查奇偶性！</p>
+    $$\int_{-1}^1 \frac{x^3\cos x + x^2}{1+x^2}\,dx = \int_{-1}^1 \frac{x^3\cos x}{1+x^2}\,dx + \int_{-1}^1 \frac{x^2}{1+x^2}\,dx.$$
+    <p>第一項被積函數 $g(x)=\dfrac{x^3\cos x}{1+x^2}$ 滿足 $g(-x)=-g(x)$（奇函數），故在 $[-1,1]$ 上積分為 $0$！第二項為偶函數，利用 $x^2=(x^2+1)-1$ 化簡：</p>
+    $$2\int_0^1 \frac{x^2}{1+x^2}\,dx = 2\int_0^1 \left(1 - \frac{1}{1+x^2}\right)dx = 2\Bigl[x - \arctan x\Bigr]_0^1 = 2\left(1 - \frac{\pi}{4}\right) = 2 - \frac{\pi}{2}.$$
+  </div></details>
+</div>
+
+<h3>3.2 分部積分法（Integration by Parts）：把難積的換成好微的</h3>
+<p>從乘法法則 $\dfrac{d}{dx}\bigl(u(x)v(x)\bigr) = u'(x)v(x) + u(x)v'(x)$ 出發，兩邊積分並移項，若記微分簡寫 $du=u'(x)\,dx$、$dv=v'(x)\,dx$，便得到<strong>分部積分公式</strong>：</p>
+
+<div class="box thm">
+  <span class="label">定理 8　分部積分公式</span>
+  <p>設 $u(x)$ 與 $v(x)$ 皆具有連續導數，則：</p>
+  $$\int u\,dv = uv - \int v\,du, \qquad \int_a^b u\,dv = uv\Big|_a^b - \int_a^b v\,du.$$
+</div>
+
+<div class="box tip">
+  <span class="label">🧭 怎麼挑誰當 $u$、誰當 $dv$？——LIATE 優先口訣</span>
+  <p>分部積分的精髓是「把 $u$ 微分掉、把 $dv$ 積分起來」，希望新出現的 $\int v\,du$ 比原本更簡單。按以下順序優先選作 <strong>$u$</strong>（越靠前的函數越喜歡被微分掉，因為微分後會大幅簡化）：</p>
+  <ol>
+    <li><strong>L</strong>（Logarithmic，對數函數）：$\ln x,\ \log_a x$ —— 微分後變有理函數 $\frac{1}{x}$！</li>
+    <li><strong>I</strong>（Inverse trig，反三角函數）：$\arctan x,\ \arcsin x$ —— 微分後變代數函數！</li>
+    <li><strong>A</strong>（Algebraic，代數／多項式函數）：$x^n$ —— 微分一次就降一次，遲早變 $0$！</li>
+    <li><strong>T</strong>（Trigonometric，三角函數）：$\sin x,\ \cos x$ —— 微分積分都一樣簡單。</li>
+    <li><strong>E</strong>（Exponential，指數函數）：$e^x,\ a^x$ —— 最容易積分，通常留給 $dv$。</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10　LIATE 策略與「隱形乘 1」技巧</span>
+  <p>計算下列不定積分：(a) $\displaystyle\int x\ln x\,dx$；(b) $\displaystyle\int \arctan x\,dx$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(a)</strong> 對數函數（L）排在代數函數（A）前面，故選 $u=\ln x$、$dv=x\,dx$。求得 $du=\dfrac{1}{x}\,dx$、$v=\dfrac{1}{2}x^2$：</p>
+    $$\int x\ln x\,dx = \frac{1}{2}x^2\ln x - \int \frac{1}{2}x^2\cdot\frac{1}{x}\,dx = \frac{1}{2}x^2\ln x - \frac{1}{2}\int x\,dx = \frac{1}{2}x^2\ln x - \frac{1}{4}x^2 + C.$$
+    <p><strong>(b)</strong> 看起來只有一項 $\arctan x$？別忘了背後藏著一個「隱形乘 $1$」！依 LIATE，反三角（I）當 $u=\arctan x$，$dv=1\,dx$，於是 $du=\dfrac{dx}{1+x^2}$、$v=x$：</p>
+    $$\int \arctan x\,dx = x\arctan x - \int \frac{x}{1+x^2}\,dx.$$
+    <p>對右邊積分令 $w=1+x^2$（$dw=2x\,dx$），立刻算完：</p>
+    $$\int \arctan x\,dx = x\arctan x - \frac{1}{2}\ln(1+x^2) + C.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11　多次分部積分與「表格法（Tabular Method）」</span>
+  <p>計算 $\displaystyle\int x^3 e^{2x}\,dx$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>當積分型如 $\int (\text{多項式})\cdot(e^{kx}\text{ 或 }\sin kx\text{ 或 }\cos kx)\,dx$ 時，重複分部積分很容易漏掉正負號。使用 <strong>D/I 表格法</strong>：左欄放正負交替號、中欄把 $u=x^3$ 一路微分到 $0$、右欄把 $dv=e^{2x}$ 同步一路積分，最後「斜向相乘加總」即一次完工！</p>
+    <table>
+      <tr><th>正負號</th><th>微分欄 $D$（從 $u=x^3$ 開始）</th><th>積分欄 $I$（從 $e^{2x}$ 開始）</th></tr>
+      <tr><td>$+$</td><td>$x^3$</td><td>$e^{2x}$</td></tr>
+      <tr><td>$-$</td><td>$3x^2$</td><td>$\frac{1}{2}e^{2x}$</td></tr>
+      <tr><td>$+$</td><td>$6x$</td><td>$\frac{1}{4}e^{2x}$</td></tr>
+      <tr><td>$-$</td><td>$6$</td><td>$\frac{1}{8}e^{2x}$</td></tr>
+      <tr><td>$+$</td><td>$0$</td><td>$\frac{1}{16}e^{2x}$</td></tr>
+    </table>
+    <p>把每一列的（符號）$\times$（該列 $D$）$\times$（<strong>下一列</strong> $I$）相乘加起來：</p>
+    $$\int x^3 e^{2x}\,dx = x^3\left(\frac{1}{2}e^{2x}\right) - 3x^2\left(\frac{1}{4}e^{2x}\right) + 6x\left(\frac{1}{8}e^{2x}\right) - 6\left(\frac{1}{16}e^{2x}\right) + C$$
+    $$= \frac{e^{2x}}{8}\left(4x^3 - 6x^2 + 6x - 3\right) + C.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12　循環型分部積分（移項大法）</span>
+  <p>計算 $\displaystyle I = \int e^{2x}\cos(3x)\,dx$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>指數函數與三角函數微分幾次都不會歸零，但做<strong>兩次</strong>分部積分後，原本的積分 $I$ 會再次現身！</p>
+    <p><strong>第 1 次</strong>（對 $E\times T$ 循環型，選 $u=e^{2x}$ 或 $u=\cos(3x)$ 皆可，只要兩次選擇保持一致）：令 $u=e^{2x},\ dv=\cos(3x)\,dx \implies du=2e^{2x}\,dx,\ v=\dfrac{1}{3}\sin(3x)$：</p>
+    $$I = \frac{1}{3}e^{2x}\sin(3x) - \frac{2}{3}\int e^{2x}\sin(3x)\,dx.$$
+    <p><strong>第 2 次</strong>（務必保持同一套選擇——繼續讓指數當 $u$，否則會退回原點！）：對 $\int e^{2x}\sin(3x)\,dx$ 令 $$u=e^{2x},\quad dv=\sin(3x)\,dx \implies du=2e^{2x}\,dx,\quad v=-\frac{1}{3}\cos(3x):$$</p>
+    $$I = \frac{1}{3}e^{2x}\sin(3x) - \frac{2}{3}\left(-\frac{1}{3}e^{2x}\cos(3x) + \frac{2}{3}\int e^{2x}\cos(3x)\,dx\right)$$
+    $$= \frac{1}{3}e^{2x}\sin(3x) + \frac{2}{9}e^{2x}\cos(3x) - \frac{4}{9}I.$$
+    <p>把 $-\dfrac{4}{9}I$ 移回等號左邊合併得 $\dfrac{13}{9}I = \dfrac{e^{2x}}{9}\bigl(3\sin(3x)+2\cos(3x)\bigr)$，兩邊同乘 $\dfrac{9}{13}$ 並補上積分常數：</p>
+    $$\int e^{2x}\cos(3x)\,dx = \frac{e^{2x}}{13}\bigl(3\sin(3x) + 2\cos(3x)\bigr) + C.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13　遞迴降階公式（Reduction Formula）與 Wallis 積分</span>
+  <p>對正整數 $n\ge 2$，推導 $I_n = \displaystyle\int \sin^n x\,dx$ 的降階公式，並利用它計算 $\displaystyle\int_0^{\pi/2}\sin^4 x\,dx$ 與 $\displaystyle\int_0^{\pi/2}\sin^5 x\,dx$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>把 $\sin^n x$ 拆成 $\sin^{n-1}x\cdot\sin x$，令 $u=\sin^{n-1}x$、$dv=\sin x\,dx$，得 $du=(n-1)\sin^{n-2}x\cos x\,dx$、$v=-\cos x$：</p>
+    $$I_n = -\sin^{n-1}x\cos x + (n-1)\int \sin^{n-2}x\cos^2 x\,dx.$$
+    <p>用畢氏恆等式把 $\cos^2 x$ 換成 $1-\sin^2 x$：</p>
+    $$I_n = -\sin^{n-1}x\cos x + (n-1)\int \sin^{n-2}x\,dx - (n-1)\int \sin^n x\,dx = -\sin^{n-1}x\cos x + (n-1)I_{n-2} - (n-1)I_n.$$
+    <p>把 $-(n-1)I_n$ 移到左邊得 $nI_n = -\sin^{n-1}x\cos x + (n-1)I_{n-2}$，同除以 $n$ 即得<strong>降階公式</strong>：</p>
+    $$\int \sin^n x\,dx = -\frac{1}{n}\sin^{n-1}x\cos x + \frac{n-1}{n}\int \sin^{n-2}x\,dx.$$
+    <p>若改算定積分 $W_n = \displaystyle\int_0^{\pi/2}\sin^n x\,dx$，由於 $-\frac{1}{n}\sin^{n-1}x\cos x\Big|_0^{\pi/2} = 0 - 0 = 0$，整個邊界項神奇消失，只剩超美的遞迴式 $W_n = \dfrac{n-1}{n}W_{n-2}$！配合起始值 $W_0=\dfrac{\pi}{2}$ 與 $W_1=1$：</p>
+    $$W_4 = \frac{3}{4}\cdot\frac{1}{2}\cdot W_0 = \frac{3}{4}\cdot\frac{1}{2}\cdot\frac{\pi}{2} = \frac{3\pi}{16}, \qquad W_5 = \frac{4}{5}\cdot\frac{2}{3}\cdot W_1 = \frac{8}{15}.$$
+  </div></details>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、三角積分與三角代換</h2>
+
+<h3>4.1 系統破解 $\int \sin^m x\cos^n x\,dx$ 與 $\int \sec^m x\tan^n x\,dx$</h3>
+<p>面對高次三角函數乘積，完全不需要死背幾十條公式，只需要記住一個核心動作：<strong>「留一組當微分尾 $du$，剩下全部用畢氏恆等式轉成 $u$！」</strong></p>
+
+<table>
+  <tr><th>積分型態</th><th>條件特徵</th><th>標準拆法與代換</th><th>使用的三角恆等式</th></tr>
+  <tr><td>$\int \sin^m x\cos^n x\,dx$</td><td>$m$ 為奇數</td><td>剝出一個 $\sin x\,dx$，令 $u=\cos x$</td><td>$\sin^2 x = 1-\cos^2 x$</td></tr>
+  <tr><td>$\int \sin^m x\cos^n x\,dx$</td><td>$n$ 為奇數</td><td>剝出一個 $\cos x\,dx$，令 $u=\sin x$</td><td>$\cos^2 x = 1-\sin^2 x$</td></tr>
+  <tr><td>$\int \sin^m x\cos^n x\,dx$</td><td>$m,n$ 皆偶數</td><td>使用倍角降冪公式反覆降次</td><td>$\sin^2 x=\frac{1-\cos 2x}{2},\ \cos^2 x=\frac{1+\cos 2x}{2}$</td></tr>
+  <tr><td>$\int \sec^m x\tan^n x\,dx$</td><td>$m$ 為偶數（$\ge 2$）</td><td>剝出 $\sec^2 x\,dx$，令 $u=\tan x$</td><td>$\sec^2 x = 1+\tan^2 x$</td></tr>
+  <tr><td>$\int \sec^m x\tan^n x\,dx$</td><td>$n$ 為奇數（$m\ge 1$）</td><td>剝出 $\sec x\tan x\,dx$，令 $u=\sec x$</td><td>$\tan^2 x = \sec^2 x - 1$</td></tr>
+  <tr><td>$\int \sec^m x\tan^n x\,dx$</td><td>$m$ 奇且 $n$ 偶</td><td>先全換成 $\sec$，再用分部積分降階</td><td>$\tan^2 x = \sec^2 x - 1$</td></tr>
+</table>
+
+<div class="box ex">
+  <span class="label">例題 14　$\sin^m x\cos^n x$ 奇次剝離與全偶次降冪</span>
+  <p>計算：(a) $\displaystyle\int \sin^3 x\cos^4 x\,dx$；(b) $\displaystyle\int_0^{\pi/2}\sin^2 x\cos^2 x\,dx$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(a)</strong> $\sin x$ 的次方 $m=3$ 為奇數，剝出一個 $\sin x$ 與 $dx$ 配對，剩下 $\sin^2 x = 1-\cos^2 x$，令 $u=\cos x$（$du=-\sin x\,dx$）：</p>
+    $$\int \sin^3 x\cos^4 x\,dx = \int (1-\cos^2 x)\cos^4 x\cdot\sin x\,dx = -\int (1-u^2)u^4\,du$$
+    $$= \int (u^6 - u^4)\,du = \frac{u^7}{7} - \frac{u^5}{5} + C = \frac{1}{7}\cos^7 x - \frac{1}{5}\cos^5 x + C.$$
+    <p><strong>(b)</strong> 兩者皆偶次！用 $\sin x\cos x = \dfrac{1}{2}\sin(2x)$ 更快：</p>
+    $$\int_0^{\pi/2}\sin^2 x\cos^2 x\,dx = \frac{1}{4}\int_0^{\pi/2}\sin^2(2x)\,dx = \frac{1}{4}\int_0^{\pi/2}\frac{1-\cos(4x)}{2}\,dx$$
+    $$= \frac{1}{8}\left[x - \frac{\sin(4x)}{4}\right]_0^{\pi/2} = \frac{1}{8}\left(\frac{\pi}{2} - 0\right) = \frac{\pi}{16}.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15　$\sec^m x\tan^n x$ 三大戰場（含必學名題 $\int\sec^3 x\,dx$）</span>
+  <p>計算：(a) $\displaystyle\int \sec^4 x\tan^2 x\,dx$；(b) $\displaystyle\int \sec^3 x\tan^3 x\,dx$；(c) $\displaystyle\int \sec^3 x\,dx$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(a)</strong> $\sec x$ 次方 $4$ 為偶數：留一個 $\sec^2 x\,dx$，把另一個 $\sec^2 x$ 換成 $1+\tan^2 x$，令 $u=\tan x$（$du=\sec^2 x\,dx$）：</p>
+    $$\int \sec^4 x\tan^2 x\,dx = \int (1+\tan^2 x)\tan^2 x\cdot\sec^2 x\,dx = \int (u^2+u^4)\,du = \frac{1}{3}\tan^3 x + \frac{1}{5}\tan^5 x + C.$$
+    <p><strong>(b)</strong> $\tan x$ 次方 $3$ 為奇數：剝出 $\sec x\tan x\,dx$，把剩下 $\tan^2 x$ 換成 $\sec^2 x-1$，令 $u=\sec x$（$du=\sec x\tan x\,dx$）：</p>
+    $$\int \sec^3 x\tan^3 x\,dx = \int \sec^2 x(\sec^2 x - 1)\cdot(\sec x\tan x\,dx) = \int (u^4-u^2)\,du = \frac{1}{5}\sec^5 x - \frac{1}{3}\sec^3 x + C.$$
+    <p><strong>(c)</strong> 經典名題 $I=\int \sec^3 x\,dx$（$\sec$ 奇次、$\tan$ 偶次 $0$）：拆成 $u=\sec x$、$dv=\sec^2 x\,dx$（得 $du=\sec x\tan x\,dx$、$v=\tan x$）做分部積分：</p>
+    $$I = \sec x\tan x - \int \sec x\tan^2 x\,dx = \sec x\tan x - \int \sec x(\sec^2 x - 1)\,dx = \sec x\tan x - I + \int \sec x\,dx.$$
+    <p>其中 $\int\sec x\,dx = \ln|\sec x+\tan x|$，把 $-I$ 移到左邊得 $2I = \sec x\tan x + \ln|\sec x + \tan x|$，除以 $2$ 即得重要結果：</p>
+    $$\int \sec^3 x\,dx = \frac{1}{2}\Bigl(\sec x\tan x + \ln|\sec x + \tan x|\Bigr) + C.$$
+  </div></details>
+</div>
+
+<h3>4.2 三大三角代換與直角三角形還原法</h3>
+<p>當被積函數出現 $\sqrt{a^2-x^2}$、$\sqrt{a^2+x^2}$ 或 $\sqrt{x^2-a^2}$（$a\gt 0$）時，我們故意用三角函數去「引爆」畢氏恆等式，讓根號瞬間消失！算完 $\theta$ 的積分後，只要畫出對應的<strong>直角三角形</strong>，就能把任何 $\sin\theta, \cos\theta, \tan\theta, \sec\theta$ 秒速還原回 $x$。</p>
+
+<figure>
+  <svg viewBox="0 0 640 218" width="640" height="218" style="height:auto;" role="img" aria-label="三角代換三大直角三角形對照圖">
+    <!-- Triangle 1: sqrt(a^2 - x^2), x = a sin theta -->
+    <text x="95" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">① √(a² − x²)</text>
+    <text x="95" y="44" text-anchor="middle" font-size="12.5" fill="#5f6b7a">令 x = a sin θ,  θ∈[−π/2, π/2]</text>
+    <polygon points="25,165 155,165 155,70" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="2.2"/>
+    <polyline points="143,165 143,153 155,153" fill="none" stroke="#2f5d8a" stroke-width="1.5"/>
+    <path d="M 52,165 A 27,27 0 0,0 46.8,149.1" fill="none" stroke="#c2410c" stroke-width="1.6"/>
+    <text x="58" y="159" font-size="13" fill="#c2410c" font-style="italic">θ</text>
+    <text x="80" y="108" text-anchor="middle" font-size="13.5" fill="#1f2933" font-weight="700">a</text>
+    <text x="167" y="122" text-anchor="start" font-size="13.5" fill="#1f2933" font-weight="700">x</text>
+    <text x="90" y="186" text-anchor="middle" font-size="13" fill="#1e3a8a" font-weight="700">√(a² − x²)</text>
+    <text x="95" y="206" text-anchor="middle" font-size="11.5" fill="#5f6b7a">√(a²−x²) = a cos θ</text>
+
+    <!-- Triangle 2: sqrt(a^2 + x^2), x = a tan theta -->
+    <text x="300" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">② √(a² + x²)</text>
+    <text x="300" y="44" text-anchor="middle" font-size="12.5" fill="#5f6b7a">令 x = a tan θ,  θ∈(−π/2, π/2)</text>
+    <polygon points="230,165 360,165 360,70" fill="#eef7f4" stroke="#2c7a7b" stroke-width="2.2"/>
+    <polyline points="348,165 348,153 360,153" fill="none" stroke="#2c7a7b" stroke-width="1.5"/>
+    <path d="M 257,165 A 27,27 0 0,0 251.8,149.1" fill="none" stroke="#c2410c" stroke-width="1.6"/>
+    <text x="263" y="159" font-size="13" fill="#c2410c" font-style="italic">θ</text>
+    <text x="274" y="106" text-anchor="middle" font-size="12.5" fill="#2c7a7b" font-weight="700">√(a²+x²)</text>
+    <text x="372" y="122" text-anchor="start" font-size="13.5" fill="#1f2933" font-weight="700">x</text>
+    <text x="295" y="186" text-anchor="middle" font-size="13.5" fill="#1f2933" font-weight="700">a</text>
+    <text x="300" y="206" text-anchor="middle" font-size="11.5" fill="#5f6b7a">√(a²+x²) = a sec θ</text>
+
+    <!-- Triangle 3: sqrt(x^2 - a^2), x = a sec theta -->
+    <text x="515" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">③ √(x² − a²)</text>
+    <text x="515" y="44" text-anchor="middle" font-size="12.5" fill="#5f6b7a">令 x = a sec θ,  θ∈[0,π/2)∪[π,3π/2)</text>
+    <polygon points="435,165 565,165 565,70" fill="#f3eefb" stroke="#6b46c1" stroke-width="2.2"/>
+    <polyline points="553,165 553,153 565,153" fill="none" stroke="#6b46c1" stroke-width="1.5"/>
+    <path d="M 462,165 A 27,27 0 0,0 456.8,149.1" fill="none" stroke="#c2410c" stroke-width="1.6"/>
+    <text x="468" y="159" font-size="13" fill="#c2410c" font-style="italic">θ</text>
+    <text x="490" y="108" text-anchor="middle" font-size="13.5" fill="#1f2933" font-weight="700">x</text>
+    <text x="572" y="122" text-anchor="start" font-size="12.5" fill="#6b46c1" font-weight="700">√(x²−a²)</text>
+    <text x="500" y="186" text-anchor="middle" font-size="13.5" fill="#1f2933" font-weight="700">a</text>
+    <text x="515" y="206" text-anchor="middle" font-size="11.5" fill="#5f6b7a">√(x²−a²) = a tan θ（|x|≥a）</text>
+  </svg>
+  <figcaption>圖 3：三大三角代換的輔助直角三角形。限定 $\theta$ 區間是為了保證開根號後正負號恆正且代換為一對一可逆函數。</figcaption>
+</figure>
+
+<div class="box ex">
+  <span class="label">例題 16　三大三角代換實戰</span>
+  <p>計算下列積分：</p>
+  <ol>
+    <li>(a) $\displaystyle\int \frac{\sqrt{9-x^2}}{x^2}\,dx$</li>
+    <li>(b) $\displaystyle\int \frac{dx}{(x^2+4)^{3/2}}$</li>
+    <li>(c) $\displaystyle\int_2^4 \frac{\sqrt{x^2-4}}{x}\,dx$</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(a)</strong> 出現 $\sqrt{3^2-x^2}$，令 $x=3\sin\theta$（$\theta\in[-\frac{\pi}{2},\frac{\pi}{2}]\setminus\{0\}$，因 $x\ne 0$），則 $dx=3\cos\theta\,d\theta$、$\sqrt{9-x^2}=3\cos\theta$：</p>
+    $$\int \frac{\sqrt{9-x^2}}{x^2}\,dx = \int \frac{3\cos\theta}{9\sin^2\theta}\cdot 3\cos\theta\,d\theta = \int \cot^2\theta\,d\theta = \int (\csc^2\theta - 1)\,d\theta = -\cot\theta - \theta + C.$$
+    <p>對照圖 3 ①（斜邊 $3$、對邊 $x$、鄰邊 $\sqrt{9-x^2}$），讀出 $\cot\theta = \dfrac{\sqrt{9-x^2}}{x}$ 與 $\theta=\arcsin\!\left(\dfrac{x}{3}\right)$：</p>
+    $$\int \frac{\sqrt{9-x^2}}{x^2}\,dx = -\frac{\sqrt{9-x^2}}{x} - \arcsin\!\left(\frac{x}{3}\right) + C.$$
+    <p><strong>(b)</strong> 出現 $x^2+2^2$，令 $x=2\tan\theta$（$\theta\in(-\frac{\pi}{2},\frac{\pi}{2})$），則 $dx=2\sec^2\theta\,d\theta$、$(x^2+4)^{3/2}=8\sec^3\theta$：</p>
+    $$\int \frac{dx}{(x^2+4)^{3/2}} = \int \frac{2\sec^2\theta\,d\theta}{8\sec^3\theta} = \frac{1}{4}\int \cos\theta\,d\theta = \frac{1}{4}\sin\theta + C.$$
+    <p>由圖 3 ②（對邊 $x$、鄰邊 $2$、斜邊 $\sqrt{x^2+4}$），讀出 $\sin\theta = \dfrac{x}{\sqrt{x^2+4}}$，故答案為 $\dfrac{x}{4\sqrt{x^2+4}} + C$。</p>
+    <p><strong>(c)</strong> 出現 $\sqrt{x^2-2^2}$ 且為定積分！令 $x=2\sec\theta$（$dx=2\sec\theta\tan\theta\,d\theta$，$\sqrt{x^2-4}=2\tan\theta$）。換上下限：$x=2\implies\sec\theta=1\implies\theta=0$；$x=4\implies\sec\theta=2\implies\theta=\dfrac{\pi}{3}$：</p>
+    $$\int_2^4 \frac{\sqrt{x^2-4}}{x}\,dx = \int_0^{\pi/3} \frac{2\tan\theta}{2\sec\theta}\cdot 2\sec\theta\tan\theta\,d\theta = 2\int_0^{\pi/3} \tan^2\theta\,d\theta$$
+    $$= 2\int_0^{\pi/3}(\sec^2\theta - 1)\,d\theta = 2\Bigl[\tan\theta - \theta\Bigr]_0^{\pi/3} = 2\left(\sqrt{3} - \frac{\pi}{3}\right) = 2\sqrt{3} - \frac{2\pi}{3}.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 17　先配方法、再三角代換</span>
+  <p>計算：(a) $\displaystyle\int \frac{dx}{\sqrt{x^2+4x+13}}$；(b) $\displaystyle\int \frac{x}{\sqrt{5+4x-x^2}}\,dx$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(a)</strong> 根號內先配方：$x^2+4x+13 = (x+2)^2 + 3^2$。令 $x+2 = 3\tan\theta$（取 $\theta\in(-\frac{\pi}{2},\frac{\pi}{2})$ 使 $\sec\theta\gt 0$，故 $dx=3\sec^2\theta\,d\theta$、根號 $=3\sec\theta$）：</p>
+    $$\int \frac{dx}{\sqrt{(x+2)^2+9}} = \int \frac{3\sec^2\theta\,d\theta}{3\sec\theta} = \int \sec\theta\,d\theta = \ln|\sec\theta + \tan\theta| + C_1.$$
+    <p>還原：$\tan\theta = \dfrac{x+2}{3}$、$\sec\theta = \dfrac{\sqrt{x^2+4x+13}}{3}$，因 $\sqrt{x^2+4x+13} = \sqrt{(x+2)^2+9} \gt |x+2|$，括號內恆為正可去掉絕對值，再把分母 $-\ln 3$ 吸收進常數 $C=C_1-\ln 3$，得</p>
+    $$\int \frac{dx}{\sqrt{x^2+4x+13}} = \ln\!\left(x+2+\sqrt{x^2+4x+13}\right) + C.$$
+    <p><strong>(b)</strong> 根號內配方：$5+4x-x^2 = 9 - (x-2)^2$。先令 $u=x-2$（$x=u+2,\ du=dx$），把分子拆成兩項——第一項直接用 $w=9-u^2$ 代換，第二項直接套 $\arcsin$ 公式，比硬做三角代換更俐落！</p>
+    $$\int \frac{u+2}{\sqrt{9-u^2}}\,du = \int \frac{u}{\sqrt{9-u^2}}\,du + 2\int \frac{du}{\sqrt{3^2-u^2}} = -\sqrt{9-u^2} + 2\arcsin\!\left(\frac{u}{3}\right) + C$$
+    $$= -\sqrt{5+4x-x^2} + 2\arcsin\!\left(\frac{x-2}{3}\right) + C.$$
+  </div></details>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、有理函數部分分式與萬能代換</h2>
+
+<h3>5.1 有理函數積分的標準三部曲</h3>
+<p>任何形如 $\dfrac{P(x)}{Q(x)}$（$P,Q$ 為實係數多項式）的<strong>有理函數</strong>，原則上<strong>完全</strong>都能用初等函數積出來！只要按部就班走完下面三步：</p>
+<ol>
+  <li><strong>第一步（必做檢查！）：長除法降次</strong>——若分子次數 $\deg P \ge \deg Q$，必須先做多項式長除法寫成 $\dfrac{P(x)}{Q(x)} = S(x) + \dfrac{R(x)}{Q(x)}$，使餘式變成<strong>真分式</strong>（$\deg R \lt \deg Q$）。</li>
+  <li><strong>第二步：將分母 $Q(x)$ 在實數範圍內完全因式分解</strong>——根據代數基本定理（<strong>先借用、本課不證</strong>），任何實係數多項式都必可唯一分解為若干<strong>一次因式</strong> $(ax+b)^k$ 與<strong>判別式小於 $0$ 的不可約二次因式</strong> $(cx^2+dx+e)^m$ 之乘積。</li>
+  <li><strong>第三步：拆成部分分式並逐項積分</strong>——對照下表設定待定係數，解聯立方程式或代入根求出係數後，每一小項最終只會化成對數 $\ln$、冪次或 $\arctan$！</li>
+</ol>
+
+<table>
+  <tr><th>分母因式型態</th><th>部分分式展開形式</th><th>積分結果核心函數</th></tr>
+  <tr><td>① 相異一次因式 $(x-r)$</td><td>$\dfrac{A}{x-r}$</td><td>$A\ln|x-r|$</td></tr>
+  <tr><td>② 重複一次因式 $(x-r)^k$</td><td>$\dfrac{A_1}{x-r} + \dfrac{A_2}{(x-r)^2} + \cdots + \dfrac{A_k}{(x-r)^k}$</td><td>$\ln|x-r|$ 與負冪次</td></tr>
+  <tr><td>③ 不可約二次因式 $(ax^2+bx+c)$</td><td>$\dfrac{Bx+C}{ax^2+bx+c}$</td><td>拆成分母導數（$\ln$）＋常數（配方變 $\arctan$）</td></tr>
+  <tr><td>④ 重複不可約二次因式 $(ax^2+bx+c)^m$</td><td>$\displaystyle\sum_{j=1}^m \frac{B_j x + C_j}{(ax^2+bx+c)^j}$</td><td>拆成導數項（代換）＋常數項（三角代換）</td></tr>
+</table>
+
+<div class="box ex">
+  <span class="label">例題 18　長除法降次＋相異一次因式</span>
+  <p>計算 $\displaystyle\int \frac{x^3+2}{x^2-x-2}\,dx$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>第一步：長除法降次</strong>（分子 $3$ 次 $\ge$ 分母 $2$ 次，絕不能直接設部分分式！）：</p>
+    $$x^3+2 = (x+1)(x^2-x-2) + (3x+4) \implies \frac{x^3+2}{x^2-x-2} = x+1 + \frac{3x+4}{(x-2)(x+1)}.$$
+    <p><strong>第二步：部分分式分解</strong>，設 $\dfrac{3x+4}{(x-2)(x+1)} = \dfrac{A}{x-2} + \dfrac{B}{x+1}$。通分比對分子得 $3x+4 = A(x+1)+B(x-2)$：</p>
+    <ul>
+      <li>代入 $x=2$：$10 = 3A \implies A = \dfrac{10}{3}$；</li>
+      <li>代入 $x=-1$：$1 = -3B \implies B = -\dfrac{1}{3}$。</li>
+    </ul>
+    <p><strong>第三步：逐項積分</strong>：</p>
+    $$\int \left(x + 1 + \frac{10}{3(x-2)} - \frac{1}{3(x+1)}\right)dx = \frac{1}{2}x^2 + x + \frac{10}{3}\ln|x-2| - \frac{1}{3}\ln|x+1| + C.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 19　重複一次因式（代入法＋比較係數法聯手）</span>
+  <p>計算 $\displaystyle\int \frac{3x^2+4x+5}{(x+1)(x-1)^2}\,dx$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>真分式，分母含 $2$ 重根 $(x-1)^2$，故必須從 $1$ 次列到 $2$ 次：</p>
+    $$\frac{3x^2+4x+5}{(x+1)(x-1)^2} = \frac{A}{x+1} + \frac{B}{x-1} + \frac{C}{(x-1)^2}.$$
+    <p>兩邊同乘 $(x+1)(x-1)^2$ 得恆等式：</p>
+    $$3x^2+4x+5 = A(x-1)^2 + B(x+1)(x-1) + C(x+1).$$
+    <ul>
+      <li>代入 $x=-1$：$3-4+5 = 4A \implies 4=4A \implies A=1$；</li>
+      <li>代入 $x=1$：$3+4+5 = 2C \implies 12=2C \implies C=6$；</li>
+      <li>比對最高次 $x^2$ 係數：$3 = A + B = 1 + B \implies B=2$（一秒免解繁瑣聯立方程式！）。</li>
+    </ul>
+    <p>逐項積分：</p>
+    $$\int \left(\frac{1}{x+1} + \frac{2}{x-1} + \frac{6}{(x-1)^2}\right)dx = \ln|x+1| + 2\ln|x-1| - \frac{6}{x-1} + C.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 20　不可約二次因式與重複不可約二次因式</span>
+  <p>計算：(a) $\displaystyle\int \frac{2x^2-x+4}{x(x^2+4)}\,dx$；(b) $\displaystyle\int \frac{x^3+2x+1}{(x^2+1)^2}\,dx$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(a)</strong> 設 $\dfrac{2x^2-x+4}{x(x^2+4)} = \dfrac{A}{x} + \dfrac{Bx+C}{x^2+4}$。通分得 $2x^2-x+4 = A(x^2+4) + (Bx+C)x = (A+B)x^2 + Cx + 4A$。</p>
+    <p>比較同次項係數：$4A=4\implies A=1$；$C=-1$；$A+B=2\implies B=1$。於是</p>
+    $$\int \left(\frac{1}{x} + \frac{x-1}{x^2+4}\right)dx = \int \frac{1}{x}\,dx + \frac{1}{2}\int \frac{2x}{x^2+4}\,dx - \int \frac{1}{x^2+2^2}\,dx$$
+    $$= \ln|x| + \frac{1}{2}\ln(x^2+4) - \frac{1}{2}\arctan\!\left(\frac{x}{2}\right) + C.$$
+    <p><strong>(b)</strong> 設 $\dfrac{x^3+2x+1}{(x^2+1)^2} = \dfrac{Ax+B}{x^2+1} + \dfrac{Cx+D}{(x^2+1)^2}$。通分得</p>
+    $$x^3+2x+1 = (Ax+B)(x^2+1) + (Cx+D) = Ax^3 + Bx^2 + (A+C)x + (B+D).$$
+    <p>直接比對係數得 $A=1,\ B=0,\ C=1,\ D=1$！故原式拆為：</p>
+    $$\int \frac{x}{x^2+1}\,dx + \int \frac{x}{(x^2+1)^2}\,dx + \int \frac{1}{(x^2+1)^2}\,dx.$$
+    <p>前兩項直接令 $u=x^2+1$（$du=2x\,dx$）分別得 $\dfrac{1}{2}\ln(x^2+1)$ 與 $-\dfrac{1}{2(x^2+1)}$。第三項令 $x=\tan\theta$（$dx=\sec^2\theta\,d\theta$）：</p>
+    $$\int \frac{\sec^2\theta\,d\theta}{\sec^4\theta} = \int \cos^2\theta\,d\theta = \int\frac{1+\cos 2\theta}{2}\,d\theta = \frac{\theta}{2} + \frac{\sin\theta\cos\theta}{2} = \frac{1}{2}\arctan x + \frac{x}{2(x^2+1)}.$$
+    <p>三項合併（整理 $-\frac{1}{2(x^2+1)} + \frac{x}{2(x^2+1)} = \frac{x-1}{2(x^2+1)}$）得：</p>
+    $$\int \frac{x^3+2x+1}{(x^2+1)^2}\,dx = \frac{1}{2}\ln(x^2+1) + \frac{1}{2}\arctan x + \frac{x-1}{2(x^2+1)} + C.$$
+  </div></details>
+</div>
+
+<h3>5.2 有理三角函數的終極萬用鑰匙：半角正切代換（Weierstrass 代換，俗稱萬能代換）$t=\tan(x/2)$</h3>
+<p>如果遇到像 $\displaystyle\int \frac{dx}{2+\cos x}$ 或 $\displaystyle\int \frac{dx}{1+\sin x+\cos x}$ 這樣「由 $\sin x$ 與 $\cos x$ 透過加減乘除組成」的有理三角函數，前面所有三角技巧都卡關時，別慌——我們有一把能把<strong>任何有理三角函數一律轉成有理函數</strong>的萬用鑰匙！</p>
+
+<div class="box thm">
+  <span class="label">命題 2　半角正切萬能代換（Weierstrass Substitution）</span>
+  <p>在 $-\pi \lt x \lt \pi$ 上令 $t = \tan\!\left(\dfrac{x}{2}\right)$，則：</p>
+  $$\sin x = \frac{2t}{1+t^2}, \qquad \cos x = \frac{1-t^2}{1+t^2}, \qquad dx = \frac{2}{1+t^2}\,dt.$$
+  <details><summary>展開 3 行推導</summary><div>
+    <p>由 $x = 2\arctan t$ 兩邊微分立刻得 $dx = \dfrac{2}{1+t^2}\,dt$。再由倍角公式與 $\sec^2(x/2)=1+t^2$：</p>
+    $$\sin x = 2\sin\frac{x}{2}\cos\frac{x}{2} = \frac{2\tan(x/2)}{\sec^2(x/2)} = \frac{2t}{1+t^2}, \qquad \cos x = \frac{1-\tan^2(x/2)}{\sec^2(x/2)} = \frac{1-t^2}{1+t^2}. \quad \blacksquare$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 21　萬能代換實戰</span>
+  <p>計算定積分 $\displaystyle\int_0^{\pi/2} \frac{dx}{2+\cos x}$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>令 $t=\tan\!\left(\dfrac{x}{2}\right)$，當 $x=0$ 時 $t=0$；當 $x=\dfrac{\pi}{2}$ 時 $t=\tan\!\left(\dfrac{\pi}{4}\right)=1$。代入 $\cos x=\dfrac{1-t^2}{1+t^2}$ 與 $dx=\dfrac{2\,dt}{1+t^2}$：</p>
+    $$\int_0^{\pi/2}\frac{dx}{2+\cos x} = \int_0^1 \frac{1}{2+\frac{1-t^2}{1+t^2}}\cdot\frac{2\,dt}{1+t^2} = \int_0^1 \frac{2\,dt}{2(1+t^2)+(1-t^2)} = \int_0^1 \frac{2\,dt}{t^2+3}.$$
+    <p>這就是標準的 $\arctan$ 積分（$a=\sqrt{3}$）：</p>
+    $$2\cdot\frac{1}{\sqrt{3}}\left[\arctan\!\left(\frac{t}{\sqrt{3}}\right)\right]_0^1 = \frac{2}{\sqrt{3}}\left(\frac{\pi}{6} - 0\right) = \frac{\pi}{3\sqrt{3}} = \frac{\sqrt{3}\pi}{9}.$$
+  </div></details>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、找不到初等反導函數怎麼辦？——數值積分與誤差界</h2>
+
+<h3>6.1 為什麼需要數值積分？</h3>
+<p>學完前面五大積分技巧，你或許以為「只要夠熟練，所有連續函數都能積出漂亮公式」。然而數學有一個令人震撼的事實：像機率統計最重要的鐘形函數 $e^{-x^2}$、訊號處理核心 $\dfrac{\sin x}{x}$（在 $x=0$ 補定義為 $1$ 後處處連續）、以及 $\sqrt{1+x^4}$（反導函數屬於橢圓積分型），它們全部在閉區間上連續——由<strong>定理 2（連續必可積）</strong>與 <strong>FTC I</strong>，它們的定積分與反導函數都<strong>完全存在</strong>，但卻已被證明<strong>無法用有限個初等函數（多項式、根式、指對數、三角與反三角）寫出來</strong>！</p>
+<p>除此之外，在工程實驗與資料科學中，我們常常連公式都沒有，手上只有感測器每隔 $\Delta x$ 量到的一排數據點 $(x_i, y_i)$。這時候，我們就回到黎曼積分的精神，用幾何圖形逼近曲線下面積，而且做得比「笨笨的左右矩形」聰明得多！</p>
+
+<div class="box def">
+  <span class="label">定義 3　三大數值積分法則（等分 $n$ 段，寬度 $h=\dfrac{b-a}{n}$，節點 $x_i = a+ih$）</span>
+  <ol>
+    <li><strong>中點法（Midpoint Rule, $M_n$）</strong>：每段改取中點 $\bar{x}_i = \dfrac{x_{i-1}+x_i}{2}$ 的高度當矩形高（左多右少自動互相抵銷！）：
+    $$M_n = h\Bigl[f(\bar{x}_1) + f(\bar{x}_2) + \cdots + f(\bar{x}_n)\Bigr].$$</li>
+    <li><strong>梯形法（Trapezoidal Rule, $T_n$）</strong>：每段把左右端點連成直線段，改用梯形面積 $\dfrac{h}{2}\bigl(f(x_{i-1})+f(x_i)\bigr)$ 相加（中間節點各被兩側共用一次，權重為 $1,2,2,\dots,2,1$）：
+    $$T_n = \frac{h}{2}\Bigl[f(x_0) + 2f(x_1) + 2f(x_2) + \cdots + 2f(x_{n-1}) + f(x_n)\Bigr].$$</li>
+    <li><strong>辛普森法（Simpson's Rule, $S_n$，要求 $n$ 必須為偶數！）</strong>：把每<strong>連續兩段</strong>（三個點 $x_{2k-2}, x_{2k-1}, x_{2k}$）用一條<strong>二次拋物線</strong>精準擬合！在寬度 $2h$ 上對該拋物線積分可得 $\dfrac{h}{3}\bigl(f(x_{2k-2}) + 4f(x_{2k-1}) + f(x_{2k})\bigr)$，全部加總後係數呈現著名的 <strong>$1, 4, 2, 4, 2, \dots, 4, 1$</strong> 規律：
+    $$S_n = \frac{h}{3}\Bigl[f(x_0) + 4f(x_1) + 2f(x_2) + 4f(x_3) + \cdots + 2f(x_{n-2}) + 4f(x_{n-1}) + f(x_n)\Bigr].$$</li>
+  </ol>
+</div>
+
+<figure>
+  <svg viewBox="0 0 570 278" width="570" height="278" style="height:auto;" role="img" aria-label="梯形法與 Simpson 拋物線擬合精準度對照圖">
+    <defs>
+      <marker id="arr-s4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+      </marker>
+    </defs>
+    <!-- LEFT PANEL: Trapezoidal Rule -->
+    <text x="148" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">梯形法 T₂（直線連接）</text>
+    <!-- Trapezoid fill -->
+    <polygon points="64.8,235 64.8,138.0 155.0,53.0 245.2,139.1 245.2,235" fill="#fed7aa" fill-opacity="0.62" stroke="#c2410c" stroke-width="1.8" stroke-dasharray="5 3"/>
+    <line x1="155.0" y1="53.0" x2="155.0" y2="235" stroke="#c2410c" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <!-- Left Axes -->
+    <line x1="25" y1="235" x2="270" y2="235" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr-s4)"/>
+    <line x1="35" y1="248" x2="35" y2="38" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr-s4)"/>
+    <!-- True Curve Left -->
+    <path d="M 48.4,166.6 L 52.5,159.3 L 56.6,152.0 L 60.7,144.9 L 64.8,138.0 L 68.9,131.2 L 73.0,124.6 L 77.1,118.2 L 81.2,112.0 L 85.3,106.0 L 89.4,100.3 L 93.5,94.8 L 97.6,89.6 L 101.7,84.8 L 105.8,80.2 L 109.9,75.9 L 114.0,72.0 L 118.1,68.4 L 122.2,65.2 L 126.3,62.4 L 130.4,59.9 L 134.5,57.8 L 138.6,56.0 L 142.7,54.7 L 146.8,53.7 L 150.9,53.2 L 155.0,53.0 L 159.1,53.2 L 163.2,53.9 L 167.3,54.9 L 171.4,56.3 L 175.5,58.1 L 179.6,60.2 L 183.7,62.8 L 187.8,65.7 L 191.9,69.0 L 196.0,72.6 L 200.1,76.6 L 204.2,80.9 L 208.3,85.5 L 212.4,90.5 L 216.5,95.7 L 220.6,101.2 L 224.7,106.9 L 228.8,112.9 L 232.9,119.2 L 237.0,125.6 L 241.1,132.3 L 245.2,139.1 L 249.3,146.1 L 253.4,153.2 L 257.5,160.4 L 261.6,167.8" fill="none" stroke="#1e3a8a" stroke-width="2.4"/>
+    <!-- Left Nodes -->
+    <circle cx="64.8" cy="138.0" r="3.8" fill="#c2410c"/>
+    <circle cx="155.0" cy="53.0" r="3.8" fill="#c2410c"/>
+    <circle cx="245.2" cy="139.1" r="3.8" fill="#c2410c"/>
+    <text x="64.8" y="253" text-anchor="middle" font-size="12" fill="#1f2933">x₀</text>
+    <text x="155.0" y="253" text-anchor="middle" font-size="12" fill="#1f2933">x₁</text>
+    <text x="245.2" y="253" text-anchor="middle" font-size="12" fill="#1f2933">x₂</text>
+    <text x="155" y="271" text-anchor="middle" font-size="11.5" fill="#c2410c">弦線與弧線間留下明顯空隙</text>
+
+    <!-- RIGHT PANEL: Simpson's Rule -->
+    <text x="432" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">Simpson 法 S₂（拋物線擬合）</text>
+    <!-- Simpson Parabola fill -->
+    <path d="M 344.8,235.0 L 344.8,138.0 L 348.9,130.4 L 353.0,123.2 L 357.1,116.3 L 361.2,109.8 L 365.3,103.6 L 369.4,97.8 L 373.5,92.4 L 377.6,87.3 L 381.7,82.5 L 385.8,78.1 L 389.9,74.1 L 394.0,70.4 L 398.1,67.1 L 402.2,64.1 L 406.3,61.5 L 410.4,59.2 L 414.5,57.3 L 418.6,55.7 L 422.7,54.5 L 426.8,53.7 L 430.9,53.2 L 435.0,53.0 L 439.1,53.2 L 443.2,53.8 L 447.3,54.7 L 451.4,55.9 L 455.5,57.5 L 459.6,59.5 L 463.7,61.8 L 467.8,64.5 L 471.9,67.5 L 476.0,70.9 L 480.1,74.7 L 484.2,78.8 L 488.3,83.2 L 492.4,88.0 L 496.5,93.1 L 500.6,98.6 L 504.7,104.5 L 508.8,110.7 L 512.9,117.3 L 517.0,124.2 L 521.1,131.5 L 525.2,139.1 L 525.2,235.0 Z" fill="#bbf7d0" fill-opacity="0.65" stroke="none"/>
+    <line x1="344.8" y1="138.0" x2="344.8" y2="235" stroke="#15803d" stroke-width="1.3" stroke-dasharray="3 3"/>
+    <line x1="435.0" y1="53.0" x2="435.0" y2="235" stroke="#15803d" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <line x1="525.2" y1="139.1" x2="525.2" y2="235" stroke="#15803d" stroke-width="1.3" stroke-dasharray="3 3"/>
+    <!-- Right Axes -->
+    <line x1="305" y1="235" x2="552" y2="235" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr-s4)"/>
+    <line x1="315" y1="248" x2="315" y2="38" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr-s4)"/>
+    <!-- True Curve Right -->
+    <path d="M 328.4,166.6 L 332.5,159.3 L 336.6,152.0 L 340.7,144.9 L 344.8,138.0 L 348.9,131.2 L 353.0,124.6 L 357.1,118.2 L 361.2,112.0 L 365.3,106.0 L 369.4,100.3 L 373.5,94.8 L 377.6,89.6 L 381.7,84.8 L 385.8,80.2 L 389.9,75.9 L 394.0,72.0 L 398.1,68.4 L 402.2,65.2 L 406.3,62.4 L 410.4,59.9 L 414.5,57.8 L 418.6,56.0 L 422.7,54.7 L 426.8,53.7 L 430.9,53.2 L 435.0,53.0 L 439.1,53.2 L 443.2,53.9 L 447.3,54.9 L 451.4,56.3 L 455.5,58.1 L 459.6,60.2 L 463.7,62.8 L 467.8,65.7 L 471.9,69.0 L 476.0,72.6 L 480.1,76.6 L 484.2,80.9 L 488.3,85.5 L 492.4,90.5 L 496.5,95.7 L 500.6,101.2 L 504.7,106.9 L 508.8,112.9 L 512.9,119.2 L 517.0,125.6 L 521.1,132.3 L 525.2,139.1 L 529.3,146.1 L 533.4,153.2 L 537.5,160.4 L 541.6,167.8" fill="none" stroke="#1e3a8a" stroke-width="2.4"/>
+    <!-- Parabola Stroke -->
+    <path d="M 344.8,138.0 L 348.9,130.4 L 353.0,123.2 L 357.1,116.3 L 361.2,109.8 L 365.3,103.6 L 369.4,97.8 L 373.5,92.4 L 377.6,87.3 L 381.7,82.5 L 385.8,78.1 L 389.9,74.1 L 394.0,70.4 L 398.1,67.1 L 402.2,64.1 L 406.3,61.5 L 410.4,59.2 L 414.5,57.3 L 418.6,55.7 L 422.7,54.5 L 426.8,53.7 L 430.9,53.2 L 435.0,53.0 L 439.1,53.2 L 443.2,53.8 L 447.3,54.7 L 451.4,55.9 L 455.5,57.5 L 459.6,59.5 L 463.7,61.8 L 467.8,64.5 L 471.9,67.5 L 476.0,70.9 L 480.1,74.7 L 484.2,78.8 L 488.3,83.2 L 492.4,88.0 L 496.5,93.1 L 500.6,98.6 L 504.7,104.5 L 508.8,110.7 L 512.9,117.3 L 517.0,124.2 L 521.1,131.5 L 525.2,139.1" fill="none" stroke="#15803d" stroke-width="2.2" stroke-dasharray="5 3"/>
+    <!-- Right Nodes -->
+    <circle cx="344.8" cy="138.0" r="3.8" fill="#15803d"/>
+    <circle cx="435.0" cy="53.0" r="3.8" fill="#15803d"/>
+    <circle cx="525.2" cy="139.1" r="3.8" fill="#15803d"/>
+    <text x="344.8" y="253" text-anchor="middle" font-size="12" fill="#1f2933">x₀</text>
+    <text x="435.0" y="253" text-anchor="middle" font-size="12" fill="#1f2933">x₁</text>
+    <text x="525.2" y="253" text-anchor="middle" font-size="12" fill="#1f2933">x₂</text>
+    <text x="435" y="271" text-anchor="middle" font-size="11.5" fill="#15803d">二次拋物線（綠虛線）幾乎緊貼原曲線（藍實線）</text>
+  </svg>
+  <figcaption>圖 4：梯形法 $T_2$ 與 Simpson 法 $S_2$ 對照。相同三個取樣點 $(x_0,y_0),(x_1,y_1),(x_2,y_2)$ 下，Simpson 拋物線與原曲線幾乎重合。</figcaption>
+</figure>
+
+<div class="box thm">
+  <span class="label">定理 9　數值積分的誤差上界公式</span>
+  <p>設 $I = \displaystyle\int_a^b f(x)\,dx$。若 $f\in C^2([a,b])$（即 $f$ 在 $[a,b]$ 上二階導數存在且連續）且對所有 $x\in[a,b]$ 有 $|f''(x)|\le K_2$，則中點法與梯形法的誤差 $E_M=I-M_n$、$E_T=I-T_n$ 滿足：</p>
+  $$|E_M| \le \frac{K_2(b-a)^3}{24n^2}, \qquad |E_T| \le \frac{K_2(b-a)^3}{12n^2}.$$
+  <p>若進一步 $f\in C^4([a,b])$（四階導數在 $[a,b]$ 上存在且連續）、對所有 $x\in[a,b]$ 有 $|f^{(4)}(x)|\le K_4$（且 $n$ 為偶數），則 Simpson 法的誤差 $E_S=I-S_n$ 滿足：</p>
+  $$|E_S| \le \frac{K_4(b-a)^5}{180n^4}.$$
+  <p><em>（註：中點法誤差常數竟比梯形法還小一半！而 Simpson 法甚至對所有三次多項式都完全精確無誤差；上述三條誤差上界公式的完整推導需要泰勒餘項與多項式插值誤差理論，<strong>本課不證，留待數值分析</strong>。）</em></p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 22　三法同場對決：用 $n=4$ 逼近 $\int_1^2 \frac{1}{x}\,dx = \ln 2$</span>
+  <p>取 $n=4$（$h=0.25$），分別用中點法 $M_4$、梯形法 $T_4$ 與 Simpson 法 $S_4$ 計算 $\displaystyle\int_1^2 \frac{1}{x}\,dx$ 的近似值，並與真值 $\ln 2\approx 0.69314718$ 比較誤差。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>節點為 $x_0=1,\ x_1=1.25,\ x_2=1.5,\ x_3=1.75,\ x_4=2$，對應函數值為 $1,\ \dfrac{4}{5},\ \dfrac{2}{3},\ \dfrac{4}{7},\ \dfrac{1}{2}$；四段中點為 $1.125,\ 1.375,\ 1.625,\ 1.875$，對應函數值為 $\dfrac{8}{9},\ \dfrac{8}{11},\ \dfrac{8}{13},\ \dfrac{8}{15}$。</p>
+    <ul>
+      <li><strong>中點法 $M_4$</strong>：
+      $$M_4 = 0.25\left(\frac{8}{9} + \frac{8}{11} + \frac{8}{13} + \frac{8}{15}\right) \approx 0.69121989, \qquad |E_M| \approx 0.00192729.$$</li>
+      <li><strong>梯形法 $T_4$</strong>：
+      $$T_4 = \frac{0.25}{2}\left(1 + 2\cdot\frac{4}{5} + 2\cdot\frac{2}{3} + 2\cdot\frac{4}{7} + \frac{1}{2}\right) \approx 0.69702381, \qquad |E_T| \approx 0.00387663.$$</li>
+      <li><strong>Simpson 法 $S_4$</strong>：
+      $$S_4 = \frac{0.25}{3}\left(1 + 4\cdot\frac{4}{5} + 2\cdot\frac{2}{3} + 4\cdot\frac{4}{7} + \frac{1}{2}\right) \approx 0.69325397, \qquad |E_S| \approx 0.00010679.$$</li>
+    </ul>
+    <p>觀察誤差數字：$|E_M|$ 確實幾乎剛好是 $|E_T|$ 的一半（且一正一負），而 $S_4$ 只切了區區 $4$ 段，誤差就驟降到 $10^{-4}$ 等級，比梯形法精準了 $36$ 倍以上！</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 23　實戰沒有初等反導函數的高斯積分 $\int_0^1 e^{-x^2}\,dx$</span>
+  <p>取 $n=4$（$h=0.25$），用梯形法 $T_4$、中點法 $M_4$ 與 Simpson 法 $S_4$ 估計 $\displaystyle\int_0^1 e^{-x^2}\,dx$，並與高精度參考值 $0.74682413$ 比較。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>先列出各節點與中點的函數值（下表僅顯示至小數點後六位，實際計算以完整精度代入再四捨五入至第八位）：</p>
+    <table>
+      <tr><th>節點 $x_i$</th><td>$0$</td><td>$0.25$</td><td>$0.50$</td><td>$0.75$</td><td>$1.00$</td></tr>
+      <tr><th>$e^{-x_i^2}$</th><td>$1.000000$</td><td>$0.939413$</td><td>$0.778801$</td><td>$0.569783$</td><td>$0.367879$</td></tr>
+    </table>
+    <p>四個中點 $0.125,\ 0.375,\ 0.625,\ 0.875$ 的函數值分別為 $0.984496,\ 0.868815,\ 0.676634,\ 0.465043$。</p>
+    <ul>
+      <li>$M_4 = 0.25\,(0.984496 + 0.868815 + 0.676634 + 0.465043) \approx 0.74874713$（誤差 $0.00192300$）；</li>
+      <li>$$T_4 = \frac{0.25}{2}\bigl(1 + 2(0.939413 + 0.778801 + 0.569783) + 0.367879\bigr) \approx 0.74298410$$（誤差 $0.00384004$）；</li>
+      <li>$$S_4 = \frac{0.25}{3}\bigl(1 + 4(0.939413) + 2(0.778801) + 4(0.569783) + 0.367879\bigr) \approx 0.74685538$$（誤差僅 $0.00003125$！）。</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 24　反推分割數 $n$：保證誤差不超過 $10^{-4}$</span>
+  <p>欲計算 $\displaystyle\int_1^2 \frac{1}{x}\,dx$ 且保證誤差不超過 $10^{-4}$，利用定理 9 的誤差上界，分別求出梯形法與 Simpson 法能<strong>保證</strong>達到此精準度的最小分割數 $n$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>設 $f(x)=x^{-1}$，依序求導得 $f''(x)=\dfrac{2}{x^3}$、$f^{(4)}(x)=\dfrac{24}{x^5}$。在 $[1,2]$ 上兩者皆於 $x=1$ 處取到最大絕對值，故可取 $K_2=2$、$K_4=24$，且 $b-a=1$。</p>
+    <p><strong>梯形法</strong>：要求 $$\frac{K_2(b-a)^3}{12n^2} = \frac{2\cdot 1^3}{12n^2} = \frac{1}{6n^2} \le 10^{-4},$$ 解得</p>
+    $$n^2 \ge \frac{10000}{6} \approx 1666.67 \implies n \ge \sqrt{1666.67} \approx 40.82,$$
+    <p>故由誤差界可知，梯形法取 <strong>$n = 41$</strong> 段就保證達標。</p>
+    <p><strong>Simpson 法</strong>：要求 $$\frac{K_4(b-a)^5}{180n^4} = \frac{24\cdot 1^5}{180n^4} = \frac{2}{15n^4} \le 10^{-4},$$ 解得</p>
+    $$n^4 \ge \frac{20000}{15} \approx 1333.33 \implies n \ge (1333.33)^{1/4} \approx 6.04.$$
+    <p>別忘了 Simpson 法規定 <strong>$n$ 必須為偶數</strong>！大於等於 $6.04$ 的最小偶數是 <strong>$n = 8$</strong>！比較 $n=41$ 與 $n=8$，高階收斂速度 $O(1/n^4)$（誤差隨 $1/n^4$ 比例縮小，即 $n$ 加倍時誤差縮為約 $1/16$）的威力一目了然。</p>
+    <p><em>注意：誤差上界是「最壞情況」的估計，所以 $41$ 與 $8$ 是「用定理 9 能保證」的最小值，不是實際上非用這麼多不可。直接計算可知，本題梯形法取 $n=25$、Simpson 法取 $n=6$ 時，實際誤差就已小於 $10^{-4}$。</em></p>
+  </div></details>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、常見錯誤與迷思</h2>
+
+<div class="box warn">
+  <span class="label">⚠️ 本課必避的 7 大高頻地雷</span>
+  <ol>
+    <li><strong>無視斷點直接套 FTC II</strong>：例如計算 $\int_{-1}^1 \frac{1}{x^2}\,dx$ 時直接把 $-\frac{1}{x}$ 代入上下限算出 $-2$。<strong>自救法</strong>：動手套用 FTC II 之前，先掃描被積函數在閉區間 $[a,b]$ 內有沒有分母為 $0$、對數內 $\le 0$ 或無界斷點！</li>
+    <li><strong>變上下限微分漏乘連鎖律，或漏掉下限負號</strong>：寫成 $\frac{d}{dx}\int_{x^2}^{x^3} f(t)\,dt = f(x^3)-f(x^2)$。<strong>正解</strong>：必須分別乘上上下限的導數，即 $f(x^3)\cdot 3x^2 - f(x^2)\cdot 2x$。</li>
+    <li><strong>定積分變數代換時「一半換 $u$、一半留 $x$」</strong>：把被積函數換成 $u$，卻忘記把上下限從 $x=a,b$ 改成 $u=g(a),g(b)$，最後直接把 $a,b$ 代進 $u$ 裡！<strong>自救法</strong>：養成習慣在積分號旁順手寫上 $u=g(a)$ 與 $u=g(b)$，換界後就永遠不必再換回 $x$。</li>
+    <li><strong>循環型分部積分第二次「換人當 $u$」</strong>：第一次選 $u=e^x,\ dv=\sin x\,dx$，第二次卻改成 $u=\cos x,\ dv=e^x\,dx$，結果整條式子直接抵銷變成 $I=I$！<strong>自救法</strong>：循環型分部積分兩次必須保持同一種角色分配。</li>
+    <li><strong>部分分式漏做長除法，或漏列重根低次項</strong>：遇到 $\frac{x^3+2}{x^2-x-2}$ 直接拆 $\frac{A}{x-2}+\frac{B}{x+1}$，或遇到分母 $(x-1)^2$ 只寫 $\frac{A}{(x-1)^2}$ 漏掉 $\frac{B}{x-1}$。<strong>自救法</strong>：第一步永遠先比「分子次數 vs. 分母次數」；有 $k$ 重根就從 $1$ 次列到 $k$ 次。</li>
+    <li><strong>三角代換開根號忽略絕對值或忘記還原成 $x$</strong>：算不定積分時把答案留在 $\theta$ 就停筆，或是忘了檢查代換區間內的三角函數正負號。<strong>自救法</strong>：不定積分一律畫出直角三角形還原回 $x$；定積分則直接換成 $\theta$ 的上下限最安全。</li>
+    <li><strong>Simpson 法把 $n$ 取成奇數</strong>：誤差界算出 $n\ge 6.04$ 時誤寫最小 $n=7$。<strong>牢記</strong>：Simpson 法是每<strong>兩段</strong>配一條拋物線，因此 $n$ 永遠必須是<strong>偶數</strong>（本例應取 $n=8$）！</li>
+  </ol>
+</div>
+
+<!-- ===================== 八 ===================== -->
+<h2>八、積分技巧決策與題型整理表</h2>
+<p>面對一道完全沒見過的積分題，別靠運氣亂猜！按下面這張「從簡到繁」的診斷流程表依序掃描，能幫你很快鎖定正確策略：</p>
+
+<table>
+  <tr><th>診斷順序</th><th>題目外觀特徵</th><th>對應技巧與關鍵動作</th><th>對照例題</th></tr>
+  <tr><td>1. 基本表＋化簡</td><td>展開、拆項、湊項化簡即可對應基本公式</td><td>直接套用冪次、指對數、三角與反三角反導函數</td><td>例題 8</td></tr>
+  <tr><td>2. 對稱性與變數代換</td><td>出現複合函數 $f(g(x))g'(x)$ 或對稱區間 $[-a,a]$</td><td>先看奇偶性，再令內層 $u=g(x)$；定積分同步換上下限</td><td>例題 9</td></tr>
+  <tr><td>3. 分部積分</td><td>兩類不同函數相乘（如 $x^n e^x,\ x^n\ln x,\ e^{ax}\cos bx$）或單獨 $\ln x,\ \arctan x$</td><td>依 <strong>LIATE</strong> 選 $u$；多項式配指／三角用表格法；指配三角用循環移項</td><td>例題 10–13</td></tr>
+  <tr><td>4. 三角積分</td><td>$\sin^m x\cos^n x$ 或 $\sec^m x\tan^n x$</td><td>奇次剝離留 $du$，全偶次降冪；$\sec^3 x$ 用分部移項</td><td>例題 14–15</td></tr>
+  <tr><td>5. 三角代換（＋配方）</td><td>出現 $\sqrt{a^2-x^2}$、$\sqrt{a^2+x^2}$、$\sqrt{x^2-a^2}$ 或二次根式</td><td>先配方法，再依序代 $a\sin\theta,\ a\tan\theta,\ a\sec\theta$ 並畫直角三角形還原</td><td>例題 16–17</td></tr>
+  <tr><td>6. 部分分式／萬能代換</td><td>有理函數 $\frac{P(x)}{Q(x)}$，或有理三角函數 $\frac{1}{a+b\cos x+c\sin x}$</td><td>有理函數先長除法再分解分母；有理三角令 $t=\tan(x/2)$</td><td>例題 18–21</td></tr>
+  <tr><td>7. 數值積分</td><td>無初等反導函數（如 $e^{-x^2},\ \frac{\sin x}{x}$）或僅有離散數據</td><td>選用中點法 $M_n$、梯形法 $T_n$ 或高精度的 Simpson 法 $S_n$（偶數 $n$）</td><td>例題 22–24</td></tr>
+</table>
+
+<!-- ===================== 九 ===================== -->
+<h2>九、隨堂練習</h2>
+<ol class="practice">
+  <li>設 $f(x)=2x+1$ 定義在 $[0,3]$ 上，取 $n$ 等分分割 $P_n$，求出達布下和 $L(f,P_n)$ 與達布上和 $U(f,P_n)$，並取極限驗證 $\displaystyle\int_0^3 (2x+1)\,dx = 12$。<div class="answer-space"></div></li>
+  <li>設 $F(x) = \displaystyle\int_{2x}^{x^2} \frac{1}{1+t^3}\,dt$（$x\gt 0$），求導函數 $F'(x)$。<div class="answer-space"></div></li>
+  <li>計算定積分：(a) $\displaystyle\int_0^1 \frac{x}{(x^2+1)^2}\,dx$；(b) $\displaystyle\int_{-2}^2 \bigl(x^5\cos x + 3x^2\bigr)\,dx$。<div class="answer-space"></div></li>
+  <li>用分部積分計算 $\displaystyle\int_1^e x^2 \ln x\,dx$。<div class="answer-space"></div></li>
+  <li>計算三角積分 $\displaystyle\int \sin^2 x\cos^3 x\,dx$。<div class="answer-space"></div></li>
+  <li>用三角代換計算 $\displaystyle\int \frac{dx}{x^2\sqrt{x^2+9}}$（$x\gt 0$）。<div class="answer-space"></div></li>
+  <li>用部分分式法計算 $\displaystyle\int \frac{5x}{x^2-x-6}\,dx$。<div class="answer-space"></div></li>
+  <li>對 $\displaystyle\int_0^2 \frac{1}{1+x^2}\,dx$ 取 $n=4$（$h=0.5$），分別計算梯形法 $T_4$ 與 Simpson 法 $S_4$（四捨五入至小數點後五位），並與真值 $\arctan 2\approx 1.10715$ 比較。<div class="answer-space"></div></li>
+</ol>
+
+<details><summary>看隨堂練習完整詳解</summary><div>
+  <ol>
+    <li>每段寬度 $\Delta x = \dfrac{3}{n}$，分點 $x_i=\dfrac{3i}{n}$。因 $f(x)=2x+1$ 遞增，故 $m_i = 2\cdot\frac{3(i-1)}{n}+1$、$M_i = 2\cdot\frac{3i}{n}+1$。
+    $$L(f,P_n) = \frac{3}{n}\sum_{i=1}^n \left(\frac{6(i-1)}{n}+1\right) = \frac{3}{n}\left(\frac{6}{n}\cdot\frac{(n-1)n}{2} + n\right) = 9\left(1-\frac{1}{n}\right) + 3 = 12 - \frac{9}{n},$$
+    $$U(f,P_n) = \frac{3}{n}\sum_{i=1}^n \left(\frac{6i}{n}+1\right) = 9\left(1+\frac{1}{n}\right) + 3 = 12 + \frac{9}{n}.$$
+    當 $n\to\infty$ 時兩者皆趨近 $12$，故 $\int_0^3 (2x+1)\,dx = 12$。</li>
+    <li>套用 FTC I 與連鎖律：
+    $$F'(x) = \frac{1}{1+(x^2)^3}\cdot(2x) - \frac{1}{1+(2x)^3}\cdot 2 = \frac{2x}{1+x^6} - \frac{2}{1+8x^3}.$$</li>
+    <li>(a) 令 $u=x^2+1$（$du=2x\,dx$），換界 $x=0\to u=1$、$x=1\to u=2$：
+    $$\frac{1}{2}\int_1^2 u^{-2}\,du = \frac{1}{2}\left[-\frac{1}{u}\right]_1^2 = \frac{1}{2}\left(-\frac{1}{2}+1\right) = \frac{1}{4}.$$
+    (b) $x^5\cos x$ 為奇函數在 $[-2,2]$ 上積分為 $0$；$3x^2$ 為偶函數：
+    $$2\int_0^2 3x^2\,dx = 2\Bigl[x^3\Bigr]_0^2 = 16.$$</li>
+    <li>依 LIATE 令 $u=\ln x,\ dv=x^2\,dx \implies du=\frac{1}{x}\,dx,\ v=\frac{1}{3}x^3$：
+    $$\int_1^e x^2\ln x\,dx = \left[\frac{1}{3}x^3\ln x\right]_1^e - \frac{1}{3}\int_1^e x^2\,dx = \left(\frac{e^3}{3} - 0\right) - \frac{1}{9}\Bigl[x^3\Bigr]_1^e = \frac{e^3}{3} - \frac{e^3-1}{9} = \frac{2e^3+1}{9}.$$</li>
+    <li>$\cos x$ 為奇次，剝出一個 $\cos x\,dx$ 並令 $u=\sin x$：
+    $$\int \sin^2 x(1-\sin^2 x)\cos x\,dx = \int (u^2 - u^4)\,du = \frac{1}{3}\sin^3 x - \frac{1}{5}\sin^5 x + C.$$</li>
+    <li>令 $x=3\tan\theta$（$\theta\in(0,\frac{\pi}{2})$），則 $dx=3\sec^2\theta\,d\theta$、$\sqrt{x^2+9}=3\sec\theta$：
+    $$\int \frac{3\sec^2\theta\,d\theta}{9\tan^2\theta\cdot 3\sec\theta} = \frac{1}{9}\int \frac{\sec\theta}{\tan^2\theta}\,d\theta = \frac{1}{9}\int \frac{\cos\theta}{\sin^2\theta}\,d\theta = -\frac{1}{9\sin\theta} + C.$$
+    由直角三角形（對邊 $x$、鄰邊 $3$、斜邊 $\sqrt{x^2+9}$）得 $\sin\theta = \dfrac{x}{\sqrt{x^2+9}}$，故答案為 $-\dfrac{\sqrt{x^2+9}}{9x} + C$。</li>
+    <li>分母因式分解 $x^2-x-6=(x-3)(x+2)$。設 $\dfrac{5x}{(x-3)(x+2)} = \dfrac{A}{x-3} + \dfrac{B}{x+2}$，則 $5x=A(x+2)+B(x-3)$。代 $x=3$ 得 $15=5A\implies A=3$；代 $x=-2$ 得 $-10=-5B\implies B=2$。積分得
+    $$3\ln|x-3| + 2\ln|x+2| + C.$$</li>
+    <li>節點 $x_i = 0,\ 0.5,\ 1,\ 1.5,\ 2$，對應函數值為 $$y_i = 1,\quad \frac{4}{5}=0.8,\quad \frac{1}{2}=0.5,\quad \frac{4}{13}\approx 0.307692,\quad \frac{1}{5}=0.2.$$
+    $$T_4 = \frac{0.5}{2}\bigl(1 + 2(0.8 + 0.5 + 0.307692) + 0.2\bigr) \approx 1.10385 \quad (\text{誤差 } 0.00330),$$
+    $$S_4 = \frac{0.5}{3}\bigl(1 + 4(0.8) + 2(0.5) + 4(0.307692) + 0.2\bigr) \approx 1.10513 \quad (\text{誤差 } 0.00202).$$
+    可見 $S_4$ 比 $T_4$ 更貼近真值 $\arctan 2\approx 1.10715$。</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 十 ===================== -->
+<h2>十、課後習題</h2>
+
+<h3>基礎題</h3>
+<ol class="practice">
+  <li>求函數 $f(x)=\sqrt{x}$ 在閉區間 $[0,9]$ 上的平均值，並求出滿足積分中值定理 $f(c)=f_{\text{avg}}$ 的點 $c\in[0,9]$。</li>
+  <li>用分部積分法計算：(a) $\displaystyle\int \arcsin x\,dx$；(b) $\displaystyle\int e^{-x}\sin(2x)\,dx$。</li>
+  <li>計算三角定積分：(a) $\displaystyle\int_0^{\pi/4} \tan^4 x\sec^2 x\,dx$；(b) $\displaystyle\int_0^{\pi} \cos^2 x\,dx$。</li>
+  <li>用部分分式法計算 $\displaystyle\int \frac{3x^2+4x+2}{x(x+1)^2}\,dx$。</li>
+</ol>
+
+<h3>進階題</h3>
+<ol class="practice" start="5">
+  <li>先配方再運用三角代換（或反三角公式），計算 $\displaystyle\int \frac{dx}{\sqrt{8-2x-x^2}}$。</li>
+  <li>計算有理函數積分 $\displaystyle\int \frac{2x^2+3x}{(x-1)(x^2+2x+2)}\,dx$。</li>
+  <li>用萬能代換 $t=\tan(x/2)$ 計算 $\displaystyle\int_0^{\pi/2} \frac{dx}{1+\sin x+\cos x}$。</li>
+  <li>欲用梯形法與 Simpson 法估計 $\displaystyle\int_0^1 e^x\,dx$ 且用定理 9 的誤差上界保證誤差不超過 $10^{-5}$，各需取多大的分割數 $n$（求最小者）？（提示：在 $[0,1]$ 上 $e^x\le e\lt 2.7183$。）</li>
+</ol>
+
+<h3>挑戰題</h3>
+<ol class="practice" start="9">
+  <li><strong>可積函數的絕對值與平方仍可積</strong>：設 $f:[a,b]\to\mathbb{R}$ 黎曼可積且滿足 $|f(x)|\le M$。利用達布準則證明 $|f|$ 與 $f^2$ 亦在 $[a,b]$ 上黎曼可積。（提示：利用 $\bigl||f(x)|-|f(y)|\bigr|\le |f(x)-f(y)|$ 與 $|f(x)^2-f(y)^2|\le 2M|f(x)-f(y)|$ 控制各子區間振幅 $M_i-m_i$。）</li>
+  <li><strong>改變單一點的值不影響可積性與積分值</strong>：設 $f,g:[a,b]\to\mathbb{R}$ 僅在單一點 $c\in[a,b]$ 上取值不同（即 $x\ne c$ 時 $g(x)=f(x)$），且 $f$ 黎曼可積。用達布上下和證明 $g$ 亦黎曼可積，且 $\displaystyle\int_a^b g(x)\,dx = \int_a^b f(x)\,dx$。</li>
+  <li><strong>King's Property（對稱變數代換神技）</strong>：證明對閉區間 $[a,b]$ 上的連續函數 $f$，恆有
+  $$\int_a^b f(x)\,dx = \int_a^b f(a+b-x)\,dx.$$
+  並利用此性質巧妙計算：(a) $\displaystyle\int_0^{\pi/2} \frac{\sin^3 x}{\sin^3 x + \cos^3 x}\,dx$；(b) $\displaystyle\int_0^{\pi} \frac{x\sin x}{1+\cos^2 x}\,dx$。</li>
+  <li><strong>遞迴積分與夾擠極限</strong>：對非負整數 $n$，定義 $I_n = \displaystyle\int_0^1 x^n e^{-x}\,dx$。(a) 用分部積分推導遞迴關係 $I_n = nI_{n-1} - e^{-1}$（$n\ge 1$），並算出 $I_0, I_1, I_2$；(b) 證明對所有 $n\ge 0$ 皆有 $0\lt I_n \lt \dfrac{1}{n+1}$，進而求 $\displaystyle\lim_{n\to\infty} I_n$。</li>
+</ol>
+
+<details><summary>看課後習題完整詳解</summary><div>
+  <ol>
+    <li>定積分 $$\int_0^9 x^{1/2}\,dx = \left[\frac{2}{3}x^{3/2}\right]_0^9 = \frac{2}{3}\cdot 27 = 18,$$ 故平均值 $f_{\text{avg}} = \dfrac{18}{9-0} = 2$；解 $\sqrt{c}=2$ 得 $c=4\in[0,9]$。</li>
+    <li>(a) 令 $u=\arcsin x,\ dv=dx \implies du=\frac{dx}{\sqrt{1-x^2}},\ v=x$：
+    $$\int \arcsin x\,dx = x\arcsin x - \int \frac{x}{\sqrt{1-x^2}}\,dx = x\arcsin x + \sqrt{1-x^2} + C.$$
+    (b) 設 $I=\int e^{-x}\sin(2x)\,dx$。連續兩次選 $u=e^{-x}$ 分部積分：
+    $$I = -\frac{1}{2}e^{-x}\cos(2x) - \frac{1}{2}\int e^{-x}\cos(2x)\,dx = -\frac{1}{2}e^{-x}\cos(2x) - \frac{1}{2}\left(\frac{1}{2}e^{-x}\sin(2x) + \frac{1}{2}I\right),$$
+    移項得 $$\frac{5}{4}I = -\frac{e^{-x}}{4}\bigl(2\cos(2x)+\sin(2x)\bigr) \implies I = -\frac{e^{-x}}{5}\bigl(\sin(2x)+2\cos(2x)\bigr) + C.$$</li>
+    <li>(a) 令 $u=\tan x$（$du=\sec^2 x\,dx$），換界 $0\to 0$、$\frac{\pi}{4}\to 1$：$\int_0^1 u^4\,du = \dfrac{1}{5}$。(b) 用降冪公式 $\cos^2 x = \frac{1+\cos 2x}{2}$：$\left[\frac{x}{2}+\frac{\sin 2x}{4}\right]_0^{\pi} = \dfrac{\pi}{2}$。</li>
+    <li>設 $$\frac{3x^2+4x+2}{x(x+1)^2} = \frac{A}{x} + \frac{B}{x+1} + \frac{C}{(x+1)^2},$$ 通分得 $3x^2+4x+2 = A(x+1)^2 + Bx(x+1) + Cx$。代 $x=0$ 得 $A=2$；代 $x=-1$ 得 $3-4+2=-C\implies C=-1$；比對 $x^2$ 係數 $3=A+B\implies B=1$。積分得
+    $$2\ln|x| + \ln|x+1| + \frac{1}{x+1} + C.$$</li>
+    <li>根號內配方：$8-2x-x^2 = 9 - (x+1)^2$。令 $x+1=3\sin\theta$（或令 $u=x+1$ 直接套 $\arcsin$ 公式），得
+    $$\int \frac{dx}{\sqrt{3^2-(x+1)^2}} = \arcsin\!\left(\frac{x+1}{3}\right) + C.$$</li>
+    <li>設 $\dfrac{2x^2+3x}{(x-1)(x^2+2x+2)} = \dfrac{A}{x-1} + \dfrac{Bx+C}{x^2+2x+2}$，通分得 $2x^2+3x = A(x^2+2x+2) + (Bx+C)(x-1)$。代 $x=1$ 得 $5=5A\implies A=1$；比對 $x^2$ 得 $2=A+B\implies B=1$；比對常數項得 $0=2A-C\implies C=2$。再把第二項分子拆成導數＋常數：
+    $$\int \left(\frac{1}{x-1} + \frac{1}{2}\cdot\frac{2x+2}{x^2+2x+2} + \frac{1}{(x+1)^2+1}\right)dx = \ln|x-1| + \frac{1}{2}\ln(x^2+2x+2) + \arctan(x+1) + C.$$</li>
+    <li>令 $t=\tan(x/2)$，換界 $x=0\to t=0$、$x=\frac{\pi}{2}\to t=1$，代入萬能代換公式：
+    $$\int_0^1 \frac{1}{1+\frac{2t}{1+t^2}+\frac{1-t^2}{1+t^2}}\cdot\frac{2\,dt}{1+t^2} = \int_0^1 \frac{2\,dt}{(1+t^2)+2t+(1-t^2)} = \int_0^1 \frac{2\,dt}{2+2t} = \int_0^1 \frac{dt}{1+t} = \ln 2.$$</li>
+    <li>對 $f(x)=e^x$，任意階導數皆為 $e^x$，在 $[0,1]$ 上最大值為 $K_2=K_4=e\approx 2.71828$。
+    <ul>
+      <li>梯形法：$$\frac{e}{12n^2}\le 10^{-5} \implies n^2 \ge \frac{10^5 e}{12} \approx 22652.35 \implies n \ge 150.51,$$ 故最小取 <strong>$n=151$</strong>；</li>
+      <li>Simpson 法：$$\frac{e}{180n^4}\le 10^{-5} \implies n^4 \ge \frac{10^5 e}{180} \approx 1510.16 \implies n \ge 6.234,$$ 取最小偶數得 <strong>$n=8$</strong>！</li>
+    </ul></li>
+    <li>在任意子區間 $I_i$ 上，記 $M_i(h)=\sup_{I_i} h$、$m_i(h)=\inf_{I_i} h$，注意 $M_i(h)-m_i(h) = \sup_{x,y\in I_i} |h(x)-h(y)|$。由反向三角不等式，對所有 $x,y\in I_i$ 有 $\bigl||f(x)|-|f(y)|\bigr|\le |f(x)-f(y)| \le M_i(f)-m_i(f)$，故 $M_i(|f|)-m_i(|f|)\le M_i(f)-m_i(f)$，從而 $U(|f|,P)-L(|f|,P)\le U(f,P)-L(f,P)$。同理因 $|f(x)^2-f(y)^2|=|f(x)+f(y)|\,|f(x)-f(y)|\le 2M|f(x)-f(y)|$，得 $U(f^2,P)-L(f^2,P)\le 2M\bigl(U(f,P)-L(f,P)\bigr)$。任給 $\varepsilon\gt 0$，由 $f$ 可積選分割 $P$ 使 $U(f,P)-L(f,P)\lt \min\!\left(\varepsilon,\ \dfrac{\varepsilon}{2M}\right)$（當 $M\gt 0$；若 $M=0$ 則 $f\equiv 0$ 顯然成立），由達布準則即證 $|f|$ 與 $f^2$ 皆可積。</li>
+    <li>先證 $h(x)=g(x)-f(x)$ 在 $[a,b]$ 上可積且積分為 $0$（其中 $h(c)=K\ne 0$，其餘點皆為 $0$）。任給 $\varepsilon\gt 0$，選取分割 $P$ 使包含 $c$ 的子區間（至多兩個，若 $c$ 恰好是分點）總寬度小於 $\dfrac{\varepsilon}{2|K|}$。在不含 $c$ 的子區間上 $m_i=M_i=0$；在含 $c$ 的子區間上 $|m_i|, |M_i| \le |K|$。於是 $|L(h,P)|\lt\dfrac{\varepsilon}{2}$、$|U(h,P)|\lt\dfrac{\varepsilon}{2}$，故 $U(h,P)-L(h,P)\lt\varepsilon$ 且上下積分皆夾在 $[-\frac{\varepsilon}{2},\frac{\varepsilon}{2}]$ 內，得 $\int_a^b h(x)\,dx = 0$。最後由線性性知 $g=f+h$ 可積且 $\int_a^b g = \int_a^b f + 0 = \int_a^b f$。</li>
+    <li>令 $u=a+b-x$（$du=-dx$），換界 $x=a\to u=b$、$x=b\to u=a$：
+    $$\int_a^b f(x)\,dx = \int_b^a f(a+b-u)(-du) = \int_a^b f(a+b-u)\,du = \int_a^b f(a+b-x)\,dx.$$
+    (a) 設 $I=\int_0^{\pi/2}\frac{\sin^3 x}{\sin^3 x+\cos^3 x}\,dx$，套用性質把 $x$ 換成 $\frac{\pi}{2}-x$ 得 $I=\int_0^{\pi/2}\frac{\cos^3 x}{\cos^3 x+\sin^3 x}\,dx$。兩式相加得 $2I = \int_0^{\pi/2} 1\,dx = \dfrac{\pi}{2} \implies I = \dfrac{\pi}{4}$。<br>
+    (b) 設 $J=\int_0^{\pi}\frac{x\sin x}{1+\cos^2 x}\,dx$，把 $x$ 換成 $\pi-x$（利用 $\sin(\pi-x)=\sin x,\ \cos^2(\pi-x)=\cos^2 x$）得 $J=\int_0^{\pi}\frac{(\pi-x)\sin x}{1+\cos^2 x}\,dx$。兩式相加得 $2J = \pi\int_0^{\pi}\frac{\sin x}{1+\cos^2 x}\,dx$。令 $u=\cos x$（$du=-\sin x\,dx$）：
+    $$2J = \pi\int_{-1}^1 \frac{du}{1+u^2} = \pi\Bigl[\arctan u\Bigr]_{-1}^1 = \pi\left(\frac{\pi}{4}-\left(-\frac{\pi}{4}\right)\right) = \frac{\pi^2}{2} \implies J = \frac{\pi^2}{4}.$$</li>
+    <li>(a) 對 $n\ge 1$ 令 $u=x^n,\ dv=e^{-x}\,dx$（$du=nx^{n-1}\,dx,\ v=-e^{-x}$）：
+    $$I_n = \Bigl[-x^n e^{-x}\Bigr]_0^1 + n\int_0^1 x^{n-1}e^{-x}\,dx = -e^{-1} + nI_{n-1}.$$
+    算起始項：$I_0 = \int_0^1 e^{-x}\,dx = 1 - e^{-1}$，故 $I_1 = 1\cdot I_0 - e^{-1} = 1 - 2e^{-1}$，$I_2 = 2I_1 - e^{-1} = 2 - 5e^{-1}$。<br>
+    (b) 在 $(0,1)$ 上恆有 $0\lt e^{-x}\lt 1$，乘以 $x^n\gt 0$ 得 $0\lt x^n e^{-x}\lt x^n$。由定積分保序性（定理 3，且因被積函數連續並在 $(0,1)$ 上嚴格不等，積分亦保持嚴格不等），對 $[0,1]$ 積分得 $0\lt I_n \lt \int_0^1 x^n\,dx = \dfrac{1}{n+1}$。當 $n\to\infty$ 時 $\dfrac{1}{n+1}\to 0$，由夾擠定理得 $\lim_{n\to\infty} I_n = 0$。</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 十一 ===================== -->
+<h2>十一、重點整理</h2>
+<table>
+  <tr><th>單元主軸</th><th>核心定理／公式</th><th>關鍵一句話</th></tr>
+  <tr><td>一、達布與黎曼可積</td><td>$U(f,P)-L(f,P)\lt\varepsilon$；連續／單調必可積</td><td>下和上和夾擠到任意小，Cantor 均勻連續是連續必可積的關鍵引擎</td></tr>
+  <tr><td>二、FTC I &amp; II</td><td>$\frac{d}{dx}\int_a^x f=f(x)$；$\int_a^b f = F(b)-F(a)$</td><td>用 EVT+IVT 證積分中值與 FTC I，用 MVT 串接達布上下和證 FTC II</td></tr>
+  <tr><td>三、代換與分部</td><td>換界法；$\int u\,dv = uv - \int v\,du$（LIATE）</td><td>代換反演連鎖律、分部反演乘法法則；善用對稱性、表格法與遞迴降階</td></tr>
+  <tr><td>四、三角積分與代換</td><td>奇次剝離／全偶降冪；$a\sin\theta,\ a\tan\theta,\ a\sec\theta$</td><td>用畢氏恆等式消去根號，算完立刻畫直角三角形還原回 $x$</td></tr>
+  <tr><td>五、部分分式與萬能</td><td>長除法 $\to$ 四型分解；$t=\tan(x/2)$</td><td>先降次再拆有理分式；有理三角一律可用半角正切化為有理函數</td></tr>
+  <tr><td>六、數值積分與誤差</td><td>$M_n,\ T_n\,(O(n^{-2}))$；$S_n\,(O(n^{-4}))$</td><td>無初等反導函數照樣可算！Simpson 拋物線擬合（偶數 $n$）精準度大躍進</td></tr>
+</table>
+
+<div class="box ext">
+  <span class="label">🚀 後續延伸預告：瑕積分與積分的幾何物理應用</span>
+  <p>到目前為止，我們都在「有限閉區間 $[a,b]$」與「有界函數」的安全圈內打轉——還記得例題 8(c) 那個在 $x=0$ 衝向無窮大的陷阱嗎？接下來的單元將正式把積分的疆界推向無窮遠（如 $\int_1^\infty \frac{1}{x^p}\,dx$）與無界斷點（<strong>瑕積分</strong>與收斂判別法），並全面展開定積分在幾何與物理世界的華麗應用：旋轉體體積（圓盤法與圓柱殼法）、曲線弧長、旋轉曲面面積，以及功、液壓與質心的精準計算！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_3_超越函數的微積分.html">&larr; 第 3 課 超越函數的微積分</a>
+  <a href="index.html">大學微積分目錄</a>
+  <a href="../index.html">回講義首頁</a>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大學微積分｜第 3 課 超越函數的微積分</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">大學微積分</a> › 第 3 課</nav>
+
+<header class="lesson">
+  <div class="tag">大學微積分・第 3 課</div>
+  <h1>超越函數的微積分</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>看懂高中指數與對數留下的「無理數次方缺口」，學會用定積分 $\ln x = \int_1^x \frac{1}{t}\,dt$ 嚴格建構自然對數、自然常數 $e$、自然指數 $e^x$ 與一般實數冪 $a^x = e^{x\ln a}$，並能熟練運用<strong>對數微分法</strong>處理 $x^x$ 等複雜函數。</li>
+    <li>以單位圓扇形面積夾擠嚴格證明 $\lim_{x\to 0}\frac{\sin x}{x}=1$（理解為何不能用 L'Hôpital 法則循環論證），完整推導六大三角函數的導數與基本反導函數。</li>
+    <li>理解反三角函數（$\arcsin, \arccos, \arctan, \operatorname{arcsec}$）為何必須限制主值定義域，能用第 2 課的反函數微分定理推導所有導數（特別掌握 $\operatorname{arcsec} x$ 導數中 $|x|$ 的來源），並反推出三大反三角積分公式。</li>
+    <li>認識<strong>雙曲函數</strong>（$\sinh, \cosh, \tanh$）與<strong>反雙曲函數</strong>（$\operatorname{arsinh}, \operatorname{arcosh}, \operatorname{artanh}$），掌握它們與單位雙曲線的幾何對應、恆等式、導數、積分與對數顯式公式。</li>
+    <li>能結合所有超越函數處理<strong>相關變率</strong>、<strong>最佳化</strong>與未定式極限問題，並知道並非所有初等函數都擁有初等反導函數（如 $\int e^{-x^2}\,dx$）。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識</span>
+  <p>本課把你高中見過的指數、對數、三角函數全部拉回嚴格微積分的地基上重建，再一口氣擴張到反三角與雙曲函數。如果對下列前置概念有點生疏，隨時可以點連結回頭複習：</p>
+  <ul>
+    <li><strong>實數完備性、極限與介值定理</strong>（<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課：實數完備性與極限嚴格理論</a>）：夾擠定理、單調有界收斂定理與介值定理（IVT），我們會靠它們確認常數 $e$ 唯一存在，以及證明三角核心極限。</li>
+    <li><strong>中值定理、反函數微分與 L'Hôpital 法則</strong>（<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">本冊第 2 課：中值定理體系、隱微分與牛頓法</a>）：「導數恆為 $0 \implies$ 區間內必為常數」、<strong>反函數微分定理</strong> $(f^{-1})'(y) = \frac{1}{f'(f^{-1}(y))}$ 與 L'Hôpital 法則，是本課貫穿全場的三大引擎。</li>
+    <li><strong>指數與對數的基礎運算</strong>（<a href="../senior_grade2/lesson_5_指數與指數函數.html">高二第 5 課：指數與指數函數</a>、<a href="../senior_grade2/lesson_6_對數與對數函數.html">高二第 6 課：對數與對數函數</a>）：整數與有理數次方的指數律、對數基本運算。</li>
+    <li><strong>定積分與微積分基本定理直觀</strong>（<a href="../senior_grade3/lesson_10_積分.html">高三第 10 課：積分</a>）：知道定積分代表曲線下的有號面積，且對連續函數 $f$ 有 $\frac{d}{dx}\int_a^x f(t)\,dt = f(x)$（此微積分基本定理的嚴格證明將在第 4 課補齊）。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 這一課在學什麼、為什麼要學（全課邏輯地圖）</span>
+  <p>什麼是<strong>超越函數（transcendental functions）</strong>？凡是無法滿足任何<strong>非零多項式方程式</strong> $P(x,y)=0$（因此更無法僅以有限次加、減、乘、除與開方表出）的函數，統稱超越函數——指數、對數、三角、反三角、雙曲與反雙曲函數全部屬於這個大家族。</p>
+  <p>你可能會想：「高中不是已經學過指數、對數跟三角函數了嗎？為什麼大學微積分還要專門花一整課重頭建構？」答案藏在一個看似簡單、細問卻會讓人啞口無言的問題裡：<strong>請問 $2^{\sqrt{2}}$ 到底是什麼意思？</strong></p>
+  <p>本課將沿著一條<strong>「從面積定義補齊無理數次方，並用反函數微分打通全部超越函數」</strong>的完整主線推進：</p>
+  <ol>
+    <li><strong>第一節（用面積定義 $\ln x$，反過來生出 $e^x$ 與 $a^x$）</strong>：不硬碰無理數次方的逼近，改從雙曲線 $y=\frac{1}{t}$ 底下的面積直接定義 $\ln x$；一舉證出所有對數律與常數 $e$，再把 $\ln x$ 翻轉成反函數 $e^x$，最後用 $a^x = e^{x\ln a}$ 徹底賦予 $2^{\sqrt{2}}$ 嚴格意義！</li>
+    <li><strong>第二節（用單位圓面積夾擠打通三角微積分）</strong>：用純幾何面積夾擠證明 $\lim_{x\to 0}\frac{\sin x}{x}=1$，避開 L'Hôpital 循環論證，完整推導六大三角函數導數與反導函數。</li>
+    <li><strong>第三節（反函數微分定理大顯神威：反三角函數）</strong>：限制主值定義域讓三角函數一對一，套用第 2 課反函數微分定理推導 $\arcsin, \arccos, \arctan, \operatorname{arcsec}$ 的導數（徹底講清 $|x|$ 的來源），並反推出積分學最關鍵的三大反三角積分公式。</li>
+    <li><strong>第四節（從單位圓走向單位雙曲線：雙曲與反雙曲函數）</strong>：用 $e^x$ 與 $e^{-x}$ 的對稱組合造出 $\sinh x, \cosh x, \tanh x$，揭開反雙曲函數其實全都可以寫成對數的驚人結構。</li>
+    <li><strong>第五節（實戰應用與初等積分的邊界）</strong>：將全部超越函數投入相關變率、最大視角最佳化與懸鏈線分析，最後帶你看見初等函數積分的天然邊界（為何 $\int e^{-x^2}\,dx$ 寫不出初等公式）。</li>
+  </ol>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、怎麼嚴格定義 $2^{\sqrt{2}}$？——以定積分建構 $\ln x$ 與 $e^x$</h2>
+
+<h3>1.1 高中指數定義留下的邏輯缺口</h3>
+<p>回想一下我們在<a href="../senior_grade2/lesson_5_指數與指數函數.html">高二第 5 課</a>是怎麼一步步定義 $2^x$ 的：</p>
+<ul>
+  <li>正整數次方：$2^3 = 2\times 2\times 2$（連乘 $3$ 次）。</li>
+  <li>零與負整數次方：$2^0 = 1$，$2^{-3} = \dfrac{1}{2^3}$。</li>
+  <li>有理數次方：$2^{p/q} = \sqrt[q]{2^p}$（先乘方再開 $q$ 次方根）。</li>
+</ul>
+<p>走到這裡都毫無破綻。可是下一步，如果指數換成無理數 $\sqrt{2} = 1.41421356\dots$，<strong>「把 $2$ 連乘 $\sqrt{2}$ 次」根本沒有意義</strong>！高中課本只好說：「我們拿一串有理數 $1.4,\ 1.41,\ 1.414,\dots$ 去逼近 $\sqrt{2}$，把 $2^{\sqrt{2}}$ 定義成 $2^{1.4},\ 2^{1.41},\ 2^{1.414},\dots$ 的極限。」</p>
+<p>這個直觀很自然，但如果要把它寫成嚴格數學，你會撞上一整排麻煩事：怎麼證明這個極限一定存在？換另一串逼近 $\sqrt{2}$ 的有理數列會不會算出不同的極限？就算定義好了，怎麼證明 $2^{\sqrt{2}}\cdot 2^{\sqrt{3}} = 2^{\sqrt{2}+\sqrt{3}}$？又怎麼證明函數 $f(x)=2^x$ 處處連續而且可微？</p>
+<p>大學微積分用了一個極其聰明的<strong>「倒車入庫」</strong>策略：<strong>既然直接從 $e^x$ 出發要克服無理數次方的重重障礙，我們乾脆先定義它的反函數 $\ln x$！</strong></p>
+<p>為什麼這招可行？因為在冪函數積分 $\int x^n\,dx = \frac{x^{n+1}}{n+1}+C$ 裡，唯一漏掉的缺口就是 $n=-1$（分母變成 $0$）。連續函數 $f(t)=\frac{1}{t}$ 在 $(0,\infty)$ 上處處平滑，它底下的面積天生就存在、連續又可微——我們直接把這塊面積命名為 $\ln x$，就能不費吹灰之力把整套指數與對數大廈蓋得滴水不漏！</p>
+
+<div class="box def">
+  <span class="label">定義 1　自然對數函數（Natural Logarithm）</span>
+  <p>對任意正實數 $x\gt 0$，定義<strong>自然對數函數</strong> $\ln x$ 為雙曲線 $y=\dfrac{1}{t}$ 從 $t=1$ 到 $t=x$ 的定積分：</p>
+  $$\ln x := \int_1^x \frac{1}{t}\,dt \qquad (x\gt 0).$$
+  <p>（註：當 $x\gt 1$ 時，$\ln x$ 是曲線 $y=\frac{1}{t}$ 在區間 $[1,x]$ 下方的正面積；當 $x=1$ 時，$\ln 1 = 0$；當 $0\lt x\lt 1$ 時，$\ln x = -\int_x^1 \frac{1}{t}\,dt \lt 0$，是區間 $[x,1]$ 下方面積的負值。）</p>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 關於微積分基本定理（FTC）的銜接說明</span>
+  <p>在接下來的定理 1 中，我們會先借用<a href="../senior_grade3/lesson_10_積分.html">高三第 10 課</a>學過的直觀事實：若 $f$ 在區間上連續，則累積面積函數 $F(x)=\int_a^x f(t)\,dt$ 可微且 $F'(x)=f(x)$。這個<strong>微積分基本定理（FTC）</strong>的嚴格黎曼和證明不依賴任何超越函數，將在下一課（第 4 課）完整補齊，因此完全沒有循環論證！</p>
+</div>
+
+<div class="box thm">
+  <span class="label">定理 1　自然對數 $\ln x$ 的微積分性質與對數律</span>
+  <p>由定義 1 出發，對任意正實數 $a, b \gt 0$ 與任意有理數 $r\in\mathbb{Q}$，自然對數滿足：</p>
+  <ol>
+    <li><strong>導數與凹凸性</strong>：$(\ln x)' = \dfrac{1}{x} \gt 0$ 且 $(\ln x)'' = -\dfrac{1}{x^2} \lt 0$，故 $\ln x$ 在 $(0,+\infty)$ 上<strong>連續、無限次可微、嚴格遞增且嚴格向下凹</strong>。</li>
+    <li><strong>乘積律</strong>：$\ln(ab) = \ln a + \ln b$。</li>
+    <li><strong>商律與倒數律</strong>：$\ln\!\left(\dfrac{a}{b}\right) = \ln a - \ln b$，特別地 $\ln\!\left(\dfrac{1}{b}\right) = -\ln b$。</li>
+    <li><strong>有理次方律</strong>：$\ln(a^r) = r\ln a$（$r\in\mathbb{Q}$）。</li>
+    <li><strong>無界性與值域</strong>：$\displaystyle\lim_{x\to+\infty}\ln x = +\infty$ 且 $\displaystyle\lim_{x\to 0^+}\ln x = -\infty$，故 $\ln:(0,+\infty)\to\mathbb{R}$ 是一對一且映成（bijection）的函數。</li>
+  </ol>
+</div>
+
+<details><summary>展開定理 1 的完整嚴格證明（看看「導數為 $0$」如何秒殺對數律！）</summary><div>
+  <ol>
+    <li><strong>導數</strong>：函數 $t\mapsto \frac{1}{t}$ 在 $(0,+\infty)$ 上連續，由微積分基本定理立即得 $\frac{d}{dx}\ln x = \frac{1}{x} \gt 0$，再微分一次得 $-\frac{1}{x^2} \lt 0$。由第 2 課 MVT 推論，$\ln x$ 在 $(0,+\infty)$ 上嚴格遞增且嚴格向下凹。</li>
+    <li><strong>乘積律</strong>：固定任意 $b\gt 0$，在 $(0,+\infty)$ 上構造輔助函數 $g(x) = \ln(bx) - \ln x$。利用連鎖律求導：
+      $$g'(x) = \frac{1}{bx}\cdot b - \frac{1}{x} = \frac{1}{x} - \frac{1}{x} = 0 \qquad (\forall\,x\gt 0).$$
+      由<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">第 2 課</a> MVT 推論（導數在區間上恆為 $0 \implies$ 必為常數函數），存在常數 $C$ 使 $\ln(bx) - \ln x = C$ 對所有 $x\gt 0$ 成立。代入 $x=1$ 得 $C = \ln b - \ln 1 = \ln b$。最後令 $x=a$，即得 $\ln(ab) = \ln a + \ln b$！</li>
+    <li><strong>商律</strong>：由乘積律，$\ln b + \ln(1/b) = \ln(b\cdot\frac{1}{b}) = \ln 1 = 0$，故 $\ln(1/b) = -\ln b$；進而 $\ln(a/b) = \ln(a\cdot\frac{1}{b}) = \ln a - \ln b$。</li>
+    <li><strong>有理次方律</strong>：設 $r\in\mathbb{Q}$ 固定，令 $h(x) = \ln(x^r) - r\ln x$（$x\gt 0$）。由於有理數冪的微分公式 $(x^r)' = rx^{r-1}$ 已可由整數次方與隱微分證明，對 $h(x)$ 微分得：
+      $$h'(x) = \frac{1}{x^r}\cdot rx^{r-1} - \frac{r}{x} = \frac{r}{x} - \frac{r}{x} = 0.$$
+      故 $h(x)$ 為常數；代 $x=1$ 得 $h(1) = \ln 1 - r\ln 1 = 0$，因此 $\ln(x^r) = r\ln x$。</li>
+    <li><strong>無界性</strong>：在區間 $[1,2]$ 上，$\frac{1}{t} \ge \frac{1}{2}$，所以 $\ln 2 = \int_1^2 \frac{1}{t}\,dt \ge \frac{1}{2}(2-1) = \frac{1}{2} \gt 0$。對任意正整數 $n$，
+      $$\ln(2^n) = n\ln 2 \ge \frac{n}{2} \xrightarrow{n\to\infty} +\infty.$$
+      因為 $\ln x$ 嚴格遞增，這保證 $\lim_{x\to+\infty}\ln x = +\infty$。同理，$\ln(2^{-n}) = -n\ln 2 \le -\frac{n}{2} \to -\infty$，故 $\lim_{x\to 0^+}\ln x = -\infty$。最後由第 1 課介值定理（IVT），連續函數 $\ln x$ 必取遍所有實數 $\mathbb{R}$。</li>
+  </ol>
+</div></details>
+
+<p>看著定理 1 的第 5 點：$\ln x$ 在 $(0,+\infty)$ 上連續、嚴格遞增，而且值域涵蓋整個實數線 $(-\infty,+\infty)$。那麼「$y=1$」這條水平線，必定與 $y=\ln x$ 的圖形交於<strong>唯一一點</strong>！這就給了自然常數 $e$ 最乾淨、最毫不含糊的定義：</p>
+
+<div class="box def">
+  <span class="label">定義 2　自然常數 $e$</span>
+  <p>定義<strong>自然常數 $e$</strong> 為滿足 $\ln e = 1$ 的唯一實數，也就是使雙曲線 $y=\dfrac{1}{t}$ 從 $t=1$ 到 $t=e$ 下方面積恰好等於 $1$ 的那個右端點：</p>
+  $$\int_1^e \frac{1}{t}\,dt = 1.$$
+  <p>（可以輕易估計它的大小：在 $[1,2]$ 上 $t\mapsto \frac{1}{t}$ 嚴格遞減且介於 $\frac{1}{2}$ 與 $1$ 之間，故 $\frac{1}{2}\lt \ln 2 \lt 1$；因此 $\ln 2 \lt 1 = \ln e \lt 2\ln 2 = \ln 4$，由 $\ln$ 嚴格遞增即得 $2 \lt e \lt 4$，更精確的數值為 $e \approx 2.718281828459\dots$。）</p>
+</div>
+
+<figure>
+  <svg viewBox="0 0 680 300" width="680" height="300" style="height:auto;" role="img" aria-label="自然對數的面積定義與指數對數函數對稱圖">
+  <defs>
+    <marker id="arr-s1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <!-- Left Panel Title -->
+  <text x="178" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2933">(a) 面積定義：ln x = ∫₁ˣ (1/t) dt</text>
+  <!-- Shaded area [1, e] -->
+  <path d="M 114.7,255.0 L 114.7,172.3 L 117.1,175.1 L 119.5,177.6 L 121.9,180.0 L 124.3,182.3 L 126.7,184.4 L 129.1,186.4 L 131.5,188.3 L 133.9,190.1 L 136.3,191.8 L 138.7,193.5 L 141.1,195.0 L 143.5,196.5 L 145.9,197.8 L 148.3,199.2 L 150.7,200.4 L 153.1,201.6 L 155.5,202.8 L 157.9,203.9 L 160.3,205.0 L 162.7,206.0 L 165.1,207.0 L 167.5,207.9 L 169.9,208.8 L 172.3,209.7 L 174.7,210.5 L 177.0,211.3 L 179.4,212.1 L 181.8,212.9 L 184.2,213.6 L 186.6,214.3 L 189.0,215.0 L 191.4,215.6 L 193.8,216.3 L 196.2,216.9 L 198.6,217.5 L 201.0,218.0 L 203.4,218.6 L 205.8,219.1 L 208.2,219.7 L 210.6,220.2 L 213.0,220.7 L 215.4,221.2 L 217.8,221.6 L 220.2,222.1 L 222.6,222.5 L 225.0,223.0 L 227.4,223.4 L 229.8,223.8 L 232.2,224.2 L 234.6,224.6 L 234.6,255.0 Z" fill="#dbeafe" stroke="none"/>
+  <!-- Left Axes -->
+  <line x1="35" y1="255.0" x2="322" y2="255.0" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr-s1)"/>
+  <line x1="45.0" y1="268" x2="45.0" y2="32" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr-s1)"/>
+  <text x="326" y="259.0" font-size="12.5" fill="#5f6b7a" font-style="italic">t</text>
+  <text x="51.0" y="38" font-size="12.5" fill="#5f6b7a" font-style="italic">y</text>
+  <!-- Vertical bounds at t=1 and t=e -->
+  <line x1="114.7" y1="255.0" x2="114.7" y2="172.3" stroke="#2f5d8a" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="234.6" y1="255.0" x2="234.6" y2="224.6" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <!-- Curve y=1/t -->
+  <path d="M 74.3,58.1 L 77.1,75.4 L 79.9,89.9 L 82.7,102.2 L 85.6,112.8 L 88.4,122.0 L 91.2,130.1 L 94.0,137.3 L 96.8,143.7 L 99.6,149.4 L 102.4,154.6 L 105.3,159.3 L 108.1,163.6 L 110.9,167.5 L 113.7,171.1 L 116.5,174.4 L 119.3,177.4 L 122.2,180.3 L 125.0,182.9 L 127.8,185.3 L 130.6,187.6 L 133.4,189.8 L 136.2,191.8 L 139.0,193.7 L 141.9,195.5 L 144.7,197.1 L 147.5,198.7 L 150.3,200.2 L 153.1,201.7 L 155.9,203.0 L 158.8,204.3 L 161.6,205.5 L 164.4,206.7 L 167.2,207.8 L 170.0,208.9 L 172.8,209.9 L 175.7,210.9 L 178.5,211.8 L 181.3,212.7 L 184.1,213.5 L 186.9,214.4 L 189.7,215.2 L 192.5,215.9 L 195.4,216.6 L 198.2,217.4 L 201.0,218.0 L 203.8,218.7 L 206.6,219.3 L 209.4,219.9 L 212.3,220.5 L 215.1,221.1 L 217.9,221.6 L 220.7,222.2 L 223.5,222.7 L 226.3,223.2 L 229.1,223.7 L 232.0,224.2 L 234.8,224.6 L 237.6,225.1 L 240.4,225.5 L 243.2,225.9 L 246.0,226.3 L 248.9,226.7 L 251.7,227.1 L 254.5,227.5 L 257.3,227.8 L 260.1,228.2 L 262.9,228.5 L 265.8,228.9 L 268.6,229.2 L 271.4,229.5 L 274.2,229.8 L 277.0,230.1 L 279.8,230.4 L 282.6,230.7 L 285.5,231.0 L 288.3,231.3 L 291.1,231.6 L 293.9,231.8 L 296.7,232.1 L 299.5,232.3" fill="none" stroke="#2f5d8a" stroke-width="2.4"/>
+  <!-- Key points -->
+  <circle cx="114.7" cy="172.3" r="3.6" fill="#2f5d8a"/>
+  <circle cx="234.6" cy="224.6" r="3.6" fill="#dc2626"/>
+  <!-- Left Labels -->
+  <text x="114.7" y="271.0" text-anchor="middle" font-size="12" fill="#1f2933">1</text>
+  <text x="234.6" y="271.0" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">e ≈ 2.718</text>
+  <text x="39.0" y="176.3" text-anchor="end" font-size="11.5" fill="#1f2933">1</text>
+  <text x="167.0" y="231.8" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">面積 = 1</text>
+  <text x="123.1" y="135.1" font-size="12.5" font-weight="700" fill="#2f5d8a">y = 1/t</text>
+
+  <!-- Divider -->
+  <line x1="348" y1="22" x2="348" y2="282" stroke="#e4e1d8" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+  <!-- Right Panel Title -->
+  <text x="515" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2933">(b) 反函數對稱：y = eˣ 與 y = ln x</text>
+  <!-- Right Axes -->
+  <line x1="370" y1="183.0" x2="652" y2="183.0" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr-s1)"/>
+  <line x1="457.0" y1="274" x2="457.0" y2="32" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr-s1)"/>
+  <text x="656" y="187.0" font-size="12.5" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="463.0" y="38" font-size="12.5" fill="#5f6b7a" font-style="italic">y</text>
+  <!-- Symmetry line y = x -->
+  <line x1="383.2" y1="256.8" x2="596.4" y2="43.6" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <text x="594.0" y="55.1" font-size="11.5" fill="#64748b">y = x</text>
+  <!-- Curves -->
+  <path d="M 379.1,176.9 L 381.0,176.6 L 382.9,176.3 L 384.8,176.0 L 386.7,175.6 L 388.5,175.3 L 390.4,174.9 L 392.3,174.5 L 394.2,174.1 L 396.1,173.7 L 398.0,173.3 L 399.9,172.8 L 401.8,172.3 L 403.7,171.8 L 405.6,171.3 L 407.4,170.8 L 409.3,170.2 L 411.2,169.6 L 413.1,168.9 L 415.0,168.3 L 416.9,167.6 L 418.8,166.9 L 420.7,166.1 L 422.6,165.3 L 424.4,164.5 L 426.3,163.6 L 428.2,162.7 L 430.1,161.7 L 432.0,160.7 L 433.9,159.7 L 435.8,158.6 L 437.7,157.4 L 439.6,156.2 L 441.5,154.9 L 443.3,153.6 L 445.2,152.2 L 447.1,150.8 L 449.0,149.3 L 450.9,147.7 L 452.8,146.0 L 454.7,144.3 L 456.6,142.4 L 458.5,140.5 L 460.4,138.5 L 462.2,136.4 L 464.1,134.2 L 466.0,131.9 L 467.9,129.5 L 469.8,127.0 L 471.7,124.3 L 473.6,121.6 L 475.5,118.7 L 477.4,115.6 L 479.2,112.5 L 481.1,109.1 L 483.0,105.6 L 484.9,102.0 L 486.8,98.2 L 488.7,94.2 L 490.6,90.0 L 492.5,85.6 L 494.4,81.0 L 496.3,76.2 L 498.1,71.2 L 500.0,65.9 L 501.9,60.4 L 503.8,54.6 L 505.7,48.5 L 507.6,42.2 L 509.5,35.5" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+  <path d="M 463.1,260.8 L 465.2,249.0 L 467.2,239.8 L 469.3,232.4 L 471.4,226.0 L 473.4,220.6 L 475.4,215.7 L 477.5,211.4 L 479.6,207.5 L 481.6,203.9 L 483.6,200.7 L 485.7,197.6 L 487.8,194.8 L 489.8,192.1 L 491.9,189.7 L 493.9,187.3 L 495.9,185.1 L 498.0,183.0 L 500.1,181.0 L 502.1,179.1 L 504.1,177.3 L 506.2,175.5 L 508.2,173.9 L 510.3,172.2 L 512.4,170.7 L 514.4,169.2 L 516.5,167.8 L 518.5,166.4 L 520.5,165.0 L 522.6,163.7 L 524.6,162.5 L 526.7,161.2 L 528.8,160.1 L 530.8,158.9 L 532.9,157.8 L 534.9,156.7 L 537.0,155.6 L 539.0,154.6 L 541.0,153.6 L 543.1,152.6 L 545.1,151.6 L 547.2,150.7 L 549.2,149.8 L 551.3,148.9 L 553.4,148.0 L 555.4,147.1 L 557.5,146.3 L 559.5,145.4 L 561.5,144.6 L 563.6,143.8 L 565.6,143.0 L 567.7,142.3 L 569.8,141.5 L 571.8,140.8 L 573.9,140.1 L 575.9,139.3 L 578.0,138.6 L 580.0,138.0 L 582.0,137.3 L 584.1,136.6 L 586.1,136.0 L 588.2,135.3 L 590.2,134.7 L 592.3,134.0 L 594.4,133.4 L 596.4,132.8 L 598.5,132.2 L 600.5,131.6 L 602.5,131.1 L 604.6,130.5" fill="none" stroke="#2f5d8a" stroke-width="2.4"/>
+  <!-- Key points (0,1), (1,0), (1,e), (e,1) -->
+  <circle cx="457.0" cy="142.0" r="3.6" fill="#dc2626"/>
+  <circle cx="498.0" cy="183.0" r="3.6" fill="#2f5d8a"/>
+  <circle cx="498.0" cy="71.6" r="3.4" fill="#dc2626"/>
+  <circle cx="568.4" cy="142.0" r="3.4" fill="#2f5d8a"/>
+  <line x1="498.0" y1="71.6" x2="568.4" y2="142.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+  <!-- Right Labels -->
+  <text x="450.0" y="146.0" text-anchor="end" font-size="11" fill="#dc2626">(0, 1)</text>
+  <text x="502.0" y="198.0" text-anchor="middle" font-size="11" fill="#2f5d8a">(1, 0)</text>
+  <text x="492.0" y="65.6" text-anchor="end" font-size="11" fill="#dc2626">(1, e)</text>
+  <text x="574.4" y="156.0" font-size="11" fill="#2f5d8a">(e, 1)</text>
+  <text x="412.0" y="78.5" font-size="12.5" font-weight="700" fill="#dc2626">y = eˣ</text>
+  <text x="557.5" y="169.9" font-size="12.5" font-weight="700" fill="#2f5d8a">y = ln x</text>
+</svg>
+  <figcaption>圖 1：(a) 以 $y=1/t$ 下方面積定義 $\ln x$，面積等於 $1$ 的右端點即為 $e$；(b) 將 $\ln x$ 關於直線 $y=x$ 翻轉，即得自然指數函數 $y=e^x$。</figcaption>
+</figure>
+
+<h3>1.2 以反函數定義 $e^x$，一舉補齊無理數次方 $a^x$</h3>
+<p>既然 $\ln:(0,+\infty)\to\mathbb{R}$ 是一對一且映成的可微函數，而且導數 $(\ln x)' = \frac{1}{x}$ 處處不為 $0$，我們就可以立刻祭出<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">第 2 課</a>的<strong>反函數微分定理</strong>！把 $\ln x$ 的反函數記作 $\exp(x)$ 或 $e^x$：</p>
+
+<div class="box def">
+  <span class="label">定義 3　自然指數函數（Natural Exponential Function）</span>
+  <p>定義<strong>自然指數函數</strong> $\exp:\mathbb{R}\to(0,+\infty)$ 為 $\ln$ 的反函數，亦記作 $e^x := \exp(x)$。也就是說，對所有 $x\in\mathbb{R}$ 與 $y\gt 0$：</p>
+  $$y = e^x \iff \ln y = x.$$
+  <p>由此立即可得兩個互逆恆等式：$\ln(e^x) = x$（$\forall\,x\in\mathbb{R}$）與 $e^{\ln y} = y$（$\forall\,y\gt 0$）。</p>
+</div>
+
+<p>你可能會問：「我們憑什麼把反函數 $\exp(x)$ 寫成次方的樣子 $e^x$？」檢查一下就知道了：對任意有理數 $r\in\mathbb{Q}$，由定理 1 的有理次方律與定義 2，$\ln(e^r) = r\ln e = r\cdot 1 = r$，因此對有理數而言 $\exp(r)$ <strong>確實就是</strong>我們原本認識的 $e^r$！而當 $x$ 是無理數時，$\exp(x)$ 就自動給了 $e^x$ 唯一、平滑且滿足所有指數律的嚴格定義！</p>
+
+<div class="box thm">
+  <span class="label">定理 2　自然指數函數的指數律、導數與基本積分</span>
+  <p>對任意實數 $x, y\in\mathbb{R}$：</p>
+  <ol>
+    <li><strong>指數律</strong>：$e^0 = 1$，$e^{x+y} = e^x e^y$，$e^{x-y} = \dfrac{e^x}{e^y}$，且 $(e^x)^r = e^{rx}$（$r\in\mathbb{Q}$）。</li>
+    <li><strong>導數（不變性）</strong>：$\dfrac{d}{dx}(e^x) = e^x$，故 $e^x$ 在 $\mathbb{R}$ 上嚴格遞增且嚴格向上凹，且 $\displaystyle\lim_{x\to+\infty}e^x = +\infty$、$\displaystyle\lim_{x\to-\infty}e^x = 0$。</li>
+    <li><strong>兩大基本反導函數</strong>：
+      $$\int e^x\,dx = e^x + C, \qquad \int \frac{1}{x}\,dx = \ln|x| + C \quad (x\ne 0).$$
+    </li>
+  </ol>
+</div>
+
+<details><summary>展開定理 2 的嚴格證明（反函數微分定理如何一招證出 $(e^x)' = e^x$）</summary><div>
+  <ol>
+    <li><strong>指數律</strong>：對 $e^x e^y$ 取自然對數，由定理 1 乘積律得 $\ln(e^x e^y) = \ln(e^x) + \ln(e^y) = x + y = \ln(e^{x+y})$。因為 $\ln$ 是一對一函數，兩邊去掉 $\ln$ 即得 $e^x e^y = e^{x+y}$。商律與有理次方律同理可證。</li>
+    <li><strong>導數</strong>：設 $f(u) = \ln u$，則 $f'(u) = \frac{1}{u} \ne 0$，且其反函數為 $f^{-1}(x) = e^x$。直接套用第 2 課的<strong>反函數微分定理</strong>：
+      $$\frac{d}{dx}(e^x) = (f^{-1})'(x) = \frac{1}{f'(f^{-1}(x))} = \frac{1}{1/e^x} = e^x.$$
+      簡潔到令人驚嘆！進而 $(e^x)'' = e^x \gt 0$（處處凹向上），且因 $\ln:(0,\infty)\to\mathbb{R}$ 嚴格遞增且值域為 $\mathbb{R}$，反函數 $e^x$ 自動滿足 $\lim_{x\to+\infty}e^x=+\infty$ 與 $\lim_{x\to-\infty}e^x=0$！</li>
+    <li><strong>$\int \frac{1}{x}\,dx = \ln|x| + C$ 的絕對值檢查</strong>：
+      <ul>
+        <li>當 $x\gt 0$ 時，$\ln|x| = \ln x$，導數顯然為 $\dfrac{1}{x}$。</li>
+        <li>當 $x\lt 0$ 時，$-x\gt 0$，故 $\ln|x| = \ln(-x)$，由連鎖律微分得：
+          $$\frac{d}{dx}\ln(-x) = \frac{1}{-x}\cdot(-1) = \frac{1}{x}.$$</li>
+      </ul>
+      因此無論 $x$ 是正是負，$\ln|x|$ 的導數都是 $\frac{1}{x}$！（註：由於 $x\ne 0$ 被切成 $(-\infty,0)$ 與 $(0,+\infty)$ 兩段，兩段上的積分常數 $C_1, C_2$ 其實可以不同。）</li>
+  </ol>
+</div></details>
+
+<p>現在，我們終於可以回答開頭那個問題——<strong>$2^{\sqrt{2}}$ 到底是什麼？</strong>答案一行搞定：</p>
+
+<div class="box def">
+  <span class="label">定義 4　一般底數指數、一般實數冪與一般對數</span>
+  <p>對任意正實數 $a\gt 0$ 與<strong>任意實數</strong> $x\in\mathbb{R}$，定義：</p>
+  $$a^x := e^{x\ln a}.$$
+  <p>特別地，$2^{\sqrt{2}} := e^{\sqrt{2}\ln 2}$！在此定義下，對所有 $a,b\gt 0$ 與任意實數 $\alpha, \beta\in\mathbb{R}$，所有實數指數律（$a^{\alpha+\beta}=a^\alpha a^\beta$、$(a^\alpha)^\beta = a^{\alpha\beta}$、$(ab)^\alpha = a^\alpha b^\alpha$）與對數次方律 $\ln(a^\alpha) = \alpha\ln a$ 全部成立。對 $a\gt 0$ 且 $a\ne 1$，定義一般底數對數 $\log_a x := \dfrac{\ln x}{\ln a}$（$x\gt 0$）。</p>
+</div>
+
+<p>由連鎖律立即可得三個超實用的微分與積分公式：</p>
+<ul>
+  <li><strong>一般指數的導數與積分</strong>：$\dfrac{d}{dx}(a^x) = \dfrac{d}{dx}(e^{x\ln a}) = a^x \ln a$；當 $a\ne 1$ 時 $\displaystyle\int a^x\,dx = \frac{a^x}{\ln a} + C$。</li>
+  <li><strong>一般對數的導數</strong>：$\dfrac{d}{dx}(\log_a x) = \dfrac{1}{x\ln a}$（$x\gt 0$）。</li>
+  <li><strong>任意實數冪的導數</strong>：對任意實數 $\alpha\in\mathbb{R}$ 與 $x\gt 0$，寫成 $x^\alpha = e^{\alpha\ln x}$ 再用連鎖律：
+    $$\frac{d}{dx}(x^\alpha) = e^{\alpha\ln x}\cdot\frac{\alpha}{x} = x^\alpha\cdot\frac{\alpha}{x} = \alpha x^{\alpha-1}.$$
+    至此，高中從整數次方猜出來的冪次微分公式 $(x^\alpha)' = \alpha x^{\alpha-1}$，終於對包含 $\alpha=\sqrt{2},\ \pi$ 在內的<strong>全體實數</strong>獲得嚴格證明！</li>
+</ul>
+
+<div class="box thm">
+  <span class="label">定理 3　自然常數 $e$ 的極限刻畫（銜接第 1 課）</span>
+  <p>對任意實數 $k\in\mathbb{R}$，有：</p>
+  $$\lim_{h\to 0}(1+h)^{1/h} = e, \qquad \lim_{x\to\pm\infty}\left(1+\frac{1}{x}\right)^x = e, \qquad \lim_{x\to\pm\infty}\left(1+\frac{k}{x}\right)^x = e^k.$$
+</div>
+
+<details><summary>展開定理 3 的證明（完全不需 L'Hôpital，只要導數定義！）</summary><div>
+  <p>因為 $\ln x$ 在 $x=1$ 處的導數為 $\ln'(1) = \frac{1}{1} = 1$，直接寫出導數的定義：</p>
+  $$\lim_{h\to 0}\frac{\ln(1+h) - \ln 1}{h} = \lim_{h\to 0}\frac{\ln(1+h)}{h} = 1.$$
+  <p>注意到 $\ln\!\left((1+h)^{1/h}\right) = \dfrac{\ln(1+h)}{h} \xrightarrow{h\to 0} 1$。因為自然指數函數 $u\mapsto e^u$ 在 $u=1$ 處連續，將極限拉進指數裡：</p>
+  $$\lim_{h\to 0}(1+h)^{1/h} = \lim_{h\to 0}\exp\!\left(\frac{\ln(1+h)}{h}\right) = \exp\!\left(\lim_{h\to 0}\frac{\ln(1+h)}{h}\right) = e^1 = e.$$
+  <p>令 $h=\frac{1}{x}$（當 $x\to\pm\infty$ 時 $h\to 0$）即得 $\lim_{x\to\pm\infty}\left(1+\frac{1}{x}\right)^x = e$；若要證含 $k$ 的版本（$k\ne 0$），令 $h=\frac{k}{x}$，則 $\left(1+\frac{k}{x}\right)^x = \left[(1+h)^{1/h}\right]^k \to e^k$（$k=0$ 時顯然為 $1=e^0$）。這也同時證明了你在第 1 課用單調有界定理證出的數列極限 $\lim_{n\to\infty}(1+\frac{1}{n})^n$，與本課「面積等於 $1$ 的 $e$」正是同一個數！</p>
+</div></details>
+
+<h3>1.3 對數微分法與實戰例題</h3>
+<p>當遇到「底數與指數同時含有 $x$」（如 $x^{\sin x}$）或「一堆乘除與根號疊在一起」的函數時，硬套乘法與除法法則會算到天荒地老。<strong>對數微分法（Logarithmic Differentiation）</strong>的口訣只有三步：<strong>① 兩邊取 $\ln$（拆成加減乘係數）$\to$ ② 兩邊對 $x$ 隱微分 $\to$ ③ 乘回原函數 $y$</strong>。</p>
+
+<div class="box ex">
+  <span class="label">例題 1　先拆對數再微分</span>
+  <p>求函數 $f(x) = \ln\!\left(\dfrac{x^2\sqrt{3x+1}}{(x+4)^5}\right)$ 在 $x\gt 0$ 時的導數 $f'(x)$。</p>
+  <details><summary>看解析</summary><div>
+    <p>千萬不要直接把整個分式塞進 $\frac{1}{u}\cdot u'$！先用定理 1 的對數律把乘、除、次方全部拆成簡單的加減：</p>
+    $$f(x) = 2\ln x + \frac{1}{2}\ln(3x+1) - 5\ln(x+4).$$
+    <p>現在每一項都是一眼就能看出來的微積分：</p>
+    $$f'(x) = \frac{2}{x} + \frac{1}{2}\cdot\frac{3}{3x+1} - \frac{5}{x+4} = \frac{2}{x} + \frac{3}{2(3x+1)} - \frac{5}{x+4}.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2　對數型的代換積分</span>
+  <p>計算下列積分：(1) $\displaystyle\int \frac{2x+3}{x^2+3x-5}\,dx$；(2) $\displaystyle\int_0^{\ln 3} \frac{e^x}{1+e^x}\,dx$。</p>
+  <details><summary>看解析</summary><div>
+    <p>看見「<strong>分子正好是分母的導數（或常數倍）</strong>」，馬上想到 $\int \frac{u'}{u}\,dx = \ln|u| + C$！</p>
+    <ol>
+      <li>先借用高中學過的變數代換法（嚴格證明見第 4 課）：令 $u = x^2+3x-5$，則 $du = (2x+3)\,dx$，故
+        $$\int \frac{2x+3}{x^2+3x-5}\,dx = \int \frac{du}{u} = \ln|x^2+3x-5| + C.$$
+        （注意：因為 $x^2+3x-5$ 可正可負，絕對值絕對不能省！）</li>
+      <li>令 $u = 1+e^x$，則 $du = e^x\,dx$。當 $x=0$ 時 $u=1+1=2$；當 $x=\ln 3$ 時 $u=1+3=4$。因此：
+        $$\int_0^{\ln 3} \frac{e^x}{1+e^x}\,dx = \int_2^4 \frac{du}{u} = \Big[\ln u\Big]_2^4 = \ln 4 - \ln 2 = \ln\frac{4}{2} = \ln 2.$$</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3　對數微分法處理「變數的變數次方」</span>
+  <p>求下列函數在 $x\gt 0$ 時的導數 $\dfrac{dy}{dx}$：(1) $y = x^{\sin x}$；(2) $y = (x^2+1)^{\ln x}$。</p>
+  <details><summary>看解析</summary><div>
+    <ol>
+      <li>因為 $x\gt 0$，兩邊取自然對數得 $\ln y = (\sin x)\ln x$。兩邊對 $x$ 隱微分（右邊用乘法法則）：
+        $$\frac{y'}{y} = (\cos x)\ln x + \sin x\cdot\frac{1}{x}.$$
+        乘回 $y = x^{\sin x}$，得：
+        $$\frac{dy}{dx} = x^{\sin x}\left(\cos x\ln x + \frac{\sin x}{x}\right).$$
+        （另一種等價寫法：先改寫成 $y = e^{\sin x\ln x}$ 再直接用連鎖律，結果完全相同！）</li>
+      <li>兩邊取自然對數得 $\ln y = (\ln x)\ln(x^2+1)$。兩邊對 $x$ 隱微分：
+        $$\frac{y'}{y} = \frac{1}{x}\ln(x^2+1) + (\ln x)\cdot\frac{2x}{x^2+1}.$$
+        乘回 $y = (x^2+1)^{\ln x}$，得：
+        $$\frac{dy}{dx} = (x^2+1)^{\ln x}\left(\frac{\ln(x^2+1)}{x} + \frac{2x\ln x}{x^2+1}\right).$$</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4　自然常數 $e$ 型的極限計算</span>
+  <p>計算極限：(1) $\displaystyle\lim_{x\to+\infty}\left(1+\frac{3}{x}\right)^{2x}$；(2) $\displaystyle\lim_{x\to 0^+}(1+5x)^{1/x}$。</p>
+  <details><summary>看解析</summary><div>
+    <p>遇到 $1^\infty$ 型極限，最穩健的做法是先取對數、利用 $\lim_{u\to 0}\frac{\ln(1+u)}{u}=1$（或直接配成定理 3 的標準型）：</p>
+    <ol>
+      <li>直接配成標準型：
+        $$\left(1+\frac{3}{x}\right)^{2x} = \left[\left(1+\frac{3}{x}\right)^{x/3}\right]^6 \xrightarrow{x\to+\infty} e^6.$$
+        （亦可用定理 3：$\lim_{x\to+\infty}\left[\left(1+\frac{3}{x}\right)^x\right]^2 = (e^3)^2 = e^6$。）</li>
+      <li>令 $u = 5x$，當 $x\to 0^+$ 時 $u\to 0^+$，且 $\frac{1}{x} = \frac{5}{u}$：
+        $$\lim_{x\to 0^+}(1+5x)^{1/x} = \lim_{u\to 0^+}\left[(1+u)^{1/u}\right]^5 = e^5.$$</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5　從面積定義直接證明對數雙邊不等式</span>
+  <p>證明：對所有 $x\gt 0$，皆有</p>
+  $$\frac{x}{1+x} \lt \ln(1+x) \lt x.$$
+  <details><summary>看解析</summary><div>
+    <p><strong>方法一（直接用面積定義夾擠）</strong>：由定義 1，$\ln(1+x) = \int_1^{1+x}\frac{1}{t}\,dt$。在開區間 $(1, 1+x)$ 內，因為 $1 \lt t \lt 1+x$，取倒數不等號反轉得：</p>
+    $$\frac{1}{1+x} \lt \frac{1}{t} \lt 1.$$
+    <p>對三邊在 $[1, 1+x]$ 上積分（區間長度為 $x\gt 0$，且被積函數在開區間內嚴格滿足不等式），立即得到：</p>
+    $$\frac{1}{1+x}\cdot x \lt \int_1^{1+x}\frac{1}{t}\,dt \lt 1\cdot x \implies \frac{x}{1+x} \lt \ln(1+x) \lt x.$$
+    <p><strong>方法二（第 2 課 MVT）</strong>：對 $\ln t$ 在 $[1, 1+x]$ 上套用 Lagrange 中值定理，存在 $c\in(1,1+x)$ 使 $\frac{\ln(1+x)-\ln 1}{(1+x)-1} = \frac{1}{c}$，故 $\ln(1+x) = \frac{x}{c}$。由 $1\lt c\lt 1+x$ 立得 $\frac{x}{1+x} \lt \frac{x}{c} \lt x$。兩種證法互相印證，非常漂亮！</p>
+  </div></details>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、三角函數的嚴格微積分基礎</h2>
+
+<h3>2.1 為什麼求 $(\sin x)'$ 全靠一個核心極限？</h3>
+<p>把焦點轉向三角函數。在以下所有微積分推導中，角度 $x$ 一律採用<strong>弧度制（radian）</strong>。先試著直接從導數定義出發，把 $\sin x$ 的差商展開（利用<a href="../senior_grade2/lesson_3_和角公式.html">高二第 3 課</a>的和角公式）：</p>
+$$\begin{aligned}
+\frac{\sin(x+h) - \sin x}{h}
+&= \frac{\sin x\cos h + \cos x\sin h - \sin x}{h} \\
+&= \sin x\cdot\frac{\cos h - 1}{h} + \cos x\cdot\frac{\sin h}{h}.
+\end{aligned}$$
+<p>你看！只要我們能嚴格算出這兩個與 $x$ 無關的核心極限：</p>
+$$\lim_{h\to 0}\frac{\sin h}{h} = 1 \qquad \text{與} \qquad \lim_{h\to 0}\frac{\cos h - 1}{h} = 0,$$
+<p>那麼 $(\sin x)' = \sin x\cdot 0 + \cos x\cdot 1 = \cos x$ 就會瞬間掉進我們手裡，而其餘五個三角函數的導數也全都會骨牌般倒下！</p>
+
+<div class="box warn">
+  <span class="label">⚠️ 嚴禁循環論證：絕對不能用 L'Hôpital 法則來證 $\lim_{x\to 0}\frac{\sin x}{x}=1$！</span>
+  <p>很多同學會脫口而出：「$\frac{\sin x}{x}$ 是 $\frac{0}{0}$ 型，套第 2 課的 L'Hôpital 法則，上下微分得 $\lim_{x\to 0}\frac{\cos x}{1} = 1$，秒殺！」</p>
+  <p><strong>大錯特錯！這是典型的循環論證（circular reasoning）。</strong>想想看：你憑什麼知道 $(\sin x)' = \cos x$？正是因為我們剛才寫的差商式裡先用到了 $\lim_{h\to 0}\frac{\sin h}{h}=1$！拿還沒證出來的結論去證明它的前提，邏輯上完全站不住腳。我們必須回到最原始的幾何——<strong>單位圓的面積夾擠</strong>。</p>
+</div>
+
+<div class="box thm">
+  <span class="label">定理 4　三角函數的兩大核心極限（弧度制）</span>
+  $$\lim_{x\to 0}\frac{\sin x}{x} = 1, \qquad \lim_{x\to 0}\frac{1-\cos x}{x} = 0.$$
+</div>
+
+<figure>
+  <svg viewBox="0 0 560 320" width="560" height="320" style="height:auto;" role="img" aria-label="單位圓第一象限面積夾擠 sin x 小於 x 小於 tan x 幾何示意圖">
+  <defs>
+    <marker id="arr-s2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <!-- Outer triangle OAT (light amber) -->
+  <path d="M 105.0,270.0 L 280.0,270.0 L 280.0,82.5 Z" fill="#fef3c7" opacity="0.7" stroke="none"/>
+  <!-- Sector OAP (light blue) -->
+  <path d="M 105.0,270.0 L 280.0,270.0 A 175.0,175.0 0 0,0 224.4,142.0 Z" fill="#dbeafe" opacity="0.85" stroke="none"/>
+  <!-- Inner triangle OAP (light green) -->
+  <path d="M 105.0,270.0 L 280.0,270.0 L 224.4,142.0 Z" fill="#bbf7d0" opacity="0.75" stroke="none"/>
+
+  <!-- Axes -->
+  <line x1="65" y1="270.0" x2="345" y2="270.0" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr-s2)"/>
+  <line x1="105.0" y1="295" x2="105.0" y2="28" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr-s2)"/>
+  <text x="350" y="274.0" font-size="12.5" fill="#5f6b7a" font-style="italic">u</text>
+  <text x="112.0" y="35" font-size="12.5" fill="#5f6b7a" font-style="italic">v</text>
+
+  <!-- Quarter circle -->
+  <path d="M 280.0,270.0 A 175.0,175.0 0 0,0 105.0,95.0" fill="none" stroke="#2f5d8a" stroke-width="2.2"/>
+  <!-- Rays & Segments -->
+  <line x1="105.0" y1="270.0" x2="280.0" y2="82.5" stroke="#1f2933" stroke-width="1.8"/>
+  <line x1="280.0" y1="270.0" x2="280.0" y2="82.5" stroke="#d97706" stroke-width="2.2"/>
+  <line x1="224.4" y1="142.0" x2="280.0" y2="270.0" stroke="#15803d" stroke-width="1.8"/>
+  <line x1="224.4" y1="142.0" x2="224.4" y2="270.0" stroke="#15803d" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <!-- Right-angle marks at Q and A -->
+  <rect x="216.4" y="262.0" width="8" height="8" fill="none" stroke="#15803d" stroke-width="1.1"/>
+  <rect x="272.0" y="262.0" width="8" height="8" fill="none" stroke="#d97706" stroke-width="1.1"/>
+
+  <!-- Angle arc -->
+  <path d="M 141.0,270.0 A 36.0,36.0 0 0,0 129.6,243.7" fill="none" stroke="#1f2933" stroke-width="1.4"/>
+  <text x="151.0" y="256.0" font-size="13" font-weight="700" fill="#1f2933" font-style="italic">x</text>
+
+  <!-- Points -->
+  <circle cx="105.0" cy="270.0" r="3.5" fill="#1f2933"/>
+  <circle cx="280.0" cy="270.0" r="3.8" fill="#2f5d8a"/>
+  <circle cx="224.4" cy="142.0" r="3.8" fill="#15803d"/>
+  <circle cx="280.0" cy="82.5" r="3.8" fill="#d97706"/>
+
+  <!-- Point Labels -->
+  <text x="91.0" y="286.0" font-size="12.5" font-weight="700" fill="#1f2933">O</text>
+  <text x="280.0" y="288.0" text-anchor="middle" font-size="12" font-weight="700" fill="#2f5d8a">A(1, 0)</text>
+  <text x="216.4" y="132.0" text-anchor="end" font-size="12" font-weight="700" fill="#15803d">P(cos x, sin x)</text>
+  <text x="288.0" y="86.5" font-size="12" font-weight="700" fill="#b45309">T(1, tan x)</text>
+  <text x="218.4" y="210.0" text-anchor="end" font-size="11.5" fill="#15803d">sin x</text>
+  <text x="288.0" y="180.2" font-size="11.5" fill="#b45309">tan x</text>
+
+  <!-- Right-side legend box -->
+  <rect x="372" y="48" width="174" height="196" rx="8" fill="#ffffff" stroke="#e4e1d8" stroke-width="1.2"/>
+  <text x="459" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f2933">面積夾擠（0 &lt; x &lt; π/2）</text>
+  <rect x="386" y="88" width="14" height="14" rx="2" fill="#bbf7d0" stroke="#15803d" stroke-width="1"/>
+  <text x="408" y="100" font-size="12" fill="#1f2933">△OAP = ½ sin x</text>
+  <rect x="386" y="118" width="14" height="14" rx="2" fill="#dbeafe" stroke="#2f5d8a" stroke-width="1"/>
+  <text x="408" y="130" font-size="12" fill="#1f2933">扇形 OAP = ½ x</text>
+  <rect x="386" y="148" width="14" height="14" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <text x="408" y="160" font-size="12" fill="#1f2933">△OAT = ½ tan x</text>
+  <line x1="386" y1="178" x2="532" y2="178" stroke="#e4e1d8" stroke-width="1"/>
+  <text x="459" y="200" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2f5d8a">sin x &lt; x &lt; tan x</text>
+  <text x="459" y="224" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dc2626">cos x &lt; (sin x)/x &lt; 1</text>
+</svg>
+  <figcaption>圖 2：單位圓第一象限的面積夾擠。內接三角形 $\triangle OAP$ 落在扇形 $OAP$ 內部，扇形又落在外切直角三角形 $\triangle OAT$ 內部，推得 $\sin x \lt x \lt \tan x$。</figcaption>
+</figure>
+
+<details><summary>展開定理 4 的完整嚴格證明</summary><div>
+  <p><strong>第一步：證明 $\displaystyle\lim_{x\to 0}\frac{\sin x}{x} = 1$。</strong></p>
+  <p>先考慮第一象限的銳角 $0 \lt x \lt \dfrac{\pi}{2}$。如圖 2 所示，在單位圓 $u^2+v^2=1$ 上取定點 $A(1,0)$ 與動點 $P(\cos x, \sin x)$，並過 $A$ 作鉛直切線交射線 $OP$ 於 $T(1,\tan x)$。從包含關係</p>
+  $$\triangle OAP \subset \text{扇形 } OAP \subset \triangle OAT$$
+  <p>比較三者面積（底 $OA=1$，圓半徑 $r=1$，弧度定義使扇形面積為 $\frac{1}{2}r^2 x = \frac{1}{2}x$）：</p>
+  $$\frac{1}{2}\cdot 1\cdot \sin x \;\lt\; \frac{1}{2}\cdot 1^2\cdot x \;\lt\; \frac{1}{2}\cdot 1\cdot \tan x.$$
+  <p>同乘 $2$ 得 $\sin x \lt x \lt \dfrac{\sin x}{\cos x}$。因為 $0\lt x\lt\frac{\pi}{2}$ 時 $\sin x\gt 0$，三邊同除以 $\sin x$ 得：</p>
+  $$1 \;\lt\; \frac{x}{\sin x} \;\lt\; \frac{1}{\cos x}.$$
+  <p>全部取正數倒數（不等號反轉）：</p>
+  $$\cos x \;\lt\; \frac{\sin x}{x} \;\lt\; 1 \qquad \left(0 \lt x \lt \frac{\pi}{2}\right).$$
+  <p>那當 $-\dfrac{\pi}{2} \lt x \lt 0$ 時呢？注意到 $\cos(-x) = \cos x$ 與 $\dfrac{\sin(-x)}{-x} = \dfrac{-\sin x}{-x} = \dfrac{\sin x}{x}$ 都是偶函數，把 $-x\in(0,\frac{\pi}{2})$ 代入上式，不等式原封不動成立！也就是說，對所有 $0 \lt |x| \lt \dfrac{\pi}{2}$：</p>
+  $$\cos x \;\lt\; \frac{\sin x}{x} \;\lt\; 1.$$
+  <p>（註：我們如何嚴格確認 $\lim_{x\to 0}\cos x = 1$？由剛剛的 $0 \lt \sin x \lt x$（對 $0\lt x\lt\frac{\pi}{2}$）配合 $\sin(-x)=-\sin x$ 的奇函數對稱性（並補上 $x=0$），有 $|\sin x|\le |x|$，由夾擠定理得 $\lim_{x\to 0}\sin x = 0$；又在 $|x|\lt\frac{\pi}{2}$ 上 $\cos x\gt 0$，進而 $\cos x = +\sqrt{1-\sin^2 x} \to 1$！）</p>
+  <p>左右兩端當 $x\to 0$ 時都趨近於 $1$，由第 1 課的<strong>夾擠定理</strong>，立即證得 $\displaystyle\lim_{x\to 0}\frac{\sin x}{x} = 1$！</p>
+
+  <p><strong>第二步：證明 $\displaystyle\lim_{x\to 0}\frac{1-\cos x}{x} = 0$。</strong></p>
+  <p>分子分母同乘 $(1+\cos x)$（在 $x\to 0$ 附近不為 $0$）：</p>
+  $$\frac{1-\cos x}{x} = \frac{(1-\cos x)(1+\cos x)}{x(1+\cos x)} = \frac{\sin^2 x}{x(1+\cos x)} = \frac{\sin x}{x}\cdot\frac{\sin x}{1+\cos x}.$$
+  <p>令 $x\to 0$，第一因子趨近於 $1$，第二因子趨近於 $\dfrac{0}{1+1} = 0$，相乘即得 $1\cdot 0 = 0$！</p>
+</div></details>
+
+<div class="box why">
+  <span class="label">💡 為什麼微積分一定要用「弧度制」，不能用「角度制」？</span>
+  <p>回頭看剛剛的證明，扇形面積寫成 $\frac{1}{2}x$ <strong>完全是因為 $x$ 用弧度制</strong>！如果你改用角度制（$x^\circ = \frac{\pi}{180}x$ 弧度），那麼：</p>
+  $$\lim_{x\to 0}\frac{\sin(x^\circ)}{x} = \lim_{x\to 0}\frac{\sin(\frac{\pi}{180}x)}{\frac{\pi}{180}x}\cdot\frac{\pi}{180} = \frac{\pi}{180},$$
+  <p>這樣一來 $\frac{d}{dx}\sin(x^\circ) = \frac{\pi}{180}\cos(x^\circ)$，每次微分都會多吐出一個討厭的常數 $\frac{\pi}{180}$！選用弧度制，就是為了把這個比例常數變成最乾淨的 $1$。</p>
+</div>
+
+<h3>2.2 六大三角函數的導數與基本反導函數</h3>
+<p>有了定理 4，開頭的差商式立刻證明 $(\sin x)' = \cos x$。同樣用和角公式展開 $\cos(x+h)$ 的差商，立得 $(\cos x)' = -\sin x$。接著把 $\tan x = \frac{\sin x}{\cos x}$、$\cot x = \frac{\cos x}{\sin x}$、$\sec x = \frac{1}{\cos x}$、$\csc x = \frac{1}{\sin x}$ 套上除法法則，就能一次收齊六大三角函數的導數與基本反導函數！</p>
+
+<div class="box thm">
+  <span class="label">定理 5　六大三角函數的導數與基本積分公式</span>
+  <table>
+    <tr><th>函數 $f(x)$</th><th>導數 $f'(x)$</th><th>對應基本積分公式</th></tr>
+    <tr><td>$\sin x$</td><td>$\cos x$</td><td>$\displaystyle\int \cos x\,dx = \sin x + C$</td></tr>
+    <tr><td>$\cos x$</td><td>$-\sin x$</td><td>$\displaystyle\int \sin x\,dx = -\cos x + C$</td></tr>
+    <tr><td>$\tan x$</td><td>$\sec^2 x$</td><td>$\displaystyle\int \sec^2 x\,dx = \tan x + C$</td></tr>
+    <tr><td>$\cot x$</td><td>$-\csc^2 x$</td><td>$\displaystyle\int \csc^2 x\,dx = -\cot x + C$</td></tr>
+    <tr><td>$\sec x$</td><td>$\sec x\tan x$</td><td>$\displaystyle\int \sec x\tan x\,dx = \sec x + C$</td></tr>
+    <tr><td>$\csc x$</td><td>$-\csc x\cot x$</td><td>$\displaystyle\int \csc x\cot x\,dx = -\csc x + C$</td></tr>
+  </table>
+  <p>此外（上表與下式均在各自定義域 $\cos x\ne 0$ 或 $\sin x\ne 0$ 上成立，且常數 $+C$ 在各連續區間上可各自獨立），結合第一節的對數積分公式，我們立刻多拿到四個極為常用的三角函數反導函數：</p>
+  $$\int \tan x\,dx = -\ln|\cos x| + C = \ln|\sec x| + C, \qquad \int \cot x\,dx = \ln|\sin x| + C,$$
+  $$\int \sec x\,dx = \ln|\sec x + \tan x| + C, \qquad \int \csc x\,dx = -\ln|\csc x + \cot x| + C.$$
+</div>
+
+<details><summary>看 $\int\tan x\,dx$ 與 $\int\sec x\,dx$ 的推導妙招</summary><div>
+  <ul>
+    <li><strong>推導 $\int\tan x\,dx$</strong>：寫成 $\int\frac{\sin x}{\cos x}\,dx$，令 $u=\cos x$，則 $du = -\sin x\,dx$，故 $\int\frac{-du}{u} = -\ln|u|+C = -\ln|\cos x|+C = \ln|\sec x|+C$。</li>
+    <li><strong>推導 $\int\sec x\,dx$</strong>：這個技巧值得記一輩子——分子分母同乘 $(\sec x + \tan x)$：
+      $$\int \sec x\,dx = \int \frac{\sec x(\sec x + \tan x)}{\sec x + \tan x}\,dx = \int \frac{\sec^2 x + \sec x\tan x}{\sec x + \tan x}\,dx.$$
+      驚喜來了！令分母 $u = \sec x + \tan x$，它的導數恰好是 $du = (\sec x\tan x + \sec^2 x)\,dx$，剛好等於分子！所以原式 $= \int\frac{du}{u} = \ln|\sec x + \tan x| + C$。</li>
+  </ul>
+</div></details>
+
+<div class="box tip">
+  <span class="label">💡 記憶小撇步：「co-」家族導數一律帶負號</span>
+  <p>觀察定理 5 的導數表：$\cos x$、$\cot x$、$\csc x$ 這三個英文以 <strong>co-</strong> 開頭的「餘函數」，微分之後<strong>全部帶有負號</strong>；另外三個（$\sin x, \tan x, \sec x$）全部為正號！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6　不用 L'Hôpital，純用核心極限算三角極限</span>
+  <p>計算下列極限：(1) $\displaystyle\lim_{x\to 0}\frac{\sin(5x)}{\tan(3x)}$；(2) $\displaystyle\lim_{x\to 0}\frac{1-\cos(4x)}{x^2}$。</p>
+  <details><summary>看解析</summary><div>
+    <ol>
+      <li>把 $\tan(3x)$ 拆成 $\frac{\sin(3x)}{\cos(3x)}$，再幫每個 $\sin(kx)$ 配上自己的 $kx$：
+        $$\frac{\sin(5x)}{\tan(3x)} = \frac{\sin(5x)}{5x}\cdot\frac{3x}{\sin(3x)}\cdot\cos(3x)\cdot\frac{5}{3} \xrightarrow{x\to 0} 1\cdot 1\cdot 1\cdot\frac{5}{3} = \frac{5}{3}.$$</li>
+      <li>把 $1-\cos(4x)$ 用半角公式改寫成 $2\sin^2(2x)$（或上下同乘 $1+\cos(4x)$）：
+        $$\frac{1-\cos(4x)}{x^2} = \frac{2\sin^2(2x)}{x^2} = 2\cdot 4\cdot\left(\frac{\sin(2x)}{2x}\right)^2 \xrightarrow{x\to 0} 8\cdot 1^2 = 8.$$
+        （這也順便揭示了常見的極限事實：$\lim_{u\to 0}\frac{1-\cos u}{u^2} = \frac{1}{2}$！）</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7　指數與三角函數的綜合微分與切線</span>
+  <p>(1) 求 $y = e^{-2x}\sec(3x)$ 的導數 $\dfrac{dy}{dx}$；(2) 求曲線 $y = \tan x$ 在 $x = \dfrac{\pi}{4}$ 處的切線方程式。</p>
+  <details><summary>看解析</summary><div>
+    <ol>
+      <li>套用乘法法則與連鎖律：
+        $$\begin{aligned}
+        \frac{dy}{dx} &= (-2e^{-2x})\sec(3x) + e^{-2x}\cdot\sec(3x)\tan(3x)\cdot 3 \\
+        &= e^{-2x}\sec(3x)\big(3\tan(3x) - 2\big).
+        \end{aligned}$$</li>
+      <li>切點坐標：當 $x=\frac{\pi}{4}$ 時，$y = \tan\frac{\pi}{4} = 1$，切點為 $\left(\frac{\pi}{4},\ 1\right)$。切線斜率為 $y'\!\left(\frac{\pi}{4}\right) = \sec^2\frac{\pi}{4} = (\sqrt{2})^2 = 2$。故切線方程式為：
+        $$y - 1 = 2\!\left(x - \frac{\pi}{4}\right) \iff y = 2x + 1 - \frac{\pi}{2}.$$</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8　三角函數的不定積分與定積分</span>
+  <p>計算：(1) $\displaystyle\int \tan(2x)\,dx$；(2) $\displaystyle\int_0^{\pi/3} \sec x\tan x\,dx$；(3) $\displaystyle\int_0^{\pi/4} \sec x\,dx$。</p>
+  <details><summary>看解析</summary><div>
+    <ol>
+      <li>令 $u = 2x$，$du = 2\,dx$，故
+        $$\int \tan(2x)\,dx = \frac{1}{2}\int\tan u\,du = -\frac{1}{2}\ln|\cos(2x)| + C = \frac{1}{2}\ln|\sec(2x)| + C.$$</li>
+      <li>直接用反導函數 $\sec x$：
+        $$\int_0^{\pi/3}\sec x\tan x\,dx = \Big[\sec x\Big]_0^{\pi/3} = \sec\frac{\pi}{3} - \sec 0 = 2 - 1 = 1.$$</li>
+      <li>套用定理 5 的 $\int\sec x\,dx = \ln|\sec x + \tan x| + C$（在 $[0,\frac{\pi}{4}]$ 上 $\sec x+\tan x\gt 0$）：
+        $$\int_0^{\pi/4}\sec x\,dx = \Big[\ln(\sec x + \tan x)\Big]_0^{\pi/4} = \ln(\sqrt{2}+1) - \ln(1+0) = \ln(\sqrt{2}+1).$$</li>
+    </ol>
+  </div></details>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、反三角函數（$\arcsin, \arccos, \arctan, \operatorname{arcsec}$）</h2>
+
+<h3>3.1 為什麼必須限制「主值定義域」？</h3>
+<p>在第一節裡，$\ln x$ 天生嚴格遞增，所以直接翻轉就得到反函數 $e^x$。但三角函數有一個完全不同的特性：<strong>它們都是週期函數</strong>！例如 $\sin 0 = \sin\pi = \sin(2\pi) = 0$，一條水平線會切到無窮多個點，因此整個 $\sin x$ <strong>根本沒有反函數</strong>。</p>
+<p>怎麼辦？數學家的解方很務實：<strong>幫每個三角函數切下一段包含原點附近、嚴格單調（一對一）且涵蓋完整值域的「主值區間（principal branch）」</strong>，只在這一段上定義它的反函數！</p>
+
+<div class="box def">
+  <span class="label">定義 5　四大反三角函數的主值定義域與值域</span>
+  <table>
+    <tr><th>反三角函數</th><th>等價定義</th><th>定義域（輸入 $x$）</th><th>主值值域（輸出 $y$）</th><th>在該區間上的單調性</th></tr>
+    <tr><td>$y = \arcsin x$</td><td>$\sin y = x$</td><td>$[-1,\ 1]$</td><td>$\left[-\dfrac{\pi}{2},\ \dfrac{\pi}{2}\right]$</td><td>嚴格遞增</td></tr>
+    <tr><td>$y = \arccos x$</td><td>$\cos y = x$</td><td>$[-1,\ 1]$</td><td>$[0,\ \pi]$</td><td>嚴格遞減</td></tr>
+    <tr><td>$y = \arctan x$</td><td>$\tan y = x$</td><td>$(-\infty,\ +\infty)$</td><td>$\left(-\dfrac{\pi}{2},\ \dfrac{\pi}{2}\right)$</td><td>嚴格遞增</td></tr>
+    <tr><td>$y = \operatorname{arcsec} x$</td><td>$\sec y = x$</td><td>$(-\infty,-1]\cup[1,+\infty)$</td><td>$\left[0,\ \dfrac{\pi}{2}\right)\cup\left(\dfrac{\pi}{2},\ \pi\right]$</td><td>在兩段上皆嚴格遞增</td></tr>
+  </table>
+  <p>（註：$\arcsin x$ 也常寫作 $\sin^{-1}x$，但請千萬記住這個上標 $-1$ 代表<strong>反函數</strong>，絕不是倒數 $\frac{1}{\sin x}$！本課一律優先寫 $\arcsin, \arccos, \arctan, \operatorname{arcsec}$，徹底杜絕誤會。另外，部分微積分教科書會把 $\operatorname{arcsec} x$ 在 $x\le -1$ 時的值域取成 $[\pi,\frac{3\pi}{2})$ 以省去導數中的絕對值；本課採用與 $\arccos(1/x)$ 一致的標準主值 $\left[0,\frac{\pi}{2}\right)\cup\left(\frac{\pi}{2},\pi\right]$。）</p>
+</div>
+
+<figure>
+  <svg viewBox="0 0 560 280" width="560" height="280" style="height:auto;" role="img" aria-label="反三角函數 y = arctan x 圖形與水平漸近線 y = ±π/2">
+  <defs>
+    <marker id="arr-s3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <!-- Horizontal asymptotes -->
+  <line x1="38" y1="53.6" x2="522" y2="53.6" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <line x1="38" y1="226.4" x2="522" y2="226.4" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <!-- Axes -->
+  <line x1="32" y1="140.0" x2="532" y2="140.0" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr-s3)"/>
+  <line x1="280.0" y1="264" x2="280.0" y2="18" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr-s3)"/>
+  <text x="537" y="144.0" font-size="12.5" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="287.0" y="24" font-size="12.5" fill="#5f6b7a" font-style="italic">y</text>
+
+  <!-- Tangent line at origin y = x (short segment) -->
+  <line x1="229.9" y1="211.5" x2="330.1" y2="68.5" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="290.0" y="198.0" text-anchor="start" font-size="11" fill="#15803d">切線 y = x（斜率 1）</text>
+
+  <!-- Curve y = arctan x -->
+  <path d="M 49.0,217.3 L 52.8,217.2 L 56.7,217.0 L 60.5,216.8 L 64.4,216.7 L 68.2,216.5 L 72.1,216.3 L 76.0,216.1 L 79.8,215.9 L 83.7,215.7 L 87.5,215.5 L 91.3,215.3 L 95.2,215.1 L 99.0,214.9 L 102.9,214.6 L 106.8,214.4 L 110.6,214.1 L 114.5,213.8 L 118.3,213.5 L 122.2,213.2 L 126.0,212.9 L 129.8,212.6 L 133.7,212.2 L 137.5,211.9 L 141.4,211.5 L 145.2,211.1 L 149.1,210.7 L 152.9,210.2 L 156.8,209.7 L 160.6,209.2 L 164.5,208.7 L 168.4,208.1 L 172.2,207.5 L 176.1,206.9 L 179.9,206.2 L 183.8,205.5 L 187.6,204.7 L 191.4,203.8 L 195.3,202.9 L 199.1,202.0 L 203.0,200.9 L 206.8,199.7 L 210.7,198.5 L 214.6,197.1 L 218.4,195.7 L 222.2,194.1 L 226.1,192.3 L 230.0,190.3 L 233.8,188.2 L 237.7,185.8 L 241.5,183.2 L 245.3,180.3 L 249.2,177.1 L 253.0,173.6 L 256.9,169.7 L 260.8,165.5 L 264.6,160.9 L 268.4,156.0 L 272.3,150.9 L 276.2,145.5 L 280.0,140.0 L 283.8,134.5 L 287.7,129.1 L 291.6,124.0 L 295.4,119.1 L 299.2,114.5 L 303.1,110.3 L 306.9,106.4 L 310.8,102.9 L 314.7,99.7 L 318.5,96.8 L 322.3,94.2 L 326.2,91.8 L 330.1,89.7 L 333.9,87.7 L 337.8,85.9 L 341.6,84.3 L 345.4,82.9 L 349.3,81.5 L 353.2,80.3 L 357.0,79.1 L 360.8,78.0 L 364.7,77.1 L 368.6,76.2 L 372.4,75.3 L 376.2,74.5 L 380.1,73.8 L 383.9,73.1 L 387.8,72.5 L 391.7,71.9 L 395.5,71.3 L 399.3,70.8 L 403.2,70.3 L 407.1,69.8 L 410.9,69.3 L 414.8,68.9 L 418.6,68.5 L 422.4,68.1 L 426.3,67.8 L 430.1,67.4 L 434.0,67.1 L 437.9,66.8 L 441.7,66.5 L 445.6,66.2 L 449.4,65.9 L 453.2,65.6 L 457.1,65.4 L 460.9,65.1 L 464.8,64.9 L 468.6,64.7 L 472.5,64.5 L 476.4,64.3 L 480.2,64.1 L 484.1,63.9 L 487.9,63.7 L 491.8,63.5 L 495.6,63.3 L 499.4,63.2 L 503.3,63.0 L 507.1,62.8 L 511.0,62.7" fill="none" stroke="#2f5d8a" stroke-width="2.6"/>
+
+  <!-- Key points: (0,0), (1, pi/4), (-1, -pi/4) -->
+  <circle cx="280.0" cy="140.0" r="3.6" fill="#2f5d8a"/>
+  <circle cx="318.5" cy="96.8" r="3.4" fill="#2f5d8a"/>
+  <circle cx="241.5" cy="183.2" r="3.4" fill="#2f5d8a"/>
+
+  <!-- Tick marks for +-1 -->
+  <line x1="318.5" y1="136.0" x2="318.5" y2="144.0" stroke="#5f6b7a" stroke-width="1.3"/>
+  <line x1="241.5" y1="136.0" x2="241.5" y2="144.0" stroke="#5f6b7a" stroke-width="1.3"/>
+  <text x="318.5" y="157.0" text-anchor="middle" font-size="11.5" fill="#5f6b7a">1</text>
+  <text x="241.5" y="157.0" text-anchor="middle" font-size="11.5" fill="#5f6b7a">−1</text>
+
+  <!-- Asymptote & curve labels -->
+  <text x="518" y="46.6" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626">y = π/2（水平漸近線）</text>
+  <text x="44" y="242.4" font-size="12" font-weight="700" fill="#dc2626">y = −π/2（水平漸近線）</text>
+  <text x="422.5" y="87.1" font-size="13" font-weight="700" fill="#2f5d8a">y = arctan x</text>
+  <text x="327.5" y="108.8" font-size="11" fill="#1f2933">(1, π/4)</text>
+</svg>
+  <figcaption>圖 3：$y=\arctan x$ 定義在整個實數線上，奇函數、處處嚴格遞增，原點切線為 $y=x$，當 $x\to\pm\infty$ 時分別逼近水平漸近線 $y=\pm\frac{\pi}{2}$。</figcaption>
+</figure>
+
+<h3>3.2 用反函數微分定理推導導數（徹底看清 $|x|$ 的來源！）</h3>
+<p>現在把<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">第 2 課</a>的反函數微分定理直接套在四大反三角函數上，會出現一個令人拍案叫絕的現象：<strong>超越函數的導數，居然變回了純粹的代數函數（有理函數與根式）！</strong></p>
+
+<div class="box thm">
+  <span class="label">定理 6　四大反三角函數的導數公式</span>
+  $$\frac{d}{dx}(\arcsin x) = \frac{1}{\sqrt{1-x^2}} \quad (|x|\lt 1), \qquad \frac{d}{dx}(\arccos x) = -\frac{1}{\sqrt{1-x^2}} \quad (|x|\lt 1),$$
+  $$\frac{d}{dx}(\arctan x) = \frac{1}{1+x^2} \quad (x\in\mathbb{R}), \qquad \frac{d}{dx}(\operatorname{arcsec} x) = \frac{1}{|x|\sqrt{x^2-1}} \quad (|x|\gt 1).$$
+</div>
+
+<details><summary>展開定理 6 的完整嚴格推導</summary><div>
+  <ol>
+    <li><strong>$(\arcsin x)'$</strong>：設 $y = \arcsin x$，則 $\sin y = x$ 且 $y\in\left(-\frac{\pi}{2},\frac{\pi}{2}\right)$（對應 $|x|\lt 1$）。在這個開區間上 $\cos y \gt 0$，由第 2 課反函數微分定理（或兩邊對 $x$ 隱微分 $\cos y\cdot y' = 1$）：
+      $$\frac{dy}{dx} = \frac{1}{\cos y} = \frac{1}{+\sqrt{1-\sin^2 y}} = \frac{1}{\sqrt{1-x^2}}.$$
+      （因為 $y\in\left(-\frac{\pi}{2},\frac{\pi}{2}\right)$，$\cos y$ 必定取<strong>正根號</strong>！）</li>
+    <li><strong>$(\arccos x)'$</strong>：設 $y = \arccos x$，則 $\cos y = x$ 且 $y\in(0,\pi)$（對應 $|x|\lt 1$）。在 $(0,\pi)$ 上 $\sin y \gt 0$，兩邊隱微分 $-\sin y\cdot y' = 1$：
+      $$\frac{dy}{dx} = -\frac{1}{\sin y} = -\frac{1}{+\sqrt{1-\cos^2 y}} = -\frac{1}{\sqrt{1-x^2}}.$$</li>
+    <li><strong>$(\arctan x)'$</strong>：設 $y = \arctan x$，則 $\tan y = x$ 且 $y\in\left(-\frac{\pi}{2},\frac{\pi}{2}\right)$。兩邊隱微分 $\sec^2 y\cdot y' = 1$，搭配恆等式 $\sec^2 y = 1 + \tan^2 y$：
+      $$\frac{dy}{dx} = \frac{1}{\sec^2 y} = \frac{1}{1+\tan^2 y} = \frac{1}{1+x^2}.$$
+      全程完全不需要開根號，所以對整個實數線 $\mathbb{R}$ 都平滑可微！</li>
+    <li><strong>$(\operatorname{arcsec} x)'$</strong>：見下方「為什麼」方框的逐象限深度剖析！</li>
+  </ol>
+</div></details>
+
+<div class="box why">
+  <span class="label">💡 為什麼 $(\operatorname{arcsec} x)'$ 的分母一定要加絕對值 $|x|$？</span>
+  <p>這是大一微積分期中考最常失分的地方，我們把它拆成兩個象限一次看透！設 $y = \operatorname{arcsec} x$，則 $\sec y = x$。對兩邊隱微分得 $\sec y\tan y\cdot y' = 1$，也就是：</p>
+  $$\frac{dy}{dx} = \frac{1}{\sec y\tan y} \qquad (|x|\gt 1).$$
+  <p>關鍵來了：$\tan^2 y = \sec^2 y - 1 = x^2 - 1$，所以 $\tan y = \pm\sqrt{x^2-1}$。到底取正還是取負，取決於 $y$ 落在哪個象限：</p>
+  <ul>
+    <li><strong>情況一：$x \gt 1$</strong> $\implies y \in \left(0,\ \dfrac{\pi}{2}\right)$（第一象限）。此時 $\sec y = x \gt 0$ 且 $\tan y \gt 0$，故 $\tan y = +\sqrt{x^2-1}$，分母為：
+      $$\sec y\tan y = x\sqrt{x^2-1} = |x|\sqrt{x^2-1} \gt 0.$$</li>
+    <li><strong>情況二：$x \lt -1$</strong> $\implies y \in \left(\dfrac{\pi}{2},\ \pi\right)$（第二象限）。此時 $\sec y = x \lt 0$，而且第二象限的 $\tan y \lt 0$，所以<strong>必須取負根號</strong> $\tan y = -\sqrt{x^2-1}$！兩負相乘變正：
+      $$\sec y\tan y = x\cdot\left(-\sqrt{x^2-1}\right) = (-x)\sqrt{x^2-1} = |x|\sqrt{x^2-1} \gt 0!$$</li>
+  </ul>
+  <p>用圖形一眼就能驗證：因為 $\sec y = \frac{1}{\cos y}$ 在 $(0,\frac{\pi}{2})$ 與 $(\frac{\pi}{2},\pi)$ 兩段都嚴格遞增，翻轉出來的反函數 $\operatorname{arcsec} x$ 在 $(-\infty,-1)$ 與 $(1,+\infty)$ 兩段也<strong>必定嚴格遞增</strong>，斜率永遠是正的！如果忘了寫絕對值 $|x|$，當 $x\lt -1$ 時就會算出負斜率，立刻露餡。</p>
+</div>
+
+<h3>3.3 由導數反推三大反三角積分公式</h3>
+<p>定理 6 最大的回報不是微分，而是<strong>反過來讀它就能積出原本束手無策的代數分式與根式</strong>！把常數 $1$ 換成一般正數 $a\gt 0$（只要做代換 $u=\frac{x}{a}$ 就能輕鬆推導），我們收下積分學最核心的三大反三角公式：</p>
+
+<div class="box thm">
+  <span class="label">定理 7　三大反三角積分公式（設常數 $a \gt 0$）</span>
+  $$\int \frac{dx}{\sqrt{a^2 - x^2}} = \arcsin\!\left(\frac{x}{a}\right) + C \qquad (|x|\lt a),$$
+  $$\int \frac{dx}{a^2 + x^2} = \frac{1}{a}\arctan\!\left(\frac{x}{a}\right) + C \qquad (x\in\mathbb{R}),$$
+  $$\int \frac{dx}{x\sqrt{x^2 - a^2}} = \frac{1}{a}\operatorname{arcsec}\!\left(\frac{|x|}{a}\right) + C \qquad (|x|\gt a).$$
+  <p>（註：第三式很容易記錯：左邊分母的 $x$ 沒有絕對值，右邊 $\operatorname{arcsec}$ 裡面卻有 $|x|$。驗算一下就懂：當 $x\lt -a$ 時，對 $\frac{1}{a}\operatorname{arcsec}\!\left(-\frac{x}{a}\right)$ 微分，連鎖律多吐出一個負號，正好把分母 $|{-x/a}| = -x/a$ 抵消回 $\frac{1}{x\sqrt{x^2-a^2}}$！若題目已限定 $x\gt a$，則 $|x|=x$，直接寫成 $\frac{1}{a}\operatorname{arcsec}\frac{x}{a}+C$ 即可。）</p>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 三公式的「有沒有前面係數 $\frac{1}{a}$」速記法</span>
+  <p>比較定理 7 的三個公式：$\arcsin\!\left(\frac{x}{a}\right)$ 前面<strong>沒有</strong> $\frac{1}{a}$，而 $\frac{1}{a}\arctan\!\left(\frac{x}{a}\right)$ 與 $\frac{1}{a}\operatorname{arcsec}\!\left(\frac{|x|}{a}\right)$ 前面<strong>都有</strong> $\frac{1}{a}$！你可以用「因次檢查（因次分析）」一秒驗證：把 $x$ 與 $a$ 都想成長度單位（公尺 $\text{m}$），$dx$ 是 $\text{m}$；第一個被積函數 $\frac{dx}{\sqrt{a^2-x^2}}$ 是 $\frac{\text{m}}{\text{m}}$（無因次），所以前面不需 $\frac{1}{a}$；後兩個的分母都是 $\text{m}^2$，整體因次是 $\text{m}^{-1}$，所以前面必須乘上 $\frac{1}{a}$！</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9　反三角函數的代數化簡與畫直角三角形技巧</span>
+  <p>(1) 化簡 $\cos(\arcsin x)$（$|x|\le 1$）與 $\tan(\operatorname{arcsec} x)$（$|x|\ge 1$）；(2) 求 $\sin\!\left(2\arctan\dfrac{3}{4}\right)$ 的精確值。</p>
+  <details><summary>看解析</summary><div>
+    <ol>
+      <li>
+        <ul>
+          <li>設 $\theta = \arcsin x \in \left[-\frac{\pi}{2},\frac{\pi}{2}\right]$，則 $\sin\theta = x$ 且 $\cos\theta \ge 0$，由畢氏恆等式立得 $\cos(\arcsin x) = \cos\theta = \sqrt{1-x^2}$。</li>
+          <li>設 $\phi = \operatorname{arcsec} x$，則 $\sec\phi = x$。<strong>小心象限正負號！</strong>當 $x\ge 1$ 時 $\phi\in[0,\frac{\pi}{2})$，故 $\tan\phi = +\sqrt{x^2-1}$；當 $x\le -1$ 時 $\phi\in(\frac{\pi}{2},\pi]$，故 $\tan\phi = -\sqrt{x^2-1}$！因此必須分段寫：
+            $$\tan(\operatorname{arcsec} x) = \begin{cases} \sqrt{x^2-1}, & x \ge 1, \\ -\sqrt{x^2-1}, & x \le -1. \end{cases}$$</li>
+        </ul>
+      </li>
+      <li>設 $\alpha = \arctan\dfrac{3}{4} \in \left(0,\frac{\pi}{2}\right)$，則 $\tan\alpha = \dfrac{3}{4}$。畫一個對邊 $3$、鄰邊 $4$、斜邊 $5$ 的直角三角形，讀出 $\sin\alpha = \dfrac{3}{5}$、$\cos\alpha = \dfrac{4}{5}$。套用二倍角公式：
+        $$\sin(2\alpha) = 2\sin\alpha\cos\alpha = 2\cdot\frac{3}{5}\cdot\frac{4}{5} = \frac{24}{25}.$$</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10　反三角函數搭配連鎖律求導</span>
+  <p>求下列函數的導數：(1) $f(x) = \arctan(e^{2x})$；(2) $g(x) = \operatorname{arcsec}(3x)$（$|x|\gt\dfrac{1}{3}$）。</p>
+  <details><summary>看解析</summary><div>
+    <ol>
+      <li>由定理 6 與連鎖律：
+        $$f'(x) = \frac{1}{1 + (e^{2x})^2}\cdot (e^{2x})' = \frac{2e^{2x}}{1 + e^{4x}}.$$</li>
+      <li>套用 $(\operatorname{arcsec} u)' = \dfrac{u'}{|u|\sqrt{u^2-1}}$（令 $u=3x$）：
+        $$g'(x) = \frac{3}{|3x|\sqrt{(3x)^2-1}} = \frac{3}{3|x|\sqrt{9x^2-1}} = \frac{1}{|x|\sqrt{9x^2-1}}.$$
+        （特別注意分子的 $3$ 與 $|3x| = 3|x|$ 的 $3$ 約掉後，$|x|$ 仍要保留！）</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11　用「導數為 $0$」證明反三角恆等式（小心斷裂的定義域！）</span>
+  <p>證明下列兩個經典恆等式：</p>
+  <ol>
+    <li>對所有 $x\in[-1,1]$，有 $\arcsin x + \arccos x = \dfrac{\pi}{2}$。</li>
+    <li>對所有 $x\ne 0$，有 $\arctan x + \arctan\!\left(\dfrac{1}{x}\right) = \begin{cases} \dfrac{\pi}{2}, & x\gt 0, \\ -\dfrac{\pi}{2}, & x\lt 0. \end{cases}$</li>
+  </ol>
+  <details><summary>看解析</summary><div>
+    <ol>
+      <li>令 $F(x) = \arcsin x + \arccos x$。在開區間 $(-1,1)$ 上可微，求導得：
+        $$F'(x) = \frac{1}{\sqrt{1-x^2}} + \left(-\frac{1}{\sqrt{1-x^2}}\right) = 0 \qquad (\forall\,x\in(-1,1)).$$
+        由第 2 課 MVT 推論，$F(x)$ 在 $(-1,1)$ 上為常數；又因 $F$ 在閉區間 $[-1,1]$ 上連續，此常數一路延續到端點！代入 $x=0$ 得 $F(0) = \arcsin 0 + \arccos 0 = 0 + \frac{\pi}{2} = \frac{\pi}{2}$，故恆等式成立。</li>
+      <li>令 $G(x) = \arctan x + \arctan\!\left(\dfrac{1}{x}\right)$。對任意 $x\ne 0$ 求導：
+        $$G'(x) = \frac{1}{1+x^2} + \frac{1}{1+(1/x)^2}\cdot\left(-\frac{1}{x^2}\right) = \frac{1}{1+x^2} - \frac{1}{x^2+1} = 0.$$
+        <strong>關鍵細節</strong>：$G(x)$ 的定義域是 $(-\infty,0)\cup(0,+\infty)$，被 $x=0$ 切成了<strong>兩段互不相連的開區間</strong>！第 2 課 MVT 推論只保證「在每一段單獨的區間上分別為常數」，兩段的常數不一定相同！
+        <ul>
+          <li>在 $(0,+\infty)$ 上：代入 $x=1$ 得 $G(1) = \arctan 1 + \arctan 1 = \frac{\pi}{4}+\frac{\pi}{4} = \frac{\pi}{2}$。</li>
+          <li>在 $(-\infty,0)$ 上：代入 $x=-1$ 得 $G(-1) = \arctan(-1)+\arctan(-1) = -\frac{\pi}{4}-\frac{\pi}{4} = -\frac{\pi}{2}$。</li>
+        </ul>
+        這也再次提醒你：使用「$G'=0 \implies G$ 為常數」時，一定要看清楚定義域是否為單一區間！</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 12　配方法與反三角積分</span>
+  <p>計算：(1) $\displaystyle\int \frac{dx}{x^2+4x+13}$；(2) $\displaystyle\int_0^{3/2} \frac{dx}{\sqrt{9-x^2}}$。</p>
+  <details><summary>看解析</summary><div>
+    <ol>
+      <li>分母二次式判別式 $\Delta = 4^2 - 4(13) = -36 \lt 0$（無法實數因式分解），標準起手式就是<strong>配方</strong>！
+        $$x^2 + 4x + 13 = (x+2)^2 + 9 = (x+2)^2 + 3^2.$$
+        令 $u = x+2$（$du = dx$），套用定理 7（$a=3$）：
+        $$\int \frac{dx}{(x+2)^2 + 3^2} = \int \frac{du}{u^2 + 3^2} = \frac{1}{3}\arctan\!\left(\frac{u}{3}\right) + C = \frac{1}{3}\arctan\!\left(\frac{x+2}{3}\right) + C.$$</li>
+      <li>直接套用定理 7 的 $\arcsin$ 公式（$a=3$）：
+        $$\int_0^{3/2}\frac{dx}{\sqrt{3^2-x^2}} = \left[\arcsin\!\left(\frac{x}{3}\right)\right]_0^{3/2} = \arcsin\!\left(\frac{1}{2}\right) - \arcsin 0 = \frac{\pi}{6}.$$</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13　代換法配出 $\operatorname{arcsec}$ 與 $\arctan$ 積分</span>
+  <p>計算：(1) $\displaystyle\int \frac{dx}{x\sqrt{4x^2-9}}$（設 $x\gt \dfrac{3}{2}$）；(2) $\displaystyle\int \frac{e^x}{1+e^{2x}}\,dx$。</p>
+  <details><summary>看解析</summary><div>
+    <ol>
+      <li>看到 $\sqrt{4x^2-9} = \sqrt{(2x)^2 - 3^2}$，令 $u = 2x$（此時 $u\gt 3$），則 $x = \frac{u}{2}$ 且 $dx = \frac{du}{2}$。注意分子分母的 $\frac{1}{2}$ 剛好約掉：
+        $$\int \frac{dx}{x\sqrt{4x^2-9}} = \int \frac{du/2}{(u/2)\sqrt{u^2-3^2}} = \int \frac{du}{u\sqrt{u^2-3^2}} = \frac{1}{3}\operatorname{arcsec}\!\left(\frac{u}{3}\right) + C = \frac{1}{3}\operatorname{arcsec}\!\left(\frac{2x}{3}\right) + C.$$</li>
+      <li>把分母寫成 $1 + (e^x)^2$，令 $u = e^x$，則 $du = e^x\,dx$ 恰好就是分子！
+        $$\int \frac{e^x}{1+e^{2x}}\,dx = \int \frac{du}{1+u^2} = \arctan u + C = \arctan(e^x) + C.$$</li>
+    </ol>
+  </div></details>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、雙曲函數與反雙曲函數</h2>
+
+<h3>4.1 從單位圓到單位雙曲線：為什麼自然界愛用 $\sinh x$ 與 $\cosh x$？</h3>
+<p>在物理與工程領域（例如兩端固定、受重力自然下垂的懸鏈電纜、波導衰減、相對論速度疊加），指數函數 $e^x$ 與 $e^{-x}$ 經常成對出現。更妙的是，任何定義在對稱區間上的函數都能拆成<strong>偶函數＋奇函數</strong>；把這招套在 $e^x$ 上：</p>
+$$e^x = \underbrace{\frac{e^x + e^{-x}}{2}}_{\text{偶函數}} + \underbrace{\frac{e^x - e^{-x}}{2}}_{\text{奇函數}}.$$
+<p>這兩個對稱與反對稱組合太重要了，數學家直接賦予它們專屬名字——<strong>雙曲餘弦（$\cosh x$）</strong>與<strong>雙曲正弦（$\sinh x$）</strong>！</p>
+
+<div class="box def">
+  <span class="label">定義 6　六大雙曲函數（Hyperbolic Functions）</span>
+  <p>對任意實數 $x\in\mathbb{R}$，定義：</p>
+  $$\sinh x := \frac{e^x - e^{-x}}{2}, \qquad \cosh x := \frac{e^x + e^{-x}}{2}, \qquad \tanh x := \frac{\sinh x}{\cosh x} = \frac{e^x - e^{-x}}{e^x + e^{-x}},$$
+  $$\operatorname{csch} x := \frac{1}{\sinh x}\ (x\ne 0), \qquad \operatorname{sech} x := \frac{1}{\cosh x}, \qquad \coth x := \frac{\cosh x}{\sinh x}\ (x\ne 0).$$
+  <p>從定義一眼可見：$\cosh 0 = 1$、$\sinh 0 = 0$、$\cosh x \ge 1$ 恆成立（由算幾不等式 $\frac{e^x+e^{-x}}{2}\ge\sqrt{e^x e^{-x}}=1$）；$\cosh(-x)=\cosh x$（偶函數），$\sinh(-x)=-\sinh x$、$\tanh(-x)=-\tanh x$（奇函數）。</p>
+</div>
+
+<p>為什麼它們叫「雙曲」函數？算一下 $\cosh^2 x - \sinh^2 x$ 你就秒懂了：</p>
+$$\cosh^2 x - \sinh^2 x = \left(\frac{e^x+e^{-x}}{2}\right)^2 - \left(\frac{e^x-e^{-x}}{2}\right)^2 = \frac{(e^{2x}+2+e^{-2x}) - (e^{2x}-2+e^{-2x})}{4} = \frac{4}{4} = 1!$$
+<p>這意味著，正如 $(\cos t, \sin t)$ 永遠落在<strong>單位圓</strong> $X^2 + Y^2 = 1$ 上，點 $(\cosh t, \sinh t)$ 永遠落在<strong>單位雙曲線</strong> $X^2 - Y^2 = 1$ 的右支（$X\ge 1$）上！下表列出三角函數與雙曲函數的平行對照：</p>
+
+<table>
+  <tr><th>性質</th><th>三角函數（圓函數）</th><th>雙曲函數</th></tr>
+  <tr><td>參數曲線</td><td>單位圓 $X^2 + Y^2 = 1$</td><td>單位雙曲線右支 $X^2 - Y^2 = 1$（$X\ge 1$）</td></tr>
+  <tr><td>核心平方恆等式</td><td>$\cos^2 x + \sin^2 x = 1$</td><td>$\cosh^2 x - \sinh^2 x = 1$</td></tr>
+  <tr><td>除 $\cos^2 x$／$\cosh^2 x$</td><td>$1 + \tan^2 x = \sec^2 x$</td><td>$1 - \tanh^2 x = \operatorname{sech}^2 x$</td></tr>
+  <tr><td>和角公式（正弦）</td><td>$\sin(x+y)=\sin x\cos y+\cos x\sin y$</td><td>$\sinh(x+y)=\sinh x\cosh y+\cosh x\sinh y$</td></tr>
+  <tr><td>和角公式（餘弦）</td><td>$\cos(x+y)=\cos x\cos y\mathbf{-}\sin x\sin y$</td><td>$\cosh(x+y)=\cosh x\cosh y\mathbf{+}\sinh x\sinh y$</td></tr>
+  <tr><td>倍角公式</td><td>$\cos(2x)=\cos^2 x - \sin^2 x$</td><td>$\cosh(2x)=\cosh^2 x + \sinh^2 x = 2\cosh^2 x - 1 = 1 + 2\sinh^2 x$</td></tr>
+</table>
+
+<div class="box tip">
+  <span class="label">💡 Osborn 法則：從三角恆等式一秒轉出雙曲恆等式</span>
+  <p>比較上表左右兩欄，你會發現一個超神奇的規律：凡是三角恆等式裡出現「<strong>兩個 $\sin$ 相乘</strong>」（包含 $\sin^2 x$、$\sin x\sin y$ 或隱藏在 $\tan^2 x = \frac{\sin^2 x}{\cos^2 x}$ 裡的 $\sin^2 x$），換成雙曲函數時<strong>把那一項的正負號反轉</strong>即可！例如 $\cos^2 x + \sin^2 x = 1 \to \cosh^2 x - \sinh^2 x = 1$；$\cos(x+y)=\cos x\cos y - \sin x\sin y \to \cosh(x+y)=\cosh x\cosh y + \sinh x\sinh y$。</p>
+</div>
+
+<figure>
+  <svg viewBox="0 0 560 300" width="560" height="300" style="height:auto;" role="img" aria-label="雙曲函數 y = cosh x 與 y = sinh x 圖形與指數漸近曲線">
+  <defs>
+    <marker id="arr-s4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <!-- Axes -->
+  <line x1="36" y1="160.0" x2="528" y2="160.0" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr-s4)"/>
+  <line x1="280.0" y1="286" x2="280.0" y2="18" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr-s4)"/>
+  <text x="533" y="164.0" font-size="12.5" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="287.0" y="24" font-size="12.5" fill="#5f6b7a" font-style="italic">y</text>
+
+  <!-- Asymptotic exponential envelopes -->
+  <path d="M 253.6,150.7 L 257.3,150.3 L 261.1,149.9 L 264.8,149.5 L 268.6,149.0 L 272.3,148.5 L 276.0,148.1 L 279.8,147.5 L 283.5,147.0 L 287.3,146.4 L 291.0,145.8 L 294.7,145.2 L 298.5,144.6 L 302.2,143.9 L 306.0,143.2 L 309.7,142.5 L 313.4,141.7 L 317.2,140.9 L 320.9,140.1 L 324.7,139.2 L 328.4,138.3 L 332.1,137.4 L 335.9,136.4 L 339.6,135.4 L 343.4,134.3 L 347.1,133.2 L 350.8,132.0 L 354.6,130.8 L 358.3,129.6 L 362.1,128.2 L 365.8,126.9 L 369.5,125.4 L 373.3,123.9 L 377.0,122.4 L 380.8,120.7 L 384.5,119.0 L 388.2,117.2 L 392.0,115.4 L 395.7,113.4 L 399.5,111.4 L 403.2,109.3 L 406.9,107.1 L 410.7,104.8 L 414.4,102.4 L 418.2,99.9 L 421.9,97.3 L 425.6,94.6 L 429.4,91.7 L 433.1,88.8 L 436.9,85.7 L 440.6,82.5 L 444.3,79.1 L 448.1,75.6 L 451.8,71.9 L 455.6,68.1 L 459.3,64.1 L 463.0,59.9 L 466.8,55.6 L 470.5,51.1 L 474.3,46.3 L 478.0,41.4" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <path d="M 82.0,41.4 L 85.7,46.3 L 89.5,51.1 L 93.2,55.6 L 97.0,59.9 L 100.7,64.1 L 104.4,68.1 L 108.2,71.9 L 111.9,75.6 L 115.7,79.1 L 119.4,82.5 L 123.1,85.7 L 126.9,88.8 L 130.6,91.7 L 134.4,94.6 L 138.1,97.3 L 141.8,99.9 L 145.6,102.4 L 149.3,104.8 L 153.1,107.1 L 156.8,109.3 L 160.5,111.4 L 164.3,113.4 L 168.0,115.4 L 171.8,117.2 L 175.5,119.0 L 179.2,120.7 L 183.0,122.4 L 186.7,123.9 L 190.5,125.4 L 194.2,126.9 L 197.9,128.2 L 201.7,129.6 L 205.4,130.8 L 209.2,132.0 L 212.9,133.2 L 216.6,134.3 L 220.4,135.4 L 224.1,136.4 L 227.9,137.4 L 231.6,138.3 L 235.3,139.2 L 239.1,140.1 L 242.8,140.9 L 246.6,141.7 L 250.3,142.5 L 254.0,143.2 L 257.8,143.9 L 261.5,144.6 L 265.3,145.2 L 269.0,145.8 L 272.7,146.4 L 276.5,147.0 L 280.2,147.5 L 284.0,148.1 L 287.7,148.5 L 291.4,149.0 L 295.2,149.5 L 298.9,149.9 L 302.7,150.3 L 306.4,150.7" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 4"/>
+
+  <!-- Curves -->
+  <path d="M 82.0,40.1 L 86.0,45.2 L 89.9,50.2 L 93.9,54.9 L 97.8,59.4 L 101.8,63.6 L 105.8,67.7 L 109.7,71.6 L 113.7,75.4 L 117.6,78.9 L 121.6,82.3 L 125.6,85.5 L 129.5,88.6 L 133.5,91.6 L 137.4,94.4 L 141.4,97.0 L 145.4,99.6 L 149.3,102.0 L 153.3,104.3 L 157.2,106.5 L 161.2,108.5 L 165.2,110.5 L 169.1,112.4 L 173.1,114.2 L 177.0,115.8 L 181.0,117.4 L 185.0,118.9 L 188.9,120.4 L 192.9,121.7 L 196.8,123.0 L 200.8,124.2 L 204.8,125.3 L 208.7,126.3 L 212.7,127.3 L 216.6,128.2 L 220.6,129.1 L 224.6,129.9 L 228.5,130.6 L 232.5,131.3 L 236.4,131.9 L 240.4,132.4 L 244.4,132.9 L 248.3,133.4 L 252.3,133.7 L 256.2,134.1 L 260.2,134.4 L 264.2,134.6 L 268.1,134.8 L 272.1,134.9 L 276.0,135.0 L 280.0,135.0 L 284.0,135.0 L 287.9,134.9 L 291.9,134.8 L 295.8,134.6 L 299.8,134.4 L 303.8,134.1 L 307.7,133.7 L 311.7,133.4 L 315.6,132.9 L 319.6,132.4 L 323.6,131.9 L 327.5,131.3 L 331.5,130.6 L 335.4,129.9 L 339.4,129.1 L 343.4,128.2 L 347.3,127.3 L 351.3,126.3 L 355.2,125.3 L 359.2,124.2 L 363.2,123.0 L 367.1,121.7 L 371.1,120.4 L 375.0,118.9 L 379.0,117.4 L 383.0,115.8 L 386.9,114.2 L 390.9,112.4 L 394.8,110.5 L 398.8,108.5 L 402.8,106.5 L 406.7,104.3 L 410.7,102.0 L 414.6,99.6 L 418.6,97.0 L 422.6,94.4 L 426.5,91.6 L 430.5,88.6 L 434.4,85.5 L 438.4,82.3 L 442.4,78.9 L 446.3,75.4 L 450.3,71.6 L 454.2,67.7 L 458.2,63.6 L 462.2,59.4 L 466.1,54.9 L 470.1,50.2 L 474.0,45.2 L 478.0,40.1" fill="none" stroke="#2f5d8a" stroke-width="2.6"/>
+  <path d="M 82.0,277.3 L 86.0,272.0 L 89.9,266.9 L 93.9,262.1 L 97.8,257.5 L 101.8,253.1 L 105.8,248.8 L 109.7,244.7 L 113.7,240.9 L 117.6,237.1 L 121.6,233.6 L 125.6,230.1 L 129.5,226.9 L 133.5,223.7 L 137.4,220.7 L 141.4,217.8 L 145.4,215.0 L 149.3,212.4 L 153.3,209.8 L 157.2,207.3 L 161.2,205.0 L 165.2,202.7 L 169.1,200.5 L 173.1,198.4 L 177.0,196.4 L 181.0,194.4 L 185.0,192.6 L 188.9,190.7 L 192.9,189.0 L 196.8,187.3 L 200.8,185.7 L 204.8,184.1 L 208.7,182.5 L 212.7,181.0 L 216.6,179.6 L 220.6,178.2 L 224.6,176.8 L 228.5,175.5 L 232.5,174.2 L 236.4,172.9 L 240.4,171.6 L 244.4,170.4 L 248.3,169.2 L 252.3,168.0 L 256.2,166.8 L 260.2,165.7 L 264.2,164.5 L 268.1,163.4 L 272.1,162.3 L 276.0,161.1 L 280.0,160.0 L 284.0,158.9 L 287.9,157.7 L 291.9,156.6 L 295.8,155.5 L 299.8,154.3 L 303.8,153.2 L 307.7,152.0 L 311.7,150.8 L 315.6,149.6 L 319.6,148.4 L 323.6,147.1 L 327.5,145.8 L 331.5,144.5 L 335.4,143.2 L 339.4,141.8 L 343.4,140.4 L 347.3,139.0 L 351.3,137.5 L 355.2,135.9 L 359.2,134.3 L 363.2,132.7 L 367.1,131.0 L 371.1,129.3 L 375.0,127.4 L 379.0,125.6 L 383.0,123.6 L 386.9,121.6 L 390.9,119.5 L 394.8,117.3 L 398.8,115.0 L 402.8,112.7 L 406.7,110.2 L 410.7,107.6 L 414.6,105.0 L 418.6,102.2 L 422.6,99.3 L 426.5,96.3 L 430.5,93.1 L 434.4,89.9 L 438.4,86.4 L 442.4,82.9 L 446.3,79.1 L 450.3,75.3 L 454.2,71.2 L 458.2,66.9 L 462.2,62.5 L 466.1,57.9 L 470.1,53.1 L 474.0,48.0 L 478.0,42.7" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+
+  <!-- Key points -->
+  <circle cx="280.0" cy="135.0" r="3.8" fill="#2f5d8a"/>
+  <circle cx="280.0" cy="160.0" r="3.6" fill="#dc2626"/>
+
+  <!-- Labels (all strictly within x in [40, 520], y in [28, 280]) -->
+  <text x="272.0" y="129.0" text-anchor="end" font-size="11.5" font-weight="700" fill="#2f5d8a">(0, 1)</text>
+  <text x="272.0" y="175.0" text-anchor="end" font-size="11.5" fill="#5f6b7a">O</text>
+  <text x="152.4" y="91.8" text-anchor="start" font-size="12.5" font-weight="700" fill="#2f5d8a">y = cosh x（偶函數）</text>
+  <text x="143.6" y="234.2" text-anchor="start" font-size="12.5" font-weight="700" fill="#dc2626">y = sinh x（奇函數）</text>
+  <text x="416.4" y="119.1" text-anchor="start" font-size="11.5" fill="#64748b">漸近 y = ½eˣ</text>
+  <text x="64.0" y="92.0" text-anchor="start" font-size="11.5" fill="#64748b">y = ½e⁻ˣ</text>
+
+  <!-- Ticks on x-axis -->
+  <line x1="368.0" y1="156.0" x2="368.0" y2="164.0" stroke="#5f6b7a" stroke-width="1.2"/>
+  <line x1="192.0" y1="156.0" x2="192.0" y2="164.0" stroke="#5f6b7a" stroke-width="1.2"/>
+  <text x="368.0" y="177.0" text-anchor="middle" font-size="11.5" fill="#5f6b7a">1</text>
+  <text x="192.0" y="177.0" text-anchor="middle" font-size="11.5" fill="#5f6b7a">−1</text>
+</svg>
+  <figcaption>圖 4：$y=\cosh x$（偶函數，最小值 $1$，形如自然下垂的懸鏈線）與 $y=\sinh x$（奇函數，嚴格遞增）；當 $x\to+\infty$ 時兩者皆緊貼 $y=\frac{1}{2}e^x$。</figcaption>
+</figure>
+
+<h3>4.2 雙曲函數的導數與基本積分</h3>
+<p>因為雙曲函數就是 $e^x$ 與 $e^{-x}$ 的線性組合，微分完全不需要新極限，直接用 $(e^x)'=e^x$ 與 $(e^{-x})'=-e^{-x}$ 一行就算出：</p>
+$$(\sinh x)' = \frac{e^x - (-e^{-x})}{2} = \frac{e^x + e^{-x}}{2} = \cosh x, \qquad (\cosh x)' = \frac{e^x + (-e^{-x})}{2} = \frac{e^x - e^{-x}}{2} = \sinh x.$$
+<p>請把眼睛睜大看第二式：<strong>$(\cosh x)' = +\sinh x$，沒有負號！</strong>再用除法法則算完其餘四個，整理成定理 8：</p>
+
+<div class="box thm">
+  <span class="label">定理 8　六大雙曲函數的導數與基本積分</span>
+  <table>
+    <tr><th>函數 $f(x)$</th><th>導數 $f'(x)$</th><th>對應基本積分</th></tr>
+    <tr><td>$\sinh x$</td><td>$\cosh x$</td><td>$\displaystyle\int \cosh x\,dx = \sinh x + C$</td></tr>
+    <tr><td>$\cosh x$</td><td>$\sinh x$（<strong>無負號！</strong>）</td><td>$\displaystyle\int \sinh x\,dx = \cosh x + C$</td></tr>
+    <tr><td>$\tanh x$</td><td>$\operatorname{sech}^2 x$</td><td>$\displaystyle\int \operatorname{sech}^2 x\,dx = \tanh x + C$</td></tr>
+    <tr><td>$\coth x$</td><td>$-\operatorname{csch}^2 x$</td><td>$\displaystyle\int \operatorname{csch}^2 x\,dx = -\coth x + C$</td></tr>
+    <tr><td>$\operatorname{sech} x$</td><td>$-\operatorname{sech} x\tanh x$（<strong>有負號！</strong>）</td><td>$\displaystyle\int \operatorname{sech} x\tanh x\,dx = -\operatorname{sech} x + C$</td></tr>
+    <tr><td>$\operatorname{csch} x$</td><td>$-\operatorname{csch} x\coth x$</td><td>$\displaystyle\int \operatorname{csch} x\coth x\,dx = -\operatorname{csch} x + C$</td></tr>
+  </table>
+  <p>此外（上表中 $\coth x, \operatorname{csch} x$ 皆於 $x\ne 0$ 上成立），$\displaystyle\int \tanh x\,dx = \int\frac{\sinh x}{\cosh x}\,dx = \ln(\cosh x) + C$（因為 $\cosh x\ge 1\gt 0$，連絕對值都省了！）。</p>
+</div>
+
+<h3>4.3 反雙曲函數：為什麼它們全都能寫成對數？</h3>
+<p>由定理 8 知 $(\sinh x)'=\cosh x\gt 0$、$(\tanh x)'=\operatorname{sech}^2 x\gt 0$，故 $\sinh x$（值域 $\mathbb{R}$）與 $\tanh x$（值域 $(-1,1)$）在整個 $\mathbb{R}$ 上嚴格遞增，直接存在反函數；$\cosh x$ 是偶函數，所以我們把它的主值定義域限制在 $[0,+\infty)$（嚴格遞增，值域為 $[1,+\infty)$）上再取反函數。</p>
+
+<div class="box def">
+  <span class="label">定義 7　三大反雙曲函數（Inverse Hyperbolic Functions）</span>
+  <ul>
+    <li>$y = \operatorname{arsinh} x \iff \sinh y = x$，定義域 $\mathbb{R}$，值域 $\mathbb{R}$。</li>
+    <li>$y = \operatorname{arcosh} x \iff \cosh y = x$ 且 $y \ge 0$，定義域 $[1,+\infty)$，值域 $[0,+\infty)$。</li>
+    <li>$y = \operatorname{artanh} x \iff \tanh y = x$，定義域 $(-1, 1)$，值域 $\mathbb{R}$。</li>
+  </ul>
+  <p>（註：「ar-」代表 area，來自雙曲扇形的面積意義——課後習題第 11 題將帶你親手證明這件事！有些書籍記作 $\sinh^{-1}x$ 或 $\operatorname{arcsinh}x$。）</p>
+</div>
+
+<p>反三角函數沒辦法寫成實數對數，但<strong>雙曲函數本來就是 $e^y$ 造出來的</strong>，所以解出 $y$ 只需要解一個關於 $e^y$ 的一元二次方程式再取 $\ln$（例如對 $\operatorname{arcosh} x$，由 $\frac{e^y+e^{-y}}{2}=x$ 解得兩正根 $e^y = x \pm \sqrt{x^2-1}$，因主值規定 $y\ge 0 \iff e^y\ge 1$ 故取正號）——反雙曲函數全都是「披著外衣的對數函數」！</p>
+
+<div class="box thm">
+  <span class="label">定理 9　反雙曲函數的對數顯式公式</span>
+  $$\operatorname{arsinh} x = \ln\!\left(x + \sqrt{x^2+1}\right) \qquad (x\in\mathbb{R}),$$
+  $$\operatorname{arcosh} x = \ln\!\left(x + \sqrt{x^2-1}\right) \qquad (x\ge 1),$$
+  $$\operatorname{artanh} x = \frac{1}{2}\ln\!\left(\frac{1+x}{1-x}\right) \qquad (|x|\lt 1).$$
+</div>
+
+<div class="box thm">
+  <span class="label">定理 10　反雙曲函數的導數與對應積分公式</span>
+  $$\frac{d}{dx}(\operatorname{arsinh} x) = \frac{1}{\sqrt{x^2+1}} \quad (x\in\mathbb{R}), \qquad \frac{d}{dx}(\operatorname{arcosh} x) = \frac{1}{\sqrt{x^2-1}} \quad (x\gt 1),$$
+  $$\frac{d}{dx}(\operatorname{artanh} x) = \frac{1}{1-x^2} \quad (|x|\lt 1).$$
+  <p>反過來讀，立刻得到兩條超好用的根式積分公式（對常數 $a\gt 0$）：</p>
+  $$\int \frac{dx}{\sqrt{x^2+a^2}} = \operatorname{arsinh}\!\left(\frac{x}{a}\right) + C = \ln\!\left(x + \sqrt{x^2+a^2}\right) + C_1,$$
+  $$\int \frac{dx}{\sqrt{x^2-a^2}} = \operatorname{arcosh}\!\left(\frac{x}{a}\right) + C = \ln\!\left(x + \sqrt{x^2-a^2}\right) + C_1 \quad (x\gt a).$$
+  <p>（註：$\ln\!\left(\frac{x+\sqrt{x^2\pm a^2}}{a}\right) = \ln(x+\sqrt{x^2\pm a^2}) - \ln a$，常數 $-\ln a$ 直接吸收進 $C_1$ 裡！）</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14　由一個雙曲函數值求其他值與 $e^x$</span>
+  <p>已知 $\sinh x = \dfrac{3}{4}$，求 $\cosh x$、$\tanh x$ 與 $e^x$ 的精確值。</p>
+  <details><summary>看解析</summary><div>
+    <p>由恆等式 $\cosh^2 x - \sinh^2 x = 1$ 與 $\cosh x \ge 1 \gt 0$：</p>
+    $$\cosh x = \sqrt{1 + \sinh^2 x} = \sqrt{1 + \frac{9}{16}} = \sqrt{\frac{25}{16}} = \frac{5}{4}.$$
+    <p>因此：</p>
+    $$\tanh x = \frac{\sinh x}{\cosh x} = \frac{3/4}{5/4} = \frac{3}{5}.$$
+    <p>最後利用 $e^x = \cosh x + \sinh x$，一行算出：</p>
+    $$e^x = \frac{5}{4} + \frac{3}{4} = 2 \quad (\text{亦即 } x = \ln 2).$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15　雙曲倍角公式證明與降次積分</span>
+  <p>(1) 證明 $\cosh(2x) = 2\cosh^2 x - 1 = 1 + 2\sinh^2 x$；(2) 據此計算定積分 $\displaystyle\int_0^{\ln 2} \sinh^2 x\,dx$。</p>
+  <details><summary>看解析</summary><div>
+    <ol>
+      <li>直接從定義展開右邊：$$1 + 2\sinh^2 x = 1 + 2\left(\frac{e^x-e^{-x}}{2}\right)^2 = 1 + \frac{e^{2x}-2+e^{-2x}}{2} = \frac{e^{2x}+e^{-2x}}{2} = \cosh(2x).$$ 再把 $\sinh^2 x = \cosh^2 x - 1$ 代入即得 $1 + 2(\cosh^2 x - 1) = 2\cosh^2 x - 1$。</li>
+      <li>由第 (1) 題解出降次公式 $\sinh^2 x = \dfrac{\cosh(2x) - 1}{2}$，直接積分：
+        $$\begin{aligned}
+        \int_0^{\ln 2} \sinh^2 x\,dx &= \int_0^{\ln 2}\frac{\cosh(2x) - 1}{2}\,dx = \left[\frac{\sinh(2x)}{4} - \frac{x}{2}\right]_0^{\ln 2} \\
+        &= \frac{\sinh(2\ln 2)}{4} - \frac{\ln 2}{2}.
+        \end{aligned}$$
+        計算 $$\sinh(2\ln 2) = \sinh(\ln 4) = \frac{e^{\ln 4} - e^{-\ln 4}}{2} = \frac{4 - \frac{1}{4}}{2} = \frac{15}{8},$$ 代回即得：
+        $$\int_0^{\ln 2} \sinh^2 x\,dx = \frac{15/8}{4} - \frac{\ln 2}{2} = \frac{15}{32} - \frac{\ln 2}{2}.$$</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 16　親手推導 $\operatorname{arsinh} x$ 的對數公式與導數</span>
+  <p>(1) 證明 $\operatorname{arsinh} x = \ln(x+\sqrt{x^2+1})$；(2) 分別用「反函數微分定理」與「對數公式直接微分」兩種方法驗證 $(\operatorname{arsinh} x)' = \dfrac{1}{\sqrt{x^2+1}}$。</p>
+  <details><summary>看解析</summary><div>
+    <ol>
+      <li>設 $y = \operatorname{arsinh} x$，則 $x = \sinh y = \dfrac{e^y - e^{-y}}{2}$。兩邊同乘 $2e^y$ 並移項：
+        $$(e^y)^2 - 2x(e^y) - 1 = 0.$$
+        將它看成關於 $u = e^y$ 的一元二次方程式，套用公式解：
+        $$e^y = \frac{2x \pm \sqrt{4x^2 + 4}}{2} = x \pm \sqrt{x^2 + 1}.$$
+        因為 $\sqrt{x^2+1} \gt |x| \ge x$，所以 $x - \sqrt{x^2+1} \lt 0$，但 $e^y \gt 0$ 恆為正，故<strong>只能取正號</strong>！兩邊取 $\ln$ 得 $y = \ln(x+\sqrt{x^2+1})$。</li>
+      <li>
+        <ul>
+          <li><strong>方法一（反函數微分）</strong>：由 $\sinh y = x$ 隱微分得 $\cosh y\cdot y' = 1$。因為 $\cosh y = +\sqrt{1+\sinh^2 y} = \sqrt{1+x^2}$，故 $y' = \dfrac{1}{\sqrt{x^2+1}}$。</li>
+          <li><strong>方法二（對數公式直接微分）</strong>：
+            $$\frac{d}{dx}\ln\!\left(x+\sqrt{x^2+1}\right) = \frac{1 + \dfrac{x}{\sqrt{x^2+1}}}{x + \sqrt{x^2+1}} = \frac{\dfrac{\sqrt{x^2+1}+x}{\sqrt{x^2+1}}}{x+\sqrt{x^2+1}} = \frac{1}{\sqrt{x^2+1}}.$$
+            分子分母的 $x+\sqrt{x^2+1}$ 完美約分！</li>
+        </ul>
+      </li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 17　反雙曲函數的微分與定積分應用</span>
+  <p>(1) 求 $f(x) = \operatorname{artanh}(\sin x)$ 在 $|x|\lt \dfrac{\pi}{2}$ 時的導數並化到最簡；(2) 計算定積分 $\displaystyle\int_0^3 \frac{dx}{\sqrt{x^2+16}}$。</p>
+  <details><summary>看解析</summary><div>
+    <ol>
+      <li>當 $|x|\lt\frac{\pi}{2}$ 時，$|\sin x|\lt 1$ 且 $\cos x \gt 0$。套用定理 10 與連鎖律：
+        $$f'(x) = \frac{1}{1 - \sin^2 x}\cdot\cos x = \frac{\cos x}{\cos^2 x} = \frac{1}{\cos x} = \sec x.$$
+        （這竟然給出了 $\int\sec x\,dx$ 的另一種等價寫法：$\operatorname{artanh}(\sin x)+C = \frac{1}{2}\ln\frac{1+\sin x}{1-\sin x}+C$！）</li>
+      <li>套用定理 10（$a=4$）：
+        $$\begin{aligned}
+        \int_0^3 \frac{dx}{\sqrt{x^2+4^2}} &= \left[\ln\!\left(x+\sqrt{x^2+16}\right)\right]_0^3 \\
+        &= \ln(3 + 5) - \ln(0 + 4) = \ln 8 - \ln 4 = \ln\frac{8}{4} = \ln 2.
+        \end{aligned}$$</li>
+    </ol>
+  </div></details>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、超越函數的相關變率、最佳化與初等積分的邊界</h2>
+
+<h3>5.1 相關變率與最佳化實戰</h3>
+<p>把前面四節的武器全部集結起來，你會發現真實世界裡的追蹤視角、最佳觀賞距離、指數衰減極值與懸掛電纜幾何，背後幾乎都離不開超越函數的微分與極值分析。</p>
+
+<div class="box ex">
+  <span class="label">例題 18　相關變率：無人機追蹤鏡頭的仰角變化率</span>
+  <p>一架無人機從平坦地面上的起飛點 $A$ 垂直向上起飛，地面觀測站 $O$ 距離 $A$ 點 $40\text{ m}$。當無人機飛到高度 $h = 30\text{ m}$ 且正以 $\dfrac{dh}{dt} = 5\text{ m/s}$ 的速度上升時，觀測站鏡頭的仰角 $\theta$ 變化率 $\dfrac{d\theta}{dt}$ 是多少 $\text{rad/s}$？</p>
+  <details><summary>看解析</summary><div>
+    <p>設時刻 $t$ 時無人機高度為 $h(t)$、鏡頭仰角為 $\theta(t)$，直角三角形給出關係式：</p>
+    $$\tan\theta = \frac{h}{40} \qquad \left(\text{或寫成 } \theta = \arctan\!\left(\frac{h}{40}\right)\right).$$
+    <p><strong>方法一（用 $\arctan$ 直接微分）</strong>：對 $t$ 套用連鎖律：</p>
+    $$\frac{d\theta}{dt} = \frac{1}{1 + (h/40)^2}\cdot\frac{1}{40}\frac{dh}{dt}.$$
+    <p>代入 $h=30$ 與 $\dfrac{dh}{dt} = 5$：</p>
+    $$\frac{d\theta}{dt} = \frac{1}{1 + (3/4)^2}\cdot\frac{5}{40} = \frac{1}{25/16}\cdot\frac{1}{8} = \frac{16}{25}\cdot\frac{1}{8} = \frac{2}{25} = 0.08\ \text{rad/s}.$$
+    <p><strong>方法二（隱微分 $\tan\theta = h/40$）</strong>：兩邊對 $t$ 微分得 $\sec^2\theta\,\frac{d\theta}{dt} = \frac{1}{40}\frac{dh}{dt}$。當 $h=30$ 時直角三角形為 $30\text{-}40\text{-}50$，故 $\cos\theta = \frac{4}{5}\implies \sec^2\theta = \frac{25}{16}$，解得 $\frac{d\theta}{dt} = \frac{16}{25}\cdot\frac{5}{40} = \frac{2}{25}\ \text{rad/s}$。兩種做法異曲同工！</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 19　最佳化：展示螢幕的最大視角距離</span>
+  <p>一面高 $3\text{ m}$ 的大型展示螢幕垂直掛在牆上，螢幕下緣比觀眾眼睛水平線高出 $1\text{ m}$（因此上緣高出 $4\text{ m}$）。請問觀眾應站在離牆幾公尺處（$x\gt 0$），觀看螢幕的上下張角 $\theta$ 才會達到最大？最大視角的正切值 $\tan\theta_{\max}$ 為何？</p>
+  <details><summary>看解析</summary><div>
+    <p>設觀眾站立位置離牆距離為 $x\gt 0$，眼睛看向螢幕上緣的仰角為 $\alpha$、看向下緣的仰角為 $\beta$，則 $\tan\alpha = \dfrac{4}{x}$、$\tan\beta = \dfrac{1}{x}$，觀看螢幕的視角為：</p>
+    $$\theta(x) = \alpha - \beta = \arctan\!\left(\frac{4}{x}\right) - \arctan\!\left(\frac{1}{x}\right) \qquad (x\gt 0).$$
+    <p>對 $x$ 求導（小心連鎖律 $\left(\frac{c}{x}\right)' = -\frac{c}{x^2}$）：</p>
+    $$\begin{aligned}
+    \theta'(x) &= \frac{1}{1+(4/x)^2}\cdot\left(-\frac{4}{x^2}\right) - \frac{1}{1+(1/x)^2}\cdot\left(-\frac{1}{x^2}\right) \\
+    &= \frac{-4}{x^2+16} + \frac{1}{x^2+1} = \frac{-4(x^2+1) + (x^2+16)}{(x^2+16)(x^2+1)} = \frac{12 - 3x^2}{(x^2+16)(x^2+1)} = \frac{3(4 - x^2)}{(x^2+16)(x^2+1)}.
+    \end{aligned}$$
+    <p>檢查導數正負號（分母恆正）：</p>
+    <ul>
+      <li>當 $0\lt x\lt 2$ 時，$\theta'(x) \gt 0$，$\theta(x)$ 嚴格遞增；</li>
+      <li>當 $x\gt 2$ 時，$\theta'(x) \lt 0$，$\theta(x)$ 嚴格遞減。</li>
+    </ul>
+    <p>故 $x = 2\text{ m}$（恰為下緣高 $1$ 與上緣高 $4$ 的幾何平均 $\sqrt{1\cdot 4}$！）是唯一的全域最大值點！此時利用正切差角公式求最大視角：</p>
+    $$\tan\theta_{\max} = \tan(\alpha - \beta) = \frac{\tan\alpha - \tan\beta}{1 + \tan\alpha\tan\beta} = \frac{2 - \frac{1}{2}}{1 + 2\cdot\frac{1}{2}} = \frac{3/2}{2} = \frac{3}{4} \quad \left(\theta_{\max} = \arctan\frac{3}{4} \approx 36.87^\circ\right).$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 20　指數衰減的極值分析與秒殺比較 $e^\pi$ 與 $\pi^e$</span>
+  <p>(1) 求函數 $f(x) = x^2 e^{-x}$ 在 $[0,+\infty)$ 上的極大值、反曲點與 $x\to+\infty$ 的極限；(2) 利用函數 $h(x) = \dfrac{\ln x}{x}$ 的單調性，不靠計算機判斷 $e^\pi$ 與 $\pi^e$ 哪一個比較大。</p>
+  <details><summary>看解析</summary><div>
+    <ol>
+      <li>求一階與二階導數：
+        $$f'(x) = 2xe^{-x} - x^2 e^{-x} = x(2-x)e^{-x},$$
+        $$f''(x) = (2-2x)e^{-x} - (2x-x^2)e^{-x} = (x^2 - 4x + 2)e^{-x}.$$
+        <ul>
+          <li><strong>單調與極值</strong>：在 $[0,+\infty)$ 上，$e^{-x}\gt 0$。當 $0\lt x\lt 2$ 時 $f'(x)\gt 0$ 遞增；當 $x\gt 2$ 時 $f'(x)\lt 0$ 遞減。故 $f(x)$ 在 $x=2$ 處取到全域最大值 $f(2) = 4e^{-2} = \dfrac{4}{e^2}$；在 $x=0$ 處取最小值 $f(0)=0$。</li>
+          <li><strong>反曲點</strong>：解 $x^2-4x+2=0$ 得 $x = 2 \pm \sqrt{2}$（兩者皆為正數，$2-\sqrt{2}\approx 0.59$、$2+\sqrt{2}\approx 3.41$），兩處 $f''(x)$ 皆變號，皆為反曲點。</li>
+          <li><strong>無窮遠極限</strong>：由第 2 課 L'Hôpital 法則連用兩次，
+            $$\lim_{x\to+\infty}\frac{x^2}{e^x} = \lim_{x\to+\infty}\frac{2x}{e^x} = \lim_{x\to+\infty}\frac{2}{e^x} = 0.$$</li>
+        </ul>
+      </li>
+      <li>要比較 $e^\pi$ 與 $\pi^e$，兩邊取自然對數（嚴格遞增，不等號方向不變），等價於比較 $\pi\ln e$ 與 $e\ln\pi$，兩邊再同除以正數 $e\pi$，等價於比較 $\dfrac{\ln e}{e}$ 與 $\dfrac{\ln\pi}{\pi}$！<br>
+      考察函數 $h(x) = \dfrac{\ln x}{x}$（$x\gt 0$），求導得：
+      $$h'(x) = \frac{\frac{1}{x}\cdot x - \ln x\cdot 1}{x^2} = \frac{1 - \ln x}{x^2}.$$
+      當 $x\gt e$ 時，$\ln x \gt 1 \implies h'(x) \lt 0$，所以 $h(x)$ 在 $[e,+\infty)$ 上<strong>嚴格遞減</strong>！因為 $e \approx 2.718 \lt \pi \approx 3.142$，所以：
+      $$h(e) \gt h(\pi) \implies \frac{\ln e}{e} \gt \frac{\ln\pi}{\pi} \implies \pi\ln e \gt e\ln\pi \implies e^\pi \gt \pi^e!$$
+      （數值核對：$e^\pi \approx 23.1407$，確實大於 $\pi^e \approx 22.4592$！）</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 21　懸鏈線模型驗證</span>
+  <p>一根均勻柔軟的電纜兩端固定、僅受自身重力自然下垂時，其平衡曲線是<strong>懸鏈線（catenary）</strong> $y = a\cosh\!\left(\dfrac{x}{a}\right)$（其中常數 $a\gt 0$）。</p>
+  <ol>
+    <li>驗證此函數滿足微分方程式 $y'' = \dfrac{1}{a}\sqrt{1 + (y')^2}$。</li>
+    <li>求懸鏈線在最低點 $x=0$ 處的切線斜率與二階導數，並計算區間 $[0, a]$ 內的弧長表達式 $\displaystyle\int_0^a \sqrt{1+(y')^2}\,dx$。</li>
+  </ol>
+  <details><summary>看解析</summary><div>
+    <ol>
+      <li>由定理 8 與連鎖律依序求導：
+        $$y' = a\sinh\!\left(\frac{x}{a}\right)\cdot\frac{1}{a} = \sinh\!\left(\frac{x}{a}\right), \qquad y'' = \frac{1}{a}\cosh\!\left(\frac{x}{a}\right).$$
+        檢查等號右邊：利用雙曲核心恆等式 $1 + \sinh^2 u = \cosh^2 u$ 與 $\cosh u \gt 0$，得
+        $$\frac{1}{a}\sqrt{1 + (y')^2} = \frac{1}{a}\sqrt{1 + \sinh^2\!\left(\frac{x}{a}\right)} = \frac{1}{a}\sqrt{\cosh^2\!\left(\frac{x}{a}\right)} = \frac{1}{a}\cosh\!\left(\frac{x}{a}\right) = y'',$$
+        完美符合！</li>
+      <li>在最低點 $x=0$ 處：$y'(0) = \sinh 0 = 0$（水平切線），$y''(0) = \dfrac{1}{a}\cosh 0 = \dfrac{1}{a}$（$a$ 越大，底部越平緩）。至於弧長積分：
+        $$\int_0^a \sqrt{1+(y')^2}\,dx = \int_0^a \cosh\!\left(\frac{x}{a}\right)\,dx = \left[a\sinh\!\left(\frac{x}{a}\right)\right]_0^a = a\sinh 1 = \frac{a(e - e^{-1})}{2}.$$</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 22　超越函數未定式極限綜合（結合第 2 課 L'Hôpital 法則）</span>
+  <p>計算下列極限：(1) $\displaystyle\lim_{x\to 0^+} x^x$；(2) $\displaystyle\lim_{x\to 0} \frac{\arctan x - \sinh x}{x^3}$。</p>
+  <details><summary>看解析</summary><div>
+    <ol>
+      <li>這是 $0^0$ 型未定式！先改寫成 $x^x = e^{x\ln x}$，算指數部分的極限（$0\cdot(-\infty)$ 型，改寫成 $\frac{-\infty}{+\infty}$ 再套 L'Hôpital 法則）：
+        $$\lim_{x\to 0^+}(x\ln x) = \lim_{x\to 0^+}\frac{\ln x}{1/x} \xlongequal{\text{L'H}} \lim_{x\to 0^+}\frac{1/x}{-1/x^2} = \lim_{x\to 0^+}(-x) = 0.$$
+        由 $e^u$ 連續性，得 $\displaystyle\lim_{x\to 0^+} x^x = e^0 = 1$！</li>
+      <li>直接代入為 $\frac{0}{0}$ 型，套用 L'Hôpital 法則：
+        $$\begin{aligned}
+        \lim_{x\to 0}\frac{\arctan x - \sinh x}{x^3}
+        &\xlongequal{\text{L'H}} \lim_{x\to 0}\frac{\dfrac{1}{1+x^2} - \cosh x}{3x^2} \qquad \left(\text{仍是 }\frac{0}{0}\text{ 型}\right) \\
+        &\xlongequal{\text{L'H}} \lim_{x\to 0}\frac{\dfrac{-2x}{(1+x^2)^2} - \sinh x}{6x} \\
+        &= \lim_{x\to 0}\left[\frac{-2}{6(1+x^2)^2} - \frac{1}{6}\cdot\frac{\sinh x}{x}\right].
+        \end{aligned}$$
+        因為 $\lim_{x\to 0}\frac{\sinh x}{x} = \sinh'(0) = \cosh 0 = 1$，故極限為：
+        $$-\frac{1}{3} - \frac{1}{6}\cdot 1 = -\frac{1}{2}.$$</li>
+    </ol>
+  </div></details>
+</div>
+
+<h3>5.2 並非每個初等函數都有初等反導函數！</h3>
+
+<div class="box ext">
+  <span class="label">🚀 延伸視野：微分的封閉性 vs. 積分的天然邊界（Liouville 定理）</span>
+  <p>學到這裡，你已經掌握了所有<strong>初等函數（elementary functions）</strong>——也就是由常數、多項式、冪函數、指數、對數、三角、反三角、雙曲與反雙曲函數經過有限次四則運算與合成所組成的全部函數。關於微分與積分，有一個深刻的對稱破缺值得你牢記：</p>
+  <ul>
+    <li><strong>微分永遠封閉</strong>：任何初等函數的導數，保證還是初等函數（只要機械套用四則法則、連鎖律與本課公式，一定算得出來）。</li>
+    <li><strong>積分並不封閉</strong>：許多長相極度單純、在其定義域區間上連續的初等函數，<strong>保證存在反導函數</strong>（由微積分基本定理保證，例如 $F(x)=\int_0^x e^{-t^2}\,dt$），但它們的反導函數<strong>絕對無法寫成任何有限個初等函數的組合</strong>！經典例子包括：
+      $$\int e^{-x^2}\,dx \quad (\text{機率論的常態分布誤差函數}), \qquad \int \frac{\sin x}{x}\,dx \quad (\text{訊號處理的正弦積分}), \qquad \int \frac{dx}{\ln x} \quad (\text{數論的對數積分，於 } x\gt 1 \text{ 或 } 0\lt x\lt 1).$$</li>
+  </ul>
+  <p>這並不是「人類還沒找到技巧」，而是數學上已經嚴格證明<strong>不可能存在</strong>！判斷一個初等函數是否擁有初等反導函數的完整準則，屬於微分代數領域的 <strong>Liouville 定理（本課不證）</strong>。遇到這些積分時，我們不需要白費力氣湊代換，後續我們會用泰勒級數展開（無窮級數）或數值積分精確算出它們的值！</p>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、常見錯誤與迷思</h2>
+
+<div class="box warn">
+  <span class="label">⚠️ 迷思 1：用 L'Hôpital 法則去證 $\lim_{x\to 0}\frac{\sin x}{x}=1$</span>
+  <p>這是循環論證！推導 $(\sin x)' = \cos x$ 時已經先用到了 $\lim_{x\to 0}\frac{\sin x}{x}=1$，所以這個核心極限只能用單位圓面積夾擠（定理 4）證明。只有在定理 4 與定理 5 全部確立之後，才可以用 L'Hôpital 法則去算更複雜的三角未定式。</p>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 迷思 2：把 $(x^x)'$ 誤套冪函數公式或指數公式</span>
+  <p>常見兩種錯法：把上面當常數寫成 $x\cdot x^{x-1} = x^x$（錯！）；或把底數當常數寫成 $x^x\ln x$（也錯！）。正確做法是用對數微分法或改寫為 $e^{x\ln x}$，答案恰好是兩者的「總和」：$(x^x)' = x^x(\ln x + 1)$！</p>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 迷思 3：$\int\frac{1}{x}\,dx$ 漏掉絕對值，以及 $(\operatorname{arcsec} x)'$ 漏掉 $|x|$</span>
+  <p>$\int\frac{1}{x}\,dx = \ln|x| + C$ 才能同時覆蓋 $x\gt 0$ 與 $x\lt 0$；同樣地，$(\operatorname{arcsec} x)' = \dfrac{1}{|x|\sqrt{x^2-1}}$ 在 $x\lt -1$ 時才保持正確的正斜率。</p>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 迷思 4：以為 $\arcsin(\sin x) = x$ 對所有實數成立</span>
+  <p>反函數只在<strong>主值值域</strong>內互消！因為 $\arcsin$ 的輸出必須落在 $\left[-\frac{\pi}{2},\frac{\pi}{2}\right]$，所以 $\arcsin\!\left(\sin\frac{3\pi}{4}\right) = \arcsin\!\left(\frac{\sqrt{2}}{2}\right) = \frac{\pi}{4} \ne \frac{3\pi}{4}$！遇到類似化簡，一定要先檢查角度有沒有落在主值區間裡。</p>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 迷思 5：看到 $G'(x)=0$ 就斷言在整個定義域上都是同一個常數</span>
+  <p>如例題 11 所示，$G(x) = \arctan x + \arctan(1/x)$ 處處導數為 $0$，但定義域被 $x=0$ 斷開，導致 $x\gt 0$ 時恆為 $\frac{\pi}{2}$、$x\lt 0$ 時卻恆為 $-\frac{\pi}{2}$！「導數為 $0 \implies$ 常數」只對<strong>單一連通區間</strong>成立。</p>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 迷思 6：混淆三角函數與雙曲函數的正負號</span>
+  <p>三個最容易背反的地方：(1) 雙曲平方恆等式是 $\cosh^2 x \mathbf{-} \sinh^2 x = 1$（減號！）；(2) $(\cosh x)' = \mathbf{+}\sinh x$（沒有負號！）；(3) $(\operatorname{sech} x)' = \mathbf{-}\operatorname{sech} x\tanh x$（反而是 $\operatorname{sech}$ 帶負號！）。忘記時直接寫回 $\frac{e^x\pm e^{-x}}{2}$ 一秒驗算，絕不會錯。</p>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、題型整理（全課 7 大標準解題套路）</h2>
+<table>
+  <tr><th>題型</th><th>代表例題</th><th>標準起手式與關鍵技巧</th></tr>
+  <tr><td>1. 複雜對數／變數次方求導</td><td>例題 1, 3</td><td>先用對數律拆乘除次方再微分；遇 $u(x)^{v(x)}$ 一律採<strong>對數微分法</strong>（取 $\ln\to$ 隱微分 $\to$ 乘回 $y$）或改寫為 $e^{v\ln u}$。</td></tr>
+  <tr><td>2. $1^\infty$ 與 $0^0$ 型指數極限</td><td>例題 4, 22(1)</td><td>配成定理 3 的 $(1+h)^{1/h}\to e$，或先取 $\ln$ 轉化為 $\frac{0}{0}$／$\frac{\infty}{\infty}$ 再算，最後放回 $\exp(\cdot)$。</td></tr>
+  <tr><td>3. 基本三角極限（不用 L'Hôpital）</td><td>例題 6</td><td>將 $\tan$ 拆成 $\frac{\sin}{\cos}$、將 $1-\cos u$ 改寫成 $2\sin^2(u/2)$，幫每個 $\sin(kx)$ 配齊分母 $kx$，套用 $\lim\frac{\sin u}{u}=1$。</td></tr>
+  <tr><td>4. 反三角化簡與恆等式證明</td><td>例題 9, 11</td><td>化簡：設 $\theta=\text{反三角}$ 畫直角三角形並嚴守主值象限；證恆等式：構造差值函數證 $F'=0$，再依<strong>各連通區間分別代特點</strong>定常數。</td></tr>
+  <tr><td>5. 反三角型與配方積分</td><td>例題 12, 13</td><td>分母為無實根二次式 $\to$ 配方套 $\frac{1}{a}\arctan\frac{u}{a}$；根號內為 $a^2-u^2$ 套 $\arcsin\frac{u}{a}$；$u\sqrt{u^2-a^2}$ 套 $\frac{1}{a}\operatorname{arcsec}\frac{|u|}{a}$。</td></tr>
+  <tr><td>6. 雙曲與反雙曲運算／積分</td><td>例題 14–17</td><td>善用 $\cosh^2 x-\sinh^2 x=1$、$e^x=\cosh x+\sinh x$ 與降次公式；遇 $\int\frac{dx}{\sqrt{x^2\pm a^2}}$ 直接套 $\operatorname{arsinh}/\operatorname{arcosh}$ 對數公式。</td></tr>
+  <tr><td>7. 超越函數相關變率與最佳化</td><td>例題 18–21</td><td>建立幾何／物理關係式（常含 $\arctan, \tan, e^{-x}, \cosh$）$\to$ 相關變率直接對 $t$ 隱微分；最佳化求臨界點並檢驗導數變號。</td></tr>
+</table>
+
+<!-- ===================== 八 ===================== -->
+<h2>八、隨堂練習</h2>
+<ol class="practice">
+  <li>使用對數微分法，求 $y = (2x+1)^{\cos x}$（$x\gt -\dfrac{1}{2}$）的導數 $\dfrac{dy}{dx}$。<div class="answer-space"></div></li>
+  <li>利用定理 3，計算極限 $\displaystyle\lim_{x\to+\infty}\left(1 - \frac{2}{x}\right)^{3x}$。<div class="answer-space"></div></li>
+  <li>不使用 L'Hôpital 法則，僅利用 $\displaystyle\lim_{u\to 0}\frac{\sin u}{u}=1$ 計算：(a) $\displaystyle\lim_{x\to 0}\frac{\sin(7x)}{\sin(2x)}$；(b) $\displaystyle\lim_{x\to 0}\frac{1-\cos(2x)}{x\sin(3x)}$。<div class="answer-space"></div></li>
+  <li>計算：(a) $\displaystyle\int \frac{e^{2x}}{e^{2x}+5}\,dx$；(b) $\displaystyle\int_0^{\pi/6} \tan(2x)\,dx$。<div class="answer-space"></div></li>
+  <li>求下列函數的導數：(a) $f(x) = \arcsin(x^2)$（$|x|\lt 1$）；(b) $g(x) = \operatorname{arcsec}(e^x)$（$x\gt 0$）。<div class="answer-space"></div></li>
+  <li>計算定積分：(a) $\displaystyle\int_0^2 \frac{dx}{x^2+4}$；(b) $\displaystyle\int_0^1 \frac{dx}{\sqrt{4-x^2}}$。<div class="answer-space"></div></li>
+  <li>已知 $\cosh x = \dfrac{5}{3}$ 且 $x\lt 0$，求 $\sinh x$、$\tanh x$ 與 $x$ 的精確對數表示。<div class="answer-space"></div></li>
+  <li>(a) 求 $f(x) = \operatorname{arsinh}(3x)$ 的導數；(b) 計算定積分 $\displaystyle\int_0^1 \frac{dx}{\sqrt{x^2+1}}$。<div class="answer-space"></div></li>
+</ol>
+
+<details><summary>看隨堂練習完整詳解</summary><div>
+  <ol>
+    <li>因 $2x+1\gt 0$，兩邊取對數得 $\ln y = (\cos x)\ln(2x+1)$。兩邊對 $x$ 隱微分：
+      $$\frac{y'}{y} = (-\sin x)\ln(2x+1) + \cos x\cdot\frac{2}{2x+1},$$
+      故 $\dfrac{dy}{dx} = (2x+1)^{\cos x}\!\left(\dfrac{2\cos x}{2x+1} - \sin x\ln(2x+1)\right)$。</li>
+    <li>由定理 3（取 $k=-2$）：$\displaystyle\lim_{x\to+\infty}\left[\left(1+\frac{-2}{x}\right)^x\right]^3 = (e^{-2})^3 = e^{-6}$。</li>
+    <li>(a) $$\frac{\sin(7x)}{\sin(2x)} = \frac{\sin(7x)}{7x}\cdot\frac{2x}{\sin(2x)}\cdot\frac{7}{2} \xrightarrow{x\to 0} \frac{7}{2}.$$
+      (b) 利用 $1-\cos(2x)=2\sin^2 x$：
+      $$\frac{1-\cos(2x)}{x\sin(3x)} = \frac{2\sin^2 x}{x\sin(3x)} = 2\cdot\frac{\sin x}{x}\cdot\frac{3x}{\sin(3x)}\cdot\frac{\sin x}{3x} \xrightarrow{x\to 0} 2\cdot 1\cdot 1\cdot\frac{1}{3} = \frac{2}{3}.$$</li>
+    <li>(a) 令 $u = e^{2x}+5$，則 $du = 2e^{2x}\,dx$，故原式 $= \dfrac{1}{2}\int\dfrac{du}{u} = \dfrac{1}{2}\ln(e^{2x}+5) + C$（因 $e^{2x}+5\gt 0$ 可省絕對值）。<br>
+      (b) $$\int_0^{\pi/6}\tan(2x)\,dx = \left[-\frac{1}{2}\ln|\cos(2x)|\right]_0^{\pi/6} = -\frac{1}{2}\ln\!\left(\frac{1}{2}\right) + 0 = \frac{1}{2}\ln 2.$$</li>
+    <li>(a) $f'(x) = \dfrac{(x^2)'}{\sqrt{1-(x^2)^2}} = \dfrac{2x}{\sqrt{1-x^4}}$。<br>
+      (b) 因 $x\gt 0 \implies e^x\gt 1\gt 0$，故 $|e^x|=e^x$：$g'(x) = \dfrac{e^x}{e^x\sqrt{e^{2x}-1}} = \dfrac{1}{\sqrt{e^{2x}-1}}$。</li>
+    <li>(a) $$\int_0^2\frac{dx}{x^2+2^2} = \left[\frac{1}{2}\arctan\!\left(\frac{x}{2}\right)\right]_0^2 = \frac{1}{2}\arctan 1 - 0 = \frac{\pi}{8}.$$
+      (b) $$\int_0^1\frac{dx}{\sqrt{2^2-x^2}} = \left[\arcsin\!\left(\frac{x}{2}\right)\right]_0^1 = \arcsin\!\left(\frac{1}{2}\right) - 0 = \frac{\pi}{6}.$$</li>
+    <li>由 $\sinh^2 x = \cosh^2 x - 1 = \frac{25}{9}-1 = \frac{16}{9}$，又因 $x\lt 0 \implies \sinh x \lt 0$，故 $\sinh x = -\dfrac{4}{3}$；$\tanh x = \dfrac{-4/3}{5/3} = -\dfrac{4}{5}$。最後 $e^x = \cosh x + \sinh x = \dfrac{5}{3} - \dfrac{4}{3} = \dfrac{1}{3}$，取 $\ln$ 得 $x = -\ln 3$。</li>
+    <li>(a) $f'(x) = \dfrac{3}{\sqrt{1+(3x)^2}} = \dfrac{3}{\sqrt{9x^2+1}}$。<br>
+      (b) $$\int_0^1\frac{dx}{\sqrt{x^2+1}} = \Big[\operatorname{arsinh} x\Big]_0^1 = \Big[\ln(x+\sqrt{x^2+1})\Big]_0^1 = \ln(1+\sqrt{2}).$$</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 九 ===================== -->
+<h2>九、課後習題</h2>
+
+<h3>基礎題</h3>
+<ol class="practice">
+  <li>求函數 $f(x) = \ln\!\left(\dfrac{(x^2+1)^3}{\sqrt{4x-1}}\right)$ 在 $x\gt \dfrac{1}{4}$ 時的導數 $f'(x)$。</li>
+  <li>求函數 $y = (\ln x)^x$（$x\gt 1$）的導數 $\dfrac{dy}{dx}$。</li>
+  <li>計算不定積分：(a) $\displaystyle\int \frac{dx}{x^2-6x+25}$；(b) $\displaystyle\int \frac{dx}{\sqrt{16-9x^2}}$（$|x|\lt\dfrac{4}{3}$）。</li>
+  <li>求函數 $y = x\operatorname{arcosh} x - \sqrt{x^2-1}$（$x\gt 1$）的導數，並據此直接寫出不定積分 $\displaystyle\int \operatorname{arcosh} x\,dx$。</li>
+</ol>
+
+<h3>進階題</h3>
+<ol class="practice" start="5">
+  <li>用「導數恆為 $0$」證明恆等式：對所有 $x \ge 0$，皆有
+    $$2\arctan\sqrt{x} = \arccos\!\left(\frac{1-x}{1+x}\right).$$</li>
+  <li>計算下列極限：(a) $\displaystyle\lim_{x\to 0}\frac{\arcsin x - \sin x}{x^3}$；(b) $\displaystyle\lim_{x\to 0^+} (\sin x)^x$。</li>
+  <li><strong>相關變率（燈塔光束）</strong>：一座燈塔坐落於距離筆直海岸線 $3\text{ km}$ 的小島上（設海岸上離燈塔最近的點為 $P$）。燈塔光束以每分鐘 $2$ 圈（即 $4\pi\text{ rad/min}$）的等角速度水平旋轉。當光束照在海岸上距離 $P$ 點 $4\text{ km}$ 處時，光點沿海岸線移動的速度為多少 $\text{km/min}$？</li>
+  <li>(a) 從 $y = \operatorname{artanh} x$ 推導對數顯式公式 $\operatorname{artanh} x = \dfrac{1}{2}\ln\!\left(\dfrac{1+x}{1-x}\right)$（$|x|\lt 1$）；(b) 據此計算定積分 $\displaystyle\int_0^{1/2}\frac{dx}{1-x^2}$。</li>
+</ol>
+
+<h3>挑戰題</h3>
+<ol class="practice" start="9">
+  <li>證明對所有 $x\gt 0$ 且 $x\ne 1$，皆有不等式 $\dfrac{x-1}{x} \lt \ln x \lt x - 1$；並利用此不等式證明對任意正整數 $n\in\mathbb{N}$，自然常數 $e$ 恆被夾在兩者之間：
+    $$\left(1+\frac{1}{n}\right)^n \;\lt\; e \;\lt\; \left(1+\frac{1}{n}\right)^{n+1}.$$</li>
+  <li><strong>Jordan 不等式</strong>：證明函數 $f(x) = \dfrac{\sin x}{x}$ 在區間 $\left(0,\ \dfrac{\pi}{2}\right]$ 上嚴格遞減，並據此推得對所有 $x\in\left[0,\ \dfrac{\pi}{2}\right]$ 皆成立的經典雙邊估計：
+    $$\frac{2}{\pi}x \;\le\; \sin x \;\le\; x.$$</li>
+  <li><strong>雙曲函數的參數面積意義</strong>：對任意 $t\ge 0$，設 $P(\cosh t, \sinh t)$ 為單位雙曲線 $x^2-y^2=1$ 右支上的點，$A(1,0)$ 為頂點，$Q(\cosh t, 0)$ 為 $P$ 在 $x$ 軸上的垂足。雙曲扇形 $OAP$ 的面積可表為
+    $$S(t) = \frac{1}{2}\cosh t\sinh t - \int_1^{\cosh t}\sqrt{x^2-1}\,dx.$$
+    對 $t$ 求導並驗證 $S'(t) = \dfrac{1}{2}$，進而證明 $S(t) = \dfrac{t}{2}$！（這與單位圓扇形面積 $\frac{t}{2}$ 完全對稱！）</li>
+  <li><strong>對數平均不等式</strong>：設 $a \gt b \gt 0$，證明對數平均 $\dfrac{a-b}{\ln a - \ln b}$ 嚴格介於幾何平均與算術平均之間：
+    $$\sqrt{ab} \;\lt\; \frac{a-b}{\ln a - \ln b} \;\lt\; \frac{a+b}{2}.$$
+    （提示：令 $x = \sqrt{a/b}\gt 1$，將原不等式改寫成只含單一變數 $x$ 的兩個不等式 $2\ln x \lt x - \frac{1}{x}$ 與 $\frac{x^2-1}{x^2+1} \lt \ln x$，再用導數證明！）</li>
+</ol>
+
+<details><summary>看課後習題完整詳解</summary><div>
+  <ol>
+    <li>先拆對數：$f(x) = 3\ln(x^2+1) - \dfrac{1}{2}\ln(4x-1)$。微分得
+      $$f'(x) = 3\cdot\frac{2x}{x^2+1} - \frac{1}{2}\cdot\frac{4}{4x-1} = \frac{6x}{x^2+1} - \frac{2}{4x-1}.$$</li>
+    <li>因 $x\gt 1 \implies \ln x \gt 0$，兩邊取對數得 $\ln y = x\ln(\ln x)$。隱微分：
+      $$\frac{y'}{y} = \ln(\ln x) + x\cdot\frac{1}{\ln x}\cdot\frac{1}{x} = \ln(\ln x) + \frac{1}{\ln x},$$
+      故 $\dfrac{dy}{dx} = (\ln x)^x\!\left(\ln(\ln x) + \dfrac{1}{\ln x}\right)$。</li>
+    <li>(a) 配方 $x^2-6x+25 = (x-3)^2 + 4^2$，令 $u=x-3$，原式 $= \dfrac{1}{4}\arctan\!\left(\dfrac{x-3}{4}\right) + C$。<br>
+      (b) 寫成 $\sqrt{4^2-(3x)^2}$，令 $u=3x$（$dx=\frac{du}{3}$），原式為 $$\frac{1}{3}\int\frac{du}{\sqrt{4^2-u^2}} = \frac{1}{3}\arcsin\!\left(\frac{3x}{4}\right) + C.$$</li>
+    <li>由乘法法則與定理 10：
+      $$\frac{dy}{dx} = 1\cdot\operatorname{arcosh} x + x\cdot\frac{1}{\sqrt{x^2-1}} - \frac{2x}{2\sqrt{x^2-1}} = \operatorname{arcosh} x.$$
+      因此反過來讀立即得 $\displaystyle\int \operatorname{arcosh} x\,dx = x\operatorname{arcosh} x - \sqrt{x^2-1} + C$！</li>
+    <li>令 $H(x) = 2\arctan\sqrt{x} - \arccos\!\left(\dfrac{1-x}{1+x}\right)$，在 $[0,+\infty)$ 上連續，在 $(0,+\infty)$ 上可微。對 $x\gt 0$ 求導：
+      <ul>
+        <li>第一項導數：$2\cdot\dfrac{1}{1+x}\cdot\dfrac{1}{2\sqrt{x}} = \dfrac{1}{\sqrt{x}(1+x)}$。</li>
+        <li>第二項導數：先算 $1-\left(\frac{1-x}{1+x}\right)^2 = \dfrac{4x}{(1+x)^2}$，開正根號得 $\dfrac{2\sqrt{x}}{1+x}$；又 $\left(\frac{1-x}{1+x}\right)' = \dfrac{-2}{(1+x)^2}$，故
+          $$\frac{d}{dx}\arccos\!\left(\frac{1-x}{1+x}\right) = -\frac{1}{\frac{2\sqrt{x}}{1+x}}\cdot\frac{-2}{(1+x)^2} = \frac{1}{\sqrt{x}(1+x)}.$$</li>
+      </ul>
+      兩項相減得 $H'(x) = 0$（$\forall\,x\gt 0$）。由連續性 $H(x)$ 在 $[0,+\infty)$ 恆為常數；代入 $x=0$ 得 $H(0) = 2\arctan 0 - \arccos 1 = 0 - 0 = 0$，故證畢！</li>
+    <li>(a) 連用 L'Hôpital 法則：
+      $$\lim_{x\to 0}\frac{\arcsin x - \sin x}{x^3} \xlongequal{\text{L'H}} \lim_{x\to 0}\frac{(1-x^2)^{-1/2} - \cos x}{3x^2} \xlongequal{\text{L'H}} \lim_{x\to 0}\frac{x(1-x^2)^{-3/2} + \sin x}{6x} = \frac{1+1}{6} = \frac{1}{3}.$$
+      (b) 寫成 $e^{x\ln(\sin x)}$，算指數：
+      $$\lim_{x\to 0^+} x\ln(\sin x) = \lim_{x\to 0^+}\frac{\ln(\sin x)}{1/x} \xlongequal{\text{L'H}} \lim_{x\to 0^+}\frac{\cos x/\sin x}{-1/x^2} = \lim_{x\to 0^+}\left(-x\cos x\cdot\frac{x}{\sin x}\right) = 0\cdot 1\cdot 1 = 0,$$
+      故原極限為 $e^0 = 1$。</li>
+    <li>設光點距離 $P$ 點的距離為 $s$、光束與垂直線（燈塔到 $P$）的夾角為 $\theta$，則 $s = 3\tan\theta$。對時間 $t$ 微分得 $\dfrac{ds}{dt} = 3\sec^2\theta\,\dfrac{d\theta}{dt}$。當 $s=4$ 時，$\tan\theta = \dfrac{4}{3} \implies \sec^2\theta = 1 + \dfrac{16}{9} = \dfrac{25}{9}$。代入 $\dfrac{d\theta}{dt} = 4\pi$ 得：
+      $$\frac{ds}{dt} = 3\cdot\frac{25}{9}\cdot 4\pi = \frac{100\pi}{3} \approx 104.72\ \text{km/min}.$$</li>
+    <li>(a) 設 $y = \operatorname{artanh} x$，則 $x = \dfrac{e^y-e^{-y}}{e^y+e^{-y}} = \dfrac{e^{2y}-1}{e^{2y}+1}$。整理得 $x(e^{2y}+1) = e^{2y}-1 \implies e^{2y}(1-x) = 1+x \implies e^{2y} = \dfrac{1+x}{1-x}$。因 $|x|\lt 1$ 右邊恆正，兩邊取 $\ln$ 再除 $2$ 即得 $y = \dfrac{1}{2}\ln\!\left(\dfrac{1+x}{1-x}\right)$。<br>
+      (b) 由定理 10：$$\int_0^{1/2}\frac{dx}{1-x^2} = \Big[\operatorname{artanh} x\Big]_0^{1/2} = \frac{1}{2}\ln\!\left(\frac{3/2}{1/2}\right) - 0 = \frac{1}{2}\ln 3.$$</li>
+    <li>令 $\phi(x) = \ln x - (x-1)$，則 $\phi'(x) = \frac{1}{x} - 1 = \frac{1-x}{x}$：$0\lt x\lt 1$ 時遞增、$x\gt 1$ 時遞減，唯一最大值 $\phi(1)=0$，故對 $x\ne 1$ 恆有 $\ln x \lt x-1$。把 $x$ 換成 $\frac{1}{x}$ 得 $-\ln x \lt \frac{1}{x}-1 \implies \ln x \gt \frac{x-1}{x}$。<br>
+      現在把 $x = 1 + \dfrac{1}{n} = \dfrac{n+1}{n} \gt 1$ 代入雙邊不等式：
+      $$\frac{1/n}{(n+1)/n} \lt \ln\!\left(1+\frac{1}{n}\right) \lt \frac{1}{n} \implies \frac{1}{n+1} \lt \ln\!\left(1+\frac{1}{n}\right) \lt \frac{1}{n}.$$
+      右半乘 $n$ 得 $n\ln(1+\frac{1}{n}) \lt 1 \implies (1+\frac{1}{n})^n \lt e$；左半乘 $(n+1)$ 得 $(n+1)\ln(1+\frac{1}{n}) \gt 1 \implies (1+\frac{1}{n})^{n+1} \gt e$，證畢！</li>
+    <li>求導得 $f'(x) = \dfrac{x\cos x - \sin x}{x^2}$。令分子 $g(x) = x\cos x - \sin x$，則 $g(0)=0$ 且在 $\left(0,\frac{\pi}{2}\right]$ 上 $g'(x) = \cos x - x\sin x - \cos x = -x\sin x \lt 0$，故 $g(x)\lt 0 \implies f'(x)\lt 0$，證明 $f(x)=\frac{\sin x}{x}$ 在 $\left(0,\frac{\pi}{2}\right]$ 上嚴格遞減！<br>
+      因此在 $\left(0,\frac{\pi}{2}\right]$ 上有 $f\!\left(\frac{\pi}{2}\right) \le f(x) \lt \lim_{t\to 0^+}f(t)$，即 $\dfrac{2}{\pi} \le \dfrac{\sin x}{x} \lt 1$，同乘 $x\gt 0$ 並補上 $x=0$ 的等號即得 $\dfrac{2}{\pi}x \le \sin x \le x$。</li>
+    <li>對 $S(t)$ 兩邊關於 $t$ 微分（第二項套用微積分基本定理與連鎖律，並利用 $t\ge 0\implies \sinh t\ge 0$ 故 $\sqrt{\cosh^2 t - 1} = \sinh t$）：
+      $$\begin{aligned}
+      S'(t) &= \frac{1}{2}(\sinh^2 t + \cosh^2 t) - \sqrt{\cosh^2 t - 1}\cdot\sinh t \\
+      &= \frac{1}{2}(\sinh^2 t + \cosh^2 t) - \sinh^2 t = \frac{1}{2}(\cosh^2 t - \sinh^2 t) = \frac{1}{2}\cdot 1 = \frac{1}{2}.
+      \end{aligned}$$
+      又顯然 $S(0) = 0$，故對所有 $t\ge 0$ 必有 $S(t) = \dfrac{t}{2}$！</li>
+    <li>令 $x = \sqrt{a/b} \gt 1$，則 $a = bx^2$，$\ln a - \ln b = \ln(x^2) = 2\ln x$。三項同除以 $b$，原不等式等價於：
+      $$x \;\lt\; \frac{x^2-1}{2\ln x} \;\lt\; \frac{x^2+1}{2} \iff \frac{x^2-1}{x^2+1} \;\lt\; \ln x \;\lt\; \frac{x^2-1}{2x} = \frac{1}{2}\left(x - \frac{1}{x}\right).$$
+      <ul>
+        <li><strong>證右邊</strong>：令 $p(x) = \frac{1}{2}(x-\frac{1}{x}) - \ln x$（$x\ge 1$），有 $p(1)=0$ 且 $p'(x) = \frac{1}{2}(1+\frac{1}{x^2}) - \frac{1}{x} = \frac{(x-1)^2}{2x^2} \gt 0$（$x\gt 1$），故 $p(x)\gt 0$。</li>
+        <li><strong>證左邊</strong>：令 $q(x) = \ln x - \frac{x^2-1}{x^2+1}$（$x\ge 1$），有 $q(1)=0$ 且
+          $$q'(x) = \frac{1}{x} - \frac{2x(x^2+1) - (x^2-1)(2x)}{(x^2+1)^2} = \frac{1}{x} - \frac{4x}{(x^2+1)^2} = \frac{(x^2-1)^2}{x(x^2+1)^2} \gt 0 \quad (x\gt 1),$$
+          故 $q(x)\gt 0$。兩邊合起來即證得對數平均不等式！</li>
+      </ul></li>
+  </ol>
+</div></details>
+
+<!-- ===================== 十 ===================== -->
+<h2>十、重點整理與下課預告</h2>
+<table>
+  <tr><th>超越函數家族</th><th>嚴格建構核心</th><th>最關鍵導數／積分公式</th></tr>
+  <tr><td>自然對數與指數</td><td>$\ln x = \int_1^x\frac{1}{t}\,dt$；$\ln e=1$；$e^x:=\exp(x)$（$\ln$ 的反函數）；$a^x=e^{x\ln a}$</td><td>$(\ln x)'=\frac{1}{x}$、$(e^x)'=e^x$、$\int\frac{dx}{x}=\ln|x|+C$</td></tr>
+  <tr><td>三角函數</td><td>單位圓面積夾擠證 $\lim_{x\to 0}\frac{\sin x}{x}=1$（弧度制、禁 L'Hôpital）</td><td>$(\sin x)'=\cos x$、$(\tan x)'=\sec^2 x$、$\int\sec x\,dx=\ln|\sec x+\tan x|+C$</td></tr>
+  <tr><td>反三角函數</td><td>限制主值定義域＋第 2 課反函數微分定理</td><td>$(\arcsin x)'=\frac{1}{\sqrt{1-x^2}}$、$(\arctan x)'=\frac{1}{1+x^2}$、$(\operatorname{arcsec} x)'=\frac{1}{|x|\sqrt{x^2-1}}$</td></tr>
+  <tr><td>雙曲與反雙曲</td><td>$e^x = \cosh x + \sinh x$；單位雙曲線 $X^2-Y^2=1$；反函數皆為對數</td><td>$(\cosh x)'=+\sinh x$、$\operatorname{arsinh} x=\ln(x+\sqrt{x^2+1})$、$\int\frac{dx}{\sqrt{x^2+a^2}}=\ln(x+\sqrt{x^2+a^2})+C$</td></tr>
+</table>
+
+<div class="box ext">
+  <span class="label">🚀 後續延伸預告：黎曼積分嚴格理論與系統積分技巧</span>
+  <p>還記得我們在本課第一節開頭借用了一次的<strong>微積分基本定理（FTC）</strong>嗎？下一課（<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">第 4 課：黎曼積分嚴格理論與系統積分技巧</a>）將從黎曼和、達布上下和出發，把這張借據徹底還清，給出微積分基本定理的完整嚴格證明！緊接著，我們將把本課所有超越函數送進積分工廠，系統修練<strong>變數代換、分部積分、三角積分、三角代換與有理函數部分分式</strong>五大積分絕招。</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_2_中值定理體系、隱微分與牛頓法.html">&larr; 第 2 課 中值定理體系、隱微分與牛頓法</a>
+  <a href="index.html">大學微積分目錄</a>
+  <a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">第 4 課 黎曼積分嚴格理論與系統積分技巧 &rarr;</a>
+</footer>
+
+</div>
+</body>
+</html>
