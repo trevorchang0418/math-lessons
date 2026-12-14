@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大學微積分｜第 6 課 參數方程式與極坐標微積分</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">大學微積分</a> › 第 6 課</nav>
+
+<header class="lesson">
+  <div class="tag">大學微積分・第 6 課</div>
+  <h1>參數方程式與極坐標微積分</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>建立<strong>平面參數曲線</strong> $x=f(t),\,y=g(t)$ 與曲線<strong>定向（orientation）</strong>的概念，掌握消去參數時對定義域與值域的限制，並能從幾何運動嚴格推導星形線與<strong>擺線（cycloid）</strong>的參數方程式。</li>
+    <li>推導並運用參數曲線的<strong>一階導數 $\dfrac{dy}{dx}$</strong>、水平與鉛直切線判定條件，以及<strong>二階導數 $\dfrac{d^2y}{dx^2}=\dfrac{\frac{d}{dt}(dy/dx)}{dx/dt}$</strong>（辨析為何不可誤寫為 $\dfrac{y''(t)}{x''(t)}$），進而完整處理參數曲線圍出之面積、$C^1$ 曲線弧長與旋轉體表面積。</li>
+    <li>熟練<strong>極坐標系 $(r,\theta)$</strong> 的多重表示性與直角坐標換算，運用對稱性檢驗法繪製心臟線、蚶線、玫瑰線、雙紐線與阿基米德螺線，並掌握將極曲線視為參數曲線後的切線斜率與過極點切線條件。</li>
+    <li>由達布扇形分割推導<strong>極坐標面積公式 $A=\dfrac{1}{2}\int_\alpha^\beta r(\theta)^2\,d\theta$</strong>，能避開極點與異角同點兩大交點陷阱以計算兩極曲線交集面積，並推導極坐標弧長公式 $L=\int_\alpha^\beta \sqrt{r^2+(r')^2}\,d\theta$。</li>
+    <li>從焦點與準線的幾何定義推導<strong>極坐標圓錐曲線統一方程式</strong> $r=\dfrac{ed}{1\pm e\cos\theta}$ 與 $r=\dfrac{ed}{1\pm e\sin\theta}$，依據離心率 $e$ 分類橢圓、拋物線與雙曲線，並計算橢圓軌道之近日點與遠日點。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識與銜接地圖</span>
+  <p>本課將前五課所建立的單變數微積分理論推廣到更靈活的幾何描述工具（參數式與極坐標）。若對下列基礎內容需要複習，可對照先修單元：</p>
+  <ul>
+    <li><strong>均勻連續性與極限</strong>（<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課〈實數完備性與極限嚴格理論〉</a>）：閉區間連續函數的 Cantor 均勻連續定理（將用於證明 $C^1$ 曲線弧長公式）。</li>
+    <li><strong>中值定理與連鎖律</strong>（<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">本冊第 2 課〈中值定理體系、隱微分與牛頓法〉</a>）：Lagrange 中值定理（MVT）、羅必達法則與反函數微分法。</li>
+    <li><strong>達布積分與系統積分技巧</strong>（<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課〈黎曼積分嚴格理論與系統積分技巧〉</a>）：達布上下和、變數代換、三角降冪積分與半角正切代換（萬能代換）$t=\tan(\theta/2)$。</li>
+    <li><strong>三角函數與二次曲線基礎</strong>（<a href="../senior_grade2/lesson_1_三角函數與單位圓.html">高二第 1 課〈三角函數與單位圓〉</a>、<a href="../senior_grade3/lesson_5_二次曲線.html">高三第 5 課〈二次曲線〉</a>）：倍角與半角恆等式、圓錐曲線之焦點與準線概念。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 全課故事線：突破 $y=f(x)$ 的單值束縛</span>
+  <p>在前面五課裡，我們幾乎都在處理顯函數 $y=f(x)$：每個 $x$ 只能對應一個 $y$。然而真實世界裡的軌道與曲線——例如滾動車輪上某一點劃出的擺線、會自我相交的迴圈、花瓣狀的玫瑰線，或繞著太陽運行的行星橢圓軌道——幾乎都無法只用單一顯函數 $y=f(x)$ 完整描繪。本課將以兩大工具徹底解放微積分的幾何視野：</p>
+  <ol>
+    <li><strong>參數化思維（第一至三節）</strong>：引入第三個變數 $t$（常可想像為時間），讓 $x=f(t)$ 與 $y=g(t)$ 同步演化。曲線不僅有「形狀」，更有「方向與快慢」，而切線、凹性、面積、弧長與旋轉表面積全都能透過連鎖律與變數代換改寫為參數 $t$ 的運算。</li>
+    <li><strong>極坐標視角（第四至六節）</strong>：面對具有旋轉對稱或中心輻射特徵的圖形，改用「距離 $r$ 與方向角 $\theta$」描述會比直角坐標簡潔許多。我們將把極曲線視為以 $\theta$ 為參數的特例，推導切線、扇形面積與弧長公式，同時拆解極坐標特有的多重表示與交點陷阱。</li>
+    <li><strong>統一圓錐曲線（第七節）</strong>：在直角坐標下，橢圓、拋物線與雙曲線各有不同的標準式；但只要將極點設在焦點上，三者竟能統一成同一條極方程式 $r=\dfrac{ed}{1\pm e\cos\theta}$，直接連結天文力學中的近日點與遠日點分析。</li>
+  </ol>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、平面參數曲線：定向、消去參數與擺線推導</h2>
+
+<h3>1.1 參數方程式與曲線定向</h3>
+<p>當一個質點在平面上移動時，它在時刻 $t$ 的位置 $(x,y)$ 同時取決於 $t$。這種用共同獨立變數分別表示兩個坐標的方式，稱為曲線的參數表示法。</p>
+
+<div class="box def">
+  <span class="label">定義 1　平面參數曲線與定向</span>
+  <p>設 $I\subseteq\mathbb{R}$ 為一個區間，且 $f,g:I\to\mathbb{R}$ 為定義在 $I$ 上的連續函數。方程式組</p>
+  $$x = f(t), \qquad y = g(t) \qquad (t\in I)$$
+  <p>稱為<strong>參數方程式（parametric equations）</strong>，變數 $t$ 稱為<strong>參數（parameter）</strong>。當 $t$ 在區間 $I$ 中由小到大遞增時，動點 $(f(t),g(t))$ 在平面上所描繪出的點集合 $C=\{(f(t),g(t))\mid t\in I\}$ 連同其移動方向，稱為一條<strong>平面參數曲線（plane parametric curve）</strong>；動點隨 $t$ 遞增而前進的方向稱為該曲線的<strong>定向（orientation）</strong>。</p>
+  <p>若 $I=[a,b]$ 為閉區間，則 $(f(a),g(a))$ 稱為<strong>起點（initial point）</strong>，$(f(b),g(b))$ 稱為<strong>終點（terminal point）</strong>。若 $f,g$ 在 $I$ 上皆具有連續一階導數（記為 $f,g\in C^1(I)$），且對所有 $t\in I$ 滿足 $(f'(t))^2+(g'(t))^2\gt 0$，則稱此參數曲線為<strong>平滑（smooth）</strong>參數曲線。</p>
+</div>
+
+<p>同一條幾何圖形可以有許多不同的參數化方式，它們的起終點、移動速率甚至定向都可能不同。例如單位圓 $x^2+y^2=1$，用 $x=\cos t,\,y=\sin t$（$0\le t\le 2\pi$）描述時是從 $(1,0)$ 出發<strong>逆時針</strong>繞行一圈；若改用 $x=\sin t,\,y=\cos t$（$0\le t\le 2\pi$），則是從 $(0,1)$ 出發<strong>順時針</strong>繞行一圈；若改為 $x=\cos(2t),\,y=\sin(2t)$（$0\le t\le 2\pi$），則在同一區間內會逆時針繞行<strong>兩圈</strong>！在後續計算面積與弧長時，切記先確認曲線是否重複掃描。</p>
+
+<h3>1.2 消去參數的技巧與定義域限制</h3>
+<p>為了辨識一條參數曲線的幾何形狀，常會嘗試「消去參數 $t$」得到 $x$ 與 $y$ 之間的直角坐標關係。但務必留意：<strong>消去參數後的直角坐標方程式可能比原參數曲線多出不屬於參數值域的點</strong>，因此必須同時檢驗 $x=f(t)$ 與 $y=g(t)$ 在指定區間 $I$ 上的值域。</p>
+
+<div class="box ex">
+  <span class="label">例題 1　多項式與三角參數化的消參與定向分析</span>
+  <p>辨識下列兩條參數曲線的幾何圖形、範圍與定向：</p>
+  <ol>
+    <li>$x = t^2 - 2t,\quad y = t + 1 \quad (-1\le t\le 3)$。</li>
+    <li>$x = \cos^2 t,\quad y = \sin^2 t \quad (t\in\mathbb{R})$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 由第二式解出 $t = y - 1$，代入第一式得</p>
+    $$x = (y-1)^2 - 2(y-1) = y^2 - 4y + 3 = (y-2)^2 - 1.$$
+    <p>這是開口向右、頂點在 $(-1,2)$ 的拋物線的一部分。當參數 $t$ 由 $-1$ 遞增至 $3$ 時，$y=t+1$ 由 $0$ 嚴格遞增至 $4$：</p>
+    <ul>
+      <li>起點（$t=-1$）：$(3,0)$；頂點（$t=1$）：$(-1,2)$；終點（$t=3$）：$(3,4)$。</li>
+    </ul>
+    <p>因此曲線是拋物線 $x=(y-2)^2-1$ 落在 $0\le y\le 4$ 的弧段，定向為由 $(3,0)$ 經 $(-1,2)$ 向上移至 $(3,4)$。</p>
+    <p><strong>(2)</strong> 利用畢氏恆等式 $\cos^2 t + \sin^2 t = 1$，立即消去 $t$ 得到直線方程式 $x + y = 1$。但因為對所有實數 $t$ 皆有 $0\le \cos^2 t\le 1$ 與 $0\le \sin^2 t\le 1$，圖形並不是整條直線，而是連接 $(1,0)$ 與 $(0,1)$ 的<strong>封閉線段</strong>！</p>
+    <p>隨著 $t$ 遞增，動點在線段兩端之間來回振盪（例如 $t\in[0,\frac{\pi}{2}]$ 時從 $(1,0)$ 移至 $(0,1)$，$t\in[\frac{\pi}{2},\pi]$ 時再折返至 $(1,0)$）。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2　橢圓與雙曲線的標準三角參數化</span>
+  <p>設 $a\gt 0,\,b\gt 0$。分別消去參數並說明下列曲線的圖形與定向：</p>
+  <ol>
+    <li>$x = a\cos t,\quad y = b\sin t \quad (0\le t\le 2\pi)$。</li>
+    <li>$x = a\sec t,\quad y = b\tan t \quad \left(-\dfrac{\pi}{2}\lt t\lt \dfrac{\pi}{2}\right)$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 由 $\dfrac{x}{a}=\cos t$ 與 $\dfrac{y}{b}=\sin t$，平方相加得</p>
+    $$\frac{x^2}{a^2} + \frac{y^2}{b^2} = \cos^2 t + \sin^2 t = 1.$$
+    <p>這是中心在原點、半軸長為 $a,b$ 的完整橢圓。隨 $t$ 由 $0$ 增至 $2\pi$，動點從 $(a,0)$ 出發，依序通過 $(0,b)$、$(-a,0)$、$(0,-b)$，以<strong>逆時針方向</strong>繞行恰好一圈回到 $(a,0)$。</p>
+    <p><strong>(2)</strong> 由 $\dfrac{x}{a}=\sec t$ 與 $\dfrac{y}{b}=\tan t$，利用 $\sec^2 t - \tan^2 t = 1$ 得</p>
+    $$\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1.$$
+    <p>在開區間 $\left(-\frac{\pi}{2},\frac{\pi}{2}\right)$ 上，恆有 $\sec t \ge 1$，故 $x = a\sec t \ge a \gt 0$，且 $y=b\tan t$ 隨 $t$ 嚴格遞增遍及 $(-\infty,+\infty)$。因此該參數曲線僅描繪雙曲線的<strong>右支</strong>，定向為由第四象限向第一象限單調上升。</p>
+  </div></details>
+</div>
+
+<h3>1.3 經典參數曲線：星形線與擺線的嚴格推導</h3>
+<p>許多源自物理與幾何滾動問題的曲線，在直角坐標下極難化簡，寫成參數式卻一目了然。下面我們先看四尖點星形線，再嚴格推導擺線。</p>
+
+<div class="box ex">
+  <span class="label">例題 3　星形線（Astroid）的直角坐標化簡</span>
+  <p>設 $a\gt 0$，考慮參數曲線 $x = a\cos^3 t,\ y = a\sin^3 t$（$0\le t\le 2\pi$）。消去參數 $t$ 並指出曲線在坐標軸上的四個頂點與對稱性。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>先取三次方根得 $\cos t = (x/a)^{1/3}$ 與 $\sin t = (y/a)^{1/3}$，再利用 $\cos^2 t + \sin^2 t = 1$ 得</p>
+    $$\left(\frac{x}{a}\right)^{2/3} + \left(\frac{y}{a}\right)^{2/3} = 1 \quad \Longleftrightarrow \quad x^{2/3} + y^{2/3} = a^{2/3}.$$
+    <p>由於方程式中 $x,y$ 皆以偶次冪形式出現（$x^{2/3}=(x^2)^{1/3}$），圖形同時對稱於 $x$ 軸、$y$ 軸與原點，且滿足 $|x|\le a,\,|y|\le a$。當 $t=0,\frac{\pi}{2},\pi,\frac{3\pi}{2}$ 時，曲線依逆時針順序通過四個尖點 $(a,0),\,(0,a),\,(-a,0),\,(0,-a)$。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4　擺線（Cycloid）的嚴格參數推導</span>
+  <p>一個半徑為 $r\gt 0$ 的圓盤沿著 $x$ 軸正向作<strong>無滑動滾動</strong>。初始時刻圓周上一固定點 $P$ 位於原點 $O(0,0)$（即圓盤與 $x$ 軸的切點）。設圓盤滾過角度 $\theta\ge 0$（以弧度計），嚴格推導動點 $P(x,y)$ 的參數方程式。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>設圓盤滾過角度 $\theta$ 後，與 $x$ 軸的新切點為 $T$，圓心為 $C$（參見下方圖 1）。</p>
+    <ol>
+      <li><strong>決定圓心 $C$ 的坐標</strong>：因為圓盤「無滑動滾動」，$x$ 軸上走過的線段長度 $|OT|$ 必等於圓周上已經滾過的弧長 $\widehat{PT} = r\theta$。因此切點坐標為 $T(r\theta,0)$，而圓心 $C$ 位於切點正上方距離 $r$ 處，故
+      $$C = (r\theta,\ r).$$</li>
+      <li><strong>決定向量 $\overrightarrow{CP}$</strong>：當 $\theta=0$ 時，半徑 $\overrightarrow{CP}$ 指向正下方 $(0,-r)$。當圓盤沿 $x$ 軸正向滾動（即順時針旋轉）角度 $\theta$ 後，向量 $\overrightarrow{CP}$ 由正下方順時針轉過角度 $\theta$。
+      <p>利用單位圓的角度關係：正下方對應標準極角 $-\dfrac{\pi}{2}$，順時針再轉 $\theta$ 後標準極角為 $-\dfrac{\pi}{2}-\theta$，因此</p>
+      $$\overrightarrow{CP} = \left(r\cos\!\left(-\frac{\pi}{2}-\theta\right),\ r\sin\!\left(-\frac{\pi}{2}-\theta\right)\right) = (-r\sin\theta,\ -r\cos\theta).$$
+      <p>（檢驗特殊角：$\theta=0$ 時 $\overrightarrow{CP}=(0,-r)$；$\theta=\frac{\pi}{2}$ 時 $\overrightarrow{CP}=(-r,0)$；$\theta=\pi$ 時 $\overrightarrow{CP}=(0,r)$，對所有 $\theta\in\mathbb{R}$ 皆完全正確，不必分段討論象限！）</p></li>
+      <li><strong>合成 $P$ 點坐標</strong>：由 $\overrightarrow{OP} = \overrightarrow{OC} + \overrightarrow{CP}$ 得
+      $$x = r\theta - r\sin\theta = r(\theta - \sin\theta), \qquad y = r - r\cos\theta = r(1 - \cos\theta).$$</li>
+    </ol>
+    <p>每當 $\theta$ 增加 $2\pi$，圓盤剛好滾完一整圈，形成一拱寬度為 $2\pi r$、最高點為 $(\pi r, 2r)$ 的擺線拱形。</p>
+  </div></details>
+</div>
+
+<figure>
+  <svg viewBox="0 0 580 265" width="580" height="265" style="max-width:580px;width:100%;height:auto;" role="img" aria-label="擺線的滾動圓參數推導示意圖">
+    <defs>
+      <marker id="arr-c1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+      </marker>
+    </defs>
+    <!-- Axes -->
+    <line x1="25" y1="215.0" x2="545" y2="215.0" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr-c1)"/>
+    <line x1="52.0" y1="242" x2="52.0" y2="22" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr-c1)"/>
+    <text x="553" y="219.0" font-size="13" fill="#5f6b7a" font-style="italic">x</text>
+    <text x="47.0" y="15" font-size="13" fill="#5f6b7a" font-style="italic">y</text>
+    <!-- Rolling circle -->
+    <circle cx="185.3" cy="153.0" r="62.0" fill="#eff6ff" fill-opacity="0.55" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <!-- Cycloid curve -->
+    <path d="M 52.0,215.0 L 52.0,214.9 L 52.0,214.7 L 52.0,214.2 L 52.1,213.6 L 52.2,212.9 L 52.3,212.0 L 52.5,210.9 L 52.8,209.6 L 53.1,208.2 L 53.5,206.7 L 53.9,205.0 L 54.5,203.2 L 55.2,201.2 L 56.0,199.1 L 56.9,196.8 L 57.9,194.5 L 59.0,192.0 L 60.3,189.4 L 61.7,186.8 L 63.2,184.0 L 64.9,181.1 L 66.8,178.2 L 68.8,175.2 L 70.9,172.2 L 73.3,169.0 L 75.8,165.9 L 78.4,162.7 L 81.2,159.5 L 84.2,156.2 L 87.4,153.0 L 90.7,149.8 L 94.2,146.5 L 97.9,143.3 L 101.7,140.1 L 105.7,137.0 L 109.9,133.8 L 114.2,130.8 L 118.7,127.8 L 123.4,124.9 L 128.2,122.0 L 133.1,119.2 L 138.2,116.6 L 143.4,114.0 L 148.8,111.5 L 154.2,109.2 L 159.8,106.9 L 165.6,104.8 L 171.4,102.8 L 177.3,101.0 L 183.3,99.3 L 189.4,97.8 L 195.6,96.4 L 201.8,95.1 L 208.1,94.0 L 214.5,93.1 L 220.9,92.4 L 227.3,91.8 L 233.8,91.3 L 240.3,91.1 L 246.8,91.0 L 253.3,91.1 L 259.8,91.3 L 266.2,91.8 L 272.7,92.4 L 279.1,93.1 L 285.4,94.0 L 291.7,95.1 L 298.0,96.4 L 304.1,97.8 L 310.2,99.3 L 316.3,101.0 L 322.2,102.8 L 328.0,104.8 L 333.7,106.9 L 339.3,109.2 L 344.8,111.5 L 350.1,114.0 L 355.4,116.6 L 360.5,119.2 L 365.4,122.0 L 370.2,124.9 L 374.8,127.8 L 379.3,130.8 L 383.7,133.8 L 387.8,137.0 L 391.8,140.1 L 395.7,143.3 L 399.3,146.5 L 402.8,149.8 L 406.2,153.0 L 409.3,156.2 L 412.3,159.5 L 415.1,162.7 L 417.8,165.9 L 420.3,169.0 L 422.6,172.2 L 424.8,175.2 L 426.8,178.2 L 428.6,181.1 L 430.3,184.0 L 431.9,186.8 L 433.3,189.4 L 434.6,192.0 L 435.7,194.5 L 436.7,196.8 L 437.6,199.1 L 438.4,201.2 L 439.0,203.2 L 439.6,205.0 L 440.1,206.7 L 440.5,208.2 L 440.8,209.6 L 441.1,210.9 L 441.2,212.0 L 441.4,212.9 L 441.5,213.6 L 441.5,214.2 L 441.5,214.7 L 441.6,214.9 L 441.6,215.0" fill="none" stroke="#1e3a8a" stroke-width="2.6"/>
+    <!-- Helper segments -->
+    <line x1="185.3" y1="153.0" x2="185.3" y2="215.0" stroke="#2563eb" stroke-width="1.5"/>
+    <line x1="185.3" y1="153.0" x2="133.4" y2="119.1" stroke="#c2410c" stroke-width="1.8"/>
+    <line x1="133.4" y1="119.1" x2="185.3" y2="119.1" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <line x1="133.4" y1="119.1" x2="133.4" y2="215.0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <!-- Angle arc theta -->
+    <path d="M 185.3,175.0 A 22.0,22.0 0 0 1 166.9,141.0" fill="none" stroke="#c2410c" stroke-width="1.6"/>
+    <!-- Key points -->
+    <circle cx="185.3" cy="153.0" r="3.5" fill="#2563eb"/>
+    <circle cx="185.3" cy="215.0" r="3.5" fill="#2563eb"/>
+    <circle cx="133.4" cy="119.1" r="4.5" fill="#c2410c"/>
+    <circle cx="246.8" cy="91.0" r="3.2" fill="#1e3a8a"/>
+    <circle cx="441.6" cy="215.0" r="3.2" fill="#1e3a8a"/>
+    <!-- Labels -->
+    <text x="38.0" y="231.0" font-size="12" fill="#1f2933">O</text>
+    <text x="193.3" y="157.0" font-size="12.5" fill="#1d4ed8" font-weight="600">C(rθ, r)</text>
+    <text x="185.3" y="233.0" text-anchor="middle" font-size="12" fill="#1d4ed8">T(rθ, 0)</text>
+    <text x="127.4" y="109.1" text-anchor="end" font-size="12.5" fill="#c2410c" font-weight="700">P(x, y)</text>
+    <text x="159.3" y="175.0" font-size="12.5" fill="#c2410c" font-style="italic">θ</text>
+    <text x="190.3" y="188.0" font-size="12" fill="#2563eb">r</text>
+    <text x="246.8" y="80.0" text-anchor="middle" font-size="12" fill="#1e3a8a">頂點 (πr, 2r)</text>
+    <text x="441.6" y="233.0" text-anchor="middle" font-size="12" fill="#1e3a8a">(2πr, 0)</text>
+    <text x="415" y="50" font-size="12.5" fill="#1e3a8a" font-weight="600">x = r(θ − sin θ)</text>
+    <text x="415" y="68" font-size="12.5" fill="#1e3a8a" font-weight="600">y = r(1 − cos θ)</text>
+  </svg>
+  <figcaption>圖 1：半徑為 $r$ 的圓沿 $x$ 軸無滑動滾動角度 $\theta$ 時，圓心位於 $C(r\theta,r)$，切點為 $T(r\theta,0)$，軌跡點 $P$ 滿足 $\overrightarrow{OP}=\overrightarrow{OC}+\overrightarrow{CP}=(r(\theta-\sin\theta),\,r(1-\cos\theta))$。</figcaption>
+</figure>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、參數曲線的微分：切線斜率與二階導數</h2>
+
+<h3>2.1 一階導數、水平與鉛直切線</h3>
+<p>給定一條參數曲線 $x=f(t),\,y=g(t)$，我們並不需要先消去參數（很多時候如擺線也無法用初等函數把 $y$ 顯式寫成 $x$ 的函數），就能直接利用 $f'(t)$ 與 $g'(t)$ 求切線斜率。</p>
+
+<div class="box thm">
+  <span class="label">定理 1　參數曲線之一階導數公式</span>
+  <p>設參數曲線 $x=f(t),\,y=g(t)$ 在點 $t_0$ 的某開鄰域上滿足 $f,g$ 皆可微，且 $f'$ 在 $t_0$ 連續並滿足 $f'(t_0)\ne 0$。則在 $t_0$ 附近局部地可將 $y$ 視為 $x$ 的可微函數 $y=F(x)$，且其切線斜率為</p>
+  $$\left.\frac{dy}{dx}\right|_{t=t_0} = \frac{dy/dt}{dx/dt}\bigg|_{t=t_0} = \frac{g'(t_0)}{f'(t_0)}.$$
+  <details><summary>展開完整證明</summary><div>
+    <p>因 $f'$ 在 $t_0$ 連續且 $f'(t_0)\ne 0$，由連續函數的局部保號性（<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課</a>），存在開區間 $J=(t_0-\delta,t_0+\delta)$ 使 $f'(t)$ 在 $J$ 上恆正或恆負，故 $f$ 在 $J$ 上嚴格單調。由反函數存在與微分定理（<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">本冊第 2 課</a>），反函數 $t=f^{-1}(x)$ 在 $x_0=f(t_0)$ 的鄰域上存在且可微，滿足</p>
+    $$\frac{dt}{dx}\bigg|_{x=x_0} = \frac{1}{f'(t_0)}.$$
+    <p>於是局部地可寫為合成函數 $y = F(x) = g(f^{-1}(x))$。由連鎖律即得</p>
+    $$\frac{dy}{dx}\bigg|_{x=x_0} = g'(f^{-1}(x_0))\cdot \frac{d}{dx}f^{-1}(x_0) = g'(t_0)\cdot \frac{1}{f'(t_0)} = \frac{g'(t_0)}{f'(t_0)}. \qquad \blacksquare$$
+  </div></details>
+</div>
+
+<p>由定理 1 與切線的幾何意義，對於平滑參數曲線（亦即 $x'(t)$ 與 $y'(t)$ 不同時為 $0$），我們可直接由分子分母是否為零來判定水平與鉛直切線：</p>
+<ul>
+  <li><strong>水平切線</strong>：當 $\dfrac{dy}{dt}=0$ 且 $\dfrac{dx}{dt}\ne 0$ 時，切線斜率為 $0$，曲線在該點具有水平切線。</li>
+  <li><strong>鉛直切線</strong>：當 $\dfrac{dx}{dt}=0$ 且 $\dfrac{dy}{dt}\ne 0$ 時，可將 $x$ 視為 $y$ 的函數並得 $\dfrac{dx}{dy}=0$，曲線在該點具有鉛直切線。</li>
+  <li><strong>奇異點（$\dfrac{dx}{dt}=0$ 且 $\dfrac{dy}{dt}=0$）</strong>：此時 $\dfrac{dy}{dx}$ 為 $\frac{0}{0}$ 不定型，曲線可能形成<strong>尖點（cusp）</strong>，也可能仍有切線，必須改以極限 $\displaystyle\lim_{t\to t_0}\frac{g'(t)}{f'(t)}$（常搭配羅必達法則）逐點檢驗！</li>
+</ul>
+
+<div class="box ex">
+  <span class="label">例題 5　求參數曲線在指定點的切線方程式</span>
+  <p>求參數曲線 $x = t^2 + 1,\ y = t^3 - 3t$ 在 $t=2$ 對應點處的切線方程式。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>先求切點坐標：當 $t=2$ 時，$x(2) = 2^2+1 = 5$，$y(2) = 2^3 - 3(2) = 2$，切點為 $(5,2)$。</p>
+    <p>再分別對 $t$ 微分：$x'(t) = 2t$，$y'(t) = 3t^2 - 3$。因為 $x'(2) = 4 \ne 0$，由定理 1 得切線斜率為</p>
+    $$\left.\frac{dy}{dx}\right|_{t=2} = \frac{y'(2)}{x'(2)} = \frac{3(2^2)-3}{2(2)} = \frac{9}{4}.$$
+    <p>故切線方程式為 $y - 2 = \dfrac{9}{4}(x - 5)$，整理得 $9x - 4y = 37$。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6　找出所有水平切線與鉛直切線</span>
+  <p>找出參數曲線 $x = t^3 - 3t,\ y = t^2 - 1$（$t\in\mathbb{R}$）上所有具有水平切線或鉛直切線的點。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>分別計算對 $t$ 的導數：</p>
+    $$\frac{dx}{dt} = 3t^2 - 3 = 3(t-1)(t+1), \qquad \frac{dy}{dt} = 2t.$$
+    <p>注意 $x'(t)$ 與 $y'(t)$ 沒有共同實根，故整條曲線處處平滑。</p>
+    <ul>
+      <li><strong>水平切線</strong>：令 $\dfrac{dy}{dt}=0$ 得 $t=0$。此時 $\dfrac{dx}{dt}=-3\ne 0$，對應點為 $(0,-1)$，切線為 $y=-1$。</li>
+      <li><strong>鉛直切線</strong>：令 $\dfrac{dx}{dt}=0$ 得 $t=1$ 或 $t=-1$。此時 $\dfrac{dy}{dt}$ 分別為 $2$ 與 $-2$（皆非零），對應點分別為 $(-2,0)$（切線 $x=-2$）與 $(2,0)$（切線 $x=2$）。</li>
+    </ul>
+  </div></details>
+</div>
+
+<h3>2.2 二階導數與凹性</h3>
+<p>為了判斷參數曲線的凹口向上或向下，我們需要計算 $\dfrac{d^2y}{dx^2}=\dfrac{d}{dx}\!\left(\dfrac{dy}{dx}\right)$。這一步只需要把定理 1 中的「$y$」替換成「$y'=\dfrac{dy}{dx}$」，但初學者卻極容易在此犯下結構性錯誤。</p>
+
+<div class="box thm">
+  <span class="label">定理 2　參數曲線之二階導數公式</span>
+  <p>在定理 1 的條件下，若 $f,g$ 在 $t_0$ 皆二階可微且 $f'(t_0)\ne 0$，則局部函數 $y=F(x)$ 在 $x_0=f(t_0)$ 處二階可微，且</p>
+  $$\frac{d^2y}{dx^2} = \frac{\dfrac{d}{dt}\!\left(\dfrac{dy}{dx}\right)}{\dfrac{dx}{dt}} = \frac{f'(t)g''(t) - g'(t)f''(t)}{\bigl(f'(t)\bigr)^3}.$$
+  <details><summary>展開完整證明</summary><div>
+    <p>記 $u(t) = \dfrac{dy}{dx} = \dfrac{g'(t)}{f'(t)}$。因 $f,g$ 二階可微且 $f'(t_0)\ne 0$，商法則保證 $u(t)$ 在 $t_0$ 可微。將局部一階導數寫為合成函數 $F'(x)=u(f^{-1}(x))$，於 $x_0=f(t_0)$ 處套用連鎖律與商法則展開 $u'(t)$：</p>
+    $$\frac{d^2y}{dx^2} = \frac{du}{dx} = \frac{du/dt}{dx/dt} = \frac{\dfrac{f'(t)g''(t) - g'(t)f''(t)}{(f'(t))^2}}{f'(t)} = \frac{f'(t)g''(t) - g'(t)f''(t)}{\bigl(f'(t)\bigr)^3}. \qquad \blacksquare$$
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 關鍵警示：切勿將二階導數誤寫為 $\dfrac{y''(t)}{x''(t)}$！</span>
+  <p>請務必牢記：</p>
+  $$\frac{d^2y}{dx^2} = \frac{\dfrac{d}{dt}\!\left(\dfrac{dy}{dx}\right)}{\dfrac{dx}{dt}} \;\neq\; \frac{d^2y/dt^2}{d^2x/dt^2}.$$
+  <p>只要看最簡單的例子就能明白為什麼：取直線 $x=t^2,\,y=t^2$（$t\gt 0$），其圖形就是斜率為 $1$ 的射線 $y=x$，真實的二階導數顯然是 $\dfrac{d^2y}{dx^2}=0$；但若誤算 $\dfrac{y''(t)}{x''(t)}=\dfrac{2}{2}=1$，竟然把直線算成凹口向上，完全荒謬！分母必須再除以一次 $\dfrac{dx}{dt}$，絕不可只對分子分母各自再微一次。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7　參數曲線的二階導數與凹性區間</span>
+  <p>設參數曲線為 $x = t^2 - 1,\ y = t^3 - 3t$（$t\ne 0$）。求 $\dfrac{dy}{dx}$ 與 $\dfrac{d^2y}{dx^2}$，並判斷曲線在哪些 $t$ 的區間上凹口向上、哪些區間上凹口向下。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>先算一階導數：$x'(t) = 2t$，$y'(t) = 3t^2 - 3$，故</p>
+    $$\frac{dy}{dx} = \frac{3t^2 - 3}{2t} = \frac{3}{2}\left(t - t^{-1}\right).$$
+    <p>再對 $t$ 微分一次，並<strong>除以 $x'(t)=2t$</strong>：</p>
+    $$\frac{d}{dt}\!\left(\frac{dy}{dx}\right) = \frac{3}{2}\left(1 + t^{-2}\right) = \frac{3(t^2+1)}{2t^2},$$
+    $$\frac{d^2y}{dx^2} = \frac{\dfrac{3(t^2+1)}{2t^2}}{2t} = \frac{3(t^2+1)}{4t^3}.$$
+    <p>（對照：若誤算 $y''(t)/x''(t)$ 會得到 $6t/2 = 3t$，與正確答案截然不同。）</p>
+    <p>因為分子 $3(t^2+1)\gt 0$ 恆成立，二階導數的符號完全由分母 $4t^3$ 決定：</p>
+    <ul>
+      <li>當 $t\gt 0$ 時，$\dfrac{d^2y}{dx^2}\gt 0$，曲線<strong>凹口向上</strong>；</li>
+      <li>當 $t\lt 0$ 時，$\dfrac{d^2y}{dx^2}\lt 0$，曲線<strong>凹口向下</strong>。</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8　擺線一拱的切線、尖點行為與凹性</span>
+  <p>考慮擺線的第一拱 $x = r(\theta - \sin\theta),\ y = r(1 - \cos\theta)$（$r\gt 0,\ 0\le \theta\le 2\pi$）。</p>
+  <ol>
+    <li>求 $\theta=\dfrac{\pi}{2}$ 處的切線方程式。</li>
+    <li>檢驗 $\theta\to 0^+$ 與 $\theta\to 2\pi^-$ 時切線斜率的極限，說明端點為何形成鉛直尖點。</li>
+    <li>計算 $\dfrac{d^2y}{dx^2}$ 並確認整段拱形在 $(0,2\pi)$ 上的凹性。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 先對 $\theta$ 微分：$x'(\theta)=r(1-\cos\theta)$，$y'(\theta)=r\sin\theta$。對 $\theta\in(0,2\pi)$ 恆有 $1-\cos\theta\gt 0$，故</p>
+    $$\frac{dy}{dx} = \frac{r\sin\theta}{r(1-\cos\theta)} = \frac{\sin\theta}{1-\cos\theta} = \frac{2\sin(\theta/2)\cos(\theta/2)}{2\sin^2(\theta/2)} = \cot\!\left(\frac{\theta}{2}\right).$$
+    <p>當 $\theta=\dfrac{\pi}{2}$ 時，點坐標為 $\left(r\!\left(\frac{\pi}{2}-1\right),\ r\right)$，斜率為 $\cot\!\left(\frac{\pi}{4}\right)=1$，切線方程式為</p>
+    $$y - r = x - r\!\left(\frac{\pi}{2}-1\right) \quad \Longleftrightarrow \quad y = x + r\!\left(2 - \frac{\pi}{2}\right).$$
+    <p><strong>(2)</strong> 當 $\theta=0$ 與 $\theta=2\pi$ 時，$x'(\theta)=y'(\theta)=0$，屬於奇異點。改取單側極限：</p>
+    $$\lim_{\theta\to 0^+}\frac{dy}{dx} = \lim_{\theta\to 0^+}\cot\!\left(\frac{\theta}{2}\right) = +\infty, \qquad \lim_{\theta\to 2\pi^-}\frac{dy}{dx} = \lim_{\theta\to 2\pi^-}\cot\!\left(\frac{\theta}{2}\right) = -\infty.$$
+    <p>左右趨近切點時切線皆趨向鉛直線，但斜率由 $-\infty$ 跳至 $+\infty$，因此擺線在接觸 $x$ 軸的點 $(2k\pi r,0)$ 處形成向下的鉛直尖點。</p>
+    <p><strong>(3)</strong> 利用定理 2 對 $\dfrac{dy}{dx}=\cot(\theta/2)$ 再微分並除以 $x'(\theta)=r(1-\cos\theta)=2r\sin^2(\theta/2)$：</p>
+    $$\frac{d^2y}{dx^2} = \frac{-\dfrac{1}{2}\csc^2(\theta/2)}{2r\sin^2(\theta/2)} = -\frac{1}{4r\sin^4(\theta/2)} = -\frac{1}{r(1-\cos\theta)^2} \lt 0.$$
+    <p>對所有 $\theta\in(0,2\pi)$ 恆有 $\dfrac{d^2y}{dx^2}\lt 0$，故整段擺線拱形處處<strong>凹口向下</strong>，這與圖 1 的幾何形狀完全一致。</p>
+  </div></details>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、參數曲線的積分：面積、弧長與旋轉體表面積</h2>
+
+<h3>3.1 參數曲線圍出之面積</h3>
+<p>若一條曲線在 $[a,b]$ 上原本可表示為非負連續函數 $y=F(x)\ge 0$，它與 $x$ 軸所圍出的面積是 $A=\int_a^b F(x)\,dx$。當曲線改由參數 $x=f(t),\,y=g(t)$ 描述時，只需把定積分的變數代換公式（<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課</a>）套用上去即可。</p>
+
+<div class="box thm">
+  <span class="label">定理 3　參數曲線圍出之面積公式</span>
+  <p>設 $x=f(t),\,y=g(t)$（$t\in[\alpha,\beta]$）為一條 $C^1$ 參數曲線，滿足 $g(t)\ge 0$ 且 $f$ 在 $[\alpha,\beta]$ 上嚴格遞增（$f(\alpha)=a\lt b=f(\beta)$）。則該曲線與 $x$ 軸及直線 $x=a,\,x=b$ 所圍出之區域面積為</p>
+  $$A = \int_\alpha^\beta g(t)f'(t)\,dt.$$
+  <p>若 $f$ 在 $[\alpha,\beta]$ 上嚴格遞減（$f(\alpha)=b\gt a=f(\beta)$），則面積為 $A = \displaystyle\int_\beta^\alpha g(t)f'(t)\,dt = -\int_\alpha^\beta g(t)f'(t)\,dt$。</p>
+  <details><summary>展開完整證明</summary><div>
+    <p>因 $f$ 在 $[\alpha,\beta]$ 上連續且嚴格單調，其反函數 $t=f^{-1}(x)$ 在 $[a,b]$ 上連續，故曲線即為連續非負函數 $y=F(x)=g(f^{-1}(x))$ 的圖形。面積為 $A=\int_a^b F(x)\,dx$。</p>
+    <p>作 $C^1$ 變數代換 $x=f(t)$，則 $dx=f'(t)\,dt$，且 $F(f(t))=g(t)$。當 $f(\alpha)=a,\,f(\beta)=b$ 時，直接得 $A=\int_\alpha^\beta g(t)f'(t)\,dt$；當 $f(\alpha)=b,\,f(\beta)=a$ 時，下限 $a$ 對應 $\beta$、上限 $b$ 對應 $\alpha$，故得 $A=\int_\beta^\alpha g(t)f'(t)\,dt = -\int_\alpha^\beta g(t)f'(t)\,dt$。 $\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9　擺線一拱下面積與橢圓面積</span>
+  <ol>
+    <li>求擺線 $x=r(\theta-\sin\theta),\,y=r(1-\cos\theta)$（$r\gt 0$）的一拱（$0\le\theta\le 2\pi$）與 $x$ 軸所圍出的面積。</li>
+    <li>利用參數式 $x=a\cos t,\,y=b\sin t$（$a,b\gt 0$）推導橢圓 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ 的面積。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 在 $[0,2\pi]$ 上 $y(\theta)=r(1-\cos\theta)\ge 0$，且 $x'(\theta)=r(1-\cos\theta)\ge 0$，故 $x(\theta)$ 由 $0$ 嚴格遞增至 $2\pi r$。由定理 3：</p>
+    $$A = \int_0^{2\pi} r(1-\cos\theta)\cdot r(1-\cos\theta)\,d\theta = r^2\int_0^{2\pi} (1 - 2\cos\theta + \cos^2\theta)\,d\theta.$$
+    <p>利用降冪公式 $\cos^2\theta = \dfrac{1+\cos 2\theta}{2}$，且 $\cos\theta,\cos 2\theta$ 在 $[0,2\pi]$ 的積分皆為 $0$：</p>
+    $$A = r^2\int_0^{2\pi} \left(\frac{3}{2} - 2\cos\theta + \frac{1}{2}\cos 2\theta\right)d\theta = r^2\left[\frac{3}{2}\theta\right]_0^{2\pi} = 3\pi r^2.$$
+    <p>這個結果十分驚人：擺線一拱下面的面積，恰好是滾動圓面積 $\pi r^2$ 的<strong>整整 $3$ 倍</strong>！</p>
+    <p><strong>(2)</strong> 由對稱性，橢圓總面積等於第一象限面積的 $4$ 倍。在第一象限中，$t$ 從 $0$ 增至 $\frac{\pi}{2}$ 時，$x=a\cos t$ 從 $a$ <strong>遞減</strong>至 $0$，因此依定理 3 需注意上下限方向（從 $x=0$ 對應 $t=\frac{\pi}{2}$ 積到 $x=a$ 對應 $t=0$）：</p>
+    $$A = 4\int_{\pi/2}^0 (b\sin t)(-a\sin t)\,dt = 4ab\int_0^{\pi/2} \sin^2 t\,dt = 4ab\int_0^{\pi/2}\frac{1-\cos 2t}{2}\,dt = 4ab\cdot\frac{\pi}{4} = \pi ab.$$
+  </div></details>
+</div>
+
+<h3>3.2 參數曲線的弧長</h3>
+<p>如何嚴格定義並計算一條平面參數曲線的「長度」？我們取區間 $[\alpha,\beta]$ 的任意分割 $P=\{t_0,t_1,\dots,t_n\}$，將曲線依序連成一條內接折線，第 $i$ 段弦長為</p>
+$$|P_{i-1}P_i| = \sqrt{\bigl(f(t_i)-f(t_{i-1})\bigr)^2 + \bigl(g(t_i)-g(t_{i-1})\bigr)^2}.$$
+<p>這條折線的總長記作 $L(C,P)=\sum_{i=1}^n |P_{i-1}P_i|$。曲線的<strong>弧長（arc length）</strong>定義為所有分割下折線長度的上確界 $L = \sup_P L(C,P)$（若此上確界有限，則稱曲線<strong>可求長</strong>）。對於 $C^1$ 參數曲線，我們可以結合中值定理與 Cantor 均勻連續定理完整證明其積分公式。</p>
+
+<div class="box thm">
+  <span class="label">定理 4　$C^1$ 參數曲線之弧長公式</span>
+  <p>設參數曲線 $C: x=f(t),\,y=g(t)$（$t\in[\alpha,\beta]$）滿足 $f,g\in C^1([\alpha,\beta])$，且在 $(\alpha,\beta)$ 上沒有重複描繪同一段曲線（例如在 $(\alpha,\beta)$ 上為一對一）。則曲線 $C$ 的弧長為</p>
+  $$L = \int_\alpha^\beta \sqrt{\bigl(f'(t)\bigr)^2 + \bigl(g'(t)\bigr)^2}\,dt = \int_\alpha^\beta \sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2}\,dt.$$
+  <p><em>（註：此處證明針對 $C^1$ 參數曲線；一般非 $C^1$ 可求長曲線之總變差（bounded variation）弧長理論本課不證。）</em></p>
+  <details><summary>展開完整證明</summary><div>
+    <p>設 $P=\{\alpha=t_0\lt t_1\lt\cdots\lt t_n=\beta\}$ 為 $[\alpha,\beta]$ 的任意分割，網格寬度 $\|P\|=\max_i \Delta t_i$。在每個子區間 $[t_{i-1},t_i]$ 上，分別對 $f$ 與 $g$ 應用 Lagrange 中值定理（MVT），存在 $u_i, v_i \in (t_{i-1},t_i)$ 使得</p>
+    $$f(t_i)-f(t_{i-1}) = f'(u_i)\,\Delta t_i, \qquad g(t_i)-g(t_{i-1}) = g'(v_i)\,\Delta t_i.$$
+    <p>因此內接折線總長為</p>
+    $$L(C,P) = \sum_{i=1}^n \sqrt{\bigl(f'(u_i)\bigr)^2 + \bigl(g'(v_i)\bigr)^2}\,\Delta t_i.$$
+    <p>注意此處的關鍵技術點：$u_i$ 與 $v_i$ <strong>未必是同一個點</strong>，因此 $L(C,P)$ 還不是標準黎曼和！我們將它與以 $u_i$ 為共同取點的黎曼和 $R(P) = \sum_{i=1}^n \sqrt{(f'(u_i))^2 + (g'(u_i))^2}\,\Delta t_i$ 相減。</p>
+    <p>對任意實數 $a,b,c$，由歐氏三角不等式知 $\bigl|\sqrt{a^2+b^2}-\sqrt{a^2+c^2}\bigr| \le |b-c|$。套用 $a=f'(u_i),\,b=g'(v_i),\,c=g'(u_i)$ 得</p>
+    $$\bigl|L(C,P) - R(P)\bigr| \le \sum_{i=1}^n \bigl|g'(v_i) - g'(u_i)\bigr|\,\Delta t_i.$$
+    <p>因為 $g'$ 在閉區間 $[\alpha,\beta]$ 上連續，由 Cantor 均勻連續定理（<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課</a>），任給 $\varepsilon\gt 0$，存在 $\delta_1\gt 0$，只要 $|v_i - u_i|\le \|P\|\lt \delta_1$，即有 $|g'(v_i)-g'(u_i)|\lt \dfrac{\varepsilon}{2(\beta-\alpha)}$，從而</p>
+    $$\bigl|L(C,P) - R(P)\bigr| \lt \frac{\varepsilon}{2(\beta-\alpha)}\sum_{i=1}^n \Delta t_i = \frac{\varepsilon}{2}.$$
+    <p>另一方面，因 $h(t)=\sqrt{(f'(t))^2+(g'(t))^2}$ 在 $[\alpha,\beta]$ 連續故黎曼可積，存在 $\delta_2\gt 0$，只要 $\|P\|\lt\delta_2$，即有 $\bigl|R(P) - \int_\alpha^\beta h(t)\,dt\bigr|\lt\dfrac{\varepsilon}{2}$。取 $\delta=\min(\delta_1,\delta_2)$，當 $\|P\|\lt\delta$ 時由三角不等式得</p>
+    $$\left|L(C,P) - \int_\alpha^\beta \sqrt{(f'(t))^2+(g'(t))^2}\,dt\right| \lt \varepsilon.$$
+    <p>最後，由於任意加細分割只會讓折線總長遞增（三角不等式），對任何分割 $P$ 皆可加細使 $\|Q\|\lt\delta$，故 $L(C,P)\le L(C,Q)\lt \int_\alpha^\beta h(t)\,dt + \varepsilon$，且同時有 $\sup_P L(C,P)\ge L(C,Q)\gt \int_\alpha^\beta h(t)\,dt - \varepsilon$。由 $\varepsilon\gt 0$ 任意性即證 $L = \sup_P L(C,P) = \int_\alpha^\beta \sqrt{(f'(t))^2+(g'(t))^2}\,dt$。 $\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10　擺線一拱的弧長與星形線總弧長</span>
+  <ol>
+    <li>求擺線 $x=r(\theta-\sin\theta),\,y=r(1-\cos\theta)$（$r\gt 0,\ 0\le\theta\le 2\pi$）一拱的弧長。</li>
+    <li>求星形線 $x=a\cos^3 t,\,y=a\sin^3 t$（$a\gt 0,\ 0\le t\le 2\pi$）的總弧長。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> $x'(\theta)=r(1-\cos\theta)$，$y'(\theta)=r\sin\theta$，先化簡根號內：</p>
+    $$(x'(\theta))^2 + (y'(\theta))^2 = r^2\bigl((1-\cos\theta)^2 + \sin^2\theta\bigr) = r^2(2 - 2\cos\theta) = 4r^2\sin^2\!\left(\frac{\theta}{2}\right).$$
+    <p>因為當 $\theta\in[0,2\pi]$ 時 $\frac{\theta}{2}\in[0,\pi]$，恆有 $\sin(\theta/2)\ge 0$，開根號不需加負號：</p>
+    $$L = \int_0^{2\pi} 2r\sin\!\left(\frac{\theta}{2}\right)d\theta = \left[-4r\cos\!\left(\frac{\theta}{2}\right)\right]_0^{2\pi} = (-4r)(-1) - (-4r)(1) = 8r.$$
+    <p>擺線一拱的弧長居然不含 $\pi$，恰好等於 $8r$！</p>
+    <p><strong>(2)</strong> 由四象限對稱性，只需計算第一象限 $t\in\left[0,\frac{\pi}{2}\right]$ 的弧長再乘以 $4$（此處 $x',y'$ 在閉區間 $\left[0,\frac{\pi}{2}\right]$ 皆連續，符合定理 4）：</p>
+    $$x'(t) = -3a\cos^2 t\sin t, \qquad y'(t) = 3a\sin^2 t\cos t,$$
+    $$\sqrt{(x'(t))^2+(y'(t))^2} = \sqrt{9a^2\sin^2 t\cos^2 t(\cos^2 t + \sin^2 t)} = 3a|\sin t\cos t|.$$
+    <p>在 $\left[0,\frac{\pi}{2}\right]$ 上 $\sin t\cos t\ge 0$，故總弧長為</p>
+    $$L = 4\int_0^{\pi/2} 3a\sin t\cos t\,dt = 12a\left[\frac{1}{2}\sin^2 t\right]_0^{\pi/2} = 6a.$$
+    <p><em>（注意：若直接從 $0$ 積到 $2\pi$ 而忘了加上絕對值 $|\sin t\cos t|$，會因正負抵消誤得 $0$！善用對稱性並檢查開根號後的正負號非常重要。）</em></p>
+  </div></details>
+</div>
+
+<h3>3.3 參數曲線旋轉體表面積</h3>
+<p>將一段參數曲線繞坐標軸旋轉一圈，所形成的旋轉曲面面積可藉由把弧長微元 $ds=\sqrt{(x'(t))^2+(y'(t))^2}\,dt$ 視為圓錐台斜高微元來建立。</p>
+
+<div class="box thm">
+  <span class="label">定理 5　$C^1$ 參數曲線之旋轉體表面積公式</span>
+  <p>設參數曲線 $x=f(t),\,y=g(t)$（$t\in[\alpha,\beta]$）為 $C^1$ 曲線且無重複描繪。</p>
+  <ol>
+    <li>若 $g(t)\ge 0$，將曲線繞 $x$ 軸旋轉所得旋轉曲面之面積為
+    $$S_x = \int_\alpha^\beta 2\pi\, g(t)\sqrt{\bigl(f'(t)\bigr)^2 + \bigl(g'(t)\bigr)^2}\,dt.$$</li>
+    <li>若 $f(t)\ge 0$，將曲線繞 $y$ 軸旋轉所得旋轉曲面之面積為
+    $$S_y = \int_\alpha^\beta 2\pi\, f(t)\sqrt{\bigl(f'(t)\bigr)^2 + \bigl(g'(t)\bigr)^2}\,dt.$$</li>
+  </ol>
+  <p><em>（註：在大學單變數微積分中，旋轉曲面面積直接以圓錐台側面積黎曼和之極限作為定義；將其與幾何測度論或一般曲面面積定義接軌之等價性證明本課不證。）</em></p>
+  <details><summary>展開圓錐台分割推導</summary><div>
+    <p>以繞 $x$ 軸為例。取 $[\alpha,\beta]$ 的分割 $P=\{t_0,\dots,t_n\}$，把第 $i$ 段內接弦繞 $x$ 軸旋轉，得到一個上、下底半徑為 $g(t_{i-1}),\,g(t_i)$、斜高為 $|P_{i-1}P_i|$ 的圓錐台，其側面積為</p>
+    $$\Delta S_i = 2\pi\cdot\frac{g(t_{i-1})+g(t_i)}{2}\,|P_{i-1}P_i|.$$
+    <p>由定理 4 證明中的中值定理與均勻連續性論證，當 $\|P\|\to 0$ 時，$\frac{1}{2}(g(t_{i-1})+g(t_i))$ 均勻逼近 $g(u_i)$，且 $|P_{i-1}P_i|$ 均勻逼近 $\sqrt{(f'(u_i))^2+(g'(u_i))^2}\,\Delta t_i$，故圓錐台側面積總和的極限收斂至積分 $\int_\alpha^\beta 2\pi\,g(t)\sqrt{(f'(t))^2+(g'(t))^2}\,dt$。繞 $y$ 軸情況完全對稱。 $\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11　擺線一拱繞 $x$ 軸旋轉之表面積</span>
+  <p>將擺線的一拱 $x=r(\theta-\sin\theta),\,y=r(1-\cos\theta)$（$r\gt 0,\ 0\le\theta\le 2\pi$）繞 $x$ 軸旋轉一圈，求所得旋轉曲面之表面積。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>由例題 10 已算出在 $[0,2\pi]$ 上 $ds = 2r\sin(\theta/2)\,d\theta$，且 $y(\theta) = r(1-\cos\theta) = 2r\sin^2(\theta/2)\ge 0$。代入定理 5：</p>
+    $$S_x = \int_0^{2\pi} 2\pi\cdot 2r\sin^2\!\left(\frac{\theta}{2}\right)\cdot 2r\sin\!\left(\frac{\theta}{2}\right)d\theta = 8\pi r^2\int_0^{2\pi}\sin^3\!\left(\frac{\theta}{2}\right)d\theta.$$
+    <p>令 $u=\cos(\theta/2)$，則 $du=-\frac{1}{2}\sin(\theta/2)\,d\theta$，更換積分上下限 $\theta=0\to u=1$、$\theta=2\pi\to u=-1$：</p>
+    $$S_x = 8\pi r^2\int_1^{-1} (1-u^2)(-2\,du) = 16\pi r^2\int_{-1}^1 (1-u^2)\,du = 32\pi r^2\left[u - \frac{u^3}{3}\right]_0^1 = \frac{64}{3}\pi r^2.$$
+  </div></details>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、極坐標系與經典極曲線圖譜</h2>
+
+<h3>4.1 極坐標定義、多重表示性與坐標換算</h3>
+<p>在平面上描述點的位置，除了橫縱網格 $(x,y)$，還可以採用雷達掃描式的「距離與方位角」系統——這就是極坐標系。</p>
+
+<div class="box def">
+  <span class="label">定義 2　極坐標系與直角坐標換算</span>
+  <p>在平面上選定一個定點 $O$ 稱為<strong>極點（pole）</strong>，從 $O$ 向右畫出一條射線稱為<strong>極軸（polar axis）</strong>。對平面上任一點 $P$，用有序數對 $(r,\theta)$ 表示其<strong>極坐標（polar coordinates）</strong>：</p>
+  <ul>
+    <li>若 $r\gt 0$，點 $P$ 位於由極軸逆時針旋轉角 $\theta$ 所得射線上、距離極點 $r$ 處；</li>
+    <li>若 $r=0$，無論 $\theta$ 為何實數，$(0,\theta)$ 皆表示<strong>極點 $O$</strong>；</li>
+    <li>若 $r\lt 0$，點 $P$ 位於角 $\theta$ 射線的<strong>反向延長線</strong>上（即角 $\theta+\pi$ 方向）、距離極點 $|r|=-r$ 處。</li>
+  </ul>
+  <p>將極點對齊直角坐標原點、極軸對齊正向 $x$ 軸，則直角坐標 $(x,y)$ 與極坐標 $(r,\theta)$ 滿足下列換算關係：</p>
+  $$x = r\cos\theta, \qquad y = r\sin\theta, \qquad r^2 = x^2 + y^2, \qquad \tan\theta = \frac{y}{x}\;\;(x\ne 0).$$
+</div>
+
+<p>極坐標與直角坐標最大的結構差異在於<strong>多重表示性（non-uniqueness）</strong>：直角坐標下每個點對應唯一的 $(x,y)$，但極坐標下同一個點有<strong>無窮多種</strong>表示法！對任意整數 $k\in\mathbb{Z}$：</p>
+$$(r,\ \theta) \;\equiv\; (r,\ \theta + 2k\pi) \;\equiv\; \bigl(-r,\ \theta + (2k+1)\pi\bigr).$$
+<p>這意味著一個點即使坐標 $(r,\theta)$ 表面上不滿足某條極方程式，它的「另一個等價表示」卻可能滿足該方程式！我們在第六節找兩極曲線交點時，將會深刻體會這一點的重要性。</p>
+
+<div class="box ex">
+  <span class="label">例題 12　極坐標多重表示與直角／極方程式互化</span>
+  <ol>
+    <li>寫出直角坐標點 $(-1,\sqrt{3})$ 的兩種極坐標表示（一組 $r\gt 0$，一組 $r\lt 0$，且皆取 $0\le\theta\lt 2\pi$）。</li>
+    <li>將極方程式 $r = 4\sin\theta$ 化為直角坐標方程式，並辨識圖形。</li>
+    <li>將直角坐標方程式 $x^2 + y^2 = 2x$ 化為極方程式。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 先算距離 $r = \sqrt{(-1)^2+(\sqrt{3})^2} = 2$。因 $(-1,\sqrt{3})$ 位於第二象限且 $\tan\theta = -\sqrt{3}$，取 $\theta = \dfrac{2\pi}{3}$，得 $r\gt 0$ 表示為 $\left(2,\dfrac{2\pi}{3}\right)$。若改取 $r=-2$，角度須加 $\pi$ 得 $\dfrac{5\pi}{3}$，即 $\left(-2,\dfrac{5\pi}{3}\right)$。</p>
+    <p><strong>(2)</strong> 兩邊同乘 $r$ 得 $r^2 = 4r\sin\theta$（注意：原式在 $\theta=0$ 時已有 $r=0$，故同乘 $r$ 並未額外增根極點）。代入 $r^2=x^2+y^2$ 與 $r\sin\theta=y$ 得</p>
+    $$x^2 + y^2 = 4y \quad \Longleftrightarrow \quad x^2 + (y-2)^2 = 4.$$
+    <p>這是圓心在 $(0,2)$、半徑為 $2$ 的圓。</p>
+    <p><strong>(3)</strong> 代入 $x^2+y^2=r^2$ 與 $x=r\cos\theta$ 得 $r^2 = 2r\cos\theta$，即 $r(r - 2\cos\theta) = 0$。由於 $r=2\cos\theta$ 在 $\theta=\frac{\pi}{2}$ 時已包含極點 $r=0$，整條曲線的極方程式簡化為 $r = 2\cos\theta$。</p>
+  </div></details>
+</div>
+
+<h3>4.2 對稱性檢驗法</h3>
+<p>繪製極曲線 $F(r,\theta)=0$ 前，先檢驗對稱性能大幅減少描點範圍與積分區間：</p>
+<div class="box tip">
+  <span class="label">🧭 極曲線三大對稱性檢驗（注意：皆為充分條件，非必要條件！）</span>
+  <ol>
+    <li><strong>對稱於極軸（$x$ 軸）</strong>：若以 $-\theta$ 取代 $\theta$（或同時以 $-r$ 取代 $r$、$\pi-\theta$ 取代 $\theta$）後方程式不變，則圖形對稱於極軸。</li>
+    <li><strong>對稱於鉛直線 $\theta=\dfrac{\pi}{2}$（$y$ 軸）</strong>：若以 $\pi-\theta$ 取代 $\theta$（或同時以 $-r$ 取代 $r$、$-\theta$ 取代 $\theta$）後方程式不變，則圖形對稱於 $y$ 軸。</li>
+    <li><strong>對稱於極點（原點）</strong>：若以 $-r$ 取代 $r$（或以 $\theta+\pi$ 取代 $\theta$）後方程式不變，則圖形對稱於極點。</li>
+  </ol>
+  <p><strong>重要提醒</strong>：因為極坐標有多重表示性，某個替換失敗並不代表沒有對稱性！例如四瓣玫瑰線 $r=\sin(2\theta)$ 以 $-\theta$ 代換會變成 $r=-\sin(2\theta)$，看似改變了，但它其實同時對稱於極軸、$y$ 軸與極點（因以 $(-r,\pi-\theta)$ 代換後 $-r=\sin(2\pi-2\theta)=-\sin(2\theta)$ 即還原原式）。</p>
+</div>
+
+<h3>4.3 經典極曲線圖譜</h3>
+<p>以下五大家族在微積分與物理中反覆出現，務必熟悉其參數特徵與週期範圍：</p>
+<table>
+  <tr><th>曲線家族</th><th>標準極方程式（$a,b\gt 0$）</th><th>關鍵幾何特徵</th></tr>
+  <tr><td><strong>圓</strong></td><td>$r=a$；$r=2a\cos\theta$；$r=2a\sin\theta$</td><td>後兩者過極點，半徑為 $a$，在 $\theta\in[0,\pi]$ 即已掃完一整圈</td></tr>
+  <tr><td><strong>蚶線（Limaçon）</strong><br>與<strong>心臟線（Cardioid）</strong></td><td>$r = a \pm b\cos\theta$ 或 $r = a \pm b\sin\theta$</td><td>$a\lt b$：含<strong>內迴圈</strong>；$a=b$：<strong>心臟線</strong>（極點處有尖點）；$b\lt a\lt 2b$：有凹陷；$a\ge 2b$：凸形</td></tr>
+  <tr><td><strong>玫瑰線（Rose）</strong></td><td>$r = a\cos(n\theta)$ 或 $r = a\sin(n\theta)$（$n\in\mathbb{N}$）</td><td>$n$ 為奇數：共 <strong>$n$ 瓣</strong>（$[0,\pi]$ 掃完）；$n$ 為偶數：共 <strong>$2n$ 瓣</strong>（$[0,2\pi]$ 掃完）</td></tr>
+  <tr><td><strong>雙紐線（Lemniscate）</strong></td><td>$r^2 = a^2\cos(2\theta)$ 或 $r^2 = a^2\sin(2\theta)$</td><td>$\infty$ 字形雙瓣；定義域受限於 $\cos(2\theta)\ge 0$ 或 $\sin(2\theta)\ge 0$</td></tr>
+  <tr><td><strong>阿基米德螺線</strong></td><td>$r = a\theta$（$\theta\ge 0$）</td><td>每轉一圈半徑等距增加 $2\pi a$，不封閉</td></tr>
+</table>
+
+<figure>
+  <svg viewBox="0 0 580 420" width="580" height="420" style="max-width:580px;width:100%;height:auto;" role="img" aria-label="四種經典極坐標曲線圖譜：心臟線、內迴圈蚶線、四瓣玫瑰線與雙紐線">
+    <!-- Panel frames -->
+    <rect x="10" y="10" width="275" height="195" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="295" y="10" width="275" height="195" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="10" y="215" width="275" height="195" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="295" y="215" width="275" height="195" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <!-- Panel 1: Cardioid -->
+    <text x="147.5" y="32" text-anchor="middle" font-size="13" fill="#1e3a8a" font-weight="700">心臟線：r = 1 + cos θ</text>
+    <line x1="35" y1="118.0" x2="255" y2="118.0" stroke="#94a3b8" stroke-width="1.1"/>
+    <line x1="122.0" y1="45" x2="122.0" y2="192" stroke="#94a3b8" stroke-width="1.1"/>
+    <path d="M 214.0,118.0 L 213.8,113.2 L 213.2,108.4 L 212.3,103.7 L 211.0,99.1 L 209.4,94.6 L 207.4,90.3 L 205.0,86.1 L 202.4,82.2 L 199.5,78.5 L 196.3,75.1 L 192.9,71.9 L 189.3,69.1 L 185.5,66.6 L 181.6,64.3 L 177.5,62.5 L 173.4,60.9 L 169.2,59.8 L 164.9,58.9 L 160.7,58.4 L 156.5,58.2 L 152.4,58.4 L 148.3,58.9 L 144.4,59.7 L 140.6,60.7 L 137.0,62.1 L 133.6,63.7 L 130.3,65.5 L 127.3,67.5 L 124.5,69.7 L 122.0,72.0 L 119.7,74.5 L 117.7,77.0 L 115.9,79.7 L 114.4,82.4 L 113.2,85.1 L 112.2,87.8 L 111.4,90.4 L 110.9,93.1 L 110.6,95.6 L 110.5,98.1 L 110.6,100.4 L 110.9,102.7 L 111.3,104.7 L 111.8,106.7 L 112.5,108.5 L 113.2,110.1 L 114.0,111.5 L 114.9,112.8 L 115.8,114.0 L 116.7,114.9 L 117.5,115.7 L 118.4,116.4 L 119.1,116.9 L 119.9,117.3 L 120.5,117.6 L 121.0,117.8 L 121.4,117.9 L 121.7,118.0 L 121.9,118.0 L 122.0,118.0 L 121.9,118.0 L 121.7,118.0 L 121.4,118.1 L 121.0,118.2 L 120.5,118.4 L 119.9,118.7 L 119.1,119.1 L 118.4,119.6 L 117.5,120.3 L 116.7,121.1 L 115.8,122.0 L 114.9,123.2 L 114.0,124.5 L 113.2,125.9 L 112.5,127.5 L 111.8,129.3 L 111.3,131.3 L 110.9,133.3 L 110.6,135.6 L 110.5,137.9 L 110.6,140.4 L 110.9,142.9 L 111.4,145.6 L 112.2,148.2 L 113.2,150.9 L 114.4,153.6 L 115.9,156.3 L 117.7,159.0 L 119.7,161.5 L 122.0,164.0 L 124.5,166.3 L 127.3,168.5 L 130.3,170.5 L 133.6,172.3 L 137.0,173.9 L 140.6,175.3 L 144.4,176.3 L 148.3,177.1 L 152.4,177.6 L 156.5,177.8 L 160.7,177.6 L 164.9,177.1 L 169.2,176.2 L 173.4,175.1 L 177.5,173.5 L 181.6,171.7 L 185.5,169.4 L 189.3,166.9 L 192.9,164.1 L 196.3,160.9 L 199.5,157.5 L 202.4,153.8 L 205.0,149.9 L 207.4,145.7 L 209.4,141.4 L 211.0,136.9 L 212.3,132.3 L 213.2,127.6 L 213.8,122.8 L 214.0,118.0" fill="#dbeafe" fill-opacity="0.45" stroke="#1e3a8a" stroke-width="2.2"/>
+    <circle cx="122.0" cy="118.0" r="3" fill="#c2410c"/>
+    <text x="220.0" y="122.0" font-size="11" fill="#475569">(2, 0)</text>
+    <text x="116.0" y="67.0" text-anchor="end" font-size="11" fill="#475569">(1, π/2)</text>
+    <!-- Panel 2: Limacon with inner loop -->
+    <text x="432.5" y="32" text-anchor="middle" font-size="13" fill="#1e3a8a" font-weight="700">內迴圈蚶線：r = 1 + 2 cos θ</text>
+    <line x1="315" y1="118.0" x2="550" y2="118.0" stroke="#94a3b8" stroke-width="1.1"/>
+    <line x1="398.0" y1="45" x2="398.0" y2="192" stroke="#94a3b8" stroke-width="1.1"/>
+    <path d="M 506.0,118.0 L 505.9,113.8 L 505.4,109.5 L 504.8,105.4 L 503.8,101.2 L 502.6,97.2 L 501.1,93.3 L 499.3,89.4 L 497.4,85.7 L 495.1,82.2 L 492.7,78.8 L 490.1,75.6 L 487.2,72.5 L 484.2,69.7 L 481.0,67.1 L 477.7,64.7 L 474.2,62.6 L 470.7,60.7 L 467.0,59.1 L 463.3,57.7 L 459.5,56.5 L 455.6,55.7 L 451.7,55.1 L 447.9,54.7 L 444.0,54.6 L 440.2,54.8 L 436.5,55.2 L 432.8,55.9 L 429.2,56.8 L 425.7,57.9 L 422.3,59.3 L 419.1,60.8 L 416.0,62.6 L 413.1,64.5 L 410.3,66.7 L 407.8,68.9 L 405.4,71.3 L 403.2,73.8 L 401.3,76.5 L 399.5,79.2 L 398.0,82.0 L 396.7,84.9 L 395.6,87.7 L 394.8,90.7 L 394.1,93.6 L 393.7,96.5 L 393.5,99.3 L 393.5,102.2 L 393.8,104.9 L 394.2,107.6 L 394.8,110.2 L 395.5,112.7 L 396.5,115.0 L 397.6,117.3 L 398.8,119.4 L 400.2,121.3 L 401.7,123.1 L 403.3,124.7 L 405.0,126.2 L 406.7,127.5 L 408.5,128.5 L 410.4,129.5 L 412.3,130.2 L 414.1,130.7 L 416.0,131.1 L 417.8,131.3 L 419.6,131.3 L 421.4,131.1 L 423.1,130.8 L 424.7,130.3 L 426.2,129.7 L 427.6,128.9 L 428.9,128.0 L 430.0,127.0 L 431.1,125.9 L 432.0,124.8 L 432.7,123.5 L 433.3,122.2 L 433.7,120.8 L 433.9,119.4 L 434.0,118.0 L 433.9,116.6 L 433.7,115.2 L 433.3,113.8 L 432.7,112.5 L 432.0,111.2 L 431.1,110.1 L 430.0,109.0 L 428.9,108.0 L 427.6,107.1 L 426.2,106.3 L 424.7,105.7 L 423.1,105.2 L 421.4,104.9 L 419.6,104.7 L 417.8,104.7 L 416.0,104.9 L 414.1,105.3 L 412.3,105.8 L 410.4,106.5 L 408.5,107.5 L 406.7,108.5 L 405.0,109.8 L 403.3,111.3 L 401.7,112.9 L 400.2,114.7 L 398.8,116.6 L 397.6,118.7 L 396.5,121.0 L 395.5,123.3 L 394.8,125.8 L 394.2,128.4 L 393.8,131.1 L 393.5,133.8 L 393.5,136.7 L 393.7,139.5 L 394.1,142.4 L 394.8,145.3 L 395.6,148.3 L 396.7,151.1 L 398.0,154.0 L 399.5,156.8 L 401.3,159.5 L 403.2,162.2 L 405.4,164.7 L 407.8,167.1 L 410.3,169.3 L 413.1,171.5 L 416.0,173.4 L 419.1,175.2 L 422.3,176.7 L 425.7,178.1 L 429.2,179.2 L 432.8,180.1 L 436.5,180.8 L 440.2,181.2 L 444.0,181.4 L 447.9,181.3 L 451.7,180.9 L 455.6,180.3 L 459.5,179.5 L 463.3,178.3 L 467.0,176.9 L 470.7,175.3 L 474.2,173.4 L 477.7,171.3 L 481.0,168.9 L 484.2,166.3 L 487.2,163.5 L 490.1,160.4 L 492.7,157.2 L 495.1,153.8 L 497.4,150.3 L 499.3,146.6 L 501.1,142.7 L 502.6,138.8 L 503.8,134.8 L 504.8,130.6 L 505.4,126.5 L 505.9,122.2 L 506.0,118.0" fill="none" stroke="#c2410c" stroke-width="2.2"/>
+    <circle cx="398.0" cy="118.0" r="3" fill="#1e3a8a"/>
+    <text x="511.0" y="122.0" font-size="11" fill="#475569">(3, 0)</text>
+    <text x="436.0" y="133.0" font-size="10.5" fill="#c2410c">內圈 (1, 0)</text>
+    <!-- Panel 3: 4-leaf rose -->
+    <text x="147.5" y="237" text-anchor="middle" font-size="13" fill="#1e3a8a" font-weight="700">四瓣玫瑰線：r = cos(2θ)</text>
+    <line x1="35" y1="322.0" x2="260" y2="322.0" stroke="#94a3b8" stroke-width="1.1"/>
+    <line x1="148.0" y1="248" x2="148.0" y2="398" stroke="#94a3b8" stroke-width="1.1"/>
+    <path d="M 216.0,322.0 L 215.8,319.6 L 215.2,317.3 L 214.1,315.0 L 212.7,312.9 L 210.9,310.9 L 208.8,309.1 L 206.3,307.5 L 203.4,306.1 L 200.3,305.0 L 196.9,304.2 L 193.4,303.7 L 189.6,303.5 L 185.6,303.6 L 181.6,304.1 L 177.4,305.0 L 173.3,306.2 L 169.1,307.8 L 165.0,309.6 L 161.0,311.9 L 157.0,314.4 L 153.3,317.2 L 149.7,320.4 L 146.4,323.7 L 143.2,327.3 L 140.4,331.0 L 137.9,335.0 L 135.6,339.0 L 133.8,343.1 L 132.2,347.3 L 131.0,351.4 L 130.1,355.6 L 129.6,359.6 L 129.5,363.6 L 129.7,367.4 L 130.2,370.9 L 131.0,374.3 L 132.1,377.4 L 133.5,380.3 L 135.1,382.8 L 136.9,384.9 L 138.9,386.7 L 141.0,388.1 L 143.3,389.2 L 145.6,389.8 L 148.0,390.0 L 150.4,389.8 L 152.7,389.2 L 155.0,388.1 L 157.1,386.7 L 159.1,384.9 L 160.9,382.8 L 162.5,380.3 L 163.9,377.4 L 165.0,374.3 L 165.8,370.9 L 166.3,367.4 L 166.5,363.6 L 166.4,359.6 L 165.9,355.6 L 165.0,351.4 L 163.8,347.3 L 162.2,343.1 L 160.4,339.0 L 158.1,335.0 L 155.6,331.0 L 152.8,327.3 L 149.6,323.7 L 146.3,320.4 L 142.7,317.2 L 139.0,314.4 L 135.0,311.9 L 131.0,309.6 L 126.9,307.8 L 122.7,306.2 L 118.6,305.0 L 114.4,304.1 L 110.4,303.6 L 106.4,303.5 L 102.6,303.7 L 99.1,304.2 L 95.7,305.0 L 92.6,306.1 L 89.7,307.5 L 87.2,309.1 L 85.1,310.9 L 83.3,312.9 L 81.9,315.0 L 80.8,317.3 L 80.2,319.6 L 80.0,322.0 L 80.2,324.4 L 80.8,326.7 L 81.9,329.0 L 83.3,331.1 L 85.1,333.1 L 87.2,334.9 L 89.7,336.5 L 92.6,337.9 L 95.7,339.0 L 99.1,339.8 L 102.6,340.3 L 106.4,340.5 L 110.4,340.4 L 114.4,339.9 L 118.6,339.0 L 122.7,337.8 L 126.9,336.2 L 131.0,334.4 L 135.0,332.1 L 139.0,329.6 L 142.7,326.8 L 146.3,323.6 L 149.6,320.3 L 152.8,316.7 L 155.6,313.0 L 158.1,309.0 L 160.4,305.0 L 162.2,300.9 L 163.8,296.7 L 165.0,292.6 L 165.9,288.4 L 166.4,284.4 L 166.5,280.4 L 166.3,276.6 L 165.8,273.1 L 165.0,269.7 L 163.9,266.6 L 162.5,263.7 L 160.9,261.2 L 159.1,259.1 L 157.1,257.3 L 155.0,255.9 L 152.7,254.8 L 150.4,254.2 L 148.0,254.0 L 145.6,254.2 L 143.3,254.8 L 141.0,255.9 L 138.9,257.3 L 136.9,259.1 L 135.1,261.2 L 133.5,263.7 L 132.1,266.6 L 131.0,269.7 L 130.2,273.1 L 129.7,276.6 L 129.5,280.4 L 129.6,284.4 L 130.1,288.4 L 131.0,292.6 L 132.2,296.7 L 133.8,300.9 L 135.6,305.0 L 137.9,309.0 L 140.4,313.0 L 143.2,316.7 L 146.4,320.3 L 149.7,323.6 L 153.3,326.8 L 157.0,329.6 L 161.0,332.1 L 165.0,334.4 L 169.1,336.2 L 173.3,337.8 L 177.4,339.0 L 181.6,339.9 L 185.6,340.4 L 189.6,340.5 L 193.4,340.3 L 196.9,339.8 L 200.3,339.0 L 203.4,337.9 L 206.3,336.5 L 208.8,334.9 L 210.9,333.1 L 212.7,331.1 L 214.1,329.0 L 215.2,326.7 L 215.8,324.4 L 216.0,322.0" fill="#e0f2fe" fill-opacity="0.5" stroke="#0369a1" stroke-width="2.1"/>
+    <circle cx="148.0" cy="322.0" r="3" fill="#0369a1"/>
+    <text x="221.0" y="317.0" font-size="11" fill="#475569">(1, 0)</text>
+    <!-- Panel 4: Lemniscate -->
+    <text x="432.5" y="237" text-anchor="middle" font-size="13" fill="#1e3a8a" font-weight="700">雙紐線：r² = cos(2θ)</text>
+    <line x1="315" y1="322.0" x2="550" y2="322.0" stroke="#94a3b8" stroke-width="1.1"/>
+    <line x1="432.0" y1="248" x2="432.0" y2="398" stroke="#94a3b8" stroke-width="1.1"/>
+    <line x1="370.0" y1="384.0" x2="494.0" y2="260.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="370.0" y1="260.0" x2="494.0" y2="384.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+    <path d="M 432.0,322.0 L 443.1,332.7 L 448.0,336.8 L 452.0,339.8 L 455.5,342.0 L 458.6,343.9 L 461.6,345.3 L 464.4,346.5 L 467.1,347.5 L 469.6,348.2 L 472.1,348.8 L 474.5,349.2 L 476.8,349.5 L 479.0,349.6 L 481.2,349.5 L 483.3,349.4 L 485.3,349.1 L 487.2,348.8 L 489.1,348.3 L 490.9,347.8 L 492.6,347.1 L 494.2,346.4 L 495.8,345.5 L 497.3,344.6 L 498.7,343.7 L 500.1,342.6 L 501.3,341.6 L 502.5,340.4 L 503.6,339.2 L 504.6,337.9 L 505.5,336.6 L 506.4,335.3 L 507.1,333.9 L 507.8,332.5 L 508.4,331.0 L 508.9,329.6 L 509.3,328.1 L 509.6,326.6 L 509.8,325.1 L 510.0,323.5 L 510.0,322.0 L 510.0,320.5 L 509.8,318.9 L 509.6,317.4 L 509.3,315.9 L 508.9,314.4 L 508.4,313.0 L 507.8,311.5 L 507.1,310.1 L 506.4,308.7 L 505.5,307.4 L 504.6,306.1 L 503.6,304.8 L 502.5,303.6 L 501.3,302.4 L 500.1,301.4 L 498.7,300.3 L 497.3,299.4 L 495.8,298.5 L 494.2,297.6 L 492.6,296.9 L 490.9,296.2 L 489.1,295.7 L 487.2,295.2 L 485.3,294.9 L 483.3,294.6 L 481.2,294.5 L 479.0,294.4 L 476.8,294.5 L 474.5,294.8 L 472.1,295.2 L 469.6,295.8 L 467.1,296.5 L 464.4,297.5 L 461.6,298.7 L 458.6,300.1 L 455.5,302.0 L 452.0,304.2 L 448.0,307.2 L 443.1,311.3 L 432.0,322.0" fill="#fef3c7" fill-opacity="0.6" stroke="#b45309" stroke-width="2.2"/>
+    <path d="M 432.0,322.0 L 420.9,311.3 L 416.0,307.2 L 412.0,304.2 L 408.5,302.0 L 405.4,300.1 L 402.4,298.7 L 399.6,297.5 L 396.9,296.5 L 394.4,295.8 L 391.9,295.2 L 389.5,294.8 L 387.2,294.5 L 385.0,294.4 L 382.8,294.5 L 380.7,294.6 L 378.7,294.9 L 376.8,295.2 L 374.9,295.7 L 373.1,296.2 L 371.4,296.9 L 369.8,297.6 L 368.2,298.5 L 366.7,299.4 L 365.3,300.3 L 363.9,301.4 L 362.7,302.4 L 361.5,303.6 L 360.4,304.8 L 359.4,306.1 L 358.5,307.4 L 357.6,308.7 L 356.9,310.1 L 356.2,311.5 L 355.6,313.0 L 355.1,314.4 L 354.7,315.9 L 354.4,317.4 L 354.2,318.9 L 354.0,320.5 L 354.0,322.0 L 354.0,323.5 L 354.2,325.1 L 354.4,326.6 L 354.7,328.1 L 355.1,329.6 L 355.6,331.0 L 356.2,332.5 L 356.9,333.9 L 357.6,335.3 L 358.5,336.6 L 359.4,337.9 L 360.4,339.2 L 361.5,340.4 L 362.7,341.6 L 363.9,342.6 L 365.3,343.7 L 366.7,344.6 L 368.2,345.5 L 369.8,346.4 L 371.4,347.1 L 373.1,347.8 L 374.9,348.3 L 376.8,348.8 L 378.7,349.1 L 380.7,349.4 L 382.8,349.5 L 385.0,349.6 L 387.2,349.5 L 389.5,349.2 L 391.9,348.8 L 394.4,348.2 L 396.9,347.5 L 399.6,346.5 L 402.4,345.3 L 405.4,343.9 L 408.5,342.0 L 412.0,339.8 L 416.0,336.8 L 420.9,332.7 L 432.0,322.0" fill="#fef3c7" fill-opacity="0.6" stroke="#b45309" stroke-width="2.2"/>
+    <circle cx="432.0" cy="322.0" r="3" fill="#b45309"/>
+    <text x="515.0" y="317.0" font-size="11" fill="#475569">(1, 0)</text>
+    <text x="498.0" y="266.0" font-size="10.5" fill="#64748b">θ = π/4</text>
+  </svg>
+  <figcaption>圖 2：四種經典極坐標曲線圖譜。左上為心臟線 $r=1+\cos\theta$；右上為含內迴圈的蚶線 $r=1+2\cos\theta$；左下為四瓣玫瑰線 $r=\cos(2\theta)$；右下為雙紐線 $r^2=\cos(2\theta)$（虛線 $\theta=\pm\frac{\pi}{4}$ 為極點切線）。</figcaption>
+</figure>
+
+<div class="box ex">
+  <span class="label">例題 13　描繪三瓣玫瑰線 $r = 2\sin(3\theta)$ 並決定完整週期</span>
+  <p>分析極曲線 $r = 2\sin(3\theta)$ 的對稱性、各花瓣對應的角度區間，並說明為何只需 $\theta\in[0,\pi]$ 即可繪出完整圖形。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>以 $\pi-\theta$ 取代 $\theta$：$\sin(3\pi-3\theta)=\sin(3\theta)$，故圖形對稱於 $y$ 軸（$\theta=\frac{\pi}{2}$）。</p>
+    <p>找出過極點的角度（令 $r=0$）：$3\theta = k\pi \implies \theta = \dfrac{k\pi}{3}$。依序追蹤 $\theta\in[0,\pi]$：</p>
+    <ul>
+      <li>$\theta\in\left[0,\frac{\pi}{3}\right]$：$r\ge 0$，從 $0$ 增至最大值 $2$（在 $\theta=\frac{\pi}{6}$）再回 $0$，繪出第一象限花瓣；</li>
+      <li>$\theta\in\left[\frac{\pi}{3},\frac{2\pi}{3}\right]$：$r\le 0$，最小達 $-2$（在 $\theta=\frac{\pi}{2}$），因 $r\lt 0$ 反向繪製，實際落於正下方 $\theta=\frac{3\pi}{2}$ 方向（第三、四象限花瓣）；</li>
+      <li>$\theta\in\left[\frac{2\pi}{3},\pi\right]$：$r\ge 0$，在 $\theta=\frac{5\pi}{6}$ 達最大值 $2$，繪出第二象限花瓣。</li>
+    </ul>
+    <p>當 $\theta\in[\pi,2\pi]$ 時，因 $r(\theta+\pi)=2\sin(3\theta+3\pi)=-2\sin(3\theta)=-r(\theta)$，而 $(-r,\theta+\pi)$ 與 $(r,\theta)$ 為同一點，所以 $[\pi,2\pi]$ 只是把三片花瓣<strong>完全重描一遍</strong>！這也解釋了奇數 $n$ 玫瑰線為何只有 $n$ 瓣且週期為 $\pi$。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14　分析內迴圈蚶線 $r = 1 + 2\cos\theta$ 的結構</span>
+  <p>求極曲線 $r = 1 + 2\cos\theta$ 通過極點的角度，並區分「外圈」與「內圈」所對應的 $\theta$ 範圍。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>令 $r=0$ 得 $\cos\theta = -\dfrac{1}{2}$，在 $[0,2\pi]$ 內解出 $\theta = \dfrac{2\pi}{3}$ 與 $\theta = \dfrac{4\pi}{3}$。</p>
+    <ul>
+      <li><strong>外圈（$r\ge 0$）</strong>：當 $\theta\in\left[-\frac{2\pi}{3},\frac{2\pi}{3}\right]$ 時，$\cos\theta\ge -\frac{1}{2}$ 故 $r\ge 0$，在 $\theta=0$ 達最遠端點 $(3,0)$；</li>
+      <li><strong>內迴圈（$r\le 0$）</strong>：當 $\theta\in\left[\frac{2\pi}{3},\frac{4\pi}{3}\right]$ 時，$\cos\theta\le -\frac{1}{2}$ 故 $r\le 0$，在 $\theta=\pi$ 時 $r=-1$，對應於點 $(-1,\pi)\equiv(1,0)$，正好落在外圈內部（參見圖 2 右上）。</li>
+    </ul>
+  </div></details>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、極曲線的切線與極點切線條件</h2>
+
+<h3>5.1 極曲線的切線斜率與極點切線</h3>
+<p>極方程式 $r = f(\theta)$ 要怎麼求切線斜率 $\dfrac{dy}{dx}$？<strong>切記 $\dfrac{dy}{dx} \neq \dfrac{dr}{d\theta}$！</strong> $dr/d\theta$ 描述的是半徑隨角度的伸縮率，而切線斜率仍然是直角坐標 $y$ 對 $x$ 的變化率。只要把極曲線寫成以 $\theta$ 為參數的參數曲線</p>
+$$x(\theta) = r(\theta)\cos\theta, \qquad y(\theta) = r(\theta)\sin\theta,$$
+<p>立刻就能直接套用定理 1！</p>
+
+<div class="box thm">
+  <span class="label">定理 6　極曲線切線斜率與過極點切線定理</span>
+  <p>設 $r=f(\theta)$ 為 $C^1$ 函數，寫成參數式 $x=f(\theta)\cos\theta,\,y=f(\theta)\sin\theta$。</p>
+  <ol>
+    <li><strong>一般點之切線斜率</strong>：若 $\dfrac{dx}{d\theta} = f'(\theta)\cos\theta - f(\theta)\sin\theta \ne 0$，則曲線在該點的切線斜率為
+    $$\frac{dy}{dx} = \frac{dy/d\theta}{dx/d\theta} = \frac{f'(\theta)\sin\theta + f(\theta)\cos\theta}{f'(\theta)\cos\theta - f(\theta)\sin\theta}.$$</li>
+    <li><strong>過極點之切線條件</strong>：若存在 $\theta_0$ 使 $f(\theta_0)=0$ 且 $f'(\theta_0)\ne 0$，則該極曲線在通過極點 $(0,\theta_0)$ 時，以射線所在直線 <strong>$\theta = \theta_0$</strong> 為切線。</li>
+  </ol>
+  <details><summary>展開完整證明</summary><div>
+    <p><strong>(1)</strong> 由乘法法則直接對 $x(\theta)=f(\theta)\cos\theta$ 與 $y(\theta)=f(\theta)\sin\theta$ 微分：</p>
+    $$\frac{dx}{d\theta} = f'(\theta)\cos\theta - f(\theta)\sin\theta, \qquad \frac{dy}{d\theta} = f'(\theta)\sin\theta + f(\theta)\cos\theta.$$
+    <p>當 $dx/d\theta\ne 0$ 時，直接代入定理 1 即得 (1)。</p>
+    <p><strong>(2)</strong> 設 $f(\theta_0)=0$ 且 $f'(\theta_0)\ne 0$。</p>
+    <ul>
+      <li>若 $\cos\theta_0\ne 0$，則在 $\theta_0$ 處 $\dfrac{dx}{d\theta}\Big|_{\theta_0} = f'(\theta_0)\cos\theta_0 \ne 0$，代入 (1) 直接得
+      $$\left.\frac{dy}{dx}\right|_{\theta=\theta_0} = \frac{f'(\theta_0)\sin\theta_0 + 0}{f'(\theta_0)\cos\theta_0 - 0} = \tan\theta_0,$$
+      即切線為通過原點且斜率為 $\tan\theta_0$ 的直線 $\theta=\theta_0$。</li>
+      <li>若 $\cos\theta_0 = 0$（即 $\theta_0 = \frac{\pi}{2}+k\pi$），則 $\sin\theta_0 = \pm 1$，此時 $\dfrac{dx}{d\theta}\Big|_{\theta_0}=0$ 而 $\dfrac{dy}{d\theta}\Big|_{\theta_0} = \pm f'(\theta_0)\ne 0$，故切線為過原點的鉛直線 $x=0$，亦即直線 $\theta=\theta_0$。 $\blacksquare$</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15　心臟線 $r = 1 + \cos\theta$ 的水平與鉛直切線</span>
+  <p>求心臟線 $r = 1 + \cos\theta$（$0\le\theta\lt 2\pi$）上所有具有水平切線或鉛直切線的點（以極坐標表示），並檢查極點處的切線行為。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>寫出 $x(\theta)=(1+\cos\theta)\cos\theta$ 與 $y(\theta)=(1+\cos\theta)\sin\theta$，分別對 $\theta$ 微分：</p>
+    $$\frac{dx}{d\theta} = -\sin\theta\cos\theta - (1+\cos\theta)\sin\theta = -\sin\theta(1 + 2\cos\theta),$$
+    $$\frac{dy}{d\theta} = -\sin^2\theta + (1+\cos\theta)\cos\theta = \cos\theta + \cos^2\theta - (1-\cos^2\theta) = 2\cos^2\theta + \cos\theta - 1 = (2\cos\theta - 1)(\cos\theta + 1).$$
+    <p>接著分別求分子與分母的零點（在 $[0,2\pi)$ 內）：</p>
+    <ul>
+      <li>$\dfrac{dy}{d\theta}=0 \implies \cos\theta = \dfrac{1}{2}$ 或 $\cos\theta = -1$，得 $\theta = \dfrac{\pi}{3},\,\dfrac{5\pi}{3},\,\pi$。</li>
+      <li>$\dfrac{dx}{d\theta}=0 \implies \sin\theta = 0$ 或 $\cos\theta = -\dfrac{1}{2}$，得 $\theta = 0,\,\pi,\,\dfrac{2\pi}{3},\,\dfrac{4\pi}{3}$。</li>
+    </ul>
+    <p>逐點比對：</p>
+    <ol>
+      <li><strong>水平切線（$dy/d\theta=0$ 且 $dx/d\theta\ne 0$）</strong>：$\theta=\dfrac{\pi}{3}$ 與 $\theta=\dfrac{5\pi}{3}$，對應極坐標 $\left(\dfrac{3}{2},\,\dfrac{\pi}{3}\right)$ 與 $\left(\dfrac{3}{2},\,\dfrac{5\pi}{3}\right)$。</li>
+      <li><strong>鉛直切線（$dx/d\theta=0$ 且 $dy/d\theta\ne 0$）</strong>：$\theta=0,\,\dfrac{2\pi}{3},\,\dfrac{4\pi}{3}$，對應極坐標 $(2,0)$、$\left(\dfrac{1}{2},\,\dfrac{2\pi}{3}\right)$ 與 $\left(\dfrac{1}{2},\,\dfrac{4\pi}{3}\right)$。</li>
+      <li><strong>極點 $\theta=\pi$（奇異點檢查）</strong>：此處 $dx/d\theta$ 與 $dy/d\theta$ 同時為 $0$（因為 $r(\pi)=0$ 且 $r'(\pi)=-\sin\pi=0$，不適用定理 6(2)）。我們化簡斜率取極限：
+      $$\lim_{\theta\to\pi}\frac{dy}{dx} = \lim_{\theta\to\pi}\frac{(2\cos\theta-1)(1+\cos\theta)}{-\sin\theta(1+2\cos\theta)} = \lim_{\theta\to\pi}\frac{2\cos\theta-1}{-(1+2\cos\theta)}\cdot\frac{1+\cos\theta}{\sin\theta}.$$
+      因 $\lim_{\theta\to\pi}\frac{2\cos\theta-1}{-(1+2\cos\theta)}=\frac{-3}{1}=-3$，且 $\lim_{\theta\to\pi}\frac{1+\cos\theta}{\sin\theta}=\lim_{\theta\to\pi}\frac{-\sin\theta}{\cos\theta}=0$（羅必達法則），故 $\lim_{\theta\to\pi}\frac{dy}{dx}=0$！心臟線在極點 $(0,\pi)$ 處形成水平尖點，切線為極軸所在直線 $y=0$。</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 16　玫瑰線與雙紐線在極點的切線</span>
+  <ol>
+    <li>求四瓣玫瑰線 $r=\cos(2\theta)$ 通過極點時的所有切線。</li>
+    <li>求雙紐線 $r^2=\cos(2\theta)$ 通過極點時的切線。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 令 $r=\cos(2\theta)=0$，在 $[0,2\pi)$ 內解得 $\theta = \dfrac{\pi}{4},\,\dfrac{3\pi}{4},\,\dfrac{5\pi}{4},\,\dfrac{7\pi}{4}$。檢查導數 $r'(\theta)=-2\sin(2\theta)$，在上述四個角度處 $|r'(\theta)|=2\ne 0$。由定理 6(2)，過極點的切線即為兩條正交直線 $\theta=\dfrac{\pi}{4}$（即 $y=x$）與 $\theta=\dfrac{3\pi}{4}$（即 $y=-x$）。</p>
+    <p><strong>(2)</strong> 取右支上半部 $r(\theta)=\sqrt{\cos(2\theta)}$（$\theta\in\left[0,\frac{\pi}{4}\right]$）。當 $\theta\to\left(\frac{\pi}{4}\right)^-$ 時，$r(\theta)\to 0$ 而 $r'(\theta)=\dfrac{-\sin(2\theta)}{\sqrt{\cos(2\theta)}}\to -\infty$。雖然 $r'$ 在端點發散，但將斜率分子分母同除以 $r'(\theta)$ 得</p>
+    $$\lim_{\theta\to (\pi/4)^-}\frac{dy}{dx} = \lim_{\theta\to (\pi/4)^-}\frac{\sin\theta + \frac{r(\theta)}{r'(\theta)}\cos\theta}{\cos\theta - \frac{r(\theta)}{r'(\theta)}\sin\theta} = \frac{\sin(\pi/4)+0}{\cos(\pi/4)-0} = 1,$$
+    <p>同理在 $\theta\to\left(-\frac{\pi}{4}\right)^+$ 時斜率趨於 $-1$。因此雙紐線在極點的切線同樣是 $\theta=\pm\dfrac{\pi}{4}$（參見圖 2 右下虛線）。</p>
+  </div></details>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、極坐標下的面積、交點陷阱與弧長</h2>
+
+<h3>6.1 極坐標扇形面積公式</h3>
+<p>在直角坐標下，我們用「細長矩形」切片求和；在極坐標下，從極點向外輻射的區域應該改用「<strong>細窄扇形</strong>」切片求和。回顧半徑為 $R$、圓心角為 $\Delta\theta$（弧度）的扇形面積為 $\dfrac{1}{2}R^2\Delta\theta$。借鏡<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課〈黎曼積分嚴格理論與系統積分技巧〉</a>的達布上下和夾擠思想，我們可以嚴格推導極坐標面積公式。</p>
+
+<div class="box thm">
+  <span class="label">定理 7　極坐標扇形面積公式</span>
+  <p>設 $r=f(\theta)$ 在閉區間 $[\alpha,\beta]$ 上連續且不變號（恆滿足 $f(\theta)\ge 0$ 或恆滿足 $f(\theta)\le 0$），其中 $0\lt \beta-\alpha\le 2\pi$。則由極曲線 $r=f(\theta)$ 與兩條射線 $\theta=\alpha,\,\theta=\beta$ 所圍出的扇形區域面積為</p>
+  $$A = \int_\alpha^\beta \frac{1}{2}\bigl(f(\theta)\bigr)^2\,d\theta = \frac{1}{2}\int_\alpha^\beta r^2\,d\theta.$$
+  <details><summary>展開達布扇形夾擠證明</summary><div>
+    <p>先考慮 $f(\theta)\ge 0$（若 $f(\theta)\le 0$，點 $(-f(\theta),\theta+\pi)$ 掃出的區域面積與 $|f(\theta)|$ 相同，而 $(-f(\theta))^2=(f(\theta))^2$）。將 $[\alpha,\beta]$ 作任意分割 $P=\{\alpha=\theta_0\lt\theta_1\lt\cdots\lt\theta_n=\beta\}$，記第 $i$ 個子區間 $I_i=[\theta_{i-1},\theta_i]$ 的寬度為 $\Delta\theta_i=\theta_i-\theta_{i-1}$。</p>
+    <p>因 $f$ 在 $I_i$ 連續，由極值定理（<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課</a>），$f$ 在 $I_i$ 上取到最小值 $m_i\ge 0$ 與最大值 $M_i\ge 0$。於是區域落在 $I_i$ 內的那一小塊（面積記作 $\Delta A_i$），必然包含半徑為 $m_i$ 的內接扇形，且被半徑為 $M_i$ 的外接扇形所覆蓋（參見下方圖 3）：</p>
+    $$\frac{1}{2}m_i^2\,\Delta\theta_i \;\le\; \Delta A_i \;\le\; \frac{1}{2}M_i^2\,\Delta\theta_i.$$
+    <p>將 $i=1,\dots,n$ 加總，得到真實面積 $A=\sum_{i=1}^n \Delta A_i$ 被函數 $h(\theta)=\frac{1}{2}(f(\theta))^2$ 的達布下和與達布上和夾住：</p>
+    $$L(h,P) = \sum_{i=1}^n \frac{1}{2}m_i^2\,\Delta\theta_i \;\le\; A \;\le\; \sum_{i=1}^n \frac{1}{2}M_i^2\,\Delta\theta_i = U(h,P).$$
+    <p>因為 $f$ 在 $[\alpha,\beta]$ 連續，故 $h(\theta)=\frac{1}{2}(f(\theta))^2$ 亦在 $[\alpha,\beta]$ 連續，因而是黎曼可積函數。由達布可積準則（本冊第 4 課），當分割加細至任意精度時，$L(h,P)$ 與 $U(h,P)$ 同時收斂到定積分 $\int_\alpha^\beta h(\theta)\,d\theta$，故唯一的夾擠值即為 $A=\dfrac{1}{2}\int_\alpha^\beta (f(\theta))^2\,d\theta$。 $\blacksquare$</p>
+  </div></details>
+</div>
+
+<figure>
+  <svg viewBox="0 -26 580 321" width="580" height="321" style="max-width:580px;width:100%;height:auto;" role="img" aria-label="極坐標扇形達布上下和面積微元示意圖">
+    <defs>
+      <marker id="arr-s3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+      </marker>
+    </defs>
+    <!-- Sectors -->
+    <path d="M 95.0,252.0 L 322.9,201.0 A 233.5,233.5 0 0 0 306.3,152.5 Z" fill="#dbeafe" stroke="#2f5d8a" stroke-width="1"/><path d="M 95.0,252.0 L 317.1,147.4 A 245.5,245.5 0 0 0 289.0,101.5 Z" fill="#dbeafe" stroke="#2f5d8a" stroke-width="1"/><path d="M 95.0,252.0 L 293.3,98.1 A 251.1,251.1 0 0 0 255.0,58.5 Z" fill="#dbeafe" stroke="#2f5d8a" stroke-width="1"/><path d="M 95.0,252.0 L 251.7,62.5 A 245.9,245.9 0 0 0 206.5,32.8 Z" fill="#dbeafe" stroke="#2f5d8a" stroke-width="1"/><path d="M 95.0,252.0 L 202.6,40.6 A 237.2,237.2 0 0 0 153.9,22.3 Z" fill="#dbeafe" stroke="#2f5d8a" stroke-width="1"/>
+    <path d="M 322.9,201.0 L 334.6,198.4 A 245.5,245.5 0 0 0 317.1,147.4 L 306.3,152.5 A 233.5,233.5 0 0 1 322.9,201.0 Z" fill="#fed7aa" fill-opacity="0.78" stroke="#c2410c" stroke-width="1" stroke-dasharray="3 2"/><path d="M 317.1,147.4 L 322.3,145.0 A 251.2,251.2 0 0 0 293.5,98.0 L 289.0,101.5 A 245.5,245.5 0 0 1 317.1,147.4 Z" fill="#fed7aa" fill-opacity="0.78" stroke="#c2410c" stroke-width="1" stroke-dasharray="3 2"/><path d="M 293.3,98.1 L 294.0,97.6 A 251.8,251.8 0 0 0 255.5,57.9 L 255.0,58.5 A 251.1,251.1 0 0 1 293.3,98.1 Z" fill="#fed7aa" fill-opacity="0.78" stroke="#c2410c" stroke-width="1" stroke-dasharray="3 2"/><path d="M 251.7,62.5 L 255.0,58.5 A 251.1,251.1 0 0 0 208.9,28.3 L 206.5,32.8 A 245.9,245.9 0 0 1 251.7,62.5 Z" fill="#fed7aa" fill-opacity="0.78" stroke="#c2410c" stroke-width="1" stroke-dasharray="3 2"/><path d="M 202.6,40.6 L 206.5,32.8 A 245.9,245.9 0 0 0 156.0,13.8 L 153.9,22.3 A 237.2,237.2 0 0 1 202.6,40.6 Z" fill="#fed7aa" fill-opacity="0.78" stroke="#c2410c" stroke-width="1" stroke-dasharray="3 2"/>
+    <!-- Polar axis -->
+    <line x1="55" y1="252.0" x2="545" y2="252.0" stroke="#5f6b7a" stroke-width="1.7" marker-end="url(#arr-s3)"/>
+    <!-- Boundary rays -->
+    <line x1="95.0" y1="252.0" x2="368.3" y2="190.9" stroke="#334155" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <line x1="95.0" y1="252.0" x2="164.5" y2="-19.2" stroke="#334155" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <!-- Curve -->
+    <path d="M 317.0,234.2 L 318.1,230.2 L 319.1,226.2 L 320.0,222.2 L 320.8,218.1 L 321.5,214.0 L 322.1,209.9 L 322.5,205.7 L 322.9,201.5 L 323.1,197.3 L 323.2,193.1 L 323.2,188.9 L 323.1,184.7 L 322.9,180.4 L 322.6,176.2 L 322.1,172.0 L 321.5,167.8 L 320.9,163.6 L 320.1,159.4 L 319.1,155.2 L 318.1,151.0 L 317.0,146.9 L 315.7,142.8 L 314.4,138.7 L 312.9,134.6 L 311.3,130.6 L 309.7,126.7 L 307.9,122.7 L 306.0,118.8 L 304.0,115.0 L 301.9,111.2 L 299.7,107.5 L 297.4,103.8 L 295.0,100.2 L 292.5,96.6 L 290.0,93.1 L 287.3,89.7 L 284.6,86.3 L 281.7,83.0 L 278.8,79.8 L 275.8,76.7 L 272.7,73.6 L 269.6,70.6 L 266.3,67.7 L 263.1,64.9 L 259.7,62.1 L 256.3,59.5 L 252.8,56.9 L 249.2,54.4 L 245.6,52.0 L 242.0,49.7 L 238.3,47.5 L 234.5,45.4 L 230.7,43.3 L 226.9,41.4 L 223.0,39.5 L 219.0,37.7 L 215.1,36.1 L 211.1,34.5 L 207.1,33.0 L 203.0,31.6 L 199.0,30.3 L 194.9,29.1 L 190.8,28.0 L 186.6,27.0 L 182.5,26.1 L 178.4,25.3 L 174.2,24.5 L 170.0,23.9 L 165.9,23.3 L 161.7,22.9 L 157.5,22.5 L 153.4,22.2 L 149.2,22.0 L 145.1,21.9 L 140.9,21.9 L 136.8,22.0 L 132.7,22.1 L 128.6,22.3 L 124.5,22.7 L 120.5,23.0" fill="none" stroke="#1e3a8a" stroke-width="2.6"/>
+    <!-- Delta theta arc -->
+    <path d="M 167.7,195.6 A 92.0,92.0 0 0 0 153.6,181.1" fill="none" stroke="#c2410c" stroke-width="1.8"/>
+    <text x="176.8" y="176.6" text-anchor="middle" font-size="12.5" fill="#c2410c" font-weight="700">Δθᵢ</text>
+    <!-- Pole & labels -->
+    <circle cx="95.0" cy="252.0" r="3.8" fill="#1e3a8a"/>
+    <text x="79.0" y="270.0" font-size="12.5" fill="#1f2933" font-weight="600">極點 O</text>
+    <text x="530" y="270.0" text-anchor="end" font-size="12" fill="#5f6b7a">極軸 (θ = 0)</text>
+    <text x="374.3" y="194.9" font-size="12.5" fill="#334155">θ = α</text>
+    <text x="172.5" y="-4.0" font-size="12.5" fill="#334155">θ = β</text>
+    <text x="319.4" y="121.8" font-size="13" fill="#1e3a8a" font-weight="700">r = f(θ)</text>
+    <!-- Legend -->
+    <rect x="372" y="24" width="186" height="82" rx="6" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="384" y="38" width="15" height="11" fill="#dbeafe" stroke="#2f5d8a" stroke-width="1"/>
+    <text x="406" y="48" font-size="11.5" fill="#1f2933">內接扇形和 ½ Σ mᵢ² Δθᵢ</text>
+    <rect x="384" y="60" width="15" height="11" fill="#fed7aa" stroke="#c2410c" stroke-width="1" stroke-dasharray="3 2"/>
+    <text x="406" y="70" font-size="11.5" fill="#c2410c">上和與下和之差額</text>
+    <text x="384" y="94" font-size="11" fill="#475569">單一微元面積 ≈ ½ r(θᵢ*)² Δθᵢ</text>
+  </svg>
+  <figcaption>圖 3：將極坐標區域依角度分割為 $5$ 個扇形子區間。藍色為內接扇形總和（達布下和），藍色加橘色為外接扇形總和（達布上和），分割加細時兩者夾擠至極坐標面積積分。</figcaption>
+</figure>
+
+<p>若區域夾在兩條極曲線 $r_{\text{外}}(\theta)$ 與 $r_{\text{內}}(\theta)$ 之間（滿足 $0\le r_{\text{內}}(\theta)\le r_{\text{外}}(\theta)$，$\theta\in[\alpha,\beta]$），則用外扇形減去內扇形，面積公式為</p>
+$$A = \frac{1}{2}\int_\alpha^\beta \Bigl(\bigl(r_{\text{外}}(\theta)\bigr)^2 - \bigl(r_{\text{內}}(\theta)\bigr)^2\Bigr)\,d\theta.$$
+<p>請特別留意：被積函數是「<strong>平方之差</strong> $r_{\text{外}}^2 - r_{\text{內}}^2$」，絕不可誤寫為 $(r_{\text{外}} - r_{\text{內}})^2$！</p>
+
+<div class="box ex">
+  <span class="label">例題 17　心臟線與四瓣玫瑰線的面積</span>
+  <ol>
+    <li>求心臟線 $r = a(1 + \cos\theta)$（$a\gt 0$）所圍出的總面積。</li>
+    <li>求四瓣玫瑰線 $r = a\cos(2\theta)$（$a\gt 0$）單片花瓣的面積以及四片花瓣的總面積。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 心臟線在 $[0,2\pi]$ 內恰好掃完一圈且 $r\ge 0$。由定理 7 與降冪公式 $\cos^2\theta=\frac{1+\cos 2\theta}{2}$：</p>
+    $$A = \frac{1}{2}\int_0^{2\pi} a^2(1+\cos\theta)^2\,d\theta = \frac{a^2}{2}\int_0^{2\pi}\left(1 + 2\cos\theta + \frac{1+\cos 2\theta}{2}\right)d\theta = \frac{a^2}{2}\left[\frac{3}{2}\theta\right]_0^{2\pi} = \frac{3}{2}\pi a^2.$$
+    <p><strong>(2)</strong> 對於 $r=a\cos(2\theta)$，令 $r=0$ 得 $2\theta=\pm\frac{\pi}{2}\implies \theta=\pm\frac{\pi}{4}$，這組相鄰零點正好界定出沿極軸正向的那一片完整花瓣。單片花瓣面積為</p>
+    $$A_{\text{單瓣}} = \frac{1}{2}\int_{-\pi/4}^{\pi/4} a^2\cos^2(2\theta)\,d\theta = a^2\int_0^{\pi/4}\frac{1+\cos(4\theta)}{2}\,d\theta = \frac{a^2}{2}\left[\theta + \frac{\sin(4\theta)}{4}\right]_0^{\pi/4} = \frac{\pi a^2}{8}.$$
+    <p>因為四片花瓣全等，總面積為 $4\times \dfrac{\pi a^2}{8} = \dfrac{\pi a^2}{2}$（恰好是外接圓 $r=a$ 面積的一半）。</p>
+  </div></details>
+</div>
+
+<h3>6.2 兩極曲線交點陷阱與交集面積</h3>
+<p>在直角坐標中，求兩條曲線 $y=f(x)$ 與 $y=g(x)$ 的所有交點只需直接解聯立方程式 $f(x)=g(x)$。但在極坐標中，由於同一點有無窮多種表示法，<strong>直接聯立 $r_1(\theta)=r_2(\theta)$ 往往會漏掉真正的幾何交點！</strong></p>
+
+<div class="box warn">
+  <span class="label">⚠️ 兩極曲線找交點的雙重陷阱（必做三步驟檢核）</span>
+  <p>欲找出兩條極曲線 $r=f(\theta)$ 與 $r=g(\theta)$ 的<strong>全部幾何交點</strong>，不可只解 $f(\theta)=g(\theta)$，必須依序完成以下三步：</p>
+  <ol>
+    <li><strong>直接聯立</strong>：解 $f(\theta)=g(\theta)$，找出以「相同 $(r,\theta)$」重合的交點。</li>
+    <li><strong>單獨檢查極點</strong>：分別檢驗 $f(\theta)=0$ 與 $g(\theta)=0$ 是否各自有實數解！只要兩條曲線<strong>各自</strong>在（可以不同的）角度通過極點，極點就是兩曲線的交點。</li>
+    <li><strong>檢查異角／負半徑等價表示與草圖驗證</strong>：因為 $(r,\theta)\equiv(-r,\theta+\pi)$，還可能出現 $f(\theta)=-g(\theta+\pi)$ 或角度相差 $2k\pi$ 才重合的交點。繪製草圖確認所有目視交點是否都已找到，是最可靠的防漏機制。</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 18　圓 $r=3\cos\theta$ 與心臟線 $r=1+\cos\theta$ 的交點與公共面積</span>
+  <ol>
+    <li>找出圓 $r = 3\cos\theta$ 與心臟線 $r = 1 + \cos\theta$ 的所有幾何交點。</li>
+    <li>計算同時位於這兩條曲線內部的公共（交集）區域面積。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1) 找出所有交點</strong>：</p>
+    <ul>
+      <li><strong>直接聯立</strong>：$3\cos\theta = 1 + \cos\theta \implies \cos\theta = \dfrac{1}{2}$，在 $[0,2\pi)$ 內得 $\theta = \dfrac{\pi}{3}$ 與 $\theta = \dfrac{5\pi}{3}$（亦即 $-\dfrac{\pi}{3}$），對應點為 $\left(\dfrac{3}{2},\,\dfrac{\pi}{3}\right)$ 與 $\left(\dfrac{3}{2},\,\dfrac{5\pi}{3}\right)$。</li>
+      <li><strong>單獨檢查極點</strong>：圓 $r=3\cos\theta$ 在 $\theta=\dfrac{\pi}{2}$ 過極點；心臟線 $r=1+\cos\theta$ 在 $\theta=\pi$ 過極點。兩者雖在不同角度到達 $r=0$，但幾何上都在<strong>極點 $(0,0)$</strong> 相交！這就是直接聯立會漏掉的第三個交點。</li>
+      <li><strong>草圖核對</strong>：兩曲線皆對稱於極軸，圓的直徑為 $3$（最右端 $(3,0)$），心臟線最右端為 $(2,0)$，交集共三個交點，無其他異角交點。</li>
+    </ul>
+    <p><strong>(2) 計算公共區域面積</strong>：利用對稱於極軸，只算上半平面（$\theta\in\left[0,\frac{\pi}{2}\right]$）再乘以 $2$。注意在兩段角度上「擋在裡面（較小半徑）」的邊界曲線不同：</p>
+    <ul>
+      <li>當 $0\le\theta\le\dfrac{\pi}{3}$ 時，$1+\cos\theta \le 3\cos\theta$，公共區域由<strong>心臟線</strong>界定；</li>
+      <li>當 $\dfrac{\pi}{3}\le\theta\le\dfrac{\pi}{2}$ 時，$3\cos\theta \le 1+\cos\theta$，公共區域由<strong>圓</strong>界定。</li>
+    </ul>
+    <p>因此必須分段積分：</p>
+    $$A = 2\left[\frac{1}{2}\int_0^{\pi/3} (1+\cos\theta)^2\,d\theta + \frac{1}{2}\int_{\pi/3}^{\pi/2} (3\cos\theta)^2\,d\theta\right].$$
+    <p>分別計算兩段積分（利用 $\cos^2\theta=\frac{1+\cos 2\theta}{2}$）：</p>
+    $$\int_0^{\pi/3}\left(\frac{3}{2}+2\cos\theta+\frac{1}{2}\cos 2\theta\right)d\theta = \left[\frac{3}{2}\theta + 2\sin\theta + \frac{1}{4}\sin 2\theta\right]_0^{\pi/3} = \frac{\pi}{2} + \sqrt{3} + \frac{\sqrt{3}}{8} = \frac{\pi}{2} + \frac{9\sqrt{3}}{8},$$
+    $$\int_{\pi/3}^{\pi/2} 9\cdot\frac{1+\cos 2\theta}{2}\,d\theta = \frac{9}{2}\left[\theta + \frac{1}{2}\sin 2\theta\right]_{\pi/3}^{\pi/2} = \frac{9}{2}\left(\frac{\pi}{6} - \frac{\sqrt{3}}{4}\right) = \frac{3\pi}{4} - \frac{9\sqrt{3}}{8}.$$
+    <p>兩者相加，根號項正好完全抵消：</p>
+    $$A = \left(\frac{\pi}{2} + \frac{9\sqrt{3}}{8}\right) + \left(\frac{3\pi}{4} - \frac{9\sqrt{3}}{8}\right) = \frac{5\pi}{4}.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 19　內迴圈蚶線 $r=1+2\cos\theta$ 的內圈面積與雙圈環狀面積</span>
+  <p>考慮例題 14 中的內迴圈蚶線 $r = 1 + 2\cos\theta$（參見圖 2 右上）。</p>
+  <ol>
+    <li>求內迴圈所圍出的面積 $A_{\text{內}}$。</li>
+    <li>求外圈內部且在內迴圈外部（兩圈之間）的區域面積 $A_{\text{環}}$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 由例題 14 知內迴圈對應 $\theta\in\left[\frac{2\pi}{3},\frac{4\pi}{3}\right]$（該區間上 $r\le 0$）。由對稱性與定理 7：</p>
+    $$A_{\text{內}} = \frac{1}{2}\int_{2\pi/3}^{4\pi/3} (1+2\cos\theta)^2\,d\theta = \int_{2\pi/3}^{\pi} (1 + 4\cos\theta + 4\cos^2\theta)\,d\theta.$$
+    <p>利用 $4\cos^2\theta = 2 + 2\cos 2\theta$：</p>
+    $$A_{\text{內}} = \int_{2\pi/3}^{\pi} (3 + 4\cos\theta + 2\cos 2\theta)\,d\theta = \Bigl[3\theta + 4\sin\theta + \sin 2\theta\Bigr]_{2\pi/3}^{\pi}$$
+    $$= 3\pi - \left(2\pi + 2\sqrt{3} - \frac{\sqrt{3}}{2}\right) = \pi - \frac{3\sqrt{3}}{2}.$$
+    <p><strong>(2)</strong> 外圈所圍出的整個面積（包含內圈部分）對應 $\theta\in\left[-\frac{2\pi}{3},\frac{2\pi}{3}\right]$：</p>
+    $$A_{\text{外}} = \frac{1}{2}\int_{-2\pi/3}^{2\pi/3} (1+2\cos\theta)^2\,d\theta = \int_0^{2\pi/3} (3 + 4\cos\theta + 2\cos 2\theta)\,d\theta = \Bigl[3\theta + 4\sin\theta + \sin 2\theta\Bigr]_0^{2\pi/3} = 2\pi + \frac{3\sqrt{3}}{2}.$$
+    <p>故外圈內部、內圈外部的區域面積為</p>
+    $$A_{\text{環}} = A_{\text{外}} - A_{\text{內}} = \left(2\pi + \frac{3\sqrt{3}}{2}\right) - \left(\pi - \frac{3\sqrt{3}}{2}\right) = \pi + 3\sqrt{3}.$$
+    <p><em>（重要提醒：若直接把 $\frac{1}{2}\int_0^{2\pi}(1+2\cos\theta)^2\,d\theta = 3\pi$ 當成外圈面積，其實算到的是 $A_{\text{外}} + A_{\text{內}}$，把內迴圈重複算了兩次！）</em></p>
+  </div></details>
+</div>
+
+<h3>6.3 極坐標弧長公式</h3>
+<p>將極曲線 $r=f(\theta)$ 視為參數曲線 $x=f(\theta)\cos\theta,\,y=f(\theta)\sin\theta$，直接套用定理 4 即可得到極為簡潔的極坐標弧長公式。</p>
+
+<div class="box thm">
+  <span class="label">定理 8　$C^1$ 極曲線之弧長公式</span>
+  <p>設 $r=f(\theta)$ 在 $[\alpha,\beta]$ 上為 $C^1$ 函數，且曲線在 $(\alpha,\beta)$ 上沒有重複描繪。則該極曲線的弧長為</p>
+  $$L = \int_\alpha^\beta \sqrt{\bigl(f(\theta)\bigr)^2 + \bigl(f'(\theta)\bigr)^2}\,d\theta = \int_\alpha^\beta \sqrt{r^2 + \left(\frac{dr}{d\theta}\right)^2}\,d\theta.$$
+  <details><summary>展開完整證明</summary><div>
+    <p>令 $x(\theta)=r\cos\theta,\,y(\theta)=r\sin\theta$。由定理 6 的導數式計算 $(dx/d\theta)^2 + (dy/d\theta)^2$：</p>
+    $$\left(\frac{dx}{d\theta}\right)^2 + \left(\frac{dy}{d\theta}\right)^2 = (r'\cos\theta - r\sin\theta)^2 + (r'\sin\theta + r\cos\theta)^2$$
+    $$= (r')^2(\cos^2\theta+\sin^2\theta) - 2rr'\sin\theta\cos\theta + 2rr'\sin\theta\cos\theta + r^2(\sin^2\theta+\cos^2\theta) = r^2 + (r')^2.$$
+    <p>交叉項完美抵消！代入定理 4 即得 $L = \int_\alpha^\beta \sqrt{r^2 + (r')^2}\,d\theta$。 $\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 20　心臟線全周長與對數螺線的弧長</span>
+  <ol>
+    <li>求心臟線 $r = a(1 + \cos\theta)$（$a\gt 0$）的全周長。</li>
+    <li>求對數螺線 $r = e^{k\theta}$（$k\gt 0$）在 $\theta\in[0,2\pi]$ 上的弧長。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 先計算根號內：$r = a(1+\cos\theta)$，$r' = -a\sin\theta$，故</p>
+    $$r^2 + (r')^2 = a^2\bigl(1 + 2\cos\theta + \cos^2\theta + \sin^2\theta\bigr) = 2a^2(1+\cos\theta) = 4a^2\cos^2\!\left(\frac{\theta}{2}\right).$$
+    <p>由對稱於極軸，取上半部 $\theta\in[0,\pi]$ 再乘以 $2$（此區間上 $\frac{\theta}{2}\in[0,\frac{\pi}{2}]$，故 $\cos(\theta/2)\ge 0$，避免開根號漏寫絕對值）：</p>
+    $$L = 2\int_0^\pi 2a\cos\!\left(\frac{\theta}{2}\right)d\theta = 4a\left[2\sin\!\left(\frac{\theta}{2}\right)\right]_0^\pi = 8a.$$
+    <p><strong>(2)</strong> 對於 $r=e^{k\theta}$，有 $r'=ke^{k\theta}$，故 $\sqrt{r^2+(r')^2}=\sqrt{1+k^2}\,e^{k\theta}$：</p>
+    $$L = \int_0^{2\pi}\sqrt{1+k^2}\,e^{k\theta}\,d\theta = \frac{\sqrt{1+k^2}}{k}\left(e^{2\pi k} - 1\right).$$
+  </div></details>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、極坐標下的圓錐曲線與軌道幾何</h2>
+
+<h3>7.1 焦點—準線定義與統一極方程式</h3>
+<p>在<a href="../senior_grade3/lesson_5_二次曲線.html">高三第 5 課〈二次曲線〉</a>中，我們曾分別用距離和、距離差、以及到焦點與準線等距的條件定義橢圓、雙曲線與拋物線。事實上，只要引入<strong>離心率（eccentricity）$e\gt 0$</strong>、一個定點（<strong>焦點</strong> $F$）與一條不通過 $F$ 的定直線（<strong>準線</strong> $\ell$），就能把三種非退化圓錐曲線納入同一個極坐標方程式中！</p>
+
+<div class="box thm">
+  <span class="label">定理 9　極坐標圓錐曲線之焦點—準線統一方程式</span>
+  <p>設平面上一動點 $P$ 到定點 $F$（置於極點）的距離與到定直線 $\ell$（與 $F$ 相距 $d\gt 0$）的距離之比值為正定數 $e\gt 0$，即 $|PF| = e\,d(P,\ell)$。</p>
+  <ol>
+    <li>若準線 $\ell$ 垂直於極軸且位於 $x = d$（極點右側）或 $x = -d$（極點左側），則該軌跡之極方程式分別為
+    $$r = \frac{ed}{1 + e\cos\theta} \quad (\ell: x=d), \qquad r = \frac{ed}{1 - e\cos\theta} \quad (\ell: x=-d).$$</li>
+    <li>若準線 $\ell$ 平行於極軸且位於 $y = d$（極點上方）或 $y = -d$（極點下方），則極方程式分別為
+    $$r = \frac{ed}{1 + e\sin\theta} \quad (\ell: y=d), \qquad r = \frac{ed}{1 - e\sin\theta} \quad (\ell: y=-d).$$</li>
+    <li>依離心率 $e$ 的大小，此曲線分類如下：
+    <ul>
+      <li>$0\lt e\lt 1$：<strong>橢圓（ellipse）</strong>；</li>
+      <li>$e = 1$：<strong>拋物線（parabola）</strong>；</li>
+      <li>$e \gt 1$：<strong>雙曲線（hyperbola）</strong>。</li>
+    </ul></li>
+  </ol>
+  <details><summary>展開完整證明</summary><div>
+    <p>以準線 $\ell: x = d$（$d\gt 0$）為例（參見下方圖 4）。設點 $P$ 的極坐標為 $(r,\theta)$（先取 $r\gt 0$），則 $|PF|=r$，且 $P$ 的橫坐標為 $x=r\cos\theta$。</p>
+    <ul>
+      <li>若 $P$ 位於準線左側（$x\lt d$），則 $d(P,\ell) = d - r\cos\theta$，條件 $|PF|=e\,d(P,\ell)$ 化為
+      $$r = e(d - r\cos\theta) \implies r(1 + e\cos\theta) = ed \implies r = \frac{ed}{1 + e\cos\theta}.$$</li>
+      <li>若 $e\gt 1$ 且 $P$ 位於準線右側（$x\gt d$，對應雙曲線另一支），則 $d(P,\ell)=r\cos\theta - d$，條件給出 $r = e(r\cos\theta-d) \implies r = \frac{-ed}{1 - e\cos\theta}$。注意到將該點改以負半徑等價表示 $(-r,\theta+\pi)$ 代入原式 $\frac{ed}{1+e\cos(\theta+\pi)}=\frac{ed}{1-e\cos\theta}=-r$ 恰巧滿足！因此<strong>單一條方程式 $r=\frac{ed}{1+e\cos\theta}$ 便已完整包含雙曲線的兩支</strong>。</li>
+    </ul>
+    <p>其餘三種準線位置只需把坐標軸旋轉 $\frac{\pi}{2},\,\pi,\,\frac{3\pi}{2}$ 即可同理推得。</p>
+    <p><strong>分類證明</strong>：不論 $r = e(d - x)$ 或雙曲線另一支 $r = e(x - d)$，兩邊平方並代入 $r^2 = x^2 + y^2$ 皆得</p>
+    $$x^2 + y^2 = e^2(d - x)^2 \quad \Longleftrightarrow \quad (1 - e^2)x^2 + 2e^2 d\,x + y^2 = e^2 d^2.$$
+    <ul>
+      <li>當 $e = 1$ 時，$x^2$ 項消去，化為 $y^2 = d^2 - 2dx = -2d\!\left(x - \frac{d}{2}\right)$，為開口向左的<strong>拋物線</strong>。</li>
+      <li>當 $e \ne 1$ 時，對 $x$ 配方得
+      $$(1-e^2)\left(x + \frac{e^2 d}{1-e^2}\right)^2 + y^2 = \frac{e^2 d^2}{1 - e^2} \quad \Longleftrightarrow \quad \frac{\left(x + \dfrac{e^2 d}{1-e^2}\right)^2}{\left(\dfrac{ed}{1-e^2}\right)^2} + \frac{y^2}{\dfrac{e^2 d^2}{1-e^2}} = 1.$$
+      當 $0\lt e\lt 1$ 時 $1-e^2\gt 0$，兩平方項係數皆正，為<strong>橢圓</strong>（半長軸 $a=\dfrac{ed}{1-e^2}$，半短軸 $b=\dfrac{ed}{\sqrt{1-e^2}}$，半焦距 $c=ea=\dfrac{e^2 d}{1-e^2}$）；當 $e\gt 1$ 時 $1-e^2\lt 0$，兩平方項異號，為<strong>雙曲線</strong>。 $\blacksquare$</li>
+    </ul>
+  </div></details>
+</div>
+
+<figure>
+  <svg viewBox="0 0 580 295" width="580" height="295" style="max-width:580px;width:100%;height:auto;" role="img" aria-label="極坐標圓錐曲線之焦點與準線推導示意圖">
+    <defs>
+      <marker id="arr-c4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+      </marker>
+    </defs>
+    <!-- Polar axis -->
+    <line x1="45" y1="152.0" x2="545" y2="152.0" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#arr-c4)"/>
+    <!-- Directrix x = d -->
+    <line x1="437.0" y1="22" x2="437.0" y2="275" stroke="#0f766e" stroke-width="2" stroke-dasharray="6 4"/>
+    <!-- Parabola (dashed) & Ellipse (solid) -->
+    <path d="M 312.2,276.6 L 315.6,272.9 L 318.8,269.4 L 321.8,265.9 L 324.7,262.5 L 327.4,259.3 L 330.0,256.0 L 332.4,252.9 L 334.7,249.8 L 336.9,246.8 L 339.0,243.9 L 341.0,241.0 L 342.9,238.2 L 344.6,235.4 L 346.3,232.7 L 347.9,230.1 L 349.4,227.4 L 350.9,224.9 L 352.3,222.3 L 353.6,219.8 L 354.8,217.4 L 356.0,215.0 L 357.1,212.6 L 358.2,210.2 L 359.2,207.9 L 360.1,205.6 L 361.0,203.3 L 361.9,201.1 L 362.7,198.9 L 363.4,196.7 L 364.2,194.5 L 364.8,192.4 L 365.5,190.2 L 366.1,188.1 L 366.6,186.0 L 367.1,183.9 L 367.6,181.9 L 368.1,179.8 L 368.5,177.8 L 368.9,175.7 L 369.2,173.7 L 369.5,171.7 L 369.8,169.7 L 370.1,167.7 L 370.3,165.8 L 370.5,163.8 L 370.6,161.8 L 370.8,159.8 L 370.9,157.9 L 370.9,155.9 L 371.0,154.0 L 371.0,152.0 L 371.0,150.0 L 370.9,148.1 L 370.9,146.1 L 370.8,144.2 L 370.6,142.2 L 370.5,140.2 L 370.3,138.2 L 370.1,136.3 L 369.8,134.3 L 369.5,132.3 L 369.2,130.3 L 368.9,128.3 L 368.5,126.2 L 368.1,124.2 L 367.6,122.1 L 367.1,120.1 L 366.6,118.0 L 366.1,115.9 L 365.5,113.8 L 364.8,111.6 L 364.2,109.5 L 363.4,107.3 L 362.7,105.1 L 361.9,102.9 L 361.0,100.7 L 360.1,98.4 L 359.2,96.1 L 358.2,93.8 L 357.1,91.4 L 356.0,89.0 L 354.8,86.6 L 353.6,84.2 L 352.3,81.7 L 350.9,79.1 L 349.4,76.6 L 347.9,73.9 L 346.3,71.3 L 344.6,68.6 L 342.9,65.8 L 341.0,63.0 L 339.0,60.1 L 336.9,57.2 L 334.7,54.2 L 332.4,51.1 L 330.0,48.0 L 327.4,44.7 L 324.7,41.5 L 321.8,38.1 L 318.8,34.6 L 315.6,31.1 L 312.2,27.4 L 308.6,23.7" fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <path d="M 354.5,152.0 L 354.5,149.8 L 354.4,147.6 L 354.2,145.3 L 354.0,143.1 L 353.7,140.9 L 353.4,138.7 L 353.0,136.4 L 352.5,134.2 L 351.9,131.9 L 351.3,129.7 L 350.6,127.4 L 349.9,125.2 L 349.0,122.9 L 348.1,120.7 L 347.1,118.4 L 346.1,116.1 L 344.9,113.8 L 343.7,111.5 L 342.4,109.2 L 340.9,106.9 L 339.4,104.6 L 337.8,102.3 L 336.1,100.0 L 334.2,97.7 L 332.3,95.4 L 330.2,93.1 L 328.0,90.8 L 325.6,88.5 L 323.2,86.2 L 320.5,83.9 L 317.8,81.6 L 314.8,79.4 L 311.7,77.1 L 308.5,75.0 L 305.0,72.8 L 301.3,70.7 L 297.5,68.6 L 293.4,66.6 L 289.2,64.7 L 284.7,62.9 L 279.9,61.2 L 275.0,59.5 L 269.7,58.0 L 264.3,56.7 L 258.5,55.5 L 252.6,54.5 L 246.3,53.8 L 239.8,53.3 L 233.1,53.0 L 226.1,53.1 L 218.9,53.5 L 211.5,54.2 L 203.9,55.4 L 196.2,56.9 L 188.4,59.0 L 180.5,61.5 L 172.6,64.6 L 164.8,68.2 L 157.1,72.4 L 149.7,77.2 L 142.5,82.6 L 135.8,88.5 L 129.6,95.0 L 123.9,102.0 L 119.0,109.5 L 114.8,117.5 L 111.4,125.8 L 109.0,134.4 L 107.5,143.1 L 107.0,152.0 L 107.5,160.9 L 109.0,169.6 L 111.4,178.2 L 114.8,186.5 L 119.0,194.5 L 123.9,202.0 L 129.6,209.0 L 135.8,215.5 L 142.5,221.4 L 149.7,226.8 L 157.1,231.6 L 164.8,235.8 L 172.6,239.4 L 180.5,242.5 L 188.4,245.0 L 196.2,247.1 L 203.9,248.6 L 211.5,249.8 L 218.9,250.5 L 226.1,250.9 L 233.1,251.0 L 239.8,250.7 L 246.3,250.2 L 252.6,249.5 L 258.5,248.5 L 264.3,247.3 L 269.7,246.0 L 275.0,244.5 L 279.9,242.8 L 284.7,241.1 L 289.2,239.3 L 293.4,237.4 L 297.5,235.4 L 301.3,233.3 L 305.0,231.2 L 308.5,229.0 L 311.7,226.9 L 314.8,224.6 L 317.8,222.4 L 320.5,220.1 L 323.2,217.8 L 325.6,215.5 L 328.0,213.2 L 330.2,210.9 L 332.3,208.6 L 334.2,206.3 L 336.1,204.0 L 337.8,201.7 L 339.4,199.4 L 340.9,197.1 L 342.4,194.8 L 343.7,192.5 L 344.9,190.2 L 346.1,187.9 L 347.1,185.6 L 348.1,183.3 L 349.0,181.1 L 349.9,178.8 L 350.6,176.6 L 351.3,174.3 L 351.9,172.1 L 352.5,169.8 L 353.0,167.6 L 353.4,165.3 L 353.7,163.1 L 354.0,160.9 L 354.2,158.7 L 354.4,156.4 L 354.5,154.2 L 354.5,152.0" fill="#dbeafe" fill-opacity="0.32" stroke="#1e3a8a" stroke-width="2.5"/>
+    <!-- Segments FP, PQ, projection -->
+    <line x1="305.0" y1="152.0" x2="326.0" y2="88.8" stroke="#c2410c" stroke-width="2"/>
+    <line x1="326.0" y1="88.8" x2="437.0" y2="88.8" stroke="#0f766e" stroke-width="1.8"/>
+    <line x1="326.0" y1="88.8" x2="326.0" y2="152.0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <!-- Right angle at Q -->
+    <path d="M 428.0,88.8 L 428.0,97.8 L 437.0,97.8" fill="none" stroke="#0f766e" stroke-width="1.2"/>
+    <!-- Angle arc theta -->
+    <path d="M 329.0,152.0 A 24.0,24.0 0 0 0 312.6,129.2" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    <!-- Points -->
+    <circle cx="305.0" cy="152.0" r="4.2" fill="#1e3a8a"/>
+    <circle cx="326.0" cy="88.8" r="4.2" fill="#c2410c"/>
+    <circle cx="437.0" cy="88.8" r="3.5" fill="#0f766e"/>
+    <!-- Labels -->
+    <text x="299.0" y="170.0" text-anchor="end" font-size="12.5" fill="#1e3a8a" font-weight="700">焦點 F (極點)</text>
+    <text x="318.0" y="99.0" text-anchor="end" font-size="12.5" fill="#c2410c" font-weight="700">P(r, θ)</text>
+    <text x="445.0" y="92.8" font-size="12.5" fill="#0f766e" font-weight="600">Q</text>
+    <text x="301.5" y="120.4" font-size="12.5" fill="#c2410c" font-style="italic" font-weight="700">r</text>
+    <text x="381.5" y="80.8" text-anchor="middle" font-size="11.5" fill="#0f766e" font-weight="600">d − r cos θ</text>
+    <text x="333.0" y="138.0" font-size="12" fill="#c2410c" font-style="italic">θ</text>
+    <g><line x1="305.0" y1="196.0" x2="437.0" y2="196.0" stroke="#64748b" stroke-width="1.1"/><line x1="305.0" y1="191.0" x2="305.0" y2="201.0" stroke="#64748b" stroke-width="1.1"/><line x1="437.0" y1="191.0" x2="437.0" y2="201.0" stroke="#64748b" stroke-width="1.1"/><text x="371.0" y="210.0" text-anchor="middle" font-size="11.5" fill="#475569" font-style="italic">d</text></g>
+    <text x="445.0" y="38" font-size="12.5" fill="#0f766e" font-weight="700">準線 x = d</text>
+    <text x="548" y="168.0" text-anchor="end" font-size="11.5" fill="#5f6b7a">極軸</text>
+    <!-- Curve legends -->
+    <text x="64" y="42" font-size="12" fill="#1e3a8a" font-weight="700">實線：橢圓 (e = 0.6)</text>
+    <text x="64" y="61" font-size="12" fill="#475569">虛線：拋物線 (e = 1)</text>
+    <text x="64" y="274" font-size="11.5" fill="#1f2933">|PF| / |PQ| = e  ⇒  r = ed / (1 + e cos θ)</text>
+  </svg>
+  <figcaption>圖 4：將焦點 $F$ 置於極點、準線置於 $x=d$ 時，動點 $P(r,\theta)$ 滿足 $|PF|/|PQ|=r/(d-r\cos\theta)=e$。實線為 $e=0.6$ 之橢圓，虛線為同焦點、同準線下 $e=1$ 之拋物線。</figcaption>
+</figure>
+
+<h3>7.2 橢圓參數、近日點與遠日點</h3>
+<p>對於橢圓軌道 $r = \dfrac{ed}{1 + e\cos\theta}$（$0\lt e\lt 1$，焦點置於太陽或中心天體），分子 $ed$ 為常數，分母 $1 + e\cos\theta$ 隨 $\cos\theta\in[-1,1]$ 變化而產生兩個極值距離：</p>
+<ul>
+  <li><strong>近日點距離（perihelion）</strong>：分母取最大 $1+e$（$\theta=0$），$r_{\min} = \dfrac{ed}{1+e} = a(1-e)$。</li>
+  <li><strong>遠日點距離（aphelion）</strong>：分母取最小 $1-e$（$\theta=\pi$），$r_{\max} = \dfrac{ed}{1-e} = a(1+e)$。</li>
+</ul>
+<p>由這兩個關係可立刻得出半長軸與離心率的直接換算公式：</p>
+$$a = \frac{r_{\min} + r_{\max}}{2}, \qquad e = \frac{r_{\max} - r_{\min}}{r_{\max} + r_{\min}}, \qquad ed = a(1 - e^2).$$
+
+<div class="box ex">
+  <span class="label">例題 21　辨識極坐標圓錐曲線並求完整幾何參數</span>
+  <p>考慮極方程式 $r = \dfrac{12}{3 - 2\cos\theta}$。判斷它屬於哪一種圓錐曲線，並求離心率 $e$、準線方程式、頂點極坐標，以及中心、半長軸 $a$、半短軸 $b$ 與半焦距 $c$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>先將分母常數項化為 $1$（分子分母同除以 $3$）：</p>
+    $$r = \frac{4}{1 - \dfrac{2}{3}\cos\theta}.$$
+    <p>對照定理 9 的 $r = \dfrac{ed}{1 - e\cos\theta}$：</p>
+    <ul>
+      <li>離心率 $e = \dfrac{2}{3} \lt 1$，因此這是一個<strong>橢圓</strong>；</li>
+      <li>由 $ed = 4$ 得 $d = 4 \div \dfrac{2}{3} = 6$，且分母為「減 $\cos\theta$」，故準線位於焦點左側，方程式為 $x = -6$；</li>
+      <li>兩頂點位於極軸上：$\theta=0$ 時 $r = \dfrac{12}{3-2} = 12$（遠頂點 $(12,0)$）；$\theta=\pi$ 時 $r = \dfrac{12}{3+2} = \dfrac{12}{5}$（近頂點 $\left(\dfrac{12}{5},\,\pi\right)$，直角坐標為 $\left(-\dfrac{12}{5},\,0\right)$）；</li>
+      <li>長軸長 $2a = 12 + \dfrac{12}{5} = \dfrac{72}{5} \implies a = \dfrac{36}{5}$；</li>
+      <li>半焦距 $c = ea = \dfrac{2}{3}\cdot\dfrac{36}{5} = \dfrac{24}{5}$；橢圓中心為兩頂點中點 $\left(\dfrac{12 - 12/5}{2},\,0\right) = \left(\dfrac{24}{5},\,0\right)$；</li>
+      <li>半短軸 $b = \sqrt{a^2 - c^2} = \sqrt{\dfrac{1296 - 576}{25}} = \sqrt{\dfrac{720}{25}} = \dfrac{12\sqrt{5}}{5}$。</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 22　由近日點與遠日點反推彗星軌道的極方程式</span>
+  <p>某顆繞日運行的週期彗星以太陽為焦點作橢圓軌道運動，測得其近日點距離為 $r_{\min} = 0.6\text{ AU}$（天文單位），遠日點距離為 $r_{\max} = 35.4\text{ AU}$。若將太陽設於極點且近日點位於 $\theta=0$ 方向，求此軌道的半長軸 $a$、離心率 $e$ 與極方程式。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>直接套用近日點與遠日點換算關係：</p>
+    $$a = \frac{r_{\min}+r_{\max}}{2} = \frac{0.6 + 35.4}{2} = 18\text{ AU},$$
+    $$e = \frac{r_{\max}-r_{\min}}{r_{\max}+r_{\min}} = \frac{35.4 - 0.6}{36} = \frac{34.8}{36} = \frac{29}{30} \approx 0.9667.$$
+    <p>接著計算分子 $ed = a(1 - e^2)$：</p>
+    $$ed = 18\left(1 - \frac{841}{900}\right) = 18\cdot\frac{59}{900} = \frac{59}{50} = 1.18\text{ AU}.$$
+    <p>因為近日點（$r$ 最小）位於 $\theta=0$，分母在 $\theta=0$ 須取最大值 $1+e$，故選取加號形式：</p>
+    $$r = \frac{ed}{1 + e\cos\theta} = \frac{59/50}{1 + \frac{29}{30}\cos\theta} = \frac{1.18}{1 + \frac{29}{30}\cos\theta}.$$
+    <p>驗算：代 $\theta=0$ 得 $r = \frac{59/50}{59/30} = \frac{3}{5} = 0.6$；代 $\theta=\pi$ 得 $r = \frac{59/50}{1/30} = \frac{177}{5} = 35.4$，完全吻合。</p>
+  </div></details>
+</div>
+
+<!-- ===================== 八 ===================== -->
+<h2>八、常見錯誤與解題策略總檢核</h2>
+<p>在進行參數式與極坐標微積分運算時，下列六類失誤最容易破壞計算結果，動筆前務必逐項核對：</p>
+
+<div class="box warn">
+  <span class="label">🔍 六大高風險失誤與防錯對策</span>
+  <ol>
+    <li><strong>參數二階導數誤寫為 $\dfrac{y''(t)}{x''(t)}$</strong>：記住 $\dfrac{d^2y}{dx^2}=\dfrac{\frac{d}{dt}(dy/dx)}{dx/dt}$，分子是對「商 $\frac{y'}{x'}$」再微一次，分母還要再除以 $x'(t)$。</li>
+    <li><strong>重複掃描區間導致弧長或面積多算</strong>：例如圓 $r=2\cos\theta$ 與奇數瓣玫瑰線 $r=\sin(3\theta)$ 在 $[0,\pi]$ 就已掃完一圈；若積分區間誤取 $[0,2\pi]$，弧長與面積會直接變成真實值的 $2$ 倍！務必先確認單次完整掃描的參數區間。</li>
+    <li><strong>極坐標面積漏寫係數 $\dfrac{1}{2}$ 或誤用 $(r_{\text{外}}-r_{\text{內}})^2$</strong>：永遠從扇形微元 $\frac{1}{2}r^2\,d\theta$ 出發，兩曲線間面積必為 $\frac{1}{2}\int(r_{\text{外}}^2 - r_{\text{內}}^2)\,d\theta$。</li>
+    <li><strong>找極曲線交點只聯立 $r_1(\theta)=r_2(\theta)$</strong>：切記額外檢查「極點 $r=0$」與「負半徑等價點 $(-r,\theta+\pi)$」，並搭配草圖點數目視交點。</li>
+    <li><strong>開根號忘記檢查三角函數正負號</strong>：計算擺線、星形線、心臟線弧長時，常出現 $\sqrt{\sin^2 t}=|\sin t|$ 或 $\sqrt{\cos^2(\theta/2)}=|\cos(\theta/2)|$；最安全的做法是利用對稱性把積分區間縮小到三角函數恆非負的區間。</li>
+    <li><strong>將極坐標對稱檢驗誤當成必要條件</strong>：代換後式子改變，只表示「該檢驗無法判定」，不代表圖形沒有對稱性；應嘗試另一組等價代換（如 $(-r,\pi-\theta)$）或直接描點。</li>
+  </ol>
+</div>
+
+<!-- ===================== 九 ===================== -->
+<h2>九、隨堂練習</h2>
+<p>以下 8 題涵蓋本課所有核心技能，請先獨立演算，再展開詳解核對步驟。</p>
+<ol class="practice">
+  <li><strong>消去參數與定向</strong>：消去參數方程式 $x = e^t,\ y = e^{-2t} + 1$（$t\in\mathbb{R}$）中的參數 $t$，指出曲線的定義域與隨 $t$ 遞增的定向。<div class="answer-space"></div></li>
+  <li><strong>參數切線與二階導數</strong>：設 $x = t + \dfrac{1}{t},\ y = t - \dfrac{1}{t}$（$t\gt 0$）。求在 $t=2$ 對應點處的切線斜率 $\dfrac{dy}{dx}$ 與二階導數 $\dfrac{d^2y}{dx^2}$，並判斷該點附近的凹性。<div class="answer-space"></div></li>
+  <li><strong>參數曲線弧長</strong>：求對數螺線參數式 $x = e^t\cos t,\ y = e^t\sin t$ 在 $0\le t\le \pi$ 上的弧長。<div class="answer-space"></div></li>
+  <li><strong>參數曲線旋轉表面積</strong>：將參數曲線 $x = 3t - t^3,\ y = 3t^2$（$0\le t\le 1$）繞 $x$ 軸旋轉一圈，求所得旋轉曲面之面積。<div class="answer-space"></div></li>
+  <li><strong>極曲線切線與極點切線</strong>：求三瓣玫瑰線 $r = 2\sin(3\theta)$ 在 $\theta=\dfrac{\pi}{6}$ 處的切線斜率 $\dfrac{dy}{dx}$，並寫出所有通過極點的切線方程式。<div class="answer-space"></div></li>
+  <li><strong>玫瑰線總面積</strong>：計算三瓣玫瑰線 $r = 2\sin(3\theta)$ 所圍出的總面積。<div class="answer-space"></div></li>
+  <li><strong>兩極曲線間面積</strong>：求位於圓 $r = 2\sin\theta$ 內部且在單位圓 $r = 1$ 外部的區域面積。<div class="answer-space"></div></li>
+  <li><strong>極坐標雙曲線辨識</strong>：辨識極方程式 $r = \dfrac{10}{2 + 5\sin\theta}$ 之圓錐曲線類型，求離心率 $e$、準線方程式與兩頂點的極坐標。<div class="answer-space"></div></li>
+</ol>
+
+<details><summary>看隨堂練習完整詳解</summary><div>
+  <ol>
+    <li>因 $x=e^t\gt 0$，故 $e^{-2t}=(e^t)^{-2}=x^{-2}$，消參得 $y = \dfrac{1}{x^2} + 1$（定義域 $x\gt 0$）。隨 $t$ 由 $-\infty$ 增至 $+\infty$，$x=e^t$ 由 $0^+$ 嚴格遞增至 $+\infty$，故動點沿曲線由左上向右下單調移動。</li>
+    <li>當 $t=2$ 時，點為 $\left(\frac{5}{2},\,\frac{3}{2}\right)$。微分得 $x'(t)=1-\frac{1}{t^2}=\frac{t^2-1}{t^2}$，$y'(t)=1+\frac{1}{t^2}=\frac{t^2+1}{t^2}$，故
+    $$\frac{dy}{dx} = \frac{t^2+1}{t^2-1} = 1 + \frac{2}{t^2-1}.$$
+    在 $t=2$ 時斜率為 $\dfrac{5}{3}$。再對 $t$ 微分並除以 $x'(t)$：
+    $$\frac{d}{dt}\!\left(\frac{dy}{dx}\right) = \frac{-4t}{(t^2-1)^2} \implies \frac{d^2y}{dx^2} = \frac{-4t/(t^2-1)^2}{(t^2-1)/t^2} = \frac{-4t^3}{(t^2-1)^3}.$$
+    代入 $t=2$ 得 $\dfrac{d^2y}{dx^2} = \dfrac{-32}{27} \lt 0$，故在 $t=2$ 附近曲線凹口向下。</li>
+    <li>$x'(t)=e^t(\cos t-\sin t)$，$y'(t)=e^t(\sin t+\cos t)$。平方相加得
+    $$(x'(t))^2+(y'(t))^2 = e^{2t}\bigl((\cos t-\sin t)^2+(\sin t+\cos t)^2\bigr) = 2e^{2t}.$$
+    故弧長為 $L = \int_0^\pi \sqrt{2}\,e^t\,dt = \sqrt{2}(e^\pi - 1)$。</li>
+    <li>$x'(t)=3(1-t^2)$，$y'(t)=6t$，故
+    $$(x'(t))^2+(y'(t))^2 = 9(1-2t^2+t^4) + 36t^2 = 9(1+2t^2+t^4) = 9(1+t^2)^2.$$
+    在 $[0,1]$ 上 $y(t)=3t^2\ge 0$，由定理 5 得
+    $$S_x = \int_0^1 2\pi(3t^2)\cdot 3(1+t^2)\,dt = 18\pi\int_0^1 (t^2+t^4)\,dt = 18\pi\left(\frac{1}{3}+\frac{1}{5}\right) = \frac{48\pi}{5}.$$</li>
+    <li>對 $r=2\sin(3\theta)$，$r'=6\cos(3\theta)$。在 $\theta=\frac{\pi}{6}$ 時，$r=2$、$r'=0$，代入定理 6(1)：
+    $$\left.\frac{dy}{dx}\right|_{\theta=\pi/6} = \frac{0\cdot\sin(\pi/6) + 2\cos(\pi/6)}{0\cdot\cos(\pi/6) - 2\sin(\pi/6)} = -\cot\!\left(\frac{\pi}{6}\right) = -\sqrt{3}.$$
+    求過極點切線：令 $r=0$ 得 $\theta=0,\,\frac{\pi}{3},\,\frac{2\pi}{3}$（於 $[0,\pi)$ 內），且這三處 $|r'(\theta)|=6\ne 0$，由定理 6(2) 知過極點切線為 $\theta=0$（即 $y=0$）、$\theta=\frac{\pi}{3}$（即 $y=\sqrt{3}x$）與 $\theta=\frac{2\pi}{3}$（即 $y=-\sqrt{3}x$）。</li>
+    <li>由例題 13，三瓣全等且第一瓣為 $\theta\in\left[0,\frac{\pi}{3}\right]$，故總面積為
+    $$A = 3\cdot\frac{1}{2}\int_0^{\pi/3} 4\sin^2(3\theta)\,d\theta = 6\int_0^{\pi/3}\frac{1-\cos(6\theta)}{2}\,d\theta = 3\left[\theta - \frac{\sin(6\theta)}{6}\right]_0^{\pi/3} = \pi.$$</li>
+    <li>聯立 $2\sin\theta=1$ 得 $\theta=\frac{\pi}{6},\,\frac{5\pi}{6}$。在這區間上 $2\sin\theta\ge 1$，故所求面積為
+    $$A = \frac{1}{2}\int_{\pi/6}^{5\pi/6} \bigl((2\sin\theta)^2 - 1^2\bigr)\,d\theta = \int_{\pi/6}^{\pi/2} (4\sin^2\theta - 1)\,d\theta = \int_{\pi/6}^{\pi/2} (1 - 2\cos 2\theta)\,d\theta$$
+    $$= \Bigl[\theta - \sin 2\theta\Bigr]_{\pi/6}^{\pi/2} = \frac{\pi}{2} - \left(\frac{\pi}{6} - \frac{\sqrt{3}}{2}\right) = \frac{\pi}{3} + \frac{\sqrt{3}}{2}.$$</li>
+    <li>分子分母同除以 $2$ 得 $r = \dfrac{5}{1 + \frac{5}{2}\sin\theta}$。離心率 $e = \dfrac{5}{2} \gt 1$，故為<strong>雙曲線</strong>；由 $ed=5$ 得 $d=2$，準線為 $y=2$。兩頂點位於 $\theta=\frac{\pi}{2}$ 與 $\theta=\frac{3\pi}{2}$：分別代入得 $\left(\dfrac{10}{7},\,\dfrac{\pi}{2}\right)$ 與 $\left(-\dfrac{10}{3},\,\dfrac{3\pi}{2}\right)\equiv\left(\dfrac{10}{3},\,\dfrac{\pi}{2}\right)$（分別對應直角坐標 $(0,\frac{10}{7})$ 與 $(0,\frac{10}{3})$，位於焦點 $(0,0)$ 上方、分屬雙曲線的上下兩支）。</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 十 ===================== -->
+<h2>十、課後習題</h2>
+<p>第 1–8 題為綜合計算題，第 9–12 題為進階理論與證明題。</p>
+<ol class="practice">
+  <li><strong>自交點與雙切線</strong>：參數曲線 $x = t^2 - 4,\ y = t^3 - 3t$（$t\in\mathbb{R}$）會自我相交於一點。求出該自交點的直角坐標，以及曲線通過該點時的兩條切線斜率。</li>
+  <li><strong>參數迴圈面積</strong>：求參數曲線 $x = t^2,\ y = t^3 - 3t$ 所圍出之封閉迴圈的面積。</li>
+  <li><strong>圓的漸開線（Involute）弧長</strong>：求參數曲線 $x = \cos t + t\sin t,\ y = \sin t - t\cos t$ 在 $0\le t\le 2\pi$ 上的弧長。</li>
+  <li><strong>星形線旋轉表面積</strong>：將星形線 $x = a\cos^3 t,\ y = a\sin^3 t$（$a\gt 0$）繞 $x$ 軸旋轉一圈，求所得旋轉曲面之總表面積。</li>
+  <li><strong>雙心臟線交點與公共面積</strong>：找出兩條心臟線 $r = 1 - \cos\theta$ 與 $r = 1 + \cos\theta$ 的所有幾何交點（切記檢查極點），並計算它們的公共重疊面積。</li>
+  <li><strong>雙紐線面積</strong>：求雙紐線 $r^2 = a^2\cos(2\theta)$（$a\gt 0$）兩片花瓣圍出的總面積。</li>
+  <li><strong>極坐標螺線弧長</strong>：求極曲線 $r = \theta^2$ 在 $0\le \theta\le 2\pi$ 上的弧長。</li>
+  <li><strong>橢圓軌道參數分析</strong>：對極方程式 $r = \dfrac{15}{4 + \cos\theta}$，求近日點與遠日點距離，並推算半長軸 $a$、半焦距 $c$ 與半短軸 $b$。</li>
+  <li><strong>【進階證明】極曲線徑向與切線夾角及等角螺線</strong>：設 $r=f(\theta)\gt 0$ 為 $C^1$ 極曲線，令 $\psi$ 為由極點出發之位置射線方向（角 $\theta$）逆時針轉至曲線切線方向（傾角 $\phi$）的夾角，即 $\psi = \phi - \theta$。
+    (a) 利用正切差角公式與定理 6，證明當 $f'(\theta)\ne 0$ 時恆有 $\tan\psi = \dfrac{r}{dr/d\theta}$；
+    (b) 據此證明對數螺線 $r = c e^{k\theta}$（$c\gt 0,\,k\ne 0$）與每一條從極點出發的射線均以定角相交（故又稱<strong>等角螺線</strong>）。</li>
+  <li><strong>【進階證明】封閉參數曲線之有向面積公式</strong>：設簡單封閉 $C^1$ 參數曲線 $x=f(t),\,y=g(t)$（$t\in[\alpha,\beta]$，逆時針繞行一圈）包圍區域 $D$。已知區域面積同時可寫成 $A = -\displaystyle\int_\alpha^\beta y(t)x'(t)\,dt$ 與 $A = \displaystyle\int_\alpha^\beta x(t)y'(t)\,dt$（兩式可將曲線依單調區間分段套用定理 3 並拼接端點而得）。
+    (a) 由此推得對稱面積公式 $A = \dfrac{1}{2}\displaystyle\int_\alpha^\beta \bigl(x(t)y'(t) - y(t)x'(t)\bigr)\,dt$；
+    (b) 將極曲線 $x=r\cos\theta,\,y=r\sin\theta$ 代入此式，驗證它立刻還原極坐標扇形面積公式 $A = \dfrac{1}{2}\displaystyle\int_\alpha^\beta r(\theta)^2\,d\theta$。</li>
+  <li><strong>【進階證明】極坐標圓錐曲線之焦弦調和性質</strong>：設圓錐曲線為 $r = \dfrac{ed}{1 + e\cos\theta}$。任取一條通過焦點 $F$（極點）且與曲線同一支交於相異兩點 $P,Q$ 的弦（稱<strong>焦弦</strong>）。證明其兩段長度 $|FP|$ 與 $|FQ|$ 的倒數和為定值：
+  $$\frac{1}{|FP|} + \frac{1}{|FQ|} = \frac{2}{ed}.$$</li>
+  <li><strong>【進階證明】以極坐標積分驗證橢圓面積 $\pi ab$</strong>：對於焦點在極點的橢圓 $r = \dfrac{a(1-e^2)}{1 + e\cos\theta}$（$a\gt 0,\ 0\lt e\lt 1$），直接使用定理 7 寫出總面積 $A = \dfrac{1}{2}\displaystyle\int_0^{2\pi} r(\theta)^2\,d\theta$，並搭配<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課</a>的半角正切代換（萬能代換）$t = \tan(\theta/2)$ 嚴格算出 $A = \pi a^2\sqrt{1-e^2} = \pi ab$。</li>
+</ol>
+
+<details><summary>看課後習題完整詳解</summary><div>
+  <ol>
+    <li>設相異參數 $t_1\ne t_2$ 對應同一點：由 $t_1^2-4 = t_2^2-4$ 得 $t_2 = -t_1$（$t_1\ne 0$）。再代入 $y$ 坐標相等：$t_1^3-3t_1 = (-t_1)^3 - 3(-t_1) \implies 2t_1(t_1^2-3)=0 \implies t_1 = \pm\sqrt{3}$。故自交點為 $t=\pm\sqrt{3}$ 對應的 $(-1,0)$。斜率 $\dfrac{dy}{dx}=\dfrac{3t^2-3}{2t}$，代入 $t=\sqrt{3}$ 與 $t=-\sqrt{3}$ 分別得切線斜率 $\sqrt{3}$ 與 $-\sqrt{3}$。</li>
+    <li>迴圈於自交點閉合：令 $y=t(t^2-3)=0$ 得 $t=0$ 與 $t=\pm\sqrt{3}$，故迴圈對應 $t\in[-\sqrt{3},\sqrt{3}]$，且圖形對稱於 $x$ 軸（$t\mapsto -t$ 使 $x$ 不變、$y$ 變號）。在 $t\in[0,\sqrt{3}]$ 上 $x=t^2$ 從 $0$ 遞增至 $3$，且 $y=t^3-3t\le 0$（位於下半平面），故迴圈總面積為下半部面積的 $2$ 倍：
+    $$A = 2\int_0^{\sqrt{3}} \bigl(-y(t)\bigr)x'(t)\,dt = 2\int_0^{\sqrt{3}} (3t - t^3)(2t)\,dt = 4\left[t^3 - \frac{t^5}{5}\right]_0^{\sqrt{3}} = 4\left(3\sqrt{3} - \frac{9\sqrt{3}}{5}\right) = \frac{24\sqrt{3}}{5}.$$</li>
+    <li>$x'(t) = -\sin t + \sin t + t\cos t = t\cos t$，$y'(t) = \cos t - \cos t + t\sin t = t\sin t$。因此 $\sqrt{(x')^2+(y')^2}=\sqrt{t^2(\cos^2 t+\sin^2 t)} = t$（因 $t\ge 0$）。弧長為 $L = \int_0^{2\pi} t\,dt = 2\pi^2$。</li>
+    <li>星形線對稱於 $y$ 軸，將上半部 $t\in[0,\pi]$ 繞 $x$ 軸旋轉即得整個旋轉曲面（下半部旋轉後完全重合），且左右對稱，故取 $t\in[0,\frac{\pi}{2}]$ 的兩倍。由例題 10 知此段 $ds = 3a\sin t\cos t\,dt$，且 $y=a\sin^3 t\ge 0$：
+    $$S_x = 2\int_0^{\pi/2} 2\pi(a\sin^3 t)(3a\sin t\cos t)\,dt = 12\pi a^2\int_0^{\pi/2} \sin^4 t\cos t\,dt = 12\pi a^2\left[\frac{\sin^5 t}{5}\right]_0^{\pi/2} = \frac{12\pi a^2}{5}.$$</li>
+    <li>直接聯立 $1-\cos\theta = 1+\cos\theta \implies \cos\theta=0 \implies \theta=\frac{\pi}{2},\,\frac{3\pi}{2}$，得交點 $\left(1,\frac{\pi}{2}\right)$ 與 $\left(1,\frac{3\pi}{2}\right)$。再單獨檢查極點：$1-\cos\theta=0$ 在 $\theta=0$ 有解、$1+\cos\theta=0$ 在 $\theta=\pi$ 有解，故<strong>極點 $(0,0)$</strong> 也是交點（共 $3$ 個交點）。由四象限對稱性，在第一象限 $\theta\in[0,\frac{\pi}{2}]$ 內較小的半徑為 $r=1-\cos\theta$，故公共面積為第一象限面積的 $4$ 倍：
+    $$A = 4\cdot\frac{1}{2}\int_0^{\pi/2} (1-\cos\theta)^2\,d\theta = 2\int_0^{\pi/2}\left(\frac{3}{2}-2\cos\theta+\frac{1}{2}\cos 2\theta\right)d\theta = 2\left[\frac{3}{2}\theta - 2\sin\theta + \frac{1}{4}\sin 2\theta\right]_0^{\pi/2} = \frac{3\pi}{2} - 4.$$</li>
+    <li>右瓣對應 $\theta\in\left[-\frac{\pi}{4},\frac{\pi}{4}\right]$，左右兩瓣全等，由定理 7（直接代入 $r^2=a^2\cos 2\theta$）：
+    $$A = 2\cdot\frac{1}{2}\int_{-\pi/4}^{\pi/4} a^2\cos(2\theta)\,d\theta = a^2\left[\frac{\sin(2\theta)}{2}\right]_{-\pi/4}^{\pi/4} = a^2.$$</li>
+    <li>$r=\theta^2$，$r'=2\theta$，在 $[0,2\pi]$ 上 $\theta\ge 0$，故
+    $$L = \int_0^{2\pi}\sqrt{\theta^4 + 4\theta^2}\,d\theta = \int_0^{2\pi}\theta\sqrt{\theta^2 + 4}\,d\theta.$$
+    令 $u=\theta^2+4$（$du=2\theta\,d\theta$），更換積分上下限 $u=4$ 至 $u=4\pi^2+4$：
+    $$L = \frac{1}{2}\int_4^{4\pi^2+4} u^{1/2}\,du = \frac{1}{3}\Bigl[(4\pi^2+4)^{3/2} - 4^{3/2}\Bigr] = \frac{8}{3}\Bigl((\pi^2+1)^{3/2} - 1\Bigr).$$</li>
+    <li>化為標準式 $r = \dfrac{15/4}{1 + \frac{1}{4}\cos\theta}$，知 $e=\frac{1}{4}\lt 1$ 為橢圓。近日點（$\theta=0$）：$r_{\min}=\frac{15}{5}=3$；遠日點（$\theta=\pi$）：$r_{\max}=\frac{15}{3}=5$。於是 $a=\frac{3+5}{2}=4$，$c=ea=1$，$b=\sqrt{a^2-c^2}=\sqrt{15}$。</li>
+    <li><strong>(a)</strong> 切線傾角 $\phi$ 滿足 $\tan\phi = \dfrac{dy}{dx} = \dfrac{r'\sin\theta+r\cos\theta}{r'\cos\theta-r\sin\theta}$。利用正切差角公式（先設 $\cos\phi\ne 0$、$\cos\theta\ne 0$）：
+    $$\tan\psi = \tan(\phi-\theta) = \frac{\tan\phi - \tan\theta}{1 + \tan\phi\tan\theta} = \frac{\dfrac{r'\sin\theta+r\cos\theta}{r'\cos\theta-r\sin\theta} - \dfrac{\sin\theta}{\cos\theta}}{1 + \dfrac{r'\sin\theta+r\cos\theta}{r'\cos\theta-r\sin\theta}\cdot\dfrac{\sin\theta}{\cos\theta}}$$
+    分子分母同乘 $\cos\theta(r'\cos\theta-r\sin\theta)$ 後化簡：
+    $$\tan\psi = \frac{(r'\sin\theta\cos\theta+r\cos^2\theta) - (r'\sin\theta\cos\theta-r\sin^2\theta)}{(r'\cos^2\theta-r\sin\theta\cos\theta) + (r'\sin^2\theta+r\sin\theta\cos\theta)} = \frac{r(\cos^2\theta+\sin^2\theta)}{r'(\cos^2\theta+\sin^2\theta)} = \frac{r}{r'}.$$
+    鉛直情形（$\cos\theta=0$ 或 $\cos\phi=0$）用向量分解即可一併涵蓋：速度 $(x',y')=r'(\cos\theta,\sin\theta)+r(-\sin\theta,\cos\theta)$，前一項沿射線方向、後一項與射線垂直且 $r\gt 0$，故切線方向與射線的夾角 $\psi$ 滿足 $\tan\psi=r/r'$，不必再分情況。<br>
+    <strong>(b)</strong> 對 $r=ce^{k\theta}$，有 $r'=kce^{k\theta}=kr$，故 $\tan\psi = \dfrac{r}{kr} = \dfrac{1}{k}$ 為常數，夾角 $\psi$ 恆為定值（不隨 $\theta$ 改變）。 $\blacksquare$</li>
+    <li><strong>(a)</strong> 將兩條面積公式相加並除以 $2$，立得 $A = \dfrac{1}{2}\int_\alpha^\beta \bigl(x(t)y'(t) - y(t)x'(t)\bigr)\,dt$（此即後續多變數微積分單元中 Green 定理的特例）。<br>
+    <strong>(b)</strong> 代入 $x=r\cos\theta,\,y=r\sin\theta$ 與 $x'=r'\cos\theta-r\sin\theta,\,y'=r'\sin\theta+r\cos\theta$：
+    $$xy' - yx' = (r\cos\theta)(r'\sin\theta+r\cos\theta) - (r\sin\theta)(r'\cos\theta-r\sin\theta) = r^2(\cos^2\theta+\sin^2\theta) = r^2.$$
+    代回即得 $A = \dfrac{1}{2}\int_\alpha^\beta r(\theta)^2\,d\theta$。 $\blacksquare$</li>
+    <li>設焦弦一端點 $P$ 的極角為 $\theta$，則另一端點 $Q$ 位於相反射線方向，極角為 $\theta+\pi$（因兩點位於同一支且皆取 $r\gt 0$）。於是
+    $$|FP| = \frac{ed}{1 + e\cos\theta}, \qquad |FQ| = \frac{ed}{1 + e\cos(\theta+\pi)} = \frac{ed}{1 - e\cos\theta}.$$
+    取倒數相加：
+    $$\frac{1}{|FP|} + \frac{1}{|FQ|} = \frac{1 + e\cos\theta}{ed} + \frac{1 - e\cos\theta}{ed} = \frac{2}{ed},$$
+    與焦弦角度 $\theta$ 完全無關！ $\blacksquare$</li>
+    <li>因 $\cos\theta$ 為偶函數且週期為 $2\pi$，由定理 7 得
+    $$A = \frac{1}{2}\int_0^{2\pi}\frac{a^2(1-e^2)^2}{(1+e\cos\theta)^2}\,d\theta = a^2(1-e^2)^2\int_0^\pi \frac{d\theta}{(1+e\cos\theta)^2}.$$
+    對積分 $I=\int_0^\pi \frac{d\theta}{(1+e\cos\theta)^2}$ 作半角正切代換 $t=\tan(\theta/2)$（$\theta:0\to\pi$ 對應 $t:0\to\infty$，此處化為無窮區間收斂瑕積分），代入 $\cos\theta=\frac{1-t^2}{1+t^2}$、$d\theta=\frac{2\,dt}{1+t^2}$：
+    $$1 + e\cos\theta = \frac{(1+e) + (1-e)t^2}{1+t^2} \implies I = \int_0^\infty \frac{2(1+t^2)}{\bigl((1+e)+(1-e)t^2\bigr)^2}\,dt.$$
+    令 $k = \sqrt{\dfrac{1-e}{1+e}}\gt 0$，作線性代換 $u = kt$（$t=u/k,\,dt=du/k$），則 $(1+e)+(1-e)t^2 = (1+e)(1+u^2)$：
+    $$I = \frac{2}{k(1+e)^2}\int_0^\infty \frac{1 + u^2/k^2}{(1+u^2)^2}\,du = \frac{2}{k(1+e)^2}\int_0^\infty \left[\frac{1/k^2}{1+u^2} + \frac{1 - 1/k^2}{(1+u^2)^2}\right]du.$$
+    利用兩個標準積分 $\int_0^\infty \frac{du}{1+u^2}=\frac{\pi}{2}$ 與 $\int_0^\infty \frac{du}{(1+u^2)^2} = \int_0^{\pi/2}\cos^2\varphi\,d\varphi = \frac{\pi}{4}$：
+    $$I = \frac{2}{k(1+e)^2}\left[\frac{1}{k^2}\cdot\frac{\pi}{2} + \left(1-\frac{1}{k^2}\right)\frac{\pi}{4}\right] = \frac{\pi}{2k(1+e)^2}\left(1 + \frac{1}{k^2}\right).$$
+    代回 $k^2 = \frac{1-e}{1+e}$，注意 $1+\frac{1}{k^2}=\frac{2}{1-e}$ 且 $k(1+e)^2 = (1+e)^{3/2}(1-e)^{1/2}$：
+    $$I = \frac{\pi}{2(1+e)^{3/2}(1-e)^{1/2}}\cdot\frac{2}{1-e} = \frac{\pi}{(1-e^2)^{3/2}}.$$
+    最後乘回係數 $a^2(1-e^2)^2$ 即證 $A = a^2(1-e^2)^2\cdot\dfrac{\pi}{(1-e^2)^{3/2}} = \pi a^2\sqrt{1-e^2} = \pi ab$。 $\blacksquare$</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 十一 ===================== -->
+<h2>十一、重點整理</h2>
+<table>
+  <tr><th>單元主軸</th><th>核心公式／判別條件</th><th>關鍵提醒</th></tr>
+  <tr><td>一、參數曲線與擺線</td><td>$x=f(t),\,y=g(t)$；擺線 $x=r(\theta-\sin\theta),\,y=r(1-\cos\theta)$</td><td>消參後必檢驗定義域與定向；滾動圓由無滑動條件 $|OT|=r\theta$ 推得</td></tr>
+  <tr><td>二、參數曲線微分</td><td>$\dfrac{dy}{dx}=\dfrac{y'(t)}{x'(t)}$；$\dfrac{d^2y}{dx^2}=\dfrac{\frac{d}{dt}(dy/dx)}{x'(t)}$</td><td>切勿誤算為 $y''/x''$；$x'=y'=0$ 處為奇異點，須取極限判定</td></tr>
+  <tr><td>三、參數積分應用</td><td>$A=\int yx'\,dt$；$L=\int\sqrt{(x')^2+(y')^2}\,dt$；$S_x=\int 2\pi y\,ds$</td><td>$C^1$ 弧長由 MVT 與均勻連續性證明；計算前確認曲線無重複描繪</td></tr>
+  <tr><td>四、極坐標與圖譜</td><td>$x=r\cos\theta,\,y=r\sin\theta$；$(r,\theta)\equiv(-r,\theta+\pi)$</td><td>對稱檢驗僅為充分條件；奇數瓣玫瑰線週期為 $\pi$、偶數瓣為 $2\pi$</td></tr>
+  <tr><td>五、極曲線切線</td><td>$\dfrac{dy}{dx}=\dfrac{r'\sin\theta+r\cos\theta}{r'\cos\theta-r\sin\theta}$；過極點：$r(\theta_0)=0,\,r'(\theta_0)\ne 0$</td><td>$\frac{dy}{dx}\ne \frac{dr}{d\theta}$；若 $r(\theta_0)=r'(\theta_0)=0$（如心臟線極點）須另求極限</td></tr>
+  <tr><td>六、極面積與弧長</td><td>$A=\dfrac{1}{2}\int_\alpha^\beta r^2\,d\theta$；$L=\int_\alpha^\beta \sqrt{r^2+(r')^2}\,d\theta$</td><td>兩極曲線交點必查極點與異角等價點；環狀面積為 $\frac{1}{2}\int(r_{\text{外}}^2-r_{\text{內}}^2)\,d\theta$</td></tr>
+  <tr><td>七、極坐標圓錐曲線</td><td>$r=\dfrac{ed}{1\pm e\cos\theta}$ 或 $\dfrac{ed}{1\pm e\sin\theta}$</td><td>$e\lt 1$ 橢圓、$e=1$ 拋物線、$e\gt 1$ 雙曲線；近日／遠日點為 $a(1\mp e)$</td></tr>
+</table>
+
+<div class="box ext">
+  <span class="label">🚀 後續延伸預告：無窮級數與多變數幾何</span>
+  <p>至此，我們已經完整走遍單變數微積分從極限、微分、積分到參數式與極坐標幾何的全部核心工具！接下來的<a href="lesson_7_無窮級數與審斂法.html">本冊第 7 課〈無窮級數與審斂法〉</a>將開啟一個全新的分析篇章——當「有限項相加」推進到「無窮多項相加」時，如何嚴格判定一個無窮級數是收斂還是發散？它將成為後續泰勒級數展開與逼近超越函數的基石。同時，本課建立的參數曲線與極坐標思維，也會在後續多變數微積分單元中全面升級為空間向量函數、曲線積分與極坐標二重積分！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_5_瑕積分、Gamma函數與積分之幾何物理應用.html">&larr; 第 5 課 瑕積分、Gamma函數與積分之幾何物理應用</a>
+  <a href="index.html">大學微積分目錄</a>
+  <a href="lesson_7_無窮級數與審斂法.html">第 7 課 無窮級數與審斂法 &rarr;</a>
+</footer>
+
+</div>
+</body>
+</html>

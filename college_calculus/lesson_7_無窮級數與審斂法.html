@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大學微積分｜第 7 課 無窮級數與審斂法</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">大學微積分</a> › 第 7 課</nav>
+
+<header class="lesson">
+  <div class="tag">大學微積分・第 7 課</div>
+  <h1>無窮級數與審斂法</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>透過<strong>部分和數列</strong> $s_n=\sum_{k=1}^n a_k$ 建立無窮級數收斂與發散的嚴格定義，掌握線性運算性質、等比級數與望遠鏡（分項對消）級數的精確求和，並能運用<strong>發散檢驗法</strong>（$n$-th Term Test）及調和級數分組證明釐清「$a_n\to 0$ 僅為必要而非充分條件」。</li>
+    <li>完整掌握正項級數的三大基石：<strong>單調有界準則</strong>、<strong>積分審斂法</strong>（含餘項估計界 $\int_{n+1}^\infty f(x)\,dx \le R_n \le \int_n^\infty f(x)\,dx$）與 <strong>$p$-級數判別法</strong>，並能處理對數型級數 $\sum \frac{1}{n(\ln n)^p}$ 與誤差界反推項數。</li>
+    <li>熟練運用<strong>直接比較審斂法</strong>與<strong>極限比較審斂法</strong>（含 $L=0$ 與 $L=\infty$ 的單向邊界情形），能迅速辨識一般項的主導階數並選取合適的參照級數。</li>
+    <li>完整證明 <strong>Leibniz 交錯級數審斂法</strong>與餘項估計 $|R_n|\le b_{n+1}$，嚴格區分<strong>絕對收斂</strong>、<strong>條件收斂</strong>與發散，理解「絕對收斂必收斂」以及條件收斂級數重排會改變總和的現象。</li>
+    <li>掌握<strong>比值審斂法</strong>與<strong>根值審斂法</strong>（含判定無效區 $L=1$ 的退回策略），建立完整的九大審斂法決策流程，為下一課的冪級數與泰勒級數奠定堅實基礎。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識與銜接地圖</span>
+  <p>無窮級數把「數列極限」與「瑕積分」兩條主線緊密匯流。若對以下基礎工具需要複習，可隨時點擊回顧：</p>
+  <ul>
+    <li><strong>數列極限與單調有界收斂定理</strong>（<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課〈實數完備性與極限嚴格理論〉</a>）：數列極限的 $\varepsilon$-$N$ 定義、夾擠定理、單調有界數列必收斂，以及子數列與上極限概念。</li>
+    <li><strong>導數單調性與羅必達法則</strong>（<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">本冊第 2 課〈中值定理體系、隱微分與牛頓法〉</a>）：利用 $f'(x)\lt 0$ 檢驗遞減性，以及 $\frac{\infty}{\infty}$、$1^\infty$ 等不定型極限計算。</li>
+    <li><strong>基本反導函數與對數指數運算</strong>（<a href="lesson_3_超越函數的微積分.html">本冊第 3 課〈超越函數的微積分〉</a>）：$\ln x$、$\arctan x$ 與指數函數的微分與積分性質。</li>
+    <li><strong>無窮區間瑕積分與 $p$-積分</strong>（<a href="lesson_5_瑕積分、Gamma函數與積分之幾何物理應用.html">本冊第 5 課〈瑕積分、Gamma函數與積分之幾何物理應用〉</a>）：$\int_1^\infty \frac{1}{x^p}\,dx$ 在 $p\gt 1$ 收斂、$p\le 1$ 發散的結論，是本課積分審斂法的直接引擎。</li>
+    <li><strong>高中數列與無窮等比級數</strong>（<a href="../senior_grade3/lesson_6_數列的極限與無窮等比級數.html">高三第 6 課〈數列的極限與無窮等比級數〉</a>）：公比 $|r|\lt 1$ 時等比級數求和公式的初步認識。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 全課脈絡：從「無窮相加怎麼定義」到「九大審斂法決策樹」</span>
+  <p>有限個數相加滿足交換律、結合律，順序怎麼調都沒關係；但把「無窮多個數」加起來，直覺立刻會碰到暗礁——例如 $1-1+1-1+\cdots$ 照不同括號法竟能湊出 $0$ 或 $1$，而每項都趨近於 $0$ 的 $\sum \frac{1}{n}$ 竟然會一路加到無窮大！本課分成三條清晰主線：</p>
+  <ol>
+    <li><strong>嚴格地基與正項級數（第一至三節）</strong>：以部分和極限給出嚴格定義，先處理能直接算總和的等比與望遠鏡級數，再用單調有界準則建立正項級數的三大工具——積分審斂法、直接比較與極限比較。</li>
+    <li><strong>變號世界與重排奇觀（第四、五節）</strong>：放寬正項限制後，符號正負抵消帶來全新的「條件收斂」現象；透過 Leibniz 審斂法與絕對收斂定理，我們會看見為什麼交錯調和級數只要調整相加順序，總和竟能從 $\ln 2$ 變成 $\frac{1}{2}\ln 2$。</li>
+    <li><strong>階乘武器與決策系統（第六節）</strong>：引進專治階乘與 $n$ 次方的比值與根值審斂法，最後把所有判別法整合成一張結構化的診斷流程圖，讓你拿到任何級數都能有條理地選對工具。</li>
+  </ol>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、無窮級數的嚴格定義、等比與望遠鏡級數、發散檢驗法</h2>
+
+<h3>1.1 部分和數列與收斂的嚴格定義</h3>
+<p>給定一個無窮數列 $\{a_n\}_{n=1}^\infty$，我們寫下形式和 $\sum_{n=1}^\infty a_n = a_1 + a_2 + a_3 + \cdots$。然而，實數加法只對「有限多項」有定義，要把無窮多項的總和定義清楚，必須將「無窮加法」轉化為「有限部分和的極限」。</p>
+
+<div class="box def">
+  <span class="label">📘 定義 1（無窮級數、部分和、收斂與發散）</span>
+  <p>設 $\{a_n\}_{n=1}^\infty$ 為實數數列。稱形式和 $\displaystyle\sum_{n=1}^\infty a_n$ 為一個<strong>無窮級數</strong>（infinite series），並對每個正整數 $n$ 定義其<strong>第 $n$ 個部分和</strong>（$n$-th partial sum）為</p>
+  $$s_n = \sum_{k=1}^n a_k = a_1 + a_2 + \cdots + a_n.$$
+  <ul>
+    <li>若部分和數列 $\{s_n\}_{n=1}^\infty$ 收斂至某個有限實數 $S$，即 $\lim_{n\to\infty} s_n = S$，則稱此級數<strong>收斂</strong>（convergent），並稱 $S$ 為級數的<strong>和</strong>，記作 $\sum_{n=1}^\infty a_n = S$。</li>
+    <li>若 $\{s_n\}_{n=1}^\infty$ 的極限不存在（包含趨近於 $+\infty$、$-\infty$ 或振盪），則稱此級數<strong>發散</strong>（divergent）。</li>
+  </ul>
+  <p>當級數收斂至 $S$ 時，定義第 $n$ 項後的<strong>餘項</strong>（remainder）為 $R_n = S - s_n = \sum_{k=n+1}^\infty a_k$，由 $R_n = S - s_n$ 可知，級數收斂至 $S$ 等價於 $\lim_{n\to\infty} R_n = 0$。</p>
+</div>
+
+<p>這裡有一個非常關鍵的觀念區分：一個級數牽涉到<strong>兩個截然不同的數列</strong>——「一般項數列 $\{a_n\}$」與「部分和數列 $\{s_n\}$」。級數收斂的定義看的是 $s_n$ 的極限，而不是 $a_n$ 的極限！兩者的連結是 $a_n = s_n - s_{n-1}$（對 $n\ge 2$）。</p>
+
+<h3>1.2 等比級數與望遠鏡（分項對消）級數</h3>
+<p>大多數無窮級數無法寫出部分和 $s_n$ 的封閉公式，因此我們才需要後面各種「只判斂散、不算總和」的審斂法。不過有兩大類級數例外——<strong>等比級數</strong>與<strong>望遠鏡級數</strong>，它們的部分和 $s_n$ 都能化簡成簡潔的代數式，讓我們直接算出精確總和。</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 1（等比級數收斂判別與求和公式）</span>
+  <p>設 $a\ne 0$ 與 $r$ 為實數，考慮等比級數 $\displaystyle\sum_{n=0}^\infty a r^n = a + ar + ar^2 + \cdots$：</p>
+  <ul>
+    <li>若 $|r|\lt 1$，則級數<strong>收斂</strong>，且總和為 $\displaystyle\sum_{n=0}^\infty a r^n = \frac{a}{1-r}$。</li>
+    <li>若 $|r|\ge 1$，則級數<strong>發散</strong>。</li>
+  </ul>
+  <details><summary>展開完整證明</summary><div>
+    <p>記第 $n$ 個部分和為 $s_n = \sum_{k=0}^{n-1} a r^k = a + ar + \cdots + ar^{n-1}$（共 $n$ 項）。</p>
+    <p><strong>情形 1：$r = 1$。</strong>此時 $s_n = na$。因 $a\ne 0$，當 $n\to\infty$ 時 $|s_n| = n|a|\to\infty$，故極限不存在，級數發散。</p>
+    <p><strong>情形 2：$r \ne 1$。</strong>將 $s_n$ 乘以 $r$ 得 $rs_n = ar + ar^2 + \cdots + ar^n$，兩式相減得 $(1-r)s_n = a(1-r^n)$，故</p>
+    $$s_n = \frac{a(1-r^n)}{1-r}.$$
+    <ul>
+      <li>若 $|r|\lt 1$，則 $\lim_{n\to\infty} r^n = 0$，於是 $\lim_{n\to\infty} s_n = \dfrac{a(1-0)}{1-r} = \dfrac{a}{1-r}$，級數收斂至 $\dfrac{a}{1-r}$。</li>
+      <li>若 $r = -1$，則 $r^n = (-1)^n$ 在 $1$ 與 $-1$ 之間交替振盪，$s_n$ 在 $a$ 與 $0$ 之間振盪，極限不存在，發散。</li>
+      <li>若 $|r|\gt 1$，則 $|r^n| = |r|^n \to \infty$，故 $|s_n|\to\infty$，極限不存在，發散。</li>
+    </ul>
+    <p>綜合上述，級數收斂若且唯若 $|r|\lt 1$，且收斂值為 $\dfrac{a}{1-r}$。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box thm">
+  <span class="label">📐 定理 2（級數的線性運算與去頭不改斂散性）</span>
+  <ol>
+    <li><strong>線性運算</strong>：若 $\sum_{n=1}^\infty a_n = A$ 且 $\sum_{n=1}^\infty b_n = B$ 皆收斂，對任意實數 $c$，級數 $\sum_{n=1}^\infty c a_n$ 與 $\sum_{n=1}^\infty (a_n \pm b_n)$ 皆收斂，且
+    $$\sum_{n=1}^\infty c a_n = cA,\qquad \sum_{n=1}^\infty (a_n \pm b_n) = A \pm B.$$</li>
+    <li><strong>有限項不影響斂散性</strong>：對任意正整數 $M$，$\sum_{n=1}^\infty a_n$ 收斂若且唯若尾段級數 $\sum_{n=M+1}^\infty a_n$ 收斂；若收斂，則 $\sum_{n=1}^\infty a_n = \sum_{n=1}^M a_n + \sum_{n=M+1}^\infty a_n$。</li>
+  </ol>
+  <details><summary>展開完整證明</summary><div>
+    <p><strong>(1)</strong> 設 $s_n = \sum_{k=1}^n a_k \to A$、$t_n = \sum_{k=1}^n b_k \to B$。由有限和的線性性，級數 $\sum (ca_n)$ 的部分和為 $c s_n$，級數 $\sum (a_n \pm b_n)$ 的部分和為 $s_n \pm t_n$。由數列極限的四則運算律，$\lim_{n\to\infty} (c s_n) = cA$ 且 $\lim_{n\to\infty}(s_n \pm t_n) = A \pm B$。</p>
+    <p><strong>(2)</strong> 設 $C = \sum_{k=1}^M a_k$ 為固定實數。對所有 $n\gt M$，原級數部分和 $s_n = \sum_{k=1}^n a_k$ 與尾段部分和 $u_n = \sum_{k=M+1}^n a_k$ 滿足 $s_n = C + u_n$。因此 $\{s_n\}$ 收斂若且唯若 $\{u_n\}$ 收斂，且兩者極限恰好相差 $C$。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<p>定理 2(2) 在實戰中極其好用：一個級數前面幾項（甚至前一百萬項）正負號亂跳、單調性不合條件都無所謂，只要從某個指標 $N$ 之後滿足審斂法條件，整個級數的斂散性就與尾段完全相同！</p>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 1（等比級數的線性拆解與循環小數求和）</span>
+  <p>(a) 判斷級數 $\displaystyle\sum_{n=0}^\infty \frac{3^n + (-2)^n}{5^n}$ 是否收斂；若收斂，求其和。<br>
+  (b) 用等比級數嚴格將循環小數 $0.\overline{27}$ 化為最簡分數。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong></p>
+  <p>(a) 將一般項拆為兩個等比級數之和：</p>
+  $$\frac{3^n + (-2)^n}{5^n} = \left(\frac{3}{5}\right)^n + \left(-\frac{2}{5}\right)^n.$$
+  <p>因為 $\left|\frac{3}{5}\right|\lt 1$ 且 $\left|-\frac{2}{5}\right|\lt 1$，由定理 1，兩個等比級數皆收斂，分別為</p>
+  $$\sum_{n=0}^\infty \left(\frac{3}{5}\right)^n = \frac{1}{1 - \frac{3}{5}} = \frac{5}{2},\qquad \sum_{n=0}^\infty \left(-\frac{2}{5}\right)^n = \frac{1}{1 - \left(-\frac{2}{5}\right)} = \frac{5}{7}.$$
+  <p>再由定理 2(1) 的線性運算性質，原級數收斂且總和為 $\dfrac{5}{2} + \dfrac{5}{7} = \dfrac{45}{14}$。</p>
+  <p>(b) 依十進位展開定義，</p>
+  $$0.\overline{27} = \frac{27}{100} + \frac{27}{100^2} + \frac{27}{100^3} + \cdots = \sum_{n=0}^\infty \frac{27}{100}\left(\frac{1}{100}\right)^n.$$
+  <p>這是首項 $a=\frac{27}{100}$、公比 $r=\frac{1}{100}$（滿足 $|r|\lt 1$）的等比級數，故收斂至</p>
+  $$\frac{27/100}{1 - 1/100} = \frac{27}{99} = \frac{3}{11}.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 2（望遠鏡／分項對消級數求和）</span>
+  <p>判斷下列兩級數的斂散性，若收斂則求出精確總和：</p>
+  <p>(a) $\displaystyle\sum_{n=1}^\infty \frac{1}{n(n+2)}$；　(b) $\displaystyle\sum_{n=2}^\infty \ln\!\left(1 - \frac{1}{n^2}\right)$。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong></p>
+  <p>(a) 利用部分分式分解得 $\dfrac{1}{n(n+2)} = \dfrac{1}{2}\left(\dfrac{1}{n} - \dfrac{1}{n+2}\right)$。寫出前 $n$ 項部分和 $s_n$（對 $n\ge 2$）：</p>
+  $$s_n = \frac{1}{2}\left[\left(1 - \frac{1}{3}\right) + \left(\frac{1}{2} - \frac{1}{4}\right) + \left(\frac{1}{3} - \frac{1}{5}\right) + \cdots + \left(\frac{1}{n-1} - \frac{1}{n+1}\right) + \left(\frac{1}{n} - \frac{1}{n+2}\right)\right].$$
+  <p>中間項兩兩對消，留下最前面兩項與最後面兩項：</p>
+  $$s_n = \frac{1}{2}\left(1 + \frac{1}{2} - \frac{1}{n+1} - \frac{1}{n+2}\right).$$
+  <p>取極限 $n\to\infty$，得 $\lim_{n\to\infty} s_n = \dfrac{1}{2}\left(1 + \dfrac{1}{2} - 0 - 0\right) = \dfrac{3}{4}$，故級數收斂至 $\dfrac{3}{4}$。</p>
+  <p>(b) 先因式分解對數內部：$1 - \dfrac{1}{n^2} = \dfrac{(n-1)(n+1)}{n^2}$，故</p>
+  $$\ln\!\left(1 - \frac{1}{n^2}\right) = \ln\frac{n-1}{n} + \ln\frac{n+1}{n} = \bigl(\ln(n-1) - \ln n\bigr) - \bigl(\ln n - \ln(n+1)\bigr).$$
+  <p>設 $b_n = \ln(n-1) - \ln n = \ln\frac{n-1}{n}$，則一般項即為 $b_n - b_{n+1}$。計算從 $k=2$ 加到 $k=N$ 的部分和：</p>
+  $$s_N = \sum_{k=2}^N (b_k - b_{k+1}) = b_2 - b_{N+1} = \ln\frac{1}{2} - \ln\frac{N}{N+1} = -\ln 2 + \ln\!\left(\frac{N+1}{N}\right).$$
+  <p>當 $N\to\infty$ 時，$\frac{N+1}{N}\to 1$，故 $\ln\left(\frac{N+1}{N}\right)\to \ln 1 = 0$，級數收斂且總和為 $-\ln 2$。</p>
+  </div></details>
+</div>
+
+<h3>1.3 發散檢驗法與調和級數的發散證明</h3>
+<p>如果一個無窮級數收斂，它的項一定要越來越接近 $0$ 嗎？答案是肯定的。把這句話取「逆否命題」，就得到檢查級數時永遠該放在第一步的快速過濾器。</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 3（收斂必要條件與發散檢驗法 / $n$-th Term Test）</span>
+  <ol>
+    <li>若級數 $\sum_{n=1}^\infty a_n$ 收斂，則必有 $\displaystyle\lim_{n\to\infty} a_n = 0$。</li>
+    <li><strong>發散檢驗法</strong>：若 $\displaystyle\lim_{n\to\infty} a_n \ne 0$，或 $\displaystyle\lim_{n\to\infty} a_n$ 不存在，則級數 $\sum_{n=1}^\infty a_n$ 必然<strong>發散</strong>。</li>
+  </ol>
+  <details><summary>展開完整證明</summary><div>
+    <p>設 $\sum_{n=1}^\infty a_n$ 收斂至有限實數 $S$，亦即部分和數列滿足 $\lim_{n\to\infty} s_n = S$。同時，$\{s_{n-1}\}$ 僅為指標平移一格的同一數列，故亦有 $\lim_{n\to\infty} s_{n-1} = S$。對所有 $n\ge 2$，恆有 $a_n = s_n - s_{n-1}$，兩邊取極限得</p>
+    $$\lim_{n\to\infty} a_n = \lim_{n\to\infty} s_n - \lim_{n\to\infty} s_{n-1} = S - S = 0.$$
+    <p>第二條即為第一條的邏輯逆否命題（若 $P\Rightarrow Q$，則 $\neg Q \Rightarrow \neg P$），故得證。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 邏輯警示：$\lim_{n\to\infty} a_n = 0$ 絕不能推得級數收斂！</span>
+  <p>定理 3 是「單行道」：它只能用來判定<strong>發散</strong>，永遠不能用來判定<strong>收斂</strong>。當算完 $\lim_{n\to\infty} a_n = 0$ 時，唯一的結論是「發散檢驗法無法判定，必須換用其他審斂法」。下面的調和級數就是這個逆命題不成立的反例。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 3（發散檢驗法的直接應用與判別邊界）</span>
+  <p>判斷下列級數是否可用發散檢驗法直接判定發散：</p>
+  <p>(a) $\displaystyle\sum_{n=1}^\infty \frac{n^2}{2n^2 + 3n + 1}$；　(b) $\displaystyle\sum_{n=1}^\infty \cos\!\left(\frac{1}{n}\right)$；　(c) $\displaystyle\sum_{n=1}^\infty \frac{1}{n}$。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong></p>
+  <p>(a) 計算一般項極限：$\displaystyle\lim_{n\to\infty} \frac{n^2}{2n^2 + 3n + 1} = \lim_{n\to\infty} \frac{1}{2 + \frac{3}{n} + \frac{1}{n^2}} = \frac{1}{2} \ne 0$。由發散檢驗法，級數<strong>發散</strong>。</p>
+  <p>(b) 因為 $\frac{1}{n}\to 0$ 且 $\cos x$ 在 $x=0$ 連續，$\displaystyle\lim_{n\to\infty} \cos\!\left(\frac{1}{n}\right) = \cos 0 = 1 \ne 0$。由發散檢驗法，級數<strong>發散</strong>。</p>
+  <p>(c) 雖然 $\displaystyle\lim_{n\to\infty} \frac{1}{n} = 0$，發散檢驗法無法判定；我們將在例題 4 嚴格證明它實際上是<strong>發散</strong>的。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 4（調和級數 $\sum_{n=1}^\infty \frac{1}{n}$ 發散之 Oresme 分組證明）</span>
+  <p>證明<strong>調和級數</strong>（harmonic series）$\displaystyle\sum_{n=1}^\infty \frac{1}{n} = 1 + \frac{1}{2} + \frac{1}{3} + \frac{1}{4} + \cdots$ 發散至 $+\infty$。</p>
+  <details><summary>看完整證明</summary><div>
+  <p><strong>證明：</strong>考慮部分和數列 $\{s_n\}$ 的子數列 $\{s_{2^k}\}_{k=0}^\infty$，將各項按 $2$ 的冪次分組，並把每組的每一項都縮小為該組的最後一項（最小值）：</p>
+  $$\begin{aligned}
+  s_1 &= 1,\\
+  s_2 &= 1 + \frac{1}{2},\\
+  s_4 &= 1 + \frac{1}{2} + \left(\frac{1}{3} + \frac{1}{4}\right) \gt 1 + \frac{1}{2} + \left(\frac{1}{4} + \frac{1}{4}\right) = 1 + \frac{2}{2},\\
+  s_8 &= s_4 + \left(\frac{1}{5} + \frac{1}{6} + \frac{1}{7} + \frac{1}{8}\right) \gt 1 + \frac{2}{2} + 4\cdot\frac{1}{8} = 1 + \frac{3}{2}.
+  \end{aligned}$$
+  <p>一般地，對任意正整數 $k$，從 $2^{k-1}+1$ 到 $2^k$ 共有 $2^{k-1}$ 項，且每一項皆不小於 $\frac{1}{2^k}$，故</p>
+  $$s_{2^k} - s_{2^{k-1}} = \sum_{j=2^{k-1}+1}^{2^k} \frac{1}{j} \ge 2^{k-1}\cdot\frac{1}{2^k} = \frac{1}{2}.$$
+  <p>將上式對 $m=1,2,\dots,k$ 累加（以數學歸納法亦同），得 $s_{2^k} \ge 1 + \dfrac{k}{2}$。當 $k\to\infty$ 時，$1 + \dfrac{k}{2} \to +\infty$，故 $\{s_{2^k}\}$ 無上界；因 $\{s_n\}$ 單調遞增，整個部分和數列 $\lim_{n\to\infty} s_n = +\infty$，調和級數<strong>發散</strong>。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<figure>
+<svg viewBox="0 0 580 260" style="max-width:580px;width:100%;height:auto;" role="img" aria-label="調和級數 Oresme 分組下界幾何圖">
+  <rect x="0" y="0" width="580" height="260" fill="#ffffff" rx="8"/>
+  <text x="290" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">調和級數 Oresme 分組：每組面積皆 ≥ 1/2，累加無上界</text>
+  <line x1="60" y1="200" x2="545" y2="200" stroke="#334155" stroke-width="1.5"/>
+  <line x1="60" y1="200" x2="60" y2="42" stroke="#334155" stroke-width="1.5"/>
+  <line x1="55" y1="55.0" x2="60" y2="55.0" stroke="#334155" stroke-width="1.2"/>
+  <text x="51" y="59.0" text-anchor="end" font-size="11" fill="#475569">1</text>
+  <line x1="55" y1="127.5" x2="60" y2="127.5" stroke="#334155" stroke-width="1.2"/>
+  <text x="51" y="131.5" text-anchor="end" font-size="11" fill="#475569">1/2</text>
+  <line x1="55" y1="163.8" x2="60" y2="163.8" stroke="#334155" stroke-width="1.2"/>
+  <text x="51" y="167.8" text-anchor="end" font-size="11" fill="#475569">1/4</text>
+  <line x1="55" y1="181.9" x2="60" y2="181.9" stroke="#334155" stroke-width="1.2"/>
+  <text x="51" y="185.9" text-anchor="end" font-size="11" fill="#475569">1/8</text>
+  <rect x="60.0" y="55.0" width="52.0" height="145.0" fill="#dbeafe" stroke="#2f5d8a" stroke-width="1.4"/>
+  <text x="86.0" y="50.0" text-anchor="middle" font-size="11" font-weight="600" fill="#2f5d8a">1/1</text>
+  <text x="86.0" y="216.0" text-anchor="middle" font-size="11" fill="#334155">k=1</text>
+  <rect x="116.0" y="127.5" width="52.0" height="72.5" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="142.0" y="122.5" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">1/2</text>
+  <text x="142.0" y="216.0" text-anchor="middle" font-size="11" fill="#334155">k=2</text>
+  <rect x="172.0" y="151.7" width="52.0" height="48.3" fill="#ffedd5" stroke="#c2410c" stroke-width="1.4"/>
+  <text x="198.0" y="146.7" text-anchor="middle" font-size="11" font-weight="600" fill="#c2410c">1/3</text>
+  <text x="198.0" y="216.0" text-anchor="middle" font-size="11" fill="#334155">k=3</text>
+  <rect x="228.0" y="163.8" width="52.0" height="36.2" fill="#ffedd5" stroke="#c2410c" stroke-width="1.4"/>
+  <text x="254.0" y="158.8" text-anchor="middle" font-size="11" font-weight="600" fill="#c2410c">1/4</text>
+  <text x="254.0" y="216.0" text-anchor="middle" font-size="11" fill="#334155">k=4</text>
+  <rect x="284.0" y="171.0" width="52.0" height="29.0" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.4"/>
+  <text x="310.0" y="166.0" text-anchor="middle" font-size="11" font-weight="600" fill="#7e22ce">1/5</text>
+  <text x="310.0" y="216.0" text-anchor="middle" font-size="11" fill="#334155">k=5</text>
+  <rect x="340.0" y="175.8" width="52.0" height="24.2" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.4"/>
+  <text x="366.0" y="170.8" text-anchor="middle" font-size="11" font-weight="600" fill="#7e22ce">1/6</text>
+  <text x="366.0" y="216.0" text-anchor="middle" font-size="11" fill="#334155">k=6</text>
+  <rect x="396.0" y="179.3" width="52.0" height="20.7" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.4"/>
+  <text x="422.0" y="174.3" text-anchor="middle" font-size="11" font-weight="600" fill="#7e22ce">1/7</text>
+  <text x="422.0" y="216.0" text-anchor="middle" font-size="11" fill="#334155">k=7</text>
+  <rect x="452.0" y="181.9" width="52.0" height="18.1" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.4"/>
+  <text x="478.0" y="176.9" text-anchor="middle" font-size="11" font-weight="600" fill="#7e22ce">1/8</text>
+  <text x="478.0" y="216.0" text-anchor="middle" font-size="11" fill="#334155">k=8</text>
+  <line x1="172.0" y1="163.8" x2="280.0" y2="163.8" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="284.0" y1="181.9" x2="504.0" y2="181.9" stroke="#7e22ce" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <path d="M 62.0 226 L 62.0 232 L 110.0 232 L 110.0 226" fill="none" stroke="#2f5d8a" stroke-width="1.5"/>
+  <text x="86.0" y="247" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2f5d8a">1</text>
+  <path d="M 118.0 226 L 118.0 232 L 166.0 232 L 166.0 226" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="142.0" y="247" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">1/2</text>
+  <path d="M 174.0 226 L 174.0 232 L 278.0 232 L 278.0 226" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+  <text x="226.0" y="247" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c2410c">&gt; 2×(1/4) = 1/2</text>
+  <path d="M 286.0 226 L 286.0 232 L 502.0 232 L 502.0 226" fill="none" stroke="#7e22ce" stroke-width="1.5"/>
+  <text x="394.0" y="247" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7e22ce">&gt; 4×(1/8) = 1/2</text>
+</svg>
+<figcaption>圖 1：調和級數的 Oresme 分組下界。每組項數依 $1, 2, 4, 8, \dots$ 翻倍，每組總和皆至少為 $\frac{1}{2}$，因此部分和必然突破任何給定上界。</figcaption>
+</figure>
+
+<div class="box why">
+  <span class="label">🔍 深度直覺：調和級數發散得有多慢？</span>
+  <p>既然調和級數發散至 $+\infty$，為什麼用計算機實際累加時，它看起來卻像快要停下來了？直接計算前幾組部分和 $H_N = \sum_{k=1}^N \frac{1}{k}$ 就能體會它的驚人緩慢：</p>
+  <ul>
+    <li>前 $10$ 項：$H_{10} \approx 2.9290$；</li>
+    <li>前 $100$ 項：$H_{100} \approx 5.1874$；</li>
+    <li>前 $1000$ 項：$H_{1000} \approx 7.4855$；</li>
+    <li>前 $1{,}000{,}000$ 項：$H_{10^6} \approx 14.3927$。</li>
+  </ul>
+  <p>加了整整一百萬項，總和還不到 $15$！從下一節的積分審斂法矩形不等式可看出，$H_N$ 的成長速度緊貼著自然對數 $\ln N$（兩者差值收斂至 Euler–Mascheroni 常數 $\gamma \approx 0.5772$）。這也提醒我們：<strong>數值計算永遠不能取代嚴格的收斂證明</strong>——單憑電腦算出一百萬項「似乎長不大」，很可能把真正的發散級數誤判成收斂！</p>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、正項級數單調有界準則與積分審斂法</h2>
+
+<h3>2.1 正項級數的單調有界準則</h3>
+<p>若級數的每一項都滿足 $a_n \ge 0$（稱為<strong>正項級數</strong>或非負項級數），其部分和數列就不會上下振盪，而只會一路往上爬：$s_1 \le s_2 \le s_3 \le \cdots$。結合<a href="lesson_1_實數完備性與極限嚴格理論.html">第 1 課</a>的單調有界收斂定理，我們立刻得到所有正項審斂法的共同理論地基。</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 4（正項級數單調有界準則）</span>
+  <p>設對所有 $n\ge 1$ 皆有 $a_n \ge 0$。則級數 $\displaystyle\sum_{n=1}^\infty a_n$ 收斂，若且唯若其部分和數列 $\{s_n\}$ 有上界（即存在實數 $M$ 使對所有 $n$ 皆有 $s_n \le M$）。若無上界，則級數發散至 $+\infty$。</p>
+  <details><summary>展開完整證明</summary><div>
+    <p>因為 $a_n \ge 0$，對所有 $n\ge 1$ 有 $s_{n+1} - s_n = a_{n+1} \ge 0$，故 $\{s_n\}$ 為單調遞增數列。</p>
+    <ul>
+      <li><strong>充分性</strong>：若 $\{s_n\}$ 有上界，由實數完備性推得的單調有界收斂定理，$\{s_n\}$ 必收斂至 $\sup\{s_n : n\ge 1\} \lt \infty$，因此級數收斂。</li>
+      <li><strong>必要性</strong>：若級數收斂，則 $\{s_n\}$ 為收斂數列，必有界（從而有上界）。若 $\{s_n\}$ 無上界，則對任意 $K\gt 0$ 存在 $N$ 使 $s_N \gt K$，由單調遞增性對所有 $n\ge N$ 皆有 $s_n \ge s_N \gt K$，故 $\lim_{n\to\infty} s_n = +\infty$。$\blacksquare$</li>
+    </ul>
+  </div></details>
+</div>
+
+<h3>2.2 積分審斂法與餘項估計界</h3>
+<p>正項級數的求和是「離散矩形面積相加」，而瑕積分是「連續曲線下面積」。只要對應的函數在 $[1,\infty)$ 上連續、正值且單調遞減，我們就能用單位寬度的內接與外切矩形把級數和瑕積分牢牢綁在一起，讓它們同生共死！</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 5（積分審斂法 / Integral Test 與餘項估計界）</span>
+  <p>設函數 $f$ 在 $[1,\infty)$ 上<strong>連續</strong>、<strong>正值</strong>（$f(x)\gt 0$）且<strong>單調遞減</strong>，令 $a_n = f(n)$。則：</p>
+  <ol>
+    <li><strong>同斂散性</strong>：無窮級數 $\displaystyle\sum_{n=1}^\infty a_n$ 與瑕積分 $\displaystyle\int_1^\infty f(x)\,dx$ 同時收斂或同時發散。（若 $f$ 僅在 $[N,\infty)$ 上滿足條件，結論對 $\sum_{n=N}^\infty a_n$ 與 $\int_N^\infty f(x)\,dx$ 同樣成立。）</li>
+    <li><strong>餘項估計界</strong>：若兩者收斂至 $S = \sum_{n=1}^\infty a_n$，則第 $n$ 項後的餘項 $R_n = S - s_n = \sum_{k=n+1}^\infty a_k$ 滿足雙邊不等式
+    $$\int_{n+1}^\infty f(x)\,dx \;\le\; R_n \;\le\; \int_n^\infty f(x)\,dx,$$
+    從而總和 $S$ 被夾在
+    $$s_n + \int_{n+1}^\infty f(x)\,dx \;\le\; S \;\le\; s_n + \int_n^\infty f(x)\,dx.$$</li>
+  </ol>
+  <details><summary>展開完整證明</summary><div>
+    <p><strong>(1) 同斂散性：</strong>在每個單位區間 $[k, k+1]$（$k\ge 1$）上，因 $f$ 單調遞減，對任意 $x\in[k, k+1]$ 皆有</p>
+    $$f(k+1) \le f(x) \le f(k).$$
+    <p>在 $[k, k+1]$ 上對 $x$ 積分（區間長度為 $1$），得</p>
+    $$a_{k+1} = f(k+1) \le \int_k^{k+1} f(x)\,dx \le f(k) = a_k.$$
+    <p>將此不等式從 $k=1$ 累加至 $k=n-1$，得右端點矩形和上界：</p>
+    $$s_n - a_1 = \sum_{k=2}^n a_k \le \int_1^n f(x)\,dx \implies s_n \le a_1 + \int_1^n f(x)\,dx.$$
+    <p>另一方面，從 $k=1$ 累加至 $k=n$，得左端點矩形和下界：</p>
+    $$\int_1^{n+1} f(x)\,dx \le \sum_{k=1}^n a_k = s_n.$$
+    <ul>
+      <li>若 $\int_1^\infty f(x)\,dx = I \lt \infty$，因 $f\gt 0$ 有 $\int_1^n f(x)\,dx \le I$，故 $s_n \le a_1 + I$ 對所有 $n$ 成立。由定理 4，級數收斂。</li>
+      <li>若 $\int_1^\infty f(x)\,dx = +\infty$，因 $f\gt 0$ 使 $F(t)=\int_1^t f(x)\,dx$ 單調遞增且 $\lim_{t\to\infty} F(t) = +\infty$，取 $t=n+1$ 得 $s_n \ge \int_1^{n+1} f(x)\,dx \to +\infty$，故級數發散。</li>
+    </ul>
+    <p><strong>(2) 餘項估計界：</strong>對任意整數 $m\gt n$，將 $a_{k+1} \le \int_k^{k+1} f(x)\,dx \le a_k$ 從 $k=n$ 加到 $m-1$，並從 $k=n+1$ 加到 $m$，分別得到</p>
+    $$\sum_{k=n+1}^m a_k \le \int_n^m f(x)\,dx \quad\text{與}\quad \int_{n+1}^{m+1} f(x)\,dx \le \sum_{k=n+1}^m a_k.$$
+    <p>合併並令 $m\to\infty$，因級數與瑕積分皆收斂，由極限保序性即得 $\int_{n+1}^\infty f(x)\,dx \le R_n \le \int_n^\infty f(x)\,dx$。加上 $s_n$ 即得 $S$ 的雙邊夾擠界。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<figure>
+<svg viewBox="0 0 580 260" style="max-width:580px;width:100%;height:auto;" role="img" aria-label="積分審斂法的上界與下界矩形比較圖">
+  <rect x="0" y="0" width="580" height="260" fill="#ffffff" rx="8"/>
+  <text x="147" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2933">收斂上界：f(2)+⋯+f(n) ≤ ∫₁ⁿ f(x) dx</text>
+  <rect x="42.0" y="122.0" width="50.0" height="90.0" fill="#dbeafe" stroke="#2f5d8a" stroke-width="1.3"/>
+  <text x="67.0" y="138.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2f5d8a">f(2)</text>
+  <rect x="92.0" y="145.7" width="50.0" height="66.3" fill="#dbeafe" stroke="#2f5d8a" stroke-width="1.3"/>
+  <text x="117.0" y="161.7" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2f5d8a">f(3)</text>
+  <rect x="142.0" y="159.5" width="50.0" height="52.5" fill="#dbeafe" stroke="#2f5d8a" stroke-width="1.3"/>
+  <text x="167.0" y="175.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2f5d8a">f(4)</text>
+  <rect x="192.0" y="168.6" width="50.0" height="43.4" fill="#dbeafe" stroke="#2f5d8a" stroke-width="1.3"/>
+  <text x="217.0" y="184.6" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2f5d8a">f(5)</text>
+  <polyline points="42.0,72.0 47.0,79.4 52.0,86.0 57.0,92.0 62.0,97.5 67.0,102.4 72.0,107.0 77.0,111.2 82.0,115.1 87.0,118.7 92.0,122.0 97.0,125.1 102.0,128.0 107.0,130.7 112.0,133.2 117.0,135.6 122.0,137.9 127.0,140.0 132.0,142.0 137.0,143.9 142.0,145.7 147.0,147.4 152.0,149.0 157.0,150.5 162.0,152.0 167.0,153.4 172.0,154.7 177.0,156.0 182.0,157.2 187.0,158.4 192.0,159.5 197.0,160.6 202.0,161.6 207.0,162.6 212.0,163.5 217.0,164.5 222.0,165.3 227.0,166.2 232.0,167.0 237.0,167.8 242.0,168.6" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+  <text x="206" y="149.6" font-size="11.5" font-weight="700" fill="#0f172a">y = f(x)</text>
+  <line x1="32" y1="212" x2="260" y2="212" stroke="#334155" stroke-width="1.5"/>
+  <line x1="42" y1="218" x2="42" y2="48" stroke="#334155" stroke-width="1.5"/>
+  <line x1="42" y1="212" x2="42" y2="217" stroke="#334155" stroke-width="1.2"/>
+  <text x="42" y="231" text-anchor="middle" font-size="11" fill="#334155">1</text>
+  <line x1="92" y1="212" x2="92" y2="217" stroke="#334155" stroke-width="1.2"/>
+  <text x="92" y="231" text-anchor="middle" font-size="11" fill="#334155">2</text>
+  <line x1="142" y1="212" x2="142" y2="217" stroke="#334155" stroke-width="1.2"/>
+  <text x="142" y="231" text-anchor="middle" font-size="11" fill="#334155">3</text>
+  <line x1="192" y1="212" x2="192" y2="217" stroke="#334155" stroke-width="1.2"/>
+  <text x="192" y="231" text-anchor="middle" font-size="11" fill="#334155">4</text>
+  <line x1="242" y1="212" x2="242" y2="217" stroke="#334155" stroke-width="1.2"/>
+  <text x="242" y="231" text-anchor="middle" font-size="11" fill="#334155">5</text>
+  <text x="147" y="248" text-anchor="middle" font-size="11" fill="#475569">右端點內接矩形全在曲線下方</text>
+  <text x="427" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2933">發散下界：∫₁ⁿ⁺¹ f(x) dx ≤ f(1)+⋯+f(n)</text>
+  <rect x="322.0" y="72.0" width="50.0" height="140.0" fill="#fce7f3" stroke="#be185d" stroke-width="1.3"/>
+  <text x="347.0" y="88.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#be185d">f(1)</text>
+  <rect x="372.0" y="122.0" width="50.0" height="90.0" fill="#fce7f3" stroke="#be185d" stroke-width="1.3"/>
+  <text x="397.0" y="138.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#be185d">f(2)</text>
+  <rect x="422.0" y="145.7" width="50.0" height="66.3" fill="#fce7f3" stroke="#be185d" stroke-width="1.3"/>
+  <text x="447.0" y="161.7" text-anchor="middle" font-size="10.5" font-weight="600" fill="#be185d">f(3)</text>
+  <rect x="472.0" y="159.5" width="50.0" height="52.5" fill="#fce7f3" stroke="#be185d" stroke-width="1.3"/>
+  <text x="497.0" y="175.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#be185d">f(4)</text>
+  <polyline points="322.0,72.0 327.0,79.4 332.0,86.0 337.0,92.0 342.0,97.5 347.0,102.4 352.0,107.0 357.0,111.2 362.0,115.1 367.0,118.7 372.0,122.0 377.0,125.1 382.0,128.0 387.0,130.7 392.0,133.2 397.0,135.6 402.0,137.9 407.0,140.0 412.0,142.0 417.0,143.9 422.0,145.7 427.0,147.4 432.0,149.0 437.0,150.5 442.0,152.0 447.0,153.4 452.0,154.7 457.0,156.0 462.0,157.2 467.0,158.4 472.0,159.5 477.0,160.6 482.0,161.6 487.0,162.6 492.0,163.5 497.0,164.5 502.0,165.3 507.0,166.2 512.0,167.0 517.0,167.8 522.0,168.6" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+  <text x="486" y="149.6" font-size="11.5" font-weight="700" fill="#0f172a">y = f(x)</text>
+  <line x1="312" y1="212" x2="540" y2="212" stroke="#334155" stroke-width="1.5"/>
+  <line x1="322" y1="218" x2="322" y2="48" stroke="#334155" stroke-width="1.5"/>
+  <line x1="322" y1="212" x2="322" y2="217" stroke="#334155" stroke-width="1.2"/>
+  <text x="322" y="231" text-anchor="middle" font-size="11" fill="#334155">1</text>
+  <line x1="372" y1="212" x2="372" y2="217" stroke="#334155" stroke-width="1.2"/>
+  <text x="372" y="231" text-anchor="middle" font-size="11" fill="#334155">2</text>
+  <line x1="422" y1="212" x2="422" y2="217" stroke="#334155" stroke-width="1.2"/>
+  <text x="422" y="231" text-anchor="middle" font-size="11" fill="#334155">3</text>
+  <line x1="472" y1="212" x2="472" y2="217" stroke="#334155" stroke-width="1.2"/>
+  <text x="472" y="231" text-anchor="middle" font-size="11" fill="#334155">4</text>
+  <line x1="522" y1="212" x2="522" y2="217" stroke="#334155" stroke-width="1.2"/>
+  <text x="522" y="231" text-anchor="middle" font-size="11" fill="#334155">5</text>
+  <text x="427" y="248" text-anchor="middle" font-size="11" fill="#475569">左端點外切矩形覆蓋曲線上方</text>
+</svg>
+<figcaption>圖 2：積分審斂法的雙向矩形夾擠。左圖的內接矩形證明瑕積分收斂時部分和必有上界；右圖的外切矩形證明瑕積分發散時部分和必無上界。</figcaption>
+</figure>
+
+<div class="box warn">
+  <span class="label">⚠️ 注意：級數總和通常「不等於」對應的瑕積分！</span>
+  <p>積分審斂法保證的是「同收斂或同發散」，而不是數值相等！例如 $\int_1^\infty \frac{1}{x^2}\,dx = 1$，但級數 $\sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6} \approx 1.6449$（此精確值稱為 Basel 問題，將在後續傅立葉分析單元或複變分析中推導）。從圖 2 可以一眼看出，積分與級數之間差了無數個小曲邊三角形的面積。</p>
+</div>
+
+<h3>2.3 $p$-級數與對數型級數</h3>
+<p>將積分審斂法套用到最基本的冪次函數 $f(x) = \frac{1}{x^p}$，就得到後續比較審斂法最重要的「標準量尺」——$p$-級數。</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 6（$p$-級數判別法）</span>
+  <p>對實數 $p$，<strong>$p$-級數</strong> $\displaystyle\sum_{n=1}^\infty \frac{1}{n^p}$ 在 <strong>$p\gt 1$ 時收斂</strong>，在 <strong>$p\le 1$ 時發散</strong>。</p>
+  <details><summary>展開完整證明</summary><div>
+    <ul>
+      <li><strong>若 $p\le 0$</strong>：則 $\frac{1}{n^p} = n^{-p} \ge 1$，故 $\frac{1}{n^p}$ 不趨近於 $0$（$p=0$ 時極限為 $1\ne 0$，$p\lt 0$ 時趨近於 $+\infty$），由發散檢驗法（定理 3）直接發散。</li>
+      <li><strong>若 $p\gt 0$</strong>：函數 $f(x) = x^{-p}$ 在 $[1,\infty)$ 上連續、正值，且 $f'(x) = -p x^{-p-1} \lt 0$，故嚴格遞減，完全符合積分審斂法（定理 5）條件。計算對應瑕積分（亦見<a href="lesson_5_瑕積分、Gamma函數與積分之幾何物理應用.html">本冊第 5 課</a>）：
+      $$\int_1^\infty \frac{1}{x^p}\,dx = \lim_{t\to\infty}\int_1^t x^{-p}\,dx = \begin{cases} \lim_{t\to\infty} \ln t = +\infty, & p = 1,\\ \lim_{t\to\infty} \dfrac{t^{1-p}-1}{1-p} = \dfrac{1}{p-1}, & p\gt 1,\\ \lim_{t\to\infty} \dfrac{t^{1-p}-1}{1-p} = +\infty, & 0\lt p\lt 1. \end{cases}$$
+      由定理 5，級數在 $p\gt 1$ 時收斂，在 $0\lt p\le 1$ 時發散。綜合所有情形得證。$\blacksquare$</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 5（對數型級數 $\sum_{n=2}^\infty \frac{1}{n(\ln n)^p}$ 的收斂分類）</span>
+  <p>討論實數 $p$ 取不同值時，級數 $\displaystyle\sum_{n=2}^\infty \frac{1}{n(\ln n)^p}$ 的斂散性。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong></p>
+  <p><strong>情形 1：$p \le 0$。</strong>對所有 $n\ge 3$，因 $\ln n \gt 1$ 且 $-p\ge 0$，有 $(\ln n)^{-p} \ge 1$，故 $\dfrac{1}{n(\ln n)^p} \ge \dfrac{1}{n}$。因為調和級數 $\sum \frac{1}{n}$ 發散至 $+\infty$，部分和無上界，所以原級數發散。（亦可在第三節以直接比較審斂法敘述。）</p>
+  <p><strong>情形 2：$p \gt 0$。</strong>令 $f(x) = \dfrac{1}{x(\ln x)^p}$。在 $[2,\infty)$ 上，$x\gt 0$ 且 $\ln x \ge \ln 2 \gt 0$，故 $f$ 連續且正值；又分母 $x(\ln x)^p$ 為兩個正值嚴格遞增函數之積，故 $f(x)$ 在 $[2,\infty)$ 上嚴格遞減。套用積分審斂法，令 $u = \ln x$（$du = \frac{dx}{x}$，換界 $x=2\to u=\ln 2$、$x=t\to u=\ln t$）：</p>
+  $$\int_2^t \frac{dx}{x(\ln x)^p} = \int_{\ln 2}^{\ln t} u^{-p}\,du = \begin{cases} \ln(\ln t) - \ln(\ln 2), & p = 1,\\ \dfrac{(\ln t)^{1-p} - (\ln 2)^{1-p}}{1-p}, & p \ne 1. \end{cases}$$
+  <p>當 $t\to\infty$ 時，$\ln t \to +\infty$：若 $p\gt 1$，則 $(\ln t)^{1-p}\to 0$，積分收斂至 $\dfrac{(\ln 2)^{1-p}}{p-1}$；若 $0\lt p\le 1$，積分發散至 $+\infty$。由定理 5，原級數在 <strong>$p\gt 1$ 時收斂，在 $p\le 1$ 時發散</strong>。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 6（積分審斂法的代換實戰）</span>
+  <p>用積分審斂法判斷下列兩級數之斂散性：</p>
+  <p>(a) $\displaystyle\sum_{n=1}^\infty n e^{-n^2}$；　(b) $\displaystyle\sum_{n=1}^\infty \frac{\arctan n}{1+n^2}$。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong></p>
+  <p>(a) 設 $f(x) = x e^{-x^2}$，在 $[1,\infty)$ 上連續且正值。微分檢驗單調性：</p>
+  $$f'(x) = (1 - 2x^2)e^{-x^2} \lt 0 \quad (\text{對所有 } x\ge 1),$$
+  <p>故 $f$ 在 $[1,\infty)$ 上嚴格遞減。計算瑕積分（令 $u = x^2$，$du = 2x\,dx$）：</p>
+  $$\int_1^\infty x e^{-x^2}\,dx = \lim_{t\to\infty} \left[-\frac{1}{2}e^{-x^2}\right]_1^t = \frac{1}{2e} \lt \infty.$$
+  <p>由積分審斂法，級數 $\sum_{n=1}^\infty n e^{-n^2}$ <strong>收斂</strong>。</p>
+  <p>(b) 設 $g(x) = \dfrac{\arctan x}{1+x^2}$，在 $[1,\infty)$ 上連續且正值。微分得</p>
+  $$g'(x) = \frac{1 - 2x\arctan x}{(1+x^2)^2}.$$
+  <p>對所有 $x\ge 1$，$\arctan x \ge \frac{\pi}{4} \gt \frac{1}{2}$，故 $2x\arctan x \ge 2\cdot 1\cdot \frac{\pi}{4} = \frac{\pi}{2} \gt 1$，從而 $g'(x)\lt 0$，$g$ 在 $[1,\infty)$ 上嚴格遞減。令 $u = \arctan x$（$du = \frac{dx}{1+x^2}$）：</p>
+  $$\int_1^\infty \frac{\arctan x}{1+x^2}\,dx = \lim_{t\to\infty}\left[\frac{(\arctan x)^2}{2}\right]_1^t = \frac{1}{2}\left(\frac{\pi^2}{4} - \frac{\pi^2}{16}\right) = \frac{3\pi^2}{32} \lt \infty.$$
+  <p>由積分審斂法，級數 $\sum_{n=1}^\infty \dfrac{\arctan n}{1+n^2}$ <strong>收斂</strong>。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 7（積分餘項估計界與 $\zeta(3)$ 之精準夾擠）</span>
+  <p>考慮收斂的 $p$-級數 $S = \displaystyle\sum_{n=1}^\infty \frac{1}{n^3}$（其精確值為 Apéry 常數 $\zeta(3)$）。</p>
+  <p>(a) 利用積分餘項估計界，找出一個正整數 $n$，<strong>能保證</strong>以部分和 $s_n$ 逼近 $S$ 的誤差 $R_n \le 10^{-3}$。<br>
+  (b) 已知 $s_{10} = \sum_{k=1}^{10} \frac{1}{k^3} \approx 1.197532$，利用雙邊夾擠界估計 $S$ 的範圍。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong></p>
+  <p>(a) $f(x)=x^{-3}$ 在 $[1,\infty)$ 上連續、正值且嚴格遞減。由定理 5(2)，餘項滿足</p>
+  $$R_n \le \int_n^\infty \frac{1}{x^3}\,dx = \left[-\frac{1}{2x^2}\right]_n^\infty = \frac{1}{2n^2}.$$
+  <p>要求上界 $\dfrac{1}{2n^2} \le 10^{-3}$，即 $n^2 \ge 500$，得 $n \ge \sqrt{500} \approx 22.36$。因此取 <strong>$n = 23$</strong> <strong>能保證</strong>誤差不超過 $10^{-3}$。（注意：積分上界只給出充分條件，實際上可能用稍小的 $n$ 誤差就已小於 $10^{-3}$，故此數值僅代表充分項數，不代表達到該精度的最小項數。）</p>
+  <p>(b) 代入定理 5(2) 的雙邊估計式，取 $n=10$：</p>
+  $$s_{10} + \frac{1}{2(11)^2} \le S \le s_{10} + \frac{1}{2(10)^2}.$$
+  <p>計算 $\frac{1}{242} \approx 0.004132$ 與 $\frac{1}{200} = 0.005$，加上 $s_{10} \approx 1.197532$，得</p>
+  $$1.201664 \le S \le 1.202532.$$
+  <p>只算前 $10$ 項再補上積分尾段，誤差寬度就縮到不足 $0.0009$！（實際值 $\zeta(3)\approx 1.202057$ 正落在區間中央。）</p>
+  </div></details>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、直接比較與極限比較審斂法</h2>
+
+<h3>3.1 直接比較審斂法（Direct Comparison Test）</h3>
+<p>許多正項級數（例如 $\sum \frac{1}{n^2 + 3n + 5}$ 或 $\sum \frac{1}{2^n + n}$）很難直接對對應函數求反導函數，但只要把它和我們已經瞭若指掌的 $p$-級數或等比級數比大小，就能瞬間定案。</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 7（直接比較審斂法 / Direct Comparison Test）</span>
+  <p>設對所有 $n\ge N$ 皆有 $0 \le a_n \le b_n$，則：</p>
+  <ol>
+    <li>若較大級數 $\displaystyle\sum_{n=1}^\infty b_n$ <strong>收斂</strong>，則較小級數 $\displaystyle\sum_{n=1}^\infty a_n$ 亦<strong>收斂</strong>（大收斂推小收斂）。</li>
+    <li>若較小級數 $\displaystyle\sum_{n=1}^\infty a_n$ <strong>發散</strong>，則較大級數 $\displaystyle\sum_{n=1}^\infty b_n$ 亦<strong>發散</strong>（小發散推大發散）。</li>
+  </ol>
+  <details><summary>展開完整證明</summary><div>
+    <p>由定理 2(2)，有限前段不影響斂散性，不失一般性設 $0\le a_n \le b_n$ 對所有 $n\ge 1$ 成立。記 $s_n = \sum_{k=1}^n a_k$ 與 $t_n = \sum_{k=1}^n b_k$，則對所有 $n$ 皆有 $0 \le s_n \le t_n$。</p>
+    <ul>
+      <li><strong>(1)</strong> 若 $\sum b_n$ 收斂至 $T$，因 $b_n\ge 0$ 故 $t_n \le T$，於是 $s_n \le t_n \le T$。因 $a_n\ge 0$，由正項級數單調有界準則（定理 4），$\sum a_n$ 收斂。</li>
+      <li><strong>(2)</strong> 此為 (1) 的逆否命題（若 $\sum b_n$ 收斂必推得 $\sum a_n$ 收斂，矛盾；故 $\sum b_n$ 必發散）。$\blacksquare$</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 8（直接比較審斂法之不等式放縮）</span>
+  <p>利用直接比較審斂法判斷下列兩級數的斂散性：</p>
+  <p>(a) $\displaystyle\sum_{n=1}^\infty \frac{1}{n^2 + 3n + 5}$；　(b) $\displaystyle\sum_{n=2}^\infty \frac{1}{\sqrt{n} - 1}$。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong></p>
+  <p>(a) 對所有 $n\ge 1$，分母 $n^2 + 3n + 5 \gt n^2 \gt 0$，取倒數得</p>
+  $$0 \lt \frac{1}{n^2 + 3n + 5} \lt \frac{1}{n^2}.$$
+  <p>因為 $\sum_{n=1}^\infty \frac{1}{n^2}$ 是 $p=2\gt 1$ 的收斂 $p$-級數，由直接比較審斂法（大收斂推小收斂），原級數<strong>收斂</strong>。</p>
+  <p>(b) 對所有 $n\ge 2$，分母 $0 \lt \sqrt{n} - 1 \lt \sqrt{n}$，取倒數得</p>
+  $$\frac{1}{\sqrt{n} - 1} \gt \frac{1}{\sqrt{n}} = \frac{1}{n^{1/2}} \gt 0.$$
+  <p>因為 $\sum_{n=2}^\infty \frac{1}{n^{1/2}}$ 是 $p=\frac{1}{2}\le 1$ 的發散 $p$-級數，由直接比較審斂法（小發散推大發散），原級數<strong>發散</strong>。</p>
+  </div></details>
+</div>
+
+<h3>3.2 極限比較審斂法（Limit Comparison Test）與邊界情形</h3>
+<p>如果把例題 8(a) 改成 $\sum_{n=2}^\infty \frac{1}{n^2 - n - 1}$，直覺告訴我們分母主導項仍是 $n^2$，應該收斂；但此時 $\frac{1}{n^2-n-1} \gt \frac{1}{n^2}$，不等號方向剛好跟「大收斂推小收斂」相反！為了省去繁瑣的常數倍放縮，我們引進更流暢的<strong>極限比較審斂法</strong>。</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 8（極限比較審斂法 / Limit Comparison Test，含 $L=0$ 與 $L=\infty$ 邊界情形）</span>
+  <p>設對所有 $n\ge N$ 皆有 $a_n \gt 0$ 且 $b_n \gt 0$，並假設極限 $\displaystyle L = \lim_{n\to\infty} \frac{a_n}{b_n}$ 存在（或為 $+\infty$）：</p>
+  <ol>
+    <li><strong>常規情形（$0 \lt L \lt \infty$）</strong>：$\displaystyle\sum_{n=1}^\infty a_n$ 與 $\displaystyle\sum_{n=1}^\infty b_n$ <strong>同時收斂或同時發散</strong>。</li>
+    <li><strong>單向邊界（$L = 0$）</strong>：若 $\displaystyle\sum_{n=1}^\infty b_n$ 收斂，則 $\displaystyle\sum_{n=1}^\infty a_n$ 亦收斂。（若 $\sum b_n$ 發散，無法判定。）</li>
+    <li><strong>單向邊界（$L = +\infty$）</strong>：若 $\displaystyle\sum_{n=1}^\infty b_n$ 發散，則 $\displaystyle\sum_{n=1}^\infty a_n$ 亦發散。（若 $\sum b_n$ 收斂，無法判定。）</li>
+  </ol>
+  <details><summary>展開完整證明</summary><div>
+    <p><strong>(1) $0\lt L\lt \infty$：</strong>取 $\varepsilon = \frac{L}{2} \gt 0$。由極限的 $\varepsilon$-$N$ 定義，存在正整數 $M \ge N$，使對所有 $n\ge M$ 皆有</p>
+    $$\left|\frac{a_n}{b_n} - L\right| \lt \frac{L}{2} \implies \frac{L}{2} b_n \lt a_n \lt \frac{3L}{2} b_n.$$
+    <p>若 $\sum b_n$ 收斂，則 $\sum \frac{3L}{2} b_n$ 收斂，由直接比較審斂法（定理 7）知 $\sum a_n$ 收斂；若 $\sum b_n$ 發散，則 $\sum \frac{L}{2} b_n$ 發散，由定理 7 知 $\sum a_n$ 發散。</p>
+    <p><strong>(2) $L = 0$：</strong>取 $\varepsilon = 1$，存在 $M\ge N$ 使對所有 $n\ge M$ 皆有 $0 \lt \frac{a_n}{b_n} \lt 1$，即 $0 \lt a_n \lt b_n$。故若 $\sum b_n$ 收斂，由定理 7 知 $\sum a_n$ 收斂。</p>
+    <p><strong>(3) $L = +\infty$：</strong>由極限趨近於 $+\infty$ 的定義，存在 $M\ge N$ 使對所有 $n\ge M$ 皆有 $\frac{a_n}{b_n} \gt 1$，即 $a_n \gt b_n \gt 0$。故若 $\sum b_n$ 發散，由定理 7 知 $\sum a_n$ 發散。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box tip">
+  <span class="label">🧭 實戰選取參照級數 $b_n$ 的「抓主導項」策略</span>
+  <p>看到代數分式或根式級數時，把分子與分母中「當 $n\to\infty$ 成長最快的那一項」各自抽出來相除，就是最理想的參照級數 $b_n$！常見成長階數由慢到快排序為：</p>
+  $$(\ln n)^a \;\ll\; n^p \;\ll\; c^n \;\ll\; n! \;\ll\; n^n \qquad (a\gt 0,\; p\gt 0,\; c\gt 1).$$
+  <p>此外，遇到三角或超越函數的小量（$u\to 0$）時，直接套用基本等價極限 $\frac{\sin u}{u}\to 1$、$\frac{1-\cos u}{u^2}\to \frac{1}{2}$、$\frac{\ln(1+u)}{u}\to 1$、$\frac{e^u-1}{u}\to 1$ 來挑選 $b_n$。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 9（抓主導項與極限比較審斂法）</span>
+  <p>判斷下列兩級數的斂散性：</p>
+  <p>(a) $\displaystyle\sum_{n=2}^\infty \frac{1}{n^2 - n - 1}$；　(b) $\displaystyle\sum_{n=1}^\infty \frac{2n^2 + 3n}{\sqrt{5 + n^5}}$。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong></p>
+  <p>(a) 分子主導項為 $1$，分母主導項為 $n^2$，故選取 $b_n = \dfrac{1}{n^2}$（對 $n\ge 2$ 有 $n^2-n-1 \ge 1 \gt 0$，故兩級數皆為正項）。計算比值極限：</p>
+  $$\lim_{n\to\infty} \frac{a_n}{b_n} = \lim_{n\to\infty} \frac{n^2}{n^2 - n - 1} = \lim_{n\to\infty} \frac{1}{1 - \frac{1}{n} - \frac{1}{n^2}} = 1 \in (0,\infty).$$
+  <p>因為 $\sum_{n=2}^\infty \frac{1}{n^2}$ 為 $p=2\gt 1$ 的收斂 $p$-級數，由極限比較審斂法，原級數<strong>收斂</strong>。</p>
+  <p>(b) 分子主導項為 $2n^2$，分母主導項為 $\sqrt{n^5} = n^{5/2}$，相除之階數為 $\dfrac{n^2}{n^{5/2}} = \dfrac{1}{n^{1/2}}$，故選取 $b_n = \dfrac{1}{n^{1/2}}$。計算極限：</p>
+  $$\lim_{n\to\infty} \frac{a_n}{b_n} = \lim_{n\to\infty} \frac{(2n^2 + 3n)n^{1/2}}{\sqrt{5 + n^5}} = \lim_{n\to\infty} \frac{2 + \frac{3}{n}}{\sqrt{\frac{5}{n^5} + 1}} = 2 \in (0,\infty).$$
+  <p>因為 $\sum_{n=1}^\infty \frac{1}{n^{1/2}}$ 為 $p=\frac{1}{2}\le 1$ 的發散 $p$-級數，由極限比較審斂法，原級數<strong>發散</strong>。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 10（含三角函數小量的極限比較）</span>
+  <p>判斷下列兩級數的斂散性：</p>
+  <p>(a) $\displaystyle\sum_{n=1}^\infty \sin\!\left(\frac{1}{n}\right)$；　(b) $\displaystyle\sum_{n=1}^\infty \left(1 - \cos\frac{1}{n}\right)$。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong></p>
+  <p>(a) 對所有 $n\ge 1$，$0 \lt \frac{1}{n} \le 1 \lt \pi$，故 $\sin\left(\frac{1}{n}\right) \gt 0$。選取 $b_n = \dfrac{1}{n}$，利用 $\lim_{u\to 0}\frac{\sin u}{u} = 1$ 得</p>
+  $$\lim_{n\to\infty} \frac{\sin(1/n)}{1/n} = 1 \in (0,\infty).$$
+  <p>因調和級數 $\sum \frac{1}{n}$ 發散，由極限比較審斂法，原級數<strong>發散</strong>。</p>
+  <p>(b) 對所有 $n\ge 1$，$1 - \cos\frac{1}{n} = 2\sin^2\!\left(\frac{1}{2n}\right) \gt 0$。選取 $b_n = \dfrac{1}{n^2}$，計算極限：</p>
+  $$\lim_{n\to\infty} \frac{1 - \cos(1/n)}{1/n^2} = \lim_{u\to 0} \frac{1 - \cos u}{u^2} = \frac{1}{2} \in (0,\infty).$$
+  <p>因 $\sum \frac{1}{n^2}$ 收斂，由極限比較審斂法，原級數<strong>收斂</strong>。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 11（極限比較的單向邊界 $L=0$ 與 $L=\infty$）</span>
+  <p>判斷下列兩級數的斂散性：</p>
+  <p>(a) $\displaystyle\sum_{n=2}^\infty \frac{\ln n}{n^2}$；　(b) $\displaystyle\sum_{n=2}^\infty \frac{1}{\ln n}$。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong></p>
+  <p>(a) 因為 $\ln n$ 成長得比任何正次冪 $n^\varepsilon$ 都慢，我們從分母 $n^2$ 中「借」出 $n^{1/2}$ 來吸收 $\ln n$，選取收斂的 $p$-級數 $b_n = \dfrac{1}{n^{3/2}}$（$p=\frac{3}{2}\gt 1$）。用羅必達法則算比值極限：</p>
+  $$\lim_{n\to\infty} \frac{(\ln n)/n^2}{1/n^{3/2}} = \lim_{n\to\infty} \frac{\ln n}{n^{1/2}} = \lim_{x\to\infty} \frac{1/x}{\frac{1}{2}x^{-1/2}} = \lim_{x\to\infty} \frac{2}{\sqrt{x}} = 0.$$
+  <p>因為 $L=0$ 且 $\sum \frac{1}{n^{3/2}}$ 收斂，由定理 8(2)，原級數<strong>收斂</strong>。</p>
+  <p>(b) 選取發散的調和級數 $b_n = \dfrac{1}{n}$。算比值極限：</p>
+  $$\lim_{n\to\infty} \frac{1/\ln n}{1/n} = \lim_{n\to\infty} \frac{n}{\ln n} = \lim_{x\to\infty} \frac{1}{1/x} = +\infty.$$
+  <p>因為 $L=+\infty$ 且 $\sum \frac{1}{n}$ 發散，由定理 8(3)，原級數<strong>發散</strong>。</p>
+  </div></details>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、交錯級數與 Leibniz 審斂法</h2>
+
+<h3>4.1 Leibniz 交錯級數審斂法與餘項估計</h3>
+<p>當級數的項不再保持非負，而是正負號交替出現時，正項與負項的相互抵消可能讓原本發散的級數轉為收斂——例如調和級數 $\sum \frac{1}{n}$ 發散，但交錯調和級數 $\sum \frac{(-1)^{n-1}}{n} = 1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \cdots$ 卻會收斂！這種形如 $\sum_{n=1}^\infty (-1)^{n-1} b_n$ 或 $\sum_{n=1}^\infty (-1)^n b_n$（其中 $b_n \gt 0$）的級數稱為<strong>交錯級數</strong>（alternating series）。</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 9（Leibniz 交錯級數審斂法 / Alternating Series Test 與餘項估計）</span>
+  <p>考慮交錯級數 $\displaystyle\sum_{n=1}^\infty (-1)^{n-1} b_n = b_1 - b_2 + b_3 - b_4 + \cdots$（其中 $b_n \gt 0$）。若數列 $\{b_n\}$ 同時滿足：</p>
+  <ol>
+    <li><strong>單調遞減</strong>：對所有 $n\ge N$ 皆有 $b_{n+1} \le b_n$；</li>
+    <li><strong>趨近於零</strong>：$\displaystyle\lim_{n\to\infty} b_n = 0$。</li>
+  </ol>
+  <p>則此交錯級數<strong>收斂</strong>至有限值 $S$。此外，若上述單調條件對所有 $n\ge 1$ 成立，則第 $n$ 個部分和 $s_n$ 與真實和 $S$ 之間的誤差（餘項 $R_n = S - s_n$）滿足：</p>
+  $$|R_n| = |S - s_n| \le b_{n+1},$$
+  <p>且 $R_n$ 與被捨棄的第一項 $(-1)^n b_{n+1}$ 同號（或為 $0$；當 $\{b_n\}$ 嚴格遞減時必嚴格同號）。</p>
+  <details><summary>展開完整證明</summary><div>
+    <p>由定理 2(2)，不失一般性先設 $b_{n+1}\le b_n$ 對所有 $n\ge 1$ 成立。分別觀察偶數指標與奇數指標的部分和：</p>
+    <p><strong>步驟 1（偶數部分和 $\{s_{2m}\}$ 遞增且有上界）：</strong></p>
+    $$s_{2m+2} - s_{2m} = b_{2m+1} - b_{2m+2} \ge 0 \implies s_2 \le s_4 \le s_6 \le \cdots.$$
+    <p>又可將 $s_{2m}$ 重新括號為</p>
+    $$s_{2m} = b_1 - (b_2 - b_3) - (b_4 - b_5) - \cdots - (b_{2m-2} - b_{2m-1}) - b_{2m} \le b_1,$$
+    <p>因為每個括號內皆非負且 $b_{2m}\gt 0$。由單調有界收斂定理，存在有限實數 $S$ 使得 $\lim_{m\to\infty} s_{2m} = S$。</p>
+    <p><strong>步驟 2（奇數部分和 $\{s_{2m-1}\}$ 遞減並收斂至同一極限 $S$）：</strong></p>
+    $$s_{2m+1} - s_{2m-1} = -b_{2m} + b_{2m+1} \le 0 \implies s_1 \ge s_3 \ge s_5 \ge \cdots.$$
+    <p>而且對所有 $m\ge 1$ 有 $s_{2m+1} = s_{2m} + b_{2m+1}$。兩邊令 $m\to\infty$，利用條件 (2) $\lim b_{2m+1} = 0$，得</p>
+    $$\lim_{m\to\infty} s_{2m+1} = \lim_{m\to\infty} s_{2m} + \lim_{m\to\infty} b_{2m+1} = S + 0 = S.$$
+    <p>因為偶數子數列與奇數子數列收斂至同一極限 $S$，整個部分和數列 $\{s_n\}$ 收斂至 $S$，級數收斂。</p>
+    <p><strong>步驟 3（餘項估計 $|S - s_n|\le b_{n+1}$）：</strong>因 $\{s_{2m}\}$ 遞增趨近 $S$、$\{s_{2m-1}\}$ 遞減趨近 $S$，對任意正整數 $m$ 皆有</p>
+    $$s_{2m} \le S \le s_{2m+1} \quad\text{以及}\quad s_{2m} \le S \le s_{2m-1}.$$
+    <p>亦即 $S$ 永遠落在任意相鄰兩個部分和 $s_n$ 與 $s_{n+1}$ 之間！因此</p>
+    $$|S - s_n| \le |s_{n+1} - s_n| = b_{n+1},$$
+    <p>且若 $n$ 為偶數則 $S - s_n \ge 0$（與 $+b_{n+1}$ 同號），若 $n$ 為奇數則 $S - s_n \le 0$（與 $-b_{n+1}$ 同號）。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<figure>
+<svg viewBox="0 0 580 240" style="max-width:580px;width:100%;height:auto;" role="img" aria-label="交錯級數偶數與奇數部分和雙向夾擠收斂圖">
+  <rect x="0" y="0" width="580" height="240" fill="#ffffff" rx="8"/>
+  <text x="290" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2933">交錯級數部分和的雙向夾擠（以交錯調和級數 S = ln 2 ≈ 0.693 為例）</text>
+  <line x1="259.4" y1="42" x2="259.4" y2="208" stroke="#2f5d8a" stroke-width="2" stroke-dasharray="5,4"/>
+  <text x="259.4" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#2f5d8a">S = ln 2 ≈ 0.693</text>
+  <line x1="45" y1="206" x2="535" y2="206" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="144.4" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">偶數部分和 s₂ₘ 遞增 →</text>
+  <text x="374.4" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c2410c">← 奇數部分和 s₂ₘ₋₁ 遞減</text>
+  <line x1="483.5" y1="62" x2="118.4" y2="86" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <line x1="118.4" y1="86" x2="361.8" y2="110" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <line x1="361.8" y1="110" x2="179.3" y2="134" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <line x1="179.3" y1="134" x2="325.3" y2="158" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <line x1="325.3" y1="158" x2="203.6" y2="182" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <circle cx="483.5" cy="62" r="4.5" fill="#c2410c"/>
+  <text x="492.5" y="66" text-anchor="start" font-size="11.5" font-weight="600" fill="#c2410c">s₁ = 1.000</text>
+  <circle cx="118.4" cy="86" r="4.5" fill="#0f766e"/>
+  <text x="109.4" y="90" text-anchor="end" font-size="11.5" font-weight="600" fill="#0f766e">s₂ = 0.500</text>
+  <circle cx="361.8" cy="110" r="4.5" fill="#c2410c"/>
+  <text x="370.8" y="114" text-anchor="start" font-size="11.5" font-weight="600" fill="#c2410c">s₃ = 0.833</text>
+  <circle cx="179.3" cy="134" r="4.5" fill="#0f766e"/>
+  <text x="170.3" y="138" text-anchor="end" font-size="11.5" font-weight="600" fill="#0f766e">s₄ = 0.583</text>
+  <circle cx="325.3" cy="158" r="4.5" fill="#c2410c"/>
+  <text x="334.3" y="162" text-anchor="start" font-size="11.5" font-weight="600" fill="#c2410c">s₅ = 0.783</text>
+  <circle cx="203.6" cy="182" r="4.5" fill="#0f766e"/>
+  <text x="194.6" y="186" text-anchor="end" font-size="11.5" font-weight="600" fill="#0f766e">s₆ = 0.617</text>
+  <line x1="179.3" y1="171" x2="259.4" y2="171" stroke="#7e22ce" stroke-width="2.2"/>
+  <text x="219.4" y="167" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7e22ce">|R₄| ≤ b₅</text>
+</svg>
+<figcaption>圖 3：交錯調和級數的部分和 $s_n$ 雙向夾擠收斂示意圖。偶數部分和從左側單調遞增、奇數部分和從右側單調遞減，真實和 $S$ 恆被夾在任意相鄰兩項 $s_n$ 與 $s_{n+1}$ 之間。</figcaption>
+</figure>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 12（Leibniz 審斂法基礎實戰與導數檢驗遞減）</span>
+  <p>判斷下列兩交錯級數是否收斂：</p>
+  <p>(a) $\displaystyle\sum_{n=1}^\infty \frac{(-1)^{n-1}}{\sqrt{n}}$；　(b) $\displaystyle\sum_{n=1}^\infty \frac{(-1)^n n}{n^2 + 4}$。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong></p>
+  <p>(a) 令 $b_n = \dfrac{1}{\sqrt{n}} \gt 0$。對所有 $n\ge 1$，因 $\sqrt{n+1}\gt \sqrt{n}$ 故 $b_{n+1} \lt b_n$（嚴格遞減），且 $\lim_{n\to\infty} \frac{1}{\sqrt{n}} = 0$。兩條件皆滿足，由 Leibniz 審斂法，級數<strong>收斂</strong>。</p>
+  <p>(b) 令 $b_n = \dfrac{n}{n^2 + 4} \gt 0$。先檢查極限：$\displaystyle\lim_{n\to\infty} \frac{n}{n^2 + 4} = \lim_{n\to\infty} \frac{1/n}{1 + 4/n^2} = 0$。再透過對應函數 $f(x) = \dfrac{x}{x^2+4}$ 的微分檢驗單調性：</p>
+  $$f'(x) = \frac{(x^2 + 4) - x(2x)}{(x^2 + 4)^2} = \frac{4 - x^2}{(x^2 + 4)^2}.$$
+  <p>當 $x \gt 2$ 時 $f'(x) \lt 0$，故數列 $\{b_n\}$ 從 $n=2$ 起嚴格遞減（$b_1 = \frac{1}{5} \lt b_2 = \frac{2}{8}$ 雖在前兩項上升，但不影響尾段）。由定理 2(2) 與 Leibniz 審斂法，原級數<strong>收斂</strong>。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 13（交錯級數餘項估計與保證誤差之項數反推）</span>
+  <p>利用交錯級數餘項估計式 $|R_n|\le b_{n+1}$，分別找出一個正整數 $n$，<strong>能保證</strong>以下各級數以部分和逼近總和的誤差不超過 $10^{-4}$：</p>
+  <p>(a) $\displaystyle\sum_{n=1}^\infty \frac{(-1)^{n-1}}{n^3}$；　(b) $\displaystyle\sum_{n=0}^\infty \frac{(-1)^n}{(2n+1)!}$（以 $s_n = \sum_{k=0}^n \frac{(-1)^k}{(2k+1)!}$ 逼近）。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong></p>
+  <p>(a) 設 $b_n = \dfrac{1}{n^3} \gt 0$，對所有 $n\ge 1$ 因 $(n+1)^3\gt n^3$ 故嚴格遞減且趨近於 $0$。由定理 9，$|R_n| \le b_{n+1} = \dfrac{1}{(n+1)^3}$。令</p>
+  $$\frac{1}{(n+1)^3} \le 10^{-4} \iff (n+1)^3 \ge 10000 \iff n+1 \ge \sqrt[3]{10000} \approx 21.544.$$
+  <p>故取 $n + 1 \ge 22$，即 <strong>$n = 21$</strong> <strong>能保證</strong>誤差 $|R_{21}| \le 10^{-4}$。</p>
+  <p>(b) 設 $b_k = \dfrac{1}{(2k+1)!} \gt 0$，對所有 $k\ge 0$ 嚴格遞減且趨近於 $0$。以 $s_n$（加到 $k=n$ 項）逼近總和時，被捨棄的第一項大小為 $b_{n+1} = \dfrac{1}{(2n+3)!}$。依序計算階乘值：</p>
+  <ul>
+    <li>$n = 0$：$(2\cdot 0 + 3)! = 3! = 6$；</li>
+    <li>$n = 1$：$5! = 120$；</li>
+    <li>$n = 2$：$7! = 5040 \lt 10000$；</li>
+    <li>$n = 3$：$9! = 362880 \ge 10000$，故 $b_4 = \dfrac{1}{9!} \approx 2.76\times 10^{-6} \le 10^{-4}$。</li>
+  </ul>
+  <p>因此取 <strong>$n = 3$</strong>（即取 $k=0,1,2,3$ 共四項之和 $1 - \frac{1}{3!} + \frac{1}{5!} - \frac{1}{7!}$）<strong>能保證</strong>誤差不超過 $10^{-4}$。（請注意：由誤差上界反推的 $n$ 屬於「能保證誤差不超過 $\varepsilon$」的充分項數，不代表它就是達到該精度的最小項數，因為實際誤差 $|R_n|$ 可能遠小於 $b_{n+1}$。）</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 14（反例：若缺乏單調遞減，交錯且 $b_n\to 0$ 仍可能發散）</span>
+  <p>考慮交錯級數 $\displaystyle\sum_{n=1}^\infty (-1)^{n-1} b_n$，其中奇數項與偶數項分別定義為</p>
+  $$b_{2k-1} = \frac{1}{k},\qquad b_{2k} = \frac{1}{k^2}\qquad (k=1,2,3,\dots).$$
+  <p>說明此級數滿足 $b_n \gt 0$ 且 $\lim_{n\to\infty} b_n = 0$，但級數仍然發散。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong>寫出前幾項為 $1 - 1 + \frac{1}{2} - \frac{1}{4} + \frac{1}{3} - \frac{1}{9} + \frac{1}{4} - \frac{1}{16} + \cdots$。因為 $\lim_{k\to\infty} \frac{1}{k} = 0$ 且 $\lim_{k\to\infty} \frac{1}{k^2} = 0$，整個數列滿足 $\lim_{n\to\infty} b_n = 0$，但 $\{b_n\}$ 並<strong>非單調遞減</strong>（例如 $b_2 = 1 \gt b_3 = \frac{1}{2} \gt b_4 = \frac{1}{4} \lt b_5 = \frac{1}{3}$）。計算偶數部分和 $s_{2m}$：</p>
+  $$s_{2m} = \sum_{k=1}^m \left(\frac{1}{k} - \frac{1}{k^2}\right) = \sum_{k=1}^m \frac{1}{k} - \sum_{k=1}^m \frac{1}{k^2}.$$
+  <p>當 $m\to\infty$ 時，第一項（調和級數部分和）趨近於 $+\infty$，第二項收斂至有限值 $\sum_{k=1}^\infty \frac{1}{k^2} \lt \infty$，故 $\lim_{m\to\infty} s_{2m} = +\infty$，原級數<strong>發散</strong>。此反例清楚驗證 Leibniz 審斂法中的「單調遞減」條件不可或缺！</p>
+  </div></details>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、絕對收斂、條件收斂與重排現象</h2>
+
+<h3>5.1 絕對收斂與條件收斂的定義</h3>
+<p>面對一般含正負號（未必交錯，例如 $\sum \frac{\sin n}{n^2}$）的級數，一個最自然的想法是先「把所有負號都拔掉」，看看加上絕對值後的正項級數 $\sum |a_n|$ 還會不會收斂。這引出收斂品質的兩個層級：</p>
+
+<div class="box def">
+  <span class="label">📘 定義 2（絕對收斂與條件收斂）</span>
+  <p>對於無窮級數 $\displaystyle\sum_{n=1}^\infty a_n$：</p>
+  <ul>
+    <li>若正項級數 $\displaystyle\sum_{n=1}^\infty |a_n|$ 收斂，則稱原級數 $\displaystyle\sum_{n=1}^\infty a_n$ <strong>絕對收斂</strong>（absolutely convergent）。</li>
+    <li>若 $\displaystyle\sum_{n=1}^\infty a_n$ 本身收斂，但 $\displaystyle\sum_{n=1}^\infty |a_n|$ 發散，則稱原級數<strong>條件收斂</strong>（conditionally convergent）。</li>
+  </ul>
+</div>
+
+<p>直覺上，「拔掉負號都不會爆掉，放回負號讓它們互相抵消，應該更不會爆掉」。下面的定理嚴格證明了這件事——而且證明只用了一個極其精巧的不等式！</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 10（絕對收斂必收斂）</span>
+  <p>若級數 $\displaystyle\sum_{n=1}^\infty |a_n|$ 收斂，則級數 $\displaystyle\sum_{n=1}^\infty a_n$ 必收斂，且滿足廣義三角不等式 $\displaystyle\left|\sum_{n=1}^\infty a_n\right| \le \sum_{n=1}^\infty |a_n|$。</p>
+  <details><summary>展開完整證明</summary><div>
+    <p>對所有實數 $a_n$，由絕對值基本性質有 $-|a_n| \le a_n \le |a_n|$。同加 $|a_n|$，得非負不等式</p>
+    $$0 \le a_n + |a_n| \le 2|a_n|.$$
+    <p>因為已知 $\sum_{n=1}^\infty |a_n|$ 收斂，由定理 2(1)，$\sum_{n=1}^\infty 2|a_n|$ 亦收斂。再由直接比較審斂法（定理 7），正項級數 $\sum_{n=1}^\infty (a_n + |a_n|)$ 收斂。</p>
+    <p>將原級數寫成兩個收斂級數之差：$a_n = (a_n + |a_n|) - |a_n|$。由線性運算性質（定理 2(1)），$\sum_{n=1}^\infty a_n$ 必收斂。最後，對每個部分和由有限三角不等式有 $\left|\sum_{k=1}^n a_k\right| \le \sum_{k=1}^n |a_k|$，兩邊令 $n\to\infty$ 即得 $\left|\sum_{n=1}^\infty a_n\right| \le \sum_{n=1}^\infty |a_n|$。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 15（利用絕對收斂判別非交錯變號級數）</span>
+  <p>判斷下列兩級數是否收斂：</p>
+  <p>(a) $\displaystyle\sum_{n=1}^\infty \frac{\sin n}{n^2}$；　(b) $\displaystyle\sum_{n=1}^\infty \frac{\cos(n^2)}{n\sqrt{n}}$。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong>這兩個級數的正負號隨 $n$ 不規則變換，既非正項級數，也非交錯級數，因此先檢驗絕對值級數：</p>
+  <p>(a) 因為 $|\sin n| \le 1$，對所有 $n\ge 1$ 皆有 $0 \le \left|\dfrac{\sin n}{n^2}\right| \le \dfrac{1}{n^2}$。由於 $\sum_{n=1}^\infty \frac{1}{n^2}$ 為收斂 $p$-級數，由直接比較審斂法，$\sum_{n=1}^\infty \left|\frac{\sin n}{n^2}\right|$ 收斂，故原級數<strong>絕對收斂</strong>；由定理 10，原級數<strong>收斂</strong>。</p>
+  <p>(b) 同理，對所有 $n\ge 1$ 有 $0 \le \left|\dfrac{\cos(n^2)}{n\sqrt{n}}\right| \le \dfrac{1}{n^{3/2}}$。由於 $p=\frac{3}{2}\gt 1$ 的 $p$-級數收斂，原級數<strong>絕對收斂</strong>，從而<strong>收斂</strong>。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 16（絕對收斂、條件收斂與發散之完整分類）</span>
+  <p>判斷下列三個級數為絕對收斂、條件收斂或發散：</p>
+  <p>(a) $\displaystyle\sum_{n=2}^\infty \frac{(-1)^n}{n\ln n}$；　(b) $\displaystyle\sum_{n=1}^\infty \frac{(-1)^n n}{n^2 + 1}$；　(c) $\displaystyle\sum_{n=1}^\infty \frac{(-1)^n}{\sqrt{n^3 + 1}}$。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong></p>
+  <p>(a) 先看絕對值級數 $\sum_{n=2}^\infty \frac{1}{n\ln n}$：由例題 5（$p=1$），此級數發散，故不絕對收斂。再看原級數：令 $b_n = \frac{1}{n\ln n}\gt 0$，對 $n\ge 2$ 嚴格遞減且 $\lim_{n\to\infty} b_n = 0$，由 Leibniz 審斂法原級數收斂。故為<strong>條件收斂</strong>。</p>
+  <p>(b) 先看絕對值級數 $\sum_{n=1}^\infty \frac{n}{n^2+1}$：與 $b_n = \frac{1}{n}$ 做極限比較得 $\lim_{n\to\infty} \frac{n^2}{n^2+1} = 1\in(0,\infty)$，故絕對值級數發散。再看原級數：$f(x)=\frac{x}{x^2+1}$ 的導數為 $f'(x)=\frac{1-x^2}{(x^2+1)^2}\lt 0$（$x\gt 1$），故 $\{b_n\}$ 對 $n\ge 1$ 遞減且趨近於 $0$，由 Leibniz 審斂法原級數收斂。故為<strong>條件收斂</strong>。</p>
+  <p>(c) 看絕對值級數 $\sum_{n=1}^\infty \frac{1}{\sqrt{n^3+1}}$：對所有 $n\ge 1$ 有 $0\lt \frac{1}{\sqrt{n^3+1}} \lt \frac{1}{n^{3/2}}$，由直接比較審斂法（$p=\frac{3}{2}\gt 1$），絕對值級數收斂。故原級數<strong>絕對收斂</strong>。</p>
+  </div></details>
+</div>
+
+<h3>5.2 級數重排與 Riemann 重排定理</h3>
+<p>為什麼數學家如此在意「絕對收斂」與「條件收斂」的區別？答案令人震驚：<strong>絕對收斂級數保有有限加法的交換律</strong>（無論怎麼重排各項順序，都收斂到同一個和）；但<strong>條件收斂級數的加法順序竟會改變總和</strong>！讓我們親手見證交錯調和級數的重排魔術。</p>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 17（交錯調和級數「一正二負」重排得出 $\frac{1}{2}\ln 2$）</span>
+  <p>已知交錯調和級數收斂至 $\ln 2$（第 8 課將以 $\ln(1+x)$ 的麥克勞林級數證明）：</p>
+  $$S = 1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \frac{1}{5} - \frac{1}{6} + \cdots = \ln 2.$$
+  <p>若將所有正項與負項依原順序各取「一正二負」重新排列為新級數</p>
+  $$T = 1 - \frac{1}{2} - \frac{1}{4} + \frac{1}{3} - \frac{1}{6} - \frac{1}{8} + \frac{1}{5} - \frac{1}{10} - \frac{1}{12} + \cdots,$$
+  <p>證明此重排級數包含原級數的每一項且恰好一次，並證明其總和為 $T = \dfrac{1}{2}\ln 2$。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong>先確認這確實是一個重排：第 $k$ 組（$k=1,2,3,\dots$）的三項分別是</p>
+  $$\frac{1}{2k-1},\qquad -\frac{1}{4k-2} = -\frac{1}{2(2k-1)},\qquad -\frac{1}{4k}.$$
+  <p>當 $k$ 跑遍正整數時，$2k-1$ 跑遍所有正奇數；而 $4k-2$（除以 $4$ 餘 $2$）與 $4k$（$4$ 的倍數）正好不重複地拼出所有正偶數！因此原級數的每一項都恰出現一次。</p>
+  <p>接下來計算重排級數的前 $3m$ 項部分和 $t_{3m}$：</p>
+  $$\begin{aligned}
+  t_{3m} &= \sum_{k=1}^m \left(\frac{1}{2k-1} - \frac{1}{2(2k-1)} - \frac{1}{4k}\right)\\
+  &= \sum_{k=1}^m \left(\frac{1}{2(2k-1)} - \frac{1}{4k}\right) = \frac{1}{2}\sum_{k=1}^m \left(\frac{1}{2k-1} - \frac{1}{2k}\right) = \frac{1}{2} s_{2m},
+  \end{aligned}$$
+  <p>其中 $s_{2m}$ 正是原交錯調和級數的前 $2m$ 項部分和！當 $m\to\infty$ 時，$t_{3m} = \frac{1}{2}s_{2m} \to \frac{1}{2}\ln 2$。</p>
+  <p>最後檢查另外兩個子數列 $t_{3m+1}$ 與 $t_{3m+2}$：</p>
+  $$t_{3m+1} = t_{3m} + \frac{1}{2m+1} \to \frac{1}{2}\ln 2 + 0,\qquad t_{3m+2} = t_{3m+1} - \frac{1}{4m+2} \to \frac{1}{2}\ln 2 - 0.$$
+  <p>三個子數列 $t_{3m}, t_{3m+1}, t_{3m+2}$ 皆收斂至 $\dfrac{1}{2}\ln 2$，故整個部分和數列收斂，重排級數之和確為 $T = \dfrac{1}{2}\ln 2 \ne \ln 2$！</p>
+  </div></details>
+</div>
+
+<div class="box thm">
+  <span class="label">📐 定理 11（Riemann 重排定理）</span>
+  <p>設無窮級數 $\displaystyle\sum_{n=1}^\infty a_n$ 為<strong>條件收斂</strong>。則對任意給定的實數 $L\in\mathbb{R}$，皆存在該級數的一種重排（對指標集 $\mathbb{N}$ 的雙射 $\sigma:\mathbb{N}\to\mathbb{N}$），使得重排後的級數 $\displaystyle\sum_{n=1}^\infty a_{\sigma(n)}$ 收斂至 $L$；同時亦存在重排使其發散至 $+\infty$、發散至 $-\infty$ 或振盪發散。</p>
+  <p>相對地，若 $\displaystyle\sum_{n=1}^\infty a_n$ 為<strong>絕對收斂</strong>，則其任意重排皆收斂且總和與原級數相同。</p>
+  <p><em>註：本定理的完整構造性證明涉及將級數拆解為正部級數 $\sum a_n^+$ 與負部級數 $\sum a_n^-$（條件收斂時兩者必各自發散至 $+\infty$），再以歸納法交替累加正項與負項使其在 $L$ 兩側反覆越過並收斂至 $L$；其細節（含絕對收斂級數重排不變性之嚴格證明）屬於高等微積分範疇，<strong>本定理完整證明本課不證</strong>。</em></p>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 深度直覺：為什麼條件收斂能重排到任意實數，絕對收斂卻不行？</span>
+  <p>把任何級數 $\sum a_n$ 的各項拆成正部 $a_n^+ = \max(a_n, 0)$ 與負部 $a_n^- = \max(-a_n, 0)$，則 $a_n = a_n^+ - a_n^-$ 且 $|a_n| = a_n^+ + a_n^-$。</p>
+  <ul>
+    <li><strong>若 $\sum a_n$ 絕對收斂</strong>：因 $0\le a_n^+ \le |a_n|$ 且 $0\le a_n^- \le |a_n|$，正部級數 $\sum a_n^+ = P$ 與負部級數 $\sum a_n^- = Q$ 各自收斂至有限數。總資產與總負債都是有限的，無論先算哪一筆，淨值永遠鎖死在 $P - Q$。</li>
+    <li><strong>若 $\sum a_n$ 條件收斂</strong>：$\sum (a_n^+ + a_n^-) = \sum |a_n| = +\infty$，而 $\sum (a_n^+ - a_n^-)$ 卻收斂至有限值，這迫使<strong>正部級數與負部級數必須同時發散至 $+\infty$</strong>！換句話說，你手裡同時握有無窮多的正向彈藥與無窮多的負向彈藥，而且每顆彈藥越來越小（$a_n\to 0$）：想湊目標 $L$ 時，只要一直加正項直到剛跨過 $L$，再改加負項直到剛跌破 $L$，如此反覆就能把部分和精準導引至任意指定的實數 $L$。</li>
+  </ul>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、比值審斂法、根值審斂法與九大審斂法決策系統</h2>
+
+<h3>6.1 比值審斂法（Ratio Test）與根值審斂法（Root Test）</h3>
+<p>當一般項出現階乘 $n!$、雙階乘 $(2n-1)!!$ 或指數 $c^n$、$(f(n))^n$ 時，比較審斂法往往難以找到簡單的 $p$-級數配對。這時候我們轉而拿「級數自己跟等比級數比」——看看相鄰兩項的比值 $|a_{n+1}/a_n|$，或者直接開 $n$ 次方根 $\sqrt[n]{|a_n|}$，是否趨近於某個公比 $L$！</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 12（比值審斂法 Ratio Test 與根值審斂法 Root Test）</span>
+  <p>設 $\displaystyle\sum_{n=1}^\infty a_n$ 為無窮級數（於比值法中假設 $a_n\ne 0$ 對充分大的 $n$ 成立）：</p>
+  <ul>
+    <li><strong>比值審斂法（Ratio Test）</strong>：設極限 $\displaystyle L = \lim_{n\to\infty} \left|\frac{a_{n+1}}{a_n}\right|$ 存在（或為 $+\infty$）。</li>
+    <li><strong>根值審斂法（Root Test）</strong>：設極限 $\displaystyle L = \lim_{n\to\infty} \sqrt[n]{|a_n|}$ 存在（或為 $+\infty$）。</li>
+  </ul>
+  <p>對上述兩種審斂法，結論完全一致：</p>
+  <ol>
+    <li>若 $L \lt 1$，則級數<strong>絕對收斂</strong>（從而收斂）。</li>
+    <li>若 $L \gt 1$（包含 $L = +\infty$），則級數<strong>發散</strong>。</li>
+    <li>若 $L = 1$，則<strong>判定無效</strong>（級數可能收斂亦可能發散，須改用其他審斂法）。</li>
+  </ol>
+  <details><summary>展開完整證明（比值法與根值法）</summary><div>
+    <p><strong>第一部分：比值審斂法證明</strong></p>
+    <ul>
+      <li><strong>情形 1（$L\lt 1$）</strong>：任取介於 $L$ 與 $1$ 之間的實數 $r$（例如 $r = \frac{L+1}{2}$，滿足 $L\lt r\lt 1$）。由極限定義，存在正整數 $N$ 使對所有 $n\ge N$ 皆有 $\left|\frac{a_{n+1}}{a_n}\right| \lt r$，即 $|a_{n+1}| \lt r|a_n|$。由數學歸納法反覆套用，對所有 $k\ge 0$ 有
+      $$|a_{N+k}| \le |a_N| r^k.$$
+      因為 $0\lt r\lt 1$，等比級數 $\sum_{k=0}^\infty |a_N| r^k$ 收斂；由直接比較審斂法（定理 7）與去頭性質（定理 2），$\sum |a_n|$ 收斂，故原級數絕對收斂。</li>
+      <li><strong>情形 2（$L\gt 1$ 或 $L=+\infty$）</strong>：存在正整數 $N$ 使對所有 $n\ge N$ 皆有 $\left|\frac{a_{n+1}}{a_n}\right| \gt 1$，即 $|a_{n+1}| \gt |a_n| \ge |a_N| \gt 0$（依前提充分大處 $a_N\ne 0$）。故 $\{|a_n|\}$ 嚴格遞增且不趨近於 $0$，從而 $\lim_{n\to\infty} a_n \ne 0$，由發散檢驗法（定理 3）級數發散。</li>
+    </ul>
+    <p><strong>第二部分：根值審斂法證明</strong></p>
+    <ul>
+      <li><strong>情形 1（$L\lt 1$）</strong>：同樣取 $r = \frac{L+1}{2} \in (L, 1)$。存在正整數 $N$ 使對所有 $n\ge N$ 皆有 $\sqrt[n]{|a_n|} \lt r$，兩邊取 $n$ 次方得 $|a_n| \lt r^n$。因等比級數 $\sum r^n$ 收斂，由直接比較審斂法知 $\sum |a_n|$ 收斂，原級數絕對收斂。</li>
+      <li><strong>情形 2（$L\gt 1$ 或 $L=+\infty$）</strong>：存在正整數 $N$ 使對所有 $n\ge N$ 皆有 $\sqrt[n]{|a_n|} \gt 1$，故 $|a_n| \gt 1$，從而 $\lim_{n\to\infty} a_n \ne 0$，由發散檢驗法級數發散。</li>
+    </ul>
+    <p><strong>第三部分（$L=1$ 無效之反例）</strong>：$\sum \frac{1}{n}$ 發散而 $\sum \frac{1}{n^2}$ 收斂，兩者在比值法與根值法中皆得 $L=1$（詳見例題 21），故 $L=1$ 無法判定。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 進階補充：上極限版根值審斂法（Cauchy-Hadamard 基礎）</span>
+  <p>若 $\lim_{n\to\infty} \sqrt[n]{|a_n|}$ 不存在（例如奇偶項係數不同），在高等微積分中會改用<strong>上極限</strong> $L = \limsup_{n\to\infty} \sqrt[n]{|a_n|}$（該值恆存在於 $[0,\infty]$），同樣有 $L\lt 1$ 絕對收斂、$L\gt 1$ 發散、$L=1$ 無效。這個推廣版將在第 8 課求冪級數收斂半徑時扮演關鍵角色。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 18（比值審斂法：多項式、指數與階乘的成長對決）</span>
+  <p>用比值審斂法判斷下列兩級數的斂散性：</p>
+  <p>(a) $\displaystyle\sum_{n=1}^\infty \frac{n^3}{3^n}$；　(b) $\displaystyle\sum_{n=1}^\infty \frac{n!}{n^n}$。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong></p>
+  <p>(a) 設 $a_n = \dfrac{n^3}{3^n} \gt 0$，計算相鄰項比值：</p>
+  $$\lim_{n\to\infty} \left|\frac{a_{n+1}}{a_n}\right| = \lim_{n\to\infty} \frac{(n+1)^3}{3^{n+1}} \cdot \frac{3^n}{n^3} = \lim_{n\to\infty} \frac{1}{3}\left(1 + \frac{1}{n}\right)^3 = \frac{1}{3} \lt 1.$$
+  <p>由比值審斂法，原級數<strong>絕對收斂</strong>（亦即收斂）。</p>
+  <p>(b) 設 $a_n = \dfrac{n!}{n^n} \gt 0$，計算比值並善用 $(n+1)! = (n+1)\cdot n!$ 消去階乘：</p>
+  $$\frac{a_{n+1}}{a_n} = \frac{(n+1)!}{(n+1)^{n+1}}\cdot \frac{n^n}{n!} = \frac{n+1}{(n+1)^{n+1}}\cdot n^n = \left(\frac{n}{n+1}\right)^n = \frac{1}{\left(1 + \frac{1}{n}\right)^n}.$$
+  <p>取極限（由<a href="lesson_3_超越函數的微積分.html">本冊第 3 課</a> $\lim_{n\to\infty}(1+\frac{1}{n})^n = e$）：</p>
+  $$L = \lim_{n\to\infty} \frac{1}{\left(1 + \frac{1}{n}\right)^n} = \frac{1}{e} \approx 0.3679 \lt 1.$$
+  <p>由比值審斂法，原級數<strong>收斂</strong>。（這再次印證 $n^n$ 的成長速度遠超 $n!$。）</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 19（比值審斂法：含組合階乘 $(2n)!/(n!)^2$）</span>
+  <p>判斷級數 $\displaystyle\sum_{n=1}^\infty \frac{(2n)!}{(n!)^2 \cdot 5^n}$ 的斂散性。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong>設 $a_n = \dfrac{(2n)!}{(n!)^2 \cdot 5^n} \gt 0$。注意 $n\mapsto n+1$ 時，$(2(n+1))! = (2n+2)! = (2n+2)(2n+1)(2n)!$（多乘兩項，而非一項！），故</p>
+  $$\frac{a_{n+1}}{a_n} = \frac{(2n+2)!}{((n+1)!)^2 \cdot 5^{n+1}} \cdot \frac{(n!)^2 \cdot 5^n}{(2n)!} = \frac{(2n+2)(2n+1)}{(n+1)^2 \cdot 5}.$$
+  <p>取極限：</p>
+  $$L = \lim_{n\to\infty} \frac{4n^2 + 6n + 2}{5n^2 + 10n + 5} = \frac{4}{5} \lt 1.$$
+  <p>由比值審斂法，級數<strong>收斂</strong>。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 20（根值審斂法：$n$ 次方結構快速解題）</span>
+  <p>用根值審斂法判斷下列兩級數的斂散性：</p>
+  <p>(a) $\displaystyle\sum_{n=1}^\infty \left(\frac{2n+3}{3n+2}\right)^n$；　(b) $\displaystyle\sum_{n=2}^\infty \frac{(-1)^n}{(\ln n)^n}$。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong></p>
+  <p>(a) 一般項整體帶有 $n$ 次方，取 $n$ 次方根立刻剝除指數：</p>
+  $$L = \lim_{n\to\infty} \sqrt[n]{\left|\left(\frac{2n+3}{3n+2}\right)^n\right|} = \lim_{n\to\infty} \frac{2n+3}{3n+2} = \frac{2}{3} \lt 1.$$
+  <p>由根值審斂法，級數<strong>收斂</strong>。</p>
+  <p>(b) 對一般項取絕對值再開 $n$ 次方根：</p>
+  $$L = \lim_{n\to\infty} \sqrt[n]{\frac{1}{(\ln n)^n}} = \lim_{n\to\infty} \frac{1}{\ln n} = 0 \lt 1.$$
+  <p>由根值審斂法，原級數<strong>絕對收斂</strong>（從而收斂）。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 21（比值與根值皆遇 $L=1$ 無效區——為何對 $p$-級數無效）</span>
+  <p>分別對調和級數 $\sum_{n=1}^\infty \frac{1}{n}$ 與收斂 $p$-級數 $\sum_{n=1}^\infty \frac{1}{n^2}$ 計算比值極限與根值極限，說明 $L=1$ 確實無法判定斂散性。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong>一般地，對任意 $p$-級數 $a_n = n^{-p}$：</p>
+  <ul>
+    <li>比值極限：$\displaystyle\lim_{n\to\infty} \frac{(n+1)^{-p}}{n^{-p}} = \lim_{n\to\infty} \left(\frac{n}{n+1}\right)^p = 1^p = 1$；</li>
+    <li>根值極限：$\displaystyle\lim_{n\to\infty} \sqrt[n]{n^{-p}} = \lim_{n\to\infty} (n^{1/n})^{-p} = 1^{-p} = 1$（因 $\lim_{n\to\infty} n^{1/n} = \lim_{n\to\infty} e^{(\ln n)/n} = e^0 = 1$）。</li>
+  </ul>
+  <p>可見無論 $p=1$（發散）或 $p=2$（收斂），比值法與根值法一律算出 $L=1$！實戰中只要一般項是純粹的「多項式／根式有理函數」（沒有 $c^n$ 或 $n!$），比值法與根值法必然得到 $L=1$，此時應直接跳過它們，改用極限比較或積分審斂法。</p>
+  </div></details>
+</div>
+
+<h3>6.2 九大審斂法決策系統</h3>
+<p>走到這裡，我們已經集齊了微積分中所有的核心審斂法。下面這張流程圖與對照表，能幫助你在看到任何陌生級數時迅速定位結構、挑對工具。</p>
+
+<figure>
+<svg viewBox="0 0 580 355" style="max-width:580px;width:100%;height:auto;" role="img" aria-label="無窮級數九大審斂法決策流程圖">
+  <defs><marker id="arr7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker></defs>
+  <rect x="0" y="0" width="580" height="355" fill="#ffffff" rx="8"/>
+  <text x="290" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">無窮級數審斂法決策流程圖</text>
+  <rect x="165" y="38" width="250" height="44" rx="7" fill="#eaf2fb" stroke="#2f5d8a" stroke-width="1.5"/>
+  <text x="290.0" y="56.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a5f">第 1 步：檢查 lim (n→∞) aₙ = 0 ?</text>
+  <text x="290.0" y="73.0" text-anchor="middle" font-size="10" fill="#475569">發散檢驗法（n-th Term Test）</text>
+  <line x1="415" y1="60" x2="452" y2="60" stroke="#475569" stroke-width="1.5" marker-end="url(#arr7)"/>
+  <text x="433" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">否</text>
+  <rect x="456" y="38" width="108" height="44" rx="7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="510.0" y="56.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">直接發散！</text>
+  <text x="510.0" y="73.0" text-anchor="middle" font-size="10" fill="#475569">停止檢驗</text>
+  <line x1="290" y1="82" x2="290" y2="108" stroke="#475569" stroke-width="1.5"/>
+  <text x="304" y="99" text-anchor="start" font-size="10.5" font-weight="700" fill="#0f766e">是（繼續辨認結構）</text>
+  <line x1="76" y1="108" x2="501" y2="108" stroke="#475569" stroke-width="1.5"/>
+  <line x1="76.0" y1="108" x2="76.0" y2="124" stroke="#475569" stroke-width="1.5" marker-end="url(#arr7)"/>
+  <rect x="16" y="128" width="120" height="52" rx="7" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="76.0" y="150.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f2933">基礎標準型</text>
+  <text x="76.0" y="167.0" text-anchor="middle" font-size="10" fill="#475569">等比／p-級數／望遠鏡</text>
+  <line x1="76.0" y1="180" x2="76.0" y2="202" stroke="#475569" stroke-width="1.5" marker-end="url(#arr7)"/>
+  <rect x="16" y="206" width="120" height="54" rx="7" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <text x="76.0" y="229.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">直接判定並求和</text>
+  <text x="76.0" y="246.0" text-anchor="middle" font-size="10" fill="#475569">公式或分項對消</text>
+  <line x1="216.0" y1="108" x2="216.0" y2="124" stroke="#475569" stroke-width="1.5" marker-end="url(#arr7)"/>
+  <rect x="154" y="128" width="124" height="52" rx="7" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="216.0" y="150.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f2933">階乘與 n 次方型</text>
+  <text x="216.0" y="167.0" text-anchor="middle" font-size="10" fill="#475569">含 n!、cⁿ 或 (f(n))ⁿ</text>
+  <line x1="216.0" y1="180" x2="216.0" y2="202" stroke="#475569" stroke-width="1.5" marker-end="url(#arr7)"/>
+  <rect x="154" y="206" width="124" height="54" rx="7" fill="#faf5ff" stroke="#7e22ce" stroke-width="1.5"/>
+  <text x="216.0" y="229.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7e22ce">比值／根值審斂法</text>
+  <text x="216.0" y="246.0" text-anchor="middle" font-size="10" fill="#475569">L &lt; 1 絕對收斂</text>
+  <line x1="358.0" y1="108" x2="358.0" y2="124" stroke="#475569" stroke-width="1.5" marker-end="url(#arr7)"/>
+  <rect x="296" y="128" width="124" height="52" rx="7" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="358.0" y="150.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f2933">正項代數／對數型</text>
+  <text x="358.0" y="167.0" text-anchor="middle" font-size="10" fill="#475569">aₙ &gt; 0、有理式或 ln n</text>
+  <line x1="358.0" y1="180" x2="358.0" y2="202" stroke="#475569" stroke-width="1.5" marker-end="url(#arr7)"/>
+  <rect x="296" y="206" width="124" height="54" rx="7" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/>
+  <text x="358.0" y="229.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c2410c">比較／積分審斂法</text>
+  <text x="358.0" y="246.0" text-anchor="middle" font-size="10" fill="#475569">抓主導項比 p-級數</text>
+  <line x1="501.0" y1="108" x2="501.0" y2="124" stroke="#475569" stroke-width="1.5" marker-end="url(#arr7)"/>
+  <rect x="438" y="128" width="126" height="52" rx="7" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="501.0" y="150.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f2933">交錯或變號型</text>
+  <text x="501.0" y="167.0" text-anchor="middle" font-size="10" fill="#475569">含 (-1)ⁿ 或 sin n</text>
+  <line x1="501.0" y1="180" x2="501.0" y2="202" stroke="#475569" stroke-width="1.5" marker-end="url(#arr7)"/>
+  <rect x="438" y="206" width="126" height="54" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="501.0" y="229.0" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">先驗 Σ|aₙ|／Leibniz</text>
+  <text x="501.0" y="246.0" text-anchor="middle" font-size="10" fill="#475569">區分絕對與條件收斂</text>
+  <line x1="216" y1="260" x2="216" y2="284" stroke="#7e22ce" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arr7)"/>
+  <rect x="30" y="288" width="520" height="48" rx="7" fill="#fcf8e6" stroke="#b45309" stroke-width="1.5"/>
+  <text x="290.0" y="308.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">若比值／根值審斂法得到 L = 1（判定無效）</text>
+  <text x="290.0" y="325.0" text-anchor="middle" font-size="10" fill="#475569">退回極限比較審斂法、積分審斂法或 Leibniz 交錯級數審斂法重新檢驗</text>
+</svg>
+<figcaption>圖 4：九大審斂法決策流程圖。第一步永遠先過濾 $\lim a_n \ne 0$，接著依一般項的代數結構分流選取最省力的判別法。</figcaption>
+</figure>
+
+<table>
+  <tr><th>審斂法</th><th>適用級數形式</th><th>核心條件與結論</th><th>備註／限制</th></tr>
+  <tr><td>1. 發散檢驗法</td><td>任意 $\sum a_n$</td><td>$\lim a_n \ne 0$（或不存在）$\Rightarrow$ 發散</td><td>無法判定收斂</td></tr>
+  <tr><td>2. 等比級數</td><td>$\sum a r^n$</td><td>$|r|\lt 1$ 收斂至 $\frac{a}{1-r}$；$|r|\ge 1$ 發散</td><td>可直接求精確和</td></tr>
+  <tr><td>3. 望遠鏡級數</td><td>$\sum (b_n - b_{n+k})$</td><td>寫出 $s_n$ 分項對消後取 $\lim s_n$</td><td>可直接求精確和</td></tr>
+  <tr><td>4. $p$-級數</td><td>$\sum \frac{1}{n^p}$</td><td>$p\gt 1$ 收斂；$p\le 1$ 發散</td><td>比較法的標準量尺</td></tr>
+  <tr><td>5. 積分審斂法</td><td>正項、$f$ 連續正遞減</td><td>與 $\int_N^\infty f(x)\,dx$ 同斂散</td><td>附餘項雙邊夾擠界</td></tr>
+  <tr><td>6. 直接比較法</td><td>$0\le a_n \le b_n$</td><td>大收斂推小收斂；小發散推大發散</td><td>須注意不等號方向</td></tr>
+  <tr><td>7. 極限比較法</td><td>$a_n, b_n \gt 0$</td><td>$0\lt L\lt\infty$ 同斂散；$L=0$、$\infty$ 單向</td><td>最適合有理式／根式</td></tr>
+  <tr><td>8. Leibniz 審斂法</td><td>交錯 $\sum (-1)^{n-1} b_n$</td><td>$b_n\gt 0$ 遞減且 $b_n\to 0 \Rightarrow$ 收斂</td><td>附誤差界 $|R_n|\le b_{n+1}$</td></tr>
+  <tr><td>9. 比值／根值法</td><td>含 $n!$、$c^n$ 或 $(\cdot)^n$</td><td>$L\lt 1$ 絕對收斂；$L\gt 1$ 發散</td><td>$L=1$ 無效，退回前法</td></tr>
+</table>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 22（綜合診斷：依結構特徵快速配對審斂法）</span>
+  <p>判斷下列四個級數的斂散性（若為變號級數，請進一步區分絕對收斂或條件收斂）：</p>
+  <p>(a) $\displaystyle\sum_{n=1}^\infty \frac{n}{2n+1}$；　(b) $\displaystyle\sum_{n=1}^\infty \frac{3^n + 1}{4^n + n^2}$；　(c) $\displaystyle\sum_{n=1}^\infty \frac{(-1)^n n^2}{n^3 + 2}$；　(d) $\displaystyle\sum_{n=1}^\infty \frac{(-2)^n}{n!}$。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong></p>
+  <p>(a) <strong>發散檢驗法</strong>：$\lim_{n\to\infty} \frac{n}{2n+1} = \frac{1}{2} \ne 0$，直接判定<strong>發散</strong>。</p>
+  <p>(b) <strong>極限比較審斂法</strong>：分子主導項為 $3^n$、分母主導項為 $4^n$，選取收斂等比級數 $b_n = \left(\frac{3}{4}\right)^n$：
+  $$\lim_{n\to\infty} \frac{(3^n+1)/(4^n+n^2)}{3^n/4^n} = \lim_{n\to\infty} \frac{1 + 3^{-n}}{1 + n^2 4^{-n}} = 1 \in (0,\infty).$$
+  故原級數<strong>收斂</strong>。</p>
+  <p>(c) <strong>絕對收斂檢驗＋Leibniz 審斂法</strong>：先驗絕對值級數 $\sum \frac{n^2}{n^3+2}$，與 $\frac{1}{n}$ 極限比較得 $L=1$，故絕對值級數發散。再看原交錯級數，$b_n = \frac{n^2}{n^3+2} \gt 0$，其對應函數 $f(x)=\frac{x^2}{x^3+2}$ 之導數 $f'(x) = \frac{x(4-x^3)}{(x^3+2)^2} \lt 0$（當 $x \gt \sqrt[3]{4}\approx 1.59$），故 $b_n$ 從 $n=2$ 起嚴格遞減且 $\lim b_n = 0$。由 Leibniz 審斂法，原級數<strong>條件收斂</strong>。</p>
+  <p>(d) <strong>比值審斂法</strong>：出現階乘與指數，算比值極限
+  $$\lim_{n\to\infty} \left|\frac{(-2)^{n+1}/(n+1)!}{(-2)^n/n!}\right| = \lim_{n\to\infty} \frac{2}{n+1} = 0 \lt 1.$$
+  由比值審斂法，原級數<strong>絕對收斂</strong>。</p>
+  </div></details>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、常見錯誤與解題策略</h2>
+
+<div class="box warn">
+  <span class="label">⚠️ 五大常見錯誤檢核清單</span>
+  <ol>
+    <li><strong>誤把「$\lim_{n\to\infty} a_n = 0$」當成收斂條件</strong>：調和級數 $\sum \frac{1}{n}$ 滿足 $\frac{1}{n}\to 0$ 卻發散。$\lim a_n = 0$ 只代表「發散檢驗法沒抓到它」，絕不代表收斂。</li>
+    <li><strong>直接比較審斂法放縮方向弄反</strong>：證收斂必須找一個<strong>更大</strong>的收斂級數（$a_n \le b_n$）；證發散必須找一個<strong>更小</strong>的發散級數（$a_n \ge b_n$）。若寫出 $a_n \le \frac{1}{n}$（小於發散級數）或 $a_n \ge \frac{1}{n^2}$（大於收斂級數），完全得不出任何結論！</li>
+    <li><strong>忘記檢驗單調遞減條件</strong>：積分審斂法與 Leibniz 審斂法都要求尾段單調遞減。如例題 14 所示，缺乏單調遞減的交錯級數即使 $b_n\to 0$ 仍可能發散。</li>
+    <li><strong>誤將誤差上界反推的 $n$ 當成必要最小項數</strong>：由積分餘項界 $\int_n^\infty f \le \varepsilon$ 或交錯餘項界 $b_{n+1}\le \varepsilon$ 解出的 $n$ 僅為充分條件，正確敘述應為「取此 $n$ <strong>能保證</strong>誤差不超過 $\varepsilon$」。</li>
+    <li><strong>對條件收斂級數任意重排或亂用比值法</strong>：條件收斂級數不滿足無窮交換律（例題 17）；另外，對純代數有理式（如 $\frac{n}{n^3+1}$）套用比值或根值審斂法必得 $L=1$，徒耗時間，應直接改用極限比較審斂法。</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">🧭 三步驟解題心法</span>
+  <ul>
+    <li><strong>第一步（先掃極限）</strong>：目光先看 $a_n$ 當 $n\to\infty$ 是否趨近於 $0$，不是就立刻用發散檢驗法收工。</li>
+    <li><strong>第二步（辨認骨架）</strong>：有 $n!$ 或 $(\cdot)^n$ $\to$ 比值／根值法；有 $(-1)^n$ $\to$ 先剝符號看絕對收斂，不行再試 Leibniz；正項有理式或根式 $\to$ 抓主導項配極限比較；含 $\ln n$ 與 $\frac{1}{n}$ 的導數配對結構 $\to$ 積分審斂法。</li>
+    <li><strong>第三步（寫齊前提）</strong>：寫解答時務必補上審斂法的關鍵前提——正項性（$a_n\gt 0$）、單調遞減性（可透過 $f'(x)\lt 0$ 驗證）、以及參照級數的收斂理由（例如「$p=2\gt 1$ 之 $p$-級數收斂」）。</li>
+  </ul>
+</div>
+
+<!-- ===================== 八 ===================== -->
+<h2>八、隨堂練習</h2>
+<p>先獨立完成以下 8 題，再展開詳解核對步驟與審斂法前提是否完整。</p>
+
+<ol class="practice">
+  <li>判斷級數 $\displaystyle\sum_{n=1}^\infty \frac{2^{n+1} - 3^{n-1}}{6^n}$ 是否收斂；若收斂，求其精確總和。<div class="answer-space"></div></li>
+  <li>利用分項對消求級數 $\displaystyle\sum_{n=1}^\infty \frac{1}{(2n-1)(2n+1)}$ 的和。<div class="answer-space"></div></li>
+  <li>利用積分審斂法判斷 $\displaystyle\sum_{n=2}^\infty \frac{1}{n(\ln n)^2}$ 之斂散性。<div class="answer-space"></div></li>
+  <li>利用極限比較審斂法判斷 $\displaystyle\sum_{n=1}^\infty \frac{n+2}{\sqrt{n^5 + 4n + 1}}$ 之斂散性。<div class="answer-space"></div></li>
+  <li>已知交錯級數 $\displaystyle\sum_{n=1}^\infty \frac{(-1)^{n-1}}{n^2+1}$ 收斂。利用 Leibniz 餘項估計界，找出一個正整數 $n$，<strong>能保證</strong>以部分和 $s_n$ 逼近總和的誤差不超過 $10^{-2}$。<div class="answer-space"></div></li>
+  <li>判斷級數 $\displaystyle\sum_{n=1}^\infty \frac{(-1)^n}{\sqrt{n+3}}$ 為絕對收斂、條件收斂或發散。<div class="answer-space"></div></li>
+  <li>利用比值審斂法判斷 $\displaystyle\sum_{n=1}^\infty \frac{n^2 \cdot 2^n}{n!}$ 之斂散性。<div class="answer-space"></div></li>
+  <li>利用根值審斂法判斷 $\displaystyle\sum_{n=1}^\infty \left(\frac{3n-1}{2n+5}\right)^n$ 之斂散性。<div class="answer-space"></div></li>
+</ol>
+
+<details><summary>展開隨堂練習完整詳解</summary><div>
+  <ol>
+    <li>拆為兩個等比級數之差：
+    $$\frac{2^{n+1} - 3^{n-1}}{6^n} = 2\left(\frac{1}{3}\right)^n - \frac{1}{3}\left(\frac{1}{2}\right)^n.$$
+    因 $\left|\frac{1}{3}\right|\lt 1$ 與 $\left|\frac{1}{2}\right|\lt 1$，兩者皆收斂（注意指標從 $n=1$ 開始）：
+    $$\sum_{n=1}^\infty 2\left(\frac{1}{3}\right)^n = \frac{2/3}{1 - 1/3} = 1,\qquad \sum_{n=1}^\infty \frac{1}{3}\left(\frac{1}{2}\right)^n = \frac{1/6}{1 - 1/2} = \frac{1}{3}.$$
+    由線性運算性質，原級數收斂至 $1 - \dfrac{1}{3} = \dfrac{2}{3}$。</li>
+    <li>由部分分式得 $\dfrac{1}{(2n-1)(2n+1)} = \dfrac{1}{2}\left(\dfrac{1}{2n-1} - \dfrac{1}{2n+1}\right)$。計算部分和 $s_n$：
+    $$s_n = \frac{1}{2}\left[\left(1-\frac{1}{3}\right) + \left(\frac{1}{3}-\frac{1}{5}\right) + \cdots + \left(\frac{1}{2n-1}-\frac{1}{2n+1}\right)\right] = \frac{1}{2}\left(1 - \frac{1}{2n+1}\right).$$
+    取極限 $n\to\infty$，得 $\lim_{n\to\infty} s_n = \dfrac{1}{2}$。</li>
+    <li>令 $f(x)=\dfrac{1}{x(\ln x)^2}$，在 $[2,\infty)$ 上連續、正值且嚴格遞減。令 $u=\ln x$（$du=\frac{dx}{x}$）：
+    $$\int_2^\infty \frac{dx}{x(\ln x)^2} = \lim_{t\to\infty}\int_{\ln 2}^{\ln t} u^{-2}\,du = \lim_{t\to\infty}\left(\frac{1}{\ln 2} - \frac{1}{\ln t}\right) = \frac{1}{\ln 2} \lt \infty.$$
+    由積分審斂法，級數<strong>收斂</strong>。</li>
+    <li>分子主導項為 $n$、分母主導項為 $n^{5/2}$，選取收斂 $p$-級數 $b_n = \dfrac{1}{n^{3/2}}$（$p=\frac{3}{2}\gt 1$）。兩者皆正項且
+    $$\lim_{n\to\infty} \frac{(n+2)/\sqrt{n^5+4n+1}}{1/n^{3/2}} = \lim_{n\to\infty} \frac{1 + \frac{2}{n}}{\sqrt{1 + \frac{4}{n^4} + \frac{1}{n^5}}} = 1 \in (0,\infty).$$
+    由極限比較審斂法，原級數<strong>收斂</strong>。</li>
+    <li>設 $b_n = \dfrac{1}{n^2+1}\gt 0$，對所有 $n\ge 1$ 嚴格遞減且趨近於 $0$。由 Leibniz 餘項估計，$|R_n| \le b_{n+1} = \dfrac{1}{(n+1)^2+1}$。令
+    $$\frac{1}{(n+1)^2+1} \le 10^{-2} \iff (n+1)^2 + 1 \ge 100 \iff (n+1)^2 \ge 99.$$
+    因 $9^2=81\lt 99$ 而 $10^2=100\ge 99$，取 $n+1 \ge 10$，即 <strong>$n = 9$</strong> <strong>能保證</strong>誤差不超過 $10^{-2}$。</li>
+    <li>先看絕對值級數 $\sum_{n=1}^\infty \frac{1}{\sqrt{n+3}}$：與 $b_n = \frac{1}{\sqrt{n}}$ 做極限比較得 $L=1$，因 $p=\frac{1}{2}\le 1$ 故絕對值級數發散。再看原交錯級數，$b_n = \frac{1}{\sqrt{n+3}} \gt 0$ 嚴格遞減且趨近於 $0$，由 Leibniz 審斂法原級數收斂。故原級數為<strong>條件收斂</strong>。</li>
+    <li>設 $a_n = \dfrac{n^2 \cdot 2^n}{n!} \gt 0$，計算比值極限：
+    $$L = \lim_{n\to\infty} \frac{(n+1)^2 \cdot 2^{n+1}}{(n+1)!}\cdot\frac{n!}{n^2 \cdot 2^n} = \lim_{n\to\infty} \frac{2(n+1)}{n^2} = 0 \lt 1.$$
+    由比值審斂法，級數<strong>收斂</strong>。</li>
+    <li>取 $n$ 次方根求極限：
+    $$L = \lim_{n\to\infty} \sqrt[n]{\left(\frac{3n-1}{2n+5}\right)^n} = \lim_{n\to\infty} \frac{3n-1}{2n+5} = \frac{3}{2} \gt 1.$$
+    由根值審斂法，級數<strong>發散</strong>。</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 九 ===================== -->
+<h2>九、課後習題</h2>
+<p>第 1–8 題為計算與審斂綜合題，第 9–12 題為進階理論證明題。</p>
+
+<ol class="practice">
+  <li>利用分項對消證明級數 $\displaystyle\sum_{n=1}^\infty \frac{2}{n(n+1)(n+2)}$ 收斂並求其精確總和。</li>
+  <li>判斷下列兩級數之斂散性：(a) $\displaystyle\sum_{n=1}^\infty \frac{n}{\sqrt{n^2+1}}$；(b) $\displaystyle\sum_{n=1}^\infty \tan\!\left(\frac{1}{n^2}\right)$。</li>
+  <li>利用積分審斂法判斷 $\displaystyle\sum_{n=3}^\infty \frac{1}{n\ln n\cdot \ln(\ln n)}$ 之斂散性。</li>
+  <li>考慮收斂級數 $\displaystyle\sum_{n=1}^\infty \frac{1}{n^4}$。利用積分餘項估計上界，找出一個正整數 $n$，<strong>能保證</strong>以部分和 $s_n$ 逼近總和的誤差 $R_n \le 10^{-4}$。</li>
+  <li>利用極限比較審斂法的單向邊界情形（$L=0$），判斷 $\displaystyle\sum_{n=2}^\infty \frac{(\ln n)^2}{n^{3/2}}$ 之斂散性。</li>
+  <li>判斷下列兩級數為絕對收斂、條件收斂或發散：(a) $\displaystyle\sum_{n=1}^\infty \frac{(-1)^n \cos(n\pi)}{n^2}$；(b) $\displaystyle\sum_{n=2}^\infty \frac{(-1)^n}{\ln n}$。</li>
+  <li>考慮交錯級數 $\displaystyle\sum_{n=1}^\infty \frac{(-1)^{n-1}}{(2n-1)^2}$。驗證其收斂，並利用餘項估計界找出一個正整數 $n$，<strong>能保證</strong> $|R_n| \le 5\times 10^{-3}$。</li>
+  <li>判斷下列兩級數之斂散性：(a) $\displaystyle\sum_{n=1}^\infty \frac{(n!)^2 \cdot 3^n}{(2n)!}$；(b) $\displaystyle\sum_{n=1}^\infty \left(1 + \frac{1}{n}\right)^{-n^2}$。</li>
+  <li><strong>【進階證明】</strong>設 $a_n \gt 0$ 且 $\displaystyle\sum_{n=1}^\infty a_n$ 收斂。證明 $\displaystyle\sum_{n=1}^\infty a_n^2$ 與 $\displaystyle\sum_{n=1}^\infty \frac{a_n}{1+a_n}$ 皆收斂。</li>
+  <li><strong>【進階證明】</strong>設 $a_n \ge 0$ 且 $\displaystyle\sum_{n=1}^\infty a_n^2$ 收斂。證明 $\displaystyle\sum_{n=1}^\infty \frac{a_n}{n}$ 收斂。</li>
+  <li><strong>【進階證明：Cauchy 凝聚審斂法】</strong>設 $\{a_n\}$ 為正項單調遞減數列（$a_1 \ge a_2 \ge \cdots \gt 0$）。證明級數 $\displaystyle\sum_{n=1}^\infty a_n$ 收斂，若且唯若「凝聚級數」$\displaystyle\sum_{k=0}^\infty 2^k a_{2^k}$ 收斂。</li>
+  <li><strong>【進階證明：Abel 緩降定理】</strong>設 $\{a_n\}$ 為正項單調遞減數列且 $\displaystyle\sum_{n=1}^\infty a_n$ 收斂。證明必有 $\displaystyle\lim_{n\to\infty} n a_n = 0$。（注意：若去掉單調遞減條件，此結論不成立。）</li>
+</ol>
+
+<details><summary>展開課後習題完整詳解</summary><div>
+  <ol>
+    <li>觀察恆等式 $\dfrac{2}{n(n+1)(n+2)} = \dfrac{1}{n(n+1)} - \dfrac{1}{(n+1)(n+2)}$。計算第 $n$ 個部分和：
+    $$s_n = \sum_{k=1}^n \left(\frac{1}{k(k+1)} - \frac{1}{(k+1)(k+2)}\right) = \frac{1}{1\cdot 2} - \frac{1}{(n+1)(n+2)} = \frac{1}{2} - \frac{1}{(n+1)(n+2)}.$$
+    當 $n\to\infty$ 時，$\lim_{n\to\infty} s_n = \dfrac{1}{2}$，故級數收斂且總和為 $\dfrac{1}{2}$。</li>
+    <li>(a) $\displaystyle\lim_{n\to\infty}\frac{n}{\sqrt{n^2+1}} = \lim_{n\to\infty}\frac{1}{\sqrt{1+1/n^2}} = 1 \ne 0$，由發散檢驗法直接判定<strong>發散</strong>。<br>
+    (b) 對所有 $n\ge 1$，$0\lt \frac{1}{n^2}\le 1\lt \frac{\pi}{2}$，故 $\tan\left(\frac{1}{n^2}\right)\gt 0$。選取收斂 $p$-級數 $b_n = \frac{1}{n^2}$，算比值極限 $\displaystyle\lim_{n\to\infty}\frac{\tan(1/n^2)}{1/n^2} = \lim_{u\to 0}\frac{\tan u}{u} = 1\in(0,\infty)$，由極限比較審斂法，原級數<strong>收斂</strong>。</li>
+    <li>令 $f(x) = \dfrac{1}{x\ln x\cdot \ln(\ln x)}$。在 $[3,\infty)$ 上 $\ln x \ge \ln 3 \gt 1$，故 $\ln(\ln x)\gt 0$，$f(x)$ 連續、正值且嚴格遞減。令 $u = \ln(\ln x)$（$du = \frac{dx}{x\ln x}$）：
+    $$\int_3^t \frac{dx}{x\ln x\cdot \ln(\ln x)} = \int_{\ln(\ln 3)}^{\ln(\ln t)} \frac{du}{u} = \ln\bigl(\ln(\ln t)\bigr) - \ln\bigl(\ln(\ln 3)\bigr) \xrightarrow{t\to\infty} +\infty.$$
+    由積分審斂法，級數<strong>發散</strong>。</li>
+    <li>對 $f(x)=x^{-4}$（連續、正值、嚴格遞減），由定理 5(2) 餘項上界：
+    $$R_n \le \int_n^\infty \frac{1}{x^4}\,dx = \left[-\frac{1}{3x^3}\right]_n^\infty = \frac{1}{3n^3}.$$
+    令 $\dfrac{1}{3n^3} \le 10^{-4} \iff n^3 \ge \dfrac{10000}{3} \iff n \ge \sqrt[3]{\dfrac{10000}{3}} \approx 14.94$。故取 <strong>$n = 15$</strong> <strong>能保證</strong>誤差不超過 $10^{-4}$。</li>
+    <li>選取收斂的 $p$-級數 $b_n = \dfrac{1}{n^{5/4}}$（$p=\frac{5}{4}\gt 1$）。計算比值極限並連續兩次使用羅必達法則：
+    $$\lim_{n\to\infty}\frac{(\ln n)^2 / n^{3/2}}{1 / n^{5/4}} = \lim_{n\to\infty}\frac{(\ln n)^2}{n^{1/4}} = \lim_{x\to\infty}\frac{2(\ln x)/x}{\frac{1}{4}x^{-3/4}} = \lim_{x\to\infty}\frac{8\ln x}{x^{1/4}} = \lim_{x\to\infty}\frac{8/x}{\frac{1}{4}x^{-3/4}} = \lim_{x\to\infty}\frac{32}{x^{1/4}} = 0.$$
+    因 $L=0$ 且 $\sum b_n$ 收斂，由定理 8(2)，原級數<strong>收斂</strong>。</li>
+    <li>(a) 注意對所有整數 $n$ 有 $\cos(n\pi) = (-1)^n$，故分子 $(-1)^n \cos(n\pi) = (-1)^{2n} = 1$！原級數實為 $\sum_{n=1}^\infty \frac{1}{n^2}$（$p=2\gt 1$），為正項收斂級數，因此<strong>絕對收斂</strong>。<br>
+    (b) 先驗絕對值級數 $\sum_{n=2}^\infty \frac{1}{\ln n}$：由例題 11(b) 知其發散。再看原交錯級數，$b_n = \frac{1}{\ln n}\gt 0$ 對 $n\ge 2$ 嚴格遞減且 $\lim_{n\to\infty}\frac{1}{\ln n}=0$，由 Leibniz 審斂法收斂。故原級數為<strong>條件收斂</strong>。</li>
+    <li>設 $b_n = \dfrac{1}{(2n-1)^2}\gt 0$，對所有 $n\ge 1$ 嚴格遞減且趨近於 $0$，故由 Leibniz 審斂法收斂。餘項滿足 $|R_n| \le b_{n+1} = \dfrac{1}{(2n+1)^2}$。令
+    $$\frac{1}{(2n+1)^2} \le 5\times 10^{-3} = \frac{1}{200} \iff (2n+1)^2 \ge 200 \iff 2n+1 \ge \sqrt{200} \approx 14.142.$$
+    滿足 $2n+1 \ge 15$ 的最小正整數為 $n=7$。故取 <strong>$n = 7$</strong> <strong>能保證</strong> $|R_7| \le 5\times 10^{-3}$（驗算 $\frac{1}{15^2} = \frac{1}{225} \approx 0.00444 \le 0.005$）。</li>
+    <li>(a) 用比值審斂法：
+    $$L = \lim_{n\to\infty}\frac{((n+1)!)^2 \cdot 3^{n+1}}{(2n+2)!}\cdot\frac{(2n)!}{(n!)^2 \cdot 3^n} = \lim_{n\to\infty}\frac{3(n+1)^2}{(2n+2)(2n+1)} = \frac{3}{4} \lt 1,$$
+    故<strong>收斂</strong>。<br>
+    (b) 用根值審斂法：
+    $$L = \lim_{n\to\infty} \sqrt[n]{\left(1+\frac{1}{n}\right)^{-n^2}} = \lim_{n\to\infty} \left(1+\frac{1}{n}\right)^{-n} = \frac{1}{e} \lt 1,$$
+    故<strong>收斂</strong>。</li>
+    <li>因 $\sum_{n=1}^\infty a_n$ 收斂，由定理 3 知 $\lim_{n\to\infty} a_n = 0$。故存在正整數 $N$ 使對所有 $n\ge N$ 皆有 $0\lt a_n \lt 1$。兩邊同乘 $a_n\gt 0$ 得 $0\lt a_n^2 \lt a_n$；由直接比較審斂法（定理 7）與去頭性質（定理 2），$\sum_{n=1}^\infty a_n^2$ 收斂。又因 $a_n\gt 0$ 使 $1+a_n\gt 1$，對所有 $n\ge 1$ 皆有 $0\lt \dfrac{a_n}{1+a_n} \lt a_n$，再由直接比較審斂法得 $\sum_{n=1}^\infty \dfrac{a_n}{1+a_n}$ 亦收斂。$\blacksquare$</li>
+    <li>對所有 $n\ge 1$，由實數平方非負性 $\left(a_n - \frac{1}{n}\right)^2 \ge 0$ 展開得 $a_n^2 - \frac{2a_n}{n} + \frac{1}{n^2} \ge 0$，整理即得
+    $$0 \le \frac{a_n}{n} \le \frac{1}{2}\left(a_n^2 + \frac{1}{n^2}\right).$$
+    因已知 $\sum_{n=1}^\infty a_n^2$ 收斂且 $\sum_{n=1}^\infty \frac{1}{n^2}$ 為收斂 $p$-級數，由線性運算性質（定理 2），右側級數 $\sum_{n=1}^\infty \frac{1}{2}\left(a_n^2 + \frac{1}{n^2}\right)$ 收斂。由直接比較審斂法（定理 7），$\sum_{n=1}^\infty \frac{a_n}{n}$ 收斂。$\blacksquare$</li>
+    <li>記 $s_n = \sum_{j=1}^n a_j$ 與 $t_m = \sum_{k=0}^m 2^k a_{2^k}$，兩者皆為正項級數之遞增部分和數列，由定理 4 只需證「$\{s_n\}$ 有上界 $\iff$ $\{t_m\}$ 有上界」。利用 $\{a_n\}$ 單調遞減，將指標按 $2$ 的冪次分組：
+    <ul>
+      <li>對每個 $k\ge 1$，區間 $\{2^{k-1}+1,\dots, 2^k\}$ 共 $2^{k-1}$ 項，每項皆滿足 $a_{2^k} \le a_j \le a_{2^{k-1}}$，故
+      $$2^{k-1} a_{2^k} \le \sum_{j=2^{k-1}+1}^{2^k} a_j \le 2^{k-1} a_{2^{k-1}}.$$</li>
+      <li>將右側不等式對 $k=1,\dots,m$ 累加並加上 $a_1$，得 $s_{2^m} \le a_1 + \sum_{k=1}^m 2^{k-1}a_{2^{k-1}} = a_1 + t_{m-1} \le a_1 + t_m$；若 $\{t_m\}$ 有上界，則對任意 $n$ 取正整數 $m\ge 1$ 使 $2^m \ge n$，有 $s_n \le s_{2^m} \le a_1 + t_m$，故 $\{s_n\}$ 有上界。</li>
+      <li>將左側不等式對 $k=1,\dots,m$ 累加並加上 $\frac{1}{2}a_1$，得 $\frac{1}{2} t_m = \frac{1}{2}a_1 + \sum_{k=1}^m 2^{k-1} a_{2^k} \le s_{2^m}$；若 $\{s_n\}$ 有上界 $M$，則 $t_m \le 2M$，故 $\{t_m\}$ 有上界。</li>
+    </ul>
+    兩方向皆證畢，故原級數與凝聚級數同斂散。$\blacksquare$</li>
+    <li>設部分和數列 $s_n = \sum_{k=1}^n a_k$ 收斂至有限實數 $S$。對任意正整數 $m$，考慮差值 $s_{2m} - s_m = a_{m+1} + a_{m+2} + \cdots + a_{2m}$。因為 $\{a_n\}$ 正項且單調遞減，這 $m$ 項中的每一項皆不小於 $a_{2m}$，故
+    $$0 \lt m a_{2m} \le a_{m+1} + a_{m+2} + \cdots + a_{2m} = s_{2m} - s_m.$$
+    當 $m\to\infty$ 時，$s_{2m} - s_m \to S - S = 0$，由夾擠定理得 $\lim_{m\to\infty} m a_{2m} = 0$，從而偶數子數列滿足 $\lim_{m\to\infty} (2m) a_{2m} = 0$。對奇數指標 $2m+1$，利用 $0 \lt a_{2m+1} \le a_{2m}$ 得
+    $$0 \lt (2m+1) a_{2m+1} \le (2m+1) a_{2m} = (2m)a_{2m} + a_{2m} \xrightarrow{m\to\infty} 0 + 0 = 0.$$
+    偶數與奇數子數列皆趨近於 $0$，故 $\lim_{n\to\infty} n a_n = 0$。$\blacksquare$</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 十 ===================== -->
+<h2>十、重點整理</h2>
+<table>
+  <tr><th>單元主軸</th><th>核心定理／公式</th><th>關鍵要點</th></tr>
+  <tr><td>一、級數定義與基礎型</td><td>$s_n=\sum_{k=1}^n a_k$；等比 $\frac{a}{1-r}$；發散檢驗法</td><td>收斂看 $s_n$ 極限；$a_n\to 0$ 僅必要非充分（調和級數發散）</td></tr>
+  <tr><td>二、正項與積分審斂</td><td>單調有界；$\int_{n+1}^\infty f \le R_n \le \int_n^\infty f$；$p$-級數</td><td>$p\gt 1$ 收斂；$\sum \frac{1}{n(\ln n)^p}$ 亦以 $p\gt 1$ 為收斂界線</td></tr>
+  <tr><td>三、比較與極限比較</td><td>$0\le a_n\le b_n$；$L=\lim\frac{a_n}{b_n}$</td><td>抓分子分母主導項比對 $p$-級數；$L=0$ 與 $L=\infty$ 具單向判別力</td></tr>
+  <tr><td>四、交錯級數</td><td>Leibniz：$b_n\gt 0$ 遞減且 $b_n\to 0$；$|R_n|\le b_{n+1}$</td><td>偶奇部分和雙向夾擠；由 $b_{n+1}\le \varepsilon$ 得「能保證」誤差的 $n$</td></tr>
+  <tr><td>五、絕對與條件收斂</td><td>$\sum|a_n|$ 收斂 $\Rightarrow \sum a_n$ 收斂；Riemann 重排</td><td>絕對收斂保有交換律；條件收斂重排會改變總和（如 $\ln 2\to \frac{1}{2}\ln 2$）</td></tr>
+  <tr><td>六、比值與根值法</td><td>$L=\lim\left|\frac{a_{n+1}}{a_n}\right|$ 或 $\lim\sqrt[n]{|a_n|}$</td><td>專治階乘與 $n$ 次方；$L\lt 1$ 絕對收斂、$L\gt 1$ 發散、$L=1$ 無效</td></tr>
+</table>
+
+<div class="box ext">
+  <span class="label">🚀 後續延伸預告：從「常數項級數」邁向「冪級數與泰勒展開」</span>
+  <p>本課處理的每一項 $a_n$ 都是固定的實數；在下一課（<a href="lesson_8_冪級數、泰勒級數與收斂半徑.html">第 8 課〈冪級數、泰勒級數與收斂半徑〉</a>）中，我們要把變數 $x$ 引進級數，研究形如 $\sum_{n=0}^\infty c_n(x-a)^n$ 的<strong>冪級數</strong>。本課學到的比值審斂法、根值審斂法與端點審斂技巧（$p$-級數、Leibniz、比較法）將全面上陣，用來鎖定冪級數的收斂半徑與收斂區間，並進一步把 $e^x, \sin x, \cos x, \ln(1+x)$ 展開成無窮多項式——屆時你也能親手驗證例題 17 中交錯調和級數總和為何恰好等於 $\ln 2$，並銜接後續多變數微積分單元的近似與展開工具！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_6_參數方程式與極坐標微積分.html">&larr; 第 6 課 參數方程式與極坐標微積分</a>
+  <a href="index.html">大學微積分目錄</a>
+  <a href="lesson_8_冪級數、泰勒級數與收斂半徑.html">第 8 課 冪級數、泰勒級數與收斂半徑 &rarr;</a>
+</footer>
+
+</div>
+</body>
+</html>

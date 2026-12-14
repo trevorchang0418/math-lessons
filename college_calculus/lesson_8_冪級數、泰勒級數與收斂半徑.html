@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大學微積分｜第 8 課 冪級數、泰勒級數與收斂半徑</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">大學微積分</a> › 第 8 課</nav>
+
+<header class="lesson">
+  <div class="tag">大學微積分・第 8 課</div>
+  <h1>冪級數、泰勒級數與收斂半徑</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>辨別函數列與函數項級數的<strong>逐點收斂</strong>與<strong>均勻收斂（Uniform Convergence）</strong>，理解 $f_n(x)=x^n$ 在 $[0,1]$ 上逐點收斂卻破壞連續性的反例，並完整證明 <strong>Weierstrass $M$-檢驗法</strong>、均勻收斂保持連續性與均勻收斂允許逐項積分。</li>
+    <li>掌握<strong>冪級數 $\sum_{n=0}^\infty c_n(x-a)^n$</strong> 的收斂結構（$R=0$、$0\lt R\lt\infty$、$R=\infty$ 三種情形），能以 <strong>Cauchy-Hadamard 公式</strong>與比值公式求收斂半徑 $R$，並系統化檢驗端點 $x=a\pm R$ 以確定完整收斂區間。</li>
+    <li>證明冪級數在收斂區間內部的<strong>逐項微分與逐項積分定理</strong>（收斂半徑不變，但端點收斂性可能改變），並能運用 <strong>Abel 邊界連續定理</strong>（本課不證）推導 $\ln 2$ 與 $\frac{\pi}{4}$ 等著名級數和。</li>
+    <li>完整證明<strong>帶 Lagrange 餘項的泰勒定理</strong>，能以餘項上界進行數值逼近誤差估計，並正確反推「能保證誤差不超過 $\varepsilon$」的多項式階數 $n$。</li>
+    <li>熟練運用 $e^x, \sin x, \cos x, \frac{1}{1-x}, \ln(1+x), \arctan x$ 與二項級數 $(1+x)^\alpha$ 的 Maclaurin 展開，搭配代換、乘除與逐項微積分處理新展開、極限計算與非初等積分（如 $\int_0^1 e^{-x^2}\,dx$）的高精度近似。</li>
+    <li>完整證明 $f(x)=e^{-1/x^2}$（$x\ne 0$）、$f(0)=0$ 的各階導數在原點皆為 $0$，徹底破除「$C^\infty$ 無限次可微就等於可泰勒展開」的常見迷思。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識與銜接地圖</span>
+  <p>本課是單變數微積分的壓軸總整理，會把前面七課的極限、微分、積分與常數項級數全部串接成一套強大的函數表示理論：</p>
+  <ul>
+    <li><strong>實數完備性、$\varepsilon$-$\delta$ 連續性與上確界</strong>（<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課〈實數完備性與極限嚴格理論〉</a>）：數列 Cauchy 準則、上確界與連續函數的極限運算。</li>
+    <li><strong>Rolle 定理與中值定理體系</strong>（<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">本冊第 2 課〈中值定理體系、隱微分與牛頓法〉</a>）：Rolle 定理、Lagrange 中值定理與高階導數。</li>
+    <li><strong>超越函數的微積分</strong>（<a href="lesson_3_超越函數的微積分.html">本冊第 3 課〈超越函數的微積分〉</a>）：$e^x, \ln x, \sin x, \cos x, \arctan x, \arcsin x$ 的導數與基本性質。</li>
+    <li><strong>黎曼積分與微積分基本定理</strong>（<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課〈黎曼積分嚴格理論與系統積分技巧〉</a>）：定積分保序性、三角不等式與 FTC I &amp; II。</li>
+    <li><strong>常數項無窮級數審斂法</strong>（<a href="lesson_7_無窮級數與審斂法.html">本冊第 7 課〈無窮級數與審斂法〉</a>）：幾何級數、$p$-級數、比較審斂法、比值與根值審斂法、交錯級數審斂法與餘項估計。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 全課故事線：把任意平滑函數「寫成無窮次多項式」的理論與邊界</span>
+  <p>多項式是微積分世界裡最溫馴的函數：加減乘除、微分、積分全都輕而易舉。我們自然會問：像 $e^x$、$\sin x$、$\ln(1+x)$ 甚至沒有初等反導函數的 $e^{-x^2}$，能不能表示成「無窮次多項式」$\sum_{n=0}^\infty c_n(x-a)^n$？</p>
+  <ol>
+    <li><strong>分析地基（第一節）</strong>：把無窮多個函數加起來，要小心「極限能不能與連續性、積分交換」。我們引入<strong>均勻收斂</strong>與 <strong>Weierstrass $M$-檢驗法</strong>，建立逐項運算的嚴格通行證。</li>
+    <li><strong>冪級數的疆界與微積分（第二、三節）</strong>：冪級數的收斂集合不是單點 $\{a\}$、全實數 $\mathbb{R}$，就是一個以 $a$ 為中心的對稱區間 $(a-R,a+R)$（視情況加上端點）！在收斂區間內部，冪級數如多項式般可以自由<strong>逐項微分與逐項積分</strong>，且收斂半徑完全不變。</li>
+    <li><strong>泰勒展開與實戰威力（第四、五、六節）</strong>：透過<strong>帶 Lagrange 餘項的泰勒定理</strong>，我們將函數展開成泰勒級數，建立常用 Maclaurin 展開工具箱，一口氣解決複雜極限、級數求和與非初等積分近似。</li>
+    <li><strong>理論的真相與邊界（第七節）</strong>：無限次可微（$C^\infty$）是否就保證函數等於自己的泰勒級數？我們將親手剖析反例 $e^{-1/x^2}$，看見「平滑」與「解析」之間令人震撼的鴻溝。</li>
+  </ol>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、函數項級數與均勻收斂（Uniform Convergence）</h2>
+
+<h3>1.1 逐點收斂 vs 均勻收斂</h3>
+<p>在<a href="lesson_7_無窮級數與審斂法.html">本冊第 7 課〈無窮級數與審斂法〉</a>中，我們處理的是「常數項級數」$\sum a_n$，每一項都是固定的實數。現在，我們把每一項升級成定義在集合 $D\subseteq\mathbb{R}$ 上的函數 $f_n(x)$，考慮<strong>函數列 $\{f_n(x)\}$</strong> 與<strong>函數項級數 $\sum_{n=1}^\infty u_n(x)$</strong>。</p>
+<p>當我們說一列函數 $f_n(x)$ 逼近極限函數 $f(x)$ 時，其實存在兩種強度截然不同的「收斂」概念：一種是每個 $x$ 各自為政、不管別人速度的<strong>逐點收斂</strong>；另一種是全體 $x\in D$ 齊頭並進、受同一個節拍控管的<strong>均勻收斂</strong>。</p>
+
+<div class="box def">
+  <span class="label">📘 定義 1（函數列之逐點收斂與均勻收斂）</span>
+  <p>設 $\{f_n\}$ 為定義在集合 $D\subseteq\mathbb{R}$ 上的實值函數列，$f:D\to\mathbb{R}$ 為一函數。</p>
+  <ol>
+    <li><strong>逐點收斂（Pointwise Convergence）</strong>：若對每一個固定的 $x\in D$，數列 $\{f_n(x)\}$ 皆收斂於 $f(x)$，即
+    $$\forall x\in D,\ \forall \varepsilon\gt 0,\ \exists N=N(\varepsilon,x)\in\mathbb{N}\ \text{使得}\ \forall n\ge N,\ |f_n(x)-f(x)|\lt\varepsilon,$$
+    則稱 $f_n$ 在 $D$ 上<strong>逐點收斂</strong>於 $f$。注意此處 $N$ 可以同時依賴 $\varepsilon$ 與點 $x$。</li>
+    <li><strong>均勻收斂（Uniform Convergence）</strong>：若
+    $$\forall \varepsilon\gt 0,\ \exists N=N(\varepsilon)\in\mathbb{N}\ \text{使得}\ \forall n\ge N,\ \forall x\in D,\ |f_n(x)-f(x)|\lt\varepsilon,$$
+    則稱 $f_n$ 在 $D$ 上<strong>均勻收斂</strong>於 $f$（常記為 $f_n\rightrightarrows f$）。關鍵差異在於：門檻 $N(\varepsilon)$ 只與 $\varepsilon$ 有關，對所有 $x\in D$ 一體適用。等價地，定義上確界範數 $M_n=\sup_{x\in D}|f_n(x)-f(x)|$，則 $f_n\rightrightarrows f$ 於 $D$ 若且唯若 $\lim_{n\to\infty} M_n = 0$。</li>
+  </ol>
+  <p>（註：上述「$\forall n\ge N,\ \forall x\in D,\ |f_n(x)-f(x)|\lt\varepsilon$」與「$\lim_{n\to\infty}\sup_{x\in D}|f_n(x)-f(x)|=0$」的等價性可直接由上確界定義驗證：若前者成立，則對 $n\ge N$ 有 $\sup_{x\in D}|f_n(x)-f(x)|\le\varepsilon$；反之若 $\sup_{x\in D}|f_n(x)-f(x)|\lt\varepsilon$，則對一切 $x\in D$ 皆有 $|f_n(x)-f(x)|\lt\varepsilon$。）</p>
+</div>
+
+<p>幾何上，均勻收斂的意思是：在極限曲線 $y=f(x)$ 的上下各畫出一條寬度為 $\varepsilon$ 的帶狀管道 $(f(x)-\varepsilon,\ f(x)+\varepsilon)$，只要 $n$ 夠大，整條曲線 $y=f_n(x)$ 在整個 $D$ 上都會完全落進這條管道裡，沒有任何一點跑出去。而逐點收斂只要求在每個垂直切片 $x$ 上最終進入管道，不同 $x$ 進入的時間可以毫無上限地拖延——這會導致什麼災難？看下面的反例便一目了然。</p>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 1（逐點收斂未必保持連續性：$f_n(x)=x^n$）</span>
+  <p>考慮定義在閉區間 $[0,1]$ 上的連續函數列 $f_n(x)=x^n$（$n=1,2,3,\dots$）。</p>
+  <ol>
+    <li>求 $f_n$ 在 $[0,1]$ 上的逐點極限函數 $f(x)$。</li>
+    <li>證明 $f_n$ 在 $[0,1]$ 上<strong>並非</strong>均勻收斂於 $f$。</li>
+    <li>證明對任意固定的 $r\in(0,1)$，$f_n$ 在閉區間 $[0,r]$ 上<strong>均勻收斂</strong>於 $0$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong></p>
+  <ol>
+    <li>當 $0\le x\lt 1$ 時，$\lim_{n\to\infty} x^n = 0$；當 $x=1$ 時，$f_n(1)=1^n=1\to 1$。因此逐點極限函數為
+    $$f(x)=\begin{cases} 0, & 0\le x\lt 1, \\ 1, & x=1. \end{cases}$$
+    雖然每一個 $f_n(x)=x^n$ 都是 $[0,1]$ 上的連續多項式，但它們的逐點極限 $f(x)$ 在 $x=1$ 處竟然發生跳躍不連續！</li>
+    <li>計算 $f_n$ 與 $f$ 在 $[0,1]$ 上的最大偏差：
+    $$\sup_{x\in[0,1]}|f_n(x)-f(x)| = \sup_{x\in[0,1)} x^n = 1.$$
+    （因為對任意 $n$，當 $x\to 1^-$ 時 $x^n\to 1$，例如取 $x_n = (1/2)^{1/n}\in(0,1)$ 就有 $|f_n(x_n)-f(x_n)|=1/2$ 永不趨近 $0$。）由於 $\sup_{x\in[0,1]}|f_n(x)-f(x)|=1\not\to 0$，故 $f_n$ 在 $[0,1]$ 上非均勻收斂。</li>
+    <li>若把定義域縮回 $[0,r]$（其中 $0\lt r\lt 1$），則對所有 $x\in[0,r]$ 皆有
+    $$|f_n(x)-0| = x^n \le r^n.$$
+    於是 $\sup_{x\in[0,r]}|f_n(x)-0| = r^n$。因 $0\lt r\lt 1$，當 $n\to\infty$ 時 $r^n\to 0$，故 $f_n\rightrightarrows 0$ 於 $[0,r]$。</li>
+  </ol>
+  </div></details>
+</div>
+
+<figure>
+  <svg viewBox="0 0 580 310" width="580" height="310" style="max-width:580px;width:100%;height:auto;" role="img" aria-label="函數列 x 的 n 次方在閉區間 0 到 1 上逐點收斂於不連續函數之示意圖">
+    <defs>
+      <marker id="arr-s1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+      </marker>
+    </defs>
+    <!-- Highlight uniform region [0, r] with r=0.75 -> x=370 -->
+    <rect x="70" y="55" width="300" height="200" fill="#ecfdf5" opacity="0.6"/>
+    <line x1="370" y1="55" x2="370" y2="255" stroke="#059669" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="220" y="44" font-size="12" fill="#047857" text-anchor="middle">在 [0, r] (r &lt; 1) 上均勻收斂於 0</text>
+    <!-- Grid / reference lines -->
+    <line x1="70" y1="55" x2="470" y2="55" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="470" y1="55" x2="470" y2="255" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+    <!-- Axes -->
+    <line x1="45" y1="255" x2="530" y2="255" stroke="#5f6b7a" stroke-width="1.8" marker-end="url(#arr-s1)"/>
+    <line x1="70" y1="280" x2="70" y2="25" stroke="#5f6b7a" stroke-width="1.8" marker-end="url(#arr-s1)"/>
+    <text x="538" y="259" font-size="13" fill="#5f6b7a" font-style="italic">x</text>
+    <text x="64" y="18" font-size="13" fill="#5f6b7a" font-style="italic">y</text>
+    <!-- Ticks -->
+    <text x="63" y="272" font-size="12" fill="#475569" text-anchor="end">0</text>
+    <text x="370" y="272" font-size="12" fill="#047857" text-anchor="middle">r</text>
+    <text x="470" y="272" font-size="12" fill="#475569" text-anchor="middle">1</text>
+    <text x="60" y="59" font-size="12" fill="#475569" text-anchor="end">1</text>
+    <!-- Curves f_n(x) = x^n -->
+    <path d="M 70.0,255.0 L 75.0,252.5 L 80.0,250.0 L 85.0,247.5 L 90.0,245.0 L 95.0,242.5 L 100.0,240.0 L 105.0,237.5 L 110.0,235.0 L 115.0,232.5 L 120.0,230.0 L 125.0,227.5 L 130.0,225.0 L 135.0,222.5 L 140.0,220.0 L 145.0,217.5 L 150.0,215.0 L 155.0,212.5 L 160.0,210.0 L 165.0,207.5 L 170.0,205.0 L 175.0,202.5 L 180.0,200.0 L 185.0,197.5 L 190.0,195.0 L 195.0,192.5 L 200.0,190.0 L 205.0,187.5 L 210.0,185.0 L 215.0,182.5 L 220.0,180.0 L 225.0,177.5 L 230.0,175.0 L 235.0,172.5 L 240.0,170.0 L 245.0,167.5 L 250.0,165.0 L 255.0,162.5 L 260.0,160.0 L 265.0,157.5 L 270.0,155.0 L 275.0,152.5 L 280.0,150.0 L 285.0,147.5 L 290.0,145.0 L 295.0,142.5 L 300.0,140.0 L 305.0,137.5 L 310.0,135.0 L 315.0,132.5 L 320.0,130.0 L 325.0,127.5 L 330.0,125.0 L 335.0,122.5 L 340.0,120.0 L 345.0,117.5 L 350.0,115.0 L 355.0,112.5 L 360.0,110.0 L 365.0,107.5 L 370.0,105.0 L 375.0,102.5 L 380.0,100.0 L 385.0,97.5 L 390.0,95.0 L 395.0,92.5 L 400.0,90.0 L 405.0,87.5 L 410.0,85.0 L 415.0,82.5 L 420.0,80.0 L 425.0,77.5 L 430.0,75.0 L 435.0,72.5 L 440.0,70.0 L 445.0,67.5 L 450.0,65.0 L 455.0,62.5 L 460.0,60.0 L 465.0,57.5 L 470.0,55.0" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+    <path d="M 70.0,255.0 L 75.0,255.0 L 80.0,254.9 L 85.0,254.7 L 90.0,254.5 L 95.0,254.2 L 100.0,253.9 L 105.0,253.5 L 110.0,253.0 L 115.0,252.5 L 120.0,251.9 L 125.0,251.2 L 130.0,250.5 L 135.0,249.7 L 140.0,248.9 L 145.0,248.0 L 150.0,247.0 L 155.0,246.0 L 160.0,244.9 L 165.0,243.7 L 170.0,242.5 L 175.0,241.2 L 180.0,239.9 L 185.0,238.5 L 190.0,237.0 L 195.0,235.5 L 200.0,233.9 L 205.0,232.2 L 210.0,230.5 L 215.0,228.7 L 220.0,226.9 L 225.0,225.0 L 230.0,223.0 L 235.0,221.0 L 240.0,218.9 L 245.0,216.7 L 250.0,214.5 L 255.0,212.2 L 260.0,209.9 L 265.0,207.5 L 270.0,205.0 L 275.0,202.5 L 280.0,199.9 L 285.0,197.2 L 290.0,194.5 L 295.0,191.7 L 300.0,188.9 L 305.0,186.0 L 310.0,183.0 L 315.0,180.0 L 320.0,176.9 L 325.0,173.7 L 330.0,170.5 L 335.0,167.2 L 340.0,163.9 L 345.0,160.5 L 350.0,157.0 L 355.0,153.5 L 360.0,149.9 L 365.0,146.2 L 370.0,142.5 L 375.0,138.7 L 380.0,134.9 L 385.0,131.0 L 390.0,127.0 L 395.0,123.0 L 400.0,118.9 L 405.0,114.7 L 410.0,110.5 L 415.0,106.2 L 420.0,101.9 L 425.0,97.5 L 430.0,93.0 L 435.0,88.5 L 440.0,83.9 L 445.0,79.2 L 450.0,74.5 L 455.0,69.7 L 460.0,64.9 L 465.0,60.0 L 470.0,55.0" fill="none" stroke="#64748b" stroke-width="1.8"/>
+    <path d="M 70.0,255.0 L 145.0,255.0 L 175.0,254.8 L 205.0,254.1 L 230.0,253.0 L 255.0,250.8 L 280.0,247.0 L 305.0,241.0 L 330.0,231.8 L 355.0,218.3 L 380.0,199.1 L 400.0,178.6 L 420.0,152.4 L 440.0,119.6 L 455.0,89.8 L 470.0,55.0" fill="none" stroke="#3b82f6" stroke-width="2"/>
+    <path d="M 70.0,255.0 L 305.0,254.9 L 340.0,254.4 L 365.0,252.9 L 385.0,249.4 L 405.0,241.0 L 420.0,228.0 L 435.0,204.4 L 445.0,179.0 L 455.0,142.3 L 465.0,89.4 L 470.0,55.0" fill="none" stroke="#2563eb" stroke-width="2.1"/>
+    <path d="M 70.0,255.0 L 400.0,254.9 L 420.0,254.0 L 435.0,249.9 L 445.0,239.9 L 455.0,211.6 L 460.0,182.4 L 465.0,134.1 L 470.0,55.0" fill="none" stroke="#1d4ed8" stroke-width="2.3"/>
+    <!-- Pointwise limit function f(x) -->
+    <line x1="70" y1="255" x2="465" y2="255" stroke="#dc2626" stroke-width="3"/>
+    <circle cx="470" cy="255" r="4.5" fill="#ffffff" stroke="#dc2626" stroke-width="2.2"/>
+    <circle cx="470" cy="55" r="4.5" fill="#dc2626"/>
+    <!-- Curve labels -->
+    <text x="195" y="172" font-size="12" fill="#64748b">n = 1</text>
+    <text x="275" y="182" font-size="12" fill="#475569">n = 2</text>
+    <text x="330" y="213" font-size="12" fill="#2563eb">n = 5</text>
+    <text x="415" y="205" font-size="12" fill="#1d4ed8">n = 15</text>
+    <text x="480" y="150" font-size="12" fill="#1e3a8a">n = 40</text>
+    <!-- Limit label -->
+    <text x="482" y="59" font-size="12" fill="#dc2626" font-weight="bold">f(1) = 1</text>
+    <text x="470" y="294" text-anchor="middle" font-size="11.5" fill="#dc2626">極限 f(x) 在 x=1 斷裂</text>
+  </svg>
+  <figcaption>圖 1：$f_n(x)=x^n$ 在 $[0,1]$ 上隨 $n$ 增大，曲線在 $x=1$ 附近形成越來越陡的「懸崖」，逐點收斂於不連續函數 $f(x)$；但若避開端點 $1$，在任意 $[0,r]$（$r\lt 1$）上則均勻收斂於 $0$。</figcaption>
+</figure>
+
+<h3>1.2 函數項級數與 Weierstrass $M$-檢驗法</h3>
+<div class="box def">
+  <span class="label">📘 定義 2（函數項級數之逐點收斂與均勻收斂）</span>
+  <p>設 $u_n:D\to\mathbb{R}$（$n=1,2,\dots$），定義其第 $N$ 個<strong>部分和函數</strong>為 $S_N(x)=\sum_{n=1}^N u_n(x)$。若部分和函數列 $\{S_N(x)\}$ 在 $D$ 上逐點收斂（或均勻收斂）於 $S(x)$，則稱函數項級數 $\sum_{n=1}^\infty u_n(x)$ 在 $D$ 上<strong>逐點收斂</strong>（或<strong>均勻收斂</strong>）於和函數 $S(x)$。</p>
+</div>
+
+<p>在實務上，直接去估計 $\sup_{x\in D}|S(x)-S_N(x)|$ 往往不容易，因為我們根本不知道和函數 $S(x)$ 的封閉公式！這時，<strong>Weierstrass $M$-檢驗法</strong>提供了最乾淨俐落的充分條件：只要每一項 $|u_n(x)|$ 都能被一個與 $x$ 無關的常數 $M_n$ 壓住，且常數級數 $\sum M_n$ 收斂，整個函數項級數就必然在 $D$ 上絕對且均勻收斂。</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 1（Weierstrass $M$-檢驗法）</span>
+  <p>設函數列 $\{u_n\}$ 定義在 $D\subseteq\mathbb{R}$ 上，若存在非負實數列 $\{M_n\}$ 滿足：</p>
+  <ol>
+    <li>對所有 $n\ge 1$ 與所有 $x\in D$，皆有 $|u_n(x)|\le M_n$；</li>
+    <li>常數項級數 $\sum_{n=1}^\infty M_n$ 收斂。</li>
+  </ol>
+  <p>則級數 $\sum_{n=1}^\infty u_n(x)$ 在 $D$ 上<strong>絕對收斂</strong>且<strong>均勻收斂</strong>。</p>
+  <details><summary>展開完整證明</summary><div>
+    <p><strong>證明：</strong>先看逐點絕對收斂。對每個固定的 $x\in D$，因 $0\le |u_n(x)|\le M_n$ 且 $\sum_{n=1}^\infty M_n$ 收斂，由正項級數的比較審斂法知 $\sum_{n=1}^\infty |u_n(x)|$ 收斂，從而 $\sum_{n=1}^\infty u_n(x)$ 在 $D$ 上逐點絕對收斂；記其和函數為 $S(x)=\sum_{n=1}^\infty u_n(x)$，部分和為 $S_N(x)=\sum_{n=1}^N u_n(x)$。</p>
+    <p>接著證明均勻收斂。對任意 $x\in D$ 與任意 $m\gt N\ge 1$，由三角不等式得
+    $$|S_m(x)-S_N(x)| = \left|\sum_{n=N+1}^m u_n(x)\right| \le \sum_{n=N+1}^m |u_n(x)| \le \sum_{n=N+1}^m M_n.$$
+    固定 $x$ 與 $N$，令 $m\to\infty$，左端趨近於 $|S(x)-S_N(x)|$，右端趨近於常數級數的餘項 $\sum_{n=N+1}^\infty M_n$，由極限保序性得
+    $$|S(x)-S_N(x)| \le \sum_{n=N+1}^\infty M_n \qquad (\forall x\in D).$$
+    由於 $\sum_{n=1}^\infty M_n$ 收斂，其餘項滿足 $\lim_{N\to\infty}\sum_{n=N+1}^\infty M_n = 0$。故對任意 $\varepsilon\gt 0$，存在僅與 $\varepsilon$ 有關的 $N_0\in\mathbb{N}$，使得當 $N\ge N_0$ 時 $\sum_{n=N+1}^\infty M_n \lt \varepsilon$，從而對所有 $x\in D$ 皆有 $|S(x)-S_N(x)|\lt\varepsilon$。證畢。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 2（用 Weierstrass $M$-檢驗法證明全實數軸均勻收斂）</span>
+  <p>證明函數項級數 $\displaystyle\sum_{n=1}^\infty \frac{\cos(nx)}{n^2}$ 在全實數 $\mathbb{R}$ 上絕對且均勻收斂。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong>對所有 $x\in\mathbb{R}$ 與所有 $n\ge 1$，因 $|\cos(nx)|\le 1$，故
+  $$\left|\frac{\cos(nx)}{n^2}\right| \le \frac{1}{n^2}.$$
+  取 $M_n = \dfrac{1}{n^2}$。由於 $\sum_{n=1}^\infty \frac{1}{n^2}$ 為 $p=2\gt 1$ 的收斂 $p$-級數，由 <strong>Weierstrass $M$-檢驗法（定理 1）</strong>即得原級數在 $\mathbb{R}$ 上絕對且均勻收斂。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 3（閉區間上 vs 開區間上的均勻收斂性比較）</span>
+  <p>比較下列兩個級數的均勻收斂範圍：(a) $\displaystyle\sum_{n=1}^\infty \frac{x^n}{n^2}$ 在 $[-1,1]$ 上；(b) $\displaystyle\sum_{n=0}^\infty x^n$ 在 $(-1,1)$ 與 $[-r,r]$（$0\lt r\lt 1$）上。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong></p>
+  <ol>
+    <li>(a) 對所有 $x\in[-1,1]$，有 $\left|\dfrac{x^n}{n^2}\right| \le \dfrac{1}{n^2} = M_n$，且 $\sum_{n=1}^\infty \frac{1}{n^2}$ 收斂，故由 $M$-檢驗法知 $\sum_{n=1}^\infty \frac{x^n}{n^2}$ 在整個閉區間 $[-1,1]$ 上均勻收斂。</li>
+    <li>(b) 對幾何級數 $\sum_{n=0}^\infty x^n$，在開區間 $(-1,1)$ 上和函數為 $\frac{1}{1-x}$，餘項為
+    $$\left|\frac{1}{1-x}-\sum_{n=0}^N x^n\right| = \frac{|x|^{N+1}}{1-x}.$$
+    對任何固定的 $N$，當 $x\to 1^-$ 時 $\dfrac{|x|^{N+1}}{1-x}\to +\infty$，因此 $\sup_{x\in(-1,1)}|S(x)-S_N(x)| = +\infty$，故在整個 $(-1,1)$ 上<strong>非均勻收斂</strong>！然而，一旦縮小到任意內部閉區間 $[-r,r]$（$0\lt r\lt 1$），便有 $|x^n|\le r^n = M_n$ 且幾何級數 $\sum_{n=0}^\infty r^n$ 收斂，由 $M$-檢驗法知它在 $[-r,r]$ 上<strong>均勻收斂</strong>。</li>
+  </ol>
+  </div></details>
+</div>
+
+<h3>1.3 均勻收斂保持連續性與逐項積分</h3>
+<p>為何分析學如此重視均勻收斂？因為只要收斂是均勻的，我們就不會再遇到例題 1 那種「連續函數逼近出不連續函數」的意外，也能放心地把「無窮和」與「定積分」交換順序！</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 2（均勻收斂保持連續性）</span>
+  <p>設函數列 $\{f_n\}$ 在 $D\subseteq\mathbb{R}$ 上均勻收斂於 $f$，且每個 $f_n$ 在點 $c\in D$ 連續，則極限函數 $f$ 在點 $c$ 亦連續。特別地，若 $\sum_{n=1}^\infty u_n(x)$ 在 $D$ 上均勻收斂且每項 $u_n$ 皆在 $D$ 上連續，則和函數 $S(x)=\sum_{n=1}^\infty u_n(x)$ 在 $D$ 上連續。</p>
+  <details><summary>展開完整證明（經典 $\varepsilon/3$ 論證）</summary><div>
+    <p><strong>證明：</strong>任給 $\varepsilon\gt 0$。因 $f_n\rightrightarrows f$ 於 $D$，存在 $N\in\mathbb{N}$ 使得對一切 $x\in D$ 皆有
+    $$|f_N(x)-f(x)| \lt \frac{\varepsilon}{3}.$$
+    固定這個 $N$。因 $f_N$ 在點 $c$ 連續，存在 $\delta\gt 0$ 使得只要 $x\in D$ 且 $|x-c|\lt\delta$，便有
+    $$|f_N(x)-f_N(c)| \lt \frac{\varepsilon}{3}.$$
+    於是對所有滿足 $x\in D$ 且 $|x-c|\lt\delta$ 的 $x$，由三角不等式得
+    $$|f(x)-f(c)| \le |f(x)-f_N(x)| + |f_N(x)-f_N(c)| + |f_N(c)-f(c)| \lt \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon.$$
+    故 $f$ 在點 $c$ 連續。對於函數項級數 $\sum u_n$，其部分和 $S_N=\sum_{n=1}^N u_n$ 為有限個連續函數之和必連續，由前半部即得和函數 $S$ 連續。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box thm">
+  <span class="label">📐 定理 3（均勻收斂允許逐項積分）</span>
+  <p>設 $\{f_n\}$ 為閉區間 $[a,b]$ 上的連續函數列，且 $f_n\rightrightarrows f$ 於 $[a,b]$，則 $f$ 在 $[a,b]$ 上連續（故黎曼可積），且極限與積分可交換：</p>
+  $$\lim_{n\to\infty}\int_a^b f_n(x)\,dx = \int_a^b f(x)\,dx.$$
+  <p>等價地，若連續函數項級數 $\sum_{n=1}^\infty u_n(x)$ 在 $[a,b]$ 上均勻收斂於 $S(x)$，則可逐項積分：</p>
+  $$\int_a^b \left(\sum_{n=1}^\infty u_n(x)\right)dx = \sum_{n=1}^\infty \int_a^b u_n(x)\,dx.$$
+  <details><summary>展開完整證明</summary><div>
+    <p><strong>證明：</strong>由定理 2 知 $f$ 在 $[a,b]$ 上連續，由<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課〈黎曼積分嚴格理論與系統積分技巧〉</a>知 $f$ 黎曼可積。記 $M_n = \sup_{x\in[a,b]}|f_n(x)-f(x)|$，因均勻收斂有 $\lim_{n\to\infty} M_n = 0$。由定積分的三角不等式得
+    $$\left|\int_a^b f_n(x)\,dx - \int_a^b f(x)\,dx\right| = \left|\int_a^b \bigl(f_n(x)-f(x)\bigr)\,dx\right| \le \int_a^b |f_n(x)-f(x)|\,dx \le M_n(b-a).$$
+    令 $n\to\infty$，右端 $M_n(b-a)\to 0$，由夾擠定理即證 $\lim_{n\to\infty}\int_a^b f_n(x)\,dx = \int_a^b f(x)\,dx$。將 $f_n$ 取為部分和 $S_N=\sum_{k=1}^N u_k$，並利用有限和積分的線性性 $\int_a^b S_N = \sum_{k=1}^N \int_a^b u_k$，即得級數逐項積分公式。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<p>至於「逐項微分」，單靠 $f_n\rightrightarrows f$ 還不夠（例如 $f_n(x)=\frac{\sin(nx)}{n}$ 在 $\mathbb{R}$ 上均勻收斂於 $0$，但導數 $f_n'(x)=\cos(nx)$ 在 $x=0$ 處恆為 $1\ne 0$，且在一般點震盪不收斂！），一般函數列需要額外要求<strong>導函數列 $\{f_n'\}$ 本身均勻收斂</strong>才保證 $(\lim f_n)' = \lim f_n'$。針對本課主角——冪級數，我們將在第三節用定理 3 與微積分基本定理給出完全獨立且乾淨的逐項微分證明。</p>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 4（均勻收斂級數的連續性與逐項積分應用）</span>
+  <p>設 $S(x)=\displaystyle\sum_{n=1}^\infty \frac{\sin(nx)}{n^3}$。證明 $S(x)$ 在 $\mathbb{R}$ 上處處連續，並計算定積分 $\displaystyle\int_0^\pi S(x)\,dx$。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong>對所有 $x\in\mathbb{R}$ 有 $\left|\dfrac{\sin(nx)}{n^3}\right|\le \dfrac{1}{n^3}$，而 $\sum_{n=1}^\infty \frac{1}{n^3}$ 收斂（$p=3\gt 1$）。由 Weierstrass $M$-檢驗法知級數在 $\mathbb{R}$ 上（特別是在 $[0,\pi]$ 上）均勻收斂。因每項 $\frac{\sin(nx)}{n^3}$ 皆連續，由定理 2 知 $S(x)$ 在 $\mathbb{R}$ 上連續；由定理 3 可在 $[0,\pi]$ 上逐項積分：
+  $$\int_0^\pi S(x)\,dx = \sum_{n=1}^\infty \frac{1}{n^3}\int_0^\pi \sin(nx)\,dx = \sum_{n=1}^\infty \frac{1}{n^3}\left[-\frac{\cos(nx)}{n}\right]_0^\pi = \sum_{n=1}^\infty \frac{1-(-1)^n}{n^4}.$$
+  當 $n$ 為偶數時分子為 $0$，當 $n=2k+1$ 為奇數時分子為 $2$，故
+  $$\int_0^\pi S(x)\,dx = 2\sum_{k=0}^\infty \frac{1}{(2k+1)^4}.$$
+  （在進階傅立葉級數理論中可算出此數值等於 $\frac{\pi^4}{48}$，本課維持級數形式即已完成精確表示。）</p>
+  </div></details>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、冪級數、收斂半徑與收斂區間</h2>
+
+<h3>2.1 冪級數的收斂結構與收斂半徑 $R$</h3>
+<div class="box def">
+  <span class="label">📘 定義 3（冪級數 Power Series）</span>
+  <p>形如
+  $$\sum_{n=0}^\infty c_n (x-a)^n = c_0 + c_1(x-a) + c_2(x-a)^2 + \cdots + c_n(x-a)^n + \cdots$$
+  的函數項級數稱為<strong>以 $a$ 為中心的冪級數</strong>，其中常數 $c_0,c_1,c_2,\dots$ 稱為級數的<strong>係數</strong>。當 $a=0$ 時，簡寫為 $\sum_{n=0}^\infty c_n x^n$。依慣例，在 $x=a$ 處視 $(x-a)^0 = 1$，因此冪級數在中心 $x=a$ 處永遠收斂於 $c_0$。</p>
+</div>
+
+<p>一般函數項級數的收斂點集合可以形狀怪異，但冪級數卻具有驚人整齊的幾何結構：它一旦在某個點 $x_0$ 收斂，就自動在以 $a$ 為中心、半徑為 $|x_0-a|$ 的整個開區間內絕對收斂，而且在任何縮進一點的閉區間上均勻收斂！</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 4（冪級數收斂結構定理／Abel 引理）</span>
+  <p>考慮冪級數 $\displaystyle\sum_{n=0}^\infty c_n(x-a)^n$：</p>
+  <ol>
+    <li><strong>（Abel 引理）</strong>若級數在某點 $x_0\ne a$ 收斂，則對所有滿足 $|x-a|\lt |x_0-a|$ 的 $x$，級數<strong>絕對收斂</strong>；且對任意固定的 $r$（$0\lt r\lt |x_0-a|$），級數在閉區間 $[a-r,\ a+r]$ 上<strong>均勻收斂</strong>。</li>
+    <li><strong>（收斂半徑三分法）</strong>因此，對任意冪級數必存在唯一的<strong>收斂半徑 $R\in[0,\infty]$</strong>，使收斂情形必落入以下三類之一：
+    <ul>
+      <li><strong>$R=0$</strong>：級數僅在中心點 $x=a$ 收斂，其餘所有 $x\ne a$ 皆發散。</li>
+      <li><strong>$R=\infty$</strong>：級數對所有 $x\in\mathbb{R}$ 皆絕對收斂（且在任意有限閉區間 $[a-r,a+r]$ 上均勻收斂）。</li>
+      <li><strong>$0\lt R\lt\infty$</strong>：級數在 $|x-a|\lt R$（即 $(a-R,a+R)$）內絕對收斂，在 $|x-a|\gt R$ 外發散；在任意內部閉子區間 $[a-r,a+r]$（$0\lt r\lt R$）上均勻收斂；而在兩個端點 $x=a-R$ 與 $x=a+R$ 處可能收斂也可能發散，必須個別檢驗。</li>
+    </ul></li>
+  </ol>
+  <details><summary>展開完整證明</summary><div>
+    <p><strong>證明：</strong>不失一般性先設 $a=0$（一般情形令 $t=x-a$ 即可）。</p>
+    <p>(1) 設 $\sum_{n=0}^\infty c_n x_0^n$ 收斂（$x_0\ne 0$）。由級數收斂的必要條件知 $\lim_{n\to\infty} c_n x_0^n = 0$，故數列 $\{c_n x_0^n\}$ 有界：存在常數 $K\gt 0$ 使得對一切 $n\ge 0$ 有 $|c_n x_0^n|\le K$。現任取 $r\in(0,|x_0|)$，記 $q = \dfrac{r}{|x_0|}\in(0,1)$。對所有滿足 $|x|\le r$ 的 $x$，皆有
+    $$|c_n x^n| = |c_n x_0^n|\cdot\left|\frac{x}{x_0}\right|^n \le K q^n.$$
+    因 $0\lt q\lt 1$，幾何級數 $\sum_{n=0}^\infty K q^n$ 收斂。由 Weierstrass $M$-檢驗法（定理 1），$\sum_{n=0}^\infty c_n x^n$ 在 $[-r,r]$ 上絕對且均勻收斂。又任何滿足 $|x|\lt |x_0|$ 的點必屬於某個 $[-r,r]$（例如取 $r=\frac{|x|+|x_0|}{2}\in(0,|x_0|)$），故在 $|x|\lt |x_0|$ 內處處絕對收斂。</p>
+    <p>(2) 定義集合 $E = \{|x| : \sum_{n=0}^\infty c_n x^n \text{ 收斂}\}$。顯然 $0\in E$，故 $E$ 非空。若 $E$ 無上界，記 $R=\infty$：對任意 $x\in\mathbb{R}$，皆可找到 $x_0$ 使 $|x_0|\in E$ 且 $|x_0|\gt |x|$，由 (1) 知級數在 $x$ 處絕對收斂，且在任何 $[-r,r]$ 上均勻收斂。若 $E$ 有上界，由實數完備性公理（本冊第 1 課），上確界 $R=\sup E \in [0,\infty)$ 存在且唯一：</p>
+    <ul>
+      <li>對任何 $|x|\gt R$，由上確界定義 $|x|\notin E$，故級數在 $x$ 處必發散。</li>
+      <li>當 $R\gt 0$ 時，對任何 $r\in(0,R)$，因 $r\lt \sup E$，必存在 $x_0$ 使 $|x_0|\in E$ 且 $r\lt |x_0|\le R$，由 (1) 即得級數在 $[-r,r]$ 上絕對且均勻收斂，從而在 $(-R,R)$ 內處處絕對收斂。$\blacksquare$</li>
+    </ul>
+  </div></details>
+</div>
+
+<figure>
+  <svg viewBox="0 0 580 185" width="580" height="185" style="max-width:580px;width:100%;height:auto;" role="img" aria-label="冪級數收斂半徑與收斂區間結構示意圖">
+    <defs>
+      <marker id="arr-s2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+      </marker>
+    </defs>
+    <!-- Divergent zones -->
+    <rect x="25" y="76" width="115" height="28" rx="4" fill="#fee2e2"/>
+    <rect x="440" y="76" width="115" height="28" rx="4" fill="#fee2e2"/>
+    <!-- Absolute convergence open interval (a-R, a+R) -->
+    <rect x="140" y="76" width="300" height="28" fill="#dbeafe"/>
+    <!-- Uniform convergence inner closed subinterval [a-r, a+r] -->
+    <rect x="180" y="81" width="220" height="18" rx="3" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.3"/>
+    <!-- Main number line -->
+    <line x1="20" y1="90" x2="560" y2="90" stroke="#334155" stroke-width="2" marker-end="url(#arr-s2)"/>
+    <!-- Key points -->
+    <circle cx="290" cy="90" r="4.5" fill="#1e3a8a"/>
+    <circle cx="140" cy="90" r="5" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+    <circle cx="440" cy="90" r="5" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+    <line x1="180" y1="83" x2="180" y2="97" stroke="#15803d" stroke-width="2"/>
+    <line x1="400" y1="83" x2="400" y2="97" stroke="#15803d" stroke-width="2"/>
+    <!-- Radius braces above -->
+    <line x1="142" y1="54" x2="288" y2="54" stroke="#2563eb" stroke-width="1.4"/>
+    <line x1="142" y1="49" x2="142" y2="59" stroke="#2563eb" stroke-width="1.4"/>
+    <line x1="288" y1="49" x2="288" y2="59" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="215" y="46" font-size="13" fill="#1d4ed8" text-anchor="middle" font-weight="bold">R</text>
+    <line x1="292" y1="54" x2="438" y2="54" stroke="#2563eb" stroke-width="1.4"/>
+    <line x1="292" y1="49" x2="292" y2="59" stroke="#2563eb" stroke-width="1.4"/>
+    <line x1="438" y1="49" x2="438" y2="59" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="365" y="46" font-size="13" fill="#1d4ed8" text-anchor="middle" font-weight="bold">R</text>
+    <!-- Point labels below line -->
+    <text x="140" y="122" font-size="12" fill="#b45309" text-anchor="middle" font-weight="bold">a - R</text>
+    <text x="180" y="122" font-size="11.5" fill="#15803d" text-anchor="middle">a - r</text>
+    <text x="290" y="122" font-size="13" fill="#1e3a8a" text-anchor="middle" font-weight="bold">a（中心）</text>
+    <text x="400" y="122" font-size="11.5" fill="#15803d" text-anchor="middle">a + r</text>
+    <text x="440" y="122" font-size="12" fill="#b45309" text-anchor="middle" font-weight="bold">a + R</text>
+    <!-- Zone descriptions -->
+    <text x="82" y="68" font-size="12" fill="#b91c1c" text-anchor="middle" font-weight="bold">發散</text>
+    <text x="498" y="68" font-size="12" fill="#b91c1c" text-anchor="middle" font-weight="bold">發散</text>
+    <text x="290" y="24" font-size="12.5" fill="#1d4ed8" text-anchor="middle">開區間 (a - R, a + R) 內處處絕對收斂</text>
+    <text x="290" y="148" font-size="12" fill="#15803d" text-anchor="middle">任意內部閉區間 [a - r, a + r] (0 &lt; r &lt; R) 上均勻收斂</text>
+    <text x="140" y="168" font-size="11.5" fill="#b45309" text-anchor="middle">端點須個別檢驗</text>
+    <text x="440" y="168" font-size="11.5" fill="#b45309" text-anchor="middle">端點須個別檢驗</text>
+  </svg>
+  <figcaption>圖 2：冪級數 $\sum c_n(x-a)^n$ 的收斂區間結構。端點 $a-R$ 與 $a+R$ 各自可能收斂或發散，故收斂區間有 $(a-R,a+R)$、$[a-R,a+R)$、$(a-R,a+R]$ 與 $[a-R,a+R]$ 四種可能。</figcaption>
+</figure>
+
+<h3>2.2 Cauchy-Hadamard 公式與比值公式</h3>
+<p>有了收斂半徑 $R$ 的存在性，我們該如何直接從係數 $\{c_n\}$ 算出 $R$？答案就是把第 7 課的根值審斂法與比值審斂法套用到一般項 $u_n = c_n(x-a)^n$ 上。</p>
+
+<div class="box def">
+  <span class="label">📘 補充定義（上極限 $\limsup$）</span>
+  <p>設 $\{x_n\}$ 為非負數列。令 $s_N=\sup_{n\ge N}x_n\in[0,\infty]$。尾段愈取愈後面，上確界不會變大，故 $s_N$ 單調不增；定義 <strong>上極限</strong> $\displaystyle\limsup_{n\to\infty}x_n=\lim_{N\to\infty}s_N=\inf_N s_N$，它在 $[0,\infty]$ 中恆存在（即使 $\lim x_n$ 不存在）；當 $\lim x_n$ 存在時兩者相等。記 $\ell=\limsup x_n$，有兩個常用性質：</p>
+  <ol>
+    <li>若 $q\gt\ell$，則從某項起恆有 $x_n\lt q$（因 $\ell=\inf_N s_N$，存在 $N$ 使 $s_N\lt q$）。</li>
+    <li>若 $q\lt\ell$，則有無窮多個 $n$ 使 $x_n\gt q$（因每個 $s_N\ge\ell\gt q$，故每個尾段中都有 $x_n\gt q$）。</li>
+  </ol>
+</div>
+<div class="box thm">
+  <span class="label">📐 定理 5（Cauchy-Hadamard 公式與比值推論）</span>
+  <p>設冪級數 $\displaystyle\sum_{n=0}^\infty c_n(x-a)^n$，定義
+  $$L = \limsup_{n\to\infty} \sqrt[n]{|c_n|} \in [0,\infty].$$
+  則其收斂半徑 $R$ 由 <strong>Cauchy-Hadamard 公式</strong>給出：</p>
+  $$R = \frac{1}{L} \qquad \text{（約定 } L=0 \text{ 時 } R=\infty\text{；} L=\infty \text{ 時 } R=0\text{）}.$$
+  <p><strong>比值推論</strong>：若從某項起 $c_n\ne 0$ 且極限 $\displaystyle\rho = \lim_{n\to\infty}\left|\frac{c_{n+1}}{c_n}\right|$ 存在（或為 $\infty$），則 $L=\rho$，從而
+  $$R = \lim_{n\to\infty}\left|\frac{c_n}{c_{n+1}}\right|.$$
+  </p>
+  <details><summary>展開完整證明</summary><div>
+    <p><strong>證明：</strong>記 $u_n = c_n(x-a)^n$。對固定的 $x\ne a$，計算其 $n$ 次方根的上極限：
+    $$\limsup_{n\to\infty} |u_n|^{1/n} = \limsup_{n\to\infty} |c_n|^{1/n}|x-a| = L|x-a|.$$
+    （此處當 $L=0$ 時 $0\cdot|x-a|=0$；當 $L=\infty$ 時 $\infty\cdot|x-a|=\infty$。）接著證明根值審斂法的上極限版本（本冊第 7 課只陳述未證）：</p>
+    <ul>
+      <li>若 $L|x-a|\lt 1$，取 $q$ 滿足 $L|x-a|\lt q\lt 1$。由上極限性質 1，從某項起 $|u_n|^{1/n}\lt q$，即 $|u_n|\lt q^n$，與幾何級數比較知 $\sum |u_n|$ 收斂（原級數絕對收斂）；</li>
+      <li>若 $L|x-a|\gt 1$，由上極限性質 2（取 $q=1$），有無窮多個 $n$ 使 $|u_n|^{1/n}\gt 1$，故 $u_n\not\to 0$，原級數發散。</li>
+    </ul>
+    <p>分三類檢查：(i) $L=0$ 時對所有 $x\in\mathbb{R}$ 皆有 $L|x-a|=0\lt 1$，故 $R=\infty$；(ii) $L=\infty$ 時對所有 $x\ne a$ 皆發散，故 $R=0$；(iii) $0\lt L\lt\infty$ 時，$|x-a|\lt 1/L$ 絕對收斂而 $|x-a|\gt 1/L$ 發散，由收斂半徑的唯一性得 $R=1/L$。</p>
+    <p>至於比值推論：直接對 $u_n=c_n(x-a)^n$ 套用第 7 課的比值審斂法，得 $\lim\left|\frac{u_{n+1}}{u_n}\right|=\rho|x-a|$（當 $\rho|x-a|\lt 1$ 絕對收斂、$\rho|x-a|\gt 1$ 發散），由收斂半徑的唯一性立刻得出 $R=1/\rho = \lim\left|\frac{c_n}{c_{n+1}}\right|$。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<h3>2.3 收斂半徑與端點檢驗實戰</h3>
+<div class="box ex">
+  <span class="label">✏️ 例題 5（收斂半徑的三種情形：$R=0,\ R=\infty,\ 0\lt R\lt\infty$）</span>
+  <p>分別求下列三個冪級數的收斂半徑 $R$ 與收斂區間：</p>
+  <p>(a) $\displaystyle\sum_{n=0}^\infty n!\,x^n$；　(b) $\displaystyle\sum_{n=0}^\infty \frac{x^n}{n!}$；　(c) $\displaystyle\sum_{n=0}^\infty x^n$。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong></p>
+  <ol>
+    <li>(a) $c_n = n!$，故 $R = \lim_{n\to\infty}\frac{n!}{(n+1)!} = \lim_{n\to\infty}\frac{1}{n+1} = 0$。收斂集合僅為單點 $\{0\}$。</li>
+    <li>(b) $c_n = \frac{1}{n!}$，故 $R = \lim_{n\to\infty}\frac{(n+1)!}{n!} = \lim_{n\to\infty}(n+1) = \infty$。收斂區間為 $(-\infty,\infty)$。</li>
+    <li>(c) $c_n = 1$，故 $R = 1$。在端點 $x=1$ 得 $\sum 1$ 發散；在 $x=-1$ 得 $\sum (-1)^n$ 發散。故收斂區間為開區間 $(-1,1)$。</li>
+  </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 6（一般中心冪級數與端點檢驗）</span>
+  <p>求冪級數 $\displaystyle\sum_{n=1}^\infty \frac{(x-3)^n}{n\cdot 2^n}$ 的收斂半徑與收斂區間。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong>中心為 $a=3$，係數 $c_n = \dfrac{1}{n\cdot 2^n}$。由比值公式：
+  $$R = \lim_{n\to\infty}\left|\frac{c_n}{c_{n+1}}\right| = \lim_{n\to\infty}\frac{(n+1)\cdot 2^{n+1}}{n\cdot 2^n} = 2\lim_{n\to\infty}\frac{n+1}{n} = 2.$$
+  故在開區間 $(3-2,\ 3+2) = (1,5)$ 內絕對收斂。接著個別檢驗兩個端點：</p>
+  <ul>
+    <li>代入 $x=5$：級數化為 $\displaystyle\sum_{n=1}^\infty \frac{2^n}{n\cdot 2^n} = \sum_{n=1}^\infty \frac{1}{n}$，為發散的調和級數。</li>
+    <li>代入 $x=1$：級數化為 $\displaystyle\sum_{n=1}^\infty \frac{(-2)^n}{n\cdot 2^n} = \sum_{n=1}^\infty \frac{(-1)^n}{n}$，由交錯級數審斂法知條件收斂。</li>
+  </ul>
+  <p>綜上，收斂半徑 $R=2$，收斂區間為左閉右開的 <strong>$[1,5)$</strong>。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 7（缺項與偶次冪的處理技巧）</span>
+  <p>求級數 $\displaystyle\sum_{n=1}^\infty \frac{(-1)^n (2x+1)^{2n}}{n^2\cdot 9^n}$ 的收斂半徑與收斂區間。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong>這類含 $(2x+1)^{2n}$ 的缺項冪級數，最穩妥的做法是直接對一般項 $u_n(x)$ 使用比值審斂法（對 $x\ne -\frac{1}{2}$；中心點顯然收斂），不必硬套 $c_n/c_{n+1}$ 而弄錯次數：
+  $$\lim_{n\to\infty}\left|\frac{u_{n+1}(x)}{u_n(x)}\right| = \lim_{n\to\infty}\frac{(2x+1)^{2n+2}}{(n+1)^2 9^{n+1}}\cdot\frac{n^2 9^n}{(2x+1)^{2n}} = \frac{(2x+1)^2}{9}.$$
+  令 $\dfrac{(2x+1)^2}{9}\lt 1 \iff |2x+1|\lt 3 \iff \left|x+\frac{1}{2}\right|\lt \frac{3}{2}$，即 $-2\lt x\lt 1$。因此中心 $a=-\frac{1}{2}$，收斂半徑 $R=\dfrac{3}{2}$。</p>
+  <p>檢驗端點 $x=-2$ 與 $x=1$：兩點皆使 $(2x+1)^2 = 9$，故級數均化為
+  $$\sum_{n=1}^\infty \frac{(-1)^n \cdot 9^n}{n^2 \cdot 9^n} = \sum_{n=1}^\infty \frac{(-1)^n}{n^2},$$
+  因 $\sum \frac{1}{n^2}$ 收斂，故兩端點皆絕對收斂！因此收斂區間為閉區間 <strong>$[-2,1]$</strong>。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 8（比值極限不存在時：Cauchy-Hadamard 上極限登場）</span>
+  <p>設冪級數 $\displaystyle\sum_{n=0}^\infty c_n x^n$ 的係數定義為：當 $n$ 為偶數時 $c_n = 2^n$，當 $n$ 為奇數時 $c_n = 3^n$。求其收斂半徑 $R$ 與收斂區間。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong>此處比值 $|c_{n+1}/c_n|$ 在 $\frac{3^{2k+1}}{2^{2k}}=3(3/2)^{2k}\to\infty$ 與 $\frac{2^{2k+2}}{3^{2k+1}}=\frac{4}{3}(2/3)^{2k}\to 0$ 之間劇烈跳動，比值公式完全失效！改用 Cauchy-Hadamard 公式：
+  $$\sqrt[n]{|c_n|} = \begin{cases} 2, & n\ge 2\text{ 為偶數}, \\ 3, & n\ge 1\text{ 為奇數}. \end{cases}$$
+  數列 $\{|c_n|^{1/n}\}$ 的聚點為 $2$ 與 $3$，故上極限 $L = \limsup_{n\to\infty}\sqrt[n]{|c_n|} = 3$，得收斂半徑 $R = \dfrac{1}{3}$。</p>
+  <p>檢驗端點 $x=\pm\frac{1}{3}$：對奇數項 $n=2k+1$，$|c_n x^n| = 3^n (1/3)^n = 1 \not\to 0$，故兩端點皆發散。因此收斂區間為 <strong>$\left(-\dfrac{1}{3},\ \dfrac{1}{3}\right)$</strong>。</p>
+  </div></details>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、冪級數的逐項微分、逐項積分與 Abel 定理</h2>
+
+<h3>3.1 收斂區間內部的逐項微分與逐項積分</h3>
+<p>有了冪級數在任意內部閉子區間 $[a-r,a+r]$（$0\lt r\lt R$）上的均勻收斂性，我們馬上就能證明冪級數最令人讚嘆的性質：在開區間 $(a-R,a+R)$ 內，冪級數定義的函數不僅連續，更是<strong>無窮次可微（$C^\infty$）</strong>，而且它的導數與反導函數都可以像有限多項式一樣「一項一項直接微、直接積」！</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 6（冪級數逐項微分與逐項積分定理）</span>
+  <p>設冪級數 $f(x)=\displaystyle\sum_{n=0}^\infty c_n(x-a)^n$ 的收斂半徑為 $R\gt 0$（可為 $\infty$）。則：</p>
+  <ol>
+    <li><strong>收斂半徑不變</strong>：逐項微分後的級數 $\displaystyle\sum_{n=1}^\infty n c_n(x-a)^{n-1}$ 與逐項積分後的級數 $\displaystyle\sum_{n=0}^\infty \frac{c_n}{n+1}(x-a)^{n+1}$ 均與原級數具有<strong>完全相同的收斂半徑 $R$</strong>。</li>
+    <li><strong>逐項微分</strong>：$f$ 在開區間 $(a-R,a+R)$ 上可微（進而無窮次可微），且對一切 $x\in(a-R,a+R)$，
+    $$f'(x) = \sum_{n=1}^\infty n c_n (x-a)^{n-1}.$$</li>
+    <li><strong>逐項積分</strong>：對一切 $x\in(a-R,a+R)$，
+    $$\int_a^x f(t)\,dt = \sum_{n=0}^\infty \frac{c_n}{n+1}(x-a)^{n+1}, \qquad \text{亦即}\ \int f(x)\,dx = C + \sum_{n=0}^\infty \frac{c_n}{n+1}(x-a)^{n+1}.$$</li>
+  </ol>
+  <p><strong>注意</strong>：雖然收斂半徑 $R$ 不變，但<strong>端點 $x=a\pm R$ 的收斂性可能改變</strong>（微分可能使原本收斂的端點發散，積分可能使原本發散的端點收斂）。</p>
+  <details><summary>展開完整證明</summary><div>
+    <p><strong>證明：</strong>不失一般性設 $a=0$。</p>
+    <p><strong>第一步（收斂半徑不變）</strong>：先證輔助極限 $\lim_{n\to\infty} n^{1/n} = 1$（令 $n^{1/n}=1+h_n$，$h_n\ge 0$；當 $n\ge 2$ 由二項式展開 $n=(1+h_n)^n \ge \binom{n}{2}h_n^2 = \frac{n(n-1)}{2}h_n^2$，故 $0\le h_n\le \sqrt{\frac{2}{n-1}}\to 0$，由夾擠定理得 $n^{1/n}\to 1$）。對於逐項微分級數 $\sum_{n=1}^\infty n c_n x^{n-1} = \sum_{k=0}^\infty (k+1)c_{k+1} x^k$，其係數滿足
+    $$\limsup_{n\to\infty}\bigl|n c_n\bigr|^{1/(n-1)} = \limsup_{n\to\infty}\left(n^{1/n}|c_n|^{1/n}\right)^{\frac{n}{n-1}} = \left(1\cdot \limsup_{n\to\infty}|c_n|^{1/n}\right)^1 = \frac{1}{R}.$$
+    （注意若 $L=\limsup_{n\to\infty}|c_n|^{1/n}=0$ 或 $\infty$，因 $n^{1/n}\to 1$ 與 $\frac{n}{n-1}\to 1$，結果亦分別維持 $0$ 與 $\infty$。）同理對逐項積分級數，$\lim_{n\to\infty}(n+1)^{-1/(n+1)} = 1$，故其上極限亦為 $1/R$。因此三者的收斂半徑皆為 $R$。</p>
+    <p><strong>第二步（逐項積分）</strong>：任取 $x\in(-R,R)$，取 $r$ 滿足 $|x|\lt r\lt R$（例如當 $R\lt\infty$ 時取 $r=\frac{|x|+R}{2}$，當 $R=\infty$ 時取 $r=|x|+1$）。由定理 4，原級數 $\sum_{n=0}^\infty c_n t^n$ 在閉區間 $[-r,r]$ 上均勻收斂，且每項 $c_n t^n$ 皆連續。因 $x$ 為 $[-r,r]$ 的內點，由定理 2 知 $f$ 在 $x$ 處連續（故 $f$ 在 $(-R,R)$ 處處連續）；又 $0$ 與 $x$ 皆在 $[-r,r]$ 內，由定理 3 可在 $0$ 到 $x$ 之間逐項積分（當 $x\lt 0$ 時由 $\int_0^x = -\int_x^0$ 同理成立），立刻得
+    $$\int_0^x f(t)\,dt = \sum_{n=0}^\infty \int_0^x c_n t^n\,dt = \sum_{n=0}^\infty \frac{c_n}{n+1}x^{n+1}.$$
+    </p>
+    <p><strong>第三步（逐項微分）</strong>：由第一步知導數級數 $g(x)=\sum_{n=1}^\infty n c_n x^{n-1}$ 的收斂半徑也是 $R$。套用第二步的結果於 $g(x)$：首先 $g$ 在 $(-R,R)$ 連續，其次對所有 $x\in(-R,R)$ 可將 $g$ 逐項積分：
+    $$\int_0^x g(t)\,dt = \sum_{n=1}^\infty \int_0^x n c_n t^{n-1}\,dt = \sum_{n=1}^\infty c_n x^n = f(x) - c_0.$$
+    由於 $g$ 在 $(-R,R)$ 連續，由微積分基本定理第一部分（FTC I，本冊第 4 課）對上式兩邊微分，即得
+    $$f'(x) = \frac{d}{dx}\int_0^x g(t)\,dt = g(x) = \sum_{n=1}^\infty n c_n x^{n-1}.$$
+    反覆套用此結論，即知 $f$ 在 $(-R,R)$ 上無窮次可微。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 9（由幾何級數逐項微分求展開與數值級數和）</span>
+  <p>從幾何級數 $\dfrac{1}{1-x} = \displaystyle\sum_{n=0}^\infty x^n$（$|x|\lt 1$）出發：</p>
+  <ol>
+    <li>求 $\dfrac{1}{(1-x)^2}$ 與 $\dfrac{1}{(1-x)^3}$ 的冪級數展開及收斂半徑。</li>
+    <li>精確計算數值級數 $\displaystyle\sum_{n=1}^\infty \frac{n}{2^n}$ 與 $\displaystyle\sum_{n=1}^\infty \frac{n^2}{2^n}$ 的和。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong></p>
+  <ol>
+    <li>對 $\dfrac{1}{1-x} = \sum_{n=0}^\infty x^n$ 在 $|x|\lt 1$ 內逐項微分一次：
+    $$\frac{1}{(1-x)^2} = \sum_{n=1}^\infty n x^{n-1} = \sum_{n=0}^\infty (n+1)x^n \qquad (|x|\lt 1).$$
+    再逐項微分一次並除以 $2$：
+    $$\frac{2}{(1-x)^3} = \sum_{n=2}^\infty n(n-1)x^{n-2} \implies \frac{1}{(1-x)^3} = \sum_{n=0}^\infty \frac{(n+2)(n+1)}{2}x^n \qquad (|x|\lt 1).$$
+    兩者收斂半徑皆維持 $R=1$（且端點 $x=\pm 1$ 均發散）。</li>
+    <li>將 $\frac{1}{(1-x)^2}=\sum_{n=1}^\infty n x^{n-1}$ 兩邊同乘 $x$ 得
+    $$\frac{x}{(1-x)^2} = \sum_{n=1}^\infty n x^n \qquad (|x|\lt 1).$$
+    代入 $x=\frac{1}{2}$（在收斂區間內！）得 $\displaystyle\sum_{n=1}^\infty \frac{n}{2^n} = \frac{1/2}{(1-1/2)^2} = 2$。<br>
+    接著對 $\frac{x}{(1-x)^2} = \sum_{n=1}^\infty n x^n$ 再微分一次並同乘 $x$：
+    $$x\frac{d}{dx}\left(\frac{x}{(1-x)^2}\right) = \frac{x(1+x)}{(1-x)^3} = \sum_{n=1}^\infty n^2 x^n \qquad (|x|\lt 1).$$
+    代入 $x=\frac{1}{2}$ 得 $\displaystyle\sum_{n=1}^\infty \frac{n^2}{2^n} = \frac{\frac{1}{2}\cdot\frac{3}{2}}{(1/2)^3} = 6$。</li>
+  </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 10（逐項積分推導 $\ln(1+x)$ 與 $\arctan x$ 的展開及端點變化）</span>
+  <p>利用幾何級數與逐項積分，推導 $\ln(1+x)$ 與 $\arctan x$ 的 Maclaurin 級數，並確定各自的完整收斂區間。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong></p>
+  <ol>
+    <li>在 $\frac{1}{1-u}=\sum_{n=0}^\infty u^n$（$|u|\lt 1$）中代入 $u=-t$，得 $\dfrac{1}{1+t} = \sum_{n=0}^\infty (-1)^n t^n$（$|t|\lt 1$）。對 $|x|\lt 1$ 從 $0$ 積到 $x$：
+    $$\ln(1+x) = \int_0^x \frac{dt}{1+t} = \sum_{n=0}^\infty (-1)^n \frac{x^{n+1}}{n+1} = \sum_{n=1}^\infty \frac{(-1)^{n-1}}{n}x^n \qquad (|x|\lt 1).$$
+    觀察端點變化：原級數 $\sum (-1)^n x^n$ 在 $x=\pm 1$ 皆發散；但積分後的級數在 $x=1$ 成為交錯調和級數 $\sum_{n=1}^\infty \frac{(-1)^{n-1}}{n}$（條件收斂），在 $x=-1$ 成為 $-\sum_{n=1}^\infty \frac{1}{n}$（發散）。故收斂區間擴大為 <strong>$(-1,1]$</strong>！</li>
+    <li>在 $\frac{1}{1-u}=\sum_{n=0}^\infty u^n$（$|u|\lt 1$）中代入 $u=-t^2$，得 $\dfrac{1}{1+t^2} = \sum_{n=0}^\infty (-1)^n t^{2n}$（$|t|\lt 1$）。對 $|x|\lt 1$ 從 $0$ 積到 $x$：
+    $$\arctan x = \int_0^x \frac{dt}{1+t^2} = \sum_{n=0}^\infty \frac{(-1)^n}{2n+1}x^{2n+1} \qquad (|x|\lt 1).$$
+    檢驗端點：當 $x=1$ 與 $x=-1$ 時，級數分別為 $\pm\sum_{n=0}^\infty \frac{(-1)^n}{2n+1}$，由交錯級數審斂法知兩端點均條件收斂！故收斂區間從 $(-1,1)$ 擴大為閉區間 <strong>$[-1,1]$</strong>。</li>
+  </ol>
+  </div></details>
+</div>
+
+<h3>3.2 Abel 邊界連續定理</h3>
+<p>仔細看例題 10 的最後一步：我們已經證出對所有 $|x|\lt 1$ 都有 $\ln(1+x)=\sum_{n=1}^\infty \frac{(-1)^{n-1}}{n}x^n$，而且知道級數在端點 $x=1$ 處收斂。但請等一下——<strong>「級數在 $x=1$ 收斂」並不能自動保證它的和就等於 $\ln(1+1)=\ln 2$！</strong>萬一和函數 $S(x)$ 在端點 $x=1$ 發生跳躍（就像例題 1 的 $x^n$ 那樣）怎麼辦？幸好，挪威數學家 Abel 證明了冪級數在收斂端點處不會發生跳躍！</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 7（Abel 邊界連續定理）</span>
+  <p>設冪級數 $S(x)=\displaystyle\sum_{n=0}^\infty c_n(x-a)^n$ 的收斂半徑為 $R\in(0,\infty)$。</p>
+  <ul>
+    <li>若級數在右端點 $x=a+R$ 收斂，則 $S(x)$ 在 $a+R$ 處<strong>左連續</strong>，即
+    $$\lim_{x\to (a+R)^-} S(x) = \sum_{n=0}^\infty c_n R^n.$$</li>
+    <li>若級數在左端點 $x=a-R$ 收斂，則 $S(x)$ 在 $a-R$ 處<strong>右連續</strong>，即
+    $$\lim_{x\to (a-R)^+} S(x) = \sum_{n=0}^\infty c_n (-R)^n.$$</li>
+  </ul>
+  <p><em>（註：本課不證。完整證明需先建立 Abel 部分求和公式，再證級數在含端點的閉區間 $[a,a+R]$ 上均勻收斂，屬於高等微積分進階內容。）</em></p>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 11（應用 Abel 定理嚴格求交錯調和級數與 Leibniz 級數之和）</span>
+  <p>證明下列兩個著名級數等式：</p>
+  <p>(a) $\displaystyle\sum_{n=1}^\infty \frac{(-1)^{n-1}}{n} = 1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \cdots = \ln 2$；</p>
+  <p>(b) $\displaystyle\sum_{n=0}^\infty \frac{(-1)^n}{2n+1} = 1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \cdots = \frac{\pi}{4}$。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong></p>
+  <ol>
+    <li>(a) 由例題 10 知，對所有 $x\in(-1,1)$ 有 $\sum_{n=1}^\infty \frac{(-1)^{n-1}}{n}x^n = \ln(1+x)$，且該冪級數在右端點 $x=1$ 收斂。由 Abel 定理（定理 7）與 $\ln(1+x)$ 在 $x=1$ 的連續性得
+    $$\sum_{n=1}^\infty \frac{(-1)^{n-1}}{n} = \lim_{x\to 1^-}\sum_{n=1}^\infty \frac{(-1)^{n-1}}{n}x^n = \lim_{x\to 1^-} \ln(1+x) = \ln 2.$$</li>
+    <li>(b) 同理，對所有 $x\in(-1,1)$ 有 $\sum_{n=0}^\infty \frac{(-1)^n}{2n+1}x^{2n+1} = \arctan x$，且級數在 $x=1$ 收斂。由 Abel 定理與 $\arctan x$ 的連續性得
+    $$\sum_{n=0}^\infty \frac{(-1)^n}{2n+1} = \lim_{x\to 1^-}\arctan x = \arctan 1 = \frac{\pi}{4}.$$</li>
+  </ol>
+  </div></details>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、泰勒多項式與帶 Lagrange 餘項的泰勒定理</h2>
+
+<h3>4.1 冪級數展開之唯一性與泰勒級數定義</h3>
+<p>反過來問：如果一個函數 $f(x)$ 在中心 $a$ 的某個開鄰域 $(a-R,a+R)$ 內確實可以表示成冪級數 $f(x)=\sum_{n=0}^\infty c_n(x-a)^n$，那麼係數 $c_n$ 有沒有可能是別的值？答案是完全沒有選擇餘地——它們被 $f$ 在點 $a$ 的各階導數唯一鎖死！</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 8（冪級數展開之唯一性）</span>
+  <p>若函數 $f$ 在開區間 $(a-R,a+R)$（$R\gt 0$）內可表為冪級數 $f(x)=\displaystyle\sum_{n=0}^\infty c_n(x-a)^n$，則 $f$ 在 $(a-R,a+R)$ 內無窮次可微，且每個係數唯一確定為
+  $$c_n = \frac{f^{(n)}(a)}{n!} \qquad (n=0,1,2,\dots).$$
+  </p>
+  <details><summary>展開完整證明</summary><div>
+    <p><strong>證明：</strong>由定理 6，$f$ 在 $(a-R,a+R)$ 內可反覆逐項微分。對任意非負整數 $k$，逐項微分 $k$ 次得
+    $$f^{(k)}(x) = \sum_{n=k}^\infty n(n-1)\cdots(n-k+1)\,c_n (x-a)^{n-k} = k!\,c_k + \sum_{n=k+1}^\infty \frac{n!}{(n-k)!}c_n(x-a)^{n-k}.$$
+    將 $x=a$ 代入上式，所有含 $(x-a)^{n-k}$（$n\ge k+1$）的項均為 $0$，僅餘首項 $f^{(k)}(a) = k!\,c_k$，故 $c_k = \dfrac{f^{(k)}(a)}{k!}$。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box def">
+  <span class="label">📘 定義 4（泰勒多項式、泰勒級數與 Maclaurin 級數）</span>
+  <p>設函數 $f$ 在點 $a$ 處 $n$ 階可微，定義 $f$ 在 $a$ 處的 <strong>$n$ 階泰勒多項式（Taylor Polynomial）</strong>為
+  $$T_n(x) = \sum_{k=0}^n \frac{f^{(k)}(a)}{k!}(x-a)^k = f(a) + f'(a)(x-a) + \frac{f''(a)}{2!}(x-a)^2 + \cdots + \frac{f^{(n)}(a)}{n!}(x-a)^n,$$
+  其與原函數的差 $R_n(x) = f(x) - T_n(x)$ 稱為 <strong>$n$ 階泰勒餘項</strong>。若 $f$ 在 $a$ 處無窮次可微，則形式冪級數
+  $$\sum_{n=0}^\infty \frac{f^{(n)}(a)}{n!}(x-a)^n$$
+  稱為 $f$ 在 $a$ 處的<strong>泰勒級數（Taylor Series）</strong>；特別地，當中心 $a=0$ 時稱為 <strong>Maclaurin 級數</strong>。</p>
+</div>
+
+<h3>4.2 帶 Lagrange 餘項的泰勒定理</h3>
+<p>用 $n$ 階泰勒多項式 $T_n(x)$ 近似 $f(x)$，到底準不準？誤差 $R_n(x)=f(x)-T_n(x)$ 有多大？這就是泰勒定理的核心：它把誤差 $R_n(x)$ 精準地寫成第 $n+1$ 階導數在某中間點 $c$ 的取值，恰可視為 Lagrange 中值定理的高階推廣！</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 9（帶 Lagrange 餘項的泰勒定理）</span>
+  <p>設函數 $f$ 在包含 $a$ 與 $x$（$x\ne a$）的閉區間上滿足：$f, f', \dots, f^{(n)}$ 皆連續，且 $f^{(n+1)}$ 在對應開區間上存在。則在 $a$ 與 $x$ 之間必存在至少一點 $c$，使得</p>
+  $$f(x) = T_n(x) + R_n(x), \qquad \text{其中 Lagrange 餘項}\quad R_n(x) = \frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}.$$
+  <p>特別地，若在包含 $a$ 與 $x$ 的區間上存在常數 $M\ge 0$ 使 $|f^{(n+1)}(t)|\le M$，則得<strong>泰勒不等式（餘項誤差界）</strong>：</p>
+  $$|R_n(x)| \le \frac{M}{(n+1)!}|x-a|^{n+1}.$$
+  <details><summary>展開完整證明（輔助函數＋Rolle 定理）</summary><div>
+    <p><strong>證明：</strong>固定 $a$ 與 $x$（$x\ne a$）。定義常數 $K$ 使 $f(x) - T_n(x) = K(x-a)^{n+1}$，亦即我們的目標是證明存在介於 $a$ 與 $x$ 之間的 $c$ 使 $K = \dfrac{f^{(n+1)}(c)}{(n+1)!}$。</p>
+    <p>以 $t$ 為變數，在以 $a, x$ 為端點的閉區間上構造輔助函數
+    $$g(t) = f(x) - \sum_{k=0}^n \frac{f^{(k)}(t)}{k!}(x-t)^k - K(x-t)^{n+1}.$$
+    檢驗端點值與光滑性：</p>
+    <ul>
+      <li>因 $f, f', \dots, f^{(n)}$ 在該閉區間上連續、$f^{(n+1)}$ 在開區間上存在，故 $g(t)$ 在閉區間上連續、在開區間上可微。</li>
+      <li>代入 $t=x$：$g(x) = f(x) - f(x) - 0 = 0$。</li>
+      <li>代入 $t=a$：$g(a) = f(x) - T_n(x) - K(x-a)^{n+1} = 0$（由 $K$ 的定義）。</li>
+    </ul>
+    <p>由 Rolle 定理（見本冊第 2 課〈中值定理體系、隱微分與牛頓法〉），在 $a$ 與 $x$ 之間必存在一點 $c$ 使 $g'(c)=0$。現在用乘法法則對 $g(t)$ 微分，觀察奇妙的<strong>分項對消</strong>現象：
+    $$g'(t) = -\sum_{k=0}^n \left[\frac{f^{(k+1)}(t)}{k!}(x-t)^k - \frac{f^{(k)}(t)}{k!}\cdot k(x-t)^{k-1}\right] + (n+1)K(x-t)^n.$$
+    （注意 $k=0$ 時括號內第二項為 $0$。）展開求和項，發現相鄰兩項一正一負完全抵消：
+    $$\sum_{k=0}^n \frac{f^{(k+1)}(t)}{k!}(x-t)^k - \sum_{k=1}^n \frac{f^{(k)}(t)}{(k-1)!}(x-t)^{k-1} = \frac{f^{(n+1)}(t)}{n!}(x-t)^n.$$
+    因此整個導數大幅簡化為
+    $$g'(t) = -\frac{f^{(n+1)}(t)}{n!}(x-t)^n + (n+1)K(x-t)^n = (x-t)^n\left[(n+1)K - \frac{f^{(n+1)}(t)}{n!}\right].$$
+    代入 $t=c$，由 $g'(c)=0$ 且 $c\ne x$（故 $(x-c)^n\ne 0$），立刻解出
+    $$K = \frac{f^{(n+1)}(c)}{(n+1)!} \implies R_n(x) = \frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}. \quad\blacksquare$$
+    </p>
+  </div></details>
+</div>
+
+<figure>
+  <svg viewBox="0 0 580 320" width="580" height="320" style="max-width:580px;width:100%;height:auto;" role="img" aria-label="正弦函數與一階、三階、五階泰勒多項式逼近圖">
+    <defs>
+      <marker id="arr-s3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+      </marker>
+    </defs>
+    <!-- Reference horizontal lines y=1, y=-1 -->
+    <line x1="50" y1="87.8" x2="530" y2="87.8" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="50" y1="232.2" x2="530" y2="232.2" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <!-- Axes -->
+    <line x1="35" y1="160" x2="555" y2="160" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr-s3)"/>
+    <line x1="290" y1="300" x2="290" y2="20" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr-s3)"/>
+    <text x="562" y="164" font-size="13" fill="#5f6b7a" font-style="italic">x</text>
+    <text x="296" y="22" font-size="13" fill="#5f6b7a" font-style="italic">y</text>
+    <!-- Ticks -->
+    <line x1="50" y1="156" x2="50" y2="164" stroke="#64748b" stroke-width="1.2"/>
+    <line x1="170" y1="156" x2="170" y2="164" stroke="#64748b" stroke-width="1.2"/>
+    <line x1="410" y1="156" x2="410" y2="164" stroke="#64748b" stroke-width="1.2"/>
+    <line x1="530" y1="156" x2="530" y2="164" stroke="#64748b" stroke-width="1.2"/>
+    <text x="50" y="178" font-size="11.5" fill="#475569" text-anchor="middle">-π</text>
+    <text x="170" y="178" font-size="11.5" fill="#475569" text-anchor="middle">-π/2</text>
+    <text x="410" y="178" font-size="11.5" fill="#475569" text-anchor="middle">π/2</text>
+    <text x="530" y="178" font-size="11.5" fill="#475569" text-anchor="middle">π</text>
+    <text x="282" y="92" font-size="11.5" fill="#475569" text-anchor="end">1</text>
+    <text x="282" y="236" font-size="11.5" fill="#475569" text-anchor="end">-1</text>
+    <!-- T1(x) = x -->
+    <path d="M 152.5,290.0 L 180.0,264.0 L 207.5,238.0 L 235.0,212.0 L 262.5,186.0 L 290.0,160.0 L 317.5,134.0 L 345.0,108.0 L 372.5,82.0 L 400.0,56.0 L 427.5,30.0" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 3"/>
+    <!-- T3(x) = x - x^3/6 -->
+    <path d="M 95.2,144.6 L 104.9,163.8 L 114.7,180.2 L 124.4,194.0 L 134.2,205.1 L 143.9,213.9 L 153.6,220.5 L 163.4,224.9 L 173.1,227.4 L 182.9,228.1 L 192.6,227.1 L 202.3,224.7 L 212.1,220.9 L 221.8,215.9 L 231.6,209.9 L 241.3,202.9 L 251.0,195.2 L 260.8,187.0 L 270.5,178.2 L 280.3,169.2 L 290.0,160.0 L 299.7,150.8 L 309.5,141.8 L 319.2,133.0 L 329.0,124.8 L 338.7,117.1 L 348.4,110.1 L 358.2,104.1 L 367.9,99.1 L 377.7,95.3 L 387.4,92.9 L 397.1,91.9 L 406.9,92.6 L 416.6,95.1 L 426.4,99.5 L 436.1,106.1 L 445.8,114.9 L 455.6,126.0 L 465.3,139.8 L 475.1,156.2 L 484.8,175.4" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="6 3"/>
+    <!-- T5(x) = x - x^3/6 + x^5/120 -->
+    <path d="M 50.1,197.8 L 64.5,198.5 L 78.9,202.6 L 93.3,208.6 L 107.7,215.3 L 122.1,221.8 L 136.5,227.2 L 150.9,230.9 L 165.3,232.5 L 179.7,231.8 L 194.0,228.7 L 208.4,223.3 L 222.8,215.6 L 237.2,206.0 L 251.6,194.8 L 266.0,182.3 L 280.4,169.0 L 290.0,160.0 L 299.6,151.0 L 314.0,137.7 L 328.4,125.2 L 342.8,114.0 L 357.2,104.4 L 371.6,96.7 L 386.0,91.3 L 400.3,88.2 L 414.7,87.5 L 429.1,89.1 L 443.5,92.8 L 457.9,98.2 L 472.3,104.7 L 486.7,111.4 L 501.1,117.4 L 515.5,121.5 L 529.9,122.2" fill="none" stroke="#16a34a" stroke-width="2.1"/>
+    <!-- sin(x) -->
+    <path d="M 50.0,160.0 L 64.4,173.5 L 78.8,186.6 L 93.2,198.7 L 107.6,209.4 L 122.0,218.4 L 136.4,225.3 L 150.8,230.0 L 165.2,232.1 L 179.6,231.7 L 194.0,228.7 L 208.4,223.3 L 222.8,215.6 L 237.2,206.0 L 251.6,194.8 L 266.0,182.3 L 280.4,169.1 L 290.0,160.0 L 299.6,150.9 L 314.0,137.7 L 328.4,125.2 L 342.8,114.0 L 357.2,104.4 L 371.6,96.7 L 386.0,91.3 L 400.4,88.3 L 414.8,87.9 L 429.2,90.0 L 443.6,94.7 L 458.0,101.6 L 472.4,110.6 L 486.8,121.3 L 501.2,133.4 L 515.6,146.5 L 530.0,160.0" fill="none" stroke="#1e3a8a" stroke-width="2.8"/>
+    <!-- Labels -->
+    <text x="434" y="42" font-size="12" fill="#64748b" font-weight="bold">T₁(x) = x</text>
+    <text x="488" y="192" font-size="12" fill="#ea580c" font-weight="bold">T₃(x)</text>
+    <text x="515" y="112" font-size="12" fill="#15803d" font-weight="bold">T₅(x)</text>
+    <text x="534" y="155" font-size="12.5" fill="#1e3a8a" font-weight="bold">sin x</text>
+    <!-- Legend box top-left -->
+    <rect x="44" y="24" width="205" height="82" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <line x1="56" y1="42" x2="80" y2="42" stroke="#1e3a8a" stroke-width="2.8"/>
+    <text x="88" y="46" font-size="11.5" fill="#1e293b">y = sin x</text>
+    <line x1="56" y1="60" x2="80" y2="60" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 3"/>
+    <text x="88" y="64" font-size="11.5" fill="#475569">T₁(x) = x</text>
+    <line x1="56" y1="78" x2="80" y2="78" stroke="#ea580c" stroke-width="2" stroke-dasharray="6 3"/>
+    <text x="88" y="82" font-size="11.5" fill="#c2410c">T₃(x) = x - x³/6</text>
+    <line x1="56" y1="96" x2="80" y2="96" stroke="#16a34a" stroke-width="2.1"/>
+    <text x="88" y="100" font-size="11.5" fill="#15803d">T₅(x) = x - x³/6 + x⁵/120</text>
+  </svg>
+  <figcaption>圖 3：正弦函數 $\sin x$ 與 $T_1, T_3, T_5$ 在 $[-\pi,\pi]$ 上的逼近比較。隨著階數提高，多項式在原點附近貼合 $\sin x$ 的有效區間顯著拉長。</figcaption>
+</figure>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 12（泰勒多項式近似與 Lagrange 餘項誤差界）</span>
+  <p>求 $f(x)=\sqrt{x}$ 以 $a=4$ 為中心的 3 階泰勒多項式 $T_3(x)$，並以此估計 $\sqrt{4.2}$ 的值，同時利用 Lagrange 餘項給出誤差上界。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong>計算 $f(x)=x^{1/2}$ 在 $a=4$ 處的各階導數：
+  $$f(4)=2,\quad f'(x)=\frac{1}{2}x^{-1/2}\implies f'(4)=\frac{1}{4},$$
+  $$f''(x)=-\frac{1}{4}x^{-3/2}\implies f''(4)=-\frac{1}{32},\quad f'''(x)=\frac{3}{8}x^{-5/2}\implies f'''(4)=\frac{3}{256}.$$
+  故 3 階泰勒多項式為
+  $$T_3(x) = 2 + \frac{1}{4}(x-4) - \frac{1}{64}(x-4)^2 + \frac{1}{512}(x-4)^3.$$
+  代入 $x=4.2$（$x-4=0.2=\frac{1}{5}$）：
+  $$T_3(4.2) = 2 + 0.05 - \frac{0.04}{64} + \frac{0.008}{512} = 2.05 - 0.000625 + 0.000015625 = 2.049390625.$$
+  接著以 4 階導數估計誤差：對任意 $c\in(4,\ 4.2)$，
+  $$f^{(4)}(c) = -\frac{15}{16}c^{-7/2} \implies |f^{(4)}(c)| \le \frac{15}{16\cdot 4^{7/2}} = \frac{15}{16\cdot 128} = \frac{15}{2048}.$$
+  由定理 9，
+  $$|R_3(4.2)| = \frac{|f^{(4)}(c)|}{4!}(0.2)^4 \le \frac{15}{2048\cdot 24}\cdot (0.0016) = \frac{1}{2048000} \approx 4.88\times 10^{-7}.$$
+  （實際值 $\sqrt{4.2}\approx 2.0493901532$，真實誤差約 $4.72\times 10^{-7}$，確實嚴格小於餘項上界！）</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 13（由 Lagrange 餘項反推能保證精度的階數 $n$）</span>
+  <p>欲使用 $f(x)=\sin x$ 的 Maclaurin 多項式 $T_n(x)$ 近似 $\sin(0.5)$，並<strong>保證</strong>誤差 $|R_n(0.5)|\le 10^{-6}$，應取多項式階數 $n$ 為多少？</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong>對任意整數 $k\ge 0$，$f^{(k)}(x)$ 為 $\pm\sin x$ 或 $\pm\cos x$，故對所有實數 $t$ 皆有 $|f^{(n+1)}(t)|\le 1$。由定理 9 的泰勒不等式：
+  $$|R_n(0.5)| \le \frac{1}{(n+1)!}(0.5)^{n+1}.$$
+  逐一檢驗右端上界何時小於等於 $10^{-6}$：</p>
+  <ul>
+    <li>$n=5$：$\dfrac{(0.5)^6}{6!} = \dfrac{1}{64\cdot 720} \approx 2.17\times 10^{-5} \gt 10^{-6}$；</li>
+    <li>$n=6$：$\dfrac{(0.5)^7}{7!} = \dfrac{1}{128\cdot 5040} \approx 1.55\times 10^{-6} \gt 10^{-6}$；</li>
+    <li>$n=7$：$\dfrac{(0.5)^8}{8!} = \dfrac{1}{256\cdot 40320} \approx 9.69\times 10^{-8} \le 10^{-6}$。</li>
+  </ul>
+  <p>因此，由 Lagrange 餘項界可知：取 <strong>$n=7$</strong>（即 $T_7(x)=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}$）<strong>能保證</strong>誤差不超過 $10^{-6}$。</p>
+  <p><em>（嚴謹備註：此處只說「取 $n=7$ 能保證達標」，絕不可說成「最低必要階數為 7」！事實上，因 $\sin x$ 是奇函數，$T_5(x)=T_6(x)$，其實 $T_5(0.5)$ 的真實誤差已約為 $1.54\times 10^{-6}$，若把門檻改成 $2\times 10^{-6}$，直接用 $|R_5|$ 上界會以為需要 $n=6$，但 $T_5$ 與 $T_6$ 根本是同一個多項式！）</em></p>
+  </div></details>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、經典 Maclaurin 級數大彙整與收斂證明</h2>
+
+<h3>5.1 常見基本函數的 Maclaurin 展開總表</h3>
+<p>下表彙整了微積分中最常用的七個 Maclaurin 展開式與其完整收斂區間。請特別留意每一個等式成立的範圍，絕不可把 $x$ 代到收斂區間之外！</p>
+
+<table>
+  <tr><th>函數 $f(x)$</th><th>Maclaurin 級數展開</th><th>完整收斂區間</th></tr>
+  <tr><td>$\dfrac{1}{1-x}$</td><td>$\displaystyle\sum_{n=0}^\infty x^n = 1 + x + x^2 + x^3 + \cdots$</td><td>$(-1,\ 1)$</td></tr>
+  <tr><td>$e^x$</td><td>$\displaystyle\sum_{n=0}^\infty \frac{x^n}{n!} = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots$</td><td>$(-\infty,\ \infty)$</td></tr>
+  <tr><td>$\sin x$</td><td>$\displaystyle\sum_{n=0}^\infty \frac{(-1)^n x^{2n+1}}{(2n+1)!} = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \cdots$</td><td>$(-\infty,\ \infty)$</td></tr>
+  <tr><td>$\cos x$</td><td>$\displaystyle\sum_{n=0}^\infty \frac{(-1)^n x^{2n}}{(2n)!} = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \cdots$</td><td>$(-\infty,\ \infty)$</td></tr>
+  <tr><td>$\ln(1+x)$</td><td>$\displaystyle\sum_{n=1}^\infty \frac{(-1)^{n-1} x^n}{n} = x - \frac{x^2}{2} + \frac{x^3}{3} - \cdots$</td><td>$(-1,\ 1]$</td></tr>
+  <tr><td>$\arctan x$</td><td>$\displaystyle\sum_{n=0}^\infty \frac{(-1)^n x^{2n+1}}{2n+1} = x - \frac{x^3}{3} + \frac{x^5}{5} - \cdots$</td><td>$[-1,\ 1]$</td></tr>
+  <tr><td>$(1+x)^\alpha$（$\alpha\in\mathbb{R}$）</td><td>$\displaystyle\sum_{n=0}^\infty \binom{\alpha}{n} x^n = 1 + \alpha x + \frac{\alpha(\alpha-1)}{2!}x^2 + \cdots$</td><td>$(-1,\ 1)$（$\alpha\in\mathbb{Z}_{\ge 0}$ 時為 $\mathbb{R}$；否則端點視 $\alpha$ 而定）</td></tr>
+</table>
+
+<p>請注意：寫出一個函數的 Maclaurin 級數（求出 $f^{(n)}(0)/n!$），並<strong>不等於</strong>證明這個級數就收斂回原函數 $f(x)$！要證明 $f(x)=\sum_{n=0}^\infty \frac{f^{(n)}(0)}{n!}x^n$，核心判準就是證明餘項滿足 $\lim_{n\to\infty} R_n(x) = 0$。前面我們已用幾何級數與逐項積分＋Abel 定理證完 $\frac{1}{1-x}, \ln(1+x), \arctan x$，現在我們把其餘四個全部補齊證明！</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 10（$e^x, \sin x, \cos x$ 之 Maclaurin 級數在全實數收斂於原函數）</span>
+  <p>對所有實數 $x\in\mathbb{R}$，下列三式恆成立：</p>
+  $$e^x = \sum_{n=0}^\infty \frac{x^n}{n!}, \qquad \sin x = \sum_{n=0}^\infty \frac{(-1)^n x^{2n+1}}{(2n+1)!}, \qquad \cos x = \sum_{n=0}^\infty \frac{(-1)^n x^{2n}}{(2n)!}.$$
+  <details><summary>展開完整證明</summary><div>
+    <p><strong>證明：</strong>先證關鍵極限：對任意實數 $x$，$\lim_{n\to\infty}\dfrac{|x|^n}{n!}=0$。這由例題 5(b) 已知級數 $\sum_{n=0}^\infty \frac{|x|^n}{n!}$ 對所有 $x\in\mathbb{R}$ 收斂，依級數收斂必要條件，其一般項必趨近於 $0$。</p>
+    <ol>
+      <li><strong>對 $f(x)=e^x$</strong>：固定任意 $x\in\mathbb{R}$。對一切 $n$ 有 $f^{(n+1)}(t)=e^t$。在 $0$ 與 $x$ 之間的任意點 $c$ 上，$e^c \le e^{|x|}$。由定理 9 的 Lagrange 餘項得
+      $$0 \le |R_n(x)| = \frac{e^c}{(n+1)!}|x|^{n+1} \le e^{|x|}\frac{|x|^{n+1}}{(n+1)!}.$$
+      當 $n\to\infty$ 時右端趨近於 $0$，由夾擠定理得 $\lim_{n\to\infty} R_n(x) = 0$，即 $e^x = \sum_{n=0}^\infty \frac{x^n}{n!}$。</li>
+      <li><strong>對 $f(x)=\sin x$ 與 $\cos x$</strong>：固定任意 $x\in\mathbb{R}$。兩者的任意階導數皆滿足 $|f^{(n+1)}(c)|\le 1$，由定理 9 得
+      $$0 \le |R_n(x)| \le \frac{|x|^{n+1}}{(n+1)!} \xrightarrow{n\to\infty} 0.$$
+      故兩者的 Maclaurin 級數在全實數 $\mathbb{R}$ 上均收斂於原函數。$\blacksquare$</li>
+    </ol>
+  </div></details>
+</div>
+
+<h3>5.2 廣義二項級數（Binomial Series）</h3>
+<p>對任意實數 $\alpha\in\mathbb{R}$ 與非負整數 $n$，定義廣義二項係數
+$$\binom{\alpha}{0} = 1, \qquad \binom{\alpha}{n} = \frac{\alpha(\alpha-1)(\alpha-2)\cdots(\alpha-n+1)}{n!} \quad (n\ge 1).$$
+當 $\alpha$ 是非負整數時，所有 $n\gt\alpha$ 的項均為 $0$，退化為熟悉的二項式定理。當 $\alpha$ 不是非負整數（如 $\frac{1}{2}, -\frac{1}{2}, -3$）時，它展開成無窮冪級數。</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 11（廣義二項級數定理）</span>
+  <p>對任意實數 $\alpha\in\mathbb{R}$ 與所有滿足 $|x|\lt 1$ 的實數 $x$，皆有</p>
+  $$(1+x)^\alpha = \sum_{n=0}^\infty \binom{\alpha}{n} x^n = 1 + \alpha x + \frac{\alpha(\alpha-1)}{2!}x^2 + \frac{\alpha(\alpha-1)(\alpha-2)}{3!}x^3 + \cdots.$$
+  <details><summary>展開完整證明（微分方程法）</summary><div>
+    <p><strong>證明：</strong>若 $\alpha$ 為非負整數，上式即有限項二項式定理，對全實數成立。今設 $\alpha\notin\{0,1,2,\dots\}$，故對一切 $n\ge 0$ 有 $\binom{\alpha}{n}\ne 0$。</p>
+    <p><strong>第一步（求收斂半徑）</strong>：令 $g(x) = \sum_{n=0}^\infty \binom{\alpha}{n} x^n$。由比值公式：
+    $$R = \lim_{n\to\infty}\left|\frac{\binom{\alpha}{n}}{\binom{\alpha}{n+1}}\right| = \lim_{n\to\infty}\left|\frac{n+1}{\alpha - n}\right| = 1.$$
+    故 $g(x)$ 在 $(-1,1)$ 內收斂且可逐項微分（定理 6）。</p>
+    <p><strong>第二步（驗證微分方程 $(1+x)g'(x)=\alpha g(x)$）</strong>：對 $|x|\lt 1$，
+    $$(1+x)g'(x) = (1+x)\sum_{n=1}^\infty n\binom{\alpha}{n}x^{n-1} = \sum_{n=1}^\infty n\binom{\alpha}{n}x^{n-1} + \sum_{n=1}^\infty n\binom{\alpha}{n}x^n.$$
+    將第一個和式平移指標（令 $k=n-1$），並統一寫成 $n$：
+    $$(1+x)g'(x) = \sum_{n=0}^\infty (n+1)\binom{\alpha}{n+1}x^n + \sum_{n=1}^\infty n\binom{\alpha}{n}x^n = \alpha + \sum_{n=1}^\infty \left[(n+1)\binom{\alpha}{n+1} + n\binom{\alpha}{n}\right]x^n.$$
+    直接核對係數恆等式：
+    $$(n+1)\binom{\alpha}{n+1} + n\binom{\alpha}{n} = (\alpha-n)\binom{\alpha}{n} + n\binom{\alpha}{n} = \alpha\binom{\alpha}{n}.$$
+    因此 $(1+x)g'(x) = \alpha\sum_{n=0}^\infty \binom{\alpha}{n}x^n = \alpha g(x)$！</p>
+    <p><strong>第三步（鎖定原函數）</strong>：在 $(-1,1)$ 上構造商函數 $h(x) = g(x)(1+x)^{-\alpha}$。微分得
+    $$h'(x) = g'(x)(1+x)^{-\alpha} - \alpha g(x)(1+x)^{-\alpha-1} = (1+x)^{-\alpha-1}\bigl[(1+x)g'(x)-\alpha g(x)\bigr] = 0.$$
+    由中值定理推論（本冊第 2 課），$h(x)$ 在 $(-1,1)$ 上為常數。代入 $x=0$ 得 $h(0)=g(0)\cdot 1^{-\alpha}=1$，故對一切 $|x|\lt 1$ 皆有 $g(x)=(1+x)^\alpha$。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 14（二項級數與 $\arcsin x$ 的 Maclaurin 展開）</span>
+  <p>利用二項級數展開 (a) $\sqrt{1+x}$（至 $x^3$ 項）；(b) $\dfrac{1}{\sqrt{1-x^2}}$，並進而求 $\arcsin x$ 的 Maclaurin 級數與收斂半徑。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong></p>
+  <ol>
+    <li>(a) 取 $\alpha = \frac{1}{2}$，對 $|x|\lt 1$：
+    $$\sqrt{1+x} = 1 + \frac{1}{2}x + \frac{\frac{1}{2}(-\frac{1}{2})}{2!}x^2 + \frac{\frac{1}{2}(-\frac{1}{2})(-\frac{3}{2})}{3!}x^3 + \cdots = 1 + \frac{1}{2}x - \frac{1}{8}x^2 + \frac{1}{16}x^3 - \cdots.$$</li>
+    <li>(b) 先展開 $(1+u)^{-1/2}$（$|u|\lt 1$）：
+    $$\binom{-1/2}{n} = \frac{(-\frac{1}{2})(-\frac{3}{2})\cdots(-\frac{2n-1}{2})}{n!} = \frac{(-1)^n (2n-1)!!}{2^n n!} = \frac{(-1)^n (2n)!}{4^n (n!)^2}.$$
+    代入 $u=-x^2$（仍滿足 $|x|\lt 1$），負號 $(-1)^n$ 與 $(-x^2)^n$ 相互抵消，得
+    $$\frac{1}{\sqrt{1-x^2}} = \sum_{n=0}^\infty \frac{(2n)!}{4^n (n!)^2} x^{2n} = 1 + \frac{1}{2}x^2 + \frac{3}{8}x^4 + \frac{5}{16}x^6 + \cdots \qquad (|x|\lt 1).$$
+    由定理 6 在 $(-1,1)$ 內從 $0$ 積到 $x$，且 $\arcsin 0 = 0$，得
+    $$\arcsin x = \int_0^x \frac{dt}{\sqrt{1-t^2}} = \sum_{n=0}^\infty \frac{(2n)!}{4^n (n!)^2 (2n+1)} x^{2n+1} = x + \frac{1}{6}x^3 + \frac{3}{40}x^5 + \cdots,$$
+    其收斂半徑維持 $R=1$（事實上級數在 $x=\pm 1$ 也收斂，本課不證）。</li>
+  </ol>
+  </div></details>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、冪級數運算技巧與實戰應用</h2>
+<p>若每次要求一個新函數的泰勒級數都去硬算 $f^{(n)}(a)$，往往算到三階微分就已經膨脹得難以收拾！實際運算時，我們善用<strong>已知展開的代換、平移、四則運算與逐項微積分</strong>，並搭配<strong>展開唯一性（定理 8）</strong>——只要湊出一個在鄰域內收斂於 $f(x)$ 的冪級數，它就必然是 $f(x)$ 的泰勒級數！</p>
+
+<h3>6.1 代換、平移與級數乘除</h3>
+<div class="box ex">
+  <span class="label">✏️ 例題 15（代換法與非原點中心的平移展開）</span>
+  <p>求下列函數的泰勒級數與收斂區間：</p>
+  <p>(a) $f(x)=\dfrac{x^2}{1+4x^2}$ 在 $a=0$ 處；　(b) $g(x)=e^{-x^2}$ 在 $a=0$ 處；　(c) $h(x)=\dfrac{1}{x}$ 在 $a=2$ 處。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong></p>
+  <ol>
+    <li>(a) 在 $\frac{1}{1-u}=\sum_{n=0}^\infty u^n$（$|u|\lt 1$）中代入 $u=-4x^2$，要求 $|-4x^2|\lt 1 \iff |x|\lt \frac{1}{2}$：
+    $$\frac{x^2}{1+4x^2} = x^2\sum_{n=0}^\infty (-4x^2)^n = \sum_{n=0}^\infty (-1)^n 4^n x^{2n+2}, \qquad x\in\left(-\frac{1}{2},\ \frac{1}{2}\right).$$</li>
+    <li>(b) 在 $e^u = \sum_{n=0}^\infty \frac{u^n}{n!}$（$u\in\mathbb{R}$）中代入 $u=-x^2$：
+    $$e^{-x^2} = \sum_{n=0}^\infty \frac{(-1)^n x^{2n}}{n!} = 1 - x^2 + \frac{x^4}{2!} - \frac{x^6}{3!} + \cdots, \qquad x\in(-\infty,\infty).$$</li>
+    <li>(c) 欲以 $a=2$ 為中心展開，先強行把分母湊出 $(x-2)$：
+    $$\frac{1}{x} = \frac{1}{2 + (x-2)} = \frac{1}{2}\cdot\frac{1}{1 - \left(-\frac{x-2}{2}\right)} = \frac{1}{2}\sum_{n=0}^\infty \left(-\frac{x-2}{2}\right)^n = \sum_{n=0}^\infty \frac{(-1)^n}{2^{n+1}}(x-2)^n.$$
+    收斂條件為 $\left|-\frac{x-2}{2}\right|\lt 1 \iff |x-2|\lt 2$，即收斂區間為 $(0,4)$（端點 $x=0,4$ 皆發散）。</li>
+  </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 16（冪級數乘法與長除法求前幾項）</span>
+  <p>(a) 求 $e^x\sin x$ 的 Maclaurin 展開至 $x^5$ 項；　(b) 求 $\tan x$ 的 Maclaurin 展開至 $x^5$ 項。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong>（求前幾項展開時，只需將各函數寫成有限階泰勒多項式加 $o(x^5)$ 餘項直接相乘比對係數即可；至於無窮冪級數在共同收斂區間內的 Cauchy 乘積，以及分母常數項非零時在較小鄰域內的級數除法，本課不證。）</p>
+  <ol>
+    <li>(a) 寫出兩者至 $x^5$ 的展開並展開相乘，只保留次數 $\le 5$ 的項：
+    $$e^x\sin x = \left(1 + x + \frac{x^2}{2} + \frac{x^3}{6} + \frac{x^4}{24} + o(x^4)\right)\left(x - \frac{x^3}{6} + \frac{x^5}{120} + o(x^5)\right).$$
+    按次數收集係數：
+    <ul>
+      <li>$x^1$：$1$；　$x^2$：$1$；</li>
+      <li>$x^3$：$\frac{1}{2} - \frac{1}{6} = \frac{1}{3}$；</li>
+      <li>$x^4$：$\frac{1}{6} - \frac{1}{6} = 0$；</li>
+      <li>$x^5$：$\frac{1}{24} - \frac{1}{12} + \frac{1}{120} = \frac{5 - 10 + 1}{120} = -\frac{1}{30}$。</li>
+    </ul>
+    故 $e^x\sin x = x + x^2 + \dfrac{1}{3}x^3 - \dfrac{1}{30}x^5 + \cdots$。</li>
+    <li>(b) 因 $\tan x$ 為奇函數，於 $x=0$ 附近可將其 5 階泰勒多項式設為 $\tan x = a_1 x + a_3 x^3 + a_5 x^5 + o(x^5)$（不必先預設級數除法定理）。由 $\sin x = (\cos x)(\tan x)$：
+    $$x - \frac{x^3}{6} + \frac{x^5}{120} + o(x^5) = \left(1 - \frac{x^2}{2} + \frac{x^4}{24} + o(x^4)\right)\bigl(a_1 x + a_3 x^3 + a_5 x^5 + o(x^5)\bigr).$$
+    逐次比對係數：
+    <ul>
+      <li>$x^1$：$a_1 = 1$；</li>
+      <li>$x^3$：$a_3 - \frac{1}{2}a_1 = -\frac{1}{6} \implies a_3 = \frac{1}{2} - \frac{1}{6} = \frac{1}{3}$；</li>
+      <li>$x^5$：$a_5 - \frac{1}{2}a_3 + \frac{1}{24}a_1 = \frac{1}{120} \implies a_5 = \frac{1}{120} + \frac{1}{6} - \frac{1}{24} = \frac{1 + 20 - 5}{120} = \frac{2}{15}$。</li>
+    </ul>
+    故 $\tan x = x + \dfrac{1}{3}x^3 + \dfrac{2}{15}x^5 + \cdots$。</li>
+  </ol>
+  </div></details>
+</div>
+
+<h3>6.2 用泰勒展開俐落計算高階不定型極限</h3>
+<p>當遇到 $0/0$ 型極限且分子分母前幾階都剛好抵消時，連用五次羅必達法則非常容易算錯；此時改用泰勒展開保留到「第一個不抵消的主導項」，往往兩三行就水落石出！</p>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 17（泰勒展開求高階不定型極限）</span>
+  <p>計算下列極限：</p>
+  <p>(a) $\displaystyle\lim_{x\to 0}\frac{\sin x - x + \frac{1}{6}x^3}{x^5}$；　(b) $\displaystyle\lim_{x\to 0}\frac{e^{x^2}-1-x^2}{\cos(2x)-1+2x^2}$。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong></p>
+  <ol>
+    <li>(a) 由定理 9（或 $\sin x$ 的 Maclaurin 級數），$\sin x = x - \frac{x^3}{6} + \frac{x^5}{120} + R_5(x)$，其中 $\frac{R_5(x)}{x^5}\to 0$（事實上 $|R_5(x)|\le \frac{|x|^6}{6!}$）。代入得
+    $$\lim_{x\to 0}\frac{\left(x - \frac{x^3}{6} + \frac{x^5}{120} + R_5(x)\right) - x + \frac{1}{6}x^3}{x^5} = \lim_{x\to 0}\left(\frac{1}{120} + \frac{R_5(x)}{x^5}\right) = \frac{1}{120}.$$</li>
+    <li>(b) 分別展開分子與分母至 $x^4$ 項（餘項皆為高於 $x^4$ 的無窮小）：
+    $$e^{x^2} = 1 + x^2 + \frac{x^4}{2} + o(x^4) \implies \text{分子} = \frac{1}{2}x^4 + o(x^4),$$
+    $$\cos(2x) = 1 - \frac{(2x)^2}{2!} + \frac{(2x)^4}{4!} + o(x^4) = 1 - 2x^2 + \frac{2}{3}x^4 + o(x^4) \implies \text{分母} = \frac{2}{3}x^4 + o(x^4).$$
+    （此處 $o(x^4)$ 表示除以 $x^4$ 後在 $x\to 0$ 時趨近 $0$ 的項。）分子分母同除以 $x^4$ 取極限得
+    $$\lim_{x\to 0}\frac{\frac{1}{2} + o(1)}{\frac{2}{3} + o(1)} = \frac{1/2}{2/3} = \frac{3}{4}.$$</li>
+  </ol>
+  </div></details>
+</div>
+
+<h3>6.3 非初等積分的高精度級數近似</h3>
+<p>在<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課〈黎曼積分嚴格理論與系統積分技巧〉</a>中，我們提過像 $\int_0^1 e^{-x^2}\,dx$ 與 $\int_0^{1/2}\frac{\sin x}{x}\,dx$ 沒有初等反導函數。現在我們擁有比數值積分更優雅的武器：把被積函數展開成冪級數，直接<strong>逐項積分</strong>，再搭配<strong>交錯級數餘項界</strong>（誤差不超過第一個捨去項的絕對值），幾項之內就能達到極高精度！</p>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 18（高斯函數定積分 $\int_0^1 e^{-x^2}\,dx$ 的級數高精度近似）</span>
+  <p>將 $\displaystyle\int_0^1 e^{-x^2}\,dx$ 表示為無窮級數，並估計其值使誤差嚴格小於 $10^{-3}$。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong>由例題 15(b)，$e^{-x^2} = \sum_{n=0}^\infty \frac{(-1)^n x^{2n}}{n!}$ 在全實數收斂，故在 $[0,1]$ 上均勻收斂，可逐項積分（定理 6）：
+  $$\int_0^1 e^{-x^2}\,dx = \sum_{n=0}^\infty \frac{(-1)^n}{n!}\int_0^1 x^{2n}\,dx = \sum_{n=0}^\infty \frac{(-1)^n}{n!\,(2n+1)}.$$
+  這是一個滿足交錯級數審斂法條件的交錯級數（$b_n = \frac{1}{n!(2n+1)}$ 嚴格遞減趨近於 $0$），故截取至第 $N$ 項的誤差不超過 $|b_{N+1}|$。檢查各項大小：
+  $$b_0=1,\quad b_1=\frac{1}{3},\quad b_2=\frac{1}{10},\quad b_3=\frac{1}{42}\approx 0.02381,\quad b_4=\frac{1}{216}\approx 0.00463,$$
+  $$b_5 = \frac{1}{120\cdot 11} = \frac{1}{1320} \approx 7.58\times 10^{-4} \lt 10^{-3}.$$
+  因此，取到 $n=4$（共 5 項）<strong>能保證</strong>誤差小於 $10^{-3}$：
+  $$\int_0^1 e^{-x^2}\,dx \approx 1 - \frac{1}{3} + \frac{1}{10} - \frac{1}{42} + \frac{1}{216} = \frac{5651}{7560} \approx 0.7475.$$
+  （精確值約 $0.746824$，真實誤差約 $6.63\times 10^{-4}\lt 10^{-3}$。）</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 19（正弦積分 $\int_0^{1/2}\frac{\sin x}{x}\,dx$ 的級數近似）</span>
+  <p>估計 $\displaystyle\int_0^{1/2}\frac{\sin x}{x}\,dx$（被積函數在 $x=0$ 補充定義為 $1$）至誤差小於 $10^{-5}$。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong>對 $x\ne 0$，$\dfrac{\sin x}{x} = \sum_{n=0}^\infty \frac{(-1)^n x^{2n}}{(2n+1)!}$，且此冪級數在 $x=0$ 取值 $1$，在全實數收斂。在 $[0,1/2]$ 上逐項積分得
+  $$\int_0^{1/2}\frac{\sin x}{x}\,dx = \sum_{n=0}^\infty \frac{(-1)^n}{(2n+1)!\,(2n+1)}\left(\frac{1}{2}\right)^{2n+1}.$$
+  此為交錯級數，其一般項絕對值 $b_n = \dfrac{1}{(2n+1)!\,(2n+1)\,2^{2n+1}}$ 遞減趨近 $0$：
+  $$b_0 = \frac{1}{2} = 0.5,\qquad b_1 = \frac{1}{6\cdot 3\cdot 8} = \frac{1}{144} \approx 6.9444\times 10^{-3},$$
+  $$b_2 = \frac{1}{120\cdot 5\cdot 32} = \frac{1}{19200} \approx 5.2083\times 10^{-5},$$
+  $$b_3 = \frac{1}{5040\cdot 7\cdot 128} = \frac{1}{4515840} \approx 2.214\times 10^{-7} \lt 10^{-5}.$$
+  故僅需取前 3 項（$n=0,1,2$）即<strong>能保證</strong>誤差小於 $10^{-5}$：
+  $$\int_0^{1/2}\frac{\sin x}{x}\,dx \approx \frac{1}{2} - \frac{1}{144} + \frac{1}{19200} \approx 0.493108.$$
+  </p>
+  </div></details>
+</div>
+
+<h3>6.4 級數求和反演：從展開表反認精確和</h3>
+<div class="box ex">
+  <span class="label">✏️ 例題 20（辨識已知 Maclaurin 級數求精確和）</span>
+  <p>精確求出下列三個無窮級數的和：</p>
+  <p>(a) $\displaystyle\sum_{n=0}^\infty \frac{(-1)^n \pi^{2n+1}}{4^{2n+1}(2n+1)!}$；　(b) $\displaystyle\sum_{n=1}^\infty \frac{n}{3^n}$；　(c) $\displaystyle\sum_{n=1}^\infty \frac{1}{n\cdot 2^n}$。</p>
+  <details><summary>看完整解答</summary><div>
+  <p><strong>解：</strong></p>
+  <ol>
+    <li>(a) 改寫為 $\displaystyle\sum_{n=0}^\infty \frac{(-1)^n}{(2n+1)!}\left(\frac{\pi}{4}\right)^{2n+1}$，對照 $\sin x$ 的 Maclaurin 展開即得 $\sin\dfrac{\pi}{4} = \dfrac{\sqrt{2}}{2}$。</li>
+    <li>(b) 由例題 9 已知 $\sum_{n=1}^\infty n x^n = \dfrac{x}{(1-x)^2}$（$|x|\lt 1$），代入 $x=\frac{1}{3}$ 得 $\dfrac{1/3}{(2/3)^2} = \dfrac{3}{4}$。</li>
+    <li>(c) 由 $\ln(1+x)=\sum_{n=1}^\infty \frac{(-1)^{n-1}}{n}x^n$（$-1\lt x\le 1$），將 $x$ 換為 $-x$ 得 $-\ln(1-x) = \sum_{n=1}^\infty \frac{x^n}{n}$（$-1\le x\lt 1$）。代入 $x=\frac{1}{2}$ 得 $-\ln\left(\frac{1}{2}\right) = \ln 2$。</li>
+  </ol>
+  </div></details>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、核心迷思破解：$C^\infty$ 函數未必解析（$e^{-1/x^2}$ 反例）</h2>
+
+<h3>7.1 「無窮次可微」不等於「等於自己的泰勒級數」</h3>
+<p>學完第五節的經典展開表後，許多人很容易產生一個直覺：只要函數 $f$ 在點 $a$ 附近無窮次可微（記為 $f\in C^\infty$），就可以把所有導數 $f^{(n)}(a)$ 算出來寫成泰勒級數，那麼 $f(x)$ 在 $a$ 附近是不是就一定等於自己的泰勒級數？</p>
+<p><strong>答案是：大錯特錯！</strong>我們稱在點 $a$ 的某個開鄰域內能表示成收斂冪級數（亦即等於自己的泰勒級數）的函數為<strong>實解析函數（Real Analytic Function）</strong>。所有實解析函數都是 $C^\infty$（定理 6），但反過來卻不成立！法國數學家 Cauchy 構造了以下震撼分析學界的反例：一個在全實數 $\mathbb{R}$ 上處處無窮次可微、在 $x=0$ 附近「比任何多項式 $x^n$ 都還要平坦」的函數，它的 Maclaurin 級數恆為 $0$，只在原點一個點上等於函數本身！</p>
+
+<figure>
+  <svg viewBox="0 0 580 300" width="580" height="300" style="max-width:580px;width:100%;height:auto;" role="img" aria-label="超平坦函數 e 的負 x 平方分之一次方與 x 平方、x 四次方比較圖">
+    <defs>
+      <marker id="arr-s4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+      </marker>
+    </defs>
+    <!-- Horizontal asymptote y = 1 -->
+    <line x1="50" y1="63.7" x2="530" y2="63.7" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <text x="536" y="67" font-size="11.5" fill="#64748b">y = 1</text>
+    <!-- Axes -->
+    <line x1="35" y1="255" x2="555" y2="255" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr-s4)"/>
+    <line x1="290" y1="280" x2="290" y2="20" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr-s4)"/>
+    <text x="562" y="259" font-size="13" fill="#5f6b7a" font-style="italic">x</text>
+    <text x="296" y="22" font-size="13" fill="#5f6b7a" font-style="italic">y</text>
+    <!-- x ticks -->
+    <line x1="71.8" y1="251" x2="71.8" y2="259" stroke="#64748b" stroke-width="1.2"/>
+    <line x1="180.9" y1="251" x2="180.9" y2="259" stroke="#64748b" stroke-width="1.2"/>
+    <line x1="399.1" y1="251" x2="399.1" y2="259" stroke="#64748b" stroke-width="1.2"/>
+    <line x1="508.2" y1="251" x2="508.2" y2="259" stroke="#64748b" stroke-width="1.2"/>
+    <text x="71.8" y="274" font-size="11.5" fill="#475569" text-anchor="middle">-2</text>
+    <text x="180.9" y="274" font-size="11.5" fill="#475569" text-anchor="middle">-1</text>
+    <text x="290" y="274" font-size="11.5" fill="#475569" text-anchor="middle">0</text>
+    <text x="399.1" y="274" font-size="11.5" fill="#475569" text-anchor="middle">1</text>
+    <text x="508.2" y="274" font-size="11.5" fill="#475569" text-anchor="middle">2</text>
+    <!-- y = x^2 -->
+    <path d="M 174.4,40.1 L 183.0,71.1 L 191.7,99.7 L 200.4,125.9 L 209.1,149.7 L 217.7,171.0 L 226.4,190.0 L 235.1,206.5 L 243.7,220.6 L 252.4,232.3 L 261.1,241.6 L 269.8,248.4 L 278.4,252.9 L 290.0,255.0 L 301.6,252.9 L 310.2,248.4 L 318.9,241.6 L 327.6,232.3 L 336.3,220.6 L 344.9,206.5 L 353.6,190.0 L 362.3,171.0 L 370.9,149.7 L 379.6,125.9 L 388.3,99.7 L 397.0,71.1 L 405.6,40.1" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <!-- y = x^4 -->
+    <path d="M 177.6,39.7 L 183.3,79.6 L 188.9,113.7 L 194.5,142.6 L 200.1,166.8 L 205.7,186.9 L 211.3,203.3 L 217.0,216.6 L 222.6,227.1 L 228.2,235.3 L 233.8,241.5 L 239.4,246.2 L 245.1,249.5 L 253.5,252.6 L 264.7,254.4 L 290.0,255.0 L 315.3,254.4 L 326.5,252.6 L 334.9,249.5 L 340.6,246.2 L 346.2,241.5 L 351.8,235.3 L 357.4,227.1 L 363.0,216.6 L 368.7,203.3 L 374.3,186.9 L 379.9,166.8 L 385.5,142.6 L 391.1,113.7 L 396.7,79.6 L 402.4,39.7" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <!-- Maclaurin series T(x) = 0 -->
+    <line x1="50" y1="255" x2="530" y2="255" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="7 4"/>
+    <!-- f(x) = e^(-1/x^2) -->
+    <path d="M 50.0,99.4 L 66.0,104.1 L 82.0,109.7 L 98.0,116.5 L 114.0,124.7 L 130.0,134.8 L 146.0,147.2 L 162.0,162.5 L 178.0,180.9 L 194.0,202.4 L 210.0,225.2 L 222.0,240.4 L 230.0,248.0 L 238.0,252.7 L 246.0,254.6 L 258.0,255.0 L 322.0,255.0 L 334.0,254.6 L 342.0,252.7 L 350.0,248.0 L 358.0,240.4 L 370.0,225.2 L 386.0,202.4 L 402.0,180.9 L 418.0,162.5 L 434.0,147.2 L 450.0,134.8 L 466.0,124.7 L 482.0,116.5 L 498.0,109.7 L 514.0,104.1 L 530.0,99.4" fill="none" stroke="#1e3a8a" stroke-width="2.8"/>
+    <circle cx="290" cy="255" r="4" fill="#1e3a8a"/>
+    <!-- Labels -->
+    <text x="412" y="45" font-size="12" fill="#64748b">y = x²</text>
+    <text x="408" y="88" font-size="12" fill="#d97706">y = x⁴</text>
+    <text x="462" y="152" font-size="12.5" fill="#1e3a8a" font-weight="bold">y = e^(-1/x²)</text>
+    <text x="568" y="238" text-anchor="end" font-size="11.5" fill="#dc2626" font-weight="bold">Maclaurin 級數 T(x) ≡ 0</text>
+    <text x="290" y="292" font-size="11.5" fill="#1e3a8a" text-anchor="middle">在原點附近極度平坦：所有 f⁽ⁿ⁾(0) = 0</text>
+  </svg>
+  <figcaption>圖 4：$f(x)=e^{-1/x^2}$（$x\ne 0$）、$f(0)=0$ 在原點處比 $x^2, x^4$ 乃至任意 $x^n$ 都更平坦，使所有階導數在 $0$ 皆為 $0$，導致其 Maclaurin 級數恆為 $0$（紅色虛線），只在 $x=0$ 一點與原函數相等。</figcaption>
+</figure>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 21（$C^\infty$ 未必解析之反例完整證明）</span>
+  <p>定義函數 $f:\mathbb{R}\to\mathbb{R}$ 為
+  $$f(x) = \begin{cases} e^{-1/x^2}, & x\ne 0, \\ 0, & x = 0. \end{cases}$$
+  證明：$f$ 在全實數 $\mathbb{R}$ 上無窮次可微，且對所有非負整數 $n$ 皆有 $f^{(n)}(0)=0$；進而說明其 Maclaurin 級數僅在 $x=0$ 處等於 $f(x)$。</p>
+  <details><summary>看完整證明</summary><div>
+  <p><strong>證明：</strong>分三步完成嚴格證明。</p>
+  <ol>
+    <li><strong>第一步（指數壓倒多項式引理）</strong>：證明對任意整數 $k\ge 0$，皆有 $\displaystyle\lim_{u\to\infty} u^k e^{-u^2} = 0$。<br>
+    由 $e^t = \sum_{j=0}^\infty \frac{t^j}{j!}$（對 $t\gt 0$ 每項皆正），取 $t=u^2\gt 0$ 並只保留第 $k$ 項，得 $e^{u^2} \gt \dfrac{(u^2)^k}{k!} = \dfrac{u^{2k}}{k!}$。因此當 $u\gt 0$ 時
+    $$0 \lt u^k e^{-u^2} \lt \frac{k!}{u^k} \xrightarrow{u\to\infty} 0 \quad (k\ge 1),$$
+    而 $k=0$ 時 $e^{-u^2}\to 0$ 顯然成立。由夾擠定理，對一切 $k\ge 0$ 有 $\lim_{u\to\infty} u^k e^{-u^2} = 0$。令 $u = 1/|x|$，等價地有
+    $$\lim_{x\to 0}\frac{e^{-1/x^2}}{x^k} = 0 \qquad (\forall k\ge 0).$$</li>
+    <li><strong>第二步（對 $x\ne 0$ 的各階導數結構）</strong>：以數學歸納法證明，對所有非負整數 $n$，存在多項式 $P_n$ 使得對所有 $x\ne 0$ 有
+    $$f^{(n)}(x) = P_n\!\left(\frac{1}{x}\right)e^{-1/x^2}.$$
+    <ul>
+      <li><strong>基底（$n=0$）</strong>：取常數多項式 $P_0(t)=1$，顯然成立。</li>
+      <li><strong>歸納步驟</strong>：假設 $n$ 時成立，對 $x\ne 0$ 微分得
+      $$f^{(n+1)}(x) = \left[P_n'\!\left(\frac{1}{x}\right)\left(-\frac{1}{x^2}\right) + P_n\!\left(\frac{1}{x}\right)\cdot\frac{2}{x^3}\right]e^{-1/x^2} = P_{n+1}\!\left(\frac{1}{x}\right)e^{-1/x^2},$$
+      其中 $P_{n+1}(t) = -t^2 P_n'(t) + 2t^3 P_n(t)$ 仍為多項式！歸納完成。</li>
+    </ul></li>
+    <li><strong>第三步（歸納證明對所有 $n\ge 0$ 皆有 $f^{(n)}(0)=0$）</strong>：
+    <ul>
+      <li><strong>基底（$n=0$）</strong>：依定義 $f(0)=0$（且由第一步知 $\lim_{x\to 0}f(x)=0=f(0)$，故 $f$ 在 $0$ 連續）。</li>
+      <li><strong>歸納步驟</strong>：假設 $f^{(n)}(0)=0$ 成立。依導數定義計算 $f^{(n+1)}(0)$：
+      $$f^{(n+1)}(0) = \lim_{x\to 0}\frac{f^{(n)}(x)-f^{(n)}(0)}{x-0} = \lim_{x\to 0}\frac{1}{x}P_n\!\left(\frac{1}{x}\right)e^{-1/x^2}.$$
+      因 $\frac{1}{x}P_n\left(\frac{1}{x}\right)$ 是有限個形如 $a_k x^{-k}$ 的線性組合，由第一步知每一項 $a_k \frac{e^{-1/x^2}}{x^k}$ 在 $x\to 0$ 時極限皆為 $0$，故 $f^{(n+1)}(0)=0$！</li>
+    </ul></li>
+  </ol>
+  <p><strong>結論</strong>：$f$ 在 $\mathbb{R}$ 上處處無窮次可微，且其 Maclaurin 級數為 $\sum_{n=0}^\infty \frac{0}{n!}x^n \equiv 0$（收斂半徑 $R=\infty$！）。然而對任何 $x\ne 0$ 都有 $f(x)=e^{-1/x^2}\gt 0 \ne 0$。這證明即使泰勒級數在全實數收斂，它仍可能只在展開中心一點等於原函數！</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 22（從複平面看收斂半徑：為何 $\frac{1}{1+x^2}$ 的 $R=1$？）</span>
+  <p>函數 $g(x)=\dfrac{1}{1+x^2}$ 在整條實數軸 $\mathbb{R}$ 上處處無窮次可微、完全沒有斷點或垂直漸近線。為何它的 Maclaurin 級數 $\sum_{n=0}^\infty (-1)^n x^{2n}$ 的收斂半徑卻只有 $R=1$？</p>
+  <details><summary>看說明</summary><div>
+  <p><strong>說明：</strong>如果只看實數軸，分母 $1+x^2\ge 1$ 永遠不為 $0$，看似毫無異狀。然而一旦把變數 $x$ 推廣到複數平面 $z\in\mathbb{C}$，函數 $g(z)=\dfrac{1}{1+z^2}$ 在虛軸上的兩點 $z=i$ 與 $z=-i$ 處分母為 $0$（出現極點）！從展開中心 $z=0$ 到最近奇異點 $z=\pm i$ 的距離恰好是 $|i - 0| = 1$。複變函數論證明：解析函數的泰勒級數在複平面上的收斂區域是一個以中心為圓心、半徑撞到最近奇異點為止的「收斂圓盤」$|z-a|\lt R$，而實數軸上的收斂區間 $(a-R,a+R)$ 只是這個圓盤切在實軸上的直徑！</p>
+  </div></details>
+</div>
+
+<!-- ===================== 八 ===================== -->
+<h2>八、常見錯誤與解題策略</h2>
+
+<div class="box warn">
+  <span class="label">⚠️ 五大觀念陷阱與避坑指南</span>
+  <ol>
+    <li><strong>誤把「逐點收斂」當作可交換極限與積分</strong>：例如 $f_n(x)=n^2 x(1-x^2)^n$ 在 $[0,1]$ 上逐點收斂於 $0$，但 $\int_0^1 f_n(x)\,dx = \frac{n^2}{2(n+1)}\to\infty\ne 0$。欲交換極限與積分，不可僅憑逐點收斂直接操作，需先驗證<strong>均勻收斂</strong>（或套用冪級數內部閉區間定理）等充分條件。</li>
+    <li><strong>求收斂區間忘記驗端點，或對缺項級數誤用比值公式</strong>：比值公式 $R=\lim|c_n/c_{n+1}|$ 僅適用於連續次冪 $\sum c_n(x-a)^n$。遇到 $\sum a_n(x-a)^{2n}$ 等缺項級數時，務必直接對一般項 $u_n(x)$ 做比值／根值審斂法並解出 $|x-a|\lt R$，且最後一定要把 $x=a-R$ 與 $x=a+R$ 分別代入用第 7 課審斂法檢驗！</li>
+    <li><strong>誤以為逐項微分／積分後端點收斂性不變</strong>：定理 6 只保證「收斂半徑 $R$」不變，端點完全可能改變！例如 $\ln(1+x)$ 的級數在 $(-1,1]$ 收斂，逐項微分得到 $\frac{1}{1+x}$ 的級數後在 $x=1$ 反而發散；$\frac{1}{1+x^2}$ 的級數在 $(-1,1)$ 收斂，逐項積分得到 $\arctan x$ 的級數後兩端點 $x=\pm 1$ 都變收斂。</li>
+    <li><strong>將 Lagrange 餘項界反推的 $n$ 誤寫為「最低必要階數」</strong>：餘項界 $|R_n(x)|\le \frac{M}{(n+1)!}|x-a|^{n+1}$ 給出的是誤差的<strong>上界</strong>，而非精確誤差！因此解出來的 $n$ 只代表「取此 $n$ <strong>能保證</strong>誤差不超過 $\varepsilon$」（充分條件），不排除更小的 $n$ 實際誤差已達標。</li>
+    <li><strong>以為「$C^\infty$ 就能自動寫成泰勒級數」</strong>：寫出泰勒級數只需無窮次可微，但要寫上等號 $f(x)=\sum \frac{f^{(n)}(a)}{n!}(x-a)^n$，必須驗證餘項 $\lim_{n\to\infty} R_n(x)=0$（或透過已知解析函數的代換／微積分推得）。反例 $e^{-1/x^2}$ 永遠提醒我們這條界線。</li>
+  </ol>
+</div>
+
+<table>
+  <tr><th>題型特徵</th><th>首選策略與工具</th></tr>
+  <tr><td>證明函數項級數在 $D$ 上均勻收斂</td><td>先找與 $x$ 無關的上界 $|u_n(x)|\le M_n$，套用 Weierstrass $M$-檢驗法（定理 1）</td></tr>
+  <tr><td>求冪級數收斂半徑與收斂區間</td><td>連續次冪用比值／Cauchy-Hadamard；缺項直接對 $|u_{n+1}/u_n|$ 取極限；最後必驗 $x=a\pm R$</td></tr>
+  <tr><td>求新函數的泰勒／Maclaurin 展開</td><td>優先用七大基本展開＋代換、平移、逐項微積分或乘除，避免硬算高階導數</td></tr>
+  <tr><td>求 $0/0$ 高階不定型極限</td><td>分子分母各展開至第一個不抵消的主導次冪項，約分取極限</td></tr>
+  <tr><td>求非初等定積分之近似值</td><td>展開被積函數 $\to$ 逐項積分 $\to$ 用交錯級數餘項界（或 Lagrange 界）控管誤差</td></tr>
+  <tr><td>求封閉數值級數和</td><td>辨識成已知 Maclaurin 級數（或其導數／積分）在特定 $x$（須在收斂區間內，端點須用 Abel 定理）之值</td></tr>
+</table>
+
+<!-- ===================== 九 ===================== -->
+<h2>九、隨堂練習</h2>
+<p>動手演練以下 8 題，檢驗本課核心觀念與計算手感，做完後再點開詳解核對：</p>
+
+<ol class="practice">
+  <li>證明函數項級數 $\displaystyle\sum_{n=1}^\infty \frac{\sin(n^2 x)}{n^2 + x^2}$ 在全實數 $\mathbb{R}$ 上均勻收斂，並說明其和函數在 $\mathbb{R}$ 上連續。<div class="answer-space"></div></li>
+  <li>求冪級數 $\displaystyle\sum_{n=1}^\infty \frac{(-1)^n (x+2)^n}{\sqrt{n}\,3^n}$ 的收斂半徑與完整收斂區間。<div class="answer-space"></div></li>
+  <li>求缺項冪級數 $\displaystyle\sum_{n=0}^\infty \frac{(x-1)^{2n}}{4^n (n+1)}$ 的收斂半徑與完整收斂區間。<div class="answer-space"></div></li>
+  <li>利用幾何級數與逐項微積分，求 $f(x)=\ln(2-x)$ 的 Maclaurin 級數與完整收斂區間。<div class="answer-space"></div></li>
+  <li>欲使用 $\cos x$ 的 Maclaurin 多項式 $T_n(x)$ 近似 $\cos(0.2)$，利用 Lagrange 餘項界求一個<strong>能保證</strong>誤差不超過 $10^{-6}$ 的階數 $n$。<div class="answer-space"></div></li>
+  <li>利用 Maclaurin 展開計算極限 $\displaystyle\lim_{x\to 0}\frac{\ln(1+x^2)-x^2}{(1-\cos x)^2}$。<div class="answer-space"></div></li>
+  <li>將定積分 $\displaystyle\int_0^{1/2}\frac{dx}{1+x^4}$ 寫成無窮級數，並估計其值使誤差嚴格小於 $10^{-4}$。<div class="answer-space"></div></li>
+  <li>辨識已知展開，精確求出下列兩級數的和：(a) $\displaystyle\sum_{n=0}^\infty \frac{(-1)^n}{n!\,2^n}$；　(b) $\displaystyle\sum_{n=1}^\infty \frac{n(n+1)}{3^n}$。<div class="answer-space"></div></li>
+</ol>
+
+<details><summary>展開隨堂練習詳解（第 1–8 題）</summary><div>
+  <ol>
+    <li>對所有 $x\in\mathbb{R}$ 與 $n\ge 1$，因 $|\sin(n^2 x)|\le 1$ 且 $n^2+x^2\ge n^2$，故
+    $$\left|\frac{\sin(n^2 x)}{n^2+x^2}\right| \le \frac{1}{n^2} = M_n.$$
+    由於 $\sum_{n=1}^\infty \frac{1}{n^2}$ 收斂，由 Weierstrass $M$-檢驗法（定理 1）知級數在 $\mathbb{R}$ 上均勻收斂。又每項在 $\mathbb{R}$ 上均連續，由定理 2 知和函數在 $\mathbb{R}$ 上連續。</li>
+    <li>中心 $a=-2$，係數 $c_n = \frac{(-1)^n}{\sqrt{n}\,3^n}$。由比值公式：
+    $$R = \lim_{n\to\infty}\frac{\sqrt{n+1}\,3^{n+1}}{\sqrt{n}\,3^n} = 3.$$
+    開區間為 $(-5,1)$。檢驗端點：
+    <ul>
+      <li>$x=1$：級數為 $\sum_{n=1}^\infty \frac{(-1)^n}{\sqrt{n}}$，由交錯級數審斂法條件收斂；</li>
+      <li>$x=-5$：級數為 $\sum_{n=1}^\infty \frac{(-1)^n (-3)^n}{\sqrt{n}\,3^n} = \sum_{n=1}^\infty \frac{1}{\sqrt{n}}$，為 $p=\frac{1}{2}\le 1$ 的發散 $p$-級數。</li>
+    </ul>
+    故收斂半徑 $R=3$，收斂區間為 <strong>$(-5,\ 1]$</strong>。</li>
+    <li>直接對一般項 $u_n(x)=\frac{(x-1)^{2n}}{4^n(n+1)}$ 用比值審斂法（對 $x\ne 1$；中心點 $x=1$ 顯然收斂）：
+    $$\lim_{n\to\infty}\left|\frac{u_{n+1}(x)}{u_n(x)}\right| = \lim_{n\to\infty}\frac{(x-1)^2}{4}\cdot\frac{n+1}{n+2} = \frac{(x-1)^2}{4}.$$
+    令 $\frac{(x-1)^2}{4}\lt 1 \iff |x-1|\lt 2$，即 $-1\lt x\lt 3$，故 $R=2$。檢驗端點 $x=-1$ 與 $x=3$：兩點皆使 $(x-1)^2=4$，級數均化為 $\sum_{n=0}^\infty \frac{1}{n+1}$（發散調和級數）。故收斂區間為 <strong>$(-1,\ 3)$</strong>。</li>
+    <li>先微分 $\frac{d}{dx}\ln(2-x) = \frac{-1}{2-x} = -\frac{1}{2}\cdot\frac{1}{1-x/2} = -\sum_{n=0}^\infty \frac{x^n}{2^{n+1}}$（$|x|\lt 2$），再由 $0$ 到 $x$ 逐項積分並代入 $\ln(2-0)=\ln 2$（亦即直接於 $\ln(2-x) = \ln 2 + \ln(1-\frac{x}{2})$ 代入 $\ln(1-u) = -\sum_{n=1}^\infty \frac{u^n}{n}$）得
+    $$\ln(2-x) = \ln 2 - \sum_{n=1}^\infty \frac{x^n}{n\cdot 2^n}.$$
+    收斂條件為 $-1\le \frac{x}{2}\lt 1 \iff -2\le x\lt 2$，故收斂區間為 <strong>$[-2,\ 2)$</strong>（其中 $x=-2$ 處級數為 $\ln 2 - \sum \frac{(-1)^n}{n} = \ln 2 + \ln 2 = \ln 4$，由 Abel 定理確認相等）。</li>
+    <li>對 $f(x)=\cos x$，任意階導數均滿足 $|f^{(n+1)}(t)|\le 1$，故 $|R_n(0.2)| \le \dfrac{(0.2)^{n+1}}{(n+1)!}$。檢查：
+    <ul>
+      <li>$n=4$：$\dfrac{(0.2)^5}{5!} = \dfrac{0.00032}{120} \approx 2.67\times 10^{-6} \gt 10^{-6}$；</li>
+      <li>$n=5$：$\dfrac{(0.2)^6}{6!} = \dfrac{0.000064}{720} \approx 8.89\times 10^{-8} \le 10^{-6}$。</li>
+    </ul>
+    因此，取 <strong>$n=5$</strong>（因 $\cos x$ 為偶函數，$T_5(x)=T_4(x)=1-\frac{x^2}{2}+\frac{x^4}{24}$ 實為 4 次多項式，但由 $R_5$ 上界可保證其誤差 $\le 8.89\times 10^{-8}\lt 10^{-6}$）<strong>能保證</strong>誤差不超過 $10^{-6}$！這正呼應了為何不可稱其為「最低必要階數」。</li>
+    <li>展開分子與分母至 $x^4$ 項：
+    $$\ln(1+x^2) - x^2 = \left(x^2 - \frac{x^4}{2} + o(x^4)\right) - x^2 = -\frac{1}{2}x^4 + o(x^4),$$
+    $$(1-\cos x)^2 = \left(\frac{x^2}{2} + o(x^2)\right)^2 = \frac{1}{4}x^4 + o(x^4).$$
+    故極限為 $\dfrac{-1/2}{1/4} = -2$。</li>
+    <li>由 $\dfrac{1}{1+x^4} = \sum_{n=0}^\infty (-1)^n x^{4n}$（$|x|\lt 1$），在 $[0,1/2]$ 上逐項積分得
+    $$\int_0^{1/2}\frac{dx}{1+x^4} = \sum_{n=0}^\infty \frac{(-1)^n}{(4n+1)\,2^{4n+1}}.$$
+    檢查交錯級數各項絕對值 $b_n = \frac{1}{(4n+1)\,2^{4n+1}}$：
+    $$b_0 = \frac{1}{2}=0.5,\quad b_1 = \frac{1}{5\cdot 32}=\frac{1}{160}=0.00625,\quad b_2 = \frac{1}{9\cdot 512}=\frac{1}{4608}\approx 2.17\times 10^{-4}\gt 10^{-4},$$
+    $$b_3 = \frac{1}{13\cdot 8192}=\frac{1}{106496}\approx 9.39\times 10^{-6}\lt 10^{-4}.$$
+    故取 $n=0,1,2$ 三項<strong>能保證</strong>誤差小於 $10^{-4}$：
+    $$\int_0^{1/2}\frac{dx}{1+x^4} \approx 0.5 - 0.00625 + \frac{1}{4608} \approx 0.493967.$$</li>
+    <li>(a) 對照 $e^x = \sum_{n=0}^\infty \frac{x^n}{n!}$，代入 $x=-\frac{1}{2}$ 得 $e^{-1/2} = \dfrac{1}{\sqrt{e}}$。<br>
+    (b) 由例題 9 已知 $\dfrac{2}{(1-x)^3} = \sum_{n=0}^\infty (n+2)(n+1)x^n$（$|x|\lt 1$），兩邊同乘 $x$ 並調整指標得
+    $$\frac{2x}{(1-x)^3} = \sum_{k=1}^\infty k(k+1)x^k \qquad (|x|\lt 1).$$
+    代入 $x=\frac{1}{3}$ 得 $\dfrac{2/3}{(2/3)^3} = \dfrac{9}{4}$。</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 十 ===================== -->
+<h2>十、課後習題</h2>
+<p>第 1–8 題為計算與應用題，第 9–12 題為進階理論證明題，建議先獨立完成再翻閱解答：</p>
+
+<ol class="practice">
+  <li>檢驗函數項級數 $\displaystyle\sum_{n=1}^\infty \frac{x^n}{n^2+x^2}$ 在閉區間 $[-1,1]$ 上是否均勻收斂，並說明理由。</li>
+  <li>求下列各冪級數的收斂半徑與收斂區間：<br>
+  (a) $\displaystyle\sum_{n=1}^\infty \frac{(2x-1)^n}{n\cdot 5^n}$；　(b) $\displaystyle\sum_{n=0}^\infty c_n x^n$，其中 $c_n = 2^n$（$n$ 偶數）、$c_n = 5^n$（$n$ 奇數）。</li>
+  <li>求函數 $f(x)=\dfrac{1}{x^2+4}$ 的 Maclaurin 級數與收斂區間，並利用展開唯一性求高階導數 $f^{(10)}(0)$ 的精確值。</li>
+  <li>利用二項級數求 $f(x)=\dfrac{1}{\sqrt[3]{1+x}}$ 的 Maclaurin 級數前四項（至 $x^3$ 項）並標明收斂半徑。</li>
+  <li>求 $f(x)=\ln(1+x)$ 在 $a=0$ 處的 3 階泰勒多項式 $T_3(x)$，以此估計 $\ln(1.1)$ 並用 Lagrange 餘項給出誤差上界。</li>
+  <li>欲以 $e^x$ 的 Maclaurin 多項式 $T_n(x)$ 估計自然常數 $e=e^1$，已知 $e\lt 3$，利用 Lagrange 餘項界求一個<strong>能保證</strong>誤差不超過 $10^{-5}$ 的階數 $n$。</li>
+  <li>利用 Maclaurin 展開計算極限 $\displaystyle\lim_{x\to 0}\frac{\arctan x - \sin x}{x^3}$。</li>
+  <li>估計非初等定積分 $\displaystyle\int_0^{1/2}\cos(x^2)\,dx$ 至誤差嚴格小於 $10^{-5}$。</li>
+  <li><strong>（進階證明）</strong>考慮定義在 $[0,1]$ 上的函數列 $f_n(x)=\dfrac{nx}{1+n^2 x^2}$。證明 $\{f_n\}$ 在 $[0,1]$ 上逐點收斂於 $0$，但在 $[0,1]$ 上<strong>非均勻收斂</strong>；並檢驗 $\lim_{n\to\infty}\int_0^1 f_n(x)\,dx$ 是否等於 $\int_0^1 0\,dx$（說明「非均勻收斂」只是定理 3 的充分條件不滿足，積分極限仍可能恰好相等）。</li>
+  <li><strong>（進階證明）</strong>設冪級數 $\displaystyle\sum_{n=0}^\infty a_n x^n$ 的收斂半徑為 $R\in(0,\infty)$。利用 Cauchy-Hadamard 公式證明：(a) $\displaystyle\sum_{n=0}^\infty a_n x^{2n}$ 的收斂半徑為 $\sqrt{R}$；(b) $\displaystyle\sum_{n=0}^\infty a_n^2 x^n$ 的收斂半徑為 $R^2$。</li>
+  <li><strong>（進階證明）</strong>利用帶 Lagrange 餘項的泰勒定理（應用於 $e^x$ 在 $x=1$ 處），證明 $e$ 為無理數。（提示：反設 $e=p/q$，$p,q\in\mathbb{N}$，取 $n\ge \max(q,3)$ 並檢驗 $n!\,R_n(1)$ 是否可能為整數。）</li>
+  <li><strong>（進階證明）</strong>設函數 $f$ 在 $\mathbb{R}$ 上無窮次可微，且存在常數 $M\gt 0$ 使得對所有 $n\ge 0$ 與所有 $x\in\mathbb{R}$ 皆有 $|f^{(n)}(x)|\le M^n$。證明 $f$ 的 Maclaurin 級數在全實數 $\mathbb{R}$ 上收斂於 $f(x)$。</li>
+</ol>
+
+<details><summary>展開課後習題詳解（第 1–12 題）</summary><div>
+  <ol>
+    <li>對所有 $x\in[-1,1]$ 與 $n\ge 1$，有 $\left|\dfrac{x^n}{n^2+x^2}\right|\le \dfrac{1}{n^2}$。因 $\sum_{n=1}^\infty \frac{1}{n^2}$ 收斂，由 Weierstrass $M$-檢驗法知級數在 $[-1,1]$ 上均勻收斂。</li>
+    <li>(a) 改寫為 $\sum_{n=1}^\infty \frac{2^n(x-\frac{1}{2})^n}{n\cdot 5^n}$，由比值公式得 $R = \frac{5}{2}$，開區間為 $(-2,3)$。代入 $x=3$ 得 $\sum \frac{1}{n}$（發散）；代入 $x=-2$ 得 $\sum \frac{(-1)^n}{n}$（條件收斂）。故收斂區間為 <strong>$[-2,\ 3)$</strong>。<br>
+    (b) 對 $n\ge 1$，$|c_n|^{1/n}$ 在偶數項為 $2$、奇數項為 $5$，故 $L = \limsup |c_n|^{1/n} = 5$，得 $R = \dfrac{1}{5}$。端點 $x=\pm\frac{1}{5}$ 處奇數項絕對值恆為 $1\not\to 0$，兩端皆發散，收斂區間為 <strong>$\left(-\dfrac{1}{5},\ \dfrac{1}{5}\right)$</strong>。</li>
+    <li>$\dfrac{1}{x^2+4} = \dfrac{1}{4}\cdot\dfrac{1}{1-(-x^2/4)} = \displaystyle\sum_{n=0}^\infty \frac{(-1)^n}{4^{n+1}}x^{2n}$，收斂條件 $|-x^2/4|\lt 1 \iff x\in(-2,2)$（端點發散）。比對 $x^{10}$ 項（對應 $n=5$）：$\dfrac{f^{(10)}(0)}{10!} = \dfrac{(-1)^5}{4^6} = -\dfrac{1}{4096}$，故 $f^{(10)}(0) = -\dfrac{10!}{4096} = -\dfrac{3628800}{4096} = -\dfrac{14175}{16}$。</li>
+    <li>取 $\alpha = -\frac{1}{3}$，對 $|x|\lt 1$：
+    $$(1+x)^{-1/3} = 1 - \frac{1}{3}x + \frac{(-\frac{1}{3})(-\frac{4}{3})}{2!}x^2 + \frac{(-\frac{1}{3})(-\frac{4}{3})(-\frac{7}{3})}{3!}x^3 + \cdots = 1 - \frac{1}{3}x + \frac{2}{9}x^2 - \frac{14}{81}x^3 + \cdots,$$
+    收斂半徑 $R=1$。</li>
+    <li>$T_3(x) = x - \frac{x^2}{2} + \frac{x^3}{3}$。代入 $x=0.1$ 得 $T_3(0.1) = 0.1 - 0.005 + \frac{0.001}{3} \approx 0.095333$。對 $c\in(0,0.1)$，$f^{(4)}(c) = -\frac{6}{(1+c)^4}$，故 $|f^{(4)}(c)|\le 6$，由定理 9 得
+    $$|R_3(0.1)| \le \frac{6}{4!}(0.1)^4 = \frac{1}{4}\times 10^{-4} = 2.5\times 10^{-5}.$$
+    （精確值 $\ln(1.1)\approx 0.09531018$，真實誤差約 $2.32\times 10^{-5}\le 2.5\times 10^{-5}$。）</li>
+    <li>對 $f(x)=e^x$ 在 $[0,1]$ 上有 $|f^{(n+1)}(c)| = e^c \le e \lt 3$，故 $|R_n(1)| \lt \dfrac{3}{(n+1)!}$。檢查：
+    <ul>
+      <li>$n=7$：$\dfrac{3}{8!} = \dfrac{3}{40320} \approx 7.44\times 10^{-5} \gt 10^{-5}$；</li>
+      <li>$n=8$：$\dfrac{3}{9!} = \dfrac{3}{362880} \approx 8.27\times 10^{-6} \le 10^{-5}$。</li>
+    </ul>
+    故取 <strong>$n=8$</strong> <strong>能保證</strong>誤差不超過 $10^{-5}$。</li>
+    <li>展開至 $x^3$ 項：$\arctan x = x - \frac{x^3}{3} + o(x^3)$，$\sin x = x - \frac{x^3}{6} + o(x^3)$。相減得 $-\frac{1}{6}x^3 + o(x^3)$，除以 $x^3$ 取極限得 <strong>$-\dfrac{1}{6}$</strong>。</li>
+    <li>由 $\cos(x^2) = \sum_{n=0}^\infty \frac{(-1)^n x^{4n}}{(2n)!}$ 在 $[0,1/2]$ 逐項積分：
+    $$\int_0^{1/2}\cos(x^2)\,dx = \sum_{n=0}^\infty \frac{(-1)^n}{(2n)!\,(4n+1)\,2^{4n+1}}.$$
+    檢查交錯級數一般項絕對值 $b_n$：
+    $$b_0 = \frac{1}{2} = 0.5,\quad b_1 = \frac{1}{2\cdot 5\cdot 32} = \frac{1}{320} = 0.003125,$$
+    $$b_2 = \frac{1}{24\cdot 9\cdot 512} = \frac{1}{110592} \approx 9.042\times 10^{-6} \lt 10^{-5}.$$
+    僅需取前兩項（$n=0,1$）即<strong>能保證</strong>誤差小於 $10^{-5}$：
+    $$\int_0^{1/2}\cos(x^2)\,dx \approx 0.5 - 0.003125 = 0.496875.$$
+    （精確值約 $0.496884$，真實誤差約 $9.03\times 10^{-6}\lt 10^{-5}$。）</li>
+    <li><strong>逐點收斂</strong>：當 $x=0$ 時 $f_n(0)=0\to 0$；當 $x\in(0,1]$ 時 $f_n(x)=\frac{1/n}{1/(n^2x)+x}\to 0$。故 $f_n\to 0$ 逐點收斂。<br>
+    <strong>非均勻收斂</strong>：取 $x_n = \frac{1}{n}\in(0,1]$，得 $f_n(x_n) = \frac{1}{1+1} = \frac{1}{2}$，故 $\sup_{x\in[0,1]}|f_n(x)-0| \ge \frac{1}{2} \not\to 0$，非均勻收斂。<br>
+    <strong>積分極限</strong>：令 $u=1+n^2x^2$（$du=2n^2x\,dx$），直接算出
+    $$\int_0^1 \frac{nx}{1+n^2x^2}\,dx = \frac{1}{2n}\Bigl[\ln(1+n^2x^2)\Bigr]_0^1 = \frac{\ln(1+n^2)}{2n} \xrightarrow{n\to\infty} 0 = \int_0^1 0\,dx.$$
+    這說明均勻收斂是極限與積分可交換的<strong>充分條件而非必要條件</strong>。</li>
+    <li>記 $L = \limsup_{n\to\infty}|a_n|^{1/n} = \frac{1}{R}\in(0,\infty)$。<br>
+    (a) 級數 $\sum a_n x^{2n}$ 可寫成 $\sum c_k x^k$，其中 $c_{2n}=a_n$、$c_{2n+1}=0$。於是 $|c_{2n}|^{1/(2n)} = \sqrt{|a_n|^{1/n}}$ 而 $|c_{2n+1}|^{1/(2n+1)}=0$，故
+    $$\limsup_{k\to\infty}|c_k|^{1/k} = \limsup_{n\to\infty}\sqrt{|a_n|^{1/n}} = \sqrt{L} = \frac{1}{\sqrt{R}} \implies R_a = \sqrt{R}.$$
+    (b) 對 $\sum a_n^2 x^n$，因平方函數在 $[0,\infty)$ 連續嚴格遞增，有
+    $$\limsup_{n\to\infty}|a_n^2|^{1/n} = \limsup_{n\to\infty}\bigl(|a_n|^{1/n}\bigr)^2 = L^2 = \frac{1}{R^2} \implies R_b = R^2.$$</li>
+    <li>反設 $e = p/q$（$p,q$ 為正整數）。對 $f(x)=e^x$ 在 $x=1$ 處套用定理 9，取整數 $n\ge \max(q,3)$，存在 $c\in(0,1)$ 使得
+    $$e = \sum_{k=0}^n \frac{1}{k!} + \frac{e^c}{(n+1)!}.$$
+    兩邊同乘 $n!$：
+    $$n!\,e - \sum_{k=0}^n \frac{n!}{k!} = \frac{e^c}{n+1}.$$
+    左端第一項 $n!\cdot\frac{p}{q}$ 因 $n\ge q$ 為整數，第二項每項 $\frac{n!}{k!}$ 亦為整數，故左端必為整數。然而對右端，因 $0\lt c\lt 1$ 且已知 $e\lt 3$，有
+    $$0 \lt \frac{e^c}{n+1} \lt \frac{e}{n+1} \lt \frac{3}{4} \lt 1.$$
+    一個嚴格介於 $0$ 與 $1$ 之間的數不可能是整數，矛盾！故 $e$ 為無理數。$\blacksquare$</li>
+    <li>固定任意 $x\in\mathbb{R}$。由定理 9，在 $0$ 與 $x$ 之間存在 $c$ 使得
+    $$|R_n(x)| = \frac{|f^{(n+1)}(c)|}{(n+1)!}|x|^{n+1} \le \frac{M^{n+1}|x|^{n+1}}{(n+1)!} = \frac{(M|x|)^{n+1}}{(n+1)!}.$$
+    由定理 10 證明中的輔助極限，對任意實數 $y=M|x|$ 皆有 $\lim_{n\to\infty}\frac{y^{n+1}}{(n+1)!} = 0$。由夾擠定理得 $\lim_{n\to\infty} R_n(x) = 0$，即對所有 $x\in\mathbb{R}$ 皆有 $f(x)=\sum_{n=0}^\infty \frac{f^{(n)}(0)}{n!}x^n$。$\blacksquare$</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 十一 ===================== -->
+<h2>十一、重點整理</h2>
+<table>
+  <tr><th>單元主軸</th><th>核心定理／公式</th><th>關鍵一句話</th></tr>
+  <tr><td>一、均勻收斂</td><td>$M$-檢驗法：$|u_n(x)|\le M_n,\ \sum M_n\lt\infty$</td><td>均勻收斂是保持連續性與允許逐項積分的嚴格通行證</td></tr>
+  <tr><td>二、冪級數與半徑</td><td>$R=1/\limsup |c_n|^{1/n}$；比值版 $\lim|c_n/c_{n+1}|$</td><td>內部絕對收斂、閉子區間均勻收斂，兩端點必須個別檢驗</td></tr>
+  <tr><td>三、逐項微積分與 Abel</td><td>內部逐項微積 $R$ 不變；Abel 端點連續</td><td>冪級數在 $(a-R,a+R)$ 內如多項式般自由微積，端點收斂性可能改變</td></tr>
+  <tr><td>四、泰勒定理與餘項</td><td>$R_n(x)=\dfrac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}$</td><td>餘項上界反推之 $n$ 為「能保證達標」的階數，而非必要最小值</td></tr>
+  <tr><td>五、六、展開與應用</td><td>$e^x, \sin x, \cos x, \frac{1}{1-x}, \ln(1+x), \arctan x, (1+x)^\alpha$</td><td>善用代換、乘除與逐項微積分，一舉攻克高階極限與非初等積分</td></tr>
+  <tr><td>七、解析性邊界</td><td>$f(x)=e^{-1/x^2}$（$x\ne 0$），$f(0)=0$</td><td>$f^{(n)}(0)=0$ 對所有 $n$ 成立，證明 $C^\infty$ 函數未必等於其泰勒級數</td></tr>
+</table>
+
+<div class="box ext">
+  <span class="label">🚀 單變數微積分總結與後續延伸預告</span>
+  <p>恭喜你完成了大學單變數微積分的完整旅程！從第 1 課的實數完備性與 $\varepsilon$-$\delta$ 極限出發，我們一路建構了中值定理、超越函數、黎曼積分與系統積分、瑕積分、參數極坐標、常數項級數，直到本課以冪級數與泰勒級數把平滑函數化為無窮多項式。在<strong>後續多變數微積分單元</strong>中，我們將把這整套微積分工具從一維實數軸解放到二維平面與三維空間：認識向量微積分、偏導數、梯度、多變數泰勒展開與極值檢驗、重積分，以及串聯高維微積分基本定理的 Green、Stokes 與高斯散度定理！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_7_無窮級數與審斂法.html">&larr; 第 7 課 無窮級數與審斂法</a>
+  <a href="index.html">大學微積分目錄</a>
+  <a href="../index.html">回講義首頁</a>
+</footer>
+
+</div>
+</body>
+</html>

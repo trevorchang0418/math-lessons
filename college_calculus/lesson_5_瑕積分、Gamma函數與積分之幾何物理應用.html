@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大學微積分｜第 5 課 瑕積分、Gamma函數與積分之幾何物理應用</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">大學微積分</a> › 第 5 課</nav>
+
+<header class="lesson">
+  <div class="tag">大學微積分・第 5 課</div>
+  <h1>瑕積分、Gamma函數與積分之幾何物理應用</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>建立<strong>第一類瑕積分</strong>（無窮區間 $[a,\infty), (-\infty,b], (-\infty,\infty)$）、<strong>第二類瑕積分</strong>（端點或內部無界瑕點）與<strong>混合型瑕積分</strong>的嚴格極限定義，徹底分清「瑕積分收斂」與「Cauchy 主值（對稱極限）」的本質差異。</li>
+    <li>完整證明三大基準 <strong>$p$-積分</strong>（$\int_1^\infty x^{-p}\,dx$、$\int_0^1 x^{-p}\,dx$、$\int_2^\infty \frac{dx}{x(\ln x)^p}$），並熟練運用<strong>直接比較審斂法</strong>、<strong>極限比較審斂法</strong>與<strong>絕對收斂必收斂定理</strong>，在不求反導函數的情況下判定斂散性與估計截尾誤差界。</li>
+    <li>掌握 <strong>Gamma 函數 $\Gamma(x)$</strong> 的收斂證明、遞迴關係 $\Gamma(x+1)=x\Gamma(x)$（將階乘推廣至正實數）與 <strong>Beta 函數 $B(p,q)$</strong> 的對稱性、三角形式及其與 Gamma 函數的連結，靈活計算無窮區間指數積分與三角冪次積分。</li>
+    <li>從折線逼近與中值定理推導<strong>平面曲線弧長公式</strong> $L=\int_a^b\sqrt{1+(f'(x))^2}\,dx$，從圓錐台逼近推導<strong>旋轉體側表面積公式</strong> $S=\int_a^b 2\pi y\sqrt{1+(y')^2}\,dx$，並剖析 <strong>Gabriel's Horn（托里拆利號角）</strong>「體積有限、表面積無窮」的幾何現象。</li>
+    <li>運用微元切片法處理<strong>變力作功</strong>（彈簧與抽水模型）、<strong>液體靜壓力</strong>（浸沒平板與水壩閘門），以及計算<strong>平面薄板質心／形心</strong>並運用 <strong>Pappus-Guldinus 第一與第二定理</strong>解決旋轉體體積與表面積問題。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識與銜接地圖</span>
+  <p>本課直接承接第 4 課的黎曼積分理論與系統積分技巧，將積分疆界推向無窮與無界，同時展開幾何與物理世界的完整應用：</p>
+  <ul>
+    <li><strong>單調有界極限定理與均勻連續</strong>（<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課〈實數完備性與極限嚴格理論〉</a>）：證明比較審斂法與弧長／表面積和收斂的關鍵工具。</li>
+    <li><strong>Lagrange 中值定理與羅必達法則</strong>（<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">本冊第 2 課〈中值定理體系、隱微分與牛頓法〉</a>）：推導弧長公式與計算無窮遠處的不定型極限（如 $t^n e^{-t}\to 0$）。</li>
+    <li><strong>超越函數的微積分</strong>（<a href="lesson_3_超越函數的微積分.html">本冊第 3 課〈超越函數的微積分〉</a>）：雙曲函數 $\cosh x, \sinh x$、對數與反三角函數的導數與積分。</li>
+    <li><strong>黎曼積分與系統積分技巧</strong>（<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課〈黎曼積分嚴格理論與系統積分技巧〉</a>）：微積分基本定理（FTC II）、變數代換、分部積分、三角代換與部分分式。</li>
+    <li><strong>高中旋轉體體積基礎</strong>（<a href="../senior_grade3/lesson_11_積分的應用.html">高三第 11 課〈積分的應用〉</a>）：切片法求體積的基本想法，本課將進一步延伸至弧長、側表面積與形心。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 全課故事線：突破有限邊界，走進分析與物理的實戰場</span>
+  <p>在第 4 課建立的黎曼積分理論中，有兩條不可觸碰的紅線：積分區間必須是<strong>有限閉區間 $[a,b]$</strong>，且被積函數 $f$ 必須在 $[a,b]$ 上<strong>有界</strong>。只要違反其中任何一條，達布上下和就會立刻失效。然而，科學與工程中卻充滿了踩在這兩條紅線上的積分——機率論中定義在 $(-\infty,\infty)$ 的常態分布、物理學中將物體推至無窮遠處所需的逃逸功、或是在端點趨於無窮大的力場密度。</p>
+  <ol>
+    <li><strong>突破邊界（第一、二節）</strong>：我們用「先截斷成有限正常積分，再取極限」的策略定義<strong>第一類與第二類瑕積分</strong>；並建立 $p$-積分基準與兩大<strong>比較審斂法</strong>，即使找不到初等反導函數也能精準判定斂散性。</li>
+    <li><strong>特殊函數的誕生（第三節）</strong>：瑕積分催生了高等數學中極具威力的 <strong>Gamma 函數 $\Gamma(x)$</strong> 與 <strong>Beta 函數 $B(p,q)$</strong>，把離散的階乘 $n!$ 平滑地延拓到正實數軸上。</li>
+    <li><strong>幾何與物理的微元交響曲（第四、五、六節）</strong>：回到「切片、近似、求和、取極限」的積分核心精神，依序推導<strong>弧長、旋轉表面積、變力作功、液體靜壓力與平面薄板形心</strong>，並以 <strong>Pappus-Guldinus 定理</strong>收束旋轉幾何的對稱之美。</li>
+  </ol>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、第一類與第二類瑕積分（無窮區間與無界被積函數）</h2>
+
+<h3>1.1 第一類瑕積分：當積分區間延伸至無窮</h3>
+<p>若函數 $f$ 在每個有限閉區間 $[a,t]$（$t\ge a$）上皆黎曼可積，我們無法直接把 $[a,\infty)$ 切成有限段來做達布和，但可以先算有限段 $\int_a^t f(x)\,dx$，再觀察當截斷點 $t$ 推向無窮遠時，這個面積函數是否趨近於一個有限實數。</p>
+
+<div class="box def">
+  <span class="label">定義 1　第一類瑕積分（無窮區間瑕積分，Improper Integrals of Type I）</span>
+  <ol>
+    <li>若對任意 $t\ge a$，$f$ 在 $[a,t]$ 上皆黎曼可積，則定義
+    $$\int_a^\infty f(x)\,dx = \lim_{t\to\infty} \int_a^t f(x)\,dx.$$
+    當右端極限存在且為有限實數時，稱此瑕積分<strong>收斂（convergent）</strong>；否則稱其<strong>發散（divergent）</strong>。</li>
+    <li>若對任意 $t\le b$，$f$ 在 $[t,b]$ 上皆黎曼可積，則定義
+    $$\int_{-\infty}^b f(x)\,dx = \lim_{t\to -\infty} \int_t^b f(x)\,dx.$$
+    極限有限存在則收斂，否則發散。</li>
+    <li>若對任意有限閉區間，$f$ 皆黎曼可積，則任取一個實數 $c\in\mathbb{R}$，定義
+    $$\int_{-\infty}^\infty f(x)\,dx = \int_{-\infty}^c f(x)\,dx + \int_c^\infty f(x)\,dx.$$
+    <strong>只有當等號右邊的兩個瑕積分「各自皆收斂」時</strong>，才稱 $\int_{-\infty}^\infty f(x)\,dx$ 收斂；只要其中任何一個發散，整個雙向瑕積分就發散。</li>
+  </ol>
+</div>
+
+<h3>1.2 第二類瑕積分：當被積函數在有限區間內無界</h3>
+<p>另一種跳脫黎曼積分框架的情形，是積分區間 $[a,b]$ 雖然有限，但被積函數 $f(x)$ 在端點或某個內部點 $c$ 附近趨於 $\pm\infty$（有垂直漸近線或無界震盪）。我們稱這種讓函數局部無界的點為<strong>瑕點（singularity）</strong>。處理邏輯與第一類完全相同：用小參數 $\varepsilon\gt 0$ 把瑕點「切掉一小塊」，算出剩餘安全區間的正常黎曼積分，再令 $\varepsilon\to 0^+$。</p>
+
+<div class="box def">
+  <span class="label">定義 2　第二類瑕積分（無界函數瑕積分，Type II）與混合型瑕積分</span>
+  <ol>
+    <li><strong>右端點 $b$ 為瑕點</strong>：若對任意 $\varepsilon\in(0, b-a)$，$f$ 在 $[a, b-\varepsilon]$ 上黎曼可積，而在 $b$ 的左側無界，則定義
+    $$\int_a^b f(x)\,dx = \lim_{\varepsilon\to 0^+} \int_a^{b-\varepsilon} f(x)\,dx = \lim_{t\to b^-} \int_a^t f(x)\,dx.$$</li>
+    <li><strong>左端點 $a$ 為瑕點</strong>：若對任意 $\varepsilon\in(0, b-a)$，$f$ 在 $[a+\varepsilon, b]$ 上黎曼可積，而在 $a$ 的右側無界，則定義
+    $$\int_a^b f(x)\,dx = \lim_{\varepsilon\to 0^+} \int_{a+\varepsilon}^b f(x)\,dx = \lim_{t\to a^+} \int_t^b f(x)\,dx.$$</li>
+    <li><strong>內部點 $c\in(a,b)$ 為瑕點</strong>：若 $f$ 在 $c$ 的附近無界，但在不包含 $c$ 的每個閉子區間上皆黎曼可積，則拆成兩段：
+    $$\int_a^b f(x)\,dx = \int_a^c f(x)\,dx + \int_c^b f(x)\,dx.$$
+    <strong>只有當左右兩段瑕積分「各自皆收斂」時</strong>，原積分才收斂；否則發散。</li>
+    <li><strong>混合型瑕積分</strong>：若一個積分同時具有無窮端點與有限瑕點（或有限多個瑕點），必須在每對相鄰瑕點（含無窮端點）之間各插入一個切分點，將其拆成有限個「每段僅含單一瑕點或單一無窮端點」的基本瑕積分；<strong>若且唯若每一段皆各自收斂時</strong>，原積分才收斂，其值為各段收斂值之和。</li>
+  </ol>
+</div>
+
+<figure>
+  <svg viewBox="0 0 580 265" width="580" height="265" style="max-width:580px;width:100%;height:auto;" role="img" aria-label="第一類與第二類瑕積分截斷取極限對比示意圖">
+    <defs>
+      <marker id="arr-s1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+      </marker>
+      <marker id="arr-s1b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/>
+      </marker>
+      <marker id="arr-s1r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/>
+      </marker>
+    </defs>
+    <!-- Left panel: Type I y = 1/x^2 -->
+    <text x="150" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">第一類：無窮區間 [1, ∞)</text>
+    <path d="M 96.0,220 L 96.0,80.0 L 99.5,99.2 L 103.1,114.8 L 106.6,127.5 L 110.1,138.0 L 113.6,146.8 L 117.2,154.3 L 120.7,160.7 L 124.2,166.2 L 127.7,171.0 L 131.3,175.1 L 134.8,178.8 L 138.3,182.0 L 141.8,184.9 L 145.4,187.4 L 148.9,189.7 L 152.4,191.8 L 156.0,193.6 L 159.5,195.3 L 163.0,196.8 L 166.5,198.2 L 170.1,199.4 L 173.6,200.6 L 177.1,201.7 L 180.6,202.6 L 184.2,203.5 L 187.7,204.4 L 191.2,205.1 L 194.7,205.9 L 198.3,206.5 L 201.8,207.1 L 201.8,220 Z" fill="#dbeafe" stroke="none"/>
+    <line x1="35" y1="220" x2="265" y2="220" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr-s1)"/>
+    <line x1="50" y1="235" x2="50" y2="40" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr-s1)"/>
+    <text x="268" y="224" font-size="12" fill="#5f6b7a" font-style="italic">x</text>
+    <text x="45" y="34" font-size="12" fill="#5f6b7a" font-style="italic">y</text>
+    <path d="M 92.3,54.6 L 95.5,77.0 L 98.7,95.2 L 101.9,110.1 L 105.1,122.5 L 108.3,132.9 L 111.5,141.8 L 114.7,149.3 L 117.9,155.8 L 121.1,161.5 L 124.3,166.4 L 127.5,170.7 L 130.7,174.6 L 133.9,178.0 L 137.1,181.0 L 140.3,183.7 L 143.5,186.1 L 146.7,188.4 L 149.9,190.3 L 153.2,192.2 L 156.4,193.8 L 159.6,195.3 L 162.8,196.7 L 166.0,198.0 L 169.2,199.1 L 172.4,200.2 L 175.6,201.2 L 178.8,202.1 L 182.0,203.0 L 185.2,203.8 L 188.4,204.5 L 191.6,205.2 L 194.8,205.9 L 198.0,206.5 L 201.2,207.0 L 204.4,207.6 L 207.6,208.1 L 210.8,208.5 L 214.0,209.0 L 217.2,209.4 L 220.4,209.8 L 223.6,210.2 L 226.8,210.5 L 230.0,210.9 L 233.2,211.2 L 236.4,211.5 L 239.6,211.8 L 242.8,212.0 L 246.0,212.3 L 249.2,212.5 L 252.4,212.8" fill="none" stroke="#1e3a8a" stroke-width="2.4"/>
+    <line x1="96" y1="80" x2="96" y2="220" stroke="#1e3a8a" stroke-width="1.4"/>
+    <line x1="201.8" y1="185" x2="201.8" y2="220" stroke="#1e3a8a" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <line x1="206" y1="194" x2="242" y2="194" stroke="#1e3a8a" stroke-width="1.6" marker-end="url(#arr-s1b)"/>
+    <text x="225" y="186" text-anchor="middle" font-size="12" fill="#1e3a8a" font-weight="700">t → ∞</text>
+    <text x="96" y="237" text-anchor="middle" font-size="12" fill="#1f2933">1</text>
+    <text x="201.8" y="237" text-anchor="middle" font-size="12" fill="#1e3a8a" font-weight="700">t</text>
+    <text x="148" y="88" font-size="12.5" fill="#1e3a8a" font-weight="700">y = 1/x²</text>
+    <text x="150" y="255" text-anchor="middle" font-size="11.5" fill="#5f6b7a">先算 [1, t] 再令 t → ∞（面積 → 1）</text>
+
+    <!-- Divider -->
+    <line x1="295" y1="25" x2="295" y2="250" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+    <!-- Right panel: Type II y = 1/sqrt(x) -->
+    <text x="440" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#c2410c">第二類：端點無界 (0, 1]</text>
+    <path d="M 370.6,220 L 370.6,82.5 L 375.1,93.2 L 379.6,101.7 L 384.0,108.7 L 388.5,114.5 L 393.0,119.6 L 397.5,124.0 L 402.0,127.8 L 406.4,131.2 L 410.9,134.3 L 415.4,137.1 L 419.9,139.6 L 424.4,141.9 L 428.8,144.0 L 433.3,146.0 L 437.8,147.8 L 442.3,149.5 L 446.8,151.0 L 451.2,152.5 L 455.7,153.9 L 460.2,155.2 L 464.7,156.4 L 469.2,157.6 L 473.6,158.7 L 478.1,159.7 L 482.6,160.7 L 487.1,161.6 L 491.6,162.5 L 496.0,163.4 L 500.5,164.2 L 505.0,165.0 L 505.0,220 Z" fill="#fed7aa" fill-opacity="0.72" stroke="none"/>
+    <line x1="325" y1="220" x2="555" y2="220" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr-s1)"/>
+    <line x1="345" y1="235" x2="345" y2="40" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-s1)"/>
+    <text x="558" y="224" font-size="12" fill="#5f6b7a" font-style="italic">x</text>
+    <text x="340" y="34" font-size="12" fill="#dc2626" font-style="italic">y</text>
+    <path d="M 361.8,50.3 L 365.2,65.4 L 368.7,77.0 L 372.1,86.4 L 375.6,94.2 L 379.0,100.7 L 382.4,106.3 L 385.9,111.2 L 389.3,115.5 L 392.8,119.3 L 396.2,122.8 L 399.6,125.9 L 403.1,128.7 L 406.5,131.3 L 410.0,133.7 L 413.4,135.9 L 416.8,137.9 L 420.3,139.8 L 423.7,141.6 L 427.2,143.2 L 430.6,144.8 L 434.0,146.3 L 437.5,147.7 L 440.9,149.0 L 444.4,150.2 L 447.8,151.4 L 451.2,152.5 L 454.7,153.6 L 458.1,154.6 L 461.6,155.6 L 465.0,156.5 L 468.4,157.4 L 471.9,158.2 L 475.3,159.1 L 478.8,159.8 L 482.2,160.6 L 485.6,161.3 L 489.1,162.0 L 492.5,162.7 L 496.0,163.4 L 499.4,164.0 L 502.8,164.6 L 506.3,165.2 L 509.7,165.8 L 513.2,166.4 L 516.6,166.9 L 520.0,167.4 L 523.5,167.9 L 526.9,168.4 L 530.4,168.9 L 533.8,169.4" fill="none" stroke="#c2410c" stroke-width="2.4"/>
+    <line x1="370.6" y1="82.5" x2="370.6" y2="220" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <line x1="505.0" y1="165.0" x2="505.0" y2="220" stroke="#c2410c" stroke-width="1.4"/>
+    <line x1="398" y1="74" x2="375" y2="74" stroke="#c2410c" stroke-width="1.6" marker-end="url(#arr-s1r)"/>
+    <text x="415" y="78" font-size="12" fill="#c2410c" font-weight="700">ε → 0⁺</text>
+    <text x="345" y="237" text-anchor="middle" font-size="12" fill="#dc2626">0</text>
+    <text x="370.6" y="237" text-anchor="middle" font-size="12" fill="#c2410c" font-weight="700">ε</text>
+    <text x="505" y="237" text-anchor="middle" font-size="12" fill="#1f2933">1</text>
+    <text x="435" y="122" font-size="12.5" fill="#c2410c" font-weight="700">y = 1/√x</text>
+    <text x="440" y="255" text-anchor="middle" font-size="11.5" fill="#5f6b7a">先算 [ε, 1] 再令 ε → 0⁺（面積 → 2）</text>
+  </svg>
+  <figcaption>圖 1：左圖為第一類瑕積分 $\int_1^\infty x^{-2}\,dx$（將右端截斷至 $t$ 再令 $t\to\infty$）；右圖為第二類瑕積分 $\int_0^1 x^{-1/2}\,dx$（避開垂直漸近線 $x=0$，截斷至 $\varepsilon\gt 0$ 再令 $\varepsilon\to 0^+$）。兩者皆具無界圖形，卻圍出有限面積。</figcaption>
+</figure>
+
+<div class="box thm">
+  <span class="label">定理 1　雙向瑕積分與切點無關性</span>
+  <p>設 $f$ 在任意有限閉區間上皆黎曼可積。若存在某個實數 $c_0\in\mathbb{R}$，使得 $\int_{-\infty}^{c_0} f(x)\,dx$ 與 $\int_{c_0}^\infty f(x)\,dx$ 皆收斂，則對<strong>任意</strong>實數 $c\in\mathbb{R}$，$\int_{-\infty}^c f(x)\,dx$ 與 $\int_c^\infty f(x)\,dx$ 也都收斂，且其總和與 $c$ 的選取無關：</p>
+  $$\int_{-\infty}^c f(x)\,dx + \int_c^\infty f(x)\,dx = \int_{-\infty}^{c_0} f(x)\,dx + \int_{c_0}^\infty f(x)\,dx.$$
+  <details><summary>展開完整證明</summary><div>
+    <p>任取 $c\in\mathbb{R}$。對任意 $s\lt\min(c,c_0)$ 與 $t\gt\max(c,c_0)$，由定積分的區間可加性有</p>
+    $$\int_s^c f(x)\,dx = \int_s^{c_0} f(x)\,dx + \int_{c_0}^c f(x)\,dx, \qquad \int_c^t f(x)\,dx = \int_c^{c_0} f(x)\,dx + \int_{c_0}^t f(x)\,dx.$$
+    <p>因為 $\int_{c_0}^c f(x)\,dx$ 與 $\int_c^{c_0} f(x)\,dx = -\int_{c_0}^c f(x)\,dx$ 皆為固定有限常數，當 $s\to -\infty$ 與 $t\to\infty$ 時，兩式右端極限皆存在，故 $\int_{-\infty}^c f(x)\,dx$ 與 $\int_c^\infty f(x)\,dx$ 皆收斂。兩式相加得</p>
+    $$\int_{-\infty}^c f + \int_c^\infty f = \left(\int_{-\infty}^{c_0} f + \int_{c_0}^c f\right) + \left(-\int_{c_0}^c f + \int_{c_0}^\infty f\right) = \int_{-\infty}^{c_0} f + \int_{c_0}^\infty f. \qquad \blacksquare$$
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">⚠️ 關鍵辨析：為何不可直接取對稱極限？（瑕積分收斂 vs. Cauchy 主值）</span>
+  <p>對雙向無窮積分 $\int_{-\infty}^\infty f(x)\,dx$，切忌直接寫成 $\lim_{R\to\infty}\int_{-R}^R f(x)\,dx$！後者稱為<strong>柯西主值（Cauchy Principal Value）</strong>，記作 $\operatorname{P.V.}\int_{-\infty}^\infty f(x)\,dx$。同理，對內部瑕點 $c\in(a,b)$，對稱極限 $\lim_{\varepsilon\to 0^+}\bigl(\int_a^{c-\varepsilon} f + \int_{c+\varepsilon}^b f\bigr)$ 稱為該瑕點處的 Cauchy 主值。</p>
+  <ul>
+    <li>若瑕積分<strong>收斂</strong>，則其值必定等於 Cauchy 主值（因為兩獨立極限存在時，讓兩變數同步趨近必得相同結果）。</li>
+    <li>但<strong>反過來不成立</strong>！以奇函數 $f(x)=x$ 為例，$\lim_{R\to\infty}\int_{-R}^R x\,dx = \lim_{R\to\infty} 0 = 0$（主值為 $0$），但右半段 $\int_0^\infty x\,dx = \infty$ 發散，且若改取非對稱極限 $\lim_{R\to\infty}\int_{-R}^{R+1} x\,dx = \lim_{R\to\infty}(R+\tfrac{1}{2}) = \infty$，結果完全依賴兩端逼近的速度！因此 $\int_{-\infty}^\infty x\,dx$ <strong>發散</strong>。</li>
+    <li>同樣地，$\operatorname{P.V.}\int_{-1}^1 \frac{1}{x}\,dx = 0$，但因 $\int_0^1 \frac{1}{x}\,dx = \infty$，$\int_{-1}^1 \frac{1}{x}\,dx$ <strong>發散</strong>；而若對 $\int_{-1}^1 \frac{1}{x^2}\,dx$ 忽略內部瑕點 $x=0$ 直接套用 FTC II，會算出荒謬的負數 $\bigl[-x^{-1}\bigr]_{-1}^1 = -2$，事實上它在 $0$ 的兩側皆發散至 $+\infty$！</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1　第一類瑕積分的基本計算</span>
+  <p>判定下列第一類瑕積分是否收斂；若收斂，求其值：(a) $\displaystyle\int_1^\infty e^{-2x}\,dx$；(b) $\displaystyle\int_{-\infty}^\infty \frac{dx}{1+x^2}$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(a)</strong> 依定義 1 截斷至 $t\gt 1$ 後取極限：</p>
+    $$\int_1^\infty e^{-2x}\,dx = \lim_{t\to\infty}\int_1^t e^{-2x}\,dx = \lim_{t\to\infty}\left[-\frac{1}{2}e^{-2x}\right]_1^t = \lim_{t\to\infty}\left(-\frac{1}{2}e^{-2t} + \frac{1}{2}e^{-2}\right) = \frac{1}{2e^2}.$$
+    <p>極限有限存在，故原積分<strong>收斂</strong>，值為 $\dfrac{1}{2e^2}$。</p>
+    <p><strong>(b)</strong> 選取切點 $c=0$，拆成兩段各自檢驗：</p>
+    $$\int_0^\infty \frac{dx}{1+x^2} = \lim_{t\to\infty}\Bigl[\arctan x\Bigr]_0^t = \lim_{t\to\infty}(\arctan t - 0) = \frac{\pi}{2},$$
+    $$\int_{-\infty}^0 \frac{dx}{1+x^2} = \lim_{s\to -\infty}\Bigl[\arctan x\Bigr]_s^0 = \lim_{s\to -\infty}(0 - \arctan s) = -\left(-\frac{\pi}{2}\right) = \frac{\pi}{2}.$$
+    <p>兩段各自皆收斂，故原積分<strong>收斂</strong>，且 $\displaystyle\int_{-\infty}^\infty \frac{dx}{1+x^2} = \frac{\pi}{2} + \frac{\pi}{2} = \pi$。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2　雙向瑕積分與 Cauchy 主值的對比</span>
+  <p>判定 $\displaystyle\int_{-\infty}^\infty \frac{x}{1+x^2}\,dx$ 是否收斂，並計算其 Cauchy 主值 $\operatorname{P.V.}\displaystyle\int_{-\infty}^\infty \frac{x}{1+x^2}\,dx$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>先取切點 $c=0$ 檢驗右半段 $\displaystyle\int_0^\infty \frac{x}{1+x^2}\,dx$。令 $u=1+x^2$（$du=2x\,dx$）：</p>
+    $$\int_0^\infty \frac{x}{1+x^2}\,dx = \lim_{t\to\infty}\left[\frac{1}{2}\ln(1+x^2)\right]_0^t = \lim_{t\to\infty}\frac{1}{2}\ln(1+t^2) = \infty.$$
+    <p>由於右半段已經發散，依定義 1(3)，無須再算左半段即可判定原雙向瑕積分<strong>發散</strong>。</p>
+    <p>然而，由於被積函數 $f(x)=\dfrac{x}{1+x^2}$ 為奇函數，對任意 $R\gt 0$ 皆有 $\displaystyle\int_{-R}^R \frac{x}{1+x^2}\,dx = 0$，故其 Cauchy 主值存在且為</p>
+    $$\operatorname{P.V.}\int_{-\infty}^\infty \frac{x}{1+x^2}\,dx = \lim_{R\to\infty}\int_{-R}^R \frac{x}{1+x^2}\,dx = 0.$$
+    <p>此例再次印證：「奇函數在對稱區間積分為 $0$」<strong>僅適用於有限閉區間 $[-a,a]$ 或已知收斂的瑕積分</strong>，絕不能直接套用到尚未驗證收斂的 $(-\infty,\infty)$ 上。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3　第二類瑕積分：端點瑕點與內部瑕點</span>
+  <p>判定下列第二類瑕積分的斂散性，若收斂求其值：(a) $\displaystyle\int_0^1 \frac{dx}{\sqrt{1-x}}$；(b) $\displaystyle\int_0^3 \frac{dx}{(x-1)^{2/3}}$；(c) $\displaystyle\int_{-1}^1 \frac{dx}{x^2}$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(a)</strong> 被積函數在右端點 $x=1$ 處無界。取 $t\to 1^-$：</p>
+    $$\int_0^1 \frac{dx}{\sqrt{1-x}} = \lim_{t\to 1^-}\int_0^t (1-x)^{-1/2}\,dx = \lim_{t\to 1^-}\Bigl[-2\sqrt{1-x}\Bigr]_0^t = \lim_{t\to 1^-}\bigl(-2\sqrt{1-t} + 2\bigr) = 2.$$
+    <p>故收斂，值為 $2$。</p>
+    <p><strong>(b)</strong> 內部點 $x=1\in(0,3)$ 為瑕點，必須拆成 $[0,1)$ 與 $(1,3]$ 兩段各自取極限：</p>
+    $$\int_0^1 \frac{dx}{(x-1)^{2/3}} = \lim_{t\to 1^-}\Bigl[3(x-1)^{1/3}\Bigr]_0^t = \lim_{t\to 1^-}\bigl(3(t-1)^{1/3} - 3(-1)^{1/3}\bigr) = 0 - (-3) = 3,$$
+    $$\int_1^3 \frac{dx}{(x-1)^{2/3}} = \lim_{s\to 1^+}\Bigl[3(x-1)^{1/3}\Bigr]_s^3 = \lim_{s\to 1^+}\bigl(3\cdot 2^{1/3} - 3(s-1)^{1/3}\bigr) = 3\sqrt[3]{2}.$$
+    <p>兩段皆各自收斂，故原積分<strong>收斂</strong>，值為 $3 + 3\sqrt[3]{2}$。</p>
+    <p><strong>(c)</strong> 內部點 $x=0\in(-1,1)$ 為瑕點。檢驗右段：</p>
+    $$\int_0^1 \frac{dx}{x^2} = \lim_{\varepsilon\to 0^+}\left[-\frac{1}{x}\right]_\varepsilon^1 = \lim_{\varepsilon\to 0^+}\left(-1 + \frac{1}{\varepsilon}\right) = \infty.$$
+    <p>右段發散，故原積分<strong>發散</strong>（絕不可忽略 $x=0$ 直接套用 FTC II）。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4　混合型瑕積分的拆段計算</span>
+  <p>判定混合型瑕積分 $\displaystyle\int_0^\infty \frac{dx}{\sqrt{x}(1+x)}$ 是否收斂；若收斂，求其值。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>此積分同時在 $x=0$ 有第二類瑕點，且上界為 $+\infty$（第一類）。插入切點 $c=1$，拆為兩段：</p>
+    $$\int_0^\infty \frac{dx}{\sqrt{x}(1+x)} = \int_0^1 \frac{dx}{\sqrt{x}(1+x)} + \int_1^\infty \frac{dx}{\sqrt{x}(1+x)}.$$
+    <p>先求不定積分：令 $u=\sqrt{x}$，則 $x=u^2$、$dx=2u\,du$，得</p>
+    $$\int \frac{dx}{\sqrt{x}(1+x)} = \int \frac{2u\,du}{u(1+u^2)} = 2\arctan u + C = 2\arctan(\sqrt{x}) + C.$$
+    <p>分別對兩段取極限：</p>
+    $$\int_0^1 \frac{dx}{\sqrt{x}(1+x)} = \lim_{\varepsilon\to 0^+}\Bigl[2\arctan(\sqrt{x})\Bigr]_\varepsilon^1 = 2\cdot\frac{\pi}{4} - 0 = \frac{\pi}{2},$$
+    $$\int_1^\infty \frac{dx}{\sqrt{x}(1+x)} = \lim_{t\to\infty}\Bigl[2\arctan(\sqrt{x})\Bigr]_1^t = 2\cdot\frac{\pi}{2} - 2\cdot\frac{\pi}{4} = \frac{\pi}{2}.$$
+    <p>兩段各自皆收斂，故原混合型瑕積分<strong>收斂</strong>，其值為 $\dfrac{\pi}{2}+\dfrac{\pi}{2}=\pi$。</p>
+  </div></details>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、$p$-積分判別與瑕積分審斂法</h2>
+
+<h3>2.1 三大基準 $p$-積分</h3>
+<p>實際上，多數瑕積分（例如 $\int_1^\infty e^{-x^2}\,dx$ 或 $\int_1^\infty \frac{dx}{\sqrt{x^3+1}}$）根本沒有初等反導函數，無法直接算完再取極限。此時我們需要一把「標準尺」來比大小——那就是冪次函數與對數冪次的三大基準 $p$-積分。</p>
+
+<div class="box thm">
+  <span class="label">定理 2　三大基準 $p$-積分判別定理</span>
+  <p>設 $p\in\mathbb{R}$。則：</p>
+  <ol>
+    <li><strong>無窮區間 $p$-積分</strong>：$\displaystyle\int_1^\infty \frac{dx}{x^p}$ 收斂 $\iff p\gt 1$；收斂時值為 $\dfrac{1}{p-1}$。</li>
+    <li><strong>零點附近 $p$-積分</strong>：$\displaystyle\int_0^1 \frac{dx}{x^p}$ 收斂 $\iff p\lt 1$；收斂時值為 $\dfrac{1}{1-p}$。（一般地，對任意 $a\gt 0$，$\int_0^a x^{-p}\,dx$ 與 $\int_c^{c+a}(x-c)^{-p}\,dx$ 皆在 $p\lt 1$ 時收斂。）</li>
+    <li><strong>對數型 $p$-積分</strong>：$\displaystyle\int_2^\infty \frac{dx}{x(\ln x)^p}$ 收斂 $\iff p\gt 1$；收斂時值為 $\dfrac{1}{(p-1)(\ln 2)^{p-1}}$。</li>
+  </ol>
+  <details><summary>展開完整證明</summary><div>
+    <p><strong>(1)</strong> 當 $p=1$ 時，$$\int_1^\infty \frac{dx}{x} = \lim_{t\to\infty} \ln t = \infty \quad (\text{發散}).$$ 當 $p\ne 1$ 時，</p>
+    $$\int_1^t x^{-p}\,dx = \frac{t^{1-p}-1}{1-p}.$$
+    <p>若 $p\gt 1$，則 $1-p\lt 0$，當 $t\to\infty$ 時 $t^{1-p}\to 0$，極限為 $\dfrac{1}{p-1}$（收斂）；若 $p\lt 1$，則 $1-p\gt 0$，當 $t\to\infty$ 時 $t^{1-p}\to\infty$（發散）。</p>
+    <p><strong>(2)</strong> 當 $p=1$ 時，$$\int_0^1 \frac{dx}{x} = \lim_{\varepsilon\to 0^+}(-\ln\varepsilon) = \infty \quad (\text{發散}).$$ 當 $p\ne 1$ 時，</p>
+    $$\int_\varepsilon^1 x^{-p}\,dx = \frac{1-\varepsilon^{1-p}}{1-p}.$$
+    <p>若 $p\lt 1$，則 $1-p\gt 0$，當 $\varepsilon\to 0^+$ 時 $\varepsilon^{1-p}\to 0$，極限為 $\dfrac{1}{1-p}$（收斂）；若 $p\gt 1$，則 $1-p\lt 0$，當 $\varepsilon\to 0^+$ 時 $\varepsilon^{1-p}\to\infty$（發散）。</p>
+    <p><strong>(3)</strong> 令 $u=\ln x$（$du=\frac{dx}{x}$），則對任意 $t\gt 2$，$$\int_2^t \frac{dx}{x(\ln x)^p} = \int_{\ln 2}^{\ln t} \frac{du}{u^p}.$$ 因 $t\to\infty \iff \ln t\to\infty$，直接套用 (1) 的計算：當 $p=1$ 時得 $\ln(\ln t)-\ln(\ln 2)\to\infty$（發散）；當 $p\ne 1$ 時得 $\dfrac{(\ln t)^{1-p}-(\ln 2)^{1-p}}{1-p}$，故若且唯若 $p\gt 1$ 時收斂，收斂值為 $\dfrac{1}{(p-1)(\ln 2)^{p-1}}$。 $\blacksquare$</p>
+  </div></details>
+</div>
+
+<p>請特別留意 (1) 與 (2) 之間的「鏡像反轉」：$p=1$ 是共同的發散分界線；在<strong>無窮遠處</strong>需要函數掉得夠快（$p\gt 1$）才收斂，而在<strong>零點附近</strong>則需要函數衝上去別太猛（$p\lt 1$）才收斂。因此 $\int_0^\infty x^{-p}\,dx$ 對<strong>任何</strong>實數 $p$ 皆發散（沒有任何實數能同時滿足 $p\lt 1$ 與 $p\gt 1$）！</p>
+
+<div class="box why">
+  <span class="label">🔍 為什麼 $p=1$ 是兩類 $p$-積分的鏡像分界？</span>
+  <p>把曲線 $y = x^{-p}$（$p\gt 0$）沿直線 $y=x$ 做鏡射，得到的反函數圖形恰好是 $y = x^{-1/p}$（指數從 $p$ 變成倒數 $\frac{1}{p}$）。因此，曲線 $y=x^{-p}$ 在 $[1,\infty)$ 底下「貼近 $x$ 軸的無窮長尾巴」，鏡射後正好變成曲線 $y=x^{-1/p}$ 在 $(0,1]$ 上方「貼近 $y$ 軸的無窮高尖塔」（僅差一個單位正方形 $[0,1]\times[0,1]$ 的面積 $1$）！</p>
+  <p>這個幾何對偶立刻解釋了一切：當 $p\gt 1$ 時，$\frac{1}{p}\lt 1$，所以「無窮遠尾巴收斂」等價於「零點尖塔收斂」；而唯有 $p=1$（即 $y=1/x$）鏡射後仍是自己，兩側同時以 $\ln t$ 的速度緩慢發散。</p>
+</div>
+
+<h3>2.2 直接比較審斂法與極限比較審斂法</h3>
+<p>當被積函數非負時，累積面積 $F(t)=\int_a^t f(x)\,dx$ 是 $t$ 的單調遞增函數。由<a href="lesson_1_實數完備性與極限嚴格理論.html">第 1 課</a>的<strong>單調有界極限定理</strong>，一個單調遞增函數在 $t\to\infty$ 時有有限極限，<strong>若且唯若它有上界</strong>！這條實數完備性的推論，立刻賦予我們兩大無往不利的審斂法。</p>
+
+<div class="box thm">
+  <span class="label">定理 3　直接比較審斂法（Direct Comparison Test）</span>
+  <p>設 $f, g$ 在任意 $[a,t]$（$t\ge a$）上皆黎曼可積，且對所有 $x\ge a$ 滿足 $0\le f(x)\le g(x)$。則：</p>
+  <ol>
+    <li>若較大的 $\displaystyle\int_a^\infty g(x)\,dx$ 收斂，則較小的 $\displaystyle\int_a^\infty f(x)\,dx$ 也收斂（且 $\int_a^\infty f\le \int_a^\infty g$）。</li>
+    <li>若較小的 $\displaystyle\int_a^\infty f(x)\,dx$ 發散，則較大的 $\displaystyle\int_a^\infty g(x)\,dx$ 也發散。</li>
+  </ol>
+  <p><em>（註：對第二類瑕積分，如在 $(a,b]$ 上滿足 $0\le f(x)\le g(x)$，完全相同的結論成立。）</em></p>
+  <details><summary>展開完整證明</summary><div>
+    <p>定義 $F(t)=\int_a^t f(x)\,dx$ 與 $G(t)=\int_a^t g(x)\,dx$（$t\ge a$）。因為 $f,g\ge 0$，$F(t)$ 與 $G(t)$ 皆隨 $t$ 單調遞增；且由定積分保序性（第 4 課），對所有 $t\ge a$ 恆有 $0\le F(t)\le G(t)$。</p>
+    <p><strong>(1)</strong> 若 $\int_a^\infty g(x)\,dx = M \lt\infty$，則由 $G(t)$ 單調遞增知對所有 $t\ge a$ 皆有 $F(t)\le G(t)\le M$。因此單調遞增函數 $F(t)$ 有上界 $M$。由實數完備性，令 $L=\sup_{t\ge a} F(t)\le M$；對任意 $\varepsilon\gt 0$，存在 $t_0\ge a$ 使 $L-\varepsilon\lt F(t_0)\le L$，再由單調性知對所有 $t\ge t_0$ 皆有 $L-\varepsilon\lt F(t)\le L$，故 $\lim_{t\to\infty} F(t)=L\le M$，$\int_a^\infty f$ 收斂。</p>
+    <p><strong>(2)</strong> 此為 (1) 的逆否命題：若 $\int_a^\infty g$ 收斂，由 (1) 必推得 $\int_a^\infty f$ 收斂，矛盾！故 $\int_a^\infty g$ 發散。第二類瑕積分僅將 $t\to\infty$ 換為 $\varepsilon\to 0^+$，證法完全一致。 $\blacksquare$</p>
+  </div></details>
+</div>
+
+<p>有時候想直接湊出 $f(x)\le g(x)$ 或 $f(x)\ge g(x)$ 的不等式有點繁瑣（例如分母裡有加減低次項），此時改看「兩函數在無窮遠處或瑕點處的比值極限」會乾脆得多。</p>
+
+<div class="box thm">
+  <span class="label">定理 4　極限比較審斂法（Limit Comparison Test）</span>
+  <p>設 $f, g$ 在每個 $[a,t]$ 上黎曼可積，且在 $[a,\infty)$ 上恆滿足 $f(x)\gt 0,\ g(x)\gt 0$。假設極限</p>
+  $$L = \lim_{x\to\infty} \frac{f(x)}{g(x)}$$
+  <p>存在（允許為 $0$ 或 $+\infty$）。則：</p>
+  <ol>
+    <li>若 $0\lt L\lt\infty$，則 $\displaystyle\int_a^\infty f(x)\,dx$ 與 $\displaystyle\int_a^\infty g(x)\,dx$ <strong>同斂散</strong>（同收斂或同發散）。</li>
+    <li>若 $L=0$ 且 $\displaystyle\int_a^\infty g(x)\,dx$ 收斂，則 $\displaystyle\int_a^\infty f(x)\,dx$ 也收斂。</li>
+    <li>若 $L=\infty$ 且 $\displaystyle\int_a^\infty g(x)\,dx$ 發散，則 $\displaystyle\int_a^\infty f(x)\,dx$ 也發散。</li>
+  </ol>
+  <p><em>（註：對第二類瑕積分，將 $x\to\infty$ 換為 $x\to a^+$ 或 $x\to b^-$，結論完全相同。）</em></p>
+  <details><summary>展開完整證明</summary><div>
+    <p><strong>(1)</strong> 因 $0\lt L\lt\infty$，取 $\varepsilon=\dfrac{L}{2}\gt 0$，由極限定義存在 $M\ge a$，使對所有 $x\ge M$ 皆有 $\left|\dfrac{f(x)}{g(x)}-L\right|\lt\dfrac{L}{2}$，即</p>
+    $$\frac{L}{2}g(x) \lt f(x) \lt \frac{3L}{2}g(x) \qquad (\forall x\ge M).$$
+    <p>注意改變有限區間 $[a,M]$ 不影響瑕積分的斂散性（$\int_a^\infty = \int_a^M + \int_M^\infty$）。由定理 3（直接比較審斂法）：若 $\int_M^\infty g$ 收斂，則 $\frac{3L}{2}\int_M^\infty g$ 收斂，故 $\int_M^\infty f$ 收斂；若 $\int_M^\infty f$ 收斂，則因 $g(x)\lt\frac{2}{L}f(x)$，推得 $\int_M^\infty g$ 收斂。故兩者同斂散。</p>
+    <p><strong>(2)</strong> 若 $L=0$，取 $\varepsilon=1$，存在 $M\ge a$ 使 $x\ge M$ 時 $0\lt f(x)\lt g(x)$，由定理 3(1) 知 $\int_M^\infty g$ 收斂必推得 $\int_M^\infty f$ 收斂。</p>
+    <p><strong>(3)</strong> 若 $L=\infty$，存在 $M\ge a$ 使 $x\ge M$ 時 $f(x)\gt g(x)\gt 0$，由定理 3(2) 知 $\int_M^\infty g$ 發散必推得 $\int_M^\infty f$ 發散。 $\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box tip">
+  <span class="label">🧭 審斂法選用策略：如何挑出正確的比較函數 $g(x)$？</span>
+  <ul>
+    <li><strong>在無窮遠處（$x\to\infty$）</strong>：抓「主導項」——多項式與根式只保留最高次項（例如 $\dfrac{x+1}{\sqrt{x^5+3x+1}} \sim \dfrac{x}{x^{5/2}} = x^{-3/2}$）；含指數與多項式乘積時，指數 $e^{-ax}$（$a\gt 0$）壓倒任何次冪，直接與 $x^{-2}$ 做極限比較（$L=0$）；含對數時利用「$\ln x$ 成長慢於任意 $x^\varepsilon$（$\varepsilon\gt 0$）」夾在 $1$ 與原冪次之間。</li>
+    <li><strong>在有限瑕點處（$x\to a^+$）</strong>：抓「最低次項」——當 $x\to 0^+$ 時，$x^3$ 遠小於 $x$，故 $\sqrt{x+x^3}\sim\sqrt{x}$；遇到三角函數或指數函數時利用一階近似（如 $\sin x\sim x$、$1-\cos x\sim \frac{1}{2}x^2$、$e^x-1\sim x$）挑出 $g(x)$ 再做極限比較。</li>
+    <li><strong>遇到震盪有界項（如 $\sin x, \cos x$）</strong>：若整體非負（如 $\frac{2+\sin x}{x}$），用 $-1\le\sin x\le 1$ 夾出上下界套用直接比較法；若會變號（如 $\frac{\cos x}{x^2}$），先掛絕對值測絕對收斂，若絕對值發散再改用分部積分（例題 8(b)）。</li>
+  </ul>
+</div>
+
+<h3>2.3 正負變號怎麼辦？——絕對收斂與條件收斂</h3>
+<p>直接比較法與極限比較法都要求 $f(x)\ge 0$。如果被積函數正負交替（例如 $\frac{\cos x}{x^2}$ 或 $\frac{\sin x}{x}$），我們可以先套上絕對值檢驗：</p>
+
+<div class="box thm">
+  <span class="label">定理 5　絕對收斂必收斂（Absolute Convergence Theorem）</span>
+  <p>設 $f$ 在每個 $[a,t]$（$t\ge a$）上皆黎曼可積。若 $\displaystyle\int_a^\infty |f(x)|\,dx$ 收斂（此時稱 $\int_a^\infty f(x)\,dx$ <strong>絕對收斂</strong>），則 $\displaystyle\int_a^\infty f(x)\,dx$ 必定收斂，且滿足三角不等式：</p>
+  $$\left|\int_a^\infty f(x)\,dx\right| \le \int_a^\infty |f(x)|\,dx.$$
+  <p><em>（註：若 $\int_a^\infty f(x)\,dx$ 收斂，但 $\int_a^\infty |f(x)|\,dx$ 發散，則稱其<strong>條件收斂</strong>，例如例題 8 與課後習題 9 的 $\int_1^\infty \frac{\sin x}{x}\,dx$。）</em></p>
+  <details><summary>展開完整證明</summary><div>
+    <p>對所有 $x\ge a$，皆有 $-|f(x)|\le f(x)\le |f(x)|$，兩邊同加 $|f(x)|$ 得</p>
+    $$0 \le f(x) + |f(x)| \le 2|f(x)|.$$
+    <p>由第 4 課習題知 $|f|$ 在每個 $[a,t]$ 上亦黎曼可積。因已知 $\int_a^\infty |f(x)|\,dx$ 收斂，故 $\int_a^\infty 2|f(x)|\,dx$ 亦收斂。對非負函數 $h(x)=f(x)+|f(x)|$ 與 $2|f(x)|$ 套用定理 3（直接比較審斂法），得 $\int_a^\infty \bigl(f(x)+|f(x)|\bigr)\,dx$ 收斂。</p>
+    <p>最後將 $f(x)$ 寫回兩個收斂積分的差：</p>
+    $$\int_a^t f(x)\,dx = \int_a^t \bigl(f(x)+|f(x)|\bigr)\,dx - \int_a^t |f(x)|\,dx,$$
+    <p>令 $t\to\infty$，右端兩極限皆有限存在，故 $\int_a^\infty f(x)\,dx$ 收斂。又因對每個 $t\ge a$ 皆有 $\left|\int_a^t f(x)\,dx\right|\le \int_a^t |f(x)|\,dx \le \int_a^\infty |f(x)|\,dx$，取 $t\to\infty$ 即得 $\left|\int_a^\infty f(x)\,dx\right|\le \int_a^\infty |f(x)|\,dx$。 $\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5　直接比較審斂法的實戰</span>
+  <p>運用直接比較審斂法，判定下列瑕積分之斂散性：(a) $\displaystyle\int_1^\infty e^{-x^2}\,dx$；(b) $\displaystyle\int_1^\infty \frac{2+\sin x}{x}\,dx$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(a)</strong> 當 $x\ge 1$ 時，$x^2 \ge x$，故 $-x^2 \le -x$，從而</p>
+    $$0 \lt e^{-x^2} \le e^{-x} \qquad (\forall x\ge 1).$$
+    <p>計算較大函數的積分：$\displaystyle\int_1^\infty e^{-x}\,dx = \lim_{t\to\infty}\bigl[-e^{-x}\bigr]_1^t = e^{-1} \lt\infty$（收斂）。由定理 3(1)，$\displaystyle\int_1^\infty e^{-x^2}\,dx$ <strong>收斂</strong>（且其值不超過 $e^{-1}$）。</p>
+    <p><strong>(b)</strong> 因為對所有實數 $x$ 皆有 $\sin x \ge -1$，故對所有 $x\ge 1$ 有</p>
+    $$\frac{2+\sin x}{x} \ge \frac{2-1}{x} = \frac{1}{x} \gt 0.$$
+    <p>由定理 2(1)，$p$-積分 $\displaystyle\int_1^\infty \frac{1}{x}\,dx$（$p=1$）發散。由定理 3(2)，較大的 $\displaystyle\int_1^\infty \frac{2+\sin x}{x}\,dx$ 亦<strong>發散</strong>。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 6　極限比較審斂法（第一類與第二類）</span>
+  <p>運用極限比較審斂法判定斂散性：(a) $\displaystyle\int_1^\infty \frac{x+1}{\sqrt{x^5+3x+1}}\,dx$；(b) $\displaystyle\int_0^1 \frac{dx}{\sqrt{x+x^3}}$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(a)</strong> 觀察 $x\to\infty$ 時的主導冪次：分子約為 $x$，分母約為 $\sqrt{x^5}=x^{5/2}$，比值約為 $x^{-3/2}$。選比較函數 $g(x)=\dfrac{1}{x^{3/2}}$，計算比值極限：</p>
+    $$\lim_{x\to\infty}\frac{\dfrac{x+1}{\sqrt{x^5+3x+1}}}{\dfrac{1}{x^{3/2}}} = \lim_{x\to\infty}\frac{x^{5/2}+x^{3/2}}{\sqrt{x^5+3x+1}} = \lim_{x\to\infty}\frac{1+x^{-1}}{\sqrt{1+3x^{-4}+x^{-5}}} = 1.$$
+    <p>因 $L=1\in(0,\infty)$，且 $p$-積分 $\displaystyle\int_1^\infty x^{-3/2}\,dx$（$p=\tfrac{3}{2}\gt 1$）收斂，由定理 4(1) 知原積分<strong>收斂</strong>。</p>
+    <p><strong>(b)</strong> 瑕點在 $x=0^+$。當 $x\to 0^+$ 時，低次項 $x$ 主導高次項 $x^3$，分母約為 $\sqrt{x}$。選 $g(x)=\dfrac{1}{\sqrt{x}}$：</p>
+    $$\lim_{x\to 0^+}\frac{\dfrac{1}{\sqrt{x+x^3}}}{\dfrac{1}{\sqrt{x}}} = \lim_{x\to 0^+}\frac{1}{\sqrt{1+x^2}} = 1 \in (0,\infty).$$
+    <p>由定理 2(2)，$\displaystyle\int_0^1 x^{-1/2}\,dx$（$p=\tfrac{1}{2}\lt 1$）收斂，故由定理 4(1) 知原第二類瑕積分<strong>收斂</strong>。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 7　含對數的瑕積分與高斯截尾誤差界估計</span>
+  <p>(a) 判定 $\displaystyle\int_2^\infty \frac{\ln x}{x^2}\,dx$ 的斂散性（並附註其精確值）；(b) 找一個正數 $R$，能保證截尾誤差 $\displaystyle\int_R^\infty e^{-x^2}\,dx \le 10^{-4}$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(a)</strong> 因為對數成長慢於任何正冪次，挑選介於 $1$ 與 $2$ 之間的指數（例如 $p=\frac{3}{2}$），取 $g(x)=\dfrac{1}{x^{3/2}}$ 做極限比較，由羅必達法則：</p>
+    $$\lim_{x\to\infty}\frac{\dfrac{\ln x}{x^2}}{\dfrac{1}{x^{3/2}}} = \lim_{x\to\infty}\frac{\ln x}{\sqrt{x}} = \lim_{x\to\infty}\frac{1/x}{\frac{1}{2}x^{-1/2}} = \lim_{x\to\infty}\frac{2}{\sqrt{x}} = 0.$$
+    <p>因 $L=0$ 且 $\int_2^\infty x^{-3/2}\,dx$（$p=\frac{3}{2}\gt 1$）收斂，由定理 4(2) 知原積分<strong>收斂</strong>。（實際上用分部積分可算出精確值為 $\left[-\frac{\ln x+1}{x}\right]_2^\infty = \frac{\ln 2+1}{2}$。）</p>
+    <p><strong>(b)</strong> 對任意 $R\gt 0$ 與 $x\ge R$，恆有 $\dfrac{x}{R}\ge 1$，因此 $e^{-x^2} \le \dfrac{x}{R}e^{-x^2}$。對 $[R,\infty)$ 積分得精簡的上界：</p>
+    $$\int_R^\infty e^{-x^2}\,dx \le \frac{1}{R}\int_R^\infty x e^{-x^2}\,dx = \frac{1}{R}\lim_{t\to\infty}\left[-\frac{1}{2}e^{-x^2}\right]_R^t = \frac{e^{-R^2}}{2R}.$$
+    <p>代 $R=3$ 檢驗：$\dfrac{e^{-9}}{6} \approx \dfrac{1.234\times 10^{-4}}{6} \approx 2.06\times 10^{-5} \le 10^{-4}$。因此取 <strong>$R=3$</strong> 即能保證截尾誤差 $\le 10^{-4}$！（若改用較寬鬆的 $e^{-x^2}\le e^{-x}$ 估計，則 $\int_R^\infty e^{-x}\,dx = e^{-R}\le 10^{-4} \implies R\ge \ln 10^4 \approx 9.21$，取 $R=10$ 也能保證誤差 $\le 10^{-4}$。）</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8　絕對收斂與震盪積分的收斂證明</span>
+  <p>(a) 證明 $\displaystyle\int_1^\infty \frac{\cos x}{x^2}\,dx$ 絕對收斂（從而收斂）；(b) 證明 $\displaystyle\int_1^\infty \frac{\sin x}{x}\,dx$ 收斂。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(a)</strong> 對所有 $x\ge 1$，恆有 $0\le \left|\dfrac{\cos x}{x^2}\right| \le \dfrac{1}{x^2}$。因 $\int_1^\infty x^{-2}\,dx$（$p=2\gt 1$）收斂，由定理 3(1) 知 $\int_1^\infty \left|\frac{\cos x}{x^2}\right|\,dx$ 收斂，即原積分<strong>絕對收斂</strong>；再由定理 5 知 $\int_1^\infty \frac{\cos x}{x^2}\,dx$ <strong>收斂</strong>。</p>
+    <p><strong>(b)</strong> 若直接套絕對值，$\left|\frac{\sin x}{x}\right|$ 的比較對象 $\frac{1}{x}$ 是發散的，無法用絕對收斂。改對有限區間 $[1,t]$ 做分部積分：令 $u=\dfrac{1}{x}$、$dv=\sin x\,dx$（$du=-\dfrac{dx}{x^2}$、$v=-\cos x$），得</p>
+    $$\int_1^t \frac{\sin x}{x}\,dx = \left[-\frac{\cos x}{x}\right]_1^t - \int_1^t \frac{\cos x}{x^2}\,dx = \cos 1 - \frac{\cos t}{t} - \int_1^t \frac{\cos x}{x^2}\,dx.$$
+    <p>當 $t\to\infty$ 時，因 $\left|\frac{\cos t}{t}\right|\le\frac{1}{t}\to 0$，由夾擠定理得 $\lim_{t\to\infty}\frac{\cos t}{t}=0$；而由 (a) 已知 $\lim_{t\to\infty}\int_1^t \frac{\cos x}{x^2}\,dx$ 有限存在。因此右端極限存在，證得 $\displaystyle\int_1^\infty \frac{\sin x}{x}\,dx$ <strong>收斂</strong>。（至於 $\int_1^\infty \frac{|\sin x|}{x}\,dx$ 發散、故其為條件收斂，將於課後習題 9 完整證明。）</p>
+  </div></details>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、Gamma 函數與 Beta 函數</h2>
+
+<h3>3.1 Gamma 函數：階乘向正實數的平滑延拓</h3>
+<p>離散數學中的階乘 $n!=1\cdot 2\cdots n$ 只對非負整數有意義。18 世紀數學家 Euler 透過一個含參數的混合型瑕積分，構造出在整個 $(0,\infty)$ 上平滑連續且滿足 $\Gamma(n+1)=n!$ 的 <strong>Gamma 函數</strong>；它與其雙胞胎 <strong>Beta 函數</strong>是機率分布（Gamma 分布、Beta 分布、卡方分布）、統計推論與高等分析的基石。</p>
+
+<div class="box def">
+  <span class="label">定義 3　Gamma 函數與 Beta 函數</span>
+  <ul>
+    <li><strong>Gamma 函數</strong>：對所有實數 $x\gt 0$，定義
+    $$\Gamma(x) = \int_0^\infty t^{x-1} e^{-t}\,dt.$$</li>
+    <li><strong>Beta 函數</strong>：對所有實數 $p\gt 0,\ q\gt 0$，定義
+    $$B(p,q) = \int_0^1 t^{p-1}(1-t)^{q-1}\,dt.$$</li>
+  </ul>
+</div>
+
+<div class="box thm">
+  <span class="label">定理 6　Gamma 函數的收斂性、遞迴關係與階乘性質</span>
+  <p>對所有實數 $x\gt 0$：</p>
+  <ol>
+    <li>瑕積分 $\Gamma(x)=\displaystyle\int_0^\infty t^{x-1}e^{-t}\,dt$ 皆收斂。</li>
+    <li>$\Gamma(1) = 1$，且滿足<strong>遞迴關係</strong>：$\Gamma(x+1) = x\,\Gamma(x)$。</li>
+    <li>對所有非負整數 $n=0,1,2,\dots$，恆有 $\Gamma(n+1) = n!$。</li>
+  </ol>
+  <details><summary>展開完整證明</summary><div>
+    <p><strong>(1) 收斂性</strong>：拆成 $\Gamma(x)=\int_0^1 t^{x-1}e^{-t}\,dt + \int_1^\infty t^{x-1}e^{-t}\,dt$。</p>
+    <ul>
+      <li>在 $(0,1]$ 上：因 $0\lt e^{-t}\le 1$，有 $0\lt t^{x-1}e^{-t}\le t^{x-1}=\dfrac{1}{t^{1-x}}$。因為 $x\gt 0 \implies 1-x\lt 1$，由定理 2(2) 知 $\int_0^1 t^{x-1}\,dt$ 收斂，故由定理 3(1) 知 $\int_0^1 t^{x-1}e^{-t}\,dt$ 收斂（當 $x\ge 1$ 時甚至根本不是瑕積分）。</li>
+      <li>在 $[1,\infty)$ 上：以 $g(t)=t^{-2}$ 做極限比較，由羅必達法則（指數成長快於任意正次冪函數：取整數 $n\gt x+1$，於 $t\ge 1$ 有 $0\lt t^{x+1}/e^t\le t^n/e^t\to 0$）得
+      $$\lim_{t\to\infty}\frac{t^{x-1}e^{-t}}{t^{-2}} = \lim_{t\to\infty}\frac{t^{x+1}}{e^t} = 0.$$
+      因 $\int_1^\infty t^{-2}\,dt$ 收斂，由定理 4(2) 知 $\int_1^\infty t^{x-1}e^{-t}\,dt$ 收斂。</li>
+    </ul>
+    <p>兩段皆收斂，故 $\Gamma(x)$ 對所有 $x\gt 0$ 皆定義良善。</p>
+    <p><strong>(2) $\Gamma(1)$ 與遞迴關係</strong>：直接計算得 $\Gamma(1)=\int_0^\infty e^{-t}\,dt = \bigl[-e^{-t}\bigr]_0^\infty = 1$。對任意 $x\gt 0$，在有限區間 $[\varepsilon, R]$（$0\lt\varepsilon\lt R$）上對 $\int_\varepsilon^R t^x e^{-t}\,dt$ 做分部積分，取 $u=t^x$、$dv=e^{-t}\,dt$（$du=x t^{x-1}\,dt$、$v=-e^{-t}$）：</p>
+    $$\int_\varepsilon^R t^x e^{-t}\,dt = \Bigl[-t^x e^{-t}\Bigr]_\varepsilon^R + x\int_\varepsilon^R t^{x-1}e^{-t}\,dt = \varepsilon^x e^{-\varepsilon} - R^x e^{-R} + x\int_\varepsilon^R t^{x-1}e^{-t}\,dt.$$
+    <p>因為 $x\gt 0$，當 $\varepsilon\to 0^+$ 時 $\varepsilon^x e^{-\varepsilon}\to 0$；當 $R\to\infty$ 時 $R^x e^{-R}\to 0$。因由 (1) 已知 $\Gamma(x+1)$ 與 $\Gamma(x)$ 在 $0^+$ 與 $\infty$ 兩端皆各自收斂，獨立令 $\varepsilon\to 0^+$ 與 $R\to\infty$，即得 $\Gamma(x+1) = x\,\Gamma(x)$。</p>
+    <p><strong>(3) 階乘性質</strong>：以數學歸納法。當 $n=0$ 時，$\Gamma(1)=1=0!$ 成立。假設 $\Gamma(k+1)=k!$ 成立，則由 (2) 得 $\Gamma((k+1)+1)=(k+1)\Gamma(k+1)=(k+1)\cdot k!=(k+1)!$。由歸納法即證對所有 $n\ge 0$ 成立。 $\blacksquare$</p>
+  </div></details>
+</div>
+
+<figure>
+  <svg viewBox="0 0 580 280" width="580" height="280" style="max-width:580px;width:100%;height:auto;" role="img" aria-label="Gamma 函數在正實數軸上的圖形與整數點階乘值">
+    <defs>
+      <marker id="arr-s2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+      </marker>
+    </defs>
+    <!-- Grid lines for y=1,2,6 -->
+    <line x1="65" y1="209" x2="535" y2="209" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="65" y1="178" x2="535" y2="178" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="65" y1="54" x2="535" y2="54" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <!-- Axes -->
+    <line x1="45" y1="240" x2="545" y2="240" stroke="#5f6b7a" stroke-width="1.8" marker-end="url(#arr-s2)"/>
+    <line x1="65" y1="242" x2="65" y2="22" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-s2)"/>
+    <text x="552" y="244" font-size="13" fill="#5f6b7a" font-style="italic">x</text>
+    <text x="58" y="16" font-size="13" fill="#dc2626" font-style="italic">y</text>
+    <!-- Gamma curve -->
+    <path d="M 82.3,59.9 L 87.5,104.0 L 92.8,131.1 L 98.1,149.2 L 103.3,162.2 L 108.6,171.9 L 113.9,179.3 L 119.1,185.2 L 124.4,189.9 L 129.7,193.7 L 134.9,196.9 L 140.2,199.6 L 145.5,201.8 L 150.7,203.7 L 156.0,205.3 L 161.3,206.7 L 166.5,207.8 L 171.8,208.8 L 177.0,209.6 L 182.3,210.3 L 187.6,210.9 L 192.8,211.4 L 198.1,211.8 L 203.4,212.1 L 208.6,212.3 L 213.9,212.5 L 219.2,212.5 L 224.4,212.5 L 229.7,212.5 L 235.0,212.4 L 240.2,212.2 L 245.5,212.0 L 250.8,211.7 L 256.0,211.4 L 261.3,211.0 L 266.6,210.5 L 271.8,210.0 L 277.1,209.5 L 282.3,208.8 L 287.6,208.1 L 292.9,207.4 L 298.1,206.6 L 303.4,205.7 L 308.7,204.8 L 313.9,203.7 L 319.2,202.6 L 324.5,201.4 L 329.7,200.2 L 335.0,198.8 L 340.3,197.3 L 345.5,195.8 L 350.8,194.1 L 356.1,192.3 L 361.3,190.4 L 366.6,188.4 L 371.9,186.2 L 377.1,183.8 L 382.4,181.4 L 387.6,178.7 L 392.9,175.9 L 398.2,172.8 L 403.4,169.6 L 408.7,166.2 L 414.0,162.5 L 419.2,158.5 L 424.5,154.3 L 429.8,149.8 L 435.0,144.9 L 440.3,139.8 L 445.6,134.2 L 450.8,128.3 L 456.1,121.9 L 461.4,115.1 L 466.6,107.8 L 471.9,100.0 L 477.2,91.6 L 482.4,82.6 L 487.7,72.9 L 492.9,62.5 L 498.2,51.3 L 503.5,39.3" fill="none" stroke="#1e3a8a" stroke-width="2.6"/>
+    <!-- Vertical drop lines -->
+    <line x1="173" y1="209" x2="173" y2="240" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+    <line x1="281" y1="209" x2="281" y2="240" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+    <line x1="389" y1="178" x2="389" y2="240" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+    <line x1="497" y1="54" x2="497" y2="240" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+    <!-- Highlighted points -->
+    <circle cx="119.0" cy="185.1" r="4" fill="#c2410c"/>
+    <circle cx="173" cy="209" r="4.2" fill="#1e3a8a"/>
+    <circle cx="281" cy="209" r="4.2" fill="#1e3a8a"/>
+    <circle cx="389" cy="178" r="4.2" fill="#1e3a8a"/>
+    <circle cx="497" cy="54" r="4.2" fill="#1e3a8a"/>
+    <!-- Point labels -->
+    <text x="132" y="177" font-size="12" fill="#c2410c" font-weight="700">(½, √π)</text>
+    <text x="173" y="227" text-anchor="middle" font-size="11.5" fill="#1e3a8a">(1, 0!)</text>
+    <text x="281" y="227" text-anchor="middle" font-size="11.5" fill="#1e3a8a">(2, 1!)</text>
+    <text x="372" y="162" text-anchor="middle" font-size="12" fill="#1e3a8a" font-weight="700">(3, 2!)</text>
+    <text x="455" y="52" text-anchor="middle" font-size="12" fill="#1e3a8a" font-weight="700">(4, 3! = 6)</text>
+    <!-- Axis ticks -->
+    <text x="65" y="256" text-anchor="middle" font-size="12" fill="#dc2626">0</text>
+    <text x="173" y="256" text-anchor="middle" font-size="12" fill="#1f2933">1</text>
+    <text x="281" y="256" text-anchor="middle" font-size="12" fill="#1f2933">2</text>
+    <text x="389" y="256" text-anchor="middle" font-size="12" fill="#1f2933">3</text>
+    <text x="497" y="256" text-anchor="middle" font-size="12" fill="#1f2933">4</text>
+    <text x="55" y="213" text-anchor="end" font-size="11.5" fill="#5f6b7a">1</text>
+    <text x="55" y="182" text-anchor="end" font-size="11.5" fill="#5f6b7a">2</text>
+    <text x="55" y="58" text-anchor="end" font-size="11.5" fill="#5f6b7a">6</text>
+    <!-- Title label -->
+    <text x="125" y="96" font-size="13.5" fill="#1e3a8a" font-weight="700">y = Γ(x)（x &gt; 0）</text>
+    <text x="125" y="116" font-size="12" fill="#5f6b7a">x → 0⁺ 時漸近 +∞；遞迴 Γ(x+1) = xΓ(x)</text>
+  </svg>
+  <figcaption>圖 2：Gamma 函數 $y=\Gamma(x)$ 在 $(0,4.1]$ 上的曲線，平滑串接所有整數階乘點 $(1,0!),(2,1!),(3,2!),(4,3!)$，並在半整數點 $(\frac{1}{2},\sqrt{\pi})$ 連結高斯積分。</figcaption>
+</figure>
+
+<h3>3.2 Beta 函數的基本性質與 Gamma 連結</h3>
+
+<div class="box thm">
+  <span class="label">定理 7　Beta 函數的收斂性、對稱性、三角形式與 Gamma 關係</span>
+  <p>對所有實數 $p\gt 0,\ q\gt 0$：</p>
+  <ol>
+    <li><strong>收斂性</strong>：$B(p,q)=\displaystyle\int_0^1 t^{p-1}(1-t)^{q-1}\,dt$ 收斂。</li>
+    <li><strong>對稱性</strong>：$B(p,q) = B(q,p)$。</li>
+    <li><strong>三角形式</strong>：$B(p,q) = 2\displaystyle\int_0^{\pi/2} \sin^{2p-1}\theta\cos^{2q-1}\theta\,d\theta$。</li>
+    <li><strong>Gamma-Beta 恆等式</strong>：
+    $$B(p,q) = \frac{\Gamma(p)\,\Gamma(q)}{\Gamma(p+q)}.$$
+    <em>（註：此恆等式本課不證，留待後續多變數微積分單元以二重積分與變數變換正式證明。）</em></li>
+  </ol>
+  <details><summary>展開 (1)–(3) 完整證明</summary><div>
+    <p><strong>(1) 收斂性</strong>：拆成 $B(p,q)=\int_0^{1/2} t^{p-1}(1-t)^{q-1}\,dt + \int_{1/2}^1 t^{p-1}(1-t)^{q-1}\,dt$。在 $(0,\frac{1}{2}]$ 上，$(1-t)^{q-1}$ 有正上界 $M_1$（若 $q\ge 1$ 取 $1$；若 $0\lt q\lt 1$ 取 $2^{1-q}$），故 $0\lt t^{p-1}(1-t)^{q-1}\le M_1 t^{p-1}$，因 $1-p\lt 1$ 由定理 2(2) 與定理 3(1) 知第一段收斂。在 $[\frac{1}{2},1)$ 上同理 $t^{p-1}\le M_2$，令 $u=1-t$ 比較 $u^{q-1}$（$1-q\lt 1$）即知第二段收斂。</p>
+    <p><strong>(2) 對稱性</strong>：先於 $[\varepsilon,1-\delta]$ 上令 $u=1-t$（$du=-dt$）再取 $\varepsilon,\delta\to 0^+$（當 $p,q\ge 1$ 時可直接換界），得</p>
+    $$B(p,q) = \int_1^0 (1-u)^{p-1} u^{q-1}(-du) = \int_0^1 u^{q-1}(1-u)^{p-1}\,du = B(q,p).$$
+    <p><strong>(3) 三角形式</strong>：同樣在 $(0,1)$ 內作代換再取端點極限，令 $t=\sin^2\theta$（$\theta\in(0,\frac{\pi}{2})$），則 $1-t=\cos^2\theta$、$dt=2\sin\theta\cos\theta\,d\theta$，換界 $t=0\to\theta=0$、$t=1\to\theta=\frac{\pi}{2}$：</p>
+    $$B(p,q) = \int_0^{\pi/2} (\sin^2\theta)^{p-1}(\cos^2\theta)^{q-1}\cdot 2\sin\theta\cos\theta\,d\theta = 2\int_0^{\pi/2} \sin^{2p-1}\theta\cos^{2q-1}\theta\,d\theta. \qquad \blacksquare$$
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🔎 兩條跨單元重要公式（先借用，後續正式證明）</span>
+  <ul>
+    <li><strong>半整數起始值（高斯積分）</strong>：在 $\Gamma(\tfrac{1}{2})=\int_0^\infty t^{-1/2}e^{-t}\,dt$ 中令 $t=u^2$（$dt=2u\,du$），立得 $\Gamma(\tfrac{1}{2}) = 2\int_0^\infty e^{-u^2}\,du$。已知其精確值為
+    $$\Gamma\!\left(\frac{1}{2}\right) = \sqrt{\pi}, \qquad \text{等價於} \qquad \int_0^\infty e^{-u^2}\,du = \frac{\sqrt{\pi}}{2}.$$
+    <em>（本課先借用此數值結果，將於後續多變數微積分單元以極坐標二重積分正式證明。）</em></li>
+    <li><strong>Euler 餘元公式（Reflection Formula）</strong>：對所有 $z\in(0,1)$，恆有
+    $$\Gamma(z)\,\Gamma(1-z) = \frac{\pi}{\sin(\pi z)}.$$
+    當 $z=\tfrac{1}{2}$ 時可印證 $(\Gamma(\tfrac{1}{2}))^2 = \pi \implies \Gamma(\tfrac{1}{2})=\sqrt{\pi}$。<em>（本課不證，留待複變分析以留數定理或無窮乘積證明。）</em></li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 9　以 Gamma 函數化簡無窮區間指數積分</span>
+  <p>計算下列瑕積分：(a) $\displaystyle\int_0^\infty x^4 e^{-x}\,dx$；(b) $\displaystyle\int_0^\infty x^{3/2} e^{-2x}\,dx$；(c) $\displaystyle\int_0^\infty e^{-x^3}\,dx$（以 Gamma 函數表示）。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(a)</strong> 直接對照定義 3（$x-1=4 \implies x=5$）：</p>
+    $$\int_0^\infty x^4 e^{-x}\,dx = \Gamma(5) = 4! = 24.$$
+    <p><strong>(b)</strong> 令 $t=2x$（$x=\frac{t}{2}$、$dx=\frac{dt}{2}$），積分上下限仍為 $0$ 至 $\infty$：</p>
+    $$\int_0^\infty x^{3/2}e^{-2x}\,dx = \int_0^\infty \left(\frac{t}{2}\right)^{3/2} e^{-t}\frac{dt}{2} = \frac{1}{2^{5/2}}\Gamma\!\left(\frac{5}{2}\right).$$
+    <p>由遞迴關係 $\Gamma(\frac{5}{2}) = \frac{3}{2}\cdot\frac{1}{2}\Gamma(\frac{1}{2}) = \frac{3\sqrt{\pi}}{4}$ 與 $2^{5/2}=4\sqrt{2}$，得</p>
+    $$\frac{1}{4\sqrt{2}}\cdot\frac{3\sqrt{\pi}}{4} = \frac{3\sqrt{2\pi}}{32}.$$
+    <p><strong>(c)</strong> 令 $t=x^3$（$x=t^{1/3}$、$dx=\frac{1}{3}t^{-2/3}\,dt$）：</p>
+    $$\int_0^\infty e^{-x^3}\,dx = \frac{1}{3}\int_0^\infty t^{-2/3} e^{-t}\,dt = \frac{1}{3}\Gamma\!\left(\frac{1}{3}\right) = \Gamma\!\left(\frac{4}{3}\right).$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 10　運用 Beta 函數計算多項式與三角冪次定積分</span>
+  <p>計算：(a) $\displaystyle\int_0^1 x^3(1-x)^4\,dx$；(b) $\displaystyle\int_0^{\pi/2}\sin^4\theta\cos^2\theta\,d\theta$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(a)</strong> 對照 $B(p,q)=\int_0^1 t^{p-1}(1-t)^{q-1}\,dt$，取 $p=4,\ q=5$，由定理 7(4)：</p>
+    $$\int_0^1 x^3(1-x)^4\,dx = B(4,5) = \frac{\Gamma(4)\,\Gamma(5)}{\Gamma(9)} = \frac{3!\cdot 4!}{8!} = \frac{6\cdot 24}{40320} = \frac{1}{280}.$$
+    <p><strong>(b)</strong> 對照三角形式 $B(p,q)=2\int_0^{\pi/2}\sin^{2p-1}\theta\cos^{2q-1}\theta\,d\theta$，解 $2p-1=4 \implies p=\frac{5}{2}$、$2q-1=2 \implies q=\frac{3}{2}$：</p>
+    $$\int_0^{\pi/2}\sin^4\theta\cos^2\theta\,d\theta = \frac{1}{2}B\!\left(\frac{5}{2},\frac{3}{2}\right) = \frac{1}{2}\cdot\frac{\Gamma(\frac{5}{2})\,\Gamma(\frac{3}{2})}{\Gamma(4)} = \frac{1}{2}\cdot\frac{\left(\frac{3\sqrt{\pi}}{4}\right)\left(\frac{\sqrt{\pi}}{2}\right)}{6} = \frac{\pi}{32}.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 11　半整數 Gamma 值與高階高斯積分</span>
+  <p>借用 $\Gamma(\frac{1}{2})=\sqrt{\pi}$，依遞迴關係求 $\Gamma(\frac{5}{2})$ 與 $\Gamma(\frac{7}{2})$，並計算 $\displaystyle\int_0^\infty x^2 e^{-x^2}\,dx$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>重複套用定理 6(2) $\Gamma(x+1)=x\Gamma(x)$：</p>
+    $$\Gamma\!\left(\frac{3}{2}\right) = \frac{1}{2}\Gamma\!\left(\frac{1}{2}\right) = \frac{\sqrt{\pi}}{2}, \qquad \Gamma\!\left(\frac{5}{2}\right) = \frac{3}{2}\Gamma\!\left(\frac{3}{2}\right) = \frac{3\sqrt{\pi}}{4}, \qquad \Gamma\!\left(\frac{7}{2}\right) = \frac{5}{2}\Gamma\!\left(\frac{5}{2}\right) = \frac{15\sqrt{\pi}}{8}.$$
+    <p>接著令 $t=x^2$（$x=t^{1/2}$、$dx=\frac{1}{2}t^{-1/2}\,dt$），將原積分轉成 Gamma 函數：</p>
+    $$\int_0^\infty x^2 e^{-x^2}\,dx = \int_0^\infty t\, e^{-t}\cdot\frac{1}{2}t^{-1/2}\,dt = \frac{1}{2}\int_0^\infty t^{1/2}e^{-t}\,dt = \frac{1}{2}\Gamma\!\left(\frac{3}{2}\right) = \frac{\sqrt{\pi}}{4}.$$
+  </div></details>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、平面曲線弧長與旋轉體側表面積</h2>
+
+<h3>4.1 平面曲線弧長：折線逼近與中值定理的結合</h3>
+<p>直線段有明確的歐幾里得距離，但一條彎曲的光滑曲線 $y=f(x)$（$x\in[a,b]$）該怎麼定義長度？幾何直覺是：把 $[a,b]$ 分割成 $a=x_0\lt x_1\lt\cdots\lt x_n=b$，在曲線上標出對應點 $P_i=(x_i, f(x_i))$，用相鄰線段 $\overline{P_{i-1}P_i}$ 串成一條內接折線。當分割越來越細（網徑 $\|P\|\to 0$）時，折線總長的極限就是曲線的<strong>弧長（arc length）</strong>。</p>
+
+<figure>
+  <svg viewBox="0 0 580 270" width="580" height="270" style="max-width:580px;width:100%;height:auto;" role="img" aria-label="折線逼近曲線弧長與中值定理切線平行示意圖">
+    <defs>
+      <marker id="arr-s3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+      </marker>
+    </defs>
+    <!-- Axes -->
+    <line x1="40" y1="235" x2="545" y2="235" stroke="#5f6b7a" stroke-width="1.8" marker-end="url(#arr-s3)"/>
+    <line x1="55" y1="250" x2="55" y2="22" stroke="#5f6b7a" stroke-width="1.8" marker-end="url(#arr-s3)"/>
+    <text x="552" y="239" font-size="13" fill="#5f6b7a" font-style="italic">x</text>
+    <text x="48" y="16" font-size="13" fill="#5f6b7a" font-style="italic">y</text>
+    <!-- Smooth curve -->
+    <path d="M 91.0,203.2 L 98.0,201.3 L 105.0,199.4 L 112.0,197.5 L 119.0,195.5 L 126.0,193.6 L 133.0,191.6 L 140.0,189.6 L 147.0,187.7 L 154.0,185.7 L 161.0,183.8 L 168.0,181.9 L 175.0,180.0 L 182.0,178.1 L 189.0,176.3 L 196.0,174.5 L 203.0,172.8 L 210.0,171.1 L 217.0,169.4 L 224.0,167.7 L 231.0,166.1 L 238.0,164.6 L 245.0,163.0 L 252.0,161.5 L 259.0,160.0 L 266.0,158.6 L 273.0,157.1 L 280.0,155.7 L 287.0,154.3 L 294.0,152.9 L 301.0,151.5 L 308.0,150.1 L 315.0,148.6 L 322.0,147.2 L 329.0,145.7 L 336.0,144.3 L 343.0,142.7 L 350.0,141.1 L 357.0,139.5 L 364.0,137.8 L 371.0,136.0 L 378.0,134.2 L 385.0,132.3 L 392.0,130.3 L 399.0,128.1 L 406.0,125.9 L 413.0,123.6 L 420.0,121.1 L 427.0,118.5 L 434.0,115.8 L 441.0,112.9 L 448.0,109.9 L 455.0,106.7 L 462.0,103.4 L 469.0,99.9 L 476.0,96.2 L 483.0,92.3 L 490.0,88.3 L 497.0,84.1 L 504.0,79.7 L 511.0,75.2" fill="none" stroke="#1e3a8a" stroke-width="2.6"/>
+    <!-- Polygonal approximation -->
+    <polyline points="115.0,196.6 211.0,170.8 307.0,150.3 427.0,118.5 499.0,82.9" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="5 3"/>
+    <!-- Highlighted right triangle on P2-P3 -->
+    <polygon points="307.0,150.3 427.0,150.3 427.0,118.5" fill="#fed7aa" fill-opacity="0.45" stroke="none"/>
+    <line x1="307.0" y1="150.3" x2="427.0" y2="150.3" stroke="#0f766e" stroke-width="1.6"/>
+    <line x1="427.0" y1="150.3" x2="427.0" y2="118.5" stroke="#0f766e" stroke-width="1.6"/>
+    <line x1="307.0" y1="150.3" x2="427.0" y2="118.5" stroke="#c2410c" stroke-width="2.4"/>
+    <!-- Tangent at MVT point c_i -->
+    <line x1="309.5" y1="152.4" x2="441.5" y2="117.4" stroke="#7c3aed" stroke-width="1.7" stroke-dasharray="3 2"/>
+    <circle cx="375.5" cy="134.9" r="3.8" fill="#7c3aed"/>
+    <!-- Vertical projection lines -->
+    <line x1="115.0" y1="196.6" x2="115.0" y2="235" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+    <line x1="307.0" y1="150.3" x2="307.0" y2="235" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+    <line x1="375.5" y1="134.9" x2="375.5" y2="235" stroke="#7c3aed" stroke-width="1" stroke-dasharray="2 2"/>
+    <line x1="427.0" y1="150.3" x2="427.0" y2="235" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+    <line x1="499.0" y1="82.9" x2="499.0" y2="235" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+    <!-- Nodes -->
+    <circle cx="115.0" cy="196.6" r="4" fill="#c2410c"/>
+    <circle cx="211.0" cy="170.8" r="4" fill="#c2410c"/>
+    <circle cx="307.0" cy="150.3" r="4.2" fill="#c2410c"/>
+    <circle cx="427.0" cy="118.5" r="4.2" fill="#c2410c"/>
+    <circle cx="499.0" cy="82.9" r="4" fill="#c2410c"/>
+    <!-- Labels -->
+    <text x="115" y="253" text-anchor="middle" font-size="12" fill="#1f2933">a = x₀</text>
+    <text x="307" y="253" text-anchor="middle" font-size="12" fill="#1f2933">xᵢ₋₁</text>
+    <text x="375.5" y="253" text-anchor="middle" font-size="12" fill="#7c3aed" font-weight="700">cᵢ</text>
+    <text x="427" y="253" text-anchor="middle" font-size="12" fill="#1f2933">xᵢ</text>
+    <text x="499" y="253" text-anchor="middle" font-size="12" fill="#1f2933">b = xₙ</text>
+    <text x="292" y="142" font-size="12" fill="#c2410c" font-weight="700">Pᵢ₋₁</text>
+    <text x="415" y="108" font-size="12" fill="#c2410c" font-weight="700">Pᵢ</text>
+    <text x="367" y="167" text-anchor="middle" font-size="12" fill="#0f766e" font-weight="700">Δxᵢ</text>
+    <text x="435" y="140" font-size="12" fill="#0f766e" font-weight="700">Δyᵢ = f′(cᵢ)Δxᵢ</text>
+    <text x="355" y="121" text-anchor="end" font-size="12" fill="#c2410c" font-weight="700">Δsᵢ</text>
+    <text x="82" y="48" font-size="13" fill="#1e3a8a" font-weight="700">y = f(x)（f ∈ C¹([a,b])）</text>
+    <text x="82" y="68" font-size="12" fill="#7c3aed">紫色虛線：cᵢ 處切線平行於弦 Pᵢ₋₁Pᵢ（MVT）</text>
+  </svg>
+  <figcaption>圖 3：在第 $i$ 個子區間 $[x_{i-1},x_i]$ 上，弦長 $\Delta s_i=\sqrt{(\Delta x_i)^2+(\Delta y_i)^2}$；由 Lagrange 中值定理，存在 $c_i\in(x_{i-1},x_i)$ 使 $\Delta y_i=f'(c_i)\Delta x_i$，從而將折線總長化為標準黎曼和。</figcaption>
+</figure>
+
+<div class="box thm">
+  <span class="label">定理 8　平面曲線弧長公式（Arc Length Formula）</span>
+  <p>若函數 $f:[a,b]\to\mathbb{R}$ 具有連續導函數（記作 $f\in C^1([a,b])$），則曲線 $y=f(x)$ 在 $[a,b]$ 上的弧長為</p>
+  $$L = \int_a^b \sqrt{1 + \bigl(f'(x)\bigr)^2}\,dx.$$
+  <p>同理，若曲線寫為 $x=g(y)$ 且 $g\in C^1([c,d])$，則弧長為 $L = \displaystyle\int_c^d \sqrt{1 + \bigl(g'(y)\bigr)^2}\,dy$。</p>
+  <details><summary>展開完整推導與證明</summary><div>
+    <p>任取 $[a,b]$ 的一個分割 $P=\{a=x_0\lt x_1\lt\cdots\lt x_n=b\}$，記 $\Delta x_i=x_i-x_{i-1}$、$\Delta y_i=f(x_i)-f(x_{i-1})$。第 $i$ 段內接折線長度為</p>
+    $$\Delta s_i = \sqrt{(\Delta x_i)^2 + (\Delta y_i)^2}.$$
+    <p>因為 $f\in C^1([a,b])$，在每個子區間 $[x_{i-1},x_i]$ 上套用<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">第 2 課</a>的 <strong>Lagrange 中值定理（MVT）</strong>，必存在點 $c_i\in(x_{i-1},x_i)$，使得 $\Delta y_i = f'(c_i)\,\Delta x_i$。代入上式並提出 $\Delta x_i\gt 0$，折線總長即為</p>
+    $$L(P) = \sum_{i=1}^n \sqrt{(\Delta x_i)^2 + \bigl(f'(c_i)\Delta x_i\bigr)^2} = \sum_{i=1}^n \sqrt{1 + \bigl(f'(c_i)\bigr)^2}\,\Delta x_i.$$
+    <p>令 $h(x)=\sqrt{1+(f'(x))^2}$。由於 $f'$ 在閉區間 $[a,b]$ 上連續，故 $h$ 在 $[a,b]$ 上亦連續，由第 4 課定理知 $h$ 黎曼可積。又因 $L(P)$ 恰好是 $h$ 對應於分割 $P$ 與樣本點 $\{c_i\}$ 的一個黎曼和，對任意 $P$ 皆夾在達布上下和 $L(h,P)\le L(P)\le U(h,P)$ 之間；由 $h$ 的均勻連續性（第 1 課），當分割網徑 $\|P\|\to 0$ 時 $U(h,P)-L(h,P)\to 0$，故折線總長必收斂至定積分 $L=\int_a^b \sqrt{1+(f'(x))^2}\,dx$。 $\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 為什麼弧長公式要求 $f\in C^1([a,b])$？</span>
+  <p>僅要求 $f$ 連續並不足以保證曲線有有限弧長！例如函數 $f(x)=x\sin\!\left(\dfrac{\pi}{x}\right)$（並在 $x=0$ 補定義 $f(0)=0$）在 $[0,1]$ 上處處連續，但當 $x\to 0^+$ 時它在上下震盪無窮多次，第 $k$ 次震盪振幅約為 $\dfrac{1}{k}$，將每次上下來回的鉛直位移加總會超過發散的調和級數 $\sum \dfrac{1}{k}$，導致折線總長趨於無窮（不可求長曲線）。</p>
+  <p>條件 $f\in C^1([a,b])$ 確保導函數 $f'$ 連續且有界，排除了無限震盪與垂直尖點，既保證 MVT 處處適用，也保證被積函數 $\sqrt{1+(f'(x))^2}$ 連續從而必然黎曼可積。</p>
+</div>
+
+<h3>4.2 旋轉體側表面積與 Gabriel's Horn（托里拆利號角）</h3>
+<p>若將曲線 $y=f(x)\ge 0$（$x\in[a,b]$）繞 $x$ 軸旋轉一圈，我們會得到一個旋轉曲面。要計算其側表面積，切記<strong>不可</strong>用「圓柱側面 $2\pi f(c_i)\Delta x_i$」去逼近——否則會漏掉曲線傾斜所拉長的斜邊！正確的幾何微元是<strong>圓錐台（frustum）</strong>：若圓錐台兩端半徑為 $r_1, r_2$、斜高為 $\ell$，其側表面積精確等於 $2\pi\left(\dfrac{r_1+r_2}{2}\right)\ell$。</p>
+
+<div class="box thm">
+  <span class="label">定理 9　旋轉體側表面積公式（Surface Area of Revolution）</span>
+  <p>設 $f\in C^1([a,b])$ 且在 $[a,b]$ 上 $f(x)\ge 0$。將曲線 $y=f(x)$ 繞 $x$ 軸旋轉一圈所得旋轉曲面的側表面積為</p>
+  $$S = \int_a^b 2\pi f(x)\sqrt{1 + \bigl(f'(x)\bigr)^2}\,dx.$$
+  <p>若將曲線 $y=f(x)$（其中 $0\le a\lt b$）繞 $y$ 軸旋轉一圈，旋轉半徑改為 $x$，其側表面積為</p>
+  $$S = \int_a^b 2\pi x\sqrt{1 + \bigl(f'(x)\bigr)^2}\,dx.$$
+  <p><em>（註：以下以圓錐台側面積總和的極限推導此旋轉曲面面積公式；一般非旋轉曲面的面積理論本課不證，留待後續多變數微積分單元。）</em></p>
+  <details><summary>展開圓錐台逼近推導</summary><div>
+    <p>對 $[a,b]$ 取分割 $P=\{x_0,\dots,x_n\}$。第 $i$ 段弦 $\overline{P_{i-1}P_i}$ 繞 $x$ 軸旋轉形成一個圓錐台，兩端半徑為 $r_1=f(x_{i-1})$、$r_2=f(x_i)$，斜高為 $\Delta s_i=\sqrt{1+(f'(c_i))^2}\,\Delta x_i$（由 MVT 得 $c_i\in(x_{i-1},x_i)$）。故第 $i$ 個圓錐台的側面積為</p>
+    $$\Delta S_i = 2\pi\cdot\frac{f(x_{i-1})+f(x_i)}{2}\sqrt{1+\bigl(f'(c_i)\bigr)^2}\,\Delta x_i.$$
+    <p>由 $f$ 的連續性與介值定理，存在 $d_i\in[x_{i-1},x_i]$ 使 $f(d_i)=\frac{f(x_{i-1})+f(x_i)}{2}$。雖然 $d_i$ 與 $c_i$ 未必同一點，但因 $f$ 在 $[a,b]$ 上均勻連續（第 1 課）且 $\sqrt{1+(f')^2}$ 有界（設上界 $M$），對任意 $\varepsilon\gt 0$，只要網徑 $\|P\|$ 夠小使 $|f(d_i)-f(c_i)|\lt\varepsilon$，圓錐台總和與標準黎曼和 $\sum 2\pi f(c_i)\sqrt{1+(f'(c_i))^2}\,\Delta x_i$ 之差至多為 $2\pi M\varepsilon(b-a)$，隨 $\|P\|\to 0$ 趨於 $0$。因此圓錐台總面積極限必收斂至 $\int_a^b 2\pi f(x)\sqrt{1+(f'(x))^2}\,dx$；繞 $y$ 軸旋轉時將圓錐台半徑改為 $x_{i-1},x_i$，同理可得第二式。 $\blacksquare$</p>
+  </div></details>
+</div>
+
+<figure>
+  <svg viewBox="0 0 580 260" width="580" height="260" style="max-width:580px;width:100%;height:auto;" role="img" aria-label="Gabriel's Horn 托里拆利號角立體示意圖">
+    <defs>
+      <marker id="arr-s4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+      </marker>
+    </defs>
+    <!-- Shaded horn body -->
+    <path d="M 90.0,57.0 L 98.5,64.3 L 107.1,70.4 L 115.6,75.5 L 124.1,79.9 L 132.6,83.7 L 141.2,87.0 L 149.7,89.9 L 158.2,92.4 L 166.8,94.7 L 175.3,96.8 L 183.8,98.6 L 192.3,100.3 L 200.9,101.8 L 209.4,103.2 L 217.9,104.5 L 226.4,105.7 L 235.0,106.8 L 243.5,107.8 L 252.0,108.8 L 260.6,109.7 L 269.1,110.5 L 277.6,111.3 L 286.1,112.0 L 294.7,112.7 L 303.2,113.3 L 311.7,113.9 L 320.3,114.5 L 328.8,115.1 L 337.3,115.6 L 345.8,116.1 L 354.4,116.5 L 362.9,117.0 L 371.4,117.4 L 380.0,117.8 L 388.5,118.2 L 397.0,118.6 L 405.5,118.9 L 414.1,119.2 L 422.6,119.6 L 431.1,119.9 L 439.6,120.2 L 448.2,120.5 L 456.7,120.7 L 465.2,121.0 L 473.8,121.3 L 482.3,121.5 L 490.8,121.8 L 499.3,122.0 L 507.9,122.2 L 516.4,122.4 L 516.4,147.6 L 507.9,147.8 L 499.3,148.0 L 490.8,148.2 L 482.3,148.5 L 473.8,148.7 L 465.2,149.0 L 456.7,149.3 L 448.2,149.5 L 439.6,149.8 L 431.1,150.1 L 422.6,150.4 L 414.1,150.8 L 405.5,151.1 L 397.0,151.4 L 388.5,151.8 L 380.0,152.2 L 371.4,152.6 L 362.9,153.0 L 354.4,153.5 L 345.8,153.9 L 337.3,154.4 L 328.8,154.9 L 320.3,155.5 L 311.7,156.1 L 303.2,156.7 L 294.7,157.3 L 286.1,158.0 L 277.6,158.7 L 269.1,159.5 L 260.6,160.3 L 252.0,161.2 L 243.5,162.2 L 235.0,163.2 L 226.4,164.3 L 217.9,165.5 L 209.4,166.8 L 200.9,168.2 L 192.3,169.7 L 183.8,171.4 L 175.3,173.2 L 166.8,175.3 L 158.2,177.6 L 149.7,180.1 L 141.2,183.0 L 132.6,186.3 L 124.1,190.1 L 115.6,194.5 L 107.1,199.6 L 98.5,205.7 L 90.0,213.0 Z" fill="#dbeafe" fill-opacity="0.72" stroke="none"/>
+    <!-- Central x-axis -->
+    <line x1="35" y1="135" x2="555" y2="135" stroke="#5f6b7a" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arr-s4)"/>
+    <text x="560" y="139" font-size="13" fill="#5f6b7a" font-style="italic">x</text>
+    <!-- Intermediate cross-section ellipses -->
+    <ellipse cx="172.0" cy="135" rx="11.3" ry="39.0" fill="none" stroke="#60a5fa" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <ellipse cx="295.0" cy="135" rx="8.6" ry="22.3" fill="none" stroke="#60a5fa" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <ellipse cx="418.0" cy="135" rx="7.2" ry="15.6" fill="none" stroke="#60a5fa" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <!-- Front opening ellipse at x = 1 -->
+    <ellipse cx="90.0" cy="135" rx="16.0" ry="78.0" fill="#bfdbfe" fill-opacity="0.6" stroke="#1e3a8a" stroke-width="2.2"/>
+    <!-- Upper & lower generating curves -->
+    <path d="M 90.0,57.0 L 98.5,64.3 L 107.1,70.4 L 115.6,75.5 L 124.1,79.9 L 132.6,83.7 L 141.2,87.0 L 149.7,89.9 L 158.2,92.4 L 166.8,94.7 L 175.3,96.8 L 183.8,98.6 L 192.3,100.3 L 200.9,101.8 L 209.4,103.2 L 217.9,104.5 L 226.4,105.7 L 235.0,106.8 L 243.5,107.8 L 252.0,108.8 L 260.6,109.7 L 269.1,110.5 L 277.6,111.3 L 286.1,112.0 L 294.7,112.7 L 303.2,113.3 L 311.7,113.9 L 320.3,114.5 L 328.8,115.1 L 337.3,115.6 L 345.8,116.1 L 354.4,116.5 L 362.9,117.0 L 371.4,117.4 L 380.0,117.8 L 388.5,118.2 L 397.0,118.6 L 405.5,118.9 L 414.1,119.2 L 422.6,119.6 L 431.1,119.9 L 439.6,120.2 L 448.2,120.5 L 456.7,120.7 L 465.2,121.0 L 473.8,121.3 L 482.3,121.5 L 490.8,121.8 L 499.3,122.0 L 507.9,122.2 L 516.4,122.4" fill="none" stroke="#1e3a8a" stroke-width="2.5"/>
+    <path d="M 90.0,213.0 L 98.5,205.7 L 107.1,199.6 L 115.6,194.5 L 124.1,190.1 L 132.6,186.3 L 141.2,183.0 L 149.7,180.1 L 158.2,177.6 L 166.8,175.3 L 175.3,173.2 L 183.8,171.4 L 192.3,169.7 L 200.9,168.2 L 209.4,166.8 L 217.9,165.5 L 226.4,164.3 L 235.0,163.2 L 243.5,162.2 L 252.0,161.2 L 260.6,160.3 L 269.1,159.5 L 277.6,158.7 L 286.1,158.0 L 294.7,157.3 L 303.2,156.7 L 311.7,156.1 L 320.3,155.5 L 328.8,154.9 L 337.3,154.4 L 345.8,153.9 L 354.4,153.5 L 362.9,153.0 L 371.4,152.6 L 380.0,152.2 L 388.5,151.8 L 397.0,151.4 L 405.5,151.1 L 414.1,150.8 L 422.6,150.4 L 431.1,150.1 L 439.6,149.8 L 448.2,149.5 L 456.7,149.3 L 465.2,149.0 L 473.8,148.7 L 482.3,148.5 L 490.8,148.2 L 499.3,148.0 L 507.9,147.8 L 516.4,147.6" fill="none" stroke="#1e3a8a" stroke-width="2.5"/>
+    <!-- Annotations -->
+    <text x="90" y="236" text-anchor="middle" font-size="12" fill="#1e3a8a" font-weight="700">x = 1（口徑半徑 r = 1）</text>
+    <text x="210" y="72" font-size="13" fill="#1e3a8a" font-weight="700">y = 1/x（x ≥ 1）</text>
+    <text x="526" y="124" font-size="12" fill="#5f6b7a">x → ∞</text>
+    <rect x="250" y="182" width="305" height="58" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="262" y="205" font-size="12.5" fill="#0f766e" font-weight="700">體積 V = π∫₁<tspan dy="-5" font-size="9">∞</tspan><tspan dy="5"> (1/x²) dx = π（有限！）</tspan></text>
+    <text x="262" y="227" font-size="12.5" fill="#c2410c" font-weight="700">側面積 S ≥ 2π∫₁<tspan dy="-5" font-size="9">∞</tspan><tspan dy="5"> (1/x) dx = ∞（無窮！）</tspan></text>
+  </svg>
+  <figcaption>圖 4：Gabriel's Horn（托里拆利號角），由 $y=1/x$（$x\ge 1$）繞 $x$ 軸旋轉而成。體積由收斂的 $p=2$ 瑕積分決定（$V=\pi$），但側表面積下界為發散的 $p=1$ 瑕積分（$S=\infty$）。</figcaption>
+</figure>
+
+<div class="box ex">
+  <span class="label">例題 12　平面曲線弧長的精確計算</span>
+  <p>計算下列曲線的弧長：(a) $y=\dfrac{2}{3}(x^2+1)^{3/2}$ 在 $[0,2]$ 上；(b) 懸鏈線 $y=\cosh x$ 在 $[0,a]$（$a\gt 0$）上。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(a)</strong> 先算導函數：$y' = \dfrac{2}{3}\cdot\dfrac{3}{2}(x^2+1)^{1/2}\cdot 2x = 2x\sqrt{x^2+1}$，在 $[0,2]$ 上連續。代入根號內化簡得完全平方：</p>
+    $$1 + (y')^2 = 1 + 4x^2(x^2+1) = 4x^4 + 4x^2 + 1 = (2x^2+1)^2.$$
+    <p>因 $2x^2+1\gt 0$，由定理 8 得</p>
+    $$L = \int_0^2 (2x^2+1)\,dx = \left[\frac{2}{3}x^3 + x\right]_0^2 = \frac{16}{3} + 2 = \frac{22}{3}.$$
+    <p><strong>(b)</strong> 由<a href="lesson_3_超越函數的微積分.html">第 3 課</a>知 $(\cosh x)' = \sinh x$，且 $1+\sinh^2 x = \cosh^2 x$（又 $\cosh x\gt 0$）：</p>
+    $$L = \int_0^a \sqrt{1+\sinh^2 x}\,dx = \int_0^a \cosh x\,dx = \Bigl[\sinh x\Bigr]_0^a = \sinh a.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 13　球面表面積與繞 $y$ 軸旋轉的拋物面側面積</span>
+  <p>(a) 將上半圓 $y=\sqrt{R^2-x^2}$（$x\in[-R,R]$）繞 $x$ 軸旋轉，推導球面表面積 $4\pi R^2$；(b) 求拋物線 $y=x^2$ 在 $[0,1]$ 上繞 $y$ 軸旋轉所得之側表面積。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(a)</strong> 在開區間 $(-R,R)$ 上，$y' = \dfrac{-x}{\sqrt{R^2-x^2}}$（注意端點 $x=\pm R$ 處切線垂直，故先在 $[-R+\varepsilon, R-\varepsilon]$ 計算再令 $\varepsilon\to 0^+$）：</p>
+    $$1 + (y')^2 = 1 + \frac{x^2}{R^2-x^2} = \frac{R^2}{R^2-x^2} \implies y\sqrt{1+(y')^2} = \sqrt{R^2-x^2}\cdot\frac{R}{\sqrt{R^2-x^2}} = R.$$
+    <p>根號恰好完全消去！取 $\varepsilon\to 0^+$ 得</p>
+    $$S = \lim_{\varepsilon\to 0^+}\int_{-R+\varepsilon}^{R-\varepsilon} 2\pi R\,dx = \lim_{\varepsilon\to 0^+} 2\pi R(2R-2\varepsilon) = 4\pi R^2.$$
+    <p><strong>(b)</strong> 對 $y=x^2$，有 $y'=2x$。繞 $y$ 軸旋轉半徑為 $x$，由定理 9：</p>
+    $$S = \int_0^1 2\pi x\sqrt{1+4x^2}\,dx.$$
+    <p>令 $u=1+4x^2$（$du=8x\,dx \implies 2x\,dx=\frac{1}{4}du$），換界 $x=0\to u=1$、$x=1\to u=5$：</p>
+    $$S = \frac{\pi}{4}\int_1^5 u^{1/2}\,du = \frac{\pi}{4}\left[\frac{2}{3}u^{3/2}\right]_1^5 = \frac{\pi}{6}\bigl(5\sqrt{5}-1\bigr).$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 14　Gabriel's Horn（托里拆利號角）：有限體積卻有無窮表面積</span>
+  <p>將曲線 $y=\dfrac{1}{x}$（$x\ge 1$）繞 $x$ 軸旋轉一圈，形成號角狀旋轉體。證明其體積有限（等於 $\pi$），但側表面積為無窮大。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>體積</strong>：用圓盤法定義無窮號角的體積為 $V = \lim_{t\to\infty}\int_1^t \pi y^2\,dx$：</p>
+    $$V = \pi\int_1^\infty \frac{1}{x^2}\,dx = \pi\lim_{t\to\infty}\left[-\frac{1}{x}\right]_1^t = \pi(0 - (-1)) = \pi.$$
+    <p><strong>側表面積</strong>：因 $y' = -\dfrac{1}{x^2}$，由定理 9 定義無窮號角的側表面積為</p>
+    $$S = \int_1^\infty 2\pi\cdot\frac{1}{x}\sqrt{1 + \frac{1}{x^4}}\,dx.$$
+    <p>因為對所有 $x\ge 1$ 皆有 $\sqrt{1+\dfrac{1}{x^4}} \gt 1$，故</p>
+    $$\frac{2\pi}{x}\sqrt{1 + \frac{1}{x^4}} \gt \frac{2\pi}{x} \gt 0.$$
+    <p>由定理 2(1) 知 $\int_1^\infty \frac{2\pi}{x}\,dx$ 發散，再由定理 3(2)（直接比較審斂法）即證 $S = \infty$！</p>
+    <p><em>（幾何解讀：這並不構成數學矛盾——體積的單位是長度三次方、表面積是長度二次方，當半徑 $r=1/x\to 0$ 時，$r^2$ 縮小的速度比 $r$ 快一階，使得 $\int_1^\infty r^2\,dx$ 收斂而 $\int_1^\infty r\,dx$ 發散。在物理上若想用「$\pi$ 單位油漆倒滿號角內部」來粉刷無窮內壁，油漆厚度必須隨 $x\to\infty$ 趨於 $0$，因此不違背現實物理。）</em></p>
+  </div></details>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、物理應用：變力作功與液體靜壓力</h2>
+
+<h3>5.1 變力作功：從彈簧到抽水模型</h3>
+<p>當物體沿 $x$ 軸從 $x=a$ 移動到 $x=b$，若受到與位置相關的連續變力 $F(x)$ 作用，在極小位移 $\Delta x_i$ 上可視力為常數 $F(x_i^*)$，微元功為 $\Delta W_i \approx F(x_i^*)\Delta x_i$，取黎曼和極限即得<strong>變力作功公式</strong>：</p>
+$$W = \int_a^b F(x)\,dx.$$
+<ul>
+  <li><strong>彈簧模型（虎克定律）</strong>：彈簧偏離自然長度 $x$ 時，恢復力大小（或維持該伸長所需之外力）為 $F(x)=kx$（$k\gt 0$ 為彈力常數）。</li>
+  <li><strong>抽水模型（微元切片法）</strong>：將水箱內的水沿鉛直方向 $y$ 切成厚度為 $\Delta y$ 的水平薄水層。若高度 $y$ 處的水平截面積為 $A(y)$，水密度為 $\rho$、重力加速度為 $g$，則該層水的重量（所需拉力）為 $\Delta F = \rho g\, A(y)\,\Delta y$；若需將它向上抽升的距離為 $d(y)$，則該層水所需作功為 $\Delta W = \rho g\, A(y)\, d(y)\,\Delta y$。將所有含水高度區間 $[a,b]$ 積分，得
+  $$W = \int_a^b \rho g\, A(y)\, d(y)\,dy.$$</li>
+</ul>
+
+<div class="box tip">
+  <span class="label">🧭 物理微元切片四步驟（抽水與靜壓力通用）</span>
+  <ol>
+    <li><strong>選定單一鉛直軸 $y$</strong>：清楚寫下原點 $y=0$ 在哪裡（槽底、頂端或水面）以及正向朝上還是朝下。</li>
+    <li><strong>寫出幾何切片函數</strong>：用相似三角形、直線方程式或圓方程式表示高度 $y$ 處的截面積 $A(y)$ 或水平寬度 $w(y)$，並代入兩個端點驗算。</li>
+    <li><strong>寫出位移或深度函數</strong>：抽水時寫出該水層到出水口的距離 $d(y)$；靜壓力時寫出該水平條到水面的深度 $h(y)$，同樣代端點驗算。</li>
+    <li><strong>鎖定有水／浸沒的積分上下限 $[a,b]$</strong>：切記上下限對應的是「實際有水或浸沒的區域」，不一定涵蓋整個容器高度！</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 15　虎克定律與彈簧作功</span>
+  <p>一根彈簧由自然長度拉長 $0.2\text{ m}$ 時需要 $30\text{ N}$ 的外力。求：(a) 將彈簧由自然長度拉長至 $0.5\text{ m}$ 所需作的功；(b) 將彈簧由已伸長 $0.2\text{ m}$ 再拉長至 $0.5\text{ m}$ 所需作的功。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>由虎克定律 $F(x)=kx$，代入 $F(0.2)=30$ 得彈力常數 $k = \dfrac{30}{0.2} = 150\text{ N/m}$，故 $F(x)=150x$。</p>
+    <p><strong>(a)</strong> 從 $x=0$ 到 $x=0.5$：</p>
+    $$W_1 = \int_0^{0.5} 150x\,dx = \Bigl[75x^2\Bigr]_0^{0.5} = 75\cdot\frac{1}{4} = \frac{75}{4} = 18.75\text{ J}.$$
+    <p><strong>(b)</strong> 從 $x=0.2$ 到 $x=0.5$：</p>
+    $$W_2 = \int_{0.2}^{0.5} 150x\,dx = \Bigl[75x^2\Bigr]_{0.2}^{0.5} = 75\left(\frac{1}{4}-\frac{1}{25}\right) = \frac{63}{4} = 15.75\text{ J}.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 16　抽水作功：倒立圓錐形水塔</span>
+  <p>一座倒立圓錐形水塔（尖端朝下），頂部圓口半徑 $R=2\text{ m}$、高 $H=6\text{ m}$，內部裝滿水。取水的密度 $\rho=1000\text{ kg/m}^3$、重力加速度 $g=9.8\text{ m/s}^2$，求將水全部抽至水塔頂端溢流口所需作的功。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>以圓錐尖端為原點 $y=0$，$y$ 軸鉛直向上，則水面在 $y=6$ 處。在高度 $y\in[0,6]$ 處取一水平薄水層：</p>
+    <ul>
+      <li>由相似三角形，該高度的水層半徑為 $r(y) = \dfrac{R}{H}y = \dfrac{2}{6}y = \dfrac{y}{3}$，截面積 $A(y)=\pi\left(\dfrac{y}{3}\right)^2 = \dfrac{\pi}{9}y^2$。</li>
+      <li>該水層需向上抽升的距離為 $d(y) = 6 - y$。</li>
+    </ul>
+    <p>代入抽水作功積分：</p>
+    $$W = \int_0^6 \rho g \cdot \frac{\pi}{9}y^2(6-y)\,dy = \frac{9800\pi}{9}\int_0^6 (6y^2 - y^3)\,dy = \frac{9800\pi}{9}\left[2y^3 - \frac{y^4}{4}\right]_0^6.$$
+    <p>計算括號內數值：$2\cdot 216 - \dfrac{1296}{4} = 432 - 324 = 108$，故</p>
+    $$W = \frac{9800\pi}{9}\cdot 108 = 117600\pi \approx 3.69\times 10^5\text{ J}.$$
+  </div></details>
+</div>
+
+<h3>5.2 液體靜壓力（Hydrostatic Force）</h3>
+<p>根據流體靜力學，靜止液體中深度 $h$ 處的液體靜壓力（或稱水壓，即單位面積受力）在各方向均相等，且為 $P = \rho g h$。當一塊平板<strong>鉛直</strong>浸沒在液體中時，平板上不同深度的水壓不同，無法直接「水壓 $\times$ 面積」。此時將平板沿深度方向切成許多寬度為 $w(y)$、厚度為 $\Delta y$ 的<strong>水平細長條</strong>：同一條水平長條位於幾乎相同的深度 $h(y)$，故其受力微元為 $\Delta F \approx \rho g\, h(y)\, w(y)\,\Delta y$，積分即得液體總靜作用力（總靜水作用力）：</p>
+$$F = \int_a^b \rho g\, h(y)\, w(y)\,dy.$$
+
+<div class="box ex">
+  <span class="label">例題 17　等腰梯形水壩閘門的總靜水作用力</span>
+  <p>一塊鉛直放置的等腰梯形水壩閘門，上緣寬 $8\text{ m}$、下緣寬 $4\text{ m}$、高 $3\text{ m}$。若水面恰好與閘門上緣齊平（$\rho=1000\text{ kg/m}^3,\ g=9.8\text{ m/s}^2$），求水作用於閘門上的總靜水作用力。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>以水面為 $y=0$，取 $y$ 軸<strong>鉛直向下</strong>表示深度，則閘門位於 $y\in[0,3]$ 之間，深度就是 $h(y)=y$。</p>
+    <p>閘門寬度 $w(y)$ 隨深度線性遞減，由 $w(0)=8$ 與 $w(3)=4$ 得斜率為 $\dfrac{4-8}{3-0}=-\dfrac{4}{3}$，故 $w(y) = 8 - \dfrac{4}{3}y$。代入總靜水作用力公式：</p>
+    $$F = \int_0^3 \rho g\, y\left(8 - \frac{4}{3}y\right)dy = 9800\left[4y^2 - \frac{4}{9}y^3\right]_0^3 = 9800\,(36 - 12) = 9800\cdot 24 = 235200\text{ N}.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 18　半圓形浸沒平板的總靜水作用力</span>
+  <p>一塊半徑 $R=2\text{ m}$ 的半圓形平板鉛直浸沒於水中，其直徑恰好位於水面。求水作用於平板一側的總靜水作用力（$\rho=1000\text{ kg/m}^3,\ g=9.8\text{ m/s}^2$）。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>以直徑中點為原點，$y$ 軸鉛直向下表示深度（$y\in[0,2]$），則半圓邊界滿足 $x^2+y^2=4$。在深度 $y$ 處，水平長條的深度為 $h(y)=y$，寬度為 $w(y)=2x = 2\sqrt{4-y^2}$。故總靜水作用力為</p>
+    $$F = \int_0^2 9800\cdot y\cdot 2\sqrt{4-y^2}\,dy = 9800\int_0^2 2y\sqrt{4-y^2}\,dy.$$
+    <p>令 $u=4-y^2$（$du=-2y\,dy$），換界 $y=0\to u=4$、$y=2\to u=0$：</p>
+    $$F = 9800\int_0^4 u^{1/2}\,du = 9800\left[\frac{2}{3}u^{3/2}\right]_0^4 = 9800\cdot\frac{16}{3} = \frac{156800}{3} \approx 52266.7\text{ N}.$$
+  </div></details>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、平面薄板質心、形心與 Pappus-Guldinus 定理</h2>
+
+<h3>6.1 均勻平面薄板的力矩與形心</h3>
+<p>考慮一塊由兩條連續曲線 $y=f(x)$（上邊界）與 $y=g(x)$（下邊界）在 $[a,b]$ 上所圍成的均勻平面薄板（面密度為常數 $\rho\gt 0$，且 $f(x)\ge g(x)$）。將薄板垂直切成寬度 $\Delta x_i$ 的細長矩形條，每根長條面積為 $\bigl(f(x_i^*)-g(x_i^*)\bigr)\Delta x_i$，其幾何中心坐標為 $\left(x_i^*,\ \dfrac{f(x_i^*)+g(x_i^*)}{2}\right)$。</p>
+<p>將所有長條的質量與對坐標軸的力矩加總取極限，便得到總質量 $m=\rho A$（其中 $A=\int_a^b [f(x)-g(x)]\,dx$ 為面積），以及對 $y$ 軸力矩 $M_y$ 與對 $x$ 軸力矩 $M_x$：</p>
+$$M_y = \rho\int_a^b x\bigl[f(x)-g(x)\bigr]\,dx, \qquad M_x = \rho\int_a^b \frac{f(x)+g(x)}{2}\bigl[f(x)-g(x)\bigr]\,dx = \frac{\rho}{2}\int_a^b \Bigl[\bigl(f(x)\bigr)^2 - \bigl(g(x)\bigr)^2\Bigr]\,dx.$$
+<p>由於均勻密度 $\rho$ 在相除時完全消去，質心僅取決於區域的幾何形狀，稱為<strong>形心（centroid）</strong> $(\bar{x},\bar{y})$：</p>
+$$\bar{x} = \frac{M_y}{m} = \frac{1}{A}\int_a^b x\bigl[f(x)-g(x)\bigr]\,dx, \qquad \bar{y} = \frac{M_x}{m} = \frac{1}{2A}\int_a^b \Bigl[\bigl(f(x)\bigr)^2 - \bigl(g(x)\bigr)^2\Bigr]\,dx.$$
+<p><em>（對稱原則：若區域對某條直線對稱，則形心必定落在該對稱軸上！善用對稱性常能直接讀出 $\bar{x}$ 或 $\bar{y}$。）</em></p>
+
+<h3>6.2 Pappus-Guldinus 定理：形心與旋轉幾何的橋梁</h3>
+
+<div class="box thm">
+  <span class="label">定理 10　Pappus-Guldinus 定理（第一與第二定理）</span>
+  <ol>
+    <li><strong>第一定理（旋轉表面積）</strong>：設平面上一條 $C^1$ 曲線 $C$ 總長為 $L$，其線形心（對曲線 $y=f(x)$ 而言，線形心高度為 $\bar{y}_C=\frac{1}{L}\int_a^b f(x)\sqrt{1+(f'(x))^2}\,dx$）到某條共面旋轉軸（$C$ 整條位於軸的同一側） $\ell$ 之垂直距離為 $d$。將 $C$ 繞軸 $\ell$ 旋轉一圈所得曲面的面積為
+    $$S = 2\pi d \cdot L.$$</li>
+    <li><strong>第二定理（旋轉體體積）</strong>：設平面上一個封閉區域 $R$ 面積為 $A$，其（面）形心到某條不穿過 $R$ 內部的共面旋轉軸 $\ell$ 之垂直距離為 $d$。將 $R$ 繞軸 $\ell$ 旋轉一圈所得旋轉體的體積為
+    $$V = 2\pi d \cdot A.$$</li>
+  </ol>
+  <p><em>（註：以下針對旋轉軸為 $x$ 軸、曲線為 $y=f(x)\ge 0$ 與區域為 $0\le g(x)\le y\le f(x)$ 給出完整證明；一般任意傾斜軸與一般封閉區域之版本可透過坐標系剛體旋轉與區域分割推廣，細節本課不證。）</em></p>
+  <details><summary>展開函數圖形繞 $x$ 軸版本之完整證明</summary><div>
+    <p><strong>第一定理（曲線 $y=f(x)\ge 0$，$x\in[a,b]$ 繞 $x$ 軸）</strong>：均勻細線段的弧長微元為 $ds = \sqrt{1+(f'(x))^2}\,dx$，故曲線線形心的 $y$ 坐標定義為</p>
+    $$\bar{y}_C = \frac{1}{L}\int_a^b f(x)\sqrt{1+\bigl(f'(x)\bigr)^2}\,dx \implies \int_a^b f(x)\sqrt{1+\bigl(f'(x)\bigr)^2}\,dx = \bar{y}_C \cdot L.$$
+    <p>代入定理 9（旋轉體側表面積公式），立刻得到</p>
+    $$S = 2\pi\int_a^b f(x)\sqrt{1+\bigl(f'(x)\bigr)^2}\,dx = 2\pi \bar{y}_C \cdot L.$$
+    <p>因曲線在 $x$ 軸上方，$\bar{y}_C$ 正是線形心到 $x$ 軸的垂直距離 $d$，第一定理得證。</p>
+    <p><strong>第二定理（區域 $0\le g(x)\le y\le f(x)$，$x\in[a,b]$ 繞 $x$ 軸）</strong>：由墊圈法（圓盤法之差），該區域繞 $x$ 軸旋轉所得體積為</p>
+    $$V = \pi\int_a^b \Bigl[\bigl(f(x)\bigr)^2 - \bigl(g(x)\bigr)^2\Bigr]\,dx.$$
+    <p>對照形心公式 $\bar{y} = \dfrac{1}{2A}\displaystyle\int_a^b \Bigl[\bigl(f(x)\bigr)^2 - \bigl(g(x)\bigr)^2\Bigr]\,dx$，移項即得 $\displaystyle\int_a^b \bigl[f^2-g^2\bigr]\,dx = 2A\bar{y}$，代入上式得</p>
+    $$V = \pi\cdot(2A\bar{y}) = 2\pi \bar{y}\cdot A = 2\pi d\cdot A. \qquad \blacksquare$$
+  </div></details>
+</div>
+
+<div class="box why">
+  <span class="label">🔍 Pappus-Guldinus 定理的幾何直覺</span>
+  <p>把一條曲線或一塊平面薄板繞著外部軸 $\ell$ 旋轉一圈時，距離軸越遠的微元走過的圓周越長、貢獻的表面積或體積越大；距離軸越近的微元走過的圓周越短。Pappus-Guldinus 定理告訴我們：所有微元的「加權平均圓周長」，恰好等於<strong>形心自己繞旋轉軸走一圈所畫出的圓周長 $2\pi d$</strong>！</p>
+  <p>因此「旋轉體體積 $=$ 截面面積 $\times$ 形心軌跡周長」，「旋轉表面積 $=$ 母線弧長 $\times$ 線形心軌跡周長」。這項定理在工程設計中既能免去複雜積分直接算體積（例題 21），也能由已知體積反推形心位置（例題 22）。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 19　半圓形均勻薄板的形心</span>
+  <p>求由上半圓 $y=\sqrt{R^2-x^2}$ 與 $x$ 軸所圍成之均勻半圓薄板的形心坐標。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>因區域對 $y$ 軸左右對稱，直接得 $\bar{x} = 0$。區域面積為 $A = \dfrac{1}{2}\pi R^2$。計算 $\bar{y}$：</p>
+    $$\bar{y} = \frac{1}{2A}\int_{-R}^R (R^2-x^2)\,dx = \frac{1}{\pi R^2}\cdot 2\int_0^R (R^2-x^2)\,dx = \frac{2}{\pi R^2}\left[R^2 x - \frac{x^3}{3}\right]_0^R = \frac{2}{\pi R^2}\cdot\frac{2R^3}{3} = \frac{4R}{3\pi}.$$
+    <p>故半圓薄板的形心為 $\left(0,\ \dfrac{4R}{3\pi}\right)$（約在距離底邊 $0.424R$ 處）。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 20　兩曲線所圍區域的形心</span>
+  <p>求由 $y=x$ 與 $y=x^2$ 在第一象限所圍成均勻薄板的形心坐標。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>解交點 $x=x^2$ 得 $x=0$ 與 $x=1$；在 $[0,1]$ 上 $f(x)=x \ge g(x)=x^2$。</p>
+    <p>先算面積：$A = \displaystyle\int_0^1 (x - x^2)\,dx = \left[\frac{x^2}{2}-\frac{x^3}{3}\right]_0^1 = \frac{1}{6}$。</p>
+    <p>計算 $\bar{x}$ 與 $\bar{y}$：</p>
+    $$\bar{x} = \frac{1}{A}\int_0^1 x(x-x^2)\,dx = 6\left[\frac{x^3}{3}-\frac{x^4}{4}\right]_0^1 = 6\cdot\frac{1}{12} = \frac{1}{2},$$
+    $$\bar{y} = \frac{1}{2A}\int_0^1 (x^2-x^4)\,dx = 3\left[\frac{x^3}{3}-\frac{x^5}{5}\right]_0^1 = 3\cdot\frac{2}{15} = \frac{2}{5}.$$
+    <p>故形心坐標為 $\left(\dfrac{1}{2},\ \dfrac{2}{5}\right)$。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 21　Pappus-Guldinus 定理求環面（Torus）的表面積與體積</span>
+  <p>設 $0\lt r\lt R$。將圓 $(x-R)^2 + y^2 = r^2$（圓周與圓盤）繞 $y$ 軸旋轉一圈，形成甜甜圈狀的環面（torus）。運用定理 10 求環面的表面積與體積。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>圓周與圓盤皆位於 $y$ 軸右側（因 $R\gt r$，旋轉軸 $y$ 軸不穿過圓內部），且兩者的形心皆在圓心 $(R,0)$，到 $y$ 軸的垂直距離為 $d = R$。</p>
+    <ul>
+      <li><strong>環面表面積（第一定理）</strong>：圓周長 $L = 2\pi r$，故
+      $$S = 2\pi d \cdot L = (2\pi R)(2\pi r) = 4\pi^2 Rr.$$</li>
+      <li><strong>環面體積（第二定理）</strong>：圓盤面積 $A = \pi r^2$，故
+      $$V = 2\pi d \cdot A = (2\pi R)(\pi r^2) = 2\pi^2 Rr^2.$$</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 22　逆用 Pappus-Guldinus 定理反求半圓形心</span>
+  <p>已知半徑為 $R$ 的實心球體積為 $V=\dfrac{4}{3}\pi R^3$。利用 Pappus-Guldinus 第二定理，不寫積分直接反推半圓形薄板的形心高度 $\bar{y}$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>將上半圓薄板（面積 $A=\dfrac{1}{2}\pi R^2$）繞其直徑（$x$ 軸）旋轉一圈，恰好掃出半徑為 $R$ 的實心球體，體積 $V=\dfrac{4}{3}\pi R^3$。</p>
+    <p>由定理 10(2)，$V = 2\pi \bar{y}\cdot A$，代入已知量解 $\bar{y}$：</p>
+    $$\frac{4}{3}\pi R^3 = 2\pi \bar{y}\cdot\frac{1}{2}\pi R^2 = \pi^2 R^2 \bar{y} \implies \bar{y} = \frac{4R}{3\pi}.$$
+    <p>與例題 19 逐項積分的結果完全一致！</p>
+  </div></details>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、常見錯誤與解題策略</h2>
+
+<div class="box warn">
+  <span class="label">⚠️ 五大易犯陷阱與檢查清單</span>
+  <ol>
+    <li><strong>無視內部瑕點，直接套用 FTC II</strong>：看到 $\int_{-1}^1 \frac{dx}{x^2}$ 或 $\int_0^2 \frac{dx}{(x-1)^2}$ 就直接代入上下限相減，會算出荒謬的負值。<strong>對策</strong>：拿到任何定積分，第一步先掃描分母為 $0$、對數內為 $0$、或正切無定義的點是否落在積分區間內！</li>
+    <li><strong>把 Cauchy 主值誤當作瑕積分收斂</strong>：看到奇函數積在 $(-\infty,\infty)$ 或 $[-a,a]$（含 $0$ 瑕點）就直接寫 $0$。<strong>對策</strong>：必先確認單側瑕積分收斂（例如 $\int_0^\infty f$ 收斂），才能利用奇偶對稱性。</li>
+    <li><strong>直接比較審斂法不等號方向搞反</strong>：證收斂需要「被更<strong>大</strong>的收斂積分壓住」（$0\le f\le g$ 且 $\int g\lt\infty$）；證發散需要「被更<strong>小</strong>的發散積分頂起來」（$f\ge g\ge 0$ 且 $\int g=\infty$）。如果算出 $f\le g$ 但 $\int g=\infty$，什麼結論都推不出來！</li>
+    <li><strong>弧長與旋轉表面積公式忘記根號內的 $1$ 或搞錯旋轉半徑</strong>：常有人把 $\sqrt{1+(y')^2}$ 誤寫成 $\sqrt{1+y'}$ 或漏掉平方；算旋轉表面積繞 $x$ 軸時半徑為 $y$、繞 $y$ 軸時半徑為 $x$，切勿對調。</li>
+    <li><strong>抽水與靜壓力坐標軸方向混亂</strong>：設定 $y$ 軸向上或向下皆可，但「截面積／寬度」與「抽升距離／深度」必須使用<strong>同一套</strong> $y$ 坐標！動手積分前務必代兩個端點（如水面與槽底）驗算 $A(y), d(y), h(y), w(y)$ 是否與題意相符。</li>
+  </ol>
+</div>
+
+<!-- ===================== 八 ===================== -->
+<h2>八、瑕積分與幾何物理應用決策速查表</h2>
+<table>
+  <tr><th>主題</th><th>核心公式／判別準則</th><th>適用條件與注意事項</th></tr>
+  <tr><td>第一／二類瑕積分</td><td>$\lim_{t\to\infty}\int_a^t f$；$\lim_{\varepsilon\to 0^+}\int_{a+\varepsilon}^b f$</td><td>雙向或內部瑕點必須拆段且<strong>各自收斂</strong></td></tr>
+  <tr><td>三大基準 $p$-積分</td><td>$\int_1^\infty x^{-p}\,(p\gt 1)$；$\int_0^1 x^{-p}\,(p\lt 1)$；$\int_2^\infty \frac{dx}{x(\ln x)^p}\,(p\gt 1)$</td><td>$p=1$ 三者皆發散；無窮遠與零點方向相反</td></tr>
+  <tr><td>比較／極限比較／絕對收斂</td><td>$0\le f\le g$；$L=\lim \frac{f}{g}$；$\int|f|\lt\infty\implies\int f$ 收斂</td><td>比較法需非負；正負變號先測絕對收斂或分部積分</td></tr>
+  <tr><td>Gamma 與 Beta 函數</td><td>$\Gamma(x+1)=x\Gamma(x)$；$B(p,q)=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}$</td><td>$x,p,q\gt 0$；借用 $\Gamma(\frac{1}{2})=\sqrt{\pi}$</td></tr>
+  <tr><td>弧長與旋轉側面積</td><td>$L=\int_a^b\sqrt{1+(f')^2}\,dx$；$S=\int_a^b 2\pi r\sqrt{1+(f')^2}\,dx$</td><td>需 $f\in C^1$；繞 $x$ 軸 $r=y$，繞 $y$ 軸 $r=x$</td></tr>
+  <tr><td>作功、靜壓力與形心</td><td>$W=\int \rho g A d\,dy$；$F=\int \rho g h w\,dy$；$V=2\pi d A$</td><td>先定 $y$ 軸原點與方向；Pappus 需旋轉軸不穿過內部</td></tr>
+</table>
+
+<!-- ===================== 九 ===================== -->
+<h2>九、隨堂練習</h2>
+<ol class="practice">
+  <li>計算第一類瑕積分 $\displaystyle\int_0^\infty x e^{-3x}\,dx$。<div class="answer-space"></div></li>
+  <li>判定並計算含內部瑕點的第二類瑕積分 $\displaystyle\int_{-1}^8 x^{-1/3}\,dx$。<div class="answer-space"></div></li>
+  <li>判定下列瑕積分的斂散性：(a) $\displaystyle\int_1^\infty \frac{dx}{\sqrt{x^3+2x+1}}$；(b) $\displaystyle\int_2^\infty \frac{dx}{x(\ln x)^2}$（若收斂並求其值）。<div class="answer-space"></div></li>
+  <li>利用 Gamma 與 Beta 函數計算：(a) $\displaystyle\int_0^\infty x^3 e^{-2x}\,dx$；(b) $\displaystyle\int_0^1 x^2(1-x)^3\,dx$。<div class="answer-space"></div></li>
+  <li>求曲線 $y=\dfrac{1}{3}(x^2+2)^{3/2}$ 在閉區間 $[0,3]$ 上的弧長。<div class="answer-space"></div></li>
+  <li>將曲線 $y=\sqrt{4x}$ 在 $[0,3]$ 上繞 $x$ 軸旋轉一圈，求所得旋轉曲面的側表面積。<div class="answer-space"></div></li>
+  <li>一個鉛直圓柱形水箱底面半徑 $1\text{ m}$、高 $4\text{ m}$，目前裝水至 $3\text{ m}$ 高。取 $\rho=1000\text{ kg/m}^3,\ g=9.8\text{ m/s}^2$，求將箱內的水全部抽至水箱頂端（$4\text{ m}$ 高處）所需作的功。<div class="answer-space"></div></li>
+  <li>求由拋物線 $y=4-x^2$ 與 $x$ 軸所圍成之均勻薄板的形心坐標，並利用 Pappus-Guldinus 第二定理求該區域繞水平線 $y=-1$ 旋轉一圈所得旋轉體的體積。<div class="answer-space"></div></li>
+</ol>
+
+<details><summary>展開隨堂練習完整詳解</summary><div>
+  <ol>
+    <li>對有限區間 $[0,t]$ 做分部積分（$u=x,\ dv=e^{-3x}\,dx \implies du=dx,\ v=-\frac{1}{3}e^{-3x}$）：
+    $$\int_0^t x e^{-3x}\,dx = \left[-\frac{x}{3}e^{-3x}\right]_0^t + \frac{1}{3}\int_0^t e^{-3x}\,dx = -\frac{t}{3}e^{-3t} - \frac{1}{9}e^{-3t} + \frac{1}{9}.$$
+    由羅必達法則 $\lim_{t\to\infty} t e^{-3t}=0$，故原瑕積分收斂，值為 $\dfrac{1}{9}$。（亦可用 Gamma 函數令 $u=3x$ 得 $\frac{1}{9}\Gamma(2)=\frac{1}{9}$。）</li>
+    <li>內部點 $x=0\in(-1,8)$ 為瑕點，拆成 $[-1,0)$ 與 $(0,8]$ 兩段：
+    $$\int_{-1}^0 x^{-1/3}\,dx = \lim_{t\to 0^-}\left[\frac{3}{2}x^{2/3}\right]_{-1}^t = 0 - \frac{3}{2}(-1)^{2/3} = -\frac{3}{2},$$
+    $$\int_0^8 x^{-1/3}\,dx = \lim_{s\to 0^+}\left[\frac{3}{2}x^{2/3}\right]_s^8 = \frac{3}{2}\cdot 4 - 0 = 6.$$
+    兩段皆收斂，故原積分收斂，值為 $-\dfrac{3}{2} + 6 = \dfrac{9}{2}$。</li>
+    <li>(a) 對所有 $x\ge 1$，有 $0\lt\dfrac{1}{\sqrt{x^3+2x+1}} \lt \dfrac{1}{x^{3/2}}$。因 $\int_1^\infty x^{-3/2}\,dx$（$p=\frac{3}{2}\gt 1$）收斂，由定理 3(1) 知原積分<strong>收斂</strong>。<br>
+    (b) 由定理 2(3)（$p=2\gt 1$）知收斂。令 $u=\ln x$（$du=\frac{dx}{x}$）：
+    $$\int_2^\infty \frac{dx}{x(\ln x)^2} = \lim_{t\to\infty}\left[-\frac{1}{\ln x}\right]_2^t = \frac{1}{\ln 2}.$$</li>
+    <li>(a) 令 $t=2x$（$x=\frac{t}{2},\ dx=\frac{dt}{2}$）：
+    $$\int_0^\infty x^3 e^{-2x}\,dx = \frac{1}{2^4}\int_0^\infty t^3 e^{-t}\,dt = \frac{\Gamma(4)}{16} = \frac{6}{16} = \frac{3}{8}.$$
+    (b) 由 Beta 函數定義與定理 7(4)：
+    $$\int_0^1 x^2(1-x)^3\,dx = B(3,4) = \frac{\Gamma(3)\Gamma(4)}{\Gamma(7)} = \frac{2!\cdot 3!}{6!} = \frac{12}{720} = \frac{1}{60}.$$</li>
+    <li>計算導函數：$y' = \dfrac{1}{3}\cdot\dfrac{3}{2}(x^2+2)^{1/2}\cdot 2x = x\sqrt{x^2+2}$，故
+    $$1+(y')^2 = 1 + x^2(x^2+2) = x^4+2x^2+1 = (x^2+1)^2.$$
+    由定理 8 得 $L = \displaystyle\int_0^3 (x^2+1)\,dx = \left[\frac{x^3}{3}+x\right]_0^3 = 9 + 3 = 12$。</li>
+    <li>$y=2\sqrt{x}$，在 $(0,3]$ 上 $y'=\dfrac{1}{\sqrt{x}}$，故
+    $$y\sqrt{1+(y')^2} = 2\sqrt{x}\sqrt{1+\frac{1}{x}} = 2\sqrt{x+1}.$$
+    （注意 $x=0$ 處切線垂直，可視為 $\varepsilon\to 0^+$ 的極限，因被積函數 $2\sqrt{x+1}$ 在 $[0,3]$ 上連續有界，極限直接等於定積分。）由定理 9：
+    $$S = 2\pi\int_0^3 2\sqrt{x+1}\,dx = 4\pi\left[\frac{2}{3}(x+1)^{3/2}\right]_0^3 = \frac{8\pi}{3}(8-1) = \frac{56\pi}{3}.$$</li>
+    <li>以水箱底部為 $y=0$，$y$ 軸鉛直向上，水分布於 $y\in[0,3]$。每層水平截面積為常數 $A(y)=\pi\cdot 1^2=\pi$，需抽升距離為 $d(y)=4-y$：
+    $$W = \int_0^3 9800\cdot\pi(4-y)\,dy = 9800\pi\left[4y-\frac{y^2}{2}\right]_0^3 = 9800\pi\left(12-\frac{9}{2}\right) = 73500\pi \approx 2.31\times 10^5\text{ J}.$$</li>
+    <li>交點為 $x=\pm 2$。由對稱性得 $\bar{x}=0$。面積為
+    $$A = \int_{-2}^2 (4-x^2)\,dx = 2\left[4x-\frac{x^3}{3}\right]_0^2 = 2\left(8-\frac{8}{3}\right) = \frac{32}{3}.$$
+    計算 $\bar{y}$：
+    $$\bar{y} = \frac{1}{2A}\int_{-2}^2 (4-x^2)^2\,dx = \frac{3}{64}\cdot 2\int_0^2 (16-8x^2+x^4)\,dx = \frac{3}{32}\left[16x-\frac{8}{3}x^3+\frac{x^5}{5}\right]_0^2 = \frac{3}{32}\cdot\frac{256}{15} = \frac{8}{5}.$$
+    故形心為 $\left(0,\ \dfrac{8}{5}\right)$。區域完全在 $y=-1$ 上方，形心到 $y=-1$ 的垂直距離為 $d = \dfrac{8}{5}-(-1) = \dfrac{13}{5}$。由定理 10(2) 得旋轉體體積：
+    $$V = 2\pi d\cdot A = 2\pi\cdot\frac{13}{5}\cdot\frac{32}{3} = \frac{832\pi}{15}.$$</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 十 ===================== -->
+<h2>十、課後習題</h2>
+<p><em>（第 1–8 題為計算與應用題；第 9–12 題為進階證明題。）</em></p>
+<ol class="practice">
+  <li>計算混合型瑕積分 $\displaystyle\int_0^\infty \frac{dx}{\sqrt{x}\,(x+4)}$。</li>
+  <li>求使瑕積分 $\displaystyle\int_0^\infty \frac{dx}{x^p(1+x)}$ 收斂的所有實數 $p$ 之範圍。</li>
+  <li>證明 $\displaystyle\int_1^\infty \frac{dx}{1+x^4}$ 收斂，並找一個整數 $R\gt 1$，能保證截尾誤差 $\displaystyle\int_R^\infty \frac{dx}{1+x^4} \le 10^{-3}$。</li>
+  <li>運用 Gamma 函數計算：(a) $\displaystyle\int_0^\infty x^5 e^{-x^2}\,dx$；(b) $\displaystyle\int_0^1 (-\ln x)^3\,dx$。</li>
+  <li>運用 Beta 函數計算：(a) $\displaystyle\int_0^{\pi/2}\sin^3\theta\cos^5\theta\,d\theta$；(b) $\displaystyle\int_0^2 x^2\sqrt{4-x^2}\,dx$。</li>
+  <li>求曲線 $y=\ln(\sec x)$ 在 $\left[0,\ \dfrac{\pi}{4}\right]$ 上的弧長。</li>
+  <li>將曲線 $y=\dfrac{x^3}{3}$ 在 $[0,1]$ 上繞 $x$ 軸旋轉一圈，求所得旋轉曲面的側表面積。</li>
+  <li>一塊底寬 $4\text{ m}$、高 $3\text{ m}$ 的等腰三角形平板，尖端朝下鉛直浸沒於水中，其水平底邊位於水面下 $1\text{ m}$ 處（$\rho=1000\text{ kg/m}^3,\ g=9.8\text{ m/s}^2$）。先用微元積分求水作用於平板一側的總靜水作用力 $F$，再求該三角形之形心深度 $\bar{h}$，驗證 $F=\rho g \bar{h} A$。</li>
+  <li><strong>[進階證明題]</strong> 證明 $\displaystyle\int_1^\infty \frac{|\sin x|}{x}\,dx$ 發散（提示：在 $[1,\infty)$ 上利用 $|\sin x|\ge \sin^2 x = \dfrac{1-\cos 2x}{2}$，或分段估計 $\int_{k\pi}^{(k+1)\pi}$），從而結合例題 8(b) 確認 $\displaystyle\int_1^\infty \frac{\sin x}{x}\,dx$ 為條件收斂。</li>
+  <li><strong>[進階證明題]</strong> 設 $p\gt 0,\ q\gt 0$，證明 Beta 函數的無窮區間表示式：
+  $$B(p,q) = \int_0^\infty \frac{x^{p-1}}{(1+x)^{p+q}}\,dx.$$</li>
+  <li><strong>[進階證明題]</strong> 設 $f\in C^1([a,b])$ 且端點為 $(a,y_1),\ (b,y_2)$。證明曲線 $y=f(x)$ 在 $[a,b]$ 上的弧長滿足
+  $$L = \int_a^b \sqrt{1+\bigl(f'(x)\bigr)^2}\,dx \ge \sqrt{(b-a)^2 + (y_2-y_1)^2},$$
+  並說明等號成立的條件（從微積分嚴格證明「兩點之間直線最短」）。</li>
+  <li><strong>[進階證明題]</strong> 設一塊平板 $D$ 鉛直浸沒於密度為 $\rho$ 的均勻靜止液體中，位於深度 $y\in[a,b]$（$0\le a\lt b$，$y$ 軸鉛直向下，水面為 $y=0$）之間，在深度 $y$ 處的水平總寬度為連續函數 $w(y)\ge 0$ 且總面積 $A=\int_a^b w(y)\,dy\gt 0$。證明水作用於平板一側的總靜作用力 $F$ 恆等於「形心處的液體靜壓力乘以平板面積」，即 $F = \rho g \bar{h} A$。</li>
+</ol>
+
+<details><summary>展開課後習題完整詳解</summary><div>
+  <ol>
+    <li>拆成 $(0,1]$ 與 $[1,\infty)$ 兩段。令 $u=\dfrac{\sqrt{x}}{2}$（$x=4u^2,\ dx=8u\,du$），不定積分為
+    $$\int \frac{8u\,du}{2u(4u^2+4)} = \int \frac{du}{u^2+1} = \arctan\!\left(\frac{\sqrt{x}}{2}\right) + C.$$
+    分別取極限：$\int_0^1 = \arctan(\frac{1}{2}) - 0$，$\int_1^\infty = \frac{\pi}{2} - \arctan(\frac{1}{2})$。兩段皆收斂，相加得 $\dfrac{\pi}{2}$。</li>
+    <li>將積分拆成 $I_1 = \displaystyle\int_0^1 \frac{dx}{x^p(1+x)}$ 與 $I_2 = \displaystyle\int_1^\infty \frac{dx}{x^p(1+x)}$，原積分收斂若且唯若 $I_1, I_2$ 皆收斂。
+    <ul>
+      <li>對 $I_1$（瑕點 $x=0^+$）：與 $x^{-p}$ 做極限比較，$\lim_{x\to 0^+}\dfrac{1/(x^p(1+x))}{1/x^p} = 1\in(0,\infty)$，故 $I_1$ 收斂 $\iff p\lt 1$。</li>
+      <li>對 $I_2$（無窮遠）：與 $x^{-(p+1)}$ 做極限比較，$\lim_{x\to\infty}\dfrac{1/(x^p(1+x))}{1/x^{p+1}} = \lim_{x\to\infty}\dfrac{x}{1+x} = 1\in(0,\infty)$，故 $I_2$ 收斂 $\iff p+1\gt 1 \iff p\gt 0$。</li>
+    </ul>
+    取交集得收斂範圍為 <strong>$0\lt p\lt 1$</strong>。</li>
+    <li>對所有 $x\ge 1$，有 $0\lt\dfrac{1}{1+x^4}\lt\dfrac{1}{x^4}$。因 $\int_1^\infty x^{-4}\,dx$（$p=4\gt 1$）收斂，由定理 3(1) 知原積分收斂。對任意 $R\gt 1$，截尾誤差滿足
+    $$\int_R^\infty \frac{dx}{1+x^4} \lt \int_R^\infty \frac{dx}{x^4} = \left[-\frac{1}{3x^3}\right]_R^\infty = \frac{1}{3R^3}.$$
+    令 $\dfrac{1}{3R^3} \le 10^{-3} \implies R^3 \ge \dfrac{1000}{3} \approx 333.33 \implies R \ge 6.934$。因此取整數 <strong>$R=7$</strong>（$\frac{1}{3\cdot 7^3}=\frac{1}{1029}\approx 9.72\times 10^{-4}\le 10^{-3}$）即能保證截尾誤差 $\le 10^{-3}$。</li>
+    <li>(a) 令 $t=x^2$（$dt=2x\,dx \implies x^5\,dx = t^2\cdot\frac{1}{2}dt$）：
+    $$\int_0^\infty x^5 e^{-x^2}\,dx = \frac{1}{2}\int_0^\infty t^2 e^{-t}\,dt = \frac{1}{2}\Gamma(3) = \frac{2!}{2} = 1.$$
+    (b) 令 $t=-\ln x$（$x=e^{-t},\ dx=-e^{-t}\,dt$），換界 $x=0^+\to t=\infty$、$x=1\to t=0$：
+    $$\int_0^1 (-\ln x)^3\,dx = \int_\infty^0 t^3(-e^{-t}\,dt) = \int_0^\infty t^3 e^{-t}\,dt = \Gamma(4) = 3! = 6.$$</li>
+    <li>(a) 由定理 7(3)(4)，解 $2p-1=3\implies p=2$、$2q-1=5\implies q=3$：
+    $$\int_0^{\pi/2}\sin^3\theta\cos^5\theta\,d\theta = \frac{1}{2}B(2,3) = \frac{1}{2}\cdot\frac{\Gamma(2)\Gamma(3)}{\Gamma(5)} = \frac{1}{2}\cdot\frac{1\cdot 2}{24} = \frac{1}{24}.$$
+    (b) 令 $x=2\sin\theta$（$dx=2\cos\theta\,d\theta$），換界 $x=0\to\theta=0$、$x=2\to\theta=\frac{\pi}{2}$：
+    $$\int_0^2 x^2\sqrt{4-x^2}\,dx = \int_0^{\pi/2} 4\sin^2\theta\cdot 2\cos\theta\cdot 2\cos\theta\,d\theta = 16\int_0^{\pi/2}\sin^2\theta\cos^2\theta\,d\theta.$$
+    由定理 7(3)(4)（$p=\frac{3}{2},\ q=\frac{3}{2}$）得
+    $$16\cdot\frac{1}{2}B\!\left(\frac{3}{2},\frac{3}{2}\right) = 8\cdot\frac{\Gamma(\frac{3}{2})\Gamma(\frac{3}{2})}{\Gamma(3)} = 8\cdot\frac{\left(\frac{\sqrt{\pi}}{2}\right)^2}{2} = \pi.$$</li>
+    <li>在 $[0,\frac{\pi}{4}]$ 上 $y' = \dfrac{\sec x\tan x}{\sec x} = \tan x$（連續），故 $\sqrt{1+(y')^2} = \sqrt{1+\tan^2 x} = \sec x$（因 $\sec x\gt 0$）。由定理 8：
+    $$L = \int_0^{\pi/4}\sec x\,dx = \Bigl[\ln|\sec x+\tan x|\Bigr]_0^{\pi/4} = \ln(\sqrt{2}+1) - \ln(1+0) = \ln(\sqrt{2}+1).$$</li>
+    <li>$y=\dfrac{x^3}{3} \implies y'=x^2$。由定理 9：
+    $$S = 2\pi\int_0^1 \frac{x^3}{3}\sqrt{1+x^4}\,dx.$$
+    令 $u=1+x^4$（$du=4x^3\,dx$），換界 $x=0\to u=1$、$x=1\to u=2$：
+    $$S = \frac{2\pi}{3}\cdot\frac{1}{4}\int_1^2 u^{1/2}\,du = \frac{\pi}{6}\left[\frac{2}{3}u^{3/2}\right]_1^2 = \frac{\pi}{9}\bigl(2\sqrt{2}-1\bigr).$$</li>
+    <li>取 $y$ 軸鉛直向下，水面為 $y=0$，則三角形底邊在 $y=1$、頂點在 $y=4$。由相似三角形，深度 $y\in[1,4]$ 處的水平寬度為 $w(y) = 4\cdot\dfrac{4-y}{3}$。故總靜水作用力為
+    $$F = \int_1^4 9800\cdot y\cdot\frac{4(4-y)}{3}\,dy = \frac{39200}{3}\left[2y^2 - \frac{y^3}{3}\right]_1^4 = \frac{39200}{3}\left[\left(32-\frac{64}{3}\right)-\left(2-\frac{1}{3}\right)\right] = \frac{39200}{3}\cdot 9 = 117600\text{ N}.$$
+    又三角形面積 $A = \frac{1}{2}\cdot 4\cdot 3 = 6\text{ m}^2$；三角形形心位於距底邊 $\frac{1}{3}$ 高處，故形心深度 $\bar{h} = 1 + \frac{1}{3}\cdot 3 = 2\text{ m}$。驗算 $\rho g \bar{h} A = 9800\cdot 2\cdot 6 = 117600\text{ N}$，完全吻合！</li>
+    <li>對所有 $x\ge 1$，因 $0\le|\sin x|\le 1$，恆有 $|\sin x|\ge \sin^2 x = \dfrac{1-\cos(2x)}{2}$。因此對任意 $t\gt 1$，
+    $$\int_1^t \frac{|\sin x|}{x}\,dx \ge \frac{1}{2}\int_1^t \frac{1}{x}\,dx - \frac{1}{2}\int_1^t \frac{\cos(2x)}{x}\,dx = \frac{1}{2}\ln t - \frac{1}{2}\int_1^t \frac{\cos(2x)}{x}\,dx.$$
+    用與例題 8(b) 相同的分部積分（$u=\frac{1}{x},\ dv=\cos(2x)\,dx$）可得
+    $$\int_1^t \frac{\cos(2x)}{x}\,dx = \left[\frac{\sin(2x)}{2x}\right]_1^t + \frac{1}{2}\int_1^t \frac{\sin(2x)}{x^2}\,dx,$$
+    當 $t\to\infty$ 時 $\frac{\sin(2t)}{2t}\to 0$，且 $\int_1^\infty \frac{|\sin(2x)|}{x^2}\,dx \le \int_1^\infty \frac{dx}{x^2} = 1$（絕對收斂），故 $\lim_{t\to\infty}\int_1^t \frac{\cos(2x)}{x}\,dx$ 為一個有限實數 $C$。於是當 $t\to\infty$ 時，$\frac{1}{2}\ln t - \frac{1}{2}\int_1^t \frac{\cos(2x)}{x}\,dx \to +\infty$，證得 $\displaystyle\int_1^\infty \frac{|\sin x|}{x}\,dx$ 發散！結合例題 8(b) 知 $\int_1^\infty \frac{\sin x}{x}\,dx$ 條件收斂。 $\blacksquare$</li>
+    <li>在 $B(p,q)=\displaystyle\int_0^1 t^{p-1}(1-t)^{q-1}\,dt$ 中，令 $t = \dfrac{x}{1+x}$（反解得 $x=\dfrac{t}{1-t}$），則
+    $$1 - t = \frac{1}{1+x}, \qquad dt = \frac{(1+x)-x}{(1+x)^2}\,dx = \frac{dx}{(1+x)^2}.$$
+    對任意 $0\lt\varepsilon\lt 1-\delta\lt 1$，設 $a=\frac{\varepsilon}{1-\varepsilon}\to 0^+$、$b=\frac{1-\delta}{\delta}\to\infty$，代入變換得
+    $$\int_\varepsilon^{1-\delta} t^{p-1}(1-t)^{q-1}\,dt = \int_a^b \left(\frac{x}{1+x}\right)^{p-1}\left(\frac{1}{1+x}\right)^{q-1}\frac{dx}{(1+x)^2} = \int_a^b \frac{x^{p-1}}{(1+x)^{p+q}}\,dx.$$
+    令 $\varepsilon\to 0^+$ 且 $\delta\to 0^+$（即 $a\to 0^+$ 且 $b\to\infty$），左端收斂至 $B(p,q)$，故右端瑕積分收斂且等於 $B(p,q)$。 $\blacksquare$</li>
+    <li>設斜率常數 $m = \dfrac{y_2-y_1}{b-a}$，則 $\displaystyle\int_a^b f'(x)\,dx = f(b)-f(a) = y_2-y_1 = m(b-a)$。對所有 $x\in[a,b]$，考慮非負實數 $\bigl(f'(x)-m\bigr)^2 \ge 0$，展開得
+    $$\bigl(1+m^2\bigr)\bigl(1+(f'(x))^2\bigr) - \bigl(1+m f'(x)\bigr)^2 = \bigl(f'(x)-m\bigr)^2 \ge 0,$$
+    開根號（兩邊皆非負，且 $1+m f'(x)\le |1+m f'(x)|$）得
+    $$\sqrt{1+m^2}\,\sqrt{1+(f'(x))^2} \ge 1 + m f'(x) \qquad (\forall x\in[a,b]).$$
+    對 $[a,b]$ 兩邊積分：
+    $$\sqrt{1+m^2}\,L \ge \int_a^b \bigl(1+m f'(x)\bigr)\,dx = (b-a) + m(y_2-y_1) = (b-a)\left(1+m^2\right).$$
+    兩邊同除以 $\sqrt{1+m^2}\gt 0$，即得
+    $$L \ge (b-a)\sqrt{1+m^2} = \sqrt{(b-a)^2 + (y_2-y_1)^2}.$$
+    等號成立若且唯若連續函數 $\sqrt{1+m^2}\sqrt{1+(f'(x))^2} - (1+m f'(x))$ 在 $[a,b]$ 上恆為 $0$，即對所有 $x\in[a,b]$ 皆有 $f'(x)\equiv m$，也就是 $y=f(x)$ 為連接 $(a,y_1)$ 與 $(b,y_2)$ 的直線段！ $\blacksquare$</li>
+    <li>平板的總面積為 $A = \displaystyle\int_a^b w(y)\,dy$。將平板沿深度切成水平細條，第 $i$ 條面積約為 $w(y_i^*)\Delta y_i$、深度為 $y_i^*$，因此平板形心的深度坐標（$y$ 坐標）為
+    $$\bar{h} = \frac{1}{A}\int_a^b y\, w(y)\,dy \implies \int_a^b y\, w(y)\,dy = \bar{h}\, A.$$
+    將此等式代入靜壓力積分公式（因為 $y$ 軸由水面鉛直向下，$h(y)=y$）：
+    $$F = \int_a^b \rho g\, y\, w(y)\,dy = \rho g \int_a^b y\, w(y)\,dy = \rho g \bar{h} A. \qquad \blacksquare$$</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 十一 ===================== -->
+<h2>十一、重點整理</h2>
+<table>
+  <tr><th>單元主軸</th><th>核心定理／公式</th><th>關鍵一句話</th></tr>
+  <tr><td>一、兩類瑕積分</td><td>無窮區間與無界瑕點皆「截斷後取極限」</td><td>雙向與內部瑕點必須拆段各自收斂，不可混同於 Cauchy 主值</td></tr>
+  <tr><td>二、$p$-積分與審斂法</td><td>$\int_1^\infty x^{-p}\,(p\gt 1)$；$\int_0^1 x^{-p}\,(p\lt 1)$；直接／極限比較與絕對收斂</td><td>不求反導函數也能判斂散；比較法亦可用來估計截尾誤差界</td></tr>
+  <tr><td>三、Gamma 與 Beta 函數</td><td>$\Gamma(x+1)=x\Gamma(x)$；$B(p,q)=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}$</td><td>把階乘延拓至正實數，化簡無窮指數積分與三角冪次積分</td></tr>
+  <tr><td>四、弧長與旋轉表面積</td><td>$L=\int\sqrt{1+(f')^2}\,dx$；$S=\int 2\pi r\sqrt{1+(f')^2}\,dx$</td><td>折線＋MVT 證弧長，圓錐台逼近證側面積；Gabriel's Horn 體積有限而面積無窮</td></tr>
+  <tr><td>五、變力作功與靜壓力</td><td>$W=\int F\,dx$；$W=\int \rho g A d\,dy$；$F=\int \rho g h w\,dy$</td><td>用水平微元切片鎖定同一高度／深度，先定坐標軸並檢驗端點</td></tr>
+  <tr><td>六、形心與 Pappus 定理</td><td>$\bar{x}=\frac{M_y}{m},\ \bar{y}=\frac{M_x}{m}$；$S=2\pi dL,\ V=2\pi dA$</td><td>旋轉體的體積與表面積，就是「形心繞軸走一圈的周長」乘以原面積或弧長</td></tr>
+</table>
+
+<div class="box ext">
+  <span class="label">🚀 後續延伸預告：參數方程式與極坐標微積分</span>
+  <p>本課討論的曲線都還必須寫成函數 $y=f(x)$ 或 $x=g(y)$——也就是一條曲線不能自相交、也不能繞回頭。如果質點在平面上沿著擺線（cycloid）、心臟線（cardioid）或玫瑰線（rose curve）自由運動，該怎麼求切線斜率、曲線弧長與掃過的面積？在<a href="lesson_6_參數方程式與極坐標微積分.html">第 6 課〈參數方程式與極坐標微積分〉</a>中，我們將把微積分全面升級至<strong>參數方程式</strong>與<strong>極坐標系</strong>，把本課的弧長與旋轉表面積公式優雅地推廣到一般平面軌跡！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">&larr; 第 4 課 黎曼積分嚴格理論與系統積分技巧</a>
+  <a href="index.html">大學微積分目錄</a>
+  <a href="lesson_6_參數方程式與極坐標微積分.html">第 6 課 參數方程式與極坐標微積分 &rarr;</a>
+</footer>
+
+</div>
+</body>
+</html>
