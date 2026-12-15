@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大學微積分｜第 14 課 三重積分、柱球坐標與一般變數變換（Jacobian）</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">大學微積分</a> › 第 14 課</nav>
+
+<header class="lesson">
+  <div class="tag">大學微積分・第 14 課</div>
+  <h1>三重積分、柱球坐標與一般變數變換（Jacobian）</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>建立<strong>長方體與一般有界空間立體上三重黎曼積分</strong>的嚴格定義、基本運算與有界比較性質，理解三維 <strong>Fubini 定理</strong>的結構與條件，並熟練運用 $xy$、$yz$、$xz$ 三坐標平面投影策略與 <strong>6 種積分次序交換</strong>。</li>
+    <li>掌握<strong>柱坐標系 $(r,\theta,z)$</strong> 與體積微元 $dV = r\,dz\,dr\,d\theta$，能迅速處理旋轉拋物面、圓錐面、偏心圓柱等繞軸對稱空間立體的體積與三重積分。</li>
+    <li>明定<strong>球坐標系 $(\rho,\phi,\theta)$</strong> 的標準約定（極角 $\phi\in[0,\pi]$、方位角 $\theta\in[0,2\pi]$）與體積微元 $dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta$，精通球體、球殼、圓錐截球（冰淇淋甜筒）、球冠、偏心球以及<strong>均勻球殼萬有引力（Newton 球殼定理）</strong>的精確推導。</li>
+    <li>從局部線性化與向量外積／混合積的幾何體積意義完整推導<strong>一般重積分變數變換定理與 Jacobian 行列式</strong> $\left|\frac{\partial(x,y)}{\partial(u,v)}\right|$、$\left|\frac{\partial(x,y,z)}{\partial(u,v,w)}\right|$，證明並善用<strong>反 Jacobian 性質</strong>，統一嚴格算出極坐標 $r$、柱坐標 $r$ 與球坐標 $\rho^2\sin\phi$（呼應第 13 課），並征服平行四邊形、雙曲線網格與三維橢球體積問題。</li>
+    <li>運用三重積分計算三維非均勻立體的<strong>總質量 $M$、質心 $(\bar{x},\bar{y},\bar{z})$、對三坐標軸轉動慣量 $(I_x,I_y,I_z)$</strong> 與<strong>空間函數平均值</strong>，並能辨識忘記加絕對值、漏乘 Jacobian、誤設極角 $\phi$ 範圍等高頻陷阱。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識與銜接地圖</span>
+  <p>本課將前十三課的空間幾何、線性代數、多變數微分與二重積分全面整合，構建多變數積分學的核心計算引擎：</p>
+  <ul>
+    <li><strong>二階與三階行列式之面積與體積意義</strong>（<a href="../senior_grade2/lesson_12_行列式與克拉瑪公式.html">高中二年級第 12 課〈行列式與克拉瑪公式〉</a>、<a href="../senior_grade2/lesson_13_矩陣.html">高中二年級第 13 課〈矩陣〉</a>）：平面線性變換的面積伸縮率為二階行列式絕對值，空間平行六面體體積為三階行列式絕對值——這正是 Jacobian 行列式的線性原型。</li>
+    <li><strong>外積、混合積與六大標準二次曲面</strong>（<a href="lesson_9_空間解析幾何、二次曲面與向量值函數.html">本冊第 9 課〈空間解析幾何、二次曲面與向量值函數〉</a>）：辨識球面、橢球、圓錐面、拋物面與柱面，並利用混合積 $\bigl|(\mathbf{a}\times\mathbf{b})\cdot\mathbf{c}\bigr|$ 推導三維 Jacobian 體積伸縮因子。</li>
+    <li><strong>緊緻集、高維極值與多變數連續性</strong>（<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課〈多變數函數的拓撲基礎、極限、連續與偏導數〉</a>）：三維緊緻長方體上連續函數均勻連續，是三維 Fubini 定理的分析基礎。</li>
+    <li><strong>Jacobian 矩陣、高維連鎖律與反函數定理</strong>（<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課〈多變數連鎖律、梯度、方向導數與隱函數、反函數定理〉</a>）：由 $D(T^{-1}\circ T)=I$ 推導反 Jacobian 公式 $\frac{\partial(x,y)}{\partial(u,v)} = \left(\frac{\partial(u,v)}{\partial(x,y)}\right)^{-1}$。</li>
+    <li><strong>二重積分、Fubini 定理與極坐標面積微元</strong>（<a href="lesson_13_二重積分、極坐標變換與含參變數積分.html">本冊第 13 課〈二重積分、極坐標變換與含參變數積分〉</a>）：本課直接將二重積分推進到三維空間，並以一般 Jacobian 行列式重新統一並深化第 13 課的 $dA=r\,dr\,d\theta$。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 全課故事線：從平面薄板走向真實三維世界，再用 Jacobian 一統所有坐標系</span>
+  <p>在<a href="lesson_13_二重積分、極坐標變換與含參變數積分.html">第 13 課</a>裡，我們把平面區域切成微小面積 $dA$，解決了曲面下體積與平面薄板的質量、質心問題。然而我們生活的宇宙是三維空間 $\mathbb{R}^3$：一顆密度由地心向外遞減的行星、一塊溫度隨位置變化的金屬塊、一個被圓錐切開的球體，它們的總質量、重力位能與轉動慣量都必須在三維立體區域 $E$ 上把微小體積 $dV$ 逐塊加總。本課將依序展開四個核心篇章：</p>
+  <ol>
+    <li><strong>三維切片與三平面投影（第一節）</strong>：把空間立體沿某一坐標軸「穿射」成線段（內層一維積分），再把立體投影到對應的坐標平面（外層二重積分），靈活在 <strong>6 種積分次序</strong>中挑選最乾淨的路徑。</li>
+    <li><strong>因地制宜的兩大彎曲坐標（第二、三節）</strong>：繞 $z$ 軸旋轉對稱的圓柱、拋物面交給<strong>柱坐標</strong>（$dV = r\,dz\,dr\,d\theta$）；對原點球對稱的球體、球殼與圓錐交給<strong>球坐標</strong>（$dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta$），並親手完成物理史上著名的<strong>Newton 球殼萬有引力定理</strong>。</li>
+    <li><strong>Jacobian 大統一理論（第四節）</strong>：極坐標的 $r$、柱坐標的 $r$、球坐標的 $\rho^2\sin\phi$ 背後究竟藏著什麼共同法則？透過<strong>局部線性化與行列式幾何意義</strong>，我們揭示所有變數變換的終極鑰匙——<strong>Jacobian 行列式絕對值</strong>，連歪斜的平行四邊形、雙曲線網格與三維橢球都能瞬間拉直成最簡單的矩形與單位球！</li>
+    <li><strong>真實空間的物理建模與防錯檢核（第五至七節）</strong>：以三重積分系統計算三維立體質量、質心、轉動慣量與空間平均值，最後以典型反例與決策速查表鎖死所有細節。</li>
+  </ol>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、長方體與一般有界空間立體上的三重黎曼積分</h2>
+
+<h3>1.1 長方體分割、三重黎曼和與基本性質</h3>
+<p>與第 13 課從閉矩形 $R=[a,b]\times[c,d]$ 出發完全平行，在三維空間 $\mathbb{R}^3$ 中，我們先考慮最基本的閉長方體（rectangular box）$B = [a,b]\times[c,d]\times[r,s] = \{(x,y,z)\in\mathbb{R}^3 \mid a\le x\le b,\ c\le y\le d,\ r\le z\le s\}$，並將定義於 $B$ 上的有界三元函數 $f(x,y,z)$ 想像成空間各點的體密度（或溫度分布），把 $B$ 切成無數個微小長方塊，逐塊計算「密度 $\times$ 微小體積」後加總取極限。</p>
+
+<div class="box def">
+  <span class="label">📘 定義 1（長方體分割與三重黎曼積分）</span>
+  <p>設 $B = [a,b]\times[c,d]\times[r,s]$ 為 $\mathbb{R}^3$ 中的閉長方體，$f:B\to\mathbb{R}$ 為定義在 $B$ 上的有界函數。</p>
+  <ol>
+    <li><strong>長方體分割（Partition）</strong>：分別取 $[a,b]$、$[c,d]$、$[r,s]$ 的分割 $P_x: a=x_0\lt x_1\lt\cdots\lt x_l=b$、$P_y: c=y_0\lt y_1\lt\cdots\lt y_m=d$ 與 $P_z: r=z_0\lt z_1\lt\cdots\lt z_n=s$。其笛卡兒積 $P = P_x\times P_y\times P_z$ 將 $B$ 切割成 $lmn$ 個閉子長方體
+    $$B_{ijk} = [x_{i-1},x_i]\times[y_{j-1},y_j]\times[z_{k-1},z_k],$$
+    其體積為 $\Delta V_{ijk} = \Delta x_i\,\Delta y_j\,\Delta z_k$（其中 $\Delta x_i=x_i-x_{i-1}$、$\Delta y_j=y_j-y_{j-1}$、$\Delta z_k=z_k-z_{k-1}$）。定義分割 $P$ 的<strong>網格大小（mesh / norm）</strong>為所有子長方體主對角線長度的最大值：
+    $$\|P\| = \max_{\substack{1\le i\le l,\ 1\le j\le m \\ 1\le k\le n}} \sqrt{(\Delta x_i)^2 + (\Delta y_j)^2 + (\Delta z_k)^2}.$$</li>
+    <li><strong>三重黎曼和（Triple Riemann Sum）</strong>：在每個子長方體 $B_{ijk}$ 中任選一個取樣點 $(x_{ijk}^*,y_{ijk}^*,z_{ijk}^*)\in B_{ijk}$，構成和式
+    $$S(f, P) = \sum_{i=1}^l \sum_{j=1}^m \sum_{k=1}^n f(x_{ijk}^*, y_{ijk}^*, z_{ijk}^*)\,\Delta V_{ijk}.$$</li>
+    <li><strong>三重黎曼積分</strong>：若存在唯一實數 $I$，使得對任意 $\varepsilon\gt 0$，皆存在 $\delta\gt 0$，只要分割 $P$ 滿足 $\|P\|\lt\delta$，不論取樣點如何選取，恆有 $|S(f,P)-I|\lt\varepsilon$，則稱 $f$ 在 $B$ 上<strong>黎曼可積</strong>，稱 $I$ 為 $f$ 在 $B$ 上的<strong>三重積分（triple integral）</strong>，記為
+    $$\iiint_B f(x,y,z)\,dV \quad\text{或}\quad \iiint_B f(x,y,z)\,dx\,dy\,dz = \lim_{\|P\|\to 0}\sum_{i=1}^l\sum_{j=1}^m\sum_{k=1}^n f(x_{ijk}^*,y_{ijk}^*,z_{ijk}^*)\,\Delta V_{ijk}.$$</li>
+    <li><strong>一般有界立體區域 $E\subset\mathbb{R}^3$ 上的三重積分</strong>：選取一個足以包住 $E$ 的閉長方體 $B\supset E$，將 $f$ 以<strong>零延拓（zero extension）</strong>定義到整個 $B$ 上：
+    $$\tilde{f}(x,y,z) = \begin{cases} f(x,y,z), & (x,y,z)\in E, \\ 0, & (x,y,z)\in B\setminus E. \end{cases}$$
+    若 $\tilde{f}$ 在 $B$ 上黎曼可積，則定義 $\displaystyle\iiint_E f(x,y,z)\,dV := \iiint_B \tilde{f}(x,y,z)\,dV$（此值與所選外包長方體 $B$ 無關）。特別地，取常數函數 $f\equiv 1$ 時，$\displaystyle V(E) = \iiint_E 1\,dV$ 即為空間立體 $E$ 的<strong>體積</strong>。</li>
+  </ol>
+</div>
+
+<p>當 $E$ 的邊界曲面由有限片光滑（或連續函數圖形）曲面拼成時，其邊界在三維空間中的體積為零；因此凡是在閉有界立體 $E$ 上連續（或僅在體積為零的邊界與少數曲面上有界不連續）的函數，在 $E$ 上皆黎曼可積。與一維及二維積分完全一致，三重積分滿足線性性、單調性、有界比較估計、三角不等式與區域可加性：</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 1（三重積分的基本性質；各項性質之黎曼和證明與第 4 課、第 13 課平行，本課不證）</span>
+  <p>設 $f, g$ 在有界可積空間區域 $E\subset\mathbb{R}^3$ 上皆黎曼可積，$c_1, c_2\in\mathbb{R}$ 為常數，則：</p>
+  <ol>
+    <li><strong>線性性</strong>：$\displaystyle\iiint_E \bigl(c_1 f + c_2 g\bigr)\,dV = c_1\iiint_E f\,dV + c_2\iiint_E g\,dV$。</li>
+    <li><strong>單調性</strong>：若在 $E$ 上恆有 $f(x,y,z)\le g(x,y,z)$，則 $\displaystyle\iiint_E f\,dV \le \iiint_E g\,dV$。</li>
+    <li><strong>有界比較估計</strong>：若對一切 $(x,y,z)\in E$ 皆有 $m \le f(x,y,z) \le M$，且 $E$ 的體積為 $V(E)=\iiint_E 1\,dV$，則
+    $$m\,V(E) \le \iiint_E f(x,y,z)\,dV \le M\,V(E).$$</li>
+    <li><strong>三角不等式</strong>：$|f|$ 在 $E$ 上可積，且 $\displaystyle\left|\iiint_E f\,dV\right| \le \iiint_E |f|\,dV$。</li>
+    <li><strong>區域可加性</strong>：若 $E = E_1\cup E_2$，且 $E_1$ 與 $E_2$ 僅在體積為零的邊界曲面上重疊（無公共內點），則
+    $$\iiint_E f\,dV = \iiint_{E_1} f\,dV + \iiint_{E_2} f\,dV.$$</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 1（長方體上可分離變數函數與對稱性簡化）</span>
+  <p>計算閉長方體 $B = [-1,1]\times[0,2]\times[0,\ln 3]$ 上的三重積分
+  $$\iiint_B \bigl(x^2 y e^z + x y^3 \sin z\bigr)\,dV.$$
+  </p>
+  <details><summary>看完整解答</summary><div>
+    <p>先依定理 1(1) 的線性性將積分拆成兩項。由於積分區域 $B = [-1,1]\times[0,2]\times[0,\ln 3]$ 是常數邊界長方體，且兩項被積函數均可完全分離為三個單變數連續函數的乘積 $g(x)h(y)k(z)$，類似第 13 課例題 3（亦為下節三維 Fubini 定理的直接推論），三重積分可直接拆成三個單變數定積分的乘積：</p>
+    $$\iiint_B x y^3 \sin z\,dV = \left(\int_{-1}^1 x\,dx\right)\left(\int_0^2 y^3\,dy\right)\left(\int_0^{\ln 3} \sin z\,dz\right).$$
+    <p>因為 $x$ 在關於原點對稱的區間 $[-1,1]$ 上為奇函數，故 $\displaystyle\int_{-1}^1 x\,dx = 0$，整個第二項直接為 $0$！無須計算後面兩個括號。</p>
+    <p>接著計算第一項：</p>
+    $$\iiint_B x^2 y e^z\,dV = \left(\int_{-1}^1 x^2\,dx\right)\left(\int_0^2 y\,dy\right)\left(\int_0^{\ln 3} e^z\,dz\right).$$
+    <p>逐一求值：</p>
+    <ul>
+      <li>$\displaystyle\int_{-1}^1 x^2\,dx = 2\int_0^1 x^2\,dx = 2\cdot\frac{1}{3} = \frac{2}{3}$；</li>
+      <li>$\displaystyle\int_0^2 y\,dy = \left[\frac{y^2}{2}\right]_0^2 = 2$；</li>
+      <li>$\displaystyle\int_0^{\ln 3} e^z\,dz = \Bigl[e^z\Bigr]_0^{\ln 3} = 3 - 1 = 2$。</li>
+    </ul>
+    <p>三數相乘即得原三重積分之值：</p>
+    $$\iiint_B \bigl(x^2 y e^z + x y^3 \sin z\bigr)\,dV = \frac{2}{3}\cdot 2\cdot 2 + 0 = \frac{8}{3}.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 2（利用有界比較估計三重積分上下界）</span>
+  <p>不實際求初等反導函數，利用定理 1(3) 估計單位立方體 $B = [0,1]^3$ 上三重積分
+  $$I = \iiint_B \frac{1}{1 + x^2 + y^2 + z^2}\,dV$$
+  的上下界，並說明為何上下界均為嚴格不等式。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>在閉立方體 $B = [0,1]\times[0,1]\times[0,1]$ 上，$0\le x\le 1$、$0\le y\le 1$、$0\le z\le 1$，因此三個平方和滿足</p>
+    $$0 \le x^2 + y^2 + z^2 \le 1^2 + 1^2 + 1^2 = 3 \implies 1 \le 1 + x^2 + y^2 + z^2 \le 4.$$
+    <p>取倒數（不等號反向）得被積函數 $f(x,y,z) = \dfrac{1}{1+x^2+y^2+z^2}$ 在 $B$ 上的全域極值界：</p>
+    $$\frac{1}{4} \le \frac{1}{1 + x^2 + y^2 + z^2} \le 1.$$
+    <p>單位立方體的體積為 $V(B) = 1\times 1\times 1 = 1$。由定理 1(3) 立得</p>
+    $$\frac{1}{4} \le \iiint_B \frac{1}{1 + x^2 + y^2 + z^2}\,dV \le 1.$$
+    <p>再檢驗嚴格性：函數 $f(x,y,z)$ 在 $B$ 上連續且非常數（僅在 $(0,0,0)$ 取最大值 $1$、僅在 $(1,1,1)$ 取最小值 $\frac{1}{4}$），在立方體內部恆有 $\frac{1}{4}\lt f(x,y,z)\lt 1$，因此上、下界皆為嚴格不等式：</p>
+    $$\frac{1}{4} \lt I \lt 1.$$
+    <p>（以高精度數值積分檢核得 $I \approx 0.53586$，確實嚴格落於 $(\frac{1}{4}, 1)$ 區間內。）</p>
+  </div></details>
+</div>
+
+<h3>1.2 三維 Fubini 定理與三平面投影策略（6 種積分次序）</h3>
+<p>要把三重積分轉成實際可算的三次單變數積分，我們需要三維版本的 Fubini 定理。在長方體上，三個變數的排列方式共有 $3! = 6$ 種，只要函數連續，這 6 種累次積分都會給出完全相同的答案！</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 2（三維 Fubini 定理，長方體版本）</span>
+  <p><strong>版本 A（連續函數版，簡證如下）</strong>：若 $f(x,y,z)$ 在閉長方體 $B=[a,b]\times[c,d]\times[r,s]$ 上連續，則 $f$ 在 $B$ 上黎曼可積，且所有 $3!=6$ 種累次積分皆存在並等於三重積分，例如：</p>
+  $$\iiint_B f(x,y,z)\,dV = \int_a^b \int_c^d \int_r^s f(x,y,z)\,dz\,dy\,dx = \int_r^s \int_a^b \int_c^d f(x,y,z)\,dy\,dx\,dz = \cdots$$
+  <p><strong>版本 B（一般黎曼可積版，本課不證）</strong>：若 $f$ 在閉長方體 $B$ 上黎曼可積，且對應之內層單變數與二重積分皆存在，則三重積分等於該累次積分。<em>（一般黎曼可積版本需對達布上下和逐維分析，本課不證。）</em></p>
+  <details><summary>看版本 A 證明思路與關鍵步驟</summary><div>
+    <p><strong>證明</strong>：由於閉長方體 $B$ 為 $\mathbb{R}^3$ 中的緊緻集（<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課</a>定理 1），連續函數 $f$ 在 $B$ 上<strong>均勻連續</strong>：對任意 $\varepsilon\gt 0$，存在 $\delta\gt 0$ 使得當兩點歐氏距離小於 $\delta$ 時，函數值差小於 $\varepsilon_0 := \dfrac{\varepsilon}{2(b-a)(d-c)(s-r)+1}$。</p>
+    <p><strong>第一步</strong>：對每一對固定 $(x,y)\in[a,b]\times[c,d]$，定義切片積分 $G(x,y) = \displaystyle\int_r^s f(x,y,z)\,dz$。與第 13 課定理 2 第一步完全平行，由 $f$ 的均勻連續性與一維積分三角不等式，當 $\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}\lt\delta'$ 時有 $|G(x_1,y_1)-G(x_2,y_2)|\le (s-r)\varepsilon'$，故 $G(x,y)$ 在閉矩形 $R=[a,b]\times[c,d]$ 上連續。套用第 13 課定理 2（二維 Fubini 定理）於 $G(x,y)$，知累次積分</p>
+    $$I := \iint_R G(x,y)\,dA = \int_a^b\left(\int_c^d\left(\int_r^s f(x,y,z)\,dz\right)dy\right)dx$$
+    <p>確實存在，且與先對 $x$ 再對 $y$ 之結果相同。</p>
+    <p><strong>第二步</strong>：任取長方體分割 $P=P_x\times P_y\times P_z$ 滿足 $\|P\|\lt\delta$ 及任意取樣點 $(x_{ijk}^*,y_{ijk}^*,z_{ijk}^*)\in B_{ijk}$。利用三維區間可加性將 $I$ 拆成 $lmn$ 塊子長方體上的累次積分，再把常數 $f(x_{ijk}^*,y_{ijk}^*,z_{ijk}^*)\,\Delta V_{ijk}$ 改寫成同子長方體上的累次積分，兩式相減並套用三角不等式：</p>
+    $$\left|\sum_{i,j,k} f(x_{ijk}^*,y_{ijk}^*,z_{ijk}^*)\,\Delta V_{ijk} - I\right| \le \sum_{i,j,k}\int_{x_{i-1}}^{x_i}\int_{y_{j-1}}^{y_j}\int_{z_{k-1}}^{z_k} \bigl|f(x_{ijk}^*,y_{ijk}^*,z_{ijk}^*)-f(x,y,z)\bigr|\,dz\,dy\,dx.$$
+    <p>在每個子長方體 $B_{ijk}$ 內，任意點 $(x,y,z)$ 與取樣點的距離不超過主對角線長 $\le \|P\|\lt\delta$，故被積差值小於 $\varepsilon_0$。積分後總誤差不超過 $\varepsilon_0(b-a)(d-c)(s-r)\lt\varepsilon$。這就同時證明了 $f$ 在 $B$ 上黎曼可積且 $\iiint_B f\,dV = I$。將變數 $x,y,z$ 的角色任意排列，即證所有 6 種累次積分均相等。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<p>實務上，空間立體 $E$ 多半不是長方體，而是由平面、柱面、拋物面或球面所圍成的曲邊立體。這時候最系統化的作法是<strong>「先一維穿射，再二維投影」</strong>：選定一根坐標軸方向，從 $E$ 的「下底面」穿入、「上頂面」穿出（這是內層的一維積分），再把整個立體 $E$ 正交投影到垂直於該軸的坐標平面上，得到一個二維平面區域 $D$（這是外層的二重積分，直接交給第 13 課的 Type I / Type II 方法處理）。</p>
+
+<div class="box def">
+  <span class="label">📘 定義 2（三類標準空間區域與三平面投影策略）</span>
+  <p>設 $f(x,y,z)$ 在閉有界空間區域 $E\subset\mathbb{R}^3$ 上連續，依投影坐標平面可分為三類基本型態（以下各型中，投影區域都是閉有界可積平面區域，邊界函數 $u_1,u_2$ 在其上連續且 $u_1\le u_2$）：</p>
+  <ol>
+    <li><strong>$xy$-單純型（Type 1，投影至 $xy$ 平面 $D_{xy}$）</strong>：
+    $$E = \bigl\{(x,y,z) \mid (x,y)\in D_{xy},\ u_1(x,y)\le z\le u_2(x,y)\bigr\},$$
+    則 $\displaystyle\iiint_E f(x,y,z)\,dV = \iint_{D_{xy}} \left(\int_{u_1(x,y)}^{u_2(x,y)} f(x,y,z)\,dz\right)dA$（再展開 $D_{xy}$ 得 $dz\,dy\,dx$ 或 $dz\,dx\,dy$ 兩種次序）。</li>
+    <li><strong>$yz$-單純型（Type 2，投影至 $yz$ 平面 $D_{yz}$）</strong>：
+    $$E = \bigl\{(x,y,z) \mid (y,z)\in D_{yz},\ u_1(y,z)\le x\le u_2(y,z)\bigr\},$$
+    則 $\displaystyle\iiint_E f(x,y,z)\,dV = \iint_{D_{yz}} \left(\int_{u_1(y,z)}^{u_2(y,z)} f(x,y,z)\,dx\right)dA$（展開得 $dx\,dz\,dy$ 或 $dx\,dy\,dz$）。</li>
+    <li><strong>$xz$-單純型（Type 3，投影至 $xz$ 平面 $D_{xz}$）</strong>：
+    $$E = \bigl\{(x,y,z) \mid (x,z)\in D_{xz},\ u_1(x,z)\le y\le u_2(x,z)\bigr\},$$
+    則 $\displaystyle\iiint_E f(x,y,z)\,dV = \iint_{D_{xz}} \left(\int_{u_1(x,z)}^{u_2(x,z)} f(x,y,z)\,dy\right)dA$（展開得 $dy\,dz\,dx$ 或 $dy\,dx\,dz$）。</li>
+  </ol>
+</div>
+
+<figure>
+<svg viewBox="0 0 580 280" width="580" height="280" style="max-width:580px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="四面體三重積分與三坐標平面投影示意圖">
+  <defs>
+    <marker id="arr14-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+    </marker>
+    <marker id="arr14-1r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <text x="144" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">立體區域 E：2x + y + z ≤ 2（第一卦限）</text>
+  <!-- 3D Axes -->
+  <line x1="138.0" y1="198.0" x2="62.0" y2="236.0" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#arr14-1)"/>
+  <line x1="138.0" y1="198.0" x2="264.7" y2="222.8" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#arr14-1)"/>
+  <line x1="138.0" y1="198.0" x2="138.0" y2="46.1" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#arr14-1)"/>
+  <text x="52.0" y="246.0" font-size="12" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="269.7" y="226.8" font-size="12" fill="#5f6b7a" font-style="italic">y</text>
+  <text x="126.0" y="50.1" font-size="12" fill="#5f6b7a" font-style="italic">z</text>
+  <!-- Base projection D_xy -->
+  <polygon points="138.0,198.0 91.9,221.0 237.4,217.4" fill="#bfdbfe" fill-opacity="0.65" stroke="#1d4ed8" stroke-width="1.4"/>
+  <!-- Back faces -->
+  <polygon points="138.0,198.0 237.4,217.4 138.0,74.0" fill="#dbeafe" fill-opacity="0.35" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/>
+  <polygon points="138.0,198.0 91.9,221.0 138.0,74.0" fill="#dbeafe" fill-opacity="0.28" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/>
+  <!-- Slanted front face -->
+  <polygon points="91.9,221.0 237.4,217.4 138.0,74.0" fill="#3b82f6" fill-opacity="0.22" stroke="#1e3a8a" stroke-width="2"/>
+  <!-- Vertical piercing ray -->
+  <line x1="149.2" y1="211.4" x2="149.2" y2="164.9" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr14-1r)"/>
+  <line x1="149.2" y1="164.9" x2="149.2" y2="127.7" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <circle cx="149.2" cy="211.4" r="3.4" fill="#1d4ed8"/>
+  <circle cx="149.2" cy="164.9" r="3.6" fill="#dc2626"/>
+  <!-- Vertices -->
+  <circle cx="91.9" cy="221.0" r="3" fill="#1e3a8a"/>
+  <circle cx="237.4" cy="217.4" r="3" fill="#1e3a8a"/>
+  <circle cx="138.0" cy="74.0" r="3" fill="#1e3a8a"/>
+  <text x="79.9" y="235.0" font-size="11" fill="#1f2933">(1,0,0)</text>
+  <text x="229.4" y="233.4" font-size="11" fill="#1f2933">(0,2,0)</text>
+  <text x="146.0" y="78.0" font-size="11" fill="#1f2933">(0,0,2)</text>
+  <text x="159.2" y="154.9" font-size="11" font-weight="700" fill="#dc2626" paint-order="stroke" stroke="#fff" stroke-width="3">穿出 z = 2−2x−y</text>
+  <text x="157.2" y="225.4" font-size="11" font-weight="700" fill="#1d4ed8" paint-order="stroke" stroke="#fff" stroke-width="3">穿入 z = 0</text>
+  <text x="144" y="268" text-anchor="middle" font-size="11.5" fill="#475569">先沿 z 軸穿射（內層），再對底面 Dₓᵧ 積分</text>
+
+  <line x1="292" y1="22" x2="292" y2="268" stroke="#e4e1d8" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="436" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">三個坐標平面的 2D 投影區域</text>
+
+  <!-- Sub-panel 1: D_xy -->
+  <text x="362" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">xy 投影 D<tspan dy="0.25em" font-size="75%">xy</tspan></text>
+  <line x1="316" y1="132" x2="408" y2="132" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#arr14-1)"/>
+  <line x1="325" y1="140" x2="325" y2="52" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#arr14-1)"/>
+  <polygon points="325.0,132.0 381.9,132.0 325.0,70.3" fill="#bfdbfe" fill-opacity="0.7" stroke="#1d4ed8" stroke-width="1.6"/>
+  <line x1="350.6" y1="132.0" x2="350.6" y2="98.1" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr14-1r)"/>
+  <text x="412" y="136" font-size="11" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="310" y="58" font-size="11" fill="#5f6b7a" font-style="italic">y</text>
+  <text x="381.9" y="145" text-anchor="middle" font-size="10.5" fill="#1f2933">1</text>
+  <text x="319" y="74.3" text-anchor="end" font-size="10.5" fill="#1f2933">2</text>
+  <text x="372" y="88" font-size="10" fill="#1e3a8a">2x+y=2</text>
+
+  <!-- Sub-panel 2: D_yz -->
+  <text x="494" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">yz 投影 D<tspan dy="0.25em" font-size="75%">yz</tspan></text>
+  <line x1="446" y1="132" x2="538" y2="132" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#arr14-1)"/>
+  <line x1="455" y1="140" x2="455" y2="52" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#arr14-1)"/>
+  <polygon points="455.0,132.0 516.7,132.0 455.0,70.3" fill="#99f6e4" fill-opacity="0.7" stroke="#0f766e" stroke-width="1.6"/>
+  <line x1="479.7" y1="132.0" x2="479.7" y2="95.0" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr14-1r)"/>
+  <text x="542" y="136" font-size="11" fill="#5f6b7a" font-style="italic">y</text>
+  <text x="439" y="58" font-size="11" fill="#5f6b7a" font-style="italic">z</text>
+  <text x="516.7" y="145" text-anchor="middle" font-size="10.5" fill="#1f2933">2</text>
+  <text x="449" y="74.3" text-anchor="end" font-size="10.5" fill="#1f2933">2</text>
+  <text x="502" y="88" font-size="10" fill="#0f766e">y+z=2</text>
+
+  <!-- Sub-panel 3: D_xz -->
+  <text x="430" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9a3412">xz 投影 D<tspan dy="0.25em" font-size="75%">xz</tspan></text>
+  <line x1="380" y1="244" x2="474" y2="244" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#arr14-1)"/>
+  <line x1="390" y1="252" x2="390" y2="170" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#arr14-1)"/>
+  <polygon points="390.0,244.0 446.9,244.0 390.0,185.7" fill="#fed7aa" fill-opacity="0.75" stroke="#c2410c" stroke-width="1.6"/>
+  <line x1="415.6" y1="244.0" x2="415.6" y2="211.9" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr14-1r)"/>
+  <text x="478" y="248" font-size="11" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="385" y="167" font-size="11" fill="#5f6b7a" font-style="italic">z</text>
+  <text x="446.9" y="257" text-anchor="middle" font-size="10.5" fill="#1f2933">1</text>
+  <text x="384" y="189.7" text-anchor="end" font-size="10.5" fill="#1f2933">2</text>
+  <text x="438" y="206" font-size="10" fill="#9a3412">2x+z=2</text>
+  <text x="436" y="272" text-anchor="middle" font-size="11" fill="#475569">每個投影各有 2 種 2D 掃描次序，共 3×2 = 6 種</text>
+</svg>
+  <figcaption>圖 1：左圖展示第一卦限四面體 $E: 2x+y+z\le 2$ 與沿 $+z$ 方向由底面 $z=0$ 穿入、斜面 $z=2-2x-y$ 穿出的內層積分線段；右圖列出 $E$ 分別向 $xy$、$yz$、$xz$ 三個坐標平面投影所得的二維三角形區域，每個投影各有 2 種掃描方向，合計構成 $3\times 2 = 6$ 種等價累次積分次序。</figcaption>
+</figure>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 3（四面體上的三重積分：標準 $xy$-投影法）</span>
+  <p>計算三重積分 $\displaystyle\iiint_E (x + 2y)\,dV$，其中 $E$ 為由三個坐標平面 $x=0$、$y=0$、$z=0$ 與斜面 $x+y+z=1$ 所圍成的四面體。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>第一步：決定內層 $z$ 範圍與底面投影 $D_{xy}$。</strong></p>
+    <p>對固定 $(x,y)$，四面體由 $z=0$ 穿入、由斜面 $z = 1-x-y$ 穿出，故 $0\le z\le 1-x-y$。令 $z=0$ 得立體在 $xy$ 平面上的投影為三角形 $D_{xy} = \{(x,y)\mid x\ge 0,\ y\ge 0,\ x+y\le 1\}$，即 $0\le x\le 1$、$0\le y\le 1-x$。</p>
+    <p><strong>第二步：依 $dz\,dy\,dx$ 逐層計算累次積分。</strong></p>
+    $$\begin{aligned}
+    \iiint_E (x+2y)\,dV &= \int_0^1 \int_0^{1-x} \int_0^{1-x-y} (x+2y)\,dz\,dy\,dx \\
+    &= \int_0^1 \int_0^{1-x} (x+2y)(1-x-y)\,dy\,dx.
+    \end{aligned}$$
+    <p>先將被積式對 $y$ 整理（令 $t = 1-x$ 可讓運算更清爽）：</p>
+    $$(x+2y)(t-y) = xt + (2t-x)y - 2y^2.$$
+    <p>對 $y$ 從 $0$ 積到 $t = 1-x$：</p>
+    $$\begin{aligned}
+    \int_0^t \bigl(xt + (2t-x)y - 2y^2\bigr)\,dy &= \left[xty + \frac{2t-x}{2}y^2 - \frac{2}{3}y^3\right]_0^t \\
+    &= xt^2 + t^3 - \frac{1}{2}xt^2 - \frac{2}{3}t^3 = \frac{1}{2}xt^2 + \frac{1}{3}t^3.
+    \end{aligned}$$
+    <p>代回 $t = 1-x$ 並對 $x\in[0,1]$ 積分（第一項可用 $x = 1-t$ 改寫成 $\frac{1}{2}(t^2-t^3)$，免去展開多項式）：</p>
+    $$\int_0^1 \left(\frac{1}{2}(1-t)t^2 + \frac{1}{3}t^3\right)dt = \int_0^1 \left(\frac{1}{2}t^2 - \frac{1}{6}t^3\right)dt = \left[\frac{t^3}{6} - \frac{t^4}{24}\right]_0^1 = \frac{1}{6} - \frac{1}{24} = \frac{1}{8}.$$
+    <p>（對稱性快速驗算：在標準四面體 $x,y,z\ge 0, x+y+z\le 1$ 上，$x,y,z$ 完全對稱，故 $\iiint_E x\,dV = \iiint_E y\,dV = \iiint_E z\,dV$。實際算出 $\iiint_E x\,dV = \frac{1}{24}$，故 $\iiint_E (x+2y)\,dV = 3\cdot\frac{1}{24} = \frac{1}{8}$，完全吻合！）</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 4（六種積分次序全展開：圖 1 四面體的 6 種等價寫法）</span>
+  <p>設 $E$ 為第一卦限中由平面 $2x + y + z = 2$ 與三個坐標平面所圍成的四面體（如圖 1 所示），$f(x,y,z)$ 在 $E$ 上連續。</p>
+  <ol>
+    <li>寫出 $\displaystyle\iiint_E f(x,y,z)\,dV$ 的全部 <strong>6 種</strong>累次積分表達式。</li>
+    <li>取 $f(x,y,z)\equiv 1$，分別用 $dz\,dy\,dx$ 與 $dx\,dy\,dz$ 兩種不同次序計算四面體體積，驗證兩者一致並與幾何體積公式對照。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1) 依三個投影平面分類寫出全部 6 種次序：</strong></p>
+    <ul>
+      <li><strong>投影至 $xy$ 平面</strong>：由 $2x+y+z\le 2$ 得 $0\le z\le 2-2x-y$；令 $z=0$ 得投影三角形 $D_{xy}: 2x+y\le 2,\ x\ge 0,\ y\ge 0$。
+        $$\text{(i) } \int_0^1 \int_0^{2-2x} \int_0^{2-2x-y} f\,dz\,dy\,dx, \qquad \text{(ii) } \int_0^2 \int_0^{1-y/2} \int_0^{2-2x-y} f\,dz\,dx\,dy.$$</li>
+      <li><strong>投影至 $xz$ 平面</strong>：解出 $0\le y\le 2-2x-z$；令 $y=0$ 得投影三角形 $D_{xz}: 2x+z\le 2,\ x\ge 0,\ z\ge 0$。
+        $$\text{(iii) } \int_0^1 \int_0^{2-2x} \int_0^{2-2x-z} f\,dy\,dz\,dx, \qquad \text{(iv) } \int_0^2 \int_0^{1-z/2} \int_0^{2-2x-z} f\,dy\,dx\,dz.$$</li>
+      <li><strong>投影至 $yz$ 平面</strong>：解出 $0\le x\le 1 - \frac{y}{2} - \frac{z}{2}$；令 $x=0$ 得投影三角形 $D_{yz}: y+z\le 2,\ y\ge 0,\ z\ge 0$。
+        $$\text{(v) } \int_0^2 \int_0^{2-y} \int_0^{1-y/2-z/2} f\,dx\,dz\,dy, \qquad \text{(vi) } \int_0^2 \int_0^{2-z} \int_0^{1-y/2-z/2} f\,dx\,dy\,dz.$$</li>
+    </ul>
+    <p><strong>(2) 兩次序計算體積驗算：</strong></p>
+    <p>以次序 (i) $dz\,dy\,dx$ 計算：</p>
+    $$\begin{aligned}
+    V &= \int_0^1 \int_0^{2-2x} (2-2x-y)\,dy\,dx = \int_0^1 \left[(2-2x)y - \frac{y^2}{2}\right]_0^{2-2x}\,dx \\
+    &= \int_0^1 \frac{1}{2}(2-2x)^2\,dx = 2\int_0^1 (1-x)^2\,dx = 2\left[-\frac{(1-x)^3}{3}\right]_0^1 = \frac{2}{3}.
+    \end{aligned}$$
+    <p>以次序 (vi) $dx\,dy\,dz$ 計算：</p>
+    $$\begin{aligned}
+    V &= \int_0^2 \int_0^{2-z} \left(1 - \frac{y}{2} - \frac{z}{2}\right)dy\,dz = \frac{1}{2}\int_0^2 \int_0^{2-z} \bigl((2-z) - y\bigr)\,dy\,dz \\
+    &= \frac{1}{2}\int_0^2 \frac{(2-z)^2}{2}\,dz = \frac{1}{4}\left[-\frac{(2-z)^3}{3}\right]_0^2 = \frac{1}{4}\cdot\frac{8}{3} = \frac{2}{3}.
+    \end{aligned}$$
+    <p>幾何對照：直角三稜錐三條互相垂直的稜長分別為 $1, 2, 2$，體積為 $\dfrac{1}{6}\times 1\times 2\times 2 = \dfrac{2}{3}$，完全吻合！</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 5（選擇最佳投影平面：$xz$-投影破解拋物柱面與平面所圍立體）</span>
+  <p>計算三重積分 $\displaystyle\iiint_E y\,dV$，其中空間立體 $E$ 由拋物柱面 $z = 1 - x^2$ 與三個平面 $z = 0$、$y = 0$、$y + z = 2$ 所圍成。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>策略選擇</strong>：觀察四個邊界面——拋物柱面 $z = 1-x^2$ 與 $z=0$ 完全不含變數 $y$，代表它們沿 $y$ 軸方向無限延伸，在 $xz$ 平面上形成一個極簡單的拋物弓形 $D_{xz} = \{(x,z)\mid -1\le x\le 1,\ 0\le z\le 1-x^2\}$！而另外兩個平面 $y=0$ 與 $y = 2-z$ 恰好給出 $y$ 的明確上下界（因 $z\le 1\implies 2-z\ge 1\gt 0$，沒有交錯拆區問題）。因此選擇<strong>投影至 $xz$ 平面（$dy\,dz\,dx$）</strong>完全不需拆區；若盲目投影至 $xy$ 平面，則會被迫處理根號與分段邊界。</p>
+    <p>依 $dy\,dz\,dx$ 列式並逐層積分：</p>
+    $$\begin{aligned}
+    \iiint_E y\,dV &= \int_{-1}^1 \int_0^{1-x^2} \int_0^{2-z} y\,dy\,dz\,dx \\
+    &= \int_{-1}^1 \int_0^{1-x^2} \frac{1}{2}(2-z)^2\,dz\,dx.
+    \end{aligned}$$
+    <p>先對 $z$ 積分（注意被積式為偶函數 $x\mapsto -x$，外層可改為 $2\int_0^1$）：</p>
+    $$\int_0^{1-x^2} \frac{1}{2}(2-z)^2\,dz = \left[-\frac{1}{6}(2-z)^3\right]_{z=0}^{z=1-x^2} = \frac{1}{6}\Bigl(8 - (1+x^2)^3\Bigr).$$
+    <p>展開 $(1+x^2)^3 = 1 + 3x^2 + 3x^4 + x^6$，故 $8 - (1+x^2)^3 = 7 - 3x^2 - 3x^4 - x^6$。對 $x\in[-1,1]$ 積分：</p>
+    $$\begin{aligned}
+    \iiint_E y\,dV &= \frac{2}{6}\int_0^1 \bigl(7 - 3x^2 - 3x^4 - x^6\bigr)\,dx \\
+    &= \frac{1}{3}\left[7x - x^3 - \frac{3}{5}x^5 - \frac{1}{7}x^7\right]_0^1 \\
+    &= \frac{1}{3}\left(6 - \frac{3}{5} - \frac{1}{7}\right) = \frac{1}{3}\cdot\frac{210 - 21 - 5}{35} = \frac{184}{105}.
+    \end{aligned}$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 6（三維積分次序交換：化解不可初等積分的被積函數）</span>
+  <p>計算三重累次積分
+  $$\int_0^1 \int_x^1 \int_0^y e^{y^3}\,dz\,dy\,dx.$$
+  </p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>第一步：觀察卡關原因並還原三維區域不等式。</strong></p>
+    <p>內層對 $z$ 積分非常容易：$\displaystyle\int_0^y e^{y^3}\,dz = y e^{y^3}$，但接著對 $y$ 積分 $\displaystyle\int_x^1 y e^{y^3}\,dy$ 缺少一個因子 $y$（需要 $y^2 e^{y^3}$ 才能湊出 $\frac{1}{3}d(y^3)$），故無法直接以初等函數寫出反導函數！</p>
+    <p>還原原積分的三維區域 $E$：</p>
+    $$0\le x\le 1,\qquad x\le y\le 1,\qquad 0\le z\le y.$$
+    <p>注意 $z$ 的上下限 $0\le z\le y$ 完全不依賴 $x$，因此只要將外兩層的 $x$ 與 $y$ 交換次序，把 $x$ 移到內層即可多生出一個 $y$ 因子！由 $0\le x\le y\le 1$ 可立即改寫為</p>
+    $$0\le y\le 1,\qquad 0\le x\le y,\qquad 0\le z\le y.$$
+    <p><strong>第二步：交換為 $dz\,dx\,dy$ 並求值。</strong></p>
+    <p>因被積函數 $e^{y^3}$ 在閉有界區域 $E$ 上連續，滿足 Fubini 條件，可安全交換積分次序：</p>
+    $$\begin{aligned}
+    \int_0^1 \int_x^1 \int_0^y e^{y^3}\,dz\,dy\,dx &= \int_0^1 \int_0^y \int_0^y e^{y^3}\,dz\,dx\,dy \\
+    &= \int_0^1 \left(\int_0^y y e^{y^3}\,dx\right)dy = \int_0^1 y^2 e^{y^3}\,dy \\
+    &= \left[\frac{1}{3}e^{y^3}\right]_0^1 = \frac{e - 1}{3}.
+    \end{aligned}$$
+  </div></details>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、柱坐標系與柱坐標三重積分</h2>
+
+<h3>2.1 柱坐標系 $(r,\theta,z)$ 與體積微元 $dV = r\,dz\,dr\,d\theta$</h3>
+<p>當空間立體對 $z$ 軸具有圓形或旋轉對稱性（例如圓柱面 $x^2+y^2=a^2$、旋轉拋物面 $z=x^2+y^2$、圓錐面 $z=\sqrt{x^2+y^2}$），或者被積函數明顯含有 $x^2+y^2$ 時，在直角坐標下會充斥大量根號 $\sqrt{a^2-x^2}$。此時只要在 $xy$ 平面上改用第 13 課的極坐標 $(r,\theta)$，並保留垂直高度 $z$，就得到最自然的<strong>柱坐標系</strong>。</p>
+
+<div class="box def">
+  <span class="label">📘 定義 3（柱坐標系 Cylindrical Coordinates）</span>
+  <p>空間中任一點 $P(x,y,z)$ 的<strong>柱坐標</strong>記為 $(r,\theta,z)$，其中 $(r,\theta)$ 為 $P$ 在 $xy$ 平面上正交投影點 $Q(x,y,0)$ 的極坐標（通常取 $r\ge 0$、$\theta\in[0,2\pi]$ 或 $[-\pi,\pi]$），$z\in\mathbb{R}$ 維持不變。坐標轉換關係為：</p>
+  $$x = r\cos\theta,\qquad y = r\sin\theta,\qquad z = z,$$
+  <p>反轉換滿足 $r^2 = x^2 + y^2$、$\tan\theta = \dfrac{y}{x}$（依 $(x,y)$ 所在象限判讀 $\theta$）。三族基本坐標曲面分別為：</p>
+  <ul>
+    <li>$r = c\ (c\gt 0)$：以 $z$ 軸為中心軸、半徑為 $c$ 的<strong>直圓柱面</strong>；</li>
+    <li>$\theta = c$：由 $z$ 軸出發的<strong>鉛直半平面</strong>；</li>
+    <li>$z = c$：垂直於 $z$ 軸的<strong>水平平面</strong>。</li>
+  </ul>
+</div>
+
+<p>那麼柱坐標下的微元體積 $\Delta V$ 是多少？考慮柱坐標長方塊 $[r, r+\Delta r]\times[\theta, \theta+\Delta\theta]\times[z, z+\Delta z]$（如圖 2 右側所示）：它在 $xy$ 平面上的底面正是一個圓環扇形，由第 13 課定理 4 的扇形面積差知其底面積為 $\Delta A = \bar{r}\,\Delta r\,\Delta\theta$（其中 $\bar{r}=r+\frac{1}{2}\Delta r$），再乘上均勻高度 $\Delta z$，精確體積即為 $\Delta V = \bar{r}\,\Delta z\,\Delta r\,\Delta\theta$。當網格趨近於零時，便得柱坐標體積微元：</p>
+$$dV = r\,dz\,dr\,d\theta.$$
+
+<figure>
+<svg viewBox="0 0 580 280" width="580" height="280" style="max-width:580px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="柱坐標系與柱坐標體積微元示意圖">
+  <defs>
+    <marker id="arr14-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <text x="142" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">柱坐標系 (r, θ, z)</text>
+  <line x1="128.0" y1="198.0" x2="43.7" y2="245.1" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#arr14-2)"/>
+  <line x1="128.0" y1="198.0" x2="253.5" y2="225.3" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#arr14-2)"/>
+  <line x1="128.0" y1="198.0" x2="128.0" y2="53.0" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#arr14-2)"/>
+  <text x="33.7" y="255.1" font-size="12" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="258.5" y="229.3" font-size="12" fill="#5f6b7a" font-style="italic">y</text>
+  <text x="116.0" y="57.0" font-size="12" fill="#5f6b7a" font-style="italic">z</text>
+  <!-- Cylinder guide arcs -->
+  <path d="M 66.9,232.2 L 71.3,233.1 L 75.8,233.9 L 80.6,234.6 L 85.4,235.2 L 90.4,235.7 L 95.4,236.0 L 100.6,236.3 L 105.8,236.5 L 111.1,236.6 L 116.4,236.6 L 121.8,236.4 L 127.2,236.2 L 132.5,235.9 L 137.9,235.4 L 143.3,234.9 L 148.6,234.2 L 153.8,233.5 L 159.0,232.6 L 164.1,231.7 L 169.1,230.7 L 173.9,229.5 L 178.7,228.3 L 183.3,227.0 L 187.8,225.7 L 192.1,224.2 L 196.2,222.7 L 200.1,221.1 L 203.9,219.5 L 207.4,217.7 L 210.7,216.0" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <path d="M 66.9,136.5 L 71.3,137.4 L 75.8,138.2 L 80.6,138.9 L 85.4,139.5 L 90.4,140.0 L 95.4,140.3 L 100.6,140.6 L 105.8,140.8 L 111.1,140.9 L 116.4,140.9 L 121.8,140.7 L 127.2,140.5 L 132.5,140.2 L 137.9,139.7 L 143.3,139.2 L 148.6,138.5 L 153.8,137.8 L 159.0,136.9 L 164.1,136.0 L 169.1,135.0 L 173.9,133.8 L 178.7,132.6 L 183.3,131.3 L 187.8,130.0 L 192.1,128.5 L 196.2,127.0 L 200.1,125.4 L 203.9,123.8 L 207.4,122.0 L 210.7,120.3" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <!-- r, z, theta -->
+  <line x1="128.0" y1="198.0" x2="155.5" y2="233.2" stroke="#1d4ed8" stroke-width="2.2"/>
+  <line x1="155.5" y1="233.2" x2="155.5" y2="137.5" stroke="#0f766e" stroke-width="2.2"/>
+  <line x1="128.0" y1="102.3" x2="155.5" y2="137.5" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 3"/>
+  <path d="M 100.6,213.3 L 102.3,213.7 L 104.1,214.0 L 105.9,214.3 L 107.7,214.5 L 109.6,214.7 L 111.6,214.9 L 113.5,215.1 L 115.5,215.2 L 117.6,215.3 L 119.6,215.3 L 121.7,215.3 L 123.8,215.3 L 125.9,215.2 L 127.9,215.1 L 130.0,215.0 L 132.1,214.8 L 134.2,214.6 L 136.3,214.4 L 138.3,214.1 L 140.3,213.8" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+  <circle cx="155.5" cy="233.2" r="3.2" fill="#1d4ed8"/>
+  <circle cx="155.5" cy="137.5" r="4.2" fill="#dc2626"/>
+  <text x="147.8" y="229.6" font-size="12" font-weight="700" fill="#1d4ed8" font-style="italic">r</text>
+  <text x="163.5" y="189.4" font-size="12" font-weight="700" fill="#0f766e" font-style="italic">z</text>
+  <text x="117.6" y="230.3" font-size="12" font-weight="700" fill="#dc2626" font-style="italic">θ</text>
+  <text x="162.5" y="131.5" font-size="11.5" font-weight="700" fill="#1f2933">P(r, θ, z)</text>
+  <text x="142" y="268" text-anchor="middle" font-size="11.5" fill="#475569">x = r cos θ，y = r sin θ，z = z</text>
+
+  <line x1="286" y1="22" x2="286" y2="268" stroke="#e4e1d8" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="434" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">柱坐標體積微元 ΔV ≈ r Δz Δr Δθ</text>
+  <line x1="375.0" y1="220.0" x2="289.7" y2="266.5" stroke="#5f6b7a" stroke-width="1.3" marker-end="url(#arr14-2)"/>
+  <line x1="375.0" y1="220.0" x2="525.1" y2="249.4" stroke="#5f6b7a" stroke-width="1.3" marker-end="url(#arr14-2)"/>
+  <line x1="375.0" y1="220.0" x2="375.0" y2="65.0" stroke="#5f6b7a" stroke-width="1.3" marker-end="url(#arr14-2)"/>
+  <!-- Projection rays on xy plane -->
+  <line x1="375.0" y1="220.0" x2="346.2" y2="270.6" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="375.0" y1="220.0" x2="447.0" y2="259.1" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="357.1" y1="251.4" x2="357.1" y2="204.9" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 3"/>
+  <line x1="346.2" y1="270.6" x2="346.2" y2="224.1" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 3"/>
+  <line x1="447.0" y1="259.1" x2="447.0" y2="212.6" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 3"/>
+  <!-- Wedge faces -->
+  <polygon points="357.1,204.9 346.2,224.1 346.2,162.1 357.1,142.9" fill="#99f6e4" fill-opacity="0.72" stroke="#0f766e" stroke-width="1.6"/>
+  <path d="M 346.2,224.1 L 351.9,224.1 L 357.7,224.1 L 363.4,224.0 L 369.2,223.8 L 375.0,223.5 L 380.8,223.1 L 386.6,222.7 L 392.4,222.1 L 398.1,221.5 L 403.8,220.8 L 409.5,220.1 L 415.1,219.2 L 420.6,218.3 L 426.1,217.3 L 431.4,216.2 L 436.7,215.1 L 441.9,213.9 L 447.0,212.6 L 447.0,150.6 L 441.9,151.9 L 436.7,153.1 L 431.4,154.2 L 426.1,155.3 L 420.6,156.3 L 415.1,157.2 L 409.5,158.1 L 403.8,158.8 L 398.1,159.5 L 392.4,160.1 L 386.6,160.7 L 380.8,161.1 L 375.0,161.5 L 369.2,161.8 L 363.4,162.0 L 357.7,162.1 L 351.9,162.1 L 346.2,162.1 Z" fill="#5eead4" fill-opacity="0.68" stroke="#0f766e" stroke-width="1.6"/>
+  <path d="M 357.1,142.9 L 360.7,143.0 L 364.2,143.0 L 367.8,142.9 L 371.4,142.8 L 375.0,142.6 L 378.6,142.4 L 382.2,142.1 L 385.8,141.7 L 389.4,141.4 L 392.9,140.9 L 396.4,140.5 L 399.9,139.9 L 403.4,139.4 L 406.7,138.7 L 410.1,138.1 L 413.4,137.4 L 416.6,136.6 L 419.7,135.8 L 447.0,150.6 L 441.9,151.9 L 436.7,153.1 L 431.4,154.2 L 426.1,155.3 L 420.6,156.3 L 415.1,157.2 L 409.5,158.1 L 403.8,158.8 L 398.1,159.5 L 392.4,160.1 L 386.6,160.7 L 380.8,161.1 L 375.0,161.5 L 369.2,161.8 L 363.4,162.0 L 357.7,162.1 L 351.9,162.1 L 346.2,162.1 Z" fill="#ccfbf1" fill-opacity="0.90" stroke="#0f766e" stroke-width="1.8"/>
+  <!-- Dimension labels -->
+  <text x="325.7" y="144.5" font-size="11.5" font-weight="700" fill="#1e3a8a" paint-order="stroke" stroke="#fff" stroke-width="3">Δr</text>
+  <text x="408.1" y="153.5" font-size="11.5" font-weight="700" fill="#dc2626" paint-order="stroke" stroke="#fff" stroke-width="3">r Δθ</text>
+  <text x="455.0" y="185.6" font-size="11.5" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#fff" stroke-width="3">Δz</text>
+  <text x="434" y="268" text-anchor="middle" font-size="11.5" fill="#475569">底面扇環微元面積 r Δr Δθ × 高 Δz</text>
+</svg>
+  <figcaption>圖 2：左圖顯示空間點 $P(r,\theta,z)$ 的柱坐標定義（水平徑長 $r$、方位角 $\theta$ 與高度 $z$）；右圖呈現柱坐標微元塊，其三條正交邊長近似為 $\Delta r$、$r\Delta\theta$ 與 $\Delta z$，故體積微元為 $dV = r\,dz\,dr\,d\theta$。</figcaption>
+</figure>
+
+<div class="box thm">
+  <span class="label">📐 定理 3（柱坐標三重積分公式；一般 $C^1$ 變數變換嚴格證明本課不證，將於第四節以三維 Jacobian 統一驗證）</span>
+  <p>設 $f(x,y,z)$ 在空間立體 $E$ 上連續，且 $E$ 在柱坐標下可表為</p>
+  $$E = \bigl\{(r,\theta,z) \mid \alpha\le\theta\le\beta,\ h_1(\theta)\le r\le h_2(\theta),\ u_1(r\cos\theta,r\sin\theta)\le z\le u_2(r\cos\theta,r\sin\theta)\bigr\},$$
+  <p>其中 $0\le\beta-\alpha\le 2\pi$、$0\le h_1(\theta)\le h_2(\theta)$、$u_1\le u_2$，且 $h_1,h_2,u_1,u_2$ 皆連續，則</p>
+  $$\iiint_E f(x,y,z)\,dV = \int_\alpha^\beta \int_{h_1(\theta)}^{h_2(\theta)} \int_{u_1(r\cos\theta,r\sin\theta)}^{u_2(r\cos\theta,r\sin\theta)} f(r\cos\theta, r\sin\theta, z)\,r\,dz\,dr\,d\theta.$$
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 7（柱坐標基本題：旋轉拋物面與平面所圍立體）</span>
+  <p>設空間立體 $E$ 位於旋轉拋物面 $z = x^2 + y^2$ 的上方與水平平面 $z = 4$ 的下方。以柱坐標分別計算：(1) 立體 $E$ 的體積 $V$；(2) 三重積分 $\displaystyle\iiint_E z\,dV$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>第一步：將邊界曲面轉為柱坐標。</strong></p>
+    <p>旋轉拋物面為 $z = r^2$，頂蓋平面為 $z = 4$。聯立兩者得交線圓 $r^2 = 4 \implies r = 2$，因此 $E$ 在 $xy$ 平面上的投影為完整圓盤 $0\le r\le 2$、$0\le\theta\le 2\pi$，而對每一點 $(r,\theta)$，高度範圍為 $r^2\le z\le 4$。</p>
+    <p><strong>(1) 計算體積 $V$：</strong></p>
+    $$\begin{aligned}
+    V &= \int_0^{2\pi}\int_0^2\int_{r^2}^4 r\,dz\,dr\,d\theta = 2\pi\int_0^2 r(4 - r^2)\,dr \\
+    &= 2\pi\left[2r^2 - \frac{r^4}{4}\right]_0^2 = 2\pi(8 - 4) = 8\pi.
+    \end{aligned}$$
+    <p><strong>(2) 計算 $\displaystyle\iiint_E z\,dV$：</strong></p>
+    $$\begin{aligned}
+    \iiint_E z\,dV &= \int_0^{2\pi}\int_0^2\int_{r^2}^4 z\cdot r\,dz\,dr\,d\theta = 2\pi\int_0^2 r\left[\frac{z^2}{2}\right]_{r^2}^4\,dr \\
+    &= \pi\int_0^2 r(16 - r^4)\,dr = \pi\left[8r^2 - \frac{r^6}{6}\right]_0^2 \\
+    &= \pi\left(32 - \frac{64}{6}\right) = \pi\left(32 - \frac{32}{3}\right) = \frac{64\pi}{3}.
+    \end{aligned}$$
+    <p>（順帶一提，由第五節的質心公式立知此均勻拋物碗的質心高度為 $\bar{z} = \frac{64\pi/3}{8\pi} = \frac{8}{3}$，恰好是總高 $4$ 的 $\frac{2}{3}$！）</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 8（柱坐標綜合題：偏心圓柱截圓錐）</span>
+  <p>計算三重積分 $\displaystyle\iiint_E \sqrt{x^2+y^2}\,dV$，其中 $E$ 位於偏心圓柱 $x^2 + y^2 = 2x$ 內部、$xy$ 平面 $z = 0$ 上方，以及圓錐面 $z = \sqrt{x^2+y^2}$ 下方。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>第一步：化簡偏心圓柱投影與上下界。</strong></p>
+    <p>將圓柱方程式配方得 $(x-1)^2 + y^2 = 1$，在極坐標下化為 $r^2 = 2r\cos\theta \implies r = 2\cos\theta$。此圓完整落於右半平面 $x\ge 0$，故方位角範圍為 $-\dfrac{\pi}{2}\le\theta\le\dfrac{\pi}{2}$（切勿誤寫為 $[0,2\pi]$！），徑長為 $0\le r\le 2\cos\theta$。高度由 $z=0$ 至圓錐面 $z = r$，被積函數為 $\sqrt{x^2+y^2} = r$。</p>
+    <p><strong>第二步：代入柱坐標公式（別忘乘 $r$）。</strong></p>
+    $$\begin{aligned}
+    \iiint_E \sqrt{x^2+y^2}\,dV &= \int_{-\pi/2}^{\pi/2}\int_0^{2\cos\theta}\int_0^r r\cdot r\,dz\,dr\,d\theta \\
+    &= \int_{-\pi/2}^{\pi/2}\int_0^{2\cos\theta} r^3\,dr\,d\theta = \int_{-\pi/2}^{\pi/2} \left[\frac{r^4}{4}\right]_0^{2\cos\theta}\,d\theta \\
+    &= 4\int_{-\pi/2}^{\pi/2} \cos^4\theta\,d\theta = 8\int_0^{\pi/2} \cos^4\theta\,d\theta.
+    \end{aligned}$$
+    <p>連續使用半角公式 $\cos^2\theta = \dfrac{1+\cos 2\theta}{2}$ 降次：</p>
+    $$\cos^4\theta = \frac{1 + 2\cos 2\theta + \cos^2 2\theta}{4} = \frac{1}{4} + \frac{1}{2}\cos 2\theta + \frac{1+\cos 4\theta}{8} = \frac{3}{8} + \frac{1}{2}\cos 2\theta + \frac{1}{8}\cos 4\theta.$$
+    <p>在 $[0,\frac{\pi}{2}]$ 上 $\int_0^{\pi/2}\cos 2\theta\,d\theta = 0$ 且 $\int_0^{\pi/2}\cos 4\theta\,d\theta = 0$，故</p>
+    $$8\int_0^{\pi/2}\cos^4\theta\,d\theta = 8\cdot\frac{3}{8}\cdot\frac{\pi}{2} = \frac{3\pi}{2}.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 9（直角坐標累次積分轉柱坐標求值）</span>
+  <p>將直角坐標三重累次積分
+  $$\int_{-2}^2 \int_{-\sqrt{4-x^2}}^{\sqrt{4-x^2}} \int_{\sqrt{x^2+y^2}}^2 (x^2 + y^2)\,dz\,dy\,dx$$
+  轉換為柱坐標積分並求出精確值。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>第一步：從上下限反推三維立體區域 $E$。</strong></p>
+    <ul>
+      <li>外兩層 $-2\le x\le 2$、$-\sqrt{4-x^2}\le y\le\sqrt{4-x^2}$ 描述 $xy$ 平面上以原點為圓心、半徑 $2$ 的完整圓盤 $x^2+y^2\le 4$，故 $0\le r\le 2$、$0\le\theta\le 2\pi$。</li>
+      <li>內層 $\sqrt{x^2+y^2}\le z\le 2$ 即 $r\le z\le 2$，代表位於圓錐面 $z=r$ 上方、平面 $z=2$ 下方的倒立圓錐體。</li>
+      <li>被積函數 $x^2+y^2 = r^2$，乘上柱坐標體積微元因子 $r$ 得 $r^3$。</li>
+    </ul>
+    <p><strong>第二步：柱坐標計算。</strong></p>
+    $$\begin{aligned}
+    \int_0^{2\pi}\int_0^2\int_r^2 r^2\cdot r\,dz\,dr\,d\theta &= 2\pi\int_0^2 r^3(2 - r)\,dr \\
+    &= 2\pi\left[\frac{r^4}{2} - \frac{r^5}{5}\right]_0^2 = 2\pi\left(8 - \frac{32}{5}\right) = 2\pi\cdot\frac{8}{5} = \frac{16\pi}{5}.
+    \end{aligned}$$
+  </div></details>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、球坐標系與球坐標三重積分</h2>
+
+<h3>3.1 球坐標系 $(\rho,\phi,\theta)$ 與體積微元 $dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta$</h3>
+<p>當空間區域由球面 $x^2+y^2+z^2=R^2$、球殼、以原點為頂點的圓錐面 $z=k\sqrt{x^2+y^2}$ 圍成，或者被積函數含有 $x^2+y^2+z^2$ 時，使用<strong>球坐標系（Spherical Coordinates）</strong>能將複雜的三維根號瞬間簡化為常數邊界。</p>
+
+<div class="box def">
+  <span class="label">📘 定義 4（球坐標系與本課標準角度約定）</span>
+  <p>空間中任一點 $P(x,y,z)$ 的<strong>球坐標</strong>記為 $(\rho,\phi,\theta)$，本課一律採用數學微積分標準約定：</p>
+  <ul>
+    <li><strong>徑長 $\rho \ge 0$</strong>：點 $P$ 到原點 $O$ 的歐氏距離，即 $\rho = \sqrt{x^2+y^2+z^2}$。</li>
+    <li><strong>極角（天頂角）$\phi \in [0,\pi]$</strong>：向量 $\overrightarrow{OP}$ 與正 $z$ 軸之間的夾角。$\phi=0$ 為北極（正 $z$ 軸）、$\phi=\frac{\pi}{2}$ 為赤道（$xy$ 平面）、$\phi=\pi$ 為南極（負 $z$ 軸）。</li>
+    <li><strong>方位角 $\theta \in [0,2\pi]$</strong>：與柱坐標及極坐標完全相同，為 $P$ 在 $xy$ 平面投影向量與正 $x$ 軸的夾角。</li>
+  </ul>
+  <p>由於投影半徑為 $r = \rho\sin\phi$（在 $\phi\in[0,\pi]$ 上恆有 $\sin\phi\ge 0$），故球坐標與直角坐標之轉換公式為：</p>
+  $$x = \rho\sin\phi\cos\theta,\qquad y = \rho\sin\phi\sin\theta,\qquad z = \rho\cos\phi,$$
+  <p>滿足 $\rho^2 = x^2+y^2+z^2$、$r = \sqrt{x^2+y^2} = \rho\sin\phi$。三族基本坐標曲面為：</p>
+  <ul>
+    <li>$\rho = c\ (c\gt 0)$：以原點為球心、半徑為 $c$ 的<strong>球面</strong>；</li>
+    <li>$\phi = c\ (0\lt c\lt \pi,\ c\ne\frac{\pi}{2})$：以原點為頂點、半頂角為 $c$（或 $\pi-c$）的<strong>單葉半圓錐面</strong>（$c=\frac{\pi}{2}$ 為 $xy$ 平面）；</li>
+    <li>$\theta = c$：由 $z$ 軸出發的<strong>鉛直半平面</strong>。</li>
+  </ul>
+</div>
+
+<p>我們先以幾何微元觀點推導球坐標體積微元（並將於第四節用三階 Jacobian 行列式嚴格驗算）。觀察球坐標微元盒 $[\rho,\rho+\Delta\rho]\times[\phi,\phi+\Delta\phi]\times[\theta,\theta+\Delta\theta]$（見圖 3 右側），其三條互相正交的曲線邊長分別為：</p>
+<ol>
+  <li><strong>徑向邊（沿 $\rho$ 方向）</strong>：長度為 $\Delta\rho$；</li>
+  <li><strong>經向圓弧邊（沿 $\phi$ 方向）</strong>：位於半徑為 $\rho$ 的大圓上，張角 $\Delta\phi$，弧長為 $\rho\,\Delta\phi$；</li>
+  <li><strong>緯向圓弧邊（沿 $\theta$ 方向）</strong>：位於高度固定、半徑為 $r = \rho\sin\phi$ 的水平緯圓上，張角 $\Delta\theta$，弧長為 $(\rho\sin\phi)\,\Delta\theta$。</li>
+</ol>
+<p>當 $\Delta\rho,\Delta\phi,\Delta\theta$ 極小時，該微元盒近似為三邊正交的小長方體，其體積為三邊長之積 $\Delta V \approx (\Delta\rho)(\rho\,\Delta\phi)(\rho\sin\phi\,\Delta\theta) = \rho^2\sin\phi\,\Delta\rho\,\Delta\phi\,\Delta\theta$，故得球坐標體積微元：</p>
+$$dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta.$$
+
+<figure>
+<svg viewBox="0 0 580 280" width="580" height="280" style="max-width:580px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="球坐標系與球坐標體積微元示意圖">
+  <defs>
+    <marker id="arr14-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <text x="142" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">球坐標系 (ρ, φ, θ)</text>
+  <line x1="124.0" y1="198.0" x2="39.7" y2="245.1" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#arr14-3)"/>
+  <line x1="124.0" y1="198.0" x2="249.5" y2="225.3" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#arr14-3)"/>
+  <line x1="124.0" y1="198.0" x2="124.0" y2="45.0" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#arr14-3)"/>
+  <text x="29.7" y="255.1" font-size="12" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="254.5" y="229.3" font-size="12" fill="#5f6b7a" font-style="italic">y</text>
+  <text x="112.0" y="49.0" font-size="12" fill="#5f6b7a" font-style="italic">z</text>
+  <!-- Lines -->
+  <line x1="124.0" y1="198.0" x2="149.0" y2="135.8" stroke="#dc2626" stroke-width="2.3"/>
+  <line x1="124.0" y1="198.0" x2="149.0" y2="230.0" stroke="#1d4ed8" stroke-width="1.7" stroke-dasharray="4 3"/>
+  <line x1="149.0" y1="230.0" x2="149.0" y2="135.8" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <line x1="124.0" y1="103.8" x2="149.0" y2="135.8" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <!-- Angles -->
+  <path d="M 124.0,153.0 L 124.5,153.7 L 125.0,154.4 L 125.5,155.1 L 126.0,156.0 L 126.5,156.8 L 127.0,157.8 L 127.4,158.7 L 127.9,159.8 L 128.4,160.8 L 128.9,161.9 L 129.3,163.1 L 129.8,164.3 L 130.2,165.5 L 130.7,166.8 L 131.1,168.1 L 131.5,169.5 L 132.0,170.9 L 132.4,172.3 L 132.8,173.7 L 133.2,175.2" fill="none" stroke="#9333ea" stroke-width="2"/>
+  <path d="M 97.9,212.6 L 99.5,212.9 L 101.2,213.2 L 102.9,213.5 L 104.7,213.8 L 106.5,214.0 L 108.3,214.1 L 110.2,214.3 L 112.1,214.4 L 114.1,214.5 L 116.0,214.5 L 118.0,214.5 L 120.0,214.5 L 122.0,214.4 L 123.9,214.3 L 125.9,214.2 L 127.9,214.0 L 129.9,213.8 L 131.9,213.6 L 133.8,213.3 L 135.8,213.1" fill="none" stroke="#ea580c" stroke-width="1.8"/>
+  <circle cx="149.0" cy="230.0" r="3" fill="#1d4ed8"/>
+  <circle cx="149.0" cy="135.8" r="4.2" fill="#dc2626"/>
+  <!-- Labels -->
+  <text x="143.5" y="170.9" font-size="12.5" font-weight="700" fill="#dc2626" font-style="italic">ρ</text>
+  <text x="132.9" y="156.9" font-size="12" font-weight="700" fill="#9333ea" font-style="italic">φ</text>
+  <text x="114.0" y="228.5" font-size="12" font-weight="700" fill="#ea580c" font-style="italic">θ</text>
+  <text x="141.5" y="228.0" font-size="10.5" font-weight="700" fill="#1d4ed8">r = ρ sin φ</text>
+  <text x="155.0" y="129.8" font-size="11.5" font-weight="700" fill="#1f2933">P(ρ, φ, θ)</text>
+  <text x="142" y="268" text-anchor="middle" font-size="11" fill="#475569">φ ∈ [0, π] 為極角；θ ∈ [0, 2π] 為方位角</text>
+
+  <line x1="286" y1="22" x2="286" y2="268" stroke="#e4e1d8" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="434" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#7c3aed">球坐標體積微元 ΔV ≈ ρ² sin φ Δρ Δφ Δθ</text>
+  <line x1="372.0" y1="224.0" x2="293.9" y2="266.6" stroke="#5f6b7a" stroke-width="1.3" marker-end="url(#arr14-3)"/>
+  <line x1="372.0" y1="224.0" x2="510.4" y2="251.1" stroke="#5f6b7a" stroke-width="1.3" marker-end="url(#arr14-3)"/>
+  <line x1="372.0" y1="224.0" x2="372.0" y2="60.8" stroke="#5f6b7a" stroke-width="1.3" marker-end="url(#arr14-3)"/>
+  <!-- Rays -->
+  <line x1="372.0" y1="224.0" x2="360.4" y2="159.5" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="372.0" y1="224.0" x2="351.0" y2="206.4" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="372.0" y1="224.0" x2="395.4" y2="156.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+  <!-- Spherical box faces -->
+  <path d="M 360.4,159.5 L 359.5,162.4 L 358.8,165.4 L 358.0,168.5 L 357.2,171.7 L 356.5,174.9 L 355.8,178.2 L 355.1,181.5 L 354.4,184.9 L 353.8,188.4 L 353.2,191.9 L 352.6,195.5 L 352.0,199.1 L 351.5,202.7 L 351.0,206.4 L 340.8,197.9 L 340.8,197.9 L 341.6,192.5 L 342.4,187.1 L 343.2,181.7 L 344.1,176.4 L 345.0,171.2 L 345.9,166.1 L 346.9,161.0 L 347.9,156.0 L 349.0,151.2 L 350.1,146.4 L 351.2,141.7 L 352.4,137.2 L 353.5,132.7 L 354.7,128.4 L 360.4,159.5 Z" fill="#ddd6fe" fill-opacity="0.78" stroke="#6d28d9" stroke-width="1.5"/>
+  <path d="M 360.4,159.5 L 362.9,159.6 L 365.4,159.6 L 368.0,159.5 L 370.6,159.5 L 373.2,159.3 L 375.7,159.1 L 378.3,158.9 L 380.9,158.6 L 383.4,158.3 L 385.9,157.9 L 388.3,157.5 L 390.8,157.0 L 393.1,156.5 L 395.4,156.0 L 406.7,123.2 L 406.7,123.2 L 403.3,124.0 L 399.8,124.7 L 396.2,125.4 L 392.6,126.0 L 388.9,126.5 L 385.1,127.0 L 381.4,127.4 L 377.5,127.8 L 373.7,128.1 L 369.9,128.3 L 366.1,128.4 L 362.3,128.5 L 358.5,128.5 L 354.7,128.4 L 360.4,159.5 Z" fill="#ede9fe" fill-opacity="0.90" stroke="#6d28d9" stroke-width="1.5"/>
+  <path d="M 354.7,128.4 L 358.5,128.5 L 362.3,128.5 L 366.1,128.4 L 369.9,128.3 L 373.7,128.1 L 377.5,127.8 L 381.4,127.4 L 385.1,127.0 L 388.9,126.5 L 392.6,126.0 L 396.2,125.4 L 399.8,124.7 L 403.3,124.0 L 406.7,123.2 L 406.7,123.2 L 409.1,127.1 L 411.5,131.2 L 413.8,135.4 L 416.1,139.7 L 418.3,144.1 L 420.4,148.7 L 422.4,153.4 L 424.4,158.1 L 426.3,163.0 L 428.2,167.9 L 429.9,172.9 L 431.6,178.0 L 433.2,183.2 L 434.7,188.4 L 434.7,188.4 L 428.6,189.8 L 422.2,191.2 L 415.8,192.4 L 409.2,193.5 L 402.5,194.5 L 395.7,195.4 L 388.9,196.1 L 382.0,196.8 L 375.1,197.3 L 368.2,197.7 L 361.3,197.9 L 354.4,198.0 L 347.6,198.0 L 340.8,197.9 L 340.8,197.9 L 341.6,192.5 L 342.4,187.1 L 343.2,181.7 L 344.1,176.4 L 345.0,171.2 L 345.9,166.1 L 346.9,161.0 L 347.9,156.0 L 349.0,151.2 L 350.1,146.4 L 351.2,141.7 L 352.4,137.2 L 353.5,132.7 L 354.7,128.4 Z" fill="#a78bfa" fill-opacity="0.62" stroke="#5b21b6" stroke-width="1.8"/>
+  <!-- Dimension labels -->
+  <text x="335.5" y="138.0" font-size="11.5" font-weight="700" fill="#dc2626" paint-order="stroke" stroke="#fff" stroke-width="3">Δρ</text>
+  <text x="314.9" y="171.0" font-size="11.5" font-weight="700" fill="#6d28d9" paint-order="stroke" stroke="#fff" stroke-width="3">ρ Δφ</text>
+  <text x="392.9" y="212.1" font-size="11.5" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#fff" stroke-width="3">ρ sin φ Δθ</text>
+  <text x="434" y="268" text-anchor="middle" font-size="11" fill="#475569">三條近似正交邊：Δρ、ρ Δφ 與 ρ sin φ Δθ</text>
+</svg>
+  <figcaption>圖 3：左圖標示球坐標 $(\rho,\phi,\theta)$ 與水平投影半徑 $r=\rho\sin\phi$ 的幾何關係（極角 $\phi\in[0,\pi]$ 由 $+z$ 軸量起）；右圖繪出球坐標體積微元盒，三條近似正交邊長為 $\Delta\rho$、$\rho\Delta\phi$ 與 $\rho\sin\phi\,\Delta\theta$，乘積即得 $dV=\rho^2\sin\phi\,d\rho\,d\phi\,d\theta$。</figcaption>
+</figure>
+
+<div class="box thm">
+  <span class="label">📐 定理 4（球坐標三重積分公式；一般 $C^1$ 變數變換嚴格證明本課不證，將於第四節以 Jacobian 嚴格驗證）</span>
+  <p>設 $f(x,y,z)$ 在空間立體 $E$ 上連續，且 $E$ 在球坐標下可表為</p>
+  $$E = \bigl\{(\rho,\phi,\theta) \mid \alpha\le\theta\le\beta,\ \phi_1(\theta)\le\phi\le\phi_2(\theta),\ g_1(\phi,\theta)\le\rho\le g_2(\phi,\theta)\bigr\},$$
+  <p>其中 $0\le\beta-\alpha\le 2\pi$、$0\le\phi_1(\theta)\le\phi_2(\theta)\le\pi$ 且 $0\le g_1(\phi,\theta)\le g_2(\phi,\theta)$，$\phi_1,\phi_2,g_1,g_2$ 皆連續，則</p>
+  $$\iiint_E f(x,y,z)\,dV = \int_\alpha^\beta \int_{\phi_1(\theta)}^{\phi_2(\theta)} \int_{g_1(\phi,\theta)}^{g_2(\phi,\theta)} f(\rho\sin\phi\cos\theta, \rho\sin\phi\sin\theta, \rho\cos\phi)\,\rho^2\sin\phi\,d\rho\,d\phi\,d\theta.$$
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 10（球坐標基本題：球體體積與指數球體積分）</span>
+  <ol>
+    <li>以球坐標三重積分嚴格推導半徑為 $R\gt 0$ 的實心球體 $B_R: x^2+y^2+z^2\le R^2$ 的體積公式 $V = \dfrac{4}{3}\pi R^3$。</li>
+    <li>計算單位球 $B_1 = \{(x,y,z)\mid x^2+y^2+z^2\le 1\}$ 上的三重積分 $\displaystyle\iiint_{B_1} e^{(x^2+y^2+z^2)^{3/2}}\,dV$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 半徑為 $R$ 的球體在球坐標下為常數邊界長方塊：$0\le\rho\le R$、$0\le\phi\le\pi$、$0\le\theta\le 2\pi$。因被積式可完全分離變數，故</p>
+    $$\begin{aligned}
+    V(B_R) &= \int_0^{2\pi}\int_0^\pi\int_0^R \rho^2\sin\phi\,d\rho\,d\phi\,d\theta \\
+    &= \left(\int_0^{2\pi} d\theta\right)\left(\int_0^\pi \sin\phi\,d\phi\right)\left(\int_0^R \rho^2\,d\rho\right) \\
+    &= (2\pi)\cdot\Bigl[-\cos\phi\Bigr]_0^\pi\cdot\frac{R^3}{3} = 2\pi\cdot 2\cdot\frac{R^3}{3} = \frac{4}{3}\pi R^3.
+    \end{aligned}$$
+    <p><strong>(2)</strong> 在球坐標下，$(x^2+y^2+z^2)^{3/2} = (\rho^2)^{3/2} = \rho^3$，乘上球坐標微元因子 $\rho^2\sin\phi$ 後恰好出現 $d(\rho^3) = 3\rho^2\,d\rho$！直接分離變數積分：</p>
+    $$\begin{aligned}
+    \iiint_{B_1} e^{(x^2+y^2+z^2)^{3/2}}\,dV &= \left(\int_0^{2\pi} d\theta\right)\left(\int_0^\pi \sin\phi\,d\phi\right)\left(\int_0^1 \rho^2 e^{\rho^3}\,d\rho\right) \\
+    &= (2\pi)(2)\left[\frac{1}{3}e^{\rho^3}\right]_0^1 = \frac{4\pi}{3}(e - 1).
+    \end{aligned}$$
+  </div></details>
+</div>
+
+<figure>
+<svg viewBox="0 0 580 280" width="580" height="280" style="max-width:580px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="圓錐截球冰淇淋甜筒區域與球冠剖面圖">
+  <defs>
+    <marker id="arr14-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <text x="142" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">立體圖：球面 ρ = 2 與圓錐 φ = π/4</text>
+  <line x1="142.0" y1="224.0" x2="88" y2="252" stroke="#5f6b7a" stroke-width="1.3" marker-end="url(#arr14-4)"/>
+  <line x1="142.0" y1="224.0" x2="248.7" y2="244.9" stroke="#5f6b7a" stroke-width="1.3" marker-end="url(#arr14-4)"/>
+  <line x1="142.0" y1="224.0" x2="142.0" y2="57.4" stroke="#5f6b7a" stroke-width="1.3" marker-end="url(#arr14-4)"/>
+  <text x="76" y="255" font-size="11.5" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="253.7" y="248.9" font-size="11.5" fill="#5f6b7a" font-style="italic">y</text>
+  <text x="130.0" y="61.4" font-size="11.5" fill="#5f6b7a" font-style="italic">z</text>
+  <!-- Shaded ice cream cone -->
+  <path d="M 142.0,224.0 L 51.0,130.3 L 55.1,126.0 L 59.3,122.0 L 63.7,118.2 L 68.2,114.6 L 72.9,111.1 L 77.7,107.9 L 82.6,105.0 L 87.6,102.2 L 92.8,99.7 L 98.0,97.4 L 103.3,95.3 L 108.7,93.5 L 114.1,92.0 L 119.7,90.7 L 125.2,89.6 L 130.8,88.8 L 136.4,88.3 L 142.0,88.0 L 147.6,88.0 L 153.2,88.2 L 158.8,88.7 L 164.3,89.5 L 169.9,90.5 L 175.3,91.7 L 180.7,93.3 L 186.0,95.0 L 191.2,97.0 L 196.4,99.3 L 201.4,101.8 L 206.3,104.5 L 211.1,107.5 L 215.8,110.6 L 220.3,114.0 L 224.7,117.6 L 228.9,121.4 L 233.0,125.4 L 142.0,224.0 Z" fill="#bae6fd" fill-opacity="0.58" stroke="#0369a1" stroke-width="1.8"/>
+  <!-- Intersection circle -->
+  <path d="M 223.8,112.5 L 219.2,109.9 L 213.7,107.4 L 207.4,105.2 L 200.5,103.3 L 192.9,101.6 L 184.7,100.2 L 176.1,99.1 L 167.0,98.3 L 157.8,97.8 L 148.3,97.7 L 138.8,97.9 L 129.3,98.4 L 119.9,99.3 L 110.8,100.5 L 102.1,101.9 L 93.7,103.7 L 85.9,105.7 L 78.8,107.9 L 72.3,110.4 L 66.5,113.1 L 61.6,115.9 L 57.6,118.8 L 54.5,121.9 L 52.4,125.0 L 51.2,128.2 L 51.1,131.3 L 51.9,134.4 L 53.7,137.5 L 56.5,140.4 L 60.2,143.2" fill="none" stroke="#0369a1" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <path d="M 60.2,143.2 L 64.8,145.8 L 70.3,148.2 L 76.6,150.4 L 83.5,152.4 L 91.1,154.1 L 99.3,155.5 L 107.9,156.6 L 117.0,157.4 L 126.2,157.8 L 135.7,157.9 L 145.2,157.7 L 154.7,157.2 L 164.1,156.4 L 173.2,155.2 L 181.9,153.7 L 190.3,152.0 L 198.1,150.0 L 205.2,147.7 L 211.7,145.3 L 217.5,142.6 L 222.4,139.8 L 226.4,136.8 L 229.5,133.8 L 231.6,130.6 L 232.8,127.5 L 232.9,124.4 L 232.1,121.2 L 230.3,118.2 L 227.5,115.3 L 223.8,112.5" fill="none" stroke="#0369a1" stroke-width="1.8"/>
+  <circle cx="142.0" cy="88.0" r="3.2" fill="#dc2626"/>
+  <text x="150.0" y="86.0" font-size="11" font-weight="700" fill="#dc2626">(0, 0, 2)</text>
+  <text x="239.0" y="129.9" font-size="10.5" fill="#0369a1" font-weight="700">交線圓 r=√2</text>
+  <text x="239.0" y="142.9" font-size="10.5" fill="#0369a1">z = √2</text>
+  <text x="142" y="268" text-anchor="middle" font-size="11" fill="#475569">0 ≤ ρ ≤ 2，0 ≤ φ ≤ π/4，0 ≤ θ ≤ 2π</text>
+
+  <line x1="292" y1="22" x2="292" y2="268" stroke="#e4e1d8" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="438" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">rz 經線剖面（甜筒與球冠對照）</text>
+  <!-- rz axes -->
+  <line x1="330" y1="232" x2="546" y2="232" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#arr14-4)"/>
+  <line x1="342" y1="244" x2="342" y2="44" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#arr14-4)"/>
+  <text x="551" y="236" font-size="12" fill="#5f6b7a" font-style="italic">r</text>
+  <text x="336" y="39" font-size="12" fill="#5f6b7a" font-style="italic">z</text>
+  <!-- Spherical cap z >= 1 (orange tint) -->
+  <path d="M 342.0,150.0 L 342.0,68.0 L 349.2,68.2 L 356.3,68.6 L 363.4,69.4 L 370.5,70.5 L 377.5,71.9 L 384.4,73.6 L 391.3,75.6 L 398.1,77.9 L 404.8,80.5 L 411.3,83.4 L 417.7,86.5 L 424.0,90.0 L 430.1,93.7 L 436.1,97.7 L 441.8,101.9 L 447.4,106.4 L 452.8,111.1 L 458.0,116.0 L 462.9,121.2 L 467.6,126.6 L 472.1,132.2 L 476.3,137.9 L 480.3,143.9 L 484.0,150.0 L 342.0,150.0 Z" fill="#fed7aa" fill-opacity="0.48" stroke="none"/>
+  <!-- Ice-cream sector (blue tint) -->
+  <path d="M 342.0,232.0 L 342.0,68.0 L 347.4,68.1 L 352.7,68.4 L 358.1,68.8 L 363.4,69.4 L 368.7,70.2 L 374.0,71.2 L 379.2,72.3 L 384.4,73.6 L 389.6,75.1 L 394.7,76.7 L 399.8,78.5 L 404.8,80.5 L 409.7,82.6 L 414.5,84.9 L 419.3,87.4 L 424.0,90.0 L 428.6,92.7 L 433.1,95.6 L 437.5,98.7 L 441.8,101.9 L 446.0,105.2 L 450.1,108.7 L 454.1,112.3 L 458.0,116.0 L 342.0,232.0 Z" fill="#93c5fd" fill-opacity="0.52" stroke="#1d4ed8" stroke-width="1.8"/>
+  <!-- Full quarter circle r^2 + z^2 = 4 -->
+  <path d="M 342.0,68.0 L 348.4,68.1 L 354.9,68.5 L 361.3,69.1 L 367.7,70.0 L 374.0,71.2 L 380.3,72.5 L 386.5,74.2 L 392.7,76.0 L 398.8,78.1 L 404.8,80.5 L 410.7,83.1 L 416.5,85.9 L 422.1,88.9 L 427.7,92.2 L 433.1,95.6 L 438.4,99.3 L 443.5,103.2 L 448.5,107.3 L 453.3,111.6 L 458.0,116.0 L 462.4,120.7 L 466.7,125.5 L 470.8,130.5 L 474.7,135.6 L 478.4,140.9 L 481.8,146.3 L 485.1,151.9 L 488.1,157.5 L 490.9,163.3 L 493.5,169.2 L 495.9,175.2 L 498.0,181.3 L 499.8,187.5 L 501.5,193.7 L 502.8,200.0 L 504.0,206.3 L 504.9,212.7 L 505.5,219.1 L 505.9,225.6 L 506.0,232.0" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+  <!-- Horizontal cap boundary z = 1 -->
+  <line x1="342.0" y1="150.0" x2="484.0" y2="150.0" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <!-- Ray to cap edge phi = pi/3 -->
+  <line x1="342.0" y1="232.0" x2="484.0" y2="150.0" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <!-- Phi = pi/4 arc -->
+  <path d="M 342.0,178.7 L 344.6,178.8 L 347.2,179.0 L 349.8,179.3 L 352.4,179.7 L 355.0,180.3 L 357.5,181.0 L 360.0,181.8 L 362.4,182.8 L 364.8,183.8 L 367.1,185.0 L 369.4,186.3 L 371.6,187.7 L 373.8,189.2 L 375.8,190.8 L 377.8,192.5 L 379.7,194.3" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+  <circle cx="458.0" cy="116.0" r="3.6" fill="#1d4ed8"/>
+  <circle cx="484.0" cy="150.0" r="3.6" fill="#ea580c"/>
+  <!-- Labels -->
+  <text x="335" y="72.0" text-anchor="end" font-size="11" fill="#1f2933">2</text>
+  <text x="335" y="154.0" text-anchor="end" font-size="11" fill="#ea580c" font-weight="700">1</text>
+  <text x="506.0" y="247" text-anchor="middle" font-size="11" fill="#1f2933">2</text>
+  <text x="365.4" y="178.8" font-size="10.5" font-weight="700" fill="#7c3aed">π/4</text>
+  <text x="464.0" y="110.0" font-size="10.5" font-weight="700" fill="#1d4ed8">(√2, √2)</text>
+  <text x="490.0" y="146.0" font-size="10.5" font-weight="700" fill="#c2410c">(√3, 1)</text>
+  <text x="434" y="138" font-size="10.5" font-weight="700" fill="#c2410c" paint-order="stroke" stroke="#fff" stroke-width="3">球冠 z ≥ 1</text>
+  <text x="438" y="268" text-anchor="middle" font-size="11" fill="#475569">球冠：ρ 由 sec φ 射至 2（0 ≤ φ ≤ π/3）</text>
+</svg>
+  <figcaption>圖 4：左圖顯示球面 $\rho=2$ 與圓錐面 $\phi=\frac{\pi}{4}$（$z=\sqrt{x^2+y^2}$）所圍成的「冰淇淋甜筒」立體區域及交線圓 $r=\sqrt{2},\,z=\sqrt{2}$；右圖為 $rz$ 經線剖面，同時對照甜筒區域（藍色扇形，$0\le\rho\le 2,\,0\le\phi\le\frac{\pi}{4}$）與球冠區域 $z\ge 1$（橘色區域，$\sec\phi\le\rho\le 2,\,0\le\phi\le\frac{\pi}{3}$）。</figcaption>
+</figure>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 11（圓錐截球「冰淇淋甜筒」與球冠體積）</span>
+  <p>設球體 $B_2$ 為 $x^2+y^2+z^2\le 4$（半徑 $2$），參照圖 4 分別以球坐標求以下兩個空間立體的體積：</p>
+  <ol>
+    <li><strong>冰淇淋甜筒 $E_1$</strong>：位於球體 $B_2$ 內且在圓錐面 $z = \sqrt{x^2+y^2}$ 上方的區域。</li>
+    <li><strong>球冠 $E_2$</strong>：位於球體 $B_2$ 內且在水平平面 $z = 1$ 上方的區域。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1) 冰淇淋甜筒 $E_1$：</strong></p>
+    <p>將圓錐面 $z = \sqrt{x^2+y^2}$ 轉成球坐標：$\rho\cos\phi = \rho\sin\phi \implies \tan\phi = 1 \implies \phi = \dfrac{\pi}{4}$（因 $z\ge 0$ 故取銳角）。因此區域 $E_1$ 滿足 $0\le\rho\le 2$、$0\le\phi\le\dfrac{\pi}{4}$、$0\le\theta\le 2\pi$，三變數全為常數上下限：</p>
+    $$\begin{aligned}
+    V(E_1) &= \int_0^{2\pi}\int_0^{\pi/4}\int_0^2 \rho^2\sin\phi\,d\rho\,d\phi\,d\theta \\
+    &= (2\pi)\cdot\left[\frac{\rho^3}{3}\right]_0^2\cdot\Bigl[-\cos\phi\Bigr]_0^{\pi/4} = 2\pi\cdot\frac{8}{3}\cdot\left(1 - \frac{\sqrt{2}}{2}\right) = \frac{8\pi}{3}\bigl(2 - \sqrt{2}\bigr).
+    \end{aligned}$$
+    <p><strong>(2) 球冠 $E_2$：</strong></p>
+    <p>將下底平面 $z=1$ 轉成球坐標：$\rho\cos\phi = 1 \implies \rho = \sec\phi$。聯立球面 $\rho = 2$ 得邊界極角 $\cos\phi = \dfrac{1}{2} \implies \phi = \dfrac{\pi}{3}$。如圖 4 右側經線剖面所示，對每個固定 $\phi\in[0,\frac{\pi}{3}]$，由原點射出的射線從平面 $\rho=\sec\phi$ 穿入、從球面 $\rho=2$ 穿出！因此</p>
+    $$\begin{aligned}
+    V(E_2) &= \int_0^{2\pi}\int_0^{\pi/3}\int_{\sec\phi}^2 \rho^2\sin\phi\,d\rho\,d\phi\,d\theta \\
+    &= 2\pi\int_0^{\pi/3} \frac{1}{3}\bigl(8 - \sec^3\phi\bigr)\sin\phi\,d\phi \\
+    &= \frac{2\pi}{3}\int_0^{\pi/3} \left(8\sin\phi - \frac{\sin\phi}{\cos^3\phi}\right)d\phi.
+    \end{aligned}$$
+    <p>對第二項令 $u=\cos\phi$（$du=-\sin\phi\,d\phi$），得 $\displaystyle\int \frac{-\sin\phi}{\cos^3\phi}\,d\phi = \int u^{-3}\,du = -\frac{1}{2}u^{-2} = -\frac{1}{2\cos^2\phi}$。代入上下限：</p>
+    $$\begin{aligned}
+    V(E_2) &= \frac{2\pi}{3}\left[-8\cos\phi - \frac{1}{2\cos^2\phi}\right]_0^{\pi/3} \\
+    &= \frac{2\pi}{3}\left[\left(-8\cdot\frac{1}{2} - \frac{1}{2\cdot\frac{1}{4}}\right) - \left(-8 - \frac{1}{2}\right)\right] \\
+    &= \frac{2\pi}{3}\left((-4 - 2) - \left(-\frac{17}{2}\right)\right) = \frac{2\pi}{3}\cdot\frac{5}{2} = \frac{5\pi}{3}.
+    \end{aligned}$$
+    <p>（快速驗算：球冠高 $h=2-1=1$，套用球冠公式 $V=\frac{\pi h^2}{3}(3R-h) = \frac{\pi(1)^2}{3}(6-1) = \frac{5\pi}{3}$，完全一致！）</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 12（偏心球與圓錐交界之球坐標體積）</span>
+  <p>設常數 $a\gt 0$，求位於偏心球 $x^2 + y^2 + z^2 = 2az$ 內部且在圓錐面 $z = \sqrt{x^2+y^2}$ 上方的空間立體體積。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>第一步：化簡偏心球與圓錐方程式。</strong></p>
+    <p>將球面配方為 $x^2+y^2+(z-a)^2 = a^2$，這是球心在 $(0,0,a)$、半徑為 $a$ 且與 $xy$ 平面相切於原點的球。轉成球坐標得</p>
+    $$\rho^2 = 2a\rho\cos\phi \implies \rho = 2a\cos\phi \qquad \left(0\le\phi\le\frac{\pi}{2}\right).$$
+    <p>圓錐面 $z = \sqrt{x^2+y^2}$ 給出 $0\le\phi\le\dfrac{\pi}{4}$。在此角度範圍內，$2a\cos\phi \gt 0$，射線從原點 $\rho=0$ 穿出至偏心球面 $\rho = 2a\cos\phi$，方位角完整繞一圈 $0\le\theta\le 2\pi$。</p>
+    <p><strong>第二步：球坐標積分。</strong></p>
+    $$\begin{aligned}
+    V &= \int_0^{2\pi}\int_0^{\pi/4}\int_0^{2a\cos\phi} \rho^2\sin\phi\,d\rho\,d\phi\,d\theta \\
+    &= 2\pi\int_0^{\pi/4} \frac{8a^3}{3}\cos^3\phi\sin\phi\,d\phi.
+    \end{aligned}$$
+    <p>令 $u = \cos\phi$（$du = -\sin\phi\,d\phi$；$\phi=0\to u=1$，$\phi=\frac{\pi}{4}\to u=\frac{\sqrt{2}}{2}$）：</p>
+    $$V = \frac{16\pi a^3}{3}\int_{\sqrt{2}/2}^1 u^3\,du = \frac{16\pi a^3}{3}\left[\frac{u^4}{4}\right]_{\sqrt{2}/2}^1 = \frac{4\pi a^3}{3}\left(1 - \frac{1}{4}\right) = \pi a^3.$$
+  </div></details>
+</div>
+
+<div class="box tip">
+  <span class="label">🧭 實戰心法：柱坐標還是球坐標？三秒快速判讀法</span>
+  <p>面對空間立體積分時，許多同學常在柱坐標與球坐標之間猶豫不決。只要同時檢查「邊界曲面」與「被積函數」，就能在三秒內鎖定最佳坐標系：</p>
+  <ul>
+    <li><strong>看圓柱與拋物面</strong>：只要邊界出現直圓柱 $x^2+y^2=a^2$、偏心圓柱 $x^2+y^2=2ax$ 或旋轉拋物面 $z=x^2+y^2$，幾乎一律優先選<strong>柱坐標</strong>——因為拋物面 $z=r^2$ 在球坐標下會變成難處理的 $\rho\cos\phi = \rho^2\sin^2\phi$。</li>
+    <li><strong>看球面與原點圓錐</strong>：只要邊界由以原點為球心的球面 $\rho=R$（或偏心球 $\rho=2a\cos\phi$）搭配頂點在原點的圓錐面 $\phi=\phi_0$ 組成，或被積函數含有 $(x^2+y^2+z^2)^p$，優先選<strong>球坐標</strong>，常能將三層積分直接分離為三個單變數常數界積分的乘積。</li>
+    <li><strong>必備經線剖面檢核</strong>：處理球冠、圓錐截球或球殼挖孔時，務必先畫出 $rz$ 經線剖面圖（如圖 4 右側），從原點沿極角 $\phi$ 畫射線確認 $\rho$ 的穿入與穿出曲面，可徹底避免把球冠誤寫成 $0\le\rho\le 2$ 的常見失誤。</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 13（物理經典應用：均勻球殼的萬有引力——Newton 球殼定理）</span>
+  <p>設一個均勻實心球殼 $E = \{(\rho,\phi,\theta)\mid a\le\rho\le b\}$ 具有常數體密度 $\delta\gt 0$（總質量 $M = \frac{4}{3}\pi\delta(b^3-a^3)$）。一單位質量質點位於 $z$ 軸上的點 $P(0,0,D)$（$D\gt 0$），它受到整個球殼的重力位能為</p>
+  $$U(D) = -G\delta \iiint_E \frac{dV}{\sqrt{x^2 + y^2 + (z - D)^2}},$$
+  <p>其中 $G$ 為萬有引力常數，沿 $+z$ 軸方向的萬有引力為 $F_z(D) = -U'(D)$。請用球坐標嚴格計算以下兩種情形的重力位能 $U(D)$ 與萬有引力 $F_z(D)$：</p>
+  <ol>
+    <li><strong>質點在球殼外部（$D \gt b$）</strong>：證明球殼對外部質點的萬有引力，等同於把球殼全部質量 $M$ 集中於球心原點，即 $F_z(D) = -\dfrac{GM}{D^2}$。</li>
+    <li><strong>質點在球殼內部空腔（$0 \lt D \lt a$）</strong>：證明 $U(D)$ 與 $D$ 無關（為常數），從而球殼內部空腔處處<strong>萬有引力為零</strong>（$F_z(D)=0$）。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>第一步：化簡距離並計算內層對 $\phi$ 的積分。</strong></p>
+    <p>球殼上任一點 $(x,y,z)$ 到 $P(0,0,D)$ 的距離平方在球坐標下為</p>
+    $$x^2 + y^2 + (z - D)^2 = (x^2+y^2+z^2) - 2Dz + D^2 = \rho^2 + D^2 - 2\rho D\cos\phi.$$
+    <p>因此重力位能的三重積分為</p>
+    $$U(D) = -G\delta \int_0^{2\pi}\int_a^b \rho^2 \left(\int_0^\pi \frac{\sin\phi}{\sqrt{\rho^2 + D^2 - 2\rho D\cos\phi}}\,d\phi\right) d\rho\,d\theta.$$
+    <p>計算括號內對 $\phi$ 的積分：令 $s = \rho^2 + D^2 - 2\rho D\cos\phi$，則 $ds = 2\rho D\sin\phi\,d\phi \implies \sin\phi\,d\phi = \dfrac{ds}{2\rho D}$。當 $\phi=0$ 時，$s = (\rho-D)^2$；當 $\phi=\pi$ 時，$s = (\rho+D)^2$。於是</p>
+    $$\begin{aligned}
+    \int_0^\pi \frac{\sin\phi}{\sqrt{\rho^2 + D^2 - 2\rho D\cos\phi}}\,d\phi &= \frac{1}{2\rho D}\int_{(\rho-D)^2}^{(\rho+D)^2} s^{-1/2}\,ds = \frac{1}{2\rho D}\Bigl[2\sqrt{s}\Bigr]_{(\rho-D)^2}^{(\rho+D)^2} \\
+    &= \frac{(\rho+D) - |\rho - D|}{\rho D}.
+    \end{aligned}$$
+    <p>關鍵就在於絕對值 $|\rho - D|$ 的去號方式！</p>
+    <p><strong>(1) 球殼外部（$D \gt b$）：</strong>對球殼內所有 $\rho\in[a,b]$ 皆有 $D \gt \rho$，故 $|\rho - D| = D - \rho$，分子化為 $(\rho+D)-(D-\rho) = 2\rho$，因此 $\phi$-積分等於 $\dfrac{2\rho}{\rho D} = \dfrac{2}{D}$。代回 $U(D)$：</p>
+    $$U(D) = -2\pi G\delta \int_a^b \rho^2\cdot\frac{2}{D}\,d\rho = -\frac{4\pi G\delta}{D}\left[\frac{\rho^3}{3}\right]_a^b = -\frac{G\cdot \frac{4}{3}\pi\delta(b^3-a^3)}{D} = -\frac{GM}{D}.$$
+    <p>對 $D$ 微分求引力得</p>
+    $$F_z(D) = -U'(D) = -\frac{GM}{D^2},$$
+    <p>負號代表引力指向原點（$-z$ 方向），大小精確等於將全部質量 $M$ 集中於球心時的牛頓萬有引力！</p>
+    <p><strong>(2) 球殼內部空腔（$0 \lt D \lt a$）：</strong>對球殼內所有 $\rho\in[a,b]$ 皆有 $\rho \gt D$，故 $|\rho - D| = \rho - D$，分子化為 $(\rho+D)-(\rho-D) = 2D$，因此 $\phi$-積分等於 $\dfrac{2D}{\rho D} = \dfrac{2}{\rho}$。代回 $U(D)$：</p>
+    $$U(D) = -2\pi G\delta \int_a^b \rho^2\cdot\frac{2}{\rho}\,d\rho = -4\pi G\delta \int_a^b \rho\,d\rho = -2\pi G\delta(b^2 - a^2).$$
+    <p>結果完全不含 $D$（為一常數）！因此對 $D$ 微分立得 $F_z(D) = -U'(D) = 0$——均勻球殼對其內部空腔任何一點的淨萬有引力恆為零！</p>
+  </div></details>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、一般重積分變數變換定理與 Jacobian 行列式</h2>
+
+<h3>4.1 局部線性化與 Jacobian 的幾何體積意義</h3>
+<p>回顧單變數定積分的變數代換（<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課</a>定理 7）：若令 $x = g(u)$，則 $dx = g'(u)\,du$，長度微元被導數 $|g'(u)|$ 伸縮。而在二維與三維積分中，我們見過極坐標的 $r$、柱坐標的 $r$ 與球坐標的 $\rho^2\sin\phi$。如果今天遇到的區域是歪斜的平行四邊形、雙曲線圍成的彎曲四邊形，或是三維橢球，我們如何找到一般變數變換下的「面積／體積伸縮因子」？答案正是 <strong>Jacobian 行列式</strong>！</p>
+
+<div class="box def">
+  <span class="label">📘 定義 5（二維與三維 Jacobian 行列式）</span>
+  <ol>
+    <li><strong>二維 Jacobian 行列式</strong>：設 $C^1$ 映射 $T(u,v) = \bigl(x(u,v),\,y(u,v)\bigr)$ 將 $uv$ 平面區域映射至 $xy$ 平面，其 Jacobian 矩陣（<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課</a>）之二階行列式稱為 $T$ 的 <strong>Jacobian 行列式</strong>，記為
+    $$\frac{\partial(x,y)}{\partial(u,v)} := \det\begin{pmatrix} \dfrac{\partial x}{\partial u} & \dfrac{\partial x}{\partial v} \\[8pt] \dfrac{\partial y}{\partial u} & \dfrac{\partial y}{\partial v} \end{pmatrix} = \frac{\partial x}{\partial u}\frac{\partial y}{\partial v} - \frac{\partial x}{\partial v}\frac{\partial y}{\partial u}.$$</li>
+    <li><strong>三維 Jacobian 行列式</strong>：設 $C^1$ 映射 $T(u,v,w) = \bigl(x(u,v,w),\,y(u,v,w),\,z(u,v,w)\bigr)$，其三階行列式稱為三維 <strong>Jacobian 行列式</strong>，記為
+    $$\frac{\partial(x,y,z)}{\partial(u,v,w)} := \det\begin{pmatrix} \dfrac{\partial x}{\partial u} & \dfrac{\partial x}{\partial v} & \dfrac{\partial x}{\partial w} \\[8pt] \dfrac{\partial y}{\partial u} & \dfrac{\partial y}{\partial v} & \dfrac{\partial y}{\partial w} \\[8pt] \dfrac{\partial z}{\partial u} & \dfrac{\partial z}{\partial v} & \dfrac{\partial z}{\partial w} \end{pmatrix}.$$</li>
+  </ol>
+</div>
+
+<div class="box why">
+  <span class="label">💡 為什麼面積／體積伸縮因子恰好是 Jacobian 行列式的絕對值？</span>
+  <p><strong>1. 二維幾何推導（局部線性化＋外積／二階行列式）</strong>：在 $uv$ 平面中取一個極小的正交矩形 $[u_0, u_0+\Delta u]\times[v_0, v_0+\Delta v]$，面積為 $\Delta u\,\Delta v$。把位置向量記為 $\mathbf{r}(u,v) = ( x(u,v), y(u,v))$。由一階全微分近似（局部線性化）：</p>
+  <ul>
+    <li>下底邊（固定 $v=v_0$，$u$ 增加 $\Delta u$）被映射成近似向量 $\mathbf{r}(u_0+\Delta u, v_0) - \mathbf{r}(u_0,v_0) \approx \mathbf{r}_u(u_0,v_0)\,\Delta u = \left( \dfrac{\partial x}{\partial u},\,\dfrac{\partial y}{\partial u}\right) \Delta u$；</li>
+    <li>左側邊（固定 $u=u_0$，$v$ 增加 $\Delta v$）被映射成近似向量 $\mathbf{r}(u_0, v_0+\Delta v) - \mathbf{r}(u_0,v_0) \approx \mathbf{r}_v(u_0,v_0)\,\Delta v = \left( \dfrac{\partial x}{\partial v},\,\dfrac{\partial y}{\partial v}\right) \Delta v$。</li>
+  </ul>
+  <p>因此原矩形在 $xy$ 平面上的像（圖 5 右側）近似為這兩個切向量所張成的<strong>平行四邊形</strong>。由<a href="../senior_grade2/lesson_12_行列式與克拉瑪公式.html">高中二年級第 12 課〈行列式與克拉瑪公式〉</a>二階行列式與面積（或視作三維向量取外積長度 $\|\mathbf{r}_u\times\mathbf{r}_v\|$），該平行四邊形的面積為：</p>
+  $$\Delta A \approx \bigl\|\mathbf{r}_u\Delta u \times \mathbf{r}_v\Delta v\bigr\| = \left|\det\begin{pmatrix} x_u & x_v \\ y_u & y_v \end{pmatrix}\right|\Delta u\,\Delta v = \left|\frac{\partial(x,y)}{\partial(u,v)}\right|\Delta u\,\Delta v.$$
+  <p><strong>2. 三維幾何推導（局部線性化＋混合積／三階行列式）</strong>：同理，在 $uvw$ 空間取微小長方體 $[u_0,u_0+\Delta u]\times[v_0,v_0+\Delta v]\times[w_0,w_0+\Delta w]$，記 $\mathbf{r}(u,v,w)=( x,y,z)$。其三條正交稜邊經 $T$ 映射為三個近似切向量 $\mathbf{r}_u\Delta u$、$\mathbf{r}_v\Delta v$、$\mathbf{r}_w\Delta w$，張成一個微小<strong>平行六面體</strong>。由<a href="lesson_9_空間解析幾何、二次曲面與向量值函數.html">本冊第 9 課</a>定理 2（混合積之幾何體積意義）與<a href="../senior_grade2/lesson_12_行列式與克拉瑪公式.html">高中二年級第 12 課</a>三階行列式與體積，該平行六面體的體積精確為三切向量之混合積絕對值：</p>
+  $$\Delta V \approx \Bigl|\bigl(\mathbf{r}_u\Delta u \times \mathbf{r}_v\Delta v\bigr)\cdot\bigl(\mathbf{r}_w\Delta w\bigr)\Bigr| = \left|\frac{\partial(x,y,z)}{\partial(u,v,w)}\right|\Delta u\,\Delta v\,\Delta w.$$
+  <p>必須加上<strong>絕對值</strong>，因為行列式本身帶有定向正負號（例如反轉坐標軸會讓行列式變負），但面積微元 $dA$ 與體積微元 $dV$ 永遠是非負的幾何量！</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 580 270" width="580" height="270" style="max-width:580px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二維 Jacobian 網格變換與局部平行四邊形面積示意圖">
+  <defs>
+    <marker id="arr14-5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+    </marker>
+    <marker id="arr14-5r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr14-5b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+  <text x="136" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">參數平面 (u, v)：正交矩形微元</text>
+  <line x1="40" y1="224" x2="246" y2="224" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#arr14-5)"/>
+  <line x1="54" y1="236" x2="54" y2="42" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#arr14-5)"/>
+  <text x="252" y="228" font-size="12" fill="#5f6b7a" font-style="italic">u</text>
+  <text x="48" y="36" font-size="12" fill="#5f6b7a" font-style="italic">v</text>
+  <line x1="78.8" y1="201.6" x2="78.8" y2="67.2" stroke="#93c5fd" stroke-width="1.2"/><line x1="116.0" y1="201.6" x2="116.0" y2="67.2" stroke="#93c5fd" stroke-width="1.2"/><line x1="153.2" y1="201.6" x2="153.2" y2="67.2" stroke="#93c5fd" stroke-width="1.2"/><line x1="190.4" y1="201.6" x2="190.4" y2="67.2" stroke="#93c5fd" stroke-width="1.2"/><line x1="227.6" y1="201.6" x2="227.6" y2="67.2" stroke="#93c5fd" stroke-width="1.2"/><line x1="78.8" y1="201.6" x2="227.6" y2="201.6" stroke="#93c5fd" stroke-width="1.2"/><line x1="78.8" y1="168.0" x2="227.6" y2="168.0" stroke="#93c5fd" stroke-width="1.2"/><line x1="78.8" y1="134.4" x2="227.6" y2="134.4" stroke="#93c5fd" stroke-width="1.2"/><line x1="78.8" y1="100.8" x2="227.6" y2="100.8" stroke="#93c5fd" stroke-width="1.2"/><line x1="78.8" y1="67.2" x2="227.6" y2="67.2" stroke="#93c5fd" stroke-width="1.2"/>
+  <polygon points="116.0,168.0 153.2,168.0 153.2,134.4 116.0,134.4" fill="#bfdbfe" fill-opacity="0.82" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="116.0" cy="168.0" r="3.4" fill="#dc2626"/>
+  <text x="134.6" y="183.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Δu</text>
+  <text x="108.0" y="155.2" text-anchor="end" font-size="11.5" font-weight="700" fill="#1e3a8a">Δv</text>
+  <text x="140" y="256" text-anchor="middle" font-size="11.5" fill="#475569">面積 Δu Δv</text>
+
+  <!-- Mapping arrow in middle -->
+  <path d="M 254,132 Q 286,112 318,132" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arr14-5)"/>
+  <text x="286" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e" font-style="italic">T(u, v)</text>
+
+  <text x="442" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">目標平面 (x, y)：局部平行四邊形</text>
+  <line x1="326" y1="226" x2="554" y2="226" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#arr14-5)"/>
+  <line x1="338" y1="238" x2="338" y2="42" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#arr14-5)"/>
+  <text x="559" y="230" font-size="12" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="332" y="36" font-size="12" fill="#5f6b7a" font-style="italic">y</text>
+  <path d="M 362.2,205.1 L 363.5,200.8 L 364.9,196.5 L 366.4,192.2 L 367.9,187.9 L 369.6,183.5 L 371.3,179.2 L 373.1,174.9 L 375.0,170.6 L 377.0,166.3 L 379.0,161.9 L 381.2,157.6 L 383.4,153.3 L 385.7,149.0 L 388.1,144.7 L 390.6,140.3 L 393.1,136.0 L 395.8,131.7 L 398.5,127.4 L 401.3,123.1 L 404.2,118.7 L 407.2,114.4 L 410.2,110.1 L 413.4,105.8 L 416.6,101.5" fill="none" stroke="#99f6e4" stroke-width="1.3"/><path d="M 391.8,197.2 L 393.1,192.9 L 394.5,188.6 L 396.0,184.2 L 397.6,179.9 L 399.2,175.6 L 400.9,171.3 L 402.7,167.0 L 404.6,162.6 L 406.6,158.3 L 408.7,154.0 L 410.8,149.7 L 413.0,145.4 L 415.3,141.0 L 417.7,136.7 L 420.2,132.4 L 422.8,128.1 L 425.4,123.8 L 428.1,119.4 L 430.9,115.1 L 433.8,110.8 L 436.8,106.5 L 439.9,102.2 L 443.0,97.8 L 446.2,93.5" fill="none" stroke="#99f6e4" stroke-width="1.3"/><path d="M 421.4,186.1 L 422.8,181.8 L 424.2,177.5 L 425.6,173.2 L 427.2,168.9 L 428.8,164.5 L 430.6,160.2 L 432.4,155.9 L 434.3,151.6 L 436.2,147.3 L 438.3,142.9 L 440.4,138.6 L 442.7,134.3 L 445.0,130.0 L 447.4,125.7 L 449.8,121.3 L 452.4,117.0 L 455.0,112.7 L 457.8,108.4 L 460.6,104.1 L 463.5,99.7 L 466.4,95.4 L 469.5,91.1 L 472.6,86.8 L 475.9,82.5" fill="none" stroke="#99f6e4" stroke-width="1.3"/><path d="M 451.1,172.0 L 452.4,167.7 L 453.8,163.3 L 455.3,159.0 L 456.8,154.7 L 458.5,150.4 L 460.2,146.1 L 462.0,141.7 L 463.9,137.4 L 465.9,133.1 L 467.9,128.8 L 470.1,124.5 L 472.3,120.1 L 474.6,115.8 L 477.0,111.5 L 479.5,107.2 L 482.0,102.9 L 484.7,98.5 L 487.4,94.2 L 490.2,89.9 L 493.1,85.6 L 496.1,81.3 L 499.1,76.9 L 502.3,72.6 L 505.5,68.3" fill="none" stroke="#99f6e4" stroke-width="1.3"/><path d="M 480.7,154.7 L 482.0,150.4 L 483.4,146.1 L 484.9,141.7 L 486.5,137.4 L 488.1,133.1 L 489.8,128.8 L 491.6,124.5 L 493.5,120.1 L 495.5,115.8 L 497.6,111.5 L 499.7,107.2 L 501.9,102.9 L 504.3,98.5 L 506.6,94.2 L 509.1,89.9 L 511.7,85.6 L 514.3,81.3 L 517.0,76.9 L 519.9,72.6 L 522.7,68.3 L 525.7,64.0 L 528.8,59.7 L 531.9,55.3 L 535.1,51.0" fill="none" stroke="#99f6e4" stroke-width="1.3"/><path d="M 362.2,205.1 L 367.1,204.0 L 372.0,202.8 L 377.0,201.6 L 381.9,200.2 L 386.9,198.7 L 391.8,197.2 L 396.7,195.6 L 401.7,193.9 L 406.6,192.1 L 411.6,190.2 L 416.5,188.2 L 421.4,186.1 L 426.4,184.0 L 431.3,181.8 L 436.3,179.4 L 441.2,177.0 L 446.1,174.5 L 451.1,172.0 L 456.0,169.3 L 461.0,166.6 L 465.9,163.7 L 470.8,160.8 L 475.8,157.8 L 480.7,154.7" fill="none" stroke="#99f6e4" stroke-width="1.3"/><path d="M 371.3,179.2 L 376.2,178.1 L 381.2,176.9 L 386.1,175.6 L 391.0,174.3 L 396.0,172.8 L 400.9,171.3 L 405.9,169.7 L 410.8,167.9 L 415.7,166.1 L 420.7,164.3 L 425.6,162.3 L 430.6,160.2 L 435.5,158.1 L 440.4,155.8 L 445.4,153.5 L 450.3,151.1 L 455.3,148.6 L 460.2,146.1 L 465.1,143.4 L 470.1,140.6 L 475.0,137.8 L 480.0,134.9 L 484.9,131.9 L 489.8,128.8" fill="none" stroke="#99f6e4" stroke-width="1.3"/><path d="M 383.4,153.3 L 388.3,152.2 L 393.3,151.0 L 398.2,149.7 L 403.1,148.4 L 408.1,146.9 L 413.0,145.4 L 418.0,143.7 L 422.9,142.0 L 427.8,140.2 L 432.8,138.3 L 437.7,136.4 L 442.7,134.3 L 447.6,132.2 L 452.5,129.9 L 457.5,127.6 L 462.4,125.2 L 467.4,122.7 L 472.3,120.1 L 477.2,117.5 L 482.2,114.7 L 487.1,111.9 L 492.1,109.0 L 497.0,105.9 L 501.9,102.9" fill="none" stroke="#99f6e4" stroke-width="1.3"/><path d="M 398.5,127.4 L 403.4,126.3 L 408.4,125.1 L 413.3,123.8 L 418.2,122.4 L 423.2,121.0 L 428.1,119.4 L 433.1,117.8 L 438.0,116.1 L 442.9,114.3 L 447.9,112.4 L 452.8,110.4 L 457.8,108.4 L 462.7,106.2 L 467.6,104.0 L 472.6,101.7 L 477.5,99.3 L 482.5,96.8 L 487.4,94.2 L 492.3,91.5 L 497.3,88.8 L 502.2,86.0 L 507.2,83.0 L 512.1,80.0 L 517.0,76.9" fill="none" stroke="#99f6e4" stroke-width="1.3"/><path d="M 416.6,101.5 L 421.5,100.4 L 426.5,99.2 L 431.4,97.9 L 436.3,96.5 L 441.3,95.1 L 446.2,93.5 L 451.2,91.9 L 456.1,90.2 L 461.0,88.4 L 466.0,86.5 L 470.9,84.5 L 475.9,82.5 L 480.8,80.3 L 485.7,78.1 L 490.7,75.8 L 495.6,73.4 L 500.6,70.9 L 505.5,68.3 L 510.4,65.6 L 515.4,62.9 L 520.3,60.0 L 525.3,57.1 L 530.2,54.1 L 535.1,51.0" fill="none" stroke="#99f6e4" stroke-width="1.3"/>
+  <path d="M 400.9,171.3 L 403.4,170.5 L 405.9,169.7 L 408.3,168.8 L 410.8,167.9 L 413.3,167.1 L 415.7,166.1 L 418.2,165.2 L 420.7,164.3 L 423.1,163.3 L 425.6,162.3 L 428.1,161.3 L 430.6,160.2 L 430.6,160.2 L 431.5,158.1 L 432.4,155.9 L 433.3,153.7 L 434.3,151.6 L 435.2,149.4 L 436.2,147.3 L 437.3,145.1 L 438.3,142.9 L 439.4,140.8 L 440.4,138.6 L 441.5,136.5 L 442.7,134.3 L 442.7,134.3 L 440.2,135.3 L 437.7,136.4 L 435.3,137.4 L 432.8,138.3 L 430.3,139.3 L 427.8,140.2 L 425.4,141.1 L 422.9,142.0 L 420.4,142.9 L 418.0,143.7 L 415.5,144.6 L 413.0,145.4 L 413.0,145.4 L 411.9,147.5 L 410.8,149.7 L 409.7,151.8 L 408.7,154.0 L 407.6,156.2 L 406.6,158.3 L 405.6,160.5 L 404.6,162.6 L 403.7,164.8 L 402.7,167.0 L 401.8,169.1 L 400.9,171.3 Z" fill="#99f6e4" fill-opacity="0.72" stroke="#0f766e" stroke-width="1.8"/>
+  <!-- Tangent parallelogram dashed edges -->
+  <line x1="430.6" y1="161.8" x2="441.2" y2="135.9" stroke="#475569" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <line x1="411.5" y1="145.4" x2="441.2" y2="135.9" stroke="#475569" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <!-- Tangent vectors -->
+  <line x1="400.9" y1="171.3" x2="430.6" y2="161.8" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr14-5r)"/>
+  <line x1="400.9" y1="171.3" x2="411.5" y2="145.4" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arr14-5b)"/>
+  <circle cx="400.9" cy="171.3" r="3.4" fill="#dc2626"/>
+  <text x="435.6" y="171.8" font-size="11" font-weight="700" fill="#dc2626" paint-order="stroke" stroke="#fff" stroke-width="3">rᵤ Δu</text>
+  <text x="379.5" y="141.4" font-size="11" font-weight="700" fill="#1d4ed8" paint-order="stroke" stroke="#fff" stroke-width="3">rᵥ Δv</text>
+  <text x="442" y="256" text-anchor="middle" font-size="11.5" fill="#475569">面積 ≈ |∂(x,y)/∂(u,v)| Δu Δv</text>
+</svg>
+  <figcaption>圖 5：左圖為參數平面 $(u,v)$ 中的正交網格與微小矩形 $\Delta u\Delta v$；右圖展示經非線性 $C^1$ 映射 $T(u,v)$ 變換至 $(x,y)$ 平面的曲線網格，微小矩形的像緊貼由切向量 $\mathbf{r}_u\Delta u$ 與 $\mathbf{r}_v\Delta v$ 張成的平行四邊形，其面積伸縮倍率即為 Jacobian 絕對值 $\left|\frac{\partial(x,y)}{\partial(u,v)}\right|$。</figcaption>
+</figure>
+
+<div class="box thm">
+  <span class="label">📐 定理 5（一般重積分變數變換定理；一般 $C^1$ 微分同胚之嚴格證明本課不證）</span>
+  <p><strong>1. 二維版本</strong>：設 $T(u,v)=(x(u,v),y(u,v))$ 為 $C^1$ 映射，將 $uv$ 平面上的閉有界可積區域 $S$ 映成 $xy$ 平面上的閉有界區域 $D = T(S)$，且 $T$ 在 $S$ 的內部為一對一（即由 $S$ 的內部雙射到其像集，允許在面積為零的邊界上非一對一或 Jacobian 為零），其 Jacobian $\frac{\partial(x,y)}{\partial(u,v)}$ 在 $S$ 內部不為零。若 $f(x,y)$ 在 $D$ 上連續，則</p>
+  $$\iint_D f(x,y)\,dx\,dy = \iint_S f\bigl(x(u,v),\,y(u,v)\bigr)\left|\frac{\partial(x,y)}{\partial(u,v)}\right|du\,dv.$$
+  <p><strong>2. 三維版本</strong>：設 $T(u,v,w)=(x,y,z)$ 為 $C^1$ 映射，將 $uvw$ 空間的閉有界可積立體 $G$ 映成 $xyz$ 空間的立體 $E = T(G)$，在 $G$ 內部為一對一且 $\frac{\partial(x,y,z)}{\partial(u,v,w)}\ne 0$（允許在體積為零的邊界上退化）。若 $f(x,y,z)$ 在 $E$ 上連續，則</p>
+  $$\iiint_E f(x,y,z)\,dx\,dy\,dz = \iiint_G f\bigl(x(u,v,w),y(u,v,w),z(u,v,w)\bigr)\left|\frac{\partial(x,y,z)}{\partial(u,v,w)}\right|du\,dv\,dw.$$
+  <p><em>（註：上述一般 $C^1$ 微分同胚變數變換定理的嚴格證明需使用高維分割細化估計、Sard 引理或外微分形式與 Stokes 定理，超出大一微積分篇幅，本課不證，但我們已透過局部線性化與混合積給出完整的幾何推導。）</em></p>
+</div>
+
+<p>實作題目時，題目給的邊界往往直接呈現 $u=u(x,y)$、$v=v(x,y)$ 的形式（例如 $u=xy$、$v=y/x$）。如果硬要反解出 $x(u,v)$、$y(u,v)$ 再偏微分，不僅繁瑣還容易引入根號！此時，<strong>反 Jacobian 性質</strong>能讓你直接對 $(x,y)$ 偏微後取倒數，秒殺 Jacobian：</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 6（反 Jacobian 性質，Inverse Jacobian Formula）</span>
+  <p>設 $T:(u,v)\mapsto(x,y)$ 與其反映射 $T^{-1}:(x,y)\mapsto(u,v)$ 皆為 $C^1$ 映射，且在對應區域上 $\dfrac{\partial(u,v)}{\partial(x,y)}\ne 0$，則</p>
+  $$\frac{\partial(x,y)}{\partial(u,v)} = \left(\frac{\partial(u,v)}{\partial(x,y)}\right)^{-1}, \qquad \text{故}\quad \left|\frac{\partial(x,y)}{\partial(u,v)}\right| = \frac{1}{\left|\dfrac{\partial(u,v)}{\partial(x,y)}\right|}.$$
+  <p>三維情形完全相同：$\displaystyle\frac{\partial(x,y,z)}{\partial(u,v,w)} = \left(\frac{\partial(u,v,w)}{\partial(x,y,z)}\right)^{-1}$。</p>
+  <details><summary>看完整證明</summary><div>
+    <p><strong>證明</strong>：由反函數關係 $T^{-1}\bigl(T(u,v)\bigr) = (u,v)$，兩邊套用<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課</a>定理 3（高維連鎖律的 Jacobian 矩陣乘法形式），恆等映射的 Jacobian 矩陣為單位矩陣 $I_2$，因此</p>
+    $$D(T^{-1})\bigl(T(u,v)\bigr) \cdot DT(u,v) = I_2.$$
+    <p>兩邊同時取行列式，並利用<a href="../senior_grade2/lesson_13_矩陣.html">高中二年級第 13 課〈矩陣〉</a>的乘積行列式性質 $\det(AB)=\det(A)\det(B)$（該課證明二階情形，三階同樣成立，本課不證），並注意單位矩陣的行列式為 $1$：</p>
+    $$\frac{\partial(u,v)}{\partial(x,y)} \cdot \frac{\partial(x,y)}{\partial(u,v)} = 1.$$
+    <p>因 $\frac{\partial(u,v)}{\partial(x,y)}\ne 0$，兩邊同除以該值即得 $\dfrac{\partial(x,y)}{\partial(u,v)} = \left(\dfrac{\partial(u,v)}{\partial(x,y)}\right)^{-1}$。三維情形將 $I_2$ 換為 $I_3$，完全相同地取三階行列式乘積即證。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<h3>4.2 Jacobian 大統一與 2D / 3D 實戰變換</h3>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 14（Jacobian 大統一：嚴格算出極坐標、柱坐標與球坐標伸縮因子）</span>
+  <p>利用定義 5 與定理 5，分別嚴格計算以下三種坐標變換的 Jacobian 行列式，並說明其絕對值為何與第 13 課及本課第二、三節之微元公式完全一致：</p>
+  <ol>
+    <li>二維極坐標：$x = r\cos\theta,\ y = r\sin\theta$（$r\ge 0,\ 0\le\theta\le 2\pi$）。</li>
+    <li>三維柱坐標：$x = r\cos\theta,\ y = r\sin\theta,\ z = z$（$r\ge 0,\ 0\le\theta\le 2\pi$）。</li>
+    <li>三維球坐標：$x = \rho\sin\phi\cos\theta,\ y = \rho\sin\phi\sin\theta,\ z = \rho\cos\phi$（$\rho\ge 0,\ 0\le\phi\le\pi,\ 0\le\theta\le 2\pi$）。</li>
+  </ol>
+  <details><summary>看完整證明</summary><div>
+    <p><strong>(1) 極坐標（呼應第 13 課 $dA = r\,dr\,d\theta$）：</strong></p>
+    $$\frac{\partial(x,y)}{\partial(r,\theta)} = \det\begin{pmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta \end{pmatrix} = r\cos^2\theta - (-r\sin^2\theta) = r(\cos^2\theta + \sin^2\theta) = r.$$
+    <p>因 $r\ge 0$，故 $\left|\dfrac{\partial(x,y)}{\partial(r,\theta)}\right| = r$（在邊界 $r=0$ 處退化不影響積分），證得 $dA = r\,dr\,d\theta$！</p>
+    <p><strong>(2) 柱坐標（驗證本課定理 3）：</strong></p>
+    $$\frac{\partial(x,y,z)}{\partial(r,\theta,z)} = \det\begin{pmatrix} \cos\theta & -r\sin\theta & 0 \\ \sin\theta & r\cos\theta & 0 \\ 0 & 0 & 1 \end{pmatrix} = 1\cdot\det\begin{pmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta \end{pmatrix} = r.$$
+    <p>因 $r\ge 0$，故 $\left|\dfrac{\partial(x,y,z)}{\partial(r,\theta,z)}\right| = r$，證得 $dV = r\,dz\,dr\,d\theta$！</p>
+    <p><strong>(3) 球坐標（驗證本課定理 4）：</strong></p>
+    $$\frac{\partial(x,y,z)}{\partial(\rho,\phi,\theta)} = \det\begin{pmatrix} \sin\phi\cos\theta & \rho\cos\phi\cos\theta & -\rho\sin\phi\sin\theta \\ \sin\phi\sin\theta & \rho\cos\phi\sin\theta & \rho\sin\phi\cos\theta \\ \cos\phi & -\rho\sin\phi & 0 \end{pmatrix}.$$
+    <p>沿第三列（含一個 $0$）展開此三階行列式：</p>
+    $$\begin{aligned}
+    \frac{\partial(x,y,z)}{\partial(\rho,\phi,\theta)} &= \cos\phi\det\begin{pmatrix} \rho\cos\phi\cos\theta & -\rho\sin\phi\sin\theta \\ \rho\cos\phi\sin\theta & \rho\sin\phi\cos\theta \end{pmatrix} - (-\rho\sin\phi)\det\begin{pmatrix} \sin\phi\cos\theta & -\rho\sin\phi\sin\theta \\ \sin\phi\sin\theta & \rho\sin\phi\cos\theta \end{pmatrix} \\
+    &= \cos\phi\cdot\bigl(\rho^2\cos\phi\sin\phi\cos^2\theta + \rho^2\cos\phi\sin\phi\sin^2\theta\bigr) \\
+    &\quad + \rho\sin\phi\cdot\bigl(\rho\sin^2\phi\cos^2\theta + \rho\sin^2\phi\sin^2\theta\bigr) \\
+    &= \rho^2\sin\phi\cos^2\phi + \rho^2\sin^3\phi = \rho^2\sin\phi\bigl(\cos^2\phi + \sin^2\phi\bigr) = \rho^2\sin\phi.
+    \end{aligned}$$
+    <p>由於在標準約定 $\rho\ge 0$ 且 $\phi\in[0,\pi]$ 下恆有 $\sin\phi\ge 0$，故 $\left|\dfrac{\partial(x,y,z)}{\partial(\rho,\phi,\theta)}\right| = \rho^2\sin\phi$，嚴格統一得出 $dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta$！$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 15（2D 線性變換：平行四邊形區域＋反 Jacobian 技巧）</span>
+  <p>計算二重積分 $\displaystyle\iint_D (x + 2y)\,dA$，其中 $D$ 為由四條直線 $x - y = 0$、$x - y = 2$、$x + 2y = 1$、$x + 2y = 4$ 所圍成的平行四邊形區域。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>第一步：設計變換並化簡區域。</strong></p>
+    <p>觀察邊界成對出現 $x-y$ 與 $x+2y$，直接令</p>
+    $$u = x - y,\qquad v = x + 2y.$$
+    <p>在此變換下，平行四邊形 $D$ 被瞬間拉直為 $uv$ 平面上的常數邊界閉矩形 $S = [0,2]\times[1,4]$，且被積函數 $x+2y$ 直接就是 $v$！</p>
+    <p><strong>第二步：用反 Jacobian（定理 6）計算伸縮因子。</strong></p>
+    <p>完全不需反解 $x, y$，直接求 $\dfrac{\partial(u,v)}{\partial(x,y)}$：</p>
+    $$\frac{\partial(u,v)}{\partial(x,y)} = \det\begin{pmatrix} u_x & u_y \\ v_x & v_y \end{pmatrix} = \det\begin{pmatrix} 1 & -1 \\ 1 & 2 \end{pmatrix} = 1\cdot 2 - (-1)\cdot 1 = 3.$$
+    <p>由定理 6，正變換的 Jacobian 絕對值為 $\left|\dfrac{\partial(x,y)}{\partial(u,v)}\right| = \dfrac{1}{|3|} = \dfrac{1}{3}$。</p>
+    <p><strong>第三步：代入定理 5 求值。</strong></p>
+    $$\iint_D (x+2y)\,dA = \int_1^4 \int_0^2 v\cdot\frac{1}{3}\,du\,dv = \frac{1}{3}\cdot 2\cdot\left[\frac{v^2}{2}\right]_1^4 = \frac{2}{3}\cdot\frac{16 - 1}{2} = 5.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 16（2D 非線性變換：雙曲線與射線圍成之彎曲區域）</span>
+  <p>計算二重積分 $\displaystyle\iint_D xy\,dA$，其中 $D$ 為第一象限內由雙曲線 $xy = 1$、$xy = 4$ 與射線 $y = x$、$y = 4x$ 所圍成的區域。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>第一步：由邊界讀取最自然的非線性變換。</strong></p>
+    <p>四條邊界可改寫為 $xy=1$、$xy=4$、$\dfrac{y}{x}=1$、$\dfrac{y}{x}=4$，因此令</p>
+    $$u = xy,\qquad v = \frac{y}{x}.$$
+    <p>在第一象限（$x\gt 0, y\gt 0$）內，此映射為一對一 $C^1$ 映射（因 $x=\sqrt{u/v},\ y=\sqrt{uv}$ 唯一決定），並將彎曲區域 $D$ 映射為正方形 $S = [1,4]\times[1,4]$，被積函數 $xy = u$。</p>
+    <p><strong>第二步：用反 Jacobian 計算伸縮因子。</strong></p>
+    $$\frac{\partial(u,v)}{\partial(x,y)} = \det\begin{pmatrix} y & x \\ -\dfrac{y}{x^2} & \dfrac{1}{x} \end{pmatrix} = \frac{y}{x} - \left(-\frac{y}{x}\right) = \frac{2y}{x} = 2v.$$
+    <p>由於 $v\gt 0$，由定理 6 得 $\left|\dfrac{\partial(x,y)}{\partial(u,v)}\right| = \dfrac{1}{2v}$。</p>
+    <p><strong>第三步：代入定理 5 分離變數積分。</strong></p>
+    $$\begin{aligned}
+    \iint_D xy\,dA &= \int_1^4 \int_1^4 u\cdot\frac{1}{2v}\,du\,dv = \frac{1}{2}\left(\int_1^4 u\,du\right)\left(\int_1^4 \frac{1}{v}\,dv\right) \\
+    &= \frac{1}{2}\cdot\left[\frac{u^2}{2}\right]_1^4\cdot\Bigl[\ln v\Bigr]_1^4 = \frac{1}{2}\cdot\frac{15}{2}\cdot\ln 4 = \frac{15}{4}\cdot(2\ln 2) = \frac{15}{2}\ln 2.
+    \end{aligned}$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 17（3D 橢球體積公式與橢球上的三重積分）</span>
+  <p>設 $a,b,c\gt 0$，考慮三維實心橢球 $E = \left\{(x,y,z)\in\mathbb{R}^3 \;\middle|\; \dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}\le 1\right\}$。利用線性變換 $x = au,\ y = bv,\ z = cw$ 完成以下計算：</p>
+  <ol>
+    <li>證明橢球 $E$ 的體積為 $V(E) = \dfrac{4}{3}\pi abc$。</li>
+    <li>計算三重積分 $\displaystyle\iiint_E \left(\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}\right)dV$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>第一步：計算線性縮放變換的 Jacobian 與新區域。</strong></p>
+    <p>令 $x = au,\ y = bv,\ z = cw$，則橢球 $E$ 被拉成 $uvw$ 空間中的<strong>單位球</strong> $B_1: u^2+v^2+w^2\le 1$！其三維 Jacobian 為對角矩陣的行列式：</p>
+    $$\frac{\partial(x,y,z)}{\partial(u,v,w)} = \det\begin{pmatrix} a & 0 & 0 \\ 0 & b & 0 \\ 0 & 0 & c \end{pmatrix} = abc \gt 0.$$
+    <p><strong>(1) 橢球體積：</strong>由定理 5 搭配例題 10(1) 單位球體積 $\frac{4}{3}\pi$：</p>
+    $$V(E) = \iiint_E 1\,dV = \iiint_{B_1} abc\,du\,dv\,dw = abc\cdot V(B_1) = \frac{4}{3}\pi abc.$$
+    <p><strong>(2) 橢球上三重積分：</strong>代入 $x=au, y=bv, z=cw$ 後，被積函數化為 $u^2+v^2+w^2$，接著對單位球 $B_1$ 改用球坐標（$\rho\in[0,1],\ \phi\in[0,\pi],\ \theta\in[0,2\pi]$）：</p>
+    $$\begin{aligned}
+    \iiint_E \left(\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}\right)dV &= abc \iiint_{B_1} (u^2+v^2+w^2)\,du\,dv\,dw \\
+    &= abc \int_0^{2\pi}\int_0^\pi\int_0^1 \rho^2\cdot\rho^2\sin\phi\,d\rho\,d\phi\,d\theta \\
+    &= abc\cdot(2\pi)\cdot(2)\cdot\left[\frac{\rho^5}{5}\right]_0^1 = \frac{4}{5}\pi abc.
+    \end{aligned}$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 18（3D 線性變換：平行六面體上的三重積分）</span>
+  <p>計算三重積分 $\displaystyle\iiint_E (x + y + z)\,dV$，其中 $E$ 為由六個平面 $x-y=0$、$x-y=1$、$y-z=0$、$y-z=2$、$x+y+z=0$、$x+y+z=3$ 所圍成的平行六面體。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>第一步：設定三維線性變換。</strong></p>
+    <p>令 $u = x - y$、$v = y - z$、$w = x + y + z$，則平行六面體 $E$ 對應至 $uvw$ 空間中的閉長方體 $G = [0,1]\times[0,2]\times[0,3]$，且被積函數 $x+y+z = w$。</p>
+    <p><strong>第二步：以三維反 Jacobian 求體積伸縮率。</strong></p>
+    $$\frac{\partial(u,v,w)}{\partial(x,y,z)} = \det\begin{pmatrix} 1 & -1 & 0 \\ 0 & 1 & -1 \\ 1 & 1 & 1 \end{pmatrix} = 1\cdot(1-(-1)) - (-1)\cdot(0-(-1)) + 0 = 2 + 1 = 3.$$
+    <p>由定理 6 知 $\left|\dfrac{\partial(x,y,z)}{\partial(u,v,w)}\right| = \dfrac{1}{3}$。</p>
+    <p><strong>第三步：在長方體 $G$ 上積分。</strong></p>
+    $$\iiint_E (x+y+z)\,dV = \int_0^3\int_0^2\int_0^1 w\cdot\frac{1}{3}\,du\,dv\,dw = \frac{1}{3}\cdot 1\cdot 2\cdot\left[\frac{w^2}{2}\right]_0^3 = \frac{2}{3}\cdot\frac{9}{2} = 3.$$
+  </div></details>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、三維幾何與物理應用：質量、質心、轉動慣量與空間平均值</h2>
+
+<p>把<a href="lesson_13_二重積分、極坐標變換與含參變數積分.html">第 13 課</a>二維薄板的質量、質心與轉動慣量直接推升至三維空間立體 $E\subset\mathbb{R}^3$，我們只需將面積微元 $dA$ 換成體積微元 $dV$，將面密度換成連續非負的<strong>體密度函數 $\delta(x,y,z)\ge 0$</strong>（為避免與球坐標徑長 $\rho$ 混淆，三維物理應用常以 $\delta$ 表示體密度）。</p>
+
+<div class="box def">
+  <span class="label">📘 定義 6（三維立體之質量、質心、轉動慣量與空間平均值）</span>
+  <p>設空間立體 $E\subset\mathbb{R}^3$ 具有正體積 $V(E)=\iiint_E 1\,dV \gt 0$，體密度函數 $\delta(x,y,z)\ge 0$ 在 $E$ 上連續且總質量 $M\gt 0$：</p>
+  <ol>
+    <li><strong>總質量（Total Mass）</strong>：$\displaystyle M = \iiint_E \delta(x,y,z)\,dV$。</li>
+    <li><strong>對三個坐標面的靜力矩（First Moments）與質心（Center of Mass）</strong>：點 $(x,y,z)$ 到 $yz$ 平面、$xz$ 平面、$xy$ 平面的有號距離分別為 $x$、$y$、$z$，故定義
+    $$M_{yz} = \iiint_E x\,\delta\,dV,\qquad M_{xz} = \iiint_E y\,\delta\,dV,\qquad M_{xy} = \iiint_E z\,\delta\,dV,$$
+    質心坐標為 $\displaystyle(\bar{x},\bar{y},\bar{z}) = \left(\frac{M_{yz}}{M},\;\frac{M_{xz}}{M},\;\frac{M_{xy}}{M}\right)$。若密度 $\delta$ 為正值常數，質心與密度無關，稱為立體 $E$ 的<strong>形心（Centroid）</strong>。</li>
+    <li><strong>對三坐標軸的轉動慣量（Moments of Inertia）</strong>：點 $(x,y,z)$ 到 $x$ 軸、$y$ 軸、$z$ 軸的垂直距離平方分別為 $y^2+z^2$、$x^2+z^2$、$x^2+y^2$，故定義
+    $$I_x = \iiint_E (y^2+z^2)\,\delta\,dV,\qquad I_y = \iiint_E (x^2+z^2)\,\delta\,dV,\qquad I_z = \iiint_E (x^2+y^2)\,\delta\,dV.$$</li>
+    <li><strong>空間函數平均值（Average Value）</strong>：連續函數 $f(x,y,z)$ 在立體 $E$ 上的平均值定義為
+    $$f_{\text{avg}} = \frac{1}{V(E)}\iiint_E f(x,y,z)\,dV.$$</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 19（非均勻直圓錐的總質量與質心坐標）</span>
+  <p>一個倒立直圓錐 $E$ 的頂點在原點、底面圓半徑為 $R$、總高為 $H$，即 $\dfrac{H}{R}\sqrt{x^2+y^2} \le z \le H$。設其體密度與高度 $z$ 成正比：$\delta(x,y,z) = k z$（常數 $k\gt 0$）。求圓錐的總質量 $M$ 與質心坐標 $(\bar{x},\bar{y},\bar{z})$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>第一步：善用對稱性與柱坐標設定。</strong></p>
+    <p>由於立體 $E$ 與密度函數 $\delta = kz$ 對 $xz$ 平面（$y\mapsto -y$）及 $yz$ 平面（$x\mapsto -x$）皆完全對稱，故靜力矩 $M_{yz} = 0$、$M_{xz} = 0$，直接得出 $\bar{x} = 0$、$\bar{y} = 0$！只需計算 $M$ 與 $M_{xy}$。</p>
+    <p>在柱坐標下，圓錐區域為 $0\le\theta\le 2\pi$、$0\le r\le R$、$\dfrac{H}{R}r \le z \le H$。</p>
+    <p><strong>第二步：計算總質量 $M$：</strong></p>
+    $$\begin{aligned}
+    M &= \int_0^{2\pi}\int_0^R\int_{(H/R)r}^H (kz)\,r\,dz\,dr\,d\theta = 2\pi k \int_0^R r\left[\frac{z^2}{2}\right]_{(H/R)r}^H dr \\
+    &= \pi k H^2 \int_0^R r\left(1 - \frac{r^2}{R^2}\right)dr = \pi k H^2 \left[\frac{r^2}{2} - \frac{r^4}{4R^2}\right]_0^R \\
+    &= \pi k H^2\left(\frac{R^2}{2} - \frac{R^2}{4}\right) = \frac{1}{4}\pi k R^2 H^2.
+    \end{aligned}$$
+    <p><strong>第三步：計算對 $xy$ 平面之靜力矩 $M_{xy}$ 與質心高度 $\bar{z}$：</strong></p>
+    $$\begin{aligned}
+    M_{xy} &= \int_0^{2\pi}\int_0^R\int_{(H/R)r}^H (kz^2)\,r\,dz\,dr\,d\theta = 2\pi k \int_0^R r\left[\frac{z^3}{3}\right]_{(H/R)r}^H dr \\
+    &= \frac{2\pi k H^3}{3}\int_0^R r\left(1 - \frac{r^3}{R^3}\right)dr = \frac{2\pi k H^3}{3}\left[\frac{r^2}{2} - \frac{r^5}{5R^3}\right]_0^R \\
+    &= \frac{2\pi k H^3}{3}\cdot\frac{3R^2}{10} = \frac{1}{5}\pi k R^2 H^3.
+    \end{aligned}$$
+    <p>因此質心高度為 $\bar{z} = \dfrac{M_{xy}}{M} = \dfrac{\frac{1}{5}\pi k R^2 H^3}{\frac{1}{4}\pi k R^2 H^2} = \dfrac{4}{5}H$，質心坐標為 $\left(0,\,0,\,\dfrac{4}{5}H\right)$。</p>
+    <p>（物理直覺檢驗：均勻倒立圓錐的形心在 $\frac{3}{4}H = 0.75H$；現在上方越靠近底蓋密度越大，質心自然往上移至 $\frac{4}{5}H = 0.8H$，完全符合直覺！）</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 20（剛體力學兩大經典轉動慣量：均勻實心圓柱與實心球）</span>
+  <p>設體密度為常數 $\delta\gt 0$，以三重積分推導以下兩個經典剛體對中心對稱軸（$z$ 軸）的轉動慣量 $I_z$（以總質量 $M$ 與半徑 $R$ 表示）：</p>
+  <ol>
+    <li>均勻實心圓柱 $E_1: x^2+y^2\le R^2,\ 0\le z\le H$（總質量 $M = \delta\pi R^2 H$）。</li>
+    <li>均勻實心球體 $E_2: x^2+y^2+z^2\le R^2$（總質量 $M = \dfrac{4}{3}\delta\pi R^3$）。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1) 均勻實心圓柱（柱坐標）：</strong></p>
+    <p>點到 $z$ 軸距離平方為 $x^2+y^2 = r^2$，故</p>
+    $$I_z = \delta \int_0^{2\pi}\int_0^R\int_0^H r^2\cdot r\,dz\,dr\,d\theta = \delta(2\pi)(H)\left[\frac{r^4}{4}\right]_0^R = \frac{1}{2}\delta\pi R^4 H = \frac{1}{2}(\delta\pi R^2 H)R^2 = \frac{1}{2}M R^2.$$
+    <p><strong>(2) 均勻實心球體（球坐標）：</strong></p>
+    <p>在球坐標下，點到 $z$ 軸的距離平方為 $x^2+y^2 = r^2 = \rho^2\sin^2\phi$。代入球坐標微元 $\rho^2\sin\phi\,d\rho\,d\phi\,d\theta$：</p>
+    $$\begin{aligned}
+    I_z &= \delta \int_0^{2\pi}\int_0^\pi\int_0^R (\rho^2\sin^2\phi)\,\rho^2\sin\phi\,d\rho\,d\phi\,d\theta \\
+    &= \delta\left(\int_0^{2\pi} d\theta\right)\left(\int_0^R \rho^4\,d\rho\right)\left(\int_0^\pi \sin^3\phi\,d\phi\right).
+    \end{aligned}$$
+    <p>計算 $\displaystyle\int_0^\pi \sin^3\phi\,d\phi = \int_0^\pi (1-\cos^2\phi)\sin\phi\,d\phi = \left[-\cos\phi + \frac{\cos^3\phi}{3}\right]_0^\pi = \left(1-\frac{1}{3}\right) - \left(-1+\frac{1}{3}\right) = \frac{4}{3}$。因此</p>
+    $$I_z = \delta(2\pi)\left(\frac{R^5}{5}\right)\left(\frac{4}{3}\right) = \frac{8}{15}\delta\pi R^5 = \frac{2}{5}\left(\frac{4}{3}\delta\pi R^3\right)R^2 = \frac{2}{5}M R^2.$$
+    <p>（比較物理意義：相同質量與半徑下，實心球的質量比實心圓柱更集中於旋轉軸附近，因此 $\frac{2}{5}MR^2 \lt \frac{1}{2}MR^2$，球體滾動起來更容易加速！）</p>
+  </div></details>
+</div>
+
+<div class="box tip">
+  <span class="label">🧭 實戰心法：三維對稱性消零與轉動慣量的坐標軸檢核</span>
+  <p>計算三維立體的質心與轉動慣量時，動筆積分前先做兩項快速檢查，往往能省下一半以上的計算量並避免低級錯誤：</p>
+  <ul>
+    <li><strong>靜力矩與對稱面配對</strong>：若立體 $E$ 與密度 $\delta(x,y,z)$ 同時關於 $yz$ 平面（$x\mapsto -x$）對稱，則 $x\delta$ 對 $x$ 為奇函數，立得 $M_{yz}=0 \implies \bar{x}=0$；關於 $xz$ 平面對稱則 $\bar{y}=0$；關於 $xy$ 平面對稱則 $\bar{z}=0$（嚴格證明見第六節例題 23）。</li>
+    <li><strong>轉動慣量與旋轉軸距離</strong>：對 $x$ 軸轉動慣量 $I_x$ 乘的是「不含 $x$ 的另外兩坐標平方和」$(y^2+z^2)$；對 $y$ 軸乘 $(x^2+z^2)$；對 $z$ 軸乘 $(x^2+y^2)$。特別地，對於繞三坐標軸完全對稱的球體或正立方體，必有 $I_x = I_y = I_z$，甚至可利用 $I_x+I_y+I_z = 2\iiint_E (x^2+y^2+z^2)\delta\,dV$ 一步秒殺球體的轉動慣量 $I_z = \frac{2}{3}\iiint_E \rho^2\delta\,dV$！</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 21（空間函數平均值：球內各點至球心的平均距離）</span>
+  <p>求半徑為 $R\gt 0$ 的實心球體 $B_R: x^2+y^2+z^2\le R^2$ 內所有點到球心（原點）的平均距離，並解釋為何該值大於 $\dfrac{1}{2}R$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>點 $(x,y,z)$ 到原點的距離函數為 $f(x,y,z) = \sqrt{x^2+y^2+z^2} = \rho$。球體體積為 $V(B_R) = \dfrac{4}{3}\pi R^3$。先以球坐標計算三重積分：</p>
+    $$\begin{aligned}
+    \iiint_{B_R} \rho\,dV &= \int_0^{2\pi}\int_0^\pi\int_0^R \rho\cdot\rho^2\sin\phi\,d\rho\,d\phi\,d\theta \\
+    &= (2\pi)\cdot(2)\cdot\left[\frac{\rho^4}{4}\right]_0^R = \pi R^4.
+    \end{aligned}$$
+    <p>除以總體積 $V(B_R)$ 即得平均距離：</p>
+    $$\rho_{\text{avg}} = \frac{\pi R^4}{\frac{4}{3}\pi R^3} = \frac{3}{4}R.$$
+    <p><strong>幾何解釋</strong>：在一維線段 $[0,R]$ 上，各點到原點的平均距離是 $\frac{1}{2}R$；在二維圓盤上，半徑 $r$ 處圓周長為 $2\pi r$，外圈面積較多，平均距離升至 $\frac{2}{3}R$；到了三維球體，半徑 $\rho$ 處的球殼體積與 $\rho^2$ 成正比（絕大部分體積集中在靠外殼處——例如外層 $\frac{1}{2}R\le\rho\le R$ 就佔了全體積的 $1-(\frac{1}{2})^3 = \frac{7}{8}$！），因此平均距離被大幅拉高至 $\dfrac{3}{4}R$。</p>
+  </div></details>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、常見錯誤、易錯反例與理論證明</h2>
+
+<div class="box warn">
+  <span class="label">⚠️ 五大經典錯誤與防錯檢核</span>
+  <ol>
+    <li><strong>變數變換忘記加絕對值或漏乘 Jacobian</strong>：誤把 $dx\,dy$ 寫成 $\frac{\partial(x,y)}{\partial(u,v)}\,du\,dv$（漏掉絕對值 $\left|\cdot\right|$），一旦變換反轉定向（行列式為負），面積或體積竟會算出負數！同樣，極／柱坐標必乘 $r$、球坐標必乘 $\rho^2\sin\phi$。</li>
+    <li><strong>球坐標極角 $\phi$ 誤設為 $[0,2\pi]$ 或與方位角 $\theta$ 搞混</strong>：標準球坐標中 $\phi\in[0,\pi]$（由北極到南極半圈即可掃遍全空間）、$\theta\in[0,2\pi]$。若將 $\phi$ 誤積至 $[0,2\pi]$，在 $(\pi,2\pi)$ 上 $\sin\phi\lt 0$，會與上半圈完全抵銷得出 $0$（詳見例題 22）！</li>
+    <li><strong>柱坐標水平徑長 $r$ 與球坐標空間徑長 $\rho$ 混用</strong>：圓柱面 $x^2+y^2=a^2$ 在柱坐標是 $r=a$，但在球坐標是 $\rho\sin\phi = a$（即 $\rho=a\csc\phi$），絕不是 $\rho=a$！反之，球面 $x^2+y^2+z^2=a^2$ 在球坐標是 $\rho=a$，在柱坐標是 $r^2+z^2=a^2$。</li>
+    <li><strong>反 Jacobian 忘記取倒數</strong>：計算出 $\frac{\partial(u,v)}{\partial(x,y)} = 3$ 後，誤以為 $dx\,dy = 3\,du\,dv$。務必口唸「<strong>目標變數在分子、新變數在分母</strong>」：我們要的是 $\left|\frac{\partial(x,y)}{\partial(u,v)}\right| = \frac{1}{3}$。</li>
+    <li><strong>三維次序交換時忘記外兩層投影也要跟著改</strong>：從 $dz\,dy\,dx$ 換成 $dx\,dy\,dz$ 時，絕不是把上下限直接對調，必須還原全部三個不等式，先找出新的內層變數上下界，再消去該變數求出對應坐標平面的 2D 投影區域。</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 22（易錯反例：漏加 Jacobian 絕對值與球坐標 $\phi$ 範圍誤設）</span>
+  <p>指出以下兩段「看似合理卻得出荒謬答案」的計算錯在哪裡，並給出正確修正：</p>
+  <ol>
+    <li><strong>錯誤計算 A</strong>：欲計算單位正方形 $D = [0,1]\times[0,1]$ 的面積，作對換變換 $x = v,\ y = u$（將 $S=[0,1]\times[0,1]$ 映成 $D$），算出 $\dfrac{\partial(x,y)}{\partial(u,v)} = \det\begin{pmatrix}0 & 1 \\ 1 & 0\end{pmatrix} = -1$，於是宣稱 $A(D) = \displaystyle\int_0^1\int_0^1 (-1)\,du\,dv = -1$。</li>
+    <li><strong>錯誤計算 B</strong>：欲計算單位球體 $B_1$ 的體積，寫出 $\displaystyle V(B_1) = \int_0^\pi \int_0^{2\pi} \int_0^1 \rho^2\sin\phi\,d\rho\,d\phi\,d\theta$，因為 $\displaystyle\int_0^{2\pi}\sin\phi\,d\phi = \Bigl[-\cos\phi\Bigr]_0^{2\pi} = 0$，於是宣稱單位球體積為 $0$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1) 錯誤計算 A 剖析（漏加絕對值）：</strong></p>
+    <p>變換 $T(u,v)=(v,u)$ 是關於直線 $y=x$ 的鏡射，會將右手系反轉為左手系（反轉定向），因此其 Jacobian 行列式為負值 $-1$。然而定理 5 明確要求乘上<strong>絕對值</strong> $\left|\dfrac{\partial(x,y)}{\partial(u,v)}\right| = |-1| = 1$！修正後得</p>
+    $$A(D) = \int_0^1\int_0^1 \left|-1\right|\,du\,dv = 1,$$
+    <p>與正方形面積完全一致。</p>
+    <p><strong>(2) 錯誤計算 B 剖析（極角 $\phi$ 與方位角 $\theta$ 範圍對調且忽視 $\sin\phi$ 正負號）：</strong></p>
+    <p>此寫法把極角與方位角的範圍對調了。其實 $\theta\in[0,\pi]$、$\phi\in[0,2\pi]$ 仍把球體恰好覆蓋一次（$\phi\in(\pi,2\pi)$ 的部分正好補上方位角的另一半），範圍本身並非不能用；真正的錯誤是 Jacobian <strong>漏了絕對值</strong>：由例題 14(3)，行列式是 $\rho^2\sin\phi$，體積元素應取 $|\rho^2\sin\phi|$。當 $\phi\in(\pi,2\pi)$ 時 $\sin\phi\lt 0$，不加絕對值就會讓下半段積分的負值恰好抵銷上半段的正值，得到 $0$。</p>
+    <p><strong>正確修正</strong>：嚴守標準約定 $0\le\phi\le\pi$（確保 $\sin\phi\ge 0$）與 $0\le\theta\le 2\pi$，得</p>
+    $$V(B_1) = \int_0^{2\pi}\int_0^\pi\int_0^1 \rho^2\sin\phi\,d\rho\,d\phi\,d\theta = 2\pi\cdot 2\cdot\frac{1}{3} = \frac{4\pi}{3}.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 23（理論證明：以 Jacobian 變換證明三維奇對稱區域積分為零）</span>
+  <p>設閉有界空間立體 $E\subset\mathbb{R}^3$ 關於 $xy$ 平面對稱，即對任意點 $(x,y,z)\in\mathbb{R}^3$ 均有 $(x,y,z)\in E$ 等價於 $(x,y,-z)\in E$。若連續函數 $f:E\to\mathbb{R}$ 對變數 $z$ 為奇函數，即對一切 $(x,y,z)\in E$ 滿足 $f(x,y,-z) = -f(x,y,z)$，請利用一般變數變換定理（定理 5）嚴格證明</p>
+  $$\iiint_E f(x,y,z)\,dx\,dy\,dz = 0.$$
+  <details><summary>看完整證明</summary><div>
+    <p><strong>證明</strong>：考慮 $C^1$ 鏡射變換 $T:\mathbb{R}^3\to\mathbb{R}^3$，定義為</p>
+    $$x = u,\qquad y = v,\qquad z = -w.$$
+    <p><strong>第一步：檢驗變換條件。</strong></p>
+    <p>明顯地，$T$ 是全域一對一的 $C^1$ 映射（其反映射即為自身 $T^{-1}=T$）。由區域 $E$ 關於 $xy$ 平面的對稱性，點 $(u,v,w)\in E$ 等價於 $T(u,v,w)=(u,v,-w)\in E$，因此 $T(E) = E$。</p>
+    <p><strong>第二步：計算三維 Jacobian 行列式與絕對值。</strong></p>
+    $$\frac{\partial(x,y,z)}{\partial(u,v,w)} = \det\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & -1 \end{pmatrix} = -1 \implies \left|\frac{\partial(x,y,z)}{\partial(u,v,w)}\right| = |-1| = 1.$$
+    <p><strong>第三步：套用定理 5 並使用奇函數條件。</strong></p>
+    <p>記 $I = \displaystyle\iiint_E f(x,y,z)\,dx\,dy\,dz$。套用定理 5（三維變數變換定理）：</p>
+    $$\begin{aligned}
+    I &= \iiint_E f(u,v,-w)\left|\frac{\partial(x,y,z)}{\partial(u,v,w)}\right|du\,dv\,dw \\
+    &= \iiint_E \bigl(-f(u,v,w)\bigr)\cdot 1\,du\,dv\,dw \\
+    &= -\iiint_E f(u,v,w)\,du\,dv\,dw = -I.
+    \end{aligned}$$
+    <p>由 $I = -I$ 得 $2I = 0$，從而證得 $I = 0$。$\blacksquare$</p>
+    <p><em>（註：將鏡射改為 $x=-u$ 或 $y=-v$，完全同樣地即可證明關於 $yz$ 平面或 $xz$ 平面的奇對稱積分為零——這正是例題 19 我們能立刻判定 $\bar{x}=\bar{y}=0$ 的嚴格理論基礎！）</em></p>
+  </div></details>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、三重積分與坐標系選擇決策速查表</h2>
+
+<table>
+  <tr><th>區域與被積函數特徵</th><th>首選坐標系／方法</th><th>核心微元與適用條件</th></tr>
+  <tr><td>長方體、四面體、多面體，或由單純平面／拋物柱面圍成</td><td>直角坐標系（三平面投影擇優，善用 6 種次序交換）</td><td>$dV = dz\,dy\,dx$ 等 6 種排列；須在閉有界立體上連續（滿足 Fubini 條件），口訣「選無根號、不拆區之平面作投影」</td></tr>
+  <tr><td>含圓柱面 $x^2+y^2=a^2$、偏心圓柱、旋轉拋物面 $z=x^2+y^2$，或被積函數含 $x^2+y^2$</td><td>柱坐標系 $(r,\theta,z)$</td><td>$dV = r\,dz\,dr\,d\theta$；適用 $r\ge 0$、$0\le\beta-\alpha\le 2\pi$；偏心圓柱須正確判讀 $\theta$ 區間（如 $[-\frac{\pi}{2},\frac{\pi}{2}]$）</td></tr>
+  <tr><td>含球面 $x^2+y^2+z^2=R^2$、球殼、圓錐面 $z=k\sqrt{x^2+y^2}$、偏心球，或被積函數含 $x^2+y^2+z^2$</td><td>球坐標系 $(\rho,\phi,\theta)$</td><td>$dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta$；適用 $\rho\ge 0$、極角 $\phi\in[0,\pi]$（保 $\sin\phi\ge 0$）、方位角 $\theta\in[0,2\pi]$</td></tr>
+  <tr><td>傾斜平行四邊形、平行六面體、橢圓／橢球、雙曲線與拋物線族所圍區域</td><td>一般變數變換（Jacobian 與反 Jacobian 技巧）</td><td>$dA=\left|\frac{\partial(x,y)}{\partial(u,v)}\right|du\,dv$、$dV=\left|\frac{\partial(x,y,z)}{\partial(u,v,w)}\right|du\,dv\,dw$；須為內部一對一 $C^1$ 映射且 $J\ne 0$，務必加絕對值</td></tr>
+  <tr><td>立體質量、質心、轉動慣量與平均值</td><td>先驗對稱性消零，再依幾何形狀配柱／球坐標</td><td>體密度 $\delta\ge 0$ 連續且 $M\gt 0$；注意對 $z$ 軸轉動慣量乘 $x^2+y^2$（柱坐標 $r^2$、球坐標 $\rho^2\sin^2\phi$）</td></tr>
+</table>
+
+<!-- ===================== 八 ===================== -->
+<h2>八、隨堂練習</h2>
+
+<ol class="practice">
+  <li><strong>長方體三重積分</strong>：計算閉長方體 $B = [0,1]\times[0,2]\times[0,1]$ 上的三重積分 $\displaystyle\iiint_B (x + 2yz)\,dV$。<div class="answer-space"></div></li>
+  <li><strong>四面體三重積分</strong>：計算 $\displaystyle\iiint_E z\,dV$，其中 $E$ 為第一卦限內由平面 $x + 2y + z = 2$ 與三個坐標平面所圍成的四面體。<div class="answer-space"></div></li>
+  <li><strong>三維積分次序交換</strong>：計算三重累次積分 $\displaystyle\int_0^1 \int_0^1 \int_y^1 \cos(z^2)\,dz\,dy\,dx$。<div class="answer-space"></div></li>
+  <li><strong>柱坐標圓柱區域</strong>：計算 $\displaystyle\iiint_E (x^2 + y^2)\,dV$，其中 $E$ 為圓柱體 $x^2+y^2\le 4$、$0\le z\le 3$。<div class="answer-space"></div></li>
+  <li><strong>球坐標上半球體積分</strong>：計算 $\displaystyle\iiint_E \sqrt{x^2+y^2+z^2}\,dV$，其中 $E$ 為上半實心球 $x^2+y^2+z^2\le 9$、$z\ge 0$。<div class="answer-space"></div></li>
+  <li><strong>2D 線性 Jacobian 變換</strong>：利用線性變換計算 $\displaystyle\iint_D (x - y)^2\,dA$，其中 $D$ 由直線 $x-y=0$、$x-y=1$、$x+y=0$、$x+y=2$ 圍成。<div class="answer-space"></div></li>
+  <li><strong>2D 雙曲線區域面積（反 Jacobian）</strong>：計算第一象限內由雙曲線 $xy = 1$、$xy = 3$ 與射線 $y = x$、$y = 2x$ 所圍成區域的面積。<div class="answer-space"></div></li>
+  <li><strong>均勻上半球形心</strong>：求均勻上半實心球 $E = \{(x,y,z)\mid x^2+y^2+z^2\le R^2,\ z\ge 0\}$（常數密度 $\delta=1$）的形心坐標 $(\bar{x},\bar{y},\bar{z})$。<div class="answer-space"></div></li>
+</ol>
+
+<details><summary>看隨堂練習完整解答</summary><div>
+  <ol>
+    <li>依線性性拆成兩項並分離變數：
+    $$\begin{aligned}
+    \iiint_B (x + 2yz)\,dV &= \left(\int_0^1 x\,dx\right)\left(\int_0^2 1\,dy\right)\left(\int_0^1 1\,dz\right) + 2\left(\int_0^1 1\,dx\right)\left(\int_0^2 y\,dy\right)\left(\int_0^1 z\,dz\right) \\
+    &= \frac{1}{2}\cdot 2\cdot 1 + 2\cdot 1\cdot 2\cdot\frac{1}{2} = 1 + 2 = 3.
+    \end{aligned}$$</li>
+    <li>投影至 $xy$ 平面得 $D_{xy}: 0\le x\le 2,\ 0\le y\le 1-\frac{x}{2}$，高度 $0\le z\le 2-x-2y$：
+    $$\begin{aligned}
+    \iiint_E z\,dV &= \int_0^2\int_0^{1-x/2}\int_0^{2-x-2y} z\,dz\,dy\,dx = \frac{1}{2}\int_0^2\int_0^{1-x/2} (2-x-2y)^2\,dy\,dx \\
+    &= \frac{1}{2}\int_0^2 \left[-\frac{1}{6}(2-x-2y)^3\right]_{y=0}^{y=1-x/2}\,dx = \frac{1}{12}\int_0^2 (2-x)^3\,dx \\
+    &= \frac{1}{12}\left[-\frac{(2-x)^4}{4}\right]_0^2 = \frac{16}{48} = \frac{1}{3}.
+    \end{aligned}$$</li>
+    <li>原區域為 $0\le x\le 1,\ 0\le y\le z\le 1$。交換內兩層的 $y$ 與 $z$（$0\le z\le 1,\ 0\le y\le z$）：
+    $$\int_0^1\int_0^1\int_0^z \cos(z^2)\,dy\,dz\,dx = 1\cdot\int_0^1 z\cos(z^2)\,dz = \left[\frac{1}{2}\sin(z^2)\right]_0^1 = \frac{\sin 1}{2}.$$</li>
+    <li>轉成柱坐標 $0\le r\le 2,\ 0\le\theta\le 2\pi,\ 0\le z\le 3$：
+    $$\int_0^{2\pi}\int_0^2\int_0^3 r^2\cdot r\,dz\,dr\,d\theta = (2\pi)(3)\left[\frac{r^4}{4}\right]_0^2 = 6\pi\cdot 4 = 24\pi.$$</li>
+    <li>上半球為 $0\le\rho\le 3,\ 0\le\phi\le\frac{\pi}{2},\ 0\le\theta\le 2\pi$，被積函數為 $\rho$：
+    $$\int_0^{2\pi}\int_0^{\pi/2}\int_0^3 \rho\cdot\rho^2\sin\phi\,d\rho\,d\phi\,d\theta = (2\pi)\cdot\Bigl[-\cos\phi\Bigr]_0^{\pi/2}\cdot\left[\frac{\rho^4}{4}\right]_0^3 = 2\pi\cdot 1\cdot\frac{81}{4} = \frac{81\pi}{2}.$$</li>
+    <li>令 $u = x - y \in [0,1]$、$v = x + y \in [0,2]$。反 Jacobian 為 $\dfrac{\partial(u,v)}{\partial(x,y)} = \det\begin{pmatrix}1 & -1 \\ 1 & 1\end{pmatrix} = 2$，故 $\left|\dfrac{\partial(x,y)}{\partial(u,v)}\right| = \dfrac{1}{2}$：
+    $$\iint_D (x-y)^2\,dA = \int_0^2\int_0^1 u^2\cdot\frac{1}{2}\,du\,dv = \frac{1}{2}\cdot 2\cdot\frac{1}{3} = \frac{1}{3}.$$</li>
+    <li>令 $u = xy \in [1,3]$、$v = \dfrac{y}{x}\in[1,2]$。同例題 16 知 $\dfrac{\partial(u,v)}{\partial(x,y)} = 2v$，故 $\left|\dfrac{\partial(x,y)}{\partial(u,v)}\right| = \dfrac{1}{2v}$：
+    $$A(D) = \int_1^2\int_1^3 \frac{1}{2v}\,du\,dv = \frac{1}{2}(3-1)\Bigl[\ln v\Bigr]_1^2 = \ln 2.$$</li>
+    <li>由對稱性知 $\bar{x} = \bar{y} = 0$。上半球體積為 $V = \dfrac{2}{3}\pi R^3$。以球坐標計算 $M_{xy}$（$z = \rho\cos\phi$）：
+    $$M_{xy} = \int_0^{2\pi}\int_0^{\pi/2}\int_0^R (\rho\cos\phi)\rho^2\sin\phi\,d\rho\,d\phi\,d\theta = (2\pi)\left(\frac{R^4}{4}\right)\left[\frac{\sin^2\phi}{2}\right]_0^{\pi/2} = \frac{\pi R^4}{4}.$$
+    故 $\bar{z} = \dfrac{M_{xy}}{V} = \dfrac{\pi R^4/4}{2\pi R^3/3} = \dfrac{3}{8}R$，形心為 $\left(0,\,0,\,\dfrac{3}{8}R\right)$。</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 九 ===================== -->
+<h2>九、課後習題</h2>
+
+<ol class="practice">
+  <li><strong>長方體三角函數分離積分</strong>：計算 $\displaystyle\iiint_{[0,1]\times[0,\pi/2]\times[0,\pi/2]} x\sin y\cos z\,dV$。</li>
+  <li><strong>$yz$-平面投影策略</strong>：計算 $\displaystyle\iiint_E x\,dV$，其中 $E$ 由旋轉拋物面 $x = 4 - y^2 - z^2$ 與 $yz$ 平面 $x = 0$ 所圍成（提示：先對 $x$ 積分，再於 $yz$ 平面上使用極坐標）。</li>
+  <li><strong>三維積分次序交換</strong>：計算 $\displaystyle\int_0^2 \int_0^4 \int_{y/2}^2 e^{x^2}\,dx\,dy\,dz$。</li>
+  <li><strong>柱坐標雙拋物面體積</strong>：求由拋物面 $z = 2x^2 + 2y^2$ 與倒拋物面 $z = 12 - x^2 - y^2$ 所圍成空間立體的體積。</li>
+  <li><strong>柱坐標經典餐巾環問題（Napkin Ring）</strong>：將半徑為 $2$ 的實心球 $x^2+y^2+z^2\le 4$ 沿 $z$ 軸正中央鑽穿一個半徑為 $1$ 的圓柱孔（即留下 $x^2+y^2\ge 1$ 的部分），求剩餘環狀立體的體積。</li>
+  <li><strong>球坐標球殼截圓錐</strong>：計算 $\displaystyle\iiint_E \frac{1}{x^2+y^2+z^2}\,dV$，其中 $E$ 位於兩同心球 $\rho = 1$ 與 $\rho = 3$ 之間，且在圓錐面 $z = \sqrt{3(x^2+y^2)}$ 上方。</li>
+  <li><strong>偏心球三重積分</strong>：以球坐標計算 $\displaystyle\iiint_E z\,dV$，其中 $E$ 為偏心實心球 $x^2 + y^2 + z^2 \le 2z$。</li>
+  <li><strong>2D 橢圓區域縮放 Jacobian</strong>：利用變數變換 $x = 2u,\ y = 3v$，計算橢圓盤 $D: \dfrac{x^2}{4}+\dfrac{y^2}{9}\le 1$ 上的二重積分 $\displaystyle\iint_D \sqrt{1 - \frac{x^2}{4} - \frac{y^2}{9}}\,dA$。</li>
+  <li><strong>2D 拋物線族非線性變換</strong>：設 $D$ 為第一象限內由四條拋物線 $y=x^2$、$y=2x^2$、$x=y^2$、$x=3y^2$ 所圍成的區域。令 $u = \dfrac{y}{x^2}$、$v = \dfrac{x}{y^2}$，並利用反 Jacobian 求出區域 $D$ 的面積。</li>
+  <li><strong>均勻空心球殼轉動慣量與薄殼極限</strong>：設均勻空心球殼 $a\le\rho\le b$ 的總質量為 $M$。以球坐標求其對 $z$ 軸的轉動慣量 $I_z$（以 $M,a,b$ 表示），並求極限 $\displaystyle\lim_{a\to b^-} I_z$ 以驗證薄球殼公式 $I_z = \dfrac{2}{3}Mb^2$。</li>
+  <li><strong>立方體空間平均值</strong>：求函數 $f(x,y,z) = x^2 + y^2 + z^2$ 在正立方體 $[0,a]^3$（$a\gt 0$）上的平均值。</li>
+  <li><strong>【進階證明】三維高斯積分與半整數 Gamma 連結</strong>：模仿第 13 課二維高斯積分的內外接圓盤夾擠法，利用內外接球體 $B_R \subset [-R,R]^3 \subset B_{\sqrt{3}R}$ 與球坐標計算三維高斯積分
+  $$\iiint_{\mathbb{R}^3} e^{-(x^2+y^2+z^2)}\,dV = \pi^{3/2},$$
+  並藉此推導 $\displaystyle\int_0^\infty \rho^2 e^{-\rho^2}\,d\rho = \frac{\sqrt{\pi}}{4}$（與第 5 課例題 11 呼應）。</li>
+</ol>
+
+<details><summary>看課後習題完整解答</summary><div>
+  <ol>
+    <li>長方體上完全可分離變數：
+    $$\left(\int_0^1 x\,dx\right)\left(\int_0^{\pi/2}\sin y\,dy\right)\left(\int_0^{\pi/2}\cos z\,dz\right) = \frac{1}{2}\cdot 1\cdot 1 = \frac{1}{2}.$$</li>
+    <li>在 $yz$ 平面上，令 $x=0$ 得圓盤投影 $D_{yz}: y^2+z^2\le 4$，沿 $+x$ 方向為 $0\le x\le 4-y^2-z^2$。在 $yz$ 平面改用極坐標 $y=r\cos\theta,\ z=r\sin\theta$（$0\le r\le 2,\ 0\le\theta\le 2\pi$）：
+    $$\begin{aligned}
+    \iiint_E x\,dV &= \iint_{D_{yz}}\left(\int_0^{4-y^2-z^2} x\,dx\right)dA = \frac{1}{2}\int_0^{2\pi}\int_0^2 (4-r^2)^2\,r\,dr\,d\theta \\
+    &= \pi\left[-\frac{(4-r^2)^3}{6}\right]_0^2 = \pi\cdot\frac{64}{6} = \frac{32\pi}{3}.
+    \end{aligned}$$</li>
+    <li>原區域為 $0\le z\le 2$、$0\le y\le 4$、$\frac{y}{2}\le x\le 2$。對 $x,y$ 交換次序得 $0\le x\le 2$、$0\le y\le 2x$：
+    $$\int_0^2\int_0^2\int_0^{2x} e^{x^2}\,dy\,dx\,dz = 2\int_0^2 2x e^{x^2}\,dx = 2\Bigl[e^{x^2}\Bigr]_0^2 = 2(e^4 - 1).$$</li>
+    <li>聯立 $2r^2 = 12 - r^2 \implies r^2 = 4 \implies r = 2$，投影為 $0\le r\le 2,\ 0\le\theta\le 2\pi$，高度 $2r^2\le z\le 12-r^2$：
+    $$V = \int_0^{2\pi}\int_0^2\int_{2r^2}^{12-r^2} r\,dz\,dr\,d\theta = 2\pi\int_0^2 r(12 - 3r^2)\,dr = 2\pi\left[6r^2 - \frac{3r^4}{4}\right]_0^2 = 2\pi(24 - 12) = 24\pi.$$</li>
+    <li>以柱坐標描述剩餘立體：$1\le r\le 2$、$0\le\theta\le 2\pi$、$-\sqrt{4-r^2}\le z\le\sqrt{4-r^2}$。令 $u = 4 - r^2$（$du=-2r\,dr$）：
+    $$V = \int_0^{2\pi}\int_1^2 2\sqrt{4-r^2}\,r\,dr\,d\theta = 2\pi\int_0^3 u^{1/2}\,du = 2\pi\left[\frac{2}{3}u^{3/2}\right]_0^3 = 2\pi\cdot\frac{2}{3}\cdot 3\sqrt{3} = 4\sqrt{3}\pi.$$</li>
+    <li>圓錐面 $z = \sqrt{3(x^2+y^2)} \iff \rho\cos\phi = \sqrt{3}\rho\sin\phi \iff \tan\phi = \frac{1}{\sqrt{3}} \implies \phi = \frac{\pi}{6}$。故區域為 $1\le\rho\le 3$、$0\le\phi\le\frac{\pi}{6}$、$0\le\theta\le 2\pi$，被積函數 $\frac{1}{\rho^2}$ 與 $\rho^2\sin\phi$ 恰好消去 $\rho^2$：
+    $$\int_0^{2\pi}\int_0^{\pi/6}\int_1^3 \frac{1}{\rho^2}\cdot\rho^2\sin\phi\,d\rho\,d\phi\,d\theta = (2\pi)(3-1)\Bigl[-\cos\phi\Bigr]_0^{\pi/6} = 4\pi\left(1 - \frac{\sqrt{3}}{2}\right) = 2\pi\bigl(2 - \sqrt{3}\bigr).$$</li>
+    <li>偏心球 $x^2+y^2+z^2\le 2z$ 在球坐標下為 $0\le\rho\le 2\cos\phi$、$0\le\phi\le\frac{\pi}{2}$、$0\le\theta\le 2\pi$，$z = \rho\cos\phi$：
+    $$\begin{aligned}
+    \iiint_E z\,dV &= \int_0^{2\pi}\int_0^{\pi/2}\int_0^{2\cos\phi} (\rho\cos\phi)\rho^2\sin\phi\,d\rho\,d\phi\,d\theta \\
+    &= 2\pi\int_0^{\pi/2} \frac{16\cos^4\phi}{4}\cos\phi\sin\phi\,d\phi = 8\pi\int_0^{\pi/2}\cos^5\phi\sin\phi\,d\phi \\
+    &= 8\pi\left[-\frac{\cos^6\phi}{6}\right]_0^{\pi/2} = \frac{8\pi}{6} = \frac{4\pi}{3}.
+    \end{aligned}$$
+    （幾何驗算：球半徑 $1$，體積 $\frac{4}{3}\pi$，球心在 $(0,0,1)$ 故 $\bar{z}=1$，因此 $\iiint_E z\,dV = \bar{z}\cdot V = 1\cdot\frac{4}{3}\pi = \frac{4\pi}{3}$！）</li>
+    <li>令 $x=2u,\ y=3v$，Jacobian 為 $\dfrac{\partial(x,y)}{\partial(u,v)} = 2\cdot 3 = 6$，橢圓化為單位圓盤 $u^2+v^2\le 1$。再於 $uv$ 平面轉極坐標：
+    $$\iint_D \sqrt{1-\frac{x^2}{4}-\frac{y^2}{9}}\,dA = 6\int_0^{2\pi}\int_0^1 \sqrt{1-r^2}\,r\,dr\,d\theta = 12\pi\left[-\frac{1}{3}(1-r^2)^{3/2}\right]_0^1 = 4\pi.$$</li>
+    <li>在第一象限令 $u = \frac{y}{x^2}\in[1,2]$、$v = \frac{x}{y^2}\in[1,3]$。計算反 Jacobian：
+    $$\frac{\partial(u,v)}{\partial(x,y)} = \det\begin{pmatrix} -\dfrac{2y}{x^3} & \dfrac{1}{x^2} \\[8pt] \dfrac{1}{y^2} & -\dfrac{2x}{y^3} \end{pmatrix} = \frac{4}{x^2y^2} - \frac{1}{x^2y^2} = \frac{3}{x^2y^2}.$$
+    觀察 $uv = \dfrac{y}{x^2}\cdot\dfrac{x}{y^2} = \dfrac{1}{xy} \implies \dfrac{1}{x^2y^2} = u^2v^2$！因此 $\left|\dfrac{\partial(x,y)}{\partial(u,v)}\right| = \dfrac{1}{3u^2v^2}$，面積為
+    $$A(D) = \int_1^3\int_1^2 \frac{1}{3u^2v^2}\,du\,dv = \frac{1}{3}\left[-\frac{1}{u}\right]_1^2\left[-\frac{1}{v}\right]_1^3 = \frac{1}{3}\cdot\frac{1}{2}\cdot\frac{2}{3} = \frac{1}{9}.$$</li>
+    <li>設常數密度 $\delta = \dfrac{M}{\frac{4}{3}\pi(b^3-a^3)}$。與例題 20(2) 相同，只將 $\rho$ 範圍改為 $[a,b]$：
+    $$I_z = \delta(2\pi)\left[\frac{\rho^5}{5}\right]_a^b\left(\frac{4}{3}\right) = \frac{8\pi\delta}{15}(b^5 - a^5) = \frac{2}{5}M\cdot\frac{b^5 - a^5}{b^3 - a^3}.$$
+    因式分解 $\dfrac{b^5-a^5}{b^3-a^3} = \dfrac{(b-a)(b^4+b^3a+b^2a^2+ba^3+a^4)}{(b-a)(b^2+ba+a^2)}$，令 $a\to b^-$ 得
+    $$\lim_{a\to b^-} I_z = \frac{2}{5}M\cdot\frac{5b^4}{3b^2} = \frac{2}{3}Mb^2,$$
+    精確收斂至薄球殼的經典轉動慣量公式！</li>
+    <li>立方體體積為 $V = a^3$。利用三變數對稱性：
+    $$\iiint_{[0,a]^3} (x^2+y^2+z^2)\,dV = 3\iiint_{[0,a]^3} x^2\,dV = 3\cdot\frac{a^3}{3}\cdot a\cdot a = a^5.$$
+    故平均值為 $f_{\text{avg}} = \dfrac{a^5}{a^3} = a^2$。</li>
+    <li><strong>證明</strong>：記一維高斯積分 $J_R = \displaystyle\int_{-R}^R e^{-x^2}\,dx$（已知 $\lim_{R\to\infty} J_R = \sqrt{\pi}$）。對正立方體 $C_R = [-R,R]^3$，由分離變數知 $\displaystyle\iiint_{C_R} e^{-(x^2+y^2+z^2)}\,dV = J_R^3$。
+    另一方面，內接球 $B_R$ 與外接球 $B_{\sqrt{3}R}$ 滿足 $B_R \subset C_R \subset B_{\sqrt{3}R}$。因被積函數恆正，由區域可加性與非負性得
+    $$\iiint_{B_R} e^{-\rho^2}\,dV \le J_R^3 \le \iiint_{B_{\sqrt{3}R}} e^{-\rho^2}\,dV.$$
+    以球坐標寫出球體積分：$F(r)=\displaystyle\iiint_{B_r} e^{-\rho^2}\,dV = 4\pi\int_0^r \rho^2 e^{-\rho^2}\,d\rho$。$F$ 遞增，且 $F(R)\le J_R^3\le \pi^{3/2}$（$J_R$ 遞增趨於 $\sqrt{\pi}$），故 $L=\displaystyle\lim_{r\to\infty}F(r)$ 存在且 $L\le\pi^{3/2}$。再於 $J_R^3\le F(\sqrt{3}R)\le L$ 中令 $R\to\infty$ 得 $\pi^{3/2}\le L$。因此
+    $$\iiint_{\mathbb{R}^3} e^{-(x^2+y^2+z^2)}\,dV = 4\pi\int_0^\infty \rho^2 e^{-\rho^2}\,d\rho = \pi^{3/2} \implies \int_0^\infty \rho^2 e^{-\rho^2}\,d\rho = \frac{\sqrt{\pi}}{4}. \quad \blacksquare$$</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 十 ===================== -->
+<h2>十、重點整理</h2>
+
+<table>
+  <tr><th>核心主題</th><th>核心定理／公式</th><th>關鍵條件與提醒</th></tr>
+  <tr><td>一、三重積分與 Fubini</td><td>$\iiint_E f\,dV = \iint_{D_{xy}}\left(\int_{u_1}^{u_2} f\,dz\right)dA$（及 $yz, xz$ 投影共 6 種次序）</td><td>連續長方體版已給證明；一般黎曼可積版不證；選不拆區、無根號之坐標面投影</td></tr>
+  <tr><td>二、柱坐標三重積分</td><td>$x=r\cos\theta,\ y=r\sin\theta,\ z=z$；$dV = r\,dz\,dr\,d\theta$</td><td>適用於旋轉對稱／圓柱／拋物面；偏心圓柱切勿盲寫 $\theta\in[0,2\pi]$</td></tr>
+  <tr><td>三、球坐標三重積分</td><td>$x=\rho\sin\phi\cos\theta,\ y=\rho\sin\phi\sin\theta,\ z=\rho\cos\phi$；$dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta$</td><td>明定極角 $\phi\in[0,\pi]$、方位角 $\theta\in[0,2\pi]$；成功推導球冠與 Newton 球殼定理</td></tr>
+  <tr><td>四、一般變數變換（Jacobian）</td><td>$dA=\left|\frac{\partial(x,y)}{\partial(u,v)}\right|du\,dv$；$dV=\left|\frac{\partial(x,y,z)}{\partial(u,v,w)}\right|du\,dv\,dw$；反 Jacobian $\frac{\partial(x,y)}{\partial(u,v)} = \left(\frac{\partial(u,v)}{\partial(x,y)}\right)^{-1}$</td><td>局部線性化＋外積／混合積推導；一般 $C^1$ 微分同胚嚴格證明本課不證；必加絕對值！</td></tr>
+  <tr><td>五、三維幾何與物理應用</td><td>$M=\iiint\delta\,dV$；$\bar{x}=M_{yz}/M$；$I_z=\iiint(x^2+y^2)\delta\,dV$；$f_{\text{avg}}=\frac{1}{V}\iiint f\,dV$</td><td>先以奇偶對稱性消零；實心圓柱 $I_z=\frac{1}{2}MR^2$、實心球 $I_z=\frac{2}{5}MR^2$</td></tr>
+</table>
+
+<div class="box ext">
+  <span class="label">🚀 下一課預告：從靜態純量場跨入流動的向量場與線積分</span>
+  <p>至此，我們已經完整掌握二維與三維空間上的純量重積分，以及透過 Jacobian 行列式駕馭任意彎曲坐標系的終極計算力。在下一課<a href="lesson_15_向量場、線積分與保守場基本定理.html">本冊第 15 課〈向量場、線積分與保守場基本定理〉</a>中，我們將正式踏入<strong>向量微積分（Vector Calculus）</strong>的輝煌殿堂：探討空間中的力場與流體速度場（向量場 $\mathbf{F}$）、計算質點沿彎曲空間路徑移動的變力作功（第一類與第二類線積分），並推導將微積分基本定理推廣到高維路徑的<strong>線積分基本定理與保守場判定</strong>！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_13_二重積分、極坐標變換與含參變數積分.html">&larr; 第 13 課 二重積分、極坐標變換與含參變數積分</a>
+  <a href="index.html">大學微積分目錄</a>
+  <a href="lesson_15_向量場、線積分與保守場基本定理.html">第 15 課 向量場、線積分與保守場基本定理 &rarr;</a>
+</footer>
+
+</div>
+</body>
+</html>

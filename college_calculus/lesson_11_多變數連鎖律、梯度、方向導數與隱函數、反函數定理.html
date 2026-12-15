@@ -102,6 +102,33 @@ $$\lim_{\mathbf{h}\to\mathbf{0}} \frac{f(\mathbf{a}+\mathbf{h}) - f(\mathbf{a}) 
   </div></details>
 </div>
 
+<div class="box ex">
+  <span class="label">✏️ 例題 1B（抽象複合函數之一階與二階單參數連鎖律）</span>
+  <p>設 $f(x,y)$ 為 $C^2$ 函數，且已知在點 $(2,-1)$ 處各一階與二階偏導數值為</p>
+  $$f_x(2,-1)=3,\quad f_y(2,-1)=-4,\quad f_{xx}(2,-1)=2,\quad f_{xy}(2,-1)=-1,\quad f_{yy}(2,-1)=5.$$
+  <p>令路徑 $\mathbf{r}(t) = (x(t), y(t)) = (t^2 + 1,\, t - 2)$，並定義複合函數 $g(t) = f(\mathbf{r}(t))$。求 $g'(1)$ 與 $g''(1)$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>解：</strong>先計算路徑在 $t=1$ 處的位置、速度與加速度向量：</p>
+    $$\mathbf{r}(1) = (1^2+1,\, 1-2) = (2,-1),$$
+    $$\mathbf{r}'(t) = (2t,\, 1) \implies \mathbf{r}'(1) = (2,1), \qquad \mathbf{r}''(t) = (2,\, 0) \implies \mathbf{r}''(1) = (2,0).$$
+    <p><strong>第一步：求一階導數 $g'(1)$。</strong>由定理 1（單參數路徑型連鎖律），</p>
+    $$g'(t) = f_x(x(t),y(t))\,x'(t) + f_y(x(t),y(t))\,y'(t).$$
+    <p>代入 $t=1$（此時 $(x(1),y(1))=(2,-1)$）：</p>
+    $$g'(1) = f_x(2,-1)\,x'(1) + f_y(2,-1)\,y'(1) = 3(2) + (-4)(1) = 6 - 4 = 2.$$
+    <p><strong>第二步：求二階導數 $g''(1)$。</strong>對 $g'(t)$ 再次對 $t$ 微分，務必同時套用<strong>乘積律</strong>與<strong>連鎖律</strong>（注意 $f_x, f_y$ 仍是 $(x(t),y(t))$ 的複合函數，且 $x'(t), y'(t)$ 亦依賴 $t$）：</p>
+    $$\begin{aligned}
+    g''(t) &= \frac{d}{dt}\bigl(f_x(x,y)\bigr)\,x'(t) + f_x(x,y)\,x''(t) \\
+           &\quad + \frac{d}{dt}\bigl(f_y(x,y)\bigr)\,y'(t) + f_y(x,y)\,y''(t) \\
+           &= (f_{xx}x' + f_{xy}y')x' + f_x x'' + (f_{yx}x' + f_{yy}y')y' + f_y y''.
+    \end{aligned}$$
+    <p>因為 $f\in C^2$，由 Clairaut 定理知 $f_{yx}=f_{xy}$，整理得</p>
+    $$g''(t) = f_{xx}(x')^2 + 2f_{xy}x'y' + f_{yy}(y')^2 + f_x x'' + f_y y''.$$
+    <p>代入 $t=1$ 與 $(2,-1)$ 處所有數值：</p>
+    $$g''(1) = 2(2)^2 + 2(-1)(2)(1) + 5(1)^2 + 3(2) + (-4)(0) = 8 - 4 + 5 + 6 + 0 = 15.$$
+    <p>（提醒：最常見的錯誤是漏掉後半部的曲率加速度項 $f_x x'' + f_y y''$，算成 $9$ 而非 $15$。）</p>
+  </div></details>
+</div>
+
 <h3>1.2 多自變數樹狀圖型連鎖律</h3>
 <p>若中間變數 $x_1,\dots,x_n$ 本身同時依賴多個底層自變數 $t_1,\dots,t_m$，我們只要把其餘底層自變數全部暫時固定，問題便瞬間退回定理 1 的單參數情形。視覺上，將變數之間的依賴關係畫成一棵<strong>依賴樹狀圖（dependency tree）</strong>，便能一眼看清所有路徑。</p>
 
@@ -208,6 +235,51 @@ $$\lim_{\mathbf{h}\to\mathbf{0}} \frac{f(\mathbf{a}+\mathbf{h}) - f(\mathbf{a}) 
   </div></details>
 </div>
 
+<div class="box ex">
+  <span class="label">✏️ 例題 2B（抽象三變數複合函數的循環對稱恆等式）</span>
+  <p>設 $f(u,v,w)$ 為 $\mathbb{R}^3$ 上的可微函數，定義三變數複合函數 $F(x,y,z) = f(x-y,\, y-z,\, z-x)$。利用多變數連鎖律證明：</p>
+  $$\frac{\partial F}{\partial x} + \frac{\partial F}{\partial y} + \frac{\partial F}{\partial z} = 0.$$
+  <details><summary>看完整解答</summary><div>
+    <p><strong>證明：</strong>引進三個中間變數 $u = x - y$、$v = y - z$、$w = z - x$，則 $F(x,y,z) = f(u,v,w)$。先列出所有中間變數對 $(x,y,z)$ 的一階偏導數：</p>
+    $$\frac{\partial u}{\partial x} = 1,\ \frac{\partial v}{\partial x} = 0,\ \frac{\partial w}{\partial x} = -1;$$
+    $$\frac{\partial u}{\partial y} = -1,\ \frac{\partial v}{\partial y} = 1,\ \frac{\partial w}{\partial y} = 0;$$
+    $$\frac{\partial u}{\partial z} = 0,\ \frac{\partial v}{\partial z} = -1,\ \frac{\partial w}{\partial z} = 1.$$
+    <p>依定理 2（多自變數樹狀圖型連鎖律），分別計算 $F$ 對 $x, y, z$ 的偏導數（記 $f_u, f_v, f_w$ 為 $f$ 對第 1、2、3 個位置的偏導數）：</p>
+    $$\frac{\partial F}{\partial x} = f_u\frac{\partial u}{\partial x} + f_v\frac{\partial v}{\partial x} + f_w\frac{\partial w}{\partial x} = f_u(1) + f_v(0) + f_w(-1) = f_u - f_w,$$
+    $$\frac{\partial F}{\partial y} = f_u\frac{\partial u}{\partial y} + f_v\frac{\partial v}{\partial y} + f_w\frac{\partial w}{\partial y} = f_u(-1) + f_v(1) + f_w(0) = -f_u + f_v,$$
+    $$\frac{\partial F}{\partial z} = f_u\frac{\partial u}{\partial z} + f_v\frac{\partial v}{\partial z} + f_w\frac{\partial w}{\partial z} = f_u(0) + f_v(-1) + f_w(1) = -f_v + f_w.$$
+    <p>將上述三式相加，每一項皆正負成對完全消去：</p>
+    $$\frac{\partial F}{\partial x} + \frac{\partial F}{\partial y} + \frac{\partial F}{\partial z} = (f_u - f_w) + (-f_u + f_v) + (-f_v + f_w) = 0.$$
+    <p>（幾何直覺：將 $(x,y,z)$ 同時平移為 $(x+t,y+t,z+t)$ 時，三個差值 $u,v,w$ 完全不變，故 $F$ 沿方向 $(1,1,1)$ 的變化率恆為 $0$。）證畢。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 2C（帶約束條件的固定變數符號辨析：熱力學型）</span>
+  <p>設狀態函數 $u(x,y,z) = x^2 y + y z^2$，且變數 $(x,y,z)$ 滿足約束關係式 $x + y + z = 6$。在點 $(x,y,z)=(1,2,3)$ 處，分別以「直接消元法」與「多變數連鎖律」計算並比較：</p>
+  <ol>
+    <li>$\left(\dfrac{\partial u}{\partial x}\right)_y$（固定 $y$，將 $z$ 視為 $x,y$ 的函數）；</li>
+    <li>$\left(\dfrac{\partial u}{\partial x}\right)_z$（固定 $z$，將 $y$ 視為 $x,z$ 的函數）。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>解：</strong>先計算無約束時 $u(x,y,z) = x^2 y + y z^2$ 在 $(1,2,3)$ 處的三個偏導數：</p>
+    $$u_x = 2xy = 4, \qquad u_y = x^2 + z^2 = 1 + 9 = 10, \qquad u_z = 2yz = 12.$$
+    <ol>
+      <li><strong>計算 $\left(\dfrac{\partial u}{\partial x}\right)_y$（固定 $y$）：</strong><br>
+      由約束 $x + y + z = 6$ 解出 $z = 6 - x - y$，得 $\left(\dfrac{\partial z}{\partial x}\right)_y = -1$。<br>
+      <em>方法一（連鎖律）</em>：視 $u = u(x, y, z(x,y))$，由定理 2 得
+      $$\left(\frac{\partial u}{\partial x}\right)_y = u_x\cdot 1 + u_y\cdot 0 + u_z\left(\frac{\partial z}{\partial x}\right)_y = 4 + 12(-1) = -8.$$
+      <em>方法二（直接消元驗證）</em>：將 $z = 6 - x - y$ 代入得 $u = x^2 y + y(6 - x - y)^2$，對 $x$ 偏微得 $2xy - 2y(6-x-y)$，代入 $(x,y)=(1,2)$（此時 $6-x-y=3$）得 $4 - 4(3) = -8$，兩法完全一致。</li>
+      <li><strong>計算 $\left(\dfrac{\partial u}{\partial x}\right)_z$（固定 $z$）：</strong><br>
+      由約束解出 $y = 6 - x - z$，得 $\left(\dfrac{\partial y}{\partial x}\right)_z = -1$。<br>
+      <em>方法一（連鎖律）</em>：視 $u = u(x, y(x,z), z)$，由定理 2 得
+      $$\left(\frac{\partial u}{\partial x}\right)_z = u_x\cdot 1 + u_y\left(\frac{\partial y}{\partial x}\right)_z + u_z\cdot 0 = 4 + 10(-1) = -6.$$
+      <em>方法二（直接消元驗證）</em>：將 $y = 6 - x - z$ 代入得 $u = (x^2 + z^2)(6 - x - z)$，對 $x$ 偏微得 $2x(6 - x - z) - (x^2 + z^2)$，代入 $(x,z)=(1,3)$（此時 $6-x-z=2$）得 $2(2) - (1+9) = -6$，亦完全一致。</li>
+    </ol>
+    <p><strong>小結：</strong>在同一個點 $(1,2,3)$，僅因固定的變數不同，$\left(\dfrac{\partial u}{\partial x}\right)_y = -8$ 與 $\left(\dfrac{\partial u}{\partial x}\right)_z = -6$ 便得出不同數值。在熱力學與經濟學中，省略下標會造成嚴重歧義。</p>
+  </div></details>
+</div>
+
 <h3>1.3 高階偏導數連鎖律與極坐標 Laplacian 變換</h3>
 <p>在偏微分方程與物理場論中，經常需要把二階偏導數從直角坐標 $(x,y)$ 轉換到極坐標 $(r,\theta)$ 或其他特徵坐標。執行二階連鎖律時，務必牢記一個原則：<strong>一階偏導數 $u_x(x,y)$ 與 $u_y(x,y)$ 本身仍然是中間變數 $(x,y)$ 的函數</strong>，因此對它們再次對 $r$ 或 $\theta$ 偏微時，必須重新套用樹狀圖連鎖律，並且不能漏掉乘積律！</p>
 
@@ -236,6 +308,57 @@ $$\lim_{\mathbf{h}\to\mathbf{0}} \frac{f(\mathbf{a}+\mathbf{h}) - f(\mathbf{a}) 
     $$\frac{1}{r}u_r + \frac{1}{r^2}u_{\theta\theta} = u_{xx}\sin^2\theta - 2u_{xy}\sin\theta\cos\theta + u_{yy}\cos^2\theta.$$
     <p>將此式與第二步的 $u_{rr}$ 相加，交叉項 $\pm 2u_{xy}\sin\theta\cos\theta$ 恰好完全消去，且 $\cos^2\theta+\sin^2\theta=1$，立得</p>
     $$u_{rr} + \frac{1}{r}u_r + \frac{1}{r^2}u_{\theta\theta} = u_{xx}(\cos^2\theta+\sin^2\theta) + u_{yy}(\sin^2\theta+\cos^2\theta) = u_{xx} + u_{yy}. \quad \blacksquare$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 3B（線性旋轉變換下的二階偏導數與 Laplacian 不變性）</span>
+  <p>設 $u(x,y)$ 為 $C^2$ 函數，$\alpha\in\mathbb{R}$ 為固定常數角。考慮平面正交旋轉坐標變換</p>
+  $$x = \xi\cos\alpha - \eta\sin\alpha, \qquad y = \xi\sin\alpha + \eta\cos\alpha.$$
+  <p>利用二階連鎖律證明二維 Laplacian 運算子在旋轉變換下保持不變：$u_{\xi\xi} + u_{\eta\eta} = u_{xx} + u_{yy}$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>證明：</strong>第一步，由定理 2 計算對 $\xi$ 與 $\eta$ 的一階偏導數（注意 $\alpha$ 為常數）：</p>
+    $$u_\xi = u_x\frac{\partial x}{\partial\xi} + u_y\frac{\partial y}{\partial\xi} = u_x\cos\alpha + u_y\sin\alpha,$$
+    $$u_\eta = u_x\frac{\partial x}{\partial\eta} + u_y\frac{\partial y}{\partial\eta} = -u_x\sin\alpha + u_y\cos\alpha.$$
+    <p>第二步，對 $u_\xi$ 再次對 $\xi$ 偏微（因 $u\in C^2$，由 Clairaut 定理有 $u_{xy} = u_{yx}$）：</p>
+    $$\begin{aligned}
+    u_{\xi\xi} &= \frac{\partial}{\partial\xi}(u_x)\cos\alpha + \frac{\partial}{\partial\xi}(u_y)\sin\alpha \\
+               &= (u_{xx}\cos\alpha + u_{xy}\sin\alpha)\cos\alpha + (u_{yx}\cos\alpha + u_{yy}\sin\alpha)\sin\alpha \\
+               &= u_{xx}\cos^2\alpha + 2u_{xy}\sin\alpha\cos\alpha + u_{yy}\sin^2\alpha.
+    \end{aligned}$$
+    <p>第三步，對 $u_\eta$ 再次對 $\eta$ 偏微：</p>
+    $$\begin{aligned}
+    u_{\eta\eta} &= -\frac{\partial}{\partial\eta}(u_x)\sin\alpha + \frac{\partial}{\partial\eta}(u_y)\cos\alpha \\
+                 &= -(-u_{xx}\sin\alpha + u_{xy}\cos\alpha)\sin\alpha + (-u_{yx}\sin\alpha + u_{yy}\cos\alpha)\cos\alpha \\
+                 &= u_{xx}\sin^2\alpha - 2u_{xy}\sin\alpha\cos\alpha + u_{yy}\cos^2\alpha.
+    \end{aligned}$$
+    <p>第四步，將兩式相加，交叉項 $\pm 2u_{xy}\sin\alpha\cos\alpha$ 剛好完全消去，且 $\cos^2\alpha + \sin^2\alpha = 1$：</p>
+    $$u_{\xi\xi} + u_{\eta\eta} = u_{xx}(\cos^2\alpha + \sin^2\alpha) + u_{yy}(\sin^2\alpha + \cos^2\alpha) = u_{xx} + u_{yy}. \quad \blacksquare$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 3C（抽象複合函數之二階偏導數與偏微分方程驗證）</span>
+  <p>設 $g(s)$ 為任意 $C^2(\mathbb{R})$ 單變數函數，令 $z(x,y) = x\,g\!\left(\dfrac{y}{x}\right)$（$x\gt 0$）。計算 $z_{xx},\, z_{xy},\, z_{yy}$，並證明 $z$ 恆滿足二階線性偏微分方程</p>
+  $$x^2 z_{xx} + 2xy\,z_{xy} + y^2 z_{yy} = 0.$$
+  <details><summary>看完整解答</summary><div>
+    <p><strong>證明：</strong>記 $s = \dfrac{y}{x}$，則 $\dfrac{\partial s}{\partial x} = -\dfrac{y}{x^2}$ 且 $\dfrac{\partial s}{\partial y} = \dfrac{1}{x}$。</p>
+    <p><strong>第一步：求一階偏導數。</strong>對 $x$ 偏微時須併用乘積律與連鎖律：</p>
+    $$z_x = 1\cdot g(s) + x\,g'(s)\left(-\frac{y}{x^2}\right) = g(s) - \frac{y}{x}g'(s),$$
+    $$z_y = x\,g'(s)\cdot\frac{1}{x} = g'(s).$$
+    <p><strong>第二步：求三個二階偏導數。</strong>分別對 $z_x$ 與 $z_y$ 再偏微一次：</p>
+    $$\begin{aligned}
+    z_{xx} &= g'(s)\left(-\frac{y}{x^2}\right) - \left(-\frac{y}{x^2}\right)g'(s) - \frac{y}{x}g''(s)\left(-\frac{y}{x^2}\right) \\
+           &= -\frac{y}{x^2}g'(s) + \frac{y}{x^2}g'(s) + \frac{y^2}{x^3}g''(s) = \frac{y^2}{x^3}g''(s),
+    \end{aligned}$$
+    $$z_{xy} = z_{yx} = \frac{\partial}{\partial x}\bigl(g'(s)\bigr) = g''(s)\left(-\frac{y}{x^2}\right) = -\frac{y}{x^2}g''(s),$$
+    $$z_{yy} = \frac{\partial}{\partial y}\bigl(g'(s)\bigr) = g''(s)\cdot\frac{1}{x} = \frac{1}{x}g''(s).$$
+    <p><strong>第三步：代入偏微分方程左端驗證。</strong></p>
+    $$\begin{aligned}
+    x^2 z_{xx} + 2xy\,z_{xy} + y^2 z_{yy} &= x^2\left(\frac{y^2}{x^3}g''(s)\right) + 2xy\left(-\frac{y}{x^2}g''(s)\right) + y^2\left(\frac{1}{x}g''(s)\right) \\
+    &= \left(\frac{y^2}{x} - \frac{2y^2}{x} + \frac{y^2}{x}\right)g''(s) = 0.
+    \end{aligned}$$
+    <p>（註：$z(x,y) = x\,g(y/x)$ 事實上是 $1$ 次齊次函數的一般形式，課後習題 12 將把此結果推廣至任意 $k$ 次齊次函數。）證畢。$\blacksquare$</p>
   </div></details>
 </div>
 
@@ -285,6 +408,37 @@ $$\lim_{\mathbf{h}\to\mathbf{0}} \frac{f(\mathbf{a}+\mathbf{h}) - f(\mathbf{a}) 
     $$D\mathbf{g}(x,y) = \begin{pmatrix} 1 & 1 \\ y & x \\ 2x & 0 \end{pmatrix} \implies D\mathbf{g}(-3,4) = \begin{pmatrix} 1 & 1 \\ 4 & -3 \\ -6 & 0 \end{pmatrix}.$$
     <p>由定理 3 與<a href="../senior_grade2/lesson_13_矩陣.html">高二第 13 課〈矩陣〉</a>之矩陣乘法得</p>
     $$D(\mathbf{g}\circ\mathbf{f})(1,2) = D\mathbf{g}(-3,4)\,D\mathbf{f}(1,2) = \begin{pmatrix} 1 & 1 \\ 4 & -3 \\ -6 & 0 \end{pmatrix}\begin{pmatrix} 2 & -4 \\ 4 & 2 \end{pmatrix} = \begin{pmatrix} 6 & -2 \\ -4 & -22 \\ -12 & 24 \end{pmatrix}.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 4B（球坐標變換的 Jacobian 矩陣與三維複合映射應用）</span>
+  <p>考慮三維球坐標變換 $\mathbf{\Phi}(\rho,\varphi,\theta) = (\rho\sin\varphi\cos\theta,\, \rho\sin\varphi\sin\theta,\, \rho\cos\varphi)$（其中 $\rho\gt 0,\, 0\lt\varphi\lt\pi$），以及向量值函數 $\mathbf{g}(x,y,z) = (x^2+y^2,\, z)$。</p>
+  <ol>
+    <li>寫出球坐標變換的 Jacobian 矩陣 $D\mathbf{\Phi}(\rho,\varphi,\theta)$，並計算其行列式 $\det D\mathbf{\Phi}(\rho,\varphi,\theta)$；</li>
+    <li>利用定理 3（Jacobian 矩陣乘法），求複合映射 $\mathbf{g}\circ\mathbf{\Phi}$ 在點 $\mathbf{p}_0 = (\rho_0,\varphi_0,\theta_0) = \left(2,\, \dfrac{\pi}{3},\, \dfrac{\pi}{6}\right)$ 處的 Jacobian 矩陣 $D(\mathbf{g}\circ\mathbf{\Phi})(\mathbf{p}_0)$，並以直接代入法交叉驗算。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>解：</strong></p>
+    <ol>
+      <li>將 $(x,y,z)$ 分別對 $(\rho,\varphi,\theta)$ 偏微，排成 $3\times 3$ Jacobian 矩陣：
+      $$D\mathbf{\Phi}(\rho,\varphi,\theta) = \begin{pmatrix} \sin\varphi\cos\theta & \rho\cos\varphi\cos\theta & -\rho\sin\varphi\sin\theta \\ \sin\varphi\sin\theta & \rho\cos\varphi\sin\theta & \rho\sin\varphi\cos\theta \\ \cos\varphi & -\rho\sin\varphi & 0 \end{pmatrix}.$$
+      沿第三列展開計算行列式：
+      $$\begin{aligned}
+      \det D\mathbf{\Phi} &= \cos\varphi\begin{vmatrix} \rho\cos\varphi\cos\theta & -\rho\sin\varphi\sin\theta \\ \rho\cos\varphi\sin\theta & \rho\sin\varphi\cos\theta \end{vmatrix} - (-\rho\sin\varphi)\begin{vmatrix} \sin\varphi\cos\theta & -\rho\sin\varphi\sin\theta \\ \sin\varphi\sin\theta & \rho\sin\varphi\cos\theta \end{vmatrix} \\
+      &= \cos\varphi\bigl(\rho^2\sin\varphi\cos\varphi(\cos^2\theta+\sin^2\theta)\bigr) + \rho\sin\varphi\bigl(\rho\sin^2\varphi(\cos^2\theta+\sin^2\theta)\bigr) \\
+      &= \rho^2\sin\varphi(\cos^2\varphi + \sin^2\varphi) = \rho^2\sin\varphi.
+      \end{aligned}$$</li>
+      <li>先計算中間點 $\mathbf{b} = \mathbf{\Phi}\!\left(2,\dfrac{\pi}{3},\dfrac{\pi}{6}\right)$（利用 $\sin\frac{\pi}{3}=\frac{\sqrt{3}}{2},\,\cos\frac{\pi}{3}=\frac{1}{2},\,\sin\frac{\pi}{6}=\frac{1}{2},\,\cos\frac{\pi}{6}=\frac{\sqrt{3}}{2}$）：
+      $$x_0 = 2\cdot\frac{\sqrt{3}}{2}\cdot\frac{\sqrt{3}}{2} = \frac{3}{2}, \qquad y_0 = 2\cdot\frac{\sqrt{3}}{2}\cdot\frac{1}{2} = \frac{\sqrt{3}}{2}, \qquad z_0 = 2\cdot\frac{1}{2} = 1.$$
+      接著求兩個矩陣在對應點之值：
+      $$D\mathbf{\Phi}(\mathbf{p}_0) = \begin{pmatrix} \dfrac{3}{4} & \dfrac{\sqrt{3}}{2} & -\dfrac{\sqrt{3}}{2} \\[8pt] \dfrac{\sqrt{3}}{4} & \dfrac{1}{2} & \dfrac{3}{2} \\[8pt] \dfrac{1}{2} & -\sqrt{3} & 0 \end{pmatrix}, \qquad D\mathbf{g}(\mathbf{b}) = \begin{pmatrix} 2x & 2y & 0 \\ 0 & 0 & 1 \end{pmatrix}_{\left(\frac{3}{2},\frac{\sqrt{3}}{2},1\right)} = \begin{pmatrix} 3 & \sqrt{3} & 0 \\ 0 & 0 & 1 \end{pmatrix}.$$
+      由定理 3 相乘：
+      $$D(\mathbf{g}\circ\mathbf{\Phi})(\mathbf{p}_0) = D\mathbf{g}(\mathbf{b})\,D\mathbf{\Phi}(\mathbf{p}_0) = \begin{pmatrix} 3 & \sqrt{3} & 0 \\ 0 & 0 & 1 \end{pmatrix}\begin{pmatrix} \dfrac{3}{4} & \dfrac{\sqrt{3}}{2} & -\dfrac{\sqrt{3}}{2} \\[8pt] \dfrac{\sqrt{3}}{4} & \dfrac{1}{2} & \dfrac{3}{2} \\[8pt] \dfrac{1}{2} & -\sqrt{3} & 0 \end{pmatrix} = \begin{pmatrix} 3 & 2\sqrt{3} & 0 \\[6pt] \dfrac{1}{2} & -\sqrt{3} & 0 \end{pmatrix}.$$
+      <strong>直接代入驗算</strong>：$(\mathbf{g}\circ\mathbf{\Phi})(\rho,\varphi,\theta) = (\rho^2\sin^2\varphi,\, \rho\cos\varphi)$（與 $\theta$ 無關！），對 $(\rho,\varphi,\theta)$ 偏微得
+      $$\begin{pmatrix} 2\rho\sin^2\varphi & 2\rho^2\sin\varphi\cos\varphi & 0 \\ \cos\varphi & -\rho\sin\varphi & 0 \end{pmatrix}_{\left(2,\frac{\pi}{3},\frac{\pi}{6}\right)} = \begin{pmatrix} 4\cdot\dfrac{3}{4} & 8\cdot\dfrac{\sqrt{3}}{4} & 0 \\[8pt] \dfrac{1}{2} & -2\cdot\dfrac{\sqrt{3}}{2} & 0 \end{pmatrix} = \begin{pmatrix} 3 & 2\sqrt{3} & 0 \\[6pt] \dfrac{1}{2} & -\sqrt{3} & 0 \end{pmatrix},$$
+      完全吻合！</li>
+    </ol>
   </div></details>
 </div>
 
@@ -519,6 +673,33 @@ $$\lim_{\mathbf{h}\to\mathbf{0}} \frac{f(\mathbf{a}+\mathbf{h}) - f(\mathbf{a}) 
   </ul>
 </div>
 
+<div class="box ex">
+  <span class="label">✏️ 例題 6B（最陡下降方向、零變化率方向與指定方向比較）</span>
+  <p>設平面金屬板的溫度分布為 $T(x,y) = 100\,e^{-x^2 - 2y^2}$，一隻螞蟻目前位於點 $P(1,1)$。</p>
+  <ol>
+    <li>若螞蟻想讓所處溫度<strong>下降最快</strong>，應朝哪個單位方向移動？此時溫度的變化率為何？</li>
+    <li>求所有使瞬時溫度變化率為 $0$ 的單位方向向量 $\mathbf{u}$；</li>
+    <li>若螞蟻改朝原點 $(0,0)$ 的方向直線前進，求該方向上的方向導數，並比較其與最陡上升變化率之大小。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>解：</strong>$T$ 為光滑函數，處處可微。先計算梯度向量場並代入點 $P(1,1)$：</p>
+    $$T_x(x,y) = -200x\,e^{-x^2-2y^2}, \qquad T_y(x,y) = -400y\,e^{-x^2-2y^2},$$
+    $$\nabla T(1,1) = \bigl(-200e^{-3},\, -400e^{-3}\bigr) = 200e^{-3}(-1,\, -2).$$
+    <p>計算梯度長度：</p>
+    $$\|\nabla T(1,1)\| = 200e^{-3}\sqrt{(-1)^2 + (-2)^2} = 200\sqrt{5}\,e^{-3}.$$
+    <ol>
+      <li><strong>最陡下降方向與變化率：</strong>由定理 5 第 (3) 點，溫度下降最快的單位方向為負梯度方向：
+      $$\mathbf{u}_{\text{下降}} = -\frac{\nabla T(1,1)}{\|\nabla T(1,1)\|} = \frac{(1,2)}{\sqrt{5}} = \left(\frac{1}{\sqrt{5}},\, \frac{2}{\sqrt{5}}\right).$$
+      此時的方向導數（最小變化率）為 $-\|\nabla T(1,1)\| = -200\sqrt{5}\,e^{-3}$。</li>
+      <li><strong>零變化率方向：</strong>由定理 5 第 (4) 點，$D_{\mathbf{u}}T(1,1) = 0 \iff \mathbf{u}\perp\nabla T(1,1) \iff \mathbf{u}\perp(-1,-2)$。設 $\mathbf{u}=(a,b)$，則 $-a - 2b = 0 \implies a = -2b$。結合單位長度條件 $a^2+b^2=1$ 得 $5b^2=1 \implies b = \pm\dfrac{1}{\sqrt{5}}$，故有兩個相反的單位方向（即過 $P$ 之等溫線的兩切線方向）：
+      $$\mathbf{u}_1 = \left(\frac{2}{\sqrt{5}},\, -\frac{1}{\sqrt{5}}\right), \qquad \mathbf{u}_2 = \left(-\frac{2}{\sqrt{5}},\, \frac{1}{\sqrt{5}}\right).$$</li>
+      <li><strong>朝原點方向的方向導數：</strong>由 $P(1,1)$ 指向原點 $(0,0)$ 的位移向量為 $\mathbf{v} = (0-1,\, 0-1) = (-1,-1)$，單位化得 $\mathbf{u}_0 = \left(-\dfrac{1}{\sqrt{2}},\, -\dfrac{1}{\sqrt{2}}\right)$。由定理 4：
+      $$D_{\mathbf{u}_0}T(1,1) = \nabla T(1,1)\cdot\mathbf{u}_0 = 200e^{-3}(-1,-2)\cdot\left(-\frac{1}{\sqrt{2}}, -\frac{1}{\sqrt{2}}\right) = \frac{600}{\sqrt{2}}e^{-3} = 300\sqrt{2}\,e^{-3}.$$
+      比較係數：$300\sqrt{2} = \sqrt{180000} \lt \sqrt{200000} = 200\sqrt{5}$，故 $D_{\mathbf{u}_0}T(1,1) \lt \|\nabla T(1,1)\|$。這說明即使原點是最高溫處，在橢圓等溫線 $x^2+2y^2=3$ 上，<strong>最陡上升方向並非直指原點，而是垂直於等溫線的 $(-1,-2)$ 方向</strong>！</li>
+    </ol>
+  </div></details>
+</div>
+
 <h3>3.2 梯度正交於等位面與隱式曲面切平面、法線</h3>
 <p>在三維空間中，固定常數 $c$ 所定義的點集 $S=\{(x,y,z)\in U\mid F(x,y,z)=c\}$ 稱為三變數函數 $F$ 的<strong>等位面（level surface）</strong>。把多變數連鎖律套用到任意一條畫在等位面 $S$ 上的光滑曲線，就能立刻證明 $\nabla F(\mathbf{a})$ 垂直於曲面上過 $\mathbf{a}$ 的所有切向量！</p>
 
@@ -612,6 +793,50 @@ $$\lim_{\mathbf{h}\to\mathbf{0}} \frac{f(\mathbf{a}+\mathbf{h}) - f(\mathbf{a}) 
       取較簡潔的方向向量 $\mathbf{v} = (3,-3,1)$，得交線 $C$ 在 $P(1,1,1)$ 處的<strong>切線參數方程式</strong>為
       $$x = 1 + 3t, \qquad y = 1 - 3t, \qquad z = 1 + t \qquad (t\in\mathbb{R}).$$</li>
     </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 7B（兩曲面在交點處的交角與正交條件判定）</span>
+  <p>考慮球面 $S_1: x^2 + y^2 + z^2 = 6$ 與單葉雙曲面 $S_2: x^2 + y^2 - z^2 = 2$，兩曲面相交於點 $P(2,0,\sqrt{2})$。</p>
+  <ol>
+    <li>分別求出兩曲面在 $P(2,0,\sqrt{2})$ 處的法向量與單位法向量；</li>
+    <li>求兩曲面在點 $P$ 處的交角（定義為兩切平面所夾的銳角或直角 $\theta\in\left[0,\dfrac{\pi}{2}\right]$）；</li>
+    <li>試求實數 $a$ 之值，使曲面 $S_3: x^2 + y^2 + a z^2 = 4 + 2a$ 與球面 $S_1$ 在點 $P(2,0,\sqrt{2})$ 處互相正交。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>解：</strong>先確認 $P(2,0,\sqrt{2})$ 同時在 $S_1, S_2, S_3$ 上：$2^2+0^2+(\sqrt{2})^2=6$、$2^2+0^2-(\sqrt{2})^2=2$、$2^2+0^2+a(\sqrt{2})^2=4+2a$，皆成立。</p>
+    <ol>
+      <li>令 $F_1(x,y,z)=x^2+y^2+z^2$ 與 $F_2(x,y,z)=x^2+y^2-z^2$。由定理 6，在點 $P(2,0,\sqrt{2})$ 處之法向量分別為
+      $$\mathbf{n}_1 = \nabla F_1(2,0,\sqrt{2}) = (4,\, 0,\, 2\sqrt{2}), \qquad \mathbf{n}_2 = \nabla F_2(2,0,\sqrt{2}) = (4,\, 0,\, -2\sqrt{2}).$$
+      計算長度：$\|\mathbf{n}_1\| = \sqrt{16 + 0 + 8} = \sqrt{24} = 2\sqrt{6}$，$\|\mathbf{n}_2\| = 2\sqrt{6}$。故單位法向量分別為
+      $$\hat{\mathbf{n}}_1 = \left(\frac{2}{\sqrt{6}},\, 0,\, \frac{1}{\sqrt{3}}\right), \qquad \hat{\mathbf{n}}_2 = \left(\frac{2}{\sqrt{6}},\, 0,\, -\frac{1}{\sqrt{3}}\right).$$</li>
+      <li>兩切平面的銳角夾角 $\theta$ 滿足 $\cos\theta = \dfrac{|\mathbf{n}_1\cdot\mathbf{n}_2|}{\|\mathbf{n}_1\|\,\|\mathbf{n}_2\|}$：
+      $$\mathbf{n}_1\cdot\mathbf{n}_2 = (4)(4) + 0 + (2\sqrt{2})(-2\sqrt{2}) = 16 - 8 = 8,$$
+      $$\cos\theta = \frac{|8|}{(2\sqrt{6})(2\sqrt{6})} = \frac{8}{24} = \frac{1}{3} \implies \theta = \arccos\!\left(\frac{1}{3}\right) \approx 70.53^\circ.$$</li>
+      <li>令 $F_3(x,y,z) = x^2 + y^2 + a z^2$，其在 $P(2,0,\sqrt{2})$ 處之法向量為 $\mathbf{n}_3 = \nabla F_3(2,0,\sqrt{2}) = (4,\, 0,\, 2\sqrt{2}\,a)$。兩曲面正交若且唯若兩切平面法向量內積為 $0$：
+      $$\mathbf{n}_1\cdot\mathbf{n}_3 = (4)(4) + 0 + (2\sqrt{2})(2\sqrt{2}\,a) = 16 + 8a = 0 \implies a = -2.$$
+      （驗算：$a=-2$ 時 $\mathbf{n}_3 = (4,0,-4\sqrt{2})\ne\mathbf{0}$，確為正則點且 $\mathbf{n}_1\cdot\mathbf{n}_3 = 16-16=0$。）</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 7C（梯度正交等位面應用：求切平面平行於給定平面的點）</span>
+  <p>求橢球面 $S: 2x^2 + 3y^2 + z^2 = 24$ 上所有使切平面平行於平面 $4x + 6y - 2z = 5$ 的點，並寫出這些點處的切平面方程式。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>解：</strong>令 $F(x,y,z) = 2x^2 + 3y^2 + z^2$，由定理 6 知橢球面 $S$ 在點 $(x,y,z)$ 處的切平面法向量為</p>
+    $$\nabla F(x,y,z) = (4x,\, 6y,\, 2z).$$
+    <p>給定平面 $4x + 6y - 2z = 5$ 的法向量為 $\mathbf{n} = (4,\, 6,\, -2)$。兩平面平行若且唯若其法向量平行，即存在非零實數 $\lambda$ 使得</p>
+    $$(4x,\, 6y,\, 2z) = \lambda(4,\, 6,\, -2) \implies x = \lambda,\quad y = \lambda,\quad z = -\lambda.$$
+    <p>將 $(x,y,z) = (\lambda,\, \lambda,\, -\lambda)$ 代回橢球面方程式 $2x^2 + 3y^2 + z^2 = 24$：</p>
+    $$2\lambda^2 + 3\lambda^2 + (-\lambda)^2 = 24 \implies 6\lambda^2 = 24 \implies \lambda^2 = 4 \implies \lambda = \pm 2.$$
+    <p>因此共求得兩點：$P_1(2,\, 2,\, -2)$ 與 $P_2(-2,\, -2,\, 2)$。</p>
+    <p>兩處的切平面皆以 $(4,6,-2)$（化簡為 $(2,3,-1)$）為法向量，代入點法式得：</p>
+    <ul>
+      <li>在 $P_1(2,2,-2)$ 處：$2(x-2) + 3(y-2) - (z+2) = 0 \iff 2x + 3y - z = 12$；</li>
+      <li>在 $P_2(-2,-2,2)$ 處：$2(x+2) + 3(y+2) - (z-2) = 0 \iff 2x + 3y - z = -12$。</li>
+    </ul>
   </div></details>
 </div>
 
@@ -731,6 +956,58 @@ $$\frac{\partial(F,G)}{\partial(u,v)} = \det\begin{pmatrix} F_u & F_v \\ G_u & G
         <li>對 $u^2 - v^2 - x + y = 0$ 偏微：$2u u_x - 2v v_x - 1 = 0 \implies 2u_x - 2v_x = 1 \implies u_x - v_x = \dfrac{1}{2}$。</li>
       </ul>
       兩式相加得 $2u_x = -\dfrac{1}{2} \implies \dfrac{\partial u}{\partial x}(1,1) = -\dfrac{1}{4}$；相減得 $2v_x = -\dfrac{3}{2} \implies \dfrac{\partial v}{\partial x}(1,1) = -\dfrac{3}{4}$。</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 8B（隱函數之二階導數計算與曲線凹凸性判別）</span>
+  <p>設平面曲線由隱式方程式 $F(x,y) = x^3 + y^3 + 3xy - 5 = 0$ 定義，且點 $P(1,1)$ 落在曲線上。</p>
+  <ol>
+    <li>驗證隱函數定理在點 $P(1,1)$ 附近保證可唯一解出 $C^2$ 隱函數 $y = \phi(x)$；</li>
+    <li>求 $\phi'(1)$ 與二階導數 $\phi''(1)$，並據此判斷曲線在 $P(1,1)$ 處為向上凹或向下凹。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>解：</strong></p>
+    <ol>
+      <li>先驗證點在曲線上：$F(1,1) = 1^3 + 1^3 + 3(1)(1) - 5 = 0$。因 $F$ 為多項式，顯然屬於 $C^\infty(\mathbb{R}^2)$。計算一階偏導數：
+      $$F_x(x,y) = 3x^2 + 3y, \qquad F_y(x,y) = 3y^2 + 3x.$$
+      於 $P(1,1)$ 處得 $F_x(1,1) = 6$、$F_y(1,1) = 6 \ne 0$。由定理 7（隱函數定理）知，在 $x=1$ 的某開鄰域內存在唯一的 $C^1$ 隱函數 $y = \phi(x)$ 滿足 $\phi(1)=1$ 且 $F(x,\phi(x))\equiv 0$。再由 $\phi'=-F_x(x,\phi)/F_y(x,\phi)$ 右端為 $C^1$，知 $\phi\in C^2$。</li>
+      <li><strong>求 $\phi'(1)$：</strong>將原方程 $x^3 + y^3 + 3xy - 5 = 0$ 兩邊對 $x$ 微分（視 $y=\phi(x)$）：
+      $$3x^2 + 3y^2 y' + 3y + 3x y' = 0 \iff (x^2 + y) + (y^2 + x)y' = 0.$$
+      代入 $(x,y)=(1,1)$ 得 $2 + 2y'(1) = 0 \implies \phi'(1) = -1$。<br>
+      <strong>求 $\phi''(1)$：</strong>直接對已化簡的一階關係式 $(x^2 + y) + (y^2 + x)y' = 0$ 兩邊再對 $x$ 微分一次（對 $(y^2+x)y'$ 務必使用乘積律，對 $y^2$ 使用連鎖律）：
+      $$(2x + y') + (2y y' + 1)y' + (y^2 + x)y'' = 0.$$
+      將 $x=1,\, y=1,\, y'=-1$ 全部代入：
+      $$\bigl(2(1) + (-1)\bigr) + \bigl(2(1)(-1) + 1\bigr)(-1) + (1^2 + 1)y''(1) = 0$$
+      $$\implies 1 + (-1)(-1) + 2y''(1) = 0 \implies 2 + 2y''(1) = 0 \implies \phi''(1) = -1.$$
+      因為 $\phi''(1) = -1 \lt 0$，故曲線在 $P(1,1)$ 附近<strong>向下凹</strong>。</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 8C（三元聯立隱函數系統與 Jacobian 不可逆奇異點反例）</span>
+  <p>考慮三維空間中兩曲面交線所對應的聯立方程式組：</p>
+  $$F(x,y,z) = x^2 + y^2 + z^2 - 3 = 0, \qquad G(x,y,z) = x + y + z - 3 = 0.$$
+  <ol>
+    <li>驗證點 $P(1,1,1)$ 滿足方程組，並計算系統對 $(y,z)$、$(x,z)$、$(x,y)$ 的三個 $2\times 2$ Jacobian 行列式。說明為何隱函數定理在此處完全失效，並從幾何上揭示交集的真實形狀；</li>
+    <li>若將第二條方程式改為平面 $G_1(x,y,z) = x + y + 2z - 4 = 0$（仍通過點 $P(1,1,1)$），驗證在 $P(1,1,1)$ 附近可由隱函數定理將 $(y,z)$ 局部唯一解為 $x$ 的 $C^1$ 函數，並求 $\dfrac{dy}{dx}(1)$ 與 $\dfrac{dz}{dx}(1)$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>解：</strong></p>
+    <ol>
+      <li>代入 $(1,1,1)$：$F(1,1,1) = 1+1+1-3 = 0$，$G(1,1,1) = 1+1+1-3 = 0$，點確在兩曲面上。寫出 $2\times 3$ 全 Jacobian 矩陣於 $P(1,1,1)$：
+      $$D(F,G)(x,y,z) = \begin{pmatrix} 2x & 2y & 2z \\ 1 & 1 & 1 \end{pmatrix} \implies D(F,G)(1,1,1) = \begin{pmatrix} 2 & 2 & 2 \\ 1 & 1 & 1 \end{pmatrix}.$$
+      因為第一列恰好是第二列的 $2$ 倍，故任意選取兩行所成的三個 $2\times 2$ Jacobian 行列式全部為 $0$：
+      $$\frac{\partial(F,G)}{\partial(y,z)} = \begin{vmatrix} 2 & 2 \\ 1 & 1 \end{vmatrix} = 0, \qquad \frac{\partial(F,G)}{\partial(x,z)} = \begin{vmatrix} 2 & 2 \\ 1 & 1 \end{vmatrix} = 0, \qquad \frac{\partial(F,G)}{\partial(x,y)} = \begin{vmatrix} 2 & 2 \\ 1 & 1 \end{vmatrix} = 0.$$
+      因此無論想解 $(y(x),z(x))$、$(x(y),z(y))$ 或 $(x(z),y(z))$，隱函數定理條件全都不成立。<br>
+      <strong>幾何真相（奇異點反例）</strong>：將兩式整理為 $(x-1)^2 + (y-1)^2 + (z-1)^2 = (x^2+y^2+z^2-3) - 2(x+y+z-3) = 0$，可見整個交集僅包含<strong>單一孤立點 $\{(1,1,1)\}$</strong>！原來平面 $x+y+z=3$ 在 $(1,1,1)$ 處恰好與球面 $x^2+y^2+z^2=3$ 相切（兩法向量平行），因此根本不存在任何包含 $P$ 的曲線解 $(y(x),z(x))$。</li>
+      <li>改為 $G_1(x,y,z) = x + y + 2z - 4 = 0$，顯然 $G_1(1,1,1) = 1+1+2-4 = 0$。在 $P(1,1,1)$ 處計算對 $(y,z)$ 的 Jacobian 行列式：
+      $$D_{(y,z)}(F,G_1)(1,1,1) = \begin{pmatrix} F_y & F_z \\ (G_1)_y & (G_1)_z \end{pmatrix}_{(1,1,1)} = \begin{pmatrix} 2 & 2 \\ 1 & 2 \end{pmatrix}, \qquad \det = (2)(2) - (2)(1) = 2 \ne 0.$$
+      由定理 7（隱函數定理）知，在 $x=1$ 附近存在唯一的 $C^1$ 曲線 $(y(x), z(x))$ 滿足 $(y(1),z(1))=(1,1)$。將兩式對 $x$ 微分並代入 $(1,1,1)$：
+      $$\begin{cases} 2x + 2y\dfrac{dy}{dx} + 2z\dfrac{dz}{dx} = 0 \\[6pt] 1 + \dfrac{dy}{dx} + 2\dfrac{dz}{dx} = 0 \end{cases} \xrightarrow{(1,1,1)} \begin{cases} \dfrac{dy}{dx} + \dfrac{dz}{dx} = -1, \\[6pt] \dfrac{dy}{dx} + 2\dfrac{dz}{dx} = -1. \end{cases}$$
+      兩式相減得 $\dfrac{dz}{dx}(1) = 0$，代回第一式得 $\dfrac{dy}{dx}(1) = -1$。</li>
     </ol>
   </div></details>
 </div>
@@ -856,6 +1133,60 @@ $$\frac{\partial(F,G)}{\partial(u,v)} = \det\begin{pmatrix} F_u & F_v \\ G_u & G
   </div></details>
 </div>
 
+<div class="box ex">
+  <span class="label">✏️ 例題 9B（雙曲坐標變換之局部可逆性、像集與反函數 Jacobian）</span>
+  <p>考慮非線性坐標變換（雙曲型映射）$\mathbf{F}(u,v) = (e^u\cosh v,\, e^u\sinh v)$，定義域為整個平面 $\mathbb{R}^2$。</p>
+  <ol>
+    <li>計算 $D\mathbf{F}(u,v)$ 與 $\det D\mathbf{F}(u,v)$，證明 $\mathbf{F}$ 在 $\mathbb{R}^2$ 上處處滿足反函數定理的局部可逆條件；</li>
+    <li>判斷 $\mathbf{F}$ 在 $\mathbb{R}^2$ 上是否全域一對一，並求出其像集（值域）$\mathbf{F}(\mathbb{R}^2)$；</li>
+    <li>求出點 $(u_0,v_0) = (0, \ln 2)$ 對應的像點 $(x_0, y_0) = \mathbf{F}(0, \ln 2)$，並利用定理 8 計算反函數在該處的 Jacobian 矩陣 $D(\mathbf{F}^{-1})(x_0, y_0)$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>解：</strong></p>
+    <ol>
+      <li>計算 Jacobian 矩陣與行列式（利用雙曲恆等式 $\cosh^2 v - \sinh^2 v = 1$）：
+      $$D\mathbf{F}(u,v) = \begin{pmatrix} e^u\cosh v & e^u\sinh v \\ e^u\sinh v & e^u\cosh v \end{pmatrix}, \qquad \det D\mathbf{F}(u,v) = e^{2u}(\cosh^2 v - \sinh^2 v) = e^{2u} \gt 0.$$
+      因為對所有 $(u,v)\in\mathbb{R}^2$ 恆有 $\det D\mathbf{F}(u,v) = e^{2u}\ne 0$ 且 $\mathbf{F}\in C^\infty(\mathbb{R}^2)$，由定理 8 知 $\mathbf{F}$ 在 $\mathbb{R}^2$ 上處處局部可逆。</li>
+      <li>令 $x = e^u\cosh v$、$y = e^u\sinh v$。先注意因 $e^u\gt 0$ 且 $\cosh v \gt |\sinh v|$，必有 $x \gt |y|$（特別地 $x\gt 0$ 且 $x^2 - y^2 = e^{2u}\gt 0$）。反之，對右楔形開區域 $W = \{(x,y)\in\mathbb{R}^2 \mid x \gt |y|\}$ 中的任意一點 $(x,y)$，皆可唯一反解出
+      $$u = \frac{1}{2}\ln(x^2 - y^2), \qquad \tanh v = \frac{y}{x} \in (-1,1) \implies v = \operatorname{artanh}\!\left(\frac{y}{x}\right) = \frac{1}{2}\ln\!\left(\frac{x+y}{x-y}\right).$$
+      因此 $\mathbf{F}$ 在整個 $\mathbb{R}^2$ 上<strong>確為全域一對一</strong>，且其像集為右楔形區域 $\mathbf{F}(\mathbb{R}^2) = \{(x,y)\mid x\gt |y|\}$。</li>
+      <li>代入 $(u_0, v_0) = (0, \ln 2)$，利用雙曲函數定義得
+      $$\cosh(\ln 2) = \frac{e^{\ln 2} + e^{-\ln 2}}{2} = \frac{2 + \frac{1}{2}}{2} = \frac{5}{4}, \qquad \sinh(\ln 2) = \frac{e^{\ln 2} - e^{-\ln 2}}{2} = \frac{2 - \frac{1}{2}}{2} = \frac{3}{4}.$$
+      故像點為 $(x_0, y_0) = \left(\dfrac{5}{4},\, \dfrac{3}{4}\right)$，且
+      $$D\mathbf{F}(0, \ln 2) = \begin{pmatrix} \dfrac{5}{4} & \dfrac{3}{4} \\[8pt] \dfrac{3}{4} & \dfrac{5}{4} \end{pmatrix}, \qquad \det D\mathbf{F}(0,\ln 2) = e^0 = 1.$$
+      由定理 8 與二階反矩陣公式立得
+      $$D(\mathbf{F}^{-1})\!\left(\frac{5}{4},\, \frac{3}{4}\right) = \bigl(D\mathbf{F}(0,\ln 2)\bigr)^{-1} = \begin{pmatrix} \dfrac{5}{4} & -\dfrac{3}{4} \\[8pt] -\dfrac{3}{4} & \dfrac{5}{4} \end{pmatrix}.$$</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 9C（反函數定理的兩大易錯反例：局部可逆不等於全域可逆，及 $\det=0$ 仍可能全域可逆）</span>
+  <p>透過以下兩個映射，辨析反函數定理的「局部性」與「充分條件」本質：</p>
+  <ol>
+    <li>設指數複映射 $\mathbf{F}(x,y) = (e^x\cos y,\, e^x\sin y)$（定義於整個 $\mathbb{R}^2$）。證明 $\mathbf{F}$ 在 $\mathbb{R}^2$ 上處處滿足 $\det D\mathbf{F}\ne 0$（處處局部可逆），但<strong>並非全域一對一</strong>；並求在點 $(x_0,y_0)=\left(1,\dfrac{\pi}{2}\right)$ 對應像點 $(0,e)$ 處的反函數導數矩陣 $D(\mathbf{F}^{-1})(0,e)$；</li>
+    <li>設映射 $\mathbf{G}(x,y) = (x^3,\, y^3)$。證明 $\det D\mathbf{G}(0,0)=0$（反函數定理條件在原點失效），但 $\mathbf{G}:\mathbb{R}^2\to\mathbb{R}^2$ 事實上仍是全域雙射且有連續反函數 $\mathbf{G}^{-1}$；並檢驗 $\mathbf{G}^{-1}$ 在原點是否可微。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>解：</strong></p>
+    <ol>
+      <li>計算 $\mathbf{F}(x,y) = (e^x\cos y,\, e^x\sin y)$ 的 Jacobian 矩陣與行列式：
+      $$D\mathbf{F}(x,y) = \begin{pmatrix} e^x\cos y & -e^x\sin y \\ e^x\sin y & e^x\cos y \end{pmatrix}, \qquad \det D\mathbf{F}(x,y) = e^{2x}(\cos^2 y + \sin^2 y) = e^{2x} \gt 0.$$
+      故 $\mathbf{F}$ 在整個 $\mathbb{R}^2$ 上<strong>處處局部可逆</strong>。然而因三角函數具 $2\pi$ 週期性，對任意 $(x,y)\in\mathbb{R}^2$ 皆有 $\mathbf{F}(x, y+2\pi) = \mathbf{F}(x,y)$，不同點映至同一點，因此 $\mathbf{F}$ <strong>並非全域一對一</strong>（對比上一題例題 9B：兩者 Jacobian 行列式分別為 $e^{2u}$ 與 $e^{2x}$、皆處處為正，但雙曲函數無實週期而三角函數有週期，決定了全域可逆與否！）。<br>
+      在 $(x_0,y_0)=\left(1,\dfrac{\pi}{2}\right)$ 處，$\mathbf{F}\!\left(1,\dfrac{\pi}{2}\right) = (0, e)$，且
+      $$D\mathbf{F}\!\left(1,\frac{\pi}{2}\right) = \begin{pmatrix} 0 & -e \\ e & 0 \end{pmatrix}, \qquad \det = e^2.$$
+      由定理 8 得
+      $$D(\mathbf{F}^{-1})(0, e) = \left(D\mathbf{F}\!\left(1,\frac{\pi}{2}\right)\right)^{-1} = \frac{1}{e^2}\begin{pmatrix} 0 & e \\ -e & 0 \end{pmatrix} = \begin{pmatrix} 0 & e^{-1} \\ -e^{-1} & 0 \end{pmatrix}.$$</li>
+      <li>對 $\mathbf{G}(x,y)=(x^3,y^3)$，計算 Jacobian 矩陣：
+      $$D\mathbf{G}(x,y) = \begin{pmatrix} 3x^2 & 0 \\ 0 & 3y^2 \end{pmatrix} \implies D\mathbf{G}(0,0) = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}, \qquad \det D\mathbf{G}(0,0) = 0.$$
+      雖然反函數定理在原點不適用，但因實數立方函數 $t\mapsto t^3$ 嚴格遞增且映成 $\mathbb{R}$，$\mathbf{G}$ 仍是 $\mathbb{R}^2\to\mathbb{R}^2$ 的全域雙射，且具有顯式連續反函數 $\mathbf{G}^{-1}(u,v) = (u^{1/3}, v^{1/3})$。<br>
+      然而檢查第一分量在原點對 $u$ 的偏導數：
+      $$\lim_{h\to 0}\frac{h^{1/3} - 0}{h} = \lim_{h\to 0} h^{-2/3} = +\infty,$$
+      偏導數不存在，故 $\mathbf{G}^{-1}$ 在原點<strong>不可微</strong>。這說明：$\det D\mathbf{F}(\mathbf{a})\ne 0$ 是保證局部存在 <strong>$C^1$ 可微反函數</strong>的充分條件；當行列式為 $0$ 時，反函數未必不存在，但不可能在該處同時為可微（否則由連鎖律 $D(\mathbf{G}^{-1})(\mathbf{0})\,D\mathbf{G}(\mathbf{0}) = I_2$ 將推出 $0 = 1$ 的矛盾）。</li>
+    </ol>
+  </div></details>
+</div>
+
 <!-- ===================== 六 ===================== -->
 <h2>六、常見錯誤與解題策略</h2>
 
@@ -939,7 +1270,7 @@ $$\frac{\partial(F,G)}{\partial(u,v)} = \det\begin{pmatrix} F_u & F_v \\ G_u & G
 
 <!-- ===================== 九 ===================== -->
 <h2>九、課後習題</h2>
-<p>第 1–7 題為綜合計算與應用題，第 8–10 題為進階理論證明題：</p>
+<p>第 1–7、11 題為綜合計算與應用題，第 8–10、12 題為進階理論證明題：</p>
 
 <ol class="practice">
   <li><strong>一維波動方程式的特徵坐標化簡</strong>：設 $u(x,t)$ 為 $C^2$ 函數，$c\gt 0$ 為波速常數，引進特徵變數 $\xi = x - ct$ 與 $\eta = x + ct$。利用二階連鎖律證明一維波動方程式 $u_{tt} = c^2 u_{xx}$ 等價於 $u_{\xi\eta} = 0$。</li>
@@ -956,6 +1287,12 @@ $$\frac{\partial(F,G)}{\partial(u,v)} = \det\begin{pmatrix} F_u & F_v \\ G_u & G
   <li><strong>【進階證明】連續且所有方向導數皆存在，仍未必可微</strong>：考慮二變數函數
   $$g(x,y) = \begin{cases} \dfrac{x^3}{x^2 + y^2}, & (x,y)\ne (0,0), \\[8pt] 0, & (x,y)=(0,0). \end{cases}$$
   證明：(a) $g$ 在 $(0,0)$ 處連續；(b) 對每一個單位向量 $\mathbf{u}=(a,b)$，方向導數 $D_{\mathbf{u}}g(0,0)$ 皆存在且等於 $a^3$；(c) 儘管如此，$g$ 在 $(0,0)$ 處仍<strong>不可微</strong>！</li>
+  <li><strong>柱坐標下的三維 Laplacian 運算子</strong>：設 $u(x,y,z)$ 為 $C^2$ 函數，在柱坐標變換 $x = r\cos\theta,\, y = r\sin\theta,\, z = z$（$r\gt 0$）下，利用二階連鎖律證明三維 Laplacian 運算子滿足
+  $$\Delta u = u_{xx} + u_{yy} + u_{zz} = u_{rr} + \frac{1}{r}u_r + \frac{1}{r^2}u_{\theta\theta} + u_{zz},$$
+  並利用此公式驗證函數 $u(x,y,z) = \ln(x^2 + y^2) + z^2$ 在 $x^2 + y^2 \gt 0$ 處的 Laplacian 值恆為常數 $2$。</li>
+  <li><strong>【進階證明】二階 Euler 齊次函數定理</strong>：設開區域 $U\subseteq\mathbb{R}^2$ 對正倍數封閉（$(x,y)\in U$、$t\gt 0$ 則 $(tx,ty)\in U$，例如右半平面 $x\gt 0$），$f:U\to\mathbb{R}$ 為 $C^2$ 函數，且為 $k$ 次齊次函數（即對所有 $t\gt 0$ 與 $(x,y)\in U$ 恆有 $f(tx, ty) = t^k f(x,y)$）。利用多變數連鎖律證明
+  $$x^2 f_{xx}(x,y) + 2xy\,f_{xy}(x,y) + y^2 f_{yy}(x,y) = k(k-1)\,f(x,y),$$
+  並說明當 $k=1$ 時此恆等式如何與例題 3C 的偏微分方程完全吻合。</li>
 </ol>
 
 <details><summary>看課後習題完整解答</summary><div>
@@ -1008,6 +1345,26 @@ $$\frac{\partial(F,G)}{\partial(u,v)} = \det\begin{pmatrix} F_u & F_v \\ G_u & G
     <strong>(b) 所有方向導數存在</strong>：對任一單位向量 $\mathbf{u}=(a,b)$（$a^2+b^2=1$），
     $$D_{\mathbf{u}}g(0,0) = \lim_{h\to 0}\frac{g(ha, hb)-g(0,0)}{h} = \lim_{h\to 0}\frac{1}{h}\cdot\frac{h^3 a^3}{h^2(a^2+b^2)} = \lim_{h\to 0} a^3 = a^3.$$
     <strong>(c) 不可微性</strong>：取 $\mathbf{u}=(1,0)$ 與 $(0,1)$ 分別得 $g_x(0,0)=1^3=1$ 與 $g_y(0,0)=0^3=0$，故 $\nabla g(0,0)=(1,0)$。若 $g$ 在 $(0,0)$ 可微，則由定理 4，對任意單位向量 $\mathbf{u}=(a,b)$ 必有 $D_{\mathbf{u}}g(0,0) = \nabla g(0,0)\cdot(a,b) = a$。然而取 $\mathbf{u}=\left(\frac{1}{\sqrt{2}},\frac{1}{\sqrt{2}}\right)$，實際方向導數為 $a^3 = \frac{1}{2\sqrt{2}}$，但 $\nabla g(0,0)\cdot\mathbf{u} = a = \frac{1}{\sqrt{2}}\ne \frac{1}{2\sqrt{2}}$，矛盾！故 $g$ 在 $(0,0)$ <strong>不可微</strong>。$\blacksquare$</li>
+    <li>因為柱坐標變換 $x = r\cos\theta,\, y = r\sin\theta,\, z = z$ 中，$x,y$ 僅依賴 $(r,\theta)$ 而與 $z$ 無關，且第三個坐標 $z$ 保持不變，固定 $z$ 對 $(x,y)$ 套用例題 3 的極坐標二階連鎖律，立得
+    $$u_{xx} + u_{yy} = u_{rr} + \frac{1}{r}u_r + \frac{1}{r^2}u_{\theta\theta}.$$
+    又因 $\dfrac{\partial x}{\partial z} = 0,\,\dfrac{\partial y}{\partial z} = 0,\,\dfrac{\partial z}{\partial z} = 1$，兩邊直接加上 $u_{zz}$ 即得柱坐標三維 Laplacian 公式：
+    $$\Delta u = u_{xx} + u_{yy} + u_{zz} = u_{rr} + \frac{1}{r}u_r + \frac{1}{r^2}u_{\theta\theta} + u_{zz}.$$
+    對 $u(x,y,z) = \ln(x^2+y^2) + z^2$，在柱坐標下可簡潔寫成 $u(r,\theta,z) = \ln(r^2) + z^2 = 2\ln r + z^2$（$r\gt 0$）。逐項偏微：
+    $$u_r = \frac{2}{r},\qquad u_{rr} = -\frac{2}{r^2},\qquad u_{\theta\theta} = 0,\qquad u_z = 2z,\qquad u_{zz} = 2.$$
+    代入柱坐標 Laplacian 公式得
+    $$\Delta u = \left(-\frac{2}{r^2}\right) + \frac{1}{r}\left(\frac{2}{r}\right) + \frac{1}{r^2}(0) + 2 = 2. \quad \blacksquare$$</li>
+    <li>固定任意 $(x,y)\in U$，定義單變數函數 $h(t) = f(tx, ty)$（$t\gt 0$）。由 $k$ 次齊次條件 $h(t) = t^k f(x,y)$，對 $t$ 連續微分兩次得右端為
+    $$h'(t) = k t^{k-1} f(x,y), \qquad h''(t) = k(k-1) t^{k-2} f(x,y).$$
+    另一方面，令 $X(t)=tx,\, Y(t)=ty$，則 $X'(t)=x,\, Y'(t)=y$ 且 $X''(t)=0,\, Y''(t)=0$。由定理 1 得一階導數為
+    $$h'(t) = f_x(tx,ty)\,x + f_y(tx,ty)\,y.$$
+    再對 $t$ 套用定理 1 微分一次（並由 $f\in C^2$ 與 Clairaut 定理知 $f_{xy}=f_{yx}$）：
+    $$\begin{aligned}
+    h''(t) &= \bigl(f_{xx}(tx,ty)\,x + f_{xy}(tx,ty)\,y\bigr)x + \bigl(f_{yx}(tx,ty)\,x + f_{yy}(tx,ty)\,y\bigr)y \\
+           &= x^2 f_{xx}(tx,ty) + 2xy\,f_{xy}(tx,ty) + y^2 f_{yy}(tx,ty).
+    \end{aligned}$$
+    令兩端相等並代入 $t=1$，立得
+    $$x^2 f_{xx}(x,y) + 2xy\,f_{xy}(x,y) + y^2 f_{yy}(x,y) = k(k-1)\,f(x,y).$$
+    當 $k=1$ 時，右端係數 $k(k-1)=1\cdot 0 = 0$，即得 $x^2 f_{xx} + 2xy\,f_{xy} + y^2 f_{yy} = 0$；而例題 3C 的 $z(x,y) = x\,g(y/x)$ 滿足 $z(tx,ty) = tx\,g(ty/tx) = t\,z(x,y)$ 正是 $1$ 次齊次函數，故其必滿足該偏微分方程。$\blacksquare$</li>
   </ol>
 </div></details>
 

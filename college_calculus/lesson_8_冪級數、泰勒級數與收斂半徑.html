@@ -542,7 +542,7 @@
   <span class="label">📘 定義 4（泰勒多項式、泰勒級數與 Maclaurin 級數）</span>
   <p>設函數 $f$ 在點 $a$ 處 $n$ 階可微，定義 $f$ 在 $a$ 處的 <strong>$n$ 階泰勒多項式（Taylor Polynomial）</strong>為
   $$T_n(x) = \sum_{k=0}^n \frac{f^{(k)}(a)}{k!}(x-a)^k = f(a) + f'(a)(x-a) + \frac{f''(a)}{2!}(x-a)^2 + \cdots + \frac{f^{(n)}(a)}{n!}(x-a)^n,$$
-  其與原函數的差 $R_n(x) = f(x) - T_n(x)$ 稱為 <strong>$n$ 階泰勒餘項</strong>。若 $f$ 在 $a$ 處無窮次可微，則形式冪級數
+  其與原始函數的差 $R_n(x) = f(x) - T_n(x)$ 稱為 <strong>$n$ 階泰勒餘項</strong>。若 $f$ 在 $a$ 處無窮次可微，則形式冪級數
   $$\sum_{n=0}^\infty \frac{f^{(n)}(a)}{n!}(x-a)^n$$
   稱為 $f$ 在 $a$ 處的<strong>泰勒級數（Taylor Series）</strong>；特別地，當中心 $a=0$ 時稱為 <strong>Maclaurin 級數</strong>。</p>
 </div>
@@ -684,10 +684,10 @@
   <tr><td>$(1+x)^\alpha$（$\alpha\in\mathbb{R}$）</td><td>$\displaystyle\sum_{n=0}^\infty \binom{\alpha}{n} x^n = 1 + \alpha x + \frac{\alpha(\alpha-1)}{2!}x^2 + \cdots$</td><td>$(-1,\ 1)$（$\alpha\in\mathbb{Z}_{\ge 0}$ 時為 $\mathbb{R}$；否則端點視 $\alpha$ 而定）</td></tr>
 </table>
 
-<p>請注意：寫出一個函數的 Maclaurin 級數（求出 $f^{(n)}(0)/n!$），並<strong>不等於</strong>證明這個級數就收斂回原函數 $f(x)$！要證明 $f(x)=\sum_{n=0}^\infty \frac{f^{(n)}(0)}{n!}x^n$，核心判準就是證明餘項滿足 $\lim_{n\to\infty} R_n(x) = 0$。前面我們已用幾何級數與逐項積分＋Abel 定理證完 $\frac{1}{1-x}, \ln(1+x), \arctan x$，現在我們把其餘四個全部補齊證明！</p>
+<p>請注意：寫出一個函數的 Maclaurin 級數（求出 $f^{(n)}(0)/n!$），並<strong>不等於</strong>證明這個級數就收斂回原始函數 $f(x)$！要證明 $f(x)=\sum_{n=0}^\infty \frac{f^{(n)}(0)}{n!}x^n$，核心判準就是證明餘項滿足 $\lim_{n\to\infty} R_n(x) = 0$。前面我們已用幾何級數與逐項積分＋Abel 定理證完 $\frac{1}{1-x}, \ln(1+x), \arctan x$，現在我們把其餘四個全部補齊證明！</p>
 
 <div class="box thm">
-  <span class="label">📐 定理 10（$e^x, \sin x, \cos x$ 之 Maclaurin 級數在全實數收斂於原函數）</span>
+  <span class="label">📐 定理 10（$e^x, \sin x, \cos x$ 之 Maclaurin 級數在全實數收斂於原始函數）</span>
   <p>對所有實數 $x\in\mathbb{R}$，下列三式恆成立：</p>
   $$e^x = \sum_{n=0}^\infty \frac{x^n}{n!}, \qquad \sin x = \sum_{n=0}^\infty \frac{(-1)^n x^{2n+1}}{(2n+1)!}, \qquad \cos x = \sum_{n=0}^\infty \frac{(-1)^n x^{2n}}{(2n)!}.$$
   <details><summary>展開完整證明</summary><div>
@@ -698,7 +698,7 @@
       當 $n\to\infty$ 時右端趨近於 $0$，由夾擠定理得 $\lim_{n\to\infty} R_n(x) = 0$，即 $e^x = \sum_{n=0}^\infty \frac{x^n}{n!}$。</li>
       <li><strong>對 $f(x)=\sin x$ 與 $\cos x$</strong>：固定任意 $x\in\mathbb{R}$。兩者的任意階導數皆滿足 $|f^{(n+1)}(c)|\le 1$，由定理 9 得
       $$0 \le |R_n(x)| \le \frac{|x|^{n+1}}{(n+1)!} \xrightarrow{n\to\infty} 0.$$
-      故兩者的 Maclaurin 級數在全實數 $\mathbb{R}$ 上均收斂於原函數。$\blacksquare$</li>
+      故兩者的 Maclaurin 級數在全實數 $\mathbb{R}$ 上均收斂於原始函數。$\blacksquare$</li>
     </ol>
   </div></details>
 </div>
@@ -724,7 +724,7 @@ $$\binom{\alpha}{0} = 1, \qquad \binom{\alpha}{n} = \frac{\alpha(\alpha-1)(\alph
     直接核對係數恆等式：
     $$(n+1)\binom{\alpha}{n+1} + n\binom{\alpha}{n} = (\alpha-n)\binom{\alpha}{n} + n\binom{\alpha}{n} = \alpha\binom{\alpha}{n}.$$
     因此 $(1+x)g'(x) = \alpha\sum_{n=0}^\infty \binom{\alpha}{n}x^n = \alpha g(x)$！</p>
-    <p><strong>第三步（鎖定原函數）</strong>：在 $(-1,1)$ 上構造商函數 $h(x) = g(x)(1+x)^{-\alpha}$。微分得
+    <p><strong>第三步（鎖定原始函數）</strong>：在 $(-1,1)$ 上構造商函數 $h(x) = g(x)(1+x)^{-\alpha}$。微分得
     $$h'(x) = g'(x)(1+x)^{-\alpha} - \alpha g(x)(1+x)^{-\alpha-1} = (1+x)^{-\alpha-1}\bigl[(1+x)g'(x)-\alpha g(x)\bigr] = 0.$$
     由中值定理推論（本冊第 2 課），$h(x)$ 在 $(-1,1)$ 上為常數。代入 $x=0$ 得 $h(0)=g(0)\cdot 1^{-\alpha}=1$，故對一切 $|x|\lt 1$ 皆有 $g(x)=(1+x)^\alpha$。$\blacksquare$</p>
   </div></details>
@@ -919,7 +919,7 @@ $$\binom{\alpha}{0} = 1, \qquad \binom{\alpha}{n} = \frac{\alpha(\alpha-1)(\alph
     <text x="568" y="238" text-anchor="end" font-size="11.5" fill="#dc2626" font-weight="bold">Maclaurin 級數 T(x) ≡ 0</text>
     <text x="290" y="292" font-size="11.5" fill="#1e3a8a" text-anchor="middle">在原點附近極度平坦：所有 f⁽ⁿ⁾(0) = 0</text>
   </svg>
-  <figcaption>圖 4：$f(x)=e^{-1/x^2}$（$x\ne 0$）、$f(0)=0$ 在原點處比 $x^2, x^4$ 乃至任意 $x^n$ 都更平坦，使所有階導數在 $0$ 皆為 $0$，導致其 Maclaurin 級數恆為 $0$（紅色虛線），只在 $x=0$ 一點與原函數相等。</figcaption>
+  <figcaption>圖 4：$f(x)=e^{-1/x^2}$（$x\ne 0$）、$f(0)=0$ 在原點處比 $x^2, x^4$ 乃至任意 $x^n$ 都更平坦，使所有階導數在 $0$ 皆為 $0$，導致其 Maclaurin 級數恆為 $0$（紅色虛線），只在 $x=0$ 一點與原始函數相等。</figcaption>
 </figure>
 
 <div class="box ex">
@@ -951,7 +951,7 @@ $$\binom{\alpha}{0} = 1, \qquad \binom{\alpha}{n} = \frac{\alpha(\alpha-1)(\alph
       因 $\frac{1}{x}P_n\left(\frac{1}{x}\right)$ 是有限個形如 $a_k x^{-k}$ 的線性組合，由第一步知每一項 $a_k \frac{e^{-1/x^2}}{x^k}$ 在 $x\to 0$ 時極限皆為 $0$，故 $f^{(n+1)}(0)=0$！</li>
     </ul></li>
   </ol>
-  <p><strong>結論</strong>：$f$ 在 $\mathbb{R}$ 上處處無窮次可微，且其 Maclaurin 級數為 $\sum_{n=0}^\infty \frac{0}{n!}x^n \equiv 0$（收斂半徑 $R=\infty$！）。然而對任何 $x\ne 0$ 都有 $f(x)=e^{-1/x^2}\gt 0 \ne 0$。這證明即使泰勒級數在全實數收斂，它仍可能只在展開中心一點等於原函數！</p>
+  <p><strong>結論</strong>：$f$ 在 $\mathbb{R}$ 上處處無窮次可微，且其 Maclaurin 級數為 $\sum_{n=0}^\infty \frac{0}{n!}x^n \equiv 0$（收斂半徑 $R=\infty$！）。然而對任何 $x\ne 0$ 都有 $f(x)=e^{-1/x^2}\gt 0 \ne 0$。這證明即使泰勒級數在全實數收斂，它仍可能只在展開中心一點等於原始函數！</p>
   </div></details>
 </div>
 

@@ -26,7 +26,7 @@
     <li>以單位圓扇形面積夾擠嚴格證明 $\lim_{x\to 0}\frac{\sin x}{x}=1$（理解為何不能用 L'Hôpital 法則循環論證），完整推導六大三角函數的導數與基本反導函數。</li>
     <li>理解反三角函數（$\arcsin, \arccos, \arctan, \operatorname{arcsec}$）為何必須限制主值定義域，能用第 2 課的反函數微分定理推導所有導數（特別掌握 $\operatorname{arcsec} x$ 導數中 $|x|$ 的來源），並反推出三大反三角積分公式。</li>
     <li>認識<strong>雙曲函數</strong>（$\sinh, \cosh, \tanh$）與<strong>反雙曲函數</strong>（$\operatorname{arsinh}, \operatorname{arcosh}, \operatorname{artanh}$），掌握它們與單位雙曲線的幾何對應、恆等式、導數、積分與對數顯式公式。</li>
-    <li>能結合所有超越函數處理<strong>相關變率</strong>、<strong>最佳化</strong>與未定式極限問題，並知道並非所有初等函數都擁有初等反導函數（如 $\int e^{-x^2}\,dx$）。</li>
+    <li>能結合所有超越函數處理<strong>相關變率</strong>、<strong>最佳化</strong>與不定型極限問題，並知道並非所有初等函數都擁有初等反導函數（如 $\int e^{-x^2}\,dx$）。</li>
   </ul>
 </div>
 
@@ -97,7 +97,7 @@
 <details><summary>展開定理 1 的完整嚴格證明（看看「導數為 $0$」如何秒殺對數律！）</summary><div>
   <ol>
     <li><strong>導數</strong>：函數 $t\mapsto \frac{1}{t}$ 在 $(0,+\infty)$ 上連續，由微積分基本定理立即得 $\frac{d}{dx}\ln x = \frac{1}{x} \gt 0$，再微分一次得 $-\frac{1}{x^2} \lt 0$。由第 2 課 MVT 推論，$\ln x$ 在 $(0,+\infty)$ 上嚴格遞增且嚴格向下凹。</li>
-    <li><strong>乘積律</strong>：固定任意 $b\gt 0$，在 $(0,+\infty)$ 上構造輔助函數 $g(x) = \ln(bx) - \ln x$。利用連鎖律求導：
+    <li><strong>乘積律</strong>：固定任意 $b\gt 0$，在 $(0,+\infty)$ 上構造輔助函數 $g(x) = \ln(bx) - \ln x$。利用連鎖律微分：
       $$g'(x) = \frac{1}{bx}\cdot b - \frac{1}{x} = \frac{1}{x} - \frac{1}{x} = 0 \qquad (\forall\,x\gt 0).$$
       由<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">第 2 課</a> MVT 推論（導數在區間上恆為 $0 \implies$ 必為常數函數），存在常數 $C$ 使 $\ln(bx) - \ln x = C$ 對所有 $x\gt 0$ 成立。代入 $x=1$ 得 $C = \ln b - \ln 1 = \ln b$。最後令 $x=a$，即得 $\ln(ab) = \ln a + \ln b$！</li>
     <li><strong>商律</strong>：由乘積律，$\ln b + \ln(1/b) = \ln(b\cdot\frac{1}{b}) = \ln 1 = 0$，故 $\ln(1/b) = -\ln b$；進而 $\ln(a/b) = \ln(a\cdot\frac{1}{b}) = \ln a - \ln b$。</li>
@@ -256,7 +256,7 @@
 </div></details>
 
 <h3>1.3 對數微分法與實戰例題</h3>
-<p>當遇到「底數與指數同時含有 $x$」（如 $x^{\sin x}$）或「一堆乘除與根號疊在一起」的函數時，硬套乘法與除法法則會算到天荒地老。<strong>對數微分法（Logarithmic Differentiation）</strong>的口訣只有三步：<strong>① 兩邊取 $\ln$（拆成加減乘係數）$\to$ ② 兩邊對 $x$ 隱微分 $\to$ ③ 乘回原函數 $y$</strong>。</p>
+<p>當遇到「底數與指數同時含有 $x$」（如 $x^{\sin x}$）或「一堆乘除與根號疊在一起」的函數時，硬套乘法與除法法則會算到天荒地老。<strong>對數微分法（Logarithmic Differentiation）</strong>的口訣只有三步：<strong>① 兩邊取 $\ln$（拆成加減乘係數）$\to$ ② 兩邊對 $x$ 隱微分 $\to$ ③ 乘回原本的 $y$</strong>。</p>
 
 <div class="box ex">
   <span class="label">例題 1　先拆對數再微分</span>
@@ -614,7 +614,7 @@ $$\lim_{h\to 0}\frac{\sin h}{h} = 1 \qquad \text{與} \qquad \lim_{h\to 0}\frac{
 
 <div class="box why">
   <span class="label">💡 為什麼 $(\operatorname{arcsec} x)'$ 的分母一定要加絕對值 $|x|$？</span>
-  <p>這是大一微積分期中考最常失分的地方，我們把它拆成兩個象限一次看透！設 $y = \operatorname{arcsec} x$，則 $\sec y = x$。對兩邊隱微分得 $\sec y\tan y\cdot y' = 1$，也就是：</p>
+  <p>這是學習反三角微分時最常出錯的地方，我們把它拆成兩個象限一次看透！設 $y = \operatorname{arcsec} x$，則 $\sec y = x$。對兩邊隱微分得 $\sec y\tan y\cdot y' = 1$，也就是：</p>
   $$\frac{dy}{dx} = \frac{1}{\sec y\tan y} \qquad (|x|\gt 1).$$
   <p>關鍵來了：$\tan^2 y = \sec^2 y - 1 = x^2 - 1$，所以 $\tan y = \pm\sqrt{x^2-1}$。到底取正還是取負，取決於 $y$ 落在哪個象限：</p>
   <ul>
@@ -635,6 +635,16 @@ $$\lim_{h\to 0}\frac{\sin h}{h} = 1 \qquad \text{與} \qquad \lim_{h\to 0}\frac{
   $$\int \frac{dx}{a^2 + x^2} = \frac{1}{a}\arctan\!\left(\frac{x}{a}\right) + C \qquad (x\in\mathbb{R}),$$
   $$\int \frac{dx}{x\sqrt{x^2 - a^2}} = \frac{1}{a}\operatorname{arcsec}\!\left(\frac{|x|}{a}\right) + C \qquad (|x|\gt a).$$
   <p>（註：第三式很容易記錯：左邊分母的 $x$ 沒有絕對值，右邊 $\operatorname{arcsec}$ 裡面卻有 $|x|$。驗算一下就懂：當 $x\lt -a$ 時，對 $\frac{1}{a}\operatorname{arcsec}\!\left(-\frac{x}{a}\right)$ 微分，連鎖律多吐出一個負號，正好把分母 $|{-x/a}| = -x/a$ 抵消回 $\frac{1}{x\sqrt{x^2-a^2}}$！若題目已限定 $x\gt a$，則 $|x|=x$，直接寫成 $\frac{1}{a}\operatorname{arcsec}\frac{x}{a}+C$ 即可。）</p>
+  <details><summary>展開定理 7 三條公式的完整推導</summary><div>
+    <p>設 $a\gt 0$，對三式皆直接微分右端（或作代換 $u=\frac{x}{a}$、$dx=a\,du$）並套用定理 6：</p>
+    <ol>
+      <li>對 $|x|\lt a$，令 $u=\frac{x}{a}$（$|u|\lt 1$），因 $a\gt 0$ 有 $\sqrt{a^2-x^2}=a\sqrt{1-u^2}$，故
+      $$\int\frac{dx}{\sqrt{a^2-x^2}} = \int\frac{a\,du}{a\sqrt{1-u^2}} = \arcsin u + C = \arcsin\!\left(\frac{x}{a}\right) + C.$$</li>
+      <li>對 $x\in\mathbb{R}$，令 $u=\frac{x}{a}$，則 $a^2+x^2=a^2(1+u^2)$，故
+      $$\int\frac{dx}{a^2+x^2} = \int\frac{a\,du}{a^2(1+u^2)} = \frac{1}{a}\arctan u + C = \frac{1}{a}\arctan\!\left(\frac{x}{a}\right) + C.$$</li>
+      <li>對 $|x|\gt a$，分別對兩段區間微分右端 $\frac{1}{a}\operatorname{arcsec}\!\left(\frac{|x|}{a}\right)$：當 $x\gt a$ 時導數為 $\frac{1}{a}\cdot\frac{1}{(x/a)\sqrt{(x/a)^2-1}}\cdot\frac{1}{a} = \frac{1}{x\sqrt{x^2-a^2}}$；當 $x\lt -a$ 時 $|x|=-x$，導數為 $\frac{1}{a}\cdot\frac{1}{(-x/a)\sqrt{(x/a)^2-1}}\cdot\left(-\frac{1}{a}\right) = \frac{1}{x\sqrt{x^2-a^2}}$，兩側完全一致。$\blacksquare$</li>
+    </ol>
+  </div></details>
 </div>
 
 <div class="box tip">
@@ -661,7 +671,7 @@ $$\lim_{h\to 0}\frac{\sin h}{h} = 1 \qquad \text{與} \qquad \lim_{h\to 0}\frac{
 </div>
 
 <div class="box ex">
-  <span class="label">例題 10　反三角函數搭配連鎖律求導</span>
+  <span class="label">例題 10　反三角函數搭配連鎖律微分</span>
   <p>求下列函數的導數：(1) $f(x) = \arctan(e^{2x})$；(2) $g(x) = \operatorname{arcsec}(3x)$（$|x|\gt\dfrac{1}{3}$）。</p>
   <details><summary>看解析</summary><div>
     <ol>
@@ -683,10 +693,10 @@ $$\lim_{h\to 0}\frac{\sin h}{h} = 1 \qquad \text{與} \qquad \lim_{h\to 0}\frac{
   </ol>
   <details><summary>看解析</summary><div>
     <ol>
-      <li>令 $F(x) = \arcsin x + \arccos x$。在開區間 $(-1,1)$ 上可微，求導得：
+      <li>令 $F(x) = \arcsin x + \arccos x$。在開區間 $(-1,1)$ 上可微，微分得：
         $$F'(x) = \frac{1}{\sqrt{1-x^2}} + \left(-\frac{1}{\sqrt{1-x^2}}\right) = 0 \qquad (\forall\,x\in(-1,1)).$$
         由第 2 課 MVT 推論，$F(x)$ 在 $(-1,1)$ 上為常數；又因 $F$ 在閉區間 $[-1,1]$ 上連續，此常數一路延續到端點！代入 $x=0$ 得 $F(0) = \arcsin 0 + \arccos 0 = 0 + \frac{\pi}{2} = \frac{\pi}{2}$，故恆等式成立。</li>
-      <li>令 $G(x) = \arctan x + \arctan\!\left(\dfrac{1}{x}\right)$。對任意 $x\ne 0$ 求導：
+      <li>令 $G(x) = \arctan x + \arctan\!\left(\dfrac{1}{x}\right)$。對任意 $x\ne 0$ 微分：
         $$G'(x) = \frac{1}{1+x^2} + \frac{1}{1+(1/x)^2}\cdot\left(-\frac{1}{x^2}\right) = \frac{1}{1+x^2} - \frac{1}{x^2+1} = 0.$$
         <strong>關鍵細節</strong>：$G(x)$ 的定義域是 $(-\infty,0)\cup(0,+\infty)$，被 $x=0$ 切成了<strong>兩段互不相連的開區間</strong>！第 2 課 MVT 推論只保證「在每一段單獨的區間上分別為常數」，兩段的常數不一定相同！
         <ul>
@@ -820,6 +830,16 @@ $$(\sinh x)' = \frac{e^x - (-e^{-x})}{2} = \frac{e^x + e^{-x}}{2} = \cosh x, \qq
     <tr><td>$\operatorname{csch} x$</td><td>$-\operatorname{csch} x\coth x$</td><td>$\displaystyle\int \operatorname{csch} x\coth x\,dx = -\operatorname{csch} x + C$</td></tr>
   </table>
   <p>此外（上表中 $\coth x, \operatorname{csch} x$ 皆於 $x\ne 0$ 上成立），$\displaystyle\int \tanh x\,dx = \int\frac{\sinh x}{\cosh x}\,dx = \ln(\cosh x) + C$（因為 $\cosh x\ge 1\gt 0$，連絕對值都省了！）。</p>
+  <details><summary>展開定理 8 其餘四個雙曲函數導數的完整推導</summary><div>
+    <p>已於上方由定義推得 $(\sinh x)'=\cosh x$ 與 $(\cosh x)'=\sinh x$；搭配恆等式 $\cosh^2 x - \sinh^2 x = 1$ 與除法法則得：</p>
+    <ul>
+      <li>$(\tanh x)' = \left(\dfrac{\sinh x}{\cosh x}\right)' = \dfrac{\cosh^2 x - \sinh^2 x}{\cosh^2 x} = \dfrac{1}{\cosh^2 x} = \operatorname{sech}^2 x$；</li>
+      <li>$(\coth x)' = \left(\dfrac{\cosh x}{\sinh x}\right)' = \dfrac{\sinh^2 x - \cosh^2 x}{\sinh^2 x} = -\dfrac{1}{\sinh^2 x} = -\operatorname{csch}^2 x$（$x\ne 0$）；</li>
+      <li>$(\operatorname{sech} x)' = \left(\dfrac{1}{\cosh x}\right)' = -\dfrac{\sinh x}{\cosh^2 x} = -\operatorname{sech} x\tanh x$；</li>
+      <li>$(\operatorname{csch} x)' = \left(\dfrac{1}{\sinh x}\right)' = -\dfrac{\cosh x}{\sinh^2 x} = -\operatorname{csch} x\coth x$（$x\ne 0$）。</li>
+    </ul>
+    <p>右側六條基本積分公式皆由對應導數公式反讀立得。$\blacksquare$</p>
+  </div></details>
 </div>
 
 <h3>4.3 反雙曲函數：為什麼它們全都能寫成對數？</h3>
@@ -842,6 +862,13 @@ $$(\sinh x)' = \frac{e^x - (-e^{-x})}{2} = \frac{e^x + e^{-x}}{2} = \cosh x, \qq
   $$\operatorname{arsinh} x = \ln\!\left(x + \sqrt{x^2+1}\right) \qquad (x\in\mathbb{R}),$$
   $$\operatorname{arcosh} x = \ln\!\left(x + \sqrt{x^2-1}\right) \qquad (x\ge 1),$$
   $$\operatorname{artanh} x = \frac{1}{2}\ln\!\left(\frac{1+x}{1-x}\right) \qquad (|x|\lt 1).$$
+  <details><summary>展開定理 9 三條對數顯式公式的完整推導</summary><div>
+    <ol>
+      <li><strong>$\operatorname{arsinh} x$</strong>：設 $y=\operatorname{arsinh} x$，則 $\frac{e^y-e^{-y}}{2}=x\implies (e^y)^2 - 2x(e^y) - 1 = 0$。解得 $e^y = x\pm\sqrt{x^2+1}$；因 $e^y\gt 0$ 且 $\sqrt{x^2+1}\gt |x|$，唯一正根為 $e^y = x+\sqrt{x^2+1}$，取自然對數得 $y=\ln(x+\sqrt{x^2+1})$（詳見例題 16(1)）。</li>
+      <li><strong>$\operatorname{arcosh} x$（$x\ge 1$）</strong>：設 $y=\operatorname{arcosh} x\ge 0$，則 $\frac{e^y+e^{-y}}{2}=x\implies (e^y)^2 - 2x(e^y) + 1 = 0$，兩正根為 $e^y = x\pm\sqrt{x^2-1}$。因 $y\ge 0\iff e^y\ge 1$，而 $x-\sqrt{x^2-1}=\frac{1}{x+\sqrt{x^2-1}}\le 1$，故必取正號得 $y=\ln(x+\sqrt{x^2-1})$。</li>
+      <li><strong>$\operatorname{artanh} x$（$|x|\lt 1$）</strong>：設 $y=\operatorname{artanh} x$，則 $x = \frac{e^y-e^{-y}}{e^y+e^{-y}} = \frac{e^{2y}-1}{e^{2y}+1}$。移項解 $e^{2y}$ 得 $e^{2y}(1-x)=1+x\implies e^{2y}=\frac{1+x}{1-x}\gt 0$，取對數並除以 $2$ 即得 $y=\frac{1}{2}\ln\!\left(\frac{1+x}{1-x}\right)$。$\blacksquare$</li>
+    </ol>
+  </div></details>
 </div>
 
 <div class="box thm">
@@ -852,6 +879,18 @@ $$(\sinh x)' = \frac{e^x - (-e^{-x})}{2} = \frac{e^x + e^{-x}}{2} = \cosh x, \qq
   $$\int \frac{dx}{\sqrt{x^2+a^2}} = \operatorname{arsinh}\!\left(\frac{x}{a}\right) + C = \ln\!\left(x + \sqrt{x^2+a^2}\right) + C_1,$$
   $$\int \frac{dx}{\sqrt{x^2-a^2}} = \operatorname{arcosh}\!\left(\frac{x}{a}\right) + C = \ln\!\left(x + \sqrt{x^2-a^2}\right) + C_1 \quad (x\gt a).$$
   <p>（註：$\ln\!\left(\frac{x+\sqrt{x^2\pm a^2}}{a}\right) = \ln(x+\sqrt{x^2\pm a^2}) - \ln a$，常數 $-\ln a$ 直接吸收進 $C_1$ 裡！）</p>
+  <details><summary>展開定理 10 導數與根式積分公式的完整證明</summary><div>
+    <ol>
+      <li><strong>導數公式</strong>（對定理 9 對數公式直接微分，或由第 2 課反函數微分定理）：
+        <ul>
+          <li>$(\operatorname{arsinh} x)' = \dfrac{1}{\cosh(\operatorname{arsinh} x)} = \dfrac{1}{\sqrt{1+x^2}}$（因 $\cosh y\ge 1\gt 0$）；</li>
+          <li>對 $x\gt 1$，設 $y=\operatorname{arcosh} x\gt 0$，則 $\sinh y = +\sqrt{\cosh^2 y - 1} = \sqrt{x^2-1}\gt 0$，故 $(\operatorname{arcosh} x)' = \dfrac{1}{\sinh y} = \dfrac{1}{\sqrt{x^2-1}}$；</li>
+          <li>對 $|x|\lt 1$，直接對 $\frac{1}{2}[\ln(1+x)-\ln(1-x)]$ 微分得 $\frac{1}{2}\left(\frac{1}{1+x}+\frac{1}{1-x}\right) = \dfrac{1}{1-x^2}$。</li>
+        </ul>
+      </li>
+      <li><strong>根式積分公式</strong>（$a\gt 0$）：令 $u=\frac{x}{a}$、$dx=a\,du$，則 $\sqrt{x^2\pm a^2}=a\sqrt{u^2\pm 1}$，代回後係數 $a$ 約分，再套用上述導數公式與定理 9 對數式即得（常數 $-\ln a$ 併入 $C_1$）。$\blacksquare$</li>
+    </ol>
+  </div></details>
 </div>
 
 <div class="box ex">
@@ -949,7 +988,7 @@ $$(\sinh x)' = \frac{e^x - (-e^{-x})}{2} = \frac{e^x + e^{-x}}{2} = \cosh x, \qq
   <details><summary>看解析</summary><div>
     <p>設觀眾站立位置離牆距離為 $x\gt 0$，眼睛看向螢幕上緣的仰角為 $\alpha$、看向下緣的仰角為 $\beta$，則 $\tan\alpha = \dfrac{4}{x}$、$\tan\beta = \dfrac{1}{x}$，觀看螢幕的視角為：</p>
     $$\theta(x) = \alpha - \beta = \arctan\!\left(\frac{4}{x}\right) - \arctan\!\left(\frac{1}{x}\right) \qquad (x\gt 0).$$
-    <p>對 $x$ 求導（小心連鎖律 $\left(\frac{c}{x}\right)' = -\frac{c}{x^2}$）：</p>
+    <p>對 $x$ 微分（小心連鎖律 $\left(\frac{c}{x}\right)' = -\frac{c}{x^2}$）：</p>
     $$\begin{aligned}
     \theta'(x) &= \frac{1}{1+(4/x)^2}\cdot\left(-\frac{4}{x^2}\right) - \frac{1}{1+(1/x)^2}\cdot\left(-\frac{1}{x^2}\right) \\
     &= \frac{-4}{x^2+16} + \frac{1}{x^2+1} = \frac{-4(x^2+1) + (x^2+16)}{(x^2+16)(x^2+1)} = \frac{12 - 3x^2}{(x^2+16)(x^2+1)} = \frac{3(4 - x^2)}{(x^2+16)(x^2+1)}.
@@ -980,7 +1019,7 @@ $$(\sinh x)' = \frac{e^x - (-e^{-x})}{2} = \frac{e^x + e^{-x}}{2} = \cosh x, \qq
         </ul>
       </li>
       <li>要比較 $e^\pi$ 與 $\pi^e$，兩邊取自然對數（嚴格遞增，不等號方向不變），等價於比較 $\pi\ln e$ 與 $e\ln\pi$，兩邊再同除以正數 $e\pi$，等價於比較 $\dfrac{\ln e}{e}$ 與 $\dfrac{\ln\pi}{\pi}$！<br>
-      考察函數 $h(x) = \dfrac{\ln x}{x}$（$x\gt 0$），求導得：
+      考察函數 $h(x) = \dfrac{\ln x}{x}$（$x\gt 0$），微分得：
       $$h'(x) = \frac{\frac{1}{x}\cdot x - \ln x\cdot 1}{x^2} = \frac{1 - \ln x}{x^2}.$$
       當 $x\gt e$ 時，$\ln x \gt 1 \implies h'(x) \lt 0$，所以 $h(x)$ 在 $[e,+\infty)$ 上<strong>嚴格遞減</strong>！因為 $e \approx 2.718 \lt \pi \approx 3.142$，所以：
       $$h(e) \gt h(\pi) \implies \frac{\ln e}{e} \gt \frac{\ln\pi}{\pi} \implies \pi\ln e \gt e\ln\pi \implies e^\pi \gt \pi^e!$$
@@ -998,7 +1037,7 @@ $$(\sinh x)' = \frac{e^x - (-e^{-x})}{2} = \frac{e^x + e^{-x}}{2} = \cosh x, \qq
   </ol>
   <details><summary>看解析</summary><div>
     <ol>
-      <li>由定理 8 與連鎖律依序求導：
+      <li>由定理 8 與連鎖律依序微分：
         $$y' = a\sinh\!\left(\frac{x}{a}\right)\cdot\frac{1}{a} = \sinh\!\left(\frac{x}{a}\right), \qquad y'' = \frac{1}{a}\cosh\!\left(\frac{x}{a}\right).$$
         檢查等號右邊：利用雙曲核心恆等式 $1 + \sinh^2 u = \cosh^2 u$ 與 $\cosh u \gt 0$，得
         $$\frac{1}{a}\sqrt{1 + (y')^2} = \frac{1}{a}\sqrt{1 + \sinh^2\!\left(\frac{x}{a}\right)} = \frac{1}{a}\sqrt{\cosh^2\!\left(\frac{x}{a}\right)} = \frac{1}{a}\cosh\!\left(\frac{x}{a}\right) = y'',$$
@@ -1010,11 +1049,11 @@ $$(\sinh x)' = \frac{e^x - (-e^{-x})}{2} = \frac{e^x + e^{-x}}{2} = \cosh x, \qq
 </div>
 
 <div class="box ex">
-  <span class="label">例題 22　超越函數未定式極限綜合（結合第 2 課 L'Hôpital 法則）</span>
+  <span class="label">例題 22　超越函數不定型極限綜合（結合第 2 課 L'Hôpital 法則）</span>
   <p>計算下列極限：(1) $\displaystyle\lim_{x\to 0^+} x^x$；(2) $\displaystyle\lim_{x\to 0} \frac{\arctan x - \sinh x}{x^3}$。</p>
   <details><summary>看解析</summary><div>
     <ol>
-      <li>這是 $0^0$ 型未定式！先改寫成 $x^x = e^{x\ln x}$，算指數部分的極限（$0\cdot(-\infty)$ 型，改寫成 $\frac{-\infty}{+\infty}$ 再套 L'Hôpital 法則）：
+      <li>這是 $0^0$ 型不定型！先改寫成 $x^x = e^{x\ln x}$，算指數部分的極限（$0\cdot(-\infty)$ 型，改寫成 $\frac{-\infty}{+\infty}$ 再套 L'Hôpital 法則）：
         $$\lim_{x\to 0^+}(x\ln x) = \lim_{x\to 0^+}\frac{\ln x}{1/x} \xlongequal{\text{L'H}} \lim_{x\to 0^+}\frac{1/x}{-1/x^2} = \lim_{x\to 0^+}(-x) = 0.$$
         由 $e^u$ 連續性，得 $\displaystyle\lim_{x\to 0^+} x^x = e^0 = 1$！</li>
       <li>直接代入為 $\frac{0}{0}$ 型，套用 L'Hôpital 法則：
@@ -1048,7 +1087,7 @@ $$(\sinh x)' = \frac{e^x - (-e^{-x})}{2} = \frac{e^x + e^{-x}}{2} = \cosh x, \qq
 
 <div class="box warn">
   <span class="label">⚠️ 迷思 1：用 L'Hôpital 法則去證 $\lim_{x\to 0}\frac{\sin x}{x}=1$</span>
-  <p>這是循環論證！推導 $(\sin x)' = \cos x$ 時已經先用到了 $\lim_{x\to 0}\frac{\sin x}{x}=1$，所以這個核心極限只能用單位圓面積夾擠（定理 4）證明。只有在定理 4 與定理 5 全部確立之後，才可以用 L'Hôpital 法則去算更複雜的三角未定式。</p>
+  <p>這是循環論證！推導 $(\sin x)' = \cos x$ 時已經先用到了 $\lim_{x\to 0}\frac{\sin x}{x}=1$，所以這個核心極限只能用單位圓面積夾擠（定理 4）證明。只有在定理 4 與定理 5 全部確立之後，才可以用 L'Hôpital 法則去算更複雜的三角不定型。</p>
 </div>
 
 <div class="box warn">
@@ -1080,7 +1119,7 @@ $$(\sinh x)' = \frac{e^x - (-e^{-x})}{2} = \frac{e^x + e^{-x}}{2} = \cosh x, \qq
 <h2>七、題型整理（全課 7 大標準解題套路）</h2>
 <table>
   <tr><th>題型</th><th>代表例題</th><th>標準起手式與關鍵技巧</th></tr>
-  <tr><td>1. 複雜對數／變數次方求導</td><td>例題 1, 3</td><td>先用對數律拆乘除次方再微分；遇 $u(x)^{v(x)}$ 一律採<strong>對數微分法</strong>（取 $\ln\to$ 隱微分 $\to$ 乘回 $y$）或改寫為 $e^{v\ln u}$。</td></tr>
+  <tr><td>1. 複雜對數／變數次方微分</td><td>例題 1, 3</td><td>先用對數律拆乘除次方再微分；遇 $u(x)^{v(x)}$ 一律採<strong>對數微分法</strong>（取 $\ln\to$ 隱微分 $\to$ 乘回 $y$）或改寫為 $e^{v\ln u}$。</td></tr>
   <tr><td>2. $1^\infty$ 與 $0^0$ 型指數極限</td><td>例題 4, 22(1)</td><td>配成定理 3 的 $(1+h)^{1/h}\to e$，或先取 $\ln$ 轉化為 $\frac{0}{0}$／$\frac{\infty}{\infty}$ 再算，最後放回 $\exp(\cdot)$。</td></tr>
   <tr><td>3. 基本三角極限（不用 L'Hôpital）</td><td>例題 6</td><td>將 $\tan$ 拆成 $\frac{\sin}{\cos}$、將 $1-\cos u$ 改寫成 $2\sin^2(u/2)$，幫每個 $\sin(kx)$ 配齊分母 $kx$，套用 $\lim\frac{\sin u}{u}=1$。</td></tr>
   <tr><td>4. 反三角化簡與恆等式證明</td><td>例題 9, 11</td><td>化簡：設 $\theta=\text{反三角}$ 畫直角三角形並嚴守主值象限；證恆等式：構造差值函數證 $F'=0$，再依<strong>各連通區間分別代特點</strong>定常數。</td></tr>
@@ -1151,7 +1190,7 @@ $$(\sinh x)' = \frac{e^x - (-e^{-x})}{2} = \frac{e^x + e^{-x}}{2} = \cosh x, \qq
     $$\frac{2}{\pi}x \;\le\; \sin x \;\le\; x.$$</li>
   <li><strong>雙曲函數的參數面積意義</strong>：對任意 $t\ge 0$，設 $P(\cosh t, \sinh t)$ 為單位雙曲線 $x^2-y^2=1$ 右支上的點，$A(1,0)$ 為頂點，$Q(\cosh t, 0)$ 為 $P$ 在 $x$ 軸上的垂足。雙曲扇形 $OAP$ 的面積可表為
     $$S(t) = \frac{1}{2}\cosh t\sinh t - \int_1^{\cosh t}\sqrt{x^2-1}\,dx.$$
-    對 $t$ 求導並驗證 $S'(t) = \dfrac{1}{2}$，進而證明 $S(t) = \dfrac{t}{2}$！（這與單位圓扇形面積 $\frac{t}{2}$ 完全對稱！）</li>
+    對 $t$ 微分並驗證 $S'(t) = \dfrac{1}{2}$，進而證明 $S(t) = \dfrac{t}{2}$！（這與單位圓扇形面積 $\frac{t}{2}$ 完全對稱！）</li>
   <li><strong>對數平均不等式</strong>：設 $a \gt b \gt 0$，證明對數平均 $\dfrac{a-b}{\ln a - \ln b}$ 嚴格介於幾何平均與算術平均之間：
     $$\sqrt{ab} \;\lt\; \frac{a-b}{\ln a - \ln b} \;\lt\; \frac{a+b}{2}.$$
     （提示：令 $x = \sqrt{a/b}\gt 1$，將原不等式改寫成只含單一變數 $x$ 的兩個不等式 $2\ln x \lt x - \frac{1}{x}$ 與 $\frac{x^2-1}{x^2+1} \lt \ln x$，再用導數證明！）</li>
@@ -1169,7 +1208,7 @@ $$(\sinh x)' = \frac{e^x - (-e^{-x})}{2} = \frac{e^x + e^{-x}}{2} = \cosh x, \qq
     <li>由乘法法則與定理 10：
       $$\frac{dy}{dx} = 1\cdot\operatorname{arcosh} x + x\cdot\frac{1}{\sqrt{x^2-1}} - \frac{2x}{2\sqrt{x^2-1}} = \operatorname{arcosh} x.$$
       因此反過來讀立即得 $\displaystyle\int \operatorname{arcosh} x\,dx = x\operatorname{arcosh} x - \sqrt{x^2-1} + C$！</li>
-    <li>令 $H(x) = 2\arctan\sqrt{x} - \arccos\!\left(\dfrac{1-x}{1+x}\right)$，在 $[0,+\infty)$ 上連續，在 $(0,+\infty)$ 上可微。對 $x\gt 0$ 求導：
+    <li>令 $H(x) = 2\arctan\sqrt{x} - \arccos\!\left(\dfrac{1-x}{1+x}\right)$，在 $[0,+\infty)$ 上連續，在 $(0,+\infty)$ 上可微。對 $x\gt 0$ 微分：
       <ul>
         <li>第一項導數：$2\cdot\dfrac{1}{1+x}\cdot\dfrac{1}{2\sqrt{x}} = \dfrac{1}{\sqrt{x}(1+x)}$。</li>
         <li>第二項導數：先算 $1-\left(\frac{1-x}{1+x}\right)^2 = \dfrac{4x}{(1+x)^2}$，開正根號得 $\dfrac{2\sqrt{x}}{1+x}$；又 $\left(\frac{1-x}{1+x}\right)' = \dfrac{-2}{(1+x)^2}$，故
@@ -1189,7 +1228,7 @@ $$(\sinh x)' = \frac{e^x - (-e^{-x})}{2} = \frac{e^x + e^{-x}}{2} = \cosh x, \qq
       現在把 $x = 1 + \dfrac{1}{n} = \dfrac{n+1}{n} \gt 1$ 代入雙邊不等式：
       $$\frac{1/n}{(n+1)/n} \lt \ln\!\left(1+\frac{1}{n}\right) \lt \frac{1}{n} \implies \frac{1}{n+1} \lt \ln\!\left(1+\frac{1}{n}\right) \lt \frac{1}{n}.$$
       右半乘 $n$ 得 $n\ln(1+\frac{1}{n}) \lt 1 \implies (1+\frac{1}{n})^n \lt e$；左半乘 $(n+1)$ 得 $(n+1)\ln(1+\frac{1}{n}) \gt 1 \implies (1+\frac{1}{n})^{n+1} \gt e$，證畢！</li>
-    <li>求導得 $f'(x) = \dfrac{x\cos x - \sin x}{x^2}$。令分子 $g(x) = x\cos x - \sin x$，則 $g(0)=0$ 且在 $\left(0,\frac{\pi}{2}\right]$ 上 $g'(x) = \cos x - x\sin x - \cos x = -x\sin x \lt 0$，故 $g(x)\lt 0 \implies f'(x)\lt 0$，證明 $f(x)=\frac{\sin x}{x}$ 在 $\left(0,\frac{\pi}{2}\right]$ 上嚴格遞減！<br>
+    <li>微分得 $f'(x) = \dfrac{x\cos x - \sin x}{x^2}$。令分子 $g(x) = x\cos x - \sin x$，則 $g(0)=0$ 且在 $\left(0,\frac{\pi}{2}\right]$ 上 $g'(x) = \cos x - x\sin x - \cos x = -x\sin x \lt 0$，故 $g(x)\lt 0 \implies f'(x)\lt 0$，證明 $f(x)=\frac{\sin x}{x}$ 在 $\left(0,\frac{\pi}{2}\right]$ 上嚴格遞減！<br>
       因此在 $\left(0,\frac{\pi}{2}\right]$ 上有 $f\!\left(\frac{\pi}{2}\right) \le f(x) \lt \lim_{t\to 0^+}f(t)$，即 $\dfrac{2}{\pi} \le \dfrac{\sin x}{x} \lt 1$，同乘 $x\gt 0$ 並補上 $x=0$ 的等號即得 $\dfrac{2}{\pi}x \le \sin x \le x$。</li>
     <li>對 $S(t)$ 兩邊關於 $t$ 微分（第二項套用微積分基本定理與連鎖律，並利用 $t\ge 0\implies \sinh t\ge 0$ 故 $\sqrt{\cosh^2 t - 1} = \sinh t$）：
       $$\begin{aligned}

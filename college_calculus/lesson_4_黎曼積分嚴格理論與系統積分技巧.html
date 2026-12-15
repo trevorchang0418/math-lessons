@@ -256,10 +256,11 @@
     <li><strong>絕對值不等式</strong>：$|f|$ 亦在 $[a,b]$ 上可積（見課後習題第 9 題證明），且
     $$\left|\int_a^b f(x)\,dx\right| \le \int_a^b |f(x)|\,dx.$$</li>
   </ol>
-  <details><summary>第 1～3 項的證明</summary><div>
+  <details><summary>第 1～4 項的證明</summary><div>
     <p><strong>線性性：</strong>在每個子區間上 $\sup(f+g)\le\sup f+\sup g$、$\inf(f+g)\ge\inf f+\inf g$，故 $L(f,P)+L(g,P)\le L(f+g,P)\le U(f+g,P)\le U(f,P)+U(g,P)$。由定理 1 取分割使 $f$、$g$ 的上下和之差都小於 $\varepsilon/2$（取共同加細），即知 $f+g$ 可積，且其積分與 $\int f+\int g$ 相差小於 $\varepsilon$。常數倍：$c\ge 0$ 時上下和都乘 $c$；$c\lt 0$ 時 $L(cf,P)=cU(f,P)$、$U(cf,P)=cL(f,P)$。</p>
     <p><strong>區間可加性：</strong>只需考慮含分點 $p$ 的分割（加入 $p$ 是加細）。這樣的 $P$ 恰為 $[a,p]$ 的分割 $P_1$ 與 $[p,b]$ 的分割 $P_2$ 合併而成，且 $U(f,P)-L(f,P)$ 等於兩段各自的上下和之差相加；兩段之差皆非負，故整段可任意小若且唯若兩段都可任意小，積分值也隨之相加。</p>
     <p><strong>保序性：</strong>$f\le g$ 時每個子區間上 $\inf f\le\inf g$，故 $L(f,P)\le L(g,P)$，取上確界即得。</p>
+    <p><strong>絕對值不等式：</strong>由課後習題第 9 題知 $|f|$ 可積。因對所有 $x\in[a,b]$ 恆有 $-|f(x)|\le f(x)\le |f(x)|$，套用保序性與線性性得 $-\int_a^b |f(x)|\,dx \le \int_a^b f(x)\,dx \le \int_a^b |f(x)|\,dx$，亦即 $\left|\int_a^b f(x)\,dx\right|\le\int_a^b |f(x)|\,dx$。$\blacksquare$</p>
   </div></details>
 </div>
 
@@ -496,6 +497,11 @@ $$A(x) = \int_a^x f(t)\,dt.$$
   <span class="label">定理 8　分部積分公式</span>
   <p>設 $u(x)$ 與 $v(x)$ 皆具有連續導數，則：</p>
   $$\int u\,dv = uv - \int v\,du, \qquad \int_a^b u\,dv = uv\Big|_a^b - \int_a^b v\,du.$$
+  <details><summary>展開定理 8 的完整證明</summary><div>
+    <p>因 $u, v$ 在區間上具有連續導數 $u', v'$，故 $u, v$ 本身連續，進而乘積 $u'v$ 與 $uv'$ 皆連續（從而在任何閉區間 $[a,b]$ 上皆黎曼可積）。由微分乘法法則 $(uv)' = u'v + uv'$，對兩邊取不定積分並移項即得 $\int u(x)v'(x)\,dx = u(x)v(x) - \int v(x)u'(x)\,dx$。對定積分版本，在 $[a,b]$ 上對連續函數 $(uv)' = u'v + uv'$ 套用定理 6（FTC II）與積分線性性，得
+    $$u(b)v(b) - u(a)v(a) = \int_a^b (uv)'\,dx = \int_a^b u'v\,dx + \int_a^b uv'\,dx,$$
+    移項即得 $\displaystyle\int_a^b u\,dv = uv\Big|_a^b - \int_a^b v\,du$。$\blacksquare$</p>
+  </div></details>
 </div>
 
 <div class="box tip">
@@ -911,7 +917,7 @@ $$A(x) = \int_a^x f(t)\,dt.$$
   <span class="label">例題 24　反推分割數 $n$：保證誤差不超過 $10^{-4}$</span>
   <p>欲計算 $\displaystyle\int_1^2 \frac{1}{x}\,dx$ 且保證誤差不超過 $10^{-4}$，利用定理 9 的誤差上界，分別求出梯形法與 Simpson 法能<strong>保證</strong>達到此精準度的最小分割數 $n$。</p>
   <details><summary>看完整解答</summary><div>
-    <p>設 $f(x)=x^{-1}$，依序求導得 $f''(x)=\dfrac{2}{x^3}$、$f^{(4)}(x)=\dfrac{24}{x^5}$。在 $[1,2]$ 上兩者皆於 $x=1$ 處取到最大絕對值，故可取 $K_2=2$、$K_4=24$，且 $b-a=1$。</p>
+    <p>設 $f(x)=x^{-1}$，依序微分得 $f''(x)=\dfrac{2}{x^3}$、$f^{(4)}(x)=\dfrac{24}{x^5}$。在 $[1,2]$ 上兩者皆於 $x=1$ 處取到最大絕對值，故可取 $K_2=2$、$K_4=24$，且 $b-a=1$。</p>
     <p><strong>梯形法</strong>：要求 $$\frac{K_2(b-a)^3}{12n^2} = \frac{2\cdot 1^3}{12n^2} = \frac{1}{6n^2} \le 10^{-4},$$ 解得</p>
     $$n^2 \ge \frac{10000}{6} \approx 1666.67 \implies n \ge \sqrt{1666.67} \approx 40.82,$$
     <p>故由誤差界可知，梯形法取 <strong>$n = 41$</strong> 段就保證達標。</p>
@@ -1072,8 +1078,8 @@ $$A(x) = \int_a^x f(t)\,dt.$$
 </table>
 
 <div class="box ext">
-  <span class="label">🚀 後續延伸預告：瑕積分與積分的幾何物理應用</span>
-  <p>到目前為止，我們都在「有限閉區間 $[a,b]$」與「有界函數」的安全圈內打轉——還記得例題 8(c) 那個在 $x=0$ 衝向無窮大的陷阱嗎？接下來的單元將正式把積分的疆界推向無窮遠（如 $\int_1^\infty \frac{1}{x^p}\,dx$）與無界斷點（<strong>瑕積分</strong>與收斂判別法），並全面展開定積分在幾何與物理世界的華麗應用：旋轉體體積（圓盤法與圓柱殼法）、曲線弧長、旋轉曲面面積，以及功、液壓與質心的精準計算！</p>
+  <span class="label">🚀 後續延伸預告：瑕積分、Gamma 函數與積分的幾何物理應用</span>
+  <p>到目前為止，我們都在「有限閉區間 $[a,b]$」與「有界函數」的安全圈內打轉——還記得例題 8(c) 那個在 $x=0$ 衝向無窮大的陷阱嗎？接下來的單元將正式把積分的疆界推向無窮遠（如 $\int_1^\infty \frac{1}{x^p}\,dx$）與無界斷點（<strong>瑕積分</strong>與收斂判別法），並藉此建構將階乘推廣至實數的 <strong>Gamma 函數與 Beta 函數</strong>，同時全面展開定積分在幾何與物理世界的華麗應用：旋轉體體積（圓盤法與圓柱殼法）、曲線弧長、旋轉曲面面積，以及功、液壓與質心的精準計算！</p>
 </div>
 
 <footer class="lesson">

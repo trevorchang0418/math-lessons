@@ -55,7 +55,7 @@
 <h2>一、多變數函數、圖形、等高線與等位面</h2>
 
 <h3>1.1 多變數實值函數的定義域與值域</h3>
-<p>在物理、經濟與工程問題中，一個輸出量往往同時取決於多個獨立變數：例如理想氣體壓力 $P(T,V)=\dfrac{nRT}{V}$ 取決於溫度與體積，房間內各點的溫度 $T(x,y,z)$ 取決於三個空間坐標。我們將這類對應關係統一抽象為 $n$ 變數實值函數。</p>
+<p>在物理、經濟與工程問題中，一個輸出量往往同時取決於多個獨立變數：例如理想氣體壓力 $P(T,V)=\dfrac{nRT}{V}$ 取決於溫度與體積，房間內各點的溫度 $T(x,y,z)$ 取決於三個空間坐標。我們將這類對應關係統一抽象為 $n$ 變數實值函數。（記號說明：自本課起為與 $\mathbb{R}^n$ 拓撲與矩陣表記一致，點與向量統一以圓括號表記，歐氏長度記為 $\|\cdot\|$。）</p>
 
 <div class="box def">
   <span class="label">📘 定義 1（$n$ 變數實值函數、定義域與值域）</span>
@@ -166,6 +166,35 @@
   </div></details>
 </div>
 
+<div class="box ex">
+  <span class="label">✏️ 例題 1B　複合型自然定義域、值域與三維等位面幾何</span>
+  <ol>
+    <li>求二元函數 $f(x,y) = \dfrac{\sqrt{y - x^2}}{\ln(x^2 + y^2 - 1)}$ 的自然定義域 $D$，以幾何語言描述此區域，並說明邊界中哪些部分屬於 $D$、哪些不屬於 $D$。</li>
+    <li>求三元函數 $w(x,y,z) = \dfrac{1}{\sqrt{x^2 + y^2 + (z-2)^2}}$ 的自然定義域與值域，並描述其等位面族 $w(x,y,z)=k$（$k\gt 0$）的幾何形狀與半徑隨 $k$ 的變化趨勢。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <ol>
+      <li>使平方根、自然對數與分母同時有意義，須同時滿足三個條件：
+      $$y - x^2 \ge 0,\qquad x^2 + y^2 - 1 \gt 0,\qquad \ln(x^2 + y^2 - 1) \ne 0.$$
+      最後一個條件等價於 $x^2 + y^2 - 1 \ne 1$，即 $x^2 + y^2 \ne 2$。因此
+      $$D = \bigl\{(x,y)\in\mathbb{R}^2 \;\big|\; y \ge x^2,\ x^2 + y^2 \gt 1,\ x^2 + y^2 \ne 2\bigr\}.$$
+      幾何上，$D$ 是位於拋物線 $y=x^2$ 上方（含拋物線本身）且在單位圓 $x^2+y^2=1$ 嚴格外部的區域，但須<strong>挖去圓弧 $x^2+y^2=2$</strong>（位於拋物線上方者）。<br>
+      求邊界交點以精確標示歸屬：
+      <ul>
+        <li>聯立 $y=x^2$ 與 $x^2+y^2=1$ 得 $y^2+y-1=0$，正根為 $y_1 = \dfrac{\sqrt{5}-1}{2}$，$x = \pm\sqrt{y_1}$。</li>
+        <li>聯立 $y=x^2$ 與 $x^2+y^2=2$ 得 $y^2+y-2=(y+2)(y-1)=0$，正根為 $y=1$，交點為 $(\pm 1, 1)$。</li>
+      </ul>
+      因此，在 $D$ 的邊界上：拋物線弧 $\{(x,x^2)\mid |x|\gt \sqrt{y_1}\text{ 且 }|x|\ne 1\}$ <strong>屬於 $D$</strong>；而單位圓弧 $\{(x,y)\mid x^2+y^2=1,\ y\ge y_1\}$ 與圓弧 $\{(x,y)\mid x^2+y^2=2,\ y\ge 1\}$（含交點 $(\pm 1,1)$ 與 $(\pm\sqrt{y_1}, y_1)$）均<strong>不屬於 $D$</strong>。</li>
+      <li>對 $w(x,y,z) = \dfrac{1}{\sqrt{x^2+y^2+(z-2)^2}}$，分母為點 $(x,y,z)$ 到定點 $(0,0,2)$ 的歐氏距離 $d$，唯一限制為 $d \gt 0$，故自然定義域為
+      $$D_w = \mathbb{R}^3 \setminus \{(0,0,2)\}.$$
+      當 $(x,y,z)$ 遍歷 $D_w$ 時，距離 $d$ 可取遍區間 $(0,\infty)$ 的一切正實數，故 $w = 1/d$ 的值域為 $(0,\infty)$。<br>
+      對任意常數 $k \gt 0$，令 $w(x,y,z) = k$ 整理得
+      $$x^2 + y^2 + (z-2)^2 = \frac{1}{k^2}.$$
+      因此等位面族是以點 $(0,0,2)$ 為球心、半徑 $R = \dfrac{1}{k}$ 的<strong>同心球面</strong>；當 $k$ 越大（函數值越高）時，半徑 $1/k$ 越小，球面越往中心 $(0,0,2)$ 收縮。</li>
+    </ol>
+  </div></details>
+</div>
+
 <!-- ===================== 二 ===================== -->
 <h2>二、$\mathbb{R}^n$ 的拓撲基礎：歐氏距離、開球、開集、閉集、邊界點、內點、聚點與緊緻集</h2>
 
@@ -224,7 +253,7 @@
     <!-- 內點 p 及完全落於 U 內的開球 -->
     <circle cx="118" cy="126" r="24" fill="#93c5fd" fill-opacity="0.45" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="3,2"/>
     <circle cx="118" cy="126" r="3.5" fill="#1d4ed8"/>
-    <text x="118" y="95" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d4ed8" paint-order="stroke" stroke="#fff" stroke-width="4">內點 p（B_r(p)⊂U）</text>
+    <text x="118" y="95" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d4ed8" paint-order="stroke" stroke="#fff" stroke-width="4">內點 p（B<tspan dy="0.25em" font-size="75%">r</tspan><tspan dy="-0.1875em">(p)⊂U）</tspan></text>
     <!-- 邊界點 q -->
     <circle cx="206" cy="159" r="18" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
     <circle cx="206" cy="159" r="3.5" fill="#fff" stroke="#dc2626" stroke-width="2"/>
@@ -287,6 +316,58 @@
         <li>聚點集合：即 $B$ 本身。</li>
         <li>性質判定：因 $B\ne B^\circ$，故<strong>非開集</strong>；因 $\partial B\subseteq B$，故為<strong>閉集</strong>；對 $(x,y)\in B$ 有 $x^2+y^2\le x^2+2y^2\le 6$，故 $\|(x,y)\|\le\sqrt{6}\lt 3$，為<strong>有界集</strong>；因 $B$ 閉且有界，由定理 1（Heine–Borel 定理）知 $B$ 為<strong>緊緻集</strong>。</li>
       </ul></li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 2B　含孤立點與無界區域之拓撲結構辨析</span>
+  <p>考慮下列兩個 $\mathbb{R}^2$ 的子集：</p>
+  $$E = \left\{(x,y)\in\mathbb{R}^2 \;\middle|\; y \ge \frac{1}{x},\ x \gt 0\right\}, \qquad F = \bigl\{(x,y)\in\mathbb{R}^2 \;\big|\; x^2 + y^2 \lt 1\bigr\} \cup \{(2,0)\}.$$
+  <p>分別求 $E$ 與 $F$ 的內部、邊界、聚點集合與孤立點，並判定兩者是否為開集、閉集、有界集與緊緻集。</p>
+  <details><summary>看完整解答</summary><div>
+    <ol>
+      <li><strong>集合 $E$（雙曲線 $y=1/x$ 在第一象限的上方區域）</strong>：
+      <ul>
+        <li>內部：$E^\circ = \{(x,y)\mid y \gt \frac{1}{x},\ x \gt 0\}$。</li>
+        <li>邊界：$\partial E = \{(x,y)\mid y = \frac{1}{x},\ x \gt 0\}$。特別留意：<strong>$y$ 軸上沒有任何點屬於 $\partial E$ 或聚點集合</strong>！原因在於對任一點 $(0, y_0)$，取半徑 $r = \min\!\left(1,\ \dfrac{1}{|y_0|+2}\right) \gt 0$，若 $(x,y)\in B_r(0,y_0)$ 且 $x\gt 0$，則 $x \lt \dfrac{1}{|y_0|+2}$，於是 $\dfrac{1}{x} \gt |y_0| + 2 \gt y_0 + 1 \ge y$，故 $B_r(0,y_0)\cap E = \emptyset$，$(0,y_0)$ 其實是 $E$ 的外點。</li>
+        <li>聚點集合：即 $E$ 本身；無孤立點。</li>
+        <li>性質判定：因曲線 $y=1/x$（$x\gt 0$）屬於 $E$ 但非內點，故<strong>非開集</strong>；因 $\partial E \subseteq E$，故 $E$ 為<strong>閉集</strong>（切勿因寫出 $x\gt 0$ 就誤判非閉集！）；因對任意 $M\gt 0$ 皆有點 $(M, 1/M)\in E$ 滿足距離 $\gt M$，故為<strong>無界集</strong>；因無界，由定理 1 知<strong>非緊緻集</strong>。</li>
+      </ul></li>
+      <li><strong>集合 $F$（單位開圓盤聯集單點 $(2,0)$）</strong>：
+      <ul>
+        <li>內部：$F^\circ = \{(x,y)\mid x^2+y^2 \lt 1\}$（對點 $(2,0)$，任意開球 $B_r(2,0)$ 皆包含不屬於 $F$ 的點，故 $(2,0)\notin F^\circ$）。</li>
+        <li>孤立點：取半徑 $r = \dfrac{1}{2}$，因 $(2,0)$ 到單位開圓盤任一點的距離皆大於 $1$，故 $B_{1/2}(2,0)\cap F = \{(2,0)\}$，因此 <strong>$(2,0)$ 為 $F$ 的唯一孤立點</strong>。</li>
+        <li>聚點集合：$\{(x,y)\mid x^2+y^2 \le 1\}$（孤立點 $(2,0)$ <strong>不屬於</strong>聚點集合）。</li>
+        <li>邊界：$\partial F = \{(x,y)\mid x^2+y^2 = 1\} \cup \{(2,0)\}$（孤立點的任一開球既含自己又含補集的點，故孤立點必為邊界點）。</li>
+        <li>性質判定：因 $(2,0)\in F\setminus F^\circ$，故<strong>非開集</strong>；因單位圓周 $\{(x,y)\mid x^2+y^2=1\}\subseteq \partial F$ 卻不在 $F$ 中，故<strong>非閉集</strong>；因對所有 $\mathbf{x}\in F$ 皆有 $\|\mathbf{x}\|\le 2 \lt 3$，故為<strong>有界集</strong>；因非閉集，由定理 1 知<strong>非緊緻集</strong>。</li>
+      </ul></li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 2C　開球為開集與有限開集交集之嚴格拓撲證明</span>
+  <ol>
+    <li>利用歐氏距離的三角不等式與定義 4、定義 5，嚴格證明 $\mathbb{R}^n$ 中的任意開球 $B_r(\mathbf{p})$（$r\gt 0$）必為開集。</li>
+    <li>設 $U_1, U_2 \subseteq \mathbb{R}^n$ 皆為開集，證明 $U_1 \cap U_2$ 亦為開集；並舉一具體反例說明「無窮多個開集的交集未必為開集」。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <ol>
+      <li>任取一點 $\mathbf{q}\in B_r(\mathbf{p})$，依開球定義有 $\|\mathbf{q}-\mathbf{p}\| \lt r$。令
+      $$\rho = r - \|\mathbf{q}-\mathbf{p}\| \gt 0.$$
+      我們證明 $B_\rho(\mathbf{q}) \subseteq B_r(\mathbf{p})$：對任意 $\mathbf{x}\in B_\rho(\mathbf{q})$，有 $\|\mathbf{x}-\mathbf{q}\| \lt \rho$。由歐氏距離的三角不等式，
+      $$\|\mathbf{x}-\mathbf{p}\| \le \|\mathbf{x}-\mathbf{q}\| + \|\mathbf{q}-\mathbf{p}\| \lt \rho + \|\mathbf{q}-\mathbf{p}\| = r,$$
+      故 $\mathbf{x}\in B_r(\mathbf{p})$。這表示 $\mathbf{q}$ 是 $B_r(\mathbf{p})$ 的內點。由於 $\mathbf{q}$ 為任意選取，故 $B_r(\mathbf{p})$ 中每一點皆為內點，依定義 5 為<strong>開集</strong>。</li>
+      <li>若 $U_1 \cap U_2 = \emptyset$，空集合為開集，結論成立。若 $U_1 \cap U_2 \ne \emptyset$，任取 $\mathbf{q}\in U_1 \cap U_2$。
+      <ul>
+        <li>因 $\mathbf{q}\in U_1$ 且 $U_1$ 為開集，存在 $r_1\gt 0$ 使 $B_{r_1}(\mathbf{q})\subseteq U_1$；</li>
+        <li>因 $\mathbf{q}\in U_2$ 且 $U_2$ 為開集，存在 $r_2\gt 0$ 使 $B_{r_2}(\mathbf{q})\subseteq U_2$。</li>
+      </ul>
+      取 $r = \min(r_1, r_2) \gt 0$。對任意 $\mathbf{x}\in B_r(\mathbf{q})$，皆同時滿足 $\|\mathbf{x}-\mathbf{q}\|\lt r \le r_1$ 與 $\|\mathbf{x}-\mathbf{q}\|\lt r \le r_2$，因此 $B_r(\mathbf{q})\subseteq U_1 \cap U_2$。故 $\mathbf{q}$ 為內點，$U_1 \cap U_2$ 為<strong>開集</strong>。<br>
+      <strong>無窮交集反例</strong>：對每個正整數 $m\in\mathbb{Z}^+$，取開球 $U_m = B_{1/m}(\mathbf{0}) = \{\mathbf{x}\in\mathbb{R}^n \mid \|\mathbf{x}\| \lt \frac{1}{m}\}$。由 (1) 知每個 $U_m$ 皆為開集，但其無窮交集為
+      $$\bigcap_{m=1}^\infty U_m = \{\mathbf{0}\}.$$
+      驗證：$\mathbf{0}$ 屬於每個 $U_m$；反之若 $\mathbf{x}\ne\mathbf{0}$，則 $\|\mathbf{x}\|\gt 0$，由實數的阿基米德性質存在正整數 $m$ 使得 $\frac{1}{m}\le \|\mathbf{x}\|$，故 $\mathbf{x}\notin U_m$。然而單點集合 $\{\mathbf{0}\}$ 無法包含任何正半徑開球 $B_\rho(\mathbf{0})$，因此<strong>不是開集</strong>。 $\blacksquare$</li>
     </ol>
   </div></details>
 </div>
@@ -360,7 +441,7 @@
     <text x="255" y="34" font-size="14" font-weight="bold" fill="#334155">y</text>
     <!-- 去心開球 B_delta(0,0) -->
     <circle cx="245" cy="165" r="56" fill="#fef3c7" fill-opacity="0.45" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5,4"/>
-    <text x="122" y="196" font-size="13" fill="#b45309" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="4">B_δ*(0,0)</text>
+    <text x="122" y="196" font-size="13" fill="#b45309" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="4">B<tspan dy="0.25em" font-size="75%">δ</tspan><tspan dy="-0.1875em">*(0,0)</tspan></text>
     <!-- 路徑 1：y = x -->
     <line x1="120" y1="240" x2="385" y2="81" stroke="#2563eb" stroke-width="2.2"/>
     <text x="394" y="80" font-size="13" font-weight="bold" fill="#2563eb" paint-order="stroke" stroke="#fff" stroke-width="4">直線 y = mx</text>
@@ -407,6 +488,38 @@
   </div></details>
 </div>
 
+<div class="box ex">
+  <span class="label">✏️ 例題 3B　非零點極限、高次曲線路徑與三元函數極限不存在</span>
+  <p>證明下列兩個多變數函數極限皆不存在：</p>
+  <ol>
+    <li>$\displaystyle\lim_{(x,y)\to(1,2)} \frac{(x-1)(y-2)^3}{(x-1)^2 + (y-2)^6}$。（先驗證沿所有通過 $(1,2)$ 的直線極限皆為 $0$，再找反例曲線。）</li>
+    <li>$\displaystyle\lim_{(x,y,z)\to(0,0,0)} \frac{xyz}{x^3 + y^3 + z^3}$（其中定義域排除使分母為 $0$ 的點）。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <ol>
+      <li>先做平移變換令 $u = x - 1,\ v = y - 2$，則 $(x,y)\to(1,2)$ 等價於 $(u,v)\to(0,0)$，原極限化為
+      $$\lim_{(u,v)\to(0,0)} \frac{u v^3}{u^2 + v^6}.$$
+      檢查所有通過原點 $(u,v)=(0,0)$ 的直線路徑：
+      <ul>
+        <li>沿鉛直線 $u = 0$（$v\ne 0$）：函數值恆為 $\dfrac{0}{v^6} = 0$，極限為 $0$。</li>
+        <li>沿斜直線 $v = mu$（$u\ne 0$）：若 $m=0$ 則函數值恆為 $0$；若 $m\ne 0$ 則
+        $$\lim_{u\to 0} \frac{u(mu)^3}{u^2 + (mu)^6} = \lim_{u\to 0} \frac{m^3 u^2}{1 + m^6 u^4} = \frac{0}{1} = 0.$$</li>
+      </ul>
+      可見沿所有通過 $(1,2)$ 的直線逼近，極限皆為 $0$。然而觀察分母 $u^2 + v^6$，為使兩項同階，改取三次曲線 $u = v^3$（即 $x - 1 = (y-2)^3$，$v\ne 0$）：
+      $$\lim_{v\to 0} \frac{v^3 \cdot v^3}{(v^3)^2 + v^6} = \lim_{v\to 0} \frac{v^6}{2v^6} = \frac{1}{2} \ne 0.$$
+      因沿不同路徑所得極限相異，由定理 4 知原極限<strong>不存在</strong>。</li>
+      <li>對三元函數 $g(x,y,z) = \dfrac{xyz}{x^3+y^3+z^3}$ 選取兩條落於定義域內且趨近原點 $(0,0,0)$ 的空間直線路徑：
+      <ul>
+        <li>沿路徑 $\mathbf{r}_1(t) = (t, t, 0)$（$t\ne 0$）：分母為 $2t^3 \ne 0$，
+        $$\lim_{t\to 0} g(t, t, 0) = \lim_{t\to 0} \frac{0}{2t^3} = 0.$$</li>
+        <li>沿路徑 $\mathbf{r}_2(t) = (t, t, t)$（$t\ne 0$）：分母為 $3t^3 \ne 0$，
+        $$\lim_{t\to 0} g(t, t, t) = \lim_{t\to 0} \frac{t^3}{3t^3} = \frac{1}{3}.$$</li>
+      </ul>
+      因 $0 \ne \dfrac{1}{3}$，由定理 4 知原三元極限<strong>不存在</strong>。 $\blacksquare$</li>
+    </ol>
+  </div></details>
+</div>
+
 <h3>3.3 證明極限存在：$\varepsilon$-$\delta$、夾擠定理與極坐標一致上界</h3>
 <p>路徑檢驗法只能用來否定極限存在。要正面證明 $\lim_{(x,y)\to(0,0)} f(x,y) = L$ 存在，必須對所有方向同時給出控制——亦即利用不等式把 $|f(x,y)-L|$ 上界成只依賴距離 $r=\sqrt{x^2+y^2}$ 且當 $r\to 0^+$ 趨近於 $0$ 的函數 $g(r)$。實戰上常用以下三個基本不等式：</p>
 <ul>
@@ -434,6 +547,70 @@
       <li><strong>答案為 $0$</strong>。令 $x=r\cos\theta,\ y=r\sin\theta$（$r\gt 0$），對所有 $\theta\in\mathbb{R}$ 皆有
       $$0 \le \left|\frac{x^3 - y^3}{x^2 + y^2} - 0\right| = r\,|\cos^3\theta - \sin^3\theta| \le r(|\cos^3\theta| + |\sin^3\theta|) \le 2r.$$
       （或者不用極坐標：$|x^3-y^3|\le |x|^3+|y|^3 \le x^2\sqrt{x^2+y^2}+y^2\sqrt{x^2+y^2} = (x^2+y^2)^{3/2}$，故比值絕對值 $\le \sqrt{x^2+y^2}$——甚至比 $2r$ 更緊！）任給 $\varepsilon\gt 0$，取 $\delta=\varepsilon$（用極坐標界則取 $\delta=\varepsilon/2$），當 $0\lt\sqrt{x^2+y^2}\lt\delta$ 時即有 $|f(x,y)-0|\lt\varepsilon$。故原極限為 $0$。 $\blacksquare$</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 4B　$\varepsilon$-$\delta$ 嚴格證明：非零點多項式與三元有理函數</span>
+  <ol>
+    <li>直接依多變數極限的 $\varepsilon$-$\delta$ 定義（定義 6），嚴格證明
+    $$\lim_{(x,y)\to(1,2)} (2x^2 + xy - 3y) = -2.$$</li>
+    <li>求三元函數極限 $\displaystyle\lim_{(x,y,z)\to(0,0,0)} \frac{x^2 y + y^2 z + z^2 x}{x^2 + y^2 + z^2}$，並以 $\varepsilon$-$\delta$ 定義嚴格證明。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <ol>
+      <li>先將 $|f(x,y) - (-2)|$ 改寫成 $(x-1)$ 與 $(y-2)$ 的線性組合。利用代數展開驗證：
+      $$\begin{aligned}
+      (2x^2 + xy - 3y) - (-2) &= 2(x^2 - 1) + (x-1)y - 2(y - 2) \\
+      &= (2x + y + 2)(x - 1) - 2(y - 2).
+      \end{aligned}$$
+      為控制係數 $|2x+y+2|$，先限制 $\delta \le 1$。當 $0 \lt \sqrt{(x-1)^2+(y-2)^2} \lt \delta \le 1$ 時，有
+      $$|x-1| \lt 1 \implies 0 \lt x \lt 2, \qquad |y-2| \lt 1 \implies 1 \lt y \lt 3,$$
+      故 $|2x + y + 2| \lt 2(2) + 3 + 2 = 9$。又因 $|x-1| \le \sqrt{(x-1)^2+(y-2)^2}$ 且 $|y-2| \le \sqrt{(x-1)^2+(y-2)^2}$，套用三角不等式得
+      $$\begin{aligned}
+      \bigl|(2x^2 + xy - 3y) - (-2)\bigr| &\le |2x+y+2|\,|x-1| + 2|y-2| \\
+      &\lt 9\sqrt{(x-1)^2+(y-2)^2} + 2\sqrt{(x-1)^2+(y-2)^2} \\
+      &= 11\sqrt{(x-1)^2+(y-2)^2}.
+      \end{aligned}$$
+      <strong>正式證明</strong>：任給 $\varepsilon \gt 0$，取 $\delta = \min\!\left(1,\ \dfrac{\varepsilon}{11}\right) \gt 0$。對所有滿足 $0 \lt \sqrt{(x-1)^2+(y-2)^2} \lt \delta$ 的 $(x,y)$，由上述估計即得
+      $$\bigl|(2x^2 + xy - 3y) - (-2)\bigr| \lt 11\delta \le 11\cdot\frac{\varepsilon}{11} = \varepsilon.$$
+      依定義 6 得證。</li>
+      <li><strong>答案為 $0$</strong>。設 $r = \sqrt{x^2+y^2+z^2} \gt 0$，因 $|x| \le r$、$|y| \le r$ 且 $|z| \le r$，由三角不等式得
+      $$\begin{aligned}
+      \left|\frac{x^2 y + y^2 z + z^2 x}{x^2 + y^2 + z^2} - 0\right| &\le \frac{x^2|y| + y^2|z| + z^2|x|}{x^2 + y^2 + z^2} \\
+      &\le \frac{x^2 r + y^2 r + z^2 r}{x^2 + y^2 + z^2} = \frac{(x^2 + y^2 + z^2)r}{x^2 + y^2 + z^2} = r.
+      \end{aligned}$$
+      <strong>正式證明</strong>：任給 $\varepsilon \gt 0$，取 $\delta = \varepsilon \gt 0$。當 $0 \lt \sqrt{x^2+y^2+z^2} \lt \delta$ 時，即有
+      $$\left|\frac{x^2 y + y^2 z + z^2 x}{x^2 + y^2 + z^2} - 0\right| \le \sqrt{x^2+y^2+z^2} \lt \delta = \varepsilon.$$
+      依定義 6 證得原極限為 $0$。 $\blacksquare$</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 4C　非齊次分母夾擠與對數型極坐標一致上界</span>
+  <p>求下列兩個極限並給出嚴格證明：</p>
+  <ol>
+    <li>$\displaystyle\lim_{(x,y)\to(0,0)} \frac{x^2 y^2}{x^2 + y^4}$。</li>
+    <li>$\displaystyle\lim_{(x,y)\to(0,0)} (x^2 + y^2)\ln(x^2 + y^2)$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <ol>
+      <li><strong>答案為 $0$</strong>。本題分母 $x^2+y^4$ 並非齊次多項式，直接代入極坐標不易約去 $r$；但只要分開處理 $x=0$ 與 $x\ne 0$ 兩種情形，即可直接以不等式控制：
+      <ul>
+        <li>若 $x = 0$ 且 $y \ne 0$，則 $\dfrac{x^2 y^2}{x^2 + y^4} = \dfrac{0}{y^4} = 0 \le y^2$；</li>
+        <li>若 $x \ne 0$，則因 $y^4 \ge 0$ 有 $x^2 + y^4 \ge x^2 \gt 0$，故
+        $$0 \le \frac{x^2 y^2}{x^2 + y^4} \le \frac{x^2 y^2}{x^2} = y^2.$$</li>
+      </ul>
+      綜合上述，對所有 $(x,y)\ne(0,0)$ 皆成立
+      $$0 \le \frac{x^2 y^2}{x^2 + y^4} \le y^2 \le x^2 + y^2.$$
+      由於 $\lim_{(x,y)\to(0,0)} (x^2+y^2) = 0$，由夾擠定理（定理 3）知原極限為 $0$。（註：由此可見，分母次數不齊次並不必然導致極限不存在，仍須視分子能否壓制分母而定。）</li>
+      <li><strong>答案為 $0$</strong>。令 $x = r\cos\theta,\ y = r\sin\theta$（$r = \sqrt{x^2+y^2} \gt 0$），則函數值完全與 $\theta$ 無關：
+      $$(x^2 + y^2)\ln(x^2 + y^2) = r^2 \ln(r^2) = 2 r^2 \ln r.$$
+      令 $u = r^2 \gt 0$，當 $r\to 0^+$ 時 $u\to 0^+$。由單變數羅必達法則（L'Hôpital's rule，處理 $\frac{-\infty}{\infty}$ 不定型）：
+      $$\lim_{u\to 0^+} u\ln u = \lim_{u\to 0^+} \frac{\ln u}{1/u} = \lim_{u\to 0^+} \frac{1/u}{-1/u^2} = \lim_{u\to 0^+} (-u) = 0.$$
+      因此存在與 $\theta$ 無關的上界函數 $g(r) = |r^2\ln(r^2)|$ 滿足 $\lim_{r\to 0^+} g(r) = 0$，故對任意 $\varepsilon\gt 0$ 皆存在 $\delta\gt 0$ 使 $0\lt r\lt\delta \implies |(x^2+y^2)\ln(x^2+y^2) - 0| \lt \varepsilon$，原極限為 $0$。 $\blacksquare$</li>
     </ol>
   </div></details>
 </div>
@@ -509,6 +686,32 @@
   </div></details>
 </div>
 
+<div class="box ex">
+  <span class="label">✏️ 例題 5B　分片函數沿直線邊界黏合與可去間斷點修補</span>
+  <ol>
+    <li>設分片函數
+    $$f(x,y) = \begin{cases} \dfrac{x^2 - y^2}{x - y}, & x \ne y, \\[6pt] ax + by + c, & x = y. \end{cases}$$
+    求實數常數 $a, b, c$ 須滿足的條件，使 $f$ 在整個 $\mathbb{R}^2$ 上處處連續，並嚴格證明在此條件下 $f$ 於對角線 $y=x$ 上每一點皆連續。</li>
+    <li>判定函數 $g(x,y) = \dfrac{e^{x^2+y^2} - 1}{\sqrt{x^2+y^2}}$（$(x,y)\ne(0,0)$）在原點 $(0,0)$ 處為可去間斷點或本質間斷點；若可修補，求應定義的 $g(0,0)$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <ol>
+      <li>在開集 $\{(x,y)\mid x\ne y\}$ 上，$f(x,y)$ 為有理函數且分母非零，故處處連續；且可化簡為
+      $$f(x,y) = \frac{(x-y)(x+y)}{x-y} = x + y \qquad (x\ne y).$$
+      考察對角線上的任意一點 $(x_0, x_0)$（$x_0\in\mathbb{R}$）。若 $f$ 在 $(x_0, x_0)$ 連續，則沿路徑 $(x, x_0)\to(x_0, x_0)$（$x\ne x_0$）必有
+      $$f(x_0, x_0) = \lim_{x\to x_0} f(x, x_0) = \lim_{x\to x_0} (x + x_0) = 2x_0.$$
+      另一方面依定義 $f(x_0, x_0) = (a+b)x_0 + c$。欲使 $(a+b)x_0 + c = 2x_0$ 對所有 $x_0\in\mathbb{R}$ 恆成立，比較係數得必要條件為
+      $$a + b = 2 \qquad \text{且} \qquad c = 0.$$
+      <strong>充分性驗證</strong>：當 $a+b=2$ 且 $c=0$ 時，對角線上的點亦滿足 $f(x,x) = (a+b)x + 0 = 2x = x + x$。因此不論 $x\ne y$ 或 $x=y$，整個 $\mathbb{R}^2$ 上恆有 $f(x,y) = x + y$。因為 $x+y$ 是二元多項式函數，在 $\mathbb{R}^2$ 上處處連續，故對所有 $(x_0, x_0)$ 皆滿足連續定義。</li>
+      <li>當 $(x,y)\ne(0,0)$ 時，記 $r = \sqrt{x^2+y^2} \gt 0$，則 $x^2+y^2 = r^2$，可改寫為
+      $$g(x,y) = \frac{e^{r^2} - 1}{r} = r \cdot \frac{e^{r^2} - 1}{r^2}.$$
+      令 $u = r^2$，當 $(x,y)\to(0,0)$ 時 $r\to 0^+$ 且 $u\to 0^+$。由單變數導數定義 $\lim_{u\to 0} \dfrac{e^u - 1}{u} = \left.\dfrac{d}{du}e^u\right|_{u=0} = 1$，結合極限乘法法則與定理 5 的合成論證，得
+      $$\lim_{(x,y)\to(0,0)} g(x,y) = \lim_{r\to 0^+} r \cdot \lim_{u\to 0^+} \frac{e^u - 1}{u} = 0 \cdot 1 = 0.$$
+      因原點極限存在且有限，故 $(0,0)$ 為<strong>可去間斷點</strong>，只要定義 <strong>$g(0,0) = 0$</strong>，即可使 $g$ 在 $\mathbb{R}^2$ 上處處連續。</li>
+    </ol>
+  </div></details>
+</div>
+
 <!-- ===================== 五 ===================== -->
 <h2>五、偏導數與高階偏導數</h2>
 
@@ -566,9 +769,9 @@
 
     <!-- 清晰標籤 -->
     <text x="352" y="54" font-size="13" font-weight="bold" fill="#b91c1c" paint-order="stroke" stroke="#fff" stroke-width="4">y=b 截痕，</text>
-    <text x="352" y="71" font-size="13" font-weight="bold" fill="#b91c1c" paint-order="stroke" stroke="#fff" stroke-width="4">斜率 f_x(a,b)</text>
+    <text x="352" y="71" font-size="13" font-weight="bold" fill="#b91c1c" paint-order="stroke" stroke="#fff" stroke-width="4">斜率 f<tspan dy="0.25em" font-size="75%">x</tspan><tspan dy="-0.1875em">(a,b)</tspan></text>
     <text x="366" y="152" font-size="13" font-weight="bold" fill="#166534" paint-order="stroke" stroke="#fff" stroke-width="4">x=a 截痕，</text>
-    <text x="366" y="169" font-size="13" font-weight="bold" fill="#166534" paint-order="stroke" stroke="#fff" stroke-width="4">斜率 f_y(a,b)</text>
+    <text x="366" y="169" font-size="13" font-weight="bold" fill="#166534" paint-order="stroke" stroke="#fff" stroke-width="4">斜率 f<tspan dy="0.25em" font-size="75%">y</tspan><tspan dy="-0.1875em">(a,b)</tspan></text>
   </svg>
   <figcaption>圖 4　偏導數 $f_x(a,b)$ 與 $f_y(a,b)$ 分別是固定 $y=b$ 與 $x=a$ 切出之空間截痕曲線在 $P$ 點的切線斜率。</figcaption>
 </figure>
@@ -603,6 +806,88 @@ $$f_{yx} = \frac{\partial^2 f}{\partial x\,\partial y} = \frac{\partial}{\partia
       $$h_y(0,0) = \lim_{t\to 0} \frac{h(0,t) - h(0,0)}{t} = \lim_{t\to 0} \frac{0 - 0}{t} = 0.$$
       可見兩個偏導數在 $(0,0)$ 皆存在且為 $0$。然而在例題 5 中我們已證沿 $y=x$ 逼近時 $h(x,x)=\dfrac{1}{2}\ne 0$，故 $h$ 在 $(0,0)$ <strong>不連續</strong>！<br>
       幾何直覺：偏導數只看「沿 $x$ 軸與 $y$ 軸」兩條截痕，對 $h$ 而言這兩條軸線上的高度恆為 $0$（完全平坦），卻對斜線 $y=x$ 上高達 $\frac{1}{2}$ 的山脊視而不見！</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 6B　隱式偏微分與一維熱傳導方程、波動方程驗證</span>
+  <ol>
+    <li>設空間曲面方程式 $x^2 z + y z^2 + x y = 5$ 在點 $(1,2,1)$ 附近決定 $z = z(x,y)$ 為可微函數。對等式兩端分別對 $x$ 與 $y$ 偏微分，求 $\dfrac{\partial z}{\partial x}$ 與 $\dfrac{\partial z}{\partial y}$ 在 $(1,2,1)$ 處的值。</li>
+    <li>驗證下列兩個經典物理偏微分方程的解：
+    <ul>
+      <li>(a) <strong>一維熱傳導方程</strong> $u_t = \alpha^2 u_{xx}$（$\alpha \gt 0$ 為常數）：驗證 $u(x,t) = e^{-\alpha^2 k^2 t}\sin(kx)$（$k$ 為常數）滿足 $u_t = \alpha^2 u_{xx}$。</li>
+      <li>(b) <strong>一維波動方程</strong> $w_{tt} = c^2 w_{xx}$（$c \gt 0$ 為波速常數）：設 $g\in C^2(\mathbb{R})$ 為任一二階連續可微的單變數函數，驗證 $w(x,t) = g(x - ct) + g(x + ct)$ 滿足 $w_{tt} = c^2 w_{xx}$。</li>
+    </ul></li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <ol>
+      <li>先確認點 $(1,2,1)$ 確實在曲面上：$1^2(1) + 2(1^2) + (1)(2) = 1 + 2 + 2 = 5$。<br>
+      <strong>求 $\dfrac{\partial z}{\partial x}$</strong>：將 $y$ 視為常數、$z$ 視為 $x$ 的函數，對 $x^2 z + y z^2 + xy = 5$ 兩端對 $x$ 偏微（套用乘積律與單變數連鎖律）：
+      $$2xz + x^2\frac{\partial z}{\partial x} + 2yz\frac{\partial z}{\partial x} + y = 0 \implies (x^2 + 2yz)\frac{\partial z}{\partial x} = -(2xz + y).$$
+      代入 $(x,y,z) = (1,2,1)$ 得 $(1 + 4)\dfrac{\partial z}{\partial x} = -(2 + 2)$，故
+      $$\left.\frac{\partial z}{\partial x}\right|_{(1,2,1)} = -\frac{4}{5}.$$
+      <strong>求 $\dfrac{\partial z}{\partial y}$</strong>：將 $x$ 視為常數、$z$ 視為 $y$ 的函數，兩端對 $y$ 偏微：
+      $$x^2\frac{\partial z}{\partial y} + z^2 + 2yz\frac{\partial z}{\partial y} + x = 0 \implies (x^2 + 2yz)\frac{\partial z}{\partial y} = -(z^2 + x).$$
+      代入 $(1,2,1)$ 得 $5\dfrac{\partial z}{\partial y} = -(1 + 1)$，故
+      $$\left.\frac{\partial z}{\partial y}\right|_{(1,2,1)} = -\frac{2}{5}.$$</li>
+      <li><strong>(a) 一維熱傳導方程</strong>：
+      $$\begin{aligned}
+      u_t &= -\alpha^2 k^2 e^{-\alpha^2 k^2 t}\sin(kx), \\
+      u_x &= k e^{-\alpha^2 k^2 t}\cos(kx), \\
+      u_{xx} &= -k^2 e^{-\alpha^2 k^2 t}\sin(kx).
+      \end{aligned}$$
+      比較可知 $\alpha^2 u_{xx} = -\alpha^2 k^2 e^{-\alpha^2 k^2 t}\sin(kx) = u_t$，滿足熱傳導方程。<br>
+      <strong>(b) 一維波動方程</strong>：固定 $t$ 對 $x$ 連續兩次套用單變數連鎖律：
+      $$w_x = g'(x - ct) + g'(x + ct), \qquad w_{xx} = g''(x - ct) + g''(x + ct).$$
+      固定 $x$ 對 $t$ 連續兩次套用單變數連鎖律：
+      $$\begin{aligned}
+      w_t &= -c\,g'(x - ct) + c\,g'(x + ct), \\
+      w_{tt} &= (-c)^2 g''(x - ct) + c^2 g''(x + ct) = c^2\bigl[g''(x - ct) + g''(x + ct)\bigr].
+      \end{aligned}$$
+      因此 $w_{tt} = c^2 w_{xx}$ 恆成立。</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 6C　三階偏導數與分段函數二階偏導數計算</span>
+  <ol>
+    <li>設 $u(x,y,z) = x e^{yz} + \cos(xy)$，分別按順序計算三階混合偏導數 $u_{xyz}$ 與 $u_{zyx}$，並比較兩種計算順序的繁簡。</li>
+    <li>設分段函數
+    $$f(x,y) = \begin{cases} \dfrac{x^2 y^2}{x^2 + y^2}, & (x,y)\ne(0,0), \\[6pt] 0, & (x,y)=(0,0). \end{cases}$$
+    計算一階偏導數 $f_x(0,0),\,f_y(0,0)$ 與二階偏導數 $f_{xx}(0,0),\,f_{xy}(0,0)$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <ol>
+      <li><strong>依序計算 $u_{xyz}$</strong>（先對 $x$、再對 $y$、最後對 $z$）：
+      $$\begin{aligned}
+      u_x &= e^{yz} - y\sin(xy), \\
+      u_{xy} &= z e^{yz} - \sin(xy) - xy\cos(xy), \\
+      u_{xyz} &= e^{yz} + yz e^{yz} = (1 + yz)e^{yz}.
+      \end{aligned}$$
+      <strong>依序計算 $u_{zyx}$</strong>（先對 $z$、再對 $y$、最後對 $x$）：
+      $$\begin{aligned}
+      u_z &= xy e^{yz}, \\
+      u_{zy} &= x e^{yz} + xyz e^{yz} = x(1 + yz)e^{yz}, \\
+      u_{zyx} &= (1 + yz)e^{yz}.
+      \end{aligned}$$
+      兩者完全相等！而且先對 $z$ 偏微可以瞬間消去不含 $z$ 的 $\cos(xy)$，大幅減少計算量。</li>
+      <li><strong>步驟一：在原點計算一階偏導數（回到定義 8）</strong>。<br>
+      因對任意非零 $h,k$ 皆有 $f(h,0)=0$ 與 $f(0,k)=0$，故
+      $$f_x(0,0) = \lim_{h\to 0}\frac{f(h,0)-f(0,0)}{h} = 0, \qquad f_y(0,0) = \lim_{k\to 0}\frac{f(0,k)-f(0,0)}{k} = 0.$$
+      <strong>步驟二：求出 $f_x(x,y)$ 在非原點處的公式，再代入兩坐標軸</strong>。<br>
+      當 $(x,y)\ne(0,0)$ 時，以商律對 $x$ 偏微：
+      $$f_x(x,y) = \frac{2xy^2(x^2+y^2) - x^2y^2(2x)}{(x^2+y^2)^2} = \frac{2x y^4}{(x^2+y^2)^2}.$$
+      由此求得兩坐標軸上的 $f_x$ 值：
+      <ul>
+        <li>對任意 $h\ne 0$，代入 $y=0$ 得 $f_x(h,0) = \dfrac{0}{h^4} = 0$；</li>
+        <li>對任意 $k\ne 0$，代入 $x=0$ 得 $f_x(0,k) = \dfrac{0}{k^4} = 0$。</li>
+      </ul>
+      <strong>步驟三：依定義 8 計算原點處的二階偏導數</strong>。
+      $$f_{xx}(0,0) = \lim_{h\to 0}\frac{f_x(h,0) - f_x(0,0)}{h} = \lim_{h\to 0}\frac{0 - 0}{h} = 0,$$
+      $$f_{xy}(0,0) = \lim_{k\to 0}\frac{f_x(0,k) - f_x(0,0)}{k} = \lim_{k\to 0}\frac{0 - 0}{k} = 0.$$
+      （提醒：切不可將 $(x,y)\ne(0,0)$ 處的二階偏導公式直接代入 $(0,0)$，否則會出現 $0/0$ 無意義形式。）</li>
     </ol>
   </div></details>
 </div>
@@ -658,6 +943,38 @@ $$f_{yx} = \frac{\partial^2 f}{\partial x\,\partial y} = \frac{\partial}{\partia
     當 $(x,y)\ne(0,0)$ 時，將 $f_x(x,y)$ 對 $y$ 偏微並化簡可得</p>
     $$f_{xy}(x,y) = \frac{x^6 + 9x^4y^2 - 9x^2y^4 - y^6}{(x^2+y^2)^3}.$$
     <p>沿 $x$ 軸（$y=0,\ x\ne 0$）逼近原點得 $f_{xy}(x,0) = 1$；沿 $y$ 軸（$x=0,\ y\ne 0$）逼近原點得 $f_{xy}(0,y) = -1$。兩路徑極限不同，故 $f_{xy}$ 在 $(0,0)$ 處<strong>不連續</strong>，不滿足定理 6 的前提！</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 7B　Clairaut 定理的應用：存在性檢驗與高階混合偏導交換</span>
+  <ol>
+    <li>試問是否存在二階連續可微函數 $f\in C^2(\mathbb{R}^2)$ 使得
+    $$f_x(x,y) = 2xy + \sin y, \qquad f_y(x,y) = x^2 + x\cos y + 3y^2 \text{？}$$
+    若將第二式改為 $f_y(x,y) = x^2 - x\cos y + 3y^2$，答案是否改變？請以定理 6 嚴格說明。</li>
+    <li>設 $w(x,y) = \ln(x^2 + y^2 + 1) + \arctan(xy)$，證明 $\dfrac{\partial^4 w}{\partial x^2\partial y^2} = \dfrac{\partial^4 w}{\partial y^2\partial x^2}$ 在 $\mathbb{R}^2$ 上處處成立（不必展開四階偏導數，請直接利用定理 6 逐步交換偏微順序）。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <ol>
+      <li><strong>第一組</strong>：先以定理 6 檢驗必要條件。計算混合偏導數：
+      $$\frac{\partial}{\partial y}(2xy + \sin y) = 2x + \cos y, \qquad \frac{\partial}{\partial x}(x^2 + x\cos y + 3y^2) = 2x + \cos y.$$
+      兩者相等，符合必要條件。接著嘗試構造 $f(x,y)$：將 $f_x = 2xy + \sin y$ 固定 $y$ 對 $x$ 積分得
+      $$f(x,y) = x^2 y + x\sin y + C(y),$$
+      其中 $C(y)$ 為僅與 $y$ 有關的待定函數。對 $y$ 偏微並與題設比對：
+      $$f_y(x,y) = x^2 + x\cos y + C'(y) = x^2 + x\cos y + 3y^2 \implies C'(y) = 3y^2.$$
+      取 $C(y) = y^3$，即得具體函數 $f(x,y) = x^2 y + x\sin y + y^3 \in C^2(\mathbb{R}^2)$，故<strong>存在</strong>（且任意加上常數皆符合）。<br>
+      <strong>第二組</strong>：若存在 $f\in C^2(\mathbb{R}^2)$ 滿足 $f_x = 2xy + \sin y$ 與 $f_y = x^2 - x\cos y + 3y^2$，則 $f_{xy}$ 與 $f_{yx}$ 在 $\mathbb{R}^2$ 上皆連續，依定理 6 必處處滿足 $f_{xy}(x,y) = f_{yx}(x,y)$。然而直接計算得
+      $$f_{xy}(x,y) = 2x + \cos y, \qquad f_{yx}(x,y) = 2x - \cos y,$$
+      在例如 $(0,0)$ 處有 $f_{xy}(0,0) = 1 \ne -1 = f_{yx}(0,0)$，與定理 6 矛盾！故<strong>不存在</strong>這樣的 $C^2$ 函數。</li>
+      <li>因 $x^2 + y^2 + 1 \ge 1 \gt 0$ 處處非零，且 $\ln u$（$u\gt 0$）與 $\arctan v$（$v\in\mathbb{R}$）皆為無窮次連續可微函數，故 $w$ 的任意階偏導數在 $\mathbb{R}^2$ 上皆存在且連續（即 $w\in C^\infty(\mathbb{R}^2)$）。因此可反覆對 $w$ 及其中間偏導數套用定理 6 逐步交換相鄰的 $x,y$ 偏微順序：
+      $$\begin{aligned}
+      w_{yyxx} &= (w_y)_{yxx} = \bigl((w_y)_{yx}\bigr)_x \overset{\text{對 }w_y\text{ 用定理 6}}{=} \bigl((w_y)_{xy}\bigr)_x \\
+      &= (w_{yx})_{yx} \overset{\text{對 }w\text{ 用定理 6}}{=} (w_{xy})_{yx} \\
+      &= \bigl((w_x)_{yy}\bigr)_x = \bigl((w_{xy})_y\bigr)_x \overset{\text{對 }w_{xy}\text{ 用定理 6}}{=} \bigl((w_{xy})_x\bigr)_y \\
+      &= (w_x)_{yxy} \overset{\text{對 }w_x\text{ 用定理 6}}{=} (w_x)_{xyy} = w_{xxyy}.
+      \end{aligned}$$
+      寫回 Leibniz 記法即 $\dfrac{\partial^4 w}{\partial x^2\partial y^2} = \dfrac{\partial^4 w}{\partial y^2\partial x^2}$ 在 $\mathbb{R}^2$ 上處處成立。 $\blacksquare$</li>
+    </ol>
   </div></details>
 </div>
 
@@ -818,6 +1135,33 @@ $$\lim_{\Delta x\to 0}\frac{f(a+\Delta x) - f(a) - f'(a)\Delta x}{\Delta x} = 0.
 </div>
 
 <div class="box ex">
+  <span class="label">✏️ 例題 8B　切平面、法線參數式與水平切平面定位</span>
+  <p>設空間曲面 $S$ 為 $z = f(x,y) = x^2 - 2xy + 3y^2 - 4x + 8y + 5$。</p>
+  <ol>
+    <li>求曲面 $S$ 在點 $P(2, 1, 8)$ 處的切平面方程式與法線的參數式。</li>
+    <li>求曲面 $S$ 上所有具有<strong>水平切平面</strong>（即切平面平行於 $xy$ 平面）的點坐標。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <ol>
+      <li>先驗算 $f(2,1) = 4 - 4 + 3 - 8 + 8 + 5 = 8$，故點 $P(2,1,8)$ 確在曲面 $S$ 上。因 $f$ 為多項式，偏導數在 $\mathbb{R}^2$ 處處連續，由定理 8 知 $f$ 處處可微：
+      $$f_x(x,y) = 2x - 2y - 4, \qquad f_y(x,y) = -2x + 6y + 8.$$
+      代入 $(2,1)$ 得
+      $$f_x(2,1) = 4 - 2 - 4 = -2, \qquad f_y(2,1) = -4 + 6 + 8 = 10.$$
+      由定義 9，切平面方程式為
+      $$z = 8 - 2(x - 2) + 10(y - 1),$$
+      整理得 <strong>$2x - 10y + z = 2$</strong>。<br>
+      此切平面的法向量為 $\mathbf{n} = \bigl(f_x(2,1),\,f_y(2,1),\,-1\bigr) = (-2, 10, -1)$（亦可取反方向的 $(2, -10, 1)$）。因此過點 $P(2,1,8)$ 且垂直於切平面的<strong>法線參數式</strong>為
+      $$x = 2 + 2t, \qquad y = 1 - 10t, \qquad z = 8 + t \qquad (t\in\mathbb{R}).$$</li>
+      <li>切平面平行於 $xy$ 平面（法向量平行於 $(0,0,1)$），若且唯若兩個偏導數同時為 $0$：
+      $$\begin{cases} 2x - 2y - 4 = 0, \\ -2x + 6y + 8 = 0. \end{cases}$$
+      將兩式相加消去 $x$ 得 $4y + 4 = 0 \implies y = -1$；代回第一式得 $2x - 2(-1) - 4 = 0 \implies x = 1$。再算出高度：
+      $$f(1,-1) = 1^2 - 2(1)(-1) + 3(-1)^2 - 4(1) + 8(-1) + 5 = 1 + 2 + 3 - 4 - 8 + 5 = -1.$$
+      故曲面 $S$ 上具有水平切平面的唯一一點為 <strong>$(1, -1, -1)$</strong>（該處切平面為 $z = -1$）。</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
   <span class="label">✏️ 例題 9　連續且偏導數存在卻不可微之反例，與全微分誤差估計</span>
   <ol>
     <li>證明 $f(x,y) = \sqrt{|xy|}$ 在原點 $(0,0)$ 處連續且 $f_x(0,0)=f_y(0,0)=0$ 皆存在，但在 $(0,0)$ 處<strong>不可微</strong>。</li>
@@ -840,6 +1184,66 @@ $$\lim_{\Delta x\to 0}\frac{f(a+\Delta x) - f(a) - f'(a)\Delta x}{\Delta x} = 0.
       最大近似相對誤差為
       $$\frac{|dV|}{V} \le 2\frac{|\Delta r|}{r} + \frac{|\Delta h|}{h} = 2\cdot\frac{0.05}{10} + \frac{0.1}{20} = 0.01 + 0.005 = 0.015 = 1.5\%.$$
       （由此亦可見：半徑的相對誤差在體積計算中會被放大為 $2$ 倍！）</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 9B　可微性的嚴格驗證與不可微反例對照</span>
+  <p>考察下列兩個定義於 $\mathbb{R}^2$ 的分段函數在原點 $(0,0)$ 處的可微性：</p>
+  <ol>
+    <li>$f(x,y) = \begin{cases} \dfrac{x^2 y^2}{\sqrt{x^2 + y^2}}, & (x,y)\ne(0,0), \\[6pt] 0, & (x,y)=(0,0). \end{cases}$</li>
+    <li>$g(x,y) = \begin{cases} \dfrac{x y^2}{x^2 + y^2}, & (x,y)\ne(0,0), \\[6pt] 0, & (x,y)=(0,0). \end{cases}$</li>
+  </ol>
+  <p>分別依定義 8 與定義 9 判定 $f$ 與 $g$ 在 $(0,0)$ 處是否可微，並給出嚴格證明。</p>
+  <details><summary>看完整解答</summary><div>
+    <ol>
+      <li><strong>$f$ 在 $(0,0)$ 可微</strong>。<br>
+      先依定義 8 求偏導數：因 $f(h,0)=0$ 與 $f(0,k)=0$，得
+      $$f_x(0,0) = \lim_{h\to 0}\frac{0-0}{h} = 0, \qquad f_y(0,0) = \lim_{k\to 0}\frac{0-0}{k} = 0.$$
+      再依定義 9 檢驗可微餘項比值：對 $(\Delta x,\Delta y)\ne(0,0)$，令 $\Delta x = r\cos\theta,\ \Delta y = r\sin\theta$（$r = \sqrt{\Delta x^2+\Delta y^2}\gt 0$），則
+      $$\begin{aligned}
+      0 \le \frac{\bigl|f(\Delta x,\Delta y) - f(0,0) - 0\cdot\Delta x - 0\cdot\Delta y\bigr|}{\sqrt{\Delta x^2+\Delta y^2}}
+      &= \frac{(\Delta x)^2(\Delta y)^2}{\Delta x^2 + \Delta y^2} \\
+      &= r^2\cos^2\theta\sin^2\theta \le r^2.
+      \end{aligned}$$
+      由於與 $\theta$ 無關的上界 $r^2 \xrightarrow{r\to 0^+} 0$，由夾擠定理（定理 3）知餘項比值極限為 $0$，故 $f$ 在 $(0,0)$ 處<strong>可微</strong>。</li>
+      <li><strong>$g$ 在 $(0,0)$ 連續且偏導數存在，但不可微</strong>。<br>
+      <strong>連續性</strong>：對 $(x,y)\ne(0,0)$，因 $\dfrac{y^2}{x^2+y^2}\le 1$，有 $|g(x,y)|\le |x|\le \sqrt{x^2+y^2}\to 0 = g(0,0)$，由夾擠定理知 $g$ 在 $(0,0)$ 連續。<br>
+      <strong>偏導數</strong>：因 $g(h,0)=0$ 與 $g(0,k)=0$，由定義 8 得 $g_x(0,0) = 0$ 與 $g_y(0,0) = 0$。<br>
+      <strong>不可微性</strong>：若 $g$ 在 $(0,0)$ 可微，依定義 9 與定理 7 必滿足
+      $$\lim_{(\Delta x,\Delta y)\to(0,0)} \frac{g(\Delta x,\Delta y) - 0 - 0\cdot\Delta x - 0\cdot\Delta y}{\sqrt{\Delta x^2+\Delta y^2}} = \lim_{(\Delta x,\Delta y)\to(0,0)} \frac{\Delta x\,(\Delta y)^2}{(\Delta x^2 + \Delta y^2)^{3/2}} = 0.$$
+      然而沿射線 $\Delta y = \Delta x$（$\Delta x \gt 0$）逼近原點時，該比值恆等於
+      $$\frac{(\Delta x)^3}{\bigl(2(\Delta x)^2\bigr)^{3/2}} = \frac{(\Delta x)^3}{2\sqrt{2}\,(\Delta x)^3} = \frac{1}{2\sqrt{2}} \ne 0.$$
+      由定理 4 知上述極限不為 $0$，故 $g$ 在 $(0,0)$ 處<strong>不可微</strong>。 $\blacksquare$</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 9C　三變數全微分與並聯電阻誤差傳遞分析</span>
+  <p>在電路實驗中，三個電阻 $R_1, R_2, R_3$ 並聯後的總電阻 $R$ 滿足關係式</p>
+  $$\frac{1}{R} = \frac{1}{R_1} + \frac{1}{R_2} + \frac{1}{R_3}.$$
+  <p>已知量測得 $R_1 = 20\,\Omega$、$R_2 = 30\,\Omega$、$R_3 = 60\,\Omega$，且三個電阻的相對量測誤差皆不超過 $1\%$（即 $\dfrac{|\Delta R_i|}{R_i} \le 0.01$，$i=1,2,3$）。</p>
+  <ol>
+    <li>求總電阻的基準值 $R$，並對關係式兩端取全微分，導出 $dR$ 與 $dR_1, dR_2, dR_3$ 的線性關係。</li>
+    <li>利用全微分估計總電阻 $R$ 的最大近似絕對誤差 $|\Delta R|$ 與最大近似相對誤差百分比，並說明為何並聯後的相對誤差上界不會超過各分電阻的最大相對誤差。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <ol>
+      <li>代入量測值求基準總電阻：
+      $$\frac{1}{R} = \frac{1}{20} + \frac{1}{30} + \frac{1}{60} = \frac{3 + 2 + 1}{60} = \frac{6}{60} = \frac{1}{10} \implies R = 10\,\Omega.$$
+      對 $\dfrac{1}{R} = \dfrac{1}{R_1} + \dfrac{1}{R_2} + \dfrac{1}{R_3}$ 兩端取全微分（或先分別求偏導數 $\dfrac{\partial R}{\partial R_i} = \dfrac{R^2}{R_i^2}$）：
+      $$-\frac{dR}{R^2} = -\frac{dR_1}{R_1^2} - \frac{dR_2}{R_2^2} - \frac{dR_3}{R_3^2} \implies dR = R^2\left(\frac{dR_1}{R_1^2} + \frac{dR_2}{R_2^2} + \frac{dR_3}{R_3^2}\right).$$</li>
+      <li>將上式兩端同除以 $R$，整理成各分電阻相對誤差 $\dfrac{dR_i}{R_i}$ 的線性組合：
+      $$\frac{dR}{R} = \frac{R}{R_1}\cdot\frac{dR_1}{R_1} + \frac{R}{R_2}\cdot\frac{dR_2}{R_2} + \frac{R}{R_3}\cdot\frac{dR_3}{R_3}.$$
+      套用三角不等式並代入 $\dfrac{|\Delta R_i|}{R_i} \le 0.01$，注意三個正權重之和恰為 $1$：
+      $$\frac{R}{R_1} + \frac{R}{R_2} + \frac{R}{R_3} = R\left(\frac{1}{R_1} + \frac{1}{R_2} + \frac{1}{R_3}\right) = R\cdot\frac{1}{R} = 1.$$
+      具體計算三個權重分別為 $\dfrac{10}{20}=\dfrac{1}{2}$、$\dfrac{10}{30}=\dfrac{1}{3}$、$\dfrac{10}{60}=\dfrac{1}{6}$，故最大近似相對誤差為
+      $$\frac{|dR|}{R} \le \left(\frac{1}{2} + \frac{1}{3} + \frac{1}{6}\right)(0.01) = 1 \times 0.01 = 0.01 = 1\%.$$
+      最大近似絕對誤差為
+      $$|\Delta R| \approx |dR| \le 10 \times 0.01 = 0.1\,\Omega.$$
+      <strong>誤差傳遞意義</strong>：由於 $\dfrac{dR}{R}$ 是各分電阻相對誤差 $\dfrac{dR_i}{R_i}$ 以正權重 $\dfrac{R}{R_i}$（總和恆為 $1$）所作的<strong>加權平均</strong>，因此並聯總電阻的近似相對誤差上界永遠不會超過個別分電阻的最大相對誤差。</li>
     </ol>
   </div></details>
 </div>
@@ -884,7 +1288,7 @@ $$\lim_{\Delta x\to 0}\frac{f(a+\Delta x) - f(a) - f'(a)\Delta x}{\Delta x} = 0.
 
     <!-- 節點 1：C^1 (上) -->
     <rect x="130" y="22" width="260" height="44" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
-    <text x="260" y="42" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">f_x, f_y 附近存在且於該點連續</text>
+    <text x="260" y="42" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">f<tspan dy="0.25em" font-size="75%">x</tspan><tspan dy="-0.1875em">, f</tspan><tspan dy="0.25em" font-size="75%">y</tspan><tspan dy="-0.1875em"> 附近存在且於該點連續</tspan></text>
     <text x="260" y="59" text-anchor="middle" font-size="13" fill="#166534">（C¹ 充分條件，定理 8）</text>
 
     <!-- 箭頭 1→2 -->
@@ -910,7 +1314,7 @@ $$\lim_{\Delta x\to 0}\frac{f(a+\Delta x) - f(a) - f'(a)\Delta x}{\Delta x} = 0.
 
     <!-- 節點 4：偏導數存在 (右下) -->
     <rect x="310" y="196" width="176" height="44" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
-    <text x="398" y="216" text-anchor="middle" font-size="14" font-weight="bold" fill="#7f1d1d">f_x, f_y 在 (a,b) 存在</text>
+    <text x="398" y="216" text-anchor="middle" font-size="14" font-weight="bold" fill="#7f1d1d">f<tspan dy="0.25em" font-size="75%">x</tspan><tspan dy="-0.1875em">, f</tspan><tspan dy="0.25em" font-size="75%">y</tspan><tspan dy="-0.1875em"> 在 (a,b) 存在</tspan></text>
     <text x="398" y="233" text-anchor="middle" font-size="13" fill="#991b1b">（僅看坐標軸兩方向）</text>
 
     <!-- 左右互不蘊含標示 -->
@@ -989,7 +1393,7 @@ $$\lim_{\Delta x\to 0}\frac{f(a+\Delta x) - f(a) - f'(a)\Delta x}{\Delta x} = 0.
 
 <!-- ===================== 十 ===================== -->
 <h2>十、課後習題</h2>
-<p>第 1–8 題為綜合計算與概念題，第 9–10 題為進階理論證明題：</p>
+<p>第 1–8、11 題為綜合計算與概念題，第 9–10、12 題為進階理論證明題：</p>
 
 <ol class="practice">
   <li>描繪 $f(x,y) = \sqrt{x^2+y^2} - 1$ 的等高線 $k=-1,0,1,2$，並說明三元函數 $g(x,y,z) = x^2 + 4y^2 + 9z^2$ 在 $k\gt 0$、$k=0$、$k\lt 0$ 時的等位面幾何形狀。</li>
@@ -1008,6 +1412,12 @@ $$\lim_{\Delta x\to 0}\frac{f(a+\Delta x) - f(a) - f'(a)\Delta x}{\Delta x} = 0.
   <li><strong>【進階證明】連續且偏導數存在但不可微之有理函數反例</strong>：設
   $$f(x,y) = \begin{cases} \dfrac{x^3}{x^2 + y^2}, & (x,y)\ne(0,0),\\[4pt] 0, & (x,y)=(0,0).\end{cases}$$
   證明：(a) $f$ 在 $(0,0)$ 連續；(b) $f_x(0,0)=1$ 與 $f_y(0,0)=0$ 皆存在；(c) $f$ 在 $(0,0)$ 處<strong>不可微</strong>。</li>
+  <li>設三元函數 $u(x,y,z) = \dfrac{1}{\sqrt{x^2 + y^2 + z^2}}$（$(x,y,z)\ne(0,0,0)$）。
+  (a) 計算 $u_{xx},\,u_{yy},\,u_{zz}$，並驗證 $u$ 滿足三維<strong>拉普拉斯方程式</strong> $u_{xx} + u_{yy} + u_{zz} = 0$。
+  (b) 固定 $z=2$，視 $w(x,y) = u(x,y,2) = \dfrac{1}{\sqrt{x^2 + y^2 + 4}}$ 為空間曲面，求此曲面在點 $\bigl(1, 2, \frac{1}{3}\bigr)$ 處的切平面方程式與法線參數式。</li>
+  <li><strong>【進階證明】緊緻集的集合運算與高階上界可微性</strong>：
+  (a) 設 $K_1, K_2 \subseteq \mathbb{R}^n$ 皆為緊緻集。利用定理 1（Heine–Borel 定理）與開集、閉集及有界集的定義，證明 $K_1 \cup K_2$ 與 $K_1 \cap K_2$ 皆為緊緻集。
+  (b) 設函數 $f:\mathbb{R}^2\to\mathbb{R}$ 滿足對所有 $(x,y)\in\mathbb{R}^2$ 皆有 $|f(x,y)| \le (x^2 + y^2)^{3/2}$。直接利用定義 8 與定義 9，證明 $f$ 在原點 $(0,0)$ 處可微，並求 $f(0,0)$、$f_x(0,0)$ 與 $f_y(0,0)$。</li>
 </ol>
 
 <details><summary>看課後習題完整解答</summary><div>
@@ -1051,6 +1461,29 @@ $$\lim_{\Delta x\to 0}\frac{f(a+\Delta x) - f(a) - f'(a)\Delta x}{\Delta x} = 0.
     <strong>(c) 不可微</strong>：檢驗定義 9 的餘項比值：
     $$\frac{f(x,y) - f(0,0) - 1\cdot x - 0\cdot y}{\sqrt{x^2+y^2}} = \frac{\dfrac{x^3}{x^2+y^2} - x}{\sqrt{x^2+y^2}} = \frac{-x y^2}{(x^2+y^2)^{3/2}}.$$
     沿直線 $y=x$（$x\gt 0$）逼近原點，此比值恆等於 $\dfrac{-x^3}{(2x^2)^{3/2}} = -\dfrac{1}{2\sqrt{2}} \ne 0$。由定理 4 知餘項極限不為 $0$，故 $f$ 在 $(0,0)$ 處<strong>不可微</strong>。 $\blacksquare$</li>
+    <li><strong>(a)</strong> 記 $r = \sqrt{x^2+y^2+z^2} \gt 0$，則 $u = (x^2+y^2+z^2)^{-1/2}$。對 $x$ 連續兩次偏微：
+    $$u_x = -\frac{x}{(x^2+y^2+z^2)^{3/2}},$$
+    $$u_{xx} = \frac{-(x^2+y^2+z^2)^{3/2} + x\cdot 3x(x^2+y^2+z^2)^{1/2}}{(x^2+y^2+z^2)^3} = \frac{2x^2 - y^2 - z^2}{(x^2+y^2+z^2)^{5/2}}.$$
+    由變數輪換對稱性，以相同步驟對 $y$ 與 $z$ 兩次偏微分別得
+    $$u_{yy} = \frac{2y^2 - x^2 - z^2}{(x^2+y^2+z^2)^{5/2}}, \qquad u_{zz} = \frac{2z^2 - x^2 - y^2}{(x^2+y^2+z^2)^{5/2}}.$$
+    三式相加，分子為 $(2-1-1)(x^2+y^2+z^2) = 0$，故 $u_{xx} + u_{yy} + u_{zz} = 0$。<br>
+    <strong>(b)</strong> 檢驗高度：$w(1,2) = \dfrac{1}{\sqrt{1+4+4}} = \dfrac{1}{3}$。偏導數為
+    $$w_x(x,y) = -\frac{x}{(x^2+y^2+4)^{3/2}}, \qquad w_y(x,y) = -\frac{y}{(x^2+y^2+4)^{3/2}},$$
+    兩者在 $\mathbb{R}^2$ 處處連續故 $w$ 可微。代入 $(1,2)$ 得 $w_x(1,2) = -\dfrac{1}{27}$、$w_y(1,2) = -\dfrac{2}{27}$。切平面方程式為
+    $$z = \frac{1}{3} - \frac{1}{27}(x-1) - \frac{2}{27}(y-2) \implies x + 2y + 27z = 14.$$
+    取法向量 $\mathbf{n} = (1, 2, 27)$，過點 $\bigl(1, 2, \frac{1}{3}\bigr)$ 的法線參數式為
+    $$x = 1 + t, \qquad y = 2 + 2t, \qquad z = \frac{1}{3} + 27t \qquad (t\in\mathbb{R}).$$</li>
+    <li><strong>(a)</strong> 由定理 1（Heine–Borel 定理），$K_1, K_2$ 皆為閉集且有界集，即補集 $U_1 = \mathbb{R}^n\setminus K_1$ 與 $U_2 = \mathbb{R}^n\setminus K_2$ 皆為開集，且存在 $M_1, M_2 \gt 0$ 使 $K_1\subseteq B_{M_1}(\mathbf{0})$、$K_2\subseteq B_{M_2}(\mathbf{0})$。
+    <ul>
+      <li><strong>證明 $K_1\cup K_2$ 緊緻</strong>：由 De Morgan 定律，$\mathbb{R}^n\setminus(K_1\cup K_2) = U_1\cap U_2$；由例題 2C(2) 知兩開集之交集仍為開集，故 $K_1\cup K_2$ 為閉集。又取 $M = \max(M_1, M_2)$，則對任意 $\mathbf{x}\in K_1\cup K_2$ 皆有 $\|\mathbf{x}\| \lt M$，故有界。由定理 1 知 $K_1\cup K_2$ 為緊緻集。</li>
+      <li><strong>證明 $K_1\cap K_2$ 緊緻</strong>：由 De Morgan 定律，$\mathbb{R}^n\setminus(K_1\cap K_2) = U_1\cup U_2$；對任意 $\mathbf{q}\in U_1\cup U_2$，無論 $\mathbf{q}\in U_1$ 或 $\mathbf{q}\in U_2$ 皆存在開球 $B_r(\mathbf{q})$ 落於該集合內，因而落於 $U_1\cup U_2$ 內，故 $U_1\cup U_2$ 為開集，即 $K_1\cap K_2$ 為閉集。又因 $K_1\cap K_2 \subseteq K_1 \subseteq B_{M_1}(\mathbf{0})$，故有界。由定理 1 知 $K_1\cap K_2$ 為緊緻集。</li>
+    </ul>
+    <strong>(b)</strong> 先代入 $(x,y)=(0,0)$ 得 $0 \le |f(0,0)| \le 0$，故 <strong>$f(0,0) = 0$</strong>。接著依定義 8 求偏導數：對任意 $h\ne 0$，
+    $$0 \le \left|\frac{f(h,0) - f(0,0)}{h}\right| = \frac{|f(h,0)|}{|h|} \le \frac{(h^2)^{3/2}}{|h|} = \frac{|h|^3}{|h|} = h^2 \xrightarrow{h\to 0} 0,$$
+    由夾擠定理得 <strong>$f_x(0,0) = 0$</strong>。將角色換為 $(0,k)$（$k\ne 0$），同理有 $\left|\dfrac{f(0,k)-f(0,0)}{k}\right| \le k^2 \to 0$，故 <strong>$f_y(0,0) = 0$</strong>。<br>
+    最後依定義 9 檢驗可微餘項：對任意 $(\Delta x,\Delta y)\ne(0,0)$，
+    $$0 \le \frac{\bigl|f(\Delta x,\Delta y) - f(0,0) - 0\cdot\Delta x - 0\cdot\Delta y\bigr|}{\sqrt{\Delta x^2+\Delta y^2}} \le \frac{(\Delta x^2+\Delta y^2)^{3/2}}{\sqrt{\Delta x^2+\Delta y^2}} = \Delta x^2 + \Delta y^2.$$
+    當 $(\Delta x,\Delta y)\to(0,0)$ 時右端趨近於 $0$，由夾擠定理（定理 3）知餘項比值極限為 $0$，故 $f$ 在 $(0,0)$ 處<strong>可微</strong>。 $\blacksquare$</li>
   </ol>
 </div></details>
 

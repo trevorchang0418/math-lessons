@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大學微積分｜第 15 課 向量場、線積分與保守場基本定理</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">大學微積分</a> › 第 15 課</nav>
+
+<header class="lesson">
+  <div class="tag">大學微積分・第 15 課</div>
+  <h1>向量場、線積分與保守場基本定理</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>理解二維與三維<strong>向量場</strong>（$\mathbf{F}(x,y)$ 與 $\mathbf{F}(x,y,z)$）的幾何圖像與物理意義，能辨識放射場、旋轉渦旋場與重力反平方場，並能求解向量場的<strong>梯度場</strong>表現與<strong>流線（積分曲線）</strong>方程式。</li>
+    <li>建立<strong>第一類線積分（對弧長的線積分 $\int_C f\,ds$）</strong>的嚴格定義，完整證明其<strong>參數化不變性與定向無關性</strong>，並熟練運用於空間幕牆面積、非均勻細絲總質量與質心計算。</li>
+    <li>建立<strong>第二類線積分（對向量場與坐標的線積分 $\int_C \mathbf{F}\cdot d\mathbf{r} = \int_C P\,dx + Q\,dy + R\,dz$）</strong>的物理作功與環量意義，完整證明其<strong>定向反號性</strong>（$\int_{-C} = -\int_C$）與分段平滑曲線可加性，並透過實例體認一般向量場的<strong>路徑相依性</strong>。</li>
+    <li>完整證明<strong>線積分基本定理</strong>（$\int_C \nabla f\cdot d\mathbf{r} = f(\mathbf{r}(b)) - f(\mathbf{r}(a))$）以及開連通區域上<strong>保守場的三大等價條件</strong>（路徑無關 $\iff$ 任意分段平滑閉曲線積分為零 $\iff$ 存在位勢函數 $f$ 使 $\mathbf{F}=\nabla f$）。</li>
+    <li>由混合偏導數對稱性推導保守場的<strong>必要條件</strong>（二維 $Q_x = P_y$、三維 $\nabla\times\mathbf{F}=\mathbf{0}$）；深入剖析去心平面 $\mathbb{R}^2\setminus\{(0,0)\}$ 上<strong>渦旋場</strong>的經典非單連通反例；完整證明<strong>開矩形區域上 $Q_x=P_y$ 的充分性</strong>（運用第 13 課 Leibniz 積分號下微分法則）；並熟練以<strong>逐次偏積分法</strong>與<strong>原點折線／直線積分法</strong>系統求解二維與三維位勢函數。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識與銜接地圖</span>
+  <p>本課正式拉開<strong>向量微積分（Vector Calculus）</strong>的序幕，串聯前面十四課建立的空間曲線、多變數微分與積分工具，並為最後兩課的三大積分定理（Green、Stokes、Gauss）奠定基石：</p>
+  <ul>
+    <li><strong>單變數微積分基本定理與變數代換</strong>（<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課〈黎曼積分嚴格理論與系統積分技巧〉</a>）：證明線積分參數化不變性、線積分基本定理與構造位勢函數的核心一維引擎。</li>
+    <li><strong>空間曲線參數化、切向量與弧長微元 $ds = \|\mathbf{r}'(t)\|\,dt$</strong>（<a href="lesson_9_空間解析幾何、二次曲面與向量值函數.html">本冊第 9 課〈空間解析幾何、二次曲面與向量值函數〉</a>）：所有線積分皆透過平滑參數曲線 $\mathbf{r}(t)$ 轉化為單變數定積分。</li>
+    <li><strong>開集、開球與 Clairaut 混合偏導數對稱定理</strong>（<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課〈多變數函數的拓撲基礎、極限、連續與偏導數〉</a>）：開球保證局部可延伸線段以證明 $f_x=P$；Clairaut 定理直接導出保守場的必要條件 $Q_x=P_y$ 與 $\nabla\times\mathbf{F}=\mathbf{0}$。</li>
+    <li><strong>多變數連鎖律與梯度向量 $\nabla f$</strong>（<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課〈多變數連鎖律、梯度、方向導數與隱函數、反函數定理〉</a>）：單參數路徑連鎖律 $\frac{d}{dt}f(\mathbf{r}(t)) = \nabla f(\mathbf{r}(t))\cdot\mathbf{r}'(t)$ 是線積分基本定理的靈魂所在。</li>
+    <li><strong>Leibniz 積分號下微分法則</strong>（<a href="lesson_13_二重積分、極坐標變換與含參變數積分.html">本冊第 13 課〈二重積分、極坐標變換與含參變數積分〉</a>）：本課證明開矩形區域上 $Q_x=P_y \implies$ 存在位勢函數時，將直接援引第 13 課完整證過的固定上下限 Leibniz 法則！</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 全課故事線：把一維區間彎成空間曲線，再讓微積分基本定理在多維復活</span>
+  <p>在<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課</a>中，定積分 $\int_a^b f(x)\,dx$ 是沿著筆直的 $x$ 軸累積數值；而在<a href="lesson_13_二重積分、極坐標變換與含參變數積分.html">第 13 課</a>與<a href="lesson_14_三重積分、柱球坐標與一般變數變換（Jacobian）.html">第 14 課</a>中，二重與三重積分是把純量函數鋪在二維平面區域或三維立體上累積。現在想像一根彎曲的鐵絲，或一艘在重力場與洋流中航行的探測船：我們要沿著一條<strong>彎曲的一維曲線 $C$</strong> 累積質量或計算變力所作的功。這條看似簡單的推廣，將帶我們走過四道層層遞進的風景：</p>
+  <ol>
+    <li><strong>為空間每一點掛上箭頭（第一節）</strong>：純量場在每一點只給一個數字（溫度、高度），而<strong>向量場 $\mathbf{F}$</strong> 在每一點給出一個向量（風速、重力、電場）。順著這些箭頭滑行所畫出的軌跡，就是<strong>流線</strong>；若整個向量場恰好來自某個純量函數的梯度 $\nabla f$，它就埋下了「保守」的伏筆。</li>
+    <li><strong>兩種截然不同的線積分（第二、三節）</strong>：沿曲線 $C$ 累積純量密度得到<strong>第一類線積分 $\int_C f\,ds$</strong>，它只管曲線的幾何形狀，正走反走結果完全一樣；但若計算力場 $\mathbf{F}$ 沿定向曲線推動質點所作的功，就得到<strong>第二類線積分 $\int_C \mathbf{F}\cdot d\mathbf{r}$</strong>——反方向走時順風變逆風，積分值立刻<strong>反號</strong>！</li>
+    <li><strong>高維微積分基本定理的誕生（第四節）</strong>：一般第二類線積分嚴重依賴路徑形狀；然而一旦 $\mathbf{F}=\nabla f$ 是保守場，沿任何彎曲路徑的積分奇蹟般地只取決於起點與終點的位勢差 $f(B)-f(A)$！更深刻的是，在開連通區域上，「路徑無關」、「閉迴路積分為零」與「存在位勢函數」三者完全等價。</li>
+    <li><strong>判別保守場的陷阱與解藥（第五、六節）</strong>：如何一眼看出 $\mathbf{F}$ 是不是保守場？偏導數檢驗 $Q_x=P_y$（或三維旋度為零）是最快的第一道濾網，但去心平面上的<strong>渦旋場</strong>狠狠提醒我們：<strong>只要區域有一個破洞（非單連通），即使處處滿足 $Q_x=P_y$，繞洞一圈的積分仍然可以是 $2\pi\ne 0$！</strong>最後我們在開矩形區域上嚴格證明充分性，並掌握兩套求位勢函數的系統方法。</li>
+  </ol>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、二維與三維向量場、梯度場與流線</h2>
+
+<h3>1.1 向量場的定義、幾何圖像與經典物理模型</h3>
+<p>在前面的課程中，我們接觸過兩種多變數函數：第 9 課的向量值函數 $\mathbf{r}: I\subset\mathbb{R}\to\mathbb{R}^3$ 是「單一實數輸入、向量輸出」（描述一條軌跡曲線）；第 10 課的多變數純量函數 $f: D\subset\mathbb{R}^n\to\mathbb{R}$ 是「空間位置輸入、單一實數輸出」（描述溫度、氣壓或海拔高度）。現在，將輸入與輸出同時拉升為空間位置與向量，便得到<strong>向量場（Vector Field）</strong>：在區域 $D$ 的每一個點上，都綁定一個帶有大小與方向的向量。</p>
+
+<div class="box def">
+  <span class="label">📘 定義 1（二維與三維向量場）</span>
+  <ol>
+    <li><strong>二維向量場</strong>：設 $D\subset\mathbb{R}^2$ 為平面區域，一個定義在 $D$ 上的二維向量場是一個映射 $\mathbf{F}: D\to\mathbb{R}^2$，將每一點 $(x,y)\in D$ 對應到一個二維向量
+    $$\mathbf{F}(x,y) = P(x,y)\,\mathbf{i} + Q(x,y)\,\mathbf{j} = \bigl(P(x,y),\, Q(x,y)\bigr),$$
+    其中 $P, Q: D\to\mathbb{R}$ 稱為 $\mathbf{F}$ 的<strong>分量函數（component functions）</strong>。</li>
+    <li><strong>三維向量場</strong>：設 $E\subset\mathbb{R}^3$ 為空間區域，一個定義在 $E$ 上的三維向量場是一個映射 $\mathbf{F}: E\to\mathbb{R}^3$，將每一點 $(x,y,z)\in E$ 對應到一個三維向量
+    $$\mathbf{F}(x,y,z) = P(x,y,z)\,\mathbf{i} + Q(x,y,z)\,\mathbf{j} + R(x,y,z)\,\mathbf{k} = \bigl(P(x,y,z),\, Q(x,y,z),\, R(x,y,z)\bigr).$$</li>
+    <li><strong>連續性與 $C^k$ 光滑性</strong>：若所有分量函數 $P, Q$（及三維時的 $R$）在定義域上皆連續（或皆為 $C^k$ 函數），則稱向量場 $\mathbf{F}$ 為<strong>連續向量場</strong>（或 <strong>$C^k$ 向量場</strong>）。</li>
+  </ol>
+</div>
+
+<p>在物理與工程中，向量場無所不在，最經典的三類基本模型如下：</p>
+<ul>
+  <li><strong>流體速度場（Velocity Field）</strong>：穩定流動的河川或大氣中，點 $(x,y,z)$ 處的水流或風速向量 $\mathbf{v}(x,y,z)$ 構成三維向量場。</li>
+  <li><strong>放射場與旋轉場</strong>：二維放射場 $\mathbf{F}(x,y)=(x,y)$ 在每一點都指向背離原點的方向，且距離原點越遠箭頭越長；而旋轉場 $\mathbf{F}(x,y)=(-y,x)$ 在每一點都與位置向量 $\mathbf{r}=(x,y)$ 內積為零（$(-y,x)\cdot(x,y)=0$），代表繞原點逆時針的剛體旋轉速度場。</li>
+  <li><strong>反平方中心力場（Inverse-Square Central Force Field）</strong>：質量為 $M$ 的恆星固定於原點，對位於 $\mathbf{r}=(x,y,z)\ne\mathbf{0}$ 處質量為 $m$ 的行星施加萬有引力
+  $$\mathbf{F}(\mathbf{r}) = -\frac{GMm}{\|\mathbf{r}\|^2}\cdot\frac{\mathbf{r}}{\|\mathbf{r}\|} = -\frac{GMm}{\|\mathbf{r}\|^3}\,\mathbf{r} = \left(-\frac{GMm\,x}{(x^2+y^2+z^2)^{3/2}},\; -\frac{GMm\,y}{(x^2+y^2+z^2)^{3/2}},\; -\frac{GMm\,z}{(x^2+y^2+z^2)^{3/2}}\right),$$
+  其大小與距離平方成反比、方向恆指向原點。靜電學中的庫侖力亦具有完全相同的數學形式（將 $-GMm$ 替換為靜電常數乘以兩電荷乘積即可）。</li>
+</ul>
+
+<h3>1.2 梯度場與保守向量場</h3>
+<p>在<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課〈多變數連鎖律、梯度、方向導數與隱函數、反函數定理〉</a>中，我們為任意可微純量函數 $f$ 定義了<strong>梯度（Gradient）</strong> $\nabla f$：它是一個向量，指向函數值上升最快的方向，且處處正交於 $f$ 的等高線（二維）或等位面（三維）。把定義域內每一點的梯度向量蒐集起來，就自然誕生了一類極其特殊的向量場。</p>
+
+<div class="box def">
+  <span class="label">📘 定義 2（梯度場、保守向量場與位勢函數）</span>
+  <p>設 $D\subset\mathbb{R}^2$（或 $\mathbb{R}^3$）為區域，$\mathbf{F}$ 為定義在 $D$ 上的向量場。若存在一個定義在 $D$ 上的可微純量函數 $f: D\to\mathbb{R}$，使得對一切點皆有</p>
+  $$\mathbf{F}(x,y) = \nabla f(x,y) = \bigl(f_x(x,y),\, f_y(x,y)\bigr) \qquad \text{（三維：}\mathbf{F}(x,y,z) = \nabla f(x,y,z) = (f_x, f_y, f_z)\text{）},$$
+  <p>則稱 $\mathbf{F}$ 為 $D$ 上的<strong>梯度場（gradient field）</strong>，亦稱為<strong>保守向量場（conservative vector field）</strong>；而純量函數 $f$ 稱為 $\mathbf{F}$ 的一個<strong>位勢函數（potential function）</strong>。</p>
+</div>
+
+<p>注意位勢函數並不是唯一的：若 $f$ 是 $\mathbf{F}$ 的位勢函數，則對任意常數 $C\in\mathbb{R}$，$f + C$ 亦滿足 $\nabla(f+C)=\nabla f=\mathbf{F}$。反過來，若 $D$ 為開連通區域且 $\nabla f_1 = \nabla f_2$，則 $\nabla(f_1 - f_2)=\mathbf{0}$，學到後面的線積分基本定理就能看出 $f_1 - f_2$ 在 $D$ 上必為常數（用 $D$ 內的折線 $C$ 連接任意兩點 $A,B$，則 $(f_1-f_2)(B)-(f_1-f_2)(A)=\int_C \mathbf{0}\cdot d\mathbf{r}=0$）。還要特別留意數學與物理的正負號慣例差異：數學中習慣寫 $\mathbf{F} = +\nabla f$，而物理力學常將位能 $V$ 定義為滿足 $\mathbf{F} = -\nabla V$（力指向位能降低的方向），兩者僅差一個負號（$V = -f$）。</p>
+
+<figure>
+<svg viewBox="0 0 580 232" width="580" height="232" style="max-width:580px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三類典型二維向量場對比：放射場、旋轉渦旋場與梯度場">
+  <defs>
+    <marker id="s1-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/></marker>
+    <marker id="s1-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/></marker>
+    <marker id="s1-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/></marker>
+    <marker id="s1-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/></marker>
+  </defs>
+  <line x1="193" y1="20" x2="193" y2="218" stroke="#e4e1d8" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <line x1="387" y1="20" x2="387" y2="218" stroke="#e4e1d8" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="96" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">放射場 F = (x, y)</text>
+  <line x1="20" y1="122" x2="174" y2="122" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s1-ax)"/>
+  <line x1="96" y1="194" x2="96" y2="46" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s1-ax)"/>
+  <text x="177" y="126" font-size="11" fill="#64748b" font-style="italic">x</text>
+  <text x="101" y="50" font-size="11" fill="#64748b" font-style="italic">y</text>
+  <line x1="44.0" y1="174.0" x2="28.7" y2="189.3" stroke="#1e3a8a" stroke-width="1.35" marker-end="url(#s1-b)"/>
+  <line x1="44.0" y1="148.0" x2="27.2" y2="156.4" stroke="#1e3a8a" stroke-width="1.35" marker-end="url(#s1-b)"/>
+  <line x1="44.0" y1="122.0" x2="26.4" y2="122.0" stroke="#1e3a8a" stroke-width="1.35" marker-end="url(#s1-b)"/>
+  <line x1="44.0" y1="96.0" x2="27.2" y2="87.6" stroke="#1e3a8a" stroke-width="1.35" marker-end="url(#s1-b)"/>
+  <line x1="44.0" y1="70.0" x2="28.7" y2="54.7" stroke="#1e3a8a" stroke-width="1.35" marker-end="url(#s1-b)"/>
+  <line x1="70.0" y1="174.0" x2="61.6" y2="190.8" stroke="#1e3a8a" stroke-width="1.35" marker-end="url(#s1-b)"/>
+  <line x1="70.0" y1="148.0" x2="59.5" y2="158.5" stroke="#1e3a8a" stroke-width="1.35" marker-end="url(#s1-b)"/>
+  <line x1="70.0" y1="122.0" x2="57.2" y2="122.0" stroke="#1e3a8a" stroke-width="1.35" marker-end="url(#s1-b)"/>
+  <line x1="70.0" y1="96.0" x2="59.5" y2="85.5" stroke="#1e3a8a" stroke-width="1.35" marker-end="url(#s1-b)"/>
+  <line x1="70.0" y1="70.0" x2="61.6" y2="53.2" stroke="#1e3a8a" stroke-width="1.35" marker-end="url(#s1-b)"/>
+  <line x1="96.0" y1="174.0" x2="96.0" y2="191.6" stroke="#1e3a8a" stroke-width="1.35" marker-end="url(#s1-b)"/>
+  <line x1="96.0" y1="148.0" x2="96.0" y2="160.8" stroke="#1e3a8a" stroke-width="1.35" marker-end="url(#s1-b)"/>
+  <line x1="96.0" y1="96.0" x2="96.0" y2="83.2" stroke="#1e3a8a" stroke-width="1.35" marker-end="url(#s1-b)"/>
+  <line x1="96.0" y1="70.0" x2="96.0" y2="52.4" stroke="#1e3a8a" stroke-width="1.35" marker-end="url(#s1-b)"/>
+  <line x1="122.0" y1="174.0" x2="130.4" y2="190.8" stroke="#1e3a8a" stroke-width="1.35" marker-end="url(#s1-b)"/>
+  <line x1="122.0" y1="148.0" x2="132.5" y2="158.5" stroke="#1e3a8a" stroke-width="1.35" marker-end="url(#s1-b)"/>
+  <line x1="122.0" y1="122.0" x2="134.8" y2="122.0" stroke="#1e3a8a" stroke-width="1.35" marker-end="url(#s1-b)"/>
+  <line x1="122.0" y1="96.0" x2="132.5" y2="85.5" stroke="#1e3a8a" stroke-width="1.35" marker-end="url(#s1-b)"/>
+  <line x1="122.0" y1="70.0" x2="130.4" y2="53.2" stroke="#1e3a8a" stroke-width="1.35" marker-end="url(#s1-b)"/>
+  <line x1="148.0" y1="174.0" x2="163.3" y2="189.3" stroke="#1e3a8a" stroke-width="1.35" marker-end="url(#s1-b)"/>
+  <line x1="148.0" y1="148.0" x2="164.8" y2="156.4" stroke="#1e3a8a" stroke-width="1.35" marker-end="url(#s1-b)"/>
+  <line x1="148.0" y1="122.0" x2="165.6" y2="122.0" stroke="#1e3a8a" stroke-width="1.35" marker-end="url(#s1-b)"/>
+  <line x1="148.0" y1="96.0" x2="164.8" y2="87.6" stroke="#1e3a8a" stroke-width="1.35" marker-end="url(#s1-b)"/>
+  <line x1="148.0" y1="70.0" x2="163.3" y2="54.7" stroke="#1e3a8a" stroke-width="1.35" marker-end="url(#s1-b)"/>
+  <circle cx="96" cy="122" r="2.6" fill="#475569"/>
+  <text x="96" y="220" text-anchor="middle" font-size="11.2" fill="#475569">處處背離原點向外發散</text>
+  <text x="290" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">旋轉場 F = (−y, x)</text>
+  <line x1="214" y1="122" x2="368" y2="122" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s1-ax)"/>
+  <line x1="290" y1="194" x2="290" y2="46" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s1-ax)"/>
+  <text x="371" y="126" font-size="11" fill="#64748b" font-style="italic">x</text>
+  <text x="295" y="50" font-size="11" fill="#64748b" font-style="italic">y</text>
+  <line x1="238.0" y1="174.0" x2="253.3" y2="189.3" stroke="#0f766e" stroke-width="1.35" marker-end="url(#s1-t)"/>
+  <line x1="238.0" y1="148.0" x2="246.4" y2="164.8" stroke="#0f766e" stroke-width="1.35" marker-end="url(#s1-t)"/>
+  <line x1="238.0" y1="122.0" x2="238.0" y2="139.6" stroke="#0f766e" stroke-width="1.35" marker-end="url(#s1-t)"/>
+  <line x1="238.0" y1="96.0" x2="229.6" y2="112.8" stroke="#0f766e" stroke-width="1.35" marker-end="url(#s1-t)"/>
+  <line x1="238.0" y1="70.0" x2="222.7" y2="85.3" stroke="#0f766e" stroke-width="1.35" marker-end="url(#s1-t)"/>
+  <line x1="264.0" y1="174.0" x2="280.8" y2="182.4" stroke="#0f766e" stroke-width="1.35" marker-end="url(#s1-t)"/>
+  <line x1="264.0" y1="148.0" x2="274.5" y2="158.5" stroke="#0f766e" stroke-width="1.35" marker-end="url(#s1-t)"/>
+  <line x1="264.0" y1="122.0" x2="264.0" y2="134.8" stroke="#0f766e" stroke-width="1.35" marker-end="url(#s1-t)"/>
+  <line x1="264.0" y1="96.0" x2="253.5" y2="106.5" stroke="#0f766e" stroke-width="1.35" marker-end="url(#s1-t)"/>
+  <line x1="264.0" y1="70.0" x2="247.2" y2="78.4" stroke="#0f766e" stroke-width="1.35" marker-end="url(#s1-t)"/>
+  <line x1="290.0" y1="174.0" x2="307.6" y2="174.0" stroke="#0f766e" stroke-width="1.35" marker-end="url(#s1-t)"/>
+  <line x1="290.0" y1="148.0" x2="302.8" y2="148.0" stroke="#0f766e" stroke-width="1.35" marker-end="url(#s1-t)"/>
+  <line x1="290.0" y1="96.0" x2="277.2" y2="96.0" stroke="#0f766e" stroke-width="1.35" marker-end="url(#s1-t)"/>
+  <line x1="290.0" y1="70.0" x2="272.4" y2="70.0" stroke="#0f766e" stroke-width="1.35" marker-end="url(#s1-t)"/>
+  <line x1="316.0" y1="174.0" x2="332.8" y2="165.6" stroke="#0f766e" stroke-width="1.35" marker-end="url(#s1-t)"/>
+  <line x1="316.0" y1="148.0" x2="326.5" y2="137.5" stroke="#0f766e" stroke-width="1.35" marker-end="url(#s1-t)"/>
+  <line x1="316.0" y1="122.0" x2="316.0" y2="109.2" stroke="#0f766e" stroke-width="1.35" marker-end="url(#s1-t)"/>
+  <line x1="316.0" y1="96.0" x2="305.5" y2="85.5" stroke="#0f766e" stroke-width="1.35" marker-end="url(#s1-t)"/>
+  <line x1="316.0" y1="70.0" x2="299.2" y2="61.6" stroke="#0f766e" stroke-width="1.35" marker-end="url(#s1-t)"/>
+  <line x1="342.0" y1="174.0" x2="357.3" y2="158.7" stroke="#0f766e" stroke-width="1.35" marker-end="url(#s1-t)"/>
+  <line x1="342.0" y1="148.0" x2="350.4" y2="131.2" stroke="#0f766e" stroke-width="1.35" marker-end="url(#s1-t)"/>
+  <line x1="342.0" y1="122.0" x2="342.0" y2="104.4" stroke="#0f766e" stroke-width="1.35" marker-end="url(#s1-t)"/>
+  <line x1="342.0" y1="96.0" x2="333.6" y2="79.2" stroke="#0f766e" stroke-width="1.35" marker-end="url(#s1-t)"/>
+  <line x1="342.0" y1="70.0" x2="326.7" y2="54.7" stroke="#0f766e" stroke-width="1.35" marker-end="url(#s1-t)"/>
+  <circle cx="290" cy="122" r="2.6" fill="#475569"/>
+  <text x="290" y="220" text-anchor="middle" font-size="11.2" fill="#475569">處處與位置向量正交旋轉</text>
+  <text x="484" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">梯度場 ∇(x²−y²) = (2x, −2y)</text>
+  <line x1="408" y1="122" x2="562" y2="122" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s1-ax)"/>
+  <line x1="484" y1="194" x2="484" y2="46" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s1-ax)"/>
+  <text x="565" y="126" font-size="11" fill="#64748b" font-style="italic">x</text>
+  <text x="489" y="50" font-size="11" fill="#64748b" font-style="italic">y</text>
+  <line x1="419" y1="187" x2="549" y2="57" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="419" y1="57" x2="549" y2="187" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+  <polyline points="421.2,179.2 423.8,176.3 426.3,173.5 428.9,170.6 431.4,167.8 433.8,164.9 436.3,162.0 438.6,159.2 440.9,156.3 443.2,153.5 445.3,150.6 447.4,147.7 449.4,144.9 451.2,142.0 452.8,139.2 454.3,136.3 455.6,133.4 456.6,130.6 457.4,127.7 457.8,124.9 458.0,122.0 457.8,119.1 457.4,116.3 456.6,113.4 455.6,110.6 454.3,107.7 452.8,104.8 451.2,102.0 449.4,99.1 447.4,96.3 445.3,93.4 443.2,90.5 440.9,87.7 438.6,84.8 436.3,82.0 433.8,79.1 431.4,76.2 428.9,73.4 426.3,70.5 423.8,67.7 421.2,64.8" fill="none" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <polyline points="546.8,179.2 544.2,176.3 541.7,173.5 539.1,170.6 536.6,167.8 534.2,164.9 531.7,162.0 529.4,159.2 527.1,156.3 524.8,153.5 522.7,150.6 520.6,147.7 518.6,144.9 516.8,142.0 515.2,139.2 513.7,136.3 512.4,133.4 511.4,130.6 510.6,127.7 510.2,124.9 510.0,122.0 510.2,119.1 510.6,116.3 511.4,113.4 512.4,110.6 513.7,107.7 515.2,104.8 516.8,102.0 518.6,99.1 520.6,96.3 522.7,93.4 524.8,90.5 527.1,87.7 529.4,84.8 531.7,82.0 534.2,79.1 536.6,76.2 539.1,73.4 541.7,70.5 544.2,67.7 546.8,64.8" fill="none" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <polyline points="426.8,184.8 429.7,182.2 432.5,179.7 435.4,177.1 438.2,174.6 441.1,172.2 444.0,169.7 446.8,167.4 449.7,165.1 452.5,162.8 455.4,160.7 458.3,158.6 461.1,156.6 464.0,154.8 466.8,153.2 469.7,151.7 472.6,150.4 475.4,149.4 478.3,148.6 481.1,148.2 484.0,148.0 486.9,148.2 489.7,148.6 492.6,149.4 495.4,150.4 498.3,151.7 501.2,153.2 504.0,154.8 506.9,156.6 509.7,158.6 512.6,160.7 515.5,162.8 518.3,165.1 521.2,167.4 524.0,169.7 526.9,172.2 529.8,174.6 532.6,177.1 535.5,179.7 538.3,182.2 541.2,184.8" fill="none" stroke="#fca5a5" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <polyline points="426.8,59.2 429.7,61.8 432.5,64.3 435.4,66.9 438.2,69.4 441.1,71.8 444.0,74.3 446.8,76.6 449.7,78.9 452.5,81.2 455.4,83.3 458.3,85.4 461.1,87.4 464.0,89.2 466.8,90.8 469.7,92.3 472.6,93.6 475.4,94.6 478.3,95.4 481.1,95.8 484.0,96.0 486.9,95.8 489.7,95.4 492.6,94.6 495.4,93.6 498.3,92.3 501.2,90.8 504.0,89.2 506.9,87.4 509.7,85.4 512.6,83.3 515.5,81.2 518.3,78.9 521.2,76.6 524.0,74.3 526.9,71.8 529.8,69.4 532.6,66.9 535.5,64.3 538.3,61.8 541.2,59.2" fill="none" stroke="#fca5a5" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <polyline points="419.7,173.5 421.9,170.6 424.2,167.8 426.3,164.9 428.4,162.0 430.4,159.2 432.4,156.3 434.2,153.5 436.0,150.6 437.6,147.7 439.2,144.9 440.5,142.0 441.8,139.2 442.9,136.3 443.8,133.4 444.5,130.6 445.0,127.7 445.3,124.9 445.4,122.0 445.3,119.1 445.0,116.3 444.5,113.4 443.8,110.6 442.9,107.7 441.8,104.8 440.5,102.0 439.2,99.1 437.6,96.3 436.0,93.4 434.2,90.5 432.4,87.7 430.4,84.8 428.4,82.0 426.3,79.1 424.2,76.2 421.9,73.4 419.7,70.5" fill="none" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <polyline points="548.3,173.5 546.1,170.6 543.8,167.8 541.7,164.9 539.6,162.0 537.6,159.2 535.6,156.3 533.8,153.5 532.0,150.6 530.4,147.7 528.8,144.9 527.5,142.0 526.2,139.2 525.1,136.3 524.2,133.4 523.5,130.6 523.0,127.7 522.7,124.9 522.6,122.0 522.7,119.1 523.0,116.3 523.5,113.4 524.2,110.6 525.1,107.7 526.2,104.8 527.5,102.0 528.8,99.1 530.4,96.3 532.0,93.4 533.8,90.5 535.6,87.7 537.6,84.8 539.6,82.0 541.7,79.1 543.8,76.2 546.1,73.4 548.3,70.5" fill="none" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <polyline points="435.4,184.1 438.2,181.8 441.1,179.7 444.0,177.6 446.8,175.6 449.7,173.6 452.5,171.8 455.4,170.0 458.3,168.4 461.1,166.8 464.0,165.5 466.8,164.2 469.7,163.1 472.6,162.2 475.4,161.5 478.3,161.0 481.1,160.7 484.0,160.6 486.9,160.7 489.7,161.0 492.6,161.5 495.4,162.2 498.3,163.1 501.2,164.2 504.0,165.5 506.9,166.8 509.7,168.4 512.6,170.0 515.5,171.8 518.3,173.6 521.2,175.6 524.0,177.6 526.9,179.7 529.8,181.8 532.6,184.1" fill="none" stroke="#fca5a5" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <polyline points="435.4,59.9 438.2,62.2 441.1,64.3 444.0,66.4 446.8,68.4 449.7,70.4 452.5,72.2 455.4,74.0 458.3,75.6 461.1,77.2 464.0,78.5 466.8,79.8 469.7,80.9 472.6,81.8 475.4,82.5 478.3,83.0 481.1,83.3 484.0,83.4 486.9,83.3 489.7,83.0 492.6,82.5 495.4,81.8 498.3,80.9 501.2,79.8 504.0,78.5 506.9,77.2 509.7,75.6 512.6,74.0 515.5,72.2 518.3,70.4 521.2,68.4 524.0,66.4 526.9,64.3 529.8,62.2 532.6,59.9" fill="none" stroke="#fca5a5" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <line x1="432.0" y1="174.0" x2="416.8" y2="158.8" stroke="#b45309" stroke-width="1.35" marker-end="url(#s1-r)"/>
+  <line x1="432.0" y1="148.0" x2="414.1" y2="139.0" stroke="#b45309" stroke-width="1.35" marker-end="url(#s1-r)"/>
+  <line x1="432.0" y1="122.0" x2="413.3" y2="122.0" stroke="#b45309" stroke-width="1.35" marker-end="url(#s1-r)"/>
+  <line x1="432.0" y1="96.0" x2="414.1" y2="105.0" stroke="#b45309" stroke-width="1.35" marker-end="url(#s1-r)"/>
+  <line x1="432.0" y1="70.0" x2="416.8" y2="85.2" stroke="#b45309" stroke-width="1.35" marker-end="url(#s1-r)"/>
+  <line x1="458.0" y1="174.0" x2="449.0" y2="156.1" stroke="#b45309" stroke-width="1.35" marker-end="url(#s1-r)"/>
+  <line x1="458.0" y1="148.0" x2="447.1" y2="137.1" stroke="#b45309" stroke-width="1.35" marker-end="url(#s1-r)"/>
+  <line x1="458.0" y1="122.0" x2="444.9" y2="122.0" stroke="#b45309" stroke-width="1.35" marker-end="url(#s1-r)"/>
+  <line x1="458.0" y1="96.0" x2="447.1" y2="106.9" stroke="#b45309" stroke-width="1.35" marker-end="url(#s1-r)"/>
+  <line x1="458.0" y1="70.0" x2="449.0" y2="87.9" stroke="#b45309" stroke-width="1.35" marker-end="url(#s1-r)"/>
+  <line x1="484.0" y1="174.0" x2="484.0" y2="155.3" stroke="#b45309" stroke-width="1.35" marker-end="url(#s1-r)"/>
+  <line x1="484.0" y1="148.0" x2="484.0" y2="134.9" stroke="#b45309" stroke-width="1.35" marker-end="url(#s1-r)"/>
+  <line x1="484.0" y1="96.0" x2="484.0" y2="109.1" stroke="#b45309" stroke-width="1.35" marker-end="url(#s1-r)"/>
+  <line x1="484.0" y1="70.0" x2="484.0" y2="88.7" stroke="#b45309" stroke-width="1.35" marker-end="url(#s1-r)"/>
+  <line x1="510.0" y1="174.0" x2="519.0" y2="156.1" stroke="#b45309" stroke-width="1.35" marker-end="url(#s1-r)"/>
+  <line x1="510.0" y1="148.0" x2="520.9" y2="137.1" stroke="#b45309" stroke-width="1.35" marker-end="url(#s1-r)"/>
+  <line x1="510.0" y1="122.0" x2="523.1" y2="122.0" stroke="#b45309" stroke-width="1.35" marker-end="url(#s1-r)"/>
+  <line x1="510.0" y1="96.0" x2="520.9" y2="106.9" stroke="#b45309" stroke-width="1.35" marker-end="url(#s1-r)"/>
+  <line x1="510.0" y1="70.0" x2="519.0" y2="87.9" stroke="#b45309" stroke-width="1.35" marker-end="url(#s1-r)"/>
+  <line x1="536.0" y1="174.0" x2="551.2" y2="158.8" stroke="#b45309" stroke-width="1.35" marker-end="url(#s1-r)"/>
+  <line x1="536.0" y1="148.0" x2="553.9" y2="139.0" stroke="#b45309" stroke-width="1.35" marker-end="url(#s1-r)"/>
+  <line x1="536.0" y1="122.0" x2="554.7" y2="122.0" stroke="#b45309" stroke-width="1.35" marker-end="url(#s1-r)"/>
+  <line x1="536.0" y1="96.0" x2="553.9" y2="105.0" stroke="#b45309" stroke-width="1.35" marker-end="url(#s1-r)"/>
+  <line x1="536.0" y1="70.0" x2="551.2" y2="85.2" stroke="#b45309" stroke-width="1.35" marker-end="url(#s1-r)"/>
+  <circle cx="484" cy="122" r="2.6" fill="#475569"/>
+  <text x="484" y="220" text-anchor="middle" font-size="11.2" fill="#475569">處處正交於雙曲線等高線</text>
+</svg>
+  <figcaption>圖 1：三類典型二維向量場的精確網格對比。左圖為放射場 $\mathbf{F}=(x,y)$，箭頭自原點向外發散；中圖為旋轉場 $\mathbf{F}=(-y,x)$，處處與半徑正交形成逆時針渦流；右圖為梯度場 $\nabla(x^2-y^2)=(2x,-2y)$，所有箭頭皆嚴格正交於雙曲線等高線 $x^2-y^2=c$ 並指向函數值增加方向。</figcaption>
+</figure>
+
+<h3>1.3 流線（積分曲線）與微分方程式</h3>
+<p>若把二維向量場 $\mathbf{F}(x,y)=(P(x,y),Q(x,y))$ 想像成平穩河面的水流速度場，在河面某點放下一片輕盈的落葉，落葉在每一瞬間的移動方向都會與當地的水流向量完全一致。落葉隨波逐流畫出的軌跡，就是向量場的<strong>流線（flow line）</strong>，在數學上亦稱為<strong>積分曲線（integral curve）</strong>。</p>
+
+<div class="box def">
+  <span class="label">📘 定義 3（向量場的流線／積分曲線）</span>
+  <p>設 $\mathbf{F}$ 為區域 $D$ 上的向量場。一條可微參數曲線 $\mathbf{r}: I\to D$ 若對所有 $t\in I$ 皆滿足切向量等於該點的場向量：</p>
+  $$\mathbf{r}'(t) = \mathbf{F}\bigl(\mathbf{r}(t)\bigr),$$
+  <p>則稱 $\mathbf{r}(t)$ 為向量場 $\mathbf{F}$ 的一條<strong>流線（flow line）</strong>或<strong>積分曲線（integral curve）</strong>。</p>
+  <p>在二維直角坐標下，寫 $\mathbf{r}(t)=(x(t),y(t))$ 與 $\mathbf{F}=(P,Q)$，上述向量方程等價於一階自治微分方程組
+  $$\frac{dx}{dt} = P(x,y), \qquad \frac{dy}{dt} = Q(x,y);$$
+  消去參數 $t$ 後（在 $P(x,y)\ne 0$ 處），流線的幾何軌跡滿足一階常微分方程式 $\dfrac{dy}{dx} = \dfrac{Q(x,y)}{P(x,y)}$。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 1（分析典型二維與三維向量場的幾何特徵）</span>
+  <p>考慮以下三個向量場：
+  $$\mathbf{F}_1(x,y) = (x,y), \qquad \mathbf{F}_2(x,y) = (-y, x), \qquad \mathbf{F}_3(x,y,z) = (x, y, -2z).$$
+  </p>
+  <ol>
+    <li>分別計算 $\mathbf{F}_1(1,1)$、$\mathbf{F}_2(0,2)$ 與 $\mathbf{F}_3(1,-1,2)$ 的向量值與歐氏長度。</li>
+    <li>證明在平面上任意一點 $(x,y)$ 處，向量 $\mathbf{F}_1(x,y)$ 與 $\mathbf{F}_2(x,y)$ 皆互相正交且長度相等。</li>
+    <li>從分量符號分析 $\mathbf{F}_3(x,y,z)$ 在空間中各點流動的幾何傾向。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 直接將坐標代入各分量函數：</p>
+    <ul>
+      <li>$\mathbf{F}_1(1,1) = (1,1)$，長度 $\|\mathbf{F}_1(1,1)\| = \sqrt{1^2+1^2} = \sqrt{2}$；</li>
+      <li>$\mathbf{F}_2(0,2) = (-2,0)$，長度 $\|\mathbf{F}_2(0,2)\| = \sqrt{(-2)^2+0^2} = 2$；</li>
+      <li>$\mathbf{F}_3(1,-1,2) = (1,-1,-4)$，長度 $\|\mathbf{F}_3(1,-1,2)\| = \sqrt{1^2+(-1)^2+(-4)^2} = \sqrt{18} = 3\sqrt{2}$。</li>
+    </ul>
+    <p><strong>(2)</strong> 計算兩向量的內積與長度：</p>
+    $$\mathbf{F}_1(x,y)\cdot\mathbf{F}_2(x,y) = x(-y) + y(x) = -xy + xy = 0,$$
+    $$\|\mathbf{F}_1(x,y)\| = \sqrt{x^2+y^2}, \qquad \|\mathbf{F}_2(x,y)\| = \sqrt{(-y)^2 + x^2} = \sqrt{x^2+y^2}.$$
+    <p>因此對平面上任意一點 $(x,y)$，$\mathbf{F}_1$ 與 $\mathbf{F}_2$ 處處互相垂直（其中 $\mathbf{F}_2$ 是將 $\mathbf{F}_1$ 逆時針旋轉 $90^\circ$ 所得），且長度均等於該點到原點的距離 $r=\sqrt{x^2+y^2}$。</p>
+    <p><strong>(3)</strong> 觀察 $\mathbf{F}_3(x,y,z)=(x,y,-2z)$：水平分量 $(x,y)$ 指向背離 $z$ 軸的徑向外側，而垂直分量 $-2z$ 在 $z\gt 0$ 時向下（指向 $xy$ 平面）、在 $z\lt 0$ 時向上（同樣指向 $xy$ 平面）。因此這是一個在鉛直方向朝 $xy$ 平面擠壓、同時在水平方向向外擴散的「駐點流（stagnation flow）」三維向量場。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 2（計算梯度場與驗證萬有引力場之位勢函數）</span>
+  <ol>
+    <li>求純量函數 $f(x,y) = \ln(x^2+y^2)$ 在去心平面 $D=\mathbb{R}^2\setminus\{(0,0)\}$ 上的梯度場 $\nabla f(x,y)$，並說明其幾何方向。</li>
+    <li>在去心三維空間 $\mathbb{R}^3\setminus\{\mathbf{0}\}$ 上，設 $r = \|\mathbf{r}\| = \sqrt{x^2+y^2+z^2}$。驗證萬有引力場 $\mathbf{F}(\mathbf{r}) = -\dfrac{GMm}{r^3}\,\mathbf{r}$ 是保守向量場，並確認其位勢函數為 $U(x,y,z) = \dfrac{GMm}{\sqrt{x^2+y^2+z^2}}$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 在 $(x,y)\ne (0,0)$ 處對 $f(x,y)=\ln(x^2+y^2)$ 分別求偏導數：</p>
+    $$f_x(x,y) = \frac{2x}{x^2+y^2}, \qquad f_y(x,y) = \frac{2y}{x^2+y^2}.$$
+    <p>因此梯度場為</p>
+    $$\nabla f(x,y) = \left(\frac{2x}{x^2+y^2},\; \frac{2y}{x^2+y^2}\right) = \frac{2}{x^2+y^2}(x,y).$$
+    <p>幾何上，$\nabla f$ 處處背離原點向外輻射（正交於同心圓等高線 $x^2+y^2=c$），且其大小 $\|\nabla f\| = \dfrac{2}{\sqrt{x^2+y^2}} = \dfrac{2}{r}$ 與到原點的距離成反比。</p>
+    <p><strong>(2)</strong> 對 $U(x,y,z) = GMm\,(x^2+y^2+z^2)^{-1/2}$ 求關於 $x$ 的偏導數：</p>
+    $$\frac{\partial U}{\partial x} = GMm\cdot\left(-\frac{1}{2}\right)(x^2+y^2+z^2)^{-3/2}\cdot(2x) = -\frac{GMm\,x}{(x^2+y^2+z^2)^{3/2}} = -\frac{GMm\,x}{r^3}.$$
+    <p>將變數 $x$ 對稱地替換為 $y$ 與 $z$，同樣求得：</p>
+    $$\frac{\partial U}{\partial y} = -\frac{GMm\,y}{r^3}, \qquad \frac{\partial U}{\partial z} = -\frac{GMm\,z}{r^3}.$$
+    <p>合寫成向量形式即得 $\nabla U(x,y,z) = -\dfrac{GMm}{r^3}(x,y,z) = -\dfrac{GMm}{r^3}\,\mathbf{r} = \mathbf{F}(\mathbf{r})$，證明萬有引力場在 $\mathbb{R}^3\setminus\{\mathbf{0}\}$ 上確實為保守向量場！（註：物理上的重力位能定義為 $V=-U=-\frac{GMm}{r}$，滿足 $\mathbf{F}=-\nabla V$。）</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 3（求解二維向量場之流線方程式）</span>
+  <p>分別求出下列二維向量場通過指定點（設 $t=0$ 時位於該點）的流線參數方程式與直角坐標軌跡方程式：</p>
+  <ol>
+    <li>$\mathbf{F}(x,y) = (y, -x)$，過點 $(3,0)$；</li>
+    <li>$\mathbf{F}(x,y) = (x, 2y)$，過點 $(1,3)$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 流線 $\mathbf{r}(t)=(x(t),y(t))$ 滿足聯立微分方程式：</p>
+    $$\frac{dx}{dt} = y, \qquad \frac{dy}{dt} = -x, \qquad \text{初始條件 } x(0)=3,\ y(0)=0.$$
+    <p>先看幾何軌跡：利用 $\dfrac{d}{dt}(x^2+y^2) = 2x\dfrac{dx}{dt} + 2y\dfrac{dy}{dt} = 2xy + 2y(-x) = 0$，可知 $x(t)^2+y(t)^2$ 為常數！代入初始點 $(3,0)$ 得軌跡方程式為圓周</p>
+    $$x^2 + y^2 = 9.$$
+    <p>進一步對第一個方程微分得 $x''(t) = y'(t) = -x(t)$，結合 $x(0)=3$ 與 $x'(0)=y(0)=0$，求得流線的參數解為</p>
+    $$\mathbf{r}(t) = (3\cos t,\; -3\sin t) \qquad (t\in\mathbb{R}),$$
+    <p>代表以角速率 $1$ 沿半徑 $3$ 的圓周<strong>順時針</strong>旋轉（在 $(3,0)$ 處 $\mathbf{F}(3,0)=(0,-3)$ 向下）。</p>
+    <p><strong>(2)</strong> 流線滿足可分離變數方程組：</p>
+    $$\frac{dx}{dt} = x, \qquad \frac{dy}{dt} = 2y, \qquad x(0)=1,\ y(0)=3.$$
+    <p>由<a href="lesson_3_超越函數的微積分.html">本冊第 3 課</a>指數函數微分性質直接解得 $x(t)=c_1 e^t$、$y(t)=c_2 e^{2t}$。代入 $t=0$ 得 $c_1=1$、$c_2=3$，故流線參數方程式為</p>
+    $$\mathbf{r}(t) = (e^t,\; 3e^{2t}) \qquad (t\in\mathbb{R}).$$
+    <p>因對所有 $t\in\mathbb{R}$ 皆有 $x(t)=e^t \gt 0$，消去參數 $t$（將 $e^{2t}=(e^t)^2=x^2$ 代入）得流線軌跡為右半支拋物線：</p>
+    $$y = 3x^2 \qquad (x \gt 0).$$
+    <p>（驗證消去參數法：$\frac{dy}{dx}=\frac{2y}{x} \implies \frac{dy}{y}=\frac{2\,dx}{x} \implies \ln|y|=2\ln|x|+C \implies y=kx^2$，代入 $(1,3)$ 得 $k=3$，且過 $(1,3)$ 的單一流線不會跨越奇異點 $(0,0)$，故限於 $x\gt 0$。）</p>
+  </div></details>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、第一類線積分（對弧長的線積分）</h2>
+
+<h3>2.1 定義、幾何意義與參數計算公式</h3>
+<p>想像一根彎曲的金屬細絲，其空間形狀是一條平滑曲線 $C$，而細絲上每一點的線密度（單位長度的質量）由連續函數 $f(x,y)$（或三維 $f(x,y,z)$）給定。如何計算整根細絲的總質量？我們的做法與第 4 課的黎曼和完全一致：把曲線 $C$ 切成許多小段，第 $i$ 小段的弧長為 $\Delta s_i$，在該小段上任取一點 $(x_i^*,y_i^*)$，用「密度 $\times$ 弧長」估算該小段質量 $f(x_i^*,y_i^*)\Delta s_i$，加總後令最大弧長趨近於 $0$。</p>
+
+<div class="box def">
+  <span class="label">📘 定義 4（第一類線積分／對弧長的線積分）</span>
+  <p>設 $C$ 為 $\mathbb{R}^2$（或 $\mathbb{R}^3$）中一條<strong>平滑曲線（smooth curve）</strong>，亦即存在 $C^1$ 參數化 $\mathbf{r}:[a,b]\to\mathbb{R}^n$（$n=2,3$），使得 $\mathbf{r}'(t)$ 連續且在 $(a,b)$ 上 $\mathbf{r}'(t)\ne\mathbf{0}$；同時設 $C$ 僅走過一次（除了起終點可能重合形成閉曲線外，參數化在 $[a,b)$ 上為一對一）。</p>
+  <p>對定義在包含 $C$ 之區域上的函數 $f$，將 $[a,b]$ 分割為 $a=t_0\lt t_1\lt\cdots\lt t_m=b$，將 $C$ 對應切成 $m$ 段小弧，第 $i$ 段小弧的弧長記為 $\Delta s_i$，在其上任取樣本點 $\mathbf{r}(t_i^*)$。若極限</p>
+  $$\int_C f\,ds := \lim_{\max\Delta s_i \to 0} \sum_{i=1}^m f\bigl(\mathbf{r}(t_i^*)\bigr)\,\Delta s_i$$
+  <p>存在且與分割及取樣點選取無關，則稱之為 $f$ 沿曲線 $C$ 的<strong>第一類線積分（scalar line integral / line integral with respect to arc length）</strong>。</p>
+  <p>當 $f$ 在 $C$ 上連續時，利用<a href="lesson_9_空間解析幾何、二次曲面與向量值函數.html">本冊第 9 課</a>弧長微元 $ds = \|\mathbf{r}'(t)\|\,dt$，上述極限可精確化為單變數定積分：</p>
+  $$\int_C f(x,y)\,ds = \int_a^b f\bigl(x(t),y(t)\bigr)\sqrt{\bigl(x'(t)\bigr)^2 + \bigl(y'(t)\bigr)^2}\,dt,$$
+  $$\int_C f(x,y,z)\,ds = \int_a^b f\bigl(x(t),y(t),z(t)\bigr)\sqrt{\bigl(x'(t)\bigr)^2 + \bigl(y'(t)\bigr)^2 + \bigl(z'(t)\bigr)^2}\,dt.$$
+  <p>若 $C$ 為<strong>分段平滑曲線（piecewise smooth curve）</strong>，由有限段平滑曲線 $C_1, C_2, \ldots, C_k$ 首尾相接而成，則定義</p>
+  $$\int_C f\,ds = \sum_{j=1}^k \int_{C_j} f\,ds.$$
+</div>
+
+<p>當 $f(x,y)\ge 0$ 時，二維第一類線積分 $\int_C f(x,y)\,ds$ 具有非常直觀的幾何解釋：在 $xy$ 平面的曲線 $C$ 上方豎起一道垂直的「幕牆（curtain）」，在點 $(x,y)\in C$ 處的牆高恰為 $z = f(x,y)$，那麼每個小長條的面積近似為 $f(x_i^*,y_i^*)\,\Delta s_i$，所有長條相加取極限便是整道幕牆的<strong>側面積</strong>。特別地，當 $f\equiv 1$ 時，$\int_C 1\,ds$ 就是曲線 $C$ 的總弧長 $L(C)$。</p>
+
+<figure>
+<svg viewBox="0 0 580 268" width="580" height="268" style="max-width:580px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="第一類線積分幕牆面積與弧長微元示意圖">
+  <defs>
+    <marker id="s2-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/></marker>
+    <linearGradient id="s2-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6" stop-opacity="0.34"/><stop offset="100%" stop-color="#93c5fd" stop-opacity="0.16"/></linearGradient>
+  </defs>
+  <text x="290" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">第一類線積分 ∫<tspan dy="0.25em" font-size="75%">C</tspan><tspan dy="-0.1875em"> f(x, y) ds：沿曲線 C 豎立之「幕牆面積」</tspan></text>
+  <line x1="132.0" y1="168.0" x2="39.6" y2="207.6" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#s2-ax)"/>
+  <line x1="132.0" y1="168.0" x2="527.6" y2="206.7" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#s2-ax)"/>
+  <line x1="132.0" y1="168.0" x2="132.0" y2="36.0" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#s2-ax)"/>
+  <text x="27.6" y="213.6" font-size="12.5" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="533.6" y="210.7" font-size="12.5" fill="#5f6b7a" font-style="italic">y</text>
+  <text x="118.0" y="40.0" font-size="12.5" fill="#5f6b7a" font-style="italic">z</text>
+  <polygon points="162.5,174.3 163.8,175.4 165.1,176.6 166.5,177.7 168.0,178.9 169.5,180.1 171.1,181.2 172.9,182.4 174.8,183.6 176.8,184.7 179.0,185.9 181.4,187.1 184.0,188.3 186.8,189.5 189.8,190.7 193.0,191.9 196.4,193.1 200.1,194.3 203.9,195.5 208.0,196.7 212.2,197.9 216.7,199.1 221.4,200.3 226.2,201.5 231.2,202.7 236.4,203.9 241.7,205.0 247.1,206.2 252.6,207.3 258.2,208.4 263.9,209.5 269.6,210.6 275.4,211.7 281.1,212.7 286.9,213.7 292.6,214.7 298.3,215.7 303.9,216.6 309.5,217.5 314.9,218.3 320.3,219.2 325.5,219.9 330.6,220.7 335.6,221.4 340.5,222.1 345.2,222.8 349.7,223.4 354.1,224.0 358.4,224.6 362.5,225.1 366.4,225.6 370.3,226.1 374.0,226.5 377.6,227.0 381.1,227.4 384.5,227.8 387.8,228.2 391.1,228.6 394.3,228.9 397.4,229.3 400.6,229.7 400.6,167.9 397.4,169.7 394.3,171.3 391.1,172.8 387.8,174.2 384.5,175.4 381.1,176.3 377.6,177.1 374.0,177.7 370.3,178.0 366.4,178.2 362.5,178.0 358.4,177.7 354.1,177.1 349.7,176.3 345.2,175.2 340.5,173.9 335.6,172.4 330.6,170.7 325.5,168.7 320.3,166.6 314.9,164.3 309.5,161.8 303.9,159.1 298.3,156.3 292.6,153.4 286.9,150.4 281.1,147.2 275.4,144.1 269.6,140.8 263.9,137.6 258.2,134.3 252.6,131.1 247.1,127.9 241.7,124.7 236.4,121.6 231.2,118.6 226.2,115.8 221.4,113.0 216.7,110.4 212.2,107.9 208.0,105.6 203.9,103.5 200.1,101.6 196.4,99.9 193.0,98.4 189.8,97.1 186.8,96.0 184.0,95.1 181.4,94.4 179.0,94.0 176.8,93.7 174.8,93.7 172.9,93.8 171.1,94.1 169.5,94.6 168.0,95.3 166.5,96.1 165.1,97.0 163.8,98.1 162.5,99.2" fill="url(#s2-grad)" stroke="none"/>
+  <line x1="162.5" y1="174.3" x2="162.5" y2="99.2" stroke="#60a5fa" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <line x1="171.1" y1="181.2" x2="171.1" y2="94.1" stroke="#60a5fa" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <line x1="184.0" y1="188.3" x2="184.0" y2="95.1" stroke="#60a5fa" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <line x1="203.9" y1="195.5" x2="203.9" y2="103.5" stroke="#60a5fa" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <line x1="231.2" y1="202.7" x2="231.2" y2="118.6" stroke="#60a5fa" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <line x1="263.9" y1="209.5" x2="263.9" y2="137.6" stroke="#60a5fa" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <line x1="298.3" y1="215.7" x2="298.3" y2="156.3" stroke="#60a5fa" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <line x1="330.6" y1="220.7" x2="330.6" y2="170.7" stroke="#60a5fa" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <line x1="358.4" y1="224.6" x2="358.4" y2="177.7" stroke="#60a5fa" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <line x1="381.1" y1="227.4" x2="381.1" y2="176.3" stroke="#60a5fa" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <line x1="400.6" y1="229.7" x2="400.6" y2="167.9" stroke="#60a5fa" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <polygon points="243.8,205.5 270.8,210.8 270.8,136.3 243.8,130.9" fill="#0f766e" fill-opacity="0.32" stroke="#0f766e" stroke-width="1.8"/>
+  <polyline points="162.5,174.3 163.8,175.4 165.1,176.6 166.5,177.7 168.0,178.9 169.5,180.1 171.1,181.2 172.9,182.4 174.8,183.6 176.8,184.7 179.0,185.9 181.4,187.1 184.0,188.3 186.8,189.5 189.8,190.7 193.0,191.9 196.4,193.1 200.1,194.3 203.9,195.5 208.0,196.7 212.2,197.9 216.7,199.1 221.4,200.3 226.2,201.5 231.2,202.7 236.4,203.9 241.7,205.0 247.1,206.2 252.6,207.3 258.2,208.4 263.9,209.5 269.6,210.6 275.4,211.7 281.1,212.7 286.9,213.7 292.6,214.7 298.3,215.7 303.9,216.6 309.5,217.5 314.9,218.3 320.3,219.2 325.5,219.9 330.6,220.7 335.6,221.4 340.5,222.1 345.2,222.8 349.7,223.4 354.1,224.0 358.4,224.6 362.5,225.1 366.4,225.6 370.3,226.1 374.0,226.5 377.6,227.0 381.1,227.4 384.5,227.8 387.8,228.2 391.1,228.6 394.3,228.9 397.4,229.3 400.6,229.7" fill="none" stroke="#1e3a8a" stroke-width="2.6"/>
+  <polyline points="162.5,99.2 163.8,98.1 165.1,97.0 166.5,96.1 168.0,95.3 169.5,94.6 171.1,94.1 172.9,93.8 174.8,93.7 176.8,93.7 179.0,94.0 181.4,94.4 184.0,95.1 186.8,96.0 189.8,97.1 193.0,98.4 196.4,99.9 200.1,101.6 203.9,103.5 208.0,105.6 212.2,107.9 216.7,110.4 221.4,113.0 226.2,115.8 231.2,118.6 236.4,121.6 241.7,124.7 247.1,127.9 252.6,131.1 258.2,134.3 263.9,137.6 269.6,140.8 275.4,144.1 281.1,147.2 286.9,150.4 292.6,153.4 298.3,156.3 303.9,159.1 309.5,161.8 314.9,164.3 320.3,166.6 325.5,168.7 330.6,170.7 335.6,172.4 340.5,173.9 345.2,175.2 349.7,176.3 354.1,177.1 358.4,177.7 362.5,178.0 366.4,178.2 370.3,178.0 374.0,177.7 377.6,177.1 381.1,176.3 384.5,175.4 387.8,174.2 391.1,172.8 394.3,171.3 397.4,169.7 400.6,167.9" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <circle cx="162.5" cy="174.3" r="3.8" fill="#1e3a8a"/>
+  <circle cx="400.6" cy="229.7" r="3.8" fill="#1e3a8a"/>
+  <text x="148.5" y="190.3" font-size="11.8" font-weight="700" fill="#1e3a8a">r(a)</text>
+  <text x="406.6" y="243.7" font-size="11.8" font-weight="700" fill="#1e3a8a">r(b)</text>
+  <line x1="257.1" y1="208.2" x2="257.1" y2="133.7" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <circle cx="257.1" cy="208.2" r="3.6" fill="#dc2626"/>
+  <circle cx="257.1" cy="133.7" r="3.6" fill="#dc2626"/>
+  <text x="181.8" y="85.1" font-size="12" font-weight="700" fill="#1e3a8a" paint-order="stroke" stroke="#fff" stroke-width="3">高度 z = f(x, y)</text>
+  <text x="339.7" y="241.4" font-size="12" font-weight="700" fill="#1e3a8a" paint-order="stroke" stroke="#fff" stroke-width="3">底面曲線 C</text>
+  <text x="251.1" y="227.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626" paint-order="stroke" stroke="#fff" stroke-width="3">(x*ᵢ, y*ᵢ)，寬 Δsᵢ</text>
+  <text x="282.8" y="130.3" font-size="11.5" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#fff" stroke-width="3">長條面積 ≈ f(x*ᵢ, y*ᵢ) Δsᵢ</text>
+</svg>
+  <figcaption>圖 2：第一類線積分 $\int_C f(x,y)\,ds$ 的「幕牆面積」幾何意義。將底面曲線 $C$ 切出微小弧長 $\Delta s_i$，乘以取樣點 $(x_i^*,y_i^*)$ 處的曲面高度 $f(x_i^*,y_i^*)$，得到高窄長條面積，加總取極限即得整道彎曲幕牆的面積。</figcaption>
+</figure>
+
+<h3>2.2 參數化不變性與定向無關性（完整嚴格證明）</h3>
+<p>同一條幾何曲線 $C$ 可以有無數種參數化方式：你可以走得快一點、慢一點，甚至可以從終點反方向走回起點！一個定義良好的幾何積分，其數值絕不能因為我們換了不同的參數化而改變。以下定理嚴格保證了第一類線積分不僅與參數化無關，而且與行走方向（定向）完全無關。</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 1（第一類線積分的參數化不變性與定向無關性）</span>
+  <p>設平滑曲線 $C$ 具有兩個一對一（端點除外）的 $C^1$ 參數化 $\mathbf{r}:[a,b]\to\mathbb{R}^n$ 與 $\tilde{\mathbf{r}}:[c,d]\to\mathbb{R}^n$，兩者透過一個 $C^1$ 雙射（參數變換）$\phi:[c,d]\to[a,b]$ 相連，即 $\tilde{\mathbf{r}}(u) = \mathbf{r}(\phi(u))$，其中 $\phi'(u)$ 在 $[c,d]$ 上處處非零（因此由介值定理，恆有 $\phi'(u)\gt 0$ 表<strong>同向重參數化</strong>，或恆有 $\phi'(u)\lt 0$ 表<strong>反向重參數化</strong>）。則對任意在 $C$ 上連續的純量函數 $f$，恆有</p>
+  $$\int_c^d f\bigl(\tilde{\mathbf{r}}(u)\bigr)\,\|\tilde{\mathbf{r}}'(u)\|\,du = \int_a^b f\bigl(\mathbf{r}(t)\bigr)\,\|\mathbf{r}'(t)\|\,dt.$$
+  <p>特別地，將 $-C$ 記為與 $C$ 軌跡相同但方向相反的曲線，恆有<strong>定向無關性</strong>：</p>
+  $$\int_{-C} f\,ds = \int_C f\,ds.$$
+  <details><summary>看完整證明</summary><div>
+    <p><strong>證明</strong>：由 $\tilde{\mathbf{r}}(u) = \mathbf{r}(\phi(u))$ 與單變數連鎖律（對每個坐標分量分別微分），得切向量關係：</p>
+    $$\tilde{\mathbf{r}}'(u) = \mathbf{r}'\bigl(\phi(u)\bigr)\,\phi'(u).$$
+    <p>取歐氏向量長度（注意實數純量提出範數時必須加上<strong>絕對值</strong>！）：</p>
+    $$\|\tilde{\mathbf{r}}'(u)\| = \bigl\|\mathbf{r}'\bigl(\phi(u)\bigr)\bigr\|\cdot|\phi'(u)|.$$
+    <p>以下依 $\phi'(u)$ 的符號分兩種情形討論，並在單變數定積分中作變數代換 $t = \phi(u)$（$dt = \phi'(u)\,du$，見<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課</a>定理 7）：</p>
+    <p><strong>情形一（同向參數化，$\phi'(u) \gt 0$）</strong>：此時 $\phi$ 在 $[c,d]$ 上嚴格遞增，故 $\phi(c)=a$、$\phi(d)=b$，且 $|\phi'(u)| = \phi'(u)$。直接代換 $t=\phi(u)$ 得</p>
+    $$\int_c^d f\bigl(\tilde{\mathbf{r}}(u)\bigr)\,\|\tilde{\mathbf{r}}'(u)\|\,du = \int_c^d f\bigl(\mathbf{r}(\phi(u))\bigr)\,\bigl\|\mathbf{r}'(\phi(u))\bigr\|\,\phi'(u)\,du = \int_{\phi(c)}^{\phi(d)} f\bigl(\mathbf{r}(t)\bigr)\,\|\mathbf{r}'(t)\|\,dt = \int_a^b f\bigl(\mathbf{r}(t)\bigr)\,\|\mathbf{r}'(t)\|\,dt.$$
+    <p><strong>情形二（反向參數化，$\phi'(u) \lt 0$）</strong>：此時 $\phi$ 在 $[c,d]$ 上嚴格遞減，故 $\phi(c)=b$、$\phi(d)=a$，且關鍵在於 $|\phi'(u)| = -\phi'(u)$！作代換 $t=\phi(u)$ 時，負號恰好與上下限對調所產生的負號彼此抵消：</p>
+    $$\begin{aligned}
+    \int_c^d f\bigl(\tilde{\mathbf{r}}(u)\bigr)\,\|\tilde{\mathbf{r}}'(u)\|\,du &= \int_c^d f\bigl(\mathbf{r}(\phi(u))\bigr)\,\bigl\|\mathbf{r}'(\phi(u))\bigr\|\,\bigl(-\phi'(u)\bigr)\,du \\
+    &= -\int_{\phi(c)}^{\phi(d)} f\bigl(\mathbf{r}(t)\bigr)\,\|\mathbf{r}'(t)\|\,dt = -\int_b^a f\bigl(\mathbf{r}(t)\bigr)\,\|\mathbf{r}'(t)\|\,dt = \int_a^b f\bigl(\mathbf{r}(t)\bigr)\,\|\mathbf{r}'(t)\|\,dt.
+    \end{aligned}$$
+    <p>兩種情形皆得到完全相同的積分值，這證明第一類線積分與參數化選取及曲線定向均無關。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<h3>2.3 幾何與物理應用：細絲質量、質心與幕牆面積</h3>
+<p>若一根形狀為空間（或平面）曲線 $C$ 的細絲具有連續非負線密度 $\rho(x,y,z)$（單位：質量／長度，且總質量 $M\gt 0$），則整根細絲的<strong>總質量 $M$</strong> 與<strong>質心坐標 $(\bar{x},\bar{y},\bar{z})$</strong> 由第一類線積分給出（與第 13、14 課的薄板與立體質心公式完全平行）：</p>
+$$M = \int_C \rho(x,y,z)\,ds, \qquad \bar{x} = \frac{1}{M}\int_C x\,\rho\,ds, \qquad \bar{y} = \frac{1}{M}\int_C y\,\rho\,ds, \qquad \bar{z} = \frac{1}{M}\int_C z\,\rho\,ds.$$
+
+<div class="box ex">
+  <span class="label">✏️ 例題 4（基本計算：半圓與拋物線弧上的第一類線積分）</span>
+  <p>分別計算以下兩個第一類線積分：</p>
+  <ol>
+    <li>$\displaystyle\int_C (2 + x^2 y)\,ds$，其中 $C$ 為單位圓上半部 $x^2+y^2=1,\ y\ge 0$；</li>
+    <li>$\displaystyle\int_C x\,ds$，其中 $C$ 為拋物線 $y=x^2$ 上從 $(0,0)$ 到 $(1,1)$ 的弧段。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 取單位圓上半部的標準參數化 $\mathbf{r}(t)=(\cos t,\sin t)$，$0\le t\le\pi$。計算弧長微元：</p>
+    $$\mathbf{r}'(t) = (-\sin t,\cos t) \implies ds = \sqrt{(-\sin t)^2 + \cos^2 t}\,dt = 1\,dt = dt.$$
+    <p>代入被積函數 $2+x^2y = 2+\cos^2 t\sin t$：</p>
+    $$\int_C (2+x^2y)\,ds = \int_0^\pi (2 + \cos^2 t\sin t)\,dt.$$
+    <p>對第二項令 $u=\cos t$（$du=-\sin t\,dt$），得 $\int \cos^2 t\sin t\,dt = -\frac{1}{3}\cos^3 t$，因此：</p>
+    $$\int_0^\pi (2 + \cos^2 t\sin t)\,dt = \left[2t - \frac{1}{3}\cos^3 t\right]_0^\pi = \left(2\pi - \frac{(-1)^3}{3}\right) - \left(0 - \frac{1^3}{3}\right) = 2\pi + \frac{2}{3}.$$
+    <p><strong>(2)</strong> 將拋物線 $y=x^2$ 以 $x=t$ 直接參數化：$\mathbf{r}(t)=(t,t^2)$，$0\le t\le 1$。則 $\mathbf{r}'(t)=(1,2t)$，弧長微元為</p>
+    $$ds = \sqrt{1^2 + (2t)^2}\,dt = \sqrt{1+4t^2}\,dt.$$
+    <p>代入積分並令 $u=1+4t^2$（$du=8t\,dt \implies t\,dt = \frac{1}{8}\,du$，換界 $t=0\to u=1$、$t=1\to u=5$）：</p>
+    $$\int_C x\,ds = \int_0^1 t\sqrt{1+4t^2}\,dt = \frac{1}{8}\int_1^5 u^{1/2}\,du = \frac{1}{8}\left[\frac{2}{3}u^{3/2}\right]_1^5 = \frac{5\sqrt{5} - 1}{12}.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 5（空間螺旋線的第一類線積分與反向參數化驗證）</span>
+  <p>設 $C$ 為空間圓柱螺旋線 $\mathbf{r}(t) = (\cos t,\sin t,t)$（$0\le t\le 2\pi$）。</p>
+  <ol>
+    <li>計算第一類線積分 $\displaystyle\int_C (x^2 + y^2 + z^2)\,ds$。</li>
+    <li>改用反方向參數化 $\tilde{\mathbf{r}}(u) = \bigl(\cos(2\pi-u),\,\sin(2\pi-u),\,2\pi-u\bigr)$（$0\le u\le 2\pi$）重算一次，直接驗證定理 1 的定向無關性。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 先求切向量與速率：</p>
+    $$\mathbf{r}'(t) = (-\sin t,\cos t, 1) \implies \|\mathbf{r}'(t)\| = \sqrt{\sin^2 t + \cos^2 t + 1^2} = \sqrt{2}.$$
+    <p>沿曲線 $C$，被積函數為 $x^2+y^2+z^2 = \cos^2 t + \sin^2 t + t^2 = 1 + t^2$。代入定義得：</p>
+    $$\int_C (x^2+y^2+z^2)\,ds = \int_0^{2\pi} (1+t^2)\sqrt{2}\,dt = \sqrt{2}\left[t + \frac{t^3}{3}\right]_0^{2\pi} = \sqrt{2}\left(2\pi + \frac{8\pi^3}{3}\right).$$
+    <p><strong>(2)</strong> 對反向參數化 $\tilde{\mathbf{r}}(u)$ 微分：</p>
+    $$\tilde{\mathbf{r}}'(u) = \bigl(\sin(2\pi-u),\,-\cos(2\pi-u),\,-1\bigr) \implies \|\tilde{\mathbf{r}}'(u)\| = \sqrt{\sin^2(2\pi-u)+\cos^2(2\pi-u)+(-1)^2} = \sqrt{2}.$$
+    <p>被積函數為 $1 + (2\pi-u)^2$，故</p>
+    $$\int_0^{2\pi} \bigl(1 + (2\pi-u)^2\bigr)\sqrt{2}\,du = \sqrt{2}\left[u - \frac{(2\pi-u)^3}{3}\right]_0^{2\pi} = \sqrt{2}\left(2\pi - 0 - \left(0 - \frac{8\pi^3}{3}\right)\right) = \sqrt{2}\left(2\pi + \frac{8\pi^3}{3}\right).$$
+    <p>結果分毫不差，印證第一類線積分對曲線方向完全不敏感。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 6（分段平滑折線上的第一類線積分）</span>
+  <p>設 $C$ 為由兩段線段首尾相接構成的折線：$C_1$ 從 $(0,0)$ 至 $(2,0)$，$C_2$ 從 $(2,0)$ 至 $(2,3)$。計算第一類線積分 $\displaystyle\int_C (x + 2y)\,ds$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>將折線拆為 $C = C_1 \cup C_2$ 分別參數化並加總：</p>
+    <ul>
+      <li><strong>第一段 $C_1$</strong>：$(0,0)\to(2,0)$，取 $\mathbf{r}_1(t)=(t,0)$，$0\le t\le 2$。則 $\mathbf{r}_1'(t)=(1,0)$，$ds = 1\,dt = dt$，故
+      $$\int_{C_1} (x+2y)\,ds = \int_0^2 (t + 0)\,dt = \left[\frac{t^2}{2}\right]_0^2 = 2.$$</li>
+      <li><strong>第二段 $C_2$</strong>：$(2,0)\to(2,3)$，取 $\mathbf{r}_2(t)=(2,t)$，$0\le t\le 3$。則 $\mathbf{r}_2'(t)=(0,1)$，$ds = 1\,dt = dt$，故
+      $$\int_{C_2} (x+2y)\,ds = \int_0^3 (2 + 2t)\,dt = \Bigl[2t + t^2\Bigr]_0^3 = 6 + 9 = 15.$$</li>
+    </ul>
+    <p>由分段平滑曲線可加性，總積分為</p>
+    $$\int_C (x+2y)\,ds = \int_{C_1} (x+2y)\,ds + \int_{C_2} (x+2y)\,ds = 2 + 15 = 17.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 7（物理應用：非均勻半圓細絲之總質量與質心）</span>
+  <p>一根彎成上半圓 $C: x^2 + y^2 = a^2\ (y\ge 0,\ a\gt 0)$ 的細金屬絲，其線密度為 $\rho(x,y) = k(a + y)$（常數 $k\gt 0$，愈接近頂端愈重）。求此金屬絲的總質量 $M$ 與質心坐標 $(\bar{x},\bar{y})$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>將半圓參數化為 $\mathbf{r}(t) = (a\cos t,\, a\sin t)$（$0\le t\le\pi$），則 $\|\mathbf{r}'(t)\| = \sqrt{(-a\sin t)^2 + (a\cos t)^2} = a$，故 $ds = a\,dt$。沿曲線之密度為 $\rho = k(a + a\sin t) = ka(1 + \sin t)$。</p>
+    <p><strong>第一步：計算總質量 $M$。</strong></p>
+    $$M = \int_C \rho\,ds = \int_0^\pi ka(1+\sin t)\cdot a\,dt = ka^2\Bigl[t - \cos t\Bigr]_0^\pi = ka^2\bigl((\pi - (-1)) - (0 - 1)\bigr) = ka^2(\pi + 2).$$
+    <p><strong>第二步：計算質心坐標 $(\bar{x},\bar{y})$。</strong></p>
+    <p>由於半圓曲線 $C$ 與密度函數 $\rho(x,y)=k(a+y)$ 皆關於 $y$ 軸偶對稱（將 $x$ 換為 $-x$ 不變），而 $x$ 為奇函數，立得</p>
+    $$\int_C x\,\rho\,ds = ka^3\int_0^\pi \cos t\,(1+\sin t)\,dt = ka^3\left[\sin t + \frac{1}{2}\sin^2 t\right]_0^\pi = 0 \implies \bar{x} = 0.$$
+    <p>接著計算對 $x$ 軸的力矩 $\int_C y\,\rho\,ds$（套用倍角公式 $\sin^2 t = \frac{1-\cos 2t}{2}$）：</p>
+    $$\begin{aligned}
+    \int_C y\,\rho\,ds &= \int_0^\pi (a\sin t)\cdot ka(1+\sin t)\cdot a\,dt = ka^3\int_0^\pi (\sin t + \sin^2 t)\,dt \\
+    &= ka^3\left(\Bigl[-\cos t\Bigr]_0^\pi + \int_0^\pi \frac{1-\cos 2t}{2}\,dt\right) \\
+    &= ka^3\left(2 + \frac{\pi}{2}\right) = \frac{ka^3(\pi + 4)}{2}.
+    \end{aligned}$$
+    <p>因此質心坐標為</p>
+    $$\bar{x} = 0, \qquad \bar{y} = \frac{1}{M}\int_C y\,\rho\,ds = \frac{\frac{1}{2}ka^3(\pi+4)}{ka^2(\pi+2)} = \frac{a(\pi + 4)}{2(\pi + 2)}.$$
+    <p>（直觀檢驗：均勻半圓細絲的質心高度為 $\frac{2a}{\pi}\approx 0.637a$；本題頂端較重，質心上移至 $\frac{\pi+4}{2(\pi+2)}a \approx 0.694a$，完全符合物理直覺！）</p>
+  </div></details>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、第二類線積分（對向量場與坐標的線積分）</h2>
+
+<h3>3.1 物理作功、環量與第二類線積分的定義</h3>
+<p>在<a href="lesson_5_瑕積分、Gamma函數與積分之幾何物理應用.html">本冊第 5 課</a>中，我們計算過變力沿直線移動所作的功 $W = \int_a^b F(x)\,dx$。現在，想像一個質點在二維或三維力場 $\mathbf{F}$ 中，沿著一條<strong>定向平滑曲線 $C$</strong>（帶有明確的前進方向）從起點 $A$ 移動到終點 $B$。在曲線上的某個微小弧段 $\Delta s_i$ 上，質點的位移向量近似等於 $\Delta\mathbf{r}_i \approx \mathbf{T}(\mathbf{r}(t_i^*))\,\Delta s_i$，其中 $\mathbf{T} = \dfrac{\mathbf{r}'(t)}{\|\mathbf{r}'(t)\|}$ 為沿前進方向的單位切向量（見第 9 課）。根據高中物理「功 $=$ 力與位移的內積」，該小段作功約為</p>
+$$\Delta W_i \approx \mathbf{F}\bigl(\mathbf{r}(t_i^*)\bigr)\cdot\mathbf{T}\bigl(\mathbf{r}(t_i^*)\bigr)\,\Delta s_i.$$
+<p>將所有小段作功加總並令分割網格趨近於 $0$，即得<strong>第二類線積分</strong>。由於 $\mathbf{T}(t)\,ds = \dfrac{\mathbf{r}'(t)}{\|\mathbf{r}'(t)\|}\cdot\|\mathbf{r}'(t)\|\,dt = \mathbf{r}'(t)\,dt$，分母的速率因子 $\|\mathbf{r}'(t)\|$ 竟然完美消去！這使第二類線積分的計算比第一類線積分更加輕巧（沒有煩人的平方根）。</p>
+
+<div class="box def">
+  <span class="label">📘 定義 5（第二類線積分／對向量場與坐標的線積分）</span>
+  <p>設 $C$ 為 $\mathbb{R}^2$（或 $\mathbb{R}^3$）中一條定向平滑曲線，具保向 $C^1$ 參數化 $\mathbf{r}:[a,b]\to\mathbb{R}^n$（當 $t$ 由 $a$ 增至 $b$ 時，$\mathbf{r}(t)$ 沿 $C$ 之指定方向移動），且向量場 $\mathbf{F}$ 在 $C$ 上連續。定義 $\mathbf{F}$ 沿定向曲線 $C$ 的<strong>第二類線積分（vector line integral）</strong>為</p>
+  $$\int_C \mathbf{F}\cdot d\mathbf{r} := \int_C (\mathbf{F}\cdot\mathbf{T})\,ds = \int_a^b \mathbf{F}\bigl(\mathbf{r}(t)\bigr)\cdot\mathbf{r}'(t)\,dt.$$
+  <p>展開為分量形式（二維 $\mathbf{F}=(P,Q)$、$d\mathbf{r}=(dx,dy)$；三維 $\mathbf{F}=(P,Q,R)$、$d\mathbf{r}=(dx,dy,dz)$），亦稱為<strong>對坐標的線積分</strong>：</p>
+  $$\int_C \mathbf{F}\cdot d\mathbf{r} = \int_C P\,dx + Q\,dy = \int_a^b \Bigl(P\bigl(x(t),y(t)\bigr)\,x'(t) + Q\bigl(x(t),y(t)\bigr)\,y'(t)\Bigr)\,dt,$$
+  $$\int_C \mathbf{F}\cdot d\mathbf{r} = \int_C P\,dx + Q\,dy + R\,dz = \int_a^b \Bigl(P\,x'(t) + Q\,y'(t) + R\,z'(t)\Bigr)\,dt.$$
+  <p>若 $C$ 為封閉定向曲線，常在積分號加上圓圈記為 $\displaystyle\oint_C \mathbf{F}\cdot d\mathbf{r}$；在流體力學中，當 $\mathbf{F}$ 為流體速度場時，封閉線積分 $\oint_C \mathbf{F}\cdot d\mathbf{r}$ 稱為流場沿 $C$ 的<strong>環量（circulation）</strong>，衡量流體沿該迴路淨旋轉的強度。</p>
+  <p>若 $C$ 為分段平滑定向曲線 $C = C_1 \cup C_2 \cup \cdots \cup C_k$，則定義 $\displaystyle\int_C \mathbf{F}\cdot d\mathbf{r} = \sum_{j=1}^k \int_{C_j} \mathbf{F}\cdot d\mathbf{r}$。</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 580 248" width="580" height="248" style="max-width:580px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="第二類線積分切向投影作功示意圖">
+  <defs>
+    <marker id="s3-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/></marker>
+    <marker id="s3-f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+    <marker id="s3-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/></marker>
+    <marker id="s3-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/></marker>
+  </defs>
+  <text x="290" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">第二類線積分 ∫<tspan dy="0.25em" font-size="75%">C</tspan><tspan dy="-0.1875em"> F · dr = ∫</tspan><tspan dy="0.25em" font-size="75%">C</tspan><tspan dy="-0.1875em"> (F · T) ds：切向分量決定作功正負</tspan></text>
+  <polyline points="65.0,175.0 70.6,171.6 76.2,168.3 81.9,164.9 87.5,161.6 93.1,158.3 98.8,155.0 104.4,151.8 110.0,148.6 115.6,145.5 121.2,142.4 126.9,139.3 132.5,136.4 138.1,133.5 143.8,130.6 149.4,127.9 155.0,125.2 160.6,122.7 166.2,120.2 171.9,117.8 177.5,115.5 183.1,113.3 188.8,111.3 194.4,109.3 200.0,107.5 205.6,105.7 211.2,104.1 216.9,102.6 222.5,101.2 228.1,100.0 233.8,98.9 239.4,97.9 245.0,97.0 250.6,96.3 256.2,95.6 261.9,95.1 267.5,94.7 273.1,94.5 278.8,94.4 284.4,94.4 290.0,94.5 295.6,94.7 301.2,95.0 306.9,95.5 312.5,96.0 318.1,96.7 323.8,97.4 329.4,98.3 335.0,99.2 340.6,100.3 346.2,101.4 351.9,102.6 357.5,103.9 363.1,105.2 368.8,106.6 374.4,108.1 380.0,109.6 385.6,111.2 391.2,112.8 396.9,114.4 402.5,116.1 408.1,117.8 413.8,119.5 419.4,121.3 425.0,123.0 430.6,124.7 436.2,126.5 441.9,128.2 447.5,129.9 453.1,131.6 458.8,133.2 464.4,134.8 470.0,136.4 475.6,137.9 481.2,139.4 486.9,140.8 492.5,142.1 498.1,143.4 503.8,144.6 509.4,145.7 515.0,146.8" fill="none" stroke="#1e3a8a" stroke-width="2.6" marker-end="url(#s3-c)"/>
+  <circle cx="65.0" cy="175.0" r="4.2" fill="#1e3a8a"/>
+  <text x="51.0" y="191.0" font-size="12" font-weight="700" fill="#1e3a8a">起點 A</text>
+  <text x="509.0" y="168.8" font-size="12" font-weight="700" fill="#1e3a8a">終點 B</text>
+  <text x="285" y="138" font-size="12.5" font-weight="700" fill="#1e3a8a" paint-order="stroke" stroke="#fff" stroke-width="3">定向曲線 C</text>
+  <line x1="191.0" y1="110.5" x2="265.0" y2="84.5" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="238.5" y1="51.1" x2="251.8" y2="89.2" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <line x1="191.0" y1="110.5" x2="251.8" y2="89.2" stroke="#0f766e" stroke-width="3.2" marker-end="url(#s3-p)"/>
+  <line x1="191.0" y1="110.5" x2="245.7" y2="91.3" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#s3-c)"/>
+  <line x1="191.0" y1="110.5" x2="238.5" y2="51.1" stroke="#dc2626" stroke-width="2.2" marker-end="url(#s3-f)"/>
+  <circle cx="191.0" cy="110.5" r="4" fill="#1f2933"/>
+  <text x="232.5" y="43.1" font-size="12" font-weight="700" fill="#dc2626">F</text>
+  <text x="247.7" y="107.3" font-size="11.5" font-weight="700" fill="#1e3a8a">T</text>
+  <text x="200" y="88.5" text-anchor="end" font-size="11.2" fill="#475569">θ₁ &lt; 90°</text>
+  <rect x="62" y="198" width="198" height="36" rx="6" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.1"/>
+  <text x="161" y="213" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f766e">順向助推：F · T &gt; 0</text>
+  <text x="161" y="228" text-anchor="middle" font-size="10.8" fill="#0f766e">切向投影與行進同向（作正功）</text>
+  <line x1="328.0" y1="94.6" x2="454.4" y2="130.9" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="356.6" y1="45.6" x2="341.4" y2="98.5" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <line x1="389.0" y1="112.1" x2="341.4" y2="98.5" stroke="#b45309" stroke-width="3.2" marker-end="url(#s3-n)"/>
+  <line x1="389.0" y1="112.1" x2="444.7" y2="128.1" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#s3-c)"/>
+  <line x1="389.0" y1="112.1" x2="356.6" y2="45.6" stroke="#dc2626" stroke-width="2.2" marker-end="url(#s3-f)"/>
+  <circle cx="389.0" cy="112.1" r="4" fill="#1f2933"/>
+  <text x="342.6" y="39.6" font-size="12" font-weight="700" fill="#dc2626">F</text>
+  <text x="448.7" y="132.1" font-size="11.5" font-weight="700" fill="#1e3a8a">T</text>
+  <text x="379.0" y="90.1" font-size="11.2" fill="#475569">θ₂ &gt; 90°</text>
+  <rect x="320" y="198" width="204" height="36" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.1"/>
+  <text x="422" y="213" text-anchor="middle" font-size="11.2" font-weight="700" fill="#b45309">逆向阻力：F · T &lt; 0</text>
+  <text x="422" y="228" text-anchor="middle" font-size="10.8" fill="#b45309">切向投影與行進反向（作負功）</text>
+</svg>
+  <figcaption>圖 3：第二類線積分 $\int_C \mathbf{F}\cdot d\mathbf{r} = \int_C (\mathbf{F}\cdot\mathbf{T})\,ds$ 的幾何與物理意義。只有力場 $\mathbf{F}$ 在單位切向量 $\mathbf{T}$ 上的投影會作功：夾角為銳角（$\theta_1\lt 90^\circ$）時助推行進而作正功；夾角為鈍角（$\theta_2\gt 90^\circ$）時阻礙行進而作負功。</figcaption>
+</figure>
+
+<h3>3.2 保向參數化不變性與定向反號性（完整嚴格證明）</h3>
+<p>與第一類線積分不同，第二類線積分因為沒有絕對值 $|\phi'(u)|$ 的「護身符」，當你反方向行走同一條曲線時，切向量反向、作功由正轉負，積分值必然<strong>變號</strong>！</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 2（第二類線積分的線性性、參數化不變性與定向反號性）</span>
+  <p>設 $\mathbf{F}, \mathbf{G}$ 為定義在包含定向平滑曲線 $C$ 之區域上的連續向量場，$c_1, c_2\in\mathbb{R}$ 為常數，則：</p>
+  <ol>
+    <li><strong>線性性</strong>：$\displaystyle\int_C (c_1\mathbf{F} + c_2\mathbf{G})\cdot d\mathbf{r} = c_1\int_C \mathbf{F}\cdot d\mathbf{r} + c_2\int_C \mathbf{G}\cdot d\mathbf{r}$。</li>
+    <li><strong>保向參數化不變性</strong>：若 $\tilde{\mathbf{r}}(u) = \mathbf{r}(\phi(u))$（$u\in[c,d]$）為同向重參數化（$\phi'(u)\gt 0$），則積分值完全不變。</li>
+    <li><strong>定向反號性</strong>：若 $-C$ 表示與 $C$ 軌跡相同但方向相反之曲線（對應 $\phi'(u)\lt 0$ 之反向重參數化），則
+    $$\int_{-C} \mathbf{F}\cdot d\mathbf{r} = -\int_C \mathbf{F}\cdot d\mathbf{r}.$$</li>
+  </ol>
+  <details><summary>看完整證明</summary><div>
+    <p><strong>證明</strong>：線性性直接由向量內積的雙線性性與單變數定積分的線性性得出。接著同時證明 (2) 與 (3)：</p>
+    <p>設 $\mathbf{r}:[a,b]\to\mathbb{R}^n$ 與 $\tilde{\mathbf{r}}:[c,d]\to\mathbb{R}^n$ 滿足 $\tilde{\mathbf{r}}(u) = \mathbf{r}(\phi(u))$，其中 $\phi:[c,d]\to[a,b]$ 為 $C^1$ 雙射且 $\phi'(u)$ 處處非零。由連鎖律得 $\tilde{\mathbf{r}}'(u) = \mathbf{r}'(\phi(u))\,\phi'(u)$。代入第二類線積分定義並作單變數代換 $t = \phi(u)$（$dt = \phi'(u)\,du$）：</p>
+    $$\int_c^d \mathbf{F}\bigl(\tilde{\mathbf{r}}(u)\bigr)\cdot\tilde{\mathbf{r}}'(u)\,du = \int_c^d \mathbf{F}\bigl(\mathbf{r}(\phi(u))\bigr)\cdot\mathbf{r}'\bigl(\phi(u)\bigr)\,\phi'(u)\,du = \int_{\phi(c)}^{\phi(d)} \mathbf{F}\bigl(\mathbf{r}(t)\bigr)\cdot\mathbf{r}'(t)\,dt.$$
+    <ul>
+      <li><strong>若為同向重參數化（$\phi'(u)\gt 0$）</strong>：$\phi(c)=a$、$\phi(d)=b$，上式右端即為 $\displaystyle\int_a^b \mathbf{F}(\mathbf{r}(t))\cdot\mathbf{r}'(t)\,dt = \int_C \mathbf{F}\cdot d\mathbf{r}$，證得 (2)。</li>
+      <li><strong>若為反向重參數化（$\phi'(u)\lt 0$）</strong>：$\phi(c)=b$、$\phi(d)=a$，上式右端為
+      $$\int_b^a \mathbf{F}\bigl(\mathbf{r}(t)\bigr)\cdot\mathbf{r}'(t)\,dt = -\int_a^b \mathbf{F}\bigl(\mathbf{r}(t)\bigr)\cdot\mathbf{r}'(t)\,dt = -\int_C \mathbf{F}\cdot d\mathbf{r}.$$
+      特別地，取標準反向參數化 $\phi(u) = a + b - u$（$u\in[a,b]$）即表示 $-C$，故 $\displaystyle\int_{-C} \mathbf{F}\cdot d\mathbf{r} = -\int_C \mathbf{F}\cdot d\mathbf{r}$，證得 (3)。$\blacksquare$</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 8（二維力場沿圓弧與線段之作功計算）</span>
+  <p>一質點在二維力場 $\mathbf{F}(x,y) = (x^2, -xy)$ 中從點 $A(1,0)$ 移動到點 $B(0,1)$。分別計算力場沿以下兩條路徑所作的功：</p>
+  <ol>
+    <li>第一象限單位圓弧 $C_1$（逆時針從 $(1,0)$ 至 $(0,1)$）；</li>
+    <li>直線段 $C_2$（從 $(1,0)$ 直接走直線至 $(0,1)$）。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1) 沿四分之一圓弧 $C_1$</strong>：參數化為 $\mathbf{r}_1(t) = (\cos t,\sin t)$，$0\le t\le\dfrac{\pi}{2}$。則 $\mathbf{r}_1'(t)=(-\sin t,\cos t)$，沿路徑的力場為 $\mathbf{F}(\mathbf{r}_1(t)) = (\cos^2 t,\,-\cos t\sin t)$。計算內積：</p>
+    $$\mathbf{F}\bigl(\mathbf{r}_1(t)\bigr)\cdot\mathbf{r}_1'(t) = \cos^2 t(-\sin t) + (-\cos t\sin t)(\cos t) = -2\cos^2 t\sin t.$$
+    <p>令 $u=\cos t$（$du=-\sin t\,dt$）直接積分：</p>
+    $$W_1 = \int_0^{\pi/2} (-2\cos^2 t\sin t)\,dt = \left[\frac{2}{3}\cos^3 t\right]_0^{\pi/2} = 0 - \frac{2}{3} = -\frac{2}{3}.$$
+    <p><strong>(2) 沿直線段 $C_2$</strong>：參數化為 $\mathbf{r}_2(t) = (1-t,\, t)$，$0\le t\le 1$。則 $\mathbf{r}_2'(t) = (-1, 1)$，力場為 $\mathbf{F}(\mathbf{r}_2(t)) = ((1-t)^2,\, -(1-t)t)$。計算內積：</p>
+    $$\mathbf{F}\bigl(\mathbf{r}_2(t)\bigr)\cdot\mathbf{r}_2'(t) = -(1-t)^2 - (1-t)t = -(1-t)\bigl((1-t)+t\bigr) = -(1-t) = t - 1.$$
+    <p>積分得：</p>
+    $$W_2 = \int_0^1 (t - 1)\,dt = \left[\frac{t^2}{2} - t\right]_0^1 = \frac{1}{2} - 1 = -\frac{1}{2}.$$
+    <p>（觀察：起終點皆為 $(1,0)$ 到 $(0,1)$，但 $W_1 = -\frac{2}{3} \ne -\frac{1}{2} = W_2$！這立刻預告了 $\mathbf{F}=(x^2,-xy)$ 不是保守力場。）</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 9（三維向量場沿空間扭轉三次曲線之線積分）</span>
+  <p>計算三維向量場 $\mathbf{F}(x,y,z) = (y, z, x)$ 沿空間扭轉三次曲線 $C: \mathbf{r}(t) = (t, t^2, t^3)$（$0\le t\le 1$）的第二類線積分 $\displaystyle\int_C \mathbf{F}\cdot d\mathbf{r}$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>先計算切向量 $\mathbf{r}'(t) = (1, 2t, 3t^2)$，並將參數方程式代入向量場 $\mathbf{F}(x,y,z)=(y,z,x)$：</p>
+    $$\mathbf{F}\bigl(\mathbf{r}(t)\bigr) = (t^2,\, t^3,\, t).$$
+    <p>作內積得到關於 $t$ 的多項式：</p>
+    $$\mathbf{F}\bigl(\mathbf{r}(t)\bigr)\cdot\mathbf{r}'(t) = t^2(1) + t^3(2t) + t(3t^2) = t^2 + 2t^4 + 3t^3.$$
+    <p>對 $t\in[0,1]$ 逐項積分：</p>
+    $$\int_C \mathbf{F}\cdot d\mathbf{r} = \int_0^1 (t^2 + 3t^3 + 2t^4)\,dt = \left[\frac{t^3}{3} + \frac{3t^4}{4} + \frac{2t^5}{5}\right]_0^1 = \frac{1}{3} + \frac{3}{4} + \frac{2}{5} = \frac{20 + 45 + 24}{60} = \frac{89}{60}.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 10（坐標形式線積分與反向定向對比）</span>
+  <p>設 $C$ 為半徑 $2$ 的上半圓 $x^2+y^2=4\ (y\ge 0)$，定向為從 $(2,0)$ 逆時針走至 $(-2,0)$。</p>
+  <ol>
+    <li>計算坐標形式線積分 $\displaystyle\int_C \bigl(y^2\,dx + 3xy\,dy\bigr)$。</li>
+    <li>若將曲線定向改為從 $(-2,0)$ 順時針走至 $(2,0)$（即 $-C$），請用顯式參數化直接重算，驗證其恰等於 (1) 的相反數。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 取保向參數化 $x(t)=2\cos t,\ y(t)=2\sin t$（$0\le t\le\pi$），則 $dx = -2\sin t\,dt$，$dy = 2\cos t\,dt$。代入得：</p>
+    $$\begin{aligned}
+    \int_C (y^2\,dx + 3xy\,dy) &= \int_0^\pi \Bigl((4\sin^2 t)(-2\sin t) + 3(2\cos t)(2\sin t)(2\cos t)\Bigr)\,dt \\
+    &= \int_0^\pi \bigl(-8\sin^3 t + 24\cos^2 t\sin t\bigr)\,dt.
+    \end{aligned}$$
+    <p>利用 $\sin^3 t = (1-\cos^2 t)\sin t$ 合併化簡：</p>
+    $$-8(1-\cos^2 t)\sin t + 24\cos^2 t\sin t = (-8 + 32\cos^2 t)\sin t.$$
+    <p>令 $u=\cos t$（$du=-\sin t\,dt$，$t=0\to u=1$，$t=\pi\to u=-1$）：</p>
+    $$\int_1^{-1} (-8 + 32u^2)(-du) = \int_{-1}^1 (-8 + 32u^2)\,du = 2\left[-8u + \frac{32}{3}u^3\right]_0^1 = 2\left(-8 + \frac{32}{3}\right) = \frac{16}{3}.$$
+    <p><strong>(2)</strong> 對反向曲線 $-C$，取參數化 $x(u)=2\cos(\pi-u),\ y(u)=2\sin(\pi-u)$（$0\le u\le\pi$），當 $u=0$ 在 $(-2,0)$、$u=\pi$ 在 $(2,0)$。注意 $x(u)=-2\cos u$（$dx=2\sin u\,du$）、$y(u)=2\sin u$（$dy=2\cos u\,du$）：</p>
+    $$\begin{aligned}
+    \int_{-C} (y^2\,dx + 3xy\,dy) &= \int_0^\pi \Bigl((4\sin^2 u)(2\sin u) + 3(-2\cos u)(2\sin u)(2\cos u)\Bigr)\,du \\
+    &= \int_0^\pi (8\sin^3 u - 24\cos^2 u\sin u)\,du = -\int_0^\pi (-8\sin^3 u + 24\cos^2 u\sin u)\,du = -\frac{16}{3}.
+    \end{aligned}$$
+    <p>精確驗證了定向反號性 $\int_{-C} = -\int_C$！</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 11（路徑相依性的鮮明對比：同一非保守場沿三條路徑積分）</span>
+  <p>設二維向量場 $\mathbf{F}(x,y) = (y, 2x)$，分別沿下列三條從 $A(0,0)$ 到 $B(1,1)$ 的路徑計算 $\displaystyle\int_{C_k} \mathbf{F}\cdot d\mathbf{r} = \int_{C_k} (y\,dx + 2x\,dy)$：</p>
+  <ol>
+    <li>直線段 $C_1$: $y = x$；</li>
+    <li>拋物線弧 $C_2$: $y = x^2$；</li>
+    <li>兩段折線 $C_3$: $(0,0)\to(1,0)\to(1,1)$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1) 沿直線 $C_1$</strong>：令 $x=t,\ y=t$（$0\le t\le 1$），則 $dx=dt,\ dy=dt$：</p>
+    $$\int_{C_1} (y\,dx + 2x\,dy) = \int_0^1 (t + 2t)\,dt = \int_0^1 3t\,dt = \frac{3}{2}.$$
+    <p><strong>(2) 沿拋物線 $C_2$</strong>：令 $x=t,\ y=t^2$（$0\le t\le 1$），則 $dx=dt,\ dy=2t\,dt$：</p>
+    $$\int_{C_2} (y\,dx + 2x\,dy) = \int_0^1 \bigl(t^2(1) + 2t(2t)\bigr)\,dt = \int_0^1 5t^2\,dt = \frac{5}{3}.$$
+    <p><strong>(3) 沿折線 $C_3$</strong>：拆成水平段 $L_1: (0,0)\to(1,0)$（$y=0,\ dy=0,\ 0\le x\le 1$）與垂直段 $L_2: (1,0)\to(1,1)$（$x=1,\ dx=0,\ 0\le y\le 1$）：</p>
+    $$\int_{C_3} (y\,dx + 2x\,dy) = \int_0^1 0\,dx + \int_0^1 2(1)\,dy = 0 + 2 = 2.$$
+    <p><strong>結論</strong>：三條路徑起終點完全相同，積分值卻分別是 $\dfrac{3}{2}$、$\dfrac{5}{3}$、$2$ 三個不同的數！這表示對一般向量場而言，第二類線積分與「怎麼走過去」息息相關；同時也引出了下一節的核心問題：究竟什麼樣的向量場，才能像單變數定積分那樣<strong>只看起點和終點</strong>？</p>
+  </div></details>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、線積分基本定理與保守場三大等價條件</h2>
+
+<h3>4.1 線積分基本定理（完整嚴格證明）</h3>
+<p>回顧<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課</a>的微積分基本定理（FTC II）：$\int_a^b f'(x)\,dx = f(b) - f(a)$。它說的是「導數在區間上的積分，等於反導函數在區間兩個端點的差」。現在把區間 $[a,b]$ 換成空間中的彎曲路徑 $C$（起點 $A=\mathbf{r}(a)$，終點 $B=\mathbf{r}(b)$），把一維導數 $f'$ 換成高維梯度 $\nabla f$，神奇的事情發生了——公式形式幾乎一字不差地在高維空間復活！</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 3（線積分基本定理，Fundamental Theorem for Line Integrals）</span>
+  <p>設 $D\subset\mathbb{R}^2$（或 $\mathbb{R}^3$）為開區域，$f: D\to\mathbb{R}$ 為 $C^1$ 純量函數（從而梯度場 $\nabla f$ 在 $D$ 上連續），且 $C\subset D$ 為一條由參數化 $\mathbf{r}:[a,b]\to D$ 給定的<strong>分段平滑定向曲線</strong>，起點為 $A=\mathbf{r}(a)$、終點為 $B=\mathbf{r}(b)$。則</p>
+  $$\int_C \nabla f\cdot d\mathbf{r} = f\bigl(\mathbf{r}(b)\bigr) - f\bigl(\mathbf{r}(a)\bigr) = f(B) - f(A).$$
+  <details><summary>看完整證明</summary><div>
+    <p><strong>證明</strong>：先證 $C$ 為單一平滑曲線的情形（$\mathbf{r}\in C^1([a,b])$）。定義單變數合成函數</p>
+    $$g(t) := f\bigl(\mathbf{r}(t)\bigr) \qquad (t\in[a,b]).$$
+    <p>由於 $f$ 在開集 $D$ 上為 $C^1$（故處處可微，見第 10 課定理 8），且 $\mathbf{r}$ 在 $[a,b]$ 上為 $C^1$，由<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課</a>定理 1（單參數路徑型多變數連鎖律），$g(t)$ 在 $[a,b]$ 上可微且其導數為</p>
+    $$g'(t) = \frac{d}{dt}f\bigl(\mathbf{r}(t)\bigr) = \nabla f\bigl(\mathbf{r}(t)\bigr)\cdot\mathbf{r}'(t).$$
+    <p>又因為 $\nabla f$ 與 $\mathbf{r}'$ 皆連續，乘積合成函數 $g'(t)$ 在閉區間 $[a,b]$ 上連續。直接套用第二類線積分定義與<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課</a>定理 6（微積分基本定理第二部分 FTC II）：</p>
+    $$\int_C \nabla f\cdot d\mathbf{r} = \int_a^b \nabla f\bigl(\mathbf{r}(t)\bigr)\cdot\mathbf{r}'(t)\,dt = \int_a^b g'(t)\,dt = g(b) - g(a) = f\bigl(\mathbf{r}(b)\bigr) - f\bigl(\mathbf{r}(a)\bigr).$$
+    <p>接著推廣至<strong>分段平滑曲線</strong>：設 $C = C_1 \cup C_2 \cup \cdots \cup C_k$，各段首尾相接於頂點 $A = P_0, P_1, P_2, \ldots, P_k = B$（亦即 $C_j$ 起於 $P_{j-1}$ 終於 $P_j$）。對每一平滑段 $C_j$ 套用上述結果並加總，形成望遠鏡相消（telescoping sum）：</p>
+    $$\int_C \nabla f\cdot d\mathbf{r} = \sum_{j=1}^k \int_{C_j} \nabla f\cdot d\mathbf{r} = \sum_{j=1}^k \bigl(f(P_j) - f(P_{j-1})\bigr) = f(P_k) - f(P_0) = f(B) - f(A). \quad \blacksquare$$
+  </div></details>
+</div>
+
+<p>這條定理立即帶來兩個驚人推論：第一，對於梯度場（保守場）$\mathbf{F}=\nabla f$，不管路徑 $C$ 彎曲得多麼離奇，只要起點 $A$ 與終點 $B$ 固定，線積分永遠等於 $f(B)-f(A)$，這稱為<strong>路徑無關性（independence of path）</strong>；第二，如果路徑是封閉曲線（起點等於終點，$B=A$），則 $\oint_C \nabla f\cdot d\mathbf{r} = f(A)-f(A) = 0$，這正是物理上「保守力沿任意閉合軌道作功為零（無法造出永動機）」的數學本質！</p>
+
+<h3>4.2 保守場的三大等價條件（完整循環證明）</h3>
+<p>反過來問：如果某個連續向量場 $\mathbf{F}$ 在開連通區域上滿足「路徑無關」，它是否<strong>必定</strong>存在一個位勢函數 $f$ 使得 $\mathbf{F}=\nabla f$？答案是肯定的！下面這條核心定理將「保守場」、「路徑無關」與「閉曲線積分為零」三者徹底畫上等號。</p>
+
+<p>在陳述定理前，先釐清<strong>開連通區域（open connected region）</strong>的拓撲意義：集合 $D\subset\mathbb{R}^n$ 是開集（每點周圍都有完全落於 $D$ 內的開球，見第 10 課），且連通（不能拆成兩個互不相交的非空開集之聯集）。在歐氏空間 $\mathbb{R}^n$ 中，一個開集是連通的，若且唯若 $D$ 內任意兩點都可以用一條完全落於 $D$ 內的<strong>有限段折線（分段平滑曲線）</strong>連接起來（此拓撲等價性質的證明留待高等微積分，本課直接使用）。</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 4（保守場的三大等價條件）</span>
+  <p>設 $D\subset\mathbb{R}^2$（或 $\mathbb{R}^3$）為<strong>開連通區域</strong>，$\mathbf{F}$ 為定義在 $D$ 上的<strong>連續向量場</strong>。則以下三個敘述完全等價：</p>
+  <ol>
+    <li><strong>保守場（梯度場）</strong>：存在 $C^1$ 純量函數 $f: D\to\mathbb{R}$，使得在 $D$ 上恆有 $\mathbf{F} = \nabla f$；</li>
+    <li><strong>路徑無關</strong>：對 $D$ 中任意兩點 $A, B$，以及連接 $A$ 至 $B$ 的任意兩條分段平滑曲線 $C_1, C_2 \subset D$，皆有 $\displaystyle\int_{C_1} \mathbf{F}\cdot d\mathbf{r} = \int_{C_2} \mathbf{F}\cdot d\mathbf{r}$；</li>
+    <li><strong>閉曲線積分為零</strong>：對 $D$ 中任意分段平滑封閉曲線 $C\subset D$，皆有 $\displaystyle\oint_C \mathbf{F}\cdot d\mathbf{r} = 0$。</li>
+  </ol>
+  <details><summary>看完整證明（$(1)\Rightarrow(2)\Rightarrow(3)\Rightarrow(2)\Rightarrow(1)$）</summary><div>
+    <p><strong>證明</strong>：為清晰呈現三者兩兩等價，我們證 $(1)\Rightarrow(2)$、$(2)\Leftrightarrow(3)$，最後構造位勢函數證 $(2)\Rightarrow(1)$（此處以二維 $\mathbf{F}=(P,Q)$ 詳寫，三維只需將 $(x,y)$ 補上第三坐標 $z$ 並對 $z$ 方向重複相同論證）。</p>
+
+    <p><strong>第一步：$(1)\Rightarrow(2)$。</strong></p>
+    <p>若存在 $C^1$ 函數 $f$ 使 $\mathbf{F}=\nabla f$，則對連接 $A$ 至 $B$ 的任意兩條分段平滑曲線 $C_1, C_2\subset D$，由定理 3（線積分基本定理）立得</p>
+    $$\int_{C_1} \mathbf{F}\cdot d\mathbf{r} = f(B) - f(A) = \int_{C_2} \mathbf{F}\cdot d\mathbf{r}.$$
+
+    <p><strong>第二步：$(2)\Leftrightarrow(3)$。</strong></p>
+    <ul>
+      <li><strong>$(2)\Rightarrow(3)$</strong>：任取 $D$ 中一條分段平滑閉曲線 $C$，在 $C$ 上任取相異兩點 $A, B$，將 $C$ 切分成從 $A$ 到 $B$ 的一段 $C_1$ 與從 $B$ 回到 $A$ 的一段 $C_2^*$。令 $C_2 = -C_2^*$，則 $C_1$ 與 $C_2$ 皆是從 $A$ 到 $B$ 的分段平滑曲線（見圖 4 左）。由 (2) 的路徑無關性與定理 2 的定向反號性：
+      $$\oint_C \mathbf{F}\cdot d\mathbf{r} = \int_{C_1} \mathbf{F}\cdot d\mathbf{r} + \int_{C_2^*} \mathbf{F}\cdot d\mathbf{r} = \int_{C_1} \mathbf{F}\cdot d\mathbf{r} - \int_{C_2} \mathbf{F}\cdot d\mathbf{r} = 0.$$</li>
+      <li><strong>$(3)\Rightarrow(2)$</strong>：任取 $D$ 中從 $A$ 到 $B$ 的兩條分段平滑曲線 $C_1, C_2$。將 $C_1$ 與反向曲線 $-C_2$ 首尾相接，構成一條從 $A$ 出發經 $B$ 再回到 $A$ 的分段平滑閉曲線 $C = C_1 \cup (-C_2)\subset D$。由 (3) 知
+      $$0 = \oint_C \mathbf{F}\cdot d\mathbf{r} = \int_{C_1} \mathbf{F}\cdot d\mathbf{r} + \int_{-C_2} \mathbf{F}\cdot d\mathbf{r} = \int_{C_1} \mathbf{F}\cdot d\mathbf{r} - \int_{C_2} \mathbf{F}\cdot d\mathbf{r},$$
+      移項即得 $\displaystyle\int_{C_1}\mathbf{F}\cdot d\mathbf{r} = \int_{C_2}\mathbf{F}\cdot d\mathbf{r}$。</li>
+    </ul>
+
+    <p><strong>第三步：$(2)\Rightarrow(1)$（核心構造證明）。</strong></p>
+    <p>在開連通區域 $D$ 中固定一個基準點 $A\in D$。對 $D$ 中任意點 $(x,y)\in D$，因 $D$ 為開連通集，必存在一條完全落於 $D$ 內、從 $A$ 至 $(x,y)$ 的分段平滑曲線 $C_{(x,y)}$。定義函數</p>
+    $$f(x,y) := \int_{C_{(x,y)}} \mathbf{F}\cdot d\mathbf{r}.$$
+    <p>因為假設 (2) 保證線積分與路徑選取無關，所以 $f(x,y)$ 的值<strong>唯一確定（定義良好，well-defined）</strong>，只取決於終點 $(x,y)$！現在我們證明 $f_x(x,y) = P(x,y)$ 且 $f_y(x,y) = Q(x,y)$：</p>
+    <p>任取 $(x,y)\in D$。由於 $D$ 是<strong>開集</strong>，存在半徑 $\varepsilon \gt 0$，使得開球 $B_\varepsilon(x,y) = \{(u,v)\mid (u-x)^2+(v-y)^2\lt \varepsilon^2\}$ 完全包含於 $D$（見圖 4 右）。取任意滿足 $0\lt |h|\lt \varepsilon$ 的實數 $h$，則連接 $(x,y)$ 至 $(x+h,y)$ 的<strong>水平線段</strong> $L_h: \mathbf{r}(t)=(t,y)$（$t$ 從 $x$ 到 $x+h$）完全落於 $B_\varepsilon(x,y)\subset D$ 內！</p>
+    <p>選取從 $A$ 到 $(x+h,y)$ 的路徑為「先沿 $C_0$ 從 $A$ 至 $(x,y)$，再沿水平線段 $L_h$ 至 $(x+h,y)$」。由路徑無關性與分段可加性：</p>
+    $$f(x+h,y) - f(x,y) = \left(\int_{C_0} \mathbf{F}\cdot d\mathbf{r} + \int_{L_h} \mathbf{F}\cdot d\mathbf{r}\right) - \int_{C_0} \mathbf{F}\cdot d\mathbf{r} = \int_{L_h} \mathbf{F}\cdot d\mathbf{r}.$$
+    <p>在水平線段 $L_h$ 上，$y$ 為常數（$dy=0$），$x=t$（$dx=dt$），因此第二類線積分直接化簡為一維定積分：</p>
+    $$f(x+h,y) - f(x,y) = \int_x^{x+h} P(t,y)\,dt.$$
+    <p>等式兩邊同除以 $h$ 並令 $h\to 0$。因為固定 $y$ 時 $t\mapsto P(t,y)$ 在 $x$ 附近連續，由<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課</a>定理 5（微積分基本定理第一部分 FTC I，或積分中值定理）立得</p>
+    $$f_x(x,y) = \lim_{h\to 0}\frac{f(x+h,y)-f(x,y)}{h} = \lim_{h\to 0}\frac{1}{h}\int_x^{x+h} P(t,y)\,dt = P(x,y).$$
+    <p>完全對稱地，在開球 $B_\varepsilon(x,y)\subset D$ 內改取連接 $(x,y)$ 至 $(x,y+k)$ 的<strong>垂直線段</strong> $V_k$（$x$ 為常數、$dx=0$），得到 $f(x,y+k)-f(x,y) = \int_y^{y+k} Q(x,s)\,ds$，同除以 $k$ 取極限 $k\to 0$ 即證 $f_y(x,y) = Q(x,y)$（三維空間再多取一條沿 $z$ 軸方向的線段即得 $f_z(x,y,z)=R(x,y,z)$）。</p>
+    <p>最後，因為 $f_x=P$ 與 $f_y=Q$ 皆為 $D$ 上的連續函數，故 $f\in C^1(D)$ 且 $\nabla f = \mathbf{F}$。證畢！$\blacksquare$</p>
+  </div></details>
+</div>
+
+<figure>
+<svg viewBox="0 0 580 246" width="580" height="246" style="max-width:580px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="路徑無關與封閉迴路抵消、以及開連通區域構造位勢函數示意圖">
+  <defs>
+    <marker id="s4-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/></marker>
+    <marker id="s4-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+    <marker id="s4-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/></marker>
+  </defs>
+  <text x="144" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">路徑無關 ⇔ 閉迴路積分為 0</text>
+  <path d="M 28,132 C 25,62 110,36 185,46 C 255,56 270,108 258,162 C 246,210 155,216 90,202 C 42,192 30,165 28,132 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <text x="48" y="66" font-size="12" font-weight="700" fill="#64748b">開連通區域 D</text>
+  <path d="M 72,144 C 95,78 168,66 218,108" fill="none" stroke="#1e3a8a" stroke-width="2.4" marker-end="url(#s4-b)"/>
+  <path d="M 136,84 L 146,83" fill="none" stroke="#1e3a8a" stroke-width="2.4" marker-end="url(#s4-b)"/>
+  <path d="M 218,108 C 202,174 128,186 72,144" fill="none" stroke="#dc2626" stroke-width="2.4" marker-end="url(#s4-r)"/>
+  <path d="M 154,167 L 144,168" fill="none" stroke="#dc2626" stroke-width="2.4" marker-end="url(#s4-r)"/>
+  <circle cx="72" cy="144" r="4.5" fill="#1f2933"/>
+  <circle cx="218" cy="108" r="4.5" fill="#1f2933"/>
+  <text x="58" y="148" text-anchor="end" font-size="12.5" font-weight="700" fill="#1f2933">A</text>
+  <text x="228" y="112" font-size="12.5" font-weight="700" fill="#1f2933">B</text>
+  <text x="142" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">C₁</text>
+  <text x="150" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">−C₂</text>
+  <text x="144" y="232" text-anchor="middle" font-size="11.2" fill="#334155">C = C₁ ∪ (−C₂) ⇒ ∮<tspan dy="0.25em" font-size="75%">C</tspan><tspan dy="-0.1875em"> = ∫</tspan><tspan dy="0.25em" font-size="75%">C₁</tspan><tspan dy="-0.1875em"> − ∫</tspan><tspan dy="0.25em" font-size="75%">C₂</tspan></text>
+  <line x1="290" y1="22" x2="290" y2="236" stroke="#e4e1d8" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="436" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">構造位勢函數：驗證 fₓ(x, y) = P(x, y)</text>
+  <path d="M 314,132 C 312,62 396,38 476,46 C 546,54 562,108 552,162 C 540,210 448,216 378,202 C 330,192 316,166 314,132 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <circle cx="456" cy="118" r="46" fill="#ccfbf1" fill-opacity="0.45" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="456" y="65" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">開球 B<tspan dy="0.25em" font-size="75%">ε</tspan><tspan dy="-0.1875em">(x, y) ⊂ D</tspan></text>
+  <path d="M 350,158 C 378,154 405,112 456,118" fill="none" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#s4-b)"/>
+  <line x1="456" y1="118" x2="492" y2="118" stroke="#dc2626" stroke-width="2.8" marker-end="url(#s4-r)"/>
+  <circle cx="350" cy="158" r="4.2" fill="#1f2933"/>
+  <circle cx="456" cy="118" r="4.2" fill="#1e3a8a"/>
+  <circle cx="494" cy="118" r="4.2" fill="#dc2626"/>
+  <text x="342" y="176" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f2933">定點 A</text>
+  <text x="394" y="114" font-size="11.5" font-weight="700" fill="#1e3a8a">C₀</text>
+  <text x="444" y="138" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1e3a8a" paint-order="stroke" stroke="#fff" stroke-width="3">(x, y)</text>
+  <text x="514" y="138" text-anchor="middle" font-size="11.2" font-weight="700" fill="#dc2626" paint-order="stroke" stroke="#fff" stroke-width="3">(x+h, y)</text>
+  <text x="476" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">Lₕ</text>
+  <text x="436" y="232" text-anchor="middle" font-size="11.2" fill="#334155">f(x+h, y) − f(x, y) = ∫ₓˣ⁺ʰ P(t, y) dt</text>
+</svg>
+  <figcaption>圖 4：定理 4 證明之幾何核心。左圖將從 $A$ 到 $B$ 的 $C_1$ 與反向曲線 $-C_2$ 拼接成封閉迴路 $C=C_1\cup(-C_2)$，直接打通路徑無關與閉迴路為零的等價性；右圖利用 $D$ 為開集的性質，在點 $(x,y)$ 的開球內接上一小段水平線段 $L_h$，將差商 $\frac{f(x+h,y)-f(x,y)}{h}$ 精確化為一維平均積分以證得 $f_x=P$。</figcaption>
+</figure>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 12（運用線積分基本定理秒解複雜曲線積分）</span>
+  <p>已知純量函數 $f(x,y,z) = x^2 y + \sin(yz) + e^{xz}$。</p>
+  <ol>
+    <li>計算 $\displaystyle\int_C \nabla f\cdot d\mathbf{r}$，其中 $C$ 為空間曲線 $\mathbf{r}(t) = \left(\cos(\pi t),\, t^3,\, \sin\!\left(\frac{\pi}{2}t\right)\right)$，$0\le t\le 1$。</li>
+    <li>計算 $\displaystyle\oint_{\Gamma} \nabla f\cdot d\mathbf{r}$，其中 $\Gamma$ 為任意平滑封閉空間曲線。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 若硬算出 $\nabla f$ 並代入 $\mathbf{r}(t)$ 展開積分，將會出現極為繁複的三角與指數合成項。但 $f\in C^1(\mathbb{R}^3)$，故直接套用定理 3（線積分基本定理），只需讀取起點與終點坐標！</p>
+    <ul>
+      <li>起點（$t=0$）：$A = \mathbf{r}(0) = (\cos 0,\, 0^3,\, \sin 0) = (1, 0, 0)$；</li>
+      <li>終點（$t=1$）：$B = \mathbf{r}(1) = (\cos\pi,\, 1^3,\, \sin\frac{\pi}{2}) = (-1, 1, 1)$。</li>
+    </ul>
+    <p>分別代入 $f(x,y,z) = x^2y + \sin(yz) + e^{xz}$：</p>
+    $$f(A) = f(1,0,0) = 1^2\cdot 0 + \sin 0 + e^0 = 1,$$
+    $$f(B) = f(-1,1,1) = (-1)^2\cdot 1 + \sin(1) + e^{-1} = 1 + \sin 1 + e^{-1}.$$
+    <p>兩者相減即得答案：</p>
+    $$\int_C \nabla f\cdot d\mathbf{r} = f(B) - f(A) = (1 + \sin 1 + e^{-1}) - 1 = \sin 1 + e^{-1}.$$
+    <p><strong>(2)</strong> 因為 $\Gamma$ 是封閉曲線（起點與終點重合，$B=A$），由定理 3 或定理 4(3) 立即得</p>
+    $$\oint_{\Gamma} \nabla f\cdot d\mathbf{r} = f(A) - f(A) = 0.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 13（物理應用：萬有引力場作功與機械能守恆定律推導）</span>
+  <p>設質量為 $M$ 的星球固定於原點，質量為 $m$ 的太空探測器在萬有引力場 $\mathbf{F}(\mathbf{r}) = -\dfrac{GMm}{\|\mathbf{r}\|^3}\,\mathbf{r}$（定義於 $\mathbb{R}^3\setminus\{\mathbf{0}\}$）中運動。</p>
+  <ol>
+    <li>若探測器沿任意不通過原點的平滑軌道 $C$，從距離原點 $r_1\gt 0$ 處移至距離原點 $r_2\gt 0$ 處，求萬有引力對探測器所作的功 $W$。</li>
+    <li>若探測器僅受此保守力 $\mathbf{F}=\nabla U$（其中物理位能 $V = -U = -\dfrac{GMm}{\|\mathbf{r}\|}$）作用，利用牛頓第二運動定律 $\mathbf{F}(\mathbf{r}(t)) = m\mathbf{r}''(t)$ 與線積分基本定理，證明探測器的總機械能（動能 $+$ 位能）沿軌道恆守恆：
+    $$\frac{1}{2}m\|\mathbf{r}'(b)\|^2 + V\bigl(\mathbf{r}(b)\bigr) = \frac{1}{2}m\|\mathbf{r}'(a)\|^2 + V\bigl(\mathbf{r}(a)\bigr).$$</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 由例題 2(2) 已驗證，在開連通區域 $\mathbb{R}^3\setminus\{\mathbf{0}\}$ 上，萬有引力場 $\mathbf{F}(\mathbf{r}) = \nabla U(\mathbf{r})$，其中位勢函數為 $U(\mathbf{r}) = \dfrac{GMm}{\|\mathbf{r}\|}$。設軌道起點為 $A$（$\|A\|=r_1$）、終點為 $B$（$\|B\|=r_2$），套用線積分基本定理：</p>
+    $$W = \int_C \mathbf{F}\cdot d\mathbf{r} = U(B) - U(A) = \frac{GMm}{r_2} - \frac{GMm}{r_1} = GMm\left(\frac{1}{r_2} - \frac{1}{r_1}\right).$$
+    <p>可見引力作功只取決於起終點到星心的距離，與軌道形狀（圓形、橢圓或雙曲線）毫無關係。</p>
+    <p><strong>(2)</strong> 沿探測器實際軌道 $\mathbf{r}(t)$（$t\in[a,b]$），用兩種方式計算力場作功 $W = \displaystyle\int_C \mathbf{F}\cdot d\mathbf{r}$：</p>
+    <ul>
+      <li><strong>方式一（牛頓第二定律 $\to$ 動能定理）</strong>：將 $\mathbf{F}(\mathbf{r}(t)) = m\mathbf{r}''(t)$ 代入定義，並利用 $\dfrac{d}{dt}\|\mathbf{r}'(t)\|^2 = \dfrac{d}{dt}\bigl(\mathbf{r}'(t)\cdot\mathbf{r}'(t)\bigr) = 2\mathbf{r}''(t)\cdot\mathbf{r}'(t)$（第 9 課定理 4）：
+      $$W = \int_a^b m\mathbf{r}''(t)\cdot\mathbf{r}'(t)\,dt = \int_a^b \frac{d}{dt}\left(\frac{1}{2}m\|\mathbf{r}'(t)\|^2\right)dt = \frac{1}{2}m\|\mathbf{r}'(b)\|^2 - \frac{1}{2}m\|\mathbf{r}'(a)\|^2.$$</li>
+      <li><strong>方式二（保守場線積分基本定理）</strong>：由 $\mathbf{F} = \nabla U = -\nabla V$，得
+      $$W = \int_C (-\nabla V)\cdot d\mathbf{r} = -\Bigl(V\bigl(\mathbf{r}(b)\bigr) - V\bigl(\mathbf{r}(a)\bigr)\Bigr) = V\bigl(\mathbf{r}(a)\bigr) - V\bigl(\mathbf{r}(b)\bigr).$$</li>
+    </ul>
+    <p>令兩式相等並移項，立得物理學最核心的<strong>機械能守恆定律</strong>：</p>
+    $$\frac{1}{2}m\|\mathbf{r}'(b)\|^2 + V\bigl(\mathbf{r}(b)\bigr) = \frac{1}{2}m\|\mathbf{r}'(a)\|^2 + V\bigl(\mathbf{r}(a)\bigr). \quad \blacksquare$$
+  </div></details>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、保守場判別、非單連通反例與位勢函數系統求法</h2>
+
+<h3>5.1 保守場的必要條件：混合偏導數對稱性（完整證明）</h3>
+<p>給定一個具體的向量場 $\mathbf{F}=(P,Q)$ 或 $\mathbf{F}=(P,Q,R)$，我們不可能去測試每一條封閉曲線的積分是不是都為零。有沒有一個只靠<strong>偏微分</strong>就能瞬間篩掉非保守場的檢驗法則？答案來自<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課</a>的 Clairaut 定理：如果 $\mathbf{F}$ 真的來自某個 $C^2$ 位勢函數的梯度，那麼它的交叉偏導數勢必對稱相等！</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 5（保守場的必要條件：二維 $Q_x=P_y$ 與三維旋度為零 $\nabla\times\mathbf{F}=\mathbf{0}$）</span>
+  <ol>
+    <li><strong>二維必要條件</strong>：設 $\mathbf{F}(x,y)=(P(x,y),Q(x,y))$ 為開區域 $D\subset\mathbb{R}^2$ 上的 $C^1$ 保守向量場（即存在 $f\in C^2(D)$ 使得 $\nabla f=\mathbf{F}$），則在 $D$ 上處處滿足
+    $$\frac{\partial Q}{\partial x} = \frac{\partial P}{\partial y} \qquad \bigl(\text{簡記 } Q_x = P_y\bigr).$$</li>
+    <li><strong>三維必要條件（無旋條件）</strong>：設 $\mathbf{F}(x,y,z)=(P,Q,R)$ 為開區域 $E\subset\mathbb{R}^3$ 上的 $C^1$ 保守向量場，則在 $E$ 上處處滿足三組交叉偏導數等式
+    $$\frac{\partial R}{\partial y} = \frac{\partial Q}{\partial z}, \qquad \frac{\partial P}{\partial z} = \frac{\partial R}{\partial x}, \qquad \frac{\partial Q}{\partial x} = \frac{\partial P}{\partial y}.$$
+    若將三維向量場的<strong>旋度（curl）</strong>定義為形式行列式
+    $$\nabla\times\mathbf{F} := \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ \dfrac{\partial}{\partial x} & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z} \\ P & Q & R \end{vmatrix} = \left(\frac{\partial R}{\partial y}-\frac{\partial Q}{\partial z},\; \frac{\partial P}{\partial z}-\frac{\partial R}{\partial x},\; \frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right),$$
+    則三維必要條件可精簡寫成<strong>旋度恆為零向量</strong>：$\nabla\times\mathbf{F} = \mathbf{0}$。</li>
+  </ol>
+  <details><summary>看完整證明</summary><div>
+    <p><strong>證明</strong>：先證二維情形。因 $\mathbf{F}=(P,Q)=\nabla f$ 且 $\mathbf{F}\in C^1(D)$，故 $f_x = P$、$f_y = Q$，且二階混合偏導數 $f_{xy} = \dfrac{\partial}{\partial y}(f_x) = P_y$ 與 $f_{yx} = \dfrac{\partial}{\partial x}(f_y) = Q_x$ 在開區域 $D$ 上皆存在且連續。由<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課</a>定理 6（Clairaut 混合偏導數對稱定理），在 $D$ 上處處有 $f_{xy} = f_{yx}$，亦即</p>
+    $$\frac{\partial P}{\partial y} = \frac{\partial Q}{\partial x}.$$
+    <p>再證三維情形。由 $\mathbf{F}=(P,Q,R)=\nabla f = (f_x, f_y, f_z)$ 與 $\mathbf{F}\in C^1(E)$，二階混合偏導數在開集 $E$ 上皆連續，對三對變數 $(y,z)$、$(z,x)$、$(x,y)$ 逐一套用第 10 課 Clairaut 定理：</p>
+    $$\frac{\partial R}{\partial y} = f_{zy} = f_{yz} = \frac{\partial Q}{\partial z}, \qquad \frac{\partial P}{\partial z} = f_{xz} = f_{zx} = \frac{\partial R}{\partial x}, \qquad \frac{\partial Q}{\partial x} = f_{yx} = f_{xy} = \frac{\partial P}{\partial y}.$$
+    <p>將這三組等式代回旋度定義，三個分量同時歸零，故 $\nabla\times\mathbf{F} = (0,0,0) = \mathbf{0}$。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<p>請務必看清定理 5 的邏輯方向：它是<strong>必要條件</strong>（保守 $\implies Q_x=P_y$），換句話說，它的逆否命題威力極大——只要找到任何一點使 $Q_x \ne P_y$（或 $\nabla\times\mathbf{F}\ne\mathbf{0}$），就可以<strong>立刻宣判 $\mathbf{F}$ 不是保守場</strong>！例如例題 11 的 $\mathbf{F}=(y,2x)$ 滿足 $Q_x=2\ne 1=P_y$，瞬間便知其絕非保守場。</p>
+
+<h3>5.2 經典非單連通反例：去心平面上的渦旋場（為什麼區域拓撲至關重要？）</h3>
+<p>現在面臨一個決定性的問題：反過來，如果某個 $C^1$ 向量場在整個定義域 $D$ 上處處滿足 $Q_x = P_y$，它是不是<strong>一定</strong>是保守場？</p>
+<p><strong>絕對不一定！</strong>答案深刻地取決於定義域 $D$ 的幾何拓撲形狀——區域裡有沒有「破洞」。以下這個反例是整個向量微積分最著名、也最不容錯過的警世名例：</p>
+
+<div class="box warn">
+  <span class="label">⚠️ 經典反例：去心平面上的渦旋場（滿足 $Q_x = P_y$ 卻非保守場！）</span>
+  <p>考慮定義在去心平面 $D = \mathbb{R}^2\setminus\{(0,0)\}$ 上的 $C^\infty$ <strong>渦旋場（vortex field）</strong>：</p>
+  $$\mathbf{F}(x,y) = \bigl(P(x,y),\, Q(x,y)\bigr) = \left(\frac{-y}{x^2+y^2},\; \frac{x}{x^2+y^2}\right).$$
+  <ol>
+    <li><strong>交叉偏導數處處相等</strong>：在 $D = \mathbb{R}^2\setminus\{(0,0)\}$ 上直接計算偏導數：
+    $$\frac{\partial Q}{\partial x} = \frac{1\cdot(x^2+y^2) - x\cdot 2x}{(x^2+y^2)^2} = \frac{y^2 - x^2}{(x^2+y^2)^2}, \qquad \frac{\partial P}{\partial y} = \frac{(-1)\cdot(x^2+y^2) - (-y)\cdot 2y}{(x^2+y^2)^2} = \frac{y^2 - x^2}{(x^2+y^2)^2}.$$
+    兩者在整個定義域 $D$ 上<strong>分毫不差地相等</strong>（$Q_x = P_y$）！</li>
+    <li><strong>但沿單位圓逆時針積分非零</strong>：取單位圓 $C_1: \mathbf{r}(t)=(\cos t,\sin t)$（$0\le t\le 2\pi$），則 $x^2+y^2=1$、$\mathbf{r}'(t)=(-\sin t,\cos t)$，代入線積分：
+    $$\oint_{C_1} \mathbf{F}\cdot d\mathbf{r} = \int_0^{2\pi} \Bigl((-\sin t)(-\sin t) + (\cos t)(\cos t)\Bigr)\,dt = \int_0^{2\pi} (\sin^2 t + \cos^2 t)\,dt = \int_0^{2\pi} 1\,dt = 2\pi \ne 0.$$</li>
+    <li><strong>結論</strong>：由定理 4(3)，存在一條閉曲線使線積分為 $2\pi\ne 0$，因此 $\mathbf{F}$ 在去心平面 $\mathbb{R}^2\setminus\{(0,0)\}$ 上<strong>絕不是保守場</strong>，不可能存在任何定義於整個 $\mathbb{R}^2\setminus\{(0,0)\}$ 上的單值 $C^1$ 位勢函數 $f(x,y)$！</li>
+  </ol>
+  <p><strong>背後真相</strong>：在極坐標下，這個渦旋場其實就是「極角 $\theta$ 的梯度」（$d\theta = \frac{-y\,dx+x\,dy}{x^2+y^2}$）。但極角 $\theta$ 是<strong>多值函數</strong>——只要你繞著原點這個「破洞」走一圈回到原位，角度就會暴增 $2\pi$，無法在整個去心平面上無縫接回原本的函數值！唯有把平面限制在<strong>不包含原點破洞的單連通區域</strong>（例如右半平面 $x\gt 0$，或割去負 $x$ 軸的區域 $\mathbb{R}^2\setminus\{(x,0)\mid x\le 0\}$）上，極角函數 $\theta$ 才能單值且光滑地定義，此時任何不包圍原點的閉迴路（如圖 5 的 $C_2$）積分皆嚴格為 $0$。</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 580 264" width="580" height="264" style="max-width:580px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="渦旋場在去心平面繞原點與不繞原點雙迴路積分對比圖">
+  <defs>
+    <marker id="s5-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/></marker>
+    <marker id="s5-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/></marker>
+    <marker id="s5-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/></marker>
+    <marker id="s5-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/></marker>
+  </defs>
+  <text x="290" y="20" text-anchor="middle" font-size="13.2" font-weight="700" fill="#1e3a8a">去心平面 ℝ²\{(0,0)} 渦旋場：繞原點 (2π) vs 不繞原點 (0)</text>
+  <rect x="242.6" y="34" width="315.4" height="206" rx="10" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="405.0" y="52" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f766e">右半平面單連通子區域 (x &gt; 0)</text>
+  <line x1="28" y1="140.0" x2="554" y2="140.0" stroke="#64748b" stroke-width="1.3" marker-end="url(#s5-ax)"/>
+  <line x1="195.0" y1="244" x2="195.0" y2="36" stroke="#64748b" stroke-width="1.3" marker-end="url(#s5-ax)"/>
+  <text x="558" y="144.0" font-size="12" fill="#64748b" font-style="italic">x</text>
+  <text x="201.0" y="44" font-size="12" fill="#64748b" font-style="italic">y</text>
+  <line x1="71.8" y1="218.4" x2="76.6" y2="226.0" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="71.8" y1="179.2" x2="74.5" y2="187.8" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="71.8" y1="140.0" x2="71.8" y2="149.0" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="71.8" y1="100.8" x2="69.1" y2="109.4" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="71.8" y1="61.6" x2="67.0" y2="69.2" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="111.0" y1="218.4" x2="117.1" y2="225.0" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="111.0" y1="179.2" x2="114.8" y2="187.4" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="111.0" y1="140.0" x2="111.0" y2="149.3" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="111.0" y1="100.8" x2="107.2" y2="109.0" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="111.0" y1="61.6" x2="104.9" y2="68.2" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="150.2" y1="218.4" x2="158.0" y2="222.9" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="150.2" y1="179.2" x2="158.9" y2="189.1" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="150.2" y1="140.0" x2="150.2" y2="157.5" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="150.2" y1="100.8" x2="141.5" y2="110.7" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="150.2" y1="61.6" x2="142.4" y2="66.1" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="189.4" y1="218.4" x2="199.3" y2="219.1" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="189.4" y1="179.2" x2="209.0" y2="182.0" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="189.4" y1="100.8" x2="169.8" y2="103.6" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="189.4" y1="61.6" x2="179.5" y2="62.3" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="228.6" y1="218.4" x2="237.0" y2="214.8" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="228.6" y1="179.2" x2="240.1" y2="169.3" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="228.6" y1="140.0" x2="228.6" y2="118.0" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="228.6" y1="100.8" x2="217.1" y2="90.9" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="228.6" y1="61.6" x2="220.2" y2="58.0" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="267.8" y1="218.4" x2="274.4" y2="212.3" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="267.8" y1="179.2" x2="272.3" y2="170.9" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="267.8" y1="140.0" x2="267.8" y2="129.2" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="267.8" y1="100.8" x2="263.3" y2="92.5" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="267.8" y1="61.6" x2="261.2" y2="55.5" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="307.0" y1="218.4" x2="312.2" y2="211.0" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="307.0" y1="179.2" x2="310.0" y2="170.7" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="307.0" y1="140.0" x2="307.0" y2="131.0" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="307.0" y1="100.8" x2="304.0" y2="92.3" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="307.0" y1="61.6" x2="301.8" y2="54.2" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="346.2" y1="218.4" x2="350.3" y2="210.4" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="346.2" y1="179.2" x2="348.5" y2="170.5" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="346.2" y1="140.0" x2="346.2" y2="131.0" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="346.2" y1="100.8" x2="343.9" y2="92.1" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="346.2" y1="61.6" x2="342.1" y2="53.6" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="385.4" y1="218.4" x2="388.8" y2="210.1" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="385.4" y1="179.2" x2="387.2" y2="170.4" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="385.4" y1="140.0" x2="385.4" y2="131.0" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="385.4" y1="100.8" x2="383.6" y2="92.0" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="385.4" y1="61.6" x2="382.0" y2="53.3" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="424.6" y1="218.4" x2="427.5" y2="209.9" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="424.6" y1="179.2" x2="426.1" y2="170.3" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="424.6" y1="140.0" x2="424.6" y2="131.0" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="424.6" y1="100.8" x2="423.1" y2="91.9" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="424.6" y1="61.6" x2="421.7" y2="53.1" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="463.8" y1="218.4" x2="466.3" y2="209.8" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="463.8" y1="179.2" x2="465.1" y2="170.3" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="463.8" y1="140.0" x2="463.8" y2="131.0" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="463.8" y1="100.8" x2="462.5" y2="91.9" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="463.8" y1="61.6" x2="461.3" y2="53.0" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="503.0" y1="218.4" x2="505.2" y2="209.7" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="503.0" y1="179.2" x2="504.1" y2="170.3" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="503.0" y1="140.0" x2="503.0" y2="131.0" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="503.0" y1="100.8" x2="501.9" y2="91.9" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <line x1="503.0" y1="61.6" x2="500.8" y2="52.9" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#s5-v)"/>
+  <circle cx="195.0" cy="140.0" r="56.0" fill="#dbeafe" fill-opacity="0.22" stroke="#1e3a8a" stroke-width="2.5"/>
+  <line x1="199.0" y1="84.0" x2="190.0" y2="84.0" stroke="#1e3a8a" stroke-width="2.5" marker-end="url(#s5-b)"/>
+  <line x1="191.0" y1="196.0" x2="200.0" y2="196.0" stroke="#1e3a8a" stroke-width="2.5" marker-end="url(#s5-b)"/>
+  <circle cx="195.0" cy="140.0" r="5.5" fill="#fff" stroke="#dc2626" stroke-width="2.2"/>
+  <line x1="191.0" y1="136.0" x2="199.0" y2="144.0" stroke="#dc2626" stroke-width="2"/>
+  <line x1="191.0" y1="144.0" x2="199.0" y2="136.0" stroke="#dc2626" stroke-width="2"/>
+  <text x="195.0" y="162.0" text-anchor="middle" font-size="11.2" font-weight="700" fill="#dc2626" paint-order="stroke" stroke="#fff" stroke-width="3">奇異點 (0, 0)</text>
+  <circle cx="363.0" cy="140.0" r="47.6" fill="#ccfbf1" fill-opacity="0.35" stroke="#0f766e" stroke-width="2.5"/>
+  <line x1="367.0" y1="92.4" x2="358.0" y2="92.4" stroke="#0f766e" stroke-width="2.5" marker-end="url(#s5-t)"/>
+  <line x1="359.0" y1="187.6" x2="368.0" y2="187.6" stroke="#0f766e" stroke-width="2.5" marker-end="url(#s5-t)"/>
+  <circle cx="363.0" cy="140.0" r="3.2" fill="#0f766e"/>
+  <text x="363.0" y="156.0" text-anchor="middle" font-size="10.8" fill="#0f766e" paint-order="stroke" stroke="#fff" stroke-width="2.5">(3, 0)</text>
+  <text x="127.0" y="96.0" text-anchor="end" font-size="12" font-weight="700" fill="#1e3a8a" paint-order="stroke" stroke="#fff" stroke-width="3">C₁（繞原點）</text>
+  <text x="127.0" y="113.0" text-anchor="end" font-size="11.5" font-weight="700" fill="#1e3a8a" paint-order="stroke" stroke="#fff" stroke-width="3">∮ F·dr = 2π ≠ 0</text>
+  <text x="363.0" y="209.6" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#fff" stroke-width="3">C₂（不繞原點）：∮ F·dr = 0</text>
+  <text x="363.0" y="82.4" text-anchor="middle" font-size="11" fill="#0f766e" paint-order="stroke" stroke="#fff" stroke-width="3">局部勢 f = arctan(y/x)</text>
+</svg>
+  <figcaption>圖 5：渦旋場 $\mathbf{F}=\left(\frac{-y}{x^2+y^2},\frac{x}{x^2+y^2}\right)$ 在去心平面 $\mathbb{R}^2\setminus\{(0,0)\}$ 上的雙迴路對比。迴路 $C_1$ 逆時針包圍原點奇異點，積分得 $2\pi\ne 0$；迴路 $C_2$ 完全落於右半平面單連通子區域 $\{x\gt 0\}$ 內（不包圍原點），該處存在局部勢函數 $f(x,y)=\arctan(y/x)$，故 $\oint_{C_2}\mathbf{F}\cdot d\mathbf{r}=0$。</figcaption>
+</figure>
+
+<h3>5.3 充分條件：開矩形區域上 $Q_x=P_y \implies$ 保守場（完整構造證明）</h3>
+<p>渦旋場反例揭示了缺少的最後一塊拼圖：定義域不能有「洞」！如果區域 $D$ 是<strong>單連通（simply connected）</strong>的——直觀上指「$D$ 內部任意封閉曲線都可以不離開 $D$ 地連續收縮成一點」（平面上即沒有破洞的連通區域，例如整張平面 $\mathbb{R}^2$、開圓盤、開矩形）——那麼 $Q_x=P_y$ 確實足以保證 $\mathbf{F}$ 為保守場。</p>
+<p>在還沒有學到下一課的 Green 定理之前，我們已經可以在<strong>開矩形區域</strong>上給出一個極其優雅且完全嚴格的構造性證明，而且它正好完美動用了<a href="lesson_13_二重積分、極坐標變換與含參變數積分.html">本冊第 13 課</a>親手證明過的 <strong>Leibniz 積分號下微分法則</strong>！</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 6（保守場的充分條件：開矩形區域版完整證明與大綱邊界）</span>
+  <p><strong>版本 A（二維開矩形區域，本課完整證明）</strong>：設 $R = (a,b)\times(c,d)\subset\mathbb{R}^2$ 為開矩形（包含 $a=-\infty$ 或 $b=+\infty$ 等無界情形，特別涵蓋整個 $\mathbb{R}^2$），且 $\mathbf{F}(x,y)=(P(x,y),Q(x,y))$ 為 $R$ 上的 $C^1$ 向量場。若在 $R$ 上處處滿足</p>
+  $$\frac{\partial Q}{\partial x}(x,y) = \frac{\partial P}{\partial y}(x,y),$$
+  <p>則 $\mathbf{F}$ 在 $R$ 上必為<strong>保守向量場</strong>（即存在 $C^2$ 位勢函數 $f: R\to\mathbb{R}$ 使得 $\nabla f=\mathbf{F}$）。</p>
+  <p><strong>版本 B（一般拓撲單連通區域與高維推廣，本課不證）</strong>：更一般地，若 $D\subset\mathbb{R}^2$ 為任意<strong>開單連通區域</strong>且 $\mathbf{F}=(P,Q)\in C^1(D)$ 滿足 $Q_x=P_y$，則 $\mathbf{F}$ 在 $D$ 上保守（平面一般單連通區域之充分性將於<a href="lesson_16_Green定理、參數曲面與曲面積分.html">本冊第 16 課〈Green定理、參數曲面與曲面積分〉</a>透過 Green 定理補充）；在三維中，若 $E\subset\mathbb{R}^3$ 為開長方體（或開單連通區域，如整個 $\mathbb{R}^3$）且 $\mathbf{F}\in C^1(E)$ 滿足 $\nabla\times\mathbf{F}=\mathbf{0}$，則 $\mathbf{F}$ 在 $E$ 上保守。<em>（高維一般拓撲單連通區域之 Poincaré 引理本課不證；三維開長方體情形可仿版本 A 以三段坐標折線構造，星形區域二維構造則見例題 23。）</em></p>
+  <details><summary>看版本 A 完整證明（引用第 13 課 Leibniz 積分號下微分法則）</summary><div>
+    <p><strong>證明</strong>：在開矩形 $R=(a,b)\times(c,d)$ 內任選一個固定基準點 $(x_0,y_0)\in R$。對任意 $(x,y)\in R$，因為 $R$ 是矩形，連接 $(x_0,y_0)$ 先水平走到 $(x,y_0)$、再垂直走到 $(x,y)$ 的兩段折線<strong>必定完全落於 $R$ 內</strong>！沿此折線構造候選位勢函數：</p>
+    $$f(x,y) := \int_{x_0}^{x} P(u, y_0)\,du + \int_{y_0}^{y} Q(x, v)\,dv.$$
+    <p>我們直接驗證 $f_y(x,y) = Q(x,y)$ 與 $f_x(x,y) = P(x,y)$：</p>
+    <p><strong>第一步：驗證 $f_y(x,y) = Q(x,y)$。</strong></p>
+    <p>固定 $x\in(a,b)$，第一項 $\int_{x_0}^x P(u,y_0)\,du$ 不含變數 $y$，對 $y$ 偏微分為 $0$。對第二項，因 $v\mapsto Q(x,v)$ 連續，由<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課</a>定理 5（FTC I）直接對上限 $y$ 微分得：</p>
+    $$f_y(x,y) = 0 + \frac{\partial}{\partial y}\int_{y_0}^{y} Q(x, v)\,dv = Q(x,y).$$
+    <p><strong>第二步：驗證 $f_x(x,y) = P(x,y)$。</strong></p>
+    <p>固定 $y\in(c,d)$，對 $f(x,y)$ 兩項分別對 $x$ 偏微分：</p>
+    <ul>
+      <li>第一項由第 4 課 FTC I 立得 $\dfrac{\partial}{\partial x}\displaystyle\int_{x_0}^{x} P(u,y_0)\,du = P(x,y_0)$。</li>
+      <li>第二項 $\displaystyle\int_{y_0}^{y} Q(x,v)\,dv$ 是上下限固定（$y_0$ 與 $y$）、被積函數含參數 $x$ 的定積分！由於 $Q$ 與偏導數 $Q_x$ 在開矩形 $R$ 上皆連續（故在包含 $[x-\delta,x+\delta]\times[\min(y_0,y),\max(y_0,y)]$ 的閉子矩形上滿足 $C^1$ 條件），套用<a href="lesson_13_二重積分、極坐標變換與含參變數積分.html">本冊第 13 課</a>固定上下限 <strong>Leibniz 積分號下微分法則</strong>，將偏微分號直接拉進積分號內：
+      $$\frac{\partial}{\partial x}\int_{y_0}^{y} Q(x,v)\,dv = \int_{y_0}^{y} \frac{\partial Q}{\partial x}(x,v)\,dv.$$</li>
+    </ul>
+    <p>此時代入條件 $\dfrac{\partial Q}{\partial x}(x,v) = \dfrac{\partial P}{\partial y}(x,v)$，再用第 4 課 FTC II 對變數 $v$ 積出來：</p>
+    $$\int_{y_0}^{y} \frac{\partial Q}{\partial x}(x,v)\,dv = \int_{y_0}^{y} \frac{\partial P}{\partial v}(x,v)\,dv = P(x,y) - P(x,y_0).$$
+    <p>將兩項相加，基準項 $P(x,y_0)$ 完美相消：</p>
+    $$f_x(x,y) = P(x,y_0) + \bigl(P(x,y) - P(x,y_0)\bigr) = P(x,y).$$
+    <p>因此對所有 $(x,y)\in R$ 皆有 $\nabla f(x,y) = (P(x,y), Q(x,y)) = \mathbf{F}(x,y)$，且因 $P,Q\in C^1(R)$，故 $f\in C^2(R)$。證畢！$\blacksquare$</p>
+  </div></details>
+</div>
+
+<h3>5.4 位勢函數的兩大系統求法（2D 與 3D 實戰流程）</h3>
+<p>一旦確認 $C^1$ 向量場 $\mathbf{F}$ 在開矩形／單連通區域上滿足必要條件（2D $Q_x=P_y$；3D $\nabla\times\mathbf{F}=\mathbf{0}$），如何快速、零失誤地求出位勢函數 $f$？實戰中有兩套相輔相成的系統方法：</p>
+
+<div class="box tip">
+  <span class="label">💡 位勢函數兩大系統求法</span>
+  <ol>
+    <li><strong>方法一：逐次偏積分法（最通用，2D 與 3D 皆適用）</strong>
+      <ul>
+        <li><strong>2D 流程</strong>：(i) 由 $f_x = P$ 對 $x$ 偏積分得 $f(x,y) = \int P(x,y)\,dx + g(y)$（切記常數項是「與 $x$ 無關的任意函數 $g(y)$」，不可只寫常數 $C$！）；(ii) 對 $y$ 偏微分並令其等於 $Q(x,y)$，此時所有含 $x$ 的項<strong>必須完全相消</strong>（若沒消掉就代表算錯或非保守場），解出 $g'(y)$；(iii) 積分得 $g(y)$，補上常數 $C$。</li>
+        <li><strong>3D 流程</strong>：(i) 由 $f_x = P$ 對 $x$ 偏積分得 $f(x,y,z) = \int P\,dx + g(y,z)$；(ii) 對 $y$ 偏微分令等於 $Q$，解出 $g_y(y,z)$ 再對 $y$ 積分得 $g(y,z) = \cdots + h(z)$；(iii) 對 $z$ 偏微分令等於 $R$，解出 $h'(z)$ 並積分得 $h(z) = \cdots + C$。</li>
+      </ul>
+    </li>
+    <li><strong>方法二：基準點折線／直線積分法（無需解待定函數，適合直接代公式）</strong>
+      <ul>
+        <li><strong>原點折線公式</strong>（當原點 $(0,0)$ 落於定義域矩形內時，直接取定理 6 證明之構造式）：
+        $$f(x,y) = \int_0^x P(u,0)\,du + \int_0^y Q(x,v)\,dv \qquad \bigl(\text{若原點不在定義域，改取點 }(x_0,y_0)\bigr).$$</li>
+        <li><strong>星形直線積分公式</strong>（當定義域對原點呈星形，如整個 $\mathbb{R}^2$ 或 $\mathbb{R}^3$，沿直線段 $\mathbf{r}(t)=t\mathbf{x}$ 積分）：
+        $$f(\mathbf{x}) = \int_0^1 \mathbf{F}(t\mathbf{x})\cdot\mathbf{x}\,dt = \int_0^1 \Bigl(x P(tx,ty) + y Q(tx,ty)\Bigr)\,dt.$$
+        （上式寫的是二維展開；三維時再加上 $zR$，且 $P,Q,R$ 都在 $(tx,ty,tz)$ 取值。）</li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 14（二維保守場判別、逐次偏積分法與複雜路徑求值）</span>
+  <p>設二維向量場 $\mathbf{F}(x,y) = \bigl(2xy + y^3,\; x^2 + 3xy^2 + \cos y\bigr)$。</p>
+  <ol>
+    <li>檢驗 $\mathbf{F}$ 在 $\mathbb{R}^2$ 上是否為保守場。</li>
+    <li>若為保守場，用<strong>逐次偏積分法</strong>求出全部位勢函數 $f(x,y)$。</li>
+    <li>計算 $\displaystyle\int_C \mathbf{F}\cdot d\mathbf{r}$，其中 $C$ 為曲線 $x = \sin t,\ y = t$（$0\le t\le\dfrac{\pi}{2}$）。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 這裡 $P(x,y)=2xy+y^3$、$Q(x,y)=x^2+3xy^2+\cos y$，兩者在單連通的整張平面 $\mathbb{R}^2$ 上皆為 $C^1$ 函數。檢驗交叉偏導數：</p>
+    $$\frac{\partial Q}{\partial x} = 2x + 3y^2, \qquad \frac{\partial P}{\partial y} = 2x + 3y^2.$$
+    <p>因在整個開矩形 $\mathbb{R}^2=(-\infty,\infty)^2$ 上處處滿足 $Q_x = P_y$，由定理 6 知 $\mathbf{F}$ 在 $\mathbb{R}^2$ 上確實為<strong>保守向量場</strong>。</p>
+    <p><strong>(2)</strong> 用逐次偏積分法求位勢函數 $f(x,y)$：</p>
+    <p>第一步：由 $f_x = 2xy + y^3$ 對 $x$ 偏積分（把 $y$ 視為常數）：</p>
+    $$f(x,y) = \int (2xy + y^3)\,dx = x^2 y + x y^3 + g(y).$$
+    <p>第二步：將上式對 $y$ 偏微分，並與 $Q(x,y)$ 比較：</p>
+    $$f_y(x,y) = x^2 + 3xy^2 + g'(y) = x^2 + 3xy^2 + \cos y.$$
+    <p>兩側含 $x$ 的項 $x^2 + 3xy^2$ 完美消去，僅剩 $g'(y) = \cos y$，積分得 $g(y) = \sin y + C$。因此全部位勢函數為</p>
+    $$f(x,y) = x^2 y + x y^3 + \sin y + C \qquad (C\in\mathbb{R}).$$
+    <p><strong>(3)</strong> 讀取曲線 $C$ 的起點與終點：$t=0$ 時 $A=(\sin 0, 0)=(0,0)$；$t=\frac{\pi}{2}$ 時 $B=(\sin\frac{\pi}{2},\frac{\pi}{2})=(1,\frac{\pi}{2})$。取 $C=0$ 套用線積分基本定理：</p>
+    $$\int_C \mathbf{F}\cdot d\mathbf{r} = f\!\left(1,\frac{\pi}{2}\right) - f(0,0) = \left(1^2\cdot\frac{\pi}{2} + 1\cdot\frac{\pi^3}{8} + \sin\frac{\pi}{2}\right) - 0 = \frac{\pi}{2} + \frac{\pi^3}{8} + 1.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 15（原點折線積分法與星形直線積分法對比）</span>
+  <p>考慮定義在 $\mathbb{R}^2$ 上的向量場 $\mathbf{F}(x,y) = \bigl(e^x\cos y + 2x,\; -e^x\sin y + 3y^2\bigr)$。先確認其為保守場，再分別用<strong>原點折線積分法</strong>與<strong>星形直線積分法</strong>求滿足 $f(0,0)=0$ 的位勢函數 $f(x,y)$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>保守性確認</strong>：$P = e^x\cos y + 2x$、$Q = -e^x\sin y + 3y^2$ 在 $\mathbb{R}^2$ 上為 $C^1$，且</p>
+    $$Q_x = -e^x\sin y, \qquad P_y = -e^x\sin y \implies Q_x = P_y.$$
+    <p>由定理 6 知 $\mathbf{F}$ 在 $\mathbb{R}^2$ 上保守。</p>
+    <p><strong>方法一：原點折線積分法</strong>（先從 $(0,0)$ 水平走到 $(x,0)$，再垂直走到 $(x,y)$）：</p>
+    $$\begin{aligned}
+    f(x,y) &= \int_0^x P(u,0)\,du + \int_0^y Q(x,v)\,dv \\
+    &= \int_0^x (e^u\cos 0 + 2u)\,du + \int_0^y (-e^x\sin v + 3v^2)\,dv \\
+    &= \Bigl[e^u + u^2\Bigr]_0^x + \Bigl[e^x\cos v + v^3\Bigr]_{v=0}^{v=y} \\
+    &= (e^x + x^2 - 1) + (e^x\cos y + y^3 - e^x) = e^x\cos y + x^2 + y^3 - 1.
+    \end{aligned}$$
+    <p><strong>方法二：星形直線積分法</strong>（沿直線段 $(tx,ty)$，$0\le t\le 1$ 積分）：</p>
+    $$\begin{aligned}
+    f(x,y) &= \int_0^1 \Bigl(x\bigl(e^{tx}\cos(ty) + 2tx\bigr) + y\bigl(-e^{tx}\sin(ty) + 3t^2 y^2\bigr)\Bigr)\,dt \\
+    &= \int_0^1 \Bigl(\bigl(x e^{tx}\cos(ty) - y e^{tx}\sin(ty)\bigr) + 2x^2 t + 3y^3 t^2\Bigr)\,dt.
+    \end{aligned}$$
+    <p>敏銳地觀察括號內的第一部分，它正好是 $\dfrac{d}{dt}\bigl(e^{tx}\cos(ty)\bigr) = x e^{tx}\cos(ty) - y e^{tx}\sin(ty)$！因此可直接積出：</p>
+    $$f(x,y) = \Bigl[e^{tx}\cos(ty) + x^2 t^2 + y^3 t^3\Bigr]_{t=0}^{t=1} = (e^x\cos y + x^2 + y^3) - (1 + 0 + 0) = e^x\cos y + x^2 + y^3 - 1.$$
+    <p>兩種方法算出的結果完全一致，且均滿足 $f(0,0)=0$ 與 $\nabla f = \mathbf{F}$。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 16（三維保守場旋度檢驗與三步逐次偏積分法）</span>
+  <p>檢驗三維向量場 $\mathbf{F}(x,y,z) = \bigl(2xz + y^2,\; 2xy + e^z,\; x^2 + y e^z + 3z^2\bigr)$ 在 $\mathbb{R}^3$ 上是否保守；若是，求出其位勢函數 $f(x,y,z)$，並計算沿任意平滑曲線從 $(1,0,0)$ 至 $(2,1,1)$ 的線積分。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>第一步：計算旋度 $\nabla\times\mathbf{F}$。</strong> 令 $P=2xz+y^2$、$Q=2xy+e^z$、$R=x^2+ye^z+3z^2$：</p>
+    $$\frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z} = e^z - e^z = 0, \qquad \frac{\partial P}{\partial z} - \frac{\partial R}{\partial x} = 2x - 2x = 0, \qquad \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = 2y - 2y = 0.$$
+    <p>故在整個 $\mathbb{R}^3$ 上 $\nabla\times\mathbf{F}=\mathbf{0}$，由定理 6（版本 B）知 $\mathbf{F}$ 為保守場（以下我們更將直接構造出位勢函數，本身即構成存在性之最直接證明！）。</p>
+    <p><strong>第二步：三步逐次偏積分法。</strong></p>
+    <ul>
+      <li>由 $f_x = 2xz + y^2$ 對 $x$ 偏積分得：
+      $$f(x,y,z) = x^2 z + x y^2 + g(y,z).$$</li>
+      <li>對 $y$ 偏微分並令等於 $Q = 2xy + e^z$：
+      $$f_y = 2xy + g_y(y,z) = 2xy + e^z \implies g_y(y,z) = e^z.$$
+      對 $y$ 偏積分（把 $z$ 視為常數），得 $g(y,z) = y e^z + h(z)$，於是
+      $$f(x,y,z) = x^2 z + x y^2 + y e^z + h(z).$$</li>
+      <li>對 $z$ 偏微分並令等於 $R = x^2 + y e^z + 3z^2$：
+      $$f_z = x^2 + y e^z + h'(z) = x^2 + y e^z + 3z^2 \implies h'(z) = 3z^2 \implies h(z) = z^3 + C.$$</li>
+    </ul>
+    <p>故全部位勢函數為 $f(x,y,z) = x^2 z + x y^2 + y e^z + z^3 + C$（心算求一次 $\nabla f$ 確認完全無誤）。</p>
+    <p><strong>第三步：套用線積分基本定理求值。</strong></p>
+    $$\int_C \mathbf{F}\cdot d\mathbf{r} = f(2,1,1) - f(1,0,0) = (2^2\cdot 1 + 2\cdot 1^2 + 1\cdot e^1 + 1^3) - (0 + 0 + 0 + 0) = 7 + e.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 17（含未知參數之保守場反推問題）</span>
+  <p>設三維向量場 $\mathbf{F}(x,y,z) = \bigl(a x y^2 + z^3,\; 2x^2 y + b z,\; 3x z^2 + 4y\bigr)$ 在 $\mathbb{R}^3$ 上為保守場，求實數常數 $a, b$ 之值，寫出位勢函數，並計算 $\mathbf{F}$ 沿任意路徑從 $(0,1,2)$ 到 $(1,-1,1)$ 的線積分。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>由保守場必要條件 $\nabla\times\mathbf{F}=\mathbf{0}$，計算三個分量：</p>
+    <ul>
+      <li>$Q_x - P_y = 4xy - 2axy = (4 - 2a)xy = 0$ 對所有 $x,y\in\mathbb{R}$ 恆成立 $\implies 4 - 2a = 0 \implies a = 2$；</li>
+      <li>$R_y - Q_z = 4 - b = 0 \implies b = 4$；</li>
+      <li>$P_z - R_x = 3z^2 - 3z^2 = 0$（自動滿足）。</li>
+    </ul>
+    <p>代回 $a=2,\ b=4$，得 $\mathbf{F} = (2xy^2+z^3,\, 2x^2y+4z,\, 3xz^2+4y)$。用逐次偏積分法求位勢函數：</p>
+    <p>由 $f_x = 2xy^2 + z^3$ 得 $f = x^2 y^2 + x z^3 + g(y,z)$；由 $f_y = 2x^2 y + g_y = 2x^2 y + 4z \implies g_y = 4z \implies g(y,z) = 4yz + h(z)$；由 $f_z = 3xz^2 + 4y + h'(z) = 3xz^2 + 4y \implies h'(z) = 0 \implies h(z) = C$。</p>
+    <p>因此位勢函數為 $f(x,y,z) = x^2 y^2 + x z^3 + 4yz + C$。最後計算從 $(0,1,2)$ 到 $(1,-1,1)$ 的線積分：</p>
+    $$\int_C \mathbf{F}\cdot d\mathbf{r} = f(1,-1,1) - f(0,1,2) = \bigl(1\cdot 1 + 1\cdot 1 + 4(-1)(1)\bigr) - \bigl(0 + 0 + 4(1)(2)\bigr) = (-2) - 8 = -10.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 18（渦旋場雙迴路對比：繞原點與不繞原點的本質差異）</span>
+  <p>考慮渦旋場 $\mathbf{F}(x,y) = \left(\dfrac{-y}{x^2+y^2},\; \dfrac{x}{x^2+y^2}\right)$（定義於 $D=\mathbb{R}^2\setminus\{(0,0)\}$）。</p>
+  <ol>
+    <li>計算沿任意以原點為圓心、半徑為 $R\gt 0$ 的逆時針圓周 $C_R: x^2+y^2=R^2$ 的線積分 $\displaystyle\oint_{C_R} \mathbf{F}\cdot d\mathbf{r}$。</li>
+    <li>不透過暴力三角積分，說明為何沿位於右半平面、圓心在 $(3,0)$、半徑為 $1$ 的逆時針圓周 $C_2: (x-3)^2+y^2=1$ 的線積分 $\displaystyle\oint_{C_2} \mathbf{F}\cdot d\mathbf{r}$ 必然等於 $0$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 將圓周 $C_R$ 參數化為 $x=R\cos t,\ y=R\sin t$（$0\le t\le 2\pi$），則 $x^2+y^2=R^2$，$dx=-R\sin t\,dt$，$dy=R\cos t\,dt$。代入計算：</p>
+    $$\oint_{C_R} \mathbf{F}\cdot d\mathbf{r} = \int_0^{2\pi} \frac{-(R\sin t)(-R\sin t) + (R\cos t)(R\cos t)}{R^2}\,dt = \int_0^{2\pi} \frac{R^2(\sin^2 t+\cos^2 t)}{R^2}\,dt = \int_0^{2\pi} 1\,dt = 2\pi.$$
+    <p>注意結果竟然<strong>與半徑 $R$ 無關</strong>——無論圓圈拉得多大或縮得多小，只要逆時針繞著原點奇異點一圈，環量永遠是 $2\pi$！</p>
+    <p><strong>(2)</strong> 觀察圓周 $C_2: (x-3)^2+y^2=1$ 上所有點的 $x$ 坐標皆滿足 $2 \le x \le 4$，因此整條閉曲線 $C_2$ 完全落於開右半平面 $D_+ = \{(x,y)\in\mathbb{R}^2 \mid x \gt 0\}$ 之中！</p>
+    <p>在 $D_+$（不含任何 $x=0$ 的點）上，函數 $f(x,y) = \arctan\!\left(\dfrac{y}{x}\right)$ 處處為 $C^\infty$ 單值光滑函數，我們直接求其梯度驗證：</p>
+    $$f_x = \frac{1}{1+(y/x)^2}\cdot\left(-\frac{y}{x^2}\right) = \frac{-y}{x^2+y^2}, \qquad f_y = \frac{1}{1+(y/x)^2}\cdot\left(\frac{1}{x}\right) = \frac{x}{x^2+y^2}.$$
+    <p>這證明了<strong>限制在單連通區域 $D_+ = \{x\gt 0\}$ 上時，$\mathbf{F}$ 確實是保守場</strong>（位勢函數就是 $f(x,y)=\arctan(y/x)$）！由於 $C_2\subset D_+$ 為封閉曲線，由定理 3（線積分基本定理）立得</p>
+    $$\oint_{C_2} \mathbf{F}\cdot d\mathbf{r} = 0.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 19（巧妙拆解技巧：保守部 $+$ 簡單非保守剩餘項）</span>
+  <p>計算沿單位圓 $C: x^2+y^2=1$ 逆時針一圈的線積分：</p>
+  $$\oint_C \Bigl[(2xy + e^x - y)\,dx + (x^2 + \cos y + x)\,dy\Bigr].$$
+  <details><summary>看完整解答</summary><div>
+    <p>若直接代入 $x=\cos t,\ y=\sin t$，積分裡會出現 $e^{\cos t}\sin t$ 與 $\cos(\sin t)\cos t$ 等極難處理的項！先別急著硬算，檢查交叉偏導數：</p>
+    $$Q_x = 2x + 1, \qquad P_y = 2x - 1 \implies Q_x - P_y = 2 \ne 0.$$
+    <p>雖然整體不是保守場，但我們把向量場拆成兩半 $\mathbf{F} = \mathbf{F}_1 + \mathbf{F}_2$：</p>
+    $$\mathbf{F}_1(x,y) = (2xy + e^x,\; x^2 + \cos y), \qquad \mathbf{F}_2(x,y) = (-y,\; x).$$
+    <p>觀察第一部分 $\mathbf{F}_1$：它竟然是保守場！其位勢函數為 $f(x,y) = x^2 y + e^x + \sin y$（立即驗算：$f_x = 2xy+e^x$、$f_y = x^2+\cos y$），且在整個 $\mathbb{R}^2$ 上光滑。因此沿封閉單位圓 $C$ 的積分直接歸零：</p>
+    $$\oint_C \mathbf{F}_1\cdot d\mathbf{r} = 0.$$
+    <p>只剩下極其簡單的 $\mathbf{F}_2 = (-y,x)$，代入 $x=\cos t,\ y=\sin t$（$0\le t\le 2\pi$）：</p>
+    $$\oint_C (-y\,dx + x\,dy) = \int_0^{2\pi} \bigl((-\sin t)(-\sin t) + (\cos t)(\cos t)\bigr)\,dt = \int_0^{2\pi} 1\,dt = 2\pi.$$
+    <p>由第二類線積分的線性性，原積分 $= 0 + 2\pi = 2\pi$！這種「抽離保守部以消滅複雜項」的手法在實戰中屢試不爽。</p>
+  </div></details>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、常見錯誤、易錯反例與進階理論證明</h2>
+
+<div class="box warn">
+  <span class="label">⚠️ 六大經典錯誤與防錯檢核</span>
+  <ol>
+    <li><strong>混淆第一類與第二類線積分的微元</strong>：第一類線積分 $\int_C f\,ds$ 必乘速率因子 $\|\mathbf{r}'(t)\|\,dt$（有平方根）；第二類線積分 $\int_C \mathbf{F}\cdot d\mathbf{r}$ 則是與切向量 $\mathbf{r}'(t)\,dt$ 作內積（<strong>沒有</strong>平方根）。千萬別在第二類線積分裡多乘一個 $\|\mathbf{r}'(t)\|$！</li>
+    <li><strong>搞混兩類線積分對「反向定向」的反應</strong>：第一類線積分 $\int_{-C} f\,ds = +\int_C f\,ds$（不變號）；第二類線積分 $\int_{-C} \mathbf{F}\cdot d\mathbf{r} = -\int_C \mathbf{F}\cdot d\mathbf{r}$（必反號）。若題目給定「從 $B$ 走到 $A$」，參數化時務必確保起點對應下限 $a$、終點對應上限 $b$。</li>
+    <li><strong>看到 $Q_x=P_y$ 就直接斷言保守、漏查定義域奇異點</strong>：定理 6 的充分性需要定義域為開矩形或單連通區域！遇到分母含 $x^2+y^2$、$\ln r$ 或反三角函數時，務必先畫出奇異點位置，確認曲線是否繞過破洞或跨越不連續割線。</li>
+    <li><strong>誤把 $\arctan(y/x)$ 當成整個去心平面的全域位勢函數</strong>：$\arctan(y/x)$ 在整個 $y$ 軸（$x=0$）上沒有定義且跨越時會發生 $\pi$ 的跳躍（見例題 20）。只有在完全不碰 $y$ 軸的區域（如 $x\gt 0$ 或 $x\lt 0$）內，才能安全使用它！</li>
+    <li><strong>逐次偏積分法漏寫「剩餘變數函數 $g(y)$ 或 $g(y,z)$」</strong>：由 $f_x = P$ 對 $x$ 偏積分時，被微分消掉的不只是常數 $C$，而是所有不含 $x$ 的函數 $g(y)$（三維為 $g(y,z)$）。若只寫 $+C$，常會漏掉純 $y$ 或純 $z$ 的項！</li>
+    <li><strong>忽略「非保守場也可能是某些特定閉迴路積分為零」</strong>：定理 4(3) 要求「<strong>任意</strong>閉曲線積分為零」才等價於保守場。若算出一條特定閉曲線積分為 $0$，不能反推 $\mathbf{F}$ 保守；反之，只要找到<strong>一條</strong>閉曲線積分非零，就足以一票否決其保守性。</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 20（易錯反例：盲目套用 $\arctan(y/x)$ 導致上半圓積分算錯）</span>
+  <p>考慮渦旋場 $\mathbf{F}(x,y) = \left(\dfrac{-y}{x^2+y^2},\; \dfrac{x}{x^2+y^2}\right)$ 與單位圓上半部 $C: \mathbf{r}(t)=(\cos t,\sin t)$（$0\le t\le\pi$，從 $(1,0)$ 逆時針至 $(-1,0)$）。</p>
+  <p>某位同學這樣計算：<em>「因為 $\nabla\bigl(\arctan(y/x)\bigr) = \mathbf{F}$，由線積分基本定理得 $\int_C \mathbf{F}\cdot d\mathbf{r} = \arctan(0/(-1)) - \arctan(0/1) = 0 - 0 = 0$。」</em></p>
+  <ol>
+    <li>請以參數化直接計算正確的線積分值。</li>
+    <li>精準指出這位同學的邏輯錯在哪裡，並給出一個在包含 $C$ 之開單連通區域上真正合法的局部勢函數來重新驗證正確答案。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1) 正確參數計算</strong>：在 $C: (\cos t,\sin t)$（$0\le t\le\pi$）上，$x^2+y^2=1$、$dx=-\sin t\,dt$、$dy=\cos t\,dt$：</p>
+    $$\int_C \mathbf{F}\cdot d\mathbf{r} = \int_0^\pi \bigl((-\sin t)(-\sin t) + (\cos t)(\cos t)\bigr)\,dt = \int_0^\pi 1\,dt = \pi \ne 0.$$
+    <p><strong>(2) 錯誤診斷與合法局部勢函數</strong>：</p>
+    <p>線積分基本定理（定理 3）要求位勢函數 $f$ 必須在<strong>包含整條曲線 $C$ 的開區域</strong>上處處為 $C^1$ 函數。然而上半單位圓 $C$ 在 $t=\frac{\pi}{2}$ 時通過點 $(0,1)$，該點滿足 $x=0$，而 $f_{\text{錯}}(x,y)=\arctan(y/x)$ 在整個 $y$ 軸上無定義：當點沿 $C$ 從右側逼近 $(0,1)$ 時 $\arctan(y/x)\to +\frac{\pi}{2}$，剛跨過 $(0,1)$ 到左側時卻瞬間跳變成 $-\frac{\pi}{2}$，平白無故少了 $\pi$！</p>
+    <p><strong>合法修正</strong>：把定義域取為「挖掉負 $y$ 軸的開單連通區域」$D_1 = \mathbb{R}^2\setminus\{(0,y)\mid y\le 0\}$，整條上半圓 $C$ 完全位於 $D_1$ 內部。在 $D_1$ 上，取函數</p>
+    $$f(x,y) = \frac{\pi}{2} - 2\arctan\!\left(\frac{x}{\sqrt{x^2+y^2}+y}\right).$$
+    <p>在 $D_1$ 上恆有 $\sqrt{x^2+y^2}+y\gt 0$，所以 $f$ 處處可微；它就是取值在 $\left(-\frac{\pi}{2},\frac{3\pi}{2}\right)$ 的連續極角 $\theta$，且 $\nabla f=\mathbf{F}$。</p>
+    <p>在 $C$ 的起點 $(1,0)$ 處 $\theta=0$，沿上半圓平滑遞增至終點 $(-1,0)$ 處 $\theta=\pi$（中間跨越 $(0,1)$ 時 $\theta=\frac{\pi}{2}$ 完全連續可微），因此線積分基本定理給出 $\theta(-1,0) - \theta(1,0) = \pi - 0 = \pi$，與直接計算完全吻合！</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 21（易錯對比：反向參數化對第一類與第二類線積分的截然不同效應）</span>
+  <p>設 $C$ 為從 $(0,0)$ 至 $(3,4)$ 的直線段，$-C$ 為反向線段（從 $(3,4)$ 至 $(0,0)$）。給定純量函數 $f(x,y)=x+y$ 與向量場 $\mathbf{F}(x,y)=(x,y)$。請透過顯式參數化分別計算下列四個積分，直接對比兩類線積分對定向的反應：</p>
+  $$\int_C f\,ds, \qquad \int_{-C} f\,ds, \qquad \int_C \mathbf{F}\cdot d\mathbf{r}, \qquad \int_{-C} \mathbf{F}\cdot d\mathbf{r}.$$
+  <details><summary>看完整解答</summary><div>
+    <p><strong>正向曲線 $C$</strong>：取 $\mathbf{r}(t) = (3t, 4t)$（$0\le t\le 1$），則 $\mathbf{r}'(t)=(3,4)$，速率 $\|\mathbf{r}'(t)\| = \sqrt{3^2+4^2} = 5$。</p>
+    <ul>
+      <li>第一類線積分：$\displaystyle\int_C f\,ds = \int_0^1 (3t + 4t)\cdot 5\,dt = 35\int_0^1 t\,dt = \frac{35}{2}$。</li>
+      <li>第二類線積分：$\displaystyle\int_C \mathbf{F}\cdot d\mathbf{r} = \int_0^1 (3t, 4t)\cdot(3,4)\,dt = \int_0^1 25t\,dt = \frac{25}{2}$。</li>
+    </ul>
+    <p><strong>反向曲線 $-C$</strong>：取 $\tilde{\mathbf{r}}(u) = \bigl(3(1-u),\, 4(1-u)\bigr)$（$0\le u\le 1$），則 $\tilde{\mathbf{r}}'(u)=(-3,-4)$，但速率仍為正數 $\|\tilde{\mathbf{r}}'(u)\| = \sqrt{(-3)^2+(-4)^2} = 5$。</p>
+    <ul>
+      <li>第一類線積分：$\displaystyle\int_{-C} f\,ds = \int_0^1 \bigl(3(1-u)+4(1-u)\bigr)\cdot 5\,du = 35\int_0^1 (1-u)\,du = \frac{35}{2}$（<strong>保持不變</strong>）。</li>
+      <li>第二類線積分：$\displaystyle\int_{-C} \mathbf{F}\cdot d\mathbf{r} = \int_0^1 \bigl(3(1-u), 4(1-u)\bigr)\cdot(-3,-4)\,du = -25\int_0^1 (1-u)\,du = -\frac{25}{2}$（<strong>精確反號</strong>）。</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 22（進階理論證明：第二類線積分的 $ML$ 估計不等式與應用）</span>
+  <ol>
+    <li>設 $C$ 為長度為 $L$ 的分段平滑定向曲線，$\mathbf{F}$ 在 $C$ 上連續且存在常數 $M\ge 0$ 使得對一切點 $\mathbf{r}\in C$ 皆有 $\|\mathbf{F}(\mathbf{r})\|\le M$。證明 <strong>$ML$ 估計不等式</strong>：
+    $$\left|\int_C \mathbf{F}\cdot d\mathbf{r}\right| \le \int_C \|\mathbf{F}\|\,ds \le M\,L.$$</li>
+    <li>應用此不等式，證明沿半徑為 $2$ 的圓周 $C: x^2+y^2=4$，恆有
+    $$\left|\oint_C \left(\frac{\cos(xy)}{1+x^2+y^2}\,dx + \frac{\sin(xy)}{1+x^2+y^2}\,dy\right)\right| \le \frac{4\pi}{5}.$$</li>
+  </ol>
+  <details><summary>看完整證明</summary><div>
+    <p><strong>(1) 證明</strong>：先證單一平滑曲線 $C: \mathbf{r}(t)$（$a\le t\le b$）。由單變數定積分的三角不等式（第 4 課）與向量內積的 Cauchy–Schwarz 不等式 $|\mathbf{u}\cdot\mathbf{v}| \le \|\mathbf{u}\|\,\|\mathbf{v}\|$：</p>
+    $$\begin{aligned}
+    \left|\int_C \mathbf{F}\cdot d\mathbf{r}\right| &= \left|\int_a^b \mathbf{F}\bigl(\mathbf{r}(t)\bigr)\cdot\mathbf{r}'(t)\,dt\right| \le \int_a^b \bigl|\mathbf{F}\bigl(\mathbf{r}(t)\bigr)\cdot\mathbf{r}'(t)\bigr|\,dt \\
+    &\le \int_a^b \bigl\|\mathbf{F}\bigl(\mathbf{r}(t)\bigr)\bigr\|\,\|\mathbf{r}'(t)\|\,dt = \int_C \|\mathbf{F}\|\,ds.
+    \end{aligned}$$
+    <p>再利用 $\|\mathbf{F}(\mathbf{r}(t))\|\le M$ 與 $\|\mathbf{r}'(t)\|\ge 0$，由定積分單調性得：</p>
+    $$\int_C \|\mathbf{F}\|\,ds = \int_a^b \bigl\|\mathbf{F}\bigl(\mathbf{r}(t)\bigr)\bigr\|\,\|\mathbf{r}'(t)\|\,dt \le M\int_a^b \|\mathbf{r}'(t)\|\,dt = M\,L.$$
+    <p>若 $C = C_1\cup\cdots\cup C_k$ 為分段平滑曲線（總長 $L=\sum L_j$），對總和套用實數三角不等式 $\left|\sum \int_{C_j}\right| \le \sum \left|\int_{C_j}\right| \le \sum \int_{C_j}\|\mathbf{F}\|\,ds = \int_C \|\mathbf{F}\|\,ds \le \sum M L_j = M L$，證畢！$\blacksquare$</p>
+    <p><strong>(2) 應用</strong>：令 $\mathbf{F}(x,y) = \left(\dfrac{\cos(xy)}{1+x^2+y^2},\; \dfrac{\sin(xy)}{1+x^2+y^2}\right)$。在圓周 $C: x^2+y^2=4$ 上，每一點的場向量長度為常數：</p>
+    $$\|\mathbf{F}(x,y)\| = \frac{\sqrt{\cos^2(xy) + \sin^2(xy)}}{1 + 4} = \frac{1}{5} =: M.$$
+    <p>又半徑 $2$ 的圓周總弧長為 $L = 2\pi(2) = 4\pi$。直接套用 (1) 的 $ML$ 估計不等式立得</p>
+    $$\left|\oint_C \mathbf{F}\cdot d\mathbf{r}\right| \le M\,L = \frac{1}{5}\cdot 4\pi = \frac{4\pi}{5}.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 23（進階理論證明：星形區域上直線積分公式的嚴格驗證，二維 Poincaré 引理）</span>
+  <p>設開區域 $D\subset\mathbb{R}^2$ 關於原點呈<strong>星形（star-shaped with respect to the origin）</strong>，亦即對一切 $(x,y)\in D$ 與 $t\in[0,1]$，線段點 $(tx, ty)$ 皆落於 $D$ 內。設 $\mathbf{F}=(P,Q)\in C^1(D)$ 且在 $D$ 上處處滿足 $Q_x = P_y$。定義函數</p>
+  $$f(x,y) := \int_0^1 \Bigl(x\,P(tx, ty) + y\,Q(tx, ty)\Bigr)\,dt.$$
+  <p>利用<a href="lesson_13_二重積分、極坐標變換與含參變數積分.html">本冊第 13 課</a>固定上下限 Leibniz 積分號下微分法則與乘積微分律（或微積分基本定理），證明在 $D$ 上恆有 $f_x(x,y) = P(x,y)$ 與 $f_y(x,y) = Q(x,y)$。</p>
+  <details><summary>看完整證明</summary><div>
+    <p><strong>證明</strong>：固定任意 $(x_0,y_0)\in D$。因 $D$ 為開集且緊緻線段 $\{(tx_0,ty_0)\mid t\in[0,1]\}\subset D$，存在小鄰域使 $P, Q, P_x, P_y, Q_x, Q_y$ 在該鄰域與 $t\in[0,1]$ 上皆連續，故滿足第 13 課固定上下限 Leibniz 法則條件，可直接對參數 $x$ 在積分號下偏微分（套用乘積律與連鎖律）：</p>
+    $$f_x(x,y) = \int_0^1 \Bigl(P(tx,ty) + x\,t\,P_x(tx,ty) + y\,t\,Q_x(tx,ty)\Bigr)\,dt.$$
+    <p>關鍵一步：將已知條件 $Q_x(tx,ty) = P_y(tx,ty)$ 代入上式第三項：</p>
+    $$f_x(x,y) = \int_0^1 \Bigl(P(tx,ty) + t\bigl(x\,P_x(tx,ty) + y\,P_y(tx,ty)\bigr)\Bigr)\,dt.$$
+    <p>敏銳地辨認出括號中的 $x\,P_x(tx,ty) + y\,P_y(tx,ty)$，由第 11 課單參數連鎖律，它恰巧就是 $\dfrac{d}{dt}P(tx,ty)$！於是整個被積函數正好收合成一個完全導數（乘積律的逆運算）：</p>
+    $$P(tx,ty) + t\,\frac{d}{dt}P(tx,ty) = \frac{d}{dt}\Bigl(t\,P(tx,ty)\Bigr).$$
+    <p>由第 4 課微積分基本定理（FTC II）直接算出：</p>
+    $$f_x(x,y) = \int_0^1 \frac{d}{dt}\Bigl(t\,P(tx,ty)\Bigr)\,dt = \Bigl[t\,P(tx,ty)\Bigr]_{t=0}^{t=1} = 1\cdot P(x,y) - 0\cdot P(0,0) = P(x,y).$$
+    <p>完全對稱地，對 $y$ 在積分號下偏微分並代入 $P_y(tx,ty) = Q_x(tx,ty)$，即得</p>
+    $$f_y(x,y) = \int_0^1 \Bigl(Q(tx,ty) + t\bigl(x\,Q_x(tx,ty) + y\,Q_y(tx,ty)\bigr)\Bigr)\,dt = \int_0^1 \frac{d}{dt}\Bigl(t\,Q(tx,ty)\Bigr)\,dt = Q(x,y). \quad \blacksquare$$
+  </div></details>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、線積分與保守場決策速查表</h2>
+
+<table>
+  <tr><th>題型特徵</th><th>首選策略／核心公式</th><th>適用條件與防錯口訣</th></tr>
+  <tr><td>純量函數沿曲線累積（質量、質心、幕牆面積）</td><td>第一類線積分 $\int_C f\,ds = \int_a^b f(\mathbf{r}(t))\|\mathbf{r}'(t)\|\,dt$</td><td>$f$ 連續、$C$ 分段平滑；<strong>必乘 $\|\mathbf{r}'(t)\|$</strong>；定向無關（$\int_{-C}=\int_C$）</td></tr>
+  <tr><td>力場作功、流體環量或坐標形式 $\int_C P\,dx+Q\,dy(+R\,dz)$</td><td>先檢驗保守性（2D 測 $Q_x=P_y$；3D 測 $\nabla\times\mathbf{F}=\mathbf{0}$）</td><td><strong>先測保守再動手</strong>！非保守才乖乖參數化代入 $\int_a^b \mathbf{F}(\mathbf{r}(t))\cdot\mathbf{r}'(t)\,dt$</td></tr>
+  <tr><td>確認為保守場（已知 $\mathbf{F}=\nabla f$ 或單連通區內無旋）</td><td>線積分基本定理 $\int_C \mathbf{F}\cdot d\mathbf{r} = f(B) - f(A)$</td><td>$f\in C^1(D)$ 且<strong>整條曲線 $C\subset D$</strong>；閉曲線直接等於 $0$</td></tr>
+  <tr><td>滿足 $Q_x=P_y$（或無旋），但定義域含破洞／奇異點（如分母 $x^2+y^2$）</td><td>檢查曲線是否包圍奇異點：不包圍可取單連通局部勢得 $0$；包圍則直接參數化計算</td><td><strong>破洞陷阱</strong>：去心平面非單連通，渦旋場繞原點逆時針一圈為 $2\pi$，絕不可盲套 $\arctan(y/x)$</td></tr>
+  <tr><td>非保守場但被積函數含複雜保守項（如 $e^x, \cos y, 2xy$）</td><td>拆解為 $\mathbf{F} = \mathbf{F}_{\text{保守}} + \mathbf{F}_{\text{剩餘}}$，保守部用端點差（閉路歸零），僅算剩餘項</td><td>仰賴線性性 $\int_C(\mathbf{F}_1+\mathbf{F}_2)\cdot d\mathbf{r} = \int_C\mathbf{F}_1\cdot d\mathbf{r}+\int_C\mathbf{F}_2\cdot d\mathbf{r}$</td></tr>
+  <tr><td>系統求位勢函數 $f$</td><td>逐次偏積分法（最穩）或原點折線／星形直線積分法</td><td>2D 積分後加 $g(y)$、3D 加 $g(y,z)$ 與 $h(z)$；求完務必<strong>回代算 $\nabla f$ 驗算</strong></td></tr>
+  <tr><td>只求線積分絕對值上界（無法直接積分）</td><td>$ML$ 估計不等式 $\left|\int_C \mathbf{F}\cdot d\mathbf{r}\right| \le \int_C \|\mathbf{F}\|\,ds \le M\,L$</td><td>$C$ 長度 $L$ 有限且 $\mathbf{F}$ 在 $C$ 上連續滿足 $\|\mathbf{F}\|\le M$</td></tr>
+</table>
+
+<!-- ===================== 八 ===================== -->
+<h2>八、隨堂練習</h2>
+
+<ol class="practice">
+  <li><strong>流線方程式求解</strong>：求二維向量場 $\mathbf{F}(x,y) = (1,\, 2x)$ 在 $t=0$ 通過點 $(0,1)$ 的流線參數方程式與直角坐標軌跡方程式。<div class="answer-space"></div></li>
+  <li><strong>第一類線積分（圓弧）</strong>：計算第一類線積分 $\displaystyle\int_C xy\,ds$，其中 $C$ 為第一象限內半徑 $2$ 的四分之一圓弧 $x^2+y^2=4\ (x\ge 0,\ y\ge 0)$。<div class="answer-space"></div></li>
+  <li><strong>空間曲線第一類線積分</strong>：計算 $\displaystyle\int_C (1 + 2z)\,ds$，其中 $C$ 為空間曲線 $\mathbf{r}(t) = \left(t,\; \dfrac{2\sqrt{2}}{3}t^{3/2},\; \dfrac{1}{2}t^2\right)$，$0\le t\le 2$。<div class="answer-space"></div></li>
+  <li><strong>二維第二類線積分</strong>：計算 $\displaystyle\int_C (y\,dx - x\,dy)$，其中 $C$ 為拋物線 $y=x^2$ 上從 $(0,0)$ 至 $(2,4)$ 的弧段。<div class="answer-space"></div></li>
+  <li><strong>三維第二類線積分</strong>：計算 $\displaystyle\int_C (y\,dx + z\,dy + x\,dz)$，其中 $C$ 為由 $(1,0,0)$ 到 $(2,3,4)$ 的直線段。<div class="answer-space"></div></li>
+  <li><strong>二維保守場判別與求值</strong>：檢驗 $\mathbf{F}(x,y) = (3x^2 y + 2,\; x^3 + 4y)$ 在 $\mathbb{R}^2$ 上是否為保守場；若是，求出其位勢函數並計算沿任意平滑曲線從 $(1,0)$ 到 $(2,1)$ 的線積分。<div class="answer-space"></div></li>
+  <li><strong>三維保守場位勢函數</strong>：檢驗 $\mathbf{F}(x,y,z) = (yz + 1,\; xz + 2y,\; xy + 3z^2)$ 是否為保守場，求出位勢函數並計算從 $(0,0,0)$ 到 $(1,2,3)$ 的線積分。<div class="answer-space"></div></li>
+  <li><strong>渦旋場定向與部分圓弧積分</strong>：設渦旋場 $\mathbf{F}(x,y) = \left(\dfrac{-y}{x^2+y^2},\; \dfrac{x}{x^2+y^2}\right)$，分別計算：(a) 沿四分之一圓弧 $x=3\cos t,\ y=3\sin t$（$0\le t\le\frac{\pi}{2}$）的線積分；(b) 沿圓周 $x^2+y^2=9$ <strong>順時針</strong>一圈的線積分。<div class="answer-space"></div></li>
+</ol>
+
+<details><summary>看隨堂練習完整解答</summary><div>
+  <ol>
+    <li>流線滿足 $\dfrac{dx}{dt}=1$、$\dfrac{dy}{dt}=2x$，配合初始條件 $x(0)=0,\ y(0)=1$。由第一式得 $x(t)=t$；代入第二式得 $\dfrac{dy}{dt}=2t \implies y(t)=t^2+1$。參數解為 $\mathbf{r}(t)=(t,\, t^2+1)$（$t\in\mathbb{R}$），消去 $t$ 得軌跡方程式為拋物線 $y = x^2 + 1$。</li>
+    <li>參數化為 $x=2\cos t,\ y=2\sin t$（$0\le t\le\frac{\pi}{2}$），則 $ds = 2\,dt$：
+    $$\int_C xy\,ds = \int_0^{\pi/2} (2\cos t)(2\sin t)\cdot 2\,dt = 8\int_0^{\pi/2}\sin t\cos t\,dt = 8\left[\frac{1}{2}\sin^2 t\right]_0^{\pi/2} = 4.$$</li>
+    <li>先求切向量 $\mathbf{r}'(t) = (1,\, \sqrt{2}\,t^{1/2},\, t)$，計算速率（$t\ge 0$）：
+    $$\|\mathbf{r}'(t)\| = \sqrt{1^2 + 2t + t^2} = \sqrt{(1+t)^2} = 1 + t.$$
+    沿曲線 $1+2z = 1+t^2$，故
+    $$\int_C (1+2z)\,ds = \int_0^2 (1+t^2)(1+t)\,dt = \int_0^2 (1 + t + t^2 + t^3)\,dt = \left[t + \frac{t^2}{2} + \frac{t^3}{3} + \frac{t^4}{4}\right]_0^2 = 2 + 2 + \frac{8}{3} + 4 = \frac{32}{3}.$$</li>
+    <li>取參數化 $x=t,\ y=t^2$（$0\le t\le 2$），則 $dx=dt,\ dy=2t\,dt$：
+    $$\int_C (y\,dx - x\,dy) = \int_0^2 \bigl(t^2(1) - t(2t)\bigr)\,dt = \int_0^2 (-t^2)\,dt = \left[-\frac{t^3}{3}\right]_0^2 = -\frac{8}{3}.$$</li>
+    <li>將直線段參數化為 $\mathbf{r}(t)=(1+t,\,3t,\,4t)$（$0\le t\le 1$），得 $dx=dt,\ dy=3\,dt,\ dz=4\,dt$：
+    $$\int_C (y\,dx + z\,dy + x\,dz) = \int_0^1 \bigl(3t(1) + 4t(3) + (1+t)(4)\bigr)\,dt = \int_0^1 (4 + 19t)\,dt = \frac{27}{2}.$$</li>
+    <li>檢驗 $Q_x = 3x^2 = P_y$，在 $\mathbb{R}^2$ 上保守。由 $f_x = 3x^2y+2$ 得 $f = x^3y+2x+g(y)$；再由 $f_y = x^3+g'(y) = x^3+4y \implies g'(y)=4y \implies g(y)=2y^2+C$，故 $f(x,y) = x^3y + 2x + 2y^2 + C$。線積分值為
+    $$f(2,1) - f(1,0) = (8\cdot 1 + 4 + 2) - (0 + 2 + 0) = 14 - 2 = 12.$$</li>
+    <li>計算旋度：$R_y-Q_z = x-x=0$，$P_z-R_x = y-y=0$，$Q_x-P_y = z-z=0$，故在 $\mathbb{R}^3$ 上保守。逐次偏積分：$f_x=yz+1 \implies f=xyz+x+g(y,z)$；$f_y=xz+g_y=xz+2y \implies g_y=2y \implies g=y^2+h(z)$；$f_z=xy+h'(z)=xy+3z^2 \implies h(z)=z^3+C$。得 $f(x,y,z)=xyz+x+y^2+z^3+C$，線積分值為 $f(1,2,3)-f(0,0,0) = (6+1+4+27)-0 = 38$。</li>
+    <li><strong>(a)</strong> 代入 $x=3\cos t,\ y=3\sin t$（$x^2+y^2=9,\ dx=-3\sin t\,dt,\ dy=3\cos t\,dt$）：
+    $$\int_0^{\pi/2} \frac{(-3\sin t)(-3\sin t) + (3\cos t)(3\cos t)}{9}\,dt = \int_0^{\pi/2} 1\,dt = \frac{\pi}{2}.$$
+    <strong>(b)</strong> 由例題 18 知逆時針整圓積分為 $2\pi$，而順時針為其反向曲線 $-C$，由定理 2(3) 定向反號性立得 $\displaystyle\oint_{-C}\mathbf{F}\cdot d\mathbf{r} = -2\pi$。</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 九 ===================== -->
+<h2>九、課後習題</h2>
+
+<ol class="practice">
+  <li><strong>雙曲鞍點場流線</strong>：求二維向量場 $\mathbf{F}(x,y)=(x,-y)$ 在 $t=0$ 過點 $(2,3)$ 的流線參數方程式與直角坐標軌跡，並說明為何非坐標軸上的所有流線皆為雙曲線分支。</li>
+  <li><strong>第一類線積分（拋物線）</strong>：計算 $\displaystyle\int_C y\sqrt{1+4x^2}\,ds$，其中 $C$ 為拋物線 $y=x^2$ 自 $(0,0)$ 至 $(1,1)$ 的弧段。</li>
+  <li><strong>非均勻螺旋細絲質量與質心</strong>：一根空間螺旋細絲的方程式為 $\mathbf{r}(t)=(2\cos t,\, 2\sin t,\, 3t)$（$0\le t\le 2\pi$），線密度為 $\rho(x,y,z) = z$。求細絲的總質量 $M$ 與質心的 $z$ 坐標 $\bar{z}$。</li>
+  <li><strong>幕牆側面積</strong>：一道垂直幕牆的底部為第一象限四分之一圓弧 $C: x^2+y^2=4\ (x\ge 0,\ y\ge 0)$，上緣高度由平面 $z = x + 2y$ 決定。以第一類線積分計算此幕牆之側面積。</li>
+  <li><strong>封閉正方形折線之第二類線積分</strong>：計算 $\displaystyle\oint_C \bigl((x^2-y)\,dx + (y^2+x)\,dy\bigr)$，其中 $C$ 為以 $(0,0), (1,0), (1,1), (0,1)$ 為頂點之單位正方形逆時針邊界。</li>
+  <li><strong>三維折線作功與保守性雙重驗證</strong>：設力場 $\mathbf{F}(x,y,z) = (2xy,\, x^2+z,\, y-2z)$。請先沿折線 $(0,0,0)\to(1,0,0)\to(1,2,0)\to(1,2,3)$ 直接分段積分計算作功；再求出其位勢函數並以線積分基本定理驗證兩者完全一致。</li>
+  <li><strong>含三角函數之二維保守場</strong>：檢驗 $\mathbf{F}(x,y) = \bigl(y\cos(xy)+2x,\; x\cos(xy)-3y^2\bigr)$ 在 $\mathbb{R}^2$ 上是否保守，求位勢函數並計算從 $(0,1)$ 至 $\left(\dfrac{\pi}{2}, 1\right)$ 的線積分。</li>
+  <li><strong>徑向反冪場與渦旋場之本質對比</strong>：對實數常數 $k$，考慮去心平面 $D=\mathbb{R}^2\setminus\{(0,0)\}$ 上的徑向向量場 $\mathbf{F}_k(x,y) = \dfrac{(x,y)}{(x^2+y^2)^k}$。證明對<strong>所有實數 $k$</strong>，$\mathbf{F}_k$ 在整個去心平面 $D$ 上竟然都是<strong>全域保守場</strong>，並分別針對 $k\ne 1$ 與 $k=1$ 寫出其全域位勢函數（思考：為何同在去心平面，徑向場 $\frac{(x,y)}{r^2}$ 全域保守，而切向渦旋場 $\frac{(-y,x)}{r^2}$ 卻非保守？）。</li>
+  <li><strong>拆解技巧實戰（保守部 $+$ 渦旋部）</strong>：計算沿圓周 $C: x^2+y^2=4$ 逆時針一圈的線積分
+  $$\oint_C \left[\left(e^{x^2} - \frac{2y}{x^2+y^2}\right)dx + \left(\sin(y^3) + \frac{2x}{x^2+y^2}\right)dy\right].$$</li>
+  <li><strong>三維超越函數保守場</strong>：驗證 $\mathbf{F}(x,y,z) = \bigl(e^y + z\cos(xz),\; x e^y + 2yz,\; y^2 + x\cos(xz)\bigr)$ 為保守場，求其位勢函數，並計算沿曲線 $\mathbf{r}(t)=(\cos t,\sin t,t)$（$0\le t\le\pi$）的線積分。</li>
+  <li><strong>【進階反例】橢圓渦旋場</strong>：考慮定義在去心平面 $\mathbb{R}^2\setminus\{(0,0)\}$ 上的向量場
+  $$\mathbf{F}(x,y) = \left(\frac{-y}{x^2+4y^2},\; \frac{x}{x^2+4y^2}\right).$$
+  驗證在 $\mathbb{R}^2\setminus\{(0,0)\}$ 上處處滿足 $Q_x=P_y$，但沿橢圓 $C: x=2\cos t,\ y=\sin t$（$0\le t\le 2\pi$）逆時針一圈的線積分不等於 $0$，並求出其精確值。</li>
+  <li><strong>【進階證明】梯度場沿等高線／等位面之線積分必為零</strong>：設 $f$ 在開區域 $D\subset\mathbb{R}^3$ 上為 $C^1$ 函數，而平滑曲線 $C\subset D$ 整條位於 $f$ 的某個等位面 $f(x,y,z)=c$（$c$ 為常數）上。請分別用<strong>(a) 線積分基本定理</strong>與<strong>(b) 梯度正交等位面（第 11 課定理 1 的連鎖律）</strong>兩種方法，證明 $\displaystyle\int_C \nabla f\cdot d\mathbf{r} = 0$。</li>
+</ol>
+
+<details><summary>看課後習題完整解答</summary><div>
+  <ol>
+    <li>解 $\dfrac{dx}{dt}=x,\ \dfrac{dy}{dt}=-y$ 配合 $x(0)=2,\ y(0)=3$，得參數流線 $\mathbf{r}(t)=(2e^t,\ 3e^{-t})$（$t\in\mathbb{R}$）。相乘消去 $t$ 得 $x(t)y(t) = 6$（且 $x\gt 0,\ y\gt 0$，屬第一象限雙曲線分支）。對任意一般初值 $(x_0,y_0)$（$x_0y_0\ne 0$），皆有 $x(t)y(t)=x_0y_0$，故所有非坐標軸上的流線皆構成等軸雙曲線族 $xy=c$。</li>
+    <li>參數化為 $x=t,\ y=t^2$（$0\le t\le 1$），則 $ds = \sqrt{1+4t^2}\,dt$。根號相乘恰好消去：
+    $$\int_C y\sqrt{1+4x^2}\,ds = \int_0^1 t^2(1+4t^2)\,dt = \int_0^1 (t^2 + 4t^4)\,dt = \left[\frac{t^3}{3} + \frac{4t^5}{5}\right]_0^1 = \frac{1}{3} + \frac{4}{5} = \frac{17}{15}.$$</li>
+    <li>切向量 $\mathbf{r}'(t)=(-2\sin t, 2\cos t, 3)$，速率 $\|\mathbf{r}'(t)\| = \sqrt{4+9} = \sqrt{13}$。總質量與 $z$ 力矩為：
+    $$M = \int_0^{2\pi} (3t)\sqrt{13}\,dt = 3\sqrt{13}\left[\frac{t^2}{2}\right]_0^{2\pi} = 6\pi^2\sqrt{13},$$
+    $$\int_C z\,\rho\,ds = \int_0^{2\pi} (3t)^2\sqrt{13}\,dt = 9\sqrt{13}\left[\frac{t^3}{3}\right]_0^{2\pi} = 24\pi^3\sqrt{13}.$$
+    故質心 $z$ 坐標為 $\bar{z} = \dfrac{24\pi^3\sqrt{13}}{6\pi^2\sqrt{13}} = 4\pi$（位於整段高度 $[0,6\pi]$ 的三分之二處）。</li>
+    <li>底面圓弧參數化為 $x=2\cos t,\ y=2\sin t$（$0\le t\le\frac{\pi}{2}$），$ds = 2\,dt$，高度 $z=2\cos t+4\sin t\ge 0$：
+    $$A = \int_C (x+2y)\,ds = \int_0^{\pi/2} (2\cos t + 4\sin t)\cdot 2\,dt = \Bigl[4\sin t - 8\cos t\Bigr]_0^{\pi/2} = (4 - 0) - (0 - 8) = 12.$$</li>
+    <li>將正方形邊界拆為四段：$C_1:(t,0)$、$C_2:(1,t)$、$C_3:(1-t,1)$、$C_4:(0,1-t)$（$t\in[0,1]$）：
+    <ul>
+      <li>$C_1$（$y=0,dy=0$）：$\int_0^1 t^2\,dt = \frac{1}{3}$；</li>
+      <li>$C_2$（$x=1,dx=0$）：$\int_0^1 (t^2+1)\,dt = \frac{4}{3}$；</li>
+      <li>$C_3$（$y=1,dy=0,dx=-dt$）：$\int_0^1 \bigl((1-t)^2-1\bigr)(-dt) = \int_0^1 (1-(1-t)^2)\,dt = 1 - \frac{1}{3} = \frac{2}{3}$；</li>
+      <li>$C_4$（$x=0,dx=0,dy=-dt$）：$\int_0^1 (1-t)^2(-dt) = -\frac{1}{3}$。</li>
+    </ul>
+    四段相加得 $\dfrac{1}{3} + \dfrac{4}{3} + \dfrac{2}{3} - \dfrac{1}{3} = 2$。</li>
+    <li><strong>分段直接積分</strong>：$L_1: (t,0,0)\ (0\le t\le 1)$ 積分為 $\int_0^1 0\,dt=0$；$L_2: (1,t,0)\ (0\le t\le 2)$ 積分為 $\int_0^2 (1+0)\,dt=2$；$L_3: (1,2,t)\ (0\le t\le 3)$ 積分為 $\int_0^3 (2-2t)\,dt = [2t-t^2]_0^3 = 6-9=-3$。總作功 $= 0+2-3 = -1$。<br>
+    <strong>位勢函數驗證</strong>：旋度為 $(1-1,\, 0-0,\, 2x-2x) = \mathbf{0}$，逐次偏積分得 $f(x,y,z) = x^2y + yz - z^2 + C$。由線積分基本定理得 $f(1,2,3)-f(0,0,0) = (2+6-9)-0 = -1$，完全一致！</li>
+    <li>驗證 $Q_x = \cos(xy) - xy\sin(xy) = P_y$，在 $\mathbb{R}^2$ 上保守。對 $x$ 偏積分得 $f(x,y) = \sin(xy) + x^2 + g(y)$；對 $y$ 偏微分得 $x\cos(xy)+g'(y) = x\cos(xy)-3y^2 \implies g'(y)=-3y^2 \implies g(y)=-y^3+C$。故 $f(x,y)=\sin(xy)+x^2-y^3+C$。線積分為
+    $$f\!\left(\frac{\pi}{2},1\right) - f(0,1) = \left(\sin\frac{\pi}{2} + \frac{\pi^2}{4} - 1\right) - (0 + 0 - 1) = 1 + \frac{\pi^2}{4}.$$</li>
+    <li>直接定義全域光滑函數（僅依賴 $r^2=x^2+y^2\gt 0$，在整個去心平面 $D$ 上皆單值且 $C^\infty$）：
+    <ul>
+      <li>當 $k\ne 1$ 時，取 $f_k(x,y) = \dfrac{(x^2+y^2)^{1-k}}{2(1-k)}$，求偏導數得 $\dfrac{\partial f_k}{\partial x} = \dfrac{1-k}{2(1-k)}(x^2+y^2)^{-k}(2x) = \dfrac{x}{(x^2+y^2)^k}$，對 $y$ 同理得 $\dfrac{y}{(x^2+y^2)^k}$；</li>
+      <li>當 $k = 1$ 時，取 $f_1(x,y) = \dfrac{1}{2}\ln(x^2+y^2)$，求偏導數得 $\nabla f_1 = \left(\dfrac{x}{x^2+y^2},\, \dfrac{y}{x^2+y^2}\right)$。</li>
+    </ul>
+    因為兩者皆直接寫出定義在整個去心平面 $D$ 上的單值位勢函數，故 $\mathbf{F}_k$ 對一切 $k\in\mathbb{R}$ 皆為全域保守場！<strong>本質差異</strong>：徑向距離函數 $r=\sqrt{x^2+y^2}$ 繞原點一圈會無縫回到原值（單值函數），所以任何只依賴 $r$ 的徑向場都是全域保守的；但渦旋場對應極角 $\theta$，繞原點一圈增加 $2\pi$（多值函數），故無法在去心平面上全域保守。</li>
+    <li>將向量場拆為 $\mathbf{F}_1(x,y) = \bigl(e^{x^2},\, \sin(y^3)\bigr)$ 與 $\mathbf{F}_2(x,y) = 2\left(\dfrac{-y}{x^2+y^2},\, \dfrac{x}{x^2+y^2}\right)$。注意 $\mathbf{F}_1$ 在整個 $\mathbb{R}^2$ 上可分離變數（令 $F_1(x)=\int_0^x e^{u^2}\,du$、$F_2(y)=\int_0^y \sin(v^3)\,dv$，則 $f(x,y)=F_1(x)+F_2(y)$ 滿足 $\nabla f=\mathbf{F}_1$！無須初等反導函數也立刻知道 $\mathbf{F}_1$ 是保守場！），故 $\oint_C \mathbf{F}_1\cdot d\mathbf{r} = 0$。而由例題 18(1) 知渦旋場沿任意圓周逆時針一圈積分皆為 $2\pi$，故總積分為 $0 + 2(2\pi) = 4\pi$。</li>
+    <li>檢驗旋度：$R_y-Q_z = 2y-2y=0$，$P_z-R_x = \bigl(\cos(xz)-xz\sin(xz)\bigr)-\bigl(\cos(xz)-xz\sin(xz)\bigr)=0$，$Q_x-P_y = e^y-e^y=0$，在 $\mathbb{R}^3$ 上保守。逐次偏積分：$f_x=e^y+z\cos(xz) \implies f=xe^y+\sin(xz)+g(y,z)$；$f_y=xe^y+g_y=xe^y+2yz \implies g_y=2yz \implies g=y^2z+h(z)$；$f_z=x\cos(xz)+y^2+h'(z)=R \implies h'(z)=0$。故 $f(x,y,z)=xe^y+\sin(xz)+y^2z+C$。起點 $\mathbf{r}(0)=(1,0,0)$、終點 $\mathbf{r}(\pi)=(-1,0,\pi)$，積分為
+    $$f(-1,0,\pi) - f(1,0,0) = \bigl(-1\cdot e^0 + \sin(-\pi) + 0\bigr) - (1\cdot e^0 + 0 + 0) = (-1) - 1 = -2.$$</li>
+    <li>在 $\mathbb{R}^2\setminus\{(0,0)\}$ 上計算交叉偏導數：
+    $$Q_x = \frac{(x^2+4y^2) - x(2x)}{(x^2+4y^2)^2} = \frac{4y^2-x^2}{(x^2+4y^2)^2}, \qquad P_y = \frac{-(x^2+4y^2) - (-y)(8y)}{(x^2+4y^2)^2} = \frac{4y^2-x^2}{(x^2+4y^2)^2}.$$
+    確實處處滿足 $Q_x = P_y$。代入橢圓 $x=2\cos t,\ y=\sin t$（$0\le t\le 2\pi$），注意 $x^2+4y^2 = 4\cos^2 t + 4\sin^2 t = 4$，$dx=-2\sin t\,dt,\ dy=\cos t\,dt$：
+    $$\oint_C \mathbf{F}\cdot d\mathbf{r} = \int_0^{2\pi} \frac{(-\sin t)(-2\sin t) + (2\cos t)(\cos t)}{4}\,dt = \int_0^{2\pi} \frac{2(\sin^2 t+\cos^2 t)}{4}\,dt = \int_0^{2\pi}\frac{1}{2}\,dt = \pi \ne 0.$$</li>
+    <li><strong>證明</strong>：設曲線 $C$ 的平滑參數化為 $\mathbf{r}:[a,b]\to D$，且對所有 $t\in[a,b]$ 皆有 $f(\mathbf{r}(t))=c$。
+    <ul>
+      <li><strong>方法 (a)（線積分基本定理）</strong>：由定理 3 立得 $\displaystyle\int_C \nabla f\cdot d\mathbf{r} = f(\mathbf{r}(b)) - f(\mathbf{r}(a)) = c - c = 0$。</li>
+      <li><strong>方法 (b)（梯度正交等位面）</strong>：由第 11 課定理 1（連鎖律），因 $f(\mathbf{r}(t))\equiv c$，兩邊對 $t$ 微分得 $\nabla f(\mathbf{r}(t))\cdot\mathbf{r}'(t) = 0$ 對所有 $t\in[a,b]$ 恆成立（梯度處處垂直於等位面的切向量）。直接代入第二類線積分定義得 $\displaystyle\int_C \nabla f\cdot d\mathbf{r} = \int_a^b 0\,dt = 0$。$\blacksquare$</li>
+    </ul></li>
+  </ol>
+</div></details>
+
+<!-- ===================== 十 ===================== -->
+<h2>十、重點整理</h2>
+
+<table>
+  <tr><th>核心主題</th><th>核心定理／公式</th><th>關鍵條件與提醒</th></tr>
+  <tr><td>一、向量場、梯度場與流線</td><td>$\mathbf{F}=(P,Q(,R))$；保守場 $\mathbf{F}=\nabla f$；流線 $\mathbf{r}'(t)=\mathbf{F}(\mathbf{r}(t))$</td><td>梯度場處處正交於等高線／等位面；物理位能慣例 $V=-f$</td></tr>
+  <tr><td>二、第一類線積分</td><td>$\int_C f\,ds = \int_a^b f(\mathbf{r}(t))\|\mathbf{r}'(t)\|\,dt$；$\int_{-C} f\,ds = \int_C f\,ds$</td><td>參數化不變且<strong>定向無關</strong>（已完整證明）；應用於弧長、幕牆面積、細絲質量與質心</td></tr>
+  <tr><td>三、第二類線積分</td><td>$\int_C \mathbf{F}\cdot d\mathbf{r} = \int_a^b \mathbf{F}(\mathbf{r}(t))\cdot\mathbf{r}'(t)\,dt = \int_C P\,dx+Q\,dy(+R\,dz)$</td><td>保向參數化不變、<strong>定向反號</strong>（$\int_{-C}=-\int_C$，已完整證明）；代表作功與環量</td></tr>
+  <tr><td>四、線積分基本定理與等價條件</td><td>$\int_C \nabla f\cdot d\mathbf{r} = f(B)-f(A)$；保守 $\iff$ 路徑無關 $\iff$ 任意閉路為 $0$</td><td>兩定理均完整證明；三大等價條件要求定義域為<strong>開連通區域</strong>且 $\mathbf{F}$ 連續</td></tr>
+  <tr><td>五、保守場判別與渦旋場反例</td><td>必要條件：2D $Q_x=P_y$、3D $\nabla\times\mathbf{F}=\mathbf{0}$；開矩形上 $Q_x=P_y\implies$ 保守</td><td>開矩形充分性以第 13 課 Leibniz 法則完整證明；去心平面渦旋場繞原點 $=2\pi\ne 0$ 警示單連通條件不可省</td></tr>
+  <tr><td>六、位勢函數系統求法</td><td>逐次偏積分法；原點折線公式；星形直線積分 $f(\mathbf{x})=\int_0^1\mathbf{F}(t\mathbf{x})\cdot\mathbf{x}\,dt$</td><td>不可漏加 $g(y)$ 或 $g(y,z), h(z)$；善用「保守部 $+$ 剩餘項」拆解複雜閉路積分</td></tr>
+</table>
+
+<div class="box ext">
+  <span class="label">🚀 下一課預告：把封閉線積分變身成二重積分，邁向空間曲面積分</span>
+  <p>本課我們揭開了保守場的秘密，但遇到像例題 19 這種「不是保守場」的封閉曲線積分時，每次都得把多邊形拆成好幾段硬算，難道沒有更優雅的橋樑嗎？在下一課<a href="lesson_16_Green定理、參數曲面與曲面積分.html">本冊第 16 課〈Green定理、參數曲面與曲面積分〉</a>中，我們將迎來向量微積分的第一座宏偉豐碑——<strong>Green 定理</strong>：它直接將平面封閉曲線積分 $\oint_{\partial D}(P\,dx+Q\,dy)$ 轉化為區域內部的二重積分 $\iint_D (Q_x-P_y)\,dA$，不僅一口氣補齊本課預留的一般平面單連通區域保守性充分證明，也將引領我們踏入<strong>參數曲面與曲面積分</strong>的全新三維世界！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_14_三重積分、柱球坐標與一般變數變換（Jacobian）.html">&larr; 第 14 課 三重積分、柱球坐標與一般變數變換（Jacobian）</a>
+  <a href="index.html">大學微積分目錄</a>
+  <a href="lesson_16_Green定理、參數曲面與曲面積分.html">第 16 課 Green定理、參數曲面與曲面積分 &rarr;</a>
+</footer>
+
+</div>
+</body>
+</html>

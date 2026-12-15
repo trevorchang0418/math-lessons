@@ -202,6 +202,61 @@
   </div></details>
 </div>
 
+<div class="box ex">
+  <span class="label">例題 1B　四點共面判定、空間三角形面積與四面體高</span>
+  <p>設空間四點為 $A(1,0,2)$、$B(2,1,0)$、$C(0,2,1)$ 與 $D(3,2,k)$，其中 $k\in\mathbb{R}$。</p>
+  <ol>
+    <li>求 $\triangle ABC$ 的面積與平面 $ABC$ 的一個單位法向量。</li>
+    <li>當 $k$ 為何值時，四點 $A,B,C,D$ 共面？</li>
+    <li>若取 $k=5$，求四面體 $ABCD$ 的體積，並由「體積與底面積之比」求出點 $D$ 到平面 $ABC$ 的垂直高 $h$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 以 $A$ 為共同起點構造兩邊向量：$\overrightarrow{AB}=\langle 1,1,-2\rangle$、$\overrightarrow{AC}=\langle -1,2,-1\rangle$。計算外積：</p>
+    $$\overrightarrow{AB}\times\overrightarrow{AC} = \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\ 1&1&-2\\ -1&2&-1\end{vmatrix} = \langle 3,\ 3,\ 3\rangle.$$
+    <p>外積長度為 $|\overrightarrow{AB}\times\overrightarrow{AC}|=\sqrt{9+9+9}=3\sqrt{3}$，故 $\triangle ABC$ 的面積與平面 $ABC$ 的單位法向量分別為：</p>
+    $$\text{面積} = \frac{1}{2}|\overrightarrow{AB}\times\overrightarrow{AC}| = \frac{3\sqrt{3}}{2}, \qquad \mathbf{n}_0 = \frac{\langle 3,3,3\rangle}{3\sqrt{3}} = \left\langle \frac{1}{\sqrt{3}},\ \frac{1}{\sqrt{3}},\ \frac{1}{\sqrt{3}}\right\rangle.$$
+    <p><strong>(2)</strong> 寫出 $\overrightarrow{AD}=\langle 2,2,k-2\rangle$。四點共面若且唯若三向量 $\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD}$ 共面，由定理 2(3) 等價於純量三重積為零：</p>
+    $$(\overrightarrow{AB}\times\overrightarrow{AC})\cdot\overrightarrow{AD} = 3(2) + 3(2) + 3(k-2) = 3k + 6 = 0 \implies k = -2.$$
+    <p><strong>(3)</strong> 當 $k=5$ 時，純量三重積為 $3(5)+6=21$，故四面體 $ABCD$ 的體積為</p>
+    $$V_{\text{四面體}} = \frac{1}{6}|21| = \frac{7}{2}.$$
+    <p>由錐體體積公式 $V_{\text{四面體}} = \dfrac{1}{3}\times (\triangle ABC\text{ 面積})\times h$，得點 $D$ 到平面 $ABC$ 的高為：</p>
+    $$h = \frac{3V_{\text{四面體}}}{\triangle ABC\text{ 面積}} = \frac{21/2}{3\sqrt{3}/2} = \frac{7}{\sqrt{3}} = \frac{7\sqrt{3}}{3}.$$
+    <p>（與平行六面體公式 $h=\dfrac{|(\overrightarrow{AB}\times\overrightarrow{AC})\cdot\overrightarrow{AD}|}{|\overrightarrow{AB}\times\overrightarrow{AC}|}=\dfrac{21}{3\sqrt{3}}=\dfrac{7\sqrt{3}}{3}$ 完全一致。）</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 1C　外積結合律失效反例與 Binet–Cauchy 恆等式證明</span>
+  <ol>
+    <li><strong>【易錯反例】</strong>設 $\mathbf{u}=\langle 1,1,0\rangle$、$\mathbf{v}=\langle 1,0,1\rangle$、$\mathbf{w}=\langle 0,1,1\rangle$，分別計算 $(\mathbf{u}\times\mathbf{v})\times\mathbf{w}$ 與 $\mathbf{u}\times(\mathbf{v}\times\mathbf{w})$ 以驗證外積不具結合律；並用 BAC–CAB 公式化簡 $(\mathbf{u}\times\mathbf{v})\times\mathbf{w}-\mathbf{u}\times(\mathbf{v}\times\mathbf{w})$，指出兩者相等的充要條件。</li>
+    <li><strong>【理論證明】</strong>對任意四向量 $\mathbf{a},\mathbf{b},\mathbf{c},\mathbf{d}\in\mathbb{R}^3$，利用純量三重積的循環不變性與 BAC–CAB 公式證明 <strong>Binet–Cauchy 恆等式</strong>：
+    $$(\mathbf{a}\times\mathbf{b})\cdot(\mathbf{c}\times\mathbf{d}) = (\mathbf{a}\cdot\mathbf{c})(\mathbf{b}\cdot\mathbf{d}) - (\mathbf{a}\cdot\mathbf{d})(\mathbf{b}\cdot\mathbf{c}).$$</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 先算 $\mathbf{u}\times\mathbf{v}=\langle 1,-1,-1\rangle$ 與 $\mathbf{v}\times\mathbf{w}=\langle -1,-1,1\rangle$，再分別作外積：</p>
+    $$\begin{aligned}
+    (\mathbf{u}\times\mathbf{v})\times\mathbf{w} &= \langle 1,-1,-1\rangle\times\langle 0,1,1\rangle = \langle 0,-1,1\rangle, \\
+    \mathbf{u}\times(\mathbf{v}\times\mathbf{w}) &= \langle 1,1,0\rangle\times\langle -1,-1,1\rangle = \langle 1,-1,0\rangle.
+    \end{aligned}$$
+    <p>兩者顯然不等！一般地，由反交換律與定理 1(1) 的 BAC–CAB 公式：</p>
+    $$\begin{aligned}
+    (\mathbf{u}\times\mathbf{v})\times\mathbf{w} &= -\mathbf{w}\times(\mathbf{u}\times\mathbf{v}) = (\mathbf{w}\cdot\mathbf{u})\mathbf{v} - (\mathbf{w}\cdot\mathbf{v})\mathbf{u}, \\
+    \mathbf{u}\times(\mathbf{v}\times\mathbf{w}) &= (\mathbf{u}\cdot\mathbf{w})\mathbf{v} - (\mathbf{u}\cdot\mathbf{v})\mathbf{w}.
+    \end{aligned}$$
+    <p>兩式相減，$(\mathbf{u}\cdot\mathbf{w})\mathbf{v}$ 剛好抵消，得</p>
+    $$(\mathbf{u}\times\mathbf{v})\times\mathbf{w} - \mathbf{u}\times(\mathbf{v}\times\mathbf{w}) = (\mathbf{u}\cdot\mathbf{v})\mathbf{w} - (\mathbf{w}\cdot\mathbf{v})\mathbf{u} = \mathbf{v}\times(\mathbf{w}\times\mathbf{u}) = (\mathbf{u}\times\mathbf{w})\times\mathbf{v}.$$
+    <p>因此 $(\mathbf{u}\times\mathbf{v})\times\mathbf{w}=\mathbf{u}\times(\mathbf{v}\times\mathbf{w})$ 成立，若且唯若 $(\mathbf{u}\times\mathbf{w})\times\mathbf{v}=\mathbf{0}$（即 $\mathbf{u}\parallel\mathbf{w}$ 或 $\mathbf{v}\parallel(\mathbf{u}\times\mathbf{w})$）。</p>
+    <p><strong>(2)</strong> 令 $\mathbf{p}=\mathbf{c}\times\mathbf{d}$，則左式為純量三重積 $(\mathbf{a}\times\mathbf{b})\cdot\mathbf{p}$。由定理 2(1) 循環不變性把內積與外積位置互換，再套用定理 1(1) 的 BAC–CAB 公式：</p>
+    $$\begin{aligned}
+    (\mathbf{a}\times\mathbf{b})\cdot(\mathbf{c}\times\mathbf{d})
+    &= \mathbf{a}\cdot\bigl(\mathbf{b}\times(\mathbf{c}\times\mathbf{d})\bigr) \\
+    &= \mathbf{a}\cdot\bigl((\mathbf{b}\cdot\mathbf{d})\mathbf{c} - (\mathbf{b}\cdot\mathbf{c})\mathbf{d}\bigr) \\
+    &= (\mathbf{a}\cdot\mathbf{c})(\mathbf{b}\cdot\mathbf{d}) - (\mathbf{a}\cdot\mathbf{d})(\mathbf{b}\cdot\mathbf{c}). \qquad\blacksquare
+    \end{aligned}$$
+    <p>特別地，令 $\mathbf{c}=\mathbf{a}$ 且 $\mathbf{d}=\mathbf{b}$，立即還原為定理 1(2) 的 Lagrange 恆等式 $|\mathbf{a}\times\mathbf{b}|^2=|\mathbf{a}|^2|\mathbf{b}|^2-(\mathbf{a}\cdot\mathbf{b})^2$。</p>
+  </div></details>
+</div>
+
 <!-- ===================== 二 ===================== -->
 <h2>二、空間直線、平面與距離公式</h2>
 
@@ -254,6 +309,45 @@
     <p>接著求公垂線段端點 $A=(1+t,t,2)\in L_1$ 與 $B=(0,1+s,-2+s)\in L_2$。令 $\overrightarrow{AB}=\langle -1-t,\ 1+s-t,\ -4+s\rangle$ 同時垂直於 $\mathbf{v}_1$ 與 $\mathbf{v}_2$：</p>
     $$\begin{cases} \overrightarrow{AB}\cdot\mathbf{v}_1 = (-1-t) + (1+s-t) = s - 2t = 0, \\ \overrightarrow{AB}\cdot\mathbf{v}_2 = (1+s-t) + (-4+s) = 2s - t - 3 = 0. \end{cases}$$
     <p>將 $s=2t$ 代入第二式得 $3t=3\implies t=1,\ s=2$。故公垂線段端點為 <strong>$A(2,1,2)$</strong> 與 <strong>$B(0,3,0)$</strong>。檢驗：$\overrightarrow{AB}=\langle -2,2,-2\rangle=-2\mathbf{n}$，長度 $|\overrightarrow{AB}|=\sqrt{4+4+4}=2\sqrt{3}$，與距離公式完全吻合。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2B　空間平面夾角、交線、線面夾角與點對平面的對稱點</span>
+  <p>設兩空間平面為 $E_1:\ x+2y-2z=4$ 與 $E_2:\ 2x-y+2z=1$。</p>
+  <ol>
+    <li>求 $E_1$ 與 $E_2$ 所夾之銳角 $\theta$（以反餘弦表示），並求兩平面交線 $L$ 的參數方程式。</li>
+    <li>求點 $P(5,2,-2)$ 在平面 $E_1$ 上的正射影點 $H$，以及 $P$ 關於平面 $E_1$ 的對稱點 $P'$。</li>
+    <li>求直線 $L_0:\ \mathbf{r}(t)=\langle 1+t,\ t,\ 3\rangle$ 與平面 $E_1$ 的線面夾角 $\alpha\in\left[0,\dfrac{\pi}{2}\right]$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 讀出兩法向量 $\mathbf{n}_1=\langle 1,2,-2\rangle$、$\mathbf{n}_2=\langle 2,-1,2\rangle$，長度皆為 $|\mathbf{n}_1|=|\mathbf{n}_2|=\sqrt{1+4+4}=3$。兩平面夾角等於法向量夾角（取銳角須加絕對值）：</p>
+    $$\cos\theta = \frac{|\mathbf{n}_1\cdot\mathbf{n}_2|}{|\mathbf{n}_1||\mathbf{n}_2|} = \frac{|2-2-4|}{3\cdot 3} = \frac{4}{9} \implies \theta = \arccos\frac{4}{9}.$$
+    <p>交線 $L$ 的方向向量同時垂直於 $\mathbf{n}_1$ 與 $\mathbf{n}_2$，取外積：</p>
+    $$\mathbf{v}_L = \mathbf{n}_1\times\mathbf{n}_2 = \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\ 1&2&-2\\ 2&-1&2\end{vmatrix} = \langle 2,\ -6,\ -5\rangle.$$
+    <p>再找一個交線上的點：令 $x=0$，解聯立方程 $2y-2z=4$ 與 $-y+2z=1$，兩式相加得 $y=5$，代回得 $z=3$，故點 $(0,5,3)\in L$。因此交線參數方程式為：</p>
+    $$x = 2t, \qquad y = 5-6t, \qquad z = 3-5t \qquad (t\in\mathbb{R}).$$
+    <p><strong>(2)</strong> 過 $P(5,2,-2)$ 且垂直於 $E_1$ 的法線參數式為 $Q(s)=(5+s,\ 2+2s,\ -2-2s)$。代入 $E_1$ 求正射影點 $H$ 對應的參數 $s$：</p>
+    $$(5+s) + 2(2+2s) - 2(-2-2s) = 4 \implies 13 + 9s = 4 \implies s = -1.$$
+    <p>代回得正射影點 <strong>$H(4,0,0)$</strong>。因 $H$ 為線段 $PP'$ 的中點（對應參數 $2s=-2$），故對稱點為</p>
+    $$P' = 2H - P = (8-5,\ 0-2,\ 0-(-2)) = \mathbf{(3,-2,2)}.$$
+    <p><strong>(3)</strong> 直線 $L_0$ 的方向向量為 $\mathbf{v}_0=\langle 1,1,0\rangle$（$|\mathbf{v}_0|=\sqrt{2}$）。注意線面夾角 $\alpha$ 與「方向向量 $\mathbf{v}_0$ 和法向量 $\mathbf{n}_1$ 的夾角 $\varphi$」互餘，故要用 <strong>$\sin\alpha$</strong> 而非 $\cos\alpha$：</p>
+    $$\sin\alpha = |\cos\varphi| = \frac{|\mathbf{v}_0\cdot\mathbf{n}_1|}{|\mathbf{v}_0||\mathbf{n}_1|} = \frac{|1(1)+1(2)+0(-2)|}{\sqrt{2}\cdot 3} = \frac{3}{3\sqrt{2}} = \frac{\sqrt{2}}{2} \implies \alpha = \frac{\pi}{4}.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 2C　【易錯陷阱】兩平行直線誤套歪斜線距離公式之辨析</span>
+  <p>求兩空間直線 $L_1:\ \mathbf{r}_1(t)=\langle 1+2t,\ -1-t,\ 3+2t\rangle$ 與 $L_2:\ \mathbf{r}_2(s)=\langle 4-4s,\ 1+2s,\ 1-4s\rangle$ 之間的最短距離。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>讀出 $P_1(1,-1,3)$、$\mathbf{v}_1=\langle 2,-1,2\rangle$ 與 $P_2(4,1,1)$、$\mathbf{v}_2=\langle -4,2,-4\rangle$。</p>
+    <p><strong>第一步必先檢驗兩方向向量是否平行：</strong>觀察發現 $\mathbf{v}_2=-2\mathbf{v}_1$，故</p>
+    $$\mathbf{v}_1\times\mathbf{v}_2 = \mathbf{0}.$$
+    <p>若未先檢驗就直接套用定理 3(3) 的歪斜線公式 $\dfrac{|\overrightarrow{P_1P_2}\cdot(\mathbf{v}_1\times\mathbf{v}_2)|}{|\mathbf{v}_1\times\mathbf{v}_2|}$，會出現無意義的 $\dfrac{0}{0}$！</p>
+    <p><strong>正確作法：</strong>因兩直線平行，任取 $L_2$ 上一點 $P_2(4,1,1)$，改用定理 3(2) 計算點 $P_2$ 到直線 $L_1$ 的距離。先算 $\overrightarrow{P_1P_2}=\langle 3,2,-2\rangle$ 與外積：</p>
+    $$\overrightarrow{P_1P_2}\times\mathbf{v}_1 = \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\ 3&2&-2\\ 2&-1&2\end{vmatrix} = \langle 4-2,\ -(6+4),\ -3-4\rangle = \langle 2,-10,-7\rangle.$$
+    <p>因 $\overrightarrow{P_1P_2}\times\mathbf{v}_1\ne\mathbf{0}$，可知 $P_2\notin L_1$（兩線嚴格平行而非重合）。又 $|\mathbf{v}_1|=\sqrt{4+1+4}=3$，故兩平行線間距為：</p>
+    $$d(L_1,L_2) = \frac{|\langle 2,-10,-7\rangle|}{|\mathbf{v}_1|} = \frac{\sqrt{4+100+49}}{3} = \frac{\sqrt{153}}{3} = \sqrt{17}.$$
   </div></details>
 </div>
 
@@ -415,6 +509,54 @@
   </div></details>
 </div>
 
+<div class="box ex">
+  <span class="label">例題 3B　含參數二次曲面之分類與退化情形辨識</span>
+  <ol>
+    <li>依實參數 $k$ 的取值，完整分類二次曲面家族 $x^2+4y^2-z^2-2x+8y+2z+k=0$ 的幾何類型，並說明在水平平面 $z=1$ 上截痕的變化。</li>
+    <li>分別辨識下列兩個方程式所代表的空間圖形，說明「退化二次曲面」的判別方式：<br>
+    (a) $x^2+2y^2+3z^2-2x+4y+6z+6=0$；　(b) $x^2+2y^2+3z^2-2x+4y+6z+10=0$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 按三個變數分組配方：</p>
+    $$(x^2-2x+1) + 4(y^2+2y+1) - (z^2-2z+1) = -k + 1 + 4 - 1 = 4 - k,$$
+    <p>整理得標準形式 $(x-1)^2 + 4(y+1)^2 - (z-1)^2 = 4 - k$，中心（或頂點）在 $(1,-1,1)$，對稱軸平行於 $z$ 軸。依右側 $4-k$ 的正負號分三種情形：</p>
+    <ul>
+      <li><strong>當 $k\lt 4$ 時</strong>（$4-k\gt 0$）：同除以 $4-k$ 得 $\dfrac{(x-1)^2}{4-k}+\dfrac{(y+1)^2}{(4-k)/4}-\dfrac{(z-1)^2}{4-k}=1$，左側兩正一負、右側為 $+1$，為<strong>單葉雙曲面</strong>；在 $z=1$ 處截痕為腰部最小橢圓 $(x-1)^2+4(y+1)^2=4-k$。</li>
+      <li><strong>當 $k=4$ 時</strong>（$4-k=0$）：方程式化為 $(x-1)^2+4(y+1)^2=(z-1)^2$，為頂點在 $(1,-1,1)$ 的<strong>橢圓錐面</strong>；在 $z=1$ 處截痕收縮為單一頂點 $(1,-1,1)$。</li>
+      <li><strong>當 $k\gt 4$ 時</strong>（$4-k\lt 0$）：兩邊同除以 $-(k-4)$ 並將右側化為 $+1$，得 $-\dfrac{(x-1)^2}{k-4}-\dfrac{(y+1)^2}{(k-4)/4}+\dfrac{(z-1)^2}{k-4}=1$，左側一正兩負、右側為 $+1$，為<strong>雙葉雙曲面</strong>；在 $z=1$ 處左側為非正數而右側為 $1$，故無任何交點（兩葉在 $|z-1|\ge\sqrt{k-4}$ 處上下分離）。</li>
+    </ul>
+    <p><strong>(2)</strong> 先對公共部分配方：</p>
+    $$x^2+2y^2+3z^2-2x+4y+6z = (x-1)^2 + 2(y+1)^2 + 3(z+1)^2 - (1+2+3).$$
+    <ul>
+      <li><strong>(a)</strong> 代入常數項 $+6$ 得 $(x-1)^2+2(y+1)^2+3(z+1)^2=0$。因三個非負實數平方和為 $0$ 若且唯若每一項皆為 $0$，圖形退化為<strong>單一點 $(1,-1,-1)$</strong>。</li>
+      <li><strong>(b)</strong> 代入常數項 $+10$ 得 $(x-1)^2+2(y+1)^2+3(z+1)^2=-4$。左側恆 $\ge 0$ 而右側為負數，無實數解，圖形為<strong>空集合 $\varnothing$</strong>。</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 3C　兩二次曲面交線的柱面投影辨識與空間參數化</span>
+  <p>設空間曲線 $C$ 為兩個橢圓拋物面 $S_1:\ z=x^2+y^2$ 與 $S_2:\ z=8-x^2-3y^2$ 的交線。</p>
+  <ol>
+    <li>消去變數 $z$，辨識交線 $C$ 在 $xy$ 平面上的投影曲線，並寫出包含 $C$ 的柱面名稱。</li>
+    <li>寫出交線 $C$ 的向量值參數式 $\mathbf{r}(t)$（$0\le t\le 2\pi$），找出交線上的最高點與最低點。</li>
+    <li>判斷交線 $C$ 是否為平面曲線，並給出嚴格驗證。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 聯立兩曲面方程式消去 $z$：</p>
+    $$x^2 + y^2 = 8 - x^2 - 3y^2 \implies 2x^2 + 4y^2 = 8 \implies \frac{x^2}{4} + \frac{y^2}{2} = 1.$$
+    <p>此方程式缺變數 $z$，代表交線 $C$ 完全落在母線平行於 $z$ 軸的<strong>橢圓柱面</strong>上，其在 $xy$ 平面上的投影是以原點為中心、長半軸 $2$、短半軸 $\sqrt{2}$ 的橢圓。</p>
+    <p><strong>(2)</strong> 依投影橢圓設 $x=2\cos t$、$y=\sqrt{2}\sin t$（$0\le t\le 2\pi$），代入 $S_1$ 得 $z$ 分量：</p>
+    $$z = 4\cos^2 t + 2\sin^2 t = 2(1+\cos 2t) + (1-\cos 2t) = 3 + \cos(2t).$$
+    <p>（檢驗代入 $S_2$：$8-4\cos^2 t-6\sin^2 t = 8-2(1+\cos 2t)-3(1-\cos 2t) = 3+\cos(2t)$，完全吻合。）故交線參數式為：</p>
+    $$\mathbf{r}(t) = \langle 2\cos t,\ \sqrt{2}\sin t,\ 3+\cos(2t)\rangle \qquad (0\le t\le 2\pi).$$
+    <p>因 $-1\le \cos(2t)\le 1$，故 $2\le z\le 4$：最高點發生在 $\cos(2t)=1$（$t=0,\pi$），即 <strong>$(2,0,4)$</strong> 與 <strong>$(-2,0,4)$</strong>；最低點發生在 $\cos(2t)=-1$（$t=\frac{\pi}{2},\frac{3\pi}{2}$），即 <strong>$(0,\sqrt{2},2)$</strong> 與 <strong>$(0,-\sqrt{2},2)$</strong>。</p>
+    <p><strong>(3)</strong> 取上述四點 $Q_0(2,0,4)$、$Q_1(0,\sqrt{2},2)$、$Q_2(-2,0,4)$、$Q_3(0,-\sqrt{2},2)$，構造向量 $\overrightarrow{Q_0Q_1}=\langle -2,\sqrt{2},-2\rangle$、$\overrightarrow{Q_0Q_2}=\langle -4,0,0\rangle$、$\overrightarrow{Q_0Q_3}=\langle -2,-\sqrt{2},-2\rangle$，計算純量三重積：</p>
+    $$(\overrightarrow{Q_0Q_1}\times\overrightarrow{Q_0Q_2})\cdot\overrightarrow{Q_0Q_3} = \begin{vmatrix}-2&\sqrt{2}&-2\\ -4&0&0\\ -2&-\sqrt{2}&-2\end{vmatrix} = 4(-2\sqrt{2}-2\sqrt{2}) = -16\sqrt{2} \ne 0.$$
+    <p>由定理 2(3) 知此四點不共面，因此交線 $C$ 是一條<strong>非平面空間曲線</strong>（呈馬鞍形上下起伏的封閉空間環線）。</p>
+  </div></details>
+</div>
+
 <!-- ===================== 四 ===================== -->
 <h2>四、向量值函數的極限、連續與微積分</h2>
 
@@ -490,6 +632,56 @@ $$\int_a^b \mathbf{r}(t)\,dt = \left\langle \int_a^b f(t)\,dt,\ \int_a^b g(t)\,d
   </div></details>
 </div>
 
+<div class="box ex">
+  <span class="label">例題 4B　向量值函數之未定型極限與不存在反例</span>
+  <ol>
+    <li>求向量值函數的極限：$\displaystyle\lim_{t\to 0}\left\langle \frac{1-\cos t}{t^2},\ \frac{\ln(1+3t)}{t},\ \frac{\sqrt{1+t}-1}{t}\right\rangle$。</li>
+    <li><strong>【易錯辨析】</strong>判斷 $\displaystyle\lim_{t\to 0}\left\langle \frac{\sin t}{t},\ \frac{|t|}{t},\ e^t\right\rangle$ 是否存在，並說明理由。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 依定義 1(1)，逐分量求極限（各分量於 $t\to 0$ 皆為 $\frac{0}{0}$ 未定型）：</p>
+    <ul>
+      <li>第一分量（兩次羅必達法則或倍角公式 $1-\cos t=2\sin^2(t/2)$）：
+      $$\lim_{t\to 0}\frac{1-\cos t}{t^2} = \lim_{t\to 0}\frac{\sin t}{2t} = \frac{1}{2}.$$</li>
+      <li>第二分量（羅必達法則）：
+      $$\lim_{t\to 0}\frac{\ln(1+3t)}{t} = \lim_{t\to 0}\frac{3/(1+3t)}{1} = 3.$$</li>
+      <li>第三分量（分子有理化）：
+      $$\lim_{t\to 0}\frac{\sqrt{1+t}-1}{t} = \lim_{t\to 0}\frac{(1+t)-1}{t(\sqrt{1+t}+1)} = \lim_{t\to 0}\frac{1}{\sqrt{1+t}+1} = \frac{1}{2}.$$</li>
+    </ul>
+    <p>三個分量極限皆存在，故向量極限為 <strong>$\left\langle \dfrac{1}{2},\ 3,\ \dfrac{1}{2}\right\rangle$</strong>。</p>
+    <p><strong>(2)</strong> 檢驗三個分量於 $t\to 0$ 的極限：雖然第一分量 $\lim_{t\to 0}\dfrac{\sin t}{t}=1$ 與第三分量 $\lim_{t\to 0}e^t=1$ 都存在，但第二分量的左右極限不等：</p>
+    $$\lim_{t\to 0^+}\frac{|t|}{t} = \lim_{t\to 0^+}\frac{t}{t} = 1, \qquad \lim_{t\to 0^-}\frac{|t|}{t} = \lim_{t\to 0^-}\frac{-t}{t} = -1.$$
+    <p>因此第二分量在 $t\to 0$ 時極限不存在。由定義 1(1)「向量極限存在若且唯若三個分量極限<strong>同時</strong>存在」，故此向量值函數在 $t\to 0$ 時的<strong>極限不存在</strong>。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 4C　外積微分順序陷阱與向量函數定方向充要條件</span>
+  <ol>
+    <li><strong>【微分法則與易錯辨析】</strong>設 $\mathbf{u}(t)=\langle t,\ t^2,\ 1\rangle$ 與 $\mathbf{v}(t)=\langle e^t,\ 1,\ -t\rangle$，應用定理 4(4) 求 $\left.\dfrac{d}{dt}[\mathbf{u}(t)\times\mathbf{v}(t)]\right|_{t=0}$，並驗證若誤將第二項寫成 $\mathbf{v}'(0)\times\mathbf{u}(0)$ 會產生什麼錯誤。</li>
+    <li><strong>【理論證明】</strong>設 $\mathbf{r}(t)$ 在區間 $I$ 上可微且處處滿足 $\mathbf{r}(t)\ne\mathbf{0}$。證明：單位方向向量 $\mathbf{e}(t)=\dfrac{\mathbf{r}(t)}{|\mathbf{r}(t)|}$ 在 $I$ 上為常數向量，若且唯若 $\mathbf{r}(t)\times\mathbf{r}'(t)=\mathbf{0}$ 對所有 $t\in I$ 恆成立。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 先計算導向量：$\mathbf{u}'(t)=\langle 1,2t,0\rangle$、$\mathbf{v}'(t)=\langle e^t,0,-1\rangle$。代入 $t=0$ 得：</p>
+    $$\mathbf{u}(0)=\langle 0,0,1\rangle,\quad \mathbf{u}'(0)=\langle 1,0,0\rangle,\quad \mathbf{v}(0)=\langle 1,1,0\rangle,\quad \mathbf{v}'(0)=\langle 1,0,-1\rangle.$$
+    <p>依定理 4(4) 保持左右順序不變：</p>
+    $$\begin{aligned}
+    \left.\frac{d}{dt}[\mathbf{u}(t)\times\mathbf{v}(t)]\right|_{t=0}
+    &= \mathbf{u}'(0)\times\mathbf{v}(0) + \mathbf{u}(0)\times\mathbf{v}'(0) \\
+    &= \langle 1,0,0\rangle\times\langle 1,1,0\rangle + \langle 0,0,1\rangle\times\langle 1,0,-1\rangle \\
+    &= \langle 0,0,1\rangle + \langle 0,1,0\rangle = \langle 0,1,1\rangle.
+    \end{aligned}$$
+    <p>若誤把第二項寫成 $\mathbf{v}'(0)\times\mathbf{u}(0)=\langle 0,-1,0\rangle$，總和會變成 $\langle 0,-1,1\rangle$，第二分量完全反號！</p>
+    <p><strong>(2)</strong> 記 $\rho(t)=|\mathbf{r}(t)|\gt 0$，因 $\mathbf{r}\ne\mathbf{0}$ 且可微，故 $\rho(t)=\sqrt{\mathbf{r}(t)\cdot\mathbf{r}(t)}$ 與 $\mathbf{e}(t)=\mathbf{r}(t)/\rho(t)$ 皆可微，且 $\mathbf{r}(t)=\rho(t)\mathbf{e}(t)$。對 $t$ 微分（定理 4(2)）：</p>
+    $$\mathbf{r}'(t) = \rho'(t)\mathbf{e}(t) + \rho(t)\mathbf{e}'(t).$$
+    <p>將 $\mathbf{r}$ 與 $\mathbf{r}'$ 取外積，利用 $\mathbf{e}\times\mathbf{e}=\mathbf{0}$：</p>
+    $$\mathbf{r}(t)\times\mathbf{r}'(t) = \bigl(\rho(t)\mathbf{e}(t)\bigr)\times\bigl(\rho'(t)\mathbf{e}(t)+\rho(t)\mathbf{e}'(t)\bigr) = \rho(t)^2\bigl(\mathbf{e}(t)\times\mathbf{e}'(t)\bigr).$$
+    <p>由於 $|\mathbf{e}(t)|\equiv 1$，由定理 5 知 $\mathbf{e}(t)\cdot\mathbf{e}'(t)=0$（兩者正交），因此外積長度滿足 $|\mathbf{e}(t)\times\mathbf{e}'(t)| = |\mathbf{e}(t)||\mathbf{e}'(t)|\sin\frac{\pi}{2} = |\mathbf{e}'(t)|$（當 $\mathbf{e}'=\mathbf{0}$ 時兩邊亦同為 $0$）。從而</p>
+    $$|\mathbf{r}(t)\times\mathbf{r}'(t)| = \rho(t)^2|\mathbf{e}'(t)|.$$
+    <p>因 $\rho(t)\gt 0$，故 $\mathbf{r}(t)\times\mathbf{r}'(t)=\mathbf{0}$ 恆成立 $\iff \mathbf{e}'(t)=\mathbf{0}$ 恆成立 $\iff$（由零導數常數定理逐分量套用）$\mathbf{e}(t)$ 在區間 $I$ 上為常數向量。 $\blacksquare$</p>
+  </div></details>
+</div>
+
 <!-- ===================== 五 ===================== -->
 <h2>五、空間曲線弧長與弧長參數化</h2>
 
@@ -544,6 +736,47 @@ $$\int_a^b \mathbf{r}(t)\,dt = \left\langle \int_a^b f(t)\,dt,\ \int_a^b g(t)\,d
     $$\tilde{\mathbf{r}}(s) = \left\langle a\cos\frac{s}{\sqrt{a^2+b^2}},\ a\sin\frac{s}{\sqrt{a^2+b^2}},\ \frac{bs}{\sqrt{a^2+b^2}}\right\rangle.$$
     <p>驗證導向量長度：</p>
     $$\frac{d\tilde{\mathbf{r}}}{ds} = \frac{1}{\sqrt{a^2+b^2}}\left\langle -a\sin\frac{s}{\sqrt{a^2+b^2}},\ a\cos\frac{s}{\sqrt{a^2+b^2}},\ b\right\rangle \implies \left|\frac{d\tilde{\mathbf{r}}}{ds}\right| = \frac{\sqrt{a^2+b^2}}{\sqrt{a^2+b^2}} = 1.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5B　一般非定速曲線（雙曲空間曲線）的弧長與弧長參數化</span>
+  <p>考慮空間曲線 $\mathbf{r}(t)=\langle \sinh t,\ \cosh t,\ t\rangle$（$t\ge 0$）。</p>
+  <ol>
+    <li>求曲線從 $t=0$ 到 $t=\ln 2$ 的精確弧長。</li>
+    <li>以 $t=0$ 為起點，求弧長函數 $s(t)$ 與此曲線的弧長參數化 $\tilde{\mathbf{r}}(s)$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 先計算導向量與速率（回顧雙曲恆等式 $\cosh^2 t - \sinh^2 t = 1$）：</p>
+    $$\mathbf{r}'(t) = \langle \cosh t,\ \sinh t,\ 1\rangle,$$
+    $$|\mathbf{r}'(t)|^2 = \cosh^2 t + \sinh^2 t + 1 = \cosh^2 t + \sinh^2 t + (\cosh^2 t - \sinh^2 t) = 2\cosh^2 t.$$
+    <p>因 $\cosh t\gt 0$，開方得 $|\mathbf{r}'(t)|=\sqrt{2}\cosh t$。由定理 6 計算弧長：</p>
+    $$L = \int_0^{\ln 2} \sqrt{2}\cosh t\,dt = \Bigl[\sqrt{2}\sinh t\Bigr]_0^{\ln 2} = \sqrt{2}\cdot\frac{e^{\ln 2}-e^{-\ln 2}}{2} = \sqrt{2}\cdot\frac{2-\frac{1}{2}}{2} = \frac{3\sqrt{2}}{4}.$$
+    <p><strong>(2)</strong> 以 $t=0$ 為起點求弧長函數：</p>
+    $$s(t) = \int_0^t \sqrt{2}\cosh u\,du = \sqrt{2}\sinh t \implies \sinh t = \frac{s}{\sqrt{2}}.$$
+    <p>由此解出 $\cosh t = \sqrt{1+\sinh^2 t} = \sqrt{1+\dfrac{s^2}{2}}$（取正根因 $\cosh t\gt 0$），且由反雙曲正弦對數公式（見<a href="lesson_3_超越函數的微積分.html">本冊第 3 課〈超越函數的微積分〉</a>）得 $t = \operatorname{arsinh}\!\left(\dfrac{s}{\sqrt{2}}\right) = \ln\!\left(\dfrac{s}{\sqrt{2}}+\sqrt{1+\dfrac{s^2}{2}}\right)$。代回即得弧長參數化：</p>
+    $$\tilde{\mathbf{r}}(s) = \left\langle \frac{s}{\sqrt{2}},\ \sqrt{1+\frac{s^2}{2}},\ \ln\!\left(\frac{s}{\sqrt{2}}+\sqrt{1+\frac{s^2}{2}}\right)\right\rangle \qquad (s\ge 0).$$
+    <p>（檢驗單位速率：$\left|\dfrac{d\tilde{\mathbf{r}}}{ds}\right|^2 = \dfrac{1}{2} + \dfrac{s^2/4}{1+s^2/2} + \dfrac{1/2}{1+s^2/2} = \dfrac{1}{2}+\dfrac{1}{2}=1$。）</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 5C　【易錯陷阱】重複掃描曲線之弧長陷阱與速度速率辨析</span>
+  <ol>
+    <li>設 $\mathbf{r}_1(t)=\langle \cos(2t),\ \sin(2t),\ 0\rangle$（$0\le t\le 2\pi$）。計算積分 $\int_0^{2\pi}|\mathbf{r}_1'(t)|\,dt$，並說明為何它不等於單位圓的幾何周長 $2\pi$。</li>
+    <li>設質點沿空間線段運動：$\mathbf{r}_2(u)=\langle u^3,\ u^3,\ u^3\rangle$（$-1\le u\le 1$）。指出為何此參數化在 $u=0$ 處「非平滑」，計算總路程 $\int_{-1}^1|\mathbf{r}_2'(u)|\,du$，並比較 $u\lt 0$ 時「加速度大小 $|\mathbf{v}'(u)|$」與「速率變化率 $\dfrac{d|\mathbf{v}(u)|}{du}$」的差異。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 微分得 $\mathbf{r}_1'(t)=\langle -2\sin(2t),\ 2\cos(2t),\ 0\rangle$，故速率 $|\mathbf{r}_1'(t)|=2$，積分值為：</p>
+    $$\int_0^{2\pi}|\mathbf{r}_1'(t)|\,dt = \int_0^{2\pi}2\,dt = 4\pi.$$
+    <p>原因在於當 $t$ 從 $0$ 跑到 $2\pi$ 時，角度 $2t$ 從 $0$ 轉到 $4\pi$，質點沿著單位圓<strong>完整繞行了兩圈</strong>！積分 $\int_a^b|\mathbf{r}'(t)|\,dt$ 算的是質點行進的「總路程」，只有在滿足定理 6 的「無重複描繪（單射）」條件下，總路程才會等於曲線幾何圖形的弧長。</p>
+    <p><strong>(2)</strong> 求速度向量與速率：</p>
+    $$\mathbf{v}(u) = \mathbf{r}_2'(u) = \langle 3u^2,\ 3u^2,\ 3u^2\rangle, \qquad |\mathbf{v}(u)| = 3\sqrt{3}\,u^2.$$
+    <p>在 $u=0$ 處有 $\mathbf{r}_2'(0)=\mathbf{0}$，違反定義 2 中平滑曲線「處處 $\mathbf{r}'\ne\mathbf{0}$」的要求（質點在原點瞬間煞停再重新加速），因此該點處無法直接以 $\mathbf{r}_2'(0)/|\mathbf{r}_2'(0)|$ 定義單位切向量。但因為 $u^3$ 嚴格遞增無折返，總路程仍等於兩端點 $(-1,-1,-1)$ 與 $(1,1,1)$ 間的線段長：</p>
+    $$\int_{-1}^1 3\sqrt{3}\,u^2\,du = \Bigl[\sqrt{3}\,u^3\Bigr]_{-1}^1 = 2\sqrt{3}.$$
+    <p>進一步微分比較加速度大小與速率變化率：加速度 $\mathbf{v}'(u)=\langle 6u,6u,6u\rangle$，故</p>
+    $$|\mathbf{v}'(u)| = 6\sqrt{3}\,|u|, \qquad \frac{d|\mathbf{v}(u)|}{du} = \frac{d}{du}\bigl(3\sqrt{3}\,u^2\bigr) = 6\sqrt{3}\,u.$$
+    <p>當 $u\lt 0$ 時，$\dfrac{d|\mathbf{v}(u)|}{du}=6\sqrt{3}\,u\lt 0$（代表質點正在減速），但加速度向量長度 $|\mathbf{v}'(u)|=-6\sqrt{3}\,u\gt 0$ 恆為非負！切勿將「速率的導數 $\dfrac{d|\mathbf{v}|}{du}$」與「速度導數的大小 $|\mathbf{v}'(u)|$」混為一談。</p>
   </div></details>
 </div>
 
@@ -764,12 +997,12 @@ $$\frac{d}{ds}\begin{pmatrix}\mathbf{T}\\ \mathbf{N}\\ \mathbf{B}\end{pmatrix} =
   <circle cx="216" cy="114" r="4.5" fill="#1f2933"/>
   <!-- 標籤 -->
   <text x="196" y="101" font-size="14" font-weight="700" fill="#1f2933" paint-order="stroke" stroke="#fff" stroke-width="4">P</text>
-  <text x="315" y="76" font-size="14" font-weight="700" fill="#2f5d8a" paint-order="stroke" stroke="#fff" stroke-width="4">切向分量 a_T T = v' T</text>
-  <text x="86" y="230" font-size="14" font-weight="700" fill="#b84233" paint-order="stroke" stroke="#fff" stroke-width="4">法向分量 a_N N = κv² N</text>
-  <text x="490" y="226" text-anchor="end" font-size="14" font-weight="700" fill="#6b469c" paint-order="stroke" stroke="#fff" stroke-width="4">a = a_T T + a_N N</text>
+  <text x="315" y="76" font-size="14" font-weight="700" fill="#2f5d8a" paint-order="stroke" stroke="#fff" stroke-width="4">切向分量 a<tspan dy="0.25em" font-size="75%">T</tspan><tspan dy="-0.1875em"> T = v' T</tspan></text>
+  <text x="86" y="230" font-size="14" font-weight="700" fill="#b84233" paint-order="stroke" stroke="#fff" stroke-width="4">法向分量 a<tspan dy="0.25em" font-size="75%">N</tspan><tspan dy="-0.1875em"> N = κv² N</tspan></text>
+  <text x="490" y="226" text-anchor="end" font-size="14" font-weight="700" fill="#6b469c" paint-order="stroke" stroke="#fff" stroke-width="4">a = a<tspan dy="0.25em" font-size="75%">T</tspan><tspan dy="-0.1875em"> T + a</tspan><tspan dy="0.25em" font-size="75%">N</tspan><tspan dy="-0.1875em"> N</tspan></text>
   <rect x="18" y="14" width="188" height="44" rx="6" fill="#fcf8e6" stroke="#e4e1d8"/>
   <text x="28" y="33" font-size="13" font-weight="700" fill="#1f2933">a 永遠落在密切平面內</text>
-  <text x="28" y="50" font-size="12" fill="#5f6b7a">滿足 |a|² = a_T² + a_N²</text>
+  <text x="28" y="50" font-size="12" fill="#5f6b7a">滿足 |a|² = a<tspan dy="0.25em" font-size="75%">T</tspan><tspan dy="-0.1875em">² + a</tspan><tspan dy="0.25em" font-size="75%">N</tspan><tspan dy="-0.1875em">²</tspan></text>
 </svg>
 
 <div class="box ex">
@@ -791,6 +1024,33 @@ $$\frac{d}{ds}\begin{pmatrix}\mathbf{T}\\ \mathbf{N}\\ \mathbf{B}\end{pmatrix} =
 </div>
 
 <div class="box ex">
+  <span class="label">例題 6B　Frenet–Serret 標架與法平面、密切平面、從切平面方程式</span>
+  <p>考慮空間曲線 $\mathbf{r}(t)=\langle 2\cos t,\ 2\sin t,\ e^t\rangle$ 在點 $P(2,0,1)$（對應 $t=0$）處：</p>
+  <ol>
+    <li>求此處的 Frenet–Serret 標架 $(\mathbf{T}(0),\ \mathbf{N}(0),\ \mathbf{B}(0))$（提示：先由 $\mathbf{r}'\times\mathbf{r}''$ 求 $\mathbf{B}$，再由 $\mathbf{N}=\mathbf{B}\times\mathbf{T}$ 求 $\mathbf{N}$ 最省力）。</li>
+    <li>求點 $P(2,0,1)$ 處的<strong>法平面</strong>（以 $\mathbf{T}$ 為法向量）、<strong>密切平面</strong>（以 $\mathbf{B}$ 為法向量）與<strong>從切平面／伸展平面</strong>（rectifying plane，由 $\mathbf{T},\mathbf{B}$ 張成、以 $\mathbf{N}$ 為法向量）之一般方程式。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 先算一、二階導數並代入 $t=0$：</p>
+    $$\mathbf{r}'(t)=\langle -2\sin t,\ 2\cos t,\ e^t\rangle \implies \mathbf{r}'(0)=\langle 0,2,1\rangle,$$
+    $$\mathbf{r}''(t)=\langle -2\cos t,\ -2\sin t,\ e^t\rangle \implies \mathbf{r}''(0)=\langle -2,0,1\rangle.$$
+    <p>由 $|\mathbf{r}'(0)|=\sqrt{0+4+1}=\sqrt{5}$，得單位切向量：</p>
+    $$\mathbf{T}(0) = \frac{1}{\sqrt{5}}\langle 0,2,1\rangle.$$
+    <p>由定理 8 證明知 $\mathbf{r}'\times\mathbf{r}''=\kappa v^3\mathbf{B}$ 與 $\mathbf{B}$ 同向（因 $\kappa v^3\gt 0$），故先算外積再單位化即可直接得 $\mathbf{B}(0)$：</p>
+    $$\mathbf{r}'(0)\times\mathbf{r}''(0) = \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\ 0&2&1\\ -2&0&1\end{vmatrix} = \langle 2,-2,4\rangle = 2\langle 1,-1,2\rangle,$$
+    $$\mathbf{B}(0) = \frac{\langle 1,-1,2\rangle}{\sqrt{1+1+4}} = \frac{1}{\sqrt{6}}\langle 1,-1,2\rangle.$$
+    <p>最後利用右手正交標架關係 $\mathbf{N}=\mathbf{B}\times\mathbf{T}$：</p>
+    $$\mathbf{N}(0) = \mathbf{B}(0)\times\mathbf{T}(0) = \frac{1}{\sqrt{30}}\begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\ 1&-1&2\\ 0&2&1\end{vmatrix} = \frac{1}{\sqrt{30}}\langle -5,-1,2\rangle.$$
+    <p><strong>(2)</strong> 寫平面方程式時，可去掉標架向量的正數純量分母，直接取最簡整數法向量並代入點 $P(2,0,1)$：</p>
+    <ul>
+      <li><strong>法平面</strong>（法向量 $\langle 0,2,1\rangle$）：$0(x-2)+2(y-0)+1(z-1)=0 \implies \mathbf{2y+z=1}$。</li>
+      <li><strong>密切平面</strong>（法向量 $\langle 1,-1,2\rangle$）：$1(x-2)-1(y-0)+2(z-1)=0 \implies \mathbf{x-y+2z=4}$。</li>
+      <li><strong>從切平面（伸展平面）</strong>（法向量 $\langle 5,1,-2\rangle$）：$5(x-2)+1(y-0)-2(z-1)=0 \implies \mathbf{5x+y-2z=8}$。</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="box ex">
   <span class="label">例題 7　扭曲三次曲線的曲率、撓率與加速度分解</span>
   <p>考慮空間曲線 $\mathbf{r}(t)=\left\langle t,\ t^2,\ \dfrac{2}{3}t^3\right\rangle$，求曲線在 $t=1$ 處的：(1) 曲率 $\kappa(1)$ 與撓率 $\tau(1)$；(2) 切向加速度 $a_T(1)$ 與法向加速度 $a_N(1)$。</p>
   <details><summary>看完整解答</summary><div>
@@ -808,6 +1068,32 @@ $$\frac{d}{ds}\begin{pmatrix}\mathbf{T}\\ \mathbf{N}\\ \mathbf{B}\end{pmatrix} =
 </div>
 
 <div class="box ex">
+  <span class="label">例題 7B　【物理模型】帶電粒子在均勻磁場中之螺旋運動與加速度分解</span>
+  <p>一帶電粒子在均勻磁場中受勞侖茲力作用，沿螺旋軌道運動，其位置向量為 $\mathbf{r}(t)=\langle R\cos(\omega t),\ R\sin(\omega t),\ v_0 t\rangle$（其中迴旋半徑 $R\gt 0$、角頻率 $\omega\gt 0$、軸向漂移速率 $v_0\gt 0$ 皆為常數）。</p>
+  <ol>
+    <li>求粒子的速度 $\mathbf{v}(t)$、速率 $v$、加速度 $\mathbf{a}(t)$，並求出切向加速度 $a_T$ 與法向加速度 $a_N$。</li>
+    <li>驗證 $\mathbf{a}(t)\cdot\mathbf{v}(t)=0$ 恆成立（對應磁力永遠垂直於速度、不改變粒子動能），並由 $a_N=\kappa v^2$ 反推軌跡曲率 $\kappa$。</li>
+    <li>若 $R=2\text{ m}$、$\omega=3\text{ rad/s}$、$v_0=8\text{ m/s}$，求速率 $v$、法向加速度 $a_N$ 與軌跡曲率半徑 $\rho$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 對時間 $t$ 微分一次與兩次：</p>
+    $$\mathbf{v}(t) = \langle -R\omega\sin(\omega t),\ R\omega\cos(\omega t),\ v_0\rangle, \qquad \mathbf{a}(t) = \langle -R\omega^2\cos(\omega t),\ -R\omega^2\sin(\omega t),\ 0\rangle.$$
+    <p>計算速率 $v=|\mathbf{v}(t)|$：</p>
+    $$v = \sqrt{R^2\omega^2(\sin^2(\omega t)+\cos^2(\omega t)) + v_0^2} = \sqrt{R^2\omega^2 + v_0^2},$$
+    <p>速率為常數！因此由定理 10 立得切向加速度與法向加速度：</p>
+    $$a_T = \frac{dv}{dt} = 0, \qquad a_N = \sqrt{|\mathbf{a}(t)|^2 - a_T^2} = |\mathbf{a}(t)| = R\omega^2.$$
+    <p><strong>(2)</strong> 直接計算內積：</p>
+    $$\mathbf{a}(t)\cdot\mathbf{v}(t) = R^2\omega^3\sin(\omega t)\cos(\omega t) - R^2\omega^3\sin(\omega t)\cos(\omega t) + 0 = 0,$$
+    <p>與 $a_T=0$ 完全吻合，確認加速度完全用於改變方向而不改變速率。再由 $a_N=\kappa v^2$ 反推曲率：</p>
+    $$\kappa = \frac{a_N}{v^2} = \frac{R\omega^2}{R^2\omega^2 + v_0^2}.$$
+    <p>（與例題 6 令 $a=R,\ b=v_0/\omega$ 之結果 $\kappa=\dfrac{R}{R^2+(v_0/\omega)^2}$ 完全一致。）</p>
+    <p><strong>(3)</strong> 代入 $R=2$、$\omega=3$、$v_0=8$：</p>
+    $$v = \sqrt{2^2\cdot 3^2 + 8^2} = \sqrt{36+64} = 10\text{ m/s}, \qquad a_N = 2\cdot 3^2 = 18\text{ m/s}^2,$$
+    $$\kappa = \frac{18}{10^2} = \frac{9}{50}\text{ m}^{-1} \implies \rho = \frac{1}{\kappa} = \frac{50}{9}\text{ m}.$$
+  </div></details>
+</div>
+
+<div class="box ex">
   <span class="label">例題 8　拋物線頂點處的曲率與密切圓</span>
   <p>求平面拋物線 $y=x^2$ 在頂點 $(0,0)$ 處的曲率 $\kappa(0)$、曲率半徑 $\rho$ 與密切圓方程式。</p>
   <details><summary>看完整解答</summary><div>
@@ -815,6 +1101,30 @@ $$\frac{d}{ds}\begin{pmatrix}\mathbf{T}\\ \mathbf{N}\\ \mathbf{B}\end{pmatrix} =
     $$\kappa(x) = \frac{|2|}{\bigl(1+4x^2\bigr)^{3/2}} \implies \kappa(0) = 2, \qquad \rho = \frac{1}{\kappa(0)} = \frac{1}{2}.$$
     <p>在頂點 $(0,0)$ 處，拋物線切線為 $x$ 軸（$\mathbf{T}=\langle 1,0\rangle$）且開口向上，故主法向量指向凹側上方 $\mathbf{N}=\langle 0,1\rangle$。曲率中心為 $(0,0)+\frac{1}{2}\langle 0,1\rangle = \left(0,\dfrac{1}{2}\right)$，因此密切圓方程式為：</p>
     $$x^2 + \left(y - \frac{1}{2}\right)^2 = \frac{1}{4}.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">例題 8B　雙曲線之最大曲率與「零曲率等價於直線」理論證明</span>
+  <ol>
+    <li><strong>【曲率極值】</strong>求直角雙曲線 $y=\dfrac{1}{x}$（$x\gt 0$）上曲率 $\kappa(x)$ 達到最大值的點坐標、最大曲率值與對應曲率半徑。</li>
+    <li><strong>【理論證明】</strong>設 $\mathbf{r}(s)$ 為定義於區間 $I$ 上、以弧長 $s$ 為參數的 $C^2$ 空間曲線。證明：$\kappa(s)\equiv 0$ 對所有 $s\in I$ 成立，若且唯若此曲線為一條空間直線（線段或射線）。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 對 $f(x)=x^{-1}$（$x\gt 0$），求 $f'(x)=-x^{-2}$ 與 $f''(x)=2x^{-3}$。代入定理 7 平面曲線曲率公式：</p>
+    $$\kappa(x) = \frac{|2x^{-3}|}{\bigl(1 + x^{-4}\bigr)^{3/2}} = \frac{2x^{-3}}{x^{-6}(x^4+1)^{3/2}} = \frac{2x^3}{(x^4+1)^{3/2}}.$$
+    <p>對 $x$ 微分求臨界點：</p>
+    $$\begin{aligned}
+    \kappa'(x) &= 2\cdot\frac{3x^2(x^4+1)^{3/2} - x^3\cdot\frac{3}{2}(x^4+1)^{1/2}(4x^3)}{(x^4+1)^3} \\
+    &= \frac{6x^2\bigl((x^4+1) - 2x^4\bigr)}{(x^4+1)^{5/2}} = \frac{6x^2(1 - x^4)}{(x^4+1)^{5/2}}.
+    \end{aligned}$$
+    <p>在 $x\gt 0$ 內令 $\kappa'(x)=0$，得唯一臨界點 $x=1$。檢驗一階導數正負號：當 $0\lt x\lt 1$ 時 $\kappa'(x)\gt 0$（嚴格遞增）；當 $x\gt 1$ 時 $\kappa'(x)\lt 0$（嚴格遞減）。故在雙曲線頂點 <strong>$(1,1)$</strong> 處曲率達到全域最大值：</p>
+    $$\kappa_{\max} = \kappa(1) = \frac{2}{(1+1)^{3/2}} = \frac{2}{2\sqrt{2}} = \frac{\sqrt{2}}{2}, \qquad \rho_{\min} = \frac{1}{\kappa_{\max}} = \sqrt{2}.$$
+    <p><strong>(2)</strong> 因 $s$ 為弧長參數，有 $\mathbf{T}(s)=\mathbf{r}'(s)$ 且 $|\mathbf{T}(s)|\equiv 1$，曲率即為 $\kappa(s)=|\mathbf{T}'(s)|$。</p>
+    <p><strong>($\Rightarrow$)</strong> 若 $\kappa(s)=|\mathbf{T}'(s)|\equiv 0$，則 $\mathbf{T}'(s)\equiv\mathbf{0}$ 在區間 $I$ 上恆成立。對三個分量分別套用<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">本冊第 2 課〈中值定理體系、隱微分與牛頓法〉</a>的零導數常數定理，知存在固定單位向量 $\mathbf{v}_0$ 使得 $\mathbf{r}'(s)=\mathbf{T}(s)\equiv\mathbf{v}_0$。固定一點 $s_0\in I$，再對 $\mathbf{r}(s)-s\mathbf{v}_0$ 微分得 $\mathbf{0}$，故存在常數向量 $\mathbf{p}_0=\mathbf{r}(s_0)-s_0\mathbf{v}_0$ 使得</p>
+    $$\mathbf{r}(s) = \mathbf{p}_0 + s\mathbf{v}_0 \qquad (s\in I),$$
+    <p>這正是過 $\mathbf{p}_0$、方向為 $\mathbf{v}_0$ 的空間直線（依區間 $I$ 為線段、射線或整條直線）。</p>
+    <p><strong>($\Leftarrow$)</strong> 若曲線為空間直線，以其弧長參數化寫成 $\mathbf{r}(s)=\mathbf{p}_0+s\mathbf{v}_0$（$|\mathbf{v}_0|=1$），則 $\mathbf{T}(s)=\mathbf{r}'(s)=\mathbf{v}_0$ 為常數向量，故 $\mathbf{T}'(s)=\mathbf{0}$，立得 $\kappa(s)=|\mathbf{T}'(s)|\equiv 0$。 $\blacksquare$</p>
   </div></details>
 </div>
 
@@ -924,7 +1234,7 @@ $$\frac{d}{ds}\begin{pmatrix}\mathbf{T}\\ \mathbf{N}\\ \mathbf{B}\end{pmatrix} =
 
 <!-- ===================== 十 ===================== -->
 <h2>十、課後習題</h2>
-<p>第 1–7 題為綜合計算與應用題，第 8–10 題為進階理論與向量證明題。</p>
+<p>第 1–7、11 題為綜合計算與應用題，第 8–10、12 題為進階理論與向量證明題。</p>
 
 <ol class="practice">
   <li><strong>兩歪斜線距離</strong>：已知直線 $L_1:\mathbf{r}_1(t)=\langle 2+t,\ -1+2t,\ -t\rangle$ 與 $L_2:\mathbf{r}_2(s)=\langle 1+2s,\ 1+s,\ 3+s\rangle$。驗證兩線為歪斜線並求其最短距離。</li>
@@ -943,6 +1253,13 @@ $$\frac{d}{ds}\begin{pmatrix}\mathbf{T}\\ \mathbf{N}\\ \mathbf{B}\end{pmatrix} =
   <li><strong>【進階證明】有心力場與軌道共面性（克卜勒平面運動定理）</strong>：設質點在有心力場中運動，即其加速度永遠平行於位置向量（$\mathbf{r}(t)\times\mathbf{a}(t)=\mathbf{0}$ 恆成立）。定義比角動量向量 $\mathbf{L}(t)=\mathbf{r}(t)\times\mathbf{v}(t)$，證明：<br>
   (a) $\mathbf{L}(t)$ 為常數向量；<br>
   (b) 若 $\mathbf{L}\ne\mathbf{0}$，則質點的整個運動軌道必完全落在過原點且以 $\mathbf{L}$ 為法向量的固定平面上。</li>
+  <li><strong>空間曲線與馬鞍面交點之切線、平面與曲率撓率</strong>：已知空間曲線 $\mathbf{r}(t)=\langle t,\ 2t^2,\ t^3\rangle$ 與雙曲拋物面（馬鞍面）$z=y-x^2$ 相交。<br>
+  (a) 求此曲線與曲面在 $t\gt 0$ 時的交點 $P$；<br>
+  (b) 求曲線在點 $P$ 處的切線參數方程式、法平面方程式與密切平面方程式；<br>
+  (c) 求曲線在點 $P$ 處的曲率與撓率。</li>
+  <li><strong>【進階證明】Darboux 向量與一般螺旋線之撓率曲率比定值定理</strong>：設 $\mathbf{r}(s)$ 為定義於區間 $I$ 上、以弧長為參數的 $C^3$ 空間曲線且處處滿足 $\kappa(s)\gt 0$，其 Frenet–Serret 標架為 $(\mathbf{T},\mathbf{N},\mathbf{B})$。定義 <strong>Darboux 向量</strong> $\boldsymbol{\omega}(s)=\tau(s)\mathbf{T}(s)+\kappa(s)\mathbf{B}(s)$。<br>
+  (a) 證明定理 8 的三條 Frenet–Serret 公式可統一寫為 $\dfrac{d\mathbf{T}}{ds}=\boldsymbol{\omega}\times\mathbf{T}$、$\dfrac{d\mathbf{N}}{ds}=\boldsymbol{\omega}\times\mathbf{N}$ 與 $\dfrac{d\mathbf{B}}{ds}=\boldsymbol{\omega}\times\mathbf{B}$；<br>
+  (b) 若曲線的單位切向量 $\mathbf{T}(s)$ 與某固定單位向量 $\mathbf{u}$ 恆成定角 $\theta\in\left(0,\dfrac{\pi}{2}\right)$（即 $\mathbf{T}(s)\cdot\mathbf{u}=\cos\theta$ 恆成立，稱為<strong>一般螺旋線</strong>），證明 $\mathbf{u}=\cos\theta\,\mathbf{T}(s)\pm\sin\theta\,\mathbf{B}(s)$，並由此證明撓率與曲率之比值 $\dfrac{\tau(s)}{\kappa(s)}=\pm\cot\theta$ 在區間 $I$ 上為常數。</li>
 </ol>
 
 <details><summary>看課後習題完整解答</summary><div>
@@ -974,6 +1291,29 @@ $$\frac{d}{ds}\begin{pmatrix}\mathbf{T}\\ \mathbf{N}\\ \mathbf{B}\end{pmatrix} =
     $$\mathbf{L}'(t) = \mathbf{r}'(t)\times\mathbf{v}(t) + \mathbf{r}(t)\times\mathbf{v}'(t) = \mathbf{v}(t)\times\mathbf{v}(t) + \mathbf{r}(t)\times\mathbf{a}(t) = \mathbf{0} + \mathbf{0} = \mathbf{0}.$$
     導向量恆為零，故 $\mathbf{L}(t)\equiv\mathbf{L}_0$ 為常數向量。<br>
     <strong>(b)</strong> 由外積定義，對所有時刻 $t$ 皆有 $\mathbf{r}(t)\cdot\mathbf{L}_0 = \mathbf{r}(t)\cdot(\mathbf{r}(t)\times\mathbf{v}(t)) = 0$。當 $\mathbf{L}_0\ne\mathbf{0}$ 時，這正是過原點且以 $\mathbf{L}_0$ 為法向量的平面方程式，故質點軌道始終停留在該固定平面內。 $\blacksquare$</li>
+    <li><strong>(a)</strong> 將 $x=t,\ y=2t^2,\ z=t^3$ 代入曲面方程式 $z=y-x^2$：
+    $$t^3 = 2t^2 - t^2 = t^2 \implies t^2(t-1) = 0.$$
+    因 $t\gt 0$，故 $t=1$，交點為 <strong>$P(1,2,1)$</strong>。<br>
+    <strong>(b)</strong> 計算前三階導數：$\mathbf{r}'(t)=\langle 1,4t,3t^2\rangle$、$\mathbf{r}''(t)=\langle 0,4,6t\rangle$、$\mathbf{r}'''(t)=\langle 0,0,6\rangle$。代入 $t=1$ 得 $\mathbf{r}'(1)=\langle 1,4,3\rangle$（$|\mathbf{r}'(1)|=\sqrt{26}$）、$\mathbf{r}''(1)=\langle 0,4,6\rangle$、$\mathbf{r}'''(1)=\langle 0,0,6\rangle$。求外積：
+    $$\mathbf{r}'(1)\times\mathbf{r}''(1) = \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\ 1&4&3\\ 0&4&6\end{vmatrix} = \langle 12,-6,4\rangle = 2\langle 6,-3,2\rangle,$$
+    其長度為 $|\mathbf{r}'(1)\times\mathbf{r}''(1)|=2\sqrt{36+9+4}=14$。由此立得：切線參數式為 <strong>$x=1+u,\ y=2+4u,\ z=1+3u$</strong>（$u\in\mathbb{R}$）；法平面（法向量 $\langle 1,4,3\rangle$）為 $(x-1)+4(y-2)+3(z-1)=0\implies\mathbf{x+4y+3z=12}$；密切平面（法向量 $\langle 6,-3,2\rangle$）為 $6(x-1)-3(y-2)+2(z-1)=0\implies\mathbf{6x-3y+2z=2}$。<br>
+    <strong>(c)</strong> 由定理 7 與定理 8(2)：
+    $$\kappa(1) = \frac{14}{(\sqrt{26})^3} = \frac{7}{13\sqrt{26}}, \qquad \tau(1) = \frac{\langle 12,-6,4\rangle\cdot\langle 0,0,6\rangle}{14^2} = \frac{24}{196} = \frac{6}{49}.$$</li>
+    <li><strong>(a)</strong> 利用右手單位正交標架之外積表（$\mathbf{T}\times\mathbf{N}=\mathbf{B}$、$\mathbf{N}\times\mathbf{B}=\mathbf{T}$、$\mathbf{B}\times\mathbf{T}=\mathbf{N}$ 且自身外積為 $\mathbf{0}$），逐一展開計算：
+    $$\begin{aligned}
+    \boldsymbol{\omega}\times\mathbf{T} &= (\tau\mathbf{T}+\kappa\mathbf{B})\times\mathbf{T} = \tau(\mathbf{T}\times\mathbf{T}) + \kappa(\mathbf{B}\times\mathbf{T}) = \kappa\mathbf{N} = \frac{d\mathbf{T}}{ds}, \\
+    \boldsymbol{\omega}\times\mathbf{N} &= (\tau\mathbf{T}+\kappa\mathbf{B})\times\mathbf{N} = \tau(\mathbf{T}\times\mathbf{N}) + \kappa(\mathbf{B}\times\mathbf{N}) = \tau\mathbf{B} - \kappa\mathbf{T} = \frac{d\mathbf{N}}{ds}, \\
+    \boldsymbol{\omega}\times\mathbf{B} &= (\tau\mathbf{T}+\kappa\mathbf{B})\times\mathbf{B} = \tau(\mathbf{T}\times\mathbf{B}) + \kappa(\mathbf{B}\times\mathbf{B}) = -\tau\mathbf{N} = \frac{d\mathbf{B}}{ds}.
+    \end{aligned}$$
+    三式皆與定理 8(1) 完全一致。<br>
+    <strong>(b)</strong> 對恆等式 $\mathbf{T}(s)\cdot\mathbf{u}=\cos\theta$ 兩邊就弧長 $s$ 微分（$\mathbf{u}$ 為常向量）：
+    $$\frac{d\mathbf{T}}{ds}\cdot\mathbf{u} = \kappa(s)\mathbf{N}(s)\cdot\mathbf{u} = 0.$$
+    因 $\kappa(s)\gt 0$，故 $\mathbf{N}(s)\cdot\mathbf{u}=0$ 恆成立。將 $\mathbf{u}$ 在單位正交基底 $(\mathbf{T},\mathbf{N},\mathbf{B})$ 下展開：
+    $$\mathbf{u} = (\mathbf{u}\cdot\mathbf{T})\mathbf{T} + (\mathbf{u}\cdot\mathbf{N})\mathbf{N} + (\mathbf{u}\cdot\mathbf{B})\mathbf{B} = \cos\theta\,\mathbf{T}(s) + (\mathbf{u}\cdot\mathbf{B})\mathbf{B}(s).$$
+    由 $|\mathbf{u}|=1$ 得 $\cos^2\theta + (\mathbf{u}\cdot\mathbf{B})^2 = 1 \implies \mathbf{u}\cdot\mathbf{B}=\pm\sin\theta$。因 $\mathbf{u}\cdot\mathbf{B}(s)$ 在區間 $I$ 上連續且 $\sin\theta\gt 0$，其正負號在 $I$ 上不可能跳變，故存在固定符號 $\varepsilon\in\{+1,-1\}$ 使 $\mathbf{u}=\cos\theta\,\mathbf{T}(s)+\varepsilon\sin\theta\,\mathbf{B}(s)$ 恆成立。對上式再就 $s$ 微分一次並代入 Frenet–Serret 公式：
+    $$\mathbf{0} = \frac{d\mathbf{u}}{ds} = \cos\theta\,(\kappa\mathbf{N}) + \varepsilon\sin\theta\,(-\tau\mathbf{N}) = \bigl(\kappa(s)\cos\theta - \varepsilon\tau(s)\sin\theta\bigr)\mathbf{N}(s).$$
+    因 $|\mathbf{N}(s)|=1$，括號內係數必恆為零，除以 $\kappa(s)\sin\theta\gt 0$ 即得
+    $$\frac{\tau(s)}{\kappa(s)} = \varepsilon\cot\theta = \pm\cot\theta \quad\text{為常數。}\qquad\blacksquare$$</li>
   </ol>
 </div></details>
 

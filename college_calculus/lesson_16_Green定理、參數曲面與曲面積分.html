@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大學微積分｜第 16 課 Green定理、參數曲面與曲面積分</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">大學微積分</a> › 第 16 課</nav>
+
+<header class="lesson">
+  <div class="tag">大學微積分・第 16 課</div>
+  <h1>Green定理、參數曲面與曲面積分</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>理解平面向量場的<strong>二維旋度（$Q_x - P_y$）</strong>與<strong>二維散度（$P_x + Q_y$）</strong>之幾何與物理意義（單位面積環量與單位面積通量）。</li>
+    <li>完整證明同時為 Type I 與 Type II 簡單區域上的 <strong>Green 定理</strong> $\oint_{\partial D}(P\,dx + Q\,dy) = \iint_D (Q_x - P_y)\,dA$，掌握<strong>多連通（挖洞）區域</strong>外逆內順與切割橋抵消技巧，並熟練運用 Green 定理計算<strong>平面封閉曲線所圍面積</strong>。</li>
+    <li>完整推導 Green 定理的<strong>通量（二維散度）形式</strong> $\oint_{\partial D}\mathbf{F}\cdot\mathbf{n}\,ds = \iint_D (\nabla\cdot\mathbf{F})\,dA$，並正式兌現<a href="lesson_15_向量場、線積分與保守場基本定理.html">本冊第 15 課〈向量場、線積分與保守場基本定理〉</a>的承諾，補證<strong>二維單連通區域上的位勢存在性定理</strong>。</li>
+    <li>建立三維空間<strong>參數曲面 $\mathbf{r}(u,v)$</strong> 的正規點、切平面與面積微元 $dS = \|\mathbf{r}_u\times\mathbf{r}_v\|\,du\,dv$（涵蓋球面、圓柱、圓錐、旋轉面與顯函數 $z=g(x,y)$ 特例），並計算<strong>第一類（純量）曲面積分</strong> $\iint_S f\,dS$（曲面面積、薄殼質量、質心與轉動慣量）。</li>
+    <li>區分<strong>可定向曲面</strong>與 <strong>Möbius 帶不可定向反例</strong>，掌握<strong>第二類（向量場通量）曲面積分</strong> $\iint_S \mathbf{F}\cdot d\mathbf{S} = \iint_S (\mathbf{F}\cdot\mathbf{n})\,dS$ 的參數化與顯函數公式，並能以單點檢驗法確保法向量朝內／朝外正負號零失誤。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識與銜接地圖</span>
+  <p>本課是向量微積分的樞紐單元：上半場以 <strong>Green 定理</strong>把二維線積分與二重積分串成一體，下半場則將積分舞台從曲線推進到三維彎曲曲面，直接鋪陳最後一課的 Stokes 與 Gauss 定理：</p>
+  <ul>
+    <li><strong>空間向量外積與平面方程式</strong>（<a href="lesson_9_空間解析幾何、二次曲面與向量值函數.html">本冊第 9 課〈空間解析幾何、二次曲面與向量值函數〉</a>）：外積 $\|\mathbf{u}\times\mathbf{v}\|$ 計算平行四邊形面積，正是曲面面積微元 $\|\mathbf{r}_u\times\mathbf{r}_v\|\,du\,dv$ 的幾何基礎。</li>
+    <li><strong>二重積分、Type I/II 區域與極坐標變換</strong>（<a href="lesson_13_二重積分、極坐標變換與含參變數積分.html">本冊第 13 課〈二重積分、極坐標變換與含參變數積分〉</a>）：證明 Green 定理以及計算轉換後的區域二重積分與曲面投影積分。</li>
+    <li><strong>球坐標與柱坐標幾何</strong>（<a href="lesson_14_三重積分、柱球坐標與一般變數變換（Jacobian）.html">本冊第 14 課〈三重積分、柱球坐標與一般變數變換（Jacobian）〉</a>）：固定半徑 $r=a$ 或 $\rho=a$ 即得圓柱面與球面的自然參數化。</li>
+    <li><strong>向量場、兩類線積分與保守場三大等價條件</strong>（<a href="lesson_15_向量場、線積分與保守場基本定理.html">本冊第 15 課〈向量場、線積分與保守場基本定理〉</a>）：本課將直接補齊第 15 課預留的二維單連通區域位勢存在性證明，並把線積分概念升維至曲面積分。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 全課故事線：先在平面打通「邊界與內部」，再把平面彎折成三維曲面</span>
+  <p>在第 15 課中，我們沿著一維封閉曲線算環量 $\oint_C \mathbf{F}\cdot d\mathbf{r}$，每次遇到非保守場就得逐段參數化硬算；而一旦跳出二維平面，想要描述空間中流體穿過一張漁網或電場穿過一個球殼的總流量，我們還需要一套在「彎曲二維曲面」上積分的工具。本課兩大主線環環相扣：</p>
+  <ol>
+    <li><strong>二維微積分基本定理——Green 定理（第一、二節）</strong>：微積分基本定理把「區間內部的導數積分」等於「兩端點的值差」；Green 定理把這件事升了一維——<strong>區域 $D$ 內部「二維旋度」的二重積分，竟精確等於邊界 $\partial D$ 上的封閉線積分！</strong>它不只省下繁雜的分段線積分，還能反過來用邊界算面積、換成通量版（二維散度定理），並一舉補齊第 15 課的單連通位勢存在性證明。</li>
+    <li><strong>把二維參數區域貼成三維曲面（第三、四、五節）</strong>：透過映射 $\mathbf{r}(u,v)$，我們把 $(u,v)$ 平面上的小矩形貼成空間曲面上的小平行四邊形，其面積由外積 $\|\mathbf{r}_u\times\mathbf{r}_v\|\,du\,dv$ 掌控。由此誕生<strong>第一類曲面積分</strong>（累積純量密度）與<strong>第二類曲面積分</strong>（累積向量場穿過定向曲面的通量），同時透過 <strong>Möbius 帶</strong>看清為什麼通量積分離不開「曲面定向」。</li>
+  </ol>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、二維旋度、二維散度與 Green 定理</h2>
+
+<h3>1.1 平面向量場的二維旋度與二維散度</h3>
+<p>設 $\mathbf{F}(x,y) = \bigl(P(x,y),\,Q(x,y)\bigr)$ 為平面開區域 $U\subset\mathbb{R}^2$ 上的 $C^1$ 向量場。在第 15 課中，我們已經見過兩個偏導數的差 $Q_x - P_y$（當時作為保守場的必要判別式 $Q_x - P_y = 0$）。事實上，對於任意二維 $C^1$ 向量場，有兩個極具物理威力的基本微分量：</p>
+
+<div class="box def">
+  <span class="label">📘 定義 1（二維旋度與二維散度）</span>
+  <p>設 $\mathbf{F}(x,y) = P(x,y)\,\mathbf{i} + Q(x,y)\,\mathbf{j}$ 為二維 $C^1$ 向量場：</p>
+  <ol>
+    <li><strong>二維純量旋度（2D Scalar Curl / Circulation Density）</strong>定義為
+    $$\operatorname{curl}_{2\text{D}}\mathbf{F} = \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = Q_x - P_y.$$
+    若將 $\mathbf{F}$ 視為三維場 $(P,Q,0)$，則其三維旋度恰為 $(0,\,0,\,Q_x - P_y) = (Q_x - P_y)\,\mathbf{k}$，故 $Q_x - P_y$ 即為 $\mathbf{k}$ 分量。</li>
+    <li><strong>二維散度（2D Divergence / Flux Density）</strong>定義為
+    $$\operatorname{div}\mathbf{F} = \nabla\cdot\mathbf{F} = \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} = P_x + Q_y.$$</li>
+  </ol>
+</div>
+
+<p>這兩個量各自代表鮮明的微觀流體物理意義（可由本節與第二節的 Green 定理配合第 13 課二重積分中值定理直接看出）：</p>
+<ul>
+  <li><strong>二維旋度 $Q_x - P_y$ ＝ 單位面積的逆時針環量（旋轉傾向）</strong>：想像在點 $(x_0,y_0)$ 處放一個極微小的葉輪，對以 $(x_0,y_0)$ 為中心、半徑為 $\varepsilon$ 的小圓盤 $D_\varepsilon$，由 Green 定理與中值定理得 $\displaystyle\lim_{\varepsilon\to 0^+}\frac{1}{\operatorname{Area}(D_\varepsilon)}\oint_{\partial D_\varepsilon}\mathbf{F}\cdot d\mathbf{r} = Q_x(x_0,y_0) - P_y(x_0,y_0)$。正值表示流體在該點傾向逆時針轉動，負值表示順時針轉動，零表示局部無旋（irrotational）。</li>
+  <li><strong>二維散度 $P_x + Q_y$ ＝ 單位面積的外向通量（源／匯強度）</strong>：同樣對小圓盤 $D_\varepsilon$，由通量版 Green 定理得 $\displaystyle\lim_{\varepsilon\to 0^+}\frac{1}{\operatorname{Area}(D_\varepsilon)}\oint_{\partial D_\varepsilon}\mathbf{F}\cdot\mathbf{n}\,ds = P_x(x_0,y_0) + Q_y(x_0,y_0)$。正值表示該點像「湧泉（源，source）」向外膨脹流出，負值表示像「排水孔（匯，sink）」向內壓縮匯入，零表示局部不可壓縮（incompressible）。</li>
+</ul>
+
+
+<div class="box why">
+  <span class="label">💡 微觀幾何直觀：為何 $Q_x - P_y$ 是單位面積環量、$P_x + Q_y$ 是單位面積通量？</span>
+  <p>在流體中取一個以 $(x_0, y_0)$ 為左下角、寬度 $\Delta x$、高度 $\Delta y$ 的極小矩形 $R_\varepsilon = [x_0, x_0+\Delta x]\times[y_0, y_0+\Delta y]$，我們直接沿逆時針四條邊估算環量與外向通量，就能親眼看見 $Q_x - P_y$ 與 $P_x + Q_y$ 如何從微觀差分誕生：</p>
+  <ol>
+    <li><strong>微觀逆時針環量（沿四邊切向作功）</strong>：
+      <ul>
+        <li>下邊（向右，$dy=0$）與上邊（向左，$dy=0$）的合計貢獻約為
+        $$\bigl[P(x_0, y_0) - P(x_0, y_0+\Delta y)\bigr]\,\Delta x \approx -\frac{\partial P}{\partial y}(x_0, y_0)\,\Delta y\,\Delta x.$$</li>
+        <li>右邊（向上，$dx=0$）與左邊（向下，$dx=0$）的合計貢獻約為
+        $$\bigl[Q(x_0+\Delta x, y_0) - Q(x_0, y_0)\bigr]\,\Delta y \approx +\frac{\partial Q}{\partial x}(x_0, y_0)\,\Delta x\,\Delta y.$$</li>
+      </ul>
+      四邊相加再除以小矩形面積 $\Delta A = \Delta x\,\Delta y$，即得單位面積環量為 $\dfrac{\partial Q}{\partial x} - \dfrac{\partial P}{\partial y}$！這也解釋了為何兩項之間是<strong>減號</strong>：當上方水流比下方快（$P_y \gt 0$）時，它反而會把葉輪往<strong>順時針</strong>方向撥動，因此對逆時針環量貢獻負號。
+    </li>
+    <li><strong>微觀外向通量（垂直穿出四邊的淨流量）</strong>：
+      <ul>
+        <li>右邊（外法向 $+\mathbf{i}$）減去左邊（外法向 $-\mathbf{i}$）的淨流出量約為
+        $$\bigl[P(x_0+\Delta x, y_0) - P(x_0, y_0)\bigr]\,\Delta y \approx \frac{\partial P}{\partial x}(x_0, y_0)\,\Delta x\,\Delta y.$$</li>
+        <li>上邊（外法向 $+\mathbf{j}$）減去下邊（外法向 $-\mathbf{j}$）的淨流出量約為
+        $$\bigl[Q(x_0, y_0+\Delta y) - Q(x_0, y_0)\bigr]\,\Delta x \approx \frac{\partial Q}{\partial y}(x_0, y_0)\,\Delta y\,\Delta x.$$</li>
+      </ul>
+      四邊相加除以面積 $\Delta x\,\Delta y$，即得單位面積外向通量為 $\dfrac{\partial P}{\partial x} + \dfrac{\partial Q}{\partial y}$！把無數個這樣的小矩形拼滿整個大區域 $D$ 時，所有相鄰小矩形的共用內部邊界環量（或通量）一正一負全數抵消，最終只剩最外圍大邊界 $\partial D$——這正是 Green 定理的物理靈魂！
+    </li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 1（二維旋度與二維散度的計算與物理判讀）</span>
+  <p>分別計算下列三個平面向量場的二維旋度 $Q_x - P_y$ 與二維散度 $P_x + Q_y$，並判讀其局部物理性質：</p>
+  <ol>
+    <li>放射場 $\mathbf{F}_1(x,y) = (x,\,y)$；</li>
+    <li>剛體旋轉場 $\mathbf{F}_2(x,y) = (-y,\,x)$；</li>
+    <li>向量場 $\mathbf{F}_3(x,y) = (x^2 y,\,-x y^2)$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <ol>
+      <li>對 $\mathbf{F}_1=(x,y)$：$P=x, Q=y$，故
+      $$Q_x - P_y = 0 - 0 = 0, \qquad P_x + Q_y = 1 + 1 = 2.$$
+      <strong>物理判讀</strong>：處處無旋（且確實為保守場 $\nabla(\frac{1}{2}(x^2+y^2))$），但處處有均勻正散度 $2$，代表全平面各處皆為均勻向外膨脹的源。</li>
+      <li>對 $\mathbf{F}_2=(-y,x)$：$P=-y, Q=x$，故
+      $$Q_x - P_y = 1 - (-1) = 2, \qquad P_x + Q_y = 0 + 0 = 0.$$
+      <strong>物理判讀</strong>：處處不可壓縮（無源無匯），但具有常數正旋度 $2$（恰為剛體角速度 $\omega=1$ 的兩倍），處處呈現均勻逆時針旋轉。</li>
+      <li>對 $\mathbf{F}_3=(x^2 y,-x y^2)$：$P=x^2 y, Q=-x y^2$，故
+      $$Q_x - P_y = -y^2 - x^2 = -(x^2 + y^2), \qquad P_x + Q_y = 2xy + (-2xy) = 0.$$
+      <strong>物理判讀</strong>：處處不可壓縮（散度恆為 $0$）；除原點外旋度恆負，越遠離原點順時針旋轉越強。</li>
+    </ol>
+  </div></details>
+</div>
+
+<h3>1.2 Green 定理（環量形式與完整證明）</h3>
+<p>敘述 Green 定理前，必須先約定區域邊界 $\partial D$ 的<strong>正定向（positive orientation）</strong>：想像你沿著邊界曲線 $\partial D$ 行走，如果區域 $D$ 的內部始終位於你的<strong>左手邊</strong>，這個方向就稱為正定向（左手規則）。對於沒有破洞的單連通區域，正定向就是<strong>逆時針方向</strong>；對於中間挖了洞的多連通區域，則是「外邊界逆時針、內洞邊界順時針」。</p>
+
+<figure>
+<svg viewBox="0 0 580 265" width="580" height="265" style="max-width:580px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Green 定理正定向左手規則與 Type I 區域邊界拆解示意圖">
+  <defs>
+    <marker id="g1-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/></marker>
+    <marker id="g1-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/></marker>
+    <marker id="g1-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+    <marker id="g1-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/></marker>
+  </defs>
+  <line x1="290" y1="22" x2="290" y2="250" stroke="#e4e1d8" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="145" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">正定向 ∂D（沿邊界走，D 恆在左側）</text>
+  <path d="M 232.0,138.0 L 231.8,134.9 L 231.3,131.8 L 230.5,128.6 L 229.4,125.3 L 227.9,122.1 L 226.1,118.8 L 224.1,115.6 L 221.8,112.5 L 219.3,109.4 L 216.5,106.5 L 213.5,103.7 L 210.3,101.1 L 207.0,98.7 L 203.6,96.5 L 200.0,94.5 L 196.3,92.7 L 192.6,91.2 L 188.7,89.8 L 184.9,88.7 L 181.0,87.8 L 177.1,87.0 L 173.2,86.4 L 169.3,86.0 L 165.3,85.6 L 161.4,85.4 L 157.5,85.2 L 153.6,85.1 L 149.8,85.0 L 145.9,85.0 L 142.0,85.0 L 138.1,85.0 L 134.2,85.0 L 130.4,85.1 L 126.5,85.2 L 122.6,85.4 L 118.7,85.6 L 114.7,86.0 L 110.8,86.4 L 106.9,87.0 L 103.0,87.8 L 99.1,88.7 L 95.3,89.8 L 91.4,91.2 L 87.7,92.7 L 84.0,94.5 L 80.4,96.5 L 77.0,98.7 L 73.7,101.1 L 70.5,103.7 L 67.5,106.5 L 64.7,109.4 L 62.2,112.5 L 59.9,115.6 L 57.9,118.8 L 56.1,122.1 L 54.6,125.3 L 53.5,128.6 L 52.7,131.8 L 52.2,134.9 L 52.0,138.0 L 52.2,141.0 L 52.7,143.9 L 53.5,146.7 L 54.6,149.4 L 56.1,152.1 L 57.9,154.7 L 59.9,157.2 L 62.2,159.7 L 64.7,162.1 L 67.5,164.5 L 70.5,166.9 L 73.7,169.3 L 77.0,171.7 L 80.4,174.1 L 84.0,176.5 L 87.7,178.9 L 91.4,181.3 L 95.3,183.7 L 99.1,186.0 L 103.0,188.2 L 106.9,190.4 L 110.8,192.4 L 114.7,194.3 L 118.7,196.0 L 122.6,197.4 L 126.5,198.7 L 130.4,199.7 L 134.2,200.4 L 138.1,200.9 L 142.0,201.0 L 145.9,200.9 L 149.8,200.4 L 153.6,199.7 L 157.5,198.7 L 161.4,197.4 L 165.3,196.0 L 169.3,194.3 L 173.2,192.4 L 177.1,190.4 L 181.0,188.2 L 184.9,186.0 L 188.7,183.7 L 192.6,181.3 L 196.3,178.9 L 200.0,176.5 L 203.6,174.1 L 207.0,171.7 L 210.3,169.3 L 213.5,166.9 L 216.5,164.5 L 219.3,162.1 L 221.8,159.7 L 224.1,157.2 L 226.1,154.7 L 227.9,152.1 L 229.4,149.4 L 230.5,146.7 L 231.3,143.9 L 231.8,141.0 Z" fill="#dbeafe" fill-opacity="0.72" stroke="#1e3a8a" stroke-width="2.2"/>
+  <text x="142.0" y="144.0" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a" font-style="italic">D</text>
+  <circle cx="203.6" cy="96.5" r="3.5" fill="#1f2933"/>
+  <line x1="203.6" y1="96.5" x2="170.7" y2="77.4" stroke="#dc2626" stroke-width="2.2" marker-end="url(#g1-r)"/>
+  <line x1="203.6" y1="96.5" x2="221.7" y2="65.4" stroke="#0f766e" stroke-width="2.2" marker-end="url(#g1-t)"/>
+  <text x="160.7" y="71.4" font-size="12" font-weight="700" fill="#dc2626">T</text>
+  <text x="227.7" y="67.4" font-size="12" font-weight="700" fill="#0f766e">n (外法向)</text>
+  <line x1="56.1" y1="122.1" x2="52.9" y2="130.7" stroke="#1e3a8a" stroke-width="2.4" marker-end="url(#g1-b)"/>
+  <line x1="148.5" y1="200.6" x2="158.8" y2="198.3" stroke="#1e3a8a" stroke-width="2.4" marker-end="url(#g1-b)"/>
+  <text x="145" y="246" text-anchor="middle" font-size="11.5" fill="#475569">單連通區域外邊界：逆時針為正向</text>
+  <text x="438" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">Type I 邊界拆解（證 ∮ P dx = −∬ Pᵧ dA）</text>
+  <line x1="306" y1="218.0" x2="560" y2="218.0" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#g1-ax)"/>
+  <line x1="322.0" y1="234" x2="322.0" y2="38" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#g1-ax)"/>
+  <text x="564" y="222.0" font-size="12" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="316.0" y="33" font-size="12" fill="#5f6b7a" font-style="italic">y</text>
+  <path d="M 362.0,172.0 L 367.3,169.6 L 372.7,167.2 L 378.0,164.8 L 383.3,162.5 L 388.7,160.3 L 394.0,158.2 L 399.3,156.3 L 404.7,154.5 L 410.0,152.8 L 415.3,151.3 L 420.7,150.1 L 426.0,149.0 L 431.3,148.1 L 436.7,147.4 L 442.0,147.0 L 447.3,146.8 L 452.7,146.8 L 458.0,147.0 L 463.3,147.4 L 468.7,148.0 L 474.0,148.8 L 479.3,149.8 L 484.7,151.0 L 490.0,152.2 L 495.3,153.7 L 500.7,155.2 L 506.0,156.8 L 511.3,158.5 L 516.7,160.2 L 522.0,162.0 L 522.0,100.0 L 516.7,96.8 L 511.3,93.6 L 506.0,90.5 L 500.7,87.5 L 495.3,84.7 L 490.0,81.9 L 484.7,79.4 L 479.3,77.1 L 474.0,74.9 L 468.7,73.1 L 463.3,71.5 L 458.0,70.2 L 452.7,69.1 L 447.3,68.4 L 442.0,68.0 L 436.7,67.9 L 431.3,68.1 L 426.0,68.6 L 420.7,69.4 L 415.3,70.4 L 410.0,71.7 L 404.7,73.3 L 399.3,75.1 L 394.0,77.1 L 388.7,79.3 L 383.3,81.7 L 378.0,84.1 L 372.7,86.7 L 367.3,89.3 L 362.0,92.0 Z" fill="#ccfbf1" fill-opacity="0.65" stroke="none"/>
+  <path d="M 362.0,172.0 L 367.3,169.6 L 372.7,167.2 L 378.0,164.8 L 383.3,162.5 L 388.7,160.3 L 394.0,158.2 L 399.3,156.3 L 404.7,154.5 L 410.0,152.8 L 415.3,151.3 L 420.7,150.1 L 426.0,149.0 L 431.3,148.1 L 436.7,147.4 L 442.0,147.0 L 447.3,146.8 L 452.7,146.8 L 458.0,147.0 L 463.3,147.4 L 468.7,148.0 L 474.0,148.8 L 479.3,149.8 L 484.7,151.0 L 490.0,152.2 L 495.3,153.7 L 500.7,155.2 L 506.0,156.8 L 511.3,158.5 L 516.7,160.2 L 522.0,162.0" fill="none" stroke="#1e3a8a" stroke-width="2.3"/>
+  <path d="M 362.0,92.0 L 367.3,89.3 L 372.7,86.7 L 378.0,84.1 L 383.3,81.7 L 388.7,79.3 L 394.0,77.1 L 399.3,75.1 L 404.7,73.3 L 410.0,71.7 L 415.3,70.4 L 420.7,69.4 L 426.0,68.6 L 431.3,68.1 L 436.7,67.9 L 442.0,68.0 L 447.3,68.4 L 452.7,69.1 L 458.0,70.2 L 463.3,71.5 L 468.7,73.1 L 474.0,74.9 L 479.3,77.1 L 484.7,79.4 L 490.0,81.9 L 495.3,84.7 L 500.7,87.5 L 506.0,90.5 L 511.3,93.6 L 516.7,96.8 L 522.0,100.0" fill="none" stroke="#dc2626" stroke-width="2.3"/>
+  <line x1="362.0" y1="172.0" x2="362.0" y2="92.0" stroke="#0f766e" stroke-width="2"/>
+  <line x1="522.0" y1="162.0" x2="522.0" y2="100.0" stroke="#0f766e" stroke-width="2"/>
+  <line x1="362.0" y1="172.0" x2="362.0" y2="218.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="522.0" y1="162.0" x2="522.0" y2="218.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="362.0" y="233.0" text-anchor="middle" font-size="12" font-style="italic" fill="#1f2933">a</text>
+  <text x="522.0" y="233.0" text-anchor="middle" font-size="12" font-style="italic" fill="#1f2933">b</text>
+  <line x1="436.7" y1="147.4" x2="452.7" y2="146.8" stroke="#1e3a8a" stroke-width="2.5" marker-end="url(#g1-b)"/>
+  <line x1="452.7" y1="69.1" x2="436.7" y2="67.9" stroke="#dc2626" stroke-width="2.5" marker-end="url(#g1-r)"/>
+  <text x="442" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">上界 C₂：y = g₂(x)（右→左）</text>
+  <text x="442" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">下界 C₁：y = g₁(x)（左→右）</text>
+  <text x="442" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e" font-style="italic">D</text>
+  <text x="442" y="248" text-anchor="middle" font-size="11.2" fill="#475569">兩側垂直邊 dx = 0，故不貢獻 P dx</text>
+</svg>
+  <figcaption>圖 1：左圖展示單連通區域 $D$ 的正定向 $\partial D$（逆時針行走時 $D$ 恆在左側，外法向 $\mathbf{n}$ 在切向 $\mathbf{T}$ 的右側）；右圖展示將 Type I 區域的邊界拆為下界 $C_1$（左至右）、上界 $C_2$（右至左）與兩條垂直邊（$dx=0$），是證明 Green 定理的核心幾何拆解。</figcaption>
+</figure>
+
+<div class="box thm">
+  <span class="label">📐 定理 1（Green 定理，環量形式）</span>
+  <p>設 $D\subset\mathbb{R}^2$ 為由逐段平滑簡單閉曲線 $\partial D$ 所圍成的閉有界區域，且 $\partial D$ 取<strong>正定向</strong>（單連通時為逆時針）。若向量場 $\mathbf{F}(x,y)=(P(x,y),\,Q(x,y))$ 在包含 $D$ 的某個開集上為 $C^1$ 向量場，則</p>
+  $$\oint_{\partial D} \bigl(P\,dx + Q\,dy\bigr) = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dA.$$
+  <p><em>（證明範圍說明：以下完整證明 $D$ 同時為 Type I 與 Type II 的簡單區域，並展示可有限分割成此類區域的情形；至於一般任意逐段平滑 Jordan 曲線所圍區域之拓撲結構，需仰賴 <strong>Jordan 曲線定理</strong>與極限逼近，本課不證。）</em></p>
+  <details><summary>看完整證明</summary><div>
+    <p><strong>證明（同時為 Type I 與 Type II 的簡單區域，不跳步）</strong>：我們的目標是分別證明以下兩條等式，再相加即得 Green 定理：</p>
+    $$\text{(i)}\quad \oint_{\partial D} P\,dx = -\iint_D \frac{\partial P}{\partial y}\,dA, \qquad \text{(ii)}\quad \oint_{\partial D} Q\,dy = \iint_D \frac{\partial Q}{\partial x}\,dA.$$
+
+    <p><strong>第一步：利用 Type I 描述證明 (i)。</strong></p>
+    <p>因為 $D$ 為 Type I 區域，可寫為 $D = \{(x,y)\mid a\le x\le b,\ g_1(x)\le y\le g_2(x)\}$，其中 $g_1, g_2$ 在 $[a,b]$ 上連續且逐段 $C^1$。將正定向（逆時針）邊界 $\partial D$ 拆成四段（見圖 1 右）：</p>
+    <ul>
+      <li>下邊界 $C_1$：$y=g_1(x)$，$x$ 由 $a$ 增至 $b$；</li>
+      <li>右側垂直邊 $C_R$：$x=b$（常數），$y$ 由 $g_1(b)$ 增至 $g_2(b)$（若 $g_1(b)=g_2(b)$ 則退化為單點）；</li>
+      <li>上邊界 $C_2$：$y=g_2(x)$，$x$ 由 $b$ 減至 $a$（與 $x$ 增加方向相反）；</li>
+      <li>左側垂直邊 $C_L$：$x=a$（常數），$y$ 由 $g_2(a)$ 減至 $g_1(a)$。</li>
+    </ul>
+    <p>在兩條垂直邊 $C_R$ 與 $C_L$ 上，坐標 $x$ 恆為常數，故 $dx = 0$，線積分 $\int_{C_R} P\,dx = \int_{C_L} P\,dx = 0$。而在 $C_1$ 與 $C_2$ 上（注意 $C_2$ 由 $b$ 走向 $a$，轉為從 $a$ 到 $b$ 須加負號）：</p>
+    $$\oint_{\partial D} P(x,y)\,dx = \int_a^b P\bigl(x, g_1(x)\bigr)\,dx - \int_a^b P\bigl(x, g_2(x)\bigr)\,dx = -\int_a^b \Bigl[P\bigl(x, g_2(x)\bigr) - P\bigl(x, g_1(x)\bigr)\Bigr]\,dx.$$
+    <p>另一方面，因 $P_y$ 在 $D$ 上連續，由第 13 課定理 3（Type I 累次積分）與第 4 課微積分基本定理（FTC II）：</p>
+    $$-\iint_D \frac{\partial P}{\partial y}(x,y)\,dA = -\int_a^b \left(\int_{g_1(x)}^{g_2(x)} \frac{\partial P}{\partial y}(x,y)\,dy\right)dx = -\int_a^b \Bigl[P\bigl(x, g_2(x)\bigr) - P\bigl(x, g_1(x)\bigr)\Bigr]\,dx.$$
+    <p>兩端完全相等，式 (i) 證畢！</p>
+
+    <p><strong>第二步：利用 Type II 描述證明 (ii)。</strong></p>
+    <p>因為 $D$ 亦為 Type II 區域，可寫為 $D = \{(x,y)\mid c\le y\le d,\ h_1(y)\le x\le h_2(y)\}$。將逆時針邊界 $\partial D$ 拆成四段：右邊界 $x=h_2(y)$（$y$ 由 $c$ 增至 $d$）、上水平邊（$dy=0$）、左邊界 $x=h_1(y)$（$y$ 由 $d$ 減至 $c$）、下水平邊（$dy=0$）。於是</p>
+    $$\oint_{\partial D} Q(x,y)\,dy = \int_c^d Q\bigl(h_2(y), y\bigr)\,dy - \int_c^d Q\bigl(h_1(y), y\bigr)\,dy = \int_c^d \left(\int_{h_1(y)}^{h_2(y)} \frac{\partial Q}{\partial x}(x,y)\,dx\right)dy = \iint_D \frac{\partial Q}{\partial x}\,dA,$$
+    <p>式 (ii) 證畢！將 (i) 與 (ii) 相加，即得 $\displaystyle\oint_{\partial D}(P\,dx + Q\,dy) = \iint_D (Q_x - P_y)\,dA$。</p>
+
+    <p><strong>第三步：推廣至有限可分割區域（切割線反號抵消）。</strong></p>
+    <p>若區域 $D$ 本身不同時為 Type I 與 Type II，但可用有限條平滑切割線將其分割成互不重疊的子區域 $D = D_1 \cup D_2 \cup \cdots \cup D_k$，使每塊 $D_i$ 皆同時為 Type I 與 Type II。對每塊 $D_i$ 分別套用上述結果並相加：右邊由二重積分的區域可加性直接合併為 $\iint_D (Q_x - P_y)\,dA$；左邊每條<strong>內部公共切割線</strong>恰好分別以相反方向被相鄰兩塊各走一次，由第 15 課第二類線積分的定向反號性（$\int_{-L} = -\int_L$），所有內部切割線積分精確抵消，最後只剩下最外圍的正定向邊界 $\oint_{\partial D}(P\,dx + Q\,dy)$。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 2（Green 定理基本計算：三角形閉迴路）</span>
+  <p>計算線積分 $\displaystyle\oint_C \bigl(x^4\,dx + xy\,dy\bigr)$，其中 $C$ 為由頂點 $(0,0)$、$(1,0)$、$(0,1)$ 構成之三角形邊界，取逆時針定向。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>若直接算線積分須拆成三條邊分別參數化；改用 Green 定理則一步到位。辨識 $P(x,y)=x^4$、$Q(x,y)=xy$（在全平面 $\mathbb{R}^2$ 上皆 $C^1$），且 $C=\partial D$ 為逆時針（正定向），其中 $D=\{(x,y)\mid 0\le x\le 1,\ 0\le y\le 1-x\}$。計算二維旋度：</p>
+    $$\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = y - 0 = y.$$
+    <p>套用定理 1（Green 定理）：</p>
+    $$\begin{aligned}
+    \oint_C \bigl(x^4\,dx + xy\,dy\bigr) &= \iint_D y\,dA = \int_0^1 \int_0^{1-x} y\,dy\,dx \\
+    &= \int_0^1 \frac{(1-x)^2}{2}\,dx = \left[-\frac{(1-x)^3}{6}\right]_0^1 = \frac{1}{6}.
+    \end{aligned}$$
+    <p><strong>直接分段線積分交叉驗證</strong>（感受 Green 定理究竟省了多少工）：將三角形逆時針邊界拆成三條直線段 $C = C_1 \cup C_2 \cup C_3$：</p>
+    <ul>
+      <li>底邊 $C_1$：$(0,0)\to(1,0)$，取 $y=0,\ dy=0,\ x\in[0,1]$，得 $\int_{C_1} = \int_0^1 x^4\,dx = \dfrac{1}{5}$。</li>
+      <li>斜邊 $C_2$：$(1,0)\to(0,1)$，參數化 $x=1-t,\ y=t$（$t\in[0,1]$，故 $dx=-dt,\ dy=dt$），得
+      $$\int_{C_2} = \int_0^1 \Bigl[-(1-t)^4 + (1-t)t\Bigr]\,dt = \left[\frac{(1-t)^5}{5} + \frac{t^2}{2} - \frac{t^3}{3}\right]_0^1 = -\frac{1}{5} + \frac{1}{6} = -\frac{1}{30}.$$</li>
+      <li>左邊 $C_3$：$(0,1)\to(0,0)$，其上恆有 $x=0,\ dx=0$，故 $\int_{C_3} = 0$。</li>
+    </ul>
+    <p>三段相加：$\dfrac{1}{5} - \dfrac{1}{30} + 0 = \dfrac{1}{6}$，與 Green 定理完全一致，但 Green 定理一次就把三段邊界整併為極簡單的單重多項式積分！</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 3（Green 定理化繁為簡：自動消去難纏單變數項）</span>
+  <p>計算線積分
+  $$\oint_C \Bigl[\bigl(3y - e^{\sin x}\bigr)\,dx + \bigl(7x + \sqrt{y^4 + 1}\bigr)\,dy\Bigr],$$
+  其中 $C$ 為圓 $x^2 + y^2 = 9$（逆時針方向）。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>被積函數裡的 $e^{\sin x}$ 與 $\sqrt{y^4+1}$ 都沒有初等反導函數，直接參數化根本無從下手！但注意到 $e^{\sin x}$ 只依賴 $x$、$\sqrt{y^4+1}$ 只依賴 $y$，且兩者在整個閉圓盤 $D = \{x^2+y^2\le 9\}$ 上皆為 $C^1$ 函數。計算二維旋度時，這兩隻「紙老虎」瞬間求偏導歸零：</p>
+    $$P_y = \frac{\partial}{\partial y}\bigl(3y - e^{\sin x}\bigr) = 3, \qquad Q_x = \frac{\partial}{\partial x}\bigl(7x + \sqrt{y^4+1}\bigr) = 7.$$
+    <p>因此 $Q_x - P_y = 7 - 3 = 4$（常數！）。由 Green 定理直接乘上圓盤面積 $\pi\cdot 3^2 = 9\pi$：</p>
+    $$\oint_C (P\,dx + Q\,dy) = \iint_D 4\,dA = 4 \cdot \operatorname{Area}(D) = 4 \cdot 9\pi = 36\pi.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 4（順時針定向陷阱：拋物線圍成區域）</span>
+  <p>計算 $\displaystyle\oint_C \bigl(y^2\,dx + 3xy\,dy\bigr)$，其中 $C$ 為由拋物線 $y = x^2$ 與直線 $y = x$ 所圍區域之邊界，但採<strong>順時針</strong>方向走一圈。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>關鍵檢查：定向為順時針（負定向）！</strong>因此套用 Green 定理前必須先在前面補上負號：$\oint_C = -\oint_{\partial D^+}$。</p>
+    <p>區域 $D = \{(x,y)\mid 0\le x\le 1,\ x^2\le y\le x\}$，且 $P=y^2,\,Q=3xy$ 在全平面 $C^1$，旋度為 $Q_x - P_y = 3y - 2y = y$。故</p>
+    $$\begin{aligned}
+    \oint_C \bigl(y^2\,dx + 3xy\,dy\bigr) &= -\iint_D y\,dA = -\int_0^1 \int_{x^2}^{x} y\,dy\,dx \\
+    &= -\frac{1}{2}\int_0^1 \bigl(x^2 - x^4\bigr)\,dx = -\frac{1}{2}\left[\frac{x^3}{3} - \frac{x^5}{5}\right]_0^1 = -\frac{1}{2}\cdot\frac{2}{15} = -\frac{1}{15}.
+    \end{aligned}$$
+  </div></details>
+</div>
+
+<h3>1.3 多連通（挖洞）區域的 Green 定理與渦旋場應用</h3>
+<p>如果區域 $D$ 中間挖了有限個洞（例如圓環，或包圍奇異點所挖掉的小圓盤），Green 定理還成立嗎？答案是肯定的！只要把外邊界與內洞邊界用切割橋切開成幾塊單連通區域（見圖 2 左），每條切割橋被正反兩次走過而精確抵消，唯一要注意的是<strong>正定向永遠遵循左手規則</strong>：沿外邊界 $C_1$ 必須<strong>逆時針</strong>走，而沿每個內洞邊界 $C_2$ 則必須<strong>順時針</strong>走（讓區域 $D$ 始終保持在你的左手邊）！</p>
+
+<figure>
+<svg viewBox="0 0 580 265" width="580" height="265" style="max-width:580px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="多連通挖洞區域切割橋抵消與繞奇異點迴路形變示意圖">
+  <defs>
+    <marker id="g2-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/></marker>
+    <marker id="g2-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/></marker>
+    <marker id="g2-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+    <marker id="g2-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/></marker>
+  </defs>
+  <line x1="290" y1="22" x2="290" y2="250" stroke="#e4e1d8" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="145" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">多連通區域：外逆內順＋切割橋抵消</text>
+  <path d="M 227.0,134.0 A 82.0,82.0 0 1 0 63.0,134.0 A 82.0,82.0 0 1 0 227.0,134.0 Z M 179.0,134.0 A 34.0,34.0 0 1 1 111.0,134.0 A 34.0,34.0 0 1 1 179.0,134.0 Z" fill="#dbeafe" fill-opacity="0.72" fill-rule="evenodd" stroke="none"/>
+  <circle cx="145.0" cy="134.0" r="82.0" fill="none" stroke="#1e3a8a" stroke-width="2.2"/>
+  <circle cx="145.0" cy="134.0" r="34.0" fill="none" stroke="#d97706" stroke-width="2.2"/>
+  <line x1="67.0" y1="130.0" x2="107.0" y2="130.0" stroke="#dc2626" stroke-width="1.6" marker-end="url(#g2-r)"/>
+  <line x1="107.0" y1="138.0" x2="67.0" y2="138.0" stroke="#0f766e" stroke-width="1.6" marker-end="url(#g2-t)"/>
+  <line x1="183.0" y1="130.0" x2="223.0" y2="130.0" stroke="#dc2626" stroke-width="1.6" marker-end="url(#g2-r)"/>
+  <line x1="223.0" y1="138.0" x2="183.0" y2="138.0" stroke="#0f766e" stroke-width="1.6" marker-end="url(#g2-t)"/>
+  <line x1="157.0" y1="52.0" x2="135.0" y2="52.0" stroke="#1e3a8a" stroke-width="2.4" marker-end="url(#g2-b)"/>
+  <line x1="133.0" y1="216.0" x2="155.0" y2="216.0" stroke="#1e3a8a" stroke-width="2.4" marker-end="url(#g2-b)"/>
+  <line x1="137.0" y1="100.0" x2="154.0" y2="100.0" stroke="#d97706" stroke-width="2.2" marker-end="url(#g2-o)"/>
+  <line x1="153.0" y1="168.0" x2="136.0" y2="168.0" stroke="#d97706" stroke-width="2.2" marker-end="url(#g2-o)"/>
+  <text x="145.0" y="138.0" text-anchor="middle" font-size="11.5" fill="#92400e" font-weight="700">洞</text>
+  <text x="145.0" y="78.0" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">D₁</text>
+  <text x="145.0" y="198.0" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">D₂</text>
+  <text x="213.0" y="68.0" font-size="11.5" font-weight="700" fill="#1e3a8a">C₁(逆)</text>
+  <text x="171.0" y="108.0" font-size="11" font-weight="700" fill="#d97706" paint-order="stroke" stroke="#dbeafe" stroke-width="3">C₂(順)</text>
+  <text x="145" y="246" text-anchor="middle" font-size="11.5" fill="#475569">切割橋來回反向抵消 ⇒ ∮<tspan dy="0.25em" font-size="75%">C₁</tspan><tspan dy="-0.1875em"> + ∮</tspan><tspan dy="0.25em" font-size="75%">C₂</tspan><tspan dy="-0.1875em"> = ∬</tspan><tspan dy="0.25em" font-size="75%">D</tspan></text>
+  <text x="438" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">去心平面渦旋場：迴路縮至小圓 C<tspan dy="0.25em" font-size="75%">ε</tspan></text>
+  <path d="M 540.9,159.6 L 541.7,155.5 L 542.1,151.4 L 542.2,147.2 L 541.9,143.0 L 541.3,138.8 L 540.2,134.7 L 538.8,130.7 L 537.1,126.8 L 534.9,123.1 L 532.5,119.4 L 529.7,115.9 L 526.6,112.6 L 523.1,109.5 L 519.4,106.5 L 515.5,103.8 L 511.3,101.2 L 506.9,98.7 L 502.3,96.4 L 497.6,94.3 L 492.7,92.3 L 487.7,90.4 L 482.6,88.7 L 477.5,87.0 L 472.3,85.4 L 467.2,83.9 L 462.0,82.5 L 456.9,81.1 L 451.8,79.8 L 446.8,78.5 L 441.8,77.2 L 437.0,76.1 L 432.3,74.9 L 427.7,73.8 L 423.3,72.8 L 419.0,71.9 L 414.8,71.1 L 410.8,70.4 L 406.9,69.8 L 403.1,69.3 L 399.6,69.1 L 396.1,69.0 L 392.8,69.1 L 389.7,69.5 L 386.7,70.1 L 383.8,70.9 L 381.0,72.0 L 378.4,73.4 L 375.8,75.1 L 373.4,77.0 L 371.1,79.2 L 369.0,81.7 L 366.9,84.4 L 364.9,87.4 L 363.1,90.6 L 361.3,94.0 L 359.7,97.6 L 358.2,101.3 L 356.9,105.2 L 355.6,109.2 L 354.6,113.2 L 353.6,117.3 L 352.8,121.4 L 352.2,125.4 L 351.8,129.4 L 351.5,133.3 L 351.5,137.2 L 351.6,140.9 L 351.9,144.4 L 352.5,147.8 L 353.2,151.0 L 354.2,154.0 L 355.4,156.9 L 356.9,159.5 L 358.6,162.0 L 360.5,164.2 L 362.7,166.3 L 365.0,168.3 L 367.7,170.1 L 370.5,171.7 L 373.6,173.3 L 376.9,174.7 L 380.4,176.1 L 384.1,177.4 L 388.0,178.7 L 392.0,179.9 L 396.3,181.1 L 400.7,182.3 L 405.2,183.5 L 409.9,184.7 L 414.7,185.9 L 419.7,187.1 L 424.7,188.4 L 429.8,189.6 L 435.0,190.8 L 440.2,191.9 L 445.5,193.0 L 450.8,194.0 L 456.1,195.0 L 461.4,195.8 L 466.7,196.5 L 472.0,197.0 L 477.2,197.4 L 482.3,197.5 L 487.3,197.4 L 492.2,197.1 L 497.0,196.5 L 501.7,195.6 L 506.2,194.4 L 510.5,193.0 L 514.6,191.2 L 518.5,189.2 L 522.1,186.8 L 525.5,184.2 L 528.6,181.3 L 531.5,178.2 L 534.0,174.9 L 536.2,171.3 L 538.1,167.6 L 539.7,163.7 Z M 464.0,134.0 A 26.0,26.0 0 1 1 412.0,134.0 A 26.0,26.0 0 1 1 464.0,134.0 Z" fill="#ccfbf1" fill-opacity="0.65" fill-rule="evenodd" stroke="none"/>
+  <path d="M 540.9,159.6 L 541.7,155.5 L 542.1,151.4 L 542.2,147.2 L 541.9,143.0 L 541.3,138.8 L 540.2,134.7 L 538.8,130.7 L 537.1,126.8 L 534.9,123.1 L 532.5,119.4 L 529.7,115.9 L 526.6,112.6 L 523.1,109.5 L 519.4,106.5 L 515.5,103.8 L 511.3,101.2 L 506.9,98.7 L 502.3,96.4 L 497.6,94.3 L 492.7,92.3 L 487.7,90.4 L 482.6,88.7 L 477.5,87.0 L 472.3,85.4 L 467.2,83.9 L 462.0,82.5 L 456.9,81.1 L 451.8,79.8 L 446.8,78.5 L 441.8,77.2 L 437.0,76.1 L 432.3,74.9 L 427.7,73.8 L 423.3,72.8 L 419.0,71.9 L 414.8,71.1 L 410.8,70.4 L 406.9,69.8 L 403.1,69.3 L 399.6,69.1 L 396.1,69.0 L 392.8,69.1 L 389.7,69.5 L 386.7,70.1 L 383.8,70.9 L 381.0,72.0 L 378.4,73.4 L 375.8,75.1 L 373.4,77.0 L 371.1,79.2 L 369.0,81.7 L 366.9,84.4 L 364.9,87.4 L 363.1,90.6 L 361.3,94.0 L 359.7,97.6 L 358.2,101.3 L 356.9,105.2 L 355.6,109.2 L 354.6,113.2 L 353.6,117.3 L 352.8,121.4 L 352.2,125.4 L 351.8,129.4 L 351.5,133.3 L 351.5,137.2 L 351.6,140.9 L 351.9,144.4 L 352.5,147.8 L 353.2,151.0 L 354.2,154.0 L 355.4,156.9 L 356.9,159.5 L 358.6,162.0 L 360.5,164.2 L 362.7,166.3 L 365.0,168.3 L 367.7,170.1 L 370.5,171.7 L 373.6,173.3 L 376.9,174.7 L 380.4,176.1 L 384.1,177.4 L 388.0,178.7 L 392.0,179.9 L 396.3,181.1 L 400.7,182.3 L 405.2,183.5 L 409.9,184.7 L 414.7,185.9 L 419.7,187.1 L 424.7,188.4 L 429.8,189.6 L 435.0,190.8 L 440.2,191.9 L 445.5,193.0 L 450.8,194.0 L 456.1,195.0 L 461.4,195.8 L 466.7,196.5 L 472.0,197.0 L 477.2,197.4 L 482.3,197.5 L 487.3,197.4 L 492.2,197.1 L 497.0,196.5 L 501.7,195.6 L 506.2,194.4 L 510.5,193.0 L 514.6,191.2 L 518.5,189.2 L 522.1,186.8 L 525.5,184.2 L 528.6,181.3 L 531.5,178.2 L 534.0,174.9 L 536.2,171.3 L 538.1,167.6 L 539.7,163.7 Z" fill="none" stroke="#1e3a8a" stroke-width="2.2"/>
+  <circle cx="438.0" cy="134.0" r="26.0" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="4 2"/>
+  <line x1="433.0" y1="129.0" x2="443.0" y2="139.0" stroke="#dc2626" stroke-width="2.4"/>
+  <line x1="443.0" y1="129.0" x2="433.0" y2="139.0" stroke="#dc2626" stroke-width="2.4"/>
+  <text x="438.0" y="151.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">奇異點 O</text>
+  <line x1="451.8" y1="79.8" x2="432.3" y2="74.9" stroke="#1e3a8a" stroke-width="2.4" marker-end="url(#g2-b)"/>
+  <line x1="432.0" y1="108.0" x2="446.0" y2="108.0" stroke="#d97706" stroke-width="2.2" marker-end="url(#g2-o)"/>
+  <text x="476.0" y="70.0" font-size="11.5" font-weight="700" fill="#1e3a8a">C (任意逆時針)</text>
+  <text x="470.0" y="112.0" font-size="11.5" font-weight="700" fill="#d97706">C<tspan dy="0.25em" font-size="75%">ε</tspan><tspan dy="-0.1875em">⁻（順）</tspan></text>
+  <text x="384.0" y="176.0" font-size="11.5" font-weight="700" fill="#0f766e">Qₓ − Pᵧ = 0</text>
+  <text x="436" y="246" text-anchor="middle" font-size="11.2" fill="#475569">環狀域套用 Green ⇒ ∮<tspan dy="0.25em" font-size="75%">C</tspan><tspan dy="-0.1875em"> = ∮</tspan><tspan dy="0.25em" font-size="75%">Cε⁺</tspan><tspan dy="-0.1875em"> = 2π</tspan></text>
+</svg>
+  <figcaption>圖 2：左圖將圓環區域 $D$ 用兩條水平切割橋拆成上下兩塊單連通區域 $D_1, D_2$，切割橋上成對反向箭頭精確抵消，留下「外邊界 $C_1$ 逆時針、內洞邊界 $C_2$ 順時針」；右圖利用此性質，在不含原點奇異點的環狀區域上將任意包圍原點的迴路 $C$ 等價形變為小圓 $C_\varepsilon$。</figcaption>
+</figure>
+
+<div class="box thm">
+  <span class="label">📐 定理 2（多連通區域的 Green 定理）</span>
+  <p>設 $D\subset\mathbb{R}^2$ 為由逐段平滑的簡單閉曲線 $C_{\text{out}}$（外邊界），以及位於其內部、彼此不相交且互不包含的 $k$ 條逐段平滑簡單閉曲線 $C_1,\dots,C_k$（洞邊界）所圍成的有界多連通區域，定向約定為 $C_{\text{out}}$ 取逆時針、各內洞邊界 $C_j$ 取順時針（推導見上段切割橋說明、圖 2 及定理 1 證明第三步）（記總正定向邊界為 $\partial D = C_{\text{out}} \cup C_1 \cup \cdots \cup C_k$）。若 $\mathbf{F}=(P,Q)$ 在包含 $D$ 的開集上為 $C^1$ 向量場，則</p>
+  $$\oint_{C_{\text{out}}} (P\,dx + Q\,dy) + \sum_{j=1}^k \oint_{C_j} (P\,dx + Q\,dy) = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dA.$$
+  <p><em>（若把每個內洞邊界改記為逆時針方向 $C_j^+$，則上式等價於 $\displaystyle\oint_{C_{\text{out}}} \mathbf{F}\cdot d\mathbf{r} - \sum_{j=1}^k \oint_{C_j^+} \mathbf{F}\cdot d\mathbf{r} = \iint_D (Q_x - P_y)\,dA$。）</em></p>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 5（去心平面渦旋場：繞任意包圍原點閉曲線的環量皆為 $2\pi$）</span>
+  <p>設渦旋向量場 $\mathbf{F}(x,y) = \left(\dfrac{-y}{x^2+y^2},\;\dfrac{x}{x^2+y^2}\right)$ 定義於去心平面 $\mathbb{R}^2\setminus\{(0,0)\}$。證明：對<strong>任意</strong>一條包圍原點 $(0,0)$ 的逆時針逐段平滑簡單閉曲線 $C$（例如橢圓 $\frac{x^2}{9}+\frac{y^2}{4}=1$ 或不規則多邊形），皆有</p>
+  $$\oint_C \mathbf{F}\cdot d\mathbf{r} = 2\pi.$$
+  <details><summary>看完整證明</summary><div>
+    <p><strong>證明</strong>：因為 $(0,0)$ 在 $C$ 的內部且 $\mathbf{F}$ 在原點無定義，所以<strong>絕不可</strong>直接對 $C$ 所圍的整塊區域套用 Green 定理！正確作法是在原點周圍「挖一個小洞」：</p>
+    <p>由於 $C$ 是不經過原點的閉曲線，它與原點有正的最小距離 $d\gt 0$。選取半徑 $\varepsilon\in(0, d)$，作以原點為中心、半徑為 $\varepsilon$ 的小圓 $C_\varepsilon: x^2+y^2=\varepsilon^2$，使 $C_\varepsilon$ 完全落於 $C$ 內部。考慮由外邊界 $C$ 與內邊界 $C_\varepsilon$ 圍成的環狀閉區域 $D_\varepsilon$（見圖 2 右）。</p>
+    <p>在包含 $D_\varepsilon$ 的開環域中，分母 $x^2+y^2 \gt 0$，故 $\mathbf{F}$ 處處為 $C^1$ 向量場，且直接計算偏導數（已於第 15 課驗證）：</p>
+    $$\frac{\partial Q}{\partial x} = \frac{(x^2+y^2) - x(2x)}{(x^2+y^2)^2} = \frac{y^2-x^2}{(x^2+y^2)^2}, \qquad \frac{\partial P}{\partial y} = \frac{-(x^2+y^2) - (-y)(2y)}{(x^2+y^2)^2} = \frac{y^2-x^2}{(x^2+y^2)^2}.$$
+    <p>因此 $Q_x - P_y \equiv 0$ 於整個 $D_\varepsilon$ 上！對多連通區域 $D_\varepsilon$ 套用定理 2（外邊界 $C$ 逆時針，內邊界 $C_\varepsilon^-$ 順時針）：</p>
+    $$\oint_C \mathbf{F}\cdot d\mathbf{r} - \oint_{C_\varepsilon^+} \mathbf{F}\cdot d\mathbf{r} = \iint_{D_\varepsilon} 0\,dA = 0 \implies \oint_C \mathbf{F}\cdot d\mathbf{r} = \oint_{C_\varepsilon^+} \mathbf{F}\cdot d\mathbf{r}.$$
+    <p>這顯示無論 $C$ 的形狀多麼奇特，其環量完全等於在極簡單的小圓 $C_\varepsilon^+$ 上的環量！參數化 $C_\varepsilon^+: \mathbf{r}(\theta)=(\varepsilon\cos\theta,\varepsilon\sin\theta)$（$0\le\theta\le 2\pi$），得 $dx = -\varepsilon\sin\theta\,d\theta$、$dy = \varepsilon\cos\theta\,d\theta$，直接代入：</p>
+    $$\oint_{C_\varepsilon^+} \mathbf{F}\cdot d\mathbf{r} = \int_0^{2\pi} \frac{(-\varepsilon\sin\theta)(-\varepsilon\sin\theta) + (\varepsilon\cos\theta)(\varepsilon\cos\theta)}{\varepsilon^2}\,d\theta = \int_0^{2\pi} 1\,d\theta = 2\pi.$$
+    <p>故對任意包圍原點的逆時針簡單閉曲線 $C$ 皆有 $\displaystyle\oint_C \mathbf{F}\cdot d\mathbf{r} = 2\pi$。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 6（圓環多連通區域的 Green 定理計算）</span>
+  <p>設圓環區域 $D = \{(x,y)\mid 1\le x^2+y^2\le 4\}$，其正定向邊界 $\partial D$ 由外圓 $x^2+y^2=4$（逆時針）與內圓 $x^2+y^2=1$（順時針）組成。計算
+  $$\oint_{\partial D} \Bigl[\bigl(x^2 - y^3\bigr)\,dx + \bigl(x^3 + y^2\bigr)\,dy\Bigr].$$
+  </p>
+  <details><summary>看完整解答</summary><div>
+    <p>這裡 $P=x^2-y^3$、$Q=x^3+y^2$ 在全平面 $C^1$，二維旋度為</p>
+    $$Q_x - P_y = 3x^2 - (-3y^2) = 3(x^2 + y^2).$$
+    <p>由定理 2（多連通區域 Green 定理）直接化為圓環上的極坐標二重積分（無須分開算內外兩圓）：</p>
+    $$\oint_{\partial D} (P\,dx + Q\,dy) = \iint_D 3(x^2+y^2)\,dA = \int_0^{2\pi}\int_1^2 3r^2\cdot r\,dr\,d\theta = 2\pi\left[\frac{3}{4}r^4\right]_1^2 = 2\pi\cdot\frac{3(16-1)}{4} = \frac{45\pi}{2}.$$
+  </div></details>
+</div>
+
+<h3>1.4 Green 定理的幾何妙用：以邊界線積分求平面面積</h3>
+<p>在 Green 定理中，如果我們刻意挑選 $P, Q$ 使得 $Q_x - P_y \equiv 1$，那麼等號右邊的 $\iint_D 1\,dA$ 就是區域 $D$ 的<strong>面積 $A(D)$</strong>！這讓我們只需沿著封閉曲線走一圈，就能算出各種簡單閉參數曲線（例如斜橢圓這類無法寫成單一顯函數 $y=f(x)$ 的曲線）所圍出的面積；曲線若自交，須拆成一個個簡單閉環分別計算——工程上的機械求積儀（planimeter）正是依據此原理運作。</p>
+
+<div class="box thm">
+  <span class="label">📐 推論 1（Green 定理平面面積公式）</span>
+  <p>設 $D\subset\mathbb{R}^2$ 為滿足 Green 定理條件的閉有界區域，$\partial D$ 取正定向（逆時針）。分別選取 $(P,Q)=(0,x)$、$(-y,0)$ 與 $(-\frac{y}{2},\frac{x}{2})$（三者皆滿足 $Q_x - P_y = 1$），即得三條等價的平面面積公式：</p>
+  $$A(D) = \oint_{\partial D} x\,dy = -\oint_{\partial D} y\,dx = \frac{1}{2}\oint_{\partial D} (x\,dy - y\,dx).$$
+  <p><em>（實戰提示：第三條對稱形式 $\frac{1}{2}\oint(x\,dy-y\,dx)$ 特別適合含 $\cos t, \sin t$ 或有理參數化的曲線，常能觸發 $\cos^2 t+\sin^2 t=1$ 的劇烈化簡！）</em></p>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 7（以 Green 定理面積公式求橢圓與星形線所圍面積）</span>
+  <p>利用推論 1 的對稱公式 $A(D)=\dfrac{1}{2}\oint_{\partial D}(x\,dy - y\,dx)$，分別求：</p>
+  <ol>
+    <li>橢圓 $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$（$a,b\gt 0$）所圍區域的面積；</li>
+    <li>星形線（Astroid）$x = a\cos^3 t,\ y = a\sin^3 t$（$0\le t\le 2\pi,\ a\gt 0$）所圍區域的面積。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1) 橢圓</strong>：逆時針參數化為 $x=a\cos t,\,y=b\sin t$（$0\le t\le 2\pi$），則 $dx=-a\sin t\,dt,\,dy=b\cos t\,dt$：</p>
+    $$x\,dy - y\,dx = \bigl(ab\cos^2 t - (-ab\sin^2 t)\bigr)\,dt = ab\,dt.$$
+    <p>代入面積公式立得 $A = \dfrac{1}{2}\displaystyle\int_0^{2\pi} ab\,dt = \pi ab$。</p>
+    <p><strong>(2) 星形線</strong>：隨著 $t$ 由 $0$ 增至 $2\pi$，點 $(a\cos^3 t, a\sin^3 t)$ 沿星形線逆時針完整繞行一圈。計算微分：$dx = -3a\cos^2 t\sin t\,dt$、$dy = 3a\sin^2 t\cos t\,dt$，故</p>
+    $$x\,dy - y\,dx = 3a^2\cos^4 t\sin^2 t\,dt + 3a^2\sin^4 t\cos^2 t\,dt = 3a^2\sin^2 t\cos^2 t(\cos^2 t + \sin^2 t)\,dt = \frac{3}{4}a^2\sin^2(2t)\,dt.$$
+    <p>代入面積公式並使用降冪公式 $\sin^2(2t) = \frac{1-\cos 4t}{2}$：</p>
+    $$A = \frac{1}{2}\int_0^{2\pi} \frac{3}{4}a^2\cdot\frac{1-\cos 4t}{2}\,dt = \frac{3a^2}{16}\left[t - \frac{\sin 4t}{4}\right]_0^{2\pi} = \frac{3\pi a^2}{8}.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 8（笛卡兒葉形線的封閉環面積）</span>
+  <p>笛卡兒葉形線 $x^3 + y^3 = 3axy$（$a\gt 0$）在第一象限有一個封閉環，可由令 $y=tx$ 得到逆時針參數化：
+  $$x(t) = \frac{3at}{1+t^3}, \qquad y(t) = \frac{3at^2}{1+t^3} \qquad (0 \le t \lt \infty).$$
+  利用 $A = \dfrac{1}{2}\oint (x\,dy - y\,dx)$ 計算此封閉環所圍的精確面積。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>先檢查定向：當 $t=0$ 時在原點 $(0,0)$；隨 $t$ 增大，斜率 $y/x = t$ 由 $0$ 嚴格增至 $+\infty$（從沿正向 $x$ 軸出發，繞經頂點 $(\frac{3}{2}a,\frac{3}{2}a)$ 當 $t=1$，最後沿正向 $y$ 軸回到原點當 $t\to\infty$），正是<strong>逆時針</strong>定向！</p>
+    <p>由於 $y = tx$，直接利用微分法則計算 $x\,dy - y\,dx$ 可以大幅省力：$dy = t\,dx + x\,dt$，故</p>
+    $$x\,dy - y\,dx = x(t\,dx + x\,dt) - (tx)\,dx = x^2\,dt = \frac{9a^2 t^2}{(1+t^3)^2}\,dt.$$
+    <p>（這條「$y=tx \implies x\,dy - y\,dx = x^2\,dt$」的恆等式極為好用！）代入面積公式並令 $u = 1 + t^3$（$du = 3t^2\,dt$，當 $t=0\to u=1$、$t\to\infty\to u\to\infty$）：</p>
+    $$A = \frac{1}{2}\int_0^\infty \frac{9a^2 t^2}{(1+t^3)^2}\,dt = \frac{3a^2}{2}\int_1^\infty \frac{du}{u^2} = \frac{3a^2}{2}\left[-\frac{1}{u}\right]_1^\infty = \frac{3}{2}a^2.$$
+  </div></details>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、Green 定理的通量形式與第 15 課位勢存在性補證</h2>
+
+<h3>2.1 Green 定理的通量（二維散度）形式</h3>
+<p>第一節的 Green 定理把「沿邊界的<strong>切向環量</strong> $\oint \mathbf{F}\cdot\mathbf{T}\,ds$」轉成「區域內部的二維旋度積分」。現在換個物理角度：如果我們關心的是流體<strong>垂直穿出邊界 $\partial D$ 的總流量（外向通量）</strong> $\oint_{\partial D}\mathbf{F}\cdot\mathbf{n}\,ds$（其中 $\mathbf{n}$ 為指向區域外部的單位法向量），它與區域內部的哪個量相等？答案正是<strong>二維散度 $\nabla\cdot\mathbf{F} = P_x + Q_y$</strong>！而且它的推導只需把 Green 定理做一次巧妙的 $90^\circ$ 向量旋轉。</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 3（Green 定理的通量／二維散度形式）</span>
+  <p>設 $D\subset\mathbb{R}^2$ 為滿足 Green 定理條件的閉有界區域，$\partial D$ 取正定向，$\mathbf{n}$ 為沿 $\partial D$ 指向區域 $D$ 外部的單位法向量。若 $\mathbf{F}(x,y)=(P,Q)$ 在包含 $D$ 的開集上為 $C^1$ 向量場，則</p>
+  $$\oint_{\partial D} \mathbf{F}\cdot\mathbf{n}\,ds = \oint_{\partial D} \bigl(P\,dy - Q\,dx\bigr) = \iint_D \left(\frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y}\right)dA = \iint_D (\nabla\cdot\mathbf{F})\,dA.$$
+  <details><summary>看完整推導</summary><div>
+    <p><strong>推導</strong>：設正定向邊界 $\partial D$ 的弧長參數化為 $\mathbf{r}(s) = \bigl(x(s),\,y(s)\bigr)$，則單位切向量為 $\mathbf{T}(s) = \bigl(x'(s),\,y'(s)\bigr)$。因為沿正定向行走時區域 $D$ 恆位於 $\mathbf{T}$ 的<strong>左側</strong>，所以指向區域外部的單位法向量 $\mathbf{n}(s)$ 必位於 $\mathbf{T}$ 的<strong>右側</strong>（即把 $\mathbf{T}$ 順時針旋轉 $90^\circ$，見圖 1 左）：</p>
+    $$\mathbf{n}(s) = \bigl(y'(s),\; -x'(s)\bigr).$$
+    <p>（快速驗算：$\mathbf{T}\cdot\mathbf{n} = x'y' - y'x' = 0$，且 $\|\mathbf{n}\| = \sqrt{(y')^2+(x')^2}=1$；當 $\mathbf{T}=(0,1)$ 沿右側邊向上走時，$\mathbf{n}=(1,0)$ 確指向右外側！）</p>
+    <p>因此向外穿過邊界微元 $ds$ 的通量為</p>
+    $$\mathbf{F}\cdot\mathbf{n}\,ds = \Bigl(P\,y'(s) - Q\,x'(s)\Bigr)\,ds = P\,dy - Q\,dx = (-Q)\,dx + P\,dy.$$
+    <p>對輔助向量場 $\mathbf{G} = (\tilde{P},\tilde{Q}) := (-Q,\,P)$ 直接套用定理 1（環量形式 Green 定理）：</p>
+    $$\oint_{\partial D} \mathbf{F}\cdot\mathbf{n}\,ds = \oint_{\partial D} \bigl(\tilde{P}\,dx + \tilde{Q}\,dy\bigr) = \iint_D \left(\frac{\partial \tilde{Q}}{\partial x} - \frac{\partial \tilde{P}}{\partial y}\right)dA = \iint_D \left(\frac{\partial P}{\partial x} - \frac{\partial(-Q)}{\partial y}\right)dA = \iint_D \left(\frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y}\right)dA. \quad \blacksquare$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 9（以二維散度形式計算穿出圓周的總通量）</span>
+  <p>求平面向量場 $\mathbf{F}(x,y) = (x^3 + y^2,\; y^3 - x^2)$ 向外穿過圓 $C: x^2 + y^2 = 4$ 的總通量 $\displaystyle\oint_C \mathbf{F}\cdot\mathbf{n}\,ds$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>$\mathbf{F}$ 在全平面皆 $C^1$，計算二維散度：</p>
+    $$\nabla\cdot\mathbf{F} = \frac{\partial}{\partial x}(x^3+y^2) + \frac{\partial}{\partial y}(y^3-x^2) = 3x^2 + 3y^2 = 3(x^2 + y^2).$$
+    <p>由定理 3（通量形式 Green 定理）化為圓盤 $D=\{x^2+y^2\le 4\}$ 上的極坐標二重積分：</p>
+    $$\oint_C \mathbf{F}\cdot\mathbf{n}\,ds = \iint_D 3(x^2+y^2)\,dA = \int_0^{2\pi}\int_0^2 3r^2\cdot r\,dr\,d\theta = 2\pi \left[\frac{3}{4}r^4\right]_0^2 = 2\pi\cdot 12 = 24\pi.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 10（非圓形區域之外向通量計算）</span>
+  <p>求向量場 $\mathbf{F}(x,y) = (2x + y^3,\; x^2 y + \cos x)$ 向外穿過正方形 $R = [0,2]\times[0,2]$ 邊界的總通量。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>計算二維散度：$\nabla\cdot\mathbf{F} = \dfrac{\partial}{\partial x}(2x+y^3) + \dfrac{\partial}{\partial y}(x^2 y+\cos x) = 2 + x^2$（注意 $y^3$ 與 $\cos x$ 皆在偏微分中消失）。由定理 3 得</p>
+    $$\oint_{\partial R}\mathbf{F}\cdot\mathbf{n}\,ds = \iint_R (2 + x^2)\,dA = \int_0^2 \left(\int_0^2 (2+x^2)\,dy\right)dx = 2\int_0^2 (2+x^2)\,dx = 2\left[2x + \frac{x^3}{3}\right]_0^2 = 2\left(4 + \frac{8}{3}\right) = \frac{40}{3}.$$
+  </div></details>
+</div>
+
+
+<div class="box why">
+  <span class="label">💡 一維到二維的結構統一：Green 定理如何承先啟後？</span>
+  <p>仔細比較單變數微積分基本定理（FTC II）與本課的兩條 Green 定理，會發現它們共享完全相同的數學骨架——<strong>「區域內部的導數積分 $=$ 區域邊界的函數積分」</strong>：</p>
+  <ul>
+    <li><strong>一維微積分基本定理（第 4 課）</strong>：$\displaystyle\int_a^b f'(x)\,dx = f(b) - f(a)$（閉區間 $[a,b]$ 的有向邊界即終點 $+b$ 與起點 $-a$）。</li>
+    <li><strong>二維 Green 定理環量形式</strong>：$\displaystyle\iint_D (Q_x - P_y)\,dA = \oint_{\partial D} \mathbf{F}\cdot\mathbf{T}\,ds$（區域 $D$ 的內部旋度積分等於正定向邊界 $\partial D$ 的切向環量）。</li>
+    <li><strong>二維 Green 定理通量形式</strong>：$\displaystyle\iint_D (P_x + Q_y)\,dA = \oint_{\partial D} \mathbf{F}\cdot\mathbf{n}\,ds$（區域 $D$ 的內部散度積分等於正定向邊界 $\partial D$ 的外法向通量）。</li>
+  </ul>
+  <p>換句話說，Green 定理並不只是「多了一條算線積分的捷徑」，它是把微積分基本定理從一維直線推進到二維平面的關鍵跳板；而在下一課第 17 課中，這兩條公式將各自再升一維，分別成為三維空間的 <strong>Stokes 定理</strong>與 <strong>Gauss 散度定理</strong>！</p>
+</div>
+
+<h3>2.2 兌現第 15 課承諾：二維單連通區域上的位勢存在性補證</h3>
+<p>在<a href="lesson_15_向量場、線積分與保守場基本定理.html">本冊第 15 課〈向量場、線積分與保守場基本定理〉</a>第五節中，我們已經證明了「開矩形區域上 $Q_x=P_y \implies$ 存在位勢函數」，並承諾於本課用 Green 定理將其推廣至一般的<strong>二維單連通區域</strong>。現在所有拼圖皆已就位，讓我們正式完成這項跨課補證！</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 4（二維單連通區域上的位勢存在性定理）</span>
+  <p>設 $D\subset\mathbb{R}^2$ 為開單連通區域（區域內不含任何破洞，即對 $D$ 中任意簡單閉曲線 $C$，其所圍閉區域 $\Omega$ 皆完全包含於 $D$ 內），且向量場 $\mathbf{F}=(P,Q)\in C^1(D)$ 在 $D$ 上處處滿足</p>
+  $$\frac{\partial Q}{\partial x} = \frac{\partial P}{\partial y}.$$
+  <p>則 $\mathbf{F}$ 在 $D$ 上為保守向量場，亦即存在 $C^2$ 位勢函數 $f:D\to\mathbb{R}$ 使得 $\nabla f = \mathbf{F}$。</p>
+  <p><em>（證明範圍說明：以下證明直接套用 Green 定理於 $D$ 中逐段平滑簡單閉曲線所圍區域，並將一般逐段平滑自交閉曲線視為有限條簡單閉曲線的拼接；對於極端一般拓撲單連通區域或無窮自交閉曲線的嚴格拓撲處理，承定理 1 不證。）</em></p>
+  <details><summary>看完整證明</summary><div>
+    <p><strong>證明</strong>：根據<a href="lesson_15_向量場、線積分與保守場基本定理.html">本冊第 15 課</a>定理 4（開連通區域上保守場三大等價條件），要證明存在位勢函數 $f$ 使 $\mathbf{F}=\nabla f$，只需證明對 $D$ 內每一條逐段平滑閉曲線 $C$ 皆有 $\displaystyle\oint_C \mathbf{F}\cdot d\mathbf{r} = 0$。</p>
+    <ol>
+      <li>先取 $D$ 中任意一條逐段平滑<strong>簡單閉曲線</strong> $C$（不自交），記其所圍成的閉有界區域為 $\Omega$（亦即 $\partial\Omega = C$ 或 $-C$）。</li>
+      <li>因為 $D$ 是<strong>單連通區域</strong>（沒有破洞），所以整個內部區域 $\Omega$ 完全落於 $D$ 之中（$\Omega\subset D$），沒有任何奇異點或破洞被 $C$ 包在裡面。</li>
+      <li>由此可知 $\mathbf{F}=(P,Q)$ 在包含 $\Omega$ 的開集 $D$ 上為 $C^1$ 向量場，且處處滿足 $Q_x - P_y = 0$。對 $\Omega$ 套用定理 1（Green 定理）：
+      $$\oint_C \mathbf{F}\cdot d\mathbf{r} = \pm\iint_\Omega \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dA = \pm\iint_\Omega 0\,dA = 0.$$</li>
+      <li>若閉曲線 $C$ 有有限個自交點，可將其拆成有限條簡單閉曲線 $C_1,\dots,C_m$ 的拼接，每段積分皆為 $0$，總和亦為 $0$。</li>
+    </ol>
+    <p>既然 $D$ 中一切逐段平滑閉曲線的線積分皆為 $0$，由第 15 課定理 4 立得 $\mathbf{F}$ 在 $D$ 上路徑無關，且存在位勢函數 $f:D\to\mathbb{R}$ 使得 $\nabla f = \mathbf{F}$（因 $\nabla f=\mathbf{F}\in C^1(D)$，故 $f\in C^2(D)$）。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 11（二維點源場對照：為何無旋卻有非零通量？）</span>
+  <p>考慮定義在去心平面 $\mathbb{R}^2\setminus\{(0,0)\}$ 上的二維點源向量場
+  $$\mathbf{F}(x,y) = \left(\frac{x}{x^2+y^2},\;\frac{y}{x^2+y^2}\right).$$
+  </p>
+  <ol>
+    <li>證明在去心平面上處處滿足 $Q_x - P_y = 0$ 且 $P_x + Q_y = 0$。</li>
+    <li>求 $\mathbf{F}$ 沿單位圓 $C: x^2+y^2=1$（逆時針）的環量 $\oint_C \mathbf{F}\cdot d\mathbf{r}$ 與向外通量 $\oint_C \mathbf{F}\cdot\mathbf{n}\,ds$。</li>
+    <li>說明為何環量等於 $0$，但向外通量卻等於 $2\pi\ne 0$（為何不違背定理 3？）。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 直接對 $P=\frac{x}{x^2+y^2}$、$Q=\frac{y}{x^2+y^2}$ 求偏導數：</p>
+    $$Q_x = \frac{-2xy}{(x^2+y^2)^2} = P_y \implies Q_x - P_y = 0;$$
+    $$P_x = \frac{(x^2+y^2)-2x^2}{(x^2+y^2)^2} = \frac{y^2-x^2}{(x^2+y^2)^2}, \qquad Q_y = \frac{x^2-y^2}{(x^2+y^2)^2} \implies P_x + Q_y = 0.$$
+    <p><strong>(2)</strong> 在單位圓 $\mathbf{r}(\theta)=(\cos\theta,\sin\theta)$（$0\le\theta\le 2\pi$）上，$x^2+y^2=1$，故 $\mathbf{F}(\mathbf{r}(\theta))=(\cos\theta,\sin\theta)$，切向量 $\mathbf{r}'(\theta)=(-\sin\theta,\cos\theta)$，外法向量 $\mathbf{n}=(\cos\theta,\sin\theta)$，弧長微元 $ds = d\theta$：</p>
+    <ul>
+      <li>環量：$\displaystyle\oint_C \mathbf{F}\cdot d\mathbf{r} = \int_0^{2\pi} \bigl(-\cos\theta\sin\theta + \sin\theta\cos\theta\bigr)\,d\theta = 0$；</li>
+      <li>通量：$\displaystyle\oint_C \mathbf{F}\cdot\mathbf{n}\,ds = \int_0^{2\pi} \bigl(\cos^2\theta + \sin^2\theta\bigr)\,d\theta = 2\pi$。</li>
+    </ul>
+    <p><strong>(3)</strong> 環量為 $0$ 是因為 $\mathbf{F}$ 在整個去心平面上確實存在單值全域位勢函數 $f(x,y) = \frac{1}{2}\ln(x^2+y^2)$（可驗證 $\nabla f = \mathbf{F}$）；至於向外通量為 $2\pi\ne 0$ 並不違背定理 3，因為<strong>原點 $(0,0)$ 是奇異點</strong>（相當於在原點藏了一個強度 $2\pi$ 的點源），$\mathbf{F}$ 在整個閉圓盤 $x^2+y^2\le 1$ 上並非 $C^1$，絕不可對含原點圓盤直接套用 $\iint_D (\nabla\cdot\mathbf{F})\,dA = 0$！</p>
+  </div></details>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、參數曲面、切平面與面積微元</h2>
+
+<h3>3.1 參數曲面、正規點與切平面</h3>
+<p>在<a href="lesson_9_空間解析幾何、二次曲面與向量值函數.html">本冊第 9 課〈空間解析幾何、二次曲面與向量值函數〉</a>中，我們用單參數向量函數 $\mathbf{r}(t)$ 描述三維空間中的一維曲線；現在把參數擴充為兩個實數 $(u,v)$，便得到三維空間中描述任意二維曲面（包括無法寫成單值顯函數 $z=g(x,y)$ 的球面、圓柱面與環面）的終極語言——<strong>參數曲面（Parametric Surface）</strong>。</p>
+
+<div class="box def">
+  <span class="label">📘 定義 2（參數曲面、切向量、正規點與切平面）</span>
+  <p>設 $D\subset\mathbb{R}^2$ 為平面參數區域，向量值映射 $\mathbf{r}: D\to\mathbb{R}^3$ 寫為</p>
+  $$\mathbf{r}(u,v) = \bigl(x(u,v),\; y(u,v),\; z(u,v)\bigr), \qquad (u,v)\in D,$$
+  <p>其像集 $S = \mathbf{r}(D)\subset\mathbb{R}^3$ 稱為由 $\mathbf{r}$ 所給出的<strong>參數曲面</strong>。假設 $x,y,z$ 為 $C^1$ 函數：</p>
+  <ol>
+    <li><strong>坐標曲線與切向量</strong>：固定 $v=v_0$ 讓 $u$ 變動得到曲面上的 $u$-曲線，其切向量為偏導向量
+    $$\mathbf{r}_u(u,v) = \left(\frac{\partial x}{\partial u},\;\frac{\partial y}{\partial u},\;\frac{\partial z}{\partial u}\right);$$
+    固定 $u=u_0$ 讓 $v$ 變動得到 $v$-曲線，其切向量為
+    $$\mathbf{r}_v(u,v) = \left(\frac{\partial x}{\partial v},\;\frac{\partial y}{\partial v},\;\frac{\partial z}{\partial v}\right).$$</li>
+    <li><strong>正規點與平滑曲面</strong>：若在點 $\mathbf{r}(u_0,v_0)$ 處兩切向量線性獨立，亦即外積（法向量）非零：
+    $$\mathbf{r}_u(u_0,v_0) \times \mathbf{r}_v(u_0,v_0) \ne \mathbf{0},$$
+    則稱該點為<strong>正規點（regular point）</strong>。若在參數域內部處處正規，則稱為<strong>平滑參數曲面（smooth surface）</strong>。（算面積與曲面積分時，允許參數化在面積為零的邊界上退化，例如球面的南北極；但退化點處曲面不一定有切平面，例如圓錐頂點。）</li>
+    <li><strong>切平面</strong>：在正規點 $P_0 = \mathbf{r}(u_0,v_0)$ 處，向量 $\mathbf{N} = \mathbf{r}_u(u_0,v_0)\times\mathbf{r}_v(u_0,v_0)$ 同時垂直於兩條切向量，故為曲面的法向量，過 $P_0$ 的切平面方程式為
+    $$\mathbf{N}\cdot\bigl((x,y,z) - \mathbf{r}(u_0,v_0)\bigr) = 0.$$</li>
+  </ol>
+</div>
+
+<h3>3.2 面積微元 $dS = \|\mathbf{r}_u\times\mathbf{r}_v\|\,du\,dv$ 與五大常用參數化</h3>
+<p>如何計算一張彎曲參數曲面 $S = \mathbf{r}(D)$ 的面積？想法與第 13 課二重積分一脈相承：把 $(u,v)$ 平面上的參數區域 $D$ 切成細小矩形 $R_{ij} = [u_i, u_i+\Delta u]\times[v_j, v_j+\Delta v]$。經由 $C^1$ 映射 $\mathbf{r}(u,v)$，這塊小矩形被送到曲面 $S$ 上的一小塊彎曲曲面片 $S_{ij}$。根據線性逼近，曲面片 $S_{ij}$ 的兩條鄰邊可精確近似為切向量 $\mathbf{r}_u(u_i,v_j)\,\Delta u$ 與 $\mathbf{r}_v(u_i,v_j)\,\Delta v$，因此 $S_{ij}$ 近似於由這兩個向量張成的<strong>切平行四邊形</strong>！由第 9 課向量外積的幾何意義，該平行四邊形的面積恰為兩向量外積的長度：</p>
+$$\Delta S_{ij} \approx \bigl\|\bigl(\mathbf{r}_u\,\Delta u\bigr)\times\bigl(\mathbf{r}_v\,\Delta v\bigr)\bigr\| = \|\mathbf{r}_u(u_i,v_j)\times\mathbf{r}_v(u_i,v_j)\|\,\Delta u\,\Delta v.$$
+<p>將所有小塊相加並令分割網格趨近於 $0$，即得曲面面積公式與面積微元 $dS$。</p>
+
+<figure>
+<svg viewBox="0 0 580 270" width="580" height="270" style="max-width:580px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="參數曲面網格映射與切平行四邊形面積微元示意圖">
+  <defs>
+    <marker id="g3-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/></marker>
+    <marker id="g3-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/></marker>
+    <marker id="g3-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+    <marker id="g3-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/></marker>
+    <marker id="g3-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/></marker>
+  </defs>
+  <text x="108" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">參數區域 D (uv 平面)</text>
+  <line x1="30" y1="218" x2="195" y2="218" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#g3-ax)"/>
+  <line x1="44" y1="232" x2="44" y2="42" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#g3-ax)"/>
+  <text x="199" y="222" font-size="12" fill="#5f6b7a" font-style="italic">u</text>
+  <text x="39" y="36" font-size="12" fill="#5f6b7a" font-style="italic">v</text>
+  <rect x="92" y="130" width="28" height="28" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+  <line x1="64" y1="74" x2="64" y2="186" stroke="#2f5d8a" stroke-width="1"/>
+  <line x1="92" y1="74" x2="92" y2="186" stroke="#2f5d8a" stroke-width="1"/>
+  <line x1="120" y1="74" x2="120" y2="186" stroke="#2f5d8a" stroke-width="1"/>
+  <line x1="148" y1="74" x2="148" y2="186" stroke="#2f5d8a" stroke-width="1"/>
+  <line x1="176" y1="74" x2="176" y2="186" stroke="#2f5d8a" stroke-width="1"/>
+  <line x1="64" y1="186" x2="176" y2="186" stroke="#2f5d8a" stroke-width="1"/>
+  <line x1="64" y1="158" x2="176" y2="158" stroke="#2f5d8a" stroke-width="1"/>
+  <line x1="64" y1="130" x2="176" y2="130" stroke="#2f5d8a" stroke-width="1"/>
+  <line x1="64" y1="102" x2="176" y2="102" stroke="#2f5d8a" stroke-width="1"/>
+  <line x1="64" y1="74" x2="176" y2="74" stroke="#2f5d8a" stroke-width="1"/>
+  <rect x="64" y="74" width="112" height="112" fill="none" stroke="#1e3a8a" stroke-width="1.8"/>
+  <text x="106" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">Δu</text>
+  <text x="132" y="148" text-anchor="start" font-size="11" font-weight="700" fill="#0f766e">Δv</text>
+  <circle cx="92" cy="158" r="3.2" fill="#1f2933"/>
+  <path d="M 192,118 Q 238,88 282,118" fill="none" stroke="#1e3a8a" stroke-width="2" marker-end="url(#g3-b)"/>
+  <text x="237" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">r(u, v)</text>
+  <text x="430" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">空間參數曲面 S 與面積微元 dS</text>
+  <path d="M 315.0,137.7 L 324.2,129.4 L 333.4,121.5 L 342.6,114.1 L 351.8,107.1 L 361.0,100.7 L 370.2,94.9 L 379.4,89.6 L 388.6,84.9 L 397.8,80.9 L 407.0,77.4 L 416.2,74.6 L 425.4,72.4 L 434.6,70.9 L 443.8,69.9 L 453.0,69.5 L 462.2,69.6 L 471.4,70.3 L 480.6,71.4 L 489.8,73.0 L 499.0,75.0 L 503.4,76.6 L 507.8,78.6 L 512.2,80.8 L 516.6,83.2 L 521.0,85.9 L 525.4,88.9 L 529.8,92.1 L 534.2,95.5 L 538.6,99.1 L 543.0,103.0 L 547.4,107.0 L 551.8,111.2 L 556.2,115.5 L 560.6,120.0 L 565.0,124.5 L 569.4,129.0 L 573.8,133.6 L 578.2,138.1 L 582.6,142.6 L 587.0,147.0 L 577.8,145.1 L 568.6,143.5 L 559.4,142.4 L 550.2,141.7 L 541.0,141.6 L 531.8,142.0 L 522.6,142.9 L 513.4,144.5 L 504.2,146.7 L 495.0,149.5 L 485.8,152.9 L 476.6,157.0 L 467.4,161.7 L 458.2,166.9 L 449.0,172.8 L 439.8,179.2 L 430.6,186.2 L 421.4,193.6 L 412.2,201.5 L 403.0,209.8 L 398.6,205.4 L 394.2,200.9 L 389.8,196.3 L 385.4,191.8 L 381.0,187.2 L 376.6,182.7 L 372.2,178.3 L 367.8,174.0 L 363.4,169.8 L 359.0,165.8 L 354.6,161.9 L 350.2,158.2 L 345.8,154.8 L 341.4,151.6 L 337.0,148.7 L 332.6,146.0 L 328.2,143.5 L 323.8,141.3 L 319.4,139.4 Z" fill="#dbeafe" fill-opacity="0.58" stroke="#1e3a8a" stroke-width="1.8"/>
+  <path d="M 361.0,100.7 L 365.4,102.4 L 369.8,104.3 L 374.2,106.5 L 378.6,109.0 L 383.0,111.7 L 387.4,114.6 L 391.8,117.8 L 396.2,121.3 L 400.6,124.9 L 405.0,128.8 L 409.4,132.8 L 413.8,137.0 L 418.2,141.3 L 422.6,145.7 L 427.0,150.2 L 431.4,154.8 L 435.8,159.3 L 440.2,163.9 L 444.6,168.4 L 449.0,172.8" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="3 2"/>
+  <path d="M 407.0,77.4 L 411.4,79.1 L 415.8,81.0 L 420.2,83.2 L 424.6,85.7 L 429.0,88.4 L 433.4,91.3 L 437.8,94.5 L 442.2,98.0 L 446.6,101.6 L 451.0,105.5 L 455.4,109.5 L 459.8,113.7 L 464.2,118.0 L 468.6,122.4 L 473.0,126.9 L 477.4,131.5 L 481.8,136.1 L 486.2,140.6 L 490.6,145.1 L 495.0,149.5" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="3 2"/>
+  <path d="M 453.0,69.5 L 457.4,71.2 L 461.8,73.1 L 466.2,75.3 L 470.6,77.7 L 475.0,80.4 L 479.4,83.4 L 483.8,86.6 L 488.2,90.0 L 492.6,93.7 L 497.0,97.5 L 501.4,101.6 L 505.8,105.8 L 510.2,110.1 L 514.6,114.5 L 519.0,119.0 L 523.4,123.6 L 527.8,128.1 L 532.2,132.7 L 536.6,137.2 L 541.0,141.6" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="3 2"/>
+  <path d="M 337.0,148.7 L 346.2,140.4 L 355.4,132.5 L 364.6,125.0 L 373.8,118.1 L 383.0,111.7 L 392.2,105.8 L 401.4,100.5 L 410.6,95.9 L 419.8,91.8 L 429.0,88.4 L 438.2,85.6 L 447.4,83.4 L 456.6,81.8 L 465.8,80.8 L 475.0,80.4 L 484.2,80.6 L 493.4,81.2 L 502.6,82.4 L 511.8,83.9 L 521.0,85.9" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="3 2"/>
+  <path d="M 359.0,165.8 L 368.2,157.5 L 377.4,149.6 L 386.6,142.1 L 395.8,135.2 L 405.0,128.8 L 414.2,122.9 L 423.4,117.6 L 432.6,113.0 L 441.8,108.9 L 451.0,105.5 L 460.2,102.7 L 469.4,100.5 L 478.6,98.9 L 487.8,97.9 L 497.0,97.5 L 506.2,97.7 L 515.4,98.3 L 524.6,99.5 L 533.8,101.0 L 543.0,103.0" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="3 2"/>
+  <path d="M 381.0,187.2 L 390.2,178.9 L 399.4,171.0 L 408.6,163.6 L 417.8,156.7 L 427.0,150.2 L 436.2,144.4 L 445.4,139.1 L 454.6,134.4 L 463.8,130.4 L 473.0,126.9 L 482.2,124.1 L 491.4,122.0 L 500.6,120.4 L 509.8,119.4 L 519.0,119.0 L 528.2,119.2 L 537.4,119.8 L 546.6,121.0 L 555.8,122.5 L 565.0,124.5" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="3 2"/>
+  <polygon points="383.0,111.7 429.0,88.4 451.0,105.5 405.0,128.8" fill="#fde68a" fill-opacity="0.9" stroke="#d97706" stroke-width="2"/>
+  <line x1="383.0" y1="111.7" x2="429.0" y2="88.4" stroke="#0f766e" stroke-width="2.4" marker-end="url(#g3-t)"/>
+  <line x1="383.0" y1="111.7" x2="405.0" y2="128.8" stroke="#dc2626" stroke-width="2.4" marker-end="url(#g3-r)"/>
+  <line x1="383.0" y1="111.7" x2="375.0" y2="53.7" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#g3-p)"/>
+  <circle cx="383.0" cy="111.7" r="3.5" fill="#1f2933"/>
+  <text x="433.0" y="84.4" font-size="11.5" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#fff" stroke-width="3">rᵥ Δv</text>
+  <text x="393.0" y="144.8" font-size="11.5" font-weight="700" fill="#dc2626" paint-order="stroke" stroke="#fff" stroke-width="3">rᵤ Δu</text>
+  <text x="383.0" y="61.7" font-size="12" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#fff" stroke-width="3">rᵤ × rᵥ</text>
+  <text x="430" y="252" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">切平行四邊形面積 ΔS ≈ ‖rᵤ × rᵥ‖ Δu Δv</text>
+</svg>
+  <figcaption>圖 3：參數區域 $D$ 中的微小矩形 $\Delta u\times\Delta v$ 經 $\mathbf{r}(u,v)$ 映射至空間曲面 $S$ 上，局部近似為由 $\mathbf{r}_u\Delta u$ 與 $\mathbf{r}_v\Delta v$ 張成的切平行四邊形，其面積為 $\|\mathbf{r}_u\times\mathbf{r}_v\|\,\Delta u\,\Delta v$。</figcaption>
+</figure>
+
+<div class="box thm">
+  <span class="label">📐 定理 5（參數曲面與顯函數曲面之面積公式）</span>
+  <ol>
+    <li><strong>一般參數曲面</strong>：設平滑參數曲面 $S = \mathbf{r}(D)$（$\mathbf{r}$ 在 $D$ 內部為一對一映射且 $\mathbf{r}_u\times\mathbf{r}_v\ne\mathbf{0}$），則曲面面積微元為
+    $$dS = \|\mathbf{r}_u\times\mathbf{r}_v\|\,du\,dv, \qquad \operatorname{Area}(S) = \iint_D \|\mathbf{r}_u\times\mathbf{r}_v\|\,du\,dv.$$</li>
+    <li><strong>顯函數曲面特例 $z = g(x,y)$</strong>：取自然參數化 $\mathbf{r}(x,y) = \bigl(x,\,y,\,g(x,y)\bigr)$（$(x,y)\in D$），則 $\mathbf{r}_x = (1,0,g_x)$、$\mathbf{r}_y = (0,1,g_y)$，其外積為
+    $$\mathbf{r}_x \times \mathbf{r}_y = \begin{vmatrix}\mathbf{i} & \mathbf{j} & \mathbf{k} \\ 1 & 0 & g_x \\ 0 & 1 & g_y\end{vmatrix} = \bigl(-g_x,\; -g_y,\; 1\bigr).$$
+    取長度立得顯函數曲面面積微元與面積公式：
+    $$dS = \sqrt{1 + g_x^2 + g_y^2}\,dx\,dy, \qquad \operatorname{Area}(S) = \iint_D \sqrt{1 + \left(\frac{\partial z}{\partial x}\right)^2 + \left(\frac{\partial z}{\partial y}\right)^2}\,dA.$$</li>
+  </ol>
+</div>
+
+<p>實戰中幾乎所有幾何曲面都來自以下五大標準參數化，務必熟記其法向量與 $dS$：</p>
+<ul>
+  <li><strong>顯函數曲面 $z=g(x,y)$</strong>：$\mathbf{r}(x,y)=(x,y,g(x,y))$，$\mathbf{r}_x\times\mathbf{r}_y=(-g_x,-g_y,1)$，$dS=\sqrt{1+g_x^2+g_y^2}\,dx\,dy$。</li>
+  <li><strong>半徑 $a$ 球面 $x^2+y^2+z^2=a^2$</strong>：$\mathbf{r}(\varphi,\theta)=(a\sin\varphi\cos\theta,\,a\sin\varphi\sin\theta,\,a\cos\varphi)$（$0\le\varphi\le\pi,\ 0\le\theta\le 2\pi$），$dS = a^2\sin\varphi\,d\varphi\,d\theta$。</li>
+  <li><strong>半徑 $a$ 圓柱面 $x^2+y^2=a^2$</strong>：$\mathbf{r}(\theta,z)=(a\cos\theta,\,a\sin\theta,\,z)$，$\mathbf{r}_\theta\times\mathbf{r}_z = (a\cos\theta,a\sin\theta,0)$（向外），$dS = a\,dz\,d\theta$。</li>
+  <li><strong>圓錐面 $z=\sqrt{x^2+y^2}$</strong>：$\mathbf{r}(u,v)=(u\cos v,\,u\sin v,\,u)$（$u\ge 0$），$dS = \sqrt{2}\,u\,du\,dv$。</li>
+  <li><strong>繞 $x$ 軸旋轉面（曲線 $y=f(x)\gt 0$）</strong>：$\mathbf{r}(x,\theta)=(x,\,f(x)\cos\theta,\,f(x)\sin\theta)$，$dS = f(x)\sqrt{1+(f'(x))^2}\,dx\,d\theta$（將於課後習題第 8 題親自驗證與第 5 課公式完全吻合）。</li>
+</ul>
+
+<div class="box tip">
+  <span class="label">🧭 參數化選型速查：如何一眼判斷該用哪一套參數？</span>
+  <ul>
+    <li><strong>可唯一解出單一坐標（如 $z=g(x,y)$、$x=h(y,z)$ 或 $y=k(x,z)$）</strong>：優先用顯函數參數化，面積微元直接寫 $\sqrt{1+g_x^2+g_y^2}\,dx\,dy$（若對 $y$ 或 $x$ 投影，將偏導對象對應互換即可），完全不必重新算外積。</li>
+    <li><strong>具球對稱性（球面、球冠、半球殼）</strong>：固定球坐標半徑 $\rho=a$，以天頂角 $\varphi\in[0,\pi]$ 與方位角 $\theta\in[0,2\pi]$ 為參數，直接套用 $\mathbf{r}_\varphi\times\mathbf{r}_\theta = (a\sin\varphi)\,\mathbf{r}$（指向球外）與 $dS = a^2\sin\varphi\,d\varphi\,d\theta$。</li>
+    <li><strong>具軸對稱性（圓柱面、圓錐面、拋物面或一般旋轉面）</strong>：以圓柱角 $\theta\in[0,2\pi]$ 搭配高度 $z$ 或半徑 $r$ 為參數。特別注意圓柱面 $\mathbf{r}(\theta,z)=(a\cos\theta,a\sin\theta,z)$ 的外積順序：$\mathbf{r}_\theta\times\mathbf{r}_z = (a\cos\theta,a\sin\theta,0)$ 指向<strong>柱外</strong>，而 $\mathbf{r}_z\times\mathbf{r}_\theta$ 則指向<strong>柱內</strong>。</li>
+    <li><strong>隱函數曲面 $F(x,y,z)=c$ 的局部分析</strong>：若已知曲面投影至 $xy$ 平面且 $F_z\ne 0$，由第 11 課隱函數定理得 $g_x = -F_x/F_z$、$g_y = -F_y/F_z$，代入定理 5 立得梯度形式面積微元
+    $$dS = \sqrt{1 + \left(-\frac{F_x}{F_z}\right)^2 + \left(-\frac{F_y}{F_z}\right)^2}\,dx\,dy = \frac{\|\nabla F\|}{|F_z|}\,dx\,dy.$$</li>
+  </ul>
+</div>
+
+
+<div class="box why">
+  <span class="label">💡 參數化不變性：換一套參數 $(s,t)$ 描述同一張曲面，面積微元為何保持不變？</span>
+  <p>曲面面積與第一類曲面積分都是純粹的幾何量，理應不依賴我們選哪一套參數化。設同一張平滑曲面 $S$ 既可寫為 $\mathbf{r}(u,v)$（$(u,v)\in D$），亦可透過 $C^1$ 可逆變換 $(u,v) = \bigl(u(s,t),\,v(s,t)\bigr)$（$(s,t)\in \widetilde{D}$）改寫為 $\widetilde{\mathbf{r}}(s,t) = \mathbf{r}\bigl(u(s,t),\,v(s,t)\bigr)$。由<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課</a>的多變數連鎖律，新切向量為</p>
+  $$\widetilde{\mathbf{r}}_s = \mathbf{r}_u \frac{\partial u}{\partial s} + \mathbf{r}_v \frac{\partial v}{\partial s}, \qquad \widetilde{\mathbf{r}}_t = \mathbf{r}_u \frac{\partial u}{\partial t} + \mathbf{r}_v \frac{\partial v}{\partial t}.$$
+  <p>利用外積的反對稱性（$\mathbf{r}_u\times\mathbf{r}_u=\mathbf{r}_v\times\mathbf{r}_v=\mathbf{0}$ 且 $\mathbf{r}_v\times\mathbf{r}_u = -(\mathbf{r}_u\times\mathbf{r}_v)$）直接展開外積：</p>
+  $$\widetilde{\mathbf{r}}_s \times \widetilde{\mathbf{r}}_t = \left(\frac{\partial u}{\partial s}\frac{\partial v}{\partial t} - \frac{\partial v}{\partial s}\frac{\partial u}{\partial t}\right)(\mathbf{r}_u \times \mathbf{r}_v) = \frac{\partial(u,v)}{\partial(s,t)}\,(\mathbf{r}_u \times \mathbf{r}_v).$$
+  <p>兩邊取長度並乘上 $ds\,dt$：</p>
+  $$\|\widetilde{\mathbf{r}}_s \times \widetilde{\mathbf{r}}_t\|\,ds\,dt = \|\mathbf{r}_u \times \mathbf{r}_v\|\,\left|\frac{\partial(u,v)}{\partial(s,t)}\right|\,ds\,dt.$$
+  <p>根據<a href="lesson_14_三重積分、柱球坐標與一般變數變換（Jacobian）.html">本冊第 14 課</a>的一般變數變換定理（Jacobian 公式），$\left|\dfrac{\partial(u,v)}{\partial(s,t)}\right|\,ds\,dt = du\,dv$，因此</p>
+  $$\iint_{\widetilde{D}} f\bigl(\widetilde{\mathbf{r}}(s,t)\bigr)\,\|\widetilde{\mathbf{r}}_s \times \widetilde{\mathbf{r}}_t\|\,ds\,dt = \iint_D f\bigl(\mathbf{r}(u,v)\bigr)\,\|\mathbf{r}_u \times \mathbf{r}_v\|\,du\,dv.$$
+  <p>這嚴格證實了<strong>曲面面積與第一類曲面積分完全不隨參數化改變</strong>！同時也順帶看出：對第二類通量積分，若 Jacobian 行列式 $\dfrac{\partial(u,v)}{\partial(s,t)} \gt 0$（保定向參數變換），則法向量 $\widetilde{\mathbf{r}}_s\times\widetilde{\mathbf{r}}_t$ 與 $\mathbf{r}_u\times\mathbf{r}_v$ 同向、通量不變；若 $\dfrac{\partial(u,v)}{\partial(s,t)} \lt 0$（反定向參數變換），則法向量翻轉、通量反號。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 12（球面參數化、外法向量與總表面積推導）</span>
+  <p>對半徑 $a\gt 0$ 的球面 $\mathbf{r}(\varphi,\theta) = (a\sin\varphi\cos\theta,\,a\sin\varphi\sin\theta,\,a\cos\varphi)$（$0\le\varphi\le\pi,\ 0\le\theta\le 2\pi$），完整計算 $\mathbf{r}_\varphi\times\mathbf{r}_\theta$（確認其指向球面外側）、面積微元 $dS$，並推導球面總面積 $4\pi a^2$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>先算兩切向量：</p>
+    $$\mathbf{r}_\varphi = (a\cos\varphi\cos\theta,\; a\cos\varphi\sin\theta,\; -a\sin\varphi), \qquad \mathbf{r}_\theta = (-a\sin\varphi\sin\theta,\; a\sin\varphi\cos\theta,\; 0).$$
+    <p>計算外積 $\mathbf{r}_\varphi\times\mathbf{r}_\theta$：</p>
+    $$\begin{aligned}
+    \mathbf{r}_\varphi\times\mathbf{r}_\theta &= \begin{vmatrix}\mathbf{i} & \mathbf{j} & \mathbf{k} \\ a\cos\varphi\cos\theta & a\cos\varphi\sin\theta & -a\sin\varphi \\ -a\sin\varphi\sin\theta & a\sin\varphi\cos\theta & 0\end{vmatrix} \\
+    &= \bigl(a^2\sin^2\varphi\cos\theta,\;\; a^2\sin^2\varphi\sin\theta,\;\; a^2\sin\varphi\cos\varphi(\cos^2\theta+\sin^2\theta)\bigr) \\
+    &= (a\sin\varphi)\,\bigl(a\sin\varphi\cos\theta,\; a\sin\varphi\sin\theta,\; a\cos\varphi\bigr) = (a\sin\varphi)\,\mathbf{r}(\varphi,\theta).
+    \end{aligned}$$
+    <p>因為在 $(0,\pi)$ 上 $a\sin\varphi \gt 0$，所以 $\mathbf{r}_\varphi\times\mathbf{r}_\theta$ 與位置向量 $\mathbf{r}$ 同方向，確實指向<strong>球面外側</strong>！取長度（因 $\|\mathbf{r}\|=a$ 且 $\sin\varphi\ge 0$）：</p>
+    $$\|\mathbf{r}_\varphi\times\mathbf{r}_\theta\| = (a\sin\varphi)\cdot a = a^2\sin\varphi \implies dS = a^2\sin\varphi\,d\varphi\,d\theta.$$
+    <p>因此球面總表面積為</p>
+    $$\operatorname{Area}(S) = \int_0^{2\pi}\int_0^\pi a^2\sin\varphi\,d\varphi\,d\theta = 2\pi a^2\Bigl[-\cos\varphi\Bigr]_0^\pi = 4\pi a^2.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 13（圓錐面的切平面方程式與側面積）</span>
+  <p>考慮參數圓錐面 $\mathbf{r}(u,v) = (u\cos v,\,u\sin v,\,u)$（$0\le u\le 2,\ 0\le v\le 2\pi$）。</p>
+  <ol>
+    <li>求曲面在點 $P(1,0,1)$ 處的切平面方程式。</li>
+    <li>求此圓錐面的總側面積。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 先求切向量與外積：$\mathbf{r}_u = (\cos v,\sin v,1)$、$\mathbf{r}_v = (-u\sin v,u\cos v,0)$，外積為</p>
+    $$\mathbf{r}_u\times\mathbf{r}_v = \bigl(-u\cos v,\; -u\sin v,\; u\bigr).$$
+    <p>點 $P(1,0,1)$ 對應參數 $(u,v) = (1,0)$，代入得法向量 $\mathbf{N} = (-1, 0, 1)\ne\mathbf{0}$（為正規點）。故切平面方程式為</p>
+    $$(-1)(x-1) + 0(y-0) + 1(z-1) = 0 \iff z = x.$$
+    <p><strong>(2)</strong> 計算面積微元：$\|\mathbf{r}_u\times\mathbf{r}_v\| = \sqrt{u^2\cos^2 v + u^2\sin^2 v + u^2} = \sqrt{2}\,u$（$u\ge 0$），故側面積為</p>
+    $$\operatorname{Area}(S) = \int_0^{2\pi}\int_0^2 \sqrt{2}\,u\,du\,dv = 2\pi\sqrt{2}\left[\frac{u^2}{2}\right]_0^2 = 4\sqrt{2}\,\pi.$$
+    <p>（幾何檢核：底半徑 $R=2$、斜高 $l=2\sqrt{2}$，圓錐側面積 $\pi R l = 4\sqrt{2}\pi$，完全吻合！）</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 14（顯函數曲面 $z=g(x,y)$ 之表面積：拋物面）</span>
+  <p>求旋轉拋物面 $z = x^2 + y^2$ 位於平面 $z = 4$ 下方部分的曲面面積。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>曲面投影至 $xy$ 平面為圓盤 $D = \{(x,y)\mid x^2+y^2\le 4\}$。對 $g(x,y)=x^2+y^2$ 求偏導數得 $g_x=2x,\,g_y=2y$，故</p>
+    $$dS = \sqrt{1 + g_x^2 + g_y^2}\,dA = \sqrt{1 + 4x^2 + 4y^2}\,dA.$$
+    <p>轉為極坐標並令 $u = 1 + 4r^2$（$du = 8r\,dr$，換界 $r=0\to u=1$、$r=2\to u=17$）：</p>
+    $$\operatorname{Area}(S) = \int_0^{2\pi}\int_0^2 \sqrt{1+4r^2}\,r\,dr\,d\theta = 2\pi\cdot\frac{1}{8}\int_1^{17} u^{1/2}\,du = \frac{\pi}{4}\left[\frac{2}{3}u^{3/2}\right]_1^{17} = \frac{\pi}{6}\bigl(17\sqrt{17} - 1\bigr).$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 15（螺旋面的參數曲面面積）</span>
+  <p>螺旋面（Helicoid，形如螺旋樓梯）由參數方程式 $\mathbf{r}(u,v) = (u\cos v,\,u\sin v,\,v)$ 給出，其中 $0\le u\le 1,\ 0\le v\le \pi$。求此曲面片的精確面積。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>計算偏導向量：$\mathbf{r}_u = (\cos v,\sin v,0)$、$\mathbf{r}_v = (-u\sin v,u\cos v,1)$，求外積：</p>
+    $$\mathbf{r}_u\times\mathbf{r}_v = \bigl(\sin v,\; -\cos v,\; u(\cos^2 v+\sin^2 v)\bigr) = (\sin v,\; -\cos v,\; u).$$
+    <p>其長度為 $\|\mathbf{r}_u\times\mathbf{r}_v\| = \sqrt{\sin^2 v + \cos^2 v + u^2} = \sqrt{1 + u^2}$。利用<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">第 4 課</a>的三角代換法（令 $u=\tan\alpha$，化為 $\int\sec^3\alpha\,d\alpha$ 再代回）可得 $\int\sqrt{1+u^2}\,du = \frac{1}{2}\bigl(u\sqrt{1+u^2}+\ln(u+\sqrt{1+u^2})\bigr) + C$：</p>
+    $$\operatorname{Area}(S) = \int_0^\pi\int_0^1 \sqrt{1+u^2}\,du\,dv = \pi\cdot\frac{1}{2}\Bigl[u\sqrt{1+u^2} + \ln\bigl(u+\sqrt{1+u^2}\bigr)\Bigr]_0^1 = \frac{\pi}{2}\Bigl(\sqrt{2} + \ln\bigl(1+\sqrt{2}\bigr)\Bigr).$$
+  </div></details>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、第一類（純量）曲面積分與薄殼物理應用</h2>
+
+<h3>4.1 第一類曲面積分定義與薄殼物理量</h3>
+<p>有了面積微元 $dS = \|\mathbf{r}_u\times\mathbf{r}_v\|\,du\,dv$，就能把定義在空間曲面 $S$ 上的純量函數 $f(x,y,z)$（例如薄金屬殼的面密度、曲面的溫度分布或面電荷密度）在整張曲面上累加起來，得到<strong>第一類（純量）曲面積分</strong>。它正是第 15 課第一類線積分 $\int_C f\,ds$ 的二維曲面推廣：<strong>與曲面的正反面定向完全無關，也不依賴於參數化的選取</strong>。</p>
+
+<div class="box def">
+  <span class="label">📘 定義 3（第一類曲面積分與薄殼物理公式）</span>
+  <p>設 $S = \mathbf{r}(D)$ 為平滑參數曲面（$\mathbf{r}$ 在 $D$ 內部一對一），$f(x,y,z)$ 為定義在 $S$ 上的連續純量函數：</p>
+  <ol>
+    <li><strong>參數化計算公式</strong>：
+    $$\iint_S f(x,y,z)\,dS = \iint_D f\bigl(\mathbf{r}(u,v)\bigr)\,\|\mathbf{r}_u\times\mathbf{r}_v\|\,du\,dv.$$</li>
+    <li><strong>顯函數特例 $z = g(x,y)$（$(x,y)\in D$）</strong>：
+    $$\iint_S f(x,y,z)\,dS = \iint_D f\bigl(x,\,y,\,g(x,y)\bigr)\,\sqrt{1 + g_x^2 + g_y^2}\,dA.$$</li>
+    <li><strong>薄殼物理應用</strong>：若薄殼佔據曲面 $S$ 且連續面密度為 $\rho(x,y,z)\ge 0$（總質量 $M\gt 0$），則
+    $$M = \iint_S \rho\,dS, \qquad (\bar{x},\bar{y},\bar{z}) = \frac{1}{M}\left(\iint_S x\rho\,dS,\;\iint_S y\rho\,dS,\;\iint_S z\rho\,dS\right),$$
+    且對 $z$ 軸的轉動慣量為 $I_z = \displaystyle\iint_S (x^2+y^2)\rho\,dS$（對 $x$ 軸與 $y$ 軸則分別乘以 $y^2+z^2$ 與 $x^2+z^2$）。</li>
+  </ol>
+</div>
+
+
+<div class="box tip">
+  <span class="label">🔍 第一類曲面積分實戰心法：三步驟與對稱性簡化</span>
+  <p>面對第一類曲面積分 $\iint_S f(x,y,z)\,dS$，建議依循固定三步驟以避免漏項：</p>
+  <ol>
+    <li><strong>選最省力的參數化</strong>：若曲面能寫成單值顯函數 $z=g(x,y)$ 且投影區域簡單，直接用 $dS=\sqrt{1+g_x^2+g_y^2}\,dx\,dy$；若為完整球面、圓柱或圓錐，直接套用球／柱坐標標準微元（$a^2\sin\varphi\,d\varphi\,d\theta$、$a\,dz\,d\theta$、$\sqrt{2}\,u\,du\,dv$）。</li>
+    <li><strong>善用曲面方程式化簡被積函數</strong>：在球面 $x^2+y^2+z^2=a^2$ 上，遇見 $x^2+y^2+z^2$ 可立刻代換為常數 $a^2$；在圓柱 $x^2+y^2=a^2$ 上，$x^2+y^2$ 恆為常數 $a^2$。切勿先展開再費力積分！</li>
+    <li><strong>善用幾何對稱性</strong>：若曲面 $S$ 關於某坐標平面（如 $xy$ 平面 $z\mapsto -z$）對稱，則奇函數 $z$、$z^3$、$xz$ 等在 $S$ 上的第一類曲面積分必為 $0$；若 $S$ 對 $x,y,z$ 三軸具輪換對稱性（如整顆球面或正立方體），則 $\iint_S x^2\,dS = \iint_S y^2\,dS = \iint_S z^2\,dS = \frac{1}{3}\iint_S (x^2+y^2+z^2)\,dS$，經常能省下超過八成的計算量。</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 16（顯函數曲面上的第一類曲面積分）</span>
+  <p>計算第一類曲面積分 $\displaystyle\iint_S y\,dS$，其中 $S$ 為曲面 $z = x + y^2$ 位於矩形 $D = [0,1]\times[0,2]$ 上方的部分。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>令 $g(x,y) = x + y^2$，求偏導數得 $g_x = 1$、$g_y = 2y$，故面積微元為</p>
+    $$dS = \sqrt{1 + 1^2 + (2y)^2}\,dA = \sqrt{2 + 4y^2}\,dA.$$
+    <p>代入第一類曲面積分公式，對 $x\in[0,1]$ 與 $y\in[0,2]$ 積分（令 $u = 2 + 4y^2$，$du = 8y\,dy$，換界 $y=0\to u=2$、$y=2\to u=18$）：</p>
+    $$\begin{aligned}
+    \iint_S y\,dS &= \int_0^1 \int_0^2 y\sqrt{2 + 4y^2}\,dy\,dx = 1 \cdot \frac{1}{8}\int_2^{18} u^{1/2}\,du \\
+    &= \frac{1}{8}\left[\frac{2}{3}u^{3/2}\right]_2^{18} = \frac{1}{12}\bigl(18\sqrt{18} - 2\sqrt{2}\bigr) = \frac{1}{12}\bigl(54\sqrt{2} - 2\sqrt{2}\bigr) = \frac{13\sqrt{2}}{3}.
+    \end{aligned}$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 17（球面上的第一類曲面積分與對稱性秒解）</span>
+  <p>計算 $\displaystyle\iint_S z^2\,dS$，其中 $S$ 為單位球面 $x^2 + y^2 + z^2 = 1$。請同時示範<strong>球坐標直接計算</strong>與<strong>輪換對稱性秒解</strong>。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>方法一（球坐標直接計算）</strong>：由例題 12 取 $a=1$，有 $z=\cos\varphi$ 與 $dS=\sin\varphi\,d\varphi\,d\theta$：</p>
+    $$\iint_S z^2\,dS = \int_0^{2\pi}\int_0^\pi \cos^2\varphi\sin\varphi\,d\varphi\,d\theta = 2\pi\left[-\frac{\cos^3\varphi}{3}\right]_0^\pi = 2\pi\left(\frac{1}{3} - \left(-\frac{1}{3}\right)\right) = \frac{4\pi}{3}.$$
+    <p><strong>方法二（輪換對稱性秒解）</strong>：因為單位球面 $S$ 對三個坐標軸完全對稱，必有 $\iint_S x^2\,dS = \iint_S y^2\,dS = \iint_S z^2\,dS$。將三式相加，並在球面上代入 $x^2+y^2+z^2 = 1$：</p>
+    $$3\iint_S z^2\,dS = \iint_S (x^2+y^2+z^2)\,dS = \iint_S 1\,dS = \operatorname{Area}(S) = 4\pi \implies \iint_S z^2\,dS = \frac{4\pi}{3}.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 18（均勻半球薄殼的質心與轉動慣量）</span>
+  <p>一半球薄殼 $S: x^2 + y^2 + z^2 = a^2\ (z\ge 0)$ 具有常數面密度 $\rho_0 \gt 0$（總質量 $M = 2\pi a^2\rho_0$）。求此薄殼的質心坐標 $(0,0,\bar{z})$ 與對 $z$ 軸的轉動慣量 $I_z$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>半球面在球坐標下為 $0\le\varphi\le\frac{\pi}{2}$、$0\le\theta\le 2\pi$，且 $z=a\cos\varphi$、$x^2+y^2=a^2\sin^2\varphi$、$dS = a^2\sin\varphi\,d\varphi\,d\theta$。由對稱性知 $\bar{x}=\bar{y}=0$。</p>
+    <p><strong>第一步：求質心高度 $\bar{z}$。</strong></p>
+    $$\iint_S z\rho_0\,dS = \rho_0\int_0^{2\pi}\int_0^{\pi/2} (a\cos\varphi)\,a^2\sin\varphi\,d\varphi\,d\theta = 2\pi\rho_0 a^3\left[\frac{\sin^2\varphi}{2}\right]_0^{\pi/2} = \pi\rho_0 a^3.$$
+    <p>除以總質量 $M = 2\pi a^2\rho_0$，得</p>
+    $$\bar{z} = \frac{\pi\rho_0 a^3}{2\pi\rho_0 a^2} = \frac{a}{2}.$$
+    <p>（有趣對照：實心半球體的質心高度是 $\frac{3}{8}a$，薄殼質量集中在球面上方較高處，故質心抬升至 $\frac{a}{2}$！）</p>
+    <p><strong>第二步：求對 $z$ 軸轉動慣量 $I_z$。</strong></p>
+    $$\begin{aligned}
+    I_z &= \iint_S (x^2+y^2)\rho_0\,dS = \rho_0\int_0^{2\pi}\int_0^{\pi/2} (a^2\sin^2\varphi)\,a^2\sin\varphi\,d\varphi\,d\theta \\
+    &= 2\pi\rho_0 a^4 \int_0^{\pi/2} (1 - \cos^2\varphi)\sin\varphi\,d\varphi = 2\pi\rho_0 a^4\left[-\cos\varphi + \frac{\cos^3\varphi}{3}\right]_0^{\pi/2} \\
+    &= 2\pi\rho_0 a^4\cdot\frac{2}{3} = \frac{4}{3}\pi\rho_0 a^4 = \frac{2}{3}M a^2.
+    \end{aligned}$$
+  </div></details>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、曲面定向與第二類（向量場通量）曲面積分</h2>
+
+<h3>5.1 可定向曲面與 Möbius 帶不可定向反例</h3>
+<p>現在把問題從純量密度切換成<strong>三維向量場 $\mathbf{F}(x,y,z)$</strong>（例如水流速度場、電場或熱流密度）：我們想計算單位時間內流體穿過一張空間曲面 $S$ 的<strong>淨通量（flux）</strong>。既然要分清「穿出計正、穿入計負」，我們就必須在曲面 $S$ 的每一點上，一致地選出哪一側是「正面」（以單位法向量 $\mathbf{n}$ 標記）。</p>
+
+<div class="box def">
+  <span class="label">📘 定義 4（可定向曲面與曲面定向）</span>
+  <p>若平滑曲面 $S$ 上可以定義一個<strong>處處連續</strong>的單位法向量場 $\mathbf{n}: S\to\mathbb{R}^3$（使得在每點 $P\in S$ 處 $\mathbf{n}(P)$ 垂直於切平面且 $\|\mathbf{n}(P)\|=1$），則稱 $S$ 為<strong>可定向曲面（orientable surface）</strong>；選定其中一個連續單位法向量場 $\mathbf{n}$（另一相反選擇為 $-\mathbf{n}$），即稱為給定 $S$ 一個<strong>定向（orientation）</strong>。</p>
+  <ul>
+    <li><strong>封閉曲面慣例</strong>（如球面、封閉圓柱面、立方體）：若未特別聲明，<strong>正定向</strong>一律約定為指向封閉立體外部的<strong>外法向量</strong>。</li>
+    <li><strong>顯函數曲面 $z=g(x,y)$ 慣例</strong>：可由 $\mathbf{n}$ 的 $z$ 分量正負分為「<strong>向上</strong>（$z$ 分量 $\gt 0$）」與「<strong>向下</strong>（$z$ 分量 $\lt 0$）」。</li>
+  </ul>
+</div>
+
+<p>是否所有空間曲面都「有正面和反面（可定向）」呢？答案是否定的！最著名的反例便是<strong>Möbius 帶（Möbius Strip）</strong>：將一張長方形紙條一端旋轉 $180^\circ$ 後與另一端黏合而成。如圖 4 右所示，若你從中線上某點出發並豎起一根法向量箭頭 $+\mathbf{n}$，沿著中線連續平滑地走一整圈回到同一點，你會震驚地發現箭頭已經翻轉成 $-\mathbf{n}$！這表示 Möbius 帶只有「單側」，無法定義全域連續的單位法向量場，因此<strong>不可定向</strong>，也無法在其上定義向量場的通量曲面積分。</p>
+
+<figure>
+<svg viewBox="0 0 580 270" width="580" height="270" style="max-width:580px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="可定向曲面法向量場與 Möbius 帶不可定向反例對比示意圖">
+  <defs>
+    <marker id="g4-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/></marker>
+    <marker id="g4-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+    <marker id="g4-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/></marker>
+  </defs>
+  <line x1="290" y1="22" x2="290" y2="252" stroke="#e4e1d8" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="145" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">可定向曲面（雙側：法向連續一致）</text>
+  <path d="M 57.0,182.0 A 88.0,88.0 0 0 1 233.0,182.0 A 88.0,28 0 0 1 57.0,182.0 Z" fill="#dbeafe" fill-opacity="0.72" stroke="#1e3a8a" stroke-width="2"/>
+  <path d="M 57.0,182.0 A 88.0,28 0 0 1 233.0,182.0" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <ellipse cx="145.0" cy="136.0" rx="56" ry="16" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <circle cx="190.9" cy="126.8" r="2.8" fill="#1e3a8a"/>
+  <line x1="190.9" y1="126.8" x2="210.1" y2="103.8" stroke="#1e3a8a" stroke-width="2" marker-end="url(#g4-b)"/>
+  <circle cx="145.0" cy="120.0" r="2.8" fill="#1e3a8a"/>
+  <line x1="145.0" y1="120.0" x2="145.0" y2="90.0" stroke="#1e3a8a" stroke-width="2" marker-end="url(#g4-b)"/>
+  <text x="153.0" y="94.0" font-size="12" font-weight="700" fill="#1e3a8a">n</text>
+  <circle cx="99.1" cy="126.8" r="2.8" fill="#1e3a8a"/>
+  <line x1="99.1" y1="126.8" x2="79.9" y2="103.8" stroke="#1e3a8a" stroke-width="2" marker-end="url(#g4-b)"/>
+  <circle cx="99.1" cy="145.2" r="2.8" fill="#1e3a8a"/>
+  <line x1="99.1" y1="145.2" x2="75.7" y2="126.4" stroke="#1e3a8a" stroke-width="2" marker-end="url(#g4-b)"/>
+  <circle cx="190.9" cy="145.2" r="2.8" fill="#1e3a8a"/>
+  <line x1="190.9" y1="145.2" x2="214.3" y2="126.4" stroke="#1e3a8a" stroke-width="2" marker-end="url(#g4-b)"/>
+  <text x="145" y="238" text-anchor="middle" font-size="11.5" fill="#475569">沿任一閉迴路繞回起點，法向量 n 方向不變</text>
+  <text x="438" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#dc2626">不可定向反例：Möbius 帶（單側）</text>
+  <polygon points="418.4,127.9 414.0,128.0 414.0,80.3 421.5,80.7" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="414.0,128.0 409.5,128.2 406.7,80.4 414.0,80.3" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="409.5,128.2 404.9,128.6 399.5,80.9 406.7,80.4" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="422.6,128.1 418.4,127.9 421.5,80.7 429.0,81.5" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="404.9,128.6 400.2,129.3 392.6,81.9 399.5,80.9" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="426.7,128.4 422.6,128.1 429.0,81.5 436.5,82.7" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="430.5,128.9 426.7,128.4 436.5,82.7 444.0,84.4" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="400.2,129.3 395.5,130.1 386.0,83.2 392.6,81.9" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="434.2,129.5 430.5,128.9 444.0,84.4 451.3,86.6" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="395.5,130.1 390.7,131.2 379.8,84.9 386.0,83.2" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="390.7,131.2 386.0,132.5 374.0,87.0 379.8,84.9" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="437.6,130.3 434.2,129.5 451.3,86.6 458.4,89.2" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="386.0,132.5 381.4,134.1 368.6,89.3 374.0,87.0" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="440.8,131.2 437.6,130.3 458.4,89.2 465.2,92.2" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="443.7,132.2 440.8,131.2 465.2,92.2 471.7,95.7" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="381.4,134.1 376.8,135.9 363.8,92.0 368.6,89.3" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="446.4,133.3 443.7,132.2 471.7,95.7 477.8,99.5" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="376.8,135.9 372.4,137.9 359.4,94.9 363.8,92.0" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="372.4,137.9 368.2,140.1 355.6,98.1 359.4,94.9" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="448.8,134.5 446.4,133.3 477.8,99.5 483.4,103.7" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="368.2,140.1 364.2,142.6 352.4,101.4 355.6,98.1" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="451.0,135.8 448.8,134.5 483.4,103.7 488.5,108.2" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="364.2,142.6 360.5,145.2 349.7,104.9 352.4,101.4" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="452.8,137.1 451.0,135.8 488.5,108.2 493.0,113.0" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="360.5,145.2 357.1,148.1 347.7,108.5 349.7,104.9" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="454.4,138.5 452.8,137.1 493.0,113.0 496.9,118.1" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="357.1,148.1 354.0,151.2 346.2,112.2 347.7,108.5" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="455.7,139.9 454.4,138.5 496.9,118.1 500.1,123.4" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="456.7,141.4 455.7,139.9 500.1,123.4 502.7,128.9" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="354.0,151.2 351.3,154.4 345.3,115.9 346.2,112.2" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="457.4,142.9 456.7,141.4 502.7,128.9 504.5,134.5" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="351.3,154.4 349.1,157.8 345.0,119.7 345.3,115.9" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="457.9,144.5 457.4,142.9 504.5,134.5 505.6,140.2" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="349.1,157.8 347.3,161.3 345.2,123.4 345.0,119.7" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="347.3,161.3 346.0,164.9 346.0,127.1 345.2,123.4" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="458.0,146.0 457.9,144.5 505.6,140.2 506.0,146.0" fill="#fde68a" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="346.0,164.9 345.2,168.6 347.3,130.7 346.0,127.1" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="505.6,151.8 506.0,146.0 458.0,146.0 457.9,147.5" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="345.2,168.6 345.0,172.3 349.1,134.2 347.3,130.7" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="504.5,157.5 505.6,151.8 457.9,147.5 457.4,149.1" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="345.0,172.3 345.3,176.1 351.3,137.6 349.1,134.2" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="502.7,163.1 504.5,157.5 457.4,149.1 456.7,150.6" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="345.3,176.1 346.2,179.8 354.0,140.8 351.3,137.6" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="500.1,168.6 502.7,163.1 456.7,150.6 455.7,152.1" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="346.2,179.8 347.7,183.5 357.1,143.9 354.0,140.8" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="496.9,173.9 500.1,168.6 455.7,152.1 454.4,153.5" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="347.7,183.5 349.7,187.1 360.5,146.8 357.1,143.9" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="493.0,179.0 496.9,173.9 454.4,153.5 452.8,154.9" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="349.7,187.1 352.4,190.6 364.2,149.4 360.5,146.8" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="488.5,183.8 493.0,179.0 452.8,154.9 451.0,156.2" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="352.4,190.6 355.6,193.9 368.2,151.9 364.2,149.4" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="483.4,188.3 488.5,183.8 451.0,156.2 448.8,157.5" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="355.6,193.9 359.4,197.1 372.4,154.1 368.2,151.9" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="477.8,192.5 483.4,188.3 448.8,157.5 446.4,158.7" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="359.4,197.1 363.8,200.0 376.8,156.1 372.4,154.1" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="471.7,196.3 477.8,192.5 446.4,158.7 443.7,159.8" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="465.2,199.8 471.7,196.3 443.7,159.8 440.8,160.8" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="363.8,200.0 368.6,202.7 381.4,157.9 376.8,156.1" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="368.6,202.7 374.0,205.0 386.0,159.5 381.4,157.9" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="458.4,202.8 465.2,199.8 440.8,160.8 437.6,161.7" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="374.0,205.0 379.8,207.1 390.7,160.8 386.0,159.5" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="451.3,205.4 458.4,202.8 437.6,161.7 434.2,162.5" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="379.8,207.1 386.0,208.8 395.5,161.9 390.7,160.8" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="444.0,207.6 451.3,205.4 434.2,162.5 430.5,163.1" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="386.0,208.8 392.6,210.1 400.2,162.7 395.5,161.9" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="436.5,209.3 444.0,207.6 430.5,163.1 426.7,163.6" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="392.6,210.1 399.5,211.1 404.9,163.4 400.2,162.7" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="429.0,210.5 436.5,209.3 426.7,163.6 422.6,163.9" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="399.5,211.1 406.7,211.6 409.5,163.8 404.9,163.4" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="421.5,211.3 429.0,210.5 422.6,163.9 418.4,164.1" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="406.7,211.6 414.0,211.7 414.0,164.0 409.5,163.8" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <polygon points="414.0,211.7 421.5,211.3 418.4,164.1 414.0,164.0" fill="#fed7aa" fill-opacity="0.88" stroke="#b45309" stroke-width="0.6"/>
+  <path d="M 482.0,146.0 L 481.8,142.7 L 481.2,139.5 L 480.1,136.2 L 478.7,133.1 L 476.8,130.0 L 474.6,127.0 L 472.0,124.1 L 469.0,121.4 L 465.7,118.8 L 462.1,116.4 L 458.2,114.2 L 454.0,112.1 L 449.5,110.3 L 444.9,108.7 L 440.0,107.3 L 435.0,106.2 L 429.9,105.3 L 424.6,104.7 L 419.3,104.3 L 414.0,104.1 L 408.7,104.3 L 403.4,104.7 L 398.1,105.3 L 393.0,106.2 L 388.0,107.3 L 383.1,108.7 L 378.5,110.3 L 374.0,112.1 L 369.8,114.2 L 365.9,116.4 L 362.3,118.8 L 359.0,121.4 L 356.0,124.1 L 353.4,127.0 L 351.2,130.0 L 349.3,133.1 L 347.9,136.2 L 346.8,139.5 L 346.2,142.7 L 346.0,146.0 L 346.2,149.3 L 346.8,152.5 L 347.9,155.8 L 349.3,158.9 L 351.2,162.0 L 353.4,165.0 L 356.0,167.9 L 359.0,170.6 L 362.3,173.2 L 365.9,175.6 L 369.8,177.8 L 374.0,179.9 L 378.5,181.7 L 383.1,183.3 L 388.0,184.7 L 393.0,185.8 L 398.1,186.7 L 403.4,187.3 L 408.7,187.7 L 414.0,187.9 L 419.3,187.7 L 424.6,187.3 L 429.9,186.7 L 435.0,185.8 L 440.0,184.7 L 444.9,183.3 L 449.5,181.7 L 454.0,179.9 L 458.2,177.8 L 462.1,175.6 L 465.7,173.2 L 469.0,170.6 L 472.0,167.9 L 474.6,165.0 L 476.8,162.0 L 478.7,158.9 L 480.1,155.8 L 481.2,152.5 L 481.8,149.3 L 482.0,146.0" fill="none" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="482.0" cy="146.0" r="4" fill="#1f2933"/>
+  <line x1="482.0" y1="146.0" x2="482.0" y2="104.0" stroke="#1e3a8a" stroke-width="2.4" marker-end="url(#g4-b)"/>
+  <line x1="482.0" y1="146.0" x2="482.0" y2="188.0" stroke="#dc2626" stroke-width="2.4" marker-end="url(#g4-r)"/>
+  <text x="490.0" y="112.0" font-size="11.5" font-weight="700" fill="#1e3a8a">+n (出發)</text>
+  <text x="490.0" y="188.0" font-size="11.5" font-weight="700" fill="#dc2626">−n (繞一圈翻轉)</text>
+  <text x="438" y="238" text-anchor="middle" font-size="11.5" fill="#475569">沿中線繞一圈回到原點，法向量竟翻轉成 −n！</text>
+</svg>
+  <figcaption>圖 4：左圖為可定向曲面（半球殼），沿曲面上任意封閉路徑移動單位法向量 $\mathbf{n}$，回到原點時方向始終一致；右圖為不可定向的 Möbius 帶（經精確三維參數投影繪製），沿中線繞行一圈回到起點時，法向量從藍色 $+\mathbf{n}$ 翻轉為紅色 $-\mathbf{n}$。</figcaption>
+</figure>
+
+<div class="box why">
+  <span class="label">📐 嚴格解析驗證：以參數方程式計算證明 Möbius 帶確實不可定向</span>
+  <p>我們不僅能從圖 4 的幾何直覺看出 Möbius 帶只有單側，更能用剛學到的參數曲面外積精確算出法向量的翻轉！取半徑 $R\gt 0$、半寬 $w$（滿足 $0\lt w\lt R$）的 Möbius 帶參數方程式：</p>
+  $$\mathbf{r}(u,v) = \left(\left(R + v\cos\frac{u}{2}\right)\cos u,\;\; \left(R + v\cos\frac{u}{2}\right)\sin u,\;\; v\sin\frac{u}{2}\right), \qquad 0\le u\le 2\pi,\ -w\le v\le w.$$
+  <p>當 $v=0$ 時，$\mathbf{r}(u,0) = (R\cos u,\; R\sin u,\; 0)$ 正好描繪出帶子的中線圓周，且起點 $(u,v)=(0,0)$ 與繞行一圈後的點 $(u,v)=(2\pi,0)$ 對應空間中<strong>完全相同的一點</strong> $(R,0,0)$。計算中線 $v=0$ 處的兩切向量：</p>
+  $$\mathbf{r}_u(u,0) = (-R\sin u,\;\; R\cos u,\;\; 0), \qquad \mathbf{r}_v(u,0) = \left(\cos\frac{u}{2}\cos u,\;\; \cos\frac{u}{2}\sin u,\;\; \sin\frac{u}{2}\right).$$
+  <p>取兩者外積得到沿中線連續變化的法向量場：</p>
+  $$\mathbf{r}_u(u,0)\times\mathbf{r}_v(u,0) = \begin{vmatrix}\mathbf{i} & \mathbf{j} & \mathbf{k} \\ -R\sin u & R\cos u & 0 \\ \cos\frac{u}{2}\cos u & \cos\frac{u}{2}\sin u & \sin\frac{u}{2}\end{vmatrix} = \left(R\cos u\sin\frac{u}{2},\;\; R\sin u\sin\frac{u}{2},\;\; -R\cos\frac{u}{2}\right).$$
+  <p>計算其長度：$\|\mathbf{r}_u(u,0)\times\mathbf{r}_v(u,0)\| = R\sqrt{\sin^2\frac{u}{2}(\cos^2 u + \sin^2 u) + \cos^2\frac{u}{2}} = R$。因此沿中線的連續單位法向量為</p>
+  $$\mathbf{n}(u,0) = \left(\cos u\sin\frac{u}{2},\;\; \sin u\sin\frac{u}{2},\;\; -\cos\frac{u}{2}\right).$$
+  <p>將起點 $u=0$ 與終點 $u=2\pi$ 代入比較：</p>
+  $$\mathbf{n}(0,0) = (0,\; 0,\; -1), \qquad \mathbf{n}(2\pi,0) = (0,\; 0,\; +1) = -\mathbf{n}(0,0).$$
+  <p>同一個空間點 $(R,0,0)$ 竟被迫同時對應相反的單位法向量！若假設 Möbius 帶上存在全域連續的單位法向量場 $\mathbf{N}$，由於中線上每點的切平面法向只有 $\pm\mathbf{n}(u,0)$ 兩個選擇，由連續性可知 $\mathbf{N}(\mathbf{r}(u,0))$ 在 $[0,2\pi]$ 上必然恆等於 $+\mathbf{n}(u,0)$ 或恆等於 $-\mathbf{n}(u,0)$；但這都會導致 $\mathbf{N}(\mathbf{r}(2\pi,0)) = -\mathbf{N}(\mathbf{r}(0,0))$，與 $\mathbf{r}(2\pi,0)=\mathbf{r}(0,0)$ 矛盾。故 Möbius 帶確實<strong>不可定向</strong>！</p>
+</div>
+
+<h3>5.2 第二類（向量場通量）曲面積分與計算公式</h3>
+<p>在可定向平滑曲面 $S$（選定單位法向量 $\mathbf{n}$）上，於面積微元 $dS$ 處垂直穿過曲面的流量分量為 $(\mathbf{F}\cdot\mathbf{n})\,dS$（當 $\mathbf{F}$ 與 $\mathbf{n}$ 夾銳角時為正通量、夾直角掠過表面時為零通量、夾鈍角逆向穿入時為負通量，見圖 5）。把整個曲面 $S$ 上的局部通量加總，即定義<strong>第二類曲面積分（通量積分）</strong>。</p>
+
+<figure>
+<svg viewBox="0 0 580 265" width="580" height="265" style="max-width:580px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="向量場穿過定向曲面之正通量、零通量與負通量示意圖">
+  <defs>
+    <marker id="g5-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/></marker>
+    <marker id="g5-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/></marker>
+    <marker id="g5-z" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/></marker>
+    <marker id="g5-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+  </defs>
+  <text x="290" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">第二類曲面積分（通量）：Φ = ∬<tspan dy="0.25em" font-size="75%">S</tspan><tspan dy="-0.1875em"> (F · n) dS 之正負判別</tspan></text>
+  <path d="M 55.0,126.0 L 66.8,123.5 L 78.5,121.1 L 90.2,118.7 L 102.0,116.6 L 113.8,114.7 L 125.5,113.1 L 137.2,111.7 L 149.0,110.8 L 160.8,110.2 L 172.5,110.0 L 184.2,110.2 L 196.0,110.8 L 207.8,111.7 L 219.5,113.1 L 231.2,114.7 L 243.0,116.6 L 254.8,118.7 L 266.5,121.1 L 278.2,123.5 L 290.0,126.0 L 301.8,128.5 L 313.5,130.9 L 325.2,133.3 L 337.0,135.4 L 348.8,137.3 L 360.5,138.9 L 372.2,140.3 L 384.0,141.2 L 395.8,141.8 L 407.5,142.0 L 419.2,141.8 L 431.0,141.2 L 442.8,140.3 L 454.5,138.9 L 466.2,137.3 L 478.0,135.4 L 489.8,133.3 L 501.5,130.9 L 513.2,128.5 L 525.0,126.0 L 525.0,170.0 L 513.2,172.5 L 501.5,174.9 L 489.8,177.3 L 478.0,179.4 L 466.2,181.3 L 454.5,182.9 L 442.8,184.3 L 431.0,185.2 L 419.2,185.8 L 407.5,186.0 L 395.8,185.8 L 384.0,185.2 L 372.2,184.3 L 360.5,182.9 L 348.8,181.3 L 337.0,179.4 L 325.2,177.3 L 313.5,174.9 L 301.8,172.5 L 290.0,170.0 L 278.2,167.5 L 266.5,165.1 L 254.8,162.7 L 243.0,160.6 L 231.2,158.7 L 219.5,157.1 L 207.8,155.7 L 196.0,154.8 L 184.2,154.2 L 172.5,154.0 L 160.8,154.2 L 149.0,154.8 L 137.2,155.7 L 125.5,157.1 L 113.8,158.7 L 102.0,160.6 L 90.2,162.7 L 78.5,165.1 L 66.8,167.5 L 55.0,170.0 Z" fill="#dbeafe" fill-opacity="0.72" stroke="#1e3a8a" stroke-width="1.8"/>
+  <text x="78" y="160" font-size="13" font-weight="700" fill="#1e3a8a" font-style="italic">S</text>
+  <circle cx="140.0" cy="134.0" r="4" fill="#1f2933"/>
+  <line x1="140.0" y1="134.0" x2="140.0" y2="86.0" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#g5-n)"/>
+  <text x="126.0" y="92.0" font-size="12" font-weight="700" fill="#1e3a8a">n</text>
+  <line x1="140.0" y1="134.0" x2="166.0" y2="90.0" stroke="#0f766e" stroke-width="2.5" marker-end="url(#g5-p)"/>
+  <text x="172.0" y="94.0" font-size="12" font-weight="700" fill="#0f766e">F</text>
+  <text x="140.0" y="232" text-anchor="middle" font-size="11.8" font-weight="700" fill="#0f766e">F · n &gt; 0（正通量）</text>
+  <text x="140.0" y="250" text-anchor="middle" font-size="11" fill="#475569">順向穿出（夾角為銳角）</text>
+  <circle cx="295.0" cy="148.0" r="4" fill="#1f2933"/>
+  <line x1="295.0" y1="148.0" x2="295.0" y2="100.0" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#g5-n)"/>
+  <text x="281.0" y="106.0" font-size="12" font-weight="700" fill="#1e3a8a">n</text>
+  <line x1="295.0" y1="148.0" x2="345.0" y2="148.0" stroke="#d97706" stroke-width="2.5" marker-end="url(#g5-z)"/>
+  <text x="351.0" y="152.0" font-size="12" font-weight="700" fill="#d97706">F</text>
+  <text x="295.0" y="232" text-anchor="middle" font-size="11.8" font-weight="700" fill="#d97706">F · n = 0（零通量）</text>
+  <text x="295.0" y="250" text-anchor="middle" font-size="11" fill="#475569">沿切面掠過（垂直 n）</text>
+  <circle cx="450.0" cy="162.0" r="4" fill="#1f2933"/>
+  <line x1="450.0" y1="162.0" x2="450.0" y2="114.0" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#g5-n)"/>
+  <text x="436.0" y="120.0" font-size="12" font-weight="700" fill="#1e3a8a">n</text>
+  <line x1="450.0" y1="162.0" x2="474.0" y2="206.0" stroke="#dc2626" stroke-width="2.5" marker-end="url(#g5-m)"/>
+  <text x="480.0" y="210.0" font-size="12" font-weight="700" fill="#dc2626">F</text>
+  <text x="450.0" y="232" text-anchor="middle" font-size="11.8" font-weight="700" fill="#dc2626">F · n &lt; 0（負通量）</text>
+  <text x="450.0" y="250" text-anchor="middle" font-size="11" fill="#475569">逆向穿入（夾角為鈍角）</text>
+</svg>
+  <figcaption>圖 5：向量場 $\mathbf{F}$ 穿過定向曲面 $S$ 的三種局部狀態：左點 $\mathbf{F}\cdot\mathbf{n}\gt 0$（順向穿出，貢獻正通量）、中點 $\mathbf{F}\cdot\mathbf{n}=0$（沿切面掠過，零通量）、右點 $\mathbf{F}\cdot\mathbf{n}\lt 0$（逆向穿入，貢獻負通量）。</figcaption>
+</figure>
+
+<div class="box thm">
+  <span class="label">📐 定理 6（第二類曲面積分／通量積分之計算公式）</span>
+  <p>設 $S$ 為平滑可定向曲面，選定單位法向量 $\mathbf{n}$，$\mathbf{F}(x,y,z)=(P,Q,R)$ 在 $S$ 上連續。記定向面積微元向量 $d\mathbf{S} = \mathbf{n}\,dS$，則 $\mathbf{F}$ 穿過 $S$ 的通量為</p>
+  $$\Phi = \iint_S \mathbf{F}\cdot d\mathbf{S} = \iint_S (\mathbf{F}\cdot\mathbf{n})\,dS.$$
+  <ol>
+    <li><strong>參數化計算公式</strong>：若 $S=\mathbf{r}(D)$，其中 $\mathbf{r}$ 在 $D$ 內部一對一且 $\mathbf{r}_u\times\mathbf{r}_v\ne\mathbf{0}$（邊界上允許退化），且 $\mathbf{r}_u\times\mathbf{r}_v$ 的方向與指定的 $\mathbf{n}$ <strong>同向</strong>（即 $\mathbf{n} = \dfrac{\mathbf{r}_u\times\mathbf{r}_v}{\|\mathbf{r}_u\times\mathbf{r}_v\|}$），則公式中的分母 $\|\mathbf{r}_u\times\mathbf{r}_v\|$ 與 $dS=\|\mathbf{r}_u\times\mathbf{r}_v\|\,du\,dv$ <strong>精確約分相消</strong>！直接化為極簡公式：
+    $$\iint_S \mathbf{F}\cdot d\mathbf{S} = \iint_D \mathbf{F}\bigl(\mathbf{r}(u,v)\bigr)\cdot(\mathbf{r}_u\times\mathbf{r}_v)\,du\,dv.$$
+    <em>（若 $\mathbf{r}_u\times\mathbf{r}_v$ 與指定定向 $\mathbf{n}$ 相反，則在積分前面補一個負號即可！）</em></li>
+    <li><strong>顯函數特例 $z = g(x,y)$（$(x,y)\in D$）</strong>：因為 $\mathbf{r}_x\times\mathbf{r}_y = (-g_x,\,-g_y,\,1)$ 的 $z$ 分量恆為 $+1 \gt 0$（<strong>向上</strong>定向），故
+    <ul>
+      <li>取<strong>向上</strong>法向量：$\displaystyle\iint_S \mathbf{F}\cdot d\mathbf{S} = \iint_D \bigl(-P\,g_x - Q\,g_y + R\bigr)\,dA$；</li>
+      <li>取<strong>向下</strong>法向量：$\displaystyle\iint_S \mathbf{F}\cdot d\mathbf{S} = \iint_D \bigl(P\,g_x + Q\,g_y - R\bigr)\,dA$。</li>
+    </ul></li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 防錯鐵律：算通量前必做「單點法向檢驗」</span>
+  <p>寫出 $\mathbf{N} = \mathbf{r}_u\times\mathbf{r}_v$ 後，千萬別憑印象猜它朝外還是朝內！立刻挑一個簡單的曲面點（例如球面上的赤道點 $(a,0,0)$ 或北極點附近、圓柱面上的 $(a,0,0)$），把對應的 $(u,v)$ 代入 $\mathbf{N}$，一眼看出它指向題目要求的正面還是反面；若方向相反，立刻改用 $-\mathbf{N}$。</p>
+</div>
+
+
+<div class="box tip">
+  <span class="label">🧭 三大經典曲面通量法向量速檢表（免背公式、靠單點檢驗零出錯）</span>
+  <p>計算第二類曲面積分 $\iint_S \mathbf{F}\cdot d\mathbf{S}$ 時，依照以下三類標準曲面的法向量特徵，搭配「挑一點代入檢驗方向」就能徹底杜絕正負號錯誤：</p>
+  <ul>
+    <li><strong>顯函數曲面 $z = g(x,y)$</strong>：自然外積 $\mathbf{r}_x\times\mathbf{r}_y = (-g_x,\,-g_y,\,1)$ 的 $z$ 分量恆為 $+1 \gt 0$，必為<strong>向上</strong>；若題目要求「向下」（例如封閉區域的底蓋），立刻取相反向量 $(g_x,\,g_y,\,-1)$。同理，若曲面表為 $y = h(x,z)$，向量 $(-h_x,\,1,\,-h_z)$ 恆朝 $+y$ 方向；若表為 $x = k(y,z)$，向量 $(1,\,-k_y,\,-k_z)$ 恆朝 $+x$ 方向。</li>
+    <li><strong>球面 $x^2+y^2+z^2 = a^2$</strong>：以球坐標 $\mathbf{r}(\varphi,\theta)$ 參數化時，$\mathbf{r}_\varphi\times\mathbf{r}_\theta = (a\sin\varphi)\,\mathbf{r}$ 恆與位置向量同向，必為<strong>向外</strong>；實際計算時若能直接寫出單位外法向量 $\mathbf{n} = \dfrac{1}{a}(x,y,z)$ 並化簡 $\mathbf{F}\cdot\mathbf{n}$，往往比展開三角函數外積更快（見例題 20 與課後習題第 9 題）。</li>
+    <li><strong>圓柱面 $x^2+y^2 = a^2$</strong>：以柱坐標 $\mathbf{r}(\theta,z) = (a\cos\theta,\,a\sin\theta,\,z)$ 參數化時，$\mathbf{r}_\theta = (-a\sin\theta,\,a\cos\theta,\,0)$、$\mathbf{r}_z = (0,0,1)$，外積 $\mathbf{r}_\theta\times\mathbf{r}_z = (a\cos\theta,\,a\sin\theta,\,0)$ 指向遠離 $z$ 軸的<strong>外側</strong>（單位外法向量即 $\mathbf{n} = (\frac{x}{a},\,\frac{y}{a},\,0)$）；切記若把順序寫成 $\mathbf{r}_z\times\mathbf{r}_\theta$ 則會反轉為朝內。</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 19（顯函數曲面的向上通量：拋物面）</span>
+  <p>求向量場 $\mathbf{F}(x,y,z) = (x,\; y,\; z^2)$ 穿過拋物面 $S: z = 1 - x^2 - y^2$（$z\ge 0$，取<strong>向上</strong>法向量）的通量 $\displaystyle\iint_S \mathbf{F}\cdot d\mathbf{S}$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>這裡 $z = g(x,y) = 1 - x^2 - y^2$，投影區域為單位圓盤 $D = \{x^2+y^2\le 1\}$。求偏導數得 $g_x = -2x$、$g_y = -2y$，故向上法向量為</p>
+    $$\mathbf{r}_x\times\mathbf{r}_y = (-g_x,\; -g_y,\; 1) = (2x,\; 2y,\; 1)$$
+    <p>（$z$ 分量為 $+1\gt 0$，確為向上！）。在曲面上代入 $z = 1 - x^2 - y^2$，計算內積：</p>
+    $$\mathbf{F}\cdot(\mathbf{r}_x\times\mathbf{r}_y) = x(2x) + y(2y) + (1 - x^2 - y^2)^2 = 2(x^2+y^2) + \bigl(1 - (x^2+y^2)\bigr)^2.$$
+    <p>令 $r^2 = x^2+y^2$ 化簡被積函數：$2r^2 + (1 - 2r^2 + r^4) = 1 + r^4$！轉為極坐標計算：</p>
+    $$\iint_S \mathbf{F}\cdot d\mathbf{S} = \int_0^{2\pi}\int_0^1 (1 + r^4)\,r\,dr\,d\theta = 2\pi\left[\frac{r^2}{2} + \frac{r^6}{6}\right]_0^1 = 2\pi\left(\frac{1}{2} + \frac{1}{6}\right) = \frac{4\pi}{3}.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 20（反平方放射場穿過球面的通量：與半徑無關的 $4\pi$）</span>
+  <p>考慮三維反平方放射場（萬有引力場與點電荷庫侖電場的數學原型）
+  $$\mathbf{F}(x,y,z) = \frac{(x,y,z)}{(x^2+y^2+z^2)^{3/2}} = \frac{\mathbf{r}}{\|\mathbf{r}\|^3}.$$
+  計算 $\mathbf{F}$ 向外穿過以原點為中心、任意半徑 $a\gt 0$ 的球面 $S_a: x^2+y^2+z^2=a^2$ 的總通量。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>在半徑為 $a$ 的球面 $S_a$ 上，位置向量滿足 $\|\mathbf{r}\| = a$，且指向球面外側的單位法向量正是 $\mathbf{n} = \dfrac{\mathbf{r}}{a}$。直接計算被積純量 $\mathbf{F}\cdot\mathbf{n}$：</p>
+    $$\mathbf{F}\cdot\mathbf{n} = \frac{\mathbf{r}}{a^3}\cdot\frac{\mathbf{r}}{a} = \frac{\|\mathbf{r}\|^2}{a^4} = \frac{a^2}{a^4} = \frac{1}{a^2} \quad (\text{常數！}).$$
+    <p>因此直接由幾何面積立得總通量：</p>
+    $$\iint_{S_a} \mathbf{F}\cdot d\mathbf{S} = \iint_{S_a} \frac{1}{a^2}\,dS = \frac{1}{a^2}\cdot \operatorname{Area}(S_a) = \frac{1}{a^2}\cdot(4\pi a^2) = 4\pi.$$
+    <p><strong>參數公式驗算</strong>：採用例題 12 的球面參數化 $\mathbf{r}(\varphi,\theta)$（已知 $\mathbf{r}_\varphi\times\mathbf{r}_\theta = (a\sin\varphi)\,\mathbf{r}$ 指向球外），代入定理 6 得</p>
+    $$\mathbf{F}\bigl(\mathbf{r}(\varphi,\theta)\bigr)\cdot(\mathbf{r}_\varphi\times\mathbf{r}_\theta) = \frac{\mathbf{r}}{a^3}\cdot(a\sin\varphi\,\mathbf{r}) = \frac{a\sin\varphi\cdot\|\mathbf{r}\|^2}{a^3} = \frac{a^3\sin\varphi}{a^3} = \sin\varphi,$$
+    $$\iint_{S_a} \mathbf{F}\cdot d\mathbf{S} = \int_0^{2\pi}\int_0^\pi \sin\varphi\,d\varphi\,d\theta = 2\pi\Bigl[-\cos\varphi\Bigr]_0^\pi = 2\pi\bigl(1 - (-1)\bigr) = 4\pi.$$
+    <p><strong>深刻物理意義</strong>：半徑 $a$ 完全消去，總通量恆為 $4\pi$！這正是靜電學中點電荷高斯定律的幾何核心——我們將在下一課第 17 課藉由 Gauss 散度定理把這個現象推廣至任意包圍原點的封閉曲面。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 21（封閉圓柱面的分段外向通量計算）</span>
+  <p>求向量場 $\mathbf{F}(x,y,z) = (x,\; y,\; z)$ 向外穿過封閉圓柱面 $S$（由側面 $x^2+y^2=1,\ 0\le z\le 2$，頂蓋 $z=2,\ x^2+y^2\le 1$ 與底蓋 $z=0,\ x^2+y^2\le 1$ 組成）的總通量。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>將封閉曲面拆為三塊光滑曲面 $S = S_{\text{side}} \cup S_{\text{top}} \cup S_{\text{bot}}$，各自檢查<strong>外法向量</strong>：</p>
+    <ol>
+      <li><strong>側面 $S_{\text{side}}$</strong>：取圓柱參數化 $\mathbf{r}(\theta,z) = (\cos\theta,\;\sin\theta,\;z)$（$0\le\theta\le 2\pi,\ 0\le z\le 2$），算得 $\mathbf{r}_\theta = (-\sin\theta,\cos\theta,0)$、$\mathbf{r}_z = (0,0,1)$，外積 $\mathbf{r}_\theta\times\mathbf{r}_z = (\cos\theta,\sin\theta,0)$ 正好指向<strong>圓柱外側</strong>且為單位法向量 $\mathbf{n}=(x,y,0)$。於是 $\mathbf{F}\cdot(\mathbf{r}_\theta\times\mathbf{r}_z) = \cos^2\theta + \sin^2\theta + 0 = 1$，故
+      $$\Phi_{\text{side}} = \int_0^{2\pi}\int_0^2 1\,dz\,d\theta = 2\pi\cdot 2 = 4\pi.$$</li>
+      <li><strong>頂蓋 $S_{\text{top}}$</strong>：$z=2,\ x^2+y^2\le 1$，向外即<strong>向上</strong>，單位法向量 $\mathbf{n} = (0,0,1)$。在頂蓋上 $\mathbf{F}\cdot\mathbf{n} = z = 2$，故
+      $$\Phi_{\text{top}} = \iint_{x^2+y^2\le 1} 2\,dA = 2\cdot(\pi\cdot 1^2) = 2\pi.$$</li>
+      <li><strong>底蓋 $S_{\text{bot}}$</strong>：$z=0,\ x^2+y^2\le 1$，向外即<strong>向下</strong>，單位法向量 $\mathbf{n} = (0,0,-1)$。在底蓋上 $\mathbf{F}\cdot\mathbf{n} = -z = 0$，故 $\Phi_{\text{bot}} = 0$。</li>
+    </ol>
+    <p>三塊相加得總外向通量：$\Phi = 4\pi + 2\pi + 0 = 6\pi$。（預告：第 17 課的 Gauss 散度定理將直接以 $\iiint_E (\nabla\cdot\mathbf{F})\,dV = 3\cdot\operatorname{Vol}(E) = 3\cdot(2\pi) = 6\pi$ 一秒驗算此結果！）</p>
+  </div></details>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、常見錯誤、易錯反例與進階理論證明</h2>
+
+<div class="box warn">
+  <span class="label">⚠️ 五大經典錯誤與防錯檢核</span>
+  <ol>
+    <li><strong>未檢查曲線是否封閉、或把順時針直接當正定向</strong>：Green 定理只適用於<strong>封閉曲線</strong>（開放曲線必須先補上一段簡單線段閉合，再扣除該補段積分，見課後習題第 2 題）；若題目給順時針，務必補負號！</li>
+    <li><strong>在包含奇異點的區域內直接套用 Green 定理</strong>：例如分母含 $x^2+y^2$ 且區域包住原點 $(0,0)$ 時，$\mathbf{F}$ 在圓盤內並非 $C^1$，絕不可直接寫 $\iint_D (Q_x - P_y)\,dA = 0$，必須挖去小圓 $C_\varepsilon$ 改用多連通 Green 定理。</li>
+    <li><strong>混淆第一類曲面積分（$dS$）與第二類通量積分（$d\mathbf{S}$）</strong>：第一類被積函數是純量 $f$，乘的是<strong>純量長度</strong> $\|\mathbf{r}_u\times\mathbf{r}_v\|$，與法向量正負無關；第二類被積對象是向量場 $\mathbf{F}$，與<strong>向量</strong> $\mathbf{r}_u\times\mathbf{r}_v$ 做內積，方向相反會導致答案差一個負號。</li>
+    <li><strong>計算通量時忘了檢查 $\mathbf{r}_u\times\mathbf{r}_v$ 朝內還是朝外</strong>：交換叉積順序（例如寫成 $\mathbf{r}_\theta\times\mathbf{r}_\varphi$ 而非 $\mathbf{r}_\varphi\times\mathbf{r}_\theta$）會讓法向量反號。永遠用一個具體曲面上點做單點檢驗！</li>
+    <li><strong>顯函數曲面 $z=g(x,y)$ 漏掉把被積函數中的 $z$ 替換為 $g(x,y)$</strong>：轉成 $xy$ 平面投影區域 $D$ 上的二重積分後，積分式內不得再殘留 $z$，必須一律代換成 $g(x,y)$。</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 22（雙重易錯反例剖析：奇異點誤套 Green 定理與法向量叉積反轉）</span>
+  <ol>
+    <li>某同學計算 $\displaystyle\oint_C \frac{-y\,dx + x\,dy}{x^2+y^2}$（$C$ 為逆時針單位圓）時寫道：「算出 $Q_x - P_y = 0$，套用 Green 定理得 $\iint_D 0\,dA = 0$。」請精準指出其邏輯漏洞。</li>
+    <li>另一同學計算例題 20 中 $\mathbf{F}=\mathbf{r}/\|\mathbf{r}\|^3$ 向外穿過半徑 $a$ 球面的通量時，寫了參數化 $\mathbf{r}(\varphi,\theta)$，但外積順序寫成 $\mathbf{r}_\theta\times\mathbf{r}_\varphi$，最後算出 $-4\pi$。請用單點檢驗法指出問題並修正。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> Green 定理要求向量場 $\mathbf{F}=(P,Q)$ 在包含整個閉區域 $D=\{x^2+y^2\le 1\}$ 的開集上皆為 $C^1$ 向量場。然而本題 $\mathbf{F}$ 在圓盤內部的原點 $(0,0)$ 處分母為零、沒有定義（也不連續），違反 Green 定理的適用前提！正確做法如例題 5，挖洞改套多連通 Green 定理或直接參數化，得正確環量 $2\pi$。</p>
+    <p><strong>(2)</strong> 由例題 12 已知 $\mathbf{r}_\varphi\times\mathbf{r}_\theta = (a\sin\varphi)\,\mathbf{r}(\varphi,\theta)$，取赤道點 $(\varphi,\theta)=(\frac{\pi}{2},0)$ 對應空間點 $(a,0,0)$，此時 $\mathbf{r}_\varphi\times\mathbf{r}_\theta = (a^2,0,0)$ 指向 $+x$ 方向（<strong>朝外</strong>）。若反序計算 $\mathbf{r}_\theta\times\mathbf{r}_\varphi = -(\mathbf{r}_\varphi\times\mathbf{r}_\theta)$，在點 $(a,0,0)$ 處得 $(-a^2,0,0)$，實際指向球心內部（<strong>朝內</strong>）！因題目要求「向外」通量，故應將內積結果乘以 $-1$（或改用 $\mathbf{r}_\varphi\times\mathbf{r}_\theta$），修正回正確答案 $+4\pi$。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 23（進階理論證明：二維第一 Green 恆等式與調和函數邊界值唯一性）</span>
+  <p>設連通閉有界區域 $D\subset\mathbb{R}^2$ 滿足 Green 定理條件，$u, v$ 在包含 $D$ 的某開集上為 $C^2$（簡記 $u,v\in C^2(D)$）。記二維拉普拉斯算子為 $\Delta v = v_{xx} + v_{yy} = \nabla\cdot(\nabla v)$，沿正定向邊界 $\partial D$ 的外法向導數為 $\dfrac{\partial v}{\partial n} = \nabla v\cdot\mathbf{n}$。</p>
+  <ol>
+    <li>對向量場 $\mathbf{F} = u\nabla v$ 套用定理 3（通量形式 Green 定理），證明<strong>二維第一 Green 恆等式</strong>：
+    $$\iint_D \bigl(u\,\Delta v + \nabla u\cdot\nabla v\bigr)\,dA = \oint_{\partial D} u\frac{\partial v}{\partial n}\,ds.$$</li>
+    <li>利用 (1) 證明<strong>調和函數的 Dirichlet 邊界值唯一性</strong>：若 $u\in C^2(D)$ 在 $D$ 上為調和函數（即 $\Delta u = 0$）且在邊界 $\partial D$ 上恆滿足 $u|_{\partial D} = 0$，則 $u$ 在整個 $D$ 上恆等於 $0$。</li>
+  </ol>
+  <details><summary>看完整證明</summary><div>
+    <p><strong>(1)</strong> 展開向量場 $\mathbf{F} = u\nabla v = (u v_x,\; u v_y)$。因 $u,v\in C^2(D)$，故 $\mathbf{F}\in C^1(D)$。由乘法微分法則計算二維散度：</p>
+    $$\begin{aligned}
+    \nabla\cdot(u\nabla v) &= \frac{\partial}{\partial x}(u v_x) + \frac{\partial}{\partial y}(u v_y) \\
+    &= (u_x v_x + u v_{xx}) + (u_y v_y + u v_{yy}) \\
+    &= u(v_{xx} + v_{yy}) + (u_x v_x + u_y v_y) = u\,\Delta v + \nabla u\cdot\nabla v.
+    \end{aligned}$$
+    <p>另一方面，在邊界 $\partial D$ 上 $\mathbf{F}\cdot\mathbf{n} = (u\nabla v)\cdot\mathbf{n} = u(\nabla v\cdot\mathbf{n}) = u\dfrac{\partial v}{\partial n}$。將兩者代入定理 3（$\iint_D \nabla\cdot\mathbf{F}\,dA = \oint_{\partial D}\mathbf{F}\cdot\mathbf{n}\,ds$），立得第一 Green 恆等式。</p>
+    <p><strong>(2)</strong> 在第一 Green 恆等式中令 $v = u$，並代入 $\Delta u = 0$（於 $D$ 上）與 $u = 0$（於 $\partial D$ 上）：</p>
+    $$\iint_D \|\nabla u\|^2\,dA = \iint_D \bigl(u\cdot 0 + \nabla u\cdot\nabla u\bigr)\,dA = \oint_{\partial D} 0\cdot\frac{\partial u}{\partial n}\,ds = 0.$$
+    <p>因為 $\|\nabla u\|^2 = u_x^2 + u_y^2 \ge 0$ 且在 $D$ 上連續，其二重積分為 $0$ 必然蘊含 $\|\nabla u\|^2 \equiv 0$ 於 $D$ 上（若某點嚴格為正，由局部保號性積分必嚴格大於 $0$），故 $\nabla u \equiv \mathbf{0}$ 於 $D$ 上。這表示 $u$ 在連通區域 $D$ 上為常數；又 $u$ 在邊界 $\partial D$ 上為 $0$ 且連續，故該常數必為 $0$，即 $u(x,y) \equiv 0$ 於整個 $D$ 上。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、Green 定理與曲面積分決策速查表</h2>
+
+<table>
+  <tr><th>問題類型</th><th>首選工具／公式</th><th>適用條件與檢核口訣</th></tr>
+  <tr><td>平面封閉曲線線積分 $\oint_C (P\,dx+Q\,dy)$</td><td>Green 定理 $\iint_D (Q_x - P_y)\,dA$</td><td>$P,Q\in C^1$ 於整個 $D$（含內部無奇異點）；外逆內順，順時針必補負號</td></tr>
+  <tr><td>平面封閉曲線包圍奇異點（如 $x^2+y^2=0$）且外圍無旋</td><td>挖去小圓 $C_\varepsilon$ 套用多連通 Green 定理：$\oint_C = \oint_{C_\varepsilon^+}$</td><td>不可直接對含奇異點區域寫 $\iint 0\,dA$；縮至半徑 $\varepsilon$ 小圓直接參數化</td></tr>
+  <tr><td>求平面參數封閉曲線所圍面積</td><td>$A=\oint x\,dy = -\oint y\,dx = \frac{1}{2}\oint(x\,dy-y\,dx)$</td><td>曲線須取<strong>逆時針</strong>定向；含三角或有理參數首選對稱式 $\frac{1}{2}\oint(x\,dy-y\,dx)$</td></tr>
+  <tr><td>平面封閉曲線之外向通量 $\oint_C \mathbf{F}\cdot\mathbf{n}\,ds$</td><td>Green 通量（二維散度）形式 $\iint_D (P_x + Q_y)\,dA$</td><td>$\mathbf{F}\in C^1$ 於 $D$ 內無奇異點；$\mathbf{n}$ 為指向外部之單位法向量</td></tr>
+  <tr><td>第一類（純量）曲面積分 $\iint_S f\,dS$</td><td>參數化 $\iint_D f(\mathbf{r})\|\mathbf{r}_u\times\mathbf{r}_v\|\,du\,dv$；顯函數乘 $\sqrt{1+g_x^2+g_y^2}$</td><td>與曲面定向無關；記得將 $f(x,y,z)$ 中所有坐標替換為參數或 $z=g(x,y)$</td></tr>
+  <tr><td>第二類（向量場通量）曲面積分 $\iint_S \mathbf{F}\cdot d\mathbf{S}$</td><td>參數化 $\iint_D \mathbf{F}\cdot(\mathbf{r}_u\times\mathbf{r}_v)\,du\,dv$；顯函數向上為 $\iint_D(-Pg_x-Qg_y+R)\,dA$</td><td>曲面須可定向；務必以<strong>單點檢驗法</strong>確認法向量朝上／下或朝外／內</td></tr>
+</table>
+
+<!-- ===================== 八 ===================== -->
+<h2>八、隨堂練習</h2>
+
+<ol class="practice">
+  <li><strong>Green 定理單位圓迴路</strong>：計算 $\displaystyle\oint_C \Bigl[(2x - y^3)\,dx + (x^3 + \sin y)\,dy\Bigr]$，其中 $C$ 為逆時針單位圓 $x^2 + y^2 = 1$。<div class="answer-space"></div></li>
+  <li><strong>順時針三角形迴路</strong>：計算 $\displaystyle\oint_C (xy\,dx + x^2\,dy)$，其中 $C$ 為頂點 $(0,0),(2,0),(2,1)$ 的三角形邊界，取<strong>順時針</strong>方向。<div class="answer-space"></div></li>
+  <li><strong>Green 定理求擺線一拱面積</strong>：擺線一拱由 $x(t)=a(t-\sin t),\ y(t)=a(1-\cos t)$（$0\le t\le 2\pi,\ a\gt 0$）與 $x$ 軸上從 $(0,0)$ 到 $(2\pi a,0)$ 的底邊所圍成。利用 $A = -\oint_{\partial D} y\,dx$ 計算其面積（留意正定向方向！）。<div class="answer-space"></div></li>
+  <li><strong>Green 定理二維散度通量</strong>：求向量場 $\mathbf{F}(x,y) = (x + xy^2,\; y + x^2 y)$ 向外穿過單位圓 $x^2 + y^2 = 1$ 的總通量。<div class="answer-space"></div></li>
+  <li><strong>顯函數平面三角形面積</strong>：求平面 $2x + 3y + z = 6$ 位於第一卦限（$x,y,z\ge 0$）內的三角形部分面積。<div class="answer-space"></div></li>
+  <li><strong>圓柱面第一類曲面積分</strong>：計算 $\displaystyle\iint_S (x^2 + y^2)\,dS$，其中 $S$ 為圓柱側面 $x^2 + y^2 = 4,\ 0\le z\le 3$（不含上下底蓋）。<div class="answer-space"></div></li>
+  <li><strong>顯函數曲面向上通量</strong>：求向量場 $\mathbf{F}(x,y,z) = (0,\,0,\,z)$ 穿過拋物面 $z = 4 - x^2 - y^2$（$z\ge 0$，取向上法向量）的通量。<div class="answer-space"></div></li>
+  <li><strong>圓柱側面外向通量</strong>：求向量場 $\mathbf{F}(x,y,z) = (x,\,y,\,z^2)$ 向外穿過圓柱側面 $x^2 + y^2 = 9,\ 0\le z\le 2$ 的總通量。<div class="answer-space"></div></li>
+</ol>
+
+<details><summary>看隨堂練習完整解答</summary><div>
+  <ol>
+    <li>$P=2x-y^3,\,Q=x^3+\sin y$，二維旋度 $Q_x - P_y = 3x^2 - (-3y^2) = 3(x^2+y^2)$。由 Green 定理轉極坐標：
+    $$\iint_{x^2+y^2\le 1} 3(x^2+y^2)\,dA = \int_0^{2\pi}\int_0^1 3r^2\cdot r\,dr\,d\theta = 2\pi\cdot\frac{3}{4} = \frac{3\pi}{2}.$$</li>
+    <li>因採<strong>順時針</strong>（負定向），前面補負號。三角形為 $0\le x\le 2,\ 0\le y\le \frac{x}{2}$，且 $Q_x - P_y = 2x - x = x$：
+    $$-\int_0^2\int_0^{x/2} x\,dy\,dx = -\int_0^2 \frac{x^2}{2}\,dx = -\left[\frac{x^3}{6}\right]_0^2 = -\frac{4}{3}.$$</li>
+    <li>沿底邊 $x$ 軸（$y=0$）從左到右走時 $y\,dx = 0$；沿上方擺線從右（$t=2\pi$）走到左（$t=0$）才構成逆時針正定向！故
+    $$A = -\oint_{\partial D} y\,dx = -\int_{2\pi}^0 y(t)\,x'(t)\,dt = \int_0^{2\pi} a(1-\cos t)\cdot a(1-\cos t)\,dt = a^2\int_0^{2\pi}\left(1 - 2\cos t + \frac{1+\cos 2t}{2}\right)dt = a^2\cdot\frac{3}{2}\cdot 2\pi = 3\pi a^2.$$</li>
+    <li>計算二維散度：$\nabla\cdot\mathbf{F} = (1+y^2) + (1+x^2) = 2 + x^2 + y^2$。由定理 3 轉極坐標：
+    $$\int_0^{2\pi}\int_0^1 (2+r^2)\,r\,dr\,d\theta = 2\pi\left[r^2 + \frac{r^4}{4}\right]_0^1 = 2\pi\cdot\frac{5}{4} = \frac{5\pi}{2}.$$</li>
+    <li>改寫為 $z = g(x,y) = 6 - 2x - 3y$，則 $g_x=-2,\,g_y=-3$，$dS = \sqrt{1+4+9}\,dA = \sqrt{14}\,dA$。投影至 $xy$ 平面為直角三角形（$x$ 截距 $3$、$y$ 截距 $2$，面積為 $\frac{1}{2}\cdot 3\cdot 2 = 3$），故曲面面積為 $3\sqrt{14}$。</li>
+    <li>在圓柱 $x^2+y^2=4$ 上被積函數恆為常數 $4$，側面面積為 $2\pi(2)(3) = 12\pi$，故 $\displaystyle\iint_S 4\,dS = 4\cdot 12\pi = 48\pi$。</li>
+    <li>投影區域為圓盤 $x^2+y^2\le 4$；因 $P=Q=0$、$R=z=4-x^2-y^2$，向上通量為
+    $$\iint_{x^2+y^2\le 4} (4 - x^2 - y^2)\,dA = \int_0^{2\pi}\int_0^2 (4-r^2)\,r\,dr\,d\theta = 2\pi\left[2r^2 - \frac{r^4}{4}\right]_0^2 = 2\pi(8-4) = 8\pi.$$</li>
+    <li>圓柱 $x^2+y^2=9$（半徑 $3$）之外單位法向量為 $\mathbf{n} = (\frac{x}{3},\frac{y}{3},0)$，故 $\mathbf{F}\cdot\mathbf{n} = \frac{x^2+y^2}{3} = \frac{9}{3} = 3$（常數，與 $z^2$ 無關！）。乘上側面面積 $2\pi(3)(2)=12\pi$，得總通量 $3\cdot 12\pi = 36\pi$。</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 九 ===================== -->
+<h2>九、課後習題</h2>
+
+<ol class="practice">
+  <li><strong>Green 定理矩形迴路</strong>：計算 $\displaystyle\oint_C \bigl((x+y^2)\,dx + (2x^2 - y)\,dy\bigr)$，其中 $C$ 為頂點 $(0,0),(2,0),(2,3),(0,3)$ 的逆時針矩形邊界。</li>
+  <li><strong>補邊閉合套用 Green 定理</strong>：設 $C$ 為從 $(1,0)$ 沿上半單位圓 $x^2+y^2=1\ (y\ge 0)$ 走到 $(-1,0)$ 的開放曲線。透過補上 $x$ 軸底邊線段 $L$（從 $(-1,0)$ 到 $(1,0)$）構成閉迴路並套用 Green 定理，計算 $\displaystyle\int_C \Bigl[(x^3 - y)\,dx + \bigl(x + e^{y^2}\bigr)\,dy\Bigr]$。</li>
+  <li><strong>含雙奇異點的多連通區域</strong>：設
+  $$\mathbf{F}(x,y) = \left(\frac{-y}{x^2+y^2} + \frac{-2y}{(x-3)^2+y^2},\;\; \frac{x}{x^2+y^2} + \frac{2(x-3)}{(x-3)^2+y^2}\right),$$
+  求 $\displaystyle\oint_C \mathbf{F}\cdot d\mathbf{r}$，其中 $C$ 為逆時針大圓 $x^2 + y^2 = 25$（提示：同時挖去包圍 $(0,0)$ 與 $(3,0)$ 的兩個小圓）。</li>
+  <li><strong>Green 定理求極坐標心臟線面積</strong>：證明對極曲線 $r=r(\theta)$，有 $x\,dy - y\,dx = r^2\,d\theta$，並利用 $A=\frac{1}{2}\oint(x\,dy-y\,dx)$ 計算心臟線 $r = 1 + \cos\theta$（$0\le\theta\le 2\pi$）所圍面積。</li>
+  <li><strong>拋物線區域之外向通量</strong>：求 $\mathbf{F}(x,y) = (x^2 + \sin y,\; y^2 - e^x)$ 向外穿過由 $y = x^2$ 與 $y = 1$ 所圍區域邊界的總通量。</li>
+  <li><strong>圓錐側面第一類曲面積分</strong>：計算 $\displaystyle\iint_S x^2\,dS$，其中 $S$ 為圓錐面 $z = \sqrt{x^2+y^2}$ 介於 $z=0$ 與 $z=2$ 之間的部分。</li>
+  <li><strong>均勻圓錐薄殼質心</strong>：一均勻圓錐薄殼 $S: z = \sqrt{x^2+y^2},\ 0\le z\le h$（$h\gt 0$，常數面密度 $\rho_0$），求其側面積、總質量與質心坐標 $(0,0,\bar{z})$。</li>
+  <li><strong>旋轉曲面面積微元與第 5 課公式大統一</strong>：設 $y = f(x) \gt 0$（$a\le x\le b$，$f\in C^1$）繞 $x$ 軸旋轉生成參數曲面 $\mathbf{r}(x,\theta) = \bigl(x,\,f(x)\cos\theta,\,f(x)\sin\theta\bigr)$（$a\le x\le b,\ 0\le\theta\le 2\pi$）。計算 $\|\mathbf{r}_x\times\mathbf{r}_\theta\|$ 並證明 $\operatorname{Area}(S) = \displaystyle\int_a^b 2\pi f(x)\sqrt{1+(f'(x))^2}\,dx$（與第 5 課定理 9 完全一致）。</li>
+  <li><strong>上半球面外向通量</strong>：求向量場 $\mathbf{F}(x,y,z) = (y,\,-x,\,z)$ 穿過上半球面 $x^2 + y^2 + z^2 = 4\ (z\ge 0)$（取向上／向外法向量）的通量。</li>
+  <li><strong>第一卦限平面截面通量</strong>：求向量場 $\mathbf{F}(x,y,z) = (x,\,y,\,z)$ 穿過平面 $x + y + z = 1$ 位於第一卦限三角形部分（取向上法向量）的通量。</li>
+  <li><strong>封閉單位立方體的總外向通量</strong>：逐面計算向量場 $\mathbf{F}(x,y,z) = (x^2,\,y^2,\,z^2)$ 向外穿過單位立方體 $[0,1]^3$ 六個表面的總通量。</li>
+  <li><strong>【進階證明】二維第二 Green 恆等式</strong>：延續例題 23 的二維第一 Green 恆等式，設 $u, v\in C^2(D)$ 定義在滿足 Green 定理條件的閉有界區域 $D\subset\mathbb{R}^2$ 上，證明<strong>二維第二 Green 恆等式</strong>：
+  $$\iint_D (u\,\Delta v - v\,\Delta u)\,dA = \oint_{\partial D}\left(u\frac{\partial v}{\partial n} - v\frac{\partial u}{\partial n}\right)ds.$$</li>
+</ol>
+
+<details><summary>看課後習題完整解答</summary><div>
+  <ol>
+    <li>$Q_x - P_y = 4x - 2y$，由 Green 定理：
+    $$\int_0^2\int_0^3 (4x - 2y)\,dy\,dx = \int_0^2 \bigl[4xy - y^2\bigr]_0^3\,dx = \int_0^2 (12x - 9)\,dx = \bigl[6x^2 - 9x\bigr]_0^2 = 24 - 18 = 6.$$</li>
+    <li>補上線段 $L: (-1,0)\to(1,0)$（$y=0,\,dy=0$）使 $C\cup L$ 成為逆時針閉迴路，圍住上半單位圓盤 $D$（面積 $\frac{\pi}{2}$）。計算 $Q_x - P_y = 1 - (-1) = 2$，由 Green 定理得 $\oint_{C\cup L} = \iint_D 2\,dA = 2\cdot\frac{\pi}{2} = \pi$。而底邊線積分為 $\int_L = \int_{-1}^1 x^3\,dx = 0$（奇函數），故 $\displaystyle\int_C = \pi - 0 = \pi$。</li>
+    <li>兩奇異點 $(0,0)$ 與 $(3,0)$ 皆位於大圓 $x^2+y^2=25$ 內部。在兩點周圍各挖一個互不相交的小圓 $C_1, C_2$（取逆時針為 $C_1^+, C_2^+$）。在雙孔區域內 $Q_x - P_y \equiv 0$，由多連通 Green 定理得 $\oint_C = \oint_{C_1^+} + \oint_{C_2^+}$。在 $C_1^+$ 上第二項無奇異點（積分為 $0$），第一項給出 $2\pi$；在 $C_2^+$ 上第一項無奇異點（積分為 $0$），第二項給出 $2\cdot 2\pi = 4\pi$。總環量為 $2\pi + 4\pi = 6\pi$。</li>
+    <li>由 $x=r\cos\theta,\,y=r\sin\theta$ 得 $dx=(r'\cos\theta-r\sin\theta)\,d\theta$、$dy=(r'\sin\theta+r\cos\theta)\,d\theta$，展開即得 $x\,dy - y\,dx = r^2(\cos^2\theta+\sin^2\theta)\,d\theta = r^2\,d\theta$。代入心臟線 $r=1+\cos\theta$：
+    $$A = \frac{1}{2}\int_0^{2\pi}(1+\cos\theta)^2\,d\theta = \frac{1}{2}\int_0^{2\pi}\left(1 + 2\cos\theta + \frac{1+\cos 2\theta}{2}\right)d\theta = \frac{1}{2}\cdot\frac{3}{2}\cdot 2\pi = \frac{3\pi}{2}.$$</li>
+    <li>計算二維散度：$\nabla\cdot\mathbf{F} = 2x + 2y$。由區域對稱性（$-1\le x\le 1,\ x^2\le y\le 1$），奇函數 $2x$ 積分為 $0$：
+    $$\iint_D (2x+2y)\,dA = \int_{-1}^1\int_{x^2}^1 2y\,dy\,dx = \int_{-1}^1 (1 - x^4)\,dx = 2\left[x - \frac{x^5}{5}\right]_0^1 = \frac{8}{5}.$$</li>
+    <li>由例題 13 知圓錐 $z=\sqrt{x^2+y^2}$ 在極坐標下 $z=r$ 且 $dS = \sqrt{2}\,r\,dr\,d\theta$（$0\le r\le 2,\ 0\le\theta\le 2\pi$）：
+    $$\iint_S x^2\,dS = \int_0^{2\pi}\int_0^2 (r\cos\theta)^2\cdot\sqrt{2}\,r\,dr\,d\theta = \sqrt{2}\left(\int_0^{2\pi}\cos^2\theta\,d\theta\right)\left[\frac{r^4}{4}\right]_0^2 = 4\sqrt{2}\pi.$$</li>
+    <li>面積 $A = \int_0^{2\pi}\int_0^h \sqrt{2}\,r\,dr\,d\theta = \sqrt{2}\pi h^2$，總質量 $M = \sqrt{2}\pi\rho_0 h^2$。計算 $\iint_S z\rho_0\,dS = \rho_0\int_0^{2\pi}\int_0^h \sqrt{2}\,r^2\,dr\,d\theta = \frac{2\sqrt{2}}{3}\pi\rho_0 h^3$。故 $\bar{z} = \dfrac{\frac{2\sqrt{2}}{3}\pi\rho_0 h^3}{\sqrt{2}\pi\rho_0 h^2} = \dfrac{2}{3}h$，質心為 $\left(0,\,0,\,\dfrac{2}{3}h\right)$。</li>
+    <li>計算偏導向量：$\mathbf{r}_x = (1,\,f'(x)\cos\theta,\,f'(x)\sin\theta)$、$\mathbf{r}_\theta = (0,\,-f(x)\sin\theta,\,f(x)\cos\theta)$。求外積：
+    $$\mathbf{r}_x\times\mathbf{r}_\theta = \bigl(f(x)f'(x),\; -f(x)\cos\theta,\; -f(x)\sin\theta\bigr).$$
+    取長度（因 $f(x)\gt 0$）：$\|\mathbf{r}_x\times\mathbf{r}_\theta\| = \sqrt{f^2(f')^2 + f^2(\cos^2\theta+\sin^2\theta)} = f(x)\sqrt{1+(f'(x))^2}$。對 $\theta\in[0,2\pi]$ 積分立得 $\operatorname{Area}(S) = \displaystyle\int_a^b 2\pi f(x)\sqrt{1+(f'(x))^2}\,dx$。</li>
+    <li>在半徑 $2$ 的球面上，向外單位法向量為 $\mathbf{n}=\frac{1}{2}(x,y,z)$，故 $\mathbf{F}\cdot\mathbf{n} = \frac{1}{2}(xy - xy + z^2) = \frac{1}{2}z^2 = 2\cos^2\varphi$。代入球面 $dS = 4\sin\varphi\,d\varphi\,d\theta$（$0\le\varphi\le\frac{\pi}{2}$）：
+    $$\Phi = \int_0^{2\pi}\int_0^{\pi/2} 2\cos^2\varphi\cdot 4\sin\varphi\,d\varphi\,d\theta = 16\pi\left[-\frac{\cos^3\varphi}{3}\right]_0^{\pi/2} = \frac{16\pi}{3}.$$</li>
+    <li>改寫為 $z = g(x,y) = 1 - x - y$，向上法向量 $(-g_x,-g_y,1) = (1,1,1)$。在曲面上 $\mathbf{F}\cdot(1,1,1) = x + y + z = 1$（常數！）。投影區域為第一象限直角三角形（面積 $\frac{1}{2}$），故通量為 $1\cdot\dfrac{1}{2} = \dfrac{1}{2}$。</li>
+    <li>分別計算六個面的外向通量：
+      <ul>
+        <li>$x=1$（$\mathbf{n}=\mathbf{i}$）：$\iint_{[0,1]^2} 1^2\,dy\,dz = 1$；$x=0$（$\mathbf{n}=-\mathbf{i}$）：$\iint 0\,dy\,dz = 0$；</li>
+        <li>$y=1$（$\mathbf{n}=\mathbf{j}$）：$\iint_{[0,1]^2} 1^2\,dx\,dz = 1$；$y=0$（$\mathbf{n}=-\mathbf{j}$）：$0$；</li>
+        <li>$z=1$（$\mathbf{n}=\mathbf{k}$）：$\iint_{[0,1]^2} 1^2\,dx\,dy = 1$；$z=0$（$\mathbf{n}=-\mathbf{k}$）：$0$。</li>
+      </ul>
+    六面相加得總外向通量為 $1 + 1 + 1 = 3$。</li>
+    <li><strong>證明</strong>：由例題 23(1) 之二維第一 Green 恆等式得
+    $$\iint_D (u\,\Delta v + \nabla u\cdot\nabla v)\,dA = \oint_{\partial D} u\frac{\partial v}{\partial n}\,ds.$$
+    將 $u$ 與 $v$ 角色互換再寫一次：
+    $$\iint_D (v\,\Delta u + \nabla v\cdot\nabla u)\,dA = \oint_{\partial D} v\frac{\partial u}{\partial n}\,ds.$$
+    因為內積對稱（$\nabla u\cdot\nabla v = \nabla v\cdot\nabla u$），兩式相減，梯度內積項完全抵消，即證得二維第二 Green 恆等式：
+    $$\iint_D (u\,\Delta v - v\,\Delta u)\,dA = \oint_{\partial D}\left(u\frac{\partial v}{\partial n} - v\frac{\partial u}{\partial n}\right)ds. \quad \blacksquare$$</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 十 ===================== -->
+<h2>十、重點整理</h2>
+
+<table>
+  <tr><th>單元主軸</th><th>核心定理／公式</th><th>關鍵條件與提醒</th></tr>
+  <tr><td>一、二維旋度與散度</td><td>旋度 $Q_x - P_y$（單位面積環量）；散度 $P_x + Q_y$（單位面積通量）</td><td>需 $C^1$ 向量場；旋度測旋轉、散度測源／匯</td></tr>
+  <tr><td>二、Green 定理（環量與面積）</td><td>$\oint_{\partial D}(P\,dx+Q\,dy)=\iint_D (Q_x-P_y)\,dA$；$A=\frac{1}{2}\oint(x\,dy-y\,dx)$</td><td>Type I/II 簡單區已完整證明；多連通採外逆內順；含奇異點須挖洞</td></tr>
+  <tr><td>三、通量形式與位勢補證</td><td>$\oint_{\partial D}\mathbf{F}\cdot\mathbf{n}\,ds=\iint_D(\nabla\cdot\mathbf{F})\,dA$；單連通 $Q_x=P_y\implies\mathbf{F}=\nabla f$</td><td>兌現第 15 課承諾；點源場例題 11 警示含原點不可盲套二維散度</td></tr>
+  <tr><td>四、參數曲面與第一類積分</td><td>$dS=\|\mathbf{r}_u\times\mathbf{r}_v\|\,du\,dv$；顯函數 $dS=\sqrt{1+g_x^2+g_y^2}\,dA$；$\iint_S f\,dS$</td><td>與曲面定向無關；熟記球面 $a^2\sin\varphi$、圓柱 $a$、圓錐 $\sqrt{2}u$ 微元</td></tr>
+  <tr><td>五、曲面定向與通量積分</td><td>$\iint_S \mathbf{F}\cdot d\mathbf{S} = \iint_D \mathbf{F}\cdot(\mathbf{r}_u\times\mathbf{r}_v)\,du\,dv$；顯函數向上 $(-g_x,-g_y,1)$</td><td>Möbius 帶不可定向；算通量前必做單點法向檢驗確認朝外／朝上</td></tr>
+</table>
+
+<div class="box ext">
+  <span class="label">🚀 壓軸終章預告：Stokes 定理、Gauss 散度定理與向量微積分大統一</span>
+  <p>你已經在二維平面見證了 Green 定理的兩種化身：<strong>環量形式（旋度）</strong>與<strong>通量形式（散度）</strong>，也在三維空間學會了如何計算曲面上的通量積分（甚至在例題 20 與 21 偷偷看見了 $4\pi$ 與 $6\pi$ 的神秘規律！）。在最後一課<a href="lesson_17_Stokes定理、Gauss散度定理與向量微積分大統一.html">本冊第 17 課〈Stokes定理、Gauss散度定理與向量微積分大統一〉</a>中，我們將把 Green 定理的兩條命脈雙雙拉升到三維空間——環量形式升華為 <strong>Stokes 定理</strong>（把空間閉曲線環量等於彎曲曲面上的三維旋度通量），通量形式升華為 <strong>Gauss 散度定理</strong>（把封閉曲面外向通量等於立體內部的三維散度三重積分），最終將整套微積分收束成「邊界積分 $=$ 內部導數積分」的大統一交響樂！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_15_向量場、線積分與保守場基本定理.html">&larr; 第 15 課 向量場、線積分與保守場基本定理</a>
+  <a href="index.html">大學微積分目錄</a>
+  <a href="lesson_17_Stokes定理、Gauss散度定理與向量微積分大統一.html">第 17 課 Stokes定理、Gauss散度定理與向量微積分大統一 &rarr;</a>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大學微積分｜第 17 課 Stokes定理、Gauss散度定理與向量微積分大統一</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">大學微積分</a> › 第 17 課</nav>
+
+<header class="lesson">
+  <div class="tag">大學微積分・第 17 課・全冊最終課</div>
+  <h1>Stokes定理、Gauss散度定理與向量微積分大統一</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>掌握三維向量場的<strong>旋度 $\nabla\times\mathbf{F}$</strong>（渦度／環量密度）與<strong>散度 $\nabla\cdot\mathbf{F}$</strong>（源與匯／通量密度）之定義與物理幾何意義，並以<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課</a> Clairaut 定理完整證明兩大恆等式 $\nabla\times(\nabla f)=\mathbf{0}$ 與 $\nabla\cdot(\nabla\times\mathbf{F})=0$，理解去軸／去心空間的拓撲限制。</li>
+    <li>完整證明可投影圖形曲面 $z=g(x,y)$ 上的 <strong>Stokes 定理</strong> $\iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S}=\oint_{\partial S}\mathbf{F}\cdot d\mathbf{r}$，熟練右手定則邊界正定向、空間閉曲線線積分轉換、<strong>共邊界曲面替換技巧</strong>與無邊界閉曲面旋度通量為零之推論。</li>
+    <li>完整證明三方向簡單立體上的 <strong>Gauss 散度定理</strong> $\iiint_E(\nabla\cdot\mathbf{F})\,dV=\iint_{\partial E}\mathbf{F}\cdot d\mathbf{S}$（$P,Q,R$ 三分量逐一展開無跳步），精通<strong>開放曲面補蓋技巧</strong>、<strong>平方反比場奇異點挖球法</strong>（通量恆為 $4\pi$），以及三維第一、第二 Green 恆等式與體積曲面積分公式。</li>
+    <li>將全冊微積分基本定理從一維（第 4 課 FTC II）、空間曲線（第 15 課）、二維平面（第 16 課 Green 定理）一路推升至三維曲面與立體（本課 Stokes 與 Gauss 定理），完整掌握「<strong>區域內導數積分 $=$ 邊界上原值積分</strong>」的大統一架構。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識與銜接地圖</span>
+  <p>作為大學微積分全冊 17 課的壓軸終章，本課將前面十六課的單變數積分、多變數偏微分、三重積分與曲面積分徹底匯流成一套壯麗的理論：</p>
+  <ul>
+    <li><strong>微積分基本定理 FTC II</strong>（<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課〈黎曼積分嚴格理論與系統積分技巧〉</a>）：證明 Gauss 散度定理三分量逐維積分的最終引擎，也是大統一階梯的第一級。</li>
+    <li><strong>空間向量外積與三階行列式</strong>（<a href="lesson_9_空間解析幾何、二次曲面與向量值函數.html">本冊第 9 課〈空間解析幾何、二次曲面與向量值函數〉</a>）：以形式行列式記憶與計算三維旋度 $\nabla\times\mathbf{F}$。</li>
+    <li><strong>Clairaut 混合偏導數對稱定理與連鎖律</strong>（<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課〈多變數函數的拓撲基礎、極限、連續與偏導數〉</a>、<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課〈多變數連鎖律、梯度、方向導數與隱函數、反函數定理〉</a>）：前者用來嚴格證明 $\nabla\times(\nabla f)=\mathbf{0}$ 與 $\nabla\cdot(\nabla\times\mathbf{F})=0$，後者是證明圖形曲面 Stokes 定理的關鍵。</li>
+    <li><strong>三重積分與柱球坐標</strong>（<a href="lesson_14_三重積分、柱球坐標與一般變數變換（Jacobian）.html">本冊第 14 課〈三重積分、柱球坐標與一般變數變換（Jacobian）〉</a>）：套用 Gauss 散度定理後，計算右側或左側立體三重積分的必備工具。</li>
+    <li><strong>線積分基本定理、Green 定理與兩類曲面積分</strong>（<a href="lesson_15_向量場、線積分與保守場基本定理.html">本冊第 15 課〈向量場、線積分與保守場基本定理〉</a>、<a href="lesson_16_Green定理、參數曲面與曲面積分.html">本冊第 16 課〈Green定理、參數曲面與曲面積分〉</a>）：本課直接將第 16 課的 Green 定理環量形式與通量形式雙雙升維至三維空間！</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 全課故事線：兩條命脈雙雙升維，十七課微積分終成一首大統一交響樂</span>
+  <p>在<a href="lesson_16_Green定理、參數曲面與曲面積分.html">第 16 課</a>中，我們見識了平面上 Green 定理的兩種面貌：環量形式把「邊界環量」化為「二維旋度面積分」，通量形式把「邊界外向通量」化為「二維散度面積分」。現在，我們把整個舞台搬進真實的三維空間 $\mathbb{R}^3$：</p>
+  <ol>
+    <li><strong>三維微分算子雙雄（第一節）</strong>：以 Del 算子 $\nabla$ 定義三維<strong>旋度 $\nabla\times\mathbf{F}$</strong>與三維<strong>散度 $\nabla\cdot\mathbf{F}$</strong>，並證明兩條深刻結構律「梯度的旋度為零」「旋度的散度為零」。</li>
+    <li><strong>把平面彎折進三維——Stokes 定理（第二節）</strong>：Green 定理的環量形式升維為 <strong>Stokes 定理</strong>，讓空間中任何一條扭曲封閉曲線的環量，都等於以它為邊界的<strong>任意</strong>定向曲面上的旋度通量！這催生出驚人的「共邊界曲面替換」神技。</li>
+    <li><strong>把平面吹脹成立體——Gauss 散度定理（第三節）</strong>：Green 定理的通量形式升維為 <strong>Gauss 散度定理</strong>，讓封閉曲面的總外向通量等於立體內部的散度三重積分！搭配「補蓋法」與「奇異點挖球法」，就連令人生畏的平方反比場 $\mathbf{r}/\|\mathbf{r}\|^3$ 通量恆為 $4\pi$ 也能一擊破關。</li>
+    <li><strong>萬法歸宗（第四節）</strong>：把第 4 課、第 15 課、第 16 課與本課排成一列，你會發現整套微積分的核心秘密其實只有一句話：<strong>區域上導數的積分，精確等於邊界上原值的積分</strong>！</li>
+  </ol>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、三維旋度、三維散度與兩大微分恆等式</h2>
+
+<h3>1.1 Del 算子、三維旋度與三維散度</h3>
+<p>在<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課</a>中，我們引入梯度算子 $\nabla = \left(\dfrac{\partial}{\partial x},\,\dfrac{\partial}{\partial y},\,\dfrac{\partial}{\partial z}\right) = \mathbf{i}\dfrac{\partial}{\partial x} + \mathbf{j}\dfrac{\partial}{\partial y} + \mathbf{k}\dfrac{\partial}{\partial z}$（稱為 <strong>Del</strong> 或 <strong>Nabla</strong> 向量微分算子）。將它作用在純量函數 $f$ 上得到梯度向量場 $\nabla f$；現在將它以「外積」與「內積」的形式分別作用在三維 $C^1$ 向量場 $\mathbf{F} = (P, Q, R)$ 上，便自然誕生三維微積分最核心的兩個向量微分量：</p>
+
+<div class="box def">
+  <span class="label">📘 定義 1（三維旋度 Curl 與三維散度 Divergence）</span>
+  <p>設 $\mathbf{F}(x,y,z) = P(x,y,z)\,\mathbf{i} + Q(x,y,z)\,\mathbf{j} + R(x,y,z)\,\mathbf{k}$ 為三維開區域 $U\subset\mathbb{R}^3$ 上的 $C^1$ 向量場：</p>
+  <ol>
+    <li><strong>三維旋度（Curl）</strong>是一個<strong>向量場</strong>，以形式三階行列式定義為：
+    $$\operatorname{curl}\mathbf{F} = \nabla\times\mathbf{F} := \det\begin{pmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\[6pt] \dfrac{\partial}{\partial x} & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z} \\[8pt] P & Q & R \end{pmatrix} = \left(\frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z}\right)\mathbf{i} + \left(\frac{\partial P}{\partial z} - \frac{\partial R}{\partial x}\right)\mathbf{j} + \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)\mathbf{k}.$$
+    若 $\nabla\times\mathbf{F} = \mathbf{0}$，稱 $\mathbf{F}$ 為<strong>無旋場（irrotational field）</strong>。注意當 $\mathbf{F}=(P(x,y),Q(x,y),0)$ 時，$\nabla\times\mathbf{F} = (0,0,Q_x-P_y)$，其 $\mathbf{k}$ 分量精確退化回第 16 課的二維純量旋度！</li>
+    <li><strong>三維散度（Divergence）</strong>是一個<strong>純量場</strong>，定義為：
+    $$\operatorname{div}\mathbf{F} = \nabla\cdot\mathbf{F} := \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z} = P_x + Q_y + R_z.$$
+    若 $\nabla\cdot\mathbf{F} = 0$，稱 $\mathbf{F}$ 為<strong>無源場</strong>或<strong>不可壓縮場（solenoidal / incompressible field）</strong>。</li>
+  </ol>
+</div>
+
+<p>在物理與流體力學中，旋度與散度各自捕捉流場在單一點附近的兩種截然不同的局部行為（我們將於第二節例題 8 與第五節例題 24 嚴格證明其極限定義）：</p>
+<ul>
+  <li><strong>旋度 $\nabla\times\mathbf{F}$（渦度向量／環量密度）</strong>：想像在流體中某點 $P_0$ 固定一個微小的球形葉輪，其轉動軸方向恰指向 $\nabla\times\mathbf{F}(P_0)$（符合右手定則：四指順著葉輪旋轉方向時，拇指指向旋度向量），而旋度大小 $\|\nabla\times\mathbf{F}(P_0)\|$ 恰為該點周圍最大單位面積環量（等於局部剛體角速度的兩倍）。</li>
+  <li><strong>散度 $\nabla\cdot\mathbf{F}$（源／匯強度／通量密度）</strong>：衡量流體在點 $P_0$ 處的單位體積淨外向通量。$\nabla\cdot\mathbf{F}(P_0)\gt 0$ 表示該點為向外膨脹流出的<strong>源（source）</strong>；$\nabla\cdot\mathbf{F}(P_0)\lt 0$ 表示向內壓縮匯入的<strong>匯（sink）</strong>；$\nabla\cdot\mathbf{F}(P_0)=0$ 表示流入等於流出（不可壓縮）。</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 580 275" width="580" height="275" style="max-width:580px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三維旋度渦度與三維散度源匯直觀對照圖">
+  <defs>
+    <marker id="arr17-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+    </marker>
+    <marker id="arr17-1b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr17-1r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr17-1p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <text x="142" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">三維旋度 ∇ × F（微觀旋轉軸與渦度）</text>
+  <line x1="142.0" y1="186.0" x2="72.1" y2="223.1" stroke="#5f6b7a" stroke-width="1.3" marker-end="url(#arr17-1)"/>
+  <line x1="142.0" y1="186.0" x2="247.2" y2="206.6" stroke="#5f6b7a" stroke-width="1.3" marker-end="url(#arr17-1)"/>
+  <line x1="142.0" y1="186.0" x2="142.0" y2="53.4" stroke="#5f6b7a" stroke-width="1.3" marker-end="url(#arr17-1)"/>
+  <text x="62.1" y="233.1" font-size="11.5" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="252.2" y="210.6" font-size="11.5" fill="#5f6b7a" font-style="italic">y</text>
+  <text x="130.0" y="57.4" font-size="11.5" fill="#5f6b7a" font-style="italic">z</text>
+  <path d="M 93.7,183.0 L 103.2,184.6 L 113.3,185.7 L 124.0,186.3 L 134.9,186.4 L 145.9,186.0 L 156.9,185.1 L 167.7,183.8 L 177.9,182.0 L 187.6,179.7 L 196.5,177.1 L 204.5,174.2 L 211.4,171.0 L 217.1,167.5 L 221.5,163.9 L 224.6,160.1 L 226.2,156.3 L 226.4,152.6 L 225.2,148.9 L 222.5,145.3 L 218.5,142.0 L 213.1,138.9 L 206.6,136.2 L 198.9,133.8 L 190.3,131.8 L 180.8,130.2 L 170.7,129.1 L 160.0,128.5 L 149.1,128.4 L 138.1,128.8 L 127.1,129.7 L 116.3,131.0 L 106.1,132.8 L 96.4,135.1 L 87.5,137.7 L 79.5,140.6 L 72.6,143.8 L 66.9,147.3 L 62.5,150.9 L 59.4,154.7 L 57.8,158.5 L 57.6,162.2 L 58.8,165.9 L 61.5,169.5 L 65.5,172.8 L 70.9,175.9 L 77.4,178.6 L 85.1,181.0 L 93.7,183.0" fill="none" stroke="#93c5fd" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <path d="M 113.7,172.4 L 120.4,173.5 L 127.7,174.2 L 135.3,174.4 L 143.0,174.2 L 150.8,173.7 L 158.3,172.7 L 165.4,171.3 L 171.9,169.6 L 177.7,167.6 L 182.7,165.4 L 186.6,162.9 L 189.4,160.3 L 191.1,157.7 L 191.5,155.0 L 190.8,152.4 L 188.8,149.9 L 185.7,147.6 L 181.5,145.6 L 176.3,143.8 L 170.3,142.4 L 163.6,141.3 L 156.3,140.6 L 148.7,140.4 L 141.0,140.6 L 133.2,141.1 L 125.7,142.1 L 118.6,143.5 L 112.1,145.2 L 106.3,147.2 L 101.3,149.4 L 97.4,151.9 L 94.6,154.5 L 92.9,157.1 L 92.5,159.8 L 93.2,162.4 L 95.2,164.9 L 98.3,167.2 L 102.5,169.2 L 107.7,171.0 L 113.7,172.4" fill="none" stroke="#bfdbfe" stroke-width="1.2"/>
+  <line x1="120.4" y1="186.1" x2="148.9" y2="185.8" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arr17-1b)"/><line x1="223.7" y1="161.4" x2="226.2" y2="151.6" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arr17-1b)"/><line x1="163.6" y1="128.7" x2="135.1" y2="129.0" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arr17-1b)"/><line x1="60.3" y1="153.4" x2="57.8" y2="163.2" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arr17-1b)"/>
+  <line x1="142.0" y1="157.4" x2="142.0" y2="74.2" stroke="#7c3aed" stroke-width="3" marker-end="url(#arr17-1p)"/>
+  <circle cx="142.0" cy="157.4" r="3.5" fill="#7c3aed"/>
+  <text x="152.0" y="84.2" font-size="12" font-weight="700" fill="#7c3aed">∇ × F（右手拇指）</text>
+  <text x="142" y="262" text-anchor="middle" font-size="11.5" fill="#475569">四指順流場旋轉，拇指即為旋度向量方向</text>
+
+  <line x1="290" y1="22" x2="290" y2="264" stroke="#e4e1d8" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="434" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">三維散度 ∇ · F（微觀源／匯與通量密度）</text>
+  <circle cx="434.0" cy="142.0" r="28.0" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <ellipse cx="434.0" cy="142.0" rx="28.0" ry="9" fill="none" stroke="#f87171" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <line x1="466.0" y1="142.0" x2="506.0" y2="142.0" stroke="#dc2626" stroke-width="2" marker-end="url(#arr17-1r)"/><line x1="456.6" y1="164.6" x2="484.9" y2="192.9" stroke="#dc2626" stroke-width="2" marker-end="url(#arr17-1r)"/><line x1="434.0" y1="174.0" x2="434.0" y2="214.0" stroke="#dc2626" stroke-width="2" marker-end="url(#arr17-1r)"/><line x1="411.4" y1="164.6" x2="383.1" y2="192.9" stroke="#dc2626" stroke-width="2" marker-end="url(#arr17-1r)"/><line x1="402.0" y1="142.0" x2="362.0" y2="142.0" stroke="#dc2626" stroke-width="2" marker-end="url(#arr17-1r)"/><line x1="411.4" y1="119.4" x2="383.1" y2="91.1" stroke="#dc2626" stroke-width="2" marker-end="url(#arr17-1r)"/><line x1="434.0" y1="110.0" x2="434.0" y2="70.0" stroke="#dc2626" stroke-width="2" marker-end="url(#arr17-1r)"/><line x1="456.6" y1="119.4" x2="484.9" y2="91.1" stroke="#dc2626" stroke-width="2" marker-end="url(#arr17-1r)"/>
+  <text x="434.0" y="146.0" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">∇·F &gt; 0</text>
+  <text x="434" y="242" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">正散度（源）：淨通量向外膨脹</text>
+  <text x="434" y="262" text-anchor="middle" font-size="11" fill="#475569">若箭頭全朝內為負散度（匯）；淨通量為零稱無源</text>
+</svg>
+  <figcaption>圖 1：左圖為三維旋度 $\nabla\times\mathbf{F}$ 的微觀渦度直觀（四指順流場旋轉，右手拇指指向旋度向量）；右圖為三維正散度 $\nabla\cdot\mathbf{F}\gt 0$ 的源場直觀（流體由微小球體向外膨脹，單位體積淨外向通量為正）。</figcaption>
+</figure>
+
+<h3>1.2 兩大向量微分恆等式與三維拓撲限制</h3>
+<p>將梯度（$\nabla$）、旋度（$\nabla\times$）、散度（$\nabla\cdot$）依序串接，會產生向量微積分中最具結構美感的兩條零恆等式：「梯度的旋度恆為零向量」「旋度的散度恆為零純量」。</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 1（兩大向量微分恆等式：無旋梯度與無源旋度）</span>
+  <p>設開區域 $U\subset\mathbb{R}^3$ 上純量函數 $f$ 與向量場 $\mathbf{F}=(P,Q,R)$ 皆具有連續的二階偏導數（即 $f\in C^2(U)$、$\mathbf{F}\in C^2(U)$），則對一切 $(x,y,z)\in U$ 恆有：</p>
+  <ol>
+    <li><strong>梯度的旋度恆為零</strong>：$\nabla\times(\nabla f) = \mathbf{0}$。</li>
+    <li><strong>旋度的散度恆為零</strong>：$\nabla\cdot(\nabla\times\mathbf{F}) = 0$。</li>
+  </ol>
+  <details><summary>看完整證明</summary><div>
+    <p><strong>證明</strong>：兩式皆直接由<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課</a>定理 6（Clairaut 混合偏導數對稱定理：凡二階偏導數連續者，$h_{xy}=h_{yx}$、$h_{yz}=h_{zy}$、$h_{xz}=h_{zx}$）逐項展開即得：</p>
+    <p><strong>(1) 證明 $\nabla\times(\nabla f) = \mathbf{0}$：</strong></p>
+    <p>因 $\nabla f = (f_x,\,f_y,\,f_z)$，依定義 1 展開其旋度：</p>
+    $$\nabla\times(\nabla f) = \left(\frac{\partial f_z}{\partial y} - \frac{\partial f_y}{\partial z},\; \frac{\partial f_x}{\partial z} - \frac{\partial f_z}{\partial x},\; \frac{\partial f_y}{\partial x} - \frac{\partial f_x}{\partial y}\right) = (f_{zy} - f_{yz},\; f_{xz} - f_{zx},\; f_{yx} - f_{xy}).$$
+    <p>由 $f\in C^2(U)$ 與 Clairaut 定理，三個分量的混合偏導數兩兩相等，故 $\nabla\times(\nabla f) = (0,0,0) = \mathbf{0}$。</p>
+    <p><strong>(2) 證明 $\nabla\cdot(\nabla\times\mathbf{F}) = 0$：</strong></p>
+    <p>依定義 1 先寫出 $\nabla\times\mathbf{F} = (R_y - Q_z,\; P_z - R_x,\; Q_x - P_y)$，再取散度：</p>
+    $$\begin{aligned}
+    \nabla\cdot(\nabla\times\mathbf{F}) &= \frac{\partial}{\partial x}(R_y - Q_z) + \frac{\partial}{\partial y}(P_z - R_x) + \frac{\partial}{\partial z}(Q_x - P_y) \\
+    &= (R_{yx} - R_{xy}) + (P_{zy} - P_{yz}) + (Q_{xz} - Q_{zx}).
+    \end{aligned}$$
+    <p>因 $P,Q,R\in C^2(U)$，由 Clairaut 定理知 $R_{yx}=R_{xy}$、$P_{zy}=P_{yz}$、$Q_{xz}=Q_{zx}$，三對括號全數相消，故 $\nabla\cdot(\nabla\times\mathbf{F}) = 0$。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box warn">
+  <span class="label">🔍 深度思考：定理 1 的逆命題成立嗎？——三維空間的「去軸」與「去心」拓撲陷阱</span>
+  <p>定理 1 提供了兩個立即可用的必要條件：(a) 保守場必無旋（$\mathbf{F}=\nabla f \implies \nabla\times\mathbf{F}=\mathbf{0}$）；(b) 若 $\mathbf{G}$ 是某向量場的旋度（稱 $\mathbf{F}$ 為 $\mathbf{G}$ 的向量位勢，$\mathbf{G}=\nabla\times\mathbf{F}$），則 $\mathbf{G}$ 必無源（$\nabla\cdot\mathbf{G}=0$）。然而<strong>逆命題高度依賴定義域 $U$ 的拓撲形狀</strong>：</p>
+  <ul>
+    <li><strong>去軸空間 $\mathbb{R}^3\setminus\{z\text{ 軸}\}$（非單連通）</strong>：考慮旋渦場 $\mathbf{F}(x,y,z) = \left(\dfrac{-y}{x^2+y^2},\,\dfrac{x}{x^2+y^2},\,0\right)$。直接計算可知 $\nabla\times\mathbf{F}=\mathbf{0}$ 處處成立，但繞單位圓 $x^2+y^2=1,\,z=0$ 的環量為 $2\pi\ne 0$（見第 15 課），因此 $\mathbf{F}$ 在去軸空間上<strong>不是</strong>保守場！當 $U$ 為單連通開區域（如 $\mathbb{R}^3$ 或開球）時，$C^1$ 的無旋場才必定是保守場 $\mathbf{F}=\nabla f$（單連通是充分條件）。</li>
+    <li><strong>去心空間 $\mathbb{R}^3\setminus\{\mathbf{0}\}$（含內部空洞）</strong>：考慮三維平方反比場 $\mathbf{G}(\mathbf{r}) = \dfrac{\mathbf{r}}{\|\mathbf{r}\|^3}$。第三節例題 13 將證明在 $\mathbb{R}^3\setminus\{\mathbf{0}\}$ 上處處有 $\nabla\cdot\mathbf{G} = 0$，但穿出單位球面的總通量為 $4\pi \ne 0$！若存在 $C^1$ 向量位勢 $\mathbf{F}$ 滿足 $\mathbf{G}=\nabla\times\mathbf{F}$，由第二節 Stokes 定理推論知任意無邊界閉球面的旋度通量必為 $0$，產生矛盾——這證明 $\mathbf{G}$ 在 $\mathbb{R}^3\setminus\{\mathbf{0}\}$ 上<strong>無全域向量位勢</strong>！</li>
+  </ul>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 1（三維旋度與散度的直接計算與物理判讀）</span>
+  <p>計算下列三個三維向量場的旋度 $\nabla\times\mathbf{F}$ 與散度 $\nabla\cdot\mathbf{F}$，並判讀其局部物理性質：</p>
+  <ol>
+    <li>剛體繞 $z$ 軸旋轉場 $\mathbf{F}_1(x,y,z) = (-y,\,x,\,0)$；</li>
+    <li>三維均勻放射場 $\mathbf{F}_2(x,y,z) = (x,\,y,\,z)$；</li>
+    <li>非線性耦合場 $\mathbf{F}_3(x,y,z) = (xy,\,yz,\,zx)$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <ol>
+      <li>對 $\mathbf{F}_1=(-y,x,0)$：
+      $$\nabla\times\mathbf{F}_1 = \det\begin{pmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\\partial_x&\partial_y&\partial_z\\-y&x&0\end{pmatrix} = (0-0,\; 0-0,\; 1-(-1)) = (0,0,2) = 2\mathbf{k}, \qquad \nabla\cdot\mathbf{F}_1 = 0 + 0 + 0 = 0.$$
+      <strong>物理判讀</strong>：處處不可壓縮（無源無匯），且旋度恆為常向量 $2\mathbf{k}$（沿 $+z$ 軸方向，大小為角速度 $\omega=1$ 的兩倍）。</li>
+      <li>對 $\mathbf{F}_2=(x,y,z)$：
+      $$\nabla\times\mathbf{F}_2 = (0-0,\; 0-0,\; 0-0) = \mathbf{0}, \qquad \nabla\cdot\mathbf{F}_2 = 1 + 1 + 1 = 3.$$
+      <strong>物理判讀</strong>：處處無旋（確實為保守場 $\nabla\bigl(\frac{1}{2}(x^2+y^2+z^2)\bigr)$），且處處有常數正散度 $3$，為均勻向外膨脹的源場。</li>
+      <li>對 $\mathbf{F}_3=(xy,yz,zx)$：
+      $$\nabla\times\mathbf{F}_3 = (0 - y,\; 0 - z,\; 0 - x) = (-y,\,-z,\,-x), \qquad \nabla\cdot\mathbf{F}_3 = y + z + x = x + y + z.$$
+      <strong>物理判讀</strong>：旋度與散度皆隨空間位置而變；特別地，在平面 $x+y+z=0$ 上散度為 $0$，在 $x+y+z\gt 0$ 半空間為源、在 $x+y+z\lt 0$ 半空間為匯。</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 2（利用 $\nabla\cdot(\nabla\times\mathbf{F})=0$ 判別向量場是否為旋度場）</span>
+  <ol>
+    <li>是否存在定義於全空間 $\mathbb{R}^3$ 的 $C^2$ 向量場 $\mathbf{F}$，使得 $\nabla\times\mathbf{F} = (x^2,\,y^2,\,z^2)$？</li>
+    <li>驗證 $\mathbf{G}(x,y,z) = (2y,\,3z,\,4x)$ 滿足 $\nabla\cdot\mathbf{G}=0$，並具體構造一個向量位勢 $\mathbf{F}$ 使得 $\nabla\times\mathbf{F}=\mathbf{G}$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 記 $\mathbf{H}=(x^2,y^2,z^2)$，計算其散度：</p>
+    $$\nabla\cdot\mathbf{H} = 2x + 2y + 2z = 2(x + y + z) \not\equiv 0.$$
+    <p>若存在 $C^2$ 向量場 $\mathbf{F}$ 使得 $\nabla\times\mathbf{F}=\mathbf{H}$，則由定理 1(2) 必有 $\nabla\cdot\mathbf{H} = \nabla\cdot(\nabla\times\mathbf{F}) = 0$，矛盾！故<strong>不存在</strong>這樣的 $\mathbf{F}$。</p>
+    <p><strong>(2)</strong> 計算 $\mathbf{G}=(2y,3z,4x)$ 的散度：$\nabla\cdot\mathbf{G} = \frac{\partial(2y)}{\partial x} + \frac{\partial(3z)}{\partial y} + \frac{\partial(4x)}{\partial z} = 0 + 0 + 0 = 0$，滿足必要條件。</p>
+    <p>欲找 $\mathbf{F}=(P,Q,R)$ 滿足 $R_y - Q_z = 2y$、$P_z - R_x = 3z$、$Q_x - P_y = 4x$，觀察三式右端各自只含單一變數，最簡單的構造法是讓 $P$ 只依賴 $z$、$Q$ 只依賴 $x$、$R$ 只依賴 $y$：</p>
+    $$P(z) = \frac{3}{2}z^2 \implies P_z = 3z; \qquad Q(x) = 2x^2 \implies Q_x = 4x; \qquad R(y) = y^2 \implies R_y = 2y.$$
+    <p>驗算 $\mathbf{F}(x,y,z) = \left(\dfrac{3}{2}z^2,\; 2x^2,\; y^2\right)$ 之旋度：$\nabla\times\mathbf{F} = (2y - 0,\; 3z - 0,\; 4x - 0) = (2y, 3z, 4x) = \mathbf{G}$，構造成功！</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 3（旋度與散度的乘積法則推導）</span>
+  <p>設 $f(x,y,z)$ 為 $C^1$ 純量場，$\mathbf{F}=(P,Q,R)$ 為 $C^1$ 向量場。證明以下兩條極為常用的乘積恆等式：</p>
+  <ol>
+    <li>$\nabla\cdot(f\mathbf{F}) = (\nabla f)\cdot\mathbf{F} + f(\nabla\cdot\mathbf{F})$；</li>
+    <li>$\nabla\times(f\mathbf{F}) = (\nabla f)\times\mathbf{F} + f(\nabla\times\mathbf{F})$。</li>
+  </ol>
+  <details><summary>看完整證明</summary><div>
+    <p><strong>證明 (1)</strong>：對 $f\mathbf{F} = (fP,\,fQ,\,fR)$ 直接套用單變數微分的乘積律：</p>
+    $$\begin{aligned}
+    \nabla\cdot(f\mathbf{F}) &= \frac{\partial(fP)}{\partial x} + \frac{\partial(fQ)}{\partial y} + \frac{\partial(fR)}{\partial z} \\
+    &= (f_x P + f P_x) + (f_y Q + f Q_y) + (f_z R + f R_z) \\
+    &= (f_x P + f_y Q + f_z R) + f(P_x + Q_y + R_z) = (\nabla f)\cdot\mathbf{F} + f(\nabla\cdot\mathbf{F}).
+    \end{aligned}$$
+    <p><strong>證明 (2)</strong>：逐一展開 $\nabla\times(f\mathbf{F})$ 的三個分量：</p>
+    <ul>
+      <li>$\mathbf{i}$ 分量：$\dfrac{\partial(fR)}{\partial y} - \dfrac{\partial(fQ)}{\partial z} = (f_y R + f R_y) - (f_z Q + f Q_z) = (f_y R - f_z Q) + f(R_y - Q_z)$；</li>
+      <li>$\mathbf{j}$ 分量：$\dfrac{\partial(fP)}{\partial z} - \dfrac{\partial(fR)}{\partial x} = (f_z P + f P_z) - (f_x R + f R_x) = (f_z P - f_x R) + f(P_z - R_x)$；</li>
+      <li>$\mathbf{k}$ 分量：$\dfrac{\partial(fQ)}{\partial x} - \dfrac{\partial(fP)}{\partial y} = (f_x Q + f Q_x) - (f_y P + f P_y) = (f_x Q - f_y P) + f(Q_x - P_y)$。</li>
+    </ul>
+    <p>將三個分量的第一組括號合寫，恰為外積 $(\nabla f)\times\mathbf{F} = (f_y R-f_z Q,\,f_z P-f_x R,\,f_x Q-f_y P)$；第二組括號合寫恰為 $f(\nabla\times\mathbf{F})$，故證得 $\nabla\times(f\mathbf{F}) = (\nabla f)\times\mathbf{F} + f(\nabla\times\mathbf{F})$。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、Stokes 定理：空間曲面上的旋度通量與邊界環量</h2>
+
+<h3>2.1 右手定則定向、Stokes 定理與圖形曲面完整證明</h3>
+<p>在<a href="lesson_16_Green定理、參數曲面與曲面積分.html">第 16 課</a>中，Green 定理把「平面區域 $D$ 上的旋度 $\mathbf{k}$ 分量積分」連結到「逆時針邊界 $\partial D$ 上的封閉線積分」。現在想像把平貼在 $xy$ 平面上的薄膜 $D$ 輕輕拉起、彎折成三維空間中的一張曲面 $S$（例如一張降落傘或拋物面穹頂），其外緣變成一條三維空間封閉曲線 $C = \partial S$。此時 Green 定理完美推廣為 <strong>Stokes 定理</strong>！</p>
+
+<div class="box def">
+  <span class="label">📘 定義 2（曲面法向與邊界曲線的誘導正定向——右手定則）</span>
+  <p>設 $S$ 為三維空間中帶有單位法向量場 $\mathbf{n}$ 的定向曲面，其邊界為簡單封閉曲線 $C = \partial S$。稱 $C$ 具有與曲面法向 $\mathbf{n}$ 相容的<strong>誘導正定向（induced positive orientation）</strong>，是指當你沿著邊界 $C$ 的正方向行走且頭部朝向法向量 $\mathbf{n}$ 時，曲面 $S$ 恆位於你的<strong>左側</strong>；等價地，以<strong>右手定則</strong>檢驗：<strong>右手四指順著邊界 $C$ 的方向捲曲時，右手大拇指恰好指向法向量 $\mathbf{n}$ 的方向</strong>。（特別地，若 $\mathbf{n}$ 朝向 $+z$ 方向，則從正 $z$ 軸上方俯視時，$C$ 為逆時針方向。）</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 580 280" width="580" height="280" style="max-width:580px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stokes 定理右手定則與共邊界曲面替換示意圖">
+  <defs>
+    <marker id="arr17-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+    </marker>
+    <marker id="arr17-2r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr17-2g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <text x="138" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">原曲面 S₁（複雜拋物穹頂）</text>
+  <line x1="138.0" y1="212.0" x2="71.4" y2="247.4" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#arr17-2)"/>
+  <line x1="138.0" y1="212.0" x2="233.7" y2="230.7" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#arr17-2)"/>
+  <line x1="138.0" y1="212.0" x2="138.0" y2="50.3" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#arr17-2)"/>
+  <path d="M 53.5,215.5 L 58.8,200.9 L 64.1,187.2 L 69.3,174.5 L 74.6,162.6 L 79.9,151.8 L 85.2,141.8 L 90.5,132.8 L 95.7,124.6 L 101.0,117.5 L 106.3,111.2 L 111.6,105.9 L 116.9,101.5 L 122.2,98.0 L 127.4,95.5 L 132.7,93.9 L 138.0,93.2 L 143.3,93.4 L 148.6,94.6 L 153.8,96.7 L 159.1,99.8 L 164.4,103.7 L 169.7,108.6 L 175.0,114.4 L 180.3,121.2 L 185.5,128.8 L 190.8,137.4 L 196.1,146.9 L 201.4,157.4 L 206.7,168.8 L 211.9,181.1 L 217.2,194.3 L 222.5,208.5" fill="#bfdbfe" fill-opacity="0.52" stroke="#1d4ed8" stroke-width="1.8"/>
+  <path d="M 89.7,237.6 L 97.3,238.9 L 105.2,239.9 L 113.5,240.6 L 122.1,240.9 L 130.9,241.0 L 139.7,240.7 L 148.6,240.1 L 157.3,239.2 L 165.8,238.0 L 173.9,236.6 L 181.7,234.8 L 189.1,232.8 L 195.8,230.6 L 201.9,228.2 L 207.4,225.6 L 212.0,222.8 L 215.9,219.9 L 218.9,217.0 L 221.0,214.0 L 222.2,210.9 L 222.5,207.9 L 221.8,204.9 L 220.3,202.0 L 217.8,199.2 L 214.5,196.6 L 210.3,194.1 L 205.3,191.8 L 199.6,189.7 L 193.2,187.9 L 186.3,186.4 L 178.7,185.1 L 170.8,184.1 L 162.5,183.4 L 153.9,183.1 L 145.1,183.0 L 136.3,183.3 L 127.4,183.9 L 118.7,184.8 L 110.2,186.0 L 102.1,187.4 L 94.3,189.2 L 86.9,191.2 L 80.2,193.4 L 74.1,195.8 L 68.6,198.4 L 64.0,201.2 L 60.1,204.1 L 57.1,207.0 L 55.0,210.0 L 53.8,213.1 L 53.5,216.1 L 54.2,219.1 L 55.7,222.0 L 58.2,224.8 L 61.5,227.4 L 65.7,229.9 L 70.7,232.2 L 76.4,234.3 L 82.8,236.1 L 89.7,237.6" fill="#dbeafe" fill-opacity="0.25" stroke="#dc2626" stroke-width="2"/>
+  <line x1="123.6" y1="241.0" x2="163.0" y2="238.5" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr17-2r)"/>
+  <line x1="149.3" y1="134.8" x2="157.8" y2="106.7" stroke="#0f766e" stroke-width="2.4" marker-end="url(#arr17-2g)"/>
+  <circle cx="149.3" cy="134.8" r="3" fill="#0f766e"/>
+  <text x="162.8" y="108.7" font-size="11.5" font-weight="700" fill="#0f766e">n₁（朝上）</text>
+  <text x="171.0" y="248.5" font-size="11.5" font-weight="700" fill="#dc2626">C = ∂S₁</text>
+  <text x="138" y="268" text-anchor="middle" font-size="11" fill="#475569">右手拇指沿 n₁，四指指向邊界正定向 C</text>
+
+  <!-- Replacement arrow -->
+  <path d="M 262,142 L 318,142" fill="none" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#arr17-2)"/>
+  <text x="290" y="132" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed">共邊界替換</text>
+  <text x="290" y="158" text-anchor="middle" font-size="10.5" fill="#475569">旋度通量相等</text>
+
+  <text x="438" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">替換曲面 S₂（平坦圓盤 z = 0）</text>
+  <line x1="432.0" y1="212.0" x2="365.4" y2="247.4" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#arr17-2)"/>
+  <line x1="432.0" y1="212.0" x2="527.7" y2="230.7" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#arr17-2)"/>
+  <line x1="432.0" y1="212.0" x2="432.0" y2="50.3" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#arr17-2)"/>
+  <path d="M 383.7,237.6 L 391.3,238.9 L 399.2,239.9 L 407.5,240.6 L 416.1,240.9 L 424.9,241.0 L 433.7,240.7 L 442.6,240.1 L 451.3,239.2 L 459.8,238.0 L 467.9,236.6 L 475.7,234.8 L 483.1,232.8 L 489.8,230.6 L 495.9,228.2 L 501.4,225.6 L 506.0,222.8 L 509.9,219.9 L 512.9,217.0 L 515.0,214.0 L 516.2,210.9 L 516.5,207.9 L 515.8,204.9 L 514.3,202.0 L 511.8,199.2 L 508.5,196.6 L 504.3,194.1 L 499.3,191.8 L 493.6,189.7 L 487.2,187.9 L 480.3,186.4 L 472.7,185.1 L 464.8,184.1 L 456.5,183.4 L 447.9,183.1 L 439.1,183.0 L 430.3,183.3 L 421.4,183.9 L 412.7,184.8 L 404.2,186.0 L 396.1,187.4 L 388.3,189.2 L 380.9,191.2 L 374.2,193.4 L 368.1,195.8 L 362.6,198.4 L 358.0,201.2 L 354.1,204.1 L 351.1,207.0 L 349.0,210.0 L 347.8,213.1 L 347.5,216.1 L 348.2,219.1 L 349.7,222.0 L 352.2,224.8 L 355.5,227.4 L 359.7,229.9 L 364.7,232.2 L 370.4,234.3 L 376.8,236.1 L 383.7,237.6 Z" fill="#99f6e4" fill-opacity="0.62" stroke="#dc2626" stroke-width="2"/>
+  <line x1="417.6" y1="241.0" x2="457.0" y2="238.5" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr17-2r)"/>
+  <line x1="440.4" y1="219.7" x2="440.4" y2="150.4" stroke="#0f766e" stroke-width="2.4" marker-end="url(#arr17-2g)"/>
+  <circle cx="440.4" cy="219.7" r="3" fill="#0f766e"/>
+  <text x="446.4" y="154.4" font-size="11.5" font-weight="700" fill="#0f766e">n₂ = (0, 0, 1)</text>
+  <text x="465.0" y="248.5" font-size="11.5" font-weight="700" fill="#dc2626">C = ∂S₂</text>
+  <text x="438" y="268" text-anchor="middle" font-size="11" fill="#475569">∬<tspan dy="0.25em" font-size="75%">S₁</tspan><tspan dy="-0.1875em"> (∇×F)·dS = ∮</tspan><tspan dy="0.25em" font-size="75%">C</tspan><tspan dy="-0.1875em"> F·dr = ∬</tspan><tspan dy="0.25em" font-size="75%">S₂</tspan><tspan dy="-0.1875em"> (∇×F)·dS</tspan></text>
+</svg>
+  <figcaption>圖 2：左圖展示拋物面穹頂 $S_1$ 的朝上法向量 $\mathbf{n}_1$ 與依右手定則誘導出的邊界圓 $C=\partial S_1$（俯視逆時針）；右圖以同邊界的平坦圓盤 $S_2$（$z=0,\,\mathbf{n}_2=(0,0,1)$）替換 $S_1$，由 Stokes 定理保證兩曲面上的旋度通量完全相等。</figcaption>
+</figure>
+
+<div class="box thm">
+  <span class="label">📐 定理 2（Stokes 定理，Stokes' Theorem）</span>
+  <p>設 $S$ 為三維空間中的定向分段平滑曲面，其邊界 $C = \partial S$ 為簡單分段平滑封閉曲線，並依定義 2（右手定則）賦予與 $S$ 之法向 $\mathbf{n}$ 相容的正定向。若向量場 $\mathbf{F}=(P,Q,R)$ 在包含 $S$ 的開區域上具有連續一階偏導數（$C^1$，證明圖形曲面版本時假設 $g\in C^2$ 且 $\mathbf{F}\in C^1$），則</p>
+  $$\iint_S (\nabla\times\mathbf{F})\cdot d\mathbf{S} = \oint_{\partial S} \mathbf{F}\cdot d\mathbf{r}.$$
+  <ul>
+    <li><strong>版本 A（可投影圖形曲面 $z=g(x,y)$ 版，以下給出完整無跳步證明）</strong>：設 $S$ 為 $C^2$ 函數 $z=g(x,y)$ 在平面簡單區域 $D$ 上的圖形，取朝上法向，邊界 $C=\partial S$ 對應於 $\partial D$ 的逆時針提升。</li>
+    <li><strong>版本 B（一般分段平滑可定向曲面版，本課不證）</strong>：<em>將一般定向曲面剖分為有限塊可投影或參數化小片，相鄰小片共用邊界定向相反全數抵消；其嚴格拓撲三角剖分細節超出大一範圍，本課不證。</em></li>
+  </ul>
+  <details><summary>看版本 A 完整證明（透過第 16 課 Green 定理與第 11 課連鎖律，無跳步）</summary><div>
+    <p><strong>證明</strong>：設 $S$ 由 $z = g(x,y)$（$(x,y)\in D$，$g\in C^2$）給出，朝上法向之未單位化法向量為 $(-g_x,\,-g_y,\,1)$（見<a href="lesson_16_Green定理、參數曲面與曲面積分.html">第 16 課</a>定理 6）。</p>
+    <p><strong>第一步：展開右側邊界線積分 $\displaystyle\oint_{\partial S}\mathbf{F}\cdot d\mathbf{r}$ 並化回平面 $\partial D$。</strong></p>
+    <p>設平面邊界 $\partial D$ 的逆時針參數化為 $(x(t), y(t))$（$a\le t\le b$），則空間邊界 $C = \partial S$ 的正定向參數化為 $\mathbf{r}(t) = \bigl(x(t),\,y(t),\,g(x(t),y(t))\bigr)$。由<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">第 11 課</a>多變數連鎖律，得 $z'(t) = g_x x'(t) + g_y y'(t)$，即微分形式 $dz = g_x\,dx + g_y\,dy$。代入線積分並將含 $dx$ 與 $dy$ 的項分組：</p>
+    $$\begin{aligned}
+    \oint_{\partial S} \mathbf{F}\cdot d\mathbf{r} &= \oint_{\partial S} \bigl(P\,dx + Q\,dy + R\,dz\bigr) \\
+    &= \oint_{\partial D} \Bigl(P\bigl(x,y,g(x,y)\bigr)\,dx + Q\bigl(x,y,g(x,y)\bigr)\,dy + R\bigl(x,y,g(x,y)\bigr)\bigl(g_x\,dx + g_y\,dy\bigr)\Bigr) \\
+    &= \oint_{\partial D} \bigl(\widetilde{P}(x,y)\,dx + \widetilde{Q}(x,y)\,dy\bigr),
+    \end{aligned}$$
+    <p>其中定義兩個二元複合函數：</p>
+    $$\widetilde{P}(x,y) := P(x,y,g(x,y)) + R(x,y,g(x,y))\,g_x(x,y), \qquad \widetilde{Q}(x,y) := Q(x,y,g(x,y)) + R(x,y,g(x,y))\,g_y(x,y).$$
+
+    <p><strong>第二步：對平面線積分套用第 16 課 Green 定理並以連鎖律逐項偏微。</strong></p>
+    <p>由<a href="lesson_16_Green定理、參數曲面與曲面積分.html">第 16 課</a>定理 1（Green 定理）：</p>
+    $$\oint_{\partial D} \bigl(\widetilde{P}\,dx + \widetilde{Q}\,dy\bigr) = \iint_D \left(\frac{\partial\widetilde{Q}}{\partial x} - \frac{\partial\widetilde{P}}{\partial y}\right)dA.$$
+    <p>謹慎使用第 11 課多變數連鎖律與乘積律，分別對 $x$ 與 $y$ 展開兩個偏導數（注意 $P,Q,R$ 的第三個引數 $z=g(x,y)$ 同時依賴 $x$ 與 $y$！）：</p>
+    $$\frac{\partial\widetilde{Q}}{\partial x} = (Q_x + Q_z g_x) + (R_x + R_z g_x)g_y + R g_{yx},$$
+    $$\frac{\partial\widetilde{P}}{\partial y} = (P_y + P_z g_y) + (R_y + R_z g_y)g_x + R g_{xy}.$$
+    <p>將兩式相減！因為 $g\in C^2$，由 Clairaut 定理知 $g_{yx} = g_{xy}$，故 $R g_{yx} - R g_{xy} = 0$；同時 $R_z g_x g_y - R_z g_y g_x = 0$ 亦完全抵消！剩下四組整理如下：</p>
+    $$\begin{aligned}
+    \frac{\partial\widetilde{Q}}{\partial x} - \frac{\partial\widetilde{P}}{\partial y} &= (Q_x - P_y) + Q_z g_x - R_y g_x + R_x g_y - P_z g_y \\
+    &= (R_y - Q_z)(-g_x) + (P_z - R_x)(-g_y) + (Q_x - P_y)(1).
+    \end{aligned}$$
+
+    <p><strong>第三步：與左側曲面積分比對，精確吻合！</strong></p>
+    <p>另一方面，由第 16 課定理 6（顯函數曲面通量公式），左側旋度通量精確等於</p>
+    $$\begin{aligned}
+    \iint_S (\nabla\times\mathbf{F})\cdot d\mathbf{S} &= \iint_D (\nabla\times\mathbf{F})\bigl(x,y,g(x,y)\bigr)\cdot (-g_x,\,-g_y,\,1)\,dA \\
+    &= \iint_D \Bigl[(R_y - Q_z)(-g_x) + (P_z - R_x)(-g_y) + (Q_x - P_y)(1)\Bigr]\,dA.
+    \end{aligned}$$
+    <p>兩側被積函數在 $D$ 上逐點完全相等，因此 $\displaystyle\iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S} = \oint_{\partial S}\mathbf{F}\cdot d\mathbf{r}$ 得證！$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box thm">
+  <span class="label">📐 推論 1（共邊界曲面替換定理與無邊界閉曲面旋度通量為零）</span>
+  <ol>
+    <li><strong>共邊界曲面替換（Surface Independence of Curl Flux）</strong>：若兩張定向平滑曲面 $S_1$ 與 $S_2$ 擁有<strong>完全相同的正定向邊界曲線</strong> $\partial S_1 = \partial S_2 = C$，且 $\mathbf{F}$ 在包含兩曲面的區域上為 $C^1$，則
+    $$\iint_{S_1} (\nabla\times\mathbf{F})\cdot d\mathbf{S} = \oint_C \mathbf{F}\cdot d\mathbf{r} = \iint_{S_2} (\nabla\times\mathbf{F})\cdot d\mathbf{S}.$$</li>
+    <li><strong>無邊界閉曲面的旋度通量恆為零</strong>：若 $S$ 為無邊界的封閉定向曲面（如完整球面、橢球面或環面），且 $\mathbf{F}\in C^1$ 在包含 $S$ 的區域上無奇異點，則 $\displaystyle\iint_S (\nabla\times\mathbf{F})\cdot d\mathbf{S} = 0$。<em>（直觀證明：沿一條封閉赤道曲線 $C$ 將 $S$ 切開為 $S_1$ 與 $S_2$ 兩片，兩片誘導出相反方向的 $C$，故 $\iint_S = \oint_C + \oint_{-C} = 0$。）</em></li>
+  </ol>
+</div>
+
+<h3>2.2 Stokes 定理的實戰演練</h3>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 4（直接雙向驗證 Stokes 定理：拋物面穹頂與邊界圓）</span>
+  <p>設向量場 $\mathbf{F}(x,y,z) = (-y,\,x,\,z^2)$，曲面 $S$ 為旋轉拋物面 $z = 4 - x^2 - y^2$ 位於 $z\ge 0$ 的部分，取朝上法向量。請分別直接計算：(1) 邊界線積分 $\displaystyle\oint_{\partial S}\mathbf{F}\cdot d\mathbf{r}$；(2) 曲面旋度通量 $\displaystyle\iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S}$，驗證兩者完全相等。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1) 直接計算邊界線積分：</strong></p>
+    <p>令 $z=0$ 得邊界曲線 $C = \partial S$ 為 $xy$ 平面上的圓 $x^2+y^2=4$。因 $S$ 法向朝上，依右手定則 $C$ 取逆時針方向，參數化為 $\mathbf{r}(t)=(2\cos t,\,2\sin t,\,0)$（$0\le t\le 2\pi$），$\mathbf{r}'(t)=(-2\sin t,\,2\cos t,\,0)$。在 $C$ 上 $\mathbf{F}(\mathbf{r}(t)) = (-2\sin t,\,2\cos t,\,0)$，故</p>
+    $$\oint_{\partial S}\mathbf{F}\cdot d\mathbf{r} = \int_0^{2\pi} \bigl(4\sin^2 t + 4\cos^2 t + 0\bigr)\,dt = \int_0^{2\pi} 4\,dt = 8\pi.$$
+    <p><strong>(2) 直接計算曲面旋度通量：</strong></p>
+    <p>先算旋度：$\nabla\times\mathbf{F} = (0-0,\; 0-0,\; 1-(-1)) = (0,0,2)$。曲面 $z = g(x,y) = 4-x^2-y^2$ 投影至圓盤 $D: x^2+y^2\le 4$，朝上法向量為 $(-g_x,-g_y,1) = (2x, 2y, 1)$。代入顯函數通量公式：</p>
+    $$\iint_S (\nabla\times\mathbf{F})\cdot d\mathbf{S} = \iint_D (0,0,2)\cdot(2x,2y,1)\,dA = \iint_D 2\,dA = 2\cdot(\pi\cdot 2^2) = 8\pi.$$
+    <p>兩側皆等於 $8\pi$，Stokes 定理完美驗證！</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 5（以 Stokes 定理簡化空間三角形封閉曲線線積分）</span>
+  <p>計算線積分 $\displaystyle\oint_C \bigl(y^2\,dx + z^2\,dy + x^2\,dz\bigr)$，其中 $C$ 為連接 $(1,0,0)\to(0,1,0)\to(0,0,1)\to(1,0,0)$ 的空間三角形封閉路徑（從正 $z$ 軸俯視為逆時針）。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>若直接分段算三條線段相當繁瑣，改以 Stokes 定理將 $C$ 視為平面 $x+y+z=1$ 位於第一卦限的三角形平面片 $S$ 之邊界！由右手定則，$S$ 取朝上法向量。</p>
+    <p><strong>第一步：計算 $\mathbf{F}=(y^2,z^2,x^2)$ 的旋度：</strong></p>
+    $$\nabla\times\mathbf{F} = (0 - 2z,\; 0 - 2x,\; 0 - 2y) = (-2z,\,-2x,\,-2y).$$
+    <p><strong>第二步：寫出平面 $S: z = 1 - x - y$ 的法向量並求通量：</strong></p>
+    <p>朝上法向量為 $(-g_x,-g_y,1) = (1,1,1)$，在 $xy$ 平面上的投影為三角形 $D = \{(x,y)\mid x\ge 0,\ y\ge 0,\ x+y\le 1\}$（面積為 $\frac{1}{2}$）。計算點積時出現驚喜：</p>
+    $$(\nabla\times\mathbf{F})\cdot(1,1,1) = -2z - 2x - 2y = -2(x + y + z).$$
+    <p>而在平面 $S$ 上處處滿足 $x+y+z = 1$！因此被積函數瞬間變成常數 $-2$：</p>
+    $$\oint_C \mathbf{F}\cdot d\mathbf{r} = \iint_S (\nabla\times\mathbf{F})\cdot d\mathbf{S} = \iint_D (-2)\,dA = (-2)\cdot\frac{1}{2} = -1.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 6（以 Stokes 定理簡化斜面截圓柱之空間橢圓線積分）</span>
+  <p>設 $C$ 為圓柱面 $x^2+y^2=4$ 與傾斜平面 $y+z=3$ 的交線（一條空間橢圓），從正 $z$ 軸上方俯視為逆時針方向。利用 Stokes 定理計算
+  $$\oint_C \bigl(-y^2\,dx + x\,dy + z^2\,dz\bigr).$$
+  </p>
+  <details><summary>看完整解答</summary><div>
+    <p>取 $S$ 為傾斜平面 $z = 3 - y$ 被圓柱 $x^2+y^2\le 4$ 截出的橢圓平板，因 $C$ 俯視逆時針，依右手定則 $S$ 取朝上法向量 $(-g_x,-g_y,1) = (0, 1, 1)$，其在 $xy$ 平面的投影即為圓盤 $D: x^2+y^2\le 4$。</p>
+    <p>計算向量場 $\mathbf{F} = (-y^2, x, z^2)$ 的旋度：</p>
+    $$\nabla\times\mathbf{F} = (0 - 0,\; 0 - 0,\; 1 - (-2y)) = (0,\; 0,\; 1 + 2y).$$
+    <p>代入 Stokes 定理並轉成極坐標（利用 $y$ 在對稱圓盤上奇函數積分為零的性質，一眼得出答案）：</p>
+    $$\begin{aligned}
+    \oint_C \mathbf{F}\cdot d\mathbf{r} &= \iint_D (0, 0, 1+2y)\cdot(0, 1, 1)\,dA = \iint_D (1 + 2y)\,dA \\
+    &= \int_0^{2\pi}\int_0^2 (1 + 2r\sin\theta)\,r\,dr\,d\theta = \pi\cdot 2^2 + 0 = 4\pi.
+    \end{aligned}$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 7（共邊界曲面替換技巧：把六次高階穹頂換成平坦圓盤！）</span>
+  <p>設向量場 $\mathbf{F}(x,y,z) = \bigl(-y e^z,\; x e^z,\; x^2 y^3 z\bigr)$，曲面 $S_1$ 為高次穹頂 $z = (1 - x^2 - y^2)^3$ 位於 $z\ge 0$ 的部分，取朝上法向量。計算旋度通量 $\displaystyle\iint_{S_1} (\nabla\times\mathbf{F})\cdot d\mathbf{S}$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>若直接對 $z=(1-x^2-y^2)^3$ 算偏導數與旋度通量，展開式將極其恐怖！我們啟動推論 1 的<strong>共邊界曲面替換技巧</strong>（如圖 2 所示）：</p>
+    <p><strong>第一步：找共同邊界並替換成最簡單的平面圓盤 $S_2$。</strong></p>
+    <p>令 $z=0$ 得 $S_1$ 的邊界為 $xy$ 平面上的單位圓 $C: x^2+y^2=1,\,z=0$（依朝上法向誘導為逆時針）。我們以位於 $z=0$ 平面上、取朝上單位法向 $\mathbf{n}_2 = (0,0,1)$ 的平坦單位圓盤 $S_2: x^2+y^2\le 1,\,z=0$ 替換 $S_1$，兩者擁有完全相同的正定向邊界 $C$！</p>
+    <p><strong>第二步：只須計算旋度的第三分量（$\mathbf{k}$ 分量）！</strong></p>
+    <p>因為在 $S_2$ 上法向量為 $(0,0,1)$，點積只挑出 $\nabla\times\mathbf{F}$ 的第三分量 $Q_x - P_y$：</p>
+    $$(\nabla\times\mathbf{F})\cdot(0,0,1) = \frac{\partial(x e^z)}{\partial x} - \frac{\partial(-y e^z)}{\partial y} = e^z - (-e^z) = 2e^z.$$
+    <p>在平坦圓盤 $S_2$ 上恆有 $z = 0$，故 $2e^0 = 2$！原先嚇人的 $x^2 y^3 z$ 與六次多項式全數人間蒸發：</p>
+    $$\iint_{S_1}(\nabla\times\mathbf{F})\cdot d\mathbf{S} = \iint_{S_2}(\nabla\times\mathbf{F})\cdot d\mathbf{S} = \iint_{x^2+y^2\le 1} 2\,dA = 2\pi.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 8（理論推導：由 Stokes 定理證明旋度的微觀環量密度意義）</span>
+  <p>設 $\mathbf{F}$ 為 $C^1$ 向量場，$P_0\in\mathbb{R}^3$ 為固定點，$\mathbf{n}$ 為任一固定單位向量。對任意 $\varepsilon\gt 0$，令 $S_\varepsilon$ 為以 $P_0$ 為圓心、半徑為 $\varepsilon$、且法向量為 $\mathbf{n}$ 的平面圓盤，其邊界圓 $C_\varepsilon = \partial S_\varepsilon$ 依右手定則定向。利用 Stokes 定理與二重積分中值定理證明：</p>
+  $$(\nabla\times\mathbf{F})(P_0)\cdot\mathbf{n} = \lim_{\varepsilon\to 0^+}\frac{1}{\pi\varepsilon^2}\oint_{C_\varepsilon}\mathbf{F}\cdot d\mathbf{r}.$$
+  <details><summary>看完整證明</summary><div>
+    <p><strong>證明</strong>：因為 $\mathbf{F}\in C^1$，連續純量函數 $h(P) := (\nabla\times\mathbf{F})(P)\cdot\mathbf{n}$ 在閉圓盤 $S_\varepsilon$ 上連續。先對 $S_\varepsilon$ 套用 Stokes 定理：</p>
+    $$\oint_{C_\varepsilon} \mathbf{F}\cdot d\mathbf{r} = \iint_{S_\varepsilon} (\nabla\times\mathbf{F})\cdot\mathbf{n}\,dS = \iint_{S_\varepsilon} h(P)\,dS.$$
+    <p>由於 $S_\varepsilon$ 為面積等於 $\pi\varepsilon^2$ 的閉有界且路徑連通平面圓盤，由<a href="lesson_13_二重積分、極坐標變換與含參變數積分.html">第 13 課</a>例題 23（二重積分中值定理），存在點 $Q_\varepsilon\in S_\varepsilon$ 使得</p>
+    $$\iint_{S_\varepsilon} h(P)\,dS = h(Q_\varepsilon)\cdot \operatorname{Area}(S_\varepsilon) = \pi\varepsilon^2\,h(Q_\varepsilon).$$
+    <p>兩邊同除以 $\pi\varepsilon^2$ 得 $\dfrac{1}{\pi\varepsilon^2}\displaystyle\oint_{C_\varepsilon}\mathbf{F}\cdot d\mathbf{r} = h(Q_\varepsilon)$。因為 $\|Q_\varepsilon - P_0\|\le\varepsilon$，當 $\varepsilon\to 0^+$ 時必有 $Q_\varepsilon\to P_0$；再由 $h$ 在 $P_0$ 處的連續性，立得</p>
+    $$\lim_{\varepsilon\to 0^+}\frac{1}{\pi\varepsilon^2}\oint_{C_\varepsilon}\mathbf{F}\cdot d\mathbf{r} = \lim_{\varepsilon\to 0^+} h(Q_\varepsilon) = h(P_0) = (\nabla\times\mathbf{F})(P_0)\cdot\mathbf{n}. \quad \blacksquare$$
+    <p><em>（物理詮釋：當 $\mathbf{n}$ 與 $(\nabla\times\mathbf{F})(P_0)$ 同向時，內積取最大值 $\|\nabla\times\mathbf{F}(P_0)\|$，這嚴格證明了旋度向量正是使局部環量最大的旋轉軸！）</em></p>
+  </div></details>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、Gauss 散度定理、補蓋技巧與奇異點挖球法</h2>
+
+<h3>3.1 Gauss 散度定理與三方向簡單立體完整證明</h3>
+<p>如果說 Stokes 定理是 Green 定理「環量形式」的三維升華，那麼 <strong>Gauss 散度定理（Gauss's Divergence Theorem）</strong>就是 Green 定理「通量形式」的三維終極版：把整個封閉曲面 $\partial E$ 的總外向通量，直接化為立體 $E$ 內部三維散度 $\nabla\cdot\mathbf{F}$ 的三重積分！</p>
+
+<figure>
+<svg viewBox="0 0 580 280" width="580" height="280" style="max-width:580px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gauss 散度定理三維簡單立體上下曲面與側面外法向量分解圖">
+  <defs>
+    <marker id="arr17-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+    </marker>
+    <marker id="arr17-3r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr17-3b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr17-3g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <text x="142" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">z-簡單立體 E 之三部分邊界 ∂E</text>
+  <line x1="138.0" y1="210.0" x2="74.0" y2="244.0" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#arr17-3)"/>
+  <line x1="138.0" y1="210.0" x2="230.0" y2="228.0" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#arr17-3)"/>
+  <line x1="138.0" y1="210.0" x2="138.0" y2="50.7" stroke="#5f6b7a" stroke-width="1.2" marker-end="url(#arr17-3)"/>
+  <!-- Base projection D_xy -->
+  <path d="M 115.3,240.4 L 122.5,241.6 L 130.2,242.5 L 138.3,242.9 L 146.7,243.0 L 155.1,242.7 L 163.5,242.0 L 171.7,241.0 L 179.5,239.6 L 186.9,237.9 L 193.7,236.0 L 199.7,233.7 L 205.0,231.2 L 209.4,228.6 L 212.7,225.8 L 215.1,223.0 L 216.3,220.1 L 216.5,217.2 L 215.5,214.4 L 213.5,211.7 L 210.4,209.1 L 206.3,206.8 L 201.3,204.7 L 195.5,202.9 L 188.9,201.3 L 181.7,200.2 L 174.0,199.3 L 165.9,198.9 L 157.5,198.8 L 149.1,199.1 L 140.7,199.8 L 132.5,200.8 L 124.7,202.2 L 117.3,203.9 L 110.5,205.8 L 104.5,208.1 L 99.2,210.5 L 94.8,213.2 L 91.5,216.0 L 89.1,218.8 L 87.9,221.7 L 87.7,224.6 L 88.7,227.4 L 90.7,230.1 L 93.8,232.7 L 97.9,235.0 L 102.9,237.1 L 108.7,238.9 L 115.3,240.4 Z" fill="#e2e8f0" fill-opacity="0.8" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <!-- Drop lines -->
+  <line x1="87.7" y1="187.0" x2="87.7" y2="224.6" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="216.5" y1="179.7" x2="216.5" y2="217.2" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+  <!-- Bottom surface S1 -->
+  <path d="M 115.3,188.5 L 122.5,190.1 L 130.2,192.1 L 138.3,194.3 L 146.7,196.8 L 155.1,199.3 L 163.5,201.5 L 171.7,203.5 L 179.5,204.9 L 186.9,205.5 L 193.7,205.4 L 199.7,204.3 L 205.0,202.2 L 209.4,199.1 L 212.7,195.2 L 215.1,190.6 L 216.3,185.3 L 216.5,179.7 L 215.5,173.9 L 213.5,168.2 L 210.4,162.9 L 206.3,158.2 L 201.3,154.3 L 195.5,151.3 L 188.9,149.4 L 181.7,148.6 L 174.0,148.9 L 165.9,150.3 L 157.5,152.6 L 149.1,155.6 L 140.7,159.3 L 132.5,163.2 L 124.7,167.4 L 117.3,171.4 L 110.5,175.2 L 104.5,178.6 L 99.2,181.5 L 94.8,183.7 L 91.5,185.4 L 89.1,186.4 L 87.9,186.9 L 87.7,187.0 L 88.7,186.9 L 90.7,186.7 L 93.8,186.4 L 97.9,186.4 L 102.9,186.7 L 108.7,187.4 L 115.3,188.5 Z" fill="#fed7aa" fill-opacity="0.65" stroke="#c2410c" stroke-width="1.5"/>
+  <!-- Lateral wall edges S3 -->
+  <line x1="87.7" y1="187.0" x2="87.7" y2="121.3" stroke="#0f766e" stroke-width="1.8"/>
+  <line x1="216.5" y1="179.7" x2="216.5" y2="114.0" stroke="#0f766e" stroke-width="1.8"/>
+  <!-- Top surface S2 -->
+  <path d="M 115.3,137.2 L 122.5,138.4 L 130.2,139.2 L 138.3,139.7 L 146.7,139.8 L 155.1,139.5 L 163.5,138.8 L 171.7,137.8 L 179.5,136.4 L 186.9,134.7 L 193.7,132.7 L 199.7,130.5 L 205.0,128.0 L 209.4,125.4 L 212.7,122.6 L 215.1,119.7 L 216.3,116.8 L 216.5,114.0 L 215.5,111.1 L 213.5,108.4 L 210.4,105.9 L 206.3,103.6 L 201.3,101.4 L 195.5,99.6 L 188.9,98.1 L 181.7,96.9 L 174.0,96.1 L 165.9,95.6 L 157.5,95.5 L 149.1,95.8 L 140.7,96.5 L 132.5,97.5 L 124.7,98.9 L 117.3,100.6 L 110.5,102.6 L 104.5,104.8 L 99.2,107.3 L 94.8,109.9 L 91.5,112.7 L 89.1,115.6 L 87.9,118.5 L 87.7,121.3 L 88.7,124.2 L 90.7,126.9 L 93.8,129.4 L 97.9,131.8 L 102.9,133.9 L 108.7,135.7 L 115.3,137.2 Z" fill="#bfdbfe" fill-opacity="0.72" stroke="#1d4ed8" stroke-width="1.8"/>
+  <!-- Outward normals -->
+  <line x1="152.1" y1="104.8" x2="152.1" y2="65.9" stroke="#1d4ed8" stroke-width="2.4" marker-end="url(#arr17-3b)"/>
+  <line x1="152.1" y1="180.4" x2="152.1" y2="213.9" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr17-3r)"/>
+  <line x1="193.7" y1="157.7" x2="218.3" y2="166.6" stroke="#0f766e" stroke-width="2.4" marker-end="url(#arr17-3g)"/>
+  <text x="160.1" y="71.9" font-size="11" font-weight="700" fill="#1d4ed8">n₂（頂面 S₂）</text>
+  <text x="160.1" y="217.9" font-size="11" font-weight="700" fill="#dc2626" paint-order="stroke" stroke="#fff" stroke-width="3">n₁（底面 S₁）</text>
+  <text x="216.3" y="158.6" font-size="11" font-weight="700" fill="#0f766e">n₃（側面 S₃）</text>
+  <text x="152.1" y="233.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">投影 D<tspan dy="0.25em" font-size="75%">xy</tspan></text>
+  <text x="142" y="268" text-anchor="middle" font-size="11" fill="#475569">∂E = S₂（上）∪ S₁（下）∪ S₃（鉛直側面）</text>
+
+  <line x1="294" y1="22" x2="294" y2="268" stroke="#e4e1d8" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="436" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">R 分量證明核心（垂直剖面）</text>
+  <path d="M 332.0,92.0 L 339.1,89.7 L 346.2,87.3 L 353.2,85.1 L 360.3,83.0 L 367.4,81.0 L 374.5,79.3 L 381.6,77.7 L 388.7,76.4 L 395.8,75.4 L 402.8,74.6 L 409.9,74.2 L 417.0,74.0 L 424.1,74.2 L 431.2,74.6 L 438.2,75.4 L 445.3,76.4 L 452.4,77.7 L 459.5,79.3 L 466.6,81.0 L 473.7,83.0 L 480.8,85.1 L 487.8,87.3 L 494.9,89.7 L 502.0,92.0 L 502.0,196.0 L 494.9,197.8 L 487.8,199.6 L 480.8,201.4 L 473.7,203.0 L 466.6,204.5 L 459.5,205.9 L 452.4,207.1 L 445.3,208.1 L 438.2,208.9 L 431.2,209.5 L 424.1,209.9 L 417.0,210.0 L 409.9,209.9 L 402.8,209.5 L 395.8,208.9 L 388.7,208.1 L 381.6,207.1 L 374.5,205.9 L 367.4,204.5 L 360.3,203.0 L 353.2,201.4 L 346.2,199.6 L 339.1,197.8 L 332.0,196.0 Z" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"/>
+  <path d="M 332.0,92.0 L 339.1,89.7 L 346.2,87.3 L 353.2,85.1 L 360.3,83.0 L 367.4,81.0 L 374.5,79.3 L 381.6,77.7 L 388.7,76.4 L 395.8,75.4 L 402.8,74.6 L 409.9,74.2 L 417.0,74.0 L 424.1,74.2 L 431.2,74.6 L 438.2,75.4 L 445.3,76.4 L 452.4,77.7 L 459.5,79.3 L 466.6,81.0 L 473.7,83.0 L 480.8,85.1 L 487.8,87.3 L 494.9,89.7 L 502.0,92.0" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
+  <path d="M 332.0,196.0 L 339.1,197.8 L 346.2,199.6 L 353.2,201.4 L 360.3,203.0 L 367.4,204.5 L 374.5,205.9 L 381.6,207.1 L 388.7,208.1 L 395.8,208.9 L 402.8,209.5 L 409.9,209.9 L 417.0,210.0 L 424.1,209.9 L 431.2,209.5 L 438.2,208.9 L 445.3,208.1 L 452.4,207.1 L 459.5,205.9 L 466.6,204.5 L 473.7,203.0 L 480.8,201.4 L 487.8,199.6 L 494.9,197.8 L 502.0,196.0" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+  <!-- Vertical integration column -->
+  <line x1="417" y1="210" x2="417" y2="74" stroke="#7c3aed" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="417" cy="74" r="3.4" fill="#1d4ed8"/>
+  <circle cx="417" cy="210" r="3.4" fill="#dc2626"/>
+  <!-- Normals on cross section -->
+  <line x1="417" y1="74" x2="417" y2="42" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arr17-3b)"/>
+  <line x1="417" y1="210" x2="417" y2="242" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr17-3r)"/>
+  <line x1="502" y1="142" x2="538" y2="142" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr17-3g)"/>
+  <line x1="332" y1="142" x2="302" y2="142" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr17-3g)"/>
+  <text x="424" y="54" font-size="11" font-weight="700" fill="#1d4ed8">z = u₂(x,y)（+R）</text>
+  <text x="424" y="238" font-size="11" font-weight="700" fill="#dc2626">z = u₁(x,y)（−R）</text>
+  <text x="506" y="132" font-size="10.5" font-weight="700" fill="#0f766e">n₃·k = 0</text>
+  <text x="417" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#6d28d9" paint-order="stroke" stroke="#eff6ff" stroke-width="4">∫ R<tspan dy="0.25em" font-size="75%">z</tspan><tspan dy="-0.1875em"> dz = R(u₂) − R(u₁)</tspan></text>
+  <text x="436" y="268" text-anchor="middle" font-size="11" fill="#475569">x, y 方向亦各自對稱分解，三式相加即得散度定理</text>
+</svg>
+  <figcaption>圖 3：左圖將 $z$-簡單立體 $E$ 的封閉邊界拆為上頂面 $S_2$（朝外法向 $\mathbf{n}_2$ 朝上）、下底面 $S_1$（朝外法向 $\mathbf{n}_1$ 朝下）與鉛直側面 $S_3$（水平法向 $\mathbf{n}_3$）；右圖展示垂直剖面上 $\mathbf{n}_3\cdot\mathbf{k}=0$ 使側面不貢獻 $R$ 分量通量，上下底面通量差恰由 FTC II 化為 $\int_{u_1}^{u_2} R_z\,dz$。</figcaption>
+</figure>
+
+<div class="box thm">
+  <span class="label">📐 定理 3（Gauss 散度定理，Gauss's Divergence Theorem）</span>
+  <p>設 $E\subset\mathbb{R}^3$ 為閉有界簡單空間立體，其封閉邊界曲面 $S = \partial E$ 為分段平滑可定向曲面，並賦予<strong>朝外（outward-pointing）</strong>單位法向量場 $\mathbf{n}$。若向量場 $\mathbf{F}=(P,Q,R)$ 在包含 $E$ 的開區域上具有連續一階偏導數（$C^1$），則</p>
+  $$\iiint_E (\nabla\cdot\mathbf{F})\,dV = \iint_{\partial E} \mathbf{F}\cdot d\mathbf{S}.$$
+  <ul>
+    <li><strong>版本 A（三方向簡單立體版，以下給出 $P,Q,R$ 三分量完整無跳步證明）</strong>：設 $E$ 同時為 $z$-簡單（Type 1）、$x$-簡單（Type 2）與 $y$-簡單（Type 3）立體（例如球體、橢球、長方體、四面體、直圓柱等）。</li>
+    <li><strong>版本 B（一般有限可分割與任意逐段平滑有界區域版，本課不證）</strong>：<em>可將一般立體切為有限塊三方向簡單立體，相鄰兩塊共用內界面之外法向相反、通量一正一負全數抵消；一般任意逐段平滑有界區域的嚴格逼近證明超出大一範圍，本課不證。</em></li>
+  </ul>
+  <details><summary>看版本 A 完整證明（P、Q、R 三分量逐一嚴格展開，無跳步）</summary><div>
+    <p><strong>證明</strong>：將左右兩側依坐標分量拆成三組等式：</p>
+    $$\iiint_E \frac{\partial P}{\partial x}\,dV = \iint_{\partial E} P\,\mathbf{i}\cdot d\mathbf{S}, \qquad \iiint_E \frac{\partial Q}{\partial y}\,dV = \iint_{\partial E} Q\,\mathbf{j}\cdot d\mathbf{S}, \qquad \iiint_E \frac{\partial R}{\partial z}\,dV = \iint_{\partial E} R\,\mathbf{k}\cdot d\mathbf{S}.$$
+    <p>只要逐一證明這三個等式，將三式相加即得 $\displaystyle\iiint_E (P_x+Q_y+R_z)\,dV = \iint_{\partial E} (P\mathbf{i}+Q\mathbf{j}+R\mathbf{k})\cdot d\mathbf{S}$。</p>
+
+    <p><strong>第一步：證明 $R$ 分量等式（利用 $z$-簡單描述與 $xy$ 投影 $D_{xy}$）。</strong></p>
+    <p>寫出 $E = \{(x,y,z)\mid (x,y)\in D_{xy},\ u_1(x,y)\le z\le u_2(x,y)\}$。對左側套用<a href="lesson_14_三重積分、柱球坐標與一般變數變換（Jacobian）.html">第 14 課</a>三重積分與<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">第 4 課</a>微積分基本定理（FTC II）：</p>
+    $$\iiint_E \frac{\partial R}{\partial z}\,dV = \iint_{D_{xy}} \left(\int_{u_1(x,y)}^{u_2(x,y)} \frac{\partial R}{\partial z}(x,y,z)\,dz\right)dA = \iint_{D_{xy}} \Bigl[R\bigl(x,y,u_2(x,y)\bigr) - R\bigl(x,y,u_1(x,y)\bigr)\Bigr]\,dA.$$
+    <p>接著把封閉邊界 $\partial E$ 拆成三塊（見圖 3）：上頂面 $S_2: z=u_2(x,y)$、下底面 $S_1: z=u_1(x,y)$ 與（可能退化為空的）鉛直側面 $S_3$。</p>
+    <ul>
+      <li>在鉛直側面 $S_3$ 上，外法向 $\mathbf{n}_3$ 處處水平，故 $\mathbf{k}\cdot\mathbf{n}_3 = 0 \implies \displaystyle\iint_{S_3} R\,\mathbf{k}\cdot d\mathbf{S} = 0$。</li>
+      <li>在上頂面 $S_2$ 上，朝外法向即朝上法向，由第 16 課定理 6 知 $d\mathbf{S} = (-u_{2x},-u_{2y},1)\,dA$，故 $(0,0,R)\cdot d\mathbf{S} = +R(x,y,u_2(x,y))\,dA$。</li>
+      <li>在下底面 $S_1$ 上，朝外法向為<strong>朝下</strong>法向，即 $d\mathbf{S} = (+u_{1x},+u_{1y},-1)\,dA$，故 $(0,0,R)\cdot d\mathbf{S} = -R(x,y,u_1(x,y))\,dA$。</li>
+    </ul>
+    <p>三片相加得 $\displaystyle\iint_{\partial E} R\,\mathbf{k}\cdot d\mathbf{S} = \iint_{D_{xy}}\bigl[R(x,y,u_2(x,y)) - R(x,y,u_1(x,y))\bigr]\,dA = \iiint_E \frac{\partial R}{\partial z}\,dV$。</p>
+
+    <p><strong>第二步：證明 $Q$ 分量等式（利用 $y$-簡單描述與 $xz$ 投影 $D_{xz}$）。</strong></p>
+    <p>寫出 $E = \{(x,y,z)\mid (x,z)\in D_{xz},\ v_1(x,z)\le y\le v_2(x,z)\}$。對左側沿 $y$ 套用 FTC II：</p>
+    $$\iiint_E \frac{\partial Q}{\partial y}\,dV = \iint_{D_{xz}} \Bigl[Q\bigl(x,v_2(x,z),z\bigr) - Q\bigl(x,v_1(x,z),z\bigr)\Bigr]\,dA.$$
+    <p>將 $\partial E$ 拆成右側前壁 $T_2: y=v_2(x,z)$（朝外法向指向 $+y$，由參數化 $\mathbf{r}(x,z)=(x,v_2(x,z),z)$ 得 $\mathbf{r}_z\times\mathbf{r}_x = (-v_{2x}, 1, -v_{2z})$，故 $(0,Q,0)\cdot d\mathbf{S} = +Q(x,v_2,z)\,dA$）、左側後壁 $T_1: y=v_1(x,z)$（朝外法向指向 $-y$，為 $(v_{1x}, -1, v_{1z})$，故貢獻 $-Q(x,v_1,z)\,dA$）以及平行於 $y$ 軸的柱側面 $T_3$（外法向滿足 $\mathbf{j}\cdot\mathbf{n}=0$，貢獻為 $0$）。三片相加即得 $\displaystyle\iint_{\partial E} Q\,\mathbf{j}\cdot d\mathbf{S} = \iiint_E \frac{\partial Q}{\partial y}\,dV$。</p>
+
+    <p><strong>第三步：證明 $P$ 分量等式（利用 $x$-簡單描述與 $yz$ 投影 $D_{yz}$）。</strong></p>
+    <p>寫出 $E = \{(x,y,z)\mid (y,z)\in D_{yz},\ w_1(y,z)\le x\le w_2(y,z)\}$。對左側沿 $x$ 套用 FTC II：</p>
+    $$\iiint_E \frac{\partial P}{\partial x}\,dV = \iint_{D_{yz}} \Bigl[P\bigl(w_2(y,z),y,z\bigr) - P\bigl(w_1(y,z),y,z\bigr)\Bigr]\,dA.$$
+    <p>將 $\partial E$ 拆成前面 $W_2: x=w_2(y,z)$（朝外法向指向 $+x$，由 $\mathbf{r}(y,z)=(w_2(y,z),y,z)$ 得 $\mathbf{r}_y\times\mathbf{r}_z = (1, -w_{2y}, -w_{2z})$，故 $(P,0,0)\cdot d\mathbf{S} = +P(w_2,y,z)\,dA$）、後面 $W_1: x=w_1(y,z)$（朝外法向指向 $-x$，為 $(-1, w_{1y}, w_{1z})$，故貢獻 $-P(w_1,y,z)\,dA$）以及平行於 $x$ 軸的柱側面 $W_3$（$\mathbf{i}\cdot\mathbf{n}=0$，貢獻為 $0$）。三片相加即得 $\displaystyle\iint_{\partial E} P\,\mathbf{i}\cdot d\mathbf{S} = \iiint_E \frac{\partial P}{\partial x}\,dV$。</p>
+    <p>將第一、二、三步所得三式左右相加，即完成 Gauss 散度定理之完整證明！$\blacksquare$</p>
+  </div></details>
+</div>
+
+<h3>3.2 散度定理直接計算、補蓋技巧與奇異點挖球法</h3>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 9（立方體六面通量合一：Gauss 散度定理直接應用）</span>
+  <p>求向量場 $\mathbf{F}(x,y,z) = (x^3,\,y^3,\,z^3)$ 穿出單位立方體 $E = [0,1]^3$ 整個封閉邊界 $\partial E$ 的總外向通量。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>若直接算通量，必須拆成立方體的 6 個正方形面逐一計算！因為 $\partial E$ 是封閉曲面且 $\mathbf{F}$ 在 $E$ 上處處光滑（$C^\infty$），直接套用 Gauss 散度定理：</p>
+    $$\nabla\cdot\mathbf{F} = 3x^2 + 3y^2 + 3z^2 = 3(x^2 + y^2 + z^2).$$
+    <p>因此總外向通量為</p>
+    $$\iint_{\partial E}\mathbf{F}\cdot d\mathbf{S} = \iiint_{[0,1]^3} 3(x^2+y^2+z^2)\,dV = 3\left(\int_0^1 x^2\,dx + \int_0^1 y^2\,dy + \int_0^1 z^2\,dz\right) = 3\left(\frac{1}{3}+\frac{1}{3}+\frac{1}{3}\right) = 3.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 10（散度定理聯手球坐標：高次混合場穿出球面）</span>
+  <p>計算向量場 $\mathbf{F}(x,y,z) = (x^3 + yz,\; y^3 - xz,\; z^3 + xy)$ 穿出半徑為 $R\gt 0$ 的球面 $S: x^2+y^2+z^2=R^2$ 的外向通量。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>計算三維散度時，所有交叉項 $yz, -xz, xy$ 對自身對應坐標的偏導數全為零！</p>
+    $$\nabla\cdot\mathbf{F} = 3x^2 + 3y^2 + 3z^2 = 3(x^2+y^2+z^2) = 3\rho^2.$$
+    <p>套用 Gauss 散度定理並轉成球坐標（$0\le\rho\le R,\ 0\le\phi\le\pi,\ 0\le\theta\le 2\pi$）：</p>
+    $$\begin{aligned}
+    \iint_S \mathbf{F}\cdot d\mathbf{S} &= \iiint_{B_R} 3\rho^2\,dV = 3\int_0^{2\pi}\int_0^\pi\int_0^R \rho^2\cdot\rho^2\sin\phi\,d\rho\,d\phi\,d\theta \\
+    &= 3\cdot(2\pi)\cdot(2)\cdot\left[\frac{\rho^5}{5}\right]_0^R = \frac{12\pi}{5}R^5.
+    \end{aligned}$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 11（實戰神技一：開放曲面「補蓋法」——蓋子通量為零）</span>
+  <p>設 $S$ 為<strong>開放</strong>拋物面穹頂 $z = 4 - x^2 - y^2$（$z\ge 0$，不含底部圓盤），取朝上法向量。求向量場 $\mathbf{F}(x,y,z) = (x^3,\,y^3,\,z)$ 穿過 $S$ 的通量。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>關鍵策略（補蓋法）</strong>：$S$ 是開放曲面，<strong>絕不能直接套用散度定理</strong>！我們在底部補上一片平坦圓盤蓋子 $S_{\text{cap}}: z=0,\ x^2+y^2\le 4$，並賦予<strong>朝下</strong>（對所圍立體 $E$ 朝外）的單位法向 $\mathbf{n}_{\text{cap}} = (0,0,-1)$，使 $S\cup S_{\text{cap}} = \partial E$ 構成完整封閉邊界。</p>
+    <p><strong>第一步：計算封閉立體 $E$ 的散度三重積分（柱坐標）：</strong></p>
+    $$\nabla\cdot\mathbf{F} = 3x^2 + 3y^2 + 1 = 3r^2 + 1.$$
+    $$\begin{aligned}
+    \iint_{S\cup S_{\text{cap}}} \mathbf{F}\cdot d\mathbf{S} &= \iiint_E (3r^2+1)\,dV = \int_0^{2\pi}\int_0^2\int_0^{4-r^2} (3r^2+1)r\,dz\,dr\,d\theta \\
+    &= 2\pi\int_0^2 (3r^3 + r)(4 - r^2)\,dr = 2\pi\int_0^2 \bigl(-3r^5 + 11r^3 + 4r\bigr)\,dr \\
+    &= 2\pi\left[-\frac{r^6}{2} + \frac{11r^4}{4} + 2r^2\right]_0^2 = 2\pi(-32 + 44 + 8) = 40\pi.
+    \end{aligned}$$
+    <p><strong>第二步：扣除底蓋 $S_{\text{cap}}$ 的外向通量：</strong></p>
+    <p>在底蓋 $z=0$ 上，$\mathbf{F}\cdot\mathbf{n}_{\text{cap}} = (x^3,y^3,0)\cdot(0,0,-1) = 0$，故 $\displaystyle\iint_{S_{\text{cap}}}\mathbf{F}\cdot d\mathbf{S} = 0$。移項即得開放穹頂通量：</p>
+    $$\iint_S \mathbf{F}\cdot d\mathbf{S} = 40\pi - 0 = 40\pi.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 12（開放曲面補蓋法進階：蓋子通量非零時的正負號精準控管）</span>
+  <p>設 $S$ 為上半球面 $z = \sqrt{4 - x^2 - y^2}$（不含底面），取朝外（朝上）法向量。求向量場 $\mathbf{F}(x,y,z) = (x+y^2,\; y-x^2,\; z+3)$ 穿過 $S$ 的通量。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>補上底蓋圓盤 $S_{\text{cap}}: z=0,\ x^2+y^2\le 4$，其對應於上半球體 $E$ 的<strong>朝外</strong>法向為<strong>朝下</strong> $\mathbf{n}_{\text{cap}} = (0,0,-1)$。</p>
+    <p><strong>第一步：計算封閉上半球體 $E$ 的總外向通量：</strong></p>
+    <p>散度為常數 $\nabla\cdot\mathbf{F} = 1 + 1 + 1 = 3$。半徑 $2$ 的上半球體積為 $V(E) = \dfrac{2}{3}\pi(2^3) = \dfrac{16\pi}{3}$，故</p>
+    $$\iint_{S\cup S_{\text{cap}}}\mathbf{F}\cdot d\mathbf{S} = \iiint_E 3\,dV = 3\cdot\frac{16\pi}{3} = 16\pi.$$
+    <p><strong>第二步：計算底蓋 $S_{\text{cap}}$ 的外向通量（注意負號！）：</strong></p>
+    <p>在 $z=0$ 上，$\mathbf{F}\cdot\mathbf{n}_{\text{cap}} = (x+y^2,\,y-x^2,\,3)\cdot(0,0,-1) = -3$，底蓋面積為 $4\pi$，故</p>
+    $$\iint_{S_{\text{cap}}}\mathbf{F}\cdot d\mathbf{S} = (-3)\cdot(4\pi) = -12\pi.$$
+    <p><strong>第三步：移項扣除底蓋通量：</strong></p>
+    $$\iint_S \mathbf{F}\cdot d\mathbf{S} = 16\pi - (-12\pi) = 28\pi.$$
+  </div></details>
+</div>
+
+<figure>
+<svg viewBox="0 0 580 275" width="580" height="275" style="max-width:580px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="平方反比場去心空間挖球變形通量為 4pi 示意圖">
+  <defs>
+    <marker id="arr17-4b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr17-4r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr17-4o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/>
+    </marker>
+  </defs>
+  <text x="290" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">奇異點挖球技巧：F = r / ‖r‖³ 穿出任意封閉曲面之通量恆為 4π</text>
+  <!-- Region E_eps between S and S_eps -->
+  <path d="M 258.0,148.0 L 259.5,153.2 L 260.3,158.6 L 260.2,164.0 L 259.2,169.4 L 257.2,174.6 L 254.3,179.5 L 250.6,184.0 L 246.1,188.0 L 240.9,191.5 L 235.1,194.4 L 229.0,196.7 L 222.6,198.3 L 216.1,199.3 L 209.7,199.9 L 203.5,200.0 L 197.5,199.7 L 191.9,199.3 L 186.6,198.7 L 181.6,198.2 L 177.0,197.7 L 172.5,197.5 L 168.2,197.5 L 163.8,197.8 L 159.4,198.3 L 154.7,199.1 L 149.8,200.0 L 144.4,201.1 L 138.7,202.0 L 132.5,202.9 L 126.0,203.4 L 119.1,203.6 L 112.1,203.2 L 104.9,202.3 L 97.9,200.6 L 91.0,198.3 L 84.6,195.3 L 78.7,191.6 L 73.6,187.3 L 69.3,182.4 L 66.0,177.1 L 63.6,171.5 L 62.3,165.6 L 61.9,159.7 L 62.5,153.8 L 64.0,148.0 L 66.3,142.4 L 69.2,137.1 L 72.6,132.1 L 76.5,127.5 L 80.6,123.1 L 85.0,119.1 L 89.4,115.4 L 93.9,112.0 L 98.4,108.7 L 103.0,105.7 L 107.5,102.8 L 112.0,100.0 L 116.6,97.4 L 121.2,94.9 L 126.0,92.6 L 130.9,90.4 L 136.0,88.5 L 141.2,86.9 L 146.5,85.6 L 152.0,84.6 L 157.6,84.1 L 163.2,83.9 L 168.8,84.2 L 174.3,84.9 L 179.7,86.0 L 184.9,87.5 L 189.9,89.2 L 194.6,91.3 L 199.2,93.6 L 203.5,96.0 L 207.6,98.6 L 211.6,101.3 L 215.5,104.0 L 219.4,106.8 L 223.2,109.6 L 227.0,112.5 L 230.9,115.6 L 234.8,118.7 L 238.7,122.1 L 242.6,125.7 L 246.3,129.6 L 249.8,133.7 L 253.0,138.2 L 255.8,143.0 Z" fill="#dbeafe" fill-opacity="0.55" stroke="#1e3a8a" stroke-width="2.2"/>
+  <path d="M 193.0,148.0 L 192.8,151.5 L 192.1,155.0 L 190.9,158.3 L 189.4,161.5 L 187.4,164.4 L 185.1,167.1 L 182.4,169.4 L 179.5,171.4 L 176.3,172.9 L 173.0,174.1 L 169.5,174.8 L 166.0,175.0 L 162.5,174.8 L 159.0,174.1 L 155.7,172.9 L 152.5,171.4 L 149.6,169.4 L 146.9,167.1 L 144.6,164.4 L 142.6,161.5 L 141.1,158.3 L 139.9,155.0 L 139.2,151.5 L 139.0,148.0 L 139.2,144.5 L 139.9,141.0 L 141.1,137.7 L 142.6,134.5 L 144.6,131.6 L 146.9,128.9 L 149.6,126.6 L 152.5,124.6 L 155.7,123.1 L 159.0,121.9 L 162.5,121.2 L 166.0,121.0 L 169.5,121.2 L 173.0,121.9 L 176.3,123.1 L 179.5,124.6 L 182.4,126.6 L 185.1,128.9 L 187.4,131.6 L 189.4,134.5 L 190.9,137.7 L 192.1,141.0 L 192.8,144.5 L 193.0,148.0 Z" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+  <ellipse cx="166.0" cy="148.0" rx="27.0" ry="8.5" fill="none" stroke="#f87171" stroke-width="1.1" stroke-dasharray="3 3"/>
+  <line x1="197.7" y1="162.8" x2="222.2" y2="174.2" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 2" marker-end="url(#arr17-4o)"/><line x1="169.1" y1="182.9" x2="171.4" y2="209.8" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 2" marker-end="url(#arr17-4o)"/><line x1="137.3" y1="168.1" x2="115.2" y2="183.6" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 2" marker-end="url(#arr17-4o)"/><line x1="134.3" y1="133.2" x2="109.8" y2="121.8" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 2" marker-end="url(#arr17-4o)"/><line x1="162.9" y1="113.1" x2="160.6" y2="86.2" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 2" marker-end="url(#arr17-4o)"/><line x1="194.7" y1="127.9" x2="216.8" y2="112.4" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 2" marker-end="url(#arr17-4o)"/>
+  <!-- Origin singular point -->
+  <circle cx="166.0" cy="148.0" r="3.8" fill="#dc2626"/>
+  <text x="166.0" y="162.0" text-anchor="middle" font-size="9.6" font-weight="700" fill="#991b1b" paint-order="stroke" stroke="#fff" stroke-width="2.5">原點 O（奇異點）</text>
+  <!-- Normals -->
+  <line x1="90.4" y1="198.1" x2="68.8" y2="212.1" stroke="#1d4ed8" stroke-width="2.3" marker-end="url(#arr17-4b)"/>
+  <text x="64.8" y="206.1" text-anchor="end" font-size="11" font-weight="700" fill="#1d4ed8">外法向 n</text>
+  <line x1="186.1" y1="129.9" x2="174.9" y2="140.0" stroke="#dc2626" stroke-width="2" marker-end="url(#arr17-4r)"/>
+  <line x1="185.0" y1="128.0" x2="254" y2="86" stroke="#dc2626" stroke-width="1" stroke-dasharray="2 2"/>
+  <text x="256" y="83" font-size="10.2" font-weight="700" fill="#dc2626">挖去小球 S<tspan dy="0.25em" font-size="75%">ε</tspan></text>
+  <text x="256" y="96" font-size="9.5" fill="#dc2626">（法向指原點）</text>
+  <text x="166" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">外封閉曲面 S</text>
+  <text x="166" y="236" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">無奇異點區域 E<tspan dy="0.25em" font-size="75%">ε</tspan></text>
+
+  <!-- Right summary box -->
+  <rect x="348" y="54" width="220" height="182" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="458" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">挖球變形三步驟</text>
+  <text x="360" y="101" font-size="10.8" fill="#1f2933">1. 在 E<tspan dy="0.25em" font-size="75%">ε</tspan><tspan dy="-0.1875em"> 內處處無奇異點，</tspan></text>
+  <text x="372" y="118" font-size="10.8" font-weight="700" fill="#0f766e">∇ · F = 0（驗證無源）</text>
+  <text x="360" y="144" font-size="10.8" fill="#1f2933">2. 對 E<tspan dy="0.25em" font-size="75%">ε</tspan><tspan dy="-0.1875em"> 套用散度定理：</tspan></text>
+  <text x="372" y="162" font-size="10.5" font-weight="700" fill="#1d4ed8">∬<tspan dy="0.25em" font-size="75%">S</tspan><tspan dy="-0.1875em"> F·dS − ∬</tspan><tspan dy="0.25em" font-size="75%">Sε</tspan><tspan dy="-0.1875em"> F·dS = 0</tspan></text>
+  <text x="360" y="188" font-size="10.8" fill="#1f2933">3. 算小球 S<tspan dy="0.25em" font-size="75%">ε</tspan><tspan dy="-0.1875em"> 外向通量：</tspan></text>
+  <text x="372" y="207" font-size="10.3" font-weight="700" fill="#dc2626">∬<tspan dy="0.25em" font-size="75%">S</tspan><tspan dy="-0.1875em"> F·dS = (1/ε²)(4πε²) = 4π</tspan></text>
+  <text x="290" y="264" text-anchor="middle" font-size="11" fill="#475569">無論外曲面 S 形狀如何扭曲，只要包住原點，總通量必恆為 4π</text>
+</svg>
+  <figcaption>圖 4：面對在原點有奇異點的平方反比場 $\mathbf{F}=\mathbf{r}/\|\mathbf{r}\|^3$，在任意包住原點的封閉曲面 $S$ 內部挖去極小球面 $S_\varepsilon$，於無奇異點區域 $E_\varepsilon$ 上套用散度定理（$\nabla\cdot\mathbf{F}=0$），即得外曲面通量恆等於內小球外向通量 $4\pi$。</figcaption>
+</figure>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 13（物理巔峰：平方反比場的奇異點挖球技巧——靜電學 Gauss 定律數學版）</span>
+  <p>考慮三維去心空間 $\mathbb{R}^3\setminus\{\mathbf{0}\}$ 上的平方反比中心力場（如點電荷電場或點質量引力場）：</p>
+  $$\mathbf{F}(x,y,z) = \frac{\mathbf{r}}{\|\mathbf{r}\|^3} = \left(\frac{x}{(x^2+y^2+z^2)^{3/2}},\;\frac{y}{(x^2+y^2+z^2)^{3/2}},\;\frac{z}{(x^2+y^2+z^2)^{3/2}}\right).$$
+  <ol>
+    <li>嚴格計算並驗證：在 $\mathbb{R}^3\setminus\{\mathbf{0}\}$ 上處處滿足 $\nabla\cdot\mathbf{F} = 0$。</li>
+    <li>設 $S$ 為三維空間中<strong>任意</strong>一張包住原點 $(0,0,0)$ 的分段平滑封閉曲面（取朝外法向）。利用「內挖小球 $S_\varepsilon$」技巧嚴格證明穿出 $S$ 的總通量恆為 $4\pi$：
+    $$\iint_S \frac{\mathbf{r}}{\|\mathbf{r}\|^3}\cdot d\mathbf{S} = 4\pi.$$</li>
+  </ol>
+  <details><summary>看完整證明</summary><div>
+    <p><strong>(1) 驗證在 $\mathbb{R}^3\setminus\{\mathbf{0}\}$ 上 $\nabla\cdot\mathbf{F} = 0$：</strong></p>
+    <p>記 $\rho = \sqrt{x^2+y^2+z^2} \gt 0$，則 $\dfrac{\partial\rho}{\partial x} = \dfrac{x}{\rho}$。計算第一分量的偏導數：</p>
+    $$\frac{\partial}{\partial x}\left(\frac{x}{\rho^3}\right) = \frac{1\cdot\rho^3 - x\cdot 3\rho^2\frac{x}{\rho}}{\rho^6} = \frac{\rho^2 - 3x^2}{\rho^5}.$$
+    <p>依完全對稱的商法則計算另外兩個分量：$\dfrac{\partial}{\partial y}\left(\dfrac{y}{\rho^3}\right) = \dfrac{\rho^2 - 3y^2}{\rho^5}$、$\dfrac{\partial}{\partial z}\left(\dfrac{z}{\rho^3}\right) = \dfrac{\rho^2 - 3z^2}{\rho^5}$。三式相加：</p>
+    $$\nabla\cdot\mathbf{F} = \frac{3\rho^2 - 3(x^2+y^2+z^2)}{\rho^5} = \frac{3\rho^2 - 3\rho^2}{\rho^5} = 0 \qquad (\forall \mathbf{r}\ne\mathbf{0}).$$
+    <p><strong>(2) 挖球變形證明穿出任意包住原點之封閉曲面總通量恆為 $4\pi$：</strong></p>
+    <p>因為原點 $\mathbf{0}$ 位於 $S$ 的內部，存在充分小的半徑 $\varepsilon\gt 0$，使得以原點為球心的實心球 $B_\varepsilon: \rho\le\varepsilon$ 完全落於 $S$ 的嚴格內部（見圖 4）。考慮兩者之間夾出的中空區域 $E_\varepsilon$（即 $S$ 內部扣除 $B_\varepsilon$ 內部）。</p>
+    <p>在閉區域 $E_\varepsilon$ 上，$\mathbf{F}$ 不含奇異點且處處為 $C^1$，且 $\nabla\cdot\mathbf{F}\equiv 0$。區域 $E_\varepsilon$ 的完整朝外邊界 $\partial E_\varepsilon$ 由兩片組成：外曲面 $S$（法向朝外 $\mathbf{n}$）與內球面 $S_\varepsilon$（對 $E_\varepsilon$ 而言朝外就是<strong>指向原點</strong>，記為 $-S_\varepsilon$）。對 $E_\varepsilon$ 套用 Gauss 散度定理：</p>
+    $$0 = \iiint_{E_\varepsilon} (\nabla\cdot\mathbf{F})\,dV = \iint_S \mathbf{F}\cdot d\mathbf{S} - \iint_{S_\varepsilon} \mathbf{F}\cdot d\mathbf{S},$$
+    <p>其中 $S_\varepsilon$ 取標準朝外（遠離原點）法向量 $\mathbf{n}_\varepsilon = \dfrac{\mathbf{r}}{\varepsilon}$。移項得</p>
+    $$\iint_S \mathbf{F}\cdot d\mathbf{S} = \iint_{S_\varepsilon} \mathbf{F}\cdot d\mathbf{S}.$$
+    <p>現在直接計算小球面 $S_\varepsilon$（$\|\mathbf{r}\|=\varepsilon$）上的外向通量：在 $S_\varepsilon$ 上處處有</p>
+    $$\mathbf{F}\cdot\mathbf{n}_\varepsilon = \frac{\mathbf{r}}{\varepsilon^3}\cdot\frac{\mathbf{r}}{\varepsilon} = \frac{\|\mathbf{r}\|^2}{\varepsilon^4} = \frac{\varepsilon^2}{\varepsilon^4} = \frac{1}{\varepsilon^2}.$$
+    <p>乘上球面 $S_\varepsilon$ 的表面積 $4\pi\varepsilon^2$，半徑 $\varepsilon$ 奇蹟般全數消去：</p>
+    $$\iint_S \mathbf{F}\cdot d\mathbf{S} = \iint_{S_\varepsilon} \frac{1}{\varepsilon^2}\,dS = \frac{1}{\varepsilon^2}\cdot(4\pi\varepsilon^2) = 4\pi. \quad \blacksquare$$
+    <p><em>（物理震撼：這正是靜電學 Gauss 定律與重力 Gauss 定律的純數學核心——無論高斯面形狀多扭曲，只要包住點源，總通量就完全由內部點源強度決定，與距離及形狀無關！）</em></p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 14（三維第一與第二 Green 恆等式：高維分部積分）</span>
+  <p>設 $u, v$ 在包含閉有界立體 $E$ 的開區域上為 $C^2$ 純量函數，定義 Laplacian 算子 $\nabla^2 v := \nabla\cdot(\nabla v) = v_{xx}+v_{yy}+v_{zz}$（亦記作 $\Delta v$，承第 16 課例題 23），並記沿外法向 $\mathbf{n}$ 的法向導數為 $\dfrac{\partial v}{\partial n} := \nabla v\cdot\mathbf{n}$。利用 Gauss 散度定理與例題 3(1) 證明以下兩條著名的 <strong>Green 恆等式</strong>：</p>
+  <ol>
+    <li><strong>第一 Green 恆等式</strong>：$\displaystyle\iiint_E \bigl(u\nabla^2 v + \nabla u\cdot\nabla v\bigr)\,dV = \iint_{\partial E} u\frac{\partial v}{\partial n}\,dS$。</li>
+    <li><strong>第二 Green 恆等式</strong>：$\displaystyle\iiint_E \bigl(u\nabla^2 v - v\nabla^2 u\bigr)\,dV = \iint_{\partial E} \left(u\frac{\partial v}{\partial n} - v\frac{\partial u}{\partial n}\right)dS$。</li>
+  </ol>
+  <details><summary>看完整證明</summary><div>
+    <p><strong>證明 (1)</strong>：取向量場 $\mathbf{F} = u\nabla v$。由例題 3(1) 的散度乘積律，得</p>
+    $$\nabla\cdot(u\nabla v) = (\nabla u)\cdot(\nabla v) + u\bigl(\nabla\cdot(\nabla v)\bigr) = \nabla u\cdot\nabla v + u\nabla^2 v.$$
+    <p>對 $\mathbf{F}=u\nabla v$ 套用 Gauss 散度定理（定理 3），並在邊界上寫出 $\mathbf{F}\cdot\mathbf{n} = u(\nabla v\cdot\mathbf{n}) = u\dfrac{\partial v}{\partial n}$，立得第一 Green 恆等式：</p>
+    $$\iiint_E \bigl(u\nabla^2 v + \nabla u\cdot\nabla v\bigr)\,dV = \iint_{\partial E} u\frac{\partial v}{\partial n}\,dS.$$
+    <p><strong>證明 (2)</strong>：將第一 Green 恆等式中的 $u$ 與 $v$ 對調，得到</p>
+    $$\iiint_E \bigl(v\nabla^2 u + \nabla v\cdot\nabla u\bigr)\,dV = \iint_{\partial E} v\frac{\partial u}{\partial n}\,dS.$$
+    <p>將兩式相減，中間的內積項 $\nabla u\cdot\nabla v = \nabla v\cdot\nabla u$ 恰好完全抵消，即證得第二 Green 恆等式：</p>
+    $$\iiint_E \bigl(u\nabla^2 v - v\nabla^2 u\bigr)\,dV = \iint_{\partial E} \left(u\frac{\partial v}{\partial n} - v\frac{\partial u}{\partial n}\right)dS. \quad \blacksquare$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 15（由散度定理推導立體體積曲面積分公式與直圓錐驗證）</span>
+  <ol>
+    <li>取位置向量場 $\mathbf{r}=(x,y,z)$，利用 Gauss 散度定理證明任意滿足條件之立體 $E$ 的體積可由其邊界曲面積分表示為
+    $$V(E) = \frac{1}{3}\iint_{\partial E} \mathbf{r}\cdot d\mathbf{S}.$$</li>
+    <li>利用此公式，完全不作三重積分，一步推導頂點在原點、底面圓半徑 $R$、高 $H$（底面位於 $z=H$）之直圓錐體積 $V = \dfrac{1}{3}\pi R^2 H$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 因為 $\nabla\cdot\mathbf{r} = \frac{\partial x}{\partial x}+\frac{\partial y}{\partial y}+\frac{\partial z}{\partial z} = 1+1+1 = 3$，對 $\mathbf{F}=\mathbf{r}$ 套用 Gauss 散度定理得</p>
+    $$\iint_{\partial E}\mathbf{r}\cdot d\mathbf{S} = \iiint_E 3\,dV = 3\,V(E) \implies V(E) = \frac{1}{3}\iint_{\partial E}\mathbf{r}\cdot d\mathbf{S}.$$
+    <p><strong>(2)</strong> 直圓錐的封閉邊界由兩片組成：圓錐側面 $S_{\text{lat}}$ 與頂部平底面圓盤 $S_{\text{top}}$（$z=H,\ x^2+y^2\le R^2$）。</p>
+    <ul>
+      <li>在圓錐側面 $S_{\text{lat}}$ 上，所有母線都通過原點，因此每一點的位置向量 $\mathbf{r}$ 都<strong>相切於</strong>圓錐面，與外法向 $\mathbf{n}$ 處處垂直！故 $\mathbf{r}\cdot\mathbf{n} \equiv 0$，整個側面貢獻精確為 $0$！</li>
+      <li>在頂蓋圓盤 $S_{\text{top}}$ 上，朝外法向為 $\mathbf{n}=(0,0,1)$，故 $\mathbf{r}\cdot\mathbf{n} = (x,y,H)\cdot(0,0,1) = H$（常數），其通量為 $H\cdot(\pi R^2)$。</li>
+    </ul>
+    <p>代回體積公式一步得證：$V = \dfrac{1}{3}\bigl(0 + H\pi R^2\bigr) = \dfrac{1}{3}\pi R^2 H$！</p>
+  </div></details>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、微積分基本定理 1D → 2D → 3D 大統一架構</h2>
+
+<p>走到大學微積分最後一課的此刻，讓我們退後一步，俯瞰從第 4 課到第 17 課橫跨一維、二維與三維空間的五座核心豐碑。你會驚訝地發現，這五條外觀截然不同的定理，骨子裡其實全是同一個宇宙級數學原理的不同維度投影：<strong>在區域內部對「導數」積分，精確等於在區域邊界上對「原值」積分</strong>！</p>
+
+<figure>
+<svg viewBox="0 0 580 280" width="580" height="280" style="max-width:580px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="微積分基本定理一維至三維大統一階梯架構圖">
+  <defs>
+    <marker id="arr17-5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <text x="290" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">微積分基本定理 1D → 2D → 3D 大統一階梯</text>
+  <!-- Top unified banner -->
+  <rect x="10" y="34" width="336" height="44" rx="8" fill="#1e3a8a" fill-opacity="0.08" stroke="#1e3a8a" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="178" y="53" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">統一核心哲學：區域內「導數」積分 ＝ 邊界上「原值」積分</text>
+  <text x="178" y="70" text-anchor="middle" font-size="9.6" fill="#475569">高維微分形式統寫為 ∫<tspan dy="0.25em" font-size="75%">Ω</tspan><tspan dy="-0.1875em"> dω = ∫</tspan><tspan dy="0.25em" font-size="75%">∂Ω</tspan><tspan dy="-0.1875em"> ω（本課不證，留待微分流形）</tspan></text>
+  <rect x="10" y="198" width="106" height="54" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/><text x="63.0" y="214.0" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1d4ed8">第 4 課 FTC II</text><text x="63.0" y="229.0" text-anchor="middle" font-size="9.2" fill="#475569">1D 區間 [a, b]</text><text x="63.0" y="244.0" text-anchor="middle" font-size="8.4" font-weight="700" fill="#1f2933">∫ f′ dx = f(b)−f(a)</text><path d="M 116,214 L 121,196" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr17-5)"/><rect x="124" y="162" width="108" height="54" rx="7" fill="#f0fdf4" stroke="#15803d" stroke-width="1.8"/><text x="178.0" y="178.0" text-anchor="middle" font-size="10.2" font-weight="700" fill="#15803d">第 15 課 線積分</text><text x="178.0" y="193.0" text-anchor="middle" font-size="9.2" fill="#475569">空間曲線 C</text><text x="178.0" y="208.0" text-anchor="middle" font-size="8.4" font-weight="700" fill="#1f2933">∫ ∇f·dr = f(B)−f(A)</text><path d="M 232,178 L 237,160" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr17-5)"/><rect x="240" y="126" width="106" height="54" rx="7" fill="#fefce8" stroke="#a16207" stroke-width="1.8"/><text x="293.0" y="142.0" text-anchor="middle" font-size="10.2" font-weight="700" fill="#a16207">第 16 課 Green</text><text x="293.0" y="157.0" text-anchor="middle" font-size="9.2" fill="#475569">平面區域 D</text><text x="293.0" y="172.0" text-anchor="middle" font-size="8.4" font-weight="700" fill="#1f2933">∬(Qₓ−Pᵧ)dA = ∮F·dr</text><path d="M 346,142 L 351,124" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr17-5)"/><rect x="354" y="90" width="106" height="54" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.8"/><text x="407.0" y="106.0" text-anchor="middle" font-size="10.2" font-weight="700" fill="#7c3aed">第 17 課 Stokes</text><text x="407.0" y="121.0" text-anchor="middle" font-size="9.2" fill="#475569">空間曲面 S</text><text x="407.0" y="136.0" text-anchor="middle" font-size="8.4" font-weight="700" fill="#1f2933">∬(∇×F)·dS = ∮F·dr</text><path d="M 460,106 L 465,88" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr17-5)"/><rect x="468" y="54" width="102" height="54" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/><text x="519.0" y="70.0" text-anchor="middle" font-size="10.2" font-weight="700" fill="#dc2626">第 17 課 Gauss</text><text x="519.0" y="85.0" text-anchor="middle" font-size="9.2" fill="#475569">空間立體 E</text><text x="519.0" y="100.0" text-anchor="middle" font-size="8.4" font-weight="700" fill="#1f2933">∭(∇·F)dV = ∬F·dS</text>
+  <text x="290" y="270" text-anchor="middle" font-size="11" fill="#475569">導數算子由 d/dx → ∇（梯度）→ ∇×（旋度）→ ∇·（散度）逐維演進</text>
+</svg>
+  <figcaption>圖 5：從第 4 課單變數微積分基本定理（FTC II）出發，經第 15 課線積分基本定理、第 16 課 Green 定理，到本課 Stokes 定理與 Gauss 散度定理的 1D → 2D → 3D 大統一階梯架構。</figcaption>
+</figure>
+
+<table>
+  <tr><th>核心定理</th><th>積分區域與維度</th><th>邊界與維度</th><th>導數算子</th><th>核心等式</th></tr>
+  <tr><td><strong>FTC II</strong>（<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">第 4 課</a>）</td><td>閉區間 $[a,b]$（1D）</td><td>兩端點 $\{a,b\}$（0D）</td><td>普通導數 $f'$</td><td>$\displaystyle\int_a^b f'(x)\,dx = f(b) - f(a)$</td></tr>
+  <tr><td><strong>線積分基本定理</strong>（<a href="lesson_15_向量場、線積分與保守場基本定理.html">第 15 課</a>）</td><td>空間曲線 $C$（1D）</td><td>起終點 $A,B$（0D）</td><td>梯度 $\nabla f$</td><td>$\displaystyle\int_C \nabla f\cdot d\mathbf{r} = f(B) - f(A)$</td></tr>
+  <tr><td><strong>Green 定理</strong>（<a href="lesson_16_Green定理、參數曲面與曲面積分.html">第 16 課</a>）</td><td>平面區域 $D$（2D）</td><td>封閉曲線 $\partial D$（1D）</td><td>二維旋度 $Q_x-P_y$</td><td>$\displaystyle\iint_D (Q_x-P_y)\,dA = \oint_{\partial D}\mathbf{F}\cdot d\mathbf{r}$</td></tr>
+  <tr><td><strong>Stokes 定理</strong>（本課）</td><td>空間曲面 $S$（2D）</td><td>空間閉曲線 $\partial S$（1D）</td><td>三維旋度 $\nabla\times\mathbf{F}$</td><td>$\displaystyle\iint_S (\nabla\times\mathbf{F})\cdot d\mathbf{S} = \oint_{\partial S}\mathbf{F}\cdot d\mathbf{r}$</td></tr>
+  <tr><td><strong>Gauss 散度定理</strong>（本課）</td><td>空間立體 $E$（3D）</td><td>封閉曲面 $\partial E$（2D）</td><td>三維散度 $\nabla\cdot\mathbf{F}$</td><td>$\displaystyle\iiint_E (\nabla\cdot\mathbf{F})\,dV = \iint_{\partial E}\mathbf{F}\cdot d\mathbf{S}$</td></tr>
+</table>
+
+<div class="box tip">
+  <span class="label">✨ 延伸視野：高維微分流形的終極一句話</span>
+  <p>在進階數學（微分幾何與微分流形）中，純量函數 $f$、線積分被積式 $P\,dx+Q\,dy+R\,dz$、曲面積分被積式以及體積微元都可以統一寫成<strong>微分形式（differential forms）$\omega$</strong>，而普通導數、梯度、旋度與散度全都是同一個<strong>外微分算子 $d$</strong>（且「兩次外微必為零」$d(d\omega)=0$ 同時涵蓋了本課定理 1 的 $\nabla\times(\nabla f)=\mathbf{0}$ 與 $\nabla\cdot(\nabla\times\mathbf{F})=0$！）。上述五條定理在 $n$ 維定向流形 $\Omega$ 上合併成單一公式——<strong>廣義 Stokes 定理</strong>：</p>
+  $$\int_\Omega d\omega = \int_{\partial\Omega} \omega.$$
+  <p><em>（註：微分形式與廣義 Stokes 定理屬於高年級微分流形課程，本課僅作宏觀視野連結，本課不證。）</em></p>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 16（大統一貫通：同一問題比較線積分、Green 與 Stokes 定理）</span>
+  <p>設剛體旋轉場 $\mathbf{F}(x,y,z)=(-y,x,0)$，$C$ 為 $xy$ 平面上以原點為圓心、半徑為 $a\gt 0$ 的逆時針圓周。請分別以：(1) 直接線積分、(2) 第 16 課 Green 定理、(3) 本課 Stokes 定理（選取以 $C$ 為底邊的上半球面 $S: x^2+y^2+z^2=a^2,\ z\ge 0$）三種視角計算 $\displaystyle\oint_C \mathbf{F}\cdot d\mathbf{r}$，體會三者的內在一致。</p>
+  <details><summary>看完整解答</summary><div>
+    <ol>
+      <li><strong>直接線積分（1D）</strong>：取 $\mathbf{r}(t)=(a\cos t,a\sin t,0)$（$0\le t\le 2\pi$），得 $\displaystyle\int_0^{2\pi} (a^2\sin^2 t + a^2\cos^2 t)\,dt = 2\pi a^2$。</li>
+      <li><strong>Green 定理（2D 平面）</strong>：$Q_x - P_y = 1 - (-1) = 2$，於圓盤 $D: x^2+y^2\le a^2$ 上積分得 $\displaystyle\iint_D 2\,dA = 2\pi a^2$。</li>
+      <li><strong>Stokes 定理（3D 彎曲上半球面）</strong>：$\nabla\times\mathbf{F}=(0,0,2)$。上半球面 $S$ 朝外單位法向為 $\mathbf{n} = (\sin\phi\cos\theta,\sin\phi\sin\theta,\cos\phi)$，面積微元 $dS = a^2\sin\phi\,d\phi\,d\theta$：
+      $$\iint_S (0,0,2)\cdot\mathbf{n}\,dS = \int_0^{2\pi}\int_0^{\pi/2} (2\cos\phi)\,a^2\sin\phi\,d\phi\,d\theta = 2\pi a^2\Bigl[\sin^2\phi\Bigr]_0^{\pi/2} = 2\pi a^2.$$</li>
+    </ol>
+    <p>三種維度與視角精確交會於同一數值 $2\pi a^2$！</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 17（大統一實戰：保守場分解聯手 Stokes 定理秒殺複雜混合場）</span>
+  <p>計算沿水平空間圓 $C: x^2+y^2=9,\ z=2$（俯視逆時針）之封閉線積分：</p>
+  $$\oint_C \Bigl((2xy + z)\,dx + (x^2 + 3x)\,dy + (x + 2z)\,dz\Bigr).$$
+  <details><summary>看完整解答</summary><div>
+    <p><strong>方法一（直接拆出保守分量＋第 15 課定理 4）</strong>：觀察 $\mathbf{F} = (2xy+z,\,x^2+3x,\,x+2z) = \nabla(x^2 y + xz + z^2) + (0, 3x, 0)$。由第 15 課知保守梯度場沿任何封閉曲線的環量恆為 $0$，因此只需對殘餘場 $(0,3x,0)$ 積分！</p>
+    <p><strong>方法二（直接套用 Stokes 定理）</strong>：計算整個 $\mathbf{F}$ 的旋度（保守部分的旋度由定理 1(1) 自動歸零！）：</p>
+    $$\nabla\times\mathbf{F} = (0-0,\; 1-1,\; (2x+3)-2x) = (0,\,0,\,3).$$
+    <p>以 $z=2$ 平面上的圓盤 $S: x^2+y^2\le 9,\ z=2$（朝上法向 $(0,0,1)$）套用 Stokes 定理，一行秒殺：</p>
+    $$\oint_C \mathbf{F}\cdot d\mathbf{r} = \iint_S (0,0,3)\cdot(0,0,1)\,dA = 3\cdot(\pi\cdot 3^2) = 27\pi.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 18（物理大綜合：不可壓縮流場與閉曲面通量守恆）</span>
+  <p>設三維流體速度場為 $\mathbf{v}(x,y,z) = (x^2,\,-2xy,\,y^3)$。</p>
+  <ol>
+    <li>證明此流體為不可壓縮流（處處滿足 $\nabla\cdot\mathbf{v}=0$）。</li>
+    <li>說明為何對三維空間中任意封閉曲面 $S = \partial E$，流入 $S$ 的總體積流量必精確等於流出 $S$ 的總體積流量；並進一步解釋為何兩張共邊界曲面 $S_1, S_2$ 上的通量 $\iint_{S_1}\mathbf{v}\cdot d\mathbf{S}$ 與 $\iint_{S_2}\mathbf{v}\cdot d\mathbf{S}$（取相容定向）必然相等。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 直接計算散度：$\nabla\cdot\mathbf{v} = \dfrac{\partial(x^2)}{\partial x} + \dfrac{\partial(-2xy)}{\partial y} + \dfrac{\partial(y^3)}{\partial z} = 2x - 2x + 0 = 0$，故為全空間 $\mathbb{R}^3$ 上的不可壓縮（無源）流場。</p>
+    <p><strong>(2)</strong> 對任意封閉邊界 $S=\partial E$，由 Gauss 散度定理得 $\displaystyle\iint_{\partial E}\mathbf{v}\cdot d\mathbf{S} = \iiint_E 0\,dV = 0$，即淨外向通量為零（流入量精確等於流出量）。進一步，若兩張定向曲面 $S_1, S_2$ 擁有相同邊界並圍成一立體 $E$（取 $S_1$ 朝外、$S_2$ 朝內），則 $S_1\cup(-S_2)=\partial E$，故 $0 = \iint_{S_1}\mathbf{v}\cdot d\mathbf{S} - \iint_{S_2}\mathbf{v}\cdot d\mathbf{S} \implies \iint_{S_1}\mathbf{v}\cdot d\mathbf{S} = \iint_{S_2}\mathbf{v}\cdot d\mathbf{S}$。這正是「無源場的通量與曲面路徑無關」之深刻性質（類比保守場線積分與路徑無關）！</p>
+  </div></details>
+</div>
+
+<h3>4.1 微分算子正合鏈與物理場方程的積分—微分轉換</h3>
+
+<p>回顧本課定理 1 的兩大微分恆等式 $\nabla\times(\nabla f)=\mathbf{0}$ 與 $\nabla\cdot(\nabla\times\mathbf{F})=0$，若將三維空間中光滑純量場與光滑向量場的空間依序排成一列，便形成現代幾何與數學物理中最核心的<strong>微分算子鏈</strong>：</p>
+
+<div class="box def">
+  <span class="label">三維空間微分算子鏈（Gradient → Curl → Divergence）</span>
+  $$\text{光滑純量場 } f \;\xrightarrow{\;\nabla\;}\; \text{光滑向量場 } \mathbf{F} \;\xrightarrow{\;\nabla\times\;}\; \text{光滑向量場 } \mathbf{G} \;\xrightarrow{\;\nabla\cdot\;}\; \text{光滑純量場 } h$$
+  <ul>
+    <li><strong>相鄰兩次作用恆為零</strong>：第一步的像（梯度場）必落入第二步的核（無旋場），即 $\mathrm{im}(\nabla)\subseteq\ker(\nabla\times)$；第二步的像（旋度場）必落入第三步的核（無源場），即 $\mathrm{im}(\nabla\times)\subseteq\ker(\nabla\cdot)$。</li>
+    <li><strong>空間拓撲決定逆命題是否成立</strong>：當定義域為整個 $\mathbb{R}^3$ 或任一星狀區域（可收縮至一點）時，鏈條處處「精確」（即無旋必為梯度場、無源必為某向量場之旋度）；但若空間被挖去一條直線（如去軸空間 $\mathbb{R}^3\setminus\{z\text{ 軸}\}$），就會出現無旋卻非保守的旋渦場；若被挖去一點（如去心空間 $\mathbb{R}^3\setminus\{\mathbf{0}\}$），就會出現無源卻穿出包圍球面通量為 $4\pi\ne 0$ 的平方反比場 $\mathbf{r}/\|\mathbf{r}\|^3$，它不可能寫成任何在去心空間光滑之向量勢的旋度（否則由推論 1(2)，穿過任意封閉球面的通量必為 $0$）！</li>
+  </ul>
+</div>
+
+<p>在物理學與工程學中，許多基本守恆定律最初都是以「宏觀控制體積或迴路」的<strong>積分形式</strong>寫出；而將積分形式逐點化為偏微分方程式（<strong>微分形式</strong>）的兩把萬能鑰匙，正是本課的 <strong>Stokes 定理</strong>與 <strong>Gauss 散度定理</strong>。以下透過兩道經典應用例題展示這套轉換威力。</p>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 19（物理應用：由 Gauss 散度定理推導三維流體連續性方程式）</span>
+  <p>設三維空間中流體在位置 $(x,y,z)$ 與時間 $t$ 的質量密度為 $\rho(x,y,z,t)$，速度場為 $\mathbf{v}(x,y,z,t)$，兩者皆具連續一階偏導數。對空間中任意固定且封閉的光滑控制體積 $E$，若流體內部無質量的產生或消滅，則質量守恆定律的積分形式為：</p>
+  $$\frac{d}{dt}\iiint_E \rho(x,y,z,t)\,dV = -\iint_{\partial E} \rho(x,y,z,t)\,\mathbf{v}(x,y,z,t)\cdot d\mathbf{S}$$
+  <p>（意即控制體積內總質量的增加率，等於單位時間由邊界 $\partial E$ 淨流入的質量通量）。試利用第 13 課 Leibniz 積分號下微分與本課 Gauss 散度定理，推導三維流體的<strong>微分形式連續性方程式</strong>。</p>
+  <details><summary>看完整證明</summary><div>
+    <p><strong>第一步（移項並於積分號下對時間微分）</strong>：因控制體積 $E$ 固定不隨時間變動，且 $\rho$ 與 $\partial\rho/\partial t$ 連續，由第 13 課 Leibniz 法則的多重積分版本得（第 13 課證的是一維版本；多維情形同樣以緊緻集上的均勻連續性控制誤差，本課不另證）：</p>
+    $$\frac{d}{dt}\iiint_E \rho\,dV = \iiint_E \frac{\partial \rho}{\partial t}\,dV.$$
+    <p><strong>第二步（以 Gauss 散度定理改寫邊界通量）</strong>：令質量通量向量場 $\mathbf{J} = \rho\mathbf{v}$。因 $\rho,\mathbf{v}\in C^1$，對封閉邊界 $\partial E$（朝外法向）套用 Gauss 散度定理：</p>
+    $$\iint_{\partial E} (\rho\mathbf{v})\cdot d\mathbf{S} = \iiint_E \nabla\cdot(\rho\mathbf{v})\,dV.$$
+    <p><strong>第三步（合併為單一三重積分並應用局部化引理）</strong>：將兩式代回質量守恆方程並移至左側，得對<strong>任意</strong>光滑控制體積 $E$ 恆有：</p>
+    $$\iiint_E \left[\frac{\partial \rho}{\partial t} + \nabla\cdot(\rho\mathbf{v})\right] dV = 0.$$
+    <p>令被積連續函數 $H(x,y,z,t) = \dfrac{\partial \rho}{\partial t} + \nabla\cdot(\rho\mathbf{v})$。若存在某點 $P_0$ 使 $H(P_0,t)\gt 0$，由連續性必存在以 $P_0$ 為中心的小閉球 $B_\delta(P_0)$ 使得其上處處 $H\gt 0$，導致 $\iiint_{B_\delta(P_0)} H\,dV \gt 0$，與上式矛盾（$H\lt 0$ 亦同理矛盾）。因此空間中處處必滿足連續性方程式：</p>
+    $$\frac{\partial \rho}{\partial t} + \nabla\cdot(\rho\mathbf{v}) = 0.$$
+    <p>特別地，若流體為<strong>不可壓縮流體</strong>（密度 $\rho$ 為常數），則 $\partial\rho/\partial t = 0$ 且 $\rho$ 可提出散度之外，方程立刻化簡為<strong>無源條件 $\nabla\cdot\mathbf{v} = 0$</strong>。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 20（物理應用：以 Stokes 與 Gauss 定理連結電磁場的積分與微分形式）</span>
+  <p>設三維空間中的電場 $\mathbf{E}(x,y,z,t)$、磁場 $\mathbf{B}(x,y,z,t)$ 與電荷密度 $\rho_e(x,y,z,t)$ 皆具連續一階偏導數，$\varepsilon_0\gt 0$ 為常數。</p>
+  <ol>
+    <li>若對空間中任意光滑封閉曲面 $\partial E$（包圍立體 $E$），電場外向通量均滿足積分形式的高斯定律：
+    $$\iint_{\partial E}\mathbf{E}\cdot d\mathbf{S} = \frac{1}{\varepsilon_0}\iiint_E \rho_e\,dV,$$
+    試推導其微分形式 $\nabla\cdot\mathbf{E} = \dfrac{\rho_e}{\varepsilon_0}$。</li>
+    <li>若對空間中任意以光滑閉曲線 $\partial S$ 為邊界的定向曲面 $S$（依右手定則定向），電場環量與磁通量變化率均滿足積分形式的法拉第感應定律：
+    $$\oint_{\partial S}\mathbf{E}\cdot d\mathbf{r} = -\frac{d}{dt}\iint_S \mathbf{B}\cdot d\mathbf{S},$$
+    試推導其微分形式 $\nabla\times\mathbf{E} = -\dfrac{\partial \mathbf{B}}{\partial t}$。</li>
+  </ol>
+  <details><summary>看完整證明</summary><div>
+    <p><strong>(1) 推導高斯定律微分形式</strong>：對左側封閉曲面通量套用 Gauss 散度定理，移項合併於同一立體 $E$ 上：</p>
+    $$\iiint_E \left(\nabla\cdot\mathbf{E} - \frac{\rho_e}{\varepsilon_0}\right) dV = 0.$$
+    <p>由於此式對空間中任意封閉光滑立體 $E$ 皆成立，且括號內函數連續，由與例題 19 相同的局部化反證法（選取任意點周圍的小閉球）即得處處成立：</p>
+    $$\nabla\cdot\mathbf{E} = \frac{\rho_e}{\varepsilon_0}.$$
+    <p><strong>(2) 推導法拉第定律微分形式</strong>：對左側閉曲線環量套用 Stokes 定理，並對右側固定曲面 $S$ 在積分號下對時間 $t$ 求偏微分（Leibniz 法則的曲面積分版本，本課不另證）：</p>
+    $$\iint_S (\nabla\times\mathbf{E})\cdot d\mathbf{S} = -\iint_S \frac{\partial\mathbf{B}}{\partial t}\cdot d\mathbf{S} \implies \iint_S \left(\nabla\times\mathbf{E} + \frac{\partial\mathbf{B}}{\partial t}\right)\cdot d\mathbf{S} = 0.$$
+    <p>令連續向量場 $\mathbf{W} = \nabla\times\mathbf{E} + \dfrac{\partial\mathbf{B}}{\partial t}$。若在某點 $P_0$ 處 $\mathbf{W}(P_0,t)\ne\mathbf{0}$，可選取過 $P_0$ 且以單位向量 $\mathbf{n}_0 = \mathbf{W}(P_0,t)/\|\mathbf{W}(P_0,t)\|$ 為法向量的極小平坦圓盤 $S_\delta$。由連續性，在足夠小的圓盤 $S_\delta$ 上處處 $\mathbf{W}\cdot\mathbf{n}_0 \gt 0$，從而 $\iint_{S_\delta}\mathbf{W}\cdot d\mathbf{S} \gt 0$，與上式對任意定向曲面恆為 $0$ 矛盾！故處處必有：</p>
+    $$\nabla\times\mathbf{E} = -\frac{\partial\mathbf{B}}{\partial t}. \quad \blacksquare$$
+  </div></details>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、常見錯誤、易錯反例與進階理論證明</h2>
+
+<div class="box warn">
+  <span class="label">⚠️ 五大經典錯誤與防錯檢核</span>
+  <ol>
+    <li><strong>開放曲面誤直接套用 Gauss 散度定理</strong>：Gauss 散度定理要求曲面必須是<strong>封閉邊界 $\partial E$</strong>！遇到上半球面、拋物面碗或圓柱側壁時，必須先補上蓋子湊成封閉曲面，算出總通量後再<strong>減去</strong>補上蓋子的外向通量（見例題 21）。</li>
+    <li><strong>含奇異點之封閉區域盲套散度定理得出 $0$</strong>：像平方反比場 $\mathbf{r}/\|\mathbf{r}\|^3$ 在原點無定義，即使在 $\mathbb{R}^3\setminus\{\mathbf{0}\}$ 處處有 $\nabla\cdot\mathbf{F}=0$，只要封閉曲面 $S$ 包住原點，絕不可直接套散度定理宣稱通量為 $0$，必須用挖球法 $S_\varepsilon$ 算出正解 $4\pi$（見例題 22）。</li>
+    <li><strong>Stokes 定理右手定則定向弄反</strong>：若題目指定曲面法向朝下（朝內）或邊界俯視為順時針，與標準朝上／俯視逆時針相反，結果必須補上負號（見例題 23）！動筆前永遠先伸出右手比對法向與邊界方向。</li>
+    <li><strong>補蓋法中蓋子的法向搞反</strong>：補上底蓋 $z=0$ 封住上半球體時，對立體內部而言，底蓋的「朝外」法向是<strong>朝下 $(0,0,-1)$</strong>，絕不是 $(0,0,1)$！</li>
+    <li><strong>混淆 Stokes 定理的「旋度通量」與一般「原場通量」</strong>：共邊界曲面替換只適用於被積場是某場旋度 $\nabla\times\mathbf{F}$（或一般無源場 $\nabla\cdot\mathbf{G}=0$）的情形；對任意一般向量場 $\mathbf{F}$（$\nabla\cdot\mathbf{F}\ne 0$），更換同邊界曲面會改變通量，必須用散度定理補蓋法計算差值！</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 21（易錯反例一：開放半球面誤套散度定理）</span>
+  <p>考慮常數向量場 $\mathbf{F}(x,y,z) = (0,0,1)$ 與<strong>開放</strong>上半球面 $S: z = \sqrt{1-x^2-y^2}$（取朝上法向）。某同學寫下：「因 $\nabla\cdot\mathbf{F} = 0$，由 Gauss 散度定理知 $\iint_S \mathbf{F}\cdot d\mathbf{S} = \iiint_E 0\,dV = 0$。」請指出錯誤並求出正確通量。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>錯誤剖析</strong>：上半球面 $S$ 是<strong>開放曲面</strong>（缺少 $z=0$ 的底圓盤），不構成封閉邊界 $\partial E$，因此不能直接套用散度定理！</p>
+    <p><strong>正確修正（補蓋法）</strong>：補上底圓盤 $S_{\text{cap}}: z=0,\ x^2+y^2\le 1$，取朝外（即朝下）法向 $\mathbf{n}_{\text{cap}} = (0,0,-1)$。現在 $S\cup S_{\text{cap}} = \partial E$ 封閉了，由散度定理得</p>
+    $$\iint_S \mathbf{F}\cdot d\mathbf{S} + \iint_{S_{\text{cap}}} \mathbf{F}\cdot d\mathbf{S} = \iiint_E 0\,dV = 0.$$
+    <p>在底蓋上 $\mathbf{F}\cdot\mathbf{n}_{\text{cap}} = (0,0,1)\cdot(0,0,-1) = -1$，故 $\displaystyle\iint_{S_{\text{cap}}}\mathbf{F}\cdot d\mathbf{S} = (-1)(\pi\cdot 1^2) = -\pi$。移項即得正確通量：</p>
+    $$\iint_S \mathbf{F}\cdot d\mathbf{S} = 0 - (-\pi) = \pi.$$
+    <p>（直覺檢驗：均勻垂直上升的水流穿過半徑 $1$ 的半球罩，穿過的總水量當然等於從底圓盤面積 $\pi$ 流入的水量！）</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 22（易錯反例二：含奇異點盲套散度定理得 0）</span>
+  <p>求平方反比場 $\mathbf{F}(x,y,z) = \dfrac{(x,y,z)}{(x^2+y^2+z^2)^{3/2}}$ 穿出正立方體邊界 $S = \partial([-1,1]^3)$ 的總外向通量。為何不能因為 $\nabla\cdot\mathbf{F}=0$ 就直接答 $0$？</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>錯誤警示</strong>：雖然在 $\mathbb{R}^3\setminus\{\mathbf{0}\}$ 上處處有 $\nabla\cdot\mathbf{F}=0$，但奇異點 $(0,0,0)$ 嚴格位於立方體 $[-1,1]^3$ 的正中央，$\mathbf{F}$ 在原點無定義且無界，違反了 Gauss 散度定理「向量場在整個閉立體 $E$ 上為 $C^1$」的前提！因此直接回答 $0$ 是完全錯誤的。</p>
+    <p><strong>正確解法</strong>：立方體 $S = \partial([-1,1]^3)$ 是包住原點 $(0,0,0)$ 的分段平滑封閉曲面，直接套用例題 13 的挖球變形結論（挖去內含小球 $S_{1/2}$），無須對立方體的 6 個面做任何複雜積分，立得總外向通量精確為 $\mathbf{4\pi}$！</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 23（易錯反例三：右手定則定向反號陷阱）</span>
+  <p>設 $\mathbf{F}(x,y,z) = (-y, x, 0)$，$S$ 為圓盤 $x^2+y^2\le 4,\,z=0$，但題目特別指定法向量<strong>朝下</strong>（$\mathbf{n} = (0,0,-1)$）。求邊界圓 $C = \partial S$ 與此法向相容的誘導正方向，並分別以 Stokes 定理兩側計算驗證。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>定向檢核</strong>：伸出右手，將大拇指朝下指向 $\mathbf{n}=(0,0,-1)$，此時右手四指從正 $z$ 軸上方俯視呈<strong>順時針方向</strong>！故誘導正定向邊界為順時針參數化 $\mathbf{r}(t) = (2\cos t,\,-2\sin t,\,0)$（$0\le t\le 2\pi$）。</p>
+    <ul>
+      <li><strong>曲面旋度通量側</strong>：$\nabla\times\mathbf{F}=(0,0,2)$，與朝下法向 $\mathbf{n}=(0,0,-1)$ 作內積得 $-2$，故
+      $$\iint_S (\nabla\times\mathbf{F})\cdot d\mathbf{S} = \iint_{x^2+y^2\le 4} (-2)\,dA = (-2)(4\pi) = -8\pi.$$</li>
+      <li><strong>順時針邊界線積分側</strong>：$\mathbf{r}'(t)=(-2\sin t,-2\cos t,0)$，在 $C$ 上 $\mathbf{F}(\mathbf{r}(t)) = (2\sin t, 2\cos t, 0)$，內積為 $-4\sin^2 t - 4\cos^2 t = -4$，積分得 $\displaystyle\int_0^{2\pi}(-4)\,dt = -8\pi$。</li>
+    </ul>
+    <p>若習慣性把圓盤法向當成朝上或把圓周當成逆時針，就會直接漏掉關鍵負號！</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 24（進階理論證明：散度的微觀通量密度極限定義）</span>
+  <p>設 $\mathbf{F}$ 為開區域 $U\subset\mathbb{R}^3$ 上的 $C^1$ 向量場，$P_0\in U$。對充分小的 $\varepsilon\gt 0$，令 $B_\varepsilon$ 為以 $P_0$ 為球心、半徑為 $\varepsilon$ 的實心球（體積 $V(B_\varepsilon)=\frac{4}{3}\pi\varepsilon^3$）。利用 Gauss 散度定理與連續函數有界比較估計證明：</p>
+  $$(\nabla\cdot\mathbf{F})(P_0) = \lim_{\varepsilon\to 0^+}\frac{1}{V(B_\varepsilon)}\iint_{\partial B_\varepsilon} \mathbf{F}\cdot d\mathbf{S}.$$
+  <details><summary>看完整證明</summary><div>
+    <p><strong>證明</strong>：記連續純量函數 $g(P) := (\nabla\cdot\mathbf{F})(P)$。任給 $\eta\gt 0$，由 $g$ 在 $P_0$ 處的連續性，存在 $\delta\gt 0$，使得當 $\|P - P_0\|\le\delta$ 時，恆有</p>
+    $$g(P_0) - \eta \le g(P) \le g(P_0) + \eta.$$
+    <p>對任意滿足 $0\lt\varepsilon\le\delta$ 的實心球 $B_\varepsilon\subset U$，先套用 Gauss 散度定理將邊界通量化為球內三重積分，再由第 14 課定理 1(3)（有界比較估計）：</p>
+    $$\bigl(g(P_0) - \eta\bigr)V(B_\varepsilon) \le \iiint_{B_\varepsilon} g(P)\,dV = \iint_{\partial B_\varepsilon}\mathbf{F}\cdot d\mathbf{S} \le \bigl(g(P_0) + \eta\bigr)V(B_\varepsilon).$$
+    <p>不等式三邊同除以正體積 $V(B_\varepsilon)$，整理得</p>
+    $$\left|\frac{1}{V(B_\varepsilon)}\iint_{\partial B_\varepsilon}\mathbf{F}\cdot d\mathbf{S} - g(P_0)\right| \le \eta \qquad (\forall\,0\lt\varepsilon\le\delta).$$
+    <p>依極限的 $\varepsilon$-$\delta$ 定義（第 1 課），即嚴格證得 $\displaystyle\lim_{\varepsilon\to 0^+}\frac{1}{V(B_\varepsilon)}\iint_{\partial B_\varepsilon}\mathbf{F}\cdot d\mathbf{S} = (\nabla\cdot\mathbf{F})(P_0)$。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 25（進階理論證明：Poisson 方程式 Dirichlet 邊值問題解的唯一性）</span>
+  <p>在靜電學與熱傳導中，電位或穩態溫度 $u(x,y,z)$ 在連通的閉有界立體 $E$（邊界分段平滑、滿足 Gauss 散度定理條件）內滿足 Poisson 方程式 $\nabla^2 u = f(x,y,z)$，且在封閉邊界 $\partial E$ 上滿足給定邊界條件 $u = h(x,y,z)$。設 $u_1, u_2$（在包含 $E$ 的開區域上為 $C^2$）是同一組方程式與邊界條件的兩個解，利用例題 14 的<strong>第一 Green 恆等式</strong>證明在整個立體 $E$ 上恆有 $u_1 \equiv u_2$。</p>
+  <details><summary>看完整證明</summary><div>
+    <p><strong>證明</strong>：令差函數 $w := u_1 - u_2 \in C^2(E)$。由線性性，差函數滿足：</p>
+    <ul>
+      <li>在 $E$ 內部：$\nabla^2 w = \nabla^2 u_1 - \nabla^2 u_2 = f - f = 0$（即 $w$ 為調和函數）；</li>
+      <li>在邊界 $\partial E$ 上：$w = u_1 - u_2 = h - h = 0$。</li>
+    </ul>
+    <p>在例題 14(1) 的第一 Green 恆等式中取 $u = v = w$：</p>
+    $$\iiint_E \bigl(w\nabla^2 w + \|\nabla w\|^2\bigr)\,dV = \iint_{\partial E} w\frac{\partial w}{\partial n}\,dS.$$
+    <p>因為在 $E$ 內 $\nabla^2 w = 0$ 且在 $\partial E$ 上 $w = 0$，上式立即化簡為</p>
+    $$\iiint_E \|\nabla w\|^2\,dV = 0.$$
+    <p>由於 $\|\nabla w\|^2 \ge 0$ 且在 $E$ 上連續，其三重積分為零必蘊含在 $E$ 上處處有 $\|\nabla w\|^2 = 0$，從而 $\nabla w = \mathbf{0}$ 處處成立（若在某內點 $\|\nabla w\|\gt 0$，由局部保號性在該點周圍小球上積分將嚴格大於 $0$，矛盾）。因此 $w$ 在連通區域 $E$ 上為常數；又因邊界 $\partial E$ 上 $w = 0$，故該常數必為 $0$，證得 $w \equiv 0$，即 $u_1 \equiv u_2$！$\blacksquare$</p>
+  </div></details>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、三大向量積分定理決策速查表</h2>
+
+<table>
+  <tr><th>題目給定積分型態</th><th>首選定理／策略</th><th>核心公式與適用條件</th></tr>
+  <tr><td>空間或平面曲線線積分，且檢測 $\nabla\times\mathbf{F}=\mathbf{0}$（單連通）</td><td><strong>線積分基本定理</strong>（<a href="lesson_15_向量場、線積分與保守場基本定理.html">第 15 課</a>）</td><td>$\int_C \nabla f\cdot d\mathbf{r} = f(B)-f(A)$；須確認定義域無奇異洞（非保守場不可套用）</td></tr>
+  <tr><td><strong>平面</strong>封閉曲線線積分 $\oint_C (P\,dx+Q\,dy)$</td><td><strong>Green 定理</strong>（第 16 課）</td><td>$\oint_{\partial D}(P\,dx+Q\,dy)=\iint_D(Q_x-P_y)\,dA$；須 $C^1$ 無奇異點，逆時針正定向；含奇異點須挖洞</td></tr>
+  <tr><td><strong>三維空間</strong>封閉曲線線積分 $\oint_C \mathbf{F}\cdot d\mathbf{r}$</td><td><strong>Stokes 定理</strong>（轉為簡單平面片旋度通量）</td><td>$\oint_{\partial S}\mathbf{F}\cdot d\mathbf{r}=\iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S}$；須在 $S$ 上 $C^1$，依右手定則配對法向與邊界方向</td></tr>
+  <tr><td>複雜開放曲面上的<strong>旋度通量</strong> $\iint_{S_1}(\nabla\times\mathbf{F})\cdot d\mathbf{S}$</td><td><strong>Stokes 共邊界曲面替換</strong>（換成平坦圓盤 $S_2$）</td><td>$\iint_{S_1}(\nabla\times\mathbf{F})\cdot d\mathbf{S}=\iint_{S_2}(\nabla\times\mathbf{F})\cdot d\mathbf{S}$；僅限旋度場（或無源場），且 $\partial S_1=\partial S_2$ 同定向</td></tr>
+  <tr><td><strong>封閉曲面</strong>外向通量 $\iint_{\partial E}\mathbf{F}\cdot d\mathbf{S}$</td><td><strong>Gauss 散度定理</strong>（化為立體三重積分）</td><td>$\iint_{\partial E}\mathbf{F}\cdot d\mathbf{S}=\iiint_E(\nabla\cdot\mathbf{F})\,dV$；須封閉、朝外法向且 $E$ 內處處 $C^1$；含原點奇異點改用挖球法 $S_\varepsilon$</td></tr>
+  <tr><td><strong>開放曲面</strong>一般向量場通量 $\iint_S \mathbf{F}\cdot d\mathbf{S}$</td><td><strong>補蓋法＋Gauss 散度定理</strong>（或直接參數化）</td><td>$\iint_S = \iiint_E(\nabla\cdot\mathbf{F})\,dV - \iint_{S_{\text{cap}}}\mathbf{F}\cdot d\mathbf{S}$；蓋子須取對立體朝外法向！</td></tr>
+</table>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、隨堂練習</h2>
+
+<ol class="practice">
+  <li><strong>三維旋度與散度計算</strong>：求向量場 $\mathbf{F}(x,y,z) = (x^2 y,\; y^2 z,\; z^2 x)$ 的旋度 $\nabla\times\mathbf{F}$ 與散度 $\nabla\cdot\mathbf{F}$。<div class="answer-space"></div></li>
+  <li><strong>旋度之散度恆為零驗證</strong>：對向量場 $\mathbf{F}(x,y,z) = (e^{xy},\; \sin(yz),\; x^2 z)$，直接展開計算 $\nabla\times\mathbf{F}$ 並驗證 $\nabla\cdot(\nabla\times\mathbf{F}) = 0$。<div class="answer-space"></div></li>
+  <li><strong>Stokes 定理基本應用</strong>：設 $C$ 為位於平面 $z=5$ 上的圓周 $x^2+y^2=9$（俯視逆時針），利用 Stokes 定理計算 $\displaystyle\oint_C \bigl(-y\,dx + x\,dy + (x^2+y^2)\,dz\bigr)$。<div class="answer-space"></div></li>
+  <li><strong>共邊界曲面替換技巧</strong>：設 $S$ 為上半球面 $x^2+y^2+z^2=4\ (z\ge 0)$，取朝上法向，向量場 $\mathbf{F}(x,y,z) = (-y+z^2,\; 2x+z^3,\; xyz)$。以共邊界替換技巧求 $\displaystyle\iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S}$。<div class="answer-space"></div></li>
+  <li><strong>Gauss 散度定理（圓柱體）</strong>：求向量場 $\mathbf{F}(x,y,z) = (2x,\,3y,\,4z)$ 穿出封閉實心圓柱 $E: x^2+y^2\le 4,\ 0\le z\le 5$ 之完整邊界 $\partial E$ 的外向通量。<div class="answer-space"></div></li>
+  <li><strong>Gauss 散度定理（球體）</strong>：求向量場 $\mathbf{F}(x,y,z) = (x^3,\,y^3,\,0)$ 穿出球面 $x^2+y^2+z^2=9$ 的外向通量。<div class="answer-space"></div></li>
+  <li><strong>開放曲面補蓋法</strong>：設 $S$ 為開放拋物面 $z = 1 - x^2 - y^2\ (z\ge 0)$，取朝上法向。利用補蓋法求 $\mathbf{F}(x,y,z) = (x,\,y,\,2z+1)$ 穿過 $S$ 的通量。<div class="answer-space"></div></li>
+  <li><strong>平方反比場通量</strong>：求向量場 $\mathbf{F}(\mathbf{r}) = \dfrac{5\mathbf{r}}{\|\mathbf{r}\|^3}$ 穿出封閉橢球面 $\dfrac{x^2}{4}+\dfrac{y^2}{9}+\dfrac{z^2}{16}=1$ 的外向通量。<div class="answer-space"></div></li>
+</ol>
+
+<details><summary>看隨堂練習完整解答</summary><div>
+  <ol>
+    <li><strong>步驟一（旋度計算）</strong>：設 $P = x^2 y$、$Q = y^2 z$、$R = z^2 x$，依三維旋度行列式公式逐分量求偏導數：
+    $$\begin{aligned}
+    R_y - Q_z &= \frac{\partial}{\partial y}(z^2 x) - \frac{\partial}{\partial z}(y^2 z) = 0 - y^2 = -y^2, \\
+    P_z - R_x &= \frac{\partial}{\partial z}(x^2 y) - \frac{\partial}{\partial x}(z^2 x) = 0 - z^2 = -z^2, \\
+    Q_x - P_y &= \frac{\partial}{\partial x}(y^2 z) - \frac{\partial}{\partial y}(x^2 y) = 0 - x^2 = -x^2.
+    \end{aligned}$$
+    故 $\nabla\times\mathbf{F} = (-y^2,\,-z^2,\,-x^2)$。<br>
+    <strong>步驟二（散度計算）</strong>：$\nabla\cdot\mathbf{F} = P_x + Q_y + R_z = 2xy + 2yz + 2zx$。</li>
+    <li><strong>步驟一（求旋度三分量）</strong>：設 $P = e^{xy}$、$Q = \sin(yz)$、$R = x^2 z$，分別計算偏導數：$R_y = 0$、$Q_z = y\cos(yz)$、$P_z = 0$、$R_x = 2xz$、$Q_x = 0$、$P_y = x e^{xy}$。因此
+    $$\nabla\times\mathbf{F} = \bigl(0 - y\cos(yz),\; 0 - 2xz,\; 0 - x e^{xy}\bigr) = \bigl(-y\cos(yz),\; -2xz,\; -x e^{xy}\bigr).$$
+    <strong>步驟二（驗證散度恆為零）</strong>：注意第一分量不含 $x$、第二分量不含 $y$、第三分量不含 $z$，故取散度得
+    $$\nabla\cdot(\nabla\times\mathbf{F}) = \frac{\partial}{\partial x}\bigl(-y\cos(yz)\bigr) + \frac{\partial}{\partial y}(-2xz) + \frac{\partial}{\partial z}(-x e^{xy}) = 0 + 0 + 0 = 0.$$</li>
+    <li><strong>步驟一（計算旋度）</strong>：設 $\mathbf{F} = (-y,\, x,\, x^2+y^2)$，逐項求偏導數得
+    $$\nabla\times\mathbf{F} = \bigl(2y - 0,\; 0 - 2x,\; 1 - (-1)\bigr) = (2y,\,-2x,\,2).$$
+    <strong>步驟二（套用 Stokes 定理）</strong>：取位於平面 $z=5$ 上的平坦圓盤 $S: x^2+y^2\le 9,\,z=5$。因 $C$ 俯視逆時針，由右手定則取朝上單位法向量 $\mathbf{n}=(0,0,1)$，此時 $(\nabla\times\mathbf{F})\cdot\mathbf{n} = 2$，且 $dS = dA$，故
+    $$\oint_C \mathbf{F}\cdot d\mathbf{r} = \iint_S (\nabla\times\mathbf{F})\cdot\mathbf{n}\,dS = \iint_{x^2+y^2\le 9} 2\,dA = 2\cdot(\pi\cdot 3^2) = 18\pi.$$</li>
+    <li><strong>步驟一（共邊界曲面替換）</strong>：上半球面 $S$ 與平坦圓盤 $S_2: z=0,\,x^2+y^2\le 4$ 共享同一條赤道邊界圓 $C: x^2+y^2=4,\,z=0$；依右手定則，當兩者皆取朝上法向時，$C$ 均為俯視逆時針正定向。由 Stokes 定理推論 1(1)，兩曲面上的旋度通量完全相等。<br>
+    <strong>步驟二（在 $S_2$ 上計算旋度通量）</strong>：在平坦圓盤 $S_2$ 上單位法向量為 $\mathbf{n}_2 = (0,0,1)$，故只需計算旋度的第三分量：
+    $$(\nabla\times\mathbf{F})\cdot(0,0,1) = Q_x - P_y = \frac{\partial}{\partial x}(2x+z^3) - \frac{\partial}{\partial y}(-y+z^2) = 2 - (-1) = 3.$$
+    代回面積積分得
+    $$\iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S} = \iint_{S_2}(\nabla\times\mathbf{F})\cdot d\mathbf{S} = \iint_{x^2+y^2\le 4} 3\,dA = 3\cdot(\pi\cdot 2^2) = 12\pi.$$</li>
+    <li><strong>步驟一（求散度）</strong>：因 $\mathbf{F}=(2x,3y,4z)$ 在實心圓柱 $E$ 上處處光滑，計算散度得常數 $\nabla\cdot\mathbf{F} = 2 + 3 + 4 = 9$。<br>
+    <strong>步驟二（套用 Gauss 散度定理）</strong>：圓柱底半徑 $r=2$、高 $h=5$，體積 $V(E) = \pi r^2 h = \pi(2^2)(5) = 20\pi$。由散度定理得外向總通量：
+    $$\iint_{\partial E}\mathbf{F}\cdot d\mathbf{S} = \iiint_E 9\,dV = 9\,V(E) = 9\cdot 20\pi = 180\pi.$$</li>
+    <li><strong>步驟一（求散度並化為球坐標）</strong>：$\nabla\cdot\mathbf{F} = 3x^2 + 3y^2 = 3\rho^2\sin^2\phi$。<br>
+    <strong>步驟二（在實心球 $B_3: 0\le\rho\le 3$ 上計算三重積分）</strong>：由 Gauss 散度定理與第 14 課球坐標體積微元 $dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta$：
+    $$\iint_{\partial B_3}\mathbf{F}\cdot d\mathbf{S} = \int_0^{2\pi}\int_0^\pi\int_0^3 (3\rho^2\sin^2\phi)\rho^2\sin\phi\,d\rho\,d\phi\,d\theta = 3\cdot(2\pi)\cdot\left(\int_0^\pi\sin^3\phi\,d\phi\right)\left[\frac{\rho^5}{5}\right]_0^3 = 6\pi\cdot\frac{4}{3}\cdot\frac{243}{5} = \frac{1944\pi}{5}.$$</li>
+    <li><strong>步驟一（補底蓋湊成封閉立體）</strong>：在拋物面 $S: z = 1 - x^2 - y^2\ (z\ge 0)$ 下方補上平坦底蓋 $S_{\text{cap}}: z=0,\ x^2+y^2\le 1$，使 $S\cup S_{\text{cap}} = \partial E$ 封閉。注意對立體 $E$ 而言，頂面 $S$ 外法向朝上，底蓋 $S_{\text{cap}}$ 外法向必須<strong>朝下</strong>，即 $\mathbf{n}_{\text{cap}} = (0,0,-1)$。<br>
+    <strong>步驟二（以散度定理算封閉總通量）</strong>：$\nabla\cdot\mathbf{F} = 1 + 1 + 2 = 4$。立體體積以柱坐標計算：
+    $$V(E) = \int_0^{2\pi}\int_0^1 (1-r^2)\,r\,dr\,d\theta = 2\pi\left[\frac{r^2}{2} - \frac{r^4}{4}\right]_0^1 = 2\pi\left(\frac{1}{4}\right) = \frac{\pi}{2},$$
+    故封閉總通量 $\iint_{\partial E}\mathbf{F}\cdot d\mathbf{S} = \iiint_E 4\,dV = 4\cdot\dfrac{\pi}{2} = 2\pi$。<br>
+    <strong>步驟三（扣除底蓋通量）</strong>：在底蓋 $z=0$ 上 $\mathbf{F}(x,y,0) = (x,y,1)$，故 $\mathbf{F}\cdot\mathbf{n}_{\text{cap}} = (x,y,1)\cdot(0,0,-1) = -1$，底蓋通量為
+    $$\iint_{S_{\text{cap}}}\mathbf{F}\cdot d\mathbf{S} = \iint_{x^2+y^2\le 1} (-1)\,dA = -\pi.$$
+    因此開放拋物面 $S$ 的通量為 $2\pi - (-\pi) = 3\pi$。</li>
+    <li><strong>步驟一（檢查奇異點位置）</strong>：將原點 $(0,0,0)$ 代入橢球不等式得 $\frac{0}{4}+\frac{0}{9}+\frac{0}{16} = 0 \lt 1$，確認奇異點原點嚴格落在橢球內部，不可直接套用散度定理得 $0$。<br>
+    <strong>步驟二（挖球變形法）</strong>：在橢球內部挖去以原點為中心、半徑 $\varepsilon\lt 2$ 的小球 $B_\varepsilon$。在兩曲面夾層 $E_\varepsilon$ 上 $\nabla\cdot\mathbf{F} = 5\nabla\cdot(\mathbf{r}/\|\mathbf{r}\|^3) = 0$，由例題 13 之挖球變形結果與線性性，穿出橢球面的外向總通量等於穿出小球 $S_\varepsilon$ 的外向通量：
+    $$\iint_S \frac{5\mathbf{r}}{\|\mathbf{r}\|^3}\cdot d\mathbf{S} = 5\iint_{S_\varepsilon}\frac{\mathbf{r}}{\|\mathbf{r}\|^3}\cdot d\mathbf{S} = 5\cdot 4\pi = 20\pi.$$</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 八 ===================== -->
+<h2>八、課後習題</h2>
+
+<ol class="practice">
+  <li><strong>三維微分算子計算</strong>：計算向量場 $\mathbf{F}(x,y,z) = (x^2 z,\; -2y z^3,\; x y^2 z)$ 的旋度 $\nabla\times\mathbf{F}$ 與散度 $\nabla\cdot\mathbf{F}$。</li>
+  <li><strong>Stokes 定理（斜面截圓柱）</strong>：設 $C$ 為傾斜平面 $x+y+z=2$ 與圓柱 $x^2+y^2=1$ 的交線（俯視逆時針），求 $\displaystyle\oint_C \bigl(z\,dx + x\,dy + y\,dz\bigr)$。</li>
+  <li><strong>Stokes 定理（空間三角形）</strong>：計算 $\displaystyle\oint_C \bigl((x+y^2)\,dx + (y+z^2)\,dy + (z+x^2)\,dz\bigr)$，其中 $C$ 為連接 $(1,0,0)\to(0,2,0)\to(0,0,2)\to(1,0,0)$ 的三角形邊界。</li>
+  <li><strong>Stokes 共邊界替換</strong>：設 $S$ 為拋物面 $z = 9 - x^2 - y^2\ (z\ge 0)$，取朝上法向，向量場 $\mathbf{F} = (-y+yz,\; x-xz,\; e^{x^2+y^2})$。計算 $\displaystyle\iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S}$。</li>
+  <li><strong>無邊界閉曲面旋度通量</strong>：設 $S$ 為完整球面 $x^2+y^2+z^2=16$，向量場 $\mathbf{F}=(x^2 y,\,y^2 z,\,z^2 x)$。請分別用推論 1(2) 與 Gauss 散度定理兩種觀點說明為何 $\displaystyle\iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S} = 0$。</li>
+  <li><strong>Gauss 散度定理（四面體）</strong>：求向量場 $\mathbf{F}(x,y,z) = (x^2,\,y^2,\,z^2)$ 穿出第一卦限四面體 $E: x,y,z\ge 0,\ x+y+z\le 1$ 封閉邊界 $\partial E$ 的外向通量。</li>
+  <li><strong>Gauss 散度定理（圓錐截球甜筒）</strong>：求 $\mathbf{F}(x,y,z) = (x^3,\,y^3,\,z^3)$ 穿出冰淇淋甜筒立體 $E: 0\le\rho\le 2,\ 0\le\phi\le\dfrac{\pi}{3},\ 0\le\theta\le 2\pi$ 封閉邊界 $\partial E$ 的外向通量。</li>
+  <li><strong>開放圓柱側壁（補雙蓋法）</strong>：設 $S$ 為開放圓柱側壁 $x^2+y^2=4,\ 0\le z\le 3$（不含上下圓盤），取朝外法向。利用「補上下雙蓋＋散度定理」計算 $\mathbf{F}(x,y,z) = (x^3+yz,\; y^3-xz,\; z^2)$ 穿過側壁 $S$ 的通量。</li>
+  <li><strong>多點源奇異場通量</strong>：設 $\mathbf{r}_1=(1,0,0)$、$\mathbf{r}_2=(-1,0,0)$，考慮向量場
+  $$\mathbf{F}(\mathbf{r}) = \frac{2(\mathbf{r}-\mathbf{r}_1)}{\|\mathbf{r}-\mathbf{r}_1\|^3} - \frac{3(\mathbf{r}-\mathbf{r}_2)}{\|\mathbf{r}-\mathbf{r}_2\|^3}.$$
+  求 $\mathbf{F}$ 穿出球面 $S: x^2+y^2+z^2=9$ 的總外向通量。</li>
+  <li><strong>奇異點在封閉曲面外部</strong>：求平方反比場 $\mathbf{F}(\mathbf{r}) = \dfrac{\mathbf{r}}{\|\mathbf{r}\|^3}$ 穿出偏心球面 $(x-5)^2 + y^2 + z^2 = 4$ 的總外向通量，並說明為何與例題 13 不同。</li>
+  <li><strong>【進階證明】常向量外積場的閉曲面通量</strong>：設 $\mathbf{a}=(a_1,a_2,a_3)$ 為任意常向量，$\mathbf{r}=(x,y,z)$ 為位置向量。利用 Gauss 散度定理證明對任意封閉邊界 $\partial E$ 恆有 $\displaystyle\iint_{\partial E}(\mathbf{a}\times\mathbf{r})\cdot d\mathbf{S} = 0$。</li>
+  <li><strong>【進階驗證】三維調和函數 $u(\mathbf{r})=\dfrac{1}{\|\mathbf{r}\|}$ 與邊值唯一性</strong>：驗證在去心空間 $\mathbb{R}^3\setminus\{\mathbf{0}\}$ 上，基本重力／靜電位勢 $u(x,y,z) = (x^2+y^2+z^2)^{-1/2}$ 處處滿足三維 Laplace 方程式 $\nabla^2 u = 0$，並說明為何這與例題 25（閉立體內的<strong>調和函數</strong>若邊界值為零，則處處為零）不矛盾。</li>
+</ol>
+
+<details><summary>看課後習題完整解答</summary><div>
+  <ol>
+    <li><strong>旋度</strong>：令 $P=x^2 z$、$Q=-2yz^3$、$R=xy^2 z$，逐項求偏導數：
+    $$R_y - Q_z = 2xyz - (-6yz^2) = 2xyz + 6yz^2,\quad P_z - R_x = x^2 - y^2 z,\quad Q_x - P_y = 0 - 0 = 0,$$
+    故 $\nabla\times\mathbf{F} = (2xyz + 6yz^2,\; x^2 - y^2 z,\; 0)$。<br>
+    <strong>散度</strong>：$\nabla\cdot\mathbf{F} = P_x + Q_y + R_z = 2xz - 2z^3 + xy^2$。</li>
+    <li><strong>步驟一（求旋度）</strong>：對 $\mathbf{F}=(z,x,y)$，計算得 $\nabla\times\mathbf{F} = (1-0,\; 1-0,\; 1-0) = (1,1,1)$。<br>
+    <strong>步驟二（選取平面片並套用 Stokes 定理）</strong>：取傾斜平面 $S: z = g(x,y) = 2 - x - y$ 落在圓柱內部之部分，其 $xy$ 投影為單位圓盤 $D: x^2+y^2\le 1$。因 $C$ 俯視逆時針，取朝上法向量微元 $d\mathbf{S} = (-g_x,-g_y,1)\,dA = (1,1,1)\,dA$。故
+    $$\oint_C \mathbf{F}\cdot d\mathbf{r} = \iint_D (1,1,1)\cdot(1,1,1)\,dA = \iint_D 3\,dA = 3\cdot\pi(1^2) = 3\pi.$$</li>
+    <li><strong>步驟一（求旋度）</strong>：對 $\mathbf{F}=(x+y^2,\; y+z^2,\; z+x^2)$，逐項計算偏導數得
+    $$\nabla\times\mathbf{F} = (0 - 2z,\; 0 - 2x,\; 0 - 2y) = (-2z,\,-2x,\,-2y).$$
+    <strong>步驟二（求三角形所在平面與法向）</strong>：三頂點 $(1,0,0),(0,2,0),(0,0,2)$ 共面於平面 $S: 2x+y+z=2$，即 $z = 2-2x-y$。由 $(1,0,0)\to(0,2,0)\to(0,0,2)$ 依右手定則取朝上法向微元 $d\mathbf{S} = (2,1,1)\,dA$，投影區域為 $D_{xy}: x\ge 0,\,y\ge 0,\,2x+y\le 2$（面積為 $\frac{1}{2}\cdot 1\cdot 2 = 1$，形心 $\left(\frac13,\frac23\right)$）。<br>
+    <strong>步驟三（計算通量）</strong>：在平面 $S$ 上 $(\nabla\times\mathbf{F})\cdot(2,1,1) = -4z-2x-2y = -8+6x+2y$。一次函數的積分等於形心處的值乘以面積，故
+    $$\oint_C \mathbf{F}\cdot d\mathbf{r} = \iint_{D_{xy}} (-8+6x+2y)\,dA = \left(-8+2+\frac{4}{3}\right)\cdot 1 = -\frac{14}{3}.$$</li>
+    <li><strong>步驟一（共邊界曲面替換）</strong>：拋物面 $S: z = 9-x^2-y^2\ (z\ge 0)$ 的邊界為 $xy$ 平面上的圓周 $C: x^2+y^2=9,\,z=0$。以平坦圓盤 $S_2: z=0,\,x^2+y^2\le 9$（同樣取朝上單位法向 $\mathbf{n}_2 = (0,0,1)$）替換 $S$，兩者同邊界且同定向。<br>
+    <strong>步驟二（計算圓盤上的旋度通量）</strong>：只需計算旋度第三分量 $Q_x - P_y = \dfrac{\partial}{\partial x}(x-xz) - \dfrac{\partial}{\partial y}(-y+yz) = (1-z) - (-1+z) = 2 - 2z$。在平坦圓盤 $z=0$ 上，此值恆為 $2$，故
+    $$\iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S} = \iint_{S_2} 2\,dA = 2\cdot(\pi\cdot 3^2) = 18\pi.$$</li>
+    <li><strong>觀點一（Stokes 定理推論 1(2)）</strong>：完整球面 $S$ 是沒有邊界的封閉曲面。沿赤道圓 $C$ 將球面切成上半球 $S_+$ 與下半球 $S_-$（皆取朝外法向）；依右手定則，$S_+$ 誘導出赤道逆時針定向 $+C$，而 $S_-$ 誘導出赤道順時針定向 $-C$。套用 Stokes 定理相加得 $\iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S} = \oint_{+C}\mathbf{F}\cdot d\mathbf{r} + \oint_{-C}\mathbf{F}\cdot d\mathbf{r} = 0$。<br>
+    <strong>觀點二（Gauss 散度定理＋定理 1(2)）</strong>：因多項式向量場 $\mathbf{F}\in C^\infty$，由定理 1(2) 知 $\nabla\cdot(\nabla\times\mathbf{F})\equiv 0$。對實心球 $B_4$ 套用 Gauss 散度定理立得 $\iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S} = \iiint_{B_4}\nabla\cdot(\nabla\times\mathbf{F})\,dV = \iiint_{B_4} 0\,dV = 0$。</li>
+    <li><strong>步驟一（散度定理轉三重積分）</strong>：$\nabla\cdot\mathbf{F} = 2x + 2y + 2z = 2(x+y+z)$。由 Gauss 散度定理，外向通量等於 $\iiint_E 2(x+y+z)\,dV$。<br>
+    <strong>步驟二（利用對稱性與逐次積分計算）</strong>：四面體 $E: 0\le x\le 1,\ 0\le y\le 1-x,\ 0\le z\le 1-x-y$ 對 $x,y,z$ 完全對稱，故 $\iiint_E x\,dV = \iiint_E y\,dV = \iiint_E z\,dV$。直接計算 $\iiint_E x\,dV$：
+    $$\int_0^1 x\left[\int_0^{1-x}(1-x-y)\,dy\right]dx = \int_0^1 x\cdot\frac{(1-x)^2}{2}\,dx = \frac{1}{2}\int_0^1 (x - 2x^2 + x^3)\,dx = \frac{1}{2}\left(\frac{1}{2} - \frac{2}{3} + \frac{1}{4}\right) = \frac{1}{24}.$$
+    因此總外向通量為 $2\cdot 3\cdot\dfrac{1}{24} = \dfrac{1}{4}$。</li>
+    <li><strong>步驟一（求散度並轉球坐標）</strong>：$\nabla\cdot\mathbf{F} = 3x^2 + 3y^2 + 3z^2 = 3\rho^2$。由 Gauss 散度定理，外向通量等於 $E$ 上的三重積分。<br>
+    <strong>步驟二（分離變數計算球坐標積分）</strong>：將 $dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta$ 代入甜筒區域 $0\le\rho\le 2,\ 0\le\phi\le\frac{\pi}{3},\ 0\le\theta\le 2\pi$：
+    $$\int_0^{2\pi}\int_0^{\pi/3}\int_0^2 3\rho^2\cdot\rho^2\sin\phi\,d\rho\,d\phi\,d\theta = 3\left(\int_0^{2\pi}d\theta\right)\left(\int_0^{\pi/3}\sin\phi\,d\phi\right)\left(\int_0^2\rho^4\,d\rho\right) = 3(2\pi)\left(1-\frac{1}{2}\right)\left(\frac{32}{5}\right) = \frac{96\pi}{5}.$$</li>
+    <li><strong>步驟一（補上下雙蓋並計算雙蓋通量）</strong>：在圓柱側壁 $S$ 補上頂蓋 $S_{\text{top}}: z=3,\,r\le 2$（對立體朝外法向 $\mathbf{n}_{\text{top}}=(0,0,1)$）與底蓋 $S_{\text{bot}}: z=0,\,r\le 2$（對立體朝外法向 $\mathbf{n}_{\text{bot}}=(0,0,-1)$）。
+    <ul>
+      <li>頂蓋通量：在 $z=3$ 上 $\mathbf{F}\cdot(0,0,1) = z^2 = 9$，故 $\iint_{S_{\text{top}}}\mathbf{F}\cdot d\mathbf{S} = 9\cdot(\pi\cdot 2^2) = 36\pi$。</li>
+      <li>底蓋通量：在 $z=0$ 上 $\mathbf{F}\cdot(0,0,-1) = -z^2 = 0$，故 $\iint_{S_{\text{bot}}}\mathbf{F}\cdot d\mathbf{S} = 0$。</li>
+    </ul>
+    <strong>步驟二（散度定理算封閉圓柱總通量）</strong>：$\nabla\cdot\mathbf{F} = 3x^2 + 3y^2 + 2z = 3r^2 + 2z$，於圓柱 $0\le r\le 2,\,0\le z\le 3$ 上以柱坐標積分：
+    $$\int_0^{2\pi}\int_0^2\int_0^3 (3r^2+2z)\,r\,dz\,dr\,d\theta = 2\pi\int_0^2 \bigl[3r^3 z + r z^2\bigr]_0^3\,dr = 2\pi\int_0^2 (9r^3 + 9r)\,dr = 2\pi\left[\frac{9r^4}{4} + \frac{9r^2}{2}\right]_0^2 = 2\pi(36+18) = 108\pi.$$
+    <strong>步驟三（扣除雙蓋）</strong>：側壁 $S$ 的外向通量 $= 108\pi - 36\pi - 0 = 72\pi$。</li>
+    <li><strong>步驟一（判斷奇異點是否在球內）</strong>：球面 $S: x^2+y^2+z^2=9$ 半徑為 $3$，而 $\|\mathbf{r}_1\| = 1 \lt 3$、$\|\mathbf{r}_2\| = 1 \lt 3$，兩奇異點皆嚴格位於球面內部。<br>
+    <strong>步驟二（雙小球挖除與線性疊加）</strong>：分別以 $\mathbf{r}_1$ 與 $\mathbf{r}_2$ 為球心作半徑 $\varepsilon = \frac{1}{4}$ 的兩個互不相交小球 $B_{\varepsilon}(\mathbf{r}_1), B_{\varepsilon}(\mathbf{r}_2)$。在扣除此二小球後的區域 $E_\varepsilon$ 上處處 $\nabla\cdot\mathbf{F} = 0$，套用散度定理並由線性疊加得：
+    $$\iint_S \mathbf{F}\cdot d\mathbf{S} = 2\iint_{S_\varepsilon(\mathbf{r}_1)}\frac{\mathbf{r}-\mathbf{r}_1}{\|\mathbf{r}-\mathbf{r}_1\|^3}\cdot d\mathbf{S} - 3\iint_{S_\varepsilon(\mathbf{r}_2)}\frac{\mathbf{r}-\mathbf{r}_2}{\|\mathbf{r}-\mathbf{r}_2\|^3}\cdot d\mathbf{S} = 2(4\pi) - 3(4\pi) = -4\pi.$$</li>
+    <li><strong>步驟一（檢查奇異點位置）</strong>：將原點 $(0,0,0)$ 代入偏心球面方程左側得 $(0-5)^2 + 0^2 + 0^2 = 25 \gt 4$，可見奇異點原點嚴格位於偏心球體<strong>外部</strong>（該球體僅佔據 $x\in[3,7]$）。<br>
+    <strong>步驟二（直接套用 Gauss 散度定理）</strong>：整個閉球體 $E$ 內部處處無奇異點且 $\mathbf{F}\in C^\infty(E)$，由例題 13(1) 知其上處處 $\nabla\cdot\mathbf{F}\equiv 0$，故可直接套用 Gauss 散度定理：
+    $$\iint_{\partial E}\mathbf{F}\cdot d\mathbf{S} = \iiint_E 0\,dV = 0.$$
+    這與例題 13 截然不同：例題 13 的曲面<strong>包住</strong>奇異點（無法直接套散度定理，通量為 $4\pi$），本題的曲面<strong>未包住</strong>奇異點（流線自一側穿入必自另一側等量穿出，淨通量為 $0$）。</li>
+    <li><strong>證明</strong>：依三維向量外積定義展開向量場：
+    $$\mathbf{a}\times\mathbf{r} = \begin{vmatrix}\mathbf{i} & \mathbf{j} & \mathbf{k} \\ a_1 & a_2 & a_3 \\ x & y & z\end{vmatrix} = (a_2 z - a_3 y,\; a_3 x - a_1 z,\; a_1 y - a_2 x).$$
+    計算其散度時，第一分量不含 $x$、第二分量不含 $y$、第三分量不含 $z$，故
+    $$\nabla\cdot(\mathbf{a}\times\mathbf{r}) = \frac{\partial}{\partial x}(a_2 z - a_3 y) + \frac{\partial}{\partial y}(a_3 x - a_1 z) + \frac{\partial}{\partial z}(a_1 y - a_2 x) = 0 + 0 + 0 = 0.$$
+    又因 $\mathbf{a}\times\mathbf{r}$ 為多項式向量場，在任意有界立體 $E$ 上處處光滑，由 Gauss 散度定理立得 $\displaystyle\iint_{\partial E}(\mathbf{a}\times\mathbf{r})\cdot d\mathbf{S} = \iiint_E 0\,dV = 0$。$\blacksquare$</li>
+    <li><strong>第一步（驗證三維調和性）</strong>：記 $\rho = \sqrt{x^2+y^2+z^2}\gt 0$，由連鎖律計算一階偏導數：
+    $$\frac{\partial}{\partial x}\left(\rho^{-1}\right) = -\rho^{-2}\frac{\partial\rho}{\partial x} = -\rho^{-2}\cdot\frac{x}{\rho} = -\frac{x}{\rho^3}.$$
+    對 $y,z$ 同理可得 $\nabla\left(\rho^{-1}\right) = -\dfrac{\mathbf{r}}{\rho^3}$。再取散度即得 Laplacian：
+    $$\nabla^2\left(\rho^{-1}\right) = \nabla\cdot\left(\nabla(\rho^{-1})\right) = -\nabla\cdot\left(\frac{\mathbf{r}}{\rho^3}\right) = 0$$
+    （最後一步直接引用例題 13(1) 已證之 $\nabla\cdot(\mathbf{r}/\rho^3) = 0$）。<br>
+    <strong>第二步（說明為何與例題 25 不矛盾）</strong>：例題 25 要求函數 $u$ 在整個封閉有界立體 $E$ 上處處屬於 $C^2$ 且在邊界 $\partial E$ 上 $u\equiv 0$。然而 $u(\mathbf{r}) = 1/\rho$ 在原點處發散無定義（不能在含原點的閉立體上為 $C^2$）；而若選取不含原點的有界閉立體 $E$，則其邊界 $\partial E$ 上 $1/\rho\gt 0$ 恆不為零，因此兩者前提條件皆不衝突。</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 九 ===================== -->
+<h2>九、重點整理</h2>
+
+<table>
+  <tr><th>核心主題</th><th>核心定理／公式</th><th>關鍵條件與提醒</th></tr>
+  <tr><td>一、三維旋度與散度</td><td>$\nabla\times\mathbf{F}=(R_y-Q_z,\,P_z-R_x,\,Q_x-P_y)$；$\nabla\cdot\mathbf{F}=P_x+Q_y+R_z$；$\nabla\times(\nabla f)=\mathbf{0}$；$\nabla\cdot(\nabla\times\mathbf{F})=0$</td><td>兩恆等式由第 10 課 Clairaut 定理完整證明；去軸／去心空間存在拓撲反例</td></tr>
+  <tr><td>二、Stokes 定理</td><td>$\iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S}=\oint_{\partial S}\mathbf{F}\cdot d\mathbf{r}$</td><td>圖形曲面 $z=g(x,y)$ 版完整證明；右手定則定向；善用共邊界替換與閉曲面通量為 $0$</td></tr>
+  <tr><td>三、Gauss 散度定理</td><td>$\iiint_E(\nabla\cdot\mathbf{F})\,dV=\iint_{\partial E}\mathbf{F}\cdot d\mathbf{S}$；$V(E)=\frac{1}{3}\iint_{\partial E}\mathbf{r}\cdot d\mathbf{S}$</td><td>三方向簡單立體 $P,Q,R$ 三分量完整證明；開放曲面必補蓋；原點奇異場挖球得 $4\pi$</td></tr>
+  <tr><td>四、Green 恆等式與大統一</td><td>$\iiint_E(u\nabla^2 v+\nabla u\cdot\nabla v)\,dV=\iint_{\partial E}u\frac{\partial v}{\partial n}\,dS$；1D → 2D → 3D 統一結構</td><td>區域內導數積分 $=$ 邊界上原值積分；廣義微分形式版 $\int_\Omega d\omega=\int_{\partial\Omega}\omega$ 留待微分流形</td></tr>
+</table>
+
+<div class="box ext">
+  <span class="label">🎓 全冊 17 課畢業總結：從 $\varepsilon$-$\delta$ 到向量微積分大統一的壯闊旅程</span>
+  <p>恭喜你走完《大學微積分》全冊 17 課的完整征途！回望這段從一維實數線一路攀登至三維向量場的旅程，你已親手建構了現代科學與工程最強大的數學引擎：</p>
+  <ul>
+    <li><strong>第一階段・實數分析與單變數微分根基（第 1–4 課）</strong>：從實數完備性、$\varepsilon$-$\delta$ 嚴格極限與連續性起步，建立微分與中值定理體系，建構對數、指數與反三角等超越函數，並以達布上下和奠定黎曼積分與微積分基本定理（FTC I、II）的嚴格基石。</li>
+    <li><strong>第二階段・積分延伸、幾何曲線與無窮級數（第 5–8 課）</strong>：攻克瑕積分收斂判別與 Gamma、Beta 函數，以極坐標與參數方程刻畫平面曲線與面積弧長，並透過數項級數審斂法、冪級數收斂半徑與泰勒級數餘項估計，將函數化為可精確逼近的多項式展開。</li>
+    <li><strong>第三階段・空間幾何與多變數微分最佳化（第 9–12 課）</strong>：跨越維度進入三維空間，以二次曲面與 Frenet 標架描述空間曲線，建立 $\mathbb{R}^n$ 拓撲、全微分、Clairaut 混合偏導定理、梯度方向導數、多變數連鎖律、隱／反函數定理，並以 Hessian 矩陣與 Lagrange 乘數法系統求解約束極值。</li>
+    <li><strong>第四階段・多重積分與向量微積分大統一（第 13–17 課）</strong>：運用 Fubini 定理、極／柱／球坐標與 Jacobian 行列式征服二維與三維累積，最終在保守場線積分、Green 定理、參數曲面通量、Stokes 定理與 Gauss 散度定理的交響樂中，見證「<strong>區域內導數積分 $=$ 邊界上原值積分</strong>」的終極和諧。</li>
+  </ul>
+  <p>無論你下一步走向<strong>微分方程式、線性代數、複變分析、高等微積分、微分幾何</strong>，或是<strong>電磁學、流體力學、量子力學與機器學習最佳化</strong>，這十七課打下的嚴格推理、幾何直覺與精準計算能力，都將成為你最堅實的底氣。祝你在更廣闊的數學與科學世界裡一路乘風破浪！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_16_Green定理、參數曲面與曲面積分.html">&larr; 第 16 課 Green定理、參數曲面與曲面積分</a>
+  <a href="index.html">大學微積分目錄</a>
+  <a href="../index.html">回講義首頁</a>
+</footer>
+
+</div>
+</body>
+</html>

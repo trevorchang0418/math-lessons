@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大學微積分｜第 13 課 二重積分、極坐標變換與含參變數積分</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/lesson.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="page">
+<nav class="crumb"><a href="../index.html">數學講義</a> › <a href="index.html">大學微積分</a> › 第 13 課</nav>
+
+<header class="lesson">
+  <div class="tag">大學微積分・第 13 課</div>
+  <h1>二重積分、極坐標變換與含參變數積分</h1>
+</header>
+
+<div class="box goal">
+  <span class="label">🎯 學習目標</span>
+  <ul>
+    <li>建立<strong>矩形區域上二重黎曼積分</strong>的嚴格定義（分割網格、二重黎曼和、體積與面積意義），並熟練運用線性性、單調性、比較上下界估計、三角不等式與區域可加性等基本性質。</li>
+    <li>完整證明閉矩形上連續函數的 <strong>Fubini 定理</strong>（不跳步），區分 <strong>Type I（垂直掃描）與 Type II（水平掃描）</strong>一般有界區域，能由累次積分反繪區域並靈活施行<strong>積分次序交換</strong>，化解無法直接初等積分的難題。</li>
+    <li>從圓環扇形的精確面積差嚴格推導<strong>極坐標面積微元 $dA = r\,dr\,d\theta$</strong>，能迅速轉換圓盤、圓環、偏心圓、心臟線與玫瑰線等極坐標區域的二重積分。</li>
+    <li>兌現<a href="lesson_5_瑕積分、Gamma函數與積分之幾何物理應用.html">本冊第 5 課〈瑕積分、Gamma函數與積分之幾何物理應用〉</a>的跨單元承諾，以極坐標二重積分搭配內外接圓盤單調夾擠 $D_R \subset [-R,R]^2 \subset D_{\sqrt{2}R}$，嚴格補證<strong>高斯積分</strong> $\displaystyle\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}$ 與 $\Gamma\!\left(\frac{1}{2}\right)=\sqrt{\pi}$。</li>
+    <li>運用二重積分處理<strong>立體體積</strong>、<strong>非均勻平面薄板質量</strong>、<strong>質心坐標 $(\bar{x},\bar{y})$</strong>、<strong>轉動慣量 $I_x, I_y, I_0$</strong> 與迴轉半徑等幾何與物理應用。</li>
+    <li>完整證明固定上下限 $C^1$ 版本的 <strong>Leibniz 積分號下微分法則（Feynman 技巧）</strong>，推導變上下限一般公式，理解無界區間瑕積分版本的收斂條件限制，並能識別 Fubini 條件失效的典型反例。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">📌 先備知識與銜接地圖</span>
+  <p>本課正式開啟多變數積分學的大門，同時把前面十二課建立的實數完備性、單變數積分、極坐標幾何與多變數微分工具收束成一體：</p>
+  <ul>
+    <li><strong>Cantor 均勻連續定理</strong>（<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課〈實數完備性與極限嚴格理論〉</a>）與<strong>夾擠定理</strong>（<a href="../senior_grade3/lesson_6_數列的極限與無窮等比級數.html">高三第 6 課〈數列的極限與無窮等比級數〉</a>，本冊第 1 課銜接運用）：證明閉矩形 Fubini 定理與固定上下限 Leibniz 法則的核心分析引擎。</li>
+    <li><strong>Lagrange 中值定理</strong>（<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">本冊第 2 課〈中值定理體系、隱微分與牛頓法〉</a>）：控制差商 $\frac{f(x,t+h)-f(x,t)}{h}$ 以證得積分號下可微分。</li>
+    <li><strong>單變數黎曼積分、FTC I &amp; II 與積分技巧</strong>（<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課〈黎曼積分嚴格理論與系統積分技巧〉</a>）：達布和、變數代換、分部積分與微積分基本定理是計算所有累次積分的基礎。</li>
+    <li><strong>瑕積分與 Gamma 函數</strong>（<a href="lesson_5_瑕積分、Gamma函數與積分之幾何物理應用.html">本冊第 5 課〈瑕積分、Gamma函數與積分之幾何物理應用〉</a>）：本課將正式補齊第 5 課借用的 $\Gamma(\frac{1}{2})=\sqrt{\pi}$ 證明，並將質心概念推廣至非均勻密度薄板。</li>
+    <li><strong>極坐標方程式與經典極曲線</strong>（<a href="lesson_6_參數方程式與極坐標微積分.html">本冊第 6 課〈參數方程式與極坐標微積分〉</a>）：偏心圓、心臟線、玫瑰線的圖形繪製與交角判讀。</li>
+    <li><strong>多變數拓撲、緊緻集極值定理與連鎖律</strong>（<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課〈多變數函數的拓撲基礎、極限、連續與偏導數〉</a>、<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">第 11 課〈多變數連鎖律、梯度、方向導數與隱函數、反函數定理〉</a>）：高維緊緻集連續性質與多變數連鎖律（推導變上下限 Leibniz 公式）。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <span class="label">💡 全課故事線：把一維切片升維成二維累積，再回頭解開一維的千古難題</span>
+  <p>在第 4 課中，我們把線段 $[a,b]$ 切成細小的 $\Delta x_i$，用矩形長條逼近曲線下面積；現在，我們把二維平面區域 $D$ 切成細小的面積微元 $\Delta A_{ij}$，用無數根長方柱逼近曲面 $z=f(x,y)$ 底下的體積（或平面薄板的總質量）。看似只是多了一個變數，實際上卻帶來三場震撼的數學飛躍：</p>
+  <ol>
+    <li><strong>化二維為兩次一維（第一、二節）</strong>：直接算二維黎曼和極其繁瑣，但 <strong>Fubini 定理</strong>告訴我們，只要函數夠好，二重積分可以拆成兩次單變數積分！更神奇的是，你可以自由<strong>交換積分次序</strong>——原本完全積不出初等反導函數的 $\int e^{y^2}\,dy$，只要換個方向切片，瞬間迎刃而解。</li>
+    <li><strong>彎曲坐標與第 5 課的還願（第三、四節）</strong>：遇到圓盤、心臟線或 $x^2+y^2$ 時，直角坐標格線顯得格格不入；切換成<strong>極坐標</strong>並乘上關鍵的幾何伸縮因子 $r$（$dA = r\,dr\,d\theta$），不僅計算大幅簡化，更能透過「先升維成二重積分、再轉極坐標」的巧思，一舉攻克單變數微積分束手無策的<strong>高斯積分 $\int_{-\infty}^\infty e^{-x^2}\,dx=\sqrt{\pi}$</strong>，正式兌現第 5 課的承諾！</li>
+    <li><strong>物理建模與積分號下微分（第五、六節）</strong>：二重積分讓不均勻薄板的質量、質心與轉動慣量有了統一而精確的語言；最後，我們探索「含參變數積分」的 <strong>Leibniz 法則（Feynman 技巧）</strong>——把積分當作參數 $t$ 的函數來微分，連看似無從下手的 $\int_0^1 \frac{x^\alpha-1}{\ln x}\,dx$ 與高斯餘弦積分都能輕鬆拿下。</li>
+  </ol>
+</div>
+
+<!-- ===================== 一 ===================== -->
+<h2>一、矩形區域上的二重黎曼積分</h2>
+
+<h3>1.1 矩形分割、二重黎曼和與幾何意義</h3>
+<p>在<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課〈黎曼積分嚴格理論與系統積分技巧〉</a>中，我們針對閉區間 $[a,b]$ 上的有界函數建立了黎曼積分。現在將定義域從一維閉區間推廣到二維閉矩形 $R = [a,b]\times[c,d] = \{(x,y)\in\mathbb{R}^2 \mid a\le x\le b,\ c\le y\le d\}$。基本精神一脈相承：把 $R$ 縱橫切割成許多小矩形，在每塊小矩形上任選一個取樣點，用「高 $\times$ 底面積」估算每根小長方柱的體積並加總，最後讓所有小矩形的對角線同時趨近於 $0$。</p>
+
+<div class="box def">
+  <span class="label">📘 定義 1（矩形分割與二重黎曼積分）</span>
+  <p>設 $R = [a,b]\times[c,d]$ 為 $\mathbb{R}^2$ 中的閉矩形，$f:R\to\mathbb{R}$ 為定義在 $R$ 上的有界函數。</p>
+  <ol>
+    <li><strong>矩形分割（Partition）</strong>：分別取 $[a,b]$ 的分割 $P_x: a=x_0 \lt x_1 \lt \cdots \lt x_m=b$ 與 $[c,d]$ 的分割 $P_y: c=y_0 \lt y_1 \lt \cdots \lt y_n=d$，其笛卡兒積 $P = P_x \times P_y$ 將 $R$ 切割成 $mn$ 個閉子矩形
+    $$R_{ij} = [x_{i-1},x_i]\times[y_{j-1},y_j] \qquad (1\le i\le m,\ 1\le j\le n),$$
+    其邊長為 $\Delta x_i = x_i - x_{i-1}$、$\Delta y_j = y_j - y_{j-1}$，面積為 $\Delta A_{ij} = \Delta x_i\,\Delta y_j$。定義分割 $P$ 的<strong>網格大小（norm / mesh）</strong>為所有子矩形對角線長度的最大值：
+    $$\|P\| = \max_{\substack{1\le i\le m \\ 1\le j\le n}} \sqrt{(\Delta x_i)^2 + (\Delta y_j)^2}.$$</li>
+    <li><strong>二重黎曼和（Double Riemann Sum）</strong>：在每個子矩形 $R_{ij}$ 中任選一個取樣點 $(x_{ij}^*, y_{ij}^*)\in R_{ij}$，構成和式
+    $$S(f, P, \{x_{ij}^*,y_{ij}^*\}) = \sum_{i=1}^m \sum_{j=1}^n f(x_{ij}^*, y_{ij}^*)\,\Delta A_{ij}.$$</li>
+    <li><strong>二重黎曼積分</strong>：若存在唯一實數 $I$，使得對任意 $\varepsilon \gt 0$，皆存在 $\delta \gt 0$，只要分割 $P$ 滿足 $\|P\| \lt \delta$，不論取樣點 $(x_{ij}^*,y_{ij}^*)\in R_{ij}$ 如何選取，恆有
+    $$\left|\sum_{i=1}^m \sum_{j=1}^n f(x_{ij}^*, y_{ij}^*)\,\Delta A_{ij} - I\right| \lt \varepsilon,$$
+    則稱 $f$ 在 $R$ 上<strong>黎曼可積（Riemann integrable）</strong>，並稱 $I$ 為 $f$ 在 $R$ 上的<strong>二重積分（double integral）</strong>，記為
+    $$\iint_R f(x,y)\,dA \quad \text{或} \quad \iint_R f(x,y)\,dx\,dy = \lim_{\|P\|\to 0} \sum_{i=1}^m \sum_{j=1}^n f(x_{ij}^*, y_{ij}^*)\,\Delta A_{ij}.$$</li>
+  </ol>
+</div>
+
+<p>正如單變數定積分對應「有號面積」，二重積分具有鮮明的幾何意義：當 $f(x,y)\ge 0$ 時，$\iint_R f(x,y)\,dA$ 代表位於曲面 $z=f(x,y)$ 下方、$xy$ 平面上方、且底面為 $R$ 的立體<strong>體積</strong>；若 $f(x,y)$ 在 $R$ 上有正有負，則代表<strong>有號體積</strong>（$xy$ 平面上方計正、下方計負）。特別地，取常數函數 $f(x,y)\equiv 1$ 時，每一根長方柱高度皆為 $1$，其黎曼和恆等於 $\sum_{i,j} 1\cdot\Delta A_{ij} = (b-a)(d-c)$，因此 $\iint_R 1\,dA$ 就是區域 $R$ 的<strong>面積</strong>。</p>
+
+<figure>
+<svg viewBox="0 0 580 270" width="580" height="270" style="max-width:580px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="矩形區域分割網格與二重黎曼和體積柱示意圖">
+  <defs>
+    <marker id="arr1-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <text x="148" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">矩形分割網格 P = Pₓ × Pᵧ</text>
+  <line x1="36" y1="228" x2="268" y2="228" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#arr1-ax)"/>
+  <line x1="50" y1="242" x2="50" y2="38" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#arr1-ax)"/>
+  <text x="272" y="232" font-size="12.5" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="45" y="32" font-size="12.5" fill="#5f6b7a" font-style="italic">y</text>
+  <rect x="162" y="110" width="40" height="42" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/>
+  <line x1="82" y1="68" x2="82" y2="194" stroke="#2f5d8a" stroke-width="1.1"/>
+  <line x1="122" y1="68" x2="122" y2="194" stroke="#2f5d8a" stroke-width="1.1"/>
+  <line x1="162" y1="68" x2="162" y2="194" stroke="#2f5d8a" stroke-width="1.1"/>
+  <line x1="202" y1="68" x2="202" y2="194" stroke="#2f5d8a" stroke-width="1.1"/>
+  <line x1="242" y1="68" x2="242" y2="194" stroke="#2f5d8a" stroke-width="1.1"/>
+  <line x1="82" y1="194" x2="242" y2="194" stroke="#2f5d8a" stroke-width="1.1"/>
+  <line x1="82" y1="152" x2="242" y2="152" stroke="#2f5d8a" stroke-width="1.1"/>
+  <line x1="82" y1="110" x2="242" y2="110" stroke="#2f5d8a" stroke-width="1.1"/>
+  <line x1="82" y1="68" x2="242" y2="68" stroke="#2f5d8a" stroke-width="1.1"/>
+  <rect x="82" y="68" width="160" height="126" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+  <line x1="82" y1="194" x2="82" y2="228" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="242" y1="194" x2="242" y2="228" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="50" y1="194" x2="82" y2="194" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="50" y1="68" x2="82" y2="68" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="82" y="244" text-anchor="middle" font-size="12" fill="#1f2933" font-style="italic">a</text>
+  <text x="242" y="244" text-anchor="middle" font-size="12" fill="#1f2933" font-style="italic">b</text>
+  <text x="38" y="198" text-anchor="end" font-size="12" fill="#1f2933" font-style="italic">c</text>
+  <text x="38" y="72" text-anchor="end" font-size="12" fill="#1f2933" font-style="italic">d</text>
+  <circle cx="184" cy="129" r="3.8" fill="#dc2626"/>
+  <text x="182" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a" paint-order="stroke" stroke="#fff" stroke-width="3">Δxᵢ</text>
+  <text x="217" y="135.0" text-anchor="start" font-size="11.5" font-weight="700" fill="#1e3a8a" paint-order="stroke" stroke="#fff" stroke-width="3">Δyⱼ</text>
+  <text x="182" y="104" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626" paint-order="stroke" stroke="#fff" stroke-width="3">(x*ᵢⱼ, y*ᵢⱼ)</text>
+  <text x="162" y="262" text-anchor="middle" font-size="11.5" fill="#475569">子矩形 Rᵢⱼ 面積 ΔAᵢⱼ = Δxᵢ Δyⱼ</text>
+  <line x1="292" y1="24" x2="292" y2="255" stroke="#e4e1d8" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="438" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">單一黎曼體積柱與曲面 z = f(x, y)</text>
+  <line x1="355.0" y1="205.0" x2="305.7" y2="235.6" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#arr1-ax)"/>
+  <line x1="355.0" y1="205.0" x2="507.4" y2="241.4" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#arr1-ax)"/>
+  <line x1="355.0" y1="205.0" x2="355.0" y2="53.0" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#arr1-ax)"/>
+  <text x="295.7" y="243.6" font-size="12" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="513.4" y="245.4" font-size="12" fill="#5f6b7a" font-style="italic">y</text>
+  <text x="343.0" y="55.0" font-size="12" fill="#5f6b7a" font-style="italic">z</text>
+  <polygon points="367.0,214.6 335.4,234.2 434.8,258.0 466.3,238.4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+  <polygon points="381.7,236.8 411.5,244.0 411.5,154.7 381.7,147.5" fill="#99f6e4" fill-opacity="0.78" stroke="#0f766e" stroke-width="1.4"/>
+  <polygon points="411.5,244.0 423.4,236.6 423.4,147.3 411.5,154.7" fill="#5eead4" fill-opacity="0.62" stroke="#0f766e" stroke-width="1.4"/>
+  <polygon points="393.6,140.2 381.7,147.5 411.5,154.7 423.4,147.3" fill="#ccfbf1" fill-opacity="0.92" stroke="#0f766e" stroke-width="1.6"/>
+  <line x1="393.6" y1="229.5" x2="393.6" y2="140.2" stroke="#0f766e" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M 367.0,126.6 L 364.9,127.3 L 362.8,128.1 L 360.7,129.0 L 358.6,130.1 L 356.5,131.3 L 354.4,132.6 L 352.3,134.0 L 350.2,135.5 L 348.1,137.1 L 345.9,138.9 L 343.8,140.8 L 341.7,142.8 L 339.6,145.0 L 337.5,147.2 L 335.4,149.6 L 342.1,148.9 L 348.7,148.5 L 355.3,148.3 L 361.9,148.4 L 368.6,148.7 L 375.2,149.3 L 381.8,150.1 L 388.4,151.1 L 395.0,152.4 L 401.7,153.9 L 408.3,155.7 L 414.9,157.7 L 421.5,159.9 L 428.2,162.4 L 434.8,165.2 L 436.9,162.8 L 439.0,160.5 L 441.1,158.4 L 443.2,156.4 L 445.3,154.5 L 447.4,152.7 L 449.5,151.0 L 451.6,149.5 L 453.7,148.1 L 455.8,146.8 L 457.9,145.6 L 460.0,144.6 L 462.1,143.7 L 464.2,142.9 L 466.3,142.2 L 459.7,139.4 L 453.1,136.9 L 446.5,134.7 L 439.8,132.7 L 433.2,130.9 L 426.6,129.4 L 420.0,128.1 L 413.4,127.1 L 406.7,126.3 L 400.1,125.7 L 393.5,125.4 L 386.9,125.4 L 380.2,125.5 L 373.6,126.0 Z" fill="#3b82f6" fill-opacity="0.16" stroke="#1e3a8a" stroke-width="1.8"/>
+  <circle cx="402.5" cy="147.4" r="3.6" fill="#dc2626"/>
+  <text x="420.5" y="121.4" font-size="11.5" font-weight="700" fill="#1e3a8a" paint-order="stroke" stroke="#fff" stroke-width="3">曲面 z = f(x, y)</text>
+  <text x="433.5" y="203.35" font-size="11.5" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#fff" stroke-width="3">高 f(x*ᵢⱼ, y*ᵢⱼ)</text>
+  <text x="438" y="262" text-anchor="middle" font-size="11.5" fill="#475569">體積柱 ΔVᵢⱼ = f(x*ᵢⱼ, y*ᵢⱼ) ΔAᵢⱼ</text>
+</svg>
+  <figcaption>圖 1：左圖將閉矩形 $R=[a,b]\times[c,d]$ 切成網格子矩形 $R_{ij}$ 並選取樣本點 $(x_{ij}^*,y_{ij}^*)$；右圖顯示對應的黎曼體積柱，其底面積為 $\Delta A_{ij}=\Delta x_i\Delta y_j$、高度為 $f(x_{ij}^*,y_{ij}^*)$，所有體積柱加總即逼近曲面 $z=f(x,y)$ 底下的體積。</figcaption>
+</figure>
+
+<h3>1.2 二重積分的基本運算與比較性質</h3>
+<p>與一維黎曼積分相同，我們也可對每個子矩形定義上確界 $M_{ij}=\sup_{R_{ij}} f$ 與下確界 $m_{ij}=\inf_{R_{ij}} f$，構造二維達布上和 $U(f,P)=\sum M_{ij}\Delta A_{ij}$ 與下和 $L(f,P)=\sum m_{ij}\Delta A_{ij}$。特別地，利用<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課〈多變數函數的拓撲基礎、極限、連續與偏導數〉</a>中閉矩形 $R$ 為緊緻集之性質，可推得「凡在閉矩形 $R$ 上連續的二元函數必在 $R$ 上均勻連續，從而必黎曼可積」（所用的二維 Cantor 定理證於下方引理；可積性的細部證明與第 4 課平行，本課不另證，第二節將直接完整證明連續函數的 Fubini 定理）。以下列出二重積分最核心的運算性質：</p>
+
+<div class="box thm">
+  <span class="label">📐 引理（高維 Cantor 均勻連續定理）</span>
+  <p>設 $K\subset\mathbb{R}^n$ 為閉有界集，$f:K\to\mathbb{R}$ 連續，則 $f$ 在 $K$ 上均勻連續。</p>
+  <details><summary>看完整證明</summary><div>
+    <p>用反證法。若 $f$ 不均勻連續，則存在 $\varepsilon_0\gt 0$，使得對每個正整數 $m$ 都有 $\mathbf{p}_m,\mathbf{q}_m\in K$ 滿足</p>
+    $$\|\mathbf{p}_m-\mathbf{q}_m\|\lt\frac{1}{m},\qquad |f(\mathbf{p}_m)-f(\mathbf{q}_m)|\ge\varepsilon_0.$$
+    <p>因 $K$ 有界，$\mathbf{p}_m$ 的每個坐標都是有界數列。對第 1 個坐標用<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課</a>的 Bolzano-Weierstrass 定理取收斂子數列，再從這個子數列中取第 2 個坐標收斂的子數列，依此做 $n$ 次，即得子數列 $\mathbf{p}_{m_k}\to\mathbf{p}$。$K$ 為閉集：若 $\mathbf{p}\notin K$，則有以 $\mathbf{p}$ 為中心的開球與 $K$ 不相交，與 $\mathbf{p}_{m_k}\to\mathbf{p}$ 矛盾，故 $\mathbf{p}\in K$。又 $\|\mathbf{q}_{m_k}-\mathbf{p}_{m_k}\|\lt\frac{1}{m_k}\to 0$，故 $\mathbf{q}_{m_k}\to\mathbf{p}$。由 $f$ 在 $\mathbf{p}$ 連續，</p>
+    $$|f(\mathbf{p}_{m_k})-f(\mathbf{q}_{m_k})|\le|f(\mathbf{p}_{m_k})-f(\mathbf{p})|+|f(\mathbf{p})-f(\mathbf{q}_{m_k})|\to 0,$$
+    <p>與它恆不小於 $\varepsilon_0$ 矛盾。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box thm">
+  <span class="label">📐 定理 1（二重積分的基本性質；各項性質之達布和證明與第 4 課定理 3 平行，本課不證）</span>
+  <p>設 $f, g$ 在區域 $D$（特別包含閉矩形 $R$，或第二節將定義的一般有界可積區域）上皆黎曼可積，$c_1, c_2\in\mathbb{R}$ 為常數，則：</p>
+  <ol>
+    <li><strong>線性性（Linearity）</strong>：$c_1 f + c_2 g$ 在 $D$ 上可積，且
+    $$\iint_D \bigl(c_1 f(x,y) + c_2 g(x,y)\bigr)\,dA = c_1\iint_D f(x,y)\,dA + c_2\iint_D g(x,y)\,dA.$$</li>
+    <li><strong>單調性／保序性（Monotonicity）</strong>：若對所有 $(x,y)\in D$ 皆有 $f(x,y)\le g(x,y)$，則
+    $$\iint_D f(x,y)\,dA \le \iint_D g(x,y)\,dA.$$</li>
+    <li><strong>有界比較估計（Boundedness Estimate）</strong>：若 $m \le f(x,y) \le M$ 對所有 $(x,y)\in D$ 成立，且 $D$ 的面積為 $A(D)=\iint_D 1\,dA$，則
+    $$m\,A(D) \le \iint_D f(x,y)\,dA \le M\,A(D).$$</li>
+    <li><strong>三角不等式</strong>：$|f|$ 在 $D$ 上可積，且
+    $$\left|\iint_D f(x,y)\,dA\right| \le \iint_D |f(x,y)|\,dA.$$</li>
+    <li><strong>區域可加性（Domain Additivity）</strong>：若 $D = D_1 \cup D_2$，且 $D_1$ 與 $D_2$ 僅在面積為零的邊界曲線上重疊（沒有公共內點），則
+    $$\iint_D f(x,y)\,dA = \iint_{D_1} f(x,y)\,dA + \iint_{D_2} f(x,y)\,dA.$$</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 1（二重黎曼和估計與精確體積比較）</span>
+  <p>考慮定義在正方形 $R = [0,2]\times[0,2]$ 上的線性函數 $f(x,y) = 4 - x - y$。</p>
+  <ol>
+    <li>將 $[0,2]$ 在 $x$ 方向與 $y$ 方向各均分為 $2$ 等分（$m=n=2$），並在每個子矩形中選取<strong>右上角頂點</strong>為取樣點，計算對應的二重黎曼和。</li>
+    <li>透過幾何意義或精確積分求出 $\displaystyle\iint_R (4-x-y)\,dA$，並解釋為何 (1) 的估計值偏小。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 將 $[0,2]$ 均分為 $[0,1]$ 與 $[1,2]$，故 $\Delta x_i = 1$、$\Delta y_j = 1$，每個子矩形的面積均為 $\Delta A_{ij} = 1\times 1 = 1$。四個子矩形的右上角取樣點分別為 $(1,1)$、$(2,1)$、$(1,2)$、$(2,2)$，代入 $f(x,y)=4-x-y$ 得：</p>
+    $$f(1,1) = 2,\qquad f(2,1) = 1,\qquad f(1,2) = 1,\qquad f(2,2) = 0.$$
+    <p>因此二重黎曼和為</p>
+    $$S = \bigl(f(1,1) + f(2,1) + f(1,2) + f(2,2)\bigr)\cdot 1 = 2 + 1 + 1 + 0 = 4.$$
+    <p><strong>(2)</strong> 由於平面 $z = 4-x-y$ 在 $R=[0,2]\times[0,2]$ 上恆有 $z\ge 0$（最小值 $0$ 發生於 $(2,2)$，最大值 $4$ 發生於 $(0,0)$），利用對稱性（將 $(x,y)$ 置換為 $(2-x,2-y)$，得 $f(x,y)+f(2-x,2-y)=4$），函數在 $R$ 上的平均值恰為 $2$，而底面積為 $2\times 2 = 4$，故精確二重積分為</p>
+    $$\iint_R (4-x-y)\,dA = 2 \times 4 = 8.$$
+    <p>（亦可由第二節的 Fubini 定理驗證：$\int_0^2\int_0^2 (4-x-y)\,dy\,dx = \int_0^2 [4y-xy-\frac{1}{2}y^2]_0^2\,dx = \int_0^2 (6-2x)\,dx = [6x-x^2]_0^2 = 8$。）</p>
+    <p><strong>誤差方向原因</strong>：因為 $f_x = -1 \lt 0$ 且 $f_y = -1 \lt 0$，函數在兩個方向上皆嚴格遞減；選取每個子矩形的右上角恰巧取到每塊區域的<strong>最小值</strong>（即達布下和 $L(f,P)$），所以黎曼和 $4$ 必然嚴格小於精確值 $8$。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 2（利用有界比較估計二重積分上下界）</span>
+  <p>不實際求反導函數，利用定理 1(3) 估計二重積分
+  $$I = \iint_R \frac{1}{1 + x^2 + y^2}\,dA, \qquad R = [0,1]\times[0,1]$$
+  的上下界，並說明為何這組不等式實質上為嚴格不等式。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>在閉正方形 $R=[0,1]\times[0,1]$ 上，因 $0\le x\le 1$ 且 $0\le y\le 1$，故 $0 \le x^2 + y^2 \le 1^2 + 1^2 = 2$，從而分母滿足</p>
+    $$1 \le 1 + x^2 + y^2 \le 3.$$
+    <p>取倒數（不等號反向）得被積函數 $f(x,y)=\dfrac{1}{1+x^2+y^2}$ 在 $R$ 上的全域上下界：</p>
+    $$\frac{1}{3} \le \frac{1}{1+x^2+y^2} \le 1.$$
+    <p>正方形 $R$ 的面積為 $A(R) = (1-0)(1-0) = 1$。由定理 1(3) 立得</p>
+    $$\frac{1}{3} \le \iint_R \frac{1}{1+x^2+y^2}\,dA \le 1.$$
+    <p>此外，由於 $f(x,y)$ 在 $R$ 上連續且不是常數函數，在 $R$ 的內點上同時嚴格大於 $\frac{1}{3}$ 且嚴格小於 $1$，因此有嚴格不等式 $\dfrac{1}{3} \lt I \lt 1$（數值積分約為 $0.63951$，確落於 $(\frac{1}{3}, 1)$ 內）。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 3（矩形上可分離變數函數的二重積分）</span>
+  <p>設 $R = [0,1]\times[0,\pi]$，計算二重積分
+  $$\iint_R \frac{x\sin y}{1+x^2}\,dA.$$
+  （提示：當被積函數可寫成 $f(x,y)=g(x)h(y)$ 且積分區域為閉矩形 $[a,b]\times[c,d]$ 時，二重積分可拆成兩個單變數定積分之乘積。）</p>
+  <details><summary>看完整解答</summary><div>
+    <p>觀察被積函數可完全分離為 $x$ 的連續函數 $g(x)=\dfrac{x}{1+x^2}$ 與 $y$ 的連續函數 $h(y)=\sin y$ 之乘積，且積分區域 $R=[0,1]\times[0,\pi]$ 為常數邊界矩形。對於任意分割 $P=P_x\times P_y$ 並取點 $(x_i^*,y_j^*)$，二重黎曼和可直接因式分解：</p>
+    $$\sum_{i=1}^m \sum_{j=1}^n g(x_i^*)h(y_j^*)\,\Delta x_i\Delta y_j = \left(\sum_{i=1}^m g(x_i^*)\,\Delta x_i\right)\left(\sum_{j=1}^n h(y_j^*)\,\Delta y_j\right).$$
+    <p>當 $\|P\|\to 0$ 時，等號右側兩括號分別收斂至對應的一維定積分，因此（亦是下節 Fubini 定理的直接推論）：</p>
+    $$\iint_R \frac{x\sin y}{1+x^2}\,dA = \left(\int_0^1 \frac{x}{1+x^2}\,dx\right)\left(\int_0^\pi \sin y\,dy\right).$$
+    <p>分別計算兩個一維積分：</p>
+    <ul>
+      <li>對第一式令 $u = 1+x^2$（$du=2x\,dx$），得 $\displaystyle\int_0^1 \frac{x}{1+x^2}\,dx = \left[\frac{1}{2}\ln(1+x^2)\right]_0^1 = \frac{1}{2}\ln 2$；</li>
+      <li>對第二式得 $\displaystyle\int_0^\pi \sin y\,dy = \bigl[-\cos y\bigr]_0^\pi = (-(-1)) - (-1) = 2$。</li>
+    </ul>
+    <p>相乘即得最終答案：</p>
+    $$\iint_R \frac{x\sin y}{1+x^2}\,dA = \left(\frac{1}{2}\ln 2\right)\cdot 2 = \ln 2.$$
+  </div></details>
+</div>
+
+<!-- ===================== 二 ===================== -->
+<h2>二、一般有界區域、Fubini 定理與積分次序交換</h2>
+
+<h3>2.1 Fubini 定理：化二重積分為累次積分（完整嚴格證明）</h3>
+<p>除了極少數可分離變數或簡單幾何形狀外，我們不可能靠定義的二重黎曼和去計算每個積分。微積分史上最關鍵的橋樑之一，便是 <strong>Fubini 定理</strong>：它告訴我們可以把二維體積先沿著某個坐標方向切成無窮多片薄片（固定 $x$，先對 $y$ 積分算出截面積 $A(x)$），再把所有截面積沿著 $x$ 軸加總起來，而且「先 $y$ 後 $x$」與「先 $x$ 後 $y$」會得到完全相同的結果！</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 2（Fubini 定理，矩形區域版本）</span>
+  <p><strong>版本 A（連續函數版，本課完整證明）</strong>：若 $f(x,y)$ 在閉矩形 $R=[a,b]\times[c,d]$ 上連續，則 $f$ 在 $R$ 上黎曼可積，且兩條累次積分皆存在並等於二重積分：</p>
+  $$\iint_R f(x,y)\,dA = \int_a^b \left(\int_c^d f(x,y)\,dy\right)dx = \int_c^d \left(\int_a^b f(x,y)\,dx\right)dy.$$
+  <p><strong>版本 B（一般黎曼可積版，本課不證）</strong>：若 $f$ 在閉矩形 $R=[a,b]\times[c,d]$ 上黎曼可積，且對每一個固定的 $x\in[a,b]$，單變數積分 $A(x)=\int_c^d f(x,y)\,dy$ 皆存在，則 $A(x)$ 在 $[a,b]$ 上黎曼可積，且 $\iint_R f(x,y)\,dA = \int_a^b \left(\int_c^d f(x,y)\,dy\right)dx$；若對每個固定 $y\in[c,d]$，單變數積分 $B(y)=\int_a^b f(x,y)\,dx$ 皆存在，則同理等於 $\int_c^d B(y)\,dy$。<em>（一般黎曼可積版本的細部達布上下和證明涉及 $A(x)$ 可積性驗證，本課不證，但後續計算將在滿足條件時直接使用。）</em></p>
+  <details><summary>看版本 A 完整證明</summary><div>
+    <p><strong>證明（不跳步）</strong>：我們證明 $A(x)=\int_c^d f(x,y)\,dy$ 在 $[a,b]$ 上連續，且 $\iint_R f(x,y)\,dA = \int_a^b A(x)\,dx$；另一方向（先對 $x$ 再對 $y$）將變數角色對調即可得同樣結果。</p>
+    <p><strong>第一步：驗證 $f$ 的均勻連續性與截面積函數 $A(x)$ 的連續性。</strong></p>
+    <p>因為 $R=[a,b]\times[c,d]$ 為 $\mathbb{R}^2$ 中的閉有界集（緊緻集，見<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課</a>定理 1），且 $f$ 在 $R$ 上連續，故由第一節的引理（二維 Cantor 定理），$f$ 在 $R$ 上<strong>均勻連續</strong>：對任意 $\varepsilon \gt 0$，存在 $\delta \gt 0$，只要 $(x_1,y_1),(x_2,y_2)\in R$ 滿足 $\sqrt{(x_1-x_2)^2+(y_1-y_2)^2} \lt \delta$，就有 $|f(x_1,y_1)-f(x_2,y_2)| \lt \varepsilon$。</p>
+    <p>對每個固定的 $x\in[a,b]$，切片函數 $y\mapsto f(x,y)$ 在 $[c,d]$ 上連續，故 $A(x)=\int_c^d f(x,y)\,dy$ 存在。任給 $\varepsilon_1 \gt 0$，取上述均勻連續性對應於 $\varepsilon = \frac{\varepsilon_1}{d-c+1}$ 的 $\delta \gt 0$。當 $x_1,x_2\in[a,b]$ 滿足 $|x_1-x_2| \lt \delta$ 時，對所有 $y\in[c,d]$ 皆有 $\sqrt{(x_1-x_2)^2+(y-y)^2}=|x_1-x_2|\lt\delta$，故 $|f(x_1,y)-f(x_2,y)| \lt \frac{\varepsilon_1}{d-c+1}$。利用一維定積分的三角不等式（第 4 課）：</p>
+    $$|A(x_1)-A(x_2)| = \left|\int_c^d \bigl(f(x_1,y)-f(x_2,y)\bigr)\,dy\right| \le \int_c^d |f(x_1,y)-f(x_2,y)|\,dy \le \frac{\varepsilon_1}{d-c+1}\,(d-c) \lt \varepsilon_1.$$
+    <p>這證明了 $A(x)$ 在閉區間 $[a,b]$ 上連續，因此定積分 $I = \int_a^b A(x)\,dx = \int_a^b\left(\int_c^d f(x,y)\,dy\right)dx$ 確實存在。</p>
+
+    <p><strong>第二步：將 $I = \int_a^b A(x)\,dx$ 拆寫成與二重黎曼和同網格的和式。</strong></p>
+    <p>給定任意 $\varepsilon \gt 0$，令 $\varepsilon_0 = \dfrac{\varepsilon}{2(b-a)(d-c)+1} \gt 0$（為避免除以零，這裡設 $b\gt a, d\gt c$；若矩形退化為線段則兩側積分顯然皆為 $0$）。由 $f$ 在 $R$ 上的均勻連續性，存在 $\delta \gt 0$ 使得只要兩點距離小於 $\delta$，函數值差就小於 $\varepsilon_0$。</p>
+    <p>現在任取分割 $P = P_x \times P_y$（其中 $P_x: a=x_0\lt\cdots\lt x_m=b$，$P_y: c=y_0\lt\cdots\lt y_n=d$）滿足 $\|P\| \lt \delta$，並在每個子矩形 $R_{ij}=[x_{i-1},x_i]\times[y_{j-1},y_j]$ 中任選取樣點 $(x_{ij}^*,y_{ij}^*)$。由一維定積分的區間可加性，將 $I$ 依 $P_x$ 與 $P_y$ 拆開：</p>
+    $$I = \sum_{i=1}^m \int_{x_{i-1}}^{x_i} A(x)\,dx = \sum_{i=1}^m \int_{x_{i-1}}^{x_i} \left(\sum_{j=1}^n \int_{y_{j-1}}^{y_j} f(x,y)\,dy\right)dx = \sum_{i=1}^m \sum_{j=1}^n \int_{x_{i-1}}^{x_i} \left(\int_{y_{j-1}}^{y_j} f(x,y)\,dy\right)dx.$$
+    <p>另一方面，常數 $f(x_{ij}^*,y_{ij}^*)$ 乘上子矩形面積 $\Delta A_{ij} = \Delta x_i\Delta y_j$ 可以精確改寫為同樣的二重累次積分：</p>
+    $$f(x_{ij}^*,y_{ij}^*)\,\Delta A_{ij} = \int_{x_{i-1}}^{x_i} \left(\int_{y_{j-1}}^{y_j} f(x_{ij}^*,y_{ij}^*)\,dy\right)dx.$$
+
+    <p><strong>第三步：逐塊估計二重黎曼和與 $I$ 的總誤差。</strong></p>
+    <p>將上述兩式相減並套用三角不等式：</p>
+    $$\left|\sum_{i=1}^m\sum_{j=1}^n f(x_{ij}^*,y_{ij}^*)\,\Delta A_{ij} - I\right| \le \sum_{i=1}^m\sum_{j=1}^n \int_{x_{i-1}}^{x_i}\left(\int_{y_{j-1}}^{y_j} \bigl|f(x_{ij}^*,y_{ij}^*)-f(x,y)\bigr|\,dy\right)dx.$$
+    <p>在每個子矩形 $R_{ij}$ 內，任意點 $(x,y)\in R_{ij}$ 與取樣點 $(x_{ij}^*,y_{ij}^*)\in R_{ij}$ 的歐氏距離不超過該子矩形的對角線長，亦即</p>
+    $$\sqrt{(x_{ij}^*-x)^2 + (y_{ij}^*-y)^2} \le \sqrt{(\Delta x_i)^2 + (\Delta y_j)^2} \le \|P\| \lt \delta.$$
+    <p>因此由均勻連續性，在整個 $R_{ij}$ 上恆有 $|f(x_{ij}^*,y_{ij}^*)-f(x,y)| \lt \varepsilon_0$。代回誤差估計得</p>
+    $$\left|\sum_{i=1}^m\sum_{j=1}^n f(x_{ij}^*,y_{ij}^*)\,\Delta A_{ij} - I\right| \le \sum_{i=1}^m\sum_{j=1}^n \varepsilon_0\,\Delta x_i\Delta y_j = \varepsilon_0\,(b-a)(d-c) \lt \varepsilon.$$
+    <p>這同時證明了兩件大事：(i) $f$ 在 $R$ 上黎曼可積，且 (ii) 其二重積分恰等於 $I = \int_a^b\left(\int_c^d f(x,y)\,dy\right)dx$。</p>
+    <p>同理，定義 $B(y)=\int_a^b f(x,y)\,dx$，重複完全對稱的三個步驟即證 $\iint_R f(x,y)\,dA = \int_c^d\left(\int_a^b f(x,y)\,dx\right)dy$。兩條累次積分同時等於同一個二重積分，故彼此相等。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 4（矩形上 Fubini 擇序策略：省去繁瑣分部積分）</span>
+  <p>計算閉矩形 $R = [0,1]\times[0,2]$ 上的二重積分
+  $$\iint_R x e^{xy}\,dA.$$
+  並比較「先對 $y$ 積」與「先對 $x$ 積」兩種次序的計算量。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>被積函數 $f(x,y)=xe^{xy}$ 在閉矩形 $R=[0,1]\times[0,2]$ 上處處連續，由定理 2（Fubini 定理）可任選積分次序。</p>
+    <p><strong>策略一（推薦：先對 $y$ 積，再對 $x$ 積）</strong>：將 $x$ 視為常數時，$\dfrac{\partial}{\partial y}(e^{xy}) = xe^{xy}$，被積函數本身就已經配好了對 $y$ 積分的導數因子！完全不需要分部積分：</p>
+    $$\iint_R xe^{xy}\,dA = \int_0^1 \left(\int_0^2 x e^{xy}\,dy\right)dx = \int_0^1 \Bigl[e^{xy}\Bigr]_{y=0}^{y=2}\,dx = \int_0^1 \bigl(e^{2x} - 1\bigr)\,dx.$$
+    <p>接著直接對 $x$ 積分：</p>
+    $$\int_0^1 (e^{2x}-1)\,dx = \left[\frac{1}{2}e^{2x} - x\right]_0^1 = \left(\frac{1}{2}e^2 - 1\right) - \left(\frac{1}{2} - 0\right) = \frac{e^2 - 3}{2}.$$
+    <p><strong>策略二（對照：先對 $x$ 積，再對 $y$ 積）</strong>：若先對 $x$ 積，內層 $\int_0^1 xe^{xy}\,dx$ 必須使用分部積分（對 $y\ne 0$ 得 $\frac{ye^y - e^y + 1}{y^2}$），而且外層還必須把 $\frac{ye^y - e^y + 1}{y^2}$ 湊成 $\frac{d}{dy}\left(\frac{e^y-1}{y}\right)$ 才能求反導函數，計算難度高出一個量級。這正說明了「做矩形二重積分前先花三秒鐘看哪個變數內層更好積」的實戰價值。</p>
+  </div></details>
+</div>
+
+<h3>2.2 一般有界區域：Type I 與 Type II 區域</h3>
+<p>現實問題中的平面區域 $D$（例如三角形、拋物線圍成的區域、圓盤等）往往不是矩形。怎麼把二重積分推廣到任意有界區域 $D\subset\mathbb{R}^2$？標準作法非常巧妙：找一個足夠大的閉矩形 $R$ 把 $D$ 完全包住（$D\subseteq R$），定義<strong>零延拓函數</strong></p>
+$$\tilde{f}(x,y) = \begin{cases} f(x,y), & (x,y)\in D, \\ 0, & (x,y)\in R\setminus D. \end{cases}$$
+<p>若 $\tilde{f}$ 在 $R$ 上黎曼可積，就定義 $\iint_D f(x,y)\,dA = \iint_R \tilde{f}(x,y)\,dA$（此值與外包矩形 $R$ 的選取無關）。雖然 $\tilde{f}$ 在 $D$ 的邊界 $\partial D$ 上可能出現跳躍不連續，但只要 $\partial D$ 是由有限條連續曲線構成（面積為零），連續函數 $f$ 的延拓 $\tilde{f}$ 依然黎曼可積。實戰上，我們將最常見的區域歸納為兩大基本型：</p>
+
+<div class="box def">
+  <span class="label">📘 定義 2（Type I 與 Type II 區域）</span>
+  <ol>
+    <li><strong>Type I 區域（$x$-簡單區域／垂直掃描型）</strong>：區域 $D$ 可表為
+    $$D = \bigl\{(x,y)\in\mathbb{R}^2 \mid a \le x \le b,\ g_1(x) \le y \le g_2(x)\bigr\},$$
+    其中 $g_1, g_2$ 在 $[a,b]$ 上連續且 $g_1(x)\le g_2(x)$。任意垂直線 $x=\text{常數}$ 與 $D$ 的交集都是一條從下邊界 $y=g_1(x)$ 射向上邊界 $y=g_2(x)$ 的單一線段。</li>
+    <li><strong>Type II 區域（$y$-簡單區域／水平掃描型）</strong>：區域 $D$ 可表為
+    $$D = \bigl\{(x,y)\in\mathbb{R}^2 \mid c \le y \le d,\ h_1(y) \le x \le h_2(y)\bigr\},$$
+    其中 $h_1, h_2$ 在 $[c,d]$ 上連續且 $h_1(y)\le h_2(y)$。任意水平線 $y=\text{常數}$ 與 $D$ 的交集都是一條從左邊界 $x=h_1(y)$ 射向右邊界 $x=h_2(y)$ 的單一線段。</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="label">📐 定理 3（Type I 與 Type II 區域的累次積分公式）</span>
+  <p>設 $f$ 在區域 $D$ 上連續：</p>
+  <ol>
+    <li>若 $D$ 為 Type I 區域 $\{(x,y)\mid a\le x\le b,\ g_1(x)\le y\le g_2(x)\}$，則
+    $$\iint_D f(x,y)\,dA = \int_a^b \left(\int_{g_1(x)}^{g_2(x)} f(x,y)\,dy\right)dx.$$</li>
+    <li>若 $D$ 為 Type II 區域 $\{(x,y)\mid c\le y\le d,\ h_1(y)\le x\le h_2(y)\}$，則
+    $$\iint_D f(x,y)\,dA = \int_c^d \left(\int_{h_1(y)}^{h_2(y)} f(x,y)\,dx\right)dy.$$</li>
+  </ol>
+  <p><strong>說明</strong>：取外包矩形 $R=[a,b]\times[c,d]\supseteq D$ 並套用定理 2（版本 B）於零延拓函數 $\tilde{f}$（邊界由有限條連續曲線構成之區域其零延拓 $\tilde{f}$ 黎曼可積，一般可積性判準本課不證）；對每個固定 $x\in[a,b]$，$\tilde{f}(x,y)$ 在 $y\notin[g_1(x),g_2(x)]$ 上恆為 $0$，故內層積分自動縮成 $\int_c^d \tilde{f}(x,y)\,dy = \int_{g_1(x)}^{g_2(x)} f(x,y)\,dy$，外層再對 $x\in[a,b]$ 積分即得式 (1)；式 (2) 同理。</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 580 270" width="580" height="270" style="max-width:580px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Type I 垂直掃描條與 Type II 水平掃描條積分次序交換示意圖">
+  <defs>
+    <marker id="arr2-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+    </marker>
+    <marker id="arr2-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr2-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <text x="147" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#dc2626">Type I：先對 y 積（垂直掃描）</text>
+  <line x1="44" y1="220.0" x2="257" y2="220.0" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#arr2-ax)"/>
+  <line x1="62" y1="238.0" x2="62" y2="32.0" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#arr2-ax)"/>
+  <text x="262" y="224.0" font-size="12" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="49" y="42" font-size="12" fill="#5f6b7a" font-style="italic">y</text>
+  <path d="M 62.0,220.0 L 67.5,219.8 L 73.0,219.3 L 78.5,218.3 L 84.0,217.1 L 89.5,215.4 L 95.0,213.4 L 100.5,211.0 L 106.0,208.3 L 111.5,205.2 L 117.0,201.7 L 122.5,197.8 L 128.0,193.6 L 133.5,189.0 L 139.0,184.1 L 144.5,178.8 L 150.0,173.1 L 155.5,167.0 L 161.0,160.6 L 166.5,153.8 L 172.0,146.7 L 177.5,139.2 L 183.0,131.3 L 188.5,123.0 L 194.0,114.4 L 199.5,105.4 L 205.0,96.1 L 210.5,86.3 L 216.0,76.3 L 221.5,65.8 L 227.0,55.0 L 227.0,55.0 L 221.5,60.5 L 216.0,66.0 L 210.5,71.5 L 205.0,77.0 L 199.5,82.5 L 194.0,88.0 L 188.5,93.5 L 183.0,99.0 L 177.5,104.5 L 172.0,110.0 L 166.5,115.5 L 161.0,121.0 L 155.5,126.5 L 150.0,132.0 L 144.5,137.5 L 139.0,143.0 L 133.5,148.5 L 128.0,154.0 L 122.5,159.5 L 117.0,165.0 L 111.5,170.5 L 106.0,176.0 L 100.5,181.5 L 95.0,187.0 L 89.5,192.5 L 84.0,198.0 L 78.5,203.5 L 73.0,209.0 L 67.5,214.5 L 62.0,220.0 Z" fill="#dbeafe" fill-opacity="0.72" stroke="none"/>
+  <line x1="62.0" y1="220.0" x2="227.0" y2="55.0" stroke="#1e3a8a" stroke-width="2.2"/>
+  <path d="M 62.0,220.0 L 67.5,219.8 L 73.0,219.3 L 78.5,218.3 L 84.0,217.1 L 89.5,215.4 L 95.0,213.4 L 100.5,211.0 L 106.0,208.3 L 111.5,205.2 L 117.0,201.7 L 122.5,197.8 L 128.0,193.6 L 133.5,189.0 L 139.0,184.1 L 144.5,178.8 L 150.0,173.1 L 155.5,167.0 L 161.0,160.6 L 166.5,153.8 L 172.0,146.7 L 177.5,139.2 L 183.0,131.3 L 188.5,123.0 L 194.0,114.4 L 199.5,105.4 L 205.0,96.1 L 210.5,86.3 L 216.0,76.3 L 221.5,65.8 L 227.0,55.0" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <rect x="147.8" y="129.2" width="10" height="40.900000000000006" fill="#fee2e2" fill-opacity="0.85" stroke="#dc2626" stroke-width="1.4"/>
+  <line x1="152.8" y1="166.1" x2="152.8" y2="136.2" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr2-r)"/>
+  <line x1="152.8" y1="170.1" x2="152.8" y2="220.0" stroke="#dc2626" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="152.8" y="235.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626" font-style="italic">x</text>
+  <text x="114.8" y="130.9" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="end">上界 y = x</text>
+  <text x="187.4" y="167.2" font-size="11.5" font-weight="700" fill="#2563eb">下界 y = x²</text>
+  <text x="147" y="258" text-anchor="middle" font-size="11.5" fill="#475569">0 ≤ x ≤ 1，x² ≤ y ≤ x</text>
+  <circle cx="62.0" cy="220.0" r="3.5" fill="#1f2933"/>
+  <circle cx="227.0" cy="55.0" r="3.5" fill="#1f2933"/>
+  <text x="233.0" y="51.0" font-size="11.5" font-weight="700" fill="#1f2933">(1, 1)</text>
+  <text x="50.0" y="234.0" font-size="11" fill="#475569">O</text>
+  <text x="437" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">Type II：先對 x 積（水平掃描）</text>
+  <line x1="334" y1="220.0" x2="547" y2="220.0" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#arr2-ax)"/>
+  <line x1="352" y1="238.0" x2="352" y2="32.0" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#arr2-ax)"/>
+  <text x="552" y="224.0" font-size="12" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="339" y="42" font-size="12" fill="#5f6b7a" font-style="italic">y</text>
+  <path d="M 352.0,220.0 L 357.5,219.8 L 363.0,219.3 L 368.5,218.3 L 374.0,217.1 L 379.5,215.4 L 385.0,213.4 L 390.5,211.0 L 396.0,208.3 L 401.5,205.2 L 407.0,201.7 L 412.5,197.8 L 418.0,193.6 L 423.5,189.0 L 429.0,184.1 L 434.5,178.8 L 440.0,173.1 L 445.5,167.0 L 451.0,160.6 L 456.5,153.8 L 462.0,146.7 L 467.5,139.2 L 473.0,131.3 L 478.5,123.0 L 484.0,114.4 L 489.5,105.4 L 495.0,96.1 L 500.5,86.3 L 506.0,76.3 L 511.5,65.8 L 517.0,55.0 L 517.0,55.0 L 511.5,60.5 L 506.0,66.0 L 500.5,71.5 L 495.0,77.0 L 489.5,82.5 L 484.0,88.0 L 478.5,93.5 L 473.0,99.0 L 467.5,104.5 L 462.0,110.0 L 456.5,115.5 L 451.0,121.0 L 445.5,126.5 L 440.0,132.0 L 434.5,137.5 L 429.0,143.0 L 423.5,148.5 L 418.0,154.0 L 412.5,159.5 L 407.0,165.0 L 401.5,170.5 L 396.0,176.0 L 390.5,181.5 L 385.0,187.0 L 379.5,192.5 L 374.0,198.0 L 368.5,203.5 L 363.0,209.0 L 357.5,214.5 L 352.0,220.0 Z" fill="#dbeafe" fill-opacity="0.72" stroke="none"/>
+  <line x1="352.0" y1="220.0" x2="517.0" y2="55.0" stroke="#1e3a8a" stroke-width="2.2"/>
+  <path d="M 352.0,220.0 L 357.5,219.8 L 363.0,219.3 L 368.5,218.3 L 374.0,217.1 L 379.5,215.4 L 385.0,213.4 L 390.5,211.0 L 396.0,208.3 L 401.5,205.2 L 407.0,201.7 L 412.5,197.8 L 418.0,193.6 L 423.5,189.0 L 429.0,184.1 L 434.5,178.8 L 440.0,173.1 L 445.5,167.0 L 451.0,160.6 L 456.5,153.8 L 462.0,146.7 L 467.5,139.2 L 473.0,131.3 L 478.5,123.0 L 484.0,114.4 L 489.5,105.4 L 495.0,96.1 L 500.5,86.3 L 506.0,76.3 L 511.5,65.8 L 517.0,55.0" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <rect x="421.3" y="145.7" width="37.599999999999966" height="10" fill="#ccfbf1" fill-opacity="0.85" stroke="#0f766e" stroke-width="1.4"/>
+  <line x1="425.3" y1="150.7" x2="451.9" y2="150.7" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arr2-t)"/>
+  <line x1="352" y1="150.7" x2="421.3" y2="150.7" stroke="#0f766e" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="342" y="154.7" text-anchor="end" font-size="11.5" font-weight="700" fill="#0f766e" font-style="italic">y</text>
+  <text x="404.8" y="130.9" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="end">左界 x = y</text>
+  <text x="477.4" y="170.5" font-size="11.5" font-weight="700" fill="#2563eb">右界 x = √y</text>
+  <text x="437" y="258" text-anchor="middle" font-size="11.5" fill="#475569">0 ≤ y ≤ 1，y ≤ x ≤ √y</text>
+  <circle cx="352.0" cy="220.0" r="3.5" fill="#1f2933"/>
+  <circle cx="517.0" cy="55.0" r="3.5" fill="#1f2933"/>
+  <text x="523.0" y="51.0" font-size="11.5" font-weight="700" fill="#1f2933">(1, 1)</text>
+  <text x="340.0" y="234.0" font-size="11" fill="#475569">O</text>
+  <line x1="290" y1="24" x2="290" y2="255" stroke="#e4e1d8" stroke-width="1.2" stroke-dasharray="4 4"/>
+</svg>
+  <figcaption>圖 2：同一塊由 $y=x^2$ 與 $y=x$ 圍成的區域 $D$（交點為 $(0,0)$ 與 $(1,1)$），既可視為 Type I（左圖：固定 $x\in[0,1]$，垂直掃描 $x^2\le y\le x$），亦可視為 Type II（右圖：固定 $y\in[0,1]$，水平掃描 $y\le x\le \sqrt{y}$）。</figcaption>
+</figure>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 5（Type I 區域上的二重積分）</span>
+  <p>計算 $\displaystyle\iint_D (x + 2y)\,dA$，其中區域 $D$ 由拋物線 $y = x^2$ 與直線 $y = 2x$ 所圍成。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>第一步：求邊界交點並寫出 Type I 描述。</strong></p>
+    <p>聯立 $x^2 = 2x \implies x(x-2)=0$，得交點為 $(0,0)$ 與 $(2,4)$。在區間 $0\le x\le 2$ 內，取測試點 $x=1$ 可知直線 $y=2x=2$ 位於拋物線 $y=x^2=1$ 上方，故 $D$ 為 Type I 區域：</p>
+    $$D = \bigl\{(x,y)\mid 0\le x\le 2,\ x^2 \le y \le 2x\bigr\}.$$
+    <p><strong>第二步：依定理 3 化為累次積分計算。</strong></p>
+    $$\begin{aligned}
+    \iint_D (x + 2y)\,dA &= \int_0^2 \left(\int_{x^2}^{2x} (x + 2y)\,dy\right)dx \\
+    &= \int_0^2 \Bigl[xy + y^2\Bigr]_{y=x^2}^{y=2x}\,dx \\
+    &= \int_0^2 \Bigl[\bigl(2x^2 + 4x^2\bigr) - \bigl(x^3 + x^4\bigr)\Bigr]\,dx \\
+    &= \int_0^2 \bigl(6x^2 - x^3 - x^4\bigr)\,dx \\
+    &= \left[2x^3 - \frac{x^4}{4} - \frac{x^5}{5}\right]_0^2 = 16 - 4 - \frac{32}{5} = \frac{28}{5}.
+    \end{aligned}$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 6（Type II 區域勝過 Type I：避免區域拆解）</span>
+  <p>計算 $\displaystyle\iint_D xy\,dA$，其中 $D$ 由直線 $y = x - 1$ 與拋物線 $y^2 = 2x + 6$ 所圍成。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>第一步：求交點並判斷最佳掃描方向。</strong></p>
+    <p>將兩邊界皆解成 $x$ 對 $y$ 的函數：拋物線為 $x = \dfrac{y^2}{2} - 3$（向右開口，頂點 $(-3,0)$），直線為 $x = y + 1$。聯立求交點：</p>
+    $$\frac{y^2}{2} - 3 = y + 1 \implies y^2 - 2y - 8 = 0 \implies (y-4)(y+2) = 0,$$
+    <p>得 $y = -2$（對應 $x = -1$）與 $y = 4$（對應 $x = 5$），兩交點為 $(-1,-2)$ 與 $(5,4)$。</p>
+    <p>若用 Type I（垂直掃描），在 $x\in[-3,-1]$ 上下界都是拋物線 $y=\pm\sqrt{2x+6}$，但在 $x\in[-1,5]$ 下界變成直線 $y=x-1$，必須拆成兩個積分！反之，若用 <strong>Type II（水平掃描）</strong>，在整個 $-2\le y\le 4$ 上，左界始終是拋物線 $x=\frac{1}{2}y^2-3$、右界始終是直線 $x=y+1$，只需一條積分即可完成！</p>
+    <p><strong>第二步：以 Type II 計算。</strong></p>
+    $$\begin{aligned}
+    \iint_D xy\,dA &= \int_{-2}^4 \left(\int_{\frac{1}{2}y^2 - 3}^{y+1} xy\,dx\right)dy = \int_{-2}^4 y \left[\frac{x^2}{2}\right]_{x=\frac{1}{2}y^2-3}^{x=y+1}\,dy \\
+    &= \frac{1}{2}\int_{-2}^4 y\left[(y+1)^2 - \left(\frac{y^2}{2}-3\right)^2\right]dy \\
+    &= \frac{1}{2}\int_{-2}^4 y\left(y^2 + 2y + 1 - \frac{y^4}{4} + 3y^2 - 9\right)dy \\
+    &= \frac{1}{2}\int_{-2}^4 \left(-\frac{y^5}{4} + 4y^3 + 2y^2 - 8y\right)dy \\
+    &= \frac{1}{2}\left[-\frac{y^6}{24} + y^4 + \frac{2y^3}{3} - 4y^2\right]_{-2}^4.
+    \end{aligned}$$
+    <p>代入上下限：在 $y=4$ 處得 $-\frac{4096}{24} + 256 + \frac{128}{3} - 64 = -\frac{512}{3} + 192 + \frac{128}{3} = 192 - 128 = 64$；在 $y=-2$ 處得 $-\frac{64}{24} + 16 - \frac{16}{3} - 16 = -\frac{8}{3} - \frac{16}{3} = -8$。故</p>
+    $$\iint_D xy\,dA = \frac{1}{2}\bigl(64 - (-8)\bigr) = \frac{72}{2} = 36.$$
+  </div></details>
+</div>
+
+<h3>2.3 積分次序交換：化不可初等積分為輕而易舉</h3>
+<p>在微積分實戰中，經常會遇到「內層積分沒有初等反導函數」的累次積分，例如 $\int e^{y^2}\,dy$、$\int \frac{\sin x}{x}\,dx$ 或 $\int \sqrt{x^3+1}\,dx$。此時絕不是硬算，而是遵循標準三步驟施行<strong>積分次序交換</strong>：</p>
+<ol>
+  <li><strong>由上下限還原不等式</strong>：把外層常數範圍與內層函數上下限寫成不等式組。</li>
+  <li><strong>畫出區域 $D$ 並標出所有邊界曲線與交點</strong>：千萬不可憑空把上下限直接對調！</li>
+  <li><strong>改用另一方向掃描重寫上下限</strong>：重新讀出新的外層常數範圍與內層邊界函數，交換次序後再積分。</li>
+</ol>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 7（經典次序交換 I：$\int e^{y^2}\,dy$ 難題破解）</span>
+  <p>計算累次積分
+  $$\int_0^1 \int_x^1 e^{y^2}\,dy\,dx.$$
+  </p>
+  <details><summary>看完整解答</summary><div>
+    <p>內層 $\int e^{y^2}\,dy$ 沒有初等反導函數，必須交換積分次序。先由原上下限還原積分區域 $D$：</p>
+    $$D = \bigl\{(x,y)\mid 0 \le x \le 1,\ x \le y \le 1\bigr\}.$$
+    <p>這是一個頂點位於 $(0,0)$、$(0,1)$、$(1,1)$ 的直角三角形（位於直線 $y=x$ 上方、$y=1$ 下方、$x=0$ 右側）。改用 <strong>Type II（水平掃描）</strong>重寫同一個三角形：外層 $y$ 的範圍是 $0\le y\le 1$；對固定的 $y$，水平線從左邊界 $x=0$ 掃到右邊界 $x=y$，故</p>
+    $$D = \bigl\{(x,y)\mid 0 \le y \le 1,\ 0 \le x \le y\bigr\}.$$
+    <p>因 $e^{y^2}$ 在閉三角形 $D$ 上連續，交換積分次序並計算：</p>
+    $$\int_0^1 \int_x^1 e^{y^2}\,dy\,dx = \int_0^1 \left(\int_0^y e^{y^2}\,dx\right)dy = \int_0^1 y e^{y^2}\,dy.$$
+    <p>令 $u = y^2$（$du = 2y\,dy$），即得</p>
+    $$\int_0^1 y e^{y^2}\,dy = \left[\frac{1}{2}e^{y^2}\right]_0^1 = \frac{e - 1}{2}.$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 8（經典次序交換 II：根式曲線與代換）</span>
+  <p>計算累次積分
+  $$\int_0^1 \int_{\sqrt{y}}^1 \sqrt{x^3 + 1}\,dx\,dy.$$
+  </p>
+  <details><summary>看完整解答</summary><div>
+    <p>內層 $\int \sqrt{x^3+1}\,dx$ 無法用初等函數積出。還原區域 $D$：</p>
+    $$D = \bigl\{(x,y)\mid 0\le y\le 1,\ \sqrt{y}\le x\le 1\bigr\}.$$
+    <p>注意左邊界 $x = \sqrt{y}$（$x,y\ge 0$）等價於拋物線 $y = x^2$。在第一象限中，區域 $D$ 位於 $x=1$ 左側、$y=0$ 上方與 $y=x^2$ 下方。改用 <strong>Type I（垂直掃描）</strong>描述：外層 $0\le x\le 1$，內層 $0\le y\le x^2$。</p>
+    <p>交換積分次序後，內層多出的因子 $x^2$ 正好配成 $x^3+1$ 的導數：</p>
+    $$\int_0^1 \int_{\sqrt{y}}^1 \sqrt{x^3+1}\,dx\,dy = \int_0^1 \left(\int_0^{x^2} \sqrt{x^3+1}\,dy\right)dx = \int_0^1 x^2\sqrt{x^3+1}\,dx.$$
+    <p>令 $u = x^3 + 1$（$du = 3x^2\,dx$），換界 $x=0\to u=1$、$x=1\to u=2$：</p>
+    $$\frac{1}{3}\int_1^2 u^{1/2}\,du = \frac{1}{3}\left[\frac{2}{3}u^{3/2}\right]_1^2 = \frac{2}{9}\bigl(2\sqrt{2} - 1\bigr).$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 9（將兩段累次積分合併為單一積分）</span>
+  <p>將兩段累次積分之和
+  $$I = \int_0^1 \int_0^x y\,dy\,dx + \int_1^2 \int_0^{2-x} y\,dy\,dx$$
+  改寫成<strong>單一條</strong>先對 $x$ 積分的累次積分，並計算其值。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>分別畫出兩個子區域：</p>
+    <ul>
+      <li>$D_1 = \{(x,y)\mid 0\le x\le 1,\ 0\le y\le x\}$：頂點 $(0,0),(1,0),(1,1)$ 的直角三角形；</li>
+      <li>$D_2 = \{(x,y)\mid 1\le x\le 2,\ 0\le y\le 2-x\}$：頂點 $(1,0),(2,0),(1,1)$ 的直角三角形。</li>
+    </ul>
+    <p>將兩塊沿公共垂直邊 $x=1$ 拼接起來，聯集 $D = D_1 \cup D_2$ 正是頂點為 $(0,0)$、$(2,0)$、$(1,1)$ 的等腰三角形！其左斜邊為 $x = y$，右斜邊為 $x = 2 - y$，高度範圍為 $0\le y\le 1$。</p>
+    <p>由定理 1(5)（區域可加性）與 Type II 描述，合併為單一累次積分：</p>
+    $$I = \iint_D y\,dA = \int_0^1 \left(\int_y^{2-y} y\,dx\right)dy = \int_0^1 y\bigl((2-y)-y\bigr)\,dy = \int_0^1 \bigl(2y - 2y^2\bigr)\,dy.$$
+    <p>直接積分得</p>
+    $$I = \left[y^2 - \frac{2}{3}y^3\right]_0^1 = 1 - \frac{2}{3} = \frac{1}{3}.$$
+  </div></details>
+</div>
+
+<!-- ===================== 三 ===================== -->
+<h2>三、極坐標二重積分與經典極曲線區域</h2>
+
+<h3>3.1 極坐標面積微元 $dA = r\,dr\,d\theta$ 的嚴格推導</h3>
+<p>當積分區域是圓盤、圓環、偏心圓、心臟線或玫瑰線，或被積函數含有 $x^2+y^2$、$\frac{y}{x}$ 等旋轉對稱結構時，用直角坐標硬切往往會出現繁雜的 $\pm\sqrt{a^2-x^2}$ 根號上下限。改用<a href="lesson_6_參數方程式與極坐標微積分.html">本冊第 6 課〈參數方程式與極坐標微積分〉</a>的極坐標變換</p>
+$$x = r\cos\theta, \qquad y = r\sin\theta, \qquad x^2 + y^2 = r^2 \quad (r\ge 0),$$
+<p>能讓區域邊界與被積函數同時大幅簡化。但要特別小心：<strong>極坐標中的面積微元絕對不是 $dr\,d\theta$，而是 $dA = r\,dr\,d\theta$！</strong>這個額外的因子 $r$ 從何而來？以下我們不靠模糊的近似，而是用<strong>精確幾何面積公式</strong>嚴格推導。</p>
+
+<figure>
+<svg viewBox="0 0 560 275" width="560" height="275" style="max-width:560px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="極坐標網格與極坐標面積微元 r dr dtheta 幾何推導示意圖">
+  <defs>
+    <marker id="arr3-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <line x1="46.0" y1="232.0" x2="328" y2="232.0" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#arr3-ax)"/>
+  <line x1="68.0" y1="254.0" x2="68.0" y2="26" stroke="#5f6b7a" stroke-width="1.5" marker-end="url(#arr3-ax)"/>
+  <text x="334" y="236.0" font-size="12.5" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="62.0" y="20" font-size="12.5" fill="#5f6b7a" font-style="italic">y</text>
+  <text x="54.0" y="247.0" font-size="12" fill="#1f2933">O</text>
+  <path d="M 199.3,218.2 A 132.0,132.0 0 0 0 95.4,102.9" fill="none" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <path d="M 264.9,211.3 A 198.0,198.0 0 0 0 109.2,38.3" fill="none" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <line x1="68.0" y1="232.0" x2="274.5" y2="140.1" stroke="#64748b" stroke-width="1.3"/>
+  <line x1="68.0" y1="232.0" x2="207.1" y2="53.9" stroke="#64748b" stroke-width="1.3"/>
+  <path d="M 188.6,178.3 L 248.9,151.5 A 198.0,198.0 0 0 0 189.9,76.0 L 149.3,128.0 A 132.0,132.0 0 0 1 188.6,178.3 Z" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.2"/>
+  <path d="M 218.7,164.9 A 165.0,165.0 0 0 0 169.6,102.0" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <path d="M 124.6,206.8 A 62,62 0 0 0 106.2,183.1" fill="none" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="129.5" y="188.0" font-size="12" font-weight="700" fill="#0f766e">Δθⱼ</text>
+  <text x="228.7" y="180.9" font-size="12" font-weight="700" fill="#1e3a8a">Δrᵢ</text>
+  <text x="238.6" y="100.2" font-size="12" font-weight="700" fill="#dc2626" paint-order="stroke" stroke="#fff" stroke-width="3">中弧長 r̄ᵢ Δθⱼ</text>
+  <text x="91.5" y="169.8" font-size="11.5" font-weight="700" fill="#475569">rᵢ₋₁</text>
+  <text x="263.5" y="159.0" font-size="11.5" fill="#475569">θ = θⱼ₋₁</text>
+  <text x="210.7" y="59.1" font-size="11.5" fill="#475569">θ = θⱼ</text>
+  <rect x="354" y="42" width="194" height="182" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="451" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">精確面積推導</text>
+  <text x="366" y="96" font-size="11.8" fill="#1f2933">扇形差（無近似）：</text>
+  <text x="366" y="118" font-size="11.8" font-weight="700" fill="#0f766e">ΔAᵢⱼ = ½(rᵢ² − rᵢ₋₁²) Δθⱼ</text>
+  <text x="366" y="142" font-size="11.8" fill="#1f2933">平方差因式分解：</text>
+  <text x="366" y="164" font-size="11.8" font-weight="700" fill="#dc2626">ΔAᵢⱼ = r̄ᵢ · Δrᵢ · Δθⱼ</text>
+  <text x="366" y="186" font-size="11.2" fill="#475569">其中 r̄ᵢ = ½(rᵢ₋₁ + rᵢ)</text>
+  <text x="366" y="210" font-size="12.2" font-weight="700" fill="#1e3a8a">⇒ dA = r dr dθ</text>
+</svg>
+  <figcaption>圖 3：極坐標矩形 $R_{ij} = [r_{i-1}, r_i]\times[\theta_{j-1}, \theta_j]$ 由兩段同心圓弧與兩條射線圍成。其精確面積為兩扇形面積之差 $\frac{1}{2}(r_i^2-r_{i-1}^2)\Delta\theta_j = \bar{r}_i\,\Delta r_i\,\Delta\theta_j$，其中 $\bar{r}_i=\frac{1}{2}(r_{i-1}+r_i)$ 為中點半徑。</figcaption>
+</figure>
+
+<div class="box why">
+  <span class="label">💡 為什麼 $dA = r\,dr\,d\theta$？（精確扇形差推導，非粗略近似）</span>
+  <p>考慮極坐標矩形 $R = \{(r,\theta)\mid a\le r\le b,\ \alpha\le\theta\le\beta\}$（其中 $0\le a\lt b$、$0\lt \beta-\alpha\le 2\pi$）。將 $[a,b]$ 分割為 $a=r_0\lt r_1\lt\cdots\lt r_m=b$（$\Delta r_i = r_i - r_{i-1}$），將 $[\alpha,\beta]$ 分割為 $\alpha=\theta_0\lt\theta_1\lt\cdots\lt\theta_n=\beta$（$\Delta\theta_j=\theta_j-\theta_{j-1}$）。第 $(i,j)$ 塊子區域 $R_{ij}$ 是半徑 $r_i$ 的大扇形扣除半徑 $r_{i-1}$ 的小扇形，其<strong>精確面積</strong>為：</p>
+  $$\Delta A_{ij} = \frac{1}{2}r_i^2\,\Delta\theta_j - \frac{1}{2}r_{i-1}^2\,\Delta\theta_j = \frac{1}{2}(r_i + r_{i-1})(r_i - r_{i-1})\,\Delta\theta_j = \bar{r}_i\,\Delta r_i\,\Delta\theta_j,$$
+  <p>其中 $\bar{r}_i = \dfrac{r_{i-1}+r_i}{2} \in [r_{i-1},r_i]$ 恰為該段半徑的中點！現在在每個 $R_{ij}$ 中選取取樣點 $(\bar{r}_i,\bar{\theta}_j)$（$\bar{\theta}_j = \frac{\theta_{j-1}+\theta_j}{2}$），則對應的二重黎曼和為：</p>
+  $$\sum_{i=1}^m \sum_{j=1}^n f(\bar{r}_i\cos\bar{\theta}_j,\ \bar{r}_i\sin\bar{\theta}_j)\,\Delta A_{ij} = \sum_{i=1}^m \sum_{j=1}^n \Bigl[f(\bar{r}_i\cos\bar{\theta}_j,\ \bar{r}_i\sin\bar{\theta}_j)\,\bar{r}_i\Bigr]\,\Delta r_i\,\Delta\theta_j.$$
+  <p>看等號右側：它恰好就是函數 $g(r,\theta) = f(r\cos\theta, r\sin\theta)\,r$ 在 $(r,\theta)$ 參數平面上閉矩形 $[a,b]\times[\alpha,\beta]$ 的標準二重黎曼和！當分割網格趨近於 $0$ 時，右端收斂至 $\iint_{[a,b]\times[\alpha,\beta]} f(r\cos\theta, r\sin\theta)\,r\,dr\,d\theta$。這就是 $dA = r\,dr\,d\theta$ 的幾何本質——越遠離原點（$r$ 越大），同樣的角寬度 $\Delta\theta$ 掃出的弧長 $r\Delta\theta$ 越長，所以面積微元必須正比於 $r$。（在下一課第 14 課中，我們將看到 $r$ 其實正是極坐標變換的 Jacobian 行列式 $\left|\frac{\partial(x,y)}{\partial(r,\theta)}\right| = r$。）</p>
+</div>
+
+<div class="box thm">
+  <span class="label">📐 定理 4（極坐標二重積分公式）</span>
+  <p>設函數 $f(x,y)$ 在極坐標區域</p>
+  $$D = \bigl\{(r\cos\theta,\ r\sin\theta) \mid \alpha \le \theta \le \beta,\ h_1(\theta) \le r \le h_2(\theta)\bigr\}$$
+  <p>上連續，其中 $0 \lt \beta - \alpha \le 2\pi$，$h_1, h_2$ 在 $[\alpha,\beta]$ 上連續且 $0 \le h_1(\theta) \le h_2(\theta)$。則</p>
+  $$\iint_D f(x,y)\,dA = \int_\alpha^\beta \left(\int_{h_1(\theta)}^{h_2(\theta)} f(r\cos\theta,\ r\sin\theta)\,r\,dr\right)d\theta.$$
+  <p><em>（註：上述在極坐標矩形上的扇形差推導給出了 $dA=r\,dr\,d\theta$ 的幾何本質；嚴格的坐標變換等價性與一般極坐標區域將於第 14 課從 Jacobian 理論統一補足，本課不證。）</em></p>
+</div>
+
+<h3>3.2 圓盤、圓環與偏心圓區域</h3>
+<p>把直角坐標二重積分轉成極坐標的標準動作只需三步：(1) 畫出區域 $D$，確認角度範圍 $\alpha\le\theta\le\beta$（從原點發射射線，看射線先穿入哪條曲線 $r=h_1(\theta)$、再穿出哪條曲線 $r=h_2(\theta)$）；(2) 將被積函數的 $x,y$ 代換為 $r\cos\theta, r\sin\theta$；(3) 將 $dx\,dy$ 替換為 $r\,dr\,d\theta$（<strong>絕對不可漏乘 $r$</strong>）。</p>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 10（圓環區域上的極坐標二重積分）</span>
+  <p>計算 $\displaystyle\iint_D (x^2 + y^2)\,dA$，其中 $D = \{(x,y)\mid 1 \le x^2 + y^2 \le 4,\ y \ge 0\}$ 為上半圓環。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>將區域條件轉成極坐標：$1 \le r^2 \le 4$（且 $r\ge 0$）得 $1 \le r \le 2$；$y = r\sin\theta \ge 0$ 得上半平面角度範圍 $0 \le \theta \le \pi$。被積函數為 $x^2+y^2 = r^2$，乘上面積微元 $r\,dr\,d\theta$ 後化為可分離變數的常數界積分：</p>
+    $$\begin{aligned}
+    \iint_D (x^2 + y^2)\,dA &= \int_0^\pi \int_1^2 r^2 \cdot r\,dr\,d\theta = \left(\int_0^\pi 1\,d\theta\right)\left(\int_1^2 r^3\,dr\right) \\
+    &= \pi \cdot \left[\frac{r^4}{4}\right]_1^2 = \pi \cdot \frac{16 - 1}{4} = \frac{15\pi}{4}.
+    \end{aligned}$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 11（直角坐標累次積分轉極坐標）</span>
+  <p>將下列直角坐標累次積分轉換為極坐標並求值：
+  $$I = \int_0^2 \int_0^{\sqrt{4-x^2}} e^{-(x^2+y^2)}\,dy\,dx.$$
+  </p>
+  <details><summary>看完整解答</summary><div>
+    <p>由積分上下限讀出區域 $D$：$0 \le x \le 2$ 且 $0 \le y \le \sqrt{4-x^2}$。由於 $y=\sqrt{4-x^2}$ 是圓 $x^2+y^2=4$ 的上半圓，加上 $x\ge 0, y\ge 0$，故 $D$ 是半徑為 $2$ 的<strong>第一象限四分之一圓盤</strong>：</p>
+    $$D = \left\{(r,\theta) \;\middle|\; 0 \le \theta \le \frac{\pi}{2},\ 0 \le r \le 2\right\}.$$
+    <p>代換 $x^2+y^2=r^2$ 與 $dy\,dx = r\,dr\,d\theta$，被積函數變成 $r e^{-r^2}$，原本無法初等積分的 $e^{-x^2}$ 因極坐標因子 $r$ 而瞬間可積！</p>
+    $$I = \int_0^{\pi/2} \int_0^2 e^{-r^2}\,r\,dr\,d\theta = \left(\int_0^{\pi/2} d\theta\right)\left(\int_0^2 r e^{-r^2}\,dr\right).$$
+    <p>令 $u = r^2$（$du = 2r\,dr$），得</p>
+    $$I = \frac{\pi}{2}\left[-\frac{1}{2}e^{-r^2}\right]_0^2 = \frac{\pi}{2}\cdot\frac{1 - e^{-4}}{2} = \frac{\pi}{4}\bigl(1 - e^{-4}\bigr).$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 12（偏心圓區域：立體體積計算）</span>
+  <p>求位於拋物面 $z = x^2 + y^2$ 下方、$xy$ 平面上方，且在圓柱 $x^2 + y^2 = 2x$ 內部的立體體積。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>第一步：化簡偏心圓並找出極坐標範圍。</strong></p>
+    <p>將圓柱底面邊界配方：$x^2 - 2x + y^2 = 0 \iff (x-1)^2 + y^2 = 1$，這是一個圓心在 $(1,0)$、半徑為 $1$、與 $y$ 軸相切於原點的<strong>偏心圓</strong>（全部位於右半平面 $x\ge 0$）。代入 $x=r\cos\theta,\,y=r\sin\theta$ 得極坐標方程式：</p>
+    $$r^2 = 2r\cos\theta \implies r = 2\cos\theta.$$
+    <p>由於整個圓位於右半平面（含第一與第四象限），角度範圍為 $-\dfrac{\pi}{2} \le \theta \le \dfrac{\pi}{2}$（切記不是 $[0,2\pi]$！若誤寫 $[0,2\pi]$ 會把圓重複掃描兩次且在第二、三象限出現 $r\lt 0$）。在每個 $\theta\in[-\frac{\pi}{2},\frac{\pi}{2}]$ 上，射線從原點 $r=0$ 穿出至圓周 $r=2\cos\theta$。</p>
+    <p><strong>第二步：建立並計算體積二重積分。</strong></p>
+    $$\begin{aligned}
+    V &= \iint_D (x^2 + y^2)\,dA = \int_{-\pi/2}^{\pi/2} \int_0^{2\cos\theta} r^2\cdot r\,dr\,d\theta \\
+    &= \int_{-\pi/2}^{\pi/2} \left[\frac{r^4}{4}\right]_0^{2\cos\theta} d\theta = \int_{-\pi/2}^{\pi/2} 4\cos^4\theta\,d\theta.
+    \end{aligned}$$
+    <p>利用偶函數對稱性與兩次降冪公式 $\cos^2\theta = \dfrac{1+\cos 2\theta}{2}$：</p>
+    $$\begin{aligned}
+    V &= 8\int_0^{\pi/2} \cos^4\theta\,d\theta = 8\int_0^{\pi/2} \left(\frac{1+\cos 2\theta}{2}\right)^2 d\theta \\
+    &= 2\int_0^{\pi/2} \left(1 + 2\cos 2\theta + \frac{1+\cos 4\theta}{2}\right)d\theta \\
+    &= 2\left[\frac{3}{2}\theta + \sin 2\theta + \frac{1}{8}\sin 4\theta\right]_0^{\pi/2} = 2\cdot\frac{3\pi}{4} = \frac{3\pi}{2}.
+    \end{aligned}$$
+  </div></details>
+</div>
+
+<h3>3.3 心臟線、玫瑰線與極曲線交線區域</h3>
+<p>當區域由兩條極曲線 $r=h_1(\theta)$ 與 $r=h_2(\theta)$ 共同圍成時，務必先畫圖（可回顧第 6 課的極曲線圖譜），聯立求出交點對應的角度 $\alpha,\beta$，再從原點拉一條射線穿過目標區域，確認「先碰到誰（內界 $h_1(\theta)$）、後離開誰（外界 $h_2(\theta)$）」。</p>
+
+<figure>
+<svg viewBox="0 0 560 285" width="560" height="285" style="max-width:560px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="心臟線 r = 1 + cos(theta) 與圓 r = 3/2 交線與所圍區域示意圖">
+  <defs>
+    <marker id="arr5-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+    </marker>
+    <marker id="arr5-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <line x1="48" y1="145.0" x2="365" y2="145.0" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#arr5-ax)"/>
+  <line x1="188.0" y1="272" x2="188.0" y2="18" stroke="#5f6b7a" stroke-width="1.4" marker-end="url(#arr5-ax)"/>
+  <text x="370" y="149.0" font-size="12" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="182.0" y="14" font-size="12" fill="#5f6b7a" font-style="italic">y</text>
+  <path d="M 243.5,241.1 L 250.3,240.9 L 257.1,240.1 L 263.9,238.7 L 270.6,236.8 L 277.3,234.3 L 283.9,231.3 L 290.2,227.8 L 296.3,223.7 L 302.1,219.1 L 307.6,214.0 L 312.7,208.5 L 317.4,202.6 L 321.6,196.3 L 325.3,189.6 L 328.5,182.7 L 331.2,175.4 L 333.3,168.0 L 334.8,160.4 L 335.7,152.7 L 336.0,145.0 L 335.7,137.3 L 334.8,129.6 L 333.3,122.0 L 331.2,114.6 L 328.5,107.3 L 325.3,100.4 L 321.6,93.7 L 317.4,87.4 L 312.7,81.5 L 307.6,76.0 L 302.1,70.9 L 296.3,66.3 L 290.2,62.2 L 283.9,58.7 L 277.3,55.7 L 270.6,53.2 L 263.9,51.3 L 257.1,49.9 L 250.3,49.1 L 243.5,48.9 L 243.5,48.9 L 248.5,51.9 L 253.2,55.2 L 257.9,58.7 L 262.3,62.5 L 266.5,66.5 L 270.5,70.7 L 274.3,75.1 L 277.8,79.8 L 281.1,84.5 L 284.1,89.5 L 286.9,94.6 L 289.4,99.9 L 291.6,105.2 L 293.6,110.7 L 295.2,116.3 L 296.6,121.9 L 297.6,127.6 L 298.4,133.4 L 298.8,139.2 L 299.0,145.0 L 298.8,150.8 L 298.4,156.6 L 297.6,162.4 L 296.6,168.1 L 295.2,173.7 L 293.6,179.3 L 291.6,184.8 L 289.4,190.1 L 286.9,195.4 L 284.1,200.5 L 281.1,205.5 L 277.8,210.2 L 274.3,214.9 L 270.5,219.3 L 266.5,223.5 L 262.3,227.5 L 257.9,231.3 L 253.2,234.8 L 248.5,238.1 L 243.5,241.1 Z" fill="#99f6e4" fill-opacity="0.72" stroke="none"/>
+  <circle cx="188.0" cy="145.0" r="111.0" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6 3"/>
+  <path d="M 336.0,145.0 L 335.9,139.8 L 335.5,134.7 L 334.8,129.6 L 333.8,124.5 L 332.6,119.5 L 331.2,114.6 L 329.5,109.7 L 327.5,105.0 L 325.3,100.4 L 322.9,95.9 L 320.2,91.6 L 317.4,87.4 L 314.3,83.4 L 311.0,79.6 L 307.6,76.0 L 304.0,72.5 L 300.2,69.3 L 296.3,66.3 L 292.3,63.5 L 288.1,61.0 L 283.9,58.7 L 279.5,56.6 L 275.1,54.8 L 270.6,53.2 L 266.1,51.9 L 261.6,50.8 L 257.1,49.9 L 252.5,49.3 L 248.0,49.0 L 243.5,48.9 L 239.1,49.0 L 234.7,49.3 L 230.3,49.9 L 226.1,50.7 L 222.0,51.7 L 217.9,52.9 L 214.0,54.3 L 210.2,55.8 L 206.6,57.6 L 203.1,59.5 L 199.7,61.5 L 196.5,63.7 L 193.5,66.0 L 190.7,68.5 L 188.0,71.0 L 185.5,73.6 L 183.2,76.3 L 181.1,79.1 L 179.1,81.9 L 177.4,84.8 L 175.8,87.7 L 174.4,90.6 L 173.2,93.5 L 172.2,96.4 L 171.3,99.2 L 170.7,102.1 L 170.1,104.9 L 169.8,107.6 L 169.6,110.3 L 169.5,113.0 L 169.6,115.5 L 169.8,118.0 L 170.1,120.3 L 170.5,122.6 L 171.0,124.8 L 171.6,126.8 L 172.3,128.7 L 173.1,130.6 L 173.9,132.3 L 174.7,133.9 L 175.6,135.3 L 176.6,136.7 L 177.5,137.9 L 178.5,139.0 L 179.4,140.0 L 180.4,140.9 L 181.3,141.7 L 182.2,142.4 L 183.0,143.0 L 183.8,143.5 L 184.6,143.9 L 185.2,144.2 L 185.9,144.5 L 186.4,144.7 L 186.9,144.8 L 187.3,144.9 L 187.6,145.0 L 187.8,145.0 L 188.0,145.0 L 188.0,145.0 L 188.0,145.0 L 187.8,145.0 L 187.6,145.0 L 187.3,145.1 L 186.9,145.2 L 186.4,145.3 L 185.9,145.5 L 185.2,145.8 L 184.6,146.1 L 183.8,146.5 L 183.0,147.0 L 182.2,147.6 L 181.3,148.3 L 180.4,149.1 L 179.4,150.0 L 178.5,151.0 L 177.5,152.1 L 176.6,153.3 L 175.6,154.7 L 174.7,156.1 L 173.9,157.7 L 173.1,159.4 L 172.3,161.3 L 171.6,163.2 L 171.0,165.2 L 170.5,167.4 L 170.1,169.7 L 169.8,172.0 L 169.6,174.5 L 169.5,177.0 L 169.6,179.7 L 169.8,182.4 L 170.1,185.1 L 170.7,187.9 L 171.3,190.8 L 172.2,193.6 L 173.2,196.5 L 174.4,199.4 L 175.8,202.3 L 177.4,205.2 L 179.1,208.1 L 181.1,210.9 L 183.2,213.7 L 185.5,216.4 L 188.0,219.0 L 190.7,221.5 L 193.5,224.0 L 196.5,226.3 L 199.7,228.5 L 203.1,230.5 L 206.6,232.4 L 210.2,234.2 L 214.0,235.7 L 217.9,237.1 L 222.0,238.3 L 226.1,239.3 L 230.3,240.1 L 234.7,240.7 L 239.1,241.0 L 243.5,241.1 L 248.0,241.0 L 252.5,240.7 L 257.1,240.1 L 261.6,239.2 L 266.1,238.1 L 270.6,236.8 L 275.1,235.2 L 279.5,233.4 L 283.9,231.3 L 288.1,229.0 L 292.3,226.5 L 296.3,223.7 L 300.2,220.7 L 304.0,217.5 L 307.6,214.0 L 311.0,210.4 L 314.3,206.6 L 317.4,202.6 L 320.2,198.4 L 322.9,194.1 L 325.3,189.6 L 327.5,185.0 L 329.5,180.3 L 331.2,175.4 L 332.6,170.5 L 333.8,165.5 L 334.8,160.4 L 335.5,155.3 L 335.9,150.2 L 336.0,145.0 Z" fill="none" stroke="#1e3a8a" stroke-width="2.3"/>
+  <line x1="188.0" y1="145.0" x2="243.5" y2="48.9" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="188.0" y1="145.0" x2="243.5" y2="241.1" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="296.3" y1="120.8" x2="330.7" y2="113.1" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr5-r)"/>
+  <circle cx="243.5" cy="48.9" r="4" fill="#dc2626"/>
+  <circle cx="243.5" cy="241.1" r="4" fill="#dc2626"/>
+  <text x="251.5" y="42.9" font-size="11.5" font-weight="700" fill="#dc2626" paint-order="stroke" stroke="#fff" stroke-width="3">θ = π/3 (r = 3/2)</text>
+  <text x="251.5" y="255.1" font-size="11.5" font-weight="700" fill="#dc2626" paint-order="stroke" stroke="#fff" stroke-width="3">θ = −π/3 (r = 3/2)</text>
+  <circle cx="336.0" cy="145.0" r="3.2" fill="#1e3a8a"/>
+  <text x="342.0" y="160.0" font-size="11.5" font-weight="700" fill="#1e3a8a">(2, 0)</text>
+  <text x="174.0" y="160.0" font-size="11.5" fill="#1f2933">O</text>
+  <rect x="380" y="38" width="170" height="205" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="465" y="64" text-anchor="middle" font-size="12.8" font-weight="700" fill="#1e3a8a">極坐標掃描設定</text>
+  <line x1="392" y1="84" x2="412" y2="84" stroke="#1e3a8a" stroke-width="2.3"/>
+  <text x="418" y="88" font-size="11.5" fill="#1f2933">r = 1 + cos θ</text>
+  <line x1="392" y1="108" x2="412" y2="108" stroke="#d97706" stroke-width="2" stroke-dasharray="5 2"/>
+  <text x="418" y="112" font-size="11.5" fill="#1f2933">r = 3/2（圓）</text>
+  <line x1="392" y1="128" x2="538" y2="128" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="392" y="150" font-size="11.5" font-weight="700" fill="#0f766e">交角範圍：</text>
+  <text x="392" y="170" font-size="11.5" fill="#1f2933">−π/3 ≤ θ ≤ π/3</text>
+  <text x="392" y="196" font-size="11.5" font-weight="700" fill="#dc2626">射線穿出範圍：</text>
+  <text x="392" y="216" font-size="11.5" fill="#1f2933">3/2 ≤ r ≤ 1 + cos θ</text>
+</svg>
+  <figcaption>圖 4：心臟線 $r = 1+\cos\theta$（藍實線）與圓 $r = \frac{3}{2}$（橘虛線）精確交於 $\theta = \pm\frac{\pi}{3}$。青色區域為「心臟線內部且圓外部」，由原點發射的紅色射線先穿入圓周 $r=\frac{3}{2}$，再穿出心臟線 $r=1+\cos\theta$。</figcaption>
+</figure>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 13（心臟線與圓的交線區域面積）</span>
+  <p>利用極坐標二重積分，求位於心臟線 $r = 1 + \cos\theta$ 內部且在圓 $r = \dfrac{3}{2}$ 外部的平面區域面積（對應圖 4 青色區域）。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>第一步：求兩極曲線之交角。</strong></p>
+    <p>聯立 $1 + \cos\theta = \dfrac{3}{2} \implies \cos\theta = \dfrac{1}{2}$，得交角 $\theta = -\dfrac{\pi}{3}$ 與 $\theta = \dfrac{\pi}{3}$。在區間 $-\dfrac{\pi}{3} \le \theta \le \dfrac{\pi}{3}$ 內，$\cos\theta \ge \frac{1}{2}$，故 $1+\cos\theta \ge \frac{3}{2}$，心臟線確實位於圓的外部。</p>
+    <p><strong>第二步：建立面積二重積分並計算。</strong></p>
+    <p>區域面積為 $A = \iint_D 1\,dA$。利用上下對稱性（被積函數對 $\theta$ 為偶函數），可取 $2$ 倍的 $[0,\frac{\pi}{3}]$ 積分：</p>
+    $$\begin{aligned}
+    A &= \int_{-\pi/3}^{\pi/3} \int_{3/2}^{1+\cos\theta} r\,dr\,d\theta = 2\int_0^{\pi/3} \left[\frac{r^2}{2}\right]_{3/2}^{1+\cos\theta}\,d\theta \\
+    &= \int_0^{\pi/3} \left[(1+\cos\theta)^2 - \frac{9}{4}\right]d\theta \\
+    &= \int_0^{\pi/3} \left(1 + 2\cos\theta + \cos^2\theta - \frac{9}{4}\right)d\theta.
+    \end{aligned}$$
+    <p>代入 $\cos^2\theta = \dfrac{1+\cos 2\theta}{2}$，合併常數項 $1 + \frac{1}{2} - \frac{9}{4} = -\frac{3}{4}$：</p>
+    $$\begin{aligned}
+    A &= \int_0^{\pi/3} \left(-\frac{3}{4} + 2\cos\theta + \frac{1}{2}\cos 2\theta\right)d\theta \\
+    &= \left[-\frac{3}{4}\theta + 2\sin\theta + \frac{1}{4}\sin 2\theta\right]_0^{\pi/3} \\
+    &= -\frac{\pi}{4} + 2\cdot\frac{\sqrt{3}}{2} + \frac{1}{4}\cdot\frac{\sqrt{3}}{2} = \frac{9\sqrt{3}}{8} - \frac{\pi}{4}.
+    \end{aligned}$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 14（三葉玫瑰線單一花瓣上的極坐標二重積分）</span>
+  <p>設 $D$ 為三葉玫瑰線 $r = \cos(3\theta)$ 跨坐於正向 $x$ 軸上的單一花瓣（$-\dfrac{\pi}{6} \le \theta \le \dfrac{\pi}{6}$），計算二重積分
+  $$\iint_D \sqrt{x^2 + y^2}\,dA.$$
+  </p>
+  <details><summary>看完整解答</summary><div>
+    <p>在 $-\dfrac{\pi}{6} \le \theta \le \dfrac{\pi}{6}$ 上，$-\dfrac{\pi}{2}\le 3\theta\le\dfrac{\pi}{2}$，故 $\cos(3\theta) \ge 0$，且在兩端點 $\theta=\pm\frac{\pi}{6}$ 回到原點 $r=0$，恰好完整圍出一片花瓣。被積函數 $\sqrt{x^2+y^2}=r$，乘上面積微元 $r\,dr\,d\theta$ 得 $r^2\,dr\,d\theta$：</p>
+    $$\begin{aligned}
+    \iint_D \sqrt{x^2+y^2}\,dA &= \int_{-\pi/6}^{\pi/6} \int_0^{\cos(3\theta)} r^2\,dr\,d\theta = \int_{-\pi/6}^{\pi/6} \frac{1}{3}\cos^3(3\theta)\,d\theta \\
+    &= \frac{2}{3}\int_0^{\pi/6} \cos^3(3\theta)\,d\theta.
+    \end{aligned}$$
+    <p>令 $u = \sin(3\theta)$，則 $du = 3\cos(3\theta)\,d\theta$，且 $\cos^2(3\theta) = 1 - u^2$；換界 $\theta=0\to u=0$、$\theta=\frac{\pi}{6}\to u=1$：</p>
+    $$\frac{2}{3}\int_0^{\pi/6} \bigl(1 - \sin^2(3\theta)\bigr)\cos(3\theta)\,d\theta = \frac{2}{9}\int_0^1 (1 - u^2)\,du = \frac{2}{9}\left[u - \frac{u^3}{3}\right]_0^1 = \frac{2}{9}\cdot\frac{2}{3} = \frac{4}{27}.$$
+  </div></details>
+</div>
+
+<!-- ===================== 四 ===================== -->
+<h2>四、兌現第 5 課承諾：以極坐標二重積分嚴格補證高斯積分與 $\Gamma\!\left(\frac{1}{2}\right)$</h2>
+
+<p>在<a href="lesson_5_瑕積分、Gamma函數與積分之幾何物理應用.html">本冊第 5 課〈瑕積分、Gamma函數與積分之幾何物理應用〉</a>第三節中，我們建立了 Gamma 函數 $\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}\,dt$，透過變數代換 $t=u^2$ 發現 $\Gamma\!\left(\frac{1}{2}\right) = 2\int_0^\infty e^{-u^2}\,du$，並暫時「借用」了精確值 $\Gamma\!\left(\frac{1}{2}\right)=\sqrt{\pi}$ 與高斯積分 $\int_{-\infty}^\infty e^{-x^2}\,dx=\sqrt{\pi}$。當時我們承諾：等到學習二重積分與極坐標變換時，必將這條公式嚴格補證完畢。</p>
+
+<p>為什麼單變數微積分無法直接算出 $\int_{-\infty}^\infty e^{-x^2}\,dx$？因為 $e^{-x^2}$ 沒有初等反導函數，牛頓–萊布尼茲公式無從下手。但一旦我們把這個一維積分「平方」升維成二維積分，乘積 $e^{-x^2}e^{-y^2} = e^{-(x^2+y^2)}$ 立刻出現旋轉對稱的 $r^2$，而且極坐標面積微元自動送上一個救命因子 $r$，把 $e^{-r^2}$ 變成可初等積分的 $r e^{-r^2}$！</p>
+
+<p>然而，為了保持大學微積分的最高嚴謹度，我們<strong>不可</strong>草率地對無界區域 $\mathbb{R}^2$ 直接寫「$\int_{-\infty}^\infty\int_{-\infty}^\infty = \int_0^{2\pi}\int_0^\infty$」（因為我們尚未定義無界區域上的二重瑕積分及其變數變換定理！）。最嚴格且零漏洞的做法，是先在有限截斷正方形 $[-R,R]^2$ 上運算，再利用<strong>內切圓盤 $D_R$ 與外接圓盤 $D_{\sqrt{2}R}$ 的單調夾擠</strong>來取 $R\to\infty$ 極限！</p>
+
+<figure>
+<svg viewBox="0 0 560 295" width="560" height="295" style="max-width:560px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="高斯積分內切圓盤、正方形與外接圓盤夾擠示意圖">
+  <defs>
+    <marker id="arr4-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <circle cx="165.0" cy="150.0" r="110.31" fill="#fef3c7" fill-opacity="0.72" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="87.0" y="72.0" width="156.0" height="156.0" fill="#dbeafe" fill-opacity="0.78" stroke="#1e3a8a" stroke-width="2.2"/>
+  <circle cx="165.0" cy="150.0" r="78.0" fill="#ccfbf1" fill-opacity="0.85" stroke="#0f766e" stroke-width="2.2"/>
+  <line x1="30" y1="150.0" x2="305" y2="150.0" stroke="#5f6b7a" stroke-width="1.3" marker-end="url(#arr4-ax)"/>
+  <line x1="165.0" y1="282" x2="165.0" y2="18" stroke="#5f6b7a" stroke-width="1.3" marker-end="url(#arr4-ax)"/>
+  <text x="310" y="154.0" font-size="12" fill="#5f6b7a" font-style="italic">x</text>
+  <text x="159.0" y="14" font-size="12" fill="#5f6b7a" font-style="italic">y</text>
+  <line x1="165.0" y1="150.0" x2="228.9" y2="194.7" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="200.95" y="186.35" font-size="12" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ccfbf1" stroke-width="3">R</text>
+  <line x1="165.0" y1="150.0" x2="243.0" y2="72.0" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <circle cx="243.0" cy="72.0" r="3.6" fill="#1e3a8a"/>
+  <text x="250.0" y="68.0" font-size="11.5" font-weight="700" fill="#1e3a8a">(R, R)</text>
+  <text x="186.0" y="105.0" font-size="11.5" font-weight="700" fill="#b45309" paint-order="stroke" stroke="#fff" stroke-width="3">√2 R</text>
+  <circle cx="243.0" cy="150.0" r="3.2" fill="#0f766e"/>
+  <text x="248.0" y="165.0" font-size="11" font-weight="700" fill="#1f2933">R</text>
+  <text x="69.0" y="165.0" font-size="11" fill="#1f2933">−R</text>
+  <rect x="334" y="34" width="214" height="222" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="441" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">單調夾擠（因 e⁻⁽ˣ²⁺ʸ²⁾ &gt; 0）</text>
+  <rect x="348" y="74" width="14" height="14" rx="2" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="368" y="86" font-size="11.8" fill="#1f2933">內切圓盤 D<tspan dy="3" font-size="9">R</tspan><tspan dy="-3">：</tspan>π(1 − e⁻ᴿ²)</text>
+  <rect x="348" y="102" width="14" height="14" rx="2" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+  <text x="368" y="114" font-size="11.8" fill="#1f2933">正方形 [−R, R]²：(I<tspan dy="0.25em" font-size="75%">R</tspan><tspan dy="-0.1875em">)²</tspan></text>
+  <rect x="348" y="130" width="14" height="14" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="368" y="142" font-size="11.8" fill="#1f2933">外接圓盤 D<tspan dy="3" font-size="9">√2 R</tspan><tspan dy="-3">：</tspan>π(1 − e⁻²ᴿ²)</text>
+  <line x1="348" y1="160" x2="534" y2="160" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="441" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">D<tspan dy="0.25em" font-size="75%">R</tspan><tspan dy="-0.1875em"> ⊂ [−R, R]² ⊂ D</tspan><tspan dy="0.25em" font-size="75%">√2 R</tspan></text>
+  <text x="441" y="206" text-anchor="middle" font-size="11.8" fill="#1f2933">令 R → ∞，左右兩端皆趨於 π</text>
+  <text x="441" y="232" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dc2626">⇒ lim (I<tspan dy="0.25em" font-size="75%">R</tspan><tspan dy="-0.1875em">)² = π ⇒ I = √π</tspan></text>
+</svg>
+  <figcaption>圖 5：高斯積分嚴格夾擠幾何圖。正方形 $[-R,R]^2$ 完全包住半徑 $R$ 的內切圓盤 $D_R$（切於 $(\pm R,0),(0,\pm R)$），又完全被半徑 $\sqrt{2}R$ 的外接圓盤 $D_{\sqrt{2}R}$（過四頂點 $(\pm R,\pm R)$）包住。因為被積函數 $e^{-(x^2+y^2)}\gt 0$，三個有限區域上的正常二重積分嚴格保序夾擠。</figcaption>
+</figure>
+
+<div class="box thm">
+  <span class="label">📐 定理 5（高斯積分與 $\Gamma\!\left(\frac{1}{2}\right)$ 之精確值）</span>
+  <p>高斯瑕積分收斂，且滿足</p>
+  $$\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}, \qquad \int_0^{\infty} e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}, \qquad \Gamma\!\left(\frac{1}{2}\right) = \sqrt{\pi}.$$
+  <details><summary>看完整證明</summary><div>
+    <p><strong>第一步：確認單變數瑕積分收斂。</strong></p>
+    <p>由偶函數對稱性，只要證明 $\int_0^\infty e^{-x^2}\,dx$ 收斂即可。當 $x\ge 1$ 時，$x^2 \ge x \implies 0 \lt e^{-x^2} \le e^{-x}$。因 $\int_1^\infty e^{-x}\,dx = e^{-1}$ 收斂，由<a href="lesson_5_瑕積分、Gamma函數與積分之幾何物理應用.html">本冊第 5 課</a>直接比較審斂法（定理 3），$\int_1^\infty e^{-x^2}\,dx$ 收斂，從而 $I = \int_{-\infty}^\infty e^{-x^2}\,dx = 2\int_0^\infty e^{-x^2}\,dx$ 為有限正實數。</p>
+
+    <p><strong>第二步：建立截斷積分的平方與有限正方形二重積分的恆等式。</strong></p>
+    <p>對任意 $R \gt 0$，定義截斷積分 $I_R = \displaystyle\int_{-R}^{R} e^{-x^2}\,dx$。因瑕積分收斂，有 $\lim_{R\to\infty} I_R = I$，從而 $\lim_{R\to\infty} I_R^2 = I^2$。將 $I_R^2$ 寫成啞變數乘積，並套用閉矩形 $[-R,R]^2$ 上的 Fubini 定理（定理 2，因 $e^{-(x^2+y^2)}$ 處處連續）：</p>
+    $$I_R^2 = \left(\int_{-R}^{R} e^{-x^2}\,dx\right)\left(\int_{-R}^{R} e^{-y^2}\,dy\right) = \int_{-R}^{R}\int_{-R}^{R} e^{-(x^2+y^2)}\,dx\,dy = \iint_{[-R,R]^2} e^{-(x^2+y^2)}\,dA.$$
+
+    <p><strong>第三步：內切與外接圓盤單調夾擠 $D_R \subset [-R,R]^2 \subset D_{\sqrt{2}R}$。</strong></p>
+    <p>記以原點為中心、半徑為 $\rho$ 的閉圓盤為 $D_\rho = \{(x,y)\in\mathbb{R}^2 \mid x^2+y^2 \le \rho^2\}$。對任意 $R \gt 0$，檢驗以下兩個集合包含關係：</p>
+    <ul>
+      <li>若 $(x,y)\in D_R$，則 $x^2 \le x^2+y^2 \le R^2$ 且 $y^2 \le x^2+y^2 \le R^2$，故 $|x|\le R$ 且 $|y|\le R$，亦即 $(x,y)\in[-R,R]^2$；因此 $D_R \subset [-R,R]^2$。</li>
+      <li>若 $(x,y)\in[-R,R]^2$，則 $x^2\le R^2$ 且 $y^2\le R^2$，相加得 $x^2+y^2 \le 2R^2 = (\sqrt{2}R)^2$，亦即 $(x,y)\in D_{\sqrt{2}R}$；因此 $[-R,R]^2 \subset D_{\sqrt{2}R}$。</li>
+    </ul>
+    <p>因為被積函數 $e^{-(x^2+y^2)} \gt 0$ 處處嚴格為正，利用區域可加性與非負性（定理 1），大區域上的積分大於等於小區域上的積分：</p>
+    $$\iint_{D_R} e^{-(x^2+y^2)}\,dA \;\le\; \iint_{[-R,R]^2} e^{-(x^2+y^2)}\,dA \;\le\; \iint_{D_{\sqrt{2}R}} e^{-(x^2+y^2)}\,dA.$$
+
+    <p><strong>第四步：以極坐標精確計算左右兩端有限圓盤積分。</strong></p>
+    <p>對任意有限半徑 $\rho \gt 0$，由極坐標二重積分公式（定理 4）：</p>
+    $$\iint_{D_\rho} e^{-(x^2+y^2)}\,dA = \int_0^{2\pi}\int_0^{\rho} e^{-r^2}\,r\,dr\,d\theta = 2\pi \left[-\frac{1}{2}e^{-r^2}\right]_0^{\rho} = \pi\bigl(1 - e^{-\rho^2}\bigr).$$
+    <p>分別代入 $\rho = R$ 與 $\rho = \sqrt{2}R$，得夾擠不等式：</p>
+    $$\pi\bigl(1 - e^{-R^2}\bigr) \;\le\; I_R^2 \;\le\; \pi\bigl(1 - e^{-2R^2}\bigr) \qquad (\forall R \gt 0).$$
+
+    <p><strong>第五步：套用夾擠定理取 $R\to\infty$，並兌現 $\Gamma\!\left(\frac{1}{2}\right)$ 證明。</strong></p>
+    <p>當 $R\to\infty$ 時，$e^{-R^2}\to 0$ 且 $e^{-2R^2}\to 0$，故左右兩端同時收斂於 $\pi$。由夾擠定理（高三第 6 課，本冊第 1 課銜接運用）得</p>
+    $$I^2 = \lim_{R\to\infty} I_R^2 = \pi.$$
+    <p>由於 $e^{-x^2}\gt 0$，顯然 $I \gt 0$，開正平方根即證得</p>
+    $$\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}, \qquad \int_0^{\infty} e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}.$$
+    <p>最後回顧第 5 課的 Gamma 函數定義，在 $\Gamma\!\left(\frac{1}{2}\right) = \displaystyle\int_0^\infty t^{-1/2}e^{-t}\,dt$ 中作嚴格單調代換 $t = u^2$（$u\gt 0$，$dt = 2u\,du$，邊界 $t\to 0^+\iff u\to 0^+$、$t\to\infty\iff u\to\infty$），得</p>
+    $$\Gamma\!\left(\frac{1}{2}\right) = \int_0^\infty u^{-1} e^{-u^2}\cdot 2u\,du = 2\int_0^\infty e^{-u^2}\,du = 2\cdot\frac{\sqrt{\pi}}{2} = \sqrt{\pi}. \quad \blacksquare$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 15（廣義高斯積分與常態分布機率密度歸一化）</span>
+  <p>利用定理 5 的高斯積分 $\displaystyle\int_{-\infty}^\infty e^{-u^2}\,du = \sqrt{\pi}$：</p>
+  <ol>
+    <li>對任意常數 $a \gt 0$ 與 $b\in\mathbb{R}$，推導廣義高斯積分公式 $\displaystyle\int_{-\infty}^\infty e^{-ax^2+bx}\,dx = \sqrt{\frac{\pi}{a}}\,e^{\frac{b^2}{4a}}$。</li>
+    <li>驗證統計學中平均值為 $\mu$、標準差為 $\sigma\gt 0$ 的常態分布機率密度函數 $p(x) = \dfrac{1}{\sigma\sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}$ 滿足總機率歸一化條件 $\displaystyle\int_{-\infty}^\infty p(x)\,dx = 1$。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 將指數部分對 $x$ 配方：</p>
+    $$-ax^2 + bx = -a\left(x^2 - \frac{b}{a}x\right) = -a\left(x - \frac{b}{2a}\right)^2 + \frac{b^2}{4a}.$$
+    <p>把常數因子 $e^{b^2/(4a)}$ 提出積分號外，並作線性代換 $u = \sqrt{a}\left(x - \dfrac{b}{2a}\right)$（$du = \sqrt{a}\,dx \implies dx = \dfrac{du}{\sqrt{a}}$；因 $\sqrt{a}\gt 0$，當 $x\to\pm\infty$ 時 $u\to\pm\infty$）：</p>
+    $$\int_{-\infty}^\infty e^{-ax^2+bx}\,dx = e^{\frac{b^2}{4a}} \int_{-\infty}^\infty e^{-u^2}\,\frac{du}{\sqrt{a}} = \sqrt{\frac{\pi}{a}}\,e^{\frac{b^2}{4a}}.$$
+    <p><strong>(2)</strong> 在 $\displaystyle\int_{-\infty}^\infty \frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}\,dx$ 中作標準化代換 $u = \dfrac{x-\mu}{\sqrt{2}\sigma}$（因 $\sigma\gt 0$，$dx = \sqrt{2}\sigma\,du$，上下限仍為 $-\infty$ 至 $\infty$）：</p>
+    $$\int_{-\infty}^\infty p(x)\,dx = \frac{1}{\sigma\sqrt{2\pi}}\int_{-\infty}^\infty e^{-u^2}\bigl(\sqrt{2}\sigma\,du\bigr) = \frac{1}{\sqrt{\pi}}\int_{-\infty}^\infty e^{-u^2}\,du = \frac{1}{\sqrt{\pi}}\cdot\sqrt{\pi} = 1.$$
+    <p>（亦可直接將 $a=\frac{1}{2\sigma^2},\,b=\frac{\mu}{\sigma^2}$ 代入 (1) 並乘上 $e^{-\mu^2/(2\sigma^2)}/(\sigma\sqrt{2\pi})$ 得到完全相同結果。）</p>
+  </div></details>
+</div>
+
+<!-- ===================== 五 ===================== -->
+<h2>五、二重積分的幾何與物理應用</h2>
+
+<h3>5.1 兩曲面所圍立體體積與非均勻薄板物理量</h3>
+<p>在<a href="lesson_5_瑕積分、Gamma函數與積分之幾何物理應用.html">本冊第 5 課〈瑕積分、Gamma函數與積分之幾何物理應用〉</a>中，我們只能處理<strong>均勻密度</strong>薄板的形心（而且只能做一維切片）。有了二重積分，我們不再受限於均勻密度，也不再受限於對稱形狀——只要給定平面區域 $D$ 上任意連續的非負面密度函數 $\rho(x,y)$（單位：質量／單位面積），把薄板切成微小塊 $\Delta A_{ij}$，每小塊的質量近似為 $\Delta m_{ij} = \rho(x_{ij}^*,y_{ij}^*)\,\Delta A_{ij}$，將質點力學公式求和並令網格大小趨近 $0$，所有核心幾何與物理量便自然成形。</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 6（立體體積、薄板質量、質心與轉動慣量公式）</span>
+  <p>設 $D\subset\mathbb{R}^2$ 為閉有界可積區域（各公式均由上段黎曼和分割取極限推導而得）：</p>
+  <ol>
+    <li><strong>兩曲面間的立體體積</strong>：若兩連續曲面滿足 $f_1(x,y) \le f_2(x,y)$ 於 $D$ 上，則兩曲面在 $D$ 上方所夾立體之體積為
+    $$V = \iint_D \bigl(f_2(x,y) - f_1(x,y)\bigr)\,dA.$$</li>
+    <li><strong>非均勻薄板總質量</strong>：若薄板佔據 $D$ 且面密度 $\rho(x,y)\ge 0$ 連續且總質量 $M\gt 0$，則總質量為
+    $$M = \iint_D \rho(x,y)\,dA.$$</li>
+    <li><strong>靜力矩與質心坐標（Center of Mass）</strong>：薄板對 $x$ 軸與 $y$ 軸的靜力矩（一階矩）分別為
+    $$M_x = \iint_D y\,\rho(x,y)\,dA, \qquad M_y = \iint_D x\,\rho(x,y)\,dA,$$
+    質心坐標 $(\bar{x},\bar{y})$ 為
+    $$\bar{x} = \frac{M_y}{M} = \frac{1}{M}\iint_D x\,\rho(x,y)\,dA, \qquad \bar{y} = \frac{M_x}{M} = \frac{1}{M}\iint_D y\,\rho(x,y)\,dA.$$
+    <em>（注意口訣：對 $x$ 軸的力臂是垂直距離 $y$，故 $M_x$ 乘 $y$；對 $y$ 軸的力臂是水平距離 $x$，故 $M_y$ 乘 $x$！當 $\rho\equiv\text{常數}$ 時，質心即為幾何<strong>形心</strong>。）</em></li>
+    <li><strong>轉動慣量（Moment of Inertia）與迴轉半徑</strong>：衡量薄板抵抗旋轉的慣性大小（二階矩）：
+    <ul>
+      <li>對 $x$ 軸轉動慣量：$I_x = \displaystyle\iint_D y^2\,\rho(x,y)\,dA$；</li>
+      <li>對 $y$ 軸轉動慣量：$I_y = \displaystyle\iint_D x^2\,\rho(x,y)\,dA$；</li>
+      <li>對原點（即垂直於 $xy$ 平面的 $z$ 軸）極轉動慣量：$I_0 = \displaystyle\iint_D (x^2+y^2)\,\rho(x,y)\,dA = I_x + I_y$（垂直軸定理）。</li>
+    </ul>
+    對應的<strong>迴轉半徑（Radius of Gyration）</strong>定義為 $R_x = \sqrt{I_x/M}$、$R_y = \sqrt{I_y/M}$、$R_0 = \sqrt{I_0/M}$（物理意義：把全部質量 $M$ 集中在距離轉軸 $R_0$ 處的單一質點，其轉動慣量恰好等於原薄板的 $I_0$）。</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 16（兩旋轉拋物面所圍封閉立體之體積）</span>
+  <p>求由下開口拋物面 $z = 8 - x^2 - y^2$ 與上開口拋物面 $z = x^2 + y^2$ 所圍成封閉立體的體積。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>第一步：求兩曲面交線在 $xy$ 平面的投影區域 $D$。</strong></p>
+    <p>聯立兩曲面方程式得</p>
+    $$8 - x^2 - y^2 = x^2 + y^2 \implies 2(x^2 + y^2) = 8 \implies x^2 + y^2 = 4.$$
+    <p>故投影區域為半徑 $2$ 的閉圓盤 $D = \{(x,y)\mid x^2+y^2\le 4\}$。在 $D$ 上恆有 $x^2+y^2\le 4 \implies 8 - (x^2+y^2) \ge x^2+y^2$，即上界曲面為 $f_2=8-x^2-y^2$、下界曲面為 $f_1=x^2+y^2$。</p>
+    <p><strong>第二步：以極坐標計算體積。</strong></p>
+    $$\begin{aligned}
+    V &= \iint_D \Bigl[(8 - x^2 - y^2) - (x^2 + y^2)\Bigr]\,dA = \iint_D \bigl(8 - 2(x^2+y^2)\bigr)\,dA \\
+    &= \int_0^{2\pi} \int_0^2 \bigl(8 - 2r^2\bigr)\,r\,dr\,d\theta = 2\pi \int_0^2 \bigl(8r - 2r^3\bigr)\,dr \\
+    &= 2\pi \left[4r^2 - \frac{r^4}{2}\right]_0^2 = 2\pi\bigl(16 - 8\bigr) = 16\pi.
+    \end{aligned}$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 17（非均勻四分之一圓盤薄板的質量與質心）</span>
+  <p>一平面薄板佔據第一象限單位圓盤 $D = \{(x,y)\mid x^2+y^2\le 1,\ x\ge 0,\ y\ge 0\}$，其面密度函數為 $\rho(x,y) = x + y$。求該薄板的總質量 $M$ 與質心坐標 $(\bar{x},\bar{y})$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>區域 $D$ 在極坐標下為 $0\le\theta\le\frac{\pi}{2}$、$0\le r\le 1$，密度為 $\rho = r(\cos\theta + \sin\theta)$。</p>
+    <p><strong>第一步：計算總質量 $M$。</strong></p>
+    $$\begin{aligned}
+    M &= \iint_D (x+y)\,dA = \int_0^{\pi/2}\int_0^1 r(\cos\theta+\sin\theta)\cdot r\,dr\,d\theta \\
+    &= \left(\int_0^1 r^2\,dr\right)\left(\int_0^{\pi/2} (\cos\theta+\sin\theta)\,d\theta\right) \\
+    &= \frac{1}{3}\Bigl[\sin\theta - \cos\theta\Bigr]_0^{\pi/2} = \frac{1}{3}\bigl((1-0)-(0-1)\bigr) = \frac{2}{3}.
+    \end{aligned}$$
+    <p><strong>第二步：計算靜力矩 $M_y$（並利用對稱性直接得 $M_x$）。</strong></p>
+    $$\begin{aligned}
+    M_y &= \iint_D x(x+y)\,dA = \int_0^{\pi/2}\int_0^1 (r\cos\theta)\,r(\cos\theta+\sin\theta)\,r\,dr\,d\theta \\
+    &= \left(\int_0^1 r^3\,dr\right)\left(\int_0^{\pi/2} \bigl(\cos^2\theta + \cos\theta\sin\theta\bigr)\,d\theta\right).
+    \end{aligned}$$
+    <p>其中 $\displaystyle\int_0^1 r^3\,dr = \frac{1}{4}$，而三角積分部分：</p>
+    $$\int_0^{\pi/2} \left(\frac{1+\cos 2\theta}{2} + \frac{1}{2}\sin 2\theta\right)d\theta = \left[\frac{\theta}{2} + \frac{\sin 2\theta}{4} - \frac{\cos 2\theta}{4}\right]_0^{\pi/2} = \frac{\pi}{4} + \left(\frac{1}{4} - \left(-\frac{1}{4}\right)\right) = \frac{\pi}{4} + \frac{1}{2}.$$
+    <p>故 $M_y = \dfrac{1}{4}\left(\dfrac{\pi}{4} + \dfrac{1}{2}\right) = \dfrac{\pi + 2}{16}$。因為區域 $D$ 與密度 $\rho(x,y)=x+y$ 皆關於直線 $y=x$ 完全對稱，所以 $M_x = M_y = \dfrac{\pi+2}{16}$。</p>
+    <p><strong>第三步：求質心坐標。</strong></p>
+    $$\bar{x} = \bar{y} = \frac{M_y}{M} = \frac{(\pi+2)/16}{2/3} = \frac{3(\pi+2)}{32} \approx 0.4820.$$
+    <p>（直觀檢核：均勻四分之一單位圓盤的形心為 $\frac{4}{3\pi}\approx 0.4244$；因為本題密度 $\rho=x+y$ 在遠離原點處較重，質心往外偏移至約 $0.4820$，完全符合物理直覺！）</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 18（均勻圓盤薄板的轉動慣量與迴轉半徑）</span>
+  <p>一均勻圓盤薄板佔據 $D = \{(x,y)\mid x^2+y^2\le a^2\}$（$a\gt 0$），常數面密度為 $\rho_0 \gt 0$（總質量 $M = \pi a^2\rho_0$）。求其對原點（$z$ 軸）的極轉動慣量 $I_0$、對 $x$ 軸與 $y$ 軸的轉動慣量 $I_x, I_y$，以及對 $z$ 軸的迴轉半徑 $R_0$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>先以極坐標計算極轉動慣量 $I_0$：</p>
+    $$\begin{aligned}
+    I_0 &= \iint_D (x^2+y^2)\rho_0\,dA = \rho_0 \int_0^{2\pi}\int_0^a r^2\cdot r\,dr\,d\theta \\
+    &= 2\pi\rho_0 \left[\frac{r^4}{4}\right]_0^a = \frac{1}{2}\pi\rho_0 a^4 = \frac{1}{2}M a^2.
+    \end{aligned}$$
+    <p>由圓盤對 $x$ 軸與 $y$ 軸的完全對稱性，必有 $I_x = I_y$；再由垂直軸定理 $I_x + I_y = I_0$，立得</p>
+    $$I_x = I_y = \frac{1}{2}I_0 = \frac{1}{4}\pi\rho_0 a^4 = \frac{1}{4}M a^2.$$
+    <p>（亦可直接計算驗證：$I_x = \rho_0\int_0^{2\pi}\sin^2\theta\,d\theta\int_0^a r^3\,dr = \rho_0\cdot\pi\cdot\frac{a^4}{4} = \frac{1}{4}\pi\rho_0 a^4$。）</p>
+    <p>最後求對 $z$ 軸的迴轉半徑：</p>
+    $$R_0 = \sqrt{\frac{I_0}{M}} = \sqrt{\frac{\frac{1}{2}Ma^2}{M}} = \frac{a}{\sqrt{2}} = \frac{\sqrt{2}}{2}a.$$
+  </div></details>
+</div>
+
+<!-- ===================== 六 ===================== -->
+<h2>六、含參變數積分與 Leibniz 積分號下微分法則（Feynman 技巧）</h2>
+
+<h3>6.1 固定上下限 $C^1$ 版本（完整嚴格證明）</h3>
+<p>把二元函數 $f(x,t)$ 針對變數 $x$ 在 $[a,b]$ 上積分，剩下的變數 $t$ 就成了新函數的參數：</p>
+$$F(t) = \int_a^b f(x,t)\,dx.$$
+<p>我們自然會問：如何計算 $F'(t)$？能不能直接把微分符號 $\dfrac{d}{dt}$ 搬進積分號裡面變成偏微分 $\dfrac{\partial}{\partial t}$？這就是著名的 <strong>Leibniz 積分號下微分法則（Leibniz Integral Rule）</strong>，在實戰計算難纏定積分時，亦常被稱為 <strong>Feynman 技巧（Feynman's Trick）</strong>。在閉矩形的 $C^1$ 條件下，我們可以運用第一節引理的 Cantor 均勻連續定理與第 2 課的 Lagrange 中值定理，給出一段極為乾淨且零跳步的嚴格證明。</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 7（Leibniz 積分號下微分法則：固定上下限 $C^1$ 版本）</span>
+  <p>設 $f(x,t)$ 與其偏導數 $f_t(x,t) = \dfrac{\partial f}{\partial t}(x,t)$ 在閉矩形 $R = [a,b]\times[c,d]$ 上皆連續。定義函數</p>
+  $$F(t) = \int_a^b f(x,t)\,dx, \qquad t\in[c,d].$$
+  <p>則 $F$ 在 $[c,d]$ 上連續可微（於端點 $c,d$ 為單側導數），且對一切 $t\in[c,d]$ 皆滿足</p>
+  $$F'(t) = \frac{d}{dt}\int_a^b f(x,t)\,dx = \int_a^b \frac{\partial f}{\partial t}(x,t)\,dx.$$
+  <details><summary>看完整證明</summary><div>
+    <p><strong>證明（不跳步）</strong>：若 $a=b$ 則兩端恆為 $0$，以下設 $b\gt a$。固定任意 $t\in[c,d]$，考慮非零增量 $h\ne 0$ 滿足 $t+h\in[c,d]$。由定積分的線性性，寫出 $F$ 在 $t$ 處的差商與目標積分之差：</p>
+    $$\frac{F(t+h) - F(t)}{h} - \int_a^b f_t(x,t)\,dx = \int_a^b \left[\frac{f(x,t+h) - f(x,t)}{h} - f_t(x,t)\right]dx.$$
+
+    <p><strong>第一步：對每個固定 $x\in[a,b]$ 套用 Lagrange 中值定理。</strong></p>
+    <p>固定 $x\in[a,b]$，單變數函數 $s \mapsto f(x,s)$ 在以 $t$ 與 $t+h$ 為端點的閉區間上連續且在開區間內可微（其導數為 $f_t(x,s)$）。由<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">本冊第 2 課〈中值定理體系、隱微分與牛頓法〉</a>定理 6（Lagrange 中值定理），存在介於 $t$ 與 $t+h$ 之間的點 $\xi_{x,h}$（注意 $\xi_{x,h}$ 依賴於 $x$ 與 $h$，且滿足 $|\xi_{x,h} - t| \le |h|$），使得</p>
+    $$\frac{f(x,t+h) - f(x,t)}{h} = f_t(x,\xi_{x,h}).$$
+
+    <p><strong>第二步：利用 $f_t$ 在緊緻矩形 $R$ 上的 Cantor 均勻連續性控制誤差。</strong></p>
+    <p>因為 $f_t(x,t)$ 在閉有界矩形 $R=[a,b]\times[c,d]$ 上連續，由緊緻集上的均勻連續定理（第一節的引理，即<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課</a>定理 8 的二維版本），對任意給定的 $\varepsilon \gt 0$，存在 $\delta \gt 0$，使得只要 $(x_1,t_1),(x_2,t_2)\in R$ 滿足 $\sqrt{(x_1-x_2)^2+(t_1-t_2)^2} \lt \delta$，就有</p>
+    $$|f_t(x_1,t_1) - f_t(x_2,t_2)| \lt \frac{\varepsilon}{b-a}.$$
+    <p>現在取任意非零 $h$ 滿足 $|h| \lt \delta$（且 $t+h\in[c,d]$）。對每一個 $x\in[a,b]$，兩點 $(x,\xi_{x,h})$ 與 $(x,t)$ 皆落於 $R$ 內，且其距離滿足</p>
+    $$\sqrt{(x-x)^2 + (\xi_{x,h}-t)^2} = |\xi_{x,h} - t| \le |h| \lt \delta.$$
+    <p>因此對所有 $x\in[a,b]$ 一律成立 $\bigl|f_t(x,\xi_{x,h}) - f_t(x,t)\bigr| \lt \dfrac{\varepsilon}{b-a}$。</p>
+
+    <p><strong>第三步：套用定積分三角不等式完成導數證明。</strong></p>
+    <p>當 $0\lt |h|\lt\delta$ 且 $t+h\in[c,d]$ 時：</p>
+    $$\begin{aligned}
+    \left|\frac{F(t+h)-F(t)}{h} - \int_a^b f_t(x,t)\,dx\right|
+    &= \left|\int_a^b \bigl(f_t(x,\xi_{x,h}) - f_t(x,t)\bigr)\,dx\right| \\
+    &\le \int_a^b \bigl|f_t(x,\xi_{x,h}) - f_t(x,t)\bigr|\,dx \\
+    &\le \int_a^b \frac{\varepsilon}{b-a}\,dx = \varepsilon.
+    \end{aligned}$$
+    <p>由此證得 $\displaystyle F'(t) = \lim_{h\to 0}\frac{F(t+h)-F(t)}{h} = \int_a^b f_t(x,t)\,dx$。最後，因為 $f_t$ 在 $R$ 上連續，由定理 2 證明的第一步同理可知 $t\mapsto\int_a^b f_t(x,t)\,dx$ 在 $[c,d]$ 上連續，故 $F\in C^1([c,d])$。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<h3>6.2 變上下限一般 Leibniz 公式</h3>
+<p>若積分的上下限本身也是參數 $t$ 的可微函數 $u(t)$ 與 $v(t)$，我們只要把<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課</a>的微積分基本定理第一部分（FTC I）、本課定理 7 與<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課〈多變數連鎖律、梯度、方向導數與隱函數、反函數定理〉</a>的多變數連鎖律結合起來，便能一氣呵成推出最一般的變上下限公式。</p>
+
+<div class="box thm">
+  <span class="label">📐 定理 8（變上下限一般 Leibniz 微分公式）</span>
+  <p>設 $f(x,t)$ 與 $f_t(x,t)$ 在閉矩形 $[a,b]\times[c,d]$ 上連續，且 $u(t), v(t)$ 在 $[c,d]$ 上可微並滿足 $a \lt u(t), v(t) \lt b$。定義</p>
+  $$G(t) = \int_{u(t)}^{v(t)} f(x,t)\,dx, \qquad t\in[c,d].$$
+  <p>則 $G(t)$ 在 $(c,d)$ 上可微，且</p>
+  $$G'(t) = f\bigl(v(t),t\bigr)\,v'(t) - f\bigl(u(t),t\bigr)\,u'(t) + \int_{u(t)}^{v(t)} \frac{\partial f}{\partial t}(x,t)\,dx.$$
+  <details><summary>看完整推導</summary><div>
+    <p><strong>推導</strong>：引入三個獨立變數 $(p, q, w)$，定義三元輔助函數</p>
+    $$\Phi(p, q, w) = \int_p^q f(x, w)\,dx, \qquad (p,q,w)\in(a,b)\times(a,b)\times(c,d).$$
+    <p>如此一來，$G(t) = \Phi\bigl(u(t), v(t), t\bigr)$。分別計算 $\Phi$ 的三個一階偏導數：</p>
+    <ul>
+      <li>固定 $q,w$ 對下限 $p$ 偏微分：由第 4 課 FTC I（將積分拆為 $-\int_a^p + \int_a^q$），得 $\Phi_p(p,q,w) = -f(p,w)$；</li>
+      <li>固定 $p,w$ 對上限 $q$ 偏微分：由第 4 課 FTC I，得 $\Phi_q(p,q,w) = f(q,w)$；</li>
+      <li>固定 $p,q$ 對參數 $w$ 偏微分：由定理 7（固定上下限 Leibniz 法則），得 $\Phi_w(p,q,w) = \displaystyle\int_p^q f_w(x,w)\,dx$。</li>
+    </ul>
+    <p>$\Phi_p,\Phi_q$ 由 $f$ 的連續性知其連續。對 $\Phi_w$，設 $|f_w|\le K$，則 $|\Phi_w(p,q,w)-\Phi_w(p_0,q_0,w_0)|\le K\bigl(|p-p_0|+|q-q_0|\bigr)+\displaystyle\Bigl|\int_{p_0}^{q_0}\bigl(f_w(x,w)-f_w(x,w_0)\bigr)dx\Bigr|$，由 $f_w$ 的均勻連續性知右端趨於 $0$。故三個偏導數皆連續，$\Phi\in C^1$（由第 10 課定理 8 的三元版本知 $\Phi$ 可微）。套用第 11 課單參數路徑型多變數連鎖律（定理 1）：</p>
+    $$\begin{aligned}
+    G'(t) &= \Phi_p\bigl(u(t),v(t),t\bigr)\,u'(t) + \Phi_q\bigl(u(t),v(t),t\bigr)\,v'(t) + \Phi_w\bigl(u(t),v(t),t\bigr)\cdot 1 \\
+    &= -f\bigl(u(t),t\bigr)\,u'(t) + f\bigl(v(t),t\bigr)\,v'(t) + \int_{u(t)}^{v(t)} \frac{\partial f}{\partial t}(x,t)\,dx. \quad \blacksquare
+    \end{aligned}$$
+  </div></details>
+</div>
+
+<h3>6.3 無界區間（瑕積分）版本的收斂條件提醒與 Feynman 技巧實戰</h3>
+<div class="box warn">
+  <span class="label">⚠️ 無界區間（含參瑕積分）的 Leibniz 法則條件（本課不證）</span>
+  <p>當積分區間變成無界區間（如 $[0,\infty)$）或被積函數在端點有瑕點時，<strong>僅靠 $f$ 與 $f_t$ 連續並不足以保證微分可以放進積分號內！</strong>（課後習題第 11 題將展示：連「極限與無界瑕積分交換」都可能失敗。）實分析中常用的充分條件（控制收斂／Weierstrass 均勻控制條件，<strong>本課不證</strong>）如下：</p>
+  <p>若對每個 $t\in[c,d]$，瑕積分 $F(t)=\int_a^\infty f(x,t)\,dx$ 收斂；$f$ 與 $f_t$ 在 $[a,\infty)\times[c,d]$ 上連續；且存在與 $t$ 無關的非負控制函數 $M(x)$ 使得</p>
+  $$\bigl|f_t(x,t)\bigr| \le M(x) \quad \forall (x,t)\in[a,\infty)\times[c,d], \qquad \text{且} \quad \int_a^\infty M(x)\,dx \lt \infty,$$
+  <p>則 $F(t)$ 在 $[c,d]$ 上可微且 $F'(t) = \displaystyle\int_a^\infty f_t(x,t)\,dx$。使用 Feynman 技巧處理無界積分時，務必先確認存在這樣的控制函數 $M(x)$（例如含快速衰減因子 $e^{-x^2}$ 或 $e^{-\alpha_0 x}$）。</p>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 19（Feynman 技巧經典 I：有界區間 $\int_0^1 \frac{x^\alpha-1}{\ln x}\,dx$）</span>
+  <p>對參數 $\alpha \gt -1$，考慮含參變數積分
+  $$I(\alpha) = \int_0^1 \frac{x^\alpha - 1}{\ln x}\,dx.$$
+  利用 Leibniz 積分號下微分法則求出 $I(\alpha)$ 的封閉公式，並計算 $\displaystyle\int_0^1 \frac{x^3 - 1}{\ln x}\,dx$。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>第一步：檢查被積函數在端點的可去不連續性（確認滿足定理 7）。</strong></p>
+    <p>令 $f(x,\alpha) = \dfrac{x^\alpha - 1}{\ln x}$。當 $x\to 1^-$ 時，由羅必達法則（第 2 課）得 $\lim_{x\to 1^-}\frac{x^\alpha-1}{\ln x} = \lim_{x\to 1^-}\frac{\alpha x^{\alpha-1}}{1/x} = \alpha$；當 $x\to 0^+$ 且固定 $\alpha\ge 0$ 時，$\frac{x^\alpha-1}{\ln x}\to 0$。因此若限制在任意閉區間 $\alpha\in[0, M]$（先求 $\alpha\ge 0$，實際上對 $\alpha\in[\alpha_0, M]$ 其中 $\alpha_0\gt -1$ 亦可由控制收斂處理），將 $f$ 在 $x=0$ 與 $x=1$ 補定義為其極限值後，$f(x,\alpha)$ 連續。</p>
+    <p><strong>第二步：對參數 $\alpha$ 偏微分，一舉消去分母 $\ln x$！</strong></p>
+    <p>對 $x\in(0,1)$，利用 $\dfrac{\partial}{\partial\alpha}(x^\alpha) = \dfrac{\partial}{\partial\alpha}(e^{\alpha\ln x}) = x^\alpha\ln x$，得</p>
+    $$\frac{\partial f}{\partial\alpha}(x,\alpha) = \frac{x^\alpha \ln x}{\ln x} = x^\alpha.$$
+    <p>對任意固定的 $0\lt\delta\lt M$，這個偏導數在 $[0,1]\times[\delta,M]$ 上連續（在 $x=0$ 處取值 $0$，因 $0\le x^\alpha\le x^\delta$）。注意不能讓 $\alpha$ 取到 $0$：在角點 $(0,0)$ 處 $x^\alpha$ 沒有極限。因此對 $\alpha\in[\delta,M]$ 套用定理 7：</p>
+    $$I'(\alpha) = \int_0^1 x^\alpha\,dx = \left[\frac{x^{\alpha+1}}{\alpha+1}\right]_0^1 = \frac{1}{\alpha + 1}.$$
+    <p><strong>第三步：對 $\alpha$ 反微分，再由 $\displaystyle\lim_{\alpha\to 0^+}I(\alpha)=0$ 定出積分常數。</strong></p>
+    <p>由 $I'(\alpha) = \dfrac{1}{\alpha+1}$ 與 $\delta, M$ 的任意性，$I(\alpha) = \ln(\alpha+1) + C$（$\alpha\gt 0$）。又對 $x\in(0,1)$、$\alpha\gt 0$ 有 $\dfrac{x^\alpha-1}{\ln x} = \displaystyle\int_0^\alpha x^s\,ds$，故 $0\le I(\alpha)\le\alpha$，即 $\displaystyle\lim_{\alpha\to 0^+}I(\alpha)=0$，從而 $C=0$；而 $I(0)=0$ 也符合同一公式。$-1\lt\alpha\lt 0$ 的情形要改用 6.3 節提醒框中的控制收斂版 Leibniz 法則（以 $x^{\alpha_0}$ 為控制函數，<strong>本課不證</strong>），得到同一公式。於是對所有 $\alpha \gt -1$ 皆有</p>
+    $$\int_0^1 \frac{x^\alpha - 1}{\ln x}\,dx = \ln(\alpha + 1).$$
+    <p>特別地，代入 $\alpha = 3$ 得 $\displaystyle\int_0^1 \frac{x^3 - 1}{\ln x}\,dx = \ln 4 = 2\ln 2$。</p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 20（變上下限 Leibniz 一般公式實戰）</span>
+  <p>設函數
+  $$G(t) = \int_t^{t^2} \frac{\sin(tx)}{x}\,dx \qquad (t \gt 0),$$
+  計算其導函數 $G'(t)$ 並化簡至最簡形式。</p>
+  <details><summary>看完整解答</summary><div>
+    <p>這裡被積函數為 $f(x,t) = \dfrac{\sin(tx)}{x}$，下限 $u(t)=t$（$u'(t)=1$），上限 $v(t)=t^2$（$v'(t)=2t$）。對任意固定 $t\gt 0$，在 $x\gt 0$ 上 $f(x,t)$ 與其偏導數</p>
+    $$\frac{\partial f}{\partial t}(x,t) = \frac{x\cos(tx)}{x} = \cos(tx)$$
+    <p>皆連續，滿足定理 8 的全部條件。直接套用變上下限 Leibniz 公式：</p>
+    $$\begin{aligned}
+    G'(t) &= f(t^2, t)\cdot (2t) - f(t, t)\cdot (1) + \int_t^{t^2} \cos(tx)\,dx \\
+    &= \frac{\sin(t^3)}{t^2}\cdot 2t - \frac{\sin(t^2)}{t} + \left[\frac{\sin(tx)}{t}\right]_{x=t}^{x=t^2} \\
+    &= \frac{2\sin(t^3)}{t} - \frac{\sin(t^2)}{t} + \frac{\sin(t^3) - \sin(t^2)}{t} \\
+    &= \frac{3\sin(t^3) - 2\sin(t^2)}{t}.
+    \end{aligned}$$
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 21（無界區間 Feynman 技巧：高斯餘弦轉換）</span>
+  <p>考慮含參瑕積分
+  $$F(t) = \int_0^\infty e^{-x^2}\cos(tx)\,dx \qquad (t\in\mathbb{R}).$$
+  利用 Leibniz 積分號下微分法則與分部積分證明 $F(t)$ 滿足微分方程式 $F'(t) = -\dfrac{t}{2}F(t)$，並配合初值 $F(0)=\dfrac{\sqrt{\pi}}{2}$ 求出 $F(t)$ 的精確公式。</p>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>第一步：驗證無界區間控制收斂條件。</strong></p>
+    <p>記 $f(x,t)=e^{-x^2}\cos(tx)$。因 $|f(x,t)|\le e^{-x^2}$，原瑕積分對所有 $t\in\mathbb{R}$ 絕對收斂。對 $t$ 偏微分得 $f_t(x,t) = -x e^{-x^2}\sin(tx)$，其絕對值滿足與 $t$ 無關的控制上界：</p>
+    $$\bigl|f_t(x,t)\bigr| = x e^{-x^2}|\sin(tx)| \le x e^{-x^2} =: M(x),$$
+    <p>且 $\displaystyle\int_0^\infty M(x)\,dx = \int_0^\infty x e^{-x^2}\,dx = \left[-\frac{1}{2}e^{-x^2}\right]_0^\infty = \frac{1}{2} \lt \infty$。因此滿足無界區間 Leibniz 法則之收斂條件，可在積分號下對 $t$ 微分！</p>
+
+    <p><strong>第二步：積分號下微分搭配分部積分建立微分方程式。</strong></p>
+    $$F'(t) = -\int_0^\infty x e^{-x^2}\sin(tx)\,dx.$$
+    <p>對右端作分部積分：取 $u = \sin(tx)$（$du = t\cos(tx)\,dx$），$dv = -x e^{-x^2}\,dx$（$v = \dfrac{1}{2}e^{-x^2}$）：</p>
+    $$F'(t) = \left[\frac{1}{2}e^{-x^2}\sin(tx)\right]_0^\infty - \int_0^\infty \frac{1}{2}e^{-x^2}\cdot t\cos(tx)\,dx.$$
+    <p>當 $x=0$ 時邊界項為 $0$；當 $x\to\infty$ 時，因 $\left|\frac{1}{2}e^{-x^2}\sin(tx)\right|\le \frac{1}{2}e^{-x^2}\to 0$，故邊界項整個消失！於是立刻得到一階線性微分方程式：</p>
+    $$F'(t) = -\frac{t}{2}\int_0^\infty e^{-x^2}\cos(tx)\,dx = -\frac{t}{2}F(t).$$
+
+    <p><strong>第三步：求解微分方程式並代入初值。</strong></p>
+    <p>將等式兩邊同乘積分因子 $e^{t^2/4}$：</p>
+    $$\frac{d}{dt}\Bigl(e^{t^2/4}F(t)\Bigr) = e^{t^2/4}\left(F'(t) + \frac{t}{2}F(t)\right) = 0 \implies e^{t^2/4}F(t) = C.$$
+    <p>代入 $t = 0$，由定理 5 知 $F(0) = \displaystyle\int_0^\infty e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}$，故 $C = \dfrac{\sqrt{\pi}}{2}$。移項即得優美結果：</p>
+    $$\int_0^\infty e^{-x^2}\cos(tx)\,dx = \frac{\sqrt{\pi}}{2}\,e^{-t^2/4} \qquad (\forall t\in\mathbb{R}).$$
+  </div></details>
+</div>
+
+<!-- ===================== 七 ===================== -->
+<h2>七、常見錯誤、易錯反例與理論證明</h2>
+
+<div class="box warn">
+  <span class="label">⚠️ 五大經典錯誤與防錯檢核</span>
+  <ol>
+    <li><strong>交換積分次序時直接把上下限搬家</strong>：把 $\int_0^1\int_x^1 f\,dy\,dx$ 誤寫成 $\int_x^1\int_0^1 f\,dx\,dy$ 是致命錯誤——外層積分的上下限<strong>必須是常數</strong>，否則最後算出的結果竟然還含有變數 $x$！正確流程永遠是「列不等式 $\to$ 畫區域 $D$ $\to$ 換方向重新掃描」。</li>
+    <li><strong>極坐標變換漏乘面積伸縮因子 $r$</strong>：誤把 $dx\,dy$ 寫成 $dr\,d\theta$。每寫完極坐標積分式，務必反射性檢查是否已補上 $r\,dr\,d\theta$。</li>
+    <li><strong>偏心圓與玫瑰線的 $\theta$ 範圍套用 $[0,2\pi]$</strong>：像偏心圓 $r=2\cos\theta$ 只要 $\theta\in[-\frac{\pi}{2},\frac{\pi}{2}]$ 就已經走完一整圈（圓心在 $(1,0)$）；若誤積到 $[0,2\pi]$，除了重複掃描外，還會在 $\cos\theta\lt 0$ 區域產生負半徑 $r\lt 0$ 的無效貢獻。</li>
+    <li><strong>無條件對無界／瑕積分交換次序或把微分塞進積分號</strong>：Fubini 定理與 Leibniz 法則都有嚴格前提！當被積函數在原點無界或積分區間無窮時，若不滿足絕對可積（$\iint |f|\,dA \lt \infty$）或控制收斂條件，兩種積分次序可能算出一正一負完全不同的數（見例題 22）。</li>
+    <li><strong>靜力矩 $M_x, M_y$ 的力臂搞反</strong>：記得「對 $x$ 軸的矩乘 $y$（$M_x = \iint y\rho\,dA$），對 $y$ 軸的矩乘 $x$（$M_y = \iint x\rho\,dA$）」，所以質心坐標是 $\bar{x} = M_y/M$、$\bar{y} = M_x/M$。</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 22（易錯反例：Fubini 條件不滿足，積分次序不可交換）</span>
+  <p>考慮定義在 $[0,1]^2\setminus\{(0,0)\}$ 上的函數
+  $$f(x,y) = \frac{x^2 - y^2}{(x^2 + y^2)^2}.$$
+  </p>
+  <ol>
+    <li>分別計算兩條累次積分 $\displaystyle\int_0^1 \left(\int_0^1 f(x,y)\,dy\right)dx$ 與 $\displaystyle\int_0^1 \left(\int_0^1 f(x,y)\,dx\right)dy$，證明兩者皆收斂但數值不相等。</li>
+    <li>解釋為何此結果不違背 Fubini 定理（提示：檢驗 $f$ 在原點附近的有界性與 $|f|$ 的二重瑕積分）。</li>
+  </ol>
+  <details><summary>看完整解答</summary><div>
+    <p><strong>(1)</strong> 先求 $f(x,y)$ 對 $y$ 的反導函數。對任意固定 $x\in(0,1]$，直接微分驗證：</p>
+    $$\frac{\partial}{\partial y}\left(\frac{y}{x^2 + y^2}\right) = \frac{1\cdot(x^2+y^2) - y\cdot 2y}{(x^2+y^2)^2} = \frac{x^2 - y^2}{(x^2+y^2)^2} = f(x,y).$$
+    <p>因此內層對 $y$ 積分立得：</p>
+    $$\int_0^1 \frac{x^2 - y^2}{(x^2+y^2)^2}\,dy = \left[\frac{y}{x^2+y^2}\right]_{y=0}^{y=1} = \frac{1}{x^2 + 1}.$$
+    <p>再對 $x\in[0,1]$ 積分：</p>
+    $$\int_0^1 \left(\int_0^1 f(x,y)\,dy\right)dx = \int_0^1 \frac{1}{x^2+1}\,dx = \Bigl[\arctan x\Bigr]_0^1 = \frac{\pi}{4}.$$
+    <p>接著計算另一種次序。因為交換 $x,y$ 角色會使函數變號：$f(y,x) = -f(x,y)$，故對固定 $y\in(0,1]$ 有 $\dfrac{\partial}{\partial x}\left(\dfrac{-x}{x^2+y^2}\right) = \dfrac{x^2-y^2}{(x^2+y^2)^2} = f(x,y)$，於是</p>
+    $$\int_0^1 \left(\int_0^1 f(x,y)\,dx\right)dy = \int_0^1 \left[\frac{-x}{x^2+y^2}\right]_{x=0}^{x=1}\,dy = \int_0^1 \frac{-1}{1+y^2}\,dy = -\frac{\pi}{4}.$$
+    <p>兩條累次積分確實分別等於 $\dfrac{\pi}{4}$ 與 $-\dfrac{\pi}{4}$，彼此<strong>不相等</strong>！</p>
+    <p><strong>(2) 為何不違背 Fubini 定理？</strong></p>
+    <p>首先，沿 $y=0$ 令 $x\to 0^+$ 得 $f(x,0)=\frac{1}{x^2}\to +\infty$，可見 $f$ 在原點 $(0,0)$ 附近<strong>無界</strong>，不滿足閉矩形 $[0,1]^2$ 上的有界與連續假設（不是正常的黎曼積分，而是二重瑕積分）。進一步檢驗絕對值 $|f|$ 在第一象限小圓環 $\varepsilon \le r \le 1$ 上的極坐標積分：</p>
+    $$\iint_{\substack{\varepsilon\le r\le 1 \\ 0\le\theta\le\pi/2}} \left|\frac{x^2-y^2}{(x^2+y^2)^2}\right|dA = \int_0^{\pi/2} |\cos 2\theta|\,d\theta \int_\varepsilon^1 \frac{r^2}{r^4}\cdot r\,dr = 1 \cdot \int_\varepsilon^1 \frac{dr}{r} = -\ln\varepsilon \xrightarrow{\varepsilon\to 0^+} +\infty.$$
+    <p>也就是說，$|f|$ 在原點附近的二重瑕積分<strong>發散至無窮大</strong>（正體積與負體積各自都是 $+\infty$ 與 $-\infty$，互抵結果取決於切片順序）。這完美警示了我們：<strong>遇到無界瑕點或無窮區域時，必須確認絕對可積條件才可安全交換積分次序！</strong></p>
+  </div></details>
+</div>
+
+<div class="box ex">
+  <span class="label">✏️ 例題 23（理論證明：二重積分版本的積分中值定理）</span>
+  <p>設 $D\subset\mathbb{R}^2$ 為閉有界且路徑連通的區域（具正面積 $A(D)\gt 0$），$f$ 與 $g$ 在 $D$ 上連續，且對一切 $(x,y)\in D$ 皆有 $g(x,y)\ge 0$。證明存在點 $(x_0,y_0)\in D$ 使得
+  $$\iint_D f(x,y)g(x,y)\,dA = f(x_0,y_0)\iint_D g(x,y)\,dA.$$
+  特別地，取 $g\equiv 1$ 時即得 $\displaystyle\iint_D f(x,y)\,dA = f(x_0,y_0)\,A(D)$。</p>
+  <details><summary>看完整證明</summary><div>
+    <p><strong>證明</strong>：先處理平凡情形：若 $\displaystyle\iint_D g(x,y)\,dA = 0$，因 $f$ 在緊緻集 $D$ 上連續故有界（$|f|\le K$），由定理 1 得 $\left|\iint_D f(x,y)g(x,y)\,dA\right| \le K\iint_D g(x,y)\,dA = 0$，故等式兩邊皆為 $0$，任取 $(x_0,y_0)\in D$ 皆成立。</p>
+    <p>以下設 $\displaystyle\iint_D g(x,y)\,dA \gt 0$。因為 $D$ 是 $\mathbb{R}^2$ 中的閉有界集（緊緻集），且 $f$ 在 $D$ 上連續，由<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課</a>定理 2（高維極值定理），$f$ 在 $D$ 上必達到絕對最小值 $m = f(P_1)$ 與絕對最大值 $M = f(P_2)$（其中 $P_1, P_2\in D$），亦即對一切 $(x,y)\in D$ 有</p>
+    $$m \le f(x,y) \le M.$$
+    <p>因 $g(x,y)\ge 0$，不等式三邊同乘 $g(x,y)$ 不等號不反向：</p>
+    $$m\,g(x,y) \le f(x,y)g(x,y) \le M\,g(x,y).$$
+    <p>對區域 $D$ 積分並套用定理 1 的單調性與線性性：</p>
+    $$m\iint_D g(x,y)\,dA \le \iint_D f(x,y)g(x,y)\,dA \le M\iint_D g(x,y)\,dA.$$
+    <p>將三邊同除以正數 $\displaystyle\iint_D g(x,y)\,dA \gt 0$，令該比值為 $\mu$，則</p>
+    $$f(P_1) = m \;\le\; \mu := \frac{\iint_D f(x,y)g(x,y)\,dA}{\iint_D g(x,y)\,dA} \;\le\; M = f(P_2).$$
+    <p>因為 $D$ 是路徑連通集，存在一條連續路徑 $\gamma:[0,1]\to D$ 滿足 $\gamma(0)=P_1$ 且 $\gamma(1)=P_2$。考慮合成單變數函數 $\phi(t) = f(\gamma(t))$，由連續映射的合成仍連續（把兩個 $\varepsilon$-$\delta$ 敘述接起來即得）知 $\phi$ 在 $[0,1]$ 上連續，且 $\phi(0)=m \le \mu \le M = \phi(1)$。由<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課</a>定理 6（介值定理）：若 $m\lt\mu\lt M$，存在 $t_0\in(0,1)$ 使得 $\phi(t_0)=\mu$；若 $\mu=m$ 或 $\mu=M$，直接取 $t_0=0$ 或 $1$。取 $(x_0,y_0)=\gamma(t_0)\in D$，即有 $f(x_0,y_0)=\mu$，整理後得</p>
+    $$\iint_D f(x,y)g(x,y)\,dA = f(x_0,y_0)\iint_D g(x,y)\,dA. \quad \blacksquare$$
+  </div></details>
+</div>
+
+<!-- ===================== 八 ===================== -->
+<h2>八、二重積分與含參變數積分決策速查表</h2>
+
+<table>
+  <tr><th>題型特徵</th><th>首選策略／公式</th><th>適用條件與注意事項</th></tr>
+  <tr><td>閉矩形 $[a,b]\times[c,d]$ 且被積函數為 $g(x)h(y)$</td><td>拆成乘積 $\left(\int_a^b g(x)\,dx\right)\left(\int_c^d h(y)\,dy\right)$</td><td><strong>僅限</strong>上下限全為常數且函數可完全分離；非矩形區域不可拆分</td></tr>
+  <tr><td>一般平面區域 $D$（多邊形、拋物線圍成）</td><td>畫圖選較不需拆區的掃描方向（Type I 先 $y$ 後 $x$；Type II 先 $x$ 後 $y$）</td><td>$f$ 在閉有界區域 $D$ 上連續；口訣「外層常數、內層函數」</td></tr>
+  <tr><td>累次積分內層無初等反導函數（如 $e^{y^2}, \frac{\sin x}{x}, \sqrt{x^3+1}$）</td><td>交換積分次序：還原不等式 $\to$ 畫區域 $D$ $\to$ 換方向重寫上下限</td><td>必須滿足 Fubini 條件（閉有界區域連續，或瑕積分絕對可積）</td></tr>
+  <tr><td>區域含圓、圓環、偏心圓、心臟線、玫瑰線，或被積函數含 $x^2+y^2$</td><td>轉極坐標：$x=r\cos\theta,\,y=r\sin\theta,\,dA=r\,dr\,d\theta$</td><td>必乘因子 $r$；從原點拉射線判讀 $h_1(\theta)\le r\le h_2(\theta)$ 與不重疊之 $\theta$ 範圍</td></tr>
+  <tr><td>高斯型無窮積分 $\int e^{-ax^2+bx}\,dx$ 或 $\Gamma(\frac{1}{2})$</td><td>配方化歸至 $\int_{-\infty}^\infty e^{-u^2}\,du=\sqrt{\pi}$</td><td>須滿足 $a\gt 0$ 才收斂；證明須用有限圓盤夾擠 $D_R\subset[-R,R]^2\subset D_{\sqrt{2}R}$</td></tr>
+  <tr><td>薄板質量、質心與轉動慣量</td><td>$M=\iint\rho\,dA$；$\bar{x}=M_y/M$（$M_y=\iint x\rho\,dA$）；$I_0=I_x+I_y$</td><td>$\rho(x,y)\ge 0$ 連續且 $M\gt 0$；先觀察區域與密度之對稱性常可省半功</td></tr>
+  <tr><td>含參積分微分或無初等反導函數的參數積分（Feynman 技巧）</td><td>固定界：$F'(t)=\int_a^b f_t\,dx$；變上下限補上 $f(v,t)v'-f(u,t)u'$</td><td>有界區間須 $f,f_t$ 連續（$C^1$）；無界／瑕積分須額外確認控制收斂條件</td></tr>
+</table>
+
+<!-- ===================== 九 ===================== -->
+<h2>九、隨堂練習</h2>
+
+<ol class="practice">
+  <li><strong>矩形二重積分擇序</strong>：計算閉矩形 $R = [0,1]\times\left[0,\dfrac{\pi}{2}\right]$ 上的二重積分 $\displaystyle\iint_R y\cos(xy)\,dA$。<div class="answer-space"></div></li>
+  <li><strong>Type I 區域計算</strong>：計算 $\displaystyle\iint_D (2x - y)\,dA$，其中區域 $D$ 由拋物線 $y = x^2$ 與直線 $y = x + 2$ 所圍成。<div class="answer-space"></div></li>
+  <li><strong>積分次序交換</strong>：交換積分次序並計算 $\displaystyle\int_0^2 \int_{y/2}^1 \cos(x^2)\,dx\,dy$。<div class="answer-space"></div></li>
+  <li><strong>極坐標圓環扇形積分</strong>：計算 $\displaystyle\iint_D \frac{1}{\sqrt{x^2+y^2}}\,dA$，其中 $D = \{(x,y)\mid 1\le x^2+y^2\le 9,\ x\ge 0,\ y\ge 0\}$。<div class="answer-space"></div></li>
+  <li><strong>偏心圓轉極坐標</strong>：將直角坐標累次積分 $\displaystyle\int_0^2 \int_0^{\sqrt{2x-x^2}} \sqrt{x^2+y^2}\,dy\,dx$ 轉成極坐標並求值。<div class="answer-space"></div></li>
+  <li><strong>高斯積分衍生計算</strong>：利用高斯積分 $\displaystyle\int_0^\infty e^{-u^2}\,du = \frac{\sqrt{\pi}}{2}$（搭配分部積分或含參變數微分），計算 $\displaystyle\int_0^\infty x^2 e^{-3x^2}\,dx$。<div class="answer-space"></div></li>
+  <li><strong>三角形非均勻薄板質心</strong>：一平面薄板佔據三角形 $D = \{(x,y)\mid x\ge 0,\ y\ge 0,\ x+y\le 2\}$，面密度為 $\rho(x,y) = x$。求總質量 $M$ 與質心坐標 $(\bar{x},\bar{y})$。<div class="answer-space"></div></li>
+  <li><strong>變上下限 Leibniz 法則驗證</strong>：設 $\displaystyle H(t) = \int_0^{t^2} e^{-tx}\,dx$（$t\gt 0$），請以變上下限 Leibniz 公式求 $H'(t)$，並以「先直接積出 $H(t)$ 再微分」驗證兩者結果完全一致。<div class="answer-space"></div></li>
+</ol>
+
+<details><summary>看隨堂練習完整解答</summary><div>
+  <ol>
+    <li>先對 $x$ 積分可直接利用 $\frac{\partial}{\partial x}(\sin(xy))=y\cos(xy)$：
+    $$\int_0^{\pi/2}\left(\int_0^1 y\cos(xy)\,dx\right)dy = \int_0^{\pi/2} \Bigl[\sin(xy)\Bigr]_{x=0}^{x=1}\,dy = \int_0^{\pi/2} \sin y\,dy = \Bigl[-\cos y\Bigr]_0^{\pi/2} = 1.$$</li>
+    <li>聯立 $x^2 = x+2 \implies (x-2)(x+1)=0$，交點為 $(-1,1)$ 與 $(2,4)$，在 $[-1,2]$ 上 $x+2\ge x^2$：
+    $$\begin{aligned}
+    \int_{-1}^2 \int_{x^2}^{x+2} (2x-y)\,dy\,dx &= \int_{-1}^2 \left[2xy - \frac{y^2}{2}\right]_{x^2}^{x+2}\,dx \\
+    &= \int_{-1}^2 \left(2x(x+2)-\frac{(x+2)^2}{2} - 2x^3 + \frac{x^4}{2}\right)dx \\
+    &= \int_{-1}^2 \left(\frac{1}{2}x^4 - 2x^3 + \frac{3}{2}x^2 + 2x - 2\right)dx \\
+    &= \left[\frac{x^5}{10} - \frac{x^4}{2} + \frac{x^3}{2} + x^2 - 2x\right]_{-1}^2 = \left(\frac{16}{5}-8+4+4-4\right) - \left(-\frac{1}{10}-\frac{1}{2}-\frac{1}{2}+1+2\right) = -\frac{27}{10}.
+    \end{aligned}$$</li>
+    <li>原區域為 $0\le y\le 2,\ \frac{y}{2}\le x\le 1$，即 $0\le x\le 1,\ 0\le y\le 2x$。交換次序得：
+    $$\int_0^1\int_0^{2x}\cos(x^2)\,dy\,dx = \int_0^1 2x\cos(x^2)\,dx = \Bigl[\sin(x^2)\Bigr]_0^1 = \sin 1.$$</li>
+    <li>區域為第一象限圓環 $1\le r\le 3,\ 0\le\theta\le\frac{\pi}{2}$，被積函數 $\frac{1}{r}$ 與面積微元 $r\,dr\,d\theta$ 恰好相消：
+    $$\int_0^{\pi/2}\int_1^3 \frac{1}{r}\cdot r\,dr\,d\theta = \frac{\pi}{2}\cdot(3-1) = \pi.$$</li>
+    <li>由 $y=\sqrt{2x-x^2}\iff (x-1)^2+y^2=1\ (y\ge 0)$ 知區域為偏心圓 $r=2\cos\theta$ 的<strong>上半圓</strong>，故 $0\le\theta\le\frac{\pi}{2}$、$0\le r\le 2\cos\theta$：
+    $$\int_0^{\pi/2}\int_0^{2\cos\theta} r\cdot r\,dr\,d\theta = \int_0^{\pi/2} \frac{8}{3}\cos^3\theta\,d\theta = \frac{8}{3}\int_0^{\pi/2}(1-\sin^2\theta)\cos\theta\,d\theta = \frac{8}{3}\left[\sin\theta - \frac{\sin^3\theta}{3}\right]_0^{\pi/2} = \frac{8}{3}\cdot\frac{2}{3} = \frac{16}{9}.$$</li>
+    <li>以分部積分令 $u=x$（$du=dx$）、$dv=xe^{-3x^2}\,dx$（$v=-\frac{1}{6}e^{-3x^2}$）：
+    $$\int_0^\infty x^2 e^{-3x^2}\,dx = \left[-\frac{x}{6}e^{-3x^2}\right]_0^\infty + \frac{1}{6}\int_0^\infty e^{-3x^2}\,dx = 0 + \frac{1}{6}\cdot\frac{1}{\sqrt{3}}\int_0^\infty e^{-u^2}\,du = \frac{1}{6\sqrt{3}}\cdot\frac{\sqrt{\pi}}{2} = \frac{\sqrt{3\pi}}{36}.$$</li>
+    <li>總質量 $M = \displaystyle\int_0^2\int_0^{2-x} x\,dy\,dx = \int_0^2 x(2-x)\,dx = \left[x^2-\frac{x^3}{3}\right]_0^2 = \frac{4}{3}$。<br>
+    靜力矩 $M_y = \displaystyle\int_0^2\int_0^{2-x} x^2\,dy\,dx = \int_0^2 (2x^2-x^3)\,dx = \left[\frac{2x^3}{3}-\frac{x^4}{4}\right]_0^2 = \frac{16}{3}-4 = \frac{4}{3}$；<br>
+    $M_x = \displaystyle\int_0^2\int_0^{2-x} xy\,dy\,dx = \frac{1}{2}\int_0^2 x(2-x)^2\,dx = \frac{1}{2}\int_0^2 (4x-4x^2+x^3)\,dx = \frac{1}{2}\left[2x^2-\frac{4x^3}{3}+\frac{x^4}{4}\right]_0^2 = \frac{1}{2}\left(8-\frac{32}{3}+4\right) = \frac{2}{3}$。<br>
+    故質心為 $\bar{x} = \dfrac{M_y}{M} = \mathbf{1}$，$\bar{y} = \dfrac{M_x}{M} = \mathbf{\dfrac{1}{2}}$，即 $(\bar{x},\bar{y}) = \left(1,\dfrac{1}{2}\right)$。</li>
+    <li><strong>方法一（Leibniz 法則）</strong>：$u(t)=0,\,v(t)=t^2,\,f_t(x,t)=-xe^{-tx}$：
+    $$H'(t) = e^{-t\cdot t^2}\cdot(2t) - 0 + \int_0^{t^2} (-x e^{-tx})\,dx.$$
+    用分部積分計算 $\displaystyle\int_0^{t^2} x e^{-tx}\,dx = \left[-\frac{x}{t}e^{-tx} - \frac{1}{t^2}e^{-tx}\right]_0^{t^2} = -\left(t+\frac{1}{t^2}\right)e^{-t^3} + \frac{1}{t^2}$。代回化簡：
+    $$H'(t) = 2t e^{-t^3} + \left(t + \frac{1}{t^2}\right)e^{-t^3} - \frac{1}{t^2} = \frac{(3t^3 + 1)e^{-t^3} - 1}{t^2} = \frac{\bigl(3t^3 - e^{t^3} + 1\bigr)e^{-t^3}}{t^2}.$$
+    <strong>方法二（直接積分驗證）</strong>：$H(t) = \left[-\dfrac{1}{t}e^{-tx}\right]_0^{t^2} = \dfrac{1 - e^{-t^3}}{t}$，對 $t$ 微分得
+    $$H'(t) = \frac{(3t^2 e^{-t^3})\cdot t - (1-e^{-t^3})\cdot 1}{t^2} = \frac{(3t^3 + 1)e^{-t^3} - 1}{t^2},$$
+    兩法完全一致！</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 十 ===================== -->
+<h2>十、課後習題</h2>
+
+<ol class="practice">
+  <li><strong>矩形對稱性簡化</strong>：計算 $\displaystyle\iint_{[-1,1]\times[0,2]} \bigl(x^3 y^2 + 3x^2 y - y\bigr)\,dA$（善用對稱區間 $[-1,1]$ 上奇函數積分為零的性質）。</li>
+  <li><strong>Type II 區域二重積分</strong>：計算 $\displaystyle\iint_D (x + y)\,dA$，其中區域 $D$ 由兩條拋物線 $x = y^2$ 與 $x = 2 - y^2$ 所圍成。</li>
+  <li><strong>積分次序交換 I</strong>：計算 $\displaystyle\int_0^1 \int_y^1 \frac{\sin x}{x}\,dx\,dy$。</li>
+  <li><strong>積分次序交換 II</strong>：計算 $\displaystyle\int_0^1 \int_{\sqrt{x}}^1 e^{y^3}\,dy\,dx$。</li>
+  <li><strong>極坐標轉換計算</strong>：將 $\displaystyle\int_{-1}^1 \int_0^{\sqrt{1-x^2}} \ln(1 + x^2 + y^2)\,dy\,dx$ 轉成極坐標並求值。</li>
+  <li><strong>四葉玫瑰線與圓之區域面積</strong>：求位於圓 $r = 1$ 外部且在四葉玫瑰線 $r = 2\cos(2\theta)$ 內部的區域總面積（提示：四片花瓣完全對稱，先求 $-\frac{\pi}{6}\le\theta\le\frac{\pi}{6}$ 單瓣再乘以 $4$）。</li>
+  <li><strong>圓柱與圓錐所圍立體體積</strong>：求位於圓錐面 $z = \sqrt{x^2+y^2}$ 下方、$xy$ 平面上方，且在圓柱 $x^2 + y^2 = 2y$ 內部的立體體積。</li>
+  <li><strong>均勻半圓盤薄板質心與轉動慣量</strong>：一均勻半圓盤薄板 $D = \{(x,y)\mid x^2+y^2\le R^2,\ y\ge 0\}$，面密度 $\rho_0 = 1$。以極坐標二重積分求其質心 $(\bar{x},\bar{y})$ 與對 $x$ 軸的轉動慣量 $I_x$。</li>
+  <li><strong>Feynman 技巧（Frullani 型對數積分）</strong>：對 $\alpha \gt 0$ 考慮 $\displaystyle I(\alpha) = \int_0^\infty \frac{e^{-x} - e^{-\alpha x}}{x}\,dx$。在承認滿足無界區間 Leibniz 條件下，求 $I'(\alpha)$ 並結合 $I(1)=0$ 證明 $I(\alpha) = \ln\alpha$；進一步利用此結果計算 $\displaystyle\int_0^\infty \frac{e^{-2x} - e^{-5x}}{x}\,dx$。</li>
+  <li><strong>Feynman 技巧（有界區間反三角參數積分）</strong>：對 $a \ge 0$ 定義 $\displaystyle J(a) = \int_0^1 \frac{\arctan(ax)}{x\sqrt{1-x^2}}\,dx$。利用積分號下微分與三角代換 $x=\sin\theta$（搭配 $\int_0^{\pi/2}\frac{d\theta}{1+a^2\sin^2\theta} = \frac{\pi}{2\sqrt{1+a^2}}$）求出 $J(a)$ 的封閉表達式，並計算 $J(2)$。</li>
+  <li><strong>【進階反例】含參瑕積分與極限不可交換</strong>：設 $f(x,t) = t^2 x e^{-tx}$（$x\ge 0,\ t\ge 0$），定義 $F(t) = \displaystyle\int_0^\infty f(x,t)\,dx$。分別計算 $F(0)$ 與 $t\gt 0$ 時的 $F(t)$，證明 $\displaystyle\lim_{t\to 0^+} F(t) \ne \int_0^\infty \lim_{t\to 0^+} f(x,t)\,dx$，並說明為何沒有違反有界區間的連續性定理。</li>
+  <li><strong>【進階證明】二重積分版本的 Cauchy–Schwarz 不等式</strong>：設 $f, g$ 在閉有界區域 $D\subset\mathbb{R}^2$ 上連續。考慮關於實數 $\lambda$ 的非負二次函數 $Q(\lambda) = \displaystyle\iint_D \bigl(f(x,y) + \lambda g(x,y)\bigr)^2\,dA \ge 0$，證明
+  $$\left(\iint_D f(x,y)g(x,y)\,dA\right)^2 \le \left(\iint_D f(x,y)^2\,dA\right)\left(\iint_D g(x,y)^2\,dA\right).$$</li>
+</ol>
+
+<details><summary>看課後習題完整解答</summary><div>
+  <ol>
+    <li>因 $x^3$ 在 $[-1,1]$ 上為奇函數，故 $\int_{-1}^1 x^3\,dx = 0$，第一項積分為 $0$。其餘兩項皆可分離變數：
+    $$\iint_R (3x^2y - y)\,dA = \left(\int_{-1}^1 (3x^2 - 1)\,dx\right)\left(\int_0^2 y\,dy\right) = \Bigl[x^3 - x\Bigr]_{-1}^1 \cdot 2 = (0 - 0)\cdot 2 = 0.$$</li>
+    <li>聯立 $y^2 = 2 - y^2 \implies y^2 = 1 \implies y = \pm 1$，交點為 $(1,-1)$ 與 $(1,1)$。在 $-1\le y\le 1$ 上 $y^2 \le 2-y^2$（Type II 區域），且由 $y$ 的奇對稱性知 $\iint_D y\,dA = 0$：
+    $$\iint_D (x+y)\,dA = \int_{-1}^1 \int_{y^2}^{2-y^2} x\,dx\,dy = \frac{1}{2}\int_{-1}^1 \Bigl((2-y^2)^2 - y^4\Bigr)\,dy = \frac{1}{2}\int_{-1}^1 (4 - 4y^2)\,dy = 4\int_0^1 (1 - y^2)\,dy = 4\left[y - \frac{y^3}{3}\right]_0^1 = 4\cdot\frac{2}{3} = \frac{8}{3}.$$
+    （檢核：$\frac{1}{2}\int_{-1}^1 (4-4y^2)\,dy = \int_{-1}^1 (2-2y^2)\,dy = 2\int_0^1 (2-2y^2)\,dy = 4(1-\frac{1}{3}) = \dfrac{8}{3}$。）</li>
+    <li>原區域為 $0\le y\le 1,\ y\le x\le 1$，交換次序為 $0\le x\le 1,\ 0\le y\le x$（在 $x=0$ 補定義 $\frac{\sin x}{x}=1$ 即連續）：
+    $$\int_0^1 \int_0^x \frac{\sin x}{x}\,dy\,dx = \int_0^1 \sin x\,dx = \Bigl[-\cos x\Bigr]_0^1 = 1 - \cos 1.$$</li>
+    <li>原區域為 $0\le x\le 1,\ \sqrt{x}\le y\le 1$，等價於 $0\le y\le 1,\ 0\le x\le y^2$。交換次序得：
+    $$\int_0^1 \int_0^{y^2} e^{y^3}\,dx\,dy = \int_0^1 y^2 e^{y^3}\,dy = \left[\frac{1}{3}e^{y^3}\right]_0^1 = \frac{e - 1}{3}.$$</li>
+    <li>區域為上半單位圓盤 $0\le\theta\le\pi,\ 0\le r\le 1$。轉極坐標並令 $u = 1+r^2$（$du=2r\,dr$）：
+    $$\int_0^\pi\int_0^1 \ln(1+r^2)\,r\,dr\,d\theta = \frac{\pi}{2}\int_1^2 \ln u\,du = \frac{\pi}{2}\Bigl[u\ln u - u\Bigr]_1^2 = \frac{\pi}{2}\bigl((2\ln 2 - 2) - (0 - 1)\bigr) = \pi\left(\ln 2 - \frac{1}{2}\right).$$</li>
+    <li>聯立 $2\cos(2\theta)=1 \implies \cos(2\theta)=\frac{1}{2} \implies 2\theta=\pm\frac{\pi}{3} \implies \theta=\pm\frac{\pi}{6}$。四片對稱花瓣總面積為：
+    $$\begin{aligned}
+    A &= 4\int_{-\pi/6}^{\pi/6}\int_1^{2\cos(2\theta)} r\,dr\,d\theta = 4\cdot\frac{1}{2}\int_{-\pi/6}^{\pi/6} \bigl(4\cos^2(2\theta) - 1\bigr)\,d\theta \\
+    &= 4\int_0^{\pi/6} \bigl(2(1+\cos 4\theta) - 1\bigr)\,d\theta = 4\int_0^{\pi/6} (1 + 2\cos 4\theta)\,d\theta \\
+    &= 4\left[\theta + \frac{1}{2}\sin 4\theta\right]_0^{\pi/6} = 4\left(\frac{\pi}{6} + \frac{\sqrt{3}}{4}\right) = \frac{2\pi}{3} + \sqrt{3}.
+    \end{aligned}$$</li>
+    <li>圓柱底面 $x^2+y^2=2y \iff x^2+(y-1)^2=1$ 在極坐標下為 $r = 2\sin\theta$（上半平面 $0\le\theta\le\pi$）。圓錐高度 $z=r$，故體積為：
+    $$V = \int_0^\pi\int_0^{2\sin\theta} r\cdot r\,dr\,d\theta = \frac{8}{3}\int_0^\pi \sin^3\theta\,d\theta = \frac{16}{3}\int_0^{\pi/2}(1-\cos^2\theta)\sin\theta\,d\theta = \frac{16}{3}\left[-\cos\theta + \frac{\cos^3\theta}{3}\right]_0^{\pi/2} = \frac{16}{3}\cdot\frac{2}{3} = \frac{32}{9}.$$</li>
+    <li>總質量即面積 $M = \dfrac{1}{2}\pi R^2$。由左右對稱性立得 $\bar{x} = 0$。計算 $M_x$ 與 $I_x$：
+    $$M_x = \int_0^\pi\int_0^R (r\sin\theta)\,r\,dr\,d\theta = \frac{R^3}{3}\Bigl[-\cos\theta\Bigr]_0^\pi = \frac{2R^3}{3} \implies \bar{y} = \frac{M_x}{M} = \frac{2R^3/3}{\pi R^2/2} = \frac{4R}{3\pi}.$$
+    $$I_x = \int_0^\pi\int_0^R (r\sin\theta)^2\,r\,dr\,d\theta = \left(\int_0^R r^3\,dr\right)\left(\int_0^\pi \sin^2\theta\,d\theta\right) = \frac{R^4}{4}\cdot\frac{\pi}{2} = \frac{\pi R^4}{8}.$$</li>
+    <li>對 $\alpha\gt 0$ 在積分號下微分（對任意 $\alpha\ge\alpha_0\gt 0$，偏導數 $e^{-\alpha x}$ 受 $e^{-\alpha_0 x}$ 控制）：
+    $$I'(\alpha) = \int_0^\infty \frac{x e^{-\alpha x}}{x}\,dx = \int_0^\infty e^{-\alpha x}\,dx = \frac{1}{\alpha}.$$
+    積分得 $I(\alpha) = \ln\alpha + C$；代入 $\alpha=1$ 知 $I(1)=0 \implies C=0$，故 $I(\alpha)=\ln\alpha$。對 $\displaystyle\int_0^\infty \frac{e^{-2x}-e^{-5x}}{x}\,dx$ 作代換 $u=2x$（$\frac{du}{u}=\frac{dx}{x}$），化為 $\displaystyle\int_0^\infty \frac{e^{-u}-e^{-\frac{5}{2}u}}{u}\,du = I\!\left(\frac{5}{2}\right) = \ln\frac{5}{2}$。</li>
+    <li>注意 $x=0$ 為可去奇點、$x=1$ 為可積瑕點，被積偏導數滿足 $\left|\dfrac{1}{(1+a^2x^2)\sqrt{1-x^2}}\right|\le \dfrac{1}{\sqrt{1-x^2}}$ 且 $\int_0^1\dfrac{dx}{\sqrt{1-x^2}}=\dfrac{\pi}{2}\lt\infty$，滿足控制收斂條件，故對 $a\ge 0$ 可在積分號下微分：
+    $$J'(a) = \int_0^1 \frac{1}{1+a^2x^2}\cdot\frac{x}{x\sqrt{1-x^2}}\,dx = \int_0^1 \frac{dx}{(1+a^2x^2)\sqrt{1-x^2}}.$$
+    令 $x=\sin\theta$（$dx=\cos\theta\,d\theta$），化為 $\displaystyle J'(a) = \int_0^{\pi/2}\frac{d\theta}{1+a^2\sin^2\theta}$。分子分母同除以 $\cos^2\theta$ 並令 $u=\tan\theta$（$du=\sec^2\theta\,d\theta$）：
+    $$J'(a) = \int_0^\infty \frac{du}{1 + (1+a^2)u^2} = \frac{1}{\sqrt{1+a^2}}\Bigl[\arctan\bigl(\sqrt{1+a^2}\,u\bigr)\Bigr]_0^\infty = \frac{\pi}{2\sqrt{1+a^2}}.$$
+    利用第 3 課反雙曲正弦積分 $\int\frac{da}{\sqrt{1+a^2}} = \ln\bigl(a+\sqrt{1+a^2}\bigr)+C$，搭配初值 $J(0)=0$ 得
+    $$J(a) = \frac{\pi}{2}\ln\bigl(a + \sqrt{1+a^2}\bigr).$$
+    代入 $a=2$ 得 $J(2) = \dfrac{\pi}{2}\ln\bigl(2+\sqrt{5}\bigr)$。</li>
+    <li>當 $t=0$ 時，$f(x,0)\equiv 0$，故 $F(0) = \int_0^\infty 0\,dx = 0$。當 $t\gt 0$ 時，令 $u = tx$（$du=t\,dx$）：
+    $$F(t) = \int_0^\infty t^2\left(\frac{u}{t}\right)e^{-u}\frac{du}{t} = \int_0^\infty u e^{-u}\,du = \Gamma(2) = 1.$$
+    因此 $\displaystyle\lim_{t\to 0^+} F(t) = 1 \ne 0 = F(0) = \int_0^\infty \lim_{t\to 0^+} f(x,t)\,dx$！這並未違反閉矩形上的連續性定理，因為積分區間 $[0,\infty)$ 是<strong>無界</strong>的：隨 $t\to 0^+$，函數峰值（出現在 $x=1/t$ 處）不斷往右逃向無窮遠，無法找到一個與 $t$ 無關的可積控制函數 $M(x)$ 在整個 $[0,\infty)$ 上壓住 $f(x,t)$。</li>
+    <li><strong>證明</strong>：展開非負二次式 $Q(\lambda)$（由定理 1 的線性性與單調性知對一切 $\lambda\in\mathbb{R}$ 皆有 $Q(\lambda)\ge 0$）：
+    $$Q(\lambda) = A\lambda^2 + 2B\lambda + C \ge 0 \qquad (\forall\lambda\in\mathbb{R}),$$
+    其中 $A = \iint_D g^2\,dA \ge 0$、$B = \iint_D fg\,dA$、$C = \iint_D f^2\,dA \ge 0$。分兩種情形討論：
+      <ul>
+        <li>若 $A = 0$：二次式退化為一次式 $Q(\lambda) = 2B\lambda + C \ge 0$ 對所有 $\lambda\in\mathbb{R}$ 恆成立，必有 $B = 0$（否則取 $\lambda = -\frac{C+1}{2B}$ 即得 $Q(\lambda) = -1 \lt 0$ 矛盾），故 $B^2 = 0 \le 0 = AC$ 成立；</li>
+        <li>若 $A \gt 0$：開口向上的二次多項式對所有實數 $\lambda$ 恆非負，其判別式必小於等於零，即 $(2B)^2 - 4AC \le 0 \iff B^2 \le AC$（或直接代入頂點 $\lambda = -B/A$ 得 $Q(-B/A) = C - B^2/A \ge 0 \implies B^2 \le AC$）。</li>
+      </ul>
+    兩情形合併即證 $\left(\iint_D fg\,dA\right)^2 \le \left(\iint_D f^2\,dA\right)\left(\iint_D g^2\,dA\right)$。$\blacksquare$</li>
+  </ol>
+</div></details>
+
+<!-- ===================== 十一 ===================== -->
+<h2>十一、重點整理</h2>
+
+<table>
+  <tr><th>核心主題</th><th>核心定理／公式</th><th>關鍵條件與提醒</th></tr>
+  <tr><td>一、矩形二重黎曼積分</td><td>$\iint_R f\,dA = \lim_{\|P\|\to 0}\sum f(x_{ij}^*,y_{ij}^*)\Delta A_{ij}$；$mA(D)\le\iint_D f\,dA\le MA(D)$</td><td>線性性、單調性、三角不等式、區域可加性；$f\equiv 1$ 得面積</td></tr>
+  <tr><td>二、Fubini 與次序交換</td><td>$\iint_R f\,dA = \int_a^b\int_c^d f\,dy\,dx = \int_c^d\int_a^b f\,dx\,dy$；Type I / Type II</td><td>矩形上連續版已完整證明；換序務必先畫區域 $D$，無界瑕積分須確認絕對可積</td></tr>
+  <tr><td>三、極坐標二重積分</td><td>$\iint_D f(x,y)\,dA = \int_\alpha^\beta\int_{h_1(\theta)}^{h_2(\theta)} f(r\cos\theta,r\sin\theta)\,r\,dr\,d\theta$</td><td>由扇形面積差 $\Delta A_{ij}=\bar{r}_i\Delta r_i\Delta\theta_j$ 嚴格推出；切勿漏乘 $r$ 與算錯 $\theta$ 範圍</td></tr>
+  <tr><td>四、高斯積分與 $\Gamma(\frac{1}{2})$</td><td>$\int_{-\infty}^\infty e^{-x^2}\,dx = \sqrt{\pi}$；$\Gamma(\frac{1}{2}) = \sqrt{\pi}$</td><td>以內外接圓盤夾擠 $D_R\subset[-R,R]^2\subset D_{\sqrt{2}R}$ 嚴格補證，兌現第 5 課承諾</td></tr>
+  <tr><td>五、幾何與物理應用</td><td>$V=\iint(f_2-f_1)\,dA$；$M=\iint\rho\,dA$；$\bar{x}=M_y/M$；$I_0=I_x+I_y$</td><td>$M_x$ 乘 $y$、$M_y$ 乘 $x$；迴轉半徑 $R_0=\sqrt{I_0/M}$</td></tr>
+  <tr><td>六、Leibniz 法則（Feynman 技巧）</td><td>$\frac{d}{dt}\int_{u(t)}^{v(t)} f(x,t)\,dx = f(v,t)v'-f(u,t)u'+\int_{u(t)}^{v(t)} f_t\,dx$</td><td>固定界 $C^1$ 版以 Cantor 均勻連續＋MVT 完整證明；無界瑕積分版須具控制收斂條件</td></tr>
+</table>
+
+<div class="box ext">
+  <span class="label">🚀 下一課預告：走向三維空間與一般變數變換的終極公式</span>
+  <p>本課我們用極坐標扇形差精確推導出 $dA = r\,dr\,d\theta$，見識了彎曲坐標化解二重積分的驚人威力。在下一課<a href="lesson_14_三重積分、柱球坐標與一般變數變換（Jacobian）.html">本冊第 14 課〈三重積分、柱球坐標與一般變數變換（Jacobian）〉</a>中，我們將把重積分推進到三維空間 $\mathbb{R}^3$，建立<strong>三重積分</strong>、<strong>柱坐標（$dV=r\,dz\,dr\,d\theta$）</strong>與<strong>球坐標（$dV=\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta$）</strong>，並以一般 <strong>Jacobian 行列式</strong> $\left|\frac{\partial(x,y)}{\partial(u,v)}\right|$ 徹底統一所有坐標變換的面積與體積伸縮法則！</p>
+</div>
+
+<footer class="lesson">
+  <a href="lesson_12_多變數泰勒展開、無條件極值與Lagrange乘數法.html">&larr; 第 12 課 多變數泰勒展開、無條件極值與Lagrange乘數法</a>
+  <a href="index.html">大學微積分目錄</a>
+  <a href="lesson_14_三重積分、柱球坐標與一般變數變換（Jacobian）.html">第 14 課 三重積分、柱球坐標與一般變數變換（Jacobian） &rarr;</a>
+</footer>
+
+</div>
+</body>
+</html>
