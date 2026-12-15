@@ -25,7 +25,7 @@
     <li>建立<strong>長方體與一般有界空間立體上三重黎曼積分</strong>的嚴格定義、基本運算與有界比較性質，理解三維 <strong>Fubini 定理</strong>的結構與條件，並熟練運用 $xy$、$yz$、$xz$ 三坐標平面投影策略與 <strong>6 種積分次序交換</strong>。</li>
     <li>掌握<strong>柱坐標系 $(r,\theta,z)$</strong> 與體積微元 $dV = r\,dz\,dr\,d\theta$，能迅速處理旋轉拋物面、圓錐面、偏心圓柱等繞軸對稱空間立體的體積與三重積分。</li>
     <li>明定<strong>球坐標系 $(\rho,\phi,\theta)$</strong> 的標準約定（極角 $\phi\in[0,\pi]$、方位角 $\theta\in[0,2\pi]$）與體積微元 $dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta$，精通球體、球殼、圓錐截球（冰淇淋甜筒）、球冠、偏心球以及<strong>均勻球殼萬有引力（Newton 球殼定理）</strong>的精確推導。</li>
-    <li>從局部線性化與向量外積／混合積的幾何體積意義完整推導<strong>一般重積分變數變換定理與 Jacobian 行列式</strong> $\left|\frac{\partial(x,y)}{\partial(u,v)}\right|$、$\left|\frac{\partial(x,y,z)}{\partial(u,v,w)}\right|$，證明並善用<strong>反 Jacobian 性質</strong>，統一嚴格算出極坐標 $r$、柱坐標 $r$ 與球坐標 $\rho^2\sin\phi$（呼應第 13 課），並征服平行四邊形、雙曲線網格與三維橢球體積問題。</li>
+    <li>從局部線性化與向量外積／混合積的幾何體積意義出發，並以反函數定理與連續單位分解給出二維、三維一般 $C^1$ 微分同胚的嚴格證明，完整推導<strong>一般重積分變數變換定理與 Jacobian 行列式</strong> $\left|\frac{\partial(x,y)}{\partial(u,v)}\right|$、$\left|\frac{\partial(x,y,z)}{\partial(u,v,w)}\right|$，證明並善用<strong>反 Jacobian 性質</strong>，統一嚴格算出極坐標 $r$、柱坐標 $r$ 與球坐標 $\rho^2\sin\phi$（呼應第 13 課），並征服平行四邊形、雙曲線網格與三維橢球體積問題。</li>
     <li>運用三重積分計算三維非均勻立體的<strong>總質量 $M$、質心 $(\bar{x},\bar{y},\bar{z})$、對三坐標軸轉動慣量 $(I_x,I_y,I_z)$</strong> 與<strong>空間函數平均值</strong>，並能辨識忘記加絕對值、漏乘 Jacobian、誤設極角 $\phi$ 範圍等高頻陷阱。</li>
   </ul>
 </div>
@@ -80,7 +80,7 @@
 <p>當 $E$ 的邊界曲面由有限片光滑（或連續函數圖形）曲面拼成時，其邊界在三維空間中的體積為零；因此凡是在閉有界立體 $E$ 上連續（或僅在體積為零的邊界與少數曲面上有界不連續）的函數，在 $E$ 上皆黎曼可積。與一維及二維積分完全一致，三重積分滿足線性性、單調性、有界比較估計、三角不等式與區域可加性：</p>
 
 <div class="box thm">
-  <span class="label">📐 定理 1（三重積分的基本性質；各項性質之黎曼和證明與第 4 課、第 13 課平行，本課不證）</span>
+  <span class="label">📐 定理 1（三重積分的基本性質）</span>
   <p>設 $f, g$ 在有界可積空間區域 $E\subset\mathbb{R}^3$ 上皆黎曼可積，$c_1, c_2\in\mathbb{R}$ 為常數，則：</p>
   <ol>
     <li><strong>線性性</strong>：$\displaystyle\iiint_E \bigl(c_1 f + c_2 g\bigr)\,dV = c_1\iiint_E f\,dV + c_2\iiint_E g\,dV$。</li>
@@ -88,9 +88,60 @@
     <li><strong>有界比較估計</strong>：若對一切 $(x,y,z)\in E$ 皆有 $m \le f(x,y,z) \le M$，且 $E$ 的體積為 $V(E)=\iiint_E 1\,dV$，則
     $$m\,V(E) \le \iiint_E f(x,y,z)\,dV \le M\,V(E).$$</li>
     <li><strong>三角不等式</strong>：$|f|$ 在 $E$ 上可積，且 $\displaystyle\left|\iiint_E f\,dV\right| \le \iiint_E |f|\,dV$。</li>
-    <li><strong>區域可加性</strong>：若 $E = E_1\cup E_2$，且 $E_1$ 與 $E_2$ 僅在體積為零的邊界曲面上重疊（無公共內點），則
+    <li><strong>區域可加性</strong>：若 $E = E_1\cup E_2$，且 $E_1$ 與 $E_2$ 僅在體積為零的邊界曲面上重疊（無公共內點），又 $f$ 在 $E_1$ 與 $E_2$ 上皆黎曼可積，則 $f$ 在 $E$ 上亦黎曼可積，且
     $$\iiint_E f\,dV = \iiint_{E_1} f\,dV + \iiint_{E_2} f\,dV.$$</li>
   </ol>
+</div>
+
+<div class="box ext">
+  <span class="label">🔬 延伸嚴格證明：定理 1（三重積分的基本性質）</span>
+  <p>以下利用三維分割 $P=P_x\times P_y\times P_z$ 之達布上和 $U(f,P)$、達布下和 $L(f,P)$ 與外包閉長方體 $B\supseteq E$ 上的零延拓 $\tilde{f}$，完整自足證明定理 1 的全部 5 條性質。</p>
+  <details><summary>展開定理 1（三重積分基本性質）完整嚴格證明</summary><div>
+    <p><strong>前置記號（達布上下和與零延拓）：</strong>任取包覆有界區域 $E$ 的閉長方體 $B=[a,b]\times[c,d]\times[r,s]\supseteq E$。對任一有界函數 $h:B\to\mathbb{R}$ 及長方體分割 $P=P_x\times P_y\times P_z$，在每個子長方體 $B_{ijk}=[x_{i-1},x_i]\times[y_{j-1},y_j]\times[z_{k-1},z_k]$ 上定義下確界 $m_{ijk}(h)=\inf_{B_{ijk}} h$、上確界 $M_{ijk}(h)=\sup_{B_{ijk}} h$ 與振幅 $\omega_h(B_{ijk})=M_{ijk}(h)-m_{ijk}(h)$，並定義達布下和與達布上和：</p>
+    $$L(h,P) := \sum_{i,j,k} m_{ijk}(h)\,\Delta V_{ijk}, \qquad U(h,P) := \sum_{i,j,k} M_{ijk}(h)\,\Delta V_{ijk}.$$
+    <p>若 $P'$ 為 $P$ 的加細分割（$P_x\subseteq P'_x,\ P_y\subseteq P'_y,\ P_z\subseteq P'_z$），每個舊子長方體被切為若干小長方體，小塊上的上確界不超過原塊上確界、下確界不低於原塊下確界，故恆有 $L(h,P)\le L(h,P')\le U(h,P')\le U(h,P)$。與<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課</a>定理 1（達布可積準則）平行（三維等價於定義 1 的黎曼和極限，其論證與<a href="lesson_13_二重積分、極坐標變換與含參變數積分.html">第 13 課</a>定理 1 的二維補充相同，只是跨越原分割面之子長方體總體積改為受分割面總面積乘以網徑控制），有界函數 $h$ 在 $B$ 上黎曼可積若且唯若對任意 $\varepsilon\gt 0$ 皆存在分割 $P$ 使 $U(h,P)-L(h,P)\lt\varepsilon$，此時其三重積分值 $I=\iiint_B h\,dV$ 是唯一滿足對一切分割 $P$ 皆有 $L(h,P)\le I\le U(h,P)$ 的實數。</p>
+    <p>依定義 1(4)，一般區域 $E$ 上函數的積分定義為外包長方體 $B$ 上零延拓之積分：$\iiint_E f\,dV := \iiint_B \tilde{f}\,dV$。因為在 $B$ 上處處有 $\widetilde{c_1 f+c_2 g}=c_1\tilde{f}+c_2\tilde{g}$、$\widetilde{|f|}=|\tilde{f}|$，且 $f\le g$ 於 $E$ 上蘊含 $\tilde{f}\le\tilde{g}$ 於 $B$ 上，故性質 (1) 至 (4) 只需在閉長方體 $B$ 上對有界黎曼可積函數（以下仍簡記為 $f,g$）證明即可。</p>
+
+    <p><strong>(1) 線性性：</strong>分「加法」與「純量倍」兩部分證明。</p>
+    <ul>
+      <li><strong>加法 $\iiint_B (f+g)\,dV = \iiint_B f\,dV + \iiint_B g\,dV$</strong>：對任意子長方體 $B_{ijk}$ 與任意點 $\mathbf{p}\in B_{ijk}$，恆有 $m_{ijk}(f)+m_{ijk}(g)\le f(\mathbf{p})+g(\mathbf{p})\le M_{ijk}(f)+M_{ijk}(g)$。對 $\mathbf{p}\in B_{ijk}$ 分別取下確界與上確界，得 $m_{ijk}(f)+m_{ijk}(g)\le m_{ijk}(f+g)\le M_{ijk}(f+g)\le M_{ijk}(f)+M_{ijk}(g)$。乘以 $\Delta V_{ijk}\gt 0$ 並對所有 $i,j,k$ 加總，得
+      $$L(f,P)+L(g,P) \le L(f+g,P) \le U(f+g,P) \le U(f,P)+U(g,P).$$
+      任給 $\varepsilon\gt 0$，由 $f,g$ 可積，存在分割 $P_1,P_2$ 使 $U(f,P_1)-L(f,P_1)\lt\dfrac{\varepsilon}{2}$ 且 $U(g,P_2)-L(g,P_2)\lt\dfrac{\varepsilon}{2}$。取共同加細 $P=P_1\cup P_2$（三軸分點各自取聯集），由加細單調性得
+      $$U(f+g,P)-L(f+g,P) \le \bigl[U(f,P)-L(f,P)\bigr] + \bigl[U(g,P)-L(g,P)\bigr] \lt \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon,$$
+      故 $f+g$ 在 $B$ 上可積。又因 $\iiint_B (f+g)\,dV$ 與 $\iiint_B f\,dV + \iiint_B g\,dV$ 兩者皆落於區間 $\bigl[L(f,P)+L(g,P),\, U(f,P)+U(g,P)\bigr]$ 內，該區間長度小於 $\varepsilon$，故兩數之差的絕對值小於 $\varepsilon$。因 $\varepsilon\gt 0$ 任意，立得 $\iiint_B (f+g)\,dV = \iiint_B f\,dV + \iiint_B g\,dV$。</li>
+      <li><strong>純量倍 $\iiint_B (cf)\,dV = c\iiint_B f\,dV$（依 $c\gt 0,\ c=0,\ c\lt 0$ 分類）</strong>：
+        <ul>
+          <li><em>情形 $c\gt 0$</em>：對每個子長方體有 $m_{ijk}(cf)=c\,m_{ijk}(f)$、$M_{ijk}(cf)=c\,M_{ijk}(f)$，故 $L(cf,P)=c\,L(f,P)$、$U(cf,P)=c\,U(f,P)$。任給 $\varepsilon\gt 0$，取分割 $P$ 使 $U(f,P)-L(f,P)\lt\dfrac{\varepsilon}{c}$，即得 $U(cf,P)-L(cf,P)\lt\varepsilon$，故 $cf$ 可積；又 $\iiint_B (cf)\,dV$ 與 $c\iiint_B f\,dV$ 同時夾於長度小於 $\varepsilon$ 的區間 $[c\,L(f,P),\,c\,U(f,P)]$ 內，由 $\varepsilon$ 之任意性得兩者相等。</li>
+          <li><em>情形 $c=0$</em>：$0\cdot f\equiv 0$，對任意分割 $P$ 皆有 $L(0,P)=U(0,P)=0$，故 $0\cdot f$ 可積且 $\iiint_B 0\,dV = 0 = 0\cdot\iiint_B f\,dV$。</li>
+          <li><em>情形 $c\lt 0$</em>：乘以負數使不等號反向，故在每個子長方體上有 $m_{ijk}(cf)=\inf_{B_{ijk}}(cf)=c\sup_{B_{ijk}} f = c\,M_{ijk}(f)$ 與 $M_{ijk}(cf)=\sup_{B_{ijk}}(cf)=c\inf_{B_{ijk}} f = c\,m_{ijk}(f)$，從而 $L(cf,P)=c\,U(f,P)$、$U(cf,P)=c\,L(f,P)$，其差滿足
+          $$U(cf,P) - L(cf,P) = c\bigl(L(f,P)-U(f,P)\bigr) = |c|\bigl(U(f,P)-L(f,P)\bigr).$$
+          任給 $\varepsilon\gt 0$，取分割 $P$ 使 $U(f,P)-L(f,P)\lt\dfrac{\varepsilon}{|c|}$，則 $U(cf,P)-L(cf,P)\lt\varepsilon$，故 $cf$ 可積。再由 $L(f,P)\le\iiint_B f\,dV\le U(f,P)$ 兩邊同乘負數 $c$ 得 $L(cf,P)=c\,U(f,P)\le c\iiint_B f\,dV\le c\,L(f,P)=U(cf,P)$，可見 $\iiint_B (cf)\,dV$ 與 $c\iiint_B f\,dV$ 皆夾於長度小於 $\varepsilon$ 的區間 $[L(cf,P),U(cf,P)]$ 內，故 $\iiint_B (cf)\,dV = c\iiint_B f\,dV$。</li>
+        </ul>
+      </li>
+    </ul>
+    <p>結合加法與純量倍，即得 $\iiint_E (c_1 f + c_2 g)\,dV = c_1\iiint_E f\,dV + c_2\iiint_E g\,dV$。</p>
+
+    <p><strong>(2) 單調性：</strong>令 $h = g - f$。由 (1) 知 $h$ 在 $E$ 上可積，且在 $E$ 上恆有 $h\ge 0$，故零延拓 $\tilde{h}$ 在 $B$ 上恆非負。對任意分割 $P$，每一子長方體皆有 $m_{ijk}(\tilde{h})\ge 0$，從而</p>
+    $$0 \le L(\tilde{h},P) \le \iiint_B \tilde{h}\,dV = \iiint_E (g-f)\,dV = \iiint_E g\,dV - \iiint_E f\,dV,$$
+    <p>移項即得 $\iiint_E f\,dV \le \iiint_E g\,dV$。</p>
+
+    <p><strong>(3) 有界比較估計：</strong>因 $E$ 為可積區域，常數函數 $1$ 在 $E$ 上可積且體積為 $V(E)=\iiint_E 1\,dV$。由條件在 $E$ 上恆有 $m\cdot 1 \le f(x,y,z) \le M\cdot 1$，依序套用已證畢之 (2) 單調性與 (1) 線性性，立得</p>
+    $$m\,V(E) = \iiint_E m\,dV \le \iiint_E f(x,y,z)\,dV \le \iiint_E M\,dV = M\,V(E).$$
+
+    <p><strong>(4) 三角不等式：</strong>先證 $|f|$ 在 $E$ 上（即 $|\tilde{f}|$ 在 $B$ 上）黎曼可積。對任意子長方體 $B_{ijk}$ 內的任意兩點 $\mathbf{p},\mathbf{q}\in B_{ijk}$，由實數反三角不等式得</p>
+    $$\bigl||\tilde{f}(\mathbf{p})| - |\tilde{f}(\mathbf{q})|\bigr| \le \bigl|\tilde{f}(\mathbf{p}) - \tilde{f}(\mathbf{q})\bigr| \le M_{ijk}(\tilde{f}) - m_{ijk}(\tilde{f}) = \omega_{\tilde{f}}(B_{ijk}).$$
+    <p>固定 $\mathbf{q}$ 對 $\mathbf{p}\in B_{ijk}$ 取上確界，再對 $\mathbf{q}\in B_{ijk}$ 取上確界，即得振幅不等式 $\omega_{|\tilde{f}|}(B_{ijk}) = M_{ijk}(|\tilde{f}|)-m_{ijk}(|\tilde{f}|) \le \omega_{\tilde{f}}(B_{ijk})$。乘以 $\Delta V_{ijk}\gt 0$ 並對所有 $i,j,k$ 加總得</p>
+    $$0 \le U(|\tilde{f}|,P) - L(|\tilde{f}|,P) \le U(\tilde{f},P) - L(\tilde{f},P).$$
+    <p>任給 $\varepsilon\gt 0$，由 $\tilde{f}$ 在 $B$ 上可積，存在分割 $P$ 使右端小於 $\varepsilon$，故左端亦小於 $\varepsilon$，證得 $|f|$ 在 $E$ 上黎曼可積。接著因在 $E$ 上處處有 $-|f|\le f\le |f|$，套用 (2) 單調性與 (1) 線性性得</p>
+    $$-\iiint_E |f|\,dV \le \iiint_E f\,dV \le \iiint_E |f|\,dV \iff \left|\iiint_E f\,dV\right| \le \iiint_E |f|\,dV.$$
+
+    <p><strong>(5) 區域可加性：</strong>取同時包覆 $E_1, E_2$（從而包覆 $E=E_1\cup E_2$）的閉長方體 $B\supseteq E$，記交界曲面為 $\Gamma := E_1\cap E_2$，並以 $\mathbf{1}_A$ 表示集合 $A\subseteq B$ 的示性函數。依集合容斥關係，在 $B$ 上處處成立 $\mathbf{1}_E = \mathbf{1}_{E_1} + \mathbf{1}_{E_2} - \mathbf{1}_\Gamma$；將 $f$ 在區域 $A$ 上的零延拓記為 $\tilde{f}_A = f\cdot\mathbf{1}_A$，則在 $B$ 上處處有</p>
+    $$\tilde{f}_E = \tilde{f}_{E_1} + \tilde{f}_{E_2} - \tilde{f}_\Gamma.$$
+    <p>由假設，交界曲面 $\Gamma$ 的三維體積（三維 Jordan 容度）為零，亦即 $\mathbf{1}_\Gamma$ 在 $B$ 上黎曼可積且 $\iiint_B \mathbf{1}_\Gamma\,dV = 0$。由於 $f$ 在 $E$ 上有界，存在常數 $K\gt 0$ 使 $|f|\le K$ 於 $E$ 上成立，從而在 $B$ 上處處有 $-K\,\mathbf{1}_\Gamma \le \tilde{f}_\Gamma \le K\,\mathbf{1}_\Gamma$。對任意分割 $P$，在每個子長方體 $B_{ijk}$ 上皆滿足 $-K\,M_{ijk}(\mathbf{1}_\Gamma)\le m_{ijk}(\tilde{f}_\Gamma)\le M_{ijk}(\tilde{f}_\Gamma)\le K\,M_{ijk}(\mathbf{1}_\Gamma)$，乘以 $\Delta V_{ijk}$ 加總得</p>
+    $$-K\,U(\mathbf{1}_\Gamma,P) \le L(\tilde{f}_\Gamma,P) \le U(\tilde{f}_\Gamma,P) \le K\,U(\mathbf{1}_\Gamma,P).$$
+    <p>因 $\iiint_B \mathbf{1}_\Gamma\,dV = 0$ 且 $L(\mathbf{1}_\Gamma,P)\ge 0$，任給 $\varepsilon\gt 0$ 皆存在分割 $P$ 使 $0\le U(\mathbf{1}_\Gamma,P)\lt\dfrac{\varepsilon}{2K}$。代回上式得 $U(\tilde{f}_\Gamma,P)-L(\tilde{f}_\Gamma,P)\le 2K\,U(\mathbf{1}_\Gamma,P)\lt\varepsilon$，且 $L(\tilde{f}_\Gamma,P), U(\tilde{f}_\Gamma,P)\in\bigl(-\frac{\varepsilon}{2},\frac{\varepsilon}{2}\bigr)$。這同時證明了 $\tilde{f}_\Gamma$ 在 $B$ 上黎曼可積且 $\iiint_B \tilde{f}_\Gamma\,dV = 0$。最後對恆等式 $\tilde{f}_E = \tilde{f}_{E_1}+\tilde{f}_{E_2}-\tilde{f}_\Gamma$ 套用已證畢之 (1) 線性性，立得</p>
+    $$\iiint_E f\,dV = \iiint_B \tilde{f}_{E_1}\,dV + \iiint_B \tilde{f}_{E_2}\,dV - \iiint_B \tilde{f}_\Gamma\,dV = \iiint_{E_1} f\,dV + \iiint_{E_2} f\,dV. \quad \blacksquare$$
+  </div></details>
 </div>
 
 <div class="box ex">
@@ -140,7 +191,7 @@
   <span class="label">📐 定理 2（三維 Fubini 定理，長方體版本）</span>
   <p><strong>版本 A（連續函數版，簡證如下）</strong>：若 $f(x,y,z)$ 在閉長方體 $B=[a,b]\times[c,d]\times[r,s]$ 上連續，則 $f$ 在 $B$ 上黎曼可積，且所有 $3!=6$ 種累次積分皆存在並等於三重積分，例如：</p>
   $$\iiint_B f(x,y,z)\,dV = \int_a^b \int_c^d \int_r^s f(x,y,z)\,dz\,dy\,dx = \int_r^s \int_a^b \int_c^d f(x,y,z)\,dy\,dx\,dz = \cdots$$
-  <p><strong>版本 B（一般黎曼可積版，本課不證）</strong>：若 $f$ 在閉長方體 $B$ 上黎曼可積，且對應之內層單變數與二重積分皆存在，則三重積分等於該累次積分。<em>（一般黎曼可積版本需對達布上下和逐維分析，本課不證。）</em></p>
+  <p><strong>版本 B（一般黎曼可積版）</strong>：若 $f$ 在閉長方體 $B=[a,b]\times[c,d]\times[r,s]$ 上黎曼可積，且對每個 $(x,y)$ 內層積分 $G(x,y)=\int_r^s f\,dz$ 皆存在，則 $G$ 在底面矩形上可積且 $\iiint_B f\,dV=\iint_R G\,dA$；若再對每個 $x$ 存在 $\int_c^d G(x,y)\,dy$，則三重積分等於三次累次積分<em>（完整達布和夾擠證明請展開下方延伸嚴格證明框）</em>。</p>
   <details><summary>看版本 A 證明思路與關鍵步驟</summary><div>
     <p><strong>證明</strong>：由於閉長方體 $B$ 為 $\mathbb{R}^3$ 中的緊緻集（<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課</a>定理 1），連續函數 $f$ 在 $B$ 上<strong>均勻連續</strong>：對任意 $\varepsilon\gt 0$，存在 $\delta\gt 0$ 使得當兩點歐氏距離小於 $\delta$ 時，函數值差小於 $\varepsilon_0 := \dfrac{\varepsilon}{2(b-a)(d-c)(s-r)+1}$。</p>
     <p><strong>第一步</strong>：對每一對固定 $(x,y)\in[a,b]\times[c,d]$，定義切片積分 $G(x,y) = \displaystyle\int_r^s f(x,y,z)\,dz$。與第 13 課定理 2 第一步完全平行，由 $f$ 的均勻連續性與一維積分三角不等式，當 $\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}\lt\delta'$ 時有 $|G(x_1,y_1)-G(x_2,y_2)|\le (s-r)\varepsilon'$，故 $G(x,y)$ 在閉矩形 $R=[a,b]\times[c,d]$ 上連續。套用第 13 課定理 2（二維 Fubini 定理）於 $G(x,y)$，知累次積分</p>
@@ -149,6 +200,36 @@
     <p><strong>第二步</strong>：任取長方體分割 $P=P_x\times P_y\times P_z$ 滿足 $\|P\|\lt\delta$ 及任意取樣點 $(x_{ijk}^*,y_{ijk}^*,z_{ijk}^*)\in B_{ijk}$。利用三維區間可加性將 $I$ 拆成 $lmn$ 塊子長方體上的累次積分，再把常數 $f(x_{ijk}^*,y_{ijk}^*,z_{ijk}^*)\,\Delta V_{ijk}$ 改寫成同子長方體上的累次積分，兩式相減並套用三角不等式：</p>
     $$\left|\sum_{i,j,k} f(x_{ijk}^*,y_{ijk}^*,z_{ijk}^*)\,\Delta V_{ijk} - I\right| \le \sum_{i,j,k}\int_{x_{i-1}}^{x_i}\int_{y_{j-1}}^{y_j}\int_{z_{k-1}}^{z_k} \bigl|f(x_{ijk}^*,y_{ijk}^*,z_{ijk}^*)-f(x,y,z)\bigr|\,dz\,dy\,dx.$$
     <p>在每個子長方體 $B_{ijk}$ 內，任意點 $(x,y,z)$ 與取樣點的距離不超過主對角線長 $\le \|P\|\lt\delta$，故被積差值小於 $\varepsilon_0$。積分後總誤差不超過 $\varepsilon_0(b-a)(d-c)(s-r)\lt\varepsilon$。這就同時證明了 $f$ 在 $B$ 上黎曼可積且 $\iiint_B f\,dV = I$。將變數 $x,y,z$ 的角色任意排列，即證所有 6 種累次積分均相等。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🔬 延伸嚴格證明：定理 2 版本 B（一般黎曼可積版三維 Fubini 定理）</span>
+  <p>以下不假設 $f$ 連續，僅假設 $f$ 在閉長方體 $B$ 上黎曼可積且內層積分存在，透過三維與二維達布上下和之夾擠鏈完成一般黎曼可積版三維 Fubini 定理的嚴格證明。</p>
+  <details><summary>展開定理 2 版本 B（一般黎曼可積版三維 Fubini 定理）完整嚴格證明</summary><div>
+    <p><strong>證明：</strong>記閉長方體 $B=[a,b]\times[c,d]\times[r,s]$ 與底面閉矩形 $R=[a,b]\times[c,d]$。假設 $f$ 在 $B$ 上黎曼可積，且對每一個固定的 $(x,y)\in R$，單變數積分</p>
+    $$G(x,y) := \int_r^s f(x,y,z)\,dz$$
+    <p>皆存在。我們先證明 $G$ 在 $R$ 上黎曼可積且 $\iiint_B f\,dV = \iint_R G(x,y)\,dA$。</p>
+
+    <p><strong>第一步（固定 $(x,y)$ 對 $z$ 積分建立切片上下界）：</strong>任取 $B$ 的長方體分割 $P = P_x\times P_y\times P_z$，將 $R$ 切為子矩形 $R_{ij}=[x_{i-1},x_i]\times[y_{j-1},y_j]$（$1\le i\le l,\ 1\le j\le m$），將 $[r,s]$ 切為子區間 $[z_{k-1},z_k]$（$1\le k\le n$），並記子長方體為 $B_{ijk}=R_{ij}\times[z_{k-1},z_k]$。在每個子長方體 $B_{ijk}$ 上記 $m_{ijk} := \inf_{B_{ijk}} f$ 與 $M_{ijk} := \sup_{B_{ijk}} f$。</p>
+    <p>固定任意一對指標 $(i,j)$ 與任一點 $(x,y)\in R_{ij}$。當 $z\in[z_{k-1},z_k]$ 時，點 $(x,y,z)$ 落於 $B_{ijk}$ 內，故 $m_{ijk} \le f(x,y,z) \le M_{ijk}$。因為單變數函數 $z\mapsto f(x,y,z)$ 在 $[r,s]$ 上黎曼可積，故在每個子區間 $[z_{k-1},z_k]$ 上亦黎曼可積。套用<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課</a>定理 3（定積分之保序性與區間可加性），先在 $[z_{k-1},z_k]$ 上對 $z$ 積分得</p>
+    $$m_{ijk}\,\Delta z_k \le \int_{z_{k-1}}^{z_k} f(x,y,z)\,dz \le M_{ijk}\,\Delta z_k,$$
+    <p>再對 $k=1,\dots,n$ 加總，得</p>
+    $$\sum_{k=1}^n m_{ijk}\,\Delta z_k \le \sum_{k=1}^n \int_{z_{k-1}}^{z_k} f(x,y,z)\,dz = \int_r^s f(x,y,z)\,dz = G(x,y) \le \sum_{k=1}^n M_{ijk}\,\Delta z_k.$$
+
+    <p><strong>第二步（對 $(x,y)\in R_{ij}$ 取上下確界並建立達布和夾擠鏈）：</strong>上式最左端與最右端皆為與 $(x,y)\in R_{ij}$ 無關的常數，因此分別為 $G$ 在 $R_{ij}$ 上的下界與上界。記 $m_{ij}(G) := \inf_{R_{ij}} G$ 與 $M_{ij}(G) := \sup_{R_{ij}} G$，依上、下確界定義立得</p>
+    $$\sum_{k=1}^n m_{ijk}\,\Delta z_k \le m_{ij}(G) \le M_{ij}(G) \le \sum_{k=1}^n M_{ijk}\,\Delta z_k.$$
+    <p>將不等式各項同乘以 $\Delta x_i\,\Delta y_j\gt 0$，並對所有 $1\le i\le l,\ 1\le j\le m$ 加總（注意 $\Delta x_i\,\Delta y_j\,\Delta z_k = \Delta V_{ijk}$），便建立起三維與二維達布和之夾擠鏈：</p>
+    $$L(f,P) \le L(G, P_x\times P_y) \le U(G, P_x\times P_y) \le U(f,P).$$
+
+    <p><strong>第三步（證 $G$ 可積並完成全展開累次積分）：</strong>因為 $f$ 在 $B$ 上黎曼可積，任給 $\varepsilon\gt 0$，必存在分割 $P=P_x\times P_y\times P_z$ 使得 $U(f,P)-L(f,P)\lt\varepsilon$。由上述夾擠鏈立即得出</p>
+    $$0 \le U(G, P_x\times P_y) - L(G, P_x\times P_y) \le U(f,P) - L(f,P) \lt \varepsilon.$$
+    <p>依二維達布可積準則，這證明了 $G(x,y)$ 在 $R$ 上黎曼可積。此外，由於 $\iiint_B f\,dV$ 滿足 $L(f,P)\le\iiint_B f\,dV\le U(f,P)$，而 $\iint_R G\,dA$ 滿足 $L(f,P)\le L(G,P_x\times P_y)\le\iint_R G\,dA\le U(G,P_x\times P_y)\le U(f,P)$，兩積分值皆落於長度小於 $\varepsilon$ 的閉區間 $[L(f,P), U(f,P)]$ 內，故 $\left|\iiint_B f\,dV - \iint_R G\,dA\right|\lt\varepsilon$。因 $\varepsilon\gt 0$ 任意，證得</p>
+    $$\iiint_B f(x,y,z)\,dV = \iint_R G(x,y)\,dA = \iint_R \left(\int_r^s f(x,y,z)\,dz\right)dA.$$
+    <p>最後，若對每個固定 $x\in[a,b]$，單變數積分 $\int_c^d G(x,y)\,dy$ 皆存在，則對已在 $R$ 上黎曼可積的函數 $G(x,y)$ 套用<a href="lesson_13_二重積分、極坐標變換與含參變數積分.html">本冊第 13 課</a>定理 2（版本 B，二維一般黎曼可積版 Fubini 定理），即得完全展開的三次累次積分：</p>
+    $$\iiint_B f(x,y,z)\,dV = \int_a^b \left(\int_c^d \left(\int_r^s f(x,y,z)\,dz\right)dy\right)dx.$$
+    <p>（若改為對每個固定 $y\in[c,d]$ 存在 $\int_a^b G(x,y)\,dx$，則套用第 13 課定理 2 版本 B 之另一方向得 $\int_c^d\int_a^b\int_r^s f\,dz\,dx\,dy$。）將上述三步驟中坐標軸 $(x,y,z)$ 的角色任意排列對換（先對 $x$ 積分再對 $(y,z)$ 積分，或先對 $y$ 積分再對 $(x,z)$ 積分），即得其餘 4 種、合計全部 $3!=6$ 種排列順序之累次積分公式。$\blacksquare$</p>
+    <p><strong>補充（先對二維切片積分、再對一維積分的次序）：</strong>若對每個固定 $x\in[a,b]$，二維積分 $S(x)=\iint_{[c,d]\times[r,s]} f(x,y,z)\,dA$ 皆存在，同樣可證 $S$ 在 $[a,b]$ 上可積且 $\iiint_B f\,dV=\int_a^b S(x)\,dx$。證明只需把第一步改成：對 $x\in[x_{i-1},x_i]$，在 $[c,d]\times[r,s]$ 的每個子矩形 $R'_{jk}$ 上有 $m_{ijk}\le f(x,\cdot,\cdot)\le M_{ijk}$，由<a href="lesson_13_二重積分、極坐標變換與含參變數積分.html">本冊第 13 課</a>定理 1 的區域可加性與有界比較估計得 $\sum_{j,k}m_{ijk}\,\Delta A_{jk}\le S(x)\le\sum_{j,k}M_{ijk}\,\Delta A_{jk}$；再乘以 $\Delta x_i$ 加總得 $L(f,P)\le L(S,P_x)\le U(S,P_x)\le U(f,P)$，其餘與第二、三步完全相同。任一坐標軸皆可當作「最外層一維」，故後文球坐標證明把 $\theta$ 放在最外層時即用此次序。</p>
   </div></details>
 </div>
 
@@ -429,11 +510,52 @@ $$dV = r\,dz\,dr\,d\theta.$$
 </figure>
 
 <div class="box thm">
-  <span class="label">📐 定理 3（柱坐標三重積分公式；一般 $C^1$ 變數變換嚴格證明本課不證，將於第四節以三維 Jacobian 統一驗證）</span>
+  <span class="label">📐 定理 3（柱坐標三重積分公式）</span>
   <p>設 $f(x,y,z)$ 在空間立體 $E$ 上連續，且 $E$ 在柱坐標下可表為</p>
   $$E = \bigl\{(r,\theta,z) \mid \alpha\le\theta\le\beta,\ h_1(\theta)\le r\le h_2(\theta),\ u_1(r\cos\theta,r\sin\theta)\le z\le u_2(r\cos\theta,r\sin\theta)\bigr\},$$
   <p>其中 $0\le\beta-\alpha\le 2\pi$、$0\le h_1(\theta)\le h_2(\theta)$、$u_1\le u_2$，且 $h_1,h_2,u_1,u_2$ 皆連續，則</p>
   $$\iiint_E f(x,y,z)\,dV = \int_\alpha^\beta \int_{h_1(\theta)}^{h_2(\theta)} \int_{u_1(r\cos\theta,r\sin\theta)}^{u_2(r\cos\theta,r\sin\theta)} f(r\cos\theta, r\sin\theta, z)\,r\,dz\,dr\,d\theta.$$
+  <details><summary>看完整初等嚴格證明（由 Fubini 與第 13 課極坐標定理直接推導）</summary><div>
+    <p><strong>證明：</strong>若 $\beta=\alpha$，則 $E$ 退化為體積為零的平面子集，等式兩側皆為 $0$，公式成立。以下設 $0\lt\beta-\alpha\le 2\pi$。</p>
+    <p><strong>第一步（以 $xy$-單純型區域與三維 Fubini 降維）：</strong>記 $E$ 在 $xy$ 平面上的投影為極坐標區域</p>
+    $$D_{xy} := \bigl\{(r\cos\theta,\, r\sin\theta) \mid \alpha\le\theta\le\beta,\ h_1(\theta)\le r\le h_2(\theta)\bigr\}.$$
+    <p>因為 $h_1,h_2$ 在閉區間 $[\alpha,\beta]$ 上連續，參數集 $\{(\theta,r)\mid\alpha\le\theta\le\beta,\ h_1(\theta)\le r\le h_2(\theta)\}$ 為閉有界集，故序列緊緻（<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">第 10 課</a>定理 1），其在連續映射 $(\theta,r)\mapsto(r\cos\theta,r\sin\theta)$ 下的像 $D_{xy}$ 也序列緊緻，即為 $\mathbb{R}^2$ 中的閉有界集；又 $u_1,u_2$ 在 $D_{xy}$ 上連續，故立體 $E = \{(x,y,z)\mid (x,y)\in D_{xy},\ u_1(x,y)\le z\le u_2(x,y)\}$ 為 $\mathbb{R}^3$ 中的閉有界集（緊緻集）。取足以包覆 $E$ 的閉長方體 $B = R\times[c_1,c_2]\supseteq E$，其中閉矩形 $R\supseteq D_{xy}$ 且 $c_1 \le \min_{D_{xy}} u_1 \le \max_{D_{xy}} u_2 \le c_2$。</p>
+    <p><em>先證零延拓 $\tilde{f}$ 在 $B$ 上黎曼可積。</em>令 $M=\max_E|f|$、$H=c_2-c_1$、$A_R$ 為 $R$ 的面積。由<a href="lesson_13_二重積分、極坐標變換與含參變數積分.html">第 13 課</a>定理 4（取被積函數 $\equiv 1$）知 $\mathbf 1_{D_{xy}}$ 在 $R$ 上可積。任給 $\varepsilon\gt 0$：由 $f$ 在緊緻集 $E$ 上均勻連續、$u_1,u_2$ 在緊緻集 $D_{xy}$ 上均勻連續，取 $\delta\gt 0$ 與 $\eta\gt 0$ 使 $\eta\le\dfrac{\varepsilon}{36MA_R+1}$，且 $E$ 內距離小於 $\delta\sqrt{3}$ 的兩點函數值差小於 $\dfrac{\varepsilon}{3A_RH+1}$，$D_{xy}$ 內距離小於 $\delta\sqrt2$ 的兩點使 $u_1,u_2$ 的差小於 $\eta$。再取 $R$ 的分割使網徑小於 $\delta$，且（由 $\mathbf 1_{D_{xy}}$ 可積）使「與 $D_{xy}$ 相交但不含於 $D_{xy}$ 的子矩形」總面積小於 $\dfrac{\varepsilon}{6MH+1}$；$z$ 方向取網徑小於 $\eta$ 的分割。對子長方體 $R_{ij}\times I_k$ 分類：(i) $R_{ij}\cap D_{xy}=\emptyset$，則 $\tilde f\equiv 0$，振幅 $0$；(ii) $R_{ij}$ 與 $D_{xy}$ 相交但不含於其中，總面積小於 $\dfrac{\varepsilon}{6MH+1}$，振幅 $\le 2M$，貢獻小於 $\dfrac{\varepsilon}{3}$；(iii) $R_{ij}\subseteq D_{xy}$：記 $\underline u_k,\overline u_k$ 為 $u_k$ 在 $R_{ij}$ 上的最小、最大值（$k=1,2$）。若 $I_k\subseteq[\overline u_1,\underline u_2]$，則該長方體含於 $E$，振幅小於 $\dfrac{\varepsilon}{3A_RH+1}$；若 $I_k$ 在 $\underline u_1$ 以下或 $\overline u_2$ 以上，則與 $E$ 不相交，振幅 $0$；其餘 $I_k$ 必與 $[\underline u_1,\overline u_1]$ 或 $[\underline u_2,\overline u_2]$ 相交，其總高度不超過 $2(\eta+2\eta)=6\eta$，貢獻不超過 $2M\cdot 6\eta\cdot A_R\lt\dfrac{\varepsilon}{3}$。三者相加，$U(\tilde f,P)-L(\tilde f,P)\lt\varepsilon$，由達布判準得證。</p>
+    <p>考慮 $f$ 在 $B$ 上的零延拓 $\tilde{f}$。對每一個固定 $(x,y)\in R$：</p>
+    <ul>
+      <li>若 $(x,y)\notin D_{xy}$，則對所有 $z\in[c_1,c_2]$ 皆有 $\tilde{f}(x,y,z)=0$，故 $\int_{c_1}^{c_2}\tilde{f}(x,y,z)\,dz = 0$；</li>
+      <li>若 $(x,y)\in D_{xy}$，則 $z\mapsto\tilde{f}(x,y,z)$ 在 $[u_1(x,y),u_2(x,y)]$ 上等於連續函數 $f(x,y,z)$、在其外恆為 $0$，至多在兩端點 $z=u_1(x,y),\,u_2(x,y)$ 處不連續（有限個不連續點之有界函數必黎曼可積，見<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課</a>），故內層單變數積分存在且等於
+      $$G(x,y) := \int_{u_1(x,y)}^{u_2(x,y)} f(x,y,z)\,dz = \int_{c_1}^{c_2} \tilde{f}(x,y,z)\,dz.$$</li>
+    </ul>
+    <p>記 $\widetilde{G}$ 為 $G$ 在 $R$ 上的零延拓。對 $\tilde{f}$ 套用本課<strong>定理 2 版本 B（一般黎曼可積版三維 Fubini 定理）</strong>，即得</p>
+    $$\iiint_E f(x,y,z)\,dV = \iiint_B \tilde{f}(x,y,z)\,dV = \iint_R \widetilde{G}(x,y)\,dA = \iint_{D_{xy}} G(x,y)\,dA.$$
+
+    <p><strong>第二步（嚴格驗證 $G(x,y)$ 在閉有界集 $D_{xy}$ 上連續）：</strong>因為 $f$ 在緊緻集 $E$ 上連續，由<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課</a>定理 2（高維極值定理）與其推論（高維 Cantor 均勻連續定理），存在常數 $M\gt 0$ 使得對所有 $(x,y,z)\in E$ 皆有 $|f(x,y,z)|\le M$，且 $f$ 在 $E$ 上均勻連續。記常數 $L := c_2 - c_1 + 1\gt 0$。</p>
+    <p>固定任意點 $(x_0,y_0)\in D_{xy}$ 並任給 $\varepsilon\gt 0$：</p>
+    <ul>
+      <li>由 $f$ 在 $E$ 上的均勻連續性，存在 $\delta_1\gt 0$，使得當 $(x,y,z),(x_0,y_0,z)\in E$ 且 $\sqrt{(x-x_0)^2+(y-y_0)^2}\lt\delta_1$ 時，恆有 $|f(x,y,z)-f(x_0,y_0,z)|\lt\dfrac{\varepsilon}{3L}$；</li>
+      <li>由 $u_1,u_2$ 在 $(x_0,y_0)$ 連續，存在 $\delta_2\gt 0$，使得當 $(x,y)\in D_{xy}$ 且 $\sqrt{(x-x_0)^2+(y-y_0)^2}\lt\delta_2$ 時，恆有 $|u_1(x,y)-u_1(x_0,y_0)|\lt\dfrac{\varepsilon}{3M}$ 與 $|u_2(x,y)-u_2(x_0,y_0)|\lt\dfrac{\varepsilon}{3M}$。</li>
+    </ul>
+    <p>取 $\delta := \min(\delta_1,\delta_2)\gt 0$。當 $(x,y)\in D_{xy}$ 滿足 $\sqrt{(x-x_0)^2+(y-y_0)^2}\lt\delta$ 時，令 $a_* := \max\bigl(u_1(x,y),\,u_1(x_0,y_0)\bigr)$ 與 $b_* := \min\bigl(u_2(x,y),\,u_2(x_0,y_0)\bigr)$，分兩種情形估計 $|G(x,y)-G(x_0,y_0)|$：</p>
+    <ul>
+      <li><em>若 $a_*\le b_*$（兩垂直線段有重疊 $[a_*,b_*]$）</em>：由<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課</a>定理 3（區間可加性與絕對值不等式），將 $G(x,y)-G(x_0,y_0)$ 拆為共同區間 $[a_*,b_*]$ 上的差，加上下端差段（長度 $|u_1(x,y)-u_1(x_0,y_0)|$）與上端差段（長度 $|u_2(x,y)-u_2(x_0,y_0)|$）：
+      $$\begin{aligned}
+      \bigl|G(x,y)-G(x_0,y_0)\bigr|
+      &\le \int_{a_*}^{b_*} \bigl|f(x,y,z)-f(x_0,y_0,z)\bigr|\,dz + M\bigl|u_1(x,y)-u_1(x_0,y_0)\bigr| + M\bigl|u_2(x,y)-u_2(x_0,y_0)\bigr| \\
+      &\lt (b_*-a_*)\cdot\frac{\varepsilon}{3L} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} \lt \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon.
+      \end{aligned}$$</li>
+      <li><em>若 $a_*\gt b_*$（兩垂直線段無重疊）</em>：此時必有 $u_2(x,y)\lt u_1(x_0,y_0)$ 或 $u_2(x_0,y_0)\lt u_1(x,y)$。當 $u_2(x,y)\lt u_1(x_0,y_0)$ 時，由 $u_1(x,y)\le u_2(x,y)\lt u_1(x_0,y_0)\le u_2(x_0,y_0)$ 得兩區間長度之和滿足
+      $$\bigl(u_2(x,y)-u_1(x,y)\bigr) + \bigl(u_2(x_0,y_0)-u_1(x_0,y_0)\bigr) \le \bigl(u_1(x_0,y_0)-u_1(x,y)\bigr) + \bigl(u_2(x_0,y_0)-u_2(x,y)\bigr) \lt \frac{2\varepsilon}{3M},$$
+      故 $|G(x,y)-G(x_0,y_0)|\le |G(x,y)|+|G(x_0,y_0)|\le M\cdot\dfrac{2\varepsilon}{3M}\lt\varepsilon$；若 $u_2(x_0,y_0)\lt u_1(x,y)$，將 $(x,y)$ 與 $(x_0,y_0)$ 角色對換亦得相同上界 $\lt\varepsilon$。</li>
+    </ul>
+    <p>由此證得 $G(x,y)$ 在整個 $D_{xy}$ 上處處連續。</p>
+
+    <p><strong>第三步（套用第 13 課定理 4 極坐標二重積分公式）：</strong>因為 $G(x,y)$ 在極坐標區域 $D_{xy}$ 上連續，直接套用<a href="lesson_13_二重積分、極坐標變換與含參變數積分.html">本冊第 13 課</a>定理 4（極坐標二重積分公式），即得</p>
+    $$\begin{aligned}
+    \iiint_E f(x,y,z)\,dV &= \iint_{D_{xy}} G(x,y)\,dA = \int_\alpha^\beta \int_{h_1(\theta)}^{h_2(\theta)} G(r\cos\theta,\, r\sin\theta)\,r\,dr\,d\theta \\
+    &= \int_\alpha^\beta \int_{h_1(\theta)}^{h_2(\theta)} \int_{u_1(r\cos\theta,r\sin\theta)}^{u_2(r\cos\theta,r\sin\theta)} f(r\cos\theta,\, r\sin\theta,\, z)\,r\,dz\,dr\,d\theta. \quad \blacksquare
+    \end{aligned}$$
+  </div></details>
 </div>
 
 <div class="box ex">
@@ -520,7 +642,7 @@ $$dV = r\,dz\,dr\,d\theta.$$
   </ul>
 </div>
 
-<p>我們先以幾何微元觀點推導球坐標體積微元（並將於第四節用三階 Jacobian 行列式嚴格驗算）。觀察球坐標微元盒 $[\rho,\rho+\Delta\rho]\times[\phi,\phi+\Delta\phi]\times[\theta,\theta+\Delta\theta]$（見圖 3 右側），其三條互相正交的曲線邊長分別為：</p>
+<p>我們先以幾何微元觀點推導球坐標體積微元（嚴格證明見下方定理 4 與第四節的 Jacobian 驗算）。觀察球坐標微元盒 $[\rho,\rho+\Delta\rho]\times[\phi,\phi+\Delta\phi]\times[\theta,\theta+\Delta\theta]$（見圖 3 右側），其三條互相正交的曲線邊長分別為：</p>
 <ol>
   <li><strong>徑向邊（沿 $\rho$ 方向）</strong>：長度為 $\Delta\rho$；</li>
   <li><strong>經向圓弧邊（沿 $\phi$ 方向）</strong>：位於半徑為 $\rho$ 的大圓上，張角 $\Delta\phi$，弧長為 $\rho\,\Delta\phi$；</li>
@@ -584,11 +706,36 @@ $$dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta.$$
 </figure>
 
 <div class="box thm">
-  <span class="label">📐 定理 4（球坐標三重積分公式；一般 $C^1$ 變數變換嚴格證明本課不證，將於第四節以 Jacobian 嚴格驗證）</span>
+  <span class="label">📐 定理 4（球坐標三重積分公式）</span>
   <p>設 $f(x,y,z)$ 在空間立體 $E$ 上連續，且 $E$ 在球坐標下可表為</p>
   $$E = \bigl\{(\rho,\phi,\theta) \mid \alpha\le\theta\le\beta,\ \phi_1(\theta)\le\phi\le\phi_2(\theta),\ g_1(\phi,\theta)\le\rho\le g_2(\phi,\theta)\bigr\},$$
   <p>其中 $0\le\beta-\alpha\le 2\pi$、$0\le\phi_1(\theta)\le\phi_2(\theta)\le\pi$ 且 $0\le g_1(\phi,\theta)\le g_2(\phi,\theta)$，$\phi_1,\phi_2,g_1,g_2$ 皆連續，則</p>
   $$\iiint_E f(x,y,z)\,dV = \int_\alpha^\beta \int_{\phi_1(\theta)}^{\phi_2(\theta)} \int_{g_1(\phi,\theta)}^{g_2(\phi,\theta)} f(\rho\sin\phi\cos\theta, \rho\sin\phi\sin\theta, \rho\cos\phi)\,\rho^2\sin\phi\,d\rho\,d\phi\,d\theta.$$
+  <details><summary>看完整初等嚴格證明（柱坐標＋子午面 $(z,r)$ 二維極坐標）</summary><div>
+    <p><strong>證明：</strong>若 $\beta=\alpha$，兩側積分皆為 $0$，以下設 $0\lt\beta-\alpha\le 2\pi$。又將 $f$ 寫成非負連續函數之差 $f = f^+ - f^-$（其中 $f^+=\max(f,0),\ f^-=\max(-f,0)$），由定理 1 線性性，只需對 $f\ge 0$ 證明。</p>
+
+    <p><strong>第一步（以定理 3 柱坐標公式化為對 $\theta$ 與子午半平面 $(z,r)$ 的積分）：</strong>由 $g_2$ 在緊緻區域上連續（<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課</a>定理 2），可取足夠大的常數 $R\gt 0$ 使得 $E$ 完全落於柱體區域 $C := \{(r\cos\theta,r\sin\theta,z)\mid \alpha\le\theta\le\beta,\ 0\le r\le R,\ -R\le z\le R\}$ 內。記 $\tilde{f}$ 為 $f$ 在 $C$ 上的零延拓，且 $M := \max_E f \ge 0$。</p>
+    <p>對任意 $\eta\gt 0$，利用空間點到集合之歐氏距離函數 $d(\mathbf{p},A)=\inf_{\mathbf{q}\in A}\|\mathbf{p}-\mathbf{q}\|$（由三角不等式 $|d(\mathbf{p},A)-d(\mathbf{q},A)|\le\|\mathbf{p}-\mathbf{q}\|$ 知其處處連續），在 $C$ 上定義兩個連續非負夾擠函數：</p>
+    $$\chi_\eta^-(\mathbf{p}) := \min\!\left(1,\ \frac{d(\mathbf{p},\,\mathbb{R}^3\setminus E)}{\eta}\right), \qquad \chi_\eta^+(\mathbf{p}) := \max\!\left(0,\ 1 - \frac{d(\mathbf{p},\,E)}{\eta}\right),$$
+    <p>（因 $E$ 有界，故 $\mathbb{R}^3\setminus E$ 恆非空；對任意 $\mathbf{p}\notin E^\circ$ 皆有 $d(\mathbf{p},\mathbb{R}^3\setminus E)=0$。）再令 $h_-(\mathbf{p}) := \tilde{f}(\mathbf{p})\,\chi_\eta^-(\mathbf{p})$ 與 $h_+(\mathbf{p}) := h_-(\mathbf{p}) + M\bigl(\chi_\eta^+(\mathbf{p})-\chi_\eta^-(\mathbf{p})\bigr)$。因 $\chi_\eta^-$ 在 $E^\circ$ 之外恆為 $0$，故 $h_-,h_+$ 在整個 $C$ 上處處連續，且逐點滿足 $h_-\le\tilde{f}\le h_+$ 與 $h_+-h_- = M(\chi_\eta^+-\chi_\eta^-)$（支撐落於 $\partial E$ 的 $\eta$-鄰域內）。</p>
+    <p>對連續函數 $h_\pm$ 在柱體 $C$ 上套用已證畢之本課<strong>定理 3（柱坐標三重積分公式）</strong>，令參數長方體為 $Q := [\alpha,\beta]\times[0,R]\times[-R,R]$，記柱坐標映射 $\Psi(r,\theta,z)=(r\cos\theta,r\sin\theta,z)$，得</p>
+    $$\iiint_Q (h_-\circ\Psi)\,r\,dz\,dr\,d\theta = \iiint_C h_-\,dV \le \iiint_E f\,dV \le \iiint_C h_+\,dV = \iiint_Q (h_+\circ\Psi)\,r\,dz\,dr\,d\theta.$$
+    <p>同時，兩端之差等於 $M\iiint_C (\chi_\eta^+-\chi_\eta^-)\,dV$；由於 $\chi_\eta^+-\chi_\eta^-$ 僅在 $\partial E$ 的 $\eta$-鄰域內非零，且 $\partial E$ 的三維體積為零（見下方補充說明 ①）。體積為零的緊緻集 $\partial E$ 可被有限個總體積小於任意 $\varepsilon'$ 的開長方體覆蓋，$\eta$ 夠小時其 $\eta$-鄰域含於這些開長方體之內，故當 $\eta\to 0^+$ 時該差趨於 $0$。而 $(\tilde{f}\circ\Psi)\,r$ 亦夾於 $(h_-\circ\Psi)\,r$ 與 $(h_+\circ\Psi)\,r$ 之間，令 $\eta\to 0^+$ 夾擠（連續函數 $(h_\pm\circ\Psi)\,r$ 的積分夾住 $(\tilde{f}\circ\Psi)\,r$ 的達布下積分與上積分，而兩者之差任意小），即證得 $(\tilde{f}\circ\Psi)\,r$ 在 $Q$ 上黎曼可積，從而 $\iiint_E f\,dV$ 存在，且</p>
+    $$\iiint_E f(x,y,z)\,dV = \iiint_Q \tilde{f}(r\cos\theta,\, r\sin\theta,\, z)\,r\,dz\,dr\,d\theta.$$
+    <p><em>補充說明 ①（$\partial E$ 的體積為零）：</em>令 $E^*=\{(\theta,\phi,\rho)\mid\alpha\le\theta\le\beta,\ \phi_1(\theta)\le\phi\le\phi_2(\theta),\ g_1(\phi,\theta)\le\rho\le g_2(\phi,\theta)\}$ 為參數空間中的緊緻區域，其邊界由連續函數的圖形（$\phi=\phi_k(\theta)$、$\rho=g_k(\phi,\theta)$）與平面 $\theta=\alpha,\beta$ 的有界片段組成；與<a href="lesson_13_二重積分、極坐標變換與含參變數積分.html">第 13 課</a>定理 3 第一步相同（以連續函數的均勻連續性，使邊界所穿過的小網格盒總體積任意小）知 $\partial E^*$ 體積為零。球坐標映射 $\Phi(\theta,\phi,\rho)=(\rho\sin\phi\cos\theta,\rho\sin\phi\sin\theta,\rho\cos\phi)$ 在緊緻參數盒上為 $C^1$，故具有 Lipschitz 常數 $\Lambda$（<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">第 11 課</a>定理 7 延伸證明之前置引理 2），把邊長 $h$ 的小盒送到直徑不超過 $\Lambda\sqrt3\,h$ 的集合，所以 $\Phi(\partial E^*)$ 的體積為零。另一方面，在 $E^*$ 的內點且 $\rho\gt 0,\ 0\lt\phi\lt\pi$ 處，$\Phi$ 的 Jacobian 行列式為 $\rho^2\sin\phi\ne 0$，由反函數定理（第 11 課定理 8）$\Phi$ 於該處為開映射，這些點的像是 $E$ 的內點。因此 $\partial E\subseteq\Phi(\partial E^*)\cup\{z\text{ 軸上的有界線段}\}$，兩者體積皆為零。</p>
+    <p>對每個固定 $\theta\in[\alpha,\beta]$，定義該角度對應的<strong>球坐標參數截片</strong>：</p>
+    $$D_\theta^* := \bigl\{(\rho\cos\phi,\,\rho\sin\phi) \mid \phi_1(\theta)\le\phi\le\phi_2(\theta),\ g_1(\phi,\theta)\le\rho\le g_2(\phi,\theta)\bigr\} \subseteq [-R,R]\times[0,R].$$
+    <p>在以 $(\theta,z,r)$ 為坐標的參數長方體 $Q':=[\alpha,\beta]\times[-R,R]\times[0,R]$ 上，定義被積函數 $F^*(\theta,z,r) := f(r\cos\theta,r\sin\theta,z)\,r$ 若 $(z,r)\in D_\theta^*$，否則為 $0$。當 $\theta\in(\alpha,\beta)$ 且 $r\gt 0$ 時，柱坐標映射 $\Psi$ 為一對一，故 $F^*(\theta,z,r)$ 與 $(\tilde{f}\circ\Psi)(\theta,z,r)\,r$ 在整個開區域 $\{(\theta,z,r)\in Q\mid \alpha\lt\theta\lt\beta,\ r\gt 0\}$ 上完全相同；兩者至多在 $r=0$ 平面（該處乘子 $r=0$ 使兩者同為 $0$）及兩端點側面 $\theta=\alpha,\ \theta=\beta$（三維體積為零之平面側面）上不同。因此 $F^*$ 在 $Q'$ 上亦黎曼可積，且 $\iiint_{Q'} F^*\,dz\,dr\,d\theta = \iiint_Q (\tilde{f}\circ\Psi)\,r\,dz\,dr\,d\theta = \iiint_E f\,dV$。</p>
+
+    <p><strong>第二步（在子午半平面 $(z,r)$ 上套用第 13 課定理 4 二維極坐標公式）：</strong>對每個固定 $\theta\in[\alpha,\beta]$，在 $(z,r)$ 平面中將 $z$ 軸視為極軸、$r\ge 0$ 軸視為正交軸。球坐標與柱坐標之關係</p>
+    $$z = \rho\cos\phi, \qquad r = \rho\sin\phi \qquad (\rho\ge 0,\ 0\le\phi\le\pi)$$
+    <p>恰好是 $(z,r)$ 平面上的標準二維極坐標變換（極徑為 $\rho$、極角為 $\phi$），而 $D_\theta^*$ 滿足 $0\le\phi_2(\theta)-\phi_1(\theta)\le\pi\lt 2\pi$（若 $\phi_1(\theta)=\phi_2(\theta)$，$D_\theta^*$ 為零面積的線段，兩側皆為 $0$） 且 $g_1(\cdot,\theta),g_2(\cdot,\theta)$ 連續、$0\le g_1\le g_2$。對連續函數 $(z,r)\mapsto f(r\cos\theta,r\sin\theta,z)\,r$ 直接套用<a href="lesson_13_二重積分、極坐標變換與含參變數積分.html">本冊第 13 課</a>定理 4（極坐標二重積分公式），同時確立二維切片積分 $\iint_{[-R,R]\times[0,R]} F^*(\theta,z,r)\,dz\,dr = \iint_{D_\theta^*} f(r\cos\theta,r\sin\theta,z)\,r\,dz\,dr$ 存在，且面積微元 $dz\,dr$ 變為 $\rho\,d\rho\,d\phi$，乘上原有因子 $r=\rho\sin\phi$ 即得 $r\,dz\,dr = \rho^2\sin\phi\,d\rho\,d\phi$：</p>
+    $$\iint_{D_\theta^*} f(r\cos\theta,\, r\sin\theta,\, z)\,r\,dz\,dr = \int_{\phi_1(\theta)}^{\phi_2(\theta)} \int_{g_1(\phi,\theta)}^{g_2(\phi,\theta)} f(\rho\sin\phi\cos\theta,\, \rho\sin\phi\sin\theta,\, \rho\cos\phi)\,\rho^2\sin\phi\,d\rho\,d\phi.$$
+    <p>接著對 $Q'$ 上的 $F^*$ 套用本課<strong>定理 2 版本 B（一般黎曼可積版三維 Fubini 定理）及其「先二維切片、再一維」的補充</strong>將 $\theta$ 移至最外層，即得 $\iiint_E f\,dV = \int_\alpha^\beta\left(\iint_{D_\theta^*} f\,r\,dz\,dr\right)d\theta$。</p>
+
+    <p><strong>第三步（代回外層對 $\theta$ 積分）：</strong>將第二步所得 $\iiint_E f\,dV=\int_\alpha^\beta\bigl(\iint_{D_\theta^*}f\,r\,dz\,dr\bigr)d\theta$ 中的內層以上式代入，立得</p>
+    $$\iiint_E f(x,y,z)\,dV = \int_\alpha^\beta \int_{\phi_1(\theta)}^{\phi_2(\theta)} \int_{g_1(\phi,\theta)}^{g_2(\phi,\theta)} f(\rho\sin\phi\cos\theta,\, \rho\sin\phi\sin\theta,\, \rho\cos\phi)\,\rho^2\sin\phi\,d\rho\,d\phi\,d\theta. \quad \blacksquare$$
+  </div></details>
 </div>
 
 <div class="box ex">
@@ -843,12 +990,83 @@ $$dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta.$$
 </figure>
 
 <div class="box thm">
-  <span class="label">📐 定理 5（一般重積分變數變換定理；一般 $C^1$ 微分同胚之嚴格證明本課不證）</span>
+  <span class="label">📐 定理 5（一般重積分變數變換定理）</span>
   <p><strong>1. 二維版本</strong>：設 $T(u,v)=(x(u,v),y(u,v))$ 為 $C^1$ 映射，將 $uv$ 平面上的閉有界可積區域 $S$ 映成 $xy$ 平面上的閉有界區域 $D = T(S)$，且 $T$ 在 $S$ 的內部為一對一（即由 $S$ 的內部雙射到其像集，允許在面積為零的邊界上非一對一或 Jacobian 為零），其 Jacobian $\frac{\partial(x,y)}{\partial(u,v)}$ 在 $S$ 內部不為零。若 $f(x,y)$ 在 $D$ 上連續，則</p>
   $$\iint_D f(x,y)\,dx\,dy = \iint_S f\bigl(x(u,v),\,y(u,v)\bigr)\left|\frac{\partial(x,y)}{\partial(u,v)}\right|du\,dv.$$
   <p><strong>2. 三維版本</strong>：設 $T(u,v,w)=(x,y,z)$ 為 $C^1$ 映射，將 $uvw$ 空間的閉有界可積立體 $G$ 映成 $xyz$ 空間的立體 $E = T(G)$，在 $G$ 內部為一對一且 $\frac{\partial(x,y,z)}{\partial(u,v,w)}\ne 0$（允許在體積為零的邊界上退化）。若 $f(x,y,z)$ 在 $E$ 上連續，則</p>
   $$\iiint_E f(x,y,z)\,dx\,dy\,dz = \iiint_G f\bigl(x(u,v,w),y(u,v,w),z(u,v,w)\bigr)\left|\frac{\partial(x,y,z)}{\partial(u,v,w)}\right|du\,dv\,dw.$$
-  <p><em>（註：上述一般 $C^1$ 微分同胚變數變換定理的嚴格證明需使用高維分割細化估計、Sard 引理或外微分形式與 Stokes 定理，超出大一微積分篇幅，本課不證，但我們已透過局部線性化與混合積給出完整的幾何推導。）</em></p>
+  <p><em>（註：上方已透過局部線性化與混合積給出幾何推導；以下延伸嚴格證明框以反函數定理、局部基本映射分解、連續單位分解與緊緻支撐函數逼近，完整自足證明二維與三維一般 $C^1$ 變數變換定理，全程無須測度論、Sard 引理或外微分形式。）</em></p>
+</div>
+
+<div class="box ext">
+  <span class="label">🔬 延伸嚴格證明：定理 5（二維與三維一般 $C^1$ 變數變換定理）</span>
+  <p>本證明完全零循環（不提前引用後續之定理 6），先建立二階與三階矩陣乘積行列式引理，再依「單坐標基本映射與線性變換 $\to$ 反函數定理局部基本映射分解 $\to$ 連續單位分解拼合 $\to$ 閉有界可積區域與邊界退化逼近」四步驟完成二維與三維統一嚴格證明。</p>
+  <details><summary>展開定理 5（二維與三維一般 $C^1$ 變數變換定理）完整嚴格證明</summary><div>
+    <p><strong>前置引理 A（二階與三階矩陣乘積行列式 $\det(AB)=\det(A)\det(B)$）：</strong>對任意二階或三階實方陣 $A,B$，恆有 $\det(AB)=\det(A)\det(B)$。</p>
+    <p><em>引理 A 證明：</em>二階情形已於<a href="../senior_grade2/lesson_13_矩陣.html">高中二年級第 13 課〈矩陣〉</a>直接展開證畢。三階情形記 $A=[\mathbf{a}_1\ \mathbf{a}_2\ \mathbf{a}_3]$（$\mathbf{a}_1,\mathbf{a}_2,\mathbf{a}_3\in\mathbb{R}^3$ 為 $A$ 之三行向量）與 $B=(b_{ij})_{3\times 3}$，則矩陣乘積 $AB$ 的第 $j$ 行向量為 $\sum_{i=1}^3 b_{ij}\mathbf{a}_i$。由<a href="lesson_9_空間解析幾何、二次曲面與向量值函數.html">本冊第 9 課</a>定理 2（純量三重積之行列式表示）與轉置行列式不變性，三階行列式滿足 $\det[\mathbf{u}\ \mathbf{v}\ \mathbf{w}]=(\mathbf{u}\times\mathbf{v})\cdot\mathbf{w}$，此式對三個行向量各自為線性（多重線性性）且交換任兩行變號（反對稱性，特例為兩行相同時行列式為 $0$）。逐行展開得</p>
+    $$\det(AB) = \det\!\left[\sum_{i=1}^3 b_{i1}\mathbf{a}_i,\ \sum_{j=1}^3 b_{j2}\mathbf{a}_j,\ \sum_{k=1}^3 b_{k3}\mathbf{a}_k\right] = \sum_{i=1}^3\sum_{j=1}^3\sum_{k=1}^3 b_{i1}b_{j2}b_{k3}\,\det[\mathbf{a}_i\ \mathbf{a}_j\ \mathbf{a}_k].$$
+    <p>當指標 $i,j,k$ 有任何兩個相等時，$\det[\mathbf{a}_i\ \mathbf{a}_j\ \mathbf{a}_k]=0$，故僅餘 $(i,j,k)$ 為 $\{1,2,3\}$ 之 $3!=6$ 個排列 $\sigma$；對每個排列 $\sigma$ 皆有 $\det[\mathbf{a}_{\sigma(1)}\ \mathbf{a}_{\sigma(2)}\ \mathbf{a}_{\sigma(3)}]=\operatorname{sgn}(\sigma)\det(A)$（偶置換 $+1$、奇置換 $-1$）。提出公因數 $\det(A)$ 即得</p>
+    $$\det(AB) = \left(\sum_{\sigma} \operatorname{sgn}(\sigma)\,b_{\sigma(1),1}b_{\sigma(2),2}b_{\sigma(3),3}\right)\det(A) = \det(B)\det(A) = \det(A)\det(B).$$
+    <p>（括號內的排列和確實等於 $\det(B)$：在上面的公式取 $A=I_3$，因 $\det I_3=1$，立得 $\det B=\sum_\sigma\operatorname{sgn}(\sigma)b_{\sigma(1),1}b_{\sigma(2),2}b_{\sigma(3),3}$，不必另外引用 Leibniz 展開式。）</p>
+    <p>引理 A 證畢。</p>
+
+    <p><strong>步驟 1（緊緻支撐連續函數 $g\in C_c(V)$ 之基本映射與線性變換情形）：</strong>設 $n=2$ 或 $3$，$T:U\to V$ 為 $\mathbb{R}^n$ 中開集間之 $C^1$ 微分同胚（即 $T$ 與 $T^{-1}$ 皆為 $C^1$ 雙射）。記 $C_c(V)$ 為在 $V$ 上連續且支撐集 $\operatorname{supp}(g):=\overline{\{\mathbf{x}\in V\mid g(\mathbf{x})\ne 0\}}$ 為 $V$ 內緊緻子集之函數集合。將 $g\in C_c(V)$ 在 $V$ 外延拓為 $0$ 後其在全空間 $\mathbb{R}^n$ 上處處連續，取任一包含 $\operatorname{supp}(g)$ 的閉矩形／閉長方體積分，其值與外包長方體之選取無關，簡記為 $\int g(\mathbf{x})\,d\mathbf{x}$。</p>
+    <ul>
+      <li><strong>(1a) 單坐標基本映射（Primitive Map）</strong>：即僅改變其中一個坐標而保持其餘坐標不變之 $C^1$ 微分同胚。先以二維 $H(u,v)=\bigl(\phi(u,v),\,v\bigr)$（$\phi_u\ne 0$ 處處成立，故 $\det DH=\phi_u$）說明：對任意 $g\in C_c(H(U))$，因 $K:=\operatorname{supp}(g\circ H)\subset U$ 緊緻，取閉矩形 $[a,b]\times[c,d]\supset K$ 與 $[A,B]\times[c,d]\supset\operatorname{supp}(g)$。固定 $v\in[c,d]$，橫切集合 $\{u\in\mathbb{R}\mid (u,v)\in U\}$ 為 $\mathbb{R}$ 中的開集，其包含緊緻切片 $\{u\mid (u,v)\in K\}$ 的部分可由有限個互不相交的閉區間 $[a_m,b_m]$ 覆蓋，且每段上 $\phi_u(\cdot,v)$ 皆連續非零而保持定號。於每段 $[a_m,b_m]$ 套用<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課</a>定理 7（單變數定積分變數代換法則），令 $x=\phi(u,v)$：
+        <ul>
+          <li>若 $\phi_u\gt 0$，則 $\phi(a_m,v)\lt\phi(b_m,v)$ 且 $\phi_u=|\phi_u|$，得 $\displaystyle\int_{\phi(a_m,v)}^{\phi(b_m,v)} g(x,v)\,dx = \int_{a_m}^{b_m} (g\circ H)(u,v)\,|\phi_u(u,v)|\,du$；</li>
+          <li>若 $\phi_u\lt 0$，則 $\phi(a_m,v)\gt\phi(b_m,v)$ 且 $\phi_u=-|\phi_u|$，翻轉上下限所生之負號恰與 $-\phi_u=|\phi_u|$ 抵銷：
+          $$\int_{\phi(b_m,v)}^{\phi(a_m,v)} g(x,v)\,dx = -\int_{\phi(a_m,v)}^{\phi(b_m,v)} g(x,v)\,dx = -\int_{a_m}^{b_m} g(\phi(u,v),v)\,\phi_u(u,v)\,du = \int_{a_m}^{b_m} (g\circ H)(u,v)\,|\phi_u(u,v)|\,du.$$</li>
+        </ul>
+        因 $H$ 為雙射，各像閉區間互不相交且覆蓋 $\{x\mid (x,v)\in\operatorname{supp}(g)\}$，其外 $g(x,v)=0$，將各段加總即得 $\int_A^B g(x,v)\,dx$；再對 $v\in[c,d]$ 積分，依 Fubini 定理（連續版，第 13 課定理 2）得 $\int g\,d\mathbf{x} = \int (g\circ H)|\det DH|\,d\mathbf{u}$。若為二維改變第二坐標 $(u,\phi(u,v))$，或三維僅改變單一坐標之基本映射 $(\phi(u,v,w),v,w)$、$(u,\phi(u,v,w),w)$、$(u,v,\phi(u,v,w))$，依本課定理 2（連續版三維 Fubini）固定其餘兩坐標並對被改變之單一坐標執行上述相同單變數代換，即得同一公式。</li>
+      <li><strong>(1b) 坐標互換與可逆線性變換 $L(\mathbf{u})=A\mathbf{u}+\mathbf{b}$</strong>：平移 $\mathbf{u}\mapsto\mathbf{u}+\mathbf{b}$ 為逐坐標單一平移之合成（各步屬 (1a) 且 $|\det|=1$），故只需驗證可逆線性映射 $\mathbf{u}\mapsto A\mathbf{u}$。由高斯消去法，任意 $2\times 2$ 或 $3\times 3$ 可逆方陣 $A$ 皆可分解為有限個初等矩陣的乘積 $A=E_1 E_2\cdots E_m$，每一個 $E_j$ 屬於以下三類之一：
+        (i) <em>兩列對調</em>（交換兩個坐標）：由 Fubini 定理交換積分次序知積分值不變，且 $|\det E_j|=|-1|=1$；
+        (ii) <em>單列乘以非零常數 $c\ne 0$</em>：屬 (1a) 之單坐標伸縮基本映射，且 $|\det E_j|=|c|$；
+        (iii) <em>一列加上另一列之 $c$ 倍</em>：屬 (1a) 之單坐標推移基本映射，且 $|\det E_j|=1$。
+        對合成 $E_1\circ E_2\circ\cdots\circ E_m$ 逐層套用上述公式（每步合成後仍具緊緻支撐），再由前置引理 A 知 $|\det A|=|\det E_1|\cdots|\det E_m|$，即證得所有可逆線性與仿射變換皆滿足 $\int g(\mathbf{x})\,d\mathbf{x} = \int (g\circ L)(\mathbf{u})\,|\det A|\,d\mathbf{u}$。</li>
+    </ul>
+
+    <p><strong>步驟 2（局部基本映射分解，套用第 11 課定理 8 反函數定理）：</strong>任取一點 $\mathbf{u}_0\in U$，令可逆方陣 $A := DT(\mathbf{u}_0)$，並作正規化 $\widetilde{T} := A^{-1}\circ T$。由<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課</a>定理 3（高維連鎖律）知 $D\widetilde{T}(\mathbf{u}_0) = A^{-1}DT(\mathbf{u}_0) = I$。</p>
+    <ul>
+      <li><strong>二維分解</strong>：寫 $\widetilde{T}(u,v)=\bigl(g_1(u,v),\,g_2(u,v)\bigr)$，則 $\dfrac{\partial g_1}{\partial u}(\mathbf{u}_0)=1$。構造單坐標基本映射 $H_1(u,v) := \bigl(g_1(u,v),\,v\bigr)$，其 Jacobian 行列式於 $\mathbf{u}_0$ 處滿足 $\det DH_1(\mathbf{u}_0) = \dfrac{\partial g_1}{\partial u}(\mathbf{u}_0) = 1\ne 0$。由<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課</a>定理 8（反函數定理），存在以 $\mathbf{u}_0$ 為中心的開球 $W_{\mathbf{u}_0}\subseteq U$，使 $H_1|_{W_{\mathbf{u}_0}}:W_{\mathbf{u}_0}\to H_1(W_{\mathbf{u}_0})$ 為 $C^1$ 微分同胚。令 $H_2 := \widetilde{T}\circ H_1^{-1}$：因 $H_1^{-1}(w,v)=(\alpha(w,v),v)$ 滿足 $g_1(\alpha(w,v),v)=w$，直接計算得
+      $$H_2(w,v) = \widetilde{T}\bigl(\alpha(w,v),\,v\bigr) = \bigl(w,\ g_2(\alpha(w,v),v)\bigr) = \bigl(w,\ \psi(w,v)\bigr),$$
+      保持第一坐標不變，故 $H_2$ 亦為單坐標基本映射；由高維連鎖律與前置引理 A 知 $\det DH_2 = \det D\widetilde{T}\cdot(\det DH_1)^{-1}\ne 0$。於是在開球 $W_{\mathbf{u}_0}$ 上完成分解 $T = A\circ H_2\circ H_1$。</li>
+      <li><strong>三維分解</strong>：寫 $\widetilde{T}(u,v,w)=(g_1,g_2,g_3)$，滿足 $D\widetilde{T}(\mathbf{u}_0)=I_3$。依序構造三個單坐標基本映射：
+        (i) 定義 $H_1(u,v,w)=(g_1(u,v,w),\,v,\,w)$，因 $\det DH_1(\mathbf{u}_0)=\dfrac{\partial g_1}{\partial u}(\mathbf{u}_0)=1\ne 0$，由第 11 課定理 8 在 $\mathbf{u}_0$ 某開鄰域 $W_1\subseteq U$ 上為 $C^1$ 微分同胚；
+        (ii) 記 $\widetilde{T}_1 := \widetilde{T}\circ H_1^{-1}$，其第一分量恆為 $u'$，寫為 $\widetilde{T}_1(u',v,w)=(u',\,\tilde{g}_2(u',v,w),\,\tilde{g}_3(u',v,w))$，且在 $\mathbf{p}_1=H_1(\mathbf{u}_0)$ 處有 $D\widetilde{T}_1(\mathbf{p}_1)=I_3$。定義 $H_2(u',v,w)=(u',\,\tilde{g}_2(u',v,w),\,w)$，其 $\det DH_2(\mathbf{p}_1)=\dfrac{\partial\tilde{g}_2}{\partial v}(\mathbf{p}_1)=1\ne 0$，再次由第 11 課定理 8 在 $\mathbf{p}_1$ 某開鄰域上為 $C^1$ 微分同胚；
+        (iii) 令 $H_3 := \widetilde{T}_1\circ H_2^{-1}$，其前兩個分量恆為 $(u',v')$，即形如 $H_3(u',v',w)=(u',\,v',\,\psi(u',v',w))$ 且 $\det DH_3\ne 0$。
+        取足夠小的開球 $W_{\mathbf{u}_0}\subseteq W_1$ 使上述合成皆有定義，即得分解 $T = A\circ H_3\circ H_2\circ H_1$。</li>
+    </ul>
+    <p>若 $g\in C_c(V)$ 的支撐集完全落於單一開集 $T(W_{\mathbf{u}_0})$ 內，則對分解 $T = A\circ H_n\circ\cdots\circ H_1$ 依序反覆套用步驟 1(b) 與 1(a)，並利用第 11 課定理 3（高維連鎖律）與前置引理 A（$\det DT = \det A\cdot\det DH_n\cdots\det DH_1$），立即證得</p>
+    $$\int g(\mathbf{x})\,d\mathbf{x} = \int (g\circ T)(\mathbf{u})\,|\det DT(\mathbf{u})|\,d\mathbf{u}.$$
+
+    <p><strong>步驟 3（以連續單位分解拼合至整個 $g\in C_c(V)$）：</strong>對任意 $g\in C_c(V)$，因 $T^{-1}$ 連續，$K := \operatorname{supp}(g\circ T) = T^{-1}(\operatorname{supp}(g))$ 為 $U$ 中的緊緻子集。對每點 $\mathbf{u}\in K$，由步驟 2 存在開球 $B_{2r_{\mathbf{u}}}(\mathbf{u})\subseteq U$ 使局部基本映射分解成立；以半徑減半的開球族 $\{B_{r_{\mathbf{u}}}(\mathbf{u})\}_{\mathbf{u}\in K}$ 覆蓋 $K$。由<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課</a>定理 1（Heine–Borel 緊緻性等價定理），可抽取有限個開球 $B_{r_k}(\mathbf{u}_k)$（$k=1,\dots,N$）覆蓋 $K$，並記 $W_k := B_{2r_k}(\mathbf{u}_k)\subseteq U$。</p>
+    <p>對每個 $k=1,\dots,N$，定義連續非負函數 $\varphi_k(\mathbf{u}) := \max\bigl(0,\, r_k - \|\mathbf{u}-\mathbf{u}_k\|\bigr)$，其在 $B_{r_k}(\mathbf{u}_k)$ 內嚴格為正、在其外恆為 $0$，且支撐集 $\overline{B_{r_k}(\mathbf{u}_k)}\subset W_k$。令開集 $W := \bigcup_{k=1}^N B_{r_k}(\mathbf{u}_k)\supseteq K$，則在 $W$ 上分母 $\sum_{j=1}^N \varphi_j(\mathbf{u})\gt 0$ 處處成立，故可於 $W$ 上定義<strong>連續單位分解</strong>：</p>
+    $$\psi_k(\mathbf{u}) := \frac{\varphi_k(\mathbf{u})}{\sum_{j=1}^N \varphi_j(\mathbf{u})} \qquad (k=1,\dots,N), \qquad \sum_{k=1}^N \psi_k(\mathbf{u}) \equiv 1.$$
+    <p>將 $g$ 拆解為 $g(\mathbf{x}) = \sum_{k=1}^N g_k(\mathbf{x})$，其中在 $T(W)$ 上定義 $g_k(\mathbf{x}) := g(\mathbf{x})\,\psi_k\bigl(T^{-1}(\mathbf{x})\bigr)$、在 $V\setminus T(W)$ 上取 $0$。因 $\operatorname{supp}(g)\subset T(W)$ 且 $\operatorname{supp}(\varphi_k)\subset W_k$，每個 $g_k$ 皆屬於 $C_c(T(W_k))$。對每個 $g_k$ 套用步驟 2，再由積分線性性對 $k=1,\dots,N$ 加總：</p>
+    $$\int g(\mathbf{x})\,d\mathbf{x} = \sum_{k=1}^N \int g_k(\mathbf{x})\,d\mathbf{x} = \sum_{k=1}^N \int (g_k\circ T)(\mathbf{u})\,|\det DT(\mathbf{u})|\,d\mathbf{u} = \int (g\circ T)(\mathbf{u})\,|\det DT(\mathbf{u})|\,d\mathbf{u}.$$
+
+    <p><strong>步驟 4（由 $C_c$ 推廣至閉有界可積區域 $S$ 與邊界退化情形）：</strong></p>
+    <ul>
+      <li><strong>(4a) $T$ 在含 $S$ 之開鄰域 $U$ 上為 $C^1$ 微分同胚</strong>：先將連續函數 $f$ 寫為 $f = f^+ - f^-$（$f^+=\max(f,0)\ge 0,\ f^-=\max(-f,0)\ge 0$），依線性性只需對 $f\ge 0$ 證明。固定夠小的 $\eta_0\gt 0$ 使緊緻鄰域 $K_0 := \{\mathbf{u}\in\mathbb{R}^n \mid d(\mathbf{u},S)\le\eta_0\}\subset U$，並由第 10 課定理 2 記 $M := \max_{T(S)} f$ 與 $J_M := \max_{K_0}|\det DT|$。
+      因 $S$ 為閉有界可積區域，其邊界 $\partial S$ 具有零容度（零面積／零體積），故對任意 $\varepsilon\gt 0$，存在有限個閉網格小方盒之聯集 $N_\varepsilon\subset K_0$（各盒略微外擴後仍含於 $K_0$），其內部（開核）已覆蓋 $\partial S$，且總容度 $\operatorname{vol}(N_\varepsilon)\lt\varepsilon$，且存在 $\eta\in(0,\eta_0]$ 使 $\partial S$ 的 $\eta$-鄰域完全落於 $N_\varepsilon$ 內。利用連續距離函數定義
+      $$\chi_-(\mathbf{u}) := \min\!\left(1,\ \frac{d(\mathbf{u},\,\mathbb{R}^n\setminus S)}{\eta}\right), \qquad \chi_+(\mathbf{u}) := \max\!\left(0,\ 1 - \frac{d(\mathbf{u},\,S)}{\eta}\right),$$
+      則 $\chi_-,\chi_+\in C_c(U)$、$0\le\chi_-\le\mathbf{1}_S\le\chi_+\le 1$，且 $\chi_+-\chi_-$ 僅在 $\partial S$ 的 $\eta$-鄰域（包含於 $N_\varepsilon$）上非零，故 $\int_U(\chi_+-\chi_-)\,d\mathbf{u}\le\operatorname{vol}(N_\varepsilon)\lt\varepsilon$。
+      此外，在覆蓋 $K_0$ 的有限個凸開球（取其閉包仍含於 $U$ 者，使 $\|DT\|$ 在閉包上有界）上，因 $T\in C^1(U)$，由<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課</a>定理 7 延伸嚴格證明之前置引理 2（向量值 $C^1$ 函數之中值不等式），存在常數 $L\gt 0$ 使 $T$ 在每個足夠小的閉方盒（邊長 $h$、體積 $h^n$）上皆滿足 $\|T(\mathbf{u})-T(\mathbf{v})\|\le L\|\mathbf{u}-\mathbf{v}\|$；該方盒的像直徑不超過 $L\sqrt{n}\,h$，可被邊長 $2L\sqrt{n}\,h$ 的方盒包覆，體積不超過 $(2L\sqrt{n})^n h^n = C_n L^n h^n$。由此知外容度 $\operatorname{vol}^*(T(N_\varepsilon))\le C_n L^n\varepsilon$，這同時證明了 $T(\partial S)$ 具零容度；邊界零容度的緊緻集 $T(S)$ 上的連續函數可積（證明與<a href="lesson_13_二重積分、極坐標變換與含參變數積分.html">第 13 課</a>定理 3 第一步相同，以達布和夾擠），故 $T(S)$ 為可積區域。
+      記 $\tilde{f}$ 為 $f$ 在 $T(S)$ 外之零延拓，構造 $g_-(\mathbf{x}) := \tilde{f}(\mathbf{x})\,\chi_-(T^{-1}(\mathbf{x}))$ 與 $g_+(\mathbf{x}) := g_-(\mathbf{x}) + M\bigl(\chi_+(T^{-1}(\mathbf{x}))-\chi_-(T^{-1}(\mathbf{x}))\bigr)$。因 $\chi_-$ 在 $S^\circ$ 外為 $0$，故 $g_-,g_+\in C_c(V)$ 且處處滿足 $g_-\le\tilde{f}\le g_+$。對 $g_\pm$ 套用步驟 3 得
+      $$\int_S (f\circ T)\chi_-|\det DT|\,d\mathbf{u} = \int_V g_-\,d\mathbf{x} \le \int_{T(S)} f\,d\mathbf{x} \le \int_V g_+\,d\mathbf{x} = \int_S (f\circ T)\chi_-|\det DT|\,d\mathbf{u} + M\int_U (\chi_+-\chi_-)|\det DT|\,d\mathbf{u}.$$
+      由於 $\int_S (f\circ T)|\det DT|\,d\mathbf{u}$ 亦夾於同一區間內，而該區間長度不超過 $M J_M\int_U(\chi_+-\chi_-)\,d\mathbf{u}\lt M J_M\varepsilon$，令 $\varepsilon\to 0^+$ 夾擠即證得 $\int_{T(S)} f\,d\mathbf{x} = \int_S (f\circ T)|\det DT|\,d\mathbf{u}$。</li>
+      <li><strong>(4b) 允許 $T$ 在零容度邊界 $\partial S$ 上非一對一或 $\det DT=0$</strong>（如極坐標 $r=0$ 或球坐標 $\phi=0,\pi$）：
+      依微積分標準約定，$T$ 在閉有界集 $S$ 上為 $C^1$ 指 $T$ 在包含 $S$ 的某開鄰域 $\Omega\supset S$ 上為 $C^1$，故可以有限個閉包含於 $\Omega$ 內的凸開球覆蓋緊緻集 $S$，透過第 11 課定理 7 前置引理 2 獲得均勻 Lipschitz 常數 $L\gt 0$。對每個正整數 $k$，將空間劃分為邊長 $2^{-k}$ 的網格，令 $S_k$ 為所有完全落於 $S^\circ$ 內的閉網格方塊之聯集，令 $B_k$ 為所有與 $\partial S$ 相交的閉網格方塊之聯集，則 $S_1\subseteq S_2\subseteq\cdots\subset S^\circ$ 且 $S\setminus S_k\subseteq B_k$。因 $\partial S$ 具有零容度，故 $\lim_{k\to\infty}\operatorname{vol}(B_k)=0$（從而 $\operatorname{vol}(S\setminus S_k)\le\operatorname{vol}(B_k)\to 0$）。當 $k$ 足夠大時，每個 $Q\subset B_k$ 皆落於覆蓋 $S$ 的某凸開球內，由 Lipschitz 估計得外容度 $\operatorname{vol}^*(T(Q))\le C_n L^n\operatorname{vol}(Q)$，加總得
+      $$\operatorname{vol}^*\bigl(T(S)\setminus T(S_k)\bigr) \le \operatorname{vol}^*\bigl(T(B_k)\bigr) \le C_n L^n\operatorname{vol}(B_k) \xrightarrow{k\to\infty} 0.$$
+      同時，因 $T$ 在 $S^\circ$ 上處處 $\det DT\ne 0$，由第 11 課定理 8（反函數定理）知 $T(S^\circ)$ 為開集且含於 $T(S)$，故 $T(S^\circ)\subseteq (T(S))^\circ$；又 $T(S)$ 緊緻故閉，因此 $\partial(T(S))=T(S)\setminus(T(S))^\circ\subseteq T(S)\setminus T(S^\circ)\subseteq T(\partial S)\subseteq T(B_k)$。令 $k\to\infty$ 即證 $\partial(T(S))$ 具零容度，從而 $T(S)$ 與 $T(S)\setminus T(S_k)$ 皆為可積區域。對每個固定的 $k$，由反函數定理知 $T$ 在 $S^\circ$ 上局部為 $C^1$ 微分同胚（特別是開映射），配合 $T$ 在 $S^\circ$ 上全域一對一，故 $T$ 在包含 $S_k$ 的某開鄰域 $U_k\subset S^\circ$ 上為 $C^1$ 微分同胚，由情形 (4a) 成立
+      $$\int_{T(S_k)} f(\mathbf{x})\,d\mathbf{x} = \int_{S_k} (f\circ T)(\mathbf{u})\,|\det DT(\mathbf{u})|\,d\mathbf{u}.$$
+      記 $M=\max_{T(S)}|f|$ 與 $J_M=\max_S |\det DT|$，於是
+      $$\left|\int_{T(S)} f\,d\mathbf{x} - \int_{T(S_k)} f\,d\mathbf{x}\right| \le M\,\operatorname{vol}\bigl(T(S)\setminus T(S_k)\bigr) \le M C_n L^n\operatorname{vol}(B_k) \to 0,$$
+      $$\left|\int_S (f\circ T)|\det DT|\,d\mathbf{u} - \int_{S_k} (f\circ T)|\det DT|\,d\mathbf{u}\right| \le M J_M\,\operatorname{vol}(S\setminus S_k) \to 0.$$
+      令 $k\to\infty$ 取極限，兩側必相等，二維與三維一般變數變換定理至此完全證畢！$\blacksquare$</li>
+    </ul>
+  </div></details>
 </div>
 
 <p>實作題目時，題目給的邊界往往直接呈現 $u=u(x,y)$、$v=v(x,y)$ 的形式（例如 $u=xy$、$v=y/x$）。如果硬要反解出 $x(u,v)$、$y(u,v)$ 再偏微分，不僅繁瑣還容易引入根號！此時，<strong>反 Jacobian 性質</strong>能讓你直接對 $(x,y)$ 偏微後取倒數，秒殺 Jacobian：</p>
@@ -861,7 +1079,7 @@ $$dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta.$$
   <details><summary>看完整證明</summary><div>
     <p><strong>證明</strong>：由反函數關係 $T^{-1}\bigl(T(u,v)\bigr) = (u,v)$，兩邊套用<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課</a>定理 3（高維連鎖律的 Jacobian 矩陣乘法形式），恆等映射的 Jacobian 矩陣為單位矩陣 $I_2$，因此</p>
     $$D(T^{-1})\bigl(T(u,v)\bigr) \cdot DT(u,v) = I_2.$$
-    <p>兩邊同時取行列式，並利用<a href="../senior_grade2/lesson_13_矩陣.html">高中二年級第 13 課〈矩陣〉</a>的乘積行列式性質 $\det(AB)=\det(A)\det(B)$（該課證明二階情形，三階同樣成立，本課不證），並注意單位矩陣的行列式為 $1$：</p>
+    <p>兩邊同時取行列式，並利用本課定理 5 延伸嚴格證明中已證畢之<strong>前置引理 A</strong>（二階與三階矩陣乘積行列式性質 $\det(AB)=\det(A)\det(B)$），並注意單位矩陣的行列式為 $1$：</p>
     $$\frac{\partial(u,v)}{\partial(x,y)} \cdot \frac{\partial(x,y)}{\partial(u,v)} = 1.$$
     <p>因 $\frac{\partial(u,v)}{\partial(x,y)}\ne 0$，兩邊同除以該值即得 $\dfrac{\partial(x,y)}{\partial(u,v)} = \left(\dfrac{\partial(u,v)}{\partial(x,y)}\right)^{-1}$。三維情形將 $I_2$ 換為 $I_3$，完全相同地取三階行列式乘積即證。$\blacksquare$</p>
   </div></details>
@@ -1242,10 +1460,10 @@ $$dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta.$$
 
 <table>
   <tr><th>核心主題</th><th>核心定理／公式</th><th>關鍵條件與提醒</th></tr>
-  <tr><td>一、三重積分與 Fubini</td><td>$\iiint_E f\,dV = \iint_{D_{xy}}\left(\int_{u_1}^{u_2} f\,dz\right)dA$（及 $yz, xz$ 投影共 6 種次序）</td><td>連續長方體版已給證明；一般黎曼可積版不證；選不拆區、無根號之坐標面投影</td></tr>
+  <tr><td>一、三重積分與 Fubini</td><td>$\iiint_E f\,dV = \iint_{D_{xy}}\left(\int_{u_1}^{u_2} f\,dz\right)dA$（及 $yz, xz$ 投影共 6 種次序）</td><td>基本性質、連續版與一般黎曼可積版 Fubini 均已完成嚴格證明；選不拆區、無根號之坐標面投影</td></tr>
   <tr><td>二、柱坐標三重積分</td><td>$x=r\cos\theta,\ y=r\sin\theta,\ z=z$；$dV = r\,dz\,dr\,d\theta$</td><td>適用於旋轉對稱／圓柱／拋物面；偏心圓柱切勿盲寫 $\theta\in[0,2\pi]$</td></tr>
   <tr><td>三、球坐標三重積分</td><td>$x=\rho\sin\phi\cos\theta,\ y=\rho\sin\phi\sin\theta,\ z=\rho\cos\phi$；$dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta$</td><td>明定極角 $\phi\in[0,\pi]$、方位角 $\theta\in[0,2\pi]$；成功推導球冠與 Newton 球殼定理</td></tr>
-  <tr><td>四、一般變數變換（Jacobian）</td><td>$dA=\left|\frac{\partial(x,y)}{\partial(u,v)}\right|du\,dv$；$dV=\left|\frac{\partial(x,y,z)}{\partial(u,v,w)}\right|du\,dv\,dw$；反 Jacobian $\frac{\partial(x,y)}{\partial(u,v)} = \left(\frac{\partial(u,v)}{\partial(x,y)}\right)^{-1}$</td><td>局部線性化＋外積／混合積推導；一般 $C^1$ 微分同胚嚴格證明本課不證；必加絕對值！</td></tr>
+  <tr><td>四、一般變數變換（Jacobian）</td><td>$dA=\left|\frac{\partial(x,y)}{\partial(u,v)}\right|du\,dv$；$dV=\left|\frac{\partial(x,y,z)}{\partial(u,v,w)}\right|du\,dv\,dw$；反 Jacobian $\frac{\partial(x,y)}{\partial(u,v)} = \left(\frac{\partial(u,v)}{\partial(x,y)}\right)^{-1}$</td><td>局部線性化＋外積／混合積推導，並已完成一般 $C^1$ 微分同胚（二維與三維）及反 Jacobian 完整嚴格證明；必加絕對值！</td></tr>
   <tr><td>五、三維幾何與物理應用</td><td>$M=\iiint\delta\,dV$；$\bar{x}=M_{yz}/M$；$I_z=\iiint(x^2+y^2)\delta\,dV$；$f_{\text{avg}}=\frac{1}{V}\iiint f\,dV$</td><td>先以奇偶對稱性消零；實心圓柱 $I_z=\frac{1}{2}MR^2$、實心球 $I_z=\frac{2}{5}MR^2$</td></tr>
 </table>
 
