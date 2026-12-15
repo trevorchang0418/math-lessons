@@ -921,7 +921,7 @@ $$\frac{\partial(F,G)}{\partial(u,v)} = \det\begin{pmatrix} F_u & F_v \\ G_u & G
   $$\mathbf{F}(\mathbf{x},\mathbf{y}) = \mathbf{0} \iff \mathbf{y} = \boldsymbol{\phi}(\mathbf{x}).$$
   <p>此外，隱函數 $\boldsymbol{\phi}$ 的 Jacobian 矩陣由下式給出：</p>
   $$D\boldsymbol{\phi}(\mathbf{x}) = -\bigl(D_{\mathbf{y}}\mathbf{F}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}))\bigr)^{-1} D_{\mathbf{x}}\mathbf{F}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x})).$$
-  <p><strong>（註：存在性與 $C^1$ 唯一性證明留給高等微積分，本課不證；下方提供微分公式的完整推導。）</strong></p>
+  <p><strong>（註：下方先提供微分公式的快捷推導；存在性、唯一性與 $C^1$ 性質的完整自足嚴格證明請展開定理 7 下方的延伸嚴格證明框。）</strong></p>
   <details><summary>展開微分公式完整推導</summary><div>
     <p><strong>推導（矩陣一般式）：</strong>在鄰域 $U$ 上構造複合函數 $\mathbf{H}(\mathbf{x}) = \mathbf{F}(\mathbf{x}, \boldsymbol{\phi}(\mathbf{x})) \equiv \mathbf{0}$。對等式兩邊套用定理 3（高維連鎖律），注意映射 $\mathbf{x}\mapsto(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}))$ 的 Jacobian 矩陣為分塊矩陣 $\begin{pmatrix} I_n \\ D\boldsymbol{\phi}(\mathbf{x}) \end{pmatrix}$，而 $D\mathbf{F} = \begin{pmatrix} D_{\mathbf{x}}\mathbf{F} & D_{\mathbf{y}}\mathbf{F} \end{pmatrix}$，故</p>
     $$\mathbf{0} = D\mathbf{H}(\mathbf{x}) = \begin{pmatrix} D_{\mathbf{x}}\mathbf{F} & D_{\mathbf{y}}\mathbf{F} \end{pmatrix}\begin{pmatrix} I_n \\ D\boldsymbol{\phi}(\mathbf{x}) \end{pmatrix} = D_{\mathbf{x}}\mathbf{F} + D_{\mathbf{y}}\mathbf{F}\,D\boldsymbol{\phi}(\mathbf{x}).$$
@@ -932,6 +932,83 @@ $$\frac{\partial(F,G)}{\partial(u,v)} = \det\begin{pmatrix} F_u & F_v \\ G_u & G
     <p>由<a href="../senior_grade2/lesson_12_行列式與克拉瑪公式.html">高二第 12 課〈行列式與克拉瑪公式〉</a>直接解出：</p>
     $$\frac{\partial u}{\partial x} = -\frac{\begin{vmatrix} F_x & F_v \\ G_x & G_v \end{vmatrix}}{\begin{vmatrix} F_u & F_v \\ G_u & G_v \end{vmatrix}} = -\frac{\dfrac{\partial(F,G)}{\partial(x,v)}}{\dfrac{\partial(F,G)}{\partial(u,v)}}, \qquad \frac{\partial v}{\partial x} = -\frac{\begin{vmatrix} F_u & F_x \\ G_u & G_x \end{vmatrix}}{\begin{vmatrix} F_u & F_v \\ G_u & G_v \end{vmatrix}} = -\frac{\dfrac{\partial(F,G)}{\partial(u,x)}}{\dfrac{\partial(F,G)}{\partial(u,v)}}.$$
     <p>對 $y$ 偏微時，將上述分子中的 $x$ 全部換成 $y$ 即可。推導完畢。$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🔬 延伸嚴格證明：定理 7（隱函數定理）存在性、唯一性與 $C^1$ 性質完整自足證明</span>
+  <p>本證明完全零循環、不依賴後續之反函數定理（定理 8），僅使用<a href="lesson_1_實數完備性與極限嚴格理論.html">第 1 課定理 5（柯西收斂準則）</a>、<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">第 4 課微積分基本定理</a>、<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">第 10 課</a>拓撲與連續可微性質及本課定義 1、定理 1 與定理 3 的 Frobenius 範數不等式，自足建立隱函數的存在性、局部唯一性與 $C^1$ 光滑性。</p>
+  <details><summary>展開定理 7 完整嚴格證明（含三條前置引理與三步驟主證明）</summary><div>
+    <p><strong>前置引理 0（$C^1\Rightarrow$ 可微，$N$ 維版本；可微 $\Rightarrow$ 連續）：</strong>設 $\Omega\subseteq\mathbb{R}^N$ 為開集，$f:\Omega\to\mathbb{R}$ 在點 $\mathbf{p}$ 的某開球 $B_r(\mathbf{p})\subseteq\Omega$ 內所有一階偏導數 $f_1,\dots,f_N$ 皆存在，且在 $\mathbf{p}$ 連續，則 $f$ 在 $\mathbf{p}$ 可微。又可微函數必在該點連續。向量值映射則逐分量套用。（這是<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">第 10 課定理 7、8</a> 由二元推廣到 $N$ 元的版本。）</p>
+    <p><em>引理 0 證明：</em>任取 $\mathbf{h}=(h_1,\dots,h_N)$，$0\lt\|\mathbf{h}\|\lt r$。令 $\mathbf{p}_0=\mathbf{p}$、$\mathbf{p}_j=\mathbf{p}+(h_1,\dots,h_j,0,\dots,0)$（$j=1,\dots,N$），則 $\mathbf{p}_N=\mathbf{p}+\mathbf{h}$，且連接 $\mathbf{p}_{j-1}$ 與 $\mathbf{p}_j$ 的線段上每點到 $\mathbf{p}$ 的距離不超過 $\|\mathbf{h}\|\lt r$，故落在 $B_r(\mathbf{p})$ 內。把差拆成 $N$ 段：
+    $$f(\mathbf{p}+\mathbf{h})-f(\mathbf{p})=\sum_{j=1}^N\bigl[f(\mathbf{p}_j)-f(\mathbf{p}_{j-1})\bigr].$$
+    第 $j$ 段只有第 $j$ 個坐標在變，故單變數函數 $t\mapsto f(\mathbf{p}_{j-1}+t\mathbf{e}_j)$ 在 $t$ 介於 $0$ 與 $h_j$ 之間可微，導數為 $f_j$。由第 2 課定理 6（Lagrange 中值定理）：若 $h_j\ne 0$，存在線段上的點 $\mathbf{q}_j$ 使 $f(\mathbf{p}_j)-f(\mathbf{p}_{j-1})=f_j(\mathbf{q}_j)\,h_j$；若 $h_j=0$ 取 $\mathbf{q}_j=\mathbf{p}_{j-1}$，等式仍成立。且 $\|\mathbf{q}_j-\mathbf{p}\|\le\|\mathbf{h}\|$。因此
+    $$\frac{\bigl|f(\mathbf{p}+\mathbf{h})-f(\mathbf{p})-\sum_{j}f_j(\mathbf{p})h_j\bigr|}{\|\mathbf{h}\|}\le\sum_{j=1}^N\bigl|f_j(\mathbf{q}_j)-f_j(\mathbf{p})\bigr|\frac{|h_j|}{\|\mathbf{h}\|}\le\sum_{j=1}^N\bigl|f_j(\mathbf{q}_j)-f_j(\mathbf{p})\bigr|.$$
+    當 $\mathbf{h}\to\mathbf{0}$ 時 $\mathbf{q}_j\to\mathbf{p}$，由 $f_j$ 在 $\mathbf{p}$ 連續，右端趨近 $0$，故 $f$ 在 $\mathbf{p}$ 可微。若 $f$ 在 $\mathbf{p}$ 可微，則 $f(\mathbf{p}+\mathbf{h})-f(\mathbf{p})=\nabla f(\mathbf{p})\cdot\mathbf{h}+o(\|\mathbf{h}\|)\to 0$，故連續。引理 0 證畢。</p>
+    <p><strong>前置引理 1（$\mathbb{R}^k$ 閉子集上的 Banach 壓縮映射定理）：</strong>設 $E\subseteq\mathbb{R}^k$ 為非空閉集，映射 $T:E\to E$ 滿足壓縮條件：存在常數 $c\in[0,1)$ 使得對所有 $\mathbf{u},\mathbf{v}\in E$ 皆有 $\|T(\mathbf{u})-T(\mathbf{v})\|\le c\|\mathbf{u}-\mathbf{v}\|$。則存在唯一的固定點 $\mathbf{u}^*\in E$ 滿足 $T(\mathbf{u}^*)=\mathbf{u}^*$。（註：一般抽象 Banach 空間版本屬泛函分析範疇，此處歐氏空間閉子集版僅需實數完備性即已完全夠用。）</p>
+    <p><em>引理 1 證明：</em></p>
+    <ol>
+      <li><strong>唯一性：</strong>若 $\mathbf{u}^*,\mathbf{v}^*\in E$ 皆滿足 $T(\mathbf{u}^*)=\mathbf{u}^*$ 與 $T(\mathbf{v}^*)=\mathbf{v}^*$，則
+      $$\|\mathbf{u}^*-\mathbf{v}^*\| = \|T(\mathbf{u}^*)-T(\mathbf{v}^*)\| \le c\|\mathbf{u}^*-\mathbf{v}^*\| \implies (1-c)\|\mathbf{u}^*-\mathbf{v}^*\| \le 0.$$
+      因 $1-c\gt 0$，必有 $\|\mathbf{u}^*-\mathbf{v}^*\|=0$，故 $\mathbf{u}^*=\mathbf{v}^*$。</li>
+      <li><strong>迭代構造與 Cauchy 估計：</strong>因 $E\ne\emptyset$，任取初值 $\mathbf{u}_0\in E$，遞迴定義 $\mathbf{u}_{j+1}=T(\mathbf{u}_j)$（$j=0,1,2,\dots$）。因 $T(E)\subseteq E$，由數學歸納法知對所有 $j\ge 0$ 皆有 $\mathbf{u}_j\in E$，且
+      $$\|\mathbf{u}_{j+1}-\mathbf{u}_j\| \le c^j\|\mathbf{u}_1-\mathbf{u}_0\|$$
+      （$j=0$ 為恆等式；若對 $j$ 成立，則 $\|\mathbf{u}_{j+2}-\mathbf{u}_{j+1}\|=\|T(\mathbf{u}_{j+1})-T(\mathbf{u}_j)\|\le c\|\mathbf{u}_{j+1}-\mathbf{u}_j\|\le c^{j+1}\|\mathbf{u}_1-\mathbf{u}_0\|$）。若 $c=0$，則對所有 $j\ge 1$ 有 $\mathbf{u}_j=\mathbf{u}_1$，直接取 $\mathbf{u}^*=\mathbf{u}_1\in E$ 即得 $T(\mathbf{u}^*)=\mathbf{u}_2=\mathbf{u}^*$。以下設 $0\lt c\lt 1$：對任意整數 $q\gt p\ge 0$，由三角不等式與有限等比級數和得
+      $$\|\mathbf{u}_q-\mathbf{u}_p\| \le \sum_{j=p}^{q-1}\|\mathbf{u}_{j+1}-\mathbf{u}_j\| \le \left(\sum_{j=p}^{q-1} c^j\right)\|\mathbf{u}_1-\mathbf{u}_0\| \le \frac{c^p}{1-c}\|\mathbf{u}_1-\mathbf{u}_0\|.$$</li>
+      <li><strong>逐分量收斂與閉集歸屬：</strong>將向量寫成分量 $\mathbf{u}_j=(u_{j,1},\dots,u_{j,k})$。對每個分量指標 $i\in\{1,\dots,k\}$，皆有 $|u_{q,i}-u_{p,i}|\le \|\mathbf{u}_q-\mathbf{u}_p\|\le \dfrac{c^p}{1-c}\|\mathbf{u}_1-\mathbf{u}_0\|$。因 $0\lt c\lt 1$，當 $p\to\infty$ 時 $c^p\to 0$，故每個分量數列 $\{u_{j,i}\}_{j=0}^\infty$ 皆為實數 Cauchy 數列。由<a href="lesson_1_實數完備性與極限嚴格理論.html">第 1 課定理 5（柯西收斂準則）</a>，每個分量皆收斂到實數 $u_i^*=\lim_{j\to\infty} u_{j,i}$。令 $\mathbf{u}^*=(u_1^*,\dots,u_k^*)\in\mathbb{R}^k$，則 $\|\mathbf{u}_j-\mathbf{u}^*\|=\left(\sum_{i=1}^k(u_{j,i}-u_i^*)^2\right)^{1/2}\to 0$。由於 $E$ 為閉集，補集 $\mathbb{R}^k\setminus E$ 為開集（<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">第 10 課定義 5</a>）；若 $\mathbf{u}^*\notin E$，則存在開球 $B_\rho(\mathbf{u}^*)\subseteq\mathbb{R}^k\setminus E$，與 $\mathbf{u}_j\to\mathbf{u}^*$ 且 $\mathbf{u}_j\in E$ 矛盾，故 $\mathbf{u}^*\in E$。</li>
+      <li><strong>驗證固定點：</strong>對所有 $j\ge 0$，由三角不等式與壓縮條件得
+      $$\|T(\mathbf{u}^*)-\mathbf{u}^*\| \le \|T(\mathbf{u}^*)-T(\mathbf{u}_j)\| + \|\mathbf{u}_{j+1}-\mathbf{u}^*\| \le c\|\mathbf{u}^*-\mathbf{u}_j\| + \|\mathbf{u}_{j+1}-\mathbf{u}^*\| \xrightarrow{j\to\infty} 0.$$
+      故 $\|T(\mathbf{u}^*)-\mathbf{u}^*\|=0$，即 $T(\mathbf{u}^*)=\mathbf{u}^*$。引理 1 證畢。</li>
+    </ol>
+
+    <p><strong>前置引理 2（向量值 $C^1$ 函數之中值不等式）：</strong>設 $D\subseteq\mathbb{R}^k$ 為凸開集（即對任意 $\mathbf{u},\mathbf{v}\in D$，線段 $[\mathbf{u},\mathbf{v}]=\{\mathbf{u}+t(\mathbf{v}-\mathbf{u})\mid 0\le t\le 1\}\subseteq D$），$\mathbf{G}:D\to\mathbb{R}^p$ 為 $C^1$ 映射。若常數 $M\ge 0$ 滿足對所有 $\mathbf{z}\in[\mathbf{u},\mathbf{v}]$ 皆有 $\|D\mathbf{G}(\mathbf{z})\|_F\le M$（Frobenius 範數定義見本課定理 3 證明），則
+    $$\|\mathbf{G}(\mathbf{v})-\mathbf{G}(\mathbf{u})\| \le M\|\mathbf{v}-\mathbf{u}\|.$$</p>
+    <p><em>引理 2 證明：</em>對任意連續向量函數 $\mathbf{h}:[0,1]\to\mathbb{R}^p$，其各分量 $h_1,\dots,h_p$ 在 $[0,1]$ 上連續，由<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">第 4 課定理 2</a> 皆黎曼可積，逐分量定義 $\int_0^1\mathbf{h}(t)\,dt:=\bigl(\int_0^1 h_1(t)\,dt,\dots,\int_0^1 h_p(t)\,dt\bigr)$。先證向量積分不等式 $\left\|\int_0^1\mathbf{h}(t)\,dt\right\|\le\int_0^1\|\mathbf{h}(t)\|\,dt$：記 $\mathbf{w}=\int_0^1\mathbf{h}(t)\,dt$。若 $\mathbf{w}=\mathbf{0}$ 則左端為 $0$，不等式成立；若 $\mathbf{w}\ne\mathbf{0}$，由積分線性性與保序性（<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">第 4 課定理 3</a>）及<a href="../senior_grade2/lesson_8_向量的內積.html">高二第 8 課</a>之 Cauchy–Schwarz 不等式（一般 $p$ 維版本可由對所有 $s\in\mathbb{R}$ 皆有 $\|\mathbf{w}-s\mathbf{h}(t)\|^2\ge 0$ 之二次式判別式直接得證）得
+    $$\|\mathbf{w}\|^2 = \mathbf{w}\cdot\int_0^1\mathbf{h}(t)\,dt = \int_0^1 \bigl(\mathbf{w}\cdot\mathbf{h}(t)\bigr)\,dt \le \int_0^1 \|\mathbf{w}\|\,\|\mathbf{h}(t)\|\,dt = \|\mathbf{w}\|\int_0^1\|\mathbf{h}(t)\|\,dt,$$
+    兩邊同除以 $\|\mathbf{w}\|\gt 0$ 即得 $\|\mathbf{w}\|\le\int_0^1\|\mathbf{h}(t)\|\,dt$。</p>
+    <p>因 $D$ 為開集且線段 $[\mathbf{u},\mathbf{v}]\subseteq D$，存在 $\epsilon\gt 0$ 使路徑 $\boldsymbol{\gamma}(t)=\mathbf{u}+t(\mathbf{v}-\mathbf{u})$ 在略大的開區間 $(-\epsilon,1+\epsilon)$ 上皆落於 $D$ 內（從而 $[0,1]$ 上每一點皆為內點）；令 $\mathbf{g}(t)=\mathbf{G}(\boldsymbol{\gamma}(t))$。因 $\mathbf{G}\in C^1(D)$，由前置引理 0 知各分量 $G_i$ 處處可微；由本課定理 1（單參數連鎖律），各分量導數滿足 $g_i'(t)=\nabla G_i(\boldsymbol{\gamma}(t))\cdot(\mathbf{v}-\mathbf{u})$，合寫為 $\mathbf{g}'(t)=D\mathbf{G}(\boldsymbol{\gamma}(t))(\mathbf{v}-\mathbf{u})$，且 $\mathbf{g}'$ 在 $[0,1]$ 連續。對各分量套用<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">第 4 課定理 6（微積分基本定理第二部分）</a>得 $\mathbf{G}(\mathbf{v})-\mathbf{G}(\mathbf{u})=\int_0^1 D\mathbf{G}(\boldsymbol{\gamma}(t))(\mathbf{v}-\mathbf{u})\,dt$。結合上述向量積分不等式與定理 3 證明之 Frobenius 範數不等式 $\|A\mathbf{w}\|\le\|A\|_F\|\mathbf{w}\|$，立得
+    $$\|\mathbf{G}(\mathbf{v})-\mathbf{G}(\mathbf{u})\| \le \int_0^1 \bigl\|D\mathbf{G}(\boldsymbol{\gamma}(t))(\mathbf{v}-\mathbf{u})\bigr\|\,dt \le \int_0^1 M\|\mathbf{v}-\mathbf{u}\|\,dt = M\|\mathbf{v}-\mathbf{u}\|.$$
+    引理 2 證畢。</p>
+
+    <p><strong>定理 7 主證明：</strong>記可逆方陣 $A := D_{\mathbf{y}}\mathbf{F}(\mathbf{a},\mathbf{b})\in\mathbb{R}^{m\times m}$。對固定 $\mathbf{x}$，定義輔助映射</p>
+    $$T_{\mathbf{x}}(\mathbf{y}) := \mathbf{y} - A^{-1}\mathbf{F}(\mathbf{x},\mathbf{y}).$$
+    <p>因 $A^{-1}$ 可逆，故 $T_{\mathbf{x}}(\mathbf{y})=\mathbf{y} \iff A^{-1}\mathbf{F}(\mathbf{x},\mathbf{y})=\mathbf{0} \iff \mathbf{F}(\mathbf{x},\mathbf{y})=\mathbf{0}$，亦即「解方程 $\mathbf{F}(\mathbf{x},\mathbf{y})=\mathbf{0}$」完全等價於「求 $T_{\mathbf{x}}$ 的固定點」。</p>
+
+    <p><strong>步驟 1（存在性與局部唯一性）：</strong>對 $\mathbf{y}$ 求 Jacobian 矩陣得</p>
+    $$D_{\mathbf{y}}T_{\mathbf{x}}(\mathbf{y}) = I_m - A^{-1}D_{\mathbf{y}}\mathbf{F}(\mathbf{x},\mathbf{y}).$$
+    <p>於點 $(\mathbf{a},\mathbf{b})$ 處，$D_{\mathbf{y}}T_{\mathbf{a}}(\mathbf{b}) = I_m - A^{-1}A = O_{m\times m}$，故 $\|D_{\mathbf{y}}T_{\mathbf{a}}(\mathbf{b})\|_F = 0$。同時，行列式 $\det D_{\mathbf{y}}\mathbf{F}(\mathbf{x},\mathbf{y})$ 為偏導數之多項式，因 $\mathbf{F}\in C^1(\Omega)$ 而在 $\Omega$ 上連續，且在 $(\mathbf{a},\mathbf{b})$ 處等於 $\det A\ne 0$。由於 $\Omega$ 為開集且 $\|D_{\mathbf{y}}T_{\mathbf{x}}(\mathbf{y})\|_F$ 與 $\det D_{\mathbf{y}}\mathbf{F}(\mathbf{x},\mathbf{y})$ 皆在 $(\mathbf{a},\mathbf{b})$ 連續，存在 $\rho\gt 0$ 使得開球 $B_\rho(\mathbf{a},\mathbf{b})\subseteq\Omega$，且對所有 $(\mathbf{x},\mathbf{y})\in B_\rho(\mathbf{a},\mathbf{b})$ 恆有</p>
+    $$\|D_{\mathbf{y}}T_{\mathbf{x}}(\mathbf{y})\|_F \le \frac{1}{2} \qquad \text{且} \qquad \det D_{\mathbf{y}}\mathbf{F}(\mathbf{x},\mathbf{y}) \ne 0.$$
+    <p>取 $\delta_1 = r' = \dfrac{\rho}{2}$ 與 $r = \dfrac{\rho}{4}$。當 $\mathbf{x}\in B_{\delta_1}(\mathbf{a})$ 且 $\mathbf{y}\in B_{r'}(\mathbf{b})$ 時，有 $\|(\mathbf{x}-\mathbf{a},\mathbf{y}-\mathbf{b})\|=\sqrt{\|\mathbf{x}-\mathbf{a}\|^2+\|\mathbf{y}-\mathbf{b}\|^2}\lt\dfrac{\rho}{\sqrt{2}}\lt\rho$，故乘積開集 $B_{\delta_1}(\mathbf{a})\times B_{r'}(\mathbf{b})\subseteq B_\rho(\mathbf{a},\mathbf{b})\subseteq\Omega$，且閉球 $E:=\overline{B_r(\mathbf{b})}=\{\mathbf{y}\in\mathbb{R}^m\mid\|\mathbf{y}-\mathbf{b}\|\le r\}$ 完全落於凸開球 $B_{r'}(\mathbf{b})$ 內。</p>
+    <p>接著考慮映射 $\mathbf{x}\mapsto T_{\mathbf{x}}(\mathbf{b})-\mathbf{b}=-A^{-1}\mathbf{F}(\mathbf{x},\mathbf{b})$。因 $\mathbf{F}$ 在 $(\mathbf{a},\mathbf{b})$ 連續且 $\mathbf{F}(\mathbf{a},\mathbf{b})=\mathbf{0}$，該映射在 $\mathbf{a}$ 連續且取值為 $\mathbf{0}$；故存在 $\delta\in(0,\delta_1]$ 使得對所有 $\mathbf{x}\in U := B_\delta(\mathbf{a})$ 皆有</p>
+    $$\|T_{\mathbf{x}}(\mathbf{b})-\mathbf{b}\| = \|A^{-1}\mathbf{F}(\mathbf{x},\mathbf{b})\| \lt \frac{r}{2}.$$
+    <p>取開球 $V := B_r(\mathbf{b})$。注意 $E=\overline{B_r(\mathbf{b})}$ 為非空閉集（含 $\mathbf{b}$；若 $\mathbf{z}\notin E$，取 $\eta=\|\mathbf{z}-\mathbf{b}\|-r\gt 0$，由三角不等式知 $B_\eta(\mathbf{z})\subseteq\mathbb{R}^m\setminus E$，故補集為開集）。固定任意 $\mathbf{x}\in U$：因 $T_{\mathbf{x}}$ 在凸開球 $B_{r'}(\mathbf{b})$ 上為 $C^1$ 且 $\|D_{\mathbf{y}}T_{\mathbf{x}}\|_F\le\dfrac{1}{2}$，對任意 $\mathbf{y}_1,\mathbf{y}_2\in E\subset B_{r'}(\mathbf{b})$ 套用<strong>前置引理 2</strong> 得</p>
+    $$\|T_{\mathbf{x}}(\mathbf{y}_1)-T_{\mathbf{x}}(\mathbf{y}_2)\| \le \frac{1}{2}\|\mathbf{y}_1-\mathbf{y}_2\|.$$
+    <p>特別地，對任意 $\mathbf{y}\in E$，</p>
+    $$\|T_{\mathbf{x}}(\mathbf{y})-\mathbf{b}\| \le \|T_{\mathbf{x}}(\mathbf{y})-T_{\mathbf{x}}(\mathbf{b})\| + \|T_{\mathbf{x}}(\mathbf{b})-\mathbf{b}\| \lt \frac{1}{2}\|\mathbf{y}-\mathbf{b}\| + \frac{r}{2} \le \frac{r}{2} + \frac{r}{2} = r,$$
+    <p>故 $T_{\mathbf{x}}(E)\subseteq B_r(\mathbf{b})=V\subset E$，$T_{\mathbf{x}}:E\to E$ 為 $\dfrac{1}{2}$-壓縮映射。由<strong>前置引理 1</strong>，對每個 $\mathbf{x}\in U$ 存在唯一的 $\boldsymbol{\phi}(\mathbf{x})\in E$ 滿足 $T_{\mathbf{x}}(\boldsymbol{\phi}(\mathbf{x}))=\boldsymbol{\phi}(\mathbf{x})$，亦即 $\mathbf{F}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}))=\mathbf{0}$。而且由 $\boldsymbol{\phi}(\mathbf{x})=T_{\mathbf{x}}(\boldsymbol{\phi}(\mathbf{x}))\in T_{\mathbf{x}}(E)\subseteq V$，此唯一解實際嚴格落於開球 $V=B_r(\mathbf{b})$ 內！特別在 $\mathbf{x}=\mathbf{a}$ 時，因 $\mathbf{b}\in V$ 且 $\mathbf{F}(\mathbf{a},\mathbf{b})=\mathbf{0}$，由唯一性得 $\boldsymbol{\phi}(\mathbf{a})=\mathbf{b}$；並且對所有 $(\mathbf{x},\mathbf{y})\in U\times V$ 成立 $\mathbf{F}(\mathbf{x},\mathbf{y})=\mathbf{0}\iff\mathbf{y}=\boldsymbol{\phi}(\mathbf{x})$。</p>
+
+    <p><strong>步驟 2（連續性）：</strong>任取 $\mathbf{x},\mathbf{x}'\in U$。利用 $\boldsymbol{\phi}(\mathbf{x})=T_{\mathbf{x}}(\boldsymbol{\phi}(\mathbf{x}))$、$\boldsymbol{\phi}(\mathbf{x}')=T_{\mathbf{x}'}(\boldsymbol{\phi}(\mathbf{x}'))$ 以及 $T_{\mathbf{x}}$ 的 $\dfrac{1}{2}$-壓縮性質：</p>
+    $$\begin{aligned}
+    \|\boldsymbol{\phi}(\mathbf{x})-\boldsymbol{\phi}(\mathbf{x}')\| &= \|T_{\mathbf{x}}(\boldsymbol{\phi}(\mathbf{x})) - T_{\mathbf{x}'}(\boldsymbol{\phi}(\mathbf{x}'))\| \\
+    &\le \|T_{\mathbf{x}}(\boldsymbol{\phi}(\mathbf{x})) - T_{\mathbf{x}}(\boldsymbol{\phi}(\mathbf{x}'))\| + \|T_{\mathbf{x}}(\boldsymbol{\phi}(\mathbf{x}')) - T_{\mathbf{x}'}(\boldsymbol{\phi}(\mathbf{x}'))\| \\
+    &\le \frac{1}{2}\|\boldsymbol{\phi}(\mathbf{x})-\boldsymbol{\phi}(\mathbf{x}')\| + \bigl\|A^{-1}\bigl(\mathbf{F}(\mathbf{x}',\boldsymbol{\phi}(\mathbf{x}')) - \mathbf{F}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}'))\bigr)\bigr\|.
+    \end{aligned}$$
+    <p>移項乘以 $2$ 並套用 Frobenius 範數不等式得</p>
+    $$\|\boldsymbol{\phi}(\mathbf{x})-\boldsymbol{\phi}(\mathbf{x}')\| \le 2\|A^{-1}\|_F\,\|\mathbf{F}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}')) - \mathbf{F}(\mathbf{x}',\boldsymbol{\phi}(\mathbf{x}'))\|.$$
+    <p>固定 $\mathbf{x}'\in U$，當 $\mathbf{x}\to\mathbf{x}'$ 時，由 $\mathbf{F}$ 在 $(\mathbf{x}',\boldsymbol{\phi}(\mathbf{x}'))$ 連續知右端趨近於 $0$，由<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">第 10 課定理 3（夾擠定理）</a>得 $\lim_{\mathbf{x}\to\mathbf{x}'}\boldsymbol{\phi}(\mathbf{x})=\boldsymbol{\phi}(\mathbf{x}')$，故 $\boldsymbol{\phi}$ 在 $U$ 上連續。</p>
+
+    <p><strong>步驟 3（可微性、微分公式與 $C^1$ 性質）：</strong>固定任意 $\mathbf{x}\in U$，記 $\mathbf{y}=\boldsymbol{\phi}(\mathbf{x})\in V$、$B:=D_{\mathbf{y}}\mathbf{F}(\mathbf{x},\mathbf{y})$ 與 $C_1:=D_{\mathbf{x}}\mathbf{F}(\mathbf{x},\mathbf{y})$。由步驟 1 之構造，對所有 $(\mathbf{x},\mathbf{y})\in U\times V$ 恆有 $\det B\ne 0$，故 $B$ 可逆（且 $\|B^{-1}\|_F\gt 0$）。</p>
+    <p>對足夠小的位移 $\mathbf{h}\in\mathbb{R}^n$（使 $\mathbf{x}+\mathbf{h}\in U$），記 $\mathbf{k}=\boldsymbol{\phi}(\mathbf{x}+\mathbf{h})-\boldsymbol{\phi}(\mathbf{x})$。由步驟 2，當 $\mathbf{h}\to\mathbf{0}$ 時 $\mathbf{k}\to\mathbf{0}$。因 $\mathbf{F}\in C^1(\Omega)$，由前置引理 0 與本課定義 1，$\mathbf{F}$ 在 $(\mathbf{x},\mathbf{y})$ 可微：</p>
+    $$\mathbf{0} = \mathbf{F}(\mathbf{x}+\mathbf{h},\mathbf{y}+\mathbf{k}) - \mathbf{F}(\mathbf{x},\mathbf{y}) = C_1\mathbf{h} + B\mathbf{k} + \mathbf{R}(\mathbf{h},\mathbf{k}),$$
+    <p>其中餘項滿足 $\varepsilon(\mathbf{h},\mathbf{k}):=\dfrac{\|\mathbf{R}(\mathbf{h},\mathbf{k})\|}{\sqrt{\|\mathbf{h}\|^2+\|\mathbf{k}\|^2}}\to 0$（當 $(\mathbf{h},\mathbf{k})\to(\mathbf{0},\mathbf{0})$；於原點補定義 $\varepsilon(\mathbf{0},\mathbf{0})=0$）。注意 $\sqrt{\|\mathbf{h}\|^2+\|\mathbf{k}\|^2}\le \|\mathbf{h}\|+\|\mathbf{k}\|$，故 $\|\mathbf{R}(\mathbf{h},\mathbf{k})\|\le \varepsilon(\mathbf{h},\mathbf{k})(\|\mathbf{h}\|+\|\mathbf{k}\|)$。將上式左乘 $B^{-1}$ 整理得</p>
+    $$\mathbf{k} + B^{-1}C_1\mathbf{h} = -B^{-1}\mathbf{R}(\mathbf{h},\mathbf{k}).$$
+    <p>先建立線性控制界：因 $\mathbf{h}\to\mathbf{0}$ 時 $(\mathbf{h},\mathbf{k})\to(\mathbf{0},\mathbf{0})$，故存在 $\eta\gt 0$ 使得當 $\|\mathbf{h}\|\lt\eta$（且 $\mathbf{x}+\mathbf{h}\in U$）時有 $\|B^{-1}\|_F\,\varepsilon(\mathbf{h},\mathbf{k})\le\dfrac{1}{2}$。此時由三角不等式：</p>
+    $$\|\mathbf{k}\| \le \|B^{-1}C_1\mathbf{h}\| + \|B^{-1}\mathbf{R}(\mathbf{h},\mathbf{k})\| \le \|B^{-1}C_1\|_F\|\mathbf{h}\| + \frac{1}{2}(\|\mathbf{h}\|+\|\mathbf{k}\|).$$
+    <p>移項乘以 $2$ 得 $\|\mathbf{k}\|\le L\|\mathbf{h}\|$，其中常數 $L := 2\|B^{-1}C_1\|_F + 1$ 與 $\mathbf{h}$ 無關。代回餘項比值，對所有 $0\lt\|\mathbf{h}\|\lt\eta$ 成立</p>
+    $$\frac{\|\boldsymbol{\phi}(\mathbf{x}+\mathbf{h})-\boldsymbol{\phi}(\mathbf{x}) - (-B^{-1}C_1)\mathbf{h}\|}{\|\mathbf{h}\|} = \frac{\|B^{-1}\mathbf{R}(\mathbf{h},\mathbf{k})\|}{\|\mathbf{h}\|} \le \|B^{-1}\|_F\,\varepsilon(\mathbf{h},\mathbf{k})\,\frac{\|\mathbf{h}\|+\|\mathbf{k}\|}{\|\mathbf{h}\|} \le \|B^{-1}\|_F(1+L)\,\varepsilon(\mathbf{h},\mathbf{k}) \xrightarrow{\mathbf{h}\to\mathbf{0}} 0.$$
+    <p>依本課定義 1，$\boldsymbol{\phi}$ 在 $\mathbf{x}$ 處可微，且其 Jacobian 矩陣恰為</p>
+    $$D\boldsymbol{\phi}(\mathbf{x}) = -B^{-1}C_1 = -\bigl(D_{\mathbf{y}}\mathbf{F}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}))\bigr)^{-1} D_{\mathbf{x}}\mathbf{F}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x})).$$
+    <p>最後驗證 $\boldsymbol{\phi}\in C^1(U,V)$：因 $\boldsymbol{\phi}$ 在 $U$ 連續且 $\mathbf{F}\in C^1(\Omega)$，由連續映射的合成仍連續（映射 $\mathbf{x}\mapsto(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}))$ 連續，再與連續的偏導數函數合成，把兩個 $\varepsilon$-$\delta$ 敘述接起來即得；見<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">第 10 課定理 5</a> 的單變數情形），矩陣 $D_{\mathbf{x}}\mathbf{F}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}))$ 與 $D_{\mathbf{y}}\mathbf{F}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}))$ 的每一個元素皆為 $U$ 上之連續函數。再由反矩陣之伴隨矩陣公式 $M^{-1}=\dfrac{1}{\det M}\operatorname{adj}(M)$（每個元素皆為矩陣元素的多項式除以非零連續函數 $\det M$），可知 $\bigl(D_{\mathbf{y}}\mathbf{F}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}))\bigr)^{-1}$ 的各元素亦連續。兩個連續矩陣相乘之各元素必連續，故 $\boldsymbol{\phi}$ 的所有一階偏導數在 $U$ 上皆連續，即 $\boldsymbol{\phi}\in C^1(U,V)$。證畢。$\blacksquare$</p>
   </div></details>
 </div>
 
@@ -1024,12 +1101,53 @@ $$\frac{\partial(F,G)}{\partial(u,v)} = \det\begin{pmatrix} F_u & F_v \\ G_u & G
   $$\det D\mathbf{F}(\mathbf{a}) \ne 0,$$
   <p>則存在 $\mathbf{a}$ 的開鄰域 $V\subseteq U$ 與 $\mathbf{b}=\mathbf{F}(\mathbf{a})$ 的開鄰域 $W\subseteq\mathbb{R}^n$，使得限制映射 $\mathbf{F}:V\to W$ 為一對一且映成（雙射），其反函數 $\mathbf{F}^{-1}:W\to V$ 亦為 $C^1$ 映射，且對所有 $\mathbf{y}=\mathbf{F}(\mathbf{x})\in W$ 滿足</p>
   $$D(\mathbf{F}^{-1})(\mathbf{y}) = \bigl(D\mathbf{F}(\mathbf{x})\bigr)^{-1}.$$
-  <p><strong>（註：存在性與開映射證明留給高等微積分，本課不證；下方給出反函數導數矩陣公式的完整推導。）</strong></p>
+  <p><strong>（註：下方先給出反函數導數矩陣公式的快捷推導；由定理 7 完整推出定理 8（含開映射性質）以及兩大定理完全等價之反向互推，請展開定理 8 下方的延伸嚴格證明框。）</strong></p>
   <details><summary>展開反函數導數矩陣公式推導</summary><div>
     <p><strong>推導：</strong>在開鄰域 $V$ 上，恆有複合關係 $(\mathbf{F}^{-1}\circ\mathbf{F})(\mathbf{x}) = \mathbf{x} = \mathrm{id}_V(\mathbf{x})$。已知 $\mathbf{F}$ 在 $\mathbf{x}\in V$ 可微且 $\mathbf{F}^{-1}$ 在 $\mathbf{y}=\mathbf{F}(\mathbf{x})\in W$ 可微，對等式兩邊套用定理 3（高維連鎖律）：</p>
     $$D(\mathbf{F}^{-1})(\mathbf{y})\,D\mathbf{F}(\mathbf{x}) = D(\mathrm{id}_V)(\mathbf{x}) = I_n,$$
     <p>其中 $I_n$ 為 $n\times n$ 單位矩陣。因 $D\mathbf{F}(\mathbf{x})$ 為可逆方陣，兩邊右乘 $\bigl(D\mathbf{F}(\mathbf{x})\bigr)^{-1}$ 即得</p>
     $$D(\mathbf{F}^{-1})(\mathbf{y}) = \bigl(D\mathbf{F}(\mathbf{x})\bigr)^{-1}. \quad \blacksquare$$
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🔬 延伸嚴格證明：定理 8（反函數定理）之完整證明、開映射性質與雙定理等價性</span>
+  <p>以下先由前面已完全證畢的<strong>定理 7（隱函數定理）</strong>直接推出定理 8 的局部雙射、$C^1$ 反函數與開映射性質（完全零循環）；再於第二部分展示如何由定理 8 反向推出定理 7，完整建立兩大核心定理的邏輯等價性。</p>
+  <details><summary>展開定理 8 完整證明（含開映射性質）與「定理 8 $\implies$ 定理 7」反向互推</summary><div>
+    <p><strong>第一部分：由定理 7（隱函數定理）完整證明定理 8（含開映射性質）</strong></p>
+    <ol>
+      <li><strong>構造隱式方程並套用定理 7：</strong>設 $U\subseteq\mathbb{R}^n$ 為開集，$\mathbf{F}:U\to\mathbb{R}^n$ 為 $C^1$ 映射，$\mathbf{a}\in U$ 滿足 $\det D\mathbf{F}(\mathbf{a})\ne 0$，並記 $\mathbf{b}=\mathbf{F}(\mathbf{a})$。在開集 $\mathbb{R}^n\times U\subseteq\mathbb{R}^{2n}$ 上定義輔助函數
+      $$\mathbf{G}(\mathbf{y},\mathbf{x}) := \mathbf{F}(\mathbf{x}) - \mathbf{y}.$$
+      逐項核對<strong>定理 7</strong> 的前提：(i) 因 $\mathbf{F}\in C^1(U)$ 且 $\mathbf{y}$ 為線性項，故 $\mathbf{G}\in C^1(\mathbb{R}^n\times U)$；(ii) $\mathbf{G}(\mathbf{b},\mathbf{a})=\mathbf{F}(\mathbf{a})-\mathbf{b}=\mathbf{0}$；(iii) $\mathbf{G}$ 對第二組變數 $\mathbf{x}$ 的 Jacobian 矩陣為 $D_{\mathbf{x}}\mathbf{G}(\mathbf{b},\mathbf{a})=D\mathbf{F}(\mathbf{a})$，滿足 $\det D_{\mathbf{x}}\mathbf{G}(\mathbf{b},\mathbf{a})=\det D\mathbf{F}(\mathbf{a})\ne 0$。<br>
+      由<strong>定理 7</strong>，存在 $\mathbf{b}$ 的開鄰域 $W\subseteq\mathbb{R}^n$、$\mathbf{a}$ 的開鄰域 $V_0\subseteq U$，以及唯一的 $C^1$ 函數 $\mathbf{g}:W\to V_0$，滿足 $\mathbf{g}(\mathbf{b})=\mathbf{a}$ 且對所有 $(\mathbf{y},\mathbf{x})\in W\times V_0$：
+      $$\mathbf{F}(\mathbf{x})=\mathbf{y} \iff \mathbf{G}(\mathbf{y},\mathbf{x})=\mathbf{0} \iff \mathbf{x}=\mathbf{g}(\mathbf{y}).$$</li>
+      <li><strong>收縮定義域為開鄰域 $V$（補證連續函數開集原像為開集）：</strong>定義
+      $$V := V_0 \cap \mathbf{F}^{-1}(W) = \{\mathbf{x}\in V_0 \mid \mathbf{F}(\mathbf{x})\in W\}.$$
+      因 $\mathbf{a}\in V_0$ 且 $\mathbf{F}(\mathbf{a})=\mathbf{b}\in W$，故 $\mathbf{a}\in V$。任取 $\mathbf{x}_1\in V$，因 $V_0$ 與 $W$ 皆為開集，存在 $r_1\gt 0$ 使 $B_{r_1}(\mathbf{x}_1)\subseteq V_0$，並存在 $\varepsilon\gt 0$ 使 $B_\varepsilon(\mathbf{F}(\mathbf{x}_1))\subseteq W$。因 $\mathbf{F}\in C^1(U)$ 故在 $\mathbf{x}_1$ 連續（前置引理 0），存在 $\delta\in(0,r_1]$ 使得當 $\|\mathbf{x}-\mathbf{x}_1\|\lt\delta$ 時有 $\|\mathbf{F}(\mathbf{x})-\mathbf{F}(\mathbf{x}_1)\|\lt\varepsilon$，即 $\mathbf{F}(\mathbf{x})\in W$ 且 $\mathbf{x}\in B_{r_1}(\mathbf{x}_1)\subseteq V_0$。於是 $B_\delta(\mathbf{x}_1)\subseteq V$，故 $V$ 為含 $\mathbf{a}$ 的開集且 $V\subseteq V_0\subseteq U$。</li>
+      <li><strong>驗證 $\mathbf{F}|_V:V\to W$ 為 $C^1$ 雙射與反函數微分公式：</strong>
+        <ul>
+          <li>由 $V$ 的定義知 $\mathbf{F}(V)\subseteq W$。對任意 $\mathbf{x}\in V$，因 $(\mathbf{F}(\mathbf{x}),\mathbf{x})\in W\times V_0$ 且 $\mathbf{G}(\mathbf{F}(\mathbf{x}),\mathbf{x})=\mathbf{0}$，由定理 7 唯一性必有 $\mathbf{g}(\mathbf{F}(\mathbf{x}))=\mathbf{x}$，故 $\mathbf{F}|_V$ 為一對一。</li>
+          <li>對任意 $\mathbf{y}\in W$，令 $\mathbf{x}=\mathbf{g}(\mathbf{y})\in V_0$，則 $\mathbf{F}(\mathbf{x})=\mathbf{y}\in W$，故 $\mathbf{x}\in V_0\cap\mathbf{F}^{-1}(W)=V$，即 $\mathbf{F}(V)=W$（映成），且 $\mathbf{F}(\mathbf{g}(\mathbf{y}))=\mathbf{y}$。</li>
+        </ul>
+        綜上，$\mathbf{F}|_V:V\to W$ 為雙射，其反函數 $\mathbf{F}^{-1}=\mathbf{g}\in C^1(W,V)$；再對 $(\mathbf{F}^{-1}\circ\mathbf{F})(\mathbf{x})=\mathbf{x}$ 套用本課定理 3（高維連鎖律），即得對所有 $\mathbf{y}=\mathbf{F}(\mathbf{x})\in W$ 皆有 $D(\mathbf{F}^{-1})(\mathbf{y})=\bigl(D\mathbf{F}(\mathbf{x})\bigr)^{-1}$。</li>
+      <li><strong>開映射性質（Open Mapping Property）：</strong>任取開子集 $O\subseteq V$，我們證明其像集 $\mathbf{F}(O)$ 必為 $\mathbb{R}^n$ 中的開集。任取 $\mathbf{y}_1\in\mathbf{F}(O)$，記 $\mathbf{x}_1=\mathbf{g}(\mathbf{y}_1)\in O\subseteq V$。因 $O$ 為開集，存在 $\varepsilon\gt 0$ 使 $B_\varepsilon(\mathbf{x}_1)\subseteq O$。又因 $\mathbf{g}:W\to V$ 在 $\mathbf{y}_1$ 連續且 $W$ 為開集，存在 $\eta\gt 0$ 使 $B_\eta(\mathbf{y}_1)\subseteq W$，且對所有 $\mathbf{y}\in B_\eta(\mathbf{y}_1)$ 皆有 $\|\mathbf{g}(\mathbf{y})-\mathbf{g}(\mathbf{y}_1)\|\lt\varepsilon$，即 $\mathbf{g}(\mathbf{y})\in B_\varepsilon(\mathbf{x}_1)\subseteq O$。由此對每個 $\mathbf{y}\in B_\eta(\mathbf{y}_1)$ 皆有 $\mathbf{y}=\mathbf{F}(\mathbf{g}(\mathbf{y}))\in\mathbf{F}(O)$，故 $B_\eta(\mathbf{y}_1)\subseteq\mathbf{F}(O)$。因 $\mathbf{y}_1$ 任意，故 $\mathbf{F}(O)$ 為開集！（進而若開集 $U'\subseteq U$ 上處處滿足 $\det D\mathbf{F}\ne 0$，對任一點 $\mathbf{x}_1\in U'$ 皆可在其小開鄰域套用上述結果，知 $\mathbf{F}(U')$ 必為開集，即 $\mathbf{F}|_{U'}$ 為開映射。）$\blacksquare$</li>
+    </ol>
+
+    <p><strong>第二部分（兩大定理完全等價：由定理 8 反向推出定理 7）</strong></p>
+    <p>假設已知反函數定理（定理 8），並設開集 $\Omega\subseteq\mathbb{R}^n\times\mathbb{R}^m$、$\mathbf{F}\in C^1(\Omega,\mathbb{R}^m)$、$(\mathbf{a},\mathbf{b})\in\Omega$ 滿足 $\mathbf{F}(\mathbf{a},\mathbf{b})=\mathbf{0}$ 與 $\det D_{\mathbf{y}}\mathbf{F}(\mathbf{a},\mathbf{b})\ne 0$。</p>
+    <ol>
+      <li><strong>構造增廣映射 $\mathbf{H}$：</strong>定義 $\mathbf{H}:\Omega\to\mathbb{R}^n\times\mathbb{R}^m$ 為
+      $$\mathbf{H}(\mathbf{x},\mathbf{y}) := \bigl(\mathbf{x},\, \mathbf{F}(\mathbf{x},\mathbf{y})\bigr).$$
+      則 $\mathbf{H}\in C^1(\Omega)$ 且 $\mathbf{H}(\mathbf{a},\mathbf{b})=(\mathbf{a},\mathbf{0})$。其 $(n+m)\times(n+m)$ 分塊 Jacobian 矩陣於 $(\mathbf{a},\mathbf{b})$ 為分塊下三角矩陣：
+      $$D\mathbf{H}(\mathbf{a},\mathbf{b}) = \begin{pmatrix} I_n & O_{n\times m} \\ D_{\mathbf{x}}\mathbf{F}(\mathbf{a},\mathbf{b}) & D_{\mathbf{y}}\mathbf{F}(\mathbf{a},\mathbf{b}) \end{pmatrix}.$$
+      將行列式依前 $n$ 列逐列降階展開，立得
+      $$\det D\mathbf{H}(\mathbf{a},\mathbf{b}) = \det(I_n)\cdot\det D_{\mathbf{y}}\mathbf{F}(\mathbf{a},\mathbf{b}) = \det D_{\mathbf{y}}\mathbf{F}(\mathbf{a},\mathbf{b}) \ne 0.$$</li>
+      <li><strong>套用定理 8 取得 $C^1$ 反函數：</strong>由<strong>定理 8</strong>，存在 $(\mathbf{a},\mathbf{b})$ 的開鄰域 $U_1\subseteq\Omega$ 與 $(\mathbf{a},\mathbf{0})$ 的開鄰域 $\widetilde{\Omega}\subseteq\mathbb{R}^n\times\mathbb{R}^m$，使 $\mathbf{H}|_{U_1}:U_1\to\widetilde{\Omega}$ 為 $C^1$ 雙射，且反函數 $\mathbf{H}^{-1}:\widetilde{\Omega}\to U_1$ 為 $C^1$ 映射。將 $\mathbf{H}^{-1}$ 依前 $n$ 與後 $m$ 個坐標記為 $\mathbf{H}^{-1}(\mathbf{x},\mathbf{z})=(\boldsymbol{\alpha}(\mathbf{x},\mathbf{z}),\,\boldsymbol{\psi}(\mathbf{x},\mathbf{z}))$。由恆等式
+      $$(\mathbf{x},\mathbf{z}) = \mathbf{H}\bigl(\mathbf{H}^{-1}(\mathbf{x},\mathbf{z})\bigr) = \bigl(\boldsymbol{\alpha}(\mathbf{x},\mathbf{z}),\, \mathbf{F}(\boldsymbol{\alpha}(\mathbf{x},\mathbf{z}),\boldsymbol{\psi}(\mathbf{x},\mathbf{z}))\bigr)$$
+      比較兩端分量，立得 $\boldsymbol{\alpha}(\mathbf{x},\mathbf{z})=\mathbf{x}$ 且對所有 $(\mathbf{x},\mathbf{z})\in\widetilde{\Omega}$ 皆有 $\mathbf{F}(\mathbf{x},\boldsymbol{\psi}(\mathbf{x},\mathbf{z}))=\mathbf{z}$。</li>
+      <li><strong>截出隱函數 $\boldsymbol{\phi}$ 並驗證局部唯一性與 $C^1$：</strong>因 $U_1$ 為 $(\mathbf{a},\mathbf{b})$ 的開鄰域，存在 $\mathbf{a}$ 的開鄰域 $U_0\subseteq\mathbb{R}^n$ 與 $\mathbf{b}$ 的開鄰域 $V\subseteq\mathbb{R}^m$ 使 $U_0\times V\subseteq U_1$；又因 $\widetilde{\Omega}$ 為 $(\mathbf{a},\mathbf{0})$ 的開鄰域，存在開球 $U_2\ni\mathbf{a}$ 使 $U_2\times\{\mathbf{0}\}\subseteq\widetilde{\Omega}$。再因 $\mathbf{x}\mapsto\boldsymbol{\psi}(\mathbf{x},\mathbf{0})$ 連續且 $\boldsymbol{\psi}(\mathbf{a},\mathbf{0})=\mathbf{b}\in V$，可取開鄰域 $U\subseteq U_0\cap U_2$（含 $\mathbf{a}$）使對所有 $\mathbf{x}\in U$ 皆有 $\boldsymbol{\psi}(\mathbf{x},\mathbf{0})\in V$。<br>
+      定義 $\boldsymbol{\phi}:U\to V$ 為 $\boldsymbol{\phi}(\mathbf{x}):=\boldsymbol{\psi}(\mathbf{x},\mathbf{0})$。因 $\boldsymbol{\psi}\in C^1$，故 $\boldsymbol{\phi}\in C^1(U,V)$，且滿足 $\boldsymbol{\phi}(\mathbf{a})=\mathbf{b}$ 與 $\mathbf{F}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}))=\mathbf{0}$。最後，若 $(\mathbf{x},\mathbf{y})\in U\times V$ 滿足 $\mathbf{F}(\mathbf{x},\mathbf{y})=\mathbf{0}$，因 $U\times V\subseteq U_1$，有 $\mathbf{H}(\mathbf{x},\mathbf{y})=(\mathbf{x},\mathbf{0})=\mathbf{H}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}))$；由 $\mathbf{H}|_{U_1}$ 為一對一立得 $\mathbf{y}=\boldsymbol{\phi}(\mathbf{x})$。又因 $\mathbf{H}|_{U_1}$ 具 $C^1$ 反函數，對所有 $\mathbf{x}\in U$ 皆有 $\det D_{\mathbf{y}}\mathbf{F}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}))=\det D\mathbf{H}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}))\ne 0$（故 $D_{\mathbf{y}}\mathbf{F}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}))$ 在整個 $U$ 上皆可逆），再由定理 3（高維連鎖律）即得 $D\boldsymbol{\phi}(\mathbf{x})=-\bigl(D_{\mathbf{y}}\mathbf{F}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}))\bigr)^{-1}D_{\mathbf{x}}\mathbf{F}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}))$，完整推回定理 7！$\blacksquare$</li>
+    </ol>
   </div></details>
 </div>
 
@@ -1375,8 +1493,8 @@ $$\frac{\partial(F,G)}{\partial(u,v)} = \det\begin{pmatrix} F_u & F_v \\ G_u & G
   <tr><td>一、多變數連鎖律</td><td>$\dfrac{df}{dt}=\nabla f\cdot\mathbf{r}'$；$D(\mathbf{g}\circ\mathbf{f})(\mathbf{a})=D\mathbf{g}(\mathbf{f}(\mathbf{a}))\,D\mathbf{f}(\mathbf{a})$</td><td>二階變換須兼用乘積律與連鎖律；外層 Jacobian 代入中間點 $\mathbf{f}(\mathbf{a})$</td></tr>
   <tr><td>二、方向導數與梯度</td><td>$D_{\mathbf{u}}f(\mathbf{a})=\lim_{h\to 0}\dfrac{f(\mathbf{a}+h\mathbf{u})-f(\mathbf{a})}{h}=\nabla f(\mathbf{a})\cdot\mathbf{u}$</td><td>$\mathbf{u}$ 必為單位向量；所有方向導數存在不保證連續或可微</td></tr>
   <tr><td>三、梯度幾何意義</td><td>最大變化率 $\|\nabla f\|$ 沿 $\dfrac{\nabla f}{\|\nabla f\|}$；$\nabla F(\mathbf{a})\perp$ 等位面</td><td>隱式曲面切平面法向量即 $\nabla F(\mathbf{a})$；交線切向量為 $\nabla F_1\times\nabla F_2$</td></tr>
-  <tr><td>四、隱函數定理</td><td>$\det D_{\mathbf{y}}\mathbf{F}\ne 0 \implies D\boldsymbol{\phi}=-(D_{\mathbf{y}}\mathbf{F})^{-1}D_{\mathbf{x}}\mathbf{F}$</td><td>單一方程式 $\frac{dy}{dx}=-\frac{F_x}{F_y}$ 勿漏負號；存在性與 $C^1$ 唯一性本課不證</td></tr>
-  <tr><td>五、反函數定理</td><td>$\det D\mathbf{F}(\mathbf{a})\ne 0 \implies D(\mathbf{F}^{-1})(\mathbf{b})=(D\mathbf{F}(\mathbf{a}))^{-1}$</td><td>保證局部雙射與 $C^1$ 反函數，不等於全域一對一（如極坐標變換）</td></tr>
+  <tr><td>四、隱函數定理</td><td>$\det D_{\mathbf{y}}\mathbf{F}\ne 0 \implies D\boldsymbol{\phi}=-(D_{\mathbf{y}}\mathbf{F})^{-1}D_{\mathbf{x}}\mathbf{F}$</td><td>單一方程式 $\frac{dy}{dx}=-\frac{F_x}{F_y}$ 勿漏負號；存在性、唯一性與 $C^1$ 性質已於定理 7 延伸框以壓縮映射定理自足證畢</td></tr>
+  <tr><td>五、反函數定理</td><td>$\det D\mathbf{F}(\mathbf{a})\ne 0 \implies D(\mathbf{F}^{-1})(\mathbf{b})=(D\mathbf{F}(\mathbf{a}))^{-1}$</td><td>保證局部雙射、開映射與 $C^1$ 反函數（與定理 7 完全等價），不等於全域一對一（如極坐標變換）</td></tr>
 </table>
 
 <div class="box ext">

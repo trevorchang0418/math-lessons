@@ -526,17 +526,75 @@ $$\phi(t) = f(a+th,\ b+tk), \qquad t\in[0,1].$$
 </div>
 
 <h3>2.3 延伸：$n$ 維 Hessian 特徵值判別法</h3>
-<p>當自變數增加到 $n\ge 3$ 個時，單靠行列式已不足以描述二次式的正負定性。我們先借用線性代數中「實對稱矩陣必可正交對角化、且特徵值全為實數」之結果，列出 $n$ 維二階偏導數判別法：</p>
+<p>當自變數增加到 $n\ge 3$ 個時，單靠行列式已不足以描述二次式的正負定性。結合「實對稱矩陣必可正交對角化、且特徵值全為實數」之譜定理，我們可將二階判別法推廣至任意 $n$ 維情形（實對稱矩陣譜定理與判別法之完整嚴格證明均收錄於定理下方摺疊區）：</p>
 
 <div class="box thm">
-  <span class="label">📐 定理 4（$n$ 維 Hessian 特徵值判別法，本課不證）</span>
-  <p>設 $f\in C^2(U)$（$U\subseteq\mathbb{R}^n$ 為開集），$\mathbf{a}\in U$ 為駐點（$\nabla f(\mathbf{a})=\mathbf{0}$）。設實對稱矩陣 $H_f(\mathbf{a})$ 的 $n$ 個實特徵值為 $\lambda_1,\lambda_2,\dots,\lambda_n$（先借用線性代數對稱矩陣正交對角化之理論，<strong>本課不證</strong>）：</p>
+  <span class="label">📐 定理 4（$n$ 維 Hessian 特徵值判別法）</span>
+  <p>設 $f\in C^2(U)$（$U\subseteq\mathbb{R}^n$ 為開集），$\mathbf{a}\in U$ 為駐點（$\nabla f(\mathbf{a})=\mathbf{0}$）。設實對稱矩陣 $H_f(\mathbf{a})$ 的 $n$ 個實特徵值為 $\lambda_1,\lambda_2,\dots,\lambda_n$（其存在性、正交對角化與本判別法之完整嚴格證明見下方摺疊區）：</p>
   <ol>
     <li>若所有 $\lambda_i \gt 0$（稱 $H_f(\mathbf{a})$ <strong>正定</strong>），則 $\mathbf{a}$ 為嚴格局部極小值點；</li>
     <li>若所有 $\lambda_i \lt 0$（稱 $H_f(\mathbf{a})$ <strong>負定</strong>），則 $\mathbf{a}$ 為嚴格局部極大值點；</li>
     <li>若同時存在 $\lambda_i \gt 0$ 與 $\lambda_j \lt 0$（稱 $H_f(\mathbf{a})$ <strong>不定</strong>），則 $\mathbf{a}$ 為鞍點；</li>
     <li>若至少有一個特徵值為 $0$，且不存在正負異號的特徵值（半正定或半負定，含零矩陣），則二階判別法失效。</li>
   </ol>
+</div>
+
+<div class="box ext">
+  <span class="label">🔬 進階嚴格證明：定理 4（含實對稱矩陣譜定理）完整證明</span>
+  <details><summary>展開實對稱矩陣譜定理與 $n$ 維 Hessian 特徵值判別法完整證明（零循環論證）</summary><div>
+    <p><strong>第一部分：引理（實對稱矩陣譜定理，Real Spectral Theorem）</strong>。對任意 $n\times n$ 實對稱矩陣 $A = A^T$，存在 $n\times n$ 正交矩陣 $Q$（滿足 $Q^T Q = Q Q^T = I_n$）與實對角矩陣 $\Lambda = \operatorname{diag}(\lambda_1,\dots,\lambda_n)$，使得 $A = Q\Lambda Q^T$（等價於 $Q^T A Q = \Lambda$），其中 $\lambda_1,\dots,\lambda_n\in\mathbb{R}$ 為 $A$ 的全部實特徵值。</p>
+    <p><strong>引理證明</strong>（對維度 $n$ 作數學歸納法；以下構造完全不使用後文之 Lagrange 乘數法，確保零循環論證）：</p>
+    <ul>
+      <li><strong>基底步（$n=1$）</strong>：若 $A=[a_{11}]$，取 $Q=[1]$、$\Lambda=A$，顯然 $Q^T Q=[1]$ 且 $A=Q\Lambda Q^T$ 直接成立。</li>
+      <li><strong>歸納步（設結論對 $(n-1)\times(n-1)$ 實對稱矩陣成立，$n\ge 2$）</strong>：
+        <ol>
+          <li><strong>存在實特徵值與單位特徵向量</strong>：考慮 $\mathbb{R}^n$ 中的單位球面 $S^{n-1} = \{\mathbf{u}\in\mathbb{R}^n \mid \|\mathbf{u}\| = 1\}$。因連續函數 $\mathbf{u}\mapsto\|\mathbf{u}\|^2$ 使補集 $\mathbb{R}^n\setminus S^{n-1} = \{\mathbf{u}\mid \|\mathbf{u}\|\lt 1\}\cup\{\mathbf{u}\mid \|\mathbf{u}\|\gt 1\}$ 為開集，故 $S^{n-1}$ 為閉集；又其上每點皆滿足 $\|\mathbf{u}\|=1\le 1$，故有界且非空（如 $(1,0,\dots,0)^T\in S^{n-1}$）。由<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課</a><strong>定理 1（Heine–Borel 緊緻性等價定理）</strong>，$S^{n-1}$ 為非空緊緻集。二次式函數 $q(\mathbf{u})=\mathbf{u}^T A\mathbf{u}=\sum_{i,j=1}^n a_{ij}u_i u_j$ 為多項式，在 $S^{n-1}$ 上處處連續，故由<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課</a><strong>定理 2（高維極值定理）</strong>，$q$ 在 $S^{n-1}$ 上必於某單位向量 $\mathbf{u}_1\in S^{n-1}$ 取得最大值 $\lambda_1 = \mathbf{u}_1^T A\mathbf{u}_1\in\mathbb{R}$。<br>
+          任取與 $\mathbf{u}_1$ 正交的向量 $\mathbf{v}\in\mathbf{u}_1^\perp$（即 $\mathbf{u}_1^T\mathbf{v}=0$）。對所有 $t\in\mathbb{R}$，因 $\|\mathbf{u}_1+t\mathbf{v}\|^2 = \|\mathbf{u}_1\|^2 + 2t\,\mathbf{u}_1^T\mathbf{v} + t^2\|\mathbf{v}\|^2 = 1 + t^2\|\mathbf{v}\|^2 \ge 1$，可定義單位球面上的實變數光滑曲線
+          $$\gamma(t) = \frac{\mathbf{u}_1 + t\mathbf{v}}{\sqrt{1 + t^2\|\mathbf{v}\|^2}} \in S^{n-1} \qquad (t\in\mathbb{R}),$$
+          並定義單變數函數
+          $$h(t) = q(\gamma(t)) = \frac{\mathbf{u}_1^T A\mathbf{u}_1 + 2t\,\mathbf{v}^T A\mathbf{u}_1 + t^2\,\mathbf{v}^T A\mathbf{v}}{1 + t^2\|\mathbf{v}\|^2},$$
+          其中用到 $A^T=A$ 使得純量 $\mathbf{u}_1^T A\mathbf{v} = (\mathbf{u}_1^T A\mathbf{v})^T = \mathbf{v}^T A^T\mathbf{u}_1 = \mathbf{v}^T A\mathbf{u}_1$。因 $\gamma(t)\in S^{n-1}$ 且 $\gamma(0)=\mathbf{u}_1$，故 $h(t)$ 在開區間 $\mathbb{R}$ 上的 $t=0$ 處取得最大值。由<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">本冊第 2 課</a><strong>定理 4（Fermat 內部極值定理）</strong>與商法則微分，在 $t=0$ 代入得
+          $$0 = h'(0) = 2\,\mathbf{v}^T A\mathbf{u}_1 \implies \mathbf{v}^T(A\mathbf{u}_1) = 0.$$
+          此式對一切 $\mathbf{v}\in\mathbf{u}_1^\perp$ 皆成立。將 $A\mathbf{u}_1$ 分解為 $A\mathbf{u}_1 = \lambda_1\mathbf{u}_1 + \mathbf{w}$，其中 $\mathbf{w} = A\mathbf{u}_1 - \lambda_1\mathbf{u}_1$ 滿足 $\mathbf{u}_1^T\mathbf{w} = \mathbf{u}_1^T A\mathbf{u}_1 - \lambda_1\|\mathbf{u}_1\|^2 = \lambda_1 - \lambda_1 = 0$，故 $\mathbf{w}\in\mathbf{u}_1^\perp$。取 $\mathbf{v}=\mathbf{w}$ 代入上式，得
+          $$\|\mathbf{w}\|^2 = \mathbf{w}^T(A\mathbf{u}_1 - \lambda_1\mathbf{u}_1) = \mathbf{w}^T A\mathbf{u}_1 - \lambda_1(\mathbf{w}^T\mathbf{u}_1) = 0.$$
+          因此 $\mathbf{w}=\mathbf{0}$，即 $A\mathbf{u}_1 = \lambda_1\mathbf{u}_1$。</li>
+          <li><strong>正交補空間不變性與歸納降維</strong>：因 $\mathbf{u}_1\ne\mathbf{0}$，其至少有一個分量非零（設第 $k$ 分量非零）；將 $\mathbf{u}_1$ 排在第一位、其後接標準基中去掉第 $k$ 個標準單位向量的其餘 $n-1$ 個向量，得一組有序的線性獨立基；依此順序執行 Gram–Schmidt 正交化（因 $\|\mathbf{u}_1\|=1$，第一個向量保持不變），即得 $\mathbb{R}^n$ 之一組單位正交基 $\{\mathbf{u}_1, \mathbf{e}_2, \dots, \mathbf{e}_n\}$。記 $E = (\mathbf{e}_2\ \cdots\ \mathbf{e}_n)$ 與正交矩陣 $P = (\mathbf{u}_1\ E)$（滿足 $P^T P = I_n$）。因 $A\mathbf{u}_1 = \lambda_1\mathbf{u}_1$ 且對 $j\ge 2$ 有 $\mathbf{e}_j^T A\mathbf{u}_1 = \lambda_1\mathbf{e}_j^T\mathbf{u}_1 = 0$，又由 $A^T=A$ 得 $\mathbf{u}_1^T A\mathbf{e}_j = (A\mathbf{u}_1)^T\mathbf{e}_j = \lambda_1\mathbf{u}_1^T\mathbf{e}_j = 0$，故
+          $$P^T A P = \begin{pmatrix} \lambda_1 & \mathbf{0}^T \\ \mathbf{0} & A_1 \end{pmatrix}, \qquad A_1 = E^T A E.$$
+          因 $A_1^T = (E^T A E)^T = E^T A^T E = A_1$，$A_1$ 為 $(n-1)\times(n-1)$ 實對稱矩陣。由歸納假設，存在 $(n-1)\times(n-1)$ 正交矩陣 $Q_1$ 使 $Q_1^T A_1 Q_1 = \operatorname{diag}(\lambda_2,\dots,\lambda_n)$。令
+          $$Q = P\begin{pmatrix} 1 & \mathbf{0}^T \\ \mathbf{0} & Q_1 \end{pmatrix},$$
+          驗證 $Q^T Q = \begin{pmatrix} 1 & \mathbf{0}^T \\ \mathbf{0} & Q_1^T \end{pmatrix} P^T P \begin{pmatrix} 1 & \mathbf{0}^T \\ \mathbf{0} & Q_1 \end{pmatrix} = I_n$，且
+          $$Q^T A Q = \begin{pmatrix} 1 & \mathbf{0}^T \\ \mathbf{0} & Q_1^T \end{pmatrix}\begin{pmatrix} \lambda_1 & \mathbf{0}^T \\ \mathbf{0} & A_1 \end{pmatrix}\begin{pmatrix} 1 & \mathbf{0}^T \\ \mathbf{0} & Q_1 \end{pmatrix} = \operatorname{diag}(\lambda_1,\lambda_2,\dots,\lambda_n) =: \Lambda,$$
+          因 $Q$ 為方陣且 $Q^TQ=I_n$，故 $Q$ 可逆、$Q^{-1}=Q^T$，從而 $QQ^T=I_n$，並由 $Q^TAQ=\Lambda$ 得 $A=Q\Lambda Q^T$ 與 $AQ=Q\Lambda$，即 $Q$ 的第 $i$ 行 $\mathbf{q}_i$ 滿足 $A\mathbf{q}_i=\lambda_i\mathbf{q}_i$。又 $\det(A-\lambda I_n)=\det\bigl(Q(\Lambda-\lambda I_n)Q^T\bigr)=\prod_{i=1}^n(\lambda_i-\lambda)$，所以 $\lambda_1,\dots,\lambda_n$ 恰為 $A$ 的全部特徵值。歸納完成。</li>
+        </ol>
+      </li>
+    </ul>
+    <p><strong>第二部分：$n$ 維二階泰勒公式與 Hessian 判別法證明</strong>。</p>
+    <p>因 $U\subseteq\mathbb{R}^n$ 為開集且 $\mathbf{a}\in U$，存在 $r\gt 0$ 使開球 $B_r(\mathbf{a})\subseteq U$。對任意滿足 $\|\mathbf{h}\|\lt r$ 的位移向量 $\mathbf{h}=(h_1,\dots,h_n)^T$，整條線段 $\mathbf{a}+t\mathbf{h}$（$t\in[0,1]$）皆落於 $U$ 內（事實上因 $\|\mathbf{h}\|\lt r$，存在 $\epsilon\gt 0$ 使 $t\in(-\epsilon,1+\epsilon)$ 時皆落於 $B_r(\mathbf{a})\subseteq U$ 內，故 $[0,1]$ 上每一點皆為內點）。定義單變數切片函數 $\phi(t)=f(\mathbf{a}+t\mathbf{h})$。因 $f\in C^2(U)$，由<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課</a><strong>定理 1（單參數路徑型多變數連鎖律）</strong>與<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課</a><strong>定理 6（Clairaut 定理）</strong>，算得</p>
+    $$\phi'(t) = \nabla f(\mathbf{a}+t\mathbf{h})\cdot\mathbf{h}, \qquad \phi''(t) = \mathbf{h}^T H_f(\mathbf{a}+t\mathbf{h})\mathbf{h}.$$
+    <p>因 $\phi\in C^2[0,1]$ 且駐點條件給出 $\phi'(0)=\nabla f(\mathbf{a})\cdot\mathbf{h}=0$，對 $\phi$ 套用<a href="lesson_8_冪級數、泰勒級數與收斂半徑.html">本冊第 8 課</a><strong>定理 9（帶 Lagrange 餘項的泰勒定理）</strong>（一階展開含二階餘項），存在 $\theta\in(0,1)$ 使得</p>
+    $$f(\mathbf{a}+\mathbf{h}) - f(\mathbf{a}) = \phi(1) - \phi(0) = \frac{1}{2}\mathbf{h}^T H_f(\mathbf{a}+\theta\mathbf{h})\mathbf{h} = \frac{1}{2}\mathbf{h}^T H_f(\mathbf{a})\mathbf{h} + R(\mathbf{h}),$$
+    <p>其中餘項為 $R(\mathbf{h}) = \dfrac{1}{2}\mathbf{h}^T\bigl(H_f(\mathbf{a}+\theta\mathbf{h}) - H_f(\mathbf{a})\bigr)\mathbf{h}$。記 $\Delta_{ij}(\mathbf{h}) = \bigl[H_f(\mathbf{a}+\theta\mathbf{h}) - H_f(\mathbf{a})\bigr]_{ij}$，對所有 $\mathbf{h}\ne\mathbf{0}$ 兩度套用 Cauchy–Schwarz 不等式得</p>
+    $$|R(\mathbf{h})| \le \frac{1}{2}\sum_{i,j=1}^n |\Delta_{ij}(\mathbf{h})|\,|h_i|\,|h_j| \le \frac{1}{2}\left(\sum_{i,j=1}^n \Delta_{ij}(\mathbf{h})^2\right)^{1/2}\|\mathbf{h}\|^2.$$
+    <p>因 $f\in C^2(U)$ 故各二階偏導數在 $\mathbf{a}$ 處連續，當 $\mathbf{h}\to\mathbf{0}$ 時 $\|\theta\mathbf{h}\|\lt\|\mathbf{h}\|\to 0$，於是每項 $\Delta_{ij}(\mathbf{h})\to 0$，從而證得</p>
+    $$\lim_{\mathbf{h}\to\mathbf{0}} \frac{|R(\mathbf{h})|}{\|\mathbf{h}\|^2} = 0.$$
+    <p>依第一部分引理，將實對稱矩陣 $H_f(\mathbf{a})$ 正交對角化為 $H_f(\mathbf{a}) = Q\Lambda Q^T$，其中 $Q=(\mathbf{q}_1\ \cdots\ \mathbf{q}_n)$ 為正交矩陣、$\Lambda=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$。令 $\mathbf{y}=Q^T\mathbf{h}=(y_1,\dots,y_n)^T$，則 $\|\mathbf{y}\|^2 = \mathbf{h}^T Q Q^T\mathbf{h} = \|\mathbf{h}\|^2$，且</p>
+    $$\mathbf{h}^T H_f(\mathbf{a})\mathbf{h} = \mathbf{y}^T\Lambda\mathbf{y} = \sum_{i=1}^n \lambda_i y_i^2.$$
+    <p>據此分四種情形完成證明：</p>
+    <ol>
+      <li><strong>所有 $\lambda_i\gt 0$（正定）</strong>：記 $\lambda_{\min}=\min_{1\le i\le n}\lambda_i\gt 0$，則 $\mathbf{h}^T H_f(\mathbf{a})\mathbf{h} \ge \lambda_{\min}\|\mathbf{y}\|^2 = \lambda_{\min}\|\mathbf{h}\|^2$。由 $\lim_{\mathbf{h}\to\mathbf{0}}\frac{|R(\mathbf{h})|}{\|\mathbf{h}\|^2}=0$，存在 $\delta\in(0,r)$ 使所有 $0\lt\|\mathbf{h}\|\lt\delta$ 皆滿足 $|R(\mathbf{h})|\le \frac{1}{4}\lambda_{\min}\|\mathbf{h}\|^2$，於是
+      $$f(\mathbf{a}+\mathbf{h}) - f(\mathbf{a}) \ge \frac{1}{2}\lambda_{\min}\|\mathbf{h}\|^2 - |R(\mathbf{h})| \ge \frac{1}{4}\lambda_{\min}\|\mathbf{h}\|^2 \gt 0,$$
+      證得 $\mathbf{a}$ 為嚴格局部極小值點。</li>
+      <li><strong>所有 $\lambda_i\lt 0$（負定）</strong>：記 $\lambda_{\max}=\max_{1\le i\le n}\lambda_i\lt 0$（故 $|\lambda_{\max}|=-\lambda_{\max}\gt 0$），則 $\mathbf{h}^T H_f(\mathbf{a})\mathbf{h} \le -|\lambda_{\max}|\|\mathbf{h}\|^2$。取 $\delta\in(0,r)$ 使 $0\lt\|\mathbf{h}\|\lt\delta$ 時 $|R(\mathbf{h})|\le \frac{1}{4}|\lambda_{\max}|\|\mathbf{h}\|^2$，則
+      $$f(\mathbf{a}+\mathbf{h}) - f(\mathbf{a}) \le -\frac{1}{2}|\lambda_{\max}|\|\mathbf{h}\|^2 + |R(\mathbf{h})| \le -\frac{1}{4}|\lambda_{\max}|\|\mathbf{h}\|^2 \lt 0,$$
+      證得 $\mathbf{a}$ 為嚴格局部極大值點。</li>
+      <li><strong>同時存在 $\lambda_p\gt 0$ 與 $\lambda_q\lt 0$（不定）</strong>：取 $Q$ 之第 $p$ 行單位特徵向量 $\mathbf{q}_p$（$H_f(\mathbf{a})\mathbf{q}_p=\lambda_p\mathbf{q}_p,\ \|\mathbf{q}_p\|=1$）。沿 $\mathbf{h}=t\mathbf{q}_p$ 取 $0\lt |t|\lt\delta$ 足夠小（$t\ne 0$）使 $|R(t\mathbf{q}_p)|\le \frac{1}{4}\lambda_p t^2$，得
+      $$f(\mathbf{a}+t\mathbf{q}_p) - f(\mathbf{a}) \ge \frac{1}{2}\lambda_p t^2 - \frac{1}{4}\lambda_p t^2 = \frac{1}{4}\lambda_p t^2 \gt 0.$$
+      類似地，沿第 $q$ 行單位特徵向量方向 $\mathbf{h}=t\mathbf{q}_q$，取 $0\lt |t|\lt\delta$ 足夠小（$t\ne 0$）使 $|R(t\mathbf{q}_q)|\le \frac{1}{4}|\lambda_q|t^2$，得
+      $$f(\mathbf{a}+t\mathbf{q}_q) - f(\mathbf{a}) \le -\frac{1}{2}|\lambda_q|t^2 + \frac{1}{4}|\lambda_q|t^2 = -\frac{1}{4}|\lambda_q|t^2 \lt 0.$$
+      故 $\mathbf{a}$ 的任意小鄰域內同時存在函數值嚴格大於與嚴格小於 $f(\mathbf{a})$ 的點，證得 $\mathbf{a}$ 為鞍點。</li>
+      <li><strong>半定退化情形失效</strong>：在 $\mathbb{R}^n$ 原點處，$f_1(\mathbf{x})=\sum_{i=1}^n x_i^4$（嚴格局部極小）、$f_2(\mathbf{x})=-\sum_{i=1}^n x_i^4$（嚴格局部極大）與 $f_3(\mathbf{x})=x_1^3$（在原點任意小鄰域內同時取正、負值，故為鞍點；對任何 $n\ge 1$ 皆有定義）三者之 Hessian 皆為零矩陣（特徵值全為 $0$），故判別法失效。$\blacksquare$</li>
+    </ol>
+  </div></details>
 </div>
 
 <p>在 $n=2$ 的特例下，兩特徵值滿足 $\lambda_1\lambda_2 = \det H_f = D$ 且 $\lambda_1+\lambda_2 = \operatorname{tr} H_f = f_{xx}+f_{yy}$：因此 $D\gt 0$ 等價於兩特徵值同號（再由 $f_{xx}$ 的正負決定皆正或皆負），$D\lt 0$ 等價於兩特徵值異號（鞍點），$D=0$ 則表示至少有一個特徵值為 $0$——定理 3 正是定理 4 在二維的具體化身！</p>
@@ -860,12 +918,36 @@ $$\nabla f(x_0,y_0) = \lambda\,\nabla g(x_0,y_0).$$
 </figure>
 
 <h3>4.4 推廣至三維雙約束與一般 $n$ 維多約束</h3>
-<p>當變數維度為 $n$ 且存在 $m$ 個等式約束（$m\lt n$）時，Lagrange 乘數法自然推廣如下（其嚴格存在性證明需用到高維隱函數定理與線性代數正交補空間定理）：</p>
+<p>當變數維度為 $n$ 且存在 $m$ 個等式約束（$1\le m\lt n$）時，Lagrange 乘數法可透過高維隱函數定理自然推廣如下（完整嚴格證明見定理下方摺疊區）：</p>
 
 <div class="box thm">
-  <span class="label">📐 定理 6（$n$ 維多約束 Lagrange 乘數定理，本課不證）</span>
-  <p>設開集 $U\subseteq\mathbb{R}^n$ 上的函數 $f,g_1,\dots,g_m\in C^1(U)$（$1\le m\lt n$）。設 $\mathbf{x}_0\in U$ 為 $f$ 在約束集合 $S=\{\mathbf{x}\in U\mid g_1(\mathbf{x})=\cdots=g_m(\mathbf{x})=0\}$ 上的局部極值點。若梯度向量組 $\nabla g_1(\mathbf{x}_0),\dots,\nabla g_m(\mathbf{x}_0)$ <strong>線性獨立</strong>（滿秩正規條件），則必存在實數 $\lambda_1,\dots,\lambda_m\in\mathbb{R}$ 使得（一般 $n$ 維多約束之存在性證明<strong>本課不證</strong>）：</p>
+  <span class="label">📐 定理 6（$n$ 維多約束 Lagrange 乘數定理）</span>
+  <p>設開集 $U\subseteq\mathbb{R}^n$ 上的函數 $f,g_1,\dots,g_m\in C^1(U)$（$1\le m\lt n$）。設 $\mathbf{x}_0\in U$ 為 $f$ 在約束集合 $S=\{\mathbf{x}\in U\mid g_1(\mathbf{x})=\cdots=g_m(\mathbf{x})=0\}$ 上的局部極值點。若梯度向量組 $\nabla g_1(\mathbf{x}_0),\dots,\nabla g_m(\mathbf{x}_0)$ <strong>線性獨立</strong>（滿秩正規條件），則必存在唯一的實數組 $\lambda_1,\dots,\lambda_m\in\mathbb{R}$ 使得：</p>
   $$\nabla f(\mathbf{x}_0) = \lambda_1\nabla g_1(\mathbf{x}_0) + \lambda_2\nabla g_2(\mathbf{x}_0) + \cdots + \lambda_m\nabla g_m(\mathbf{x}_0).$$
+</div>
+
+<div class="box ext">
+  <span class="label">🔬 進階嚴格證明：定理 6（$n$ 維多約束 Lagrange 乘數定理）完整證明</span>
+  <details><summary>展開 $n$ 維多約束 Lagrange 乘數定理完整證明（高維隱函數定理＋降維 Fermat 條件）</summary><div>
+    <p><strong>步驟 1（滿秩條件與變數重排）</strong>：將 $m$ 個約束函數合併為向量值函數 $\mathbf{g}=(g_1,\dots,g_m)^T:U\to\mathbb{R}^m$。其在 $\mathbf{x}_0$ 處的 $m\times n$ Jacobian 矩陣 $D\mathbf{g}(\mathbf{x}_0)$ 之 $m$ 個列向量即為 $\nabla g_1(\mathbf{x}_0)^T,\dots,\nabla g_m(\mathbf{x}_0)^T$。因這 $m$ 個列向量線性獨立，矩陣 $D\mathbf{g}(\mathbf{x}_0)$ 的列秩為 $m$；依線性代數基本事實「矩陣列秩等於行秩」（由高斯消去法化為簡化列階梯形時，主元列數等於主元行數），$D\mathbf{g}(\mathbf{x}_0)$ 必有 $m$ 個線性獨立的行向量。經由坐標置換（不影響極值性質、$C^1$ 光滑性與線性獨立性），將這 $m$ 個行對應的變數排至後方，記變數為 $\mathbf{x}=(\mathbf{u},\mathbf{v})\in\mathbb{R}^{n-m}\times\mathbb{R}^m$（相應地 $\mathbf{x}_0=(\mathbf{u}_0,\mathbf{v}_0)$），並將 Jacobian 矩陣分塊記為 $D\mathbf{g}(\mathbf{x}_0)=\begin{pmatrix} D_{\mathbf{u}}\mathbf{g}(\mathbf{x}_0) & D_{\mathbf{v}}\mathbf{g}(\mathbf{x}_0) \end{pmatrix}$，則 $m\times m$ 方陣 $D_{\mathbf{v}}\mathbf{g}(\mathbf{u}_0,\mathbf{v}_0)$ 可逆，即滿足</p>
+    $$\det D_{\mathbf{v}}\mathbf{g}(\mathbf{u}_0,\mathbf{v}_0) \ne 0.$$
+    <p><strong>步驟 2（套用高維隱函數定理）</strong>：因 $\mathbf{g}\in C^1(U)$、$\mathbf{g}(\mathbf{u}_0,\mathbf{v}_0)=\mathbf{0}$ 且 $\det D_{\mathbf{v}}\mathbf{g}(\mathbf{u}_0,\mathbf{v}_0)\ne 0$，由<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課</a><strong>定理 7（隱函數定理）</strong>，存在開鄰域 $W\subseteq\mathbb{R}^{n-m}$（含 $\mathbf{u}_0$）、$V\subseteq\mathbb{R}^m$（含 $\mathbf{v}_0$，且 $W\times V\subseteq U$）以及唯一的 $C^1$ 函數 $\boldsymbol{\phi}:W\to V$，使得 $\boldsymbol{\phi}(\mathbf{u}_0)=\mathbf{v}_0$、對一切 $\mathbf{u}\in W$ 皆有 $\mathbf{g}(\mathbf{u},\boldsymbol{\phi}(\mathbf{u}))=\mathbf{0}$，並且</p>
+    $$D\boldsymbol{\phi}(\mathbf{u}_0) = -\bigl[D_{\mathbf{v}}\mathbf{g}(\mathbf{x}_0)\bigr]^{-1} D_{\mathbf{u}}\mathbf{g}(\mathbf{x}_0).$$
+    <p><strong>步驟 3（無約束降維、Fermat 必要條件與乘數構造）</strong>：在開集 $W$ 上定義無約束複合函數 $h(\mathbf{u}) = f(\mathbf{u},\boldsymbol{\phi}(\mathbf{u}))$。因對所有 $\mathbf{u}\in W$ 皆有 $(\mathbf{u},\boldsymbol{\phi}(\mathbf{u}))\in S$，且 $\boldsymbol{\phi}$ 在 $\mathbf{u}_0$ 處連續並滿足 $\boldsymbol{\phi}(\mathbf{u}_0)=\mathbf{v}_0$，故當 $\mathbf{u}\in W$ 充分靠近 $\mathbf{u}_0$ 時，$(\mathbf{u},\boldsymbol{\phi}(\mathbf{u}))$ 必落於 $f|_S$ 在 $\mathbf{x}_0$ 之局部極值鄰域內，從而 $h$ 在開集 $W$ 的內點 $\mathbf{u}_0$ 處取得無約束局部極值。由本課<strong>定理 2（多變數 Fermat 必要條件</strong>，對各分量 $u_1,\dots,u_{n-m}$ 逐一套用第 2 課定理 4）與<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課</a><strong>定理 3（高維連鎖律）</strong>，得</p>
+    $$\begin{aligned}
+    \mathbf{0}^T = Dh(\mathbf{u}_0) &= D_{\mathbf{u}}f(\mathbf{x}_0) + D_{\mathbf{v}}f(\mathbf{x}_0)\,D\boldsymbol{\phi}(\mathbf{u}_0) \\
+    &= D_{\mathbf{u}}f(\mathbf{x}_0) - D_{\mathbf{v}}f(\mathbf{x}_0)\bigl[D_{\mathbf{v}}\mathbf{g}(\mathbf{x}_0)\bigr]^{-1} D_{\mathbf{u}}\mathbf{g}(\mathbf{x}_0).
+    \end{aligned}$$
+    <p>定義 $1\times m$ 列向量 $\boldsymbol{\lambda}^T = (\lambda_1,\dots,\lambda_m) := D_{\mathbf{v}}f(\mathbf{x}_0)\bigl[D_{\mathbf{v}}\mathbf{g}(\mathbf{x}_0)\bigr]^{-1}$。則一方面由定義本身右乘 $D_{\mathbf{v}}\mathbf{g}(\mathbf{x}_0)$ 即得</p>
+    $$D_{\mathbf{v}}f(\mathbf{x}_0) = \boldsymbol{\lambda}^T D_{\mathbf{v}}\mathbf{g}(\mathbf{x}_0),$$
+    <p>另一方面由上式移項即得</p>
+    $$D_{\mathbf{u}}f(\mathbf{x}_0) = \boldsymbol{\lambda}^T D_{\mathbf{u}}\mathbf{g}(\mathbf{x}_0).$$
+    <p>將 $\mathbf{u}$ 與 $\mathbf{v}$ 兩分塊合併（再還原原坐標順序），即得 $Df(\mathbf{x}_0) = \boldsymbol{\lambda}^T D\mathbf{g}(\mathbf{x}_0)$。兩邊取轉置即證得</p>
+    $$\nabla f(\mathbf{x}_0) = \sum_{j=1}^m \lambda_j \nabla g_j(\mathbf{x}_0).$$
+    <p><strong>步驟 4（乘數唯一性）</strong>：若另有實數組 $\mu_1,\dots,\mu_m\in\mathbb{R}$ 滿足同一等式，兩式相減得</p>
+    $$\sum_{j=1}^m (\lambda_j - \mu_j)\nabla g_j(\mathbf{x}_0) = \mathbf{0}.$$
+    <p>由 $\nabla g_1(\mathbf{x}_0),\dots,\nabla g_m(\mathbf{x}_0)$ 線性獨立即得 $\lambda_j = \mu_j$（$j=1,\dots,m$）。證畢。$\blacksquare$</p>
+  </div></details>
 </div>
 
 <p>在三維空間中最常見的兩種情形為：</p>

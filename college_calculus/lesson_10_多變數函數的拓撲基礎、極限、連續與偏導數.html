@@ -281,16 +281,115 @@
 <p>在一般拓撲空間裡驗證「任意開覆蓋都有有限子覆蓋」相當繁瑣，但歐氏空間 $\mathbb{R}^n$ 具有極為優美的結構：緊緻性完全等價於「閉且有界」。這就是分析學中著名的 Heine–Borel 定理，也是高維極值定理的基石。</p>
 
 <div class="box thm">
-  <span class="label">📐 定理 1（$\mathbb{R}^n$ 中的 Heine–Borel 緊緻性等價定理）</span>
-  <p>子集 $K\subseteq\mathbb{R}^n$ 為緊緻集，<strong>若且唯若</strong> $K$ 為<strong>閉集且有界集</strong>。</p>
-  <p>（註：此定理的完整證明須運用高維巢狀閉方體與實數完備性，<strong>本課不證</strong>，讀者可於高等微積分課程中修習完整證明。）</p>
+  <span class="label">📐 定理 1（$\mathbb{R}^n$ 中的 Bolzano–Weierstrass 與 Heine–Borel 緊緻性等價定理）</span>
+  <p>對任意子集 $K\subseteq\mathbb{R}^n$，以下三個條件互為等價：</p>
+  <ol>
+    <li><strong>閉且有界</strong>：$K$ 為閉集且為有界集；</li>
+    <li><strong>序列緊緻（sequentially compact）</strong>：對 $K$ 中的任意點列 $\{\mathbf{x}^{(k)}\}_{k=1}^\infty\subseteq K$，皆存在收斂子列 $\{\mathbf{x}^{(k_j)}\}_{j=1}^\infty$ 使得其極限 $\mathbf{p}=\lim_{j\to\infty}\mathbf{x}^{(k_j)}$ 屬於 $K$；</li>
+    <li><strong>開覆蓋緊緻（緊緻集）</strong>：對 $K$ 的任意開覆蓋 $\{U_\alpha\}_{\alpha\in I}$，皆存在有限子覆蓋。</li>
+  </ol>
+  <p>（註：完整嚴格證明——含高維 Bolzano–Weierstrass 引理與三條件等價推導——詳見下方延伸嚴格證明摺疊區。）</p>
+</div>
+
+<div class="box ext">
+  <span class="label">🔬 延伸嚴格證明：高維 Bolzano–Weierstrass 引理與定理 1（Heine–Borel 等價定理）</span>
+  <p>本區完全自足地從<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課〈實數完備性與極限嚴格理論〉</a>的阿基米德性質（定理 2）、單調有界收斂定理（定理 3）與一維 Bolzano–Weierstrass 定理（定理 4）出發，先建立向量數列收斂與高維 Bolzano–Weierstrass 引理，再嚴格證明定理 1 的三條件等價性。</p>
+  <details><summary>展開完整嚴格證明（引理＋三條件等價）</summary><div>
+    <p><strong>前置準備一：向量數列收斂與分量收斂的等價性。</strong><br>
+    稱 $\mathbb{R}^n$ 中的點列 $\{\mathbf{x}^{(k)}\}_{k=1}^\infty$（其中 $\mathbf{x}^{(k)}=(x_1^{(k)},\dots,x_n^{(k)})$）收斂至 $\mathbf{p}=(p_1,\dots,p_n)\in\mathbb{R}^n$，記為 $\lim_{k\to\infty}\mathbf{x}^{(k)}=\mathbf{p}$，是指實數列 $\{\|\mathbf{x}^{(k)}-\mathbf{p}\|\}$ 收斂至 $0$。對每個分量 $j\in\{1,\dots,n\}$，皆有基本不等式</p>
+    $$|x_j^{(k)}-p_j| \le \|\mathbf{x}^{(k)}-\mathbf{p}\| = \sqrt{\sum_{i=1}^n (x_i^{(k)}-p_i)^2} \le \sum_{i=1}^n |x_i^{(k)}-p_i|.$$
+    <p>因此：若 $\mathbf{x}^{(k)}\to\mathbf{p}$，由左側不等式與夾擠定理知每個實數列 $x_j^{(k)}\to p_j$；反之若對所有 $j=1,\dots,n$ 皆有 $x_j^{(k)}\to p_j$，由右側不等式與有限和極限知 $\|\mathbf{x}^{(k)}-\mathbf{p}\|\to 0$，即 $\mathbf{x}^{(k)}\to\mathbf{p}$。故<strong>向量數列收斂若且唯若各坐標分量實數列皆收斂</strong>。</p>
+
+    <p><strong>前置準備二：閉集的序列刻畫。</strong><br>
+    我們證明：$K\subseteq\mathbb{R}^n$ 為閉集，若且唯若凡收斂點列 $\{\mathbf{x}^{(k)}\}\subseteq K$（設 $\mathbf{x}^{(k)}\to\mathbf{p}\in\mathbb{R}^n$）皆滿足 $\mathbf{p}\in K$。</p>
+    <ul>
+      <li><strong>（$\Rightarrow$）</strong>：設 $K$ 為閉集且 $\{\mathbf{x}^{(k)}\}\subseteq K$ 收斂至 $\mathbf{p}$。反設 $\mathbf{p}\notin K$，則 $\mathbf{p}\in\mathbb{R}^n\setminus K$。因補集 $\mathbb{R}^n\setminus K$ 為開集，存在 $r\gt 0$ 使 $B_r(\mathbf{p})\subseteq\mathbb{R}^n\setminus K$（即 $B_r(\mathbf{p})\cap K=\emptyset$）。但由 $\mathbf{x}^{(k)}\to\mathbf{p}$，存在 $N$ 使對 $k\ge N$ 有 $\|\mathbf{x}^{(k)}-\mathbf{p}\|\lt r$，即 $\mathbf{x}^{(k)}\in B_r(\mathbf{p})\cap K$，矛盾！故 $\mathbf{p}\in K$。</li>
+      <li><strong>（$\Leftarrow$）</strong>：設 $K$ 包含其內所有收斂點列的極限。為證 $\mathbb{R}^n\setminus K$ 為開集，任取 $\mathbf{p}\in\mathbb{R}^n\setminus K$。反設對每個正整數 $k$ 皆有 $B_{1/k}(\mathbf{p})\cap K\ne\emptyset$，於是可選取 $\mathbf{x}^{(k)}\in B_{1/k}(\mathbf{p})\cap K$，滿足 $\|\mathbf{x}^{(k)}-\mathbf{p}\|\lt \frac{1}{k}\to 0$，即 $\mathbf{x}^{(k)}\to\mathbf{p}$。依假設必有 $\mathbf{p}\in K$，與 $\mathbf{p}\notin K$ 矛盾！故存在 $k$ 使 $B_{1/k}(\mathbf{p})\subseteq\mathbb{R}^n\setminus K$，即 $\mathbf{p}$ 為補集內點，從而 $K$ 為閉集。</li>
+    </ul>
+
+    <p><strong>引理（$\mathbb{R}^n$ Bolzano–Weierstrass 定理）</strong>：$\mathbb{R}^n$ 中的每個有界點列 $\{\mathbf{x}^{(k)}\}_{k=1}^\infty$ 必存在收斂子列。</p>
+    <p><em>引理證明（對坐標維度 $m=1,2,\dots,n$ 進行歸納萃取巢狀子列）</em>：因 $\{\mathbf{x}^{(k)}\}$ 有界，存在 $M\gt 0$ 使對所有 $k\ge 1$ 皆有 $\|\mathbf{x}^{(k)}\|\lt M$，故對每個坐標分量 $j\in\{1,\dots,n\}$ 皆有 $|x_j^{(k)}|\le\|\mathbf{x}^{(k)}\|\lt M$。</p>
+    <ul>
+      <li><strong>奠基步驟（$m=1$）</strong>：第 $1$ 個坐標構成有界實數列 $\{x_1^{(k)}\}_{k=1}^\infty$。由<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課</a><strong>定理 4（Bolzano–Weierstrass 定理）</strong>，存在嚴格遞增的正整數指標列 $\{k_r^{(1)}\}_{r=1}^\infty$，使得子列 $\{x_1^{(k_r^{(1)})}\}_{r=1}^\infty$ 收斂至某實數 $p_1\in\mathbb{R}$。</li>
+      <li><strong>歸納步驟</strong>：假設對某 $m\in\{1,\dots,n-1\}$，已構造嚴格遞增指標列 $\{k_r^{(m)}\}_{r=1}^\infty$，使得對所有 $j\in\{1,\dots,m\}$ 皆有 $\lim_{r\to\infty} x_j^{(k_r^{(m)})}=p_j\in\mathbb{R}$。考察第 $m+1$ 坐標在此指標列下的子列 $\{x_{m+1}^{(k_r^{(m)})}\}_{r=1}^\infty$，其仍受限於 $(-M,M)$ 內故有界。再次套用第 1 課定理 4，從 $\{k_r^{(m)}\}_{r=1}^\infty$ 中萃取嚴格遞增子指標列 $\{k_r^{(m+1)}\}_{r=1}^\infty$，使 $\lim_{r\to\infty} x_{m+1}^{(k_r^{(m+1)})}=p_{m+1}\in\mathbb{R}$。由於收斂實數列的任意子列仍收斂至原極限，前 $m$ 個坐標在 $\{k_r^{(m+1)}\}_{r=1}^\infty$ 下仍分別收斂至 $p_1,\dots,p_m$。</li>
+      <li><strong>結論（$m=n$）</strong>：經 $n$ 步歸納後得子列 $\{\mathbf{x}^{(k_r^{(n)})}\}_{r=1}^\infty$，其全部 $n$ 個坐標分別收斂至 $p_1,\dots,p_n$。由前置準備一，此子列收斂至 $\mathbf{p}=(p_1,\dots,p_n)\in\mathbb{R}^n$。</li>
+    </ul>
+
+    <p><strong>第一部分：證明 (1) 閉且有界 $\iff$ (2) 序列緊緻。</strong></p>
+    <ul>
+      <li><strong>(1) $\Rightarrow$ (2)</strong>：設 $K$ 為閉集且有界集，任取點列 $\{\mathbf{x}^{(k)}\}\subseteq K$。因 $K$ 有界，點列 $\{\mathbf{x}^{(k)}\}$ 有界，由上述高維 Bolzano–Weierstrass 引理存在收斂子列 $\mathbf{x}^{(k_j)}\to\mathbf{p}\in\mathbb{R}^n$。又因 $K$ 為閉集，由前置準備二知 $\mathbf{p}\in K$。故 $K$ 序列緊緻。</li>
+      <li><strong>(2) $\Rightarrow$ (1)</strong>：設 $K$ 為序列緊緻。
+        <ul>
+          <li><em>證有界</em>：反設 $K$ 無界，則對每個 $k\in\mathbb{Z}^+$ 皆存在 $\mathbf{x}^{(k)}\in K$ 滿足 $\|\mathbf{x}^{(k)}\|\gt k$。由序列緊緻性，存在收斂子列 $\mathbf{x}^{(k_j)}\to\mathbf{p}\in K$。當 $j$ 足夠大時 $\|\mathbf{x}^{(k_j)}-\mathbf{p}\|\lt 1$，由三角不等式得 $k_j\lt\|\mathbf{x}^{(k_j)}\|\le\|\mathbf{x}^{(k_j)}-\mathbf{p}\|+\|\mathbf{p}\|\lt 1+\|\mathbf{p}\|$，與 $k_j\ge j\to\infty$ 矛盾！故 $K$ 有界。</li>
+          <li><em>證閉集</em>：任取收斂點列 $\{\mathbf{x}^{(k)}\}\subseteq K$ 且設 $\mathbf{x}^{(k)}\to\mathbf{p}\in\mathbb{R}^n$。由序列緊緻性，存在子列 $\mathbf{x}^{(k_j)}\to\mathbf{q}\in K$；但原數列的極限唯一，其子列必收斂至 $\mathbf{p}$，故 $\mathbf{p}=\mathbf{q}\in K$。由前置準備二知 $K$ 為閉集。</li>
+        </ul>
+      </li>
+    </ul>
+
+    <p><strong>第二部分：證明 (1) 閉且有界 $\iff$ (3) 開覆蓋緊緻。</strong></p>
+    <ul>
+      <li><strong>(1) $\Rightarrow$ (3)</strong>：若 $K=\emptyset$，取空子覆蓋即證。設 $K\ne\emptyset$ 為閉且有界集，則存在 $M\gt 0$ 使 $K\subseteq B_M(\mathbf{0})\subseteq Q_0=[-M,M]^n$。反設存在 $K$ 的開覆蓋 $\mathcal{U}=\{U_\alpha\}_{\alpha\in I}$ 沒有任何有限子覆蓋。<br>
+      我們以歸納法構造一列巢狀閉方體 $Q_0\supseteq Q_1\supseteq Q_2\supseteq\cdots$，其中 $Q_k=\prod_{j=1}^n [a_{k,j},b_{k,j}]$ 的各邊長皆為 $b_{k,j}-a_{k,j}=\dfrac{2M}{2^k}$，且 $K\cap Q_k$ 無法被 $\mathcal{U}$ 中有限個開集覆蓋：$k=0$ 時 $K\cap Q_0=K$ 依反設成立；若已構造出 $Q_k$，將其每個坐標閉區間二等分，便把 $Q_k$ 劃分為 $2^n$ 個邊長減半的閉子方體。若這 $2^n$ 個子方體與 $K$ 的交集皆各自有有限子覆蓋，則其聯集即構成 $K\cap Q_k$ 的有限子覆蓋，矛盾！故必至少存在一個閉子方體，記為 $Q_{k+1}$，使得 $K\cap Q_{k+1}$ 無法被 $\mathcal{U}$ 有限覆蓋（特別地 $K\cap Q_{k+1}\ne\emptyset$）。<br>
+      對每個坐標 $j\in\{1,\dots,n\}$，左端點數列 $\{a_{k,j}\}_{k=0}^\infty$ 單調遞增且有上界 $M$，右端點數列 $\{b_{k,j}\}_{k=0}^\infty$ 單調遞減且有下界 $-M$。由<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課</a><strong>定理 3（單調有界收斂定理）</strong>，兩者皆收斂；又因 $b_{k,j}-a_{k,j}=\dfrac{2M}{2^k}\to 0$，兩者收斂至同一極限 $p_j\in\mathbb{R}$，且對所有 $k\ge 0$ 皆滿足 $a_{k,j}\le p_j\le b_{k,j}$（即一維閉區間套性質 $\bigcap_{k=0}^\infty [a_{k,j},b_{k,j}]=\{p_j\}$）。<br>
+      令 $\mathbf{p}=(p_1,\dots,p_n)\in\bigcap_{k=0}^\infty Q_k$。對任意 $\mathbf{x}\in Q_k$，各分量滿足 $|x_j-p_j|\le\dfrac{2M}{2^k}$，故
+      $$\|\mathbf{x}-\mathbf{p}\| = \sqrt{\sum_{j=1}^n (x_j-p_j)^2} \le \frac{2M\sqrt{n}}{2^k}.$$
+      對每個 $k$ 任取 $\mathbf{x}^{(k)}\in K\cap Q_k$（非空），上式給出 $\|\mathbf{x}^{(k)}-\mathbf{p}\|\le\dfrac{2M\sqrt{n}}{2^k}\to 0$，即 $\mathbf{x}^{(k)}\to\mathbf{p}$。因 $K$ 為閉集，由前置準備二得 $\mathbf{p}\in K$。因 $\mathcal{U}$ 覆蓋 $K$，存在開集 $U_{\alpha_0}\in\mathcal{U}$ 使 $\mathbf{p}\in U_{\alpha_0}$，從而存在 $r\gt 0$ 使 $B_r(\mathbf{p})\subseteq U_{\alpha_0}$。取足夠大的 $k_0$ 使 $\dfrac{2M\sqrt{n}}{2^{k_0}}\lt r$，則對所有 $\mathbf{x}\in Q_{k_0}$ 皆有 $\|\mathbf{x}-\mathbf{p}\|\lt r$，於是
+      $$K\cap Q_{k_0} \subseteq Q_{k_0} \subseteq B_r(\mathbf{p}) \subseteq U_{\alpha_0},$$
+      這表示單一個開集 $\{U_{\alpha_0}\}$ 便已覆蓋 $K\cap Q_{k_0}$，與構造矛盾！故必存在有限子覆蓋。</li>
+      <li><strong>(3) $\Rightarrow$ (1)</strong>：設 $K$ 為開覆蓋緊緻集。若 $K=\emptyset$，空集同時為閉集（其補集 $\mathbb{R}^n$ 為開集）且為有界集（$\emptyset\subseteq B_1(\mathbf{0})$），結論成立；以下設 $K\ne\emptyset$，故任何覆蓋 $K$ 的有限子覆蓋皆至少包含 $1$ 個開集（$s\ge 1$）。
+        <ul>
+          <li><em>證有界</em>：對每個正整數 $m$，開球 $B_m(\mathbf{0})$ 為開集（對任一點 $\mathbf{y}\in B_m(\mathbf{0})$ 取 $\rho=m-\|\mathbf{y}\|\gt 0$，由三角不等式知 $B_\rho(\mathbf{y})\subseteq B_m(\mathbf{0})$）。因 $\{B_m(\mathbf{0})\}_{m=1}^\infty$ 覆蓋整個 $\mathbb{R}^n$，必覆蓋 $K$。由緊緻性存在有限子覆蓋 $K\subseteq\bigcup_{j=1}^s B_{m_j}(\mathbf{0})$，令 $M=\max(m_1,\dots,m_s)$，即得 $K\subseteq B_M(\mathbf{0})$，故 $K$ 有界。</li>
+          <li><em>證閉集</em>：為證 $\mathbb{R}^n\setminus K$ 為開集，任取 $\mathbf{p}\in\mathbb{R}^n\setminus K$。對每個正整數 $m$ 定義 $U_m=\{\mathbf{x}\in\mathbb{R}^n\mid \|\mathbf{x}-\mathbf{p}\|\gt 1/m\}$。對任意 $\mathbf{y}\in U_m$，令 $\rho=\|\mathbf{y}-\mathbf{p}\|-1/m\gt 0$，則對 $\mathbf{x}\in B_\rho(\mathbf{y})$ 由三角不等式得 $\|\mathbf{x}-\mathbf{p}\|\ge\|\mathbf{y}-\mathbf{p}\|-\|\mathbf{x}-\mathbf{y}\|\gt\|\mathbf{y}-\mathbf{p}\|-\rho=1/m$，故 $B_\rho(\mathbf{y})\subseteq U_m$，即每個 $U_m$ 皆為開集。因 $\mathbf{p}\notin K$，對每點 $\mathbf{x}\in K$ 皆有 $\|\mathbf{x}-\mathbf{p}\|\gt 0$，由第 1 課定理 2（阿基米德性質）存在 $m$ 使 $\|\mathbf{x}-\mathbf{p}\|\gt 1/m$，故 $\{U_m\}_{m=1}^\infty$ 為 $K$ 的開覆蓋。由緊緻性取有限子覆蓋 $K\subseteq\bigcup_{j=1}^s U_{m_j}$，令 $m_0=\max(m_1,\dots,m_s)$，因 $U_1\subseteq U_2\subseteq\cdots$，故 $K\subseteq U_{m_0}$。這蘊含 $B_{1/m_0}(\mathbf{p})\cap K=\emptyset$，即 $B_{1/m_0}(\mathbf{p})\subseteq\mathbb{R}^n\setminus K$。因此 $\mathbb{R}^n\setminus K$ 為開集，$K$ 為閉集。 $\blacksquare$</li>
+        </ul>
+      </li>
+    </ul>
+  </div></details>
 </div>
 
 <div class="box thm">
   <span class="label">📐 定理 2（高維極值定理，Extreme Value Theorem）</span>
-  <p>設 $K\subseteq\mathbb{R}^n$ 為非空緊緻集（即非空、閉且有界），且函數 $f:K\to\mathbb{R}$ 在 $K$ 上處處連續。則 $f$ 在 $K$ 上必達到全域最大值與全域最小值，亦即存在 $\mathbf{p}_{\min},\,\mathbf{p}_{\max}\in K$ 使得對所有 $\mathbf{x}\in K$ 皆有</p>
+  <p>設 $K\subseteq\mathbb{R}^n$ 為<strong>非空</strong>緊緻集（即非空、閉且有界），且函數 $f:K\to\mathbb{R}$ 在 $K$ 上處處連續（連續性之 $\varepsilon$-$\delta$ 嚴格定義見第四節定義 7）。則 $f$ 在 $K$ 上必達到全域最大值與全域最小值，亦即存在 $\mathbf{p}_{\min},\,\mathbf{p}_{\max}\in K$ 使得對所有 $\mathbf{x}\in K$ 皆有</p>
   $$f(\mathbf{p}_{\min}) \le f(\mathbf{x}) \le f(\mathbf{p}_{\max}).$$
-  <p>（註：此定理為<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課〈實數完備性與極限嚴格理論〉</a>中單變數閉區間極值定理的高維推廣，其嚴格證明須搭配 Bolzano–Weierstrass 緊緻列性質，<strong>本課不證</strong>，後續將於多變數極值章節直接應用。）</p>
+  <p>（註：此定理為<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課〈實數完備性與極限嚴格理論〉</a>定理 7 的高維推廣，完整嚴格證明詳見下方延伸嚴格證明摺疊區。）</p>
+</div>
+
+<div class="box ext">
+  <span class="label">🔬 延伸嚴格證明：定理 2（高維極值定理）</span>
+  <p>結合定理 1 的序列緊緻性與<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課</a>的實數完備性公理，以下分步證明高維極值定理。</p>
+  <details><summary>展開完整嚴格證明</summary><div>
+    <p><strong>預備（連續 $\Rightarrow$ 序列連續）</strong>：設 $f:K\to\mathbb{R}$ 在點 $\mathbf{p}\in K$ 連續，即對任意 $\varepsilon\gt 0$ 皆存在 $\delta\gt 0$ 使 $\mathbf{x}\in K$ 且 $\|\mathbf{x}-\mathbf{p}\|\lt\delta \implies |f(\mathbf{x})-f(\mathbf{p})|\lt\varepsilon$。若點列 $\{\mathbf{x}^{(k)}\}\subseteq K$ 收斂至 $\mathbf{p}$，則對上述 $\delta\gt 0$ 存在 $N$ 使當 $k\ge N$ 時 $\|\mathbf{x}^{(k)}-\mathbf{p}\|\lt\delta$，從而 $|f(\mathbf{x}^{(k)})-f(\mathbf{p})|\lt\varepsilon$。此即證明 $\lim_{k\to\infty} f(\mathbf{x}^{(k)})=f(\mathbf{p})$。</p>
+
+    <p><strong>第一步：反證法證明 $f$ 在 $K$ 上有界。</strong></p>
+    <ul>
+      <li><em>證有上界</em>：反設 $f$ 在 $K$ 上無上界，則對每個 $k\in\mathbb{Z}^+$ 皆存在 $\mathbf{x}^{(k)}\in K$ 使 $f(\mathbf{x}^{(k)})\gt k$。因 $K$ 為緊緻集，由定理 1（序列緊緻性）存在收斂子列 $\mathbf{x}^{(k_j)}\to\mathbf{p}\in K$。由預備之序列連續性知 $\lim_{j\to\infty} f(\mathbf{x}^{(k_j)})=f(\mathbf{p})\in\mathbb{R}$，故取 $\varepsilon=1$ 存在 $J$ 使對所有 $j\ge J$ 皆有 $f(\mathbf{x}^{(k_j)})\lt f(\mathbf{p})+1$。然而 $f(\mathbf{x}^{(k_j)})\gt k_j\ge j$，當 $j\gt\max(J, f(\mathbf{p})+1)$ 時即生矛盾！故 $f$ 在 $K$ 上有上界。</li>
+      <li><em>證有下界</em>：反設 $f$ 在 $K$ 上無下界，則對每個 $k\in\mathbb{Z}^+$ 皆存在 $\mathbf{y}^{(k)}\in K$ 使 $f(\mathbf{y}^{(k)})\lt -k$。由定理 1 取收斂子列 $\mathbf{y}^{(k_j)}\to\mathbf{q}\in K$，由序列連續性得 $\lim_{j\to\infty} f(\mathbf{y}^{(k_j)})=f(\mathbf{q})$，對足夠大的 $j$ 有 $f(\mathbf{y}^{(k_j)})\gt f(\mathbf{q})-1$，與 $f(\mathbf{y}^{(k_j)})\lt -k_j\le -j$ 矛盾！故 $f$ 在 $K$ 上亦有下界。</li>
+    </ul>
+
+    <p><strong>第二步：證明全域最大值必在 $K$ 中達到。</strong><br>
+    因 $K\ne\emptyset$ 且值域 $f(K)=\{f(\mathbf{x})\mid \mathbf{x}\in K\}\subseteq\mathbb{R}$ 有上界，由<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課</a>的<strong>實數完備性公理（最小上界公理）</strong>，上確界 $M=\sup_{\mathbf{x}\in K} f(\mathbf{x})\in\mathbb{R}$ 存在。依最小上界定義，對每個 $k\in\mathbb{Z}^+$，$M-\dfrac{1}{k}$ 不是 $f(K)$ 的上界，故必存在 $\mathbf{x}^{(k)}\in K$ 使得</p>
+    $$M - \frac{1}{k} \lt f(\mathbf{x}^{(k)}) \le M.$$
+    <p>由定理 1 的序列緊緻性，存在收斂子列 $\mathbf{x}^{(k_j)}\to\mathbf{p}_{\max}\in K$。一方面由序列連續性得 $\lim_{j\to\infty} f(\mathbf{x}^{(k_j)})=f(\mathbf{p}_{\max})$；另一方面因 $M-\frac{1}{k_j}\lt f(\mathbf{x}^{(k_j)})\le M$ 且 $\lim_{j\to\infty}(M-\frac{1}{k_j})=M$，由數列夾擠定理得 $\lim_{j\to\infty} f(\mathbf{x}^{(k_j)})=M$。由數列極限唯一性知 $f(\mathbf{p}_{\max})=M$，且對所有 $\mathbf{x}\in K$ 皆有 $f(\mathbf{x})\le M=f(\mathbf{p}_{\max})$。</p>
+
+    <p><strong>第三步：證明全域最小值必在 $K$ 中達到。</strong><br>
+    考慮函數 $g:K\to\mathbb{R}$ 定義為 $g(\mathbf{x})=-f(\mathbf{x})$。對任意 $\mathbf{x},\mathbf{p}\in K$ 皆有 $|g(\mathbf{x})-g(\mathbf{p})|=|f(\mathbf{x})-f(\mathbf{p})|$，故 $g$ 在 $K$ 上亦處處連續。對 $g$ 套用上述第二步，存在 $\mathbf{p}_{\min}\in K$ 使得對所有 $\mathbf{x}\in K$ 皆有 $g(\mathbf{x})\le g(\mathbf{p}_{\min})$，即 $-f(\mathbf{x})\le -f(\mathbf{p}_{\min})$；兩端同乘 $-1$ 即得 $f(\mathbf{p}_{\min})\le f(\mathbf{x})$ 對所有 $\mathbf{x}\in K$ 恆成立。 $\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box thm">
+  <span class="label">📐 推論（高維 Cantor 均勻連續定理）</span>
+  <p><strong>定義（多變數函數的均勻連續性）</strong>：設 $K\subseteq\mathbb{R}^n$，$f:K\to\mathbb{R}$。若對任意 $\varepsilon\gt 0$，皆存在<strong>僅與 $\varepsilon$ 有關（與點的位置無關）</strong>的 $\delta\gt 0$，使得對任意 $\mathbf{x},\mathbf{y}\in K$ 皆滿足</p>
+  $$\|\mathbf{x}-\mathbf{y}\|\lt\delta \implies |f(\mathbf{x})-f(\mathbf{y})|\lt\varepsilon,$$
+  <p>則稱 $f$ 在集合 $K$ 上<strong>均勻連續（uniformly continuous）</strong>。</p>
+  <p><strong>推論</strong>：若 $K\subseteq\mathbb{R}^n$ 為閉且有界集（緊緻集），且 $f:K\to\mathbb{R}$ 在 $K$ 上處處連續，則 $f$ 在 $K$ 上必<strong>均勻連續</strong>。</p>
+  <details><summary>看完整嚴格證明</summary><div>
+    <p>若 $K=\emptyset$，均勻連續性條件空洞成立。設 $K\ne\emptyset$，用反證法：假設 $f$ 在 $K$ 上非均勻連續。依定義的邏輯否定，存在某個 $\varepsilon_0\gt 0$，使得對每個正整數 $k\in\mathbb{Z}^+$（取 $\delta=\frac{1}{k}$）皆存在兩點 $\mathbf{p}_k,\mathbf{q}_k\in K$ 滿足</p>
+    $$\|\mathbf{p}_k-\mathbf{q}_k\|\lt\frac{1}{k} \qquad\text{但}\qquad |f(\mathbf{p}_k)-f(\mathbf{q}_k)|\ge \varepsilon_0.$$
+    <p>由於 $K$ 為緊緻集，由定理 1（序列緊緻性），點列 $\{\mathbf{p}_k\}$ 存在收斂子列 $\mathbf{p}_{k_j}\to\mathbf{p}\in K$。對對應的子列 $\{\mathbf{q}_{k_j}\}$，由歐氏距離的三角不等式得</p>
+    $$0 \le \|\mathbf{q}_{k_j}-\mathbf{p}\| \le \|\mathbf{q}_{k_j}-\mathbf{p}_{k_j}\| + \|\mathbf{p}_{k_j}-\mathbf{p}\| \lt \frac{1}{k_j} + \|\mathbf{p}_{k_j}-\mathbf{p}\| \xrightarrow{j\to\infty} 0,$$
+    <p>由夾擠定理知 $\mathbf{q}_{k_j}\to\mathbf{p}$。因為 $f$ 在 $\mathbf{p}\in K$ 處連續，由序列連續性有 $\lim_{j\to\infty} f(\mathbf{p}_{k_j})=f(\mathbf{p})$ 且 $\lim_{j\to\infty} f(\mathbf{q}_{k_j})=f(\mathbf{p})$。再套用三角不等式：</p>
+    $$0 \le |f(\mathbf{p}_{k_j})-f(\mathbf{q}_{k_j})| \le |f(\mathbf{p}_{k_j})-f(\mathbf{p})| + |f(\mathbf{p})-f(\mathbf{q}_{k_j})| \xrightarrow{j\to\infty} 0,$$
+    <p>由此推得 $\lim_{j\to\infty} |f(\mathbf{p}_{k_j})-f(\mathbf{q}_{k_j})|=0$，與對所有 $j$ 恆有 $|f(\mathbf{p}_{k_j})-f(\mathbf{q}_{k_j})|\ge \varepsilon_0\gt 0$ 矛盾！故 $f$ 在 $K$ 上必均勻連續。 $\blacksquare$</p>
+  </div></details>
 </div>
 
 <div class="box ex">
@@ -388,13 +487,21 @@
 </div>
 
 <div class="box thm">
-  <span class="label">📐 定理 3（多變數極限的唯一性與夾擠定理）</span>
-  <p>設 $\mathbf{p}$ 為 $D\subseteq\mathbb{R}^n$ 的聚點，$f,g,h:D\to\mathbb{R}$。</p>
+  <span class="label">📐 定理 3（多變數極限的唯一性、夾擠定理與四則運算）</span>
+  <p>設 $\mathbf{p}$ 為 $D\subseteq\mathbb{R}^n$ 的聚點，$f,g,h:D\to\mathbb{R}$，$c\in\mathbb{R}$ 為常數。</p>
   <ol>
     <li><strong>唯一性</strong>：若 $\lim_{\mathbf{x}\to\mathbf{p}} f(\mathbf{x})=L_1$ 且 $\lim_{\mathbf{x}\to\mathbf{p}} f(\mathbf{x})=L_2$，則 $L_1=L_2$。</li>
     <li><strong>夾擠定理（Squeeze Theorem）</strong>：若存在 $r\gt 0$ 使對所有 $\mathbf{x}\in B_r^*(\mathbf{p})\cap D$ 皆有 $g(\mathbf{x})\le f(\mathbf{x})\le h(\mathbf{x})$，且 $\lim_{\mathbf{x}\to\mathbf{p}} g(\mathbf{x}) = \lim_{\mathbf{x}\to\mathbf{p}} h(\mathbf{x}) = L$，則 $\lim_{\mathbf{x}\to\mathbf{p}} f(\mathbf{x}) = L$。</li>
+    <li><strong>四則運算法則</strong>：若 $\lim_{\mathbf{x}\to\mathbf{p}} f(\mathbf{x})=L$ 且 $\lim_{\mathbf{x}\to\mathbf{p}} g(\mathbf{x})=M$，則：
+      <ul>
+        <li><strong>和與差</strong>：$\lim_{\mathbf{x}\to\mathbf{p}} \bigl(f(\mathbf{x}) \pm g(\mathbf{x})\bigr) = L \pm M$；</li>
+        <li><strong>常數倍</strong>：$\lim_{\mathbf{x}\to\mathbf{p}} \bigl(c\,f(\mathbf{x})\bigr) = cL$；</li>
+        <li><strong>積</strong>：$\lim_{\mathbf{x}\to\mathbf{p}} \bigl(f(\mathbf{x})g(\mathbf{x})\bigr) = LM$；</li>
+        <li><strong>商</strong>：若 $M\ne 0$，則存在 $\delta_1\gt 0$ 使在去心鄰域 $D'=B_{\delta_1}^*(\mathbf{p})\cap D$ 上恆有 $g(\mathbf{x})\ne 0$（商函數在 $D'$ 上有定義且 $\mathbf{p}$ 仍為 $D'$ 的聚點），且 $\lim_{\mathbf{x}\to\mathbf{p}} \dfrac{f(\mathbf{x})}{g(\mathbf{x})} = \dfrac{L}{M}$。</li>
+      </ul>
+    </li>
   </ol>
-  <details><summary>看完整證明</summary><div>
+  <details><summary>看 (1)、(2) 完整證明</summary><div>
     <p><strong>證明 (1)</strong>：反設 $L_1\ne L_2$，令 $\varepsilon = \dfrac{|L_1-L_2|}{2}\gt 0$。由極限定義，存在 $\delta_1,\delta_2\gt 0$ 使 $0\lt\|\mathbf{x}-\mathbf{p}\|\lt\delta_1$ 時 $|f(\mathbf{x})-L_1|\lt\varepsilon$，且 $0\lt\|\mathbf{x}-\mathbf{p}\|\lt\delta_2$ 時 $|f(\mathbf{x})-L_2|\lt\varepsilon$。取 $\delta=\min(\delta_1,\delta_2)\gt 0$。因 $\mathbf{p}$ 為 $D$ 的聚點，必存在 $\mathbf{x}_0\in B_\delta^*(\mathbf{p})\cap D$。對此點套用三角不等式：</p>
     $$|L_1-L_2| \le |L_1 - f(\mathbf{x}_0)| + |f(\mathbf{x}_0) - L_2| \lt \varepsilon + \varepsilon = |L_1-L_2|,$$
     <p>矛盾！故 $L_1=L_2$。</p>
@@ -409,7 +516,56 @@
   </div></details>
 </div>
 
-<p>同樣地，若 $\lim_{\mathbf{x}\to\mathbf{p}} f(\mathbf{x})=L$ 且 $\lim_{\mathbf{x}\to\mathbf{p}} g(\mathbf{x})=M$，則其和、差、積的極限分別為 $L\pm M$、$LM$，且當 $M\ne 0$ 時商的極限為 $L/M$（證明架構與單變數 $\varepsilon$-$\delta$ 四則極限法完全平行，僅需將 $|x-a|$ 換成 $\|\mathbf{x}-\mathbf{p}\|$，<strong>本課不證</strong>）。</p>
+<div class="box ext">
+  <span class="label">🔬 延伸嚴格證明：定理 3(3) 多變數極限四則運算（$\varepsilon$-$\delta$ 完整推導）</span>
+  <p>以下完整給出多變數極限和、常數倍、差、積與商（$M\ne 0$）的 $\varepsilon$-$\delta$ 嚴格證明，特別注意積的局部有界控制與商的去心鄰域非零保證。</p>
+  <details><summary>展開 (3) 四則運算完整 $\varepsilon$-$\delta$ 證明</summary><div>
+    <p><strong>一、和（$\lim_{\mathbf{x}\to\mathbf{p}}(f(\mathbf{x})+g(\mathbf{x}))=L+M$）</strong>：<br>
+    任給 $\varepsilon\gt 0$。因 $\lim_{\mathbf{x}\to\mathbf{p}} f(\mathbf{x})=L$ 與 $\lim_{\mathbf{x}\to\mathbf{p}} g(\mathbf{x})=M$，分別存在 $\delta_1,\delta_2\gt 0$ 使對所有 $\mathbf{x}\in D$：</p>
+    <ul>
+      <li>$0\lt\|\mathbf{x}-\mathbf{p}\|\lt\delta_1 \implies |f(\mathbf{x})-L|\lt\dfrac{\varepsilon}{2}$；</li>
+      <li>$0\lt\|\mathbf{x}-\mathbf{p}\|\lt\delta_2 \implies |g(\mathbf{x})-M|\lt\dfrac{\varepsilon}{2}$。</li>
+    </ul>
+    <p>取 $\delta=\min(\delta_1,\delta_2)\gt 0$。對所有 $\mathbf{x}\in B_\delta^*(\mathbf{p})\cap D$，由三角不等式得</p>
+    $$\bigl|(f(\mathbf{x})+g(\mathbf{x}))-(L+M)\bigr| \le |f(\mathbf{x})-L| + |g(\mathbf{x})-M| \lt \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.$$
+
+    <p><strong>二、常數倍（$\lim_{\mathbf{x}\to\mathbf{p}}(c\,f(\mathbf{x}))=cL$）</strong>：<br>
+    任給 $\varepsilon\gt 0$。若 $c=0$，則對任意 $\delta\gt 0$ 皆有 $|c\,f(\mathbf{x})-cL|=0\lt\varepsilon$，結論立得。若 $c\ne 0$，對應 $\dfrac{\varepsilon}{|c|}\gt 0$ 存在 $\delta\gt 0$ 使對所有 $\mathbf{x}\in B_\delta^*(\mathbf{p})\cap D$ 皆有 $|f(\mathbf{x})-L|\lt\dfrac{\varepsilon}{|c|}$，於是</p>
+    $$|c\,f(\mathbf{x})-cL| = |c|\,|f(\mathbf{x})-L| \lt |c|\cdot\frac{\varepsilon}{|c|} = \varepsilon.$$
+
+    <p><strong>三、差（$\lim_{\mathbf{x}\to\mathbf{p}}(f(\mathbf{x})-g(\mathbf{x}))=L-M$）</strong>：<br>
+    將 $f(\mathbf{x})-g(\mathbf{x})$ 改寫為 $f(\mathbf{x})+(-1)\cdot g(\mathbf{x})$。先由上述「常數倍」（取 $c=-1$）得 $\lim_{\mathbf{x}\to\mathbf{p}}(-g(\mathbf{x}))=-M$，再套用「和」即得 $\lim_{\mathbf{x}\to\mathbf{p}}(f(\mathbf{x})-g(\mathbf{x}))=L+(-M)=L-M$。</p>
+
+    <p><strong>四、積（$\lim_{\mathbf{x}\to\mathbf{p}}(f(\mathbf{x})g(\mathbf{x}))=LM$）</strong>：<br>
+    任給 $\varepsilon\gt 0$。</p>
+    <ol>
+      <li>先對 $\lim_{\mathbf{x}\to\mathbf{p}} g(\mathbf{x})=M$ 取容許誤差 $1\gt 0$，存在 $\delta_1\gt 0$ 使對所有 $\mathbf{x}\in B_{\delta_1}^*(\mathbf{p})\cap D$ 皆有 $|g(\mathbf{x})-M|\lt 1$，由三角不等式壓住 $|g(\mathbf{x})|$ 的上界：
+      $$|g(\mathbf{x})| \le |g(\mathbf{x})-M| + |M| \lt |M| + 1.$$</li>
+      <li>因 $\dfrac{\varepsilon}{2(|M|+1)}\gt 0$，存在 $\delta_2\gt 0$ 使對所有 $\mathbf{x}\in B_{\delta_2}^*(\mathbf{p})\cap D$ 皆有 $|f(\mathbf{x})-L|\lt\dfrac{\varepsilon}{2(|M|+1)}$。</li>
+      <li>因 $\dfrac{\varepsilon}{2(|L|+1)}\gt 0$，存在 $\delta_3\gt 0$ 使對所有 $\mathbf{x}\in B_{\delta_3}^*(\mathbf{p})\cap D$ 皆有 $|g(\mathbf{x})-M|\lt\dfrac{\varepsilon}{2(|L|+1)}$。</li>
+    </ol>
+    <p>取 $\delta=\min(\delta_1,\delta_2,\delta_3)\gt 0$。對所有 $\mathbf{x}\in B_\delta^*(\mathbf{p})\cap D$，拆項並套用三角不等式：</p>
+    $$\begin{aligned}
+    |f(\mathbf{x})g(\mathbf{x})-LM| &= |f(\mathbf{x})g(\mathbf{x})-Lg(\mathbf{x})+Lg(\mathbf{x})-LM| \\
+    &\le |f(\mathbf{x})-L|\,|g(\mathbf{x})| + |L|\,|g(\mathbf{x})-M| \\
+    &\lt \frac{\varepsilon}{2(|M|+1)}(|M|+1) + |L|\cdot\frac{\varepsilon}{2(|L|+1)} \lt \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+    \end{aligned}$$
+    <p>故 $\lim_{\mathbf{x}\to\mathbf{p}}(f(\mathbf{x})g(\mathbf{x}))=LM$。</p>
+
+    <p><strong>五、商（當 $M\ne 0$ 時 $\lim_{\mathbf{x}\to\mathbf{p}}\dfrac{f(\mathbf{x})}{g(\mathbf{x})}=\dfrac{L}{M}$）</strong>：<br>
+    先證明倒數極限 $\lim_{\mathbf{x}\to\mathbf{p}}\dfrac{1}{g(\mathbf{x})}=\dfrac{1}{M}$：</p>
+    <ol>
+      <li>因 $M\ne 0$，故 $\dfrac{|M|}{2}\gt 0$。由 $\lim_{\mathbf{x}\to\mathbf{p}} g(\mathbf{x})=M$，存在 $\delta_1\gt 0$ 使對所有 $\mathbf{x}\in B_{\delta_1}^*(\mathbf{p})\cap D$ 皆有 $|g(\mathbf{x})-M|\lt\dfrac{|M|}{2}$。由反三角不等式，
+      $$|g(\mathbf{x})| \ge |M| - |g(\mathbf{x})-M| \gt |M| - \frac{|M|}{2} = \frac{|M|}{2} \gt 0.$$
+      此式同時保證在去心鄰域 $D'=B_{\delta_1}^*(\mathbf{p})\cap D$ 內恆有 $g(\mathbf{x})\ne 0$，故 $\dfrac{1}{g(\mathbf{x})}$ 與 $\dfrac{f(\mathbf{x})}{g(\mathbf{x})}$ 在 $D'$ 上皆有定義；且對任意 $r\gt 0$，$B_r^*(\mathbf{p})\cap D'=B_{\min(r,\delta_1)}^*(\mathbf{p})\cap D\ne\emptyset$，故 $\mathbf{p}$ 仍為 $D'$ 的聚點。</li>
+      <li>任給 $\varepsilon\gt 0$，對應 $\dfrac{|M|^2}{2}\varepsilon\gt 0$ 存在 $\delta_2\gt 0$ 使對所有 $\mathbf{x}\in B_{\delta_2}^*(\mathbf{p})\cap D$ 皆有 $|g(\mathbf{x})-M|\lt\dfrac{|M|^2}{2}\varepsilon$。</li>
+      <li>取 $\delta=\min(\delta_1,\delta_2)\gt 0$。對所有 $\mathbf{x}\in B_\delta^*(\mathbf{p})\cap D'$，有
+      $$\left|\frac{1}{g(\mathbf{x})} - \frac{1}{M}\right| = \frac{|M - g(\mathbf{x})|}{|g(\mathbf{x})|\,|M|} \le \frac{|g(\mathbf{x})-M|}{\frac{|M|}{2}\cdot |M|} = \frac{2}{|M|^2}|g(\mathbf{x})-M| \lt \frac{2}{|M|^2}\cdot\frac{|M|^2}{2}\varepsilon = \varepsilon.$$
+      故 $\lim_{\mathbf{x}\to\mathbf{p}}\dfrac{1}{g(\mathbf{x})}=\dfrac{1}{M}$。</li>
+    </ol>
+    <p>最後在 $D'$ 上對 $f(\mathbf{x})$ 與 $\dfrac{1}{g(\mathbf{x})}$ 套用上述「積」的極限法則，即證得 $\lim_{\mathbf{x}\to\mathbf{p}}\dfrac{f(\mathbf{x})}{g(\mathbf{x})}=L\cdot\dfrac{1}{M}=\dfrac{L}{M}$。 $\blacksquare$</p>
+  </div></details>
+</div>
 
 <h3>3.2 路徑檢驗法（證明極限不存在的利器）</h3>
 <p>多變數極限要求「只要點落入去心開球 $B_\delta^*(\mathbf{p})$，不論它是怎麼靠近 $\mathbf{p}$ 的，函數值都要落進 $(L-\varepsilon,L+\varepsilon)$」。這帶來一個極具威力的推論：如果我們沿著兩條不同路徑逼近 $\mathbf{p}$，卻得到兩個不同的極限值，那麼多變數極限必定不存在！</p>
