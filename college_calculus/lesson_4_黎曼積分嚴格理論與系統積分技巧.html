@@ -142,7 +142,7 @@
   $$\underline{\int_a^b} f(x)\,dx = \sup_P L(f,P), \qquad \overline{\int_a^b} f(x)\,dx = \inf_P U(f,P),$$
   <p>其中 $\sup$ 與 $\inf$ 取遍 $[a,b]$ 上所有可能的分割 $P$。由命題 1(2) 恆有 $\underline{\int_a^b} f(x)\,dx \le \overline{\int_a^b} f(x)\,dx$。</p>
   <p>若兩者相等，則稱 $f$ 在 $[a,b]$ 上<strong>黎曼可積（Riemann integrable）</strong>，並將這個共同值記作<strong>定積分</strong>：</p>
-  $$\int_a^b f(x)\,dx = \underline{\int_a^b} f(x)\,dx = \overline{\int_a^b} f(x)\,dx.$$<p><em>（註：此處以 Darboux 上下積分定義；它與古典「黎曼和 $\sum f(x_i^*)\Delta x_i$ 在分割網徑 $\|P\|\to 0$ 時的極限」完全等價，兩種定義可積函數族與積分值皆相同；此等價性本課不證。）</em></p>
+  $$\int_a^b f(x)\,dx = \underline{\int_a^b} f(x)\,dx = \overline{\int_a^b} f(x)\,dx.$$<p><em>（註：此處以 Darboux 上下積分定義；它與古典「黎曼和 $\sum f(x_i^*)\Delta x_i$ 在分割網徑 $\|P\|\to 0$ 時的極限」完全等價，兩種定義可積函數族與積分值皆相同；完整嚴格證明見下方〈視野延伸：達布積分與古典黎曼和極限的等價性〉。）</em></p>
   <p>補充約定：$\int_a^a f(x)\,dx = 0$，且當 $a\lt b$ 時定義 $\int_b^a f(x)\,dx = -\int_a^b f(x)\,dx$。</p>
 </div>
 
@@ -157,6 +157,50 @@
     <p><strong>（$\Longrightarrow$ 必要性）</strong> 設 $f$ 黎曼可積，積分值為 $I$。任給 $\varepsilon\gt 0$，由上確界與下確界的逼近性質（本冊第 1 課），存在分割 $P_1$ 使 $L(f,P_1)\gt I - \dfrac{\varepsilon}{2}$，且存在分割 $P_2$ 使 $U(f,P_2)\lt I + \dfrac{\varepsilon}{2}$。取共同加細分割 $P = P_1\cup P_2$，由命題 1(1) 得</p>
     $$I - \frac{\varepsilon}{2} \lt L(f,P_1) \le L(f,P) \le U(f,P) \le U(f,P_2) \lt I + \frac{\varepsilon}{2},$$
     <p>相減即得 $U(f,P) - L(f,P) \lt \varepsilon$。 $\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🔍 視野延伸：達布積分與古典黎曼和極限的等價性</span>
+  <p>高中與部分大學教科書將定積分定義為古典<strong>黎曼和</strong> $S(f,P,\xi)=\sum_{i=1}^n f(\xi_i)\Delta x_i$（其中 $\xi_i\in[x_{i-1},x_i]$ 為任意取樣點，$(P,\xi)$ 稱為<strong>標記分割</strong>）在網徑 $\|P\|=\max_{1\le i\le n}\Delta x_i\to 0$ 時的極限，即存在 $I\in\mathbb{R}$ 使對任意 $\varepsilon\gt 0$ 皆存在 $\delta\gt 0$，滿足只要 $\|P\|\lt\delta$，不論取樣點 $\xi$ 如何選取，恆有 $|S(f,P,\xi)-I|\lt\varepsilon$。以下證明此定義與定義 2 的達布積分完全等價。</p>
+  <details><summary>展開完整證明：達布可積 $\iff$ 古典黎曼和極限存在</summary><div>
+    <p>設 $f:[a,b]\to\mathbb{R}$（$a\lt b$）。先註明：若 $f$ 的古典黎曼和極限存在（取 $\varepsilon=1$ 對應之 $\delta_0\gt 0$ 並固定一組 $\|P_1\|\lt\delta_0$ 的分割），則在每個子區間上單獨變動其取樣點而固定其餘子區間取樣點，由 $|S(f,P_1,\xi)-I|\lt 1$ 立即可推出 $f$ 在每個子區間上均有界，進而在整個 $[a,b]$ 上必有界。因此以下兩方向均可於 $f$ 在 $[a,b]$ 有界之前提下展開。</p>
+    <p><strong>（$\Longleftarrow$ 方向：古典黎曼和極限存在 $\implies$ 達布可積且積分值為 $I$）</strong></p>
+    <p>任給 $\varepsilon\gt 0$。依假設（套用於 $\dfrac{\varepsilon}{4}$），存在 $\delta\gt 0$，使得對任一滿足 $\|P\|\lt\delta$ 之分割 $P$ 與任意取樣點 $\xi$，皆有</p>
+    $$|S(f,P,\xi) - I| \lt \frac{\varepsilon}{4}.$$
+    <p>固定一個滿足 $\|P\|\lt\delta$ 的分割 $P=\{x_0,x_1,\dots,x_n\}$（例如將 $[a,b]$ 等分為 $n\gt\dfrac{b-a}{\delta}$ 段）。令 $\gamma = \dfrac{\varepsilon}{4(b-a)}\gt 0$。對每個子區間 $[x_{i-1},x_i]$，由上確界 $M_i$ 與下確界 $m_i$ 的逼近性質，存在取樣點 $\xi_i,\eta_i\in[x_{i-1},x_i]$ 使得</p>
+    $$f(\xi_i) \gt M_i - \gamma, \qquad f(\eta_i) \lt m_i + \gamma.$$
+    <p>兩邊乘以 $\Delta x_i$ 並對 $i=1,\dots,n$ 加總，注意到 $\sum_{i=1}^n \gamma\Delta x_i = \gamma(b-a)=\dfrac{\varepsilon}{4}$，得</p>
+    $$U(f,P) - \frac{\varepsilon}{4} \lt S(f,P,\xi) \le U(f,P), \qquad L(f,P) \le S(f,P,\eta) \lt L(f,P) + \frac{\varepsilon}{4}.$$
+    <p>因此</p>
+    $$U(f,P) - L(f,P) \lt \bigl(S(f,P,\xi) - S(f,P,\eta)\bigr) + \frac{\varepsilon}{2} \le |S(f,P,\xi)-I| + |I-S(f,P,\eta)| + \frac{\varepsilon}{2} \lt \frac{\varepsilon}{4} + \frac{\varepsilon}{4} + \frac{\varepsilon}{2} = \varepsilon.$$
+    <p>由定理 1（達布可積準則）知 $f$ 達布可積。再由 $U(f,P)\lt S(f,P,\xi)+\dfrac{\varepsilon}{4}\lt I+\dfrac{\varepsilon}{2}$ 與 $L(f,P)\gt S(f,P,\eta)-\dfrac{\varepsilon}{4}\gt I-\dfrac{\varepsilon}{2}$，配合 $L(f,P)\le\int_a^b f(x)\,dx\le U(f,P)$，得到 $\left|\int_a^b f(x)\,dx - I\right|\lt\dfrac{\varepsilon}{2}\lt\varepsilon$。因 $\varepsilon\gt 0$ 任意，故達布積分值必為 $I$。</p>
+
+    <p><strong>（$\Longrightarrow$ 方向：達布可積且值為 $I$ $\implies$ 古典黎曼和極限為 $I$）</strong></p>
+    <p>設 $f$ 達布可積、$\int_a^b f(x)\,dx = I$，且存在常數 $M\ge 0$ 使 $|f(x)|\le M$ 對所有 $x\in[a,b]$ 成立。任給 $\varepsilon\gt 0$。若 $M=0$，則 $f(x)\equiv 0$、$I=0$，取任意 $\delta\gt 0$ 對一切標記分割皆有 $|S(f,P,\xi)-I|=0\lt\varepsilon$，結論直接成立。以下設 $M\gt 0$。</p>
+    <p>由定義 2 之上、下積分逼近性質與命題 1(1)（取共同加細），存在一個固定分割 $P_0=\{y_0,y_1,\dots,y_m\}$（$m\ge 1$，含 $m-1$ 個內分點 $y_1,\dots,y_{m-1}$）使得</p>
+    $$U(f,P_0) - I \lt \frac{\varepsilon}{2}, \qquad I - L(f,P_0) \lt \frac{\varepsilon}{2}.$$
+    <p>定義</p>
+    $$\delta = \frac{\varepsilon}{4(m-1)M + 1} \gt 0.$$
+    <p>現任取一個網徑滿足 $\|P\|\lt\delta$ 之分割 $P=\{x_0,x_1,\dots,x_n\}$，並令 $Q=P\cup P_0$ 為其共同加細分割。將 $P$ 的子區間指標 $\{1,\dots,n\}$ 分成兩類：</p>
+    <ul>
+      <li>$\mathcal{A}$：子區間 $I_i=[x_{i-1},x_i]$ 之開內部 $(x_{i-1},x_i)$ 不含任何 $P_0$ 的內分點（亦即 $I_i$ 完全落於 $P_0$ 的某個子區間內，在 $Q$ 中未被切開）；</li>
+      <li>$\mathcal{B}$：開區間 $(x_{i-1},x_i)$ 至少包含一個 $P_0$ 的內分點 $y_j$（$1\le j\le m-1$）。</li>
+    </ul>
+    <p>由於兩兩不同的開區間 $(x_{i-1},x_i)$ 彼此互斥，每個內分點 $y_j$ 至多落入一個開區間內，故 $\mathcal{B}$ 至多含有 $m-1$ 個指標。</p>
+    <p>比較 $U(f,P)$ 與 $U(f,Q)$：對 $i\in\mathcal{A}$，子區間 $I_i$ 未被分割，對 $U(f,P)-U(f,Q)$ 之貢獻為 $0$。對 $i\in\mathcal{B}$，設 $I_i$ 在 $Q$ 中被細分為 $J_{i,1},\dots,J_{i,r_i}$（總長 $\sum_{s=1}^{r_i}|J_{i,s}|=\Delta x_i\lt\delta$）；因每個子段上皆有 $-M\le f\le M$，故 $M_i=\sup_{I_i} f\le M$ 且 $\sup_{J_{i,s}} f\ge -M$，於是該段差額滿足</p>
+    $$M_i\Delta x_i - \sum_{s=1}^{r_i}\left(\sup_{J_{i,s}} f\right)|J_{i,s}| \le M\Delta x_i - (-M)\Delta x_i = 2M\Delta x_i \lt 2M\delta.$$
+    <p>將所有 $i\in\mathcal{B}$（至多 $m-1$ 個）加總，得</p>
+    $$0 \le U(f,P) - U(f,Q) \le 2M(m-1)\delta = \frac{2M(m-1)\varepsilon}{4(m-1)M + 1} \lt \frac{\varepsilon}{2}.$$
+    <p>又因 $Q$ 是 $P_0$ 的加細，由命題 1(1) 有 $U(f,Q)\le U(f,P_0)\lt I + \dfrac{\varepsilon}{2}$，故</p>
+    $$U(f,P) = U(f,Q) + \bigl(U(f,P)-U(f,Q)\bigr) \lt \left(I + \frac{\varepsilon}{2}\right) + \frac{\varepsilon}{2} = I + \varepsilon.$$
+    <p>接著對下和估計 $L(f,Q)-L(f,P)$：對 $i\in\mathcal{A}$ 貢獻為 $0$；對 $i\in\mathcal{B}$，因 $\inf_{J_{i,s}} f\le M$ 且 $m_i=\inf_{I_i} f\ge -M$，該段差額滿足</p>
+    $$\sum_{s=1}^{r_i}\left(\inf_{J_{i,s}} f\right)|J_{i,s}| - m_i\Delta x_i \le M\Delta x_i - (-M)\Delta x_i = 2M\Delta x_i \lt 2M\delta.$$
+    <p>對所有 $i\in\mathcal{B}$ 加總得 $0\le L(f,Q)-L(f,P)\le 2M(m-1)\delta\lt\dfrac{\varepsilon}{2}$。配合命題 1(1) 之 $L(f,Q)\ge L(f,P_0)\gt I - \dfrac{\varepsilon}{2}$，推得</p>
+    $$L(f,P) = L(f,Q) - \bigl(L(f,Q)-L(f,P)\bigr) \gt \left(I - \frac{\varepsilon}{2}\right) - \frac{\varepsilon}{2} = I - \varepsilon.$$
+    <p>最後，對任意取樣點 $\xi$，恆有 $L(f,P)\le S(f,P,\xi)\le U(f,P)$，因此</p>
+    $$I - \varepsilon \lt L(f,P) \le S(f,P,\xi) \le U(f,P) \lt I + \varepsilon \implies |S(f,P,\xi) - I| \lt \varepsilon.$$
+    <p>兩種黎曼積分定義完全等價，證畢。 $\blacksquare$</p>
   </div></details>
 </div>
 
@@ -242,7 +286,49 @@
 
 <div class="box ext">
   <span class="label">🔍 視野延伸：不連續點「多到什麼程度」才會不可積？</span>
-  <p>透過例題 3 與例題 4，我們看到：有有限個（甚至可數個）跳躍不連續點的單調函數仍然黎曼可積，而「處處不連續」的 Dirichlet 函數則不可積。高等實分析中的 <strong>Lebesgue 準則</strong>給出了終極充要條件：閉區間 $[a,b]$ 上的有界函數黎曼可積，若且唯若其所有不連續點所成的集合具有「勒貝格測度為零（measure zero）」（直覺上，能用總長度任意小的開區間蓋住；此定理由於需要測度論工具，<strong>本課不證</strong>）。特別地，所有<strong>有限個不連續點</strong>的有界函數（即分段連續函數）皆黎曼可積。</p>
+  <p>透過例題 3 與例題 4，我們看到：有有限個（甚至可數個）跳躍不連續點的單調函數仍然黎曼可積，而「處處不連續」的 Dirichlet 函數則不可積。高等實分析中的 <strong>Lebesgue 準則</strong>給出了終極充要條件：閉區間 $[a,b]$ 上的有界函數黎曼可積，若且唯若其所有不連續點所成的集合 $D_f$ 具有「勒貝格測度為零（measure zero）」（直覺上，能用總長度任意小的可數個開區間蓋住；其實不必動用完整測度論，僅靠本冊第 1 課實數完備性與定理 1 達布準則即可嚴格證出，完整證明請展開下方收合區）。特別地，所有<strong>有限個不連續點</strong>的有界函數（即分段連續函數）皆黎曼可積。</p>
+  <details><summary>展開完整證明：一維有限覆蓋引理與 Lebesgue 黎曼可積準則</summary><div>
+    <p><strong>前置工具（一）：一維 Heine–Borel 有限覆蓋引理</strong><br>
+    設 $K\subseteq[a,b]$ 為閉集（即補集 $\mathbb{R}\setminus K$ 為開集），若一族開集 $\{U_\lambda\}_{\lambda\in\Lambda}$ 覆蓋 $K$（$K\subseteq\bigcup_{\lambda\in\Lambda} U_\lambda$），則存在有限個指標 $\lambda_1,\dots,\lambda_N$ 使 $K\subseteq\bigcup_{j=1}^N U_{\lambda_j}$。<br>
+    <em>證明：</em>先證 $K=[a,b]$。令 $S = \{x\in[a,b]\mid [a,x]\text{ 可被 }\{U_\lambda\}\text{ 中的有限個開集覆蓋}\}$。因 $a$ 必屬某個 $U_{\lambda_0}$，故 $a\in S$ 且 $S$ 以 $b$ 為上界，由<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課〈實數完備性與極限嚴格理論〉</a>實數完備性公理，$c=\sup S\in[a,b]$ 存在。取含 $c$ 的開集 $U_{\lambda_*}$ 與 $\delta\gt 0$ 使 $(c-\delta,c+\delta)\subseteq U_{\lambda_*}$。由上確界性質存在 $x_0\in S$ 滿足 $c-\delta\lt x_0\le c$，將覆蓋 $[a,x_0]$ 的有限個開集再補上 $U_{\lambda_*}$ 即覆蓋 $[a,c]$，故 $c\in S$。若 $c\lt b$，取 $x_1=\min\{b, c+\delta/2\}\gt c$，則 $[c,x_1]\subset U_{\lambda_*}$，同一批有限個開集也覆蓋 $[a,x_1]$，得 $x_1\in S$，與 $c=\sup S$ 矛盾！故 $c=b\in S$，$[a,b]$ 有有限子覆蓋。對一般閉集 $K\subseteq[a,b]$，將開集 $\mathbb{R}\setminus K$ 加入 $\{U_\lambda\}$ 即覆蓋整個 $[a,b]$，抽出有限子覆蓋後再移去 $\mathbb{R}\setminus K$，餘下有限個 $U_{\lambda_j}$ 即覆蓋 $K$。</p>
+
+    <p><strong>前置工具（二）：零測度集與點振幅</strong></p>
+    <ul>
+      <li><strong>零測度集（Measure Zero）</strong>：集合 $E\subseteq\mathbb{R}$ 稱為零測度集，若對任意 $\varepsilon\gt 0$，存在至多可數個開區間 $\{(a_n,b_n)\}_{n=1}^\infty$ 使得 $E\subseteq\bigcup_{n=1}^\infty (a_n,b_n)$ 且總長度 $\sum_{n=1}^\infty (b_n-a_n)\lt\varepsilon$。</li>
+      <li><strong>可數聯集仍為零測度集</strong>：設 $E_1,E_2,\dots$ 皆為零測度集。任給 $\varepsilon\gt 0$，對每個 $k\ge 1$ 存在可數開區間族 $\{(a_{k,n},b_{k,n})\}_{n=1}^\infty$ 覆蓋 $E_k$ 且其總長度 $s_k = \sum_{n=1}^\infty (b_{k,n}-a_{k,n}) \lt \dfrac{\varepsilon}{2^{k+1}}$。將所有 $(a_{k,n},b_{k,n})$（$k,n\in\mathbb{N}$）按對角線排成單一可數列 $\{J_r\}_{r=1}^\infty$，即覆蓋 $\bigcup_{k=1}^\infty E_k$；對任意前 $N$ 項，所涉列指標皆落於有限範圍 $1\le k\le K$ 內，故部分和 $\sum_{r=1}^N |J_r| \le \sum_{k=1}^K s_k \lt \sum_{k=1}^K \dfrac{\varepsilon}{2^{k+1}} \lt \dfrac{\varepsilon}{2}$。由<a href="lesson_1_實數完備性與極限嚴格理論.html">第 1 課定理 3（單調有界收斂定理）</a>，此非負遞增部分和數列收斂且其極限（總長度）滿足
+      $$\sum_{r=1}^\infty |J_r| \le \frac{\varepsilon}{2} \lt \varepsilon.$$</li>
+      <li><strong>點振幅（Oscillation）</strong>：對有界函數 $f:[a,b]\to\mathbb{R}$ 與任意非空子集 $S\subseteq[a,b]$，記振幅 $\omega_f(S)=\sup_{u,v\in S}|f(u)-f(v)|=\sup_S f - \inf_S f$。對 $x\in[a,b]$，定義點振幅
+      $$\omega_f(x) = \lim_{\delta\to 0^+}\sup_{u,v\in(x-\delta,x+\delta)\cap[a,b]} |f(u)-f(v)| = \inf_{\delta\gt 0}\omega_f\bigl((x-\delta,x+\delta)\cap[a,b]\bigr).$$
+      （當 $\delta$ 減小時 $\omega_f\bigl((x-\delta,x+\delta)\cap[a,b]\bigr)$ 單調遞減且有下界 $0$，故極限存在且等於下確界。）</li>
+    </ul>
+
+    <p><strong>前置性質：不連續點集的分解與 $D_\alpha$ 的閉性</strong><br>
+    先證 $f$ 在 $x\in[a,b]$ 處連續 $\iff \omega_f(x)=0$：若 $f$ 在 $x$ 連續，任給 $\varepsilon\gt 0$ 有 $\delta\gt 0$ 使 $|u-x|\lt\delta\implies |f(u)-f(x)|\lt\varepsilon/2$，對任意 $u,v\in(x-\delta,x+\delta)\cap[a,b]$ 由三角不等式得 $|f(u)-f(v)|\le |f(u)-f(x)|+|f(x)-f(v)|\lt\varepsilon$，故 $\omega_f(x)\le\varepsilon$，因 $\varepsilon$ 任意知 $\omega_f(x)=0$；反之若 $\omega_f(x)=0$，任給 $\varepsilon\gt 0$ 存在 $\delta\gt 0$ 使 $\omega_f\bigl((x-\delta,x+\delta)\cap[a,b]\bigr)\lt\varepsilon$，特別取 $v=x$ 即得 $|u-x|\lt\delta\implies |f(u)-f(x)|\lt\varepsilon$，故 $f$ 在 $x$ 連續。<br>
+    對 $\alpha\gt 0$ 定義 $D_\alpha = \{x\in[a,b]\mid \omega_f(x)\ge\alpha\}$，由前述等價關係立刻得不連續點集分解</p>
+    $$D_f = \{x\in[a,b]\mid \omega_f(x)\gt 0\} = \bigcup_{k=1}^\infty D_{1/k}.$$
+    <p>且每個 $D_\alpha$ 皆為<strong>閉集</strong>：任取 $x\in[a,b]\setminus D_\alpha$，則 $\omega_f(x)\lt\alpha$，存在 $\delta\gt 0$ 使 $\omega_f\bigl((x-\delta,x+\delta)\cap[a,b]\bigr)\lt\alpha$。對任一點 $y\in(x-\delta,x+\delta)\cap[a,b]$，取 $\delta'=\min\{y-(x-\delta),(x+\delta)-y\}\gt 0$，則 $(y-\delta',y+\delta')\subseteq(x-\delta,x+\delta)$，故 $\omega_f(y)\le\omega_f\bigl((x-\delta,x+\delta)\cap[a,b]\bigr)\lt\alpha$，即 $y\notin D_\alpha$。故 $(x-\delta,x+\delta)\subseteq\mathbb{R}\setminus D_\alpha$；而對 $x\notin[a,b]$，因 $[a,b]$ 閉，亦存在開鄰域不交 $[a,b]$ 而含於 $\mathbb{R}\setminus D_\alpha$。因此 $\mathbb{R}\setminus D_\alpha$ 為開集，$D_\alpha$ 為閉集。</p>
+
+    <p><strong>（$\Longrightarrow$ 方向：$f$ 黎曼可積 $\implies D_f$ 測度為零）</strong><br>
+    由 $D_f=\bigcup_{k=1}^\infty D_{1/k}$ 與可數聯集性質，只需證明對每個正整數 $k$，$D_{1/k}$ 為零測度集。固定 $k\ge 1$ 並任給 $\varepsilon\gt 0$。因 $f$ 黎曼可積，由定理 1（達布準則）存在分割 $P=\{x_0,x_1,\dots,x_n\}$ 使得</p>
+    $$U(f,P) - L(f,P) = \sum_{i=1}^n (M_i - m_i)\,\Delta x_i \lt \frac{\varepsilon}{2k}.$$
+    <p>記 $\mathcal{J}=\{i\in\{1,\dots,n\}\mid (x_{i-1},x_i)\cap D_{1/k}\ne\varnothing\}$。對每個 $i\in\mathcal{J}$，因 $(x_{i-1},x_i)$ 內含某點 $x\in D_{1/k}$，存在 $\delta\gt 0$ 使 $(x-\delta,x+\delta)\subseteq(x_{i-1},x_i)$，故 $M_i-m_i\ge \omega_f\bigl((x-\delta,x+\delta)\bigr)\ge\omega_f(x)\ge\dfrac{1}{k}$。於是</p>
+    $$\frac{1}{k}\sum_{i\in\mathcal{J}}\Delta x_i \le \sum_{i\in\mathcal{J}}(M_i-m_i)\,\Delta x_i \le U(f,P)-L(f,P) \lt \frac{\varepsilon}{2k} \implies \sum_{i\in\mathcal{J}}\Delta x_i \lt \frac{\varepsilon}{2}.$$
+    <p>至於落於有限個分割端點 $x_0,x_1,\dots,x_n$ 上的 $D_{1/k}$ 點，對每個 $x_j$（$0\le j\le n$）取開區間 $\left(x_j-\dfrac{\varepsilon}{4(n+1)},\ x_j+\dfrac{\varepsilon}{4(n+1)}\right)$，此 $n+1$ 個開區間總長度恰為 $\dfrac{\varepsilon}{2}$。將 $\{(x_{i-1},x_i)\}_{i\in\mathcal{J}}$ 與這 $n+1$ 個開區間合併，便完整覆蓋 $D_{1/k}$ 且總長度嚴格小於 $\dfrac{\varepsilon}{2}+\dfrac{\varepsilon}{2}=\varepsilon$。故每個 $D_{1/k}$ 皆零測度，進而 $D_f$ 為零測度集。</p>
+
+    <p><strong>（$\Longleftarrow$ 方向：$D_f$ 測度為零 $\implies f$ 黎曼可積）</strong><br>
+    設 $|f(x)|\le M$（$M\ge 0$）且 $D_f$ 為零測度集。任給 $\varepsilon\gt 0$，取 $\alpha = \dfrac{\varepsilon}{4(b-a)}\gt 0$。因 $D_\alpha\subseteq D_f$，故 $D_\alpha$ 亦為零測度集，存在可數個開區間覆蓋 $D_\alpha$ 且總長度小於 $\dfrac{\varepsilon}{4(2M+1)}$。因為 $D_\alpha\subseteq[a,b]$ 為閉集，由前置工具（一）（有限覆蓋引理）可抽出有限個開區間 $J_1,\dots,J_r$ 覆蓋 $D_\alpha$，且滿足</p>
+    $$\sum_{j=1}^r |J_j| \lt \frac{\varepsilon}{4(2M+1)}.$$
+    <p>令開集 $U=\bigcup_{j=1}^r J_j$，則餘集 $K=[a,b]\setminus U$ 為 $[a,b]$ 內的閉集（其補集 $(-\infty,a)\cup(b,\infty)\cup U$ 為開集），且對任意 $x\in K$ 皆有 $\omega_f(x)\lt\alpha$。因此對每個 $x\in K$，存在 $\delta'_x\gt 0$ 使 $\omega_f\bigl((x-\delta'_x,x+\delta'_x)\cap[a,b]\bigr)\lt\alpha$；取 $\delta_x=\dfrac{\delta'_x}{2}$，則閉區間 $[x-\delta_x,x+\delta_x]\subset(x-\delta'_x,x+\delta'_x)$ 上仍有 $\omega_f\bigl([x-\delta_x,x+\delta_x]\cap[a,b]\bigr)\lt\alpha$。</p>
+    <p>開區間族 $\{(x-\delta_x,x+\delta_x)\}_{x\in K}$ 覆蓋閉集 $K$，再套用有限覆蓋引理，存在有限個開區間 $V_1,\dots,V_s$ 覆蓋 $K$，且每個閉包 $\overline{V_\ell}\cap[a,b]$ 上 $f$ 的振幅皆嚴格小於 $\alpha$。</p>
+    <p>現在將 $J_1,\dots,J_r$ 與 $V_1,\dots,V_s$ 所有落於 $[a,b]$ 內的端點，連同 $a,b$ 一起由小到大排序，組成 $[a,b]$ 的分割 $P=\{x_0,x_1,\dots,x_n\}$。對每段子區間 $I_i=[x_{i-1},x_i]$ 取其中點 $c_i=\dfrac{x_{i-1}+x_i}{2}$；因開區間 $(x_{i-1},x_i)$ 不含任何 $J_j$ 或 $V_\ell$ 的端點，必屬以下二類之一：</p>
+    <ul>
+      <li>$\mathcal{I}_1$：$c_i\in U$，即 $c_i\in J_j$ 對某 $j$ 成立，故 $(x_{i-1},x_i)\subseteq J_j$。此類子區間內部兩兩互斥且全落於 $\bigcup_{j=1}^r J_j$，故 $\sum_{i\in\mathcal{I}_1}\Delta x_i \le \sum_{j=1}^r |J_j|\lt\dfrac{\varepsilon}{4(2M+1)}$，且每段上 $M_i-m_i\le 2M$；</li>
+      <li>$\mathcal{I}_2$：$c_i\notin U$，即 $c_i\in K$，故存在某 $V_\ell$ 含 $c_i$，於是 $(x_{i-1},x_i)\subseteq V_\ell$，取閉包得 $I_i=[x_{i-1},x_i]\subseteq\overline{V_\ell}\cap[a,b]$，故 $M_i-m_i\lt\alpha$。</li>
+    </ul>
+    <p>將兩類貢獻相加，得</p>
+    $$U(f,P) - L(f,P) = \sum_{i\in\mathcal{I}_1}(M_i-m_i)\Delta x_i + \sum_{i\in\mathcal{I}_2}(M_i-m_i)\Delta x_i \lt 2M\cdot\frac{\varepsilon}{4(2M+1)} + \alpha(b-a) \lt \frac{\varepsilon}{4} + \frac{\varepsilon}{4} = \frac{\varepsilon}{2} \lt \varepsilon.$$
+    <p>由定理 1（達布可積準則）得證 $f$ 在 $[a,b]$ 上黎曼可積。 $\blacksquare$</p>
+  </div></details>
 </div>
 
 <div class="box thm">
@@ -709,7 +795,7 @@ $$A(x) = \int_a^x f(t)\,dt.$$
 <p>任何形如 $\dfrac{P(x)}{Q(x)}$（$P,Q$ 為實係數多項式）的<strong>有理函數</strong>，原則上<strong>完全</strong>都能用初等函數積出來！只要按部就班走完下面三步：</p>
 <ol>
   <li><strong>第一步（必做檢查！）：長除法降次</strong>——若分子次數 $\deg P \ge \deg Q$，必須先做多項式長除法寫成 $\dfrac{P(x)}{Q(x)} = S(x) + \dfrac{R(x)}{Q(x)}$，使餘式變成<strong>真分式</strong>（$\deg R \lt \deg Q$）。</li>
-  <li><strong>第二步：將分母 $Q(x)$ 在實數範圍內完全因式分解</strong>——根據代數基本定理（<strong>先借用、本課不證</strong>），任何實係數多項式都必可唯一分解為若干<strong>一次因式</strong> $(ax+b)^k$ 與<strong>判別式小於 $0$ 的不可約二次因式</strong> $(cx^2+dx+e)^m$ 之乘積。</li>
+  <li><strong>第二步：將分母 $Q(x)$ 在實數範圍內完全因式分解</strong>——根據代數基本定理（完整初等證明見下方〈視野延伸：代數基本定理與實係數多項式不可約分解〉），任何實係數多項式都必可唯一分解為若干<strong>一次因式</strong> $(ax+b)^k$ 與<strong>判別式小於 $0$ 的不可約二次因式</strong> $(cx^2+dx+e)^m$ 之乘積。</li>
   <li><strong>第三步：拆成部分分式並逐項積分</strong>——對照下表設定待定係數，解聯立方程式或代入根求出係數後，每一小項最終只會化成對數 $\ln$、冪次或 $\arctan$！</li>
 </ol>
 
@@ -720,6 +806,46 @@ $$A(x) = \int_a^x f(t)\,dt.$$
   <tr><td>③ 不可約二次因式 $(ax^2+bx+c)$</td><td>$\dfrac{Bx+C}{ax^2+bx+c}$</td><td>拆成分母導數（$\ln$）＋常數（配方變 $\arctan$）</td></tr>
   <tr><td>④ 重複不可約二次因式 $(ax^2+bx+c)^m$</td><td>$\displaystyle\sum_{j=1}^m \frac{B_j x + C_j}{(ax^2+bx+c)^j}$</td><td>拆成導數項（代換）＋常數項（三角代換）</td></tr>
 </table>
+
+<div class="box ext">
+  <span class="label">🔍 視野延伸：代數基本定理與實係數多項式不可約分解</span>
+  <p>部分分式之所以能處理<strong>所有</strong>實係數有理函數，背後的理論基石正是<strong>代數基本定理（Fundamental Theorem of Algebra）</strong>：任意次數 $n\ge 1$ 的複係數多項式在複數域 $\mathbb{C}$ 中必至少有一個根。以下採用 <strong>Argand–Cauchy 初等極值證法</strong>，不需複變函數論，僅靠本冊第 1 課 Bolzano–Weierstrass 定理即可完成嚴格證明，並推出實係數多項式的至多二次不可約分解。</p>
+  <details><summary>展開完整證明：代數基本定理與實係數多項式分解</summary><div>
+    <p><strong>前置引理（複平面閉圓盤上的極值定理）</strong><br>
+    設 $D_R=\{z\in\mathbb{C}\mid |z|\le R\}$（$R\gt 0$），$g:D_R\to\mathbb{R}$ 連續（即當複數列 $z_n\to z$ 時 $g(z_n)\to g(z)$）。則 $g$ 在 $D_R$ 上必達最小值。<br>
+    <em>證明：</em>先證 $g$ 在 $D_R$ 上有下界。若不然，對每個 $n\ge 1$ 存在 $z_n=x_n+iy_n\in D_R$ 使 $g(z_n)\lt -n$。因 $|x_n|\le|z_n|\le R$，由<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課〈實數完備性與極限嚴格理論〉</a>定理 4（Bolzano–Weierstrass 定理），實部數列 $\{x_n\}$ 存在收斂子列 $x_{n_k}\to x_0$。對應的虛部子列 $\{y_{n_k}\}$ 亦滿足 $|y_{n_k}|\le R$，再套用一次 Bolzano–Weierstrass 定理得子子列 $y_{n_{k_j}}\to y_0$，且同時保有 $x_{n_{k_j}}\to x_0$。令 $z_0=x_0+iy_0$，則 $z_{n_{k_j}}\to z_0$，由 $|z_0|=\lim_{j\to\infty}|z_{n_{k_j}}|\le R$ 知 $z_0\in D_R$。由連續性得 $g(z_{n_{k_j}})\to g(z_0)$，與 $g(z_{n_{k_j}})\lt -n_{k_j}\to -\infty$ 矛盾！故 $g$ 有下界。<br>
+    令 $m=\inf_{z\in D_R} g(z)$，對每個 $n\ge 1$ 存在 $w_n\in D_R$ 使 $m\le g(w_n)\lt m+\dfrac{1}{n}$。重複上述「先取實部收斂子列、再取虛部收斂子子列」的兩步論證，得子列 $w_{n_j}\to z_*\in D_R$，由連續性得 $g(z_*)=\lim_{j\to\infty}g(w_{n_j})=m$，即 $g$ 於 $z_*$ 達最小值。</p>
+
+    <p><strong>第一步：$|P(z)|$ 在全域 $\mathbb{C}$ 必達最小值</strong><br>
+    設 $P(z)=a_n z^n + a_{n-1}z^{n-1} + \dots + a_0$（$n\ge 1,\ a_n\ne 0$）。對 $z\ne 0$，提出 $a_n z^n$ 並套用三角不等式：</p>
+    $$|P(z)| = |a_n|\,|z|^n\left|1 + \sum_{j=0}^{n-1}\frac{a_j}{a_n z^{n-j}}\right| \ge |a_n|\,|z|^n\left(1 - \sum_{j=0}^{n-1}\frac{|a_j|}{|a_n|\,|z|^{n-j}}\right).$$
+    <p>令 $A=\sum_{j=0}^{n-1}|a_j|$，取 $R=\max\left\{1,\ \dfrac{2A}{|a_n|},\ \left(\dfrac{2(|P(0)|+1)}{|a_n|}\right)^{1/n}\right\}$。當 $|z|\gt R$ 時，因 $|z|\gt 1$，對每個 $0\le j\le n-1$ 有 $|z|^{n-j}\ge |z|\gt \dfrac{2A}{|a_n|}$，故</p>
+    $$\sum_{j=0}^{n-1}\frac{|a_j|}{|a_n|\,|z|^{n-j}} \le \frac{A}{|a_n|\,|z|} \lt \frac{1}{2} \implies |P(z)| \ge \frac{1}{2}|a_n|\,|z|^n \gt \frac{1}{2}|a_n|R^n \ge |P(0)|+1 \gt |P(0)|.$$
+    <p>因 $g(z)=|P(z)|$ 為連續實函數，由前置引理存在 $z_0\in D_R$ 使 $|P(z_0)|=\min_{|z|\le R}|P(z)|$。因 $0\in D_R$，有 $|P(z_0)|\le |P(0)|$；而對所有 $|z|\gt R$ 皆有 $|P(z)|\gt |P(0)|\ge |P(z_0)|$，故 $z_0$ 是 $|P(z)|$ 在整個複平面 $\mathbb{C}$ 上的全域最小值點。</p>
+
+    <p><strong>第二步：反證 $P(z_0)=0$（Argand–Cauchy 局部降值）</strong><br>
+    反設 $P(z_0)\ne 0$。平移並正規化定義 $Q(w)=\dfrac{P(z_0+w)}{P(z_0)}$，則 $Q(w)$ 為 $n$ 次多項式，滿足 $Q(0)=1$，且對所有 $w\in\mathbb{C}$ 恆有 $|Q(w)|\ge 1$。將 $Q(w)$ 按 $w$ 的升冪展開，設最低的非零正次項為 $c_k w^k$（$1\le k\le n,\ c_k\ne 0$），寫成</p>
+    $$Q(w) = 1 + c_k w^k + w^{k+1} R(w),$$
+    <p>其中 $R(w)$ 為多項式（若 $k=n$ 則 $R(w)\equiv 0$）。在閉圓盤 $|w|\le 1$ 上，存在常數 $B\ge 0$（取 $R(w)$ 各項係數絕對值之和）使 $|R(w)|\le B$。</p>
+    <p>將非零複數 $c_k$ 寫為三角極式 $c_k=|c_k|(\cos\varphi + i\sin\varphi)$，選取輻角 $\theta=\dfrac{\pi-\varphi}{k}$。由棣美弗定理，$(\cos\theta+i\sin\theta)^k = \cos(k\theta)+i\sin(k\theta) = \cos(\pi-\varphi)+i\sin(\pi-\varphi)$，從而 $c_k(\cos\theta+i\sin\theta)^k = |c_k|(\cos\pi + i\sin\pi) = -|c_k|$。令 $w=r(\cos\theta+i\sin\theta)$，其中取正實數 $r$ 滿足</p>
+    $$0 \lt r \lt \min\left\{1,\ \left(\frac{1}{|c_k|}\right)^{1/k},\ \frac{|c_k|}{2(B+1)}\right\}.$$
+    <p>則 $|c_k|r^k\lt 1$（從而 $1-|c_k|r^k\gt 0$）且 $|w^{k+1}R(w)|\le B r^{k+1}\lt \dfrac{1}{2}|c_k|r^k$。由三角不等式得</p>
+    $$|Q(w)| \le |1 + c_k w^k| + |w^{k+1}R(w)| = \bigl(1 - |c_k|r^k\bigr) + |w^{k+1}R(w)| \lt 1 - |c_k|r^k + \frac{1}{2}|c_k|r^k = 1 - \frac{1}{2}|c_k|r^k \lt 1.$$
+    <p>亦即 $|P(z_0+w)|\lt |P(z_0)|$，與 $z_0$ 為全域最小值點矛盾！故必有 $P(z_0)=0$，代數基本定理得證。</p>
+
+    <p><strong>第三步：推論——實係數多項式至多二次不可約分解</strong><br>
+    設 $P(x)=a_n x^n+\dots+a_0\in\mathbb{R}[x]$（$n\ge 1,\ a_n\ne 0$）。對次數 $n$ 施以強數學歸納法：由前兩步 $P$ 至少有一複根 $z_0\in\mathbb{C}$。</p>
+    <ul>
+      <li><strong>情況 1（$z_0\in\mathbb{R}$）</strong>：由實係數多項式除法，$P(x)=(x-z_0)P_1(x)$，其中 $P_1\in\mathbb{R}[x]$ 為 $n-1$ 次實係數多項式。</li>
+      <li><strong>情況 2（$z_0=\alpha+i\beta$，其中 $\alpha,\beta\in\mathbb{R}$ 且 $\beta\ne 0$）</strong>：因為所有係數 $a_j$ 皆為實數（$\overline{a_j}=a_j$），對 $P(z_0)=0$ 兩邊取共軛得
+      $$P(\overline{z_0}) = \sum_{j=0}^n a_j(\overline{z_0})^j = \overline{\sum_{j=0}^n a_j z_0^j} = \overline{P(z_0)} = 0,$$
+      故共軛複數 $\overline{z_0}=\alpha-i\beta$（$\ne z_0$）亦為 $P$ 之根。構造實係數二次多項式
+      $$q(x) = (x-z_0)(x-\overline{z_0}) = x^2 - 2\alpha x + (\alpha^2+\beta^2),$$
+      其判別式 $\Delta = (-2\alpha)^2 - 4(\alpha^2+\beta^2) = -4\beta^2 \lt 0$（實數域上不可約）。在 $\mathbb{R}[x]$ 中將 $P(x)$ 除以 $q(x)$ 得 $P(x)=q(x)P_2(x)+ux+v$（$u,v\in\mathbb{R}$）；代入 $x=z_0$ 與 $x=\overline{z_0}$ 得 $uz_0+v=0$ 且 $u\overline{z_0}+v=0$，相減得 $u(z_0-\overline{z_0})=0$，因 $z_0\ne\overline{z_0}$ 推得 $u=0$ 進而 $v=0$。故 $P(x)=q(x)P_2(x)$，商式 $P_2\in\mathbb{R}[x]$ 為 $n-2$ 次實係數多項式。</li>
+    </ul>
+    <p>重複歸納步驟至常數項即得：任意非常數實係數多項式皆可分解為首項係數 $a_n$ 乘以若干一次實因式與判別式 $\lt 0$ 之不可約二次實因式的乘積；又因複數域上的複根（含重數）由多項式本身唯一決定且非實根必成對共軛，故在不計因式次序與非零實常數倍下，此分解唯一。 $\blacksquare$</p>
+  </div></details>
+</div>
 
 <div class="box ex">
   <span class="label">例題 18　長除法降次＋相異一次因式</span>
@@ -875,7 +1001,58 @@ $$A(x) = \int_a^x f(t)\,dt.$$
   $$|E_M| \le \frac{K_2(b-a)^3}{24n^2}, \qquad |E_T| \le \frac{K_2(b-a)^3}{12n^2}.$$
   <p>若進一步 $f\in C^4([a,b])$（四階導數在 $[a,b]$ 上存在且連續）、對所有 $x\in[a,b]$ 有 $|f^{(4)}(x)|\le K_4$（且 $n$ 為偶數），則 Simpson 法的誤差 $E_S=I-S_n$ 滿足：</p>
   $$|E_S| \le \frac{K_4(b-a)^5}{180n^4}.$$
-  <p><em>（註：中點法誤差常數竟比梯形法還小一半！而 Simpson 法甚至對所有三次多項式都完全精確無誤差；上述三條誤差上界公式的完整推導需要泰勒餘項與多項式插值誤差理論，<strong>本課不證，留待數值分析</strong>。）</em></p>
+  <p><em>（註：中點法誤差常數竟比梯形法還小一半！而 Simpson 法甚至對所有三次多項式都完全精確無誤差；其實不需等待第 8 課泰勒定理，僅用本冊第 2 課中值定理與本課分部積分即可嚴格證出三條公式，見下方〈視野延伸：定理 9 數值積分誤差上界完整證明〉。）</em></p>
+</div>
+
+<div class="box ext">
+  <span class="label">🔍 視野延伸：定理 9 數值積分誤差上界完整證明</span>
+  <p>以下完全不依賴第 8 課泰勒定理，只用本課<strong>定理 8（分部積分）</strong>與<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">本冊第 2 課〈中值定理體系、隱微分與牛頓法〉</a>的 <strong>Lagrange / Cauchy 中值定理</strong>，精確推導梯形法、中點法與 Simpson 法三條誤差上界公式。</p>
+  <details><summary>展開完整證明：梯形法、中點法與 Simpson 法誤差上界</summary><div>
+    <p><strong>（一）梯形法誤差上界 $|E_T|\le\dfrac{K_2(b-a)^3}{12n^2}$</strong><br>
+    先考慮單一子區間 $[x_0,x_1]$（寬度 $h=x_1-x_0$），設 $f\in C^2([x_0,x_1])$。構造二次權函數 $w_T(x)=\dfrac{1}{2}(x-x_0)(x-x_1)$，其導數為 $w_T'(x)=x-\dfrac{x_0+x_1}{2}$、$w_T''(x)=1$，且在端點滿足 $w_T(x_0)=w_T(x_1)=0$、$w_T'(x_1)=\dfrac{h}{2}$、$w_T'(x_0)=-\dfrac{h}{2}$。對 $\int_{x_0}^{x_1} w_T(x)f''(x)\,dx$ 連續套用兩次本課定理 8（分部積分）：</p>
+    $$\int_{x_0}^{x_1} w_T(x)f''(x)\,dx = \Bigl[w_T(x)f'(x)\Bigr]_{x_0}^{x_1} - \int_{x_0}^{x_1} w_T'(x)f'(x)\,dx = 0 - \left(\Bigl[w_T'(x)f(x)\Bigr]_{x_0}^{x_1} - \int_{x_0}^{x_1} f(x)\,dx\right).$$
+    <p>因 $\Bigl[w_T'(x)f(x)\Bigr]_{x_0}^{x_1} = \dfrac{h}{2}f(x_1) - \left(-\dfrac{h}{2}\right)f(x_0) = \dfrac{h}{2}\bigl(f(x_0)+f(x_1)\bigr)$，整理得精確誤差恆等式：</p>
+    $$\int_{x_0}^{x_1} f(x)\,dx - \frac{h}{2}\bigl(f(x_0)+f(x_1)\bigr) = \int_{x_0}^{x_1} \frac{1}{2}(x-x_0)(x-x_1)f''(x)\,dx.$$
+    <p>在 $[x_0,x_1]$ 上 $(x-x_0)(x-x_1)\le 0$ 恆不變號，令 $t=x-x_0\in[0,h]$ 計算權函數絕對值的積分：</p>
+    $$\int_{x_0}^{x_1} |w_T(x)|\,dx = \frac{1}{2}\int_0^h t(h-t)\,dt = \frac{1}{2}\left[\frac{ht^2}{2}-\frac{t^3}{3}\right]_0^h = \frac{h^3}{12}.$$
+    <p>由定理 3(4)（絕對值不等式）與 $|f''(x)|\le K_2$，單區間梯形法誤差滿足</p>
+    $$\left|\int_{x_0}^{x_1} f(x)\,dx - \frac{h}{2}\bigl(f(x_0)+f(x_1)\bigr)\right| \le K_2\int_{x_0}^{x_1}|w_T(x)|\,dx = \frac{K_2 h^3}{12}.$$
+    <p>將 $[a,b]$ 等分為 $n$ 段（$h=\dfrac{b-a}{n}$），對 $n$ 個子區間套用三角不等式相加即得</p>
+    $$|E_T| \le n\cdot\frac{K_2 h^3}{12} = n\cdot\frac{K_2(b-a)^3}{12n^3} = \frac{K_2(b-a)^3}{12n^2}.$$
+
+    <p><strong>（二）中點法誤差上界 $|E_M|\le\dfrac{K_2(b-a)^3}{24n^2}$</strong><br>
+    在單一子區間 $[x_0,x_1]$（寬度 $h=x_1-x_0$）上令中點 $m=\dfrac{x_0+x_1}{2}$，對稱拆成 $[x_0,m]$ 與 $[m,x_1]$ 兩段。在左半段 $[x_0,m]$ 取權函數 $\dfrac{1}{2}(x-x_0)^2$ 作兩次分部積分：</p>
+    $$\int_{x_0}^m \frac{(x-x_0)^2}{2}f''(x)\,dx = \left[\frac{(x-x_0)^2}{2}f'(x)\right]_{x_0}^m - \int_{x_0}^m (x-x_0)f'(x)\,dx = \frac{h^2}{8}f'(m) - \frac{h}{2}f(m) + \int_{x_0}^m f(x)\,dx.$$
+    <p>在右半段 $[m,x_1]$ 取權函數 $\dfrac{1}{2}(x-x_1)^2$ 作兩次分部積分：</p>
+    $$\int_m^{x_1} \frac{(x-x_1)^2}{2}f''(x)\,dx = \left[\frac{(x-x_1)^2}{2}f'(x)\right]_m^{x_1} - \int_m^{x_1} (x-x_1)f'(x)\,dx = -\frac{h^2}{8}f'(m) - \frac{h}{2}f(m) + \int_m^{x_1} f(x)\,dx.$$
+    <p>兩式相加，兩項 $\pm\dfrac{h^2}{8}f'(m)$ 精確對消，得中點法單區間精確誤差恆等式：</p>
+    $$\int_{x_0}^{x_1} f(x)\,dx - h f(m) = \int_{x_0}^m \frac{(x-x_0)^2}{2}f''(x)\,dx + \int_m^{x_1} \frac{(x-x_1)^2}{2}f''(x)\,dx.$$
+    <p>兩段權函數皆非負，其總積分為</p>
+    $$\int_{x_0}^m \frac{(x-x_0)^2}{2}\,dx + \int_m^{x_1} \frac{(x-x_1)^2}{2}\,dx = \frac{(h/2)^3}{6} + \frac{(h/2)^3}{6} = \frac{h^3}{24}.$$
+    <p>套用定理 3(4) 與 $|f''(x)|\le K_2$ 得單區間誤差 $\le\dfrac{K_2 h^3}{24}$，對 $n$ 個子區間（$h=\dfrac{b-a}{n}$）相加即得</p>
+    $$|E_M| \le n\cdot\frac{K_2 h^3}{24} = \frac{K_2(b-a)^3}{24n^2}.$$
+
+    <p><strong>（三）Simpson 法誤差上界 $|E_S|\le\dfrac{K_4(b-a)^5}{180n^4}$</strong><br>
+    先考慮單對相鄰子區間 $[m-h,m+h]$（總寬 $2h$，$f\in C^4([m-h,m+h])$）。對 $t\in[0,h]$ 定義誤差函數與輔助函數：</p>
+    $$E(t) = \int_{m-t}^{m+t} f(x)\,dx - \frac{t}{3}\bigl(f(m-t) + 4f(m) + f(m+t)\bigr), \qquad G(t) = t^5.$$
+    <p>由本課定理 5（FTC I）與連鎖律，有 $\dfrac{d}{dt}\int_{m-t}^{m+t} f(x)\,dx = f(m+t)+f(m-t)$。逐次對 $t$ 求導並代入 $t=0$：</p>
+    <ul>
+      <li>$E(0) = 0$；</li>
+      <li>$E'(t) = \bigl(f(m+t)+f(m-t)\bigr) - \dfrac{1}{3}\bigl(f(m-t)+4f(m)+f(m+t)\bigr) - \dfrac{t}{3}\bigl(f'(m+t)-f'(m-t)\bigr)$
+      $= \dfrac{2}{3}\bigl(f(m+t)+f(m-t)-2f(m)\bigr) - \dfrac{t}{3}\bigl(f'(m+t)-f'(m-t)\bigr)$，故 $E'(0)=0$；</li>
+      <li>$E''(t) = \dfrac{2}{3}\bigl(f'(m+t)-f'(m-t)\bigr) - \dfrac{1}{3}\bigl(f'(m+t)-f'(m-t)\bigr) - \dfrac{t}{3}\bigl(f''(m+t)+f''(m-t)\bigr)$
+      $= \dfrac{1}{3}\bigl(f'(m+t)-f'(m-t)\bigr) - \dfrac{t}{3}\bigl(f''(m+t)+f''(m-t)\bigr)$，故 $E''(0)=0$；</li>
+      <li>$E'''(t) = \dfrac{1}{3}\bigl(f''(m+t)+f''(m-t)\bigr) - \dfrac{1}{3}\bigl(f''(m+t)+f''(m-t)\bigr) - \dfrac{t}{3}\bigl(f'''(m+t)-f'''(m-t)\bigr)$
+      $= -\dfrac{t}{3}\bigl(f'''(m+t)-f'''(m-t)\bigr)$。</li>
+    </ul>
+    <p>對應地，$G(0)=G'(0)=G''(0)=0$，且在 $(0,h]$ 上 $G'(t)=5t^4\ne 0$、$G''(t)=20t^3\ne 0$、$G'''(t)=60t^2\ne 0$。對 $E(t)$ 與 $G(t)$ 連續三次套用<strong>本冊第 2 課定理 7（Cauchy 中值定理）</strong>，依序存在 $t_1\in(0,h)$、$t_2\in(0,t_1)$、$t_3\in(0,t_2)$ 使得</p>
+    $$\frac{E(h)}{h^5} = \frac{E(h)-E(0)}{G(h)-G(0)} = \frac{E'(t_1)}{G'(t_1)} = \frac{E''(t_2)}{G''(t_2)} = \frac{E'''(t_3)}{G'''(t_3)} = \frac{-\frac{t_3}{3}\bigl(f'''(m+t_3)-f'''(m-t_3)\bigr)}{60t_3^2} = -\frac{f'''(m+t_3)-f'''(m-t_3)}{180t_3}.$$
+    <p>最後對區間 $[m-t_3,m+t_3]$ 上的 $f'''$ 套用<strong>本冊第 2 課定理 6（Lagrange 中值定理）</strong>，存在 $\xi\in(m-t_3,m+t_3)\subset(m-h,m+h)$ 使得 $f'''(m+t_3)-f'''(m-t_3)=2t_3 f^{(4)}(\xi)$，代入上式得</p>
+    $$\frac{E(h)}{h^5} = -\frac{2t_3 f^{(4)}(\xi)}{180t_3} = -\frac{f^{(4)}(\xi)}{90} \implies E(h) = -\frac{h^5}{90}f^{(4)}(\xi).$$
+    <p>故單對子區間誤差滿足 $|E(h)|\le\dfrac{K_4 h^5}{90}$。將 $[a,b]$ 等分為偶數 $n$ 段（共 $\dfrac{n}{2}$ 對相鄰子區間，每小段寬 $h=\dfrac{b-a}{n}$），套用三角不等式相加即得</p>
+    $$|E_S| \le \frac{n}{2}\cdot\frac{K_4 h^5}{90} = \frac{n}{2}\cdot\frac{K_4(b-a)^5}{90n^5} = \frac{K_4(b-a)^5}{180n^4}. \qquad \blacksquare$$
+    <p><em>（數值驗證：取 $[a,b]=[0,1]$，對 $f(x)=x^2$（$K_2=2$），中點法與梯形法對任意 $n$ 皆精確達等號 $|E_M|=\dfrac{1}{12n^2}$、$|E_T|=\dfrac{1}{6n^2}$；對 $f(x)=x^4$（$K_4=24$），Simpson 法對任意偶數 $n$ 皆精確達等號 $|E_S|=\dfrac{24}{180n^4}=\dfrac{2}{15n^4}$，可見三個係數 $\dfrac{1}{24},\dfrac{1}{12},\dfrac{1}{180}$ 皆為最佳常數。）</em></p>
+  </div></details>
 </div>
 
 <div class="box ex">

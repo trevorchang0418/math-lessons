@@ -477,7 +477,7 @@
     <li><strong>三角形式</strong>：$B(p,q) = 2\displaystyle\int_0^{\pi/2} \sin^{2p-1}\theta\cos^{2q-1}\theta\,d\theta$。</li>
     <li><strong>Gamma-Beta 恆等式</strong>：
     $$B(p,q) = \frac{\Gamma(p)\,\Gamma(q)}{\Gamma(p+q)}.$$
-    <em>（註：此恆等式本課不證；其標準證明可由極坐標二重積分與變數變換推導，屬於多變數微積分進階專題，本冊不另行證明。）</em></li>
+    <em>（註：此恆等式可完全不依賴多變數積分，於下方延伸框〈證明二〉以純單變數 Bohr–Mollerup 定理嚴格證明；第 13 課〈二重積分、極坐標變換與含參變數積分〉亦將另提供極坐標二重積分的簡潔幾何證法。）</em></li>
   </ol>
   <details><summary>展開 (1)–(3) 完整證明</summary><div>
     <p><strong>(1) 收斂性</strong>：拆成 $B(p,q)=\int_0^{1/2} t^{p-1}(1-t)^{q-1}\,dt + \int_{1/2}^1 t^{p-1}(1-t)^{q-1}\,dt$。在 $(0,\frac{1}{2}]$ 上，$(1-t)^{q-1}$ 有正上界 $M_1$（若 $q\ge 1$ 取 $1$；若 $0\lt q\lt 1$ 取 $2^{1-q}$），故 $0\lt t^{p-1}(1-t)^{q-1}\le M_1 t^{p-1}$，因 $1-p\lt 1$ 由定理 2(2) 與定理 3(1) 知第一段收斂。在 $[\frac{1}{2},1)$ 上同理 $t^{p-1}\le M_2$，令 $u=1-t$ 比較 $u^{q-1}$（$1-q\lt 1$）即知第二段收斂。</p>
@@ -489,15 +489,123 @@
 </div>
 
 <div class="box ext">
-  <span class="label">🔎 兩條跨單元重要公式（先借用，後續正式證明）</span>
+  <span class="label">🔎 兩條跨單元重要公式與純單變數嚴格補證</span>
   <ul>
-    <li><strong>半整數起始值（高斯積分）</strong>：在 $\Gamma(\tfrac{1}{2})=\int_0^\infty t^{-1/2}e^{-t}\,dt$ 中令 $t=u^2$（$dt=2u\,du$），立得 $\Gamma(\tfrac{1}{2}) = 2\int_0^\infty e^{-u^2}\,du$。已知其精確值為
+    <li><strong>半整數起始值（高斯積分）</strong>：在 $\Gamma(\tfrac{1}{2})=\int_0^\infty t^{-1/2}e^{-t}\,dt$ 中令 $t=u^2$（$dt=2u\,du$），立得 $\Gamma(\tfrac{1}{2}) = 2\int_0^\infty e^{-u^2}\,du$。其精確值為
     $$\Gamma\!\left(\frac{1}{2}\right) = \sqrt{\pi}, \qquad \text{等價於} \qquad \int_0^\infty e^{-u^2}\,du = \frac{\sqrt{\pi}}{2}.$$
-    <em>（本課先借用此數值結果，將於本冊第 13 課以極坐標二重積分正式證明。）</em></li>
+    <em>（見下方〈證明一〉以純單變數 Wallis 積分法嚴格證畢；第 13 課〈二重積分、極坐標變換與含參變數積分〉亦將另提供極坐標二重積分的簡潔幾何證法。）</em></li>
     <li><strong>Euler 餘元公式（Reflection Formula）</strong>：對所有 $z\in(0,1)$，恆有
     $$\Gamma(z)\,\Gamma(1-z) = \frac{\pi}{\sin(\pi z)}.$$
-    當 $z=\tfrac{1}{2}$ 時可印證 $(\Gamma(\tfrac{1}{2}))^2 = \pi \implies \Gamma(\tfrac{1}{2})=\sqrt{\pi}$。<em>（本課不證，留待複變分析以留數定理或無窮乘積證明。）</em></li>
+    當 $z=\tfrac{1}{2}$ 時可印證 $(\Gamma(\tfrac{1}{2}))^2 = \pi \implies \Gamma(\tfrac{1}{2})=\sqrt{\pi}$。<em>（見下方〈證明三〉結合 Gauss 極限公式與正弦無窮乘積的純單變數嚴格證明；高等數學中亦可由複變分析留數定理推導。）</em></li>
   </ul>
+
+  <details><summary>展開證明一：$\Gamma(\frac{1}{2})=\sqrt{\pi}$ 與高斯積分（純單變數 Wallis 積分法）</summary><div>
+    <p>本證明完全不提前使用多變數積分，僅依賴第 1 課夾擠定理、第 2 課單調性定理、第 4 課分部積分與本課瑕積分性質，分六步完成。</p>
+    <p><strong>步驟 1（基本指數雙邊不等式）</strong>：先證對所有 $t\ge 0$，恆有</p>
+    $$1 - t \le e^{-t} \le \frac{1}{1+t}.$$
+    <p>令 $g(t) = e^t - 1 - t$（$t\ge 0$），則 $g(0)=0$ 且 $g'(t)=e^t-1\ge 0$，由第 2 課單調性定理知 $g(t)\ge 0$，即 $e^t\ge 1+t\gt 0$，兩邊取倒數得 $e^{-t}\le\dfrac{1}{1+t}$。再令 $h(t)=e^{-t}-(1-t)$（$t\ge 0$），則 $h(0)=0$ 且 $h'(t)=1-e^{-t}\ge 0$，由單調性定理知 $h(t)\ge 0$，即 $1-t\le e^{-t}$。</p>
+    <p><strong>步驟 2（對被積函數作 $n$ 次方夾擠）</strong>：取任意整數 $n\ge 2$，令 $t=\dfrac{x^2}{n}$。當 $0\le x\le\sqrt{n}$ 時，因 $0\le 1-\dfrac{x^2}{n}\le e^{-x^2/n}$，兩邊同取 $n$ 次方得 $\left(1-\dfrac{x^2}{n}\right)^n\le e^{-x^2}$；對所有 $x\ge 0$，由 $0\lt e^{-x^2/n}\le\left(1+\dfrac{x^2}{n}\right)^{-1}$ 兩邊同取 $n$ 次方得 $e^{-x^2}\le\left(1+\dfrac{x^2}{n}\right)^{-n}$。</p>
+    <p><strong>步驟 3（兩端積分夾擠）</strong>：因 $e^{-x^2}\gt 0$，且對 $x\ge 1$ 有 $e^{-x^2}\le e^{-x}$，由定理 3(1) 知 $\int_0^\infty e^{-x^2}\,dx$ 收斂；而對 $n\ge 2$，在 $x\ge 1$ 上 $\left(1+\frac{x^2}{n}\right)^{-n}\le n^n x^{-2n}$（$2n\ge 4\gt 1$），右側瑕積分亦收斂。由積分單調性得</p>
+    $$\int_0^{\sqrt{n}}\left(1-\frac{x^2}{n}\right)^n dx \le \int_0^{\sqrt{n}} e^{-x^2}\,dx \le \int_0^\infty e^{-x^2}\,dx \le \int_0^\infty\left(1+\frac{x^2}{n}\right)^{-n} dx.$$
+    <p><strong>步驟 4（三角代換化為 Wallis 積分）</strong>：對非負整數 $k\ge 0$ 定義 Wallis 積分 $W_k = \displaystyle\int_0^{\pi/2}\sin^k\theta\,d\theta = \int_0^{\pi/2}\cos^k\theta\,d\theta$（後一等號由代換 $\phi=\frac{\pi}{2}-\theta$ 得證）。</p>
+    <ul>
+      <li><strong>左側</strong>：令 $x=\sqrt{n}\cos\theta$（$dx=-\sqrt{n}\sin\theta\,d\theta$，$\theta$ 由 $\frac{\pi}{2}$ 變至 $0$），因 $1-\frac{x^2}{n}=\sin^2\theta$，得
+      $$\int_0^{\sqrt{n}}\left(1-\frac{x^2}{n}\right)^n dx = \int_{\pi/2}^0 (\sin^2\theta)^n(-\sqrt{n}\sin\theta\,d\theta) = \sqrt{n}\int_0^{\pi/2}\sin^{2n+1}\theta\,d\theta = \sqrt{n}\,W_{2n+1}.$$</li>
+      <li><strong>右側</strong>：先在 $[0,R]$ 上令 $x=\sqrt{n}\tan\theta$（$dx=\sqrt{n}\sec^2\theta\,d\theta$，$1+\frac{x^2}{n}=\sec^2\theta$），再令 $R\to\infty$（$\arctan(R/\sqrt{n})\to\frac{\pi}{2}^-$）：
+      $$\int_0^\infty\left(1+\frac{x^2}{n}\right)^{-n} dx = \lim_{R\to\infty}\int_0^{\arctan(R/\sqrt{n})} (\sec^2\theta)^{-n}\sqrt{n}\sec^2\theta\,d\theta = \sqrt{n}\int_0^{\pi/2}\cos^{2n-2}\theta\,d\theta = \sqrt{n}\,W_{2n-2}.$$</li>
+    </ul>
+    <p>故對所有整數 $n\ge 2$，有 $\sqrt{n}\,W_{2n+1} \le \displaystyle\int_0^\infty e^{-x^2}\,dx \le \sqrt{n}\,W_{2n-2}$。</p>
+    <p><strong>步驟 5（Wallis 遞迴公式與極限）</strong>：直接計算初值 $W_0=\dfrac{\pi}{2}$、$W_1=1$。對 $k\ge 2$，由第 4 課分部積分取 $u=\sin^{k-1}\theta$、$dv=\sin\theta\,d\theta$（$du=(k-1)\sin^{k-2}\theta\cos\theta\,d\theta$、$v=-\cos\theta$）：</p>
+    $$W_k = \Bigl[-\sin^{k-1}\theta\cos\theta\Bigr]_0^{\pi/2} + (k-1)\int_0^{\pi/2}\sin^{k-2}\theta(1-\sin^2\theta)\,d\theta = (k-1)(W_{k-2}-W_k).$$
+    <p>整理得遞迴 $W_k = \dfrac{k-1}{k}W_{k-2}$（$k\ge 2$）。逐項展開得偶數與奇數項閉式：</p>
+    $$W_{2n} = \frac{(2n-1)!!}{(2n)!!}\cdot\frac{\pi}{2}, \qquad W_{2n+1} = \frac{(2n)!!}{(2n+1)!!}.$$
+    <p>兩式相乘所有雙階乘盡數約分，立得精確恆等式 $W_{2n}\,W_{2n+1} = \dfrac{\pi}{2(2n+1)}$。又因在 $[0,\frac{\pi}{2}]$ 上 $0\le\sin\theta\le 1$，有 $\sin^{2n+1}\theta\le\sin^{2n}\theta\le\sin^{2n-1}\theta$，積分得 $0\lt W_{2n+1}\le W_{2n}\le W_{2n-1}$。同除 $W_{2n+1}$ 並代入遞迴 $\dfrac{W_{2n-1}}{W_{2n+1}}=\dfrac{2n+1}{2n}$：</p>
+    $$1 \le \frac{W_{2n}}{W_{2n+1}} \le \frac{2n+1}{2n} = 1 + \frac{1}{2n}.$$
+    <p>由第 1 課夾擠定理得 $\displaystyle\lim_{n\to\infty}\frac{W_{2n}}{W_{2n+1}} = 1$。於是</p>
+    $$n\,W_{2n+1}^2 = n\,W_{2n}\,W_{2n+1}\cdot\frac{W_{2n+1}}{W_{2n}} = \frac{n}{2n+1}\cdot\frac{\pi}{2}\cdot\frac{W_{2n+1}}{W_{2n}} \xrightarrow{n\to\infty} \frac{\pi}{4}.$$
+    <p>因 $\sqrt{n}\,W_{2n+1}\gt 0$，開方得 $\displaystyle\lim_{n\to\infty}\sqrt{n}\,W_{2n+1}=\frac{\sqrt{\pi}}{2}$。至於右側，利用遞迴 $W_{2n-2}=\dfrac{2n}{2n-1}W_{2n}$ 改寫為</p>
+    $$\sqrt{n}\,W_{2n-2} = \frac{2n}{2n-1}\cdot\frac{W_{2n}}{W_{2n+1}}\cdot\bigl(\sqrt{n}\,W_{2n+1}\bigr) \xrightarrow{n\to\infty} 1\cdot 1\cdot\frac{\sqrt{\pi}}{2} = \frac{\sqrt{\pi}}{2}.$$
+    <p><strong>步驟 6（夾擠定案）</strong>：對 $\sqrt{n}\,W_{2n+1}\le\int_0^\infty e^{-x^2}\,dx\le\sqrt{n}\,W_{2n-2}$ 取 $n\to\infty$，由第 1 課夾擠定理證得 $\displaystyle\int_0^\infty e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}$。最後在 $\Gamma(\tfrac{1}{2})=\int_0^\infty t^{-1/2}e^{-t}\,dt$ 中（先於 $[\varepsilon,R]$ 上作代換 $t=x^2$、$dt=2x\,dx$，再令 $\varepsilon\to 0^+$ 與 $R\to\infty$），即得</p>
+    $$\Gamma\!\left(\frac{1}{2}\right) = 2\int_0^\infty e^{-x^2}\,dx = \sqrt{\pi}. \qquad \blacksquare$$
+  </div></details>
+
+  <details><summary>展開證明二：Beta–Gamma 恆等式 $B(p,q)=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}$（Bohr–Mollerup 定理與 Gauss 極限公式）</summary><div>
+    <p>本證明採 Emil Artin 的經典單變數路徑：先以 Young 不等式證出 $\ln\Gamma$ 與 $\ln B$ 的凸性，再證出刻畫 $\Gamma$ 唯一性的 <strong>Bohr–Mollerup 定理</strong>，由此一舉推出 Gauss 極限公式與 Beta–Gamma 恆等式。</p>
+    <p><strong>引理 A（Young 不等式與積分對數凸性）</strong>：對所有 $u\gt 0,\ v\gt 0$ 與 $\theta\in(0,1)$，恆有 Young 不等式</p>
+    $$u^\theta v^{1-\theta} \le \theta u + (1-\theta)v.$$
+    <p><em>證</em>：令 $g(s)=e^s-1-s$（$s\in\mathbb{R}$），因 $g'(s)=e^s-1$ 在 $s\lt 0$ 為負、在 $s\gt 0$ 為正，故 $s=0$ 為全域最小值，得 $e^s\ge 1+s$（對所有 $s\in\mathbb{R}$）。對任意 $r\gt 0$ 代入 $s=\ln r$ 得 $\ln r\le r-1$。記 $A=\theta u+(1-\theta)v\gt 0$，分別對 $r_1=\frac{u}{A}$ 與 $r_2=\frac{v}{A}$ 套用 $\ln r\le r-1$ 並作加權和：</p>
+    $$\ln\!\left(\frac{u^\theta v^{1-\theta}}{A}\right) = \theta\ln\frac{u}{A} + (1-\theta)\ln\frac{v}{A} \le \theta\left(\frac{u}{A}-1\right) + (1-\theta)\left(\frac{v}{A}-1\right) = \frac{\theta u+(1-\theta)v}{A} - 1 = 0,$$
+    <p>兩邊取指數即得 $u^\theta v^{1-\theta}\le A$。</p>
+    <p>現設 $0\le a\lt b\le +\infty$，且 $F(x)=\int_a^b t^{x-1}w(t)\,dt$（可為瑕積分），其中 $w(t)\gt 0$ 在 $(a,b)$ 上成立且對所有 $x\gt 0$ 該積分收斂為正數（於 $(a,b)$ 上恆有 $t\gt 0$，故 $t^{x-1}\gt 0$ 皆有良好實數定義）。對任意 $x,y\gt 0$ 與 $\theta\in(0,1)$，取 $u(t)=\dfrac{t^{x-1}w(t)}{F(x)}\gt 0$、$v(t)=\dfrac{t^{y-1}w(t)}{F(y)}\gt 0$ 代入 Young 不等式：</p>
+    $$\frac{t^{\theta x+(1-\theta)y-1}w(t)}{F(x)^\theta F(y)^{1-\theta}} = u(t)^\theta v(t)^{1-\theta} \le \theta\,\frac{t^{x-1}w(t)}{F(x)} + (1-\theta)\,\frac{t^{y-1}w(t)}{F(y)}.$$
+    <p>對任意閉子區間 $[\alpha,\beta]\subset(a,b)$ 兩邊積分後再令 $\alpha\to a^+,\,\beta\to b^-$，因兩端瑕積分皆收斂故不等號保持，且右端極限恰為 $\theta\cdot 1 + (1-\theta)\cdot 1 = 1$，故 $F(\theta x+(1-\theta)y)\le F(x)^\theta F(y)^{1-\theta}$；取對數即得 $\ln F(\theta x+(1-\theta)y)\le \theta\ln F(x)+(1-\theta)\ln F(y)$，亦即 $\ln F$ 在 $(0,\infty)$ 上為<strong>凸函數</strong>。據此：</p>
+    <ul>
+      <li>取 $(a,b)=(0,\infty)$、$w(t)=e^{-t}$，得 <strong>$\ln\Gamma(x)$ 在 $(0,\infty)$ 上為凸函數</strong>。</li>
+      <li>固定 $q\gt 0$，取 $(a,b)=(0,1)$、$w(t)=(1-t)^{q-1}$，得 <strong>$\ln B(p,q)$ 對 $p\in(0,\infty)$ 為凸函數</strong>。</li>
+    </ul>
+
+    <p><strong>引理 B（Bohr–Mollerup 定理與 Gauss 極限公式）</strong>：若函數 $f:(0,\infty)\to(0,\infty)$ 滿足 (i) $f(1)=1$、(ii) $f(x+1)=x\,f(x)$（$x\gt 0$）、(iii) $\phi(x)=\ln f(x)$ 在 $(0,\infty)$ 上為凸函數，則對所有 $x\gt 0$ 必有</p>
+    $$f(x) = \lim_{n\to\infty}\frac{n!\,n^x}{x(x+1)(x+2)\cdots(x+n)},$$
+    <p>特別地，滿足 (i)–(iii) 的函數唯一，故必有 $f(x)=\Gamma(x)$。</p>
+    <p><em>證</em>：先由凸函數定義驗證割線斜率遞增（無需假設可微）：對任意 $x_1\lt x_2\lt x_3$，令 $\theta=\dfrac{x_3-x_2}{x_3-x_1}\in(0,1)$，則 $x_2=\theta x_1+(1-\theta)x_3$；由 $\phi(x_2)\le \theta\phi(x_1)+(1-\theta)\phi(x_3)$ 整理即得</p>
+    $$\frac{\phi(x_2)-\phi(x_1)}{x_2-x_1} \le \frac{\phi(x_3)-\phi(x_2)}{x_3-x_2}.$$
+    <p>由 (i) 與 (ii) 歸納可知：對正整數 $n$ 有 $f(n)=(n-1)!$，且對任意 $x\gt 0$ 有 $f(n+x)=x(x+1)\cdots(x+n-1)\,f(x)$。先考慮 $0\lt x\lt 1$（當 $x=1$ 時，$f(1)=1$ 且右端極限為 $\lim_{n\to\infty}\frac{n}{n+1}=1$）。對任意整數 $n\ge 2$，四點滿足 $n-1\lt n\lt n+x\lt n+1$，對三點組 $(n-1,n,n+x)$ 與 $(n,n+x,n+1)$ 分別套用割線斜率遞增性：</p>
+    $$\frac{\phi(n)-\phi(n-1)}{1} \le \frac{\phi(n+x)-\phi(n)}{x} \le \frac{\phi(n+1)-\phi(n)}{1}.$$
+    <p>因 $\phi(n)-\phi(n-1)=\ln(n-1)$、$\phi(n+1)-\phi(n)=\ln n$ 且 $\phi(n)=\ln((n-1)!)$，同乘 $x\gt 0$、加上 $\phi(n)$ 後取指數得</p>
+    $$(n-1)!\,(n-1)^x \le f(n+x) \le (n-1)!\,n^x.$$
+    <p>代入 $f(n+x)=x(x+1)\cdots(x+n-1)\,f(x)$ 並移項得</p>
+    $$\frac{(n-1)!\,(n-1)^x}{x(x+1)\cdots(x+n-1)} \le f(x) \le \frac{(n-1)!\,n^x}{x(x+1)\cdots(x+n-1)}.$$
+    <p>記 $G_n(x)=\dfrac{n!\,n^x}{x(x+1)\cdots(x+n)}$。因左端不等式對所有 $n\ge 2$ 皆成立，將左端指標 $n$ 改代 $n+1$ 即得 $G_n(x)\le f(x)$；而右端分子分母同乘 $n(x+n)$ 可寫成 $G_n(x)\cdot\dfrac{x+n}{n}$。合併兩端並解出 $G_n(x)$：</p>
+    $$f(x)\cdot\frac{n}{n+x} \le G_n(x) \le f(x).$$
+    <p>令 $n\to\infty$，因 $\dfrac{n}{n+x}\to 1$，由第 1 課夾擠定理證得 $\displaystyle\lim_{n\to\infty}G_n(x)=f(x)$ 對所有 $x\in(0,1]$ 成立。最後對一般 $x\gt 0$，直接比值化簡得</p>
+    $$\frac{G_n(x+1)}{x\,G_n(x)} = \frac{n}{x+n+1} \xrightarrow{n\to\infty} 1.$$
+    <p>故若 $\lim_{n\to\infty}G_n(x)=f(x)$ 對 $x\in(k-1,k]$ 成立，則 $\lim_{n\to\infty}G_n(x+1)=x\,f(x)=f(x+1)$ 對 $x+1\in(k,k+1]$ 亦成立；由歸納法可知 Gauss 極限公式對所有 $x\gt 0$ 皆成立。因 $\Gamma(x)$ 由定理 6 與引理 A 知滿足 (i)–(iii)，故任何滿足 (i)–(iii) 的 $f$ 必等於 $\Gamma$。</p>
+
+    <p><strong>主證明（Beta–Gamma 恆等式）</strong>：固定任意 $q\gt 0$，對 $p\gt 0$ 定義</p>
+    $$f(p) = \frac{B(p,q)\,\Gamma(p+q)}{\Gamma(q)} \gt 0.$$
+    <ol>
+      <li><strong>驗證 $f(1)=1$</strong>：由 $B(1,q)=\displaystyle\int_0^1 (1-t)^{q-1}\,dt = \left[-\frac{(1-t)^q}{q}\right]_0^1 = \frac{1}{q}$，代入得 $f(1)=\dfrac{1}{q}\cdot\dfrac{\Gamma(1+q)}{\Gamma(q)} = \dfrac{1}{q}\cdot q = 1$。</li>
+      <li><strong>驗證 $f(p+1)=p\,f(p)$</strong>：一方面，利用 $1=t+(1-t)$ 將被積函數拆成兩項得 $B(p,q)=B(p+1,q)+B(p,q+1)$。另一方面，在 $[\varepsilon,1-\delta]$（$0\lt\varepsilon\lt 1-\delta\lt 1$）上對 $\int_\varepsilon^{1-\delta} t^p(1-t)^{q-1}\,dt$ 作分部積分，取 $u=t^p$、$dv=(1-t)^{q-1}\,dt$（$v=-\frac{(1-t)^q}{q}$）：
+      $$\int_\varepsilon^{1-\delta} t^p(1-t)^{q-1}\,dt = \left[-\frac{t^p(1-t)^q}{q}\right]_\varepsilon^{1-\delta} + \frac{p}{q}\int_\varepsilon^{1-\delta} t^{p-1}(1-t)^q\,dt.$$
+      因 $p\gt 0,\ q\gt 0$，令 $\varepsilon\to 0^+$ 與 $\delta\to 0^+$ 時兩端邊界項皆趨近 $0$，得 $B(p+1,q)=\dfrac{p}{q}B(p,q+1)$。將 $B(p,q+1)=B(p,q)-B(p+1,q)$ 代入並移項整理得 $B(p+1,q)=\dfrac{p}{p+q}B(p,q)$。由此計算
+      $$f(p+1) = \frac{B(p+1,q)\,\Gamma(p+q+1)}{\Gamma(q)} = \frac{\frac{p}{p+q}B(p,q)\cdot(p+q)\Gamma(p+q)}{\Gamma(q)} = p\,f(p).$$</li>
+      <li><strong>驗證 $\ln f(p)$ 為凸函數</strong>：$\ln f(p) = \ln B(p,q) + \ln\Gamma(p+q) - \ln\Gamma(q)$。由引理 A，$\ln B(p,q)$ 與 $\ln\Gamma(p+q)$ 皆為 $p\in(0,\infty)$ 上的凸函數，而 $-\ln\Gamma(q)$ 為常數；將兩組凸不等式直接相加即知 $\ln f(p)$ 在 $(0,\infty)$ 上為凸函數。</li>
+    </ol>
+    <p>由引理 B（Bohr–Mollerup 定理），立即得 $f(p)=\Gamma(p)$，亦即對所有 $p\gt 0,\ q\gt 0$，</p>
+    $$B(p,q) = \frac{\Gamma(p)\,\Gamma(q)}{\Gamma(p+q)}. \qquad \blacksquare$$
+  </div></details>
+
+  <details><summary>展開證明三：Euler 餘元公式 $\Gamma(z)\Gamma(1-z)=\frac{\pi}{\sin(\pi z)}$（Gauss 極限公式與正弦無窮乘積）</summary><div>
+    <p>設 $0\lt z\lt 1$。我們將〈證明二〉已證之 Gauss 極限公式，與正弦函數的無窮乘積展開結合，全程以純初等實分析與複數棣美弗定理嚴格證畢。</p>
+    <p><strong>步驟 1（由 Gauss 極限公式化為無窮乘積倒數）</strong>：對 $z$ 與 $1-z$ 分別套用引理 B 的 Gauss 極限公式：</p>
+    $$\Gamma(z) = \lim_{n\to\infty}\frac{n!\,n^z}{z\prod_{k=1}^n(k+z)}, \qquad \Gamma(1-z) = \lim_{n\to\infty}\frac{n!\,n^{1-z}}{(n+1-z)\prod_{k=1}^n(k-z)}.$$
+    <p>兩極限皆有限且為正，相乘並利用 $(k+z)(k-z)=k^2-z^2=k^2\left(1-\dfrac{z^2}{k^2}\right)$：</p>
+    $$\Gamma(z)\,\Gamma(1-z) = \lim_{n\to\infty}\frac{(n!)^2\,n}{z(n+1-z)(n!)^2\prod_{k=1}^n\left(1-\frac{z^2}{k^2}\right)} = \lim_{n\to\infty}\frac{n}{n+1-z}\cdot\frac{1}{z\prod_{k=1}^n\left(1-\frac{z^2}{k^2}\right)}.$$
+    <p>因 $\lim_{n\to\infty}\dfrac{n}{n+1-z}=1$ 且左端為有限正數，可知無窮乘積 $\displaystyle\lim_{n\to\infty}\prod_{k=1}^n\left(1-\frac{z^2}{k^2}\right)$ 收斂為正數，且</p>
+    $$\Gamma(z)\,\Gamma(1-z) = \frac{1}{z\displaystyle\lim_{n\to\infty}\prod_{k=1}^n\left(1-\frac{z^2}{k^2}\right)}.$$
+    <p><strong>步驟 2（以多項式分解推導有限正弦乘積）</strong>：取正整數 $m\ge 1$，由高中三年級第 4 課〈複數與複數平面〉的棣美弗定理與二項式定理展開 $(\cos\theta+i\sin\theta)^{2m+1}=\cos(2m+1)\theta+i\sin(2m+1)\theta$，比較虛部得</p>
+    $$\sin(2m+1)\theta = \sum_{j=0}^m (-1)^j\binom{2m+1}{2j+1}\cos^{2m-2j}\theta\sin^{2j+1}\theta.$$
+    <p>將 $\cos^{2m-2j}\theta=(1-\sin^2\theta)^{m-j}$ 代入，可見 $\sin(2m+1)\theta = \sin\theta\cdot P_m(\sin^2\theta)$，其中 $P_m(u)$ 為次數至多為 $m$ 的實係數多項式。一方面，令 $\theta\to 0$ 得常數項 $P_m(0)=\lim_{\theta\to 0}\dfrac{\sin(2m+1)\theta}{\sin\theta}=2m+1$。另一方面，取 $k=1,2,\dots,m$，令 $\theta_k=\dfrac{k\pi}{2m+1}\in\left(0,\dfrac{\pi}{2}\right)$，則 $\sin(2m+1)\theta_k=\sin(k\pi)=0$ 而 $\sin\theta_k\gt 0$，且 $u_k=\sin^2\theta_k$ 嚴格遞增，給出 $P_m(u)$ 的 $m$ 個相異實根。由多項式因式定理（故 $P_m$ 次數恰為 $m$），完全因式分解得</p>
+    $$P_m(u) = (2m+1)\prod_{k=1}^m\left(1 - \frac{u}{\sin^2\left(\frac{k\pi}{2m+1}\right)}\right).$$
+    <p>代回 $u=\sin^2\theta$ 並取 $\theta=\dfrac{\pi z}{2m+1}$，即得精確有限乘積恆等式：</p>
+    $$\frac{\sin(\pi z)}{(2m+1)\sin\left(\frac{\pi z}{2m+1}\right)} = \prod_{k=1}^m\left(1 - \frac{\sin^2\left(\frac{\pi z}{2m+1}\right)}{\sin^2\left(\frac{k\pi}{2m+1}\right)}\right).$$
+    <p><strong>步驟 3（截尾估計與雙層極限嚴格化）</strong>：為避免未經證明的「極限與無窮乘積直接交換」，任取固定整數 $N\ge 3$，對所有 $m\gt N$ 將右端乘積於 $k=N$ 處切為前段 $A_{m,N}$ 與尾段 $R_{m,N}$：</p>
+    $$A_{m,N} = \prod_{k=1}^N\left(1 - \frac{\sin^2\left(\frac{\pi z}{2m+1}\right)}{\sin^2\left(\frac{k\pi}{2m+1}\right)}\right), \qquad R_{m,N} = \prod_{k=N+1}^m\left(1 - \frac{\sin^2\left(\frac{\pi z}{2m+1}\right)}{\sin^2\left(\frac{k\pi}{2m+1}\right)}\right).$$
+    <p>估計尾段 $R_{m,N}$：對任意 $\alpha\in[0,\frac{\pi}{2}]$，考慮 $q(\alpha)=\sin\alpha-\frac{2}{\pi}\alpha$，因 $q(0)=q(\frac{\pi}{2})=0$ 且 $q''(\alpha)=-\sin\alpha\le 0$（凹函數），恆有 Jordan 不等式 $\sin\alpha\ge\dfrac{2}{\pi}\alpha$；又對 $\beta\gt 0$ 有 $\sin\beta\le\beta$。故對每個 $k\in\{N+1,\dots,m\}$：</p>
+    $$0 \lt \frac{\sin^2\left(\frac{\pi z}{2m+1}\right)}{\sin^2\left(\frac{k\pi}{2m+1}\right)} \le \frac{\left(\frac{\pi z}{2m+1}\right)^2}{\left(\frac{2}{\pi}\cdot\frac{k\pi}{2m+1}\right)^2} = \frac{\pi^2 z^2}{4k^2} \lt 1$$
+    <p>（因 $z\lt 1$ 且 $k\ge 4$，有 $\frac{\pi^2 z^2}{4k^2}\lt\frac{10}{64}\lt 1$）。對任意 $0\le a_1,\dots,a_r\le 1$，由數學歸納法易證 $\prod_{j=1}^r(1-a_j)\ge 1-\sum_{j=1}^r a_j$（歸納步：由 $1-a_{r+1}\ge 0$ 與 $S=\sum_{j=1}^r a_j\ge 0$ 得 $\prod_{j=1}^{r+1}(1-a_j)\ge(1-S)(1-a_{r+1})=1-S-a_{r+1}+S a_{r+1}\ge 1-(S+a_{r+1})$）。套用於 $R_{m,N}$ 並利用裂項放縮 $\dfrac{1}{k^2}\lt\dfrac{1}{k(k-1)}=\dfrac{1}{k-1}-\dfrac{1}{k}$：</p>
+    $$1 \ge R_{m,N} \ge 1 - \frac{\pi^2 z^2}{4}\sum_{k=N+1}^m\frac{1}{k^2} \gt 1 - \frac{\pi^2 z^2}{4}\sum_{k=N+1}^m\left(\frac{1}{k-1}-\frac{1}{k}\right) = 1 - \frac{\pi^2 z^2}{4}\left(\frac{1}{N}-\frac{1}{m}\right) \gt 1 - \frac{\pi^2 z^2}{4N}.$$
+    <p>因對每個 $k\in\{1,\dots,N\}$ 均有 $0\lt z\lt 1\le k\le m\lt\dfrac{2m+1}{2}$，故 $0\lt\sin\dfrac{\pi z}{2m+1}\lt\sin\dfrac{k\pi}{2m+1}$，從而 $A_{m,N}$ 的每一因子皆嚴格為正，即 $A_{m,N}\gt 0$。同乘 $A_{m,N}$ 得對所有 $m\gt N\ge 3$：</p>
+    $$A_{m,N}\left(1 - \frac{\pi^2 z^2}{4N}\right) \le \frac{\sin(\pi z)}{(2m+1)\sin\left(\frac{\pi z}{2m+1}\right)} \le A_{m,N}.$$
+    <p><strong>先固定 $N\ge 3$，令 $m\to\infty$</strong>：因為 $A_{m,N}$ 僅含<strong>有限 $N$ 項</strong>，每項利用 $\lim_{u\to 0}\frac{\sin u}{u}=1$ 得 $\lim_{m\to\infty}\dfrac{\sin(\frac{\pi z}{2m+1})}{\sin(\frac{k\pi}{2m+1})}=\dfrac{z}{k}$，故 $\lim_{m\to\infty}A_{m,N}=\prod_{k=1}^N\left(1-\dfrac{z^2}{k^2}\right)=:P_N(z)$；中間項則趨近 $\dfrac{\sin(\pi z)}{\pi z}$。取 $m\to\infty$ 得</p>
+    $$P_N(z)\left(1 - \frac{\pi^2 z^2}{4N}\right) \le \frac{\sin(\pi z)}{\pi z} \le P_N(z).$$
+    <p>因 $N\ge 3$ 且 $z\lt 1$，有 $1-\dfrac{\pi^2 z^2}{4N}\gt 0$，整理得</p>
+    $$\frac{\sin(\pi z)}{\pi z} \le P_N(z) \le \frac{\sin(\pi z)}{\pi z}\cdot\frac{1}{1 - \frac{\pi^2 z^2}{4N}}.$$
+    <p><strong>再令 $N\to\infty$</strong>，右端趨近 $\dfrac{\sin(\pi z)}{\pi z}$，由第 1 課夾擠定理證得正弦無窮乘積展開式：</p>
+    $$\lim_{N\to\infty}\prod_{k=1}^N\left(1 - \frac{z^2}{k^2}\right) = \frac{\sin(\pi z)}{\pi z}.$$
+    <p><strong>步驟 4（完成 Euler 餘元公式）</strong>：將上式代回步驟 1 的結果，立即得</p>
+    $$\Gamma(z)\,\Gamma(1-z) = \frac{1}{z\cdot\dfrac{\sin(\pi z)}{\pi z}} = \frac{\pi}{\sin(\pi z)} \qquad (0\lt z\lt 1). \qquad \blacksquare$$
+  </div></details>
 </div>
 
 <div class="box ex">
@@ -528,7 +636,7 @@
 
 <div class="box ex">
   <span class="label">例題 11　半整數 Gamma 值與高階高斯積分</span>
-  <p>借用 $\Gamma(\frac{1}{2})=\sqrt{\pi}$，依遞迴關係求 $\Gamma(\frac{5}{2})$ 與 $\Gamma(\frac{7}{2})$，並計算 $\displaystyle\int_0^\infty x^2 e^{-x^2}\,dx$。</p>
+  <p>利用前述已證的 $\Gamma(\frac{1}{2})=\sqrt{\pi}$，依遞迴關係求 $\Gamma(\frac{5}{2})$ 與 $\Gamma(\frac{7}{2})$，並計算 $\displaystyle\int_0^\infty x^2 e^{-x^2}\,dx$。</p>
   <details><summary>看完整解答</summary><div>
     <p>重複套用定理 6(2) $\Gamma(x+1)=x\Gamma(x)$：</p>
     $$\Gamma\!\left(\frac{3}{2}\right) = \frac{1}{2}\Gamma\!\left(\frac{1}{2}\right) = \frac{\sqrt{\pi}}{2}, \qquad \Gamma\!\left(\frac{5}{2}\right) = \frac{3}{2}\Gamma\!\left(\frac{3}{2}\right) = \frac{3\sqrt{\pi}}{4}, \qquad \Gamma\!\left(\frac{7}{2}\right) = \frac{5}{2}\Gamma\!\left(\frac{5}{2}\right) = \frac{15\sqrt{\pi}}{8}.$$
@@ -893,7 +1001,7 @@ $$\bar{x} = \frac{M_y}{m} = \frac{1}{A}\int_a^b x\bigl[f(x)-g(x)\bigr]\,dx, \qqu
   <tr><td>第一／二類瑕積分</td><td>$\lim_{t\to\infty}\int_a^t f$；$\lim_{\varepsilon\to 0^+}\int_{a+\varepsilon}^b f$</td><td>雙向或內部瑕點必須拆段且<strong>各自收斂</strong></td></tr>
   <tr><td>三大基準 $p$-積分</td><td>$\int_1^\infty x^{-p}\,(p\gt 1)$；$\int_0^1 x^{-p}\,(p\lt 1)$；$\int_2^\infty \frac{dx}{x(\ln x)^p}\,(p\gt 1)$</td><td>$p=1$ 三者皆發散；無窮遠與零點方向相反</td></tr>
   <tr><td>比較／極限比較／絕對收斂</td><td>$0\le f\le g$；$L=\lim \frac{f}{g}$；$\int|f|\lt\infty\implies\int f$ 收斂</td><td>比較法需非負；正負變號先測絕對收斂或分部積分</td></tr>
-  <tr><td>Gamma 與 Beta 函數</td><td>$\Gamma(x+1)=x\Gamma(x)$；$B(p,q)=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}$</td><td>$x,p,q\gt 0$；借用 $\Gamma(\frac{1}{2})=\sqrt{\pi}$</td></tr>
+  <tr><td>Gamma 與 Beta 函數</td><td>$\Gamma(x+1)=x\Gamma(x)$；$B(p,q)=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}$</td><td>$x,p,q\gt 0$；起始值 $\Gamma(\frac{1}{2})=\sqrt{\pi}$</td></tr>
   <tr><td>弧長與旋轉側面積</td><td>$L=\int_a^b\sqrt{1+(f')^2}\,dx$；$S=\int_a^b 2\pi r\sqrt{1+(f')^2}\,dx$</td><td>需 $f\in C^1$；繞 $x$ 軸 $r=y$，繞 $y$ 軸 $r=x$</td></tr>
   <tr><td>作功、靜壓力與形心</td><td>$W=\int \rho g A d\,dy$；$F=\int \rho g h w\,dy$；$V=2\pi d A$</td><td>先定 $y$ 軸原點與方向；Pappus 需旋轉軸不穿過內部</td></tr>
 </table>

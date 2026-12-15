@@ -336,7 +336,7 @@ $$|P_{i-1}P_i| = \sqrt{\bigl(f(t_i)-f(t_{i-1})\bigr)^2 + \bigl(g(t_i)-g(t_{i-1})
   <span class="label">定理 4　$C^1$ 參數曲線之弧長公式</span>
   <p>設參數曲線 $C: x=f(t),\,y=g(t)$（$t\in[\alpha,\beta]$）滿足 $f,g\in C^1([\alpha,\beta])$，且在 $(\alpha,\beta)$ 上沒有重複描繪同一段曲線（例如在 $(\alpha,\beta)$ 上為一對一）。則曲線 $C$ 的弧長為</p>
   $$L = \int_\alpha^\beta \sqrt{\bigl(f'(t)\bigr)^2 + \bigl(g'(t)\bigr)^2}\,dt = \int_\alpha^\beta \sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2}\,dt.$$
-  <p><em>（註：此處證明針對 $C^1$ 參數曲線；一般非 $C^1$ 可求長曲線之總變差（bounded variation）弧長理論本課不證。）</em></p>
+  <p><em>（註：此處證明針對 $C^1$ 參數曲線；關於一般非 $C^1$ 可求長曲線之有界變差（bounded variation）弧長理論、Jordan 分解定理及與 $C^1$ 積分公式的嚴格接軌，詳見下方延伸框完整證明。）</em></p>
   <details><summary>展開完整證明</summary><div>
     <p>設 $P=\{\alpha=t_0\lt t_1\lt\cdots\lt t_n=\beta\}$ 為 $[\alpha,\beta]$ 的任意分割，網格寬度 $\|P\|=\max_i \Delta t_i$。在每個子區間 $[t_{i-1},t_i]$ 上，分別對 $f$ 與 $g$ 應用 Lagrange 中值定理（MVT），存在 $u_i, v_i \in (t_{i-1},t_i)$ 使得</p>
     $$f(t_i)-f(t_{i-1}) = f'(u_i)\,\Delta t_i, \qquad g(t_i)-g(t_{i-1}) = g'(v_i)\,\Delta t_i.$$
@@ -350,6 +350,81 @@ $$|P_{i-1}P_i| = \sqrt{\bigl(f(t_i)-f(t_{i-1})\bigr)^2 + \bigl(g(t_i)-g(t_{i-1})
     <p>另一方面，因 $h(t)=\sqrt{(f'(t))^2+(g'(t))^2}$ 在 $[\alpha,\beta]$ 連續故黎曼可積，存在 $\delta_2\gt 0$，只要 $\|P\|\lt\delta_2$，即有 $\bigl|R(P) - \int_\alpha^\beta h(t)\,dt\bigr|\lt\dfrac{\varepsilon}{2}$。取 $\delta=\min(\delta_1,\delta_2)$，當 $\|P\|\lt\delta$ 時由三角不等式得</p>
     $$\left|L(C,P) - \int_\alpha^\beta \sqrt{(f'(t))^2+(g'(t))^2}\,dt\right| \lt \varepsilon.$$
     <p>最後，由於任意加細分割只會讓折線總長遞增（三角不等式），對任何分割 $P$ 皆可加細使 $\|Q\|\lt\delta$，故 $L(C,P)\le L(C,Q)\lt \int_\alpha^\beta h(t)\,dt + \varepsilon$，且同時有 $\sup_P L(C,P)\ge L(C,Q)\gt \int_\alpha^\beta h(t)\,dt - \varepsilon$。由 $\varepsilon\gt 0$ 任意性即證 $L = \sup_P L(C,P) = \int_\alpha^\beta \sqrt{(f'(t))^2+(g'(t))^2}\,dt$。 $\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">延伸專題：有界變差曲線與弧長一般理論</span>
+  <p>定理 4 針對 $C^1$ 參數曲線給出了弧長積分公式。若曲線僅具連續性、含有尖點或無窮振盪，何時才具有有限弧長？以下僅依賴<a href="lesson_1_實數完備性與極限嚴格理論.html">第 1 課〈實數完備性與極限嚴格理論〉</a>、<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">第 2 課〈中值定理體系、隱微分與牛頓法〉</a>與<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">第 4 課〈黎曼積分嚴格理論與系統積分技巧〉</a>的達布和理論，完整證明可求長曲線與有界變差函數之一般架構。</p>
+  <details><summary>看有界變差曲線與弧長一般理論完整證明</summary><div>
+    <p><strong>一、嚴格定義（可求長曲線與有界變差函數）</strong></p>
+    <p>設平面參數曲線 $\mathbf{r}(t)=(x(t),y(t))$ 定義於閉區間 $[a,b]$（$a\lt b$）。對 $[a,b]$ 的任意有限分割 $P=\{a=t_0\lt t_1\lt\dots\lt t_n=b\}$，定義內接折線長</p>
+    $$L(\mathbf{r},P)=\sum_{i=1}^n \|\mathbf{r}(t_i)-\mathbf{r}(t_{i-1})\|=\sum_{i=1}^n \sqrt{\bigl(x(t_i)-x(t_{i-1})\bigr)^2+\bigl(y(t_i)-y(t_{i-1})\bigr)^2},$$
+    <p>並定義曲線 $\mathbf{r}$ 的<strong>弧長</strong>為所有分割下折線長的上確界 $L(\mathbf{r})=\sup_P L(\mathbf{r},P)\in[0,+\infty]$。若 $L(\mathbf{r})\lt+\infty$（依第 1 課實數完備性，即集合 $\{L(\mathbf{r},P)\}$ 在 $\mathbb{R}$ 中有上界），則稱 $\mathbf{r}$ 為<strong>可求長（rectifiable）曲線</strong>。</p>
+    <p>對任意實值函數 $g:[a,b]\to\mathbb{R}$ 與分割 $P=\{a=t_0\lt t_1\lt\dots\lt t_n=b\}$，記 $V(g,P)=\sum_{i=1}^n |g(t_i)-g(t_{i-1})|$，並定義 $g$ 在 $[a,b]$ 上的<strong>總變差（total variation）</strong>為</p>
+    $$V_a^b(g)=\sup_P V(g,P)=\sup_P \sum_{i=1}^n |g(t_i)-g(t_{i-1})|\in[0,+\infty],$$
+    <p>並對任意 $c\in[a,b]$ 約定退化區間上 $V_c^c(g)=0$。若 $V_a^b(g)\lt+\infty$，則稱 $g$ 為 $[a,b]$ 上的<strong>有界變差函數</strong>，記作 $g\in BV[a,b]$。</p>
+
+    <p><strong>二、引理 1（加細單調性與分量等價性）</strong></p>
+    <p><em>斷言：</em>$\max\{V_a^b(x),\,V_a^b(y)\}\le L(\mathbf{r})\le V_a^b(x)+V_a^b(y)$；故 $\mathbf{r}$ 可求長 $\iff x,y\in BV[a,b]$。</p>
+    <p><em>證明：</em></p>
+    <ol>
+      <li><strong>分割加細單調性</strong>：設 $P'$ 為 $P$ 的加細（$P\subseteq P'$）。先考慮僅在某子區間 $(t_{k-1},t_k)$ 加入單一分點 $c$ 的情形，記 $P_1=P\cup\{c\}$。由歐氏向量三角不等式得
+      $$\|\mathbf{r}(t_k)-\mathbf{r}(t_{k-1})\|=\bigl\|\bigl(\mathbf{r}(t_k)-\mathbf{r}(c)\bigr)+\bigl(\mathbf{r}(c)-\mathbf{r}(t_{k-1})\bigr)\bigr\|\le \|\mathbf{r}(t_k)-\mathbf{r}(c)\|+\|\mathbf{r}(c)-\mathbf{r}(t_{k-1})\|,$$
+      其餘子區間項不變，故 $L(\mathbf{r},P)\le L(\mathbf{r},P_1)$。對實值函數 $g$，由實數三角不等式 $|g(t_k)-g(t_{k-1})|\le |g(t_k)-g(c)|+|g(c)-g(t_{k-1})|$，得 $V(g,P)\le V(g,P_1)$。因為 $P'\setminus P$ 僅含有限個分點，逐點加入並對新增點數作數學歸納，即得對任意加細 $P\subseteq P'$ 恆有 $L(\mathbf{r},P)\le L(\mathbf{r},P')$ 與 $V(g,P)\le V(g,P')$。</li>
+      <li><strong>雙邊估計與等價性</strong>：對任意實數 $u,v$，因 $u^2\le u^2+v^2$、$v^2\le u^2+v^2$ 且 $u^2+v^2\le u^2+2|u||v|+v^2=(|u|+|v|)^2$，兩側取非負平方根得
+      $$\max\{|u|,|v|\}\le \sqrt{u^2+v^2}\le |u|+|v|.$$
+      對任意分割 $P=\{a=t_0\lt t_1\lt\dots\lt t_n=b\}$，令 $u_i=x(t_i)-x(t_{i-1})$、$v_i=y(t_i)-y(t_{i-1})$，對 $i=1,\dots,n$ 逐項求和得
+      $$V(x,P)\le L(\mathbf{r},P),\qquad V(y,P)\le L(\mathbf{r},P),\qquad L(\mathbf{r},P)\le V(x,P)+V(y,P).$$
+      由前兩式，對一切分割 $P$ 皆有 $V(x,P)\le L(\mathbf{r})$ 與 $V(y,P)\le L(\mathbf{r})$；對左端取上確界即得 $V_a^b(x)\le L(\mathbf{r})$ 與 $V_a^b(y)\le L(\mathbf{r})$，即 $\max\{V_a^b(x),V_a^b(y)\}\le L(\mathbf{r})$。由第三式，對一切分割 $P$ 有 $L(\mathbf{r},P)\le V(x,P)+V(y,P)\le V_a^b(x)+V_a^b(y)$；對左端取上確界得 $L(\mathbf{r})\le V_a^b(x)+V_a^b(y)$。由此立刻看出 $L(\mathbf{r})\lt+\infty$ 若且唯若 $V_a^b(x)\lt+\infty$ 且 $V_a^b(y)\lt+\infty$，即 $\mathbf{r}$ 可求長 $\iff x,y\in BV[a,b]$。 $\blacksquare$</li>
+    </ol>
+
+    <p><strong>三、引理 2（總變差區間可加性與 Jordan 分解定理）</strong></p>
+    <p><em>斷言：</em>(1) 若 $g\in BV[a,b]$ 且 $c\in[a,b]$，則 $V_a^c(g)+V_c^b(g)=V_a^b(g)$；(2) $g\in BV[a,b]\iff$ 存在兩個在 $[a,b]$ 上單調遞增的函數 $p,q$ 使得 $g=p-q$。</p>
+    <p><em>證明：</em></p>
+    <ol>
+      <li><strong>區間可加性</strong>：當 $c=a$ 或 $c=b$ 時因退化區間總變差為 $0$，等式直接成立。設 $a\lt c\lt b$。任取 $[a,c]$ 的分割 $P_1$ 與 $[c,b]$ 的分割 $P_2$，其聯集 $P=P_1\cup P_2$ 為 $[a,b]$ 的分割，且 $V(g,P_1)+V(g,P_2)=V(g,P)\le V_a^b(g)$。先固定 $P_2$ 並對一切 $P_1$ 取上確界，得 $V_a^c(g)+V(g,P_2)\le V_a^b(g)$（同時確認 $V_a^c(g)\lt+\infty$）；再對一切 $P_2$ 取上確界，得 $V_a^c(g)+V_c^b(g)\le V_a^b(g)$（同時確認 $V_c^b(g)\lt+\infty$）。反方向，任取 $[a,b]$ 的分割 $P$，令 $Q=P\cup\{c\}$，由引理 1 的加細單調性有 $V(g,P)\le V(g,Q)$。將 $Q$ 拆分為 $[a,c]$ 的分割 $Q_1=Q\cap[a,c]$ 與 $[c,b]$ 的分割 $Q_2=Q\cap[c,b]$，則
+      $$V(g,P)\le V(g,Q)=V(g,Q_1)+V(g,Q_2)\le V_a^c(g)+V_c^b(g).$$
+      對一切 $P$ 取上確界得 $V_a^b(g)\le V_a^c(g)+V_c^b(g)$。合併兩方向即證 $V_a^c(g)+V_c^b(g)=V_a^b(g)$。</li>
+      <li><strong>Jordan 分解（$\Rightarrow$）</strong>：設 $g\in BV[a,b]$。對每個 $t\in[a,b]$ 定義 $v(t)=V_a^t(g)$ 與 $q(t)=v(t)-g(t)$，則 $g(t)=v(t)-q(t)$。任取 $a\le s\lt t\le b$，由區間可加性得 $v(t)-v(s)=V_a^t(g)-V_a^s(g)=V_s^t(g)$。因 $\{s,t\}$ 本身即為 $[s,t]$ 的一個分割，依上確界定義必有 $V_s^t(g)\ge |g(t)-g(s)|\ge 0$，故 $v(t)-v(s)\ge 0$，$v$ 為單調遞增函數。進一步利用 $|g(t)-g(s)|\ge g(t)-g(s)$，得
+      $$q(t)-q(s)=\bigl(v(t)-v(s)\bigr)-\bigl(g(t)-g(s)\bigr)=V_s^t(g)-\bigl(g(t)-g(s)\bigr)\ge |g(t)-g(s)|-\bigl(g(t)-g(s)\bigr)\ge 0,$$
+      故 $q$ 亦在 $[a,b]$ 上單調遞增。令 $p=v$ 即得 $g=p-q$。</li>
+      <li><strong>Jordan 分解（$\Leftarrow$）</strong>：設 $g=p-q$，其中 $p,q$ 在 $[a,b]$ 上皆單調遞增。對任意分割 $P=\{a=t_0\lt t_1\lt\dots\lt t_n=b\}$，由三角不等式與單調性（$p(t_i)-p(t_{i-1})\ge 0$、$q(t_i)-q(t_{i-1})\ge 0$）得
+      $$\sum_{i=1}^n |g(t_i)-g(t_{i-1})|\le \sum_{i=1}^n \bigl(p(t_i)-p(t_{i-1})\bigr)+\sum_{i=1}^n \bigl(q(t_i)-q(t_{i-1})\bigr)=\bigl(p(b)-p(a)\bigr)+\bigl(q(b)-q(a)\bigr).$$
+      對所有分割 $P$ 取上確界即得 $V_a^b(g)\le \bigl(p(b)-p(a)\bigr)+\bigl(q(b)-q(a)\bigr)\lt+\infty$，故 $g\in BV[a,b]$。 $\blacksquare$</li>
+    </ol>
+
+    <p><strong>四、定理（可求長性與 $C^1$ 積分公式嚴格接軌）</strong></p>
+    <p><em>斷言：</em>設 $\mathbf{r}(t)=(x(t),y(t))$ 滿足 $x,y\in C^1([a,b])$。則 $x,y\in BV[a,b]$（故 $\mathbf{r}$ 可求長），且其弧長上確界嚴格等於積分</p>
+    $$L(\mathbf{r})=\sup_P L(\mathbf{r},P)=\int_a^b \sqrt{(x'(t))^2+(y'(t))^2}\,dt.$$
+    <p><em>證明：</em></p>
+    <ol>
+      <li><strong>$C^1$ 曲線必屬有界變差</strong>：因 $x',y'$ 在閉區間 $[a,b]$ 上連續，由極值定理（第 1 課）知 $\|x'\|_\infty=\sup_{t\in[a,b]}|x'(t)|\lt+\infty$ 與 $\|y'\|_\infty=\sup_{t\in[a,b]}|y'(t)|\lt+\infty$。對任意分割 $P=\{a=t_0\lt t_1\lt\dots\lt t_n=b\}$，在每個子區間 $[t_{i-1},t_i]$（長度 $\Delta t_i=t_i-t_{i-1}$）上分別對 $x,y$ 套用 Lagrange 中值定理（第 2 課），存在 $\xi_i,\eta_i\in(t_{i-1},t_i)$ 使得
+      $$|x(t_i)-x(t_{i-1})|=|x'(\xi_i)|\,\Delta t_i\le \|x'\|_\infty\Delta t_i,\qquad |y(t_i)-y(t_{i-1})|=|y'(\eta_i)|\,\Delta t_i\le \|y'\|_\infty\Delta t_i.$$
+      對 $i=1,\dots,n$ 求和並對所有分割 $P$ 取上確界，得 $V_a^b(x)\le \|x'\|_\infty(b-a)\lt+\infty$ 與 $V_a^b(y)\le \|y'\|_\infty(b-a)\lt+\infty$，即 $x,y\in BV[a,b]$；由引理 1 知 $\mathbf{r}$ 可求長。</li>
+      <li><strong>上界估計：$L(\mathbf{r})\le \int_a^b \|\mathbf{r}'(t)\|\,dt$</strong>。記 $h(t)=\|\mathbf{r}'(t)\|=\sqrt{(x'(t))^2+(y'(t))^2}$，因 $h$ 在 $[a,b]$ 連續故達布可積（第 4 課）。先對任意子區間 $[c,d]\subseteq[a,b]$ 證向量積分三角不等式：記 $\mathbf{v}=\mathbf{r}(d)-\mathbf{r}(c)=\bigl(\int_c^d x'(t)\,dt,\,\int_c^d y'(t)\,dt\bigr)$（微積分基本定理，第 4 課）。若 $\|\mathbf{v}\|=0$，則 $\|\mathbf{v}\|\le \int_c^d \|\mathbf{r}'(t)\|\,dt$ 直接成立；若 $\|\mathbf{v}\|\gt 0$，取單位向量 $\mathbf{u}=(u_1,u_2)=\mathbf{v}/\|\mathbf{v}\|$，由積分線性性與 Cauchy–Schwarz 不等式得
+      $$\|\mathbf{v}\|=\mathbf{u}\cdot\mathbf{v}=u_1\int_c^d x'(t)\,dt + u_2\int_c^d y'(t)\,dt = \int_c^d \bigl(u_1 x'(t)+u_2 y'(t)\bigr)\,dt \le \int_c^d \|\mathbf{u}\|\,\|\mathbf{r}'(t)\|\,dt = \int_c^d \|\mathbf{r}'(t)\|\,dt.$$
+      對任意分割 $P=\{a=t_0\lt t_1\lt\dots\lt t_n=b\}$，在每個 $[t_{i-1},t_i]$ 套用上式並求和，得
+      $$L(\mathbf{r},P)=\sum_{i=1}^n \|\mathbf{r}(t_i)-\mathbf{r}(t_{i-1})\|\le \sum_{i=1}^n \int_{t_{i-1}}^{t_i} \|\mathbf{r}'(t)\|\,dt = \int_a^b \|\mathbf{r}'(t)\|\,dt.$$
+      對所有分割 $P$ 取上確界即得 $L(\mathbf{r})\le \int_a^b \sqrt{(x'(t))^2+(y'(t))^2}\,dt$。</li>
+      <li><strong>下界估計：$L(\mathbf{r})\ge \int_a^b \|\mathbf{r}'(t)\|\,dt$</strong>。任給 $\varepsilon\gt 0$。因 $x',y'$ 在閉區間 $[a,b]$ 連續，由 Cantor 均勻連續定理（第 1 課），存在 $\delta\gt 0$，只要 $s,t\in[a,b]$ 且 $|s-t|\lt\delta$，即有
+      $$|x'(s)-x'(t)|\lt \frac{\varepsilon}{2(b-a)},\qquad |y'(s)-y'(t)|\lt \frac{\varepsilon}{2(b-a)}.$$
+      另一方面，由第 4 課達布可積準則，存在 $[a,b]$ 的分割 $P_0$ 使 $h$ 的上下達布和滿足 $U(h,P_0)-L(h,P_0)\lt\varepsilon$。將 $P_0$ 加細為分割 $P=\{a=t_0\lt t_1\lt\dots\lt t_n=b\}$ 使網格寬度 $\|P\|=\max_i \Delta t_i\lt\delta$；因加細分割使上達布和遞減、下達布和遞增（第 4 課），仍有 $U(h,P)-L(h,P)\le U(h,P_0)-L(h,P_0)\lt\varepsilon$，從而 $L(h,P)\gt \int_a^b h(t)\,dt - \varepsilon$。在每個 $[t_{i-1},t_i]$ 上任取一點 $t_i^*\in[t_{i-1},t_i]$，並由中值定理取 $\xi_i,\eta_i\in(t_{i-1},t_i)$ 使 $L(\mathbf{r},P)=\sum_{i=1}^n \sqrt{(x'(\xi_i))^2+(y'(\eta_i))^2}\,\Delta t_i$。因 $|\xi_i-t_i^*|\le\Delta t_i\lt\delta$ 且 $|\eta_i-t_i^*|\le\Delta t_i\lt\delta$，由反三角不等式 $\bigl|\|\mathbf{a}\|-\|\mathbf{b}\|\bigr|\le \|\mathbf{a}-\mathbf{b}\|\le |a_1-b_1|+|a_2-b_2|$ 得
+      $$\left|\sqrt{(x'(\xi_i))^2+(y'(\eta_i))^2} - \sqrt{(x'(t_i^*))^2+(y'(t_i^*))^2}\right| \le |x'(\xi_i)-x'(t_i^*)| + |y'(\eta_i)-y'(t_i^*)| \lt \frac{\varepsilon}{b-a}.$$
+      對所有子區間乘以 $\Delta t_i$ 並求和，又因 $\sum_{i=1}^n h(t_i^*)\Delta t_i\ge L(h,P)$，可得
+      $$L(\mathbf{r})\ge L(\mathbf{r},P)\gt \sum_{i=1}^n h(t_i^*)\Delta t_i - \sum_{i=1}^n \frac{\varepsilon}{b-a}\Delta t_i \ge L(h,P)-\varepsilon \gt \int_a^b h(t)\,dt - 2\varepsilon.$$
+      由 $\varepsilon\gt 0$ 之任意性得 $L(\mathbf{r})\ge \int_a^b h(t)\,dt$。合併上下界即證 $L(\mathbf{r})=\int_a^b \sqrt{(x'(t))^2+(y'(t))^2}\,dt$。 $\blacksquare$</li>
+    </ol>
+
+    <p><strong>五、附註：經典非可求長連續曲線反例</strong></p>
+    <p>連續性本身不足以保證曲線可求長。考慮定義於 $[0,1]$ 的函數</p>
+    $$f(x)=\begin{cases} x\sin\!\left(\dfrac{\pi}{x}\right), & x\in(0,1],\\[6pt] 0, & x=0,\end{cases}$$
+    <p>及其圖形曲線 $\mathbf{r}(t)=(t,f(t))$（$t\in[0,1]$）。在 $(0,1]$ 上 $f$ 為初等函數之合成故連續；當 $x\to 0^+$ 時因 $|f(x)|=\left|x\sin(\pi/x)\right|\le x\to 0$，由夾擠定理（第 1 課）知 $\lim_{x\to 0^+}f(x)=0=f(0)$，故 $f$ 在 $[0,1]$ 上處處連續。</p>
+    <p>然而，對任意正整數 $N\ge 1$，取遞減點列 $x_k=\dfrac{1}{k+\frac{1}{2}}$（$k=1,2,\dots,N$）並構成 $[0,1]$ 的分割 $P_N=\{0\lt x_N\lt x_{N-1}\lt\dots\lt x_1\lt 1\}$。在每個 $x_k$ 處有 $\sin(\pi/x_k)=\sin\!\left((k+\frac{1}{2})\pi\right)=(-1)^k$，故 $f(x_k)=\dfrac{(-1)^k}{k+\frac{1}{2}}$，且端點滿足 $f(0)=0$、$f(1)=\sin\pi=0$。計算該分割下的變差和：</p>
+    $$V(f,P_N)=|f(x_N)-f(0)|+\sum_{k=1}^{N-1}|f(x_k)-f(x_{k+1})|+|f(1)-f(x_1)|=\frac{1}{N+\frac{1}{2}}+\sum_{k=1}^{N-1}\left(\frac{1}{k+\frac{1}{2}}+\frac{1}{k+\frac{3}{2}}\right)+\frac{1}{1+\frac{1}{2}}=\sum_{k=1}^N \frac{2}{k+\frac{1}{2}}.$$
+    <p>由於對每個正整數 $k$ 有 $\dfrac{2}{k+\frac{1}{2}}\gt \dfrac{2}{k+1}$，且對任意 $m\ge 2$ 在區間 $[m,m+1]$ 上恆有 $\dfrac{1}{m}\ge \dfrac{1}{x}$，利用第 4 課達布和估計得</p>
+    $$V(f,P_N)=\sum_{k=1}^N \frac{2}{k+\frac{1}{2}}\gt 2\sum_{m=2}^{N+1}\frac{1}{m}\ge 2\int_2^{N+2}\frac{1}{x}\,dx = 2\ln\!\left(\frac{N+2}{2}\right)\xrightarrow{N\to\infty} +\infty.$$
+    <p>因此 $V_0^1(f)=\sup_P V(f,P)\ge \sup_{N\ge 1} V(f,P_N)=+\infty$，亦即 $f\notin BV[0,1]$。依引理 1，曲線 $\mathbf{r}(t)=(t,f(t))$ 滿足 $L(\mathbf{r})\ge V_0^1(f)=+\infty$，是一條處處連續但弧長無窮大的非可求長曲線。</p>
   </div></details>
 </div>
 

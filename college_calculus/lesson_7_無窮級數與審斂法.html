@@ -739,7 +739,79 @@
   <span class="label">📐 定理 11（Riemann 重排定理）</span>
   <p>設無窮級數 $\displaystyle\sum_{n=1}^\infty a_n$ 為<strong>條件收斂</strong>。則對任意給定的實數 $L\in\mathbb{R}$，皆存在該級數的一種重排（對指標集 $\mathbb{N}$ 的雙射 $\sigma:\mathbb{N}\to\mathbb{N}$），使得重排後的級數 $\displaystyle\sum_{n=1}^\infty a_{\sigma(n)}$ 收斂至 $L$；同時亦存在重排使其發散至 $+\infty$、發散至 $-\infty$ 或振盪發散。</p>
   <p>相對地，若 $\displaystyle\sum_{n=1}^\infty a_n$ 為<strong>絕對收斂</strong>，則其任意重排皆收斂且總和與原級數相同。</p>
-  <p><em>註：本定理的完整構造性證明涉及將級數拆解為正部級數 $\sum a_n^+$ 與負部級數 $\sum a_n^-$（條件收斂時兩者必各自發散至 $+\infty$），再以歸納法交替累加正項與負項使其在 $L$ 兩側反覆越過並收斂至 $L$；其細節（含絕對收斂級數重排不變性之嚴格證明）屬於高等微積分範疇，<strong>本定理完整證明本課不證</strong>。</em></p>
+  <p><em>註：本定理（包含絕對收斂級數重排不變性、條件收斂之正負部發散引理，以及收斂至任意實數 $L$ 與發散至 $\pm\infty$ 之歸納構造）的完整嚴格證明僅依賴數列極限、Cauchy 準則與比較審斂法，詳見下方延伸證明區塊。</em></p>
+</div>
+
+<div class="box ext">
+  <span class="label">🔬 延伸嚴格證明：絕對收斂重排不變性與 Riemann 重排定理</span>
+  <p>下方僅運用第 1 課數列極限與本課基本性質（定理 2、3、4、10），完整證明定理 11 的兩個核心結論：絕對收斂級數對任意雙射重排皆保持總和不變（Dirichlet 重排定理），以及條件收斂級數可構造重排使其收斂至任意實數 $L\in\mathbb{R}$、發散至 $+\infty$、$-\infty$ 或振盪發散。</p>
+  <details><summary>看絕對收斂重排不變性與 Riemann 重排定理完整構造性證明</summary><div>
+    <p><strong>第一部分：絕對收斂級數重排不變性（Dirichlet 重排定理）</strong></p>
+    <p>設 $\displaystyle\sum_{n=1}^\infty |a_n|$ 收斂。由定理 10，原級數 $\displaystyle\sum_{n=1}^\infty a_n$ 亦收斂，記其總和為 $S$、前 $n$ 項部分和為 $S_n = \sum_{k=1}^n a_k$。設 $\sigma:\mathbb{N}\to\mathbb{N}$ 為任意雙射，記重排級數的前 $m$ 項部分和為 $T_m = \sum_{k=1}^m a_{\sigma(k)}$。</p>
+    <ol>
+      <li>任給 $\varepsilon \gt 0$。因 $\lim_{n\to\infty} S_n = S$，存在正整數 $N_1$ 使對所有 $n\ge N_1$ 皆有 $|S_n - S| \lt \dfrac{\varepsilon}{2}$。另一方面，因正項級數 $\sum_{n=1}^\infty |a_n|$ 收斂（由定理 2(2)，其尾段和 $\sum_{k=n+1}^\infty |a_k| = \sum_{k=1}^\infty |a_k|-\sum_{k=1}^n |a_k| \to 0$），存在正整數 $N_2$ 使對所有 $n\ge N_2$ 皆有 $\sum_{k=n+1}^\infty |a_k| \lt \dfrac{\varepsilon}{2}$。取 $N = \max\{N_1, N_2\}$，則同時滿足
+      $$|S_N - S| \lt \frac{\varepsilon}{2} \qquad\text{且}\qquad \sum_{n=N+1}^\infty |a_n| \lt \frac{\varepsilon}{2}.$$</li>
+      <li>因 $\sigma:\mathbb{N}\to\mathbb{N}$ 為雙射，正整數 $1, 2, \dots, N$ 皆有唯一原像 $\sigma^{-1}(1), \sigma^{-1}(2), \dots, \sigma^{-1}(N) \in \mathbb{N}$。令
+      $$M = \max\{\sigma^{-1}(1), \sigma^{-1}(2), \dots, \sigma^{-1}(N)\}.$$</li>
+      <li>對所有 $m \ge M$，指標集合 $I_m = \{\sigma(1), \sigma(2), \dots, \sigma(m)\}$ 必完整包含 $\{1, 2, \dots, N\}$。又因 $\sigma$ 為單射，$\sigma(1), \dots, \sigma(m)$ 兩兩互異，故 $T_m - S_N$ 中所有足標屬於 $\{1, \dots, N\}$ 的項完全抵消，抵消後剩餘的有限項皆滿足足標 $n \gt N$ 且無重複項：
+      $$T_m - S_N = \sum_{n \in I_m \setminus \{1,\dots,N\}} a_n.$$
+      記 $K = \max(I_m \cup \{N\})$，由有限三角不等式與非負項求和的單調性，可得
+      $$|T_m - S_N| \le \sum_{n \in I_m \setminus \{1,\dots,N\}} |a_n| \le \sum_{n=N+1}^K |a_n| \le \sum_{n=N+1}^\infty |a_n| \lt \frac{\varepsilon}{2}.$$</li>
+      <li>綜合上述兩估計並套用三角不等式，對所有 $m \ge M$ 皆有
+      $$|T_m - S| \le |T_m - S_N| + |S_N - S| \lt \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.$$
+      因此 $\lim_{m\to\infty} T_m = S$，即任意重排級數 $\sum_{k=1}^\infty a_{\sigma(k)}$ 皆收斂且總和恆等於 $S$。</li>
+    </ol>
+
+    <p><strong>第二部分：條件收斂級數之正負部發散引理</strong></p>
+    <p>設 $\displaystyle\sum_{n=1}^\infty a_n$ 條件收斂，亦即 $\displaystyle\sum_{n=1}^\infty a_n = S \in \mathbb{R}$ 收斂，但 $\displaystyle\sum_{n=1}^\infty |a_n|$ 發散。對每個 $n\ge 1$ 定義非負數列</p>
+    $$p_n = \max(a_n, 0) = \frac{|a_n| + a_n}{2} \ge 0,\qquad q_n = \max(-a_n, 0) = \frac{|a_n| - a_n}{2} \ge 0,$$
+    <p>直接相加相減即得 $a_n = p_n - q_n$ 與 $|a_n| = p_n + q_n$。記部分和 $\alpha_N = \sum_{n=1}^N p_n$ 與 $\beta_N = \sum_{n=1}^N q_n$。因 $p_n, q_n \ge 0$，由單調有界準則（定理 4），$\sum p_n$ 與 $\sum q_n$ 各自僅可能收斂至有限實數或發散至 $+\infty$。逐項排除其餘三種可能：</p>
+    <ul>
+      <li><strong>(i) 若 $\sum p_n$ 與 $\sum q_n$ 皆收斂</strong>：由線性運算性質（定理 2(1)），$\sum_{n=1}^\infty |a_n| = \sum_{n=1}^\infty (p_n + q_n)$ 必收斂，與條件收斂假設「$\sum |a_n|$ 發散」矛盾。</li>
+      <li><strong>(ii) 若 $\sum p_n$ 發散至 $+\infty$ 而 $\sum q_n$ 收斂至有限值 $\beta$</strong>：則原級數部分和 $S_N = \alpha_N - \beta_N$ 在 $N\to\infty$ 時趨近於 $+\infty - \beta = +\infty$，與 $\sum a_n$ 收斂矛盾。</li>
+      <li><strong>(iii) 若 $\sum p_n$ 收斂至有限值 $\alpha$ 而 $\sum q_n$ 發散至 $+\infty$</strong>：則 $S_N = \alpha_N - \beta_N$ 在 $N\to\infty$ 時趨近於 $\alpha - (+\infty) = -\infty$，亦與 $\sum a_n$ 收斂矛盾。</li>
+    </ul>
+    <p>故唯一可能為 $\displaystyle\sum_{n=1}^\infty p_n = +\infty$ 且 $\displaystyle\sum_{n=1}^\infty q_n = +\infty$，正部級數與負部級數必同時發散至 $+\infty$。</p>
+
+    <p><strong>第三部分：Riemann 重排構造性證明</strong></p>
+    <p>將原級數中所有<strong>非負項</strong>（$a_n \ge 0$，含零項）按原指標順序抽出，依序記為 $P_1, P_2, P_3, \dots$（$P_i \ge 0$）；將所有<strong>嚴格負項</strong>（$a_n \lt 0$）按原指標順序抽出，依序記為 $-Q_1, -Q_2, -Q_3, \dots$（$Q_j \gt 0$）。由第二部分知 $\sum p_n = +\infty$ 且 $\sum q_n = +\infty$，故非負項與嚴格負項皆必有無窮多項（否則有限項之和為有限數，產生矛盾），且保留原序不改變非零項求和，得</p>
+    $$\sum_{i=1}^\infty P_i = +\infty,\qquad \sum_{j=1}^\infty Q_j = +\infty.$$
+    <p>此外，因 $\sum_{n=1}^\infty a_n$ 收斂，由收斂必要條件（定理 3）知 $\lim_{n\to\infty} a_n = 0$。由於 $\{P_i\}$ 與 $\{-Q_j\}$ 皆為 $\{a_n\}$ 的無窮子數列，由第 1 課子數列極限性質得 $\lim_{i\to\infty} P_i = 0$ 且 $\lim_{j\to\infty} Q_j = 0$。</p>
+
+    <p><strong>(A) 構造重排使其收斂至任意實數 $L \in \mathbb{R}$：</strong></p>
+    <p>設初始指標 $m_0 = 0$、$n_0 = 0$，以數學歸納法對段次 $k = 1, 2, 3, \dots$ 依序定義嚴格遞增的正整數指標 $m_k$ 與 $n_k$：</p>
+    <ul>
+      <li><strong>第 $k$ 步正向累加</strong>：由去頭性質（定理 2(2)），尾段級數 $\sum_{i=m_{k-1}+1}^\infty P_i = +\infty$，故必存在<strong>最小</strong>整數 $m_k \gt m_{k-1}$ 使得當前部分和嚴格超過 $L$：
+      $$U_k = \sum_{i=1}^{m_k} P_i - \sum_{j=1}^{n_{k-1}} Q_j \gt L.$$</li>
+      <li><strong>第 $k$ 步負向累加</strong>：由 $U_k \gt L$ 與尾段級數 $\sum_{j=n_{k-1}+1}^\infty Q_j = +\infty$，必存在<strong>最小</strong>整數 $n_k \gt n_{k-1}$ 使得當前部分和嚴格跌破 $L$：
+      $$V_k = \sum_{i=1}^{m_k} P_i - \sum_{j=1}^{n_k} Q_j \lt L.$$</li>
+    </ul>
+    <p>依段次將上述各項排成重排級數 $P_1 + \cdots + P_{m_1} - Q_1 - \cdots - Q_{n_1} + P_{m_1+1} + \cdots + P_{m_2} - Q_{n_1+1} - \cdots - Q_{n_2} + \cdots$，並記其前 $r$ 項部分和為 $T_r$。以下檢驗兩項關鍵條件：</p>
+    <ol>
+      <li><strong>關鍵驗證 1（確實是雙射重排）</strong>：歸納構造保證每步皆至少各取 1 個新項，即 $m_k \ge m_{k-1} + 1 \ge k$ 與 $n_k \ge n_{k-1} + 1 \ge k$。因此對每個 $i\in\mathbb{N}$，必存在唯一的段次 $k$ 滿足 $m_{k-1} \lt i \le m_k$，使 $P_i$ 在第 $k$ 段恰出現一次；對每個 $j\in\mathbb{N}$，亦存在唯一的段次 $k$ 滿足 $n_{k-1} \lt j \le n_k$，使 $-Q_j$ 在第 $k$ 段恰出現一次。由於原級數各項不重不漏地分為 $\{P_i\}$ 與 $\{-Q_j\}$，此構造確為 $\mathbb{N}$ 上的雙射重排。</li>
+      <li><strong>關鍵驗證 2（部分和極限確實為 $L$）</strong>：對所有 $k \ge 1$，因負向累加起點 $U_k \gt L$ 且 $n_k$ 為最小跌破指標，加入最後一項 $-Q_{n_k}$ 之前的和必滿足 $V_k + Q_{n_k} \ge L$，故得
+      $$0 \lt L - V_k \le Q_{n_k} \qquad (k \ge 1).$$
+      特別地，對所有 $k \ge 2$，正向累加起點滿足 $V_{k-1} \lt L$；因 $m_k$ 為最小超越指標，加入最後一項 $P_{m_k}$ 之前的和必滿足 $U_k - P_{m_k} \le L$，故得
+      $$0 \lt U_k - L \le P_{m_k} \qquad (k \ge 2).$$
+      （註：當 $L \lt 0$ 時，第 $1$ 段起點為 $0 \gt L$，故取 $k\ge 2$ 可完全避開首段初始偏移而不影響極限。）現在考慮任意 $k \ge 2$ 及第 $k$ 段內的任意中間部分和 $T_r$（$m_{k-1} + n_{k-1} \lt r \le m_k + n_k$）：
+      <ul>
+        <li>若 $T_r$ 位於第 $k$ 段正向累加過程中（$m_{k-1}+n_{k-1} \lt r \le m_k+n_{k-1}$），因所加各項皆為 $P_i \ge 0$，部分和單調遞增，必夾在 $V_{k-1}$ 與 $U_k$ 之間：$V_{k-1} \le T_r \le U_k$。故 $-Q_{n_{k-1}} \le V_{k-1} - L \le T_r - L \le U_k - L \le P_{m_k}$，得 $|T_r - L| \le \max\{P_{m_k}, Q_{n_{k-1}}\}$。</li>
+        <li>若 $T_r$ 位於第 $k$ 段負向累加過程中（$m_k+n_{k-1} \lt r \le m_k+n_k$），因所加各項皆為 $-Q_j \lt 0$，部分和單調遞減，必夾在 $V_k$ 與 $U_k$ 之間：$V_k \le T_r \le U_k$。故 $-Q_{n_k} \le V_k - L \le T_r - L \le U_k - L \le P_{m_k}$，得 $|T_r - L| \le \max\{P_{m_k}, Q_{n_k}\}$。</li>
+      </ul>
+      合併以上兩種情形，第 $k$ 段（$k\ge 2$）內任意部分和皆滿足
+      $$|T_r - L| \le \max\{P_{m_k}, Q_{n_{k-1}}, Q_{n_k}\}.$$
+      當 $r \to \infty$ 時，其所屬段次 $k \to \infty$，從而 $m_k \ge k \to \infty$、$n_{k-1} \ge k-1 \to \infty$、$n_k \ge k \to \infty$。由 $P_i \to 0$ 與 $Q_j \to 0$，上界 $\max\{P_{m_k}, Q_{n_{k-1}}, Q_{n_k}\} \to 0$，由夾擠定理即證 $\lim_{r\to\infty} T_r = L$！</li>
+    </ol>
+
+    <p><strong>(B) 構造重排使其發散至 $+\infty$、$-\infty$ 或振盪發散：</strong></p>
+    <ul>
+      <li><strong>發散至 $+\infty$</strong>：令 $m_0 = 0$。對每個 $k = 1, 2, 3, \dots$，因 $\sum_{i=m_{k-1}+1}^\infty P_i = +\infty$，先取最小整數 $m_k \gt m_{k-1}$ 使得
+      $$W_k = \sum_{i=1}^{m_k} P_i - \sum_{j=1}^{k-1} Q_j \gt k + Q_k,$$
+      再於第 $k$ 段尾端<strong>僅取單一個負項</strong> $-Q_k$，使第 $k$ 段結束後的部分和滿足 $T_{m_k + k} = W_k - Q_k \gt k$。此構造中 $m_k \ge m_{k-1}+1$ 且負項依序逐一取遍 $Q_1, Q_2, \dots$，確為雙射重排。此外，在第 $k$ 段結束後進入第 $k+1$ 段正向累加期間，因所加皆為非負項 $P_i \ge 0$，所有中間部分和皆不小於 $T_{m_k+k} \gt k$，且第 $k+1$ 段結束時又超過 $k+1 \gt k$；歸納可得對所有 $r \ge m_k + k$ 皆有 $T_r \gt k$，故 $\lim_{r\to\infty} T_r = +\infty$。</li>
+      <li><strong>發散至 $-\infty$</strong>：對稱交換 $\{P_i\}$ 與 $\{Q_j\}$ 的角色——第 $k$ 段先取最小整數 $n_k \gt n_{k-1}$ 使當前和嚴格小於 $-k - P_k$，再僅取單一個非負項 $P_k$，保證對所有 $r \ge k + n_k$ 皆有 $T_r \lt -k$，從而 $\lim_{r\to\infty} T_r = -\infty$。</li>
+      <li><strong>振盪發散</strong>：每段依序取最小整數 $m_k \gt m_{k-1}$ 使當前和嚴格大於 $1$，再取最小整數 $n_k \gt n_{k-1}$ 使當前和嚴格小於 $-1$；每段至少各取 $1$ 個未用項故確為雙射重排，且部分和無限次在 $1$ 以上與 $-1$ 以下交替，故振盪發散。$\blacksquare$</li>
+    </ul>
+  </div></details>
 </div>
 
 <div class="box why">

@@ -24,7 +24,7 @@
   <ul>
     <li>辨別函數列與函數項級數的<strong>逐點收斂</strong>與<strong>均勻收斂（Uniform Convergence）</strong>，理解 $f_n(x)=x^n$ 在 $[0,1]$ 上逐點收斂卻破壞連續性的反例，並完整證明 <strong>Weierstrass $M$-檢驗法</strong>、均勻收斂保持連續性與均勻收斂允許逐項積分。</li>
     <li>掌握<strong>冪級數 $\sum_{n=0}^\infty c_n(x-a)^n$</strong> 的收斂結構（$R=0$、$0\lt R\lt\infty$、$R=\infty$ 三種情形），能以 <strong>Cauchy-Hadamard 公式</strong>與比值公式求收斂半徑 $R$，並系統化檢驗端點 $x=a\pm R$ 以確定完整收斂區間。</li>
-    <li>證明冪級數在收斂區間內部的<strong>逐項微分與逐項積分定理</strong>（收斂半徑不變，但端點收斂性可能改變），並能運用 <strong>Abel 邊界連續定理</strong>（本課不證）推導 $\ln 2$ 與 $\frac{\pi}{4}$ 等著名級數和。</li>
+    <li>證明冪級數在收斂區間內部的<strong>逐項微分與逐項積分定理</strong>（收斂半徑不變，但端點收斂性可能改變），完整證明並運用 <strong>Abel 邊界連續定理</strong>推導 $\ln 2$ 與 $\frac{\pi}{4}$ 等著名級數和。</li>
     <li>完整證明<strong>帶 Lagrange 餘項的泰勒定理</strong>，能以餘項上界進行數值逼近誤差估計，並正確反推「能保證誤差不超過 $\varepsilon$」的多項式階數 $n$。</li>
     <li>熟練運用 $e^x, \sin x, \cos x, \frac{1}{1-x}, \ln(1+x), \arctan x$ 與二項級數 $(1+x)^\alpha$ 的 Maclaurin 展開，搭配代換、乘除與逐項微積分處理新展開、極限計算與非初等積分（如 $\int_0^1 e^{-x^2}\,dx$）的高精度近似。</li>
     <li>完整證明 $f(x)=e^{-1/x^2}$（$x\ne 0$）、$f(0)=0$ 的各階導數在原點皆為 $0$，徹底破除「$C^\infty$ 無限次可微就等於可泰勒展開」的常見迷思。</li>
@@ -501,7 +501,42 @@
     <li>若級數在左端點 $x=a-R$ 收斂，則 $S(x)$ 在 $a-R$ 處<strong>右連續</strong>，即
     $$\lim_{x\to (a-R)^+} S(x) = \sum_{n=0}^\infty c_n (-R)^n.$$</li>
   </ul>
-  <p><em>（註：本課不證。完整證明需先建立 Abel 部分求和公式，再證級數在含端點的閉區間 $[a,a+R]$ 上均勻收斂，屬於高等微積分進階內容。）</em></p>
+  <p><em>（註：本定理的完整嚴格證明見下方延伸收合區，核心工具為 Abel 分部求和公式與均勻收斂 Cauchy 準則。）</em></p>
+</div>
+
+<div class="box ext">
+  <span class="label">🔬 進階嚴格證明：定理 7（Abel 邊界連續定理）完整證明</span>
+  <details><summary>展開 Abel 邊界連續定理完整證明（Abel 分部求和＋均勻 Cauchy 準則）</summary><div>
+    <p><strong>第一步（平移與縮放化歸）</strong>：先處理右端點 $x=a+R$。作變數代換 $t = \dfrac{x-a}{R}$（即 $x = a + Rt$），並記 $d_n = c_n R^n$，則
+    $$S(x) = \sum_{n=0}^\infty c_n(Rt)^n = \sum_{n=0}^\infty d_n t^n =: f(t).$$
+    當 $x\to(a+R)^-$ 時 $t\to 1^-$，且「原級數在 $x=a+R$ 收斂」即「常數級數 $\sum_{n=0}^\infty d_n$ 收斂」。至於左端點 $x=a-R$，只需改令 $t = -\dfrac{x-a}{R}$（即 $x = a - Rt$）與 $\tilde{d}_n = (-1)^n c_n R^n = c_n(-R)^n$，則 $S(x) = \sum_{n=0}^\infty \tilde{d}_n t^n$，且 $x\to(a-R)^+$ 對應 $t\to 1^-$，與右端點情形完全一致。</p>
+    <p>因此，無失一般性只需證明：<strong>若常數級數 $\sum_{n=0}^\infty d_n$ 收斂，則冪級數 $f(t)=\sum_{n=0}^\infty d_n t^n$ 在閉區間 $[0,1]$ 上均勻收斂</strong>（慣例 $0^0=1$）。</p>
+    <p><strong>第二步（引理：Abel 分部求和公式）</strong>：對任意實數列 $\{u_k\}, \{v_k\}$ 與整數 $0\le m\le N$，定義部分和
+    $$U_k = \sum_{j=m}^k u_j \quad (m\le k\le N), \qquad U_{m-1} = 0.$$
+    由於對每個 $m\le k\le N$ 皆有 $u_k = U_k - U_{k-1}$，直接展開並平移第二個求和指標（令 $j=k-1$，並利用 $U_{m-1}=0$）：
+    $$\begin{aligned}
+    \sum_{k=m}^N u_k v_k &= \sum_{k=m}^N (U_k - U_{k-1}) v_k = \sum_{k=m}^N U_k v_k - \sum_{k=m}^N U_{k-1} v_k \\
+    &= U_N v_N + \sum_{k=m}^{N-1} U_k v_k - \sum_{j=m-1}^{N-1} U_j v_{j+1} \\
+    &= U_N v_N + \sum_{k=m}^{N-1} U_k (v_k - v_{k+1}).
+    \end{aligned}$$
+    （當 $m=N$ 時，空和 $\sum_{k=m}^{N-1}$ 為 $0$，上式退化為 $u_m v_m = U_m v_m$，依然成立。）此即 <strong>Abel 分部求和公式</strong>，可視為分部積分法的離散版本。</p>
+    <p><strong>第三步（驗證 $[0,1]$ 上的均勻 Cauchy 條件）</strong>：記部分和 $S_n(t)=\sum_{k=0}^n d_k t^k$。因常數級數 $\sum_{n=0}^\infty d_n$ 收斂，由數列 Cauchy 準則（見<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課〈實數完備性與極限嚴格理論〉</a>），對任意給定的 $\varepsilon\gt 0$，存在正整數 $M\ge 1$，使得對所有整數 $N\ge m\ge M$ 與所有滿足 $m\le k\le N$ 的 $k$，皆有
+    $$|U_k| = \left|\sum_{j=m}^k d_j\right| \lt \frac{\varepsilon}{2}.$$
+    現在任取 $t\in[0,1]$ 與任意 $N\ge m\ge M$，在 Abel 分部求和公式中取 $u_k = d_k$、$v_k = t^k$。關鍵觀察在於 $t\in[0,1]$ 保證 $t^k\ge 0$ 且
+    $$v_k - v_{k+1} = t^k - t^{k+1} = t^k(1-t) \ge 0 \qquad (\forall\, k\ge 0).$$
+    套用三角不等式與 $|U_k|\lt \frac{\varepsilon}{2}$，並利用伸縮和 $\sum_{k=m}^{N-1}(t^k - t^{k+1}) = t^m - t^N$：
+    $$\begin{aligned}
+    |S_N(t) - S_{m-1}(t)| &= \left|\sum_{k=m}^N d_k t^k\right| = \left|U_N t^N + \sum_{k=m}^{N-1} U_k (t^k - t^{k+1})\right| \\
+    &\le |U_N| t^N + \sum_{k=m}^{N-1} |U_k|(t^k - t^{k+1}) \\
+    &\le \frac{\varepsilon}{2}\left(t^N + \sum_{k=m}^{N-1}(t^k - t^{k+1})\right) = \frac{\varepsilon}{2} t^m \le \frac{\varepsilon}{2} \lt \varepsilon.
+    \end{aligned}$$
+    （當 $t=0$ 時因 $m\ge 1$ 有 $t^N=0$ 與 $t^k-t^{k+1}=0$，上式每個 $\le$ 仍嚴格成立。）此上界完全與 $t\in[0,1]$ 無關：先對每個固定 $t\in[0,1]$，由實數完備性知 $\{S_n(t)\}$ 收斂於 $f(t)=\sum_{n=0}^\infty d_n t^n$；再固定 $m\ge M$ 並令 $N\to\infty$，由極限保序性即得
+    $$|f(t) - S_{m-1}(t)| \le \frac{\varepsilon}{2} \lt \varepsilon \qquad (\forall\, t\in[0,1],\ \forall\, m\ge M).$$
+    這正是均勻收斂的定義，故 $S_n \rightrightarrows f$ 於閉區間 $[0,1]$。</p>
+    <p><strong>第四步（連續性與邊界極限）</strong>：每個部分和 $S_n(t)=\sum_{k=0}^n d_k t^k$ 皆為多項式，在 $[0,1]$ 上處處連續。由本課<strong>定理 2（均勻收斂保持連續性）</strong>可知和函數 $f(t)$ 在閉區間 $[0,1]$ 上連續。特別在右端點 $t=1$ 處左連續，故
+    $$\lim_{t\to 1^-} f(t) = f(1) = \sum_{n=0}^\infty d_n.$$
+    代回 $t=\frac{x-a}{R}$ 即得 $\lim_{x\to(a+R)^-} S(x) = \sum_{n=0}^\infty c_n R^n$；代回 $t=-\frac{x-a}{R}$ 即得 $\lim_{x\to(a-R)^+} S(x) = \sum_{n=0}^\infty c_n(-R)^n$。證畢。$\blacksquare$</p>
+  </div></details>
 </div>
 
 <div class="box ex">
@@ -776,7 +811,7 @@ $$\binom{\alpha}{0} = 1, \qquad \binom{\alpha}{n} = \frac{\alpha(\alpha-1)(\alph
   <span class="label">✏️ 例題 16（冪級數乘法與長除法求前幾項）</span>
   <p>(a) 求 $e^x\sin x$ 的 Maclaurin 展開至 $x^5$ 項；　(b) 求 $\tan x$ 的 Maclaurin 展開至 $x^5$ 項。</p>
   <details><summary>看完整解答</summary><div>
-  <p><strong>解：</strong>（求前幾項展開時，只需將各函數寫成有限階泰勒多項式加 $o(x^5)$ 餘項直接相乘比對係數即可；至於無窮冪級數在共同收斂區間內的 Cauchy 乘積，以及分母常數項非零時在較小鄰域內的級數除法，本課不證。）</p>
+  <p><strong>解：</strong>（求前幾項展開時，只需將各函數寫成有限階泰勒多項式加 $o(x^5)$ 餘項直接相乘比對係數即可；至於無窮冪級數在共同收斂區間內的 Cauchy 乘積定理，以及分母常數項非零時在較小鄰域內的冪級數除法定理，其完整嚴格證明見本例題下方的延伸收合區。）</p>
   <ol>
     <li>(a) 寫出兩者至 $x^5$ 的展開並展開相乘，只保留次數 $\le 5$ 的項：
     $$e^x\sin x = \left(1 + x + \frac{x^2}{2} + \frac{x^3}{6} + \frac{x^4}{24} + o(x^4)\right)\left(x - \frac{x^3}{6} + \frac{x^5}{120} + o(x^5)\right).$$
@@ -798,6 +833,54 @@ $$\binom{\alpha}{0} = 1, \qquad \binom{\alpha}{n} = \frac{\alpha(\alpha-1)(\alph
     </ul>
     故 $\tan x = x + \dfrac{1}{3}x^3 + \dfrac{2}{15}x^5 + \cdots$。</li>
   </ol>
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🔬 進階嚴格證明：冪級數 Cauchy 乘積定理與冪級數除法定理</span>
+  <details><summary>看冪級數 Cauchy 乘積與除法定理完整證明</summary><div>
+    <p><strong>第一部分：冪級數 Cauchy 乘積定理</strong></p>
+    <p><strong>命題：</strong>設冪級數 $f(x)=\displaystyle\sum_{n=0}^\infty a_n(x-a)^n$ 與 $g(x)=\displaystyle\sum_{n=0}^\infty b_n(x-a)^n$ 的收斂半徑分別為 $R_1\gt 0$ 與 $R_2\gt 0$，記 $R=\min(R_1,R_2)\gt 0$，並定義 Cauchy 乘積係數
+    $$c_n = \sum_{k=0}^n a_k b_{n-k} \qquad (n=0,1,2,\dots).$$
+    則對所有滿足 $|x-a|\lt R$ 的 $x$，冪級數 $\displaystyle\sum_{n=0}^\infty c_n(x-a)^n$ 皆<strong>絕對收斂</strong>，且其和等於 $f(x)g(x)$。</p>
+    <p><strong>證明：</strong>固定任意滿足 $|x-a|\lt R$ 的 $x$，記 $u_n = a_n(x-a)^n$、$v_n = b_n(x-a)^n$。因 $|x-a|\lt R_1$ 且 $|x-a|\lt R_2$，由本課<strong>定理 4（冪級數收斂結構定理）</strong>知兩級數在收斂區間內部皆絕對收斂，故可記
+    $$A = \sum_{n=0}^\infty |u_n| \lt \infty, \qquad B = \sum_{n=0}^\infty |v_n| \lt \infty.$$
+    觀察乘積第 $n$ 項滿足 $c_n(x-a)^n = \sum_{k=0}^n u_k v_{n-k}$。先驗證絕對收斂性：對任意 $N\ge 0$，三角形指標集 $\{(k,n-k)\mid 0\le k\le n\le N\}$ 包含於正方形 $\{(i,j)\mid 0\le i,j\le N\}$ 之內，故
+    $$\sum_{n=0}^N |c_n(x-a)^n| \le \sum_{n=0}^N \sum_{k=0}^n |u_k||v_{n-k}| \le \left(\sum_{i=0}^N |u_i|\right)\left(\sum_{j=0}^N |v_j|\right) \le AB \lt \infty.$$
+    非負項級數 $\sum_{n=0}^\infty |c_n||x-a|^n$ 的部分和遞增且有上界 $AB$，故收斂，即 $\sum_{n=0}^\infty c_n(x-a)^n$ 在 $|x-a|\lt R$ 上絕對收斂。</p>
+    <p>接著證明其和等於 $f(x)g(x)$。記矩形部分和與三角形部分和分別為
+    $$A_N = \sum_{i=0}^N u_i, \qquad B_N = \sum_{j=0}^N v_j, \qquad C_N = \sum_{n=0}^N c_n(x-a)^n = \sum_{\substack{0\le i,j\le N \\ i+j\le N}} u_i v_j.$$
+    將乘積 $A_N B_N = \sum_{i=0}^N\sum_{j=0}^N u_i v_j$ 減去 $C_N$，剩餘的指標恰好構成右上角區域
+    $$E_N = \{(i,j)\in\mathbb{Z}^2 \mid 0\le i\le N,\ 0\le j\le N,\ i+j\gt N\}.$$
+    記 $m = \lfloor N/2 \rfloor$。對任意 $(i,j)\in E_N$，不可能同時滿足 $i\le m$ 與 $j\le m$（否則 $i+j\le 2\lfloor N/2\rfloor\le N$，與 $i+j\gt N$ 矛盾），因此每個 $(i,j)\in E_N$ 必滿足 $i\ge m+1$ 或 $j\ge m+1$。於是將 $E_N$ 覆蓋於兩條帶狀區域之聯集，得
+    $$\begin{aligned}
+    |A_N B_N - C_N| &= \left|\sum_{(i,j)\in E_N} u_i v_j\right| \le \sum_{(i,j)\in E_N} |u_i||v_j| \\
+    &\le \sum_{i=m+1}^N \sum_{j=0}^N |u_i||v_j| + \sum_{i=0}^N \sum_{j=m+1}^N |u_i||v_j| \\
+    &\le \left(\sum_{i=\lfloor N/2\rfloor+1}^N |u_i|\right) B + A\left(\sum_{j=\lfloor N/2\rfloor+1}^N |v_j|\right).
+    \end{aligned}$$
+    當 $N\to\infty$ 時 $\lfloor N/2\rfloor\to\infty$，因 $\sum |u_i|$ 與 $\sum |v_j|$ 均收斂，其尾部和 $\sum_{i=\lfloor N/2\rfloor+1}^N |u_i|\to 0$ 且 $\sum_{j=\lfloor N/2\rfloor+1}^N |v_j|\to 0$，故 $|A_N B_N - C_N|\to 0$。結合 $\lim_{N\to\infty} A_N = f(x)$ 與 $\lim_{N\to\infty} B_N = g(x)$，即證得
+    $$\lim_{N\to\infty} C_N = \lim_{N\to\infty} A_N B_N = f(x)g(x). \quad \blacksquare$$
+    </p>
+    <p><strong>第二部分：冪級數除法定理</strong></p>
+    <p><strong>命題：</strong>設 $g(x)=\displaystyle\sum_{n=0}^\infty b_n(x-a)^n$ 在 $|x-a|\lt R$（$R\gt 0$）內收斂，且常數項 $b_0 = g(a)\ne 0$。則存在正數 $r\in(0,R)$，使得 $\dfrac{1}{g(x)}$ 在 $|x-a|\lt r$ 內可表示為收斂冪級數 $\displaystyle\sum_{n=0}^\infty q_n(x-a)^n$。進一步，若 $f(x)=\displaystyle\sum_{n=0}^\infty a_n(x-a)^n$ 在 $|x-a|\lt R_1$（$R_1\gt 0$）內收斂，則由第一部分可知商函數 $\dfrac{f(x)}{g(x)} = f(x)\cdot\dfrac{1}{g(x)}$ 在 $|x-a|\lt\min(R_1,r)$ 內亦可展開為收斂冪級數。</p>
+    <p><strong>證明：</strong>因 $b_0\ne 0$，提出 $b_0$ 將分母改寫為
+    $$g(x) = b_0\bigl(1 - h(x)\bigr), \qquad h(x) := -\sum_{n=1}^\infty \frac{b_n}{b_0}(x-a)^n.$$
+    於是在 $|x-a|\lt R$ 內 $h(x)$ 為收斂冪級數且 $h(a)=0$，問題歸結為將 $\dfrac{1}{1-h(x)}$ 在 $a$ 的某鄰域內展開為冪級數。</p>
+    <p>定義輔助支配級數（對 $t\in[0,R)$）：
+    $$H(t) := \sum_{n=1}^\infty \left|\frac{b_n}{b_0}\right| t^n.$$
+    由於 $\sum_{n=1}^\infty \frac{b_n}{b_0}(x-a)^n$ 在 $|x-a|\lt R$ 內收斂，由定理 4 知其係數絕對值所成的冪級數 $H(t)$ 亦在 $(-R,R)$ 內收斂，從而由定理 6 知 $H(t)$ 在 $[0,R)$ 上連續，且 $H(0)=0$。由連續性定義，存在 $r\in(0,R)$ 使得對所有 $t\in[0,r)$ 皆有 $H(t)\lt 1$。特別地，對任意滿足 $|x-a|\lt r$ 的 $x$，皆有
+    $$|h(x)| \le \sum_{n=1}^\infty \left|\frac{b_n}{b_0}\right||x-a|^n = H(|x-a|) \lt 1.$$
+    因此對所有 $|x-a|\lt r$，幾何級數收斂，給出
+    $$\frac{1}{1-h(x)} = \sum_{m=0}^\infty \bigl(h(x)\bigr)^m.$$
+    對每個整數 $m\ge 0$，反覆套用第一部分的 Cauchy 乘積定理可知 $\bigl(h(x)\bigr)^m$ 在 $|x-a|\lt r$ 內可表示為收斂冪級數
+    $$\bigl(h(x)\bigr)^m = \sum_{n=0}^\infty d_{m,n}(x-a)^n,$$
+    其中 $d_{0,0}=1$、$d_{0,n}=0$（$n\ge 1$）；而當 $m\ge 1$ 時，因 $h(x)$ 從一次項開始，展開 $\bigl(h(x)\bigr)^m$ 的每一項次數至少為 $m$，故凡 $n\lt m$ 必有 $d_{m,n}=0$。此外，將 $d_{m,n}$ 與支配級數 $\bigl(H(t)\bigr)^m = \sum_{n=0}^\infty D_{m,n} t^n$ 的非負係數 $D_{m,n}$ 比較：對 $m\ge 1$，$d_{m,n}$ 為所有滿足 $k_1+\cdots+k_m=n$（$k_j\ge 1$）之乘積 $\prod_{j=1}^m\left(-\frac{b_{k_j}}{b_0}\right)$ 的總和，由三角不等式即得 $|d_{m,n}| \le D_{m,n}$（且 $m=0$ 時 $|d_{0,n}|=D_{0,n}$）。於是雙重絕對和滿足
+    $$\sum_{m=0}^\infty \sum_{n=0}^\infty |d_{m,n}||x-a|^n \le \sum_{m=0}^\infty \sum_{n=0}^\infty D_{m,n}|x-a|^n = \sum_{m=0}^\infty \bigl(H(|x-a|)\bigr)^m = \frac{1}{1-H(|x-a|)} \lt \infty.$$
+    利用下三角結構「當 $m\gt n$ 時 $d_{m,n}=0$」，我們可直接以有限部分和的 $\varepsilon$-尾段估計證明交換求和次序成立（無須引用額外的雙重級數定理）。對每個 $n\ge 0$ 令 $p_n := \sum_{m=0}^n d_{m,n}$（有限和），記部分和 $S_N := \sum_{n=0}^N p_n(x-a)^n$。交換有限和次序得 $S_N = \sum_{m=0}^N \sum_{n=m}^N d_{m,n}(x-a)^n$；將其與幾何級數的部分和 $\sum_{m=0}^N \bigl(h(x)\bigr)^m = \sum_{m=0}^N \sum_{n=m}^\infty d_{m,n}(x-a)^n$ 相減，對任意固定整數 $M$ 與一切 $N\gt M$，由三角不等式與 $|d_{m,n}|\le D_{m,n}$ 得
+    $$\left|\sum_{m=0}^N \bigl(h(x)\bigr)^m - S_N\right| \le \sum_{m=0}^N \sum_{n=N+1}^\infty D_{m,n}|x-a|^n \le \sum_{m=0}^M \sum_{n=N+1}^\infty D_{m,n}|x-a|^n + \sum_{m=M+1}^\infty \bigl(H(|x-a|)\bigr)^m.$$
+    任給 $\varepsilon\gt 0$。因 $0\le H(|x-a|)\lt 1$，先取足夠大的固定 $M$ 使幾何尾段 $\sum_{m=M+1}^\infty \bigl(H(|x-a|)\bigr)^m \lt \dfrac{\varepsilon}{2}$；再對有限個 $m=0,1,\dots,M$ 之收斂正項級數 $\sum_{n=0}^\infty D_{m,n}|x-a|^n$，取足夠大的 $N_0\gt M$ 使對所有 $N\ge N_0$ 皆有第一項 $\sum_{m=0}^M \sum_{n=N+1}^\infty D_{m,n}|x-a|^n \lt \dfrac{\varepsilon}{2}$。於是對一切 $N\ge N_0$ 均有 $\left|\sum_{m=0}^N \bigl(h(x)\bigr)^m - S_N\right|\lt\varepsilon$，從而
+    $$\sum_{n=0}^\infty p_n(x-a)^n = \lim_{N\to\infty} S_N = \lim_{N\to\infty}\sum_{m=0}^N \bigl(h(x)\bigr)^m = \frac{1}{1-h(x)}.$$
+    令 $q_n := \dfrac{p_n}{b_0} = \dfrac{1}{b_0}\displaystyle\sum_{m=0}^n d_{m,n}$，即證得對所有 $|x-a|\lt r$ 皆有 $\dfrac{1}{g(x)} = \displaystyle\sum_{n=0}^\infty q_n(x-a)^n$。最後再與 $f(x)$ 套用第一部分的 Cauchy 乘積定理，即完成冪級數除法定理的完整證明。$\blacksquare$</p>
   </div></details>
 </div>
 
