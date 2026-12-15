@@ -24,7 +24,7 @@
   <ul>
     <li>理解平面向量場的<strong>二維旋度（$Q_x - P_y$）</strong>與<strong>二維散度（$P_x + Q_y$）</strong>之幾何與物理意義（單位面積環量與單位面積通量）。</li>
     <li>完整證明同時為 Type I 與 Type II 簡單區域上的 <strong>Green 定理</strong> $\oint_{\partial D}(P\,dx + Q\,dy) = \iint_D (Q_x - P_y)\,dA$，掌握<strong>多連通（挖洞）區域</strong>外逆內順與切割橋抵消技巧，並熟練運用 Green 定理計算<strong>平面封閉曲線所圍面積</strong>。</li>
-    <li>完整推導 Green 定理的<strong>通量（二維散度）形式</strong> $\oint_{\partial D}\mathbf{F}\cdot\mathbf{n}\,ds = \iint_D (\nabla\cdot\mathbf{F})\,dA$，並正式兌現<a href="lesson_15_向量場、線積分與保守場基本定理.html">本冊第 15 課〈向量場、線積分與保守場基本定理〉</a>的承諾，補證<strong>二維單連通區域上的位勢存在性定理</strong>。</li>
+    <li>完整推導 Green 定理的<strong>通量（二維散度）形式</strong> $\oint_{\partial D}\mathbf{F}\cdot\mathbf{n}\,ds = \iint_D (\nabla\cdot\mathbf{F})\,dA$，並從 Green 定理的幾何角度呼應<a href="lesson_15_向量場、線積分與保守場基本定理.html">本冊第 15 課〈向量場、線積分與保守場基本定理〉</a>定理 6，給出<strong>二維單連通區域上位勢存在性的另一種證明</strong>。</li>
     <li>建立三維空間<strong>參數曲面 $\mathbf{r}(u,v)$</strong> 的正規點、切平面與面積微元 $dS = \|\mathbf{r}_u\times\mathbf{r}_v\|\,du\,dv$（涵蓋球面、圓柱、圓錐、旋轉面與顯函數 $z=g(x,y)$ 特例），並計算<strong>第一類（純量）曲面積分</strong> $\iint_S f\,dS$（曲面面積、薄殼質量、質心與轉動慣量）。</li>
     <li>區分<strong>可定向曲面</strong>與 <strong>Möbius 帶不可定向反例</strong>，掌握<strong>第二類（向量場通量）曲面積分</strong> $\iint_S \mathbf{F}\cdot d\mathbf{S} = \iint_S (\mathbf{F}\cdot\mathbf{n})\,dS$ 的參數化與顯函數公式，並能以單點檢驗法確保法向量朝內／朝外正負號零失誤。</li>
   </ul>
@@ -37,7 +37,7 @@
     <li><strong>空間向量外積與平面方程式</strong>（<a href="lesson_9_空間解析幾何、二次曲面與向量值函數.html">本冊第 9 課〈空間解析幾何、二次曲面與向量值函數〉</a>）：外積 $\|\mathbf{u}\times\mathbf{v}\|$ 計算平行四邊形面積，正是曲面面積微元 $\|\mathbf{r}_u\times\mathbf{r}_v\|\,du\,dv$ 的幾何基礎。</li>
     <li><strong>二重積分、Type I/II 區域與極坐標變換</strong>（<a href="lesson_13_二重積分、極坐標變換與含參變數積分.html">本冊第 13 課〈二重積分、極坐標變換與含參變數積分〉</a>）：證明 Green 定理以及計算轉換後的區域二重積分與曲面投影積分。</li>
     <li><strong>球坐標與柱坐標幾何</strong>（<a href="lesson_14_三重積分、柱球坐標與一般變數變換（Jacobian）.html">本冊第 14 課〈三重積分、柱球坐標與一般變數變換（Jacobian）〉</a>）：固定半徑 $r=a$ 或 $\rho=a$ 即得圓柱面與球面的自然參數化。</li>
-    <li><strong>向量場、兩類線積分與保守場三大等價條件</strong>（<a href="lesson_15_向量場、線積分與保守場基本定理.html">本冊第 15 課〈向量場、線積分與保守場基本定理〉</a>）：本課將直接補齊第 15 課預留的二維單連通區域位勢存在性證明，並把線積分概念升維至曲面積分。</li>
+    <li><strong>向量場、兩類線積分與保守場三大等價條件</strong>（<a href="lesson_15_向量場、線積分與保守場基本定理.html">本冊第 15 課〈向量場、線積分與保守場基本定理〉</a>）：本課將以 Green 定理從幾何角度重新證明二維單連通區域上的位勢存在性（呼應第 15 課定理 6），並把線積分概念升維至曲面積分。</li>
   </ul>
 </div>
 
@@ -174,13 +174,13 @@
   <span class="label">📐 定理 1（Green 定理，環量形式）</span>
   <p>設 $D\subset\mathbb{R}^2$ 為由逐段平滑簡單閉曲線 $\partial D$ 所圍成的閉有界區域，且 $\partial D$ 取<strong>正定向</strong>（單連通時為逆時針）。若向量場 $\mathbf{F}(x,y)=(P(x,y),\,Q(x,y))$ 在包含 $D$ 的某個開集上為 $C^1$ 向量場，則</p>
   $$\oint_{\partial D} \bigl(P\,dx + Q\,dy\bigr) = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dA.$$
-  <p><em>（證明範圍說明：以下完整證明 $D$ 同時為 Type I 與 Type II 的簡單區域，並展示可有限分割成此類區域的情形；至於一般任意逐段平滑 Jordan 曲線所圍區域之拓撲結構，需仰賴 <strong>Jordan 曲線定理</strong>與極限逼近，本課不證。）</em></p>
+  <p><em>（證明範圍說明：以下完整證明 $D$ 同時為 Type I 與 Type II 的簡單區域、可有限分割為此類子區域的情形，以及可內逼近區域的極限逼近嚴格論證；至於任意逐段平滑簡單閉曲線必將平面分為有界內部與無界外部之 <strong>Jordan 曲線定理</strong>與拓撲分割／逼近存在性，屬代數拓撲／幾何拓撲範疇，本課不證。）</em></p>
   <details><summary>看完整證明</summary><div>
     <p><strong>證明（同時為 Type I 與 Type II 的簡單區域，不跳步）</strong>：我們的目標是分別證明以下兩條等式，再相加即得 Green 定理：</p>
     $$\text{(i)}\quad \oint_{\partial D} P\,dx = -\iint_D \frac{\partial P}{\partial y}\,dA, \qquad \text{(ii)}\quad \oint_{\partial D} Q\,dy = \iint_D \frac{\partial Q}{\partial x}\,dA.$$
 
     <p><strong>第一步：利用 Type I 描述證明 (i)。</strong></p>
-    <p>因為 $D$ 為 Type I 區域，可寫為 $D = \{(x,y)\mid a\le x\le b,\ g_1(x)\le y\le g_2(x)\}$，其中 $g_1, g_2$ 在 $[a,b]$ 上連續且逐段 $C^1$。將正定向（逆時針）邊界 $\partial D$ 拆成四段（見圖 1 右）：</p>
+    <p>因為 $D$ 為 Type I 區域，可寫為 $D = \{(x,y)\mid a\le x\le b,\ g_1(x)\le y\le g_2(x)\}$，其中 $g_1, g_2$ 在 $[a,b]$ 上連續，$g_1\lt g_2$ 於 $(a,b)$（僅端點允許重合），並在 $(a,b)$ 內逐段 $C^1$（端點處允許鉛直切線，如圓盤與橢圓：邊界改以保持 $x$ 單調的 $C^1$ 參數化 $(x(t),y(t))$ 計算線積分，$\int P\,dx=\int_a^b P(x,g_i(x))\,dx$ 仍由第 4 課定理 7 變數代換得到，不需要 $g_i'$ 在端點有界）。將正定向（逆時針）邊界 $\partial D$ 拆成四段（見圖 1 右）：</p>
     <ul>
       <li>下邊界 $C_1$：$y=g_1(x)$，$x$ 由 $a$ 增至 $b$；</li>
       <li>右側垂直邊 $C_R$：$x=b$（常數），$y$ 由 $g_1(b)$ 增至 $g_2(b)$（若 $g_1(b)=g_2(b)$ 則退化為單點）；</li>
@@ -189,17 +189,51 @@
     </ul>
     <p>在兩條垂直邊 $C_R$ 與 $C_L$ 上，坐標 $x$ 恆為常數，故 $dx = 0$，線積分 $\int_{C_R} P\,dx = \int_{C_L} P\,dx = 0$。而在 $C_1$ 與 $C_2$ 上（注意 $C_2$ 由 $b$ 走向 $a$，轉為從 $a$ 到 $b$ 須加負號）：</p>
     $$\oint_{\partial D} P(x,y)\,dx = \int_a^b P\bigl(x, g_1(x)\bigr)\,dx - \int_a^b P\bigl(x, g_2(x)\bigr)\,dx = -\int_a^b \Bigl[P\bigl(x, g_2(x)\bigr) - P\bigl(x, g_1(x)\bigr)\Bigr]\,dx.$$
-    <p>另一方面，因 $P_y$ 在 $D$ 上連續，由第 13 課定理 3（Type I 累次積分）與第 4 課微積分基本定理（FTC II）：</p>
-    $$-\iint_D \frac{\partial P}{\partial y}(x,y)\,dA = -\int_a^b \left(\int_{g_1(x)}^{g_2(x)} \frac{\partial P}{\partial y}(x,y)\,dy\right)dx = -\int_a^b \Bigl[P\bigl(x, g_2(x)\bigr) - P\bigl(x, g_1(x)\bigr)\Bigr]\,dx.$$
+    <p>另一方面，因 $P_y$ 在 $D$ 上連續，由<a href="lesson_13_二重積分、極坐標變換與含參變數積分.html">第 13 課</a>定理 3（Type I 累次積分）與<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">第 4 課</a>定理 6（微積分基本定理第二部分 FTC II）：</p>
+    $$\begin{aligned}
+    -\iint_D \frac{\partial P}{\partial y}(x,y)\,dA &= -\int_a^b \left(\int_{g_1(x)}^{g_2(x)} \frac{\partial P}{\partial y}(x,y)\,dy\right)dx \\
+    &= -\int_a^b \Bigl[P\bigl(x, g_2(x)\bigr) - P\bigl(x, g_1(x)\bigr)\Bigr]\,dx.
+    \end{aligned}$$
     <p>兩端完全相等，式 (i) 證畢！</p>
 
     <p><strong>第二步：利用 Type II 描述證明 (ii)。</strong></p>
-    <p>因為 $D$ 亦為 Type II 區域，可寫為 $D = \{(x,y)\mid c\le y\le d,\ h_1(y)\le x\le h_2(y)\}$。將逆時針邊界 $\partial D$ 拆成四段：右邊界 $x=h_2(y)$（$y$ 由 $c$ 增至 $d$）、上水平邊（$dy=0$）、左邊界 $x=h_1(y)$（$y$ 由 $d$ 減至 $c$）、下水平邊（$dy=0$）。於是</p>
-    $$\oint_{\partial D} Q(x,y)\,dy = \int_c^d Q\bigl(h_2(y), y\bigr)\,dy - \int_c^d Q\bigl(h_1(y), y\bigr)\,dy = \int_c^d \left(\int_{h_1(y)}^{h_2(y)} \frac{\partial Q}{\partial x}(x,y)\,dx\right)dy = \iint_D \frac{\partial Q}{\partial x}\,dA,$$
+    <p>因為 $D$ 亦為 Type II 區域，可寫為 $D = \{(x,y)\mid c\le y\le d,\ h_1(y)\le x\le h_2(y)\}$（$h_1,h_2$ 在 $[c,d]$ 上連續，$h_1\lt h_2$ 於 $(c,d)$，並在 $(c,d)$ 內逐段 $C^1$；端點的處理同上）。將逆時針邊界 $\partial D$ 拆成四段：右邊界 $x=h_2(y)$（$y$ 由 $c$ 增至 $d$）、上水平邊（$dy=0$）、左邊界 $x=h_1(y)$（$y$ 由 $d$ 減至 $c$）、下水平邊（$dy=0$）。再配合第 4 課定理 6（FTC II）與第 13 課定理 3（Type II 累次積分），得</p>
+    $$\begin{aligned}
+    \oint_{\partial D} Q(x,y)\,dy &= \int_c^d Q\bigl(h_2(y), y\bigr)\,dy - \int_c^d Q\bigl(h_1(y), y\bigr)\,dy \\
+    &= \int_c^d \left(\int_{h_1(y)}^{h_2(y)} \frac{\partial Q}{\partial x}(x,y)\,dx\right)dy = \iint_D \frac{\partial Q}{\partial x}\,dA,
+    \end{aligned}$$
     <p>式 (ii) 證畢！將 (i) 與 (ii) 相加，即得 $\displaystyle\oint_{\partial D}(P\,dx + Q\,dy) = \iint_D (Q_x - P_y)\,dA$。</p>
 
     <p><strong>第三步：推廣至有限可分割區域（切割線反號抵消）。</strong></p>
-    <p>若區域 $D$ 本身不同時為 Type I 與 Type II，但可用有限條平滑切割線將其分割成互不重疊的子區域 $D = D_1 \cup D_2 \cup \cdots \cup D_k$，使每塊 $D_i$ 皆同時為 Type I 與 Type II。對每塊 $D_i$ 分別套用上述結果並相加：右邊由二重積分的區域可加性直接合併為 $\iint_D (Q_x - P_y)\,dA$；左邊每條<strong>內部公共切割線</strong>恰好分別以相反方向被相鄰兩塊各走一次，由第 15 課第二類線積分的定向反號性（$\int_{-L} = -\int_L$），所有內部切割線積分精確抵消，最後只剩下最外圍的正定向邊界 $\oint_{\partial D}(P\,dx + Q\,dy)$。$\blacksquare$</p>
+    <p>若區域 $D$ 本身不同時為 Type I 與 Type II，但可用有限條平滑切割線將其分割成互不重疊（僅於零面積切割線相交）的子區域 $D = D_1 \cup D_2 \cup \cdots \cup D_k$，使每塊 $D_i$ 皆同時為 Type I 與 Type II。對每塊 $D_i$ 分別套用上述結果並相加：右邊由第 13 課定理 1(5)（二重積分的區域可加性）直接合併為 $\iint_D (Q_x - P_y)\,dA$；左邊每條<strong>內部公共切割線</strong>恰好分別以相反方向被相鄰兩塊各走一次（若切割線在某點與其他切割線或邊界交會，先在這些交點處把每條切割線細分為有限段基本弧；每條基本弧恰為相鄰兩塊子區域的公共邊，子區域恆在行進方向左側，所以它在兩塊中被反向走過一次），由<a href="lesson_15_向量場、線積分與保守場基本定理.html">第 15 課</a>定理 2(3)（第二類線積分的定向反號性，$\int_{-L} = -\int_L$），所有內部切割線積分精確抵消，最後只剩下最外圍的正定向邊界 $\oint_{\partial D}(P\,dx + Q\,dy)$。</p>
+
+    <p><strong>第四步：可內逼近區域之極限逼近論證。</strong></p>
+    <p>進一步設 $D\subset\mathbb{R}^2$ 為閉有界可積區域、$\partial D$ 為逐段平滑正定向簡單閉曲線，向量場 $\mathbf{F}=(P,Q)$ 在包含 $D$ 的開集 $U$ 上為 $C^1$。假設存在一列可有限分割為 Type I $\cap$ Type II 的閉子區域 $D_k\subseteq D$（故每塊 $D_k$ 皆滿足第三步之 Green 定理），使得：</p>
+    <ol>
+      <li>$\displaystyle\lim_{k\to\infty} A(D\setminus D_k) = 0$；且</li>
+      <li>$\partial D_k$ 與 $\partial D$ 分別有共同區間 $[a,b]$ 上之逐段 $C^1$ 正定向參數化 $\boldsymbol{\gamma}_k,\boldsymbol{\gamma}:[a,b]\to D$，滿足 $\boldsymbol{\gamma}_k\to\boldsymbol{\gamma}$ 於 $[a,b]$ 上均勻收斂，且在有限個公共分割節點 $a=t_0\lt t_1\lt\cdots\lt t_m=b$ 之外，分段導數 $\boldsymbol{\gamma}_k'\to\boldsymbol{\gamma}'$ 在每個子區間 $[t_{j-1},t_j]$（端點取單側導數）上均勻收斂並一致有界（存在常數 $L\gt 0$ 使 $\|\boldsymbol{\gamma}_k'(t)\|\le L$ 對所有 $k$ 與每個閉子區間 $[t_{j-1},t_j]$ 上的 $t$（端點取單側導數）皆成立）。</li>
+    </ol>
+    <p>我們嚴格驗證等式兩側取極限相等：</p>
+    <ul>
+      <li><strong>(a) 右側二重積分收斂</strong>：（$D\setminus D_k$ 的邊界含於 $\partial D\cup\partial D_k$，面積為零，故 $D\setminus D_k$ 為可積區域。）因 $\mathbf{F}\in C^1(U)$，$Q_x - P_y$ 在緊緻集 $D$ 上連續，由<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">第 10 課</a>定理 2（高維極值定理），存在有限最大值 $M = \max_{(x,y)\in D}|Q_x(x,y)-P_y(x,y)|$。由第 13 課定理 1(5)（區域可加性）、定理 1(4)（三角不等式）與定理 1(3)（有界比較估計）得
+      $$\begin{aligned}
+      &\left|\iint_D (Q_x - P_y)\,dA - \iint_{D_k}(Q_x - P_y)\,dA\right| \\
+      &= \left|\iint_{D\setminus D_k}(Q_x - P_y)\,dA\right| \le \iint_{D\setminus D_k}|Q_x - P_y|\,dA \le M\cdot A(D\setminus D_k) \xrightarrow{k\to\infty} 0.
+      \end{aligned}$$</li>
+      <li><strong>(b) 左側封閉線積分收斂</strong>：因 $\mathbf{F}$ 在緊緻集 $D$ 上連續，由第 10 課定理 2 知 $B := \max_{\mathbf{x}\in D}\|\mathbf{F}(\mathbf{x})\|\lt\infty$；再對分量逐一套用第 10 課定理 2 之後的推論（高維 Cantor 均勻連續定理，亦見第 13 課第一節引理），知 $\mathbf{F}$ 在 $D$ 上<strong>均勻連續</strong>。配合 $\boldsymbol{\gamma}_k\to\boldsymbol{\gamma}$ 於 $[a,b]$ 均勻收斂，必有 $\mathbf{F}\circ\boldsymbol{\gamma}_k\to\mathbf{F}\circ\boldsymbol{\gamma}$ 於 $[a,b]$ 均勻收斂。在每個閉子區間 $[t_{j-1},t_j]$（$j=1,\dots,m$）上拆項並套用三角不等式與 Cauchy–Schwarz 不等式：
+      $$\begin{aligned}
+      &\bigl|\mathbf{F}\bigl(\boldsymbol{\gamma}_k(t)\bigr)\cdot\boldsymbol{\gamma}_k'(t) - \mathbf{F}\bigl(\boldsymbol{\gamma}(t)\bigr)\cdot\boldsymbol{\gamma}'(t)\bigr| \\
+      &\le \bigl\|\mathbf{F}\bigl(\boldsymbol{\gamma}_k(t)\bigr) - \mathbf{F}\bigl(\boldsymbol{\gamma}(t)\bigr)\bigr\|\,\|\boldsymbol{\gamma}_k'(t)\| + \bigl\|\mathbf{F}\bigl(\boldsymbol{\gamma}(t)\bigr)\bigr\|\,\|\boldsymbol{\gamma}_k'(t) - \boldsymbol{\gamma}'(t)\| \\
+      &\le L\,\bigl\|\mathbf{F}\bigl(\boldsymbol{\gamma}_k(t)\bigr) - \mathbf{F}\bigl(\boldsymbol{\gamma}(t)\bigr)\bigr\| + B\,\|\boldsymbol{\gamma}_k'(t) - \boldsymbol{\gamma}'(t)\| \xrightarrow{k\to\infty} 0,
+      \end{aligned}$$
+      且此收斂在 $[t_{j-1},t_j]$ 上為<strong>均勻收斂</strong>。對每個子區間 $[t_{j-1},t_j]$ 套用<a href="lesson_8_冪級數、泰勒級數與收斂半徑.html">第 8 課</a>定理 3（均勻收斂允許逐項積分）並對 $j=1,\dots,m$ 求和，立得
+      $$\begin{aligned}
+      \lim_{k\to\infty}\oint_{\partial D_k}\mathbf{F}\cdot d\mathbf{r} &= \sum_{j=1}^m \lim_{k\to\infty}\int_{t_{j-1}}^{t_j}\mathbf{F}\bigl(\boldsymbol{\gamma}_k(t)\bigr)\cdot\boldsymbol{\gamma}_k'(t)\,dt \\
+      &= \oint_{\partial D}\mathbf{F}\cdot d\mathbf{r}.
+      \end{aligned}$$</li>
+    </ul>
+    <p>因每塊 $D_k$ 皆滿足 $\oint_{\partial D_k}\mathbf{F}\cdot d\mathbf{r} = \iint_{D_k}(Q_x-P_y)\,dA$，兩側同時取 $k\to\infty$，由數列極限唯一性即證得 $\displaystyle\oint_{\partial D}(P\,dx + Q\,dy) = \iint_D (Q_x - P_y)\,dA$。$\blacksquare$</p>
+    <p><em>（不證範圍誠實界定：至於「任意一條逐段平滑簡單閉曲線必將平面分為有界內部與無界外部（<strong>Jordan 曲線定理</strong>），且所圍區域必能如此有限分割或作上述 $C^1$ 內逼近」，屬於代數拓撲／幾何拓撲範疇，需仰賴同調群或捲繞數拓撲理論，<strong>本課不證</strong>。）</em></p>
   </div></details>
 </div>
 
@@ -300,9 +334,32 @@
 
 <div class="box thm">
   <span class="label">📐 定理 2（多連通區域的 Green 定理）</span>
-  <p>設 $D\subset\mathbb{R}^2$ 為由逐段平滑的簡單閉曲線 $C_{\text{out}}$（外邊界），以及位於其內部、彼此不相交且互不包含的 $k$ 條逐段平滑簡單閉曲線 $C_1,\dots,C_k$（洞邊界）所圍成的有界多連通區域，定向約定為 $C_{\text{out}}$ 取逆時針、各內洞邊界 $C_j$ 取順時針（推導見上段切割橋說明、圖 2 及定理 1 證明第三步）（記總正定向邊界為 $\partial D = C_{\text{out}} \cup C_1 \cup \cdots \cup C_k$）。若 $\mathbf{F}=(P,Q)$ 在包含 $D$ 的開集上為 $C^1$ 向量場，則</p>
+  <p>設 $D\subset\mathbb{R}^2$ 為由逐段平滑的簡單閉曲線 $C_{\text{out}}$（外邊界），以及位於其內部、彼此不相交且互不包含的 $k$ 條逐段平滑簡單閉曲線 $C_1,\dots,C_k$（洞邊界）所圍成的閉有界多連通區域，定向約定為 $C_{\text{out}}$ 取逆時針、各內洞邊界 $C_j$ 取順時針（推導見圖 2 與下方完整證明）（記總正定向邊界為 $\partial D = C_{\text{out}} \cup C_1 \cup \cdots \cup C_k$）。若 $\mathbf{F}=(P,Q)$ 在包含 $D$ 的開集上為 $C^1$ 向量場，則</p>
   $$\oint_{C_{\text{out}}} (P\,dx + Q\,dy) + \sum_{j=1}^k \oint_{C_j} (P\,dx + Q\,dy) = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dA.$$
   <p><em>（若把每個內洞邊界改記為逆時針方向 $C_j^+$，則上式等價於 $\displaystyle\oint_{C_{\text{out}}} \mathbf{F}\cdot d\mathbf{r} - \sum_{j=1}^k \oint_{C_j^+} \mathbf{F}\cdot d\mathbf{r} = \iint_D (Q_x - P_y)\,dA$。）</em></p>
+  <details><summary>看完整嚴格證明（對洞數 $k$ 歸納與切割橋反號抵消）</summary><div>
+    <p><strong>幾何條件與拓撲邊界說明</strong>：假設多連通區域 $D$ 屬於下列一族：沿兩條互不相交、僅於端點與邊界接觸的平滑切割橋可把 $D$ 切成兩個子區域，且每個子區域仍屬同一族（洞數較少），直到洞數為 $0$ 時滿足定理 1 的條件。（誠實註明：對一般任意拓撲多連通區域證明此種切割橋恆存在，需仰賴 Jordan／Schoenflies 等幾何拓撲定理，<strong>本課不證</strong>。）</p>
+    <p>以下對洞數 $k\ge 1$ 施行<strong>數學歸納法</strong>：</p>
+    <ol>
+      <li><strong>基底步驟（$k=1$，單洞區域）</strong>：作兩條互不相交且不與其他邊界相交的平滑切割橋 $L_1, L_2$，各自連接外邊界 $C_{\text{out}}$ 與唯一內洞邊界 $C_1$（如圖 2 左所示），將 $D$ 切為兩個僅於 $L_1, L_2$ 相交的單連通子區域 $D^{(1)}, D^{(2)}$。依左手規則寫出兩塊子區域的正定向邊界：
+        <ul>
+          <li>$\partial D^{(1)}$ 依序行經外邊界上半段 $C_{\text{out}}^{(1)}$（逆時針）、沿 $L_1$ 進入內洞、沿內洞上半段 $C_1^{(1)}$（<strong>被迫取順時針</strong>，使 $D^{(1)}$ 恆在左側）、再沿 $L_2$ 返回外邊界；</li>
+          <li>$\partial D^{(2)}$ 依序行經外邊界下半段 $C_{\text{out}}^{(2)}$（逆時針）、沿 $-L_2$ 進入內洞、沿內洞下半段 $C_1^{(2)}$（<strong>同樣被迫取順時針</strong>，使 $D^{(2)}$ 恆在左側）、再沿 $-L_1$ 返回外邊界。</li>
+        </ul>
+        對 $D^{(1)}$ 與 $D^{(2)}$ 分別套用定理 1 後相加：右側由<a href="lesson_13_二重積分、極坐標變換與含參變數積分.html">第 13 課</a>定理 1(5)（區域可加性）合併為 $\iint_D (Q_x - P_y)\,dA$；左側每條切割橋被正反各走一次，由<a href="lesson_15_向量場、線積分與保守場基本定理.html">第 15 課</a>定理 2(3)（第二類線積分定向反號性）有 $\int_{L_1} + \int_{-L_1} = 0$ 與 $\int_{L_2} + \int_{-L_2} = 0$ 精確抵消，剩下 $C_{\text{out}} = C_{\text{out}}^{(1)}\cup C_{\text{out}}^{(2)}$（逆時針）與 $C_1 = C_1^{(1)}\cup C_1^{(2)}$（順時針）：
+        $$\oint_{C_{\text{out}}}(P\,dx+Q\,dy) + \oint_{C_1}(P\,dx+Q\,dy) = \iint_D (Q_x - P_y)\,dA.$$
+        故 $k=1$ 成立。</li>
+      <li><strong>歸納步驟（由至多 $k-1$ 個洞推至 $k\ge 2$ 個洞）</strong>：假設對所有不超過 $k-1$ 個洞的多連通區域定理皆成立。現考慮有 $k$ 個洞（內洞邊界為 $C_1,\dots,C_k$）的區域 $D$。選取第 $k$ 個洞 $C_k$，作兩條互不相交且不碰觸其餘 $k-1$ 個洞的平滑切割橋 $\widetilde{L}_1, \widetilde{L}_2$ 連接 $C_k$ 與外邊界 $C_{\text{out}}$，將 $D$ 切開為兩個僅於 $\widetilde{L}_1, \widetilde{L}_2$ 相交的子區域 $D_A, D_B$。此時 $C_k$ 被拆成兩段併入 $D_A, D_B$ 各自的外邊界，其餘 $k-1$ 個洞則分別落於 $D_A$（含 $k_A$ 個洞）與 $D_B$（含 $k_B$ 個洞）之內部，滿足 $k_A + k_B = k - 1$，故 $0\le k_A, k_B \le k-1$。
+        對 $D_A$ 與 $D_B$ 分別套用定理 1（若洞數為 $0$）或歸納假設（若洞數介於 $1$ 與 $k-1$ 之間），再將兩式相加：
+        <ul>
+          <li>右側由第 13 課定理 1(5)（區域可加性）合併為 $\iint_D (Q_x - P_y)\,dA$；</li>
+          <li>左側切割橋 $\widetilde{L}_1, \widetilde{L}_2$ 各自被 $D_A, D_B$ 一正一反走過一次，由第 15 課定理 2(3) 相消為零；外邊界 $C_{\text{out}}$ 兩段拼回完整逆時針閉曲線，$C_k$ 兩段皆保持順時針拼回完整順時針內洞邊界，而其餘 $C_1,\dots,C_{k-1}$ 亦各自保持順時針。</li>
+        </ul>
+        由數學歸納法，原式對一切有限洞數 $k\ge 1$ 皆成立！</li>
+      <li><strong>內洞改記逆時針之減號等價式</strong>：若將每個順時針內洞邊界 $C_j$ 改記為其逆時針反向曲線 $C_j^+$（即 $C_j = -C_j^+$），由第 15 課定理 2(3) 得 $\oint_{C_j}\mathbf{F}\cdot d\mathbf{r} = -\oint_{C_j^+}\mathbf{F}\cdot d\mathbf{r}$，代入主式立得
+        $$\oint_{C_{\text{out}}}\mathbf{F}\cdot d\mathbf{r} - \sum_{j=1}^k \oint_{C_j^+}\mathbf{F}\cdot d\mathbf{r} = \iint_D (Q_x - P_y)\,dA. \quad \blacksquare$$</li>
+    </ol>
+  </div></details>
 </div>
 
 <div class="box ex">
@@ -343,6 +400,19 @@
   <p>設 $D\subset\mathbb{R}^2$ 為滿足 Green 定理條件的閉有界區域，$\partial D$ 取正定向（逆時針）。分別選取 $(P,Q)=(0,x)$、$(-y,0)$ 與 $(-\frac{y}{2},\frac{x}{2})$（三者皆滿足 $Q_x - P_y = 1$），即得三條等價的平面面積公式：</p>
   $$A(D) = \oint_{\partial D} x\,dy = -\oint_{\partial D} y\,dx = \frac{1}{2}\oint_{\partial D} (x\,dy - y\,dx).$$
   <p><em>（實戰提示：第三條對稱形式 $\frac{1}{2}\oint(x\,dy-y\,dx)$ 特別適合含 $\cos t, \sin t$ 或有理參數化的曲線，常能觸發 $\cos^2 t+\sin^2 t=1$ 的劇烈化簡！）</em></p>
+  <details><summary>看完整證明（含多連通有洞區域之面積推廣）</summary><div>
+    <p><strong>證明</strong>：逐一檢驗三組多項式向量場，它們在整個 $\mathbb{R}^2$（故在包含 $D$ 的任一開集）上皆為 $C^1$ 向量場，且二維旋度恆為 $1$：</p>
+    <ol>
+      <li>取 $(P,Q) = (0,\,x)$：$Q_x - P_y = \dfrac{\partial x}{\partial x} - \dfrac{\partial 0}{\partial y} = 1 - 0 \equiv 1$；</li>
+      <li>取 $(P,Q) = (-y,\,0)$：$Q_x - P_y = \dfrac{\partial 0}{\partial x} - \dfrac{\partial (-y)}{\partial y} = 0 - (-1) \equiv 1$；</li>
+      <li>取 $(P,Q) = \left(-\dfrac{y}{2},\,\dfrac{x}{2}\right)$：$Q_x - P_y = \dfrac{1}{2} - \left(-\dfrac{1}{2}\right) \equiv 1$。</li>
+    </ol>
+    <p>對單連通區域 $D$ 分別套用定理 1（Green 定理），並依面積定義 $A(D) = \iint_D 1\,dA$（第 13 課定理 1(3)），立即得證三條等價面積公式：</p>
+    $$A(D) = \iint_D 1\,dA = \oint_{\partial D} x\,dy = -\oint_{\partial D} y\,dx = \frac{1}{2}\oint_{\partial D}(x\,dy - y\,dx).$$
+    <p><strong>多連通有洞區域之面積推廣</strong>：若 $D$ 為含 $k$ 個洞的多連通區域（外邊界 $C_{\text{out}}$ 取逆時針，各內洞邊界改記逆時針為 $C_1^+,\dots,C_k^+$），對上述三組向量場改套用定理 2（多連通區域的 Green 定理），即得</p>
+    $$A(D) = \frac{1}{2}\oint_{C_{\text{out}}}(x\,dy - y\,dx) - \frac{1}{2}\sum_{j=1}^k \oint_{C_j^+}(x\,dy - y\,dx)$$
+    <p>（對應於 $x\,dy$ 與 $-y\,dx$ 兩組亦同理推廣），幾何上恰為外圍閉曲線面積減去各內洞面積之和。$\blacksquare$</p>
+  </div></details>
 </div>
 
 <div class="box ex">
@@ -430,8 +500,8 @@
   <p>換句話說，Green 定理並不只是「多了一條算線積分的捷徑」，它是把微積分基本定理從一維直線推進到二維平面的關鍵跳板；而在下一課第 17 課中，這兩條公式將各自再升一維，分別成為三維空間的 <strong>Stokes 定理</strong>與 <strong>Gauss 散度定理</strong>！</p>
 </div>
 
-<h3>2.2 兌現第 15 課承諾：二維單連通區域上的位勢存在性補證</h3>
-<p>在<a href="lesson_15_向量場、線積分與保守場基本定理.html">本冊第 15 課〈向量場、線積分與保守場基本定理〉</a>第五節中，我們已經證明了「開矩形區域上 $Q_x=P_y \implies$ 存在位勢函數」，並承諾於本課用 Green 定理將其推廣至一般的<strong>二維單連通區域</strong>。現在所有拼圖皆已就位，讓我們正式完成這項跨課補證！</p>
+<h3>2.2 呼應第 15 課定理 6：二維單連通區域上的位勢存在性補證</h3>
+<p>在<a href="lesson_15_向量場、線積分與保守場基本定理.html">本冊第 15 課〈向量場、線積分與保守場基本定理〉</a>第五節中，我們已用構造性線積分證明了開矩形區域與星形開區域（含凸開區域）上無旋條件的充分性（定理 6 版本 A、B）。本節則透過 Green 定理，從幾何面向對滿足上述條件的<strong>二維單連通開區域</strong>給出位勢存在性證明（呼應第 15 課定理 6 版本 C；極端一般拓撲情形仍承定理 1 不證）。</p>
 
 <div class="box thm">
   <span class="label">📐 定理 4（二維單連通區域上的位勢存在性定理）</span>
@@ -440,13 +510,13 @@
   <p>則 $\mathbf{F}$ 在 $D$ 上為保守向量場，亦即存在 $C^2$ 位勢函數 $f:D\to\mathbb{R}$ 使得 $\nabla f = \mathbf{F}$。</p>
   <p><em>（證明範圍說明：以下證明直接套用 Green 定理於 $D$ 中逐段平滑簡單閉曲線所圍區域，並將一般逐段平滑自交閉曲線視為有限條簡單閉曲線的拼接；對於極端一般拓撲單連通區域或無窮自交閉曲線的嚴格拓撲處理，承定理 1 不證。）</em></p>
   <details><summary>看完整證明</summary><div>
-    <p><strong>證明</strong>：根據<a href="lesson_15_向量場、線積分與保守場基本定理.html">本冊第 15 課</a>定理 4（開連通區域上保守場三大等價條件），要證明存在位勢函數 $f$ 使 $\mathbf{F}=\nabla f$，只需證明對 $D$ 內每一條逐段平滑閉曲線 $C$ 皆有 $\displaystyle\oint_C \mathbf{F}\cdot d\mathbf{r} = 0$。</p>
+    <p><strong>證明</strong>（呼應<a href="lesson_15_向量場、線積分與保守場基本定理.html">第 15 課</a>定理 6 版本 C，針對以下情形給出幾何證明：$D$ 為二維開區域，且 $D$ 內每條簡單閉曲線 $C$ 所圍的閉有界區域 $\Omega\subset D$ 皆滿足本課定理 1 的條件）：根據第 15 課定理 4（開連通區域上保守場三大等價條件），要證明存在位勢函數 $f$ 使 $\mathbf{F}=\nabla f$，只需證明對 $D$ 內每一條逐段平滑閉曲線 $C$ 皆有 $\displaystyle\oint_C \mathbf{F}\cdot d\mathbf{r} = 0$。</p>
     <ol>
-      <li>先取 $D$ 中任意一條逐段平滑<strong>簡單閉曲線</strong> $C$（不自交），記其所圍成的閉有界區域為 $\Omega$（亦即 $\partial\Omega = C$ 或 $-C$）。</li>
-      <li>因為 $D$ 是<strong>單連通區域</strong>（沒有破洞），所以整個內部區域 $\Omega$ 完全落於 $D$ 之中（$\Omega\subset D$），沒有任何奇異點或破洞被 $C$ 包在裡面。</li>
-      <li>由此可知 $\mathbf{F}=(P,Q)$ 在包含 $\Omega$ 的開集 $D$ 上為 $C^1$ 向量場，且處處滿足 $Q_x - P_y = 0$。對 $\Omega$ 套用定理 1（Green 定理）：
+      <li>先取 $D$ 中任意一條逐段平滑<strong>簡單閉曲線</strong> $C$（不自交），記其所圍成的閉有界區域為 $\Omega$（亦即正定向邊界 $\partial\Omega = C$ 或 $\partial\Omega = -C$）。</li>
+      <li>因為 $D$ 是<strong>單連通區域</strong>（沒有破洞），所以整個閉區域 $\Omega$ 完全落於 $D$ 之中（$\Omega\subset D$），沒有任何奇異點或破洞被 $C$ 包在裡面。</li>
+      <li>由此可知 $\mathbf{F}=(P,Q)$ 在包含 $\Omega$ 的開集 $D$ 上為 $C^1$ 向量場，且處處滿足 $Q_x - P_y = 0$。結合本課定理 1（Green 定理）與第 15 課定理 2(3)（定向反號性，視 $C$ 為逆時針或順時針取 $+$ 或 $-$）：
       $$\oint_C \mathbf{F}\cdot d\mathbf{r} = \pm\iint_\Omega \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dA = \pm\iint_\Omega 0\,dA = 0.$$</li>
-      <li>若閉曲線 $C$ 有有限個自交點，可將其拆成有限條簡單閉曲線 $C_1,\dots,C_m$ 的拼接，每段積分皆為 $0$，總和亦為 $0$。</li>
+      <li>若閉曲線 $C$ 只有有限個橫截自交點（不含重合折返的線段），則在每個自交點把曲線切開重接，依逐段線積分可加性（第 15 課定義 5）拆成有限條簡單閉曲線 $C_1,\dots,C_m$ 的拼接，每條的積分皆為 $0$，總和亦為 $0$。（對無窮多自交點或含重合折返的一般逐段平滑閉曲線，這個拆分屬拓撲範疇，本課不證。）</li>
     </ol>
     <p>既然 $D$ 中一切逐段平滑閉曲線的線積分皆為 $0$，由第 15 課定理 4 立得 $\mathbf{F}$ 在 $D$ 上路徑無關，且存在位勢函數 $f:D\to\mathbb{R}$ 使得 $\nabla f = \mathbf{F}$（因 $\nabla f=\mathbf{F}\in C^1(D)$，故 $f\in C^2(D)$）。$\blacksquare$</p>
   </div></details>
@@ -568,6 +638,36 @@ $$\Delta S_{ij} \approx \bigl\|\bigl(\mathbf{r}_u\,\Delta u\bigr)\times\bigl(\ma
   </ol>
 </div>
 
+<div class="box ext">
+  <span class="label">🔬 延伸嚴格證明：曲面面積與第一類曲面積分的參數化無關性</span>
+  <p>曲面面積與後續第四節定義 3 的第一類（純量）曲面積分皆為曲面的內蘊幾何量，必須嚴格證明其數值不依賴參數化的選取。</p>
+  <details><summary>展開嚴格證明：曲面面積與第一類曲面積分的參數化無關性（運用第 14 課變數變換定理）</summary><div>
+    <p><strong>設定</strong>：設參數域 $\widetilde{D}, D\subset\mathbb{R}^2$ 為閉有界可積區域，$\mathbf{r}:D\to S$ 與 $\tilde{\mathbf{r}}:\widetilde{D}\to S$ 為同一張平滑曲面 $S$ 的兩個正規 $C^1$ 參數化（各自在參數域內部一對一且外積非零），並由 $C^1$ 滿射 $\mathbf{T}:\widetilde{D}\to D$（$\mathbf{T}(\widetilde{D})=D$），記作 $(u,v)=\mathbf{T}(s,t)=\bigl(u(s,t),\,v(s,t)\bigr)$ 相連，其中 $\mathbf{T}$ 在內部 $\widetilde{D}^\circ$ 上一對一且 Jacobian 行列式 $\dfrac{\partial(u,v)}{\partial(s,t)}\ne 0$（亦即在內部構成 $C^1$ 微分同胚，允許在面積為零的邊界上非一對一或 Jacobian 為零），使得</p>
+    $$\tilde{\mathbf{r}}(s,t) = \mathbf{r}\bigl(\mathbf{T}(s,t)\bigr) = \mathbf{r}\bigl(u(s,t),\,v(s,t)\bigr).$$
+    <p><em>約定與範圍：</em>依第 14 課定理 5 的約定，$\mathbf{r},\mathbf{T}$ 在閉區域上為 $C^1$ 是指在含該區域的開鄰域上為 $C^1$；下式中 $\mathbf{r}_u,\mathbf{r}_v$ 皆在 $\mathbf{T}(s,t)$ 處取值。本證明處理的是兩個參數化可由單一 $C^1$ 變換 $\mathbf{T}$ 相連的情形；若要更換封閉曲面的接縫或奇異軸（如球坐標），須先把曲面切成有限片、每片各有這樣的 $\mathbf{T}$，再依分片可加性加總。</p>
+    <p><strong>第一步：以第 11 課定理 3（高維連鎖律）求新切向量。</strong><br>
+    將 $\mathbf{r}$ 與 $\mathbf{T}$ 複合，由<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">第 11 課</a>定理 3（高維連鎖律的 Jacobian 矩陣乘法形式），得 $D\tilde{\mathbf{r}}(s,t) = D\mathbf{r}(\mathbf{T}(s,t))\,D\mathbf{T}(s,t)$。寫出此 $3\times 2$ 矩陣的兩欄即得偏導切向量：</p>
+    $$\tilde{\mathbf{r}}_s = \mathbf{r}_u\,u_s + \mathbf{r}_v\,v_s, \qquad \tilde{\mathbf{r}}_t = \mathbf{r}_u\,u_t + \mathbf{r}_v\,v_t.$$
+    <p><strong>第二步：以第 9 課外積雙線性性與反對稱性證明法向量伸縮恆等式。</strong><br>
+    由<a href="lesson_9_空間解析幾何、二次曲面與向量值函數.html">第 9 課</a>第一節外積的分配律（雙線性性）與反交換律（$\mathbf{r}_u\times\mathbf{r}_u = \mathbf{r}_v\times\mathbf{r}_v = \mathbf{0}$ 且 $\mathbf{r}_v\times\mathbf{r}_u = -\mathbf{r}_u\times\mathbf{r}_v$），逐項展開外積：</p>
+    $$\begin{aligned}
+    \tilde{\mathbf{r}}_s \times \tilde{\mathbf{r}}_t &= (\mathbf{r}_u\,u_s + \mathbf{r}_v\,v_s) \times (\mathbf{r}_u\,u_t + \mathbf{r}_v\,v_t) \\
+    &= u_s u_t(\mathbf{r}_u\times\mathbf{r}_u) + u_s v_t(\mathbf{r}_u\times\mathbf{r}_v) + v_s u_t(\mathbf{r}_v\times\mathbf{r}_u) + v_s v_t(\mathbf{r}_v\times\mathbf{r}_v) \\
+    &= (u_s v_t - u_t v_s)(\mathbf{r}_u\times\mathbf{r}_v) = \frac{\partial(u,v)}{\partial(s,t)}\,(\mathbf{r}_u\times\mathbf{r}_v).
+    \end{aligned}$$
+    <p>兩邊取歐氏長度，立即得到面積微元伸縮關係：</p>
+    $$\|\tilde{\mathbf{r}}_s \times \tilde{\mathbf{r}}_t\| = \left|\frac{\partial(u,v)}{\partial(s,t)}\right|\|\mathbf{r}_u\times\mathbf{r}_v\|.$$
+    <p><strong>第三步：套用第 14 課定理 5（二維一般重積分變數變換定理）。</strong><br>
+    設 $f:S\to\mathbb{R}$ 為任意在 $S$ 上連續的純量函數，則複合函數 $h(u,v) := f\bigl(\mathbf{r}(u,v)\bigr)\,\|\mathbf{r}_u(u,v)\times\mathbf{r}_v(u,v)\|$ 在閉有界區域 $D$ 上連續。對 $h$ 與變換 $\mathbf{T}:\widetilde{D}\to D$ 套用<a href="lesson_14_三重積分、柱球坐標與一般變數變換（Jacobian）.html">第 14 課</a>定理 5（二維版本）：</p>
+    $$\begin{aligned}
+    \iint_{\widetilde{D}} f\bigl(\tilde{\mathbf{r}}(s,t)\bigr)\,\|\tilde{\mathbf{r}}_s\times\tilde{\mathbf{r}}_t\|\,ds\,dt
+    &= \iint_{\widetilde{D}} f\bigl(\mathbf{r}(\mathbf{T}(s,t))\bigr)\,\|\mathbf{r}_u\times\mathbf{r}_v\|\left|\frac{\partial(u,v)}{\partial(s,t)}\right|\,ds\,dt \\
+    &= \iint_D f\bigl(\mathbf{r}(u,v)\bigr)\,\|\mathbf{r}_u\times\mathbf{r}_v\|\,du\,dv.
+    \end{aligned}$$
+    <p><strong>結論</strong>：取 $f\equiv 1$，即嚴格證明<strong>曲面面積與參數化無關</strong>；對一般連續函數 $f$，即嚴格證明<strong>第一類曲面積分（定義 3）與參數化無關</strong>。此外，由於等式中僅出現 Jacobian 行列式的絕對值 $\left|\dfrac{\partial(u,v)}{\partial(s,t)}\right|$，完全不受 $\det D\mathbf{T}$ 正負號影響，故第一類曲面積分亦與曲面定向無關。$\blacksquare$</p>
+  </div></details>
+</div>
+
 <p>實戰中幾乎所有幾何曲面都來自以下五大標準參數化，務必熟記其法向量與 $dS$：</p>
 <ul>
   <li><strong>顯函數曲面 $z=g(x,y)$</strong>：$\mathbf{r}(x,y)=(x,y,g(x,y))$，$\mathbf{r}_x\times\mathbf{r}_y=(-g_x,-g_y,1)$，$dS=\sqrt{1+g_x^2+g_y^2}\,dx\,dy$。</li>
@@ -591,15 +691,7 @@ $$\Delta S_{ij} \approx \bigl\|\bigl(\mathbf{r}_u\,\Delta u\bigr)\times\bigl(\ma
 
 <div class="box why">
   <span class="label">💡 參數化不變性：換一套參數 $(s,t)$ 描述同一張曲面，面積微元為何保持不變？</span>
-  <p>曲面面積與第一類曲面積分都是純粹的幾何量，理應不依賴我們選哪一套參數化。設同一張平滑曲面 $S$ 既可寫為 $\mathbf{r}(u,v)$（$(u,v)\in D$），亦可透過 $C^1$ 可逆變換 $(u,v) = \bigl(u(s,t),\,v(s,t)\bigr)$（$(s,t)\in \widetilde{D}$）改寫為 $\widetilde{\mathbf{r}}(s,t) = \mathbf{r}\bigl(u(s,t),\,v(s,t)\bigr)$。由<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課</a>的多變數連鎖律，新切向量為</p>
-  $$\widetilde{\mathbf{r}}_s = \mathbf{r}_u \frac{\partial u}{\partial s} + \mathbf{r}_v \frac{\partial v}{\partial s}, \qquad \widetilde{\mathbf{r}}_t = \mathbf{r}_u \frac{\partial u}{\partial t} + \mathbf{r}_v \frac{\partial v}{\partial t}.$$
-  <p>利用外積的反對稱性（$\mathbf{r}_u\times\mathbf{r}_u=\mathbf{r}_v\times\mathbf{r}_v=\mathbf{0}$ 且 $\mathbf{r}_v\times\mathbf{r}_u = -(\mathbf{r}_u\times\mathbf{r}_v)$）直接展開外積：</p>
-  $$\widetilde{\mathbf{r}}_s \times \widetilde{\mathbf{r}}_t = \left(\frac{\partial u}{\partial s}\frac{\partial v}{\partial t} - \frac{\partial v}{\partial s}\frac{\partial u}{\partial t}\right)(\mathbf{r}_u \times \mathbf{r}_v) = \frac{\partial(u,v)}{\partial(s,t)}\,(\mathbf{r}_u \times \mathbf{r}_v).$$
-  <p>兩邊取長度並乘上 $ds\,dt$：</p>
-  $$\|\widetilde{\mathbf{r}}_s \times \widetilde{\mathbf{r}}_t\|\,ds\,dt = \|\mathbf{r}_u \times \mathbf{r}_v\|\,\left|\frac{\partial(u,v)}{\partial(s,t)}\right|\,ds\,dt.$$
-  <p>根據<a href="lesson_14_三重積分、柱球坐標與一般變數變換（Jacobian）.html">本冊第 14 課</a>的一般變數變換定理（Jacobian 公式），$\left|\dfrac{\partial(u,v)}{\partial(s,t)}\right|\,ds\,dt = du\,dv$，因此</p>
-  $$\iint_{\widetilde{D}} f\bigl(\widetilde{\mathbf{r}}(s,t)\bigr)\,\|\widetilde{\mathbf{r}}_s \times \widetilde{\mathbf{r}}_t\|\,ds\,dt = \iint_D f\bigl(\mathbf{r}(u,v)\bigr)\,\|\mathbf{r}_u \times \mathbf{r}_v\|\,du\,dv.$$
-  <p>這嚴格證實了<strong>曲面面積與第一類曲面積分完全不隨參數化改變</strong>！同時也順帶看出：對第二類通量積分，若 Jacobian 行列式 $\dfrac{\partial(u,v)}{\partial(s,t)} \gt 0$（保定向參數變換），則法向量 $\widetilde{\mathbf{r}}_s\times\widetilde{\mathbf{r}}_t$ 與 $\mathbf{r}_u\times\mathbf{r}_v$ 同向、通量不變；若 $\dfrac{\partial(u,v)}{\partial(s,t)} \lt 0$（反定向參數變換），則法向量翻轉、通量反號。</p>
+  <p>直觀上，面積與第一類曲面積分是純粹的幾何量，不該依賴參數化。關鍵恆等式是 $\widetilde{\mathbf{r}}_s\times\widetilde{\mathbf{r}}_t=\dfrac{\partial(u,v)}{\partial(s,t)}\,(\mathbf{r}_u\times\mathbf{r}_v)$：新的法向量只是舊的乘上 Jacobian，取長度後再乘 $\left|\dfrac{\partial(u,v)}{\partial(s,t)}\right|\,ds\,dt=du\,dv$ 即抵消。若 Jacobian 為正（保定向），法向量方向不變；為負則反向，第二類曲面積分變號。完整嚴格證明（含 Jacobian 在連通內部定號的論證）見下方定理 5、定理 6 的延伸證明框。</p>
 </div>
 
 <div class="box ex">
@@ -931,6 +1023,37 @@ $$\Delta S_{ij} \approx \bigl\|\bigl(\mathbf{r}_u\,\Delta u\bigr)\times\bigl(\ma
   </ol>
 </div>
 
+<div class="box ext">
+  <span class="label">🔬 延伸嚴格證明：第二類曲面積分的保向參數化無關性與反向變號性</span>
+  <p>對可定向曲面上的向量場通量積分，換參數化時 Jacobian 行列式的<strong>正負號</strong>將決定法向量是否翻轉，以下運用第 14 課變數變換定理給出完整嚴格證明。</p>
+  <details><summary>展開嚴格證明：第二類曲面積分的保向參數化無關性與反向變號性</summary><div>
+    <p><strong>設定與法向量恆等式</strong>：沿用定理 5 下方延伸證明之設定，設參數域 $\widetilde{D}, D\subset\mathbb{R}^2$ 為閉有界可積區域，$\mathbf{r}:D\to S$ 與 $\tilde{\mathbf{r}}:\widetilde{D}\to S$ 為可定向平滑曲面 $S$ 的兩個正規 $C^1$ 參數化，由 $C^1$ 滿射 $\mathbf{T}:\widetilde{D}\to D$（$\mathbf{T}(\widetilde{D})=D$，記作 $(u,v)=\mathbf{T}(s,t)$，在內部 $\widetilde{D}^\circ$ 上一對一且 Jacobian 行列式 $J_{\mathbf{T}}(s,t)=\dfrac{\partial(u,v)}{\partial(s,t)}\ne 0$，亦即在內部構成 $C^1$ 微分同胚，允許在面積為零的邊界上退化）相連，即 $\tilde{\mathbf{r}} = \mathbf{r}\circ\mathbf{T}$。由已證之法向量伸縮恆等式：</p>
+    $$\tilde{\mathbf{r}}_s \times \tilde{\mathbf{r}}_t = \frac{\partial(u,v)}{\partial(s,t)}\,(\mathbf{r}_u\times\mathbf{r}_v).$$
+    <p><em>註：</em>下列「處處同向／反向」只需在內部 $\widetilde{D}^\circ$ 成立；邊界 $\partial\widetilde{D}$ 面積為零，不影響二重積分，故在 $\widetilde{D}$ 上積分時可把 $J_{\mathbf{T}}$ 換成 $\pm|J_{\mathbf{T}}|$。</p>
+    <p><strong>第一步：Jacobian 在連通內部保持定號。</strong><br>
+    設 $\widetilde{D}^\circ$ 連通（若 $\widetilde{D}^\circ$ 具多個連通分量，則於每個連通分量上各自保持定號；全域保向或反向則要求各分量取相同符號）。因 $\mathbf{T}\in C^1$，函數 $J_{\mathbf{T}}(s,t) = \dfrac{\partial(u,v)}{\partial(s,t)}$ 在 $\widetilde{D}^\circ$ 上連續且處處非零。由第 15 課已證之「開集連通等價於有限折線連通」，沿連接 $\widetilde{D}^\circ$ 內任意兩點的連續折線路徑套用<a href="lesson_1_實數完備性與極限嚴格理論.html">第 1 課</a>定理 6（介值定理），若 $J_{\mathbf{T}}$ 取異號必存在零點而矛盾，故 $\dfrac{\partial(u,v)}{\partial(s,t)}$ 在整個 $\widetilde{D}^\circ$ 上必嚴格保持定號，僅有以下兩種情形：</p>
+    <p><strong>第二步：套用第 14 課定理 5 分別證明保向不變與反向變號。</strong><br>
+    因向量場 $\mathbf{F}$ 在 $S$ 上連續，純量函數 $H(u,v) := \mathbf{F}\bigl(\mathbf{r}(u,v)\bigr)\cdot(\mathbf{r}_u\times\mathbf{r}_v)$ 在 $D$ 上連續。</p>
+    <ol>
+      <li><strong>保向重參數化（$\dfrac{\partial(u,v)}{\partial(s,t)}\gt 0$ 於 $\widetilde{D}^\circ$）</strong>：此時 $\tilde{\mathbf{r}}_s\times\tilde{\mathbf{r}}_t$ 與 $\mathbf{r}_u\times\mathbf{r}_v$ 處處<strong>同向</strong>（給出相同單位法向量 $\tilde{\mathbf{n}} = \mathbf{n}$），且 $\dfrac{\partial(u,v)}{\partial(s,t)} = \left|\dfrac{\partial(u,v)}{\partial(s,t)}\right|$。套用<a href="lesson_14_三重積分、柱球坐標與一般變數變換（Jacobian）.html">第 14 課</a>定理 5（二維一般重積分變數變換定理）：
+      $$\begin{aligned}
+      \iint_{\widetilde{D}} \mathbf{F}\bigl(\tilde{\mathbf{r}}(s,t)\bigr)\cdot(\tilde{\mathbf{r}}_s\times\tilde{\mathbf{r}}_t)\,ds\,dt
+      &= \iint_{\widetilde{D}} \Bigl[\mathbf{F}\bigl(\mathbf{r}(\mathbf{T}(s,t))\bigr)\cdot(\mathbf{r}_u\times\mathbf{r}_v)\Bigr]\left|\frac{\partial(u,v)}{\partial(s,t)}\right|\,ds\,dt \\
+      &= \iint_D \mathbf{F}\bigl(\mathbf{r}(u,v)\bigr)\cdot(\mathbf{r}_u\times\mathbf{r}_v)\,du\,dv.
+      \end{aligned}$$
+      這證明在一切保向重參數化下，第二類曲面積分（通量）完全相等！</li>
+      <li><strong>反向重參數化（$\dfrac{\partial(u,v)}{\partial(s,t)}\lt 0$ 於 $\widetilde{D}^\circ$）</strong>：此時 $\tilde{\mathbf{r}}_s\times\tilde{\mathbf{r}}_t$ 與 $\mathbf{r}_u\times\mathbf{r}_v$ 處處<strong>反向</strong>（給出相反定向 $-S$ 之單位法向量 $\tilde{\mathbf{n}} = -\mathbf{n}$），且 $\dfrac{\partial(u,v)}{\partial(s,t)} = -\left|\dfrac{\partial(u,v)}{\partial(s,t)}\right|$。再次套用第 14 課定理 5：
+      $$\begin{aligned}
+      \iint_{\widetilde{D}} \mathbf{F}\bigl(\tilde{\mathbf{r}}(s,t)\bigr)\cdot(\tilde{\mathbf{r}}_s\times\tilde{\mathbf{r}}_t)\,ds\,dt
+      &= -\iint_{\widetilde{D}} \Bigl[\mathbf{F}\bigl(\mathbf{r}(\mathbf{T}(s,t))\bigr)\cdot(\mathbf{r}_u\times\mathbf{r}_v)\Bigr]\left|\frac{\partial(u,v)}{\partial(s,t)}\right|\,ds\,dt \\
+      &= -\iint_D \mathbf{F}\bigl(\mathbf{r}(u,v)\bigr)\cdot(\mathbf{r}_u\times\mathbf{r}_v)\,du\,dv,
+      \end{aligned}$$
+      亦即 $\displaystyle\iint_{-S} \mathbf{F}\cdot d\mathbf{S} = -\iint_S \mathbf{F}\cdot d\mathbf{S}$，通量積分精確變號！$\blacksquare$</li>
+    </ol>
+    <p><strong>幾何意義</strong>：此定理正是<strong>可定向曲面（定義 4）通量積分良定義的根本保證</strong>——一旦選定全域連續的單位法向量場 $\mathbf{n}$，任何保向參數化給出的通量完全相同，改取相反法向則精確變號；反之，若曲面不可定向（如 5.1 節已驗證之 Möbius 帶），無法定義相容的全域定向法向量場，第二類曲面積分便沒有意義。</p>
+  </div></details>
+</div>
+
 <div class="box tip">
   <span class="label">💡 防錯鐵律：算通量前必做「單點法向檢驗」</span>
   <p>寫出 $\mathbf{N} = \mathbf{r}_u\times\mathbf{r}_v$ 後，千萬別憑印象猜它朝外還是朝內！立刻挑一個簡單的曲面點（例如球面上的赤道點 $(a,0,0)$ 或北極點附近、圓柱面上的 $(a,0,0)$），把對應的 $(u,v)$ 代入 $\mathbf{N}$，一眼看出它指向題目要求的正面還是反面；若方向相反，立刻改用 $-\mathbf{N}$。</p>
@@ -1148,10 +1271,10 @@ $$\Delta S_{ij} \approx \bigl\|\bigl(\mathbf{r}_u\,\Delta u\bigr)\times\bigl(\ma
 <table>
   <tr><th>單元主軸</th><th>核心定理／公式</th><th>關鍵條件與提醒</th></tr>
   <tr><td>一、二維旋度與散度</td><td>旋度 $Q_x - P_y$（單位面積環量）；散度 $P_x + Q_y$（單位面積通量）</td><td>需 $C^1$ 向量場；旋度測旋轉、散度測源／匯</td></tr>
-  <tr><td>二、Green 定理（環量與面積）</td><td>$\oint_{\partial D}(P\,dx+Q\,dy)=\iint_D (Q_x-P_y)\,dA$；$A=\frac{1}{2}\oint(x\,dy-y\,dx)$</td><td>Type I/II 簡單區已完整證明；多連通採外逆內順；含奇異點須挖洞</td></tr>
-  <tr><td>三、通量形式與位勢補證</td><td>$\oint_{\partial D}\mathbf{F}\cdot\mathbf{n}\,ds=\iint_D(\nabla\cdot\mathbf{F})\,dA$；單連通 $Q_x=P_y\implies\mathbf{F}=\nabla f$</td><td>兌現第 15 課承諾；點源場例題 11 警示含原點不可盲套二維散度</td></tr>
-  <tr><td>四、參數曲面與第一類積分</td><td>$dS=\|\mathbf{r}_u\times\mathbf{r}_v\|\,du\,dv$；顯函數 $dS=\sqrt{1+g_x^2+g_y^2}\,dA$；$\iint_S f\,dS$</td><td>與曲面定向無關；熟記球面 $a^2\sin\varphi$、圓柱 $a$、圓錐 $\sqrt{2}u$ 微元</td></tr>
-  <tr><td>五、曲面定向與通量積分</td><td>$\iint_S \mathbf{F}\cdot d\mathbf{S} = \iint_D \mathbf{F}\cdot(\mathbf{r}_u\times\mathbf{r}_v)\,du\,dv$；顯函數向上 $(-g_x,-g_y,1)$</td><td>Möbius 帶不可定向；算通量前必做單點法向檢驗確認朝外／朝上</td></tr>
+  <tr><td>二、Green 定理（環量與面積）</td><td>$\oint_{\partial D}(P\,dx+Q\,dy)=\iint_D (Q_x-P_y)\,dA$；$A=\frac{1}{2}\oint(x\,dy-y\,dx)$</td><td>已完整證明 Type I/II、有限分割、可內逼近區域之極限（以內逼近存在為前提）、多連通切割橋歸納與面積公式（Jordan 曲線定理與拓撲存在性不證）；含奇異點須挖洞</td></tr>
+  <tr><td>三、通量形式與位勢補證</td><td>$\oint_{\partial D}\mathbf{F}\cdot\mathbf{n}\,ds=\iint_D(\nabla\cdot\mathbf{F})\,dA$；單連通 $Q_x=P_y\implies\mathbf{F}=\nabla f$</td><td>呼應第 15 課定理 6 版本 C（承定理 1 範圍）；點源場例題 11 警示含原點不可盲套二維散度</td></tr>
+  <tr><td>四、參數曲面與第一類積分</td><td>$dS=\|\mathbf{r}_u\times\mathbf{r}_v\|\,du\,dv$；顯函數 $dS=\sqrt{1+g_x^2+g_y^2}\,dA$；$\iint_S f\,dS$</td><td>已由第 14 課定理 5 嚴格證明參數化無關性與定向無關性；熟記球面 $a^2\sin\varphi$、圓柱 $a$、圓錐 $\sqrt{2}u$ 微元</td></tr>
+  <tr><td>五、曲面定向與通量積分</td><td>$\iint_S \mathbf{F}\cdot d\mathbf{S} = \iint_D \mathbf{F}\cdot(\mathbf{r}_u\times\mathbf{r}_v)\,du\,dv$；顯函數向上 $(-g_x,-g_y,1)$</td><td>已由第 14 課定理 5 嚴格證明保向無關與反向變號；Möbius 帶不可定向；算通量前必做單點法向檢驗</td></tr>
 </table>
 
 <div class="box ext">

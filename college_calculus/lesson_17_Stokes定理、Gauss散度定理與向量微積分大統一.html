@@ -23,8 +23,8 @@
   <span class="label">🎯 學習目標</span>
   <ul>
     <li>掌握三維向量場的<strong>旋度 $\nabla\times\mathbf{F}$</strong>（渦度／環量密度）與<strong>散度 $\nabla\cdot\mathbf{F}$</strong>（源與匯／通量密度）之定義與物理幾何意義，並以<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課</a> Clairaut 定理完整證明兩大恆等式 $\nabla\times(\nabla f)=\mathbf{0}$ 與 $\nabla\cdot(\nabla\times\mathbf{F})=0$，理解去軸／去心空間的拓撲限制。</li>
-    <li>完整證明可投影圖形曲面 $z=g(x,y)$ 上的 <strong>Stokes 定理</strong> $\iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S}=\oint_{\partial S}\mathbf{F}\cdot d\mathbf{r}$，熟練右手定則邊界正定向、空間閉曲線線積分轉換、<strong>共邊界曲面替換技巧</strong>與無邊界閉曲面旋度通量為零之推論。</li>
-    <li>完整證明三方向簡單立體上的 <strong>Gauss 散度定理</strong> $\iiint_E(\nabla\cdot\mathbf{F})\,dV=\iint_{\partial E}\mathbf{F}\cdot d\mathbf{S}$（$P,Q,R$ 三分量逐一展開無跳步），精通<strong>開放曲面補蓋技巧</strong>、<strong>平方反比場奇異點挖球法</strong>（通量恆為 $4\pi$），以及三維第一、第二 Green 恆等式與體積曲面積分公式。</li>
+    <li>完整證明可投影圖形曲面 $z=g(x,y)$ 上的 <strong>Stokes 定理</strong>（並推廣到可有限分割成坐標圖形小片的曲面，含 Möbius 帶反例） $\iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S}=\oint_{\partial S}\mathbf{F}\cdot d\mathbf{r}$，熟練右手定則邊界正定向、空間閉曲線線積分轉換、<strong>共邊界曲面替換技巧</strong>與無邊界閉曲面旋度通量為零之推論。</li>
+    <li>證明散度與旋度與坐標選取無關，並完整證明三方向簡單立體（含球體等切面鉛直者的內縮極限）及可有限分割區域上的 <strong>Gauss 散度定理</strong> $\iiint_E(\nabla\cdot\mathbf{F})\,dV=\iint_{\partial E}\mathbf{F}\cdot d\mathbf{S}$（$P,Q,R$ 三分量逐一展開無跳步），精通<strong>開放曲面補蓋技巧</strong>、<strong>平方反比場奇異點挖球法</strong>（通量恆為 $4\pi$），以及三維第一、第二 Green 恆等式與體積曲面積分公式。</li>
     <li>將全冊微積分基本定理從一維（第 4 課 FTC II）、空間曲線（第 15 課）、二維平面（第 16 課 Green 定理）一路推升至三維曲面與立體（本課 Stokes 與 Gauss 定理），完整掌握「<strong>區域內導數積分 $=$ 邊界上原值積分</strong>」的大統一架構。</li>
   </ul>
 </div>
@@ -76,6 +76,60 @@
   <li><strong>旋度 $\nabla\times\mathbf{F}$（渦度向量／環量密度）</strong>：想像在流體中某點 $P_0$ 固定一個微小的球形葉輪，其轉動軸方向恰指向 $\nabla\times\mathbf{F}(P_0)$（符合右手定則：四指順著葉輪旋轉方向時，拇指指向旋度向量），而旋度大小 $\|\nabla\times\mathbf{F}(P_0)\|$ 恰為該點周圍最大單位面積環量（等於局部剛體角速度的兩倍）。</li>
   <li><strong>散度 $\nabla\cdot\mathbf{F}$（源／匯強度／通量密度）</strong>：衡量流體在點 $P_0$ 處的單位體積淨外向通量。$\nabla\cdot\mathbf{F}(P_0)\gt 0$ 表示該點為向外膨脹流出的<strong>源（source）</strong>；$\nabla\cdot\mathbf{F}(P_0)\lt 0$ 表示向內壓縮匯入的<strong>匯（sink）</strong>；$\nabla\cdot\mathbf{F}(P_0)=0$ 表示流入等於流出（不可壓縮）。</li>
 </ul>
+
+<div class="box ext">
+  <span class="label">🔬 延伸嚴格證明：三維散度與三維旋度的坐標無關性（保定向正交變換不變性）</span>
+  <p>定義 1 以特定直角坐標系 $(x,y,z)$ 的偏導數公式寫出散度與旋度；以下嚴格證明兩者皆不依賴右手直角坐標系的選取，確實是內稟的幾何與物理量。</p>
+  <details><summary>展開嚴格證明：散度與旋度在右手正交坐標變換下的不變性</summary><div>
+    <p><strong>前置設定與 Jacobian 矩陣相似變換公式：</strong>為免與正交矩陣符號混淆，將原右手直角坐標系中的 $C^1$ 向量場分量記為 $\mathbf{F}(\mathbf{x})=(F_1,F_2,F_3)^T$（其中 $\mathbf{x}=(x,y,z)^T$）。設新右手直角坐標系透過保定向剛體變換與原坐標系相連：</p>
+    $$\tilde{\mathbf{x}} = R\mathbf{x} + \mathbf{c}, \qquad \mathbf{x} = R^T(\tilde{\mathbf{x}} - \mathbf{c}),$$
+    <p>其中 $\mathbf{c}\in\mathbb{R}^3$ 為常平移向量，$R\in SO(3)$ 為三階保定向正交矩陣（滿足 $R^T R = R R^T = I_3$ 且 $\det R = +1$）。同一物理向量場在新坐標系中的分量表示為</p>
+    $$\tilde{\mathbf{F}}(\tilde{\mathbf{x}}) = R\,\mathbf{F}\!\bigl(R^T(\tilde{\mathbf{x}} - \mathbf{c})\bigr).$$
+    <p>記仿射映射 $\boldsymbol{\psi}(\tilde{\mathbf{x}}) := R^T(\tilde{\mathbf{x}}-\mathbf{c})$ 與線性映射 $\mathbf{L}(\mathbf{u}) := R\mathbf{u}$，兩者的 Jacobian 矩陣分別為 $D_{\tilde{\mathbf{x}}}\boldsymbol{\psi}(\tilde{\mathbf{x}})=R^T$ 與 $D\mathbf{L}(\mathbf{u})=R$。由<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課</a>定理 3（高維連鎖律的 Jacobian 矩陣乘法形式），複合映射 $\tilde{\mathbf{F}} = \mathbf{L}\circ\mathbf{F}\circ\boldsymbol{\psi}$ 之 Jacobian 矩陣滿足相似變換公式：</p>
+    $$D_{\tilde{\mathbf{x}}}\tilde{\mathbf{F}}(\tilde{\mathbf{x}}) = R\,D_{\mathbf{x}}\mathbf{F}(\mathbf{x})\,R^T.$$
+
+    <p><strong>（一）散度之純量不變性：</strong>對任意兩個 $3\times 3$ 實矩陣 $A=(A_{ij})$ 與 $B=(B_{ij})$，直接展開主對角線元素之和（跡，trace），驗證跡的交換律：</p>
+    $$\begin{aligned}
+    \operatorname{tr}(AB) &= \sum_{i=1}^3 (AB)_{ii} = \sum_{i=1}^3 \sum_{j=1}^3 A_{ij} B_{ji} \\
+    &= \sum_{j=1}^3 \sum_{i=1}^3 B_{ji} A_{ij} = \sum_{j=1}^3 (BA)_{jj} = \operatorname{tr}(BA).
+    \end{aligned}$$
+    <p>依定義 1，三維散度恰為 Jacobian 矩陣的跡 $\nabla_{\mathbf{x}}\cdot\mathbf{F} = \operatorname{tr}\!\bigl(D_{\mathbf{x}}\mathbf{F}\bigr)$。將 $A=R$、$B=D_{\mathbf{x}}\mathbf{F}\,R^T$ 代入跡的交換律，並利用 $R^T R = I_3$，立得</p>
+    $$\begin{aligned}
+    \nabla_{\tilde{\mathbf{x}}}\cdot\tilde{\mathbf{F}} &= \operatorname{tr}\!\bigl(D_{\tilde{\mathbf{x}}}\tilde{\mathbf{F}}\bigr) = \operatorname{tr}\!\bigl(R\,D_{\mathbf{x}}\mathbf{F}\,R^T\bigr) \\
+    &= \operatorname{tr}\!\bigl(D_{\mathbf{x}}\mathbf{F}\,R^T R\bigr) = \operatorname{tr}\!\bigl(D_{\mathbf{x}}\mathbf{F}\bigr) = \nabla_{\mathbf{x}}\cdot\mathbf{F}.
+    \end{aligned}$$
+    <p><em>（註：上述推導僅需正交性 $R^T R = I_3$ 而未用到 $\det R = +1$；因此即便對左手反射變換 $\det R = -1$，散度依然完全不變，是真正的純量場。）</em></p>
+
+    <p><strong>（二）旋度在右手旋轉 $R\in SO(3)$ 下之向量不變性：</strong>定義反對稱矩陣 $A := D_{\mathbf{x}}\mathbf{F} - (D_{\mathbf{x}}\mathbf{F})^T$，並記旋度向量 $\boldsymbol{\omega} := \nabla_{\mathbf{x}}\times\mathbf{F} = (\omega_1,\omega_2,\omega_3)^T$（其中 $\omega_1 = \partial_y F_3 - \partial_z F_2$、$\omega_2 = \partial_z F_1 - \partial_x F_3$、$\omega_3 = \partial_x F_2 - \partial_y F_1$）。直接逐項展開 $A$：</p>
+    $$A = \begin{pmatrix}
+    0 & \partial_y F_1 - \partial_x F_2 & \partial_z F_1 - \partial_x F_3 \\
+    \partial_x F_2 - \partial_y F_1 & 0 & \partial_z F_2 - \partial_y F_3 \\
+    \partial_x F_3 - \partial_z F_1 & \partial_y F_3 - \partial_z F_2 & 0
+    \end{pmatrix} = \begin{pmatrix}
+    0 & -\omega_3 & \omega_2 \\
+    \omega_3 & 0 & -\omega_1 \\
+    -\omega_2 & \omega_1 & 0
+    \end{pmatrix}.$$
+    <p>於是對任意向量 $\mathbf{v}=(v_1,v_2,v_3)^T\in\mathbb{R}^3$，直接乘開即得</p>
+    $$A\mathbf{v} = \begin{pmatrix} \omega_2 v_3 - \omega_3 v_2 \\ \omega_3 v_1 - \omega_1 v_3 \\ \omega_1 v_2 - \omega_2 v_1 \end{pmatrix} = \boldsymbol{\omega}\times\mathbf{v} = (\nabla_{\mathbf{x}}\times\mathbf{F})\times\mathbf{v}.$$
+    <p>接著驗證外積在 $R\in SO(3)$ 下的等變性 $R(\mathbf{a}\times\mathbf{b}) = (R\mathbf{a})\times(R\mathbf{b})$：對任意 $\mathbf{w}\in\mathbb{R}^3$，因正交矩陣保內積（$\mathbf{w}\cdot(R\mathbf{u}) = (R^T\mathbf{w})\cdot\mathbf{u}$），配合<a href="lesson_9_空間解析幾何、二次曲面與向量值函數.html">本冊第 9 課</a>定理 2（純量三重積之行列式表示與循環不變性）、<a href="lesson_14_三重積分、柱球坐標與一般變數變換（Jacobian）.html">本冊第 14 課</a>定理 5 前置引理 A（$\det(MN)=\det(M)\det(N)$）與三階行列式轉置不變性，配合 $\det R = +1$，得</p>
+    $$\begin{aligned}
+    \mathbf{w}\cdot\bigl(R(\mathbf{a}\times\mathbf{b})\bigr) &= (R^T\mathbf{w})\cdot(\mathbf{a}\times\mathbf{b}) = \det\bigl[R^T\mathbf{w}\ \ \mathbf{a}\ \ \mathbf{b}\bigr] \\
+    &= \det(R)\det\bigl[R^T\mathbf{w}\ \ \mathbf{a}\ \ \mathbf{b}\bigr] = \det\bigl(R\bigl[R^T\mathbf{w}\ \ \mathbf{a}\ \ \mathbf{b}\bigr]\bigr) \\
+    &= \det\bigl[\mathbf{w}\ \ R\mathbf{a}\ \ R\mathbf{b}\bigr] = \mathbf{w}\cdot\bigl((R\mathbf{a})\times(R\mathbf{b})\bigr).
+    \end{aligned}$$
+    <p>上式對一切 $\mathbf{w}\in\mathbb{R}^3$ 皆成立（依序取 $\mathbf{w}$ 為標準基 $\mathbf{e}_1,\mathbf{e}_2,\mathbf{e}_3$ 即知三分量全等），故 $R(\mathbf{a}\times\mathbf{b}) = (R\mathbf{a})\times(R\mathbf{b})$。</p>
+    <p>現在考察新坐標系中的反對稱矩陣 $\tilde{A} := D_{\tilde{\mathbf{x}}}\tilde{\mathbf{F}} - (D_{\tilde{\mathbf{x}}}\tilde{\mathbf{F}})^T = R\,A\,R^T$。對任意 $\tilde{\mathbf{v}}\in\mathbb{R}^3$，令 $\mathbf{v} := R^T\tilde{\mathbf{v}}$（即 $\tilde{\mathbf{v}}=R\mathbf{v}$），由上式計算：</p>
+    $$\begin{aligned}
+    (\nabla_{\tilde{\mathbf{x}}}\times\tilde{\mathbf{F}})\times\tilde{\mathbf{v}} &= \bigl(D_{\tilde{\mathbf{x}}}\tilde{\mathbf{F}} - (D_{\tilde{\mathbf{x}}}\tilde{\mathbf{F}})^T\bigr)\tilde{\mathbf{v}} = R\bigl(D_{\mathbf{x}}\mathbf{F} - (D_{\mathbf{x}}\mathbf{F})^T\bigr)\mathbf{v} \\
+    &= R\bigl((\nabla_{\mathbf{x}}\times\mathbf{F})\times\mathbf{v}\bigr) = \bigl(R(\nabla_{\mathbf{x}}\times\mathbf{F})\bigr)\times(R\mathbf{v}) \\
+    &= \bigl(R(\nabla_{\mathbf{x}}\times\mathbf{F})\bigr)\times\tilde{\mathbf{v}}.
+    \end{aligned}$$
+    <p>記差向量 $\mathbf{d} := \nabla_{\tilde{\mathbf{x}}}\times\tilde{\mathbf{F}} - R(\nabla_{\mathbf{x}}\times\mathbf{F}) = (d_1,d_2,d_3)^T$，則對任意 $\tilde{\mathbf{v}}\in\mathbb{R}^3$ 皆有 $\mathbf{d}\times\tilde{\mathbf{v}}=\mathbf{0}$。依序取 $\tilde{\mathbf{v}}=\mathbf{e}_1=(1,0,0)^T$ 得 $(0,d_3,-d_2)^T=\mathbf{0}$、取 $\tilde{\mathbf{v}}=\mathbf{e}_2=(0,1,0)^T$ 得 $(-d_3,0,d_1)^T=\mathbf{0}$，故 $\mathbf{d}=\mathbf{0}$，證得</p>
+    $$\nabla_{\tilde{\mathbf{x}}}\times\tilde{\mathbf{F}} = R(\nabla_{\mathbf{x}}\times\mathbf{F}). \quad \blacksquare$$
+    <p><em>（註：若改為左手反射變換 $\det R = -1$，外積關係會多出負號 $R(\mathbf{a}\times\mathbf{b}) = -(R\mathbf{a})\times(R\mathbf{b})$，故旋度隨右手定則反號，為<strong>贗向量（軸向量）</strong>。此處由代數變換證得之坐標無關性，亦與第二節例題 8 旋度的微觀環量極限定義及第五節例題 24 散度的微觀通量極限定義互相印證。）</em></p>
+  </div></details>
+</div>
 
 <figure>
 <svg viewBox="0 0 580 275" width="580" height="275" style="max-width:580px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三維旋度渦度與三維散度源匯直觀對照圖">
@@ -227,7 +281,7 @@
 
 <div class="box def">
   <span class="label">📘 定義 2（曲面法向與邊界曲線的誘導正定向——右手定則）</span>
-  <p>設 $S$ 為三維空間中帶有單位法向量場 $\mathbf{n}$ 的定向曲面，其邊界為簡單封閉曲線 $C = \partial S$。稱 $C$ 具有與曲面法向 $\mathbf{n}$ 相容的<strong>誘導正定向（induced positive orientation）</strong>，是指當你沿著邊界 $C$ 的正方向行走且頭部朝向法向量 $\mathbf{n}$ 時，曲面 $S$ 恆位於你的<strong>左側</strong>；等價地，以<strong>右手定則</strong>檢驗：<strong>右手四指順著邊界 $C$ 的方向捲曲時，右手大拇指恰好指向法向量 $\mathbf{n}$ 的方向</strong>。（特別地，若 $\mathbf{n}$ 朝向 $+z$ 方向，則從正 $z$ 軸上方俯視時，$C$ 為逆時針方向。）</p>
+  <p>設 $S$ 為三維空間中帶有單位法向量場 $\mathbf{n}$ 的定向曲面，其邊界 $C = \partial S$ 為簡單封閉曲線（多條邊界曲線時對每條各取誘導定向）。稱 $C$ 具有與曲面法向 $\mathbf{n}$ 相容的<strong>誘導正定向（induced positive orientation）</strong>，是指當你沿著邊界 $C$ 的正方向行走且頭部朝向法向量 $\mathbf{n}$ 時，曲面 $S$ 恆位於你的<strong>左側</strong>；等價地，以<strong>右手定則</strong>檢驗：<strong>右手四指順著邊界 $C$ 的方向捲曲時，右手大拇指恰好指向法向量 $\mathbf{n}$ 的方向</strong>。（特別地，若 $\mathbf{n}$ 朝向 $+z$ 方向，則從正 $z$ 軸上方俯視時，$C$ 為逆時針方向。）</p>
 </div>
 
 <figure>
@@ -281,11 +335,12 @@
   <p>設 $S$ 為三維空間中的定向分段平滑曲面，其邊界 $C = \partial S$ 為簡單分段平滑封閉曲線，並依定義 2（右手定則）賦予與 $S$ 之法向 $\mathbf{n}$ 相容的正定向。若向量場 $\mathbf{F}=(P,Q,R)$ 在包含 $S$ 的開區域上具有連續一階偏導數（$C^1$，證明圖形曲面版本時假設 $g\in C^2$ 且 $\mathbf{F}\in C^1$），則</p>
   $$\iint_S (\nabla\times\mathbf{F})\cdot d\mathbf{S} = \oint_{\partial S} \mathbf{F}\cdot d\mathbf{r}.$$
   <ul>
-    <li><strong>版本 A（可投影圖形曲面 $z=g(x,y)$ 版，以下給出完整無跳步證明）</strong>：設 $S$ 為 $C^2$ 函數 $z=g(x,y)$ 在平面簡單區域 $D$ 上的圖形，取朝上法向，邊界 $C=\partial S$ 對應於 $\partial D$ 的逆時針提升。</li>
-    <li><strong>版本 B（一般分段平滑可定向曲面版，本課不證）</strong>：<em>將一般定向曲面剖分為有限塊可投影或參數化小片，相鄰小片共用邊界定向相反全數抵消；其嚴格拓撲三角剖分細節超出大一範圍，本課不證。</em></li>
+    <li><strong>版本 A（可投影圖形曲面版，以下給出完整無跳步證明）</strong>：設 $g$ 在包含平面區域 $D$ 之開集上為 $C^2$，$D$ 滿足<a href="lesson_16_Green定理、參數曲面與曲面積分.html">第 16 課</a>定理 1 條件，向量場 $\mathbf{F}$ 在包含曲面 $S: z=g(x,y)$（$(x,y)\in D$）之開集上為 $C^1$，取朝上法向，邊界 $C=\partial S$ 對應於 $\partial D$ 的逆時針提升。（對 $x=g(y,z)$ 與 $y=g(z,x)$ 等坐標面圖形曲面，經右手循環置換 $(x,y,z)\mapsto(y,z,x)\mapsto(z,x,y)$ 同樣成立；注意循環置換後第三類的參數次序為 $(z,x)$，其法向 $\mathbf{r}_z\times\mathbf{r}_x=(-g_x,1,-g_z)$ 朝 $+y$；若改取相反法向，等式兩側同時反號亦成立。）</li>
+    <li><strong>版本 B（可有限分割成坐標圖形小片之可定向曲面版，見下方完整嚴格證明）</strong>：設 $S = S_1\cup S_2\cup\cdots\cup S_k$ 為定向分段平滑曲面，帶有在每塊平滑小片內部連續、且於相鄰小片交界處<strong>相容定向</strong>之單位法向量場 $\mathbf{n}$，每塊 $S_i$ 皆為某個坐標平面上滿足版本 A 的 $C^2$ 圖形曲面，且相鄰兩塊僅在面積為零的逐段平滑公共邊界曲線上交會；把邊界在頂點與交點處細分後，每條內部邊段恰為兩片共用（不出現三片以上的分枝），每條外邊界段恰屬一片。<em>（誠實標界：證明一般任意抽象平滑可定向曲面必存在此種有限三角剖分／圖形覆蓋，需仰賴微分流形圖冊與單位分解工具，本課不證。）</em></li>
   </ul>
   <details><summary>看版本 A 完整證明（透過第 16 課 Green 定理與第 11 課連鎖律，無跳步）</summary><div>
     <p><strong>證明</strong>：設 $S$ 由 $z = g(x,y)$（$(x,y)\in D$，$g\in C^2$）給出，朝上法向之未單位化法向量為 $(-g_x,\,-g_y,\,1)$（見<a href="lesson_16_Green定理、參數曲面與曲面積分.html">第 16 課</a>定理 6）。</p>
+    <p><strong>第零步：兩個前置檢查。</strong>(i) 開鄰域：設 $\mathbf{F}\in C^1(U)$，$U\supset S$ 為開集，$g$ 定義於含 $D$ 的開集 $V$ 上，則 $W:=\{(x,y)\in V\mid (x,y,g(x,y))\in U\}$ 為含 $D$ 的開集（開集在連續映射下的原像為開集），而下面的 $\widetilde{P},\widetilde{Q}$ 在 $W$ 上為 $C^1$（$g\in C^2$），故可套用 Green 定理。(ii) 定向：朝上法向 $\mathbf{n}\propto(-g_x,-g_y,1)$ 滿足 $\mathbf{n}\cdot\mathbf{k}\gt 0$。沿誘導正定向行走時，曲面在左手側；投影映射 $(x,y,z)\mapsto(x,y)$ 限制在 $S$ 上為保持定向的微分同胚（因 $\mathbf{n}\cdot\mathbf{k}\gt 0$），所以邊界 $C$ 投影後恰是 $\partial D$ 的逆時針方向（$D$ 在左側），即下式所取的正定向。</p>
     <p><strong>第一步：展開右側邊界線積分 $\displaystyle\oint_{\partial S}\mathbf{F}\cdot d\mathbf{r}$ 並化回平面 $\partial D$。</strong></p>
     <p>設平面邊界 $\partial D$ 的逆時針參數化為 $(x(t), y(t))$（$a\le t\le b$），則空間邊界 $C = \partial S$ 的正定向參數化為 $\mathbf{r}(t) = \bigl(x(t),\,y(t),\,g(x(t),y(t))\bigr)$。由<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">第 11 課</a>多變數連鎖律，得 $z'(t) = g_x x'(t) + g_y y'(t)$，即微分形式 $dz = g_x\,dx + g_y\,dy$。代入線積分並將含 $dx$ 與 $dy$ 的項分組：</p>
     $$\begin{aligned}
@@ -315,6 +370,43 @@
     &= \iint_D \Bigl[(R_y - Q_z)(-g_x) + (P_z - R_x)(-g_y) + (Q_x - P_y)(1)\Bigr]\,dA.
     \end{aligned}$$
     <p>兩側被積函數在 $D$ 上逐點完全相等，因此 $\displaystyle\iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S} = \oint_{\partial S}\mathbf{F}\cdot d\mathbf{r}$ 得證！$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🔬 延伸嚴格證明：定理 2 版本 B（可有限分割成坐標圖形小片之可定向曲面）</span>
+  <p>以下利用版本 A、相容法向下的共用邊定向反號論證，以及<a href="lesson_15_向量場、線積分與保守場基本定理.html">第 15 課</a>定理 2(3)，嚴格完成有限可分割定向曲面版 Stokes 定理之證明。</p>
+  <details><summary>展開定理 2 版本 B（有限可分割定向曲面之內部共用邊抵消）完整嚴格證明</summary><div>
+    <p><strong>證明：</strong>設 $S = S_1\cup S_2\cup\cdots\cup S_k$ 為定向分段平滑曲面，帶有在每塊平滑小片內部連續、且於相鄰小片交界處相容定向之單位法向量場 $\mathbf{n}$（分段平滑曲面上的曲面積分定義為各片積分之和；各片公共邊界面積為零，且任兩種切分的共同加細給出相同的和，故定義與切分方式無關），其中每塊小片 $S_i$ 皆為某個坐標平面（$xy$、$yz$ 或 $zx$ 平面）上滿足版本 A 條件的 $C^2$ 圖形曲面，且任意兩相鄰小片 $S_i, S_j$（$i\ne j$）無公共內點，僅在面積為零的逐段平滑公共邊界曲線 $\Gamma_{ij}$ 上交會；向量場 $\mathbf{F}$ 在包含 $S$ 的開集上為 $C^1$。</p>
+
+    <p><strong>第一步：對每塊坐標圖形小片 $S_i$ 逐一套用版本 A。</strong></p>
+    <p>對每個 $i\in\{1,\dots,k\}$，小片 $S_i$ 為 $z=g(x,y)$、$x=g(y,z)$ 或 $y=g(x,z)$ 型之 $C^2$ 圖形曲面（後兩者由右手循環置換 $(x,y,z)\mapsto(y,z,x)\mapsto(z,x,y)$ 化歸為前者，其中 $y$ 型的參數次序取 $(z,x)$，且若法向取反方向，兩側同時變號）。因此對每塊 $S_i$ 皆有</p>
+    $$\iint_{S_i} (\nabla\times\mathbf{F})\cdot d\mathbf{S} = \oint_{\partial S_i} \mathbf{F}\cdot d\mathbf{r},$$
+    <p>其中邊界 $\partial S_i$ 依定義 2（右手定則）由相容法向 $\mathbf{n}$ 誘導出正定向。</p>
+
+    <p><strong>第二步：嚴格論證相鄰兩片在共用內邊 $\Gamma_{ij}$ 上誘導出相反定向。</strong></p>
+    <p>考察相鄰兩塊 $S_i$ 與 $S_j$ 的公共內部邊界曲線 $\Gamma_{ij}$，於其任一正則點處取單位切向量 $\mathbf{t}$，分兩種接合情形說明：</p>
+    <ul>
+      <li><strong>平滑接合內邊</strong>（$\mathbf{n}$ 跨過 $\Gamma_{ij}$ 連續，兩片共享切平面）：定義位於切平面內且垂直於 $\mathbf{t}$ 的單位副法向 $\mathbf{m} := \mathbf{n}\times\mathbf{t}$。因兩片曲面分居 $\Gamma_{ij}$ 兩側且共享同一法向 $\mathbf{n}$（穿過 $\Gamma_{ij}$ 時不翻轉），若 $\mathbf{m}$ 指向 $S_i$ 內部，則必指向 $S_j$ 外部（故指向 $S_j$ 內部之副法向為 $-\mathbf{m} = \mathbf{n}\times(-\mathbf{t})$）。依定義 2（右手定則：沿邊界走時頭頂朝向 $\mathbf{n}$、曲面恆在左側，即內部方向恰為 $\mathbf{n}\times(\text{邊界正切向量})$），使 $S_i$ 保持在左側之切向量為 $+\mathbf{t}$，而使 $S_j$ 保持在左側之切向量必為 $-\mathbf{t}$。</li>
+      <li><strong>分段平滑折痕／稜線</strong>（兩片沿 $\Gamma_{ij}$ 以非零夾角相交，$\mathbf{n}_i \ne \mathbf{n}_j$）：對於帶折痕的分段平滑曲面（例如開放立方體或圓柱加頂蓋），「兩片法向 $\mathbf{n}_i,\mathbf{n}_j$ 相容定向」（幾何上即沿稜線 $\Gamma_{ij}$ 展開二面角使兩片共面時 $\mathbf{n}_i$ 與 $\mathbf{n}_j$ 指向同側）<strong>定義為</strong>：依定義 2 右手定則在共用稜線 $\Gamma_{ij}$ 上分別誘導出相反切向量 $+\mathbf{t}$ 與 $-\mathbf{t}$。</li>
+    </ul>
+    <p>因此，$\partial S_i$ 與 $\partial S_j$ 在共用內邊 $\Gamma_{ij}$ 上誘導出<strong>嚴格相反的定向</strong>（記作 $\Gamma_{ij}^{(j)} = -\Gamma_{ij}^{(i)}$）。</p>
+
+    <p><strong>第三步：對所有小片加總，內部共用邊成對抵消。</strong></p>
+    <p>由<a href="lesson_15_向量場、線積分與保守場基本定理.html">本冊第 15 課</a>定理 2(3)（第二類線積分定向反號性），每一對公共內邊上的線積分精確相消：</p>
+    $$\begin{aligned}
+    \int_{\Gamma_{ij}^{(i)}} \mathbf{F}\cdot d\mathbf{r} + \int_{\Gamma_{ij}^{(j)}} \mathbf{F}\cdot d\mathbf{r} &= \int_{\Gamma_{ij}^{(i)}} \mathbf{F}\cdot d\mathbf{r} - \int_{\Gamma_{ij}^{(i)}} \mathbf{F}\cdot d\mathbf{r} \\
+    &= 0.
+    \end{aligned}$$
+    <p>將第一步所得之 $k$ 條等式左右逐一相加：</p>
+    <ul>
+      <li><strong>左側</strong>：依分段平滑曲面之分片可加定義與<a href="lesson_16_Green定理、參數曲面與曲面積分.html">本冊第 16 課</a>定理 6（且單一坐標圖形小片內部分割時由<a href="lesson_13_二重積分、極坐標變換與含參變數積分.html">本冊第 13 課</a>定理 1(5) 保證二重積分區域可加性，因交線面積為零），合併為整個曲面的旋度通量 $\displaystyle\sum_{i=1}^k \iint_{S_i}(\nabla\times\mathbf{F})\cdot d\mathbf{S} = \iint_S (\nabla\times\mathbf{F})\cdot d\mathbf{S}$。</li>
+      <li><strong>右側</strong>：所有內部共用邊 $\Gamma_{ij}$ 兩兩成對抵消歸零，僅存未與其他小片相鄰的外邊界曲線 $\partial S$（且其定向與 $\mathbf{n}$ 相容），故 $\displaystyle\sum_{i=1}^k \oint_{\partial S_i}\mathbf{F}\cdot d\mathbf{r} = \oint_{\partial S}\mathbf{F}\cdot d\mathbf{r}$。</li>
+    </ul>
+    <p>兩側相等，版本 B 得證！$\blacksquare$</p>
+
+    <p><strong>反例說明（為何「可定向性」絕對不可省略）：</strong>考慮不可定向的 <strong>Möbius 帶</strong>（將一張長條矩形的一對對邊反轉 $180^\circ$ 後黏合而成）。若沿接縫 $\Gamma$ 切開攤平為單一矩形，雖可賦予局部法向，但在重新黏合接縫 $\Gamma$ 處，兩側曲面相鄰處的法向量必然翻轉（$\mathbf{n}_1 = -\mathbf{n}_2$），導致兩側依右手定則在接縫 $\Gamma$ 上誘導出的切向量<strong>同向而非反向</strong>，於是兩份接縫線積分相加成為 $2\int_\Gamma\mathbf{F}\cdot d\mathbf{r}$ 而不會抵消！這說明「曲面可定向且法向相容」是 Stokes 定理不可或缺的本質前提。</p>
+    <p><em>（誠實標明不證界線：要證明一般任意抽象平滑可定向曲面總可有限剖分為上述坐標圖形小片，需仰賴微分拓撲／微分流形之圖冊與單位分解工具，超出大一微積分範圍，<strong>本課不證</strong>。）</em></p>
   </div></details>
 </div>
 
@@ -481,8 +573,8 @@
   <p>設 $E\subset\mathbb{R}^3$ 為閉有界簡單空間立體，其封閉邊界曲面 $S = \partial E$ 為分段平滑可定向曲面，並賦予<strong>朝外（outward-pointing）</strong>單位法向量場 $\mathbf{n}$。若向量場 $\mathbf{F}=(P,Q,R)$ 在包含 $E$ 的開區域上具有連續一階偏導數（$C^1$），則</p>
   $$\iiint_E (\nabla\cdot\mathbf{F})\,dV = \iint_{\partial E} \mathbf{F}\cdot d\mathbf{S}.$$
   <ul>
-    <li><strong>版本 A（三方向簡單立體版，以下給出 $P,Q,R$ 三分量完整無跳步證明）</strong>：設 $E$ 同時為 $z$-簡單（Type 1）、$x$-簡單（Type 2）與 $y$-簡單（Type 3）立體（例如球體、橢球、長方體、四面體、直圓柱等）。</li>
-    <li><strong>版本 B（一般有限可分割與任意逐段平滑有界區域版，本課不證）</strong>：<em>可將一般立體切為有限塊三方向簡單立體，相鄰兩塊共用內界面之外法向相反、通量一正一負全數抵消；一般任意逐段平滑有界區域的嚴格逼近證明超出大一範圍，本課不證。</em></li>
+    <li><strong>版本 A（三方向簡單立體版，以下給出 $P,Q,R$ 三分量完整無跳步證明）</strong>：設 $E$ 同時為 $z$-簡單（Type 1）、$x$-簡單（Type 2）與 $y$-簡單（Type 3）立體（三個坐標平面上的投影皆為邊界逐段平滑的閉有界可積區域），各上下／前後／左右邊界曲面函數皆連續且逐段 $C^1$、偏導數有界（例如長方體、四面體）；球體、橢球、直圓柱等在投影輪廓線上切面鉛直、偏導數無界的立體，須按證明末尾的「補：切面鉛直的立體」以內縮極限處理，且 $\mathbf{F}$ 在包含 $E$ 的開集上為 $C^1$。</li>
+    <li><strong>版本 B（可有限分割成三方向簡單立體之空間區域版，見下方完整嚴格證明）</strong>：設 $E = E_1\cup E_2\cup\cdots\cup E_k$ 為可有限分割成三方向簡單立體（每塊皆滿足版本 A）之閉有界區域，且相鄰兩塊僅在三維體積為零的逐段平滑公共內界面上重疊。<em>（誠實標界：一般任意逐段平滑邊界有界區域之剖分存在性與極限逼近，需仰賴微分流形單位分解或幾何測度論，本課不證。）</em></li>
   </ul>
   <details><summary>看版本 A 完整證明（P、Q、R 三分量逐一嚴格展開，無跳步）</summary><div>
     <p><strong>證明</strong>：將左右兩側依坐標分量拆成三組等式：</p>
@@ -490,7 +582,7 @@
     <p>只要逐一證明這三個等式，將三式相加即得 $\displaystyle\iiint_E (P_x+Q_y+R_z)\,dV = \iint_{\partial E} (P\mathbf{i}+Q\mathbf{j}+R\mathbf{k})\cdot d\mathbf{S}$。</p>
 
     <p><strong>第一步：證明 $R$ 分量等式（利用 $z$-簡單描述與 $xy$ 投影 $D_{xy}$）。</strong></p>
-    <p>寫出 $E = \{(x,y,z)\mid (x,y)\in D_{xy},\ u_1(x,y)\le z\le u_2(x,y)\}$。對左側套用<a href="lesson_14_三重積分、柱球坐標與一般變數變換（Jacobian）.html">第 14 課</a>三重積分與<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">第 4 課</a>微積分基本定理（FTC II）：</p>
+    <p>寫出 $E = \{(x,y,z)\mid (x,y)\in D_{xy},\ u_1(x,y)\le z\le u_2(x,y)\}$。對左側套用<a href="lesson_14_三重積分、柱球坐標與一般變數變換（Jacobian）.html">第 14 課</a>定理 2（三維 Fubini 定理）與定義 2（三類標準空間區域累次積分），並配合<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">第 4 課</a>定理 6（微積分基本定理 FTC II）：</p>
     $$\iiint_E \frac{\partial R}{\partial z}\,dV = \iint_{D_{xy}} \left(\int_{u_1(x,y)}^{u_2(x,y)} \frac{\partial R}{\partial z}(x,y,z)\,dz\right)dA = \iint_{D_{xy}} \Bigl[R\bigl(x,y,u_2(x,y)\bigr) - R\bigl(x,y,u_1(x,y)\bigr)\Bigr]\,dA.$$
     <p>接著把封閉邊界 $\partial E$ 拆成三塊（見圖 3）：上頂面 $S_2: z=u_2(x,y)$、下底面 $S_1: z=u_1(x,y)$ 與（可能退化為空的）鉛直側面 $S_3$。</p>
     <ul>
@@ -509,7 +601,42 @@
     <p>寫出 $E = \{(x,y,z)\mid (y,z)\in D_{yz},\ w_1(y,z)\le x\le w_2(y,z)\}$。對左側沿 $x$ 套用 FTC II：</p>
     $$\iiint_E \frac{\partial P}{\partial x}\,dV = \iint_{D_{yz}} \Bigl[P\bigl(w_2(y,z),y,z\bigr) - P\bigl(w_1(y,z),y,z\bigr)\Bigr]\,dA.$$
     <p>將 $\partial E$ 拆成前面 $W_2: x=w_2(y,z)$（朝外法向指向 $+x$，由 $\mathbf{r}(y,z)=(w_2(y,z),y,z)$ 得 $\mathbf{r}_y\times\mathbf{r}_z = (1, -w_{2y}, -w_{2z})$，故 $(P,0,0)\cdot d\mathbf{S} = +P(w_2,y,z)\,dA$）、後面 $W_1: x=w_1(y,z)$（朝外法向指向 $-x$，為 $(-1, w_{1y}, w_{1z})$，故貢獻 $-P(w_1,y,z)\,dA$）以及平行於 $x$ 軸的柱側面 $W_3$（$\mathbf{i}\cdot\mathbf{n}=0$，貢獻為 $0$）。三片相加即得 $\displaystyle\iint_{\partial E} P\,\mathbf{i}\cdot d\mathbf{S} = \iiint_E \frac{\partial P}{\partial x}\,dV$。</p>
-    <p>將第一、二、三步所得三式左右相加，即完成 Gauss 散度定理之完整證明！$\blacksquare$</p>
+    <p><strong>補：切面鉛直的立體（球體、橢球、直圓柱）。</strong>以第一步（$R$ 分量）為例，其餘兩分量對稱。此時 $u_1,u_2$ 在投影輪廓 $\partial D_{xy}$ 上連續但偏導數無界。設 $D_\eta\subset D_{xy}$ 為與 $\partial D_{xy}$ 距離至少 $\eta$ 的閉子集（其上 $u_1,u_2$ 為 $C^1$，邊界逐段平滑），$E_\eta:=\{(x,y,z)\mid (x,y)\in D_\eta,\ u_1\le z\le u_2\}$，$S_{k,\eta}$ 為 $S_k$ 在 $D_\eta$ 上方的部分（$k=1,2$）。對 $D_\eta$ 上方的部分，第一步與第 16 課定理 6 完全適用，故</p>
+    $$\iiint_{E_\eta}\frac{\partial R}{\partial z}\,dV=\iint_{D_\eta}\bigl[R(x,y,u_2)-R(x,y,u_1)\bigr]dA=\iint_{S_{2,\eta}}R\,\mathbf{k}\cdot d\mathbf{S}+\iint_{S_{1,\eta}}R\,\mathbf{k}\cdot d\mathbf{S}.$$
+    <p>令 $\eta\to 0^+$ 並估計三項被捨去的部分：(i) $R_z$ 在 $E$ 上有界（連續於緊緻集），且 $\operatorname{Vol}(E\setminus E_\eta)=\iint_{D_{xy}\setminus D_\eta}(u_2-u_1)\,dA\to 0$（$u_2-u_1$ 有界、$A(D_{xy}\setminus D_\eta)\to 0$），故左側趨於 $\iiint_E R_z\,dV$；(ii) 曲面部分：$S_k\setminus S_{k,\eta}$ 的面積因 $S_k$ 面積有限（可由正規參數化的面積積分得到）而趨於 $0$，又 $|R\,\mathbf{k}\cdot\mathbf{n}|\le\max_E|R|$，故這些部分的通量趨於 $0$，右側趨於 $\iint_{S_2}R\,\mathbf{k}\cdot d\mathbf{S}+\iint_{S_1}R\,\mathbf{k}\cdot d\mathbf{S}$；(iii) 鉛直側面（如圓柱側面）上 $\mathbf{k}\cdot\mathbf{n}=0$，貢獻本來就是 $0$。兩側取極限即得等式。以 $\eta\to 0^+$ 的極限處理，與第 16 課 Green 定理第四步同型，且這裡不需要額外的邊界參數化假設，因為被捨去部分只靠「面積趨於 $0$ 且被積函數有界」控制。</p>
+    <p>將第一、二、三步所得三式左右相加，即完成 Gauss 散度定理<strong>版本 A</strong> 之證明！$\blacksquare$</p>
+  </div></details>
+</div>
+
+<div class="box ext">
+  <span class="label">🔬 延伸嚴格證明：定理 3 版本 B（可有限分割成三方向簡單立體之空間區域）</span>
+  <p>以下利用版本 A、相鄰立體共用內界面法向相反之性質，配合<a href="lesson_16_Green定理、參數曲面與曲面積分.html">第 16 課</a>定理 6 與<a href="lesson_14_三重積分、柱球坐標與一般變數變換（Jacobian）.html">第 14 課</a>定理 1(5)，嚴格證明有限可分割空間區域版的 Gauss 散度定理。</p>
+  <details><summary>展開定理 3 版本 B（有限可分割立體之內部界面通量抵消）完整嚴格證明</summary><div>
+    <p><strong>證明：</strong>設閉有界空間區域可分解為 $E = E_1\cup E_2\cup\cdots\cup E_k$，其中每塊子立體 $E_i$（$i=1,\dots,k$）皆為三方向簡單立體（滿足版本 A 之全部條件），且任意兩個不同的子立體 $E_i, E_j$ 無公共內點（交集體積為零；其交若有面積，就是公共內界面 $\Sigma_{ij} = \partial E_i\cap\partial E_j$，僅交於稜或點者面積為零，不影響積分）；向量場 $\mathbf{F}$ 在包含 $E$ 的開集上為 $C^1$。</p>
+
+    <p><strong>第一步：對每一塊子立體 $E_i$ 套用版本 A。</strong></p>
+    <p>對每個 $i\in\{1,\dots,k\}$，由定理 3 版本 A 得</p>
+    $$\iiint_{E_i} (\nabla\cdot\mathbf{F})\,dV = \iint_{\partial E_i} \mathbf{F}\cdot\mathbf{n}_i\,dS,$$
+    <p>其中 $\mathbf{n}_i$ 為 $\partial E_i$ 上相對於子立體 $E_i$ 朝外的單位法向量場。</p>
+
+    <p><strong>第二步：公共內界面 $\Sigma_{ij}$ 上之外法向嚴格相反與通量抵消。</strong></p>
+    <p>考慮任兩相鄰子立體 $E_i$ 與 $E_j$ 的公共內界面 $\Sigma_{ij}$。在 $\Sigma_{ij}$ 的任一平滑點處，因 $E_i$ 與 $E_j$ 分居 $\Sigma_{ij}$ 的兩側且無公共內點，由 $E_i$ 指向外部的單位法向量 $\mathbf{n}_i$ 恰好指入 $E_j$ 內部，因此與由 $E_j$ 指向外部的單位法向量 $\mathbf{n}_j$ 精確相反：</p>
+    $$\mathbf{n}_j = -\mathbf{n}_i \qquad (\text{於 } \Sigma_{ij} \text{ 上}).$$
+    <p>依<a href="lesson_16_Green定理、參數曲面與曲面積分.html">本冊第 16 課</a>定理 6 下方延伸證明框（法向反向時第二類曲面積分變號；亦可直接由 $\mathbf{n}_j=-\mathbf{n}_i$ 與積分線性性得到），兩塊子立體於公共內界面 $\Sigma_{ij}$ 上的通量精確抵消：</p>
+    $$\begin{aligned}
+    \iint_{\Sigma_{ij}} \mathbf{F}\cdot\mathbf{n}_i\,dS + \iint_{\Sigma_{ij}} \mathbf{F}\cdot\mathbf{n}_j\,dS &= \iint_{\Sigma_{ij}} \mathbf{F}\cdot(\mathbf{n}_i - \mathbf{n}_i)\,dS \\
+    &= 0.
+    \end{aligned}$$
+
+    <p><strong>第三步：對 $i=1,\dots,k$ 逐塊加總合併。</strong></p>
+    <ul>
+      <li><strong>左側</strong>：因任意兩塊子立體之交集（公共內界面 $\Sigma_{ij}$）三維體積為零，依<a href="lesson_14_三重積分、柱球坐標與一般變數變換（Jacobian）.html">本冊第 14 課</a>定理 1(5)（三重積分區域可加性）由歸納法合併為整個區域上的散度積分：
+      $$\sum_{i=1}^k \iiint_{E_i} (\nabla\cdot\mathbf{F})\,dV = \iiint_E (\nabla\cdot\mathbf{F})\,dV.$$</li>
+      <li><strong>右側</strong>：每塊邊界 $\partial E_i$ 可拆分為「與其他子立體共用的內部界面 $\Sigma_{ij}$」以及「位於 $E$ 最外層的外邊界片 $\partial E\cap\partial E_i$」（各外邊界片僅在面積為零的邊稜上交會；因 $E_i\subseteq E$，在外邊界片上子立體的外法向 $\mathbf{n}_i$ 與 $E$ 的外法向 $\mathbf{n}$ 相同；各片上的曲面積分取分片之和，由第 16 課定理 6 對每片成立，且邊稜面積為零，故與切分方式無關）。加總時，所有內部公共界面 $\Sigma_{ij}$ 之通量成對精確抵消歸零，僅存 $E$ 最外層朝外邊界上的總通量：
+      $$\sum_{i=1}^k \iint_{\partial E_i} \mathbf{F}\cdot\mathbf{n}_i\,dS = \iint_{\partial E} \mathbf{F}\cdot d\mathbf{S}.$$</li>
+    </ul>
+    <p>左右兩側相等，版本 B 完整得證！$\blacksquare$</p>
+    <p><em>（註：舉例而言，當第三節例題 13 之外曲面 $S$ 為球面、橢球面或置中立方體等三方向簡單／凸立體之邊界時，挖球中空區域 $E_\varepsilon$ 只要以三個坐標平面 $x=0,y=0,z=0$ 切為 8 塊即可各成三方向簡單區域，直接歸入本版本 B 的適用範圍。誠實標明不證界線：對於任意逐段平滑有界空間區域——未必能以有限平面切分為三方向簡單立體——其一般逼近與存在性證明需仰賴微分流形單位分解或幾何測度論的 Gauss–Green 定理，<strong>本課不證</strong>。）</em></p>
   </div></details>
 </div>
 
@@ -626,7 +753,7 @@
   $$\mathbf{F}(x,y,z) = \frac{\mathbf{r}}{\|\mathbf{r}\|^3} = \left(\frac{x}{(x^2+y^2+z^2)^{3/2}},\;\frac{y}{(x^2+y^2+z^2)^{3/2}},\;\frac{z}{(x^2+y^2+z^2)^{3/2}}\right).$$
   <ol>
     <li>嚴格計算並驗證：在 $\mathbb{R}^3\setminus\{\mathbf{0}\}$ 上處處滿足 $\nabla\cdot\mathbf{F} = 0$。</li>
-    <li>設 $S$ 為三維空間中<strong>任意</strong>一張包住原點 $(0,0,0)$ 的分段平滑封閉曲面（取朝外法向）。利用「內挖小球 $S_\varepsilon$」技巧嚴格證明穿出 $S$ 的總通量恆為 $4\pi$：
+    <li>設 $S$ 為三維空間中包住原點 $(0,0,0)$ 的分段平滑封閉曲面（取朝外法向；本課所證範圍為挖去小球後的區域 $E_\varepsilon$ 可有限分解為三方向簡單立體者，如球面、橢球面、立方體；一般任意曲面承散度定理一般版，本課不證）。利用「內挖小球 $S_\varepsilon$」技巧嚴格證明穿出 $S$ 的總通量恆為 $4\pi$：
     $$\iint_S \frac{\mathbf{r}}{\|\mathbf{r}\|^3}\cdot d\mathbf{S} = 4\pi.$$</li>
   </ol>
   <details><summary>看完整證明</summary><div>
@@ -1039,9 +1166,13 @@
     計算其散度時，第一分量不含 $x$、第二分量不含 $y$、第三分量不含 $z$，故
     $$\nabla\cdot(\mathbf{a}\times\mathbf{r}) = \frac{\partial}{\partial x}(a_2 z - a_3 y) + \frac{\partial}{\partial y}(a_3 x - a_1 z) + \frac{\partial}{\partial z}(a_1 y - a_2 x) = 0 + 0 + 0 = 0.$$
     又因 $\mathbf{a}\times\mathbf{r}$ 為多項式向量場，在任意有界立體 $E$ 上處處光滑，由 Gauss 散度定理立得 $\displaystyle\iint_{\partial E}(\mathbf{a}\times\mathbf{r})\cdot d\mathbf{S} = \iiint_E 0\,dV = 0$。$\blacksquare$</li>
-    <li><strong>第一步（驗證三維調和性）</strong>：記 $\rho = \sqrt{x^2+y^2+z^2}\gt 0$，由連鎖律計算一階偏導數：
-    $$\frac{\partial}{\partial x}\left(\rho^{-1}\right) = -\rho^{-2}\frac{\partial\rho}{\partial x} = -\rho^{-2}\cdot\frac{x}{\rho} = -\frac{x}{\rho^3}.$$
-    對 $y,z$ 同理可得 $\nabla\left(\rho^{-1}\right) = -\dfrac{\mathbf{r}}{\rho^3}$。再取散度即得 Laplacian：
+    <li><strong>第一步（驗證三維調和性）</strong>：記 $\rho = \sqrt{x^2+y^2+z^2}\gt 0$，則 $\dfrac{\partial\rho}{\partial x}=\dfrac{x}{\rho}$、$\dfrac{\partial\rho}{\partial y}=\dfrac{y}{\rho}$、$\dfrac{\partial\rho}{\partial z}=\dfrac{z}{\rho}$。由連鎖律分別對 $x,y,z$ 計算一階偏導數：
+    $$\begin{aligned}
+    \frac{\partial}{\partial x}\left(\rho^{-1}\right) &= -\rho^{-2}\frac{\partial\rho}{\partial x} = -\rho^{-2}\cdot\frac{x}{\rho} = -\frac{x}{\rho^3}, \\
+    \frac{\partial}{\partial y}\left(\rho^{-1}\right) &= -\rho^{-2}\frac{\partial\rho}{\partial y} = -\rho^{-2}\cdot\frac{y}{\rho} = -\frac{y}{\rho^3}, \\
+    \frac{\partial}{\partial z}\left(\rho^{-1}\right) &= -\rho^{-2}\frac{\partial\rho}{\partial z} = -\rho^{-2}\cdot\frac{z}{\rho} = -\frac{z}{\rho^3}.
+    \end{aligned}$$
+    合併三分量即得 $\nabla\left(\rho^{-1}\right) = -\dfrac{\mathbf{r}}{\rho^3}$。再取散度即得 Laplacian：
     $$\nabla^2\left(\rho^{-1}\right) = \nabla\cdot\left(\nabla(\rho^{-1})\right) = -\nabla\cdot\left(\frac{\mathbf{r}}{\rho^3}\right) = 0$$
     （最後一步直接引用例題 13(1) 已證之 $\nabla\cdot(\mathbf{r}/\rho^3) = 0$）。<br>
     <strong>第二步（說明為何與例題 25 不矛盾）</strong>：例題 25 要求函數 $u$ 在整個封閉有界立體 $E$ 上處處屬於 $C^2$ 且在邊界 $\partial E$ 上 $u\equiv 0$。然而 $u(\mathbf{r}) = 1/\rho$ 在原點處發散無定義（不能在含原點的閉立體上為 $C^2$）；而若選取不含原點的有界閉立體 $E$，則其邊界 $\partial E$ 上 $1/\rho\gt 0$ 恆不為零，因此兩者前提條件皆不衝突。</li>
@@ -1053,10 +1184,10 @@
 
 <table>
   <tr><th>核心主題</th><th>核心定理／公式</th><th>關鍵條件與提醒</th></tr>
-  <tr><td>一、三維旋度與散度</td><td>$\nabla\times\mathbf{F}=(R_y-Q_z,\,P_z-R_x,\,Q_x-P_y)$；$\nabla\cdot\mathbf{F}=P_x+Q_y+R_z$；$\nabla\times(\nabla f)=\mathbf{0}$；$\nabla\cdot(\nabla\times\mathbf{F})=0$</td><td>兩恆等式由第 10 課 Clairaut 定理完整證明；去軸／去心空間存在拓撲反例</td></tr>
-  <tr><td>二、Stokes 定理</td><td>$\iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S}=\oint_{\partial S}\mathbf{F}\cdot d\mathbf{r}$</td><td>圖形曲面 $z=g(x,y)$ 版完整證明；右手定則定向；善用共邊界替換與閉曲面通量為 $0$</td></tr>
-  <tr><td>三、Gauss 散度定理</td><td>$\iiint_E(\nabla\cdot\mathbf{F})\,dV=\iint_{\partial E}\mathbf{F}\cdot d\mathbf{S}$；$V(E)=\frac{1}{3}\iint_{\partial E}\mathbf{r}\cdot d\mathbf{S}$</td><td>三方向簡單立體 $P,Q,R$ 三分量完整證明；開放曲面必補蓋；原點奇異場挖球得 $4\pi$</td></tr>
-  <tr><td>四、Green 恆等式與大統一</td><td>$\iiint_E(u\nabla^2 v+\nabla u\cdot\nabla v)\,dV=\iint_{\partial E}u\frac{\partial v}{\partial n}\,dS$；1D → 2D → 3D 統一結構</td><td>區域內導數積分 $=$ 邊界上原值積分；廣義微分形式版 $\int_\Omega d\omega=\int_{\partial\Omega}\omega$ 留待微分流形</td></tr>
+  <tr><td>一、三維旋度與散度</td><td>$\nabla\times\mathbf{F}=(R_y-Q_z,\,P_z-R_x,\,Q_x-P_y)$；$\nabla\cdot\mathbf{F}=P_x+Q_y+R_z$；$\nabla\times(\nabla f)=\mathbf{0}$；$\nabla\cdot(\nabla\times\mathbf{F})=0$</td><td>右手正交變換不變性與兩恆等式（第 10 課 Clairaut 定理）皆完整證明；去軸／去心空間存在拓撲反例</td></tr>
+  <tr><td>二、Stokes 定理</td><td>$\iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S}=\oint_{\partial S}\mathbf{F}\cdot d\mathbf{r}$</td><td>圖形曲面（版本 A）與有限可分割定向曲面（版本 B）皆完整證明（一般抽象曲面剖分存在性本課不證）；右手定則定向；善用共邊界替換與閉曲面通量為 $0$</td></tr>
+  <tr><td>三、Gauss 散度定理</td><td>$\iiint_E(\nabla\cdot\mathbf{F})\,dV=\iint_{\partial E}\mathbf{F}\cdot d\mathbf{S}$；$V(E)=\frac{1}{3}\iint_{\partial E}\mathbf{r}\cdot d\mathbf{S}$</td><td>三方向簡單立體（版本 A）與有限可分割立體（版本 B）皆完整證明（一般任意逐段平滑有界區域逼近本課不證）；開放曲面必補蓋；原點奇異場挖球得 $4\pi$</td></tr>
+  <tr><td>四、Green 恆等式與大統一</td><td>$\iiint_E(u\nabla^2 v+\nabla u\cdot\nabla v)\,dV=\iint_{\partial E}u\frac{\partial v}{\partial n}\,dS$；1D → 2D → 3D 統一結構</td><td>區域內導數積分 $=$ 邊界上原值積分；廣義微分形式版 $\int_\Omega d\omega=\int_{\partial\Omega}\omega$ 屬微分流形範疇，本課不證</td></tr>
 </table>
 
 <div class="box ext">
