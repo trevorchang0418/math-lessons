@@ -47,7 +47,7 @@
   <p>在第 4 課建立的黎曼積分理論中，有兩條不可觸碰的紅線：積分區間必須是<strong>有限閉區間 $[a,b]$</strong>，且被積函數 $f$ 必須在 $[a,b]$ 上<strong>有界</strong>。只要違反其中任何一條，達布上下和就會立刻失效。然而，科學與工程中卻充滿了踩在這兩條紅線上的積分——機率論中定義在 $(-\infty,\infty)$ 的常態分布、物理學中將物體推至無窮遠處所需的逃逸功、或是在端點趨於無窮大的力場密度。</p>
   <ol>
     <li><strong>突破邊界（第一、二節）</strong>：我們用「先截斷成有限正常積分，再取極限」的策略定義<strong>第一類與第二類瑕積分</strong>；並建立 $p$-積分基準與兩大<strong>比較審斂法</strong>，即使找不到初等反導函數也能精準判定斂散性。</li>
-    <li><strong>特殊函數的誕生（第三節）</strong>：瑕積分催生了高等數學中極具威力的 <strong>Gamma 函數 $\Gamma(x)$</strong> 與 <strong>Beta 函數 $B(p,q)$</strong>，把離散的階乘 $n!$ 平滑地延拓到正實數軸上。</li>
+    <li><strong>特殊函數的誕生（第三節）</strong>：瑕積分催生了高等數學中極具威力的 <strong>Gamma 函數 $\Gamma(x)$</strong> 與 <strong>Beta 函數 $B(p,q)$</strong>，把離散的階乘 $n!$ 平滑地延拓到正實數線上。</li>
     <li><strong>幾何與物理的微元交響曲（第四、五、六節）</strong>：回到「切片、近似、求和、取極限」的積分核心精神，依序推導<strong>弧長、旋轉表面積、變力作功、液體靜壓力與平面薄板形心</strong>，並以 <strong>Pappus-Guldinus 定理</strong>收束旋轉幾何的對稱之美。</li>
   </ol>
 </div>
@@ -240,13 +240,19 @@
     <li><strong>對數型 $p$-積分</strong>：$\displaystyle\int_2^\infty \frac{dx}{x(\ln x)^p}$ 收斂 $\iff p\gt 1$；收斂時值為 $\dfrac{1}{(p-1)(\ln 2)^{p-1}}$。</li>
   </ol>
   <details><summary>展開完整證明</summary><div>
-    <p><strong>(1)</strong> 當 $p=1$ 時，$$\int_1^\infty \frac{dx}{x} = \lim_{t\to\infty} \ln t = \infty \quad (\text{發散}).$$ 當 $p\ne 1$ 時，</p>
+<p><strong>(1)</strong> 當 $p=1$ 時，</p>
+$$\int_1^\infty \frac{dx}{x} = \lim_{t\to\infty} \ln t = \infty \quad (\text{發散}).$$
+<p>當 $p\ne 1$ 時，</p>
     $$\int_1^t x^{-p}\,dx = \frac{t^{1-p}-1}{1-p}.$$
     <p>若 $p\gt 1$，則 $1-p\lt 0$，當 $t\to\infty$ 時 $t^{1-p}\to 0$，極限為 $\dfrac{1}{p-1}$（收斂）；若 $p\lt 1$，則 $1-p\gt 0$，當 $t\to\infty$ 時 $t^{1-p}\to\infty$（發散）。</p>
-    <p><strong>(2)</strong> 當 $p=1$ 時，$$\int_0^1 \frac{dx}{x} = \lim_{\varepsilon\to 0^+}(-\ln\varepsilon) = \infty \quad (\text{發散}).$$ 當 $p\ne 1$ 時，</p>
+<p><strong>(2)</strong> 當 $p=1$ 時，</p>
+$$\int_0^1 \frac{dx}{x} = \lim_{\varepsilon\to 0^+}(-\ln\varepsilon) = \infty \quad (\text{發散}).$$
+<p>當 $p\ne 1$ 時，</p>
     $$\int_\varepsilon^1 x^{-p}\,dx = \frac{1-\varepsilon^{1-p}}{1-p}.$$
     <p>若 $p\lt 1$，則 $1-p\gt 0$，當 $\varepsilon\to 0^+$ 時 $\varepsilon^{1-p}\to 0$，極限為 $\dfrac{1}{1-p}$（收斂）；若 $p\gt 1$，則 $1-p\lt 0$，當 $\varepsilon\to 0^+$ 時 $\varepsilon^{1-p}\to\infty$（發散）。</p>
-    <p><strong>(3)</strong> 令 $u=\ln x$（$du=\frac{dx}{x}$），則對任意 $t\gt 2$，$$\int_2^t \frac{dx}{x(\ln x)^p} = \int_{\ln 2}^{\ln t} \frac{du}{u^p}.$$ 因 $t\to\infty \iff \ln t\to\infty$，直接套用 (1) 的計算：當 $p=1$ 時得 $\ln(\ln t)-\ln(\ln 2)\to\infty$（發散）；當 $p\ne 1$ 時得 $\dfrac{(\ln t)^{1-p}-(\ln 2)^{1-p}}{1-p}$，故若且唯若 $p\gt 1$ 時收斂，收斂值為 $\dfrac{1}{(p-1)(\ln 2)^{p-1}}$。 $\blacksquare$</p>
+<p><strong>(3)</strong> 令 $u=\ln x$（$du=\frac{dx}{x}$），則對任意 $t\gt 2$，</p>
+$$\int_2^t \frac{dx}{x(\ln x)^p} = \int_{\ln 2}^{\ln t} \frac{du}{u^p}.$$
+<p>因 $t\to\infty \iff \ln t\to\infty$，直接套用 (1) 的計算：當 $p=1$ 時得 $\ln(\ln t)-\ln(\ln 2)\to\infty$（發散）；當 $p\ne 1$ 時得 $\dfrac{(\ln t)^{1-p}-(\ln 2)^{1-p}}{1-p}$，故若且唯若 $p\gt 1$ 時收斂，收斂值為 $\dfrac{1}{(p-1)(\ln 2)^{p-1}}$。 $\blacksquare$</p>
   </div></details>
 </div>
 
@@ -416,7 +422,7 @@
 </div>
 
 <figure>
-  <svg viewBox="0 0 580 280" width="580" height="280" style="max-width:580px;width:100%;height:auto;" role="img" aria-label="Gamma 函數在正實數軸上的圖形與整數點階乘值">
+  <svg viewBox="0 0 580 280" width="580" height="280" style="max-width:580px;width:100%;height:auto;" role="img" aria-label="Gamma 函數在正實數線上的圖形與整數點階乘值">
     <defs>
       <marker id="arr-s2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
         <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6b7a"/>
@@ -593,7 +599,7 @@
     $$A_{m,N} = \prod_{k=1}^N\left(1 - \frac{\sin^2\left(\frac{\pi z}{2m+1}\right)}{\sin^2\left(\frac{k\pi}{2m+1}\right)}\right), \qquad R_{m,N} = \prod_{k=N+1}^m\left(1 - \frac{\sin^2\left(\frac{\pi z}{2m+1}\right)}{\sin^2\left(\frac{k\pi}{2m+1}\right)}\right).$$
     <p>估計尾段 $R_{m,N}$：對任意 $\alpha\in[0,\frac{\pi}{2}]$，考慮 $q(\alpha)=\sin\alpha-\frac{2}{\pi}\alpha$，因 $q(0)=q(\frac{\pi}{2})=0$ 且 $q''(\alpha)=-\sin\alpha\le 0$（凹函數），恆有 Jordan 不等式 $\sin\alpha\ge\dfrac{2}{\pi}\alpha$；又對 $\beta\gt 0$ 有 $\sin\beta\le\beta$。故對每個 $k\in\{N+1,\dots,m\}$：</p>
     $$0 \lt \frac{\sin^2\left(\frac{\pi z}{2m+1}\right)}{\sin^2\left(\frac{k\pi}{2m+1}\right)} \le \frac{\left(\frac{\pi z}{2m+1}\right)^2}{\left(\frac{2}{\pi}\cdot\frac{k\pi}{2m+1}\right)^2} = \frac{\pi^2 z^2}{4k^2} \lt 1$$
-    <p>（因 $z\lt 1$ 且 $k\ge 4$，有 $\frac{\pi^2 z^2}{4k^2}\lt\frac{10}{64}\lt 1$）。對任意 $0\le a_1,\dots,a_r\le 1$，由數學歸納法易證 $\prod_{j=1}^r(1-a_j)\ge 1-\sum_{j=1}^r a_j$（歸納步：由 $1-a_{r+1}\ge 0$ 與 $S=\sum_{j=1}^r a_j\ge 0$ 得 $\prod_{j=1}^{r+1}(1-a_j)\ge(1-S)(1-a_{r+1})=1-S-a_{r+1}+S a_{r+1}\ge 1-(S+a_{r+1})$）。套用於 $R_{m,N}$ 並利用裂項放縮 $\dfrac{1}{k^2}\lt\dfrac{1}{k(k-1)}=\dfrac{1}{k-1}-\dfrac{1}{k}$：</p>
+    <p>（因 $z\lt 1$ 且 $k\ge 4$，有 $\frac{\pi^2 z^2}{4k^2}\lt\frac{10}{64}\lt 1$）。對任意 $0\le a_1,\dots,a_r\le 1$，由數學歸納法易證 $\prod_{j=1}^r(1-a_j)\ge 1-\sum_{j=1}^r a_j$（歸納步：由 $1-a_{r+1}\ge 0$ 與 $S=\sum_{j=1}^r a_j\ge 0$ 得 $\prod_{j=1}^{r+1}(1-a_j)\ge(1-S)(1-a_{r+1})=1-S-a_{r+1}+S a_{r+1}\ge 1-(S+a_{r+1})$）。套用於 $R_{m,N}$ 並利用分項對消放縮 $\dfrac{1}{k^2}\lt\dfrac{1}{k(k-1)}=\dfrac{1}{k-1}-\dfrac{1}{k}$：</p>
     $$1 \ge R_{m,N} \ge 1 - \frac{\pi^2 z^2}{4}\sum_{k=N+1}^m\frac{1}{k^2} \gt 1 - \frac{\pi^2 z^2}{4}\sum_{k=N+1}^m\left(\frac{1}{k-1}-\frac{1}{k}\right) = 1 - \frac{\pi^2 z^2}{4}\left(\frac{1}{N}-\frac{1}{m}\right) \gt 1 - \frac{\pi^2 z^2}{4N}.$$
     <p>因對每個 $k\in\{1,\dots,N\}$ 均有 $0\lt z\lt 1\le k\le m\lt\dfrac{2m+1}{2}$，故 $0\lt\sin\dfrac{\pi z}{2m+1}\lt\sin\dfrac{k\pi}{2m+1}$，從而 $A_{m,N}$ 的每一因子皆嚴格為正，即 $A_{m,N}\gt 0$。同乘 $A_{m,N}$ 得對所有 $m\gt N\ge 3$：</p>
     $$A_{m,N}\left(1 - \frac{\pi^2 z^2}{4N}\right) \le \frac{\sin(\pi z)}{(2m+1)\sin\left(\frac{\pi z}{2m+1}\right)} \le A_{m,N}.$$
@@ -907,7 +913,7 @@ $$\bar{x} = \frac{M_y}{m} = \frac{1}{A}\int_a^b x\bigl[f(x)-g(x)\bigr]\,dx, \qqu
 <div class="box thm">
   <span class="label">定理 10　Pappus-Guldinus 定理（第一與第二定理）</span>
   <ol>
-    <li><strong>第一定理（旋轉表面積）</strong>：設平面上一條 $C^1$ 曲線 $C$ 總長為 $L$，其線形心（對曲線 $y=f(x)$ 而言，線形心高度為 $\bar{y}_C=\frac{1}{L}\int_a^b f(x)\sqrt{1+(f'(x))^2}\,dx$）到某條共面旋轉軸（$C$ 整條位於軸的同一側） $\ell$ 之垂直距離為 $d$。將 $C$ 繞軸 $\ell$ 旋轉一圈所得曲面的面積為
+    <li><strong>第一定理（旋轉表面積）</strong>：設平面上一條簡單（無重複描繪）的 $C^1$ 曲線 $C$ 總長為 $L$，其線形心（對曲線 $y=f(x)$ 而言，線形心高度為 $\bar{y}_C=\frac{1}{L}\int_a^b f(x)\sqrt{1+(f'(x))^2}\,dx$）到某條共面旋轉軸（$C$ 整條位於軸的同一側） $\ell$ 之垂直距離為 $d$。將 $C$ 繞軸 $\ell$ 旋轉一圈所得曲面的面積為
     $$S = 2\pi d \cdot L.$$</li>
     <li><strong>第二定理（旋轉體體積）</strong>：設平面上一個封閉區域 $R$ 面積為 $A$，其（面）形心到某條不穿過 $R$ 內部的共面旋轉軸 $\ell$ 之垂直距離為 $d$。將 $R$ 繞軸 $\ell$ 旋轉一圈所得旋轉體的體積為
     $$V = 2\pi d \cdot A.$$</li>

@@ -911,11 +911,11 @@ $$x = r\cos\theta, \qquad y = r\sin\theta, \qquad x^2 + y^2 = r^2 \quad (r\ge 0)
 </div>
 
 <div class="box ex">
-  <span class="label">✏️ 例題 15（廣義高斯積分與常態分布機率密度歸一化）</span>
+  <span class="label">✏️ 例題 15（廣義高斯積分與常態分布機率密度正規化）</span>
   <p>利用定理 5 的高斯積分 $\displaystyle\int_{-\infty}^\infty e^{-u^2}\,du = \sqrt{\pi}$：</p>
   <ol>
     <li>對任意常數 $a \gt 0$ 與 $b\in\mathbb{R}$，推導廣義高斯積分公式 $\displaystyle\int_{-\infty}^\infty e^{-ax^2+bx}\,dx = \sqrt{\frac{\pi}{a}}\,e^{\frac{b^2}{4a}}$。</li>
-    <li>驗證統計學中平均值為 $\mu$、標準差為 $\sigma\gt 0$ 的常態分布機率密度函數 $p(x) = \dfrac{1}{\sigma\sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}$ 滿足總機率歸一化條件 $\displaystyle\int_{-\infty}^\infty p(x)\,dx = 1$。</li>
+    <li>驗證統計學中平均值為 $\mu$、標準差為 $\sigma\gt 0$ 的常態分布機率密度函數 $p(x) = \dfrac{1}{\sigma\sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}$ 滿足總機率正規化條件 $\displaystyle\int_{-\infty}^\infty p(x)\,dx = 1$。</li>
   </ol>
   <details><summary>看完整解答</summary><div>
     <p><strong>(1)</strong> 將指數部分對 $x$ 配方：</p>
@@ -1227,7 +1227,7 @@ $$F(t) = \int_a^b f(x,t)\,dx.$$
     $$\frac{\partial}{\partial y}\left(\frac{y}{x^2 + y^2}\right) = \frac{1\cdot(x^2+y^2) - y\cdot 2y}{(x^2+y^2)^2} = \frac{x^2 - y^2}{(x^2+y^2)^2} = f(x,y).$$
     <p>因此內層對 $y$ 積分立得：</p>
     $$\int_0^1 \frac{x^2 - y^2}{(x^2+y^2)^2}\,dy = \left[\frac{y}{x^2+y^2}\right]_{y=0}^{y=1} = \frac{1}{x^2 + 1}.$$
-    <p>再對 $x\in[0,1]$ 積分：</p>
+    <p>再對 $x$ 積分。在單點 $x=0$ 處內層積分 $\int_0^1 -y^{-2}\,dy$ 發散，因此外層要理解為瑕積分 $\displaystyle\lim_{\delta\to 0^+}\int_\delta^1$（下面另一種次序在 $y=0$ 處亦同）；由於 $\dfrac{1}{x^2+1}$ 在 $[0,1]$ 上連續，取極限後即為普通的定積分：</p>
     $$\int_0^1 \left(\int_0^1 f(x,y)\,dy\right)dx = \int_0^1 \frac{1}{x^2+1}\,dx = \Bigl[\arctan x\Bigr]_0^1 = \frac{\pi}{4}.$$
     <p>接著計算另一種次序。因為交換 $x,y$ 角色會使函數變號：$f(y,x) = -f(x,y)$，故對固定 $y\in(0,1]$ 有 $\dfrac{\partial}{\partial x}\left(\dfrac{-x}{x^2+y^2}\right) = \dfrac{x^2-y^2}{(x^2+y^2)^2} = f(x,y)$，於是</p>
     $$\int_0^1 \left(\int_0^1 f(x,y)\,dx\right)dy = \int_0^1 \left[\frac{-x}{x^2+y^2}\right]_{x=0}^{x=1}\,dy = \int_0^1 \frac{-1}{1+y^2}\,dy = -\frac{\pi}{4}.$$
