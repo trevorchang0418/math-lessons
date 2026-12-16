@@ -349,11 +349,14 @@
     &= \oint_{\partial D} \bigl(\widetilde{P}(x,y)\,dx + \widetilde{Q}(x,y)\,dy\bigr),
     \end{aligned}$$
     <p>其中定義兩個二元合成函數：</p>
-    $$\widetilde{P}(x,y) := P(x,y,g(x,y)) + R(x,y,g(x,y))\,g_x(x,y), \qquad \widetilde{Q}(x,y) := Q(x,y,g(x,y)) + R(x,y,g(x,y))\,g_y(x,y).$$
+    $$\begin{gathered}
+\widetilde{P}(x,y) := P(x,y,g(x,y)) + R(x,y,g(x,y))\,g_x(x,y) \\[6pt]
+\widetilde{Q}(x,y) := Q(x,y,g(x,y)) + R(x,y,g(x,y))\,g_y(x,y).
+\end{gathered}$$
 
     <p><strong>第二步：對平面線積分套用第 16 課 Green 定理並以連鎖律逐項偏微。</strong></p>
     <p>由<a href="lesson_16_Green定理、參數曲面與曲面積分.html">第 16 課</a>定理 1（Green 定理）：</p>
-    $$\oint_{\partial D} \bigl(\widetilde{P}\,dx + \widetilde{Q}\,dy\bigr) = \iint_D \left(\frac{\partial\widetilde{Q}}{\partial x} - \frac{\partial\widetilde{P}}{\partial y}\right)dA.$$
+    $$\oint_{\partial D} \bigl(\widetilde{P}\,dx + \widetilde{Q}\,dy\bigr) = \iint_D \left(\frac{\partial\widetilde{Q}}{\partial x} - \frac{\partial\widetilde{P}}{\partial y}\right)\,dA.$$
     <p>謹慎使用第 11 課多變數連鎖律與乘積律，分別對 $x$ 與 $y$ 展開兩個偏導數（注意 $P,Q,R$ 的第三個引數 $z=g(x,y)$ 同時依賴 $x$ 與 $y$！）：</p>
     $$\frac{\partial\widetilde{Q}}{\partial x} = (Q_x + Q_z g_x) + (R_x + R_z g_x)g_y + R g_{yx},$$
     $$\frac{\partial\widetilde{P}}{\partial y} = (P_y + P_z g_y) + (R_y + R_z g_y)g_x + R g_{xy}.$$
@@ -583,7 +586,7 @@
 
     <p><strong>第一步：證明 $R$ 分量等式（利用 $z$-簡單描述與 $xy$ 投影 $D_{xy}$）。</strong></p>
     <p>寫出 $E = \{(x,y,z)\mid (x,y)\in D_{xy},\ u_1(x,y)\le z\le u_2(x,y)\}$。對左側套用<a href="lesson_14_三重積分、柱球坐標與一般變數變換（Jacobian）.html">第 14 課</a>定理 2（三維 Fubini 定理）與定義 2（三類標準空間區域累次積分），並配合<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">第 4 課</a>定理 6（微積分基本定理 FTC II）：</p>
-    $$\iiint_E \frac{\partial R}{\partial z}\,dV = \iint_{D_{xy}} \left(\int_{u_1(x,y)}^{u_2(x,y)} \frac{\partial R}{\partial z}(x,y,z)\,dz\right)dA = \iint_{D_{xy}} \Bigl[R\bigl(x,y,u_2(x,y)\bigr) - R\bigl(x,y,u_1(x,y)\bigr)\Bigr]\,dA.$$
+    $$\iiint_E \frac{\partial R}{\partial z}\,dV = \iint_{D_{xy}} \left(\int_{u_1(x,y)}^{u_2(x,y)} \frac{\partial R}{\partial z}(x,y,z)\,dz\right)\,dA = \iint_{D_{xy}} \Bigl[R\bigl(x,y,u_2(x,y)\bigr) - R\bigl(x,y,u_1(x,y)\bigr)\Bigr]\,dA.$$
     <p>接著把封閉邊界 $\partial E$ 拆成三塊（見圖 3）：上頂面 $S_2: z=u_2(x,y)$、下底面 $S_1: z=u_1(x,y)$ 與（可能退化為空的）鉛直側面 $S_3$。</p>
     <ul>
       <li>在鉛直側面 $S_3$ 上，外法向 $\mathbf{n}_3$ 處處水平，故 $\mathbf{k}\cdot\mathbf{n}_3 = 0 \implies \displaystyle\iint_{S_3} R\,\mathbf{k}\cdot d\mathbf{S} = 0$。</li>
@@ -602,7 +605,7 @@
     $$\iiint_E \frac{\partial P}{\partial x}\,dV = \iint_{D_{yz}} \Bigl[P\bigl(w_2(y,z),y,z\bigr) - P\bigl(w_1(y,z),y,z\bigr)\Bigr]\,dA.$$
     <p>將 $\partial E$ 拆成前面 $W_2: x=w_2(y,z)$（朝外法向指向 $+x$，由 $\mathbf{r}(y,z)=(w_2(y,z),y,z)$ 得 $\mathbf{r}_y\times\mathbf{r}_z = (1, -w_{2y}, -w_{2z})$，故 $(P,0,0)\cdot d\mathbf{S} = +P(w_2,y,z)\,dA$）、後面 $W_1: x=w_1(y,z)$（朝外法向指向 $-x$，為 $(-1, w_{1y}, w_{1z})$，故貢獻 $-P(w_1,y,z)\,dA$）以及平行於 $x$ 軸的柱側面 $W_3$（$\mathbf{i}\cdot\mathbf{n}=0$，貢獻為 $0$）。三片相加即得 $\displaystyle\iint_{\partial E} P\,\mathbf{i}\cdot d\mathbf{S} = \iiint_E \frac{\partial P}{\partial x}\,dV$。</p>
     <p><strong>補：切面鉛直的立體（球體、橢球、直圓柱）。</strong>以第一步（$R$ 分量）為例，其餘兩分量對稱。此時 $u_1,u_2$ 在投影輪廓 $\partial D_{xy}$ 上連續但偏導數無界。設 $D_\eta\subset D_{xy}$ 為與 $\partial D_{xy}$ 距離至少 $\eta$ 的閉子集（其上 $u_1,u_2$ 為 $C^1$，邊界逐段平滑），$E_\eta:=\{(x,y,z)\mid (x,y)\in D_\eta,\ u_1\le z\le u_2\}$，$S_{k,\eta}$ 為 $S_k$ 在 $D_\eta$ 上方的部分（$k=1,2$）。對 $D_\eta$ 上方的部分，第一步與第 16 課定理 6 完全適用，故</p>
-    $$\iiint_{E_\eta}\frac{\partial R}{\partial z}\,dV=\iint_{D_\eta}\bigl[R(x,y,u_2)-R(x,y,u_1)\bigr]dA=\iint_{S_{2,\eta}}R\,\mathbf{k}\cdot d\mathbf{S}+\iint_{S_{1,\eta}}R\,\mathbf{k}\cdot d\mathbf{S}.$$
+    $$\iiint_{E_\eta}\frac{\partial R}{\partial z}\,dV=\iint_{D_\eta}\bigl[R(x,y,u_2)-R(x,y,u_1)\bigr]\,dA=\iint_{S_{2,\eta}}R\,\mathbf{k}\cdot d\mathbf{S}+\iint_{S_{1,\eta}}R\,\mathbf{k}\cdot d\mathbf{S}.$$
     <p>令 $\eta\to 0^+$ 並估計三項被捨去的部分：(i) $R_z$ 在 $E$ 上有界（連續於緊緻集），且 $\operatorname{Vol}(E\setminus E_\eta)=\iint_{D_{xy}\setminus D_\eta}(u_2-u_1)\,dA\to 0$（$u_2-u_1$ 有界、$A(D_{xy}\setminus D_\eta)\to 0$），故左側趨於 $\iiint_E R_z\,dV$；(ii) 曲面部分：$S_k\setminus S_{k,\eta}$ 的面積因 $S_k$ 面積有限（可由正規參數化的面積積分得到）而趨於 $0$，又 $|R\,\mathbf{k}\cdot\mathbf{n}|\le\max_E|R|$，故這些部分的通量趨於 $0$，右側趨於 $\iint_{S_2}R\,\mathbf{k}\cdot d\mathbf{S}+\iint_{S_1}R\,\mathbf{k}\cdot d\mathbf{S}$；(iii) 鉛直側面（如圓柱側面）上 $\mathbf{k}\cdot\mathbf{n}=0$，貢獻本來就是 $0$。兩側取極限即得等式。以 $\eta\to 0^+$ 的極限處理，與第 16 課 Green 定理第四步同型，且這裡不需要額外的邊界參數化假設，因為被捨去部分只靠「面積趨於 $0$ 且被積函數有界」控制。</p>
     <p>將第一、二、三步所得三式左右相加，即完成 Gauss 散度定理<strong>版本 A</strong> 之證明！$\blacksquare$</p>
   </div></details>
@@ -781,7 +784,7 @@
   <p>設 $u, v$ 在包含閉有界立體 $E$ 的開區域上為 $C^2$ 純量函數，定義 Laplacian 算子 $\nabla^2 v := \nabla\cdot(\nabla v) = v_{xx}+v_{yy}+v_{zz}$（亦記作 $\Delta v$，承第 16 課例題 23），並記沿外法向 $\mathbf{n}$ 的法向導數為 $\dfrac{\partial v}{\partial n} := \nabla v\cdot\mathbf{n}$。利用 Gauss 散度定理與例題 3(1) 證明以下兩條著名的 <strong>Green 恆等式</strong>：</p>
   <ol>
     <li><strong>第一 Green 恆等式</strong>：$\displaystyle\iiint_E \bigl(u\nabla^2 v + \nabla u\cdot\nabla v\bigr)\,dV = \iint_{\partial E} u\frac{\partial v}{\partial n}\,dS$。</li>
-    <li><strong>第二 Green 恆等式</strong>：$\displaystyle\iiint_E \bigl(u\nabla^2 v - v\nabla^2 u\bigr)\,dV = \iint_{\partial E} \left(u\frac{\partial v}{\partial n} - v\frac{\partial u}{\partial n}\right)dS$。</li>
+    <li><strong>第二 Green 恆等式</strong>：$\displaystyle\iiint_E \bigl(u\nabla^2 v - v\nabla^2 u\bigr)\,dV = \iint_{\partial E} \left(u\frac{\partial v}{\partial n} - v\frac{\partial u}{\partial n}\right)\,dS$。</li>
   </ol>
   <details><summary>看完整證明</summary><div>
     <p><strong>證明 (1)</strong>：取向量場 $\mathbf{F} = u\nabla v$。由例題 3(1) 的散度乘積律，得</p>
@@ -791,7 +794,7 @@
     <p><strong>證明 (2)</strong>：將第一 Green 恆等式中的 $u$ 與 $v$ 對調，得到</p>
     $$\iiint_E \bigl(v\nabla^2 u + \nabla v\cdot\nabla u\bigr)\,dV = \iint_{\partial E} v\frac{\partial u}{\partial n}\,dS.$$
     <p>將兩式相減，中間的內積項 $\nabla u\cdot\nabla v = \nabla v\cdot\nabla u$ 恰好完全抵消，即證得第二 Green 恆等式：</p>
-    $$\iiint_E \bigl(u\nabla^2 v - v\nabla^2 u\bigr)\,dV = \iint_{\partial E} \left(u\frac{\partial v}{\partial n} - v\frac{\partial u}{\partial n}\right)dS. \quad \blacksquare$$
+    $$\iiint_E \bigl(u\nabla^2 v - v\nabla^2 u\bigr)\,dV = \iint_{\partial E} \left(u\frac{\partial v}{\partial n} - v\frac{\partial u}{\partial n}\right)\,dS. \quad \blacksquare$$
   </div></details>
 </div>
 
@@ -868,14 +871,14 @@
 </div>
 
 <div class="box ex">
-  <span class="label">✏️ 例題 17（大統一實戰：保守場分解聯手 Stokes 定理秒殺複雜混合場）</span>
+  <span class="label">✏️ 例題 17（大統一實戰：保守場分解聯手 Stokes 定理化解複雜混合場）</span>
   <p>計算沿水平空間圓 $C: x^2+y^2=9,\ z=2$（俯視逆時針）之封閉線積分：</p>
   $$\oint_C \Bigl((2xy + z)\,dx + (x^2 + 3x)\,dy + (x + 2z)\,dz\Bigr).$$
   <details><summary>看完整解答</summary><div>
     <p><strong>方法一（直接拆出保守分量＋第 15 課定理 4）</strong>：觀察 $\mathbf{F} = (2xy+z,\,x^2+3x,\,x+2z) = \nabla(x^2 y + xz + z^2) + (0, 3x, 0)$。由第 15 課知保守梯度場沿任何封閉曲線的環量恆為 $0$，因此只需對殘餘場 $(0,3x,0)$ 積分！</p>
     <p><strong>方法二（直接套用 Stokes 定理）</strong>：計算整個 $\mathbf{F}$ 的旋度（保守部分的旋度由定理 1(1) 自動歸零！）：</p>
     $$\nabla\times\mathbf{F} = (0-0,\; 1-1,\; (2x+3)-2x) = (0,\,0,\,3).$$
-    <p>以 $z=2$ 平面上的圓盤 $S: x^2+y^2\le 9,\ z=2$（朝上法向 $(0,0,1)$）套用 Stokes 定理，一行秒殺：</p>
+    <p>以 $z=2$ 平面上的圓盤 $S: x^2+y^2\le 9,\ z=2$（朝上法向 $(0,0,1)$）套用 Stokes 定理，一行算完：</p>
     $$\oint_C \mathbf{F}\cdot d\mathbf{r} = \iint_S (0,0,3)\cdot(0,0,1)\,dA = 3\cdot(\pi\cdot 3^2) = 27\pi.$$
   </div></details>
 </div>
@@ -1038,9 +1041,9 @@
   <tr><th>題目給定積分型態</th><th>首選定理／策略</th><th>核心公式與適用條件</th></tr>
   <tr><td>空間或平面曲線線積分，且檢測 $\nabla\times\mathbf{F}=\mathbf{0}$（單連通）</td><td><strong>線積分基本定理</strong>（<a href="lesson_15_向量場、線積分與保守場基本定理.html">第 15 課</a>）</td><td>$\int_C \nabla f\cdot d\mathbf{r} = f(B)-f(A)$；須確認定義域無奇異洞（非保守場不可套用）</td></tr>
   <tr><td><strong>平面</strong>封閉曲線線積分 $\oint_C (P\,dx+Q\,dy)$</td><td><strong>Green 定理</strong>（第 16 課）</td><td>$\oint_{\partial D}(P\,dx+Q\,dy)=\iint_D(Q_x-P_y)\,dA$；須 $C^1$ 無奇異點，逆時針正定向；含奇異點須挖洞</td></tr>
-  <tr><td><strong>三維空間</strong>封閉曲線線積分 $\oint_C \mathbf{F}\cdot d\mathbf{r}$</td><td><strong>Stokes 定理</strong>（轉為簡單平面片旋度通量）</td><td>$\oint_{\partial S}\mathbf{F}\cdot d\mathbf{r}=\iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S}$；須在 $S$ 上 $C^1$，依右手定則配對法向與邊界方向</td></tr>
+  <tr><td><strong>三維空間</strong>封閉曲線線積分 $\oint_C \mathbf{F}\cdot d\mathbf{r}$</td><td><strong>Stokes 定理</strong>（轉為簡單平面片旋度通量）</td><td>$\oint_{\partial S}\mathbf{F}\cdot d\mathbf{r}=\iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S}$；須 $\mathbf{F}$ 在包含 $S$ 的開集上為 $C^1$，依右手定則配對法向與邊界方向</td></tr>
   <tr><td>複雜開放曲面上的<strong>旋度通量</strong> $\iint_{S_1}(\nabla\times\mathbf{F})\cdot d\mathbf{S}$</td><td><strong>Stokes 共邊界曲面替換</strong>（換成平坦圓盤 $S_2$）</td><td>$\iint_{S_1}(\nabla\times\mathbf{F})\cdot d\mathbf{S}=\iint_{S_2}(\nabla\times\mathbf{F})\cdot d\mathbf{S}$；僅限旋度場（或無源場且兩曲面所圍區域內無奇異點），且 $\partial S_1=\partial S_2$ 同定向</td></tr>
-  <tr><td><strong>封閉曲面</strong>外向通量 $\iint_{\partial E}\mathbf{F}\cdot d\mathbf{S}$</td><td><strong>Gauss 散度定理</strong>（化為立體三重積分）</td><td>$\iint_{\partial E}\mathbf{F}\cdot d\mathbf{S}=\iiint_E(\nabla\cdot\mathbf{F})\,dV$；須封閉、朝外法向且 $E$ 內處處 $C^1$；含原點奇異點改用挖球法 $S_\varepsilon$</td></tr>
+  <tr><td><strong>封閉曲面</strong>外向通量 $\iint_{\partial E}\mathbf{F}\cdot d\mathbf{S}$</td><td><strong>Gauss 散度定理</strong>（化為立體三重積分）</td><td>$\iint_{\partial E}\mathbf{F}\cdot d\mathbf{S}=\iiint_E(\nabla\cdot\mathbf{F})\,dV$；須封閉、朝外法向，且 $\mathbf{F}$ 在包含 $E$ 的開集上處處 $C^1$；含原點奇異點改用挖球法 $S_\varepsilon$</td></tr>
   <tr><td><strong>開放曲面</strong>一般向量場通量 $\iint_S \mathbf{F}\cdot d\mathbf{S}$</td><td><strong>補蓋法＋Gauss 散度定理</strong>（或直接參數化）</td><td>$\iint_S = \iiint_E(\nabla\cdot\mathbf{F})\,dV - \iint_{S_{\text{cap}}}\mathbf{F}\cdot d\mathbf{S}$；蓋子須取對立體朝外法向！</td></tr>
 </table>
 
@@ -1086,7 +1089,12 @@
     $$\iint_{\partial E}\mathbf{F}\cdot d\mathbf{S} = \iiint_E 9\,dV = 9\,V(E) = 9\cdot 20\pi = 180\pi.$$</li>
     <li><strong>步驟一（求散度並化為球坐標）</strong>：$\nabla\cdot\mathbf{F} = 3x^2 + 3y^2 = 3\rho^2\sin^2\phi$。<br>
     <strong>步驟二（在實心球 $B_3: 0\le\rho\le 3$ 上計算三重積分）</strong>：由 Gauss 散度定理與第 14 課球坐標體積微元 $dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta$：
-    $$\iint_{\partial B_3}\mathbf{F}\cdot d\mathbf{S} = \int_0^{2\pi}\int_0^\pi\int_0^3 (3\rho^2\sin^2\phi)\rho^2\sin\phi\,d\rho\,d\phi\,d\theta = 3\cdot(2\pi)\cdot\left(\int_0^\pi\sin^3\phi\,d\phi\right)\left[\frac{\rho^5}{5}\right]_0^3 = 6\pi\cdot\frac{4}{3}\cdot\frac{243}{5} = \frac{1944\pi}{5}.$$</li>
+    $$\begin{aligned}
+\iint_{\partial B_3}\mathbf{F}\cdot d\mathbf{S} &= \int_0^{2\pi}\int_0^\pi\int_0^3 (3\rho^2\sin^2\phi)\rho^2\sin\phi\,d\rho\,d\phi\,d\theta \\[4pt]
+&= 3\cdot(2\pi)\cdot\left(\int_0^\pi\sin^3\phi\,d\phi\right)\left[\frac{\rho^5}{5}\right]_0^3 \\[4pt]
+&= 6\pi\cdot\frac{4}{3}\cdot\frac{243}{5} \\[4pt]
+&= \frac{1944\pi}{5}.
+\end{aligned}$$</li>
     <li><strong>步驟一（補底蓋湊成封閉立體）</strong>：在拋物面 $S: z = 1 - x^2 - y^2\ (z\ge 0)$ 下方補上平坦底蓋 $S_{\text{cap}}: z=0,\ x^2+y^2\le 1$，使 $S\cup S_{\text{cap}} = \partial E$ 封閉。注意對立體 $E$ 而言，頂面 $S$ 外法向朝上，底蓋 $S_{\text{cap}}$ 外法向必須<strong>朝下</strong>，即 $\mathbf{n}_{\text{cap}} = (0,0,-1)$。<br>
     <strong>步驟二（以散度定理算封閉總通量）</strong>：$\nabla\cdot\mathbf{F} = 1 + 1 + 2 = 4$。立體體積以柱坐標計算：
     $$V(E) = \int_0^{2\pi}\int_0^1 (1-r^2)\,r\,dr\,d\theta = 2\pi\left[\frac{r^2}{2} - \frac{r^4}{4}\right]_0^1 = 2\pi\left(\frac{1}{4}\right) = \frac{\pi}{2},$$
@@ -1141,18 +1149,28 @@
     <strong>觀點二（Gauss 散度定理＋定理 1(2)）</strong>：因多項式向量場 $\mathbf{F}\in C^\infty$，由定理 1(2) 知 $\nabla\cdot(\nabla\times\mathbf{F})\equiv 0$。對實心球 $B_4$ 套用 Gauss 散度定理立得 $\iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S} = \iiint_{B_4}\nabla\cdot(\nabla\times\mathbf{F})\,dV = \iiint_{B_4} 0\,dV = 0$。</li>
     <li><strong>步驟一（散度定理轉三重積分）</strong>：$\nabla\cdot\mathbf{F} = 2x + 2y + 2z = 2(x+y+z)$。由 Gauss 散度定理，外向通量等於 $\iiint_E 2(x+y+z)\,dV$。<br>
     <strong>步驟二（利用對稱性與逐次積分計算）</strong>：四面體 $E: 0\le x\le 1,\ 0\le y\le 1-x,\ 0\le z\le 1-x-y$ 對 $x,y,z$ 完全對稱，故 $\iiint_E x\,dV = \iiint_E y\,dV = \iiint_E z\,dV$。直接計算 $\iiint_E x\,dV$：
-    $$\int_0^1 x\left[\int_0^{1-x}(1-x-y)\,dy\right]dx = \int_0^1 x\cdot\frac{(1-x)^2}{2}\,dx = \frac{1}{2}\int_0^1 (x - 2x^2 + x^3)\,dx = \frac{1}{2}\left(\frac{1}{2} - \frac{2}{3} + \frac{1}{4}\right) = \frac{1}{24}.$$
+    $$\int_0^1 x\left[\int_0^{1-x}(1-x-y)\,dy\right]\,dx = \int_0^1 x\cdot\frac{(1-x)^2}{2}\,dx = \frac{1}{2}\int_0^1 (x - 2x^2 + x^3)\,dx = \frac{1}{2}\left(\frac{1}{2} - \frac{2}{3} + \frac{1}{4}\right) = \frac{1}{24}.$$
     因此總外向通量為 $2\cdot 3\cdot\dfrac{1}{24} = \dfrac{1}{4}$。</li>
     <li><strong>步驟一（求散度並轉球坐標）</strong>：$\nabla\cdot\mathbf{F} = 3x^2 + 3y^2 + 3z^2 = 3\rho^2$。由 Gauss 散度定理，外向通量等於 $E$ 上的三重積分。<br>
     <strong>步驟二（分離變數計算球坐標積分）</strong>：將 $dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta$ 代入甜筒區域 $0\le\rho\le 2,\ 0\le\phi\le\frac{\pi}{3},\ 0\le\theta\le 2\pi$：
-    $$\int_0^{2\pi}\int_0^{\pi/3}\int_0^2 3\rho^2\cdot\rho^2\sin\phi\,d\rho\,d\phi\,d\theta = 3\left(\int_0^{2\pi}d\theta\right)\left(\int_0^{\pi/3}\sin\phi\,d\phi\right)\left(\int_0^2\rho^4\,d\rho\right) = 3(2\pi)\left(1-\frac{1}{2}\right)\left(\frac{32}{5}\right) = \frac{96\pi}{5}.$$</li>
+    $$\begin{aligned}
+\int_0^{2\pi}\int_0^{\pi/3}\int_0^2 3\rho^2\cdot\rho^2\sin\phi\,d\rho\,d\phi\,d\theta &= 3\left(\int_0^{2\pi}\,d\theta\right)\left(\int_0^{\pi/3}\sin\phi\,d\phi\right)\left(\int_0^2\rho^4\,d\rho\right) \\[4pt]
+&= 3(2\pi)\left(1-\frac{1}{2}\right)\left(\frac{32}{5}\right) \\[4pt]
+&= \frac{96\pi}{5}.
+\end{aligned}$$</li>
     <li><strong>步驟一（補上下雙蓋並計算雙蓋通量）</strong>：在圓柱側壁 $S$ 補上頂蓋 $S_{\text{top}}: z=3,\,r\le 2$（對立體朝外法向 $\mathbf{n}_{\text{top}}=(0,0,1)$）與底蓋 $S_{\text{bot}}: z=0,\,r\le 2$（對立體朝外法向 $\mathbf{n}_{\text{bot}}=(0,0,-1)$）。
     <ul>
       <li>頂蓋通量：在 $z=3$ 上 $\mathbf{F}\cdot(0,0,1) = z^2 = 9$，故 $\iint_{S_{\text{top}}}\mathbf{F}\cdot d\mathbf{S} = 9\cdot(\pi\cdot 2^2) = 36\pi$。</li>
       <li>底蓋通量：在 $z=0$ 上 $\mathbf{F}\cdot(0,0,-1) = -z^2 = 0$，故 $\iint_{S_{\text{bot}}}\mathbf{F}\cdot d\mathbf{S} = 0$。</li>
     </ul>
     <strong>步驟二（散度定理算封閉圓柱總通量）</strong>：$\nabla\cdot\mathbf{F} = 3x^2 + 3y^2 + 2z = 3r^2 + 2z$，於圓柱 $0\le r\le 2,\,0\le z\le 3$ 上以柱坐標積分：
-    $$\int_0^{2\pi}\int_0^2\int_0^3 (3r^2+2z)\,r\,dz\,dr\,d\theta = 2\pi\int_0^2 \bigl[3r^3 z + r z^2\bigr]_0^3\,dr = 2\pi\int_0^2 (9r^3 + 9r)\,dr = 2\pi\left[\frac{9r^4}{4} + \frac{9r^2}{2}\right]_0^2 = 2\pi(36+18) = 108\pi.$$
+    $$\begin{aligned}
+\int_0^{2\pi}\int_0^2\int_0^3 (3r^2+2z)\,r\,dz\,dr\,d\theta &= 2\pi\int_0^2 \bigl[3r^3 z + r z^2\bigr]_0^3\,dr \\[4pt]
+&= 2\pi\int_0^2 (9r^3 + 9r)\,dr \\[4pt]
+&= 2\pi\left[\frac{9r^4}{4} + \frac{9r^2}{2}\right]_0^2 \\[4pt]
+&= 2\pi(36+18) \\[4pt]
+&= 108\pi.
+\end{aligned}$$
     <strong>步驟三（扣除雙蓋）</strong>：側壁 $S$ 的外向通量 $= 108\pi - 36\pi - 0 = 72\pi$。</li>
     <li><strong>步驟一（判斷奇異點是否在球內）</strong>：球面 $S: x^2+y^2+z^2=9$ 半徑為 $3$，而 $\|\mathbf{r}_1\| = 1 \lt 3$、$\|\mathbf{r}_2\| = 1 \lt 3$，兩奇異點皆嚴格位於球面內部。<br>
     <strong>步驟二（雙小球挖除與線性疊加）</strong>：分別以 $\mathbf{r}_1$ 與 $\mathbf{r}_2$ 為球心作半徑 $\varepsilon = \frac{1}{4}$ 的兩個互不相交小球 $B_{\varepsilon}(\mathbf{r}_1), B_{\varepsilon}(\mathbf{r}_2)$。在扣除此二小球後的區域 $E_\varepsilon$ 上處處 $\nabla\cdot\mathbf{F} = 0$，套用散度定理並由線性疊加得：

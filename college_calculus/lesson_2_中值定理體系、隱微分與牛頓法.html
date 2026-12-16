@@ -26,7 +26,7 @@
     <li>看懂<strong>連鎖律（Chain Rule）</strong>的嚴格證明（用輔助函數法避開 $g(x)-g(a)=0$ 除以零的陷阱），熟練操作<strong>隱函數微分</strong>（含高階隱微分），並完整證明<strong>反函數微分定理</strong> $(f^{-1})'(y_0)=\dfrac{1}{f'(x_0)}$，為第 3 課超越函數的導數鋪路。</li>
     <li>沿著「<strong>EVT $\to$ Fermat 內部極值定理 $\to$ Rolle 定理 $\to$ Lagrange 中值定理（MVT）</strong>」的完整推理鏈，一次補證高三直觀用過的常數判別、單調性判別與經典不等式，並透過有界導數推出 <strong>Lipschitz 條件與均勻連續</strong>。</li>
     <li>完整證明 <strong>Cauchy 中值定理</strong>與 <strong>L'Hôpital 法則</strong>（$0/0$ 型嚴格證明與 $\infty/\infty$、$x\to\infty$ 變體精要），系統整理全部 <strong>7 種不定型</strong>的標準化歸手法，並能精準識破 L'Hôpital 法則失效與循環的三大陷阱。</li>
-    <li>從切線近似自然推導出<strong>牛頓切線法（Newton's Method）</strong>，能手算與製表逼近無理數根與高次多項式實根，理解<strong>局部二次收斂</strong>（每步有效位數約略倍增）的原理，並能識別水平切線、循環震盪與初值過遠等失效情境。</li>
+    <li>從切線近似自然推導出<strong>牛頓切線法（Newton's Method）</strong>，能手算與製表逼近無理數根與高次多項式實根，理解<strong>局部二次收斂</strong>（每步有效位數約略倍增）的原理，並能識別水平切線、循環振盪與初值過遠等失效情境。</li>
   </ul>
 </div>
 
@@ -140,7 +140,7 @@
 <p>定理 1 說「可微 $\implies$ 連續」，但反過來完全不成立；甚至更微妙的是，一個函數即使「處處可微」，它的導函數 $f'(x)$ 也未必連續！下面這道例題把三個最重要的經典反例排在一起比較，幫你把微積分裡的光滑度層級一次看透。</p>
 
 <div class="box ex">
-  <span class="label">例題 3　三大反例光譜：尖點、震盪不可微、可微但導數不連續</span>
+  <span class="label">例題 3　三大反例光譜：尖點、振盪不可微、可微但導數不連續</span>
   <p>討論以下三個函數在指定點 $x_0$ 的「連續性」、「可微性」與「導函數在 $x_0$ 的連續性」：</p>
   <ol>
     <li>$g_1(x) = |x-2|$，在 $x_0 = 2$；</li>
@@ -153,10 +153,10 @@
     $$(g_1)'_+(2) = \lim_{h\to 0^+}\frac{|h|-0}{h} = 1,\qquad (g_1)'_-(2) = \lim_{h\to 0^-}\frac{|h|-0}{h} = -1.$$
     <p>左右導數不等，故 $g_1$ 在 $x=2$ <strong>不可微</strong>（圖形在此有一個 V 字尖角）。</p>
 
-    <p><strong>2. $g_2(x)=x\sin(1/x)$ 在 $x_0=0$（連續，但無限震盪不可微）：</strong></p>
+    <p><strong>2. $g_2(x)=x\sin(1/x)$ 在 $x_0=0$（連續，但無限振盪不可微）：</strong></p>
     <p>因為 $|x\sin(1/x)|\le |x|\to 0$，由夾擠定理得 $\displaystyle\lim_{x\to 0}g_2(x)=0=g_2(0)$，故 $g_2$ 在 $x=0$ 連續。然而檢查差商：</p>
     $$\frac{g_2(h)-g_2(0)}{h} = \frac{h\sin(1/h)-0}{h} = \sin\!\left(\frac{1}{h}\right).$$
-    <p>當 $h\to 0$ 時，$\sin(1/h)$ 在 $-1$ 與 $1$ 之間劇烈震盪，極限不存在（參考第 1 課 Heine 歸結定理）。因此 $g_2$ 在 $x=0$ <strong>不可微</strong>——它甚至沒有尖角，而是割線斜率在 $-1$ 到 $1$ 間永不收斂。</p>
+    <p>當 $h\to 0$ 時，$\sin(1/h)$ 在 $-1$ 與 $1$ 之間劇烈振盪，極限不存在（參考第 1 課 Heine 歸結定理）。因此 $g_2$ 在 $x=0$ <strong>不可微</strong>——它甚至沒有尖角，而是割線斜率在 $-1$ 到 $1$ 間永不收斂。</p>
 
     <p><strong>3. $g_3(x)=x^2\sin(1/x)$ 在 $x_0=0$（處處可微，但導函數在 $0$ 處不連續！）：</strong></p>
     <p>先用定義求 $g_3'(0)$：</p>
@@ -164,7 +164,7 @@
     <p>這裡 $|h\sin(1/h)|\le |h|\to 0$，所以 $g_3$ 在 $x=0$ <strong>確實可微</strong>（故由定理 1 亦連續），且 $g_3'(0)=0$！</p>
     <p>但是當 $x\ne 0$ 時，用乘法規則與連鎖律（下一節將嚴格證明）微分得：</p>
     $$g_3'(x) = 2x\sin\!\left(\frac{1}{x}\right) + x^2\cos\!\left(\frac{1}{x}\right)\cdot\left(-\frac{1}{x^2}\right) = 2x\sin\!\left(\frac{1}{x}\right) - \cos\!\left(\frac{1}{x}\right).$$
-    <p>當 $x\to 0$ 時，$2x\sin(1/x)\to 0$，但 $-\cos(1/x)$ 在 $-1$ 與 $1$ 之間震盪而沒有極限！因此 $\displaystyle\lim_{x\to 0}g_3'(x)$ 不存在，也就是 <strong>$g_3'$ 在 $x=0$ 處不連續</strong>！</p>
+    <p>當 $x\to 0$ 時，$2x\sin(1/x)\to 0$，但 $-\cos(1/x)$ 在 $-1$ 與 $1$ 之間振盪而沒有極限！因此 $\displaystyle\lim_{x\to 0}g_3'(x)$ 不存在，也就是 <strong>$g_3'$ 在 $x=0$ 處不連續</strong>！</p>
     <p><strong>總結光譜</strong>：「導數連續（記作 $C^1$）」$\implies$「可微」$\implies$「連續」，而且這兩個箭頭的逆命題全都不成立！</p>
   </div></details>
 </div>
@@ -604,7 +604,13 @@ $$\frac{f(g(x))-f(g(a))}{x-a} \stackrel{?}{=} \frac{f(g(x))-f(g(a))}{g(x)-g(a)}\
     <p>顯然 $g$ 在 $[0,1]$ 連續、$(0,1)$ 可微，且檢查端點：$g(0) = f(0)-0 = 0$，$g(1) = f(1)-1 = 0$。對 $g$ 套用 Rolle 定理，必存在 $c\in(0,1)$ 使 $g'(c)=0$，即 $f'(c)-2c=0 \implies f'(c)=2c$。$\square$</p>
     <p><strong>2.</strong> 要找兩個<strong>相異</strong>的點 $c_1, c_2$，標準策略是把 $[0,1]$ 在某個中間點 $x_0\in(0,1)$ 切成兩段 $[0, x_0]$ 與 $[x_0, 1]$，分別套用 MVT！</p>
     <p>為了讓兩段平均斜率的乘積剛好等於 $1$，我們想要 $\dfrac{f(x_0)-0}{x_0-0}\cdot\dfrac{1-f(x_0)}{1-x_0} = 1$，展開看看：</p>
-    $$f(x_0)\bigl(1-f(x_0)\bigr) = x_0(1-x_0) \iff \bigl(f(x_0)-x_0\bigr) - \bigl(f(x_0)^2-x_0^2\bigr) = 0 \iff \bigl(f(x_0) - x_0\bigr)\bigl(1 - f(x_0) - x_0\bigr) = 0.$$
+    $$\begin{aligned}
+f(x_0)\bigl(1-f(x_0)\bigr) &= x_0(1-x_0) \\[4pt]
+&\iff \bigl(f(x_0)-x_0\bigr) - \bigl(f(x_0)^2-x_0^2\bigr) \\[4pt]
+&= 0 \\[4pt]
+&\iff \bigl(f(x_0) - x_0\bigr)\bigl(1 - f(x_0) - x_0\bigr) \\[4pt]
+&= 0.
+\end{aligned}$$
     <p>這給了我們絕妙靈感：<strong>找一點 $x_0\in(0,1)$ 讓 $f(x_0) + x_0 = 1$！</strong></p>
     <p>令 $k(x) = f(x) + x - 1$，在 $[0,1]$ 連續。檢查端點：$k(0) = -1 \lt 0$，$k(1) = 1 \gt 0$。由第 1 課 IVT，存在 $x_0\in(0,1)$ 使 $k(x_0)=0$，即 $f(x_0) = 1 - x_0$。</p>
     <p>現在在 $[0, x_0]$ 與 $[x_0, 1]$ 上分別對 $f$ 套用 MVT，存在 $c_1\in(0, x_0)$ 與 $c_2\in(x_0, 1)$（因為 $c_1\lt x_0\lt c_2$，保證兩點絕對相異！）使得：</p>
@@ -644,7 +650,7 @@ $$\frac{f(g(x))-f(g(a))}{x-a} \stackrel{?}{=} \frac{f(g(x))-f(g(a))}{g(x)-g(a)}\
 
 <div class="box thm">
   <span class="label">定理 7　Cauchy 中值定理（Cauchy's Mean Value Theorem）</span>
-  <p>設函數 $f, g$ 皆在閉區間 $[a,b]$ 上連續、在開區間 $(a,b)$ 上可微，且對所有 $x\in(a,b)$ 皆有 $g'(x)\ne 0$（由 Rolle 定理可知這自動保證 $g(b)\ne g(a)$）。則在開區間 $(a,b)$ 內<strong>至少存在一點 $c$</strong>，使得</p>
+  <p>設 $a\lt b$，函數 $f, g$ 皆在閉區間 $[a,b]$ 上連續、在開區間 $(a,b)$ 上可微，且對所有 $x\in(a,b)$ 皆有 $g'(x)\ne 0$（由 Rolle 定理可知這自動保證 $g(b)\ne g(a)$）。則在開區間 $(a,b)$ 內<strong>至少存在一點 $c$</strong>，使得</p>
   $$\frac{f(b)-f(a)}{g(b)-g(a)} = \frac{f'(c)}{g'(c)}.$$
   <details><summary>看完整證明（與 MVT 一樣，只需構造輔助函數套 Rolle）</summary><div>
     <p>先確認 $g(b)\ne g(a)$：若 $g(b)=g(a)$，對 $g$ 套用 Rolle 定理會得到存在 $c_0\in(a,b)$ 使 $g'(c_0)=0$，與條件矛盾！</p>
@@ -820,7 +826,7 @@ $$\frac{f(g(x))-f(g(a))}{x-a} \stackrel{?}{=} \frac{f(g(x))-f(g(a))}{g(x)-g(a)}\
   <details><summary>看詳細解答</summary><div>
     <p><strong>1.</strong> 檢驗型態：當 $x\to 0$ 時分子 $\tan 0 - 0 = 0$、分母 $0^3 = 0$，為 $\frac{0}{0}$ 型。套用 L'Hôpital 法則（記作 $\stackrel{\text{L'H}}{=}$）：</p>
     $$\lim_{x\to 0}\frac{\tan x - x}{x^3} \stackrel{\text{L'H}}{=} \lim_{x\to 0}\frac{\sec^2 x - 1}{3x^2} = \lim_{x\to 0}\frac{\tan^2 x}{3x^2}.$$
-    <p><strong>關鍵簡化！</strong>這裡別急著硬微 $\tan^2 x$——利用恆等式 $\sec^2 x - 1 = \tan^2 x$ 拆出已知極限 $\lim_{x\to 0}\frac{\tan x}{x}=1$，一步秒殺：</p>
+    <p><strong>關鍵簡化！</strong>這裡別急著硬微 $\tan^2 x$——利用恆等式 $\sec^2 x - 1 = \tan^2 x$ 拆出已知極限 $\lim_{x\to 0}\frac{\tan x}{x}=1$，一步解決：</p>
     $$\lim_{x\to 0}\frac{1}{3}\left(\frac{\tan x}{x}\right)^2 = \frac{1}{3}\cdot 1^2 = \frac{1}{3}.$$
     <p>（如果對 $\frac{\tan^2 x}{3x^2}$ 再用一次 L'Hôpital（合計兩次）：$\frac{2\sec^2 x\tan x}{6x} = \frac{\sec^2 x}{3}\cdot\frac{\tan x}{x}\to \frac{1}{3}$，同樣得到 $\frac{1}{3}$！）</p>
 
@@ -868,23 +874,23 @@ $$\frac{f(g(x))-f(g(a))}{x-a} \stackrel{?}{=} \frac{f(g(x))-f(g(a))}{g(x)-g(a)}\
     <li><strong>陷阱一：根本不是不定型，卻閉著眼睛上下微分！</strong><br>
     例如 $\displaystyle\lim_{x\to 0}\frac{x+1}{x+2} = \frac{1}{2}$，這根本不是 $\frac{0}{0}$ 型！若盲目上下微分會算出 $\frac{1}{1}=1$，完全錯誤！<strong>連續使用 L'Hôpital 時，每一次微分前都必須重新確認還是 $\frac{0}{0}$ 或 $\frac{\infty}{\infty}$！</strong></li>
     <li><strong>陷阱二：$\lim\dfrac{f'(x)}{g'(x)}$ 不存在，並不代表原極限不存在！</strong><br>
-    定理 8 是<strong>單向箭頭</strong>：「導數比值極限存在 $\implies$ 原極限存在」。當導數比值震盪不收斂時，L'Hôpital 法則只是「<strong>失效（無結論）</strong>」，原極限可能其實存在！</li>
+    定理 8 是<strong>單向箭頭</strong>：「導數比值極限存在 $\implies$ 原極限存在」。當導數比值振盪不收斂時，L'Hôpital 法則只是「<strong>失效（無結論）</strong>」，原極限可能其實存在！</li>
     <li><strong>陷阱三：無窮循環與「邏輯循環」！</strong><br>
     某些含根式的極限上下微分兩次後會繞回原式；更要注意<strong>邏輯循環</strong>：例如用 L'Hôpital 算 $\displaystyle\lim_{x\to 0}\frac{\sin x}{x} = \lim_{x\to 0}\frac{\cos x}{1} = 1$ 在邏輯上是<strong>循環論證</strong>，因為求 $(\sin x)'=\cos x$ 本身就已經先用過 $\lim_{x\to 0}\frac{\sin x}{x}=1$ 了！</li>
   </ol>
 </div>
 
 <div class="box ex">
-  <span class="label">例題 18　拆解 L'Hôpital 失效陷阱：震盪型與循環型</span>
+  <span class="label">例題 18　拆解 L'Hôpital 失效陷阱：振盪型與循環型</span>
   <p>說明為什麼不能對下列兩個極限直接套用 L'Hôpital 法則，並用正確方法求值：</p>
   <ol>
     <li>$\displaystyle\lim_{x\to +\infty}\frac{x + \cos x}{x}$；</li>
     <li>$\displaystyle\lim_{x\to +\infty}\frac{2x}{\sqrt{x^2 + 5}}$。</li>
   </ol>
   <details><summary>看詳細解答</summary><div>
-    <p><strong>1. 震盪失效型：</strong>雖然它確實是 $\frac{\infty}{\infty}$ 型，但如果強行上下微分，會得到</p>
+    <p><strong>1. 振盪失效型：</strong>雖然它確實是 $\frac{\infty}{\infty}$ 型，但如果強行上下微分，會得到</p>
     $$\frac{(x+\cos x)'}{(x)'} = \frac{1 - \sin x}{1} = 1 - \sin x.$$
-    <p>當 $x\to +\infty$ 時，$1-\sin x$ 在 $0$ 與 $2$ 之間永無止盡地震盪，極限不存在——所以 L'Hôpital 法則<strong>失效</strong>！</p>
+    <p>當 $x\to +\infty$ 時，$1-\sin x$ 在 $0$ 與 $2$ 之間永無止盡地振盪，極限不存在——所以 L'Hôpital 法則<strong>失效</strong>！</p>
     <p><strong>正確解法（直接拆開分式）：</strong></p>
     $$\lim_{x\to +\infty}\frac{x+\cos x}{x} = \lim_{x\to +\infty}\left(1 + \frac{\cos x}{x}\right) = 1 + 0 = 1.$$
     <p>（因 $\left|\frac{\cos x}{x}\right|\le\frac{1}{x}\to 0$，由夾擠定理得證！）</p>
@@ -1024,7 +1030,7 @@ $$0 = f(x_n) + f'(x_n)(x_{n+1} - x_n) \implies x_{n+1} = x_n - \frac{f(x_n)}{f'(
 </div>
 
 <h3>5.3 為什麼有效位數會倍增？局部二次收斂與三大失敗陷阱</h3>
-<p>為什麼牛頓法的誤差每一步都差不多「<strong>平方</strong>」縮小呢？這背後其實可以用中值定理與二階導數誤差估計看得清清楚楚！設 $r$ 為 $f(r)=0$ 的單根（即 $f'(r)\ne 0$），$f$ 在 $r$ 的某鄰域內二階連續可微，且 $x_n$ 足夠靠近 $r$ 使 $f'(x_n)\ne 0$；記第 $n$ 步誤差為 $e_n = x_n - r$。我們把 $f(r)=0$ 在 $x_n$ 附近做二階展開（即對 $g(t) = f(t) - f(x_n) - f'(x_n)(t-x_n)$ 配對 $h(t) = (t - x_n)^2$ 連續套兩次 Cauchy 中值定理，這正是未來泰勒定理的雛形）：存在介於 $r$ 與 $x_n$ 之間的 $\xi_n$，使得</p>
+<p>為什麼牛頓法的誤差每一步都差不多「<strong>平方</strong>」縮小呢？這背後其實可以用中值定理與二階導數誤差估計看得清清楚楚！設 $r$ 為 $f(r)=0$ 的單根（即 $f'(r)\ne 0$），$f$ 在 $r$ 的某鄰域內二階連續可微，且 $x_n$ 足夠靠近 $r$ 使 $f'(x_n)\ne 0$；記第 $n$ 步誤差為 $e_n = x_n - r$（若某一步恰好 $x_n=r$，之後各項都等於 $r$、誤差恆為 $0$，以下設 $x_n\ne r$）。我們把 $f(r)=0$ 在 $x_n$ 附近做二階展開（即對 $g(t) = f(t) - f(x_n) - f'(x_n)(t-x_n)$ 配對 $h(t) = (t - x_n)^2$ 連續套兩次 Cauchy 中值定理，這正是未來泰勒定理的雛形）：存在介於 $r$ 與 $x_n$ 之間的 $\xi_n$，使得</p>
 $$0 = f(r) = f(x_n) + f'(x_n)(r - x_n) + \frac{1}{2}f''(\xi_n)(r - x_n)^2.$$
 <p>兩邊同除以 $f'(x_n)$ 並移項整理（注意到 $x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$ 與 $r - x_n = -e_n$）：</p>
 $$e_{n+1} = x_{n+1} - r = \frac{f''(\xi_n)}{2f'(x_n)}\,e_n^2 \implies |e_{n+1}| \approx \left|\frac{f''(r)}{2f'(r)}\right|\,e_n^2.$$
@@ -1039,7 +1045,7 @@ $$e_{n+1} = x_{n+1} - r = \frac{f''(\xi_n)}{2f'(x_n)}\,e_n^2 \implies |e_{n+1}| 
   <span class="label">⚠️ 牛頓法失敗的三大經典陷阱</span>
   <ol>
     <li><strong>水平切線陷阱（$f'(x_n)=0$）</strong>：切線平行於 $x$ 軸，永遠碰不到 $x$ 軸，公式分母為 $0$ 直接當機！（即使 $f'(x_n)$ 很接近 $0$，切線也會把 $x_{n+1}$ 遠遠甩飛到天邊。）</li>
-    <li><strong>循環震盪陷阱</strong>：迭代點可能掉進週期循環（例如 $x_0 \to x_1 \to x_0 \to x_1 \dots$），一輩子在幾個點之間來回打轉，永遠到不了根。</li>
+    <li><strong>循環振盪陷阱</strong>：迭代點可能掉進週期循環（例如 $x_0 \to x_1 \to x_0 \to x_1 \dots$），一輩子在幾個點之間來回打轉，永遠到不了根。</li>
     <li><strong>初值過遠或根處導數異常</strong>：若 $f'(r)=0$（重根），公式中的分母趨近 $0$，二次收斂退化為慢得多的線性收斂；若根處切線鉛直（例如 $f(x)=x^{1/3}$ 在 $r=0$），迭代點甚至會反過來<strong>越跑越遠</strong>！</li>
   </ol>
 </div>
@@ -1069,10 +1075,10 @@ $$e_{n+1} = x_{n+1} - r = \frac{f''(\xi_n)}{2f'(x_n)}\,e_n^2 \implies |e_{n+1}| 
 <h2>六、常見錯誤與迷思</h2>
 
 <div class="box warn">
-  <span class="label">⚠️ 本課 7 大高頻致命錯誤（寫作業與考試前必檢查）</span>
+  <span class="label">⚠️ 本課 7 個常見錯誤（寫作業與考試前可逐項檢查）</span>
   <ol>
     <li><strong>以為「連續就一定可微」，或「可微就代表導數 $f'$ 連續」</strong>：<br>
-    反例光譜必記：$|x|$ 與 $x\sin(1/x)$ 連續但不可微；$x^2\sin(1/x)$ 處處可微但導函數在 $0$ 處不連續！</li>
+    反例光譜：$|x|$ 與 $x\sin(1/x)$ 連續但不可微；$x^2\sin(1/x)$ 處處可微但導函數在 $0$ 處不連續！</li>
     <li><strong>把對稱差商存在誤當成可微</strong>：<br>
     $\lim_{h\to 0}\frac{f(a+h)-f(a-h)}{2h}$ 存在不能推得 $f'(a)$ 存在（反例：$f(x)=|x|$ 在 $x=0$）。只有<strong>先確定 $f'(a)$ 存在</strong>，才能把變形差商拆開算。</li>
     <li><strong>隱函數微分忘記對含 $y$ 的項乘上 $y'$，或對常數項忘記微成 $0$</strong>：<br>
@@ -1092,12 +1098,12 @@ $$e_{n+1} = x_{n+1} - r = \frac{f''(\xi_n)}{2f'(x_n)}\,e_n^2 \implies |e_{n+1}| 
 <h2>七、題型整理（全課 7 大標準解題套路）</h2>
 <table>
   <tr><th>題型</th><th>代表例題</th><th>標準起手式與關鍵技巧</th></tr>
-  <tr><td>1. 導數嚴格定義與分段可微性</td><td>例題 1–4</td><td>先檢驗連續性（定理 1 逆否命題）$\to$ 再算左右導數 $f'_-(a), f'_+(a)$；根式用有理化、震盪型用夾擠或 Heine 定理。</td></tr>
+  <tr><td>1. 導數嚴格定義與分段可微性</td><td>例題 1–4</td><td>先檢驗連續性（定理 1 逆否命題）$\to$ 再算左右導數 $f'_-(a), f'_+(a)$；根式用有理化、振盪型用夾擠或 Heine 定理。</td></tr>
   <tr><td>2. 連鎖律與抽象合成微分</td><td>例題 5</td><td>由外而內剝洋蔥逐層微分；理論證明務必使用連續輔助函數 $\phi(u)$ 避開除以零。</td></tr>
   <tr><td>3. 隱微分與高階隱微分</td><td>例題 6–8</td><td>兩邊對 $x$ 微分，凡含 $y$ 必乘 $y'$；求某點 $y''$ 時直接對一階未除開的整式再微一次並代入數字最省力。</td></tr>
   <tr><td>4. 反函數的一階與二階導數</td><td>例題 9</td><td>先解 $f(x_0)=y_0$ 找回 $x_0$（多半用觀察法＋嚴格單調確認唯一）$\to$ 套 $(f^{-1})'(y_0)=\dfrac{1}{f'(x_0)}$ 與 $(f^{-1})''(y_0)=-\dfrac{f''(x_0)}{[f'(x_0)]^3}$。</td></tr>
   <tr><td>5. 實根個數、不等式與中值證明</td><td>例題 10–15</td><td>唯一根：IVT（至少一個）＋Rolle（至多一個）；不等式：選定目標函數套 MVT 夾擠導數；等式證明：反微目標式構造輔助函數套 Rolle，或配對 $g(x)$ 套 Cauchy MVT。</td></tr>
-  <tr><td>6. 七種不定型與 L'Hôpital 法則</td><td>例題 16–18</td><td>先化簡再微分；$0\cdot\infty$ 把 $\ln x$ 留分子；$\infty-\infty$ 通分；$1^\infty,0^0,\infty^0$ 取 $\ln$ 最後還原 $e^L$；遇到震盪或根式循環立刻改用代數化簡。</td></tr>
+  <tr><td>6. 七種不定型與 L'Hôpital 法則</td><td>例題 16–18</td><td>先化簡再微分；$0\cdot\infty$ 把 $\ln x$ 留分子；$\infty-\infty$ 通分；$1^\infty,0^0,\infty^0$ 取 $\ln$ 最後還原 $e^L$；遇到振盪或根式循環立刻改用代數化簡。</td></tr>
   <tr><td>7. 線性近似與牛頓法求根</td><td>例題 19–22</td><td>線性近似選近旁好算點 $x_0$；牛頓法先用 IVT 定位區間、避開 $f'=0$ 駐點，套 $x_{n+1}=x_n-\dfrac{f(x_n)}{f'(x_n)}$ 迭代並觀察有效位數倍增。</td></tr>
 </table>
 
@@ -1154,7 +1160,7 @@ $$e_{n+1} = x_{n+1} - r = \frac{f''(\xi_n)}{2f'(x_n)}\,e_n^2 \implies |e_{n+1}| 
 
 <h3>挑戰題</h3>
 <ol class="practice" start="9">
-  <li><strong>導函數的介值性質（Darboux 定理精簡版）</strong>：設 $f$ 在 $[a,b]$ 上處處可微（注意：不假設 $f'$ 連續！），且 $f'(a) \lt 0 \lt f'(b)$。證明必存在 $c\in(a,b)$ 使 $f'(c)=0$。（提示：考慮 $f$ 在閉區間 $[a,b]$ 上的最小值點，說明它不可能落在端點 $a$ 或 $b$！）</li>
+  <li><strong>導函數的介值性質（Darboux 定理精簡版）</strong>：設 $f$ 在 $[a,b]$ 上處處可微（端點指單側導數；注意：不假設 $f'$ 連續！），且 $f'(a) \lt 0 \lt f'(b)$。證明必存在 $c\in(a,b)$ 使 $f'(c)=0$。（提示：考慮 $f$ 在閉區間 $[a,b]$ 上的最小值點，說明它不可能落在端點 $a$ 或 $b$！）</li>
   <li><strong>兩段 MVT 構造題</strong>：設 $f$ 在 $[0,1]$ 連續、$(0,1)$ 可微，且 $f(0)=0,\ f(1)=1$。證明必存在相異兩點 $c_1, c_2\in(0,1)$ 使得
   $$\frac{1}{f'(c_1)} + \frac{1}{f'(c_2)} = 2.$$
   （提示：仿照例題 12，用 IVT 找一個點 $x_0\in(0,1)$ 使 $f(x_0)=\dfrac{1}{2}$！）</li>

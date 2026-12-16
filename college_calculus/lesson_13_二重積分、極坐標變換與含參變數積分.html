@@ -283,37 +283,37 @@
 <h2>二、一般有界區域、Fubini 定理與積分次序交換</h2>
 
 <h3>2.1 Fubini 定理：化二重積分為累次積分（完整嚴格證明）</h3>
-<p>除了極少數可分離變數或簡單幾何形狀外，我們不可能靠定義的二重黎曼和去計算每個積分。微積分史上最關鍵的橋樑之一，便是 <strong>Fubini 定理</strong>：它告訴我們可以把二維體積先沿著某個坐標方向切成無窮多片薄片（固定 $x$，先對 $y$ 積分算出截面積 $A(x)$），再把所有截面積沿著 $x$ 軸加總起來，而且「先 $y$ 後 $x$」與「先 $x$ 後 $y$」會得到完全相同的結果！</p>
+<p>除了極少數可分離變數或簡單幾何形狀外，我們不可能靠定義的二重黎曼和去計算每個積分。這中間關鍵的橋樑，就是 <strong>Fubini 定理</strong>：它告訴我們可以把二維體積先沿著某個坐標方向切成無窮多片薄片（固定 $x$，先對 $y$ 積分算出截面積 $A(x)$），再把所有截面積沿著 $x$ 軸加總起來，而且「先 $y$ 後 $x$」與「先 $x$ 後 $y$」會得到完全相同的結果！</p>
 
 <div class="box thm">
   <span class="label">📐 定理 2（Fubini 定理，矩形區域版本）</span>
   <p><strong>版本 A（連續函數版，本課完整證明）</strong>：若 $f(x,y)$ 在閉矩形 $R=[a,b]\times[c,d]$ 上連續，則 $f$ 在 $R$ 上黎曼可積，且兩條累次積分皆存在並等於二重積分：</p>
-  $$\iint_R f(x,y)\,dA = \int_a^b \left(\int_c^d f(x,y)\,dy\right)dx = \int_c^d \left(\int_a^b f(x,y)\,dx\right)dy.$$
-  <p><strong>版本 B（一般黎曼可積版，完整證明見下方延伸區塊）</strong>：若 $f$ 在閉矩形 $R=[a,b]\times[c,d]$ 上黎曼可積，且對每一個固定的 $x\in[a,b]$，單變數積分 $A(x)=\int_c^d f(x,y)\,dy$ 皆存在，則 $A(x)$ 在 $[a,b]$ 上黎曼可積，且 $\iint_R f(x,y)\,dA = \int_a^b \left(\int_c^d f(x,y)\,dy\right)dx$；若對每個固定 $y\in[c,d]$，單變數積分 $B(y)=\int_a^b f(x,y)\,dx$ 皆存在，則 $B(y)$ 在 $[c,d]$ 上黎曼可積，且 $\iint_R f(x,y)\,dA = \int_c^d \left(\int_a^b f(x,y)\,dx\right)dy$。</p>
+  $$\iint_R f(x,y)\,dA = \int_a^b \left(\int_c^d f(x,y)\,dy\right)\,dx = \int_c^d \left(\int_a^b f(x,y)\,dx\right)\,dy.$$
+  <p><strong>版本 B（一般黎曼可積版，完整證明見下方延伸區塊）</strong>：若 $f$ 在閉矩形 $R=[a,b]\times[c,d]$ 上黎曼可積，且對每一個固定的 $x\in[a,b]$，單變數積分 $A(x)=\int_c^d f(x,y)\,dy$ 皆存在，則 $A(x)$ 在 $[a,b]$ 上黎曼可積，且 $\iint_R f(x,y)\,dA = \int_a^b \left(\int_c^d f(x,y)\,dy\right)\,dx$；若對每個固定 $y\in[c,d]$，單變數積分 $B(y)=\int_a^b f(x,y)\,dx$ 皆存在，則 $B(y)$ 在 $[c,d]$ 上黎曼可積，且 $\iint_R f(x,y)\,dA = \int_c^d \left(\int_a^b f(x,y)\,dx\right)\,dy$。</p>
   <details><summary>看版本 A 完整證明</summary><div>
     <p><strong>證明（不跳步）</strong>：我們證明 $A(x)=\int_c^d f(x,y)\,dy$ 在 $[a,b]$ 上連續，且 $\iint_R f(x,y)\,dA = \int_a^b A(x)\,dx$；另一方向（先對 $x$ 再對 $y$）將變數角色對調即可得同樣結果。</p>
     <p><strong>第一步：驗證 $f$ 的均勻連續性與截面積函數 $A(x)$ 的連續性。</strong></p>
     <p>因為 $R=[a,b]\times[c,d]$ 為 $\mathbb{R}^2$ 中的閉有界集（緊緻集，見<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課</a>定理 1），且 $f$ 在 $R$ 上連續，故由第一節的引理（二維 Cantor 定理），$f$ 在 $R$ 上<strong>均勻連續</strong>：對任意 $\varepsilon \gt 0$，存在 $\delta \gt 0$，只要 $(x_1,y_1),(x_2,y_2)\in R$ 滿足 $\sqrt{(x_1-x_2)^2+(y_1-y_2)^2} \lt \delta$，就有 $|f(x_1,y_1)-f(x_2,y_2)| \lt \varepsilon$。</p>
     <p>對每個固定的 $x\in[a,b]$，切片函數 $y\mapsto f(x,y)$ 在 $[c,d]$ 上連續，故 $A(x)=\int_c^d f(x,y)\,dy$ 存在。任給 $\varepsilon_1 \gt 0$，取上述均勻連續性對應於 $\varepsilon = \frac{\varepsilon_1}{d-c+1}$ 的 $\delta \gt 0$。當 $x_1,x_2\in[a,b]$ 滿足 $|x_1-x_2| \lt \delta$ 時，對所有 $y\in[c,d]$ 皆有 $\sqrt{(x_1-x_2)^2+(y-y)^2}=|x_1-x_2|\lt\delta$，故 $|f(x_1,y)-f(x_2,y)| \lt \frac{\varepsilon_1}{d-c+1}$。利用一維定積分的三角不等式（第 4 課）：</p>
     $$|A(x_1)-A(x_2)| = \left|\int_c^d \bigl(f(x_1,y)-f(x_2,y)\bigr)\,dy\right| \le \int_c^d |f(x_1,y)-f(x_2,y)|\,dy \le \frac{\varepsilon_1}{d-c+1}\,(d-c) \lt \varepsilon_1.$$
-    <p>這證明了 $A(x)$ 在閉區間 $[a,b]$ 上連續，因此定積分 $I = \int_a^b A(x)\,dx = \int_a^b\left(\int_c^d f(x,y)\,dy\right)dx$ 確實存在。</p>
+    <p>這證明了 $A(x)$ 在閉區間 $[a,b]$ 上連續，因此定積分 $I = \int_a^b A(x)\,dx = \int_a^b\left(\int_c^d f(x,y)\,dy\right)\,dx$ 確實存在。</p>
 
     <p><strong>第二步：將 $I = \int_a^b A(x)\,dx$ 拆寫成與二重黎曼和同網格的和式。</strong></p>
     <p>給定任意 $\varepsilon \gt 0$，令 $\varepsilon_0 = \dfrac{\varepsilon}{2(b-a)(d-c)+1} \gt 0$（為避免除以零，這裡設 $b\gt a, d\gt c$；若矩形退化為線段則兩側積分顯然皆為 $0$）。由 $f$ 在 $R$ 上的均勻連續性，存在 $\delta \gt 0$ 使得只要兩點距離小於 $\delta$，函數值差就小於 $\varepsilon_0$。</p>
     <p>現在任取分割 $P = P_x \times P_y$（其中 $P_x: a=x_0\lt\cdots\lt x_m=b$，$P_y: c=y_0\lt\cdots\lt y_n=d$）滿足 $\|P\| \lt \delta$，並在每個子矩形 $R_{ij}=[x_{i-1},x_i]\times[y_{j-1},y_j]$ 中任選取樣點 $(x_{ij}^*,y_{ij}^*)$。由一維定積分的區間可加性，將 $I$ 依 $P_x$ 與 $P_y$ 拆開：</p>
-    $$I = \sum_{i=1}^m \int_{x_{i-1}}^{x_i} A(x)\,dx = \sum_{i=1}^m \int_{x_{i-1}}^{x_i} \left(\sum_{j=1}^n \int_{y_{j-1}}^{y_j} f(x,y)\,dy\right)dx = \sum_{i=1}^m \sum_{j=1}^n \int_{x_{i-1}}^{x_i} \left(\int_{y_{j-1}}^{y_j} f(x,y)\,dy\right)dx.$$
+    $$I = \sum_{i=1}^m \int_{x_{i-1}}^{x_i} A(x)\,dx = \sum_{i=1}^m \int_{x_{i-1}}^{x_i} \left(\sum_{j=1}^n \int_{y_{j-1}}^{y_j} f(x,y)\,dy\right)\,dx = \sum_{i=1}^m \sum_{j=1}^n \int_{x_{i-1}}^{x_i} \left(\int_{y_{j-1}}^{y_j} f(x,y)\,dy\right)\,dx.$$
     <p>另一方面，常數 $f(x_{ij}^*,y_{ij}^*)$ 乘上子矩形面積 $\Delta A_{ij} = \Delta x_i\Delta y_j$ 可以精確改寫為同樣的二重累次積分：</p>
-    $$f(x_{ij}^*,y_{ij}^*)\,\Delta A_{ij} = \int_{x_{i-1}}^{x_i} \left(\int_{y_{j-1}}^{y_j} f(x_{ij}^*,y_{ij}^*)\,dy\right)dx.$$
+    $$f(x_{ij}^*,y_{ij}^*)\,\Delta A_{ij} = \int_{x_{i-1}}^{x_i} \left(\int_{y_{j-1}}^{y_j} f(x_{ij}^*,y_{ij}^*)\,dy\right)\,dx.$$
 
     <p><strong>第三步：逐塊估計二重黎曼和與 $I$ 的總誤差。</strong></p>
     <p>將上述兩式相減並套用三角不等式：</p>
-    $$\left|\sum_{i=1}^m\sum_{j=1}^n f(x_{ij}^*,y_{ij}^*)\,\Delta A_{ij} - I\right| \le \sum_{i=1}^m\sum_{j=1}^n \int_{x_{i-1}}^{x_i}\left(\int_{y_{j-1}}^{y_j} \bigl|f(x_{ij}^*,y_{ij}^*)-f(x,y)\bigr|\,dy\right)dx.$$
+    $$\left|\sum_{i=1}^m\sum_{j=1}^n f(x_{ij}^*,y_{ij}^*)\,\Delta A_{ij} - I\right| \le \sum_{i=1}^m\sum_{j=1}^n \int_{x_{i-1}}^{x_i}\left(\int_{y_{j-1}}^{y_j} \bigl|f(x_{ij}^*,y_{ij}^*)-f(x,y)\bigr|\,dy\right)\,dx.$$
     <p>在每個子矩形 $R_{ij}$ 內，任意點 $(x,y)\in R_{ij}$ 與取樣點 $(x_{ij}^*,y_{ij}^*)\in R_{ij}$ 的歐氏距離不超過該子矩形的對角線長，亦即</p>
     $$\sqrt{(x_{ij}^*-x)^2 + (y_{ij}^*-y)^2} \le \sqrt{(\Delta x_i)^2 + (\Delta y_j)^2} \le \|P\| \lt \delta.$$
     <p>因此由均勻連續性，在整個 $R_{ij}$ 上恆有 $|f(x_{ij}^*,y_{ij}^*)-f(x,y)| \lt \varepsilon_0$。代回誤差估計得</p>
     $$\left|\sum_{i=1}^m\sum_{j=1}^n f(x_{ij}^*,y_{ij}^*)\,\Delta A_{ij} - I\right| \le \sum_{i=1}^m\sum_{j=1}^n \varepsilon_0\,\Delta x_i\Delta y_j = \varepsilon_0\,(b-a)(d-c) \lt \varepsilon.$$
-    <p>這同時證明了兩件大事：(i) $f$ 在 $R$ 上黎曼可積，且 (ii) 其二重積分恰等於 $I = \int_a^b\left(\int_c^d f(x,y)\,dy\right)dx$。</p>
-    <p>同理，定義 $B(y)=\int_a^b f(x,y)\,dx$，重複完全對稱的三個步驟即證 $\iint_R f(x,y)\,dA = \int_c^d\left(\int_a^b f(x,y)\,dx\right)dy$。兩條累次積分同時等於同一個二重積分，故彼此相等。$\blacksquare$</p>
+    <p>這同時證明了兩件大事：(i) $f$ 在 $R$ 上黎曼可積，且 (ii) 其二重積分恰等於 $I = \int_a^b\left(\int_c^d f(x,y)\,dy\right)\,dx$。</p>
+    <p>同理，定義 $B(y)=\int_a^b f(x,y)\,dx$，重複完全對稱的三個步驟即證 $\iint_R f(x,y)\,dA = \int_c^d\left(\int_a^b f(x,y)\,dx\right)\,dy$。兩條累次積分同時等於同一個二重積分，故彼此相等。$\blacksquare$</p>
   </div></details>
 </div>
 
@@ -336,14 +336,14 @@
     $$0 \le U(A,P_x) - L(A,P_x) \le U(f,P) - L(f,P) \lt \varepsilon.$$
     <p>由<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課</a>定理 1（一維達布可積準則），證得 $A(x)$ 在 $[a,b]$ 上黎曼可積。又因 $\iint_R f\,dA$ 滿足 $L(f,P)\le \iint_R f\,dA \le U(f,P)$，而 $\int_a^b A(x)\,dx$ 滿足 $L(f,P)\le L(A,P_x)\le \int_a^b A(x)\,dx \le U(A,P_x)\le U(f,P)$，兩數皆落於長度小於 $\varepsilon$ 的閉區間 $[L(f,P),\ U(f,P)]$ 內，故</p>
     $$\left|\iint_R f(x,y)\,dA - \int_a^b A(x)\,dx\right| \le U(f,P) - L(f,P) \lt \varepsilon.$$
-    <p>因 $\varepsilon\gt 0$ 為任意正數，兩者之差必為 $0$，即證得 $\displaystyle\iint_R f(x,y)\,dA = \int_a^b\left(\int_c^d f(x,y)\,dy\right)dx$。</p>
+    <p>因 $\varepsilon\gt 0$ 為任意正數，兩者之差必為 $0$，即證得 $\displaystyle\iint_R f(x,y)\,dA = \int_a^b\left(\int_c^d f(x,y)\,dy\right)\,dx$。</p>
 
     <p><strong>第二部分：互換 $x,y$ 角色證明 $B(y)=\int_a^b f(x,y)\,dx$ 之情形。</strong></p>
     <p>假設對每個固定 $y\in[c,d]$，$B(y)=\int_a^b f(x,y)\,dx$ 皆存在。對上述任意分割 $P=P_x\times P_y$，固定 $j\in\{1,\dots,n\}$ 與 $y\in[y_{j-1},y_j]$，對每個 $i\in\{1,\dots,m\}$ 與 $x\in[x_{i-1},x_i]$ 有 $m_{ij}\le f(x,y)\le M_{ij}$。由第 4 課定理 3(2)、(3) 對 $x$ 在 $[x_{i-1},x_i]$ 上積分並對 $i=1,\dots,m$ 加總得</p>
     $$\sum_{i=1}^m m_{ij}\Delta x_i \le B(y) \le \sum_{i=1}^m M_{ij}\Delta x_i \qquad (\forall y\in[y_{j-1},y_j]).$$
     <p>記 $m_j(B)=\inf_{y\in[y_{j-1},y_j]} B(y)$ 與 $M_j(B)=\sup_{y\in[y_{j-1},y_j]} B(y)$，乘上 $\Delta y_j\gt 0$ 並對 $j=1,\dots,n$ 加總，得對稱的夾擠鏈：</p>
     $$L(f,P) \le L(B,P_y) \le U(B,P_y) \le U(f,P).$$
-    <p>任給 $\varepsilon\gt 0$，取分割 $P=P_x\times P_y$ 使 $U(f,P)-L(f,P)\lt\varepsilon$，立即得 $U(B,P_y)-L(B,P_y)\lt\varepsilon$，由第 4 課定理 1 證得 $B(y)$ 在 $[c,d]$ 上黎曼可積；同時 $\iint_R f\,dA$ 與 $\int_c^d B(y)\,dy$ 皆落於 $[L(f,P),\ U(f,P)]$ 內，兩者之差小於 $\varepsilon$，因 $\varepsilon\gt 0$ 任意，故 $\displaystyle\iint_R f(x,y)\,dA = \int_c^d\left(\int_a^b f(x,y)\,dx\right)dy$。$\blacksquare$</p>
+    <p>任給 $\varepsilon\gt 0$，取分割 $P=P_x\times P_y$ 使 $U(f,P)-L(f,P)\lt\varepsilon$，立即得 $U(B,P_y)-L(B,P_y)\lt\varepsilon$，由第 4 課定理 1 證得 $B(y)$ 在 $[c,d]$ 上黎曼可積；同時 $\iint_R f\,dA$ 與 $\int_c^d B(y)\,dy$ 皆落於 $[L(f,P),\ U(f,P)]$ 內，兩者之差小於 $\varepsilon$，因 $\varepsilon\gt 0$ 任意，故 $\displaystyle\iint_R f(x,y)\,dA = \int_c^d\left(\int_a^b f(x,y)\,dx\right)\,dy$。$\blacksquare$</p>
   </div></details>
 </div>
 
@@ -355,7 +355,7 @@
   <details><summary>看完整解答</summary><div>
     <p>被積函數 $f(x,y)=xe^{xy}$ 在閉矩形 $R=[0,1]\times[0,2]$ 上處處連續，由定理 2（Fubini 定理）可任選積分次序。</p>
     <p><strong>策略一（推薦：先對 $y$ 積，再對 $x$ 積）</strong>：將 $x$ 視為常數時，$\dfrac{\partial}{\partial y}(e^{xy}) = xe^{xy}$，被積函數本身就已經配好了對 $y$ 積分的導數因子！完全不需要分部積分：</p>
-    $$\iint_R xe^{xy}\,dA = \int_0^1 \left(\int_0^2 x e^{xy}\,dy\right)dx = \int_0^1 \Bigl[e^{xy}\Bigr]_{y=0}^{y=2}\,dx = \int_0^1 \bigl(e^{2x} - 1\bigr)\,dx.$$
+    $$\iint_R xe^{xy}\,dA = \int_0^1 \left(\int_0^2 x e^{xy}\,dy\right)\,dx = \int_0^1 \Bigl[e^{xy}\Bigr]_{y=0}^{y=2}\,dx = \int_0^1 \bigl(e^{2x} - 1\bigr)\,dx.$$
     <p>接著直接對 $x$ 積分：</p>
     $$\int_0^1 (e^{2x}-1)\,dx = \left[\frac{1}{2}e^{2x} - x\right]_0^1 = \left(\frac{1}{2}e^2 - 1\right) - \left(\frac{1}{2} - 0\right) = \frac{e^2 - 3}{2}.$$
     <p><strong>策略二（對照：先對 $x$ 積，再對 $y$ 積）</strong>：若先對 $x$ 積，內層 $\int_0^1 xe^{xy}\,dx$ 必須使用分部積分（對 $y\ne 0$ 得 $\frac{ye^y - e^y + 1}{y^2}$），而且外層還必須把 $\frac{ye^y - e^y + 1}{y^2}$ 湊成 $\frac{d}{dy}\left(\frac{e^y-1}{y}\right)$ 才能求反導函數，計算難度高出一個量級。這正說明了「做矩形二重積分前先花三秒鐘看哪個變數內層更好積」的實戰價值。</p>
@@ -363,7 +363,7 @@
 </div>
 
 <h3>2.2 一般有界區域：Type I 與 Type II 區域</h3>
-<p>現實問題中的平面區域 $D$（例如三角形、拋物線圍成的區域、圓盤等）往往不是矩形。怎麼把二重積分推廣到任意有界區域 $D\subset\mathbb{R}^2$？標準作法非常巧妙：找一個足夠大的閉矩形 $R$ 把 $D$ 完全包住（$D\subseteq R$），定義<strong>零延拓函數</strong></p>
+<p>現實問題中的平面區域 $D$（例如三角形、拋物線圍成的區域、圓盤等）往往不是矩形。怎麼把二重積分推廣到任意有界區域 $D\subset\mathbb{R}^2$？標準做法非常巧妙：找一個足夠大的閉矩形 $R$ 把 $D$ 完全包住（$D\subseteq R$），定義<strong>零延拓函數</strong></p>
 $$\tilde{f}(x,y) = \begin{cases} f(x,y), & (x,y)\in D, \\ 0, & (x,y)\in R\setminus D. \end{cases}$$
 <p>若 $\tilde{f}$ 在 $R$ 上黎曼可積，就定義 $\iint_D f(x,y)\,dA = \iint_R \tilde{f}(x,y)\,dA$（此值與外包矩形 $R$ 的選取無關）。雖然 $\tilde{f}$ 在 $D$ 的邊界 $\partial D$ 上可能出現跳躍不連續，但只要 $\partial D$ 是由有限條連續曲線構成（面積為零），連續函數 $f$ 的延拓 $\tilde{f}$ 依然黎曼可積。實戰上，我們將最常見的區域歸納為兩大基本型：</p>
 
@@ -384,9 +384,9 @@ $$\tilde{f}(x,y) = \begin{cases} f(x,y), & (x,y)\in D, \\ 0, & (x,y)\in R\setmin
   <p>設 $f$ 在區域 $D$ 上連續：</p>
   <ol>
     <li>若 $D$ 為 Type I 區域 $\{(x,y)\mid a\le x\le b,\ g_1(x)\le y\le g_2(x)\}$，則
-    $$\iint_D f(x,y)\,dA = \int_a^b \left(\int_{g_1(x)}^{g_2(x)} f(x,y)\,dy\right)dx.$$</li>
+    $$\iint_D f(x,y)\,dA = \int_a^b \left(\int_{g_1(x)}^{g_2(x)} f(x,y)\,dy\right)\,dx.$$</li>
     <li>若 $D$ 為 Type II 區域 $\{(x,y)\mid c\le y\le d,\ h_1(y)\le x\le h_2(y)\}$，則
-    $$\iint_D f(x,y)\,dA = \int_c^d \left(\int_{h_1(y)}^{h_2(y)} f(x,y)\,dx\right)dy.$$</li>
+    $$\iint_D f(x,y)\,dA = \int_c^d \left(\int_{h_1(y)}^{h_2(y)} f(x,y)\,dx\right)\,dy.$$</li>
   </ol>
   <p><strong>說明</strong>：取外包矩形 $R=[a,b]\times[c,d]\supseteq D$ 並構造零延拓函數 $\tilde{f}$；下方延伸證明將先嚴格證明 $\tilde{f}$ 在 $R$ 上黎曼可積，再套用定理 2（版本 B）推出式 (1) 與式 (2)。</p>
 </div>
@@ -422,7 +422,7 @@ $$\tilde{f}(x,y) = \begin{cases} f(x,y), & (x,y)\in D, \\ 0, & (x,y)\in R\setmin
     <p><strong>第二步：驗證內層單變數積分存在並套用定理 2（版本 B）推出式 (1)。</strong></p>
     <p>固定任意 $x\in[a,b]$，單變數函數 $y\mapsto\tilde{f}(x,y)$ 在 $[c,d]$ 上有界，在 $[c,g_1(x))$ 與 $(g_2(x),d]$ 上恆為 $0$，在 $[g_1(x),g_2(x)]$ 上與連續函數 $f(x,y)$ 一致，故僅在至多兩點 $y=g_1(x), g_2(x)$ 處可能出現有界跳躍不連續。由<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課</a>定理 2（連續必可積）與定理 3(2)（區間可加性；在有限個端點改變函數值可由寬度任意小之子區間壓縮振幅貢獻至 $0$，不影響可積性與積分值），單變數積分 $A(x)=\int_c^d \tilde{f}(x,y)\,dy$ 存在且等於</p>
     $$A(x) = \int_c^{g_1(x)} 0\,dy + \int_{g_1(x)}^{g_2(x)} f(x,y)\,dy + \int_{g_2(x)}^d 0\,dy = \int_{g_1(x)}^{g_2(x)} f(x,y)\,dy.$$
-    <p>套用定理 2（版本 B），即證得式 (1)：$\displaystyle\iint_D f(x,y)\,dA = \iint_R \tilde{f}(x,y)\,dA = \int_a^b\left(\int_{g_1(x)}^{g_2(x)} f(x,y)\,dy\right)dx$。</p>
+    <p>套用定理 2（版本 B），即證得式 (1)：$\displaystyle\iint_D f(x,y)\,dA = \iint_R \tilde{f}(x,y)\,dA = \int_a^b\left(\int_{g_1(x)}^{g_2(x)} f(x,y)\,dy\right)\,dx$。</p>
 
     <p><strong>第三步：交換坐標軸角色證明 Type II 區域的式 (2)。</strong></p>
     <p>對 Type II 區域 $D=\{(x,y)\mid c\le y\le d,\ h_1(y)\le x\le h_2(y)\}$（設 $d\gt c$、$M=\max_D|f|\gt 0$），取外包矩形 $R=[a,b]\times[c,d]$ 使 $a\le h_1(y)\le h_2(y)\le b$，令 $\varepsilon_1=\frac{\varepsilon}{2(b-a)(d-c)+1}$ 與 $\eta=\frac{\varepsilon}{24M(d-c)+1}$，選取分割 $P=P_x\times P_y$ 使 $\|P\|\lt\delta_f$、$\|P_y\|\lt\delta_h$（$h_1,h_2$ 在每個 $[y_{j-1},y_j]$ 上振幅小於 $\eta$）且 $\|P_x\|\lt\eta$。在每條橫條 $[a,b]\times[y_{j-1},y_j]$ 中，與邊界 $x=h_1(y)$ 或 $x=h_2(y)$ 相交之子矩形總寬度不超過 $6\eta$，全體邊界子矩形總面積小於 $6\eta(d-c)$，從而 $U(\tilde{f},P)-L(\tilde{f},P)\le \varepsilon_1(b-a)(d-c)+12M\eta(d-c)\lt\varepsilon$，證得 $\tilde{f}$ 在 $R$ 上黎曼可積。再對每個固定 $y\in[c,d]$ 計算單變數積分 $B(y)=\int_a^b \tilde{f}(x,y)\,dx = \int_{h_1(y)}^{h_2(y)} f(x,y)\,dx$，套用定理 2（版本 B）的 $B(y)$ 方向即得式 (2)。$\blacksquare$</p>
@@ -494,7 +494,7 @@ $$\tilde{f}(x,y) = \begin{cases} f(x,y), & (x,y)\in D, \\ 0, & (x,y)\in R\setmin
     $$D = \bigl\{(x,y)\mid 0\le x\le 2,\ x^2 \le y \le 2x\bigr\}.$$
     <p><strong>第二步：依定理 3 化為累次積分計算。</strong></p>
     $$\begin{aligned}
-    \iint_D (x + 2y)\,dA &= \int_0^2 \left(\int_{x^2}^{2x} (x + 2y)\,dy\right)dx \\
+    \iint_D (x + 2y)\,dA &= \int_0^2 \left(\int_{x^2}^{2x} (x + 2y)\,dy\right)\,dx \\
     &= \int_0^2 \Bigl[xy + y^2\Bigr]_{y=x^2}^{y=2x}\,dx \\
     &= \int_0^2 \Bigl[\bigl(2x^2 + 4x^2\bigr) - \bigl(x^3 + x^4\bigr)\Bigr]\,dx \\
     &= \int_0^2 \bigl(6x^2 - x^3 - x^4\bigr)\,dx \\
@@ -514,10 +514,10 @@ $$\tilde{f}(x,y) = \begin{cases} f(x,y), & (x,y)\in D, \\ 0, & (x,y)\in R\setmin
     <p>若用 Type I（垂直掃描），在 $x\in[-3,-1]$ 上下界都是拋物線 $y=\pm\sqrt{2x+6}$，但在 $x\in[-1,5]$ 下界變成直線 $y=x-1$，必須拆成兩個積分！反之，若用 <strong>Type II（水平掃描）</strong>，在整個 $-2\le y\le 4$ 上，左界始終是拋物線 $x=\frac{1}{2}y^2-3$、右界始終是直線 $x=y+1$，只需一條積分即可完成！</p>
     <p><strong>第二步：以 Type II 計算。</strong></p>
     $$\begin{aligned}
-    \iint_D xy\,dA &= \int_{-2}^4 \left(\int_{\frac{1}{2}y^2 - 3}^{y+1} xy\,dx\right)dy = \int_{-2}^4 y \left[\frac{x^2}{2}\right]_{x=\frac{1}{2}y^2-3}^{x=y+1}\,dy \\
-    &= \frac{1}{2}\int_{-2}^4 y\left[(y+1)^2 - \left(\frac{y^2}{2}-3\right)^2\right]dy \\
-    &= \frac{1}{2}\int_{-2}^4 y\left(y^2 + 2y + 1 - \frac{y^4}{4} + 3y^2 - 9\right)dy \\
-    &= \frac{1}{2}\int_{-2}^4 \left(-\frac{y^5}{4} + 4y^3 + 2y^2 - 8y\right)dy \\
+    \iint_D xy\,dA &= \int_{-2}^4 \left(\int_{\frac{1}{2}y^2 - 3}^{y+1} xy\,dx\right)\,dy = \int_{-2}^4 y \left[\frac{x^2}{2}\right]_{x=\frac{1}{2}y^2-3}^{x=y+1}\,dy \\
+    &= \frac{1}{2}\int_{-2}^4 y\left[(y+1)^2 - \left(\frac{y^2}{2}-3\right)^2\right]\,dy \\
+    &= \frac{1}{2}\int_{-2}^4 y\left(y^2 + 2y + 1 - \frac{y^4}{4} + 3y^2 - 9\right)\,dy \\
+    &= \frac{1}{2}\int_{-2}^4 \left(-\frac{y^5}{4} + 4y^3 + 2y^2 - 8y\right)\,dy \\
     &= \frac{1}{2}\left[-\frac{y^6}{24} + y^4 + \frac{2y^3}{3} - 4y^2\right]_{-2}^4.
     \end{aligned}$$
     <p>代入上下限：在 $y=4$ 處得 $-\frac{4096}{24} + 256 + \frac{128}{3} - 64 = -\frac{512}{3} + 192 + \frac{128}{3} = 192 - 128 = 64$；在 $y=-2$ 處得 $-\frac{64}{24} + 16 - \frac{16}{3} - 16 = -\frac{8}{3} - \frac{16}{3} = -8$。故</p>
@@ -544,7 +544,7 @@ $$\tilde{f}(x,y) = \begin{cases} f(x,y), & (x,y)\in D, \\ 0, & (x,y)\in R\setmin
     <p>這是一個頂點位於 $(0,0)$、$(0,1)$、$(1,1)$ 的直角三角形（位於直線 $y=x$ 上方、$y=1$ 下方、$x=0$ 右側）。改用 <strong>Type II（水平掃描）</strong>重寫同一個三角形：外層 $y$ 的範圍是 $0\le y\le 1$；對固定的 $y$，水平線從左邊界 $x=0$ 掃到右邊界 $x=y$，故</p>
     $$D = \bigl\{(x,y)\mid 0 \le y \le 1,\ 0 \le x \le y\bigr\}.$$
     <p>因 $e^{y^2}$ 在閉三角形 $D$ 上連續，交換積分次序並計算：</p>
-    $$\int_0^1 \int_x^1 e^{y^2}\,dy\,dx = \int_0^1 \left(\int_0^y e^{y^2}\,dx\right)dy = \int_0^1 y e^{y^2}\,dy.$$
+    $$\int_0^1 \int_x^1 e^{y^2}\,dy\,dx = \int_0^1 \left(\int_0^y e^{y^2}\,dx\right)\,dy = \int_0^1 y e^{y^2}\,dy.$$
     <p>令 $u = y^2$（$du = 2y\,dy$），即得</p>
     $$\int_0^1 y e^{y^2}\,dy = \left[\frac{1}{2}e^{y^2}\right]_0^1 = \frac{e - 1}{2}.$$
   </div></details>
@@ -560,7 +560,7 @@ $$\tilde{f}(x,y) = \begin{cases} f(x,y), & (x,y)\in D, \\ 0, & (x,y)\in R\setmin
     $$D = \bigl\{(x,y)\mid 0\le y\le 1,\ \sqrt{y}\le x\le 1\bigr\}.$$
     <p>注意左邊界 $x = \sqrt{y}$（$x,y\ge 0$）等價於拋物線 $y = x^2$。在第一象限中，區域 $D$ 位於 $x=1$ 左側、$y=0$ 上方與 $y=x^2$ 下方。改用 <strong>Type I（垂直掃描）</strong>描述：外層 $0\le x\le 1$，內層 $0\le y\le x^2$。</p>
     <p>交換積分次序後，內層多出的因子 $x^2$ 正好配成 $x^3+1$ 的導數：</p>
-    $$\int_0^1 \int_{\sqrt{y}}^1 \sqrt{x^3+1}\,dx\,dy = \int_0^1 \left(\int_0^{x^2} \sqrt{x^3+1}\,dy\right)dx = \int_0^1 x^2\sqrt{x^3+1}\,dx.$$
+    $$\int_0^1 \int_{\sqrt{y}}^1 \sqrt{x^3+1}\,dx\,dy = \int_0^1 \left(\int_0^{x^2} \sqrt{x^3+1}\,dy\right)\,dx = \int_0^1 x^2\sqrt{x^3+1}\,dx.$$
     <p>令 $u = x^3 + 1$（$du = 3x^2\,dx$），換界 $x=0\to u=1$、$x=1\to u=2$：</p>
     $$\frac{1}{3}\int_1^2 u^{1/2}\,du = \frac{1}{3}\left[\frac{2}{3}u^{3/2}\right]_1^2 = \frac{2}{9}\bigl(2\sqrt{2} - 1\bigr).$$
   </div></details>
@@ -579,7 +579,7 @@ $$\tilde{f}(x,y) = \begin{cases} f(x,y), & (x,y)\in D, \\ 0, & (x,y)\in R\setmin
     </ul>
     <p>將兩塊沿公共垂直邊 $x=1$ 拼接起來，聯集 $D = D_1 \cup D_2$ 正是頂點為 $(0,0)$、$(2,0)$、$(1,1)$ 的等腰三角形！其左斜邊為 $x = y$，右斜邊為 $x = 2 - y$，高度範圍為 $0\le y\le 1$。</p>
     <p>由定理 1(5)（區域可加性）與 Type II 描述，合併為單一累次積分：</p>
-    $$I = \iint_D y\,dA = \int_0^1 \left(\int_y^{2-y} y\,dx\right)dy = \int_0^1 y\bigl((2-y)-y\bigr)\,dy = \int_0^1 \bigl(2y - 2y^2\bigr)\,dy.$$
+    $$I = \iint_D y\,dA = \int_0^1 \left(\int_y^{2-y} y\,dx\right)\,dy = \int_0^1 y\bigl((2-y)-y\bigr)\,dy = \int_0^1 \bigl(2y - 2y^2\bigr)\,dy.$$
     <p>直接積分得</p>
     $$I = \left[y^2 - \frac{2}{3}y^3\right]_0^1 = 1 - \frac{2}{3} = \frac{1}{3}.$$
   </div></details>
@@ -644,7 +644,7 @@ $$x = r\cos\theta, \qquad y = r\sin\theta, \qquad x^2 + y^2 = r^2 \quad (r\ge 0)
   <p>設函數 $f(x,y)$ 在極坐標區域</p>
   $$D = \bigl\{(r\cos\theta,\ r\sin\theta) \mid \alpha \le \theta \le \beta,\ h_1(\theta) \le r \le h_2(\theta)\bigr\}$$
   <p>上連續，其中 $0 \lt \beta - \alpha \le 2\pi$，$h_1, h_2$ 在 $[\alpha,\beta]$ 上連續且 $0 \le h_1(\theta) \le h_2(\theta)$。則</p>
-  $$\iint_D f(x,y)\,dA = \int_\alpha^\beta \left(\int_{h_1(\theta)}^{h_2(\theta)} f(r\cos\theta,\ r\sin\theta)\,r\,dr\right)d\theta.$$
+  $$\iint_D f(x,y)\,dA = \int_\alpha^\beta \left(\int_{h_1(\theta)}^{h_2(\theta)} f(r\cos\theta,\ r\sin\theta)\,r\,dr\right)\,d\theta.$$
   <p><em>（註：下方延伸區塊給出本定理完全自足的初等嚴格證明；第 14 課亦將從一般 Jacobian 理論提供另一種統一觀點。）</em></p>
 </div>
 
@@ -678,7 +678,7 @@ $$x = r\cos\theta, \qquad y = r\sin\theta, \qquad x^2 + y^2 = r^2 \quad (r\ge 0)
     <ul>
       <li><strong>第一類 $\mathcal{A}$</strong>：參數矩形 $[\rho_{i-1},\rho_i]\times[\theta_{j-1},\theta_j]\subseteq D_{\text{pol}}$（此時 $Q_{ij}\subseteq D$）。令 $A_P:=\bigcup_{Q_{ij}\in\mathcal{A}} Q_{ij}\subseteq D$，由第一步已證畢之極坐標矩形公式與定理 1(5)，$f$ 在 $A_P$ 上可積且精確滿足 $\iint_{A_P} f\,dA = \sum_{Q_{ij}\in\mathcal{A}}\int_{\theta_{j-1}}^{\theta_j}\int_{\rho_{i-1}}^{\rho_i} g(r,\theta)\,dr\,d\theta$。</li>
       <li><strong>第二類 $\mathcal{B}$</strong>：參數矩形 $[\rho_{i-1},\rho_i]\times[\theta_{j-1},\theta_j]$ 與 $D_{\text{pol}}$ 不相交。兩側於此類子塊上的貢獻皆為 $0$。</li>
-      <li><strong>第三類 $\mathcal{C}$</strong>：其餘子塊，即參數矩形既不含於 $D_{\text{pol}}$、又與 $D_{\text{pol}}$ 相交者。矩形為連通集，故它必與 $D_{\text{pol}}$ 的邊界曲線 $r=h_1(\theta)$ 或 $r=h_2(\theta)$ 相交。（分類全程在參數空間進行，因此即使 $\beta-\alpha=2\pi$ 或 $D$ 含原點也無需特別討論。）在每個角區間 $[\theta_{j-1},\theta_j]$ 內，與 $r=h_1(\theta)$ 相交的 $r$ 子區間總長度不超過 $\omega_{h_1}([\theta_{j-1},\theta_j])+2\|P_r\|\lt 3\eta$，與 $r=h_2(\theta)$ 相交者亦小於 $3\eta$，合計小於 $6\eta$。因每個子塊上 $\bar{r}_i\le R$，全體第三類子塊總面積滿足
+      <li><strong>第三類 $\mathcal{C}$</strong>：其餘子塊，即參數矩形既不含於 $D_{\text{pol}}$、又與 $D_{\text{pol}}$ 相交者。矩形為連通集，故它必與 $D_{\text{pol}}$ 的邊界曲線 $r=h_1(\theta)$ 或 $r=h_2(\theta)$ 相交。（分類全程在參數空間進行，因此即使 $\beta-\alpha=2\pi$ 或 $D$ 含原點也無須特別討論。）在每個角區間 $[\theta_{j-1},\theta_j]$ 內，與 $r=h_1(\theta)$ 相交的 $r$ 子區間總長度不超過 $\omega_{h_1}([\theta_{j-1},\theta_j])+2\|P_r\|\lt 3\eta$，與 $r=h_2(\theta)$ 相交者亦小於 $3\eta$，合計小於 $6\eta$。因每個子塊上 $\bar{r}_i\le R$，全體第三類子塊總面積滿足
       $$\sum_{Q_{ij}\in\mathcal{C}} A(Q_{ij}) = \sum_{Q_{ij}\in\mathcal{C}} \bar{r}_i\Delta r_i\Delta\theta_j \le R\sum_{j=1}^n (6\eta)\Delta\theta_j = 6R\eta(\beta-\alpha).$$</li>
     </ul>
     <p>因 $D=\Phi(D_{\text{pol}})$（$\Phi(r,\theta)=(r\cos\theta,r\sin\theta)$），$D$ 的每一點必來自某個屬於 $\mathcal{A}$ 或 $\mathcal{C}$ 的參數矩形，故 $A_P\subseteq D\subseteq A_P\cup\bigcup_{\mathcal{C}}Q_{ij}$。於是在閉直角矩形 $R_{\text{rect}}$ 上，由 $0\le f\le M$ 恆有逐點夾擠不等式：</p>
@@ -686,7 +686,7 @@ $$x = r\cos\theta, \qquad y = r\sin\theta, \qquad x^2 + y^2 = r^2 \quad (r\ge 0)
     <p>由第一步與定理 3 已知每個極坐標子塊 $Q_{ij}$ 的特徵函數 $\mathbf{1}_{Q_{ij}}$ 與 $\tilde{f}_{A_P}$ 皆在 $R_{\text{rect}}$ 上黎曼可積，故左右兩端均為 $R_{\text{rect}}$ 上可積函數，其積分差為 $M\sum_{Q_{ij}\in\mathcal{C}} A(Q_{ij})\le 6MR\eta(\beta-\alpha)\lt\frac{\varepsilon}{2}$。依達布上下積分夾擠直接同時證得 $\tilde{f}_D$ 在 $R_{\text{rect}}$ 上黎曼可積，且 $\iint_D f(x,y)\,dA$ 與 $\iint_{D_{\text{pol}}} g(r,\theta)\,dr\,d\theta$ 兩者皆落於同一區間 $\bigl[\iint_{A_P} f\,dA,\ \iint_{A_P} f\,dA + 6MR\eta(\beta-\alpha)\bigr]$ 內（對 $\iint_{D_{\text{pol}}} g\,dr\,d\theta$ 而言：在 $\mathcal{C}$ 類參數矩形上 $0\le g\le MR$，而這些參數矩形的總面積小於 $6\eta(\beta-\alpha)$），從而</p>
     $$\left|\iint_D f(x,y)\,dA - \iint_{D_{\text{pol}}} f(r\cos\theta,r\sin\theta)\,r\,dr\,d\theta\right| \le 6MR\eta(\beta-\alpha) \lt \varepsilon.$$
     <p>因 $\varepsilon\gt 0$ 任意，故 $\iint_D f(x,y)\,dA = \iint_{D_{\text{pol}}} f(r\cos\theta,r\sin\theta)\,r\,dr\,d\theta$。最後，對 Type I 區域 $D_{\text{pol}}$ 與連續函數 $g(r,\theta)$ 套用本課定理 3，即得</p>
-    $$\iint_D f(x,y)\,dA = \int_\alpha^\beta\left(\int_{h_1(\theta)}^{h_2(\theta)} f(r\cos\theta,r\sin\theta)\,r\,dr\right)d\theta. \quad \blacksquare$$
+    $$\iint_D f(x,y)\,dA = \int_\alpha^\beta\left(\int_{h_1(\theta)}^{h_2(\theta)} f(r\cos\theta,r\sin\theta)\,r\,dr\right)\,d\theta. \quad \blacksquare$$
   </div></details>
 </div>
 
@@ -736,7 +736,7 @@ $$x = r\cos\theta, \qquad y = r\sin\theta, \qquad x^2 + y^2 = r^2 \quad (r\ge 0)
     <p>利用偶函數對稱性與兩次降冪公式 $\cos^2\theta = \dfrac{1+\cos 2\theta}{2}$：</p>
     $$\begin{aligned}
     V &= 8\int_0^{\pi/2} \cos^4\theta\,d\theta = 8\int_0^{\pi/2} \left(\frac{1+\cos 2\theta}{2}\right)^2 d\theta \\
-    &= 2\int_0^{\pi/2} \left(1 + 2\cos 2\theta + \frac{1+\cos 4\theta}{2}\right)d\theta \\
+    &= 2\int_0^{\pi/2} \left(1 + 2\cos 2\theta + \frac{1+\cos 4\theta}{2}\right)\,d\theta \\
     &= 2\left[\frac{3}{2}\theta + \sin 2\theta + \frac{1}{8}\sin 4\theta\right]_0^{\pi/2} = 2\cdot\frac{3\pi}{4} = \frac{3\pi}{2}.
     \end{aligned}$$
   </div></details>
@@ -797,12 +797,12 @@ $$x = r\cos\theta, \qquad y = r\sin\theta, \qquad x^2 + y^2 = r^2 \quad (r\ge 0)
     <p>區域面積為 $A = \iint_D 1\,dA$。利用上下對稱性（被積函數對 $\theta$ 為偶函數），可取 $2$ 倍的 $[0,\frac{\pi}{3}]$ 積分：</p>
     $$\begin{aligned}
     A &= \int_{-\pi/3}^{\pi/3} \int_{3/2}^{1+\cos\theta} r\,dr\,d\theta = 2\int_0^{\pi/3} \left[\frac{r^2}{2}\right]_{3/2}^{1+\cos\theta}\,d\theta \\
-    &= \int_0^{\pi/3} \left[(1+\cos\theta)^2 - \frac{9}{4}\right]d\theta \\
-    &= \int_0^{\pi/3} \left(1 + 2\cos\theta + \cos^2\theta - \frac{9}{4}\right)d\theta.
+    &= \int_0^{\pi/3} \left[(1+\cos\theta)^2 - \frac{9}{4}\right]\,d\theta \\
+    &= \int_0^{\pi/3} \left(1 + 2\cos\theta + \cos^2\theta - \frac{9}{4}\right)\,d\theta.
     \end{aligned}$$
     <p>代入 $\cos^2\theta = \dfrac{1+\cos 2\theta}{2}$，合併常數項 $1 + \frac{1}{2} - \frac{9}{4} = -\frac{3}{4}$：</p>
     $$\begin{aligned}
-    A &= \int_0^{\pi/3} \left(-\frac{3}{4} + 2\cos\theta + \frac{1}{2}\cos 2\theta\right)d\theta \\
+    A &= \int_0^{\pi/3} \left(-\frac{3}{4} + 2\cos\theta + \frac{1}{2}\cos 2\theta\right)\,d\theta \\
     &= \left[-\frac{3}{4}\theta + 2\sin\theta + \frac{1}{4}\sin 2\theta\right]_0^{\pi/3} \\
     &= -\frac{\pi}{4} + 2\cdot\frac{\sqrt{3}}{2} + \frac{1}{4}\cdot\frac{\sqrt{3}}{2} = \frac{9\sqrt{3}}{8} - \frac{\pi}{4}.
     \end{aligned}$$
@@ -991,7 +991,7 @@ $$x = r\cos\theta, \qquad y = r\sin\theta, \qquad x^2 + y^2 = r^2 \quad (r\ge 0)
     &= \left(\int_0^1 r^3\,dr\right)\left(\int_0^{\pi/2} \bigl(\cos^2\theta + \cos\theta\sin\theta\bigr)\,d\theta\right).
     \end{aligned}$$
     <p>其中 $\displaystyle\int_0^1 r^3\,dr = \frac{1}{4}$，而三角積分部分：</p>
-    $$\int_0^{\pi/2} \left(\frac{1+\cos 2\theta}{2} + \frac{1}{2}\sin 2\theta\right)d\theta = \left[\frac{\theta}{2} + \frac{\sin 2\theta}{4} - \frac{\cos 2\theta}{4}\right]_0^{\pi/2} = \frac{\pi}{4} + \left(\frac{1}{4} - \left(-\frac{1}{4}\right)\right) = \frac{\pi}{4} + \frac{1}{2}.$$
+    $$\int_0^{\pi/2} \left(\frac{1+\cos 2\theta}{2} + \frac{1}{2}\sin 2\theta\right)\,d\theta = \left[\frac{\theta}{2} + \frac{\sin 2\theta}{4} - \frac{\cos 2\theta}{4}\right]_0^{\pi/2} = \frac{\pi}{4} + \left(\frac{1}{4} - \left(-\frac{1}{4}\right)\right) = \frac{\pi}{4} + \frac{1}{2}.$$
     <p>故 $M_y = \dfrac{1}{4}\left(\dfrac{\pi}{4} + \dfrac{1}{2}\right) = \dfrac{\pi + 2}{16}$。因為區域 $D$ 與密度 $\rho(x,y)=x+y$ 皆關於直線 $y=x$ 完全對稱，所以 $M_x = M_y = \dfrac{\pi+2}{16}$。</p>
     <p><strong>第三步：求質心坐標。</strong></p>
     $$\bar{x} = \bar{y} = \frac{M_y}{M} = \frac{(\pi+2)/16}{2/3} = \frac{3(\pi+2)}{32} \approx 0.4820.$$
@@ -1032,7 +1032,7 @@ $$F(t) = \int_a^b f(x,t)\,dx.$$
   $$F'(t) = \frac{d}{dt}\int_a^b f(x,t)\,dx = \int_a^b \frac{\partial f}{\partial t}(x,t)\,dx.$$
   <details><summary>看完整證明</summary><div>
     <p><strong>證明（不跳步）</strong>：若 $a=b$ 則兩端恆為 $0$，以下設 $b\gt a$。固定任意 $t\in[c,d]$，考慮非零增量 $h\ne 0$ 滿足 $t+h\in[c,d]$。由定積分的線性性，寫出 $F$ 在 $t$ 處的差商與目標積分之差：</p>
-    $$\frac{F(t+h) - F(t)}{h} - \int_a^b f_t(x,t)\,dx = \int_a^b \left[\frac{f(x,t+h) - f(x,t)}{h} - f_t(x,t)\right]dx.$$
+    $$\frac{F(t+h) - F(t)}{h} - \int_a^b f_t(x,t)\,dx = \int_a^b \left[\frac{f(x,t+h) - f(x,t)}{h} - f_t(x,t)\right]\,dx.$$
 
     <p><strong>第一步：對每個固定 $x\in[a,b]$ 套用 Lagrange 中值定理。</strong></p>
     <p>固定 $x\in[a,b]$，單變數函數 $s \mapsto f(x,s)$ 在以 $t$ 與 $t+h$ 為端點的閉區間上連續且在開區間內可微（其導數為 $f_t(x,s)$）。由<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">本冊第 2 課〈中值定理體系、隱微分與牛頓法〉</a>定理 6（Lagrange 中值定理），存在介於 $t$ 與 $t+h$ 之間的點 $\xi_{x,h}$（注意 $\xi_{x,h}$ 依賴於 $x$ 與 $h$，且滿足 $|\xi_{x,h} - t| \le |h|$），使得</p>
@@ -1075,7 +1075,7 @@ $$F(t) = \int_a^b f(x,t)\,dx.$$
       <li>固定 $p,w$ 對上限 $q$ 偏微分：由第 4 課 FTC I，得 $\Phi_q(p,q,w) = f(q,w)$；</li>
       <li>固定 $p,q$ 對參數 $w$ 偏微分：由定理 7（固定上下限 Leibniz 法則），得 $\Phi_w(p,q,w) = \displaystyle\int_p^q f_w(x,w)\,dx$。</li>
     </ul>
-    <p>$\Phi_p,\Phi_q$ 由 $f$ 的連續性知其連續。對 $\Phi_w$，設 $|f_w|\le K$，則 $|\Phi_w(p,q,w)-\Phi_w(p_0,q_0,w_0)|\le K\bigl(|p-p_0|+|q-q_0|\bigr)+\displaystyle\Bigl|\int_{p_0}^{q_0}\bigl(f_w(x,w)-f_w(x,w_0)\bigr)dx\Bigr|$，由 $f_w$ 的均勻連續性知右端趨於 $0$。故三個偏導數皆連續，$\Phi\in C^1$（由第 10 課定理 8 的三元版本知 $\Phi$ 可微）。套用第 11 課單參數路徑型多變數連鎖律（定理 1）：</p>
+    <p>$\Phi_p,\Phi_q$ 由 $f$ 的連續性知其連續。對 $\Phi_w$，設 $|f_w|\le K$，則 $|\Phi_w(p,q,w)-\Phi_w(p_0,q_0,w_0)|\le K\bigl(|p-p_0|+|q-q_0|\bigr)+\displaystyle\Bigl|\int_{p_0}^{q_0}\bigl(f_w(x,w)-f_w(x,w_0)\bigr)\,dx\Bigr|$，由 $f_w$ 的均勻連續性知右端趨於 $0$。故三個偏導數皆連續，$\Phi\in C^1$（由第 10 課定理 8 的三元版本知 $\Phi$ 可微）。套用第 11 課單參數路徑型多變數連鎖律（定理 1）：</p>
     $$\begin{aligned}
     G'(t) &= \Phi_p\bigl(u(t),v(t),t\bigr)\,u'(t) + \Phi_q\bigl(u(t),v(t),t\bigr)\,v'(t) + \Phi_w\bigl(u(t),v(t),t\bigr)\cdot 1 \\
     &= -f\bigl(u(t),t\bigr)\,u'(t) + f\bigl(v(t),t\bigr)\,v'(t) + \int_{u(t)}^{v(t)} \frac{\partial f}{\partial t}(x,t)\,dx. \quad \blacksquare
@@ -1142,14 +1142,14 @@ $$F(t) = \int_a^b f(x,t)\,dx.$$
   利用 Leibniz 積分號下微分法則求出 $I(\alpha)$ 的封閉公式，並計算 $\displaystyle\int_0^1 \frac{x^3 - 1}{\ln x}\,dx$。</p>
   <details><summary>看完整解答</summary><div>
     <p><strong>第一步：檢查被積函數在端點的可去不連續性（確認滿足定理 7）。</strong></p>
-    <p>令 $f(x,\alpha) = \dfrac{x^\alpha - 1}{\ln x}$。當 $x\to 1^-$ 時，由羅必達法則（第 2 課）得 $\lim_{x\to 1^-}\frac{x^\alpha-1}{\ln x} = \lim_{x\to 1^-}\frac{\alpha x^{\alpha-1}}{1/x} = \alpha$；當 $x\to 0^+$ 且固定 $\alpha\ge 0$ 時，$\frac{x^\alpha-1}{\ln x}\to 0$。因此若限制在任意閉區間 $\alpha\in[0, M]$（先求 $\alpha\ge 0$，$-1\lt\alpha\lt 0$ 的情形留待本例末尾以 6.3 節端點瑕積分版處理），將 $f$ 在 $x=0$ 與 $x=1$ 補定義為其極限值後，$f(x,\alpha)$ 連續。</p>
+    <p>令 $f(x,\alpha) = \dfrac{x^\alpha - 1}{\ln x}$。當 $x\to 1^-$ 時，由L'Hôpital法則（第 2 課）得 $\lim_{x\to 1^-}\frac{x^\alpha-1}{\ln x} = \lim_{x\to 1^-}\frac{\alpha x^{\alpha-1}}{1/x} = \alpha$；當 $x\to 0^+$ 且固定 $\alpha\ge 0$ 時，$\frac{x^\alpha-1}{\ln x}\to 0$。因此若限制在任意閉區間 $\alpha\in[0, M]$（先求 $\alpha\ge 0$，$-1\lt\alpha\lt 0$ 的情形留待本例末尾以 6.3 節端點瑕積分版處理），將 $f$ 在 $x=0$ 與 $x=1$ 補定義為其極限值後，$f(x,\alpha)$ 連續。</p>
     <p><strong>第二步：對參數 $\alpha$ 偏微分，一舉消去分母 $\ln x$！</strong></p>
     <p>對 $x\in(0,1)$，利用 $\dfrac{\partial}{\partial\alpha}(x^\alpha) = \dfrac{\partial}{\partial\alpha}(e^{\alpha\ln x}) = x^\alpha\ln x$，得</p>
     $$\frac{\partial f}{\partial\alpha}(x,\alpha) = \frac{x^\alpha \ln x}{\ln x} = x^\alpha.$$
     <p>對任意固定的 $0\lt\delta\lt M$，這個偏導數在 $[0,1]\times[\delta,M]$ 上連續（在 $x=0$ 處取值 $0$，因 $0\le x^\alpha\le x^\delta$）。注意不能讓 $\alpha$ 取到 $0$：在角點 $(0,0)$ 處 $x^\alpha$ 沒有極限。因此對 $\alpha\in[\delta,M]$ 套用定理 7：</p>
     $$I'(\alpha) = \int_0^1 x^\alpha\,dx = \left[\frac{x^{\alpha+1}}{\alpha+1}\right]_0^1 = \frac{1}{\alpha + 1}.$$
     <p><strong>第三步：對 $\alpha$ 反微分，再由 $\displaystyle\lim_{\alpha\to 0^+}I(\alpha)=0$ 定出積分常數。</strong></p>
-    <p>由 $I'(\alpha) = \dfrac{1}{\alpha+1}$ 與 $\delta, M$ 的任意性，$I(\alpha) = \ln(\alpha+1) + C$（$\alpha\gt 0$）。又對 $x\in(0,1)$、$\alpha\gt 0$ 有 $\dfrac{x^\alpha-1}{\ln x} = \displaystyle\int_0^\alpha x^s\,ds$，故 $0\le I(\alpha)\le\alpha$，即 $\displaystyle\lim_{\alpha\to 0^+}I(\alpha)=0$，從而 $C=0$；而 $I(0)=0$ 也符合同一公式。$-1\lt\alpha\lt 0$ 的情形則直接套用 6.3 節已證畢的端點瑕積分控制函數版 Leibniz 法則。先驗證其前提：對 $x\in(0,1)$ 與 $\alpha\in[\alpha_0,0]$ 有 $f(x,\alpha)=\dfrac{x^\alpha-1}{\ln x}=-\displaystyle\int_\alpha^0 x^s\,ds$，右式在 $x=1$ 補定義為 $\alpha$ 後，$f$ 與 $f_\alpha=x^\alpha$ 在 $(0,1]\times[\alpha_0,0]$ 上皆（聯合）連續；又 $|f(x,\alpha)|\le|\alpha_0|\,x^{\alpha_0}$（因 $s\ge\alpha_0$ 時 $x^s\le x^{\alpha_0}$），而 $\int_0^1x^{\alpha_0}dx\lt\infty$，故每個 $\alpha\in[\alpha_0,0]$ 的瑕積分在 $0^+$ 收斂。接著對任意閉區間 $[\alpha_0, 0]\subset(-1,0]$，取與 $\alpha$ 無關的控制函數 $M(x)=x^{\alpha_0}$，因 $\alpha_0\gt -1$ 故 $\int_0^1 x^{\alpha_0}\,dx = \frac{1}{\alpha_0+1}\lt\infty$，且對一切 $(x,\alpha)\in(0,1]\times[\alpha_0,0]$ 皆滿足 $|f_\alpha(x,\alpha)|=x^\alpha\le x^{\alpha_0}=M(x)$，從而同樣有 $I'(\alpha)=\frac{1}{\alpha+1}$，結合 $I(0)=0$ 即得同一公式。於是對所有 $\alpha \gt -1$ 皆有</p>
+    <p>由 $I'(\alpha) = \dfrac{1}{\alpha+1}$ 與 $\delta, M$ 的任意性，$I(\alpha) = \ln(\alpha+1) + C$（$\alpha\gt 0$）。又對 $x\in(0,1)$、$\alpha\gt 0$ 有 $\dfrac{x^\alpha-1}{\ln x} = \displaystyle\int_0^\alpha x^s\,ds$，故 $0\le I(\alpha)\le\alpha$，即 $\displaystyle\lim_{\alpha\to 0^+}I(\alpha)=0$，從而 $C=0$；而 $I(0)=0$ 也符合同一公式。$-1\lt\alpha\lt 0$ 的情形則直接套用 6.3 節已證畢的端點瑕積分控制函數版 Leibniz 法則。先驗證其前提：對 $x\in(0,1)$ 與 $\alpha\in[\alpha_0,0]$ 有 $f(x,\alpha)=\dfrac{x^\alpha-1}{\ln x}=-\displaystyle\int_\alpha^0 x^s\,ds$，右式在 $x=1$ 補定義為 $\alpha$ 後，$f$ 與 $f_\alpha=x^\alpha$ 在 $(0,1]\times[\alpha_0,0]$ 上皆（聯合）連續；又 $|f(x,\alpha)|\le|\alpha_0|\,x^{\alpha_0}$（因 $s\ge\alpha_0$ 時 $x^s\le x^{\alpha_0}$），而 $\int_0^1x^{\alpha_0}\,dx\lt\infty$，故每個 $\alpha\in[\alpha_0,0]$ 的瑕積分在 $0^+$ 收斂。接著對任意閉區間 $[\alpha_0, 0]\subset(-1,0]$，取與 $\alpha$ 無關的控制函數 $M(x)=x^{\alpha_0}$，因 $\alpha_0\gt -1$ 故 $\int_0^1 x^{\alpha_0}\,dx = \frac{1}{\alpha_0+1}\lt\infty$，且對一切 $(x,\alpha)\in(0,1]\times[\alpha_0,0]$ 皆滿足 $|f_\alpha(x,\alpha)|=x^\alpha\le x^{\alpha_0}=M(x)$，從而同樣有 $I'(\alpha)=\frac{1}{\alpha+1}$，結合 $I(0)=0$ 即得同一公式。於是對所有 $\alpha \gt -1$ 皆有</p>
     $$\int_0^1 \frac{x^\alpha - 1}{\ln x}\,dx = \ln(\alpha + 1).$$
     <p>特別地，代入 $\alpha = 3$ 得 $\displaystyle\int_0^1 \frac{x^3 - 1}{\ln x}\,dx = \ln 4 = 2\ln 2$。</p>
   </div></details>
@@ -1219,7 +1219,7 @@ $$F(t) = \int_a^b f(x,t)\,dx.$$
   $$f(x,y) = \frac{x^2 - y^2}{(x^2 + y^2)^2}.$$
   </p>
   <ol>
-    <li>分別計算兩條累次積分 $\displaystyle\int_0^1 \left(\int_0^1 f(x,y)\,dy\right)dx$ 與 $\displaystyle\int_0^1 \left(\int_0^1 f(x,y)\,dx\right)dy$，證明兩者皆收斂但數值不相等。</li>
+    <li>分別計算兩條累次積分 $\displaystyle\int_0^1 \left(\int_0^1 f(x,y)\,dy\right)\,dx$ 與 $\displaystyle\int_0^1 \left(\int_0^1 f(x,y)\,dx\right)\,dy$，證明兩者皆收斂但數值不相等。</li>
     <li>解釋為何此結果不違背 Fubini 定理（提示：檢驗 $f$ 在原點附近的有界性與 $|f|$ 的二重瑕積分）。</li>
   </ol>
   <details><summary>看完整解答</summary><div>
@@ -1228,9 +1228,9 @@ $$F(t) = \int_a^b f(x,t)\,dx.$$
     <p>因此內層對 $y$ 積分立得：</p>
     $$\int_0^1 \frac{x^2 - y^2}{(x^2+y^2)^2}\,dy = \left[\frac{y}{x^2+y^2}\right]_{y=0}^{y=1} = \frac{1}{x^2 + 1}.$$
     <p>再對 $x$ 積分。在單點 $x=0$ 處內層積分 $\int_0^1 -y^{-2}\,dy$ 發散，因此外層要理解為瑕積分 $\displaystyle\lim_{\delta\to 0^+}\int_\delta^1$（下面另一種次序在 $y=0$ 處亦同）；由於 $\dfrac{1}{x^2+1}$ 在 $[0,1]$ 上連續，取極限後即為普通的定積分：</p>
-    $$\int_0^1 \left(\int_0^1 f(x,y)\,dy\right)dx = \int_0^1 \frac{1}{x^2+1}\,dx = \Bigl[\arctan x\Bigr]_0^1 = \frac{\pi}{4}.$$
+    $$\int_0^1 \left(\int_0^1 f(x,y)\,dy\right)\,dx = \int_0^1 \frac{1}{x^2+1}\,dx = \Bigl[\arctan x\Bigr]_0^1 = \frac{\pi}{4}.$$
     <p>接著計算另一種次序。因為交換 $x,y$ 角色會使函數變號：$f(y,x) = -f(x,y)$，故對固定 $y\in(0,1]$ 有 $\dfrac{\partial}{\partial x}\left(\dfrac{-x}{x^2+y^2}\right) = \dfrac{x^2-y^2}{(x^2+y^2)^2} = f(x,y)$，於是</p>
-    $$\int_0^1 \left(\int_0^1 f(x,y)\,dx\right)dy = \int_0^1 \left[\frac{-x}{x^2+y^2}\right]_{x=0}^{x=1}\,dy = \int_0^1 \frac{-1}{1+y^2}\,dy = -\frac{\pi}{4}.$$
+    $$\int_0^1 \left(\int_0^1 f(x,y)\,dx\right)\,dy = \int_0^1 \left[\frac{-x}{x^2+y^2}\right]_{x=0}^{x=1}\,dy = \int_0^1 \frac{-1}{1+y^2}\,dy = -\frac{\pi}{4}.$$
     <p>兩條累次積分確實分別等於 $\dfrac{\pi}{4}$ 與 $-\dfrac{\pi}{4}$，彼此<strong>不相等</strong>！</p>
     <p><strong>(2) 為何不違背 Fubini 定理？</strong></p>
     <p>首先，沿 $y=0$ 令 $x\to 0^+$ 得 $f(x,0)=\frac{1}{x^2}\to +\infty$，可見 $f$ 在原點 $(0,0)$ 附近<strong>無界</strong>，不滿足閉矩形 $[0,1]^2$ 上的有界與連續假設（不是正常的黎曼積分，而是二重瑕積分）。進一步檢驗絕對值 $|f|$ 在第一象限小圓環 $\varepsilon \le r \le 1$ 上的極坐標積分：</p>
@@ -1290,12 +1290,12 @@ $$F(t) = \int_a^b f(x,t)\,dx.$$
 <details><summary>看隨堂練習完整解答</summary><div>
   <ol>
     <li>先對 $x$ 積分可直接利用 $\frac{\partial}{\partial x}(\sin(xy))=y\cos(xy)$：
-    $$\int_0^{\pi/2}\left(\int_0^1 y\cos(xy)\,dx\right)dy = \int_0^{\pi/2} \Bigl[\sin(xy)\Bigr]_{x=0}^{x=1}\,dy = \int_0^{\pi/2} \sin y\,dy = \Bigl[-\cos y\Bigr]_0^{\pi/2} = 1.$$</li>
+    $$\int_0^{\pi/2}\left(\int_0^1 y\cos(xy)\,dx\right)\,dy = \int_0^{\pi/2} \Bigl[\sin(xy)\Bigr]_{x=0}^{x=1}\,dy = \int_0^{\pi/2} \sin y\,dy = \Bigl[-\cos y\Bigr]_0^{\pi/2} = 1.$$</li>
     <li>聯立 $x^2 = x+2 \implies (x-2)(x+1)=0$，交點為 $(-1,1)$ 與 $(2,4)$，在 $[-1,2]$ 上 $x+2\ge x^2$：
     $$\begin{aligned}
     \int_{-1}^2 \int_{x^2}^{x+2} (2x-y)\,dy\,dx &= \int_{-1}^2 \left[2xy - \frac{y^2}{2}\right]_{x^2}^{x+2}\,dx \\
-    &= \int_{-1}^2 \left(2x(x+2)-\frac{(x+2)^2}{2} - 2x^3 + \frac{x^4}{2}\right)dx \\
-    &= \int_{-1}^2 \left(\frac{1}{2}x^4 - 2x^3 + \frac{3}{2}x^2 + 2x - 2\right)dx \\
+    &= \int_{-1}^2 \left(2x(x+2)-\frac{(x+2)^2}{2} - 2x^3 + \frac{x^4}{2}\right)\,dx \\
+    &= \int_{-1}^2 \left(\frac{1}{2}x^4 - 2x^3 + \frac{3}{2}x^2 + 2x - 2\right)\,dx \\
     &= \left[\frac{x^5}{10} - \frac{x^4}{2} + \frac{x^3}{2} + x^2 - 2x\right]_{-1}^2 = \left(\frac{16}{5}-8+4+4-4\right) - \left(-\frac{1}{10}-\frac{1}{2}-\frac{1}{2}+1+2\right) = -\frac{27}{10}.
     \end{aligned}$$</li>
     <li>原區域為 $0\le y\le 2,\ \frac{y}{2}\le x\le 1$，即 $0\le x\le 1,\ 0\le y\le 2x$。交換次序得：
@@ -1303,7 +1303,13 @@ $$F(t) = \int_a^b f(x,t)\,dx.$$
     <li>區域為第一象限圓環 $1\le r\le 3,\ 0\le\theta\le\frac{\pi}{2}$，被積函數 $\frac{1}{r}$ 與面積微元 $r\,dr\,d\theta$ 恰好相消：
     $$\int_0^{\pi/2}\int_1^3 \frac{1}{r}\cdot r\,dr\,d\theta = \frac{\pi}{2}\cdot(3-1) = \pi.$$</li>
     <li>由 $y=\sqrt{2x-x^2}\iff (x-1)^2+y^2=1\ (y\ge 0)$ 知區域為偏心圓 $r=2\cos\theta$ 的<strong>上半圓</strong>，故 $0\le\theta\le\frac{\pi}{2}$、$0\le r\le 2\cos\theta$：
-    $$\int_0^{\pi/2}\int_0^{2\cos\theta} r\cdot r\,dr\,d\theta = \int_0^{\pi/2} \frac{8}{3}\cos^3\theta\,d\theta = \frac{8}{3}\int_0^{\pi/2}(1-\sin^2\theta)\cos\theta\,d\theta = \frac{8}{3}\left[\sin\theta - \frac{\sin^3\theta}{3}\right]_0^{\pi/2} = \frac{8}{3}\cdot\frac{2}{3} = \frac{16}{9}.$$</li>
+    $$\begin{aligned}
+\int_0^{\pi/2}\int_0^{2\cos\theta} r\cdot r\,dr\,d\theta &= \int_0^{\pi/2} \frac{8}{3}\cos^3\theta\,d\theta \\[4pt]
+&= \frac{8}{3}\int_0^{\pi/2}(1-\sin^2\theta)\cos\theta\,d\theta \\[4pt]
+&= \frac{8}{3}\left[\sin\theta - \frac{\sin^3\theta}{3}\right]_0^{\pi/2} \\[4pt]
+&= \frac{8}{3}\cdot\frac{2}{3} \\[4pt]
+&= \frac{16}{9}.
+\end{aligned}$$</li>
     <li>以分部積分令 $u=x$（$du=dx$）、$dv=xe^{-3x^2}\,dx$（$v=-\frac{1}{6}e^{-3x^2}$）：
     $$\int_0^\infty x^2 e^{-3x^2}\,dx = \left[-\frac{x}{6}e^{-3x^2}\right]_0^\infty + \frac{1}{6}\int_0^\infty e^{-3x^2}\,dx = 0 + \frac{1}{6}\cdot\frac{1}{\sqrt{3}}\int_0^\infty e^{-u^2}\,du = \frac{1}{6\sqrt{3}}\cdot\frac{\sqrt{\pi}}{2} = \frac{\sqrt{3\pi}}{36}.$$</li>
     <li>總質量 $M = \displaystyle\int_0^2\int_0^{2-x} x\,dy\,dx = \int_0^2 x(2-x)\,dx = \left[x^2-\frac{x^3}{3}\right]_0^2 = \frac{4}{3}$。<br>
@@ -1344,7 +1350,15 @@ $$F(t) = \int_a^b f(x,t)\,dx.$$
     <li>因 $x^3$ 在 $[-1,1]$ 上為奇函數，故 $\int_{-1}^1 x^3\,dx = 0$，第一項積分為 $0$。其餘兩項皆可分離變數：
     $$\iint_R (3x^2y - y)\,dA = \left(\int_{-1}^1 (3x^2 - 1)\,dx\right)\left(\int_0^2 y\,dy\right) = \Bigl[x^3 - x\Bigr]_{-1}^1 \cdot 2 = (0 - 0)\cdot 2 = 0.$$</li>
     <li>聯立 $y^2 = 2 - y^2 \implies y^2 = 1 \implies y = \pm 1$，交點為 $(1,-1)$ 與 $(1,1)$。在 $-1\le y\le 1$ 上 $y^2 \le 2-y^2$（Type II 區域），且由 $y$ 的奇對稱性知 $\iint_D y\,dA = 0$：
-    $$\iint_D (x+y)\,dA = \int_{-1}^1 \int_{y^2}^{2-y^2} x\,dx\,dy = \frac{1}{2}\int_{-1}^1 \Bigl((2-y^2)^2 - y^4\Bigr)\,dy = \frac{1}{2}\int_{-1}^1 (4 - 4y^2)\,dy = 4\int_0^1 (1 - y^2)\,dy = 4\left[y - \frac{y^3}{3}\right]_0^1 = 4\cdot\frac{2}{3} = \frac{8}{3}.$$
+    $$\begin{aligned}
+\iint_D (x+y)\,dA &= \int_{-1}^1 \int_{y^2}^{2-y^2} x\,dx\,dy \\[4pt]
+&= \frac{1}{2}\int_{-1}^1 \Bigl((2-y^2)^2 - y^4\Bigr)\,dy \\[4pt]
+&= \frac{1}{2}\int_{-1}^1 (4 - 4y^2)\,dy \\[4pt]
+&= 4\int_0^1 (1 - y^2)\,dy \\[4pt]
+&= 4\left[y - \frac{y^3}{3}\right]_0^1 \\[4pt]
+&= 4\cdot\frac{2}{3} \\[4pt]
+&= \frac{8}{3}.
+\end{aligned}$$
     （檢核：$\frac{1}{2}\int_{-1}^1 (4-4y^2)\,dy = \int_{-1}^1 (2-2y^2)\,dy = 2\int_0^1 (2-2y^2)\,dy = 4(1-\frac{1}{3}) = \dfrac{8}{3}$。）</li>
     <li>原區域為 $0\le y\le 1,\ y\le x\le 1$，交換次序為 $0\le x\le 1,\ 0\le y\le x$（在 $x=0$ 補定義 $\frac{\sin x}{x}=1$ 即連續）：
     $$\int_0^1 \int_0^x \frac{\sin x}{x}\,dy\,dx = \int_0^1 \sin x\,dx = \Bigl[-\cos x\Bigr]_0^1 = 1 - \cos 1.$$</li>
@@ -1359,7 +1373,14 @@ $$F(t) = \int_a^b f(x,t)\,dx.$$
     &= 4\left[\theta + \frac{1}{2}\sin 4\theta\right]_0^{\pi/6} = 4\left(\frac{\pi}{6} + \frac{\sqrt{3}}{4}\right) = \frac{2\pi}{3} + \sqrt{3}.
     \end{aligned}$$</li>
     <li>圓柱底面 $x^2+y^2=2y \iff x^2+(y-1)^2=1$ 在極坐標下為 $r = 2\sin\theta$（上半平面 $0\le\theta\le\pi$）。圓錐高度 $z=r$，故體積為：
-    $$V = \int_0^\pi\int_0^{2\sin\theta} r\cdot r\,dr\,d\theta = \frac{8}{3}\int_0^\pi \sin^3\theta\,d\theta = \frac{16}{3}\int_0^{\pi/2}(1-\cos^2\theta)\sin\theta\,d\theta = \frac{16}{3}\left[-\cos\theta + \frac{\cos^3\theta}{3}\right]_0^{\pi/2} = \frac{16}{3}\cdot\frac{2}{3} = \frac{32}{9}.$$</li>
+    $$\begin{aligned}
+V &= \int_0^\pi\int_0^{2\sin\theta} r\cdot r\,dr\,d\theta \\[4pt]
+&= \frac{8}{3}\int_0^\pi \sin^3\theta\,d\theta \\[4pt]
+&= \frac{16}{3}\int_0^{\pi/2}(1-\cos^2\theta)\sin\theta\,d\theta \\[4pt]
+&= \frac{16}{3}\left[-\cos\theta + \frac{\cos^3\theta}{3}\right]_0^{\pi/2} \\[4pt]
+&= \frac{16}{3}\cdot\frac{2}{3} \\[4pt]
+&= \frac{32}{9}.
+\end{aligned}$$</li>
     <li>總質量即面積 $M = \dfrac{1}{2}\pi R^2$。由左右對稱性立得 $\bar{x} = 0$。計算 $M_x$ 與 $I_x$：
     $$M_x = \int_0^\pi\int_0^R (r\sin\theta)\,r\,dr\,d\theta = \frac{R^3}{3}\Bigl[-\cos\theta\Bigr]_0^\pi = \frac{2R^3}{3} \implies \bar{y} = \frac{M_x}{M} = \frac{2R^3/3}{\pi R^2/2} = \frac{4R}{3\pi}.$$
     $$I_x = \int_0^\pi\int_0^R (r\sin\theta)^2\,r\,dr\,d\theta = \left(\int_0^R r^3\,dr\right)\left(\int_0^\pi \sin^2\theta\,d\theta\right) = \frac{R^4}{4}\cdot\frac{\pi}{2} = \frac{\pi R^4}{8}.$$</li>

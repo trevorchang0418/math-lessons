@@ -831,7 +831,7 @@ $$\Delta W_i \approx \mathbf{F}\bigl(\mathbf{r}(t_i^*)\bigr)\cdot\mathbf{T}\bigl
     <p><strong>(2)</strong> 沿探測器實際軌道 $\mathbf{r}(t)$（$t\in[a,b]$），用兩種方式計算力場作功 $W = \displaystyle\int_C \mathbf{F}\cdot d\mathbf{r}$：</p>
     <ul>
       <li><strong>方式一（牛頓第二定律 $\to$ 動能定理）</strong>：將 $\mathbf{F}(\mathbf{r}(t)) = m\mathbf{r}''(t)$ 代入定義，並利用 $\dfrac{d}{dt}\|\mathbf{r}'(t)\|^2 = \dfrac{d}{dt}\bigl(\mathbf{r}'(t)\cdot\mathbf{r}'(t)\bigr) = 2\mathbf{r}''(t)\cdot\mathbf{r}'(t)$（第 9 課定理 4）：
-      $$W = \int_a^b m\mathbf{r}''(t)\cdot\mathbf{r}'(t)\,dt = \int_a^b \frac{d}{dt}\left(\frac{1}{2}m\|\mathbf{r}'(t)\|^2\right)dt = \frac{1}{2}m\|\mathbf{r}'(b)\|^2 - \frac{1}{2}m\|\mathbf{r}'(a)\|^2.$$</li>
+      $$W = \int_a^b m\mathbf{r}''(t)\cdot\mathbf{r}'(t)\,dt = \int_a^b \frac{d}{dt}\left(\frac{1}{2}m\|\mathbf{r}'(t)\|^2\right)\,dt = \frac{1}{2}m\|\mathbf{r}'(b)\|^2 - \frac{1}{2}m\|\mathbf{r}'(a)\|^2.$$</li>
       <li><strong>方式二（保守場線積分基本定理）</strong>：由 $\mathbf{F} = \nabla U = -\nabla V$，得
       $$W = \int_C (-\nabla V)\cdot d\mathbf{r} = -\Bigl(V\bigl(\mathbf{r}(b)\bigr) - V\bigl(\mathbf{r}(a)\bigr)\Bigr) = V\bigl(\mathbf{r}(a)\bigr) - V\bigl(\mathbf{r}(b)\bigr).$$</li>
     </ul>
@@ -1039,8 +1039,8 @@ $$\Delta W_i \approx \mathbf{F}\bigl(\mathbf{r}(t_i^*)\bigr)\cdot\mathbf{T}\bigl
     <p><strong>步驟二：逐項對 $x_j$ 偏微分、代入無旋對稱條件並以 FTC II 收尾。</strong></p>
     <p>對任意 $j\in\{1,\ldots,n\}$（二維 $j=1,2$；三維 $j=1,2,3$），套用第 13 課定理 7、乘積律與單變數連鎖律（記 $\mathbf{u}(t)=\mathbf{x}_0+t(\mathbf{x}-\mathbf{x}_0)$）：</p>
     $$\begin{aligned}
-    \frac{\partial f}{\partial x_j}(\mathbf{x}) &= \int_0^1 \frac{\partial}{\partial x_j}\left[\sum_{i=1}^n F_i\bigl(\mathbf{u}(t)\bigr)(x_i - x_{0,i})\right]dt \\
-    &= \int_0^1 \left[F_j\bigl(\mathbf{u}(t)\bigr) + \sum_{i=1}^n \frac{\partial F_i}{\partial x_j}\bigl(\mathbf{u}(t)\bigr)\cdot t\,(x_i - x_{0,i})\right]dt.
+    \frac{\partial f}{\partial x_j}(\mathbf{x}) &= \int_0^1 \frac{\partial}{\partial x_j}\left[\sum_{i=1}^n F_i\bigl(\mathbf{u}(t)\bigr)(x_i - x_{0,i})\right]\,dt \\
+    &= \int_0^1 \left[F_j\bigl(\mathbf{u}(t)\bigr) + \sum_{i=1}^n \frac{\partial F_i}{\partial x_j}\bigl(\mathbf{u}(t)\bigr)\cdot t\,(x_i - x_{0,i})\right]\,dt.
     \end{aligned}$$
     <p>現在代入無旋對稱條件 $\dfrac{\partial F_i}{\partial x_j} = \dfrac{\partial F_j}{\partial x_i}$（對一切 $1\le i,j\le n$ 成立：$i=j$ 時顯然相等；二維 $i\ne j$ 即 $Q_x = P_y$；三維 $i\ne j$ 恰對應 $R_y = Q_z$、$P_z = R_x$、$Q_x = P_y$）：</p>
     $$\begin{aligned}
@@ -1054,7 +1054,7 @@ $$\Delta W_i \approx \mathbf{F}\bigl(\mathbf{r}(t_i^*)\bigr)\cdot\mathbf{T}\bigl
     \end{aligned}$$
     <p>最後套用<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課</a>定理 6（微積分基本定理第二部分 FTC II）：</p>
     $$\begin{aligned}
-    \frac{\partial f}{\partial x_j}(\mathbf{x}) &= \int_0^1 \frac{\partial}{\partial t}\Bigl[t\,F_j\bigl(\mathbf{u}(t)\bigr)\Bigr]dt \\
+    \frac{\partial f}{\partial x_j}(\mathbf{x}) &= \int_0^1 \frac{\partial}{\partial t}\Bigl[t\,F_j\bigl(\mathbf{u}(t)\bigr)\Bigr]\,dt \\
     &= \Bigl[t\,F_j\bigl(\mathbf{u}(t)\bigr)\Bigr]_{t=0}^{t=1} = 1\cdot F_j(\mathbf{x}) - 0\cdot F_j(\mathbf{x}_0) = F_j(\mathbf{x}).
     \end{aligned}$$
     <p>此式對全部 $j=1,\ldots,n$ 成立，故 $\nabla f = \mathbf{F}$；又因 $\mathbf{F}\in C^1(D)$，所有一階偏導數皆為 $C^1$，從而 $f\in C^2(D)$。$\blacksquare$</p>
@@ -1080,7 +1080,7 @@ $$\Delta W_i \approx \mathbf{F}\bigl(\mathbf{r}(t_i^*)\bigr)\cdot\mathbf{T}\bigl
         <li><strong>3D 流程</strong>：(i) 由 $f_x = P$ 對 $x$ 偏積分得 $f(x,y,z) = \int P\,dx + g(y,z)$；(ii) 對 $y$ 偏微分令等於 $Q$，解出 $g_y(y,z)$ 再對 $y$ 積分得 $g(y,z) = \cdots + h(z)$；(iii) 對 $z$ 偏微分令等於 $R$，解出 $h'(z)$ 並積分得 $h(z) = \cdots + C$。</li>
       </ul>
     </li>
-    <li><strong>方法二：基準點折線／直線積分法（無需解待定函數，適合直接代公式）</strong>
+    <li><strong>方法二：基準點折線／直線積分法（無須解待定函數，適合直接代公式）</strong>
       <ul>
         <li><strong>原點折線公式</strong>（當原點 $(0,0)$ 落於定義域矩形內時，直接取定理 6 證明之構造式）：
         $$f(x,y) = \int_0^x P(u,0)\,du + \int_0^y Q(x,v)\,dv \qquad \bigl(\text{若原點不在定義域，改取點 }(x_0,y_0)\bigr).$$</li>
@@ -1377,7 +1377,7 @@ $$\Delta W_i \approx \mathbf{F}\bigl(\mathbf{r}(t_i^*)\bigr)\cdot\mathbf{T}\bigl
   <li><strong>含三角函數之二維保守場</strong>：檢驗 $\mathbf{F}(x,y) = \bigl(y\cos(xy)+2x,\; x\cos(xy)-3y^2\bigr)$ 在 $\mathbb{R}^2$ 上是否保守，求位勢函數並計算從 $(0,1)$ 至 $\left(\dfrac{\pi}{2}, 1\right)$ 的線積分。</li>
   <li><strong>徑向反冪場與渦旋場之本質對比</strong>：對實數常數 $k$，考慮去心平面 $D=\mathbb{R}^2\setminus\{(0,0)\}$ 上的徑向向量場 $\mathbf{F}_k(x,y) = \dfrac{(x,y)}{(x^2+y^2)^k}$。證明對<strong>所有實數 $k$</strong>，$\mathbf{F}_k$ 在整個去心平面 $D$ 上竟然都是<strong>全域保守場</strong>，並分別針對 $k\ne 1$ 與 $k=1$ 寫出其全域位勢函數（思考：為何同在去心平面，徑向場 $\frac{(x,y)}{r^2}$ 全域保守，而切向渦旋場 $\frac{(-y,x)}{r^2}$ 卻非保守？）。</li>
   <li><strong>拆解技巧實戰（保守部 $+$ 渦旋部）</strong>：計算沿圓周 $C: x^2+y^2=4$ 逆時針一圈的線積分
-  $$\oint_C \left[\left(e^{x^2} - \frac{2y}{x^2+y^2}\right)dx + \left(\sin(y^3) + \frac{2x}{x^2+y^2}\right)dy\right].$$</li>
+  $$\oint_C \left[\left(e^{x^2} - \frac{2y}{x^2+y^2}\right)\,dx + \left(\sin(y^3) + \frac{2x}{x^2+y^2}\right)\,dy\right].$$</li>
   <li><strong>三維超越函數保守場</strong>：驗證 $\mathbf{F}(x,y,z) = \bigl(e^y + z\cos(xz),\; x e^y + 2yz,\; y^2 + x\cos(xz)\bigr)$ 為保守場，求其位勢函數，並計算沿曲線 $\mathbf{r}(t)=(\cos t,\sin t,t)$（$0\le t\le\pi$）的線積分。</li>
   <li><strong>【進階反例】橢圓渦旋場</strong>：考慮定義在去心平面 $\mathbb{R}^2\setminus\{(0,0)\}$ 上的向量場
   $$\mathbf{F}(x,y) = \left(\frac{-y}{x^2+4y^2},\; \frac{x}{x^2+4y^2}\right).$$

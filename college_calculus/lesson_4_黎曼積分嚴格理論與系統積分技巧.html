@@ -34,7 +34,7 @@
   <p>本課會把前幾課辛苦打好的分析地基全部派上用場，同時把高中學過的直觀積分全面升級。若對以下基礎概念有些生疏，隨時可以點回去翻閱：</p>
   <ul>
     <li><strong>上確界、極值定理、介值定理與均勻連續</strong>（<a href="lesson_1_實數完備性與極限嚴格理論.html">本冊第 1 課〈實數完備性與極限嚴格理論〉</a>）：$\sup/\inf$ 的定義與性質、閉區間連續函數的極值定理（EVT）、介值定理（IVT）與 <strong>Cantor 均勻連續定理</strong>。</li>
-    <li><strong>中值定理體系</strong>（<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">本冊第 2 課〈中值定理體系、隱微分與牛頓法〉</a>）：Lagrange 中值定理（MVT）與羅必達法則。</li>
+    <li><strong>中值定理體系</strong>（<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">本冊第 2 課〈中值定理體系、隱微分與牛頓法〉</a>）：Lagrange 中值定理（MVT）與L'Hôpital法則。</li>
     <li><strong>超越函數的微積分</strong>（<a href="lesson_3_超越函數的微積分.html">本冊第 3 課〈超越函數的微積分〉</a>）：指數、對數、反三角函數與雙曲函數的導數與基本反導函數公式。</li>
     <li><strong>高中積分直觀與基礎運算</strong>（<a href="../senior_grade3/lesson_10_積分.html">高三第 10 課〈積分〉</a>、<a href="../senior_grade3/lesson_11_積分的應用.html">高三第 11 課〈積分的應用〉</a>）：黎曼和的直觀面積概念、多項式定積分與面積計算。</li>
   </ul>
@@ -174,7 +174,12 @@
     <p>兩邊乘以 $\Delta x_i$ 並對 $i=1,\dots,n$ 加總，注意到 $\sum_{i=1}^n \gamma\Delta x_i = \gamma(b-a)=\dfrac{\varepsilon}{4}$，得</p>
     $$U(f,P) - \frac{\varepsilon}{4} \lt S(f,P,\xi) \le U(f,P), \qquad L(f,P) \le S(f,P,\eta) \lt L(f,P) + \frac{\varepsilon}{4}.$$
     <p>因此</p>
-    $$U(f,P) - L(f,P) \lt \bigl(S(f,P,\xi) - S(f,P,\eta)\bigr) + \frac{\varepsilon}{2} \le |S(f,P,\xi)-I| + |I-S(f,P,\eta)| + \frac{\varepsilon}{2} \lt \frac{\varepsilon}{4} + \frac{\varepsilon}{4} + \frac{\varepsilon}{2} = \varepsilon.$$
+    $$\begin{aligned}
+U(f,P) - L(f,P) &\lt \bigl(S(f,P,\xi) - S(f,P,\eta)\bigr) + \frac{\varepsilon}{2} \\[4pt]
+&\le |S(f,P,\xi)-I| + |I-S(f,P,\eta)| + \frac{\varepsilon}{2} \\[4pt]
+&\lt \frac{\varepsilon}{4} + \frac{\varepsilon}{4} + \frac{\varepsilon}{2} \\[4pt]
+&= \varepsilon.
+\end{aligned}$$
     <p>由定理 1（達布可積準則）知 $f$ 達布可積。再由 $U(f,P)\lt S(f,P,\xi)+\dfrac{\varepsilon}{4}\lt I+\dfrac{\varepsilon}{2}$ 與 $L(f,P)\gt S(f,P,\eta)-\dfrac{\varepsilon}{4}\gt I-\dfrac{\varepsilon}{2}$，配合 $L(f,P)\le\int_a^b f(x)\,dx\le U(f,P)$，得到 $\left|\int_a^b f(x)\,dx - I\right|\lt\dfrac{\varepsilon}{2}\lt\varepsilon$。因 $\varepsilon\gt 0$ 任意，故達布積分值必為 $I$。</p>
 
     <p><strong>（$\Longrightarrow$ 方向：達布可積且值為 $I$ $\implies$ 古典黎曼和極限為 $I$）</strong></p>
@@ -245,7 +250,7 @@ $$L(f,P_1)=1 \lt L(f,P_2)=1.75 \lt \frac{8}{3} \lt U(f,P_2)=3.75 \lt U(f,P_1)=5,
   <span class="label">定理 2　閉區間上的連續函數必黎曼可積</span>
   <p>若 $f:[a,b]\to\mathbb{R}$ 在閉區間 $[a,b]$ 上連續，則 $f$ 在 $[a,b]$ 上必黎曼可積。</p>
   <details><summary>展開完整證明（Cantor 均勻連續定理）</summary><div>
-    <p>若 $a=b$ 則結論顯然成立，以下設 $a\lt b$。因 $f$ 在閉區間 $[a,b]$ 上連續，由極值定理（EVT）知 $f$ 有界，且由 <strong>Cantor 均勻連續定理</strong>（本冊第 1 課），$f$ 在 $[a,b]$ 上<strong>均勻連續</strong>。</p>
+    <p>若 $a=b$ 則結論顯然成立，以下設 $a\lt b$。因 $f$ 在閉區間 $[a,b]$ 上連續，由極值定理（EVT）知 $f$ 有界，且由 <strong>Cantor 均勻連續定理</strong>（本冊第 1 課定理 8），$f$ 在 $[a,b]$ 上<strong>均勻連續</strong>。</p>
     <p>任給 $\varepsilon\gt 0$，令 $\varepsilon' = \dfrac{\varepsilon}{2(b-a)}\gt 0$。由均勻連續性，存在一個對全區間統一有效的 $\delta\gt 0$，使得對所有 $x,y\in[a,b]$：</p>
     $$|x-y|\lt\delta \implies |f(x)-f(y)| \lt \frac{\varepsilon}{2(b-a)}.$$
     <p>現在任取一個分割 $P=\{x_0,x_1,\dots,x_n\}$，只要其網格寬度 $\|P\|\lt\delta$（例如將 $[a,b]$ 等分成 $n$ 段，取 $n\gt \dfrac{b-a}{\delta}$）。</p>
@@ -289,7 +294,7 @@ $$L(f,P_1)=1 \lt L(f,P_2)=1.75 \lt \frac{8}{3} \lt U(f,P_2)=3.75 \lt U(f,P_1)=5,
 
 <div class="box ext">
   <span class="label">🔍 視野延伸：不連續點「多到什麼程度」才會不可積？</span>
-  <p>透過例題 3 與例題 4，我們看到：有有限個（甚至可數個）跳躍不連續點的單調函數仍然黎曼可積，而「處處不連續」的 Dirichlet 函數則不可積。高等實分析中的 <strong>Lebesgue 準則</strong>給出了終極充要條件：閉區間 $[a,b]$ 上的有界函數黎曼可積，若且唯若其所有不連續點所成的集合 $D_f$ 具有「勒貝格測度為零（measure zero）」（直覺上，能用總長度任意小的可數個開區間蓋住；其實不必動用完整測度論，僅靠本冊第 1 課實數完備性與定理 1 達布準則即可嚴格證出，完整證明請展開下方收合區）。特別地，所有<strong>有限個不連續點</strong>的有界函數（即分段連續函數）皆黎曼可積。</p>
+  <p>透過例題 3 與例題 4，我們看到：有有限個（甚至可數個）跳躍不連續點的單調函數仍然黎曼可積，而「處處不連續」的 Dirichlet 函數則不可積。高等實分析中的 <strong>Lebesgue 準則</strong>給出了終極充要條件：閉區間 $[a,b]$ 上的有界函數黎曼可積，若且唯若其所有不連續點所成的集合 $D_f$ 具有「勒貝格測度為零（measure zero）」（直覺上，能用總長度任意小的可數個開區間蓋住；其實不必動用完整測度論，僅靠本冊第 1 課實數完備性與本課定理 1 達布準則即可嚴格證出，完整證明請展開下方收合區）。特別地，所有<strong>有限個不連續點</strong>的有界函數（即分段連續函數）皆黎曼可積。</p>
   <details><summary>展開完整證明：一維有限覆蓋引理與 Lebesgue 黎曼可積準則</summary><div>
     <p><strong>前置工具（一）：一維 Heine–Borel 有限覆蓋引理</strong><br>
     設 $K\subseteq[a,b]$ 為閉集（即補集 $\mathbb{R}\setminus K$ 為開集），若一族開集 $\{U_\lambda\}_{\lambda\in\Lambda}$ 覆蓋 $K$（$K\subseteq\bigcup_{\lambda\in\Lambda} U_\lambda$），則存在有限個指標 $\lambda_1,\dots,\lambda_N$ 使 $K\subseteq\bigcup_{j=1}^N U_{\lambda_j}$。<br>
@@ -370,7 +375,7 @@ $$L(f,P_1)=1 \lt L(f,P_2)=1.75 \lt \frac{8}{3} \lt U(f,P_2)=3.75 \lt U(f,P_1)=5,
     $$m(b-a) \le \int_a^b f(x)\,dx \le M(b-a).$$
     <p>兩邊同除以正數 $(b-a)$，得</p>
     $$f(x_{\min}) = m \le \frac{1}{b-a}\int_a^b f(x)\,dx \le M = f(x_{\max}).$$
-    <p>這表示數值 $\mu = \dfrac{1}{b-a}\int_a^b f(x)\,dx$ 落在 $f(x_{\min})$ 與 $f(x_{\max})$ 之間。再由本冊第 1 課的<strong>介值定理（IVT）</strong>，在 $x_{\min}$ 與 $x_{\max}$ 之間（故必在 $[a,b]$ 內）至少存在一點 $c$，滿足 $f(c)=\mu=\dfrac{1}{b-a}\int_a^b f(x)\,dx$。 $\blacksquare$</p>
+    <p>這表示數值 $\mu = \dfrac{1}{b-a}\int_a^b f(x)\,dx$ 落在 $f(x_{\min})$ 與 $f(x_{\max})$ 之間。再由本冊第 1 課的<strong>介值定理（IVT）</strong>，若 $m=M$ 則 $f$ 為常數、任取 $c$ 即可；否則 $x_{\min}\ne x_{\max}$，在兩者之間（故必在 $[a,b]$ 內）至少存在一點 $c$，滿足 $f(c)=\mu=\dfrac{1}{b-a}\int_a^b f(x)\,dx$。 $\blacksquare$</p>
   </div></details>
 </div>
 
@@ -444,7 +449,7 @@ $$A(x) = \int_a^x f(t)\,dt.$$
     $$\frac{F(x+h)-F(x)}{h} = \frac{1}{h}\left(\int_a^{x+h} f(t)\,dt - \int_a^x f(t)\,dt\right) = \frac{1}{h}\int_x^{x+h} f(t)\,dt.$$
     <p>在以 $x$ 與 $x+h$ 為端點的閉區間上，$f$ 連續，故由<strong>積分中值定理（定理 4）</strong>，必存在一點 $c_h$ 介於 $x$ 與 $x+h$ 之間，使得</p>
     $$\frac{1}{h}\int_x^{x+h} f(t)\,dt = f(c_h).$$
-    <p>（無論 $h\gt 0$ 或 $h\lt 0$，因為 $\int_x^{x+h} = -\int_{x+h}^x$，負號與分母 $h$ 的負號抵銷，上式同樣成立！）</p>
+    <p>（無論 $h\gt 0$ 或 $h\lt 0$，因為 $\int_x^{x+h} = -\int_{x+h}^x$，負號與分母 $h$ 的負號抵消，上式同樣成立！）</p>
     <p>當 $h\to 0$ 時，因 $c_h$ 被夾在 $x$ 與 $x+h$ 之間，由夾擠定理知 $c_h\to x$。再由 $f$ 在 $x$ 點的連續性，立即得到</p>
     $$F'(x) = \lim_{h\to 0}\frac{F(x+h)-F(x)}{h} = \lim_{h\to 0} f(c_h) = f(x).$$
     <p>若 $x=a$ 或 $x=b$，僅取單側極限 $h\to 0^+$ 或 $h\to 0^-$，同理即得 $F'(a^+)=f(a)$ 與 $F'(b^-)=f(b)$；由此 $F$ 在整個 $[a,b]$ 上連續（可微必連續）。 $\blacksquare$</p>
@@ -455,7 +460,7 @@ $$A(x) = \int_a^x f(t)\,dt.$$
   <span class="label">💡 FTC I 進階變形：變上下限與連鎖律</span>
   <p>當積分的上下限不再是單純的常數 $a$ 與變數 $x$，而是兩個可微函數 $g(x)$ 與 $h(x)$（且 $f$ 在包含 $g(x),h(x)$ 與某常數 $c$ 的區間上連續）時，只要先在中間插入 $c$ 拆成兩段：</p>
   $$\int_{g(x)}^{h(x)} f(t)\,dt = \int_c^{h(x)} f(t)\,dt - \int_c^{g(x)} f(t)\,dt,$$
-  <p>再對兩項分別套用 FTC I 與<strong>連鎖律</strong>，立刻得到實戰必背公式（Leibniz 規則特例）：</p>
+  <p>再對兩項分別套用 FTC I 與<strong>連鎖律</strong>，立刻得到常用公式（Leibniz 規則特例）：</p>
   $$\frac{d}{dx}\int_{g(x)}^{h(x)} f(t)\,dt = f\bigl(h(x)\bigr)\cdot h'(x) - f\bigl(g(x)\bigr)\cdot g'(x).$$
 </div>
 
@@ -484,7 +489,7 @@ $$A(x) = \int_a^x f(t)\,dt.$$
     <li>(b) 設 $F(x)=\displaystyle\int_0^x \frac{t^2-4}{t^2+1}\,dt$，求 $F(x)$ 的遞增區間、遞減區間與所有局部極值位置。</li>
   </ol>
   <details><summary>看完整解答</summary><div>
-    <p><strong>(a)</strong> 當 $x\to 0$ 時，分子 $\int_0^x \sin(t^2)\,dt \to 0$，分母 $x^3\to 0$，屬於 $\dfrac{0}{0}$ 不定型！由羅必達法則（本冊第 2 課）搭配 FTC I 對分子微分：</p>
+    <p><strong>(a)</strong> 當 $x\to 0$ 時，分子 $\int_0^x \sin(t^2)\,dt \to 0$，分母 $x^3\to 0$，屬於 $\dfrac{0}{0}$ 不定型！由L'Hôpital法則（本冊第 2 課）搭配 FTC I 對分子微分：</p>
     $$\lim_{x\to 0}\frac{\int_0^x \sin(t^2)\,dt}{x^3} \stackrel{\text{L'H}}{=} \lim_{x\to 0}\frac{\sin(x^2)}{3x^2} = \frac{1}{3}\lim_{u\to 0}\frac{\sin u}{u} = \frac{1}{3}.$$
     <p>（完全不需要、也不可能先算出 $\int \sin(t^2)\,dt$ 的初等反導函數！）</p>
     <p><strong>(b)</strong> 由 FTC I 立刻讀出導函數：</p>
@@ -499,7 +504,7 @@ $$A(x) = \int_a^x f(t)\,dt.$$
 </div>
 
 <h3>2.3 微積分基本定理第二部分（FTC II）：用 MVT 串接達布上下和</h3>
-<p>有了 FTC I，如果假設 $f$ 連續，用第 2 課「導數相同的函數只差常數」兩行就能推出 FTC II。但事實上，<strong>即使 $f$ 不必處處連續、只要 $f$ 黎曼可積且擁有反導函數 $F$</strong>，FTC II 依然成立！下面這個更強版本的證明，將把<strong>第 2 課的 Lagrange 中值定理（MVT）</strong>與<strong>第一節的達布上下和</strong>漂亮地縫合在一起。</p>
+<p>有了 FTC I，如果假設 $f$ 連續，用第 2 課推論 1(1)「導數相同的函數只差常數」兩行就能推出 FTC II。但事實上，<strong>即使 $f$ 不必處處連續、只要 $f$ 黎曼可積且擁有反導函數 $F$</strong>，FTC II 依然成立！下面這個更強版本的證明，將把<strong>第 2 課的 Lagrange 中值定理（MVT）</strong>與<strong>第一節的達布上下和</strong>漂亮地縫合在一起。</p>
 
 <div class="box thm">
   <span class="label">定理 6　微積分基本定理第二部分（FTC II，牛頓–萊布尼茲公式）</span>
@@ -530,7 +535,7 @@ $$A(x) = \int_a^x f(t)\,dt.$$
     <p><strong>(a)</strong> 被積函數在 $[0,\frac{\pi}{2}]$ 上處處連續，反導函數為 $-2\cos x + e^x$：</p>
     $$\int_0^{\pi/2} (2\sin x + e^x)\,dx = \Bigl[-2\cos x + e^x\Bigr]_0^{\pi/2} = \left(0 + e^{\pi/2}\right) - (-2 + 1) = e^{\pi/2} + 1.$$
     <p><strong>(b)</strong> 在 $[1,e]$ 上 $x\gt 0$，先拆成兩項再積分：</p>
-    $$\int_1^e \left(3x + \frac{1}{x}\right)dx = \left[\frac{3}{2}x^2 + \ln|x|\right]_1^e = \left(\frac{3}{2}e^2 + 1\right) - \left(\frac{3}{2} + 0\right) = \frac{3e^2-1}{2}.$$
+    $$\int_1^e \left(3x + \frac{1}{x}\right)\,dx = \left[\frac{3}{2}x^2 + \ln|x|\right]_1^e = \left(\frac{3}{2}e^2 + 1\right) - \left(\frac{3}{2} + 0\right) = \frac{3e^2-1}{2}.$$
     <p><strong>(c)</strong> <strong>嚴重錯誤！</strong>被積函數 $\dfrac{1}{x^2}\gt 0$ 恆正，曲線下面積怎麼可能算出負數 $-2$？問題出在 $x=0\in[-1,1]$ 處函數<strong>無定義且無界</strong>，根本不滿足黎曼可積的前提（有界性），更不滿足 FTC II 要求「反導函數 $F(x)=-\frac{1}{x}$ 在整個 $[-1,1]$ 上連續」的條件！這類含有無窮斷點的積分屬於「瑕積分」，絕不能直接套用 FTC II。</p>
   </div></details>
 </div>
@@ -568,14 +573,14 @@ $$A(x) = \int_a^x f(t)\,dt.$$
   </ol>
   <details><summary>看完整解答</summary><div>
     <p><strong>(a)</strong> 根號裡面 $2x+3$ 很礙眼，令 $u=2x+3$，則 $du=2\,dx \implies dx=\dfrac{1}{2}\,du$，而且分子多出來的 $x$ 可以反解成 $x=\dfrac{u-3}{2}$：</p>
-    $$\int \frac{x}{\sqrt{2x+3}}\,dx = \int \frac{\frac{u-3}{2}}{u^{1/2}}\cdot\frac{1}{2}\,du = \frac{1}{4}\int \left(u^{1/2} - 3u^{-1/2}\right)du$$
+    $$\int \frac{x}{\sqrt{2x+3}}\,dx = \int \frac{\frac{u-3}{2}}{u^{1/2}}\cdot\frac{1}{2}\,du = \frac{1}{4}\int \left(u^{1/2} - 3u^{-1/2}\right)\,du$$
     $$= \frac{1}{4}\left(\frac{2}{3}u^{3/2} - 6u^{1/2}\right) + C = \frac{1}{6}(2x+3)^{3/2} - \frac{3}{2}(2x+3)^{1/2} + C.$$
     <p><strong>(b)</strong> 指數上方的 $x^3$ 微分剛好跑出 $3x^2$！令 $u=x^3$，則 $du=3x^2\,dx \implies x^2\,dx=\dfrac{1}{3}\,du$。同步更換上下限：當 $x=0$ 時 $u=0$；當 $x=1$ 時 $u=1$：</p>
     $$\int_0^1 x^2 e^{x^3}\,dx = \frac{1}{3}\int_0^1 e^u\,du = \frac{1}{3}\Bigl[e^u\Bigr]_0^1 = \frac{e-1}{3}.$$
     <p><strong>(c)</strong> 看到對稱區間 $[-1,1]$，先拆開檢查奇偶性！</p>
     $$\int_{-1}^1 \frac{x^3\cos x + x^2}{1+x^2}\,dx = \int_{-1}^1 \frac{x^3\cos x}{1+x^2}\,dx + \int_{-1}^1 \frac{x^2}{1+x^2}\,dx.$$
     <p>第一項被積函數 $g(x)=\dfrac{x^3\cos x}{1+x^2}$ 滿足 $g(-x)=-g(x)$（奇函數），故在 $[-1,1]$ 上積分為 $0$！第二項為偶函數，利用 $x^2=(x^2+1)-1$ 化簡：</p>
-    $$2\int_0^1 \frac{x^2}{1+x^2}\,dx = 2\int_0^1 \left(1 - \frac{1}{1+x^2}\right)dx = 2\Bigl[x - \arctan x\Bigr]_0^1 = 2\left(1 - \frac{\pi}{4}\right) = 2 - \frac{\pi}{2}.$$
+    $$2\int_0^1 \frac{x^2}{1+x^2}\,dx = 2\int_0^1 \left(1 - \frac{1}{1+x^2}\right)\,dx = 2\Bigl[x - \arctan x\Bigr]_0^1 = 2\left(1 - \frac{\pi}{4}\right) = 2 - \frac{\pi}{2}.$$
   </div></details>
 </div>
 
@@ -863,7 +868,7 @@ $$u=e^{2x},\quad dv=\sin(3x)\,dx \implies du=2e^{2x}\,dx,\quad v=-\frac{1}{3}\co
       <li>代入 $x=-1$：$1 = -3B \implies B = -\dfrac{1}{3}$。</li>
     </ul>
     <p><strong>第三步：逐項積分</strong>：</p>
-    $$\int \left(x + 1 + \frac{10}{3(x-2)} - \frac{1}{3(x+1)}\right)dx = \frac{1}{2}x^2 + x + \frac{10}{3}\ln|x-2| - \frac{1}{3}\ln|x+1| + C.$$
+    $$\int \left(x + 1 + \frac{10}{3(x-2)} - \frac{1}{3(x+1)}\right)\,dx = \frac{1}{2}x^2 + x + \frac{10}{3}\ln|x-2| - \frac{1}{3}\ln|x+1| + C.$$
   </div></details>
 </div>
 
@@ -881,7 +886,7 @@ $$u=e^{2x},\quad dv=\sin(3x)\,dx \implies du=2e^{2x}\,dx,\quad v=-\frac{1}{3}\co
       <li>比對最高次 $x^2$ 係數：$3 = A + B = 1 + B \implies B=2$（一秒免解繁瑣聯立方程式！）。</li>
     </ul>
     <p>逐項積分：</p>
-    $$\int \left(\frac{1}{x+1} + \frac{2}{x-1} + \frac{6}{(x-1)^2}\right)dx = \ln|x+1| + 2\ln|x-1| - \frac{6}{x-1} + C.$$
+    $$\int \left(\frac{1}{x+1} + \frac{2}{x-1} + \frac{6}{(x-1)^2}\right)\,dx = \ln|x+1| + 2\ln|x-1| - \frac{6}{x-1} + C.$$
   </div></details>
 </div>
 
@@ -891,7 +896,7 @@ $$u=e^{2x},\quad dv=\sin(3x)\,dx \implies du=2e^{2x}\,dx,\quad v=-\frac{1}{3}\co
   <details><summary>看完整解答</summary><div>
     <p><strong>(a)</strong> 設 $\dfrac{2x^2-x+4}{x(x^2+4)} = \dfrac{A}{x} + \dfrac{Bx+C}{x^2+4}$。通分得 $2x^2-x+4 = A(x^2+4) + (Bx+C)x = (A+B)x^2 + Cx + 4A$。</p>
     <p>比較同次項係數：$4A=4\implies A=1$；$C=-1$；$A+B=2\implies B=1$。於是</p>
-    $$\int \left(\frac{1}{x} + \frac{x-1}{x^2+4}\right)dx = \int \frac{1}{x}\,dx + \frac{1}{2}\int \frac{2x}{x^2+4}\,dx - \int \frac{1}{x^2+2^2}\,dx$$
+    $$\int \left(\frac{1}{x} + \frac{x-1}{x^2+4}\right)\,dx = \int \frac{1}{x}\,dx + \frac{1}{2}\int \frac{2x}{x^2+4}\,dx - \int \frac{1}{x^2+2^2}\,dx$$
     $$= \ln|x| + \frac{1}{2}\ln(x^2+4) - \frac{1}{2}\arctan\!\left(\frac{x}{2}\right) + C.$$
     <p><strong>(b)</strong> 設 $\dfrac{x^3+2x+1}{(x^2+1)^2} = \dfrac{Ax+B}{x^2+1} + \dfrac{Cx+D}{(x^2+1)^2}$。通分得</p>
     $$x^3+2x+1 = (Ax+B)(x^2+1) + (Cx+D) = Ax^3 + Bx^2 + (A+C)x + (B+D).$$
@@ -938,7 +943,7 @@ $$u=e^{2x},\quad dv=\sin(3x)\,dx \implies du=2e^{2x}\,dx,\quad v=-\frac{1}{3}\co
 <div class="box def">
   <span class="label">定義 3　三大數值積分法則（等分 $n$ 段，寬度 $h=\dfrac{b-a}{n}$，節點 $x_i = a+ih$）</span>
   <ol>
-    <li><strong>中點法（Midpoint Rule, $M_n$）</strong>：每段改取中點 $\bar{x}_i = \dfrac{x_{i-1}+x_i}{2}$ 的高度當矩形高（左多右少自動互相抵銷！）：
+    <li><strong>中點法（Midpoint Rule, $M_n$）</strong>：每段改取中點 $\bar{x}_i = \dfrac{x_{i-1}+x_i}{2}$ 的高度當矩形高（左多右少自動互相抵消！）：
     $$M_n = h\Bigl[f(\bar{x}_1) + f(\bar{x}_2) + \cdots + f(\bar{x}_n)\Bigr].$$</li>
     <li><strong>梯形法（Trapezoidal Rule, $T_n$）</strong>：每段把左右端點連成直線段，改用梯形面積 $\dfrac{h}{2}\bigl(f(x_{i-1})+f(x_i)\bigr)$ 相加（中間節點各被兩側共用一次，權重為 $1,2,2,\dots,2,1$）：
     $$T_n = \frac{h}{2}\Bigl[f(x_0) + 2f(x_1) + 2f(x_2) + \cdots + 2f(x_{n-1}) + f(x_n)\Bigr].$$</li>
@@ -1121,12 +1126,12 @@ $$\frac{K_4(b-a)^5}{180n^4} = \frac{24\cdot 1^5}{180n^4} = \frac{2}{15n^4} \le 1
 <h2>七、常見錯誤與迷思</h2>
 
 <div class="box warn">
-  <span class="label">⚠️ 本課必避的 7 大高頻地雷</span>
+  <span class="label">⚠️ 本課 7 個常見地雷</span>
   <ol>
     <li><strong>無視斷點直接套 FTC II</strong>：例如計算 $\int_{-1}^1 \frac{1}{x^2}\,dx$ 時直接把 $-\frac{1}{x}$ 代入上下限算出 $-2$。<strong>自救法</strong>：動手套用 FTC II 之前，先掃描被積函數在閉區間 $[a,b]$ 內有沒有分母為 $0$、對數內 $\le 0$ 或無界斷點！</li>
     <li><strong>變上下限微分漏乘連鎖律，或漏掉下限負號</strong>：寫成 $\frac{d}{dx}\int_{x^2}^{x^3} f(t)\,dt = f(x^3)-f(x^2)$。<strong>正解</strong>：必須分別乘上上下限的導數，即 $f(x^3)\cdot 3x^2 - f(x^2)\cdot 2x$。</li>
     <li><strong>定積分變數代換時「一半換 $u$、一半留 $x$」</strong>：把被積函數換成 $u$，卻忘記把上下限從 $x=a,b$ 改成 $u=g(a),g(b)$，最後直接把 $a,b$ 代進 $u$ 裡！<strong>自救法</strong>：養成習慣在積分號旁順手寫上 $u=g(a)$ 與 $u=g(b)$，換界後就永遠不必再換回 $x$。</li>
-    <li><strong>循環型分部積分第二次「換人當 $u$」</strong>：第一次選 $u=e^x,\ dv=\sin x\,dx$，第二次卻改成 $u=\cos x,\ dv=e^x\,dx$，結果整條式子直接抵銷變成 $I=I$！<strong>自救法</strong>：循環型分部積分兩次必須保持同一種角色分配。</li>
+    <li><strong>循環型分部積分第二次「換人當 $u$」</strong>：第一次選 $u=e^x,\ dv=\sin x\,dx$，第二次卻改成 $u=\cos x,\ dv=e^x\,dx$，結果整條式子直接抵消變成 $I=I$！<strong>自救法</strong>：循環型分部積分兩次必須保持同一種角色分配。</li>
     <li><strong>部分分式漏做長除法，或漏列重根低次項</strong>：遇到 $\frac{x^3+2}{x^2-x-2}$ 直接拆 $\frac{A}{x-2}+\frac{B}{x+1}$，或遇到分母 $(x-1)^2$ 只寫 $\frac{A}{(x-1)^2}$ 漏掉 $\frac{B}{x-1}$。<strong>自救法</strong>：第一步永遠先比「分子次數 vs. 分母次數」；有 $k$ 重根就從 $1$ 次列到 $k$ 次。</li>
     <li><strong>三角代換開根號忽略絕對值或忘記還原成 $x$</strong>：算不定積分時把答案留在 $\theta$ 就停筆，或是忘了檢查代換區間內的三角函數正負號。<strong>自救法</strong>：不定積分一律畫出直角三角形還原回 $x$；定積分則直接換成 $\theta$ 的上下限最安全。</li>
     <li><strong>Simpson 法把 $n$ 取成奇數</strong>：誤差界算出 $n\ge 6.04$ 時誤寫最小 $n=7$。<strong>牢記</strong>：Simpson 法是每<strong>兩段</strong>配一條拋物線，因此 $n$ 永遠必須是<strong>偶數</strong>（本例應取 $n=8$）！</li>
@@ -1240,7 +1245,7 @@ $$\frac{3x^2+4x+2}{x(x+1)^2} = \frac{A}{x} + \frac{B}{x+1} + \frac{C}{(x+1)^2},$
     <li>根號內配方：$8-2x-x^2 = 9 - (x+1)^2$。令 $x+1=3\sin\theta$（或令 $u=x+1$ 直接套 $\arcsin$ 公式），得
     $$\int \frac{dx}{\sqrt{3^2-(x+1)^2}} = \arcsin\!\left(\frac{x+1}{3}\right) + C.$$</li>
     <li>設 $\dfrac{2x^2+3x}{(x-1)(x^2+2x+2)} = \dfrac{A}{x-1} + \dfrac{Bx+C}{x^2+2x+2}$，通分得 $2x^2+3x = A(x^2+2x+2) + (Bx+C)(x-1)$。代 $x=1$ 得 $5=5A\implies A=1$；比對 $x^2$ 得 $2=A+B\implies B=1$；比對常數項得 $0=2A-C\implies C=2$。再把第二項分子拆成導數＋常數：
-    $$\int \left(\frac{1}{x-1} + \frac{1}{2}\cdot\frac{2x+2}{x^2+2x+2} + \frac{1}{(x+1)^2+1}\right)dx = \ln|x-1| + \frac{1}{2}\ln(x^2+2x+2) + \arctan(x+1) + C.$$</li>
+    $$\int \left(\frac{1}{x-1} + \frac{1}{2}\cdot\frac{2x+2}{x^2+2x+2} + \frac{1}{(x+1)^2+1}\right)\,dx = \ln|x-1| + \frac{1}{2}\ln(x^2+2x+2) + \arctan(x+1) + C.$$</li>
     <li>令 $t=\tan(x/2)$，換界 $x=0\to t=0$、$x=\frac{\pi}{2}\to t=1$，代入萬能代換公式：
     $$\int_0^1 \frac{1}{1+\frac{2t}{1+t^2}+\frac{1-t^2}{1+t^2}}\cdot\frac{2\,dt}{1+t^2} = \int_0^1 \frac{2\,dt}{(1+t^2)+2t+(1-t^2)} = \int_0^1 \frac{2\,dt}{2+2t} = \int_0^1 \frac{dt}{1+t} = \ln 2.$$</li>
     <li>對 $f(x)=e^x$，任意階導數皆為 $e^x$，在 $[0,1]$ 上最大值為 $K_2=K_4=e\approx 2.71828$。

@@ -59,7 +59,7 @@
   <p>高三學極限時，我們用的是直觀說法——「讓 $h$ 越來越接近 $0$」。這個直觀在計算簡單的多項式時非常靈光，但進入大學微積分、開始處理無窮三角級數、處處跳動的函數或電腦數值逼近時，只靠「感覺越來越接近」卻可能推出互相矛盾的結論！因此，大學微積分第一步就是用嚴謹的邏輯把極限與實數的地基重新打穩。我們這一課，將建立一條<strong>環環相扣、完全連貫的推理鏈</strong>：</p>
   <ol>
     <li><strong>第一節（精確量化「越來越接近」）</strong>：把「越來越接近」升級成可以計算、可以檢驗的<strong>誤差控制語言（$\varepsilon$-$\delta$）</strong>。</li>
-    <li><strong>第二節（反面問題：怎麼證明極限不存在？）</strong>：如果函數瘋狂震盪，怎麼一招證明它沒極限？我們把函數極限接上數列極限，得到 <strong>Heine 歸結定理</strong>。</li>
+    <li><strong>第二節（反面問題：怎麼證明極限不存在？）</strong>：如果函數瘋狂振盪，怎麼一招證明它沒極限？我們把函數極限接上數列極限，得到 <strong>Heine 歸結定理</strong>。</li>
     <li><strong>第三節（更深的問題：連目標值 $L$ 都不知道，怎麼確定極限真的存在？）</strong>：算 $\sqrt{2}$ 或銀行複利 $(1+1/n)^n$ 時，我們根本還沒算出答案 $L$。要保證數列不會掉進「洞」裡，就必須引出<strong>上確界與實數完備性公理</strong>。</li>
     <li><strong>第四節（實數沒洞的立即回報：數列收斂準則）</strong>：靠著完備性公理，立刻推導出<strong>單調有界收斂定理</strong>、<strong>Bolzano-Weierstrass 定理</strong>與<strong>柯西收斂準則</strong>，就算不知道 $L$ 是誰，也能鐵口直斷數列收斂或發散！</li>
     <li><strong>第五節（實數沒洞的終極回報：閉區間連續三大定理）</strong>：回到連續函數，親手證明高中當成常識來用的<strong>介值定理（IVT）</strong>與<strong>極值定理（EVT）</strong>，最後再把開頭的 $\varepsilon$-$\delta$ 升級成<strong>均勻連續（又稱一致連續；Cantor 定理）</strong>，完成首尾呼應！</li>
@@ -387,7 +387,7 @@ $$\exists\,\varepsilon_0\gt 0,\quad \forall\,\delta\gt 0,\quad \exists\,x\text{ 
 </div>
 
 <div class="box ex">
-  <span class="label">例題 11（經典：瘋狂震盪的 $\sin(1/x)$）</span>
+  <span class="label">例題 11（經典：瘋狂振盪的 $\sin(1/x)$）</span>
   證明 $\displaystyle\lim_{x\to 0}\sin\!\left(\frac{1}{x}\right)$ 不存在。
   <details><summary>看詳解</summary><div>
     依剛才數值表的靈感，挑兩條專門踩在 $\sin$ 的零點與波峰上的數列：
@@ -399,10 +399,10 @@ $$\exists\,\varepsilon_0\gt 0,\quad \forall\,\delta\gt 0,\quad \exists\,x\text{ 
 </div>
 
 <div class="box ex">
-  <span class="label">例題 12（重要對比：為什麼乘上一個 $x$ 就把震盪壓死了？）</span>
+  <span class="label">例題 12（重要對比：為什麼乘上一個 $x$ 就把振盪壓死了？）</span>
   證明 $\displaystyle\lim_{x\to 0} x\sin\!\left(\frac{1}{x}\right) = 0$。（請分別用夾擠定理與 $\varepsilon$-$\delta$ 定義感受其原理！）
   <details><summary>看詳解</summary><div>
-    <strong>直覺：</strong>雖然 $\sin(1/x)$ 瘋狂震盪，但它的振幅永遠被關在 $[-1, 1]$ 裡面（也就是 $|\sin(1/x)|\le 1$）。前面乘上的 $x$ 就像一個「縮小的喇叭」：越靠近 $0$，振幅被壓縮得越小，最後全部被壓扁到 $0$！<br><br>
+    <strong>直覺：</strong>雖然 $\sin(1/x)$ 瘋狂振盪，但它的振幅永遠被關在 $[-1, 1]$ 裡面（也就是 $|\sin(1/x)|\le 1$）。前面乘上的 $x$ 就像一個「縮小的喇叭」：越靠近 $0$，振幅被壓縮得越小，最後全部被壓扁到 $0$！<br><br>
     <strong>方法一（夾擠定理）：</strong>對所有 $x\ne 0$ 皆有 $-1\le \sin\!\left(\dfrac{1}{x}\right)\le 1$，同乘 $|x|\gt 0$ 得 $-|x|\le x\sin\!\left(\dfrac{1}{x}\right)\le |x|$；又 $\lim_{x\to 0}(-|x|)=\lim_{x\to 0}|x|=0$，由夾擠定理得極限為 $0$。<br><br><strong>方法二（$\varepsilon$-$\delta$ 正式證明，居然比二次函數還簡單！）：</strong><br>
     任給 $\varepsilon\gt 0$，取 $\delta = \varepsilon\gt 0$。當 $0\lt |x-0|\lt \delta$ 時，因 $\left|\sin\!\left(\dfrac{1}{x}\right)\right|\le 1$，有
     $$\left|x\sin\!\left(\frac{1}{x}\right) - 0\right| = |x|\cdot\left|\sin\!\left(\frac{1}{x}\right)\right| \le |x|\cdot 1 = |x| \lt \delta = \varepsilon.$$
@@ -604,7 +604,7 @@ $$\exists\,\varepsilon_0\gt 0,\quad \forall\,\delta\gt 0,\quad \exists\,x\text{ 
 <h2>四、不知道極限值也能判別收斂：單調有界、Bolzano-Weierstrass 與柯西準則</h2>
 
 <h3>4.1 第一把武器：單調有界收斂定理（只往前走又撞到天花板，必然穩定）</h3>
-<p>想像手機插上充電器，電量每秒鐘<strong>只會增加、絕不倒退</strong>（數列滿足 $a_1\le a_2\le a_3\le \cdots$，稱為<strong>單調遞增</strong>），但電池容量再怎麼充也<strong>不可能超過 100%</strong>（<strong>有上界</strong>）。既然它只能一路向右走、右邊又被一道牆擋死，它絕不可能衝向無窮大，也不可能忽左忽右震盪——它唯一的結局，就是穩穩收斂到所有項的「最低天花板」$\sup\{a_n\}$！</p>
+<p>想像手機插上充電器，電量每秒鐘<strong>只會增加、絕不倒退</strong>（數列滿足 $a_1\le a_2\le a_3\le \cdots$，稱為<strong>單調遞增</strong>），但電池容量再怎麼充也<strong>不可能超過 100%</strong>（<strong>有上界</strong>）。既然它只能一路向右走、右邊又被一道牆擋死，它絕不可能衝向無窮大，也不可能忽左忽右振盪——它唯一的結局，就是穩穩收斂到所有項的「最低天花板」$\sup\{a_n\}$！</p>
 
 <div class="box thm">
   <span class="label">定理 3　單調有界收斂定理（Monotone Convergence Theorem）</span>
@@ -1101,7 +1101,7 @@ $$\forall\,\varepsilon\gt 0,\quad \exists\,\delta\gt 0,\quad \text{使得}\quad 
 
 <div class="box ext">
   <span class="label">🚀 後續延伸預告：中值定理體系、隱微分與牛頓法</span>
-  <p>有了本課剛證完的<strong>極值定理（EVT）</strong>作為地基，下一課我們就能親手證明整個微分學的靈魂三兄弟——<strong>Rolle 定理、Lagrange 中值定理與 Cauchy 中值定理</strong>（你會發現高三學的遞增遞減判別法與羅必達法則，底層全靠這三兄弟撐腰！），同時進入大學必學的<strong>隱函數微分</strong>、<strong>相關變率</strong>與計算機解方程式的神器<strong>牛頓法</strong>。</p>
+  <p>有了本課剛證完的<strong>極值定理（EVT）</strong>作為地基，下一課我們就能親手證明整個微分學的靈魂三兄弟——<strong>Rolle 定理、Lagrange 中值定理與 Cauchy 中值定理</strong>（你會發現高三學的遞增遞減判別法與L'Hôpital法則，底層全靠這三兄弟撐腰！），同時進入大學必學的<strong>隱函數微分</strong>、<strong>相關變率</strong>與計算機解方程式的神器<strong>牛頓法</strong>。</p>
 </div>
 
 <footer class="lesson">

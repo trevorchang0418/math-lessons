@@ -94,7 +94,7 @@
   </ol>
 </div>
 
-<details><summary>展開定理 1 的完整嚴格證明（看看「導數為 $0$」如何秒殺對數律！）</summary><div>
+<details><summary>展開定理 1 的完整嚴格證明（看看「導數為 $0$」如何直接推出對數律！）</summary><div>
   <ol>
     <li><strong>導數</strong>：函數 $t\mapsto \frac{1}{t}$ 在 $(0,+\infty)$ 上連續，由微積分基本定理立即得 $\frac{d}{dx}\ln x = \frac{1}{x} \gt 0$，再微分一次得 $-\frac{1}{x^2} \lt 0$。由第 2 課 MVT 推論，$\ln x$ 在 $(0,+\infty)$ 上嚴格遞增且嚴格向下凹。</li>
     <li><strong>乘積律</strong>：固定任意 $b\gt 0$，在 $(0,+\infty)$ 上構造輔助函數 $g(x) = \ln(bx) - \ln x$。利用連鎖律微分：
@@ -1008,7 +1008,7 @@ $$\sinh(2\ln 2) = \sinh(\ln 4) = \frac{e^{\ln 4} - e^{-\ln 4}}{2} = \frac{4 - \f
 </div>
 
 <div class="box ex">
-  <span class="label">例題 20　指數衰減的極值分析與秒殺比較 $e^\pi$ 與 $\pi^e$</span>
+  <span class="label">例題 20　指數衰減的極值分析與快速比較 $e^\pi$ 與 $\pi^e$</span>
   <p>(1) 求函數 $f(x) = x^2 e^{-x}$ 在 $[0,+\infty)$ 上的極大值、反曲點與 $x\to+\infty$ 的極限；(2) 利用函數 $h(x) = \dfrac{\ln x}{x}$ 的單調性，不靠計算機判斷 $e^\pi$ 與 $\pi^e$ 哪一個比較大。</p>
   <details><summary>看解析</summary><div>
     <ol>
@@ -1058,13 +1058,13 @@ $$\sinh(2\ln 2) = \sinh(\ln 4) = \frac{e^{\ln 4} - e^{-\ln 4}}{2} = \frac{4 - \f
   <details><summary>看解析</summary><div>
     <ol>
       <li>這是 $0^0$ 型不定型！先改寫成 $x^x = e^{x\ln x}$，算指數部分的極限（$0\cdot(-\infty)$ 型，改寫成 $\frac{-\infty}{+\infty}$ 再套 L'Hôpital 法則）：
-        $$\lim_{x\to 0^+}(x\ln x) = \lim_{x\to 0^+}\frac{\ln x}{1/x} \xlongequal{\text{L'H}} \lim_{x\to 0^+}\frac{1/x}{-1/x^2} = \lim_{x\to 0^+}(-x) = 0.$$
+        $$\lim_{x\to 0^+}(x\ln x) = \lim_{x\to 0^+}\frac{\ln x}{1/x} \stackrel{\text{L'H}}{=} \lim_{x\to 0^+}\frac{1/x}{-1/x^2} = \lim_{x\to 0^+}(-x) = 0.$$
         由 $e^u$ 連續性，得 $\displaystyle\lim_{x\to 0^+} x^x = e^0 = 1$！</li>
       <li>直接代入為 $\frac{0}{0}$ 型，套用 L'Hôpital 法則：
         $$\begin{aligned}
         \lim_{x\to 0}\frac{\arctan x - \sinh x}{x^3}
-        &\xlongequal{\text{L'H}} \lim_{x\to 0}\frac{\dfrac{1}{1+x^2} - \cosh x}{3x^2} \qquad \left(\text{仍是 }\frac{0}{0}\text{ 型}\right) \\
-        &\xlongequal{\text{L'H}} \lim_{x\to 0}\frac{\dfrac{-2x}{(1+x^2)^2} - \sinh x}{6x} \\
+        &\stackrel{\text{L'H}}{=} \lim_{x\to 0}\frac{\dfrac{1}{1+x^2} - \cosh x}{3x^2} \qquad \left(\text{仍是 }\frac{0}{0}\text{ 型}\right) \\
+        &\stackrel{\text{L'H}}{=} \lim_{x\to 0}\frac{\dfrac{-2x}{(1+x^2)^2} - \sinh x}{6x} \\
         &= \lim_{x\to 0}\left[\frac{-2}{6(1+x^2)^2} - \frac{1}{6}\cdot\frac{\sinh x}{x}\right].
         \end{aligned}$$
         因為 $\lim_{x\to 0}\frac{\sinh x}{x} = \sinh'(0) = \cosh 0 = 1$，故極限為：
@@ -1081,7 +1081,11 @@ $$\sinh(2\ln 2) = \sinh(\ln 4) = \frac{e^{\ln 4} - e^{-\ln 4}}{2} = \frac{4 - \f
   <ul>
     <li><strong>微分永遠封閉</strong>：任何初等函數的導數，保證還是初等函數（只要機械套用四則法則、連鎖律與本課公式，一定算得出來）。</li>
     <li><strong>積分並不封閉</strong>：許多長相極度單純、在其定義域區間上連續的初等函數，<strong>保證存在反導函數</strong>（由微積分基本定理保證，例如 $F(x)=\int_0^x e^{-t^2}\,dt$），但它們的反導函數<strong>絕對無法寫成任何有限個初等函數的組合</strong>！經典例子包括：
-      $$\int e^{-x^2}\,dx \quad (\text{機率論的常態分布誤差函數}), \qquad \int \frac{\sin x}{x}\,dx \quad (\text{訊號處理的正弦積分}), \qquad \int \frac{dx}{\ln x} \quad (\text{數論的對數積分，於 } x\gt 1 \text{ 或 } 0\lt x\lt 1).$$</li>
+      $$\begin{gathered}
+\int e^{-x^2}\,dx \quad (\text{機率論的常態分布誤差函數}) \\[6pt]
+\int \frac{\sin x}{x}\,dx \quad (\text{訊號處理的正弦積分}) \\[6pt]
+\int \frac{dx}{\ln x} \quad (\text{數論的對數積分，於 } x\gt 1 \text{ 或 } 0\lt x\lt 1).
+\end{gathered}$$</li>
   </ul>
   <p>這並不是「人類還沒找到技巧」，而是數學上已經嚴格證明<strong>不可能存在</strong>！判斷一個初等函數是否擁有初等反導函數的完整準則，屬於微分代數領域的 <strong>Liouville 定理（本課不證）</strong>。遇到這些積分時，我們不需要白費力氣湊代換，後續我們會用泰勒級數展開（無窮級數）或數值積分精確算出它們的值！</p>
 </div>
@@ -1232,9 +1236,9 @@ $$\frac{1}{3}\int\frac{du}{\sqrt{4^2-u^2}} = \frac{1}{3}\arcsin\!\left(\frac{3x}
       </ul>
       兩項相減得 $H'(x) = 0$（$\forall\,x\gt 0$）。由連續性 $H(x)$ 在 $[0,+\infty)$ 恆為常數；代入 $x=0$ 得 $H(0) = 2\arctan 0 - \arccos 1 = 0 - 0 = 0$，故證畢！</li>
     <li>(a) 連用 L'Hôpital 法則：
-      $$\lim_{x\to 0}\frac{\arcsin x - \sin x}{x^3} \xlongequal{\text{L'H}} \lim_{x\to 0}\frac{(1-x^2)^{-1/2} - \cos x}{3x^2} \xlongequal{\text{L'H}} \lim_{x\to 0}\frac{x(1-x^2)^{-3/2} + \sin x}{6x} = \frac{1+1}{6} = \frac{1}{3}.$$
+      $$\lim_{x\to 0}\frac{\arcsin x - \sin x}{x^3} \stackrel{\text{L'H}}{=} \lim_{x\to 0}\frac{(1-x^2)^{-1/2} - \cos x}{3x^2} \stackrel{\text{L'H}}{=} \lim_{x\to 0}\frac{x(1-x^2)^{-3/2} + \sin x}{6x} = \frac{1+1}{6} = \frac{1}{3}.$$
       (b) 寫成 $e^{x\ln(\sin x)}$，算指數：
-      $$\lim_{x\to 0^+} x\ln(\sin x) = \lim_{x\to 0^+}\frac{\ln(\sin x)}{1/x} \xlongequal{\text{L'H}} \lim_{x\to 0^+}\frac{\cos x/\sin x}{-1/x^2} = \lim_{x\to 0^+}\left(-x\cos x\cdot\frac{x}{\sin x}\right) = 0\cdot 1\cdot 1 = 0,$$
+      $$\lim_{x\to 0^+} x\ln(\sin x) = \lim_{x\to 0^+}\frac{\ln(\sin x)}{1/x} \stackrel{\text{L'H}}{=} \lim_{x\to 0^+}\frac{\cos x/\sin x}{-1/x^2} = \lim_{x\to 0^+}\left(-x\cos x\cdot\frac{x}{\sin x}\right) = 0\cdot 1\cdot 1 = 0,$$
       故原極限為 $e^0 = 1$。</li>
     <li>設光點距離 $P$ 點的距離為 $s$、光束與垂直線（燈塔到 $P$）的夾角為 $\theta$，則 $s = 3\tan\theta$。對時間 $t$ 微分得 $\dfrac{ds}{dt} = 3\sec^2\theta\,\dfrac{d\theta}{dt}$。當 $s=4$ 時，$\tan\theta = \dfrac{4}{3} \implies \sec^2\theta = 1 + \dfrac{16}{9} = \dfrac{25}{9}$。代入 $\dfrac{d\theta}{dt} = 4\pi$ 得：
       $$\frac{ds}{dt} = 3\cdot\frac{25}{9}\cdot 4\pi = \frac{100\pi}{3} \approx 104.72\ \text{km/min}.$$</li>

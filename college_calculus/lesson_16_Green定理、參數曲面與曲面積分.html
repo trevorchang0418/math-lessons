@@ -173,7 +173,7 @@
 <div class="box thm">
   <span class="label">📐 定理 1（Green 定理，環量形式）</span>
   <p>設 $D\subset\mathbb{R}^2$ 為由逐段平滑簡單閉曲線 $\partial D$ 所圍成的閉有界區域，且 $\partial D$ 取<strong>正定向</strong>（單連通時為逆時針）。若向量場 $\mathbf{F}(x,y)=(P(x,y),\,Q(x,y))$ 在包含 $D$ 的某個開集上為 $C^1$ 向量場，則</p>
-  $$\oint_{\partial D} \bigl(P\,dx + Q\,dy\bigr) = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dA.$$
+  $$\oint_{\partial D} \bigl(P\,dx + Q\,dy\bigr) = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)\,dA.$$
   <p><em>（證明範圍說明：以下完整證明 $D$ 同時為 Type I 與 Type II 的簡單區域、可有限分割為此類子區域的情形，以及可內逼近區域的極限逼近嚴格論證；至於任意逐段平滑簡單閉曲線必將平面分為有界內部與無界外部之 <strong>Jordan 曲線定理</strong>與拓撲分割／逼近存在性，屬代數拓撲／幾何拓撲範疇，本課不證。）</em></p>
   <details><summary>看完整證明</summary><div>
     <p><strong>證明（同時為 Type I 與 Type II 的簡單區域，不跳步）</strong>：我們的目標是分別證明以下兩條等式，再相加即得 Green 定理：</p>
@@ -191,7 +191,7 @@
     $$\oint_{\partial D} P(x,y)\,dx = \int_a^b P\bigl(x, g_1(x)\bigr)\,dx - \int_a^b P\bigl(x, g_2(x)\bigr)\,dx = -\int_a^b \Bigl[P\bigl(x, g_2(x)\bigr) - P\bigl(x, g_1(x)\bigr)\Bigr]\,dx.$$
     <p>另一方面，因 $P_y$ 在 $D$ 上連續，由<a href="lesson_13_二重積分、極坐標變換與含參變數積分.html">第 13 課</a>定理 3（Type I 累次積分）與<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">第 4 課</a>定理 6（微積分基本定理第二部分 FTC II）：</p>
     $$\begin{aligned}
-    -\iint_D \frac{\partial P}{\partial y}(x,y)\,dA &= -\int_a^b \left(\int_{g_1(x)}^{g_2(x)} \frac{\partial P}{\partial y}(x,y)\,dy\right)dx \\
+    -\iint_D \frac{\partial P}{\partial y}(x,y)\,dA &= -\int_a^b \left(\int_{g_1(x)}^{g_2(x)} \frac{\partial P}{\partial y}(x,y)\,dy\right)\,dx \\
     &= -\int_a^b \Bigl[P\bigl(x, g_2(x)\bigr) - P\bigl(x, g_1(x)\bigr)\Bigr]\,dx.
     \end{aligned}$$
     <p>兩端完全相等，式 (i) 證畢！</p>
@@ -200,7 +200,7 @@
     <p>因為 $D$ 亦為 Type II 區域，可寫為 $D = \{(x,y)\mid c\le y\le d,\ h_1(y)\le x\le h_2(y)\}$（$h_1,h_2$ 在 $[c,d]$ 上連續，$h_1\lt h_2$ 於 $(c,d)$，並在 $(c,d)$ 內逐段 $C^1$；端點的處理同上）。將逆時針邊界 $\partial D$ 拆成四段：右邊界 $x=h_2(y)$（$y$ 由 $c$ 增至 $d$）、上水平邊（$dy=0$）、左邊界 $x=h_1(y)$（$y$ 由 $d$ 減至 $c$）、下水平邊（$dy=0$）。再配合第 4 課定理 6（FTC II）與第 13 課定理 3（Type II 累次積分），得</p>
     $$\begin{aligned}
     \oint_{\partial D} Q(x,y)\,dy &= \int_c^d Q\bigl(h_2(y), y\bigr)\,dy - \int_c^d Q\bigl(h_1(y), y\bigr)\,dy \\
-    &= \int_c^d \left(\int_{h_1(y)}^{h_2(y)} \frac{\partial Q}{\partial x}(x,y)\,dx\right)dy = \iint_D \frac{\partial Q}{\partial x}\,dA,
+    &= \int_c^d \left(\int_{h_1(y)}^{h_2(y)} \frac{\partial Q}{\partial x}(x,y)\,dx\right)\,dy = \iint_D \frac{\partial Q}{\partial x}\,dA,
     \end{aligned}$$
     <p>式 (ii) 證畢！將 (i) 與 (ii) 相加，即得 $\displaystyle\oint_{\partial D}(P\,dx + Q\,dy) = \iint_D (Q_x - P_y)\,dA$。</p>
 
@@ -335,7 +335,7 @@
 <div class="box thm">
   <span class="label">📐 定理 2（多連通區域的 Green 定理）</span>
   <p>設 $D\subset\mathbb{R}^2$ 為由逐段平滑的簡單閉曲線 $C_{\text{out}}$（外邊界），以及位於其內部、彼此不相交且互不包含的 $k$ 條逐段平滑簡單閉曲線 $C_1,\dots,C_k$（洞邊界）所圍成的閉有界多連通區域，定向約定為 $C_{\text{out}}$ 取逆時針、各內洞邊界 $C_j$ 取順時針（推導見圖 2 與下方完整證明）（記總正定向邊界為 $\partial D = C_{\text{out}} \cup C_1 \cup \cdots \cup C_k$）。若 $\mathbf{F}=(P,Q)$ 在包含 $D$ 的開集上為 $C^1$ 向量場，則</p>
-  $$\oint_{C_{\text{out}}} (P\,dx + Q\,dy) + \sum_{j=1}^k \oint_{C_j} (P\,dx + Q\,dy) = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dA.$$
+  $$\oint_{C_{\text{out}}} (P\,dx + Q\,dy) + \sum_{j=1}^k \oint_{C_j} (P\,dx + Q\,dy) = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)\,dA.$$
   <p><em>（若把每個內洞邊界改記為逆時針方向 $C_j^+$，則上式等價於 $\displaystyle\oint_{C_{\text{out}}} \mathbf{F}\cdot d\mathbf{r} - \sum_{j=1}^k \oint_{C_j^+} \mathbf{F}\cdot d\mathbf{r} = \iint_D (Q_x - P_y)\,dA$。）</em></p>
   <details><summary>看完整嚴格證明（對洞數 $k$ 歸納與切割橋反號抵消）</summary><div>
     <p><strong>幾何條件與拓撲邊界說明</strong>：假設多連通區域 $D$ 屬於下列一族：沿兩條互不相交、僅於端點與邊界接觸的平滑切割橋可把 $D$ 切成兩個子區域，且每個子區域仍屬同一族（洞數較少），直到洞數為 $0$ 時滿足定理 1 的條件。（誠實註明：對一般任意拓撲多連通區域證明此種切割橋恆存在，需仰賴 Jordan／Schoenflies 等幾何拓撲定理，<strong>本課不證</strong>。）</p>
@@ -367,7 +367,7 @@
   <p>設渦旋向量場 $\mathbf{F}(x,y) = \left(\dfrac{-y}{x^2+y^2},\;\dfrac{x}{x^2+y^2}\right)$ 定義於去心平面 $\mathbb{R}^2\setminus\{(0,0)\}$。證明：對<strong>任意</strong>一條包圍原點 $(0,0)$ 的逆時針逐段平滑簡單閉曲線 $C$（例如橢圓 $\frac{x^2}{9}+\frac{y^2}{4}=1$ 或不規則多邊形），皆有</p>
   $$\oint_C \mathbf{F}\cdot d\mathbf{r} = 2\pi.$$
   <details><summary>看完整證明</summary><div>
-    <p><strong>證明</strong>：因為 $(0,0)$ 在 $C$ 的內部且 $\mathbf{F}$ 在原點無定義，所以<strong>絕不可</strong>直接對 $C$ 所圍的整塊區域套用 Green 定理！正確作法是在原點周圍「挖一個小洞」：</p>
+    <p><strong>證明</strong>：因為 $(0,0)$ 在 $C$ 的內部且 $\mathbf{F}$ 在原點無定義，所以<strong>絕不可</strong>直接對 $C$ 所圍的整塊區域套用 Green 定理！正確做法是在原點周圍「挖一個小洞」：</p>
     <p>由於 $C$ 是不經過原點的閉曲線，它與原點有正的最小距離 $d\gt 0$。選取半徑 $\varepsilon\in(0, d)$，作以原點為中心、半徑為 $\varepsilon$ 的小圓 $C_\varepsilon: x^2+y^2=\varepsilon^2$，使 $C_\varepsilon$ 完全落於 $C$ 內部。考慮由外邊界 $C$ 與內邊界 $C_\varepsilon$ 圍成的環狀閉區域 $D_\varepsilon$（見圖 2 右）。</p>
     <p>在包含 $D_\varepsilon$ 的開環域中，分母 $x^2+y^2 \gt 0$，故 $\mathbf{F}$ 處處為 $C^1$ 向量場，且直接計算偏導數（已於第 15 課驗證）：</p>
     $$\frac{\partial Q}{\partial x} = \frac{(x^2+y^2) - x(2x)}{(x^2+y^2)^2} = \frac{y^2-x^2}{(x^2+y^2)^2}, \qquad \frac{\partial P}{\partial y} = \frac{-(x^2+y^2) - (-y)(2y)}{(x^2+y^2)^2} = \frac{y^2-x^2}{(x^2+y^2)^2}.$$
@@ -436,7 +436,8 @@
 <div class="box ex">
   <span class="label">✏️ 例題 8（笛卡兒葉形線的封閉環面積）</span>
   <p>笛卡兒葉形線 $x^3 + y^3 = 3axy$（$a\gt 0$）在第一象限有一個封閉環，可由令 $y=tx$ 得到逆時針參數化：
-  $$x(t) = \frac{3at}{1+t^3}, \qquad y(t) = \frac{3at^2}{1+t^3} \qquad (0 \le t \lt \infty).$$
+  $$x(t) = \frac{3at}{1+t^3}, \qquad y(t) = \frac{3at^2}{1+t^3} \qquad (0 \le t \lt \infty)$$
+<p>（其中 $t=\tan\theta$ 即射線 $y=tx$ 的斜率，$t$ 從 $0$ 走到 $\infty$ 恰好掃過第一象限的葉瓣一次。）</p>
   利用 $A = \dfrac{1}{2}\oint (x\,dy - y\,dx)$ 計算此封閉環所圍的精確面積。</p>
   <details><summary>看完整解答</summary><div>
     <p>先檢查定向：當 $t=0$ 時在原點 $(0,0)$；隨 $t$ 增大，斜率 $y/x = t$ 由 $0$ 嚴格增至 $+\infty$（從沿正向 $x$ 軸出發，繞經頂點 $(\frac{3}{2}a,\frac{3}{2}a)$ 當 $t=1$，最後沿正向 $y$ 軸回到原點當 $t\to\infty$），正是<strong>逆時針</strong>定向！</p>
@@ -456,7 +457,7 @@
 <div class="box thm">
   <span class="label">📐 定理 3（Green 定理的通量／二維散度形式）</span>
   <p>設 $D\subset\mathbb{R}^2$ 為滿足 Green 定理條件的閉有界區域，$\partial D$ 取正定向，$\mathbf{n}$ 為沿 $\partial D$ 指向區域 $D$ 外部的單位法向量。若 $\mathbf{F}(x,y)=(P,Q)$ 在包含 $D$ 的開集上為 $C^1$ 向量場，則</p>
-  $$\oint_{\partial D} \mathbf{F}\cdot\mathbf{n}\,ds = \oint_{\partial D} \bigl(P\,dy - Q\,dx\bigr) = \iint_D \left(\frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y}\right)dA = \iint_D (\nabla\cdot\mathbf{F})\,dA.$$
+  $$\oint_{\partial D} \mathbf{F}\cdot\mathbf{n}\,ds = \oint_{\partial D} \bigl(P\,dy - Q\,dx\bigr) = \iint_D \left(\frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y}\right)\,dA = \iint_D (\nabla\cdot\mathbf{F})\,dA.$$
   <details><summary>看完整推導</summary><div>
     <p><strong>推導</strong>：設正定向邊界 $\partial D$ 的弧長參數化為 $\mathbf{r}(s) = \bigl(x(s),\,y(s)\bigr)$，則單位切向量為 $\mathbf{T}(s) = \bigl(x'(s),\,y'(s)\bigr)$。因為沿正定向行走時區域 $D$ 恆位於 $\mathbf{T}$ 的<strong>左側</strong>，所以指向區域外部的單位法向量 $\mathbf{n}(s)$ 必位於 $\mathbf{T}$ 的<strong>右側</strong>（即把 $\mathbf{T}$ 順時針旋轉 $90^\circ$，見圖 1 左）：</p>
     $$\mathbf{n}(s) = \bigl(y'(s),\; -x'(s)\bigr).$$
@@ -464,7 +465,12 @@
     <p>因此向外穿過邊界微元 $ds$ 的通量為</p>
     $$\mathbf{F}\cdot\mathbf{n}\,ds = \Bigl(P\,y'(s) - Q\,x'(s)\Bigr)\,ds = P\,dy - Q\,dx = (-Q)\,dx + P\,dy.$$
     <p>對輔助向量場 $\mathbf{G} = (\tilde{P},\tilde{Q}) := (-Q,\,P)$ 直接套用定理 1（環量形式 Green 定理）：</p>
-    $$\oint_{\partial D} \mathbf{F}\cdot\mathbf{n}\,ds = \oint_{\partial D} \bigl(\tilde{P}\,dx + \tilde{Q}\,dy\bigr) = \iint_D \left(\frac{\partial \tilde{Q}}{\partial x} - \frac{\partial \tilde{P}}{\partial y}\right)dA = \iint_D \left(\frac{\partial P}{\partial x} - \frac{\partial(-Q)}{\partial y}\right)dA = \iint_D \left(\frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y}\right)dA. \quad \blacksquare$$
+    $$\begin{aligned}
+\oint_{\partial D} \mathbf{F}\cdot\mathbf{n}\,ds &= \oint_{\partial D} \bigl(\tilde{P}\,dx + \tilde{Q}\,dy\bigr) \\[4pt]
+&= \iint_D \left(\frac{\partial \tilde{Q}}{\partial x} - \frac{\partial \tilde{P}}{\partial y}\right)\,dA \\[4pt]
+&= \iint_D \left(\frac{\partial P}{\partial x} - \frac{\partial(-Q)}{\partial y}\right)\,dA \\[4pt]
+&= \iint_D \left(\frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y}\right)\,dA. \quad \blacksquare
+\end{aligned}$$
   </div></details>
 </div>
 
@@ -484,7 +490,14 @@
   <p>求向量場 $\mathbf{F}(x,y) = (2x + y^3,\; x^2 y + \cos x)$ 向外穿過正方形 $R = [0,2]\times[0,2]$ 邊界的總通量。</p>
   <details><summary>看完整解答</summary><div>
     <p>計算二維散度：$\nabla\cdot\mathbf{F} = \dfrac{\partial}{\partial x}(2x+y^3) + \dfrac{\partial}{\partial y}(x^2 y+\cos x) = 2 + x^2$（注意 $y^3$ 與 $\cos x$ 皆在偏微分中消失）。由定理 3 得</p>
-    $$\oint_{\partial R}\mathbf{F}\cdot\mathbf{n}\,ds = \iint_R (2 + x^2)\,dA = \int_0^2 \left(\int_0^2 (2+x^2)\,dy\right)dx = 2\int_0^2 (2+x^2)\,dx = 2\left[2x + \frac{x^3}{3}\right]_0^2 = 2\left(4 + \frac{8}{3}\right) = \frac{40}{3}.$$
+    $$\begin{aligned}
+\oint_{\partial R}\mathbf{F}\cdot\mathbf{n}\,ds &= \iint_R (2 + x^2)\,dA \\[4pt]
+&= \int_0^2 \left(\int_0^2 (2+x^2)\,dy\right)\,dx \\[4pt]
+&= 2\int_0^2 (2+x^2)\,dx \\[4pt]
+&= 2\left[2x + \frac{x^3}{3}\right]_0^2 \\[4pt]
+&= 2\left(4 + \frac{8}{3}\right) \\[4pt]
+&= \frac{40}{3}.
+\end{aligned}$$
   </div></details>
 </div>
 
@@ -515,7 +528,7 @@
       <li>先取 $D$ 中任意一條逐段平滑<strong>簡單閉曲線</strong> $C$（不自交），記其所圍成的閉有界區域為 $\Omega$（亦即正定向邊界 $\partial\Omega = C$ 或 $\partial\Omega = -C$）。</li>
       <li>因為 $D$ 是<strong>單連通區域</strong>（沒有破洞），所以整個閉區域 $\Omega$ 完全落於 $D$ 之中（$\Omega\subset D$），沒有任何奇異點或破洞被 $C$ 包在裡面。</li>
       <li>由此可知 $\mathbf{F}=(P,Q)$ 在包含 $\Omega$ 的開集 $D$ 上為 $C^1$ 向量場，且處處滿足 $Q_x - P_y = 0$。結合本課定理 1（Green 定理）與第 15 課定理 2(3)（定向反號性，視 $C$ 為逆時針或順時針取 $+$ 或 $-$）：
-      $$\oint_C \mathbf{F}\cdot d\mathbf{r} = \pm\iint_\Omega \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dA = \pm\iint_\Omega 0\,dA = 0.$$</li>
+      $$\oint_C \mathbf{F}\cdot d\mathbf{r} = \pm\iint_\Omega \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)\,dA = \pm\iint_\Omega 0\,dA = 0.$$</li>
       <li>若閉曲線 $C$ 只有有限個橫截自交點（不含重合折返的線段），則在每個自交點把曲線切開重接，依逐段線積分可加性（第 15 課定義 5）拆成有限條簡單閉曲線 $C_1,\dots,C_m$ 的拼接，每條的積分皆為 $0$，總和亦為 $0$。（對無窮多自交點或含重合折返的一般逐段平滑閉曲線，這個拆分屬拓撲範疇，本課不證。）</li>
     </ol>
     <p>既然 $D$ 中一切逐段平滑閉曲線的線積分皆為 $0$，由第 15 課定理 4 立得 $\mathbf{F}$ 在 $D$ 上路徑無關，且存在位勢函數 $f:D\to\mathbb{R}$ 使得 $\nabla f = \mathbf{F}$（因 $\nabla f=\mathbf{F}\in C^1(D)$，故 $f\in C^2(D)$）。$\blacksquare$</p>
@@ -671,7 +684,7 @@ $$\Delta S_{ij} \approx \bigl\|\bigl(\mathbf{r}_u\,\Delta u\bigr)\times\bigl(\ma
 <p>實戰中幾乎所有幾何曲面都來自以下五大標準參數化，務必熟記其法向量與 $dS$：</p>
 <ul>
   <li><strong>顯函數曲面 $z=g(x,y)$</strong>：$\mathbf{r}(x,y)=(x,y,g(x,y))$，$\mathbf{r}_x\times\mathbf{r}_y=(-g_x,-g_y,1)$，$dS=\sqrt{1+g_x^2+g_y^2}\,dx\,dy$。</li>
-  <li><strong>半徑 $a$ 球面 $x^2+y^2+z^2=a^2$</strong>：$\mathbf{r}(\varphi,\theta)=(a\sin\varphi\cos\theta,\,a\sin\varphi\sin\theta,\,a\cos\varphi)$（$0\le\varphi\le\pi,\ 0\le\theta\le 2\pi$），$dS = a^2\sin\varphi\,d\varphi\,d\theta$。</li>
+  <li><strong>半徑 $a$ 球面 $x^2+y^2+z^2=a^2$</strong>：$\mathbf{r}(\phi,\theta)=(a\sin\phi\cos\theta,\,a\sin\phi\sin\theta,\,a\cos\phi)$（$0\le\phi\le\pi,\ 0\le\theta\le 2\pi$），$dS = a^2\sin\phi\,d\phi\,d\theta$。</li>
   <li><strong>半徑 $a$ 圓柱面 $x^2+y^2=a^2$</strong>：$\mathbf{r}(\theta,z)=(a\cos\theta,\,a\sin\theta,\,z)$，$\mathbf{r}_\theta\times\mathbf{r}_z = (a\cos\theta,a\sin\theta,0)$（向外），$dS = a\,dz\,d\theta$。</li>
   <li><strong>圓錐面 $z=\sqrt{x^2+y^2}$</strong>：$\mathbf{r}(u,v)=(u\cos v,\,u\sin v,\,u)$（$u\ge 0$），$dS = \sqrt{2}\,u\,du\,dv$。</li>
   <li><strong>繞 $x$ 軸旋轉面（曲線 $y=f(x)\gt 0$）</strong>：$\mathbf{r}(x,\theta)=(x,\,f(x)\cos\theta,\,f(x)\sin\theta)$，$dS = f(x)\sqrt{1+(f'(x))^2}\,dx\,d\theta$（將於課後習題第 8 題親自驗證與第 5 課公式完全吻合）。</li>
@@ -681,7 +694,7 @@ $$\Delta S_{ij} \approx \bigl\|\bigl(\mathbf{r}_u\,\Delta u\bigr)\times\bigl(\ma
   <span class="label">🧭 參數化選型速查：如何一眼判斷該用哪一套參數？</span>
   <ul>
     <li><strong>可唯一解出單一坐標（如 $z=g(x,y)$、$x=h(y,z)$ 或 $y=k(x,z)$）</strong>：優先用顯函數參數化，面積微元直接寫 $\sqrt{1+g_x^2+g_y^2}\,dx\,dy$（若對 $y$ 或 $x$ 投影，將偏導對象對應互換即可），完全不必重新算外積。</li>
-    <li><strong>具球對稱性（球面、球冠、半球殼）</strong>：固定球坐標半徑 $\rho=a$，以天頂角 $\varphi\in[0,\pi]$ 與方位角 $\theta\in[0,2\pi]$ 為參數，直接套用 $\mathbf{r}_\varphi\times\mathbf{r}_\theta = (a\sin\varphi)\,\mathbf{r}$（指向球外）與 $dS = a^2\sin\varphi\,d\varphi\,d\theta$。</li>
+    <li><strong>具球對稱性（球面、球冠、半球殼）</strong>：固定球坐標半徑 $\rho=a$，以天頂角 $\phi\in[0,\pi]$ 與方位角 $\theta\in[0,2\pi]$ 為參數，直接套用 $\mathbf{r}_\phi\times\mathbf{r}_\theta = (a\sin\phi)\,\mathbf{r}$（指向球外）與 $dS = a^2\sin\phi\,d\phi\,d\theta$。</li>
     <li><strong>具軸對稱性（圓柱面、圓錐面、拋物面或一般旋轉面）</strong>：以圓柱角 $\theta\in[0,2\pi]$ 搭配高度 $z$ 或半徑 $r$ 為參數。特別注意圓柱面 $\mathbf{r}(\theta,z)=(a\cos\theta,a\sin\theta,z)$ 的外積順序：$\mathbf{r}_\theta\times\mathbf{r}_z = (a\cos\theta,a\sin\theta,0)$ 指向<strong>柱外</strong>，而 $\mathbf{r}_z\times\mathbf{r}_\theta$ 則指向<strong>柱內</strong>。</li>
     <li><strong>隱函數曲面 $F(x,y,z)=c$ 的局部分析</strong>：若已知曲面投影至 $xy$ 平面且 $F_z\ne 0$，由第 11 課隱函數定理得 $g_x = -F_x/F_z$、$g_y = -F_y/F_z$，代入定理 5 立得梯度形式面積微元
     $$dS = \sqrt{1 + \left(-\frac{F_x}{F_z}\right)^2 + \left(-\frac{F_y}{F_z}\right)^2}\,dx\,dy = \frac{\|\nabla F\|}{|F_z|}\,dx\,dy.$$</li>
@@ -696,20 +709,20 @@ $$\Delta S_{ij} \approx \bigl\|\bigl(\mathbf{r}_u\,\Delta u\bigr)\times\bigl(\ma
 
 <div class="box ex">
   <span class="label">✏️ 例題 12（球面參數化、外法向量與總表面積推導）</span>
-  <p>對半徑 $a\gt 0$ 的球面 $\mathbf{r}(\varphi,\theta) = (a\sin\varphi\cos\theta,\,a\sin\varphi\sin\theta,\,a\cos\varphi)$（$0\le\varphi\le\pi,\ 0\le\theta\le 2\pi$），完整計算 $\mathbf{r}_\varphi\times\mathbf{r}_\theta$（確認其指向球面外側）、面積微元 $dS$，並推導球面總面積 $4\pi a^2$。</p>
+  <p>對半徑 $a\gt 0$ 的球面 $\mathbf{r}(\phi,\theta) = (a\sin\phi\cos\theta,\,a\sin\phi\sin\theta,\,a\cos\phi)$（$0\le\phi\le\pi,\ 0\le\theta\le 2\pi$），完整計算 $\mathbf{r}_\phi\times\mathbf{r}_\theta$（確認其指向球面外側）、面積微元 $dS$，並推導球面總面積 $4\pi a^2$。</p>
   <details><summary>看完整解答</summary><div>
     <p>先算兩切向量：</p>
-    $$\mathbf{r}_\varphi = (a\cos\varphi\cos\theta,\; a\cos\varphi\sin\theta,\; -a\sin\varphi), \qquad \mathbf{r}_\theta = (-a\sin\varphi\sin\theta,\; a\sin\varphi\cos\theta,\; 0).$$
-    <p>計算外積 $\mathbf{r}_\varphi\times\mathbf{r}_\theta$：</p>
+    $$\mathbf{r}_\phi = (a\cos\phi\cos\theta,\; a\cos\phi\sin\theta,\; -a\sin\phi), \qquad \mathbf{r}_\theta = (-a\sin\phi\sin\theta,\; a\sin\phi\cos\theta,\; 0).$$
+    <p>計算外積 $\mathbf{r}_\phi\times\mathbf{r}_\theta$：</p>
     $$\begin{aligned}
-    \mathbf{r}_\varphi\times\mathbf{r}_\theta &= \begin{vmatrix}\mathbf{i} & \mathbf{j} & \mathbf{k} \\ a\cos\varphi\cos\theta & a\cos\varphi\sin\theta & -a\sin\varphi \\ -a\sin\varphi\sin\theta & a\sin\varphi\cos\theta & 0\end{vmatrix} \\
-    &= \bigl(a^2\sin^2\varphi\cos\theta,\;\; a^2\sin^2\varphi\sin\theta,\;\; a^2\sin\varphi\cos\varphi(\cos^2\theta+\sin^2\theta)\bigr) \\
-    &= (a\sin\varphi)\,\bigl(a\sin\varphi\cos\theta,\; a\sin\varphi\sin\theta,\; a\cos\varphi\bigr) = (a\sin\varphi)\,\mathbf{r}(\varphi,\theta).
+    \mathbf{r}_\phi\times\mathbf{r}_\theta &= \begin{vmatrix}\mathbf{i} & \mathbf{j} & \mathbf{k} \\ a\cos\phi\cos\theta & a\cos\phi\sin\theta & -a\sin\phi \\ -a\sin\phi\sin\theta & a\sin\phi\cos\theta & 0\end{vmatrix} \\
+    &= \bigl(a^2\sin^2\phi\cos\theta,\;\; a^2\sin^2\phi\sin\theta,\;\; a^2\sin\phi\cos\phi(\cos^2\theta+\sin^2\theta)\bigr) \\
+    &= (a\sin\phi)\,\bigl(a\sin\phi\cos\theta,\; a\sin\phi\sin\theta,\; a\cos\phi\bigr) = (a\sin\phi)\,\mathbf{r}(\phi,\theta).
     \end{aligned}$$
-    <p>因為在 $(0,\pi)$ 上 $a\sin\varphi \gt 0$，所以 $\mathbf{r}_\varphi\times\mathbf{r}_\theta$ 與位置向量 $\mathbf{r}$ 同方向，確實指向<strong>球面外側</strong>！取長度（因 $\|\mathbf{r}\|=a$ 且 $\sin\varphi\ge 0$）：</p>
-    $$\|\mathbf{r}_\varphi\times\mathbf{r}_\theta\| = (a\sin\varphi)\cdot a = a^2\sin\varphi \implies dS = a^2\sin\varphi\,d\varphi\,d\theta.$$
+    <p>因為在 $(0,\pi)$ 上 $a\sin\phi \gt 0$，所以 $\mathbf{r}_\phi\times\mathbf{r}_\theta$ 與位置向量 $\mathbf{r}$ 同方向，確實指向<strong>球面外側</strong>！取長度（因 $\|\mathbf{r}\|=a$ 且 $\sin\phi\ge 0$）：</p>
+    $$\|\mathbf{r}_\phi\times\mathbf{r}_\theta\| = (a\sin\phi)\cdot a = a^2\sin\phi \implies dS = a^2\sin\phi\,d\phi\,d\theta.$$
     <p>因此球面總表面積為</p>
-    $$\operatorname{Area}(S) = \int_0^{2\pi}\int_0^\pi a^2\sin\varphi\,d\varphi\,d\theta = 2\pi a^2\Bigl[-\cos\varphi\Bigr]_0^\pi = 4\pi a^2.$$
+    $$\operatorname{Area}(S) = \int_0^{2\pi}\int_0^\pi a^2\sin\phi\,d\phi\,d\theta = 2\pi a^2\Bigl[-\cos\phi\Bigr]_0^\pi = 4\pi a^2.$$
   </div></details>
 </div>
 
@@ -778,7 +791,7 @@ $$\Delta S_{ij} \approx \bigl\|\bigl(\mathbf{r}_u\,\Delta u\bigr)\times\bigl(\ma
   <span class="label">🔍 第一類曲面積分實戰心法：三步驟與對稱性簡化</span>
   <p>面對第一類曲面積分 $\iint_S f(x,y,z)\,dS$，建議依循固定三步驟以避免漏項：</p>
   <ol>
-    <li><strong>選最省力的參數化</strong>：若曲面能寫成單值顯函數 $z=g(x,y)$ 且投影區域簡單，直接用 $dS=\sqrt{1+g_x^2+g_y^2}\,dx\,dy$；若為完整球面、圓柱或圓錐，直接套用球／柱坐標標準微元（$a^2\sin\varphi\,d\varphi\,d\theta$、$a\,dz\,d\theta$、$\sqrt{2}\,u\,du\,dv$）。</li>
+    <li><strong>選最省力的參數化</strong>：若曲面能寫成單值顯函數 $z=g(x,y)$ 且投影區域簡單，直接用 $dS=\sqrt{1+g_x^2+g_y^2}\,dx\,dy$；若為完整球面、圓柱或圓錐，直接套用球／柱坐標標準微元（$a^2\sin\phi\,d\phi\,d\theta$、$a\,dz\,d\theta$、$\sqrt{2}\,u\,du\,dv$）。</li>
     <li><strong>善用曲面方程式化簡被積函數</strong>：在球面 $x^2+y^2+z^2=a^2$ 上，遇見 $x^2+y^2+z^2$ 可立刻代換為常數 $a^2$；在圓柱 $x^2+y^2=a^2$ 上，$x^2+y^2$ 恆為常數 $a^2$。切勿先展開再費力積分！</li>
     <li><strong>善用幾何對稱性</strong>：若曲面 $S$ 關於某坐標平面（如 $xy$ 平面 $z\mapsto -z$）對稱，則奇函數 $z$、$z^3$、$xz$ 等在 $S$ 上的第一類曲面積分必為 $0$；若 $S$ 對 $x,y,z$ 三軸具輪換對稱性（如整顆球面或正立方體），則 $\iint_S x^2\,dS = \iint_S y^2\,dS = \iint_S z^2\,dS = \frac{1}{3}\iint_S (x^2+y^2+z^2)\,dS$，經常能省下超過八成的計算量。</li>
   </ol>
@@ -802,8 +815,8 @@ $$\Delta S_{ij} \approx \bigl\|\bigl(\mathbf{r}_u\,\Delta u\bigr)\times\bigl(\ma
   <span class="label">✏️ 例題 17（球面上的第一類曲面積分與對稱性秒解）</span>
   <p>計算 $\displaystyle\iint_S z^2\,dS$，其中 $S$ 為單位球面 $x^2 + y^2 + z^2 = 1$。請同時示範<strong>球坐標直接計算</strong>與<strong>輪換對稱性秒解</strong>。</p>
   <details><summary>看完整解答</summary><div>
-    <p><strong>方法一（球坐標直接計算）</strong>：由例題 12 取 $a=1$，有 $z=\cos\varphi$ 與 $dS=\sin\varphi\,d\varphi\,d\theta$：</p>
-    $$\iint_S z^2\,dS = \int_0^{2\pi}\int_0^\pi \cos^2\varphi\sin\varphi\,d\varphi\,d\theta = 2\pi\left[-\frac{\cos^3\varphi}{3}\right]_0^\pi = 2\pi\left(\frac{1}{3} - \left(-\frac{1}{3}\right)\right) = \frac{4\pi}{3}.$$
+    <p><strong>方法一（球坐標直接計算）</strong>：由例題 12 取 $a=1$，有 $z=\cos\phi$ 與 $dS=\sin\phi\,d\phi\,d\theta$：</p>
+    $$\iint_S z^2\,dS = \int_0^{2\pi}\int_0^\pi \cos^2\phi\sin\phi\,d\phi\,d\theta = 2\pi\left[-\frac{\cos^3\phi}{3}\right]_0^\pi = 2\pi\left(\frac{1}{3} - \left(-\frac{1}{3}\right)\right) = \frac{4\pi}{3}.$$
     <p><strong>方法二（輪換對稱性秒解）</strong>：因為單位球面 $S$ 對三個坐標軸完全對稱，必有 $\iint_S x^2\,dS = \iint_S y^2\,dS = \iint_S z^2\,dS$。將三式相加，並在球面上代入 $x^2+y^2+z^2 = 1$：</p>
     $$3\iint_S z^2\,dS = \iint_S (x^2+y^2+z^2)\,dS = \iint_S 1\,dS = \operatorname{Area}(S) = 4\pi \implies \iint_S z^2\,dS = \frac{4\pi}{3}.$$
   </div></details>
@@ -813,16 +826,16 @@ $$\Delta S_{ij} \approx \bigl\|\bigl(\mathbf{r}_u\,\Delta u\bigr)\times\bigl(\ma
   <span class="label">✏️ 例題 18（均勻半球薄殼的質心與轉動慣量）</span>
   <p>一半球薄殼 $S: x^2 + y^2 + z^2 = a^2\ (z\ge 0)$ 具有常數面密度 $\rho_0 \gt 0$（總質量 $M = 2\pi a^2\rho_0$）。求此薄殼的質心坐標 $(0,0,\bar{z})$ 與對 $z$ 軸的轉動慣量 $I_z$。</p>
   <details><summary>看完整解答</summary><div>
-    <p>半球面在球坐標下為 $0\le\varphi\le\frac{\pi}{2}$、$0\le\theta\le 2\pi$，且 $z=a\cos\varphi$、$x^2+y^2=a^2\sin^2\varphi$、$dS = a^2\sin\varphi\,d\varphi\,d\theta$。由對稱性知 $\bar{x}=\bar{y}=0$。</p>
+    <p>半球面在球坐標下為 $0\le\phi\le\frac{\pi}{2}$、$0\le\theta\le 2\pi$，且 $z=a\cos\phi$、$x^2+y^2=a^2\sin^2\phi$、$dS = a^2\sin\phi\,d\phi\,d\theta$。由對稱性知 $\bar{x}=\bar{y}=0$。</p>
     <p><strong>第一步：求質心高度 $\bar{z}$。</strong></p>
-    $$\iint_S z\rho_0\,dS = \rho_0\int_0^{2\pi}\int_0^{\pi/2} (a\cos\varphi)\,a^2\sin\varphi\,d\varphi\,d\theta = 2\pi\rho_0 a^3\left[\frac{\sin^2\varphi}{2}\right]_0^{\pi/2} = \pi\rho_0 a^3.$$
+    $$\iint_S z\rho_0\,dS = \rho_0\int_0^{2\pi}\int_0^{\pi/2} (a\cos\phi)\,a^2\sin\phi\,d\phi\,d\theta = 2\pi\rho_0 a^3\left[\frac{\sin^2\phi}{2}\right]_0^{\pi/2} = \pi\rho_0 a^3.$$
     <p>除以總質量 $M = 2\pi a^2\rho_0$，得</p>
     $$\bar{z} = \frac{\pi\rho_0 a^3}{2\pi\rho_0 a^2} = \frac{a}{2}.$$
     <p>（有趣對照：實心半球體的質心高度是 $\frac{3}{8}a$，薄殼質量集中在球面上方較高處，故質心抬升至 $\frac{a}{2}$！）</p>
     <p><strong>第二步：求對 $z$ 軸轉動慣量 $I_z$。</strong></p>
     $$\begin{aligned}
-    I_z &= \iint_S (x^2+y^2)\rho_0\,dS = \rho_0\int_0^{2\pi}\int_0^{\pi/2} (a^2\sin^2\varphi)\,a^2\sin\varphi\,d\varphi\,d\theta \\
-    &= 2\pi\rho_0 a^4 \int_0^{\pi/2} (1 - \cos^2\varphi)\sin\varphi\,d\varphi = 2\pi\rho_0 a^4\left[-\cos\varphi + \frac{\cos^3\varphi}{3}\right]_0^{\pi/2} \\
+    I_z &= \iint_S (x^2+y^2)\rho_0\,dS = \rho_0\int_0^{2\pi}\int_0^{\pi/2} (a^2\sin^2\phi)\,a^2\sin\phi\,d\phi\,d\theta \\
+    &= 2\pi\rho_0 a^4 \int_0^{\pi/2} (1 - \cos^2\phi)\sin\phi\,d\phi = 2\pi\rho_0 a^4\left[-\cos\phi + \frac{\cos^3\phi}{3}\right]_0^{\pi/2} \\
     &= 2\pi\rho_0 a^4\cdot\frac{2}{3} = \frac{4}{3}\pi\rho_0 a^4 = \frac{2}{3}M a^2.
     \end{aligned}$$
   </div></details>
@@ -947,7 +960,7 @@ $$\Delta S_{ij} \approx \bigl\|\bigl(\mathbf{r}_u\,\Delta u\bigr)\times\bigl(\ma
   <line x1="482.0" y1="146.0" x2="482.0" y2="104.0" stroke="#1e3a8a" stroke-width="2.4" marker-end="url(#g4-b)"/>
   <line x1="482.0" y1="146.0" x2="482.0" y2="188.0" stroke="#dc2626" stroke-width="2.4" marker-end="url(#g4-r)"/>
   <text x="490.0" y="112.0" font-size="11.5" font-weight="700" fill="#1e3a8a">+n (出發)</text>
-  <text x="490.0" y="188.0" font-size="11.5" font-weight="700" fill="#dc2626">−n (繞一圈翻轉)</text>
+  <text x="480.0" y="188.0" font-size="11.5" font-weight="700" fill="#dc2626">−n (繞一圈翻轉)</text>
   <text x="438" y="238" text-anchor="middle" font-size="11.5" fill="#475569">沿中線繞一圈回到原點，法向量竟翻轉成 −n！</text>
 </svg>
   <figcaption>圖 4：左圖為可定向曲面（半球殼），沿曲面上任意封閉路徑移動單位法向量 $\mathbf{n}$，回到原點時方向始終一致；右圖為不可定向的 Möbius 帶（經精確三維參數投影繪製），沿中線繞行一圈回到起點時，法向量從藍色 $+\mathbf{n}$ 翻轉為紅色 $-\mathbf{n}$。</figcaption>
@@ -1065,7 +1078,7 @@ $$\Delta S_{ij} \approx \bigl\|\bigl(\mathbf{r}_u\,\Delta u\bigr)\times\bigl(\ma
   <p>計算第二類曲面積分 $\iint_S \mathbf{F}\cdot d\mathbf{S}$ 時，依照以下三類標準曲面的法向量特徵，搭配「挑一點代入檢驗方向」就能徹底杜絕正負號錯誤：</p>
   <ul>
     <li><strong>顯函數曲面 $z = g(x,y)$</strong>：自然外積 $\mathbf{r}_x\times\mathbf{r}_y = (-g_x,\,-g_y,\,1)$ 的 $z$ 分量恆為 $+1 \gt 0$，必為<strong>向上</strong>；若題目要求「向下」（例如封閉區域的底蓋），立刻取相反向量 $(g_x,\,g_y,\,-1)$。同理，若曲面表為 $y = h(x,z)$，向量 $(-h_x,\,1,\,-h_z)$ 恆朝 $+y$ 方向；若表為 $x = k(y,z)$，向量 $(1,\,-k_y,\,-k_z)$ 恆朝 $+x$ 方向。</li>
-    <li><strong>球面 $x^2+y^2+z^2 = a^2$</strong>：以球坐標 $\mathbf{r}(\varphi,\theta)$ 參數化時，$\mathbf{r}_\varphi\times\mathbf{r}_\theta = (a\sin\varphi)\,\mathbf{r}$ 恆與位置向量同向，必為<strong>向外</strong>；實際計算時若能直接寫出單位外法向量 $\mathbf{n} = \dfrac{1}{a}(x,y,z)$ 並化簡 $\mathbf{F}\cdot\mathbf{n}$，往往比展開三角函數外積更快（見例題 20 與課後習題第 9 題）。</li>
+    <li><strong>球面 $x^2+y^2+z^2 = a^2$</strong>：以球坐標 $\mathbf{r}(\phi,\theta)$ 參數化時，$\mathbf{r}_\phi\times\mathbf{r}_\theta = (a\sin\phi)\,\mathbf{r}$ 恆與位置向量同向，必為<strong>向外</strong>；實際計算時若能直接寫出單位外法向量 $\mathbf{n} = \dfrac{1}{a}(x,y,z)$ 並化簡 $\mathbf{F}\cdot\mathbf{n}$，往往比展開三角函數外積更快（見例題 20 與課後習題第 9 題）。</li>
     <li><strong>圓柱面 $x^2+y^2 = a^2$</strong>：以柱坐標 $\mathbf{r}(\theta,z) = (a\cos\theta,\,a\sin\theta,\,z)$ 參數化時，$\mathbf{r}_\theta = (-a\sin\theta,\,a\cos\theta,\,0)$、$\mathbf{r}_z = (0,0,1)$，外積 $\mathbf{r}_\theta\times\mathbf{r}_z = (a\cos\theta,\,a\sin\theta,\,0)$ 指向遠離 $z$ 軸的<strong>外側</strong>（單位外法向量即 $\mathbf{n} = (\frac{x}{a},\,\frac{y}{a},\,0)$）；切記若把順序寫成 $\mathbf{r}_z\times\mathbf{r}_\theta$ 則會反轉為朝內。</li>
   </ul>
 </div>
@@ -1093,9 +1106,9 @@ $$\Delta S_{ij} \approx \bigl\|\bigl(\mathbf{r}_u\,\Delta u\bigr)\times\bigl(\ma
     $$\mathbf{F}\cdot\mathbf{n} = \frac{\mathbf{r}}{a^3}\cdot\frac{\mathbf{r}}{a} = \frac{\|\mathbf{r}\|^2}{a^4} = \frac{a^2}{a^4} = \frac{1}{a^2} \quad (\text{常數！}).$$
     <p>因此直接由幾何面積立得總通量：</p>
     $$\iint_{S_a} \mathbf{F}\cdot d\mathbf{S} = \iint_{S_a} \frac{1}{a^2}\,dS = \frac{1}{a^2}\cdot \operatorname{Area}(S_a) = \frac{1}{a^2}\cdot(4\pi a^2) = 4\pi.$$
-    <p><strong>參數公式驗算</strong>：採用例題 12 的球面參數化 $\mathbf{r}(\varphi,\theta)$（已知 $\mathbf{r}_\varphi\times\mathbf{r}_\theta = (a\sin\varphi)\,\mathbf{r}$ 指向球外），代入定理 6 得</p>
-    $$\mathbf{F}\bigl(\mathbf{r}(\varphi,\theta)\bigr)\cdot(\mathbf{r}_\varphi\times\mathbf{r}_\theta) = \frac{\mathbf{r}}{a^3}\cdot(a\sin\varphi\,\mathbf{r}) = \frac{a\sin\varphi\cdot\|\mathbf{r}\|^2}{a^3} = \frac{a^3\sin\varphi}{a^3} = \sin\varphi,$$
-    $$\iint_{S_a} \mathbf{F}\cdot d\mathbf{S} = \int_0^{2\pi}\int_0^\pi \sin\varphi\,d\varphi\,d\theta = 2\pi\Bigl[-\cos\varphi\Bigr]_0^\pi = 2\pi\bigl(1 - (-1)\bigr) = 4\pi.$$
+    <p><strong>參數公式驗算</strong>：採用例題 12 的球面參數化 $\mathbf{r}(\phi,\theta)$（已知 $\mathbf{r}_\phi\times\mathbf{r}_\theta = (a\sin\phi)\,\mathbf{r}$ 指向球外），代入定理 6 得</p>
+    $$\mathbf{F}\bigl(\mathbf{r}(\phi,\theta)\bigr)\cdot(\mathbf{r}_\phi\times\mathbf{r}_\theta) = \frac{\mathbf{r}}{a^3}\cdot(a\sin\phi\,\mathbf{r}) = \frac{a\sin\phi\cdot\|\mathbf{r}\|^2}{a^3} = \frac{a^3\sin\phi}{a^3} = \sin\phi,$$
+    $$\iint_{S_a} \mathbf{F}\cdot d\mathbf{S} = \int_0^{2\pi}\int_0^\pi \sin\phi\,d\phi\,d\theta = 2\pi\Bigl[-\cos\phi\Bigr]_0^\pi = 2\pi\bigl(1 - (-1)\bigr) = 4\pi.$$
     <p><strong>深刻物理意義</strong>：半徑 $a$ 完全消去，總通量恆為 $4\pi$！這正是靜電學中點電荷高斯定律的幾何核心——我們將在下一課第 17 課藉由 Gauss 散度定理把這個現象推廣至任意包圍原點的封閉曲面。</p>
   </div></details>
 </div>
@@ -1125,7 +1138,7 @@ $$\Delta S_{ij} \approx \bigl\|\bigl(\mathbf{r}_u\,\Delta u\bigr)\times\bigl(\ma
     <li><strong>未檢查曲線是否封閉、或把順時針直接當正定向</strong>：Green 定理只適用於<strong>封閉曲線</strong>（開放曲線必須先補上一段簡單線段閉合，再扣除該補段積分，見課後習題第 2 題）；若題目給順時針，務必補負號！</li>
     <li><strong>在包含奇異點的區域內直接套用 Green 定理</strong>：例如分母含 $x^2+y^2$ 且區域包住原點 $(0,0)$ 時，$\mathbf{F}$ 在圓盤內並非 $C^1$，絕不可直接寫 $\iint_D (Q_x - P_y)\,dA = 0$，必須挖去小圓 $C_\varepsilon$ 改用多連通 Green 定理。</li>
     <li><strong>混淆第一類曲面積分（$dS$）與第二類通量積分（$d\mathbf{S}$）</strong>：第一類被積函數是純量 $f$，乘的是<strong>純量長度</strong> $\|\mathbf{r}_u\times\mathbf{r}_v\|$，與法向量正負無關；第二類被積對象是向量場 $\mathbf{F}$，與<strong>向量</strong> $\mathbf{r}_u\times\mathbf{r}_v$ 做內積，方向相反會導致答案差一個負號。</li>
-    <li><strong>計算通量時忘了檢查 $\mathbf{r}_u\times\mathbf{r}_v$ 朝內還是朝外</strong>：交換外積順序（例如寫成 $\mathbf{r}_\theta\times\mathbf{r}_\varphi$ 而非 $\mathbf{r}_\varphi\times\mathbf{r}_\theta$）會讓法向量反號。永遠用一個具體曲面上點做單點檢驗！</li>
+    <li><strong>計算通量時忘了檢查 $\mathbf{r}_u\times\mathbf{r}_v$ 朝內還是朝外</strong>：交換外積順序（例如寫成 $\mathbf{r}_\theta\times\mathbf{r}_\phi$ 而非 $\mathbf{r}_\phi\times\mathbf{r}_\theta$）會讓法向量反號。永遠用一個具體曲面上點做單點檢驗！</li>
     <li><strong>顯函數曲面 $z=g(x,y)$ 漏掉把被積函數中的 $z$ 替換為 $g(x,y)$</strong>：轉成 $xy$ 平面投影區域 $D$ 上的二重積分後，積分式內不得再殘留 $z$，必須一律代換成 $g(x,y)$。</li>
   </ol>
 </div>
@@ -1134,11 +1147,11 @@ $$\Delta S_{ij} \approx \bigl\|\bigl(\mathbf{r}_u\,\Delta u\bigr)\times\bigl(\ma
   <span class="label">✏️ 例題 22（雙重易錯反例剖析：奇異點誤套 Green 定理與法向量外積反轉）</span>
   <ol>
     <li>某同學計算 $\displaystyle\oint_C \frac{-y\,dx + x\,dy}{x^2+y^2}$（$C$ 為逆時針單位圓）時寫道：「算出 $Q_x - P_y = 0$，套用 Green 定理得 $\iint_D 0\,dA = 0$。」請精準指出其邏輯漏洞。</li>
-    <li>另一同學計算例題 20 中 $\mathbf{F}=\mathbf{r}/\|\mathbf{r}\|^3$ 向外穿過半徑 $a$ 球面的通量時，寫了參數化 $\mathbf{r}(\varphi,\theta)$，但外積順序寫成 $\mathbf{r}_\theta\times\mathbf{r}_\varphi$，最後算出 $-4\pi$。請用單點檢驗法指出問題並修正。</li>
+    <li>另一同學計算例題 20 中 $\mathbf{F}=\mathbf{r}/\|\mathbf{r}\|^3$ 向外穿過半徑 $a$ 球面的通量時，寫了參數化 $\mathbf{r}(\phi,\theta)$，但外積順序寫成 $\mathbf{r}_\theta\times\mathbf{r}_\phi$，最後算出 $-4\pi$。請用單點檢驗法指出問題並修正。</li>
   </ol>
   <details><summary>看完整解答</summary><div>
     <p><strong>(1)</strong> Green 定理要求向量場 $\mathbf{F}=(P,Q)$ 在包含整個閉區域 $D=\{x^2+y^2\le 1\}$ 的開集上皆為 $C^1$ 向量場。然而本題 $\mathbf{F}$ 在圓盤內部的原點 $(0,0)$ 處分母為零、沒有定義（也不連續），違反 Green 定理的適用前提！正確做法如例題 5，挖洞改套多連通 Green 定理或直接參數化，得正確環量 $2\pi$。</p>
-    <p><strong>(2)</strong> 由例題 12 已知 $\mathbf{r}_\varphi\times\mathbf{r}_\theta = (a\sin\varphi)\,\mathbf{r}(\varphi,\theta)$，取赤道點 $(\varphi,\theta)=(\frac{\pi}{2},0)$ 對應空間點 $(a,0,0)$，此時 $\mathbf{r}_\varphi\times\mathbf{r}_\theta = (a^2,0,0)$ 指向 $+x$ 方向（<strong>朝外</strong>）。若反序計算 $\mathbf{r}_\theta\times\mathbf{r}_\varphi = -(\mathbf{r}_\varphi\times\mathbf{r}_\theta)$，在點 $(a,0,0)$ 處得 $(-a^2,0,0)$，實際指向球心內部（<strong>朝內</strong>）！因題目要求「向外」通量，故應將內積結果乘以 $-1$（或改用 $\mathbf{r}_\varphi\times\mathbf{r}_\theta$），修正回正確答案 $+4\pi$。</p>
+    <p><strong>(2)</strong> 由例題 12 已知 $\mathbf{r}_\phi\times\mathbf{r}_\theta = (a\sin\phi)\,\mathbf{r}(\phi,\theta)$，取赤道點 $(\phi,\theta)=(\frac{\pi}{2},0)$ 對應空間點 $(a,0,0)$，此時 $\mathbf{r}_\phi\times\mathbf{r}_\theta = (a^2,0,0)$ 指向 $+x$ 方向（<strong>朝外</strong>）。若反序計算 $\mathbf{r}_\theta\times\mathbf{r}_\phi = -(\mathbf{r}_\phi\times\mathbf{r}_\theta)$，在點 $(a,0,0)$ 處得 $(-a^2,0,0)$，實際指向球心內部（<strong>朝內</strong>）！因題目要求「向外」通量，故應將內積結果乘以 $-1$（或改用 $\mathbf{r}_\phi\times\mathbf{r}_\theta$），修正回正確答案 $+4\pi$。</p>
   </div></details>
 </div>
 
@@ -1198,7 +1211,14 @@ $$\Delta S_{ij} \approx \bigl\|\bigl(\mathbf{r}_u\,\Delta u\bigr)\times\bigl(\ma
     <li>因採<strong>順時針</strong>（負定向），前面補負號。三角形為 $0\le x\le 2,\ 0\le y\le \frac{x}{2}$，且 $Q_x - P_y = 2x - x = x$：
     $$-\int_0^2\int_0^{x/2} x\,dy\,dx = -\int_0^2 \frac{x^2}{2}\,dx = -\left[\frac{x^3}{6}\right]_0^2 = -\frac{4}{3}.$$</li>
     <li>沿底邊 $x$ 軸（$y=0$）從左到右走時 $y\,dx = 0$；沿上方擺線從右（$t=2\pi$）走到左（$t=0$）才構成逆時針正定向！故
-    $$A = -\oint_{\partial D} y\,dx = -\int_{2\pi}^0 y(t)\,x'(t)\,dt = \int_0^{2\pi} a(1-\cos t)\cdot a(1-\cos t)\,dt = a^2\int_0^{2\pi}\left(1 - 2\cos t + \frac{1+\cos 2t}{2}\right)dt = a^2\cdot\frac{3}{2}\cdot 2\pi = 3\pi a^2.$$</li>
+    $$\begin{aligned}
+A &= -\oint_{\partial D} y\,dx \\[4pt]
+&= -\int_{2\pi}^0 y(t)\,x'(t)\,dt \\[4pt]
+&= \int_0^{2\pi} a(1-\cos t)\cdot a(1-\cos t)\,dt \\[4pt]
+&= a^2\int_0^{2\pi}\left(1 - 2\cos t + \frac{1+\cos 2t}{2}\right)\,dt \\[4pt]
+&= a^2\cdot\frac{3}{2}\cdot 2\pi \\[4pt]
+&= 3\pi a^2.
+\end{aligned}$$</li>
     <li>計算二維散度：$\nabla\cdot\mathbf{F} = (1+y^2) + (1+x^2) = 2 + x^2 + y^2$。由定理 3 轉極坐標：
     $$\int_0^{2\pi}\int_0^1 (2+r^2)\,r\,dr\,d\theta = 2\pi\left[r^2 + \frac{r^4}{4}\right]_0^1 = 2\pi\cdot\frac{5}{4} = \frac{5\pi}{2}.$$</li>
     <li>改寫為 $z = g(x,y) = 6 - 2x - 3y$，則 $g_x=-2,\,g_y=-3$，$dS = \sqrt{1+4+9}\,dA = \sqrt{14}\,dA$。投影至 $xy$ 平面為直角三角形（$x$ 截距 $3$、$y$ 截距 $2$，面積為 $\frac{1}{2}\cdot 3\cdot 2 = 3$），故曲面面積為 $3\sqrt{14}$。</li>
@@ -1226,8 +1246,8 @@ $$\Delta S_{ij} \approx \bigl\|\bigl(\mathbf{r}_u\,\Delta u\bigr)\times\bigl(\ma
   <li><strong>上半球面外向通量</strong>：求向量場 $\mathbf{F}(x,y,z) = (y,\,-x,\,z)$ 穿過上半球面 $x^2 + y^2 + z^2 = 4\ (z\ge 0)$（取向上／向外法向量）的通量。</li>
   <li><strong>第一卦限平面截面通量</strong>：求向量場 $\mathbf{F}(x,y,z) = (x,\,y,\,z)$ 穿過平面 $x + y + z = 1$ 位於第一卦限三角形部分（取向上法向量）的通量。</li>
   <li><strong>封閉單位立方體的總外向通量</strong>：逐面計算向量場 $\mathbf{F}(x,y,z) = (x^2,\,y^2,\,z^2)$ 向外穿過單位立方體 $[0,1]^3$ 六個表面的總通量。</li>
-  <li><strong>【進階證明】二維第二 Green 恆等式</strong>：延續例題 23 的二維第一 Green 恆等式，設 $u, v\in C^2(D)$ 定義在滿足 Green 定理條件的閉有界區域 $D\subset\mathbb{R}^2$ 上，證明<strong>二維第二 Green 恆等式</strong>：
-  $$\iint_D (u\,\Delta v - v\,\Delta u)\,dA = \oint_{\partial D}\left(u\frac{\partial v}{\partial n} - v\frac{\partial u}{\partial n}\right)ds.$$</li>
+  <li><strong>【進階證明】二維第二 Green 恆等式</strong>：延續例題 23 的二維第一 Green 恆等式，設 $D\subset\mathbb{R}^2$ 為滿足 Green 定理條件的閉有界區域，$u, v$ 在包含 $D$ 的開集上為 $C^2$，證明<strong>二維第二 Green 恆等式</strong>：
+  $$\iint_D (u\,\Delta v - v\,\Delta u)\,dA = \oint_{\partial D}\left(u\frac{\partial v}{\partial n} - v\frac{\partial u}{\partial n}\right)\,ds.$$</li>
 </ol>
 
 <details><summary>看課後習題完整解答</summary><div>
@@ -1237,7 +1257,7 @@ $$\Delta S_{ij} \approx \bigl\|\bigl(\mathbf{r}_u\,\Delta u\bigr)\times\bigl(\ma
     <li>補上線段 $L: (-1,0)\to(1,0)$（$y=0,\,dy=0$）使 $C\cup L$ 成為逆時針閉迴路，圍住上半單位圓盤 $D$（面積 $\frac{\pi}{2}$）。計算 $Q_x - P_y = 1 - (-1) = 2$，由 Green 定理得 $\oint_{C\cup L} = \iint_D 2\,dA = 2\cdot\frac{\pi}{2} = \pi$。而底邊線積分為 $\int_L = \int_{-1}^1 x^3\,dx = 0$（奇函數），故 $\displaystyle\int_C = \pi - 0 = \pi$。</li>
     <li>兩奇異點 $(0,0)$ 與 $(3,0)$ 皆位於大圓 $x^2+y^2=25$ 內部。在兩點周圍各挖一個互不相交的小圓 $C_1, C_2$（取逆時針為 $C_1^+, C_2^+$）。在雙孔區域內 $Q_x - P_y \equiv 0$，由多連通 Green 定理得 $\oint_C = \oint_{C_1^+} + \oint_{C_2^+}$。在 $C_1^+$ 上第二項無奇異點（積分為 $0$），第一項給出 $2\pi$；在 $C_2^+$ 上第一項無奇異點（積分為 $0$），第二項給出 $2\cdot 2\pi = 4\pi$。總環量為 $2\pi + 4\pi = 6\pi$。</li>
     <li>由 $x=r\cos\theta,\,y=r\sin\theta$ 得 $dx=(r'\cos\theta-r\sin\theta)\,d\theta$、$dy=(r'\sin\theta+r\cos\theta)\,d\theta$，展開即得 $x\,dy - y\,dx = r^2(\cos^2\theta+\sin^2\theta)\,d\theta = r^2\,d\theta$。代入心臟線 $r=1+\cos\theta$：
-    $$A = \frac{1}{2}\int_0^{2\pi}(1+\cos\theta)^2\,d\theta = \frac{1}{2}\int_0^{2\pi}\left(1 + 2\cos\theta + \frac{1+\cos 2\theta}{2}\right)d\theta = \frac{1}{2}\cdot\frac{3}{2}\cdot 2\pi = \frac{3\pi}{2}.$$</li>
+    $$A = \frac{1}{2}\int_0^{2\pi}(1+\cos\theta)^2\,d\theta = \frac{1}{2}\int_0^{2\pi}\left(1 + 2\cos\theta + \frac{1+\cos 2\theta}{2}\right)\,d\theta = \frac{1}{2}\cdot\frac{3}{2}\cdot 2\pi = \frac{3\pi}{2}.$$</li>
     <li>計算二維散度：$\nabla\cdot\mathbf{F} = 2x + 2y$。由區域對稱性（$-1\le x\le 1,\ x^2\le y\le 1$），奇函數 $2x$ 積分為 $0$：
     $$\iint_D (2x+2y)\,dA = \int_{-1}^1\int_{x^2}^1 2y\,dy\,dx = \int_{-1}^1 (1 - x^4)\,dx = 2\left[x - \frac{x^5}{5}\right]_0^1 = \frac{8}{5}.$$</li>
     <li>由例題 13 知圓錐 $z=\sqrt{x^2+y^2}$ 在極坐標下 $z=r$ 且 $dS = \sqrt{2}\,r\,dr\,d\theta$（$0\le r\le 2,\ 0\le\theta\le 2\pi$）：
@@ -1246,8 +1266,8 @@ $$\Delta S_{ij} \approx \bigl\|\bigl(\mathbf{r}_u\,\Delta u\bigr)\times\bigl(\ma
     <li>計算偏導向量：$\mathbf{r}_x = (1,\,f'(x)\cos\theta,\,f'(x)\sin\theta)$、$\mathbf{r}_\theta = (0,\,-f(x)\sin\theta,\,f(x)\cos\theta)$。求外積：
     $$\mathbf{r}_x\times\mathbf{r}_\theta = \bigl(f(x)f'(x),\; -f(x)\cos\theta,\; -f(x)\sin\theta\bigr).$$
     取長度（因 $f(x)\gt 0$）：$\|\mathbf{r}_x\times\mathbf{r}_\theta\| = \sqrt{f^2(f')^2 + f^2(\cos^2\theta+\sin^2\theta)} = f(x)\sqrt{1+(f'(x))^2}$。對 $\theta\in[0,2\pi]$ 積分立得 $\operatorname{Area}(S) = \displaystyle\int_a^b 2\pi f(x)\sqrt{1+(f'(x))^2}\,dx$。</li>
-    <li>在半徑 $2$ 的球面上，向外單位法向量為 $\mathbf{n}=\frac{1}{2}(x,y,z)$，故 $\mathbf{F}\cdot\mathbf{n} = \frac{1}{2}(xy - xy + z^2) = \frac{1}{2}z^2 = 2\cos^2\varphi$。代入球面 $dS = 4\sin\varphi\,d\varphi\,d\theta$（$0\le\varphi\le\frac{\pi}{2}$）：
-    $$\Phi = \int_0^{2\pi}\int_0^{\pi/2} 2\cos^2\varphi\cdot 4\sin\varphi\,d\varphi\,d\theta = 16\pi\left[-\frac{\cos^3\varphi}{3}\right]_0^{\pi/2} = \frac{16\pi}{3}.$$</li>
+    <li>在半徑 $2$ 的球面上，向外單位法向量為 $\mathbf{n}=\frac{1}{2}(x,y,z)$，故 $\mathbf{F}\cdot\mathbf{n} = \frac{1}{2}(xy - xy + z^2) = \frac{1}{2}z^2 = 2\cos^2\phi$。代入球面 $dS = 4\sin\phi\,d\phi\,d\theta$（$0\le\phi\le\frac{\pi}{2}$）：
+    $$\Phi = \int_0^{2\pi}\int_0^{\pi/2} 2\cos^2\phi\cdot 4\sin\phi\,d\phi\,d\theta = 16\pi\left[-\frac{\cos^3\phi}{3}\right]_0^{\pi/2} = \frac{16\pi}{3}.$$</li>
     <li>改寫為 $z = g(x,y) = 1 - x - y$，向上法向量 $(-g_x,-g_y,1) = (1,1,1)$。在曲面上 $\mathbf{F}\cdot(1,1,1) = x + y + z = 1$（常數！）。投影區域為第一象限直角三角形（面積 $\frac{1}{2}$），故通量為 $1\cdot\dfrac{1}{2} = \dfrac{1}{2}$。</li>
     <li>分別計算六個面的外向通量：
       <ul>
@@ -1261,7 +1281,7 @@ $$\Delta S_{ij} \approx \bigl\|\bigl(\mathbf{r}_u\,\Delta u\bigr)\times\bigl(\ma
     將 $u$ 與 $v$ 角色互換再寫一次：
     $$\iint_D (v\,\Delta u + \nabla v\cdot\nabla u)\,dA = \oint_{\partial D} v\frac{\partial u}{\partial n}\,ds.$$
     因為內積對稱（$\nabla u\cdot\nabla v = \nabla v\cdot\nabla u$），兩式相減，梯度內積項完全抵消，即證得二維第二 Green 恆等式：
-    $$\iint_D (u\,\Delta v - v\,\Delta u)\,dA = \oint_{\partial D}\left(u\frac{\partial v}{\partial n} - v\frac{\partial u}{\partial n}\right)ds. \quad \blacksquare$$</li>
+    $$\iint_D (u\,\Delta v - v\,\Delta u)\,dA = \oint_{\partial D}\left(u\frac{\partial v}{\partial n} - v\frac{\partial u}{\partial n}\right)\,ds. \quad \blacksquare$$</li>
   </ol>
 </div></details>
 
@@ -1273,7 +1293,7 @@ $$\Delta S_{ij} \approx \bigl\|\bigl(\mathbf{r}_u\,\Delta u\bigr)\times\bigl(\ma
   <tr><td>一、二維旋度與散度</td><td>旋度 $Q_x - P_y$（單位面積環量）；散度 $P_x + Q_y$（單位面積通量）</td><td>需 $C^1$ 向量場；旋度測旋轉、散度測源／匯</td></tr>
   <tr><td>二、Green 定理（環量與面積）</td><td>$\oint_{\partial D}(P\,dx+Q\,dy)=\iint_D (Q_x-P_y)\,dA$；$A=\frac{1}{2}\oint(x\,dy-y\,dx)$</td><td>已完整證明 Type I/II、有限分割、可內逼近區域之極限（以內逼近存在為前提）、多連通切割橋歸納與面積公式（Jordan 曲線定理與拓撲存在性不證）；含奇異點須挖洞</td></tr>
   <tr><td>三、通量形式與位勢補證</td><td>$\oint_{\partial D}\mathbf{F}\cdot\mathbf{n}\,ds=\iint_D(\nabla\cdot\mathbf{F})\,dA$；單連通 $Q_x=P_y\implies\mathbf{F}=\nabla f$</td><td>呼應第 15 課定理 6 版本 C（承定理 1 範圍）；點源場例題 11 警示含原點不可盲套二維散度</td></tr>
-  <tr><td>四、參數曲面與第一類積分</td><td>$dS=\|\mathbf{r}_u\times\mathbf{r}_v\|\,du\,dv$；顯函數 $dS=\sqrt{1+g_x^2+g_y^2}\,dA$；$\iint_S f\,dS$</td><td>已由第 14 課定理 5 嚴格證明參數化無關性與定向無關性；熟記球面 $a^2\sin\varphi$、圓柱 $a$、圓錐 $\sqrt{2}u$ 微元</td></tr>
+  <tr><td>四、參數曲面與第一類積分</td><td>$dS=\|\mathbf{r}_u\times\mathbf{r}_v\|\,du\,dv$；顯函數 $dS=\sqrt{1+g_x^2+g_y^2}\,dA$；$\iint_S f\,dS$</td><td>已由第 14 課定理 5 嚴格證明參數化無關性與定向無關性；熟記球面 $a^2\sin\phi$、圓柱 $a$、圓錐 $\sqrt{2}u$ 微元</td></tr>
   <tr><td>五、曲面定向與通量積分</td><td>$\iint_S \mathbf{F}\cdot d\mathbf{S} = \iint_D \mathbf{F}\cdot(\mathbf{r}_u\times\mathbf{r}_v)\,du\,dv$；顯函數向上 $(-g_x,-g_y,1)$</td><td>已由第 14 課定理 5 嚴格證明保向無關與反向變號；Möbius 帶不可定向；算通量前必做單點法向檢驗</td></tr>
 </table>
 

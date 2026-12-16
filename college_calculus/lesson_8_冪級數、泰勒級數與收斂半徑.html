@@ -220,7 +220,7 @@
   <p>設 $\{f_n\}$ 為閉區間 $[a,b]$ 上的連續函數列，且 $f_n\rightrightarrows f$ 於 $[a,b]$，則 $f$ 在 $[a,b]$ 上連續（故黎曼可積），且極限與積分可交換：</p>
   $$\lim_{n\to\infty}\int_a^b f_n(x)\,dx = \int_a^b f(x)\,dx.$$
   <p>等價地，若連續函數項級數 $\sum_{n=1}^\infty u_n(x)$ 在 $[a,b]$ 上均勻收斂於 $S(x)$，則可逐項積分：</p>
-  $$\int_a^b \left(\sum_{n=1}^\infty u_n(x)\right)dx = \sum_{n=1}^\infty \int_a^b u_n(x)\,dx.$$
+  $$\int_a^b \left(\sum_{n=1}^\infty u_n(x)\right)\,dx = \sum_{n=1}^\infty \int_a^b u_n(x)\,dx.$$
   <details><summary>展開完整證明</summary><div>
     <p><strong>證明：</strong>由定理 2 知 $f$ 在 $[a,b]$ 上連續，由<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">本冊第 4 課〈黎曼積分嚴格理論與系統積分技巧〉</a>知 $f$ 黎曼可積。記 $M_n = \sup_{x\in[a,b]}|f_n(x)-f(x)|$，因均勻收斂有 $\lim_{n\to\infty} M_n = 0$。由定積分的三角不等式得
     $$\left|\int_a^b f_n(x)\,dx - \int_a^b f(x)\,dx\right| = \left|\int_a^b \bigl(f_n(x)-f(x)\bigr)\,dx\right| \le \int_a^b |f_n(x)-f(x)|\,dx \le M_n(b-a).$$
@@ -228,7 +228,7 @@
   </div></details>
 </div>
 
-<p>至於「逐項微分」，單靠 $f_n\rightrightarrows f$ 還不夠（例如 $f_n(x)=\frac{\sin(nx)}{n}$ 在 $\mathbb{R}$ 上均勻收斂於 $0$，但導數 $f_n'(x)=\cos(nx)$ 在 $x=0$ 處恆為 $1\ne 0$，且在一般點震盪不收斂！），一般函數列需要額外要求<strong>導函數列 $\{f_n'\}$ 本身均勻收斂</strong>才保證 $(\lim f_n)' = \lim f_n'$。針對本課主角——冪級數，我們將在第三節用定理 3 與微積分基本定理給出完全獨立且乾淨的逐項微分證明。</p>
+<p>至於「逐項微分」，單靠 $f_n\rightrightarrows f$ 還不夠（例如 $f_n(x)=\frac{\sin(nx)}{n}$ 在 $\mathbb{R}$ 上均勻收斂於 $0$，但導數 $f_n'(x)=\cos(nx)$ 在 $x=0$ 處恆為 $1\ne 0$，且在一般點振盪不收斂！），一般函數列需要額外要求<strong>導函數列 $\{f_n'\}$ 本身均勻收斂</strong>才保證 $(\lim f_n)' = \lim f_n'$。針對本課主角——冪級數，我們將在第三節用定理 3 與微積分基本定理給出完全獨立且乾淨的逐項微分證明。</p>
 
 <div class="box ex">
   <span class="label">✏️ 例題 4（均勻收斂級數的連續性與逐項積分應用）</span>
@@ -510,7 +510,7 @@
     <p><strong>第一步（平移與縮放化歸）</strong>：先處理右端點 $x=a+R$。作變數代換 $t = \dfrac{x-a}{R}$（即 $x = a + Rt$），並記 $d_n = c_n R^n$，則
     $$S(x) = \sum_{n=0}^\infty c_n(Rt)^n = \sum_{n=0}^\infty d_n t^n =: f(t).$$
     當 $x\to(a+R)^-$ 時 $t\to 1^-$，且「原級數在 $x=a+R$ 收斂」即「常數級數 $\sum_{n=0}^\infty d_n$ 收斂」。至於左端點 $x=a-R$，只需改令 $t = -\dfrac{x-a}{R}$（即 $x = a - Rt$）與 $\tilde{d}_n = (-1)^n c_n R^n = c_n(-R)^n$，則 $S(x) = \sum_{n=0}^\infty \tilde{d}_n t^n$，且 $x\to(a-R)^+$ 對應 $t\to 1^-$，與右端點情形完全一致。</p>
-    <p>因此，無失一般性只需證明：<strong>若常數級數 $\sum_{n=0}^\infty d_n$ 收斂，則冪級數 $f(t)=\sum_{n=0}^\infty d_n t^n$ 在閉區間 $[0,1]$ 上均勻收斂</strong>（慣例 $0^0=1$）。</p>
+    <p>因此，不失一般性只需證明：<strong>若常數級數 $\sum_{n=0}^\infty d_n$ 收斂，則冪級數 $f(t)=\sum_{n=0}^\infty d_n t^n$ 在閉區間 $[0,1]$ 上均勻收斂</strong>（慣例 $0^0=1$）。</p>
     <p><strong>第二步（引理：Abel 分部求和公式）</strong>：對任意實數列 $\{u_k\}, \{v_k\}$ 與整數 $0\le m\le N$，定義部分和
     $$U_k = \sum_{j=m}^k u_j \quad (m\le k\le N), \qquad U_{m-1} = 0.$$
     由於對每個 $m\le k\le N$ 皆有 $u_k = U_k - U_{k-1}$，直接展開並平移第二個求和指標（令 $j=k-1$，並利用 $U_{m-1}=0$）：
@@ -747,12 +747,12 @@ $$\binom{\alpha}{0} = 1, \qquad \binom{\alpha}{n} = \frac{\alpha(\alpha-1)(\alph
   <span class="label">📐 定理 11（廣義二項級數定理）</span>
   <p>對任意實數 $\alpha\in\mathbb{R}$ 與所有滿足 $|x|\lt 1$ 的實數 $x$，皆有</p>
   $$(1+x)^\alpha = \sum_{n=0}^\infty \binom{\alpha}{n} x^n = 1 + \alpha x + \frac{\alpha(\alpha-1)}{2!}x^2 + \frac{\alpha(\alpha-1)(\alpha-2)}{3!}x^3 + \cdots.$$
-  <details><summary>展開完整證明（微分方程法）</summary><div>
+  <details><summary>展開完整證明（微分方程式法）</summary><div>
     <p><strong>證明：</strong>若 $\alpha$ 為非負整數，上式即有限項二項式定理，對全實數成立。今設 $\alpha\notin\{0,1,2,\dots\}$，故對一切 $n\ge 0$ 有 $\binom{\alpha}{n}\ne 0$。</p>
     <p><strong>第一步（求收斂半徑）</strong>：令 $g(x) = \sum_{n=0}^\infty \binom{\alpha}{n} x^n$。由比值公式：
     $$R = \lim_{n\to\infty}\left|\frac{\binom{\alpha}{n}}{\binom{\alpha}{n+1}}\right| = \lim_{n\to\infty}\left|\frac{n+1}{\alpha - n}\right| = 1.$$
     故 $g(x)$ 在 $(-1,1)$ 內收斂且可逐項微分（定理 6）。</p>
-    <p><strong>第二步（驗證微分方程 $(1+x)g'(x)=\alpha g(x)$）</strong>：對 $|x|\lt 1$，
+    <p><strong>第二步（驗證微分方程式 $(1+x)g'(x)=\alpha g(x)$）</strong>：對 $|x|\lt 1$，
     $$(1+x)g'(x) = (1+x)\sum_{n=1}^\infty n\binom{\alpha}{n}x^{n-1} = \sum_{n=1}^\infty n\binom{\alpha}{n}x^{n-1} + \sum_{n=1}^\infty n\binom{\alpha}{n}x^n.$$
     將第一個和式平移指標（令 $k=n-1$），並統一寫成 $n$：
     $$(1+x)g'(x) = \sum_{n=0}^\infty (n+1)\binom{\alpha}{n+1}x^n + \sum_{n=1}^\infty n\binom{\alpha}{n}x^n = \alpha + \sum_{n=1}^\infty \left[(n+1)\binom{\alpha}{n+1} + n\binom{\alpha}{n}\right]x^n.$$
@@ -885,7 +885,7 @@ $$\binom{\alpha}{0} = 1, \qquad \binom{\alpha}{n} = \frac{\alpha(\alpha-1)(\alph
 </div>
 
 <h3>6.2 用泰勒展開俐落計算高階不定型極限</h3>
-<p>當遇到 $0/0$ 型極限且分子分母前幾階都剛好抵消時，連用五次羅必達法則非常容易算錯；此時改用泰勒展開保留到「第一個不抵消的主導項」，往往兩三行就水落石出！</p>
+<p>當遇到 $0/0$ 型極限且分子分母前幾階都剛好抵消時，連用五次L'Hôpital法則非常容易算錯；此時改用泰勒展開保留到「第一個不抵消的主導項」，往往兩三行就水落石出！</p>
 
 <div class="box ex">
   <span class="label">✏️ 例題 17（泰勒展開求高階不定型極限）</span>
@@ -959,7 +959,7 @@ $$\binom{\alpha}{0} = 1, \qquad \binom{\alpha}{n} = \frac{\alpha(\alpha-1)(\alph
 
 <h3>7.1 「無窮次可微」不等於「等於自己的泰勒級數」</h3>
 <p>學完第五節的經典展開表後，許多人很容易產生一個直覺：只要函數 $f$ 在點 $a$ 附近無窮次可微（記為 $f\in C^\infty$），就可以把所有導數 $f^{(n)}(a)$ 算出來寫成泰勒級數，那麼 $f(x)$ 在 $a$ 附近是不是就一定等於自己的泰勒級數？</p>
-<p><strong>答案是：大錯特錯！</strong>我們稱在點 $a$ 的某個開鄰域內能表示成收斂冪級數（亦即等於自己的泰勒級數）的函數為<strong>實解析函數（Real Analytic Function）</strong>。所有實解析函數都是 $C^\infty$（定理 6），但反過來卻不成立！法國數學家 Cauchy 構造了以下震撼分析學界的反例：一個在全實數 $\mathbb{R}$ 上處處無窮次可微、在 $x=0$ 附近「比任何多項式 $x^n$ 都還要平坦」的函數，它的 Maclaurin 級數恆為 $0$，只在原點一個點上等於函數本身！</p>
+<p><strong>答案是：大錯特錯！</strong>我們稱在點 $a$ 的某個開鄰域內能表示成收斂冪級數（亦即等於自己的泰勒級數）的函數為<strong>實解析函數（Real Analytic Function）</strong>。所有實解析函數都是 $C^\infty$（定理 6），但反過來卻不成立！法國數學家 Cauchy 構造了以下經典反例：一個在全實數 $\mathbb{R}$ 上處處無窮次可微、在 $x=0$ 附近「比任何多項式 $x^n$ 都還要平坦」的函數，它的 Maclaurin 級數恆為 $0$，只在原點一個點上等於函數本身！</p>
 
 <figure>
   <svg viewBox="0 0 580 300" width="580" height="300" style="max-width:580px;width:100%;height:auto;" role="img" aria-label="超平坦函數 e 的負 x 平方分之一次方與 x 平方、x 四次方比較圖">

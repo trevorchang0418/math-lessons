@@ -58,7 +58,7 @@
 <h2>一、二元函數的泰勒公式與 Hessian 矩陣</h2>
 
 <h3>1.1 沿線段切片：從單變數到二元泰勒展開</h3>
-<p>在<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課〈多變數連鎖律、梯度、方向導數與隱函數、反函數定理〉</a>中，我們已經用切平面 $L(x,y)=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)$ 對二元可微函數作了一階線性逼近。然而，切平面無法描述曲面的彎曲程度（凹向），因此不足以判定極大、極小或鞍點。為了捕捉二階以上的局部形狀，最自然且嚴格的作法，是沿著連結基準點 $\mathbf{a}=(a,b)$ 與目標點 $\mathbf{a}+\mathbf{h}=(a+h,b+k)$ 的線段，定義單變數切片函數：</p>
+<p>在<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課〈多變數連鎖律、梯度、方向導數與隱函數、反函數定理〉</a>中，我們已經用切平面 $L(x,y)=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)$ 對二元可微函數作了一階線性逼近。然而，切平面無法描述曲面的彎曲程度（凹向），因此不足以判定極大、極小或鞍點。為了捕捉二階以上的局部形狀，最自然且嚴格的做法，是沿著連結基準點 $\mathbf{a}=(a,b)$ 與目標點 $\mathbf{a}+\mathbf{h}=(a+h,b+k)$ 的線段，定義單變數切片函數：</p>
 $$\phi(t) = f(a+th,\ b+tk), \qquad t\in[0,1].$$
 <p>如此一來，$\phi(0)=f(a,b)$ 而 $\phi(1)=f(a+h,b+k)$，我們就可以直接把<a href="lesson_8_冪級數、泰勒級數與收斂半徑.html">本冊第 8 課〈冪級數、泰勒級數與收斂半徑〉</a>的單變數泰勒定理套用在 $\phi(t)$ 上！</p>
 
@@ -799,13 +799,14 @@ $$\nabla f(x_0,y_0) = \lambda\,\nabla g(x_0,y_0).$$
   </defs>
 
   <!-- 目標函數等高線族（以右下角為中心之同心橢圓弧） -->
-  <ellipse cx="365" cy="220" rx="235" ry="165" fill="none" stroke="#c44d34" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.55"/>
+  <clipPath id="lagClip"><rect x="0" y="0" width="488" height="252"/></clipPath>
+<g clip-path="url(#lagClip)">
+<ellipse cx="365" cy="220" rx="235" ry="165" fill="none" stroke="#c44d34" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.55"/>
   <ellipse cx="365" cy="220" rx="175" ry="122" fill="none" stroke="#c44d34" stroke-width="2.1"/>
   <ellipse cx="365" cy="220" rx="115" ry="80" fill="none" stroke="#c44d34" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.7"/>
+</g>
   <!-- 遮罩多餘下半部，讓畫面乾淨在 [20, 480] x [12, 250] -->
-  <rect x="0" y="252" width="500" height="20" fill="#fdfcf8"/>
-  <rect x="488" y="0" width="20" height="265" fill="#fdfcf8"/>
-
+    
   <!-- 約束曲線 g(x,y)=0：與中層橢圓在 P0=(248, 129) 相切 -->
   <!-- 在 P0=(248,129)：對橢圓 ((x-365)/175)^2 + ((y-220)/122)^2 = 1，驗證 ((-117)/175)^2 + ((-91)/122)^2 = 0.447 + 0.556 = 1.003 -->
   <!-- 法線方向：((-117)/175^2, (-91)/122^2) ~ (-0.00382, -0.00611) -> 單位法向量 (-0.530, -0.848) -->
@@ -1023,7 +1024,7 @@ $$\nabla f(x_0,y_0) = \lambda\,\nabla g(x_0,y_0).$$
     <p>令 $g(x,y) = x^2 + 2y^2 - 6 = 0$。因橢圓為閉有界曲線且處處 $\nabla g = (2x,4y)\ne\mathbf{0}$，極值必存在且全由正規點給出。列 $\nabla f = \lambda\nabla g$：</p>
     $$\begin{cases} 2xy^2 = 2\lambda x, & (1) \\ 2x^2 y = 4\lambda y. & (2) \end{cases}$$
     <p><strong>錯誤示範（危險約分）</strong>：若未檢查 $x=0$ 或 $y=0$ 就直接把 (1) 除以 $2x$ 得 $\lambda=y^2$、把 (2) 除以 $2y$ 得 $2\lambda=x^2$，只會解出 $x^2=2y^2$ 一支，算出的四個點函數值全是 $\dfrac{9}{2}$，從而<strong>徹底遺漏真正的全域最小值 $0$</strong>！</p>
-    <p><strong>正確作法（移項因式分解，不漏任何分支）</strong>：將 (1)、(2) 改寫為</p>
+    <p><strong>正確做法（移項因式分解，不漏任何分支）</strong>：將 (1)、(2) 改寫為</p>
     $$2x(y^2 - \lambda) = 0, \qquad 2y(x^2 - 2\lambda) = 0.$$
     <p>完整窮舉所有分支：</p>
     <ul>
@@ -1207,7 +1208,7 @@ $$S(m^*+h, b^*+k) - S(m^*,b^*) = \frac{1}{2}\begin{pmatrix} h & k \end{pmatrix} 
 <h2>六、常見錯誤與解題策略</h2>
 
 <div class="box warn">
-  <span class="label">⚠️ 四大經典高頻陷阱與破解心法</span>
+  <span class="label">⚠️ 四個常見陷阱與破解方法</span>
   <ol>
     <li><strong>誤以為 $D=0$ 就是鞍點</strong>：
       <p>$D=0$ 僅代表二階項在某個方向退化為零，函數的起伏改由三階、四階項決定。正如例題 4 所示，$(x-y)^2+y^4$ 是嚴格極小、$(x-y)^2-y^3$ 才是鞍點。遇到 $D=0$，務必「配方找退化方向」或沿多條路徑（$y=kx$、$y=kx^2$）檢驗增量正負號。</p>
