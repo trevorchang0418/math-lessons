@@ -96,7 +96,7 @@
 
 <details><summary>展開定理 1 的完整嚴格證明（看看「導數為 $0$」如何直接推出對數律！）</summary><div>
   <ol>
-    <li><strong>導數</strong>：函數 $t\mapsto \frac{1}{t}$ 在 $(0,+\infty)$ 上連續，由微積分基本定理立即得 $\frac{d}{dx}\ln x = \frac{1}{x} \gt 0$，再微分一次得 $-\frac{1}{x^2} \lt 0$。由第 2 課 MVT 推論，$\ln x$ 在 $(0,+\infty)$ 上嚴格遞增且嚴格向下凹。</li>
+    <li><strong>導數</strong>：函數 $t\mapsto \frac{1}{t}$ 在 $(0,+\infty)$ 上連續，由微積分基本定理立即得 $\frac{d}{dx}\ln x = \frac{1}{x} \gt 0$，再微分一次得 $-\frac{1}{x^2} \lt 0$。由第 2 課推論 1(2)，$(\ln x)'=\frac{1}{x}\gt 0$ 使 $\ln x$ 嚴格遞增；$(\ln x)''\lt 0$ 使導函數 $(\ln x)'$ 嚴格遞減，即 $\ln x$ 嚴格向下凹。</li>
     <li><strong>乘積律</strong>：固定任意 $b\gt 0$，在 $(0,+\infty)$ 上構造輔助函數 $g(x) = \ln(bx) - \ln x$。利用連鎖律微分：
       $$g'(x) = \frac{1}{bx}\cdot b - \frac{1}{x} = \frac{1}{x} - \frac{1}{x} = 0 \qquad (\forall\,x\gt 0).$$
       由<a href="lesson_2_中值定理體系、隱微分與牛頓法.html">第 2 課</a> MVT 推論（導數在區間上恆為 $0 \implies$ 必為常數函數），存在常數 $C$ 使 $\ln(bx) - \ln x = C$ 對所有 $x\gt 0$ 成立。代入 $x=1$ 得 $C = \ln b - \ln 1 = \ln b$。最後令 $x=a$，即得 $\ln(ab) = \ln a + \ln b$！</li>
@@ -229,7 +229,7 @@
   <span class="label">定義 4　一般底數指數、一般實數冪與一般對數</span>
   <p>對任意正實數 $a\gt 0$ 與<strong>任意實數</strong> $x\in\mathbb{R}$，定義：</p>
   $$a^x := e^{x\ln a}.$$
-  <p>特別地，$2^{\sqrt{2}} := e^{\sqrt{2}\ln 2}$！在此定義下，對所有 $a,b\gt 0$ 與任意實數 $\alpha, \beta\in\mathbb{R}$，所有實數指數律（$a^{\alpha+\beta}=a^\alpha a^\beta$、$(a^\alpha)^\beta = a^{\alpha\beta}$、$(ab)^\alpha = a^\alpha b^\alpha$）與對數次方律 $\ln(a^\alpha) = \alpha\ln a$ 全部成立。對 $a\gt 0$ 且 $a\ne 1$，定義一般底數對數 $\log_a x := \dfrac{\ln x}{\ln a}$（$x\gt 0$）。</p>
+  <p>特別地，$2^{\sqrt{2}} := e^{\sqrt{2}\ln 2}$！在此定義下，對所有 $a,b\gt 0$ 與任意實數 $\alpha, \beta\in\mathbb{R}$，所有實數指數律（$a^{\alpha+\beta}=a^\alpha a^\beta$、$(a^\alpha)^\beta = a^{\alpha\beta}$、$(ab)^\alpha = a^\alpha b^\alpha$）與對數次方律 $\ln(a^\alpha) = \alpha\ln a$ 全部成立。（相容性：若 $\alpha=p/q\in\mathbb{Q}$，則 $\ln\bigl(e^{\alpha\ln a}\bigr)=\alpha\ln a=\ln\sqrt[q]{a^p}$，而 $\ln$ 為一對一，故新定義與高中的有理指數一致；指數律由 $e^x$ 的指數律與 $\ln$ 的對數律推得，例如 $a^{\alpha+\beta}=e^{(\alpha+\beta)\ln a}=a^\alpha a^\beta$。）對 $a\gt 0$ 且 $a\ne 1$，定義一般底數對數 $\log_a x := \dfrac{\ln x}{\ln a}$（$x\gt 0$）。</p>
 </div>
 
 <p>由連鎖律立即可得三個超實用的微分與積分公式：</p>
@@ -543,7 +543,7 @@ $$\lim_{h\to 0}\frac{\sin h}{h} = 1 \qquad \text{與} \qquad \lim_{h\to 0}\frac{
     <tr><td>$y = \arctan x$</td><td>$\tan y = x$</td><td>$(-\infty,\ +\infty)$</td><td>$\left(-\dfrac{\pi}{2},\ \dfrac{\pi}{2}\right)$</td><td>嚴格遞增</td></tr>
     <tr><td>$y = \operatorname{arcsec} x$</td><td>$\sec y = x$</td><td>$(-\infty,-1]\cup[1,+\infty)$</td><td>$\left[0,\ \dfrac{\pi}{2}\right)\cup\left(\dfrac{\pi}{2},\ \pi\right]$</td><td>在兩段上皆嚴格遞增</td></tr>
   </table>
-  <p>（註：$\arcsin x$ 也常寫作 $\sin^{-1}x$，但請千萬記住這個上標 $-1$ 代表<strong>反函數</strong>，絕不是倒數 $\frac{1}{\sin x}$！本課一律優先寫 $\arcsin, \arccos, \arctan, \operatorname{arcsec}$，徹底杜絕誤會。另外，部分微積分教科書會把 $\operatorname{arcsec} x$ 在 $x\le -1$ 時的值域取成 $[\pi,\frac{3\pi}{2})$ 以省去導數中的絕對值；本課採用與 $\arccos(1/x)$ 一致的標準主值 $\left[0,\frac{\pi}{2}\right)\cup\left(\frac{\pi}{2},\pi\right]$。）</p>
+  <p>（註：$\arcsin x$ 也常寫作 $\sin^{-1}x$，但請千萬記住這個上標 $-1$ 代表<strong>反函數</strong>，絕不是倒數 $\frac{1}{\sin x}$！本課一律優先寫 $\arcsin, \arccos, \arctan, \operatorname{arcsec}$，徹底杜絕誤會。另外，有些教材會把 $\operatorname{arcsec} x$ 在 $x\le -1$ 時的值域取成 $[\pi,\frac{3\pi}{2})$ 以省去導數中的絕對值，閱讀時請留意各教材的約定；本課採用與 $\arccos(1/x)$ 一致的標準主值 $\left[0,\frac{\pi}{2}\right)\cup\left(\frac{\pi}{2},\pi\right]$。）</p>
 </div>
 
 <figure>

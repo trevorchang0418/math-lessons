@@ -45,7 +45,7 @@
   <span class="label">💡 全課故事線：用「線性逼近」解開多變數微分的五道關鍵問題</span>
   <p>在<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課〈多變數函數的拓撲基礎、極限、連續與偏導數〉</a>裡，我們發現「可微」的本質就是「局部可以用線性函數精準逼近」。這個核心思想一旦啟動，五個看似獨立的主題就會環環相扣地展開：</p>
   <ol>
-    <li><strong>複合怎麼微？（第一節）</strong>：兩層線性逼近串在一起就是矩陣相乘——這正是多變數連鎖律與 Jacobian 矩陣乘法的靈魂。</li>
+    <li><strong>合成怎麼微？（第一節）</strong>：兩層線性逼近串在一起就是矩陣相乘——這正是多變數連鎖律與 Jacobian 矩陣乘法的靈魂。</li>
     <li><strong>任意方向怎麼微？（第二節）</strong>：偏導數只看坐標軸方向；讓測試路徑沿任意單位向量 $\mathbf{u}$ 前進，立刻由連鎖律得到方向導數公式 $D_{\mathbf{u}}f=\nabla f\cdot\mathbf{u}$。</li>
     <li><strong>往哪裡爬最陡？切平面怎麼寫？（第三節）</strong>：把 $D_{\mathbf{u}}f=\nabla f\cdot\mathbf{u}$ 交給 Cauchy–Schwarz 不等式，立刻看出梯度指向最陡上升方向；把等位面上的曲線放進連鎖律，立刻證明梯度正交於等位面並寫出切平面。</li>
     <li><strong>解不出顯函數怎麼微？（第四節）</strong>：面對 $F(x,y,z)=0$ 或聯立方程組，只要局部線性近似的係數矩陣（Jacobian）可逆，就能保證局部存在唯一 $C^1$ 隱函數並直接算出偏導數。</li>
@@ -61,7 +61,7 @@
 
 <p>在證明定理之前，我們先約定記號：對函數 $f:U\subseteq\mathbb{R}^n\to\mathbb{R}$，若其在點 $\mathbf{a}\in U$ 的一階偏導數皆存在，則將其排成向量，稱為 $f$ 在 $\mathbf{a}$ 的<strong>梯度向量（gradient vector）</strong>，記為</p>
 $$\nabla f(\mathbf{a}) = \left(\frac{\partial f}{\partial x_1}(\mathbf{a}),\, \frac{\partial f}{\partial x_2}(\mathbf{a}),\, \dots,\, \frac{\partial f}{\partial x_n}(\mathbf{a})\right).$$
-<p>回顧第 10 課的可微性定義：$f$ 在開集 $U$ 中的內點 $\mathbf{a}$ 可微，若且唯若</p>
+<p>把第 10 課的可微性定義（定義 9，二元函數）推廣到 $n$ 元：$f$ 在開集 $U$ 中的內點 $\mathbf{a}$ 可微，若且唯若</p>
 $$\lim_{\mathbf{h}\to\mathbf{0}} \frac{f(\mathbf{a}+\mathbf{h}) - f(\mathbf{a}) - \nabla f(\mathbf{a})\cdot\mathbf{h}}{\|\mathbf{h}\|} = 0.$$
 <p>接下來我們用這個定義給出完全嚴格、不遺漏 $\mathbf{h}(t)=\mathbf{0}$ 情況的證明。</p>
 
@@ -376,7 +376,7 @@ $$\lim_{\mathbf{h}\to\mathbf{0}} \frac{f(\mathbf{a}+\mathbf{h}) - f(\mathbf{a}) 
 
 <div class="box thm">
   <span class="label">📐 定理 3（高維連鎖律的 Jacobian 矩陣乘法形式）</span>
-  <p>設開集 $U\subseteq\mathbb{R}^n$、$V\subseteq\mathbb{R}^m$，向量值函數 $\mathbf{f}:U\to V$ 在 $\mathbf{a}\in U$ 可微，且 $\mathbf{g}:V\to\mathbb{R}^p$ 在 $\mathbf{b}=\mathbf{f}(\mathbf{a})\in V$ 可微。則複合映射 $\mathbf{g}\circ\mathbf{f}:U\to\mathbb{R}^p$ 在 $\mathbf{a}$ 可微，且其 Jacobian 矩陣等於兩矩陣之乘積：</p>
+  <p>設開集 $U\subseteq\mathbb{R}^n$、$V\subseteq\mathbb{R}^m$，向量值函數 $\mathbf{f}:U\to V$ 在 $\mathbf{a}\in U$ 可微，且 $\mathbf{g}:V\to\mathbb{R}^p$ 在 $\mathbf{b}=\mathbf{f}(\mathbf{a})\in V$ 可微。則合成映射 $\mathbf{g}\circ\mathbf{f}:U\to\mathbb{R}^p$ 在 $\mathbf{a}$ 可微，且其 Jacobian 矩陣等於兩矩陣之乘積：</p>
   $$D(\mathbf{g}\circ\mathbf{f})(\mathbf{a}) = D\mathbf{g}(\mathbf{f}(\mathbf{a}))\,D\mathbf{f}(\mathbf{a}).$$
   <details><summary>展開完整證明</summary><div>
     <p><strong>證明：</strong>記 $A = D\mathbf{f}(\mathbf{a})\in\mathbb{R}^{m\times n}$ 與 $B = D\mathbf{g}(\mathbf{b})\in\mathbb{R}^{p\times m}$。對任何 $r\times c$ 矩陣 $M=[m_{ij}]$，定義其 Frobenius 範數 $\|M\|_F = \left(\sum_{i,j} m_{ij}^2\right)^{1/2}$；由<a href="../senior_grade2/lesson_8_向量的內積.html">高二第 8 課〈向量的內積〉</a>之 Cauchy–Schwarz 不等式，對任意 $\mathbf{v}\in\mathbb{R}^c$ 皆有</p>
@@ -399,7 +399,7 @@ $$\lim_{\mathbf{h}\to\mathbf{0}} \frac{f(\mathbf{a}+\mathbf{h}) - f(\mathbf{a}) 
 </div>
 
 <div class="box ex">
-  <span class="label">✏️ 例題 4（以 Jacobian 矩陣乘法求複合映射導數）</span>
+  <span class="label">✏️ 例題 4（以 Jacobian 矩陣乘法求合成映射導數）</span>
   <p>設 $\mathbf{f}(u,v) = (u^2 - v^2,\, 2uv)$ 且 $\mathbf{g}(x,y) = (x+y,\, xy,\, x^2)$。利用定理 3 的 Jacobian 矩陣乘法，求 $D(\mathbf{g}\circ\mathbf{f})(1,2)$。</p>
   <details><summary>看完整解答</summary><div>
     <p><strong>解：</strong>先計算中間點 $\mathbf{b} = \mathbf{f}(1,2) = (1^2-2^2,\, 2\cdot 1\cdot 2) = (-3,\, 4)$。</p>
@@ -412,11 +412,11 @@ $$\lim_{\mathbf{h}\to\mathbf{0}} \frac{f(\mathbf{a}+\mathbf{h}) - f(\mathbf{a}) 
 </div>
 
 <div class="box ex">
-  <span class="label">✏️ 例題 4B（球坐標變換的 Jacobian 矩陣與三維複合映射應用）</span>
+  <span class="label">✏️ 例題 4B（球坐標變換的 Jacobian 矩陣與三維合成映射應用）</span>
   <p>考慮三維球坐標變換 $\mathbf{\Phi}(\rho,\varphi,\theta) = (\rho\sin\varphi\cos\theta,\, \rho\sin\varphi\sin\theta,\, \rho\cos\varphi)$（其中 $\rho\gt 0,\, 0\lt\varphi\lt\pi$），以及向量值函數 $\mathbf{g}(x,y,z) = (x^2+y^2,\, z)$。</p>
   <ol>
     <li>寫出球坐標變換的 Jacobian 矩陣 $D\mathbf{\Phi}(\rho,\varphi,\theta)$，並計算其行列式 $\det D\mathbf{\Phi}(\rho,\varphi,\theta)$；</li>
-    <li>利用定理 3（Jacobian 矩陣乘法），求複合映射 $\mathbf{g}\circ\mathbf{\Phi}$ 在點 $\mathbf{p}_0 = (\rho_0,\varphi_0,\theta_0) = \left(2,\, \dfrac{\pi}{3},\, \dfrac{\pi}{6}\right)$ 處的 Jacobian 矩陣 $D(\mathbf{g}\circ\mathbf{\Phi})(\mathbf{p}_0)$，並以直接代入法交叉驗算。</li>
+    <li>利用定理 3（Jacobian 矩陣乘法），求合成映射 $\mathbf{g}\circ\mathbf{\Phi}$ 在點 $\mathbf{p}_0 = (\rho_0,\varphi_0,\theta_0) = \left(2,\, \dfrac{\pi}{3},\, \dfrac{\pi}{6}\right)$ 處的 Jacobian 矩陣 $D(\mathbf{g}\circ\mathbf{\Phi})(\mathbf{p}_0)$，並以直接代入法交叉驗算。</li>
   </ol>
   <details><summary>看完整解答</summary><div>
     <p><strong>解：</strong></p>
@@ -521,7 +521,7 @@ $$\lim_{\mathbf{h}\to\mathbf{0}} \frac{f(\mathbf{a}+\mathbf{h}) - f(\mathbf{a}) 
 
 <div class="box thm">
   <span class="label">📐 定理 4（可微函數之方向導數公式）</span>
-  <p>若 $f:U\subseteq\mathbb{R}^n\to\mathbb{R}$ 在點 $\mathbf{a}\in U$ 可微，則對任意單位向量 $\mathbf{u}=(u_1,\dots,u_n)\in\mathbb{R}^n$（$\|\mathbf{u}\|=1$），方向導數 $D_{\mathbf{u}}f(\mathbf{a})$ 皆存在，且</p>
+  <p>設 $U\subseteq\mathbb{R}^n$ 為開集。若 $f:U\to\mathbb{R}$ 在點 $\mathbf{a}\in U$ 可微，則對任意單位向量 $\mathbf{u}=(u_1,\dots,u_n)\in\mathbb{R}^n$（$\|\mathbf{u}\|=1$），方向導數 $D_{\mathbf{u}}f(\mathbf{a})$ 皆存在，且</p>
   $$D_{\mathbf{u}}f(\mathbf{a}) = \nabla f(\mathbf{a})\cdot\mathbf{u} = \sum_{i=1}^n \frac{\partial f}{\partial x_i}(\mathbf{a})\,u_i.$$
   <details><summary>展開完整證明</summary><div>
     <p><strong>證明：</strong>因 $\mathbf{a}$ 為開集 $U$ 的內點，存在 $\delta\gt 0$ 使得當 $|h|\lt\delta$ 時，點 $\mathbf{r}(h)=\mathbf{a}+h\mathbf{u}$ 皆落在 $U$ 內。定義單變數合成函數 $g(h) = f(\mathbf{r}(h)) = f(\mathbf{a}+h\mathbf{u})$（$h\in(-\delta,\delta)$）。</p>
@@ -582,7 +582,7 @@ $$\lim_{\mathbf{h}\to\mathbf{0}} \frac{f(\mathbf{a}+\mathbf{h}) - f(\mathbf{a}) 
 
 <div class="box thm">
   <span class="label">📐 定理 5（梯度的極值方向與零變化性質）</span>
-  <p>設 $f:U\subseteq\mathbb{R}^n\to\mathbb{R}$ 在點 $\mathbf{a}\in U$ 可微且 $\nabla f(\mathbf{a})\ne \mathbf{0}$。則在所有單位向量 $\mathbf{u}\in\mathbb{R}^n$（$\|\mathbf{u}\|=1$）之中：</p>
+  <p>設 $U\subseteq\mathbb{R}^n$ 為開集，$f:U\to\mathbb{R}$ 在點 $\mathbf{a}\in U$ 可微且 $\nabla f(\mathbf{a})\ne \mathbf{0}$。則在所有單位向量 $\mathbf{u}\in\mathbb{R}^n$（$\|\mathbf{u}\|=1$）之中：</p>
   <ol>
     <li>方向導數恆滿足 $-\|\nabla f(\mathbf{a})\| \le D_{\mathbf{u}}f(\mathbf{a}) \le \|\nabla f(\mathbf{a})\|$；</li>
     <li>最大變化率為 $\|\nabla f(\mathbf{a})\|$，且唯一在<strong>梯度單位方向</strong> $\mathbf{u} = \dfrac{\nabla f(\mathbf{a})}{\|\nabla f(\mathbf{a})\|}$（最陡上升方向）取到；</li>
@@ -682,7 +682,7 @@ $$\lim_{\mathbf{h}\to\mathbf{0}} \frac{f(\mathbf{a}+\mathbf{h}) - f(\mathbf{a}) 
     <li>若螞蟻改朝原點 $(0,0)$ 的方向直線前進，求該方向上的方向導數，並比較其與最陡上升變化率之大小。</li>
   </ol>
   <details><summary>看完整解答</summary><div>
-    <p><strong>解：</strong>$T$ 為光滑函數，處處可微。先計算梯度向量場並代入點 $P(1,1)$：</p>
+    <p><strong>解：</strong>$T$ 為平滑函數，處處可微。先計算梯度向量場並代入點 $P(1,1)$：</p>
     $$T_x(x,y) = -200x\,e^{-x^2-2y^2}, \qquad T_y(x,y) = -400y\,e^{-x^2-2y^2},$$
     $$\nabla T(1,1) = \bigl(-200e^{-3},\, -400e^{-3}\bigr) = 200e^{-3}(-1,\, -2).$$
     <p>計算梯度長度：</p>
@@ -701,7 +701,7 @@ $$\lim_{\mathbf{h}\to\mathbf{0}} \frac{f(\mathbf{a}+\mathbf{h}) - f(\mathbf{a}) 
 </div>
 
 <h3>3.2 梯度正交於等位面與隱式曲面切平面、法線</h3>
-<p>在三維空間中，固定常數 $c$ 所定義的點集 $S=\{(x,y,z)\in U\mid F(x,y,z)=c\}$ 稱為三變數函數 $F$ 的<strong>等位面（level surface）</strong>。把多變數連鎖律套用到任意一條畫在等位面 $S$ 上的光滑曲線，就能立刻證明 $\nabla F(\mathbf{a})$ 垂直於曲面上過 $\mathbf{a}$ 的所有切向量！</p>
+<p>在三維空間中，固定常數 $c$ 所定義的點集 $S=\{(x,y,z)\in U\mid F(x,y,z)=c\}$ 稱為三變數函數 $F$ 的<strong>等位面（level surface）</strong>。把多變數連鎖律套用到任意一條畫在等位面 $S$ 上的平滑曲線，就能立刻證明 $\nabla F(\mathbf{a})$ 垂直於曲面上過 $\mathbf{a}$ 的所有切向量！</p>
 
 <div class="box thm">
   <span class="label">📐 定理 6（梯度正交於等位面）</span>
@@ -718,7 +718,7 @@ $$\lim_{\mathbf{h}\to\mathbf{0}} \frac{f(\mathbf{a}+\mathbf{h}) - f(\mathbf{a}) 
 </div>
 
 <figure>
-  <svg viewBox="0 0 500 310" width="500" height="310" style="max-width:500px;width:100%;height:auto;" role="img" aria-label="等位面切平面與梯度法向量正交示意圖：等位面 F(x,y,z)=c 上過點 a 的光滑曲線 r(t) 切向量 r'(t0) 落在切平面上，並與梯度向量 ∇F(a) 互相垂直">
+  <svg viewBox="0 0 500 310" width="500" height="310" style="max-width:500px;width:100%;height:auto;" role="img" aria-label="等位面切平面與梯度法向量正交示意圖：等位面 F(x,y,z)=c 上過點 a 的平滑曲線 r(t) 切向量 r'(t0) 落在切平面上，並與梯度向量 ∇F(a) 互相垂直">
     <defs>
       <marker id="arr-nf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
         <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
@@ -761,7 +761,7 @@ $$\lim_{\mathbf{h}\to\mathbf{0}} \frac{f(\mathbf{a}+\mathbf{h}) - f(\mathbf{a}) 
     <text x="285" y="246" font-size="14" fill="#1e40af" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="4">等位面 S : F(x, y, z) = c</text>
     <text x="250" y="298" font-size="13" fill="#334155" text-anchor="middle">∇F(a) · r′(t₀) = 0，故 ∇F(a) 為等位面在點 a 處的法向量</text>
   </svg>
-  <figcaption>圖 4：等位面 $F(x,y,z)=c$ 上過點 $\mathbf{a}$ 的曲線切向量 $\mathbf{r}'(t_0)$ 恆與梯度 $\nabla F(\mathbf{a})$ 正交，所有切向量共同張出該處的切平面。</figcaption>
+  <figcaption>圖 4：等位面 $F(x,y,z)=c$ 上過點 $\mathbf{a}$ 的曲線切向量 $\mathbf{r}'(t_0)$ 恆與梯度 $\nabla F(\mathbf{a})$ 正交，故皆落在以 $\nabla F(\mathbf{a})$ 為法向量的切平面上（若 $F\in C^1$ 且 $\nabla F(\mathbf{a})\ne\mathbf{0}$，由第四節隱函數定理，它們恰好充滿該平面）。</figcaption>
 </figure>
 
 <p>由定理 6 立刻得到隱式曲面 $F(x,y,z)=c$ 在正則點 $\mathbf{a}=(x_0,y_0,z_0)$（即 $\nabla F(\mathbf{a})\ne\mathbf{0}$）的兩條基本幾何方程式：</p>
@@ -917,7 +917,7 @@ $$\frac{\partial(F,G)}{\partial(u,v)} = \det\begin{pmatrix} F_u & F_v \\ G_u & G
   <span class="label">📐 定理 7（隱函數定理 Implicit Function Theorem）</span>
   <p>設開集 $\Omega\subseteq\mathbb{R}^{n+m}$，向量值函數 $\mathbf{F}:\Omega\to\mathbb{R}^m$ 屬於 $C^1(\Omega)$，記其變數為 $(\mathbf{x},\mathbf{y})\in\mathbb{R}^n\times\mathbb{R}^m$，且點 $(\mathbf{a},\mathbf{b})\in\Omega$ 滿足 $\mathbf{F}(\mathbf{a},\mathbf{b})=\mathbf{0}$。若 $\mathbf{F}$ 對 $\mathbf{y}$ 的 $m\times m$ Jacobian 矩陣 $D_{\mathbf{y}}\mathbf{F}(\mathbf{a},\mathbf{b})$ 滿足行列式非零條件：</p>
   $$\det D_{\mathbf{y}}\mathbf{F}(\mathbf{a},\mathbf{b}) \ne 0,$$
-  <p>則存在 $\mathbf{a}$ 的開鄰域 $U\subseteq\mathbb{R}^n$、$\mathbf{b}$ 的開鄰域 $V\subseteq\mathbb{R}^m$，以及唯一的 $C^1$ 函數 $\boldsymbol{\phi}:U\to V$，使得 $\boldsymbol{\phi}(\mathbf{a})=\mathbf{b}$ 且對所有 $(\mathbf{x},\mathbf{y})\in U\times V$：</p>
+  <p>則存在 $\mathbf{a}$ 的開鄰域 $U\subseteq\mathbb{R}^n$、$\mathbf{b}$ 的開鄰域 $V\subseteq\mathbb{R}^m$（滿足 $U\times V\subseteq\Omega$），以及唯一的 $C^1$ 函數 $\boldsymbol{\phi}:U\to V$，使得 $\boldsymbol{\phi}(\mathbf{a})=\mathbf{b}$ 且對所有 $(\mathbf{x},\mathbf{y})\in U\times V$：</p>
   $$\mathbf{F}(\mathbf{x},\mathbf{y}) = \mathbf{0} \iff \mathbf{y} = \boldsymbol{\phi}(\mathbf{x}).$$
   <p>此外，隱函數 $\boldsymbol{\phi}$ 的 Jacobian 矩陣由下式給出：</p>
   $$D\boldsymbol{\phi}(\mathbf{x}) = -\bigl(D_{\mathbf{y}}\mathbf{F}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}))\bigr)^{-1} D_{\mathbf{x}}\mathbf{F}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x})).$$
@@ -937,7 +937,7 @@ $$\frac{\partial(F,G)}{\partial(u,v)} = \det\begin{pmatrix} F_u & F_v \\ G_u & G
 
 <div class="box ext">
   <span class="label">🔬 延伸嚴格證明：定理 7（隱函數定理）存在性、唯一性與 $C^1$ 性質完整自足證明</span>
-  <p>本證明完全零循環、不依賴後續之反函數定理（定理 8），僅使用<a href="lesson_1_實數完備性與極限嚴格理論.html">第 1 課定理 5（柯西收斂準則）</a>、<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">第 4 課微積分基本定理</a>、<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">第 10 課</a>拓撲與連續可微性質及本課定義 1、定理 1 與定理 3 的 Frobenius 範數不等式，自足建立隱函數的存在性、局部唯一性與 $C^1$ 光滑性。</p>
+  <p>本證明完全零循環、不依賴後續之反函數定理（定理 8），僅使用<a href="lesson_1_實數完備性與極限嚴格理論.html">第 1 課定理 5（柯西收斂準則）</a>、<a href="lesson_4_黎曼積分嚴格理論與系統積分技巧.html">第 4 課微積分基本定理</a>、<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">第 10 課</a>拓撲與連續可微性質及本課定義 1、定理 1 與定理 3 的 Frobenius 範數不等式，自足建立隱函數的存在性、局部唯一性與 $C^1$ 平滑性。</p>
   <details><summary>展開定理 7 完整嚴格證明（含三條前置引理與三步驟主證明）</summary><div>
     <p><strong>前置引理 0（$C^1\Rightarrow$ 可微，$N$ 維版本；可微 $\Rightarrow$ 連續）：</strong>設 $\Omega\subseteq\mathbb{R}^N$ 為開集，$f:\Omega\to\mathbb{R}$ 在點 $\mathbf{p}$ 的某開球 $B_r(\mathbf{p})\subseteq\Omega$ 內所有一階偏導數 $f_1,\dots,f_N$ 皆存在，且在 $\mathbf{p}$ 連續，則 $f$ 在 $\mathbf{p}$ 可微。又可微函數必在該點連續。向量值映射則逐分量套用。（這是<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">第 10 課定理 7、8</a> 由二元推廣到 $N$ 元的版本。）</p>
     <p><em>引理 0 證明：</em>任取 $\mathbf{h}=(h_1,\dots,h_N)$，$0\lt\|\mathbf{h}\|\lt r$。令 $\mathbf{p}_0=\mathbf{p}$、$\mathbf{p}_j=\mathbf{p}+(h_1,\dots,h_j,0,\dots,0)$（$j=1,\dots,N$），則 $\mathbf{p}_N=\mathbf{p}+\mathbf{h}$，且連接 $\mathbf{p}_{j-1}$ 與 $\mathbf{p}_j$ 的線段上每點到 $\mathbf{p}$ 的距離不超過 $\|\mathbf{h}\|\lt r$，故落在 $B_r(\mathbf{p})$ 內。把差拆成 $N$ 段：
@@ -1012,7 +1012,7 @@ $$\frac{\partial(F,G)}{\partial(u,v)} = \det\begin{pmatrix} F_u & F_v \\ G_u & G
 \end{aligned}$$
     <p>依本課定義 1，$\boldsymbol{\phi}$ 在 $\mathbf{x}$ 處可微，且其 Jacobian 矩陣恰為</p>
     $$D\boldsymbol{\phi}(\mathbf{x}) = -B^{-1}C_1 = -\bigl(D_{\mathbf{y}}\mathbf{F}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}))\bigr)^{-1} D_{\mathbf{x}}\mathbf{F}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x})).$$
-    <p>最後驗證 $\boldsymbol{\phi}\in C^1(U,V)$：因 $\boldsymbol{\phi}$ 在 $U$ 連續且 $\mathbf{F}\in C^1(\Omega)$，由連續映射的合成仍連續（映射 $\mathbf{x}\mapsto(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}))$ 連續，再與連續的偏導數函數合成，把兩個 $\varepsilon$-$\delta$ 敘述接起來即得；見<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">第 10 課定理 5</a> 的單變數情形），矩陣 $D_{\mathbf{x}}\mathbf{F}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}))$ 與 $D_{\mathbf{y}}\mathbf{F}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}))$ 的每一個元素皆為 $U$ 上之連續函數。再由反矩陣之伴隨矩陣公式 $M^{-1}=\dfrac{1}{\det M}\operatorname{adj}(M)$（每個元素皆為矩陣元素的多項式除以非零連續函數 $\det M$），可知 $\bigl(D_{\mathbf{y}}\mathbf{F}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}))\bigr)^{-1}$ 的各元素亦連續。兩個連續矩陣相乘之各元素必連續，故 $\boldsymbol{\phi}$ 的所有一階偏導數在 $U$ 上皆連續，即 $\boldsymbol{\phi}\in C^1(U,V)$。證畢。$\blacksquare$</p>
+    <p>最後驗證 $\boldsymbol{\phi}\in C^1(U,V)$：因 $\boldsymbol{\phi}$ 在 $U$ 連續且 $\mathbf{F}\in C^1(\Omega)$，由連續映射的合成仍連續（映射 $\mathbf{x}\mapsto(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}))$ 連續，再與連續的偏導數函數合成，把兩個 $\varepsilon$-$\delta$ 敘述接起來即得；證法與<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">第 10 課定理 5</a> 相同），矩陣 $D_{\mathbf{x}}\mathbf{F}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}))$ 與 $D_{\mathbf{y}}\mathbf{F}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}))$ 的每一個元素皆為 $U$ 上之連續函數。再由反矩陣之伴隨矩陣公式 $M^{-1}=\dfrac{1}{\det M}\operatorname{adj}(M)$（每個元素皆為矩陣元素的多項式除以非零連續函數 $\det M$），可知 $\bigl(D_{\mathbf{y}}\mathbf{F}(\mathbf{x},\boldsymbol{\phi}(\mathbf{x}))\bigr)^{-1}$ 的各元素亦連續。兩個連續矩陣相乘之各元素必連續，故 $\boldsymbol{\phi}$ 的所有一階偏導數在 $U$ 上皆連續，即 $\boldsymbol{\phi}\in C^1(U,V)$。證畢。$\blacksquare$</p>
   </div></details>
 </div>
 
@@ -1107,7 +1107,7 @@ $$\frac{\partial(F,G)}{\partial(u,v)} = \det\begin{pmatrix} F_u & F_v \\ G_u & G
   $$D(\mathbf{F}^{-1})(\mathbf{y}) = \bigl(D\mathbf{F}(\mathbf{x})\bigr)^{-1}.$$
   <p><strong>（註：下方先給出反函數導數矩陣公式的快捷推導；由定理 7 完整推出定理 8（含開映射性質）以及兩大定理完全等價之反向互推，請展開定理 8 下方的延伸嚴格證明框。）</strong></p>
   <details><summary>展開反函數導數矩陣公式推導</summary><div>
-    <p><strong>推導：</strong>在開鄰域 $V$ 上，恆有複合關係 $(\mathbf{F}^{-1}\circ\mathbf{F})(\mathbf{x}) = \mathbf{x} = \mathrm{id}_V(\mathbf{x})$。已知 $\mathbf{F}$ 在 $\mathbf{x}\in V$ 可微且 $\mathbf{F}^{-1}$ 在 $\mathbf{y}=\mathbf{F}(\mathbf{x})\in W$ 可微，對等式兩邊套用定理 3（高維連鎖律）：</p>
+    <p><strong>推導：</strong>在開鄰域 $V$ 上，恆有合成關係 $(\mathbf{F}^{-1}\circ\mathbf{F})(\mathbf{x}) = \mathbf{x} = \mathrm{id}_V(\mathbf{x})$。已知 $\mathbf{F}$ 在 $\mathbf{x}\in V$ 可微且 $\mathbf{F}^{-1}$ 在 $\mathbf{y}=\mathbf{F}(\mathbf{x})\in W$ 可微，對等式兩邊套用定理 3（高維連鎖律）：</p>
     $$D(\mathbf{F}^{-1})(\mathbf{y})\,D\mathbf{F}(\mathbf{x}) = D(\mathrm{id}_V)(\mathbf{x}) = I_n,$$
     <p>其中 $I_n$ 為 $n\times n$ 單位矩陣。因 $D\mathbf{F}(\mathbf{x})$ 為可逆方陣，兩邊右乘 $\bigl(D\mathbf{F}(\mathbf{x})\bigr)^{-1}$ 即得</p>
     $$D(\mathbf{F}^{-1})(\mathbf{y}) = \bigl(D\mathbf{F}(\mathbf{x})\bigr)^{-1}. \quad \blacksquare$$
@@ -1342,7 +1342,7 @@ $$\frac{\partial(F,G)}{\partial(u,v)} = \det\begin{pmatrix} F_u & F_v \\ G_u & G
   <tr><td>沿曲線 $\mathbf{r}(t)$ 的瞬時變化率 $\dfrac{df}{dt}$</td><td>定理 1：$\dfrac{df}{dt} = \nabla f(\mathbf{r}(t))\cdot\mathbf{r}'(t)$</td><td>$f$ 在 $\mathbf{r}(t_0)$ 可微、$\mathbf{r}$ 在 $t_0$ 可微</td></tr>
   <tr><td>多層變數替換的一階偏導數</td><td>定理 2：畫依賴樹狀圖，沿路徑相乘再加總</td><td>寫清楚誰是中間變數、誰是底層獨立變數</td></tr>
   <tr><td>二階偏導數坐標變換（如極坐標 $\Delta u$）</td><td>逐階套用連鎖律 $+$ 乘積律 $+$ Clairaut 定理</td><td>一階偏導數 $u_x, u_y$ 仍為 $(x,y)$ 的合成函數</td></tr>
-  <tr><td>向量值複合映射導數 $D(\mathbf{g}\circ\mathbf{f})(\mathbf{a})$</td><td>定理 3：$D\mathbf{g}(\mathbf{f}(\mathbf{a}))\,D\mathbf{f}(\mathbf{a})$</td><td>外層 $D\mathbf{g}$ 必代入中間點 $\mathbf{b}=\mathbf{f}(\mathbf{a})$</td></tr>
+  <tr><td>向量值合成映射導數 $D(\mathbf{g}\circ\mathbf{f})(\mathbf{a})$</td><td>定理 3：$D\mathbf{g}(\mathbf{f}(\mathbf{a}))\,D\mathbf{f}(\mathbf{a})$</td><td>外層 $D\mathbf{g}$ 必代入中間點 $\mathbf{b}=\mathbf{f}(\mathbf{a})$</td></tr>
   <tr><td>求沿指定方向 $\mathbf{v}$ 的方向導數</td><td>定理 4：$D_{\mathbf{u}}f(\mathbf{a}) = \nabla f(\mathbf{a})\cdot\dfrac{\mathbf{v}}{\|\mathbf{v}\|}$</td><td>先確認可微性（不可微須回定義 2 算極限）；務必單位化</td></tr>
   <tr><td>最陡上升／下降方向與最大變化率</td><td>定理 5：方向 $\pm\dfrac{\nabla f}{\|\nabla f\|}$，極值 $\pm\|\nabla f\|$</td><td>須確認 $\nabla f(\mathbf{a})\ne\mathbf{0}$</td></tr>
   <tr><td>隱式曲面切平面、法線與交線切線</td><td>定理 6：法向量 $\nabla F(\mathbf{a})$；交線切向量 $\nabla F_1\times\nabla F_2$</td><td>確認點在曲面上且 $\nabla F(\mathbf{a})\ne\mathbf{0}$</td></tr>
@@ -1439,7 +1439,7 @@ $$\frac{\partial(F,G)}{\partial(u,v)} = \det\begin{pmatrix} F_u & F_v \\ G_u & G
     $$\nabla F(x_0,y_0) = (2x_0,\, -2y_0) \ne \mathbf{0}, \qquad \nabla G(x_0,y_0) = (y_0,\, x_0) \ne \mathbf{0}.$$
     計算兩者內積：
     $$\nabla F(x_0,y_0)\cdot\nabla G(x_0,y_0) = (2x_0)(y_0) + (-2y_0)(x_0) = 0.$$
-    由定理 6（二維等高線版本），$\nabla F$ 與 $\nabla G$ 分別垂直於兩條等高線在 $(x_0,y_0)$ 的切線；既知兩法向量互相垂直，兩條切線亦必互相垂直。$\blacksquare$</li>
+    由定理 6 的證明（對二元函數完全相同）與定理 7（$\nabla F,\nabla G\ne\mathbf{0}$，故等高線在該點局部為 $C^1$ 曲線），$\nabla F$ 與 $\nabla G$ 分別垂直於兩條等高線在 $(x_0,y_0)$ 的切線；既知兩法向量互相垂直，兩條切線亦必互相垂直。$\blacksquare$</li>
     <li>先驗證 $(1,1,2)$ 同時滿足兩曲面（$1^2+1^2=2$ 且 $1+2(1)+2=5$）。將兩曲面寫為等位面 $F_1(x,y,z)=x^2+y^2-z=0$ 與 $F_2(x,y,z)=x+2y+z-5=0$。在 $(1,1,2)$ 處法向量分別為 $\mathbf{n}_1 = \nabla F_1(1,1,2) = (2,2,-1)$ 與 $\mathbf{n}_2 = \nabla F_2(1,1,2) = (1,2,1)$。交線切向量平行於外積：
     $$\mathbf{n}_1\times\mathbf{n}_2 = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ 2 & 2 & -1 \\ 1 & 2 & 1 \end{vmatrix} = (4,\, -3,\, 2).$$
     故切線參數方程式為 $x = 1 + 4t,\ y = 1 - 3t,\ z = 2 + 2t$（$t\in\mathbb{R}$）。</li>

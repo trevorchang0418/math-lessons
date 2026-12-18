@@ -562,7 +562,7 @@
   $$|R_n| = |S - s_n| \le b_{n+1},$$
   <p>且 $R_n$ 與被捨棄的第一項 $(-1)^n b_{n+1}$ 同號（或為 $0$；當 $\{b_n\}$ 嚴格遞減時必嚴格同號）。</p>
   <details><summary>展開完整證明</summary><div>
-    <p>由定理 2(2)，不失一般性先設 $b_{n+1}\le b_n$ 對所有 $n\ge 1$ 成立。分別觀察偶數指標與奇數指標的部分和：</p>
+    <p>由定理 2(2)，不失一般性先設 $b_{n+1}\le b_n$ 對所有 $n\ge 1$ 成立（若去掉前面若干項後首項帶負號，則整個級數乘以 $-1$，由定理 2(1) 不影響斂散性）。分別觀察偶數指標與奇數指標的部分和：</p>
     <p><strong>步驟 1（偶數部分和 $\{s_{2m}\}$ 遞增且有上界）：</strong></p>
     $$s_{2m+2} - s_{2m} = b_{2m+1} - b_{2m+2} \ge 0 \implies s_2 \le s_4 \le s_6 \le \cdots.$$
     <p>又可將 $s_{2m}$ 重新括號為</p>
@@ -739,7 +739,7 @@
   <span class="label">📐 定理 11（Riemann 重排定理）</span>
   <p>設無窮級數 $\displaystyle\sum_{n=1}^\infty a_n$ 為<strong>條件收斂</strong>。則對任意給定的實數 $L\in\mathbb{R}$，皆存在該級數的一種重排（對指標集 $\mathbb{N}$ 的雙射 $\sigma:\mathbb{N}\to\mathbb{N}$），使得重排後的級數 $\displaystyle\sum_{n=1}^\infty a_{\sigma(n)}$ 收斂至 $L$；同時亦存在重排使其發散至 $+\infty$、發散至 $-\infty$ 或振盪發散。</p>
   <p>相對地，若 $\displaystyle\sum_{n=1}^\infty a_n$ 為<strong>絕對收斂</strong>，則其任意重排皆收斂且總和與原級數相同。</p>
-  <p><em>註：本定理（包含絕對收斂級數重排不變性、條件收斂之正負部發散引理，以及收斂至任意實數 $L$ 與發散至 $\pm\infty$ 之歸納構造）的完整嚴格證明僅依賴數列極限、Cauchy 準則與比較審斂法，詳見下方延伸證明區塊。</em></p>
+  <p><em>註：本定理（包含絕對收斂級數重排不變性、條件收斂之正負部發散引理，以及收斂至任意實數 $L$ 與發散至 $\pm\infty$ 之歸納構造）的完整嚴格證明僅依賴數列極限與本課定理 2、3、4、10，詳見下方延伸證明區塊。</em></p>
 </div>
 
 <div class="box ext">
@@ -915,7 +915,7 @@
   <p><strong>解：</strong>一般地，對任意 $p$-級數 $a_n = n^{-p}$：</p>
   <ul>
     <li>比值極限：$\displaystyle\lim_{n\to\infty} \frac{(n+1)^{-p}}{n^{-p}} = \lim_{n\to\infty} \left(\frac{n}{n+1}\right)^p = 1^p = 1$；</li>
-    <li>根值極限：$\displaystyle\lim_{n\to\infty} \sqrt[n]{n^{-p}} = \lim_{n\to\infty} (n^{1/n})^{-p} = 1^{-p} = 1$（因 $\lim_{n\to\infty} n^{1/n} = \lim_{n\to\infty} e^{(\ln n)/n} = e^0 = 1$，其中 $(\ln n)/n\to 0$ 是先對連續變數求 $\lim_{x\to\infty}(\ln x)/x$，再由 Heine 歸結原理限制到整數列）。</li>
+    <li>根值極限：$\displaystyle\lim_{n\to\infty} \sqrt[n]{n^{-p}} = \lim_{n\to\infty} (n^{1/n})^{-p} = 1^{-p} = 1$（因 $\lim_{n\to\infty} n^{1/n} = \lim_{n\to\infty} e^{(\ln n)/n} = e^0 = 1$，其中 $(\ln n)/n\to 0$ 是先對連續變數求 $\lim_{x\to\infty}(\ln x)/x$，再由 Heine 歸結定理限制到整數列）。</li>
   </ul>
   <p>可見無論 $p=1$（發散）或 $p=2$（收斂），比值法與根值法一律算出 $L=1$！實戰中只要一般項是純粹的「多項式／根式有理函數」（沒有 $c^n$ 或 $n!$），比值法與根值法必然得到 $L=1$，此時應直接跳過它們，改用極限比較或積分審斂法。</p>
   </div></details>
@@ -1093,7 +1093,7 @@
   <li><strong>【進階證明】</strong>設 $a_n \gt 0$ 且 $\displaystyle\sum_{n=1}^\infty a_n$ 收斂。證明 $\displaystyle\sum_{n=1}^\infty a_n^2$ 與 $\displaystyle\sum_{n=1}^\infty \frac{a_n}{1+a_n}$ 皆收斂。</li>
   <li><strong>【進階證明】</strong>設 $a_n \ge 0$ 且 $\displaystyle\sum_{n=1}^\infty a_n^2$ 收斂。證明 $\displaystyle\sum_{n=1}^\infty \frac{a_n}{n}$ 收斂。</li>
   <li><strong>【進階證明：Cauchy 凝聚審斂法】</strong>設 $\{a_n\}$ 為正項單調遞減數列（$a_1 \ge a_2 \ge \cdots \gt 0$）。證明級數 $\displaystyle\sum_{n=1}^\infty a_n$ 收斂，若且唯若「凝聚級數」$\displaystyle\sum_{k=0}^\infty 2^k a_{2^k}$ 收斂。</li>
-  <li><strong>【進階證明：Abel 緩降定理】</strong>設 $\{a_n\}$ 為正項單調遞減數列且 $\displaystyle\sum_{n=1}^\infty a_n$ 收斂。證明必有 $\displaystyle\lim_{n\to\infty} n a_n = 0$。（注意：若去掉單調遞減條件，此結論不成立。）</li>
+  <li><strong>【進階證明：Abel–Pringsheim 定理】</strong>設 $\{a_n\}$ 為正項單調遞減數列且 $\displaystyle\sum_{n=1}^\infty a_n$ 收斂。證明必有 $\displaystyle\lim_{n\to\infty} n a_n = 0$。（注意：若去掉單調遞減條件，此結論不成立。）</li>
 </ol>
 
 <details><summary>展開課後習題完整詳解</summary><div>

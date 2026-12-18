@@ -49,7 +49,7 @@
   <ol>
     <li><strong>二階泰勒與 Hessian 矩陣（第一節）</strong>：沿著直線切片把二元函數降回單變數，我們把一階線性逼近升級為二階拋物面逼近，並以對稱矩陣 $H_f(a,b)$ 濃縮所有二階曲率資訊。</li>
     <li><strong>無條件極值與二階判別法（第二節）</strong>：在 $\nabla f=\mathbf{0}$ 的駐點附近，函數的局部起伏由 Hessian 二次式主宰；透過嚴格配方法，我們證明判別式 $D=\det H_f = f_{xx}f_{yy}-f_{xy}^2$ 如何精準區分山谷、山頂與馬鞍，同時認清 $D=0$ 時的盲區。</li>
-    <li><strong>閉區域與等式約束最佳化（第三、四節）</strong>：當搜尋範圍受限於閉有界區域時，我們必須同時檢查內部、光滑邊界與角點；若變數進一步受限於等式曲面 $g(\mathbf{x})=0$，則由隱函數定理誕生優雅的 <strong>Lagrange 乘數法</strong> $\nabla f=\lambda\nabla g$（並嚴防奇異點 $\nabla g=\mathbf{0}$ 的陷阱）。</li>
+    <li><strong>閉區域與等式約束最佳化（第三、四節）</strong>：當搜尋範圍受限於閉有界區域時，我們必須同時檢查內部、平滑邊界與角點；若變數進一步受限於等式曲面 $g(\mathbf{x})=0$，則由隱函數定理誕生優雅的 <strong>Lagrange 乘數法</strong> $\nabla f=\lambda\nabla g$（並嚴防奇異點 $\nabla g=\mathbf{0}$ 的陷阱）。</li>
     <li><strong>真實世界建模與防錯指南（第五至七節）</strong>：從資料科學的最小平方法線性迴歸，到立體幾何與經濟效用模型，最後整理四大經典誤區與決策速查表，讓你面對任何極值題型都能胸有成竹。</li>
   </ol>
 </div>
@@ -211,7 +211,7 @@ $$\phi(t) = f(a+th,\ b+tk), \qquad t\in[0,1].$$
     $$P_2(x,y) = 0 + x + 2y + \frac{1}{2}\bigl(-x^2 - 4xy - 4y^2\bigr) = x + 2y - \frac{1}{2}x^2 - 2xy - 2y^2.$$
     <p><strong>方法二（單變數展開代換）</strong>：取 $u = x+2y$，當 $|x+2y|\lt 1$ 時由<a href="lesson_8_冪級數、泰勒級數與收斂半徑.html">本冊第 8 課〈冪級數、泰勒級數與收斂半徑〉</a>知</p>
     $$\ln(1+u) = u - \frac{u^2}{2} + \frac{u^3}{3} - \cdots = (x+2y) - \frac{1}{2}(x+2y)^2 + \text{（三次以上項）}.$$
-    <p>將二次項展開：$(x+2y) - \frac{1}{2}(x^2+4xy+4y^2) = x + 2y - \frac{1}{2}x^2 - 2xy - 2y^2$，與方法一完全相同！（事實上，對任意二元函數若已知 $f(a+h,b+k)=Q(h,k)+o(\|\mathbf{h}\|^2)$ 且 $Q$ 為不超過二次的多項式，則由泰勒多項式的唯一性，$Q$ 必為 $P_2$。）</p>
+    <p>將二次項展開：$(x+2y) - \frac{1}{2}(x^2+4xy+4y^2) = x + 2y - \frac{1}{2}x^2 - 2xy - 2y^2$，與方法一完全相同！（事實上，對 $C^2$ 函數，若已知 $f(a+h,b+k)=Q(h,k)+o(\|\mathbf{h}\|^2)$ 且 $Q$ 為不超過二次的多項式，則由泰勒多項式的唯一性，$Q$ 必為 $P_2$。）</p>
   </div></details>
 </div>
 
@@ -265,7 +265,7 @@ $$\phi(t) = f(a+th,\ b+tk), \qquad t\in[0,1].$$
     <li><strong>臨界點（critical point）</strong>：設 $\mathbf{a}=(a,b)$ 為 $D$ 的<strong>內點</strong>。若下列兩條件至少成立其一，則稱 $(a,b)$ 為 $f$ 的<strong>臨界點</strong>：
       <ul>
         <li>$\nabla f(a,b) = (f_x(a,b),\,f_y(a,b)) = (0,0)$（又稱<strong>駐點</strong>，stationary point）；或</li>
-        <li>$f_x(a,b)$ 與 $f_y(a,b)$ 至少有一個不存在（非光滑點，例如圓錐 $f(x,y)=\sqrt{x^2+y^2}$ 的頂點 $(0,0)$）。</li>
+        <li>$f_x(a,b)$ 與 $f_y(a,b)$ 至少有一個不存在（非平滑點，例如圓錐 $f(x,y)=\sqrt{x^2+y^2}$ 的頂點 $(0,0)$）。</li>
       </ul>
     </li>
     <li><strong>鞍點（saddle point）</strong>：若 $(a,b)$ 為駐點（$\nabla f(a,b)=\mathbf{0}$），但對任意 $\delta\gt 0$，開球 $B_\delta(a,b)$ 內皆同時存在點 $\mathbf{x}_1$ 使 $f(\mathbf{x}_1)\gt f(a,b)$ 與點 $\mathbf{x}_2$ 使 $f(\mathbf{x}_2)\lt f(a,b)$，則稱 $(a,b)$ 為 $f$ 的<strong>鞍點</strong>。</li>
@@ -400,7 +400,7 @@ $$\phi(t) = f(a+th,\ b+tk), \qquad t\in[0,1].$$
   <span class="label">✏️ 例題 3　無條件局部極值的標準分類流程</span>
   <p>找出函數 $f(x,y) = x^3 + y^3 - 3xy$ 在 $\mathbb{R}^2$ 上的所有臨界點，並用二階偏導數判別法分類何者為局部極大、局部極小或鞍點。</p>
   <details><summary>看完整解答</summary><div>
-    <p><strong>步驟 1（求臨界點）</strong>：$f$ 為多項式，在 $\mathbb{R}^2$ 上處處光滑，故只需解 $\nabla f=\mathbf{0}$：</p>
+    <p><strong>步驟 1（求臨界點）</strong>：$f$ 為多項式，在 $\mathbb{R}^2$ 上處處平滑，故只需解 $\nabla f=\mathbf{0}$：</p>
     $$\begin{cases} f_x = 3x^2 - 3y = 0 \implies y = x^2, \\ f_y = 3y^2 - 3x = 0 \implies x = y^2. \end{cases}$$
     <p>將 $y=x^2$ 代入第二式得 $x^4 - x = x(x-1)(x^2+x+1) = 0$，實數解為 $x=0$ 或 $x=1$。對應得兩個臨界點：<strong>$(0,0)$</strong> 與 <strong>$(1,1)$</strong>。</p>
     <p><strong>步驟 2（計算 Hessian 矩陣與判別式 $D$）</strong>：</p>
@@ -440,7 +440,7 @@ $$\phi(t) = f(a+th,\ b+tk), \qquad t\in[0,1].$$
   <span class="label">✏️ 例題 4B　含參數之臨界點存在性與極值性質討論</span>
   <p>設 $k\in\mathbb{R}$ 為實數參數，考慮二元函數 $f(x,y) = x^2 + kxy + y^2 - 2x - 2y$。依 $k$ 的不同取值，完整討論 $f$ 在 $\mathbb{R}^2$ 上的臨界點與極值性質。</p>
   <details><summary>看完整解答</summary><div>
-    <p><strong>步驟 1（列駐點方程組）</strong>：$f$ 處處光滑，解 $\nabla f=\mathbf{0}$：</p>
+    <p><strong>步驟 1（列駐點方程組）</strong>：$f$ 處處平滑，解 $\nabla f=\mathbf{0}$：</p>
     $$\begin{cases} f_x = 2x + ky - 2 = 0, \\ f_y = kx + 2y - 2 = 0. \end{cases}$$
     <p>此線性方程組的係數矩陣即為常數 Hessian 矩陣 $H_f = \begin{pmatrix} 2 & k \\ k & 2 \end{pmatrix}$，其行列式為 $D = 4 - k^2 = (2-k)(2+k)$。依 $k$ 分四類完整討論：</p>
     <ul>
@@ -460,7 +460,7 @@ $$\phi(t) = f(a+th,\ b+tk), \qquad t\in[0,1].$$
   <ol>
     <li>$f_1(x,y) = (x - y^2)^2 + y^4$；</li>
     <li>$f_2(x,y) = -x^2 + 2xy^2 - 2y^4$；</li>
-    <li>$f_3(x,y) = (y - x^2)(y - 2x^2) = y^2 - 3x^2 y + 2x^4$（Peano 曲面）。</li>
+    <li>$f_3(x,y) = (y - x^2)(y - 2x^2) = y^2 - 3x^2 y + 2x^4$（常見的反例，常稱 Peano 曲面）。</li>
   </ol>
   <details><summary>看完整解答</summary><div>
     <p>先驗證三者於 $(0,0)$ 處之 Hessian：分別為 $\begin{pmatrix}2&0\\0&0\end{pmatrix}$、$\begin{pmatrix}-2&0\\0&0\end{pmatrix}$ 與 $\begin{pmatrix}0&0\\0&2\end{pmatrix}$，皆滿足 $D=0$，須直接檢驗增量 $\Delta f = f(x,y) - f(0,0) = f(x,y)$：</p>
@@ -487,10 +487,10 @@ $$\phi(t) = f(a+th,\ b+tk), \qquad t\in[0,1].$$
     <p><strong>步驟 1（配方整理與辨識不可微點）</strong>：利用 $x^2=|x|^2$ 與 $y^2=|y|^2$，將函數配方改寫為</p>
     $$f(x,y) = \bigl(|x| - 1\bigr)^2 + \bigl(|y| - 2\bigr)^2.$$
     <p>因絕對值函數 $|x|$ 在 $x=0$ 不可微、$|y|$ 在 $y=0$ 不可微，故<strong>整個 $x$ 軸（$y=0$）與 $y$ 軸（$x=0$）上的所有點皆至少有一個偏導數不存在</strong>，全部屬於臨界點。</p>
-    <p><strong>步驟 2（四個開象限內的光滑駐點）</strong>：當 $x\ne 0$ 且 $y\ne 0$ 時，$f$ 光滑，且</p>
+    <p><strong>步驟 2（四個開象限內的平滑駐點）</strong>：當 $x\ne 0$ 且 $y\ne 0$ 時，$f$ 平滑，且</p>
     $$f_x = 2(|x|-1)\operatorname{sgn}(x) = 0 \implies |x|=1, \qquad f_y = 2(|y|-2)\operatorname{sgn}(y) = 0 \implies |y|=2.$$
-    <p>由此得四個光滑駐點：<strong>$(1,2),\ (1,-2),\ (-1,2),\ (-1,-2)$</strong>。在四點處皆有 $f=0$，由配方立見 $f(x,y)\ge 0$ 恆成立，且在各點的小鄰域內僅於該點取 $0$，故此四點皆為<strong>嚴格局部極小值點（亦為全域最小值點，全域最小值為 $0$）</strong>。</p>
-    <p><strong>步驟 3（檢驗坐標軸上的非光滑臨界點）</strong>：</p>
+    <p>由此得四個平滑駐點：<strong>$(1,2),\ (1,-2),\ (-1,2),\ (-1,-2)$</strong>。在四點處皆有 $f=0$，由配方立見 $f(x,y)\ge 0$ 恆成立，且在各點的小鄰域內僅於該點取 $0$，故此四點皆為<strong>嚴格局部極小值點（亦為全域最小值點，全域最小值為 $0$）</strong>。</p>
+    <p><strong>步驟 3（檢驗坐標軸上的非平滑臨界點）</strong>：</p>
     <ul>
       <li><strong>原點 $(0,0)$</strong>：$f(0,0) = 1^2 + 2^2 = 5$。在開矩形鄰域 $|x|\lt 1,\ |y|\lt 2$ 內，對任意 $(x,y)\ne(0,0)$ 皆有 $0\le |x|\lt 1 \implies (|x|-1)^2 \le 1$ 與 $0\le |y|\lt 2 \implies (|y|-2)^2 \le 4$，且兩不等式至少有一個嚴格成立，故 $f(x,y) \lt 5 = f(0,0)$！因此<strong>原點 $(0,0)$ 為不可微的嚴格局部極大值點</strong>（局部極大值 $5$）。</li>
       <li><strong>非原點坐標軸點</strong>：例如在 $(0,2)$ 處 $f(0,2)=1$；沿 $y$ 軸有 $f(0,y)=1+(|y|-2)^2 \gt 1$（$y\ne 2$），但沿水平線 $y=2$ 有 $f(x,2)=(|x|-1)^2 \lt 1$（$0\lt |x|\lt 1$），故 $(0,2)$ 非局部極值點。完全類似地，坐標軸上除原點外其餘各點在任意小鄰域內皆同時存在函數值大於與小於該點之點（沿軸線某方向或垂直軸線方向一升一降），故均非局部極值點。</li>
@@ -500,7 +500,7 @@ $$\phi(t) = f(a+th,\ b+tk), \qquad t\in[0,1].$$
 
 <div class="box ex">
   <span class="label">✏️ 例題 4E　無界區域的兩大反直覺現象：唯一局部極小非全域、有下界無最小</span>
-  <p>考慮定義於全平面 $\mathbb{R}^2$ 的兩個光滑函數：</p>
+  <p>考慮定義於全平面 $\mathbb{R}^2$ 的兩個平滑函數：</p>
   <ol>
     <li>$f(x,y) = e^{2x} - 2ye^x + \dfrac{2}{3}y^3$：證明 $f$ 在 $\mathbb{R}^2$ 上有唯一臨界點且為嚴格局部極小值點，但不存在全域最小值；</li>
     <li>$g(x,y) = (xy - 1)^2 + x^2$：求 $g$ 的所有臨界點並判別之，證明 $g$ 有下界 $0$ 且下確界 $\inf_{\mathbb{R}^2} g = 0$，但在 $\mathbb{R}^2$ 上不存在全域最小值。</li>
@@ -549,7 +549,7 @@ $$\phi(t) = f(a+th,\ b+tk), \qquad t\in[0,1].$$
       <li><strong>歸納步（設結論對 $(n-1)\times(n-1)$ 實對稱矩陣成立，$n\ge 2$）</strong>：
         <ol>
           <li><strong>存在實特徵值與單位特徵向量</strong>：考慮 $\mathbb{R}^n$ 中的單位球面 $S^{n-1} = \{\mathbf{u}\in\mathbb{R}^n \mid \|\mathbf{u}\| = 1\}$。因連續函數 $\mathbf{u}\mapsto\|\mathbf{u}\|^2$ 使補集 $\mathbb{R}^n\setminus S^{n-1} = \{\mathbf{u}\mid \|\mathbf{u}\|\lt 1\}\cup\{\mathbf{u}\mid \|\mathbf{u}\|\gt 1\}$ 為開集，故 $S^{n-1}$ 為閉集；又其上每點皆滿足 $\|\mathbf{u}\|=1\le 1$，故有界且非空（如 $(1,0,\dots,0)^T\in S^{n-1}$）。由<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課</a><strong>定理 1（Heine–Borel 緊緻性等價定理）</strong>，$S^{n-1}$ 為非空緊緻集。二次式函數 $q(\mathbf{u})=\mathbf{u}^T A\mathbf{u}=\sum_{i,j=1}^n a_{ij}u_i u_j$ 為多項式，在 $S^{n-1}$ 上處處連續，故由<a href="lesson_10_多變數函數的拓撲基礎、極限、連續與偏導數.html">本冊第 10 課</a><strong>定理 2（高維極值定理）</strong>，$q$ 在 $S^{n-1}$ 上必於某單位向量 $\mathbf{u}_1\in S^{n-1}$ 取得最大值 $\lambda_1 = \mathbf{u}_1^T A\mathbf{u}_1\in\mathbb{R}$。<br>
-          任取與 $\mathbf{u}_1$ 正交的向量 $\mathbf{v}\in\mathbf{u}_1^\perp$（即 $\mathbf{u}_1^T\mathbf{v}=0$）。對所有 $t\in\mathbb{R}$，因 $\|\mathbf{u}_1+t\mathbf{v}\|^2 = \|\mathbf{u}_1\|^2 + 2t\,\mathbf{u}_1^T\mathbf{v} + t^2\|\mathbf{v}\|^2 = 1 + t^2\|\mathbf{v}\|^2 \ge 1$，可定義單位球面上的實變數光滑曲線
+          任取與 $\mathbf{u}_1$ 正交的向量 $\mathbf{v}\in\mathbf{u}_1^\perp$（即 $\mathbf{u}_1^T\mathbf{v}=0$）。對所有 $t\in\mathbb{R}$，因 $\|\mathbf{u}_1+t\mathbf{v}\|^2 = \|\mathbf{u}_1\|^2 + 2t\,\mathbf{u}_1^T\mathbf{v} + t^2\|\mathbf{v}\|^2 = 1 + t^2\|\mathbf{v}\|^2 \ge 1$，可定義單位球面上的實變數平滑曲線
           $$\gamma(t) = \frac{\mathbf{u}_1 + t\mathbf{v}}{\sqrt{1 + t^2\|\mathbf{v}\|^2}} \in S^{n-1} \qquad (t\in\mathbb{R}),$$
           並定義單變數函數
           $$h(t) = q(\gamma(t)) = \frac{\mathbf{u}_1^T A\mathbf{u}_1 + 2t\,\mathbf{v}^T A\mathbf{u}_1 + t^2\,\mathbf{v}^T A\mathbf{v}}{1 + t^2\|\mathbf{v}\|^2},$$
@@ -637,7 +637,7 @@ $$\phi(t) = f(a+th,\ b+tk), \qquad t\in[0,1].$$
 <p>不同於一維區間只有兩個孤立端點，二維區域 $K$ 的邊界 $\partial K$ 是一條或多條曲線／線段！因此搜尋閉有界區域 $K$ 上絕對極值的標準三步驟為：</p>
 <ol>
   <li><strong>搜尋內部</strong>：求出開內部 $\operatorname{int}(K)$ 內所有的臨界點（$\nabla f=\mathbf{0}$ 或偏導數不存在點），篩除落在 $K$ 外部的點。</li>
-  <li><strong>掃描光滑邊界</strong>：將邊界 $\partial K$ 拆解成若干段光滑曲線或線段，透過<strong>變數消去降維</strong>（如 $y=2$）或<strong>參數化</strong>（如圓周 $x=r\cos t,\,y=r\sin t$）化為單變數函數，求各段內部的單變數臨界點。</li>
+  <li><strong>掃描平滑邊界</strong>：將邊界 $\partial K$ 拆解成若干段平滑曲線或線段，透過<strong>變數消去降維</strong>（如 $y=2$）或<strong>參數化</strong>（如圓周 $x=r\cos t,\,y=r\sin t$）化為單變數函數，求各段內部的單變數臨界點。</li>
   <li><strong>納入所有角點／端點並比大小</strong>：把多邊形頂點、分段邊界的銜接角點與參數端點全部列入候選清單，直接比較 $f$ 在所有候選點的值，最大者即絕對最大值，最小者即絕對最小值！（註：此流程不需要對內部臨界點做二階判別，因為全域比大小會自動篩出真正的最大與最小值。）</li>
 </ol>
 
@@ -757,7 +757,7 @@ $$\phi(t) = f(a+th,\ b+tk), \qquad t\in[0,1].$$
     <p><strong>步驟 1（開內部 $x^2+y^2\lt 4,\ y\gt 0$ 之臨界點）</strong>：</p>
     $$\begin{cases} f_x = 2x = 0 \implies x = 0, \\ f_y = -4y + 6 = 0 \implies y = \dfrac{3}{2}. \end{cases}$$
     <p>檢查 $0^2 + \left(\dfrac{3}{2}\right)^2 = \dfrac{9}{4}\lt 4$ 且 $y=\dfrac{3}{2}\gt 0$，故 <strong>$\left(0,\,\dfrac{3}{2}\right)$</strong> 位於開內部，函數值為 $f\!\left(0,\dfrac{3}{2}\right) = -\dfrac{9}{2} + 9 = \dfrac{9}{2}$。</p>
-    <p><strong>步驟 2（兩段光滑邊界）</strong>：</p>
+    <p><strong>步驟 2（兩段平滑邊界）</strong>：</p>
     <ul>
       <li><strong>下直徑邊界</strong> $y=0$（$-2\le x\le 2$）：$f(x,0) = x^2$，在開區間 $(-2,2)$ 內有臨界點 $x=0$，得 <strong>$(0,0)$</strong>，$f(0,0) = 0$。</li>
       <li><strong>上半圓弧邊界</strong> $x^2+y^2=4,\ y\ge 0$：參數化為 $x = 2\cos\theta,\ y = 2\sin\theta$（$\theta\in[0,\pi]$），代入 $f$ 得
@@ -915,7 +915,7 @@ $$\nabla f(x_0,y_0) = \lambda\,\nabla g(x_0,y_0).$$
   <text x="140" y="106" font-size="13" font-weight="700" fill="#1f2933" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="4">尖點 (0,0)：真最小值</text>
   <text x="140" y="152" font-size="13" font-weight="700" fill="#2f5d8a" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="4">∇g(0,0) = (0, 0)</text>
 </svg>
-<figcaption>圖 5：半立方拋物線 $y^2=x^3$ 在原點 $(0,0)$ 處形成尖點（$\nabla g=\mathbf{0}$）。$(0,0)$ 是 $f(x,y)=x$ 的真實全域最小值，但 $\nabla f=(1,0)$ 無法寫成 $\lambda(0,0)$。</figcaption>
+<figcaption>圖 5：半立方拋物線 $y^2=x^3$ 在原點 $(0,0)$ 處形成尖點（$\nabla g=\mathbf{0}$）。$(0,0)$ 是 $f(x,y)=x$ 的真實全域最小值，但 $\nabla f=(1,0)$ 無法寫成 $\lambda(0,0)$。（示意圖，未按比例）</figcaption>
 </figure>
 
 <h3>4.4 推廣至三維雙約束與一般 $n$ 維多約束</h3>
@@ -930,7 +930,7 @@ $$\nabla f(x_0,y_0) = \lambda\,\nabla g(x_0,y_0).$$
 <div class="box ext">
   <span class="label">🔬 進階嚴格證明：定理 6（$n$ 維多約束 Lagrange 乘數定理）完整證明</span>
   <details><summary>展開 $n$ 維多約束 Lagrange 乘數定理完整證明（高維隱函數定理＋降維 Fermat 條件）</summary><div>
-    <p><strong>步驟 1（滿秩條件與變數重排）</strong>：將 $m$ 個約束函數合併為向量值函數 $\mathbf{g}=(g_1,\dots,g_m)^T:U\to\mathbb{R}^m$。其在 $\mathbf{x}_0$ 處的 $m\times n$ Jacobian 矩陣 $D\mathbf{g}(\mathbf{x}_0)$ 之 $m$ 個列向量即為 $\nabla g_1(\mathbf{x}_0)^T,\dots,\nabla g_m(\mathbf{x}_0)^T$。因這 $m$ 個列向量線性獨立，矩陣 $D\mathbf{g}(\mathbf{x}_0)$ 的列秩為 $m$；依線性代數基本事實「矩陣列秩等於行秩」（由高斯消去法化為簡化列階梯形時，主元列數等於主元行數），$D\mathbf{g}(\mathbf{x}_0)$ 必有 $m$ 個線性獨立的行向量。經由坐標置換（不影響極值性質、$C^1$ 光滑性與線性獨立性），將這 $m$ 個行對應的變數排至後方，記變數為 $\mathbf{x}=(\mathbf{u},\mathbf{v})\in\mathbb{R}^{n-m}\times\mathbb{R}^m$（相應地 $\mathbf{x}_0=(\mathbf{u}_0,\mathbf{v}_0)$），並將 Jacobian 矩陣分塊記為 $D\mathbf{g}(\mathbf{x}_0)=\begin{pmatrix} D_{\mathbf{u}}\mathbf{g}(\mathbf{x}_0) & D_{\mathbf{v}}\mathbf{g}(\mathbf{x}_0) \end{pmatrix}$，則 $m\times m$ 方陣 $D_{\mathbf{v}}\mathbf{g}(\mathbf{u}_0,\mathbf{v}_0)$ 可逆，即滿足</p>
+    <p><strong>步驟 1（滿秩條件與變數重排）</strong>：將 $m$ 個約束函數合併為向量值函數 $\mathbf{g}=(g_1,\dots,g_m)^T:U\to\mathbb{R}^m$。其在 $\mathbf{x}_0$ 處的 $m\times n$ Jacobian 矩陣 $D\mathbf{g}(\mathbf{x}_0)$ 之 $m$ 個列向量即為 $\nabla g_1(\mathbf{x}_0)^T,\dots,\nabla g_m(\mathbf{x}_0)^T$。因這 $m$ 個列向量線性獨立，矩陣 $D\mathbf{g}(\mathbf{x}_0)$ 的列秩為 $m$；依線性代數基本事實「矩陣列秩等於行秩」（由高斯消去法化為簡化列階梯形時，主元列數等於主元行數），$D\mathbf{g}(\mathbf{x}_0)$ 必有 $m$ 個線性獨立的行向量。經由坐標置換（不影響極值性質、$C^1$ 平滑性與線性獨立性），將這 $m$ 個行對應的變數排至後方，記變數為 $\mathbf{x}=(\mathbf{u},\mathbf{v})\in\mathbb{R}^{n-m}\times\mathbb{R}^m$（相應地 $\mathbf{x}_0=(\mathbf{u}_0,\mathbf{v}_0)$），並將 Jacobian 矩陣分塊記為 $D\mathbf{g}(\mathbf{x}_0)=\begin{pmatrix} D_{\mathbf{u}}\mathbf{g}(\mathbf{x}_0) & D_{\mathbf{v}}\mathbf{g}(\mathbf{x}_0) \end{pmatrix}$，則 $m\times m$ 方陣 $D_{\mathbf{v}}\mathbf{g}(\mathbf{u}_0,\mathbf{v}_0)$ 可逆，即滿足</p>
     $$\det D_{\mathbf{v}}\mathbf{g}(\mathbf{u}_0,\mathbf{v}_0) \ne 0.$$
     <p><strong>步驟 2（套用高維隱函數定理）</strong>：因 $\mathbf{g}\in C^1(U)$、$\mathbf{g}(\mathbf{u}_0,\mathbf{v}_0)=\mathbf{0}$ 且 $\det D_{\mathbf{v}}\mathbf{g}(\mathbf{u}_0,\mathbf{v}_0)\ne 0$，由<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">本冊第 11 課</a><strong>定理 7（隱函數定理）</strong>，存在開鄰域 $W\subseteq\mathbb{R}^{n-m}$（含 $\mathbf{u}_0$）、$V\subseteq\mathbb{R}^m$（含 $\mathbf{v}_0$，且 $W\times V\subseteq U$）以及唯一的 $C^1$ 函數 $\boldsymbol{\phi}:W\to V$，使得 $\boldsymbol{\phi}(\mathbf{u}_0)=\mathbf{v}_0$、對一切 $\mathbf{u}\in W$ 皆有 $\mathbf{g}(\mathbf{u},\boldsymbol{\phi}(\mathbf{u}))=\mathbf{0}$，並且</p>
     $$D\boldsymbol{\phi}(\mathbf{u}_0) = -\bigl[D_{\mathbf{v}}\mathbf{g}(\mathbf{x}_0)\bigr]^{-1} D_{\mathbf{u}}\mathbf{g}(\mathbf{x}_0).$$
@@ -1246,7 +1246,7 @@ $$S(m^*+h, b^*+k) - S(m^*,b^*) = \frac{1}{2}\begin{pmatrix} h & k \end{pmatrix} 
   <tr>
     <td>閉有界區域絕對極值</td>
     <td>高維極值定理＋邊界降維／參數化</td>
-    <td>內部臨界點＋光滑邊界臨界點＋所有頂點／角點</td>
+    <td>內部臨界點＋平滑邊界臨界點＋所有頂點／角點</td>
     <td>不必做二階判別，直接比較全部候選點之函數值</td>
   </tr>
   <tr>
@@ -1264,7 +1264,7 @@ $$S(m^*+h, b^*+k) - S(m^*,b^*) = \frac{1}{2}\begin{pmatrix} h & k \end{pmatrix} 
   <tr>
     <td>無界區域全域極值</td>
     <td>臨界點分析＋無窮遠估計／凸性</td>
-    <td>所有臨界點（含非光滑點）</td>
+    <td>所有臨界點（含非平滑點）</td>
     <td>驗證 $\lim_{\|\mathbf{x}\|\to\infty}f=\pm\infty$ 或證明常係數正定 Hessian（如最小平方法）</td>
   </tr>
 </table>
@@ -1324,7 +1324,7 @@ $$S(m^*+h, b^*+k) - S(m^*,b^*) = \frac{1}{2}\begin{pmatrix} h & k \end{pmatrix} 
 <ol class="practice">
   <li><strong>二元泰勒展開與近似</strong>：求 $f(x,y) = \sqrt{1 + 2x + 4y}$ 在 $(0,0)$ 處的二階泰勒多項式 $P_2(x,y)$，並代入 $(x,y)=(0.01, 0.01)$ 估算 $\sqrt{1.06}$ 的二階近似值。</li>
   <li><strong>四臨界點無條件極值分類</strong>：找出 $f(x,y) = x^3 + 3xy^2 - 15x - 12y$ 的所有臨界點，並用二階偏導數判別法逐一分類。</li>
-  <li><strong>含非光滑點的臨界點與全域極值</strong>：找出 $f(x,y) = 2x^2 + y^2 - 4x + \sqrt{(x-1)^2 + y^2}$ 在 $\mathbb{R}^2$ 上的所有臨界點（切記檢查偏導數不存在點），並求出其全域最小值。</li>
+  <li><strong>含非平滑點的臨界點與全域極值</strong>：找出 $f(x,y) = 2x^2 + y^2 - 4x + \sqrt{(x-1)^2 + y^2}$ 在 $\mathbb{R}^2$ 上的所有臨界點（切記檢查偏導數不存在點），並求出其全域最小值。</li>
   <li><strong>閉圓盤絕對極值</strong>：求 $f(x,y) = x^2 - y^2 + 2y$ 在閉圓盤 $x^2 + y^2 \le 4$ 上的絕對最大值與絕對最小值。</li>
   <li><strong>防漏解的約束最佳化</strong>：利用 Lagrange 乘數法求 $f(x,y) = x^2 + 3y^2 - 2x$ 在單位圓 $x^2 + y^2 = 1$ 上的最大值與最小值（解方程式時務必以因式分解處理，避免漏解）。</li>
   <li><strong>三維雙約束 Lagrange 乘數法</strong>：求目標函數 $f(x,y,z) = x + 2y + 3z$ 在平面 $x - y + z = 1$ 與圓柱面 $x^2 + y^2 = 1$ 之交線上的最大值與最小值。</li>
@@ -1426,14 +1426,14 @@ $$S(m^*+h, b^*+k) - S(m^*,b^*) = \frac{1}{2}\begin{pmatrix} h & k \end{pmatrix} 
   <tr><th>單元主軸</th><th>核心定理／公式</th><th>關鍵提醒</th></tr>
   <tr><td>一、二元泰勒與 Hessian</td><td>$P_2(\mathbf{a}+\mathbf{h}) = f(\mathbf{a}) + \nabla f(\mathbf{a})\cdot\mathbf{h} + \frac{1}{2}\mathbf{h}^T H_f(\mathbf{a})\mathbf{h}$；$|R_2|\le\frac{M_3}{6}(|h|+|k|)^3$</td><td>沿線段切片降為單變數推導；由誤差界反推之範圍只寫「能保證」</td></tr>
   <tr><td>二、無條件極值判別</td><td>Fermat：$\nabla f=\mathbf{0}$；判別式 $D=f_{xx}f_{yy}-f_{xy}^2$</td><td>臨界點含偏導數不存在點；$D=0$ 失效（非必然鞍點），須高階／路徑檢驗</td></tr>
-  <tr><td>三、閉有界區域極值</td><td>高維極值定理：連續函數在緊緻集必達絕對極值</td><td>內部臨界點＋光滑邊界降維／參數化＋多邊形頂點三類全部比較</td></tr>
+  <tr><td>三、閉有界區域極值</td><td>高維極值定理：連續函數在緊緻集必達絕對極值</td><td>內部臨界點＋平滑邊界降維／參數化＋多邊形頂點三類全部比較</td></tr>
   <tr><td>四、Lagrange 乘數法</td><td>單約束 $\nabla f=\lambda\nabla g$；雙約束 $\nabla f=\lambda\nabla g+\mu\nabla h$</td><td>由隱函數定理證明正規點必要性；必防 $\nabla g=\mathbf{0}$ 奇異點與約分漏解</td></tr>
   <tr><td>五、應用與防錯</td><td>最小平方法 $S(m,b)=\sum(y_i-mx_i-b)^2$（常數正定 $H_S$）</td><td>無界區域上「唯一局部極小」未必是全域極小，須額外驗證凸性或無窮遠行為</td></tr>
 </table>
 
 <div class="box ext">
   <span class="label">🚀 多變數微分階段總結與後續延伸預告</span>
-  <p>恭喜你完成了大學微積分中<strong>多變數微分學</strong>的完整主線！從空間幾何與向量值函數出發，經過多變數拓撲、極限、偏導數、可微性、梯度、方向導數與隱函數定理，直到本課集大成地將二階泰勒展開、Hessian 矩陣與 Lagrange 乘數法融會貫通，你已經具備分析任意高維光滑曲面局部形狀與最佳化問題的完整工具箱。在<a href="lesson_13_二重積分、極坐標變換與含參變數積分.html"><strong>第 13 課〈二重積分、極坐標變換與含參變數積分〉</strong></a>及後續重積分與向量微積分單元中，我們將把單變數定積分全面推進到平面二重積分、空間三重積分、極／柱／球坐標變數變換，並最終以 Green 定理、Stokes 定理與高斯散度定理，為整個微積分大廈譜寫最高潮的統一終章！</p>
+  <p>恭喜你完成了大學微積分中<strong>多變數微分學</strong>的完整主線！從空間幾何與向量值函數出發，經過多變數拓撲、極限、偏導數、可微性、梯度、方向導數與隱函數定理，直到本課集大成地將二階泰勒展開、Hessian 矩陣與 Lagrange 乘數法融會貫通，你已經具備分析任意高維平滑曲面局部形狀與最佳化問題的完整工具箱。在<a href="lesson_13_二重積分、極坐標變換與含參變數積分.html"><strong>第 13 課〈二重積分、極坐標變換與含參變數積分〉</strong></a>及後續重積分與向量微積分單元中，我們將把單變數定積分全面推進到平面二重積分、空間三重積分、極／柱／球坐標變數變換，並最終以 Green 定理、Stokes 定理與高斯散度定理，為整個微積分大廈譜寫最高潮的統一終章！</p>
 </div>
 
 <footer class="lesson">

@@ -67,7 +67,7 @@
     其中 $P, Q: D\to\mathbb{R}$ 稱為 $\mathbf{F}$ 的<strong>分量函數（component functions）</strong>。</li>
     <li><strong>三維向量場</strong>：設 $E\subset\mathbb{R}^3$ 為空間區域，一個定義在 $E$ 上的三維向量場是一個映射 $\mathbf{F}: E\to\mathbb{R}^3$，將每一點 $(x,y,z)\in E$ 對應到一個三維向量
     $$\mathbf{F}(x,y,z) = P(x,y,z)\,\mathbf{i} + Q(x,y,z)\,\mathbf{j} + R(x,y,z)\,\mathbf{k} = \bigl(P(x,y,z),\, Q(x,y,z),\, R(x,y,z)\bigr).$$</li>
-    <li><strong>連續性與 $C^k$ 光滑性</strong>：若所有分量函數 $P, Q$（及三維時的 $R$）在定義域上皆連續（或皆為 $C^k$ 函數），則稱向量場 $\mathbf{F}$ 為<strong>連續向量場</strong>（或 <strong>$C^k$ 向量場</strong>）。</li>
+    <li><strong>連續性與 $C^k$ 平滑性</strong>：若所有分量函數 $P, Q$（及三維時的 $R$）在定義域上皆連續（或皆為 $C^k$ 函數），則稱向量場 $\mathbf{F}$ 為<strong>連續向量場</strong>（或 <strong>$C^k$ 向量場</strong>）。</li>
   </ol>
 </div>
 
@@ -304,7 +304,7 @@
   <p>對定義在包含 $C$ 之區域上的函數 $f$，將 $[a,b]$ 分割為 $a=t_0\lt t_1\lt\cdots\lt t_m=b$，將 $C$ 對應切成 $m$ 段小弧，第 $i$ 段小弧的弧長記為 $\Delta s_i$，在其上任取樣本點 $\mathbf{r}(t_i^*)$。若極限</p>
   $$\int_C f\,ds := \lim_{\max\Delta s_i \to 0} \sum_{i=1}^m f\bigl(\mathbf{r}(t_i^*)\bigr)\,\Delta s_i$$
   <p>存在且與分割及取樣點選取無關，則稱之為 $f$ 沿曲線 $C$ 的<strong>第一類線積分（scalar line integral / line integral with respect to arc length）</strong>。</p>
-  <p>當 $f$ 在 $C$ 上連續時，利用<a href="lesson_9_空間解析幾何、二次曲面與向量值函數.html">本冊第 9 課</a>弧長微元 $ds = \|\mathbf{r}'(t)\|\,dt$，上述極限可精確化為單變數定積分：</p>
+  <p>當 $f$ 在 $C$ 上連續時，利用<a href="lesson_9_空間解析幾何、二次曲面與向量值函數.html">本冊第 9 課</a>弧長微元 $ds = \|\mathbf{r}'(t)\|\,dt$，本課以下列單變數定積分作為第一類線積分的計算定義（它與上述黎曼和極限的等價性由弧長函數 $s(t)=\int_a^t\|\mathbf{r}'(\tau)\|\,d\tau$ 的變數代換得到，此處不另證）：</p>
   $$\int_C f(x,y)\,ds = \int_a^b f\bigl(x(t),y(t)\bigr)\sqrt{\bigl(x'(t)\bigr)^2 + \bigl(y'(t)\bigr)^2}\,dt,$$
   $$\int_C f(x,y,z)\,ds = \int_a^b f\bigl(x(t),y(t),z(t)\bigr)\sqrt{\bigl(x'(t)\bigr)^2 + \bigl(y'(t)\bigr)^2 + \bigl(z'(t)\bigr)^2}\,dt.$$
   <p>若 $C$ 為<strong>分段平滑曲線（piecewise smooth curve）</strong>，由有限段平滑曲線 $C_1, C_2, \ldots, C_k$ 首尾相接而成，則定義</p>
@@ -884,7 +884,7 @@ $$\Delta W_i \approx \mathbf{F}\bigl(\mathbf{r}(t_i^*)\bigr)\cdot\mathbf{T}\bigl
     $$\oint_{C_1} \mathbf{F}\cdot d\mathbf{r} = \int_0^{2\pi} \Bigl((-\sin t)(-\sin t) + (\cos t)(\cos t)\Bigr)\,dt = \int_0^{2\pi} (\sin^2 t + \cos^2 t)\,dt = \int_0^{2\pi} 1\,dt = 2\pi \ne 0.$$</li>
     <li><strong>結論</strong>：由定理 4(3)，存在一條閉曲線使線積分為 $2\pi\ne 0$，因此 $\mathbf{F}$ 在去心平面 $\mathbb{R}^2\setminus\{(0,0)\}$ 上<strong>絕不是保守場</strong>，不可能存在任何定義於整個 $\mathbb{R}^2\setminus\{(0,0)\}$ 上的單值 $C^1$ 位勢函數 $f(x,y)$！</li>
   </ol>
-  <p><strong>背後真相</strong>：在極坐標下，這個渦旋場其實就是「極角 $\theta$ 的梯度」（$d\theta = \frac{-y\,dx+x\,dy}{x^2+y^2}$）。但極角 $\theta$ 是<strong>多值函數</strong>——只要你繞著原點這個「破洞」走一圈回到原位，角度就會暴增 $2\pi$，無法在整個去心平面上無縫接回原本的函數值！唯有把平面限制在<strong>不包含原點破洞的單連通區域</strong>（例如右半平面 $x\gt 0$，或割去負 $x$ 軸的區域 $\mathbb{R}^2\setminus\{(x,0)\mid x\le 0\}$）上，極角函數 $\theta$ 才能單值且光滑地定義，此時任何不包圍原點的閉迴路（如圖 5 的 $C_2$）積分皆嚴格為 $0$。</p>
+  <p><strong>背後真相</strong>：在極坐標下，這個渦旋場其實就是「極角 $\theta$ 的梯度」（$d\theta = \frac{-y\,dx+x\,dy}{x^2+y^2}$）。但極角 $\theta$ 是<strong>多值函數</strong>——只要你繞著原點這個「破洞」走一圈回到原位，角度就會暴增 $2\pi$，無法在整個去心平面上無縫接回原本的函數值！唯有把平面限制在<strong>不包含原點破洞的單連通區域</strong>（例如右半平面 $x\gt 0$，或割去負 $x$ 軸的區域 $\mathbb{R}^2\setminus\{(x,0)\mid x\le 0\}$）上，極角函數 $\theta$ 才能單值且平滑地定義，此時任何不包圍原點的閉迴路（如圖 5 的 $C_2$）積分皆嚴格為 $0$。</p>
 </div>
 
 <figure>
@@ -1194,7 +1194,7 @@ $$\Delta W_i \approx \mathbf{F}\bigl(\mathbf{r}(t_i^*)\bigr)\cdot\mathbf{T}\bigl
     $$\oint_{C_R} \mathbf{F}\cdot d\mathbf{r} = \int_0^{2\pi} \frac{-(R\sin t)(-R\sin t) + (R\cos t)(R\cos t)}{R^2}\,dt = \int_0^{2\pi} \frac{R^2(\sin^2 t+\cos^2 t)}{R^2}\,dt = \int_0^{2\pi} 1\,dt = 2\pi.$$
     <p>注意結果竟然<strong>與半徑 $R$ 無關</strong>——無論圓圈拉得多大或縮得多小，只要逆時針繞著原點奇異點一圈，環量永遠是 $2\pi$！</p>
     <p><strong>(2)</strong> 觀察圓周 $C_2: (x-3)^2+y^2=1$ 上所有點的 $x$ 坐標皆滿足 $2 \le x \le 4$，因此整條閉曲線 $C_2$ 完全落於開右半平面 $D_+ = \{(x,y)\in\mathbb{R}^2 \mid x \gt 0\}$ 之中！</p>
-    <p>在 $D_+$（不含任何 $x=0$ 的點）上，函數 $f(x,y) = \arctan\!\left(\dfrac{y}{x}\right)$ 處處為 $C^\infty$ 單值光滑函數，我們直接求其梯度驗證：</p>
+    <p>在 $D_+$（不含任何 $x=0$ 的點）上，函數 $f(x,y) = \arctan\!\left(\dfrac{y}{x}\right)$ 處處為 $C^\infty$ 單值平滑函數，我們直接求其梯度驗證：</p>
     $$f_x = \frac{1}{1+(y/x)^2}\cdot\left(-\frac{y}{x^2}\right) = \frac{-y}{x^2+y^2}, \qquad f_y = \frac{1}{1+(y/x)^2}\cdot\left(\frac{1}{x}\right) = \frac{x}{x^2+y^2}.$$
     <p>這證明了<strong>限制在單連通區域 $D_+ = \{x\gt 0\}$ 上時，$\mathbf{F}$ 確實是保守場</strong>（位勢函數就是 $f(x,y)=\arctan(y/x)$）！由於 $C_2\subset D_+$ 為封閉曲線，由定理 3（線積分基本定理）立得</p>
     $$\oint_{C_2} \mathbf{F}\cdot d\mathbf{r} = 0.$$
@@ -1210,7 +1210,7 @@ $$\Delta W_i \approx \mathbf{F}\bigl(\mathbf{r}(t_i^*)\bigr)\cdot\mathbf{T}\bigl
     $$Q_x = 2x + 1, \qquad P_y = 2x - 1 \implies Q_x - P_y = 2 \ne 0.$$
     <p>雖然整體不是保守場，但我們把向量場拆成兩半 $\mathbf{F} = \mathbf{F}_1 + \mathbf{F}_2$：</p>
     $$\mathbf{F}_1(x,y) = (2xy + e^x,\; x^2 + \cos y), \qquad \mathbf{F}_2(x,y) = (-y,\; x).$$
-    <p>觀察第一部分 $\mathbf{F}_1$：它竟然是保守場！其位勢函數為 $f(x,y) = x^2 y + e^x + \sin y$（立即驗算：$f_x = 2xy+e^x$、$f_y = x^2+\cos y$），且在整個 $\mathbb{R}^2$ 上光滑。因此沿封閉單位圓 $C$ 的積分直接歸零：</p>
+    <p>觀察第一部分 $\mathbf{F}_1$：它竟然是保守場！其位勢函數為 $f(x,y) = x^2 y + e^x + \sin y$（立即驗算：$f_x = 2xy+e^x$、$f_y = x^2+\cos y$），且在整個 $\mathbb{R}^2$ 上平滑。因此沿封閉單位圓 $C$ 的積分直接歸零：</p>
     $$\oint_C \mathbf{F}_1\cdot d\mathbf{r} = 0.$$
     <p>只剩下極其簡單的 $\mathbf{F}_2 = (-y,x)$，代入 $x=\cos t,\ y=\sin t$（$0\le t\le 2\pi$）：</p>
     $$\oint_C (-y\,dx + x\,dy) = \int_0^{2\pi} \bigl((-\sin t)(-\sin t) + (\cos t)(\cos t)\bigr)\,dt = \int_0^{2\pi} 1\,dt = 2\pi.$$
@@ -1226,7 +1226,7 @@ $$\Delta W_i \approx \mathbf{F}\bigl(\mathbf{r}(t_i^*)\bigr)\cdot\mathbf{T}\bigl
   <ol>
     <li><strong>混淆第一類與第二類線積分的微元</strong>：第一類線積分 $\int_C f\,ds$ 必乘速率因子 $\|\mathbf{r}'(t)\|\,dt$（有平方根）；第二類線積分 $\int_C \mathbf{F}\cdot d\mathbf{r}$ 則是與切向量 $\mathbf{r}'(t)\,dt$ 作內積（<strong>沒有</strong>平方根）。千萬別在第二類線積分裡多乘一個 $\|\mathbf{r}'(t)\|$！</li>
     <li><strong>搞混兩類線積分對「反向定向」的反應</strong>：第一類線積分 $\int_{-C} f\,ds = +\int_C f\,ds$（不變號）；第二類線積分 $\int_{-C} \mathbf{F}\cdot d\mathbf{r} = -\int_C \mathbf{F}\cdot d\mathbf{r}$（必反號）。若題目給定「從 $B$ 走到 $A$」，參數化時務必確保起點對應下限 $a$、終點對應上限 $b$。</li>
-    <li><strong>看到 $Q_x=P_y$ 就直接斷言保守、漏查定義域奇異點</strong>：定理 6 的充分性需要定義域為開矩形或單連通區域！遇到分母含 $x^2+y^2$、$\ln r$ 或反三角函數時，務必先畫出奇異點位置，確認曲線是否繞過破洞或跨越不連續割線。</li>
+    <li><strong>看到 $Q_x=P_y$ 就直接斷言保守、漏查定義域奇異點</strong>：定理 6 的充分性需要定義域為開矩形或星形區域（一般單連通區域亦成立，但本課不證，見版本 C）！遇到分母含 $x^2+y^2$、$\ln r$ 或反三角函數時，務必先畫出奇異點位置，確認曲線是否繞過破洞或跨越不連續割線。</li>
     <li><strong>誤把 $\arctan(y/x)$ 當成整個去心平面的全域位勢函數</strong>：$\arctan(y/x)$ 在整個 $y$ 軸（$x=0$）上沒有定義且跨越時會發生 $\pi$ 的跳躍（見例題 20）。只有在完全不碰 $y$ 軸的區域（如 $x\gt 0$ 或 $x\lt 0$）內，才能安全使用它！</li>
     <li><strong>逐次偏積分法漏寫「剩餘變數函數 $g(y)$ 或 $g(y,z)$」</strong>：由 $f_x = P$ 對 $x$ 偏積分時，被微分消掉的不只是常數 $C$，而是所有不含 $x$ 的函數 $g(y)$（三維為 $g(y,z)$）。若只寫 $+C$，常會漏掉純 $y$ 或純 $z$ 的項！</li>
     <li><strong>忽略「非保守場也可能是某些特定閉迴路積分為零」</strong>：定理 4(3) 要求「<strong>任意</strong>閉曲線積分為零」才等價於保守場。若算出一條特定閉曲線積分為 $0$，不能反推 $\mathbf{F}$ 保守；反之，只要找到<strong>一條</strong>閉曲線積分非零，就足以一票否決其保守性。</li>
@@ -1408,7 +1408,7 @@ $$\Delta W_i \approx \mathbf{F}\bigl(\mathbf{r}(t_i^*)\bigr)\cdot\mathbf{T}\bigl
     <strong>位勢函數驗證</strong>：旋度為 $(1-1,\, 0-0,\, 2x-2x) = \mathbf{0}$，逐次偏積分得 $f(x,y,z) = x^2y + yz - z^2 + C$。由線積分基本定理得 $f(1,2,3)-f(0,0,0) = (2+6-9)-0 = -1$，完全一致！</li>
     <li>驗證 $Q_x = \cos(xy) - xy\sin(xy) = P_y$，在 $\mathbb{R}^2$ 上保守。對 $x$ 偏積分得 $f(x,y) = \sin(xy) + x^2 + g(y)$；對 $y$ 偏微分得 $x\cos(xy)+g'(y) = x\cos(xy)-3y^2 \implies g'(y)=-3y^2 \implies g(y)=-y^3+C$。故 $f(x,y)=\sin(xy)+x^2-y^3+C$。線積分為
     $$f\!\left(\frac{\pi}{2},1\right) - f(0,1) = \left(\sin\frac{\pi}{2} + \frac{\pi^2}{4} - 1\right) - (0 + 0 - 1) = 1 + \frac{\pi^2}{4}.$$</li>
-    <li>直接定義全域光滑函數（僅依賴 $r^2=x^2+y^2\gt 0$，在整個去心平面 $D$ 上皆單值且 $C^\infty$）：
+    <li>直接定義全域平滑函數（僅依賴 $r^2=x^2+y^2\gt 0$，在整個去心平面 $D$ 上皆單值且 $C^\infty$）：
     <ul>
       <li>當 $k\ne 1$ 時，取 $f_k(x,y) = \dfrac{(x^2+y^2)^{1-k}}{2(1-k)}$，求偏導數得 $\dfrac{\partial f_k}{\partial x} = \dfrac{1-k}{2(1-k)}(x^2+y^2)^{-k}(2x) = \dfrac{x}{(x^2+y^2)^k}$，對 $y$ 同理得 $\dfrac{y}{(x^2+y^2)^k}$；</li>
       <li>當 $k = 1$ 時，取 $f_1(x,y) = \dfrac{1}{2}\ln(x^2+y^2)$，求偏導數得 $\nabla f_1 = \left(\dfrac{x}{x^2+y^2},\, \dfrac{y}{x^2+y^2}\right)$。</li>

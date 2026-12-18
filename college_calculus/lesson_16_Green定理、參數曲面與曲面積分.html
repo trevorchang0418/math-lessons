@@ -393,7 +393,7 @@
 </div>
 
 <h3>1.4 Green 定理的幾何妙用：以邊界線積分求平面面積</h3>
-<p>在 Green 定理中，如果我們刻意挑選 $P, Q$ 使得 $Q_x - P_y \equiv 1$，那麼等號右邊的 $\iint_D 1\,dA$ 就是區域 $D$ 的<strong>面積 $A(D)$</strong>！這讓我們只需沿著封閉曲線走一圈，就能算出各種簡單閉參數曲線（例如斜橢圓這類無法寫成單一顯函數 $y=f(x)$ 的曲線）所圍出的面積；曲線若自交，須拆成一個個簡單閉環分別計算——工程上的機械求積儀（planimeter）正是依據此原理運作。</p>
+<p>在 Green 定理中，如果我們刻意挑選 $P, Q$ 使得 $Q_x - P_y \equiv 1$，那麼等號右邊的 $\iint_D 1\,dA$ 就是區域 $D$ 的<strong>面積 $A(D)$</strong>！這讓我們只需沿著封閉曲線走一圈，就能算出各種簡單閉參數曲線（例如斜橢圓這類無法寫成單一顯函數 $y=f(x)$ 的曲線）所圍出的面積；曲線若自交，須拆成一個個簡單閉環分別計算——機械求積儀（planimeter）的原理與此相通。</p>
 
 <div class="box thm">
   <span class="label">📐 推論 1（Green 定理平面面積公式）</span>
@@ -437,7 +437,7 @@
   <span class="label">✏️ 例題 8（笛卡兒葉形線的封閉環面積）</span>
   <p>笛卡兒葉形線 $x^3 + y^3 = 3axy$（$a\gt 0$）在第一象限有一個封閉環，可由令 $y=tx$ 得到逆時針參數化：
   $$x(t) = \frac{3at}{1+t^3}, \qquad y(t) = \frac{3at^2}{1+t^3} \qquad (0 \le t \lt \infty)$$
-<p>（其中 $t=\tan\theta$ 即射線 $y=tx$ 的斜率，$t$ 從 $0$ 走到 $\infty$ 恰好掃過第一象限的葉瓣一次。）</p>
+（其中 $t=\tan\theta$ 即射線 $y=tx$ 的斜率，$t$ 從 $0$ 走到 $\infty$ 恰好掃過第一象限的葉瓣一次。）
   利用 $A = \dfrac{1}{2}\oint (x\,dy - y\,dx)$ 計算此封閉環所圍的精確面積。</p>
   <details><summary>看完整解答</summary><div>
     <p>先檢查定向：當 $t=0$ 時在原點 $(0,0)$；隨 $t$ 增大，斜率 $y/x = t$ 由 $0$ 嚴格增至 $+\infty$（從沿正向 $x$ 軸出發，繞經頂點 $(\frac{3}{2}a,\frac{3}{2}a)$ 當 $t=1$，最後沿正向 $y$ 軸回到原點當 $t\to\infty$），正是<strong>逆時針</strong>定向！</p>
@@ -585,7 +585,7 @@
 <h3>3.2 面積微元 $dS = \|\mathbf{r}_u\times\mathbf{r}_v\|\,du\,dv$ 與五大常用參數化</h3>
 <p>如何計算一張彎曲參數曲面 $S = \mathbf{r}(D)$ 的面積？想法與第 13 課二重積分一脈相承：把 $(u,v)$ 平面上的參數區域 $D$ 切成細小矩形 $R_{ij} = [u_i, u_i+\Delta u]\times[v_j, v_j+\Delta v]$。經由 $C^1$ 映射 $\mathbf{r}(u,v)$，這塊小矩形被送到曲面 $S$ 上的一小塊彎曲曲面片 $S_{ij}$。根據線性逼近，曲面片 $S_{ij}$ 的兩條鄰邊可精確近似為切向量 $\mathbf{r}_u(u_i,v_j)\,\Delta u$ 與 $\mathbf{r}_v(u_i,v_j)\,\Delta v$，因此 $S_{ij}$ 近似於由這兩個向量張成的<strong>切平行四邊形</strong>！由第 9 課向量外積的幾何意義，該平行四邊形的面積恰為兩向量外積的長度：</p>
 $$\Delta S_{ij} \approx \bigl\|\bigl(\mathbf{r}_u\,\Delta u\bigr)\times\bigl(\mathbf{r}_v\,\Delta v\bigr)\bigr\| = \|\mathbf{r}_u(u_i,v_j)\times\mathbf{r}_v(u_i,v_j)\|\,\Delta u\,\Delta v.$$
-<p>將所有小塊相加並令分割網格趨近於 $0$，即得曲面面積公式與面積微元 $dS$。</p>
+<p>將所有小塊相加並令分割網格趨近於 $0$，即得曲面面積公式與面積微元 $dS$。（本課以此式作為曲面面積與第一類曲面積分的定義；它與分割求和極限的等價性不另證，下方延伸證明框證明它不依賴參數化。）</p>
 
 <figure>
 <svg viewBox="0 0 595 270" width="595" height="270" style="max-width:595px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="參數曲面網格映射與切平行四邊形面積微元示意圖">
@@ -659,7 +659,7 @@ $$\Delta S_{ij} \approx \bigl\|\bigl(\mathbf{r}_u\,\Delta u\bigr)\times\bigl(\ma
     $$\tilde{\mathbf{r}}(s,t) = \mathbf{r}\bigl(\mathbf{T}(s,t)\bigr) = \mathbf{r}\bigl(u(s,t),\,v(s,t)\bigr).$$
     <p><em>約定與範圍：</em>依第 14 課定理 5 的約定，$\mathbf{r},\mathbf{T}$ 在閉區域上為 $C^1$ 是指在含該區域的開鄰域上為 $C^1$；下式中 $\mathbf{r}_u,\mathbf{r}_v$ 皆在 $\mathbf{T}(s,t)$ 處取值。本證明處理的是兩個參數化可由單一 $C^1$ 變換 $\mathbf{T}$ 相連的情形；若要更換封閉曲面的接縫或奇異軸（如球坐標），須先把曲面切成有限片、每片各有這樣的 $\mathbf{T}$，再依分片可加性加總。</p>
     <p><strong>第一步：以第 11 課定理 3（高維連鎖律）求新切向量。</strong><br>
-    將 $\mathbf{r}$ 與 $\mathbf{T}$ 複合，由<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">第 11 課</a>定理 3（高維連鎖律的 Jacobian 矩陣乘法形式），得 $D\tilde{\mathbf{r}}(s,t) = D\mathbf{r}(\mathbf{T}(s,t))\,D\mathbf{T}(s,t)$。寫出此 $3\times 2$ 矩陣的兩欄即得偏導切向量：</p>
+    將 $\mathbf{r}$ 與 $\mathbf{T}$ 合成，由<a href="lesson_11_多變數連鎖律、梯度、方向導數與隱函數、反函數定理.html">第 11 課</a>定理 3（高維連鎖律的 Jacobian 矩陣乘法形式），得 $D\tilde{\mathbf{r}}(s,t) = D\mathbf{r}(\mathbf{T}(s,t))\,D\mathbf{T}(s,t)$。寫出此 $3\times 2$ 矩陣的兩欄即得偏導切向量：</p>
     $$\tilde{\mathbf{r}}_s = \mathbf{r}_u\,u_s + \mathbf{r}_v\,v_s, \qquad \tilde{\mathbf{r}}_t = \mathbf{r}_u\,u_t + \mathbf{r}_v\,v_t.$$
     <p><strong>第二步：以第 9 課外積雙線性性與反對稱性證明法向量伸縮恆等式。</strong><br>
     由<a href="lesson_9_空間解析幾何、二次曲面與向量值函數.html">第 9 課</a>第一節外積的分配律（雙線性性）與反交換律（$\mathbf{r}_u\times\mathbf{r}_u = \mathbf{r}_v\times\mathbf{r}_v = \mathbf{0}$ 且 $\mathbf{r}_v\times\mathbf{r}_u = -\mathbf{r}_u\times\mathbf{r}_v$），逐項展開外積：</p>
@@ -1117,7 +1117,7 @@ $$\Delta S_{ij} \approx \bigl\|\bigl(\mathbf{r}_u\,\Delta u\bigr)\times\bigl(\ma
   <span class="label">✏️ 例題 21（封閉圓柱面的分段外向通量計算）</span>
   <p>求向量場 $\mathbf{F}(x,y,z) = (x,\; y,\; z)$ 向外穿過封閉圓柱面 $S$（由側面 $x^2+y^2=1,\ 0\le z\le 2$，頂蓋 $z=2,\ x^2+y^2\le 1$ 與底蓋 $z=0,\ x^2+y^2\le 1$ 組成）的總通量。</p>
   <details><summary>看完整解答</summary><div>
-    <p>將封閉曲面拆為三塊光滑曲面 $S = S_{\text{side}} \cup S_{\text{top}} \cup S_{\text{bot}}$，各自檢查<strong>外法向量</strong>：</p>
+    <p>將封閉曲面拆為三塊平滑曲面 $S = S_{\text{side}} \cup S_{\text{top}} \cup S_{\text{bot}}$，各自檢查<strong>外法向量</strong>：</p>
     <ol>
       <li><strong>側面 $S_{\text{side}}$</strong>：取圓柱參數化 $\mathbf{r}(\theta,z) = (\cos\theta,\;\sin\theta,\;z)$（$0\le\theta\le 2\pi,\ 0\le z\le 2$），算得 $\mathbf{r}_\theta = (-\sin\theta,\cos\theta,0)$、$\mathbf{r}_z = (0,0,1)$，外積 $\mathbf{r}_\theta\times\mathbf{r}_z = (\cos\theta,\sin\theta,0)$ 正好指向<strong>圓柱外側</strong>且為單位法向量 $\mathbf{n}=(x,y,0)$。於是 $\mathbf{F}\cdot(\mathbf{r}_\theta\times\mathbf{r}_z) = \cos^2\theta + \sin^2\theta + 0 = 1$，故
       $$\Phi_{\text{side}} = \int_0^{2\pi}\int_0^2 1\,dz\,d\theta = 2\pi\cdot 2 = 4\pi.$$</li>
@@ -1183,7 +1183,7 @@ $$\Delta S_{ij} \approx \bigl\|\bigl(\mathbf{r}_u\,\Delta u\bigr)\times\bigl(\ma
 <table>
   <tr><th>問題類型</th><th>首選工具／公式</th><th>適用條件與檢核口訣</th></tr>
   <tr><td>平面封閉曲線線積分 $\oint_C (P\,dx+Q\,dy)$</td><td>Green 定理 $\iint_D (Q_x - P_y)\,dA$</td><td>$P,Q\in C^1$ 於整個 $D$（含內部無奇異點）；外逆內順，順時針必補負號</td></tr>
-  <tr><td>平面封閉曲線包圍奇異點（如 $x^2+y^2=0$）且外圍無旋</td><td>挖去小圓 $C_\varepsilon$ 套用多連通 Green 定理：$\oint_C = \oint_{C_\varepsilon^+}$</td><td>不可直接對含奇異點區域寫 $\iint 0\,dA$；縮至半徑 $\varepsilon$ 小圓直接參數化</td></tr>
+  <tr><td>平面封閉曲線包圍奇異點（如渦旋場分母 $x^2+y^2=0$ 的原點）且外圍無旋</td><td>挖去小圓 $C_\varepsilon$ 套用多連通 Green 定理：$\oint_C = \oint_{C_\varepsilon^+}$</td><td>不可直接對含奇異點區域寫 $\iint 0\,dA$；縮至半徑 $\varepsilon$ 小圓直接參數化</td></tr>
   <tr><td>求平面參數封閉曲線所圍面積</td><td>$A=\oint x\,dy = -\oint y\,dx = \frac{1}{2}\oint(x\,dy-y\,dx)$</td><td>曲線須取<strong>逆時針</strong>定向；含三角或有理參數首選對稱式 $\frac{1}{2}\oint(x\,dy-y\,dx)$</td></tr>
   <tr><td>平面封閉曲線之外向通量 $\oint_C \mathbf{F}\cdot\mathbf{n}\,ds$</td><td>Green 通量（二維散度）形式 $\iint_D (P_x + Q_y)\,dA$</td><td>$\mathbf{F}\in C^1$ 於 $D$ 內無奇異點；$\mathbf{n}$ 為指向外部之單位法向量</td></tr>
   <tr><td>第一類（純量）曲面積分 $\iint_S f\,dS$</td><td>參數化 $\iint_D f(\mathbf{r})\|\mathbf{r}_u\times\mathbf{r}_v\|\,du\,dv$；顯函數乘 $\sqrt{1+g_x^2+g_y^2}$</td><td>與曲面定向無關；記得將 $f(x,y,z)$ 中所有坐標替換為參數或 $z=g(x,y)$</td></tr>
